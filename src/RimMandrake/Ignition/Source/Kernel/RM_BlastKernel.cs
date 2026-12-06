@@ -218,4 +218,85 @@ namespace RimMandrake.Ignition
             }
         }
     }
+
+    /// <summary>One smoke puff of a blast's show: where it starts beside the centre, how big, which way and how fast it
+    /// moves (VelocityAngleDeg: 0 is up the screen, 90 east), its grey and opacity, how long it shows, and its spin.</summary>
+    public struct BlastSmokePuff
+    {
+        public double OffsetX, OffsetZ, Scale, VelocityAngleDeg, Speed, Grey, Alpha, Seconds, RotationDeg, RotationRateDeg;
+    }
+
+    /// <summary>The blast smoke's look (bar blast_show_smoke; moved in from Explosive Knockback 0.2.0's DrawSmoke, whose look
+    /// its owner's walk passed): a column of puffs that rises from the root, the first darkest (the boiling base) and the
+    /// later ones paler, leaning downwind outdoors, gone in a while, and never spinning. Drawn as vanilla's Smoke fleck at
+    /// MoteOverhead, beneath the Skyfaller layer that thrown pawns and goods fly at.</summary>
+    public static class RM_BlastSmokeShow
+    {
+        /// <summary>The fewest puffs of a column (Explosive Knockback 0.2.0's floor of 3).</summary>
+        public const int MinPuffs = 3;
+        /// <summary>The most puffs of one column (Explosive Knockback 0.2.0's cap of 30).</summary>
+        public const int MaxPuffs = 30;
+        /// <summary>Grey of the root puff and of the palest (Explosive Knockback 0.2.0: Lerp(0.08, 0.42)).</summary>
+        public const double RootGrey = 0.08, TopGrey = 0.42;
+        /// <summary>Each puff's own scatter of grey and of heading (Explosive Knockback 0.2.0: +-0.03, +-12 degrees).</summary>
+        public const double GreyJitter = 0.03, JitterDeg = 12.0;
+        /// <summary>How long the column of an ordinary blast shows (Explosive Knockback 0.2.0: 12 s at power 1; here a
+        /// radius-4 blast), growing with the square root of the radius, never past MaxSeconds.</summary>
+        public const double BaseSeconds = 12.0, BaseRadius = 4.0, MinSeconds = 6.0, MaxSeconds = 40.0;
+        /// <summary>The upward roll and the most the wind leans it (screen units per second): a full wind adds as much
+        /// sideways drift as the column's own rise, and its north-south part half as much, so it always rolls upward.</summary>
+        public const double Rise = 0.5, Lean = 0.5;
+        /// <summary>The game's WindSpeed at which the lean is full (it runs about 0 to 2).</summary>
+        public const double FullWind = 2.0;
+        /// <summary>AltitudeLayer ordinals (RimWorld 1.6/1.7 enum): MoteOverhead (vanilla Smoke fleck) and Skyfaller (pawn and
+        /// thing flyers).</summary>
+        public const int PuffLayerOrdinal = 28, FlightLayerOrdinal = 30;
+        /// <summary>The most opaque the painted blast smoke may get: half its contrast still shows a thing flying through it.
+        /// RM_SmokePaint.MaxAlphaOf(Blast) holds it.</summary>
+        public const double FlightSightAlpha = 0.5;
+
+        public static int PuffCount(double radius) =>
+            radius <= 0 ? 0 : Math.Max(MinPuffs, Math.Min(MaxPuffs, (int)Math.Round(3.0 * Math.Sqrt(radius))));
+
+        public static double Seconds(double radius) =>
+            radius <= 0 ? 0 : Math.Max(MinSeconds, Math.Min(MaxSeconds, BaseSeconds * Math.Sqrt(radius / BaseRadius)));
+
+        /// <summary>The puffs of a blast of `radius` in a wind of (windVx, windVz) (the game's wind vector, the way the air
+        /// moves), roofed or open, from `seed` (the same blast plans the same column).</summary>
+        public static List<BlastSmokePuff> Plan(double radius, double windVx, double windVz, bool roofed, int seed)
+        {
+            var puffs = new List<BlastSmokePuff>();
+            int n = PuffCount(radius);
+            if (n == 0) return puffs;
+            var rng = new Random(seed);
+            double Range(double a, double b) => a + (b - a) * rng.NextDouble();
+            double speed = Math.Sqrt(windVx * windVx + windVz * windVz);
+            double w01 = roofed ? 0.0 : Math.Min(1.0, speed / FullWind);
+            double ux = speed > 1e-9 ? windVx / speed : 0.0, uz = speed > 1e-9 ? windVz / speed : 0.0;
+            double vx = Lean * w01 * ux, vz = Rise + 0.5 * Lean * w01 * uz;
+            double heading = Math.Atan2(vx, vz) * 180.0 / Math.PI;
+            double seconds = Seconds(radius);
+            double spread = Math.Max(0.6, radius * 0.45);
+            double size = Math.Sqrt(Math.Max(1.0, seconds / BaseSeconds));
+            for (int i = 0; i < n; i++)
+            {
+                double t = n > 1 ? i / (double)(n - 1) : 0.0;
+                double a = Range(0, 2 * Math.PI), d = spread * Math.Sqrt(rng.NextDouble());
+                puffs.Add(new BlastSmokePuff
+                {
+                    OffsetX = d * Math.Cos(a),
+                    OffsetZ = d * Math.Sin(a),
+                    Scale = Range(1.4, 2.4) * size,
+                    VelocityAngleDeg = heading + Range(-JitterDeg, JitterDeg),
+                    Speed = Range(0.25, 0.55) + 0.5 * w01,
+                    Grey = Math.Max(0.0, Math.Min(1.0, RootGrey + (TopGrey - RootGrey) * t + Range(-GreyJitter, GreyJitter))),
+                    Alpha = Range(0.75, 0.95),
+                    Seconds = seconds * Range(0.75, 1.0),
+                    RotationDeg = Range(0, 360),
+                    RotationRateDeg = 0.0,          // it never spins (his words, Explosive Knockback 0.2.0)
+                });
+            }
+            return puffs;
+        }
+    }
 }

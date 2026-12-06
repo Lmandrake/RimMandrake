@@ -8,6 +8,7 @@ using System;
 using System.Collections.Generic;
 using HarmonyLib;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace RimMandrake.Ignition
@@ -67,7 +68,9 @@ namespace RimMandrake.Ignition
                 if (RM_BlastAftermathKernel.Ignites(bc.Strength, fuel) && TryIgnite(c, "hot_blast"))
                     blastLitTick[i] = t;
             }
+            LaySoot(reach);
             LoftBlastSmoke(n, t);
+            ShowBlastSmoke(n);
             return true;
         }
 
@@ -134,6 +137,33 @@ namespace RimMandrake.Ignition
                 AmountPerStep = RM_BlastAftermathKernel.LingerMass(n.Radius), Cells = new List<IntVec3> { n.Center },
             });
             blastLingers.Add(id, n.Center.x, n.Center.z, n.Radius, t + RM_BlastAftermathKernel.LingerSteps * IgnitionMath.AirStepTicks);
+        }
+
+        /// <summary>The blast smoke's look (bar blast_show_smoke): the rising, non-spinning column RM_BlastSmokeShow.Plan
+        /// gives, drawn as vanilla Smoke flecks (MoteOverhead, beneath thrown pawns and goods). Drawn only on the map in view
+        /// and near the camera: a fleck nobody sees costs frames. The wind is Ignition's direction at the centre at the
+        /// game's own wind speed (the plan's FullWind is in WindSpeed's units).</summary>
+        private void ShowBlastSmoke(BlastNotice n)
+        {
+            if (Find.CurrentMap != map || FleckDefOf.Smoke == null) return;
+            if (!Find.CameraDriver.CurrentViewRect.ExpandedBy((int)Math.Ceiling(n.Radius) + 4).Contains(n.Center)) return;
+            WindSample w = WindAt(n.Center);
+            double ws = map.windManager.WindSpeed;
+            double vx = w.Strength > 1e-9 ? w.Vx / w.Strength * ws : 0.0, vz = w.Strength > 1e-9 ? w.Vy / w.Strength * ws : 0.0;
+            Vector3 root = n.Center.ToVector3Shifted();
+            int seed = Gen.HashCombineInt(n.Id?.GetHashCode() ?? 0, n.Center.GetHashCode());
+            foreach (BlastSmokePuff p in RM_BlastSmokeShow.Plan(n.Radius, vx, vz, map.roofGrid.Roofed(n.Center), seed))
+            {
+                FleckCreationData d = FleckMaker.GetDataStatic(root + new Vector3((float)p.OffsetX, 0f, (float)p.OffsetZ), map,
+                    FleckDefOf.Smoke, (float)p.Scale);
+                d.rotation = (float)p.RotationDeg;
+                d.rotationRate = (float)p.RotationRateDeg;
+                d.velocityAngle = (float)p.VelocityAngleDeg;
+                d.velocitySpeed = (float)p.Speed;
+                d.solidTimeOverride = Math.Max(0.5f, (float)p.Seconds - FleckDefOf.Smoke.fadeInTime - FleckDefOf.Smoke.fadeOutTime);
+                d.instanceColor = new Color((float)p.Grey, (float)p.Grey, (float)p.Grey, (float)p.Alpha);
+                map.flecks.CreateFleck(d);
+            }
         }
 
         /// <summary>The load-replay stand-in: send the last handled hot notice again with its own identity.</summary>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Ignition 0.2.0: the two soot colours a hot blast lays on paintable buildings (Building.ChangePaint) and built floors
+     (TerrainGrid.SetTerrainColor) (bar blast_show_soot_on_things; RM_SootKernel.SmudgedColor and CharredColor). Misc, so
+     they stay off the player's paint list. Charred takes the values of Pyrelands' RM_FE_Charred, the one charred colour
+     Explosive Knockback 0.2.0's soot showed; the smudge at the blast's edge is half way from it to a mid grey (128). -->
+<Defs>
+  <ColorDef>
+    <defName>RM_IgnitionSoot_Charred</defName>
+    <label>soot-charred</label>
+    <color>(58, 52, 49)</color>
+    <colorType>Misc</colorType>
+  </ColorDef>
+  <ColorDef>
+    <defName>RM_IgnitionSoot_Smudged</defName>
+    <label>soot-smudged</label>
+    <color>(93, 90, 88)</color>
+    <colorType>Misc</colorType>
+  </ColorDef>
+</Defs>

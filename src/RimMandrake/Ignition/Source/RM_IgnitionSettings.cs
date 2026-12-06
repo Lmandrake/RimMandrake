@@ -26,6 +26,8 @@ namespace RimMandrake.Ignition
         public static bool ashEnabled = true;
         public static bool redSunEnabled = true;
         public static bool shimmerEnabled = true;
+        public static bool sootEnabled = true;
+        public static bool ashStormEnabled = true;
 
         // Tuning controls — defaults equal shipped behaviour.
         public static float windStrengthScale = 1.0f;
@@ -53,6 +55,8 @@ namespace RimMandrake.Ignition
                 AshEnabled = ashEnabled,
                 RedSunEnabled = redSunEnabled,
                 ShimmerEnabled = shimmerEnabled,
+                SootEnabled = sootEnabled,
+                AshStormEnabled = ashStormEnabled,
                 WindStrengthScale = windStrengthScale,
                 PrevailingBearingOverrideEnabled = prevailingBearingOverrideEnabled,
                 PrevailingBearingDegrees = prevailingBearingDegrees,
@@ -79,6 +83,8 @@ namespace RimMandrake.Ignition
             Scribe_Values.Look(ref ashEnabled, "ashEnabled", true);
             Scribe_Values.Look(ref redSunEnabled, "redSunEnabled", true);
             Scribe_Values.Look(ref shimmerEnabled, "shimmerEnabled", true);
+            Scribe_Values.Look(ref sootEnabled, "sootEnabled", true);
+            Scribe_Values.Look(ref ashStormEnabled, "ashStormEnabled", true);
 
             Scribe_Values.Look(ref windStrengthScale, "windStrengthScale", 1.0f);
             Scribe_Values.Look(ref prevailingBearingOverrideEnabled, "prevailingBearingOverrideEnabled", false);
@@ -212,13 +218,17 @@ namespace RimMandrake.Ignition
 
             if (Group(list, "Blasts, Ash and Atmosphere", RimMandrake.Shared.SettingScope.Now, new[]
             {
-                "blastAftermathEnabled", "ashEnabled", "redSunEnabled", "shimmerEnabled", "shimmerStrength",
+                "blastAftermathEnabled", "sootEnabled", "ashEnabled", "ashStormEnabled", "redSunEnabled", "shimmerEnabled", "shimmerStrength",
             }))
             {
                 list.CheckboxLabeled("Blast aftermath (lingering smoke, soot and ignition)", ref blastAftermathEnabled,
                     "Hot blasts leave air-path smoke, optional soot and exposed fuel ignition. Off: vanilla blast aftermath.");
+                list.CheckboxLabeled("Soot on walls, floors, furniture and pawns", ref sootEnabled,
+                    "A hot blast blackens the walls, doors, furniture and built floors near it (they take back their paint when it wears off) and the people and animals it catches (it wears off and washes off in rain or water; it does no harm). Off: no new soot.");
                 list.CheckboxLabeled("Ash drift and supply burial", ref ashEnabled,
                     "Declared ash storms deposit ash depth and bury loose exposed items via Moving Dunes. Off: stops new fall while keeping buried payloads recoverable.");
+                list.CheckboxLabeled("Ash storm (ash fall in a hard wind)", ref ashStormEnabled,
+                    "An ash fall in a hard wind drives ash across the map in sheets and buries open paths and loose supplies faster; roofed ground stays clear. Off: an ash fall lays its ash the same in any wind.");
                 list.CheckboxLabeled("Red sun optical tint", ref redSunEnabled,
                     "Warms sky, sunlight and lit water toward amber and red under thick smoke. Off: standard sky palette.");
                 list.CheckboxLabeled("Local heat shimmer", ref shimmerEnabled,

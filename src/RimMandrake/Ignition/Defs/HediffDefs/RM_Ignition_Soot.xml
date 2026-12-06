@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Ignition 0.2.0: soot on pawns (bar blast_show_soot_on_pawns; moved in from Explosive Knockback 0.2.0's RM_KnockbackSoot).
+     A look only: no stage, no stat, no thought. A person or animal caught near a hot blast is smudged black over body and
+     head; it wears off in a day or so (Game/Soot.cs sets the span from RM_PawnSootKernel.Span) and washes off in rain or
+     water (RM_HediffComp_IgnitionSootWashes). The overlay is drawn as vanilla firefoam is: a PawnOverlayDrawer masked by the
+     body and head textures, with vanilla's firefoam textures tinted soot-black (RM_PawnSootDrawer), on render nodes this
+     hediff carries, as Anomaly's shambler wounds do. SelfTest/SootTests.cs (soot/pawn_soot_harms_nobody) reads this file. -->
+<Defs>
+  <HediffDef>
+    <defName>RM_IgnitionSoot</defName>
+    <label>sooted</label>
+    <description>Black soot from a blast, smeared over skin, fur and clothes. It does no harm; it wears off in a day or so and washes off in rain or water.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.55, 0.55, 0.55)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <makesSickThought>false</makesSickThought>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000~90000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+      <li Class="RimMandrake.Ignition.RM_HediffCompProperties_IgnitionSootWashes" />
+    </comps>
+    <renderNodeProperties>
+      <li Class="PawnRenderNodeProperties_Overlay">
+        <debugLabel>Blast soot</debugLabel>
+        <workerClass>RimMandrake.Ignition.RM_PawnRenderNodeWorker_OverlaySoot</workerClass>
+        <overlayLayer>Body</overlayLayer>
+        <baseLayer>41</baseLayer>
+        <pawnType>HumanlikeOnly</pawnType>
+        <parentTagDef>Body</parentTagDef>
+      </li>
+      <li Class="PawnRenderNodeProperties_Overlay">
+        <debugLabel>Blast soot (head)</debugLabel>
+        <workerClass>RimMandrake.Ignition.RM_PawnRenderNodeWorker_OverlaySoot</workerClass>
+        <overlayLayer>Head</overlayLayer>
+        <baseLayer>86</baseLayer>
+        <pawnType>HumanlikeOnly</pawnType>
+        <parentTagDef>Head</parentTagDef>
+      </li>
+      <li>
+        <debugLabel>Blast soot</debugLabel>
+        <nodeClass>PawnRenderNode_AnimalPart</nodeClass>
+        <workerClass>RimMandrake.Ignition.RM_PawnRenderNodeWorker_OverlaySoot</workerClass>
+        <overlayLayer>Body</overlayLayer>
+        <useGraphic>false</useGraphic>
+        <baseLayer>11</baseLayer>
+        <pawnType>NonHumanlikeOnly</pawnType>
+      </li>
+    </renderNodeProperties>
+  </HediffDef>
+</Defs>

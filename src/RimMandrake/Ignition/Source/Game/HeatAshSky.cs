@@ -39,6 +39,14 @@ namespace RimMandrake.Ignition
         }
     }
 
+    /// <summary>The ash contract (AshAndBurn) for a weather: a WeatherDef that carries this extension is a map-wide ash fall
+    /// of `amount` while it holds, and an ash storm in a hard wind (bar ash_storm). The weather's own mod declares it (its
+    /// li guarded MayRequire="mandrake.rm.ignition"); Ignition names no other mod's weather.</summary>
+    public class RM_IgnitionWeatherAsh : DefModExtension
+    {
+        public float amount = 1f;
+    }
+
     public partial class RM_IgnitionMapComponent
     {
         public const int HeatStepTicks = 60;
@@ -211,8 +219,8 @@ namespace RimMandrake.Ignition
         public const double AshPlumePerStep = 0.1;
         /// <summary>A declared ash storm lofts at one point in every AshStormSpacing x AshStormSpacing block of the map: dense
         /// enough to lie evenly once it drifts, sparse enough to cost one parcel per block per step.</summary>
-        public const int AshStormSpacing = 6;
-        public const double AshStormPerStep = 0.05;
+        public const int AshStormSpacing = RM_AshStormKernel.Spacing;
+        public const double AshStormPerStep = RM_AshStormKernel.PerStep;
         /// <summary>Ash at or above this depth shows as vanilla ash filth on the cell (the drift a player sees).</summary>
         public const float AshVisibleDepth = 0.03f;
 
@@ -268,15 +276,67 @@ namespace RimMandrake.Ignition
                 ash.Emit(f.Position.x, f.Position.z, AshPerSmoke * smoke);
             }
             var ended = new List<string>();
+            int step = t / IgnitionMath.AirStepTicks;
+            double wind = WeatherWind.Strength;
+            double mapWide = 0;
             foreach (DeclaredAshFall fall in ashFalls.Values)
             {
                 if (fall.UntilTick >= 0 && t >= fall.UntilTick) { ended.Add(fall.Id); continue; }
                 if (!fall.MapWide) { ash.Emit(fall.Cell.x, fall.Cell.z, AshPlumePerStep * fall.Amount); continue; }
-                for (int z = AshStormSpacing / 2; z < Height; z += AshStormSpacing)
-                    for (int x = AshStormSpacing / 2; x < Width; x += AshStormSpacing)
-                        ash.Emit(x, z, AshStormPerStep * fall.Amount);
+                RM_AshStormKernel.EmitFall(ash, Width, Height, fall.Amount, wind, S, step);
+                mapWide += fall.Amount;
             }
             foreach (string id in ended) ashFalls.Remove(id);
+            // a weather that declares its ash (RM_IgnitionWeatherAsh on its WeatherDef) is a map-wide fall while it holds
+            float weatherAsh = WeatherAshAmount();
+            if (weatherAsh > 0f)
+            {
+                RM_AshStormKernel.EmitFall(ash, Width, Height, weatherAsh, wind, S, step);
+                mapWide += weatherAsh;
+            }
+            ashStormNow = RM_AshStormKernel.IsStorm(mapWide > 0, wind, S);
+            ashStormAmount = mapWide;
+            if (ashStormNow) ShowAshStormSheets(step);
+        }
+
+        /// <summary>True while a map-wide ash fall blows in a hard wind (the sc_ash_storm reads).</summary>
+        public bool AshStormNow => ashStormNow;
+        private bool ashStormNow;
+        private double ashStormAmount;
+
+        /// <summary>The ash the map's weather declares now: the current weather's RM_IgnitionWeatherAsh amount, scaled by how
+        /// far the weather has come in (a weather fading in or out falls lighter).</summary>
+        private float WeatherAshAmount()
+        {
+            WeatherManager wm = map.weatherManager;
+            float a = wm.curWeather?.GetModExtension<RM_IgnitionWeatherAsh>()?.amount ?? 0f;
+            float b = wm.lastWeather?.GetModExtension<RM_IgnitionWeatherAsh>()?.amount ?? 0f;
+            float p = wm.TransitionLerpFactor;
+            return Mathf.Max(0f, Mathf.Lerp(b, a, p));
+        }
+
+        /// <summary>The storm's look: the sheets RM_AshStormKernel.Sheets gives for this air step, drawn as vanilla dust puffs
+        /// tinted ash-grey across the camera's view, blowing downwind. Drawn only on the map in view.</summary>
+        private void ShowAshStormSheets(int step)
+        {
+            if (Find.CurrentMap != map || FleckDefOf.DustPuffThick == null) return;
+            WindSample w = WeatherWind;
+            double len = Math.Sqrt(w.Vx * w.Vx + w.Vy * w.Vy);
+            if (len < 1e-9) return;
+            CellRect view = Find.CameraDriver.CurrentViewRect.ClipInsideMap(map);
+            if (view.Area <= 0) return;
+            foreach (AshSheet sh in RM_AshStormKernel.Sheets(true, w.Strength, ashStormAmount, w.Vx / len, w.Vy / len,
+                         Gen.HashCombineInt(step, map.uniqueID)))
+            {
+                var pos = new Vector3(view.minX + (float)sh.X01 * view.Width, 0f, view.minZ + (float)sh.Z01 * view.Height);
+                if (!pos.ToIntVec3().InBounds(map) || pos.ToIntVec3().Roofed(map)) continue;
+                FleckCreationData d = FleckMaker.GetDataStatic(pos, map, FleckDefOf.DustPuffThick, (float)sh.Scale);
+                d.velocityAngle = (float)(Math.Atan2(sh.Vx, sh.Vz) * 180.0 / Math.PI);
+                d.velocitySpeed = (float)Math.Sqrt(sh.Vx * sh.Vx + sh.Vz * sh.Vz);
+                d.rotationRate = 0f;
+                d.instanceColor = new Color(0.42f, 0.40f, 0.38f, (float)sh.Alpha);
+                map.flecks.CreateFleck(d);
+            }
         }
 
         /// <summary>The cell's ash just reached burial depth: its loose exposed supplies go under one ash cache of Moving

@@ -1,6 +1,6 @@
 // CLI entrypoint for RimMandrake: Ignition offline pure-C# kernel tests.
 // Usage:
-//   dotnet run --project RimMandrakeIgnition.SelfTest.csproj -c Release [-- --cases <dir>] [--only <suite>]
+//   dotnet run --project RimMandrakeIgnition.SelfTest.csproj -c Release [-- --cases <dir>] [--only <suite>] [--defs <Defs dir>]
 using System;
 using System.IO;
 
@@ -19,6 +19,8 @@ namespace RimMandrake.Ignition.SelfTest
                     caseDir = args[++i];
                 else if (args[i] == "--only" && i + 1 < args.Length)
                     only = args[++i].Trim().ToLowerInvariant();
+                else if (args[i] == "--defs" && i + 1 < args.Length)
+                    SootTests.DefsDir = args[++i];
             }
 
             if (!Directory.Exists(caseDir))
@@ -52,6 +54,9 @@ namespace RimMandrake.Ignition.SelfTest
             if (Run("smoke_flow")) SmokeFlowTests.Run(runner);
             if (Run("tar_mask")) TarMaskTests.Run(runner);
             if (Run("breathing_lane")) BreathingLaneTests.Run(runner);
+            if (Run("soot")) SootTests.Run(runner);
+            if (Run("blast_show")) BlastShowTests.Run(runner);
+            if (Run("ash_storm")) AshStormTests.Run(runner);
 
             int total = runner.Passed + runner.Failed;
             if (total == 0)

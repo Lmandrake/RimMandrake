@@ -1,0 +1,199 @@
+#!/usr/bin/env python3
+"""T_HANDOFF_CENSUS_OFFLINE (Ignition 0.2.0, bar each_effect_once): each shared effect has one producer, Ignition.
+
+Bar each_effect_once: "With Ignition beside Explosive Knockback and Pyrelands, the player sees each blast's smoke and soot
+once, one ash on burned ground, one lung condition on a colonist in smoke, one order to light a fire and one smoke column
+over a large fire."
+
+The census reads the shipped source and defs (no game). For each effect of design/specs/2026-12-05-ignition-handoffs/
+doubled_effects.md (and the two removals of the 0.2.0 scope) it checks:
+  - Ignition's producer is there (its marker is in the named Ignition file);
+  - no second producer is left: the other mod's marker is in NONE of that mod's files (a producer that moved to another
+    file of the same mod still counts; a producer counts as gone only when its marker is absent from the whole mod);
+  - each tenant's declaration to Ignition is there (the contract a tenant declares against, CLAUDE.md "A need that crosses
+    two mods has one contract and one home").
+Every open row names the version that closes it (contracts.md, the 0.2.0 scope card): Explosive Knockback 0.3.0,
+Pyrelands 0.3.0, or this Ignition version's own pass (Mandrake Patches "Set fire to", Environmental Hazards' column).
+
+It is red until those versions land, by design (VERSION.json: the tenants build after part one has green offline tests;
+the bar itself needs their removals). Exit: 0 every effect has one producer and every declaration is made; 1 an effect is
+doubled, missing or undeclared; 2 could not look (a mod folder this census reads is missing).
+
+    python3 src/RimMandrake/Ignition/selftest_handoff_census.py            # the census
+    python3 src/RimMandrake/Ignition/selftest_handoff_census.py --selftest # the census's own cases on a fake tree
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+MODS = HERE.parent          # src/RimMandrake
+SCAN_SUFFIXES = (".cs", ".xml")
+SKIP_PARTS = ("SelfTest", "SelfTestShow", "Scenario", "obj", "bin", "Assemblies")
+
+# (effect, Ignition's producer (file under Ignition, marker), other producers [(mod, marker, closes in)])
+EFFECTS = [
+    ("blast smoke",
+     ("Source/Game/Blast.cs", "ShowBlastSmoke(n);"),
+     [("ExplosiveKnockback", "RM_KnockbackBlastSmoke", "Explosive Knockback 0.3.0")]),
+    ("blast soot on walls, doors, furniture and floors",
+     ("Source/Game/Soot.cs", "b.ChangePaint(cd);"),
+     [("ExplosiveKnockback", "RM_MapComponent_Soot", "Explosive Knockback 0.3.0")]),
+    ("blast soot on pawns",
+     ("Defs/HediffDefs/RM_Ignition_Soot.xml", "<defName>RM_IgnitionSoot</defName>"),
+     [("ExplosiveKnockback", "<defName>RM_KnockbackSoot</defName>", "Explosive Knockback 0.3.0")]),
+    ("ash on burned ground",
+     ("Source/Game/HeatAshSky.cs", "ash.Step(ashDepth"),
+     [("Pyrelands", "class PyrelandsAsh", "Pyrelands 0.3.0")]),
+    ("lung condition from smoke",
+     ("Defs/HediffDefs/RM_Ignition_Hediffs.xml", "<defName>RM_SmokeInhalation</defName>"),
+     [("Pyrelands", "<defName>RM_FE_SmokeChoke</defName>", "Pyrelands 0.3.0")]),
+    ("order to light a fire",
+     ("Source/Game/FireOrders.cs", "class FloatMenuOptionProvider_RM_FireOrders"),
+     [("MandrakePatches", "static class LightOrder", "Ignition 0.2.0 (this pass: Mandrake Patches removes \"Set fire to\")")]),
+    ("smoke column over a large fire",
+     ("Source/Game/FireWeather.cs", "columnStrength"),
+     [("EnvironmentalHazards", "class RM_MapComponent_ThresholdSmokeColumn",
+       "Ignition 0.2.0 (this pass: Environmental Hazards removes its decorative smoke column)")]),
+]
+
+# (tenant mod, file under that mod, marker, what it declares, closes in)
+DECLARATIONS = [
+    ("Pyrelands", "Defs/WeatherDefs/AshFall.xml", "RimMandrake.Ignition.RM_IgnitionWeatherAsh",
+     "its Ash fall weather declares its ash to Ignition (the ash storm's real source)", "Pyrelands 0.3.0"),
+]
+
+
+def _files(mod_dir: Path):
+    for root, dirs, files in os.walk(mod_dir):
+        dirs[:] = [d for d in dirs if d not in SKIP_PARTS]
+        for f in files:
+            if f.endswith(SCAN_SUFFIXES):
+                yield Path(root) / f
+
+
+def _code(text: str) -> str:
+    """The text with // line comments and <!-- --> XML comments taken out: a marker in a comment is no producer."""
+    out = []
+    for line in text.splitlines():
+        out.append(line.split("//", 1)[0] if "//" in line and not line.lstrip().startswith("<") else line)
+    s = "\n".join(out)
+    while "<!--" in s:
+        a = s.index("<!--")
+        b = s.find("-->", a)
+        s = s[:a] + ("" if b < 0 else s[b + 3:])
+    return s
+
+
+def _holders(mod_dir: Path, marker: str) -> list[str]:
+    hits = []
+    for f in _files(mod_dir):
+        try:
+            if marker in _code(f.read_text(encoding="utf-8", errors="replace")):
+                hits.append(str(f.relative_to(mod_dir)))
+        except OSError:
+            continue
+    return hits
+
+
+def census(mods: Path = MODS) -> tuple[int, list[str]]:
+    lines: list[str] = []
+    bad = 0
+    ign = mods / "Ignition"
+    needed = {"Ignition"} | {m for _, _, others in EFFECTS for m, _, _ in others} | {d[0] for d in DECLARATIONS}
+    missing = sorted(m for m in needed if not (mods / m).is_dir())
+    if missing:
+        return 2, ["COULD NOT LOOK: mod folder(s) missing under %s: %s" % (mods, ", ".join(missing))]
+    for effect, (rel, marker), others in EFFECTS:
+        f = ign / rel
+        own = f.is_file() and marker in _code(f.read_text(encoding="utf-8", errors="replace"))
+        seconds = [(m, closes, _holders(mods / m, mk)) for m, mk, closes in others]
+        doubled = [(m, closes, h) for m, closes, h in seconds if h]
+        if own and not doubled:
+            lines.append("ONE      %s: Ignition (%s)" % (effect, rel))
+            continue
+        bad += 1
+        if not own:
+            lines.append("MISSING  %s: Ignition's producer is not in %s (marker %r)" % (effect, rel, marker))
+        for m, closes, h in doubled:
+            lines.append("DOUBLED  %s: a second producer in %s (%s); closes in %s" % (effect, m, ", ".join(h[:3]), closes))
+    for m, rel, marker, what, closes in DECLARATIONS:
+        f = mods / m / rel
+        ok = f.is_file() and marker in _code(f.read_text(encoding="utf-8", errors="replace"))
+        if ok:
+            lines.append("DECLARED %s: %s" % (m, what))
+        else:
+            bad += 1
+            lines.append("OWED     %s: %s (%s lacks %s); closes in %s" % (m, what, rel, marker, closes))
+    total = len(EFFECTS) + len(DECLARATIONS)
+    lines.append("HANDOFF_CENSUS: %s (%d of %d rows hold; %d effects, %d declarations)" % (
+        "PASS" if bad == 0 else "FAIL", total - bad, total, len(EFFECTS), len(DECLARATIONS)))
+    return (0 if bad == 0 else 1), lines
+
+
+def _selftest() -> int:
+    """The census on a fake tree: green when every producer is Ignition's alone and every declaration is made; red for a
+    second producer moved to another file, a missing Ignition producer, a missing declaration; a marker in a comment is no
+    producer; a missing mod folder is COULD NOT LOOK."""
+    fails = []
+
+    def build(root: Path, second: dict | None = None, drop_own: str | None = None, declare: bool = True) -> None:
+        for effect, (rel, marker), others in EFFECTS:
+            p = root / "Ignition" / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(marker if rel != drop_own else "")
+            for m, mk, _ in others:
+                (root / m / "Source").mkdir(parents=True, exist_ok=True)
+                (root / m / "Source" / "Other.cs").write_text("// %s gone\nclass Kept {}\n" % mk)
+        for m, rel, marker, _, _ in DECLARATIONS:
+            p = root / m / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text("<Defs><li Class=\"%s\" /></Defs>" % marker if declare else "<Defs/>")
+        for m, text in (second or {}).items():
+            (root / m / "Source" / "Moved").mkdir(parents=True, exist_ok=True)
+            (root / m / "Source" / "Moved" / "Elsewhere.cs").write_text(text)
+
+    def run(name, want, **kw):
+        with tempfile.TemporaryDirectory(prefix="handoff-census-") as tmp:
+            root = Path(tmp)
+            build(root, **kw)
+            rc, lines = census(root)
+            ok = rc == want
+            print("%s  %s (rc %d, want %d)" % ("ok  " if ok else "FAIL", name, rc, want))
+            if not ok:
+                fails.append(name)
+                print("\n".join("      " + x for x in lines))
+
+    run("one producer each, every declaration made: green", 0)
+    run("a second producer moved to another file of its mod: red", 1,
+        second={"ExplosiveKnockback": "public static FleckDef RM_KnockbackBlastSmoke;"})
+    run("Ignition's own producer missing: red", 1, drop_own="Source/Game/Soot.cs")
+    run("a tenant's declaration missing: red", 1, declare=False)
+    with tempfile.TemporaryDirectory(prefix="handoff-census-") as tmp:
+        rc, _ = census(Path(tmp))
+        ok = rc == 2
+        print("%s  a missing mod folder is could-not-look (rc %d)" % ("ok  " if ok else "FAIL", rc))
+        if not ok:
+            fails.append("could not look")
+    print("%d failure(s)" % len(fails))
+    return 1 if fails else 0
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--selftest", action="store_true", help="run the census's own cases on a fake tree")
+    ap.add_argument("--mods", default=str(MODS), help="the src/RimMandrake folder to read (default: this clone)")
+    args = ap.parse_args(argv)
+    if args.selftest:
+        return _selftest()
+    rc, lines = census(Path(args.mods))
+    print("\n".join(lines))
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main())

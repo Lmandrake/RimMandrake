@@ -213,7 +213,11 @@ def _run_csharp_harness(dotnet: str, only: str | None) -> tuple[bool, str]:
             shutil.copy(src, stage / "SelfTest" / "CaseTables" / src.name)
         csproj = _wsl_to_win(stage / "SelfTest" / "RimMandrakeIgnition.SelfTest.csproj")
         cases_arg = _wsl_to_win(stage / "SelfTest" / "CaseTables")
-        cmd = [dotnet, "run", "--project", csproj, "-c", "Release", "--", "--cases", cases_arg]
+        # the shipped Defs, staged beside the harness for the cases that read a shipped def (soot/pawn_soot_harms_nobody)
+        shutil.rmtree(stage / "Defs", ignore_errors=True)
+        shutil.copytree(HERE / "Defs", stage / "Defs")
+        cmd = [dotnet, "run", "--project", csproj, "-c", "Release", "--", "--cases", cases_arg,
+               "--defs", _wsl_to_win(stage / "Defs")]
         if only:
             cmd += ["--only", only]
         return run_step(f"csharp_kernels:{only}" if only else "csharp_kernels", cmd, cwd=REPO)
@@ -228,7 +232,7 @@ def _run_csharp_harness(dotnet: str, only: str | None) -> tuple[bool, str]:
         "-c",
         "Release",
         "--",
-    ] + extra
+    ] + extra + ["--defs", str(HERE / "Defs")]
     return run_step(f"csharp_kernels:{only}" if only else "csharp_kernels", cmd, cwd=REPO)
 
 

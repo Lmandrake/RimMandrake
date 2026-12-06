@@ -246,4 +246,91 @@ namespace RimMandrake.Ignition
             for (int i = 0; i < depth.Length; i++) if (depth[i] > 0f) cells.Add(i);
         }
     }
+
+    /// <summary>One sheet of storm ash the game draws: where it starts in the view (0..1 across, 0..1 up), how it moves
+    /// (screen units per second, the way the wind blows), its size and opacity.</summary>
+    public struct AshSheet
+    {
+        public double X01, Z01, Vx, Vz, Scale, Alpha;
+    }
+
+    /// <summary>The ash storm (Ignition 0.2.0, bar ash_storm): a rule, not a weather. A map-wide ash fall (a weather that
+    /// declares its ash to Ignition, or a declared fall) in a hard wind is a storm: it lofts StormLoft times the ash and
+    /// draws wind-driven sheets across the view. The wind carries the ash as it carries any ash (RM_AshKernel.Step), so a
+    /// storm piles it on the open ground downwind and roofed ground stays clear. Off (Ash storm): an ash fall lays
+    /// ordinary ash in any wind; off (Ash): nothing falls.</summary>
+    public static class RM_AshStormKernel
+    {
+        /// <summary>A map-wide fall lofts at one point in every Spacing x Spacing block of the map: dense enough to lie
+        /// evenly once it drifts, sparse enough to cost one parcel per block per step (Ignition 0.1.0's
+        /// RM_IgnitionMapComponent.AshStormSpacing).</summary>
+        public const int Spacing = 6;
+        /// <summary>Ash a map-wide fall lofts at each point per air step at amount 1 (Ignition 0.1.0's AshStormPerStep): an
+        /// open path buries in about six game hours, as Pyrelands' Ash fall did on its own (Pyrelands.xml: about 5 h).</summary>
+        public const double PerStep = 0.05;
+        /// <summary>A hard wind: Ignition's gust level (RM_WindLevels.Gust, about twice ordinary).</summary>
+        public const double HardWind = RM_WindLevels.Gust;
+        /// <summary>How much more ash a storm lofts: an open path buries in about one game hour of storm, so a player who
+        /// watches at speed 3 sees the yard go under in about twenty seconds (his words: "watch an ash storm bury everything
+        /// like snow").</summary>
+        public const double StormLoft = 4.0;
+        /// <summary>Storm sheets drawn per air step at a hard wind (more in harder wind, up to twice at a gale).</summary>
+        public const int SheetsAtHardWind = 4;
+        /// <summary>Screen speed of a sheet at a hard wind (cells per second), faster in harder wind.</summary>
+        public const double SheetSpeed = 3.0;
+
+        public static bool IsStorm(bool mapWideFall, double windStrength, RM_IgnitionSettingsData s) =>
+            mapWideFall && windStrength >= HardWind && (s == null || (s.AshEnabled && s.AshStormEnabled));
+
+        /// <summary>Loft air step `step` of a map-wide fall of `amount` into the ash kernel: ordinary ash, or a storm's. Each
+        /// step lofts from another point inside each block (a hash of the step and the block): from one fixed point per
+        /// block, a steady wind laid the ash in stripes along each point's lane and left the cells between them shallow
+        /// (AshStormTests ash_storm/buries_open_paths, 11 of 20 path cells unburied at a hard diagonal wind).</summary>
+        public static void EmitFall(RM_AshKernel ash, int width, int height, double amount, double windStrength, RM_IgnitionSettingsData s, int step)
+        {
+            if (ash == null || amount <= 0 || (s != null && !s.AshEnabled)) return;
+            double m = PerStep * amount * (IsStorm(true, windStrength, s) ? StormLoft : 1.0);
+            for (int z0 = 0; z0 < height; z0 += Spacing)
+                for (int x0 = 0; x0 < width; x0 += Spacing)
+                {
+                    uint h = Mix((uint)step * 0x9E3779B1u ^ (uint)(x0 * 73856093) ^ (uint)(z0 * 19349663));
+                    int x = Math.Min(width - 1, x0 + (int)(h % Spacing)), z = Math.Min(height - 1, z0 + (int)((h / Spacing) % Spacing));
+                    ash.Emit(x, z, m);
+                }
+        }
+
+        private static uint Mix(uint h)
+        {
+            h ^= h >> 16; h *= 0x7FEB352Du; h ^= h >> 15; h *= 0x846CA68Bu; h ^= h >> 16;
+            return h;
+        }
+
+        public static List<AshSheet> Sheets(bool storm, double windStrength, double amount) =>
+            Sheets(storm, windStrength, amount, 1.0, 0.0, 1);
+
+        /// <summary>The sheets one air step of a storm draws, blowing along the unit wind (ux, uz).</summary>
+        public static List<AshSheet> Sheets(bool storm, double windStrength, double amount, double ux, double uz, int seed)
+        {
+            var sheets = new List<AshSheet>();
+            if (!storm || amount <= 0) return sheets;
+            double hard = Math.Max(1.0, Math.Min(2.0, windStrength / HardWind));
+            int n = (int)Math.Round(SheetsAtHardWind * hard * Math.Min(2.0, amount));
+            double len = Math.Sqrt(ux * ux + uz * uz);
+            if (len < 1e-9) { ux = 1; uz = 0; len = 1; }
+            ux /= len; uz /= len;
+            var rng = new Random(seed);
+            for (int i = 0; i < n; i++)
+            {
+                double v = SheetSpeed * hard * (0.8 + 0.4 * rng.NextDouble());
+                double skew = (rng.NextDouble() - 0.5) * 0.3;          // a little scatter across the wind, never against it
+                sheets.Add(new AshSheet
+                {
+                    X01 = rng.NextDouble(), Z01 = rng.NextDouble(),
+                    Vx = v * (ux - skew * uz), Vz = v * (uz + skew * ux),
+                    Scale = 3.0 + 3.0 * rng.NextDouble(), Alpha = 0.35 + 0.25 * rng.NextDouble(),
+                });
+            }
+            return sheets;
+        }
+    }
 }

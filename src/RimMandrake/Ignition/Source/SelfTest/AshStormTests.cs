@@ -1,0 +1,165 @@
+// Offline tests of the ash storm rule (Ignition 0.2.0, bar ash_storm): "During an ash storm the player watches wind-driven
+// ash cross the map and bury open paths and loose supplies while roofed ground stays clear, and sweeps the paths and the
+// supplies clear after it." The storm is a rule, not a weather: a map-wide ash fall (a weather that declares its ash, or a
+// declared fall) in a hard wind. The game side (Game/HeatAshSky.cs) emits each map-wide fall through
+// RM_AshStormKernel.EmitFall, steps RM_AshKernel as for any ash, buries the cells it reports, and draws the storm's sheets
+// RM_AshStormKernel.Sheets gives. Each decision tested here is the shipped one. Range: wind 0 to a gale in eight
+// directions, amount 0.5 to 2, a 100 x 100 map with a roofed shed, rain and dry, settings on and off.
+using System;
+using System.Collections.Generic;
+
+namespace RimMandrake.Ignition.SelfTest
+{
+    internal static class AshStormTests
+    {
+        private const int W = 100, H = 100;
+        /// <summary>A roofed shed in the middle of the map (x 46..53, z 46..53).</summary>
+        private static bool Roofed(int x, int z) => x >= 46 && x <= 53 && z >= 46 && z <= 53;
+        private static bool Exposed(int x, int z) => !Roofed(x, z);
+
+        /// <summary>Runs a map-wide fall of `amount` for `steps` air steps under a steady wind; returns the steps at which each
+        /// cell first reached burial depth.</summary>
+        private static Dictionary<int, int> Storm(RM_AshKernel k, float[] d, double amount, WindSample wind, int steps,
+                                                  RM_IgnitionSettingsData s, double rain = 0, int stepBase = 0)
+        {
+            var buriedAt = new Dictionary<int, int>();
+            for (int i = 0; i < steps; i++)
+            {
+                RM_AshStormKernel.EmitFall(k, W, H, amount, wind.Strength, s, stepBase + i);
+                foreach (int c in k.Step(d, Exposed, (x, y) => wind, s.AshEnabled, rain))
+                    if (!buriedAt.ContainsKey(c)) buriedAt[c] = i + 1;
+            }
+            return buriedAt;
+        }
+
+        /// <summary>An open path near the map's middle, 35 cells or more from every edge (a gale carries most of its ash about
+        /// 26 cells before it lands, so a storm strips the upwind edge strip of a map) and clear of the shed (z 38, x 40..59).</summary>
+        private static IEnumerable<int> Path()
+        {
+            for (int x = 40; x < 60; x++) yield return 38 * W + x;
+        }
+
+        private static WindSample Wind(double strength, double bearing) => new WindSample(strength, bearing);
+
+        public static void Run(TestRunner t)
+        {
+            var on = new RM_IgnitionSettingsData();
+            t.RunCase("ash_storm/a_hard_wind_makes_the_fall_a_storm", () =>
+            {
+                TestRunner.AssertTrue(!RM_AshStormKernel.IsStorm(true, RM_WindLevels.Ordinary, on), "an ash fall in ordinary wind is no storm");
+                TestRunner.AssertTrue(RM_AshStormKernel.IsStorm(true, RM_AshStormKernel.HardWind, on), "an ash fall in a hard wind is a storm");
+                TestRunner.AssertTrue(!RM_AshStormKernel.IsStorm(false, RM_WindLevels.Gale, on), "a gale with no ash fall is no storm");
+                TestRunner.AssertTrue(!RM_AshStormKernel.IsStorm(true, RM_WindLevels.Gale, new RM_IgnitionSettingsData { AshStormEnabled = false }), "Ash storm off: no storm");
+                TestRunner.AssertTrue(!RM_AshStormKernel.IsStorm(true, RM_WindLevels.Gale, new RM_IgnitionSettingsData { AshEnabled = false }), "Ash off: no storm");
+            });
+            t.RunCase("ash_storm/buries_open_paths_where_calm_only_dusts", () =>
+            {
+                // one game hour of fall (60 air steps): calm air dusts the path, a storm buries it
+                int hour = 3600 / IgnitionMath.AirStepTicks;
+                var kc = new RM_AshKernel(W, H); var dc = new float[W * H];
+                Storm(kc, dc, 1.0, Wind(0, 0), hour, on);
+                int worstBuriedSteps = 0, cases = 0;
+                double calmMax = 0;
+                foreach (int i in Path()) calmMax = Math.Max(calmMax, dc[i]);
+                TestRunner.AssertTrue(calmMax > 0 && calmMax < RM_AshKernel.BuryDepth, $"an hour of fall in calm air only dusts the path (deepest {calmMax:F3}, burial {RM_AshKernel.BuryDepth})");
+                foreach (double strength in new[] { RM_AshStormKernel.HardWind, 12.0, RM_WindLevels.Gale })
+                    for (int k = 0; k < 8; k++)
+                    {
+                        cases++;
+                        var ks = new RM_AshKernel(W, H); var ds = new float[W * H];
+                        Dictionary<int, int> buried = Storm(ks, ds, 1.0, Wind(strength, k * 45.0), 2 * hour, on);
+                        int path = 0, late = 0;
+                        foreach (int i in Path())
+                        {
+                            path++;
+                            if (!buried.TryGetValue(i, out int at)) { late++; continue; }
+                            worstBuriedSteps = Math.Max(worstBuriedSteps, at);
+                        }
+                        TestRunner.AssertTrue(late == 0, $"wind {strength} toward {k * 45} deg: every open path cell is buried within two hours of storm ({late} of {path} not)");
+                    }
+                TestRunner.AssertTrue(worstBuriedSteps <= 2 * hour, $"storm burial within two game hours (slowest {worstBuriedSteps} steps)");
+                Console.WriteLine($"  ash_storm/buries_open_paths: {cases} storms, calm hour deepest {calmMax:F3} (burial {RM_AshKernel.BuryDepth}), slowest storm burial {worstBuriedSteps} air steps (limit {2 * hour})");
+            });
+            t.RunCase("ash_storm/roofed_ground_stays_clear", () =>
+            {
+                var k = new RM_AshKernel(W, H); var d = new float[W * H];
+                Dictionary<int, int> buried = Storm(k, d, 2.0, Wind(RM_WindLevels.Gale, 90), 240, on);
+                double roofMax = 0;
+                for (int z = 46; z <= 53; z++)
+                    for (int x = 46; x <= 53; x++) roofMax = Math.Max(roofMax, d[z * W + x]);
+                TestRunner.AssertEqual(0.0, roofMax, "no ash under the roof, even in a gale's storm");
+                foreach (int c in buried.Keys) TestRunner.AssertTrue(!Roofed(c % W, c / W), "nothing buried under the roof");
+                TestRunner.AssertTrue(buried.Count > 0, "the open ground around the shed is buried");
+            });
+            t.RunCase("ash_storm/wind_drives_the_ash_across_the_map", () =>
+            {
+                // the storm's sheets head downwind and only a storm draws them
+                TestRunner.AssertEqual(0, RM_AshStormKernel.Sheets(false, RM_WindLevels.Gale, 1.0).Count, "no storm, no sheets");
+                for (int k = 0; k < 8; k++)
+                {
+                    double bearing = k * 45.0;
+                    double vx = Math.Cos(bearing * Math.PI / 180.0), vz = Math.Sin(bearing * Math.PI / 180.0);
+                    List<AshSheet> sheets = RM_AshStormKernel.Sheets(true, RM_AshStormKernel.HardWind, 1.0, vx, vz, 7 + k);
+                    TestRunner.AssertTrue(sheets.Count > 0, $"a storm toward {bearing} deg draws sheets");
+                    foreach (AshSheet s in sheets)
+                    {
+                        double dot = s.Vx * vx + s.Vz * vz, speed = Math.Sqrt(s.Vx * s.Vx + s.Vz * s.Vz);
+                        TestRunner.AssertTrue(dot > 0.9 * speed, $"toward {bearing} deg: each sheet moves downwind");
+                    }
+                }
+                TestRunner.AssertTrue(RM_AshStormKernel.Sheets(true, RM_WindLevels.Gale, 1.0).Count > RM_AshStormKernel.Sheets(true, RM_AshStormKernel.HardWind, 1.0).Count,
+                    "a harder wind draws more sheets");
+                // and the ash itself is carried downwind: the upwind edge of the map takes less than the downwind edge
+                var ka = new RM_AshKernel(W, H); var da = new float[W * H];
+                Storm(ka, da, 1.0, Wind(RM_WindLevels.Gale, 0), 60, on);     // toward +x
+                double west = 0, east = 0;
+                for (int z = 5; z < 95; z++) { west += da[z * W + 1]; east += da[z * W + 96]; }
+                TestRunner.AssertTrue(east > 2 * west, $"the storm carries ash downwind: downwind edge {east:F2} vs upwind edge {west:F2}");
+            });
+            t.RunCase("ash_storm/survives_save_load_mid_storm", () =>
+            {
+                var a = new RM_AshKernel(W, H); var da = new float[W * H];
+                WindSample gale = Wind(RM_WindLevels.Gale, 30);
+                Storm(a, da, 1.0, gale, 40, on);
+                var b = new RM_AshKernel(W, H); var db = (float[])da.Clone();
+                b.LoadState(a.SaveState());
+                b.RebuildCells(db);
+                Dictionary<int, int> ba = Storm(a, da, 1.0, gale, 40, on, 0, 40), bb = Storm(b, db, 1.0, gale, 40, on, 0, 40);
+                for (int i = 0; i < da.Length; i++) TestRunner.AssertNear(da[i], db[i], 1e-6, $"cell {i} the same after a reload");
+                TestRunner.AssertEqual(ba.Count, bb.Count, "the same cells bury after a reload");
+            });
+            t.RunCase("ash_storm/sweeping_clears_the_paths_and_the_supplies", () =>
+            {
+                var k = new RM_AshKernel(W, H); var d = new float[W * H];
+                Dictionary<int, int> buried = Storm(k, d, 1.0, Wind(RM_WindLevels.Gale, 0), 120, on);
+                int cleared = 0;
+                foreach (int i in Path())
+                {
+                    TestRunner.AssertTrue(buried.ContainsKey(i), "the path was buried");
+                    TestRunner.AssertTrue(k.Sweep(d, i % W, i / W) >= RM_AshKernel.BuryDepth, "a sweep takes the deep ash off");
+                    TestRunner.AssertTrue(RM_AshKernel.ShouldReveal(d[i]), "the buried supplies show again");
+                    cleared++;
+                }
+                Console.WriteLine($"  ash_storm/sweeping: {cleared} path cells swept clear and revealed");
+            });
+            t.RunCase("ash_storm/off_falls_as_ordinary_ash", () =>
+            {
+                var off = new RM_IgnitionSettingsData { AshStormEnabled = false };
+                var k1 = new RM_AshKernel(W, H); var d1 = new float[W * H];
+                var k2 = new RM_AshKernel(W, H); var d2 = new float[W * H];
+                Storm(k1, d1, 1.0, Wind(RM_WindLevels.Gale, 0), 30, off);
+                Storm(k2, d2, 1.0, Wind(RM_WindLevels.Ordinary, 0), 30, on);
+                double s1 = 0, s2 = 0;
+                foreach (float v in d1) s1 += v;
+                foreach (float v in d2) s2 += v;
+                double r = s1 / Math.Max(1e-9, s2);
+                TestRunner.AssertTrue(r > 0.5 && r < 2.0, $"Ash storm off: a gale's fall lays ordinary amounts of ash ({s1:F2} vs {s2:F2})");
+                TestRunner.AssertEqual(0, RM_AshStormKernel.Sheets(RM_AshStormKernel.IsStorm(true, RM_WindLevels.Gale, off), RM_WindLevels.Gale, 1.0).Count, "and draws no storm sheets");
+                var kOff = new RM_AshKernel(W, H); var dOff = new float[W * H];
+                Storm(kOff, dOff, 1.0, Wind(RM_WindLevels.Gale, 0), 30, new RM_IgnitionSettingsData { AshEnabled = false });
+                double sOff = 0; foreach (float v in dOff) sOff += v;
+                TestRunner.AssertEqual(0.0, sOff, "Ash off: no fall at all");
+            });
+        }
+    }
+}

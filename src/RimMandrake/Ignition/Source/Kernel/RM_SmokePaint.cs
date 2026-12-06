@@ -51,9 +51,13 @@ namespace RimMandrake.Ignition
         }
 
         /// <summary>The most opaque one cloud of a material paints: a soot-black tar bank nearly hides the ground (its
-        /// darkness is what shows over dark rock); every other smoke stops at MaxAlpha. Never 1: the ground stays readable.</summary>
+        /// darkness is what shows over dark rock); every other smoke stops at MaxAlpha. Never 1: the ground stays readable.
+        /// Blast smoke stops at RM_BlastSmokeShow.FlightSightAlpha: drawn after the light over every layer, it must leave a
+        /// pawn or a thing thrown through it readable (bar blast_show_smoke).</summary>
         public static double MaxAlphaOf(int material) =>
-            material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar) ? 0.92 : MaxAlpha;
+            material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar) ? 0.92
+            : material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Blast) ? RM_BlastSmokeShow.FlightSightAlpha
+            : MaxAlpha;
 
         /// <summary>The opacity of one cell's cloud: 0 below IgnitionMath.VisibleThreshold, then maxAlpha * (1 - e^-(k d)),
         /// which still rises at a broad fire's densities (no flat top step).</summary>

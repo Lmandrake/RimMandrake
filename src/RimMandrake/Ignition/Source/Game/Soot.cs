@@ -1,0 +1,268 @@
+// Blast soot on things and on pawns (Ignition 0.2.0; bars blast_show_soot_on_things and blast_show_soot_on_pawns; moved in
+// from Explosive Knockback 0.2.0's RM_KnockbackSoot.cs). Each hot blast that SubmitBlast handles soots the paintable
+// buildings and built floors its air reaches (and the walls and shut doors beside them, on the side that faced it) through
+// the vanilla paint slot (Building.ChangePaint) and the terrain colour grid (TerrainGrid.SetTerrainColor), at the darkness
+// RM_SootKernel.Level gives; RM_SootBook remembers the paint each had and gives it back when the soot wears off, and a
+// colonist who removes the paint or repaints has cleared it. Living flesh pawns it reaches take the look-only hediff
+// RM_IgnitionSoot, drawn as vanilla firefoam is, tinted soot-black. Off (Soot or Blast aftermath): no new soot; soot
+// already laid keeps wearing off.
+using System.Collections.Generic;
+using System.Runtime.CompilerServices;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace RimMandrake.Ignition
+{
+    public partial class RM_IgnitionMapComponent
+    {
+        private RM_SootBook sootBook = new RM_SootBook();
+
+        /// <summary>Things and floor cells that wear blast soot now (the sc_blast reads).</summary>
+        public int SootedCount => sootBook.Count;
+
+        private static ColorDef SootColor(string name) => name == null ? null : DefDatabase<ColorDef>.GetNamedSilentFail(name);
+
+        private static string ThingKey(Building b) => "thing:" + b.Position.x + "," + b.Position.z + ":" + b.def.defName;
+        private static string FloorKey(IntVec3 c) => "floor:" + c.x + "," + c.z;
+
+        /// <summary>Soot the things, floors and pawns of a handled blast's reach.</summary>
+        private void LaySoot(List<BlastCell> reach)
+        {
+            if (!RM_SootKernel.Enabled(S) || reach == null || reach.Count == 0) return;
+            HediffDef pawnSoot = DefDatabase<HediffDef>.GetNamedSilentFail(RM_PawnSootKernel.HediffDefName);
+            foreach (BlastCell bc in RM_SootKernel.ThingCells(reach, Width, Height, (x, z) => gameMap.BlocksAir(new Cell2(x, z))))
+            {
+                var c = new IntVec3(bc.X, 0, bc.Y);
+                if (!c.InBounds(map)) continue;
+                SootLevel level = RM_SootKernel.Level(bc.Strength);
+                List<Thing> things = c.GetThingList(map);
+                for (int i = things.Count - 1; i >= 0; i--)
+                {
+                    Thing t = things[i];
+                    if (t is Building b
+                        && RM_SootKernel.ThingTakesSoot(b.def.building != null && b.def.building.paintable, b.Destroyed))
+                    {
+                        string paint = sootBook.Lay(ThingKey(b), false, b.PaintColorDef?.defName, level, RM_SootKernel.ThingSootTicks);
+                        ColorDef cd = SootColor(paint);
+                        if (cd != null) b.ChangePaint(cd);
+                    }
+                    else if (t is Pawn p && pawnSoot != null
+                             && RM_PawnSootKernel.Takes(bc.Strength, p.RaceProps != null && p.RaceProps.IsFlesh, p.Dead))
+                    {
+                        SootPawn(p, pawnSoot, bc.Strength);
+                    }
+                }
+                TerrainDef floor = map.terrainGrid.TerrainAt(c);
+                if (floor != null && RM_SootKernel.FloorTakesSoot(floor.IsFloor, floor.IsRoad, floor.IsWater))
+                {
+                    string paint = sootBook.Lay(FloorKey(c), true, map.terrainGrid.ColorAt(c)?.defName, level, RM_SootKernel.ThingSootTicks);
+                    ColorDef cd = SootColor(paint);
+                    if (cd != null) map.terrainGrid.SetTerrainColor(c, cd);
+                }
+            }
+        }
+
+        private static void SootPawn(Pawn pawn, HediffDef def, double strength)
+        {
+            Hediff h = pawn.health?.hediffSet?.GetFirstHediffOfDef(def);
+            bool fresh = h == null;
+            if (fresh) h = pawn.health?.AddHediff(def);
+            HediffComp_Disappears wear = (h as HediffWithComps)?.TryGetComp<HediffComp_Disappears>();
+            if (wear != null)
+            {
+                // a new blast renews the soot to the span of this blast's strength, never shorter than what is left
+                int span = RM_PawnSootKernel.Span(strength);
+                if (span > wear.ticksToDisappear)
+                {
+                    wear.disappearsAfterTicks = span;
+                    wear.ticksToDisappear = span;
+                }
+            }
+            if (fresh) RM_PawnSoot.DrawerFor(pawn).ClearCache();
+        }
+
+        /// <summary>The thing behind a book key, or null when it is gone.</summary>
+        private Building SootedBuilding(string key)
+        {
+            // "thing:x,z:defName"
+            string[] f = key.Substring(6).Split(':');
+            if (f.Length != 2) return null;
+            string[] xz = f[0].Split(',');
+            if (xz.Length != 2 || !int.TryParse(xz[0], out int x) || !int.TryParse(xz[1], out int z)) return null;
+            var c = new IntVec3(x, 0, z);
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(f[1]);
+            if (def == null || !c.InBounds(map)) return null;
+            return c.GetFirstThing(map, def) as Building;
+        }
+
+        private SootLook LookSooted(string key)
+        {
+            if (key.StartsWith("thing:"))
+            {
+                Building b = SootedBuilding(key);
+                return b == null || b.Destroyed || !b.Spawned ? new SootLook(false, null, false)
+                    : new SootLook(true, b.PaintColorDef?.defName, b.Position.Roofed(map));
+            }
+            string[] xz = key.Substring(6).Split(',');
+            if (xz.Length != 2 || !int.TryParse(xz[0], out int x) || !int.TryParse(xz[1], out int z)) return new SootLook(false, null, false);
+            var c = new IntVec3(x, 0, z);
+            return c.InBounds(map) ? new SootLook(true, map.terrainGrid.ColorAt(c)?.defName, c.Roofed(map)) : new SootLook(false, null, false);
+        }
+
+        private void TickSoot(int t)
+        {
+            if (sootBook.Count == 0 || t % RM_SootKernel.WeatherPassTicks != 0) return;
+            foreach (SootRestore r in sootBook.Weather(LookSooted, RM_SootKernel.WeatherPassTicks, map.weatherManager.RainRate))
+            {
+                ColorDef prev = SootColor(r.Paint);
+                if (!r.Floor)
+                {
+                    Building b = SootedBuilding(r.Key);
+                    if (b != null && !b.Destroyed) b.ChangePaint(prev);
+                }
+                else
+                {
+                    string[] xz = r.Key.Substring(6).Split(',');
+                    if (xz.Length == 2 && int.TryParse(xz[0], out int x) && int.TryParse(xz[1], out int z))
+                    {
+                        var c = new IntVec3(x, 0, z);
+                        if (c.InBounds(map)) map.terrainGrid.SetTerrainColor(c, prev);
+                    }
+                }
+            }
+        }
+
+        private void ExposeSoot()
+        {
+            List<string> rows = Scribe.mode == LoadSaveMode.Saving ? sootBook.SaveState() : null;
+            Scribe_Collections.Look(ref rows, "sootBook", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.LoadingVars)
+            {
+                sootBook = new RM_SootBook();
+                sootBook.LoadState(rows);
+            }
+        }
+    }
+
+    public static class RM_PawnSoot
+    {
+        private static readonly ConditionalWeakTable<Pawn, RM_PawnSootDrawer> drawers = new ConditionalWeakTable<Pawn, RM_PawnSootDrawer>();
+
+        public static RM_PawnSootDrawer DrawerFor(Pawn pawn) => drawers.GetValue(pawn, p => new RM_PawnSootDrawer(p));
+    }
+
+    public class RM_HediffCompProperties_IgnitionSootWashes : HediffCompProperties
+    {
+        public RM_HediffCompProperties_IgnitionSootWashes()
+        {
+            compClass = typeof(RM_HediffComp_IgnitionSootWashes);
+        }
+    }
+
+    /// <summary>Soot on a pawn washes off in rain (unroofed) or in water (RM_PawnSootKernel.Washes), checked at the game's
+    /// rare tick: the soot lasts a day, so a check every 250 ticks is far finer than a player sees it change.</summary>
+    public class RM_HediffComp_IgnitionSootWashes : HediffComp
+    {
+        private bool washed;
+
+        public override bool CompShouldRemove => washed || base.CompShouldRemove;
+
+        public override void CompPostTick(ref float severityAdjustment)
+        {
+            Pawn p = Pawn;
+            if (washed || p == null || !p.Spawned || !p.IsHashIntervalTick(GenTicks.TickRareInterval)) return;
+            Map map = p.Map;
+            TerrainDef t = p.Position.GetTerrain(map);
+            if (RM_PawnSootKernel.Washes(t != null && t.IsWater, map.weatherManager.RainRate, p.Position.Roofed(map))) washed = true;
+        }
+
+        public override void CompExposeData()
+        {
+            base.CompExposeData();
+            Scribe_Values.Look(ref washed, "washed");
+        }
+
+        public override void CompPostPostRemoved()
+        {
+            base.CompPostPostRemoved();
+            if (Pawn != null) RM_PawnSoot.DrawerFor(Pawn).ClearCache();
+        }
+    }
+
+    /// <summary>Draws a pawn's soot as vanilla PawnFirefoamDrawer draws foam: a tiled texture masked by the body or head
+    /// texture, so the soot lies on the pawn's own shape. The textures are vanilla's firefoam overlays, tinted soot-black
+    /// (no new art).</summary>
+    public class RM_PawnSootDrawer : PawnOverlayDrawer
+    {
+        // PawnFirefoamDrawer's own scale, tiling and textures (RimWorld 1.6/1.7 source)
+        private const float TextureScaleFactor = 2.8f;
+        private const float TextureTiles = 1.4f;
+        private static readonly string[] TexturePaths =
+        {
+            "Things/Pawn/Overlays/Firefoam/FireFoamOverlayA", "Things/Pawn/Overlays/Firefoam/FireFoamOverlayB",
+            "Things/Pawn/Overlays/Firefoam/FireFoamOverlayC", "Things/Pawn/Overlays/Firefoam/FireFoamOverlayD",
+        };
+        /// <summary>The soot tint: Ignition's charred soot colour (RM_IgnitionSoot_Charred, 58/52/49).</summary>
+        private static readonly Color SootTint = new Color(58f / 255f, 52f / 255f, 49f / 255f, 0.9f);
+
+        public RM_PawnSootDrawer(Pawn pawn) : base(pawn)
+        {
+        }
+
+        protected override void WriteCache(CacheKey key, PawnDrawParms parms, List<DrawCall> writeTarget)
+        {
+            Graphic graphic = key.layer == OverlayLayer.Body ? pawn.Drawer.renderer.BodyGraphic : pawn.Drawer.renderer.HeadGraphic;
+            if (graphic == null || key.bodyMesh == null) return;
+            Rot4 rot = key.pawnRot;
+            Rand.PushState(pawn.thingIDNumber * ((int)key.layer + 7));
+            try
+            {
+                bool flip = (graphic.EastFlipped && rot == Rot4.East) || (graphic.WestFlipped && rot == Rot4.West);
+                int tex = (Rand.Range(0, TexturePaths.Length) + rot.AsInt) % TexturePaths.Length;
+                Material baseMat = MaterialPool.MatFrom(TexturePaths[tex], ShaderDatabase.FirefoamOverlay, SootTint);
+                Mesh mesh = flip ? MeshPool.GridPlaneFlip(Vector2.one * 0.25f) : MeshPool.GridPlane(Vector2.one * 0.25f);
+                Vector3 size = key.bodyMesh.bounds.size;
+                float scale = size.magnitude * TextureScaleFactor;
+                Material mat = MaterialPool.MatFrom(new MaterialRequest
+                {
+                    maskTex = (Texture2D)graphic.MatAt(rot).mainTexture,
+                    mainTex = baseMat.mainTexture,
+                    color = SootTint,
+                    shader = baseMat.shader,
+                });
+                Vector3 offset = Rand.InsideUnitCircleVec3 * 2f;
+                Vector3 meshSize = mesh.bounds.size * scale;
+                writeTarget.Add(new DrawCall
+                {
+                    overlayMat = mat,
+                    matrix = Matrix4x4.Scale(Vector3.one * scale),
+                    overlayMesh = mesh,
+                    displayOverApparel = true,
+                    maskTexScale = new Vector4(meshSize.x / size.x, meshSize.z / size.z),
+                    mainTexScale = new Vector4(TextureTiles, TextureTiles, 1f, 1f),
+                    mainTexOffset = new Vector4(offset.x, offset.z),
+                });
+            }
+            finally
+            {
+                Rand.PopState();
+            }
+        }
+    }
+
+    /// <summary>The render node worker of the soot overlay (on the nodes HediffDef RM_IgnitionSoot carries).</summary>
+    public class RM_PawnRenderNodeWorker_OverlaySoot : PawnRenderNodeWorker_Overlay
+    {
+        private static HediffDef def;
+
+        protected override PawnOverlayDrawer OverlayDrawer(Pawn pawn) => RM_PawnSoot.DrawerFor(pawn);
+
+        public override bool CanDrawNow(PawnRenderNode node, PawnDrawParms parms)
+        {
+            if (def == null) def = DefDatabase<HediffDef>.GetNamedSilentFail(RM_PawnSootKernel.HediffDefName);
+            return base.CanDrawNow(node, parms) && parms.rotDrawMode == RotDrawMode.Fresh && def != null
+                && parms.pawn.health?.hediffSet?.HasHediff(def) == true;
+        }
+    }
+}

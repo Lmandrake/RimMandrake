@@ -31,6 +31,9 @@
     <Compile Include="SmokeFlowTests.cs" />
     <Compile Include="TarMaskTests.cs" />
     <Compile Include="BreathingLaneTests.cs" />
+    <Compile Include="SootTests.cs" />
+    <Compile Include="BlastShowTests.cs" />
+    <Compile Include="AshStormTests.cs" />
     <Compile Include="Program.cs" />
   </ItemGroup>
 </Project>

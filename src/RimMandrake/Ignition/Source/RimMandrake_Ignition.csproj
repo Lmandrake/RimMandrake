@@ -47,6 +47,7 @@
     <Compile Include="Kernel\RM_PlumeKernel.cs" />
     <Compile Include="Kernel\RM_RoomExchangeKernel.cs" />
     <Compile Include="Kernel\RM_SkyKernel.cs" />
+    <Compile Include="Kernel\RM_SootKernel.cs" />
     <Compile Include="Kernel\RM_WindKernel.cs" />
     <Compile Include="Game\Air.cs" />
     <Compile Include="Game\BurnRead.cs" />
@@ -71,6 +72,7 @@
     <Compile Include="Game\RM_GameIgnitionMap.cs" />
     <Compile Include="Game\RM_IgnitionMapComponent.cs" />
     <Compile Include="Game\RM_IgnitionSave.cs" />
+    <Compile Include="Game\Soot.cs" />
     <Compile Include="Game\Wind.cs" />
     <Compile Include="RM_IgnitionSettings.cs" />
     <Compile Include="RM_IgnitionMod.cs" />

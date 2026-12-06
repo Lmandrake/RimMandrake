@@ -28,8 +28,8 @@
         "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/dn_turning_wind.py --game <free game>",
         "ran": false,
         "entry_exists": true,
-        "offline_decision": "PASS",
-        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+        "offline_decision": "FAIL",
+        "why": "not runnable: page: 5 surface names not on runtime_surface.md: paintBlobMs, paintBlobVerts, paintFlowMs, paintFlowVerts, paintRebuilds"
       },
       "entry": "sc_turning_wind",
       "scenario": "dn_turning_wind"
@@ -59,8 +59,8 @@
         "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/dn_fire_edge.py --game <free game>",
         "ran": false,
         "entry_exists": true,
-        "offline_decision": "PASS",
-        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+        "offline_decision": "FAIL",
+        "why": "not runnable: page: 5 surface names not on runtime_surface.md: paintBlobMs, paintBlobVerts, paintFlowMs, paintFlowVerts, paintRebuilds"
       },
       "entry": "sc_fire_edge",
       "scenario": "dn_fire_edge"
@@ -90,8 +90,8 @@
         "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/dn_embers.py --game <free game>",
         "ran": false,
         "entry_exists": true,
-        "offline_decision": "PASS",
-        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+        "offline_decision": "FAIL",
+        "why": "not runnable: page: 5 surface names not on runtime_surface.md: paintBlobMs, paintBlobVerts, paintFlowMs, paintFlowVerts, paintRebuilds"
       },
       "entry": "sc_embers",
       "scenario": "dn_embers"
@@ -122,8 +122,8 @@
         "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/dn_fire_weather.py --game <free game>",
         "ran": false,
         "entry_exists": true,
-        "offline_decision": "PASS",
-        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+        "offline_decision": "FAIL",
+        "why": "not runnable: page: 5 surface names not on runtime_surface.md: paintBlobMs, paintBlobVerts, paintFlowMs, paintFlowVerts, paintRebuilds"
       },
       "entry": "sc_fire_weather",
       "scenario": "dn_fire_weather"
@@ -153,8 +153,8 @@
         "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/dn_steady_works.py --game <free game>",
         "ran": false,
         "entry_exists": true,
-        "offline_decision": "PASS",
-        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+        "offline_decision": "FAIL",
+        "why": "not runnable: page: 5 surface names not on runtime_surface.md: paintBlobMs, paintBlobVerts, paintFlowMs, paintFlowVerts, paintRebuilds"
       },
       "entry": "sc_fire_orders",
       "scenario": "dn_steady_works"
@@ -184,8 +184,8 @@
         "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/dn_steady_works.py --game <free game>",
         "ran": false,
         "entry_exists": true,
-        "offline_decision": "PASS",
-        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+        "offline_decision": "FAIL",
+        "why": "not runnable: page: 5 surface names not on runtime_surface.md: paintBlobMs, paintBlobVerts, paintFlowMs, paintFlowVerts, paintRebuilds"
       },
       "entry": "sc_hot_wall",
       "scenario": "dn_steady_works",
@@ -216,8 +216,8 @@
         "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/dn_turn_north.py --game <free game>",
         "ran": false,
         "entry_exists": true,
-        "offline_decision": "PASS",
-        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+        "offline_decision": "FAIL",
+        "why": "not runnable: page: 5 surface names not on runtime_surface.md: paintBlobMs, paintBlobVerts, paintFlowMs, paintFlowVerts, paintRebuilds"
       },
       "entry": "sc_plumes",
       "scenario": "dn_turn_north"
@@ -247,8 +247,8 @@
         "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/dn_calm_air.py --game <free game>",
         "ran": false,
         "entry_exists": true,
-        "offline_decision": "PASS",
-        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+        "offline_decision": "FAIL",
+        "why": "not runnable: page: 5 surface names not on runtime_surface.md: paintBlobMs, paintBlobVerts, paintFlowMs, paintFlowVerts, paintRebuilds"
       },
       "entry": "sc_shelter",
       "scenario": "dn_calm_air"
@@ -278,8 +278,8 @@
         "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/dn_calm_air.py --game <free game>",
         "ran": false,
         "entry_exists": true,
-        "offline_decision": "PASS",
-        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+        "offline_decision": "FAIL",
+        "why": "not runnable: page: 5 surface names not on runtime_surface.md: paintBlobMs, paintBlobVerts, paintFlowMs, paintFlowVerts, paintRebuilds"
       },
       "entry": "sc_breathing",
       "scenario": "dn_calm_air"
@@ -309,8 +309,8 @@
         "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/dn_calm_air.py --game <free game>",
         "ran": false,
         "entry_exists": true,
-        "offline_decision": "PASS",
-        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+        "offline_decision": "FAIL",
+        "why": "not runnable: page: 5 surface names not on runtime_surface.md: paintBlobMs, paintBlobVerts, paintFlowMs, paintFlowVerts, paintRebuilds"
       },
       "entry": "sc_cover",
       "scenario": "dn_calm_air"
@@ -340,8 +340,8 @@
         "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/dn_steady_works.py --game <free game>",
         "ran": false,
         "entry_exists": true,
-        "offline_decision": "PASS",
-        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+        "offline_decision": "FAIL",
+        "why": "not runnable: page: 5 surface names not on runtime_surface.md: paintBlobMs, paintBlobVerts, paintFlowMs, paintFlowVerts, paintRebuilds"
       },
       "entry": "sc_fan",
       "scenario": "dn_steady_works"
@@ -371,8 +371,8 @@
         "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/dn_steady_works.py --game <free game>",
         "ran": false,
         "entry_exists": true,
-        "offline_decision": "PASS",
-        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+        "offline_decision": "FAIL",
+        "why": "not runnable: page: 5 surface names not on runtime_surface.md: paintBlobMs, paintBlobVerts, paintFlowMs, paintFlowVerts, paintRebuilds"
       },
       "entry": "sc_blast",
       "scenario": "dn_steady_works",
@@ -403,8 +403,8 @@
         "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/dn_turn_north.py --game <free game>",
         "ran": false,
         "entry_exists": true,
-        "offline_decision": "PASS",
-        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+        "offline_decision": "FAIL",
+        "why": "not runnable: page: 5 surface names not on runtime_surface.md: paintBlobMs, paintBlobVerts, paintFlowMs, paintFlowVerts, paintRebuilds"
       },
       "entry": "sc_ash",
       "scenario": "dn_turn_north"
@@ -434,8 +434,8 @@
         "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/dn_steady_front.py --game <free game>",
         "ran": false,
         "entry_exists": true,
-        "offline_decision": "PASS",
-        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+        "offline_decision": "FAIL",
+        "why": "not runnable: page: 5 surface names not on runtime_surface.md: paintBlobMs, paintBlobVerts, paintFlowMs, paintFlowVerts, paintRebuilds"
       },
       "entry": "sc_black",
       "scenario": "dn_steady_front"
@@ -465,8 +465,8 @@
         "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/dn_red_sun.py --game <free game>",
         "ran": false,
         "entry_exists": true,
-        "offline_decision": "PASS",
-        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+        "offline_decision": "FAIL",
+        "why": "not runnable: page: 5 surface names not on runtime_surface.md: paintBlobMs, paintBlobVerts, paintFlowMs, paintFlowVerts, paintRebuilds"
       },
       "entry": "sc_red_sun",
       "scenario": "dn_red_sun"
@@ -496,8 +496,8 @@
         "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/dn_calm_air.py --game <free game>",
         "ran": false,
         "entry_exists": true,
-        "offline_decision": "PASS",
-        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+        "offline_decision": "FAIL",
+        "why": "not runnable: page: 5 surface names not on runtime_surface.md: paintBlobMs, paintBlobVerts, paintFlowMs, paintFlowVerts, paintRebuilds"
       },
       "entry": "sc_shimmer",
       "scenario": "dn_calm_air"
@@ -526,8 +526,8 @@
         "command": "python3 src/RimMandrake/Ignition/validation.py --scene sc_settings",
         "ran": false,
         "entry_exists": true,
-        "offline_decision": "PASS",
-        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+        "offline_decision": "FAIL",
+        "why": "not runnable: page: 5 surface names not on runtime_surface.md: paintBlobMs, paintBlobVerts, paintFlowMs, paintFlowVerts, paintRebuilds"
       },
       "entry": "sc_settings",
       "changed_in_0_2_0": "Stage 3: adds plain switches for Soot, Firefoam path, Fire sense, Meal before fire duty, Incoming fires, Ash storm, Fire-start mark, and the Fire pace slider."
@@ -557,8 +557,8 @@
         "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/dn_turn_north.py --game <free game>",
         "ran": false,
         "entry_exists": true,
-        "offline_decision": "PASS",
-        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+        "offline_decision": "FAIL",
+        "why": "not runnable: page: 5 surface names not on runtime_surface.md: paintBlobMs, paintBlobVerts, paintFlowMs, paintFlowVerts, paintRebuilds"
       },
       "entry": "sc_whole_fire",
       "scenario": "dn_turn_north"
@@ -632,16 +632,10 @@
       ],
       "runs_today": {
         "ran": true,
-        "rc": 0,
-        "seconds": 1.66,
-        "last": "SCENES: PASS (18 scenes read, 0 problems)",
-        "at": "2026-12-05T11:49:34Z",
-        "result": "PASS",
-        "build": "715e541e27f30776de5f",
-        "command": "python3 src/RimMandrake/Ignition/selftest_ignition_scenes.py",
-        "margins": []
-      },
-      "whole_why": "selftest_ignition_scenes.py reads every scenes/sc_*.py by glob (one module per scenes.json entry) and the dense dn_*.py modules; a scene added to the folder is in scope by its presence"
+        "rc": 1,
+        "result": "FAIL",
+        "last": "SCENES: FAIL (18 scenes read, 7 problems)"
+      }
     },
     "embers/broad_fire_throws_farther_in_held_gale": {
       "id": "embers/broad_fire_throws_farther_in_held_gale",
@@ -950,6 +944,8 @@
       "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only soot",
       "reads": [
         "src/RimMandrake/Ignition/Source/Kernel/RM_SootKernel.cs",
+        "src/RimMandrake/Ignition/Source/Kernel/RM_BlastKernel.cs",
+        "src/RimMandrake/Ignition/Defs/HediffDefs/RM_Ignition_Soot.xml",
         "src/RimMandrake/Ignition/Source/SelfTest/SootTests.cs"
       ],
       "observes": "Soot on a wall, a door, a table and a built floor cell: strongest at blast centre, persists until cleaned or repainted, and restores the prior paint on removal. Red first on 0.1.0 (no built-thing soot in Ignition).",
@@ -969,6 +965,8 @@
       "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only soot",
       "reads": [
         "src/RimMandrake/Ignition/Source/Kernel/RM_SootKernel.cs",
+        "src/RimMandrake/Ignition/Source/Kernel/RM_BlastKernel.cs",
+        "src/RimMandrake/Ignition/Defs/HediffDefs/RM_Ignition_Soot.xml",
         "src/RimMandrake/Ignition/Source/SelfTest/SootTests.cs"
       ],
       "observes": "Pawn soot store: applied to flesh pawns and animals in blast reach, zero health/mood harm, wears off over time and washes off faster in rain or water. Red first on 0.1.0 (no pawn soot store in Ignition).",
@@ -987,8 +985,18 @@
       "file": "src/RimMandrake/Ignition/selftest_handoff_census.py",
       "command": "python3 src/RimMandrake/Ignition/selftest_handoff_census.py",
       "reads": [
-        "design/concepts/Ignition/contracts.md",
-        "src/RimMandrake/Ignition/selftest_handoff_census.py"
+        "src/RimMandrake/Ignition/selftest_handoff_census.py",
+        "src/RimMandrake/Ignition/Source/Game/Blast.cs",
+        "src/RimMandrake/Ignition/Source/Game/Soot.cs",
+        "src/RimMandrake/Ignition/Defs/HediffDefs/RM_Ignition_Soot.xml",
+        "src/RimMandrake/Ignition/Source/Game/HeatAshSky.cs",
+        "src/RimMandrake/Ignition/Defs/HediffDefs/RM_Ignition_Hediffs.xml",
+        "src/RimMandrake/Ignition/Source/Game/FireOrders.cs",
+        "src/RimMandrake/Ignition/Source/Game/FireWeather.cs",
+        "src/RimMandrake/ExplosiveKnockback",
+        "src/RimMandrake/Pyrelands",
+        "src/RimMandrake/MandrakePatches",
+        "src/RimMandrake/EnvironmentalHazards"
       ],
       "observes": "Census check that Explosive Knockback and Pyrelands declare to Ignition, no second producer is registered for blast smoke, soot, ash or smoke lung harm, and MandrakePatches LightOrder and EnvironmentalHazards ThresholdSmokeColumn are removed. Red first on 0.1.0.",
       "new": true,
@@ -997,7 +1005,8 @@
       "runs_today": {
         "ran": false,
         "why": "named at 0.2.0 opening (2026-12-06); Stage 3 builds it and records it red first"
-      }
+      },
+      "whole_why": "A second producer counts as gone only when its marker is absent from every .cs and .xml file of that mod (outside its self-tests): a producer moved to another file of the same mod must still read DOUBLED. So the census reads the whole of Explosive Knockback, Pyrelands, Mandrake Patches and Environmental Hazards, and any change in them can change its verdict."
     },
     "sc_each_effect_once": {
       "id": "sc_each_effect_once",
@@ -1006,7 +1015,7 @@
       "stage": "6",
       "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__mandrake_rm_explosiveknockback__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Joint list with Ignition, Explosive Knockback and Baroque Biomes (Pyrelands) to prove each shared effect has one producer.",
-      "file": "src/RimMandrake/Ignition/scenes/sc_each_effect_once.py",
+      "file": "src/RimMandrake/Ignition/validation.py",
       "entry": "sc_each_effect_once",
       "entry_exists": false,
       "reads": [
@@ -1021,8 +1030,11 @@
       "built_in_stage": "3",
       "for_bar": "each_effect_once",
       "runs_today": {
+        "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/sc_each_effect_once.py --game <free game>",
         "ran": false,
-        "why": "named at 0.2.0 opening (2026-12-06); Stage 3 builds it and records it red first"
+        "entry_exists": false,
+        "offline_decision": "FAIL",
+        "why": "not runnable: no scene module src/RimMandrake/Ignition/scenes/sc_each_effect_once.py"
       }
     },
     "T_FOAM_PATH_GATE_OFFLINE": {
@@ -1051,7 +1063,7 @@
       "stage": "6",
       "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Ignition small list; verifies sprayer pathing through live fire with no Pyrelands item.",
-      "file": "src/RimMandrake/Ignition/scenes/sc_foam_path_through_fire.py",
+      "file": "src/RimMandrake/Ignition/validation.py",
       "entry": "sc_foam_path_through_fire",
       "entry_exists": false,
       "reads": [
@@ -1066,8 +1078,11 @@
       "built_in_stage": "3",
       "for_bar": "foam_path_through_fire",
       "runs_today": {
+        "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/sc_foam_path_through_fire.py --game <free game>",
         "ran": false,
-        "why": "named at 0.2.0 opening (2026-12-06); Stage 3 builds it and records it red first"
+        "entry_exists": false,
+        "offline_decision": "FAIL",
+        "why": "not runnable: no scene module src/RimMandrake/Ignition/scenes/sc_foam_path_through_fire.py"
       }
     },
     "T_FIRE_SENSE_OFFLINE": {
@@ -1096,7 +1111,7 @@
       "stage": "6",
       "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Ignition small list on ordinary soil grass.",
-      "file": "src/RimMandrake/Ignition/scenes/sc_fire_sense.py",
+      "file": "src/RimMandrake/Ignition/validation.py",
       "entry": "sc_fire_sense",
       "entry_exists": false,
       "reads": [
@@ -1111,8 +1126,11 @@
       "built_in_stage": "3",
       "for_bar": "fire_sense",
       "runs_today": {
+        "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/sc_fire_sense.py --game <free game>",
         "ran": false,
-        "why": "named at 0.2.0 opening (2026-12-06); Stage 3 builds it and records it red first"
+        "entry_exists": false,
+        "offline_decision": "FAIL",
+        "why": "not runnable: no scene module src/RimMandrake/Ignition/scenes/sc_fire_sense.py"
       }
     },
     "T_INCOMING_FIRE_UPWIND_OFFLINE": {
@@ -1141,7 +1159,7 @@
       "stage": "6",
       "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Ignition small list with turned wind and declared incoming-fire caller.",
-      "file": "src/RimMandrake/Ignition/scenes/sc_incoming_fire_upwind.py",
+      "file": "src/RimMandrake/Ignition/validation.py",
       "entry": "sc_incoming_fire_upwind",
       "entry_exists": false,
       "reads": [
@@ -1156,8 +1174,11 @@
       "built_in_stage": "3",
       "for_bar": "incoming_fire_from_upwind",
       "runs_today": {
+        "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/sc_incoming_fire_upwind.py --game <free game>",
         "ran": false,
-        "why": "named at 0.2.0 opening (2026-12-06); Stage 3 builds it and records it red first"
+        "entry_exists": false,
+        "offline_decision": "FAIL",
+        "why": "not runnable: no scene module src/RimMandrake/Ignition/scenes/sc_incoming_fire_upwind.py"
       }
     },
     "T_ASH_STORM_OFFLINE": {
@@ -1186,7 +1207,7 @@
       "stage": "6",
       "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Ignition small list with a real ash-fall weather.",
-      "file": "src/RimMandrake/Ignition/scenes/sc_ash_storm.py",
+      "file": "src/RimMandrake/Ignition/validation.py",
       "entry": "sc_ash_storm",
       "entry_exists": false,
       "reads": [
@@ -1201,8 +1222,11 @@
       "built_in_stage": "3",
       "for_bar": "ash_storm",
       "runs_today": {
+        "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/sc_ash_storm.py --game <free game>",
         "ran": false,
-        "why": "named at 0.2.0 opening (2026-12-06); Stage 3 builds it and records it red first"
+        "entry_exists": false,
+        "offline_decision": "FAIL",
+        "why": "not runnable: no scene module src/RimMandrake/Ignition/scenes/sc_ash_storm.py"
       }
     },
     "T_FIRE_START_MARK_OFFLINE": {
@@ -1231,7 +1255,7 @@
       "stage": "6",
       "tier": "mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
       "tier_reason": "Ignition small list.",
-      "file": "src/RimMandrake/Ignition/scenes/sc_fire_start_mark.py",
+      "file": "src/RimMandrake/Ignition/validation.py",
       "entry": "sc_fire_start_mark",
       "entry_exists": false,
       "reads": [
@@ -1246,8 +1270,11 @@
       "built_in_stage": "3",
       "for_bar": "fire_start_mark",
       "runs_today": {
+        "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/sc_fire_start_mark.py --game <free game>",
         "ran": false,
-        "why": "named at 0.2.0 opening (2026-12-06); Stage 3 builds it and records it red first"
+        "entry_exists": false,
+        "offline_decision": "FAIL",
+        "why": "not runnable: no scene module src/RimMandrake/Ignition/scenes/sc_fire_start_mark.py"
       }
     }
   },
@@ -1266,11 +1293,11 @@
         "T_SCENE_DECISIONS"
       ],
       "held": [],
-      "every_decider_runnable_today": true,
+      "every_decider_runnable_today": false,
       "any_test_runnable_today": true,
       "offline_decides": [],
       "offline_green_today": false,
-      "any_decider_runnable_today": true
+      "any_decider_runnable_today": false
     },
     {
       "id": "fire_edge",
@@ -1287,11 +1314,11 @@
         "T_SCENE_DECISIONS"
       ],
       "held": [],
-      "every_decider_runnable_today": true,
+      "every_decider_runnable_today": false,
       "any_test_runnable_today": true,
       "offline_decides": [],
       "offline_green_today": false,
-      "any_decider_runnable_today": true
+      "any_decider_runnable_today": false
     },
     {
       "id": "embers",
@@ -1309,7 +1336,7 @@
         "T_SCENE_DECISIONS"
       ],
       "held": [],
-      "every_decider_runnable_today": true,
+      "every_decider_runnable_today": false,
       "any_test_runnable_today": true,
       "offline_decides": [
         "embers/broad_fire_throws_farther_in_held_gale"
@@ -1331,11 +1358,11 @@
         "T_SCENE_DECISIONS"
       ],
       "held": [],
-      "every_decider_runnable_today": true,
+      "every_decider_runnable_today": false,
       "any_test_runnable_today": true,
       "offline_decides": [],
       "offline_green_today": false,
-      "any_decider_runnable_today": true
+      "any_decider_runnable_today": false
     },
     {
       "id": "fire_orders",
@@ -1351,11 +1378,11 @@
         "T_SCENE_DECISIONS"
       ],
       "held": [],
-      "every_decider_runnable_today": true,
+      "every_decider_runnable_today": false,
       "any_test_runnable_today": true,
       "offline_decides": [],
       "offline_green_today": false,
-      "any_decider_runnable_today": true
+      "any_decider_runnable_today": false
     },
     {
       "id": "hot_wall",
@@ -1371,11 +1398,11 @@
         "T_SCENE_DECISIONS"
       ],
       "held": [],
-      "every_decider_runnable_today": true,
+      "every_decider_runnable_today": false,
       "any_test_runnable_today": true,
       "offline_decides": [],
       "offline_green_today": false,
-      "any_decider_runnable_today": true
+      "any_decider_runnable_today": false
     },
     {
       "id": "plumes",
@@ -1401,11 +1428,11 @@
         "game_rules/hover_names_the_smoke_under_the_cursor"
       ],
       "held": [],
-      "every_decider_runnable_today": true,
+      "every_decider_runnable_today": false,
       "any_test_runnable_today": true,
       "offline_decides": [],
       "offline_green_today": false,
-      "any_decider_runnable_today": true
+      "any_decider_runnable_today": false
     },
     {
       "id": "shelter",
@@ -1422,11 +1449,11 @@
         "T_SCENE_DECISIONS"
       ],
       "held": [],
-      "every_decider_runnable_today": true,
+      "every_decider_runnable_today": false,
       "any_test_runnable_today": true,
       "offline_decides": [],
       "offline_green_today": false,
-      "any_decider_runnable_today": true
+      "any_decider_runnable_today": false
     },
     {
       "id": "breathing",
@@ -1442,11 +1469,11 @@
         "T_SCENE_DECISIONS"
       ],
       "held": [],
-      "every_decider_runnable_today": true,
+      "every_decider_runnable_today": false,
       "any_test_runnable_today": true,
       "offline_decides": [],
       "offline_green_today": false,
-      "any_decider_runnable_today": true
+      "any_decider_runnable_today": false
     },
     {
       "id": "cover",
@@ -1462,11 +1489,11 @@
         "T_SCENE_DECISIONS"
       ],
       "held": [],
-      "every_decider_runnable_today": true,
+      "every_decider_runnable_today": false,
       "any_test_runnable_today": true,
       "offline_decides": [],
       "offline_green_today": false,
-      "any_decider_runnable_today": true
+      "any_decider_runnable_today": false
     },
     {
       "id": "fan",
@@ -1482,11 +1509,11 @@
         "T_SCENE_DECISIONS"
       ],
       "held": [],
-      "every_decider_runnable_today": true,
+      "every_decider_runnable_today": false,
       "any_test_runnable_today": true,
       "offline_decides": [],
       "offline_green_today": false,
-      "any_decider_runnable_today": true
+      "any_decider_runnable_today": false
     },
     {
       "id": "blast",
@@ -1502,11 +1529,11 @@
         "T_SCENE_DECISIONS"
       ],
       "held": [],
-      "every_decider_runnable_today": true,
+      "every_decider_runnable_today": false,
       "any_test_runnable_today": true,
       "offline_decides": [],
       "offline_green_today": false,
-      "any_decider_runnable_today": true
+      "any_decider_runnable_today": false
     },
     {
       "id": "ash",
@@ -1522,11 +1549,11 @@
         "T_SCENE_DECISIONS"
       ],
       "held": [],
-      "every_decider_runnable_today": true,
+      "every_decider_runnable_today": false,
       "any_test_runnable_today": true,
       "offline_decides": [],
       "offline_green_today": false,
-      "any_decider_runnable_today": true
+      "any_decider_runnable_today": false
     },
     {
       "id": "black",
@@ -1543,7 +1570,7 @@
         "T_SCENE_DECISIONS"
       ],
       "held": [],
-      "every_decider_runnable_today": true,
+      "every_decider_runnable_today": false,
       "any_test_runnable_today": true,
       "offline_decides": [
         "black/smoke_retreat_never_ends_on_unsafe_black"
@@ -1565,11 +1592,11 @@
         "T_SCENE_DECISIONS"
       ],
       "held": [],
-      "every_decider_runnable_today": true,
+      "every_decider_runnable_today": false,
       "any_test_runnable_today": true,
       "offline_decides": [],
       "offline_green_today": false,
-      "any_decider_runnable_today": true
+      "any_decider_runnable_today": false
     },
     {
       "id": "shimmer",
@@ -1585,11 +1612,11 @@
         "T_SCENE_DECISIONS"
       ],
       "held": [],
-      "every_decider_runnable_today": true,
+      "every_decider_runnable_today": false,
       "any_test_runnable_today": true,
       "offline_decides": [],
       "offline_green_today": false,
-      "any_decider_runnable_today": true
+      "any_decider_runnable_today": false
     },
     {
       "id": "settings",
@@ -1605,11 +1632,11 @@
         "T_SCENE_DECISIONS"
       ],
       "held": [],
-      "every_decider_runnable_today": true,
+      "every_decider_runnable_today": false,
       "any_test_runnable_today": true,
       "offline_decides": [],
       "offline_green_today": false,
-      "any_decider_runnable_today": true
+      "any_decider_runnable_today": false
     },
     {
       "id": "whole_fire",
@@ -1625,11 +1652,11 @@
         "T_SCENE_DECISIONS"
       ],
       "held": [],
-      "every_decider_runnable_today": true,
+      "every_decider_runnable_today": false,
       "any_test_runnable_today": true,
       "offline_decides": [],
       "offline_green_today": false,
-      "any_decider_runnable_today": true
+      "any_decider_runnable_today": false
     },
     {
       "id": "blast_show_smoke",
@@ -1641,7 +1668,9 @@
         "T_BLAST_SHOW_SMOKE_OFFLINE",
         "sc_blast"
       ],
-      "supports": [],
+      "supports": [
+        "T_SCENE_DECISIONS"
+      ],
       "held": [],
       "offline_decides": [
         "T_BLAST_SHOW_SMOKE_OFFLINE"
@@ -1662,7 +1691,9 @@
         "T_SOOT_ON_THINGS_OFFLINE",
         "sc_blast"
       ],
-      "supports": [],
+      "supports": [
+        "T_SCENE_DECISIONS"
+      ],
       "held": [],
       "offline_decides": [
         "T_SOOT_ON_THINGS_OFFLINE"
@@ -1683,7 +1714,9 @@
         "T_SOOT_ON_PAWNS_OFFLINE",
         "sc_blast"
       ],
-      "supports": [],
+      "supports": [
+        "T_SCENE_DECISIONS"
+      ],
       "held": [],
       "offline_decides": [
         "T_SOOT_ON_PAWNS_OFFLINE"
@@ -1704,7 +1737,9 @@
         "T_HANDOFF_CENSUS_OFFLINE",
         "sc_each_effect_once"
       ],
-      "supports": [],
+      "supports": [
+        "T_SCENE_DECISIONS"
+      ],
       "held": [],
       "offline_decides": [
         "T_HANDOFF_CENSUS_OFFLINE"
@@ -1725,7 +1760,9 @@
         "T_FOAM_PATH_GATE_OFFLINE",
         "sc_foam_path_through_fire"
       ],
-      "supports": [],
+      "supports": [
+        "T_SCENE_DECISIONS"
+      ],
       "held": [],
       "offline_decides": [
         "T_FOAM_PATH_GATE_OFFLINE"
@@ -1746,7 +1783,9 @@
         "T_FIRE_SENSE_OFFLINE",
         "sc_fire_sense"
       ],
-      "supports": [],
+      "supports": [
+        "T_SCENE_DECISIONS"
+      ],
       "held": [],
       "offline_decides": [
         "T_FIRE_SENSE_OFFLINE"
@@ -1767,7 +1806,9 @@
         "T_INCOMING_FIRE_UPWIND_OFFLINE",
         "sc_incoming_fire_upwind"
       ],
-      "supports": [],
+      "supports": [
+        "T_SCENE_DECISIONS"
+      ],
       "held": [],
       "offline_decides": [
         "T_INCOMING_FIRE_UPWIND_OFFLINE"
@@ -1788,7 +1829,9 @@
         "T_ASH_STORM_OFFLINE",
         "sc_ash_storm"
       ],
-      "supports": [],
+      "supports": [
+        "T_SCENE_DECISIONS"
+      ],
       "held": [],
       "offline_decides": [
         "T_ASH_STORM_OFFLINE"
@@ -1809,7 +1852,9 @@
         "T_FIRE_START_MARK_OFFLINE",
         "sc_fire_start_mark"
       ],
-      "supports": [],
+      "supports": [
+        "T_SCENE_DECISIONS"
+      ],
       "held": [],
       "offline_decides": [
         "T_FIRE_START_MARK_OFFLINE"

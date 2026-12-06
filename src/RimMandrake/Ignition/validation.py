@@ -103,6 +103,8 @@ EXPECTED_FEATURE_TOGGLES = (
     "ashEnabled",
     "redSunEnabled",
     "shimmerEnabled",
+    "sootEnabled",
+    "ashStormEnabled",
 )
 
 CRITERIA = [

@@ -23,6 +23,9 @@ namespace RimMandrake.Ignition
         public bool AshEnabled = true;
         public bool RedSunEnabled = true;
         public bool ShimmerEnabled = true;
+        // Ignition 0.2.0 (VERSION.json mod_settings): soot on things and pawns after a blast; the ash storm rule.
+        public bool SootEnabled = true;
+        public bool AshStormEnabled = true;
 
         // Tuning controls (defaults equal the shipped behaviour).
         public float WindStrengthScale = 1.0f;
@@ -55,6 +58,8 @@ namespace RimMandrake.Ignition
                 AshEnabled = false,
                 RedSunEnabled = false,
                 ShimmerEnabled = false,
+                SootEnabled = false,
+                AshStormEnabled = false,
                 WindStrengthScale = 1.0f,
                 PrevailingBearingOverrideEnabled = false,
                 PrevailingBearingDegrees = 0.0f,
@@ -84,7 +89,9 @@ namespace RimMandrake.Ignition
                 || BlastAftermathEnabled
                 || AshEnabled
                 || RedSunEnabled
-                || ShimmerEnabled;
+                || ShimmerEnabled
+                || SootEnabled
+                || AshStormEnabled;
         }
     }
 }

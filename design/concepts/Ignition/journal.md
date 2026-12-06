@@ -161,3 +161,26 @@ gate signed the unchanged tree and sheet, and the launcher accepted Lock.
 - Was, "Stage now": - **Stage now:** Stage 2, preflight, since 2026-12-06 12:44 AM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** his next scope decision
 - Record: `version/stage_record.json`.
+
+### 2026-12-06 2:31 AM PST, Stage 3 checks built for 5 of the 9 new bars (by BENCH, RIMMANDRAKE_AUTOBUILD_IGNITION_TEN_BARS_LEFT)
+
+- blast_show_soot_on_things, blast_show_soot_on_pawns: new kernel RM_SootKernel (which things and floors a blast soots,
+  charred near the centre and smudged at the edge; walls and shut doors on the side that faced the blast; RM_SootBook gives
+  back the paint each had, and a colonist's removal or repaint clears it; pawn soot spans, washing in rain or water). Game
+  side Game/Soot.cs; HediffDef RM_IgnitionSoot (a look only) drawn with vanilla's firefoam overlays tinted soot-black (no
+  new art); ColorDefs RM_IgnitionSoot_Charred and _Smudged. Decider T_SOOT_ON_THINGS/PAWNS_OFFLINE (`--only soot`), red
+  first (no suite), 11/11 green; the zero-harm case reads the shipped HediffDef.
+- blast_show_smoke: RM_BlastSmokeShow plans a rising, non-spinning puff column, dark at the root and grey above, leaning
+  downwind outdoors only, gone within 40 s (Explosive Knockback 0.2.0's walked look); drawn as vanilla Smoke flecks
+  beneath the flyers' layer. Blast smoke's painted opacity is capped at 0.5 (RM_SmokePaint.MaxAlphaOf) so a thing thrown
+  through it stays readable. Decider T_BLAST_SHOW_SMOKE_OFFLINE (`--only blast_show`), 6/6 over 15,360 cases.
+- ash_storm: RM_AshStormKernel: a map-wide ash fall in a hard wind (Ignition's Gust level) lofts four times the ash and
+  draws downwind sheets; a weather declares its ash through the new DefModExtension RM_IgnitionWeatherAsh (Pyrelands' Ash
+  fall declares it at Pyrelands 0.3.0). Repair found by the test: a fall lofted from one fixed point per block laid
+  stripes in a steady wind; it now lofts from a point that moves each step. Decider T_ASH_STORM_OFFLINE (`--only
+  ash_storm`), 7/7.
+- each_effect_once: selftest_handoff_census.py, red today by design (Explosive Knockback 0.3.0 and Pyrelands 0.3.0 remove
+  their producers; this pass removes Mandrake Patches' "Set fire to" and Environmental Hazards' column); its own cases
+  (`--selftest`) go red and green both ways.
+- New switches Soot and Ash storm (plain on/off, default on). Remade runtime_surface.md (5 paint-cost names missing since
+  2026-12-04). Test-table reads corrected for the soot and census rows (bookkeeping; no bar changed).

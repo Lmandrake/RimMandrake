@@ -43,6 +43,11 @@ Conventions:
 | `gasMassOnMap` | float: the total transported gas mass on the map (a sealed outlet cannot make it vanish) |
 | `skyRedness` | float: 0 clear sky .. 1 full red, the tint the sky and lit water are drawn with now |
 | `palDensity` | float: the pall's cover of the map's sky on the light path now, 0 clear .. 1 a sky-wide opaque pall |
+| `paintRebuilds` | int: painted-smoke section rebuilds since load (cumulative) |
+| `paintBlobVerts` | int: cloud-quad vertices built in those rebuilds (cumulative) |
+| `paintFlowVerts` | int: flow-sheet vertices built in those rebuilds (cumulative) |
+| `paintBlobMs` | float: wall time of those rebuilds' cloud part, ms (cumulative) |
+| `paintFlowMs` | float: wall time of those rebuilds' flow-sheet part, ms (cumulative) |
 | `blastNotices` | int: deduplicated hot-blast notices handled since load (cumulative) |
 | `blastLitTick` | int[] map-sized: the tick a blast's hot air lit this cell, -1 never |
 | `sootDepth` | float[] map-sized: soot laid on the cell |
@@ -236,7 +241,7 @@ so a scene drives the mod with a placed thing and never with a live write (a tun
 | `RM_IgnitionFixture_ShadeCanopy` | a 5x5 canopy centred on its cell that registers its footprint as shaded through the light contract (Direct Sun 0 under it) while it stands; it lays no heat |
 | `RM_IgnitionFixture_HotGround` | a declared HeatSource (IgnitionLaw) of kind surface that makes the 3x3 ground centred on its cell a hot surface while it stands; no flame, no light, no smoke |
 | `RM_IgnitionFixture_HeatPulse` | a foreign declared HeatSource (IgnitionLaw) hot from placement to +2400, cold after |
-| `RM_IgnitionFixture_PallScript` | a declared SmokeSource of material Tar on its cell: no output +0..+900, low output +900..+2400, high output +2400..+4800, no output from +4800 (the pall disperses) |
+| `RM_IgnitionFixture_PallScript` | a declared Overhead SmokeSource of material Tar over 61 x 61 cells (centred), a broad pall aloft: no output +0..+900, low output +900..+2400, high output +2400..+4800, no output from +4800 (the pall disperses) |
 | `RM_IgnitionFixture_SmokyWeatherHeld` | registers the nominal smoky-weather trigger through the Fire Weather contract from placement and holds it while it stands; it lays no smoke |
 | `RM_IgnitionFixture_AshPlumeWhole` | registers a declared ash fall (AshAndBurn) from a point column at its own cell, from placement to +6000: the lofted ash drifts with the local wind and settles downwind; nothing after +6000 |
 | `RM_IgnitionFixture_RainWhole` | forces the map weather to vanilla Rain from placement to +4000 through the native weather decider (Ignition reads it as ordinary rain), then releases it |

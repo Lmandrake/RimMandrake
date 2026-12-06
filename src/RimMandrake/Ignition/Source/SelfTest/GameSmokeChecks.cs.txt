@@ -129,12 +129,14 @@ namespace RimMandrake.Ignition
         private void ExposeHeat() { }
         private void ExposeAsh() { }
         private void ExposeBlast() { }
+        private void ExposeSoot() { }
         private void TickWind(int t) { }
         private void TickFire(int t) { }
         private void TickAir(int t) { }
         private void TickHeat(int t) { }
         private void TickBlack(int t) { }
         private void TickBlast(int t) { }
+        private void TickSoot(int t) { }
         private void TickAsh(int t) { }
         private void TickSky(int t) { }
         public int skySteps; public float skyHeadSeen = -1f;

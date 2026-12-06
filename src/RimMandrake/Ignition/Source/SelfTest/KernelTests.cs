@@ -1367,6 +1367,8 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(defaults.AshEnabled, "AshEnabled default ON");
                 TestRunner.AssertTrue(defaults.RedSunEnabled, "RedSunEnabled default ON");
                 TestRunner.AssertTrue(defaults.ShimmerEnabled, "ShimmerEnabled default ON");
+                TestRunner.AssertTrue(defaults.SootEnabled, "SootEnabled default ON");
+                TestRunner.AssertTrue(defaults.AshStormEnabled, "AshStormEnabled default ON");
 
                 RM_IgnitionSettingsData allOff = RM_IgnitionSettingsData.AllOff();
                 TestRunner.AssertTrue(!allOff.AnyFeatureEnabled(), "AllOff must disable every toggle");
