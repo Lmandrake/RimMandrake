@@ -212,9 +212,9 @@ RIMMANDRAKE_BUILD_WRECKEDMACHINES_RULE_ROWS_LIFT_AND_OLD_SAVE and the component'
 on RIMMANDRAKE_AUTOBUILD_WRECKEDMACHINES_SEVEN_BARS_LEFT_RUN_TWO). The parts below are not built, and the exit tests pass
 without them because their scenes are written; those scenes fail in the game until the parts exist.
 
-- **`PlantLighterWrecked`**, a proof method that answers "REFUSED not built yet". It is not placement: it plants the control
-  row of `sc_three_looks_rows` (a Kludged level that draws the Wrecked picture in a lighter shade), so that scene's control
-  cannot pass before it is built.
+- Nothing. `PlantLighterWrecked`, the control row of `sc_three_looks_rows`, was built 2026-12-05 (run on
+  RIMMANDRAKE_AUTOBUILD_WRECKEDMACHINES_ONE_BARS_LEFT): the first spawned Kludged machine of the line draws the Wrecked
+  picture of its line in a lighter shade; its scene has not run on that build.
 
 Seen in the game on 2026-11-27, on ArchBig, tier `wreckedmachines_solo` (rows in
 `design/concepts/WreckedMachines/version/in_game/early_rows.jsonl`): the 20 lines load with no error; these scenes pass on a

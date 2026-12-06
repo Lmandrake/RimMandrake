@@ -1,5 +1,6 @@
 // The proof type (DESIGN.md "The proof type"; the contract is written above the scenes in validation.py). Every method is static,
-// takes string arguments only and returns text, one entry a line. It only reads: it changes nothing in the game.
+// takes string arguments only and returns text, one entry a line. It only reads: it changes nothing in the game, except
+// PlantLighterWrecked, which stages the control row of sc_three_looks_rows.
 // A thing argument is the thing's id text; the thing is found by the number at its end, so an id read before a repair still names
 // the machine after it (the swap keeps the thing id number).
 using System;
@@ -19,8 +20,6 @@ namespace RimMandrake.WreckedMachines
 {
     public static class RM_WreckedMachinesProof
     {
-        private const string NotBuilt = "REFUSED not built yet";
-
         private static string B(bool b) => b ? "true" : "false";
 
         private static string F(float f) => f.ToString("0.#####", CultureInfo.InvariantCulture);
@@ -131,7 +130,37 @@ namespace RimMandrake.WreckedMachines
             return "ROOM " + B(RM_WreckPlacer.InRuinRoom(map, new IntVec3(x, 0, z)));
         }
 
-        public static string PlantLighterWrecked(string line) => NotBuilt;
+        private static readonly HarmonyLib.AccessTools.FieldRef<Thing, Graphic> GraphicOf =
+            HarmonyLib.AccessTools.FieldRefAccess<Thing, Graphic>("graphicInt");
+
+        /// <summary>The control row of sc_three_looks_rows, and the one proof method that changes the game: the first spawned Kludged
+        /// machine of <paramref name="line"/> on the current map draws the Wrecked picture of its line in a lighter shade (its colour
+        /// times <see cref="PlantLighten"/>), so a reader who tells the levels apart must call that row not told apart. The thing,
+        /// its def and its level do not change; only its cached graphic (Thing.graphicInt, read by Thing.DefaultGraphic when the
+        /// thing has no style) is replaced, and the map mesh of its cell is redrawn. A reload, or a style on the thing, ends it.
+        /// -> "PLANTED &lt;Kludged def&gt; | thing &lt;id&gt; | drawn &lt;Wrecked texPath&gt;", or a REFUSED line that names why.</summary>
+        public static string PlantLighterWrecked(string line)
+        {
+            RM_MachineLineDef l = RM_MachineLines.ByKey(line?.Trim());
+            if (l == null) return "REFUSED no machine line " + (line ?? "");
+            if (l.kludged == null || l.wrecked?.graphicData == null) return "REFUSED line " + l.key + " has no Kludged def or no Wrecked picture";
+            Map map = Find.CurrentMap;
+            if (map == null) return "REFUSED no current map";
+            Thing k = map.listerThings.ThingsOfDef(l.kludged).FirstOrDefault(t => t.Spawned);
+            if (k == null) return "REFUSED no spawned " + l.kludged.defName + " on the current map";
+            if (k.StyleDef != null) return "REFUSED " + k.ThingID + " has a style, which draws over the planted picture";
+            GraphicData gd = l.wrecked.graphicData;
+            Graphic w = gd.Graphic;
+            Color c = gd.color;
+            Color lighter = new Color(c.r * PlantLighten, c.g * PlantLighten, c.b * PlantLighten, c.a);
+            GraphicOf(k) = w.GetColoredVersion(w.Shader, lighter, gd.colorTwo);
+            map.mapDrawer.MapMeshDirty(k.Position, MapMeshFlagDefOf.Things);
+            return "PLANTED " + l.kludged.defName + " | thing " + k.ThingID + " | drawn " + gd.texPath;
+        }
+
+        /// <summary>The planted row's shade: the Wrecked picture's colour times this. Not a tuning of the mod: the control only needs a
+        /// shade a reader can see differs from the Wrecked row beside it while it still reads as the Wrecked picture.</summary>
+        public const float PlantLighten = 1.35f;
 
         /// <summary>The applied work speed of a machine against its Original (1). A machine our speed postfix has seen answers the
         /// factor it applied; one it has not seen answers the ratio of its level; anything else answers 1.</summary>
