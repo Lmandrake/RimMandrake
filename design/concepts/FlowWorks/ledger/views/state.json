@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "85255ffb73dc9cd85f4a6838da5b169b7d819c4316b74a8f5686c341a35c1603",
+  "body_sha256": "7345bbea46f6bb22e0c8395e1ee89af7f4dc589bfb64cdb34caa0cd9f012e7b0",
   "reducer": 1,
   "shards": {
    "BACKFILL": 905362,
@@ -57,6 +57,7 @@
    "JUDGE.judge-1794849236": 35843,
    "JUDGE.judge-1795134433": 11686,
    "JUDGE.judge-1795794888": 4312,
+   "JUDGE.judge-1796584913": 5278,
    "STEWARD": 2597
   }
  },
@@ -1909,7 +1910,7 @@
     "ts": "2026-11-16T07:16:23Z"
    }
   },
-  "events": 2062,
+  "events": 2067,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -6132,6 +6133,22 @@
     "ts": "2026-11-20T02:54:49Z",
     "version": "0.1.0"
    },
+   "finding:RIMMANDRAKE_FIX_FLOWWORKS_FROZEN_FED_FOUNTAIN_DRAWS_DRY": {
+    "accept": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only FountainLook_frozen*: rc 0",
+    "bars": [
+     "fountain_liquid_reads_by_motion"
+    ],
+    "by": "JUDGE.judge-1796584913",
+    "claim": null,
+    "class": "problem",
+    "code_sha": null,
+    "proposed_fix": "src/RimMandrake/FlowWorks/Source/Machinery/Building_RM_Fountain.cs TickRare: lastSupplyRatio = RM_FountainLoopMath.LookSupplyRatio(loopState.Frozen, drawn, min(pumpOfferDl, prevSource)) (new helper in RM_FountainLoopMath.cs)",
+    "status": "open",
+    "tags": [],
+    "text": "A fed fountain below its liquid's freezing point shows nothing: StepCycle draws 0 when frozen, Building_RM_Fountain stores that draw as lastSupplyRatio, and DrawAt reads Dry before it can read FrozenIce, so the bar's snow, icicles and glazed water never draw.",
+    "ts": "2026-12-06T21:39:56Z",
+    "version": "0.2.0"
+   },
    "finding:RIMMANDRAKE_FIX_FLOWWORKS_FUZZ_FOUR_FLAWS_SINK_STILL_FLOAT": {
     "accept": "none written yet; per finding a case red on dbf76d554c and green after (e.g. vv_laws.py prove FlowWorks --family conservation), or a not-a-bug ruling; kernel_fuzz baseline stays 0 failures.",
     "bars": [],
@@ -6148,6 +6165,39 @@
     "text": "Fuzz test machinery flaws (static review, not reproduced): per-fluid and sink laws compare float levels at 1e-3 (10 dL), so a 1 dL change passes; probe failure counts are a lower bound; planted counts include earlier families; JSON writer leaves chars below U+0020 unescaped.",
     "ts": "2026-11-19T23:57:40Z",
     "version": "0.1.0"
+   },
+   "finding:RIMMANDRAKE_FIX_FLOWWORKS_RAIN_TANK_BANKS_SPILLED_RAIN": {
+    "accept": "python3 design/concepts/FlowWorks/version/blind_challenge/cycle_1/lane1/run_lane1.py: row L1_RAIN_TANK_NO_BANK PASS",
+    "bars": [
+     "rain_fills_open_moat_and_tank"
+    ],
+    "by": "JUDGE.judge-1796584913",
+    "claim": null,
+    "class": "problem",
+    "code_sha": null,
+    "proposed_fix": "src/RimMandrake/FlowWorks/Source/Sheet/RM_RainCollectMath.cs FillTankUnits: after a take capped by room, keep only the fraction below 1 dL in remainderDl (the excess spills)",
+    "status": "open",
+    "tags": [],
+    "text": "A full tank under heavy rain keeps the rain it could not hold in its remainder (19999 dL kept on 1 dL of room after a day) and pours it into the tank when the tank is next emptied: one tick of rain (0.33 dL) then adds 100 dL. The bar says the tank fills up to the last space before it spills, so that rain must spill.",
+    "ts": "2026-12-06T19:34:18Z",
+    "version": "0.2.0"
+   },
+   "finding:RIMMANDRAKE_FIX_FLOWWORKS_UNSET_FOUNTAIN_DRAWS_FUEL": {
+    "accept": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only LiquidPicker_fountain*: rc 0",
+    "bars": [
+     "set_liquid_per_tank_and_outlet",
+     "fountain_runs_and_returns"
+    ],
+    "by": "JUDGE.judge-1796584913",
+    "claim": null,
+    "class": "problem",
+    "code_sha": null,
+    "proposed_fix": "src/RimMandrake/FlowWorks/Source/Machinery/Building_RM_Fountain.cs: take the fallback from RM_LiquidPickerMath.FountainFallback, the largest stock that is not a fuel (flammable, or its canal fluid burns) unless it is the fountain's own choice",
+    "status": "open",
+    "tags": [],
+    "text": "A fountain with no liquid chosen (as built: Set liquid: any) or with the picker switched off is fed the network's largest stock, chemfuel included, so it sprays a fuel the player did not choose.",
+    "ts": "2026-12-06T21:40:02Z",
+    "version": "0.2.0"
    },
    "finding:RIMMANDRAKE_FIX_JAWABENCH_AWARENESS_INSTALL_CRASHES_START": {
     "accept": "none, no acceptance test filed.",
@@ -7001,6 +7051,22 @@
     "ts": "2026-11-16T11:42:21Z",
     "version": "0.1.0"
    },
+   "finding:RIMMANDRAKE_RENAME_FLOWWORKS_SETTINGS_TIP_REPAIRED_REFURBISHED": {
+    "accept": "python3 design/concepts/FlowWorks/version/blind_challenge/cycle_1/lane1/blind_defs.py: row L1_WORKS_REFURBISHED_NAME PASS",
+    "bars": [
+     "works_on_approved_footprints"
+    ],
+    "by": "JUDGE.judge-1796584913",
+    "claim": null,
+    "class": "problem",
+    "code_sha": null,
+    "proposed_fix": "src/RimMandrake/FlowWorks/Source/Machinery/RM_MachinerySettings.cs:273: 'kludged or repaired works' -> 'kludged or refurbished works'",
+    "status": "open",
+    "tags": [],
+    "text": "The Mod Settings tooltip of 'Industrial works may be built anywhere' tells the player 'a kludged or repaired works can only be raised over its ruin': the restored grade does not read Refurbished there.",
+    "ts": "2026-12-06T19:34:23Z",
+    "version": "0.2.0"
+   },
    "finding:RIMMANDRAKE_REPAIR_DECK_COLLAPSE_SEAM_CHECK_LOST_ITS_ANCHOR": {
     "accept": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only DeckCollapse_GSS_shock_seam_is_soft_and_load_safe exits 0 with 1 case ok; fails today (seen).",
     "bars": [],
@@ -7017,6 +7083,22 @@
     "text": "C# case DeckCollapse_GSS_shock_seam_is_soft_and_load_safe (Source/SelfTest/DeckCollapseLinesChecks.cs:223) searches GimmeSomeSlack for a RebuildContacts signature that changed with 63ac285403, so the case fails (1343 ok, 1 FAIL).",
     "ts": "2026-11-16T11:42:00Z",
     "version": "0.1.0"
+   },
+   "finding:RIMMANDRAKE_REPAIR_FLOWWORKS_MODNAME_CHECK_EARLY_RETURN": {
+    "accept": "planted PF_NAME_SETTINGS_EARLY_RETURN: T_MOD_NAME_OFFLINE rc 1; real build rc 0",
+    "bars": [
+     "mod_named_earth_and_water"
+    ],
+    "by": "JUDGE.judge-1796584913",
+    "claim": null,
+    "class": "problem",
+    "code_sha": null,
+    "proposed_fix": "src/RimMandrake/FlowWorks/Source/SelfTest/ModNameChecks.cs: strip comments from the raw body and require exactly one return, the literal",
+    "status": "open",
+    "tags": [],
+    "text": "T_MOD_NAME_OFFLINE, the only decider of the offline bar, passed a SettingsCategory that returns the old name before the expected literal: it checked that the literal is present, not that it is what the method returns.",
+    "ts": "2026-12-06T21:39:56Z",
+    "version": "0.2.0"
    },
    "finding:RIMMANDRAKE_REPAIR_FLOWWORKS_OL_SHADOW_JUDGE_PRESUMED_STALE": {
     "accept": "owner_look_regressions.py <OUT> --plan <bigpit scene_plan.json> --acts x,z on a freshly staged big pit reads 0 FAIL, 0 UNMEASURED; a planted shadow-over-the-sheet build reads FAIL.",
@@ -8162,6 +8244,7 @@
    "JUDGE.judge-1794849236",
    "JUDGE.judge-1795134433",
    "JUDGE.judge-1795794888",
+   "JUDGE.judge-1796584913",
    "STEWARD"
   ],
   "spend_tokens": 45401435,

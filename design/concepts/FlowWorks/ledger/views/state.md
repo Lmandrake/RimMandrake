@@ -1,6 +1,6 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod FlowWorks) reducer=1 shards={"BACKFILL":905362,"DISPATCH":107957,"HOLDER.run-1794816885":928,"HOLDER.run-1794848129":1121,"HOLDER.run-1794861652":2822,"HOLDER.run-1795152236":3418,"HOLDER.run-1795160350":1258,"HOLDER.run-1795161691":1067,"HOLDER.run-1795162652":2404,"HOLDER.run-1795164214":1355,"HOLDER.run-1795165115":1137,"HOLDER.run-1795223527":1482,"HOLDER.run-1795235568":2438,"HOLDER.run-1795244678":3570,"HOLDER.run-1795257509":5815,"HOLDER.run-1795260677":3322,"HOLDER.run-1795263747":1891,"HOLDER.run-1795268290":5226,"HOLDER.run-1795285878":924,"HOLDER.run-1795297113":4566,"HOLDER.run-1795304573":2662,"HOLDER.run-1795312089":1009,"HOLDER.run-1795312923":2298,"HOLDER.run-1795315124":1540,"HOLDER.run-1795321038":846,"HOLDER.run-1795325268":1929,"HOLDER.run-1795329869":754,"HOLDER.run-1795330730":1090,"HOLDER.run-1795335550":748,"HOLDER.run-1795338340":3967,"HOLDER.run-1795341097":2076,"HOLDER.run-1795346318":1646,"HOLDER.run-1795396410":1686,"HOLDER.run-1795412632":930,"HOLDER.run-1795427578":1657,"HOLDER.run-1795429371":2915,"HOLDER.run-1795441687":754,"HOLDER.run-1795461568":2159,"HOLDER.run-1795471235":562,"HOLDER.run-1795503470":1774,"HOLDER.run-1795670514":9857,"HOLDER.run-1795693138":26757,"HOLDER.run-1795761255":6260,"HOLDER.run-1795782541":1037,"HOLDER.run-1795783799":859,"HOLDER.run-1795818114":3744,"HOLDER.run-1795831307":36314,"HOLDER.run-1795915597":1023,"HOLDER.run-1795916658":11214,"HOLDER.run-1795954221":3372,"JUDGE.judge-1794833810":53964,"JUDGE.judge-1794849236":35843,"JUDGE.judge-1795134433":11686,"JUDGE.judge-1795794888":4312,"STEWARD":2597} body_sha256=96bda54317003993f1110ed981dc66b81ba8e8995303efcad96f81536256585e -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod FlowWorks) reducer=1 shards={"BACKFILL":905362,"DISPATCH":107957,"HOLDER.run-1794816885":928,"HOLDER.run-1794848129":1121,"HOLDER.run-1794861652":2822,"HOLDER.run-1795152236":3418,"HOLDER.run-1795160350":1258,"HOLDER.run-1795161691":1067,"HOLDER.run-1795162652":2404,"HOLDER.run-1795164214":1355,"HOLDER.run-1795165115":1137,"HOLDER.run-1795223527":1482,"HOLDER.run-1795235568":2438,"HOLDER.run-1795244678":3570,"HOLDER.run-1795257509":5815,"HOLDER.run-1795260677":3322,"HOLDER.run-1795263747":1891,"HOLDER.run-1795268290":5226,"HOLDER.run-1795285878":924,"HOLDER.run-1795297113":4566,"HOLDER.run-1795304573":2662,"HOLDER.run-1795312089":1009,"HOLDER.run-1795312923":2298,"HOLDER.run-1795315124":1540,"HOLDER.run-1795321038":846,"HOLDER.run-1795325268":1929,"HOLDER.run-1795329869":754,"HOLDER.run-1795330730":1090,"HOLDER.run-1795335550":748,"HOLDER.run-1795338340":3967,"HOLDER.run-1795341097":2076,"HOLDER.run-1795346318":1646,"HOLDER.run-1795396410":1686,"HOLDER.run-1795412632":930,"HOLDER.run-1795427578":1657,"HOLDER.run-1795429371":2915,"HOLDER.run-1795441687":754,"HOLDER.run-1795461568":2159,"HOLDER.run-1795471235":562,"HOLDER.run-1795503470":1774,"HOLDER.run-1795670514":9857,"HOLDER.run-1795693138":26757,"HOLDER.run-1795761255":6260,"HOLDER.run-1795782541":1037,"HOLDER.run-1795783799":859,"HOLDER.run-1795818114":3744,"HOLDER.run-1795831307":36314,"HOLDER.run-1795915597":1023,"HOLDER.run-1795916658":11214,"HOLDER.run-1795954221":3372,"JUDGE.judge-1794833810":53964,"JUDGE.judge-1794849236":35843,"JUDGE.judge-1795134433":11686,"JUDGE.judge-1795794888":4312,"JUDGE.judge-1796584913":5278,"STEWARD":2597} body_sha256=40dd6424f3fd0a24a688ac61d99de7335f7e4ebe192d6c8ba2cdbc9492225bc2 -->
 # FlowWorks — mod ledger packet
-version 0.2.0 · stage blind_challenge · 2062 events in 55 shards · reducer 1
+version 0.2.0 · stage blind_challenge · 2067 events in 56 shards · reducer 1
 holder lease run-1796518753, token 72, last active 2026-12-06T01:00:12Z
 holder session 1acedf2b-7805-4b69-8155-a0d445b476a1, context 293164 of ceiling 400000
 
@@ -9,8 +9,8 @@ holder session 1acedf2b-7805-4b69-8155-a0d445b476a1, context 293164 of ceiling 4
 - next: In visit 15, run again the 35 checks the walk-build match names on fa179cafc1, restage the walk save, and have one fresh reader validate fa179cafc1
 - ruled out: the exit never waited only on two review lines: sc_sluice and WATER_ONE_SURFACE_LIVE stood all along, hidden by the why[:3] cut
 
-## Open findings (174)
-(claimed fixes, awaiting a judge, on one line each with the oldest 117 open findings, named without their 'finding:': `modledger.py show --mod FlowWorks finding:<NAME>`)
+## Open findings (179)
+(claimed fixes, awaiting a judge, on one line each with the oldest 122 open findings, named without their 'finding:': `modledger.py show --mod FlowWorks finding:<NAME>`)
 - RIMMANDRAKE_ANCHOR_CROP_DROWN_DELAY_IN_DAYS_NOT_PULSES [open, polish · bars inv_overflow_sheet]
 - RIMMANDRAKE_PIN_MACHINE_RATES_A_TENFOLD_STILL_PASSES [open, polish · bars inv_converters]
 - ALL_OFF_FIX_DEPTH_ENGINE_STAYS_ON [open, problem]
@@ -185,6 +185,11 @@ holder session 1acedf2b-7805-4b69-8155-a0d445b476a1, context 293164 of ceiling 4
 - RIMMANDRAKE_VETO_DUPLICATE_PICKUP_ACROSS_SEALED_PIT_DROPS_HAUL on a62c932133544ebf09982541ad9d9ed23bc467df
 - PLACER_SELFCHECK_FIX_LEAVES_MERGED_ORE on 813f47f2a3
 - RIMMANDRAKE_RESUME_SWEPT_PAWN_STUCK_MID_RIVER on 24e7960ed4
+- RIMMANDRAKE_FIX_FLOWWORKS_RAIN_TANK_BANKS_SPILLED_RAIN [open, problem · bars rain_fills_open_moat_and_tank]
+- RIMMANDRAKE_RENAME_FLOWWORKS_SETTINGS_TIP_REPAIRED_REFURBISHED [open, problem · bars works_on_approved_footprints]
+- RIMMANDRAKE_FIX_FLOWWORKS_FROZEN_FED_FOUNTAIN_DRAWS_DRY [open, problem · bars fountain_liquid_reads_by_motion]
+- RIMMANDRAKE_REPAIR_FLOWWORKS_MODNAME_CHECK_EARLY_RETURN [open, problem · bars mod_named_earth_and_water]
+- RIMMANDRAKE_FIX_FLOWWORKS_UNSET_FOUNTAIN_DRAWS_FUEL [open, problem · bars set_liquid_per_tank_and_outlet, fountain_runs_and_returns]
 
 ## Traps (277) — what a reader would otherwise get wrong (each cut to 60 chars; `modledger.py show --mod FlowWorks <subject>` for the whole)
 - trap:the-inventory-s-proof-field-reads-stale-20
@@ -429,87 +434,87 @@ holder session 1acedf2b-7805-4b69-8155-a0d445b476a1, context 293164 of ceiling 4
 
 ## Open questions (0)
 
-## Bars (80)
-- bar:bigger_pump_serves_more [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 4 of 2…
-- bar:buried_pipe_shows_and_exposes [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 4 of 2…
-- bar:canal_film_crops_drink [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 4 of 2…
-- bar:canal_fire_burns_back [locked] verdict none: experience bar from tree.json, proves at stage 6
-- bar:canal_reads_as_dug [locked] verdict none: experience bar from tree.json, proves at stage 6
-- bar:covered_pit_springs [locked] verdict none: experience bar from tree.json, proves at stage 6
-- bar:deployed_reel_hides_feed [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 4 of 2…
-- bar:dig_fill_repair_in_one_place [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 4 of 2…
-- bar:drained_hole_is_a_prison [locked] verdict none: experience bar from tree.json, proves at stage 6
-- bar:drawbridge_clean_shores_and_looks [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 4 of 2…
-- bar:feature_switches_plain_by_conditions [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 4 of 2…
-- bar:fill_flows_along_canal [locked] verdict none: experience bar from tree.json, proves at stage 6
-- bar:fill_level_legible [locked] verdict none: experience bar from tree.json, proves at stage 6
-- bar:fountain_liquid_reads_by_motion [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 4 of 2…
-- bar:fountain_runs_and_returns [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 4 of 2…
-- bar:hidden_body_shows_still_sign [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 4 of 2…
-- bar:hose_reads_as_hose [locked] verdict none: experience bar from tree.json, proves at stage 6
-- bar:hung_bridge_spans [locked] verdict none: experience bar from tree.json, proves at stage 6
-- bar:ice_cuts_and_melts [locked] verdict UNMEASURED: experience bar from tree.json, proves at stage 6
-- bar:inv_bottles_thirst [locked] verdict none: inventory bar from record.json, proves at stage 4-5
-- bar:inv_bridges [locked] verdict PASS: inventory bar from record.json, proves at stage 6
-- bar:inv_converters [locked] verdict none: inventory bar from record.json, proves at stage 4-5
-- bar:inv_dig_depth [locked] verdict PASS: inventory bar from record.json, proves at stage 6
-- bar:inv_doors [locked] verdict PASS: inventory bar from record.json, proves at stage 6
-- bar:inv_drilling [locked] verdict none: inventory bar from record.json, proves at stage 4-5
-- bar:inv_fire [locked] verdict PASS: inventory bar from record.json, proves at stage 6
-- bar:inv_flow_level [locked] verdict PASS: inventory bar from record.json, proves at stage 6
-- bar:inv_geyser_tub [locked] verdict PASS: inventory bar from record.json, proves at stage 6
-- bar:inv_hoses [locked] verdict UNMEASURED: inventory bar from record.json, proves at stage 6
-- bar:inv_ladder_breaks_under_heavy [locked] verdict none: locked for 0.1.0 in version/locked_bars.json (record 3 of 2…
-- bar:inv_liquid_coating [locked] verdict FAIL: inventory bar from record.json, proves at stage 6
-- bar:inv_liquid_net [locked] verdict PASS: inventory bar from record.json, proves at stage 6
-- bar:inv_liquid_roster [locked] verdict PASS: inventory bar from record.json, proves at stage 6
-- bar:inv_looks [locked] verdict none: inventory bar from record.json, proves at stage 6
-- bar:inv_map_controls [locked] verdict none: inventory bar from record.json, proves at stage 6
-- bar:inv_overflow_sheet [locked] verdict none: inventory bar from record.json, proves at stage 4-5
-- bar:inv_pit_access [locked] verdict PASS: inventory bar from record.json, proves at stage 6
-- bar:inv_pits [locked] verdict PASS: inventory bar from record.json, proves at stage 6
-- bar:inv_prison_no_bed [locked] verdict PASS: inventory bar from record.json, proves at stage 6
-- bar:inv_quarry [locked] verdict PASS: inventory bar from record.json, proves at stage 6
-- bar:inv_rivers [locked] verdict PASS: inventory bar from record.json, proves at stage 6
-- bar:inv_settings [locked] verdict UNMEASURED: inventory bar from record.json, proves at stage 6
-- bar:inv_slime [locked] verdict PASS: inventory bar from record.json, proves at stage 6
-- bar:inv_sprinklers [locked] verdict none: inventory bar from record.json, proves at stage 4-5
-- bar:inv_stock [locked] verdict UNMEASURED: inventory bar from record.json, proves at stage 6
-- bar:inv_swim [locked] verdict UNMEASURED: inventory bar from record.json, proves at stage 6
-- bar:inv_toss_flame [locked] verdict FAIL: inventory bar from record.json, proves at stage 6
-- bar:inv_trench_cover [locked] verdict UNMEASURED: inventory bar from record.json, proves at stage 6
-- bar:island_bridges_trap_and_fail [locked] verdict UNMEASURED: experience bar from tree.json, proves at stage 6
-- bar:moat_drains_and_burns [locked] verdict none: locked for 0.1.0 in version/locked_bars.json (record 2 of 2…
-- bar:mod_named_earth_and_water [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 4 of 2…
-- bar:monitor_opens_network_panel [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 4 of 2…
-- bar:no_full_source_after_draw [locked] verdict none: experience bar from tree.json, proves at stage 6
-- bar:no_impossible_plumbing [locked] verdict none: experience bar from tree.json, proves at stage 6
-- bar:no_liquid_on_open_ground [locked] verdict none: experience bar from tree.json, proves at stage 6
-- bar:no_snared_standing [locked] verdict none: experience bar from tree.json, proves at stage 6
-- bar:one_liquid_network [locked] verdict none: experience bar from tree.json, proves at stage 6
-- bar:one_still_surface [locked] verdict none: experience bar from tree.json, proves at stage 6
-- bar:pawn_height_follows_depth [locked] verdict none: experience bar from tree.json, proves at stage 6
-- bar:pipe_follows_pit_floor_and_wall [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 4 of 2…
-- bar:pit_depth_reads_beside_pawn [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 4 of 2…
-- bar:pit_reads_as_hole [locked] verdict none: experience bar from tree.json, proves at stage 6
-- bar:pool_intake_feeds_pump [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 4 of 2…
-- bar:pour_spreads_inspect_tells [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 4 of 2…
-- bar:raiders_find_their_own_way [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 4 of 2…
-- bar:rain_fills_open_moat_and_tank [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 4 of 2…
-- bar:river_flows_endless [locked] verdict none: experience bar from tree.json, proves at stage 6
-- bar:set_liquid_per_tank_and_outlet [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 4 of 2…
-- bar:slime_holds_the_crossing [locked] verdict none: experience bar from tree.json, proves at stage 6
-- bar:sluice_drains_on_command [locked] verdict none: experience bar from tree.json, proves at stage 6
-- bar:source_pays_and_refills [locked] verdict none: experience bar from tree.json, proves at stage 6
-- bar:steel_bridge_pawn_planted [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 4 of 2…
-- bar:swale_soaks_and_enriches [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 4 of 2…
-- bar:tank_side_shows_fill_and_liquid [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 4 of 2…
-- bar:toss_flame_from_rim [locked] verdict none: experience bar from tree.json, proves at stage 6
-- bar:trench_gives_cover [locked] verdict none: experience bar from tree.json, proves at stage 6
-- bar:walk_moat_season [locked] verdict none: walk bar from tree.json, proves at stage 6
-- bar:water_reaches_shut_sluice_face [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 4 of 2…
-- bar:ways_in_and_out [locked] verdict none: experience bar from tree.json, proves at stage 6
-- bar:works_on_approved_footprints [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 4 of 2…
+## Bars (80) (ids only: `modledger.py show --mod FlowWorks <bar>` for the text)
+- bar:bigger_pump_serves_more [locked] verdict none
+- bar:buried_pipe_shows_and_exposes [locked] verdict none
+- bar:canal_film_crops_drink [locked] verdict none
+- bar:canal_fire_burns_back [locked] verdict none
+- bar:canal_reads_as_dug [locked] verdict none
+- bar:covered_pit_springs [locked] verdict none
+- bar:deployed_reel_hides_feed [locked] verdict none
+- bar:dig_fill_repair_in_one_place [locked] verdict none
+- bar:drained_hole_is_a_prison [locked] verdict none
+- bar:drawbridge_clean_shores_and_looks [locked] verdict none
+- bar:feature_switches_plain_by_conditions [locked] verdict none
+- bar:fill_flows_along_canal [locked] verdict none
+- bar:fill_level_legible [locked] verdict none
+- bar:fountain_liquid_reads_by_motion [locked] verdict none
+- bar:fountain_runs_and_returns [locked] verdict none
+- bar:hidden_body_shows_still_sign [locked] verdict none
+- bar:hose_reads_as_hose [locked] verdict none
+- bar:hung_bridge_spans [locked] verdict none
+- bar:ice_cuts_and_melts [locked] verdict UNMEASURED
+- bar:inv_bottles_thirst [locked] verdict none
+- bar:inv_bridges [locked] verdict PASS
+- bar:inv_converters [locked] verdict none
+- bar:inv_dig_depth [locked] verdict PASS
+- bar:inv_doors [locked] verdict PASS
+- bar:inv_drilling [locked] verdict none
+- bar:inv_fire [locked] verdict PASS
+- bar:inv_flow_level [locked] verdict PASS
+- bar:inv_geyser_tub [locked] verdict PASS
+- bar:inv_hoses [locked] verdict UNMEASURED
+- bar:inv_ladder_breaks_under_heavy [locked] verdict none
+- bar:inv_liquid_coating [locked] verdict FAIL
+- bar:inv_liquid_net [locked] verdict PASS
+- bar:inv_liquid_roster [locked] verdict PASS
+- bar:inv_looks [locked] verdict none
+- bar:inv_map_controls [locked] verdict none
+- bar:inv_overflow_sheet [locked] verdict none
+- bar:inv_pit_access [locked] verdict PASS
+- bar:inv_pits [locked] verdict PASS
+- bar:inv_prison_no_bed [locked] verdict PASS
+- bar:inv_quarry [locked] verdict PASS
+- bar:inv_rivers [locked] verdict PASS
+- bar:inv_settings [locked] verdict UNMEASURED
+- bar:inv_slime [locked] verdict PASS
+- bar:inv_sprinklers [locked] verdict none
+- bar:inv_stock [locked] verdict UNMEASURED
+- bar:inv_swim [locked] verdict UNMEASURED
+- bar:inv_toss_flame [locked] verdict FAIL
+- bar:inv_trench_cover [locked] verdict UNMEASURED
+- bar:island_bridges_trap_and_fail [locked] verdict UNMEASURED
+- bar:moat_drains_and_burns [locked] verdict none
+- bar:mod_named_earth_and_water [locked] verdict none
+- bar:monitor_opens_network_panel [locked] verdict none
+- bar:no_full_source_after_draw [locked] verdict none
+- bar:no_impossible_plumbing [locked] verdict none
+- bar:no_liquid_on_open_ground [locked] verdict none
+- bar:no_snared_standing [locked] verdict none
+- bar:one_liquid_network [locked] verdict none
+- bar:one_still_surface [locked] verdict none
+- bar:pawn_height_follows_depth [locked] verdict none
+- bar:pipe_follows_pit_floor_and_wall [locked] verdict none
+- bar:pit_depth_reads_beside_pawn [locked] verdict none
+- bar:pit_reads_as_hole [locked] verdict none
+- bar:pool_intake_feeds_pump [locked] verdict none
+- bar:pour_spreads_inspect_tells [locked] verdict none
+- bar:raiders_find_their_own_way [locked] verdict none
+- bar:rain_fills_open_moat_and_tank [locked] verdict none
+- bar:river_flows_endless [locked] verdict none
+- bar:set_liquid_per_tank_and_outlet [locked] verdict none
+- bar:slime_holds_the_crossing [locked] verdict none
+- bar:sluice_drains_on_command [locked] verdict none
+- bar:source_pays_and_refills [locked] verdict none
+- bar:steel_bridge_pawn_planted [locked] verdict none
+- bar:swale_soaks_and_enriches [locked] verdict none
+- bar:tank_side_shows_fill_and_liquid [locked] verdict none
+- bar:toss_flame_from_rim [locked] verdict none
+- bar:trench_gives_cover [locked] verdict none
+- bar:walk_moat_season [locked] verdict none
+- bar:water_reaches_shut_sluice_face [locked] verdict none
+- bar:ways_in_and_out [locked] verdict none
+- bar:works_on_approved_footprints [locked] verdict none
 - deferred out of this version (3): bar:inv_raider_fetch_fallen, bar:moat_raid_sequence, bar:raiders_fetch_their_fallen
 
 spend recorded: USD 78.94, 45401435 tokens
@@ -519,10 +524,10 @@ spend recorded: USD 78.94, 45401435 tokens
 - closed traps: 2, oldest first (`modledger.py show --mod FlowWorks <subject>`)
 - tests: 49, oldest first (`modledger.py show --mod FlowWorks <subject>`)
 - claimed fixes in brief: 57 on one line (name and sha), their claim, test and fix by `show`
-- open findings in brief: the oldest 117 on one line, their fix and accept by `modledger.py show --mod FlowWorks <subject>`
+- open findings in brief: the oldest 122 on one line, their fix and accept by `modledger.py show --mod FlowWorks <subject>`
 - his answers and the bars' texts in brief (cut at 100 and 60 chars)
 - traps and refuted causes in brief (texts cut at 60 and 80 chars); traps on closed findings counted, not listed
 - notes: 11, never printed here (`modledger.py find --mod FlowWorks <words>`)
-- the full history: 2062 events (views/history.md; never read whole)
+- the full history: 2067 events (views/history.md; never read whole)
 
-cursor: t=2026-12-06T19:23:04Z.1796584984738491487 (modledger.py since --mod FlowWorks t=2026-12-06T19:23:04Z.1796584984738491487 prints what changed after this packet)
+cursor: t=2026-12-06T21:40:02Z.1796593202350660942 (modledger.py since --mod FlowWorks t=2026-12-06T21:40:02Z.1796593202350660942 prints what changed after this packet)
