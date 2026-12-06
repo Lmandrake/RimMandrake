@@ -54,8 +54,8 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 int cut = a?.links.Count(l => l.state == SpanState.Cut) ?? 0;
                 int orphan = a?.fallen.Count(f => f.cutPartner == -1) ?? 0;
                 sb.Append("\n  - ").Append(t.LabelShortCap).Append(" (").Append(t.Position.x).Append(", ").Append(t.Position.z).Append(")");
-                if (cut > 0) sb.Append(": ").Append(cut).Append(" cut, select it and use Re-string cut wires");
-                if (orphan > 0) sb.Append(cut > 0 ? "; " : ": ").Append(orphan).Append(" fell from a lost anchor, link it to a new one");
+                if (cut > 0) sb.Append(": ").Append(cut).Append(" cut, select it and use Re-string cut wires or Safely retract wires");
+                if (orphan > 0) sb.Append(cut > 0 ? "; " : ": ").Append(orphan).Append(" fell from a lost anchor, use Safely retract wires or link it to a new pole");
             }
             return sb.ToString();
         }

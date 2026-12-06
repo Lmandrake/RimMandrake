@@ -42,7 +42,9 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         private static HediffDef shockDef, heartAttackDef, arteryBlockageDef;
         private static bool defsResolved;
 
-        public static int shocks, kills, ignitions;
+        public static int shocks, kills, ignitions, empStuns, staggers, knockouts, shockFloorZaps;
+        public static string lastZapMessage = "";
+        public static string lastZapOutcome = "";
 
         private static void ResolveDefs()
         {
@@ -163,7 +165,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 List<Thing> things = map.thingGrid.ThingsListAtFast(c);
                 for (int i = 0; i < things.Count; i++)
                 {
-                    if (things[i] is Pawn p && ShockRule.Takes(ShockRule.Now(AerialSettings.shockOn, AerialSettings.shockReach), kind, true, p.RaceProps.IsFlesh, p.Dead, AlreadyOut(p), OnOwnCut(p, map, c)))
+                    if (things[i] is Pawn p && ShockRule.Takes(ShockRule.Now(AerialSettings.shockOn, AerialSettings.shockReach), kind, true, true, p.Dead, AlreadyOut(p), OnOwnCut(p, map, c)))
                         (hit ??= new List<Pawn>()).Add(p);
                 }
             }
@@ -177,6 +179,105 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         /// <summary>GSS 0.4.0 (bar new_switches_plain_default_on): true when shock floors are active on the current map.</summary>
         public static bool ShockFloorActiveNow(bool gridPowered = true) =>
             ShockRule.ShockFloorLive(AerialSettings.shockOn, AerialSettings.shockFloorsEnabled, gridPowered);
+
+        /// <summary>GSS 0.4.0 (bars shock_floor_laid_like_floor, shock_floor_zaps_crossers): collect all currently
+        /// powered shock floor cells on <paramref name="map"/>.</summary>
+        public static void RebuildShockFloorContacts(Map map, Dictionary<int, Building> shockFloors)
+        {
+            shockFloors.Clear();
+            if (map == null || !ShockFloorRule.IsLive(AerialSettings.shockOn, AerialSettings.shockFloorsEnabled, true)) return;
+            ThingDef sfDef = DefDatabase<ThingDef>.GetNamedSilentFail(ShockFloorRule.DefName);
+            if (sfDef == null) return;
+            List<Thing> things = map.listerThings.ThingsOfDef(sfDef);
+            for (int i = 0; i < things.Count; i++)
+            {
+                if (!(things[i] is Building b) || !b.Spawned) continue;
+                PowerNet net = b.PowerComp?.PowerNet;
+                bool powered = net != null && ShockFloorRule.GridHasPower(
+                    net.CurrentStoredEnergy(),
+                    net.CurrentEnergyGainRate() / CompPower.WattsToWattDaysPerTick,
+                    net.HasActivePowerSource);
+                if (!ShockFloorRule.IsLive(AerialSettings.shockOn, AerialSettings.shockFloorsEnabled, powered)) continue;
+                shockFloors[map.cellIndices.CellToIndex(b.Position)] = b;
+            }
+        }
+
+        /// <summary>True when <paramref name="p"/> is currently building or repairing the shock floor on <paramref name="c"/>.</summary>
+        public static bool IsBuildingOrRepairingShockFloor(Pawn p, IntVec3 c)
+        {
+            Verse.AI.Job job = p.CurJob;
+            if (job == null) return false;
+            bool isBuildOrRepair = job.def == JobDefOf.FinishFrame || job.def == JobDefOf.Repair || job.def == JobDefOf.HaulToContainer;
+            if (!isBuildOrRepair) return false;
+            IntVec3 tc = job.targetA.HasThing ? job.targetA.Thing.Position : job.targetA.Cell;
+            return ShockFloorRule.BuilderExempt(c.x, c.z, tc.x, tc.z, true);
+        }
+
+        /// <summary>Drain <see cref="ShockFloorRule.ZapEnergyDrawWd"/> from the shock floor's PowerNet batteries on a zap.</summary>
+        public static bool DrainShockFloorNet(Building floor)
+        {
+            PowerNet net = floor?.PowerComp?.PowerNet;
+            if (net == null) return false;
+            double stored = net.CurrentStoredEnergy();
+            double surplusW = net.CurrentEnergyGainRate() / CompPower.WattsToWattDaysPerTick;
+            double before = stored;
+            bool ok = ShockFloorRule.DrainOnZap(ref stored, surplusW, ShockFloorRule.ZapEnergyDrawWd);
+            double toDraw = before - stored;
+            if (toDraw > 0.001 && net.batteryComps != null && net.batteryComps.Count > 0)
+            {
+                float rem = (float)toDraw;
+                for (int i = 0; i < net.batteryComps.Count && rem > 0.001f; i++)
+                {
+                    CompPowerBattery bat = net.batteryComps[i];
+                    if (bat == null || bat.StoredEnergy <= 0f) continue;
+                    float take = Mathf.Min(bat.StoredEnergy, rem);
+                    bat.DrawPower(take);
+                    rem -= take;
+                }
+            }
+            return ok;
+        }
+
+        /// <summary>Shock crossers on live shock floor cells, draining grid power per zap.</summary>
+        public static void CheckShockFloorPawns(Map map, Dictionary<int, Building> shockFloors)
+        {
+            if (shockFloors == null || shockFloors.Count == 0) return;
+            if (!ShockFloorRule.IsLive(AerialSettings.shockOn, AerialSettings.shockFloorsEnabled, true)) return;
+            ResolveDefs();
+            if (shockDef == null) return;
+            List<(Pawn p, Building floor)> hit = null;
+            foreach (var kv in shockFloors)
+            {
+                Building floor = kv.Value;
+                if (floor == null || !floor.Spawned) continue;
+                PowerNet net = floor.PowerComp?.PowerNet;
+                bool powered = net != null && ShockFloorRule.GridHasPower(
+                    net.CurrentStoredEnergy(),
+                    net.CurrentEnergyGainRate() / CompPower.WattsToWattDaysPerTick,
+                    net.HasActivePowerSource);
+                if (!powered) continue;
+                IntVec3 c = floor.Position;
+                List<Thing> things = map.thingGrid.ThingsListAtFast(c);
+                for (int i = 0; i < things.Count; i++)
+                {
+                    if (things[i] is Pawn p && ShockFloorRule.CanZap(AerialSettings.shockOn, AerialSettings.shockFloorsEnabled, powered, p.Dead, AlreadyOut(p), IsBuildingOrRepairingShockFloor(p, c)))
+                        (hit ??= new List<(Pawn, Building)>()).Add((p, floor));
+                }
+            }
+            if (hit == null) return;
+            var contacts = new Dictionary<int, IntVec3>(shockFloors.Count);
+            foreach (var kv in shockFloors) contacts[kv.Key] = kv.Value.Position;
+            bool drainedAny = false;
+            foreach (var (p, floor) in hit)
+            {
+                if (!p.Spawned || p.Dead) continue;
+                if (!DrainShockFloorNet(floor)) continue;
+                drainedAny = true;
+                shockFloorZaps++;
+                Shock(p, contacts, "a shock floor");
+            }
+            if (drainedAny) map.GetComponent<RM_MapComponent_Aerial>()?.MarkContactsDirty();
+        }
 
         /// <summary>GSS 0.4.0 (bars live_wire_electrifies_liquid, electrified_liquid_shown_and_cut, liquid_conducts_by_its_nature):
         /// flood-fill connected conductive liquid cells from all live wire sources on <paramref name="map"/>.</summary>
@@ -207,7 +308,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 List<Thing> things = map.thingGrid.ThingsListAtFast(c);
                 for (int i = 0; i < things.Count; i++)
                 {
-                    if (things[i] is Pawn p && ShockRule.Takes(ShockRule.Now(AerialSettings.shockOn, AerialSettings.shockReach), LineKind.DownedSpan, true, p.RaceProps.IsFlesh, p.Dead, AlreadyOut(p), false))
+                    if (things[i] is Pawn p && ShockRule.Takes(ShockRule.Now(AerialSettings.shockOn, AerialSettings.shockReach), LineKind.DownedSpan, true, true, p.Dead, AlreadyOut(p), false))
                         (hit ??= new List<(Pawn, IntVec3)>()).Add((p, new IntVec3(kv.Value.SourceX, 0, kv.Value.SourceZ)));
                 }
             }
@@ -226,6 +327,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         /// (RestringAll splices every one of them). Walking across any other live wire, he is shocked like anyone else.</summary>
         public static bool OnOwnCut(Pawn p, Map map, IntVec3 c)
         {
+            if (OnOwnRetract(p, map, c)) return true;
             if (p.CurJobDef != Restringing.Job) return false;
             CompAerialAnchor a = CompAerialAnchor.Of(p.CurJob.targetA.Thing);
             RM_MapComponent_Aerial aerial = map.GetComponent<RM_MapComponent_Aerial>();
@@ -235,6 +337,22 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 if (l.state != SpanState.Cut || l.other == null) continue;
                 if (HalfTouches(aerial, map, a, l.other.thingIDNumber, c) || HalfTouches(aerial, map, l.other, a.thingIDNumber, c)) return true;
             }
+            return false;
+        }
+
+        /// <summary>GSS 0.4.0 (bar retract_broken_wires_job): scoped retract exemption. A colonist running RM_RetractWires
+        /// on anchor A is not shocked by the broken wires belonging to A, while any live wire owned by another pole B
+        /// still shocks him.</summary>
+        public static bool OnOwnRetract(Pawn p, Map map, IntVec3 c)
+        {
+            if (p.CurJobDef != Retracting.Job) return false;
+            CompAerialAnchor a = CompAerialAnchor.Of(p.CurJob.targetA.Thing);
+            RM_MapComponent_Aerial aerial = map.GetComponent<RM_MapComponent_Aerial>();
+            if (a == null || aerial == null || !a.Spawned || a.Map != map) return false;
+            if (!AerialMath.RetractExempt(true, a.thingIDNumber, a.thingIDNumber)) return false;
+            foreach (FallenCord f in a.fallen)
+                foreach (FallenLay lay in aerial.Lays(a, f))
+                    if (AerialMath.LayTouches(lay, c.x, c.z)) return true;
             return false;
         }
 
@@ -252,11 +370,12 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             return false;
         }
 
-        /// <summary>A pawn already knocked out by a shock is not re-shocked while it lies there (knock-out is a state,
-        /// not damage; a pawn the knockback could not move would otherwise be hit every check).</summary>
+        /// <summary>A pawn already knocked out by a shock or currently stunned by a recent stagger/EMP is not
+        /// re-shocked while it lies there or recovers.</summary>
         internal static bool AlreadyOut(Pawn p)
         {
             ResolveDefs();
+            if (p.stances?.stunner?.Stunned == true) return true;
             if (shockDef == null) return false;
             Hediff h = p.health.hediffSet.GetFirstHediffOfDef(shockDef);
             return h != null && h.Severity >= 0.3f;
@@ -267,19 +386,31 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
 
         public static void Shock(Pawn p, Dictionary<int, IntVec3> contacts) => Shock(p, contacts, "a live fallen wire");
 
-        /// <param name="source">What bit, for the player's message ("a live fallen wire", "a sparking cord end").</param>
+        /// <param name="source">What bit, for the player's message ("a live fallen wire", "a sparking cord end", "a shock floor", "electrified water").</param>
         public static void Shock(Pawn p, Dictionary<int, IntVec3> contacts, string source)
         {
+            ResolveDefs();
             Map map = p.Map;
             IntVec3 at = p.Position;
-            IntVec3 tip = contacts.TryGetValue(map.cellIndices.CellToIndex(at), out IntVec3 t) ? t : at;
-            Vector3 v = at.ToVector3Shifted();
-            FleckMaker.ThrowMicroSparks(v, map);
-            FleckMaker.ThrowLightningGlow(v, map, 1.2f);
-            SoundDefOf.Power_OffSmall?.PlayOneShot(new TargetInfo(at, map));
-            shocks++;
+            ZapBodyKind body = ZapRule.ClassifyBody(p.RaceProps.IsFlesh, p.RaceProps.Humanlike, p.RaceProps.IsMechanoid);
+            bool weak = body != ZapBodyKind.Mechanical && WeakHeart(p);
+            ZapDecision dec = ZapRule.Evaluate(body, p.BodySize, weak, p.Dead, AlreadyOut(p));
+            if (dec.Outcome == ZapOutcome.None) return;
 
-            if (WeakHeart(p) && heartAttackDef != null)
+            IntVec3 tip = contacts != null && contacts.TryGetValue(map.cellIndices.CellToIndex(at), out IntVec3 t) ? t : at;
+            Vector3 v = at.ToVector3Shifted();
+            if (dec.ThrowsSparks)
+            {
+                FleckMaker.ThrowMicroSparks(v, map);
+                FleckMaker.ThrowLightningGlow(v, map, dec.EmpSparks ? 1.5f : 1.2f);
+            }
+            if (dec.PlaysCrack) SoundDefOf.Power_OffSmall?.PlayOneShot(new TargetInfo(at, map));
+            shocks++;
+            lastZapOutcome = dec.Outcome.ToString();
+            string msg = ZapRule.FormatMessage(p.LabelShort, source, dec.Outcome, p.Possessive());
+            lastZapMessage = msg;
+
+            if (dec.Outcome == ZapOutcome.HeartAttackDeath && heartAttackDef != null)
             {
                 kills++;
                 BodyPartRecord heart = HeartOf(p);
@@ -287,18 +418,46 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 ha.Severity = 1f;
                 p.health.AddHediff(ha, heart);
                 if (!p.Dead) p.Kill(null, ha);
-                if (p.Faction == Faction.OfPlayer)
-                    Messages.Message(p.LabelShort + " touched " + source + ", and " + p.Possessive() + " weak heart gave out.",
-                        new TargetInfo(at, map), MessageTypeDefOf.PawnDeath);
+                if (ZapRule.ShouldNotifyPlayer(p.Faction == Faction.OfPlayer, dec.Outcome))
+                    Messages.Message(msg, new TargetInfo(at, map), MessageTypeDefOf.PawnDeath);
                 return;
             }
 
-            Knockback(p, at, tip, contacts);
-            Hediff h = p.health.hediffSet.GetFirstHediffOfDef(shockDef);
-            if (h != null) h.Severity = 1f;
-            else p.health.AddHediff(shockDef);
-            if (p.Faction == Faction.OfPlayer)
-                Messages.Message(p.LabelShort + " was thrown back and knocked out by " + source + ".", p, MessageTypeDefOf.NegativeHealthEvent);
+            if (dec.Outcome == ZapOutcome.EmpStun)
+            {
+                empStuns++;
+                p.TakeDamage(new DamageInfo(DamageDefOf.EMP, 10f, 0f, -1f, null));
+                if (p.stances?.stunner != null && !p.stances.stunner.Stunned)
+                    p.stances.stunner.StunFor(dec.StunTicks, null, addBattleLog: false);
+                if (ZapRule.ShouldNotifyPlayer(p.Faction == Faction.OfPlayer, dec.Outcome))
+                    Messages.Message(msg, p, MessageTypeDefOf.NegativeHealthEvent);
+                return;
+            }
+
+            if (dec.Outcome == ZapOutcome.StaggerAndBurn)
+            {
+                staggers++;
+                p.stances?.stunner?.StunFor(dec.StunTicks, null, addBattleLog: false);
+                if (dec.BurnDamage > 0f && DamageDefOf.Burn != null)
+                    p.TakeDamage(new DamageInfo(DamageDefOf.Burn, dec.BurnDamage, 0f, -1f, null));
+                if (ZapRule.ShouldNotifyPlayer(p.Faction == Faction.OfPlayer, dec.Outcome))
+                    Messages.Message(msg, p, MessageTypeDefOf.NegativeHealthEvent);
+                return;
+            }
+
+            // KnockbackAndKnockout (humanoid or person-sized animal)
+            knockouts++;
+            if (dec.Knockback && contacts != null) Knockback(p, at, tip, contacts);
+            if (shockDef != null)
+            {
+                Hediff h = p.health.hediffSet.GetFirstHediffOfDef(shockDef);
+                if (h != null) h.Severity = 1f;
+                else p.health.AddHediff(shockDef);
+            }
+            if (dec.BurnDamage > 0f && DamageDefOf.Burn != null)
+                p.TakeDamage(new DamageInfo(DamageDefOf.Burn, dec.BurnDamage, 0f, -1f, null));
+            if (ZapRule.ShouldNotifyPlayer(p.Faction == Faction.OfPlayer, dec.Outcome))
+                Messages.Message(msg, p, MessageTypeDefOf.NegativeHealthEvent);
         }
 
         /// <summary>Weak heart: vanilla artery blockage, a heart attack already under way, or a natural heart that is
@@ -393,6 +552,22 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         }
 
         public static bool IgniteAt(Map map, IntVec3 c)
+        {
+            // GSS 0.4.0 (T_IGNITION_SPARK_ROUTE_OFFLINE): with Ignition loaded, route live-wire ignition through
+            // Ignition's IgnitionLaw (SubmitFireAttempt, cause "live wire"); fall back to 0.3.0 behaviour when absent.
+            bool ignitionPresent = IgnitionBridge.IgnitionLawAvailable;
+            return AerialMath.RouteLiveWireIgnition(
+                ignitionPresent,
+                cause =>
+                {
+                    bool lit = IgnitionBridge.TrySubmitFireAttempt(map, c, 260f, cause, null, out bool active);
+                    if (active) return lit;
+                    return FallbackIgniteAt(map, c);
+                },
+                () => FallbackIgniteAt(map, c));
+        }
+
+        private static bool FallbackIgniteAt(Map map, IntVec3 c)
         {
             if (c.GetFirstThing(map, ThingDefOf.Filth_Fuel) != null && FireUtility.TryStartFireIn(c, map, 0.4f, null))
                 return true;

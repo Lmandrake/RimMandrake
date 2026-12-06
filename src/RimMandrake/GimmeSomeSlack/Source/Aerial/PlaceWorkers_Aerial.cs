@@ -57,4 +57,18 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             return "Must bite someone else's power line: place it next to another faction's conduit or power building.";
         }
     }
+
+    /// <summary>GSS 0.4.0 (bars shock_floor_laid_like_floor, new_switches_plain_default_on): hides the shock floor from
+    /// the architect build menu when Shock floors is switched off in Mod Settings.</summary>
+    public class PlaceWorker_ShockFloor : PlaceWorker
+    {
+        public override bool IsBuildDesignatorVisible(BuildableDef def) => ShockRule.ShockFloorInBuildMenu(AerialSettings.shockFloorsEnabled);
+
+        public override AcceptanceReport AllowsPlacing(BuildableDef checkingDef, IntVec3 loc, Rot4 rot, Map map, Thing thingToIgnore = null, Thing thing = null)
+        {
+            if (!ShockRule.ShockFloorInBuildMenu(AerialSettings.shockFloorsEnabled))
+                return "Shock floors are switched off in Mod Settings.";
+            return AcceptanceReport.WasAccepted;
+        }
+    }
 }

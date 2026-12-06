@@ -30,21 +30,23 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             if (cells.Contains(map.cellIndices.CellToIndex(c))) __result += Cost;
         }
 
-        /// <summary>Bring the priced cells of <paramref name="map"/> to its live wire and electrified liquid contacts, re-pricing only the cells that changed.</summary>
-        public static void Sync(Map map, Dictionary<int, IntVec3> contacts, Dictionary<int, ElectrifiedCell> liquidCells = null)
+        /// <summary>Bring the priced cells of <paramref name="map"/> to its live wire, shock floor and electrified liquid contacts, re-pricing only the cells that changed.</summary>
+        public static void Sync(Map map, Dictionary<int, IntVec3> contacts, Dictionary<int, ElectrifiedCell> liquidCells = null, Dictionary<int, Building> shockFloors = null)
         {
             if (map == null) return;
             if (!byMap.TryGetValue(map.uniqueID, out HashSet<int> cur)) byMap[map.uniqueID] = cur = new HashSet<int>();
             bool on = ShockRule.KindBites(ShockRule.Now(AerialSettings.shockOn, AerialSettings.shockReach), LineKind.DownedSpan);
             bool liqOn = ShockRule.LiquidElectrifies(AerialSettings.shockOn, AerialSettings.electrifiedLiquidEnabled, true) && liquidCells != null && liquidCells.Count > 0;
+            bool sfOn = ShockFloorRule.IsLive(AerialSettings.shockOn, AerialSettings.shockFloorsEnabled, true) && shockFloors != null && shockFloors.Count > 0;
             var changed = new List<int>();
             foreach (int i in cur)
             {
-                bool keep = (on && contacts.ContainsKey(i)) || (liqOn && liquidCells.ContainsKey(i));
+                bool keep = (on && contacts.ContainsKey(i)) || (liqOn && liquidCells.ContainsKey(i)) || (sfOn && shockFloors.ContainsKey(i));
                 if (!keep) changed.Add(i);
             }
             if (on) foreach (int i in contacts.Keys) if (!cur.Contains(i)) changed.Add(i);
             if (liqOn) foreach (int i in liquidCells.Keys) if (!cur.Contains(i) && !changed.Contains(i)) changed.Add(i);
+            if (sfOn) foreach (int i in shockFloors.Keys) if (!cur.Contains(i) && !changed.Contains(i)) changed.Add(i);
             if (changed.Count == 0) return;
             foreach (int i in changed) { if (!cur.Remove(i)) cur.Add(i); }
             foreach (int i in changed)

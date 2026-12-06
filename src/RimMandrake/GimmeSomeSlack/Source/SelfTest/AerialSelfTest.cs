@@ -58,6 +58,11 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             ZeroFourSwitches();
             WireJobs();
             ConductiveLiquid();
+            RetractJob();
+            ShockFloor();
+            ZapRule();
+            IgnitionWindSway();
+            IgnitionSparkRoute();
             Console.WriteLine($"aerial: {mine - mineFails}/{mine} checks passed");
         }
 
@@ -1627,6 +1632,339 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             C(shockSrc.Contains("ConductiveLiquid.FloodFill") && shockSrc.Contains("ShockRule.LiquidElectrifies") &&
               compSrc.Contains("liquidCells") && compSrc.Contains("LiquidCrackle") && pathSrc.Contains("liquidCells"),
               "conductive liquid binding: RM_FallenWireShock, RM_MapComponent_Aerial and RM_LiveWirePathCost wire flood fill, crackle and path cost");
+        }
+
+        // ------------------------------------------------------------------ 0.4.0: safely retract broken wires (T_RETRACT_JOB_OFFLINE)
+        /// <summary>T_RETRACT_JOB_OFFLINE (bar retract_broken_wires_job): sweeps retract eligibility across all four
+        /// far-pole partner states (in range, out of range, destroyed/orphan, flown to another map), verifies Up/Planned/
+        /// Unlinking spans stay untouched, verifies scoped shock exemption (only the colonist retracting THIS pole from
+        /// THIS pole's wires), work ticks, gravship turned landing offset rotation, and production bindings.</summary>
+        private static void RetractJob()
+        {
+            // 1. four partner states: standing in range, standing out of range, destroyed (orphan), flown away (another map)
+            var cases = new[] {
+                ("standing in range", new[] { new CordInfo { Partner = 2, TowardX = 15, TowardZ = 10 } }, new[] { (2, SpanState.Cut), (3, SpanState.Up) }, 1, 1),
+                ("standing out of range", new[] { new CordInfo { Partner = 4, TowardX = 70, TowardZ = 10 } }, new[] { (4, SpanState.Cut), (3, SpanState.Up) }, 1, 1),
+                ("partner destroyed (orphan)", new[] { new CordInfo { Partner = -1, TowardX = 20, TowardZ = 10 }, new CordInfo { Partner = -1, TowardX = 5, TowardZ = 12 } }, new[] { (3, SpanState.Up), (5, SpanState.Planned) }, 2, 0),
+                ("partner flown to another map", new[] { new CordInfo { Partner = 9, TowardX = 25, TowardZ = 25 } }, new[] { (9, SpanState.Cut), (6, SpanState.Unlinking) }, 1, 1),
+            };
+            int retractWrong = 0;
+            foreach (var (label, cords, links, wantCords, wantCuts) in cases)
+            {
+                bool show = AerialMath.ShowRetractBrokenWires(cords, links);
+                AerialMath.RetractPlan plan = AerialMath.PlanRetract(cords, links);
+                bool keptHealthy = links.Where(l => l.Item2 != SpanState.Cut).All(l => !plan.CutPartnerIds.Contains(l.Item1));
+                if (!show || !plan.Any || plan.CordIndices.Count != wantCords || plan.CutPartnerIds.Count != wantCuts || !keptHealthy)
+                {
+                    retractWrong++;
+                    C(false, $"retract {label}: show={show} cords={plan.CordIndices.Count}/{wantCords} cuts={plan.CutPartnerIds.Count}/{wantCuts} keptHealthy={keptHealthy}");
+                }
+            }
+            C(retractWrong == 0, $"retract partner matrix: {cases.Length} partner regimes read, {retractWrong} wrong (limit 0)");
+
+            // clean pole with only Up/Planned/Unlinking shows no retract gizmo and plans nothing
+            var cleanLinks = new[] { (2, SpanState.Up), (3, SpanState.Planned), (4, SpanState.Unlinking) };
+            C(!AerialMath.ShowRetractBrokenWires(Array.Empty<CordInfo>(), cleanLinks) && !AerialMath.PlanRetract(Array.Empty<CordInfo>(), cleanLinks).Any,
+              "retract clean pole: no broken wires -> gizmo hidden and empty retract plan");
+
+            // 2. scoped shock exemption matrix: isRetractingJob x targetAnchor x wireOwner
+            int exCases = 0, exWrong = 0;
+            foreach (bool isRetract in new[] { false, true })
+                foreach (int targetId in new[] { 0, 10, 20 })
+                    foreach (int wireOwner in new[] { 10, 20, 30 })
+                    {
+                        exCases++;
+                        bool want = isRetract && targetId > 0 && targetId == wireOwner;
+                        if (AerialMath.RetractExempt(isRetract, targetId, wireOwner) != want) exWrong++;
+                    }
+            C(exWrong == 0 && exCases == 18, $"retract shock exemption matrix: {exCases} cases read, {exWrong} wrong (limit 0); other poles still shock");
+
+            // 3. work duration scales with wire count and construction speed
+            int wtCases = 0, wtWrong = 0;
+            foreach (int n in new[] { 1, 2, 4, 6 })
+            {
+                int slow = AerialMath.RetractWorkTicks(n, 0.5);
+                int norm = AerialMath.RetractWorkTicks(n, 1.0);
+                int fast = AerialMath.RetractWorkTicks(n, 2.0);
+                wtCases += 3;
+                if (!(slow >= norm && norm >= fast && fast >= 30)) wtWrong++;
+            }
+            C(wtWrong == 0 && AerialMath.RetractWorkTicks(4, 1.0) > AerialMath.RetractWorkTicks(1, 1.0),
+              $"retract work ticks: {wtCases} cases read, {wtWrong} wrong (limit 0); 1w={AerialMath.RetractWorkTicks(1, 1)}t, 4w={AerialMath.RetractWorkTicks(4, 1)}t");
+
+            // 4. polish: gravship turned landing offset rotation (4-fold symmetry)
+            var r0 = AerialMath.RotateOffset(3, 1, 0);
+            var r1 = AerialMath.RotateOffset(3, 1, 1);
+            var r2 = AerialMath.RotateOffset(3, 1, 2);
+            var r3 = AerialMath.RotateOffset(3, 1, 3);
+            var r4 = AerialMath.RotateOffset(3, 1, 4);
+            C(r0 == (3, 1) && r1 == (1, -3) && r2 == (-3, -1) && r3 == (-1, 3) && r4 == (3, 1),
+              $"gravship turned stump rotation: 0->{r0} 1->{r1} 2->{r2} 3->{r3} 4->{r4}");
+
+            // 5. production source & def bindings
+            string dir = SwitchFlipChecks.AerialSourceDir();
+            if (dir == null) return;
+            string modRoot = Path.GetDirectoryName(Path.GetDirectoryName(dir));
+            string retractPath = Path.Combine(dir, "RetractJob.cs");
+            string jobsXml = File.ReadAllText(Path.Combine(modRoot, "Defs", "Aerial", "RM_AerialWireJobs.xml"));
+            string anchor = File.ReadAllText(Path.Combine(dir, "CompAerialAnchor.cs"));
+            string shock = File.ReadAllText(Path.Combine(dir, "RM_FallenWireShock.cs"));
+            string alert = File.ReadAllText(Path.Combine(dir, "Alert_WireDown.cs"));
+            C(File.Exists(retractPath) && File.ReadAllText(retractPath).Contains("WorkGiver_RetractWires") &&
+              File.ReadAllText(retractPath).Contains("JobDriver_RetractWires") && File.ReadAllText(retractPath).Contains("AerialMath.PlanRetract"),
+              "retract binding: RetractJob.cs defines WorkGiver_RetractWires, JobDriver_RetractWires and calls AerialMath.PlanRetract");
+            C(jobsXml.Contains("<defName>RM_RetractWires</defName>") && jobsXml.Contains("JobDriver_RetractWires") && jobsXml.Contains("WorkGiver_RetractWires"),
+              "retract binding: Defs/Aerial/RM_AerialWireJobs.xml defines RM_RetractWires DesignationDef, JobDef and WorkGiverDef");
+            C(anchor.Contains("Safely retract wires") && anchor.Contains("Retracting.OrderRetract") && shock.Contains("OnOwnRetract") &&
+              shock.Contains("AerialMath.RetractExempt") && alert.Contains("Safely retract wires"),
+              "retract binding: CompAerialAnchor gizmo, RM_FallenWireShock exemption and Alert_WireDown explanation wired");
+        }
+
+        // ------------------------------------------------------------------ 0.4.0: shock floor (T_SHOCK_FLOOR_OFFLINE)
+        /// <summary>T_SHOCK_FLOOR_OFFLINE (bars shock_floor_laid_like_floor, shock_floor_zaps_crossers): sweeps shock
+        /// floor liveness, sparking, zap eligibility, battery power drain to depletion, builder exemption, four looks,
+        /// run membership, XML def (Electricity, CompPowerTransmitter, 4 ThingStyleDefs), and production bindings.</summary>
+        private static void ShockFloor()
+        {
+            // 1. 64-case matrix: shockOn x shockFloorsEnabled x gridPowered x dead x alreadyOut x builderExempt
+            int cases = 0, wrong = 0;
+            foreach (bool shockOn in new[] { false, true })
+                foreach (bool sfOn in new[] { false, true })
+                    foreach (bool powered in new[] { false, true })
+                        foreach (bool dead in new[] { false, true })
+                            foreach (bool alreadyOut in new[] { false, true })
+                                foreach (bool builder in new[] { false, true })
+                                {
+                                    cases++;
+                                    bool liveWant = shockOn && sfOn && powered;
+                                    bool zapWant = liveWant && !dead && !alreadyOut && !builder;
+                                    if (ShockFloorRule.IsLive(shockOn, sfOn, powered) != liveWant) wrong++;
+                                    if (ShockFloorRule.SparksNow(shockOn, sfOn, powered) != liveWant) wrong++;
+                                    if (ShockFloorRule.CanZap(shockOn, sfOn, powered, dead, alreadyOut, builder) != zapWant) wrong++;
+                                }
+            C(wrong == 0 && cases == 64, $"shock floor liveness/zap matrix: {cases} cases read, {wrong} wrong (limit 0)");
+
+            // 2. battery drain per zap until grid goes dead
+            double bat = 100.0;
+            bool z1 = ShockFloorRule.DrainOnZap(ref bat, 0.0, 40.0);
+            bool z2 = ShockFloorRule.DrainOnZap(ref bat, 0.0, 40.0);
+            bool z3 = ShockFloorRule.DrainOnZap(ref bat, 0.0, 40.0);
+            bool liveAfterDrain = ShockFloorRule.GridHasPower(bat, 0.0, false);
+            bool z4 = ShockFloorRule.DrainOnZap(ref bat, 0.0, 40.0);
+            double emptyBat = 0.0;
+            bool genPowered = ShockFloorRule.DrainOnZap(ref emptyBat, 200.0, 40.0);
+            C(z1 && z2 && z3 && Math.Abs(bat) < 1e-6 && !liveAfterDrain && !z4 && genPowered,
+              $"shock floor battery drain: 100 Wd -> 3 zaps drained to {bat:0.##} Wd, liveAfterDrain={liveAfterDrain}, 4thZap={z4}, genSurplus={genPowered}");
+
+            // 3. builder/repairer exemption scoped strictly to THIS cell
+            C(ShockFloorRule.BuilderExempt(10, 10, 10, 10, true) &&
+              !ShockFloorRule.BuilderExempt(10, 10, 11, 10, true) &&
+              !ShockFloorRule.BuilderExempt(10, 10, 10, 10, false),
+              "shock floor builder exemption: exempt on own cell build/repair only, never adjacent cell or non-build job");
+
+            // 4. all four looks + run membership
+            var texPaths = new HashSet<string>();
+            int lookWrong = 0;
+            foreach (string look in AerialStyles.Looks)
+            {
+                string sd = ShockFloorRule.StyleDefName(look);
+                string tp = ShockFloorRule.LookTexturePath(look);
+                texPaths.Add(tp);
+                if (!ConduitStyles.TryParseStyleDefName(sd, out string d, out string l, out _) || d != ShockFloorRule.DefName || l != look)
+                    lookWrong++;
+            }
+            C(lookWrong == 0 && texPaths.Count == 4 && ConduitStyles.IsRunMemberDef(ShockFloorRule.DefName, true),
+              $"shock floor four looks: 4 looks read, {lookWrong} wrong (limit 0), {texPaths.Count} distinct textures, run member=true");
+
+            // 5. XML def & production source bindings
+            string dir = SwitchFlipChecks.AerialSourceDir();
+            if (dir == null) return;
+            string modRoot = Path.GetDirectoryName(Path.GetDirectoryName(dir));
+            string sfXmlPath = Path.Combine(modRoot, "Defs", "Aerial", "RM_ShockFloor.xml");
+            string sfXml = File.Exists(sfXmlPath) ? File.ReadAllText(sfXmlPath) : "";
+            string shock = File.ReadAllText(Path.Combine(dir, "RM_FallenWireShock.cs"));
+            string comp = File.ReadAllText(Path.Combine(dir, "RM_MapComponent_Aerial.cs"));
+            string pw = File.ReadAllText(Path.Combine(dir, "PlaceWorkers_Aerial.cs"));
+            string pathCost = File.ReadAllText(Path.Combine(dir, "RM_LiveWirePathCost.cs"));
+            C(sfXml.Contains("<defName>RM_ShockFloor</defName>") && sfXml.Contains("<li>Electricity</li>") &&
+              sfXml.Contains("<transmitsPower>true</transmitsPower>") && sfXml.Contains("CompProperties_Styleable") &&
+              sfXml.Contains("RM_ShockFloor_Scrapper") && sfXml.Contains("RM_ShockFloor_Industrial") &&
+              sfXml.Contains("RM_ShockFloor_Modern") && sfXml.Contains("RM_ShockFloor_Futuristic"),
+              "shock floor binding: Defs/Aerial/RM_ShockFloor.xml defines RM_ShockFloor (Electricity, transmitsPower, Styleable, 4 looks)");
+            C(shock.Contains("RebuildShockFloorContacts") && shock.Contains("CheckShockFloorPawns") && shock.Contains("DrainShockFloorNet") &&
+              comp.Contains("ShockFloorSparks") && comp.Contains("LiquidSourceKind.ShockFloor") &&
+              pw.Contains("PlaceWorker_ShockFloor") && pathCost.Contains("shockFloors"),
+              "shock floor binding: RM_FallenWireShock, RM_MapComponent_Aerial, PlaceWorker_ShockFloor and RM_LiveWirePathCost wired");
+        }
+
+        // ------------------------------------------------------------------ 0.4.0: body-aware zap rule & messages (T_ZAP_RULE_OFFLINE)
+        /// <summary>T_ZAP_RULE_OFFLINE (bars zap_reads_the_body, zap_tells_the_player): sweeps ZapRule.Evaluate over all
+        /// body classes, animal sizes (person-sized vs very large), weak/healthy hearts, dead/already-out, and factions/
+        /// maps (proving faction and map never change the outcome), plus ZapRule.FormatMessage for every outcome.</summary>
+        private static void ZapRule()
+        {
+            // 1. ClassifyBody truth table
+            C(RimMandrake.GimmeSomeSlack.Aerial.ZapRule.ClassifyBody(true, true, false) == ZapBodyKind.Humanoid &&
+              RimMandrake.GimmeSomeSlack.Aerial.ZapRule.ClassifyBody(true, false, false) == ZapBodyKind.Animal &&
+              RimMandrake.GimmeSomeSlack.Aerial.ZapRule.ClassifyBody(false, false, true) == ZapBodyKind.Mechanical &&
+              RimMandrake.GimmeSomeSlack.Aerial.ZapRule.ClassifyBody(false, true, false) == ZapBodyKind.Mechanical,
+              "zap classify: flesh human->Humanoid, flesh animal->Animal, mechanoid or non-flesh droid->Mechanical");
+
+            // 2. full body x size x heart x dead x alreadyOut x faction x map sweep
+            var specs = new[] {
+                (ZapBodyKind.Humanoid, 1.0, false, ZapOutcome.KnockbackAndKnockout),
+                (ZapBodyKind.Humanoid, 1.0, true,  ZapOutcome.HeartAttackDeath),
+                (ZapBodyKind.Animal,   0.85, false, ZapOutcome.KnockbackAndKnockout),
+                (ZapBodyKind.Animal,   2.15, false, ZapOutcome.KnockbackAndKnockout),
+                (ZapBodyKind.Animal,   2.50, false, ZapOutcome.StaggerAndBurn),
+                (ZapBodyKind.Animal,   4.00, false, ZapOutcome.StaggerAndBurn),
+                (ZapBodyKind.Animal,   4.00, true,  ZapOutcome.HeartAttackDeath),
+                (ZapBodyKind.Mechanical, 1.0, false, ZapOutcome.EmpStun),
+                (ZapBodyKind.Mechanical, 4.0, true,  ZapOutcome.EmpStun),
+            };
+            int cases = 0, wrong = 0;
+            string[] factions = { "Player", "Hostile", "Neutral", "Wild" };
+            int[] maps = { 0, 1 };
+            foreach (var (body, size, weak, want) in specs)
+                foreach (bool dead in new[] { false, true })
+                    foreach (bool alreadyOut in new[] { false, true })
+                    {
+                        ZapOutcome baseline = RimMandrake.GimmeSomeSlack.Aerial.ZapRule.Evaluate(body, size, weak, dead, alreadyOut).Outcome;
+                        foreach (string _fac in factions)
+                            foreach (int _map in maps)
+                            {
+                                cases++;
+                                ZapDecision d = RimMandrake.GimmeSomeSlack.Aerial.ZapRule.Evaluate(body, size, weak, dead, alreadyOut);
+                                ZapOutcome expected = (dead || alreadyOut) ? ZapOutcome.None : want;
+                                if (d.Outcome != expected || d.Outcome != baseline) wrong++;
+                                if (expected == ZapOutcome.KnockbackAndKnockout && !(d.Knockback && d.Knockout && d.BurnDamage > 0 && d.ThrowsSparks && d.PlaysCrack)) wrong++;
+                                if (expected == ZapOutcome.StaggerAndBurn && !(d.StunTicks > 0 && d.BurnDamage > 0 && !d.Knockout && d.ThrowsSparks && d.PlaysCrack)) wrong++;
+                                if (expected == ZapOutcome.EmpStun && !(d.StunTicks > 0 && d.EmpSparks && !d.Knockout && !d.FatalHeartAttack && d.ThrowsSparks && d.PlaysCrack)) wrong++;
+                                if (expected == ZapOutcome.HeartAttackDeath && !(d.FatalHeartAttack && d.ThrowsSparks && d.PlaysCrack)) wrong++;
+                            }
+                    }
+            C(wrong == 0 && cases == 288, $"zap body/faction/map sweep: {cases} cases read, {wrong} wrong (limit 0); faction & map invariant");
+
+            // 3. player notification & message formatter across every active outcome
+            var outcomes = new[] { ZapOutcome.KnockbackAndKnockout, ZapOutcome.StaggerAndBurn, ZapOutcome.EmpStun, ZapOutcome.HeartAttackDeath };
+            int msgWrong = 0;
+            foreach (ZapOutcome o in outcomes)
+            {
+                string m = RimMandrake.GimmeSomeSlack.Aerial.ZapRule.FormatMessage("Bess", "a shock floor", o, "her");
+                if (!m.Contains("Bess") || !m.Contains("a shock floor") || m.Length < 20) msgWrong++;
+                if (!RimMandrake.GimmeSomeSlack.Aerial.ZapRule.ShouldNotifyPlayer(true, o)) msgWrong++;
+                if (RimMandrake.GimmeSomeSlack.Aerial.ZapRule.ShouldNotifyPlayer(false, o)) msgWrong++;
+            }
+            if (RimMandrake.GimmeSomeSlack.Aerial.ZapRule.ShouldNotifyPlayer(true, ZapOutcome.None)) msgWrong++;
+            C(msgWrong == 0, $"zap player messages: {outcomes.Length} outcomes read, {msgWrong} wrong (limit 0); names victim, source and outcome");
+
+            // 4. production bindings
+            string dir = SwitchFlipChecks.AerialSourceDir();
+            if (dir == null) return;
+            string shock = File.ReadAllText(Path.Combine(dir, "RM_FallenWireShock.cs"));
+            C(shock.Contains("ZapRule.ClassifyBody") && shock.Contains("ZapRule.Evaluate") &&
+              shock.Contains("ZapRule.FormatMessage") && shock.Contains("DamageDefOf.EMP") && shock.Contains("DamageDefOf.Burn"),
+              "zap binding: RM_FallenWireShock uses ZapRule.ClassifyBody, ZapRule.Evaluate, ZapRule.FormatMessage, EMP and Burn");
+        }
+
+        // ------------------------------------------------------------------ 0.4.0: Ignition wind sway (T_IGNITION_WIND_SWAY_OFFLINE)
+        /// <summary>T_IGNITION_WIND_SWAY_OFFLINE (bar wires_lean_with_ignition_wind): sweeps Ignition directional wind
+        /// vectors over span orientations, 24 bearings, 180-degree reversals, calm (zero vector and isCalm flag),
+        /// along-span wind, and native fallback when Ignition is absent.</summary>
+        private static void IgnitionWindSway()
+        {
+            var spanDirs = new[] { (1.0, 0.0), (0.0, 1.0), (0.70710678, 0.70710678), (0.70710678, -0.70710678) };
+            int cases = 0, wrong = 0;
+            double worstRevErr = 0.0;
+            foreach (var (dx, dz) in spanDirs)
+            {
+                for (int deg = 0; deg < 360; deg += 15)
+                {
+                    double rad = deg * Math.PI / 180.0;
+                    double vx = 1.5 * Math.Cos(rad), vz = 1.5 * Math.Sin(rad);
+                    double cross = AerialMath.CrossSpanWind(dx, dz, vx, vz);
+                    double crossRev = AerialMath.CrossSpanWind(dx, dz, -vx, -vz);
+                    cases++;
+                    if (Math.Abs(cross + crossRev) > 1e-9) wrong++;
+
+                    var f1 = AerialMath.SwayFrameWithWindVector(WireSwayLook.Gust, 1.25, dx, dz, vx, vz, isCalm: false, strength: 1.0, sag: 0.6, seed: 42, si: 0, mx: 10, mz: 10);
+                    var f2 = AerialMath.SwayFrameWithWindVector(WireSwayLook.Gust, 1.25, dx, dz, -vx, -vz, isCalm: false, strength: 1.0, sag: 0.6, seed: 42, si: 0, mx: 10, mz: 10);
+                    double revErr = Math.Abs(f1.Lean + f2.Lean);
+                    if (revErr > worstRevErr) worstRevErr = revErr;
+                    if (revErr > 1e-9) wrong++;
+
+                    AerialMath.SwayPose(f1, 0.5, out double lat1, out _);
+                    AerialMath.SwayPose(f2, 0.5, out double lat2, out _);
+                    if (Math.Abs(cross) > 0.05)
+                    {
+                        if (Math.Sign(f1.Lean) != Math.Sign(cross)) wrong++;
+                        if (Math.Sign(lat1) != Math.Sign(cross)) wrong++;
+                        if (Math.Sign(lat2) != -Math.Sign(cross)) wrong++;
+                    }
+                    else
+                    {
+                        if (Math.Abs(f1.Lean) > 1e-6) wrong++;
+                    }
+                }
+                // calm (isCalm=true OR zero vector) hangs completely still
+                var fCalmFlag = AerialMath.SwayFrameWithWindVector(WireSwayLook.Gust, 2.0, dx, dz, 1.5, 0.5, isCalm: true, strength: 1.0, sag: 0.6, seed: 7, si: 0, mx: 5, mz: 5);
+                var fZeroVec = AerialMath.SwayFrameWithWindVector(WireSwayLook.Gust, 2.0, dx, dz, 0.0, 0.0, isCalm: false, strength: 1.0, sag: 0.6, seed: 7, si: 0, mx: 5, mz: 5);
+                AerialMath.SwayPose(fCalmFlag, 0.5, out double latCalm, out double riseCalm);
+                AerialMath.SwayPose(fZeroVec, 0.5, out double latZero, out double riseZero);
+                cases += 2;
+                if (!fCalmFlag.Still || !fZeroVec.Still || latCalm != 0 || riseCalm != 0 || latZero != 0 || riseZero != 0) wrong++;
+            }
+            // fallback without Ignition keeps native Gust sway active
+            var fFallback = AerialMath.SwayFrame(WireSwayLook.Gust, 1.25, wind: 1.5, strength: 1.0, sag: 0.6, seed: 42, si: 0, mx: 10, mz: 10);
+            C(wrong == 0 && !fFallback.Still && fFallback.Lean > 0,
+              $"ignition wind sway sweep: {cases} cases read, {wrong} wrong (limit 0), worst 180-deg rev err={worstRevErr:E2}, fallback lean={fFallback.Lean:0.###}");
+
+            // production source bindings
+            string dir = SwitchFlipChecks.AerialSourceDir();
+            if (dir == null) return;
+            string bridge = File.ReadAllText(Path.Combine(dir, "IgnitionBridge.cs"));
+            string comp = File.ReadAllText(Path.Combine(dir, "RM_MapComponent_Aerial.cs"));
+            C(bridge.Contains("RM_IgnitionMapComponent") && bridge.Contains("\"WindAt\"") && bridge.Contains("\"IsCalm\"") &&
+              comp.Contains("IgnitionBridge.TryGetWindAt") && comp.Contains("SwayWithWindVector"),
+              "ignition wind binding: IgnitionBridge reflects RM_IgnitionMapComponent.WindAt and RM_MapComponent_Aerial drives SwayWithWindVector");
+        }
+
+        // ------------------------------------------------------------------ 0.4.0: Ignition spark route (T_IGNITION_SPARK_ROUTE_OFFLINE)
+        /// <summary>T_IGNITION_SPARK_ROUTE_OFFLINE (work_no_bar Ignition conversion, supports live_wire_lights_fuel):
+        /// verifies live-wire ignition routes through Ignition's SubmitFireAttempt with cause "live wire" when Ignition
+        /// is present, and falls back to the 0.3.0 vanilla/FlowWorks route when Ignition is absent.</summary>
+        private static void IgnitionSparkRoute()
+        {
+            int cases = 0, wrong = 0;
+            foreach (bool present in new[] { false, true })
+                foreach (bool ignRet in new[] { false, true })
+                    foreach (bool fbRet in new[] { false, true })
+                    {
+                        cases++;
+                        int ignCalls = 0, fbCalls = 0;
+                        string seenCause = null;
+                        bool got = AerialMath.RouteLiveWireIgnition(
+                            present,
+                            cause => { ignCalls++; seenCause = cause; return ignRet; },
+                            () => { fbCalls++; return fbRet; });
+                        if (present)
+                        {
+                            if (ignCalls != 1 || fbCalls != 0 || seenCause != "live wire" || got != ignRet) wrong++;
+                        }
+                        else
+                        {
+                            if (ignCalls != 0 || fbCalls != 1 || got != fbRet) wrong++;
+                        }
+                    }
+            C(wrong == 0 && cases == 8, $"ignition spark route matrix: {cases} cases read, {wrong} wrong (limit 0); cause='live wire'");
+
+            string dir = SwitchFlipChecks.AerialSourceDir();
+            if (dir == null) return;
+            string bridge = File.ReadAllText(Path.Combine(dir, "IgnitionBridge.cs"));
+            string shock = File.ReadAllText(Path.Combine(dir, "RM_FallenWireShock.cs"));
+            C(bridge.Contains("\"SubmitFireAttempt\"") && shock.Contains("AerialMath.RouteLiveWireIgnition") &&
+              shock.Contains("IgnitionBridge.TrySubmitFireAttempt") && shock.Contains("FallbackIgniteAt"),
+              "ignition spark binding: IgnitionBridge reflects SubmitFireAttempt and RM_FallenWireShock.IgniteAt routes through RouteLiveWireIgnition");
         }
     }
 }

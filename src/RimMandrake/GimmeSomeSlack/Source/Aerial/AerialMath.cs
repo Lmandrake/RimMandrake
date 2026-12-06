@@ -270,6 +270,53 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             public WireSwayLook Look;
             public double Sag, SinTh, CosTh, RopeAmp, Amp, Lean, WaveArg;
             public bool Still;
+            /// <summary>True when driven by Ignition's directional wind vector (bar wires_lean_with_ignition_wind).</summary>
+            public bool Directional;
+        }
+
+        /// <summary>GSS 0.4.0 (bar wires_lean_with_ignition_wind): project a world wind vector (windVx, windVz) onto
+        /// a span's ground normal n = (-dirZ, dirX). Positive leans toward +n, negative toward -n, zero in calm or
+        /// along-span wind; rotating bearing 180 degrees negates the result exactly.</summary>
+        public static double CrossSpanWind(double dirX, double dirZ, double windVx, double windVz)
+        {
+            double len = Math.Sqrt(dirX * dirX + dirZ * dirZ);
+            if (len < 1e-9) return 0;
+            double nx = -dirZ / len, nz = dirX / len;
+            return nx * windVx + nz * windVz;
+        }
+
+        /// <summary>GSS 0.4.0 (bar wires_lean_with_ignition_wind): sway frame driven by Ignition's directional wind
+        /// vector at the span. Wires lean in the cross-span component of Ignition's wind, reverse when bearing rotates
+        /// 180 degrees, and hang still in calm (isCalm or zero vector). Falls back to <see cref="SwayFrame"/> when
+        /// Ignition is absent.</summary>
+        public static SwayStrandFrame SwayFrameWithWindVector(
+            WireSwayLook look, double timeSec,
+            double dirX, double dirZ, double windVx, double windVz, bool isCalm,
+            double strength, double sag, int seed, int si, double mx, double mz)
+        {
+            var f = new SwayStrandFrame { Look = look, Sag = sag, Directional = true };
+            double speed = Math.Sqrt(windVx * windVx + windVz * windVz);
+            if (isCalm || speed <= 1e-6 || strength <= 0 || sag <= 0) { f.Still = true; return f; }
+            double cross = CrossSpanWind(dirX, dirZ, windVx, windVz);
+            double crossAbs = Math.Abs(cross);
+            if (crossAbs <= 1e-6) { f.Still = true; return f; }
+            double a0 = SwayAngle(crossAbs, strength);
+            if (a0 <= 0) { f.Still = true; return f; }
+            double a = a0 * Gust(timeSec, mx, mz), w = SwayOmega(sag), ph = 2 * Math.PI * U(seed, 3) + si * SwayStrandLag;
+            double leanMag = 1.1 * a0 * Math.Min(Math.Max(crossAbs, 0.4), 2.5) / 2.5;
+            f.Lean = Math.Sign(cross) * leanMag;
+            f.Amp = Math.Min(0.45 * leanMag, 0.7 * a);
+            f.WaveArg = w * timeSec + ph;
+            return f;
+        }
+
+        /// <summary>GSS 0.4.0 (T_IGNITION_SPARK_ROUTE_OFFLINE, supports live_wire_lights_fuel): route live-wire fuel
+        /// ignition through Ignition's IgnitionLaw with cause "live wire" when Ignition is present, falling back to
+        /// the 0.3.0 vanilla/FlowWorks route when Ignition is absent.</summary>
+        public static bool RouteLiveWireIgnition(bool ignitionPresent, Func<string, bool> submitIgnitionLaw, Func<bool> fallbackRoute)
+        {
+            if (ignitionPresent) return submitIgnitionLaw != null && submitIgnitionLaw("live wire");
+            return fallbackRoute != null && fallbackRoute();
         }
 
         public static SwayStrandFrame SwayFrame(WireSwayLook look, double timeSec, double wind, double strength, double sag, int seed, int si, double mx, double mz)
@@ -289,14 +336,15 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         /// The sample at span fraction t: <paramref name="lat"/> along the span's ground normal and <paramref name="rise"/> toward
         /// the chord (screen +z), both exactly 0 at t = 0 and t = 1 (the insulators) and with no wind. Pendulum: the sag swings as
         /// one hanging shape. Rope: plus an S-shaped second mode at twice the frequency, so the belly wanders. Gust: the swing
-        /// travels along the span and the wire leans downwind with the wind, shivering about the lean.
+        /// travels along the span and the wire leans downwind with the wind, shivering about the lean. Directional Ignition wind
+        /// always applies the signed cross-span lean.
         /// </summary>
         public static void SwayPose(in SwayStrandFrame f, double t, out double lat, out double rise)
         {
             lat = 0; rise = 0;
             if (f.Still || t <= 0 || t >= 1) return;
             double sp = Math.Sin(Math.PI * t), d = f.Sag * sp * sp;
-            if (f.Look == WireSwayLook.Gust)
+            if (f.Look == WireSwayLook.Gust || f.Directional)
             {
                 double th = f.Lean + f.Amp * Math.Sin(f.WaveArg - 2.2 * t);
                 lat = d * Math.Sin(th); rise = d * (1 - Math.Cos(th));
@@ -1644,6 +1692,70 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             double r = angleDeg * Math.PI / 180.0;
             jawAxis = new P2(Math.Round(Math.Cos(r), 9), Math.Round(-Math.Sin(r), 9));
             handles = new P2(Math.Round(Math.Sin(r), 9), Math.Round(Math.Cos(r), 9));
+        }
+
+        // ------------------------------------------------------------------ 0.4.0: safely retract broken wires (bar retract_broken_wires_job)
+        /// <summary>Plan of what "Safely retract wires" clears on one pole: every fallen cord index and every Cut link
+        /// partner ID, leaving Up, Planned, and Unlinking spans untouched.</summary>
+        public sealed class RetractPlan
+        {
+            public List<int> CordIndices = new List<int>();
+            public List<int> CutPartnerIds = new List<int>();
+            public bool Any => CordIndices.Count > 0 || CutPartnerIds.Count > 0;
+        }
+
+        /// <summary>Show the "Safely retract wires" gizmo whenever the pole has any broken wire (any fallen cord lying
+        /// on the ground or any Cut span), regardless of whether the far pole is in range, out of range, destroyed, or
+        /// flown away.</summary>
+        public static bool ShowRetractBrokenWires(IReadOnlyList<CordInfo> cords, IReadOnlyList<(int otherId, SpanState state)> links)
+        {
+            if (cords != null && cords.Count > 0) return true;
+            if (links != null)
+                for (int i = 0; i < links.Count; i++)
+                    if (links[i].state == SpanState.Cut) return true;
+            return false;
+        }
+
+        /// <summary>Select EVERY broken wire of this pole (all fallen cords + all Cut spans, whatever the far pole's
+        /// range, existence, or map), while leaving Up, Planned, and Unlinking spans untouched.</summary>
+        public static RetractPlan PlanRetract(IReadOnlyList<CordInfo> cords, IReadOnlyList<(int otherId, SpanState state)> links)
+        {
+            var plan = new RetractPlan();
+            if (cords != null)
+                for (int i = 0; i < cords.Count; i++) plan.CordIndices.Add(i);
+            if (links != null)
+                for (int i = 0; i < links.Count; i++)
+                    if (links[i].state == SpanState.Cut) plan.CutPartnerIds.Add(links[i].otherId);
+            return plan;
+        }
+
+        /// <summary>Scoped retract shock exemption: exempt ONLY the colonist whose current job is retracting THIS pole,
+        /// and ONLY from wires belonging to THIS pole. Any live wire owned by another pole still shocks him.</summary>
+        public static bool RetractExempt(bool isRetractingJob, int jobTargetAnchorId, int wireOwnerAnchorId) =>
+            isRetractingJob && jobTargetAnchorId > 0 && jobTargetAnchorId == wireOwnerAnchorId;
+
+        /// <summary>Construction ticks to safely retract <paramref name="brokenWireCount"/> broken wires at
+        /// <paramref name="constructionSpeed"/> (minimum 30 ticks, ~120 ticks per wire at 1.0 speed).</summary>
+        public static int RetractWorkTicks(int brokenWireCount, double constructionSpeed)
+        {
+            int n = Math.Max(1, brokenWireCount);
+            double spd = Math.Max(0.1, constructionSpeed);
+            return Math.Max(30, (int)Math.Round(120.0 * n / spd));
+        }
+
+        /// <summary>Polish (2026-11-24): rotate a snapped gravship wire's map offset (dx, dz) by quarter-turn steps
+        /// clockwise (Rot4 delta = (landRot - launchRot + 4) % 4) so the stump points the right way when a gravship
+        /// lands turned.</summary>
+        public static (int dx, int dz) RotateOffset(int dx, int dz, int rotStepsCw)
+        {
+            int r = ((rotStepsCw % 4) + 4) % 4;
+            switch (r)
+            {
+                case 1: return (dz, -dx);
+                case 2: return (-dx, -dz);
+                case 3: return (-dz, dx);
+                default: return (dx, dz);
+            }
         }
     }
 }

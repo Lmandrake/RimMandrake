@@ -54,6 +54,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             StylePicker.IsStyled(null);                              // stage 1's registry and StyleIndex first
             var defs = new List<string>(ConduitStyles.ConduitDefs);
             defs.AddRange(ConduitStyles.SwitchDefs);
+            defs.AddRange(ConduitStyles.ShockFloorDefs);
             defs.AddRange(ConduitStyles.LampDefs);
             foreach (string dn in defs)
             {

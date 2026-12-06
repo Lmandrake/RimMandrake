@@ -45,8 +45,17 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         private readonly Dictionary<int, ElectrifiedCell> liquidCells = new Dictionary<int, ElectrifiedCell>();
         private bool liquidNotified;
         public int liquidCrackles;
+        /// <summary>GSS 0.4.0 (bars shock_floor_laid_like_floor, shock_floor_zaps_crossers): currently powered shock floor cells.</summary>
+        private readonly Dictionary<int, Building> shockFloorCells = new Dictionary<int, Building>();
+        public int shockFloorSparks;
         public int ShockCellCount => shockCells.Count;
         public int LiquidCellCount => liquidCells.Count;
+        public int ShockFloorCellCount => shockFloorCells.Count;
+        public bool IsShockFloorLiveAt(IntVec3 c) => map != null && c.InBounds(map) && shockFloorCells.ContainsKey(map.cellIndices.CellToIndex(c));
+        public bool lastIgnitionWindAvailable;
+        public double lastIgnitionWindVx, lastIgnitionWindVz;
+        public bool lastIgnitionWindCalm;
+        public double lastSpanLean;
         public bool TryGetElectrifiedLiquid(IntVec3 c, out ElectrifiedCell info)
         {
             info = default;
@@ -213,8 +222,9 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 PollFallen();
                 contactsDirty = false;
                 RM_FallenWireShock.RebuildContacts(this, map, shockCells, liveTips, droppedCells);
+                RM_FallenWireShock.RebuildShockFloorContacts(map, shockFloorCells);
                 RebuildLiquid();
-                RM_LiveWirePathCost.Sync(map, shockCells, liquidCells);
+                RM_LiveWirePathCost.Sync(map, shockCells, liquidCells, shockFloorCells);
             }
             if (sweep)
             {
@@ -225,17 +235,20 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 PollFallen();
                 FallenGroundCheck();
                 RM_FallenWireShock.RebuildContacts(this, map, shockCells, liveTips, droppedCells);
+                RM_FallenWireShock.RebuildShockFloorContacts(map, shockFloorCells);
                 RebuildLiquid();
-                RM_LiveWirePathCost.Sync(map, shockCells, liquidCells);
+                RM_LiveWirePathCost.Sync(map, shockCells, liquidCells, shockFloorCells);
                 RM_FallenWireShock.TryIgnite(map, liveTips);
                 TapRegistry.Prune();
             }
             if (now % RM_FallenWireShock.CheckInterval == 0)
             {
                 if (shockCells.Count > 0) RM_FallenWireShock.CheckPawns(map, shockCells, droppedCells);
+                if (shockFloorCells.Count > 0) RM_FallenWireShock.CheckShockFloorPawns(map, shockFloorCells);
                 if (liquidCells.Count > 0) RM_FallenWireShock.CheckLiquidPawns(map, liquidCells);
             }
             Sparks(now);
+            ShockFloorSparks(now);
             LiquidCrackle(now);
             TapSparks(now);
         }
@@ -256,6 +269,11 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             {
                 IntVec3 c = map.cellIndices.IndexToCell(idx);
                 sources.Add(new LiquidSource(c.x, c.z, LiquidSourceKind.DroppedCord, true));
+            }
+            foreach (Building sf in shockFloorCells.Values)
+            {
+                if (sf != null && sf.Spawned)
+                    sources.Add(new LiquidSource(sf.Position.x, sf.Position.z, LiquidSourceKind.ShockFloor, true));
             }
             RM_MapComponent_CordGraph cg = map.GetComponent<RM_MapComponent_CordGraph>();
             if (cg != null && ShockRule.KindBites(ShockRule.Now(AerialSettings.shockOn, AerialSettings.shockReach), LineKind.FloorEnd))
@@ -283,6 +301,23 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                         new TargetInfo(src, map), MessageTypeDefOf.NegativeEvent, false);
                     break;
                 }
+            }
+        }
+
+        private void ShockFloorSparks(int tick)
+        {
+            if (shockFloorCells.Count == 0 || !ShockFloorRule.SparksNow(AerialSettings.shockOn, AerialSettings.shockFloorsEnabled, true)) return;
+            if (Find.CurrentMap != map || !SparksAllowed) return;
+            CellRect view = Find.CameraDriver.CurrentViewRect.ExpandedBy(2);
+            foreach (var kv in shockFloorCells)
+            {
+                if (((tick + kv.Key * 13) & 31) != 0) continue;
+                Building b = kv.Value;
+                if (b == null || !b.Spawned || !view.Contains(b.Position)) continue;
+                Vector3 v = b.Position.ToVector3Shifted();
+                FleckMaker.ThrowMicroSparks(v, map);
+                if (((tick + kv.Key) & 63) == 0) FleckMaker.ThrowLightningGlow(v, map, 0.45f);
+                shockFloorSparks++;
             }
         }
 
@@ -399,7 +434,12 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         private void ProcessAutoLinks()
         {
             map.GetComponent<RM_MapComponent_ConduitRuns>()?.ProcessPending();      // a new pole adopts its run's look first
-            foreach (CompAerialAnchor a in pendingAuto.ToList())
+            // Polish (2026-11-24): sort queued simultaneous poles spatially so a batch (e.g. x = 0, 1, 5, 6) chains instead of pairing
+            var ordered = pendingAuto.OrderBy(p => p.Spawned ? p.Position.x : int.MaxValue)
+                                     .ThenBy(p => p.Spawned ? p.Position.z : int.MaxValue)
+                                     .ThenBy(p => p.thingIDNumber)
+                                     .ToList();
+            foreach (CompAerialAnchor a in ordered)
             {
                 if (!a.Spawned) { pendingAuto.Remove(a); pendingSince.Remove(a); continue; }
                 if (a.Faction == null)                                 // build_batch may set the faction a moment later
@@ -717,6 +757,10 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             CellRect view = Find.CameraDriver.CurrentViewRect.ExpandedBy(3);
             float wind = map.windManager.WindSpeed;
             bool sway = WireSway.Active(map, out lastSwayReason);
+            bool ignitionWindOn = IgnitionBridge.WindAvailable && AerialSettings.sway != WireSwayMode.Off &&
+                AerialMath.WireSwayPrefAllows((int)AerialSettings.sway, Prefs.PlantWindSway) && AerialSettings.swayStrength > 0.001f;
+            lastIgnitionWindAvailable = IgnitionBridge.WindAvailable;
+            lastSpanLean = 0;
             float time = Find.TickManager.TicksGame / 60f;
             float spanY = SpanAltitude;
             foreach (CompAerialAnchor a in Anchors)
@@ -749,6 +793,21 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                     {
                         m.Sway(time, stWind, Mathf.Max(AerialSettings.swayStrength, 0.25f), swung ? age : -1, bs.kick, bs.side, 0.12f * Mathf.Max(AerialSettings.swayStrength, 0.25f), stLook);
                         lastSwayDraws++;
+                    }
+                    else if (AerialKinds.Sways(a.Kind) && ignitionWindOn &&
+                             IgnitionBridge.TryGetWindAt(map, new IntVec3((int)Math.Floor(m.MidX), 0, (int)Math.Floor(m.MidZ)), out double iwx, out double iwz, out bool icalm))
+                    {
+                        lastIgnitionWindVx = iwx;
+                        lastIgnitionWindVz = iwz;
+                        lastIgnitionWindCalm = icalm;
+                        float amp = 0.12f * Mathf.Max(AerialSettings.swayStrength, 0.25f);
+                        if (icalm && !swung) { m.Rest(); }
+                        else
+                        {
+                            m.SwayWithWindVector(time, iwx, iwz, icalm, AerialSettings.swayStrength, swung ? age : -1, bs.kick, bs.side, amp);
+                            lastSwayDraws++;
+                        }
+                        lastSpanLean = m.LastLean;
                     }
                     else if ((sway || swung) && AerialKinds.Sways(a.Kind))   // phase 4: a pipe span is rigid, it never sways
                     {
@@ -1088,24 +1147,36 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             int tail = writhes ? AerialMath.WireTailCount(lay, CordMotion.WireWhipLen) : 0;
             if (tail > 0) pts = pts.GetRange(0, pts.Count - tail + 1);
             lay.TipNow = lay.Tip;
-            int v0 = verts.Count;
+            var uList = new List<double>(pts.Count);
             double u = 0;
             for (int i = 0; i < pts.Count; i++)
             {
-                P2 prev = i > 0 ? pts[i - 1] : pts[i], next = i < pts.Count - 1 ? pts[i + 1] : pts[i];
+                if (i > 0) u += P2.Dist(pts[i - 1], pts[i]) / (w * 4);
+                uList.Add(u);
+            }
+            var stations = new List<UvRun.Station>(pts.Count + 4);
+            UvRun.Stations(uList, stations);
+            for (int si = 0; si < stations.Count; si++)
+            {
+                UvRun.Station st = stations[si];
+                int i = st.I, i0 = i > 0 ? i - 1 : 0;
+                double px = pts[i0].X + (pts[i].X - pts[i0].X) * st.T;
+                double pz = pts[i0].Z + (pts[i].Z - pts[i0].Z) * st.T;
+                P2 prev = i0 > 0 ? pts[i0 - 1] : pts[i0], next = i < pts.Count - 1 ? pts[i + 1] : pts[i];
                 double tx = next.X - prev.X, tz = next.Z - prev.Z, tl = Math.Sqrt(tx * tx + tz * tz);
                 if (tl < 1e-9) { tx = 0; tz = -1; tl = 1; }
                 double nx = -tz / tl * w / 2, nz = tx / tl * w / 2;
-                if (i > 0) u += P2.Dist(pts[i - 1], pts[i]) / (w * 4);
-                // GPT pre-release C4: the hanging part draws at the span altitude, the part lying on the ground under pawns
                 float vy = AerialMath.FallenPointOnGround(lay, i) ? groundY : y;
-                verts.Add(new Vector3((float)(pts[i].X + nx), vy, (float)(pts[i].Z + nz)));
-                verts.Add(new Vector3((float)(pts[i].X - nx), vy, (float)(pts[i].Z - nz)));
-                uvs.Add(new Vector2((float)u, 1f)); uvs.Add(new Vector2((float)u, 0f));
-                if (i == 0) continue;
-                int q = v0 + 2 * (i - 1);
-                tris.Add(q); tris.Add(q + 2); tris.Add(q + 3);
-                tris.Add(q); tris.Add(q + 3); tris.Add(q + 1);
+                int vIdx = verts.Count;
+                verts.Add(new Vector3((float)(px + nx), vy, (float)(pz + nz)));
+                verts.Add(new Vector3((float)(px - nx), vy, (float)(pz - nz)));
+                uvs.Add(new Vector2((float)st.U, 1f)); uvs.Add(new Vector2((float)st.U, 0f));
+                if (!st.Opens && si > 0)
+                {
+                    int q = vIdx - 2;
+                    tris.Add(q); tris.Add(q + 2); tris.Add(q + 3);
+                    tris.Add(q); tris.Add(q + 3); tris.Add(q + 1);
+                }
             }
             }
             if (verts.Count == 0) return null;
@@ -1152,6 +1223,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         public int sig, seed;
         public CellRect rect;
         private readonly List<List<P2>> strands = new List<List<P2>>();
+        private readonly List<List<UvRun.Station>> strandStations = new List<List<UvRun.Station>>();
         /// <summary>State read: each strand's end points and insulator indices (B23).</summary>
         public List<AerialMath.SpanStrand> ends = new List<AerialMath.SpanStrand>();
         private readonly List<double> ts = new List<double>();
@@ -1161,6 +1233,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         private double midX, midZ;
         public double MidX => midX;
         public double MidZ => midZ;
+        public double LastLean { get; private set; }
         private Vector3[] verts;
         private P2 dir;
         private float y;
@@ -1194,36 +1267,43 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 // sway pins by the projected fraction (drip-loop samples are not uniform in t)
                 m.strandTs.Add(c.Select(q => AerialMath.ProjectT(s.A, s.B, q)).ToArray());
             }
-            int total = m.strands.Sum(s => s.Count) * 2;
-            m.verts = new Vector3[total];
-            var uvs = new Vector2[total];
+            var uvs = new List<Vector2>();
             var tris = new List<int>();
-            int v = 0;
             int minX = int.MaxValue, minZ = int.MaxValue, maxX = int.MinValue, maxZ = int.MinValue;
             foreach (List<P2> s in m.strands)
             {
+                var uList = new List<double>(s.Count);
                 double u = 0;
                 for (int i = 0; i < s.Count; i++)
                 {
                     if (i > 0) u += P2.Dist(s[i - 1], s[i]) / (m.Width * 4);
-                    uvs[v] = new Vector2((float)u, 1f);
-                    uvs[v + 1] = new Vector2((float)u, 0f);
-                    if (i > 0)
+                    uList.Add(u);
+                    minX = Math.Min(minX, (int)Math.Floor(s[i].X)); maxX = Math.Max(maxX, (int)Math.Floor(s[i].X));
+                    minZ = Math.Min(minZ, (int)Math.Floor(s[i].Z)); maxZ = Math.Max(maxZ, (int)Math.Floor(s[i].Z));
+                }
+                var stations = new List<UvRun.Station>(s.Count + 4);
+                UvRun.Stations(uList, stations);
+                m.strandStations.Add(stations);
+                for (int si = 0; si < stations.Count; si++)
+                {
+                    UvRun.Station st = stations[si];
+                    int vIdx = uvs.Count;
+                    uvs.Add(new Vector2((float)st.U, 1f));
+                    uvs.Add(new Vector2((float)st.U, 0f));
+                    if (!st.Opens && si > 0)
                     {
-                        int q = v - 2;
+                        int q = vIdx - 2;
                         tris.Add(q); tris.Add(q + 2); tris.Add(q + 3);
                         tris.Add(q); tris.Add(q + 3); tris.Add(q + 1);
                     }
-                    minX = Math.Min(minX, (int)Math.Floor(s[i].X)); maxX = Math.Max(maxX, (int)Math.Floor(s[i].X));
-                    minZ = Math.Min(minZ, (int)Math.Floor(s[i].Z)); maxZ = Math.Max(maxZ, (int)Math.Floor(s[i].Z));
-                    v += 2;
                 }
             }
+            m.verts = new Vector3[uvs.Count];
             m.rect = CellRect.FromLimits(minX - 1, minZ - 1, maxX + 1, maxZ + 1);
             m.mesh = new Mesh { name = "RM_AerialSpan" };
             m.WriteVerts(0, 0, 0);
             m.mesh.vertices = m.verts;
-            m.mesh.uv = uvs;
+            m.mesh.uv = uvs.ToArray();
             m.mesh.SetTriangles(tris, 0);
             m.mesh.RecalculateBounds();
             return m;
@@ -1231,6 +1311,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
 
         public void Rest()
         {
+            LastLean = 0;
             if (atRest) return;
             WriteVerts(0, 0, 0);
             mesh.vertices = verts;
@@ -1246,29 +1327,52 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             atRest = false;
         }
 
+        /// <summary>GSS 0.4.0 (bar wires_lean_with_ignition_wind): wind sway driven by Ignition's directional wind vector.</summary>
+        public void SwayWithWindVector(float time, double windVx, double windVz, bool isCalm, float strength, int blastAge, double kick, int side, float blastAmp, WireSwayLook? look = null)
+        {
+            WriteVerts(time, 0f, strength, blastAge, kick, side, blastAmp, look ?? AerialSettings.swayLook,
+                useDirectionalWind: true, windVx: windVx, windVz: windVz, isCalm: isCalm);
+            mesh.vertices = verts;
+            atRest = isCalm && blastAge < 0;
+        }
+
         /// <summary>Ribbon vertices; each sample swung as a hanging wire (AerialMath.SwayPose: sideways along the span's ground
         /// normal, rising toward the chord as it swings out), the insulator samples (t 0 and 1) never moved.</summary>
         private void WriteVerts(float time, float wind, float strength, int blastAge = -1, double kick = 0, int side = 0, float blastAmp = 0f,
-                                WireSwayLook look = WireSwayLook.Rope)
+                                WireSwayLook look = WireSwayLook.Rope, bool useDirectionalWind = false, double windVx = 0, double windVz = 0, bool isCalm = false)
         {
             var n = new P2(-dir.Z, dir.X);
             int v = 0;
+            LastLean = 0;
             for (int si = 0; si < strands.Count; si++)
             {
                 List<P2> s = strands[si];
-                var fr = AerialMath.SwayFrame(look, time, strength > 0 ? wind : 0, strength, si < strandSag.Count ? strandSag[si] : 0, seed, si, midX, midZ);
+                double sag = si < strandSag.Count ? strandSag[si] : 0;
+                AerialMath.SwayStrandFrame fr = useDirectionalWind
+                    ? AerialMath.SwayFrameWithWindVector(look, time, dir.X, dir.Z, windVx, windVz, isCalm, strength, sag, seed, si, midX, midZ)
+                    : AerialMath.SwayFrame(look, time, strength > 0 ? wind : 0, strength, sag, seed, si, midX, midZ);
+                if (si == 0) LastLean = fr.Still ? 0 : fr.Lean;
+                var swungPts = new P2[s.Count];
                 for (int i = 0; i < s.Count; i++)
                 {
                     double t = si < strandTs.Count && i < strandTs[si].Length ? strandTs[si][i] : i / (double)(s.Count - 1);
                     AerialMath.SwayPose(fr, t, out double off, out double rise);
                     if (blastAge >= 0) off += AerialMath.BlastSway(t, blastAge, kick, side, blastAmp, seed + si * 977);
-                    P2 p = new P2(s[i].X + n.X * off, s[i].Z + n.Z * off + rise);
-                    P2 prev = i > 0 ? s[i - 1] : s[i], next = i < s.Count - 1 ? s[i + 1] : s[i];
+                    swungPts[i] = new P2(s[i].X + n.X * off, s[i].Z + n.Z * off + rise);
+                }
+                List<UvRun.Station> stations = strandStations[si];
+                for (int k = 0; k < stations.Count; k++)
+                {
+                    UvRun.Station st = stations[k];
+                    int i1 = st.I, i0 = i1 > 0 ? i1 - 1 : 0;
+                    double px = swungPts[i0].X + (swungPts[i1].X - swungPts[i0].X) * st.T;
+                    double pz = swungPts[i0].Z + (swungPts[i1].Z - swungPts[i0].Z) * st.T;
+                    P2 prev = i0 > 0 ? swungPts[i0 - 1] : swungPts[i0], next = i1 < swungPts.Length - 1 ? swungPts[i1 + 1] : swungPts[i1];
                     double tx = next.X - prev.X, tz = next.Z - prev.Z, tl = Math.Sqrt(tx * tx + tz * tz);
                     if (tl < 1e-9) { tx = dir.X; tz = dir.Z; tl = 1; }
                     double nx = -tz / tl * Width / 2, nz = tx / tl * Width / 2;
-                    verts[v] = new Vector3((float)(p.X + nx), y, (float)(p.Z + nz));
-                    verts[v + 1] = new Vector3((float)(p.X - nx), y, (float)(p.Z - nz));
+                    verts[v] = new Vector3((float)(px + nx), y, (float)(pz + nz));
+                    verts[v + 1] = new Vector3((float)(px - nx), y, (float)(pz - nz));
                     v += 2;
                 }
             }

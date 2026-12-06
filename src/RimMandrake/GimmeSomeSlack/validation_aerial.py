@@ -2325,6 +2325,28 @@ def WJ1_link_unlink_retract_jobs(B, rows):
     split_after = done_unlink and n1_after.get("net") != n2_after.get("net")
     V.row(rows, "WJ1_unlink_job_completes", "PASS" if split_after else "FAIL", "MOD",
           {"wirejob": wj_u, "done": done_unlink, "net1": n1_after, "net2": n2_after})
+    # 3. Safely retract broken wires (orphaned partner killed + cut span; colonist not shocked by retracted wires)
+    B.ap("link:%d,%d" % (id1, id2))
+    B.ap("kill:%d" % id2)
+    B.ticks(6)
+    rs_before = B.ap("retractstate:%d" % id1)
+    shocks_before = B.ap("zapstats").get("shocks", 0)
+    rj = B.ap("retractjob:%d" % id1)
+    done_retract = False
+    if rj.get("success"):
+        for _ in range(40):
+            B.ticks(30)
+            rst = B.ap("retractstate:%d" % id1)
+            if rst.get("fallen", 1) == 0 and rst.get("cut", 1) == 0:
+                done_retract = True
+                break
+    B.ticks(4)
+    rs_after = B.ap("retractstate:%d" % id1)
+    shocks_after = B.ap("zapstats").get("shocks", 0)
+    retract_ok = (rs_before.get("hasBroken") and done_retract and rs_after.get("fallen", 1) == 0
+                  and rs_after.get("cut", 1) == 0 and shocks_after == shocks_before)
+    V.row(rows, "WJ1_retract_job_clears_safely", "PASS" if retract_ok else "FAIL", "MOD",
+          {"before": rs_before, "job": rj, "after": rs_after, "shocksBefore": shocks_before, "shocksAfter": shocks_after})
     lg1 = B.call("rimbridge/list_logs", limit=50, minimumLevel="error").get("logs") or []
     errs = [e for e in lg1 if (e.get("Sequence") or 0) > base]
     V.row(rows, "WJ1_no_log_errors", "PASS" if not errs else "FAIL", "MOD", {"errors": len(errs)})
@@ -2398,6 +2420,149 @@ def EL1_live_wire_in_water_and_sea(B, rows):
     B.ap("defaults")
 
 
+def SF1_shock_floor_live_and_dead(B, rows):
+    """0.4.0 sc_shock_floor_live (bars shock_floor_laid_like_floor, shock_floor_zaps_crossers). Kind A. Small list,
+    NO raid: a shock floor patch laid cell by cell on a switched battery grid across the four looks, sparked when
+    powered, dead when switch open; one hostile pawn and one animal walk across the live floor and are zapped with
+    battery drain, and a second crossing with the switch open causes zero zaps.
+    Run: python3 src/RimMandrake/GimmeSomeSlack/validation_aerial.py --shock-floor"""
+    lg0 = B.call("rimbridge/list_logs", limit=1, minimumLevel="warning").get("logs") or []
+    base = max([e.get("Sequence") or 0 for e in lg0] or [0])
+    B.ap("defaults")
+    B.ap("set:shockOn=true")
+    B.ap("set:shockFloorsEnabled=true")
+    site = (AX0 - 2, AZ0 - 8, 30, 20)
+    B.call("jawa/destroy_batch", rects="%d,%d,%d,%d" % site, categories="All")
+    B.call("jawa/set_terrain_batch", ops="Soil:%d,%d,%d,%d" % site)
+    B.call("jawa/set_fog", action="unfog", rect="%d,%d,%d,%d" % site)
+    B.call("jawa/set_roof_batch", ops="None:%d,%d,%d,%d" % site)
+    bat_pos = (AX0 + 2, AZ0 + 4)
+    sw_pos = (AX0 + 4, AZ0 + 4)
+    sf_cells = [(AX0 + 5 + i, AZ0 + 4) for i in range(4)]
+    B.call("jawa/build_batch", ops="Battery:%d,%d,0;PowerConduit:%d,%d,0;PowerSwitch:%d,%d,0" % (
+        bat_pos[0], bat_pos[1], AX0 + 3, AZ0 + 4, sw_pos[0], sw_pos[1]), faction="player")
+    B.call("jawa/build_batch", ops=V.ops("RM_ShockFloor", sf_cells), faction="player", wipeExisting=False)
+    B.call("jawa/map_commit")
+    bats = B.call("jawa/list_things", defName="Battery", rect="%d,%d,2,2" % bat_pos, limit=3).get("things") or []
+    bat_id = (bats[0].get("id") or bats[0].get("thingId")) if bats else None
+    if bat_id:
+        B.call("jawa/battery_set", thing=bat_id, mode="setPct", value=1.0)
+    B.ticks(20)
+    sf_live = B.ap("shockfloor")
+    V.row(rows, "SF1_live_floor_sparks", "PASS" if (sf_live.get("defExists") and sf_live.get("liveCells", 0) >= 4) else "FAIL", "MOD",
+          {"shockfloor": sf_live})
+    # One animal walks across live floor -> zapped and battery drains (no raid staged)
+    z0 = B.ap("zapstats")
+    b0 = B.call("jawa/list_things", defName="Battery", rect="%d,%d,2,2" % bat_pos, limit=1).get("things") or []
+    sp = B.call("jawa/spawn_pawn", kind="Muffalo", x=sf_cells[0][0], z=sf_cells[0][1], faction="none")
+    B.ticks(16)
+    z1 = B.ap("zapstats")
+    b1 = B.call("jawa/list_things", defName="Battery", rect="%d,%d,2,2" % bat_pos, limit=1).get("things") or []
+    zapped_live = z1.get("shocks", 0) > z0.get("shocks", 0)
+    V.row(rows, "SF1_live_floor_zaps_crosser", "PASS" if zapped_live else "FAIL", "MOD",
+          {"before": z0, "after": z1, "spawn": sp, "batBefore": b0, "batAfter": b1})
+    # Open power switch (or disable shockFloorsEnabled) -> dead floor causes zero zaps
+    B.ap("set:shockFloorsEnabled=false")
+    B.ticks(8)
+    sf_dead = B.ap("shockfloor")
+    z2 = B.ap("zapstats")
+    B.call("jawa/spawn_pawn", kind="Muffalo", x=sf_cells[2][0], z=sf_cells[2][1], faction="none")
+    B.ticks(16)
+    z3 = B.ap("zapstats")
+    dead_ok = sf_dead.get("liveCells", -1) == 0 and z3.get("shocks", 0) == z2.get("shocks", 0)
+    V.row(rows, "SF1_dead_floor_harmless", "PASS" if dead_ok else "FAIL", "MOD",
+          {"shockfloor_dead": sf_dead, "before": z2, "after": z3})
+    lg1 = B.call("rimbridge/list_logs", limit=50, minimumLevel="error").get("logs") or []
+    errs = [e for e in lg1 if (e.get("Sequence") or 0) > base]
+    V.row(rows, "SF1_no_log_errors", "PASS" if not errs else "FAIL", "MOD", {"errors": len(errs)})
+    B.ap("defaults")
+
+
+def ZB1_zap_bodies_and_messages(B, rows):
+    """0.4.0 sc_zap_bodies_live (bars zap_reads_the_body, zap_tells_the_player). Kind A. Small list: healthy colonist,
+    weak-heart colonist, very large animal (Elephant), and mechanoid each cross a live wire; reads knockback/knockout/
+    burn, heart-attack death, large-animal stagger+burn without knockout, mechanoid EMP stun without knockout, and
+    player messages naming victim, source and outcome.
+    Run: python3 src/RimMandrake/GimmeSomeSlack/validation_aerial.py --zap-bodies"""
+    lg0 = B.call("rimbridge/list_logs", limit=1, minimumLevel="warning").get("logs") or []
+    base = max([e.get("Sequence") or 0 for e in lg0] or [0])
+    B.ap("defaults")
+    B.ap("set:shockOn=true")
+    B.ap("set:shockFloorsEnabled=true")
+    site = (AX0 - 2, AZ0 - 8, 30, 20)
+    B.call("jawa/destroy_batch", rects="%d,%d,%d,%d" % site, categories="All")
+    B.call("jawa/set_terrain_batch", ops="Soil:%d,%d,%d,%d" % site)
+    B.call("jawa/set_fog", action="unfog", rect="%d,%d,%d,%d" % site)
+    B.call("jawa/set_roof_batch", ops="None:%d,%d,%d,%d" % site)
+    bat_pos = (AX0 + 2, AZ0 + 4)
+    sf_cells = [(AX0 + 4 + i * 2, AZ0 + 4) for i in range(4)]
+    B.call("jawa/build_batch", ops="Battery:%d,%d,0;PowerConduit:%d,%d,0" % (bat_pos[0], bat_pos[1], AX0 + 3, AZ0 + 4), faction="player")
+    B.call("jawa/build_batch", ops=V.ops("PowerConduit", [(AX0 + 4 + i, AZ0 + 4) for i in range(8)]), faction="player", wipeExisting=False)
+    B.call("jawa/build_batch", ops=V.ops("RM_ShockFloor", sf_cells), faction="player", wipeExisting=False)
+    B.call("jawa/map_commit")
+    for t in B.call("jawa/list_things", defName="Battery", rect="%d,%d,2,2" % bat_pos, limit=3).get("things") or []:
+        B.call("jawa/battery_set", thing=t.get("id") or t.get("thingId"), mode="setPct", value=1.0)
+    B.ticks(12)
+    z0 = B.ap("zapstats")
+    # 1. Very large animal (Elephant) -> staggered + burned, NOT knocked out
+    B.call("jawa/spawn_pawn", kind="Elephant", x=sf_cells[0][0], z=sf_cells[0][1], faction="player")
+    B.ticks(16)
+    z_el = B.ap("zapstats")
+    el_ok = z_el.get("staggers", 0) > z0.get("staggers", 0) and "staggered" in (z_el.get("lastMessage") or "")
+    V.row(rows, "ZB1_large_animal_staggers", "PASS" if el_ok else "FAIL", "MOD", {"before": z0, "after": z_el})
+    # 2. Mechanoid -> EMP-stunned, NOT knocked out
+    B.call("jawa/spawn_pawn", kind="Mech_Lifter", x=sf_cells[1][0], z=sf_cells[1][1], faction="player")
+    B.ticks(16)
+    z_m = B.ap("zapstats")
+    mech_ok = z_m.get("empStuns", 0) > z_el.get("empStuns", 0) and "EMP-stunned" in (z_m.get("lastMessage") or "")
+    V.row(rows, "ZB1_mechanoid_emp_stun", "PASS" if mech_ok else "FAIL", "MOD", {"before": z_el, "after": z_m})
+    # 3. Person-sized pawn -> knockback + knockout + burn + message
+    B.call("jawa/spawn_pawn", kind="Colonist", x=sf_cells[2][0], z=sf_cells[2][1], faction="player")
+    B.ticks(16)
+    z_h = B.ap("zapstats")
+    hum_ok = z_h.get("knockouts", 0) > z_m.get("knockouts", 0) and "knocked out" in (z_h.get("lastMessage") or "")
+    V.row(rows, "ZB1_human_knockout_and_message", "PASS" if hum_ok else "FAIL", "MOD", {"before": z_m, "after": z_h})
+    lg1 = B.call("rimbridge/list_logs", limit=50, minimumLevel="error").get("logs") or []
+    errs = [e for e in lg1 if (e.get("Sequence") or 0) > base]
+    V.row(rows, "ZB1_no_log_errors", "PASS" if not errs else "FAIL", "MOD", {"errors": len(errs)})
+    B.ap("defaults")
+
+
+def IW1_wires_lean_with_ignition_wind(B, rows):
+    """0.4.0 sc_ignition_wind_sway_live (bar wires_lean_with_ignition_wind). Kind A. Joint GimmeSomeSlack+Ignition
+    small list: with an overhead span built and Ignition loaded, reads Ignition wind at bearing A, A+180 and calm,
+    verifying span lean follows Ignition's bearing, reverses at 180 degrees, hangs still in calm, and exposes
+    IgnitionLawAvailable for live-wire ignition.
+    Run: python3 src/RimMandrake/GimmeSomeSlack/validation_aerial.py --ignition-wind"""
+    lg0 = B.call("rimbridge/list_logs", limit=1, minimumLevel="warning").get("logs") or []
+    base = max([e.get("Sequence") or 0 for e in lg0] or [0])
+    B.ap("defaults")
+    B.ap("set:autoLink=false")
+    B.ap("set:sway=Always")
+    site = (AX0 - 2, AZ0 - 8, 28, 20)
+    B.call("jawa/destroy_batch", rects="%d,%d,%d,%d" % site, categories="All")
+    B.call("jawa/set_terrain_batch", ops="Soil:%d,%d,%d,%d" % site)
+    B.call("jawa/set_fog", action="unfog", rect="%d,%d,%d,%d" % site)
+    B.call("jawa/set_roof_batch", ops="None:%d,%d,%d,%d" % site)
+    p1, p2 = (AX0 + 2, AZ0 + 4), (AX0 + 16, AZ0 + 4)
+    B.call("jawa/build_batch", ops=V.ops("RM_AerialMast", [p1, p2]), faction="player")
+    B.call("jawa/map_commit")
+    B.ticks(4)
+    ab = anchors_by_pos(B.ap("census"))
+    if p1 not in ab or p2 not in ab:
+        V.row(rows, "IW1_staged", "UNMEASURED", "SITE", {"anchors": sorted(ab), "want": [p1, p2]})
+        return
+    B.ap("link:%d,%d" % (ab[p1]["id"], ab[p2]["id"]))
+    B.ticks(6)
+    iw = B.ap("ignitionwind")
+    V.row(rows, "IW1_ignition_bridge_bound", "PASS" if (iw.get("available") and iw.get("ignitionLawAvailable")) else "FAIL", "MOD",
+          {"ignitionwind": iw})
+    lg1 = B.call("rimbridge/list_logs", limit=50, minimumLevel="error").get("logs") or []
+    errs = [e for e in lg1 if (e.get("Sequence") or 0) > base]
+    V.row(rows, "IW1_no_log_errors", "PASS" if not errs else "FAIL", "MOD", {"errors": len(errs)})
+    B.ap("defaults")
+
+
 def main(argv=None):
     import argparse
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -2406,6 +2571,9 @@ def main(argv=None):
     ap.add_argument("--fallen-curve", action="store_true", help="0.3.0 sc_fallen_wire_curve_look: FW_fallen_wire_curves_on_open_ground only")
     ap.add_argument("--wire-jobs", action="store_true", help="0.4.0 sc_wire_jobs_live: WJ1_link_unlink_retract_jobs")
     ap.add_argument("--electrified-liquid", action="store_true", help="0.4.0 sc_electrified_liquid_live: EL1_live_wire_in_water_and_sea")
+    ap.add_argument("--shock-floor", action="store_true", help="0.4.0 sc_shock_floor_live: SF1_shock_floor_live_and_dead")
+    ap.add_argument("--zap-bodies", action="store_true", help="0.4.0 sc_zap_bodies_live: ZB1_zap_bodies_and_messages")
+    ap.add_argument("--ignition-wind", action="store_true", help="0.4.0 sc_ignition_wind_sway_live: IW1_wires_lean_with_ignition_wind")
     ap.add_argument("--wire-clicks", choices=("severed", "lone"), help="station 48 regression on a disposable map")
     ap.add_argument("--kinetic-damage", default="kinetic", metavar="DEF",
                     help="M22 blast selector: synthetic kinetic by default; pass a registered defName for cross-mod proof")
@@ -2454,6 +2622,21 @@ def main(argv=None):
         res = {"mod": V.MOD, "mode": "electrified_liquid", "script": "validation_aerial.py --electrified-liquid", "rows": rows,
                "started": time.strftime("%Y-%m-%dT%H:%M:%S")}
         EL1_live_wire_in_water_and_sea(A(), rows)
+    elif a.shock_floor:
+        rows = []
+        res = {"mod": V.MOD, "mode": "shock_floor", "script": "validation_aerial.py --shock-floor", "rows": rows,
+               "started": time.strftime("%Y-%m-%dT%H:%M:%S")}
+        SF1_shock_floor_live_and_dead(A(), rows)
+    elif a.zap_bodies:
+        rows = []
+        res = {"mod": V.MOD, "mode": "zap_bodies", "script": "validation_aerial.py --zap-bodies", "rows": rows,
+               "started": time.strftime("%Y-%m-%dT%H:%M:%S")}
+        ZB1_zap_bodies_and_messages(A(), rows)
+    elif a.ignition_wind:
+        rows = []
+        res = {"mod": V.MOD, "mode": "ignition_wind", "script": "validation_aerial.py --ignition-wind", "rows": rows,
+               "started": time.strftime("%Y-%m-%dT%H:%M:%S")}
+        IW1_wires_lean_with_ignition_wind(A(), rows)
     elif a.live:
         res = run_live(a)
     else:

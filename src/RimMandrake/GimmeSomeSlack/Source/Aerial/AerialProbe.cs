@@ -70,7 +70,32 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             // 0.1.1 live rows (his walk of 2026-11-20): pole button icons (row 9), the mast's print layer (row 13), roofs over a pole (row 14)
             if (cmd == "icons")
                 return Ok(cmd, "\"link\":" + B(CompAerialAnchor.IconLink != null) + ",\"unlink\":" + B(CompAerialAnchor.IconUnlink != null) +
-                               ",\"linkName\":" + S(CompAerialAnchor.IconLink?.name ?? "") + ",\"unlinkName\":" + S(CompAerialAnchor.IconUnlink?.name ?? ""));
+                               ",\"retract\":" + B(CompAerialAnchor.IconRetract != null) +
+                               ",\"linkName\":" + S(CompAerialAnchor.IconLink?.name ?? "") + ",\"unlinkName\":" + S(CompAerialAnchor.IconUnlink?.name ?? "") +
+                               ",\"retractName\":" + S(CompAerialAnchor.IconRetract?.name ?? ""));
+            if (cmd == "shockfloor")
+            {
+                comp.MarkContactsDirty();
+                ThingDef sfDef = DefDatabase<ThingDef>.GetNamedSilentFail(ShockFloorRule.DefName);
+                int total = sfDef != null ? map.listerThings.ThingsOfDef(sfDef).Count : 0;
+                return Ok(cmd, "\"defExists\":" + B(sfDef != null) + ",\"total\":" + total +
+                               ",\"liveCells\":" + comp.ShockFloorCellCount + ",\"sparks\":" + comp.shockFloorSparks +
+                               ",\"zaps\":" + RM_FallenWireShock.shockFloorZaps +
+                               ",\"menuVisible\":" + B(ShockRule.ShockFloorInBuildMenu(AerialSettings.shockFloorsEnabled)));
+            }
+            if (cmd == "zapstats")
+                return Ok(cmd, "\"shocks\":" + RM_FallenWireShock.shocks + ",\"knockouts\":" + RM_FallenWireShock.knockouts +
+                               ",\"staggers\":" + RM_FallenWireShock.staggers + ",\"empStuns\":" + RM_FallenWireShock.empStuns +
+                               ",\"kills\":" + RM_FallenWireShock.kills +
+                               ",\"lastOutcome\":" + S(RM_FallenWireShock.lastZapOutcome) +
+                               ",\"lastMessage\":" + S(RM_FallenWireShock.lastZapMessage));
+            if (cmd == "ignitionwind" || cmd == "spanlean")
+            {
+                bool avail = IgnitionBridge.TryGetWindAt(map, map.Center, out double wx, out double wz, out bool calm);
+                return Ok(cmd, "\"available\":" + B(avail) + ",\"ignitionLawAvailable\":" + B(IgnitionBridge.IgnitionLawAvailable) +
+                               ",\"vx\":" + F((float)wx) + ",\"vz\":" + F((float)wz) + ",\"calm\":" + B(calm) +
+                               ",\"lastSpanLean\":" + F((float)comp.lastSpanLean));
+            }
             if (cmd.StartsWith("drawlayer:") || cmd.StartsWith("roofgate:") || cmd.StartsWith("roofpaint:"))
             {
                 string arg = cmd.Substring(cmd.IndexOf(':') + 1);
@@ -189,6 +214,31 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                                ",\"cut\":" + wa.links.Count(l => l.state == SpanState.Cut) +
                                ",\"jobsDone\":" + WireOrders.jobsDone + ",\"linksCompleted\":" + WireOrders.linksCompleted +
                                ",\"unlinksCompleted\":" + WireOrders.unlinksCompleted + (by != null ? ",\"by\":" + S(by) : ""));
+            }
+            if (cmd.StartsWith("retractorder:") || cmd.StartsWith("retractjob:") || cmd.StartsWith("retractstate:"))
+            {
+                string verb = cmd.Substring(0, cmd.IndexOf(':'));
+                CompAerialAnchor ra = CompAerialAnchor.Of(ById(map, int.Parse(cmd.Substring(verb.Length + 1), CultureInfo.InvariantCulture)));
+                if (ra == null) return Fail(cmd, "not an anchor");
+                string by = null;
+                if (verb == "retractorder") Retracting.OrderRetract(ra);
+                else if (verb == "retractjob")
+                {
+                    Retracting.SetDesignated(ra.parent, true);
+                    var wg = new WorkGiver_RetractWires();
+                    Pawn p = map.mapPawns.FreeColonistsSpawned.Where(c => !c.Downed && wg.HasJobOnThing(c, ra.parent, true))
+                        .OrderBy(c => c.Position.DistanceToSquared(ra.Position)).FirstOrDefault();
+                    if (p == null) return Fail(cmd, "no free colonist can take the retract job");
+                    p.jobs.TryTakeOrderedJob(wg.JobOnThing(p, ra.parent, true));
+                    by = p.ThingID;
+                }
+                return Ok(cmd, "\"hasBroken\":" + B(Retracting.HasBrokenWires(ra)) +
+                               ",\"designated\":" + B(Retracting.Designated(ra.parent)) +
+                               ",\"fallen\":" + ra.fallen.Count +
+                               ",\"cut\":" + ra.links.Count(l => l.state == SpanState.Cut) +
+                               ",\"up\":" + ra.links.Count(l => l.state == SpanState.Up) +
+                               ",\"jobsDone\":" + Retracting.jobsDone + ",\"wiresRetracted\":" + Retracting.wiresRetracted +
+                               (by != null ? ",\"by\":" + S(by) : ""));
             }
             if (cmd.StartsWith("unlink:")) { var (a, b) = Pair(map, cmd.Substring(7)); return Ok(cmd, "\"done\":" + B(a != null && b != null && CompAerialAnchor.Unlink(a, b, instant: true))); }
             if (cmd.StartsWith("cut:")) { var (a, b) = Pair(map, cmd.Substring(4)); return Ok(cmd, "\"done\":" + B(a != null && b != null && CompAerialAnchor.Cut(a, b, 0.5f, true))); }

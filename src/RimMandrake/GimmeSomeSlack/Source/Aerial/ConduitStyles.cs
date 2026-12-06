@@ -25,6 +25,8 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         /// <summary>Conduit defs styled in stage 2 (WaterproofConduit inherits the comp from PowerConduit).</summary>
         public static readonly string[] ConduitDefs = { "PowerConduit", "WaterproofConduit" };
         public static readonly string[] SwitchDefs = { "PowerSwitch" };
+        /// <summary>GSS 0.4.0 (bar shock_floor_laid_like_floor): shock floor adopts its run's look across all four looks.</summary>
+        public static readonly string[] ShockFloorDefs = { ShockFloorRule.DefName };
         /// <summary>Styled by the same picker (4 looks, build menu, copy, Frame guard) but NOT a run member: a lamp is a
         /// machine, and machines end a run (design 2.1), so a lamp keeps its own picked look (art round 5, 2026-10-04).
         /// 0.2.0 (bar wall_lamp_takes_looks, T_WALL_LAMP_LOOKS_OFFLINE): the vanilla wall lamp takes the looks as the standing
@@ -62,15 +64,16 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
 
         public static bool IsConduitDef(string d) => d != null && Array.IndexOf(ConduitDefs, d) >= 0;
         public static bool IsSwitchDef(string d) => d != null && Array.IndexOf(SwitchDefs, d) >= 0;
+        public static bool IsShockFloorDef(string d) => d != null && Array.IndexOf(ShockFloorDefs, d) >= 0;
         public static bool IsLampDef(string d) => d != null && Array.IndexOf(LampDefs, d) >= 0;
 
         /// <summary>Is a def a RUN MEMBER (restyled by "All connected", carries the run's look): the overhead anchors
-        /// (AerialStyles.StyledDefs: masts, lamp masts, wall brackets), and the conduit and switch defs that carry the style
+        /// (AerialStyles.StyledDefs: masts, lamp masts, wall brackets), and the conduit, switch and shock-floor defs that carry the style
         /// field (<paramref name="stylable"/>). A lamp is styled but never a member: a machine ends a run (design 2.1). Another
         /// mod's thing (a FlowWorks pipe pole, a pipe) is never one: each mod restyles only its own (owner 2026-11-22).
         /// ConduitStylePicker builds its member set from this (bar restyle_whole_line, T_LINE_RESTYLE_OFFLINE).</summary>
         public static bool IsRunMemberDef(string defName, bool stylable) =>
-            defName != null && (Array.IndexOf(AerialStyles.StyledDefs, defName) >= 0 || (stylable && (IsConduitDef(defName) || IsSwitchDef(defName))));
+            defName != null && (Array.IndexOf(AerialStyles.StyledDefs, defName) >= 0 || (stylable && (IsConduitDef(defName) || IsSwitchDef(defName) || IsShockFloorDef(defName))));
 
         /// <summary>GPT pre-release D8: a conduit GSS draws as cords that is not ours (another mod's conduit with no style
         /// field) BRIDGES: the flood walks through it, but it is never a member.</summary>
@@ -169,6 +172,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             if (string.IsNullOrEmpty(name)) return false;
             foreach (string d in ConduitDefs) if (TryDef(name, d, ref def, ref look, ref colour)) return true;
             foreach (string d in SwitchDefs) if (TryDef(name, d, ref def, ref look, ref colour)) return true;
+            foreach (string d in ShockFloorDefs) if (TryDef(name, d, ref def, ref look, ref colour)) return true;
             foreach (string d in LampDefs) if (TryDef(name, d, ref def, ref look, ref colour)) return true;
             return false;
         }

@@ -227,6 +227,7 @@ namespace RimMandrake.GimmeSomeSlack
                     string colour = p.Substring(p.LastIndexOf('_') + 1);
                     var dv = new Dictionary<DecalKind, Material>(d);
                     if (colour != "Orange")
+                    {
                         foreach (var kv in ColourSlots)
                         {
                             string vp = StyleDir + "ExtCord/" + colour + "/" + kv.Value;
@@ -236,6 +237,11 @@ namespace RimMandrake.GimmeSomeSlack
                             int q = IsFace(kv.Key) ? FaceQueue : PieceQueue;
                             dv[kv.Key] = MaterialPool.MatFrom(new MaterialRequest(vt, ShaderDatabase.Transparent, tint ?? Color.white) { renderQueue = q });
                         }
+                        // Polish (2026-12-04): Modern live cut end per cord colour (own EndFrayed_Live if present, else bright EndFrayed_Dead)
+                        Texture2D liveCol = Tex(StyleDir + "ExtCord/" + colour + "/EndFrayed_Live") ?? Tex(StyleDir + "ExtCord/" + colour + "/EndFrayed_Dead");
+                        if (liveCol != null)
+                            dv[DecalKind.FrayLive] = MaterialPool.MatFrom(new MaterialRequest(liveCol, ShaderDatabase.Transparent, new Color(1f, 0.96f, 0.88f, 1f)) { renderQueue = PieceQueue });
+                    }
                     PieceColors.Add(colour);
                     vd.Add(dv);
                 }

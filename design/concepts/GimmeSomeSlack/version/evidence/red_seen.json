@@ -13,7 +13,7 @@
   "test_blob": "5717047a6032af5935e789f33254d9a945c6ee2c"
  },
  "T_CORD_ENTERS_HOLE_OFFLINE": {
-  "at": "2026-11-24T18:54:46Z",
+  "at": "2026-12-06T20:52:06Z",
   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --holes-only",
   "file": "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/HoleEntryChecks.cs",
   "last": "32/36 checks passed (cord enters hole only)",
@@ -23,33 +23,46 @@
   ],
   "patch_sha": "3332415653fcaf74",
   "rc": 1,
-  "test_blob": "39ea3b4360cbee8337798b179acd787553dfd7e3"
+  "test_blob": "957605fc4f60d13a02e712962eeeea9b61ef27c7"
+ },
+ "T_CORD_ENTRY_CENSUS": {
+  "at": "2026-12-06T20:50:15Z",
+  "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_cord_entry_census.py",
+  "file": "src/RimMandrake/GimmeSomeSlack/selftest_gss_cord_entry_census.py",
+  "last": "COULD NOT LOOK: the contract is incoherent: modes ['Side', 'Corners'], port-clear [], default Side",
+  "patch": "--- a/src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs\n+++ b/src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs\n@@ -24,7 +24,7 @@\n         public static readonly CordEntryMode Default = CordEntryMode.Side;\n \n         /// <summary>The modes that keep a cord off every cell-edge midpoint: the only ones allowed on a pipe device.</summary>\n-        public static readonly CordEntryMode[] PortClear = { CordEntryMode.Corners };\n+        public static readonly CordEntryMode[] PortClear = { }; // FAULT: no port-clear mode\n \n         private static readonly HashSet<string> corners = new HashSet<string>();\n \n",
+  "patch_files": [
+   "src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs"
+  ],
+  "patch_sha": "220ed510338a4195",
+  "rc": 2,
+  "test_blob": "cfc7c77fef666a0f4bc8aceeda092a246700ba61"
  },
  "T_CORE": {
-  "at": "2026-12-01T16:55:14Z",
+  "at": "2026-12-06T21:01:28Z",
   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py",
   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
-  "last": "6020/6023 checks passed",
-  "patch": "diff --git a/src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs b/src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs\nindex f7836ac9620..4479d4a6ffa 100644\n--- a/src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs\n+++ b/src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs\n@@ -2894,8 +2894,7 @@ namespace RimMandrake.GimmeSomeSlack.Core\n                 VId v = atA ? e.A : e.B;\n                 CordNode nd = g.Nodes[v], far = g.Nodes[atA ? e.B : e.A];\n                 if (nd.Type != NodeType.Junction || !far.IsMachine || far.Machine == null || far.Machine.Foot\n-                    || CordGraph.BaseLampApproach(far.Machine) || opt.PileFor(nd.Cell) != PileArt.Strips\n-                    || CordEntry.AtCorners(far.Machine.DefName)) continue;   // a corner-entry device: its lead comes in at a corner (NubSkipsCorners)\n+                    || CordGraph.BaseLampApproach(far.Machine) || opt.PileFor(nd.Cell) != PileArt.Strips) continue;\n                 V2 ad = ArmDir(g, e, atA);\n                 var arm = new Cell((int)ad.X, (int)ad.Z);\n                 if (!g.MachineArmsOf(v).Contains(arm)) continue;\n@@ -2933,11 +2932,8 @@ namespace RimMandrake.GimmeSomeSlack.Core\n             {\n                 VId v = atA ? e.A : e.B;\n                 CordNode nd = g.Nodes[v], far = g.Nodes[atA ? e.B : e.A];\n-                // NubSkipsCorners (GSS 0.3.0 walk, station 47, 2026-12-01): the arm's straight plug lands on the middle of the\n-                // device's side, the pipe port of a device that declares CordEntryMode.Corners; its lead takes the routed lay to the corner\n                 if (nd.Type != NodeType.Junction || nd.IsBlob || !v.IsCellish || !far.IsMachine || far.Machine == null\n-                    || far.Machine.Foot || CordGraph.BaseLampApproach(far.Machine) || opt.PileFor(nd.Cell) == PileArt.Strips\n-                    || CordEntry.AtCorners(far.Machine.DefName)) continue;\n+                    || far.Machine.Foot || CordGraph.BaseLampApproach(far.Machine) || opt.PileFor(nd.Cell) == PileArt.Strips) continue;\n                 V2 a = ArmDir(g, e, atA);\n                 if (!g.MachineArmsOf(v).Contains(new Cell((int)a.X, (int)a.Z))) continue;\n                 MachineInfo m = far.Machine;\n",
+  "last": "6150/6155 checks passed",
+  "patch": "--- a/src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs\n+++ b/src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs\n@@ -720,7 +720,7 @@\n         // ------------------------------------------------------------------ 0.4.0 wire-work colonist jobs (pure state machine)\n         /// <summary>True when a span is physically strung and bridges its two anchors' power nets (Up or pending Unlink;\n         /// never Planned or Cut).</summary>\n-        public static bool SpanCarriesPower(SpanState state) => state == SpanState.Up || state == SpanState.Unlinking;\n+        public static bool SpanCarriesPower(SpanState state) => state == SpanState.Up || state == SpanState.Unlinking || state == SpanState.Planned; // FAULT\n \n         /// <summary>True when the wire hangs in the air between its two poles.</summary>\n         public static bool SpanIsPhysicallyUp(SpanState state) => state == SpanState.Up || state == SpanState.Unlinking;\n",
   "patch_files": [
-   "src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs"
+   "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs"
   ],
-  "patch_sha": "92cea2e8c88caa4b",
+  "patch_sha": "aa428af58d388fef",
   "rc": 1,
-  "test_blob": "656d12448a20d0c0e7bfc9304b8967f197963ac2"
+  "test_blob": "5717047a6032af5935e789f33254d9a945c6ee2c"
  },
  "T_FALLEN_CURVE_OFFLINE": {
-  "at": "2026-12-01T10:03:19Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+  "at": "2026-12-06T20:49:51Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --aerial-only",
   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
-  "last": "5978/5980 checks passed",
+  "last": "363/365 checks passed (aerial only)",
   "patch": "--- a/src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs\n+++ b/src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs\n@@ -811,7 +811,7 @@\n                 if (sPos >= reach - 1e-9) break;\n             }\n             RoundTouchdown(lay);\n-            FallenPolish?.Invoke(lay, walkable);\n+            // planted: the 0.2.0 touchdown put back (no unkink)\n             lay.Tip = lay.Pts[lay.Pts.Count - 1];\n             lay.TipNow = lay.Tip;\n             return lay;\n",
   "patch_files": [
    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs"
   ],
   "patch_sha": "1e1b37349c306c43",
   "rc": 1,
-  "test_blob": "6e775c4fa68782228a1b973db59446e053304467"
+  "test_blob": "5717047a6032af5935e789f33254d9a945c6ee2c"
  },
  "T_GATE": {
   "at": "2026-12-01T10:36:14Z",
@@ -90,31 +103,57 @@
   "rc": 1,
   "test_blob": "5d0069fb7fe6cbd69522ce9439dc99b416b0f48b"
  },
- "T_LAUNCH_WARNING_OFFLINE": {
-  "at": "2026-12-01T10:11:55Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+ "T_IGNITION_SPARK_ROUTE_OFFLINE": {
+  "at": "2026-12-06T20:49:17Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --aerial-only",
   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
-  "last": "5964/5980 checks passed",
+  "last": "364/365 checks passed (aerial only)",
+  "patch": "--- a/src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs\n+++ b/src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs\n@@ -315,7 +315,7 @@\n         /// the 0.3.0 vanilla/FlowWorks route when Ignition is absent.</summary>\n         public static bool RouteLiveWireIgnition(bool ignitionPresent, Func<string, bool> submitIgnitionLaw, Func<bool> fallbackRoute)\n         {\n-            if (ignitionPresent) return submitIgnitionLaw != null && submitIgnitionLaw(\"live wire\");\n+            if (false && ignitionPresent) return submitIgnitionLaw != null && submitIgnitionLaw(\"live wire\"); // FAULT: bypasses Ignition\n             return fallbackRoute != null && fallbackRoute();\n         }\n \n",
+  "patch_files": [
+   "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs"
+  ],
+  "patch_sha": "dd364b6cddd6c541",
+  "rc": 1,
+  "test_blob": "5717047a6032af5935e789f33254d9a945c6ee2c"
+ },
+ "T_IGNITION_WIND_SWAY_OFFLINE": {
+  "at": "2026-12-06T20:49:06Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --aerial-only",
+  "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+  "last": "364/365 checks passed (aerial only)",
+  "patch": "--- a/src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs\n+++ b/src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs\n@@ -282,7 +282,7 @@\n             double len = Math.Sqrt(dirX * dirX + dirZ * dirZ);\n             if (len < 1e-9) return 0;\n             double nx = -dirZ / len, nz = dirX / len;\n-            return nx * windVx + nz * windVz;\n+            return 1.0; // FAULT: ignores Ignition wind bearing\n         }\n \n         /// <summary>GSS 0.4.0 (bar wires_lean_with_ignition_wind): sway frame driven by Ignition's directional wind\n",
+  "patch_files": [
+   "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs"
+  ],
+  "patch_sha": "5da317fd5ed65a39",
+  "rc": 1,
+  "test_blob": "5717047a6032af5935e789f33254d9a945c6ee2c"
+ },
+ "T_LAUNCH_WARNING_OFFLINE": {
+  "at": "2026-12-06T20:50:02Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --aerial-only",
+  "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+  "last": "348/365 checks passed (aerial only)",
   "patch": "--- a/src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs\t2026-12-01 00:27:43.337357100 -0800\n+++ b/src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs\t2026-12-01 00:27:43.361065200 -0800\n@@ -517,8 +517,7 @@\n             foreach (LaunchAnchor a in anchors) if (!byId.ContainsKey(a.Id)) byId[a.Id] = a;\n             foreach (LaunchAnchor ship in anchors.Where(a => a.Aboard).OrderBy(a => a.Id))\n             {\n-                RemovalPlan plan = PlanRemoval(ship.Id, false, ship.Spans, aboard, keepAboard);\n-                foreach (int g in SnappedAtLaunch(plan, aboard, false))\n+                foreach (int g in ship.Spans.Where(s => !aboard.Contains(s.Item1)).Select(s => s.Item1))\n                 {\n                     if (named.Any(n => n.Ground == g)) continue;\n                     bool known = byId.TryGetValue(g, out LaunchAnchor ga);\n",
   "patch_files": [
    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs"
   ],
   "patch_sha": "71fbaa9d8db294a6",
   "rc": 1,
-  "test_blob": "6e775c4fa68782228a1b973db59446e053304467"
+  "test_blob": "5717047a6032af5935e789f33254d9a945c6ee2c"
  },
  "T_LINE_RESTYLE_OFFLINE": {
-  "at": "2026-11-24T11:01:23Z",
+  "at": "2026-12-06T21:09:28Z",
   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py",
   "file": "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/LineRestyleChecks.cs",
-  "last": "5828/5841 checks passed",
-  "patch": "--- a/src/RimMandrake/GimmeSomeSlack/Source/Aerial/ConduitStyles.cs\n+++ b/src/RimMandrake/GimmeSomeSlack/Source/Aerial/ConduitStyles.cs\n@@ -234,9 +234,7 @@\n                 for (int i = 0; i < l.Count; i++)\n                     if (l[i] != t && joins(l[i])) yield return l[i];\n             }\n-            if (spans != null)\n-                foreach ((T other, bool up) in spans)\n-                    if (up && other != null) yield return other;\n+            // FAULT: the overhead spans are not followed, so the flood stops at a pole\n         }\n \n         /// <summary>The floor lamps hooked to a run (RM_MapComponent_ConduitRuns.LampsOf is this over the map): a lamp's power\n",
+  "last": "6142/6155 checks passed",
+  "patch": "--- a/src/RimMandrake/GimmeSomeSlack/Source/Aerial/ConduitStyles.cs\n+++ b/src/RimMandrake/GimmeSomeSlack/Source/Aerial/ConduitStyles.cs\n@@ -287,9 +287,7 @@\n                 for (int i = 0; i < l.Count; i++)\n                     if (l[i] != t && joins(l[i])) yield return l[i];\n             }\n-            if (spans != null)\n-                foreach ((T other, bool up) in spans)\n-                    if (up && other != null) yield return other;\n+            // FAULT: overhead spans dropped so flood stops at pole\n         }\n \n         /// <summary>The floor lamps hooked to a run (RM_MapComponent_ConduitRuns.LampsOf is this over the map): a lamp's power\n",
   "patch_files": [
    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/ConduitStyles.cs"
   ],
-  "patch_sha": "a8c83ea42ee12e35",
+  "patch_sha": "f9d1d1b8d5910fb6",
   "rc": 1,
-  "test_blob": "4c70b42475dbd09eb998b4910012de011b90fa79"
+  "test_blob": "359c07c8f8ea66b453cbef9ee49fba9963dcde69"
  },
  "T_LOOK_ICONS_OFFLINE": {
   "at": "2026-11-24T11:09:51Z",
@@ -208,17 +247,30 @@
   "test_blob": "c1d29774595ccbf53c8886b0e2d157202ecedc1d"
  },
  "T_REJOIN_CLEARS_CUT_OFFLINE": {
-  "at": "2026-12-01T16:55:18Z",
+  "at": "2026-12-06T20:50:14Z",
   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --aerial-only",
   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
-  "last": "251/255 checks passed (aerial only)",
+  "last": "360/365 checks passed (aerial only)",
   "patch": "diff --git a/src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs b/src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs\nindex b556e56c118..5bc38215ec9 100644\n--- a/src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs\n+++ b/src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs\n@@ -484,7 +484,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial\n                         if (reached.Add(n)) queue.Enqueue(n);\n             foreach ((int a, int b, SpanState st) in all)\n             {\n-                if (st != SpanState.Cut || a == b || !reached.Contains(a) || !reached.Contains(b)) continue;\n+                if (st != SpanState.Cut || a == b || !(reached.Contains(a) || reached.Contains(b))) continue;\n                 var pair = (Math.Min(a, b), Math.Max(a, b));\n                 if (!gone.Contains(pair)) gone.Add(pair);\n             }\n",
   "patch_files": [
    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs"
   ],
   "patch_sha": "95a08f0f5a58f6f4",
   "rc": 1,
-  "test_blob": "656d12448a20d0c0e7bfc9304b8967f197963ac2"
+  "test_blob": "5717047a6032af5935e789f33254d9a945c6ee2c"
+ },
+ "T_RETRACT_JOB_OFFLINE": {
+  "at": "2026-12-06T20:48:32Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --aerial-only",
+  "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+  "last": "364/368 checks passed (aerial only)",
+  "patch": "--- a/src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs\n+++ b/src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs\n@@ -1725,7 +1725,8 @@\n                 for (int i = 0; i < cords.Count; i++) plan.CordIndices.Add(i);\n             if (links != null)\n                 for (int i = 0; i < links.Count; i++)\n-                    if (links[i].state == SpanState.Cut) plan.CutPartnerIds.Add(links[i].otherId);\n+                    // FAULT: skip cut links\n+                    if (false) plan.CutPartnerIds.Add(links[i].otherId);\n             return plan;\n         }\n \n",
+  "patch_files": [
+   "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs"
+  ],
+  "patch_sha": "f98a089cc0464f82",
+  "rc": 1,
+  "test_blob": "5717047a6032af5935e789f33254d9a945c6ee2c"
  },
  "T_SETTINGS_SWEEP_OFFLINE": {
   "at": "2026-12-01T12:45:54Z",
@@ -243,6 +295,19 @@
    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/ShockRule.cs"
   ],
   "patch_sha": "32f65ecc91ad634c",
+  "rc": 1,
+  "test_blob": "5717047a6032af5935e789f33254d9a945c6ee2c"
+ },
+ "T_SHOCK_FLOOR_OFFLINE": {
+  "at": "2026-12-06T20:48:43Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --aerial-only",
+  "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+  "last": "364/365 checks passed (aerial only)",
+  "patch": "--- a/src/RimMandrake/GimmeSomeSlack/Source/Aerial/ShockFloorRule.cs\n+++ b/src/RimMandrake/GimmeSomeSlack/Source/Aerial/ShockFloorRule.cs\n@@ -44,7 +44,7 @@\n         /// <summary>True when a shock floor cell is live (emits contacts and sparks): requires Live wires can shock,\n         /// Shock floors enabled, and a powered grid.</summary>\n         public static bool IsLive(bool shockOn, bool shockFloorsEnabled, bool gridPowered) =>\n-            ShockRule.ShockFloorLive(shockOn, shockFloorsEnabled, gridPowered);\n+            true; // FAULT: zaps even with switch open\n \n         /// <summary>True when a shock floor cell draws live spark flecks. A dead or switched-off floor draws no sparks.</summary>\n         public static bool SparksNow(bool shockOn, bool shockFloorsEnabled, bool gridPowered) =>\n",
+  "patch_files": [
+   "src/RimMandrake/GimmeSomeSlack/Source/Aerial/ShockFloorRule.cs"
+  ],
+  "patch_sha": "70212db8ead2135a",
   "rc": 1,
   "test_blob": "5717047a6032af5935e789f33254d9a945c6ee2c"
  },
@@ -312,7 +377,7 @@
   "test_blob": "10c54cd9026dde1be615cdef1f6d38e3d91add14"
  },
  "T_STUB_JOINS": {
-  "at": "2026-11-24T08:44:59Z",
+  "at": "2026-12-06T20:53:04Z",
   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --joins-only",
   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
   "last": "11/12 checks passed (stub joins only)",
@@ -322,33 +387,33 @@
   ],
   "patch_sha": "37ed953c4d33d01e",
   "rc": 1,
-  "test_blob": "3a50c0cdf340cbbd4985b7dafa6e157c6ef241c4"
+  "test_blob": "5717047a6032af5935e789f33254d9a945c6ee2c"
  },
  "T_SWITCH_EXIT_STRAIGHT_OFFLINE": {
-  "at": "2026-12-04T16:37:22Z",
+  "at": "2026-12-06T20:51:02Z",
   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --switchexit-only",
   "file": "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/SwitchExitChecks.cs",
-  "last": "5/7 checks passed (switch exit only)",
+  "last": "10/12 checks passed (switch exit only)",
   "patch": "--- a/src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs\n+++ b/src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs\n@@ -4220,7 +4220,6 @@\n             double skew = r.Range(-StripSkew, StripSkew);\n             // a strip whose lead goes into the power switch beside it lies square, its lead on the switch stub's axis (OnSwitchAxis)\n             MachineInfo sw = upstream != null ? SwitchBeside(g, upstream, v, nd, lead) : null;\n-            if (sw != null) skew = 0;\n             V2 along = CordAudit.Rot(AsV2(lead), skew), side = CordAudit.Rot(AsV2(faces), skew);\n             // the plugs stand out on the sockets' side: the strip sits back a little, so strip and plugs centre on the node\n             // one plugged into the wall stands back from it a little, so its lead is a short cord and not its nub pressed on the outlet\n@@ -4230,7 +4229,6 @@\n                 CordNode far = g.Nodes[upstream.A == v ? upstream.B : upstream.A];\n                 if (far.Type == NodeType.StubWall) centre = OnWallLeadArc(centre, along, side, far);\n             }\n-            if (sw != null) centre = OnSwitchAxis(centre, along, side, sw);\n             return new StripPose\n             {\n                 Centre = centre,\n",
   "patch_files": [
    "src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs"
   ],
   "patch_sha": "479aef2954276fb2",
   "rc": 1,
-  "test_blob": "4c4d6f2461556cea571f891ca41d4e2f6f72de17"
+  "test_blob": "21b09711cacdf57e80c136d29886e4d9b4fcda36"
  },
  "T_SWITCH_LIGHT_OFFLINE": {
-  "at": "2026-11-23T14:49:27Z",
+  "at": "2026-12-06T20:53:42Z",
   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --switchlight-only",
   "file": "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/SwitchLightChecks.cs",
-  "last": "695/1058 checks passed (switch light only)",
-  "patch": "diff --git a/src/RimMandrake/GimmeSomeSlack/Source/Core/SwitchLight.cs b/src/RimMandrake/GimmeSomeSlack/Source/Core/SwitchLight.cs\n--- a/src/RimMandrake/GimmeSomeSlack/Source/Core/SwitchLight.cs\n+++ b/src/RimMandrake/GimmeSomeSlack/Source/Core/SwitchLight.cs\n@@ -31,7 +31,7 @@\n         public static SwitchLamp Of(bool settingOn, bool closed, bool powered)\n         {\n             if (!settingOn || !powered) return SwitchLamp.Dark;\n-            return closed ? SwitchLamp.Green : SwitchLamp.Red;\n+            return closed ? SwitchLamp.Red : SwitchLamp.Green;\n         }\n     }\n }\n",
+  "last": "697/1060 checks passed (switch light only)",
+  "patch": "--- a/src/RimMandrake/GimmeSomeSlack/Source/Core/SwitchLight.cs\n+++ b/src/RimMandrake/GimmeSomeSlack/Source/Core/SwitchLight.cs\n@@ -31,7 +31,7 @@\n         public static SwitchLamp Of(bool settingOn, bool closed, bool powered)\n         {\n             if (!settingOn || !powered) return SwitchLamp.Dark;\n-            return closed ? SwitchLamp.Green : SwitchLamp.Red;\n+            return closed ? SwitchLamp.Red : SwitchLamp.Green; // FAULT: colours swapped\n         }\n \n         /// <summary>Does this switch draw its glow out? The Futuristic look's closed art carries its own cyan glow; with no power on\n",
   "patch_files": [
    "src/RimMandrake/GimmeSomeSlack/Source/Core/SwitchLight.cs"
   ],
-  "patch_sha": "c4bb17ac45ef3cd0",
+  "patch_sha": "55ea6c501b677aad",
   "rc": 1,
-  "test_blob": "4bd0137315f9eb1ffae23e4f633ef94879ddb77b"
+  "test_blob": "ff3ee80b3eb184297045807d93664efe4a5d638f"
  },
  "T_SWITCH_OFF_NODE_OFFLINE": {
   "at": "2026-11-21T01:45:07Z",
@@ -399,6 +464,19 @@
    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs"
   ],
   "patch_sha": "74da8eb3d4305dc8",
+  "rc": 1,
+  "test_blob": "5717047a6032af5935e789f33254d9a945c6ee2c"
+ },
+ "T_ZAP_RULE_OFFLINE": {
+  "at": "2026-12-06T20:48:55Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --aerial-only",
+  "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+  "last": "364/365 checks passed (aerial only)",
+  "patch": "--- a/src/RimMandrake/GimmeSomeSlack/Source/Aerial/ZapRule.cs\n+++ b/src/RimMandrake/GimmeSomeSlack/Source/Aerial/ZapRule.cs\n@@ -71,6 +71,7 @@\n \n             if (body == ZapBodyKind.Mechanical)\n             {\n+                return new ZapDecision { Outcome = ZapOutcome.None }; // FAULT: ignores mechanoids\n                 return new ZapDecision\n                 {\n                     Outcome = ZapOutcome.EmpStun,\n",
+  "patch_files": [
+   "src/RimMandrake/GimmeSomeSlack/Source/Aerial/ZapRule.cs"
+  ],
+  "patch_sha": "3c09553b88b3f626",
   "rc": 1,
   "test_blob": "5717047a6032af5935e789f33254d9a945c6ee2c"
  }

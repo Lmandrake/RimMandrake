@@ -30,4 +30,32 @@
     </requiredCapacities>
   </WorkGiverDef>
 
+  <!-- GSS 0.4.0 (bar retract_broken_wires_job): safely retract every broken wire of a pole back to it. -->
+  <DesignationDef>
+    <defName>RM_RetractWires</defName>
+    <texturePath>Designations/Flick</texturePath>
+    <targetType>Thing</targetType>
+    <removeIfBuildingDespawned>true</removeIfBuildingDespawned>
+  </DesignationDef>
+
+  <JobDef>
+    <defName>RM_RetractWires</defName>
+    <driverClass>RimMandrake.GimmeSomeSlack.Aerial.JobDriver_RetractWires</driverClass>
+    <reportString>safely retracting broken wires at TargetA.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>RM_RetractWires</defName>
+    <label>safely retract broken wires</label>
+    <giverClass>RimMandrake.GimmeSomeSlack.Aerial.WorkGiver_RetractWires</giverClass>
+    <workType>Construction</workType>
+    <priorityInType>116</priorityInType>
+    <verb>retract wires</verb>
+    <gerund>retracting wires</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
 </Defs>

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GSS 0.4.0 (bars shock_floor_laid_like_floor, shock_floor_zaps_crossers): crude shock floor of broken, frayed
+     cable ends laid cell by cell like a floor. Unlocked by Electricity, carries power like a conduit, wears its run's
+     look across Scrapper/Industrial/Modern/Futuristic, sparks and zaps crossers while powered, and lies dead when the
+     power is cut or the Shock floors setting is off. Plain Building (save-safe). -->
+<Defs>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>RM_ShockFloor</defName>
+    <label>shock floor</label>
+    <description>A crude mat of broken, frayed power cable ends laid cell by cell like a floor. Carries power like a conduit; while its grid has power, the ends spark and zap anything that crosses them, draining a little power on each zap. Cut the power with a switch to cross safely.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <altitudeLayer>Conduits</altitudeLayer>
+    <passability>Standable</passability>
+    <pathCost>0</pathCost>
+    <fillPercent>0</fillPercent>
+    <rotatable>false</rotatable>
+    <selectable>true</selectable>
+    <neverMultiSelect>false</neverMultiSelect>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <designationCategory>Power</designationCategory>
+    <constructEffect>ConstructMetal</constructEffect>
+    <researchPrerequisites>
+      <li>Electricity</li>
+    </researchPrerequisites>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+    <repairEffect>Repair</repairEffect>
+    <placingDraggableDimensions>2</placingDraggableDimensions>
+    <graphicData>
+      <texPath>RimMandrake/GimmeSomeSlack/EndFrayed_Dead</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+      <damageData><enabled>false</enabled></damageData>
+    </graphicData>
+    <uiIconPath>RimMandrake/GimmeSomeSlack/EndFrayed_Live</uiIconPath>
+    <building>
+      <isEdifice>false</isEdifice>
+      <isInert>false</isInert>
+      <isPowerConduit>false</isPowerConduit>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToBuild>80</WorkToBuild>
+      <Flammability>0.5</Flammability>
+      <Beauty>-2</Beauty>
+    </statBases>
+    <costList>
+      <Steel>4</Steel>
+    </costList>
+    <placeWorkers>
+      <li>RimMandrake.GimmeSomeSlack.Aerial.PlaceWorker_ShockFloor</li>
+    </placeWorkers>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTransmitter</compClass>
+        <transmitsPower>true</transmitsPower>
+      </li>
+      <li Class="CompProperties_Styleable" />
+    </comps>
+  </ThingDef>
+
+  <!-- Four looks for the shock floor (Scrapper, Industrial, Modern, Futuristic) -->
+  <ThingStyleDef>
+    <defName>RM_ShockFloor_Scrapper</defName>
+    <label>scrapper</label>
+    <graphicData>
+      <texPath>RimMandrake/GimmeSomeSlack/EndFrayed_Dead</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+  </ThingStyleDef>
+
+  <ThingStyleDef>
+    <defName>RM_ShockFloor_Industrial</defName>
+    <label>industrial</label>
+    <graphicData>
+      <texPath>RimMandrake/GimmeSomeSlack/Styles/StarWars/EndFrayed_Dead</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+  </ThingStyleDef>
+
+  <ThingStyleDef>
+    <defName>RM_ShockFloor_Modern</defName>
+    <label>modern</label>
+    <graphicData>
+      <texPath>RimMandrake/GimmeSomeSlack/Styles/ExtCord/EndFrayed_Dead</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+  </ThingStyleDef>
+
+  <ThingStyleDef>
+    <defName>RM_ShockFloor_Futuristic</defName>
+    <label>futuristic</label>
+    <graphicData>
+      <texPath>RimMandrake/GimmeSomeSlack/Styles/Cybertek/EndFrayed_Dead</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+  </ThingStyleDef>
+
+</Defs>

@@ -56,6 +56,9 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         /// <summary>How many wires the broken span carried (round 3: every one of them falls). 0 = not recorded (an older
         /// save): this anchor's own insulator count, capped by the "wires per span" setting.</summary>
         public int wires;
+        /// <summary>Polish (2026-11-24): anchor rotation when a ship-to-ground wire snapped at launch (-1 = not recorded),
+        /// so PostSwapMap rotates the stump offset if the gravship lands turned.</summary>
+        public int launchRot = -1;
 
         public void ExposeData()
         {
@@ -66,6 +69,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             Scribe_Values.Look(ref length, "length");
             Scribe_Values.Look(ref seed, "seed");
             Scribe_Values.Look(ref cutPartner, "cutPartner", -1);
+            Scribe_Values.Look(ref launchRot, "launchRot", -1);
         }
     }
 
@@ -115,9 +119,10 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         // fetched on first use, on the main thread (gizmos): a static initializer ran on the loading thread, where ContentFinder answers
         // null ("Tried to get a resource ... from a different thread"), and the buttons drew the missing-texture square (his walk of
         // 2026-11-20, row 9; selftest_gss_main_thread_textures.py refuses a texture in a static initializer)
-        private static Texture2D iconLink, iconUnlink;
+        private static Texture2D iconLink, iconUnlink, iconRetract;
         internal static Texture2D IconLink => iconLink ??= ContentFinder<Texture2D>.Get("UI/Commands/TryReconnect", false);
         internal static Texture2D IconUnlink => iconUnlink ??= ContentFinder<Texture2D>.Get("UI/Designators/Cancel", false);
+        internal static Texture2D IconRetract => iconRetract ??= ContentFinder<Texture2D>.Get("RimMandrake/GimmeSomeSlack/UI/RetractWires", false) ?? IconLink;
 
         public AerialAnchorExtension Ext => def.GetModExtension<AerialAnchorExtension>() ?? DefaultExt;
         private static readonly AerialAnchorExtension DefaultExt = new AerialAnchorExtension();
@@ -228,6 +233,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 toward = l.other.Position - Position,
                 length = Mathf.Min(Vector3.Distance(l.other.BasePoint, BasePoint) * 0.5f, SnappedStumpCells),
                 seed = (int)AerialMath.Hash(thingIDNumber, l.other.thingIDNumber, 11),
+                launchRot = parent.Rotation.AsInt,
             });
             var partners = links.Where(l => l.other != null && !plan.Kept.Contains(l.other.thingIDNumber)).Select(l => l.other).ToList();
             foreach (CompAerialAnchor p in partners)
@@ -315,11 +321,15 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         {
             base.PostSwapMap();
             if (!Spawned) return;
-            // the ship's half of each span that snapped at launch hangs from this anchor and lies toward where its partner stood
+            // the ship's half of each span that snapped at launch hangs from this anchor and lies toward where its partner stood,
+            // rotated if the gravship landed turned (polish 2026-11-24)
             foreach (FallenCord f in launchSnapped)
             {
-                IntVec3 t = Position + f.toward;
+                int dx = f.toward.x, dz = f.toward.z;
+                if (f.launchRot >= 0) (dx, dz) = AerialMath.RotateOffset(dx, dz, parent.Rotation.AsInt - f.launchRot);
+                IntVec3 t = Position + new IntVec3(dx, 0, dz);
                 f.toward = new IntVec3(Mathf.Clamp(t.x, 0, Map.Size.x - 1), 0, Mathf.Clamp(t.z, 0, Map.Size.z - 1));
+                f.launchRot = -1;
                 fallen.Add(f);
             }
             bool snapped = launchSnapped.Count > 0;
@@ -597,6 +607,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             foreach (CompAerialAnchor x in new[] { a, b })
             {
                 if (x?.parent != null && x.Spawned && !Restringing.HasCut(x)) Restringing.SetDesignated(x.parent, false);
+                if (x?.parent != null && x.Spawned && !Retracting.HasBrokenWires(x)) Retracting.SetDesignated(x.parent, false);
                 if (x != null) WireOrders.SyncDesignation(x);
             }
             foreach (int id in AerialMath.ReseedOnLinkChange(a.thingIDNumber, b.thingIDNumber))
@@ -688,6 +699,19 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                         foreach (CompAerialAnchor o in links.Where(l => AerialMath.SpanHasPendingOrder(l.state) && l.other != null).Select(l => l.other).ToList())
                             CancelWireOrder(this, o);
                     },
+                };
+            }
+            if (Retracting.HasBrokenWires(this))
+            {
+                bool retractMarked = Retracting.Designated(parent);
+                yield return new Command_Action
+                {
+                    defaultLabel = retractMarked ? "Cancel retract" : "Safely retract wires",
+                    defaultDesc = retractMarked
+                        ? "Take the retract order off this anchor."
+                        : "Order a constructor to walk to this anchor and safely wind every broken wire back to it (works even when the far pole is out of reach, destroyed, or flown away). The constructor is not shocked by those wires.",
+                    icon = IconRetract,
+                    action = () => Retracting.OrderRetract(this),
                 };
             }
             if (links.Any(l => l.state == SpanState.Cut && l.other != null))

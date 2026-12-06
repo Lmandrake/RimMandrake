@@ -103,7 +103,10 @@
     <Compile Include="Aerial\AerialMath.cs" />
     <Compile Include="Aerial\FallenUnkink.cs" />
     <Compile Include="Aerial\ShockRule.cs" />
+    <Compile Include="Aerial\ZapRule.cs" />
+    <Compile Include="Aerial\ShockFloorRule.cs" />
     <Compile Include="Aerial\ConductiveLiquid.cs" />
+    <Compile Include="Aerial\IgnitionBridge.cs" />
     <Compile Include="Aerial\FloorEndShock.cs" />
     <Compile Include="Aerial\AerialLineProfiles.cs" />
     <Compile Include="Aerial\TapLedger.cs" />
@@ -116,6 +119,7 @@
     <Compile Include="Aerial\AerialStyles.cs" />
     <Compile Include="Aerial\RestringJob.cs" />
     <Compile Include="Aerial\WireOrderJob.cs" />
+    <Compile Include="Aerial\RetractJob.cs" />
     <Compile Include="..\..\_Shared\StylePicker\StylePickerCore.cs" Link="Shared\StylePicker\StylePickerCore.cs" />
     <Compile Include="..\..\_Shared\StylePicker\StylePickMemory.cs" Link="Shared\StylePicker\StylePickMemory.cs" />
     <Compile Include="Aerial\StylePicker.cs" />
