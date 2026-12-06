@@ -1,0 +1,2 @@
+Renaming a mod's About.xml <name> silently breaks every PatchOperationFindMod that names it (FindMod matches the display name, not the packageId; a patch that matches nothing logs nothing). Before a rename lands, grep src for the old name in Patches. FlowWorks' rename on 2026-12-06 broke six patches in five mods; only WreckedMachines' T_DISTILLATION_LOADS saw it.
+item: RIMMANDRAKE_AUTOBUILD_WRECKEDMACHINES_ONE_BARS_LEFT
