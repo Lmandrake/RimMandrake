@@ -34,8 +34,9 @@ The question: which game-side C# files of a mod can hold a fault that no offline
   character, a preprocessor line or an `operator` declaration). With `--faults`, each given patch is one plant
   instead (the grill's `mutation_faults/*.diff`).
 - **The reading of a plant.** The commands run in order of their baseline time, and stop at the first that reads red.
-  A command whose baseline is green reads red on a non-zero exit. A command whose baseline is red reads red on a new
-  `FAIL` label; with no labels it is blind for this census. A red whose output holds a C# compile error (`error CS`) on
+  A plant timeout reads RED before baseline exit and label comparison. For a run that finishes, a command whose
+  baseline is green reads red on a non-zero exit. A command whose baseline is red reads red on a new `FAIL` label.
+  With no baseline labels, the finished run is blind. A red whose output holds a C# compile error (`error CS`) on
   the planted file reads INVALID: the plant did not compile, so it is no behaviour catch.
 - **The verdict of a file.** UNGUARDED when every plant in it SURVIVED (each command looked, none read red); GUARDED
   when a plant in it read RED; COULD NOT LOOK or INVALID otherwise. The census names the UNGUARDED files.
@@ -107,8 +108,9 @@ The question: which game-side C# files of a mod can hold a fault that no offline
   every other byte stays.
 - **offline-commands-drop-the-parts-of-a-whole.** `offline_commands` takes each distinct offline command once, adds
   `python3 <file>` for a `.py` row with no command, and drops `C --only X` when `C` is in the list.
-- **a-red-baseline-reads-new-labels.** Against a red baseline, a run reads red only on a `FAIL` label that the baseline
-  lacks; with no labels the command is blind.
+- **a-red-baseline-reads-new-labels.** Against a red baseline, a finished run reads red only on a `FAIL` label that
+  the baseline lacks. With no baseline labels, the finished run is blind.
+  A timed-out run reads red even against a red baseline with no labels.
 - **a-compile-error-on-the-plant-is-invalid.** A red run whose output holds `error CS` on the planted file reads
   INVALID, not RED.
 - **the-census-names-the-unread-file-and-not-the-read-one.** On a fixture mod with one game-side file that its offline

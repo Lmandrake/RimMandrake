@@ -163,12 +163,15 @@ def t_a_red_baseline_reads_new_labels():
     blind = MC.reads_red({"rc": 1, "labels": []}, {"rc": 1, "labels": ["FAIL [x]"]})
     green = MC.reads_red({"rc": 0, "labels": []}, {"rc": 2, "labels": []})
     hung = MC.reads_red({"rc": 0, "labels": []}, {"rc": None, "labels": [], "timed_out": True})
+    hung_red = MC.reads_red({"rc": 1, "labels": []}, {"rc": None, "labels": [], "timed_out": True})
     labels = MC.fail_labels("FAIL [a/b]: cost 0.1\nFAIL: test_x (m.C)\nERROR: test_y (m.C)\nok FAIL inside\n"
                             "FAIL [game_smoke:room] (rc=82):\nFAIL [kernels] (rc=1):\n")
     ok = (same is False and new is True and blind is None and green is True and hung is True
+          and hung_red is True
           and labels == {"FAIL [a/b]", "FAIL: test_x (m.C)", "ERROR: test_y (m.C)", "FAIL [game_smoke:room]",
                          "FAIL [kernels]"})
-    return ok, "same %s new %s blind %s green %s hung %s labels %s" % (same, new, blind, green, hung, labels)
+    return ok, ("same %s new %s blind %s green %s hung %s hung on red %s labels %s"
+                % (same, new, blind, green, hung, hung_red, labels))
 
 
 def t_a_compile_error_on_the_plant_is_invalid():
