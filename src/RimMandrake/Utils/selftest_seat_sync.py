@@ -327,9 +327,11 @@ def main() -> int:
         for bad in ("", sha[:1]):
             rc, out = run(seat, "--dry-run", "--superseded", bad)
             check(rc == 1 and "does not name exactly one commit" in out, "--superseded %r frees nothing: %s" % (bad, out[-120:]))
+        superseded_head = git(seat, "rev-parse", "HEAD")
         rc, out = run(seat, "--superseded", sha)
         check(rc == 0 and "unpublished" not in Path(seat, shard).read_text() and "named superseded" in out, "a named commit goes: " + out[-120:])
-        check(git(seat, "branch", "--list", "backup/*") != "", "the backup branch keeps it")
+        backup_tips = git(seat, "for-each-ref", "--format=%(objectname)", "refs/heads/backup/").splitlines()
+        check(superseded_head in backup_tips, "a backup branch points to the superseded commit")
 
         # PUBLISH_EDGES_FIX_MODE_GLOB_DLL_RESET: a chmod-only local commit changes no blob; it is NOT already upstream
         run(seat, "--superseded", sha) if rc else None
