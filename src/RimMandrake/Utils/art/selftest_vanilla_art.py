@@ -199,9 +199,12 @@ def t_bc4_decodes_known_block() -> None:
     px = V._bc4_decode(block, 4, 4)
     want = [[200, 100, 185, 200]] * 4
     check("bc4_decodes_known_block", px.tolist() == want, f"{px.tolist()}")
-    # r0 <= r1: the 6- and 7-index entries are 0 and 255
-    block2 = bytes([50, 150]) + (sum(v << (3 * k) for k, v in enumerate([6, 7] * 8))).to_bytes(6, "little")
-    check("bc4 low-mode 0 and 255", V._bc4_decode(block2, 4, 4)[0].tolist() == [0, 255, 0, 255])
+    # r0 <= r1: index 2 is (4*50 + 150)//5 = 70, and indices 6 and 7 are 0 and 255.
+    idx = [6, 7, 2, 7] * 4
+    bits = sum(v << (3 * k) for k, v in enumerate(idx))
+    block2 = bytes([50, 150]) + bits.to_bytes(6, "little")
+    row = V._bc4_decode(block2, 4, 4)[0].tolist()
+    check("bc4 low-mode interpolation and extremes", row == [0, 255, 70, 255], f"lane values {row}")
 
 
 def t_swizzle_grey_and_premul() -> None:
