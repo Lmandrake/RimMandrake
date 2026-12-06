@@ -2193,3 +2193,108 @@ Outcome: CLEAN
 - what: Read all 8 unread systemd units whole and checked their `ExecStart` targets and boundary pages (`idle-assets-wake` 9/9 CLEAN, `publish-watchdog` 9/9 CLEAN). Verified schedules, `TimeoutStartSec` hang guards, `Slice=rm-verifier.slice`, `UnsetEnvironment`, and `WantedBy=timers.target`. Marked all 8 clean.
 - landed: main (with this log entry)
 - machine: nothing
+
+## SCAN_UNREAD_PIPELINE scene_core.py   2026-12-05 18:44 PST
+- files: src/RimMandrake/Utils/scene_core.py
+- result: CLEAN
+- what: Read `scene_core.py` whole against `design/specs/2026-11-23-scene-library/boundary.md`, `selftest_scene_library.py`, and `scene_library_mutants.py`. Verified `Refused`/`NotBuilt`/`Fault`/`ReplyLost`/`CallFailed`, `Receipt.as_dict` top-level `marks`, `Value` `.v` raising `VALUE_NOT_READ` and `_no` blocking truthiness/coercion, and `RunResult.hit` raising `CONDITION_UNKNOWN`. Both `selftest_scene_library.py` (`22 of 22`, `57 of 57`) and `scene_library_mutants.py` (`48 of 48 plants seen red`) passed. Marked clean.
+- landed: main (with this log entry)
+- machine: nothing
+
+## SCAN_UNREAD_PIPELINE scene_library_mutants.py   2026-12-05 18:44 PST
+- files: src/RimMandrake/Utils/scene_library_mutants.py
+- result: CLEAN
+- what: Read `scene_library_mutants.py` whole against `design/specs/2026-11-23-scene-library/boundary.md`. Verified isolated `copy_tree` in temp dirs, unique anchor checks (`count == 1`), `-B` subprocess runs with 300 s hang guard, clean-copy control gate, and all 48 plants. Ran `scene_library_mutants.py` (`clean copy: GREEN`, `48 of 48 plants seen red`). Marked clean.
+- landed: main (with this log entry)
+- machine: nothing
+
+## SCAN_UNREAD_PIPELINE scene_repeats.py   2026-12-05 18:44 PST
+- files: src/RimMandrake/Utils/scene_repeats.py
+- result: CLEAN
+- what: Read `scene_repeats.py` whole against `design/specs/2026-11-23-bridge-v2/boundary.md` §STAMP AGAIN (8 of 8 promises) and `selftest_scene_repeats.py`. Verified `station_digest`/`station_lines` relative-coordinate hashing and truncation refusals, `mod_digests`, `Series` cluster/map-wide/reset-digest/fresh-process/cross-talk/counts/ledger-lines logic, and `read_mod_digests`. `selftest_scene_repeats.py` passed (`8 checks passed`). Marked clean.
+- landed: main (with this log entry)
+- machine: nothing
+
+## SCAN_UNREAD_PIPELINE small_list.py   2026-12-05 18:44 PST
+- files: src/RimMandrake/Utils/small_list.py
+- result: CLEAN
+- what: Read `small_list.py` whole against `design/specs/2026-11-24-full-list-walk-not-per-mod/boundary.md`, `design/specs/2026-11-28-joint-walk/boundary.md`, `selftest_walk_small_list.py`, and `selftest_joint_walk.py`. Verified XML dependency/MayRequire/FindMod scanning, `CouldNotLook` on unreadable installs/XML/compose files, retry on flaky `modset_builder.scan`, DLC/zoom/Character Editor/Cherry Picker/folded-mod judging, `walk_save_why`, and `check_joint`. Both selftests passed (`0 of 49 checks failed`, `16 of 16 promises pass`). Marked clean.
+- landed: main (with this log entry)
+- machine: nothing
+
+## SCAN_UNREAD_PIPELINE stage_map.py   2026-12-05 18:44 PST
+- files: src/RimMandrake/Utils/stage_map.py
+- result: CLEAN
+- what: Read `stage_map.py` whole against `design/specs/2026-11-23-bridge-v2/boundary.md` §THE STAGE MAP, `selftest_stage_map_terrain.py`, and `selftest_prove_stage_map_rows.py`. Verified WSL `outer` env unquoting and lock wrapping, `empty_map` with `clearOverlays=True`, green-room provisioning, clamped `pick_tile`, current-map read-back guard before emptying, and exit 1/2 handling. Both offline tests passed (`4 of 4`, `4 checks passed`). Marked clean.
+- landed: main (with this log entry)
+- machine: nothing
+
+## SCAN_UNREAD_PIPELINE control_acts_export_breaks_accept.py   2026-12-05 18:44 PST
+- files: src/RimMandrake/rimflow/acceptance/control_acts_export_breaks_accept.py
+- result: CLEAN
+- what: Read `control_acts_export_breaks_accept.py` whole against `design/specs/2026-11-19-control-acts-export/boundary.md`. Verified isolated temp copy excluding live settings, exact promise-set match, unbroken-test gate, unique anchor checks, and temp-dir cleanup in `finally`. Ran script directly (`PASS control_acts_export_breaks: 11 of 11 breaks rejected by their named test`). Marked clean.
+- landed: main (with this log entry)
+- machine: nothing
+
+## SCAN_UNREAD_PIPELINE game_only_exit_guards_break_accept.py   2026-12-05 18:44 PST
+- files: src/RimMandrake/rimflow/acceptance/game_only_exit_guards_break_accept.py
+- result: CLEAN
+- what: Read `game_only_exit_guards_break_accept.py` whole against `design/specs/2026-11-19-maturation-game-only-blind-exit/boundary.md`. Verified temp copy with Utils symlink and `finally` cleanup, exact promise-set match, unbroken control gate, and all 6 planted faults. Ran script directly (`PASS 7/7`). Marked clean.
+- landed: main (with this log entry)
+- machine: nothing
+
+## SCAN_UNREAD_PIPELINE lint_reads_dispatch_trio_breaks_accept.py   2026-12-05 18:44 PST
+- files: src/RimMandrake/rimflow/acceptance/lint_reads_dispatch_trio_breaks_accept.py
+- result: CLEAN
+- what: Read `lint_reads_dispatch_trio_breaks_accept.py` whole against `design/specs/2026-11-19-maturation-dispatch-reads/boundary.md` and `design/specs/2026-11-19-card-capture-reads/boundary.md`. Verified in-memory module override with `sys.modules` cleanup in `finally`, exact promise-set match, unbroken pass gate, and all 6 faults. Ran script directly (`RESULT: 6 of 6 planted faults caught`). Marked clean.
+- landed: main (with this log entry)
+- machine: nothing
+
+## SCAN_UNREAD_PIPELINE lint_reads_failed_before_breaks_accept.py   2026-12-05 18:44 PST
+- files: src/RimMandrake/rimflow/acceptance/lint_reads_failed_before_breaks_accept.py
+- result: CLEAN
+- what: Read `lint_reads_failed_before_breaks_accept.py` whole against `design/specs/2026-11-19-failed-before-reads/boundary.md`. Verified in-memory module override with `sys.modules` cleanup in `finally`, exact promise-set match, unbroken pass gate, and all 9 faults. Ran script directly (`RESULT: 9 of 9 planted faults caught`). Marked clean.
+- landed: main (with this log entry)
+- machine: nothing
+
+## SCAN_UNREAD_PIPELINE list_shape_mutants.py   2026-12-05 18:44 PST
+- files: src/RimMandrake/rimflow/acceptance/list_shape_mutants.py
+- result: PROBLEM
+- what: Read `list_shape_mutants.py` whole and ran the documented command `python3 src/RimMandrake/rimflow/acceptance/list_shape_mutants.py`. It failed (exit 1, `34 of 35 mutants caught`): mutant #30 (`a stop says a check None fails`) looked for `'            if it.get("effect") else "%s: no program'` in `list_dispatch.py`, which no longer exists after `_need()` was rewritten as an `if/else` block (`list_dispatch.py:625`). Updated the anchor in `list_shape_mutants.py` (`3ae4480847de2f9aed8238af431b6941675ebc64`), verified all 35 anchors match uniquely (`count=1`) and mutant #30 is caught (`1 of 1 mutants caught`, `restored byte-identical`), and flagged the file.
+- landed: main 3ae4480847de2f9aed8238af431b6941675ebc64 (fix) + this log and flag record
+- machine: nothing
+
+## SCAN_UNREAD_PIPELINE sealed_dispatch_test_repairs_accept.py   2026-12-05 18:44 PST
+- files: src/RimMandrake/rimflow/acceptance/sealed_dispatch_test_repairs_accept.py
+- result: CLEAN
+- what: Read `sealed_dispatch_test_repairs_accept.py` whole against `design/specs/2026-12-03-sealed-dispatch-test-repairs/boundary.md` (2 of 2 promises). Verified isolated `TemporaryDirectory`/`os.environ`, unmodified pause-off Shape starts on both hosts, planted Shape bypass failing on both hosts, and whole-job hold check under patched empty `model.read`. Ran script directly (both checks `PASS`). Marked clean.
+- landed: main (with this log entry)
+- machine: nothing
+
+## SCAN_UNREAD_PIPELINE art_calibration.py   2026-12-05 18:44 PST
+- files: src/RimMandrake/rimflow/art_calibration.py
+- result: CLEAN
+- what: Read `art_calibration.py` whole against its docstring contract and `selftest_art_calibration.py` (no boundary page lists it). Verified regression filtering (`taste` excluded), pin SHA checks, play-zoom generation, `north_from_south`/`owner_kept` staging without verdict leaks, negated-rotation detection in `rotate_fix`, `spend_watchdog.wrap` without `--max-budget-usd`, one-time `--resume` re-ask on contract errors, and `RM_CALIBRATION_RESULTS` output. `selftest_art_calibration.py` passed (`PASS: 0 failure(s)`). Marked clean.
+- landed: main (with this log entry)
+- machine: nothing
+
+## SCAN_UNREAD_PIPELINE close_check.py   2026-12-05 18:44 PST
+- files: src/RimMandrake/rimflow/close_check.py
+- result: CLEAN
+- what: Read `close_check.py` whole against `design/specs/2026-11-23-close-check/boundary.md` (10 of 10 promises) and `selftest_close_check.py`. Verified `Commits` git rev-list/files/item_files with `Unmeasured` on failure, `window_start` overlap and failed-reopen retry pinning, substance vs form classification, no-code close skipping, atomic reading write on `--apply`, and `fresh` exit codes 0/1/2. `selftest_close_check.py` passed (`ALL PASS`). Marked clean.
+- landed: main (with this log entry)
+- machine: nothing
+
+## SCAN_UNREAD_PIPELINE control_snapshot.py   2026-12-05 18:44 PST
+- files: src/RimMandrake/rimflow/control_snapshot.py
+- result: CLEAN
+- what: Read `control_snapshot.py` whole against `design/specs/2026-11-29-one-control-store/boundary.md`, `design/specs/2026-12-03-control-copy-by-git/boundary.md`, `selftest_control_settings.py`, and `selftest_control_copy.py`. Verified single-transaction snapshot build, flock-serialized SSH push with atomic remote write, `read_copy` strict schema/unique-key/age validation raising `SettingUnreadable` with age, and no default fallbacks. Both selftests passed (`30 settings promises passed`, `PASS selftest_control_copy`). Added one polish line on `design/specs/2026-11-29-one-control-store/polish.md` for the stale `SEND_DEADLINE_S = 30s` comment at line 223. Marked clean.
+- landed: main (with this log entry)
+- machine: nothing
+
+## SCAN_UNREAD_PIPELINE coverage_judge.py   2026-12-05 18:44 PST
+- files: src/RimMandrake/rimflow/coverage_judge.py
+- result: CLEAN
+- what: Read `coverage_judge.py` whole against `design/specs/2026-11-19-coverage-signoff-and-slots/boundary.md`, `design/specs/2026-11-20-coverage-judge-reads-only/boundary.md`, `design/specs/2026-11-25-blind-readers-fix/boundary.md`, and 7 selftests (`selftest_coverage_judge.py`, `selftest_coverage_signoff.py`, `selftest_coverage_judge_reads_only.py`, `selftest_coverage_delta.py`, `selftest_coverage_judge_loop.py`, `selftest_coverage_refusal_record.py`, `selftest_blind_readers_fix.py`). Verified sign-off window resets, slot closure requiring passing rows per id, read-only second-reader tool denial, `judge_fix` scenes-only scoping and 2nd-fix chain stop, look reservation/settlement, calibration gating, and refusal-contract re-asks. All 7 selftests passed. Marked clean.
+- landed: main (with this log entry)
+- machine: nothing
