@@ -2862,3 +2862,11 @@ Outcome: CLEAN
 - what: Audited all 133 FlowWorks XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks. Verified `RM_Fountain_TieredBowl`, `RM_Fountain_SpoutPillar`, and `RM_Fountain_CairnSpring` (`Building_RM_Fountain` and `RM_FountainExtension` compiled in csproj). Verified all 26 patches (`validate_patch.py`: 0 errors; every `src/` and Core/DLC xpath resolves). Updated `infrastructure/agents/outside_review/def_audit/FlowWorks.md` (`read: 133 XML files; findings: 0; could not look: 2`).
 - landed: branch outside-review/DEF_AUDIT_FlowWorks (`21f3986046a`); log on main
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE 5 updated pipeline files   Sun Dec  6 07:43:51 PST 2026
+- files: src/RimMandrake/rimflow/selftest_blind_one_round.py, design/specs/2026-11-30-one-blind-round-new-tests/boundary.md, design/specs/2026-12-01-stages-are-report-cards/boundary.md, design/specs/2026-12-02-look-judge-calibration/boundary.md, src/RimMandrake/Utils/failure_counter_list.json
+- result: CLEAN
+- what: Read all 5 updated pipeline files whole against `maturation.py`, `judge_beside.py`, and `maturation_dispatch.py`. Verified `boundary_check.py` (10/10, 120/120, 12/12 promises covered). Ran `selftest_blind_one_round.py`, `selftest_look_judge_calibration.py`, `selftest_report_cards.py`, `failure_counter_lint.py`, and `selftest_failure_counter_lint.py` (all PASS). Marked all 5 files clean. Census reads `RESULT: 0 left of 2197 matched` (RC=0).
+- landed: main (with this log entry)
+- machine: nothing
