@@ -188,7 +188,7 @@ namespace JawaBench.BridgeTools
                 {
                     var st = h.StartGiven(r, g);
                     var e = Write(h, log, session, r.Actor, "order", Giver, Giver, g.Via, true, st.Started, st.Started ? null : st.Reason);
-                    return Reply(e, st, g, null);
+                    return Reply(e, st, g, g.Reason);
                 }
                 if (!elseRaw)
                 {

@@ -307,10 +307,18 @@ namespace JawaBench.BridgeTools
                 if (opt != null)
                 {
                     var wgd = DefDatabase<WorkGiverDef>.GetNamedSilentFail(a.Via.Substring("WorkGiverDef:".Length));
+                    // Snapshot load IDs because clearing the queue can return jobs to the pool.
+                    var queuedBefore = new HashSet<int>();
+                    if (p.jobs.jobQueue != null)
+                    {
+                        foreach (var entry in p.jobs.jobQueue)
+                            if (entry.job != null) queuedBefore.Add(entry.job.loadID);
+                    }
                     opt.action();
                     var cj = p.jobs.curJob;
                     bool started = cj != null && !ReferenceEquals(cj, before) && cj.workGiverDef == wgd;
-                    bool queued = !started && p.jobs.jobQueue != null && p.jobs.jobQueue.Any(q => q.job != null && q.job.workGiverDef == wgd);
+                    bool queued = !started && p.jobs.jobQueue != null && p.jobs.jobQueue.Any(q =>
+                        q.job != null && q.job.workGiverDef == wgd && !queuedBefore.Contains(q.job.loadID));
                     return new StartAnswer
                     {
                         Started = started, Queued = queued, Job = JobText(cj),

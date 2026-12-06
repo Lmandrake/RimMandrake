@@ -11,6 +11,7 @@ namespace JawaBench.BridgeTools
     {
         public bool GiverGives = true;
         public string GiverReason = "Cannot rescue: no fallen comrade in a pit";
+        public string GivenReason;
         public string Lord = "lord 7 LordJob_AssaultColony";
         public int AskedGiver, StartedGiven, StartedRaw, MotivesSet;
         public readonly List<string> Records = new List<string>();
@@ -21,7 +22,7 @@ namespace JawaBench.BridgeTools
         {
             AskedGiver++;
             if (r.Giver == "NoSuchGiver") return new GiverAnswer { Found = false };
-            return GiverGives ? new GiverAnswer { Given = true, Via = r.Giver, Node = "duty", Job = "RM_RaiderFetchFallen#41" }
+            return GiverGives ? new GiverAnswer { Given = true, Via = r.Giver, Node = "duty", Job = "RM_RaiderFetchFallen#41", Reason = GivenReason }
                               : new GiverAnswer { Given = false, Via = r.Giver, Node = "duty", Reason = GiverReason };
         }
         public StartAnswer StartGiven(OrderReq r, GiverAnswer a) { StartedGiven++; Running = (string)a.Job; return new StartAnswer { Started = true, Job = Running }; }
@@ -116,6 +117,14 @@ namespace JawaBench.BridgeTools
                          Need(h.Records.Count == 1 && h.Records[0].Contains("\"via\":\"raw\""), "the trace record says via raw"));
         }
 
+        private static string ASuccessfulThinkOrderReportsTheTargetComparison()
+        {
+            var h = new FakeHost { GivenReason = "RM_RaiderFetchFallen#41; on other, not the asked fallen" };
+            var r = K.Order(Rescue("giver"), h, new K.ForceLog(), "s1");
+            return First(Need(Is(G(r, "started"), true), "the giver's job must start"),
+                         Need((G(r, "reason") as string) == h.GivenReason, "missing comparison with the requested target"));
+        }
+
         private static int Main()
         {
             var units = new List<KeyValuePair<string, Func<string>>>
@@ -124,6 +133,8 @@ namespace JawaBench.BridgeTools
                 new KeyValuePair<string, Func<string>>("the_force_level_recorded_is_the_level_used", TheForceLevelRecordedIsTheLevelUsed),
                 new KeyValuePair<string, Func<string>>("a_motive_for_a_pawn_with_no_lord_is_refused_by_name", AMotiveForAPawnWithNoLordIsRefusedByName),
                 new KeyValuePair<string, Func<string>>("a_raw_job_is_recorded_as_raw", ARawJobIsRecordedAsRaw),
+                new KeyValuePair<string, Func<string>>("a_successful_think_order_reports_the_target_comparison", ASuccessfulThinkOrderReportsTheTargetComparison),
+                new KeyValuePair<string, Func<string>>("a_work_order_reports_only_a_newly_queued_job", WorkOrderFixture.Check),
             };
             foreach (var u in units)
             {

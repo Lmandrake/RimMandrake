@@ -3,12 +3,14 @@
 """Selftest: the order through the giver, the motive and the force record of BRIDGE v2.0 (JawaBenchForceCore.cs, the pure half;
 the Verse half JawaBenchForce.cs). Item RIMMANDRAKE_BUILD_CAST_ASSERTS_AND_ORDER_THROUGH_GIVER.
 Page: design/specs/2026-11-23-bridge-v2/boundary.md §THE ORDER THROUGH THE GIVER, THE MOTIVE, THE FORCE RECORD; one test per
-promise there, 4 checks:
+promise there, 6 checks:
 
   1 an order declared through the giver that the giver refuses returns given=False with the giver's reason, and starts no job
   2 the force level written to the record is the level that was used, not the level that was asked
   3 a motive for a pawn with no lord is refused by name
   4 a raw job is recorded as raw
+  5 a successful think-tree order reports the giver's target comparison
+  6 a failed work order does not report an older job as queued
 
 Each check also reads the Verse half for the calls that make the rule true in the game (a rule of the core that no tool calls
 proves nothing). Each plant breaks one rule of a COPY of the core and must turn its named check red; the first plant is the wrong
@@ -29,7 +31,7 @@ sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
 CS = os.path.join(HERE, "JawaBench.BridgeTools")
 CORE = "JawaBenchForceCore.cs"
 PROJ = os.path.join(HERE, "ForceSelfTest", "ForceSelfTest.csproj")
-N_UNITS = 4                     # fewer printed = the harness did not run whole
+N_UNITS = 6                     # fewer printed = the harness did not run whole
 
 
 class Unmeasured(Exception):
@@ -49,6 +51,13 @@ def units(core_text):
     try:
         with open(os.path.join(d, CORE), "w", encoding="utf-8") as f:
             f.write(core_text)
+        # Compile the production StartGiven method against a small queue fixture.
+        host = read(os.path.join(CS, "JawaBenchForce.cs"))
+        method = host[host.index("            public StartAnswer StartGiven("):
+                      host.index("            public StartAnswer StartRaw(")]
+        fixture = read(os.path.join(HERE, "ForceSelfTest", "WorkOrderFixture.cs"))
+        with open(os.path.join(d, "WorkOrderFixture.cs"), "w", encoding="utf-8") as f:
+            f.write(fixture.replace("// INSERT_START_GIVEN", method))
         with open(log, "w") as lf:
             sys.stdout.flush()
             saved = os.dup(1)
@@ -107,7 +116,7 @@ def both(*vals):
     return "ok" if not bad else "; ".join(bad)
 
 
-# ------------------------------------------------------------------------------------------------ the 4 checks
+# ------------------------------------------------------------------------------------------------ the checks
 def t_a_refused_giver_order_returns_the_reason_and_starts_nothing():
     return both(wired("JawaBenchForce.cs", "FC.Order(req, TheForceHost, ForceLog, JawaBenchHands.SessionId)",
                       "GetOption.Invoke(_provider, new object[] { p, wgd, t, fctx })", "if (opt.Disabled || opt.action == null) return No(via,",
@@ -136,8 +145,17 @@ def t_a_raw_job_is_recorded_as_raw():
                 unit("a_raw_job_is_recorded_as_raw"))
 
 
+def t_a_successful_think_order_reports_the_target_comparison():
+    return unit("a_successful_think_order_reports_the_target_comparison")
+
+
+def t_a_work_order_reports_only_a_newly_queued_job():
+    return unit("a_work_order_reports_only_a_newly_queued_job")
+
+
 CHECKS = [t_a_refused_giver_order_returns_the_reason_and_starts_nothing, t_the_force_level_recorded_is_the_level_used,
-          t_a_motive_for_a_pawn_with_no_lord_is_refused_by_name, t_a_raw_job_is_recorded_as_raw]
+          t_a_motive_for_a_pawn_with_no_lord_is_refused_by_name, t_a_raw_job_is_recorded_as_raw,
+          t_a_successful_think_order_reports_the_target_comparison, t_a_work_order_reports_only_a_newly_queued_job]
 
 # ------------------------------------------------------------------------------------------------ plants
 PLANTS = [
