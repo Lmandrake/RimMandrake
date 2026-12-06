@@ -2323,6 +2323,7 @@ namespace RimMandrake.FlowWorks.SelfTest
             BlindCycle4Checks.Run(Case);       // FlowWorks 0.1.0 blind challenge cycle 4: the same, for the faults cycle 4 planted (BlindCycle4Checks.cs)
             StylePickMemoryChecks.Run(Case);   // RIMMANDRAKE_FIX_STEEL_BRIDGE_UNSET_STYLE_TAKES_LAST_CHOSEN: an unset button takes the default look
             SprinklerChecks.Run(Case);         // SPRINKLER_HEADS_BUILD_PUMP_REQUIRED: sprinkler kernel, shipped defs, VFE patch (SprinklerChecks.cs)
+            ModNameChecks.Run(Case);           // FlowWorks 0.2.0 mod_named_earth_and_water: About.xml and SettingsCategory() (ModNameChecks.cs)
 
             Console.WriteLine($"\n{Pass.Count}/{Pass.Count + Fail.Count} passed");
             // hose port (step 2): the hose suites moved from Gimme Some Slack's SelfTest, counted per assertion (HoseChecks.cs)

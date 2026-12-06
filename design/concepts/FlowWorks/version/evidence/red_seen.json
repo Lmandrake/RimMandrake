@@ -363,6 +363,19 @@
   "rc": 1,
   "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
  },
+ "T_MOD_NAME_OFFLINE": {
+  "at": "2026-12-06T11:45:56Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only ModName*",
+  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "last": "About.xml name, packageId and opening line: worst 1 over limit 0 in 3 cases; first: About.xml <name> is 'RimMandrake: FlowWorks', expected 'FlowWorks: Earth & Water'",
+  "patch": "--- a/src/RimMandrake/FlowWorks/About/About.xml\n+++ b/src/RimMandrake/FlowWorks/About/About.xml\n@@ -1,6 +1,6 @@\n <?xml version=\"1.0\" encoding=\"utf-8\"?>\n <ModMetaData>\n-  <name>FlowWorks: Earth &amp; Water</name>\n+  <name>RimMandrake: FlowWorks</name>\n   <author>Mandrake</author>\n   <packageId>mandrake.rm.flowworks</packageId>\n   <modVersion>1.0.0</modVersion>\n",
+  "patch_files": [
+   "src/RimMandrake/FlowWorks/About/About.xml"
+  ],
+  "patch_sha": "d26d8b7cd479b5c7",
+  "rc": 1,
+  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+ },
  "T_NET": {
   "at": "2026-11-23T04:22:19Z",
   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only Adapter*,LiquidJoin*,Net*,PipeArm*,PipePole*,PipeSpan*,PipeStub*,Pump*,PumpOutflow*,PumpPorts*,Rewire*,TankDebug*,TankFlange*,TankSearch*,TankTheft*,Transfer*",

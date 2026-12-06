@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-  <name>RimMandrake: FlowWorks</name>
+  <name>FlowWorks: Earth &amp; Water</name>
   <author>Mandrake</author>
   <packageId>mandrake.rm.flowworks</packageId>
   <modVersion>1.0.0</modVersion>
   <supportedVersions>
     <li>1.6</li>
   </supportedVersions>
-  <description>Dig a channel and let a liquid flow into it. FlowWorks is one engine for everything liquid: canals, pits, ponds, tanks, hoses and rivers that move.
+  <description>Earth and water as one engine: dig a channel and let a liquid flow into it. FlowWorks handles canals, pits, ponds, tanks, hoses and rivers that move.
 
 Digging. Mark ground and a colonist digs a canal there; dig the same ground again to go deeper, half a metre at a time. Colonists dig to 2 m by default (a Mod Setting; machines go deeper), and a square dug 2 m deep is a pit. Trenches slow people down (deeper is slower, flooded is slower still, and a pit cannot be crossed), so a dug line is a real defensive barrier. A canal can be filled back in, and the liquid in it is pushed along rather than deleted. Digging sometimes turns up chunks of local stone or minerals, with a letter the first time each one appears.
 

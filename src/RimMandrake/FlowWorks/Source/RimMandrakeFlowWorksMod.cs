@@ -2325,11 +2325,8 @@ namespace RimMandrake.FlowWorks
 
         public override string SettingsCategory()
         {
-            // Grouped by origin: two Mod classes ship in this one assembly
-            // (RimWorld instantiates every Mod subclass it finds, one screen
-            // each — LoadedModManager.CreateModClasses), so they are named to
-            // sort together in the settings list.
-            return "FlowWorks: Excavation & Flow";
+            // mod_named_earth_and_water (FlowWorks 0.2.0, owner 2026-11-30): player-facing title matches About.xml.
+            return "FlowWorks: Earth & Water";
         }
 
         public override void DoSettingsWindowContents(Rect inRect)

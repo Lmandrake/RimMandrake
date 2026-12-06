@@ -130,6 +130,7 @@
     <Compile Include="PipeAtPitBuriedChecks.cs" />
     <Compile Include="..\RM_DigControlsMath.cs" />
     <Compile Include="DigControlsChecks.cs" />
+    <Compile Include="ModNameChecks.cs" />
     <Compile Include="..\Machinery\RM_PowerCordMath.cs" />
     <Compile Include="..\Machinery\RM_LineReadoutMath.cs" />
     <Compile Include="..\Machinery\PipeStraightVariants.cs" />
