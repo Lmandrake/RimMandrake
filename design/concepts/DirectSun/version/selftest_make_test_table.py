@@ -49,15 +49,17 @@ def reader_reads_the_table():
     ns = maker()
     out, tests = ns["out"], ns["T"]
     # the real reader returns a list and a count for the table the maker writes; (None, why) is the fault
-    red, n = M._table_runnable(out)
-    assert red is not None and n == len(out["bars"]), (red, n)
+    locked, error = M.locked_bars(REPO, "DirectSun")
+    assert locked is not None, error
+    red, n = M._table_runnable(out, locked=locked)
+    assert red is not None and n == len(locked), (red, n)
     # nothing measured: no offline test ran, so no bar whose deciders include one reads runnable
     assert all(not b["every_decider_runnable_today"] for b in out["bars"] if b["offline_decides"])
     # every offline test measured PASS: a bar runs today only when each decider is built; a live row is built only
     # when its file and its entry are written; a look never runs today
     good = ns["finish"](passed)
-    red_good, n_good = M._table_runnable(good)
-    assert red_good is not None and n_good == len(good["bars"])
+    red_good, n_good = M._table_runnable(good, locked=locked)
+    assert red_good is not None and n_good == len(locked), (red_good, n_good)
     by = {b["id"]: b for b in good["bars"]}
     t = good["tests"]
     runs = {d for d, x in t.items() if not x["new"] and (x["kind"] == "offline" or x.get("entry_written"))}
