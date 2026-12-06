@@ -60,3 +60,12 @@ Text: `design/concepts/UtilityCreatures/turn_02.md`. Claim redrafted from his an
 ### Review
 
 One fresh read (rm-judge acd476790ab008c28): both pass; three fixes taken (see the page's Review section).
+
+## 2026-12-05 his answers to turn 2 (by card, 9:50 PM PST), read by run rm-role-designer-1796536398
+
+- **a_root_2** (OWNER:1796536251217112774), by card: "Yes, this is the mod (Recommended)". The card showed the Claim
+  shortened; that card text is `record.json` `root`.
+- **a_command_size** (OWNER:1796536263089556438), by card: "One drag over an area (Recommended)". Not picked: "One
+  click, one tree or square", "A drag that survives a break".
+
+Stage 1 is done. Contradiction c_command_size is resolved: one drag over an area replaces his card of 2026-11-27.

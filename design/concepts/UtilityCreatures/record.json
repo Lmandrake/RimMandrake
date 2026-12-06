@@ -1,5 +1,11 @@
 {
- "root": null,
+ "root": {
+  "text": "Utility creatures adds powerful working animals, new species of ours, each with a nature. Left alone, each is mostly peaceful, but now and then it works whatever is near it, wanted or not: the digger digs pits outside the home area and mines rock; the feller fells trees. Each nature also runs the other way: the feller now and then leaves a sapling of a kind it felled, and the digger now and then fills a pit back in. Once trained, it takes a command for a big, rough job and does it much faster than a colonist. A command it cannot carry out is refused at once, with the reason; an interrupted command is given up. Refined work stays with colonists. Control is training, the command, and where each is penned.",
+  "source": "OWNER:1796536251217112774",
+  "speaker": "owner",
+  "answers": "a_root_2",
+  "note": "The text he approved is the card's text (the Conductor's card shortened turn_02.md's Claim: it drops 'with the dug material', 'such as clear these trees or dig this pit', 'now', and shortens the last sentence). The phrase 'big, rough job' is the Designer's; the card said so and he kept it. What one command covers is his answer to a_command_size (d_command_one_drag)."
+ },
  "scope": [
   {
    "id": "sc_animals_only",
@@ -32,12 +38,6 @@
    "text": "A digging animal digs with its own body and never needs a shovel. It digs by itself where and when it desires; training lets the player direct that work to a chosen place. The Shovels rule does not bind a digging animal.",
    "speaker": "owner",
    "source": "OWNER:1795845538111727449"
-  },
-  {
-   "id": "d_one_click_one_job",
-   "text": "One order is one click for one job: the player clicks one pit square or one tree, that animal does it and is free again. A queue and a work area were not picked.",
-   "speaker": "owner",
-   "source": "OWNER:1795845540958282276"
   },
   {
    "id": "d_dig_meta_rules",
@@ -82,7 +82,8 @@
     "OWNER:1795936263479862602",
     "OWNER:1795936266298478518",
     "OWNER:1795936269334566177"
-   ]
+   ],
+   "note": "His pick of one drag over an area (OWNER:1796536263089556438) removes the per-click cost of this balance; the card said so. The cost that stays: an order that may not be carried out, a command given up when interrupted, training and upkeep."
   },
   {
    "id": "d_start_after_flowworks",
@@ -113,8 +114,7 @@
    "id": "d_powerful_rough_work",
    "text": "These are powerful beasts. A command is for a big, rough job (his examples: 'clear an area of trees', 'dig a big pit'). It is not refined work; refined work is for colonists.",
    "speaker": "owner",
-   "source": "OWNER:1796520107795814366",
-   "note": "Narrows d_one_click_one_job; see contradiction c_command_size."
+   "source": "OWNER:1796520107795814366"
   },
   {
    "id": "d_pen_is_control",
@@ -139,6 +139,15 @@
    "text": "With no order, the first digger digs real pits outside the home area (meta-rule b) and also mines rock (meta-rule c). The card named the cost of (c): tunnels where he did not choose, and a digger close to Odyssey's trained megavole that must be told apart from it.",
    "speaker": "owner",
    "source": "OWNER:1796520133053919133"
+  },
+  {
+   "id": "d_command_one_drag",
+   "speaker": "owner",
+   "source": [
+    "OWNER:1796536263089556438",
+    "OWNER:1795845540958282276"
+   ],
+   "text": "One command is one drag over an area. The feller fells every tree in the area, one after another, and is then free. The digger's command is one drag over the footprint of one pit. A drag is not a standing work area: it ends when the work in it is done. An interrupted command is given up, and the player drags again over the rest. This replaces his card of 2026-11-27 (one click, one tree or one pit square)."
   }
  ],
  "asks": [
@@ -147,7 +156,7 @@
    "text": "Is the paragraph under Claim the mod? Say \"yes\", or change any word. You picked \"Two animals, dig and cut\", whose cost named the feller's \"own unordered behaviour to design\", so both animals have a habit. What must a habit give you that one dust mark a day does not? A phrase is enough, such as \"something I can use\", \"a change I can read on the map\" or \"a risk I must manage\".",
    "decision": "the root sentence, and what a utility animal's own habit must give the player (the line the Claim lacks)",
    "about": [
-    "inv_click_order_one_job",
+    "inv_drag_command_one_area",
     "inv_digger_own_digging",
     "inv_cutter_own_behaviour",
     "inv_exceptional_at_task"
@@ -261,7 +270,8 @@
    "source": "design/concepts/UtilityCreatures/admission_proposal.md",
    "text": "Which two animals come first, the digger and the tree-cutter: new species of ours, or existing animals that gain the job? Picture the first time a player meets each one on the map: what is it, where does it live?",
    "evidence_against": "",
-   "struck_why": "superseded by a_which_animals in turn 1 (run rm-role-designer-1796517945)"
+   "struck_why": "superseded by a_which_animals in turn 1 (run rm-role-designer-1796517945)",
+   "about": []
   },
   {
    "id": "ask_digger_meta_rule",
@@ -269,7 +279,8 @@
    "source": "OWNER:1795854059200685877",
    "text": "For the first digging animal, which of your three meta-rules does its own unordered digging follow: marks only (holes only on order), real holes away from home, or rock mining? Note: vanilla Odyssey already ships rock mining by a trained animal (the megavole, trainable Dig, 'slow and inefficient'), so meta-rule (c) for our digger would be a faster, better version of a thing vanilla has.",
    "evidence_against": "",
-   "struck_why": "superseded by a_digger_habit in turn 1 (run rm-role-designer-1796517945)"
+   "struck_why": "superseded by a_digger_habit in turn 1 (run rm-role-designer-1796517945)",
+   "about": []
   },
   {
    "id": "ask_cutter_own_behaviour",
@@ -277,28 +288,31 @@
    "source": "design/concepts/UtilityCreatures/admission_proposal.md",
    "text": "What does the tree-cutting animal do on its own, with no order? (Fells dead trees, strips bark, gnaws saplings near its den, nothing at all?) Picture a colony that keeps it for a year: what has it changed on the map?",
    "evidence_against": "",
-   "struck_why": "answered by his turn-1 words (OWNER:1796520107795814366): the feller now and then fells trees near it, wanted or not, and poops out a baby tree of a kind it felled"
+   "struck_why": "answered by his turn-1 words (OWNER:1796520107795814366): the feller now and then fells trees near it, wanted or not, and poops out a baby tree of a kind it felled",
+   "about": []
   },
   {
    "id": "ask_ordered_dig_result",
    "status": "draft",
    "source": "OWNER:1795854059200685877",
    "text": "When you click 'dig here' on soil, the result is a FlowWorks pit cell (depth, fills with rain). One click = one cell to what depth: one dig step, or the full depth a colonist would dig?",
-   "evidence_against": ""
+   "evidence_against": "",
+   "about": []
   },
   {
    "id": "ask_training_form",
    "status": "draft",
    "source": "OWNER:1795845538111727449",
    "text": "How does the player see that an animal can take orders: a new trainable on the Animals tab (as vanilla Dig and Attack-target are), or does any adult of the species take orders once tamed?",
-   "evidence_against": ""
+   "evidence_against": "",
+   "about": []
   },
   {
    "id": "a_root_2",
    "text": "Is the paragraph under Claim the mod now? Say \"yes\", or change any word. I wrote it from your three answers to turn 1. It drops turn 1's \"one job that you click\" for one command on a big job (your \"clear an area of trees\", \"dig a big pit\"), and adds the pen, the unwanted work and the two consequences. The Claim's command line follows your answer to a_command_size: a \"yes\" here does not decide it.",
    "decision": "the root sentence of the mod (stage 1's exit)",
    "about": [
-    "inv_click_order_one_job",
+    "inv_drag_command_one_area",
     "inv_digger_own_digging",
     "inv_cutter_own_behaviour",
     "inv_feller_replants",
@@ -315,7 +329,7 @@
    "evidence_against": "The obvious answer is 'yes'. Against it: he did not say yes to turn 1's Claim; he answered by changing it, and this paragraph is my composition from his three answers, which he has not seen. It also keeps two of his older lines (refused at once with the reason; an interrupted command is given up) beside his newer area commands ('clear an area of trees', 'dig a big pit'), which he has not seen together. The root is his to approve (or the Conductor's recorded act).",
    "offers_removal": false,
    "author": "rm-role-designer-1796520466",
-   "status": "sent",
+   "status": "answered",
    "source": [
     "design/concepts/UtilityCreatures/turn_02.md",
     "OWNER:1796520107795814366"
@@ -329,6 +343,11 @@
     "at": "2026-12-06",
     "run": "rm-role-designer-1796520466",
     "turn": "design/concepts/UtilityCreatures/turn_02.md"
+   },
+   "answer": {
+    "source": "OWNER:1796536251217112774",
+    "read": "By card: 'Yes, this is the mod (Recommended)'. The card showed a shortened Claim; that text is the root.",
+    "by_run": "rm-role-designer-1796536398"
    }
   },
   {
@@ -336,10 +355,10 @@
    "text": "You command the feller to clear the trees by a new field. What is one command? (a) One drag over an area: it fells every tree in the area, one after another, and is then free. A drag is not a standing work area; it ends when the trees are down. The digger's command is one drag over the footprint of one pit. (b) One click, one tree or one square, as your card of 2026-11-27 picked; a big clearing is many clicks. I recommend (a), from your words \"One command could be to 'clear an area of trees' or 'dig a big pit'\". What (a) costs: by your rule an interrupted command is given up, so a meal break leaves part of the area undone, and you drag again over the rest. It also removes one of the two costs that you named for the balance: \"both the individual clicking and the possibility it isn't carried out\".",
    "decision": "what one command covers: an area (one drag, one pit or one stand of trees) or one tree or square (contradiction c_command_size)",
    "about": [
-    "inv_click_order_one_job",
+    "inv_drag_command_one_area",
     "inv_cutter_ordered_cut",
     "inv_digger_ordered_pit",
-    "inv_order_queue_or_area",
+    "inv_standing_area_or_queue",
     "inv_interrupted_dropped"
    ],
    "owner_cites": [
@@ -350,7 +369,7 @@
    "evidence_against": "The obvious answer is (a), his newer words. Against it: his card of 2026-11-27 picked one click for one job (one pit square or one tree) and did not pick a work area (OWNER:1795845540958282276), and the Conductor's note on his new event asks that the change be raised, not made silently. An area command also changes what his 'interrupted command is given up' rule costs: a meal drops the rest of a whole area, not one tree. His own typed balance answer names the click as a cost he wants: 'this makes using the animals more expensive than typical colonists: both the individual clicking and the possibility it isn't carried out' (OWNER:1795936242449803640); an area command removes one of those two costs.",
    "offers_removal": false,
    "author": "rm-role-designer-1796520466",
-   "status": "sent",
+   "status": "answered",
    "source": [
     "design/concepts/UtilityCreatures/turn_02.md",
     "OWNER:1795845540958282276",
@@ -365,6 +384,11 @@
     "at": "2026-12-06",
     "run": "rm-role-designer-1796520466",
     "turn": "design/concepts/UtilityCreatures/turn_02.md"
+   },
+   "answer": {
+    "source": "OWNER:1796536263089556438",
+    "read": "By card: 'One drag over an area (Recommended)'. Not picked: 'One click, one tree or square' and 'A drag that survives a break'.",
+    "by_run": "rm-role-designer-1796536398"
    }
   },
   {
@@ -388,14 +412,16 @@
  ],
  "inventory": [
   {
-   "id": "inv_click_order_one_job",
-   "text": "A trained utility animal takes one click order for one job (dig this cell / cut this tree), does it, and is free again.",
+   "id": "inv_drag_command_one_area",
+   "text": "A trained utility animal takes one drag command over an area (fell the trees in it; dig one pit over its footprint), works it, and is free again.",
    "impl": "absent",
    "search_scope": "git grep -il 'utilitycreature|utility_creature' -- src (no hits, 2026-12-05); no src/RimMandrake/UtilityCreatures folder; the concept file's Code line (measured 2026-11-26)",
    "proof": "missing",
    "scope": "approved",
-   "source": "OWNER:1795845540958282276",
-   "note": "Job size reopened by OWNER:1796520107795814366 (c_command_size)."
+   "source": [
+    "OWNER:1796536263089556438",
+    "OWNER:1796520107795814366"
+   ]
   },
   {
    "id": "inv_refuse_at_click",
@@ -426,12 +452,15 @@
   },
   {
    "id": "inv_digger_ordered_pit",
-   "text": "The digging animal, on order, digs a real hole: a FlowWorks pit cell (depth, rain fill, changed ground).",
+   "text": "The digging animal, on order, digs one real pit over the dragged footprint: FlowWorks pit cells (depth, rain fill, changed ground).",
    "impl": "absent",
    "search_scope": "src/ (no UtilityCreatures code); FlowWorks has the colonist pit dig (src/RimMandrake/FlowWorks/Source/JobDriver_DigCanal.cs, RM_DigProgress.cs, RM_DigLabor.cs) but no animal path",
    "proof": "missing",
    "scope": "approved",
-   "source": "OWNER:1795854059200685877"
+   "source": [
+    "OWNER:1795854059200685877",
+    "OWNER:1796536263089556438"
+   ]
   },
   {
    "id": "inv_digger_own_digging",
@@ -448,13 +477,15 @@
   },
   {
    "id": "inv_cutter_ordered_cut",
-   "text": "The tree-cutting animal, on order, fells the one tree clicked.",
+   "text": "The tree-cutting animal, on order, fells every tree in the dragged area, one after another.",
    "impl": "absent",
    "search_scope": "src/ (no UtilityCreatures code)",
    "proof": "missing",
    "scope": "approved",
-   "source": "OWNER:1795854063779182180",
-   "note": "Area command reopened by OWNER:1796520107795814366 (c_command_size)."
+   "source": [
+    "OWNER:1795854063779182180",
+    "OWNER:1796536263089556438"
+   ]
   },
   {
    "id": "inv_cutter_own_behaviour",
@@ -502,14 +533,18 @@
    "source": "OWNER:1795845538111727449"
   },
   {
-   "id": "inv_order_queue_or_area",
-   "text": "A queue of jobs or a work area for an animal.",
+   "id": "inv_standing_area_or_queue",
+   "text": "A standing work area, a queue of commands, or a command that survives a break.",
    "impl": "absent",
    "search_scope": "src/ (no UtilityCreatures code)",
    "proof": "missing",
-   "scope": "open_question",
-   "source": "OWNER:1795845540958282276",
-   "note": "His newer words ('clear an area of trees', 'dig a big pit', OWNER:1796520107795814366) reopen the one-shot area command; a standing work area or a queue stays not picked. Contradiction c_command_size."
+   "scope": "out",
+   "source": [
+    "OWNER:1796536263089556438",
+    "OWNER:1795845540958282276"
+   ],
+   "note": "Not picked twice: his card of 2026-11-27 (no queue, no work area) and his card of 2026-12-05 ('A drag that survives a break' not picked).",
+   "scope_source": "OWNER:1796536263089556438"
   },
   {
    "id": "inv_feller_replants",
@@ -573,13 +608,17 @@
   },
   {
    "id": "c_command_size",
-   "status": "open",
+   "status": "resolved",
    "core": true,
    "text": "His card of 2026-11-27 picked one click for one job (one pit square or one tree) and did not pick a queue or a work area (OWNER:1795845540958282276). His newer words say one command could be 'clear an area of trees' or 'dig a big pit' (OWNER:1796520107795814366). The Conductor's note on that event asks that this be raised, not changed silently. Asked in turn 2 as a_command_size.",
    "source": [
     "OWNER:1795845540958282276",
     "OWNER:1796520107795814366"
-   ]
+   ],
+   "resolution": {
+    "source": "OWNER:1796536263089556438",
+    "text": "He picked one drag over an area. The newer words win over his card of 2026-11-27; d_one_click_one_job is replaced by d_command_one_drag."
+   }
   }
  ],
  "neighbours": [
@@ -625,18 +664,5 @@
   "The balance he named fails: the ordered animal is not clearly much faster and better than a colonist, so a click per job and dropped orders make it a worse colonist, and no player bothers to train or use one.",
   "An order or the animal's own work reads as nothing: a click that silently does not happen, a dropped job with no sign, or a hole or mark the player cannot trace to the animal. That breaks his 'refuse at the click with a reason' and the rule that nothing happens without a readable sign.",
   "It duplicates or fights its neighbours: a second dig system beside vanilla Odyssey's Dig trainable and FlowWorks' pit dig, or own digging that floods or undermines the colony, so the player cannot tell which system did what and switches it off."
- ],
- "root_draft": {
-  "text": "Utility creatures adds powerful working animals, new species of ours, each with a nature. Left alone, each is mostly peaceful, but now and then it works whatever is near it, wanted or not: the digger digs pits outside the home area and mines rock; the feller fells trees. Each nature also runs the other way: the feller now and then leaves a sapling of a kind it felled, and the digger now and then fills a pit back in with the dug material. Once trained, it takes a command for a big, rough job, such as clear these trees or dig this pit, and does it much faster than a colonist. A command that it cannot carry out now is refused at once, with the reason; an interrupted command is given up. Refined work stays with colonists. The player gets meaningful change from these animals by control: training, the command, and where each is penned, on ground it cannot work or in an area given over to its nature.",
-  "source": "design/concepts/UtilityCreatures/turn_02.md",
-  "speaker": "agent",
-  "author": "rm-role-designer-1796520466",
-  "built_from": [
-   "OWNER:1796520107795814366",
-   "OWNER:1796520119857652043",
-   "OWNER:1796520133053919133",
-   "OWNER:1795936242449803640"
-  ],
-  "note": "Not the root. Turn 1's Claim redrafted from his answers to turn 1. Stage 1 ends only on his approval of this text (a_root_2) or a Conductor act."
- }
+ ]
 }
