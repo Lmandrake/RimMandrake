@@ -2665,3 +2665,10 @@ Outcome: CLEAN
 - what: Read `src/RimMandrake/Utils/selftest_test_budgets.py` (985 lines, including new `t_runner_clone_parks_a_hand_path` covering `runner_clone_parks_a_hand_path`) whole against `design/specs/2026-12-04-test-time-budgets/boundary.md` (`boundary_check.py` 23 of 23) and ran `selftest_test_budgets.py` (`OK: 0 failure(s)`, 32/32). Read `src/RimMandrake/rimflow/list_dispatch.json` (30 lines; valid JSON with `claude_pause` on per owner's 2026-12-06 order) whole and verified `list_dispatch.py status` reads `Claude start pause: on` cleanly. Marked both files clean; census now reads `RESULT: 0 left of 2191 matched` (RC=0).
 - landed: main (with this log entry)
 - machine: nothing
+
+## SCAN_UNREAD_PIPELINE selftest_test_budgets.py (upstream update)   Sun Dec  6 00:31:02 PST 2026
+- files: src/RimMandrake/Utils/selftest_test_budgets.py
+- result: CLEAN
+- what: Read updated `src/RimMandrake/Utils/selftest_test_budgets.py` (988 lines, including strengthened `t_tip_check_clears_its_alarm_on_green` verifying an alarmed check outside the range diff still runs green and clears its alarm once) whole against `design/specs/2026-12-04-test-time-budgets/boundary.md` (`boundary_check.py` 23 of 23). Ran `selftest_test_budgets.py`: `OK: 0 failure(s)` (32/32). Marked clean; census now reads `RESULT: 0 left of 2191 matched` (RC=0).
+- landed: main (with this log entry)
+- machine: nothing
