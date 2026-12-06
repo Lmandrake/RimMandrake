@@ -10,6 +10,8 @@
 //   weather the fade curve: roofed life > open for every form and craft, alpha 1 to 60% of life, 0 at its end, monotone; planted mutants must go red
 //   beauty  a same-hand scrawl inspects uglier than a tally at every craft, fresh or crossed out; craft counts in every form; mutants go red
 //   pressure a raider faction's standing marks: no mark or switch off -> 1.0 exactly, one mark -> the push (capped, never stacked), larger vs sooner, letter/lift; mutants go red
+//   orders  player paint orders (bar player_orders): two orders the designator accepts on one wall never paint over each other, a named
+//           order or an "any mark" order picked at paint time (fix reader of f5ac4d914c, 2026-12-06: adjacent "any" orders were accepted)
 //   kernel6 six lane-1-only rules (RIMMANDRAKE_EXTEND_GRAFFITI_FUZZ_SIX_RULES_LANE_ONE_CAUGHT): mood budget conserved, visit cap never
 //           recharges, a numb temperament zeroes good too, CraftBeauty(Normal) is 0, a scrawl's craft ceiling never passes Poor, no
 //           confront fight chance from a zero vanilla factor or zero temper
@@ -732,6 +734,57 @@ namespace RimMandrake.Graffiti.SelfTest
             });
         }
 
+        // ════════════════════════ orders ════════════════════════
+        // The paint job, modelled independently: a named order is drawn at its width, squeezed to the room plus the squeeze at most
+        // (GraffitiPool.FitFor never grows a mark); an "any mark" order picks a designator-eligible mark whose fit width (MinFit 0.8 of
+        // it, a 3-wide piece whole) fits the wall's room, drawn the same way. Widths are the shipped designator-eligible drawSizes.
+        private static readonly float[] OrderWidths = { 1f, 1.1f, 1.2f, 1.25f, 1.3f, 2f, 3f };
+        private static float DrawnAtMost(float width, float room)
+        {
+            float squeezed = room + RM_GraffitiKernel.OrderSqueeze;
+            if (squeezed >= width) return width;
+            float fitWidth = width >= 3f ? width : width * 0.8f;
+            return Math.Max(fitWidth, squeezed);
+        }
+        private static float AnyDrawnAtMost(float room)
+        {
+            float most = 0f;
+            foreach (float w in OrderWidths)
+            {
+                float fitWidth = w >= 3f ? w : w * 0.8f;
+                if (fitWidth <= room) most = Math.Max(most, DrawnAtMost(w, room));
+            }
+            return most > 0f ? most : 2f;      // the Vandal fall-back
+        }
+        private static List<string> Orders(int n, int seed)
+        {
+            float widest = OrderWidths.Max();
+            float[] rooms = { 1f, 3f, 5f, 7f };     // GraffitiJobUtility.WallRoom on a front face: 1 + 2 * min(a, b), a and b up to 3
+            var fails = Loop("orders", n, seed, r =>
+            {
+                Steps++;
+                float wa = r.Next(3) == 0 ? 0f : OrderWidths[r.Next(OrderWidths.Length)];
+                float wb = r.Next(3) == 0 ? 0f : OrderWidths[r.Next(OrderWidths.Length)];
+                float ra = rooms[r.Next(rooms.Length)], rb = rooms[r.Next(rooms.Length)];
+                int along = r.Next(1, 9);
+                float reachA = RM_GraffitiKernel.OrderReach(wa, ra, widest), reachB = RM_GraffitiKernel.OrderReach(wb, rb, widest);
+                if (RM_GraffitiKernel.OrdersCollide(along, reachA, reachB)) return;
+                float da = wa > 0f ? DrawnAtMost(wa, ra) : AnyDrawnAtMost(ra);
+                float db = wb > 0f ? DrawnAtMost(wb, rb) : AnyDrawnAtMost(rb);
+                Check(!RM_GraffitiKernel.WallMarksOverlap(along, da / 2f, db / 2f),
+                    $"accepted orders {along} apart paint over each other: {(wa > 0f ? wa.ToString() : "any")} on room {ra} drawn {da}, {(wb > 0f ? wb.ToString() : "any")} on room {rb} drawn {db}");
+            });
+            try
+            {
+                Check(RM_GraffitiKernel.OrdersCollide(1, RM_GraffitiKernel.OrderReach(0f, 3f, widest), RM_GraffitiKernel.OrderReach(0f, 3f, widest)),
+                    "two \"any mark\" orders side by side on an open wall are refused");
+                Check(!RM_GraffitiKernel.OrdersCollide(1, RM_GraffitiKernel.OrderReach(1f, 3f, widest), RM_GraffitiKernel.OrderReach(1f, 3f, widest)),
+                    "two one-cell named marks side by side are both taken");
+            }
+            catch (Exception e) { fails.Add("orders fixed: " + e.Message); }
+            return fails;
+        }
+
         public static bool Run(double scale, int? oneSeed, string only)
         {
             var sw = Stopwatch.StartNew();
@@ -753,6 +806,7 @@ namespace RimMandrake.Graffiti.SelfTest
                 ("beauty", () => Beauty()),
                 ("pressure", () => Pressure(N(4000), S(1))),
                 ("kernel6", () => KernelSix(N(2000), S(1))),
+                ("orders", () => Orders(N(4000), S(1))),
             };
             foreach (var f in fam)
             {

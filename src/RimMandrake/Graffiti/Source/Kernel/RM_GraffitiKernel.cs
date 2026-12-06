@@ -360,6 +360,23 @@ namespace RimMandrake.Graffiti
             return Math.Abs(distance) < halfWidthA + halfWidthB - 0.15f;
         }
 
+        // ---------------------------------------------------------------- player paint orders (bar player_orders)
+        /// <summary>An order is squeezed to the wall's room plus this much at paint time (JobDriver_PaintGraffiti, GraffitiPool.FitFor).</summary>
+        public const float OrderSqueeze = 0.3f;
+
+        /// <summary>The most wall an order's mark can cover once painted. A named order (namedWidth > 0) is drawn at most its own width; an
+        /// "any mark" order (namedWidth 0) is the painter's pick at paint time, up to the wall's room, so it reserves what that pick can reach.</summary>
+        public static float OrderReach(float namedWidth, float wallRoom, float widestAny)
+        {
+            return namedWidth > 0f ? namedWidth : Math.Min(wallRoom + OrderSqueeze, widestAny);
+        }
+
+        /// <summary>Two orders on one line of wall, `along` cells apart, whose marks could cover each other: the second is refused at the click.</summary>
+        public static bool OrdersCollide(float along, float reachA, float reachB)
+        {
+            return Math.Abs(along) < (reachA + reachB) / 2f;
+        }
+
         // ---------------------------------------------------------------- the wall plane
         // Owner, 2026-11-07: "Make the art look like it's on the WALLS in perspective correctly". A wall tile is a fake box, read off
         // the atlases (art_source/wallgeom.py is the offline twin of this, same numbers): a dark cap; a front face at the cell's south

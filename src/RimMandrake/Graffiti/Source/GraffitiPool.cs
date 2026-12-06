@@ -138,6 +138,14 @@ namespace RimMandrake.Graffiti
             }
         }
 
+        /// <summary>The widest mark an "any mark" order can come out as.</summary>
+        public static float WidestDesignatorEligible()
+        {
+            float w = 1f;
+            foreach (ThingDef d in AllDesignatorEligible()) w = System.Math.Max(w, WidthOf(d));
+            return w;
+        }
+
         private delegate bool EligibleFilter(ModExtension_Graffiti ext);
 
         private const float NearbyRadius = 8f;
