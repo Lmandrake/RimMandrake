@@ -631,16 +631,32 @@ def t_a_fresh_staged_companion_is_installed_not_built(fx):
     def reader(game="a"):
         cur = open(target).read() == "fresh build"
         return cur, "FRESH (stand-in)" if cur else "STALE (stand-in)"
+    contents_at_game_ops = []
+
+    class StagedInstallGame(FakeGame):
+        def stop(self, *args, **kwargs):
+            with open(target) as f:
+                contents_at_game_ops.append(("stop", f.read()))
+            return super().stop(*args, **kwargs)
+
+        def launch(self, *args, **kwargs):
+            with open(target) as f:
+                contents_at_game_ops.append(("launch", f.read()))
+            return super().launch(*args, **kwargs)
+
     try:
         comp = Companion(fx)            # its fake build: a build would write `built`
         M._staged_verdict = lambda path: (fresh_seen.append(path) or True, "FRESH stand-in %s" % path)
-        g = FakeGame(up=True)
+        g = StagedInstallGame(up=True)
         st, txt = M.deploy_repair(fx.root, P, "b", None, g, "selftest repair", seat="BENCH", companion=reader,
                                   lock=Lock(g))
         check(st == "ok" and open(target).read() == "fresh build" and not comp.builds()
               and [x[0] for x in g.log] == ["claim", "stop", "launch", "release"] and "staged" in txt,
               "a-fresh-staged-companion-is-installed-not-built: game down, the staged copy installed, no build, game up "
               "(state %s, ops %s, builds %s, %s)" % (st, g.log, comp.builds(), (txt or "")[:200]))
+        check(contents_at_game_ops == [("stop", "old build"), ("launch", "fresh build")],
+              "a-fresh-staged-companion-is-installed-with-the-game-down: DLL at stop and launch %s"
+              % contents_at_game_ops)
         with open(target, "w") as f:
             f.write("old build")
         M._staged_verdict = lambda path: (False, "STALE stand-in %s" % path)
@@ -651,6 +667,20 @@ def t_a_fresh_staged_companion_is_installed_not_built(fx):
         check(open(target).read() == "old build" and len(comp.builds()) == 1 and st == "ok",
               "a-staged-copy-that-is-not-fresh-is-not-installed: the build runs as before (state %s, builds %s, %s)"
               % (st, comp.builds(), (txt or "")[:200]))
+        comp = Companion(fx)
+        was_build_rc = os.environ.get("FAKE_BUILD_RC")
+        os.environ["FAKE_BUILD_RC"] = "1"
+        g = FakeGame(up=False)
+        try:
+            st, txt = M.deploy_repair(fx.root, P, "b", None, g, "selftest repair", seat="BENCH",
+                                      companion=comp, lock=Lock(g))
+        finally:
+            if was_build_rc is None:
+                os.environ.pop("FAKE_BUILD_RC", None)
+            else:
+                os.environ["FAKE_BUILD_RC"] = was_build_rc
+        check(st == "fail" and "CANNOT DEPLOY" in txt and "STALE stand-in" in txt,
+              "a-failed-fallback-build-names-the-staged-verdict: state %s, %s" % (st, txt))
     finally:
         M._staged_verdict = real
         for k, v in was.items():
