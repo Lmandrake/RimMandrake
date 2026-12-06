@@ -411,9 +411,13 @@ def t_tip_check_clears_its_alarm_on_green():
         ok(cleared == [], "no clear while the check is red: %s" % cleared)
         tip = land(clone, "good", "the fix")
         reading, out = run_tip(clone, [])
-    ok(reading["moved"] and [t for t, _ in cleared] == ["check_a.py"],
-       "a green after a red clears that check's alarm once: %s %s" % (cleared, out[-200:]))
-    ok(cleared and tip[:12] in cleared[0][1], "the clear names the tip that read green: %s" % cleared)
+        ok(reading["moved"] and [t for t, _ in cleared] == ["check_a.py"],
+           "a green after a red clears that check's alarm once: %s %s" % (cleared, out[-200:]))
+        ok(cleared and tip[:12] in cleared[0][1], "the clear names the tip that read green: %s" % cleared)
+        land(clone, "still good", "another green change")
+        later, _ = run_tip(clone, [])
+        ok(later["moved"] and "check_a.py" in later["green"], "the later tip runs the check green")
+        ok(len(cleared) == 1, "a later green does not clear the same alarm again: %s" % cleared)
     ok(TC.CLEARED_PREFIX == "ops_watch: cleared at", "the clear note has the prefix that rimflow reads as a clear reading")
 
 
