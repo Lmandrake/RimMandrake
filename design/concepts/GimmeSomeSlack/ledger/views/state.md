@@ -1,7 +1,7 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":454521,"DISPATCH":26597,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037} body_sha256=491b7d03bb21e11462ac46ac8e6bf200db1fd88eeeb3f27677960a93222877ed -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":454521,"DISPATCH":27259,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037} body_sha256=65089ea739201728096733db7196f9ff9c9038bc02331a5f87e8d966c08e21d3 -->
 # GimmeSomeSlack — mod ledger packet
-version 0.4.0 · stage offline_build · 718 events in 8 shards · reducer 1
-holder lease run-1796128315, token 10, last active 2026-12-01T14:52:56Z
+version 0.4.0 · stage offline_build · 720 events in 8 shards · reducer 1
+holder lease run-1796569030, token 11, last active 2026-12-06T14:58:51Z
 holder session 69e2d3c1-dc7a-4288-9ef0-14a206149f0b, context 471340 of ceiling 400000 — ROTATE DUE
 
 ## Last checkpoint (HOLDER.run-1796128315, 2026-12-01T14:52:56Z)
@@ -319,6 +319,6 @@ spend recorded: USD 147.58, 73397505 tokens
 - open findings in brief: the oldest 39 on one line, their fix and accept by `modledger.py show --mod GimmeSomeSlack <subject>`
 - his answers and the bars' texts in brief (cut at 100 and 60 chars)
 - traps and refuted causes in brief (texts cut at 60 and 80 chars); traps on closed findings counted, not listed
-- the full history: 718 events (views/history.md; never read whole)
+- the full history: 720 events (views/history.md; never read whole)
 
-cursor: t=2026-12-06T13:11:18Z.1796562678780701517 (modledger.py since --mod GimmeSomeSlack t=2026-12-06T13:11:18Z.1796562678780701517 prints what changed after this packet)
+cursor: t=2026-12-06T14:59:02Z.1796569142478034000 (modledger.py since --mod GimmeSomeSlack t=2026-12-06T14:59:02Z.1796569142478034000 prints what changed after this packet)
