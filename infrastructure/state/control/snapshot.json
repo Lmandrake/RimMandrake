@@ -10,15 +10,15 @@
   "UtilityCreatures"
  ],
  "all_switches": [],
- "last_act_at": 1796522489.443644,
+ "last_act_at": 1796525446.2829456,
  "mod_switches": {
   "ColdStorage": {
-   "act": "ct_000258",
-   "at_pacific": "2026-11-26 10:45:18 PM PST",
+   "act": "ct_000664",
+   "at_pacific": "2026-12-05 06:45:46 PM PST",
    "control": true,
-   "date": "2026-11-26",
+   "date": "2026-12-05",
    "mod": "ColdStorage",
-   "said": "admitted; waits for its readiness list. Ends when its readiness list reads READY (end condition set by the Conductor 2026-11-26, his card ruling on standing offs)."
+   "said": "his word of 2026-11-20: Cold Storage is too small to be a mod alone and is something for later; it stays off until he says whether it advances alone, folds into Cuisine, or stays parked. The readiness list of 2026-12-05 (092da40328) reads NOT READY on this one point only"
   },
   "DirectSun": {
    "act": "ct_000303",
@@ -30,12 +30,13 @@
    "said": "fold the hand act ct_000302 (RIMMANDRAKE_BUILD_DESIGN_ONLY_SWITCH_DESIGNER_STOPS_WITH_BUILDS, built at f7ed85ef64): design text only, as act ct_000301 set it; the Designer runs, every build, test, deploy and in-game run of DirectSun stays off until its readiness list reads READY"
   },
   "MachineLooks": {
-   "act": "ct_000259",
-   "at_pacific": "2026-11-26 10:45:18 PM PST",
+   "act": "ct_000665",
+   "at_pacific": "2026-12-05 06:50:46 PM PST",
    "control": true,
-   "date": "2026-11-26",
+   "date": "2026-12-05",
+   "design_ok": true,
    "mod": "MachineLooks",
-   "said": "admitted at intake; waits for its readiness list and a free slot. Ends when its readiness list reads READY (end condition set by the Conductor 2026-11-26, his card ruling on standing offs)."
+   "said": "Conductor: Designer only until readiness.md reads READY; his card of 2026-12-05 'End all three' lets the mod advance, and its readiness list (87a9b35cf2) names no block on the Designer stages"
   },
   "PyrelandsMechanics": {
    "act": "ct_000028",
@@ -44,14 +45,6 @@
    "date": "2026-11-18",
    "mod": "PyrelandsMechanics",
    "said": "owner 4:25 PM asked to slow the work and 4:38 PM made pipeline repairs top priority: repair lanes may start, mod runs and biome design reads stay off"
-  },
-  "WreckedMachines": {
-   "act": "ct_000300",
-   "at_pacific": "2026-11-27 04:43:29 PM PST",
-   "control": true,
-   "date": "2026-11-27",
-   "mod": "WreckedMachines",
-   "said": "Wrecked Machines 0.1.0 reached its Stage 3 exit (maturation.py next: every exit test passes, read 4:42 PM PST 2026-11-27); it parks here so that FlowWorks is the one advancing mod; owed item RIMMANDRAKE_PARK_WRECKED_MACHINES_AT_STAGE_THREE_EXIT_HE_SAID_BREAKPOINTS; its live build run ends by itself"
   }
  },
  "owner_holds": {
@@ -122,12 +115,15 @@
    "store": true
   }
  },
- "rev": 658,
+ "rev": 665,
  "schema": 1,
- "sent_at": 1796522786.5647979,
- "sent_at_utc": "2026-12-06T02:06:26Z",
+ "sent_at": 1796525486.5350783,
+ "sent_at_utc": "2026-12-06T02:51:26Z",
  "settings": {
   "account_plan.accounts": {
+   "agy": {
+    "kind": "meter"
+   },
    "codex": {
     "kind": "meter"
    },
@@ -215,7 +211,7 @@
     "why": "Once the system account restores (it does this first), we can switch to it and then all holds are off."
    }
   ],
-  "account_plan.rev": 19,
+  "account_plan.rev": 22,
   "account_plan.steps": [
    {
     "ends": "2026-12-01T23:59:00-08:00",
@@ -297,6 +293,12 @@
     "name": "codex",
     "use": "codex",
     "why": "owner 2026-11-24: 'preserve 25% for personal use unless otherwise instructed'"
+   },
+   {
+    "leave": 90.0,
+    "name": "agy",
+    "schedule": "Sat 17:30=90 hold; Sat 17:00=0 ramp",
+    "use": "agy"
    }
   ],
   "host_work_switch.switches": [],
@@ -658,14 +660,14 @@
    "why": "his hold (mod_owner_hold.json): And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think."
   },
   {
-   "act": "ct_000258",
-   "at_pacific": "2026-11-26 10:45:18 PM PST",
-   "date": "2026-11-27",
+   "act": "ct_000664",
+   "at_pacific": "2026-12-05 06:45:46 PM PST",
+   "date": "2026-12-06",
    "layer": "control",
-   "said": null,
+   "said": "And the ColdStorage should likely be part of a larger RimMandrake mod, it's too small to be a mod alone. Something for later it seems.",
    "scope": "mod:ColdStorage",
    "until": null,
-   "why": "admitted; waits for its readiness list. Ends when its readiness list reads READY (end condition set by the Conductor 2026-11-26, his card ruling on standing offs)."
+   "why": "his word of 2026-11-20: Cold Storage is too small to be a mod alone and is something for later; it stays off until he says whether it advances alone, folds into Cuisine, or stays parked. The readiness list of 2026-12-05 (092da40328) reads NOT READY on this one point only"
   },
   {
    "act": "ct_000002",
@@ -718,14 +720,14 @@
    "why": "his hold (mod_owner_hold.json): And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think."
   },
   {
-   "act": "ct_000259",
-   "at_pacific": "2026-11-26 10:45:18 PM PST",
-   "date": "2026-11-27",
+   "act": "ct_000665",
+   "at_pacific": "2026-12-05 06:50:46 PM PST",
+   "date": "2026-12-06",
    "layer": "control",
    "said": null,
    "scope": "mod:MachineLooks",
    "until": null,
-   "why": "admitted at intake; waits for its readiness list and a free slot. Ends when its readiness list reads READY (end condition set by the Conductor 2026-11-26, his card ruling on standing offs)."
+   "why": "Conductor: Designer only until readiness.md reads READY; his card of 2026-12-05 'End all three' lets the mod advance, and its readiness list (87a9b35cf2) names no block on the Designer stages"
   },
   {
    "act": "ct_000028",
@@ -756,16 +758,6 @@
    "scope": "mod:Stillsand",
    "until": null,
    "why": "his hold (mod_owner_hold.json): And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think."
-  },
-  {
-   "act": "ct_000300",
-   "at_pacific": "2026-11-27 04:43:29 PM PST",
-   "date": "2026-11-28",
-   "layer": "control",
-   "said": "We need to complete all currently scheduled infrastructure at max speed so that we can truly test the system as intended. Do not lose any work. Park only at natural pipeline breakpoints.",
-   "scope": "mod:WreckedMachines",
-   "until": null,
-   "why": "Wrecked Machines 0.1.0 reached its Stage 3 exit (maturation.py next: every exit test passes, read 4:42 PM PST 2026-11-27); it parks here so that FlowWorks is the one advancing mod; owed item RIMMANDRAKE_PARK_WRECKED_MACHINES_AT_STAGE_THREE_EXIT_HE_SAID_BREAKPOINTS; its live build run ends by itself"
   }
  ]
 }
