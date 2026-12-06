@@ -516,7 +516,11 @@ def extract(out: Path | None = None, game: Path | None = None, legacy: Path | No
         w.writerows(rows)
     stamp = {"game_version": game_version(game), "built": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
              "packs": counts, "failed": failed, "carried_mod_rows": carried,
-             "legacy": str(legacy) if legacy and Path(legacy, "index.csv").is_file() else None}
+             "legacy": str(legacy) if legacy and Path(legacy, "index.csv").is_file() else None,
+             "out": str(out)}
+    if failed:
+        shutil.rmtree(tmp)
+        return stamp
     (tmp / STAMP).write_text(json.dumps(stamp, indent=1))
     if out.exists():
         old = out.with_name(out.name + ".old")
@@ -528,7 +532,6 @@ def extract(out: Path | None = None, game: Path | None = None, legacy: Path | No
     else:
         out.parent.mkdir(parents=True, exist_ok=True)
         os.replace(tmp, out)
-    stamp["out"] = str(out)
     return stamp
 
 

@@ -38,7 +38,14 @@ BUNDLES = vanilla_art.bundle_root()
 SKIP = ("src/RimMandrake/FlowWorks/",)
 PREFIX = "StandIn/"
 SUFFIX = re.compile(r"^(_(north|south|east|west))?(_?m|_?Mask)?(_(north|south|east|west))?$", re.I)
-EXTRA_SUFFIX = re.compile(r"^(_[a-z0-9]+)?$", re.I)          # Graphic_Random-in-file variants: Name_a, NameA ...
+VARIANT = re.compile(r"^_?[a-h](.*)$", re.I)  # Graphic_Random variants: Name_a, NameA
+
+
+def bundle_suffix(suffix: str) -> bool:
+    if SUFFIX.fullmatch(suffix):
+        return True
+    variant = VARIANT.fullmatch(suffix)
+    return bool(variant and SUFFIX.fullmatch(variant[1]))
 
 
 def mod_dirs() -> list[Path]:
@@ -93,13 +100,13 @@ def bundle_sources(pkg: str, tex: str) -> list[tuple[Path, str]]:
                 if not cont.startswith(pre):
                     continue
                 rel = cont[len(pre):-4] if cont.endswith(".png") else cont[len(pre):]
-                if rel == low or (rel.startswith(low) and SUFFIX.match(rel[len(low):])):
+                if rel == low or (rel.startswith(low) and bundle_suffix(rel[len(low):])):
                     out.append((BUNDLES / r["file"], name + ".png"))
                 elif rel.startswith(low + "/") and "/" not in rel[len(low) + 1:]:
                     out.append((BUNDLES / r["file"], f"{base}/{name}.png"))
             else:                                       # base game: names only
                 if name.lower() == base.lower() or (name.lower().startswith(base.lower())
-                                                    and SUFFIX.match(name[len(base):])):
+                                                    and bundle_suffix(name[len(base):])):
                     out.append((BUNDLES / r["file"], name + ".png"))
     return out
 

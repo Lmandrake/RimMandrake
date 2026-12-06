@@ -394,6 +394,17 @@ def norm_pkg(pid):
     return "ludeon.rimworld" if p == "ludeon.rimworld.core" else p
 
 
+VANILLA_PACK_PRIORITY = {
+    norm_pkg(vanilla_art.SOURCE_KEY[label]): priority
+    for priority, label in enumerate(("Core", *vanilla_art.DLC_ORDER))
+}
+
+
+def later_vanilla_pack(source, incumbent):
+    return (source in VANILLA_PACK_PRIORITY and incumbent in VANILLA_PACK_PRIORITY
+            and VANILLA_PACK_PRIORITY[source] > VANILLA_PACK_PRIORITY[incumbent])
+
+
 def _container_segs(container, name):
     """
     Lowercased, extension-less path segments for one cached texture.
@@ -612,8 +623,9 @@ def resolve_texture(tex_path, index, bundle_index=None, own_pkg=None, dir_hint=F
                 if not is_own and not blind and score <= 0 and have_dirs:
                     continue
                 rank = (is_own, score, -i)
-                if best is None or rank > best[0]:
-                    best = (rank, path, suf)
+                if (best is None or rank > best[0]
+                        or (rank == best[0] and later_vanilla_pack(src, best[3]))):
+                    best = (rank, path, suf, src)
         if best:
             return best[1], ("<bundle%s>" % (":" + best[2] if best[2] else ""))
 
@@ -647,8 +659,9 @@ def resolve_texture(tex_path, index, bundle_index=None, own_pkg=None, dir_hint=F
                 if not is_own and not blind and score <= 0 and have_dirs:
                     continue
                 rank = (is_own, score, -ai)
-                if best_var is None or rank > best_var[0]:
-                    best_var = (rank, path, alt)
+                if (best_var is None or rank > best_var[0]
+                        or (rank == best_var[0] and later_vanilla_pack(src, best_var[3]))):
+                    best_var = (rank, path, alt, src)
         if best_var:
             return best_var[1], "<bundlevar:%s>" % best_var[2]
 
@@ -673,8 +686,9 @@ def resolve_texture(tex_path, index, bundle_index=None, own_pkg=None, dir_hint=F
             # the LAST (`bushd`). Measured: that one slip moved 60 of 190 plants
             # onto a different sibling than the calibration set records.
             rank = (-score, -is_own, cstem)
-            if best_dir is None or rank < best_dir[0]:
-                best_dir = (rank, cstem, path)
+            if (best_dir is None or rank < best_dir[0]
+                    or (rank == best_dir[0] and later_vanilla_pack(src, best_dir[3]))):
+                best_dir = (rank, cstem, path, src)
         if best_dir:
             return best_dir[2], "<bundledir:%s>" % best_dir[1]
     return None, None

@@ -1893,9 +1893,6 @@ def main(argv=None):
         return 0
 
     if a.stage in ("all", "sheet"):
-        if not os.path.isfile(DECISIONS):
-            n = write_prefill(rows, meta)
-            print("prefill: %d rows (the decisions file did not exist yet)" % n)
         items, groups = write_sheet(rows, meta)
         print("sheet: %d rows · %d clusters · %s"
               % (len(items), len(groups), SHEET_HTML))

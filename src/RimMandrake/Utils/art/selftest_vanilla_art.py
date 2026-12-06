@@ -21,6 +21,7 @@ import sys
 import tempfile
 import zipfile
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -176,13 +177,18 @@ def t_join_inverts_split_fields() -> None:
 
 
 def t_join_refuses_a_wrong_length() -> None:
-    raw = dds_header(16, 16, 1, V.BC7) + g_split_bc7(bc7_blocks(random.Random(3), 16))
-    for bad, why in ((raw[:-1], "one byte short"), (raw + b"\0", "one byte long")):
-        try:
-            V.join(bad)
-            check(f"join_refuses_a_wrong_length ({why})", False, "joined without complaint")
-        except V.VanillaArtError:
-            check(f"join_refuses_a_wrong_length ({why})", True)
+    fixtures = [(V.BC7, g_split_bc7(bc7_blocks(random.Random(3), 16)))]
+    for fmt, fields in ((V.BC1, (4, 4)), (V.BC4, (2, 6)), (V.BC5, (2, 6, 2, 6))):
+        fixtures.append((fmt, g_split_fields(bytes(16 * sum(fields)), fields)))
+    for fmt, payload in fixtures:
+        raw = dds_header(16, 16, 1, fmt) + payload
+        for bad, why in ((raw[:-1], "one byte short"), (raw + b"\0", "one byte long")):
+            name = f"join_refuses_a_wrong_length (DXGI {fmt}, {why})"
+            try:
+                V.join(bad)
+                check(name, False, "joined without complaint")
+            except V.VanillaArtError:
+                check(name, True)
 
 
 def t_bc4_decodes_known_block() -> None:
@@ -276,6 +282,22 @@ def t_extract_writes_bundle_layout(game: Path, tmp: Path) -> None:
           and st2["carried_mod_rows"] == 0)
 
 
+def t_failed_extract_keeps_existing_cache(game: Path, tmp: Path) -> None:
+    out = tmp / "cache" / "bundle_textures"
+    index = (out / "index.csv").read_bytes()
+    stamp = (out / V.STAMP).read_bytes()
+    picture = V.cached("Thing_a", out)
+    pixels = picture.read_bytes()
+    # Simulate a zipfile version that cannot read the game's compression method.
+    with patch.object(zipfile.ZipFile, "read", side_effect=NotImplementedError("zip method 93")):
+        result = V.extract(out, game=game, legacy=None, log=lambda *_: None)
+    check("failed extract: reports every unreadable texture and Python version",
+          len(result["failed"]) == 3 and all(f"Python {sys.version.split()[0]}" in f for f in result["failed"]))
+    check("failed extract: keeps the existing index, stamp and PNG",
+          (out / "index.csv").read_bytes() == index and (out / V.STAMP).read_bytes() == stamp
+          and picture.is_file() and picture.read_bytes() == pixels)
+
+
 def t_bundle_root_prefers_built_cache(tmp: Path) -> None:
     old = os.environ.get("RM_BUNDLE_TEXTURES")
     try:
@@ -303,6 +325,7 @@ def main() -> int:
         game = _fake_install(tmp)
         t_which_prefers_split_and_last_pack(game)
         t_extract_writes_bundle_layout(game, tmp)
+        t_failed_extract_keeps_existing_cache(game, tmp)
         t_bundle_root_prefers_built_cache(tmp)
         for z in V._ZIPS.values():
             z.close()
