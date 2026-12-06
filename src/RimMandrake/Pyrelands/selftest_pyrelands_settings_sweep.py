@@ -331,6 +331,8 @@ def facts(mod):
     fact("job_ends_off", bad, "%d job(s) in flight end when their switch or the gate goes off" % len(JOB_GUARDS))
     fact("smoke_weather", _smoke_failures(ms, fields, sliders, code),
          "the table weight follows the on/off, the gate and the frequency (lung harm moved to Ignition in 0.3.0)")
+    fact("three_skies", _skies_failures(code),
+         "ash fall, cinderfall and black rain keep their XML weight with their switch on and weigh 0 with it off")
     return out
 
 
@@ -347,6 +349,24 @@ def _smoke_failures(ms, fields, sliders, code):
     if not re.search(r"if \(smokeWeightXml < 0f\) smokeWeightXml = r\.commonality;\s*r\.commonality = RM_FireEcoKernel\.SmokeTableWeight\("
                      r"smokeWeightXml, RM_PyrelandsSettings\.smokeWeatherEnabled, gateOn,\s*RM_PyrelandsSettings\.smokeWeatherFrequency\);", apply):
         bad.append("ApplySettings does not write the smoke weight from its XML weight, its on/off, the gate and its frequency")
+    return bad
+
+
+def _skies_failures(code):
+    """bar mechanics_switch_plain_no_biome, "the three weathers" (blind cycle 1 of 0.3.0): ApplySettings writes each of ash fall,
+    cinderfall and black rain from its XML weight when threeSkiesEnabled is on and 0 when it is off. A read of the switch that
+    leaves the weight unchanged (on ? xml : xml) stayed green on the 'read' fact; this pins the written expression."""
+    bad = []
+    apply = _method_body(code.get("PyrelandsAshField.cs", ""), "AshFieldFertilityPatches", "ApplySettings") or ""
+    names = re.search(r"ThreeSkyDefNames\s*=\s*\{([^}]*)\}", code.get("PyrelandsAshField.cs", ""))
+    want = {"\"RM_FE_Weather_AshFall\"", "\"RM_FE_Weather_Cinderfall\"", "RM_FireEcoKernel.BlackRainDefName"}
+    if not names or {n.strip() for n in names.group(1).split(",")} != want:
+        bad.append("ThreeSkyDefNames is not exactly ash fall, cinderfall and black rain")
+    if not re.search(r"foreach \(string skyName in ThreeSkyDefNames\)", apply):
+        bad.append("ApplySettings does not walk ThreeSkyDefNames")
+    if not re.search(r"if \(!skyWeightXml\.ContainsKey\(sky\)\) skyWeightXml\[sky\] = r\.commonality;\s*"
+                     r"r\.commonality = RM_PyrelandsSettings\.threeSkiesEnabled \? skyWeightXml\[sky\] : 0f;", apply):
+        bad.append("ApplySettings does not write each sky's weight as threeSkiesEnabled ? its XML weight : 0")
     return bad
 
 
@@ -578,6 +598,10 @@ MUTANTS = [
     ("smoke switch not under the master", S + SETTINGS, ', "smokeWeatherEnabled")\n', ")\n"),
     ("smoke weight ignores its switch", S + "PyrelandsAshField.cs", "RM_PyrelandsSettings.smokeWeatherEnabled, gateOn,", "true, gateOn,"),
     ("smoke weight ignores the gate", S + "PyrelandsAshField.cs", "RM_PyrelandsSettings.smokeWeatherEnabled, gateOn,", "RM_PyrelandsSettings.smokeWeatherEnabled, true,"),
+    ("three skies' switch has no effect", S + "PyrelandsAshField.cs",
+     "r.commonality = RM_PyrelandsSettings.threeSkiesEnabled ? skyWeightXml[sky] : 0f;",
+     "r.commonality = RM_PyrelandsSettings.threeSkiesEnabled ? skyWeightXml[sky] : skyWeightXml[sky];"),
+    ("three skies drop cinderfall", S + "PyrelandsAshField.cs", '"RM_FE_Weather_AshFall", "RM_FE_Weather_Cinderfall", ', '"RM_FE_Weather_AshFall", '),
     ("smoke weight ignores the frequency", S + "PyrelandsAshField.cs", "RM_PyrelandsSettings.smokeWeatherFrequency);", "1f);"),
     ("smoke frequency ships doubled", S + SETTINGS, "public const float SmokeWeatherFrequencyDefault = 1f;", "public const float SmokeWeatherFrequencyDefault = 2f;"),
     ("smoke slider excludes the default", S + SETTINGS, "list.Slider(smokeWeatherFrequency, 0.25f, 3f)", "list.Slider(smokeWeatherFrequency, 1.5f, 3f)"),
