@@ -44,7 +44,7 @@ A worker that you launch logs `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING
 
 ## Effort
 Each turn starts at low effort. Invoke `effort-medium` after your first line, and `effort-high` at a hard problem.
-Your seat key shows BENCH, an alias; type CONDUCTOR.
+Your seat key is BENCH; pass `--seat CONDUCTOR`.
 
 ## Cards
 Read a card when its kind of work starts. The cards are in `src/RimMandrake/rimflow/roles/conductor_cards/`:
