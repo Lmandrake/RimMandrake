@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "f4fc5f7e25aaa6c621edae73b08b53facd97353d7d64579fb10d0721cb2f6739",
+  "body_sha256": "87923f3c3fadf9278562b1af22469677c90c16eb83c9fe7e7d8441e465c990b2",
   "reducer": 1,
   "shards": {
    "BACKFILL": 454521,
@@ -9,6 +9,7 @@
    "HOLDER.run-1796106785": 5457,
    "HOLDER.run-1796126506": 1164,
    "HOLDER.run-1796128315": 3454,
+   "HOLDER.run-1796569030": 830,
    "JUDGE.judge-1794822790": 13753,
    "JUDGE.judge-1794822890": 2037
   }
@@ -1002,11 +1003,11 @@
    }
   },
   "checkpoint": {
-   "by": "HOLDER.run-1796128315",
-   "done": "Shock switch built: shockOn + ShockRule.Now/Loaded, T_SHOCK_SWITCH_OFFLINE red seen, table 0 of 66 not runnable (663a4fdbd1), sc_shock_reach live PASS on ArchBig, red on two plants (d2050822aa). Bundle tickets: one done already, one dropped.",
-   "next": "Run maturation.py certificate GimmeSomeSlack --run, then work the deciders it still refuses",
-   "ruled_out": "A WSL socket probe of the bridge port is blind (reads closed while the game answers); the re-mine near-twin fault has not recurred",
-   "ts": "2026-12-01T14:52:56Z"
+   "by": "HOLDER.run-1796569030",
+   "done": "Triage: the 12-01 rename stop (shock_reach_setting, shock_switch_plain) was a pipeline defect. Both bars were built 12-01 (2 -> 0); the lift ran only on the build branch, and 0.4.0 bars were no subset. Fixed at 438dd18029, test first; fresh read PASS.",
+   "next": "Let the next Dispatch tick lift the stop and launch a builder batch on the 13 not-runnable 0.4.0 bars",
+   "ruled_out": "Stopped early, wrong kind of work, too big: the shock-switch builder resolved both of its bars; no builder was ever launched on the 13 new 0.4.0 bars",
+   "ts": "2026-12-06T15:21:09Z"
   },
   "decisions": {
    "finding:GIMMESOMESLACK_NORTHSTAR_VALIDATE_1": {
@@ -1210,7 +1211,7 @@
     "ts": "2026-11-19T23:47:37Z"
    }
   },
-  "events": 720,
+  "events": 721,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -3668,7 +3669,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-06T14:58:51Z",
+   "last": "2026-12-06T15:21:09Z",
    "lease": "run-1796569030",
    "released": false,
    "token": 11
@@ -3690,6 +3691,7 @@
    "HOLDER.run-1796106785",
    "HOLDER.run-1796126506",
    "HOLDER.run-1796128315",
+   "HOLDER.run-1796569030",
    "JUDGE.judge-1794822790",
    "JUDGE.judge-1794822890"
   ],
