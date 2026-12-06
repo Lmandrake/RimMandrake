@@ -322,6 +322,11 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   the walk station names, each stamped with the loaded build and the game tick; a capture of the builder with
   another build or tick is refused; a named capture that cannot be taken stops the look as COULD NOT LOOK. (The
   cases: the pictures of build A handed in for build B; four of five captures.)
+- **a-screen-scene-is-pictured-by-the-games-screen-capture.**
+  A scene whose contract says `capture_with: screen` is pictured by the game's own screen capture of each rect
+  (`rimworld/screenshot_cell_rect`), copied into the judge's room; any other scene keeps the off-screen artboard
+  (`jawa/artboard_capture`); a screen capture that writes no file stops the look as COULD NOT LOOK. (The case: the
+  artboard drew one of five Graffiti wall rows, and a judge refused marks it could not see.)
 - **the-look-holds-the-game's-lock.**
   From the start of a look at a live game to its seal, the game's driver lock names the look; after the seal it
   names the builder run again.

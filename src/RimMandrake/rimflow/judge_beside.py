@@ -2808,12 +2808,30 @@ class LiveEvidence:
 
         x, z, w, h = self.contract["captures"][name]
         stem = name + "-" + uuid.uuid4().hex[:8]
+        local = os.path.join(self.folder, stem + ".png")
+        if self.contract.get("capture_with") == "screen":
+            # The game's own screen capture of the rect, copied into the room: jawa/artboard_capture drew one of five Graffiti
+            # wall rows where this capture of the same rect at the same tick drew all (ArchBig, 2026-12-06,
+            # RIMMANDRAKE_REPAIR_ARTBOARD_CAPTURE_DRAWS_ONE_GRAFFITI_ROW; its cause not found in one pass of captures).
+            shot = self.call("rimworld/screenshot_cell_rect", x=x, z=z, width=w, height=h, paddingCells=0)
+            made = game_path_here(str(shot.get("croppedPath") or shot.get("path") or ""))
+            if not shot.get("success") or not made or not os.path.isfile(made):
+                raise CouldNotLook("the program could not take a fresh screen capture of %s" % name)
+            shutil.copyfile(made, local)
+            return {"path": local}
         path = scene_world.RealWorld().picture_path(self.folder, stem)
         shot = self.call(scene_names.CAPTURE, x=x, z=z, w=w, h=h, ppc=64, path=path, frames=4)
-        local = os.path.join(self.folder, stem + ".png")
         if not shot.get("fileSizeBytes") or shot.get("cameraRestored") is False or not os.path.isfile(local):
             raise CouldNotLook("the program could not take a fresh capture of %s" % name)
         return {"path": local}
+
+
+def game_path_here(p):
+    r"""A path the game wrote (`C:\Users\...`) as this process reads it: `/mnt/c/Users/...` under WSL, unchanged on Windows
+    or when it is already a POSIX path."""
+    if os.name != "nt" and re.match(r"^[A-Za-z]:[\\/]", p or ""):
+        return "/mnt/%s/%s" % (p[0].lower(), p[3:].replace("\\", "/"))
+    return p
 
 
 def live_look(root, mod, commit, model, runner, game, scene, *, take=None):
@@ -2835,6 +2853,8 @@ def live_look(root, mod, commit, model, runner, game, scene, *, take=None):
         contract = (data.get("scenes") or {}).get(scene)
         if not isinstance(contract, dict) or not contract.get("bars") or not contract.get("captures"):
             raise Refused("name a committed scene with bars and capture rects in version/judge_look_scenes.json")
+        if contract.get("capture_with", "artboard") not in ("artboard", "screen"):
+            raise Refused("the committed scene's capture_with is artboard (the default) or screen, not %r" % (contract.get("capture_with"),))
         for name, rect in contract["captures"].items():
             if (not re.fullmatch(r"[A-Za-z0-9_-]+", name) or not isinstance(rect, list) or len(rect) != 4 or
                     not all(type(n) is int for n in rect) or min(rect[:2]) < 0 or min(rect[2:]) < 1):

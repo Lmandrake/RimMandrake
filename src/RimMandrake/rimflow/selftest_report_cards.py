@@ -2219,6 +2219,66 @@ def t_live_look_reads_every_thing_of_a_crowded_station():
               % (read, cut))
 
 
+def t_a_screen_scene_is_pictured_by_the_games_screen_capture():
+    """A scene whose contract says `capture_with: screen` is pictured by the game's own screen capture
+    (rimworld/screenshot_cell_rect), copied into the judge's room; any other scene keeps the off-screen artboard. Seen live
+    2026-12-06 on ArchBig (RIMMANDRAKE_REPAIR_ARTBOARD_CAPTURE_DRAWS_ONE_GRAFFITI_ROW): jawa/artboard_capture drew one of
+    five Graffiti wall rows of the gallery, the screen capture of the same rect at the same tick drew all, and the judge
+    refused reads_at_play_zoom on 47 marks it could not see. A screen capture that writes no file stops the look as
+    COULD NOT LOOK. Red before: the screen scene was asked of jawa/artboard_capture."""
+    folder = tempfile.mkdtemp(dir=_TMP)
+    shots = tempfile.mkdtemp(dir=_TMP)
+    asked = []
+
+    class Bridge:
+        def __init__(self, writes=True):
+            self.writes = writes
+
+        def call(self, tool, args):
+            asked.append((tool, dict(args)))
+            if tool == "rimworld/screenshot_cell_rect":
+                p = os.path.join(shots, "shot_%d__cell_rect.png" % len(asked))
+                if self.writes:
+                    with open(p, "wb") as f:
+                        f.write(b"\x89PNG every row")
+                return {"success": True, "path": p}
+            if tool == "jawa/artboard_capture":
+                with open(os.path.join(folder, os.path.basename(str(args.get("path")).replace("\\", "/"))), "wb") as f:
+                    f.write(b"\x89PNG artboard")
+                return {"success": True, "fileSizeBytes": 15, "cameraRestored": True}
+            return {"success": True}
+
+    import scene_world
+
+    def board(run_dir, name):
+        return os.path.join(run_dir, name + ".png")
+
+    screen = {"bars": ["B1"], "captures": {"wall": [111, 12, 28, 11]}, "capture_with": "screen"}
+    plain = {"bars": ["B1"], "captures": {"wall": [111, 12, 28, 11]}}
+    with patch.object(scene_world.RealWorld, "picture_path", side_effect=lambda self, d, n: board(d, n), autospec=True):
+        got = JB.LiveEvidence(_TMP, MOD, "b", screen, folder, Bridge(), "fixture").take_capture("wall")
+        screen_asked = list(asked)
+        del asked[:]
+        art = JB.LiveEvidence(_TMP, MOD, "b", plain, folder, Bridge(), "fixture").take_capture("wall")
+        plain_asked = [t for t, _ in asked]
+        try:
+            JB.LiveEvidence(_TMP, MOD, "b", screen, folder, Bridge(writes=False), "fixture").take_capture("wall")
+            blank = "taken"
+        except JB.CouldNotLook:
+            blank = "could not look"
+    body = open(got["path"], "rb").read() if os.path.isfile(got.get("path", "")) else None
+    tools = [t for t, _ in screen_asked]
+    first = screen_asked[0][1] if screen_asked else {}
+    return ok(tools == ["rimworld/screenshot_cell_rect"] and body == b"\x89PNG every row"
+              and os.path.dirname(got["path"]) == folder
+              and (first.get("x"), first.get("z"), first.get("width"), first.get("height"), first.get("paddingCells")) == (111, 12, 28, 11, 0)
+              and plain_asked == ["jawa/artboard_capture"] and blank == "could not look"
+              and JB.game_path_here("C:\\Users\\M\\Screenshots\\a.png") == "/mnt/c/Users/M/Screenshots/a.png"
+              and JB.game_path_here("/tmp/a.png") == "/tmp/a.png",
+              "a screen scene is pictured by the game's screen capture into the room, any other by the artboard, and a "
+              "missing screen picture stops the look: asked %s, copied %s, plain %s, no file %s" % (tools, body, plain_asked, blank))
+
+
 def t_live_look_fingerprint_ignores_the_call_envelope():
     """The bridge stamps every reply with its own operation id and duration. A paused game read twice has one
     fingerprint; a thing that changed gives another. Seen live 2026-12-04: two looks on a paused game were voided as
@@ -4082,6 +4142,7 @@ def main(argv=None):
              t_program_live_look_takes_the_picture_in_the_held_game,
              t_live_look_reads_every_thing_of_a_crowded_station,
              t_live_look_fingerprint_ignores_the_call_envelope,
+             t_a_screen_scene_is_pictured_by_the_games_screen_capture,
              t_live_look_refuses_stale_xml_and_accepts_the_loaded_commit,
              t_the_deployed_payload_of_a_homed_mod_is_read_home_by_home,
              t_live_builder_reloads_under_one_unit,
