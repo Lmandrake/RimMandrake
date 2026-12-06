@@ -1,0 +1,79 @@
+RSW_Convor: race=RSW_Convor fixedGender=None
+  stage 0: ground male swanimals/Convor/Convor draw 0.5 | female swanimals/Convor/Convor_f draw 0.5
+      flight RSW_ConvorFlyEast_ffffffff_0: frame1 swanimals/Convor/Convor_Flying_1_east draw 0.62
+      flight RSW_ConvorFlyNorth_ffffffff_0: frame1 swanimals/Convor/Convor_Flying_1_north draw 0.62
+      flight RSW_ConvorFlySouth_ffffffff_0: frame1 swanimals/Convor/Convor_Flying_1_south draw 0.62
+      flight RSW_ConvorFlyEastFemale_ffffffff_0: frame1 swanimals/Convor/Convor_f_Flying_1_east draw 0.62
+      flight RSW_ConvorFlyNorthFemale_ffffffff_0: frame1 swanimals/Convor/Convor_f_Flying_1_north draw 0.62
+      flight RSW_ConvorFlySouthFemale_ffffffff_0: frame1 swanimals/Convor/Convor_f_Flying_1_south draw 0.62
+  stage 1: ground male swanimals/Convor/Convor draw 1.0 | female swanimals/Convor/Convor_f draw 1.0
+      flight RSW_ConvorFlyEast_fffefefe_0: frame1 swanimals/Convor/Convor_Flying_1_east draw 1.24
+      flight RSW_ConvorFlyNorth_fffefefe_0: frame1 swanimals/Convor/Convor_Flying_1_north draw 1.24
+      flight RSW_ConvorFlySouth_fffefefe_0: frame1 swanimals/Convor/Convor_Flying_1_south draw 1.24
+      flight RSW_ConvorFlyEastFemale_fffefefe_0: frame1 swanimals/Convor/Convor_f_Flying_1_east draw 1.24
+      flight RSW_ConvorFlyNorthFemale_fffefefe_0: frame1 swanimals/Convor/Convor_f_Flying_1_north draw 1.24
+      flight RSW_ConvorFlySouthFemale_fffefefe_0: frame1 swanimals/Convor/Convor_f_Flying_1_south draw 1.24
+  stage 2: ground male swanimals/Convor/Convor draw 1.25 | female swanimals/Convor/Convor_f draw 1.25
+      flight RSW_ConvorFlyEast_fffdfdfd_0: frame1 swanimals/Convor/Convor_Flying_1_east draw 1.55
+      flight RSW_ConvorFlyNorth_fffdfdfd_0: frame1 swanimals/Convor/Convor_Flying_1_north draw 1.55
+      flight RSW_ConvorFlySouth_fffdfdfd_0: frame1 swanimals/Convor/Convor_Flying_1_south draw 1.55
+      flight RSW_ConvorFlyEastFemale_fffdfdfd_0: frame1 swanimals/Convor/Convor_f_Flying_1_east draw 1.55
+      flight RSW_ConvorFlyNorthFemale_fffdfdfd_0: frame1 swanimals/Convor/Convor_f_Flying_1_north draw 1.55
+      flight RSW_ConvorFlySouthFemale_fffdfdfd_0: frame1 swanimals/Convor/Convor_f_Flying_1_south draw 1.55
+RSW_Neebray: race=RSW_Neebray fixedGender=None
+  stage 0: ground male swanimals/Neebray/NeebrayYoung draw 0.25 | female None draw None
+      flight RSW_NeebrayFlyEast_ffffffff_0: frame1 swanimals/Neebray/Neebray_Flying_1_east draw 0.3325
+      flight RSW_NeebrayFlyNorth_ffffffff_0: frame1 swanimals/Neebray/Neebray_Flying_1_north draw 0.3325
+      flight RSW_NeebrayFlySouth_ffffffff_0: frame1 swanimals/Neebray/Neebray_Flying_1_south draw 0.3325
+  stage 1: ground male swanimals/Neebray/NeebrayYoung draw 0.5 | female None draw None
+      flight RSW_NeebrayFlyEast_fffefefe_0: frame1 swanimals/Neebray/Neebray_Flying_1_east draw 0.665
+      flight RSW_NeebrayFlyNorth_fffefefe_0: frame1 swanimals/Neebray/Neebray_Flying_1_north draw 0.665
+      flight RSW_NeebrayFlySouth_fffefefe_0: frame1 swanimals/Neebray/Neebray_Flying_1_south draw 0.665
+  stage 2: ground male swanimals/Neebray/Neebray draw 0.75 | female None draw None
+      flight RSW_NeebrayFlyEast_fffdfdfd_0: frame1 swanimals/Neebray/Neebray_Flying_1_east draw 0.99750006
+      flight RSW_NeebrayFlyNorth_fffdfdfd_0: frame1 swanimals/Neebray/Neebray_Flying_1_north draw 0.99750006
+      flight RSW_NeebrayFlySouth_fffdfdfd_0: frame1 swanimals/Neebray/Neebray_Flying_1_south draw 0.99750006
+RSW_PekoPeko: race=RSW_PekoPeko fixedGender=None
+  stage 0: ground male RimStarWars/SWBestiary/PekoPeko/PekoPeko_m draw 1.0 | female RimStarWars/SWBestiary/PekoPeko/PekoPeko_f draw 1.0
+      flight RSW_PekoPekoFlyEast_ffffffff_0: frame1 swanimals/PekoPeko/PekoPeko_m_Flying_1_east draw 1.4
+      flight RSW_PekoPekoFlyNorth_ffffffff_0: frame1 swanimals/PekoPeko/PekoPeko_m_Flying_1_north draw 1.4
+      flight RSW_PekoPekoFlySouth_ffffffff_0: frame1 swanimals/PekoPeko/PekoPeko_m_Flying_1_south draw 1.4
+ng_1_east draw 1.4
+      flight RSW_PekoPekoFlyNorthFemale_ffffffff_0: frame1 swanimals/PekoPeko/PekoPeko_f_Flying_1_north draw 1.4
+      flight RSW_PekoPekoFlySouthFemale_ffffffff_0: frame1 swanimals/PekoPeko/PekoPeko_f_Flying_1_south draw 1.4
+  stage 1: ground male RimStarWars/SWBestiary/PekoPeko/PekoPeko_m draw 2.0 | female RimStarWars/SWBestiary/PekoPeko/PekoPeko_f draw 2.0
+      flight RSW_PekoPekoFlyEast_fffefefe_0: frame1 swanimals/PekoPeko/PekoPeko_m_Flying_1_east draw 2.8
+      flight RSW_PekoPekoFlyNorth_fffefefe_0: frame1 swanimals/PekoPeko/PekoPeko_m_Flying_1_north draw 2.8
+      flight RSW_PekoPekoFlySouth_fffefefe_0: frame1 swanimals/PekoPeko/PekoPeko_m_Flying_1_south draw 2.8
+      flight RSW_PekoPekoFlyEastFemale_fffefefe_0: frame1 swanimals/PekoPeko/PekoPeko_f_Flying_1_east draw 2.8
+      flight RSW_PekoPekoFlyNorthFemale_fffefefe_0: frame1 swanimals/PekoPeko/PekoPeko_f_Flying_1_north draw 2.8
+      flight RSW_PekoPekoFlySouthFemale_fffefefe_0: frame1 swanimals/PekoPeko/PekoPeko_f_Flying_1_south draw 2.8
+  stage 2: ground male RimStarWars/SWBestiary/PekoPeko/PekoPeko_m draw 3.5 | female RimStarWars/SWBestiary/PekoPeko/PekoPeko_f draw 3.5
+      flight RSW_PekoPekoFlyEast_fffdfdfd_0: frame1 swanimals/PekoPeko/PekoPeko_m_Flying_1_east draw 4.9
+      flight RSW_PekoPekoFlyNorth_fffdfdfd_0: frame1 swanimals/PekoPeko/PekoPeko_m_Flying_1_north draw 4.9
+      flight RSW_PekoPekoFlySouth_fffdfdfd_0: frame1 swanimals/PekoPeko/PekoPeko_m_Flying_1_south draw 4.9
+      flight RSW_PekoPekoFlyEastFemale_fffdfdfd_0: frame1 swanimals/PekoPeko/PekoPeko_f_Flying_1_east draw 4.9
+      flight RSW_PekoPekoFlyNorthFemale_fffdfdfd_0: frame1 swanimals/PekoPeko/PekoPeko_f_Flying_1_north draw 4.9
+      flight RSW_PekoPekoFlySouthFemale_fffdfdfd_0: frame1 swanimals/PekoPeko/PekoPeko_f_Flying_1_south draw 4.9
+RSW_PekoPeko_Indigo: race=RSW_PekoPeko fixedGender=Female
+  stage 0: ground male RimStarWars/SWBestiary/PekoPeko/PekoPeko_fB draw 1.0 | female RimStarWars/SWBestiary/PekoPeko/PekoPeko_fB draw 1.0
+      flight RSW_PekoPeko_IndigoFlyEast_ffffffff_0: frame1 swanimals/PekoPeko/PekoPeko_fB_Flying_1_east draw 1.4
+      flight RSW_PekoPeko_IndigoFlyNorth_ffffffff_0: frame1 swanimals/PekoPeko/PekoPeko_fB_Flying_1_north draw 1.4
+      flight RSW_PekoPeko_IndigoFlySouth_ffffffff_0: frame1 swanimals/PekoPeko/PekoPeko_fB_Flying_1_south draw 1.4
+      flight RSW_PekoPeko_IndigoFlyEastFemale_ffffffff_0: frame1 swanimals/PekoPeko/PekoPeko_fB_Flying_1_east draw 1.4
+      flight RSW_PekoPeko_IndigoFlyNorthFemale_ffffffff_0: frame1 swanimals/PekoPeko/PekoPeko_fB_Flying_1_north draw 1.4
+      flight RSW_PekoPeko_IndigoFlySouthFemale_ffffffff_0: frame1 swanimals/PekoPeko/PekoPeko_fB_Flying_1_south draw 1.4
+  stage 1: ground male RimStarWars/SWBestiary/PekoPeko/PekoPeko_fB draw 2.0 | female RimStarWars/SWBestiary/PekoPeko/PekoPeko_fB draw 2.0
+      flight RSW_PekoPeko_IndigoFlyEast_fffefefe_0: frame1 swanimals/PekoPeko/PekoPeko_fB_Flying_1_east draw 2.8
+      flight RSW_PekoPeko_IndigoFlyNorth_fffefefe_0: frame1 swanimals/PekoPeko/PekoPeko_fB_Flying_1_north draw 2.8
+      flight RSW_PekoPeko_IndigoFlySouth_fffefefe_0: frame1 swanimals/PekoPeko/PekoPeko_fB_Flying_1_south draw 2.8
+      flight RSW_PekoPeko_IndigoFlyEastFemale_fffefefe_0: frame1 swanimals/PekoPeko/PekoPeko_fB_Flying_1_east draw 2.8
+      flight RSW_PekoPeko_IndigoFlyNorthFemale_fffefefe_0: frame1 swanimals/PekoPeko/PekoPeko_fB_Flying_1_north draw 2.8
+      flight RSW_PekoPeko_IndigoFlySouthFemale_fffefefe_0: frame1 swanimals/PekoPeko/PekoPeko_fB_Flying_1_south draw 2.8
+  stage 2: ground male RimStarWars/SWBestiary/PekoPeko/PekoPeko_fB draw 3.5 | female RimStarWars/SWBestiary/PekoPeko/PekoPeko_fB draw 3.5
+      flight RSW_PekoPeko_IndigoFlyEast_fffdfdfd_0: frame1 swanimals/PekoPeko/PekoPeko_fB_Flying_1_east draw 4.9
+      flight RSW_PekoPeko_IndigoFlyNorth_fffdfdfd_0: frame1 swanimals/PekoPeko/PekoPeko_fB_Flying_1_north draw 4.9
+      flight RSW_PekoPeko_IndigoFlySouth_fffdfdfd_0: frame1 swanimals/PekoPeko/PekoPeko_fB_Flying_1_south draw 4.9
+      flight RSW_PekoPeko_IndigoFlyEastFemale_fffdfdfd_0: frame1 swanimals/PekoPeko/PekoPeko_fB_Flying_1_east draw 4.9
+      flight RSW_PekoPeko_IndigoFlyNorthFemale_fffdfdfd_0: frame1 swanimals/PekoPeko/PekoPeko_fB_Flying_1_north draw 4.9
+      flight RSW_PekoPeko_IndigoFlySouthFemale_fffdfdfd_0: frame1 swanimals/PekoPeko/PekoPeko_fB_Flying_1_south draw 4.9

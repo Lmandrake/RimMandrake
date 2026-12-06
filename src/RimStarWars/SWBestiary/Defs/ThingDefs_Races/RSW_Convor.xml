@@ -182,10 +182,14 @@
     <flyingAnimationFramePathPrefixFemale>swanimals/Convor/Convor_f_Flying_</flyingAnimationFramePathPrefixFemale>
     <flyingAnimationFrameCount>4</flyingAnimationFrameCount>
     <flyingAnimationTicksPerFrame>4</flyingAnimationTicksPerFrame>
-    <!-- adult drawSize 1.25 x flight canvas 304 / ground canvas 256 -->
-    <flyingAnimationDrawSize>1.48</flyingAnimationDrawSize>
-    <flyingAnimationDrawSizeIsMultiplier>false</flyingAnimationDrawSizeIsMultiplier>
-    <flyingAnimationInheritColors>false</flyingAnimationInheritColors>
+    <!-- Multiplier on each stage's own drawSize. 1.19 (flight canvas 304 / ground canvas 256) keeps the pixel scale. The flight body is slimmer than the standing ground body (sqrt of drawn area, ground / flight: 1.5 to 2.4), but the open wings already draw 1.5 x the standing width (selftest_flyer_size.py bar 0.75 to 1.5), so 1.24 is the largest multiplier that bar allows (2026-12-06, owner: adjust to accommodate) -->
+    <flyingAnimationDrawSize>1.24</flyingAnimationDrawSize>
+    <flyingAnimationDrawSizeIsMultiplier>true</flyingAnimationDrawSizeIsMultiplier>
+    <!-- flyer_stage_colours.py: InheritColors true and one bodyGraphicData colour per life stage
+         (1/255 apart, not visible) are load-bearing: the engine (AnimationDefGenerator_Flying) sizes every stage's flight
+         frames from the first stage when InheritColors is false, and caches them by colour when it is true. Checked by
+         src/RimMandrake/Utils/art/flyer_size_census.py. -->
+    <flyingAnimationInheritColors>true</flyingAnimationInheritColors>
     <labelMale>convor coco</labelMale>
     <labelFemale>convor hen</labelFemale>
     <lifeStages>
@@ -195,10 +199,12 @@
         <bodyGraphicData>
           <texPath>swanimals/Convor/Convor</texPath>
           <drawSize>0.50</drawSize>
+          <color>(255,255,255)</color>
         </bodyGraphicData>
         <femaleGraphicData>
           <texPath>swanimals/Convor/Convor_f</texPath>
           <drawSize>0.5</drawSize>
+          <color>(255,255,255)</color>
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Convor/Convor_Dessicated</texPath>
@@ -213,6 +219,7 @@
         <bodyGraphicData>
           <texPath>swanimals/Convor/Convor</texPath>
           <drawSize>1.0</drawSize>
+          <color>(254,254,254)</color>
           <shadowData>
             <volume>(0.2, 0.2, 0.2)</volume>
             <offset>(0,0,-0.2)</offset>
@@ -221,6 +228,7 @@
         <femaleGraphicData>
           <texPath>swanimals/Convor/Convor_f</texPath>
           <drawSize>1.0</drawSize>
+          <color>(254,254,254)</color>
           <shadowData>
             <volume>(0.2, 0.2, 0.2)</volume>
             <offset>(0,0,-0.2)</offset>
@@ -239,6 +247,7 @@
         <bodyGraphicData>
           <texPath>swanimals/Convor/Convor</texPath>
           <drawSize>1.25</drawSize>
+          <color>(253,253,253)</color>
           <shadowData>
             <volume>(0.3, 0.3, 0.3)</volume>
             <offset>(0,0,-0.2)</offset>
@@ -247,6 +256,7 @@
         <femaleGraphicData>
           <texPath>swanimals/Convor/Convor_f</texPath>
           <drawSize>1.25</drawSize>
+          <color>(253,253,253)</color>
           <shadowData>
             <volume>(0.3, 0.3, 0.3)</volume>
             <offset>(0,0,-0.2)</offset>

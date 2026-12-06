@@ -155,15 +155,20 @@
     <flyingAnimationFramePathPrefix>swanimals/Neebray/Neebray_Flying_</flyingAnimationFramePathPrefix>
     <flyingAnimationFrameCount>4</flyingAnimationFrameCount>
     <flyingAnimationTicksPerFrame>4</flyingAnimationTicksPerFrame>
-    <!-- adult drawSize 0.75 x flight canvas 296 / ground canvas 256 -->
-    <flyingAnimationDrawSize>0.87</flyingAnimationDrawSize>
-    <flyingAnimationDrawSizeIsMultiplier>false</flyingAnimationDrawSizeIsMultiplier>
-    <flyingAnimationInheritColors>false</flyingAnimationInheritColors>
+    <!-- Multiplier on each stage's own drawSize. 1.16 (flight canvas 296 / ground canvas 256) would keep the pixel scale; the flight body is slimmer than the ground body (sqrt of drawn area, ground / flight: 1.3, east and south), so the multiplier is 1.16 x 1.15, the geometric mean of equal body area (x1.33) and equal pixel scale (x1) (2026-12-06, owner: adjust to accommodate) -->
+    <flyingAnimationDrawSize>1.33</flyingAnimationDrawSize>
+    <flyingAnimationDrawSizeIsMultiplier>true</flyingAnimationDrawSizeIsMultiplier>
+    <!-- flyer_stage_colours.py: InheritColors true and one bodyGraphicData colour per life stage
+         (1/255 apart, not visible) are load-bearing: the engine (AnimationDefGenerator_Flying) sizes every stage's flight
+         frames from the first stage when InheritColors is false, and caches them by colour when it is true. Checked by
+         src/RimMandrake/Utils/art/flyer_size_census.py. -->
+    <flyingAnimationInheritColors>true</flyingAnimationInheritColors>
     <lifeStages>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Neebray/NeebrayYoung</texPath>   <!-- EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN: the commissioned young look -->
           <drawSize>0.25</drawSize>
+          <color>(255,255,255)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Neebray/Neebray_Dessicated</texPath>
@@ -174,6 +179,7 @@
         <bodyGraphicData>
           <texPath>swanimals/Neebray/NeebrayYoung</texPath>   <!-- EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN: the commissioned young look -->
           <drawSize>0.5</drawSize>
+          <color>(254,254,254)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Neebray/Neebray_Dessicated</texPath>
@@ -184,6 +190,7 @@
         <bodyGraphicData>
           <texPath>swanimals/Neebray/Neebray</texPath>
           <drawSize>0.75</drawSize>
+          <color>(253,253,253)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Neebray/Neebray_Dessicated</texPath>

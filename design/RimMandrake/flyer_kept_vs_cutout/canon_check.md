@@ -261,3 +261,40 @@ not make the art; all pictures kept as options.
 
 Pick pages: `pick3/PekoPeko_f_pick_{1..4}.png` (part 1 canon, the male, play zoom; part 2 ground; parts 3 and 4
 wingbeat). Nothing of the female is installed; the pick is his.
+
+## The female Peko-peko installed in both colours, and the flight sizes matched (2026-12-06)
+
+His words, about 1:32 PM PST: "Female pekopeko accepted. Both A and B accepted as variants. If the flyers look smaller
+than they should, just adjust one of them to accommodate. Wingbeats accepted. Pass."
+
+**Installed with `art install`:** female Peko-peko colour A (pale blue) over the old feathered-bird pictures
+(`PekoPeko_f_{east,north,south}` and `PekoPeko_f_Flying_1..4_{east,north,south}`), and colour B (deep indigo) as new files
+(`PekoPeko_fB_*`, `PekoPeko_fB_Flying_*`). The flight frames come from `candidates/PekoPeko_f_canon3A.json` and
+`..3B.json` (`flyer_cutout.py build`, PASS on all six facings). They build on a 512 canvas, not the 536 that the male
+flight frames use, so they were centred on a 536 canvas (no resampling) and the one flight size fits male and female.
+
+**How the two colours are wired.** Colour A is the female of `RSW_PekoPeko`. Colour B is a second kind,
+`RSW_PekoPeko_Indigo`, of the same race, with `fixedGender` Female, its own ground and flight pictures, and one roster row
+in `WildAnimals_Greentide.xml` at weight 0.1 (the base kind keeps 0.2). Reason: the engine's `alternateGraphics`
+(`PawnGraphicUtils.TryGetAlternate`, `PawnRenderNode_AnimalPart.GraphicFor`) replaces the texture path of the male
+`bodyGraphicData` for every sex that rolls it, and it has no flight prefix. A colour B made that way would turn the males
+into indigo females and would fly as colour A. Cost: eggs hatch the base kind (`hatcherPawn`), so colour B comes from the
+wild roster and trade, not from breeding. Left to a later change if he wants B to breed.
+
+**Round 2 check.** Every accepted round 2 and round 3 picture is installed: the 48 flight frames of Convor male and
+female, Neebray and Peko-peko male rebuild pixel-identical from their candidate configs, and the 12 ground pictures of
+Convor male and female, Neebray and Peko-peko male are byte-identical to their masters. Nothing was absent.
+
+**Sizes.** The flight frames draw the body smaller than the standing ground picture (sqrt of drawn area, ground over
+flight body layer: Convor 1.5 to 2.4, Neebray 1.3, Peko-peko 1.7 to 2.1). The flight size is now a multiplier on each life
+stage's own drawSize (`flyingAnimationInheritColors` true with one colour per stage, `flyer_stage_colours.py`), because an
+absolute number made hatchlings fly at adult size. Adult flight draw size, before and after: Convor 1.48 to 1.55 (the
+open wings already draw 1.5 times the standing width, the bar of `selftest_flyer_size.py`; this is the most that bar
+allows), Neebray 0.87 to 1.00, Peko-peko 3.66 to 4.90 (both colours). The picture
+`install_check/flight_size_before_after.png` shows ground, before, after. Convor's body still reads smaller in the air
+than on the ground; only a wider bar would change that.
+
+**Checked on ArchSmall** (`install_check/`): the state read of each kind's ground and flight graphic paths and draw sizes
+for all three life stages (`state_read_archsmall_2026-12-06.txt`), `Pawn_FlightTracker` read for 12 spawned pawns (all
+Grounded, game paused, tick unchanged), and one ground capture each of Convor, Neebray and Peko-peko (both colours and
+the male). No flight was run or captured.
