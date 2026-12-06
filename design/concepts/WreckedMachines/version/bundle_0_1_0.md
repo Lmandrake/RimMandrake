@@ -48,8 +48,13 @@ Each step is test first: a check red on the parent, then the change, then the ch
      means the base game's original must be obtainable, that is a change of design, not a fault of 0.1.0. Ask the
      Designer to class it. Do not build it here.
    - "The Psychic Emitter is upside down": open. Our Wrecked and Kludged pictures show the twin dishes on top and the
-     A-frame legs below, drawn off-centre to the left. The base game's picture was not available offline to compare.
-     Compare the two in the game at the first in-game visit, and fix the picture or write why it is right.
+     A-frame legs below, drawn off-centre to the left. Read offline on 2026-12-05 against the base game's picture
+     (`PsychicEmanator.png` of the texture extraction under the agent storage root, `scratch/vanilla_tex/ludeon.rimworld.core/`;
+     the extraction is not flipped: its `Alpaca_east.png` stands upright): the base picture also has the dishes on top and
+     the legs below, so our two files have the base game's orientation. Every emanator def has `rotatable` false
+     (`RM_WM_EmanatorBase`), so no placement turns the picture. The cause is neither the file nor a rotation. Compare the
+     drawn pictures in the game at the first in-game visit (`sc_cell_and_emanator`), and fix what is drawn or write why it is
+     right.
    - "The Smelter art should be redone": `RIMMANDRAKE_INSTALL_APPROVED_SMELTER_ART_COLD_BASES_LAYERS_KEPT` (step 5).
 5. **The approved smelter art** (`RIMMANDRAKE_INSTALL_APPROVED_SMELTER_ART_COLD_BASES_LAYERS_KEPT`). Install the cold
    picture of each grade through `art install`. The fire animation (his card of 2026-12-01: "Row 2: gutter and surge")
