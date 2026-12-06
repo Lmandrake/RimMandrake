@@ -8,6 +8,8 @@ dirty paths (92 conversation records, 14 items whose ledger `file` event was on 
     conversations/*.md           written by ~/dev/Lodestar/bin/conversations.py, landed before only at a handoff
     infrastructure/state/items/<ID>.md, untracked, when origin's ledger has a `file` event for <ID> and origin has
                                  no such file: the item exists, its prose is simply missing from origin
+    infrastructure/state/items/<ID>.md, tracked, whose only change is text appended at the end (a card answer that
+                                 rimflow's card capture added), the item not terminal and origin's copy not newer
     design/concepts/<Mod>/...    a concept folder whose stage.json names no open run and whose dirty files have not
                                  changed for CONCEPT_SETTLE_MIN: a finished Designer run whose harvest never landed
                                  its state (RIMMANDRAKE_LAND_DESIGNER_RUN_DONE_BUT_NEVER_HARVESTED: Cauldron's 12
@@ -193,6 +195,27 @@ def ledger_tail(clone, st, path):
     return tail if (not tail or tail.endswith(b"\n")) else None
 
 
+def item_appended(clone, st, path):
+    """True when path is a tracked items/<ID>.md whose only change over the clone's HEAD copy is text added at the end
+    (rimflow's card capture appends "## What the card said" to a live item), the item is not terminal on origin, and landing
+    the clone's copy whole replaces nothing newer on origin (work_belt-20261205232323: such a file stayed dirty for over an
+    hour and rang disk.seat_dirt). False for an untracked, deleted, unmerged, rewritten or truncated file."""
+    if not ITEM_RE.match(path) or "?" in st or "D" in st or "U" in st:
+        return False
+    r = subprocess.run(["git", "-C", clone, "cat-file", "blob", "HEAD:" + path], capture_output=True, timeout=60)
+    if r.returncode != 0:
+        return False
+    try:
+        with open(os.path.join(clone, path), "rb") as f:
+            mine = f.read()
+    except OSError:
+        return False
+    if not mine.startswith(r.stdout) or (r.stdout and not r.stdout.endswith(b"\n")) or not mine.endswith(b"\n"):
+        return False
+    iid = ITEM_RE.match(path).group(1)
+    return iid not in terminal_on_origin(clone, {iid}) and replaces_nothing_newer(clone, st, path)
+
+
 def closed_copy(clone, path, ref="origin/main"):
     """For an items/<ID>.md path: "same" when origin holds items/closed/<ID>.md with these exact bytes, "differs" when it
     holds that file with other bytes, None when origin has no closed prose for the item. A closed item's prose never
@@ -247,6 +270,7 @@ def classify(clone, now=None, settle_min=SETTLE_MIN):
             continue
         # a deletion (staged or not) or an unmerged path is never a safe class
         safe = (ledger_tail(clone, st, p) is not None) or \
+               item_appended(clone, st, p) or \
                (p.startswith("conversations/") and p.endswith(".md") and "D" not in st and "U" not in st
                 and replaces_nothing_newer(clone, st, p)) or \
                (st == "??" and m and m.group(1) in filed and m.group(1) not in terminal and closed is None
