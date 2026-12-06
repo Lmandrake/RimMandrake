@@ -341,7 +341,7 @@
    "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
    "entry": "scene_sun_by_height",
    "command": "bridge: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py scene_sun_by_height",
-   "observes": "the colonist near the substellar point reads the larger offset; each offset follows 55 x sin E at the shipped zenith within the reading's rounding; on every map, the cold map included, the open colonist's felt temperature exceeds the roofed colonist's by that offset; on the hot substellar map the open colonist gains Heatstroke and the roofed colonist does not; overcast reads lower than clear on th",
+   "observes": "the colonist near the substellar point reads the larger offset; each offset follows 55 x sin E at the shipped zenith within the reading's rounding; on every map, the cold map included, the open colonist's felt temperature exceeds the roofed colonist's by that offset; on the hot substellar map the open colonist gains Heatstroke and the roofed colonist does not; overcast reads lower than clear on the same map, and the cleared sky brings the clear reading back",
    "reads": [
     "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
     "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
@@ -370,7 +370,7 @@
    "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_angle.py",
    "entry": "still_sun_row",
    "command": "bridge: src/RimMandrake/CreatureBehaviors/live_direct_sun_angle.py still_sun_row",
-   "observes": "the elevation and the bearing read the same at every hour; the glow reads the same at every hour; the world-view sun reads the same direction at every hour, pointing at the substellar point; the west-terminator tile's glow equals the east day-rim tile's (light follows the sun's height alone, symmetric west and east, so like E gives like glow: neither rim lopsidedly lit or dark); the sun flare read",
+   "observes": "the elevation and the bearing read the same at every hour; the glow reads the same at every hour; the world-view sun reads the same direction at every hour, pointing at the substellar point; the west-terminator tile's glow equals the east day-rim tile's (light follows the sun's height alone, symmetric west and east, so like E gives like glow: neither rim lopsidedly lit or dark); the sun flare reads drawn with the camera over the day side and blanked with the camera over the night side, at every hour",
    "reads": [
     "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
     "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
@@ -499,7 +499,7 @@
    "file": "src/RimMandrake/CreatureBehaviors/live_tree_crowns.py",
    "entry": "main",
    "command": "bridge: src/RimMandrake/CreatureBehaviors/live_tree_crowns.py main",
-   "observes": "on each map the disc lies down-sun by the crown height x cot E and reads the tree's canopy; under the high sun the disc covers the trunk cell, the colonist under the crown is spared and the one past the crown's edge feels the sun; under the low sun the disc lies beside the tree, away from the sun, and the colonist at the trunk feels the sun while a colonist in the disc is spared; after the felling",
+   "observes": "on each map the disc lies down-sun by the crown height x cot E and reads the tree's canopy; under the high sun the disc covers the trunk cell, the colonist under the crown is spared and the one past the crown's edge feels the sun; under the low sun the disc lies beside the tree, away from the sun, and the colonist at the trunk feels the sun while a colonist in the disc is spared; after the felling the disc reads open",
    "reads": [
     "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
     "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
@@ -924,7 +924,7 @@
    "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
    "entry": "scene_settings_each_off",
    "command": "bridge: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py scene_settings_each_off",
-   "observes": "each row removes only its own part, at the moment its label names; every row that acts only on a new map or at the next rebuild says so in its label, and no other row's part stays present after it is switched off on the loaded map; every row off plays a day with no sun heat, no shade and no error of this mod; the decoy and the smoke-haze rows read off as shipped and the decoy tarp is not in the bu",
+   "observes": "each row removes only its own part, at the moment its label names; every row that acts only on a new map or at the next rebuild says so in its label, and no other row's part stays present after it is switched off on the loaded map; every row off plays a day with no sun heat, no shade and no error of this mod; the decoy and the smoke-haze rows read off as shipped and the decoy tarp is not in the build menu",
    "reads": [
     "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
     "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
@@ -952,7 +952,7 @@
    "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
    "entry": "scene_whole_mountain_camp",
    "command": "bridge: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py scene_whole_mountain_camp",
-   "observes": "on every tile colonists in the open feel the sun and those in the band, the lee, the tent and the crown shade are spared; the rice in the band ripens later; the panels in the band make less; the drawn band and the overlay agree with the grid; each readout names its cause and the rice's text names the mountain's shade; on the two hot tiles the herd dashes from the band to the crowns; on the cold ti",
+   "observes": "on every tile colonists in the open feel the sun and those in the band, the lee, the tent and the crown shade are spared; the rice in the band ripens later; the panels in the band make less; the drawn band and the overlay agree with the grid; each readout names its cause and the rice's text names the mountain's shade; on the two hot tiles the herd dashes from the band to the crowns; on the cold tile the herd grazes in the open and the stonecutters in the band stand colder than those in the sun; after the reload every shade cell's value and cause read as before; the second order ends with the same shade over the same cells; the log holds no error of this mod",
    "reads": [
     "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
     "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",

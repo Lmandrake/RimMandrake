@@ -51,16 +51,17 @@ offline tests, then the live plan. Steps that change the same files are one run.
 ## Measured at the preflight (2026-12-05, Stage 2)
 
 `version/test_table.json` (made by `make_test_table.py` beside it) holds the 37 locked bars on 36 tests. The preflight
-(`src/RimMandrake/rimflow/preflight.py run DirectSun --write`) routes 25 refusals to Stage 3: 23 tests not written yet
-(5 C# cases of steps 1 and 2, named by their check id in `Program.cs`; 18 rows of `live_direct_sun_scenes.py` of
-step 6), and 2 built rows red today.
+(`src/RimMandrake/rimflow/preflight.py run DirectSun --write`) routes every refusal to Stage 3: 23 tests not written
+yet (5 C# cases of steps 1 and 2, named by their check id in `Program.cs`; 18 rows of `live_direct_sun_scenes.py` of
+step 6), and each built row that runs `selftest_sun_heat.py` and reads red in that run (`T_SUN_HEAT`, `C_cast_length`,
+`C_no_biome_input`).
 
-The 2 red rows (`C_cast_length`, `C_no_biome_input`) pass their own case; they are red because
-`selftest_sun_heat.py --require` exits 1 when any case of the suite fails. The case that failed is
-"tree crowns: a 275x275 raster at Greentide density takes at most 15 ms" (`Program.cs` line 1286, a wall-clock bar of
-the tree-crown spec, T5). On SteveDesktop on 2026-12-05 it read 23.13, 15.12, 21.44 and 19.13 ms in 4 of 7 runs, and
-under 15 ms in the other 3. Step 1 makes the suite green before any counted row. A looser bar is the Conductor's act;
-a measure that is not wall clock (an operation count) keeps the bar's meaning.
+Those three rows read red only when one case of the suite fails: "tree crowns: a 275x275 raster at Greentide density
+takes at most 15 ms" (`Program.cs` line 1286, a wall-clock bar of the tree-crown spec, T5). `selftest_sun_heat.py
+--require` exits 1 when any case fails, so a row whose own case passes reads red too. On SteveDesktop on 2026-12-05 the
+case read 23.13, 15.12, 21.44, 19.13 and 21.03 ms in 5 of 10 runs, and under 15 ms in the other 5. Step 1 makes the
+suite green before any counted row. A looser bar is the Conductor's act; a measure that is not wall clock (an operation
+count) keeps the bar's meaning.
 
 ## NOT ON PATH (stay open; no 0.1.0 work)
 

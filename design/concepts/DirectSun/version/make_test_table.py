@@ -142,7 +142,7 @@ for sc in scenes_doc["scenes"]:
     text = json.dumps(sc)
     w = why_game(sc)
     T[sc["id"]] = dict(id=sc["id"], kind="live_minimal", stage="6", file=f, entry=entry,
-                       command="bridge: %s %s" % (f, entry), observes=str(sc.get("expect", ""))[:400],
+                       command="bridge: %s %s" % (f, entry), observes=str(sc.get("expect", "")),
                        reads=keyed(text, [f]), new=not exists(f), item=sc.get("entry_point_item"),
                        hold=sc.get("hold"), why_game=w, cheaper_why=w)
 # his look: the greatbole's drawn crown shadow is his own experiment (inv_drawn_crown_shadow scope opened_by_owner)
