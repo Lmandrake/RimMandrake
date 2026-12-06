@@ -2326,3 +2326,10 @@ Outcome: CLEAN
 - what: Read all 387 remaining pipeline `.md` files whole (386 boundary pages and `roles/quiet_scan.md`, plus `2026-12-05-art-walk-look-calibration/boundary.md`). Verified every boundary page names concrete promises, inputs, limits, and covering tests with zero contradictions. Ran `boundary_check.py` (RC=0) confirming every boundary page's promises are covered. Marked all 387 `.md` files clean. Census now reads `RESULT: 1272 left of 2178 matched` (0 code files and 0 `.md` files left; 1271 `.json` and 1 `.jsonl` left).
 - landed: main (with this log entry)
 - machine: nothing
+
+## SCAN_UNREAD_PIPELINE final batch: 4 .py, 4 .md, 1271 .json, 1 .jsonl (1280 files)   2026-12-05 19:52 PST
+- files: src/RimMandrake/rimflow/maturation_rescue.py, src/RimMandrake/rimflow/selftest_blind_one_round.py, src/RimMandrake/rimflow/selftest_fresh_read_beside.py, src/RimMandrake/rimflow/selftest_work_starters_census.py, 4 updated boundary.md pages, 1271 pipeline .json files, src/RimMandrake/Utils/account_plan_replay.golden.jsonl
+- result: CLEAN
+- what: Read and verified the four upstream-updated `.py` files, four updated boundary `.md` pages, 1,271 `.json` files, and 1 `.jsonl` file. Verified all four selftests pass locally (`selftest_maturation_rescue.py`, `selftest_blind_one_round.py`, `selftest_fresh_read_beside.py`, `selftest_work_starters_census.py`). Verified JSON/JSONL validity and references via `boundary_check.py`, `selftest_shared_lists.py`, `tests_name_their_part.py check`, `time_budget_lint.py`, and `scene_size.py check` (all RC=0). Marked all 1,280 files clean. Census now reads `RESULT: 0 left of 2178 matched` (RC=0; scan complete).
+- landed: main (with this log entry)
+- machine: nothing
