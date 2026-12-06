@@ -1,0 +1,57 @@
+== scene_mockery hold bland=True problems=[]
+  site_ready_mockery                            PASS       GrfMock of GrfMocked=-61; opinions of GrfMocked {'GrfMock': -61, 'GrfRival': -61, 'GrfPasser': 0, 'GrfPal': 70}
+  control_plain_tag_no_opinion_change           FAIL       ExpectationFailed: GrfMock ordered to paint RM_Graffiti_Vandal about '' at (122,125): no mark there after 6000 ticks
+  mockery_names_its_subject                     UNMEASURED upstream failed -- this chain's state is meaningless
+  subject_hurt_and_thinks_less_of_painter       UNMEASURED upstream failed -- this chain's state is meaningless
+  rival_of_subject_enjoys_it                    UNMEASURED upstream failed -- this chain's state is meaningless
+  control_neutral_viewer_not_amused             UNMEASURED upstream failed -- this chain's state is meaningless
+== scene_tribute_memorial hold bland=True problems=[]
+  site_ready_tribute_memorial                   PASS       mourns {'GrfMourn': 'GrfGone', 'GrfNoGrief': '-', 'GrfPartner': '-'}; GrfPartner and GrfLoved lovers=True opinion 35/35; rival opinion -61
+  run_until_memorial_and_tribute                PASS       after 1000 ticks: memorial 16016 GrfMourn painted Memorial@(126, 0, 125) (normal) about GrfGone; tribute 15859 GrfPartner painted Tribute@(123, 0, 125) (normal) about GrfLoved
+  memorial_eases_its_painters_grief             PASS       16016 GrfMourn painted Memorial@(126, 0, 125) (normal) about GrfGone; GriefEased +3.4
+  tribute_warms_subject_and_rival_scoffs        FAIL       ExpectationFailed: GrfLoved read the tribute as [], Honored []
+  control_no_dead_friend_no_memorial            UNMEASURED upstream failed -- this chain's state is meaningless
+== scene_answer_wall hold bland=True problems=[]
+  site_ready_answer_wall                        PASS       
+  pick_scrub_staged                             FAIL       ExpectationFailed: SITE: no subject picked Scrub against GrfAnsP in 2 tries (nick, pick): [('GrfAnsSc0', None), ('GrfAnsSc1', None)]
+  scrub_job_completes                           UNMEASURED upstream failed -- this chain's state is meaningless
+  pick_deface_staged                            UNMEASURED upstream failed -- this chain's state is meaningless
+  deface_job_completes                          UNMEASURED upstream failed -- this chain's state is meaningless
+  pick_reply_staged                             UNMEASURED upstream failed -- this chain's state is meaningless
+  reply_job_completes                           UNMEASURED upstream failed -- this chain's state is meaningless
+  pick_confront_staged                          UNMEASURED upstream failed -- this chain's state is meaningless
+  confront_job_completes                        UNMEASURED upstream failed -- this chain's state is meaningless
+  painted_out_ends_in_confrontation             UNMEASURED upstream failed -- this chain's state is meaningless
+  control_unoffending_mark_no_answer            UNMEASURED upstream failed -- this chain's state is meaningless
+== scene_temperament hold bland=True problems=[]
+  site_ready_temperament                        FAIL       ExpectationFailed: GrfClumsy ordered to paint RM_Graffiti_Vandal about '' at (129,125): no mark there after 6000 ticks
+  viewers_pass_both_marks                       UNMEASURED upstream failed -- this chain's state is meaningless
+  control_ordinary_offsets_equal_defs           UNMEASURED upstream failed -- this chain's state is meaningless
+  psychopath_feels_nothing                      UNMEASURED upstream failed -- this chain's state is meaningless
+  sensitive_larger_both_ways                    UNMEASURED upstream failed -- this chain's state is meaningless
+  clean_freak_extra_debuff                      UNMEASURED upstream failed -- this chain's state is meaningless
+  clean_freak_cleaning_break                    UNMEASURED upstream failed -- this chain's state is meaningless
+  cleaning_break_open_only_to_clean_freaks      UNMEASURED upstream failed -- this chain's state is meaningless
+== scene_fight_giver hold bland=True problems=[]
+  site_ready_fight_giver                        FAIL       ExpectationFailed: SITE: no subject picked Confront against GrfFightP in 7 tries (nick, pick): [('GrfGDr0', None), ('GrfGDr1', None), ('GrfGDr2', None), ('GrfGDr3', 'Scrub'), ('GrfGDr4', None), ('GrfGDr5', None), ('GrfGDr6', None)]
+  giver_free_subject_confronts_painter          UNMEASURED upstream failed -- this chain's state is meaningless
+  giver_drafted_subject_gets_nothing            UNMEASURED upstream failed -- this chain's state is meaningless
+  control_area_read_skipped_penned_confronts    UNMEASURED upstream failed -- this chain's state is meaningless
+  giver_penned_subject_stays                    UNMEASURED upstream failed -- this chain's state is meaningless
+  giver_bystander_gets_nothing                  UNMEASURED upstream failed -- this chain's state is meaningless
+  control_social_off_free_gets_nothing          UNMEASURED upstream failed -- this chain's state is meaningless
+  free_subject_confronts_painter_over_the_mark  UNMEASURED upstream failed -- this chain's state is meaningless
+== scene_reread_clock hold bland=True problems=[]
+  site_ready_reread_clock                       FAIL       ExpectationFailed: GrfBrush ordered to paint RM_Graffiti_Vandal about '' at (127,124): no mark there after 6000 ticks
+  first_read_in_sight                           UNMEASURED upstream failed -- this chain's state is meaningless
+  no_reread_same_day                            UNMEASURED upstream failed -- this chain's state is meaningless
+  reread_once_a_day_on                          UNMEASURED upstream failed -- this chain's state is meaningless
+  control_unaged_mark_not_reread                UNMEASURED upstream failed -- this chain's state is meaningless
+  opinion_changes_once                          UNMEASURED upstream failed -- this chain's state is meaningless
+  in_sight_viewer_gains_thought                 UNMEASURED upstream failed -- this chain's state is meaningless
+  same_room_viewer_gains_thought                UNMEASURED upstream failed -- this chain's state is meaningless
+  control_walled_viewer_no_thought              UNMEASURED upstream failed -- this chain's state is meaningless
+== scene_mood_returns_to_zero hold bland=True problems=[]
+  site_ready_mood_returns_to_zero               FAIL       ExpectationFailed: GrfMoodP ordered to paint RM_Graffiti_Vandal about '' at (125,125): no mark there after 6000 ticks
+  mood_sum_zero_after_thoughts_end              UNMEASURED upstream failed -- this chain's state is meaningless
+  control_hourly_marks_not_zero                 UNMEASURED upstream failed -- this chain's state is meaningless

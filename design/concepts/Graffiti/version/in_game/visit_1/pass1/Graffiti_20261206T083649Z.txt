@@ -1,0 +1,44 @@
+== scene_raid_retaken hold bland=True problems=[]
+  site_ready_raid_retaken                       FAIL       ExpectationFailed: site_ready_raid_retaken: the held pawns' leaving left 0 new mark(s), probe says 'EXIT mid 0 | after 0 | eligible 0 | onWall 0 | exterior 0 | outsideOpen True | interiorClosed True | inside 0 | standing 4 | toil LordToil_AssaultColony->LordToil_ExitMap'
+  enemy_claim_falls_with_scrubs                 UNMEASURED upstream failed -- this chain's state is meaningless
+  control_one_mark_keeps_claim                  UNMEASURED upstream failed -- this chain's state is meaningless
+  enemy_claim_ends_with_last_mark               UNMEASURED upstream failed -- this chain's state is meaningless
+== scene_weathered_raid_mark hold bland=True problems=[]
+  site_ready_weathered_raid_mark                FAIL       ExpectationFailed: site_ready_weathered_raid_mark: the roofed twin was not painted: TWIN REFUSED no exit tag to copy
+  unroofed_mark_weathers_away_first             UNMEASURED upstream failed -- this chain's state is meaningless
+  control_roofed_twin_stands                    UNMEASURED upstream failed -- this chain's state is meaningless
+  roofed_twin_weathers_and_claim_ends           UNMEASURED upstream failed -- this chain's state is meaningless
+  raider_pressure_lifts_with_the_marks          UNMEASURED upstream failed -- this chain's state is meaningless
+== scene_visitors hold bland=True problems=[]
+  site_ready_visitors                           PASS       trader Dinlenasoum (OutlanderCivil), other People of Bico; ['65942 GrfInsult painted FactionInsult@(122, 0, 125) (normal) insulting Dinlenasoum', '66338 GrfInsult painted FactionInsult@(128, 0, 125) (normal) insulting People of Bico']
+  caravan_arrives                               PASS       goodwill before {'Dinlenasoum': 0, 'People of Bico': 0}; caravan ['Human15376', 'Muffalo15411', 'Muffalo15412', 'Muffalo15415', 'Muffalo15416', 'Muffalo15417', 'Human15418', 'Human15425', 'Human15431', 'Human15438', 'Human15443', 'Human15448', 'Human15455', 'Human15462', 'Human15468', 'Human15476', 'Human15484', 'Human15490', 'Human15496', 'Human15502']
+  caravan_passes_the_wall                       PASS       visitor lines ['69183 Killeen of Dinlenasoum reads FactionInsult@(122, 0, 125): goodwill -12', '69188 Iguchi of Dinlenasoum reads FactionInsult@(128, 0, 125): about People of Bico, none of theirs, goodwill 0']
+  one_goodwill_change_per_visit_within_cap      FAIL       ExpectationFailed: the visit charged -12 (cap 12); goodwill 0 -> -15; lines ['69183 Killeen of Dinlenasoum reads FactionInsult@(122, 0, 125): goodwill -12']
+  control_other_factions_insult_moves_nothing   UNMEASURED upstream failed -- this chain's state is meaningless
+== sc_hostile_thought hold bland=True problems=[]
+  hostile_tag_thought                           PASS       A5 PASS: THOUGHT makerHostile True | worker True | mood True | viewerOn True | ownPlaced True | ownWorker False
+  control_own_tag_no_hostile_thought            PASS       THOUGHT makerHostile True | worker True | mood True | viewerOn True | ownPlaced True | ownWorker False
+== sc_going_over hold bland=True problems=[]
+  going_over_one_mark                           PASS       A4 PASS: OVER placed True | firstGone True | marksAtCell 1 | def RM_Graffiti_ThrowUp_A | rivalFaction True | controlStays True
+  control_second_cell_tag_stays                 PASS       OVER placed True | firstGone True | marksAtCell 1 | def RM_Graffiti_ThrowUp_A | rivalFaction True | controlStays True
+== scene_exit_tag_held_pawn hold bland=True problems=[]
+  site_ready_exit_tag_held_pawn                 FAIL       ExpectationFailed: site_ready_exit_tag_held_pawn: the held pawns' leaving left 0 new mark(s), probe says 'EXIT mid 0 | after 0 | eligible 0 | onWall 0 | exterior 0 | outsideOpen True | interiorClosed True | inside 0 | standing 3 | toil LordToil_AssaultColony->LordToil_ExitMap'
+  control_no_tag_before_leaving                 UNMEASURED upstream failed -- this chain's state is meaningless
+  leaving_tags_exterior_walls_only              UNMEASURED upstream failed -- this chain's state is meaningless
+  colonists_hold_enemy_claim                    UNMEASURED upstream failed -- this chain's state is meaningless
+== scene_pressure_points_read hold bland=True problems=[]
+  site_ready_pressure_points_read               PASS       
+  pressure_larger_names_A_and_beats_B           FAIL       ExpectationFailed: pressure_larger: the held pawns' leaving left 0 new mark(s), probe says 'EXIT mid 0 | after 0 | eligible 0 | onWall 0 | exterior 0 | outsideOpen True | interiorClosed True | inside 0 | standing 3 | toil LordToil_AssaultColony->LordToil_ExitMap'
+  sooner_flip_mid_claim_returns_after_the_delay UNMEASURED upstream failed -- this chain's state is meaningless
+  pressure_larger_stays_with_one_scrubbed       UNMEASURED upstream failed -- this chain's state is meaningless
+  pressure_larger_gone_with_both_scrubbed       UNMEASURED upstream failed -- this chain's state is meaningless
+  pressure_sooner_names_A_and_beats_B           UNMEASURED upstream failed -- this chain's state is meaningless
+  pressure_sooner_stays_with_one_scrubbed       UNMEASURED upstream failed -- this chain's state is meaningless
+  pressure_sooner_gone_with_both_scrubbed       UNMEASURED upstream failed -- this chain's state is meaningless
+  control_pressure_off_equal_raids              UNMEASURED upstream failed -- this chain's state is meaningless
+== scene_visit_orders hold bland=True problems=[]
+  site_ready_visit_orders                       FAIL       ExpectationFailed: GrfVisitP ordered to paint RM_Graffiti_FactionInsult about 'Dinlenasoum' at (109,123): no mark there after 6000 ticks
+  order_raid_first                              UNMEASURED upstream failed -- this chain's state is meaningless
+  order_trader_first                            UNMEASURED upstream failed -- this chain's state is meaningless
+  both_orders_same_insult_goodwill_once         UNMEASURED upstream failed -- this chain's state is meaningless
+  control_no_insult_no_charge                   UNMEASURED upstream failed -- this chain's state is meaningless

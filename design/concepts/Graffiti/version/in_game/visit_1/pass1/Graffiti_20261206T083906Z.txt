@@ -1,0 +1,33 @@
+== scene_settings_each_switch hold bland=True problems=[]
+  site_ready_settings                           PASS       
+  mark_painted_ideoligions_off                  FAIL       ExpectationFailed: GrfSetA ordered to paint RM_Graffiti_Vandal about 'GrfSetB' at (121,124): no mark there after 6000 ticks
+  marks_equal_after_reload                      UNMEASURED upstream failed -- this chain's state is meaningless
+  switch_socialMessagesEnabled_off_stops_it     UNMEASURED upstream failed -- this chain's state is meaningless
+  control_socialMessagesEnabled_on_returns_it   UNMEASURED upstream failed -- this chain's state is meaningless
+  switch_paintingEnabled_off_stops_it           UNMEASURED upstream failed -- this chain's state is meaningless
+  control_paintingEnabled_on_returns_it         UNMEASURED upstream failed -- this chain's state is meaningless
+  switch_viewerReactionEnabled_off_stops_it     UNMEASURED upstream failed -- this chain's state is meaningless
+  control_viewerReactionEnabled_on_returns_it   UNMEASURED upstream failed -- this chain's state is meaningless
+  switch_raidExitTaggingEnabled_off_stops_it    UNMEASURED upstream failed -- this chain's state is meaningless
+  control_raidExitTaggingEnabled_on_returns_it  UNMEASURED upstream failed -- this chain's state is meaningless
+  switch_autoCleanProtectionEnabled_off_stops_it UNMEASURED upstream failed -- this chain's state is meaningless
+  control_autoCleanProtectionEnabled_on_returns_it UNMEASURED upstream failed -- this chain's state is meaningless
+  switch_socialEnabled_off_stops_it             UNMEASURED upstream failed -- this chain's state is meaningless
+  control_socialEnabled_on_returns_it           UNMEASURED upstream failed -- this chain's state is meaningless
+  marks_variant_equal_after_reload              UNMEASURED upstream failed -- this chain's state is meaningless
+  switch_breachBiasEnabled_off_stops_it         UNMEASURED upstream failed -- this chain's state is meaningless
+  switch_raider_pressure_off_stops_it           UNMEASURED upstream failed -- this chain's state is meaningless
+== scene_ideo_removed_save_reload hold bland=True problems=[]
+  site_ready_ideo_reload                        FAIL       ExpectationFailed: the no-ideoligion flag is on: the mark would record no ideoligion to lose
+  colony_ideo_removed                           UNMEASURED upstream failed -- this chain's state is meaningless
+  control_guard_skipped_save_errors             UNMEASURED upstream failed -- this chain's state is meaningless
+  save_reloads_zero_graffiti_reference_errors   UNMEASURED upstream failed -- this chain's state is meaningless
+  control_mark_survives_reload                  UNMEASURED upstream failed -- this chain's state is meaningless
+== scene_marks_survive_reload hold bland=True problems=[]
+  site_ready_marks_survive_reload               FAIL       ExpectationFailed: site_ready_marks_survive_reload: the held pawns' leaving left 0 new mark(s), probe says 'EXIT mid 0 | after 0 | eligible 0 | onWall 0 | exterior 0 | outsideOpen True | interiorClosed True | inside 0 | standing 3 | toil LordToil_AssaultColony->LordToil_ExitMap'
+  marks_and_record_equal_after_reload           UNMEASURED upstream failed -- this chain's state is meaningless
+  control_stripped_save_fails_reload_check      UNMEASURED upstream failed -- this chain's state is meaningless
+== scene_breach_pick_read hold bland=True problems=[]
+  site_ready_breach_pick_read                   PASS       
+  bias_on_picks_glyph_wall_off_plain            FAIL       ExpectationFailed: breach bias on, the pick is not the glyph's wall: BREACH on (126, 0, 125) off (125, 0, 125) glyphWall (117, 0, 125) glyphMark (117, 0, 126) setting True
+  control_no_glyph_plain_pick                   UNMEASURED upstream failed -- this chain's state is meaningless

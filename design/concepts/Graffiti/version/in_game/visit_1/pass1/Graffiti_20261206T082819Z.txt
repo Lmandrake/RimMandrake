@@ -1,0 +1,54 @@
+== gallery hold bland=True problems=[]
+  gallery_page_0                                PASS       
+  closeup_page_0_0                              PASS       
+  dirt_page_0_0                                 PASS       
+  closeup_page_0_1                              PASS       
+  dirt_page_0_1                                 PASS       
+  closeup_page_0_2                              PASS       
+  dirt_page_0_2                                 PASS       
+  closeup_page_0_3                              PASS       
+  dirt_page_0_3                                 PASS       
+  gallery_page_1                                PASS       
+  closeup_page_1_0                              PASS       
+  dirt_page_1_0                                 PASS       
+  closeup_page_1_1                              PASS       
+  dirt_page_1_1                                 PASS       
+  closeup_page_1_2                              PASS       
+  dirt_page_1_2                                 PASS       
+  closeup_page_1_3                              PASS       
+  dirt_page_1_3                                 PASS       
+  gallery_page_2                                PASS       
+  closeup_page_2_0                              PASS       
+  dirt_page_2_0                                 PASS       
+  closeup_page_2_1                              PASS       
+  dirt_page_2_1                                 PASS       
+  closeup_page_2_2                              PASS       
+  dirt_page_2_2                                 PASS       
+  closeup_page_2_3                              PASS       
+  dirt_page_2_3                                 PASS       
+  gallery_page_3                                PASS       
+  closeup_page_3_0                              PASS       
+  dirt_page_3_0                                 PASS       
+  closeup_page_3_1                              PASS       
+  dirt_page_3_1                                 PASS       
+== beauty_pair hold bland=True problems=[]
+  site_ready_beauty_pair                        PASS       
+  beauty_pair                                   PASS       
+  beauty_pair_same_hand_inspects_uglier         FAIL       ExpectationFailed: awful hand: the Beauty stat (-10.0, -6.0) is not the inspect line (-9.5, -6.0); poor hand: the Beauty stat (-6.0, -2.0) is not the inspect line (-6.0, -2.5)
+== scene_art_skill hold bland=True problems=[]
+  site_ready_art_skill                          FAIL       ExpectationFailed: SITE: the crafts came out skill 2 normal, skill 16 good (want poor or worse, good or better); re-stage: ['(134, 0, 127) Stencil_Gear craft good beauty 3 by GrfArt16 about - variant 0 side 0 room beauty -0.85', '(116, 0, 127) Stencil_Gear craft normal beauty 0 by GrfArt2 about - variant 0 side 0 room beauty -0.93']
+  room_beauty_follows_skill                     UNMEASURED upstream failed -- this chain's state is meaningless
+  viewers_take_the_skill_signed_thought         UNMEASURED upstream failed -- this chain's state is meaningless
+  skilled_mockery_hurts_and_pleases             UNMEASURED upstream failed -- this chain's state is meaningless
+  control_normal_craft_equal_beauty_no_thought  UNMEASURED upstream failed -- this chain's state is meaningless
+== scene_wall_loss hold bland=True problems=[]
+  site_ready_wall_loss                          PASS       marks {'deconstruct': 'RM_Graffiti_Stencil_Gear19442', 'destroy': 'RM_Graffiti_Stencil_Gear19444', 'neighbour': 'RM_Graffiti_Stencil_Gear19445'}
+  deconstructed_wall_takes_its_mark             PASS       wall (121, 126) deconstructed by +240 ticks; its mark went with it
+  destroyed_wall_takes_its_mark                 PASS       wall (125, 126) destroyed; its mark gone the same tick
+  control_untouched_neighbour_keeps_its_mark    PASS       neighbour mark RM_Graffiti_Stencil_Gear19445 stands under its wall (129, 126)
+== sc_sigil hold bland=True problems=[]
+  site_ready_sigil_no_red_error                 PASS       
+  sigil_ideo_frame_tint                         FAIL       ExpectationFailed: A3: iconIsIdeo False (want True); tinted False (want True) | SIGIL ideo True | frame halo_0 | iconIsIdeo False | tinted False | wallSide 0 | cell 118,124
+  meme_gate_decides_the_glyph                   UNMEASURED upstream failed -- this chain's state is meaningless
+== sc_scrub_protection hold bland=True problems=[]
+  scrub_protection_kept_and_ordered             UNMEASURED ExpectationFailed: UNMEASURED: A6 probe refused: REFUSED a mark vanished during the wait: own True devotional True control False
