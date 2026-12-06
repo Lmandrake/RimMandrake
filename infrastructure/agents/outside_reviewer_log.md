@@ -1996,3 +1996,10 @@ Outcome: CLEAN
 - what: Read `.claude/hooks/declaration_names_part.py` whole against `design/specs/2026-12-04-tests-name-their-part/boundary.md` (16 of 16 promises covered, specifically `the-edit-hook-returns-the-fault-to-the-run`), `tests_name_their_part.py`, and `selftest_tests_name_their_part.py`. Verified PostToolUse Write|Edit|MultiEdit handling: exits 2 with REFUSED lines on stderr for new whole entries in declaration files, exits 0 silently for non-declaration files and `previous/` versions, and exits 0 with COULD NOT LOOK on stderr for unreadable inputs without wedging edits (`selftest_tests_name_their_part.py` 0 failed, all 3 mutants caught). Marked clean.
 - landed: main (with this log entry)
 - machine: nothing
+
+## SCAN_UNREAD_PIPELINE account_plan_mutants.py   2026-12-05 17:41 PST
+- files: src/RimMandrake/Utils/account_plan_mutants.py
+- result: CLEAN
+- what: Read `src/RimMandrake/Utils/account_plan_mutants.py` whole against its contract and referenced boundary pages (`design/specs/2026-11-24-account-plan-one-file/boundary.md`, `design/specs/2026-11-27-account-line-schedule/boundary.md`; no boundary page lists it in `Code:`). Verified all 140 planted-fault anchors match uniquely once in current code, no promise name is a prefix of another, unknown promise names refuse cleanly with exit 2, isolated temp copies clean up in `finally`, and control plus sample plant (`live_account_stays_until_its_own_line`) pass (`PASS (1 of 1 caught, control green)`). Marked clean.
+- landed: main (with this log entry)
+- machine: nothing
