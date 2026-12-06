@@ -1,6 +1,5 @@
 {
  "aliases": [],
- "blocked_on": "REFUSAL_NOTHING_COULD_EVER_PASS: the fix chain ends: judge rm-coverage-judge-1796538599 fixed this concept's scenes, and the fresh judge rm-coverage-judge-1796544134 that checked that fix fixed again; there is no third look: the Conductor reads both fixes and releases one look (`coverage_judge.py release`); judging stopped on UtilityCreatures (coverage_judge.py release <dir> --why ... grants one more look)",
  "budget": {
   "cap": 4000000,
   "charges": [
@@ -218,6 +217,17 @@
   "reserve": 60000,
   "spent": 15148735
  },
+ "coverage_releases": [
+  {
+   "at": "2026-12-06T08:13:31Z",
+   "judges_at": [
+    "rm-coverage-judge-1796538599",
+    "rm-coverage-judge-1796544134"
+   ],
+   "rounds_at": 2,
+   "why": "Conductor role read both fixes (rm-coverage-judge-1796538599, rm-coverage-judge-1796544134; landed 1c65ba3999): fix 2 corrects two real flaws in fix 1 (nearest-tree build passed g9; 'used up' and 'no spoil in reach' failed a correct one-unit refill), scoped to sc_left_to_nature only; no circle, no repeated fault key. One look validates fix 2. per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM"
+  }
+ ],
  "coverage_rounds": [
   {
    "at": "2026-12-06T06:29:59Z",
@@ -310,10 +320,6 @@
    "void_system": null
   }
  ],
- "coverage_stop": {
-  "at": "2026-12-06T08:07:16Z",
-  "why": "the fix chain ends: judge rm-coverage-judge-1796538599 fixed this concept's scenes, and the fresh judge rm-coverage-judge-1796544134 that checked that fix fixed again; there is no third look: the Conductor reads both fixes and releases one look (`coverage_judge.py release`)"
- },
  "history": [
   {
    "at": "2026-11-29T05:49:27Z",
@@ -599,6 +605,12 @@
    "stage": 5,
    "what": "retry",
    "why": "run rm-role-designer-1796544048 result rejected: no result.json (a closing message is not a result)"
+  },
+  {
+   "at": "2026-12-06T08:13:31Z",
+   "stage": 5,
+   "what": "coverage_release",
+   "why": "Conductor role read both fixes (rm-coverage-judge-1796538599, rm-coverage-judge-1796544134; landed 1c65ba3999): fix 2 corrects two real flaws in fix 1 (nearest-tree build passed g9; 'used up' and 'no spoil in reach' failed a correct one-unit refill), scoped to sc_left_to_nature only; no circle, no repeated fault key. One look validates fix 2. per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM"
   }
  ],
  "item": "RIMMANDRAKE_DESIGN_UTILITY_CREATURES_FIRST_TOUCH_TWO_ANIMALS",
@@ -878,6 +890,6 @@
  "running": null,
  "schema": 1,
  "stage": 5,
- "status": "blocked",
+ "status": "ready",
  "waiting_owner_feed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 }
