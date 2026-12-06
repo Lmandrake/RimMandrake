@@ -86,11 +86,92 @@
     "ref": "run rm-role-designer-1796579753",
     "stage": 4,
     "tokens": 833344
+   },
+   {
+    "at": "2026-12-06T18:14:41Z",
+    "kind": "review",
+    "ref": "rm-coverage-judge-1796580461",
+    "stage": 5,
+    "tokens": 682503
+   },
+   {
+    "at": "2026-12-06T18:16:31Z",
+    "kind": "review",
+    "ref": "rm-coverage-judge-1796580461",
+    "stage": 5,
+    "tokens": 132964
+   },
+   {
+    "at": "2026-12-06T18:17:13Z",
+    "kind": "review",
+    "ref": "rm-coverage-judge-1796580461-reader",
+    "stage": 5,
+    "tokens": 215308
+   },
+   {
+    "at": "2026-12-06T18:19:05Z",
+    "kind": "stage",
+    "ref": "run rm-role-designer-1796580327",
+    "stage": 5,
+    "tokens": 0
    }
   ],
   "reserve": 60000,
-  "spent": 4448659
+  "spent": 5479434
  },
+ "coverage_rounds": [
+  {
+   "at": "2026-12-06T18:07:41Z",
+   "error": null,
+   "error_kind": null,
+   "fix_chain_ended": null,
+   "gaps": 15,
+   "ids": [
+    "default_follows",
+    "drawn_parts",
+    "dressed_base",
+    "gauges",
+    "ideo_style",
+    "inv_appliance_looks",
+    "inv_battery_charge_indicator",
+    "inv_default_follows_gss",
+    "inv_drawn_parts",
+    "inv_ideo_style_rule",
+    "inv_look_icons",
+    "inv_mod_settings",
+    "inv_picker_consumer",
+    "inv_sign_looks",
+    "inv_turret_tops",
+    "pick_a_look",
+    "settings",
+    "signs",
+    "whole_base"
+   ],
+   "judge": "rm-coverage-judge-1796580461",
+   "judge_fixed": true,
+   "late": [],
+   "new_on_unchanged": 0,
+   "new_unsettled": 0,
+   "not_owner_said": 15,
+   "overturned": 2,
+   "owner_said_unmeasured": 0,
+   "parent": null,
+   "reader_void_system": null,
+   "repair_blocks": [],
+   "stale_inputs": [
+    "scenes.json"
+   ],
+   "tags": {
+    "first": 15
+   },
+   "tokens": 815467,
+   "tree": "2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670",
+   "unmeasured_calls": 0,
+   "unplaced": 0,
+   "verdict": "not_covered",
+   "void_system": null
+  }
+ ],
  "history": [
   {
    "at": "2026-11-23T12:04:57Z",
@@ -187,6 +268,36 @@
    "stage": 5,
    "what": "exam_map",
    "why": "read map recorded for 20 scenarios"
+  },
+  {
+   "at": "2026-12-06T18:07:32Z",
+   "stage": 5,
+   "what": "over_budget",
+   "why": "4448659 of 4000000 spent; run rm-role-designer-1796580327 goes on with 3940000 (advisory)"
+  },
+  {
+   "at": "2026-12-06T18:07:33Z",
+   "stage": 5,
+   "what": "open",
+   "why": "run rm-role-designer-1796580327, stage 5, budget 3940000"
+  },
+  {
+   "at": "2026-12-06T18:19:05Z",
+   "judge_look": {
+    "at": "2026-12-06T18:07:41Z",
+    "judge": "rm-coverage-judge-1796580461",
+    "next": "a fresh judge look (the judge fixed scenes.json itself)",
+    "verdict": "not_covered"
+   },
+   "stage": 5,
+   "what": "retry",
+   "why": "run rm-role-designer-1796580327 result rejected: no result.json (a closing message is not a result)"
+  },
+  {
+   "at": "2026-12-06T18:19:05Z",
+   "stage": 5,
+   "what": "judge_look",
+   "why": "run rm-role-designer-1796580327: the stage-5 coverage judge rm-coverage-judge-1796580461 answered not_covered; next: a fresh judge look (the judge fixed scenes.json itself); its rejection spends no retry"
   }
  ],
  "item": "RIMMANDRAKE_DESIGN_MACHINE_LOOKS_FIRST_TOUCH_BATTERY_LEADS",
@@ -407,6 +518,21 @@
    "run": "rm-role-designer-1796579753",
    "stage": 4,
    "summary": "Stage 4, Machine Looks: the Cold Reader exam passed against tree 2b5efa6f and sheet ac5e7178. 20 frozen scenarios (14 by a fresh Examiner, 6 by a fresh Challenger, 11 probing a reject case); two fresh Readers scored 20/20 with accept_where_reject_core 0 and no Challenger miss. The control Reader on the program's copy without leaf settings (strip: group switch, settings switch, Mod Settings) accepted x6, a scenario sourced on settings, so the scenarios discriminate. exam_reads.json recorded. The Challenger's two thin spots (a machine built while its group is off; the Gimme Some Slack battery's gauge with every group off) were decided right by both Readers; one polish line in log.md, no leaf rewritten."
+  },
+  {
+   "at": "2026-12-06T18:19:05Z",
+   "judge_look": {
+    "at": "2026-12-06T18:07:41Z",
+    "judge": "rm-coverage-judge-1796580461",
+    "next": "a fresh judge look (the judge fixed scenes.json itself)",
+    "verdict": "not_covered"
+   },
+   "outcome": "rejected",
+   "run": "rm-role-designer-1796580327",
+   "stage": 5,
+   "why": [
+    "no result.json (a closing message is not a result)"
+   ]
   }
  ],
  "runner": "claude",
