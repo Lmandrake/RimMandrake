@@ -79,3 +79,4 @@
 {"claim_id": null, "event": "end", "machine": "MT-515497", "outcome": "handed_back", "reason": "no outcome check on marked ticket", "sha": null, "ticket": "RIMMANDRAKE_AUTOBUILD_PYRELANDS_THREE_BARS_LEFT", "time": "2026-12-06T17:30:13Z"}
 {"claim_id": null, "event": "end", "machine": "MT-515497", "outcome": "handed_back", "reason": "no outcome check on marked ticket", "sha": null, "ticket": "RIMMANDRAKE_AUTOBUILD_UTILITYCREATURES_THIRTY_BARS_LEFT", "time": "2026-12-06T17:30:13Z"}
 {"claim_id": null, "event": "end", "machine": "MT-515497", "outcome": "handed_back", "reason": "no outcome check on marked ticket", "sha": null, "ticket": "RIMMANDRAKE_AUTOBUILD_GIMMESOMESLACK_SEVEN_BARS_LEFT_RUN_TWO", "time": "2026-12-06T17:30:13Z"}
+{"claim_id": "gw-d0b9c3f457dd", "event": "take", "machine": "MT-515497", "ticket": "OPS_TIMER_REPAIR_PRXC_XKGA", "time": "2026-12-06T17:32:38Z"}
