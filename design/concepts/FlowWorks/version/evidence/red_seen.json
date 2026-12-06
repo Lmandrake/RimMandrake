@@ -493,6 +493,19 @@
   "rc": 1,
   "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
  },
+ "T_RAILING_LAYER_OFFLINE": {
+  "at": "2026-12-06T13:28:10Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only RailingLayer*",
+  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "last": "near/far railing layers, deck-edge foot, pawn offset and cable thicknesses: worst 3 over limit 0 in 40 cases; first: w=0.65: altNear=3 pawn=10 altFar=3 (near must draw over pawn, far under)",
+  "patch": "--- a/src/RimMandrake/FlowWorks/Source/Pits/Suspension/RM_RailingLayerMath.cs\n+++ b/src/RimMandrake/FlowWorks/Source/Pits/Suspension/RM_RailingLayerMath.cs\n@@ -35,7 +35,7 @@\n \t\tpublic static float AltitudeForEdge(int edgeRot, float buildingAlt, float pawnAlt)\n \t\t{\n \t\t\tif (LayerForEdge(edgeRot) == RailingLayerKind.Near)\n-\t\t\t\treturn pawnAlt + NearOverPawnOffset;\n+\t\t\t\treturn buildingAlt;\n \t\t\treturn Math.Min(buildingAlt, pawnAlt - FarBelowPawnOffset);\n \t\t}\n \n",
+  "patch_files": [
+   "src/RimMandrake/FlowWorks/Source/Pits/Suspension/RM_RailingLayerMath.cs"
+  ],
+  "patch_sha": "86ea4e868704e345",
+  "rc": 1,
+  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+ },
  "T_REEL_PORT_OFFLINE": {
   "at": "2026-12-06T02:00:16Z",
   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only ReelPort*",

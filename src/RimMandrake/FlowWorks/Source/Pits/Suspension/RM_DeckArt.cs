@@ -361,6 +361,8 @@ namespace RimMandrake.FlowWorks.Pits
 			Material post = Mat(x.post);
 			Material cable = Mat(x.cable);
 			bool cables = cable != null && DeckComplete(map, r);
+			// steel_bridge_pawn_planted (FlowWorks 0.2.0): per-look steel cable thickness (Scrapper & Industrial thinner, Futuristic finest, Modern as before).
+			float cableThick = RM_RailingLayerMath.CableThicknessForLook(RM_DrawbridgeArt.LookOf(r), x.cableThick);
 			float H = x.postHeight;
 			// shadows first (on the ground and the deck, under every pawn)
 			float shadowY = AltitudeLayer.Building.AltitudeFor() - Altitudes.AltInc;
@@ -374,7 +376,7 @@ namespace RimMandrake.FlowWorks.Pits
 			for (int s = 0; s < 2; s++)
 			{
 				float sg = s == 0 ? -1f : 1f;
-				runs.Add((feet[s], H, back + side * (off * x.backstayOut * sg), x.backstayFootH, x.cableThick * 0.8f,
+				runs.Add((feet[s], H, back + side * (off * x.backstayOut * sg), x.backstayFootH, cableThick * 0.8f,
 					RM_SuspensionMath.RopeOverPawns(sideZ, sg)));   // backstay
 			}
 			if (cables)
@@ -393,13 +395,13 @@ namespace RimMandrake.FlowWorks.Pits
 							{
 								foreach (float o in new[] { -0.35f, 0.35f })
 								{
-									Vector3 d = a * (o * x.cableThick);
-									runs.Add((feet[s] - d, H, q - d, LandH, x.cableThick * 0.75f, RM_SuspensionMath.RopeOverPawns(sideZ, sg)));
+									Vector3 d = a * (o * cableThick);
+									runs.Add((feet[s] - d, H, q - d, LandH, cableThick * 0.75f, RM_SuspensionMath.RopeOverPawns(sideZ, sg)));
 								}
 							}
 							else
 							{
-								runs.Add((feet[s], H, q, LandH, x.cableThick, RM_SuspensionMath.RopeOverPawns(sideZ, sg)));
+								runs.Add((feet[s], H, q, LandH, cableThick, RM_SuspensionMath.RopeOverPawns(sideZ, sg)));
 							}
 						}
 					}
@@ -422,7 +424,7 @@ namespace RimMandrake.FlowWorks.Pits
 								continue;   // each end prints its own half
 							}
 							runs.Add((pa + a * (float)(span * t0), (float)RM_DeckArtMath.CableHeight(t0, H, x.sagLow),
-								pa + a * (float)(span * t1), (float)RM_DeckArtMath.CableHeight(t1, H, x.sagLow), x.cableThick,
+								pa + a * (float)(span * t1), (float)RM_DeckArtMath.CableHeight(t1, H, x.sagLow), cableThick,
 								RM_SuspensionMath.RopeOverPawns(sideZ, sg)));
 						}
 						foreach (double t in RM_DeckArtMath.HangerTs(n, x.hangerPitch, x.postInset))
@@ -433,7 +435,7 @@ namespace RimMandrake.FlowWorks.Pits
 							}
 							Vector3 p = pa + a * (float)(span * t);
 							runs.Add((p, (float)RM_DeckArtMath.CableHeight(t, H, x.sagLow), p - side * (x.postOut * sg), HangerFootH,
-								x.cableThick * x.hangerFactor, RM_SuspensionMath.RopeOverPawns(sideZ, sg)));
+								cableThick * x.hangerFactor, RM_SuspensionMath.RopeOverPawns(sideZ, sg)));
 						}
 					}
 				}

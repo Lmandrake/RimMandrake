@@ -1156,4 +1156,74 @@ namespace RimMandrake.FlowWorks.Pits
 			return opts;
 		}
 	}
+
+	/// <summary>steel_bridge_pawn_planted (FlowWorks 0.2.0): a pawn crossing a steel/heavy suspension bridge stands with its feet
+	/// planted on the deck across every cell of the span, and ProofSteelSpanPawn reports deck/railing/cable readings for live scenes.</summary>
+	[HarmonyPatch(typeof(Pawn_DrawTracker), nameof(Pawn_DrawTracker.DrawPos), MethodType.Getter)]
+	[RimMandrake.Shared.PatchFeature("Pawn feet planted on steel bridge deck")]
+	public static class RM_Patch_SteelBridgePawnPlanted
+	{
+		private static readonly AccessTools.FieldRef<Pawn_DrawTracker, Pawn> PawnRef =
+			AccessTools.FieldRefAccess<Pawn_DrawTracker, Pawn>("pawn");
+
+		[HarmonyPostfix]
+		public static void Postfix(Pawn_DrawTracker __instance, ref Vector3 __result)
+		{
+			Pawn pawn = PawnRef(__instance);
+			if (pawn == null || !pawn.Spawned || pawn.Map == null || !RM_SuspensionUnderpass.OnDeck(pawn))
+			{
+				return;
+			}
+			Building_SuspensionDeck deck = RM_MapComponent_SuspensionBridges.DeckAt(pawn.Map, pawn.Position);
+			if (deck == null || (deck.Tier != SuspensionTier.Steel && deck.Tier != SuspensionTier.Heavy))
+			{
+				return;
+			}
+			float deckWidth = RM_DeckArt.For(deck.Record, deck.StyleDef)?.deckWidth ?? 0.8f;
+			__result.z += RM_RailingLayerMath.PawnDeckOffsetZ(deckWidth);
+		}
+
+		/// <summary>Live proof readout for scene_steel_span_pawn: checks near/far railing altitude vs pawn altitude,
+		/// pawn foot Z on the steel deck, and per-look cable thicknesses.</summary>
+		public static string ProofSteelSpanPawn(string arg)
+		{
+			Map map = Find.CurrentMap;
+			if (map == null)
+			{
+				return "REFUSED: no map";
+			}
+			float buildingAlt = AltitudeLayer.BuildingOnTop.AltitudeFor();
+			float pawnAlt = AltitudeLayer.Pawn.AltitudeFor();
+			float altNear = RM_RailingLayerMath.AltitudeForEdge(2, buildingAlt, pawnAlt);
+			float altFar = RM_RailingLayerMath.AltitudeForEdge(0, buildingAlt, pawnAlt);
+			float scrap = RM_RailingLayerMath.CableThicknessForLook("Scrapper", 0.114f);
+			float ind = RM_RailingLayerMath.CableThicknessForLook("Industrial", 0.1013f);
+			float mod = RM_RailingLayerMath.CableThicknessForLook("Modern", 0.036f);
+			float fut = RM_RailingLayerMath.CableThicknessForLook("Futuristic", 0.042f);
+			int onSteel = 0, planted = 0;
+			foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
+			{
+				if (!RM_SuspensionUnderpass.OnDeck(p))
+				{
+					continue;
+				}
+				Building_SuspensionDeck deck = RM_MapComponent_SuspensionBridges.DeckAt(map, p.Position);
+				if (deck == null || (deck.Tier != SuspensionTier.Steel && deck.Tier != SuspensionTier.Heavy))
+				{
+					continue;
+				}
+				onSteel++;
+				float w = RM_DeckArt.For(deck.Record, deck.StyleDef)?.deckWidth ?? 0.8f;
+				float cz = p.Position.ToVector3Shifted().z;
+				float sFoot = RM_RailingLayerMath.RailingFootZ(cz, w, 2);
+				float nFoot = RM_RailingLayerMath.RailingFootZ(cz, w, 0);
+				float pz = p.DrawPos.z;
+				if (pz >= sFoot && pz <= nFoot)
+				{
+					planted++;
+				}
+			}
+			return $"STEELSPAN nearOverPawn={(altNear > pawnAlt ? 1 : 0)} farUnderPawn={(altFar < pawnAlt ? 1 : 0)} onSteel={onSteel} planted={planted} scrap={scrap:0.0000} ind={ind:0.0000} mod={mod:0.0000} fut={fut:0.0000}";
+		}
+	}
 }

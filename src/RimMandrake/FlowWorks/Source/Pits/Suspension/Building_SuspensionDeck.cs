@@ -502,8 +502,11 @@ namespace RimMandrake.FlowWorks.Pits
 			{
 				return;   // RIMMANDRAKE_REDRAW_ROPE_BRIDGE_AS_ROPES_AND_SPARSE_SLATS: a rope bridge's railing is rope netting
 			}
-			Vector3 center = Position.ToVector3Shifted();
-			center.y = def.Altitude;
+			SuspensionBridgeRecord rec = map.GetComponent<RM_MapComponent_SuspensionBridges>()?.RecordAt(Position);
+			Building_SuspensionDeck deck = Position.GetFirstThing<Building_SuspensionDeck>(map);
+			float deckWidth = RM_DeckArt.For(rec, deck?.StyleDef)?.deckWidth ?? 0.8f;
+			float pawnAlt = AltitudeLayer.Pawn.AltitudeFor();
+			Vector3 baseCenter = Position.ToVector3Shifted();
 			for (int i = 0; i < 4; i++)
 			{
 				Rot4 edge = new Rot4(i);
@@ -511,6 +514,15 @@ namespace RimMandrake.FlowWorks.Pits
 				if (RM_MapComponent_SuspensionBridges.HoldsBridgeEnd(map, n))
 				{
 					continue;
+				}
+				// steel_bridge_pawn_planted (FlowWorks 0.2.0): split near (south) and far railing layers so near draws over crossing pawns
+				// with its foot resting on the deck edge, and far draws behind crossing pawns.
+				Vector3 center = baseCenter;
+				center.y = RM_RailingLayerMath.AltitudeForEdge(i, def.Altitude, pawnAlt);
+				float footZ = RM_RailingLayerMath.RailingFootZ(baseCenter.z, deckWidth, i);
+				if (i == 0 || i == 2)
+				{
+					center.z = footZ + (i == 2 ? 0.5f : -0.5f) * (1f - deckWidth);
 				}
 				Printer_Plane.PrintPlane(layer, center, Vector2.one, mat, edge.AsAngle);
 			}

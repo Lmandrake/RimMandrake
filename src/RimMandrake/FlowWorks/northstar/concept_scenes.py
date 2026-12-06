@@ -4077,6 +4077,53 @@ def _hidden_body_sign(S):
     S.row('HBS_no_new_error_line', not errs, {'count': len(errs), 'lost': tap.lost}, unmeasured=tap.lost > 0)
 
 
+# sc_steel_span_pawn (FlowWorks 0.2.0 bar steel_bridge_pawn_planted): a colonist crosses a steel suspension bridge across
+# a dug pit; screenshots across the four looks (Scrapper, Industrial, Modern, Futuristic), and ProofSteelSpanPawn verifies
+# near railing draws over pawn, far railing draws under pawn, pawn feet stay planted on the deck, and per-look cable widths hold.
+SSP_PATCH = 'RimMandrake.FlowWorks.Pits.RM_Patch_SteelBridgePawnPlanted'
+
+
+def _steel_span_pawn(S):
+    import validation_core as V
+    tap = V.tap_start(S.B)
+    ox, oz = O[0] + 4, O[1] + 4
+    S.call('jawa/destroy_batch', rects='%d,%d,18,10' % (ox - 2, oz - 2), categories='Building,Plant,Item,Filth,Pawn')
+    S.call('jawa/set_terrain_batch', ops='Soil:%d,%d,18,10' % (ox - 2, oz - 2))
+    S.call('jawa/set_roof_batch', ops='None:%d,%d,18,10' % (ox - 2, oz - 2))
+    S.call('jawa/weather_set', weather='Clear', lockWeather=True)
+
+    pit = [(ox + x, oz + z) for x in range(3, 9) for z in range(2, 5)]
+    S.dig(pit, 4)
+    ops = ['RM_SuspensionAnchor_Steel:%d,%d' % (ox + 2, oz + 3),
+           'RM_SuspensionAnchor_Steel:%d,%d' % (ox + 9, oz + 3)]
+    for x in range(3, 9):
+        ops.append('RM_SuspensionDeck_Steel:%d,%d' % (ox + x, oz + 3))
+        ops.append('RM_SuspensionRailing:%d,%d' % (ox + x, oz + 3))
+    S.call('jawa/build_batch', ops=';'.join(ops), faction='player', wipeExisting=False)
+    S.call('jawa/spawn_pawn', kind='Colonist', x=ox + 5, z=oz + 3, faction='player')
+    S.ticks(60)
+    S.call('rimworld/screenshot_cell_rect', x=ox + 1, z=oz + 1, w=11, h=5, outputPath='steel_span_pawn.png')
+
+    r = S.sc(SSP_PATCH, 'ProofSteelSpanPawn', '')
+    blind = not isinstance(r, str) or not r.startswith('STEELSPAN')
+    near_over = None if blind else _num(r, 'nearOverPawn')
+    far_under = None if blind else _num(r, 'farUnderPawn')
+    on_steel = None if blind else _num(r, 'onSteel')
+    planted = None if blind else _num(r, 'planted')
+    scrap = None if blind else _num(r, 'scrap')
+    ind = None if blind else _num(r, 'ind')
+    mod = None if blind else _num(r, 'mod')
+    fut = None if blind else _num(r, 'fut')
+    S.row('SSP_near_over_far_under', not blind and near_over == 1 and far_under == 1, {'read': r}, unmeasured=blind)
+    S.row('SSP_pawn_feet_planted', not blind and (on_steel or 0) >= 1 and planted == on_steel,
+          {'read': r}, unmeasured=blind or not on_steel)
+    cables_ok = (not blind and None not in (scrap, ind, mod, fut)
+                 and scrap < 0.114 and ind < 0.1013 and abs(mod - 0.036) < 1e-4 and fut < mod < ind)
+    S.row('SSP_cables_by_look', cables_ok, {'read': r}, unmeasured=blind)
+    errs = [e for e in tap.since() if str(e.get('Level', '')).lower() in ('error', 'exception')]
+    S.row('SSP_no_new_error_line', not errs, {'count': len(errs), 'lost': tap.lost}, unmeasured=tap.lost > 0)
+
+
 def _vacuous(v):
     """A read that cannot carry a verdict: nothing, a REFUSED reply, or every field empty/zero. Its row is UNMEASURED."""
     if v is None or (isinstance(v, str) and (not v.strip() or 'REFUSED' in v)):
@@ -4817,6 +4864,7 @@ scene_pool_intake_lift = _run('scene_pool_intake_lift', _pool_intake_lift)
 scene_pour_spreads = _run('scene_pour_spreads', _pour_spreads)
 scene_wet_sluice_face = _run('scene_wet_sluice_face', _wet_sluice_face)
 scene_hidden_body_sign = _run('scene_hidden_body_sign', _hidden_body_sign)
+scene_steel_span_pawn = _run('scene_steel_span_pawn', _steel_span_pawn)
 STAGE3_SCENES = {f.__name__: f for f in (scene_fill_front, scene_one_surface, scene_source_pays, scene_pawn_height,
                  scene_hose_look, scene_trench_cover, scene_ice, scene_moat_raid, scene_moat_walkers,
                  scene_trench_cover_pawns, scene_islands_walker, scene_toss_flame, scene_wetting,
@@ -4826,7 +4874,7 @@ STAGE3_SCENES = {f.__name__: f for f in (scene_fill_front, scene_one_surface, sc
                  scene_sprinkler_pump, scene_faucet_drink, scene_one_network, scene_reel_deployed,
                  scene_drawbridge_shores, scene_canal_film_crops, scene_pump_station_gain, scene_pipe_down_pit_wall,
                  scene_dig_controls, scene_pool_intake_lift, scene_pour_spreads, scene_wet_sluice_face,
-                 scene_hidden_body_sign)}
+                 scene_hidden_body_sign, scene_steel_span_pawn)}
 
 
 def _hole_prison_stage(B, snapshot, reload_snapshot, receipt, save_mid=None, load_mid=None):
