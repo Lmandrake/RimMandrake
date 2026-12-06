@@ -116,9 +116,9 @@
     "blind_challenge": {
       "card": "blind_challenge",
       "by": "program",
-      "commit": "400285fe7c303b4810e3260124e62341fd8ba13e",
-      "at": "2026-12-06T07:47:48Z",
-      "why": "blind cycle 2: exit met (the block says exit_met false (read as the owed fix reader, now done) and every file check agrees (0 offline bars, 0 deciders rerun PASS); lane-1 not_kernel UNSETTLED row(s) deferred to Stage 6, owed there: L1_NK_ART_READING, L1_NK_FIGHTS_RESTRICTIONS, L1_NK_IDEO_SIGIL_ICON, L1_NK_PAINT_DIES_WITH_WALL, L1_NK_PLAYER_ORDERS, L1_NK_RAID_LIVE, L1_NK_REREAD_OPINION_ONCE, L1_NK_SOAK_AND_WALK)",
+      "commit": "6051c2ed31259027aac1e913b364a3b225434744",
+      "at": "2026-12-06T20:17:47Z",
+      "why": "its exit reads met on the mod now",
       "version": "0.1.0"
     }
   }
