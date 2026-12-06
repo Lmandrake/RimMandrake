@@ -5,7 +5,7 @@
 
 Run from src/RimMandrake/WreckedMachines/. Dev tooling, not shipped. Exit 0 pass, 1 fail.
 
-The donor is the smelter's approved Wrecked south picture (Textures/.../AutomatedSmelter/Wrecked/), with the smelter's
+The donor is the smelter's Wrecked south picture as approved 2026-11-27 (art_source/AutomatedSmelter/fixtures/), with the smelter's
 MANIFEST (art_source/AutomatedSmelter/). Each case is a copy of it, scaled up about 2.2 times onto a larger transparent
 or opaque black canvas (the way the image model returns a picture), fitted with --inside (the briefs' fit command) in a
 temp root:
@@ -32,8 +32,8 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MOD = os.path.dirname(HERE)
-DONOR = os.path.join(MOD, "Textures", "WreckedMachines", "Factories", "AutomatedSmelter", "Wrecked",
-                     "AutomatedSmelter_south.png")
+# a frozen copy: the Textures slot changes with the art (2026-12-05), and a fixture must not move under the test
+DONOR = os.path.join(MOD, "art_source", "AutomatedSmelter", "fixtures", "AutomatedSmelter_Wrecked_south.png")
 MANIFEST = os.path.join(MOD, "art_source", "AutomatedSmelter", "MANIFEST.json")
 SHORT, FILE = "AutomatedSmelter", "AutomatedSmelter_south.png"
 UPSCALE = 2.2          # the model returns about 1408 px on the long edge; the smelter canvas is 640 (2.2 times)

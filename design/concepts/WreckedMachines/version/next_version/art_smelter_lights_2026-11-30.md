@@ -1,6 +1,8 @@
 # The automated smelter, cold and working: its light is the fire within (2026-11-30)
 
-Item `RIMMANDRAKE_SPLIT_SMELTER_LIGHTS_FROM_ART_POWER_LIGHTS_THEM`. Nothing is installed in the mod: his look decides.
+Item `RIMMANDRAKE_SPLIT_SMELTER_LIGHTS_FROM_ART_POWER_LIGHTS_THEM`. Written before his look; he approved the art 2026-12-01.
+
+**Installed 2026-12-05** (item `RIMMANDRAKE_INSTALL_APPROVED_SMELTER_ART_COLD_BASES_LAYERS_KEPT`): on his approval of 2026-12-01, the cold picture of each grade and facing is in `src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/<Wrecked|Kludged|Repaired|Pristine>/`, at half size, by `smelter_lights/install_cold.py`; check `selftest_wm_smelter_cold_art.py`. No fire layer and no lit picture is installed.
 The grade Refurbished is named Repaired in files and defs.
 
 ## His words

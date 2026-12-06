@@ -10,8 +10,8 @@ The fault (2026-11-27): the Medicine Granulator's donor east picture has 158 str
 below the machine. check_sprite.py took the donor's bounding box with them, read a centre drift of 4.9% (limit 2%),
 and failed every east picture of the granulator, however well it was drawn.
 
-The donor here is the smelter's Repaired east picture (Textures/.../AutomatedSmelter/Repaired/; the donor's art as
-shipped). `specks` is that picture with a stripe of SPECK_W x SPECK_H px added at the bottom edge of the canvas, like
+The donor here is the smelter's Repaired east picture as shipped until 2026-12-05 (a frozen copy in
+art_source/AutomatedSmelter/fixtures/; the donor's art as shipped then). `specks` is that picture with a stripe of SPECK_W x SPECK_H px added at the bottom edge of the canvas, like
 the granulator's. Its MANIFEST measurements are pnglib.measure() of that file, as grab_source_art.py wrote them before
 the rule (so the check must find the body in the file, not trust the MANIFEST's box).
   rule      check_sprite.donor_body drops exactly the stripe;
@@ -42,7 +42,8 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 MOD = os.path.dirname(HERE)
 SHORT, FILE = "AutomatedSmelter", "AutomatedSmelter_east.png"
-DONOR = os.path.join(MOD, "Textures", "WreckedMachines", "Factories", SHORT, "Repaired", FILE)
+# a frozen copy: the Textures slot changes with the art (2026-12-05), and a fixture must not move under the test
+DONOR = os.path.join(MOD, "art_source", SHORT, "fixtures", "AutomatedSmelter_Repaired_east.png")
 MANIFEST = os.path.join(MOD, "art_source", SHORT, "MANIFEST.json")
 # The granulator's stripe was 66 x 3 px (158 drawn), 63 px below the body. The smelter's body ends at y 446 of 512,
 # so a stripe on the last three rows sits 63 px below it, the same gap.

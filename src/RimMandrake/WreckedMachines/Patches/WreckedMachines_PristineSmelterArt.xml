@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The Pristine grade of the automated smelter is the factory mod's own VFEFactory_AutomatedSmelter (the line's Original).
+  It draws this mod's Pristine picture, redrawn from the VFE smelter (his pick C, "Graphite and copper", 2026-11-30) and
+  approved by him 2026-12-01, so the four grades read as one machine. Item RIMMANDRAKE_INSTALL_APPROVED_SMELTER_ART_COLD_BASES_LAYERS_KEPT.
+  The canvas, the drawSize (4,5) and the facings are the VFE smelter's: only the texture path changes.
+  VFE Factory is a hard dependency of this mod (About.xml), so the operation needs no guard.
+  Check: selftest_wm_smelter_cold_art.py, row slots_resolve.
+-->
+<Patch>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="VFEFactory_AutomatedSmelter"]/graphicData/texPath</xpath>
+    <value>
+      <texPath>WreckedMachines/Factories/AutomatedSmelter/Pristine/AutomatedSmelter</texPath>
+    </value>
+  </Operation>
+</Patch>

@@ -1,5 +1,7 @@
 # The Pristine automated smelter, redrawn from the Vanilla Expanded smelter: three candidates
 
+**Installed 2026-12-05** (item `RIMMANDRAKE_INSTALL_APPROVED_SMELTER_ART_COLD_BASES_LAYERS_KEPT`): on his approval of 2026-12-01, the cold picture of each grade and facing is in `src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/<Wrecked|Kludged|Repaired|Pristine>/`, at half size, by `smelter_lights/install_cold.py`; check `selftest_wm_smelter_cold_art.py`. No fire layer and no lit picture is installed.
+
 Item `RIMMANDRAKE_REDRAW_SMELTER_PRISTINE_FROM_VFE_MODERN_PIPELINE`. Run from 9:32 PM to about 10:00 PM PST 2026-11-30.
 The run follows his order of about 9:23 PM PST 2026-11-30, word for word:
 
@@ -8,7 +10,7 @@ The run follows his order of about 9:23 PM PST 2026-11-30, word for word:
 > (and it needs better art on top of it... so I guess the order of operations would be to regenerate the VFE smelter at
 > the very top pristine, THEN go back and generate the others like we did for the refinery).
 
-Nothing is installed: no def, no texture in `Textures/`, no C#. His pick decides. The grades Wrecked, Kludged and
+This run installed nothing: no def, no texture in `Textures/`, no C#. His pick decided. The grades Wrecked, Kludged and
 Refurbished (the files say Repaired) follow in a later run, from the Pristine set that he picks.
 
 **Pick image:** `D:\ClaudeWork\rimmandrake\showings\wreckedmachines_art_20261130\pick\wreckedmachines_smelter_pristine_pick.png`

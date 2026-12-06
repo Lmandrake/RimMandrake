@@ -122,13 +122,24 @@ Written by the Designer at stage 3, 2026-11-27 (run `rm-role-designer-1795776308
   it needs a light layer for every graded machine and new code, and 0.1.0 is parked at its first look (his digest).
   He named the version: Wrecked Machines 0.2.0. The version opens only on his scope review.
 - **Acceptance test:** none yet: the Designer writes the bars (experiences, no tuning number) at the scope review.
+- **His approval and his pick of the fire style (added 2026-12-05, item `RIMMANDRAKE_INSTALL_APPROVED_SMELTER_ART_COLD_BASES_LAYERS_KEPT`):**
+  - about 9:18 AM PST 2026-12-01: "I approve the redone smelter art. Fantastic. (animations)"
+  - by card, about 9:24 AM PST 2026-12-01: "Which fire style should the smelter get → Row 2: gutter and surge".
+    The smelter's fire is row 2 of the animation sketch: Kludged "gutter", Refurbished "surge", Pristine "steady"
+    (the numbers are suggestions in `art_smelter_lights_2026-11-30.md`, "The suggested numbers for the later code").
+    Every smelter of a grade moves the same way.
+  - The cold pictures of the four grades are installed in Textures (the Pristine grade through
+    `Patches/WreckedMachines_PristineSmelterArt.xml`); the fire layers stay in
+    `art_source/NextArt_2026-11-30/smelter_lights/layers/`, and `lights.py animate` draws the sketch again.
 
 ## Pages beside this file (not entries)
 
 - `art_smelter_pristine_2026-11-30.md`: three candidate sets of the Pristine automated smelter, redrawn from the VFE
-  smelter, for his pick (item `RIMMANDRAKE_REDRAW_SMELTER_PRISTINE_FROM_VFE_MODERN_PIPELINE`). Nothing is installed.
+  smelter, for his pick (item `RIMMANDRAKE_REDRAW_SMELTER_PRISTINE_FROM_VFE_MODERN_PIPELINE`). He picked C; its cold
+  picture is installed (2026-12-05, item `RIMMANDRAKE_INSTALL_APPROVED_SMELTER_ART_COLD_BASES_LAYERS_KEPT`).
 - `art_smelter_lights_2026-11-30.md`: the smelter's cold pictures and fire layers, an offline animation of the grades'
-  light, and the checks (item `RIMMANDRAKE_SPLIT_SMELTER_LIGHTS_FROM_ART_POWER_LIGHTS_THEM`). Nothing is installed.
+  light, and the checks (item `RIMMANDRAKE_SPLIT_SMELTER_LIGHTS_FROM_ART_POWER_LIGHTS_THEM`). The cold pictures are
+  installed (2026-12-05, item `RIMMANDRAKE_INSTALL_APPROVED_SMELTER_ART_COLD_BASES_LAYERS_KEPT`); no fire layer and no lit picture is.
 
 ## The cannery scene runs on the small list
 

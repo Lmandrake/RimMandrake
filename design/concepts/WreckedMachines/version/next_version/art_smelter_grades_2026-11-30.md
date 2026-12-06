@@ -1,10 +1,12 @@
 # The automated smelter in the grades Wrecked, Kludged and Refurbished, from his Pristine pick C
 
+**Installed 2026-12-05** (item `RIMMANDRAKE_INSTALL_APPROVED_SMELTER_ART_COLD_BASES_LAYERS_KEPT`): on his approval of 2026-12-01, the cold picture of each grade and facing is in `src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/<Wrecked|Kludged|Repaired|Pristine>/`, at half size, by `smelter_lights/install_cold.py`; check `selftest_wm_smelter_cold_art.py`. No fire layer and no lit picture is installed.
+
 Item `RIMMANDRAKE_DRAW_SMELTER_THREE_GRADES_FROM_HIS_PRISTINE_PICK_C`. Run from about 10:00 PM to 10:30 PM PST 2026-11-30.
 His pick, about 9:53 PM PST 2026-11-30: "I pick C Graphite & copper for Wrecked Machines smelter." His order of about
 9:23 PM PST asked for the grades to be made from the new Pristine smelter "like we did for the refinery".
 
-Nothing is installed: no def, no texture in `Textures/`, no C#. His look decides. Files and defs still say Repaired for
+This run installed nothing: no def, no texture in `Textures/`, no C#. His look decided. Files and defs still say Repaired for
 the grade Refurbished. The new pictures say Refurbished.
 
 **Pick image:** `D:\ClaudeWork\rimmandrake\showings\wreckedmachines_art_20261130\pick\wreckedmachines_smelter_grades_from_pristineC_pick.png`

@@ -4,72 +4,145 @@
  "verdict": "keep",
  "slots": [
   {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Kludged/AutomatedSmelter_east.png",
-   "sha": "7281de4a10a7637e9bf465b8418b3bebcd53e0e308daa70cecb944874f3925b3",
-   "tier": "kludged",
-   "facing": "east",
-   "filled_from": null
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Kludged/AutomatedSmelter_north.png",
-   "sha": "54386e04006cc314c0081743f1e99ae119d936cbbd57b74dfa8b8fd6e210a1fd",
-   "tier": "kludged",
-   "facing": "north",
-   "filled_from": null
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Kludged/AutomatedSmelter_south.png",
-   "sha": "8d7376d0bd0f6d94612938246ecfb2a2d88aec0186dbb72bd9cbd0abbc391b53",
-   "tier": "kludged",
-   "facing": "south",
-   "filled_from": null
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Kludged/AutomatedSmelter_west.png",
-   "sha": "45f0e27974935f98c5d8c0eff5b0e5dbe4829d130a71ae4b7325ccf4ab4018ce",
-   "tier": "kludged",
-   "facing": "west",
-   "filled_from": null
-  },
-  {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Wrecked/AutomatedSmelter_east.png",
-   "sha": "9f0fc837e2dd8d5ed7ae099cd0d5b3fab24a822abdefac2ce0b004405def17b4",
+   "sha": "f99f08d5940f498f940616cd2f8f56b178bab6401d17e8e0e966ac328485a5ec",
    "tier": "wrecked",
    "facing": "east",
-   "filled_from": null
+   "filled_from": "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_grades/pictures/Smelter_Wrecked_east.png (half size)"
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Wrecked/AutomatedSmelter_north.png",
-   "sha": "93c7307788816206f15591057941c7d1dbfdeaec14f754f3f91b516f36a21443",
+   "sha": "1dab5bb592349bcfff3bd4edb3f6d1fb369a0305d8db4b00abf58cff4613a965",
    "tier": "wrecked",
    "facing": "north",
-   "filled_from": null
+   "filled_from": "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_grades/pictures/Smelter_Wrecked_north.png (half size)"
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Wrecked/AutomatedSmelter_south.png",
-   "sha": "ffb1e8f3babc7306f48e573630f05806f479cf1f02b0884064347e1e9dd8a070",
+   "sha": "6cfd9353a44decc91b8e2ae6d0fdb97e0b065b021550ed0a0084e7299038c98a",
    "tier": "wrecked",
    "facing": "south",
-   "filled_from": null
+   "filled_from": "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_grades/pictures/Smelter_Wrecked_south.png (half size)"
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Wrecked/AutomatedSmelter_west.png",
-   "sha": "81844bd56b993f00de274e6c9066abd795d8e62df1d06350c6996ffd6128ee5e",
+   "sha": "f74e33e7b552aaa631bccbce1c071fbf9d305fd9c92c999ce13c1f3351dac61d",
    "tier": "wrecked",
    "facing": "west",
-   "filled_from": null
+   "filled_from": "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_grades/pictures/Smelter_Wrecked_west.png (half size)"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Kludged/AutomatedSmelter_east.png",
+   "sha": "4d92e650e0a41012048f443e857327098b774838645cf121a93ad342bb14fb9d",
+   "tier": "kludged",
+   "facing": "east",
+   "filled_from": "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Kludged_east_cold.png (half size)"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Kludged/AutomatedSmelter_north.png",
+   "sha": "63b4d433d3df79e4ecf9d3c3b160604b163b868b028f2a1563afac86ef9ff5f0",
+   "tier": "kludged",
+   "facing": "north",
+   "filled_from": "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Kludged_north_cold.png (half size)"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Kludged/AutomatedSmelter_south.png",
+   "sha": "7c8e73321dfeb2695ad27e0d0928bf79d6865d51c1bbd235f55c2a93604fadef",
+   "tier": "kludged",
+   "facing": "south",
+   "filled_from": "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Kludged_south_cold.png (half size)"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Kludged/AutomatedSmelter_west.png",
+   "sha": "31c6eddd5b3053b66d8bf7ea0c07dd8c994a02924844c8ed3824f513624f3ce8",
+   "tier": "kludged",
+   "facing": "west",
+   "filled_from": "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Kludged_west_cold.png (half size)"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Repaired/AutomatedSmelter_east.png",
+   "sha": "af15eaa53f60338f48552de1b388600a4d97943bf025fbf598ce7ca040d92c19",
+   "tier": "refurbished",
+   "facing": "east",
+   "filled_from": "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Refurbished_east_cold.png (half size)"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Repaired/AutomatedSmelter_north.png",
+   "sha": "a177972810ca86ad1287086f8af63790657f61f435771c88a51c70ac2554c844",
+   "tier": "refurbished",
+   "facing": "north",
+   "filled_from": "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Refurbished_north_cold.png (half size)"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Repaired/AutomatedSmelter_south.png",
+   "sha": "541ed0493773b81ee4911775834aa07dcad1eb4b6350f9448c615901dab438a8",
+   "tier": "refurbished",
+   "facing": "south",
+   "filled_from": "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Refurbished_south_cold.png (half size)"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Repaired/AutomatedSmelter_west.png",
+   "sha": "1cad4a5ac373e7f4eae772dbdf86a780fb6b3db228452bb926c0f5366c35d8f0",
+   "tier": "refurbished",
+   "facing": "west",
+   "filled_from": "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Refurbished_west_cold.png (half size)"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Pristine/AutomatedSmelter_east.png",
+   "sha": "60fe005a38ce6328f70a040058b75c774539b0aca2651db6103212b9312f5ea4",
+   "tier": "pristine",
+   "facing": "east",
+   "filled_from": "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Pristine_east_cold.png (half size)"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Pristine/AutomatedSmelter_north.png",
+   "sha": "caef7c944ec8537949dc037051a5ca52921952e1504aa13adad46b9d46975d87",
+   "tier": "pristine",
+   "facing": "north",
+   "filled_from": "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Pristine_north_cold.png (half size)"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Pristine/AutomatedSmelter_south.png",
+   "sha": "578d23ad9f62260092a06c774adc4af7dab6b32d804f139b380ccac802b30f9f",
+   "tier": "pristine",
+   "facing": "south",
+   "filled_from": "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Pristine_south_cold.png (half size)"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Pristine/AutomatedSmelter_west.png",
+   "sha": "8d10f344083a40708549fd76c5d18507cc72dde63060ac6405fe2a413fb9bdea",
+   "tier": "pristine",
+   "facing": "west",
+   "filled_from": "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Pristine_west_cold.png (half size)"
   }
  ],
  "not_kept": [],
  "judge": {
-  "agent": "rm-judge/opus",
+  "agent": "blind Opus judges (runner.call_claude), each drew nothing",
   "brief": "design/RimMandrake/art_judge_brief.md",
   "made_it": false,
-  "judged_at": "2026-11-27T16:57:38Z"
+  "judged_at": "2026-11-30",
+  "records": [
+   "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_grades/judge/facing_south_r2.json",
+   "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_grades/judge/facing_east_r2.json",
+   "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_grades/judge/facing_north_r2.json",
+   "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_grades/judge/facing_west_r2.json",
+   "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_grades/judge/turning_Wrecked_r1.json",
+   "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/judge/lights_r1.json",
+   "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/judge/lights_repair_r2.json"
+  ]
  },
  "maker": {
   "agent": "rm-builder/opus with the Codex image door",
-  "tool": "src/RimMandrake/WreckedMachines/Source/facing.py"
+  "tool": [
+   "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_grades/grades.py",
+   "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/lights.py"
+  ]
+ },
+ "owner": {
+  "approved": "2026-12-01",
+  "words": "I approve the redone smelter art. Fantastic. (animations)",
+  "install": "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/install_cold.py (art.py install --owner-said, his keep on each picture)"
  },
  "constraints": [
   "B1",
@@ -90,6 +163,9 @@
   "E3",
   "E4"
  ],
- "reasons": "These eight pictures are the owner's kept art (he looked at them and corrected them on 2026-08-12), so under E3 every verdict is KEEP and concerns go in notes only. All eight keep the donor's domed furnace, plinth, triangular cap, heat ring, intake belt and three output belts, painted in a weathered, rust-streaked register with no drawn keyline. Wrecked reads as dead and holed, nothing lit. Kludged reads as patched and running: belts clear on every facing and the dome closed under patch plates, per his two corrections. The four facings agree in size and palette, and at 32 px/cell each reads as a grey dome on a dark plinth, apart from the sandy ground. The concerns noted below are small and refuse nothing.",
- "notes": []
+ "reasons": "The redone smelter (his Pristine pick C, 2026-11-30), installed as the cold picture of each grade and facing. The grades judge kept Wrecked, Kludged, Refurbished and Pristine in every facing (round 2, facing_<view>_r2.json) and called the Wrecked turning sensible. The lights judge kept the cold pictures as the same machine reading cold; Kludged east and north were refused in round 1 for lit cyan strips, darkened by program, and kept in round 2. The fire layers stay in art_source for the Wrecked Machines 0.2.0 light code; no lit picture is installed. Pages: design/concepts/WreckedMachines/version/next_version/art_smelter_grades_2026-11-30.md and art_smelter_lights_2026-11-30.md.",
+ "notes": [
+  "The pictures before 2026-12-05 (kept by him 2026-08-12) are in git history and the art store.",
+  "validate_sprite.py against the VFE picture: Kludged (all four facings) and Wrecked west are 2.0 to 3.8% of the canvas wider or taller than the VFE silhouette (the kludged add-ons and the torn parts), inside the drawSize (4,5) overhang; he saw them at true scale before he approved them."
+ ]
 }
