@@ -278,10 +278,11 @@ def check(root, mod, installed, full, fold):
     sp = load_spec(root, mod)
     if sp is None:
         return ["no %s: the mod has no small list" % os.path.relpath(spec_path(root, mod), root)], []
-    tl, bad = resolve(sp["tier"], installed)
+    named = with_our_names(installed, root)
+    tl, bad = resolve(sp["tier"], named)
     if bad:
         return ["tier %s is refused: %s" % (sp["tier"], "; ".join(bad))], []
-    return judge(mod_needs(root, mod), sp.get("also"), tl, with_our_names(installed, root), full, fold)
+    return judge(mod_needs(root, mod), sp.get("also"), tl, named, full, fold)
 
 
 def walk_save_why(root, mod, save_mods, installed=None):
@@ -328,19 +329,20 @@ def joint_list(root, mods, installed):
     if len(mods) < 2 or len(dict.fromkeys(mods)) != len(mods):
         return [], ["a joint walk names two or more mods, each once (got %s)" % ", ".join(mods)]
     name = joint_tier(root, mods)
-    tl, bad = resolve(name, installed)
+    tl, bad = resolve(name, with_our_names(installed, root))
     return (tl, []) if not bad else ([], ["tier %s is refused: %s" % (name, "; ".join(bad))])
 
 
 def check_joint(root, mods, installed, full, fold):
     """-> one line per fault of the joint walk's list: it is the union of the mods' own lists (a rival zoom mod aside), and
     it holds every mod that each walked mod needs (the judge of `check`). Each line names its mod."""
-    tl, faults = joint_list(root, mods, installed)
+    named = with_our_names(installed, root)
+    tl, faults = joint_list(root, mods, named)
     if faults:
         return faults
     union = set()
     for m in mods:
-        own, bad = resolve(load_spec(root, m)["tier"], installed)
+        own, bad = resolve(load_spec(root, m)["tier"], named)
         if bad:
             faults.append("%s: its own tier is refused: %s" % (m, "; ".join(bad)))
         union |= set(own)
@@ -348,7 +350,6 @@ def check_joint(root, mods, installed, full, fold):
     if lack or more:
         faults.append("the joint list is not the union of the mods' lists: lacks %s; has also %s" % (
             ", ".join(lack) or "none", ", ".join(more) or "none"))
-    named = with_our_names(installed, root)
     for m in mods:
         sp = load_spec(root, m)
         faults += ["%s: %s" % (m, x) for x in judge(mod_needs(root, m), sp.get("also"), tl, named, full, fold)[0]]
@@ -397,7 +398,7 @@ def main(argv=None):
                 print("note  %s: %s" % (m, x))
             bad += len(faults)
             sp = load_spec(REPO, m)
-            tl = resolve(sp["tier"], installed)[0] if sp else []
+            tl = resolve(sp["tier"], with_our_names(installed, REPO))[0] if sp else []
             print("%s  %s: %s" % ("FAIL" if faults else "ok  ", m, "tier %s, %d mods" % (sp["tier"], len(tl)) if sp else "no list"))
             if a.cmd == "show":
                 print("\n".join("  " + x for x in tl))

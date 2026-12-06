@@ -298,6 +298,32 @@ def t_a_homed_mod_needs_what_its_own_files_need():
           "...the small-list check reports only the homed mod's missing dependency (%s)" % faults)
 
 
+def t_an_undeployed_repo_mod_resolves_its_small_list():
+    """RIMMANDRAKE_FIX_SMALL_LIST_RESOLVES_UNDEPLOYED_REPO_MOD_STAGE_THREE: during Stage 3 offline build (before any
+    deploy to Mods/), a new repo mod's About.xml lives only under src/<tier>/<Mod>/About/About.xml. small_list.check()
+    already passes with_our_names(installed, root) to judge() and must pass it to resolve() too, so check/show do not
+    refuse an undeployed repo mod as missing."""
+    root = tree({
+        "src/RimMandrake/NewMod/About/About.xml": (
+            "<ModMetaData><name>New Mod</name><packageId>mandrake.rm.newmod</packageId>"
+            "<modDependencies><li><packageId>brrainz.harmony</packageId></li></modDependencies></ModMetaData>"
+        ),
+        "design/concepts/NewMod/version/small_list.json": json.dumps({"mod": "NewMod", "tier": "newmod_list"}),
+    })
+    seen_installed = {}
+
+    def fake_resolve(tier, installed):
+        seen_installed.update(installed)
+        if "mandrake.rm.newmod" not in installed:
+            return [], ["missing mandrake.rm.newmod"]
+        return BASE + ["brrainz.harmony", "mandrake.rm.newmod"], []
+
+    with Patch(SL, resolve=fake_resolve):
+        faults, off = SL.check(root, "NewMod", {}, set(BASE) | {"brrainz.harmony", "mandrake.rm.newmod"}, set())
+    check(not faults and "mandrake.rm.newmod" in seen_installed,
+          "an-undeployed-repo-mod-resolves-its-small-list (faults=%s seen=%s)" % (faults, sorted(seen_installed)))
+
+
 def main():
     for t in (t_a_patched_mod_absent_from_the_list_fails,
               t_a_mod_he_does_not_play_is_named_not_failed,
@@ -318,7 +344,8 @@ def main():
               t_a_visit_that_opened_before_the_ruling_keeps_its_save,
               t_the_exit_reads_the_list_too,
               t_an_opening_time_that_cannot_be_read_is_said,
-              t_a_list_that_cannot_be_read_is_said, t_a_homed_mod_needs_what_its_own_files_need):
+              t_a_list_that_cannot_be_read_is_said, t_a_homed_mod_needs_what_its_own_files_need,
+              t_an_undeployed_repo_mod_resolves_its_small_list):
         t()
     print("%d of %d checks failed" % (len(BAD), N[0]))
     return 1 if BAD else 0
