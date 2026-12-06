@@ -2017,3 +2017,10 @@ Outcome: CLEAN
 - what: Read `finish.py` whole against `design/specs/2026-11-23-one-landing-command/boundary.md`, `selftest_finish.py`, and `rank1_landing_accept.py`. `finish.py` kept every promise, but neither test exercised refusing unpublished HEAD commits, directory or outside-clone paths, or a SHA not on origin/main. Added those checks to `selftest_finish.py` (`53cd6c62ddc11f8e3e1408b9d242a3c1a92d53e7`). Verified all 4 planted faults fail red and the real code passes (`PASS 9/9`, `PASS 18/18`). Marked both files clean.
 - landed: main 53cd6c62ddc11f8e3e1408b9d242a3c1a92d53e7 (test) + this log and clean records
 - machine: nothing
+
+## SCAN_UNREAD_PIPELINE follow_through.py   2026-12-05 17:51 PST
+- files: src/RimMandrake/Utils/follow_through.py
+- result: CLEAN
+- what: Read `follow_through.py` whole against `design/specs/2026-11-23-follow-through-audit/boundary.md` (15 of 15 promises), `selftest_follow_through.py`, and `step5_follow_through_accept.py`. Verified seeded sampling, rate calculation, `hands_off`, `window_act`, Pacific week bounds, talk/pipe streams, beside counts, `judged`, and `tick`. Confirmed gate signatures (`PP.blocks`, `C.blocked`, `MD.account_gate`), brief formatting, and `detached_helper.py launch` flags. Both tests passed (`ALL PASS`, `PASS 15/15`). Marked clean.
+- landed: main (with this log entry)
+- machine: nothing
