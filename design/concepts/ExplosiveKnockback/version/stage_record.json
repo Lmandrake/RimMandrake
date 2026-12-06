@@ -2,10 +2,10 @@
   "schema": 1,
   "mod": "ExplosiveKnockback",
   "version": "0.3.0",
-  "stage": "offline_build",
-  "stage_label": "Offline build (Stage 3)",
-  "since": "2026-12-06T03:05:09-08:00",
-  "since_from": "advance by CONDUCTOR",
+  "stage": "blind_challenge",
+  "stage_label": "Blind challenge, tests first (Stages 4 and 5)",
+  "since": "2026-12-06T05:56:03-08:00",
+  "since_from": "advance by RUNNER",
   "at_door": false,
   "seeded": {
     "at": "2026-12-06T00:55:16-08:00",
@@ -14,8 +14,8 @@
     "previous": "version/stage_record_0.2.0.json"
   },
   "cycles": {
-    "visit": 0,
-    "total": 0
+    "visit": 1,
+    "total": 1
   },
   "pre_human_arrivals": 0,
   "spend": [],
@@ -50,6 +50,43 @@
         "hold",
         "preflight_record"
       ]
+    },
+    {
+      "from": "offline_build",
+      "to": "blind_challenge",
+      "at": "2026-12-06T05:56:03-08:00",
+      "by": "RUNNER",
+      "why": "Offline build complete: every exit test passes, read beside the live builder run rm-detached-bench-rimmandrake-autobuild-explosiveknockback-1796555708, which goes on",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "steward_confirms": "the program's reading of the exit on b9d2529cdfbb: every exit test passes, read beside the live builder run rm-detached-bench-rimmandrake-autobuild-explosiveknockback-1796555708, which goes on",
+        "card": "offline_build",
+        "card_by": "program",
+        "card_commit": "b9d2529cdfbbd9614b754d56aa34a31b2ef25922"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "every_bar_has_a_check_that_runs",
+        "game_side_build",
+        "mod_built",
+        "table_version",
+        "one_round",
+        "judge_certificate"
+      ]
     }
-  ]
+  ],
+  "cards": {
+    "offline_build": {
+      "card": "offline_build",
+      "by": "program",
+      "commit": "b9d2529cdfbbd9614b754d56aa34a31b2ef25922",
+      "at": "2026-12-06T13:55:16Z",
+      "why": "every exit test passes, read beside the live builder run rm-detached-bench-rimmandrake-autobuild-explosiveknockback-1796555708, which goes on",
+      "version": "0.3.0"
+    }
+  }
 }

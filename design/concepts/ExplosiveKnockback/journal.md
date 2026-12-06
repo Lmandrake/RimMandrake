@@ -8,13 +8,13 @@ The top part, **the mod as it stands**, is rewritten at every stage change and s
 
 - **Design Version 0.1.0, locked** on his word 2026-11-13 (`version/VERSION.json`). Code exists:
   `src/RimMandrake/ExplosiveKnockback/`.
-- **Stage now:** Stage 3, offline build, since 2026-12-06 3:05 AM PST (`version/stage_record.json`).
+- **Stage now:** Stages 4 and 5, the blind challenge (tests first), since 2026-12-06 5:56 AM PST (`version/stage_record.json`).
 - **Bars:** 59 (30 inventory rows of `record.json` + 29 leaves of `tree.json`). The test-and-stage table is
   `version/test_table.json` (read view `version/test_table.md`).
 - **Measured 2026-11-14 12:45 PST:** 53 of 59 bars have at least one test that runs today; 47 have every deciding test
   runnable; 41 have all their offline deciding tests green. All 15 offline tests are built (13 PASS, 2 known red,
   unchanged). In-game scenes: 56, entry exists 50, absent 6. Every in-game scene is UNRUN (Stage 6); commands in the table.
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 3:05 AM PST).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 5:56 AM PST).
 - **Open questions:** see "Questions" at the end of the history.
 
 ### The vision (his root paragraph, approved by card 2026-11-11, OWNER:1794468835221748501)
@@ -612,3 +612,16 @@ answer the locked bar, his recorded words or the shipped code already gives; no 
 - landing_impact_survives_reload: the impact factor of a throw is saved with the flight (KbLandingImpacts in RM_KnockbackMath.cs, scribed by RM_MapComponent_Knockback.ExposeData as rmKbLandingImpact); decider T_LANDING_IMPACT_RELOAD_OFFLINE red on 0.2.0, green now.
 - blast_smoke_and_soot_are_ignitions: Explosive Knockback lays no smoke and no soot of its own (RM_KnockbackSoot.cs, its hediff, patch, smoke flecks, art and three switches removed); decider T_NO_SMOKE_OR_SOOT_IN_SHOW_OFFLINE red on 0.2.0, green now. Built before all of Ignition 0.2.0 part one was green: its three handed-over bars pass offline (delegated call).
 - Bars not runnable: 2 before, 0 after. Twelve deciders in the edited test files had their red runs recorded again.
+
+### 2026-12-06 5:56 AM PST, stage change: Offline build (Stage 3) to Blind challenge, tests first (Stages 4 and 5) (by RUNNER)
+
+- Why: Offline build complete: every exit test passes, read beside the live builder run rm-detached-bench-rimmandrake-autobuild-explosiveknockback-1796555708, which goes on
+- Checks passed: order, by, version, hold, every_bar_has_a_check_that_runs, game_side_build, mod_built, table_version, one_round, judge_certificate.
+- Steward confirms: the program's reading of the exit on b9d2529cdfbb: every exit test passes, read beside the live builder run rm-detached-bench-rimmandrake-autobuild-explosiveknockback-1796555708, which goes on
+- Card: offline_build
+- Card by: program
+- Card commit: b9d2529cdfbbd9614b754d56aa34a31b2ef25922
+- Blind cycle 1 of this visit (1 in all).
+- Was, "Stage now": - **Stage now:** Stage 3, offline build, since 2026-12-06 3:05 AM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 3:05 AM PST).
+- Record: `version/stage_record.json`.
