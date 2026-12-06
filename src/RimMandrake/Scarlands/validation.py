@@ -1065,7 +1065,7 @@ def _build_suite():
             t.bridge_call("rimworld/load_game_ready", saveName=name)
             for _ in range(40):
                 mi = t.bridge_call("jawa/map_info")
-                if isinstance(mi, dict) and mi.get("success") is not False and mi.get("size"):
+                if isinstance(mi, dict) and mi.get("success") is not False and mi.get("sizeX"):   # jawa/map_info answers sizeX/sizeZ; it has no "size" key
                     return True
                 _time.sleep(1.0)
             return False
