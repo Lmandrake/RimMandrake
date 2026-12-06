@@ -3083,3 +3083,11 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced to `030b7cf83d6`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_FE8D1680E2_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2197 matched`: `design/specs/2026-11-19-incident-clerk/boundary.md`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique, 0 missing from `infrastructure/agents/outside_review/rulings_digest/*.md`), and Kind 5 def audit (0 XML files changed under `src/` since `cea7e2f0a16`; all 135 mods under `src/` current). Proceeding to Kind 3 scan of `design/specs/2026-11-19-incident-clerk/boundary.md`.
 - landed: main (with this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+## SCAN_UNREAD_PIPELINE incident-clerk and bridge-v2 boundary pages (2 updated files)   Sun Dec  6 11:39:42 PST 2026
+- files: design/specs/2026-11-19-incident-clerk/boundary.md, design/specs/2026-11-23-bridge-v2/boundary.md
+- result: CLEAN
+- what: Read both boundary pages whole against their code and selftests. `boundary_check.py` read 9 of 9 on incident-clerk and 11 of 11 on bridge-v2. `selftest_incident_clerk.py` (9 of 9), `selftest_scene_force.py` (4 of 4, all plants red), and `selftest_scene_tick_wiring.py` (11 of 11, all plants red) all passed. Added one polish nit to `design/specs/2026-11-23-bridge-v2/polish.md` for `JoyGiverDef` in `via` and `It accepts`. Marked both files clean. Census reads `RESULT: 0 left of 2197 matched` (RC=0).
+- landed: main (with this log entry)
+- machine: nothing
