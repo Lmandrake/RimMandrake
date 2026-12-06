@@ -700,6 +700,7 @@ namespace RimMandrake.FlowWorks.Sheet
 			{
 				// GPT deep review 2026-10-22 #8: the cells that dried LAST (Dry all, burnt out, drained) are reported by the next
 				// pulse, which never comes on a dry map; flush them here so their path cost and picture follow
+				RM_FilmMath.Forget(state, null, filmCause); // they forget what wetted them before the list is dropped
 				foreach (var (cell, _) in state.Dried)
 				{
 					IntVec3 c = map.cellIndices.IndexToCell(cell);
@@ -707,6 +708,7 @@ namespace RimMandrake.FlowWorks.Sheet
 					map.pathing?.RecalculatePerceivedPathCostAt(c);
 				}
 				state.Dried.Clear();
+				RepaintFilm();
 				return;
 			}
 			long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
@@ -728,6 +730,8 @@ namespace RimMandrake.FlowWorks.Sheet
 				map.pathing?.RecalculatePerceivedPathCostAt(c);   // Stage 2: the wading cost follows the tier
 				perfDirty++;
 			}
+			RM_FilmMath.Forget(state, rep, filmCause); // a cell that dried this pulse forgets its source
+			RepaintFilm(); // damp and wetter ground are one tier: the paint changes inside it too
 			Effects();
 			// perf (§6 item 12: kernel and whole pulse recorded separately; RM_SheetProofs.ProofSheetPerf reads these)
 			long t1 = System.Diagnostics.Stopwatch.GetTimestamp();
@@ -744,7 +748,31 @@ namespace RimMandrake.FlowWorks.Sheet
 		// ── canal film (0.2.0 bar canal_film_crops_drink): the canal wets the ground it reaches with the kernel's own thin
 		// film and pays for what the ground takes; living plants on wet ground drink (the kernel's Drunk exit) ──
 
-		private RM_FilmMath.Cause[] filmCause;
+		private RM_FilmMath.Cause[] filmCause;   // saved (RM_sheetFilmCause): a reload keeps "from a canal"
+		private byte[] filmPainted;              // the paint last drawn per cell (RM_FilmMath.Repaint)
+		private readonly List<int> filmShown = new List<int>();
+		private readonly List<int> filmDirty = new List<int>();
+
+		/// <summary>Redraws every cell whose paint changed this pulse but not its tier (damp to wetter and back).</summary>
+		private void RepaintFilm()
+		{
+			if (state == null || world == null || map == null)
+			{
+				return;
+			}
+			int n = state.W * state.H;
+			if (filmPainted == null || filmPainted.Length != n)
+			{
+				filmPainted = new byte[n];
+				filmShown.Clear();
+			}
+			RM_FilmMath.Repaint(state, world, prm, filmPainted, filmShown, filmDirty);
+			foreach (int k in filmDirty)
+			{
+				map.mapDrawer.MapMeshDirty(map.cellIndices.IndexToCell(k), MapMeshFlagDefOf.Terrain);
+				perfDirty++;
+			}
+		}
 		private readonly List<RM_FilmMath.Canal> filmCanals = new List<RM_FilmMath.Canal>();
 		private readonly List<int> filmCanalCells = new List<int>();
 		private readonly HashSet<int> filmSeen = new HashSet<int>();
@@ -1395,6 +1423,12 @@ namespace RimMandrake.FlowWorks.Sheet
 			{
 				loadedKinds = kindData;
 			}
+			// canal_film_crops_drink: what wetted each wet cell, so inspect still says "from a canal" after a reload
+			byte[] causeData = Scribe.mode == LoadSaveMode.Saving && data != null ? RM_FilmMath.CauseSave(state, filmCause) : null;
+			if (Scribe.mode != LoadSaveMode.Saving || causeData != null)
+			{
+				DataExposeUtility.LookByteArray(ref causeData, "RM_sheetFilmCause");
+			}
 			Scribe_Collections.Look(ref fluids, "RM_sheetFluids", LookMode.Def);
 			Scribe_Values.Look(ref toldOverflow, "RM_sheetToldOverflow", false);
 			Scribe_Values.Look(ref irrigatedTotal, "RM_sheetIrrigated", 0L);
@@ -1404,6 +1438,7 @@ namespace RimMandrake.FlowWorks.Sheet
 				try
 				{
 					state = Load(data);
+					filmCause = RM_FilmMath.CauseLoad(causeData, state);
 				}
 				catch (Exception e)
 				{

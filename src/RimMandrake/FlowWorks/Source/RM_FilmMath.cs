@@ -210,6 +210,7 @@ namespace RimMandrake.FlowWorks
 			r.Look = LookOf(r.Tier, r.Dl, p.RetentionDl);
 			r.Paint = PaintOf(r.Tier, r.Dl, p.RetentionDl, w.SoakMilliDl[cell] > 0);
 			r.Cause = r.Dl > 0 && cause != null ? cause[cell] : Cause.None;
+			if (r.Cause != Cause.None && s.Dried.Exists(d => d.cell == cell)) r.Cause = Cause.None; // dried since the last pulse: not the canal's water now
 			if (r.Dl > 0 && r.Cause == Cause.None) r.Cause = Cause.Spill;
 			bool drinks = r.Dl > 0 && w.DrinkFluid != 0 && r.Fluid == w.DrinkFluid && r.Tier != Tier.Ice;
 			r.DrinkMilliDl = drinks ? w.DrinkMilliDl[cell] : 0;
@@ -227,6 +228,94 @@ namespace RimMandrake.FlowWorks
 			if (r.DrinkMilliDl > 0)
 				line += "; plants drink " + (r.DrinkMilliDl * pulsesPerDay / 1000f / DlPerCm).ToString("0.0#") + " cm/day";
 			return line;
+		}
+		/// <summary>A cell that dried forgets what wetted it, so water that later reaches it reads as its own source. Clears
+		/// every dry cell, every cell dried since the last pulse report (<see cref="State.Dried"/>, kept until a pulse flushes
+		/// it) and every cell the report says dried (a cell can dry and be wetted again inside one pulse). Call after the
+		/// pulse and before a dry map flushes its dried cells.</summary>
+		public static void Forget(State s, PulseReport rep, Cause[] cause)
+		{
+			if (cause == null) return;
+			int n = Math.Min(cause.Length, s.Dl.Length);
+			for (int c = 0; c < n; c++)
+				if (cause[c] != Cause.None && s.Dl[c] <= 0) cause[c] = Cause.None;
+			foreach (var (c, _) in s.Dried)
+				if (c < n) cause[c] = Cause.None;
+			if (rep != null)
+				foreach (var (c, _, to) in rep.TierChanged)
+					if (to == Tier.None && c < n) cause[c] = Cause.None;
+		}
+
+		/// <summary>The saved record of the sources: version 1, then (cell, cause) for each wet cell with a source. Null when
+		/// there is none (nothing is written).</summary>
+		public static byte[] CauseSave(State s, Cause[] cause)
+		{
+			if (cause == null) return null;
+			var keep = new List<int>();
+			int n = Math.Min(cause.Length, s.Dl.Length);
+			for (int c = 0; c < n; c++)
+				if (cause[c] != Cause.None && s.Dl[c] > 0) keep.Add(c);
+			if (keep.Count == 0) return null;
+			using (var ms = new System.IO.MemoryStream())
+			using (var bw = new System.IO.BinaryWriter(ms))
+			{
+				bw.Write(1); bw.Write(keep.Count);
+				foreach (int c in keep) { bw.Write(c); bw.Write((byte)cause[c]); }
+				bw.Flush();
+				return ms.ToArray();
+			}
+		}
+
+		/// <summary>The sources back from <see cref="CauseSave"/> for the loaded state. No record (a save from before the
+		/// film) or a damaged one gives no source anywhere (wet cells read "spilled"); a dry cell or an unknown value is
+		/// dropped.</summary>
+		public static Cause[] CauseLoad(byte[] data, State s)
+		{
+			int n = s.Dl.Length;
+			var r = new Cause[n];
+			if (data == null) return r;
+			try
+			{
+				using (var br = new System.IO.BinaryReader(new System.IO.MemoryStream(data)))
+				{
+					if (br.ReadInt32() != 1) return r;
+					int count = br.ReadInt32();
+					if (count < 0 || count > n) return new Cause[n];
+					for (int i = 0; i < count; i++)
+					{
+						int c = br.ReadInt32(); byte k = br.ReadByte();
+						if (c >= 0 && c < n && k >= (byte)Cause.Canal && k <= (byte)Cause.Spill && s.Dl[c] > 0) r[c] = (Cause)k;
+					}
+				}
+			}
+			catch (System.IO.EndOfStreamException)
+			{
+				return new Cause[n];
+			}
+			return r;
+		}
+
+		/// <summary>The cells whose paint changed since they were last drawn. A tier change is not the only change the
+		/// drawer shows: damp and wetter ground are both the Film tier, and the paint also moves with the depth inside it.
+		/// <paramref name="painted"/> holds the last drawn paint per cell, <paramref name="shown"/> the cells drawn as not
+		/// dry; <paramref name="dirty"/> gets every cell to redraw.</summary>
+		public static void Repaint(State s, World w, Params p, byte[] painted, List<int> shown, List<int> dirty)
+		{
+			dirty.Clear();
+			for (int i = shown.Count - 1; i >= 0; i--)
+			{
+				int c = shown[i];
+				byte now = (byte)PaintOf(s.Tiers[c], s.Dl[c], p.RetentionDl, w.SoakMilliDl[c] > 0);
+				if (now != painted[c]) { painted[c] = now; dirty.Add(c); }
+				if (now == (byte)Paint.None) { shown[i] = shown[shown.Count - 1]; shown.RemoveAt(shown.Count - 1); }
+			}
+			foreach (int c in s.Occ)
+			{
+				byte now = (byte)PaintOf(s.Tiers[c], s.Dl[c], p.RetentionDl, w.SoakMilliDl[c] > 0);
+				if (now == painted[c]) continue;
+				if (painted[c] == (byte)Paint.None) shown.Add(c);
+				painted[c] = now; dirty.Add(c);
+			}
 		}
 	}
 }

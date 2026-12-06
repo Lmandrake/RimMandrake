@@ -84,6 +84,7 @@ namespace RimMandrake.FlowWorks.SelfTest
 					return take;
 				}, Cause);
 				Pulse(S, W, P, R);
+				Forget(S, R, Cause); // as the component: what dried this pulse forgets its source
 				return r;
 			}
 
@@ -371,6 +372,96 @@ namespace RimMandrake.FlowWorks.SelfTest
 				Assert(old.LedgerCloses && old.Dl[1] == 200 && old.In[(int)Source.Canal] == 0 && old.Drunk == 0, "a version-2 save loads whole");
 			});
 
+			Case("Film_source_forgotten_when_dry", () =>
+			{
+				// regimes: the three soaking grounds (ground that does not soak takes no film, Holds); the cell dries by soak
+				// and evaporation inside a pulse, or by a dev drain between pulses; then a flood spills onto it
+				int read = 0, stale = 0;
+				foreach (int soak in new[] { Sand, Soil, Gravel })
+				{
+					foreach (bool taken in new[] { false, true })
+					{
+						var f = new Field(soak, 100000);
+						int cell = f.Idx(5, Field.Row + 1);
+						for (int t = 0; t < 5; t++) f.Step();
+						Assert(Read(f.S, f.W, f.P, cell, f.Cause).Cause == Cause.Canal, "the canal wetted it");
+						foreach (int c in f.Store.Keys.ToList()) f.Store[c] = 0; // the canal is drained
+						if (taken) PurgeConnected(f.S, cell, f.S.Dl[cell]); // a dev drain between pulses
+						for (int t = 0; t < 4 * (int)PulsesPerDay && f.S.Dl[cell] > 0; t++) f.Step();
+						Assert(f.S.Dl[cell] == 0, "it dried");
+						ResolveSpills(f.S, f.W, f.P, new[] { new SpillOffer { LipNearestFirst = new[] { cell }, AmountDl = 300, Fluid = Water, From = Source.Flood } });
+						read++;
+						if (Read(f.S, f.W, f.P, cell, f.Cause).Cause != Cause.Spill) stale++;
+					}
+				}
+				Say("flooded cells still read as canal-wetted after drying", stale, 0, read);
+				Assert(stale == 0, "a cell that dried forgets that a canal wetted it");
+			});
+
+			Case("Film_source_survives_reload", () =>
+			{
+				// a save and load of a wetted field: every wet cell keeps its source (canal, rain, spill)
+				var f = new Field(Soil, 100000);
+				f.RainRate = 1f;
+				for (int x = 0; x < 12; x++) f.Roof[f.Idx(x, Field.Row + 1)] = true; // canal-only next to the canal on one side
+				for (int t = 0; t < 10; t++) f.Step();
+				ResolveSpills(f.S, f.W, f.P, new[] { new SpillOffer { LipNearestFirst = new[] { f.Idx(11, 0) }, AmountDl = 300, Fluid = Water, From = Source.Flood } });
+				State b = Load(Save(f.S));
+				Cause[] back = CauseLoad(CauseSave(f.S, f.Cause), b);
+				int read = 0, lost = 0; var kinds = new HashSet<Cause>();
+				foreach (int c in WetCells(f.S))
+				{
+					Cause was = Read(f.S, f.W, f.P, c, f.Cause).Cause; kinds.Add(was);
+					read++;
+					if (Read(b, f.W, f.P, c, back).Cause != was) lost++;
+				}
+				Say("wet cells whose source changed over a reload", lost, 0, read);
+				Assert(kinds.Contains(Cause.Canal) && kinds.Contains(Cause.Rain) && kinds.Contains(Cause.Spill), "can-fail: all three sources are on the field");
+				Assert(lost == 0, "the source survives a reload");
+				Assert(CauseLoad(null, b).All(k => k == Cause.None) && CauseLoad(new byte[] { 1, 2, 3 }, b).All(k => k == Cause.None),
+					"an old save (no record) or a damaged record loads as no source, never a throw");
+			});
+
+			Case("Film_redraw_follows_paint", () =>
+			{
+				// the screen keeps each cell's last drawn paint; a cell is redrawn only when the component dirties it (tier
+				// changes, spill lips, and Repaint). Regimes: three soak rates and no soak, floods from damp to just under the
+				// sheet tier, a day of pulses as the flood soaks back to damp and dries
+				int read = 0, missed = 0, worstPulses = 0;
+				foreach (int soak in new[] { Sand, Soil, Gravel, 0 })
+				{
+					foreach (int flood in new[] { 50, 150, 250, 350, 390 })
+					{
+						var f = new Field(soak, 100000);
+						int n = f.S.Dl.Length;
+						var drawn = new Paint[n]; var painted = new byte[n]; var shown = new List<int>(); var dirty = new List<int>();
+						var stale = new int[n];
+						void Frame(IEnumerable<int> extra)
+						{
+							var set = new HashSet<int>(dirty);
+							foreach (var (c, _, _) in f.R.TierChanged) set.Add(c);
+							if (extra != null) foreach (int c in extra) set.Add(c);
+							foreach (int c in set) drawn[c] = PaintOf(f.S.Tiers[c], f.S.Dl[c], f.P.RetentionDl, f.W.SoakMilliDl[c] > 0);
+							for (int c = 0; c < n; c++)
+							{
+								read++;
+								Paint truth = PaintOf(f.S.Tiers[c], f.S.Dl[c], f.P.RetentionDl, f.W.SoakMilliDl[c] > 0);
+								if (truth != drawn[c]) { missed++; stale[c]++; worstPulses = Math.Max(worstPulses, stale[c]); } else stale[c] = 0;
+							}
+						}
+						for (int t = 0; t < 6; t++) { f.Step(); Repaint(f.S, f.W, f.P, painted, shown, dirty); Frame(null); }
+						int cell = f.Idx(5, Field.Row + 1);
+						ResolveSpills(f.S, f.W, f.P, new[] { new SpillOffer { LipNearestFirst = new[] { cell }, AmountDl = flood, Fluid = Water, From = Source.Flood } });
+						foreach (int c in f.Store.Keys.ToList()) f.Store[c] = 0;
+						f.Step(); Repaint(f.S, f.W, f.P, painted, shown, dirty); Frame(new[] { cell }); // the spill dirties its lip
+						for (int t = 0; t < 2 * (int)PulsesPerDay; t++) { f.Step(); Repaint(f.S, f.W, f.P, painted, shown, dirty); Frame(null); }
+					}
+				}
+				Say("cell-frames showing a paint the state no longer has", missed, 0, read);
+				Console.WriteLine("      longest stale run, pulses: " + worstPulses);
+				Assert(missed == 0, "every paint change inside a tier is redrawn the pulse it happens");
+			});
+
 			Case("Film_wired_and_switchable", () =>
 			{
 				string set = RiverSwitchFlipChecks.Src(Path.Combine("Sheet", "RM_SheetSettings.cs"));
@@ -389,6 +480,10 @@ namespace RimMandrake.FlowWorks.SelfTest
 				Pin(comp, @"RM_FilmMath\.DrinkMilliDl\(", "plants drink at the shipped rate");
 				Pin(comp, @"rep\.Drunk", "drunk water irrigates");
 				Pin(comp, @"RM_FilmMath\.Inspect\(", "the inspect text is the shipped one");
+				Pin(comp, @"RM_FilmMath\.Forget\(", "a cell that dries forgets its source");
+				Pin(comp, @"RM_FilmMath\.CauseSave\(state, filmCause\)", "the source is saved");
+				Pin(comp, @"RM_FilmMath\.CauseLoad\(", "and loaded");
+				Pin(comp, @"RM_FilmMath\.Repaint\([^;]*\); foreach \(int \w+ in filmDirty\) \{ map\.mapDrawer\.MapMeshDirty\(", "a paint change inside a tier redraws its cell");
 				Pin(draw, @"RM_FilmMath\.PaintOf\(|RM_FilmMath\.Read\(", "the picture comes from the same read");
 				// the shipping project lists its files (EnableDefaultCompileItems is false): a pure file it leaves out builds only here
 				Pin(RiverSwitchFlipChecks.Src("RimMandrake_FlowWorks.csproj"), @"<Compile Include=""RM_FilmMath\.cs"" />", "the mod ships the film decision");
