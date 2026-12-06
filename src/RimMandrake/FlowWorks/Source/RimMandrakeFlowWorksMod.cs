@@ -1302,10 +1302,10 @@ namespace RimMandrake.FlowWorks
               + "time you draw from it, and never revisited — so a lake cannot flicker between "
               + "limitless and limited. Off: every body is limited, including the ocean.");
 
-            list.CheckboxLabeled("Wet biomes have bottomless lakes", ref wetnessCutoffEnabled,
+            list.CheckboxLabeled("Large lakes in high rainfall stay bottomless", ref wetnessCutoffEnabled,
                 "Rivers and bodies running off the map never run dry. Any other lake is bottomless only when it is big "
-              + "enough for its biome's water table: about 600 squares in a wet biome, 5,000 in a temperate one, and "
-              + "never in a desert. Smaller lakes can be drained, and seep back from the ground. Off: the older rule "
+              + "enough for the map's rainfall and water table: about 600 squares in heavy rainfall, 5,000 in temperate "
+              + "rainfall, and never in arid ground. Smaller lakes can be drained, and seep back from the ground. Off: the older rule "
               + "below (touch the map edge and be big enough).");
 
             list.Gap();

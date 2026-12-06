@@ -4478,6 +4478,27 @@ def _fountain_liquids(S):
     S.row('FLQ_no_new_error_line', not errs, {'count': len(errs), 'lost': tap.lost}, unmeasured=tap.lost > 0)
 
 
+CONV_CLS = 'RimMandrake.FlowWorks.RM_ConversionProof'
+
+
+def _every_switch_off(S):
+    import validation_core as V
+    tap = V.tap_start(S.B)
+    S.ticks(60)
+    r = S.sc(CONV_CLS, 'ProofEverySwitchOff', '')
+    blind = not isinstance(r, str) or not r.startswith('SWITCHOFF')
+    flipped = None if blind else _num(r, 'flippedOff')
+    vfe_off = None if blind else _num(r, 'vfeOffOk')
+    work_off = None if blind else _num(r, 'workOffOk')
+    restored_ok = None if blind else _num(r, 'restoredOk')
+    S.ticks(60)
+    S.row('SWO_all_off_no_work', not blind and (flipped or 0) > 0 and vfe_off == 1 and work_off == 1,
+          {'read': r}, unmeasured=blind)
+    S.row('SWO_defaults_restored', not blind and restored_ok == 1, {'read': r}, unmeasured=blind)
+    errs = [e for e in tap.since() if str(e.get('Level', '')).lower() in ('error', 'exception')]
+    S.row('SWO_no_new_error_line', not errs, {'count': len(errs), 'lost': tap.lost}, unmeasured=tap.lost > 0)
+
+
 def _vacuous(v):
     """A read that cannot carry a verdict: nothing, a REFUSED reply, or every field empty/zero. Its row is UNMEASURED."""
     if v is None or (isinstance(v, str) and (not v.strip() or 'REFUSED' in v)):
@@ -5228,6 +5249,7 @@ scene_two_liquids_one_network = _run('scene_two_liquids_one_network', _two_liqui
 scene_network_panel = _run('scene_network_panel', _network_panel)
 scene_fountain_loop = _run('scene_fountain_loop', _fountain_loop)
 scene_fountain_liquids = _run('scene_fountain_liquids', _fountain_liquids)
+scene_every_switch_off = _run('scene_every_switch_off', _every_switch_off)
 STAGE3_SCENES = {f.__name__: f for f in (scene_fill_front, scene_one_surface, scene_source_pays, scene_pawn_height,
                  scene_hose_look, scene_trench_cover, scene_ice, scene_moat_raid, scene_moat_walkers,
                  scene_trench_cover_pawns, scene_islands_walker, scene_toss_flame, scene_wetting,
@@ -5239,7 +5261,7 @@ STAGE3_SCENES = {f.__name__: f for f in (scene_fill_front, scene_one_surface, sc
                  scene_dig_controls, scene_pool_intake_lift, scene_pour_spreads, scene_wet_sluice_face,
                  scene_hidden_body_sign, scene_steel_span_pawn, scene_works_rebuild_turn, scene_rain_fills_moat,
                  scene_swale_soaks, scene_pit_depth_look, scene_tank_gauges, scene_two_liquids_one_network,
-                 scene_network_panel, scene_fountain_loop, scene_fountain_liquids)}
+                 scene_network_panel, scene_fountain_loop, scene_fountain_liquids, scene_every_switch_off)}
 
 
 def _hole_prison_stage(B, snapshot, reload_snapshot, receipt, save_mid=None, load_mid=None):

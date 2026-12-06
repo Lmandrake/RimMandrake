@@ -363,6 +363,8 @@
     <Compile Include="LiquidPickerChecks.cs" />
     <Compile Include="FountainLoopChecks.cs" />
     <Compile Include="FountainLookChecks.cs" />
+    <Compile Include="..\RM_SwitchConversionMath.cs" />
+    <Compile Include="ConversionChecks.cs" />
     <Compile Include="..\RM_FloodReleaseMath.cs" />
     <Compile Include="FloodReleaseChecks.cs" />
     <Compile Include="..\Rivers\RM_RiverMath.cs" />

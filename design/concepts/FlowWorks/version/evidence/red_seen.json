@@ -155,6 +155,19 @@
   "rc": 1,
   "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
  },
+ "T_CONVERSION_OFFLINE": {
+  "at": "2026-12-06T15:28:05Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only Conversion*",
+  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "last": "CompRM_SmartSprinkler.cs must not gate on map biome (no InOurBiomes, BiomeInScope, BiomeDef, or RM_/RUT_/RSW_ prefixes)",
+  "patch": "diff --git a/src/RimMandrake/FlowWorks/Source/Sprinklers/CompRM_SmartSprinkler.cs b/src/RimMandrake/FlowWorks/Source/Sprinklers/CompRM_SmartSprinkler.cs\n--- a/src/RimMandrake/FlowWorks/Source/Sprinklers/CompRM_SmartSprinkler.cs\n+++ b/src/RimMandrake/FlowWorks/Source/Sprinklers/CompRM_SmartSprinkler.cs\n@@ -91,7 +91,7 @@\n \t\t/// the adapter switch, sprinkler switch, and adapted map \u2014 never by map biome.</summary>\n \t\tpublic static bool WaterRuleApplies(Map map)\n \t\t{\n-\t\t\treturn RM_SwitchConversionMath.VfeWaterRuleApplies(\n+\t\t\treturn map?.Biome != null && RM_SwitchConversionMath.VfeWaterRuleApplies(\n \t\t\t\tRM_SprinklerSettings.vfeSprinklerAdapterEnabled,\n \t\t\t\tRM_SprinklerSettings.sprinklersEnabled,\n \t\t\t\tmap != null);\n",
+  "patch_files": [
+   "src/RimMandrake/FlowWorks/Source/Sprinklers/CompRM_SmartSprinkler.cs"
+  ],
+  "patch_sha": "b15573a5769ca9c2",
+  "rc": 1,
+  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+ },
  "T_CONVERT": {
   "at": "2026-11-28T05:29:46Z",
   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only Converter*,Fuzz*,Gpt1016*,GptA*,P2*,Transfer*",

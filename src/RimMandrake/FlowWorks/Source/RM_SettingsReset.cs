@@ -44,5 +44,18 @@ namespace RimMandrake.FlowWorks
             var names = new List<string>(shipped.Keys);
             return Reset(t, shipped, names.ToArray());
         }
+
+        /// <summary>FlowWorks 0.2.0 feature_switches_plain_by_conditions: sets every mutable public static bool field on t to value.</summary>
+        public static int SetAllBools(Type t, bool value)
+        {
+            int n = 0;
+            foreach (FieldInfo f in t.GetFields(Flags))
+            {
+                if (f.IsLiteral || f.IsInitOnly || f.FieldType != typeof(bool)) continue;
+                f.SetValue(null, value);
+                n++;
+            }
+            return n;
+        }
     }
 }

@@ -165,7 +165,8 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Assert(op.ToString().Contains("VFE_Sprinkler") && op.ToString().Contains("CompProperties_RM_SmartSprinkler"), "adds our comp to VFE_Sprinkler");
                 string c = Src("Sprinklers/CompRM_SmartSprinkler.cs");
                 Assert(c.Contains("\"VFEF.VFEF_SprinklersManager\"") && c.Contains("\"BoostPlantAt\", new[] { typeof(IntVec3) }"), "OQ-S3: prefix target by name");
-                Assert(c.Contains("InOurBiomes(__instance?.map)") && c.Contains("return true;"), "OQ-S3: skipped only in our biomes");
+                Assert(c.Contains("WaterRuleApplies(__instance?.map)") && c.Contains("return true;"), "0.2.0 conversion: gated by water rule, not biome");
+                Assert(!c.Contains("InOurBiomes") && !c.Contains("BiomeInScope"), "can-fail: no biome check in VFE sprinkler adapter");
                 Assert(!c.Contains("using VFEF"), "can-fail: no compile reference to VFEF");
             });
 

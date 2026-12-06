@@ -23,9 +23,8 @@ namespace RimMandrake.FlowWorks.Sprinklers
 		private static MethodInfo boostTarget;
 		private static Type compType;
 		private static FieldInfo affectCellsField;
-		private static MethodInfo egBiomeInScope;
 
-		/// <summary>State read: VFE boosts skipped inside our biomes this session.</summary>
+		/// <summary>State read: VFE boosts skipped under the water rule this session.</summary>
 		public static int BoostsSkipped, BoostsPassed;
 		public static string SignatureProblem;
 
@@ -88,40 +87,21 @@ namespace RimMandrake.FlowWorks.Sprinklers
 			return null;
 		}
 
-		/// <summary>The water rule's scope (our biomes, OQ-S3): ExplosiveGrowth's own BiomeInScope when it is loaded (read
-		/// reflection-soft: no dependency), else a biome this project ships (packageId mandrake.*, or an RM_/RUT_/RSW_ def).</summary>
-		public static bool InOurBiomes(Map map)
+		/// <summary>FlowWorks 0.2.0 feature_switches_plain_by_conditions: the VFE water rule is decided by
+		/// the adapter switch, sprinkler switch, and adapted map — never by map biome.</summary>
+		public static bool WaterRuleApplies(Map map)
 		{
-			BiomeDef b = map?.Biome;
-			if (b == null) return false;
-			if (egBiomeInScope == null && !egTried)
-			{
-				egTried = true;
-				Type reg = AccessTools.TypeByName("RimMandrake.ExplosiveGrowth.RM_ExplosiveGrowthRegistry");
-				egBiomeInScope = reg == null ? null : AccessTools.Method(reg, "BiomeInScope", new[] { typeof(BiomeDef) });
-			}
-			if (egBiomeInScope != null)
-			{
-				try
-				{
-					return (bool)egBiomeInScope.Invoke(null, new object[] { b });
-				}
-				catch (Exception)
-				{
-					egBiomeInScope = null;
-				}
-			}
-			string pid = b.modContentPack?.PackageId ?? "";
-			return pid.StartsWith("mandrake.") || b.defName.StartsWith("RM_") || b.defName.StartsWith("RUT_") || b.defName.StartsWith("RSW_");
+			return RM_SwitchConversionMath.VfeWaterRuleApplies(
+				RM_SprinklerSettings.vfeSprinklerAdapterEnabled,
+				RM_SprinklerSettings.sprinklersEnabled,
+				map != null);
 		}
-
-		private static bool egTried;
 	}
 
-	/// <summary>OQ-S3 RULED: VFE's waterless +0.04 a day is removed only inside our biomes, while the adapter is on.</summary>
-	[PatchFeature("Sprinklers: VFE waterless boost removed in our biomes", typeof(RM_SprinklerSettings), "vfeSprinklerAdapterEnabled")]
+	/// <summary>FlowWorks 0.2.0: VFE's waterless +0.04 a day is removed whenever the adapter and water rule are on.</summary>
+	[PatchFeature("Sprinklers: VFE waterless boost removed while water rule applies", typeof(RM_SprinklerSettings), "vfeSprinklerAdapterEnabled")]
 	[HarmonyPatch]
-	internal static class Patch_VFEF_BoostPlantAt_OurBiomes
+	internal static class Patch_VFEF_BoostPlantAt_WaterRule
 	{
 		private static bool Prepare() => RM_SprinklerVFE.BoostTarget != null;
 
@@ -129,7 +109,7 @@ namespace RimMandrake.FlowWorks.Sprinklers
 
 		private static bool Prefix(MapComponent __instance)
 		{
-			if (!RM_SprinklerSettings.vfeSprinklerAdapterEnabled || !RM_SprinklerVFE.InOurBiomes(__instance?.map))
+			if (!RM_SprinklerVFE.WaterRuleApplies(__instance?.map))
 			{
 				RM_SprinklerVFE.BoostsPassed++;
 				return true;

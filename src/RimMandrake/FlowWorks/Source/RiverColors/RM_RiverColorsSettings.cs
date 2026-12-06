@@ -95,7 +95,7 @@ namespace RimMandrake.FlowWorks.RiverColors
 
             if (Group(list, "River colouring", new[] { "riverColorsEnabled" }))
             {
-                list.CheckboxLabeled("Colour rivers by biome", ref riverColorsEnabled,
+                list.CheckboxLabeled("Tint planet-map rivers by local water", ref riverColorsEnabled,
                     "On (default): planet-map rivers draw as blue-grey water, tinted only inside the biomes whose water "
                   + "is not clean: blood red in the Contagion, brackish in the Miasma, toxic green in the Wastes, "
                   + "verdigris in the Rust Cathedral. Off: rivers draw with the game's own single flat colour. The "

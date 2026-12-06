@@ -16,8 +16,8 @@ namespace RimMandrake.FlowWorks.Sprinklers
 		public static float sprinklerNativeRadius = RM_SprinklerKernel.NativeRadius;
 		/// <summary>OQ-S5 RULED on: acid/boiling spray hurts pawns in it; fuels leave flammable filth.</summary>
 		public static bool sprinklerNonWaterEffects = true;
-		/// <summary>OQ-S3 RULED: on = VFE's waterless boost removed inside our biomes and its head is a pipe consumer; off = VFE
-		/// exactly as shipped everywhere.</summary>
+		/// <summary>FlowWorks 0.2.0: on = VFE's waterless boost is removed while the water rule applies and its head is a pipe consumer; off = VFE
+		/// runs as shipped.</summary>
 		public static bool vfeSprinklerAdapterEnabled = true;
 		/// <summary>OQ-S4 RULED: the first VFE upgrade, the moisture (thirst) valve.</summary>
 		public static bool vfeThirstValve = true;
@@ -74,8 +74,8 @@ namespace RimMandrake.FlowWorks.Sprinklers
 			{
 				list.CheckboxLabeled("Vanilla Furniture Expanded - Farming sprinkler draws water from pipes", ref vfeSprinklerAdapterEnabled,
 					"Needs Vanilla Furniture Expanded - Farming. On: its sprinkler must touch a universal pipe with a working pump on "
-					+ "the network and pays for its water like ours; inside this project's own biomes its free daily growth boost "
-					+ "is removed (elsewhere VFE runs exactly as shipped). Off: VFE's sprinkler is exactly as shipped everywhere.");
+					+ "the network and pays for its water like ours; its free daily growth boost is removed while the water rule is on. "
+					+ "Off: VFE's sprinkler runs as shipped.");
 				list.CheckboxLabeled("  VFE sprinkler: moisture valve (water only squares that need it)", ref vfeThirstValve,
 					"Needs Vanilla Furniture Expanded - Farming. While powered, it waters only squares with a lit plant that is not "
 					+ "already wet from another source, nearest first, within a daily budget and above a reserve floor (its gizmos).");
