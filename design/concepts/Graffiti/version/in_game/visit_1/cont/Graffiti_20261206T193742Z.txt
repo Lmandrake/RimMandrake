@@ -1,0 +1,5 @@
+site_ready_spree_corridor PASS | bare beauty -0.6666667 / control -0.6666667
+spree_marks_the_corridor PASS | 3 marks, kinds ['RM_Graffiti_Glyph_Loyalist', 'RM_Graffiti_Mockery', 'RM_Graffiti_Tag_A']; beauty -0.6666667 -> -0.73333335
+skilled_piece_raises_beauty PASS | RM_Graffiti_CrossOut at (125, 131); beauty -0.73333335 -> -0.6333333
+walker_holds_ugly_and_fine_thoughts PASS | walker thoughts {'RM_Graffiti_UglyMark': -1.0, 'RM_Graffiti_Uplifted': 1.0, 'RM_Graffiti_Amused': 0.85, 'RM_Graffiti_EnjoyedIt': 2.0, 'RM_Graffiti_FineArt': 1.0}
+control_no_spree_only_the_piece FAIL | ExpectationFailed: control corridor's walker holds {'RM_Graffiti_UglyMark': -1.0, 'RM_Graffiti_Uplifted': 0.85, 'RM_Graffiti_Amused': 0.85, 'RM_Graffiti_FineArt': 1.3}: want only positive mark thoughts

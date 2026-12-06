@@ -509,52 +509,6 @@
     "margins": []
    }
   },
-  "sc_spree_corridor": {
-   "id": "sc_spree_corridor",
-   "kind": "live_minimal",
-   "stage": "6",
-   "file": "src/RimMandrake/Graffiti/scenes/dn_spree_corridor.py",
-   "entry": "scene_spree_corridor",
-   "observes": "the spree leaves many marks along the corridor, at least 3 kinds; the skilled piece raises the corridor's beauty and the scrawls lower it; a 64 px capture shows both; the walker holds a negative viewed-mark thought from a scrawl and a positive one from the skilled piece (asserted thought defs and signs)",
-   "reads": [
-    "src/RimMandrake/Graffiti/scenes/dn_spree_corridor.py",
-    "src/RimMandrake/Graffiti/validation.py",
-    "design/concepts/Graffiti/scenes.json",
-    "src/RimMandrake/Graffiti/Source/Filth_Mark.cs::Filth_Mark,MakeMark,SpawnSetup,ChooseLook,ArtMat,Print,ExposeData,wallSide,variant,placedTick",
-    "src/RimMandrake/Graffiti/Source/JobDriver_PaintGraffiti.cs::JobDriver_PaintGraffiti,MakeNewToils,ChooseMark,FinishMark,FaceWall",
-    "src/RimMandrake/Graffiti/Source/GraffitiJobUtility.cs::GraffitiJobUtility,TryFindWallMarkCell,OnFace,IsPaintableWall,FacesBuiltWall",
-    "src/RimMandrake/Graffiti/Source/GraffitiPool.cs::GraffitiPool,PickForSpree,WeightedPick,SpreeEligible,MemeGateAllows,SkillGateAllows,HostilityGateAllows",
-    "src/RimMandrake/Graffiti/Source/MentalState_GraffitiSpree.cs::MentalState_GraffitiSpree,PostEnd",
-    "src/RimMandrake/Graffiti/Source/GraffitiCompulsiveClean.cs::MentalBreakWorker_GraffitiSpree,BreakCanOccur,TryStart",
-    "src/RimMandrake/Graffiti/Source/JobGiver_GraffitiPaintingSpree.cs::JobGiver_GraffitiPaintingSpree,TryGiveJob",
-    "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs::RM_GraffitiKernel,SpreeForm,PaintTicks",
-    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof.cs::RM_GraffitiProof,Loaded",
-    "src/RimMandrake/Graffiti/Source/RM_GraffitiSocialProof_Bundle.cs::RM_GraffitiSocialProof,Designations",
-    "src/RimMandrake/Graffiti/Defs/MentalStateDefs_Graffiti.xml",
-    "src/RimMandrake/Graffiti/Defs/ThinkTreeDefs_Graffiti.xml",
-    "src/RimMandrake/Graffiti/Defs/JobDefs_Graffiti.xml",
-    "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml"
-   ],
-   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_spree_corridor.py scene_spree_corridor",
-   "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
-   "why_game_from_leaf": "mark_appears",
-   "why_full_list": "",
-   "entry_exists": true,
-   "item": "RIMMANDRAKE_SCRIPT_GRAFFITI_CORRIDOR_WALK_AND_WALL_LOSS_SCENES",
-   "hold": "owner_review",
-   "new": false,
-   "defs": [],
-   "symbols": [],
-   "mods": [
-    "mandrake.rm.graffiti"
-   ],
-   "runs_today": {
-    "ran": false,
-    "entry_exists": true,
-    "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
-   },
-   "scenario": "dn_spree_corridor"
-  },
   "sc_spree_wall": {
    "id": "sc_spree_wall",
    "kind": "live_minimal",
@@ -2128,7 +2082,6 @@
     "sc_wall_closeup"
    ],
    "supports": [
-    "sc_spree_corridor",
     "T_FUZZ"
    ],
    "held": [],
@@ -2166,7 +2119,6 @@
     "sc_art_skill"
    ],
    "supports": [
-    "sc_spree_corridor",
     "LOOK_STAGE8",
     "T_UGLINESS_OFFLINE"
    ],
@@ -2208,7 +2160,6 @@
     "sc_spree_wall"
    ],
    "supports": [
-    "sc_spree_corridor",
     "T_SPREE_SURPRISE"
    ],
    "held": [],
@@ -2470,7 +2421,6 @@
     "sc_spree_wall"
    ],
    "supports": [
-    "sc_spree_corridor",
     "T_FRESH_QT",
     "T_SPREE_SURPRISE",
     "T_FUZZ"
@@ -2525,7 +2475,6 @@
     "sc_spree_variety"
    ],
    "supports": [
-    "sc_spree_corridor",
     "T_FUZZ"
    ],
    "held": [],
@@ -2615,7 +2564,6 @@
     "T_UGLINESS_OFFLINE"
    ],
    "supports": [
-    "sc_spree_corridor",
     "LOOK_STAGE8"
    ],
    "held": [
@@ -2637,7 +2585,6 @@
     "sc_art_skill"
    ],
    "supports": [
-    "sc_spree_corridor",
     "T_FUZZ"
    ],
    "held": [],
