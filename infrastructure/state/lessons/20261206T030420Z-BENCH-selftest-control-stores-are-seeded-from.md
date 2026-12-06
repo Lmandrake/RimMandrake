@@ -1,0 +1,1 @@
+Selftest control stores are seeded from src/RimMandrake/rimflow/fixtures/settings, so a new switch reads its fixture value in every existing test. An old test that expects today's route must set the new switch off explicitly, or it goes red when the new path needs a reading that a test child cannot make.

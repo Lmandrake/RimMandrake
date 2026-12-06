@@ -5,5 +5,7 @@ The exception: the overlay (verified_pointer.lay) never overlays a path that the
 While an ops fix is not live on a runner clone, read ~/rm/tip-check/state.json new_reds and repair that red: one red holds every pipeline fix, not only its own.
 
 Dirty files in a runner clone that equal an older commit of themselves can be the overlay: read .git/rm-verified-overlay.json before you call them stale or flipped (RIMMANDRAKE_STOP_DISPATCH_CLONE_FLIPPING_FILES_TO_OLD_BYTES was filed on the overlay).
+
+The overlay also makes 'git diff HEAD' in ~/rm/dispatch show dozens of files as reversed recent landings (exact blobs of the pointer commit). That is the overlay, not a stale or broken tree; .git/rm-verified-overlay.json lists each path (2026-12-05: one run lost about an hour on the false theory).
 item: OPS_TESTQ_UNSTICK_ECPK_LZZW
 home: skills/using-rimflow/references/traps.md

@@ -1,0 +1,1 @@
+A new control-store declaration gets its own migration step (STEPS) and, when its key is not in the source file, an _OPTIONAL_SOURCE_DEFAULTS entry. A declaration added to a step that is already migrated makes every overlay_step reader of that step raise SettingMissing, and the census refuses a migrated key left in its source file.
