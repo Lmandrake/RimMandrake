@@ -223,11 +223,23 @@ def t_the_live_card_waits_for_a_landed_plan():
 def t_a_fast_add_row_waits_only_for_the_plan():
     r = Repo(good())
     open_states = dict(COMPLETE_STATES, offline_build=(RC.OPEN, "a fast add touched it"))
-    fast = RC.live_gate(r.root, MOD, check="sc_fast", fx_states=lambda m: open_states)
+    card_reads = []
+
+    def read_fast_cards(mod):
+        card_reads.append(mod)
+        return open_states
+
+    fast = RC.live_gate(r.root, MOD, check="sc_fast", fx_states=read_fast_cards)
     plain = RC.live_gate(r.root, MOD, check="sc_front", fx_states=lambda m: open_states)
-    noplan = RC.live_gate(Repo(None).root, MOD, check="sc_fast", fx_states=lambda m: open_states)
+    noplan = RC.live_gate(Repo(None).root, MOD, check="sc_fast", fx_states=read_fast_cards)
+    room_without_fast = ("room", "sc_room", *GOOD_SCEN[1][2:])
+    without_fast = Repo(page([GOOD_SCEN[0], room_without_fast], GOOD_MATRIX))
+    unplanned = RC.live_gate(without_fast.root, MOD, check="sc_fast", fx_states=read_fast_cards)
     return (fast["state"] == RC.GATE_OPEN and plain["state"] == RC.GATE_REFUSED
-            and noplan["state"] == RC.GATE_REFUSED), {"fast": fast, "plain": plain, "noplan": noplan}
+            and noplan["state"] == RC.GATE_REFUSED and unplanned["state"] == RC.GATE_REFUSED
+            and any("sc_fast is in no scenario" in w for w in unplanned["why"])
+            and not card_reads), {"fast": fast, "plain": plain, "noplan": noplan, "unplanned": unplanned,
+                                  "card_reads": card_reads}
 
 
 def _live_row(root, gate, test="sc_front"):
