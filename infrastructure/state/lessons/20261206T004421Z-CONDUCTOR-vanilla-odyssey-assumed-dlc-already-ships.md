@@ -1,0 +1,2 @@
+Vanilla Odyssey (an assumed DLC) already ships animal work orders: TrainableDef Dig (only the megavole has it; it mines rock designated for mining, slowly) and TrainableDef AttackTarget (a click order at one target). Before designing an animal job or click order, read these in RimSage (Defs/Odyssey/ThingDefs_Races/Races_Animal.xml, StatPart_Trainable, Pawn_PlayerSettings) and opt into them rather than build a second system.
+home: skills/rimworld-modding/SKILL.md
