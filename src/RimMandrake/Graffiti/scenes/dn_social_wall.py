@@ -185,7 +185,7 @@ def scene_mockery(t):
         # His walk, 2026-12-06 (RIMMANDRAKE_FIX_GRAFFITI_INSULT_SHOWS_NO_OFFENSE_AT_HIS_WALK): "I Drafted a colonist next to a mark that
         # should offend him, and I did not see any offense. I released him, and still did not see any offense." The subject stays held
         # drafted; the friend is released (undrafted, an ordered Wait at its spot). Within the day of their first reading each stands in
-        # sight of the mockery; each must show the hurt again (a line over them: the trace 'stung again', read with its drafted flag) once
+        # sight of the mockery; each must show the hurt again (a text mote over the pawn, with its draft status read from the trace) once
         # the sting clock (RM_GraffitiKernel.StingTicks, 2500) from the first reading has run, and the Social log holds that reader's line
         # of the hurt. FAIL: no sting from one of them in 4000 ticks
         # (the parent build: a look within the day of a reading gave Nothing; live on his walk save, exp2 of the item).
@@ -196,16 +196,34 @@ def scene_mockery(t):
             t.bridge_call("jawa/set_draft", pawnId=fid, drafted=False)
             fx, fz = _pos_of(t, friend)
             t.bridge_call("jawa/ordered_job", pawnId=fid, jobDef="Wait", targetAX=fx, targetAZ=fz, waitTicks=0, timeoutSeconds=25)
-            stung, drafted_at = {}, {}
-            for _ in range(16):
-                t.wait_ticks(250)
+            spots = {subject: _pos_of(t, subject), friend: (fx, fz)}
+            if any(None in pos for pos in spots.values()):
+                raise ExpectationFailed("SITE: cannot locate the mockery's viewers: %s" % spots)
+            repeat_text = {subject: "That's still up there?!", friend: "That's still up, about %s." % subject}
+            stung, drafted_at, shown = {}, {}, set()
+            # Mote_Text ages in real time. Use short advances and read the live overlay in the same poll as its trace event.
+            for _ in range(40):
+                t.wait_ticks(100)
                 new, _, _ = _story(t, acc)
+                readers = set()
                 for ln in new:
                     m = _STUNG.match(ln)
                     if m and (int(m.group(3)), int(m.group(4))) == tuple(mock_at) and m.group(1) in (subject, friend):
                         stung.setdefault(m.group(1), m.group(5))
                         drafted_at.setdefault(m.group(1), m.group(6) is not None)
-                if subject in stung and friend in stung:
+                        readers.add(m.group(1))
+                if readers - shown:
+                    motes = t.bridge_call("jawa/thing_read", defName="Mote_Text", members="text") or {}
+                    if not motes.get("success") or motes.get("truncated") or "rows" not in motes:
+                        raise ExpectationFailed("UNMEASURED: could not read the map's text motes: %r" % motes)
+                    for nick in readers - shown:
+                        px, pz = spots[nick]
+                        # The game spawns the text slightly north of the pawn's draw position.
+                        if any(row.get("values", {}).get("text") == repeat_text[nick]
+                               and abs(row["x"] - px) <= 1 and abs(row["z"] - pz) <= 2
+                               for row in motes["rows"]):
+                            shown.add(nick)
+                if subject in shown and friend in shown:
                     break
             log, _ = _static(t, SOCIAL_PROOF, "PlayLog", "40")
             fpos = _pos_of(t, friend)
@@ -213,9 +231,12 @@ def scene_mockery(t):
             # 'saw what ... painted about'), or a sting's on a later day or after a load ('... again'); a sting the same day logs nothing more
             seen_log = {n: [ln for ln in log.splitlines() if ln.split(": ", 1)[-1].startswith(n + " ") and painter in ln.split(": ", 1)[-1]]
                         for n in (subject, friend)}
-            t._current.detail = "stung %s drafted %s; log %s; friend at %s" % (stung, drafted_at, seen_log, fpos)
+            t._current.detail = "stung %s drafted %s; text motes %s; log %s; friend at %s" % (stung, drafted_at, sorted(shown), seen_log, fpos)
             if fpos[0] is None or abs(fpos[0] - fx) > 2 or abs(fpos[1] - fz) > 2:
                 raise ExpectationFailed("SITE: the released friend left its spot (%s, %s) -> %s: not in sight of the mockery" % (fx, fz, fpos))
+            missing = sorted(set(repeat_text) - shown)
+            if missing:
+                raise ExpectationFailed("no repeat offense text mote over %s (sting trace %s)" % (missing, stung))
             want = {subject: ("Humiliated", True), friend: ("FriendDefends", False)}
             bad = [n for n, (react, dr) in want.items() if stung.get(n) != react or drafted_at.get(n) is not dr or not seen_log[n]]
             if bad:

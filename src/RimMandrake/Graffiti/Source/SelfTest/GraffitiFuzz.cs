@@ -503,6 +503,8 @@ namespace RimMandrake.Graffiti.SelfTest
                     float life = r.Next(2) == 0 ? roofed : open;
                     float early = life * 0.6f * (float)r.NextDouble() * 0.999f;
                     Check(fade(0f, life) == 0f && fade(early, life) == 0f, $"alpha 1 before 60% of its life ({form} craft {craft}: fade at {early:F3} of {life:F3} days is {fade(early, life)})");
+                    float midFade = fade(life * 0.8f, life);
+                    Check(midFade > 0f && midFade < 1f, $"a mark fades before it goes ({form} craft {craft}: fade at 80% is {midFade})");
                     float end = fade(life, life), after = fade(life * (1.01f + (float)r.NextDouble()), life);
                     Check(end == 1f && step(end) == 4, $"alpha 0 at its end ({form} craft {craft}: fade {end}, step {step(end)})");
                     Check(after == 1f && step(after) == 4, $"gone stays gone after its end (fade {after})");
@@ -538,6 +540,7 @@ namespace RimMandrake.Graffiti.SelfTest
                 ("a paste ignores its roof", (fo, c, o, i) => days(fo, c, o || fo == GraffitiForm.Paste, i), fade),
                 ("a legendary hand ignores its roof", (fo, c, o, i) => days(fo, c, o || c == RM_GraffitiKernel.Legendary, i), fade),
                 ("fade shows from 50%", days, (a, li) => li <= 0f ? 0f : Clamp01((a / li - 0.5f) / 0.5f)),
+                ("disappears without fading", days, (a, li) => a < li ? 0f : 1f),
                 ("never quite gone", days, (a, li) => Math.Min(fade(a, li), 0.9f)),
                 ("comes back after its end", days, (a, li) => a > li * 1.2f ? 0.5f : fade(a, li)),
             };
