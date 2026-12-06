@@ -1,0 +1,130 @@
+{
+ "PekoPeko_f": {
+  "title": "Female peko-peko redrawn: A pale blue, B deep indigo. Same wingbeat as the male.",
+  "order": [
+   "canon",
+   "male",
+   "playzoom",
+   "grounded",
+   "flight_east",
+   "flight_south",
+   "flight_north"
+  ],
+  "rows": {
+   "canon": {
+    "heading": "Canon (it shows no difference between the sexes)",
+    "per_line": 3,
+    "pictures": {
+     "wookieepedia_infobox.jpg": {
+      "mark": "now",
+      "label": "canon: the model"
+     },
+     "wookieepedia_fieldguide.jpg": {
+      "mark": "now",
+      "label": "canon: field guide"
+     },
+     "wookieepedia_battlefront2_painting.jpg": {
+      "mark": "now",
+      "label": "canon: painting"
+     }
+    },
+    "show_now": true
+   },
+   "male": {
+    "heading": "The male you accepted today",
+    "per_line": 1,
+    "pictures": {
+     "PekoPeko_f_male_now.png": {
+      "mark": "now",
+      "label": "male: side, front, rear"
+     }
+    },
+    "show_now": true
+   },
+   "playzoom": {
+    "heading": "Play zoom, enlarged 3 times",
+    "per_line": 1,
+    "pictures": {
+     "PekoPeko_f_playzoom_now.png": {
+      "mark": "now",
+      "label": "male, female A, female B"
+     }
+    },
+    "show_now": true,
+    "notes": "Her differences are my choice: paler or deeper colour, smaller beak bulb and throat pouch, fewer tail stalks, short tail points."
+   },
+   "grounded": {
+    "heading": "Female on the ground: side, front, rear",
+    "per_line": 1,
+    "pictures": {
+     "PekoPeko_f_grounded_now.png": {
+      "mark": "now",
+      "label": "ships today (the old feathered bird)"
+     },
+     "PekoPeko_f_grounded_A.png": {
+      "mark": "A",
+      "label": "pale blue"
+     },
+     "PekoPeko_f_grounded_B.png": {
+      "mark": "B",
+      "label": "deep indigo"
+     }
+    }
+   },
+   "flight_east": {
+    "heading": "Female wingbeat, side view (frames 1 to 4)",
+    "per_line": 1,
+    "pictures": {
+     "PekoPeko_f_flight_east_now.png": {
+      "mark": "now",
+      "label": "ships today (the old feathered bird)"
+     },
+     "PekoPeko_f_flight_east_A.png": {
+      "mark": "A",
+      "label": "pale blue"
+     },
+     "PekoPeko_f_flight_east_B.png": {
+      "mark": "B",
+      "label": "deep indigo"
+     }
+    }
+   },
+   "flight_south": {
+    "heading": "Female wingbeat, front view (frames 1 to 4)",
+    "per_line": 1,
+    "pictures": {
+     "PekoPeko_f_flight_south_now.png": {
+      "mark": "now",
+      "label": "ships today (the old feathered bird)"
+     },
+     "PekoPeko_f_flight_south_A.png": {
+      "mark": "A",
+      "label": "pale blue"
+     },
+     "PekoPeko_f_flight_south_B.png": {
+      "mark": "B",
+      "label": "deep indigo"
+     }
+    }
+   },
+   "flight_north": {
+    "heading": "Female wingbeat, rear view (frames 1 to 4)",
+    "per_line": 1,
+    "pictures": {
+     "PekoPeko_f_flight_north_now.png": {
+      "mark": "now",
+      "label": "ships today (the old feathered bird)"
+     },
+     "PekoPeko_f_flight_north_A.png": {
+      "mark": "A",
+      "label": "pale blue"
+     },
+     "PekoPeko_f_flight_north_B.png": {
+      "mark": "B",
+      "label": "deep indigo"
+     }
+    }
+   }
+  }
+ }
+}

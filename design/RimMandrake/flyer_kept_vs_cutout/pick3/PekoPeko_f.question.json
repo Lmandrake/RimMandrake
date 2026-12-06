@@ -1,0 +1,27 @@
+{
+ "key": "flyer_canon_redraw_round3",
+ "label": "Female peko-peko: new redraw, two colourings",
+ "options": [
+  [
+   "A",
+   "Take A, pale blue"
+  ],
+  [
+   "B",
+   "Take B, deep indigo"
+  ],
+  [
+   "keep",
+   "Keep what ships"
+  ]
+ ],
+ "rows": {
+  "canon": {},
+  "male": {},
+  "playzoom": {},
+  "grounded": {},
+  "flight_east": {},
+  "flight_south": {},
+  "flight_north": {}
+ }
+}

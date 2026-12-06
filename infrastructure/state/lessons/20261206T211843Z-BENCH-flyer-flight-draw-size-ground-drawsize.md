@@ -1,0 +1,2 @@
+Flyer flight draw size: ground drawSize x flight canvas / ground canvas keeps the body size at take-off ONLY when the flight master draws the body at the ground picture's pixel scale. A separately rendered wings-open master draws it smaller (Convor about 1/2, PekoPeko about 3/5), so compare eye spacing or head width of the two pictures before you set the number.
+item: RIMMANDRAKE_REDRAW_FLYERS_FROM_CANON_CONVOR_MORE_ALIEN

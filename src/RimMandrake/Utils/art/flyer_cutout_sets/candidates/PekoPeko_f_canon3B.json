@@ -1,0 +1,352 @@
+{
+ "set": "PekoPeko_f_canon3B",
+ "folder": "src/RimStarWars/SWBestiary/Textures/swanimals/PekoPeko",
+ "prefix": "PekoPeko_f_Flying_",
+ "note": "RIMMANDRAKE_REDRAW_FLYERS_FROM_CANON_CONVOR_MORE_ALIEN round 3 (2026-12-06): the peko-peko female, option B (deep indigo-sapphire). The male round 2 beat (same hinges and poses) on the female's own body layers and recoloured wing layers in design/RimMandrake/flyer_kept_vs_cutout/round3/PekoPeko_f/B/layers/. Candidate for his pick; nothing installed.",
+ "facings": {
+  "east": {
+   "master": 1,
+   "order": "over",
+   "falloff": 0,
+   "area": true,
+   "source": {
+    "path": "design/RimMandrake/flyer_kept_vs_cutout/round3/PekoPeko_f/B/layers/east_body.png",
+    "rev": null,
+    "pad": 0
+   },
+   "protect": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      536,
+      0
+     ],
+     [
+      536,
+      536
+     ],
+     [
+      0,
+      536
+     ]
+    ]
+   ],
+   "wings": [
+    {
+     "wing_src": {
+      "path": "design/RimMandrake/flyer_kept_vs_cutout/round3/PekoPeko_f/B/layers/east_wing.png",
+      "rev": null,
+      "pad": 0
+     },
+     "poly": [
+      [
+       0,
+       0
+      ],
+      [
+       536,
+       0
+      ],
+      [
+       536,
+       536
+      ],
+      [
+       0,
+       536
+      ]
+     ],
+     "hinge": [
+      312,
+      284
+     ],
+     "sign": 1,
+     "order": "over",
+     "poses": [
+      [
+       0,
+       1.0,
+       1.0
+      ],
+      [
+       24,
+       0.97,
+       0.72
+      ],
+      [
+       45,
+       0.95,
+       0.2
+      ],
+      [
+       -4,
+       0.93,
+       -0.9
+      ]
+     ]
+    }
+   ]
+  },
+  "south": {
+   "master": 1,
+   "order": "under",
+   "falloff": 0,
+   "area": true,
+   "source": {
+    "path": "design/RimMandrake/flyer_kept_vs_cutout/round3/PekoPeko_f/B/layers/south_body.png",
+    "rev": null,
+    "pad": 0
+   },
+   "protect": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      536,
+      0
+     ],
+     [
+      536,
+      536
+     ],
+     [
+      0,
+      536
+     ]
+    ]
+   ],
+   "wings": [
+    {
+     "wing_src": {
+      "path": "design/RimMandrake/flyer_kept_vs_cutout/round3/PekoPeko_f/B/layers/south_wingL.png",
+      "rev": null,
+      "pad": 0
+     },
+     "poly": [
+      [
+       0,
+       0
+      ],
+      [
+       536,
+       0
+      ],
+      [
+       536,
+       536
+      ],
+      [
+       0,
+       536
+      ]
+     ],
+     "hinge": [
+      232,
+      194
+     ],
+     "sign": -1,
+     "poses": [
+      [
+       48,
+       0.95
+      ],
+      [
+       22,
+       1.0
+      ],
+      [
+       -12,
+       1.0
+      ],
+      [
+       -48,
+       0.95
+      ]
+     ]
+    },
+    {
+     "wing_src": {
+      "path": "design/RimMandrake/flyer_kept_vs_cutout/round3/PekoPeko_f/B/layers/south_wingR.png",
+      "rev": null,
+      "pad": 0
+     },
+     "poly": [
+      [
+       0,
+       0
+      ],
+      [
+       536,
+       0
+      ],
+      [
+       536,
+       536
+      ],
+      [
+       0,
+       536
+      ]
+     ],
+     "hinge": [
+      304,
+      194
+     ],
+     "sign": 1,
+     "poses": [
+      [
+       48,
+       0.95
+      ],
+      [
+       22,
+       1.0
+      ],
+      [
+       -12,
+       1.0
+      ],
+      [
+       -48,
+       0.95
+      ]
+     ]
+    }
+   ]
+  },
+  "north": {
+   "master": 1,
+   "order": "under",
+   "falloff": 0,
+   "area": true,
+   "source": {
+    "path": "design/RimMandrake/flyer_kept_vs_cutout/round3/PekoPeko_f/B/layers/north_body.png",
+    "rev": null,
+    "pad": 0
+   },
+   "protect": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      536,
+      0
+     ],
+     [
+      536,
+      536
+     ],
+     [
+      0,
+      536
+     ]
+    ]
+   ],
+   "wings": [
+    {
+     "wing_src": {
+      "path": "design/RimMandrake/flyer_kept_vs_cutout/round3/PekoPeko_f/B/layers/north_wingL.png",
+      "rev": null,
+      "pad": 0
+     },
+     "poly": [
+      [
+       0,
+       0
+      ],
+      [
+       536,
+       0
+      ],
+      [
+       536,
+       536
+      ],
+      [
+       0,
+       536
+      ]
+     ],
+     "hinge": [
+      234,
+      184
+     ],
+     "sign": -1,
+     "poses": [
+      [
+       48,
+       0.95
+      ],
+      [
+       22,
+       1.0
+      ],
+      [
+       -12,
+       1.0
+      ],
+      [
+       -48,
+       0.95
+      ]
+     ]
+    },
+    {
+     "wing_src": {
+      "path": "design/RimMandrake/flyer_kept_vs_cutout/round3/PekoPeko_f/B/layers/north_wingR.png",
+      "rev": null,
+      "pad": 0
+     },
+     "poly": [
+      [
+       0,
+       0
+      ],
+      [
+       536,
+       0
+      ],
+      [
+       536,
+       536
+      ],
+      [
+       0,
+       536
+      ]
+     ],
+     "hinge": [
+      302,
+      184
+     ],
+     "sign": 1,
+     "poses": [
+      [
+       48,
+       0.95
+      ],
+      [
+       22,
+       1.0
+      ],
+      [
+       -12,
+       1.0
+      ],
+      [
+       -48,
+       0.95
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

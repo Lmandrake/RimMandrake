@@ -1,0 +1,1027 @@
+{
+ "judge_model": "claude-opus-5-5",
+ "brief": "design/RimMandrake/art_judge_brief.md@b3b99b07d3",
+ "subject": "RSW_PekoPeko female (PekoPeko_f): round 3, candidates A (pale blue) and B (deep indigo)",
+ "acceptance": "design/RimMandrake/flyer_kept_vs_cutout/canon_check.md, Round 3",
+ "pictures_note": "picture names are the judge's packet names; flight strips are built from candidates/PekoPeko_f_canon3{A,B}.json",
+ "note": "Look 1: all 12 kept, with polish on the flight tail notch and on dark specks in A. The maker fixed both; a second fresh judge looked at the 9 changed pictures and kept all 9.",
+ "looks": [
+  {
+   "look": 1,
+   "scope": "12 pictures",
+   "inputs_note": "canon pictures given (3); male sibling keep given; truescale and playzoom given; E3 does not apply (owner's 'redraw female peko-peko' releases the old female keep, per README). Raw flight alpha not given: flight B3/D4 judged on the composites.",
+   "verdicts": [
+    {
+     "picture": "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_east_alpha.png",
+     "sha256_12": "d88e54a8e467",
+     "facing": "east",
+     "kind": "ground",
+     "verdict": "KEEP-AS-OPTION",
+     "notes": "P1 yes: striped grooved jaws end in a dark-brown bulb hooking down to a small upturned point, smaller than the male's; no crest. P2 yes: thick wrinkled arm along the wing's leading edge, as the male. P3 yes: smooth membrane, cream rim, 3 separate hooked claws on the leading edge. P4 yes: one pale hard spine along a broad membrane sheet; 4 stalks (2 per side). P5 yes: a clear V notch where the spine ends, two short points. P6 yes: flat diamond sheets, gold rim, on thin gold stalks. P7 yes: blue skin, eye on a raised bump on top of the skull, yellow throat pouch (a narrow crescent, much smaller than the male's ball). B1/B2/B3 n/a (ground). A1 canon features all present; B3 (brief) same drawing, scale and painterly style as the accepted male; C2 body same size as male (alpha bbox x61-501 vs male 7-505: only the shorter tail differs); D4 real alpha, 1 component, transparent corners. Colour: pale powder blue, clearly apart from the ground (B2 no grey mud); lighter than canon slate-blue but palettes are options (B5)."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_south_alpha.png",
+     "sha256_12": "a7968b8f205f",
+     "facing": "south",
+     "kind": "ground",
+     "verdict": "KEEP-AS-OPTION",
+     "notes": "P1 yes: bulb seen head-on, dark-brown, hooked tip curling up; no crest. P2 yes: bulging shoulders and forearms. P3 yes: membrane drapes with cream rim, 2 claws per side visible (same as male south). P4 yes as far as a front view shows: only tail-stalk tips peek out at the sides, spine tip visible between the feet. P5 n/a (front). P6 yes: small diamonds on gold stalks at both sides. P7 yes: two raised eyes on top bumps facing camera, yellow pouch behind the bulb (smaller than male's). C1 south faces camera. C2 same size and pose as male south. D4 alpha clean, 1 component. Colour: pale powder blue, clearly apart from the ground (B2 no grey mud); lighter than canon slate-blue but palettes are options (B5)."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_north_alpha.png",
+     "sha256_12": "9a47b6c4b609",
+     "facing": "north",
+     "kind": "ground",
+     "verdict": "KEEP-AS-OPTION",
+     "notes": "P1 n/a (rear; no face drawn, C1 yes). P2 yes: muscular shoulders and arms seen from behind. P3 yes: membrane with cream rim, 3 claws per side on the leading edge. P4 yes: broad sheet with one pale hard spine down its whole length; 4 stalks. P5 yes: V notch at the tail end with two short points. P6 yes: diamond sheets on gold stalks. P7 partial by view: blue, yellow pouch edge peeks at neck sides as on male; eye n/a. C1 rear, no face. C2 matches male north. D4 alpha clean, 1 component. Colour: pale powder blue, clearly apart from the ground (B2 no grey mud); lighter than canon slate-blue but palettes are options (B5)."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_east.png",
+     "sha256_12": "38f142ab001f",
+     "facing": "east",
+     "kind": "flight",
+     "verdict": "KEEP-AS-OPTION",
+     "notes": "Frames 1-4 viewed one at a time, wing roots, head and tail end zoomed (crops/femaleA_east_root.png, crops/east_flight_tail.png). P1 yes (smaller bulb, hooked tip). P2 yes (arm along the leading edge, frames 1,2,4). P3 yes: 5 separate claws on frame 1, membrane with cream rim. P4 yes: one spine, 4 stalks. P5 yes but shallow: concave end with two short gold points (see polish). P6 yes. P7 yes (eye on bump, small yellow throat). B1 yes: wing top y=106 (F1) -> 175 (F2) -> edge-on (F3) -> wing bottom y=437 below the body (F4) - the male's beat. B2 yes, measured: beak tip (514,269) and tail tip (54,297) identical on all 4 frames; eye level. B3 yes: wing root attached on every frame, no gap or loose piece; the 1 px light cut seam at the root is the same as on the accepted male. C5/C5a: whole-body flip-book; no wing breaks into specks edge-on on F3. Raw flight alpha not given; judged on the ground-colour composite. Colour: pale powder blue, clearly apart from the ground (B2 no grey mud); lighter than canon slate-blue but palettes are options (B5)."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_south.png",
+     "sha256_12": "f43e3ca2084f",
+     "facing": "south",
+     "kind": "flight",
+     "verdict": "KEEP-AS-OPTION",
+     "notes": "Frames 1-4 one at a time (crops/femaleA_south_root.png, crops/tailend_ns.png). P1 yes (bulb head-on, hooked tip). P2 yes (bulging shoulders/forearms). P3 yes: 3 claws per wing, cream rim. P4 yes: one spine, 2 stalks per side. P5 yes: V notch with short pale points at the tail end. P6 yes. P7 yes: raised eyes, yellow pouch crescent. B1 yes: wings up (F1) -> level (F2,F3) -> down below the shoulders (F4), the male's beat (bbox widths identical to male). B2 yes, measured: centre column rows 93-422 on all frames. B3 yes: no gap, no loose piece; head top intact on every frame. Colour: pale powder blue, clearly apart from the ground (B2 no grey mud); lighter than canon slate-blue but palettes are options (B5)."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_north.png",
+     "sha256_12": "fb858b3e8650",
+     "facing": "north",
+     "kind": "flight",
+     "verdict": "KEEP-AS-OPTION",
+     "notes": "Frames 1-4 one at a time (crops/femaleA_north_root.png, crops/north_root_4x.png, crops/tailend_ns.png). P1 n/a (rear; no face, C1 yes). P2 yes. P3 yes: 3 claws per wing, cream rim. P4 yes: one spine down the whole tail, 2 stalks per side. P5 yes but shallow: rounded fishtail notch (see polish). P6 yes (small). P7 blue yes; yellow pouch edges peek at neck sides as on male. B1 yes: up (F1) -> level (F2,F3) -> down (F4), the male's beat. B2 yes, measured: centre rows 76-433 on all frames. B3 yes: wings attached; the thin light seam at the wing root is the same as on the accepted male; no floating piece. Colour: pale powder blue, clearly apart from the ground (B2 no grey mud); lighter than canon slate-blue but palettes are options (B5)."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_ground_east_alpha.png",
+     "sha256_12": "ef53826dff51",
+     "facing": "east",
+     "kind": "ground",
+     "verdict": "KEEP-AS-OPTION",
+     "notes": "P1 yes: striped grooved jaws end in a dark-brown bulb hooking down to a small upturned point, smaller than the male's; no crest. P2 yes: thick wrinkled arm along the wing's leading edge, as the male. P3 yes: smooth membrane, cream rim, 3 separate hooked claws on the leading edge. P4 yes: one pale hard spine along a broad membrane sheet; 4 stalks (2 per side). P5 yes: a clear V notch where the spine ends, two short points. P6 yes: flat diamond sheets, gold rim, on thin gold stalks. P7 yes: blue skin, eye on a raised bump on top of the skull, yellow throat pouch (a narrow crescent, much smaller than the male's ball). B1/B2/B3 n/a (ground). A1 canon features all present; B3 (brief) same drawing, scale and painterly style as the accepted male; C2 body same size as male (alpha bbox x61-501 vs male 7-505: only the shorter tail differs); D4 real alpha, 1 component, transparent corners. Colour: deep indigo-sapphire (the Legends feather colour), clearly apart from the ground (B2 no grey mud)."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_ground_south_alpha.png",
+     "sha256_12": "60d0a7fe40f0",
+     "facing": "south",
+     "kind": "ground",
+     "verdict": "KEEP-AS-OPTION",
+     "notes": "P1 yes: bulb seen head-on, dark-brown, hooked tip curling up; no crest. P2 yes: bulging shoulders and forearms. P3 yes: membrane drapes with cream rim, 2 claws per side visible (same as male south). P4 yes as far as a front view shows: only tail-stalk tips peek out at the sides, spine tip visible between the feet. P5 n/a (front). P6 yes: small diamonds on gold stalks at both sides. P7 yes: two raised eyes on top bumps facing camera, yellow pouch behind the bulb (smaller than male's). C1 south faces camera. C2 same size and pose as male south. D4 alpha clean, 1 component. Colour: deep indigo-sapphire (the Legends feather colour), clearly apart from the ground (B2 no grey mud)."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_ground_north_alpha.png",
+     "sha256_12": "753c2ae7e455",
+     "facing": "north",
+     "kind": "ground",
+     "verdict": "KEEP-AS-OPTION",
+     "notes": "P1 n/a (rear; no face drawn, C1 yes). P2 yes: muscular shoulders and arms seen from behind. P3 yes: membrane with cream rim, 3 claws per side on the leading edge. P4 yes: broad sheet with one pale hard spine down its whole length; 4 stalks. P5 yes: V notch at the tail end with two short points. P6 yes: diamond sheets on gold stalks. P7 partial by view: blue, yellow pouch edge peeks at neck sides as on male; eye n/a. C1 rear, no face. C2 matches male north. D4 alpha clean, 1 component. Colour: deep indigo-sapphire (the Legends feather colour), clearly apart from the ground (B2 no grey mud)."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_east.png",
+     "sha256_12": "61e420558ee0",
+     "facing": "east",
+     "kind": "flight",
+     "verdict": "KEEP-AS-OPTION",
+     "notes": "Frames 1-4 viewed one at a time, wing roots, head and tail end zoomed (crops/femaleB_east_root.png, crops/east_flight_tail.png). P1 yes (smaller bulb, hooked tip). P2 yes (arm along the leading edge, frames 1,2,4). P3 yes: 5 separate claws on frame 1, membrane with cream rim. P4 yes: one spine, 4 stalks. P5 yes but shallow: concave end with two short gold points (see polish). P6 yes. P7 yes (eye on bump, small yellow throat). B1 yes: wing top y=106 (F1) -> 175 (F2) -> edge-on (F3) -> wing bottom y=437 below the body (F4) - the male's beat. B2 yes, measured: beak tip (514,269) and tail tip (54,297) identical on all 4 frames; eye level. B3 yes: wing root attached on every frame, no gap or loose piece; the 1 px light cut seam at the root is the same as on the accepted male. C5/C5a: whole-body flip-book; no wing breaks into specks edge-on on F3. Raw flight alpha not given; judged on the ground-colour composite. Colour: deep indigo-sapphire (the Legends feather colour), clearly apart from the ground (B2 no grey mud)."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_south.png",
+     "sha256_12": "9342813e6ec8",
+     "facing": "south",
+     "kind": "flight",
+     "verdict": "KEEP-AS-OPTION",
+     "notes": "Frames 1-4 one at a time (crops/femaleB_south_root.png, crops/tailend_ns.png). P1 yes (bulb head-on, hooked tip). P2 yes (bulging shoulders/forearms). P3 yes: 3 claws per wing, cream rim. P4 yes: one spine, 2 stalks per side. P5 yes: V notch with short pale points at the tail end. P6 yes. P7 yes: raised eyes, yellow pouch crescent. B1 yes: wings up (F1) -> level (F2,F3) -> down below the shoulders (F4), the male's beat (bbox widths identical to male). B2 yes, measured: centre column rows 93-422 on all frames. B3 yes: no gap, no loose piece; head top intact on every frame. Colour: deep indigo-sapphire (the Legends feather colour), clearly apart from the ground (B2 no grey mud)."
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_north.png",
+     "sha256_12": "90d36534aeb0",
+     "facing": "north",
+     "kind": "flight",
+     "verdict": "KEEP-AS-OPTION",
+     "notes": "Frames 1-4 one at a time (crops/femaleB_north_root.png, crops/north_root_4x.png, crops/tailend_ns.png). P1 n/a (rear; no face, C1 yes). P2 yes. P3 yes: 3 claws per wing, cream rim. P4 yes: one spine down the whole tail, 2 stalks per side. P5 yes but shallow: rounded fishtail notch (see polish). P6 yes (small). P7 blue yes; yellow pouch edges peek at neck sides as on male. B1 yes: up (F1) -> level (F2,F3) -> down (F4), the male's beat. B2 yes, measured: centre rows 76-433 on all frames. B3 yes: wings attached; the thin light seam at the wing root is the same as on the accepted male; no floating piece. Colour: deep indigo-sapphire (the Legends feather colour), clearly apart from the ground (B2 no grey mud)."
+    }
+   ],
+   "polish": [
+    "femaleA (all 6, most visible ground east neck and ground south belly/inner thighs): the pale recolour turned the darkest crease pixels into near-black scratchy specks and dirty purple-grey smudges (crops/neck_east_4x.png, crops/south_zoom.png, crops/north_root_4x.png). Reads as grime at full size; invisible at 32 px/cell. Fix: lift the darkest values toward a mid blue-grey before the hue shift, as femaleB's darker base hides.",
+    "femaleA ground east / flight east: a thin dark edge line runs round the pale tail sheet and at the stalk roots; thin, not a heavy keyline (B1a), but more visible on the pale variant.",
+    "flight east and flight north (A and B): the tail notch is shallow (east: a concave end with two tiny gold points; north: a rounded fishtail), while ground east and ground north show a clear V. Deepening the flight notch to the ground V would make P5 read the same in every facing.",
+    "flight east (A and B): the tail edge steps in slightly where each stalk leaves it, a small cut-in rather than a smooth root (crops/east_flight_tail.png).",
+    "P7 throat pouch on the female is a narrow yellow crescent (side) / a yellow ring behind the bulb (front); at 32 px/cell it is a speck. It is the maker's stated 'smaller throat pouch' and present at full size, so it passes; a slightly rounder pouch would keep the canon cue."
+   ],
+   "proposals": [
+    "Ask flyer packets to include the raw flight alpha (not only the ground-colour composite) so B3 loose-piece and halo checks can be measured, not only seen.",
+    "Owner may want to state whether the female keeps the canon's long tail points ending in diamonds (canon_description: 'the two points draw out into long thin ends, each finishing in a small gold-rimmed diamond'); the maker removed them as a sex difference. No constraint forbids it, so it is not a refusal here."
+   ],
+   "answers": {
+    "a_same_creature_different_sex_at_32ppc": {
+     "A": "Yes. Same silhouette, pose, arms, clawed membrane wings, striped jaws and spined tail as the male; it reads as the female by the pale colour, the missing big yellow throat ball, the smaller beak bulb and the shorter tail with fewer stalks. The clearest of the two.",
+     "B": "Yes, but more weakly. Same creature beyond doubt; the sex cue at 32 px/cell rests mainly on the missing yellow throat ball and the shorter, sparser tail, since indigo vs the male's slate blue is a small hue step. Still readable side by side and alone by the yellow-ball cue."
+    },
+    "b_invented_new_design": "No. Both are the accepted male's drawing with features reduced (smaller bulb, smaller pouch, fewer and smaller stalks, shorter tail points, shorter tail) and recoloured; nothing is added that canon or the male lacks. Indigo-sapphire is the Legends canon feather colour; powder blue is a lighter take on the canon blue."
+   },
+   "contract": {
+    "item": "RSW_PekoPeko female redraw round 3",
+    "family": "art_judge_brief",
+    "sha": "see verdicts[].sha256_12",
+    "passed": [
+     {
+      "clause": "A1",
+      "evidence": [
+       "femaleA_ground_east_alpha.png",
+       "femaleA_ground_south_alpha.png",
+       "femaleA_ground_north_alpha.png",
+       "femaleA_flight_east.png",
+       "femaleA_flight_south.png",
+       "femaleA_flight_north.png",
+       "femaleB_ground_east_alpha.png",
+       "femaleB_ground_south_alpha.png",
+       "femaleB_ground_north_alpha.png",
+       "femaleB_flight_east.png",
+       "femaleB_flight_south.png",
+       "femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "A2",
+      "evidence": [
+       "femaleA_ground_east_alpha.png",
+       "femaleA_ground_south_alpha.png",
+       "femaleA_ground_north_alpha.png",
+       "femaleA_flight_east.png",
+       "femaleA_flight_south.png",
+       "femaleA_flight_north.png",
+       "femaleB_ground_east_alpha.png",
+       "femaleB_ground_south_alpha.png",
+       "femaleB_ground_north_alpha.png",
+       "femaleB_flight_east.png",
+       "femaleB_flight_south.png",
+       "femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "B1",
+      "evidence": [
+       "femaleA_ground_east_alpha.png",
+       "femaleA_ground_south_alpha.png",
+       "femaleA_ground_north_alpha.png",
+       "femaleA_flight_east.png",
+       "femaleA_flight_south.png",
+       "femaleA_flight_north.png",
+       "femaleB_ground_east_alpha.png",
+       "femaleB_ground_south_alpha.png",
+       "femaleB_ground_north_alpha.png",
+       "femaleB_flight_east.png",
+       "femaleB_flight_south.png",
+       "femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "B1a",
+      "evidence": [
+       "femaleA_ground_east_alpha.png",
+       "femaleA_ground_south_alpha.png",
+       "femaleA_ground_north_alpha.png",
+       "femaleA_flight_east.png",
+       "femaleA_flight_south.png",
+       "femaleA_flight_north.png",
+       "femaleB_ground_east_alpha.png",
+       "femaleB_ground_south_alpha.png",
+       "femaleB_ground_north_alpha.png",
+       "femaleB_flight_east.png",
+       "femaleB_flight_south.png",
+       "femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "B2",
+      "evidence": [
+       "femaleA_ground_east_alpha.png",
+       "femaleA_ground_south_alpha.png",
+       "femaleA_ground_north_alpha.png",
+       "femaleA_flight_east.png",
+       "femaleA_flight_south.png",
+       "femaleA_flight_north.png",
+       "femaleB_ground_east_alpha.png",
+       "femaleB_ground_south_alpha.png",
+       "femaleB_ground_north_alpha.png",
+       "femaleB_flight_east.png",
+       "femaleB_flight_south.png",
+       "femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "B3",
+      "evidence": [
+       "femaleA_ground_east_alpha.png",
+       "femaleA_ground_south_alpha.png",
+       "femaleA_ground_north_alpha.png",
+       "femaleA_flight_east.png",
+       "femaleA_flight_south.png",
+       "femaleA_flight_north.png",
+       "femaleB_ground_east_alpha.png",
+       "femaleB_ground_south_alpha.png",
+       "femaleB_ground_north_alpha.png",
+       "femaleB_flight_east.png",
+       "femaleB_flight_south.png",
+       "femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "B5",
+      "evidence": [
+       "femaleA_ground_east_alpha.png",
+       "femaleA_ground_south_alpha.png",
+       "femaleA_ground_north_alpha.png",
+       "femaleA_flight_east.png",
+       "femaleA_flight_south.png",
+       "femaleA_flight_north.png",
+       "femaleB_ground_east_alpha.png",
+       "femaleB_ground_south_alpha.png",
+       "femaleB_ground_north_alpha.png",
+       "femaleB_flight_east.png",
+       "femaleB_flight_south.png",
+       "femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "C1",
+      "evidence": [
+       "femaleA_ground_east_alpha.png",
+       "femaleA_ground_south_alpha.png",
+       "femaleA_ground_north_alpha.png",
+       "femaleA_flight_east.png",
+       "femaleA_flight_south.png",
+       "femaleA_flight_north.png",
+       "femaleB_ground_east_alpha.png",
+       "femaleB_ground_south_alpha.png",
+       "femaleB_ground_north_alpha.png",
+       "femaleB_flight_east.png",
+       "femaleB_flight_south.png",
+       "femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "C2",
+      "evidence": [
+       "femaleA_ground_east_alpha.png",
+       "femaleA_ground_south_alpha.png",
+       "femaleA_ground_north_alpha.png",
+       "femaleA_flight_east.png",
+       "femaleA_flight_south.png",
+       "femaleA_flight_north.png",
+       "femaleB_ground_east_alpha.png",
+       "femaleB_ground_south_alpha.png",
+       "femaleB_ground_north_alpha.png",
+       "femaleB_flight_east.png",
+       "femaleB_flight_south.png",
+       "femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "C4",
+      "evidence": [
+       "femaleA_ground_east_alpha.png",
+       "femaleA_ground_south_alpha.png",
+       "femaleA_ground_north_alpha.png",
+       "femaleA_flight_east.png",
+       "femaleA_flight_south.png",
+       "femaleA_flight_north.png",
+       "femaleB_ground_east_alpha.png",
+       "femaleB_ground_south_alpha.png",
+       "femaleB_ground_north_alpha.png",
+       "femaleB_flight_east.png",
+       "femaleB_flight_south.png",
+       "femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "C5",
+      "evidence": [
+       "femaleA_ground_east_alpha.png",
+       "femaleA_ground_south_alpha.png",
+       "femaleA_ground_north_alpha.png",
+       "femaleA_flight_east.png",
+       "femaleA_flight_south.png",
+       "femaleA_flight_north.png",
+       "femaleB_ground_east_alpha.png",
+       "femaleB_ground_south_alpha.png",
+       "femaleB_ground_north_alpha.png",
+       "femaleB_flight_east.png",
+       "femaleB_flight_south.png",
+       "femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "C5a",
+      "evidence": [
+       "femaleA_ground_east_alpha.png",
+       "femaleA_ground_south_alpha.png",
+       "femaleA_ground_north_alpha.png",
+       "femaleA_flight_east.png",
+       "femaleA_flight_south.png",
+       "femaleA_flight_north.png",
+       "femaleB_ground_east_alpha.png",
+       "femaleB_ground_south_alpha.png",
+       "femaleB_ground_north_alpha.png",
+       "femaleB_flight_east.png",
+       "femaleB_flight_south.png",
+       "femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "D1",
+      "evidence": [
+       "femaleA_ground_east_alpha.png",
+       "femaleA_ground_south_alpha.png",
+       "femaleA_ground_north_alpha.png",
+       "femaleA_flight_east.png",
+       "femaleA_flight_south.png",
+       "femaleA_flight_north.png",
+       "femaleB_ground_east_alpha.png",
+       "femaleB_ground_south_alpha.png",
+       "femaleB_ground_north_alpha.png",
+       "femaleB_flight_east.png",
+       "femaleB_flight_south.png",
+       "femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "D2",
+      "evidence": [
+       "femaleA_ground_east_alpha.png",
+       "femaleA_ground_south_alpha.png",
+       "femaleA_ground_north_alpha.png",
+       "femaleA_flight_east.png",
+       "femaleA_flight_south.png",
+       "femaleA_flight_north.png",
+       "femaleB_ground_east_alpha.png",
+       "femaleB_ground_south_alpha.png",
+       "femaleB_ground_north_alpha.png",
+       "femaleB_flight_east.png",
+       "femaleB_flight_south.png",
+       "femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "D4",
+      "evidence": [
+       "femaleA_ground_east_alpha.png",
+       "femaleA_ground_south_alpha.png",
+       "femaleA_ground_north_alpha.png",
+       "femaleA_flight_east.png",
+       "femaleA_flight_south.png",
+       "femaleA_flight_north.png",
+       "femaleB_ground_east_alpha.png",
+       "femaleB_ground_south_alpha.png",
+       "femaleB_ground_north_alpha.png",
+       "femaleB_flight_east.png",
+       "femaleB_flight_south.png",
+       "femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "E4",
+      "evidence": [
+       "femaleA_ground_east_alpha.png",
+       "femaleA_ground_south_alpha.png",
+       "femaleA_ground_north_alpha.png",
+       "femaleA_flight_east.png",
+       "femaleA_flight_south.png",
+       "femaleA_flight_north.png",
+       "femaleB_ground_east_alpha.png",
+       "femaleB_ground_south_alpha.png",
+       "femaleB_ground_north_alpha.png",
+       "femaleB_flight_east.png",
+       "femaleB_flight_south.png",
+       "femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "P1",
+      "evidence": [
+       "femaleA_ground_east_alpha.png",
+       "femaleA_ground_south_alpha.png",
+       "femaleA_ground_north_alpha.png",
+       "femaleA_flight_east.png",
+       "femaleA_flight_south.png",
+       "femaleA_flight_north.png",
+       "femaleB_ground_east_alpha.png",
+       "femaleB_ground_south_alpha.png",
+       "femaleB_ground_north_alpha.png",
+       "femaleB_flight_east.png",
+       "femaleB_flight_south.png",
+       "femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "P2",
+      "evidence": [
+       "femaleA_ground_east_alpha.png",
+       "femaleA_ground_south_alpha.png",
+       "femaleA_ground_north_alpha.png",
+       "femaleA_flight_east.png",
+       "femaleA_flight_south.png",
+       "femaleA_flight_north.png",
+       "femaleB_ground_east_alpha.png",
+       "femaleB_ground_south_alpha.png",
+       "femaleB_ground_north_alpha.png",
+       "femaleB_flight_east.png",
+       "femaleB_flight_south.png",
+       "femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "P3",
+      "evidence": [
+       "femaleA_ground_east_alpha.png",
+       "femaleA_ground_south_alpha.png",
+       "femaleA_ground_north_alpha.png",
+       "femaleA_flight_east.png",
+       "femaleA_flight_south.png",
+       "femaleA_flight_north.png",
+       "femaleB_ground_east_alpha.png",
+       "femaleB_ground_south_alpha.png",
+       "femaleB_ground_north_alpha.png",
+       "femaleB_flight_east.png",
+       "femaleB_flight_south.png",
+       "femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "P4",
+      "evidence": [
+       "femaleA_ground_east_alpha.png",
+       "femaleA_ground_south_alpha.png",
+       "femaleA_ground_north_alpha.png",
+       "femaleA_flight_east.png",
+       "femaleA_flight_south.png",
+       "femaleA_flight_north.png",
+       "femaleB_ground_east_alpha.png",
+       "femaleB_ground_south_alpha.png",
+       "femaleB_ground_north_alpha.png",
+       "femaleB_flight_east.png",
+       "femaleB_flight_south.png",
+       "femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "P5",
+      "evidence": [
+       "femaleA_ground_east_alpha.png",
+       "femaleA_ground_south_alpha.png",
+       "femaleA_ground_north_alpha.png",
+       "femaleA_flight_east.png",
+       "femaleA_flight_south.png",
+       "femaleA_flight_north.png",
+       "femaleB_ground_east_alpha.png",
+       "femaleB_ground_south_alpha.png",
+       "femaleB_ground_north_alpha.png",
+       "femaleB_flight_east.png",
+       "femaleB_flight_south.png",
+       "femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "P6",
+      "evidence": [
+       "femaleA_ground_east_alpha.png",
+       "femaleA_ground_south_alpha.png",
+       "femaleA_ground_north_alpha.png",
+       "femaleA_flight_east.png",
+       "femaleA_flight_south.png",
+       "femaleA_flight_north.png",
+       "femaleB_ground_east_alpha.png",
+       "femaleB_ground_south_alpha.png",
+       "femaleB_ground_north_alpha.png",
+       "femaleB_flight_east.png",
+       "femaleB_flight_south.png",
+       "femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "P7",
+      "evidence": [
+       "femaleA_ground_east_alpha.png",
+       "femaleA_ground_south_alpha.png",
+       "femaleA_ground_north_alpha.png",
+       "femaleA_flight_east.png",
+       "femaleA_flight_south.png",
+       "femaleA_flight_north.png",
+       "femaleB_ground_east_alpha.png",
+       "femaleB_ground_south_alpha.png",
+       "femaleB_ground_north_alpha.png",
+       "femaleB_flight_east.png",
+       "femaleB_flight_south.png",
+       "femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "README-B1",
+      "evidence": [
+       "femaleA_ground_east_alpha.png",
+       "femaleA_ground_south_alpha.png",
+       "femaleA_ground_north_alpha.png",
+       "femaleA_flight_east.png",
+       "femaleA_flight_south.png",
+       "femaleA_flight_north.png",
+       "femaleB_ground_east_alpha.png",
+       "femaleB_ground_south_alpha.png",
+       "femaleB_ground_north_alpha.png",
+       "femaleB_flight_east.png",
+       "femaleB_flight_south.png",
+       "femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "README-B2",
+      "evidence": [
+       "femaleA_ground_east_alpha.png",
+       "femaleA_ground_south_alpha.png",
+       "femaleA_ground_north_alpha.png",
+       "femaleA_flight_east.png",
+       "femaleA_flight_south.png",
+       "femaleA_flight_north.png",
+       "femaleB_ground_east_alpha.png",
+       "femaleB_ground_south_alpha.png",
+       "femaleB_ground_north_alpha.png",
+       "femaleB_flight_east.png",
+       "femaleB_flight_south.png",
+       "femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "README-B3",
+      "evidence": [
+       "femaleA_ground_east_alpha.png",
+       "femaleA_ground_south_alpha.png",
+       "femaleA_ground_north_alpha.png",
+       "femaleA_flight_east.png",
+       "femaleA_flight_south.png",
+       "femaleA_flight_north.png",
+       "femaleB_ground_east_alpha.png",
+       "femaleB_ground_south_alpha.png",
+       "femaleB_ground_north_alpha.png",
+       "femaleB_flight_east.png",
+       "femaleB_flight_south.png",
+       "femaleB_flight_north.png"
+      ]
+     }
+    ],
+    "refusals": []
+   },
+   "evidence_crops": "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/crops/"
+  },
+  {
+   "look": 2,
+   "scope": "9 changed pictures",
+   "verdicts": [
+    {
+     "picture": "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_east.png",
+     "facing": "east",
+     "verdict": "KEEP-AS-OPTION",
+     "notes": "P1 yes, P2 yes, P3 yes, P4 yes, P5 yes, P6 yes, P7 yes; B1-B3 n/a (ground); A1/A2 Must show yes; A5 same design as accepted male, nothing invented; B1/B1a painterly, no keyline; B2 clear of ground at 32 ppc; B3 same artist and size class as male; C1/C2; D2-D4 real alpha (corner 0, ~1.5% soft edge), inside canvas; E3 n/a (owner released the old female keep); E4 his round 1 note met. Seen: long grooved striped jaws ending in a dark-brown bulb that hooks down to a small upturned point; eye on a raised bump; thick wrinkled arm with 3 hooked claws; smooth membrane wing with a cream rim; broad tail sheet with one pale spine, 4 gold stalks with membrane diamonds, a V notch with two short points. Throat pouch is a small yellow crescent (the maker's smaller pouch). Pale powder blue reads blue and stays clear of the ground.",
+     "evidence": [
+      "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/crops2/ground_east_M_A_B.png",
+      "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/crops2/A_ground_east_head_tail_vs_male.png"
+     ]
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_south.png",
+     "facing": "south",
+     "verdict": "KEEP-AS-OPTION",
+     "notes": "P1 yes, P2 yes, P3 yes, P4 yes, P5 yes, P6 yes, P7 yes; B1-B3 n/a (ground); A1/A2 Must show yes; A5 same design as accepted male, nothing invented; B1/B1a painterly, no keyline; B2 clear of ground at 32 ppc; B3 same artist and size class as male; C1/C2; D2-D4 real alpha (corner 0, ~1.5% soft edge), inside canvas; E3 n/a (owner released the old female keep); E4 his round 1 note met. Seen: face to camera, two eyes level, striped jaws, smaller bulb with the hook, yellow pouch round the bulb, muscular arms with 2 claws each, wing sheets with a cream rim, tiny stalk diamonds at the sides. Dark grey shading under the arms and between the legs is opaque paint, not a hole (alpha 253 sampled); it reads a little dirty on the pale body (polish).",
+     "evidence": [
+      "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/crops2/ground_south_M_A_B.png",
+      "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/crops2/A_ground_south_zoom.png"
+     ]
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_north.png",
+     "facing": "north",
+     "verdict": "KEEP-AS-OPTION",
+     "notes": "P1 n/a (rear), P2 yes, P3 yes, P4 yes, P5 yes, P6 yes, P7 yes; B1-B3 n/a (ground); A1/A2 Must show yes; A5 same design as accepted male, nothing invented; B1/B1a painterly, no keyline; B2 clear of ground at 32 ppc; B3 same artist and size class as male; C1/C2; D2-D4 real alpha (corner 0, ~1.5% soft edge), inside canvas; E3 n/a (owner released the old female keep); E4 his round 1 note met. Seen: rear view, closed back of head, no eyes or face; only the pouch edges show yellow at the sides; arms with 3 claws each; tail sheet with one spine down its whole length, 4 stalk diamonds, a clear V notch with short points.",
+     "evidence": [
+      "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/crops2/ground_north_M_A_B.png",
+      "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/crops2/A_ground_north_head_tail.png"
+     ]
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_east.png",
+     "facing": "east",
+     "verdict": "KEEP-AS-OPTION",
+     "notes": "P1 yes, P2 yes, P3 yes (4-5 hooked claws on the leading edge), P4 yes, P5 yes, P6 yes, P7 yes; B1 yes (frame 1 high above, frame 4 below); B2 yes (head and tail regions differ by 0-3 mean px across frames, same as the male); B3 yes (no torn edge, gap or floating piece seen frame by frame); C4/C5/C5a; wing extents identical to the accepted male beat; B2 (style) legible at 32 ppc; B3 (style) same size as male in truescale. Seen, frame by frame: wing roots join the shoulder cleanly in frames 1 and 4; frame 3 is the edge-on wing as in the male; frame 4 wing hangs below with claws on the leading edge; the head and beak bulb hold still and the eye stays level; the tail end keeps its V notch with short dark-tipped points in all 4 frames. In frame 3 the edge-on wing tip crosses one upper tail diamond (polish).",
+     "evidence": [
+      "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/crops2/A_east_grid.png",
+      "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/crops2/A_e_roots.png",
+      "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/crops2/A_e_f4_wing.png",
+      "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/crops2/A_e_tails.png"
+     ]
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_south.png",
+     "facing": "south",
+     "verdict": "KEEP-AS-OPTION",
+     "notes": "P1 yes, P2 yes, P3 yes (4-5 hooked claws on the leading edge), P4 yes, P5 yes, P6 yes, P7 yes; B1 yes (frame 1 high above, frame 4 below); B2 yes (head and tail regions differ by 0-3 mean px across frames, same as the male); B3 yes (no torn edge, gap or floating piece seen frame by frame); C4/C5/C5a; wing extents identical to the accepted male beat; B2 (style) legible at 32 ppc; B3 (style) same size as male in truescale. Seen: face to camera in all frames, smaller bulb than the male, yellow pouch as a crescent under it; wings go from high V (frame 1) through level to below (frame 4); shoulder joins are clean; tail shows its spine, 4 diamonds, and a small V notch. A faint dark seam at the body/wing edge, the same as the accepted male (polish).",
+     "evidence": [
+      "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/crops2/A_south_grid.png",
+      "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/crops2/s_heads_MAB.png",
+      "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/crops2/A_s_roots.png",
+      "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/crops2/A_sn_tails.png"
+     ]
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_north.png",
+     "facing": "north",
+     "verdict": "KEEP-AS-OPTION",
+     "notes": "P1 n/a (rear), P2 yes, P3 yes (4-5 hooked claws on the leading edge), P4 yes, P5 yes, P6 yes, P7 yes; B1 yes (frame 1 high above, frame 4 below); B2 yes (head and tail regions differ by 0-3 mean px across frames, same as the male); B3 yes (no torn edge, gap or floating piece seen frame by frame); C4/C5/C5a; wing extents identical to the accepted male beat; B2 (style) legible at 32 ppc; B3 (style) same size as male in truescale. Seen: rear, no face, closed back of head, pouch edges yellow at the sides; wings high (frame 1) to below (frame 4); tail spine whole length, V notch. In frame 4 the wing tops meet the shoulders in a flat horizontal edge; the accepted male frame 4 has the same edge (polish, inherited).",
+     "evidence": [
+      "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/crops2/A_north_grid.png",
+      "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/crops2/A_n_tops.png",
+      "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/crops2/MB_n_f4_tops.png",
+      "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/crops2/A_sn_tails.png"
+     ]
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_east.png",
+     "facing": "east",
+     "verdict": "KEEP-AS-OPTION",
+     "notes": "P1 yes, P2 yes, P3 yes (4-5 hooked claws on the leading edge), P4 yes, P5 yes, P6 yes, P7 yes; B1 yes (frame 1 high above, frame 4 below); B2 yes (head and tail regions differ by 0-3 mean px across frames, same as the male); B3 yes (no torn edge, gap or floating piece seen frame by frame); C4/C5/C5a; wing extents identical to the accepted male beat; B2 (style) legible at 32 ppc; B3 (style) same size as male in truescale. Seen: the same drawing as A in deep indigo-sapphire; wing root frame 1 clean, 5 claws on the leading edge, cream rim; tail V notch with short points and 4 diamonds; head still in all frames. Deeper than the male's slate blue, darker than the ground, still clear at 32 ppc.",
+     "evidence": [
+      "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/crops2/B_east_grid.png",
+      "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/crops2/B_e_zoom.png",
+      "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/crops2/flight_east_M_A_B.png"
+     ]
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_south.png",
+     "facing": "south",
+     "verdict": "KEEP-AS-OPTION",
+     "notes": "P1 yes, P2 yes, P3 yes (4-5 hooked claws on the leading edge), P4 yes, P5 yes, P6 yes, P7 yes; B1 yes (frame 1 high above, frame 4 below); B2 yes (head and tail regions differ by 0-3 mean px across frames, same as the male); B3 yes (no torn edge, gap or floating piece seen frame by frame); C4/C5/C5a; wing extents identical to the accepted male beat; B2 (style) legible at 32 ppc; B3 (style) same size as male in truescale. Seen: face to camera, smaller bulb, yellow crescent pouch, wings high to below, tail notch and 4 diamonds. The body reads greyer than the saturated indigo wings (polish).",
+     "evidence": [
+      "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/crops2/B_south_grid.png",
+      "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/crops2/s_heads_MAB.png",
+      "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/crops2/MB_sn_tails.png"
+     ]
+    },
+    {
+     "picture": "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_north.png",
+     "facing": "north",
+     "verdict": "KEEP-AS-OPTION",
+     "notes": "P1 n/a (rear), P2 yes, P3 yes (4-5 hooked claws on the leading edge), P4 yes, P5 yes, P6 yes, P7 yes; B1 yes (frame 1 high above, frame 4 below); B2 yes (head and tail regions differ by 0-3 mean px across frames, same as the male); B3 yes (no torn edge, gap or floating piece seen frame by frame); C4/C5/C5a; wing extents identical to the accepted male beat; B2 (style) legible at 32 ppc; B3 (style) same size as male in truescale. Seen: rear, no face; wings high to below; tail spine and V notch; the tail-end points are softer and blunter than in the south view (polish). Frame 4 flat wing-top edge at the shoulders, as in the accepted male (polish).",
+     "evidence": [
+      "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/crops2/B_north_grid.png",
+      "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/crops2/MB_n_f4_tops.png",
+      "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/crops2/MB_sn_tails.png"
+     ]
+    }
+   ],
+   "polish": [
+    "femaleA_ground_south: dark grey shading under the arms and between the legs reads a little dirty on the pale body; a blue-grey shade would sit better.",
+    "femaleA_flight_east frame 3: the edge-on wing tip crosses the upper-left tail diamond.",
+    "All flight south/north: a faint dark seam where the body cut-out lies on the wing; the accepted male has the same.",
+    "Flight north frame 4 (A and B): the wing tops end at the shoulders in a flat horizontal edge; inherited from the accepted male.",
+    "femaleB_flight_south: the body is greyer than the saturated indigo wings.",
+    "femaleB_flight_north: the tail-end points are soft and blunt compared with the south view.",
+    "Throat pouch is a thin crescent in every view; at 32 ppc it is a few yellow pixels. It still reads as the female's smaller pouch beside the male's big one."
+   ],
+   "proposals": [
+    "The female's sex marks are the maker's choice (canon states no difference). A line in the canon entry that records the owner's pick of the female marks would let a later judge check them, instead of reading them from the packet README."
+   ],
+   "not_judged": "femaleB ground east/south/north (not named as candidates in this look); keptfemale_* (reference only).",
+   "contract": {
+    "item": "RIMMANDRAKE_REDRAW_FLYERS_FROM_CANON_CONVOR_MORE_ALIEN",
+    "family": "art_judge_brief",
+    "sha": "",
+    "passed": [
+     {
+      "clause": "P1",
+      "evidence": [
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "P2",
+      "evidence": [
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "P3",
+      "evidence": [
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "P4",
+      "evidence": [
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "P5",
+      "evidence": [
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "P6",
+      "evidence": [
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "P7",
+      "evidence": [
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "A1",
+      "evidence": [
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "A2",
+      "evidence": [
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "A5",
+      "evidence": [
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "B1a",
+      "evidence": [
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "B2",
+      "evidence": [
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "B3",
+      "evidence": [
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "C1",
+      "evidence": [
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "C2",
+      "evidence": [
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "C4",
+      "evidence": [
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "C5",
+      "evidence": [
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "C5a",
+      "evidence": [
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "D1",
+      "evidence": [
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "D2",
+      "evidence": [
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "D4",
+      "evidence": [
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "E4",
+      "evidence": [
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_ground_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_north.png"
+      ]
+     },
+     {
+      "clause": "flight B1-B3",
+      "evidence": [
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleA_flight_north.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_east.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_south.png",
+       "/mnt/d/ClaudeWork/scratch/flyredraw3/judge/packet/femaleB_flight_north.png"
+      ]
+     }
+    ],
+    "refusals": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+Flyer sex variant: do not cut a new flip-book. Image-edit the accepted sex's ground pictures and its wingless flight BODY layers (codex_image.py edit on a 1024 px upscale returned 1254 px real alpha, aligned within 3 px after resize to 512), reuse its wing layers, hinges and poses, and recolour both in code. 6 edits gave a full second sex with the same wingbeat.
+item: RIMMANDRAKE_REDRAW_FLYERS_FROM_CANON_CONVOR_MORE_ALIEN

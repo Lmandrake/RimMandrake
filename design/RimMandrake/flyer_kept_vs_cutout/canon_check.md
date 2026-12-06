@@ -233,3 +233,31 @@ That rule keeps the body size at take-off for the Neebray only. The Convor and P
 smaller than their ground pictures (by eye, about 1/2 for the Convor and 3/5 for the PekoPeko male), so both look
 smaller in the air than on the ground. If he wants the body to keep its size, the numbers are about 3.0 (Convor) and
 about 6 (PekoPeko).
+
+## Round 3 (2026-12-06): the female Peko-peko, redrawn
+
+His order, about 12:50 PM PST, in answer to "Female PekoPeko: it is still a feathered bird, which now contradicts
+canon. Should it be redrawn?": "redraw female peko-peko." That releases his keep of her old pictures for this redraw.
+
+**Canon states no difference between the sexes** (`design/RimStarWars/canon_references/pekopeko/description.md` has no
+such line, and its pictures show one animal). So the difference below is this run's choice, for him to accept or change:
+
+- the same animal, pose and wingbeat as the male of round 2 (every acceptance line P1 to P7 holds);
+- a smaller beak bulb and a smaller throat pouch;
+- two small tail stalks on each side, short tail points, no long threads;
+- one of two colourings: **A** pale powder blue, **B** deep indigo-sapphire (the Legends text's words).
+
+How it was made: each picture is an image edit (`codex_image.py edit`, the Codex image door) of the male's picture:
+the three ground views and the three wingless flight bodies. The edits are in `round3/PekoPeko_f/base/`. The two
+colourings are a hue, saturation and value shift of the blue pixels, in code, applied alike to the ground views, the
+bodies and the male's wing layers (`round3/PekoPeko_f/{A,B}/`). A: hue 203, saturation x 0.80, value lifted to
+1 - (1 - v) x 0.58. B: hue 229, saturation x 1.35 up to 0.70, value x 0.90. The tail points of the flight bodies were
+stretched so that the V notch reads. Flight frames build from `candidates/PekoPeko_f_canon3{A,B}.json` on a 536 px
+canvas, as the male's, so `flyingAnimationDrawSize` 3.66 serves both sexes. Each seed frame is the facing's body layer
+centred on that canvas.
+
+Judge record: `infrastructure/state/delegated/2026-12-06/flyer_canon_redraw_round3.json`. Two fresh Opus judges that did
+not make the art; all pictures kept as options.
+
+Pick pages: `pick3/PekoPeko_f_pick_{1..4}.png` (part 1 canon, the male, play zoom; part 2 ground; parts 3 and 4
+wingbeat). Nothing of the female is installed; the pick is his.
