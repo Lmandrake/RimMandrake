@@ -60,10 +60,7 @@ namespace RimMandrake.EnvironmentalHazards
 
         public bool destroyOnExpiry = true;
 
-        /// <summary>If true, this instance registers with the map's
-        /// RM_MapComponent_ThresholdSmokeColumn while alive — the spec's own
-        /// "distant column... while >= N blaze cells live" cosmetic (S1,
-        /// INVENTED N=20; see that class).</summary>
+        /// <summary>Retained for XML compatibility on existing defs (RUT_TarBlaze.xml); Ignition 0.2.0 now owns the smoke column over large fires.</summary>
         public bool marksColumnSource = false;
 
         public CompProperties_TimedTerrainBurn()
@@ -91,21 +88,10 @@ namespace RimMandrake.EnvironmentalHazards
             {
                 parent.GetComp<CompReleaseGas>()?.StartRelease();
             }
-
-            if (Props.marksColumnSource && parent.Map != null)
-            {
-                parent.Map.GetComponent<RM_MapComponent_ThresholdSmokeColumn>()
-                    ?.Notify_SourceSpawned(parent);
-            }
         }
 
         public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
         {
-            if (Props.marksColumnSource)
-            {
-                map?.GetComponent<RM_MapComponent_ThresholdSmokeColumn>()
-                    ?.Notify_SourceDespawned(parent);
-            }
             base.PostDeSpawn(map, mode);
         }
 

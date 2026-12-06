@@ -123,7 +123,6 @@
     <Compile Include="RM_HediffComp_LocalGrowthAura.cs" />
     <Compile Include="RM_HediffComp_PeriodicInspiration.cs" />
     <Compile Include="RM_CompTimedTerrainBurn.cs" />
-    <Compile Include="RM_MapComponent_ThresholdSmokeColumn.cs" />
     <Compile Include="RM_ScattererValidator_BrineShallowWater.cs" />
     <Compile Include="RM_SetPieceElement_SpawnMarker.cs" />
     <Compile Include="RM_SetPieceElement_AnchoredPawn.cs" />

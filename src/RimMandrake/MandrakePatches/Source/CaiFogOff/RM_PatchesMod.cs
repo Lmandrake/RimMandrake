@@ -19,11 +19,6 @@ namespace RimMandrake.Patches
         public static bool metalStoneNonFlammable = true;
         // RIMMASTER_FIX_SOUTH_DRAWS_FRONT_SAID_MANY_TIMES (owner 2026-10-16, 2026-11-08): more south draws in front.
         public static bool southDrawsFront = true;
-        // RIMMANDRAKE_ADD_LIGHT_ANYTHING_FLAMMABLE_ORDER_TO_ALL_COLONISTS (owner 2026-11-25): a drafted colonist can set fire to
-        // anything flammable (an undrafted right-click is the work menu: no line there); plants wait behind their own switch
-        // (one misclick would be a wildfire).
-        public static bool lightOrderEnabled = true;
-        public static bool lightOrderPlants = false;
 
         public override void ExposeData()
         {
@@ -34,8 +29,6 @@ namespace RimMandrake.Patches
             Scribe_Values.Look(ref quietThirdPartyLogSpam, "quietThirdPartyLogSpam", true);
             Scribe_Values.Look(ref metalStoneNonFlammable, "metalStoneNonFlammable", true);
             Scribe_Values.Look(ref southDrawsFront, "southDrawsFront", true);
-            Scribe_Values.Look(ref lightOrderEnabled, "lightOrderEnabled", true);
-            Scribe_Values.Look(ref lightOrderPlants, "lightOrderPlants", false);
         }
     }
 
@@ -102,18 +95,6 @@ namespace RimMandrake.Patches
                 + "building layer. A pawn still draws over buildings and trees, as in vanilla. Off = vanilla order. "
                 + "Takes effect at once.");
             l.Label(SouthDrawsFrontPatches.Status);
-            l.GapLine();
-            l.CheckboxLabeled("Drafted colonists can set fire to anything flammable", ref RM_PatchesSettings.lightOrderEnabled,
-                "Right-click a flammable thing with one drafted colonist selected: \"Set fire to ...\". An undrafted colonist gets "
-                + "no such line. The colonist walks up to it, "
-                + "works a moment and starts a fire there. Offered on walls, furniture, items, corpses and chemfuel puddles "
-                + "that can burn now; never on a living pawn, a thing already burning, or one that cannot burn (a steel wall "
-                + "while metal is non-flammable). Where FlowWorks offers its own \"Toss a flame here\", only that line shows. "
-                + "Off = no such order. Takes effect at once.");
-            l.CheckboxLabeled("    ...plants and trees too", ref RM_PatchesSettings.lightOrderPlants,
-                "Also offer the order on plants and trees. Off by default: the line would sit on nearly every outdoor "
-                + "right-click, and one misclick starts a wildfire.");
-            l.Label(LightOrder.Status);
             viewHeight = l.CurHeight + 12f;
             l.End();
             Widgets.EndScrollView();
