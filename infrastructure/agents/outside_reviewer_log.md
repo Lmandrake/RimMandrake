@@ -2967,3 +2967,8 @@ Outcome: CLEAN
 - result: HANDED BACK
 - why: no outcome check on marked ticket
 - machine: MT-515497
+
+## whole_job:RIMMANDRAKE_AUTOBUILD_UTILITYCREATURES_THIRTY_BARS_LEFT-7cbdff70415b45be96c541e7a3293b36   2026-12-06 09:50 PST
+- result: HANDED BACK
+- why: asks for a live game
+- machine: MT-515497
