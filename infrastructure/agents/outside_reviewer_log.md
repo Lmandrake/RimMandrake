@@ -3241,3 +3241,12 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-12-01-stages-are-report-cards/boundary.md` whole against `selftest_report_cards.py` and `maturation_dispatch.py`. Verified `boundary_check.py` covers 121 of 121 promises and `selftest_report_cards.py` reads `PASS: 0 failed`. Confirmed `LOOK_CAL_FAMILIES`, `LOOK_CAL_TRIES` (2), `LOOK_CAL_MAX_S` (100800), `look_cal_unit`, and `look_cal_worker` match the page. Marked clean; `gemini_scan_census.py` reads `RESULT: 0 left of 2197 matched`, and kinds 1 through 5 have no jobs left.
 - landed: main (with this log entry and clean record)
 - machine: nothing
+
+
+
+## PREFLIGHT   Sun Dec  6 14:51:15 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced to `308db6257dc`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_FE8D1680E2_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2197 matched`: 2033 read, 164 flagged, 0 left), Kind 4 `rulings.csv` (336 BARE rows / 335 unique, 0 missing from 39 files under `infrastructure/agents/outside_review/rulings_digest/*.md`), and Kind 5 def audit (0 XML files changed under `src/` since `ac6ee9a94dc`; all 136 mods under `src/` current). No review jobs left across job kinds 1 through 5.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
