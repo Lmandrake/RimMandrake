@@ -477,12 +477,14 @@ def t_two_failed_gemini_tries_hand_the_ticket_to_opus():
     rd = _tick({"A": _item()}, t, apply=True, keep=True)
     assert _decision(rd, "A")[0] == "gemini_sent" and t.claude == [], (rd["items"]["A"], t.claude)
     # the second try fails too: an Opus run takes it, and the ticket's note names what Gemini tried
-    _seed_try("A", 1, "fails", jobs=[job1])
+    job2 = _seed_try("A", 1, "fails", jobs=[job1])
     t = _Tick()
     import list_dispatch as LD
     rd = _tick({"A": _item()}, t, apply=True, keep=True)
     assert t.codex == [] and t.claude == [("A", "opus")], (t.codex, t.claude, rd["items"].get("A"))
-    assert len(t.notes) == 1 and t.notes[0][0] == "A" and job1 in t.notes[0][1] and "GEMINI LANE" in t.notes[0][1], t.notes
+    assert len(t.notes) == 1 and t.notes[0][0] == "A", t.notes
+    note = t.notes[0][1]
+    assert "GEMINI LANE" in note and job1 in note and job2 in note, note
     lane = LD._read(os.path.join(LD.sdir(), "state.json"), {})["codex_lane"]["items"]["A"]
     assert lane["gemini_failed"] == 2 and lane["handoff_noted"] is True, lane
     # a held check counts no failure: the ticket closes by its check, and Gemini is never handed off
