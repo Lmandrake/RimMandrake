@@ -81,3 +81,10 @@ strange_open: 0
 savegame: /mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GRAFFITI_0.1.0_WALK_REBUILT_20261206_104002.rws
 exit_met: false
 ```
+
+## Steward (unit rm-detached-bench-rimmandrake-route-graffiti-visit-one-fai-1796588527, 2026-12-06)
+
+- Fresh reader of the three mod fixes made in the sitting: 774e9fa7e0 (beauty_pair), f5ac4d914c (player_orders) and 32c1425ef5 (breach_pick_read) each read sound (`fix_reviews.jsonl`).
+- f5ac4d914c is sound for its bar (named marks). Outside the bar, an "Any mark" order still paints over its neighbour. The fix is eb541a2734 (fuzz family `orders`, red then green). It was reverted out of 0.1.0 at 4de049a8a6, because the build match read all 30 checks as touched by it. It is filed on `version/next_version/README.md` for the Conductor's version call.
+- A record gap is repaired: sc_beauty_pair's `mod_fix.green` names its own rc-0 run (row 83, 2937addabf).
+- Left for the next visit (game-only): sc_gallery and sc_spree_variety need one new fresh look against inv_mark_art_set as the Conductor reworded it at 4be09b1ed67. sc_gallery's reads_at_play_zoom waits on RIMMANDRAKE_REPAIR_ARTBOARD_CAPTURE_DRAWS_ONE_GRAFFITI_ROW. sc_fight_giver stays UNRESOLVED (the cause between the scene and the mod is not shown) and waits on RIMMANDRAKE_TRACE_GRAFFITI_DUE_CONFRONT_NEVER_STARTED_IN_PLAY.
