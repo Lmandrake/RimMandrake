@@ -2830,3 +2830,11 @@ Outcome: CLEAN
 - what: Read both files whole against `maturation.py`, `maturation_autonomy.py`, and `maturation_dispatch.py`. Verified `a-record-not-sent-from-stage6-takes-no-exit` across `_road_back`, `resolve`, `_route`, and `came_from_stage6`. `boundary_check.py` read 15 of 15 promises covered, and `selftest_tick_game_only_exit.py` passed all 15 tests. Marked both files clean. Census reads `RESULT: 0 left of 2197 matched` (RC=0).
 - landed: main (with this log entry)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE selftest_tick_game_only_exit.py (upstream update)   Sun Dec  6 07:00:30 PST 2026
+- files: src/RimMandrake/rimflow/selftest_tick_game_only_exit.py
+- result: CLEAN
+- what: Read `selftest_tick_game_only_exit.py` whole against `design/specs/2026-11-20-tick-game-only-exit/boundary.md` and `maturation_autonomy.py`. Verified `t_resolve_keeps_the_build_after_a_stale_road_back` exercises real `resolve` and `came_from_stage6` on temp files with no live writes. `boundary_check.py` read 15 of 15 promises covered, and all 16 tests passed. Marked clean. Census reads `RESULT: 0 left of 2197 matched` (RC=0).
+- landed: main (with this log entry)
+- machine: nothing
