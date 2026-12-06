@@ -350,8 +350,50 @@ def t_the_tick_reads_the_code_it_runs():
               "once, could not look without the code (%s %s %s %s %s)" % (behind, ahead, fresh, rec.get("tip"), blind))
         check(stamp == _git(d, "rev-parse", a + ":src/RimMandrake/rimflow") != _git(d, "rev-parse", "HEAD:src/RimMandrake/rimflow"),
               "the-tick-reads-the-code-it-runs: the code stamp is the running commit's rimflow tree (%s)" % stamp)
+        _check_tick_repair_landing(d, p, a, b)
     finally:
         shutil.rmtree(d, ignore_errors=True)
+
+
+def _check_tick_repair_landing(repo, path, pointer, head):
+    """The dry tick reports would_launch only if the real landing gate admits the mod."""
+    from unittest.mock import patch
+    import control as C
+
+    mod = "FakeFlow"
+    st = {"mods": {mod: {"form_repairs": [
+        {"state": "running", "unit": "rm-detached-repair-x", "what": "ignored lock file"}
+    ]}}}
+    cfg = {"enabled": True, "advancing": [mod]}
+    fx = {"autonomy": False, "running_code": lambda: MD.running_code(repo),
+          "record": lambda unit: {"status": "finished"}, "facts": dict,
+          "account": lambda: (True, "test"), "releases": lambda: ([], 0),
+          "pause": lambda now: {}, "pins": dict, "known": set,
+          "convergence": lambda root, rd: None}
+
+    def forecast():
+        return MD.tick(repo, cfg, False, fx=fx, now=NOW)["mods"][mod]
+
+    # Give the tick one act to send, independent of stage logic or the host's live controls.
+    with (patch.object(MD, "sdir", return_value=repo),
+          patch.object(MD, "REPO", repo),
+          patch.object(MD, "read_state", return_value=st),
+          patch.object(MD.OH, "load", side_effect=dict),
+          patch.object(C, "queue_apply", side_effect=list),
+          patch.object(MD.PC, "state", return_value={}),
+          patch.object(MD.PC, "off", return_value=None),
+          patch.object(MD, "decide", side_effect=lambda *a, **kw: (
+              [{"mod": mod, "decision": "launch", "why": "steward owed"}], [mod]))):
+        behind = forecast()
+        # The pointer has reached HEAD, so the next tick runs HEAD's bytes.
+        with open(path, "w") as f:
+            f.write("fixed = 2\n")
+        caught_up = forecast()
+    why = str(behind["why"])
+    check(behind["decision"] == "repairing" and why.startswith("repairing: ")
+          and pointer[:12] in why and head[:12] in why and caught_up["decision"] == "would_launch",
+          "the-tick-reads-the-code-it-runs: tick waits on the overlay and resumes at HEAD (%s, %s; %s)" % (
+              behind["decision"], caught_up["decision"], why))
 
 
 def t_a_killed_repair_run_is_no_repair():
