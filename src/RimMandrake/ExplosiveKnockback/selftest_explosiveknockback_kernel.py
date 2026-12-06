@@ -67,10 +67,11 @@ SCRIBE = re.compile(r'Scribe_Collections\.Look\(\s*ref\s+landingImpacts\.byPawn\
                     r'LookMode\.Value\s*,\s*LookMode\.Value\s*\)')
 
 
-def landing_impact_saved():
+def landing_impact_saved(mc=None):
     """bar landing_impact_survives_reload: ExposeData saves the store that the landing reads, and repairs it after a
     load. -> list of the faults found (empty: the wiring holds)."""
-    mc = open(os.path.join(HERE, "Source", "RM_MapComponent_Knockback.cs"), encoding="utf-8").read()
+    if mc is None:
+        mc = open(os.path.join(HERE, "Source", "RM_MapComponent_Knockback.cs"), encoding="utf-8").read()
     fl = open(os.path.join(HERE, "Source", "RM_PawnFlyerPatches.cs"), encoding="utf-8").read()
     bad = []
     i = mc.find("public override void ExposeData()")
@@ -88,8 +89,29 @@ def landing_impact_saved():
     return bad
 
 
+def launch_impact_faults(mc):
+    throw = mc.split("private bool ThrowPawn(", 1)[-1].split("private string ThrowCarried(", 1)[0]
+    takeoff = throw.split("PawnFlyer.MakeFlyer(", 1)[0]
+    remember = r"RememberImpactFactor\(p,\s*ks\?\.impactFactor\s*\?\?\s*1f\);"
+    if not re.search(remember, takeoff):
+        return ["ThrowPawn does not remember the blast's impact factor before takeoff"]
+    return []
+
+
+def collision_target_faults(mc):
+    if ("forPawn && CollisionPawnAt(c, covered) != null" not in mc
+            or "collisionGrid.CollisionPawnAt(new IntVec3(p.res.otherX, 0, p.res.otherZ))" not in mc
+            or "!(onDeckOnly && RM_KnockbackCompat.IsBeneathCover(p))" not in mc):
+        return ["An occupied covered pit must use the deck pawn for both the stop and its bruise"]
+    return []
+
+
 if __name__ == "__main__":
-    faults = landing_impact_saved()
+    mc = open(os.path.join(HERE, "Source", "RM_MapComponent_Knockback.cs"), encoding="utf-8").read()
+    faults = landing_impact_saved(mc) + launch_impact_faults(mc) + collision_target_faults(mc)
+    planted = re.sub(r"(?m)^ +RememberImpactFactor\(p,[^\n]+\n", "", mc, count=1)
+    if planted == mc or not launch_impact_faults(planted):
+        faults.append("The planted missing impact factor escaped detection")
     for f in faults:
         print("FAIL LI-SAVE " + f)
     print("landing impact save wiring: %s" % ("PASS" if not faults else "%d fault(s)" % len(faults)))

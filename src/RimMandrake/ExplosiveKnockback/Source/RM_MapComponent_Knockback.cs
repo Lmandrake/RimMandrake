@@ -47,7 +47,7 @@ namespace RimMandrake.ExplosiveKnockback
                 // an occupied pit cell blocks a thrown pawn (GPT #15), a covered one too: a pawn on the deck is in the way
                 // (blind cycle 5, RIMMANDRAKE_STOP_KNOCKBACK_THROW_AT_PAWN_ON_PIT_COVER); one beneath the lid is not
                 bool covered = RM_KnockbackCompat.CoverAt(map, c) != null;
-                return RM_KnockbackMath.PitCell(covered, forPawn, forPawn && OtherPawnAt(c, covered));
+                return RM_KnockbackMath.PitCell(covered, forPawn, forPawn && CollisionPawnAt(c, covered) != null);
             }
             if (ed != null && !(ed is Building_Door) && ed.def.Fillage == FillCategory.Partial)
             {
@@ -62,24 +62,27 @@ namespace RimMandrake.ExplosiveKnockback
             {
                 return KbCell.Wall;
             }
-            if (forPawn && OtherPawnAt(c))
+            if (forPawn && CollisionPawnAt(c, false) != null)
             {
                 return KbCell.Pawn;
             }
             return KbCell.Open;
         }
 
-        private bool OtherPawnAt(IntVec3 c, bool onDeckOnly = false)
+        internal Pawn CollisionPawnAt(IntVec3 c) =>
+            CollisionPawnAt(c, RM_KnockbackCompat.IsSuperdeep(map, c) && RM_KnockbackCompat.CoverAt(map, c) != null);
+
+        private Pawn CollisionPawnAt(IntVec3 c, bool onDeckOnly)
         {
             List<Thing> things = c.GetThingList(map);
             for (int i = 0; i < things.Count; i++)
             {
                 if (things[i] is Pawn p && p != self && !(onDeckOnly && RM_KnockbackCompat.IsBeneathCover(p)))
                 {
-                    return true;
+                    return p;
                 }
             }
-            return false;
+            return null;
         }
     }
 
@@ -690,7 +693,12 @@ namespace RimMandrake.ExplosiveKnockback
             if (pawn != null)
             {
                 // bar collision_bruise_by_size: a throw stopped by a pawn bruises both by size (KbPlanner.Collide)
-                Pawn met = p.res.hitOther ? new IntVec3(p.res.otherX, 0, p.res.otherZ).GetFirstPawn(map) : null;
+                Pawn met = null;
+                if (p.res.hitOther)
+                {
+                    var collisionGrid = new RM_MapKbGrid(map, pawn, true);
+                    met = collisionGrid.CollisionPawnAt(new IntVec3(p.res.otherX, 0, p.res.otherZ));
+                }
                 float metMass = met != null && met != pawn ? PawnMass(met) : 0f;
                 KbPlanner.Collide(ref p.res, mass, metMass, p.s);
                 // LaunchPawn, or Blocked: ThrowPawn deals the impact either way and journals a throw of no cells as blocked

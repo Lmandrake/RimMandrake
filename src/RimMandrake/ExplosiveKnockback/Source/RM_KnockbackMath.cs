@@ -642,8 +642,7 @@ namespace RimMandrake.ExplosiveKnockback
             {
                 return 0;
             }
-            float k = keepPercent > 100f ? 100f : keepPercent;
-            return Math.Min(cellsLeft, (int)Math.Floor(cellsLeft * k / 100f + 1e-4f));
+            return (int)Math.Floor(cellsLeft * (double)Math.Min(100f, keepPercent) / 100.0);
         }
 
         /// <summary>Per-explosion cap (§4.4): pawns first, then corpses, then items nearest the centre.

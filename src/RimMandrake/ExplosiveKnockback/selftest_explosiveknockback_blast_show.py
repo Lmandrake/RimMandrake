@@ -67,7 +67,8 @@ PARTS = {
 # none and needs no Ignition. What must be gone, each named so a leftover fails by name:
 GONE_FILES = ("Source/RM_KnockbackSoot.cs", "Defs/HediffDefs/RM_KnockbackSoot.xml", "Patches/RM_KnockbackSoot_Charred.xml")
 GONE_SWITCHES = ("showSmoke", "showSootOnThings", "showSootOnPawns")       # RM_KnockbackMod.cs, 0.2.0's three switches
-GONE_CODE = (("smoke drawn", r"\bDrawSmoke\b"), ("smoke fleck", r"RM_KnockbackBlastSmoke"), ("soot laid", r"\bLaySoot\b"),
+GONE_CODE = (("vanilla smoke emitter", r"\bFleckMaker\s*\.\s*ThrowSmoke\s*\("),
+             ("smoke drawn", r"\bDrawSmoke\b"), ("smoke fleck", r"RM_KnockbackBlastSmoke"), ("soot laid", r"\bLaySoot\b"),
              ("soot class or hediff", r"\bRM_KnockbackSoot"), ("charred paint", r"RM_FE_Charred"), ("paint laid", r"ChangePaint\("),
              ("floor colour laid", r"SetTerrainColor\("), ("soot drawer", r"\bRM_PawnSootDrawer\b|OverlaySoot"))
 SMOKE_OR_SOOT = re.compile(r"smoke|soot|charred", re.I)
@@ -229,6 +230,15 @@ def structure():
     line(not digit, "B_NO_DIGIT_THINGDEF", "no ThingDef of the mod has a name that ends in a digit (a config error at every load)",
          ", ".join(digit) or "none", "none", sum(1 for (t, _n) in D if t == "ThingDef"))
     show = read(os.path.join(SRC, "RM_KnockbackShow.cs")) if os.path.isfile(os.path.join(SRC, "RM_KnockbackShow.cs")) else ""
+    lay = show.split("private static void LayScar(", 1)[-1].split("private static string ScarRefusal(", 1)[0]
+    before, _, after = lay.partition("FilthMaker.TryMakeFilth(")
+    fresh = "Thing existing = map.thingGrid.ThingAt(c, def);" in before and "!ReferenceEquals(f, existing)" in after
+    line(fresh, "B_SCAR_LIFETIME", "the lifetime multiplier applies once per scar instance",
+         "existing scar excluded" if fresh else "thickening reapplies the multiplier", "short and long applied once", 2)
+    toggle = re.search(r'CheckboxLabeled\("Thrown goods fly", ref flyingGoods,\s*"([^"]+)"\)', mod)
+    correct = bool(toggle and "Off: goods are left unthrown." in toggle.group(1))
+    line(correct, "B_FLYING_GOODS_LABEL", "the flying goods tooltip describes the off setting",
+         toggle.group(1) if toggle else "missing tooltip", "goods left unthrown", 1)
     named = re.search(r"ScarDefName\(KbScarKind kind, int sizeClass\)\s*\{\s*return OldScarDefName\(kind, sizeClass\) \+ \"Wide\";", show)
     # the postfix sits on BackCompatibleDefName and maps only a ThingDef name (a wrong type guard would map nothing a save holds)
     old = re.search(r"BackCompatibleDefName\)\)\]\s*\[[^\]]*\]\s*public static class RM_Patch_ScarOldNames.*?"
@@ -244,10 +254,14 @@ def structure():
     line(not donors, "B_NO_DONOR", "nothing in the mod names a donor explosion mod or its defs", ", ".join(donors) or "none", "none", 1)
 
 
+def forbidden_show_code(src):
+    return ["%s (%s)" % (label, ", ".join(sorted(n for n, t in src.items() if re.search(rx, t))))
+            for label, rx in GONE_CODE if any(re.search(rx, t) for t in src.values())]
+
+
 def gone():
     """bar blast_smoke_and_soot_are_ignitions: no smoke and no soot of Explosive Knockback's own, anywhere it ships."""
     D, src = defs(), show_source()
-    code = "\n".join(src.values())
     files = [f for f in GONE_FILES if os.path.exists(os.path.join(EK, f))]
     proj = read(os.path.join(SRC, "RimMandrake_ExplosiveKnockback.csproj"))
     files += ["csproj compiles %s" % m for m in re.findall(r'Compile Include="([^"]*Soot[^"]*)"', proj)]
@@ -261,10 +275,16 @@ def gone():
          "the Mod Settings hold no Smoke, Soot on things or Soot on pawns switch (declared, saved, drawn, reset or named on screen)",
          "; ".join(["switch %s" % f for f in left] + ["on screen %r" % m[:60] for m in shown]) or "none left", "none",
          len(GONE_SWITCHES) + 1)
-    sym = ["%s (%s)" % (label, ", ".join(sorted(n for n, t in src.items() if re.search(rx, t))))
-           for label, rx in GONE_CODE if re.search(rx, code)]
-    line(not sym, "G_CODE_GONE", "the shipped C# draws no smoke and lays no soot (DrawSmoke, LaySoot, the soot hediff, charred paint)",
+    sym = forbidden_show_code(src)
+    line(not sym, "G_CODE_GONE", "the shipped C# draws no smoke and lays no soot",
          "; ".join(sym) or "none left", "none", len(GONE_CODE))
+    show_name = "RM_KnockbackShow.cs"
+    show = src.get(show_name, "")
+    planted = show.replace("Vector3 pos = e.Position.ToVector3Shifted();",
+                           "Vector3 pos = e.Position.ToVector3Shifted(); FleckMaker.ThrowSmoke(pos, map, 1f);", 1)
+    caught = planted != show and "vanilla smoke emitter (RM_KnockbackShow.cs)" in forbidden_show_code(dict(src, **{show_name: planted}))
+    line(caught, "G_PLANTED_VANILLA_SMOKE", "a planted vanilla smoke call fails G_CODE_GONE",
+         "caught" if caught else "escaped", "caught", 1)
     bad_defs = sorted("%s %s" % k for k in D if SMOKE_OR_SOOT.search(k[1]))
     for p in sorted(glob.glob(os.path.join(EK, "Patches", "**", "*.xml"), recursive=True)):
         for v in ET.parse(p).getroot().iter("value"):

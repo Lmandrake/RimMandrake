@@ -472,6 +472,7 @@ internal static class Program
             Check("K-17 rebound 70% rounds down", RM_KnockbackMath.ReboundCells(5, 70f) == 3
                 && RM_KnockbackMath.ReboundCells(3, 70f) == 2 && RM_KnockbackMath.ReboundCells(1, 70f) == 0
                 && RM_KnockbackMath.ReboundCells(10, 70f) == 7);
+            Check("K-17 rebound just below 100% loses a cell", RM_KnockbackMath.ReboundCells(6, 99.999f) == 5);
             Check("K-17 rebound 0% / 100% / none left", RM_KnockbackMath.ReboundCells(5, 0f) == 0
                 && RM_KnockbackMath.ReboundCells(5, 100f) == 5 && RM_KnockbackMath.ReboundCells(0, 70f) == 0
                 && RM_KnockbackMath.ReboundCells(5, 150f) == 5);

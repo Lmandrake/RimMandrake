@@ -88,7 +88,7 @@ namespace RimMandrake.ExplosiveKnockback
         /// the map edge takes this much Blunt damage per cell of throw it had left. 0 = off.</summary>
         public static float goodsWallImpactPerCell = 10f;
         /// <summary>RIMMANDRAKE_FLY_KNOCKBACK_GOODS_WILD (owner sitting 2026-11-12 answer 5, "C, wild"): thrown goods fly an
-        /// arc in a carrier (RM_ThingFlyer_Knockback), spinning, and rebound off walls. Off = the old instant move.</summary>
+        /// arc in a carrier (RM_ThingFlyer_Knockback), spinning, and rebound off walls. Off = goods are left unthrown.</summary>
         public static bool flyingGoods = true;
         public static float goodsFlightSpeed = 14f;        // cells per second
         public static float goodsArcHeight = 1.2f;         // cells the arc's top is drawn above the ground line
@@ -332,7 +332,7 @@ namespace RimMandrake.ExplosiveKnockback
             if (Group(list, "Flying goods", RimMandrake.Shared.SettingScope.Now, new[] { "flyingGoods", "goodsFlightSpeed", "goodsArcHeight", "goodsSpinDegPerTick", "goodsRebound", "goodsReboundKeepPercent" }))
             {
                 list.CheckboxLabeled("Thrown goods fly", ref flyingGoods,
-                    "On (the default): a thrown stack flies an arc, spinning, and lands where the throw ends. Off: it moves there instantly.");
+                    "On (the default): a thrown stack flies an arc, spinning, and lands where the throw ends. Off: goods are left unthrown.");
                 list.Label("Flight speed: " + goodsFlightSpeed.ToString("0") + " cells a second");
                 goodsFlightSpeed = Mathf.Round(list.Slider(goodsFlightSpeed, 4f, 40f));
                 list.Label("Arc height: " + goodsArcHeight.ToString("0.0") + " cells");

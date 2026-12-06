@@ -236,6 +236,7 @@ namespace RimMandrake.ExplosiveKnockback
                 RM_KnockbackJournal.Add("scar", 0, null, "at", c, "def", name, "laid", false, "why", def == null ? "no_def" : "out_of_bounds");
                 return;
             }
+            Thing existing = map.thingGrid.ThingAt(c, def);
             if (!FilthMaker.TryMakeFilth(c, map, def, 1, FilthSourceFlags.None, false))
             {
                 RM_KnockbackJournal.Add("scar", 0, null, "at", c, "def", name, "laid", false, "why", ScarRefusal(c, map, def),
@@ -244,7 +245,7 @@ namespace RimMandrake.ExplosiveKnockback
             }
             RM_KnockbackJournal.Add("scar", 0, null, "at", c, "def", name, "laid", true);
             int choice = Mathf.Clamp(RimMandrakeExplosiveKnockbackSettings.showMarksLast, 0, MarksLastFactor.Length - 1);
-            if (map.thingGrid.ThingAt(c, def) is Filth f && choice != 1)
+            if (map.thingGrid.ThingAt(c, def) is Filth f && choice != 1 && !ReferenceEquals(f, existing))
             {
                 DisappearAfterTicks(f) = (int)(DisappearAfterTicks(f) * MarksLastFactor[choice]);
             }
