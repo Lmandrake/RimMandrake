@@ -339,8 +339,13 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
 - **a-refusal-still-malformed-after-the-reask-is-set-aside.**
   After that one re-ask, a refusal that is still malformed is set aside with its form errors (`refusals_set_aside` on
   the look record; it binds nothing, and its clause is undecided this round), and the look goes on with the
-  well-formed refusals. The look still stops, as before, when an error names no refusal or no well-formed refusal is
-  left.
+  well-formed refusals. The input-coverage error (given inputs in no evidence) names no refusal and becomes a form
+  note (`form_notes`). The look still stops, as before, when another error names no refusal or no well-formed refusal
+  is left.
+- **a-cited-folder-is-read-as-the-given-files-in-it.**
+  Before the contract check, a refusal or pass that cites a folder holding given inputs cites those inputs instead
+  (`evidence_repaired` on the look record names each folder and its count); a cited path that holds no given input is
+  left as cited.
 - **an-untested-brief's-refusal-starts-no-fix.**
   The refusal of a look whose brief is not CALIBRATED is stored and shown; it starts no fixer and no neutral fixer,
   and it holds no card.

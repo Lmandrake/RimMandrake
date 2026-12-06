@@ -1022,6 +1022,35 @@ def has_sealed_look(sha, paths=None, root=REPO, mod=None):
 
 # ------------------------------------------------------------------ the main look orchestrator
 _REFUSAL_AT = re.compile(r"^refusal (\d+)\b")
+_INPUT_COVERAGE = "coverage: given inputs in no passed or refused evidence:"
+
+
+def expand_folder_evidence(verdict_obj, given):
+    """The tool repairs a fault of form itself (standing_rulings.md §A fault of form is repaired where it is found): a
+    refusal or pass that cites a folder holding given inputs cites those inputs. Measured 2026-12-06: the third
+    WreckedMachines blind look cited a folder in 18 of 29 refusals, each 'not one of the inputs', and stopped.
+    -> the citations repaired, as 'folder -> n inputs' lines (the verdict is changed in place)."""
+    import refusal_contract as RCON
+    inputs = sorted(RCON._inputs(given))
+    notes = []
+    if not isinstance(verdict_obj, dict):
+        return notes
+    recs = [r for r in (verdict_obj.get("refusals") or []) + (verdict_obj.get("passed") or []) if isinstance(r, dict)]
+    for rec in recs:
+        ev = rec.get("evidence")
+        if not isinstance(ev, list):
+            continue
+        out = []
+        for e in ev:
+            ref, a, _b = RCON._split(str(e))
+            under = [i for i in inputs if i.startswith(str(e).rstrip("/") + "/")] if a is None and str(e) not in inputs else []
+            if under:
+                notes.append("%s -> %d inputs" % (e, len(under)))
+                out.extend(i for i in under if i not in out)
+            elif e not in out:
+                out.append(e)
+        rec["evidence"] = out
+    return notes
 
 
 def set_aside_malformed(verdict_obj, errs, given, validate=None):
@@ -1036,24 +1065,32 @@ def set_aside_malformed(verdict_obj, errs, given, validate=None):
         return verdict_obj, [], errs
     by = {}
     for e in errs:
+        if str(e).startswith(_INPUT_COVERAGE):     # names no refusal; a note once the look goes on (below)
+            continue
         m = _REFUSAL_AT.match(str(e))
         if not m or int(m.group(1)) >= len(refs):
             return verdict_obj, [], errs
         by.setdefault(int(m.group(1)), []).append(str(e))
+    if not by:
+        return verdict_obj, [], errs
     keep = [r for i, r in enumerate(refs) if i not in by]
     if not keep:
         return verdict_obj, [], errs
     out = dict(verdict_obj, refusals=keep)
     aside_clauses = {str(refs[i].get("clause") or "") for i in by if isinstance(refs[i], dict)}
-    left = []
+    left, notes = [], []
     for e in validate(out, given):      # a set-aside clause is undecided this round: its coverage error is expected
         m = re.match(r"^coverage: clauses neither passed nor refused: (.*)$", str(e))
         if m and {c.strip() for c in m.group(1).split(",")} <= aside_clauses:
             continue
+        if str(e).startswith(_INPUT_COVERAGE):
+            notes.append(str(e))
+            continue
         left.append(e)
     if left:
         return verdict_obj, [], errs
-    return out, [{"refusal": refs[i], "form_errors": by[i]} for i in sorted(by)], []
+    aside = [{"refusal": refs[i], "form_errors": by[i]} for i in sorted(by)]
+    return out, aside + [{"refusal": None, "form_errors": [n]} for n in notes], []
 
 
 def run_look(
@@ -1221,6 +1258,7 @@ def run_look(
             # Check 3: validate refusal contract + fault keys; ask judge ONCE more if malformed
             given = given_builder(packet) if given_builder else look_given(commit, computed_scope, bars, manifest, room, is_live)
             verdict_obj = res.get("verdict_obj")
+            evidence_repaired = expand_folder_evidence(verdict_obj, given)
             errs = validate_verdict(verdict_obj, given)
             reasked = False
             reask_spend = 0
@@ -1233,6 +1271,7 @@ def run_look(
                     reask_spend = sp2
                     last_spend += sp2
                 verdict_obj = res2.get("verdict_obj")
+                evidence_repaired = expand_folder_evidence(verdict_obj, given)
                 errs = validate_verdict(verdict_obj, given)
                 tp = res2.get("transcript")
                 outside = check_look_transcript_in_room(
@@ -1285,7 +1324,9 @@ def run_look(
                 "refusals": verdict_obj.get("refusals") or [],
                 "passed": verdict_obj.get("passed") or [],
                 "reasked_for_contract": reasked,
-                "refusals_set_aside": set_aside,
+                "refusals_set_aside": [x for x in set_aside if x.get("refusal") is not None],
+                "form_notes": [n for x in set_aside if x.get("refusal") is None for n in x["form_errors"]],
+                "evidence_repaired": evidence_repaired,
                 "calibration_status": calibration_status,
                 "starts_fix": starts_fix,
                 "holds_card": holds_card,

@@ -1512,6 +1512,40 @@ def t_a_refusal_still_malformed_after_the_reask_is_set_aside():
               "refusals only still refuses (%s)" % (len(kept.get("refusals") or []), len(aside), lone.get("refused", lone)))
 
 
+def t_a_cited_folder_is_read_as_the_given_files_in_it():
+    """Measured 2026-12-06: the third WreckedMachines blind look (rm-card-look-wreckedmachines-1-d4ff897a0339) cited a
+    folder in 18 of its 29 refusals ('src/RimMandrake/WreckedMachines/Defs/ThoughtDefs'); each was 'not one of the inputs',
+    and the look stopped. A cited folder that holds given inputs is read as those inputs, with a note, and asks no re-ask.
+    And a set-aside that leaves given inputs uncited (the input-coverage error, which names no refusal) still goes on."""
+    root, sha, tt = _make_mod_repo()
+    calls = []
+    crit = {"B1": "B1: works cleanly", "B2": "B2: stays quiet"}
+
+    def runner(packet, launch, attempt, retry_errors):
+        calls.append(retry_errors)
+        v = _valid_refusal(sha)
+        v["refusals"][0]["evidence"] = ["src/RimMandrake/TestMod"]
+        bad = _valid_refusal(sha, clause="B2", crit_text="B2: stays quiet", ev_ref="src/RimMandrake/Other/Third.cs")
+        bad = bad["refusals"][0]
+        bad.pop("would_pass")
+        v["refusals"].append(bad)
+        return {"verdict_obj": v, "usage": {"input_tokens": 100, "output_tokens": 10}}
+    res = JB.run_look(
+        root, {"mod": MOD, "kind": "code_fix", "sha": sha}, tempfile.mkdtemp(dir=_TMP), ["B1", "B2"],
+        "roles/code_review.md", crit, runner, test_table=tt,
+        given_builder=lambda pkt: {"sha": sha, "criteria": crit, "root": pkt["room"],
+                                   "inputs": {"src/RimMandrake/TestMod/Kernel.cs": None,
+                                              "src/RimMandrake/TestMod/Other.cs": "Kernel class ok method returns",
+                                              "src/RimMandrake/Other/Third.cs": "Third class ok method body"}})
+    kept = res.get("refusals") or []
+    return ok(len(kept) == 1 and kept[0]["evidence"] == ["src/RimMandrake/TestMod/Kernel.cs", "src/RimMandrake/TestMod/Other.cs"]
+              and len(res.get("refusals_set_aside") or []) == 1 and res.get("evidence_repaired")
+              and any("coverage: given inputs" in n for n in res.get("form_notes") or []),
+              "a-cited-folder-is-read-as-the-given-files-in-it: kept %s; set aside %d; repaired %s; notes %s"
+              % ([r.get("evidence") for r in kept], len(res.get("refusals_set_aside") or []), res.get("evidence_repaired"),
+                 res.get("form_notes")))
+
+
 def t_an_untested_briefs_refusal_starts_no_fix():
     root, sha, tt = _make_mod_repo()
     exchanged = []
@@ -3848,6 +3882,7 @@ def main(argv=None):
              t_the_verdict_is_sealed_before_any_exchange,
              t_a_refusal_is_a_record_of_the_refusal_contract,
              t_a_refusal_still_malformed_after_the_reask_is_set_aside,
+             t_a_cited_folder_is_read_as_the_given_files_in_it,
              t_an_untested_briefs_refusal_starts_no_fix,
              t_a_verdict_names_what_it_judged,
              t_a_picture_look_counts_on_the_build_that_it_saw,
