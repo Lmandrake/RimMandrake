@@ -641,7 +641,7 @@ Sealed findings: {json.dumps(findings)}
     git(root, "merge-base", "--is-ancestor", sha, landed)
     fixed = [p for p, d in findings.items() if d["decision"] == "FIX" and p not in withdrawn]
     gaps = [p for p, d in findings.items() if d["decision"] == "TEST GAP" and p not in withdrawn]
-    verify_published_flags(root, landed, fixed, gaps)
+    verify_published_flags(root, landed, fixed, gaps, base=sha)
     keep_caller(root, branch, head, landed)
     return Repaired(landed, withdrawn)
 
@@ -671,7 +671,7 @@ def keep_caller(root, branch, head, landed):
             return
 
 
-def verify_published_flags(root, landed, repaired, gaps):
+def verify_published_flags(root, landed, repaired, gaps, base=None):
     shards = git(root, "diff-tree", "--no-commit-id", "-r", "--name-only", "-z", landed,
                  "--", "infrastructure/state/code_review/flags/").split("\0")
     flags = {}
@@ -693,7 +693,7 @@ def verify_published_flags(root, landed, repaired, gaps):
         flag = flags.get(path, {})
         if before == after:
             unchanged.append(path)
-        elif flag.get("event") != "flag" or flag.get("sha256") != hashlib.sha256(after).hexdigest():
+        elif flag.get("event") != "flag" or not names_landed(root, landed, path, flag, base):
             raise CouldNotLook("reader repair is missing a changed file or its published flag: " + path)
         else:
             landed_fixes.add(path)
@@ -702,14 +702,47 @@ def verify_published_flags(root, landed, repaired, gaps):
     # repair changed and carries its flag of those bytes (RIMMANDRAKE_GUARD_TESTS_NAME_THEIR_PART_NOT_A_WHOLE_UNIT and
     # RIMMANDRAKE_SEAL_FRESH_READ_WHEN_REPAIR_LANDS_IN_ANOTHER_FILE, 2026-12-04: the read ended COULD NOT LOOK on each rerun)
     if unchanged and not landed_fixes and not any(
-            flag.get("event") == "flag" and flagged_repair(root, landed, path, flag) for path, flag in flags.items()):
+            flag.get("event") == "flag" and flagged_repair(root, landed, path, flag, base) for path, flag in flags.items()):
         raise CouldNotLook("reader repair is missing a changed file or its published flag: " + unchanged[0])
 
 
-def flagged_repair(root, landed, path, flag):
+def names_landed(root, landed, path, flag, base=None):
+    """True when `flag` names the landed bytes of `path`, or the bytes that the reader saw when a peer's commit on the
+    same file landed first and ./publish rebased the repair onto it: the landed commit's own change of `path`, laid on
+    the file at `base` (the read sha) or at a later commit before `landed` that touched it (found 2026-12-05: the
+    reader of 7ceda05c16 flagged work_starters.py, a peer's entry landed first, and the read ended COULD NOT LOOK)."""
+    want = flag.get("sha256")
+    if want == hashlib.sha256(snapshot(root, landed, path)).hexdigest():
+        return True
+    if not base:
+        return False
+    patch = subprocess.run(["git", "diff", "--binary", landed + "^", landed, "--", path], cwd=root,
+                           capture_output=True, timeout=time_budget.CALL_S)
+    if patch.returncode or not patch.stdout:
+        return False
+    seen = git(root, "rev-list", "%s..%s^" % (base, landed), "--", path).split()
+    for b in [base] + seen:
+        try:
+            before = snapshot(root, b, path)
+        except CouldNotLook:        # no file at that commit: no view of it to lay the change on
+            continue
+        with tempfile.TemporaryDirectory(prefix="fresh_flag_") as d:
+            f = Path(d, path)
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_bytes(before)
+            # the folder is no repo: a repo found above it would shift the patch's paths to that repo's root
+            env = dict(os.environ, GIT_CEILING_DIRECTORIES=os.path.dirname(d))
+            put = subprocess.run(["git", "apply", "--whitespace=nowarn", "-"], cwd=d, input=patch.stdout, env=env,
+                                 capture_output=True, timeout=time_budget.CALL_S)
+            if put.returncode == 0 and hashlib.sha256(f.read_bytes()).hexdigest() == want:
+                return True
+    return False
+
+
+def flagged_repair(root, landed, path, flag, base=None):
     """True when the landed repair changed or made `path` and its flag names those landed bytes."""
     after = snapshot(root, landed, path)
-    if flag.get("sha256") != hashlib.sha256(after).hexdigest():
+    if not names_landed(root, landed, path, flag, base):
         return False
     entries = judge.git_ls_tree(root, landed + "^", path)
     if judge._is_blind(entries):

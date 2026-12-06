@@ -194,20 +194,6 @@ STARTERS = {
                   "load_line": "machine_line.loadavg", "account_line": "account_plan.launch_gate"},
         "na": {"game_pause": "it audits whether asked work reached its result, no mod's files",
                "review_pause": "it judges needs against their results; " + _NOT_REVIEW, "host_switch": _ARCHMAGI}},
-    "outside_reviewer_keep": {
-        "file": "rimflow/outside_reviewer_keeper.py", "path": ["tick"],
-        "what": "the keeper of the outside reviewer (rm-outside-reviewer-keep.timer): one Gemini (`agy`) reviewer unit, "
-                "started again when none is live",
-        "reads": {"pipe_off": "control.blocked"},
-        "na": {"owner_hold": "its reviewer reads pipeline code and audits the defs read-only; it starts no build, test "
-                             "or live run of a mod",
-               "game_pause": "it starts no game visit and no game work of a mod",
-               "review_pause": "its reviewer is Gemini and spends no Claude tokens; the code review pause holds Claude "
-                               "work and lets an independent Gemini read go (list_dispatch and codex-lane boundary pages)",
-               "raid_pause": "it stages no scene", "host_switch": _ARCHMAGI,
-               "load_line": "it starts at most one reviewer unit (a live unit plans no second start), Nice 10, and the "
-                            "model work runs off the machine",
-               "account_line": "its reviewer is the Gemini CLI (`agy`): no Claude account, which is all the plan orders"}},
     "mutation_nightly": {
         "file": "Utils/mutation/run_mutation.py", "path": ["cmd_launch"],
         "what": "the nightly mutation run (mutation-nightly.timer): offline mutants of pipeline tools, in systemd units",

@@ -338,6 +338,44 @@ class ReaderTests(unittest.TestCase):
         self.git("commit", "-qm", "repair in a new file, flagged")
         self.module.verify_published_flags(self.root, self.git("rev-parse", "HEAD"), ["lift.cs"], [])
 
+    def test_a_flag_of_the_readers_bytes_holds_when_a_peer_landed_first(self):
+        # 2026-12-05 (OPS_MATURATION_IDLE_ADVANCING_MOD_CBFQ_PJIH): the reader of 7ceda05c16 repaired and flagged
+        # work_starters.py; a peer's commit on the same file landed first, ./publish rebased the repair onto it, and
+        # the flag (of the bytes the reader saw) no longer matched the landed bytes: the read ended COULD NOT LOOK
+        flag = "infrastructure/state/code_review/flags/BENCH.jsonl"
+        lines = ["line %d" % i for i in range(40)]
+        (self.root / "census.py").write_text("\n".join(lines) + "\n")
+        self.git("add", "census.py")
+        self.git("commit", "-qm", "the read")
+        base = self.git("rev-parse", "HEAD")
+        peer = list(lines)
+        peer[2] = "peer entry"
+        (self.root / "census.py").write_text("\n".join(peer) + "\n")
+        self.git("add", "census.py")
+        self.git("commit", "-qm", "a peer lands first")
+        seen = list(lines)
+        seen[30] = "reader repair"
+        landed_text = list(peer)
+        landed_text[30] = "reader repair"
+        (self.root / "census.py").write_text("\n".join(landed_text) + "\n")
+        (self.root / flag).parent.mkdir(parents=True)
+        (self.root / flag).write_text(json.dumps({"path": "census.py", "event": "flag", "sha256": hashlib.sha256(
+            ("\n".join(seen) + "\n").encode()).hexdigest()}) + "\n")
+        self.git("add", "census.py", flag)
+        self.git("commit", "-qm", "the repair, rebased onto the peer")
+        landed = self.git("rev-parse", "HEAD")
+        self.module.verify_published_flags(self.root, landed, ["census.py"], [], base=base)
+        with self.assertRaisesRegex(self.module.CouldNotLook, "missing a changed file or its published flag"):
+            self.module.verify_published_flags(self.root, landed, ["census.py"], [])
+        other = list(lines)
+        other[30] = "some other repair"
+        (self.root / flag).write_text(json.dumps({"path": "census.py", "event": "flag", "sha256": hashlib.sha256(
+            ("\n".join(other) + "\n").encode()).hexdigest()}) + "\n")
+        self.git("add", flag)
+        self.git("commit", "--amend", "-qm", "a flag of bytes no reader saw")
+        with self.assertRaisesRegex(self.module.CouldNotLook, "missing a changed file or its published flag"):
+            self.module.verify_published_flags(self.root, self.git("rev-parse", "HEAD"), ["census.py"], [], base=base)
+
     def test_a_gap_keeps_its_file_unflagged(self):
         flag = "infrastructure/state/code_review/flags/BENCH.jsonl"
         (self.root / flag).parent.mkdir(parents=True)
@@ -993,6 +1031,7 @@ def t_a_second_fix_ends_the_read():
         ReaderTests("test_a_second_fix_ends_the_read"),
         ReaderTests("test_a_finding_repaired_in_a_shared_file_leaves_its_own_file_unchanged"),
         ReaderTests("test_a_finding_repaired_in_a_file_outside_the_findings_ends_the_read"),
+        ReaderTests("test_a_flag_of_the_readers_bytes_holds_when_a_peer_landed_first"),
     ))
 
 
