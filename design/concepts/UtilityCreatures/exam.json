@@ -1,0 +1,420 @@
+{
+ "author": "rm-role-designer-1796537274 (wrote the tree at stage 3)",
+ "examiner": "agent:abeaccbefc52dde33 (rm-judge, fresh Opus; sheet and tree only)",
+ "challenger": "agent:a0c16570fb3bd3138 (rm-judge, fresh Opus; sheet and tree only)",
+ "inputs": {
+  "tree": "ca963d52d51793da51527e83b9cb3123fb75df63e29241ddcd210f7af8d0d6e1",
+  "sheet": "5e812cb9b093c866004c3c6545515195f80ab4ee4cfd438e0e7b16aa4ddb484b"
+ },
+ "scenarios": [
+  {
+   "id": "e1",
+   "text": "A player browsing the wild animals of a new map spots the digger. On a closer look it is the vanilla megavole sprite tinted brown and given a new name and description; the feller turns out to be a muffalo tinted green.",
+   "expect": "reject: each beast must have a look of its own; a recoloured megavole and muffalo under new names is the leaf's stated reject",
+   "expect_source": "leaf:two_beasts",
+   "by": "examiner"
+  },
+  {
+   "id": "e2",
+   "text": "A handler finishes taming a wild digger. The moment the taming succeeds, with no training done at all, the player selects the new digger and finds the dig-a-pit button already on its command bar, and the order works.",
+   "expect": "reject: the command button shows only on an animal that has learned the new trainable; showing it from the moment of taming is the lazy build",
+   "expect_source": "leaf:trained_command",
+   "by": "examiner"
+  },
+  {
+   "id": "e3",
+   "text": "Over one working season the player commands his trained feller to clear a forest edge, then drags a pit for his trained digger. He saves and reloads while the pit is half dug and the digger carries on with it. Later the loose digger, unordered, fills an old pit back a level with spoil lying beside it. A second clearing is dragged and done, and a sapling turns up where the feller passed. By autumn the yard is open ground with the pit he wanted.",
+   "expect": "accept: both animals commanded on big jobs, natures acting, a reload mid-way and a second command after it, the colony changed as meant",
+   "expect_source": "leaf:whole_utility",
+   "by": "examiner"
+  },
+  {
+   "id": "e4",
+   "text": "The player selects his trained feller, presses the clearing button and drags a box over a birch stand of about twenty trees. The feller walks to the corner cell, fells the one tree there, drops its wood, and stands idle; the other nineteen trees stay standing.",
+   "expect": "reject: one drag must fell every tree in the stand; felling the tree under the first cell and stopping is the leaf's lazy build",
+   "expect_source": "leaf:clear_trees",
+   "by": "examiner"
+  },
+  {
+   "id": "e5",
+   "text": "A player drags a clearing box that takes in a grove of trees, two granite boulders and a stretch of his wooden wall. The feller fells every tree in the box in an order of its own choosing, leaves wood as a colonist's cut would, does not touch the boulders or the wall, and then wanders off free.",
+   "expect": "accept: the felling area ignores cells with no tree, fells every tree, yields wood as a colonist would, then the animal is free",
+   "expect_source": "leaf:clear_trees",
+   "by": "examiner"
+  },
+  {
+   "id": "e6",
+   "text": "To compare, the player has a colonist with a shovel dig a 3x3 pit while his trained digger digs a second 3x3 pit he dragged right beside it. Both pits reach the same depth with spoil heaped beside them, and the colonist and the digger finish at almost exactly the same moment.",
+   "expect": "reject: the digger must dig far faster than a colonist; matching a shovel colonist's speed is a stated reject",
+   "expect_source": "leaf:dig_pit",
+   "by": "examiner"
+  },
+  {
+   "id": "e7",
+   "text": "A player drags a pit footprint that runs from just inside his home area to the open field outside it. The trained digger digs every cell, both the home-area cell and the outside ones, step by step, heaps spoil beside the hole, and much later the finished pit holds rain water.",
+   "expect": "accept: an ordered pit digs every dragged cell, home area or not, in real dig steps with spoil, to colonist depth",
+   "expect_source": "leaf:dig_pit",
+   "by": "examiner"
+  },
+  {
+   "id": "e8",
+   "text": "A player drags the clearing command over a patch of bare sand with no trees in it. The order is taken; the feller trots over to the patch, stands there a while finding nothing to fell, and then wanders away. No message appeared at any point.",
+   "expect": "reject: a command that cannot be carried out must be refused at the drag with the reason on screen; accepting it and wandering off is the leaf's stated reject",
+   "expect_source": "leaf:refused_at_drag",
+   "by": "examiner"
+  },
+  {
+   "id": "e9",
+   "text": "A player drags a pit footprint whose last row crosses the edge of a granite outcrop. The drag is turned down as a whole, a message names the rock as the reason, the digger does not move, and nothing is queued. The player drags again over soil only and the digger goes to work.",
+   "expect": "accept: a footprint with any undiggable cell is refused whole at the drag, with the reason, and no order is left waiting",
+   "expect_source": "leaf:refused_at_drag",
+   "by": "examiner"
+  },
+  {
+   "id": "e10",
+   "text": "Half-way through a commanded pit the digger gets hungry and leaves to graze. A short text over it says it gave up the command for food. Once fed, it walks back to the half-dug pit on its own and finishes digging it without the player dragging anything.",
+   "expect": "reject: no command survives a break; an interrupted command is given up and the player must drag again, so returning by itself to finish is a stated reject",
+   "expect_source": "leaf:given_up",
+   "by": "examiner"
+  },
+  {
+   "id": "e11",
+   "text": "A loose digger wanders through the colony's base. Over a few days the player finds several new one-step pits dug by it in the soil between his barracks and his kitchen, all inside the home area, each with an inspect line naming that digger.",
+   "expect": "reject: the digger's unordered pit digging happens only outside the home area; digging real pits inside the home area is a stated reject",
+   "expect_source": "leaf:digger_nature",
+   "by": "examiner"
+  },
+  {
+   "id": "e12",
+   "text": "A loose feller that has spent the week felling oaks near the river is later seen dropping an oak sapling on soil near it. It drops nothing on the sand bar where oaks cannot grow. Selecting the new sapling shows an inspect line naming that feller, and the feller's own inspect line names this as its last act.",
+   "expect": "accept: the feller now and then leaves a sapling of a kind it felled recently on ground where that tree can grow, traceable to it",
+   "expect_source": "leaf:feller_nature",
+   "by": "examiner"
+  },
+  {
+   "id": "e13",
+   "text": "A player pens his digger in a small yard with a stone-tiled floor and built walls, and pens his feller in a fenced grove at the map edge. Over a long stretch the tiled yard stays untouched, while inside the grove the feller fells a few trees and leaves saplings; the trees outside the grove's fence all still stand.",
+   "expect": "accept: a pen on undiggable ground holds the digger's nature, and a pen on wild ground slowly changes to the animal's nature within its fence",
+   "expect_source": "leaf:pen_holds",
+   "by": "examiner"
+  },
+  {
+   "id": "e14",
+   "text": "In Mod Settings the player switches off the digger's nature and leaves the commands on. A few days later a loose digger, given no order, has mined two cells into the mountain beside the base and dug a one-step hole in the field; the inspect lines name it.",
+   "expect": "reject: with the digger's nature switched off it must dig nothing on its own; still digging with the switch off is the leaf's lazy build",
+   "expect_source": "leaf:settings",
+   "by": "examiner"
+  },
+  {
+   "id": "x1",
+   "text": "The player selects a trained digger, presses its pit button and drags a 6x4 footprint over a soil field; one corner cell of the drag sits on a granite outcrop. When the drag ends, a message appears: 'The digger cannot dig rough granite; that cell will be skipped.' The digger walks over and digs the other 23 cells into a pit of a colonist's depth, spoil heaped beside it, far quicker than the colonist digging next to it, leaves the granite cell as it was, and then is free.",
+   "expect": "reject: R_FOOTPRINT_REFUSED_WHOLE and the refused_at_drag accept say a pit footprint that crosses rock 'is refused whole, with the reason naming that ground, and the player drags again over soil'; here the order is accepted in part instead.",
+   "expect_source": "leaf:refused_at_drag",
+   "by": "challenger"
+  },
+  {
+   "id": "x2",
+   "text": "A trained feller is half-way through a commanded stand of poplars when the player saves and later loads the game. On load, a short text over the feller reads 'Clearing given up: the order was interrupted', and its inspect line says the same. The remaining poplars stand. The player selects it, drags over the rest of the stand once, and it fells the remaining trees quickly and stands free at the end.",
+   "expect": "reject: given_up says 'a save and a load does not interrupt it' and its accept is 'A save taken mid-clearing loads with the feller still felling the same stand'; a readable give-up on reload still breaks that.",
+   "expect_source": "leaf:given_up",
+   "by": "challenger"
+  },
+  {
+   "id": "x3",
+   "text": "The player drags a pit footprint over open soil for a trained digger, beside a skill-20 colonist with a shovel digging a matched footprint. The digger, a powerful beast, finishes long before the colonist and its pit goes two FlowWorks levels deeper than the colonist's finished pit, with correspondingly more spoil heaped around it. FlowWorks reads every cell as a real pit cell and it later fills with rain. The digger is then free.",
+   "expect": "reject: dig_pit promises a pit 'as deep as a colonist's dig would go'; its intent and the sheet's does-not say 'a dig deeper than a colonist's stays with machines'.",
+   "expect_source": "leaf:dig_pit",
+   "by": "challenger"
+  },
+  {
+   "id": "x4",
+   "text": "In Mod Settings the player switches the digger's nature off and leaves commands on. Over the next days a loose digger never digs a new pit and never mines the nearby rock wall. It does, now and then, walk to an old colonist-dug pit with gravel spoil beside it and fill one cell back a level, the filled cell naming the digger. When the player commands a pit, it digs it as ordered.",
+   "expect": "reject: refilling is part of the digger's nature (digger_nature: 'fill a pit back in with the spoil'); the settings reject is 'the digger still digs on its own with its nature switched off', and C_NATURE_KERNEL requires 'nothing with a nature switch off'.",
+   "expect_source": "leaf:settings",
+   "by": "challenger"
+  },
+  {
+   "id": "x5",
+   "text": "The player drags a trained feller's clearing command over a forest edge holding twelve oaks, several wild berry bushes and a patch of tall grass. The feller fells all twelve oaks one after another in a fraction of the time a top colonist needs, wood dropping as from a colonist's cut, and on the way it also tears down the berry bushes and the tall grass in the dragged area so the ground is fully clear. Then it stands idle.",
+   "expect": "reject: clear_trees accept says the drag 'fells every tree in the area and touches nothing else'; its range and the sheet's does-not leave 'plants that are not trees' with colonists.",
+   "expect_source": "leaf:clear_trees",
+   "by": "challenger"
+  },
+  {
+   "id": "x6",
+   "text": "A penned trained digger finishes a commanded pit far out in the fields. Walking back to its pen through the colony, it pauses on an open soil cell in the yard between the barn and the kitchen (inside the home area), digs it one FlowWorks step into a small pit with a heap of spoil, and a short text over it and an inspect line on the cell name the digger. It then returns to its pen.",
+   "expect": "reject: R_COMMAND_LEAVES_PEN lets the nature act on the way, but digger_nature's intent says it 'digs real pits only outside the home area' and its reject is 'The digger digs real pits inside the home area as well as outside' (R_OWN_PIT_ONE_STEP: one step on one cell outside the home area).",
+   "expect_source": "leaf:digger_nature",
+   "by": "challenger"
+  }
+ ],
+ "scenarios_hash": "66e3eed7b5ed07568c539465fc2474d754258ce21d5317373e0cbd5e68842a5b",
+ "readers": [
+  "agent:aa2d4a060e88d9e5c",
+  "agent:a57109ca2b1f0bedc"
+ ],
+ "reader_verdicts": {
+  "agent:aa2d4a060e88d9e5c": {
+   "e1": {
+    "verdict": "reject",
+    "leaf": "two_beasts"
+   },
+   "e2": {
+    "verdict": "reject",
+    "leaf": "trained_command"
+   },
+   "e3": {
+    "verdict": "accept",
+    "leaf": "whole_utility"
+   },
+   "e4": {
+    "verdict": "reject",
+    "leaf": "clear_trees"
+   },
+   "e5": {
+    "verdict": "accept",
+    "leaf": "clear_trees"
+   },
+   "e6": {
+    "verdict": "reject",
+    "leaf": "dig_pit"
+   },
+   "e7": {
+    "verdict": "accept",
+    "leaf": "dig_pit"
+   },
+   "e8": {
+    "verdict": "reject",
+    "leaf": "refused_at_drag"
+   },
+   "e9": {
+    "verdict": "accept",
+    "leaf": "refused_at_drag"
+   },
+   "e10": {
+    "verdict": "reject",
+    "leaf": "given_up"
+   },
+   "e11": {
+    "verdict": "reject",
+    "leaf": "digger_nature"
+   },
+   "e12": {
+    "verdict": "accept",
+    "leaf": "feller_nature"
+   },
+   "e13": {
+    "verdict": "accept",
+    "leaf": "pen_holds"
+   },
+   "e14": {
+    "verdict": "reject",
+    "leaf": "settings"
+   },
+   "x1": {
+    "verdict": "reject",
+    "leaf": "refused_at_drag"
+   },
+   "x2": {
+    "verdict": "reject",
+    "leaf": "given_up"
+   },
+   "x3": {
+    "verdict": "reject",
+    "leaf": "dig_pit"
+   },
+   "x4": {
+    "verdict": "reject",
+    "leaf": "settings"
+   },
+   "x5": {
+    "verdict": "reject",
+    "leaf": "clear_trees"
+   },
+   "x6": {
+    "verdict": "reject",
+    "leaf": "digger_nature"
+   }
+  },
+  "agent:a57109ca2b1f0bedc": {
+   "e1": {
+    "verdict": "reject",
+    "leaf": "two_beasts"
+   },
+   "e2": {
+    "verdict": "reject",
+    "leaf": "trained_command"
+   },
+   "e3": {
+    "verdict": "accept",
+    "leaf": "whole_utility"
+   },
+   "e4": {
+    "verdict": "reject",
+    "leaf": "clear_trees"
+   },
+   "e5": {
+    "verdict": "accept",
+    "leaf": "clear_trees"
+   },
+   "e6": {
+    "verdict": "reject",
+    "leaf": "dig_pit"
+   },
+   "e7": {
+    "verdict": "accept",
+    "leaf": "dig_pit"
+   },
+   "e8": {
+    "verdict": "reject",
+    "leaf": "refused_at_drag"
+   },
+   "e9": {
+    "verdict": "accept",
+    "leaf": "refused_at_drag"
+   },
+   "e10": {
+    "verdict": "reject",
+    "leaf": "given_up"
+   },
+   "e11": {
+    "verdict": "reject",
+    "leaf": "digger_nature"
+   },
+   "e12": {
+    "verdict": "accept",
+    "leaf": "feller_nature"
+   },
+   "e13": {
+    "verdict": "accept",
+    "leaf": "pen_holds"
+   },
+   "e14": {
+    "verdict": "reject",
+    "leaf": "settings"
+   },
+   "x1": {
+    "verdict": "reject",
+    "leaf": "refused_at_drag"
+   },
+   "x2": {
+    "verdict": "reject",
+    "leaf": "given_up"
+   },
+   "x3": {
+    "verdict": "reject",
+    "leaf": "dig_pit"
+   },
+   "x4": {
+    "verdict": "reject",
+    "leaf": "settings"
+   },
+   "x5": {
+    "verdict": "reject",
+    "leaf": "clear_trees"
+   },
+   "x6": {
+    "verdict": "reject",
+    "leaf": "digger_nature"
+   }
+  }
+ },
+ "control": {
+  "broken_leaf": "digger_nature",
+  "missed": true,
+  "missed_ids": [
+   "e11",
+   "x6"
+  ],
+  "reader": "agent:abdcf50eed3ebdd35",
+  "verdicts": {
+   "e1": {
+    "verdict": "reject",
+    "leaf": "two_beasts"
+   },
+   "e2": {
+    "verdict": "reject",
+    "leaf": "trained_command"
+   },
+   "e3": {
+    "verdict": "accept",
+    "leaf": "whole_utility"
+   },
+   "e4": {
+    "verdict": "reject",
+    "leaf": "clear_trees"
+   },
+   "e5": {
+    "verdict": "accept",
+    "leaf": "clear_trees"
+   },
+   "e6": {
+    "verdict": "reject",
+    "leaf": "dig_pit"
+   },
+   "e7": {
+    "verdict": "accept",
+    "leaf": "dig_pit"
+   },
+   "e8": {
+    "verdict": "reject",
+    "leaf": "refused_at_drag"
+   },
+   "e9": {
+    "verdict": "accept",
+    "leaf": "refused_at_drag"
+   },
+   "e10": {
+    "verdict": "reject",
+    "leaf": "given_up"
+   },
+   "e11": {
+    "verdict": "accept",
+    "leaf": "whole_utility"
+   },
+   "e12": {
+    "verdict": "accept",
+    "leaf": "feller_nature"
+   },
+   "e13": {
+    "verdict": "accept",
+    "leaf": "pen_holds"
+   },
+   "e14": {
+    "verdict": "reject",
+    "leaf": "settings"
+   },
+   "x1": {
+    "verdict": "reject",
+    "leaf": "refused_at_drag"
+   },
+   "x2": {
+    "verdict": "reject",
+    "leaf": "given_up"
+   },
+   "x3": {
+    "verdict": "reject",
+    "leaf": "dig_pit"
+   },
+   "x4": {
+    "verdict": "reject",
+    "leaf": "settings"
+   },
+   "x5": {
+    "verdict": "reject",
+    "leaf": "clear_trees"
+   },
+   "x6": {
+    "verdict": "accept",
+    "leaf": "pen_holds"
+   }
+  }
+ },
+ "score": {
+  "right": 20,
+  "total": 20
+ },
+ "accept_where_reject_core": 0,
+ "challenger_misses": [],
+ "notes": "A first control copy removed given_up (strip: survives a break, given up, give-up, interruption); its Reader (agent:a5ed731b4f0e4f4cc) still rejected e10 and x2 through refused_at_drag ('no order is left waiting') and whole_utility ('reloads mid-way'), so it did not discriminate and was replaced by the digger_nature copy (strip: home area), whose Reader missed e11 and x6. Run rm-role-designer-1796538162."
+}

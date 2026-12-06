@@ -1,0 +1,10 @@
+{
+ "leaf": "digger_nature",
+ "base_tree": "ca963d52d51793da51527e83b9cb3123fb75df63e29241ddcd210f7af8d0d6e1",
+ "base_sheet": "5e812cb9b093c866004c3c6545515195f80ab4ee4cfd438e0e7b16aa4ddb484b",
+ "by": "designer_stage.py exam-control",
+ "strip": [
+  "home area"
+ ],
+ "at": "2026-12-06T06:27:07Z"
+}

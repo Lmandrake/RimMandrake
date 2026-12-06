@@ -1,0 +1,3 @@
+{"run": "rm-role-designer-1796538162", "stage": 4, "outcome": "done",
+ "summary": "Cold Reader exam passed: 20 scenarios (14 Examiner, 6 Challenger; 14 reject, 6 accept), both fresh Readers right on 20/20, accept_where_reject_core 0, no Challenger miss. Control copy without digger_nature (and every 'home area' mention) made its Reader miss e11 and x6. A first control on given_up did not discriminate (paraphrased by refused_at_drag and whole_utility) and was replaced.",
+ "quick_look": {"offer": false, "why": "No part of UtilityCreatures is built (every inventory entry impl absent), so there is nothing in game to look at."}}

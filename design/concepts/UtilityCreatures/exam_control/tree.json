@@ -1,0 +1,663 @@
+{
+ "schema_version": 1,
+ "subject": "UtilityCreatures",
+ "kind": "mod",
+ "authored_by": "concept",
+ "root_ref": "design/concepts/UtilityCreatures/root.md#north-star",
+ "root_state": "VALIDATED",
+ "root_hash": "3714a6488cac63736f0bab140875f6986854c01c6c48163a39c564f991fcd903",
+ "floor": {
+  "ref": "concept_floor.json",
+  "hash": "9f5d9b761d114cdd8ac7505f14c1e5a7209ed812eca9008fd0daad2b204a1d68",
+  "off": []
+ },
+ "exam_waived": null,
+ "waived": [],
+ "advisory": [],
+ "leaves": [
+  {
+   "id": "two_beasts",
+   "says": "A player meets the digger and the feller as two new animals, each with a look of its own, living wild in a home biome of its own, and can tame each.",
+   "meant": {
+    "intent": "Two new species of ours, not reskins of vanilla animals: the player can tell each one apart from every vanilla and modded animal on sight, finds it wild where it lives, and tames it the ordinary way.",
+    "source": "OWNER:1796520119857652043",
+    "figurative": [
+     {
+      "word": "look of its own",
+      "stands_for": "art that the species sitting with him and the art judge approve for that species",
+      "accept": "a body drawn for the species, judged against the species' sitting and its kept pictures"
+     }
+    ]
+   },
+   "accept": [
+    "A digger with a burrowing body of its own drawing grazes wild in its home biome and a handler tames it with ordinary taming.",
+    "The feller appears in the wild animal list of its home biome only, and its look is the one that his species sitting fixed, even if that look is not what the word 'feller' suggests."
+   ],
+   "reject": [
+    "The digger is a recoloured megavole, and the feller a recoloured muffalo, under new names.",
+    "Both species exist as defs and can be spawned with the dev tools, but no biome holds either one wild."
+   ],
+   "lazy": "Both species exist as defs and can be spawned with the dev tools, but no biome holds either one wild.",
+   "range": {
+    "varies": "each species, its age stages, both sexes, wild and tamed, its home biome under each season",
+    "left_out": "Its spawn on maps of other biomes (an animal belongs to one biome unless there is an in-game reason); the worldmap tile count of the biome (we paint the planet once, at the end)."
+   },
+   "sees": {
+    "instrument": "sc_command_yard",
+    "start": "A disposable save on the small list, on a map of each species' home biome. game_defs.in_game confirms both ThingDefs and their PawnKindDefs.",
+    "on": "Every UtilityCreatures setting at its shipped default (all features on) for the positive run.",
+    "control": "Capture the digger and the feller beside the megavole and a muffalo at play zoom; read the home biome's wildAnimals as XML elements for both species and a different biome's for neither. A second agent (the art judge) judges the captures against the species sitting's record.",
+    "reset": "End on the disposable save copy: load the save taken before the scene, release the game. Restore first on failure.",
+    "live_only_why": "The look is judged on the rendered animal in the game; a def read cannot show it."
+   },
+   "touches": [
+    "species",
+    "taming",
+    "home_biome"
+   ],
+   "live_only": true,
+   "experience": "A player meets the digger and the feller as two new animals, each with a look of its own, living wild in a home biome of its own, and can tame each."
+  },
+  {
+   "id": "trained_command",
+   "says": "A player sees the command button only on a digger or feller that has learned its new trainable on the Animals tab, which sits after Obedience.",
+   "meant": {
+    "intent": "Training is the gate to the command: the new trainable is learned like vanilla Dig or Attack target, and an untrained animal of the species offers no command.",
+    "source": "CONDUCTOR:1796536916576167845",
+    "figurative": []
+   },
+   "accept": [
+    "A tamed but untrained feller shows no clearing button; after its handler completes the new trainable, the button appears on the selected feller.",
+    "The Animals tab shows the new trainable column after Obedience, and it is ticked off for any other species."
+   ],
+   "reject": [
+    "Every tamed digger shows the dig button from the moment it is tamed.",
+    "The trainable is on the Animals tab, but the button shows whether or not the animal has learned it."
+   ],
+   "lazy": "Every tamed digger shows the dig button from the moment it is tamed.",
+   "range": {
+    "varies": "each species, before and after the trainable is learned, a trainable that decays and is lost, an animal with another master",
+    "left_out": "Other species (none shows the button); wild animals (no command)."
+   },
+   "sees": {
+    "instrument": "offline: the gizmo rule against fake trained and untrained pawns; state read of the selected animal's gizmos in sc_command_yard",
+    "start": "An untrained and a trained animal of each species, both tamed by the colony.",
+    "on": "Every UtilityCreatures setting at its shipped default (all features on) for the positive run.",
+    "control": "The same species and age, with only the trainable's learned state different: the button follows the trainable, not the species or the taming.",
+    "reset": "End on the disposable save copy: load the save taken before the scene, release the game. Restore first on failure."
+   },
+   "touches": [
+    "command",
+    "training"
+   ],
+   "live_only": false,
+   "experience": "A player sees the command button only on a digger or feller that has learned its new trainable on the Animals tab, which sits after Obedience."
+  },
+  {
+   "id": "clear_trees",
+   "says": "A player drags over a stand of trees once, and the trained feller fells every tree in it, one after another, far faster than a colonist could, leaving the wood a colonist's felling leaves, and is then free.",
+   "meant": {
+    "intent": "The feller's command is a big, rough job done by a powerful beast: one drag, the whole stand down, much faster than a colonist and at full skill from the start.",
+    "source": "OWNER:1796536263089556438",
+    "figurative": [
+     {
+      "word": "far faster than a colonist",
+      "stands_for": "the same stand would take a colonist at the top of the skill clearly longer",
+      "accept": "a stand that a top-skill colonist clears in most of a day falls to the feller in a small part of that time"
+     }
+    ]
+   },
+   "accept": [
+    "The feller walks into the dragged stand, fells tree after tree in an order of its own choosing, wood drops as from a colonist's cut, and it stands idle at the end.",
+    "A drag that takes in trees, rocks and a wall fells every tree in the area and touches nothing else, then the feller is free."
+   ],
+   "reject": [
+    "The feller fells the tree under the first cell of the drag and then stops.",
+    "The feller fells every tree, but at the speed of an ordinary colonist."
+   ],
+   "lazy": "The feller fells the tree under the first cell of the drag and then stops.",
+   "range": {
+    "varies": "stands small and large, mixed tree kinds, trees of every growth stage, a penned feller and a free feller, an area partly outside its reach",
+    "left_out": "Plants that are not trees (a colonist's harvesting stays with colonists); trees on another map."
+   },
+   "sees": {
+    "instrument": "sc_command_yard",
+    "start": "A stand of trees of known kinds and count on the home biome map, a trained feller and a top-skill colonist ordered to cut a matched stand beside it.",
+    "on": "Every UtilityCreatures setting at its shipped default (all features on) for the positive run.",
+    "control": "The matched stand cut by the colonist gives the time to beat; an untrained feller gives no button, so the trees fall only by the command.",
+    "reset": "End on the disposable save copy: load the save taken before the scene, release the game. Restore first on failure.",
+    "live_only_why": "Pathing, the job's real duration and the wood on the ground are read on the live map; no offline model holds RimWorld's job timing."
+   },
+   "touches": [
+    "command",
+    "trees",
+    "pen",
+    "yield"
+   ],
+   "live_only": true,
+   "experience": "A player drags over a stand of trees once, and the trained feller fells every tree in it, one after another, far faster than a colonist could, leaving the wood a colonist's felling leaves, and is then free."
+  },
+  {
+   "id": "dig_pit",
+   "says": "A player drags the footprint of a pit once, and the trained digger digs every cell of it into a real pit with its spoil, as deep as a colonist's dig would go, far faster than a colonist could, and is then free.",
+   "meant": {
+    "intent": "The digger's command digs a big pit of the FlowWorks kind with its own body, no shovel, much faster than a colonist, and to the same depth that a colonist's dig reaches; a deeper dig stays with machines.",
+    "source": "OWNER:1796536263089556438",
+    "figurative": [
+     {
+      "word": "real pit",
+      "stands_for": "FlowWorks pit cells: depth, rain fill, changed ground, spoil",
+      "accept": "a dug cell that FlowWorks reads as a pit cell of the colonist dig's depth, with its spoil on the ground"
+     },
+     {
+      "word": "far faster than a colonist",
+      "stands_for": "a top-skill colonist with a shovel digs the same footprint clearly slower",
+      "accept": "the matched colonist pit is still shallow when the digger's pit is done"
+     }
+    ]
+   },
+   "accept": [
+    "The digger digs the dragged rectangle cell by cell in FlowWorks' own steps, spoil heaps beside it, and the pit later holds rain water."
+   ],
+   "reject": [
+    "The dragged cells turn to a pit-looking terrain at once, with no depth and no spoil.",
+    "The digger digs the pit to the right depth, but no faster than the colonist with a shovel beside it."
+   ],
+   "lazy": "The dragged cells turn to a pit-looking terrain at once, with no depth and no spoil.",
+   "range": {
+    "varies": "(removed)",
+    "left_out": "Rock and built floor (refused at the drag, bar refused_at_drag); a dig deeper than a colonist's (machine labour)."
+   },
+   "sees": {
+    "instrument": "sc_command_yard",
+    "start": "A soil plot on the home biome map with FlowWorks on the small list, a trained digger and a top-skill colonist with a shovel ordered to dig a matched footprint beside it.",
+    "on": "Every UtilityCreatures setting at its shipped default (all features on) for the positive run.",
+    "control": "The matched colonist pit gives the depth and the time to beat; a FlowWorks pit-cell read separates a real pit from a terrain swap.",
+    "reset": "End on the disposable save copy: load the save taken before the scene, release the game. Restore first on failure.",
+    "live_only_why": "The pit's depth, spoil and the real dig time are read on the live map through FlowWorks' state; the job timing has no offline model."
+   },
+   "touches": [
+    "command",
+    "pit",
+    "pen",
+    "yield",
+    "home_area"
+   ],
+   "live_only": true,
+   "experience": "A player drags the footprint of a pit once, and the trained digger digs every cell of it into a real pit with its spoil, as deep as a colonist's dig would go, far faster than a colonist could, and is then free."
+  },
+  {
+   "id": "refused_at_drag",
+   "says": "A player who drags a command that the animal cannot carry out sees it refused at the drag, with the reason on screen, and no order is left waiting.",
+   "meant": {
+    "intent": "Refuse at the click: the player learns at once that nothing will happen and why, and never finds a silent, stuck order later.",
+    "source": "OWNER:1795936242449803640",
+    "figurative": [
+     {
+      "word": "at the drag",
+      "stands_for": "when the player releases the drag",
+      "accept": "the reason shows the moment the drag ends, before the animal moves"
+     }
+    ]
+   },
+   "accept": [
+    "A drag over bare ground with no tree shows the reason that no tree is there, and the feller does not move.",
+    "A pit footprint that crosses rock or a built floor is refused whole, with the reason naming that ground, and the player drags again over soil."
+   ],
+   "reject": [
+    "The drag is accepted, the animal walks over, finds nothing to do, and wanders off.",
+    "The order is refused, but silently: the animal stays put and no reason shows."
+   ],
+   "lazy": "The order is refused, but silently: the animal stays put and no reason shows.",
+   "range": {
+    "varies": "no tree in the area, ground that cannot be dug, an area the animal cannot reach, an animal that is downed, asleep, in a mental state or another faction's",
+    "left_out": "A refusal that only a later event can cause (that is an interruption, bar given_up)."
+   },
+   "sees": {
+    "instrument": "offline: the order validator against a fake map returns each reason; the live message is read in sc_command_yard",
+    "start": "A trained feller and digger with each refusing condition staged once.",
+    "on": "Every UtilityCreatures setting at its shipped default (all features on) for the positive run.",
+    "control": "The same drag on a valid area is accepted, so the refusal follows the condition, not the drag gesture.",
+    "reset": "End on the disposable save copy: load the save taken before the scene, release the game. Restore first on failure."
+   },
+   "touches": [
+    "command",
+    "pit",
+    "trees"
+   ],
+   "live_only": false,
+   "experience": "A player who drags a command that the animal cannot carry out sees it refused at the drag, with the reason on screen, and no order is left waiting."
+  },
+  {
+   "id": "given_up",
+   "says": "A player whose animal is interrupted mid-command sees that it gave the command up, can read why, and finishes the rest by dragging again; a save and a load does not interrupt it.",
+   "meant": {
+    "intent": "An interrupted ordered job is dropped and the animal does not return to it; the drop is readable, never silent. A reload is not an interruption.",
+    "source": "OWNER:1795936242449803640",
+    "figurative": []
+   },
+   "accept": [
+    "The digger, half-way down its pit, grows hungry, leaves to eat, a short text says it gave the command up for food, and the half-dug pit stays half dug until the player drags again.",
+    "A save taken mid-clearing loads with the feller still felling the same stand."
+   ],
+   "reject": [
+    "The digger goes to eat and silently never comes back to the pit.",
+    "The digger goes to eat and then returns to finish the pit by itself."
+   ],
+   "lazy": "The digger goes to eat and silently never comes back to the pit.",
+   "range": {
+    "varies": "hunger, sleep, fleeing danger, being downed, a mental state, a new command; a save and load at any point of the command",
+    "left_out": "A command that never began (refused, bar refused_at_drag)."
+   },
+   "sees": {
+    "instrument": "sc_command_yard",
+    "start": "A trained digger mid-command with its food need set low; a trained feller mid-command at a save point.",
+    "on": "Every UtilityCreatures setting at its shipped default (all features on) for the positive run.",
+    "control": "The same command with needs full runs to its end, so the give-up follows the interruption; the reload control compares the job before save and after load.",
+    "reset": "End on the disposable save copy: load the save taken before the scene, release the game. Restore first on failure.",
+    "live_only_why": "A real interruption by a need and a real save and load run only in the game."
+   },
+   "touches": [
+    "command",
+    "pen",
+    "save"
+   ],
+   "live_only": true,
+   "experience": "A player whose animal is interrupted mid-command sees that it gave the command up, can read why, and finishes the rest by dragging again; a save and a load does not interrupt it."
+  },
+  {
+   "id": "feller_nature",
+   "says": "A player sees a feller near trees, loose or penned, now and then fell one, wanted or not, and now and then leave a sapling of a kind it felled recently on ground where that tree can grow, and can trace each act to that feller.",
+   "meant": {
+    "intent": "(removed)",
+    "source": "OWNER:1796520107795814366",
+    "figurative": [
+     {
+      "word": "poops out a baby tree",
+      "stands_for": "a sapling of the felled kind appears where the feller passed",
+      "accept": "a young tree of that kind, at its first growth stage, beside the feller's path"
+     },
+     {
+      "word": "now and then",
+      "stands_for": "rarely enough that the animal is mostly peaceful",
+      "accept": "a feller kept loose for a few days fells a few trees, never a whole grove"
+     }
+    ]
+   },
+   "accept": [
+    "A feller that felled oaks leaves an oak sapling on soil near it, and none on sand where oak cannot grow."
+   ],
+   "reject": [
+    "The feller fells trees but never leaves a sapling.",
+    "The feller leaves saplings of a fixed kind, whatever it felled."
+   ],
+   "lazy": "The feller fells trees but never leaves a sapling.",
+   "range": {
+    "varies": "(removed)",
+    "left_out": "Plants that are not trees; a kind it has not felled."
+   },
+   "sees": {
+    "instrument": "sc_left_to_nature",
+    "start": "(removed)",
+    "on": "Every UtilityCreatures setting at its shipped default (all features on) for the positive run.",
+    "control": "With the nature setting off, the same feller on the same clock fells nothing; a sapling from ordinary plant spread carries no name.",
+    "reset": "End on the disposable save copy: load the save taken before the scene, release the game. Restore first on failure.",
+    "live_only_why": "Felling and planting act on the live map over a clock advance, and the sapling's growth condition is the game's."
+   },
+   "touches": [
+    "trees",
+    "home_area",
+    "pen",
+    "trace",
+    "yield"
+   ],
+   "live_only": true,
+   "experience": "A player sees a feller near trees, loose or penned, now and then fell one, wanted or not, and now and then leave a sapling of a kind it felled recently on ground where that tree can grow, and can trace each act to that feller."
+  },
+  {
+   "id": "pen_holds",
+   "says": "A player who pens a digger on ground it cannot dig, or a feller away from trees, sees it work nothing there, and a player who pens one on wild ground sees that ground slowly change to its nature.",
+   "meant": {
+    "intent": "Control is where each animal is kept: the right pen holds its nature still, and a pen of wild ground is given over to it on purpose.",
+    "source": "OWNER:1796520107795814366",
+    "figurative": [
+     {
+      "word": "ground it cannot dig",
+      "stands_for": "built floor or a pen with built walls and no natural rock or diggable soil in reach",
+      "accept": "a pen on stone tiles with built walls"
+     }
+    ]
+   },
+   "accept": [
+    "A digger penned on a stone-tiled floor with built walls leaves the pen untouched over the clock advance.",
+    "A feller penned in a grove fells and replants inside the pen, and the trees outside the fence stay."
+   ],
+   "reject": [
+    "The penned digger digs nothing in the pen but tunnels through the natural rock next to the fence outside it.",
+    "The pen stops the animal's nature everywhere, so a pen of wild ground also stays untouched."
+   ],
+   "lazy": "The pen stops the animal's nature everywhere, so a pen of wild ground also stays untouched.",
+   "range": {
+    "varies": "a pen on built floor, a pen with built walls, a pen cut into natural rock, a pen of wild ground, each species",
+    "left_out": "A pen cut into natural rock does not hold the digger (its walls are rock it mines); the bar does not promise that it does."
+   },
+   "sees": {
+    "instrument": "sc_left_to_nature",
+    "start": "A digger penned on built floor with built walls, a feller penned with no tree inside, and one of each penned on wild ground.",
+    "on": "Every UtilityCreatures setting at its shipped default (all features on) for the positive run.",
+    "control": "The loose animals of the same scene act on the same clock, so stillness in the pen follows the pen and not a quiet clock.",
+    "reset": "End on the disposable save copy: load the save taken before the scene, release the game. Restore first on failure.",
+    "live_only_why": "The pen's reach and the animal's choices over a clock advance are read on the live map."
+   },
+   "touches": [
+    "pen",
+    "pit",
+    "rock",
+    "trees"
+   ],
+   "live_only": true,
+   "experience": "A player who pens a digger on ground it cannot dig, or a feller away from trees, sees it work nothing there, and a player who pens one on wild ground sees that ground slowly change to its nature."
+  },
+  {
+   "id": "settings",
+   "says": "A player can switch off the commands and each animal's nature in Mod Settings, tune how often each nature acts, and keep playing with every switch off.",
+   "meant": {
+    "intent": "Superb Mod Settings by standing ruling: an on/off per major feature, default on, defaults equal to the shipped behaviour, a game that works with all off.",
+    "source": "design/RimMandrake/standing_rulings.md",
+    "figurative": []
+   },
+   "accept": [
+    "With the digger's nature off, a loose digger digs nothing on its own, but still digs a pit when commanded.",
+    "With commands off, the trainable's button is gone from every trained animal and the game loads and plays without errors."
+   ],
+   "reject": [
+    "The settings page has the switches, but the digger still digs on its own with its nature switched off.",
+    "Switching every feature off throws errors on load."
+   ],
+   "lazy": "The settings page has the switches, but the digger still digs on its own with its nature switched off.",
+   "range": {
+    "varies": "each switch alone and all switches off, each frequency setting at its ends, a save made with a switch on and loaded with it off",
+    "left_out": "Settings of FlowWorks itself (its dig-depth setting belongs to FlowWorks)."
+   },
+   "sees": {
+    "instrument": "offline: each switch against the shipped rules on a fake map and clock; a state read of the settings page in a live load",
+    "start": "The shipped defaults, then each switch off alone, then all off.",
+    "on": "The settings under test are the only change from shipped defaults.",
+    "control": "Each feature still acts with its switch on, so silence with the switch off follows the switch.",
+    "reset": "End on the disposable save copy: load the save taken before the scene, release the game. Restore first on failure."
+   },
+   "touches": [
+    "settings",
+    "command",
+    "pit",
+    "trees"
+   ],
+   "live_only": false,
+   "experience": "A player can switch off the commands and each animal's nature in Mod Settings, tune how often each nature acts, and keep playing with every switch off."
+  },
+  {
+   "id": "whole_utility",
+   "says": "A player keeps a trained digger and a trained feller through a working season, commands each on big jobs, lives with their natures and their pens, reloads mid-way and commands both again, and the colony ends the season changed as he meant.",
+   "meant": {
+    "intent": "The mod complete: every mechanic on, nothing locked, across its cycle of taming, training, commands, natures and pens, with a reload in the middle and a second order of the main commands.",
+    "source": "OWNER:1796536251217112774",
+    "figurative": [
+     {
+      "word": "season",
+      "stands_for": "the span of the scene's clock advance",
+      "accept": "enough game days for both natures to act and both commands to be given twice"
+     }
+    ]
+   },
+   "accept": [
+    "The colony commands a clearing, then a pit, saves and loads mid-pit, sees the digger fill a different old pit back on its own, commands a second clearing, and sees a sapling where the feller passed.",
+    "A command given up for sleep is dragged again after the reload and finishes."
+   ],
+   "reject": [
+    "Each command works alone in a fresh scene, but the second command after a reload is never given.",
+    "Every mechanic is shown, but with the animals' natures switched off for the commands."
+   ],
+   "lazy": "Each command works alone in a fresh scene, but the second command after a reload is never given.",
+   "range": {
+    "varies": "both species together, a full cycle with every feature on, a reload in the middle, a second order of the commands",
+    "left_out": "Play testing over many seasons (that is play, not an acceptance test)."
+   },
+   "sees": {
+    "instrument": "sc_whole_season",
+    "start": "A keeper save with both trained animals, a stand of trees, open soil, natural rock, an old pit with spoil and two pens.",
+    "on": "Every setting at its shipped default, every mechanic on, nothing locked.",
+    "control": "The second order of the commands after the reload must give the same outcome as the first; the natures act on both sides of the reload.",
+    "reset": "End on the disposable save copy: load the save taken before the scene, release the game. Restore first on failure.",
+    "live_only_why": "The cycle with a reload and both animals together runs only in the game."
+   },
+   "touches": [
+    "command",
+    "pit",
+    "trees",
+    "pen",
+    "save",
+    "home_area",
+    "trace"
+   ],
+   "live_only": true,
+   "experience": "A player keeps a trained digger and a trained feller through a working season, commands each on big jobs, lives with their natures and their pens, reloads mid-way and commands both again, and the colony ends the season changed as he meant."
+  }
+ ],
+ "checks": [
+  {
+   "id": "C_ORDER_KERNEL",
+   "what": "Offline, the shipped order validator and give-up state machine against a fake map and clock: every refusal reason of refused_at_drag, each interruption cause of given_up, and a save round trip of a command in progress."
+  },
+  {
+   "id": "C_NATURE_KERNEL",
+   "what": "(removed)"
+  },
+  {
+   "id": "C_SPEED",
+   "what": "In sc_command_yard, the ordered job finishes in at most half the time that a skill 20 colonist takes on the matched job (a tuning reading, not a bar)."
+  },
+  {
+   "id": "C_RATE",
+   "what": "Over the sc_left_to_nature clock advance at the shipped frequency setting, each loose animal acts on its own at least once and the share of its time spent on its own work stays under a tenth (a tuning reading, not a bar)."
+  },
+  {
+   "id": "C_LOG",
+   "what": "The log stays clean through sc_command_yard, sc_left_to_nature and sc_whole_season, and with every setting off."
+  }
+ ],
+ "meetings": [
+  {
+   "thing": "command",
+   "members": [
+    "trained_command",
+    "clear_trees",
+    "dig_pit",
+    "refused_at_drag",
+    "given_up",
+    "settings",
+    "whole_utility",
+    "R_NO_VANILLA_DIG",
+    "R_COMMAND_LIKE_ATTACK_TARGET",
+    "R_FOOTPRINT_REFUSED_WHOLE",
+    "R_SIGN_BOTH_WAYS",
+    "R_COMMAND_LEAVES_PEN"
+   ],
+   "holds_together": "argued",
+   "why": "One command object per animal: the trainable gates the button, the drag is validated once at release (refuse or accept), an accepted command runs until done or given up, and the commands switch removes the button and nothing else."
+  },
+  {
+   "thing": "training",
+   "members": [
+    "trained_command",
+    "R_NO_VANILLA_DIG"
+   ],
+   "holds_together": "argued",
+   "why": "The new trainable is the only training these species carry; Odyssey's Dig is never added, so the training column gates one command system."
+  },
+  {
+   "thing": "trees",
+   "members": [
+    "clear_trees",
+    "refused_at_drag",
+    "feller_nature",
+    "pen_holds",
+    "settings",
+    "whole_utility",
+    "R_YIELD_AS_COLONIST"
+   ],
+   "holds_together": "argued",
+   "why": "The felling act is one job used by the command and the nature; the nature also records the kinds felled, which the sapling reads."
+  },
+  {
+   "thing": "pen",
+   "members": [
+    "clear_trees",
+    "dig_pit",
+    "given_up",
+    "feller_nature",
+    "pen_holds",
+    "whole_utility",
+    "R_COMMAND_LEAVES_PEN"
+   ],
+   "holds_together": "argued",
+   "why": "The nature's reach is the animal's reachable cells under vanilla pen rules; a command lifts the pen bound for the command only, and vanilla's handlers restore it."
+  },
+  {
+   "thing": "yield",
+   "members": [
+    "clear_trees",
+    "dig_pit",
+    "feller_nature",
+    "R_REFILL_A_LEVEL",
+    "R_YIELD_AS_COLONIST"
+   ],
+   "holds_together": "argued",
+   "why": "Both commands and natures call the same yield rules as a colonist's cut and dig."
+  },
+  {
+   "thing": "pit",
+   "members": [
+    "dig_pit",
+    "refused_at_drag",
+    "pen_holds",
+    "settings",
+    "whole_utility",
+    "R_NO_VANILLA_DIG",
+    "R_FOOTPRINT_REFUSED_WHOLE",
+    "R_OWN_PIT_ONE_STEP",
+    "R_REFILL_A_LEVEL",
+    "R_YIELD_AS_COLONIST"
+   ],
+   "holds_together": "argued",
+   "why": "(removed)"
+  },
+  {
+   "thing": "home_area",
+   "members": [
+    "dig_pit",
+    "feller_nature",
+    "whole_utility",
+    "R_OWN_PIT_ONE_STEP"
+   ],
+   "holds_together": "argued",
+   "why": "(removed)"
+  },
+  {
+   "thing": "save",
+   "members": [
+    "given_up",
+    "whole_utility"
+   ],
+   "holds_together": "argued",
+   "why": "A command in progress and the felled-kind memory are saved with the animal; a load resumes both."
+  },
+  {
+   "thing": "rock",
+   "members": [
+    "pen_holds",
+    "R_NO_VANILLA_DIG"
+   ],
+   "holds_together": "argued",
+   "why": "Rock mining is only the digger's nature (R_NO_VANILLA_DIG); its reach is the pen alone, so a pen with built walls holds it and a pen cut into rock does not, which pen_holds leaves out on purpose."
+  },
+  {
+   "thing": "trace",
+   "members": [
+    "feller_nature",
+    "whole_utility",
+    "R_SIGN_BOTH_WAYS"
+   ],
+   "holds_together": "argued",
+   "why": "One sign rule serves every unordered act of both species."
+  }
+ ],
+ "rules": [
+  {
+   "id": "R_NO_VANILLA_DIG",
+   "rule": "Our digger does not carry Odyssey's Dig trainable. Its ordered work is the pit; its rock mining is only its nature. No job has two systems.",
+   "touches": [
+    "command",
+    "pit",
+    "rock",
+    "training"
+   ]
+  },
+  {
+   "id": "R_COMMAND_LIKE_ATTACK_TARGET",
+   "rule": "The command reads like vanilla Attack target: a button on the selected trained animal, then the drag.",
+   "touches": [
+    "command"
+   ]
+  },
+  {
+   "id": "R_FOOTPRINT_REFUSED_WHOLE",
+   "rule": "A pit footprint with any cell that cannot be dug is refused whole, with the reason; the felling area simply ignores cells that hold no tree.",
+   "touches": [
+    "command",
+    "pit"
+   ]
+  },
+  {
+   "id": "R_OWN_PIT_ONE_STEP",
+   "rule": "(removed)",
+   "touches": [
+    "pit",
+    "home_area"
+   ]
+  },
+  {
+   "id": "R_REFILL_A_LEVEL",
+   "rule": "A refill uses one heap of spoil within reach and raises one pit cell by one FlowWorks level, the same as a colonist's fill.",
+   "touches": [
+    "pit",
+    "yield"
+   ]
+  },
+  {
+   "id": "R_SIGN_BOTH_WAYS",
+   "rule": "Each unordered act shows a short text over the animal when it happens, adds an inspect line naming the animal on the changed cell or thing for some days, and sets the animal's inspect line to its last own act. A routine act sends no letter.",
+   "touches": [
+    "trace",
+    "command"
+   ]
+  },
+  {
+   "id": "R_COMMAND_LEAVES_PEN",
+   "rule": "A command takes a penned animal out of its pen; when the command ends, the animal is a pen animal outside its pen and vanilla's handlers take it back. Its nature may act on the way.",
+   "touches": [
+    "command",
+    "pen"
+   ]
+  },
+  {
+   "id": "R_YIELD_AS_COLONIST",
+   "rule": "A felled tree yields wood and a dug cell yields spoil by the same rules as a colonist's work.",
+   "touches": [
+    "yield",
+    "trees",
+    "pit"
+   ]
+  }
+ ],
+ "whole": "whole_utility"
+}
