@@ -2460,3 +2460,10 @@ Outcome: CLEAN
 - what: Read all seven files whole against their boundary pages and covering selftests. Verified `boundary_check.py` covers 21 of 21 (`2026-11-21-repair-at-the-refusal`), 9 of 9 (`2026-11-26-flyer-cutout-area`), 7 of 7 (`2026-12-05-open-in-front`), and 6 of 6 (`2026-12-06-cut-fetch-kills-its-group`); ran `selftest_repair_at_refusal.py` (0 failed), `selftest_flyer_cutout_area.py` (PASS, 0 failed), `selftest_open_front.py` (ALL OK), `selftest_cut_fetch.py` (all passed), and `selftest_shared_lists.py` (ALL PASS). Marked all seven files clean. Census now reads `RESULT: 0 left of 2183 matched` (RC=0).
 - landed: main (with this log entry)
 - machine: nothing
+
+## SCAN_UNREAD_PIPELINE selftest_repair_at_refusal.py (upstream update)   Sat Dec  5 21:36:13 PST 2026
+- files: src/RimMandrake/rimflow/selftest_repair_at_refusal.py
+- result: CLEAN
+- what: Read updated `selftest_repair_at_refusal.py` (657 lines, including multiline repair readback in `t_form_refusal_names_its_repair` and exact call-count assertions in `t_a_repair_launch_refused_names_the_conductor`) whole against `design/specs/2026-11-21-repair-at-the-refusal/boundary.md` (`boundary_check.py` 21 of 21). Verified `selftest_repair_at_refusal.py` passes (`0 failed`). Marked clean. Census now reads `RESULT: 0 left of 2183 matched` (RC=0).
+- landed: main (with this log entry)
+- machine: nothing
