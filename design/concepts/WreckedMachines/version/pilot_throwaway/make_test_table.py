@@ -637,7 +637,37 @@ out = dict(
               % (HELD_GREP, len(held_hits), (" (%s)" % ", ".join(held_hits)) if held_hits else ""),
     unlisted_suites=UNLISTED, tests=T, bars=bars)
 
+def lost_entries(old_tests, new_tests):
+    """-> one line per hand-kept entry of the table on disk that this remake would drop: a test id it does not make, a path of
+    a test's `reads` it does not list, or a test's `observes` it writes otherwise. Builders after 2026-11-27 edited the table on
+    disk (4208df98089, 57b28c3423f); this maker cannot rebuild their entries, so a remake would delete them for good."""
+    lost = []
+    for tid, o in sorted(old_tests.items()):
+        n = new_tests.get(tid)
+        if not isinstance(o, dict):
+            continue
+        if not isinstance(n, dict):
+            lost.append("%s: the test is not made" % tid)
+            continue
+        gone = [r for r in o.get("reads") or [] if r not in (n.get("reads") or [])]
+        if gone:
+            lost.append("%s: reads %s dropped" % (tid, ", ".join(gone)))
+        if o.get("observes") and o.get("observes") != n.get("observes"):
+            lost.append("%s: observes rewritten" % tid)
+    return lost
+
+
 if __name__ == "__main__":
+    _old = json.loads((VER / "test_table.json").read_text()).get("tests") or {} if (VER / "test_table.json").exists() else {}
+    _lost = lost_entries(_old, T)
+    if _lost and "--drop-hand-entries" not in sys.argv:
+        print("REFUSED: this remake would drop %d hand-kept entr%s of version/test_table.json, which this maker cannot rebuild:"
+              % (len(_lost), "y" if len(_lost) == 1 else "ies"))
+        for ln in _lost:
+            print("  " + ln)
+        print("Nothing was written. Path to pass: keep the table on disk (`maturation.py certificate WreckedMachines --run` "
+              "stamps its runs), or put each entry into this maker first; --drop-hand-entries writes anyway.")
+        sys.exit(2)
     (VER / "test_table.json").write_text(json.dumps(out, indent=1) + "\n")
     off_built = [t for t in T.values() if t["kind"] == "offline" and not t.get("new")]
     new = [t for t in T.values() if t.get("new")]

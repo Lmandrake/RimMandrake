@@ -18,8 +18,8 @@ beautifully. Of course it should intelligently subagent fanout as needed."
 
 ## The mod as it stands
 
-- **Waiting on:** the Conductor: the mod stands at the Stage 3 exit and parks there (his order of 2026-11-27, item
-  RIMMANDRAKE_PARK_WRECKED_MACHINES_AT_STAGE_THREE_EXIT_HE_SAID_BREAKPOINTS); nothing waits on him
+- **Waiting on:** nothing: every Stage 3 exit test passes (2026-12-05 10:16 PM PST); the Conductor or the tick moves the
+  stage
 - **Stage now:** Stage 3, offline build, since 2026-11-27 5:35 AM PST (`version/stage_record.json`).
 - **Mod:** `src/RimMandrake/WreckedMachines` (mandrake.rm.wreckedmachines, namespace RimMandrake.WreckedMachines,
   prefix RM_), the generic RimMandrake tier. The Utinni layer and ship parts are later work.
@@ -30,10 +30,8 @@ beautifully. Of course it should intelligently subagent fanout as needed."
 - **Design input:** `design/specs/2026-11-26-wrecked-machines-fable/tickets_bundle.md` (the 10 open tickets, read
   against the code). The old `DESIGN.md`, `MACHINES.md`, `V2.md` and the north-star walk are input, not settled.
 - **Small list:** `version/small_list.json`, tier `wreckedmachines_solo`.
-- **Next:** when the mod is taken up again: the parts in `src/RimMandrake/WreckedMachines/DESIGN.md` "Not built yet"
-  (placement, the stop of the base game's hand-outs, the Refurbished take-apart, the autofarmer's Kludged speed, who may lift
-  a wreck, `sc_old_save`). Every Stage 3 exit test passes without them, because their scenes are written; a move to the
-  blind challenge before they are built sends the mod back from the in-game stage.
+- **Next:** the blind challenge (Stages 4 and 5). Every part of `DESIGN.md` "Not built yet" is built; the scenes that read
+  those parts have not run in the game on this build. The live plan is `version/live_plan.md`.
 
 ## History
 
@@ -193,3 +191,14 @@ beautifully. Of course it should intelligently subagent fanout as needed."
   has its generator (6000 situations); the repair state machine had its walk; the mod's other decisions are the game's own
   machinery and are read live.
 
+### 2026-12-05 10:16 PM PST, Offline build (Stage 3): the last unbuilt part built, every exit test passes (by BENCH)
+
+- **Census.** A run that did not write the code read 41e410d334 (the autofarmer step, the inventory-pickup lift patches, the
+  take-apart inheritance) into `version/build_state.md` (98da61b7b89). `mod_built` reads BUILT.
+- **Built.** `PlantLighterWrecked`, the control row of `sc_three_looks_rows`: the first Kludged machine of a line draws its
+  line's Wrecked picture in a lighter shade (eeadfc5f0e). Its scene has not run in the game.
+- **Certificate.** Red proof of `sc_text_names_no_setting` recorded again on its current file; `certificate --run` reran the
+  stale deciders; the certificate to the blind challenge reads OK (15 bars). Bars not runnable: 0 before, 0 after.
+- **Tool.** The mod's throwaway table maker would have deleted hand-kept entries of `version/test_table.json` (the whole
+  `T_TAKE_APART_NO_COMPONENT`, three reads of `T_KERNEL_FUZZ`, three of `sc_old_save`); it now refuses and names them. The table
+  on disk stays the record, stamped by `certificate --run`.
