@@ -2,10 +2,10 @@
   "schema": 1,
   "mod": "Graffiti",
   "version": "0.1.0",
-  "stage": "blind_challenge",
-  "stage_label": "Blind challenge, tests first (Stages 4 and 5)",
-  "since": "2026-11-16T14:37:31-08:00",
-  "since_from": "advance by BENCH",
+  "stage": "in_game",
+  "stage_label": "In-game acceptance (Stage 6)",
+  "since": "2026-12-05T23:51:33-08:00",
+  "since_from": "advance by RUNNER",
   "at_door": false,
   "seeded": {
     "at": "2026-11-15T11:39:31-08:00",
@@ -86,6 +86,40 @@
         "fourth_cycle",
         "judge_certificate"
       ]
+    },
+    {
+      "from": "blind_challenge",
+      "to": "in_game",
+      "at": "2026-12-05T23:51:33-08:00",
+      "by": "RUNNER",
+      "why": "Blind challenge complete: blind cycle 2: exit met (the block says exit_met false (read as the owed fix reader, now done) and every file check agrees (0 offline bars, 0 deciders rerun PASS); lane-1 not_kernel UNSETTLED row(s) deferred to Stage 6, owed there: L1_NK_ART_READING, L1_NK_FIGHTS_RESTRICTIONS, L1_NK_IDEO_SIGIL_ICON, L1_NK_PAINT_DIES_WITH_WALL, L1_NK_PLAYER_ORDERS, L1_NK_RAID_LIVE, L1_NK_REREAD_OPINION_ONCE, L1_NK_SOAK_AND_WALK)",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "steward_confirms": "the program's reading of the exit on 400285fe7c30: blind cycle 2: exit met (the block says exit_met false (read as the owed fix reader, now done) and every file check agrees (0 offline bars, 0 deciders rerun PASS); lane-1 not_kernel UNSETTLED row(s) deferred to Stage 6, owed there: L1_NK_ART_READING, L1_NK_FIGHTS_RESTRICTIONS, L1_NK_IDEO_SIGIL_ICON, L1_NK_PAINT_DIES_WITH_WALL, L1_NK_PLAYER_ORDERS, L1_NK_RAID_LIVE, L1_NK_REREAD_OPINION_ONCE, L1_NK_SOAK_AND_WALK)",
+        "card": "blind_challenge",
+        "card_by": "program",
+        "card_commit": "400285fe7c303b4810e3260124e62341fd8ba13e"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "steward_confirms",
+        "exit_met",
+        "judge_certificate"
+      ]
     }
-  ]
+  ],
+  "cards": {
+    "blind_challenge": {
+      "card": "blind_challenge",
+      "by": "program",
+      "commit": "400285fe7c303b4810e3260124e62341fd8ba13e",
+      "at": "2026-12-06T07:47:48Z",
+      "why": "blind cycle 2: exit met (the block says exit_met false (read as the owed fix reader, now done) and every file check agrees (0 offline bars, 0 deciders rerun PASS); lane-1 not_kernel UNSETTLED row(s) deferred to Stage 6, owed there: L1_NK_ART_READING, L1_NK_FIGHTS_RESTRICTIONS, L1_NK_IDEO_SIGIL_ICON, L1_NK_PAINT_DIES_WITH_WALL, L1_NK_PLAYER_ORDERS, L1_NK_RAID_LIVE, L1_NK_REREAD_OPINION_ONCE, L1_NK_SOAK_AND_WALK)",
+      "version": "0.1.0"
+    }
+  }
 }

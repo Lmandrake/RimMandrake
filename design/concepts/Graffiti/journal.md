@@ -11,14 +11,14 @@ it among the advancing mods; the Dispatch step never launches the Designer.
 
 ## The mod as it stands
 
-- **Stage now:** Stages 4 and 5, the blind challenge (tests first), since 2026-11-16 2:37 PM PST (`version/stage_record.json`).
+- **Stage now:** Stage 6, in-game acceptance, since 2026-12-05 11:51 PM PST (`version/stage_record.json`).
 - **Design Version:** none yet; it is cut at the Designer's Lock step, which Graffiti has not passed.
 - **Designer:** `stage.json` reads its Lock step, status waiting_owner, parked (second_refusal, 2026-11-15T09:32Z) on
   `park_summary.md`. Accepted: Read, Argue the idea, Argue the edge, Write, Exam (64 frozen scenarios, both Readers
   matched). The coverage judge (rm-coverage-judge-1794734941) holds 22 of 24 fixes; gaps g1 (after_the_raid shares
   inv_player_orders with the spree corridor) and g18 (a wall's far side takes paint, no live control) stay open. The
   Designer can fix both at its Write step without him.
-- **Waiting on:** the fixer on RIMMANDRAKE_BUILD_GRAFFITI_RAIDER_PRESSURE_BLIND_FOUND_ZERO_HITS; then blind cycle 2 (his card on ugliness_visible's wording is answered and carried out, 2026-11-16 8:23 PM PST)
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-05 11:51 PM PST).
 - **Budget:** 6.94M weighted tokens of the 4M task cap spent (advisory outside a judge loop); the judge-and-rework loop
   since 2026-11-15T08:27Z has spent about 3.4M of its 8M ceiling (twice the cap).
 - **Next:** on his word, the Designer (`role_launch.py`) reopens; rework sends it to the Write step for g1 and g18.
@@ -116,3 +116,15 @@ item RIMMANDRAKE_REWORD_DESIGNER_BARS_PINNING_NUMBERS_NOT_HIS.
 - CONDUCTOR INTERVENED (stage 6, 2026-12-05 10:05 AM PST, kind release): the hold of 2026-11-18 10:22 AM PST is lifted. Its reason, the token resets of Wednesday 2026-11-18, ended that day. The owner's card answer of 2026-12-04 10:55 PM PST picked Graffiti to advance beside Ignition, and the Conductor lifted his mod hold at 11:15 PM PST (control act ct_000630). The pipeline switch on Graffiti (control act ct_000633) still stands until its readiness list reads READY.
 - LONG-PLAY CUT APPLIED (2026-12-05, bundle step 1, item RIMMANDRAKE_APPLY_LONG_PLAY_CUTS_GRAFFITI_AND_SLACK_LOCKED, parent RIMMANDRAKE_RULE_LONG_PLAY_BARS_TWENTY_ARE_CLEANSED): the Conductor's signed cuts of `stories_not_tax` and `walk_lived_in` (act OWNER:1795952062904058362) written into tree.json by `apply_long_play_rulings.py --apply Graffiti`; the bars.md tree.json row re-pinned to `99bd498132`. No `designer_stage.py repin` (the recipe's call for Graffiti): the Cold Reader exam reads void on the new tree until a retake; the bar ids and locked_bars.json do not move.
 - SCENES RE-PINNED (2026-12-05, bundle steps 2, 3 and 6, item RIMMANDRAKE_LIFT_GRAFFITI_HOLD_AND_START_ITS_BUNDLE_WHEN_PREP_LANDS): scenes.json moves to the five scene modules; the seven oversized scenes give way to eight small live scenes and one offline (`split_from` on each); `sc_breach_toggle` and `P_A9` leave; no bar's words changed. bars.md row re-pinned to `10943ddb45`.
+
+### 2026-12-05 11:51 PM PST, stage change: Blind challenge, tests first (Stages 4 and 5) to In-game acceptance (Stage 6) (by RUNNER)
+
+- Why: Blind challenge complete: blind cycle 2: exit met (the block says exit_met false (read as the owed fix reader, now done) and every file check agrees (0 offline bars, 0 deciders rerun PASS); lane-1 not_kernel UNSETTLED row(s) deferred to Stage 6, owed there: L1_NK_ART_READING, L1_NK_FIGHTS_RESTRICTIONS, L1_NK_IDEO_SIGIL_ICON, L1_NK_PAINT_DIES_WITH_WALL, L1_NK_PLAYER_ORDERS, L1_NK_RAID_LIVE, L1_NK_REREAD_OPINION_ONCE, L1_NK_SOAK_AND_WALK)
+- Checks passed: order, by, version, hold, steward_confirms, exit_met, judge_certificate.
+- Steward confirms: the program's reading of the exit on 400285fe7c30: blind cycle 2: exit met (the block says exit_met false (read as the owed fix reader, now done) and every file check agrees (0 offline bars, 0 deciders rerun PASS); lane-1 not_kernel UNSETTLED row(s) deferred to Stage 6, owed there: L1_NK_ART_READING, L1_NK_FIGHTS_RESTRICTIONS, L1_NK_IDEO_SIGIL_ICON, L1_NK_PAINT_DIES_WITH_WALL, L1_NK_PLAYER_ORDERS, L1_NK_RAID_LIVE, L1_NK_REREAD_OPINION_ONCE, L1_NK_SOAK_AND_WALK)
+- Card: blind_challenge
+- Card by: program
+- Card commit: 400285fe7c303b4810e3260124e62341fd8ba13e
+- Was, "Stage now": - **Stage now:** Stages 4 and 5, the blind challenge (tests first), since 2026-11-16 2:37 PM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** the fixer on RIMMANDRAKE_BUILD_GRAFFITI_RAIDER_PRESSURE_BLIND_FOUND_ZERO_HITS; then blind cycle 2 (his card on ugliness_visible's wording is answered and carried out, 2026-11-16 8:23 PM PST)
+- Record: `version/stage_record.json`.
