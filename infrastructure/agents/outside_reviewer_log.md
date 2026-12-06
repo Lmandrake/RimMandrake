@@ -3057,3 +3057,11 @@ Outcome: CLEAN
 - what: Read both selftest files whole against their boundary pages and code. Verified `t_runner_clone_leaves_mod_code_at_head`, `t_a_closing_game_is_waited_on_by_pid`, and `t_a_fresh_staged_companion_is_installed_not_built`. `boundary_check.py` read 24/24 and 25/25 promises covered. `selftest_test_budgets.py` (33/33, 0 failures) and `selftest_launch_wait_and_deploy.py` (0 failed) both passed. Marked both files clean. Census reads `RESULT: 0 left of 2197 matched` (RC=0).
 - landed: main (with this log entry)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE selftest_test_budgets (1 updated file)   Sun Dec  6 11:01:21 PST 2026
+- files: src/RimMandrake/Utils/selftest_test_budgets.py
+- result: CLEAN
+- what: Read `selftest_test_budgets.py` whole against `design/specs/2026-12-04-test-time-budgets/boundary.md` and `verified_pointer.py`. Verified the unavailable-pointer refusal check preserves both held files in `t_runner_sync_is_one_command`. `boundary_check.py` read 24/24 promises covered, and `selftest_test_budgets.py` passed (33/33, 0 failures). Marked clean. Census reads `RESULT: 0 left of 2197 matched` (RC=0).
+- landed: main (with this log entry)
+- machine: nothing
