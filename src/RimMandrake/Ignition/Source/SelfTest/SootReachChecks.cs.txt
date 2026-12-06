@@ -1,0 +1,83 @@
+// Run the shipped LaySoot against a reached cell and an adjacent closed doorway.
+using System;
+using System.Collections.Generic;
+using Verse;
+
+namespace RimMandrake.Ignition
+{
+    public partial class RM_IgnitionMapComponent
+    {
+        private readonly RM_SootBook sootBook = new RM_SootBook();
+        private readonly ClosedDoorMap gameMap = new ClosedDoorMap();
+
+        private sealed class ClosedDoorMap
+        {
+            public bool BlocksAir(Cell2 cell) => cell.X == 2 && cell.Y == 1;
+        }
+
+        public void CheckSootReach()
+        {
+            var reachedPawn = new Pawn();
+            var shieldedPawn = new Pawn();
+            var door = new Building();
+            map.Things[(1, 1)] = new List<Thing> { reachedPawn };
+            map.Things[(2, 1)] = new List<Thing> { shieldedPawn, door };
+
+            LaySoot(new List<BlastCell> { new BlastCell(1, 1, 1) });
+
+            if (!reachedPawn.Sooted || door.PaintColorDef?.defName != RM_SootKernel.CharredColor)
+                throw new Exception("The reached pawn and the closed door facing the blast should both take soot.");
+            if (shieldedPawn.Sooted)
+                throw new Exception("A pawn in the closed doorway outside the blast's air reach took soot.");
+        }
+
+        private static string ThingKey(Building building) => "door";
+        private static string FloorKey(IntVec3 cell) => $"floor:{cell.x},{cell.z}";
+        private static ColorDef SootColor(string name) => name == null ? null : new ColorDef { defName = name };
+        private static void SootPawn(Pawn pawn, HediffDef def, double strength) => pawn.Sooted = true;
+    }
+}
+
+namespace Verse
+{
+    public partial class Map
+    {
+        public readonly Dictionary<(int, int), List<Thing>> Things = new();
+        public readonly TerrainGrid terrainGrid = new TerrainGrid();
+    }
+
+    public partial struct IntVec3
+    {
+        public List<Thing> GetThingList(Map map) => map.Things.TryGetValue((x, z), out var things) ? things : new List<Thing>();
+    }
+
+    public class Thing { }
+    public class Pawn : Thing
+    {
+        public readonly RaceProperties RaceProps = new RaceProperties();
+        public bool Dead, Sooted;
+    }
+    public class RaceProperties { public bool IsFlesh = true; }
+    public class Building : Thing
+    {
+        public readonly ThingDef def = new ThingDef();
+        public bool Destroyed;
+        public ColorDef PaintColorDef;
+        public void ChangePaint(ColorDef color) => PaintColorDef = color;
+    }
+    public class ThingDef { public readonly BuildingProperties building = new BuildingProperties(); }
+    public class BuildingProperties { public bool paintable = true; }
+    public class ColorDef { public string defName; }
+    public class HediffDef { }
+    public static class DefDatabase<T> where T : new()
+    {
+        public static T GetNamedSilentFail(string name) => new T();
+    }
+    public class TerrainDef { public bool IsFloor, IsRoad, IsWater; }
+    public class TerrainGrid
+    {
+        public TerrainDef TerrainAt(IntVec3 cell) => null;
+        public ColorDef ColorAt(IntVec3 cell) => null;
+        public void SetTerrainColor(IntVec3 cell, ColorDef color) { }
+    }
+}

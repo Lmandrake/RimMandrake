@@ -172,15 +172,14 @@ namespace RimMandrake.Ignition.SelfTest
             t.RunCase("soot/pawns_in_reach_are_blackened", () =>
             {
                 var reach = Reach(15, 15, 6, new HashSet<(int, int)>());
-                double near = 0, edge = 0;
+                double near = 0;
                 foreach (BlastCell c in reach)
                 {
                     if (c.X == 16 && c.Y == 15) near = c.Strength;
-                    if (c.X == 20 && c.Y == 15) edge = c.Strength;
                 }
                 TestRunner.AssertTrue(RM_PawnSootKernel.Takes(near, true, false), "a colonist next to the blast is sooted");
                 TestRunner.AssertTrue(RM_PawnSootKernel.Takes(RM_SootKernel.SootFrom, true, false), "an animal at the soot's edge is sooted");
-                TestRunner.AssertTrue(!RM_PawnSootKernel.Takes(edge, true, false) || edge >= RM_SootKernel.SootFrom, "no soot past the soot's edge");
+                TestRunner.AssertTrue(!RM_PawnSootKernel.Takes(RM_SootKernel.SootFrom * 0.99, true, false), "positive blast strength just below the soot threshold leaves a pawn clean");
                 TestRunner.AssertTrue(!RM_PawnSootKernel.Takes(0, true, false), "a pawn out of reach is clean");
                 TestRunner.AssertTrue(!RM_PawnSootKernel.Takes(near, false, false), "a mechanoid takes no soot");
                 TestRunner.AssertTrue(!RM_PawnSootKernel.Takes(near, true, true), "a corpse takes no soot");

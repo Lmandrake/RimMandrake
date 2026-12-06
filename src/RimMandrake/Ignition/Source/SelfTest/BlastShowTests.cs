@@ -68,7 +68,10 @@ namespace RimMandrake.Ignition.SelfTest
                                 for (int seed = 1; seed <= 40; seed++)
                                 {
                                     cases++;
-                                    foreach (BlastSmokePuff p in RM_BlastSmokeShow.Plan(r, w * dx, w * dz, roofed, seed))
+                                    List<BlastSmokePuff> puffs = RM_BlastSmokeShow.Plan(r, w * dx, w * dz, roofed, seed);
+                                    TestRunner.AssertTrue(puffs.Count >= RM_BlastSmokeShow.MinPuffs,
+                                        $"r={r} roofed={roofed}: the blast has a smoke column");
+                                    foreach (BlastSmokePuff p in puffs)
                                     {
                                         TestRunner.AssertEqual(0.0, p.RotationRateDeg, "a puff never spins");
                                         double up = Math.Cos(p.VelocityAngleDeg * Math.PI / 180.0) * p.Speed;

@@ -314,7 +314,7 @@ namespace RimMandrake.Ignition
             var sheets = new List<AshSheet>();
             if (!storm || amount <= 0) return sheets;
             double hard = Math.Max(1.0, Math.Min(2.0, windStrength / HardWind));
-            int n = (int)Math.Round(SheetsAtHardWind * hard * Math.Min(2.0, amount));
+            int n = Math.Max(1, (int)Math.Round(SheetsAtHardWind * hard * Math.Min(2.0, amount)));
             double len = Math.Sqrt(ux * ux + uz * uz);
             if (len < 1e-9) { ux = 1; uz = 0; len = 1; }
             ux /= len; uz /= len;

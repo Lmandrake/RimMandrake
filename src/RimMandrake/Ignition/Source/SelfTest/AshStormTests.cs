@@ -116,6 +116,15 @@ namespace RimMandrake.Ignition.SelfTest
                 for (int z = 5; z < 95; z++) { west += da[z * W + 1]; east += da[z * W + 96]; }
                 TestRunner.AssertTrue(east > 2 * west, $"the storm carries ash downwind: downwind edge {east:F2} vs upwind edge {west:F2}");
             });
+            t.RunCase("ash_storm/light_fall_still_draws_downwind_sheets", () =>
+            {
+                double wind = RM_AshStormKernel.HardWind;
+                bool storm = RM_AshStormKernel.IsStorm(true, wind, on);
+                List<AshSheet> sheets = RM_AshStormKernel.Sheets(storm, wind, 0.1, 0.0, 1.0, 7);
+                TestRunner.AssertTrue(sheets.Count > 0, "a light fall at hard wind still draws storm sheets");
+                foreach (AshSheet sheet in sheets)
+                    TestRunner.AssertTrue(sheet.Vz > 0, "the light storm sheets move downwind");
+            });
             t.RunCase("ash_storm/survives_save_load_mid_storm", () =>
             {
                 var a = new RM_AshKernel(W, H); var da = new float[W * H];

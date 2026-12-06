@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -76,24 +77,25 @@ def _files(mod_dir: Path):
                 yield Path(root) / f
 
 
-def _code(text: str) -> str:
-    """The text with // line comments and <!-- --> XML comments taken out: a marker in a comment is no producer."""
-    out = []
-    for line in text.splitlines():
-        out.append(line.split("//", 1)[0] if "//" in line and not line.lstrip().startswith("<") else line)
-    s = "\n".join(out)
-    while "<!--" in s:
-        a = s.index("<!--")
-        b = s.find("-->", a)
-        s = s[:a] + ("" if b < 0 else s[b + 3:])
-    return s
+# Match quoted literals first so comment delimiters in C# strings are preserved.
+CS_TOKEN = re.compile(
+    r'''@"(?:""|[^"])*"|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|//[^\r\n]*|/\*.*?\*/''',
+    re.DOTALL,
+)
+
+
+def _code(text: str, suffix: str) -> str:
+    """Remove comments so that a commented producer does not count."""
+    if suffix == ".cs":
+        return CS_TOKEN.sub(lambda match: " " if match[0].startswith("/") else match[0], text)
+    return re.sub(r"<!--.*?-->", " ", text, flags=re.DOTALL)
 
 
 def _holders(mod_dir: Path, marker: str) -> list[str]:
     hits = []
     for f in _files(mod_dir):
         try:
-            if marker in _code(f.read_text(encoding="utf-8", errors="replace")):
+            if marker in _code(f.read_text(encoding="utf-8", errors="replace"), f.suffix):
                 hits.append(str(f.relative_to(mod_dir)))
         except OSError:
             continue
@@ -110,7 +112,7 @@ def census(mods: Path = MODS) -> tuple[int, list[str]]:
         return 2, ["COULD NOT LOOK: mod folder(s) missing under %s: %s" % (mods, ", ".join(missing))]
     for effect, (rel, marker), others in EFFECTS:
         f = ign / rel
-        own = f.is_file() and marker in _code(f.read_text(encoding="utf-8", errors="replace"))
+        own = f.is_file() and marker in _code(f.read_text(encoding="utf-8", errors="replace"), f.suffix)
         seconds = [(m, closes, _holders(mods / m, mk)) for m, mk, closes in others]
         doubled = [(m, closes, h) for m, closes, h in seconds if h]
         if own and not doubled:
@@ -123,7 +125,7 @@ def census(mods: Path = MODS) -> tuple[int, list[str]]:
             lines.append("DOUBLED  %s: a second producer in %s (%s); closes in %s" % (effect, m, ", ".join(h[:3]), closes))
     for m, rel, marker, what, closes in DECLARATIONS:
         f = mods / m / rel
-        ok = f.is_file() and marker in _code(f.read_text(encoding="utf-8", errors="replace"))
+        ok = f.is_file() and marker in _code(f.read_text(encoding="utf-8", errors="replace"), f.suffix)
         if ok:
             lines.append("DECLARED %s: %s" % (m, what))
         else:
@@ -171,6 +173,8 @@ def _selftest() -> int:
     run("one producer each, every declaration made: green", 0)
     run("a second producer moved to another file of its mod: red", 1,
         second={"ExplosiveKnockback": "public static FleckDef RM_KnockbackBlastSmoke;"})
+    run("a removed producer left in a C# block comment: green", 0,
+        second={"ExplosiveKnockback": "/*\npublic static FleckDef RM_KnockbackBlastSmoke;\n*/"})
     run("Ignition's own producer missing: red", 1, drop_own="Source/Game/Soot.cs")
     run("a tenant's declaration missing: red", 1, declare=False)
     with tempfile.TemporaryDirectory(prefix="handoff-census-") as tmp:

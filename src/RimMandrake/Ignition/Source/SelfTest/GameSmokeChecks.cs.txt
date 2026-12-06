@@ -9,6 +9,10 @@ var before = new RM_IgnitionMapComponent(map);
 
 switch (args[0])
 {
+    case "soot_reach":
+        before.FinalizeInit();
+        before.CheckSootReach();
+        break;
     case "hover_wisp":
         SmokeReadoutChecks.CheckWisp(map, before);
         break;
@@ -172,7 +176,7 @@ namespace Verse
         public virtual void MapComponentTick() { }
         public virtual void MapComponentUpdate() { }
     }
-    public class Map
+    public partial class Map
     {
         public MapComponent Component;
         public IntVec3 Size = new IntVec3(34, 0, 17);
@@ -195,7 +199,7 @@ namespace Verse
         public static TickManager TickManager = new TickManager();
     }
     public class TickManager { public int TicksGame => 61; }
-    public struct IntVec3
+    public partial struct IntVec3
     {
         public int x, z;
         public IntVec3(int x, int y, int z) { this.x = x; this.z = z; }

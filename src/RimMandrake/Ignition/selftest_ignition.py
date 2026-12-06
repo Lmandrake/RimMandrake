@@ -271,8 +271,17 @@ def check_game_smoke(dotnet: str, only: str | None = None) -> bool:
             "public partial class RM_IgnitionMapComponent {\n" + "\n".join(methods) + "\n}}",
             encoding="utf-8",
         )
+        soot = (game / "Soot.cs").read_text(encoding="utf-8")
+        start = soot.index("        private void LaySoot(")
+        end = soot.index("        private static void SootPawn(", start)
+        (folder / "LaySoot.cs").write_text(
+            "using System.Collections.Generic; using Verse; namespace RimMandrake.Ignition {"
+            "public partial class RM_IgnitionMapComponent {\n" + soot[start:end] + "}}",
+            encoding="utf-8",
+        )
+        shutil.copyfile(HERE / "Source" / "SelfTest" / "SootReachChecks.cs.txt", folder / "SootReachChecks.cs")
         project_arg = _wsl_to_win(project) if stage is not None else str(project)
-        checks = (only,) if only else ("section", "room", "paused", "hover_wisp", "hover_patch")
+        checks = (only,) if only else ("section", "room", "paused", "hover_wisp", "hover_patch", "soot_reach")
         results = []
         for check in checks:
             ok, _ = run_step(f"game_smoke:{check}", [dotnet, "run", "--project", project_arg,
@@ -434,7 +443,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.only == "game_smoke":
         return 0 if check_game_smoke(dotnet) else 1
 
-    if args.only in ("hover_wisp", "hover_patch"):
+    if args.only in ("hover_wisp", "hover_patch", "soot_reach"):
         return 0 if check_game_smoke(dotnet, args.only) else 1
 
     if args.only:

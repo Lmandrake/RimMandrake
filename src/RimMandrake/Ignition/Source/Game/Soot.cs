@@ -31,6 +31,21 @@ namespace RimMandrake.Ignition
         {
             if (!RM_SootKernel.Enabled(S) || reach == null || reach.Count == 0) return;
             HediffDef pawnSoot = DefDatabase<HediffDef>.GetNamedSilentFail(RM_PawnSootKernel.HediffDefName);
+            if (pawnSoot != null)
+            {
+                foreach (BlastCell bc in reach)
+                {
+                    var c = new IntVec3(bc.X, 0, bc.Y);
+                    if (!c.InBounds(map)) continue;
+                    List<Thing> things = c.GetThingList(map);
+                    for (int i = things.Count - 1; i >= 0; i--)
+                    {
+                        if (things[i] is Pawn p
+                            && RM_PawnSootKernel.Takes(bc.Strength, p.RaceProps != null && p.RaceProps.IsFlesh, p.Dead))
+                            SootPawn(p, pawnSoot, bc.Strength);
+                    }
+                }
+            }
             foreach (BlastCell bc in RM_SootKernel.ThingCells(reach, Width, Height, (x, z) => gameMap.BlocksAir(new Cell2(x, z))))
             {
                 var c = new IntVec3(bc.X, 0, bc.Y);
@@ -46,11 +61,6 @@ namespace RimMandrake.Ignition
                         string paint = sootBook.Lay(ThingKey(b), false, b.PaintColorDef?.defName, level, RM_SootKernel.ThingSootTicks);
                         ColorDef cd = SootColor(paint);
                         if (cd != null) b.ChangePaint(cd);
-                    }
-                    else if (t is Pawn p && pawnSoot != null
-                             && RM_PawnSootKernel.Takes(bc.Strength, p.RaceProps != null && p.RaceProps.IsFlesh, p.Dead))
-                    {
-                        SootPawn(p, pawnSoot, bc.Strength);
                     }
                 }
                 TerrainDef floor = map.terrainGrid.TerrainAt(c);
