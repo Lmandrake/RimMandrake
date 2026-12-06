@@ -2438,3 +2438,10 @@ Outcome: CLEAN
 - what: Read all six new preflight files whole against `design/specs/2026-12-05-preflight-one-program/boundary.md` and `maturation.read_preflight_exit`. Verified `code_review_status.py check src/RimMandrake/rimflow/preflight.py` CLEAN (7 of 7 promises covered, `selftest_preflight.py` ALL PASS 0 failed), `selftest_shared_lists.py` ALL PASS, and `tests_name_their_part.py check` 0 refused. Logged one minor nit on `design/specs/2026-12-05-preflight-one-program/polish.md` (`--no-run` with 0 built offline tests). Marked all six files clean. Census now reads `RESULT: 0 left of 2183 matched` (RC=0).
 - landed: main (with this log entry)
 - machine: nothing
+
+## SCAN_UNREAD_PIPELINE preflight.py (upstream update)   Sat Dec  5 21:03:16 PST 2026
+- files: src/RimMandrake/rimflow/preflight.py
+- result: CLEAN
+- what: Read updated `preflight.py` (377 lines, removing `[:300]`/`[:160]` output truncations) whole against `design/specs/2026-12-05-preflight-one-program/boundary.md`. Verified `selftest_preflight.py` ALL PASS (0 failed) and `code_review_status.py check src/RimMandrake/rimflow/preflight.py` CLEAN (7 of 7 promises covered). Marked clean. Census now reads `RESULT: 0 left of 2183 matched` (RC=0).
+- landed: main (with this log entry)
+- machine: nothing
