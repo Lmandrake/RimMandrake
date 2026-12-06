@@ -224,6 +224,8 @@ namespace RimMandrake.Graffiti
         /// <summary>The same mark painted again where it stands is a new piece of work, by a new hand: nobody has read it, nobody has crossed it out.</summary>
         private void MadeAfresh()
         {
+            placedTick = Find.TickManager.TicksGame;
+            weatherStep = WeatherStepNow(out _);
             readBy.Clear();
             factionsRead.Clear();
             valuedBy.Clear();

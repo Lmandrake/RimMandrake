@@ -1276,6 +1276,7 @@ namespace RimMandrake.Graffiti
         public static float WeatherFade(float ageDays, float lifeDays)
         {
             if (lifeDays <= 0f) return 0f;
+            if (ageDays >= lifeDays) return 1f;
             float f = (ageDays / lifeDays - 0.6f) / 0.4f;
             return f < 0f ? 0f : (f > 1f ? 1f : f);
         }

@@ -502,7 +502,7 @@ namespace RimMandrake.Graffiti.SelfTest
                     float early = life * 0.6f * (float)r.NextDouble() * 0.999f;
                     Check(fade(0f, life) == 0f && fade(early, life) == 0f, $"alpha 1 before 60% of its life ({form} craft {craft}: fade at {early:F3} of {life:F3} days is {fade(early, life)})");
                     float end = fade(life, life), after = fade(life * (1.01f + (float)r.NextDouble()), life);
-                    Check(1f - end <= 1e-6f && step(end) == 4, $"alpha 0 at its end ({form} craft {craft}: fade {end}, step {step(end)})");
+                    Check(end == 1f && step(end) == 4, $"alpha 0 at its end ({form} craft {craft}: fade {end}, step {step(end)})");
                     Check(after == 1f && step(after) == 4, $"gone stays gone after its end (fade {after})");
                 }
             }

@@ -39,16 +39,16 @@
   "test_blob": "c916358994374601b9d118eb5633a2bcbd89ece2"
  },
  "T_WEATHER_OFFLINE": {
-  "at": "2026-12-06T00:00:39Z",
+  "at": "2026-12-06T02:42:51Z",
   "command": "python3 src/RimMandrake/Utils/selftest_graffiti_weather.py",
   "file": "src/RimMandrake/Utils/selftest_graffiti_weather.py",
-  "last": "T_WEATHER_OFFLINE: FAIL (kernel weather family green; permanent rule RED)",
-  "patch": "diff --git a/src/RimMandrake/Graffiti/Source/Filth_Mark.cs b/src/RimMandrake/Graffiti/Source/Filth_Mark.cs\nindex 366fc04535..cdbf346d95 100644\n--- a/src/RimMandrake/Graffiti/Source/Filth_Mark.cs\n+++ b/src/RimMandrake/Graffiti/Source/Filth_Mark.cs\n@@ -193,7 +193,7 @@ namespace RimMandrake.Graffiti\n             fade = 0f;\n             if (permanent || placedTick == -1 || !Spawned) return 0;     // -1 is no date; a proof may date a mark back before the game began\n             ModExtension_Graffiti ext = def.GetModExtension<ModExtension_Graffiti>();\n-            float life = RM_GraffitiKernel.WeatherDays(ext?.form ?? GraffitiForm.Scrawl, hasCraft ? craft : RM_GraffitiKernel.Normal, !Map.roofGrid.Roofed(Position), thingIDNumber);\n+            float life = RM_GraffitiKernel.WeatherDays(ext?.form ?? GraffitiForm.Scrawl, hasCraft ? craft : RM_GraffitiKernel.Normal, Map.roofGrid.Roofed(Position), thingIDNumber);\n             fade = RM_GraffitiKernel.WeatherFade((Find.TickManager.TicksGame - placedTick) / (float)GenDate.TicksPerDay, life);\n             return RM_GraffitiKernel.WeatherStep(fade);\n         }\n",
+  "last": "T_WEATHER_OFFLINE: FAIL (kernel weather family RED; permanent rule green)",
+  "patch": "diff --git b/src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs a/src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs\nindex 5e15c281ed8..6c5a9dd258b 100644\n--- b/src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs\n+++ a/src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs\n@@ -1276,7 +1276,6 @@ namespace RimMandrake.Graffiti\n         public static float WeatherFade(float ageDays, float lifeDays)\n         {\n             if (lifeDays <= 0f) return 0f;\n-            if (ageDays >= lifeDays) return 1f;\n             float f = (ageDays / lifeDays - 0.6f) / 0.4f;\n             return f < 0f ? 0f : (f > 1f ? 1f : f);\n         }\n",
   "patch_files": [
-   "src/RimMandrake/Graffiti/Source/Filth_Mark.cs"
+   "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs"
   ],
-  "patch_sha": "be6614f2efacdc1a",
+  "patch_sha": "eb40e39784367f05",
   "rc": 1,
-  "test_blob": "9cc0e3431514647e4c1a1b732f344857218e7231"
+  "test_blob": "84cd8b2854f35a7475b6e306f0e762b132ddefab"
  }
 }

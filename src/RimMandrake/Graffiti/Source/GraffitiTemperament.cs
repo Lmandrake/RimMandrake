@@ -81,6 +81,8 @@ namespace RimMandrake.Graffiti
         private static readonly Dictionary<int, KeyValuePair<int, RM_Temper>> cache = new Dictionary<int, KeyValuePair<int, RM_Temper>>();
         private const int CacheTicks = 2500;
 
+        internal static void ResetCache() { cache.Clear(); }
+
         private static List<RM_TemperamentRow> Rows
         {
             get
@@ -348,12 +350,14 @@ namespace RimMandrake.Graffiti
         public override void StartedNewGame()
         {
             base.StartedNewGame();
+            GraffitiTemperament.ResetCache();
             GraffitiSocial.ResetForGame();
         }
 
         public override void LoadedGame()
         {
             base.LoadedGame();
+            GraffitiTemperament.ResetCache();
             GraffitiSocial.ResetForGame();
             foreach (Map map in Find.Maps)
             {

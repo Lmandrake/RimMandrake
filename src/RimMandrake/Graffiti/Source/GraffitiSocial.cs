@@ -433,6 +433,7 @@ namespace RimMandrake.Graffiti
             RM_Temper temper = GraffitiTemperament.Of(v);
             if (temper.numb) return false;
             bool own = m.maker == v;
+            if (!RM_GraffitiKernel.StillSpeaks(m.defaced, own)) return false;
             float again = first ? 1f : RM_GraffitiKernel.RereadFactor;
             bool did = false;
             // The paint itself, before what it says: a plain tag is still a good or a bad piece of work (personality pass, section 9).
@@ -452,7 +453,6 @@ namespace RimMandrake.Graffiti
                 Trace(v.LabelShort + " minds the mess at " + m.Position + " (neat " + temper.neat + ")");
             }
             RM_Viewer standing = StandingOf(v, m);
-            if (!RM_GraffitiKernel.StillSpeaks(m.defaced, standing.isMaker)) return did;
             RM_Reaction reaction = RM_GraffitiKernel.ReactionOf(m.Meaning, standing);
             Trace(v.LabelShort + (first ? " reads " : " rereads ") + m.def.defName.Replace("RM_Graffiti_", "") + "@" + m.Position + " by " + (m.maker?.LabelShort ?? "-")
                 + " about " + (m.subject?.LabelShort ?? "-") + " -> " + reaction + " (maker " + standing.isMaker + ", subject " + standing.isSubject + ", of subject "

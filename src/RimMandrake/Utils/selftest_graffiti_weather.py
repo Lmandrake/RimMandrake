@@ -143,7 +143,7 @@ def source_half():
 KERNEL_MUTANTS = [
     ("roof and rain swapped", "float days = outdoors ? 22f : 44f;", "float days = outdoors ? 44f : 22f;"),
     ("fade from 50%", "float f = (ageDays / lifeDays - 0.6f) / 0.4f;", "float f = (ageDays / lifeDays - 0.5f) / 0.5f;"),
-    ("never quite gone", "return f < 0f ? 0f : (f > 1f ? 1f : f);", "return f < 0f ? 0f : (f > 0.9f ? 0.9f : f);"),
+    ("never quite gone", "if (ageDays >= lifeDays) return 1f;", "if (ageDays >= lifeDays) return 0.9f;"),
 ]
 
 

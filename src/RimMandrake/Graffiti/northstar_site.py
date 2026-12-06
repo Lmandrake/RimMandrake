@@ -16,9 +16,12 @@ SITE = (60, 60, 80, 80)     # carved at the map centre by the suite; checked for
 
 def preflight(s):
     bad = []
-    mm = s.call("jawa/map_info") or {}
-    if min(mm.get("sizeX") or 0, mm.get("sizeZ") or 0) < 150:
-        bad.append("map_size: both axes must be >= 150, got %sx%s" % (mm.get("sizeX"), mm.get("sizeZ")))
+    try:
+        mm = s.call("jawa/map_info") or {}
+        if min(mm.get("sizeX") or 0, mm.get("sizeZ") or 0) < 150:
+            bad.append("map_size: both axes must be >= 150, got %sx%s" % (mm.get("sizeX"), mm.get("sizeZ")))
+    except Exception as ex:
+        bad.append("map_size: %s" % ex)
     try:
         site.dlc_status(s)
     except Exception as ex:

@@ -178,6 +178,7 @@ namespace RimMandrake.Graffiti
             this.FailOnDespawnedOrNull(TargetIndex.A);
             // A painter under the player's orders is not to be had out with: the grudge stays open for later (owner: a blocked answer stays open).
             this.FailOn(() => Painter.Downed || Painter.InMentalState || Painter.Drafted);
+            this.FailOn(() => !Painter.Position.InAllowedArea(pawn));
             yield return Toils_Interpersonal.GotoInteractablePosition(TargetIndex.A);
             yield return Toils_Interpersonal.WaitToBeAbleToInteract(pawn);
             Toil confront = ToilMaker.MakeToil("MakeNewToils");
