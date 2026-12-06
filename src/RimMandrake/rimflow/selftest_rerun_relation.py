@@ -2116,6 +2116,38 @@ def t_reached_part_follows_the_declared_csharp():
     ok(name + ": ~ and a named member of one file are both read", got == ["touched", "touched", "untouched"], got)
 
 
+def t_part_words_are_shared_by_declaration():
+    """Checks that declare the same C# by the same parts share the words they follow, and a word that names no unit of
+    a file neither changes that file's reach nor runs cs_reach again. (GSS 0.3.0, 2026-12-05: with every check
+    declared by parts, a cache keyed on the check and on all its words ran cs_reach 10,317 times for 40 checks; the
+    table took over 10 minutes, 35 s after.)"""
+    name = "part-words-are-shared-by-declaration"
+    decl = [H + "::Fire", S + "::~"]
+    tr, base, tests = _part_tree({"c0": list(decl), "c1": list(decl), "other": [H + "::Rain", S + "::~"]})
+    try:
+        RR.forget()
+        rel = RR.Relation(tr.root, "Planted", tests)
+        a, b, c = (rel._part_words(t, base) for t in ("c0", "c1", "other"))
+        ok(name + ": two checks with one declaration share one set of words", a is b and a and a != c,
+           "c0 %d words, c1 the same object: %s, other differs: %s" % (len(a), a is b, a != c))
+        calls, real = [], RR.cs_reach
+
+        def counted(*x, **k):
+            calls.append(1)
+            return real(*x, **k)
+        RR.cs_reach = counted
+        try:
+            one = rel._part_reach(base, S, frozenset(), a)
+            n = len(calls)
+            two = rel._part_reach(base, S, frozenset(), set(a) | {"NoUnitOfSettingsHasThisName"})
+        finally:
+            RR.cs_reach = real
+        ok(name + ": a word that names no unit of the file leaves its reach and runs no cs_reach again",
+           one == two and len(calls) == n, "same reach: %s; cs_reach calls %d then %d" % (one == two, n, len(calls)))
+    finally:
+        tr.close()
+
+
 def t_part_file_follows_what_the_other_declared_csharp_calls():
     """A file declared by some of its parts still holds what the check's other declared C# calls there: Graffiti's
     sc_weathered_raid_mark declared Filth_Mark whole (MakeMark calls GraffitiSocial.Notify_WentOver) and GraffitiSocial.cs by
@@ -2359,6 +2391,7 @@ def main():
     t_unknown_part_relates_whole()
     t_reached_part_follows_the_declared_csharp()
     t_part_file_follows_what_the_other_declared_csharp_calls()
+    t_part_words_are_shared_by_declaration()
     t_changed_member_no_check_declares_is_listed()
     t_declared_none_is_read_as_no_csharp()
     t_reading_counts_live_checks_that_name_no_csharp_member()

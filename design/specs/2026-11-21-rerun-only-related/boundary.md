@@ -140,6 +140,11 @@ stage (the in-game build match, the Stage 6 exit, the visit brief, `./pipe why`,
 - **reached-part-follows-the-declared-csharp.** `F.cs::~` is touched by a changed member that the check's other declared
   C# names, at either commit, through `F.cs` to a fixed point: a setting, a tuning number or a kernel. With no other C#
   that reads, it relates whole.
+- **part-words-are-shared-by-declaration.** The words that a check declared by parts follows are one set for every
+  check that declares the same C# by the same parts, and a word that names no unit of a file neither changes that
+  file's reach nor runs `cs_reach` on it again. (GSS 0.3.0, 2026-12-05, all 228 in-game checks declared by parts: a
+  cache keyed on the check and on all its words ran `cs_reach` 10,317 times for 40 checks, and the table took over
+  10 minutes; with this, 35 s, against 21 s for the same table declared by whole files.)
 - **changed-member-no-check-declares-is-listed.** In a C# file that checks declare only by parts, the changed members that
   no check reaches rerun nothing and are listed (`F.cs::member`). A file that one check declares whole lists nothing.
 - **declared-none-is-read-as-no-csharp.** A live check whose `exercises` says `none` keeps its row on a change of shipped

@@ -1736,7 +1736,11 @@ class Relation:
 
     def _part_reach(self, sha, f, names, words, prev=None):
         """The units of `f` at a commit that the declared names (a type: all it holds) and the words of the check's other
-        declared C# (`~`) reach inside the file."""
+        declared C# (`~`) reach inside the file. Only the words that name a unit of the file can reach in it (cs_reach with
+        names_only reads a seed only as a unit's name), so the others are dropped before the cache key: a check's growing
+        words, and another check's, then share the reach (GSS 0.3.0, 2026-12-05: 228 checks declared by parts ran
+        cs_reach 10,317 times for 40 of them, over 10 minutes for the table, 20 s by whole files)."""
+        words = self._unit_names(sha, f).intersection(words)
         k = ("partreach", sha, f, tuple(sorted(names)), words, prev)
         if k not in self._py:
             u = self._cs(sha, f)
@@ -1760,36 +1764,59 @@ class Relation:
             self._py[k] = got | cs_reach(u, seeds, self._owned(), added, True)[0] if seeds else got
         return self._py[k]
 
+    def _reach_refs(self, sha, f, names, words, prev=None):
+        """The words of the units of `f` that `_part_reach` reaches at a commit, cached with it."""
+        words = self._unit_names(sha, f).intersection(words)
+        k = ("reachrefs", sha, f, tuple(sorted(names)), words, prev)
+        if k not in self._py:
+            u = self._cs(sha, f)
+            self._py[k] = frozenset(w for x in self._part_reach(sha, f, names, words, prev) for w in u[x].refs)
+        return self._py[k]
+
     def _part_words(self, tid, o, spec=None):
-        """Every word of the C# that the check declares apart from its `~` files, and then of what they reach in those."""
+        """Every word of the C# that the check declares apart from its `~` files, and then of what they reach in those.
+        A frozenset: checks that declare the same C# and parts share one."""
         spec = (self.tests.get(tid) or {}) if spec is None else spec
         parts = self._parts(tid, spec)
         paths, _ = self._paths(tid, spec)
-        k = ("partwords", tid, o, tuple(paths), tuple(sorted((f, frozenset(names)) for f, names in parts.items())))
+        fk = ("partwordfiles", tuple(paths), o)
+        if fk not in self._py:                   # every own C# file under each declared path, once per declaration
+            self._py[fk] = {sha: frozenset({p for p in paths if p.endswith(".cs")} | {f for f in self._cs_own(sha) if any(
+                covers(p, f) for p in paths)}) for sha in (o, self.new)}
+        files = self._py[fk]
+        # the words follow the declared C# and its parts, not the check: checks that declare the same C# share them
+        k = ("partwords", o, tuple(sorted(files.items())),
+             tuple(sorted((f, frozenset(names)) for f, names in parts.items())))
         if k not in self._py:
             words = set()
             for sha in (o, self.new):
-                for f in {p for p in paths if p.endswith(".cs")} | {f for f in self._cs_own(sha) if any(
-                        covers(p, f) for p in paths)}:
+                for f in files[sha]:
                     if self._cs_unreadable(sha, f):              # what it names is unknown: nothing to follow
-                        words = set()
-                        self._py[k] = words
-                        return words
+                        self._py[k] = frozenset()
+                        return self._py[k]
                     u = self._cs(sha, f)
                     if u is None:                                # absent at this commit
                         continue
                     names = parts.get(f)
-                    keys = set(u) if names is None else self._part_reach(sha, f, names - {REACHED}, frozenset())
-                    words |= {w for x in keys for w in u[x].refs}
+                    if names is None:
+                        words |= {w for x in u.values() for w in x.refs}
+                    else:
+                        words |= self._reach_refs(sha, f, names - {REACHED}, frozenset())
             size = -1 if words else 0
             while size != len(words):
                 size = len(words)
                 for f in parts:                          # every part file follows the words, `~` or not
-                    for sha in (o, self.new):
-                        u = self._cs(sha, f)
-                        words |= {w for x in self._part_reach(sha, f, parts[f] - {REACHED}, frozenset(words))
-                                  for w in u[x].refs}            # an absent file reaches nothing
-            self._py[k] = words
+                    for sha in (o, self.new):            # an absent file reaches nothing
+                        words |= self._reach_refs(sha, f, parts[f] - {REACHED}, words)
+            self._py[k] = frozenset(words)
+        return self._py[k]
+
+    def _unit_names(self, sha, f):
+        """The names of the units of C# file `f` at a commit (empty when absent or unreadable)."""
+        k = ("unitnames", sha, f)
+        if k not in self._py:
+            u = self._cs(sha, f)
+            self._py[k] = frozenset(x.name for x in u.values()) if u is not None else frozenset()
         return self._py[k]
 
     def _cs_unreadable(self, sha, path):
@@ -1886,11 +1913,28 @@ class Relation:
     def _declared_exercises(self, tid, spec):
         return _aslist(spec.get("exercises")) + self.extra.get(tid, [])
 
+    def _decl_key(self, tid, spec):
+        """The fields a declaration reads, as a cache key: the same content reads the same paths and parts."""
+        spec = spec or {}
+        return (str(spec.get("kind")), tuple(map(str, self._declared_exercises(tid, spec))),
+                tuple(map(str, _aslist(spec.get("reads")))), str(spec.get("file") or ""))
+
     def _paths(self, tid, spec):
-        return declared(dict(spec, exercises=self._declared_exercises(tid, spec)), self.mod)
+        spec = spec or {}
+        k = ("paths", self._decl_key(tid, spec))
+        if k not in self._py:           # parsed once per declaration, not on each call (GSS by parts: 14,781 calls)
+            paths, whole = declared(dict(spec, exercises=self._declared_exercises(tid, spec)), self.mod)
+            self._py[k] = (tuple(paths), whole)
+        paths, whole = self._py[k]
+        return list(paths), whole
 
     def _parts(self, tid, spec):
-        return declared_parts(dict(spec, exercises=self._declared_exercises(tid, spec)))
+        spec = spec or {}
+        k = ("parts", self._decl_key(tid, spec))
+        if k not in self._py:
+            self._py[k] = {f: frozenset(n) for f, n in
+                           declared_parts(dict(spec, exercises=self._declared_exercises(tid, spec))).items()}
+        return dict(self._py[k])
 
     def _either_declaration(self, tid, old, spec, old_spec, keys):
         """An entry whose only change is what it declares (`reads`, `exercises`) runs the same scene: it relates under
