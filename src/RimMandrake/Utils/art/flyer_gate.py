@@ -105,9 +105,9 @@ def static_metrics(paths: dict) -> dict | None:
         bx = np.where(body)[1]
         m[f] = {"w": (xs.max() - xs.min() + 1) / a.shape[1], "bw": (bx.max() - bx.min() + 1) / a.shape[1],
                 "share": float(body.sum() / solid.sum())}
-    return {"g1": round(float(min(m["south"]["share"], m["north"]["share"])), 3),
-            "g2": round(float(min(m["south"]["w"], m["north"]["w"]) / m["east"]["w"]), 3),
-            "g4": round(float(max(m["south"]["bw"], m["north"]["bw"])), 3)}
+    return {"g1": min(m["south"]["share"], m["north"]["share"]),
+            "g2": float(min(m["south"]["w"], m["north"]["w"]) / m["east"]["w"]),
+            "g4": float(max(m["south"]["bw"], m["north"]["bw"]))}
 
 
 def refuted(g: dict | None) -> list[str]:
@@ -115,11 +115,11 @@ def refuted(g: dict | None) -> list[str]:
         return ["G? static UNMEASURED"]
     out = []
     if g["g1"] < G1_MIN_SHARE:
-        out.append(f"G1 body share {g['g1']:.2f} < {G1_MIN_SHARE}")
+        out.append(f"G1 body share {g['g1']:.6g} < {G1_MIN_SHARE}")
     if g["g2"] < G2_MIN_WIDTH:
-        out.append(f"G2 N/S width {g['g2']:.2f} < {G2_MIN_WIDTH}")
+        out.append(f"G2 N/S width {g['g2']:.6g} < {G2_MIN_WIDTH}")
     if g["g4"] > G4_MAX_BODY:
-        out.append(f"G4 body width {g['g4']:.2f} > {G4_MAX_BODY}")
+        out.append(f"G4 body width {g['g4']:.6g} > {G4_MAX_BODY}")
     return out
 
 
@@ -252,7 +252,8 @@ def refresh() -> int:
             book = "locked" if not any(rcs) else "gate_fails"
         tier = 0 if book in ("locked", "whole_body") else tier_of.get(d, 4)
         item = WHOLE_BODY[d][0] if d in WHOLE_BODY and tier else (SPLIT_OUT.get(d) if tier else "") or TIER_ITEMS.get(tier, "")
-        out[d] = {"tier": tier, "item": item, "flipbook": book, "sets": sets, "tex": tex, "static": g,
+        displayed = {key: round(value, 3) for key, value in g.items()} if g is not None else None
+        out[d] = {"tier": tier, "item": item, "flipbook": book, "sets": sets, "tex": tex, "static": displayed,
                   "static_fails": fails, "provenance": r["frame_provenance"], "frames": r["frame_count"]}
     PLAN.write_text(json.dumps({"schema": 1, "made_by": "flyer_gate.py refresh", "flyers": dict(sorted(out.items()))},
                                indent=1, ensure_ascii=False) + "\n")

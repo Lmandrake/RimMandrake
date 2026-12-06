@@ -75,6 +75,14 @@ def static_cases(d: Path):
     thin = save(wing, d / "w.png")
     ok("G1 thin strokes round a small body refuted", any(x.startswith("G1") for x in G.refuted(G.static_metrics({**good, "south": thin}))),
        G.static_metrics({**good, "south": thin}))
+    wide = np.zeros((S, S), bool)
+    wide[90:166, 80:174] = True
+    narrow = np.zeros((S, S), bool)
+    narrow[90:166, 112:143] = True
+    e = save(wide, d / "wide94.png")
+    ns = save(narrow, d / "narrow31.png")
+    metrics = G.static_metrics({"east": e, "south": ns, "north": ns})
+    ok("G2 refutes 31/94 before rounding", [x.split()[0] for x in G.refuted(metrics)] == ["G2"], metrics)
     ok("missing facing UNMEASURED", G.static_metrics({"east": good["east"]}) is None and G.refuted(None))
 
 
@@ -274,6 +282,7 @@ def split_out_cases(d: Path):
         with redirect_stderr(StringIO()):
             G.refresh()
         got = __import__("json").loads(G.PLAN.read_text())["flyers"]["RM_Murrelith"]
+        ok("an unlocked split-out row retains its tier", got["tier"] == 1, got)
         ok("a split-out row names its own item", got["item"] == "MURRELITH_FLIGHT_DECIDE_SIX_COATS_ONE_WING", got)
     finally:
         for k, v in keep.items():
@@ -293,9 +302,38 @@ def census_cases(d: Path):
     ok("census body_tex is the adult static", got == want, got)
 
 
+def patched_census_cases(d: Path):
+    root = d / "patch_fixture"
+    utils = root / "src/RimMandrake/Utils"
+    art = utils / "art"
+    art.mkdir(parents=True)
+    (root / "design/RimStarWars/canon_references").mkdir(parents=True)
+    (utils / "rmpaths.py").write_text("")
+    (art / "state_dir.py").write_text("from pathlib import Path\nSTATE_ROOT = Path(__file__).parent\n")
+    (art / "artledger.py").write_text("def shard_files(root): return []\n")
+    census = shutil.copy(HERE / "flyer_census.py", art)
+    mod = root / "src/RimMandrake/Test"
+    (mod / "Defs").mkdir(parents=True)
+    (mod / "Patches").mkdir()
+    stats = {"RM_TestCensusGrounded": 0, "RM_TestCensusFlyer": 20}
+    (mod / "Defs/races.xml").write_text("<Defs>" + "".join(
+        f"<ThingDef><defName>{name}</defName><race/><statBases/></ThingDef>" for name in stats
+    ) + "</Defs>")
+    (mod / "Patches/flight.xml").write_text("<Patch>" + "".join(
+        f'<Operation Class="PatchOperationAdd"><xpath>Defs/ThingDef[defName="{name}"]/statBases</xpath>'
+        f'<value><MaxFlightTime>{value}</MaxFlightTime></value></Operation>' for name, value in stats.items()
+    ) + "</Patch>")
+    out = root / "census.csv"
+    subprocess.run([sys.executable, census, "--no-art", "--out", str(out)], check=True, capture_output=True, timeout=30)
+    with out.open(newline="") as f:
+        rows = {row["defName"]: row["flies"] for row in csv.DictReader(f) if row["defName"] in stats}
+    ok("only a positive patched MaxFlightTime confers flight", rows == {"RM_TestCensusFlyer": "flies"}, rows)
+
+
 def main() -> int:
     with tempfile.TemporaryDirectory() as td:
         d = Path(td)
+        patched_census_cases(d)
         census_cases(d)
         split_out_cases(d)
         static_cases(d)

@@ -53,6 +53,13 @@ def txt(e, path):
     return (x.text or "").strip() if x is not None and x.text else ""
 
 
+def positive_flight_time(value):
+    try:
+        return float(value) > 0
+    except (TypeError, ValueError):
+        return False
+
+
 # ---------------------------------------------------------------- collect our defs
 thingdefs: dict[str, dict] = {}          # by defName (or Name for abstracts, key "@Name")
 pawnkinds: list[dict] = []
@@ -115,8 +122,12 @@ for p in xml_files(SRC):
                             biome_roster[c.tag].add(name)
                 if val is not None:
                     blob = ET.tostring(val, encoding="unicode")
-                    if kind in ("ThingDef", "PawnKindDef") and ("MaxFlightTime" in blob or "MaxFlightTime" in xpt):
-                        patch_flight[name].append(f"MaxFlightTime patch in {p.relative_to(REPO)}")
+                    if kind in ("ThingDef", "PawnKindDef"):
+                        times = [stat.text for stat in val.iter("MaxFlightTime")]
+                        if xpt.strip().endswith("/MaxFlightTime"):
+                            times.append(val.text)
+                        if any(positive_flight_time(value) for value in times):
+                            patch_flight[name].append(f"MaxFlightTime patch in {p.relative_to(REPO)}")
                     if "flyingAnimationFramePathPrefix" in blob or "flyingAnimationFramePathPrefix" in xpt:
                         m = re.search(r"<flyingAnimationFramePathPrefix>([^<]+)<", blob)
                         patch_flight[name].append("frames:" + (m.group(1) if m else "?"))
@@ -276,13 +287,9 @@ for name, d in thingdefs.items():
         for x in pf:
             if x.startswith("frames:"):
                 prefix = x[7:]
-    try:
-        mftv = float(mft) if mft else 0.0
-    except ValueError:
-        mftv = -1
-    patched_mft = any("MaxFlightTime" in x for x in pf)
+    patched_mft = any(x.startswith("MaxFlightTime patch in ") for x in pf)
     reasons = []
-    if mftv > 0:
+    if positive_flight_time(mft):
         reasons.append("MaxFlightTime")
     if patched_mft:
         reasons.append("patch-MaxFlightTime")
@@ -294,7 +301,7 @@ for name, d in thingdefs.items():
         continue
     rows.append(dict(defName=dn, label=label, mod=d["mod"], kind="ours",
                      biomes=";".join(sorted(biome_roster.get(dn, set()))),
-                     max_flight_time=mft or ("patched" if patched_mft else ""),
+                     max_flight_time="patched" if patched_mft and not positive_flight_time(mft) else mft,
                      frame_prefix=prefix, frame_count=frames, frame_source=frame_source(prefix),
                      body_tex=next((pk["adult_tex"] for pk in pks if pk["adult_tex"]), "")   # the adult static, not a young look
                      or next((t for pk in pks for t in pk["tex"] if t and "Flying" not in t and "Dessicated" not in t), ""),
@@ -341,7 +348,7 @@ for r in rows:
     if r["kind"] != "ours":
         r["flies"] = "flies (donor def)"
         continue
-    if r["max_flight_time"] and r["max_flight_time"] not in ("0", ""):
+    if r["max_flight_time"] == "patched" or positive_flight_time(r["max_flight_time"]):
         r["flies"] = "flies"
         r["adjudication"] = ""
     else:
