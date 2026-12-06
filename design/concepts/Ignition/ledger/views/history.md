@@ -1,5 +1,5 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":56743,"DISPATCH":24436,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070} body_sha256=427fe5bae2b7487e0d37935b3422daf0d2189bb64a7334cfa6f9dbd7dffe683f -->
-# Ignition — mod ledger history (230 events, merged across shards)
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":56743,"DISPATCH":25141,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070} body_sha256=99d0297ca068a7f3c450dd674aa290f59c7705926fda8517efa576075610cd12 -->
+# Ignition — mod ledger history (232 events, merged across shards)
 
 - 2026-12-02T20:23:40Z BACKFILL#1 version.open version v0.1.0: Design Version 0.1.0, locked on 2026-12-01 by pipeline; UNMEASURED of 18 bars met at the lock
 - 2026-12-02T20:23:40Z BACKFILL#2 spend spend v0.1.0: 
@@ -231,3 +231,5 @@
 - 2026-12-06T08:44:13Z BACKFILL#80 bar.locked bar:ash_storm v0.2.0: locked for 0.2.0 in version/locked_bars.json (record 2 of 2026-12-06T08:44:04Z): inventory bar, from record.json, proves at stage 6
 - 2026-12-06T08:44:13Z BACKFILL#81 bar.locked bar:fire_start_mark v0.2.0: locked for 0.2.0 in version/locked_bars.json (record 2 of 2026-12-06T08:44:04Z): inventory bar, from record.json, proves at stage 6
 - 2026-12-06T10:04:45Z DISPATCH#73 stage.accepted stage v0.2.0: 
+- 2026-12-06T10:06:46Z DISPATCH#74 lease.grant lease v0.2.0: 
+- 2026-12-06T10:06:46Z DISPATCH#75 run.start run v0.2.0: 
