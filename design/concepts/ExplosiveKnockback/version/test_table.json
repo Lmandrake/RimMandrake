@@ -213,7 +213,8 @@
         "build": "cfe7b0704ee187935b58",
         "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_storage_census.py",
         "margins": []
-      }
+      },
+      "whole_why": "cross-mod storage census: walks every ThingDef XML under src/RimMandrake to verify every storage building declares open or closed in RM_KnockbackCompat.cs"
     },
     "T_SCRIPT": {
       "stage": "2",
@@ -382,7 +383,8 @@
         "build": "8dab2dc885f80c9c21a9",
         "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_gas_census.py",
         "margins": []
-      }
+      },
+      "whole_why": "cross-mod gas-source census: walks every .cs and Defs/**/*.xml under src/RimMandrake (including Cauldron) to verify every gas source is classified in RM_KnockbackCompat.cs"
     },
     "T_GAS_CLUMP_ORDER": {
       "stage": "4-5",
@@ -3195,7 +3197,8 @@
       "decides": [
         "T_KERNEL",
         "sc_mortar_throw",
-        "sc_over_sandbags"
+        "sc_over_sandbags",
+        "sc_settings_off"
       ],
       "supports": [
         "T_FUZZ",
@@ -3216,7 +3219,8 @@
       "kind": "experience",
       "proves_at": "6",
       "decides": [
-        "sc_pawn_arc"
+        "sc_pawn_arc",
+        "sc_pawn_arc_carried_thing"
       ],
       "supports": [
         "sc_storeroom_bomb_pit"
@@ -3333,7 +3337,10 @@
       "proves_at": "6",
       "decides": [
         "T_KERNEL",
-        "sc_pawn_hits_pawn"
+        "sc_pawn_hits_pawn",
+        "sc_pawn_arc_bruise_sizes",
+        "sc_pawn_land_on_pawn_sizes",
+        "sc_pawn_arc_sandbag_no_contact"
       ],
       "supports": [
         "T_FUZZ",
@@ -3395,10 +3402,11 @@
       "decides": [
         "T_KERNEL",
         "sc_storeroom_mortar",
-        "sc_killed_thrown"
+        "sc_killed_thrown",
+        "sc_goods_obstacles",
+        "sc_storeroom_mortar_rebound_legs"
       ],
       "supports": [
-        "sc_goods_obstacles",
         "sc_storeroom_bomb_pit",
         "P_goods_fly_midair",
         "P_goods_fly_lands",
@@ -3525,7 +3533,8 @@
       "decides": [
         "T_LINT",
         "T_KERNEL",
-        "sc_blast_kinds"
+        "sc_blast_kinds",
+        "sc_blast_show"
       ],
       "supports": [
         "T_LINT_PLANTED",
@@ -3593,7 +3602,8 @@
       "proves_at": "6",
       "decides": [
         "T_GAS_CLUMP_ORDER",
-        "sc_gas_chain"
+        "sc_gas_chain",
+        "sc_gas_chain_pawn_on_cover"
       ],
       "supports": [
         "sc_gas_shove_into_pit",
@@ -3733,7 +3743,8 @@
         "T_SETTINGS_SWEEP_OFFLINE",
         "T_SETTINGS_SCREEN",
         "sc_settings_sweep",
-        "sc_settings_off"
+        "sc_settings_off",
+        "sc_settings_sweep_show_switches"
       ],
       "supports": [
         "T_SCRIPT",

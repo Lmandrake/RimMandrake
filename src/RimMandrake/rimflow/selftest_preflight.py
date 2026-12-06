@@ -244,9 +244,38 @@ def t_no_run_is_unmeasured():
         shutil.rmtree(root, ignore_errors=True)
 
 
+def t_an_interaction_removed_or_moved_scene_passes():
+    # 1. kind="interaction" with no requirement is not an acceptance scene: not refused
+    tt = table()
+    root = fixture(tt)
+    try:
+        sc = json.load(open(os.path.join(root, CON, "scenes.json"), encoding="utf-8"))
+        sc["scenes"].append({"id": "sc_int", "kind": "interaction", "entry_point": "src/Mod/live.py::scene_a"})
+        # 2. a scene recorded as removed from the test table in version/polish.md is not refused
+        sc["scenes"].append({"id": "sc_removed", "kind": "acceptance", "requirement": ["b1"],
+                             "entry_point": "src/Mod/live.py::scene_a"})
+        # 3. a scene whose required bar moved out of this version's locked_bars is not refused
+        sc["scenes"].append({"id": "sc_moved", "kind": "acceptance", "requirement": ["bar_moved_to_other_mod"],
+                             "entry_point": "src/Mod/live.py::scene_a"})
+        write(root, CON + "/scenes.json", sc)
+        blob = subprocess.run(["git", "hash-object", os.path.join(root, CON, "scenes.json")], capture_output=True,
+                              text=True).stdout.strip()
+        write(root, CON + "/version/bars.md", "| file | blob | role |\n|---|---|---|\n| `%s/scenes.json` | `%s` | locked |\n"
+              % (CON, blob))
+        write(root, CON + "/version/polish.md",
+              "## Visit 1, checks removed from the test table\n\n- `sc_removed` (no bar needs it)\n")
+        rc, pf = run(root)
+        bad = [r for r in (pf or {}).get("refusals", []) if r["check"] == "scenes_wired"]
+        ok(rc == 0 and not bad,
+           "interaction, polish-removed, and moved-bar scenes pass scenes_wired (rc %s, %s)" % (rc, bad))
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
 def main():
     for c in (t_a_sound_table_passes, t_work_owed_to_the_build_routes_to_stage_three,
               t_a_table_fault_routes_to_stage_two, t_a_support_only_scene_routes_to_stage_two,
+              t_an_interaction_removed_or_moved_scene_passes,
               t_a_whole_unit_declaration_is_refused,
               t_a_design_fault_routes_to_stage_one, t_could_not_look_is_not_a_verdict, t_no_run_is_unmeasured):
         c()

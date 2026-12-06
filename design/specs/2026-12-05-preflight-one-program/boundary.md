@@ -48,6 +48,11 @@ generator (`design/concepts/DirectSun/version/make_test_table.py`). This program
   table does not define, a stage that is none of 2, 3, 4-5, 6, 8, a built test whose file or read is not real, a live
   test with no reason for the game, a scene that decides no bar, and an item that is not in the ledger are each a
   refusal with route `Stage 2`, and the exit refuses.
+- **a-support-only-scene-routes-to-stage-two.** An acceptance scene that only supports a bar (and decides none) is a
+  refusal with route `Stage 2`, and the exit refuses.
+- **an-interaction-removed-or-moved-scene-passes.** An `interaction` scene, a scene whose removal from the test table
+  is recorded in `version/polish.md`, and an acceptance scene whose required bars are all outside this version's locked
+  bars (moved to another mod) are not refused by `scenes_wired`.
 - **a-whole-unit-declaration-is-refused.** A test that declares a folder, `*` or a whole tree with no `whole_why` is a
   refusal with route `Stage 2` (the rule of `design/specs/2026-12-04-tests-name-their-part/boundary.md`); the same row
   with `whole_why` passes.

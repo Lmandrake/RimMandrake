@@ -1,174 +1,400 @@
 {
  "mod": "ExplosiveKnockback",
- "version": "0.2.0",
- "program": "design/concepts/ExplosiveKnockback/version/pilot_throwaway/preflight_ek_0_2_0.py (throwaway, no model)",
- "at": "2026-11-24T17:07:10-08:00",
- "dump": {
-  "path": "/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/DefDump/defs.sqlite",
-  "provenance": {
-   "builder": "measure/dumpdb.py",
-   "captured_utc": "2026-11-12T08:10:06Z",
-   "collided_names": "0",
-   "collision_blind": "0",
-   "defcount_entries": "481",
-   "defcount_names": "481",
-   "defs_lost_to_collision": "0",
-   "defs_total": "59262"
+ "version": "0.3.0",
+ "program": "src/RimMandrake/rimflow/preflight.py",
+ "page": "design/specs/2026-12-05-preflight-one-program/boundary.md",
+ "at": "2026-12-06T10:03:15Z",
+ "verdict": "refuse",
+ "exit_passes": true,
+ "routes": [
+  "Stage 3"
+ ],
+ "refusals": [
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_LANDING_IMPACT_RELOAD_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_kernel.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_NO_SMOKE_OR_SOOT_IN_SHOW_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_blast_show.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test sc_pawn_arc_carried_thing",
+   "evidence": "entry scene_pawn_arc_carried_thing.py is not in src/RimMandrake/ExplosiveKnockback/proof/scene_pawn_arc_carried_thing.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test sc_pawn_arc_bruise_sizes",
+   "evidence": "entry scene_pawn_arc_bruise_sizes.py is not in src/RimMandrake/ExplosiveKnockback/proof/scene_pawn_arc_bruise_sizes.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test sc_pawn_land_on_pawn_sizes",
+   "evidence": "entry scene_pawn_land_on_pawn_sizes.py is not in src/RimMandrake/ExplosiveKnockback/proof/scene_pawn_land_on_pawn_sizes.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test sc_lookup_sources",
+   "evidence": "entry scene_lookup_sources.py is not in src/RimMandrake/ExplosiveKnockback/proof/scene_lookup_sources.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test sc_pawn_arc_sandbag_no_contact",
+   "evidence": "entry scene_pawn_arc_sandbag_no_contact.py is not in src/RimMandrake/ExplosiveKnockback/proof/scene_pawn_arc_sandbag_no_contact.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test sc_gas_chain_pawn_on_cover",
+   "evidence": "entry scene_gas_chain_pawn_on_cover.py is not in src/RimMandrake/ExplosiveKnockback/proof/scene_gas_chain_pawn_on_cover.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test sc_storeroom_mortar_rebound_legs",
+   "evidence": "entry scene_storeroom_mortar_rebound_legs.py is not in src/RimMandrake/ExplosiveKnockback/proof/scene_storeroom_mortar_rebound_legs.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test sc_blast_show",
+   "evidence": "entry scene_blast_show.py is not in src/RimMandrake/ExplosiveKnockback/proof/scene_blast_show.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test sc_settings_sweep_show_switches",
+   "evidence": "entry scene_settings_sweep_show_switches.py is not in src/RimMandrake/ExplosiveKnockback/proof/scene_settings_sweep_show_switches.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
+  },
+  {
+   "check": "entries_written",
+   "line": "test sc_save_in_air",
+   "evidence": "entry scene_save_in_air.py is not in src/RimMandrake/ExplosiveKnockback/proof/scene_save_in_air.py",
+   "smallest_fix": "write the scene's entry",
+   "route": "Stage 3"
   }
- },
- "seconds": 10.89,
- "verdict": "pass",
- "refusals": 0,
+ ],
  "checks": [
   {
-   "id": "C1_bars_complete",
-   "what": "the table holds exactly the locked bars (tree leaves + record inventory)",
+   "id": "version_locked",
+   "what": "the Design Version is locked and its bars are its own",
    "verdict": "pass",
-   "refusals": [],
-   "evidence": "73 locked, 73 in table",
-   "smallest_fix": null,
-   "route": null,
-   "seconds": 0.0
+   "refusals": 0,
+   "evidence": "version 0.3.0",
+   "notes": null
   },
   {
-   "id": "C2_every_bar_has_a_test",
-   "what": "every bar names at least one deciding test, and every named test is defined",
+   "id": "bars_complete",
+   "what": "the table holds exactly the locked bars",
    "verdict": "pass",
-   "refusals": [],
-   "evidence": "73 bars",
-   "smallest_fix": null,
-   "route": null,
-   "seconds": 0.0
+   "refusals": 0,
+   "evidence": "72 bars, 72 locked",
+   "notes": null
   },
   {
-   "id": "C3_every_test_has_a_stage",
-   "what": "every test names a stage of 2, 4-5, 6 or 8",
+   "id": "bars_decided",
+   "what": "every bar names a deciding test and every named test is defined",
    "verdict": "pass",
-   "refusals": [],
-   "evidence": "99 tests",
-   "smallest_fix": null,
-   "route": null,
-   "seconds": 0.0
+   "refusals": 0,
+   "evidence": "72 bars, 105 tests",
+   "notes": null
   },
   {
-   "id": "C4_test_files_real",
-   "what": "every built test's file exists",
+   "id": "stages_named",
+   "what": "every test names its stage; each bar's proves_at is its highest decider",
    "verdict": "pass",
-   "refusals": [],
-   "evidence": "",
-   "smallest_fix": null,
-   "route": null,
-   "seconds": 0.0
+   "refusals": 0,
+   "evidence": "105 tests",
+   "notes": null
   },
   {
-   "id": "C5_read_files_real",
-   "what": "every file a test reads exists",
+   "id": "parts_named",
+   "what": "every test names the files it reads, never a whole unit without whole_why",
    "verdict": "pass",
-   "refusals": [],
-   "evidence": "",
-   "smallest_fix": null,
-   "route": null,
-   "seconds": 0.0
+   "refusals": 0,
+   "evidence": "105 tests",
+   "notes": null
   },
   {
-   "id": "C6_built_tests_run",
-   "what": "built mod: every deciding test runs today (his card 2026-11-13, 'Built: runs. New: specified.'); measured live against the repo",
-   "verdict": "pass",
-   "refusals": [],
-   "evidence": "0 deciding tests not runnable; 14 specified for Stage 3 (new: T_KERNEL_CARRY_OWN_PLAN, T_CARRY_STATIC, T_KERNEL_COLLISION_BRUISE, T_KERNEL_GAS_COVER_SHOVE, T_KERNEL_NO_CONTACT, T_BLAST_SHOW_OFFLINE, T_SETTINGS_SWEEP_SHOW, sc_pawn_arc_carried_thing, sc_pawn_arc_bruise_sizes, sc_pawn_arc_sandbag_no_contact, sc_gas_chain_pawn_on_cover, sc_storeroom_mortar_rebound_legs, sc_blast_show, sc_settings_sweep_show_switches); 0 built since the table was written (table flags stale: none)",
-   "smallest_fix": null,
-   "route": null,
-   "seconds": 0.004
+   "id": "owed_to_the_build",
+   "what": "every test that is not written yet is owed to the offline build",
+   "verdict": "refuse",
+   "refusals": 2,
+   "evidence": "2 new tests",
+   "notes": null
   },
   {
-   "id": "C7_game_reason_written",
-   "what": "every in-game test says why an offline test cannot decide it; every full-list test says why",
+   "id": "files_real",
+   "what": "every built test's file and reads are real",
    "verdict": "pass",
-   "refusals": [],
-   "evidence": "the reason's truth is the Stage 4 challenger's question, not this program's",
-   "smallest_fix": null,
-   "route": null,
-   "seconds": 0.0
+   "refusals": 0,
+   "evidence": "105 tests",
+   "notes": null
   },
   {
-   "id": "C8_held_statements_placed",
-   "what": "every held look statement for this mod is placed on a bar and a test",
-   "verdict": "pass",
-   "refusals": [],
-   "evidence": "2 held rows found by file name",
-   "smallest_fix": null,
-   "route": null,
-   "seconds": 0.001
+   "id": "entries_written",
+   "what": "every built live test's entry is written in its file",
+   "verdict": "refuse",
+   "refusals": 10,
+   "evidence": "66 live tests",
+   "notes": null
   },
   {
-   "id": "C9_defs_real",
-   "what": "every def the table, the damage-def patch and the scenes name exists: ours in the repo's current Defs/Patches, others in the def dump (C# class names accepted)",
+   "id": "why_game",
+   "what": "every live test says why an offline test cannot decide its bar",
    "verdict": "pass",
-   "refusals": [],
-   "evidence": "17 names checked; dump defs.sqlite (4ad8ea9af8a56090, 51081 defs, 316 mods)",
-   "smallest_fix": null,
-   "route": null,
-   "seconds": 9.331
+   "refusals": 0,
+   "evidence": "66 live tests",
+   "notes": null
   },
   {
-   "id": "C10_mods_real",
-   "what": "every packageId a scene names is a mod in the dump's mod list or the repo",
+   "id": "scenes_wired",
+   "what": "every acceptance scene is a test that decides the bars it is required for",
    "verdict": "pass",
-   "refusals": [],
-   "evidence": "6 named: lwm.deepstorage, mandrake.rm.cauldron, mandrake.rm.creaturebehaviors, mandrake.rm.environmentalhazards, mandrake.rm.flowworks, mandrake.rsw.armoury",
-   "smallest_fix": null,
-   "route": null,
-   "seconds": 0.005
+   "refusals": 0,
+   "evidence": "44 scenes",
+   "notes": null
   },
   {
-   "id": "C11_settings_fields_real",
-   "what": "every settings field named by the sweep scene, its offline split and the table exists in RM_KnockbackMod.cs",
+   "id": "items_real",
+   "what": "every item a test or scene names is in the ledger",
    "verdict": "pass",
-   "refusals": [],
-   "evidence": "29 named, 48 fields in the settings class",
-   "smallest_fix": null,
-   "route": null,
-   "seconds": 0.005
+   "refusals": 0,
+   "evidence": "103 items named",
+   "notes": null
   },
   {
-   "id": "C12_locked_files_unchanged",
-   "what": "the locked bar files match the blobs pinned in version/bars.md",
+   "id": "pins_current",
+   "what": "each locked file still hashes to its pin in bars.md",
    "verdict": "pass",
-   "refusals": [],
-   "evidence": "9 pins",
-   "smallest_fix": null,
-   "route": null,
-   "seconds": 0.014
+   "refusals": 0,
+   "evidence": "9 pins read",
+   "notes": null
   },
   {
-   "id": "C13_mass_scene_consistent",
-   "what": "sc_mass_and_power: every admitted colonist mass satisfies the expect's order (judge gap g4)",
+   "id": "record_evidence",
+   "what": "every record.json impl_evidence path and item is real",
    "verdict": "pass",
-   "refusals": [],
-   "evidence": "band colonist in ordinary clothes and a sidearm (64 to 76 kg); kernel formula as the expect states it",
-   "smallest_fix": null,
-   "route": null,
-   "seconds": 0.0
+   "refusals": 0,
+   "evidence": "35 evidence entries",
+   "notes": null
   },
   {
-   "id": "C14_closed_scene_stages_only_hiding_defs",
-   "what": "held statement 2: a closed-container scene stages only a def that hides its contents; goods on a shelf are thrown",
+   "id": "offline_green",
+   "what": "every built offline test passes today",
    "verdict": "pass",
-   "refusals": [],
-   "evidence": "text check of scenes.json (a heuristic, not the def's flags)",
-   "smallest_fix": null,
-   "route": null,
-   "seconds": 0.0
-  },
-  {
-   "id": "C15_items_real",
-   "what": "every ticket a test is owed under exists in the ledger",
-   "verdict": "pass",
-   "refusals": [],
-   "evidence": "16 items",
-   "smallest_fix": null,
-   "route": null,
-   "seconds": 1.44
+   "refusals": 0,
+   "evidence": "36 built offline tests, 31 commands run",
+   "notes": null
   }
- ]
+ ],
+ "runs": {
+  "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_barrage_p99.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 3.2,
+   "last": "ALL PASS"
+  },
+  "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_blast_show.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 1.9,
+   "last": "PASS blast show: 0 of 28 line(s) failing"
+  },
+  "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_blind_cycle1.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 3.0,
+   "last": "explosive knockback blind cycle 1: PASS"
+  },
+  "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_carry_static.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.0,
+   "last": "PASS carry static: 0 of 4 lines failing, 4 of 4 planted faults caught (cases read: 4 lines, 4 plants; limit 0 failing)"
+  },
+  "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_storage_census.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 25.8,
+   "last": "PASS storage census: closed exactly when hidden"
+  },
+  "python3 src/RimMandrake/Utils/selftest_explosiveknockback_fuzz.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 3.7,
+   "last": "explosiveknockback fuzz: 42001 cases, 922486 steps, 1.37s total -> OK"
+  },
+  "python3 src/RimMandrake/FlowWorks/selftest_flowworks_cover_breaks.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.2,
+   "last": "ok  cover breaks on every fall: Spring destroys the whole deck before 1 descent call(s); the detector skips covered cells (and so does a jump's at-once fall); other drops require an open pit at the falling cell; intact cover = ground; 4 mutants red"
+  },
+  "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_gas_clumps.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.0,
+   "last": "explosive knockback gas clumps: PASS (0 faults, 11/11 planted faults caught)"
+  },
+  "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_gas_into_pit.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.0,
+   "last": "PASS 0 failed"
+  },
+  "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_gas_census.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 1.6,
+   "last": "explosive knockback gas census: PASS (14 sources, tagged grid:RimMandrake.Cauldron.RM_MapComponent_VentGas; 0 faults; 5/5 planted faults caught)"
+  },
+  "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_goods_obstacles.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.0,
+   "last": "PASS: 0 failed"
+  },
+  "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_kernel.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 2.5,
+   "last": "explosive knockback kernel: 277/277 passed"
+  },
+  "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_journal_jolt.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.2,
+   "last": "explosive knockback journal and jolt: PASS (0 faults, 23/23 planted breaks caught)"
+  },
+  "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_landing_job_search.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.0,
+   "last": "PASS landing job search: 0 failed"
+  },
+  "python3 src/RimMandrake/Utils/lint_explosiveknockback_defs.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 2.2,
+   "last": "explosiveknockback data: 15 RM_KnockbackExtension li checked (6 here, 9 in KineticArms)"
+  },
+  "python3 src/RimMandrake/Utils/selftest_explosiveknockback_lint.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 45.5,
+   "last": "ExplosiveKnockback lint planted-defect selftest: 20/20 ok"
+  },
+  "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_hook_scope.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.4,
+   "last": "explosive knockback hook scope: PASS (0 faults, 3/3 planted faults caught)"
+  },
+  "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_pit_fetch.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.0,
+   "last": "explosive knockback pit fetch geometry: PASS (0 faults; visit-2 layout caught: True)"
+  },
+  "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_proofgate.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 4.4,
+   "last": "PASS proofgate (R1 P1 D1 G1 C1 R2 S1)"
+  },
+  "python3 src/RimMandrake/Utils/selftest_proof_restore_check.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 24.2,
+   "last": "selftest_proof_restore_check: PASS (0 failure(s))"
+  },
+  "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_save_in_air.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.0,
+   "last": "explosive knockback save in air judgment: PASS (0 of 14 cases wrong)"
+  },
+  "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_script.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.5,
+   "last": "MOCK: PASS (41/41 scenes staged, all_green=False)"
+  },
+  "python3 src/RimMandrake/Utils/selftest_settings_screens.py --mod ExplosiveKnockback": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.1,
+   "last": "settings screens selftest: 7/7 ok (mods: ExplosiveKnockback)"
+  },
+  "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_settings_sweep.py --half offline": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 2.3,
+   "last": "explosive knockback settings sweep: PASS (24 runs, 0 faults, 2/2 coupling mutants caught) | static: 0 faults, 4/4 planted caught, 10/10 switch faults caught | PASS | halves: offline PASS"
+  },
+  "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_settings_sweep.py --half show": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 7.9,
+   "last": "explosive knockback settings sweep show: PASS (11 scenarios x 27648 blasts = 359424 rows; 0/30 checks failing; parts with their own switch 7/7, unbuilt: none; 2/2 planted map faults caught, 5/5 planted throw faults caught) | halves: show PASS"
+  },
+  "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_map.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 287.8,
+   "last": "explosive knockback map: PASS (every bar holds; 39 of 39 planted faults seen)"
+  },
+  "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_stage3_scenes.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.0,
+   "last": "PASS stage3 scenes: 0 failed"
+  },
+  "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_stage6_visit1.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.0,
+   "last": "PASS stage6 visit1 scenes: 0 failed"
+  },
+  "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_storeroom_bomb_pit.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.0,
+   "last": "PASS: 0 failed"
+  },
+  "python3 src/RimMandrake/ExplosiveKnockback/validation.py --selftest": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.0,
+   "last": "FRAME_BUDGET offline selftest: PASS (8 case(s), 0 failed)"
+  },
+  "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_walk_raid.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.9,
+   "last": "PASS walk_storeroom_raid leaf: 0 failed"
+  }
+ }
 }

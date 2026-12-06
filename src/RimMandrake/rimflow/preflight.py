@@ -69,6 +69,25 @@ def _aslist(v):
     return [v] if isinstance(v, str) else [x for x in (v or []) if isinstance(x, str)]
 
 
+def _polish_removed_ids(root, ver):
+    """-> {scene id} whose removal from test_table.json is recorded in version/polish.md (2026-11-20 rule)."""
+    p = os.path.join(root, ver, "polish.md")
+    if not os.path.isfile(p):
+        return set()
+    out, under = set(), False
+    with open(p, encoding="utf-8", errors="replace") as fh:
+        for ln in fh:
+            if ln.startswith("#"):
+                under = "removed from the test table" in ln
+            elif ln.startswith("record:"):
+                out.update(re.findall(r"`(\w+)`", ln))
+            elif under:
+                m = re.match(r"^- `(\w+)`", ln)
+                if m:
+                    out.add(m.group(1))
+    return out
+
+
 def real(root, path):
     p = RR._clean(path)
     return bool(p) and os.path.exists(os.path.join(root, p.rstrip("/")))
@@ -247,17 +266,23 @@ def preflight(root, mod, run_tests=True, runner=run_command):
     if not isinstance(scenes, dict):
         notes = "no scenes.json: skipped"
     else:
+        removed = _polish_removed_ids(root, ver)
         on_bar = {x for b in B for x in _aslist(b.get("decides"))}
         for sc in scenes.get("scenes") or []:
-            if not isinstance(sc, dict) or sc.get("kind") == "exploration" or not sc.get("entry_point"):
+            if not isinstance(sc, dict) or sc.get("kind") in ("exploration", "interaction") or not sc.get("entry_point"):
                 continue
             sid = sc.get("id")
+            if sid in removed:
+                continue
+            reqs = _aslist(sc.get("requirement"))
+            if reqs and not any(leaf in bids for leaf in reqs):
+                continue
             if sid not in T:
                 f.append(("scenes.json " + str(sid), "no test row", "add the scene's test", S2))
                 continue
             if sid not in on_bar:
                 f.append(("scenes.json " + sid, "decides no bar", "put it in its bar's decides", S2))
-            for leaf in _aslist(sc.get("requirement")):
+            for leaf in reqs:
                 if leaf in bids and sid not in _aslist(bids[leaf].get("decides")):
                     f.append(("bar " + leaf, "scene %s is required for it but does not decide it" % sid,
                               "add it to the bar's decides", S2))
