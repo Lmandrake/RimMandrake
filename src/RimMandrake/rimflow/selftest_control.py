@@ -3396,6 +3396,15 @@ def t_gates_on_stevedesktop_read_archmagis_copy():
         check(b is None, "a hold and an off that only the local store keeps refuse nothing on SteveDesktop", b)
         b = C.blocked(spec("g2", family="detached", mod="Cauldron")) or ""
         check("HELD BY OWNER" in b and "stop Cauldron" in b, "his hold in Archmagi's copy refuses the launch", b)
+        admitted = C.admit(spec("rm-probe-copy-graffiti", family="detached", mod="Graffiti"))
+        check(admitted["ok"], "admission ignores the local hold and off lifted in Archmagi's copy", admitted)
+        if admitted["ok"]:
+            code, line = C.condition(admitted["run"])
+            check(code == 0, "the start check also ignores the local hold and off", (code, line))
+        refused = C.admit(spec("rm-probe-copy-cauldron", family="detached", mod="Cauldron"))
+        why = refused["why"] or ""
+        check(not refused["ok"] and "HELD BY OWNER" in why and "stop Cauldron" in why,
+              "admission refuses with his hold reason from Archmagi's copy", refused)
         b = C.blocked(spec("g3", family="detached", item="LOCAL_STOPPED_ITEM")) or ""
         check("at_easy_spot" in b, "the local store's stop of its own run still binds", b)
         b = C.blocked(spec("g4", family="detached", mod="Ignition"))
