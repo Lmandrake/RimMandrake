@@ -451,16 +451,20 @@ def t_a_blind_round_look_judges_its_checks_before_the_live_pass():
     check("the brief says a blind_round look owes no live run",
           "A live run is not owed in a blind_round look: its absence is never a refusal" in text, text[-700:])
     check("the brief names round_checks, the checks this look judges", "round_checks" in text)
+    check("the brief says to pass a bar with no check judged in this look",
+          "A bar with no check judged in this look has nothing to challenge here: put it in passed" in text)
     table = {"bars": [{"id": "thrown", "proves_at": "6", "decides": ["T_KERNEL", "sc_throw"],
                        "offline_decides": ["T_KERNEL"]},
                       {"id": "old", "proves_at": "6", "decides": ["T_A", "sc_b"]},
+                      {"id": "live_only", "proves_at": "6", "decides": ["sc_throw"]},
                       {"id": "out", "proves_at": "4-5", "decides": ["T_C"]}],
              "tests": {"T_KERNEL": {"stage": "4-5"}, "T_A": {"stage": "4-5"}, "sc_b": {"stage": "6"},
                        "sc_throw": {"stage": "6"}, "T_C": {"stage": "4-5"}}}
-    got = JB.round_checks(table, ["thrown", "old"])
+    got = JB.round_checks(table, ["thrown", "old", "live_only"])
     check("round_checks names each scope bar's offline checks and its later live checks",
           got == {"thrown": {"judged_in_this_look": ["T_KERNEL"], "a_later_card": ["sc_throw"]},
-                  "old": {"judged_in_this_look": ["T_A"], "a_later_card": ["sc_b"]}}, got)
+                  "old": {"judged_in_this_look": ["T_A"], "a_later_card": ["sc_b"]},
+                  "live_only": {"judged_in_this_look": [], "a_later_card": ["sc_throw"]}}, got)
     st, why, res, fake, lines, _c = run_family("blind_round", lambda bad: "right")
     looks = [c for c in fake.calls if c.get("role") == "look"]
     check("each blind_round look's packet carries round_checks for its bar",
