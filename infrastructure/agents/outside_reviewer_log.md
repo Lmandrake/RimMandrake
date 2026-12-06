@@ -2919,3 +2919,19 @@ Outcome: CLEAN
 - what: Audited all 11 GimmeSomeSlack XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks. Verified `RM_WireOrder` (`JobDriver_WireOrder`, `WorkGiver_WireOrder`) and `RM_ConductivityExtension` compile in `RimMandrake_GimmeSomeSlack.csproj`. Both patch files and all 8 def files pass `validate_patch.py` with 0 errors and every XPath resolves. Wrote `infrastructure/agents/outside_review/def_audit/GimmeSomeSlack.md` (`read: 11 XML files; findings: 0; could not look: 0`).
 - landed: branch outside-review/DEF_AUDIT_GimmeSomeSlack (`5b736f54f59`); log on main
 - machine: nothing
+
+
+## RIMMANDRAKE_AUTOBUILD_PYRELANDS_THREE_BARS_LEFT   2026-12-06 09:30 PST
+- result: HANDED BACK
+- why: no outcome check on marked ticket
+- machine: MT-515497
+
+## RIMMANDRAKE_AUTOBUILD_UTILITYCREATURES_THIRTY_BARS_LEFT   2026-12-06 09:30 PST
+- result: HANDED BACK
+- why: no outcome check on marked ticket
+- machine: MT-515497
+
+## RIMMANDRAKE_AUTOBUILD_GIMMESOMESLACK_SEVEN_BARS_LEFT_RUN_TWO   2026-12-06 09:30 PST
+- result: HANDED BACK
+- why: no outcome check on marked ticket
+- machine: MT-515497
