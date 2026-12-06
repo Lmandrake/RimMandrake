@@ -448,18 +448,20 @@ def t_a_look_starts_only_on_a_built_mod():
     blocked = _CONTROL.blocked
     _CONTROL.blocked = lambda *_a, **_k: None      # the advancing list and holds are not what this test reads
     try:
+        rc_l, why_l, unit_l = MD.launch_card_look(R.root, MOD, "opus", 1, 1000.0, 0.0, runner=runner)
+        # The published bad commit remains an ancestor of the now-built branch tip.
+        R.put({CON + "/version/build_state.md": page()})
+        restored = R.commit("restore the built census")
+        git(R.root, "update-ref", "refs/remotes/origin/main", restored)
         err = io.StringIO()
         with contextlib.redirect_stderr(err):
             rc_bad = JB.main(["look", MOD, "blind_round", "--sha", bad], root=R.root, runner=runner)
             rc_live = JB.main(["look", MOD, "live_game", "--sha", bad], root=R.root, runner=runner)
         text = err.getvalue()
         n_after_refusals = len(calls)
-        rc_l, why_l, unit_l = MD.launch_card_look(R.root, MOD, "opus", 1, 1000.0, 0.0, runner=runner)
-        git(R.root, "checkout", "-q", "--detach", R.built)
-        git(R.root, "update-ref", "refs/remotes/origin/main", R.built)
         err2 = io.StringIO()
         with contextlib.redirect_stderr(err2):
-            JB.main(["look", MOD, "blind_round", "--sha", R.built], root=R.root, runner=runner)
+            JB.main(["look", MOD, "blind_round", "--sha", restored], root=R.root, runner=runner)
     finally:
         _CONTROL.blocked = blocked
     ok = (rc_bad == 2 and rc_live == 2 and text.count("mod-built NOT BUILT") == 2 and "path to pass" in text

@@ -1576,7 +1576,8 @@ def t_mod_list_only_reruns_related_rows():
                 (base, base + ["test.unused"], [], "joining only unread mods owes zero rows, including an empty read set"),
                 (base, base[1:], ["a", "b"], "each row reads the tested mod"),
                 (base, base[:1] + base[2:], ["a", "b"], "each row reads its required mods"),
-                (base, base[:-1], ["a", "b"], "each row reads its patch targets")):
+                (base, base[:-1], ["a", "b"], "each row reads its patch targets"),
+                (base, [base[1], base[0], base[2]], ["a", "b"], "reordering the same mods owes both rows")):
             res = match(before, after)
             ok(name + ": " + label, res["rerun"] == owed, "owed %s, expected %s" % (res["rerun"], owed))
         res = match(None, base, b_before=base)
