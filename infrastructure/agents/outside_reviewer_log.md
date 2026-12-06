@@ -2445,3 +2445,11 @@ Outcome: CLEAN
 - what: Read updated `preflight.py` (377 lines, removing `[:300]`/`[:160]` output truncations) whole against `design/specs/2026-12-05-preflight-one-program/boundary.md`. Verified `selftest_preflight.py` ALL PASS (0 failed) and `code_review_status.py check src/RimMandrake/rimflow/preflight.py` CLEAN (7 of 7 promises covered). Marked clean. Census now reads `RESULT: 0 left of 2183 matched` (RC=0).
 - landed: main (with this log entry)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE pipeline_pause.py, selftest_control.py, selftest_launch_wait_and_deploy.py, control boundary   Sat Dec  5 21:28:01 PST 2026
+- files: src/RimMandrake/rimflow/pipeline_pause.py, src/RimMandrake/rimflow/selftest_control.py, src/RimMandrake/rimflow/selftest_launch_wait_and_deploy.py, design/specs/2026-11-18-pipeline-control-surface/boundary.md
+- result: TEST GAP
+- what: Read all four files whole against `design/specs/2026-11-18-pipeline-control-surface/boundary.md` (`boundary_check.py` 45 of 45) and `design/specs/2026-11-20-launch-refusal-wait-and-deploy/boundary.md` (`boundary_check.py` 24 of 24; `selftest_launch_wait_and_deploy.py` 0 failed; `selftest_pipeline_pause.py` ALL PASS). Found a Reason 2 test gap in `selftest_control.py` (`t_gates_on_stevedesktop_read_archmagis_copy`): promise `gates-on-stevedesktop-read-archmagis-copy` promises `pipeline_pause.store_entries` raises `Unreadable` on a stale copy, which was untested; added the assertion (`ab30765b263`), saw it FAIL on a planted `return None, {}` in `pipeline_pause.py`, and PASS on the real code (`PASS selftest_control`). Marked all four files clean; census now reads `RESULT: 7 left of 2183 matched` after upstream moved.
+- landed: main ab30765b263 (test) + this log and clean records
+- machine: Archmagi (WSL shell; nothing failed)
