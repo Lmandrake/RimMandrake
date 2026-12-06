@@ -1,0 +1,346 @@
+{
+ "root": null,
+ "root_draft": {
+  "text": "Machine Looks dresses the vanilla machines a colony plugs in (battery, heater, cooler, production benches, research benches, televisions, generators, solar panels, turrets) in the same four looks as the Gimme Some Slack wiring (Scrapper, Industrial, Modern, Futuristic), so that no basegame cartoon stands beside our new art. What the machine draws on itself, such as the battery's charge indicator, wears the look too.",
+  "source": [
+   "OWNER:1796525764716266320",
+   "OWNER:1796525677039980973"
+  ],
+  "speaker": "agent",
+  "note": "A draft for stage 1, not his approval. The vague word is 'dresses': the base picture only, or also every overlay that vanilla draws on the machine (charge bar, fuel bar, power-off sign, turret gun top). His 2026-12-04 words say the battery's overlay counts."
+ },
+ "scope": [
+  {
+   "id": "sc_cartoons_beside_new_art",
+   "text": "The reason for the mod, in his words: 'it looks a bit ridiculous right now with basegame cartoons next to our beautiful new versions'. The set he named: heater, production desks, research benches, turrets, wall coolers, televisions, 'vanilla things that consume electricity', generators, solar panels.",
+   "speaker": "owner",
+   "source": "OWNER:1796525764716266320"
+  },
+  {
+   "id": "sc_battery_looks_ordered",
+   "text": "He ordered the battery's looks: 'Go ahead and commission different looks for the battery at this time for the various styles too, like we did for the lamp already.'",
+   "speaker": "owner",
+   "source": "OWNER:1795218778376175300"
+  },
+  {
+   "id": "sc_indicator_rethink_here",
+   "text": "He placed the re-think of the battery charge indicator in the vanilla-reskin mod, not in Gimme Some Slack: 'the battery indicator itself is horrible from the vanilla game. We will need to re-think battery indicators, but that is not part of this mod. That goes with the total vanilla tech reskin project... whichever mod that landed in.' The mod that landed it is Machine Looks.",
+   "speaker": "owner",
+   "source": [
+    "OWNER:1796525677039980973",
+    "design/concepts/MachineLooks/battery_indicator_his_capture_20261204.png"
+   ]
+  },
+  {
+   "id": "sc_fridge_question",
+   "text": "He asked whether the fridge belongs with the reskins of vanilla electrical devices ('your call'); the Conductor's call: the fridge art goes in the reskin mod, the cold-storage function stays parked for Cuisine.",
+   "speaker": "owner",
+   "source": [
+    "OWNER:1796525705636713727",
+    "conversations/2026-11-20-2350-97f0c93f.md:177"
+   ]
+  },
+  {
+   "id": "sc_first_touch_scope",
+   "text": "The Conductor's correction of the first-touch item: the battery's four looks ship in Gimme Some Slack 0.2.0; what stands is to settle the 0.1.0 scope (the battery's home between Gimme Some Slack and Machine Looks, and the charge-indicator re-think) and to decide how the fridge pictures fit.",
+   "speaker": "conductor",
+   "source": "CONDUCTOR:1796523970091861724"
+  },
+  {
+   "id": "sc_home_split",
+   "text": "The home decision of record: Gimme Some Slack keeps the installation (wires, switches, poles, the lights on them, the wall lamp); Machine Looks takes the appliances. Machine Looks never changes vanilla power behaviour; a machine that conducts power is not a run member for 'Restyle this run'.",
+   "speaker": "agent",
+   "source": "design/specs/2026-11-20-vanilla-electrical-art-home/design.md"
+  },
+  {
+   "id": "sc_standing_rules",
+   "text": "Standing rulings that bind regardless: superb Mod Settings (a plain on/off per group of machines, default on, defaults equal shipped behaviour, the game works with every switch off); every DLC assumed; our naming tiers (mandrake.rm.machinelooks, RimMandrake.MachineLooks, RM_); a bar is an experience, never a count of looks or pictures.",
+   "speaker": "agent",
+   "source": "design/RimMandrake/standing_rulings.md"
+  }
+ ],
+ "decisions": [
+  {
+   "id": "d_mod_not_biome",
+   "text": "Machine Looks is not a biome. Its first version holds the one promise of its root sentence, what that promise strictly needs, and nothing else (his card of 2026-11-16 on first versions). Its only defining system is looks on machines; no mechanic, no world, no creature.",
+   "speaker": "agent",
+   "source": "src/RimMandrake/rimflow/roles/designer.md"
+  },
+  {
+   "id": "d_offline_sim_leaning_no",
+   "text": "Offline simulation: leaning no (art and a picker, no state machine); the census of 2026-11-26 already lists MachineLooks as WOULD NOT. The exception to weigh at stage 3: a charge indicator that reads stored energy is a pure function (fill fraction to drawn picture) and can be unit-tested offline against the shipped code.",
+   "speaker": "agent",
+   "source": "design/specs/2026-11-26-simulation-census/one_page.md"
+  }
+ ],
+ "asks": [
+  {
+   "id": "a_root",
+   "status": "draft",
+   "text": "Is root_draft the mod? The word to settle: when you said basegame cartoons should not stand beside our art, does a machine count as dressed when its base picture wears the look, or only when what vanilla draws on top of it (the battery's charge bar, a generator's fuel bar, the red power-off sign, a turret's gun) wears it too?",
+   "decision": "the root sentence and what 'dressed' covers",
+   "about": [
+    "inv_battery_charge_indicator",
+    "inv_appliance_looks",
+    "inv_turret_tops"
+   ],
+   "owner_cites": [
+    "OWNER:1796525764716266320",
+    "OWNER:1796525677039980973"
+   ],
+   "evidence_against": "The obvious answer is 'base picture only', the way Gimme Some Slack shipped the battery. His 2026-12-04 finding is evidence against it: the battery art passed his walk on 2026-11-24 and he still called the vanilla charge bar on top of it horrible.",
+   "source": "OWNER:1796525764716266320"
+  },
+  {
+   "id": "a_battery_home",
+   "status": "draft",
+   "text": "The battery wears its four looks from Gimme Some Slack today, and you passed it on your walk ('Battery reskin looks great!'). The charge indicator you want re-thought draws on that same battery. Recommendation: the battery's looks stay where they ship; Machine Looks owns the new indicator for every machine as a small contract, and Gimme Some Slack's battery looks declare where the gauge sits in each picture. The other road moves the battery's looks here (a Gimme Some Slack patch version and a save carry-over). Which way do you see it?",
+   "decision": "the battery's home and the one contract for its indicator",
+   "about": [
+    "inv_battery_looks",
+    "inv_battery_charge_indicator"
+   ],
+   "owner_cites": [
+    "OWNER:1796525677039980973",
+    "OWNER:1795218778376175300"
+   ],
+   "evidence_against": "The design of record (design.md) put the battery in Machine Looks, and the Gimme Some Slack 0.2.0 note of 2026-11-23 (OWNER:1795430046367824490) said the same; the build then went the other way on his order of 2026-11-24. So the obvious answer is not settled by the records.",
+   "source": "OWNER:1796525677039980973"
+  },
+  {
+   "id": "a_first_version",
+   "status": "draft",
+   "text": "If the battery's looks stay in Gimme Some Slack, 0.1.0 needs a first group of its own. Which machine did you look at and wince first: the heater and wall cooler (small, one cell each, you named the heater first), the benches you test with, or the televisions?",
+   "decision": "the machines in 0.1.0",
+   "about": [
+    "inv_appliance_looks"
+   ],
+   "owner_cites": [
+    "OWNER:1796525764716266320"
+   ],
+   "evidence_against": "",
+   "source": "OWNER:1796525764716266320"
+  },
+  {
+   "id": "a_fridge",
+   "status": "draft",
+   "text": "The 13 cold-storage pictures were drawn for Star Wars cooling units in Cuisine and the Evaporative Crock, each in one style, none in the four looks, and vanilla has no fridge. Recommendation: Machine Looks takes no fridge picture now; a fridge joins it only when a vanilla-styled fridge def exists to wear the four looks.",
+   "decision": "how the fridge pictures fit",
+   "about": [
+    "inv_fridge_pictures"
+   ],
+   "owner_cites": [
+    "OWNER:1796525705636713727"
+   ],
+   "evidence_against": "",
+   "source": "OWNER:1796525705636713727"
+  }
+ ],
+ "inventory": [
+  {
+   "id": "inv_battery_looks",
+   "text": "The vanilla battery wears one of the four looks, picked through the shared picker; it follows the run it touches unless given a look of its own.",
+   "impl": "present",
+   "impl_evidence": "src/RimMandrake/GimmeSomeSlack/Defs/Aerial/RM_ConduitStyles.xml:256 (ThingStyleDefs Battery_<Look>), src/RimMandrake/GimmeSomeSlack/Patches/RM_ConduitStyleable.xml:49 (CompStyleable on Battery), commit 8c13ce0390; built in Gimme Some Slack, not in this mod",
+   "proof": "current",
+   "proof_evidence": "design/concepts/GimmeSomeSlack/version/test_table.json sc_battery_takes_looks: PASS ArchBig 2026-11-24 on 8c13ce0390, and his walk 'Battery reskin looks great!' (conversations/2026-11-24-1924-f6e66ecb.md:561)",
+   "scope": "open_question",
+   "source": "OWNER:1795218778376175300",
+   "note": "Home is the open question (a_battery_home, c_battery_home). Built and passed: clarified, never put up for keeping."
+  },
+  {
+   "id": "inv_battery_charge_indicator",
+   "text": "Each battery look shows its charge with an indicator that fits its picture, instead of vanilla's flat yellow bar in a grey frame drawn over the art.",
+   "impl": "absent",
+   "search_scope": "git grep 'Building_Battery|DrawFillableBar|BatteryBar' -- src (2026-12-05: hits only in Armoury kolto tank, Bacta and a gravship json; none on the battery); vanilla draws the bar in Building_Battery.DrawAt via GenDraw.DrawFillableBar (RimSage 1.6 and 1.7, identical)",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796525677039980973",
+   "source": "OWNER:1796525677039980973",
+   "feasibility": "A Harmony patch on Building_Battery.DrawAt (or on its GenDraw.DrawFillableBar call) can skip the vanilla bar for a styled battery and draw a look's own gauge; the fill fraction is CompPowerBattery.StoredEnergy / Props.storedEnergyMax. Read from RimSage, not built."
+  },
+  {
+   "id": "inv_appliance_looks",
+   "text": "Heater, cooler, production benches, research benches, televisions, generators, solar panels, sun lamp and flood light each wear the four looks (the Core set: 28 defs, about 252 pictures).",
+   "impl": "absent",
+   "search_scope": "git grep -il machinelooks -- src (2026-12-05: only rimflow/control.py and its selftest); no src/RimMandrake/MachineLooks; kept_art.md lists no appliance art beyond the battery",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796525764716266320",
+   "source": "design/specs/2026-11-20-vanilla-electrical-art-home/design.md"
+  },
+  {
+   "id": "inv_turret_tops",
+   "text": "A styled turret draws its gun top in the look, not only its base (needs C#: the style system swaps only the base).",
+   "impl": "absent",
+   "search_scope": "no src/RimMandrake/MachineLooks (2026-12-05)",
+   "proof": "missing",
+   "scope": "later",
+   "source": "design/specs/2026-11-20-vanilla-electrical-art-home/design.md",
+   "note": "Turrets are in his named set; design.md asks for a gun-top prototype before any turret art."
+  },
+  {
+   "id": "inv_picker_consumer",
+   "text": "Machine Looks offers the looks through the shared picker core as its third consumer, with the same look icons and a 'Restyle this machine' button.",
+   "impl": "absent",
+   "search_scope": "src/RimMandrake/_Shared/StylePicker/StylePickerCore.cs exists (consumers Gimme Some Slack, FlowWorks); no Machine Looks consumer",
+   "proof": "missing",
+   "scope": "not_opened",
+   "source": "design/specs/2026-11-20-vanilla-electrical-art-home/design.md"
+  },
+  {
+   "id": "inv_look_icons",
+   "text": "The four look icons (Scrapper, Industrial, Modern, Futuristic), KEEP, a copy for this mod at RimMandrake/MachineLooks/UI/Looks/<Look>.png.",
+   "impl": "absent",
+   "search_scope": "art store shas in design/concepts/MachineLooks/kept_art.md (KEEP 4 of 4); no copy under any Machine Looks path",
+   "proof": "missing",
+   "scope": "not_opened",
+   "source": "design/concepts/MachineLooks/kept_art.md"
+  },
+  {
+   "id": "inv_default_follows_gss",
+   "text": "The default look of a new machine follows Gimme Some Slack's default look when Gimme Some Slack is loaded, unless the player sets it apart.",
+   "impl": "absent",
+   "search_scope": "no src/RimMandrake/MachineLooks (2026-12-05)",
+   "proof": "missing",
+   "scope": "not_opened",
+   "source": "design/specs/2026-11-20-vanilla-electrical-art-home/design.md"
+  },
+  {
+   "id": "inv_ideo_style_rule",
+   "text": "A picked look never silently overwrites an ideoligion's or another mod's style on a machine, and such a style never silently overwrites a picked look (Ideology, Alpha Memes and VME already style the cooler, generators, solar and lamps).",
+   "impl": "absent",
+   "search_scope": "StylePickerCore.cs:164 and :186 handle Designator_Build.ThingStyleDefNonPreceptSource and Frame.CompleteConstruction for our own styles; no rule for machines in a mod of ours",
+   "proof": "missing",
+   "scope": "not_opened",
+   "source": "design/specs/2026-11-20-vanilla-electrical-art-home/design.md"
+  },
+  {
+   "id": "inv_clear_looks",
+   "text": "Stable ThingStyleDef defNames, and a 'clear this mod's looks' action, so a save survives removing the mod.",
+   "impl": "absent",
+   "search_scope": "no src/RimMandrake/MachineLooks (2026-12-05)",
+   "proof": "missing",
+   "scope": "not_opened",
+   "source": "design/specs/2026-11-20-vanilla-electrical-art-home/design.md",
+   "note": "design.md places it before 1.0.0, not necessarily 0.1.0."
+  },
+  {
+   "id": "inv_mod_settings",
+   "text": "Mod Settings: a plain on/off per group of machines, default on, defaults equal shipped behaviour, the game vanilla with every switch off.",
+   "impl": "absent",
+   "search_scope": "no src/RimMandrake/MachineLooks (2026-12-05)",
+   "proof": "missing",
+   "scope": "approved",
+   "source": "design/RimMandrake/standing_rulings.md"
+  },
+  {
+   "id": "inv_fridge_pictures",
+   "text": "13 cold-storage renders of 2026-10-26 (RM_EvaporativeCrock, four RSW_* cooling buildings in Cuisine), one style each, never judged, used by no def.",
+   "impl": "absent",
+   "search_scope": "design/concepts/MachineLooks/kept_art.md (art-store shas, borrowing vanilla textures today); no def points at them",
+   "proof": "missing",
+   "scope": "open_question",
+   "source": "OWNER:1796525705636713727"
+  }
+ ],
+ "contradictions": [
+  {
+   "id": "c_battery_home",
+   "status": "open",
+   "text": "The design of record puts the battery in Machine Looks, and so did the GSS 0.2.0 note of 2026-11-23; the battery's four looks then shipped in Gimme Some Slack 0.2.0 on 2026-11-24 and passed his walk. One vanilla def must be styled through one picker by one mod.",
+   "source": [
+    "design/specs/2026-11-20-vanilla-electrical-art-home/design.md",
+    "CONDUCTOR:1795430046367824490",
+    "src/RimMandrake/GimmeSomeSlack/Defs/Aerial/RM_ConduitStyles.xml:256"
+   ],
+   "asked_in": "a_battery_home"
+  },
+  {
+   "id": "c_indicator_two_plans",
+   "status": "open",
+   "text": "Gimme Some Slack 0.3.0 (locked) lists 'the battery art pass: the painted gauge window of each look lined up with the vanilla charge bar' as work with no bar. His 2026-12-04 words call the vanilla bar itself horrible and put its re-think in Machine Looks. If Gimme Some Slack redraws eight pictures to fit the vanilla bar and Machine Looks then replaces the bar, the redraw is wasted or wrong. The Conductor should know before Gimme Some Slack's art pass runs.",
+   "source": [
+    "design/concepts/GimmeSomeSlack/version/VERSION.json",
+    "OWNER:1796525677039980973"
+   ],
+   "asked_in": "a_battery_home"
+  },
+  {
+   "id": "c_battery_run_member",
+   "status": "open",
+   "text": "design.md (GPT point 1): a battery that conducts power is not a run member, and Machine Looks never repaints appliances with 'Restyle this run'. Gimme Some Slack's battery follows the run it touches and 'Restyle, all connected' repaints it (sc_battery_takes_looks). If the battery stays in Gimme Some Slack this is fine; if Machine Looks takes other machines, the player meets two rules: the battery follows the wire, the heater beside it does not.",
+   "source": [
+    "design/specs/2026-11-20-vanilla-electrical-art-home/design.md",
+    "design/concepts/GimmeSomeSlack/version/test_table.json"
+   ],
+   "asked_in": "a_battery_home"
+  },
+  {
+   "id": "c_first_version_empty",
+   "status": "open",
+   "text": "The proposal led 0.1.0 with the battery because its art was ready. That art now ships in Gimme Some Slack, and no other machine has drawn art. With the battery out, 0.1.0 has no ready content; its lead is the charge indicator (his word) plus a first group of machines still to be drawn.",
+   "source": [
+    "design/concepts/MachineLooks/admission_proposal.md",
+    "CONDUCTOR:1796523970091861724"
+   ],
+   "asked_in": "a_first_version"
+  }
+ ],
+ "neighbours": [
+  {
+   "name": "GimmeSomeSlack",
+   "role": "owns the electrical installation and, today, the battery's four looks; owns the run repaint and the default look Machine Looks would follow. Its 0.3.0 plans a battery art pass against the vanilla bar (c_indicator_two_plans)."
+  },
+  {
+   "name": "StylePickerCore (src/RimMandrake/_Shared/StylePicker)",
+   "role": "shared engine: the picker, the build-time look and the frame-to-building copy. A dependency, not redesigned here; a fix there reruns Gimme Some Slack and FlowWorks checks (readiness.md)."
+  },
+  {
+   "name": "FlowWorks",
+   "role": "second picker consumer (hoses, pipes); no machine overlap."
+  },
+  {
+   "name": "Ideology, Alpha Memes, Vanilla Memes Expanded",
+   "role": "style the same field on cooler, generators, solar and lamps; Machine Looks must opt into coexistence (inv_ideo_style_rule)."
+  },
+  {
+   "name": "ColdStorage and Cuisine",
+   "role": "own the fridge defs and their function, and the judging of the 13 fridge pictures (COLD_STORAGE_LADDER_ART_JUDGE_SHEET)."
+  },
+  {
+   "name": "Rust Chrome",
+   "role": "our only texture-override appearance mod; cannot give per-building looks, so not a home (design.md option D)."
+  }
+ ],
+ "script_audit": "No proof script exists for Machine Looks: no src folder, no validation.py, no test table. Every scene needs all four contract parts (asserted start, discriminating control, restoration, hold); stage 3 files the entry points as build items. The one live scene on a machine look today is Gimme Some Slack's sc_battery_takes_looks (entry st34_battery_follows_run), a scene of that mod.",
+ "built_reviewed": [
+  {
+   "ref": "RIMMANDRAKE_ADMIT_MACHINE_LOOKS_MOD_WITH_FRIDGE_AND_BATTERY",
+   "not_a_capability": "the admission of the mod at intake; no game code"
+  },
+  {
+   "ref": "RIMMANDRAKE_PREPARE_MACHINELOOKS_BY_HAND_SO_THAT_IT_CAN",
+   "not_a_capability": "pipeline preparation (readiness list, bundle, corrected records); no game code"
+  },
+  {
+   "ref": "RIMMANDRAKE_WORK_NIGHT_POINTERS_OF_NOV_TWENTY_SWITCH_HANDOFF",
+   "not_a_capability": "handoff pointer work that admitted the mod; no game code"
+  },
+  {
+   "ref": "8c13ce0390",
+   "covered_by": "inv_battery_looks"
+  }
+ ],
+ "owner_elsewhere_reviewed": [
+  {
+   "source": "OWNER:1795430046367824490",
+   "not_design_input": "a delegated Evidence-for-Ask note on the GSS battery ticket, none of his words; cited as evidence in c_battery_home and a_battery_home"
+  }
+ ],
+ "failure_modes": [
+  "The look stops at the base picture: vanilla still draws its own cartoon on top (the battery's yellow bar, a fuel bar, the power-off sign, a turret's gun), so he sees the same clash he named on 2026-12-04 and the base still reads as basegame cartoons beside our art.",
+  "Two owners for one machine: Gimme Some Slack and Machine Looks (or an ideoligion style and a picked look) both write the one style slot of a machine, so a player picks a look and sees another, or two mods redraw the battery's gauge two different ways.",
+  "A first version with nothing new to see: the only finished machine art already ships in Gimme Some Slack, so 0.1.0 either ships no visible change or grows into the whole 250-picture Core set at once, and his walk sees mixed looks across machines that are half dressed."
+ ]
+}

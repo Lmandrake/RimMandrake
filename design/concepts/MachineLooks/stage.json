@@ -2,9 +2,17 @@
  "aliases": [],
  "budget": {
   "cap": 4000000,
-  "charges": [],
+  "charges": [
+   {
+    "at": "2026-12-06T03:02:25Z",
+    "kind": "stage",
+    "ref": "run rm-role-designer-1796525523",
+    "stage": 0,
+    "tokens": 729986
+   }
+  ],
   "reserve": 60000,
-  "spent": 0
+  "spent": 729986
  },
  "history": [
   {
@@ -12,14 +20,64 @@
    "stage": 0,
    "what": "init",
    "why": "stage 0, budget 4000000 (reserve 60000)"
+  },
+  {
+   "at": "2026-12-06T02:52:42Z",
+   "stage": 0,
+   "what": "open",
+   "why": "run rm-role-designer-1796525523, stage 0, budget 3940000"
+  },
+  {
+   "at": "2026-12-06T03:02:28Z",
+   "stage": 1,
+   "what": "close",
+   "why": "run rm-role-designer-1796525523: stage 0 done"
   }
  ],
  "item": "RIMMANDRAKE_DESIGN_MACHINE_LOOKS_FIRST_TOUCH_BATTERY_LEADS",
  "mod": "MachineLooks",
  "recovery": [],
- "results": [],
+ "results": [
+  {
+   "at": "2026-12-06T03:02:28Z",
+   "inputs": {
+    "exam": null,
+    "floor": null,
+    "owner": "48a7854e1cf18dece67b25d940674d79237cecd66b745be85b7ed7847b054328",
+    "root": null,
+    "scenes": null,
+    "sheet": null,
+    "tree": null
+   },
+   "manifest": {
+    "designer.md": "42861d900774e478fa5a81dd0733e2c993b06697d66a559b47aa2d6c4c8d93f0",
+    "designer_grounding.md": "216397a15bd3fa23ac2ec7ed560dbc8c208583abd735d8d37339d6b87a2c63b2",
+    "designer_scene_contract.md": "6c2c9ddd8c0e1d784660fd1b8d1d9479e10757f471124dacc4fd2e002fb8ed65"
+   },
+   "outcome": "done",
+   "owner_uncited": [
+    "1796523970091861724"
+   ],
+   "pinned_at": {
+    "exam": "47582493886403aca302f8177ed78c80e97adc27",
+    "floor": "47582493886403aca302f8177ed78c80e97adc27",
+    "root": "47582493886403aca302f8177ed78c80e97adc27",
+    "scenes": "47582493886403aca302f8177ed78c80e97adc27",
+    "sheet": "47582493886403aca302f8177ed78c80e97adc27",
+    "tree": "47582493886403aca302f8177ed78c80e97adc27"
+   },
+   "quick_look": {
+    "offer": false,
+    "why": "No part of Machine Looks is built; the one built piece, the battery's looks, is Gimme Some Slack's and he already walked it (2026-11-24) and saw its charge bar (2026-12-04)."
+   },
+   "run": "rm-role-designer-1796525523",
+   "stage": 0,
+   "summary": "Stage 0 read of Machine Looks. Inventory of 11 capabilities: the battery's four looks are built and passed, but in Gimme Some Slack (8c13ce0390); everything else is absent, with no mod folder. His three statements that existed only in transcripts are now on the first-touch item as OWNER notes (the 2026-11-20 appliance order, the fridge question, the 2026-12-04 charge-indicator finding). Four contradictions are open for stage 1: the battery's home, two plans for its indicator (Gimme Some Slack 0.3.0 lines its pictures up with the vanilla bar; he wants the bar re-thought here), the battery following its run against design.md's no-run-member rule, and a 0.1.0 with no ready art once the battery is out. Four draft asks: the root ('dressed' covers overlays?), the battery's home and indicator contract, the first group of machines, the fridge. Three failure modes are named. Vanilla draws the charge bar in Building_Battery.DrawAt (RimSage, 1.6 and 1.7 alike), so a look's own gauge is feasible with a Harmony patch."
+  }
+ ],
+ "runner": "claude",
  "running": null,
  "schema": 1,
- "stage": 0,
+ "stage": 1,
  "status": "ready"
 }
