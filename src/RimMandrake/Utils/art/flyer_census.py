@@ -316,6 +316,10 @@ for race, info in donor_flyers.items():
         continue
     mods = sorted(patch_targets.get(race, set()) | patch_targets.get(info["pk"], set()))
     port = [r for r in rows if norm(re.sub(r"^(RM|RSW|RUT)_", "", r["defName"])) == norm(race)]
+    if not mods and not port:
+        # A donor def no mod of ours patches and no def of ours ports is not ours to fly (Aiwha: retired by the owner
+        # 2026-10-15, its port removed). Kept, it made the census depend on whether this host has the donor pack.
+        continue
     slug = norm(race) if norm(race) in canon else ""
     rows.append(dict(defName=race, label=race, mod=";".join(mods) or "(donor only)", kind="donor" + ("+ported" if port else ""),
                      biomes=";".join(sorted(biome_roster.get(race, set()))), max_flight_time="donor",
