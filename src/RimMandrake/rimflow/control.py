@@ -604,7 +604,14 @@ LOCAL_SCOPES = ("item:", "unit:")
 
 def on_copy(c):
     """-> True when `c` is this machine's own store and the switches and settings here are Archmagi's copy's
-    (SteveDesktop: control_snapshot.use_snapshot). A checkout without control_snapshot reads its own store."""
+    (SteveDesktop: control_snapshot.use_snapshot). A checkout without control_snapshot reads its own store.
+    The first test is a cheap superset of use_snapshot (its RM_CONTROL_SNAPSHOT, or a host that control_snapshot.
+    is_stevedesktop could call SteveDesktop), so a query elsewhere never imports control_snapshot: that import (control_settings,
+    tempfile, hashlib and their imports) took game_lock's query from about 850 to 20642 line events against its limit of
+    10000 (selftest_game_lock, 2026-12-06)."""
+    host = (os.environ.get("RM_HOST") or socket.gethostname() or "").strip().lower()
+    if not os.environ.get("RM_CONTROL_SNAPSHOT") and "steve" not in host:
+        return False
     try:
         import control_snapshot as SNAP
     except ImportError:

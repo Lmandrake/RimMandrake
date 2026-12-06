@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_ticket_runs_bundle.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/rimflow/maturation_autonomy.py",
+    "src/RimMandrake/rimflow/work_bundle.py",
+    "src/RimMandrake/rimflow/detached_helper.py"
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-06-ticket-runs-bundle/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_ticket_runs_bundle.py"
+}

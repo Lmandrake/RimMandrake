@@ -698,9 +698,26 @@ def visit_and_land(root, mod, checks, now=None, land=None, advance=None, stage=N
 
 
 def ticket_runs(item):
-    """-> [(unit, status)] of the detached runs launched on this item (a hand launch counts as its one fixer run)."""
+    """-> [(unit, status)] of the detached runs launched on this item (a hand launch counts as its one fixer run), and of
+    each live work bundle that holds it as a member: its units read "running" (the bundle id while its run is starting).
+    A bundle's run can work on another machine, whose detached records this store does not hold: on 2026-12-06 a road
+    back launched a second builder on RIMMANDRAKE_BUILD_WRECKEDMACHINES_RULE_ROWS_LIFT_AND_OLD_SAVE while a bundle's run on
+    SteveDesktop held it (RIMMANDRAKE_STOP_SECOND_LAUNCH_ON_A_LEASED_ITEM_ROAD_BACK; selftest_ticket_runs_bundle.py). A
+    bundle store that cannot be read adds nothing; the local records still answer."""
     import detached_helper as DH
-    return [(r.get("unit"), r.get("status")) for r in DH.all_records() if r.get("item") == item]
+    out = [(r.get("unit"), r.get("status")) for r in DH.all_records() if r.get("item") == item]
+    try:
+        import work_bundle as WB
+        bundles = list(WB.all_bundles().values())
+    except Exception:   # noqa: BLE001  an unreadable bundle store holds nothing here
+        bundles = []
+    for b in bundles:
+        if b.get("state") in WB.LIVE_STATES and item in (b.get("members") or []):
+            units = [u.get("unit") for u in b.get("units") or [] if u.get("unit")]
+            for u in units or ["bundle:%s" % b.get("id")]:
+                if (u, "running") not in out:
+                    out.append((u, "running"))
+    return out
 
 
 # RIMMANDRAKE_RETAKE_ONLY_TOUCHED_EXAM_SCENARIOS_CARD_ASKED_TWICE: a retake after a repair re-runs only the scenarios
