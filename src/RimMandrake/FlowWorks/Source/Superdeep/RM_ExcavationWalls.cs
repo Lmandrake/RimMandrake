@@ -94,11 +94,18 @@ namespace RimMandrake.FlowWorks
 				// the TRUE level (quarter-notch note, RM_UnderLiquid.LevelNote), noted so a stale one re-meshes the cell
 				int note = RM_SubmergeDraw.NoteAt(eng, c);
 				eng.submergeDrawn[map.cellIndices.CellToIndex(c)] = note;
-				float lvTrue = RM_UnderLiquid.NoteLevel(note);
+				int drawNote = note;
+				IntVec3 lookCell = c;
+				if (note == 0 && SluiceWetFaceNote(map, eng, c, note, out int sluiceNote, out IntVec3 wetSideCell))
+				{
+					drawNote = sluiceNote;
+					lookCell = wetSideCell;
+				}
+				float lvTrue = RM_UnderLiquid.NoteLevel(drawNote);
 				// RIMMANDRAKE_DRILL_FLOWWORKS_WATER_LAYERS_HE_SAW_STACKED_BLUE: under a clear liquid every face is the DRY pit's (level 0)
 				// and WaterSurface lays one sheet over it; an opaque liquid keeps the faces above its line (its terrain is the surface)
-				RM_LiquidSurfaceLook look = note > 0 && material && RimMandrakeFlowWorksSettings.liquidSeeThroughEnabled
-					? RM_SubmergeDraw.LookAt(map, eng, c) : null;
+				RM_LiquidSurfaceLook look = drawNote > 0 && material && RimMandrakeFlowWorksSettings.liquidSeeThroughEnabled
+					? RM_SubmergeDraw.LookAt(map, eng, lookCell) : null;
 				bool sheet = look != null && look.seeThrough > 0f;
 				float lv = sheet ? 0f : lvTrue;
 				// RIMMANDRAKE_DARKEN_PIT_FLOOR_BELOW_GROUND_SLATE_DRAWS_BRIGHTER: the dry floor (and the dry pit seen under a clear sheet)
@@ -1118,6 +1125,57 @@ namespace RimMandrake.FlowWorks
 			return v;
 		}
 
+		/// <summary>water_reaches_shut_sluice_face (0.2.0): when a shut sluice's own cell holds note == 0 because flow sealed
+		/// at its panel, read the wet side's note across the panel so WaterSurface draws water right up to the panel.</summary>
+		private static bool SluiceWetFaceNote(Map map, RM_MapComponent_Excavation eng, IntVec3 c, int selfNote,
+			out int drawNote, out IntVec3 lookCell)
+		{
+			drawNote = selfNote;
+			lookCell = c;
+			if (!(c.GetEdifice(map) is Building_RM_FlowDoor door) || !RM_FlowDoorRules.SealsLiquid(door))
+				return selfNote > 0;
+			int rot = RM_FlowDoorRules.SealPanel(door);
+			bool sideView = RM_SluiceFaceMath.IsSideView(rot);
+			IntVec3 lo = c + (sideView ? IntVec3.West : IntVec3.South);
+			IntVec3 hi = c + (sideView ? IntVec3.East : IntVec3.North);
+			int loNote = lo.InBounds(map) ? RM_SubmergeDraw.NoteAt(eng, lo) : 0;
+			int hiNote = hi.InBounds(map) ? RM_SubmergeDraw.NoteAt(eng, hi) : 0;
+			bool draws = RM_SluiceFaceMath.SluiceWetReach(rot, selfNote, loNote, hiNote,
+				out drawNote, out _, out _, out _, out _, out _);
+			if (draws && selfNote == 0)
+				lookCell = loNote >= hiNote && loNote > 0 ? lo : hi;
+			return draws;
+		}
+
+		/// <summary>"x,z": read shut-sluice wet-face reach for live scenes (scene_wet_sluice_face).</summary>
+		public static string ProofSluiceWetFace(string arg)
+		{
+			Map map = Find.CurrentMap;
+			string[] p = (arg ?? "").Split(',');
+			if (map == null || p.Length != 2 || !int.TryParse(p[0], out int x) || !int.TryParse(p[1], out int z))
+				return "REFUSED: arg must be x,z on the current map";
+			IntVec3 c = new IntVec3(x, 0, z);
+			if (!c.InBounds(map)) return "REFUSED: cell out of bounds";
+			RM_MapComponent_Excavation eng = map.GetComponent<RM_MapComponent_Excavation>();
+			if (eng == null) return "REFUSED: no excavation engine";
+			if (!(c.GetEdifice(map) is Building_RM_FlowDoor door) || !RM_FlowDoorRules.SealsLiquid(door))
+				return "REFUSED: no shut sluice at " + x + "," + z;
+			int rot = RM_FlowDoorRules.SealPanel(door);
+			bool sideView = RM_SluiceFaceMath.IsSideView(rot);
+			IntVec3 lo = c + (sideView ? IntVec3.West : IntVec3.South);
+			IntVec3 hi = c + (sideView ? IntVec3.East : IntVec3.North);
+			int selfN = RM_SubmergeDraw.NoteAt(eng, c);
+			int loN = lo.InBounds(map) ? RM_SubmergeDraw.NoteAt(eng, lo) : 0;
+			int hiN = hi.InBounds(map) ? RM_SubmergeDraw.NoteAt(eng, hi) : 0;
+			bool draws = RM_SluiceFaceMath.SluiceWetReach(rot, selfN, loN, hiN,
+				out int drawNote, out bool wetHalf, out float wx0, out float wx1, out float wz0, out float wz1);
+			System.Globalization.CultureInfo inv = System.Globalization.CultureInfo.InvariantCulture;
+			return "SLUICEFACE rot=" + rot + " self=" + selfN + " lo=" + loN + " hi=" + hiN
+				+ " draws=" + (draws ? "True" : "False") + " drawNote=" + drawNote
+				+ " wetHalf=" + (wetHalf ? "True" : "False")
+				+ " window=" + wx0.ToString("0.0", inv) + "," + wx1.ToString("0.0", inv) + "," + wz0.ToString("0.0", inv) + "," + wz1.ToString("0.0", inv);
+		}
+
 		/// <summary>The part of the square the sheet may cover: the whole square, or a shut sluice's wet half when the square across
 		/// its other side is a dug square holding no liquid (RM_PitReliefMath.SluiceHalf).</summary>
 		private static void Window(Map map, RM_MapComponent_Excavation eng, IntVec3 c, out float wx0, out float wx1, out float wz0, out float wz1)
@@ -1131,9 +1189,17 @@ namespace RimMandrake.FlowWorks
 			// the turn the door is drawn with (SealPanel: DoorUtility.DoorRotationAt): this layer can rebuild before a new or
 			// unseen sluice is drawn, while its stored Rotation still holds its spawn turn
 			int rot = RM_FlowDoorRules.SealPanel(door);
-			bool sideView = rot == 1 || rot == 3;
+			bool sideView = RM_SluiceFaceMath.IsSideView(rot);
 			IntVec3 lo = c + (sideView ? IntVec3.West : IntVec3.South), hi = c + (sideView ? IntVec3.East : IntVec3.North);
-			RM_PitReliefMath.SluiceHalf(rot, !DrainedDug(map, eng, lo), !DrainedDug(map, eng, hi), out wx0, out wx1, out wz0, out wz1);
+			int selfN = RM_SubmergeDraw.NoteAt(eng, c);
+			int loN = !DrainedDug(map, eng, lo) && lo.InBounds(map) ? System.Math.Max(1, RM_SubmergeDraw.NoteAt(eng, lo)) : 0;
+			int hiN = !DrainedDug(map, eng, hi) && hi.InBounds(map) ? System.Math.Max(1, RM_SubmergeDraw.NoteAt(eng, hi)) : 0;
+			if (selfN == 0)
+			{
+				loN = lo.InBounds(map) ? RM_SubmergeDraw.NoteAt(eng, lo) : 0;
+				hiN = hi.InBounds(map) ? RM_SubmergeDraw.NoteAt(eng, hi) : 0;
+			}
+			RM_SluiceFaceMath.SluiceWetReach(rot, selfN, loN, hiN, out _, out _, out wx0, out wx1, out wz0, out wz1);
 		}
 
 		/// <summary>A dug square holding no liquid (a drained side; the bank or a natural liquid is not one).</summary>

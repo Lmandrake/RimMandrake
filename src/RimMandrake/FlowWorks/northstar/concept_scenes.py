@@ -3992,6 +3992,49 @@ def _pour_spreads(S):
     S.row('PS_no_new_error_line', not errs, {'count': len(errs), 'lost': tap.lost}, unmeasured=tap.lost > 0)
 
 
+# water_reaches_shut_sluice_face (FlowWorks 0.2.0): shut sluice with water on one side draws water right up to its panel
+# for every gate turn (N/S and E/W); no bare dirt gap.
+WSF_WALLS = 'RimMandrake.FlowWorks.SectionLayer_RMExcavationWalls'
+
+
+def _wet_sluice_face(S):
+    import validation_core as V
+    tap = V.tap_start(S.B)
+    ox, oz = O[0] + 4, O[1] + 4
+    S.call('jawa/destroy_batch', rects='%d,%d,22,16' % (ox - 2, oz - 2), categories='Building,Plant,Item,Filth')
+    S.call('jawa/set_terrain_batch', ops='Soil:%d,%d,22,16' % (ox - 2, oz - 2))
+    S.call('jawa/set_roof_batch', ops='None:%d,%d,22,16' % (ox - 2, oz - 2))
+    S.call('jawa/weather_set', weather='Clear', lockWeather=True)
+
+    # Channel 1 (N-S, E-W panel, water north of shut sluice): matches walk 5's bare-dirt north of sluice
+    ch_ns = [(ox + 4, oz + z) for z in range(2, 9)]
+    gate_ns = (ox + 4, oz + 5)
+    wet_ns = [(ox + 4, oz + z) for z in range(6, 9)]
+    # Channel 2 (E-W, N-S panel, water west of shut sluice)
+    ch_ew = [(ox + x, oz + 11) for x in range(10, 17)]
+    gate_ew = (ox + 13, oz + 11)
+    wet_ew = [(ox + x, oz + 11) for x in range(10, 13)]
+
+    S.dig(ch_ns + ch_ew, 4)
+    ops = ['RM_Sluice:%d,%d,0' % gate_ns, 'RM_Sluice:%d,%d,1' % gate_ew]
+    b = S.call('jawa/build_batch', ops=';'.join(ops), faction='player', wipeExisting=False)
+    require(int(b.get('survived') or 0) >= 2, 'build_batch built less than 2 sluices: %s' % str(b)[:200])
+    S.dig(wet_ns + wet_ew, 0, water_m=1.5)
+    S.ticks(250)
+    S.call('rimworld/screenshot_cell_rect', x=ox + 2, z=oz + 1, w=16, h=13, outputPath='wet_sluice_face.png')
+
+    r_ns = S.sc(WSF_WALLS, 'ProofSluiceWetFace', '%d,%d' % gate_ns)
+    r_ew = S.sc(WSF_WALLS, 'ProofSluiceWetFace', '%d,%d' % gate_ew)
+    blind_ns = not isinstance(r_ns, str) or not r_ns.startswith('SLUICEFACE')
+    blind_ew = not isinstance(r_ew, str) or not r_ew.startswith('SLUICEFACE')
+    ns_ok = (not blind_ns) and ('draws=True' in r_ns) and ('wetHalf=True' in r_ns) and ('window=0.0,1.0,0.5,1.0' in r_ns)
+    ew_ok = (not blind_ew) and ('draws=True' in r_ew) and ('wetHalf=True' in r_ew) and ('window=0.0,0.5,0.0,1.0' in r_ew)
+    S.row('WSF_face_on_sluice_reaches_panel', ns_ok, {'ns': r_ns}, unmeasured=blind_ns)
+    S.row('WSF_side_view_sluice_reaches_panel', ew_ok, {'ew': r_ew}, unmeasured=blind_ew)
+    errs = [e for e in tap.since() if str(e.get('Level', '')).lower() in ('error', 'exception')]
+    S.row('WSF_no_new_error_line', not errs, {'count': len(errs), 'lost': tap.lost}, unmeasured=tap.lost > 0)
+
+
 def _vacuous(v):
     """A read that cannot carry a verdict: nothing, a REFUSED reply, or every field empty/zero. Its row is UNMEASURED."""
     if v is None or (isinstance(v, str) and (not v.strip() or 'REFUSED' in v)):
@@ -4730,6 +4773,7 @@ scene_pipe_down_pit_wall = _run('scene_pipe_down_pit_wall', _pipe_down_pit_wall)
 scene_dig_controls = _run('scene_dig_controls', _dig_controls)
 scene_pool_intake_lift = _run('scene_pool_intake_lift', _pool_intake_lift)
 scene_pour_spreads = _run('scene_pour_spreads', _pour_spreads)
+scene_wet_sluice_face = _run('scene_wet_sluice_face', _wet_sluice_face)
 STAGE3_SCENES = {f.__name__: f for f in (scene_fill_front, scene_one_surface, scene_source_pays, scene_pawn_height,
                  scene_hose_look, scene_trench_cover, scene_ice, scene_moat_raid, scene_moat_walkers,
                  scene_trench_cover_pawns, scene_islands_walker, scene_toss_flame, scene_wetting,
@@ -4738,7 +4782,7 @@ STAGE3_SCENES = {f.__name__: f for f in (scene_fill_front, scene_one_surface, sc
                  scene_walk_second_order, scene_source_draws, scene_source_refills, scene_lake_endless,
                  scene_sprinkler_pump, scene_faucet_drink, scene_one_network, scene_reel_deployed,
                  scene_drawbridge_shores, scene_canal_film_crops, scene_pump_station_gain, scene_pipe_down_pit_wall,
-                 scene_dig_controls, scene_pool_intake_lift, scene_pour_spreads)}
+                 scene_dig_controls, scene_pool_intake_lift, scene_pour_spreads, scene_wet_sluice_face)}
 
 
 def _hole_prison_stage(B, snapshot, reload_snapshot, receipt, save_mid=None, load_mid=None):

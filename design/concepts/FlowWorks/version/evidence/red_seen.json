@@ -545,6 +545,19 @@
   "rc": 1,
   "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
  },
+ "T_SLUICE_FACE_OFFLINE": {
+  "at": "2026-12-06T12:49:28Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only SluiceFace*",
+  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "last": "sluice wet-face reach across all 4 gate turns: worst 60 over limit 0 in 256 cases; first: rot=0 (0,0,1): draws=False want True",
+  "patch": "--- a/src/RimMandrake/FlowWorks/Source/RM_SluiceFaceMath.cs\n+++ b/src/RimMandrake/FlowWorks/Source/RM_SluiceFaceMath.cs\n@@ -42,7 +42,7 @@\n \n \t\t\t// selfNote == 0: flow sealed at the panel, so the sluice cell itself has 0 water.\n \t\t\t// If at least one adjacent side across the panel holds water, draw water up to the panel on the wet side(s)!\n-\t\t\tif (!loWet && !hiWet)\n+\t\t\tif (true)   // PLANTED: old one-cell gap when selfNote == 0\n \t\t\t{\n \t\t\t\tdrawNote = 0;\n \t\t\t\tdrawsWetHalf = false;\n",
+  "patch_files": [
+   "src/RimMandrake/FlowWorks/Source/RM_SluiceFaceMath.cs"
+  ],
+  "patch_sha": "881a587c8ee6f518",
+  "rc": 1,
+  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+ },
  "T_STOCK": {
   "at": "2026-11-28T12:59:52Z",
   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only Body*,ContainerMat*,CreditableLevels*,Lake*,Limitless*,Placer*,PlacerStock*,Pond*,PondDepth*,Refill*,ReviewFix*,Scenario*,Season*,Theft*,WaterMend*,Wetness*",
