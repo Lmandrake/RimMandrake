@@ -1,6 +1,7 @@
 {
  "mod": "DirectSun",
  "version": "0.1.0",
+ "made": "2026-12-06T05:40:22Z",
  "made_by": "design/concepts/DirectSun/version/make_test_table.py (no model)",
  "stages": {
   "4-5": "offline",
@@ -9,6 +10,7 @@
  },
  "rule": "a bar passes when every test in decides passes; supports adds evidence and decides nothing; proves_at is the highest stage among the deciders",
  "reads_rule": "each row reads the six hub files (replay_directsun.CORE) plus the files that its words name (replay_directsun.KEYS) and its own file; no row declares the mod or a folder",
+ "held_statements": [],
  "tests": {
   "T_SUN_HEAT": {
    "id": "T_SUN_HEAT",
@@ -43,7 +45,15 @@
     "src/RimMandrake/CreatureBehaviors/Defs/HediffDefs/RM_GlareBlind_Hediffs.xml"
    ],
    "new": false,
-   "item": null
+   "item": null,
+   "runs_today": {
+    "ran": true,
+    "rc": 0,
+    "seconds": 9.9,
+    "last": "65/65 passed",
+    "at": "2026-12-06T05:39:43Z",
+    "result": "PASS"
+   }
   },
   "T_DIRECT_SUN": {
    "id": "T_DIRECT_SUN",
@@ -66,7 +76,15 @@
     "src/RimMandrake/CreatureBehaviors/Source/RM_FalseShade.cs"
    ],
    "new": false,
-   "item": null
+   "item": null,
+   "runs_today": {
+    "ran": true,
+    "rc": 0,
+    "seconds": 22.2,
+    "last": "ALL PASS",
+    "at": "2026-12-06T05:40:05Z",
+    "result": "PASS"
+   }
   },
   "T_PLANET_FIXED_SUN": {
    "id": "T_PLANET_FIXED_SUN",
@@ -91,7 +109,15 @@
     "src/RimMandrake/CreatureBehaviors/Source/RM_PinnedSunPatches.cs"
    ],
    "new": false,
-   "item": null
+   "item": null,
+   "runs_today": {
+    "ran": true,
+    "rc": 0,
+    "seconds": 0.2,
+    "last": "PASS selftest_planet_fixed_sun: 72/72",
+    "at": "2026-12-06T05:40:06Z",
+    "result": "PASS"
+   }
   },
   "T_TREE_CROWNS": {
    "id": "T_TREE_CROWNS",
@@ -116,7 +142,15 @@
     "src/RimMandrake/CreatureBehaviors/Source/RM_Comp_ShadowCaster.cs"
    ],
    "new": false,
-   "item": null
+   "item": null,
+   "runs_today": {
+    "ran": true,
+    "rc": 0,
+    "seconds": 15.3,
+    "last": "ALL PASS",
+    "at": "2026-12-06T05:40:21Z",
+    "result": "PASS"
+   }
   },
   "T_SHADE_LESSONS": {
    "id": "T_SHADE_LESSONS",
@@ -132,7 +166,15 @@
     "src/RimMandrake/EnvironmentalHazards/Patches/RM_ShadeLessons_Sources.xml"
    ],
    "new": false,
-   "item": null
+   "item": null,
+   "runs_today": {
+    "ran": true,
+    "rc": 0,
+    "seconds": 0.6,
+    "last": "RESULT PASS (0 fail)",
+    "at": "2026-12-06T05:40:22Z",
+    "result": "PASS"
+   }
   },
   "C_no_biome_input": {
    "id": "C_no_biome_input",
@@ -155,7 +197,15 @@
    ],
    "new": false,
    "item": null,
-   "owed_by": null
+   "owed_by": null,
+   "runs_today": {
+    "ran": true,
+    "rc": 0,
+    "seconds": 9.9,
+    "last": "65/65 passed",
+    "at": "2026-12-06T05:40:22Z",
+    "result": "PASS"
+   }
   },
   "C_cast_length": {
    "id": "C_cast_length",
@@ -178,7 +228,15 @@
    ],
    "new": false,
    "item": null,
-   "owed_by": null
+   "owed_by": null,
+   "runs_today": {
+    "ran": true,
+    "rc": 0,
+    "seconds": 9.9,
+    "last": "65/65 passed",
+    "at": "2026-12-06T05:40:22Z",
+    "result": "PASS"
+   }
   },
   "C_mountain_fake_map": {
    "id": "C_mountain_fake_map",
@@ -201,7 +259,12 @@
    ],
    "new": true,
    "item": null,
-   "owed_by": "bundle_0_1_0.md step 1"
+   "owed_by": "bundle_0_1_0.md step 1",
+   "runs_today": {
+    "ran": false,
+    "result": "NOT WRITTEN",
+    "why": "not written yet: owed to the offline build (bundle_0_1_0.md step 1)"
+   }
   },
   "C_band_rebuild_equal": {
    "id": "C_band_rebuild_equal",
@@ -226,7 +289,12 @@
    ],
    "new": true,
    "item": null,
-   "owed_by": "bundle_0_1_0.md step 1"
+   "owed_by": "bundle_0_1_0.md step 1",
+   "runs_today": {
+    "ran": false,
+    "result": "NOT WRITTEN",
+    "why": "not written yet: owed to the offline build (bundle_0_1_0.md step 1)"
+   }
   },
   "C_light_share": {
    "id": "C_light_share",
@@ -258,7 +326,12 @@
    ],
    "new": true,
    "item": null,
-   "owed_by": "bundle_0_1_0.md step 1"
+   "owed_by": "bundle_0_1_0.md step 1",
+   "runs_today": {
+    "ran": false,
+    "result": "NOT WRITTEN",
+    "why": "not written yet: owed to the offline build (bundle_0_1_0.md step 1)"
+   }
   },
   "C_no_condition_lengthens": {
    "id": "C_no_condition_lengthens",
@@ -283,7 +356,12 @@
    ],
    "new": true,
    "item": null,
-   "owed_by": "bundle_0_1_0.md step 2"
+   "owed_by": "bundle_0_1_0.md step 2",
+   "runs_today": {
+    "ran": false,
+    "result": "NOT WRITTEN",
+    "why": "not written yet: owed to the offline build (bundle_0_1_0.md step 2)"
+   }
   },
   "C_settings_defaults": {
    "id": "C_settings_defaults",
@@ -308,7 +386,12 @@
    ],
    "new": true,
    "item": null,
-   "owed_by": "bundle_0_1_0.md step 2"
+   "owed_by": "bundle_0_1_0.md step 2",
+   "runs_today": {
+    "ran": false,
+    "result": "NOT WRITTEN",
+    "why": "not written yet: owed to the offline build (bundle_0_1_0.md step 2)"
+   }
   },
   "C_tick_cost": {
    "id": "C_tick_cost",
@@ -331,8 +414,14 @@
    ],
    "new": true,
    "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "entry_written": false,
    "why_game": "the tick cost of a map component is read by jawa/map_comp_timing on a loaded map; no offline clock measures the game's own ticks",
-   "cheaper_why": "floor.json tick_cost is evidence_mode measured: an inferred cost is not accepted for this line"
+   "cheaper_why": "floor.json tick_cost is evidence_mode measured: an inferred cost is not accepted for this line",
+   "runs_today": {
+    "ran": false,
+    "entry_written": false,
+    "why": "Stage 6 game test; today only its file and entry are looked for"
+   }
   },
   "sc_sun_by_height": {
    "id": "sc_sun_by_height",
@@ -359,9 +448,15 @@
    ],
    "new": true,
    "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "entry_written": false,
    "hold": "immediate",
    "why_game": "Heatstroke is a vanilla hediff given to a live pawn by the felt temperature; the offline cases prove the offset, not that a colonist in the open is struck and one under a roof is not.",
-   "cheaper_why": "Heatstroke is a vanilla hediff given to a live pawn by the felt temperature; the offline cases prove the offset, not that a colonist in the open is struck and one under a roof is not."
+   "cheaper_why": "Heatstroke is a vanilla hediff given to a live pawn by the felt temperature; the offline cases prove the offset, not that a colonist in the open is struck and one under a roof is not.",
+   "runs_today": {
+    "ran": false,
+    "entry_written": false,
+    "why": "Stage 6 game test; today only its file and entry are looked for"
+   }
   },
   "sc_sun_stands_still": {
    "id": "sc_sun_stands_still",
@@ -394,9 +489,15 @@
    ],
    "new": false,
    "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "entry_written": true,
    "hold": "immediate",
    "why_game": "the sun's height and the sky glow over game hours are read on a loaded map with a running clock; the offline test proves the geometry on fixed tiles only.",
-   "cheaper_why": "the sun's height and the sky glow over game hours are read on a loaded map with a running clock; the offline test proves the geometry on fixed tiles only."
+   "cheaper_why": "the sun's height and the sky glow over game hours are read on a loaded map with a running clock; the offline test proves the geometry on fixed tiles only.",
+   "runs_today": {
+    "ran": false,
+    "entry_written": true,
+    "why": "Stage 6 game test; today only its file and entry are looked for"
+   }
   },
   "sc_cover_at_two_heights": {
    "id": "sc_cover_at_two_heights",
@@ -425,9 +526,15 @@
    ],
    "new": true,
    "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "entry_written": false,
    "hold": "immediate",
    "why_game": "The felt offset reaches vanilla Heatstroke through a patch on a live pawn, and the parasol is worn apparel; only a loaded game holds a pawn wearing it under a real roof grid.",
-   "cheaper_why": "The felt offset reaches vanilla Heatstroke through a patch on a live pawn, and the parasol is worn apparel; only a loaded game holds a pawn wearing it under a real roof grid."
+   "cheaper_why": "The felt offset reaches vanilla Heatstroke through a patch on a live pawn, and the parasol is worn apparel; only a loaded game holds a pawn wearing it under a real roof grid.",
+   "runs_today": {
+    "ran": false,
+    "entry_written": false,
+    "why": "Stage 6 game test; today only its file and entry are looked for"
+   }
   },
   "sc_lee_of_solids": {
    "id": "sc_lee_of_solids",
@@ -459,9 +566,15 @@
    ],
    "new": true,
    "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "entry_written": false,
    "hold": "immediate",
    "why_game": "The lee comes from the shade grid of a live map built from real defs (fill, shadow height, the comps of three mods) and a walking pawn; the offline case proves only the length formula.",
-   "cheaper_why": "The lee comes from the shade grid of a live map built from real defs (fill, shadow height, the comps of three mods) and a walking pawn; the offline case proves only the length formula."
+   "cheaper_why": "The lee comes from the shade grid of a live map built from real defs (fill, shadow height, the comps of three mods) and a walking pawn; the offline case proves only the length formula.",
+   "runs_today": {
+    "ran": false,
+    "entry_written": false,
+    "why": "Stage 6 game test; today only its file and entry are looked for"
+   }
   },
   "sc_creature_lee_moves": {
    "id": "sc_creature_lee_moves",
@@ -488,9 +601,15 @@
    ],
    "new": true,
    "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "entry_written": false,
    "hold": "immediate",
    "why_game": "The lee comes from the shade grid of a live map built from real defs (fill, shadow height, the comps of three mods) and a walking pawn; the offline case proves only the length formula.",
-   "cheaper_why": "The lee comes from the shade grid of a live map built from real defs (fill, shadow height, the comps of three mods) and a walking pawn; the offline case proves only the length formula."
+   "cheaper_why": "The lee comes from the shade grid of a live map built from real defs (fill, shadow height, the comps of three mods) and a walking pawn; the offline case proves only the length formula.",
+   "runs_today": {
+    "ran": false,
+    "entry_written": false,
+    "why": "Stage 6 game test; today only its file and entry are looked for"
+   }
   },
   "sc_crown_disc_and_felling": {
    "id": "sc_crown_disc_and_felling",
@@ -524,9 +643,15 @@
    ],
    "new": false,
    "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "entry_written": true,
    "hold": "immediate",
    "why_game": "A crown's size follows the tree's drawn size at its growth in the loaded game, and the forest share needs a generated forest.",
-   "cheaper_why": "A crown's size follows the tree's drawn size at its growth in the loaded game, and the forest share needs a generated forest."
+   "cheaper_why": "A crown's size follows the tree's drawn size at its growth in the loaded game, and the forest share needs a generated forest.",
+   "runs_today": {
+    "ran": false,
+    "entry_written": true,
+    "why": "Stage 6 game test; today only its file and entry are looked for"
+   }
   },
   "sc_forest_floor": {
    "id": "sc_forest_floor",
@@ -556,9 +681,15 @@
    ],
    "new": true,
    "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "entry_written": false,
    "hold": "immediate",
    "why_game": "A crown's size follows the tree's drawn size at its growth in the loaded game, and the forest share needs a generated forest.",
-   "cheaper_why": "A crown's size follows the tree's drawn size at its growth in the loaded game, and the forest share needs a generated forest."
+   "cheaper_why": "A crown's size follows the tree's drawn size at its growth in the loaded game, and the forest share needs a generated forest.",
+   "runs_today": {
+    "ran": false,
+    "entry_written": false,
+    "why": "Stage 6 game test; today only its file and entry are looked for"
+   }
   },
   "sc_mountain_bulk_and_height": {
    "id": "sc_mountain_bulk_and_height",
@@ -584,9 +715,15 @@
    ],
    "new": true,
    "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "entry_written": false,
    "hold": "immediate",
    "why_game": "The massifs and ridges that a player meets come from the generated roof grid of a real map; the fake map proves the geometry, not that real terrain gives the bulk he asked for.",
-   "cheaper_why": "The massifs and ridges that a player meets come from the generated roof grid of a real map; the fake map proves the geometry, not that real terrain gives the bulk he asked for."
+   "cheaper_why": "The massifs and ridges that a player meets come from the generated roof grid of a real map; the fake map proves the geometry, not that real terrain gives the bulk he asked for.",
+   "runs_today": {
+    "ran": false,
+    "entry_written": false,
+    "why": "Stage 6 game test; today only its file and entry are looked for"
+   }
   },
   "sc_mountain_mined_and_unroofed": {
    "id": "sc_mountain_mined_and_unroofed",
@@ -615,9 +752,15 @@
    ],
    "new": true,
    "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "entry_written": false,
    "hold": "immediate",
    "why_game": "The massifs and ridges that a player meets come from the generated roof grid of a real map; the fake map proves the geometry, not that real terrain gives the bulk he asked for.",
-   "cheaper_why": "The massifs and ridges that a player meets come from the generated roof grid of a real map; the fake map proves the geometry, not that real terrain gives the bulk he asked for."
+   "cheaper_why": "The massifs and ridges that a player meets come from the generated roof grid of a real map; the fake map proves the geometry, not that real terrain gives the bulk he asked for.",
+   "runs_today": {
+    "ran": false,
+    "entry_written": false,
+    "why": "Stage 6 game test; today only its file and entry are looked for"
+   }
   },
   "sc_mountain_band_drawn": {
    "id": "sc_mountain_band_drawn",
@@ -652,9 +795,15 @@
    ],
    "new": true,
    "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "entry_written": false,
    "hold": "immediate",
    "why_game": "A drawing on the ground exists only in the rendered game; one layer read and one capture are the cheapest sight of it.",
-   "cheaper_why": "A drawing on the ground exists only in the rendered game; one layer read and one capture are the cheapest sight of it."
+   "cheaper_why": "A drawing on the ground exists only in the rendered game; one layer read and one capture are the cheapest sight of it.",
+   "runs_today": {
+    "ran": false,
+    "entry_written": false,
+    "why": "Stage 6 game test; today only its file and entry are looked for"
+   }
   },
   "sc_crops_in_shade": {
    "id": "sc_crops_in_shade",
@@ -692,9 +841,15 @@
    ],
    "new": true,
    "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "entry_written": false,
    "hold": "immediate",
    "why_game": "Plant growth and panel output are computed by vanilla on live things with the real glow grid; only a loaded map runs them.",
-   "cheaper_why": "Plant growth and panel output are computed by vanilla on live things with the real glow grid; only a loaded map runs them."
+   "cheaper_why": "Plant growth and panel output are computed by vanilla on live things with the real glow grid; only a loaded map runs them.",
+   "runs_today": {
+    "ran": false,
+    "entry_written": false,
+    "why": "Stage 6 game test; today only its file and entry are looked for"
+   }
   },
   "sc_panels_in_shade": {
    "id": "sc_panels_in_shade",
@@ -720,9 +875,15 @@
    ],
    "new": true,
    "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "entry_written": false,
    "hold": "immediate",
    "why_game": "Plant growth and panel output are computed by vanilla on live things with the real glow grid; only a loaded map runs them.",
-   "cheaper_why": "Plant growth and panel output are computed by vanilla on live things with the real glow grid; only a loaded map runs them."
+   "cheaper_why": "Plant growth and panel output are computed by vanilla on live things with the real glow grid; only a loaded map runs them.",
+   "runs_today": {
+    "ran": false,
+    "entry_written": false,
+    "why": "Stage 6 game test; today only its file and entry are looked for"
+   }
   },
   "sc_readouts_name_cause": {
    "id": "sc_readouts_name_cause",
@@ -759,9 +920,15 @@
    ],
    "new": true,
    "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "entry_written": false,
    "hold": "immediate",
    "why_game": "The overlay, the gizmo and the inspect lines are drawn by the game's interface from a live grid.",
-   "cheaper_why": "The overlay, the gizmo and the inspect lines are drawn by the game's interface from a live grid."
+   "cheaper_why": "The overlay, the gizmo and the inspect lines are drawn by the game's interface from a live grid.",
+   "runs_today": {
+    "ran": false,
+    "entry_written": false,
+    "why": "Stage 6 game test; today only its file and entry are looked for"
+   }
   },
   "sc_animals_dash": {
    "id": "sc_animals_dash",
@@ -794,9 +961,15 @@
    ],
    "new": true,
    "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "entry_written": false,
    "hold": "immediate",
    "why_game": "An animal's choice of job over many ticks on a live map, against a live shade grid.",
-   "cheaper_why": "An animal's choice of job over many ticks on a live map, against a live shade grid."
+   "cheaper_why": "An animal's choice of job over many ticks on a live map, against a live shade grid.",
+   "runs_today": {
+    "ran": false,
+    "entry_written": false,
+    "why": "Stage 6 game test; today only its file and entry are looked for"
+   }
   },
   "sc_colonist_shade_path": {
    "id": "sc_colonist_shade_path",
@@ -823,9 +996,15 @@
    ],
    "new": true,
    "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "entry_written": false,
    "hold": "immediate",
    "why_game": "Paths come from the live game's path finder reading the grid's path cost.",
-   "cheaper_why": "Paths come from the live game's path finder reading the grid's path cost."
+   "cheaper_why": "Paths come from the live game's path finder reading the grid's path cost.",
+   "runs_today": {
+    "ran": false,
+    "entry_written": false,
+    "why": "Stage 6 game test; today only its file and entry are looked for"
+   }
   },
   "sc_sand_glare": {
    "id": "sc_sand_glare",
@@ -854,9 +1033,15 @@
    ],
    "new": true,
    "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "entry_written": false,
    "hold": "immediate",
    "why_game": "the glare hediff grows on a live pawn over ticks on a real terrain grid; the offline cases prove the numbers, not that the hediff is given.",
-   "cheaper_why": "the glare hediff grows on a live pawn over ticks on a real terrain grid; the offline cases prove the numbers, not that the hediff is given."
+   "cheaper_why": "the glare hediff grows on a live pawn over ticks on a real terrain grid; the offline cases prove the numbers, not that the hediff is given.",
+   "runs_today": {
+    "ran": false,
+    "entry_written": false,
+    "why": "Stage 6 game test; today only its file and entry are looked for"
+   }
   },
   "sc_same_numbers_every_biome": {
    "id": "sc_same_numbers_every_biome",
@@ -883,9 +1068,15 @@
    ],
    "new": false,
    "item": null,
+   "entry_written": true,
    "hold": "immediate",
    "why_game": "the same tile regenerated with each biome is a live map; the offline tests read the defs, not the grid that a real biome's map builds.",
-   "cheaper_why": "the same tile regenerated with each biome is a live map; the offline tests read the defs, not the grid that a real biome's map builds."
+   "cheaper_why": "the same tile regenerated with each biome is a live map; the offline tests read the defs, not the grid that a real biome's map builds.",
+   "runs_today": {
+    "ran": false,
+    "entry_written": true,
+    "why": "Stage 6 game test; today only its file and entry are looked for"
+   }
   },
   "sc_air_heat_not_cooled": {
    "id": "sc_air_heat_not_cooled",
@@ -913,9 +1104,15 @@
    ],
    "new": false,
    "item": null,
+   "entry_written": true,
    "hold": "immediate",
    "why_game": "air heat is a vanilla GameCondition on a live map; only the loaded game sums it with the sun's offset.",
-   "cheaper_why": "air heat is a vanilla GameCondition on a live map; only the loaded game sums it with the sun's offset."
+   "cheaper_why": "air heat is a vanilla GameCondition on a live map; only the loaded game sums it with the sun's offset.",
+   "runs_today": {
+    "ran": false,
+    "entry_written": true,
+    "why": "Stage 6 game test; today only its file and entry are looked for"
+   }
   },
   "sc_settings_each_off": {
    "id": "sc_settings_each_off",
@@ -941,9 +1138,15 @@
    ],
    "new": true,
    "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "entry_written": false,
    "hold": "immediate",
    "why_game": "The rows act on live map components and on live pawns; only the game reads their effect.",
-   "cheaper_why": "The rows act on live map components and on live pawns; only the game reads their effect."
+   "cheaper_why": "The rows act on live map components and on live pawns; only the game reads their effect.",
+   "runs_today": {
+    "ran": false,
+    "entry_written": false,
+    "why": "Stage 6 game test; today only its file and entry are looked for"
+   }
   },
   "sc_whole_mountain_camp": {
    "id": "sc_whole_mountain_camp",
@@ -981,9 +1184,15 @@
    ],
    "new": true,
    "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "entry_written": false,
    "hold": "immediate",
    "why_game": "The whole mod running together on a generated mountain map over several days.",
-   "cheaper_why": "The whole mod running together on a generated mountain map over several days."
+   "cheaper_why": "The whole mod running together on a generated mountain map over several days.",
+   "runs_today": {
+    "ran": false,
+    "entry_written": false,
+    "why": "Stage 6 game test; today only its file and entry are looked for"
+   }
   },
   "sc_band_takes_heat_and_light": {
    "id": "sc_band_takes_heat_and_light",
@@ -1012,9 +1221,15 @@
    ],
    "new": true,
    "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "entry_written": false,
    "hold": "immediate",
    "why_game": "The massifs and ridges that a player meets come from the generated roof grid of a real map; the fake map proves the geometry, not that real terrain gives the bulk he asked for.",
-   "cheaper_why": "The massifs and ridges that a player meets come from the generated roof grid of a real map; the fake map proves the geometry, not that real terrain gives the bulk he asked for."
+   "cheaper_why": "The massifs and ridges that a player meets come from the generated roof grid of a real map; the fake map proves the geometry, not that real terrain gives the bulk he asked for.",
+   "runs_today": {
+    "ran": false,
+    "entry_written": false,
+    "why": "Stage 6 game test; today only its file and entry are looked for"
+   }
   },
   "sc_greatbole_review": {
    "id": "sc_greatbole_review",
@@ -1056,7 +1271,11 @@
    "offline_decides": [
     "T_SUN_HEAT",
     "T_DIRECT_SUN"
-   ]
+   ],
+   "held": [],
+   "offline_green_today": true,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": true
   },
   {
    "id": "inv_fixed_sun",
@@ -1070,7 +1289,11 @@
    "supports": [],
    "offline_decides": [
     "T_PLANET_FIXED_SUN"
-   ]
+   ],
+   "held": [],
+   "offline_green_today": true,
+   "every_decider_runnable_today": true,
+   "any_test_runnable_today": true
   },
   {
    "id": "inv_cover",
@@ -1083,7 +1306,11 @@
    "supports": [
     "T_SUN_HEAT"
    ],
-   "offline_decides": []
+   "offline_decides": [],
+   "held": [],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": true
   },
   {
    "id": "inv_wall_lee",
@@ -1099,7 +1326,11 @@
    ],
    "offline_decides": [
     "C_cast_length"
-   ]
+   ],
+   "held": [],
+   "offline_green_today": true,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": true
   },
   {
    "id": "inv_standing_lee_casters",
@@ -1110,7 +1341,11 @@
     "sc_lee_of_solids"
    ],
    "supports": [],
-   "offline_decides": []
+   "offline_decides": [],
+   "held": [],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false
   },
   {
    "id": "inv_tree_crowns",
@@ -1125,7 +1360,11 @@
    "supports": [],
    "offline_decides": [
     "T_TREE_CROWNS"
-   ]
+   ],
+   "held": [],
+   "offline_green_today": true,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": true
   },
   {
    "id": "inv_shade_readable",
@@ -1138,7 +1377,11 @@
    "supports": [
     "LOOK_STAGE8"
    ],
-   "offline_decides": []
+   "offline_decides": [],
+   "held": [],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false
   },
   {
    "id": "inv_drawn_crown_shadow",
@@ -1152,7 +1395,11 @@
    "supports": [
     "T_TREE_CROWNS"
    ],
-   "offline_decides": []
+   "offline_decides": [],
+   "held": [],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": true
   },
   {
    "id": "inv_mountain_shade",
@@ -1170,7 +1417,11 @@
    ],
    "offline_decides": [
     "C_mountain_fake_map"
-   ]
+   ],
+   "held": [],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false
   },
   {
    "id": "inv_air_heat",
@@ -1184,7 +1435,11 @@
    "supports": [],
    "offline_decides": [
     "T_DIRECT_SUN"
-   ]
+   ],
+   "held": [],
+   "offline_green_today": true,
+   "every_decider_runnable_today": true,
+   "any_test_runnable_today": true
   },
   {
    "id": "inv_moving_shade",
@@ -1197,7 +1452,11 @@
    "supports": [
     "T_SUN_HEAT"
    ],
-   "offline_decides": []
+   "offline_decides": [],
+   "held": [],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": true
   },
   {
    "id": "inv_shade_hop",
@@ -1210,7 +1469,11 @@
    "supports": [
     "T_SUN_HEAT"
    ],
-   "offline_decides": []
+   "offline_decides": [],
+   "held": [],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": true
   },
   {
    "id": "inv_sand_glare",
@@ -1224,7 +1487,11 @@
    "supports": [],
    "offline_decides": [
     "T_SUN_HEAT"
-   ]
+   ],
+   "held": [],
+   "offline_green_today": true,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": true
   },
   {
    "id": "inv_mirage",
@@ -1237,7 +1504,11 @@
    "supports": [
     "T_SUN_HEAT"
    ],
-   "offline_decides": []
+   "offline_decides": [],
+   "held": [],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": true
   },
   {
    "id": "inv_shade_haze",
@@ -1251,7 +1522,11 @@
    "supports": [],
    "offline_decides": [
     "C_no_condition_lengthens"
-   ]
+   ],
+   "held": [],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false
   },
   {
    "id": "inv_sun_pathing",
@@ -1264,7 +1539,11 @@
    "supports": [
     "T_SUN_HEAT"
    ],
-   "offline_decides": []
+   "offline_decides": [],
+   "held": [],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": true
   },
   {
    "id": "inv_decoy_tarp",
@@ -1278,7 +1557,11 @@
    "supports": [],
    "offline_decides": [
     "C_settings_defaults"
-   ]
+   ],
+   "held": [],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false
   },
   {
    "id": "inv_shade_lessons",
@@ -1293,7 +1576,11 @@
    ],
    "offline_decides": [
     "T_SHADE_LESSONS"
-   ]
+   ],
+   "held": [],
+   "offline_green_today": true,
+   "every_decider_runnable_today": true,
+   "any_test_runnable_today": true
   },
   {
    "id": "inv_sky_light",
@@ -1307,7 +1594,11 @@
    "supports": [],
    "offline_decides": [
     "T_PLANET_FIXED_SUN"
-   ]
+   ],
+   "held": [],
+   "offline_green_today": true,
+   "every_decider_runnable_today": true,
+   "any_test_runnable_today": true
   },
   {
    "id": "inv_settings",
@@ -1323,7 +1614,11 @@
    ],
    "offline_decides": [
     "C_settings_defaults"
-   ]
+   ],
+   "held": [],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": true
   },
   {
    "id": "inv_legacy_strip",
@@ -1336,7 +1631,11 @@
    "supports": [],
    "offline_decides": [
     "T_DIRECT_SUN"
-   ]
+   ],
+   "held": [],
+   "offline_green_today": true,
+   "every_decider_runnable_today": true,
+   "any_test_runnable_today": true
   },
   {
    "id": "inv_shade_takes_light",
@@ -1353,7 +1652,11 @@
    ],
    "offline_decides": [
     "C_light_share"
-   ]
+   ],
+   "held": [],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false
   },
   {
    "id": "sun_felt_by_height",
@@ -1367,7 +1670,11 @@
    "supports": [],
    "offline_decides": [
     "T_SUN_HEAT"
-   ]
+   ],
+   "held": [],
+   "offline_green_today": true,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": true
   },
   {
    "id": "sun_stands_still",
@@ -1381,7 +1688,11 @@
    "supports": [],
    "offline_decides": [
     "T_PLANET_FIXED_SUN"
-   ]
+   ],
+   "held": [],
+   "offline_green_today": true,
+   "every_decider_runnable_today": true,
+   "any_test_runnable_today": true
   },
   {
    "id": "cover_takes_sun",
@@ -1395,7 +1706,11 @@
     "T_SUN_HEAT",
     "T_SHADE_LESSONS"
    ],
-   "offline_decides": []
+   "offline_decides": [],
+   "held": [],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": true
   },
   {
    "id": "solid_things_cast_lee",
@@ -1410,7 +1725,11 @@
    "supports": [],
    "offline_decides": [
     "C_cast_length"
-   ]
+   ],
+   "held": [],
+   "offline_green_today": true,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": true
   },
   {
    "id": "crowns_shade_ground",
@@ -1425,7 +1744,11 @@
    "supports": [],
    "offline_decides": [
     "T_TREE_CROWNS"
-   ]
+   ],
+   "held": [],
+   "offline_green_today": true,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": true
   },
   {
    "id": "mountain_long_shadow",
@@ -1445,7 +1768,11 @@
    "offline_decides": [
     "C_mountain_fake_map",
     "C_band_rebuild_equal"
-   ]
+   ],
+   "held": [],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false
   },
   {
    "id": "mountain_band_drawn",
@@ -1459,7 +1786,11 @@
    "supports": [
     "LOOK_STAGE8"
    ],
-   "offline_decides": []
+   "offline_decides": [],
+   "held": [],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false
   },
   {
    "id": "shade_takes_light",
@@ -1477,7 +1808,11 @@
    ],
    "offline_decides": [
     "C_light_share"
-   ]
+   ],
+   "held": [],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false
   },
   {
    "id": "shade_readable",
@@ -1490,7 +1825,11 @@
    "supports": [
     "LOOK_STAGE8"
    ],
-   "offline_decides": []
+   "offline_decides": [],
+   "held": [],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false
   },
   {
    "id": "animals_dash_shade",
@@ -1503,7 +1842,11 @@
    "supports": [
     "T_SUN_HEAT"
    ],
-   "offline_decides": []
+   "offline_decides": [],
+   "held": [],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": true
   },
   {
    "id": "colonists_keep_to_shade",
@@ -1516,7 +1859,11 @@
    "supports": [
     "T_SUN_HEAT"
    ],
-   "offline_decides": []
+   "offline_decides": [],
+   "held": [],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": true
   },
   {
    "id": "sand_glare",
@@ -1530,7 +1877,11 @@
    "supports": [],
    "offline_decides": [
     "T_SUN_HEAT"
-   ]
+   ],
+   "held": [],
+   "offline_green_today": true,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": true
   },
   {
    "id": "one_rule_every_map",
@@ -1549,7 +1900,11 @@
     "T_DIRECT_SUN",
     "C_no_biome_input",
     "C_no_condition_lengthens"
-   ]
+   ],
+   "held": [],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": true
   },
   {
    "id": "switches_off_cleanly",
@@ -1565,7 +1920,11 @@
    ],
    "offline_decides": [
     "C_settings_defaults"
-   ]
+   ],
+   "held": [],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": true
   },
   {
    "id": "whole_camp_under_the_mountain",
@@ -1579,7 +1938,11 @@
     "C_tick_cost",
     "LOOK_STAGE8"
    ],
-   "offline_decides": []
+   "offline_decides": [],
+   "held": [],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false
   }
  ]
 }

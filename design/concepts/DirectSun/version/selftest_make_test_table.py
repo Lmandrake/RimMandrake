@@ -1,14 +1,32 @@
 #!/usr/bin/env python3
-"""A missing existing C# case becomes work owed to the offline build."""
+"""A missing existing C# case becomes work owed to the offline build. The table the maker writes is one the maturation
+reader reads, and each bar's runnable-today flags follow what its tests do today (item
+RIMMANDRAKE_DIRECTSUN_TEST_TABLE_WRITE_THE_RUNNABLE_TODAY)."""
 
 import io
 from pathlib import Path
 import runpy
+import sys
 from unittest.mock import patch
 
 
 HERE = Path(__file__).resolve().parent
-PROGRAM = HERE.parents[3] / "src/RimMandrake/CreatureBehaviors/Source/SelfTest/Program.cs"
+REPO = HERE.parents[3]
+PROGRAM = REPO / "src/RimMandrake/CreatureBehaviors/Source/SelfTest/Program.cs"
+sys.path.insert(0, str(REPO / "src/RimMandrake/rimflow"))
+import maturation as M  # noqa: E402  the real reader of a test table
+
+
+def maker():
+    return runpy.run_path(str(HERE / "make_test_table.py"))
+
+
+def passed(t):
+    return {"ran": True, "rc": 0, "result": "PASS"}
+
+
+def failed(t):
+    return {"ran": True, "rc": 1, "result": "FAIL"}
 
 
 def main():
@@ -23,7 +41,40 @@ def main():
         tests = runpy.run_path(str(HERE / "make_test_table.py"))["out"]["tests"]
     for cid in ("C_no_biome_input", "C_cast_length"):
         assert tests[cid]["new"] and tests[cid]["owed_by"], tests[cid]
+    reader_reads_the_table()
     print("ALL PASS")
+
+
+def reader_reads_the_table():
+    ns = maker()
+    out, tests = ns["out"], ns["T"]
+    # the real reader returns a list and a count for the table the maker writes; (None, why) is the fault
+    red, n = M._table_runnable(out)
+    assert red is not None and n == len(out["bars"]), (red, n)
+    # nothing measured: no offline test ran, so no bar whose deciders include one reads runnable
+    assert all(not b["every_decider_runnable_today"] for b in out["bars"] if b["offline_decides"])
+    # every offline test measured PASS: a bar runs today only when each decider is built; a live row is built only
+    # when its file and its entry are written; a look never runs today
+    good = ns["finish"](passed)
+    red_good, n_good = M._table_runnable(good)
+    assert red_good is not None and n_good == len(good["bars"])
+    by = {b["id"]: b for b in good["bars"]}
+    t = good["tests"]
+    runs = {d for d, x in t.items() if not x["new"] and (x["kind"] == "offline" or x.get("entry_written"))}
+    assert t["T_DIRECT_SUN"]["new"] is False and "T_DIRECT_SUN" in runs
+    assert "C_settings_defaults" not in runs and "sc_greatbole_review" not in runs
+    for b in good["bars"]:
+        assert b["every_decider_runnable_today"] is all(d in runs for d in b["decides"]), b["id"]
+        assert b["any_test_runnable_today"] is any(d in runs for d in b["decides"] + b["supports"]), b["id"]
+        offd = b["offline_decides"]
+        assert b["offline_green_today"] is (bool(offd) and all(d in runs for d in offd)), b["id"]
+    assert by["inv_legacy_strip"]["every_decider_runnable_today"] is True       # T_DIRECT_SUN alone, built
+    assert by["inv_settings"]["every_decider_runnable_today"] is False          # C_settings_defaults is not written
+    assert by["shade_readable"]["every_decider_runnable_today"] is False        # a scene whose file is absent, a look
+    # a failing offline test is not runnable today
+    bad = {b["id"]: b for b in ns["finish"](failed)["bars"]}
+    assert bad["inv_legacy_strip"]["every_decider_runnable_today"] is False
+    assert bad["inv_legacy_strip"]["offline_green_today"] is False
 
 
 if __name__ == "__main__":

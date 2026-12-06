@@ -7,12 +7,22 @@ inventory item's proof). Every row declares the files it reads in the form of re
 hub files plus the files its words name), never the mod and never a folder. A row whose code is not written yet is
 `new: true`; the preflight (src/RimMandrake/rimflow/preflight.py) routes it to Stage 3.
 
-    python3 design/concepts/DirectSun/version/make_test_table.py [--dry-run]
+Each bar also carries the flags that the maturation reader and the status page read (maturation._table_runnable,
+maturation_now): `every_decider_runnable_today`, `offline_green_today`, `any_test_runnable_today` and `held`. A test
+runs today only when it is written (not `new`) and, for an offline test, its command was run now and passed; a live
+test runs today when its file and its entry are written; a look never runs today. A flag is never written true to pass
+the reader. The run writes each offline test's `runs_today`; one run of a script serves every row that names it
+(a C# case row passes when its `PASS <case>` line is in that run, the rule of `selftest_sun_heat.py --require`).
+
+    python3 design/concepts/DirectSun/version/make_test_table.py [--dry-run] [--no-run]
+--no-run measures nothing: every offline test reads UNMEASURED and no bar that it decides reads runnable.
 """
 import json
 import os
 import re
+import subprocess
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
@@ -45,6 +55,16 @@ def keyed(text, base):
 
 def exists(rel):
     return os.path.exists(os.path.join(REPO, rel))
+
+
+def entry_written(rel, entry):
+    """The live scene's entry is written in its file (the rule of preflight.py entries_written)."""
+    if not rel or not entry or not exists(rel):
+        return False
+    with open(os.path.join(REPO, rel), encoding="utf-8", errors="replace") as f:
+        src = f.read()
+    e = re.escape(entry)
+    return bool(re.search(r"^\s*def %s\(|[\"']%s[\"']" % (e, e), src, re.M))
 
 
 def case_written(name):
@@ -110,6 +130,7 @@ T["C_tick_cost"] = dict(
     id="C_tick_cost", kind="live_minimal", stage="6", file=SCENES_SCRIPT, entry="check_tick_cost",
     command="bridge: %s check_tick_cost" % SCENES_SCRIPT, observes=CHECKS["C_tick_cost"]["what"],
     reads=keyed("mountain light share panel", [SCENES_SCRIPT]), new=not exists(SCENES_SCRIPT), item=SCRIPT_ITEM,
+    entry_written=entry_written(SCENES_SCRIPT, "check_tick_cost"),
     why_game="the tick cost of a map component is read by jawa/map_comp_timing on a loaded map; no offline clock "
              "measures the game's own ticks",
     cheaper_why="floor.json tick_cost is evidence_mode measured: an inferred cost is not accepted for this line")
@@ -144,6 +165,7 @@ for sc in scenes_doc["scenes"]:
     T[sc["id"]] = dict(id=sc["id"], kind="live_minimal", stage="6", file=f, entry=entry,
                        command="bridge: %s %s" % (f, entry), observes=str(sc.get("expect", "")),
                        reads=keyed(text, [f]), new=not exists(f), item=sc.get("entry_point_item"),
+                       entry_written=entry_written(f, entry),
                        hold=sc.get("hold"), why_game=w, cheaper_why=w)
 # his look: the greatbole's drawn crown shadow is his own experiment (inv_drawn_crown_shadow scope opened_by_owner)
 T["sc_greatbole_review"] = dict(
@@ -199,28 +221,97 @@ BARS = [
     ("whole_camp_under_the_mountain", ["sc_whole_mountain_camp"], ["C_tick_cost", "LOOK_STAGE8"]),
 ]
 ORDER = {"4-5": 1, "6": 2, "8": 3}
-bars = []
+BARS_BASE = []
 for bid, dec, sup in BARS:
     src = "tree" if bid in LEAVES else "record"
-    bars.append(dict(id=bid, source=src, kind=("live" if LEAVES[bid].get("live_only") else "offline_first")
-                     if src == "tree" else "inventory",
-                     proves_at=max((T[d]["stage"] for d in dec), key=lambda s: ORDER[s]), decides=dec, supports=sup,
-                     offline_decides=[d for d in dec if T[d]["kind"] == "offline"]))
-bars.sort(key=lambda b: LOCKED.index(b["id"]) if b["id"] in LOCKED else len(LOCKED))
+    BARS_BASE.append(dict(id=bid, source=src, kind=("live" if LEAVES[bid].get("live_only") else "offline_first")
+                          if src == "tree" else "inventory",
+                          proves_at=max((T[d]["stage"] for d in dec), key=lambda s: ORDER[s]), decides=dec, supports=sup,
+                          offline_decides=[d for d in dec if T[d]["kind"] == "offline"]))
+BARS_BASE.sort(key=lambda b: LOCKED.index(b["id"]) if b["id"] in LOCKED else len(LOCKED))
 
-out = dict(mod="DirectSun", version="0.1.0", made_by=CON + "/version/make_test_table.py (no model)",
-           stages={"4-5": "offline", "6": "in game", "8": "his walk"},
-           rule="a bar passes when every test in decides passes; supports adds evidence and decides nothing; "
-                "proves_at is the highest stage among the deciders",
-           reads_rule="each row reads the six hub files (replay_directsun.CORE) plus the files that its words name "
-                      "(replay_directsun.KEYS) and its own file; no row declares the mod or a folder",
-           tests=T, bars=bars)
+UNMEASURED = {"ran": False, "result": "UNMEASURED", "why": "not run by this make (--no-run)"}
+
+
+def finish(measure):
+    """-> the table. measure(test) -> {"ran", "rc", "result", ...} for each offline test that is written; a test that is
+    not written yet is `ran: False` and is owed to the offline build. Nothing here reads the table's own claims."""
+    tests = json.loads(json.dumps(T))
+    for t in tests.values():
+        if t["kind"] == "offline":
+            t["runs_today"] = ({"ran": False, "result": "NOT WRITTEN", "why": "not written yet: owed to the offline build (%s)"
+                                % (t.get("owed_by") or t.get("item"))} if t["new"] else dict(measure(t)))
+        elif t["kind"].startswith("live"):
+            t["runs_today"] = {"ran": False, "entry_written": t["entry_written"],
+                               "why": "Stage 6 game test; today only its file and entry are looked for"}
+
+    def runnable(tid):
+        t = tests[tid]
+        if t["kind"] == "offline":
+            return not t["new"] and bool(t["runs_today"].get("ran")) and t["runs_today"].get("result") == "PASS"
+        if t["kind"].startswith("live"):
+            return not t["new"] and bool(t["entry_written"])
+        return False                    # a look is his: nothing runs it today
+
+    bars = []
+    for b in BARS_BASE:
+        b = dict(b)
+        b["held"] = []                  # no validation_holding file or owner-look row names DirectSun
+        b["offline_green_today"] = bool(b["offline_decides"]) and all(runnable(d) for d in b["offline_decides"])
+        b["every_decider_runnable_today"] = all(runnable(d) for d in b["decides"])
+        b["any_test_runnable_today"] = any(runnable(x) for x in b["decides"] + b["supports"])
+        bars.append(b)
+    return dict(mod="DirectSun", version="0.1.0", made=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                made_by=CON + "/version/make_test_table.py (no model)",
+                stages={"4-5": "offline", "6": "in game", "8": "his walk"},
+                rule="a bar passes when every test in decides passes; supports adds evidence and decides nothing; "
+                     "proves_at is the highest stage among the deciders",
+                reads_rule="each row reads the six hub files (replay_directsun.CORE) plus the files that its words name "
+                           "(replay_directsun.KEYS) and its own file; no row declares the mod or a folder",
+                held_statements=[], tests=tests, bars=bars)
+
+
+def measure_offline():
+    """-> measure(test): run each distinct script once; every row that names it reads the same run."""
+    runs = {}
+
+    def run(rel):
+        if rel not in runs:
+            t0 = time.time()
+            try:
+                p = subprocess.run(["python3", rel], cwd=REPO, capture_output=True, text=True, timeout=3000)
+                out, rc = (p.stdout or "") + (p.stderr or ""), p.returncode
+            except subprocess.TimeoutExpired:
+                out, rc = "", None
+            runs[rel] = (out, rc, round(time.time() - t0, 1))
+            print("ran %s rc=%s %s s" % (rel, rc, runs[rel][2]), flush=True)
+        return runs[rel]
+
+    def measure(t):
+        out, rc, secs = run(t["file"])
+        lines = [l for l in out.splitlines() if l.strip()]
+        res = {"ran": True, "rc": rc, "seconds": secs, "last": lines[-1][:200] if lines else "",
+               "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+        if rc is None:
+            res["result"] = "UNMEASURED"
+        elif t.get("case"):
+            res["result"] = "PASS" if rc == 0 and re.search(r"^PASS %s$" % re.escape(t["case"]), out, re.M) else "FAIL"
+        else:
+            res["result"] = "PASS" if rc == 0 else "FAIL"
+        return res
+    return measure
+
+
+out = finish(lambda t: dict(UNMEASURED))     # nothing measured; main() measures
 
 if __name__ == "__main__":
-    text = json.dumps(out, indent=1) + "\n"
     if "--dry-run" in sys.argv:
-        print("%d tests, %d bars (dry run, nothing written)" % (len(T), len(bars)))
+        print("%d tests, %d bars (dry run, nothing written)" % (len(T), len(out["bars"])))
     else:
+        if "--no-run" not in sys.argv:
+            out = finish(measure_offline())
         with open(os.path.join(REPO, CON, "version", "test_table.json"), "w", encoding="utf-8") as f:
-            f.write(text)
-        print("wrote %s/version/test_table.json: %d tests, %d bars" % (CON, len(T), len(bars)))
+            f.write(json.dumps(out, indent=1) + "\n")
+        n = sum(1 for b in out["bars"] if b["every_decider_runnable_today"])
+        print("wrote %s/version/test_table.json: %d tests, %d bars, %d runnable today, %d not" % (
+            CON, len(T), len(out["bars"]), n, len(out["bars"]) - n))
