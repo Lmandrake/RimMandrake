@@ -2622,3 +2622,10 @@ Outcome: CLEAN
 - what: Re-audited all 132 XML files of `FlowWorks` against `src/` and RimWorld `Data/`. Found 0 faults across all four checks (`animal-density`, `mayrequire-top-level`, `xpath-matches-nothing` with `validate_patch.py` 0 errors across 26 patch files, `undeclared-defname`), leaving the existing report `infrastructure/agents/outside_review/def_audit/FlowWorks.md` on `main` unchanged (`findings: 0; could not look: 2`).
 - landed: main (with this log entry)
 - machine: nothing
+
+## SCAN_UNREAD_PIPELINE 4 updated pipeline files (claude-for-mod-builds)   Sat Dec  5 23:36:02 PST 2026
+- files: src/RimMandrake/rimflow/selftest_control_settings.py, design/specs/2026-12-01-work-router-gemini/boundary.md, src/RimMandrake/Utils/failure_counter_list.json, src/RimMandrake/rimflow/fixtures/settings/rimflow/list_dispatch.json
+- result: CLEAN
+- what: Read all four newly updated pipeline files whole against their boundary pages and covering tests. Verified `boundary_check.py` covers 31 of 31 (`2026-11-29-one-control-store`) and 22 of 22 (`2026-12-01-work-router-gemini`); ran `selftest_control_settings.py` (`31 settings promises passed`, migrating `claude-for-mod-builds`), `selftest_gemini_lane.py` (23 of 23 PASS, including all 6 `claude_for_mod_builds_*` promises), and `failure_counter_lint.py` (`80 listed counter(s), OK`); verified `fixtures/settings/rimflow/list_dispatch.json` parses cleanly with `claude_for_mod_builds_only: false` for test fixtures. Marked all four files clean; census now reads `RESULT: 0 left of 2188 matched` (RC=0).
+- landed: main (with this log entry)
+- machine: nothing
