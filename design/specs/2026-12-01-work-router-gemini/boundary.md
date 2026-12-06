@@ -59,8 +59,8 @@ is in the lane state (`codex_lane.gemini_first`). This is the fail-closed direct
 
 Offline simulation: yes. The tests drive the real `list_dispatch.tick` and the real `codex_lane` and `account_plan`
 functions. Fakes stand in for Gemini's leave line, the switch, the sign-in, the Antigravity pools, the launchers and
-the ledger note. The replay of today's real queue is the lane's own dry tick on Archmagi (`list_dispatch.py tick
---dry-run`: `would_gemini` rows). `work_router.py replay` replays the provider orders of December 1 only, and so it
+the ledger note. The replay of today's real queue is the lane's own dry tick on Archmagi (`list_dispatch.py tick`
+without `--apply`: `would_gemini` rows). `work_router.py replay` replays the provider orders of December 1 only, and so it
 cannot decide this rule.
 
 ## LIMITS
