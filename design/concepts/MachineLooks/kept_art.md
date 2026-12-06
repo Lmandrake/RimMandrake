@@ -4,8 +4,14 @@ Measured from `design/specs/2026-11-20-vanilla-electrical-art-home/art/put_recor
 2026-11-20), the judge verdicts in `infrastructure/state/delegated/2026-11-20/{Battery,VEA_Icons}.json` (judge GPT via
 `gpt_consult.py`, brief `design/RimMandrake/art_judge_brief.md`), the art store
 `D:\ClaudeWork\rimmandrake\artstore\<sha[:2]>\<sha>.png` (each path below checked present on 2026-11-23), and for the
-fridge the artpipe registry and the art ledger `infrastructure/state/art/events/BENCH.jsonl`. Nothing here is installed
-in any mod. "Planned texture" is the put record's path, relative to the future mod's `Textures/RimMandrake/`.
+fridge the artpipe registry and the art ledger `infrastructure/state/art/events/BENCH.jsonl`. "Planned texture" is the put record's path, relative to the future
+mod's `Textures/RimMandrake/`.
+
+**Read again 2026-12-05:** the eight battery pictures (four looks, north and east) are installed in **Gimme Some Slack**
+0.2.0, not in Machine Looks: `src/RimMandrake/GimmeSomeSlack/Textures/RimMandrake/GimmeSomeSlack/Styles/<Look>/Battery_{north,east}.png`,
+ThingStyleDefs `Battery_<Look>` in `src/RimMandrake/GimmeSomeSlack/Defs/Aerial/RM_ConduitStyles.xml`, commit
+`8c13ce0390` (2026-11-24, his order of that day, art ledger `install` events). The look icons and the fridge pictures are
+installed nowhere.
 
 ## Battery (vanilla `Battery`, drawSize 2x3; 128 px per cell: north/south 256x384, east 384x256)
 
@@ -18,12 +24,13 @@ South reuses the north picture; west mirrors east. Judge: every row below KEEP.
 | Industrial | east | 384x256 | 4c2fdad52e7a39690e66c454d90a5b5f1a92627ee938be3756d63a9002a50fa9 | MachineLooks/Industrial/Battery_east.png | KEEP, round 1 |
 | Industrial | north (+south) | 256x384 | 293eeb6a8df1294e43b5c0bb68d1ea56107c10f50d98d2b44216d12f7117a18a | MachineLooks/Industrial/Battery_{north,south}.png | KEEP, round 1 |
 | Modern | east | 384x256 | 27fc4e01430e976ae8a8227268664825643fa0cbb9df574d87eb1c1db6d2f5dc | MachineLooks/Modern/Battery_east.png | KEEP |
-| Modern | north (+south) | - | none (not put) | MachineLooks/Modern/Battery_{north,south}.png | **REDO three times, OWED**: C2, the north facing is not the same size as the east (too small, then front face too tall, then too shallow). Item RIMMANDRAKE_REDO_MODERN_BATTERY_NORTH_VIEW_FAILED_JUDGE_THRICE. Raw renders: `D:\ClaudeWork\rimmandrake\scratch\vea_20261120\raw` |
+| Modern | north (+south) | 256x384 | 65f71cad4f1b186eff4b3bd91f9efd826aa9bbea9261692d223b36429f930504 | installed in Gimme Some Slack: `GimmeSomeSlack/Styles/Modern/Battery_north.png` | REDO three times on 2026-11-20; redrawn 2026-11-24 and **KEEP** (judge Opus, `infrastructure/state/delegated/2026-11-24/GSS_Close_Battery_SwitchUnlit.json`). |
 | Futuristic | east | 384x256 | 23eb88a4aba903936c59f8248c20c79af257c2b3d126627b095dff7c44eb6da1 | MachineLooks/Futuristic/Battery_east.png | KEEP, round 1 |
 | Futuristic | north (+south) | 256x384 | 700ef80546e91ba4708334c0f2326fea084dd006dc07db92e0d28294539a5738 | MachineLooks/Futuristic/Battery_{north,south}.png | KEEP, round 1 |
 
-Battery charge bar over each look's gauge window, per facing: UNMEASURED (`commissions.md` §"The battery's charge
-bar"; check at the first live look).
+Battery charge bar over each look's gauge window: **seen and refused by him** at the Gimme Some Slack look of
+2026-12-04 (`journal.md`, history of that day): the vanilla bar hides most of the Scrapper picture, and he placed the
+re-think of battery indicators with this mod.
 
 ## Look icons (one per look, shared by every mod with the looks; 256x256)
 

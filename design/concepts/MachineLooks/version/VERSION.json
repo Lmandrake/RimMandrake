@@ -19,7 +19,7 @@
   "the home decision is design/specs/2026-11-20-vanilla-electrical-art-home/design.md: Gimme Some Slack keeps the installation (wires, switches, poles, lights incl. the wall lamp); Machine Looks takes the appliances",
   "the fridge PICTURES are folded in (Conductor's call on the owner's 'your call', conversations/2026-11-20-2350-97f0c93f.md lines 116 and 177-180); the cold-storage FUNCTION stays parked with ColdStorage (design/concepts/ColdStorage) and Cuisine",
   "the fridge candidates were drawn for RSW_* defs in mandrake.rsw.cuisine (Star Wars tier) and RM_EvaporativeCrock in ColdStorage; vanilla has no fridge; how a fridge picture fits an RM vanilla-reskin mod is a Designer question (admission_proposal.md section 'The fridge')",
-  "the Modern battery north is owed (RIMMANDRAKE_REDO_MODERN_BATTERY_NORTH_VIEW_FAILED_JUDGE_THRICE)",
+  "the battery's four looks (the Modern north included, redrawn and KEEP 2026-11-24) ship in Gimme Some Slack 0.2.0 (8c13ce0390), not here; whether the battery moves here, and where his 2026-12-04 charge-indicator re-think lives, is a Designer question (admission_proposal.md, top section)",
   "admitted by item RIMMANDRAKE_ADMIT_MACHINE_LOOKS_MOD_WITH_FRIDGE_AND_BATTERY; first-touch Designer item RIMMANDRAKE_DESIGN_MACHINE_LOOKS_FIRST_TOUCH_BATTERY_LEADS"
  ]
 }

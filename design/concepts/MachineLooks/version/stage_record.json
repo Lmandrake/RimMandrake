@@ -4,8 +4,8 @@
   "version": "0.1.0",
   "stage": "intake",
   "stage_label": "ideas waiting (Intake)",
-  "since": "UNMEASURED",
-  "since_from": "no dated journal heading names it",
+  "since": "2026-11-23T04:05:30-08:00",
+  "since_from": "the journal heading '2026-11-23 4:05 AM PST, admitted to ideas waiting (Intake)' and seeded.at (set by hand 2026-12-05: the seed read no dated heading)",
   "at_door": false,
   "seeded": {
     "at": "2026-11-23T04:05:30-08:00",

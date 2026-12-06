@@ -18,9 +18,10 @@ Cuisine/ColdStorage. Admission does not move it past intake.
 
 ## The mod as it stands
 
-- **Waiting on:** its readiness list (none written yet; `admission_proposal.md` §What must happen before it runs), its
-  switch, which is OFF (`./pipe off MachineLooks`), and a free slot (`maturation_dispatch.json` max_live 3; 3 of 3
-  live at admission); then a word that moves it from intake to the Designer (spec §4 "Intake", exit row).
+- **Waiting on:** its switch, which is OFF (act ct_000259, end condition `ready:MachineLooks`), and the Designer's first
+  run, which is a hand `role_launch.py run-now` (a never-opened concept is never swept). The readiness list is
+  `version/readiness.md` (2026-12-05): NOT READY for a build, because no design is locked; nothing blocks the Designer
+  once the switch admits it.
 - **Stage now:** Intake, ideas waiting, since 2026-11-23 4:05 AM PST.
 - **Mod:** `src/RimMandrake/MachineLooks` (mandrake.rm.machinelooks, namespace RimMandrake.MachineLooks, prefix RM_).
   The folder does not exist yet; the Designer's first build creates it.
@@ -29,8 +30,11 @@ Cuisine/ColdStorage. Admission does not move it past intake.
   Designer and the owner, not a lock).
 - **Design input:** `design/specs/2026-11-20-vanilla-electrical-art-home/` (`design.md`, `commissions.md`, `art/`;
   written before the pipeline; input, not settled). Kept and candidate art: `kept_art.md`.
+  Read first: the top section of `admission_proposal.md` (2026-12-05): the battery's four looks already ship in Gimme
+  Some Slack 0.2.0, the Modern north included, and his 2026-12-04 finding puts the charge-indicator re-think here.
 - **First-touch Designer item:** RIMMANDRAKE_DESIGN_MACHINE_LOOKS_FIRST_TOUCH_BATTERY_LEADS.
-- **Next:** write the readiness list for Machine Looks (`admission_proposal.md` §What must happen before it runs).
+- **Next:** the Conductor admits the Designer (`version/readiness.md` §Verdict names the acts); the Designer's first
+  touch is item RIMMANDRAKE_DESIGN_MACHINE_LOOKS_FIRST_TOUCH_BATTERY_LEADS, packet `version/bundle_0_1_0.md`.
 
 ## History
 
@@ -52,3 +56,12 @@ Cuisine/ColdStorage. Admission does not move it past intake.
 - Home: this mod, Machine Looks, holds the reskin of vanilla electrical objects, and the battery leads it. The Designer's
   first touch (RIMMANDRAKE_DESIGN_MACHINE_LOOKS_FIRST_TOUCH_BATTERY_LEADS) takes this as an input: each battery look
   needs a charge indicator of its own that fits the picture. Not Gimme Some Slack work.
+
+### 2026-12-05 6:20 PM PST, readiness read by hand (by BENCH)
+
+- Item RIMMANDRAKE_PREPARE_MACHINELOOKS_BY_HAND_SO_THAT_IT_CAN (the Conductor's brief on the owner's order of
+  2026-12-05). Wrote `version/readiness.md` (NOT READY for a build: no locked design; no BLOCKS for the Designer) and
+  `version/bundle_0_1_0.md` (the one kept ticket and the corrected inputs for the Designer).
+- Corrected the records: the battery looks and the Modern north ship in Gimme Some Slack since 2026-11-24
+  (`admission_proposal.md` top section, `kept_art.md`, `version/VERSION.json` caveats); `version/stage_record.json`
+  `since` now reads the intake heading.

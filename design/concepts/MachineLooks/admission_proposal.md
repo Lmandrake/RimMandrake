@@ -4,6 +4,24 @@ Admitted 2026-11-23 by a Conductor act (item RIMMANDRAKE_ADMIT_MACHINE_LOOKS_MOD
 RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS). Everything below the "What exists" section is a **proposal** for
 the Designer and the owner. Nothing here locks a bar; the Designer's Lock step does.
 
+## Changed since this page was written (read 2026-12-05)
+
+The page below was measured on 2026-11-23. Three facts changed after it, and the Designer reads them first:
+
+- **The battery's four looks ship in Gimme Some Slack**, not here: GSS 0.2.0 batch 1 (`8c13ce0390`, 2026-11-24, his
+  order of that day; item RIMMANDRAKE_STYLE_SLACK_BATTERY_LIKE_THE_LAMP, done). ThingStyleDefs `Battery_<Look>` in
+  `src/RimMandrake/GimmeSomeSlack/Defs/Aerial/RM_ConduitStyles.xml`; eight pictures under
+  `src/RimMandrake/GimmeSomeSlack/Textures/RimMandrake/GimmeSomeSlack/Styles/`. So "the battery leads" below names work
+  that another mod has done. Whether the battery stays with GSS or moves here is a Designer question with a cross-mod
+  contract (`CLAUDE.md` §A need that crosses two mods has one contract and one home).
+- **The Modern battery north is no longer owed**: redrawn 2026-11-24 and judged KEEP
+  (`infrastructure/state/delegated/2026-11-24/GSS_Close_Battery_SwitchUnlit.json`). Item
+  RIMMANDRAKE_REDO_MODERN_BATTERY_NORTH_VIEW_FAILED_JUDGE_THRICE is superseded.
+- **His finding of 2026-12-04 puts the battery's charge indicator here**: "We will need to re-think battery indicators,
+  but that is not part of this mod. That goes with the total vanilla tech reskin project... whichever mod that landed
+  in." (`journal.md`, history of 2026-12-04). GSS's own VERSION.json still lists "the battery art pass: the painted
+  gauge window of each look lined up with the vanilla charge bar" as later work; the two homes must be settled as one.
+
 ## His words
 
 - 2026-11-20, 3:30 PM PST (`D:\ClaudeWork\rimmandrake\conductor\gss_walk_20261120_his_words.md`, Message 2): "Go ahead
@@ -25,8 +43,8 @@ the Designer and the owner. Nothing here locks a bar; the Designer's Lock step d
 ## What exists (measured 2026-11-23)
 
 - **Mod folder:** none. `src/RimMandrake/MachineLooks` does not exist; no About.xml, no packageId in any mod list.
-- **Art:** 7 battery pictures KEEP and 4 look icons KEEP, all in the art store, none installed; the Modern battery north
-  is owed (REDO three times); 13 cold-storage renders of 2026-10-26 in the art store, never judged. Every sha, size and
+- **Art:** 7 battery pictures KEEP and 4 look icons KEEP, all in the art store, none installed on 2026-11-23; the
+  Modern battery north was owed (REDO three times; redrawn and installed in GSS on 2026-11-24, see above); 13 cold-storage renders of 2026-10-26 in the art store, never judged. Every sha, size and
   verdict: `kept_art.md`.
 - **Shared code it would use:** the picker core `src/RimMandrake/_Shared/StylePicker/StylePickerCore.cs` (exists;
   consumers today Gimme Some Slack and FlowWorks); GSS's `ThingStyleDef`-per-look pattern (`<Def>_<Look>`).
@@ -50,12 +68,12 @@ switches off the game is vanilla. The battery leads because its art is ready (le
 |---|---|---|
 | mod skeleton: About (`mandrake.rm.machinelooks`), settings with a switch per group, the picker as a third consumer, `ThingStyleDef` `<Def>_<Look>`, a `CompStyleable` patch where a def lacks it | 0.1.0 | every later def needs it; the battery cannot ship without it |
 | battery, four looks, three facings | 0.1.0 | art KEEP except Modern north; the owner asked for it first |
-| Modern battery north | 0.1.0 | owed (RIMMANDRAKE_REDO_MODERN_BATTERY_NORTH_VIEW_FAILED_JUDGE_THRICE); 0.1.0 cannot ship three looks of four |
+| Modern battery north | done | redrawn and KEEP 2026-11-24, installed in GSS (see above) |
 | the ideoligion-style rule (no silent overwrite either way) | 0.1.0 | the style field is contested (Ideology, Alpha Memes, VME) on the battery's neighbours; the rule is cheapest set once |
 | stable defNames and a "clear this mod's looks" action, tested save/load | 0.1.0 (proposed) | design.md places it before 1.0.0; removing the mod mid-save is the run-voiding case |
 | the look icons, own copy at `RimMandrake/MachineLooks/UI/Looks/<Look>.png` | 0.1.0 | KEEP already; a third put record row |
 | the fridge pictures (see below) | 0.1.0 decision, art later | the owner asked that it be decided now; the art is unjudged and drawn for other mods' defs |
-| battery charge bar over each look's gauge window | 0.1.0 live look | UNMEASURED (`commissions.md`) |
+| battery charge bar over each look's gauge window | Designer question | he saw it hide the picture on 2026-12-04 and placed the re-think here (see above) |
 | heater, cooler, benches, research benches, televisions, generators, solar, sun lamp, flood light | later (0.2.0 onward, group by group) | about 250 pictures not yet drawn; one group per version keeps each judged before install |
 | turrets | later, after a turret-top prototype | design.md step 4 |
 | the 10 DLC defs | later | after the Core set |
@@ -75,8 +93,8 @@ is the parked function.
 
 | item | state | version | reason |
 |---|---|---|---|
-| RIMMANDRAKE_REDO_MODERN_BATTERY_NORTH_VIEW_FAILED_JUDGE_THRICE | proposed | 0.1.0 | the one missing battery picture |
-| RIMMANDRAKE_ADD_FRIDGE_ART_TO_ELECTRICAL_RESKIN_HOME | proposed | 0.1.0 decision | the fridge-art item the Conductor promised; Machine Looks is the home |
+| RIMMANDRAKE_REDO_MODERN_BATTERY_NORTH_VIEW_FAILED_JUDGE_THRICE | superseded | - | the picture was redrawn and installed in GSS on 2026-11-24 |
+| RIMMANDRAKE_ADD_FRIDGE_ART_TO_ELECTRICAL_RESKIN_HOME | superseded (by the first-touch item) | 0.1.0 decision | the fridge-art item the Conductor promised; Machine Looks is the home |
 | COLD_STORAGE_LADDER_ART_JUDGE_SHEET | proposed | 0.1.0 decision (fridge pictures only) | judging the 13 renders; also mapped onto ColdStorage 0.1.0 on 2026-11-20 |
 | COLD_STORAGE_ART_BUILD_SPRITE_BATCH | proposed | later (cooling-unit pictures only) | its stasis, item icons and motes stay with ColdStorage/Cuisine |
 
@@ -92,11 +110,10 @@ READY, with every component on its path looked at and each open pipeline ticket 
   `infrastructure/state/modlists/manifest.FULL.json`; whether preflight accepts a mod with no prior build: UNMEASURED,
   a likely BLOCKS row;
 - the offline build (`winbuild.py`) with `StylePickerCore.cs` linked as a third consumer, and deploy;
-- the art route: the Modern battery north render and judge (gen_direct or a re-signed artpipe), installing kept art
-  with the put record;
+- the art route: installing kept art with the put record (the Modern battery north is done, see the top section);
 - the tests-first stage (no selftest exists yet);
-- the in-game stage: a mod list with Machine Looks, Gimme Some Slack, Ideology and the bridge; the battery charge-bar
-  look;
+- the in-game stage: a mod list with Machine Looks, Gimme Some Slack, Ideology and the bridge; the battery charge indicator
+  that he refused on 2026-12-04;
 - the walk brief and the road back;
 - a free slot.
 
