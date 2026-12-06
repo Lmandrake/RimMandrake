@@ -45,6 +45,7 @@ TOOLS = {
     "RimMandrake/Utils/planet_portrait.py": "colour for a record CSV name",
     "RimMandrake/Utils/remake/repaint_biomes.py": "proves the R3 hash decode, where RUT_Cauldron shares a base hash",
     "RimMandrake/Utils/selftest_ashkarr_contagion_summits.py": "fixture for the summit painter’s world CSV migration guard",
+    "RimMandrake/Utils/selftest_biome_world_switch_check.py": "fixture testing formula_names hash collisions against retired RUT_Cauldron and RUT_TheForge",
     "RimMandrake/Utils/selftest_desert_wasteland_enrichment_plan.py": "fixture of the plan above",
     "RimMandrake/Utils/selftest_world_layers_export.py": "fixture of the record export below",
     "RimMandrake/Utils/sim/selftest_csuite_tps.py": "fixture pinned to an old recorded scene",
