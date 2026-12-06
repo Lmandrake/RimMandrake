@@ -1,0 +1,1 @@
+A killed detached_helper.py launch --host is not a failed launch: the remote unit can already run while local status reads launching or launch_failed. Before a second launch, list the units on the host (systemctl --user list-units 'rm-detached*'). Never wrap the launcher in timeout; give the tool call a long limit.
