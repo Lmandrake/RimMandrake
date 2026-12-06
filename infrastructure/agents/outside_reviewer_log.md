@@ -2495,3 +2495,10 @@ Outcome: CLEAN
 - what: Read both files whole alongside `effort.py`, `install_wt_seat_profiles.py`, `seat_restart.py` (`relaunch_argv`), `dispatcher.py` (`recover`), and the three effort skills. Verified `boundary_check.py` covers 15 of 15 promises, `selftest_effort_ladder.py` passes (`GREEN: 0 failed`), and `code_review_status.py check src/RimMandrake/rimflow/effort.py` reads CLEAN. Added two minor nits to `design/specs/2026-11-25-effort-ladder/polish.md` (stale 2026-12-03 prose naming the Conductor window as starting at `low`, and uncleaned `mkdtemp` dirs in the selftest). Marked both files clean. Census now reads `RESULT: 0 left of 2186 matched` (RC=0).
 - landed: main (with this log entry)
 - machine: Archmagi (WSL shell; nothing failed)
+
+## SCAN_UNREAD_PIPELINE work-router-gemini boundary and list_dispatch.json   Sat Dec  5 22:11:04 PST 2026
+- files: design/specs/2026-12-01-work-router-gemini/boundary.md, src/RimMandrake/rimflow/list_dispatch.json
+- result: CLEAN
+- what: Read both files whole alongside `src/RimMandrake/rimflow/selftest_gemini_lane.py` and `codex_lane.py` (`plan`, `graphics`, `gemini_room`, `gemini_fit`, `after_gemini`, `offer_gemini`). Verified `boundary_check.py` covers 16 of 16 promises, `selftest_gemini_lane.py` passes all 17 tests, `selftest_codex_lane.py` passes 37 of 37, `code_review_status.py check src/RimMandrake/rimflow/gemini_lane.py` reads CLEAN, and `list_dispatch.json` parses cleanly with no `gemini_max_live` override. Marked both files clean. Census now reads `RESULT: 0 left of 2186 matched` (RC=0).
+- landed: main (with this log entry)
+- machine: nothing
