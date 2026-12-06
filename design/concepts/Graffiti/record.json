@@ -318,7 +318,7 @@
   },
   {
    "id": "inv_mark_art_set",
-   "what": "The mark art: punk/urban default marks (Vandal, Scratches, TallyMarks, WarningGlyph, throw-ups and the loop's set), several variants each via Graphic_Random, no real-world lettering or Earth signage",
+   "what": "The mark art: punk/urban default marks (Vandal, Scratches, TallyMarks, WarningGlyph, throw-ups and the loop's set), no real-world lettering or Earth signage",
    "impl": "present",
    "impl_evidence": [
     "src/RimMandrake/Graffiti/Textures",
