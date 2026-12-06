@@ -677,22 +677,27 @@ def main():
         # RIMMANDRAKE_SPARE_NON_BAR_REFUSAL_FROM_RENAME_STOP_WRECKED: the stop the old reading wrote on
         # WreckedMachines (7 -> 1, the one new id the non-bar mod_built) lifts itself on the next tick; a real rename
         # stop on a bar id stays
-        for named, lifts in (("mod_built", True), ("b9", False)):
+        # (the third case is WreckedMachines' real shape: the triage steward ran after the stop, so last_run is the
+        # steward's; the builder's own launch entry carries the count it started from)
+        stew = "rm-detached-bench-rimmandrake-triage-flowworks-build-1"
+        for named, lifts, lr_unit in (("mod_built", True, None), ("b9", False, None), ("mod_built", True, stew)):
             reset()
             u = "rm-detached-bench-rimmandrake-autobuild-flowworks-se-1"
             os.makedirs(sd, exist_ok=True)
             with open(os.path.join(sd, "state.json"), "w") as f:
                 json.dump({"mods": {"FlowWorks": {
                     "launches": [{"unit": u, "item": "X", "at": CLOCK - 900, "refused": 7, "stage": "offline_build"}],
-                    "last_run": {"unit": u, "refused_before": 7, "refused_after": 1, "ended_seen": CLOCK - 300},
+                    "steward": {"0.1.0|offline_build|builder_stalled|x": {"unit": stew, "item": "Y", "at": CLOCK - 200}},
+                    "last_run": {"unit": lr_unit or u, "refused_before": 1 if lr_unit else 7, "refused_after": 1,
+                                 "ended_seen": CLOCK - 100},
                     "stopped": {"ids": [named], "at": CLOCK - 300, "why": "run %s ended and refused bar(s) %s "
                                 "appeared that were not refused before (a rename is not progress)" % (u, named)}}}}, f)
             r1 = t3(fx)
             if lifts:
                 ok(d3(r1) == "launched" and "names no bar" in str(r1["mods"]["FlowWorks"].get("stop_lifted"))
                    and len(launches()) == 1,
-                   "a rename stop written on a non-bar refusal lifts itself, the builder launches (%s, %s)"
-                   % (d3(r1), r1["mods"]["FlowWorks"].get("stop_lifted")))
+                   "a rename stop written on a non-bar refusal lifts itself, the builder launches (last_run %s: %s, %s)"
+                   % (lr_unit or "the builder's", d3(r1), r1["mods"]["FlowWorks"].get("stop_lifted")))
             else:
                 ok(d3(r1) == "stopped" and not launches(),
                    "a rename stop on a bar id stays (%s)" % d3(r1))

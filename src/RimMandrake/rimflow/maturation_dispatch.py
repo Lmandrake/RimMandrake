@@ -1774,15 +1774,17 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None):
             row["stop_lifted"], stop = "it judged run %s, not a builder the tick launched, as a builder" % (
                 sm.group(1)), None
         rn = _STOP_RENAME.match(str((stop or {}).get("why") or ""))
-        if (stop and rn and not stop.get("ceiling") and tick_builder(s, rn.group(1))
+        # the builder's own launch entry holds the count it started from: last_run may be a later steward's by now
+        rl = [x.get("refused") for x in (s.get("launches") or []) + (s.get("pilot_launches") or [])
+              if isinstance(x, dict) and rn and x.get("unit") == rn.group(1) and isinstance(x.get("refused"), int)]
+        if (stop and rn and rl and not stop.get("ceiling") and isinstance(stop.get("ids"), list)
                 and all(x in M.NON_BAR_REFUSALS for x in rn.group(2).split(", "))
-                and isinstance(lr.get("refused_before"), int) and isinstance(lr.get("refused_after"), int)
-                and lr.get("unit") == rn.group(1) and lr["refused_after"] < lr["refused_before"]):
+                and len(stop["ids"]) < rl[-1]):
             # written before progressed() spared a non-bar refusal from the rename reading: the run brought the count
             # down and the only new id names no bar (RIMMANDRAKE_SPARE_NON_BAR_REFUSAL_FROM_RENAME_STOP_WRECKED)
             s.pop("stopped")
             row["stop_lifted"], stop = "its rename reading named %s, a refusal that names no bar, after the run took " \
-                "the refused count %d -> %d" % (rn.group(2), lr["refused_before"], lr["refused_after"]), None
+                "the refused count %d -> %d" % (rn.group(2), rl[-1], len(stop["ids"])), None
         if (stop and stop.get("ids") == [] and str(stop.get("why")).startswith("run ") and not stop.get("ceiling")
                 and " 0 -> " in str(stop.get("why"))):
             # written before a run seen with no refused bars stopped being judged as a builder: nothing shrinks an
