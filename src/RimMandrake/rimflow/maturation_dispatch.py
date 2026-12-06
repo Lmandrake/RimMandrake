@@ -132,7 +132,8 @@ The program never judges, rejects or sends a mod back, never takes the bridge or
 The reading (<RM_DISPATCHER_STATE>/maturation/reading.json, RM_MATURATION_DISPATCH_DIR overrides the folder) carries
 idle_owed_max_min: the longest an advancing mod at the offline build has had work owed (build, a hand step, or ready to
 advance) with nothing running on it. ops_watch's maturation family reads it; OPS_MATURATION_IDLE_ADVANCING_MOD is its one
-fixed alarm (over 60 min). A mod first seen owed counts its idle time from its last run's end, else its stage's since.
+fixed alarm (over 60 min). A mod first seen owed counts its idle time from the latest of its last run's end, its
+stage's since and the last tick that held or paused it.
 Selftest: selftest_maturation_dispatch.py (fake launcher, temp tree); selftest_maturation.py --launch for slice 4.
 """
 import argparse
@@ -1716,7 +1717,9 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None):
         owed = f.get("owed")
         if owed in OWED:
             if not s.get("owed_since"):
-                cands = [x for x in (f.get("last_end"), _ts(f.get("since"))) if isinstance(x, (int, float))]
+                # benched_at: the last tick that held or paused the mod (bench()); its idle time starts no earlier
+                cands = [x for x in (f.get("last_end"), _ts(f.get("since")), s.get("benched_at"))
+                         if isinstance(x, (int, float))]
                 s["owed_since"] = max(cands) if cands else now
         else:
             s.pop("owed_since", None)
@@ -5793,6 +5796,16 @@ def one_mod_gate(shipped, rows, launches):
     return launches
 
 
+def bench(st, mods, now):
+    """Each of `mods` is held or paused at this tick, so nothing is owed on it now: its idle clock stops (owed_since
+    goes) and benched_at marks the tick, so that the clock starts again no earlier than the hold or pause's end
+    (OPS_MATURATION_IDLE_ADVANCING_MOD_CBFQ_PJIH: a mod 4 min out of his hold read 121 min idle)."""
+    for mod in mods:
+        s = st.setdefault("mods", {}).setdefault(mod, {})
+        s.pop("owed_since", None)
+        s["benched_at"] = now
+
+
 def held_rows(holds, facts):
     """One row per mod the owner holds (mod_owner_hold.py): decision owner_hold, klass held, status HELD BY OWNER with his
     words, date and lift command. A run live on it is named and left to finish."""
@@ -5903,6 +5916,7 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
     except C.Unreadable as e:
         for m in cfg.get("advancing") or []:
             holds.setdefault(OH.key(m), {"mod": OH.key(m), "date": "", "said": "model pins: %s" % e, "unreadable": True})
+    held_out = [m for m in cfg.get("advancing") or [] if OH.key(m) in holds]
     cfg = dict(cfg, advancing=[m for m in cfg.get("advancing") or [] if OH.key(m) not in holds])
     # The pipeline's pause (pipeline_pause.py; RIMMANDRAKE_ADD_PAUSE_ALL_AND_UP_NEXT_HOLD_LEAKED), read at the moment of
     # deciding, no git hop; an --until that has passed resumes by itself (an applying tick moves it to history and says
@@ -5913,6 +5927,7 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
     pz = fx["pause"](now) if "pause" in fx else PP.state(now)
     paused_alone = [] if PP.reason(pz) else [m for m in cfg.get("advancing") or [] if PP.reason(pz, m)]
     cfg = dict(cfg, advancing=[m for m in cfg.get("advancing") or [] if m not in paused_alone])
+    bench(st, held_out + paused_alone, now)
     cfx = cards_fx(cfg, st, facts, releases, root, fx) if apply else None
     if cfx:     # a system kill gives back only its act in flight: split before decide reads the stage ceilings
         try:
@@ -5933,6 +5948,7 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
         why = PP.reason(pz, r["mod"])
         if why:
             r["pipeline_paused"] = why
+            bench(st, [r["mod"]], now)
             if r["mod"] in launches:
                 r.update(decision="pipeline_paused", why="%s; it would have launched: %s" % (why, r.get("why") or "-"))
     launches = [m for m in launches if not PP.reason(pz, m)]
