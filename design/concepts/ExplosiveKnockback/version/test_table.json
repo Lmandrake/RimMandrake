@@ -152,7 +152,20 @@
     "src/RimMandrake/ExplosiveKnockback/Patches/RM_Knockback_DamageDefs.xml",
     "src/RimMandrake/ExplosiveKnockback/Defs/ThingDefs/RM_PawnFlyer_Knockback.xml",
     "src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackMod.cs",
-    "src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackMath.cs"
+    "src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackMath.cs",
+    "src/RimMandrake/Utils/lint_mod_defs.py",
+    "src/RimMandrake/Utils/lint_scarlands_defs.py",
+    "src/RimMandrake/KineticArms/Defs/ThingDefs/RM_KineticArms_Weapons.xml",
+    "src/RimMandrake/KineticArms/Defs/DamageDefs/RM_KineticArms_Damages.xml",
+    "src/RimMandrake/KineticArms/Patches/RM_KineticArms_Thump.xml",
+    "src/RimMandrake/_Shared/SettingsKit/SettingsKitCore.cs",
+    "src/RimMandrake/_Shared/SettingsKit/SettingsKitDrawer.cs",
+    "src/RimMandrake/_Shared/HarmonyResilience/PatchApplier.cs",
+    "src/RimMandrake/_Shared/SceneRunner/RMTestAttribute.cs",
+    "src/RimMandrake/FlowWorks/Defs/Canals/ThingDefs/FlowWorks_PitAccess.xml",
+    "src/RimMandrake/FlowWorks/Defs/Canals/ThingDefs/FlowWorks_ThingDefs.xml",
+    "src/RimMandrake/FlowWorks/Defs/Hose/RM_HoseJobs.xml",
+    "src/RimMandrake/FlowWorks/Defs/Hose/RM_HoseReel.xml"
    ],
    "id": "T_LINT",
    "kind": "offline",
@@ -4698,6 +4711,7 @@
   }
  ],
  "unlisted_suites": {
+  "selftest_explosiveknockback_lint_room.py": "T_LINT runs in a room of only the mod folder and its declared file and reads, as a judge's room is built, and catches planted Flame and EMP forces there; a test of the table row, not of the mod",
   "selftest_explosiveknockback_runner_advance.py": "pipeline machinery: tests knockback_runner.advance_scene (the live driver's tick advance) against a fake bridge, not the mod (RIMMANDRAKE_REGISTER_EK_SELFTESTS_THIRTEEN_NO_TABLE_ENTRY_SAW)",
   "selftest_explosiveknockback_stage6_visit2.py": "proof-harness guards: the scene and site faults Stage 6 visit 2 found (a quicktest pond's dry bed and the like), so these test the proof harness, not a bar (RIMMANDRAKE_REGISTER_EK_SELFTESTS_THIRTEEN_NO_TABLE_ENTRY_SAW)"
  },
