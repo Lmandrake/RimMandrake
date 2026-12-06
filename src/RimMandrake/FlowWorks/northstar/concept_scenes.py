@@ -3571,6 +3571,177 @@ def _pump_station_gain(S):
           unmeasured=tap.lost > 0)
 
 
+# 0.2.0 bars pipe_follows_pit_floor_and_wall + buried_pipe_shows_and_exposes (live decider sc_pipe_down_pit_wall):
+# two parallel pumped-tank runs across a test plot (all coords < 150 for quicktest):
+#   Run A (surface): pool -> pump + full tankA1 -> 9 RM_UniversalPipe across a pit -> empty Fill tankA2.
+#     Stage a 1 m pit across the run, then deepen a square under the laid pipe to 2 m: the net stays one and tankA2 gains.
+#   Run B (buried):  pool -> pump + full tankB1 -> 3 RM_UniversalPipe + 3 RM_BuriedPipe + 3 RM_UniversalPipe -> empty Fill tankB2.
+#     Buried squares start at dug 0 (hidden, seen=False). Dig a 1.5 m cut past the middle buried square: it stays present
+#     and connected (does not break), flips to seen=True while its un-dug buried neighbour stays seen=False, and tankB2 gains.
+# Capture at play zoom over both runs. Forbidden: liquid made or lost outside the claim; a new error line in Player.log.
+PWP_MACH_SET = 'RimMandrake.FlowWorks.Machinery.RM_MachinerySettings'
+PWP_LINE_PROOF = 'RimMandrake.FlowWorks.Machinery.RM_LineProofs'
+PWP_BURIED_PROOF = 'RimMandrake.FlowWorks.Machinery.RM_BuriedPipe'
+PWP_POOL_LEVELS, PWP_POOL_WATER_M = 4, 2.0      # brim-full 2 m pool (within small pump 8 m lift, 360,000 dL in 3x3)
+PWP_WAIT_TICKS = 2 * PSG_CYCLE + 50             # two pump cycles + margin for transfer to land in the far tank
+
+
+def _pipe_down_pit_wall(S):
+    import validation_core as V
+    tap = V.tap_start(S.B)
+    ox, oz = O[0] + 4, O[1] + 4
+    S.setting('buriedPipeEnabled', True, PWP_MACH_SET)
+    S.setting('lineCrossingRulesEnabled', True, PWP_MACH_SET)
+    S.call('jawa/destroy_batch', rects='%d,%d,30,24' % (ox - 2, oz - 2), categories='Building,Plant,Item,Filth')
+    S.call('jawa/set_terrain_batch', ops='Soil:%d,%d,30,24' % (ox - 2, oz - 2))
+    S.call('jawa/set_roof_batch', ops='None:%d,%d,30,24' % (ox - 2, oz - 2))
+    S.call('jawa/weather_set', weather='Clear', lockWeather=True)
+
+    def box(x0, z0, w, h):
+        return [(x, z) for x in range(x0, x0 + w) for z in range(z0, z0 + h)]
+
+    def make_run(key, z, buried_xs):
+        R = {'key': key, 'z': z, 'battery': (ox + 1, z), 'pump': (ox + 2, z),
+             'tank1': (ox + 3, z), 'tank2': (ox + 14, z),
+             'pool': box(ox + 1, z - 3, 3, 3),
+             'pipes': [(ox + 5 + i, z) for i in range(9)],
+             'buried': [(x, z) for x in buried_xs]}
+        S.dig(R['pool'], PWP_POOL_LEVELS)
+        S.dig(R['pool'], 0, water_m=PWP_POOL_WATER_M)
+        return R
+
+    runA = make_run('A', oz + 4, ())
+    runB = make_run('B', oz + 12, (ox + 8, ox + 9, ox + 10))
+    runs = (runA, runB)
+    pitA = [(ox + 8 + i, runA['z'] + dz) for i in range(3) for dz in (-1, 0, 1)]
+    cutA = (ox + 9, runA['z'])
+    cutB = (ox + 9, runB['z'])
+    cutB_strip = [(ox + 9, runB['z'] + dz) for dz in (-1, 0, 1)]
+    hiddenB = (ox + 8, runB['z'])
+
+    def build(ops):
+        b = S.call('jawa/build_batch', ops=';'.join(ops), faction='player', wipeExisting=False)
+        require(int(b.get('survived') or 0) >= len(ops), 'build_batch built less than asked: %s' % str(b)[:300])
+
+    pipe_ops = []
+    for R in runs:
+        bset = set(R['buried'])
+        for c in R['pipes']:
+            pipe_ops.append(('%s:%d,%d' % ('RM_BuriedPipe' if c in bset else 'RM_UniversalPipe', c[0], c[1])))
+        pipe_ops.extend(['RM_LiquidTank:%d,%d' % R['tank1'], 'RM_LiquidTank:%d,%d' % R['tank2']])
+    build(pipe_ops)
+    build([op for R in runs for op in ('RM_LiquidPump:%d,%d' % R['pump'], 'Battery:%d,%d,0' % R['battery'])])
+    S.ticks(2)
+
+    def thing(defn, at):
+        th = S.call('jawa/list_things', defName=defn, rect='%d,%d,1,2' % at, limit=2).get('things') or []
+        return th[0].get('id') if th else None
+
+    for R in runs:
+        bat = thing('Battery', R['battery'])
+        require(bat is not None, 'no Battery at %s' % (R['battery'],))
+        got = S.call('jawa/battery_set', thing=bat, mode='setPct', value=1.0)
+        require((got.get('storedEnergyPctAfter') or 0) >= 0.99, 'battery at %s not charged: %s' % (R['battery'], str(got)[:160]))
+        cap = S.hp('tank:%d,%d' % R['tank1']).get('capacity')
+        require(cap, 'no tank capacity at %s' % (R['tank1'],))
+        t1 = S.sc(NSP, 'ProofTank', '%d,%d;Store;%s;%d' % (R['tank1'] + (FRESH, int(cap))))
+        require(t1.startswith('TANK') and _num(t1, 'units') == int(cap), 'tank1 at %s not filled: %s' % (R['tank1'], t1))
+        t2 = S.sc(NSP, 'ProofTank', '%d,%d;Fill;%s;0' % (R['tank2'] + (FRESH,)))
+        require(t2.startswith('TANK') and _num(t2, 'units') == 0, 'tank2 at %s not emptied: %s' % (R['tank2'], t2))
+        mode = S.sc(NSP, 'ProofPump', '%d,%d;draw' % R['pump'])
+        require(mode.startswith('PUMP') and 'pour=False' in mode, 'pump at %s not in draw mode: %s' % (R['pump'], mode))
+        powered = _poll_ticks(S, lambda R=R: S.hp('pump:%d,%d' % R['pump']).get('powered'), PSG_POWER_BOUND)
+        require(powered is not None, '%s pump never read powered beside a charged battery' % R['key'])
+
+    def net_same(R):
+        txt = S.sc(PWP_LINE_PROOF, 'ProofNet', '%d,%d;%d,%d' % (R['tank1'] + R['tank2']))
+        d = kv(txt) if isinstance(txt, str) and txt.startswith('NET') else {}
+        return d.get('same'), txt
+
+    def buried_read(c):
+        txt = S.sc(PWP_BURIED_PROOF, 'ProofBuried', '%d,%d' % c)
+        return (kv(txt) if isinstance(txt, str) and txt.startswith('BURIED') else {}), txt
+
+    def pool_dl(R):
+        rows = S.cells(R['pool']) or []
+        if len(rows) < len(R['pool']) or any(q.get('dl') is None for q in rows):
+            return None
+        return sum(int(q['dl']) for q in rows)
+
+    def net_lost(R):
+        return S.hp('net:%d,%d' % R['pump']).get('lostUnits')
+
+    # Valid opportunity: both runs start connected; buried pipe starts present and hidden (dug 0, seen False).
+    for R in runs:
+        same, txt = net_same(R)
+        require(same == 'True', '%s net not connected at start: %s' % (R['key'], txt))
+    b0, b0_txt = buried_read(cutB)
+    require(b0.get('present') == 'True' and b0.get('dug') == '0' and b0.get('seen') == 'False',
+            'buried pipe at %s did not start hidden: %s' % (cutB, b0_txt))
+
+    # Baseline readings before cuts
+    snap0 = {R['key']: {'pool': pool_dl(R), 'tank1': _tank_units(S, R['tank1']), 'tank2': _tank_units(S, R['tank2']),
+                        'lost': net_lost(R)} for R in runs}
+
+    # Cut 1 (surface run): dig a 1 m pit across Run A, then deepen the centre square under the laid pipe to 2 m.
+    S.dig(pitA, 2)
+    S.dig([cutA], 2)
+    S.ticks(2)
+    sameA, sameA_txt = net_same(runA)
+    tA_before = _tank_units(S, runA['tank2'])
+    S.ticks(PWP_WAIT_TICKS)
+    tA_after = _tank_units(S, runA['tank2'])
+    blindA = sameA is None or tA_before is None or tA_after is None
+    S.row('PWP_surface_pipe_carries_after_cut',
+          not blindA and sameA == 'True' and tA_after > tA_before,
+          {'same': sameA, 'net': sameA_txt, 'tank2Before': tA_before, 'tank2After': tA_after,
+           'gain': None if blindA else tA_after - tA_before, 'limit': 'same=True and gain > 0'},
+          unmeasured=blindA)
+
+    # Cut 2 (buried run): dig a 1.5 m cut (3 notches > B=2) past the middle buried pipe; neighbour stays at dug 0.
+    S.dig(cutB_strip, 3)
+    S.ticks(2)
+    b_cut, b_cut_txt = buried_read(cutB)
+    b_hid, b_hid_txt = buried_read(hiddenB)
+    sameB, sameB_txt = net_same(runB)
+    tB_before = _tank_units(S, runB['tank2'])
+    S.ticks(PWP_WAIT_TICKS)
+    tB_after = _tank_units(S, runB['tank2'])
+    blindB = (not b_cut or not b_hid or sameB is None or tB_before is None or tB_after is None)
+    exposed_ok = (b_cut.get('present') == 'True' and int(b_cut.get('dug') or -1) >= 2 and b_cut.get('seen') == 'True')
+    neighbour_hidden = (b_hid.get('present') == 'True' and b_hid.get('dug') == '0' and b_hid.get('seen') == 'False')
+    S.row('PWP_buried_pipe_exposes_and_carries',
+          not blindB and exposed_ok and neighbour_hidden and sameB == 'True' and tB_after > tB_before,
+          {'cut': b_cut_txt, 'neighbour': b_hid_txt, 'same': sameB, 'net': sameB_txt,
+           'tank2Before': tB_before, 'tank2After': tB_after,
+           'gain': None if (tB_before is None or tB_after is None) else tB_after - tB_before,
+           'limit': 'cut present+dug>=2+seen=True, neighbour seen=False, same=True, gain > 0'},
+          unmeasured=blindB)
+
+    S.shot('pit_wall_and_exposed_buried', (ox, oz), 18, 16)
+
+    # Forbidden effects: no liquid made or lost in the net; no new error line in Player.log.
+    ledger, ok, blind_cons = {}, True, False
+    for R in runs:
+        s0 = snap0[R['key']]
+        p1, t1_1, t2_1, l1 = pool_dl(R), _tank_units(S, R['tank1']), _tank_units(S, R['tank2']), net_lost(R)
+        if None in (s0['pool'], s0['tank1'], s0['tank2'], s0['lost'], p1, t1_1, t2_1, l1):
+            blind_cons = True
+            continue
+        tank_gain = (t1_1 - s0['tank1']) + (t2_1 - s0['tank2'])
+        pool_drop = s0['pool'] - p1
+        made = tank_gain - pool_drop
+        ledger[R['key']] = {'tankGain': tank_gain, 'poolDrop': pool_drop, 'made': made, 'netLost': [s0['lost'], l1]}
+        if made > 0 or l1 != s0['lost']:
+            ok = False
+    S.row('PWP_no_liquid_made', not blind_cons and ok,
+          {'runs': ledger, 'limit': 'made <= 0 and netLost unchanged'}, unmeasured=blind_cons)
+    errs = [e for e in tap.since() if str(e.get('Level', '')).lower() in ('error', 'exception')]
+    S.row('PWP_no_new_error_line', not errs,
+          {'errors': [str(e.get('Message', ''))[:160] for e in errs[:5]], 'count': len(errs), 'lostEntries': tap.lost},
+          unmeasured=tap.lost > 0)
+
+
 def _vacuous(v):
     """A read that cannot carry a verdict: nothing, a REFUSED reply, or every field empty/zero. Its row is UNMEASURED."""
     if v is None or (isinstance(v, str) and (not v.strip() or 'REFUSED' in v)):
@@ -4305,6 +4476,7 @@ scene_reel_deployed = _run('scene_reel_deployed', _reel_deployed)
 scene_drawbridge_shores = _run('scene_drawbridge_shores', _drawbridge_shores)
 scene_canal_film_crops = _run('scene_canal_film_crops', _canal_film_crops)
 scene_pump_station_gain = _run('scene_pump_station_gain', _pump_station_gain)
+scene_pipe_down_pit_wall = _run('scene_pipe_down_pit_wall', _pipe_down_pit_wall)
 STAGE3_SCENES = {f.__name__: f for f in (scene_fill_front, scene_one_surface, scene_source_pays, scene_pawn_height,
                  scene_hose_look, scene_trench_cover, scene_ice, scene_moat_raid, scene_moat_walkers,
                  scene_trench_cover_pawns, scene_islands_walker, scene_toss_flame, scene_wetting,
@@ -4312,7 +4484,7 @@ STAGE3_SCENES = {f.__name__: f for f in (scene_fill_front, scene_one_surface, sc
                  scene_geyser_tub, scene_coating_wash, scene_walk_reload, scene_walk_switch,
                  scene_walk_second_order, scene_source_draws, scene_source_refills, scene_lake_endless,
                  scene_sprinkler_pump, scene_faucet_drink, scene_one_network, scene_reel_deployed,
-                 scene_drawbridge_shores, scene_canal_film_crops, scene_pump_station_gain)}
+                 scene_drawbridge_shores, scene_canal_film_crops, scene_pump_station_gain, scene_pipe_down_pit_wall)}
 
 
 def _hole_prison_stage(B, snapshot, reload_snapshot, receipt, save_mid=None, load_mid=None):

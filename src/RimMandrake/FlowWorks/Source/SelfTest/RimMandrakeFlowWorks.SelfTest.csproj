@@ -126,6 +126,8 @@
     <Compile Include="LineCrossingChecks.cs" />
     <Compile Include="..\Machinery\RM_LineDigBreakMath.cs" />
     <Compile Include="LineDigBreakChecks.cs" />
+    <Compile Include="..\Machinery\RM_BuriedPipeMath.cs" />
+    <Compile Include="PipeAtPitBuriedChecks.cs" />
     <Compile Include="..\Machinery\RM_PowerCordMath.cs" />
     <Compile Include="..\Machinery\RM_LineReadoutMath.cs" />
     <Compile Include="..\Machinery\PipeStraightVariants.cs" />

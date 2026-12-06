@@ -64,6 +64,11 @@
       <ai_chillDestination>false</ai_chillDestination>
       <expandHomeArea>false</expandHomeArea>
     </building>
+    <!-- buried_pipe_shows_and_exposes (0.2.0): the pipe view outlines every hidden buried pipe while a pipe is selected or placed -->
+    <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
+    <placeWorkers>
+      <li>RimMandrake.FlowWorks.Machinery.PlaceWorker_BuriedPipeView</li>
+    </placeWorkers>
     <comps>
       <!-- per-build look (ruling #1): the engine's style field + the "Choose style" gizmo; see RM_UniversalPipeStyles.xml -->
       <li Class="CompProperties_Styleable" />
@@ -75,6 +80,71 @@
       <li Class="RimMandrake.FlowWorks.Machinery.RM_LineKindExtension">
         <kind>RigidPipe</kind>
       </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- buried_pipe_shows_and_exposes (FlowWorks 0.2.0; design pipes_at_pits_offline_study_2026-11-30.md Part 2): a universal pipe
+       laid 1 m down in a quarter-square trench (RM_BuriedPipeMath: B = 2 notches; work 60 + 0.25 x 2 x 3200 = 1660, the def must
+       ship RM_BuriedPipeMath.WorkToBuild). It joins the liquid net and links with surface pipe; it is hidden until a cut reaches
+       it, then drawn on the cut's floor, and a dig never breaks it (no line tag). The pipe view (PlaceWorker_BuriedPipeView)
+       outlines the hidden ones. Built like vanilla's hidden conduit: not targetable, not hit by attacks, dug in (ConstructDirt).
+       Steel as the surface pipe: the extra cost is the digging. Off in Mod Settings (buriedPipeEnabled): out of the build menu. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>RM_BuriedPipe</defName>
+    <label>buried pipe</label>
+    <description>A universal pipe laid a metre down in a narrow trench. It carries any liquid like a surface pipe and joins the pipes beside it, and machines and tanks can stand over it, but it costs far more work to lay, for the digging. It is not drawn while it lies in the earth: select or place any pipe to see buried runs outlined. Dig a cut down to it and it shows on the cut's floor and keeps carrying; digging never breaks it.</description>
+    <thingClass>RimMandrake.FlowWorks.Machinery.Building_RM_BuriedPipe</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>RimMandrake/FlowWorks/Pipe/Scrapper/UniversalPipe_Atlas</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <linkType>Basic</linkType>
+      <linkFlags>
+        <li>Custom3</li>
+      </linkFlags>
+      <damageData>
+        <rect>(0,0.43,1,0.14)</rect>
+      </damageData>
+    </graphicData>
+    <uiIconPath>RimMandrake/FlowWorks/Pipe/Scrapper/UniversalPipe_MenuIcon</uiIconPath>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <drawerType>MapMeshOnly</drawerType>
+    <useHitPoints>true</useHitPoints>
+    <rotatable>false</rotatable>
+    <selectable>true</selectable>
+    <neverMultiSelect>false</neverMultiSelect>
+    <soundImpactDefault>BulletImpact_Ground</soundImpactDefault>
+    <drawStyleCategory>Conduits</drawStyleCategory>
+    <clearBuildingArea>false</clearBuildingArea>
+    <designationCategory>VCHE_PipeNetworks</designationCategory>
+    <constructEffect>ConstructDirt</constructEffect>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>   <!-- the surface pipe's -->
+      <WorkToBuild>1660</WorkToBuild>    <!-- RM_BuriedPipeMath.WorkToBuild (PipeAtPit_Buried_def_is_a_net_pipe_built_for_extra_work reads both) -->
+      <Flammability>0</Flammability>     <!-- in the earth (vanilla hidden conduit) -->
+      <Beauty>0</Beauty>                 <!-- out of sight (vanilla hidden conduit) -->
+    </statBases>
+    <costList>
+      <Steel>2</Steel>
+    </costList>
+    <building>
+      <isEdifice>false</isEdifice>
+      <isInert>true</isInert>
+      <ai_chillDestination>false</ai_chillDestination>
+      <expandHomeArea>false</expandHomeArea>
+      <ai_neverTrashThis>true</ai_neverTrashThis>
+      <isTargetable>false</isTargetable>
+      <canBeDamagedByAttacks>false</canBeDamagedByAttacks>
+    </building>
+    <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
+    <placeWorkers>
+      <li>RimMandrake.FlowWorks.Machinery.PlaceWorker_BuriedPipeGround</li>
+      <li>RimMandrake.FlowWorks.Machinery.PlaceWorker_BuriedPipeView</li>
+    </placeWorkers>
+    <modExtensions>
+      <li Class="RimMandrake.FlowWorks.Machinery.RM_UniversalPipeExtension" />
     </modExtensions>
   </ThingDef>
 

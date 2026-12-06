@@ -103,6 +103,11 @@ namespace RimMandrake.FlowWorks.Machinery
 		/// <summary>Pipe span sag, fraction of its length (owner's widths card: about 2%, a third of the wire's; bounds 0-6%).</summary>
 		public static float pipePoleSag = 0.02f;
 
+		/// <summary>buried_pipe_shows_and_exposes (0.2.0): the buried pipe (RM_BuriedPipe) is in the build menu, hidden until a cut
+		/// reaches it, and outlined by the pipe view. Off: it leaves the build menu, built ones draw plainly at every depth and the
+		/// view draws nothing; they keep carrying liquid either way (the net never reads this switch).</summary>
+		public static bool buriedPipeEnabled = true;
+
 		private static List<string> disabledMachines = new List<string>();
 
 		// Shipped value of every public static bool/float/int/string setting above, read from the field initialisers.
@@ -133,6 +138,7 @@ namespace RimMandrake.FlowWorks.Machinery
 			if (Current.ProgramState == ProgramState.Playing)
 			{
 				RM_PipePoles.RedrawSpans();   // the span shadows follow the switch and the sag now, as the sliders do
+				RM_BuriedPipe.RedrawAll();    // buried pipes hide or show by the reset switch now
 				if (Find.Maps != null)
 				{
 					foreach (Map m in Find.Maps) m.mapDrawer.WholeMapChanged((ulong)MapMeshFlagDefOf.Buildings);
@@ -176,6 +182,7 @@ namespace RimMandrake.FlowWorks.Machinery
 			Scribe_Values.Look(ref pipeStraightVariants, "pipeStraightVariants", true);
 			Scribe_Values.Look(ref lineCrossingRulesEnabled, "lineCrossingRulesEnabled", true);
 			Scribe_Values.Look(ref pipePolesEnabled, "pipePolesEnabled", true);
+			Scribe_Values.Look(ref buriedPipeEnabled, "buriedPipeEnabled", true);
 			Scribe_Values.Look(ref pipePoleMaxSpan, "pipePoleMaxSpan", 12f);
 			Scribe_Values.Look(ref pipePoleSag, "pipePoleSag", 0.02f);
 			Scribe_Values.Look(ref litresPerFilth, "litresPerFilth", 400);
@@ -291,6 +298,16 @@ namespace RimMandrake.FlowWorks.Machinery
 				{
 					RM_PipePoles.RedrawSpans();   // the span shadows on the ground re-print now, not at the next unrelated dirty
 				}
+			}
+			bool buriedWas = buriedPipeEnabled;
+			list.CheckboxLabeled("Buried pipe: lay pipe underground for extra work", ref buriedPipeEnabled,
+				"On: a buried pipe (Pipe networks menu) is laid a metre down where a canal could be dug. It costs much more work, carries "
+			  + "liquid like any pipe and joins the pipes beside it. It is not drawn while it lies in the earth: select or place any pipe "
+			  + "to see buried runs outlined. Dig a cut down to it and it shows on the cut's floor and keeps carrying; digging never "
+			  + "breaks it. Off: it leaves the build menu, buried pipes already laid are drawn plainly and still carry liquid.");
+			if (buriedPipeEnabled != buriedWas)
+			{
+				RM_BuriedPipe.RedrawAll();
 			}
 			bool linksWas = pipeLinksIntoMachines, fitWas = joinFittings, underWas = pipesUnderToCentre, varWas = pipeStraightVariants;
 			list.CheckboxLabeled("Pipes run right up to the tanks and machines they join (art only)", ref pipeLinksIntoMachines,

@@ -1767,6 +1767,8 @@ namespace RimMandrake.FlowWorks
 			}
 			// PIPE_POLES_BUILD_SAG_WITH_SUBSTANCE phase 2 (P4): the cut has committed; the lines on this square break, once.
 			Machinery.RM_LineDigBreak.OnDigCommitted(map, c, before, d);
+			// buried_pipe_shows_and_exposes: a cut that reaches a buried pipe shows it on the cut's floor (it never breaks)
+			Machinery.RM_BuriedPipe.OnDepthChanged(map, c, before, d);
 			return d;
 		}
 
@@ -1852,6 +1854,8 @@ namespace RimMandrake.FlowWorks
 			BumpClimbGeneration(GenFill);
 			// RIMMANDRAKE_REBUILD_FLOWWORKS_PITS_AS_RELATIVE_TERRAIN: a fill-in re-meshes the square and its neighbours at every depth
 			SectionLayer_RMExcavationWalls.RedrawStep(map, c);
+			// buried_pipe_shows_and_exposes: a fill back above a buried pipe hides it again
+			Machinery.RM_BuriedPipe.OnDepthChanged(map, c, d, newD);
 			// PHASE 5. A cell raised out of SUPERDEEP stops being a trap: the
 			// grid byte drops and the trap rule stops applying on the next read.
 			// Nobody is in a container, so nobody needs dropping out. PIT_DEPTH_WIDEN: only the fill that crosses back above
