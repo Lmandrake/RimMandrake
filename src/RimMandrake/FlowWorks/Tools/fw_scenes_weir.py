@@ -59,10 +59,24 @@ CAP_SIZE, CAP_LIFT = 0.7, 0.08   # RM_WeirArt.CapSize / CapLift
 ALT_INC = 0.05          # fraction of a layer step standing in for Altitudes.AltInc (order only)
 
 
+def _vanilla_file(name):
+    """A vanilla picture file by its flat name (`Gravel.png`): $RM_VANILLA_TEX's when set; else the default flat folder;
+    else the 1.7 picture cache (src/RimMandrake/Utils/art/vanilla_art.py, item
+    RIMMANDRAKE_DECODE_ONE_SEVEN_BASE_GAME_ART_ARCHIVE). Returns the flat path when none has it."""
+    env = os.environ.get("RM_VANILLA_TEX", "").strip()
+    f = Path(env or VANILLA_TEX_DEFAULT) / name
+    if env or f.is_file():
+        return f
+    sys.path.append(str(Path(__file__).resolve().parents[2] / "Utils" / "art"))
+    import vanilla_art
+    return vanilla_art.cached(name[:-4] if name.endswith(".png") else name) or f
+
+
 def _vanilla(name):
-    f = Path(os.environ.get("RM_VANILLA_TEX", VANILLA_TEX_DEFAULT)) / name
+    f = _vanilla_file(name)
     if not f.is_file():
-        raise SystemExit("fw_scenes_weir: no %s (set RM_VANILLA_TEX to the extracted core textures)" % f)
+        raise SystemExit("fw_scenes_weir: no %s (set RM_VANILLA_TEX, or build the picture cache: "
+                         "python3 src/RimMandrake/Utils/art/vanilla_art.py extract)" % f)
     return Image.open(f).convert("RGB")
 
 

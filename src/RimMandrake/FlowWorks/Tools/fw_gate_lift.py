@@ -44,6 +44,19 @@ SRC = 256           # source texture px per cell
 TERRAIN_CELLS = 10  # cells one terrain texture repeat spans (fw_scenes_spikes.GRAVEL_CELLS)
 SKIN = (0.93, 0.78, 0.62)  # a mid vanilla skin tone for the scale human
 
+def _vanilla_file(name):
+    """A vanilla picture file by its flat name (`Gravel.png`): $RM_VANILLA_TEX's when set; else the default flat folder;
+    else the 1.7 picture cache (src/RimMandrake/Utils/art/vanilla_art.py, item
+    RIMMANDRAKE_DECODE_ONE_SEVEN_BASE_GAME_ART_ARCHIVE). Returns the flat path when none has it."""
+    env = os.environ.get("RM_VANILLA_TEX", "").strip()
+    f = Path(env or VANILLA_TEX_DEFAULT) / name
+    if env or f.is_file():
+        return f
+    sys.path.append(str(Path(__file__).resolve().parents[2] / "Utils" / "art"))
+    import vanilla_art
+    return vanilla_art.cached(name[:-4] if name.endswith(".png") else name) or f
+
+
 # The PANEL mask per gate and facing, in source pixels (x0, y0, x1, y1), y down from the top (north) of the cell. Everything
 # opaque outside it is FRAME. Read off the art's alpha profile (posts are the two dense column bands; the panel is between
 # them; on the side views the two post blocks are the dense ends, the panel edge the strip between).
@@ -132,7 +145,7 @@ def passage_cover(img, facing, alpha_min=128):
 
 # ── the real ground: dug canal (Gravel x RM_Channel_Empty colour), water stand-in, soil banks ──
 def _tex(name, P):
-    f = Path(os.environ.get("RM_VANILLA_TEX", VANILLA_TEX_DEFAULT)) / name
+    f = _vanilla_file(name)
     if not f.is_file():
         return None
     side = round(TERRAIN_CELLS * P)
@@ -182,9 +195,9 @@ def ground(cols, rows, P, canal_cells, wet):
 
 def human(P, facing="south"):
     """A vanilla human (naked body + average head) at true scale: 1.5-cell body mesh, head 0.34 cell above."""
-    d = Path(os.environ.get("RM_VANILLA_TEX", VANILLA_TEX_DEFAULT))
-    body = Image.open(d / ("Naked_Male_%s.png" % facing)).convert("RGBA").resize((int(1.5 * P),) * 2, Image.LANCZOS)
-    head = Image.open(d / ("Male_Average_Normal_%s.png" % facing)).convert("RGBA").resize((int(1.5 * P),) * 2, Image.LANCZOS)
+    body = Image.open(_vanilla_file("Naked_Male_%s.png" % facing)).convert("RGBA").resize((int(1.5 * P),) * 2, Image.LANCZOS)
+    head = Image.open(_vanilla_file("Male_Average_Normal_%s.png" % facing)).convert("RGBA").resize((int(1.5 * P),) * 2,
+                                                                                               Image.LANCZOS)
     out = Image.new("RGBA", (int(1.5 * P), int(1.5 * P) + int(0.34 * P)), (0, 0, 0, 0))
     out.alpha_composite(body, (0, int(0.34 * P)))
     out.alpha_composite(head, (0, 0))
