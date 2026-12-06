@@ -121,10 +121,38 @@
     "ref": "run rm-role-designer-1796581140",
     "stage": 3,
     "tokens": 420048
+   },
+   {
+    "at": "2026-12-06T18:37:30Z",
+    "kind": "helper",
+    "ref": "exam-retake reader-A rm-role-designer-1796582087",
+    "stage": 4,
+    "tokens": 38446
+   },
+   {
+    "at": "2026-12-06T18:37:30Z",
+    "kind": "helper",
+    "ref": "exam-retake reader-B rm-role-designer-1796582087",
+    "stage": 4,
+    "tokens": 38541
+   },
+   {
+    "at": "2026-12-06T18:38:18Z",
+    "kind": "helper",
+    "ref": "exam-retake control-reader rm-role-designer-1796582087",
+    "stage": 4,
+    "tokens": 41515
+   },
+   {
+    "at": "2026-12-06T18:43:32Z",
+    "kind": "stage",
+    "ref": "run rm-role-designer-1796582087",
+    "stage": 4,
+    "tokens": 624229
    }
   ],
   "reserve": 60000,
-  "spent": 5899482
+  "spent": 6642213
  },
  "coverage_rounds": [
   {
@@ -329,6 +357,30 @@
    "stage": 4,
    "what": "close",
    "why": "run rm-role-designer-1796581140: stage 3 done"
+  },
+  {
+   "at": "2026-12-06T18:36:13Z",
+   "stage": 4,
+   "what": "over_budget",
+   "why": "5899482 of 4000000 spent; run rm-role-designer-1796582087 goes on with 3940000 (advisory)"
+  },
+  {
+   "at": "2026-12-06T18:36:14Z",
+   "stage": 4,
+   "what": "open",
+   "why": "run rm-role-designer-1796582087, stage 4, budget 3940000"
+  },
+  {
+   "at": "2026-12-06T18:43:33Z",
+   "stage": 5,
+   "what": "close",
+   "why": "run rm-role-designer-1796582087: stage 4 done"
+  },
+  {
+   "at": "2026-12-06T18:43:33Z",
+   "stage": 5,
+   "what": "exam_map",
+   "why": "read map recorded for 20 scenarios"
   }
  ],
  "item": "RIMMANDRAKE_DESIGN_MACHINE_LOOKS_FIRST_TOUCH_BATTERY_LEADS",
@@ -535,12 +587,47 @@
    "run": "rm-role-designer-1796581140",
    "stage": 3,
    "summary": "Stage 3 re-run after the stage-5 judge (rm-coverage-judge-1796580461) fixed scenes.json itself. The judge's scene fixes stand as written (lint PASS, scene contract and showcase set accepted: the_dressed_base 5 new, the_players_hand 5 new, overlap 0.00). The one gap it left to this stage, g2, is fixed in the tree: signs.accept[1] no longer pictures a no-power sign over a battery (vanilla's battery has no CompPowerTrader, so its only machine-state sign is broken down); it now pictures a broken-down Gimme Some Slack battery and a powered Gimme Some Slack light with its power cut. The second reader called g14's criterion flawed because no bar stated what a machine built while its group is off shows when the group is switched on; the settings bar now carries that accept picture (vanilla while off, then the default look with no pick), which follows from d_mid_save_and_styles. No bar's says changed; the sheet is unchanged. Claimed in coverage_fixes.json: g2 only (the judge-fixed gaps are left for the fresh judge to check as repairs)."
+  },
+  {
+   "at": "2026-12-06T18:43:33Z",
+   "inputs": {
+    "exam": "d7a081bf0dbd835a886337b8ab06341f38f3dfb72e037003db7346db99e0eebe",
+    "floor": "04429dbeddf829f905ef34a4588b7d4bbe9927f8d64ceae12f237b637a0c2b57",
+    "owner": "48a7854e1cf18dece67b25d940674d79237cecd66b745be85b7ed7847b054328",
+    "root": "d85c5f77c22a066cef849c7035803db02d551dde00358154c2045ed703e81595",
+    "scenes": "71b05c98cb4d9a5858fc9db3b8d6c5cb576b3d4c8f9f4eb423b146297f0082d5",
+    "sheet": "ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646",
+    "tree": "ed233c0d544717a34cd8cef25ea9c797ec6c62fc1cd7f20e7d2d4e633e9ca6bf"
+   },
+   "manifest": {
+    "designer.md": "42861d900774e478fa5a81dd0733e2c993b06697d66a559b47aa2d6c4c8d93f0",
+    "designer_exam.md": "6ec8760e9b57a40efe589a6ee69489f9405c25bde9f9dec22493ecf975807ed2"
+   },
+   "outcome": "done",
+   "owner_uncited": [
+    "1796523970091861724"
+   ],
+   "pinned_at": {
+    "exam": "24e028c822b90aace79707404d4eb86437eac25e",
+    "floor": "24e028c822b90aace79707404d4eb86437eac25e",
+    "root": "24e028c822b90aace79707404d4eb86437eac25e",
+    "scenes": "24e028c822b90aace79707404d4eb86437eac25e",
+    "sheet": "24e028c822b90aace79707404d4eb86437eac25e",
+    "tree": "24e028c822b90aace79707404d4eb86437eac25e"
+   },
+   "quick_look": {
+    "offer": false,
+    "why": "No Machine Looks code exists (every in-scope inventory entry is impl absent); the battery's looks that are built ship in Gimme Some Slack and are out of scope here."
+   },
+   "run": "rm-role-designer-1796582087",
+   "stage": 4,
+   "summary": "Stage 4, Machine Looks: the Cold Reader exam passes again on the stage-3 repair (tree ed233c0d, sheet ac5e7178) by a PARTIAL retake (exam_retake.py plan: changed leaves settings and signs). Two fresh Readers (rm-judge Opus, sheet and tree only) retook e7 e8 e13 x1 x3 x6 and both matched every expect; 14 answers carried forward. Score 20/20, accept_where_reject_core 0, no Challenger miss. Control: a fresh exam-control copy without the settings leaf (strip: group switch, settings switch, Mod Settings); its Reader read all 20 and accepted x6 (the Gimme Some Slack battery gauge still drawn with every group off), sourced on settings, so the scenarios discriminate. exam_reads.json re-recorded."
   }
  ],
  "runner": "claude",
  "running": null,
  "schema": 1,
- "stage": 4,
+ "stage": 5,
  "status": "ready",
  "waiting_owner_feed": "48a7854e1cf18dece67b25d940674d79237cecd66b745be85b7ed7847b054328"
 }

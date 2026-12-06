@@ -1,0 +1,40 @@
+{
+ "outcome": "partial",
+ "why": "re-run 6 of 20 (changed leaves settings, signs); carry 14 answers forward",
+ "retake": [
+  "e7",
+  "e8",
+  "e13",
+  "x1",
+  "x3",
+  "x6"
+ ],
+ "carry": [
+  "e1",
+  "e2",
+  "e3",
+  "e4",
+  "e5",
+  "e6",
+  "e9",
+  "e10",
+  "e11",
+  "e12",
+  "e14",
+  "x2",
+  "x4",
+  "x5"
+ ],
+ "changed": [
+  "settings",
+  "signs"
+ ],
+ "against": {
+  "tree": "2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670",
+  "sheet": "ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646",
+  "scenarios_hash": "991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b",
+  "at": "2026-12-06T18:05:40Z"
+ },
+ "by": "exam_retake.py plan",
+ "at": "2026-12-06T18:38:18Z"
+}
