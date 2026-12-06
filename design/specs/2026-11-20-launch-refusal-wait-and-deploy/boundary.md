@@ -82,6 +82,12 @@ because the composed Baroque Biomes copy differed from the repo, by one dev scri
   deploy, one start.
 - **a-failed-companion-build-is-a-fault.** A rebuild that exits non-zero, or a companion still not current after it:
   REFUSED, naming the cause; not a wait.
+- **a-fresh-staged-companion-is-installed-not-built.** When the test lane's inbox (SteveDesktop: `testq.STEVE1_HOME`
+  `/companion`, or `TESTQ_COMPANION_INBOX`; `MATURATION_COMPANION_STAGED` names another, `""` none) holds a companion
+  that `companion_identity` reads FRESH for this tree, the repair installs that copy over the game's DLL with the game
+  down, as the lane's worker does, and builds nothing. A staged copy that is not FRESH is not installed, and the build
+  runs as before; a failed build names the staged copy's state too. On 2026-12-05 `game-repair Graffiti --game Steve2`
+  failed at the rebuild (SteveDesktop has no .NET 10 SDK) while the inbox held a FRESH copy.
 - **a-stale-companion-on-a-held-game-waits.** His hold on the game: no rebuild and no stop; the refusal starts with
   `WAIT_MARK`.
 - **a-repair-holds-the-game-for-its-whole-window.** The repair takes the game's driver lock before it stops the game,

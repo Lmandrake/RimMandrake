@@ -64,6 +64,7 @@ import inspect
 import json
 import os
 import re
+import shutil
 import subprocess
 import time
 import sys
@@ -3207,6 +3208,81 @@ def _companion_cmd(game):
         "--gm", "--apply", "--instance", game or "a"]
 
 
+# A staged companion: a DLL that the test lane's stager built from this tree's companion sources and left in its inbox
+# (SteveDesktop: testq.STEVE1_HOME/companion, or TESTQ_COMPANION_INBOX). The repair installs a FRESH staged copy with the
+# game down, as the lane's worker does (infrastructure/stevedesktop/worker.py, companion()), and builds nothing. Why: on
+# 2026-12-05 `game-repair Graffiti --game Steve2` failed at the rebuild (SteveDesktop has no .NET 10 SDK) while the inbox
+# held a FRESH copy. "" names none (the selftests); a stand-in build (COMPANION_BUILD_ENV) reads no default inbox.
+COMPANION_STAGED_ENV = "MATURATION_COMPANION_STAGED"
+
+
+def _companion_dll(game):
+    """-> the path of `game`'s JawaBench companion DLL (COMPANION_ENV in the selftests), readable from here."""
+    bt = os.path.join(os.path.dirname(HERE), "bridgetools")
+    if bt not in sys.path:
+        sys.path.insert(0, bt)
+    import companion_identity as CI
+    dll = os.environ.get(COMPANION_ENV)
+    if dll:
+        return dll
+    utils = os.path.join(os.path.dirname(HERE), "Utils")
+    if utils not in sys.path:
+        sys.path.insert(0, utils)
+    import game_instance
+    return os.path.join(game_instance._native(game_instance.game_dir(game or "a")), "BridgeTools", "JawaBench",
+                        CI.DLL_NAME)
+
+
+def _staged_companion():
+    """-> the path of a staged companion DLL, or None when this machine names none."""
+    p = os.environ.get(COMPANION_STAGED_ENV)
+    if p is not None:
+        return p or None
+    if os.environ.get(COMPANION_BUILD_ENV):
+        return None
+    inbox = os.environ.get("TESTQ_COMPANION_INBOX")
+    if not inbox:
+        tq = os.path.join(os.path.dirname(HERE), "Utils", "testq")
+        try:
+            if tq not in sys.path:
+                sys.path.insert(0, tq)
+            import testq
+            inbox = os.path.join(testq.STEVE1_HOME, "companion")
+        except Exception:   # noqa: BLE001  no lane here: no staged copy, the build runs as before
+            return None
+    return os.path.join(inbox, "JawaBench.BridgeTools.dll")
+
+
+def _staged_verdict(path):
+    """-> (fresh, why): does the staged DLL at `path` hold this tree's companion sources (companion_identity, cover)?"""
+    bt = os.path.join(os.path.dirname(HERE), "bridgetools")
+    if bt not in sys.path:
+        sys.path.insert(0, bt)
+    import companion_identity as CI
+    v = CI.verdict(path, REPO, "HEAD", cover=True)
+    return v.get("state") == "FRESH", CI.describe(v)
+
+
+def _install_staged(game):
+    """With the game down: install a FRESH staged companion over `game`'s DLL. -> (installed, text); not installed when
+    there is no staged copy, or it is not FRESH, or the copy failed (each named in text)."""
+    staged = _staged_companion()
+    if not staged or not os.path.isfile(staged):
+        return False, "no staged companion"
+    fresh, why = _staged_verdict(staged)
+    if not fresh:
+        return False, "the staged companion is not fresh: %s" % why
+    target = _companion_dll(game)
+    try:
+        os.makedirs(os.path.dirname(target), exist_ok=True)
+        tmp = target + ".repair.part"
+        shutil.copy2(staged, tmp)
+        os.replace(tmp, target)
+    except OSError as e:
+        return False, "installing the staged companion over %s failed: %s" % (target, e)
+    return True, "the staged companion installed (%s; %s)" % (staged, why)
+
+
 def companion_current(game="a"):
     """-> (current, why): does the game folder's JawaBench companion hold the companion sources of this tree's HEAD?
     (RIMMANDRAKE_REFUSE_INGAME_VISIT_ON_STALE_COMPANION: on 2026-11-17 GSS visit 2 was owed with the walk's fixed checks
@@ -3214,18 +3290,8 @@ def companion_current(game="a"):
     a later commit holding the same sources counts); anything but FRESH (STALE, UNSTAMPED, MISSING, UNMEASURED) is not
     current. game: whose companion; each game has its own install, so a named game's DLL is under its own BridgeTools
     (game_instance.game_dir; RIMMANDRAKE_SPLIT_SECOND_GAME_MODS_FOLDER_SHARED_WITH_FIRST)."""
-    bt = os.path.join(os.path.dirname(HERE), "bridgetools")
-    if bt not in sys.path:
-        sys.path.insert(0, bt)
+    dll = _companion_dll(game)
     import companion_identity as CI
-    dll = os.environ.get(COMPANION_ENV)
-    if not dll:
-        utils = os.path.join(os.path.dirname(HERE), "Utils")
-        if utils not in sys.path:
-            sys.path.insert(0, utils)
-        import game_instance
-        dll = os.path.join(game_instance._native(game_instance.game_dir(game or "a")), "BridgeTools", "JawaBench",
-                           CI.DLL_NAME)
     v = CI.verdict(dll, REPO, "HEAD", cover=True)
     return v.get("state") == "FRESH", CI.describe(v)
 
@@ -3503,15 +3569,19 @@ def _deploy_repair_held(root, mod, game, reading, gi, purpose, runner=subprocess
         except (OSError, subprocess.SubprocessError) as e:
             return 1, "%s: %s" % (type(e).__name__, e)
     if companion:
-        cmd = _companion_cmd(game)
-        rc, txt = run(cmd)
-        if rc:
-            last = [x.strip() for x in txt.splitlines() if x.strip()]
-            bad = [x for x in last if x.startswith(("CANNOT", "REFUSING", "DEPLOY", "ERROR", "error", "FAIL"))]
-            return "fail", "the JawaBench companion rebuild failed (`%s`, exit %s: %s)%s" % (
-                " ".join(cmd[-5:]), rc, "; ".join(bad[:3]) or (last or ["no output"])[-1],
-                "; %s, left down" % done[0] if done else "")
-        done.append("companion rebuilt and deployed (build.py --gm --apply --instance %s)" % game)
+        staged, stxt = _install_staged(game)
+        if staged:
+            done.append(stxt)
+        else:
+            cmd = _companion_cmd(game)
+            rc, txt = run(cmd)
+            if rc:
+                last = [x.strip() for x in txt.splitlines() if x.strip()]
+                bad = [x for x in last if x.startswith(("CANNOT", "REFUSING", "DEPLOY", "ERROR", "error", "FAIL"))]
+                return "fail", "the JawaBench companion rebuild failed (`%s`, exit %s: %s; %s)%s" % (
+                    " ".join(cmd[-5:]), rc, "; ".join(bad[:3]) or (last or ["no output"])[-1], stxt,
+                    "; %s, left down" % done[0] if done else "")
+            done.append("companion rebuilt and deployed (build.py --gm --apply --instance %s)" % game)
     if reading:
         rc, txt = run(_plan_cmd(reading["args"] + ["--apply"]))
         if rc:

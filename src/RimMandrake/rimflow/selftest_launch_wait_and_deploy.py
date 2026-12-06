@@ -111,7 +111,7 @@ class Fixture:
         self.root = tempfile.mkdtemp(prefix="launch_wait_deploy_")
         self.keys = ("MATURATION_DETACHED_HELPER", "FAKE_DH_LOG", "MATURATION_BRIEF_DIR", "MATURATION_CLOCK",
                      "MATURATION_DEPLOY_PLAN", "FAKE_PLAN_DIR", "FAKE_APPLY_RC", M.COMPANION_ENV,
-                     "MATURATION_COMPANION_BUILD", "FAKE_BUILD_RC")
+                     "MATURATION_COMPANION_BUILD", "FAKE_BUILD_RC", "MATURATION_COMPANION_STAGED")
         self.was = {k: os.environ.get(k) for k in self.keys}
         self.was.update(ST.isolate(self.root))
         ST.copy_ingame(self.root)
@@ -126,7 +126,8 @@ class Fixture:
             f.write(FAKE_PLAN)
         os.environ.update(MATURATION_DETACHED_HELPER=self.dh, FAKE_DH_LOG=self.dhlog,
                           MATURATION_CLOCK=str(ST.INGAME_CLOCK), MATURATION_BRIEF_DIR=os.path.join(self.root, "briefs"),
-                          MATURATION_DEPLOY_PLAN="%s %s" % (sys.executable, plan), FAKE_PLAN_DIR=self.pd)
+                          MATURATION_DEPLOY_PLAN="%s %s" % (sys.executable, plan), FAKE_PLAN_DIR=self.pd,
+                          MATURATION_COMPANION_STAGED="")     # no test reads a real staged companion
         os.environ.pop("FAKE_APPLY_RC", None)
 
     def plan(self, text, after=None, apply_rc=0):
@@ -608,6 +609,57 @@ def t_a_repair_on_a_game_another_run_holds_waits(fx):
           "(state %s, ops %s, %s)" % (st, g2.log, (txt or "")[:200]))
 
 
+def t_a_fresh_staged_companion_is_installed_not_built(fx):
+    """2026-12-05: `game-repair Graffiti --game Steve2` on SteveDesktop failed at the companion rebuild (no .NET 10 SDK
+    there), while the test lane's inbox held a companion that read FRESH for the tree. The repair installs a FRESH staged
+    copy over the game's DLL with the game down, as the lane's worker does, and builds nothing; a staged copy that is not
+    FRESH is not installed, and the build runs as before."""
+    fx.plan(SYNC)
+    target = os.path.join(fx.root, "game_bt", "JawaBench.BridgeTools.dll")
+    staged = os.path.join(fx.root, "inbox", "JawaBench.BridgeTools.dll")
+    os.makedirs(os.path.dirname(target), exist_ok=True)
+    os.makedirs(os.path.dirname(staged), exist_ok=True)
+    with open(target, "w") as f:
+        f.write("old build")
+    with open(staged, "w") as f:
+        f.write("fresh build")
+    was = {k: os.environ.get(k) for k in (M.COMPANION_ENV, M.COMPANION_STAGED_ENV)}
+    os.environ[M.COMPANION_ENV], os.environ[M.COMPANION_STAGED_ENV] = target, staged
+    fresh_seen = []
+    real = M._staged_verdict
+
+    def reader(game="a"):
+        cur = open(target).read() == "fresh build"
+        return cur, "FRESH (stand-in)" if cur else "STALE (stand-in)"
+    try:
+        comp = Companion(fx)            # its fake build: a build would write `built`
+        M._staged_verdict = lambda path: (fresh_seen.append(path) or True, "FRESH stand-in %s" % path)
+        g = FakeGame(up=True)
+        st, txt = M.deploy_repair(fx.root, P, "b", None, g, "selftest repair", seat="BENCH", companion=reader,
+                                  lock=Lock(g))
+        check(st == "ok" and open(target).read() == "fresh build" and not comp.builds()
+              and [x[0] for x in g.log] == ["claim", "stop", "launch", "release"] and "staged" in txt,
+              "a-fresh-staged-companion-is-installed-not-built: game down, the staged copy installed, no build, game up "
+              "(state %s, ops %s, builds %s, %s)" % (st, g.log, comp.builds(), (txt or "")[:200]))
+        with open(target, "w") as f:
+            f.write("old build")
+        M._staged_verdict = lambda path: (False, "STALE stand-in %s" % path)
+        comp = Companion(fx)
+        g = FakeGame(up=False)
+        st, txt = M.deploy_repair(fx.root, P, "b", None, g, "selftest repair", seat="BENCH", companion=comp,
+                                  lock=Lock(g))
+        check(open(target).read() == "old build" and len(comp.builds()) == 1 and st == "ok",
+              "a-staged-copy-that-is-not-fresh-is-not-installed: the build runs as before (state %s, builds %s, %s)"
+              % (st, comp.builds(), (txt or "")[:200]))
+    finally:
+        M._staged_verdict = real
+        for k, v in was.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+
 def t_the_real_repair_lock_takes_and_frees_this_process(fx):
     """M._repair_lock on a temp lock file: free -> held by THIS process (not its parent, which for the systemd tick
     never exits), RM_HOST_GUARD_GEN set while held; release -> FREE and the env restored; another live process's
@@ -750,7 +802,8 @@ def main():
                   t_a_stale_companion_rebuilds_with_the_game_down, t_a_stale_companion_and_drift_share_one_restart,
                   t_a_failed_companion_build_is_a_fault, t_a_stale_companion_on_a_held_game_waits,
                   t_a_repair_holds_the_game_for_its_whole_window, t_a_repair_on_a_game_another_run_holds_waits,
-                  t_the_real_repair_lock_takes_and_frees_this_process):
+                  t_the_real_repair_lock_takes_and_frees_this_process,
+                  t_a_fresh_staged_companion_is_installed_not_built):
             safe(lambda: t(fx) is None, t.__name__[2:] + " ran")
     finally:
         fx.close()
