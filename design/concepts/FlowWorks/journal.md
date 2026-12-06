@@ -12,7 +12,7 @@ now, offline only"). Its table matches the pilot's columns (`design/concepts/Exp
 - **Design Version 0.1.0, locked** on his word 2026-11-13 (`version/VERSION.json`: "Yes, lock the other four mods").
   Code exists and is large: `src/RimMandrake/FlowWorks/` (C# mod, a 325+ case C# SelfTest, about 168 Python selftests,
   a northstar proof harness).
-- **Stage now:** Stage 2, preflight, since 2026-11-30 10:39 PM PST (`version/stage_record.json`).
+- **Stage now:** Stage 3, offline build, since 2026-12-05 4:58 PM PST (`version/stage_record.json`).
 - **Bars:** 55 = 28 inventory rows of `record.json` + 27 leaves of `tree.json` (`coverage_judge.required_ids()`); 59 at the
   lock, his card of 2026-11-14 added `inv_geyser_tub` and `inv_liquid_coating` (61), and his card of 2026-11-14 ~9:43 PM
   PST moved the four wetting bars to 0.2.0 (57), and his word of 2026-11-23 ~11:05 PM PST moved the raid proof to 0.2.0
@@ -23,7 +23,7 @@ now, offline only"). Its table matches the pilot's columns (`design/concepts/Exp
 - **Held look statements for this mod:** 103 rows in five files of `design/RimMandrake/validation_holding/` (2026-11-12:
   56 rows; 2026-11-13 morning: 18; 2026-11-13 dig interface: 2; 2026-11-13 evening: 5; 2026-11-14: 22); 83 are placed
   in `version/test_table.json`, all 103 placed. [measured, preflight C8, 2:40 PM PST]
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-11-29 3:15 PM PST).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-05 4:58 PM PST).
 
 ### The vision (his root paragraph, approved 2026-11-04, OWNER:1793794915205594887; eight lines in `version/vision.md`)
 
@@ -668,3 +668,12 @@ None open; question 3 (the dig speed) is answered in the history entry of 2026-1
 - Record: `version/stage_record.json`.
 
 - 2026-11-30, 0.2.0 opening (RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START): `record.json` re-pinned in `version/bars.md` (was `40f50f0999`, now `43bd2697bc`): bookkeeping fields of `feature_switches_plain_by_conditions` (speaker, ruling in place of a quote); no bar text changed.
+
+### 2026-12-05 4:58 PM PST, stage change: Preflight (Stage 2) to Offline build (Stage 3) (by RUNNER)
+
+- Why: preflight routes all 18 remaining refusals to offline build
+- Checks passed: order, by, version, hold, preflight_record.
+- Program exit: True
+- Was, "Stage now": - **Stage now:** Stage 2, preflight, since 2026-11-30 10:39 PM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-11-29 3:15 PM PST).
+- Record: `version/stage_record.json`.

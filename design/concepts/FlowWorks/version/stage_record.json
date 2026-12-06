@@ -2,10 +2,10 @@
   "schema": 1,
   "mod": "FlowWorks",
   "version": "0.2.0",
-  "stage": "preflight",
-  "stage_label": "Preflight (Stage 2)",
-  "since": "2026-11-30T22:39:20-08:00",
-  "since_from": "next-version by BENCH",
+  "stage": "offline_build",
+  "stage_label": "Offline build (Stage 3)",
+  "since": "2026-12-05T16:58:52-08:00",
+  "since_from": "advance by RUNNER",
   "at_door": false,
   "seeded": {
     "at": "2026-11-30T22:39:20-08:00",
@@ -28,6 +28,25 @@
       "why": "his scope answer OWNER:1796105717630665211 (about 10:14 PM PST 2026-11-30) opens and locks 0.2.0 (MINOR, 80 bars, the raid bar last); it does not start: the mod stays off (ct_000395) until GSS's next increment and the current pipeline work are done",
       "version_from": "0.1.0",
       "version_to": "0.2.0"
+    },
+    {
+      "from": "preflight",
+      "to": "offline_build",
+      "at": "2026-12-05T16:58:52-08:00",
+      "by": "RUNNER",
+      "why": "preflight routes all 18 remaining refusals to offline build",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "program_exit": true
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "preflight_record"
+      ]
     }
   ]
 }
