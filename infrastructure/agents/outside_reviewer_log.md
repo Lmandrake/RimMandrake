@@ -2024,3 +2024,10 @@ Outcome: CLEAN
 - what: Read `follow_through.py` whole against `design/specs/2026-11-23-follow-through-audit/boundary.md` (15 of 15 promises), `selftest_follow_through.py`, and `step5_follow_through_accept.py`. Verified seeded sampling, rate calculation, `hands_off`, `window_act`, Pacific week bounds, talk/pipe streams, beside counts, `judged`, and `tick`. Confirmed gate signatures (`PP.blocks`, `C.blocked`, `MD.account_gate`), brief formatting, and `detached_helper.py launch` flags. Both tests passed (`ALL PASS`, `PASS 15/15`). Marked clean.
 - landed: main (with this log entry)
 - machine: nothing
+
+## SCAN_UNREAD_PIPELINE game_watch_tick.py   2026-12-05 18:06 PST
+- files: src/RimMandrake/Utils/game_watch_tick.py
+- result: CLEAN
+- what: Read `game_watch_tick.py` whole against `design/specs/2026-11-24-game-watch-tick/boundary.md` (8 of 8 promises), `selftest_game_watch_tick.py`, and `selftest_free_game_stopped.py`. Verified broken-episode age gating (`STOP_AGE_S=1080`), healthy/blind `blind_since` preservation, free-game idle grace (`IDLE_STOP_S=900`) under `host_guard.instance_env` + `host_guard.held` generation check, emergency stop reporting/log capture/Conductor signal, per-game isolation, switch blocking, and `check` exit codes. Both selftests passed (`8 of 8`, `Ran 7 tests OK`). Marked clean.
+- landed: main (with this log entry)
+- machine: nothing
