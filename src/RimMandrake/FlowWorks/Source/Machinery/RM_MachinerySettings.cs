@@ -118,6 +118,12 @@ namespace RimMandrake.FlowWorks.Machinery
 		/// <summary>tank_side_shows_fill_and_liquid (0.2.0): draw tank side fill gauge (sight glass on Scrapper/Industrial, inset window on Modern/Futuristic).</summary>
 		public static bool tankGaugeEnabled = true;
 
+		/// <summary>set_liquid_per_tank_and_outlet (0.2.0): set a liquid choice per tank and outlet so multiple liquids share one pipe network without mixing.</summary>
+		public static bool liquidPickerEnabled = true;
+
+		/// <summary>monitor_opens_network_panel (0.2.0): central network monitor building opens the pipe network stock/flow/choice panel.</summary>
+		public static bool networkMonitorEnabled = true;
+
 		private static List<string> disabledMachines = new List<string>();
 
 		// Shipped value of every public static bool/float/int/string setting above, read from the field initialisers.
@@ -196,6 +202,8 @@ namespace RimMandrake.FlowWorks.Machinery
 			Scribe_Values.Look(ref pipeFollowsPitEnabled, "pipeFollowsPitEnabled", true);
 			Scribe_Values.Look(ref poolIntakeEnabled, "poolIntakeEnabled", true);
 			Scribe_Values.Look(ref tankGaugeEnabled, "tankGaugeEnabled", true);
+			Scribe_Values.Look(ref liquidPickerEnabled, "liquidPickerEnabled", true);
+			Scribe_Values.Look(ref networkMonitorEnabled, "networkMonitorEnabled", true);
 			Scribe_Values.Look(ref pipePoleMaxSpan, "pipePoleMaxSpan", 12f);
 			Scribe_Values.Look(ref pipePoleSag, "pipePoleSag", 0.02f);
 			Scribe_Values.Look(ref litresPerFilth, "litresPerFilth", 400);
@@ -333,6 +341,10 @@ namespace RimMandrake.FlowWorks.Machinery
 				"On: pool intakes can be built in deep liquid beside a standable shore and feed pumps on their network. Off: hidden from build menu and inactive.");
 			list.CheckboxLabeled("Tank sides show fill level and liquid colour", ref tankGaugeEnabled,
 				"On: tanks display a sight glass (Scrapper/Industrial) or inset window (Modern/Futuristic) showing fill height and stored liquid colour. Off: hidden.");
+			list.CheckboxLabeled("Set liquid choice per tank and outlet on shared pipe networks", ref liquidPickerEnabled,
+				"On: tanks and outlets can choose a liquid so water and fuel stay apart on one network; an outlet waits if its liquid is absent. Off: largest-stock fallback.");
+			list.CheckboxLabeled("Central network monitor opens the pipe network panel", ref networkMonitorEnabled,
+				"On: placing a central monitor on a network unlocks the network stock, flow, and choice panel from the monitor or any connected part. Off: panel disabled.");
 			bool linksWas = pipeLinksIntoMachines, fitWas = joinFittings, underWas = pipesUnderToCentre, varWas = pipeStraightVariants;
 			list.CheckboxLabeled("Pipes run right up to the tanks and machines they join (art only)", ref pipeLinksIntoMachines,
 				"On: a pipe beside a tank, pump or still draws its run on to the shared edge, so you can see it joins. Off: it ends in a cap short of it. Needs a restart to take effect if it was off at startup.");

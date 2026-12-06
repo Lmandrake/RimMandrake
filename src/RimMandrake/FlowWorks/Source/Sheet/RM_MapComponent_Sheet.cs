@@ -949,7 +949,7 @@ namespace RimMandrake.FlowWorks.Sheet
 					RM_SheetSettings.rainCollectionEnabled,
 					roofed,
 					tank.storedLiquid?.defName,
-					null,
+					tank.chosenLiquid?.defName,
 					tank.storedUnits,
 					tank.Capacity,
 					ref rem,
@@ -958,9 +958,13 @@ namespace RimMandrake.FlowWorks.Sheet
 					elapsedTicks,
 					cells);
 				tankRainRemainder[tank.thingIDNumber] = rem;
-				if (add > 0 && tank.TryAddLiquid(freshWater, add))
+				if (add > 0)
 				{
-					totalAdded += add;
+					using var theftActor = RimMandrake.FlowWorks.Machinery.RM_LiquidTheft.As(tank);
+					if (tank.TryAddLiquid(freshWater, add))
+					{
+						totalAdded += add;
+					}
 				}
 			}
 			return totalAdded;

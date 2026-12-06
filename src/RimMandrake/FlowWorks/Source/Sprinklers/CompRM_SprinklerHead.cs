@@ -17,6 +17,8 @@ namespace RimMandrake.FlowWorks.Sprinklers
 		public RM_SprinklerState state = RM_SprinklerState.Idle;
 		public int lastUnits, lastCells, lastNeed, lastAvailable, totalUnits, nextPulseTick = -1;
 		public LiquidDef lastLiquid;
+		/// <summary>set_liquid_per_tank_and_outlet (0.2.0): optional chosen liquid for this sprinkler head (null = legacy unset).</summary>
+		public LiquidDef chosenLiquid;
 
 		/// <summary>The feature's switch (native: sprinklersEnabled; VFE: the adapter).</summary>
 		public abstract bool FeatureEnabled { get; }
@@ -152,6 +154,26 @@ namespace RimMandrake.FlowWorks.Sprinklers
 			Scribe_Values.Look(ref totalUnits, "rmSprinklerTotalUnits");
 			Scribe_Values.Look(ref nextPulseTick, "rmSprinklerNextPulse", -1);
 			Scribe_Defs.Look(ref lastLiquid, "rmSprinklerLastLiquid");
+			Scribe_Defs.Look(ref chosenLiquid, "rmSprinklerChosenLiquid");
+		}
+
+		public override IEnumerable<Gizmo> CompGetGizmosExtra()
+		{
+			foreach (Gizmo g in base.CompGetGizmosExtra()) yield return g;
+			if (RM_MachinerySettings.liquidPickerEnabled && parent.Faction == Faction.OfPlayer)
+			{
+				yield return new Command_Action
+				{
+					defaultLabel = chosenLiquid == null ? "Set liquid: any" : "Liquid: " + chosenLiquid.LabelCap,
+					defaultDesc = "Choose which liquid this outlet draws from the pipe network; it waits if that liquid is absent.",
+					icon = ContentFinder<UnityEngine.Texture2D>.Get("UI/Commands/SetTargetFuelLevel", false) ?? BaseContent.BadTex,
+					action = () => RM_NetworkMonitor.OpenLiquidPickerMenu(chosenLiquid?.defName, true, picked => chosenLiquid = picked),
+				};
+			}
+			if (RM_NetworkMonitor.NetworkHasMonitor(parent.Map, parent))
+			{
+				yield return RM_NetworkMonitor.PanelGizmo(parent.Map, parent);
+			}
 		}
 	}
 

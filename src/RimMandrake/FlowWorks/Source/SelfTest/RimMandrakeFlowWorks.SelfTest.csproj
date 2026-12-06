@@ -351,12 +351,14 @@
     <Compile Include="..\Swale\RM_SwaleFloorMath.cs" />
     <Compile Include="..\RM_PitLookMath.cs" />
     <Compile Include="..\Machinery\RM_TankGaugeMath.cs" />
+    <Compile Include="..\Machinery\RM_LiquidPickerMath.cs" />
     <Compile Include="RailingLayerChecks.cs" />
     <Compile Include="WorksFootprintChecks.cs" />
     <Compile Include="RainCollectChecks.cs" />
     <Compile Include="SwaleFloorChecks.cs" />
     <Compile Include="PitLookChecks.cs" />
     <Compile Include="TankGaugeChecks.cs" />
+    <Compile Include="LiquidPickerChecks.cs" />
     <Compile Include="..\RM_FloodReleaseMath.cs" />
     <Compile Include="FloodReleaseChecks.cs" />
     <Compile Include="..\Rivers\RM_RiverMath.cs" />

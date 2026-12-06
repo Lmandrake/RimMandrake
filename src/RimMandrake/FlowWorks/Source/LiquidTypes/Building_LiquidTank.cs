@@ -1,3 +1,4 @@
+using RimMandrake.FlowWorks.Machinery;
 using UnityEngine;
 using Verse;
 
@@ -35,6 +36,9 @@ namespace RimMandrake.FlowWorks.LiquidTypes
     public class Building_LiquidTank : Building
     {
         public LiquidDef storedLiquid;
+
+        /// <summary>set_liquid_per_tank_and_outlet (0.2.0): optional player-chosen liquid for this tank (null = unset, takes first fill).</summary>
+        public LiquidDef chosenLiquid;
 
         /// <summary>Liquid networks L4 (rev 2 §3.2): the tank's job, saved as rmTankMode, default Store.</summary>
         public Machinery.RM_TankMode mode = Machinery.RM_TankMode.Store;
@@ -90,7 +94,14 @@ namespace RimMandrake.FlowWorks.LiquidTypes
             {
                 return false;
             }
-            if (!Empty && storedLiquid != liquid)
+            if (RM_MachinerySettings.liquidPickerEnabled)
+            {
+                if (!RM_LiquidPickerMath.TankAccepts(chosenLiquid?.defName, storedLiquid?.defName, storedUnits, liquid.defName))
+                {
+                    return false;
+                }
+            }
+            else if (!Empty && storedLiquid != liquid)
             {
                 return false;
             }
@@ -169,6 +180,27 @@ namespace RimMandrake.FlowWorks.LiquidTypes
             foreach (Gizmo dev in FlowWorksTankDebug.DevGizmos(this))
             {
                 yield return dev;
+            }
+            if (Machinery.RM_MachinerySettings.liquidPickerEnabled && Faction == RimWorld.Faction.OfPlayer)
+            {
+                bool canChange = Machinery.RM_LiquidPickerMath.CanChangeTankChoice(storedUnits);
+                yield return new Command_Action
+                {
+                    defaultLabel = chosenLiquid == null ? "Set liquid: any" : "Liquid: " + chosenLiquid.LabelCap,
+                    defaultDesc = canChange
+                        ? "Choose which liquid this tank accepts, or clear to accept the first fill."
+                        : "Drain the tank before changing its chosen liquid.",
+                    icon = ContentFinder<Texture2D>.Get("UI/Commands/SetTargetFuelLevel", false) ?? BaseContent.BadTex,
+                    action = () => Machinery.RM_NetworkMonitor.OpenLiquidPickerMenu(chosenLiquid?.defName, canChange, picked =>
+                    {
+                        chosenLiquid = picked;
+                        Machinery.RM_LiquidNet.Bump(Map);
+                    })
+                };
+            }
+            if (Machinery.RM_NetworkMonitor.NetworkHasMonitor(Map, this))
+            {
+                yield return Machinery.RM_NetworkMonitor.PanelGizmo(Map, this);
             }
             if (!Hose.RM_HoseSettings.tankModesEnabled || Faction != RimWorld.Faction.OfPlayer)
             {
@@ -256,6 +288,7 @@ namespace RimMandrake.FlowWorks.LiquidTypes
         {
             base.ExposeData();
             Scribe_Defs.Look(ref storedLiquid, "storedLiquid");
+            Scribe_Defs.Look(ref chosenLiquid, "rmChosenLiquid");
             Scribe_Values.Look(ref storedUnits, "storedUnits", 0);
             Scribe_Values.Look(ref volumeModel, "rmVolumeModel", RM_Volume.LegacyModel);
             if (Scribe.mode == LoadSaveMode.LoadingVars && volumeModel < RM_Volume.CurrentModel)

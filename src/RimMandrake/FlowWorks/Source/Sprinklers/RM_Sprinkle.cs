@@ -69,16 +69,21 @@ namespace RimMandrake.FlowWorks.Sprinklers
 			held = 0;
 			var parts = new List<KeyValuePair<string, int>>();
 			var byName = new Dictionary<string, LiquidDef>();
+			var stockByName = new Dictionary<string, int>();
 			foreach (Building_LiquidTank t in RM_LiquidNet.TanksFor(head))
 			{
 				// owner Q12 part 2, 2026-10-17: "Sprinklers shouldn't offer spraying brine" (nor salt water): never picked
 				if (t.Empty || !t.GivesToMachines || t.storedLiquid.neverSprayed) continue;
 				parts.Add(new KeyValuePair<string, int>(t.storedLiquid.defName, t.storedUnits));
 				byName[t.storedLiquid.defName] = t.storedLiquid;
+				stockByName.TryGetValue(t.storedLiquid.defName, out int cur);
+				stockByName[t.storedLiquid.defName] = cur + t.storedUnits;
 			}
-			string pick = RM_SprinklerKernel.PickLiquid(parts);
-			if (pick == null) return null;
-			LiquidDef l = byName[pick];
+			string fallback = RM_SprinklerKernel.PickLiquid(parts);
+			string chosen = (head as ThingWithComps)?.GetComp<CompRM_SprinklerBase>()?.chosenLiquid?.defName;
+			string pick = RM_LiquidPickerMath.ResolveOutletLiquid(
+				RM_MachinerySettings.liquidPickerEnabled, chosen, stockByName, fallback);
+			if (pick == null || !byName.TryGetValue(pick, out LiquidDef l)) return null;
 			held = Thirst.RM_DrinkReserve.Spendable(head, l);   // Q10: drinkers first
 			return l;
 		}

@@ -4334,6 +4334,79 @@ def _tank_gauges(S):
     S.row('TG_no_new_error_line', not errs, {'count': len(errs), 'lost': tap.lost}, unmeasured=tap.lost > 0)
 
 
+# sc_two_liquids_one_network (FlowWorks 0.2.0 bar set_liquid_per_tank_and_outlet): one shared pipe network with a
+# water tank and a chemfuel tank; each outlet gets only its chosen liquid and waits when its liquid is empty (never fuel).
+MON_CLS = 'RimMandrake.FlowWorks.Machinery.RM_NetworkMonitor'
+
+
+def _two_liquids_one_network(S):
+    import validation_core as V
+    tap = V.tap_start(S.B)
+    ox, oz = O[0] + 4, O[1] + 4
+    S.call('jawa/destroy_batch', rects='%d,%d,18,10' % (ox - 2, oz - 2), categories='Building,Plant,Item,Filth')
+    S.call('jawa/set_terrain_batch', ops='Soil:%d,%d,18,10' % (ox - 2, oz - 2))
+    S.call('jawa/set_roof_batch', ops='None:%d,%d,18,10' % (ox - 2, oz - 2))
+    S.call('jawa/weather_set', weather='Clear', lockWeather=True)
+
+    ops = ['RM_LiquidTank:%d,%d' % (ox + 2, oz + 2), 'RM_LiquidTank:%d,%d' % (ox + 8, oz + 2)]
+    for x in range(ox + 2, ox + 12):
+        ops.append('RM_UniversalPipe:%d,%d' % (x, oz + 2))
+    ops.append('RM_SprinklerHead:%d,%d' % (ox + 11, oz + 2))
+    S.call('jawa/build_batch', ops=';'.join(ops), faction='player', wipeExisting=False)
+    S.call('jawa/static_call', type='RimMandrake.FlowWorks.LiquidTypes.FlowWorksTankDebug',
+           method='ProofSetTank', arg='%d,%d;RM_Liquid_FreshWater;40000' % (ox + 2, oz + 2))
+    S.call('jawa/static_call', type='RimMandrake.FlowWorks.LiquidTypes.FlowWorksTankDebug',
+           method='ProofSetTank', arg='%d,%d;RM_Liquid_Chemfuel;80000' % (ox + 8, oz + 2))
+    S.ticks(60)
+    S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, w=15, h=6, outputPath='two_liquids_one_network.png')
+
+    r = S.sc(MON_CLS, 'ProofTwoLiquids', '')
+    blind = not isinstance(r, str) or not r.startswith('TWOLIQUIDS')
+    wait_ok = None if blind else _num(r, 'waitWhenEmpty')
+    water_ok = not blind and 'waterPick=RM_Liquid_FreshWater' in r
+    fuel_ok = not blind and 'fuelPick=RM_Liquid_Chemfuel' in r
+    S.row('TLN_each_outlet_gets_own_liquid', water_ok and fuel_ok, {'read': r}, unmeasured=blind)
+    S.row('TLN_empty_chosen_waits_not_fuel', not blind and wait_ok == 1, {'read': r}, unmeasured=blind)
+    errs = [e for e in tap.since() if str(e.get('Level', '')).lower() in ('error', 'exception')]
+    S.row('TLN_no_new_error_line', not errs, {'count': len(errs), 'lost': tap.lost}, unmeasured=tap.lost > 0)
+
+
+# sc_network_panel (FlowWorks 0.2.0 bar monitor_opens_network_panel): a network with no monitor (panel closed),
+# then a central monitor placed on the network (panel opens with stock, flows, and choices).
+def _network_panel(S):
+    import validation_core as V
+    tap = V.tap_start(S.B)
+    ox, oz = O[0] + 4, O[1] + 4
+    S.call('jawa/destroy_batch', rects='%d,%d,16,10' % (ox - 2, oz - 2), categories='Building,Plant,Item,Filth')
+    S.call('jawa/set_terrain_batch', ops='Soil:%d,%d,16,10' % (ox - 2, oz - 2))
+    S.call('jawa/set_roof_batch', ops='None:%d,%d,16,10' % (ox - 2, oz - 2))
+    S.call('jawa/weather_set', weather='Clear', lockWeather=True)
+
+    ops = ['RM_LiquidTank:%d,%d' % (ox + 2, oz + 2)] + ['RM_UniversalPipe:%d,%d' % (x, oz + 2) for x in range(ox + 2, ox + 9)]
+    S.call('jawa/build_batch', ops=';'.join(ops), faction='player', wipeExisting=False)
+    S.call('jawa/static_call', type='RimMandrake.FlowWorks.LiquidTypes.FlowWorksTankDebug',
+           method='ProofSetTank', arg='%d,%d;RM_Liquid_FreshWater;40000' % (ox + 2, oz + 2))
+    S.ticks(30)
+    before = S.sc(MON_CLS, 'ProofNetworkPanel', 'before')
+
+    S.call('jawa/build_batch', ops='RM_CentralMonitor:%d,%d' % (ox + 8, oz + 2), faction='player', wipeExisting=False)
+    S.ticks(30)
+    after = S.sc(MON_CLS, 'ProofNetworkPanel', 'after')
+    S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, w=12, h=6, outputPath='network_panel.png')
+
+    b_blind = not isinstance(before, str) or not before.startswith('NETPANEL')
+    a_blind = not isinstance(after, str) or not after.startswith('NETPANEL')
+    blind = b_blind or a_blind
+    b_open = None if blind else _num(before, 'panelOpen')
+    a_open = None if blind else _num(after, 'panelOpen')
+    a_eps = None if blind else _num(after, 'endpoints')
+    S.row('NP_closed_without_monitor', not blind and b_open == 0, {'before': before}, unmeasured=blind)
+    S.row('NP_opens_with_monitor_and_lists_ends', not blind and a_open == 1 and (a_eps or 0) >= 2,
+          {'after': after}, unmeasured=blind)
+    errs = [e for e in tap.since() if str(e.get('Level', '')).lower() in ('error', 'exception')]
+    S.row('NP_no_new_error_line', not errs, {'count': len(errs), 'lost': tap.lost}, unmeasured=tap.lost > 0)
+
+
 def _vacuous(v):
     """A read that cannot carry a verdict: nothing, a REFUSED reply, or every field empty/zero. Its row is UNMEASURED."""
     if v is None or (isinstance(v, str) and (not v.strip() or 'REFUSED' in v)):
@@ -5080,6 +5153,8 @@ scene_rain_fills_moat = _run('scene_rain_fills_moat', _rain_fills_moat)
 scene_swale_soaks = _run('scene_swale_soaks', _swale_soaks)
 scene_pit_depth_look = _run('scene_pit_depth_look', _pit_depth_look)
 scene_tank_gauges = _run('scene_tank_gauges', _tank_gauges)
+scene_two_liquids_one_network = _run('scene_two_liquids_one_network', _two_liquids_one_network)
+scene_network_panel = _run('scene_network_panel', _network_panel)
 STAGE3_SCENES = {f.__name__: f for f in (scene_fill_front, scene_one_surface, scene_source_pays, scene_pawn_height,
                  scene_hose_look, scene_trench_cover, scene_ice, scene_moat_raid, scene_moat_walkers,
                  scene_trench_cover_pawns, scene_islands_walker, scene_toss_flame, scene_wetting,
@@ -5090,7 +5165,8 @@ STAGE3_SCENES = {f.__name__: f for f in (scene_fill_front, scene_one_surface, sc
                  scene_drawbridge_shores, scene_canal_film_crops, scene_pump_station_gain, scene_pipe_down_pit_wall,
                  scene_dig_controls, scene_pool_intake_lift, scene_pour_spreads, scene_wet_sluice_face,
                  scene_hidden_body_sign, scene_steel_span_pawn, scene_works_rebuild_turn, scene_rain_fills_moat,
-                 scene_swale_soaks, scene_pit_depth_look, scene_tank_gauges)}
+                 scene_swale_soaks, scene_pit_depth_look, scene_tank_gauges, scene_two_liquids_one_network,
+                 scene_network_panel)}
 
 
 def _hole_prison_stage(B, snapshot, reload_snapshot, receipt, save_mid=None, load_mid=None):

@@ -18,6 +18,7 @@ namespace RimMandrake.FlowWorks.SelfTest.TheftHarness
     {
         public int storedUnits = 100, theftTicks, Capacity = 1000;
         public LiquidDef storedLiquid;
+        public LiquidDef chosenLiquid;
         public Faction theftCaughtBy, theftPendingVictim;
         public Dictionary<LiquidDef, int> theftPlayerChanges = new();
         private int volumeModel = RM_Volume.CurrentModel;
@@ -44,7 +45,7 @@ namespace RimMandrake.FlowWorks.SelfTest.TheftHarness
     internal sealed class FactionDef { public bool permanentEnemy; }
     internal sealed class Pawn { public string LabelShortCap => "witness"; }
     internal static class RM_LiquidNet { public static bool IsForeign(Building_LiquidTank t) => t.Faction != null && t.Faction != Faction.OfPlayer; }
-    internal static class RM_MachinerySettings { public static bool liquidTheftEnabled = true; public static int liquidTheftGoodwillPerDay = 2; }
+    internal static class RM_MachinerySettings { public static bool liquidTheftEnabled = true; public static int liquidTheftGoodwillPerDay = 2; public static bool liquidPickerEnabled = true; }
     internal static class GenDate { public const int TicksPerDay = 60000; }
     internal static class Find { public static readonly Letters LetterStack = new(); }
     internal sealed class Letters { public void ReceiveLetter(string label, string text, object def, LookTargets targets) {} }
@@ -90,7 +91,7 @@ namespace RimMandrake.FlowWorks.SelfTest.TheftHarness
         internal sealed class Fixture
         {
             public Map map = new(); public Faction owner = new();
-            public LiquidDef water = new() { Name = "water" }, tar = new() { Name = "tar" };
+            public LiquidDef water = new() { Name = "water", defName = "RM_Liquid_FreshWater" }, tar = new() { Name = "tar", defName = "RM_Liquid_Tar" };
             public Thing player, own;
             public Building_LiquidTank tank;
             public Fixture()

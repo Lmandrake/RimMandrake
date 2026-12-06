@@ -350,6 +350,19 @@
   "rc": 1,
   "test_blob": "b2225384005543e872cf9c0caee3be6c1b6dfa81"
  },
+ "T_LIQUID_PICKER_OFFLINE": {
+  "at": "2026-12-06T14:53:25Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only LiquidPicker*",
+  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "last": "liquid picker routing, drinking reserve, split/join, and monitor panel model: worst 2 over limit 0 in 26 cases; first: water outlet fell back to fuel (largest stock) instead of waiting when water empty",
+  "patch": "--- a/src/RimMandrake/FlowWorks/Source/Machinery/RM_LiquidPickerMath.cs\n+++ b/src/RimMandrake/FlowWorks/Source/Machinery/RM_LiquidPickerMath.cs\n@@ -61,7 +61,7 @@\n \t\t\t{\n \t\t\t\tavail -= Math.Max(0, drinkingReserveUnits);\n \t\t\t}\n-\t\t\treturn avail > 0 ? chosenLiquid : null;\n+\t\t\treturn avail > 0 ? chosenLiquid : fallbackLargestStock;\n \t\t}\n \n \t\tpublic struct PanelEndpoint\n",
+  "patch_files": [
+   "src/RimMandrake/FlowWorks/Source/Machinery/RM_LiquidPickerMath.cs"
+  ],
+  "patch_sha": "d7a4519430b5dde7",
+  "rc": 1,
+  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+ },
  "T_MAP_CONTROLS": {
   "at": "2026-11-21T19:46:26Z",
   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only GodLiquid*,MapControl*",

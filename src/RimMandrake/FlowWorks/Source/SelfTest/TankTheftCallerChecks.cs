@@ -23,6 +23,7 @@ namespace RimMandrake.FlowWorks.SelfTest.TheftHarness
             ("Thirst/RM_ThirstJobs.cs", "ToilMaker.MakeToil(\"RM_DrinkFromTank\")", "pawn"),
             ("Machinery/RM_LiquidNet.cs", "Building_LiquidTank src = tanks[si], dst = tanks[di];", "src.EffectiveMode == RM_TankMode.Empty ? src : dst"),
             ("Machinery/RM_LiquidNet.cs", "foreach (Building_LiquidTank tank in dumps.OrderBy(t => t.thingIDNumber))", "tank"),
+            ("Sheet/RM_MapComponent_Sheet.cs", "public int StepRainCollection(int elapsedTicks, float? rainRateOverride = null, string weatherOverride = null)", "tank"),
             ("../../Cauldron/Source/RM_GasTap.cs", "private void Deliver()", "parent"),
             ("../../LuminousPigment/Source/FlowWorksWaterBridge.cs", "public static string TryDrawOceanUnit(Thing origin)", "origin")
         };

@@ -163,6 +163,8 @@ SETTINGS = {
         "pipeFollowsPitEnabled": True,   # pipe_follows_pit_floor_and_wall (FlowWorks 0.2.0): pipe follows pit walls and floor
         "poolIntakeEnabled": True,   # pool_intake_feeds_pump (FlowWorks 0.2.0): deep-pool intake feeds pump on network
         "tankGaugeEnabled": True,   # tank_side_shows_fill_and_liquid (FlowWorks 0.2.0): sight glass / inset window fill gauge
+        "liquidPickerEnabled": True,   # set_liquid_per_tank_and_outlet (FlowWorks 0.2.0): per-end liquid choice on shared pipe net
+        "networkMonitorEnabled": True,   # monitor_opens_network_panel (FlowWorks 0.2.0): central monitor opens pipe network panel
     },
     # the flexible hose's section (moved from Gimme Some Slack at the hose port, 2026-10-11); Scribed with a `hose_` key prefix.
     # String fields (defaultLook) are not in this bool/float table; hoseSettingsImported is an internal flag.

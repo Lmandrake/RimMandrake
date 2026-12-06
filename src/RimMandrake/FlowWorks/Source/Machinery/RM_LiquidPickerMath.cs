@@ -1,0 +1,146 @@
+using System;
+using System.Collections.Generic;
+
+namespace RimMandrake.FlowWorks.Machinery
+{
+	/// <summary>
+	/// set_liquid_per_tank_and_outlet + monitor_opens_network_panel (FlowWorks 0.2.0):
+	///   - Water and fuel (or any two liquids) stay apart on one shared pipe network by setting liquid choices per tank
+	///     and per outlet.
+	///   - An unset empty tank adopts the first fill; an empty tank can be set or cleared; a set tank accepts only its
+	///     chosen liquid; a stocked tank holds its stored liquid until drained.
+	///   - A set outlet draws ONLY its chosen liquid (respecting the drinking reserve for fresh water) or waits — never
+	///     falls back to the largest stock on the network. Unset outlets (saves from before kinds) keep legacy fallback.
+	///   - The network panel model lists total stock per liquid, in/out flows, and each connected part's choice, and
+	///     exists ONLY when a central monitor (RM_CentralMonitor) is on the connected network.
+	/// Verse-free: compiled into Source/SelfTest (LiquidPickerChecks.cs).
+	/// </summary>
+	public static class RM_LiquidPickerMath
+	{
+		public const string FreshWaterDefName = "RM_Liquid_FreshWater";
+
+		/// <summary>Whether a tank may accept incomingLiquid given its optional chosenLiquid and current contents.</summary>
+		public static bool TankAccepts(string tankChosenLiquid, string tankStoredLiquid, int tankStoredUnits, string incomingLiquid)
+		{
+			if (string.IsNullOrEmpty(incomingLiquid)) return false;
+			if (tankStoredUnits > 0)
+			{
+				return string.Equals(tankStoredLiquid, incomingLiquid, StringComparison.Ordinal);
+			}
+			if (!string.IsNullOrEmpty(tankChosenLiquid))
+			{
+				return string.Equals(tankChosenLiquid, incomingLiquid, StringComparison.Ordinal);
+			}
+			return true; // unset & empty adopts first fill
+		}
+
+		/// <summary>An empty tank can be set to a liquid or cleared; a non-empty tank keeps its liquid until drained.</summary>
+		public static bool CanChangeTankChoice(int tankStoredUnits) => tankStoredUnits <= 0;
+
+		/// <summary>Resolves which liquid an outlet draws from the shared network.
+		/// When pickerEnabled is true and chosenLiquid is set, returns chosenLiquid iff spendable stock > 0
+		/// (after drinkingReserveUnits for FreshWater when !allowDrinkingReserve), otherwise null (wait — never fall back).
+		/// When chosenLiquid is null/empty (pre-0.2.0 save) or pickerEnabled is false, returns fallbackLargestStock.</summary>
+		public static string ResolveOutletLiquid(
+			bool pickerEnabled,
+			string chosenLiquid,
+			IReadOnlyDictionary<string, int> networkStockByLiquid,
+			string fallbackLargestStock,
+			bool allowDrinkingReserve = false,
+			int drinkingReserveUnits = 0)
+		{
+			if (!pickerEnabled || string.IsNullOrEmpty(chosenLiquid))
+			{
+				return fallbackLargestStock;
+			}
+			if (networkStockByLiquid == null || !networkStockByLiquid.TryGetValue(chosenLiquid, out int avail))
+			{
+				return null;
+			}
+			if (!allowDrinkingReserve && string.Equals(chosenLiquid, FreshWaterDefName, StringComparison.Ordinal))
+			{
+				avail -= Math.Max(0, drinkingReserveUnits);
+			}
+			return avail > 0 ? chosenLiquid : null;
+		}
+
+		public struct PanelEndpoint
+		{
+			public int Id;
+			public string Label;
+			public string Kind;          // "Tank", "Sprinkler", "Fountain", "Hose", "Pump", "Monitor"
+			public string ChosenLiquid;  // null = unset
+			public string StoredLiquid;  // for tanks
+			public int StoredUnits;
+			public int Capacity;
+			public int InFlowPerDay;
+			public int OutFlowPerDay;
+		}
+
+		public sealed class NetworkPanelModel
+		{
+			public bool HasMonitor;
+			public Dictionary<string, int> StockByLiquid = new Dictionary<string, int>();
+			public Dictionary<string, int> InFlowByLiquid = new Dictionary<string, int>();
+			public Dictionary<string, int> OutFlowByLiquid = new Dictionary<string, int>();
+			public List<PanelEndpoint> Endpoints = new List<PanelEndpoint>();
+		}
+
+		/// <summary>Builds the network panel model for one connected network component. Returns null when the monitor
+		/// switch is off or the component has no central monitor (so no panel opens without a monitor).</summary>
+		public static NetworkPanelModel BuildPanelModel(bool monitorEnabled, bool networkHasMonitor, IEnumerable<PanelEndpoint> endpoints)
+		{
+			if (!monitorEnabled || !networkHasMonitor)
+			{
+				return null;
+			}
+			var model = new NetworkPanelModel { HasMonitor = true };
+			if (endpoints != null)
+			{
+				foreach (var ep in endpoints)
+				{
+					model.Endpoints.Add(ep);
+					if (!string.IsNullOrEmpty(ep.StoredLiquid) && ep.StoredUnits > 0)
+					{
+						model.StockByLiquid.TryGetValue(ep.StoredLiquid, out int cur);
+						model.StockByLiquid[ep.StoredLiquid] = cur + ep.StoredUnits;
+					}
+					string flowKey = !string.IsNullOrEmpty(ep.ChosenLiquid) ? ep.ChosenLiquid : ep.StoredLiquid;
+					if (!string.IsNullOrEmpty(flowKey))
+					{
+						if (ep.InFlowPerDay > 0)
+						{
+							model.InFlowByLiquid.TryGetValue(flowKey, out int curIn);
+							model.InFlowByLiquid[flowKey] = curIn + ep.InFlowPerDay;
+						}
+						if (ep.OutFlowPerDay > 0)
+						{
+							model.OutFlowByLiquid.TryGetValue(flowKey, out int curOut);
+							model.OutFlowByLiquid[flowKey] = curOut + ep.OutFlowPerDay;
+						}
+					}
+				}
+			}
+			return model;
+		}
+
+		/// <summary>Edits an endpoint's chosen liquid in the panel model. Respects CanChangeTankChoice for tanks.</summary>
+		public static bool TrySetEndpointChoice(List<PanelEndpoint> endpoints, int id, string newLiquid)
+		{
+			if (endpoints == null) return false;
+			for (int i = 0; i < endpoints.Count; i++)
+			{
+				if (endpoints[i].Id != id) continue;
+				var ep = endpoints[i];
+				if (ep.Kind == "Tank" && !CanChangeTankChoice(ep.StoredUnits))
+				{
+					return false;
+				}
+				ep.ChosenLiquid = newLiquid;
+				endpoints[i] = ep;
+				return true;
+			}
+			return false;
+		}
+	}
+}
