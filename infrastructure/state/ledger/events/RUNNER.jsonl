@@ -13782,3 +13782,5 @@
 {"seat":"RUNNER","event":"live","id":"OPS_RIMWORLD_VERSION_OFF_RESTORE_WZOJ","result":"kept","detail":"sweep: running again","ts":"2026-12-06T07:03:52Z","tsn":1796540632873121222}
 {"seat":"RUNNER","event":"live","id":"RIMMANDRAKE_LAUNCH_BOTH_GAMES_STEAM_REFUSES_A_BESIDE_B","result":"broken","detail":"reading /mnt/d/ClaudeWork/rimmandrake/dispatcher/maturation/ticks.jsonl is 1911 s old (max 900)","ts":"2026-12-06T07:04:07Z","tsn":1796540647078792948}
 {"seat":"RUNNER","event":"raise","id":"RIMMANDRAKE_LAUNCH_BOTH_GAMES_STEAM_REFUSES_A_BESIDE_B","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-06T07:04:22Z","tsn":1796540662087419552}
+{"seat":"RUNNER","event":"live","id":"OPS_TIMER_REPAIR_PRXC_XKGA","result":"broken","detail":"Ops alarm TIMER_FAILED: timers.failed_units = 1 failed user units (MEASURED), line > 0","ts":"2026-12-06T07:14:13Z","tsn":1796541253778764825}
+{"seat":"RUNNER","event":"raise","id":"OPS_TIMER_REPAIR_PRXC_XKGA","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-06T07:14:24Z","tsn":1796541264320760490}
