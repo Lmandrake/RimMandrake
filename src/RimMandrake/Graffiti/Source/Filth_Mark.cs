@@ -293,6 +293,13 @@ namespace RimMandrake.Graffiti
                 if (maker != null && maker.Discarded) maker = null;
                 if (subject != null && subject.Discarded) subject = null;
                 if (defacedBy != null && defacedBy.Discarded) defacedBy = null;
+                // An ideoligion the game no longer lists (its last believer gone) is not saved, as a discarded pawn is not: a reference
+                // to it reloads as a cross-reference error and a null (walk 2026-11-14 row 1). The probe switch is a test's control only.
+                if (makerIdeo != null && !ProbeSkipIdeoGuard && Find.IdeoManager != null && !Find.IdeoManager.IdeosListForReading.Contains(makerIdeo))
+                {
+                    makerIdeo = null;
+                    sigilMatsBuilt = false;
+                }
             }
             Scribe_References.Look(ref maker, "rmMarkMaker", saveDestroyedThings: true);
             Scribe_References.Look(ref makerFaction, "rmMarkMakerFaction");
@@ -536,9 +543,48 @@ namespace RimMandrake.Graffiti
             }
         }
 
+        /// <summary>Test probe only, never a setting: true makes a save keep a lost ideoligion's reference (H1_IDEO_RELOAD's control).</summary>
+        internal static bool ProbeSkipIdeoGuard;
+
+        // Marks whose sigil materials were asked for off the main thread, built on it by BuildOwedSigils.
+        private static readonly List<Filth_Mark> sigilsOwed = new List<Filth_Mark>();
+
         private void RebuildSigilMats()
         {
+            // Off the main thread (the first new game after a launch prints its map from a worker) no texture or material can be
+            // made: the materials stay unbuilt and are owed to the main thread, never marked built with nothing in them.
+            if (!UnityData.IsInMainThread)
+            {
+                lock (sigilsOwed)
+                {
+                    if (!sigilsOwed.Contains(this)) sigilsOwed.Add(this);
+                }
+                return;
+            }
+            BuildSigilMats();
             sigilMatsBuilt = true;
+        }
+
+        /// <summary>On the main thread (MapComponent_GraffitiSocial.MapComponentUpdate): build each owed sigil and reprint its cell.</summary>
+        internal static void BuildOwedSigils()
+        {
+            Filth_Mark[] owed;
+            lock (sigilsOwed)
+            {
+                if (sigilsOwed.Count == 0) return;
+                owed = sigilsOwed.ToArray();
+                sigilsOwed.Clear();
+            }
+            foreach (Filth_Mark m in owed)
+            {
+                if (m.sigilMatsBuilt || m.Destroyed || !m.Spawned) continue;
+                m.RebuildSigilMats();
+                m.Map.mapDrawer.MapMeshDirty(m.Position, MapMeshFlagDefOf.Things);
+            }
+        }
+
+        private void BuildSigilMats()
+        {
             cachedFrameMat = null;
             cachedIconMat = null;
             cachedIconCopies = null;

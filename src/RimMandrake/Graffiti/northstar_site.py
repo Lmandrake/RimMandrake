@@ -7,6 +7,8 @@ from northstar_driver import site
 SETTINGS = "RimMandrake.Graffiti.RM_GraffitiSettings"
 DEFAULTS = {"paintingEnabled": True, "paintIntervalTicks": 250, "viewerReactionEnabled": True,
             "breachBiasEnabled": True, "raidExitTaggingEnabled": True, "autoCleanProtectionEnabled": True,
+            # the social layer and its messages (RM_GraffitiMod.cs): off unseen, a scene of viewers and answers reads nothing
+            "socialEnabled": True, "socialMessagesEnabled": True,
             # raider pressure (RaiderPressure.cs): on, mode 0 = larger, push = RM_GraffitiKernel.PushDefault
             "raiderPressureEnabled": True, "raiderPressureMode": 0, "raiderPressurePush": 1.5}
 SITE = (60, 60, 80, 80)     # carved at the map centre by the suite; checked for filth here

@@ -15,6 +15,9 @@ namespace RimMandrake.Graffiti
         /// <summary>A confrontation's job.count when the grudge is over work painted out of sight: its message names that, not the mark.</summary>
         internal const int WentOverCount = 1;
 
+        /// <summary>Test probe only, never a setting: true skips the allowed-area read (sc_fight_giver's control).</summary>
+        internal static bool ProbeSkipAreaRead;
+
         protected override Job TryGiveJob(Pawn pawn)
         {
             if (!RM_GraffitiSettings.socialEnabled || pawn.Map == null || pawn.Downed || pawn.Drafted) return null;
@@ -26,6 +29,12 @@ namespace RimMandrake.Graffiti
             bool hungry = pawn.needs?.food != null && pawn.needs.food.CurCategory >= HungerCategory.Hungry;
             bool tired = pawn.needs?.rest != null && pawn.needs.rest.CurCategory >= RestCategory.Tired;
             if (RM_GraffitiKernel.AnswerWaits(hungry, tired, PawnUtility.EnemiesAreNearby(pawn, 9, passDoors: true), target.DistanceTo(pawn.Position))) return null;
+            // A pawn the player penned in an allowed area answers only inside it: no walk out to a painter or a mark beyond it.
+            if (!ProbeSkipAreaRead && !target.InAllowedArea(pawn))
+            {
+                comp.Postpone(grudge);
+                return null;
+            }
             Job job = null;
             switch (grudge.answer)
             {

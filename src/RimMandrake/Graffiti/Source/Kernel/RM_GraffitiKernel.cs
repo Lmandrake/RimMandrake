@@ -856,7 +856,8 @@ namespace RimMandrake.Graffiti
                 case RM_Meaning.Tribute:
                     if (v.isSubject) return RM_Reaction.Honored;
                     if (v.loverOfMaker) return RM_Reaction.Jealous;
-                    if (v.opinionOfSubject <= HatedOpinion) return RM_Reaction.Scoffs;
+                    // the subject's enemy is the mod's own enemy line, as for a mockery's Gleeful: a vanilla rival (-20) scoffs
+                    if (v.opinionOfSubject <= EnemyOpinion) return RM_Reaction.Scoffs;
                     return v.opinionOfSubject >= FriendOpinion ? RM_Reaction.Warmed : RM_Reaction.None;
                 case RM_Meaning.Memorial:
                     if (v.psychopath) return RM_Reaction.None;

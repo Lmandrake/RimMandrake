@@ -187,6 +187,11 @@ namespace RimMandrake.Graffiti
             }
         }
 
+        public override void MapComponentUpdate()
+        {
+            Filth_Mark.BuildOwedSigils();
+        }
+
         public override void MapComponentTick()
         {
             if (!movedOffEdges)
@@ -592,6 +597,18 @@ namespace RimMandrake.Graffiti
         /// many reached the player: the owner's "never a stream of messages".</summary>
         internal static int messagesSent;
         internal static readonly List<string> messagesKept = new List<string>();
+
+        /// <summary>A new game or a load starts the walls' message count and the once-a-day limits from nothing: they are static, so the
+        /// process would carry them from an earlier game into this one (GameComponent_Graffiti calls this).</summary>
+        internal static void ResetForGame()
+        {
+            messagesSent = 0;
+            messagesKept.Clear();
+            lastLogged.Clear();
+            lastMournedAloud.Clear();
+            spreeOver.Clear();
+            lastChoreLog.Clear();
+        }
 
         internal static void Tell(string text, LookTargets at, MessageTypeDef type, bool historical = true)
         {

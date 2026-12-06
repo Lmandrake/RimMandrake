@@ -345,9 +345,16 @@ namespace RimMandrake.Graffiti
 
         /// <summary>A save from before the cooldown has mockeries on its walls and nothing in lastMocked (live pass 13: Karen, whose mockery
         /// Lark had just answered, painted another of him at once). Every mockery standing on a wall counts from when it was painted.</summary>
+        public override void StartedNewGame()
+        {
+            base.StartedNewGame();
+            GraffitiSocial.ResetForGame();
+        }
+
         public override void LoadedGame()
         {
             base.LoadedGame();
+            GraffitiSocial.ResetForGame();
             foreach (Map map in Find.Maps)
             {
                 foreach (Thing t in map.listerThings.ThingsInGroup(ThingRequestGroup.Filth))
