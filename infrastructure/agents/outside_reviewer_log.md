@@ -2488,3 +2488,10 @@ Outcome: CLEAN
 - what: Read all three files whole alongside `src/RimMandrake/rimflow/selftest_ticket_runs_bundle.py` and `maturation_autonomy.ticket_runs`. Verified `boundary_check.py` covers 5 of 5 promises, `selftest_ticket_runs_bundle.py` passes (`PASS (6 checks, 0 failed)`), and `selftest_shared_lists.py` passes (`ALL PASS`). Marked all three files clean. Census now reads `RESULT: 0 left of 2186 matched` (RC=0).
 - landed: main (with this log entry)
 - machine: nothing
+
+## SCAN_UNREAD_PIPELINE selftest_effort_ladder.py and effort-ladder boundary   Sat Dec  5 22:05:20 PST 2026
+- files: src/RimMandrake/rimflow/selftest_effort_ladder.py, design/specs/2026-11-25-effort-ladder/boundary.md
+- result: CLEAN
+- what: Read both files whole alongside `effort.py`, `install_wt_seat_profiles.py`, `seat_restart.py` (`relaunch_argv`), `dispatcher.py` (`recover`), and the three effort skills. Verified `boundary_check.py` covers 15 of 15 promises, `selftest_effort_ladder.py` passes (`GREEN: 0 failed`), and `code_review_status.py check src/RimMandrake/rimflow/effort.py` reads CLEAN. Added two minor nits to `design/specs/2026-11-25-effort-ladder/polish.md` (stale 2026-12-03 prose naming the Conductor window as starting at `low`, and uncleaned `mkdtemp` dirs in the selftest). Marked both files clean. Census now reads `RESULT: 0 left of 2186 matched` (RC=0).
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; nothing failed)
