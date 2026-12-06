@@ -257,7 +257,8 @@ def main():
         "expected wild spawn share (commonality x mean wildGroupSize; predator = race predator with baseBodySize >= 1; grazer = "
         "non-predator) over ullaiEnabled x ullaiHerdSizeMultiplier: " + "; ".join(out))
     if g_off <= p_off:
-        row("D_ROSTER_ULLAI_OFF", ["populations_are_the_biomes_own"], "sweep", "UNSETTLED", 1,
+        # kind not_kernel (form repair after the blind record): what is left undecided is the game-side top-up and spawn, not a kernel
+        row("D_ROSTER_ULLAI_OFF", ["populations_are_the_biomes_own"], "not_kernel", "UNSETTLED", 1,
             "with Ullai herds switched off (a shipped switch, restart) the roster's spawn share alone gives grazers %.2f vs big predators "
             "%.2f; whether the fresh map still holds more small grazers depends on the fire-cast top-up (>= 8 ashwallows, game-side "
             "GenStep_PyrelandsFireCast) and the map's total animal weight. Settles with: a census of a fresh map generated with "

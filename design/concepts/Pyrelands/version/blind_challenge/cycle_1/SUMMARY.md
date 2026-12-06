@@ -8,11 +8,16 @@ Recorded blind at 2026-12-06 ~22:20Z (UTC), from the bars (tree.json, sheet.md, 
 inventory words of record.json), the settings as shipped and the Defs/Patches/Textures/Languages, before any builder test or
 code beyond the named kernels. 53 rows [measured]: 36 PASS, 1 FAIL, 14 UNSETTLED (13 not_kernel rows owed to Stage 6, 1 sweep
 row D_ROSTER_ULLAI_OFF), 2 INFO. Run: `python3 lane1/run_lane1.py` (exit 1 while the FAIL stands).
-After the fixes, `lane2/lane1_rows_after_fix.jsonl`: 53 rows, 37 PASS, 0 FAIL, 14 UNSETTLED, 2 INFO [measured]. D_SWITCH_LIST
-now PASS. Its matcher was edited after the blind record (it keyed on field names; it now reads the checkbox whose label names
-ash fall, cinderfall and black rain): shown FAIL on the parent's RM_PyrelandsMod.cs and PASS on the fix. The two INFO rows
-resolved in lane 2: ApplySettings clamps watered >= dry at startup and map load (the load path is covered); the smoke dose
-has no shipped caller (Polish, below).
+After the fixes, `lane2/lane1_rows_after_fix.jsonl` (`run_lane1.py --lane2`): 53 rows, 38 PASS, 0 FAIL, 13 UNSETTLED (all
+not_kernel, each naming only Stage 6 bars), 2 INFO [measured]. Three edits after the blind record, each shown both ways:
+- D_SWITCH_LIST's matcher keyed on field names; it now reads the checkbox whose label names ash fall, cinderfall and black
+  rain: FAIL on the parent's RM_PyrelandsMod.cs, PASS on the fix.
+- D_ROSTER_ULLAI_OFF is now kind not_kernel (a form repair: what it leaves undecided is the game-side top-up and spawn).
+- NK_SETTINGS_ALL_OFF_RUNS names an offline bar, so lane 2 settles it by the instrument the row named, the read of each
+  switch's read site (T_SETTINGS_SWEEP_OFFLINE facts read, gated, entry_gated, job_ends_off): FAIL with PF_GATE_IGNORES_MASTER
+  planted, PASS on the real build (`lane2/check_repairs.jsonl`). The in-game "runs clean" read stays with sc_walk's gate-off step.
+The two INFO rows resolved in lane 2: ApplySettings clamps watered >= dry at startup and map load (the load path is
+covered); the smoke dose has no shipped caller (Polish, below).
 - FAIL `D_SWITCH_LIST` (mechanics_switch_plain_no_biome): the bar names "the three weathers" among the kept mechanics with a
   plain on/off; no setting takes ash fall, cinderfall or black rain off the weather rolls (smokeWeatherEnabled is the smoke;
   blackRainDousingEnabled changes dousing only; ambientAsh is ash drift). Lane 2 reads whether the bar means another switch.
@@ -72,10 +77,10 @@ and 2 mutants), new T_FRONT_ACROSS_WIND_OFFLINE, preflight_pyrelands.py DEFAULTS
 Red-seen recorded for T_CONDITIONS_NOT_BIOME_OFFLINE and T_SETTINGS_SWEEP_OFFLINE (version/evidence/red_seen.json).
 
 ## Unsettled
-13 not_kernel rows, each owed to Stage 6 (bars proving at 6 or later): populations, walk season, ruins, weather looks, fire
-catches, smoke chokes, grass under ash, burn from upwind, one ash one lung, hawk letter live, all switches off runs clean,
-ash field live, burn clock declared. D_ROSTER_ULLAI_OFF (populations_are_the_biomes_own, stage 6): with Ullai herds off,
-grazers 0.88 vs big predators 1.10 by spawn share; settles with a fresh-map census with ullaiEnabled off.
+13 not_kernel rows after the fixes, each owed to Stage 6 (bars proving at 6 or later): populations, walk season, ruins,
+weather looks, fire catches, smoke chokes, grass under ash, burn from upwind, one ash one lung, hawk letter live, ash field
+live, burn clock declared, and D_ROSTER_ULLAI_OFF (with Ullai herds off, grazers 0.88 vs big predators 1.10 by spawn share;
+settles with a fresh-map census with ullaiEnabled off).
 
 ## Exit
 offline_bars: {inv_settings_gate: green, inv_art_and_text: green, mechanics_switch_plain_no_biome: green}

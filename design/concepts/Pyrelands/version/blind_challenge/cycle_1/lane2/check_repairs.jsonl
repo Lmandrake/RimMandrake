@@ -1,0 +1,1 @@
+{"row": "NK_SETTINGS_ALL_OFF_RUNS", "plant": "PF_GATE_IGNORES_MASTER", "planted": "FAIL", "planted_detail": "settled in lane 2 by the static read of every switch's read site (T_SETTINGS_SWEEP_OFFLINE facts {'read': 'FAIL', 'gated': 'ok', 'entry_gated': 'ok', 'job_ends_off': 'ok'}, rc 1); the in-game 'runs clean' read stays with sc_walk's gate-off step", "real": "PASS"}

@@ -53,11 +53,29 @@ NOT_KERNEL = [
 ]
 
 
+def switches_off_row(mod_root):
+    """Lane 2's read of each switch's read site (the instrument NK_SETTINGS_ALL_OFF_RUNS named): the builder's
+    T_SETTINGS_SWEEP_OFFLINE facts read (every setting has a reader), gated (every switch under "Mod enabled" is read only where
+    the gate is consulted), entry_gated (each Harmony entry point consults the gate in its own body) and job_ends_off (a job a
+    switch starts ends once it goes off), each shown red on a planted fault in this cycle (PF_GATE_IGNORES_MASTER) or by the
+    test's own mutants. The in-game half ("the game still runs clean") stays with the walk's gate-off read (sc_walk)."""
+    sweep = os.path.join(mod_root, "selftest_pyrelands_settings_sweep.py")
+    p = subprocess.run([sys.executable, sweep], capture_output=True, text=True, timeout=400)
+    want = ("read", "gated", "entry_gated", "job_ends_off")
+    got = {l.split()[0]: l.split()[1] for l in p.stdout.splitlines() if l.split() and l.split()[0] in want and len(l.split()) > 1}
+    ok = p.returncode == 0 and all(got.get(w) == "ok" for w in want)
+    return dict(id="NK_SETTINGS_ALL_OFF_RUNS", bars=["mechanics_switch_plain_no_biome", "inv_settings_gate"], kind="fixed",
+                verdict="PASS" if ok else "FAIL", cases=len(want),
+                detail="settled in lane 2 by the static read of every switch's read site (T_SETTINGS_SWEEP_OFFLINE facts %s, rc %d); "
+                       "the in-game 'runs clean' read stays with sc_walk's gate-off step" % (got, p.returncode))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mod-root", default=MOD)
     ap.add_argument("--kernel", action="append", default=[])
     ap.add_argument("--out", default=os.path.join(HERE, "lane1_rows.jsonl"))
+    ap.add_argument("--lane2", action="store_true", help="after the blind record: settle NK_SETTINGS_ALL_OFF_RUNS by the read of each switch's read site")
     a = ap.parse_args()
     stage = os.environ.get("LANE1_STAGE", "/mnt/d/ClaudeWork/rimmandrake/scratch/pyrelands_blind_c1_lane1")
     os.makedirs(stage, exist_ok=True)
@@ -88,6 +106,9 @@ def main():
         if r.returncode not in (0, 1) or not got:
             rows.append(dict(id="L1_KERNEL_RUN", bars=[], kind="fixed", verdict="FAIL", cases=1, detail="run failed rc %s: %s" % (r.returncode, r.stderr[-600:])))
     for id_, bars, why in NOT_KERNEL:
+        if a.lane2 and id_ == "NK_SETTINGS_ALL_OFF_RUNS":
+            rows.append(switches_off_row(a.mod_root))
+            continue
         rows.append(dict(id=id_, bars=bars, kind="not_kernel", verdict="UNSETTLED", cases=0, detail=why))
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     with open(a.out, "w") as f:
