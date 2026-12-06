@@ -99,7 +99,7 @@ def run_command(root, cmd):
     lines = [l for l in out.splitlines() if l.strip()]
     fails = [l for l in lines if l.startswith("FAIL")]
     return {"result": "PASS" if rc == 0 else "FAIL", "rc": rc, "seconds": round(time.time() - t0, 1),
-            "last": (fails[0] if fails and rc else lines[-1] if lines else "")[:300]}
+            "last": fails[0] if fails and rc else lines[-1] if lines else ""}
 
 
 def preflight(root, mod, run_tests=True, runner=run_command):
@@ -361,7 +361,7 @@ def main(argv=None):
         print("COULD NOT LOOK: %s (nothing written)" % e)
         return 2
     for x in pf["refusals"]:
-        print("REFUSED %s | %s | %s | %s" % (x["route"], x["check"], x["line"], x["evidence"][:160]))
+        print("REFUSED %s | %s | %s | %s" % (x["route"], x["check"], x["line"], x["evidence"]))
     print("%s %s: verdict %s, %d refusals (routes %s); the Stage 2 exit %s" % (
         pf["mod"], pf["version"], pf["verdict"], len(pf["refusals"]), ", ".join(pf["routes"]) or "none",
         "passes" if pf["exit_passes"] else "refuses"))
