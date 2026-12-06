@@ -76,8 +76,10 @@ python3 selftest_art_eval.py                            # pure parts + a mocked 
 - **A production run** does not use `--test`.
   - Add `--record`. The runner then writes `infrastructure/state/delegated/<date>/<subject>.json` (delegation_policy §3).
   - Add `--file-regens` only when the regens should actually be drawn. The runner then files the jobs with artpipe
-    `fill_queue.py`. You may file for any slot. Install the redraw of owner-kept art only with its revert record, through
-    `art.py install --by-card`, and cite the card.
+    `fill_queue.py`. You may file a redraw for any texture slot (any facing of any picture), owner-kept art included.
+    Install the redraw of owner-kept art only when the run's decision record (`decisions.jsonl`) holds its revert record
+    (`replaces_kept` with `revert`, the `art.py install` commands that put the kept picture back; the runner writes it,
+    [references/pipeline.md](references/pipeline.md) §5), through `art.py install --by-card`, and cite the card.
   - The spec must hold `owner_kept`. Without that field, the runner turns a REGEN into `HOLD_INPUT`.
     `fauna_spec.py` writes the field from the art ledger.
 - **Timer.** `rm-arteval-autojudge.timer` runs `auto_judge.py run` every 2 hours. That pass judges finished art-eval renders.
