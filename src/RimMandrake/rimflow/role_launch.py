@@ -2280,7 +2280,6 @@ def concept_dir(cfg, concept):
     return concept if os.path.isabs(concept) else os.path.join(cfg.get("clone") or os.path.dirname(os.path.dirname(_SRC)), concept)
 
 
-# budget: danger=a hung systemd-run holds the beat; longest=0.023s (3 starts on Archmagi, 2026-12-06)
 def catch_up_fetch(repo, runner=subprocess.run):
     """LIVE_RESTORE_DISPATCHER_4D3A102C: a clone whose fetch cannot finish inside the beat catches up outside it, in
     a transient user unit of its own (its own cgroup, no step deadline, no 1 GB beat cap). One unit per clone: a second
@@ -2289,6 +2288,7 @@ def catch_up_fetch(repo, runner=subprocess.run):
     argv = ["systemd-run", "--user", "--collect", "--unit", unit, "--property=Nice=5",
             "git", "-C", repo, "fetch", "-q", "origin", "main"]
     try:
+        # budget: danger=a hung systemd-run holds the beat; evidence=none seen; longest=0.023s (3 starts, Archmagi 2026-12-06)
         r = runner(argv, capture_output=True, text=True, timeout=60, stdin=subprocess.DEVNULL)
     except (OSError, subprocess.SubprocessError) as e:
         return "catch-up fetch not started (%s)" % e
