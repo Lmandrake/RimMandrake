@@ -251,7 +251,7 @@ def census(root=REPO):
                 except (OSError, ValueError):
                     unread.append(q)
             tagged.append((mod, t, stages(spec), [b.get("id") for b in tt.get("bars") or [] if t in (b.get("decides") or [])], last))
-    call = re.compile(r"jawa/(fire_raid|raid_shape_fire|lord_assault_spawn|spawn_mech_cluster)\b|incidentDef\s*=\s*[\"']\w*Raid\w*[\"']")
+    call = re.compile(r"jawa/(fire_raid|raid_shape_fire|lord_assault_spawn|spawn_mech_cluster)\b|incidentDef[\"']?\s*[=:]\s*[\"']\w*Raid\w*[\"']")
     for base, _, names in os.walk(os.path.join(root, "src")):
         for n in names:
             if not n.endswith(".py") or n.startswith("selftest") or n in ("raid_pause.py", "rimbridge_client.py"):

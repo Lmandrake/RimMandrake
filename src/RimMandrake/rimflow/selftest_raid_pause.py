@@ -376,6 +376,10 @@ def t_census_lists_every_call():
     open(os.path.join(root, "src", "a", "calm.py"), "w").write("B.call('jawa/spawn_pawn')\n")
     tagged, scripts, unread = RP.census(root)
     assert tagged == [("Mx", "s", "a raid", ["b"], "PASS (visit 2)")] and list(scripts.values()) == [[2]] and not unread, (tagged, scripts)
+    # a raid incident passed as a dict (map_awareness_proof.py A9: p = {"incidentDef": "RaidEnemy"}; L.call(..., **p))
+    open(os.path.join(root, "src", "a", "dict.py"), "w").write('p = {"incidentDef": "RaidEnemy", "points": 1}\nL.call("jawa/fire_incident", **p)\n')
+    scripts = RP.census(root)[1]
+    assert scripts.get(os.path.join("src", "a", "dict.py")) == [1], scripts
     open(os.path.join(vd, "test_table.json"), "w").write("{")
     assert RP.census(root)[2]
 
