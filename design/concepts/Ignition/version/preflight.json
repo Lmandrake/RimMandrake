@@ -1,169 +1,284 @@
 {
  "mod": "Ignition",
- "version": "0.1.0",
- "program": "design/concepts/Ignition/version/preflight_ignition.py (zero-model)",
- "table": "design/concepts/Ignition/version/test_table.json",
- "at": "2026-12-02T20:22:55Z",
- "seconds": 1.964,
+ "version": "0.2.0",
+ "program": "src/RimMandrake/rimflow/preflight.py",
+ "page": "design/specs/2026-12-05-preflight-one-program/boundary.md",
+ "at": "2026-12-06T09:50:33Z",
  "verdict": "refuse",
- "refusals": 1,
- "refusals_by_route": {
-  "Stage 3 (the bar is sound; the build is owed)": 1
- },
- "stage3_owed": [
-  "T_KERNEL_AND_CENSUS",
-  "sc_air_and_escape",
-  "sc_ash",
-  "sc_black",
-  "sc_blast",
-  "sc_breathing",
-  "sc_cover",
-  "sc_embers",
-  "sc_fan",
-  "sc_fire_edge",
-  "sc_fire_orders",
-  "sc_fire_weather",
-  "sc_hot_wall",
-  "sc_plumes",
-  "sc_red_sun",
-  "sc_settings",
-  "sc_shelter",
-  "sc_shimmer",
-  "sc_turning_wind",
-  "sc_whole_fire"
+ "exit_passes": true,
+ "routes": [
+  "Stage 3"
+ ],
+ "refusals": [
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_ASH_STORM_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/Ignition/Source/SelfTest/AshStormTests.cs is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_BLAST_SHOW_SMOKE_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/Ignition/Source/SelfTest/BlastShowTests.cs is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_FIRE_SENSE_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/Ignition/Source/SelfTest/FireSenseTests.cs is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_FIRE_START_MARK_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/Ignition/Source/SelfTest/FireStartMarkTests.cs is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_FOAM_PATH_GATE_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/Ignition/Source/SelfTest/FoamPathTests.cs is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_HANDOFF_CENSUS_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/Ignition/selftest_handoff_census.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_INCOMING_FIRE_UPWIND_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/Ignition/Source/SelfTest/IncomingFireTests.cs is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_SOOT_ON_PAWNS_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/Ignition/Source/SelfTest/SootTests.cs is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test T_SOOT_ON_THINGS_OFFLINE",
+   "evidence": "marked new: src/RimMandrake/Ignition/Source/SelfTest/SootTests.cs is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_ash_storm",
+   "evidence": "marked new: src/RimMandrake/Ignition/scenes/sc_ash_storm.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_each_effect_once",
+   "evidence": "marked new: src/RimMandrake/Ignition/scenes/sc_each_effect_once.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_fire_sense",
+   "evidence": "marked new: src/RimMandrake/Ignition/scenes/sc_fire_sense.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_fire_start_mark",
+   "evidence": "marked new: src/RimMandrake/Ignition/scenes/sc_fire_start_mark.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_foam_path_through_fire",
+   "evidence": "marked new: src/RimMandrake/Ignition/scenes/sc_foam_path_through_fire.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "owed_to_the_build",
+   "line": "test sc_incoming_fire_upwind",
+   "evidence": "marked new: src/RimMandrake/Ignition/scenes/sc_incoming_fire_upwind.py is not written yet",
+   "smallest_fix": "write and run it in the offline build",
+   "route": "Stage 3"
+  },
+  {
+   "check": "offline_green",
+   "line": "test T_SCENE_DECISIONS",
+   "evidence": "red today (rc 1): FAIL  sc_ash_storm: live test in test_table.json has no scenes.json entry",
+   "smallest_fix": "make it green",
+   "route": "Stage 3"
+  }
  ],
  "checks": [
   {
-   "id": "C0_version_locked",
-   "what": "the Design Version is locked, and the test table is for it",
+   "id": "version_locked",
+   "what": "the Design Version is locked and its bars are its own",
    "verdict": "pass",
-   "refusals": [],
-   "evidence": "VERSION.json 0.1.0, state locked",
-   "smallest_fix": null,
-   "route": null,
-   "seconds": 0.0
+   "refusals": 0,
+   "evidence": "version 0.2.0",
+   "notes": null
   },
   {
-   "id": "C1_bars_complete",
-   "what": "the table holds exactly the locked bars (version/locked_bars.json), each once",
+   "id": "bars_complete",
+   "what": "the table holds exactly the locked bars",
    "verdict": "pass",
-   "refusals": [],
-   "evidence": "18 locked, 18 in table",
-   "smallest_fix": null,
-   "route": null,
-   "seconds": 0.0
+   "refusals": 0,
+   "evidence": "27 bars, 27 locked",
+   "notes": null
   },
   {
-   "id": "C2_every_bar_has_a_test",
-   "what": "every bar names at least one deciding test, and every named test is defined",
+   "id": "bars_decided",
+   "what": "every bar names a deciding test and every named test is defined",
    "verdict": "pass",
-   "refusals": [],
-   "evidence": "18 bars, 21 tests",
-   "smallest_fix": null,
-   "route": null,
-   "seconds": 0.0
+   "refusals": 0,
+   "evidence": "27 bars, 47 tests",
+   "notes": null
   },
   {
-   "id": "C3_every_test_has_a_stage",
-   "what": "every test names a stage of 2, 4-5, 6 or 8 and each bar proves_at its highest decider",
+   "id": "stages_named",
+   "what": "every test names its stage; each bar's proves_at is its highest decider",
    "verdict": "pass",
-   "refusals": [],
-   "evidence": "21 tests",
-   "smallest_fix": null,
-   "route": null,
-   "seconds": 0.0
+   "refusals": 0,
+   "evidence": "47 tests",
+   "notes": null
   },
   {
-   "id": "C4_read_and_built_files_real",
-   "what": "every built test file and every non-Ignition read path exists on disk",
+   "id": "parts_named",
+   "what": "every test names the files it reads, never a whole unit without whole_why",
    "verdict": "pass",
-   "refusals": [],
-   "evidence": "60 unbuilt Ignition path(s) owed to Stage 3",
-   "smallest_fix": null,
-   "route": null,
-   "seconds": 0.0
+   "refusals": 0,
+   "evidence": "47 tests",
+   "notes": null
   },
   {
-   "id": "C5_built_offline_tests_green",
-   "what": "every built offline test runs green today",
-   "verdict": "pass",
-   "refusals": [],
-   "evidence": "1 built offline test(s) run",
-   "smallest_fix": null,
-   "route": null,
-   "seconds": 1.143
-  },
-  {
-   "id": "C6_stage3_build_owed",
-   "what": "Stage 3 build work owed for Ignition 0.1.0 (mod C#/XML, selftest_ignition.py, validation.py)",
+   "id": "owed_to_the_build",
+   "what": "every test that is not written yet is owed to the offline build",
    "verdict": "refuse",
-   "refusals": [
-    "20 specified test(s) not yet built (T_KERNEL_AND_CENSUS, sc_air_and_escape, sc_ash, sc_black, sc_blast, sc_breathing, +14 more)"
-   ],
-   "evidence": "20 test(s) specified for Stage 3",
-   "smallest_fix": "Stage 3 builds src/RimMandrake/Ignition/ and its checks, then updates test_table.json",
-   "route": "Stage 3 (the bar is sound; the build is owed)",
-   "seconds": 0.0
+   "refusals": 15,
+   "evidence": "15 new tests",
+   "notes": null
   },
   {
-   "id": "C7_game_reason_written",
-   "what": "every in-game test says why an offline test cannot decide it and why it uses its tier",
+   "id": "files_real",
+   "what": "every built test's file and reads are real",
    "verdict": "pass",
-   "refusals": [],
-   "evidence": "19 live tests",
-   "smallest_fix": null,
-   "route": null,
-   "seconds": 0.0
+   "refusals": 0,
+   "evidence": "47 tests",
+   "notes": null
   },
   {
-   "id": "C8_small_list_tiers_and_walk_stage",
-   "what": "small_list.json, live tiers, walk_stage.json, and deploy_args use composed mandrake.rm.biomes cleanly",
+   "id": "entries_written",
+   "what": "every built live test's entry is written in its file",
    "verdict": "pass",
-   "refusals": [],
-   "evidence": "tier mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor; deploy_args=['--compose', 'biomes', '--with', 'Ignition', '--with', 'GimmeSomeSlack', '--with', 'FlowWorks', '--with', 'LuminousPigment', '--with', 'HugeThings']",
-   "smallest_fix": null,
-   "route": null,
-   "seconds": 0.258
+   "refusals": 0,
+   "evidence": "24 live tests",
+   "notes": null
   },
   {
-   "id": "C9_locked_files_unchanged",
-   "what": "all locked bar files match the git blob pins in version/bars.md",
+   "id": "why_game",
+   "what": "every live test says why an offline test cannot decide its bar",
    "verdict": "pass",
-   "refusals": [],
-   "evidence": "9 pins checked",
-   "smallest_fix": null,
-   "route": null,
-   "seconds": 0.481
+   "refusals": 0,
+   "evidence": "24 live tests",
+   "notes": null
   },
   {
-   "id": "C10_scenes_wired",
-   "what": "every scene in scenes.json is in test_table.json and decides its required bars",
+   "id": "scenes_wired",
+   "what": "every acceptance scene is a test that decides the bars it is required for",
    "verdict": "pass",
-   "refusals": [],
-   "evidence": "19 scenes",
-   "smallest_fix": null,
-   "route": null,
-   "seconds": 0.0
+   "refusals": 0,
+   "evidence": "18 scenes",
+   "notes": null
   },
   {
-   "id": "C11_judge_look_scenes_valid",
-   "what": "version/judge_look_scenes.json satisfies judge_beside.live_look for every Ignition scene",
+   "id": "items_real",
+   "what": "every item a test or scene names is in the ledger",
    "verdict": "pass",
-   "refusals": [],
-   "evidence": "19 scenes",
-   "smallest_fix": null,
-   "route": null,
-   "seconds": 0.0
+   "refusals": 0,
+   "evidence": "49 items named",
+   "notes": null
   },
   {
-   "id": "C12_items_real",
-   "what": "every ledger item named by test_table.json exists in the ledger",
+   "id": "pins_current",
+   "what": "each locked file still hashes to its pin in bars.md",
    "verdict": "pass",
-   "refusals": [],
-   "evidence": "1 items: RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR",
-   "smallest_fix": null,
-   "route": null,
-   "seconds": 0.074
+   "refusals": 0,
+   "evidence": "9 pins read",
+   "notes": null
+  },
+  {
+   "id": "record_evidence",
+   "what": "every record.json impl_evidence path and item is real",
+   "verdict": "pass",
+   "refusals": 0,
+   "evidence": "0 evidence entries",
+   "notes": null
+  },
+  {
+   "id": "offline_green",
+   "what": "every built offline test passes today",
+   "verdict": "refuse",
+   "refusals": 1,
+   "evidence": "14 built offline tests, 7 commands run",
+   "notes": null
   }
- ]
+ ],
+ "runs": {
+  "python3 -m unittest discover -s design/specs/2026-12-01-ignition-engine-proof/sim -q": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 0.9,
+   "last": "OK"
+  },
+  "python3 src/RimMandrake/Ignition/selftest_ignition.py": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 34.4,
+   "last": "IGNITION_SELFTEST: PASS (11/11 checks passed)"
+  },
+  "python3 src/RimMandrake/Ignition/selftest_ignition_scenes.py": {
+   "result": "FAIL",
+   "rc": 1,
+   "seconds": 1.7,
+   "last": "FAIL  sc_ash_storm: live test in test_table.json has no scenes.json entry"
+  },
+  "python3 src/RimMandrake/Ignition/selftest_ignition.py --only black": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 1.7,
+   "last": "PASS [csharp_kernels:black]: IGNITION_KERNELS (black): PASS (10/10 passed, 0 failed)"
+  },
+  "python3 src/RimMandrake/Ignition/selftest_ignition.py --only embers": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 2.2,
+   "last": "PASS [csharp_kernels:embers]: IGNITION_KERNELS (embers): PASS (8/8 passed, 0 failed)"
+  },
+  "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 1.7,
+   "last": "PASS [csharp_kernels:game_rules]: IGNITION_KERNELS (game_rules): PASS (46/46 passed, 0 failed)"
+  },
+  "python3 src/RimMandrake/Ignition/selftest_ignition.py --only plumes": {
+   "result": "PASS",
+   "rc": 0,
+   "seconds": 2.1,
+   "last": "PASS [csharp_kernels:plumes]: IGNITION_KERNELS (plumes): PASS (6/6 passed, 0 failed)"
+  }
+ }
 }
