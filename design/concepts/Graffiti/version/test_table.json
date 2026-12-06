@@ -2121,7 +2121,7 @@
  "bars": [
   {
    "id": "inv_mark_on_wall",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
@@ -2139,7 +2139,7 @@
   },
   {
    "id": "inv_mark_art_set",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
@@ -2158,7 +2158,7 @@
   },
   {
    "id": "inv_beauty_and_craft",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
@@ -2180,7 +2180,7 @@
   },
   {
    "id": "inv_ideo_sigils",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
@@ -2201,7 +2201,7 @@
   },
   {
    "id": "inv_spree",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
@@ -2219,7 +2219,7 @@
   },
   {
    "id": "inv_joy_and_idle_tag",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
@@ -2234,7 +2234,7 @@
   },
   {
    "id": "inv_player_orders",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
@@ -2249,7 +2249,7 @@
   },
   {
    "id": "inv_viewer_mood",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
@@ -2268,7 +2268,7 @@
   },
   {
    "id": "inv_social_layer",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
@@ -2290,7 +2290,7 @@
   },
   {
    "id": "inv_visitors",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
@@ -2305,7 +2305,7 @@
   },
   {
    "id": "inv_raid_marks",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
@@ -2327,7 +2327,7 @@
   },
   {
    "id": "inv_breach_bias",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
@@ -2344,7 +2344,7 @@
   },
   {
    "id": "inv_scrub_protection",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
@@ -2361,7 +2361,7 @@
   },
   {
    "id": "inv_temperament",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
@@ -2376,7 +2376,7 @@
   },
   {
    "id": "inv_wall_loss",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
@@ -2391,7 +2391,7 @@
   },
   {
    "id": "inv_settings",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
@@ -2412,7 +2412,7 @@
   },
   {
    "id": "inv_standalone",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
@@ -2430,7 +2430,7 @@
   },
   {
    "id": "inv_raider_future_marks",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
@@ -2445,7 +2445,7 @@
   },
   {
    "id": "inv_weathering",
-   "source": "record",
+   "source": "record.json",
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
@@ -2463,7 +2463,7 @@
   },
   {
    "id": "mark_appears",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "live_minimal",
    "proves_at": "6",
    "decides": [
@@ -2483,7 +2483,7 @@
   },
   {
    "id": "reads_at_play_zoom",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "live_minimal",
    "proves_at": "6",
    "decides": [
@@ -2501,7 +2501,7 @@
   },
   {
    "id": "sits_on_wall",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "live_minimal",
    "proves_at": "6",
    "decides": [
@@ -2518,7 +2518,7 @@
   },
   {
    "id": "marks_various",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "live_minimal",
    "proves_at": "6",
    "decides": [
@@ -2536,7 +2536,7 @@
   },
   {
    "id": "ideo_sigil",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "live_minimal",
    "proves_at": "6",
    "decides": [
@@ -2555,7 +2555,7 @@
   },
   {
    "id": "punk_register",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "live_minimal",
    "proves_at": "6",
    "decides": [
@@ -2572,7 +2572,7 @@
   },
   {
    "id": "no_english",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "live_minimal",
    "proves_at": "6",
    "decides": [
@@ -2590,7 +2590,7 @@
   },
   {
    "id": "not_dirt",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "live_minimal",
    "proves_at": "6",
    "decides": [
@@ -2607,7 +2607,7 @@
   },
   {
    "id": "ugliness_visible",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "live_minimal",
    "proves_at": "6",
    "decides": [
@@ -2630,7 +2630,7 @@
   },
   {
    "id": "art_skill",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "live_minimal",
    "proves_at": "6",
    "decides": [
@@ -2648,7 +2648,7 @@
   },
   {
    "id": "own_fun",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "live_minimal",
    "proves_at": "6",
    "decides": [
@@ -2663,7 +2663,7 @@
   },
   {
    "id": "rereads_daily",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "live_minimal",
    "proves_at": "6",
    "decides": [
@@ -2680,7 +2680,7 @@
   },
   {
    "id": "mockery",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "live_minimal",
    "proves_at": "6",
    "decides": [
@@ -2700,7 +2700,7 @@
   },
   {
    "id": "tribute_memorial",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "live_minimal",
    "proves_at": "6",
    "decides": [
@@ -2717,7 +2717,7 @@
   },
   {
    "id": "answer_wall",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "live_minimal",
    "proves_at": "6",
    "decides": [
@@ -2732,7 +2732,7 @@
   },
   {
    "id": "scrub_protection",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "live_minimal",
    "proves_at": "6",
    "decides": [
@@ -2749,7 +2749,7 @@
   },
   {
    "id": "player_orders",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "live_minimal",
    "proves_at": "6",
    "decides": [
@@ -2764,7 +2764,7 @@
   },
   {
    "id": "raid_mark_troubles",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "live_minimal",
    "proves_at": "6",
    "decides": [
@@ -2789,7 +2789,7 @@
   },
   {
    "id": "going_over",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "live_minimal",
    "proves_at": "6",
    "decides": [
@@ -2804,7 +2804,7 @@
   },
   {
    "id": "raider_pressure",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "live_minimal",
    "proves_at": "6",
    "decides": [
@@ -2819,7 +2819,7 @@
   },
   {
    "id": "visitors",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "live_minimal",
    "proves_at": "6",
    "decides": [
@@ -2836,7 +2836,7 @@
   },
   {
    "id": "fights_reasons",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "live_minimal",
    "proves_at": "6",
    "decides": [
@@ -2851,7 +2851,7 @@
   },
   {
    "id": "temperament",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "live_minimal",
    "proves_at": "6",
    "decides": [
@@ -2866,7 +2866,7 @@
   },
   {
    "id": "stands_alone_settings",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "live_minimal",
    "proves_at": "6",
    "decides": [
@@ -2887,7 +2887,7 @@
   },
   {
    "id": "stories_not_tax",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "live_full",
    "proves_at": "6",
    "decides": [
@@ -2910,7 +2910,7 @@
   },
   {
    "id": "paint_dies_with_wall",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "live_minimal",
    "proves_at": "6",
    "decides": [
@@ -2925,7 +2925,7 @@
   },
   {
    "id": "weathering_bounds_marks",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "offline",
    "proves_at": "6",
    "decides": [
@@ -2943,7 +2943,7 @@
   },
   {
    "id": "walk_lived_in",
-   "source": "tree",
+   "source": "tree.json",
    "kind": "live_full",
    "proves_at": "6",
    "decides": [
