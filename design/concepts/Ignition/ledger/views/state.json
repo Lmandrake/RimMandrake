@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "400441119a206f15d65bc14d93f5d5b743925601d3720361e5c72764bef83fc7",
+  "body_sha256": "9df74135e9f100a2d47c59b31ff1dc3c1b4643868abb54a009c81d008aded8fe",
   "reducer": 1,
   "shards": {
    "BACKFILL": 56743,
@@ -19,7 +19,8 @@
    "HOLDER.run-1796485351": 1070,
    "HOLDER.run-1796551533": 2007,
    "HOLDER.run-1796560662": 802,
-   "HOLDER.run-1796562181": 742
+   "HOLDER.run-1796562181": 742,
+   "HOLDER.run-1796583631": 959
   }
  },
  "state": {
@@ -279,11 +280,11 @@
   },
   "causes": {},
   "checkpoint": {
-   "by": "HOLDER.run-1796562181",
-   "done": "steward triage: WRONG KIND OF WORK. Census rerun at cc14bd1649: FAIL 5 of 8; the 3 open rows are Pyrelands 0.3.0 handoff rows in its own test table. The tick dry forecast moves Pyrelands from preflight to offline build now",
-   "next": "when Pyrelands 0.3.0 lands its handoff, rerun T_HANDOFF_CENSUS_OFFLINE and record its red-seen",
-   "ruled_out": "STOPPED EARLY, PIPELINE DEFECT, TOO BIG: the census is a correct red that no Ignition builder can clear",
-   "ts": "2026-12-06T13:14:39Z"
+   "by": "HOLDER.run-1796583631",
+   "done": "each_effect_once runnable at 4c197119ae: census PASS 8 of 8 after Pyrelands 0.3.0 handoff; red-seen on planted fault (FAIL 7 of 8); certificate OK; table remade, 0 of 27 bars not runnable",
+   "next": "let the Dispatch tick autoexit Ignition 0.2.0 to blind_challenge",
+   "ruled_out": "STOPPED EARLY, PIPELINE DEFECT: the bar waited on Pyrelands (WRONG KIND OF WORK), now a filled record gap",
+   "ts": "2026-12-06T19:13:09Z"
   },
   "decisions": {
    "finding:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER": {
@@ -375,7 +376,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 254,
+  "events": 256,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -716,7 +717,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-06T19:01:52Z",
+   "last": "2026-12-06T19:13:09Z",
    "lease": "run-1796583631",
    "released": false,
    "token": 21
@@ -755,7 +756,8 @@
    "HOLDER.run-1796485351",
    "HOLDER.run-1796551533",
    "HOLDER.run-1796560662",
-   "HOLDER.run-1796562181"
+   "HOLDER.run-1796562181",
+   "HOLDER.run-1796583631"
   ],
   "spend_tokens": 0,
   "spend_usd": 0.0,
