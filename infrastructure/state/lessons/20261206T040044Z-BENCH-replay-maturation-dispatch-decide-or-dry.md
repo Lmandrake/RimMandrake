@@ -1,0 +1,3 @@
+A replay of maturation_dispatch.decide() or a dry _tick that lifts a stop does not prove that the applying tick lifts it: on 2026-12-05 19:32:56 PST the applying tick kept WreckedMachines' rename stop and launched a second opus steward, while three replays on the same code and state lifted it. The tick keeps only the latest state.json and the decision word in ticks.jsonl, so its inputs are lost. When a fix must lift a live stop, file its road-back items too (or watch the next applying tick) instead of trusting the replay alone.
+item: RIMMANDRAKE_TRIAGE_WRECKEDMACHINES_BUILDER_RESOLVED_RUN_TWO
+home: skills/using-rimflow or design/specs maturation dispatch boundary
