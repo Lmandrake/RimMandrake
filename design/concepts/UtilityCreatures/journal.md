@@ -11,8 +11,8 @@ Admission does not move it past intake.
 
 ## The mod as it stands
 
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 5:57 AM PST).
-- **Stage now:** Stage 2, preflight, since 2026-12-06 5:57 AM PST (`version/stage_record.json`).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 7:37 AM PST).
+- **Stage now:** Stage 3, offline build, since 2026-12-06 7:37 AM PST (`version/stage_record.json`).
 - **Mod:** `src/RimMandrake/UtilityCreatures` (proposed: mandrake.rm.utilitycreatures, namespace
   RimMandrake.UtilityCreatures, prefix RM_). The folder does not exist yet.
 - **Design Version:** 0.1.0, open (`version/VERSION.json`). No locked design. His answers so far and the open points:
@@ -53,5 +53,14 @@ Admission does not move it past intake.
 - Checks passed: order, by, version, hold, locked.
 - Program exit: True
 - Was, "Stage now": - **Stage now:** Stage 1, the Designer, since 2026-12-06 5:57 AM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 5:57 AM PST).
+- Record: `version/stage_record.json`.
+
+### 2026-12-06 7:37 AM PST, stage change: Preflight (Stage 2) to Offline build (Stage 3) (by RUNNER)
+
+- Why: preflight routes all 13 remaining refusals to offline build
+- Checks passed: order, by, version, hold, preflight_record.
+- Program exit: True
+- Was, "Stage now": - **Stage now:** Stage 2, preflight, since 2026-12-06 5:57 AM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 5:57 AM PST).
 - Record: `version/stage_record.json`.
