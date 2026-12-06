@@ -220,7 +220,8 @@ def t_a_copy_wing_leaves_the_plate_whole(t: Path) -> list[str]:
     """A folded wing that hides the body (Krizzak, whose static paints no abdomen under it): with `"copy": true` the
     moving wing is a copy and the master's wing stays in the plate, so a lifted wing uncovers nothing. A copy wing still
     claims its pixels from a later wing; without `copy` the wing leaves the plate as before (the planted contrast)."""
-    m = np.asarray(bellied())
+    m = np.array(bellied())
+    m[0, 0] = (12, 34, 56, 0)
     wing = dict(BELLY_CFG["wings"][0], copy=True)
     later = {"poly": [[0, 20], [60, 20], [60, 110], [0, 110]], "hinge": [58, 40], "sign": 1, "poses": [[0, 1, 1.0]] * N}
     plate, wings = FC.split(m, dict(BELLY_CFG, wings=[wing, later]))

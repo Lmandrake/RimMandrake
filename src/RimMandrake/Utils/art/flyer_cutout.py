@@ -238,6 +238,8 @@ def split(master: np.ndarray, fc: dict) -> tuple[np.ndarray, list[np.ndarray]]:
         if not wg.get("copy"):            # `"copy": true`: the master's wing stays in the plate, a copy moves (a folded
             used |= m                     # wing hiding a body the static never painted: nothing is uncovered)
         wings.append(np.where(m[..., None], master, 0).astype(np.uint8))
+    if any(wg.get("copy") for wg in fc["wings"]) and not used.any():
+        return master.copy(), wings
     # SEAM: the plate keeps the master's pixels for SEAM px into each wing cut, so a turned wing's resampled edge
     # never shows a see-through line along the cut (the overlap is master pixels, drawn under or over the wing)
     keep = ~used & (master[..., 3] > 0)
