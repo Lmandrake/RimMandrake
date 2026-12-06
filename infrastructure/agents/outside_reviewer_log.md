@@ -2687,3 +2687,80 @@ Outcome: CLEAN
 - what: Read all 9 unread pipeline files whole against their pages and covering tests (`boundary_check.py`: 7/7 on `2026-11-25-road-back-holds-stage-exit`, 115/115 on `2026-12-01-stages-are-report-cards`, 9/9 on `2026-12-06-mod-build-provider`, 31/31 on `2026-11-29-one-control-store`). Ran `selftest_maturation_road_back_hold.py` (`PASS (0 failed)`), `selftest_mod_build_provider.py` (`PASS`), `selftest_control_settings.py` (`PASS`), `failure_counter_lint.py` (`81 listed counter(s), OK`), `selftest_shared_lists.py` (`PASS`), and `selftest_report_cards.py` (`PASS: 0 failed`, including new `a-refusal-still-malformed-after-the-reask-is-set-aside`). No problems found. Marked all 9 files clean; census now reads `RESULT: 0 left of 2197 matched` (RC=0).
 - landed: main (with this log entry)
 - machine: nothing
+
+## DEF_AUDIT Pyrelands   Sun Dec  6 05:11 PST 2026
+- files: 44 XML files under src/RimMandrake/Pyrelands/ (re-audited after `a497093f073`, `Patches/RM_Pyrelands_NativesSlowThirst.xml` updated to `FlowWorks: Earth & Water`)
+- result: AUDIT 0
+- what: Re-audited all 44 XML files of `Pyrelands` against `src/` and RimWorld `Data/`. Found 0 faults across all four checks (`RM_Pyrelands` has `<animalDensity>`, 0 top-level `MayRequire`, `validate_patch.py` 0 errors across 7 patch files, all 16 defNames in `RM_Pyrelands_NativesSlowThirst.xml` resolve in `src/`, 0 undeclared defNames), leaving `infrastructure/agents/outside_review/def_audit/Pyrelands.md` on `main` unchanged (`read: 44 XML files; findings: 0; could not look: 0`).
+- landed: main (with this log entry)
+- machine: nothing
+
+## DEF_AUDIT FlowWorks   Sun Dec  6 05:12 PST 2026
+- files: 132 XML files under src/RimMandrake/FlowWorks/ (re-audited after `f9557194971`, `0bc26961004`, `a85c4a742ba`, `d712febec11`: `About/About.xml`, `Patches/FlowWorks_OrdersPatch.xml`, `Defs/Machinery/RM_LiquidLogistics.xml`)
+- result: AUDIT 0
+- what: Re-audited all 132 XML files of `FlowWorks` (`FlowWorks: Earth & Water`) against `src/` and RimWorld `Data/`. Verified newly added `RM_BuriedPipe` and `RM_PoolIntake` defs, updated `FlowWorks_OrdersPatch.xml`, and `validate_patch.py` (0 errors). Found 0 faults across all four checks, leaving `infrastructure/agents/outside_review/def_audit/FlowWorks.md` on `main` unchanged (`read: 132 XML files; findings: 0; could not look: 2`).
+- landed: main (with this log entry)
+- machine: nothing
+
+## DEF_AUDIT ExplosiveKnockback   Sun Dec  6 05:13 PST 2026
+- files: 7 XML files under src/RimMandrake/ExplosiveKnockback/ (re-audited after `c3b9c8eb8c8`: updated `RM_KnockbackBlast_Flecks.xml`, removed `RM_KnockbackSoot.xml` and `RM_KnockbackSoot_Charred.xml`)
+- result: AUDIT 0
+- what: Audited all 7 XML files of `ExplosiveKnockback` against `src/` and RimWorld `Data/`. Found 0 faults across all four checks (`validate_patch.py` 0 errors across both patch files and all 4 def files; all 7 patch xpaths and all `ParentName`s resolve). Wrote `infrastructure/agents/outside_review/def_audit/ExplosiveKnockback.md` (`read: 7 XML files; findings: 0; could not look: 0`).
+- landed: branch outside-review/DEF_AUDIT_ExplosiveKnockback
+- machine: nothing
+
+## DEF_AUDIT Ignition   Sun Dec  6 05:15 PST 2026
+- files: 15 XML files under src/RimMandrake/Ignition/ (re-audited after `9a4afd78421`, `63f12e6ac7e`, `fd2b48df34c`, `4e7d6bdabbd`: 6 new 0.2.0 XML files including `Patches/RM_Ignition_StepAwayFromFire.xml`, plus updated `RM_IgnitionFixtures.xml` and `RM_Ignition_Jobs.xml`)
+- result: AUDIT 0
+- what: Audited all 15 XML files of `Ignition` against `src/` and RimWorld `Data/`. Found 0 faults across all four checks (`validate_patch.py` 0 errors on `RM_Ignition_StepAwayFromFire.xml` and all 13 def files; `HumanlikeConstant` xpath resolves hit=1; all `ParentName`s and `RM_` defNames resolve). Updated `infrastructure/agents/outside_review/def_audit/Ignition.md` (`read: 15 XML files; findings: 0; could not look: 0`).
+- landed: branch outside-review/DEF_AUDIT_Ignition
+- machine: nothing
+
+## DEF_AUDIT TerminalBiomes   Sun Dec  6 05:16 PST 2026
+- files: 134 XML files under src/RimMandrake/TerminalBiomes/ (re-audited after `a497093f073`, `Patches/RM_ScaldWater_LiquidHeat.xml` updated to `FlowWorks: Earth & Water`)
+- result: AUDIT 0
+- what: Audited all 134 XML files of `TerminalBiomes` against `src/` and RimWorld `Data/`. Found 0 faults across all four checks (all 5 non-abstract BiomeDefs set `animalDensity`; `validate_patch.py` 0 errors across 11 patch files; all 6 `RM_ScaldWater*` targets resolve; composed-member `MayRequire` in `RM_TwilightSea.xml:52` is rewritten at deploy time by `biomes_compose.stage_rewritten`). Wrote `infrastructure/agents/outside_review/def_audit/TerminalBiomes.md` (`read: 134 XML files; findings: 0; could not look: 0`).
+- landed: branch outside-review/DEF_AUDIT_TerminalBiomes
+- machine: nothing
+
+## DEF_AUDIT UtinniPatches   Sun Dec  6 05:18 PST 2026
+- files: 309 XML files under src/RimUtinni/UtinniPatches/ (re-audited after `60ab38e4b40` deleted `RUT_FleetFlier.xml` / updated `FaunaNorm_Law3_Damage.xml` and `FaunaNorm_Law5_Tolerance.xml`, and `a497093f073` updated `FlowWorks_SubsurfaceLiquid_Ashkarr.xml` and `ManyWaters_RiverSteam_Ashkarr.xml`)
+- result: AUDIT 2
+- what: Re-audited all 309 XML files of `UtinniPatches` against `src/` and RimWorld `Data/`. Verified 0 lingering `RUT_FleetFlier` XML def/patch references and `validate_patch.py` 0 errors on both FlowWorks patches. The 2 prior findings (`RotDecayHarvest_LivingProduce.xml:31` and `other: findmod-uses-packageid` on `ClimbingGear_JawaFactions.xml:19`) remain unchanged. Updated `infrastructure/agents/outside_review/def_audit/UtinniPatches.md` (`read: 309 XML files; findings: 2; could not look: 35`).
+- landed: branch outside-review/DEF_AUDIT_UtinniPatches
+- machine: nothing
+
+## DEF_AUDIT Wastes   Sun Dec  6 05:19 PST 2026
+- files: 42 XML files under src/RimMandrake/Wastes/ (re-audited after `645165a0b27`, `Defs/ThingDefs_Races/RM_Grimewing.xml`)
+- result: AUDIT 0
+- what: Audited all 42 XML files of `Wastes` against `src/` and RimWorld `Data/`. Found 0 faults across all four checks (`RM_Wastes` sets `animalDensity=0.1`; `validate_patch.py` 0 errors across 4 patch files; all xpaths, `ParentName`s, and `RM_` defNames resolve, including patch-added `RM_Dunes_WastesAsh`). Wrote `infrastructure/agents/outside_review/def_audit/Wastes.md` (`read: 42 XML files; findings: 0; could not look: 0`).
+- landed: branch outside-review/DEF_AUDIT_Wastes
+- machine: nothing
+
+## DEF_AUDIT WreckedMachines   Sun Dec  6 05:20 PST 2026
+- files: 68 XML files under src/RimMandrake/WreckedMachines/ (re-audited after `a497093f073`, `Patches/WreckedMachines_DistillationModule.xml` updated to `FlowWorks: Earth & Water`)
+- result: AUDIT 0
+- what: Re-audited all 68 XML files of `WreckedMachines` against `src/` and RimWorld `Data/`. Found 0 faults across all four checks (`validate_patch.py` 0 errors across all 3 patch files; `WreckedMachines_DistillationModule.xml` matches `FlowWorks: Earth & Water` and `Defs`), leaving `infrastructure/agents/outside_review/def_audit/WreckedMachines.md` on `main` unchanged (`read: 68 XML files; findings: 0; could not look: 0`).
+- landed: main (with this log entry)
+- machine: nothing
+
+## DEF_AUDIT Droidworks   Sun Dec  6 05:20 PST 2026
+- files: 49 XML files under src/RimStarWars/Droidworks/ (re-audited after `a497093f073`, `Patches/FlowWorks_DroidsDigDeep.xml` updated to `FlowWorks: Earth & Water`)
+- result: AUDIT 0
+- what: Audited all 49 XML files of `Droidworks` against `src/` and RimWorld `Data/`. Found 0 faults across all four checks (`validate_patch.py` 0 errors across all 6 patch files; `FlowWorks_DroidsDigDeep.xml` matches `FlowWorks: Earth & Water` and `RSW_DW_FleshType_Droid`). Wrote `infrastructure/agents/outside_review/def_audit/Droidworks.md` (`read: 49 XML files; findings: 0; could not look: 1`, for third-party `BTD_DroidDistressCall`).
+- landed: branch outside-review/DEF_AUDIT_Droidworks
+- machine: nothing
+
+## DEF_AUDIT MandrakePatches   Sun Dec  6 05:21 PST 2026
+- files: 8 XML files under src/RimMandrake/MandrakePatches/ (re-audited after `dbb3ca19ed5`, deleted `Defs/JobDefs/RM_Patches_JobDefs.xml`)
+- result: AUDIT 0
+- what: Audited all 8 XML files of `MandrakePatches` against `src/` and RimWorld `Data/`. Found 0 faults across all four checks (`validate_patch.py` 0 errors across all 7 patch files; vanilla targets resolve). Wrote `infrastructure/agents/outside_review/def_audit/MandrakePatches.md` (`read: 8 XML files; findings: 0; could not look: 5`, for 5 third-party mod patches).
+- landed: branch outside-review/DEF_AUDIT_MandrakePatches
+- machine: nothing
+
+## SCAN_UNREAD_PIPELINE 5 updated pipeline files   Sun Dec  6 05:23:54 PST 2026
+- files: design/specs/2026-12-01-stages-are-report-cards/boundary.md, design/specs/2026-12-05-preflight-one-program/boundary.md, design/specs/2026-12-06-mod-build-provider/boundary.md, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_mod_build_provider.py.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_preflight.py.json
+- result: CLEAN
+- what: Read all 5 newly updated pipeline files whole against their pages and covering tests (`boundary_check.py`: 116/116 on `2026-12-01-stages-are-report-cards` including new `a-cited-folder-is-read-as-the-given-files-in-it` and `form_notes`, 10/10 on `2026-12-05-preflight-one-program` including `a-legacy-ledger-item-passes`, 10/10 on `2026-12-06-mod-build-provider` including `ignition-one-bars-launch-paths-obey-build-provider`). Ran `selftest_preflight.py`, `selftest_mod_build_provider.py`, `selftest_shared_lists.py`, and `selftest_report_cards.py` (`PASS: 0 failed`). No problems found. Marked all 5 files clean; census now reads `RESULT: 0 left of 2197 matched` (RC=0).
+- landed: main (with this log entry)
+- machine: nothing
