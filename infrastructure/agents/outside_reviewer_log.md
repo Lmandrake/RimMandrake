@@ -3034,3 +3034,9 @@ Outcome: CLEAN
 - what: Read all five files whole against their pages and code. Verified `build_mod` routing, `never_started` hand-backs, `MATURATION_BUILD_PREFIX` skipping, and fixture-repo texture search. `boundary_check.py` passed 25/25, 40/40, 11/11, and 25/25. `selftest_whole_jobs.py` (25/25), `selftest_mod_build_provider.py` (0 failures), `selftest_gemini_worker.py` (47/47), and `selftest_launch_wait_and_deploy.py` (0 failed) all passed. Marked all five files clean. Census reads `RESULT: 0 left of 2197 matched` (RC=0).
 - landed: main (with this log entry)
 - machine: nothing
+
+
+## RIMMANDRAKE_PROVE_EXPLOSIVEKNOCKBACK_T_RED_SEEN_OWED_RUN_THREE   2026-12-06 10:49 PST
+- result: HANDED BACK
+- why: no outcome check on marked ticket
+- machine: MT-515497
