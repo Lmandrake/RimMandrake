@@ -36,6 +36,7 @@ boundary.md; tests selftest_maturation_convergence_asks.py.
 """
 
 import argparse
+import datetime as dt
 import json
 import os
 import re
@@ -94,6 +95,60 @@ def _unm(n, why, **kw):
     return r
 
 
+def _epoch(v):
+    """ISO time or epoch -> float epoch, or None."""
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        return float(v)
+    if not isinstance(v, str) or not v.strip():
+        return None
+    t = None
+    try:
+        t = dt.datetime.fromisoformat(v.strip().replace("Z", "+00:00"))
+    except ValueError:
+        t = None
+    if t is None:
+        return None
+    return (t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc)).timestamp()
+
+
+def _is_version(v):
+    return isinstance(v, str) and bool(v.strip()) and v.strip().upper() != UNM
+
+
+def _version_cutoff(d):
+    """-> (version, opened_at) when version/stage_record.json records a version opened from a previous version,
+    else (version or None, None)."""
+    rec, _ = _json(os.path.join(d, "version", "stage_record.json"))
+    if not isinstance(rec, dict):
+        return None, None
+    ver = rec.get("version") if _is_version(rec.get("version")) else None
+    seeded = rec.get("seeded")
+    if isinstance(seeded, dict) and _is_version(seeded.get("from_version")) and seeded.get("from_version") != ver:
+        opened = _epoch(seeded.get("at"))
+        if opened is not None:
+            return ver, opened
+    moves = rec.get("moves")
+    if isinstance(moves, list):
+        for m in reversed(moves):
+            if (isinstance(m, dict) and _is_version(m.get("version_from"))
+                    and (ver is None or m.get("version_to") == ver)
+                    and m.get("version_from") != m.get("version_to")):
+                opened = _epoch(m.get("at"))
+                if opened is not None:
+                    return ver, opened
+    return ver, None
+
+
+def _from_past_version(at_val, round_ver, cur_ver, opened_at):
+    if cur_ver is not None and _is_version(round_ver) and round_ver != cur_ver:
+        return True
+    if opened_at is not None:
+        ts = _epoch(at_val)
+        if ts is not None and ts < opened_at:
+            return True
+    return False
+
+
 # Stage 3: coverage judge rounds
 
 def stage3(d):
@@ -105,19 +160,28 @@ def stage3(d):
     recorded = st.get("coverage_rounds") or []
     if not isinstance(recorded, list):
         return [], "coverage_rounds is not a list"
-    known = {r.get("judge") for r in recorded if isinstance(r, dict)}
+    cur_ver, opened_at = _version_cutoff(d)
+    current_recorded = [r for r in recorded if not (
+        isinstance(r, dict) and _from_past_version(r.get("at"), r.get("version"), cur_ver, opened_at))]
+    known = {r.get("judge") for r in current_recorded if isinstance(r, dict)}
     legacy = {}
+    legacy_dropped = False
     charges = (st.get("budget") or {}).get("charges") if isinstance(st.get("budget"), dict) else None
     for c in charges if isinstance(charges, list) else []:
         ref = c.get("ref") if isinstance(c, dict) else None
         if isinstance(ref, str) and ref.startswith(JUDGE_PREFIX) and ref not in known and ref not in legacy:
+            if _from_past_version(c.get("at"), c.get("version"), cur_ver, opened_at):
+                legacy_dropped = True
+                continue
             legacy[ref] = str(c.get("at") or "")
     claims = {}
     fx, _ = _json(os.path.join(d, "coverage_fixes.json"))
     if isinstance(fx, dict) and isinstance(fx.get("claims"), list):
         claims[fx.get("against")] = len(fx["claims"])
     out = [{"judge": ref, "at": at, "legacy": True} for ref, at in sorted(legacy.items(), key=lambda kv: kv[1])]
-    out += list(recorded)
+    out += current_recorded
+    if not out and (recorded or legacy_dropped) and cur_ver is not None:
+        return [], "no round in version %s" % cur_ver
     rows, prev = [], None
     for i, r in enumerate(out, 1):
         if not isinstance(r, dict):

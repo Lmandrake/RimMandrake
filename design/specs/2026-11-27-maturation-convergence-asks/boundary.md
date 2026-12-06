@@ -37,5 +37,9 @@ RIMMANDRAKE_HUSH_DIVERGING_ASKS_ON_PASSED_AND_HELD_MODS (the hush).
 - **the-tick-reading-carries-the-asks.** `annotate_reading(root, rd)` puts `convergence` in `rd` and appends each line
   to `rd["needs_conductor"]`, after any lines already there. When the reading fails, `rd` gets `convergence_error`
   and keeps everything else.
+- **a-past-version-asks-nothing.** When `version/stage_record.json` records a version opened from a previous version
+  (`seeded.from_version` or a `moves` version transition with a timestamp), Stage 3 ignores `stage.json` rounds and
+  legacy judge charges from before that opening (or tagged with another version), so a past version's diverging rounds
+  give no Needs Conductor ask. Rounds recorded after the current version opened are counted as usual.
 
 Later lists beside this page: `polish.md` and `next_version.md` (none yet).

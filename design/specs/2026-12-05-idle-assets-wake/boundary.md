@@ -30,6 +30,7 @@ The check reads the sources behind `./now`, `list_dispatch.py status`, `./acct s
 | `pauses` | the game-work pause and the code review pause (`list_dispatch._game_pause_setting`, `_pause_setting`) |
 | `account` | the lane's account gate (`list_dispatch.account_gate`: the switching plan's drain, then the account pick) |
 | `assets` | the machines block of the lane reading (load against each line) and the free games (`game_lock.query_all`) |
+| `whole_jobs` | live whole-job runs on Archmagi and SteveDesktop (`whole_jobs.fleet_runs`: `rm-gemini-job-*` and `rm-codex-job-*`, whose `item.txt` names the ticket) |
 
 ## The finding kinds
 
@@ -42,7 +43,10 @@ A finding is one line. It names the idle thing, the work that waits, and the sma
 - `off_end_holds`: a switch of the control layer whose end condition reads true. The Maturation tick lifts such an off
   (`pipe_off_end.sweep`), so a finding that stands for two readings says that the lift did not happen.
 - `off_ready`: a switch of the control layer on a mod, with no end condition of its own, while the mod's newest readiness
-  list reads READY.
+  list reads READY and no live whole-job run (`rm-gemini-job-*` or `rm-codex-job-*`) holds an open build ticket of that
+  mod. When no such run is live and the off was for a move to another provider (Gemini or Codex), the smallest act names
+  sending the build to that provider (`work_router.py send ... --provider <provider>`), not `./pipe on`. When the
+  whole-job runs cannot be read, the finding stays and says `UNMEASURED`.
 - `needs_conductor`: a mod that the Maturation tick reads as brought to the Conductor (`needs_conductor`), for example a
   blind round that ended not met.
 - `pause_work_ended`: the game-work pause or the code review pause is on, and every ledger item that it waits on is
@@ -100,6 +104,14 @@ A finding is one line. It names the idle thing, the work that waits, and the sma
 - **restart-wake-shows-the-findings.** `seat_restart.py wake` prints one line: the findings of the last reading, or
   `nothing found`, or `could not look`, with the time of that reading, and `STALE` when the reading is older than one
   hour.
+- **a-live-whole-job-silences-off-ready.** An off mod whose open build ticket is held by a live `rm-gemini-job-*` or
+  `rm-codex-job-*` whole-job run gives no `off_ready` finding. A finished run, an unrelated pipeline run, or a run on a
+  closed build ticket does not silence it. When no live run holds the build ticket and the off moved the build to another
+  provider, the smallest act names sending the build to that provider, not `./pipe on`. A reading that could not look
+  at the runs keeps the finding and says `UNMEASURED`.
+- **a-past-version-convergence-gives-no-finding.** A convergence reading whose Stage 3 rounds are from a past version
+  (before the current version opened in `version/stage_record.json`) gives no `needs_conductor` finding. A current-version
+  diverging reading still produces a finding keyed to the mod name, and an owner hold on that mod silences it.
 
 ## LIMITS
 

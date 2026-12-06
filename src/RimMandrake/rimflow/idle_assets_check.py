@@ -40,6 +40,13 @@ PAUSES = (("game", "game-work", r"game[- ]work",
            'python3 src/RimMandrake/rimflow/list_dispatch.py pause off --why "<the item it waited on closed>"'))
 CITED = re.compile(r"(?<![A-Za-z0-9_])[A-Z][A-Z0-9_]{7,}(?![A-Za-z0-9_])")
 ADVANCE = re.compile(r"maturation\.py advance \S+ --to \S+ --conductor-decision \"[^\"]*\"")
+WHOLE_JOB_UNIT = re.compile(r"rm-(codex|gemini)-job-[A-Za-z0-9_.-]+")
+PROVIDER_MOVE = re.compile(
+    r"\b(?:moves?|moved|moving|shifts?|shifted|shifting|goes|going|runs?|running|builds?|building|"
+    r"sent|send|sending|handed|routed|switched)\b[^.;\n]{0,40}?\b(?:to|on|onto)\s+(gemini|codex)\b",
+    re.I,
+)
+CONV_LINE = re.compile(r"^([A-Za-z0-9_]+)\s+Stage\s+(3|4\+5|6)\s+\([^)]+\)\s+DIVERGING\b")
 
 
 class Blind(object):
@@ -139,6 +146,131 @@ def _end_of(row):
     return POE._end_of(row)
 
 
+def _spaced_mod(mod):
+    return re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", str(mod or ""))
+
+
+def _moved_provider(row):
+    """-> 'gemini' or 'codex' when a control switch moved the mod's build to that provider, else None."""
+    extra_raw = row.get("extra")
+    extra = None
+    if isinstance(extra_raw, dict):
+        extra = extra_raw
+    elif isinstance(extra_raw, str) and extra_raw.strip().startswith("{"):
+        try:
+            parsed = json.loads(extra_raw)
+            if isinstance(parsed, dict):
+                extra = parsed
+        except ValueError:
+            extra = None
+    if isinstance(extra, dict):
+        prov = str(extra.get("provider") or "").strip().lower()
+        if prov in ("gemini", "codex"):
+            return prov
+    text = " ".join(str(x) for x in (row.get("why"), row.get("said")) if x)
+    m = PROVIDER_MOVE.search(text)
+    return m.group(1).lower() if m else None
+
+
+def _ticket_is_mod_build(iid, it, mod):
+    """True when ticket `iid` (with optional ledger item `it`) is open build work for `mod`."""
+    if not iid or not mod:
+        return False
+    if it is not None:
+        if not getattr(it, "open", True):
+            return False
+        home = getattr(it, "home", None)
+        if isinstance(home, dict) and isinstance(home.get("home"), str):
+            h = home["home"]
+            if h.startswith("mod:"):
+                return h[4:].lower() == mod.lower() and home.get("group") != "art"
+            if h != "unplaced":
+                return False
+    toks = [t for t in re.split(r"[^A-Za-z0-9]+", str(iid).upper()) if t]
+    m_up = re.sub(r"[^A-Za-z0-9]+", "", str(mod)).upper()
+    if len(toks) >= 3 and toks[1] in ("AUTOBUILD", "BUILD") and toks[2] == m_up:
+        return True
+    if it is not None:
+        title = str(getattr(it, "title", "") or "").strip()
+        spaced = _spaced_mod(mod)
+        names = [re.escape(mod)]
+        if spaced != mod:
+            names.append(re.escape(spaced).replace(r"\ ", r"[ \t]+"))
+        pat = r"^(?:build\s+)?(?:%s)(?=$|[\s:(])" % "|".join(names)
+        if re.match(pat, title, re.I):
+            return True
+    return False
+
+
+def _parse_whole_jobs(raw, S):
+    """-> (live_runs, unread_cause). Marks `whole_jobs` blind when unreadable or when a host errored."""
+    if raw is None:
+        cause = next((c for name, c in S.blind if name == "whole_jobs"), "it returned no reading")
+        return [], cause
+    if isinstance(raw, (list, tuple)):
+        rows, errors = list(raw), {}
+    elif isinstance(raw, dict):
+        rows = raw.get("runs")
+        errors = raw.get("errors")
+        if not isinstance(rows, list) or (errors is not None and not isinstance(errors, dict)):
+            cause = "the whole-job reading has an unexpected shape"
+            S.blind_one("whole_jobs", cause)
+            return [], cause
+    else:
+        cause = "the whole-job reading has an unexpected shape"
+        S.blind_one("whole_jobs", cause)
+        return [], cause
+    live = []
+    for r in rows:
+        if not isinstance(r, dict):
+            continue
+        unit = str(r.get("unit") or "")
+        iid = str(r.get("item") or "").strip()
+        if r.get("status") == "running" and r.get("ended") is None and iid and WHOLE_JOB_UNIT.fullmatch(unit):
+            live.append(r)
+    unread = None
+    if errors:
+        unread = "; ".join("%s: %s" % (k, _one(v, 160)) for k, v in sorted(errors.items()))
+        S.blind_one("whole_jobs", unread)
+    return live, unread
+
+
+def _live_whole_job_for_mod(mod, live_runs, items):
+    for r in live_runs:
+        iid = str(r.get("item") or "").strip()
+        it = items.get(iid) if isinstance(items, dict) else None
+        if _ticket_is_mod_build(iid, it, mod):
+            return r
+    return None
+
+
+def _is_stage_build_ticket(iid, it, mod):
+    """True when ticket `iid` is specifically a Stage 3 / autobuild ticket for `mod`."""
+    toks = [t for t in re.split(r"[^A-Za-z0-9]+", str(iid).upper()) if t]
+    m_up = re.sub(r"[^A-Za-z0-9]+", "", str(mod)).upper()
+    if len(toks) >= 3 and toks[1] == "AUTOBUILD" and toks[2] == m_up:
+        return True
+    if it is not None:
+        title = str(getattr(it, "title", "") or "").strip()
+        spaced = _spaced_mod(mod)
+        names = [re.escape(mod)]
+        if spaced != mod:
+            names.append(re.escape(spaced).replace(r"\ ", r"[ \t]+"))
+        if re.match(r"^(?:%s)\s+Stage\s+3\b" % "|".join(names), title, re.I):
+            return True
+    return False
+
+
+def _open_build_ticket_for_mod(mod, items):
+    if not isinstance(items, dict):
+        return None
+    for iid in sorted(items):
+        it = items[iid]
+        if getattr(it, "open", True) and _is_stage_build_ticket(iid, it, mod):
+            return iid
+    return None
+
+
 def findings(src, now):
     """-> {"findings": [finding], "blind": [(source, cause)], "quiet": why or None}. Pure over `src` (the readers'
     answers; see read_sources). A finding: key, kind, subject, sources, idle, waits, act, line."""
@@ -161,6 +293,9 @@ def findings(src, now):
     switches = S.get("switches")
     owner_mods = None if switches is None else {
         s["scope"][4:] for s in switches if s.get("layer") == "owner" and str(s.get("scope")).startswith("mod:")}
+    world = S.get("world")
+    world_items = getattr(world, "items", None) if world is not None else None
+    live_whole_jobs, wj_unread = _parse_whole_jobs(S.get("whole_jobs"), S)
 
     # idle_room: the Workshop lane's own reading of startable tickets beside a free lane slot
     if lane is not None:
@@ -191,13 +326,18 @@ def findings(src, now):
             out.append(f)
         # needs_conductor: a stage that brings the Conductor in
         for text in mat.get("needs_conductor") or []:
-            m = str(text).split(":", 1)[0].strip()
+            raw = str(text)
+            cm = CONV_LINE.match(raw)
+            if cm:
+                m, dec = cm.group(1), "diverging:" + cm.group(2)
+            else:
+                m = raw.split(":", 1)[0].strip()
+                dec = (mods.get(m) or {}).get("decision") or "need"
             if m in owner_mods:
                 continue
-            dec = (mods.get(m) or {}).get("decision") or "need"
-            cmd = ADVANCE.search(str(text))
+            cmd = ADVANCE.search(raw)
             f = _finding("needs_conductor", m, ["maturation", "switches"], "%s waits at stage %s; %s" % (
-                m, (mods.get(m) or {}).get("stage") or "UNMEASURED", idle), _one(text, 600),
+                m, (mods.get(m) or {}).get("stage") or "UNMEASURED", idle), _one(raw, 600),
                 "decide, then `python3 src/RimMandrake/rimflow/%s`" % cmd.group(0) if cmd else
                 "read `./pipe why %s` and make the call that it names" % m)
             f["key"] = "needs_conductor:%s:%s" % (m, dec)
@@ -237,16 +377,26 @@ def findings(src, now):
                 continue
             ok, reading = S.condition("readiness", readiness, short, scope)
             if ok:
-                f = _finding("off_ready", scope, ["switches", "readiness"], idle,
-                             "%s is off (act %s: %s) and its newest readiness list reads READY (%s).%s" % (
-                                 short, s.get("act"), _one(s.get("why"), 240), reading, his),
-                             "`./pipe on %s --per-ruling %s --why \"<its readiness list reads READY; the off's words "
-                             "hold no more>\"`" % (short, RULING))
+                if _live_whole_job_for_mod(short, live_whole_jobs, world_items) is not None:
+                    continue
+                unm = (" Whole-job runs: UNMEASURED (%s)." % wj_unread) if wj_unread else ""
+                prov = _moved_provider(s)
+                if prov:
+                    ticket = _open_build_ticket_for_mod(short, world_items) or "<build-ticket>"
+                    act = ("send %s's build to %s: `python3 src/RimMandrake/rimflow/work_router.py send %s "
+                           "--provider %s` (keep %s off so the tick starts no Claude builder)"
+                           % (short, prov.capitalize(), ticket, prov, short))
+                else:
+                    act = ("`./pipe on %s --per-ruling %s --why \"<its readiness list reads READY; the off's words "
+                           "hold no more>\"`" % (short, RULING))
+                f = _finding("off_ready", scope, ["switches", "readiness", "whole_jobs"], idle,
+                             "%s is off (act %s: %s) and its newest readiness list reads READY (%s).%s%s" % (
+                                 short, s.get("act"), _one(s.get("why"), 240), reading, his, unm),
+                             act)
                 f["key"] = "off_ready:%s:%s" % (scope, s.get("act"))
                 out.append(f)
 
     pauses = S.get("pauses")
-    world = S.get("world")
     if pauses is not None and world is not None:
         items = getattr(world, "items", None) or {}
         for name, label, rx, act in PAUSES:
@@ -380,8 +530,15 @@ def _assets():
     return out
 
 
+def _whole_jobs():
+    import whole_jobs as WJ
+    rows, errors = WJ.fleet_runs(since=time.time())
+    live = [r for r in rows if isinstance(r, dict) and r.get("status") == "running" and r.get("ended") is None]
+    return {"runs": live, "errors": dict(errors) if isinstance(errors, dict) else {}}
+
+
 READERS = {"lane": _lane, "maturation": _maturation, "switches": _switches, "world": _world, "pauses": _pauses,
-           "account": _account, "assets": _assets}
+           "account": _account, "assets": _assets, "whole_jobs": _whole_jobs}
 
 
 def read_sources(readers=None):

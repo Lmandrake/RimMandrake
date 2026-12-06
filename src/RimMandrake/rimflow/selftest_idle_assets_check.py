@@ -17,7 +17,7 @@ from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
-for _p in (HERE, os.path.join(REPO, "src", "RimMandrake")):
+for _p in (HERE, os.path.join(REPO, "src", "RimMandrake", "Utils"), os.path.join(REPO, "src", "RimMandrake")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 sys.dont_write_bytecode = True
@@ -88,6 +88,7 @@ def replay_445(**over):
                    "review": {"on": False, "reason": None}},
         "account": (True, "the Dispatcher's account pick reads KEEP lukas"),
         "assets": ["Archmagi: load 9.8 under its line 21", "ArchSmall: FREE"],
+        "whole_jobs": {"runs": [], "errors": {}},
     }
     src.update(over)
     return src
@@ -391,6 +392,156 @@ def t_restart_wake_shows_the_findings():
         shutil.rmtree(root, ignore_errors=True)
 
 
+def t_a_live_whole_job_silences_off_ready():
+    IA = _ia()
+    directsun_off = {
+        "scope": "mod:DirectSun", "layer": "control", "act": "ct_000681", "extra": None, "said": None,
+        "why": "his order of 12:05 AM PST 2026-12-06: the DirectSun build moves to Gemini, so the tick starts no "
+               "Claude builder on it. Undo: ./pipe on DirectSun",
+    }
+    flowworks_off = {
+        "scope": "mod:FlowWorks", "layer": "control", "act": "ct_000685", "extra": None, "said": None,
+        "why": "his order of 12:05 AM PST 2026-12-06: the FlowWorks build moves to Gemini, so the tick starts no "
+               "Claude builder on it. Undo: ./pipe on FlowWorks",
+    }
+    codex_off = {
+        "scope": "mod:Ignition", "layer": "control", "act": "ct_000699", "extra": None, "said": None,
+        "why": "the Ignition build moves to Codex, so the tick starts no Claude builder on it",
+    }
+    ds_ticket = _item("RIMMANDRAKE_AUTOBUILD_DIRECTSUN_SEVENTEEN_BARS_LEFT",
+                      "DirectSun Stage 3: build the checks for 6 of the 17 bars not runnable, offline",
+                      kind="task", state="doing")
+    fw_ticket = _item("RIMMANDRAKE_AUTOBUILD_FLOWWORKS_TWENTYFIVE_BARS_LEFT",
+                      "FlowWorks Stage 3: build the checks for 6 of the 25 bars not runnable, offline",
+                      kind="task", state="doing")
+    ig_ticket = _item("RIMMANDRAKE_AUTOBUILD_IGNITION_FOUR_BARS_LEFT",
+                      "Ignition Stage 3: build the checks for 4 bars not runnable, offline",
+                      kind="task", state="doing")
+    pipeline_ticket = _item(
+        "RIMMANDRAKE_FIX_IDLE_CHECK_OFF_READY_WAKES_WHILE_GEMINI_BUILDS",
+        "idle_assets_check.py posts off_ready for DirectSun and FlowWorks while Gemini builds",
+        kind="fix", state="doing",
+    )
+    ready = {m: (True, "true: readiness.md reads READY") for m in ("DirectSun", "FlowWorks", "Ignition")}
+    base = replay_445(
+        switches=[directsun_off, flowworks_off, codex_off],
+        readiness=lambda mod: ready.get(mod, (False, "false")),
+        maturation={"at": NOW, "needs_conductor": [], "idle_owed_mods": [], "mods": {}},
+        pauses={"game": {"on": False}, "review": {"on": False}},
+        world=_world(ds_ticket, fw_ticket, ig_ticket, pipeline_ticket),
+    )
+
+    # 1. Live rm-gemini-job and rm-codex-job units holding the open build tickets give no off_ready finding.
+    live_runs = [
+        {"item": ds_ticket.id, "provider": "Gemini", "unit": "rm-gemini-job-c2ff9372da26481cb4bfe85a1aa48a03",
+         "at": NOW - 600, "ended": None, "status": "running", "host": "Archmagi"},
+        {"item": fw_ticket.id, "provider": "Gemini", "unit": "rm-gemini-job-eeb5ed5b52824caf9ea8a16aa8803cc1",
+         "at": NOW - 500, "ended": None, "status": "running", "host": "Archmagi"},
+        {"item": ig_ticket.id, "provider": "Codex", "unit": "rm-codex-job-11223344556677889900aabbccddeeff",
+         "at": NOW - 400, "ended": None, "status": "running", "host": "SteveDesktop"},
+    ]
+    res = IA.findings(dict(base, whole_jobs={"runs": live_runs, "errors": {}}), NOW)
+    assert res["findings"] == [], "live whole-job runs should silence off_ready: %s" % _kinds(res)
+    assert not res["blind"], res["blind"]
+
+    # 2. No live build run (only an unrelated pipeline job mentioning the mods, plus a finished job): off_ready stays,
+    # and because the off moved the build to another provider, its smallest act names sending to that provider, not ./pipe on.
+    non_matching = [
+        {"item": pipeline_ticket.id, "provider": "Gemini", "unit": "rm-gemini-job-a3d6a6df51fb4296bc8eaa33da56e359",
+         "at": NOW - 100, "ended": None, "status": "running", "host": "Archmagi"},
+        {"item": ds_ticket.id, "provider": "Gemini", "unit": "rm-gemini-job-00000000000000000000000000000001",
+         "at": NOW - 900, "ended": NOW - 60, "status": "finished", "host": "Archmagi"},
+    ]
+    res_idle = IA.findings(dict(base, whole_jobs={"runs": non_matching, "errors": {}}), NOW)
+    assert _kinds(res_idle) == ["off_ready mod:DirectSun", "off_ready mod:FlowWorks", "off_ready mod:Ignition"], \
+        _kinds(res_idle)
+    by_subj = {f["subject"]: f for f in res_idle["findings"]}
+    for mod, prov, iid in (("mod:DirectSun", "gemini", ds_ticket.id),
+                           ("mod:FlowWorks", "gemini", fw_ticket.id),
+                           ("mod:Ignition", "codex", ig_ticket.id)):
+        act = by_subj[mod]["act"]
+        assert "./pipe on" not in act, "provider-move off_ready must not tell ./pipe on: %s" % act
+        assert "work_router.py send" in act and ("--provider " + prov) in act and iid in act, \
+            "provider-move off_ready act must name sending the build to %s: %s" % (prov, act)
+
+    # 3. A live run on a CLOSED build ticket does not silence off_ready; an unrelated mod fix is not named as the build ticket.
+    closed_ds = _item(ds_ticket.id, ds_ticket.title, kind="task", state="done")
+    other_fix = NS(id="RIMMANDRAKE_FIX_DIRECTSUN_SMALL_BUG", title="DirectSun small bug", kind="fix",
+                   owner="BENCH", state="proposed", open=True, created_at="2026-12-05T22:10:51Z",
+                   wait_until=None, home={"home": "mod:DirectSun", "group": "fix"})
+    res_closed = IA.findings(dict(base, switches=[directsun_off], world=_world(closed_ds, other_fix),
+                                  whole_jobs={"runs": [live_runs[0]], "errors": {}}), NOW)
+    assert _kinds(res_closed) == ["off_ready mod:DirectSun"], _kinds(res_closed)
+    assert "<build-ticket>" in res_closed["findings"][0]["act"] and other_fix.id not in res_closed["findings"][0]["act"], \
+        res_closed["findings"][0]["act"]
+
+    # 4. When whole_jobs cannot be read (Blind), the finding stays and says UNMEASURED.
+    res_blind = IA.findings(dict(base, switches=[directsun_off], whole_jobs=IA.Blind("ssh to SteveDesktop timed out")), NOW)
+    assert _kinds(res_blind) == ["off_ready mod:DirectSun"], _kinds(res_blind)
+    assert "UNMEASURED" in res_blind["findings"][0]["line"], res_blind["findings"][0]["line"]
+    assert "./pipe on" not in res_blind["findings"][0]["act"], res_blind["findings"][0]["act"]
+    assert any(b[0] == "whole_jobs" for b in res_blind["blind"]), res_blind["blind"]
+
+    # 5. Partial error: Archmagi sees FlowWorks live (silenced), SteveDesktop errored -> DirectSun stays with UNMEASURED.
+    res_part = IA.findings(dict(base, switches=[directsun_off, flowworks_off],
+                                whole_jobs={"runs": [live_runs[1]], "errors": {"SteveDesktop": "ssh failed"}}), NOW)
+    assert _kinds(res_part) == ["off_ready mod:DirectSun"], _kinds(res_part)
+    assert "UNMEASURED" in res_part["findings"][0]["line"], res_part["findings"][0]["line"]
+    assert any(b[0] == "whole_jobs" for b in res_part["blind"]), res_part["blind"]
+
+
+def t_a_past_version_convergence_gives_no_finding():
+    IA = _ia()
+    import maturation_convergence as MC
+
+    root = tempfile.mkdtemp(prefix="ia_past_ver_")
+    try:
+        ek_dir = os.path.join(root, "design", "concepts", "ExplosiveKnockback")
+        os.makedirs(os.path.join(ek_dir, "version"), exist_ok=True)
+        with open(os.path.join(ek_dir, "stage.json"), "w", encoding="utf-8") as f:
+            json.dump({"coverage_rounds": [
+                {"judge": "rm-coverage-judge-1", "at": "2026-11-13T08:34:14Z", "verdict": "not_covered",
+                 "gaps": 6, "tags": {"changed": 3, "late": 3}},
+                {"judge": "rm-coverage-judge-2", "at": "2026-11-13T18:17:04Z", "verdict": "not_covered",
+                 "gaps": 5, "tags": {"changed": 4, "unfixed": 1}},
+                {"judge": "rm-coverage-judge-3", "at": "2026-11-13T19:59:20Z", "verdict": "not_covered",
+                 "gaps": 6, "tags": {"changed": 1, "unfixed": 5}},
+            ]}, f)
+        with open(os.path.join(ek_dir, "version", "stage_record.json"), "w", encoding="utf-8") as f:
+            json.dump({"mod": "ExplosiveKnockback", "version": "0.3.0", "stage": "preflight",
+                       "since": "2026-12-06T00:55:16-08:00",
+                       "seeded": {"at": "2026-12-06T00:55:16-08:00", "by": "maturation.py next-version",
+                                  "from_version": "0.2.0", "previous": "version/stage_record_0.2.0.json"}}, f)
+        mat = MC.annotate_reading(root, {
+            "at": NOW, "needs_conductor": [], "idle_owed_mods": [],
+            "mods": {"ExplosiveKnockback": {"decision": "blocked", "stage": "preflight"}},
+        })
+        src = replay_445(switches=[], maturation=mat, pauses={"game": {"on": False}, "review": {"on": False}})
+        res = IA.findings(src, NOW)
+        assert res["findings"] == [], "past-version convergence must give no finding: %s" % _kinds(res)
+
+        # Current-version diverging rounds DO produce a finding, keyed on the mod name, and owner holds silence it.
+        with open(os.path.join(ek_dir, "stage.json"), "w", encoding="utf-8") as f:
+            json.dump({"coverage_rounds": [
+                {"judge": "rm-coverage-judge-10", "at": "2026-12-06T09:10:00Z", "verdict": "not_covered",
+                 "gaps": 4, "tags": {"first": 4}},
+                {"judge": "rm-coverage-judge-11", "at": "2026-12-06T09:20:00Z", "verdict": "not_covered",
+                 "gaps": 6, "tags": {"unfixed": 4, "late": 2}},
+            ]}, f)
+        mat2 = MC.annotate_reading(root, {
+            "at": NOW, "needs_conductor": [], "idle_owed_mods": [],
+            "mods": {"ExplosiveKnockback": {"decision": "running", "stage": "offline_build"}},
+        })
+        res2 = IA.findings(dict(src, maturation=mat2), NOW)
+        assert _kinds(res2) == ["needs_conductor ExplosiveKnockback"], _kinds(res2)
+        assert "./pipe why ExplosiveKnockback`" in res2["findings"][0]["act"], res2["findings"][0]
+        assert "stage offline_build" in res2["findings"][0]["idle"], res2["findings"][0]
+        held = dict(CAULDRON_HOLD, scope="mod:ExplosiveKnockback", act="ct_000700")
+        assert IA.findings(dict(src, maturation=mat2, switches=[held]), NOW)["findings"] == []
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
 def main():
     failed = 0
     tests = [t_replay_of_four_forty_five_finds_all_three, t_idle_room_idle_owed_and_owed_fired_are_findings,
@@ -400,7 +551,8 @@ def main():
              t_a_blind_source_reads_could_not_look, t_condition_reader_exception_preserves_other_findings_and_the_streak,
              t_stale_lane_does_not_supply_asset_counts, t_four_answers_stay_apart,
              t_nothing_found_prints_nothing_to_the_window, t_delivery_uses_the_run_end_wake,
-             t_restart_wake_shows_the_findings]
+             t_restart_wake_shows_the_findings, t_a_live_whole_job_silences_off_ready,
+             t_a_past_version_convergence_gives_no_finding]
     for t in tests:
         try:
             t()

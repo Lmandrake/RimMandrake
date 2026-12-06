@@ -149,11 +149,75 @@ def t_the_tick_reading_carries_the_asks():
         shutil.rmtree(root, ignore_errors=True)
 
 
+def t_a_past_version_asks_nothing():
+    root = tempfile.mkdtemp(prefix="maturation_convergence_past_")
+    try:
+        # Past-version rounds and legacy charges (2026-11-12..13) on a mod now at Preflight of 0.3.0 (opened 2026-12-06)
+        w(root, os.path.join(MC.CONCEPTS, "Ek", "stage.json"), {
+            "budget": {"charges": [{"ref": "rm-coverage-judge-0", "at": "2026-11-12T08:18:58Z", "tokens": 5}]},
+            "coverage_rounds": [
+                {"judge": "j1", "at": "2026-11-13T08:34:14Z", "verdict": "not_covered", "gaps": 6, "tags": {"first": 6}},
+                {"judge": "j2", "at": "2026-11-13T18:17:04Z", "verdict": "not_covered", "gaps": 5, "tags": {"unfixed": 1, "changed": 4}},
+                {"judge": "j3", "at": "2026-11-13T19:59:20Z", "verdict": "not_covered", "gaps": 6, "tags": {"unfixed": 5, "changed": 1}},
+            ],
+        })
+        w(root, os.path.join(MC.CONCEPTS, "Ek", "version", "stage_record.json"), {
+            "mod": "Ek", "version": "0.3.0", "stage": "preflight", "since": "2026-12-06T00:55:16-08:00",
+            "seeded": {"at": "2026-12-06T00:55:16-08:00", "by": "maturation.py next-version", "from_version": "0.2.0"},
+        })
+        # Also a mod whose stage_record uses moves (no seeded.from_version) and explicit round version tag
+        w(root, os.path.join(MC.CONCEPTS, "Moved", "stage.json"), RISING)
+        w(root, os.path.join(MC.CONCEPTS, "Moved", "version", "stage_record.json"), {
+            "mod": "Moved", "version": "0.2.0", "stage": "offline_build",
+            "moves": [{"from": "0.1.0 at passed", "to": "preflight", "at": "2026-12-01T00:00:00Z",
+                       "version_from": "0.1.0", "version_to": "0.2.0"}],
+        })
+        # Explicit round version tag from an earlier version is also ignored even without seeded/moves.
+        w(root, os.path.join(MC.CONCEPTS, "Tagged", "stage.json"), {
+            "coverage_rounds": [
+                {"judge": "t1", "at": "2026-12-06T09:10:00Z", "version": "0.1.0", "verdict": "not_covered",
+                 "gaps": 3, "tags": {"first": 3}},
+                {"judge": "t2", "at": "2026-12-06T09:20:00Z", "version": "0.1.0", "verdict": "not_covered",
+                 "gaps": 5, "tags": {"unfixed": 3, "late": 2}},
+            ],
+        })
+        w(root, os.path.join(MC.CONCEPTS, "Tagged", "version", "stage_record.json"), {
+            "mod": "Tagged", "version": "0.2.0", "stage": "offline_build",
+        })
+        # First version (from_version UNMEASURED): rounds stay counted
+        w(root, os.path.join(MC.CONCEPTS, "First", "stage.json"), RISING)
+        w(root, os.path.join(MC.CONCEPTS, "First", "version", "stage_record.json"), {
+            "mod": "First", "version": "0.1.0", "stage": "offline_build",
+            "seeded": {"at": "2026-11-16T09:00:54-08:00", "by": "maturation.py next-version", "from_version": "UNMEASURED"},
+        })
+        d = MC.read_all(root)
+        check("a-past-version-asks-nothing: past-version Ek, Moved and Tagged read UNMEASURED and ask nothing",
+              d["mods"]["Ek"]["3"]["verdict"] == MC.UNM and d["mods"]["Moved"]["3"]["verdict"] == MC.UNM
+              and d["mods"]["Tagged"]["3"]["verdict"] == MC.UNM
+              and lines_by_mod(root) == ["First"],
+              (d["mods"]["Ek"]["3"], d["mods"]["Moved"]["3"], d["mods"]["Tagged"]["3"], MC.needs_lines(d)))
+        # Once Ek runs diverging rounds AFTER 0.3.0 opened, those rounds count and raise an ask.
+        w(root, os.path.join(MC.CONCEPTS, "Ek", "stage.json"), {
+            "coverage_rounds": [
+                {"judge": "old1", "at": "2026-11-13T08:34:14Z", "verdict": "not_covered", "gaps": 6, "tags": {"first": 6}},
+                {"judge": "new1", "at": "2026-12-06T09:10:00Z", "verdict": "not_covered", "gaps": 3, "tags": {"first": 3}},
+                {"judge": "new2", "at": "2026-12-06T09:20:00Z", "verdict": "not_covered", "gaps": 5, "tags": {"unfixed": 3, "late": 2}},
+            ],
+        })
+        d2 = MC.read_all(root)
+        check("a-past-version-asks-nothing: current-version rounds after opening ask again (only new rounds counted)",
+              d2["mods"]["Ek"]["3"]["verdict"] == MC.DIV and len(d2["mods"]["Ek"]["3"]["rounds"]) == 2
+              and lines_by_mod(root) == ["Ek", "First"], (d2["mods"]["Ek"]["3"], MC.needs_lines(d2)))
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
 def main():
     t_a_diverging_stage_asks_the_conductor()
     t_a_passed_or_held_mod_asks_nothing()
     t_an_unreadable_record_quiets_nothing()
     t_the_tick_reading_carries_the_asks()
+    t_a_past_version_asks_nothing()
     print("ALL PASS" if not FAILS else "FAILED: %s" % ", ".join(FAILS))
     return 1 if FAILS else 0
 
