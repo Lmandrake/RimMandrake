@@ -1824,6 +1824,15 @@ def _route(root, cfg, s, f, row, ver, dstate, locked, open_items, fx_dunit=desig
             row.update(aut="autopreflight", decision="autopreflight", need=None,
                        steward_key="%s|preflight|autopreflight" % ver,
                        why="%s: the program runs `preflight.py run %s --write` in its own unit" % (why, mod))
+        elif _table_refusals(root, mod, ver):
+            # RIMMANDRAKE_REPAIR_UTILITYCREATURES_FORM_REFUSAL_AT_RUN_THREE: refusals that route to Stage 2 are this
+            # stage's own work (the table is absent or wrong): one steward run per set of refusals repairs the table
+            refs = _table_refusals(root, mod, ver)
+            _steward(row, "preflight_table", "%s|preflight|preflight_table|%s" % (
+                ver, _h(sorted("%s %s %s" % (r.get("check"), r.get("line"), r.get("evidence")) for r in refs))),
+                "%s: %d refusal(s) route to Stage 2; a steward run repairs the test table" % (why, len(refs)),
+                "\n".join("- %s | %s | %s | fix: %s" % (r.get("check"), r.get("line"), r.get("evidence"),
+                                                       r.get("smallest_fix")) for r in refs))
         else:
             row.update(decision="blocked", why=why, need=why)
         return
@@ -1900,6 +1909,20 @@ def _preflight_owed(root, mod, ver, why):
         return False
     v, _ = M.read_json(root, mod, "version/VERSION.json")
     return isinstance(v, dict) and str(v.get("version")) == str(ver) and bool(M.design_version_locked(root, v))
+
+
+def _table_refusals(root, mod, ver):
+    """-> the Stage 2 refusals of this version's preflight record when every refusal routes to Stage 2 or Stage 3 and
+    at least one to Stage 2 (the table is this stage's work), else [] (no record of this version, or a Stage 1 refusal:
+    the design is wrong, and the row stays blocked)."""
+    pf, _ = M.read_json(root, mod, "version/preflight.json")
+    if not isinstance(pf, dict) or str(pf.get("version")) != str(ver) or pf.get("verdict") != "refuse":
+        return []
+    refs = [r for r in pf.get("refusals") or [] if isinstance(r, dict)]
+    routes = [str(r.get("route") or "").strip().lower() for r in refs]
+    if not refs or any(x not in ("stage 2", "stage 3") for x in routes):
+        return []
+    return [r for r, x in zip(refs, routes) if x == "stage 2"]
 
 
 def _preflight_unit_holds(row, x, root, fx):
@@ -2508,6 +2531,22 @@ def steward_brief(root, mod, row):
                      "src/RimMandrake/rimflow/build_match.py check %s` names them and why); nothing else is judged "
                      "again. Do not launch the visit yourself: the tick does when the open set is empty." % (
                          row.get("why"), mod, mod),
+        "preflight_table": "The preflight program (`python3 src/RimMandrake/rimflow/preflight.py run %s --write`) "
+                           "refuses this version's test table, and Stage 2 is the stage that repairs it. Its Stage 2 "
+                           "refusals:\n%s\n\nWrite or repair `design/concepts/%s/version/test_table.json` in the common "
+                           "form (design/specs/2026-12-05-preflight-one-program/boundary.md, the-common-table; read an "
+                           "existing table such as design/concepts/WreckedMachines/version/test_table.json first): one "
+                           "row in `bars` per id of version/locked_bars.json with its deciding tests, and one entry in "
+                           "`tests` per test, with kind, stage, file and reads. A test that is not written yet is "
+                           "marked `new` (it is owed to the offline build, Stage 3); a live test carries why_game; "
+                           "each acceptance scene of scenes.json decides the bars it is required for. Read the locked "
+                           "design (record.json, scenes.json, tree.json, plan.md) for which test decides which bar; "
+                           "never change the locked design. Then run `python3 src/RimMandrake/rimflow/preflight.py run %s "
+                           "--write` and land the table and version/preflight.json with ./publish. When only Stage 3 "
+                           "refusals are left the tick moves the mod to the offline build; do not advance it yourself. "
+                           "A refusal that says the locked design itself is wrong is not yours: file it as a named "
+                           "item caused by this item." % (
+                               mod, row.get("steward_need") or row.get("why"), mod, mod),
         "exit_met": "The program reads the exit as met. Read SUMMARY.md and the rows yourself; if they bear it out, "
                     "advance with --steward-confirms naming the run and the verdict read; if not, file what is wrong "
                     "as named items caused by this item and do not advance.",
@@ -2730,6 +2769,7 @@ def item_name(row, known):
              "chain": ["RETAKE", mod, "EXAM", "AFTER", "?LOCKED", "?CHANGE"],
              "exam_retake": ["RETAKE", mod, "EXAM", "FAILING", "?ITS", "?GATE"],
              "designer_locked": ["ADVANCE", mod, "LOCKED", "?VERSION", "?TO", "?PREFLIGHT"],
+             "preflight_table": ["WRITE", mod, "TEST", "TABLE", "?AT", "?PREFLIGHT"],
              "stage": ["STEWARD", mod] + stage + ["?STAGE"],
              "builder_stalled": ["TRIAGE", mod, "BUILDER", "?RESOLVED", "?NOTHING"],
              "cycle_unfinished": ["COMPLETE", mod, "CYCLE", n, "?RECORD", "?NO", "?EXIT"],

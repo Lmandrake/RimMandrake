@@ -246,8 +246,9 @@ def t_the_worker_writes_new_version_preflight_and_names_failure():
               "pipeline step 3: next tick reads 0.2.0 preflight.json and advances to offline_build (%s, %s)"
               % (row2.get("decision"), exits))
 
-        # Failure path: preflight cannot run (missing test_table.json -> exit 2)
-        os.remove(os.path.join(root, "design", "concepts", "PF", "version", "test_table.json"))
+        # Failure path: preflight cannot run (a test_table.json that does not parse -> exit 2; an absent table is a
+        # Stage 2 refusal since RIMMANDRAKE_REPAIR_UTILITYCREATURES_FORM_REFUSAL_AT_RUN_THREE)
+        _write_text(os.path.join(root, "design", "concepts", "PF", "version", "test_table.json"), "{not json")
         record = Path(root, "design", "concepts", "PF", "version", "preflight.json")
         _write_json(record, {"mod": "PF", "version": "0.1.0", "verdict": "pass"})
         before_failure = record.read_bytes()
@@ -387,6 +388,67 @@ def _stage_sequence():
         shutil.rmtree(root, ignore_errors=True)
 
 
+def _resolve_only(root, mod, st):
+    """resolve() alone (no execute: a steward row would file and launch for real)."""
+    rec = M.load(root, mod)
+    cfg = {"advancing": [mod], "seat": "BENCH", "launch_tries": LAUNCH_TRIES, "max_live": 2, "cap_tokens": 1_000_000}
+    facts = {mod: {"mod": mod, "stage": rec["stage"], "version": rec["version"], "live_units": [],
+                   "owed": "steward", "exit": {"state": "not_met", "why": ["-"]}, "arrived": {}}}
+    rows = [{"mod": mod, "stage": rec["stage"], "version": rec["version"], "decision": "not_offline",
+             "why": "stands at preflight", "owed": "steward", "live": []}]
+    fx = {"known": lambda: set(), "open_items": lambda *a, **k: {}, "endings": lambda m: {},
+          "designer_unit": lambda m: None, "designer_chain": lambda m: None, "exam_gate": lambda m: None,
+          "evidence": lambda r, m: [], "version_bugs": lambda r, m: [], "walk_owed": lambda r, m, v: None,
+          "walk_prep": lambda r, m: [], "cards_states": lambda r, m, v: {}, "live_plan": lambda r, m: None,
+          "ticket_runs": lambda i: [], "cannot_start": lambda i: None,
+          "preflight_unit": lambda m, seat="BENCH": (_ for _ in ()).throw(AssertionError("no unit is owed"))}
+    rows, _ = AUT.resolve(root, cfg, st, facts, rows, [], CLOCK, fx=fx)
+    return rows[0]
+
+
+def t_a_table_refusal_starts_a_table_steward():
+    """RIMMANDRAKE_REPAIR_UTILITYCREATURES_FORM_REFUSAL_AT_RUN_THREE: a record of this version whose refusals route to
+    Stage 2 (an absent or faulty test table) starts one steward run that repairs the table; a Stage 1 refusal stays
+    blocked; the same refusals read again spend the same key (never the same input twice)."""
+    _fresh_control_db()
+    root = _make_next_version_root("PF")
+    pf = os.path.join(root, "design", "concepts", "PF", "version", "preflight.json")
+    try:
+        refs = [{"check": "table_present", "line": "version/test_table.json", "evidence": "absent",
+                 "smallest_fix": "write the table", "route": "Stage 2"},
+                {"check": "owed_to_the_build", "line": "test T_NEW", "evidence": "new", "smallest_fix": "build it",
+                 "route": "Stage 3"}]
+        _write_json(pf, {"mod": "PF", "version": "0.2.0", "verdict": "refuse", "exit_passes": False,
+                         "refusals": refs})
+        row = _resolve_only(root, "PF", {"mods": {"PF": {}}})
+        key = str(row.get("steward_key"))
+        check(row.get("steward_kind") == "preflight_table" and key.startswith("0.2.0|preflight|preflight_table|"),
+              "a-table-refusal-starts-a-table-steward: Stage 2 refusals route to a table steward (%s, %s, %s)"
+              % (row.get("decision"), row.get("steward_kind"), key))
+        brief = AUT.steward_brief(root, "PF", dict(row, steward_kind="preflight_table"))
+        check("version/test_table.json" in brief and "preflight.py run PF --write" in brief
+              and "table_present" in brief,
+              "a-table-refusal-starts-a-table-steward: the brief names the table, the refusals and the rerun (%s)"
+              % brief[:160])
+        name = AUT.item_name(dict(row, steward_kind="preflight_table"), set())
+        check(bool(name) and "TABLE" in name, "a-table-refusal-starts-a-table-steward: its item has a name (%s)" % name)
+        # the same refusals after the run ended: the same key, so the gate reads it spent (no second run on it)
+        st = {"mods": {"PF": {"steward": {key: {"item": "X", "unit": "rm-x", "at": CLOCK - 60, "failed": None}}}}}
+        again = _resolve_only(root, "PF", st)
+        check(again.get("steward_key") == key and again.get("decision") == "steward_spent",
+              "a-table-refusal-starts-a-table-steward: the same refusals read again spend the key (%s)"
+              % again.get("decision"))
+        # a Stage 1 refusal: the design is wrong; no table steward
+        _write_json(pf, {"mod": "PF", "version": "0.2.0", "verdict": "refuse", "exit_passes": False,
+                         "refusals": refs + [{"check": "pins_current", "line": "x", "evidence": "blob",
+                                              "smallest_fix": "re-pin", "route": "Stage 1"}]})
+        s1 = _resolve_only(root, "PF", {"mods": {"PF": {}}})
+        check(s1.get("decision") == "blocked" and s1.get("steward_kind") is None,
+              "a-table-refusal-starts-a-table-steward: a Stage 1 refusal stays blocked (%s)" % s1.get("decision"))
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
 t_an_old_record_starts_the_preflight_unit = _stage_sequence
 t_the_mod_reads_live_while_the_unit_runs = _stage_sequence
 t_an_unsynced_landing_reads_settling = _stage_sequence
@@ -397,6 +459,7 @@ t_an_unlocked_version_starts_nothing = _stage_sequence
 
 def main():
     _stage_sequence()
+    t_a_table_refusal_starts_a_table_steward()
     t_the_unit_is_admitted_by_control()
     t_the_worker_writes_new_version_preflight_and_names_failure()
     if FAILS:

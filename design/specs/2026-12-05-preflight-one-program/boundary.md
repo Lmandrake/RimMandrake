@@ -13,7 +13,8 @@ test, each test is real or is owed to the build, the built offline tests pass. T
 
 It prints one line per refusal and writes `design/concepts/<Mod>/version/preflight.json` with `--write`. Exit 0: the
 Stage 2 exit passes (no refusal, or each refusal routes to Stage 3). Exit 1: a refusal routes to Stage 1 or Stage 2.
-Exit 2: could not look (no locked bars, no test table, or a file that does not parse). No model, no game.
+Exit 2: could not look (no locked bars, or a file that does not parse). An absent test table is no could-not-look: it
+is a Stage 2 refusal (exit 1), because this stage writes the table. No model, no game.
 
 The table is a mod's design (which test decides which bar). Each mod writes its own table, by hand or by its own
 generator (`design/concepts/DirectSun/version/make_test_table.py`). This program only checks it.
@@ -61,7 +62,11 @@ generator (`design/concepts/DirectSun/version/make_test_table.py`). This program
   `VERSION.json`, and a `record.json` evidence path that is not real are each a refusal with route `Stage 1`.
 - **a-legacy-ledger-item-passes.** An item recorded only in `infrastructure/state/ledger/events.jsonl` (and not in any
   per-seat shard under `events/*.jsonl`) passes both `record_evidence` and `items_real`; an item in neither is refused.
-- **could-not-look-is-not-a-verdict.** No test table, or a table that does not parse, exits 2 and writes nothing.
+- **could-not-look-is-not-a-verdict.** No locked bars, or a table that does not parse, exits 2 and writes nothing.
+- **an-absent-table-routes-to-stage-two.** A locked version with no `version/test_table.json` writes a record of
+  this version, verdict `refuse`, with a `table_present` refusal and one `bars_complete` refusal per locked bar, each
+  with route `Stage 2`; the exit refuses and the program exits 1. (UtilityCreatures 0.1.0 reached Stage 2 with no
+  table on 2026-12-06; the program said COULD NOT LOOK, wrote nothing, and the mod paused with no route.)
 - **no-run-is-unmeasured.** With `--no-run` a built offline test is not run; its check reads `unmeasured`, and the
   verdict is `refuse` with route `Stage 2` (run the preflight with its tests), never `pass`.
 

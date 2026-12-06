@@ -25,8 +25,8 @@ That is too long for the tick, so it runs in its own unit, as the game deploy do
 
 ## DOES NOT SURVIVE (not promised)
 
-- **a-record-of-this-version-that-refuses.** A record of this version whose refusals route to Stage 1 or Stage 2 is
-  read as before: the mod reads blocked with the record's reason. The unit does not run again for it.
+- **a-record-of-this-version-that-refuses-to-stage-one.** A record of this version with a refusal that routes to
+  Stage 1 is read as before: the mod reads blocked with the record's reason. The unit does not run again for it.
 - **a-hand-edit-after-the-landing.** A test table changed after the unit landed its record is not read again until
   someone runs `preflight.py run <Mod> --write`.
 - **two-units-for-one-mod.** The tick starts one unit for each version (its steward key). A unit started by hand beside
@@ -46,6 +46,13 @@ That is too long for the tick, so it runs in its own unit, as the game deploy do
   act's repair route. No second unit starts on its own.
 - **an-unlocked-version-starts-nothing.** A `VERSION.json` without an authorized lock starts no unit. The record's
   refusal stands.
+- **a-table-refusal-starts-a-table-steward.** A record of this version whose refusals route only to Stage 2 and
+  Stage 3, with at least one to Stage 2 (an absent or wrong test table), starts one steward run of kind
+  `preflight_table`, keyed by the version and the set of its Stage 2 refusals. Its brief names each refusal, the
+  table's form and the rerun `preflight.py run <Mod> --write`. The same refusals read again spend the same key, so
+  no second run starts on an unchanged input; a Stage 1 refusal stays blocked. (Item
+  `RIMMANDRAKE_REPAIR_UTILITYCREATURES_FORM_REFUSAL_AT_RUN_THREE`: a first version reached Stage 2 with no table, and
+  nothing in the pipeline wrote one.)
 - **the-unit-is-admitted-by-control.** `preflight_unit` goes through `control.launch_unit` under the registered
   `preflight` family in `control.FAMILIES`, with `RuntimeMaxSec=PREFLIGHT_MAX_S`, and `pipe off family:preflight`
   refuses the launch before `systemd-run`.

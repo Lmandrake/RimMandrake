@@ -225,12 +225,33 @@ def t_a_design_fault_routes_to_stage_one():
 def t_could_not_look_is_not_a_verdict():
     root = fixture()
     try:
-        os.remove(os.path.join(root, CON, "version", "test_table.json"))
+        os.remove(os.path.join(root, CON, "version", "locked_bars.json"))
         rc, pf = run(root)
-        ok(rc == 2 and pf is None, "no table: exit 2, nothing written (rc %s)" % rc)
+        ok(rc == 2 and pf is None, "no locked bars: exit 2, nothing written (rc %s)" % rc)
+        write(root, CON + "/version/locked_bars.json", {"mod": MOD, "version": "0.1.0", "ids": ["b1", "b2"]})
         write(root, CON + "/version/test_table.json", "{not json")
         rc, pf = run(root)
         ok(rc == 2 and pf is None, "a table that does not parse: exit 2, nothing written (rc %s)" % rc)
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def t_an_absent_table_routes_to_stage_two():
+    # RIMMANDRAKE_REPAIR_UTILITYCREATURES_FORM_REFUSAL_AT_RUN_THREE: UtilityCreatures 0.1.0 reached Stage 2 with its
+    # bars locked and no test_table.json; the program said COULD NOT LOOK, wrote nothing, and the mod paused for good.
+    # The absent table is a measured Stage 2 fault (this stage writes the table), never a could-not-look.
+    root = fixture()
+    try:
+        os.remove(os.path.join(root, CON, "version", "test_table.json"))
+        rc, pf = run(root)
+        ok(rc == 1 and pf is not None and pf.get("verdict") == "refuse" and pf.get("version") == "0.1.0",
+           "an absent table: exit 1, a refuse record of this version written (rc %s, %s)" % (
+               rc, (pf or {}).get("verdict")))
+        ok(has(pf, "table_present", "Stage 2", "test_table.json"),
+           "an absent table: a table_present refusal routed to Stage 2 (%s)" % routes(pf))
+        ok(has(pf, "bars_complete", "Stage 2", "bar b1") and has(pf, "bars_complete", "Stage 2", "bar b2"),
+           "an absent table: each locked bar is named as owed to the table (%s)" % routes(pf))
+        ok(not M.read_preflight_exit(root, MOD, "0.1.0")[0], "an absent table: the exit refuses")
     finally:
         shutil.rmtree(root, ignore_errors=True)
 
@@ -303,7 +324,7 @@ def main():
               t_an_interaction_removed_or_moved_scene_passes,
               t_a_whole_unit_declaration_is_refused,
               t_a_design_fault_routes_to_stage_one, t_a_legacy_ledger_item_passes,
-              t_could_not_look_is_not_a_verdict, t_no_run_is_unmeasured):
+              t_could_not_look_is_not_a_verdict, t_an_absent_table_routes_to_stage_two, t_no_run_is_unmeasured):
         c()
     print("%s: %d failed" % ("FAIL" if FAILS else "ALL PASS", len(FAILS)))
     return 1 if FAILS else 0

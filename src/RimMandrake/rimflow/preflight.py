@@ -12,7 +12,8 @@ Reads design/concepts/<Mod>/version/{VERSION.json, locked_bars.json, test_table.
 scenes.json and record.json. Each refusal carries its route: Stage 1 (the locked design is wrong), Stage 2 (the test
 table is wrong: this stage repairs it) or Stage 3 (work owed to the offline build). The exit
 (maturation.read_preflight_exit) passes when nothing is refused or each refusal routes to Stage 3.
-Exit 0 the exit passes; 1 a refusal routes to Stage 1 or 2; 2 could not look (nothing written).
+Exit 0 the exit passes; 1 a refusal routes to Stage 1 or 2 (an absent test table is one, to Stage 2); 2 could not look
+(nothing written).
 """
 import argparse
 import json
@@ -126,7 +127,12 @@ def preflight(root, mod, run_tests=True, runner=run_command):
     con = "design/concepts/%s" % mod
     ver = con + "/version"
     locked = _json(root, ver + "/locked_bars.json")
-    tt = _json(root, ver + "/test_table.json")
+    # an absent table is a measured Stage 2 fault, not a could-not-look: a first version reaches this stage with its
+    # bars locked and no table, and this stage writes the table (RIMMANDRAKE_REPAIR_UTILITYCREATURES_FORM_REFUSAL_AT_RUN_THREE)
+    tt = _json(root, ver + "/test_table.json", need=False)
+    table_absent = tt is None
+    if table_absent:
+        tt = {"tests": {}, "bars": []}
     if not isinstance(locked, dict) or not isinstance(tt, dict):
         raise CouldNotLook("locked_bars.json or test_table.json is not an object")
     vjson = _json(root, ver + "/VERSION.json", need=False)
@@ -145,6 +151,14 @@ def preflight(root, mod, run_tests=True, runner=run_command):
             refusals.append({"check": cid, "line": line, "evidence": ev, "smallest_fix": fix, "route": route})
         checks.append({"id": cid, "what": what, "verdict": verdict or ("refuse" if found else "pass"),
                        "refusals": len(found), "evidence": evidence, "notes": notes})
+
+    # table_present
+    f = [("version/test_table.json", "absent: no table names the deciding tests of the locked bars",
+          "write the table in the common form (one row per locked bar with its deciding tests, one entry per test; "
+          "design/specs/2026-12-05-preflight-one-program/boundary.md, the-common-table), then run `python3 %s run %s "
+          "--write`" % (PROGRAM, mod), S2)] if table_absent else []
+    check("table_present", "the version has a test table", f, "%s/test_table.json %s" % (
+        ver, "absent" if table_absent else "read"))
 
     # version_locked
     f = []
