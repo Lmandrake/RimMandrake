@@ -9,26 +9,17 @@ the pipeline that carries it.
 
 ## Verdict
 
-**NOT READY** (2026-12-05 4:30 PM PST). Two rows read BLOCKS, and neither lies on the next stage:
+**READY** (2026-12-05 6:45 PM PST, read again by the Conductor). The two rows that read BLOCKS at 4:30 PM PST are cleared:
 
-1. The judge briefs read UNTESTED (`refusal_contract.status`: `blind_round`, `live_game`, `code_fix`,
-   `repaired_check`, `art` and `walk_brief`). A refusal of a blind or live judge does not send work back. It BLOCKS at
-   the blind exit (Stages 4 and 5) and at Stage 6. Ticket: `RIMMANDRAKE_CALIBRATE_JUDGE_BRIEFS_THEN_BUILD_IGNITION_AT_RESET`.
-2. The attack on in-game acceptance has not reported. It BLOCKS at Stage 6. Ticket:
-   `RIMMANDRAKE_READ_FOUR_GRILL_RESULTS_AGAINST_EACH_OTHER_THEN_BRING_HIM_THE_ROOT`.
+1. The judge briefs `blind_round`, `live_game`, `code_fix` and `repaired_check` read **CALIBRATED**
+   (`refusal_contract.status`, read 5:35 PM PST; the paid run landed at `43a3329033`). `art` and `walk_brief` read
+   UNTESTED: they judge at the art sheet and at the walk brief, after Stage 6, and their calibration is owed before
+   those steps, not before the build.
+2. The attack on in-game acceptance has reported: `design/specs/2026-12-05-in-game-acceptance-grill/root.md`
+   (`750d5801ec`). Its verdict line: no open part of the root BLOCKS a mod at Stage 6; each open part is NOT ON PATH.
 
 The next stage is the builder's own Stage 3 work: the 10 rows of `build_state.md` that are not built
-(`bundle_0_1_0.md` steps 1 to 6). No open pipeline ticket BLOCKS that work. So the reading is the same as Graffiti's: the
-builder may build now; the blind exit waits for row 1 and the live card waits for rows 1 and 2. That reading is the
-Conductor's to confirm.
-
-The smallest acts that clear the route, in order:
-
-1. The Conductor switches the mod on: `./pipe on WreckedMachines --per-ruling
-   RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS --why "..."`. Its first run is the builder's Stage 3 run on
-   `bundle_0_1_0.md`.
-2. The calibration run brings `blind_round` and `live_game` back to CALIBRATED, before the blind exit.
-3. `RIMMANDRAKE_READ_FOUR_GRILL_RESULTS_AGAINST_EACH_OTHER_THEN_BRING_HIM_THE_ROOT` reads before the live card opens.
+(`bundle_0_1_0.md` steps 1 to 6).
 
 ## Readings in path order
 
