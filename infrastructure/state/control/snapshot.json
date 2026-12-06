@@ -13,7 +13,7 @@
   "Pyrelands"
  ],
  "all_switches": [],
- "last_act_at": 1796560705.2308211,
+ "last_act_at": 1796563567.5342233,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000664",
@@ -39,6 +39,22 @@
    "mod": "FlowWorks",
    "said": "his order of 12:05 AM PST 2026-12-06: the FlowWorks build moves to Gemini, so the tick starts no Claude builder on it. Undo: ./pipe on FlowWorks"
   },
+  "GimmeSomeSlack": {
+   "act": "ct_000712",
+   "at_pacific": "2026-12-06 05:24:27 AM PST",
+   "control": true,
+   "date": "2026-12-06",
+   "mod": "GimmeSomeSlack",
+   "said": "until RIMMANDRAKE_FIX_BUILD_PROVIDER_GEMINI_STILL_STARTED_CLAUDE_BUILDER lands: with build_provider = gemini the tick still started a Claude builder on Ignition at 4:42 AM PST 2026-12-06, and his order of 12:05 AM is that builds run on Gemini. Undo: ./pipe on GimmeSomeSlack"
+  },
+  "Ignition": {
+   "act": "ct_000713",
+   "at_pacific": "2026-12-06 05:26:07 AM PST",
+   "control": true,
+   "date": "2026-12-06",
+   "mod": "Ignition",
+   "said": "Ignition 0.2.0 has one bar left, each_effect_once, and its census can go green only when Pyrelands 0.3.0 lands its handoff build; until then a builder or a steward run on Ignition finds nothing to do (the run of 4:42 AM PST 2026-12-06 built nothing) and spends Claude. Undo when the Pyrelands 0.3.0 offline build is landed: ./pipe on Ignition"
+  },
   "MachineLooks": {
    "act": "ct_000665",
    "at_pacific": "2026-12-05 06:50:46 PM PST",
@@ -47,6 +63,14 @@
    "design_ok": true,
    "mod": "MachineLooks",
    "said": "Conductor: Designer only until readiness.md reads READY; his card of 2026-12-05 'End all three' lets the mod advance, and its readiness list (87a9b35cf2) names no block on the Designer stages"
+  },
+  "Pyrelands": {
+   "act": "ct_000711",
+   "at_pacific": "2026-12-06 05:23:45 AM PST",
+   "control": true,
+   "date": "2026-12-06",
+   "mod": "Pyrelands",
+   "said": "until RIMMANDRAKE_FIX_BUILD_PROVIDER_GEMINI_STILL_STARTED_CLAUDE_BUILDER lands: with build_provider = gemini the tick still started a Claude builder on Ignition at 4:42 AM PST 2026-12-06, and his order of 12:05 AM is that builds run on Gemini. Undo: ./pipe on Pyrelands"
   },
   "PyrelandsMechanics": {
    "act": "ct_000028",
@@ -125,10 +149,10 @@
    "store": true
   }
  },
- "rev": 709,
+ "rev": 713,
  "schema": 1,
- "sent_at": 1796561493.477377,
- "sent_at_utc": "2026-12-06T12:51:33Z",
+ "sent_at": 1796564193.694546,
+ "sent_at_utc": "2026-12-06T13:36:33Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -735,6 +759,26 @@
    "why": "his hold (mod_owner_hold.json): And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think."
   },
   {
+   "act": "ct_000712",
+   "at_pacific": "2026-12-06 05:24:27 AM PST",
+   "date": "2026-12-06",
+   "layer": "control",
+   "said": null,
+   "scope": "mod:GimmeSomeSlack",
+   "until": null,
+   "why": "until RIMMANDRAKE_FIX_BUILD_PROVIDER_GEMINI_STILL_STARTED_CLAUDE_BUILDER lands: with build_provider = gemini the tick still started a Claude builder on Ignition at 4:42 AM PST 2026-12-06, and his order of 12:05 AM is that builds run on Gemini. Undo: ./pipe on GimmeSomeSlack"
+  },
+  {
+   "act": "ct_000713",
+   "at_pacific": "2026-12-06 05:26:07 AM PST",
+   "date": "2026-12-06",
+   "layer": "control",
+   "said": null,
+   "scope": "mod:Ignition",
+   "until": null,
+   "why": "Ignition 0.2.0 has one bar left, each_effect_once, and its census can go green only when Pyrelands 0.3.0 lands its handoff build; until then a builder or a steward run on Ignition finds nothing to do (the run of 4:42 AM PST 2026-12-06 built nothing) and spends Claude. Undo when the Pyrelands 0.3.0 offline build is landed: ./pipe on Ignition"
+  },
+  {
    "act": "ct_000006",
    "at_pacific": "2026-11-18 11:56:47 AM PST",
    "date": "2026-11-16",
@@ -753,6 +797,16 @@
    "scope": "mod:MachineLooks",
    "until": null,
    "why": "Conductor: Designer only until readiness.md reads READY; his card of 2026-12-05 'End all three' lets the mod advance, and its readiness list (87a9b35cf2) names no block on the Designer stages"
+  },
+  {
+   "act": "ct_000711",
+   "at_pacific": "2026-12-06 05:23:45 AM PST",
+   "date": "2026-12-06",
+   "layer": "control",
+   "said": null,
+   "scope": "mod:Pyrelands",
+   "until": null,
+   "why": "until RIMMANDRAKE_FIX_BUILD_PROVIDER_GEMINI_STILL_STARTED_CLAUDE_BUILDER lands: with build_provider = gemini the tick still started a Claude builder on Ignition at 4:42 AM PST 2026-12-06, and his order of 12:05 AM is that builds run on Gemini. Undo: ./pipe on Pyrelands"
   },
   {
    "act": "ct_000028",
