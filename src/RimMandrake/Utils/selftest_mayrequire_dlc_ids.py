@@ -19,7 +19,7 @@ import tempfile
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 LUDEON = {"ludeon.rimworld", "ludeon.rimworld.royalty", "ludeon.rimworld.ideology", "ludeon.rimworld.biotech",
           "ludeon.rimworld.anomaly", "ludeon.rimworld.odyssey"}
-ATTR = re.compile(r'MayRequire(?:AnyOf)?\s*=\s*"([^"]*)"')
+ATTR = re.compile(r'''MayRequire(?:AnyOf)?\s*=\s*(?:"([^"]*)"|'([^']*)')''')
 
 
 def bad_ids(root):
@@ -34,7 +34,7 @@ def bad_ids(root):
                 for n, line in enumerate(f, 1):
                     for m in ATTR.finditer(line):
                         read += 1
-                        for pid in m.group(1).split(","):
+                        for pid in (m.group(1) or m.group(2) or "").split(","):
                             pid = pid.strip()
                             if pid.lower().startswith("ludeon.") and pid.lower() not in LUDEON:
                                 out.append((os.path.relpath(p, root), n, pid))
@@ -45,10 +45,12 @@ def main():
     with tempfile.TemporaryDirectory() as t:
         with open(os.path.join(t, "bad.xml"), "w") as f:
             f.write('<Defs>\n<li MayRequire="Ludeon.RimWorld.Odysse">x</li>\n'
-                    '<li MayRequireAnyOf="Ludeon.Rimworld.Royalty, ludeon.rimworld.biotech">y</li>\n</Defs>\n')
+                    '<li MayRequireAnyOf="Ludeon.Rimworld.Royalty, ludeon.rimworld.biotech">y</li>\n'
+                    "<li MayRequire='Ludeon.RimWorld.Odysse'>z</li>\n</Defs>\n")
         found, _ = bad_ids(t)
-        if found != [("bad.xml", 2, "Ludeon.RimWorld.Odysse")]:
-            print("FAIL control: expected exactly the misspelt id on line 2, got %r" % (found,))
+        expected = [("bad.xml", n, "Ludeon.RimWorld.Odysse") for n in (2, 4)]
+        if found != expected:
+            print("FAIL control: expected %r, got %r" % (expected, found))
             return 1
     hits, read = bad_ids(os.path.join(REPO, "src"))
     if read < 1000:
