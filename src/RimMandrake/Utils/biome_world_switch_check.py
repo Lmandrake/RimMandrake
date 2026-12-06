@@ -90,6 +90,30 @@ def candidate_names(src_defs):
     return names
 
 
+def formula_names(candidates, src_defs, fwd, rev):
+    """-> (by_formula, conflict) for the names the dump does not know (`fwd`/`rev`: the dump's hash table).
+    by_formula: formula hash -> the one name a tile with that hash holds on a load of today's mods. A hash that
+    several candidates share names the one src BiomeDef among them: a retired name (no src BiomeDef) is in no
+    game of ours, so it cannot take the hash from a src def that is loaded (ShortHashGiver gives each hash to one
+    loaded def). A hash that several candidates share with no src BiomeDef, or with two, names nothing
+    (UNMEASURED).
+    conflict: formula hashes of a src BiomeDef the dump does not know that the dump gives another def: the
+    save's mod set may have given the hash to that src def instead, so neither name is trusted there. A retired
+    name never makes a conflict: it is in no game of ours, so the dump's def holds the hash on a load."""
+    groups = {}
+    for n in candidates:
+        if n not in rev:
+            groups.setdefault(short_hash(n), set()).add(n)
+    by_formula = {}
+    for h, ns in groups.items():
+        own = sorted(n for n in ns if n in src_defs)
+        if len(ns) == 1:
+            by_formula[h] = next(iter(ns))
+        elif len(own) == 1:
+            by_formula[h] = own[0]
+    return by_formula, {h for h, ns in groups.items() if h in fwd and any(n in src_defs for n in ns)}
+
+
 def decode(save, fwd, by_formula, conflict=frozenset()):
     g = worldmap.WorldGrid(save)
     names, unnamed = [], set()
@@ -111,21 +135,17 @@ def main(argv=None):
         print("UNMEASURED: no save at %s" % save)
         return 2
 
-    fwd, rev = worldmap.load_hash_table("BiomeDef")
+    try:
+        fwd, rev = worldmap.load_hash_table("BiomeDef")
+    except OSError as e:
+        print("UNMEASURED: no offline def dump to name biome hashes (%s)" % e)
+        return 2
     agree = sum(1 for h, n in fwd.items() if short_hash(n) == h)
     if not fwd or agree < 0.9 * len(fwd):
         print("UNMEASURED: hash formula agrees with the dump on %d of %d BiomeDefs" % (agree, len(fwd)))
         return 2
     src_defs = src_biome_defs()
-    # A fallback hash two candidates share names neither: those tiles stay unnamed (UNMEASURED).
-    groups = {}
-    for n in candidate_names(src_defs):
-        if n not in rev:
-            groups.setdefault(short_hash(n), set()).add(n)
-    by_formula = {h: next(iter(ns)) for h, ns in groups.items() if len(ns) == 1}
-    # A fallback name whose formula hash the dump gives another def: the save's mod set may have given it to
-    # the fallback instead, so neither name is trusted there.
-    conflict = {h for h in groups if h in fwd}
+    by_formula, conflict = formula_names(candidate_names(src_defs), src_defs, fwd, rev)
 
     # Sanity probe: the instrument must SEE donors where they are known to be.
     if a.probe:

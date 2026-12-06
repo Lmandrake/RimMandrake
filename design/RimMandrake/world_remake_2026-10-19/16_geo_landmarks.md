@@ -26,8 +26,9 @@ build is a separate item, `GEOSTONE_BUILD_SIX_LABELS_AWAIT_STAMP`.
 - **Geology crosses biome lines.** That is the point of idea 7. Five of the six landmarks span four or five
   biomes. The sixth, the Coldstone Shield, is a single upland.
 - **Stones come in two columns.** `stones_now` takes only defs that exist; the checker resolves each against `src/`
-  and the def db. `stones_planned` may name a stone that does not exist yet, but only with the live item that owes
-  it. Every landmark keeps at least one plain (non-resource) natural rock, because
+  and the def db. `stones_planned` may name a stone that does not exist yet, but only with what owes
+  it in `owed_item`: a live ledger item, or a standing ruling written `rule:<repo path>::<text>`, which the checker
+  finds in that file. Every landmark keeps at least one plain (non-resource) natural rock, because
   `src/RimMandrake/Stillsand/Source/RM_PreciousCaves.cs:846` picks one from the list.
 - **Metal is not stone.** Any metal a landmark suggests, such as meteoric iron or the deck plate's Steel, is a row
   in the mineral matrix (`MINERAL_MATRIX_DESIGN_ROUND_TWO_SPARSER`), not something decided here.

@@ -258,6 +258,21 @@ def ledger_item_exists(root=LEDGER):
     return lambda i: states.get(i) in OPENING
 
 
+def owed_rule_holds(owed, root=REPO):
+    """`rule:<repo path>::<text>` names a standing ruling that owes the work instead of a ledger item (a ruling that
+    says who builds the stone, e.g. biome_rulings.md, after its item was dropped into that rule).
+    -> True when the path holds the text, False when it does not, None when `owed` is not of this form."""
+    m = re.match(r"^rule:(.+?)::(.+)$", owed)
+    if not m:
+        return None
+    path = os.path.join(root, m.group(1).strip())
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return m.group(2).strip() in fh.read()
+    except OSError:
+        return False
+
+
 # ---- the checks -------------------------------------------------------------------------------------------
 def check(spec_rows, tiles, nb, stones, n_tiles=PLANET_TILES, item_exists=None, planet=None, stones_measured=True):
     """Return a list of failure strings (empty = PASS). `stones` maps defName -> info or None.
@@ -314,7 +329,10 @@ def check(spec_rows, tiles, nb, stones, n_tiles=PLANET_TILES, item_exists=None, 
             if stones.get(s) is None and stones_measured:
                 if not owed:
                     fails.append("%s planned stone %s does not exist and no owed_item names who builds it" % (tag, s))
-        if owed and not item_exists(owed):
+        rule = owed_rule_holds(owed) if owed else None
+        if rule is False:
+            fails.append("%s owed_item %s: that ruling text is not in that file" % (tag, owed))
+        elif owed and rule is None and not item_exists(owed):
             fails.append("%s owed_item %s is not a live item (ledger: never filed, or closed/dropped/superseded)" % (tag, owed))
         if planet is not None:
             biomes = {planet["biome"][t] for t in ts}
@@ -469,6 +487,13 @@ def cmd_selftest(_a):
     expect("planned stone with no owner fails", check(bad, t_good, nb, stones, item_exists=live), "no owed_item")
     bad = [dict(good[0], owed_item="DEAD")]
     expect("dead owed item fails", check(bad, t_good, nb, stones, item_exists=live), "not a live item")
+    rule = "rule:design/RimMandrake/biome_rulings.md::## Each biome names its stones"
+    expect("owed ruling that resolves passes", check([dict(good[0], owed_item=rule)], t_good, nb, stones,
+                                                      item_exists=live), None)
+    expect("owed ruling whose text is gone fails", check([dict(good[0], owed_item=rule + " NOT THERE")], t_good, nb,
+                                                          stones, item_exists=live), "ruling text is not in")
+    expect("owed ruling in a missing file fails", check([dict(good[0], owed_item="rule:no/such.md::x")], t_good, nb,
+                                                         stones, item_exists=live), "ruling text is not in")
     expect("disconnected patch fails", check(good, {"RM_Geo_Alpha": list(range(0, 6)) + [30, 31]}, nb, stones,
                                              item_exists=live), "connected")
     expect("centre outside fails", check([dict(good[0], centre_tile="12")], t_good, nb, stones, item_exists=live),
@@ -500,7 +525,9 @@ def cmd_selftest(_a):
                                ("decoded planet passes the fingerprint", {"unresolved": []}, 0),
                                ("dump blind to a sea fails", {"unresolved": [], "known_biomes": {"RM_TheScald"}}, 1),
                                ("dump with no manifest fails", {"unresolved": [], "dump_mods": None}, 1)):
-        ok = fingerprint(dict(base, **extra)) == want
+        import contextlib, io
+        with contextlib.redirect_stdout(io.StringIO()):     # a planted fault's own FAIL line is not this test's verdict
+            ok = fingerprint(dict(base, **extra)) == want
         print("%s %s" % ("ok  " if ok else "FAIL", label))
         n_fail += 0 if ok else 1
     # owed-item liveness from a toy ledger: legacy file + shards, ts order, reopen after close, absent ledger refuses
@@ -561,7 +588,7 @@ def cmd_selftest(_a):
                 rc_unm = cmd_check(argparse.Namespace(spec=sp, save=None, dump=None))
             out_unm = buf.getvalue()
             ok = rc_unm == 2 and "UNMEASURED" in out_unm and "FAIL " not in out_unm and "PASS:" not in out_unm
-            print("%s cmd_check with unavailable def db returns UNMEASURED (rc=2), never PASS or false FAIL"
+            print("%s cmd_check with unavailable def db returns UNMEASURED (rc=2), never a PASS or a false failure"
                   % ("ok  " if ok else "FAIL"))
             n_fail += 0 if ok else 1
             globals()["resolve_stones"] = lambda names, src=None, dump=None: (

@@ -284,7 +284,7 @@ def main():
     # 5. every src def reference to one of their defs is absorbed by us or guarded
     theirs = mod_defs()
     if len(theirs) < 100 or "VRE_Archon" not in theirs or "VRE_ShortPregnancy" not in theirs:
-        print("UNMEASURED  the three mods' defs are not readable under %s (%d)" % (WORKSHOP, len(theirs)))
+        print("UNMEASURED, not a pass or a fail: the three mods' defs are not readable under %s (%d)" % (WORKSHOP, len(theirs)))
         if FAILS:
             print("FAIL %d: %s" % (len(FAILS), FAILS))
             return 1
@@ -331,7 +331,7 @@ def main():
     # 6. the canonical start save
     sp = start_save()
     if sp is None or not sp.exists():
-        print("UNMEASURED  start save not readable: %s" % sp)
+        print("UNMEASURED, not a pass or a fail: start save not readable: %s" % sp)
         if FAILS:
             print("FAIL %d: %s" % (len(FAILS), FAILS))
             return 1
