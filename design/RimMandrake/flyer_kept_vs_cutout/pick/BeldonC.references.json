@@ -1,0 +1,26 @@
+{
+ "canon": [
+  {
+   "path": "design/RimStarWars/canon_references/beldon/wookieepedia_woswfg.webp"
+  },
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick/Beldon_male_kept_now.png"
+  }
+ ],
+ "grounded": [
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick/BeldonC_grounded_now.png"
+  },
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick/BeldonC_grounded_A.png"
+  }
+ ],
+ "flight": [
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick/BeldonC_flight_now.png"
+  },
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick/BeldonC_flight_A.png"
+  }
+ ]
+}

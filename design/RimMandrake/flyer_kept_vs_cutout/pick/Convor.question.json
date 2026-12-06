@@ -1,0 +1,21 @@
+{
+ "key": "flyer_canon_redraw",
+ "label": "Convor male and female: canon redraw (A), more alien, against what ships",
+ "options": [
+  [
+   "A",
+   "Take the canon redraw (grounded and flight)"
+  ],
+  [
+   "keep",
+   "Keep what ships"
+  ]
+ ],
+ "rows": {
+  "canon": {},
+  "male_grounded": {},
+  "male_flight": {},
+  "female_grounded": {},
+  "female_flight": {}
+ }
+}

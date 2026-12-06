@@ -1,0 +1,130 @@
+# Canon check of five flyers: the pictures in the game against canon (2026-12-06)
+
+Item: RIMMANDRAKE_REDRAW_FLYERS_FROM_CANON_CONVOR_MORE_ALIEN. The owner's order, at the comparison pictures in this
+folder (2026-12-06): "I need you to do a canon check on all of this art, unfortunately. Only the Beldon initial
+offering looks good (the others to its right are horrible). The rest of them need to be compared to canon badly and
+then regenerated. The Convor is the trickiest. Canon only has these plushy-looking, cartoon-looking images of an owl
+with a tail. So we need to emphasize what alien content is provided to us in the imagery (strange colors, eyes, etc.)
+to move it from just "an owl with a tail" towards more alien versions of what canon offers."
+
+The canon for each creature is its folder in `design/RimStarWars/canon_references/` (the `## Must show` lines and the
+pictures). "Grounded" is the picture of the standing or floating creature (`<Folder>/<Name>_<facing>.png`). "Flight
+frames" are the flip-book (`<Name>_Flying_<n>_<facing>.png`). Each verdict below is one look by this run at the
+pictures in this folder and at the textures in `src/RimStarWars/SWBestiary/Textures/`.
+
+## Neebray (`RSW_Neebray`, canon `neebray/`)
+
+Canon: the game creature is the BABY (bird-sized, limbless, a body large for its wings, two large partly translucent
+wings and two small tail-fin wings, a large mouth with a red tongue and sharp teeth, SIX large eyes, a stub of the jaw
+tendril). Colour: a solid body (red is a canon form) with a lighter belly and translucent wings (light blue is the
+canon partner of red). The adult pictures (`wookieepedia_canon_2.webp`, `wookieepedia_legends_1.webp`) add the head
+shape: a cluster of ORANGE eyes on the brow, wings with a thick leading-edge spar and ribbed translucent membrane.
+
+| picture | matches canon | does not match canon |
+|---|---|---|
+| grounded (kept, painted) | limbless; red body, paler belly; translucent light-blue wings; two small tail fins; toothy mouth with red inside; a small jaw stub | the eyes are small black beads, not "six large eyes" (canon art: orange eyes in a brow cluster); the wings are drawn as fish pectoral fins with a fish fin outline, not broad manta wings with a leading-edge spar; the whole reads as a red fish |
+| flight frames (kept, donor cartoon) | red body, pale wings | flat cartoon with a heavy black outline (B1a); yellow dot eyes (four or five, not six); wings flat grey-blue paper shapes, not translucent membrane; a different creature from the grounded picture; the body moves between frames (his rule of 2026-10-20) |
+
+Redraw: keep the kept colour pair (red body, translucent light-blue wings). Make six large amber-orange eyes in a
+brow cluster, broad translucent manta wings with a darker leading-edge spar and fine ribs, two small tail-fin wings,
+the gaping toothed mouth with the red tongue, and the jaw tendril stub. Wet amphibian skin, no outline.
+
+## PekoPeko male (`RSW_PekoPeko`, texPath `RimStarWars/SWBestiary/PekoPeko/PekoPeko_m`, canon `pekopeko/`)
+
+Canon (owner ruling 2026-09-14, "Follow #3 closely": the Whitlatch field-guide plate): a real bird; a long S-curved
+neck; a long hooked, crested beak and skull with a dark crest at the back of the head; peacock/slate-blue wings and
+tail with pale edging; clawed wings; a yellow throat patch; very long trailing tail plumes whose diamond-shaped tips
+are fringed in gold. The sibling keep is the female (`PekoPeko_f_*`): painted, blue, gold-edged plumes, crested hooked
+beak, yellow throat.
+
+| picture | matches canon | does not match canon |
+|---|---|---|
+| grounded (kept) | blue; a long tail with gold marks; a crest | flat cartoon with a heavy black and white outline (B1, B1a); no real feather structure; no yellow throat patch that reads; the neck is a short stub; a different artist from the painted female sibling (B3) |
+| flight frames (kept) | blue | frames 2 to 4 of east, and all of south and north, are the same flat cartoon; east frame 1 is a 512 px painted phoenix (a different bird, a different size and canvas); the body moves between frames |
+
+Redraw: the field-guide bird in the painted style of the female sibling. Slate and peacock blue body and wings with
+pale edges, a yellow throat patch, a long S neck, a long hooked beak with a dark crest at the back of the skull, wing
+claws, and a long train of tail plumes whose diamond tips are fringed in gold. The male carries the longer, more
+ornate train (a peacock is the canon source of the colour). Wings folded on the ground.
+
+## Convor male and Convor female (`RSW_Convor`, canon `convor/`)
+
+Canon pictures: the Card Trader render (`wookieepedia_convoree_infobox.png`, a soft cartoon owl) and the live-action
+still of Morai (`starwarscom_morai_ahsoka.jpg`, a barn owl small in frame). Canon text: plumage gold, green or brown;
+Morai is green and white with GREEN eyes; a long PREHENSILE (grasping) tail; carnivore; 0.2 m. Canon shows these
+alien traits, and the redraw makes each one stronger:
+
+- **eyes**: very large, round, glossy amber-gold eyes with a dark ring around each (the render); green eyes on Morai;
+- **ear tufts**: two pale cream, pointed feather flaps that stand out sideways from the sides of the head, like small
+  ears (the render), not an Earth owl's tufts on top of the head;
+- **tail**: a long, thin, bare-looking tail with pale bands, coiled at the feet like a monkey's tail (the render): a
+  limb, not feathers;
+- **feet**: dark, bare, hand-like toes with hooked claws;
+- **body**: round and neckless, the head merging into the body (the render);
+- **colour**: gold, green or brown plumage (text), green and white (Morai); no Earth owl is green;
+- **wings**: long, separated, finger-like primaries (the render's left wing).
+
+| picture | matches canon | does not match canon |
+|---|---|---|
+| male grounded (kept, painted) | real feather texture; long ringed tail; normal owl proportions | it IS an Earth owl with a tail (his words): brown barred plumage of a real owl, a small Earth-owl face disc, small eyes, no side tufts; the tail is a fluffy ringed lemur tail held up in a hook, not a thin grasping tail coiled at the feet |
+| female grounded (kept, cartoon) | green cap and white face (Morai's colours); a curled tail; side tufts | flat cartoon with a heavy black outline (B1a); tiny dot eyes; a different artist and size class from the male (B3) |
+| male and female flight frames (kept) | tan, brown and cream; side tufts; a banded tail | flat cartoon with a heavy black outline; a thin straight tail held out behind; the body moves between frames; not the grounded creature |
+
+Redraw: one alien owl species in the painted house style, the two sexes matched. Both: the round neckless body, very
+large luminous eyes rimmed in dark skin, the pale side ear-flaps, finger-like primaries, bare dark hand-like feet, and
+a long thin banded prehensile tail coiled around itself at the feet. Male: gold-and-brown plumage with a green
+iridescent sheen and amber-gold eyes. Female: the Morai colours, green and white plumage with green eyes. Never
+purple or blue (that is the Kiros bird, the canon negative).
+
+The canon entry's `## Must show` asks for "normal-sized eyes (not oversized cartoon eyes)" (written 2026-10-09, after
+his realism ruling of 2026-10-08). His order of 2026-12-06 asks to emphasise the eyes. The redraw follows his newer
+words: larger eyes than an Earth owl, drawn as real eyes (wet, glossy, lit), never as cartoon discs.
+
+## Beldon female (`RSW_Beldon`, texPath `swanimals/Beldon/BeldonC`, canon `beldon/`)
+
+Canon (owner rulings 2026-09-14 and 2026-10-08): the painted field-guide plate (`wookieepedia_woswfg.webp`): a lumpy
+cluster of swollen orange-to-peach gas bladders with paler highlights, fine dark speckles and puckered frilled crowns;
+broad, thin, ragged orange fins out to the sides; a dense reddish-brown knobbly mass underneath; a curtain of long,
+thin, dark tendrils. Never purple. The sibling keep is the male Beldon set (`Beldon_*`), which he called good on
+2026-12-06: painted, orange, frilled crowns, sideways fins, tendrils.
+
+| picture | matches canon | does not match canon |
+|---|---|---|
+| grounded (kept, donor cartoon) | a cluster of round bladders; dark tendrils | pink-red, not orange-to-peach; a heavy black outline (B1a); flat smeared paint; no side fins on north and south; a long white slit on north; a different artist from the male (B3) |
+| flight frames (kept) | as grounded | the same three drawings with only the surface shimmer changed: no fin beats (0 outline pixels differ) |
+
+Redraw: the female drawn as the male set is drawn, with canon's look: the same painted bladders, crowns, fins and
+tendrils, told apart by a paler peach-and-cream palette with rose speckles and a rounder, lower cluster. The fins beat
+in flight; the bladders and tendrils hold still.
+
+## Search for art that exists (2026-12-06)
+
+`artpipe_state.py find` on Archmagi's art pipeline state (35120 entries) found older renders of each creature
+(`desertportb_convor_*`, `arteval_RSW_Neebray_r1/r2_*`, `arteval_RSW_PekoPeko__PekoPeko_m_r1-r3_ns_*`,
+`dregen_RSW_Beldon_BeldonC_v1_*`, `canon_beldon_v1_*`). Each is a render of a design that is in the game now or that
+was replaced by it. None is a canon-checked redraw of these flyers or a flight set with a still body. So the redraws
+are new jobs.
+
+## The redraws, the judge and the pick images (2026-12-06)
+
+The redraws came from the art queue on Archmagi (37 jobs; the masters are in `redraw/<Set>/`). The flight frames are
+cut-outs of a flight master: a still body plate and wing layers turned about a hinge, built by `flyer_cutout.py build`
+from `src/RimMandrake/Utils/art/flyer_cutout_sets/candidates/<Set>_canon.json`. Neebray and BeldonC fly from the
+grounded master; PekoPeko_m, Convor and Convor_f fly from a wings-open master (`<Set>_flymaster_<facing>.png`).
+
+- Convor v1 to v3 kept owl-sized eyes, because the canon entry's Must show asked for "normal-sized eyes". The entry now
+  follows his words of 2026-12-06, and v4 has the large wet eyes. A moderate version (v2) exists in the queue output,
+  grounded only, and it is not offered.
+- A blind rm-judge looked at all 30 pictures (`infrastructure/state/delegated/2026-12-06/flyer_canon_redraw.json`). It
+  removed five flight facings on the first look (C5a: torn wing edges and loose pieces on the stroke-extreme frame).
+- The cause: the bend zone at the wing root (`falloff`) was narrower than the wing's lever, so the far wing folded
+  over itself. Every facing now sets falloff to at least 1.8 × stroke angle (radians) × wing length. On its check of
+  the repairs, the judge passed all 30 pictures.
+- Polish, not a fault: PekoPeko_m east now beats less (wingtip 27 px on 512, was 75) because its bend zone is wide.
+- In flight, the wings of Convor and PekoPeko span the whole canvas. The body is then drawn smaller in flight than on
+  the ground. The install sets `flyingAnimationDrawSize` for the picked set.
+
+Pick images (canon and the kept sibling on top; then what ships now beside option A, grounded and flight; every canvas
+scaled to one size, as the game draws it): `pick/Neebray_pick.png`, `pick/BeldonC_pick.png`,
+`pick/PekoPeko_m_pick.png`, `pick/Convor_pick_1.png` and `pick/Convor_pick_2.png`. Nothing is installed: the pick and
+the install of each set wait for his answer.

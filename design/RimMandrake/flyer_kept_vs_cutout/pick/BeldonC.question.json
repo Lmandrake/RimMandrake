@@ -1,0 +1,19 @@
+{
+ "key": "flyer_canon_redraw",
+ "label": "Beldon female (BeldonC): canon redraw (A) against what ships",
+ "options": [
+  [
+   "A",
+   "Take the canon redraw (grounded and flight)"
+  ],
+  [
+   "keep",
+   "Keep what ships"
+  ]
+ ],
+ "rows": {
+  "canon": {},
+  "grounded": {},
+  "flight": {}
+ }
+}

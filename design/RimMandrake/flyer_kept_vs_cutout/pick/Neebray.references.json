@@ -1,0 +1,26 @@
+{
+ "canon": [
+  {
+   "path": "design/RimStarWars/canon_references/neebray/wookieepedia_canon_2.webp"
+  },
+  {
+   "path": "design/RimStarWars/canon_references/neebray/wookieepedia_legends_1.webp"
+  }
+ ],
+ "grounded": [
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick/Neebray_grounded_now.png"
+  },
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick/Neebray_grounded_A.png"
+  }
+ ],
+ "flight": [
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick/Neebray_flight_now.png"
+  },
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick/Neebray_flight_A.png"
+  }
+ ]
+}

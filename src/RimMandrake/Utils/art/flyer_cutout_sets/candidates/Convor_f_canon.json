@@ -1,0 +1,467 @@
+{
+ "set": "Convor_f_canon",
+ "folder": "src/RimStarWars/SWBestiary/Textures/swanimals/Convor",
+ "prefix": "Convor_f_Flying_",
+ "note": "RIMMANDRAKE_REDRAW_FLYERS_FROM_CANON_CONVOR_MORE_ALIEN (2026-12-06): the convor female, cut-out from generated flying masters of the canon redraw (design/RimMandrake/flyer_kept_vs_cutout/redraw/Convor_f/Convor_f_flymaster_<facing>.png, 256 px, edits of the accepted grounded east v4). South and north: both spread wings beat about the shoulders; east: the raised wing pair swings back and down about the shoulder, the full raise last. Head, ear-flaps, body, feet and tail stay in the plate. Candidate for his pick; nothing installed. Falloff per facing >= 1.8 x stroke angle (rad) x wing length: a narrower bend zone folds the far wing into torn jags (judge 2026-12-06, C5a).",
+ "facings": {
+  "east": {
+   "master": 1,
+   "order": "over",
+   "falloff": 196,
+   "source": {
+    "path": "design/RimMandrake/flyer_kept_vs_cutout/redraw/Convor_f/Convor_f_flymaster_east.png",
+    "rev": null,
+    "pad": 0,
+    "opaque_from": 250
+   },
+   "protect": [
+    [
+     [
+      178,
+      100
+     ],
+     [
+      256,
+      100
+     ],
+     [
+      256,
+      214
+     ],
+     [
+      178,
+      214
+     ]
+    ]
+   ],
+   "wings": [
+    {
+     "poly": [
+      [
+       26,
+       0
+      ],
+      [
+       206,
+       0
+      ],
+      [
+       198,
+       100
+      ],
+      [
+       182,
+       116
+      ],
+      [
+       170,
+       128
+      ],
+      [
+       150,
+       142
+      ],
+      [
+       125,
+       158
+      ],
+      [
+       100,
+       172
+      ],
+      [
+       26,
+       172
+      ]
+     ],
+     "hinge": [
+      174,
+      126
+     ],
+     "sign": 1,
+     "order": "over",
+     "poses": [
+      [
+       16,
+       0.94
+      ],
+      [
+       32,
+       0.88
+      ],
+      [
+       16,
+       0.94
+      ],
+      [
+       0,
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "south": {
+   "master": 1,
+   "order": "under",
+   "falloff": 69,
+   "source": {
+    "path": "design/RimMandrake/flyer_kept_vs_cutout/redraw/Convor_f/Convor_f_flymaster_south.png",
+    "rev": null,
+    "pad": 0,
+    "opaque_from": 250
+   },
+   "protect": [
+    [
+     [
+      86,
+      44
+     ],
+     [
+      170,
+      44
+     ],
+     [
+      170,
+      78
+     ],
+     [
+      86,
+      78
+     ]
+    ],
+    [
+     [
+      100,
+      76
+     ],
+     [
+      156,
+      76
+     ],
+     [
+      160,
+      130
+     ],
+     [
+      140,
+      230
+     ],
+     [
+      116,
+      230
+     ],
+     [
+      98,
+      130
+     ]
+    ]
+   ],
+   "wings": [
+    {
+     "poly": [
+      [
+       0,
+       50
+      ],
+      [
+       86,
+       50
+      ],
+      [
+       86,
+       78
+      ],
+      [
+       100,
+       80
+      ],
+      [
+       104,
+       96
+      ],
+      [
+       102,
+       118
+      ],
+      [
+       96,
+       134
+      ],
+      [
+       40,
+       136
+      ],
+      [
+       0,
+       130
+      ]
+     ],
+     "hinge": [
+      100,
+      92
+     ],
+     "sign": -1,
+     "poses": [
+      [
+       0,
+       1.0
+      ],
+      [
+       20,
+       0.95
+      ],
+      [
+       0,
+       1.0
+      ],
+      [
+       -16,
+       0.95
+      ]
+     ]
+    },
+    {
+     "poly": [
+      [
+       256,
+       50
+      ],
+      [
+       170,
+       50
+      ],
+      [
+       170,
+       78
+      ],
+      [
+       156,
+       80
+      ],
+      [
+       152,
+       96
+      ],
+      [
+       154,
+       118
+      ],
+      [
+       160,
+       134
+      ],
+      [
+       216,
+       136
+      ],
+      [
+       256,
+       130
+      ]
+     ],
+     "hinge": [
+      156,
+      92
+     ],
+     "sign": 1,
+     "poses": [
+      [
+       0,
+       1.0
+      ],
+      [
+       20,
+       0.95
+      ],
+      [
+       0,
+       1.0
+      ],
+      [
+       -16,
+       0.95
+      ]
+     ]
+    }
+   ]
+  },
+  "north": {
+   "master": 1,
+   "order": "under",
+   "falloff": 68,
+   "source": {
+    "path": "design/RimMandrake/flyer_kept_vs_cutout/redraw/Convor_f/Convor_f_flymaster_north.png",
+    "rev": null,
+    "pad": 0,
+    "opaque_from": 250
+   },
+   "protect": [
+    [
+     [
+      88,
+      34
+     ],
+     [
+      168,
+      34
+     ],
+     [
+      168,
+      74
+     ],
+     [
+      88,
+      74
+     ]
+    ],
+    [
+     [
+      98,
+      72
+     ],
+     [
+      158,
+      72
+     ],
+     [
+      160,
+      150
+     ],
+     [
+      140,
+      230
+     ],
+     [
+      116,
+      230
+     ],
+     [
+      96,
+      150
+     ]
+    ]
+   ],
+   "wings": [
+    {
+     "poly": [
+      [
+       0,
+       60
+      ],
+      [
+       90,
+       60
+      ],
+      [
+       96,
+       74
+      ],
+      [
+       100,
+       86
+      ],
+      [
+       98,
+       110
+      ],
+      [
+       96,
+       136
+      ],
+      [
+       40,
+       138
+      ],
+      [
+       0,
+       134
+      ]
+     ],
+     "hinge": [
+      98,
+      90
+     ],
+     "sign": -1,
+     "poses": [
+      [
+       0,
+       1.0
+      ],
+      [
+       20,
+       0.95
+      ],
+      [
+       0,
+       1.0
+      ],
+      [
+       -16,
+       0.95
+      ]
+     ]
+    },
+    {
+     "poly": [
+      [
+       256,
+       60
+      ],
+      [
+       166,
+       60
+      ],
+      [
+       160,
+       74
+      ],
+      [
+       156,
+       86
+      ],
+      [
+       158,
+       110
+      ],
+      [
+       160,
+       136
+      ],
+      [
+       216,
+       138
+      ],
+      [
+       256,
+       134
+      ]
+     ],
+     "hinge": [
+      158,
+      90
+     ],
+     "sign": 1,
+     "poses": [
+      [
+       0,
+       1.0
+      ],
+      [
+       20,
+       0.95
+      ],
+      [
+       0,
+       1.0
+      ],
+      [
+       -16,
+       0.95
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

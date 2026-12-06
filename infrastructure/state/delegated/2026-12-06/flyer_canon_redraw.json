@@ -1,0 +1,468 @@
+{
+ "judge_model": "claude-opus-5-5",
+ "brief": "design/RimMandrake/art_judge_brief.md@b3b99b07d3",
+ "subject": "RSW_Neebray, RSW_Beldon (BeldonC), RSW_PekoPeko (PekoPeko_m), RSW_Convor (Convor, Convor_f)",
+ "clone_head": "7833694de5",
+ "pictures_note": "redraw pictures and frames are uncommitted at judging time; picture fields are paths",
+ "canon_read": [
+  "design/RimStarWars/canon_references/{neebray,convor,pekopeko,beldon}/description.md + pictures",
+  "design/RimMandrake/flyer_kept_vs_cutout/canon_check.md"
+ ],
+ "verdicts": [
+  {
+   "subject": "Neebray",
+   "picture": "design/RimMandrake/flyer_kept_vs_cutout/redraw/Neebray/Neebray_east.png",
+   "facing": "east",
+   "kind": "grounded",
+   "verdict": "KEEP-AS-OPTION",
+   "notes": "Canon baby: limbless bird-sized body large for its wings, translucent wings + tail fins, lighter belly, red tongue/teeth, six eyes; realistic; panel true scale ok; B1a/D4 pass."
+  },
+  {
+   "subject": "Neebray",
+   "picture": "design/RimMandrake/flyer_kept_vs_cutout/redraw/Neebray/Neebray_south.png",
+   "facing": "south",
+   "kind": "grounded",
+   "verdict": "KEEP-AS-OPTION",
+   "notes": "As east; mouth, teeth and six eyes face camera; B1a/D4 pass."
+  },
+  {
+   "subject": "Neebray",
+   "picture": "design/RimMandrake/flyer_kept_vs_cutout/redraw/Neebray/Neebray_north.png",
+   "facing": "north",
+   "kind": "grounded",
+   "verdict": "KEEP-AS-OPTION",
+   "notes": "C1 holds: spotted back and tail fins, no face or eyes; B1a/D4 pass."
+  },
+  {
+   "subject": "Neebray",
+   "picture": "/mnt/d/ClaudeWork/scratch/flyredraw/frames/Neebray/Neebray_Flying_{1..4}_east.png",
+   "facing": "east",
+   "kind": "flight",
+   "verdict": "KEEP-AS-OPTION",
+   "notes": "Body still, wings clean; C4/C5a pass."
+  },
+  {
+   "subject": "Neebray",
+   "picture": "/mnt/d/ClaudeWork/scratch/flyredraw/frames/Neebray/Neebray_Flying_{1..4}_south.png",
+   "facing": "south",
+   "kind": "flight",
+   "first_look": {
+    "verdict": "REMOVE",
+    "violated": "C5a",
+    "quote": "Look at flyer frames one at a time, at full size. The head holds still and the eyes stay level. No wing lies baked along the body while another wing flaps. No wing breaks into specks where it turns edge-on. No body pixels leave with a lifted wing. Every part of a facing has its art.",
+    "seen": "Neebray_Flying_2_south.png: the leading edges of both wings are stair-stepped, torn jags (cut-out warp artifact) instead of a smooth membrane edge.",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/flyredraw/frames/Neebray/Neebray_Flying_2_south.png",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge_work/crop_nee_s2.png"
+    ],
+    "redo_brief": "Re-render south frame 2 from the same wing layer with smooth (bicubic/Lanczos) resampling so the membrane edge stays continuous; frames 1,3,4 unchanged."
+   },
+   "verdict": "KEEP-AS-OPTION",
+   "notes": "Repaired (wider bend zone); C5a passes on the repair check: Frame 2 membrane edges now smooth and whole; frames 1-4 clean."
+  },
+  {
+   "subject": "Neebray",
+   "picture": "/mnt/d/ClaudeWork/scratch/flyredraw/frames/Neebray/Neebray_Flying_{1..4}_north.png",
+   "facing": "north",
+   "kind": "flight",
+   "verdict": "KEEP-AS-OPTION",
+   "notes": "Body still, wings clean; C1 holds in flight; C5a pass."
+  },
+  {
+   "subject": "BeldonC",
+   "picture": "design/RimMandrake/flyer_kept_vs_cutout/redraw/BeldonC/BeldonC_east.png",
+   "facing": "east",
+   "kind": "grounded",
+   "verdict": "KEEP-AS-OPTION",
+   "notes": "Canon: lumpy orange bladder cluster, frilled crowns, ragged side fins, knobbly red-brown underside, dark tendrils, no face; B3 matches Beldon_* (same painterly speckled style, comparable size). D4: 24 px tendril-tip haze up to alpha 112 is part of the subject."
+  },
+  {
+   "subject": "BeldonC",
+   "picture": "design/RimMandrake/flyer_kept_vs_cutout/redraw/BeldonC/BeldonC_south.png",
+   "facing": "south",
+   "kind": "grounded",
+   "verdict": "KEEP-AS-OPTION",
+   "notes": "As east; B3/D4/B1a pass."
+  },
+  {
+   "subject": "BeldonC",
+   "picture": "design/RimMandrake/flyer_kept_vs_cutout/redraw/BeldonC/BeldonC_north.png",
+   "facing": "north",
+   "kind": "grounded",
+   "verdict": "KEEP-AS-OPTION",
+   "notes": "As east; no face to hide (C1 n/a beyond no-face); B3/D4/B1a pass."
+  },
+  {
+   "subject": "BeldonC",
+   "picture": "/mnt/d/ClaudeWork/scratch/flyredraw/frames/BeldonC/BeldonC_Flying_{1..3}_east.png",
+   "facing": "east",
+   "kind": "flight",
+   "verdict": "KEEP-AS-OPTION",
+   "notes": "Body still, fins beat cleanly; C5a pass (small cut step at top of left fin in frame 3 is polish)."
+  },
+  {
+   "subject": "BeldonC",
+   "picture": "/mnt/d/ClaudeWork/scratch/flyredraw/frames/BeldonC/BeldonC_Flying_{1..3}_north.png",
+   "facing": "north",
+   "kind": "flight",
+   "first_look": {
+    "verdict": "REMOVE",
+    "violated": "C5a",
+    "quote": "Look at flyer frames one at a time, at full size. The head holds still and the eyes stay level. No wing lies baked along the body while another wing flaps. No wing breaks into specks where it turns edge-on. No body pixels leave with a lifted wing. Every part of a facing has its art.",
+    "seen": "BeldonC_Flying_3_north.png: a stray fin-root fragment stays on the body above the lowered left fin, with a see-through hole at the hinge.",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/flyredraw/frames/BeldonC/BeldonC_Flying_3_north.png",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge_work/crop_bc_hinges.png",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge/BeldonC_parts.png"
+    ],
+    "redo_brief": "Erase the fin stub from the north body plate (inpaint the body behind the fin root) and re-render frames 2-3 so the lowered fin covers its hinge."
+   },
+   "verdict": "KEEP-AS-OPTION",
+   "notes": "Repaired (wider bend zone); C5a passes on the repair check: Frame 3 left fin whole, no fin-root fragment or hinge hole left on the body; frames 1-3 clean."
+  },
+  {
+   "subject": "BeldonC",
+   "picture": "/mnt/d/ClaudeWork/scratch/flyredraw/frames/BeldonC/BeldonC_Flying_{1..3}_south.png",
+   "facing": "south",
+   "kind": "flight",
+   "first_look": {
+    "verdict": "REMOVE",
+    "violated": "C5a",
+    "quote": "Look at flyer frames one at a time, at full size. The head holds still and the eyes stay level. No wing lies baked along the body while another wing flaps. No wing breaks into specks where it turns edge-on. No body pixels leave with a lifted wing. Every part of a facing has its art.",
+    "seen": "BeldonC_Flying_3_south.png: a thin stray fin spike floats above the left fin; BeldonC_Flying_2_south.png: a combed, smeared stair-step fragment at the top of the left fin.",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/flyredraw/frames/BeldonC/BeldonC_Flying_2_south.png",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/frames/BeldonC/BeldonC_Flying_3_south.png",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge_work/crop_bc_hinges.png",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge/BeldonC_parts.png"
+    ],
+    "redo_brief": "Clean the fin stub off the south body plate, cut the fin layer with a soft edge, re-render frames 2-3 with smooth resampling."
+   },
+   "verdict": "KEEP-AS-OPTION",
+   "notes": "Repaired (wider bend zone); C5a passes on the repair check: Frame 2 fin top smooth (no smeared stair-step), frame 3 no stray spike; frames 1-3 clean."
+  },
+  {
+   "subject": "PekoPeko_m",
+   "picture": "design/RimMandrake/flyer_kept_vs_cutout/redraw/PekoPeko_m/PekoPeko_m_east.png",
+   "facing": "east",
+   "kind": "grounded",
+   "verdict": "KEEP-AS-OPTION",
+   "notes": "Canon: long S-neck, hooked elongated beak, dark swept crest, wrist claws, long peacock-blue train edged pale gold, yellow throat; realistic; B3 matches PekoPeko_f palette/style (folded-wing pose differs, style same); B1a/D4 pass."
+  },
+  {
+   "subject": "PekoPeko_m",
+   "picture": "design/RimMandrake/flyer_kept_vs_cutout/redraw/PekoPeko_m/PekoPeko_m_south.png",
+   "facing": "south",
+   "kind": "grounded",
+   "verdict": "KEEP-AS-OPTION",
+   "notes": "As east; yellow throat patch faces camera; B1a/D4 pass."
+  },
+  {
+   "subject": "PekoPeko_m",
+   "picture": "design/RimMandrake/flyer_kept_vs_cutout/redraw/PekoPeko_m/PekoPeko_m_north.png",
+   "facing": "north",
+   "kind": "grounded",
+   "verdict": "KEEP-AS-OPTION",
+   "notes": "C1 holds: back of head and crest, no face; B1a/D4 pass."
+  },
+  {
+   "subject": "PekoPeko_m",
+   "picture": "/mnt/d/ClaudeWork/scratch/flyredraw/frames/PekoPeko_m/PekoPeko_m_Flying_{1..4}_east.png",
+   "facing": "east",
+   "kind": "flight",
+   "verdict": "KEEP-AS-OPTION",
+   "notes": "Body still, wings beat; C5a pass (frame 2 lower wing edge slightly combed: polish)."
+  },
+  {
+   "subject": "PekoPeko_m",
+   "picture": "/mnt/d/ClaudeWork/scratch/flyredraw/frames/PekoPeko_m/PekoPeko_m_Flying_{1..4}_south.png",
+   "facing": "south",
+   "kind": "flight",
+   "first_look": {
+    "verdict": "REMOVE",
+    "violated": "C5a",
+    "quote": "Look at flyer frames one at a time, at full size. The head holds still and the eyes stay level. No wing lies baked along the body while another wing flaps. No wing breaks into specks where it turns edge-on. No body pixels leave with a lifted wing. Every part of a facing has its art.",
+    "seen": "PekoPeko_m_Flying_2_south.png: the right wingtip breaks into loose specks and a torn shred floating above the tip.",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/flyredraw/frames/PekoPeko_m/PekoPeko_m_Flying_2_south.png",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge_work/crop_peko_tips.png"
+    ],
+    "redo_brief": "Re-render south frame 2 with smooth resampling and clip the wing layer's stray low-alpha pixels before the warp; frames 1,3,4 unchanged."
+   },
+   "verdict": "KEEP-AS-OPTION",
+   "notes": "Repaired (wider bend zone); C5a passes on the repair check: Frame 2 both wingtips whole, no loose specks or shreds; frames 1-4 clean."
+  },
+  {
+   "subject": "PekoPeko_m",
+   "picture": "/mnt/d/ClaudeWork/scratch/flyredraw/frames/PekoPeko_m/PekoPeko_m_Flying_{1..4}_north.png",
+   "facing": "north",
+   "kind": "flight",
+   "first_look": {
+    "verdict": "REMOVE",
+    "violated": "C5a",
+    "quote": "Look at flyer frames one at a time, at full size. The head holds still and the eyes stay level. No wing lies baked along the body while another wing flaps. No wing breaks into specks where it turns edge-on. No body pixels leave with a lifted wing. Every part of a facing has its art.",
+    "seen": "PekoPeko_m_Flying_2_north.png: both wingtips are torn into jagged loose fragments and specks (left tip worst).",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/flyredraw/frames/PekoPeko_m/PekoPeko_m_Flying_2_north.png",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge_work/crop_peko_tips.png"
+    ],
+    "redo_brief": "Re-render north frame 2 with smooth resampling (or a smaller tip warp) so both tips stay whole; frames 1,3,4 unchanged."
+   },
+   "verdict": "KEEP-AS-OPTION",
+   "notes": "Repaired (wider bend zone); C5a passes on the repair check: Frame 2 both wingtips whole, no torn fragments; frames 1-4 clean."
+  },
+  {
+   "subject": "Convor",
+   "picture": "design/RimMandrake/flyer_kept_vs_cutout/redraw/Convor/Convor_east.png",
+   "facing": "east",
+   "kind": "grounded",
+   "verdict": "KEEP-AS-OPTION",
+   "notes": "Canon + owner 2026-12-06 alien push met: very large glossy real eyes rimmed dark, pale side ear-flaps, long thin ringed tail coiled at the feet, dark hand-like clawed feet, round neckless body, gold-brown with green iridescent sheen, amber-gold eyes; painted realism, not a plush; no purple. B3 sexes matched (same artist, size, build). B1a/D4 pass."
+  },
+  {
+   "subject": "Convor",
+   "picture": "design/RimMandrake/flyer_kept_vs_cutout/redraw/Convor/Convor_south.png",
+   "facing": "south",
+   "kind": "grounded",
+   "verdict": "KEEP-AS-OPTION",
+   "notes": "As east; C1 south looks at camera."
+  },
+  {
+   "subject": "Convor",
+   "picture": "design/RimMandrake/flyer_kept_vs_cutout/redraw/Convor/Convor_north.png",
+   "facing": "north",
+   "kind": "grounded",
+   "verdict": "KEEP-AS-OPTION",
+   "notes": "C1 holds: back of head and ear-flaps, tail coil, no eyes or face."
+  },
+  {
+   "subject": "Convor",
+   "picture": "/mnt/d/ClaudeWork/scratch/flyredraw/frames/Convor/Convor_Flying_{1..4}_east.png",
+   "facing": "east",
+   "kind": "flight",
+   "verdict": "KEEP-AS-OPTION",
+   "notes": "Body plate still, head and eyes level, wings whole across frames; C4/C5a pass."
+  },
+  {
+   "subject": "Convor",
+   "picture": "/mnt/d/ClaudeWork/scratch/flyredraw/frames/Convor/Convor_Flying_{1..4}_south.png",
+   "facing": "south",
+   "kind": "flight",
+   "verdict": "KEEP-AS-OPTION",
+   "notes": "Body plate still, head and eyes level, wings whole across frames; C4/C5a pass."
+  },
+  {
+   "subject": "Convor",
+   "picture": "/mnt/d/ClaudeWork/scratch/flyredraw/frames/Convor/Convor_Flying_{1..4}_north.png",
+   "facing": "north",
+   "kind": "flight",
+   "verdict": "KEEP-AS-OPTION",
+   "notes": "Body plate still, head and eyes level, wings whole across frames; C4/C5a pass; C1 holds in flight (no face)."
+  },
+  {
+   "subject": "Convor_f",
+   "picture": "design/RimMandrake/flyer_kept_vs_cutout/redraw/Convor_f/Convor_f_east.png",
+   "facing": "east",
+   "kind": "grounded",
+   "verdict": "KEEP-AS-OPTION",
+   "notes": "Canon + owner 2026-12-06 alien push met: very large glossy real eyes rimmed dark, pale side ear-flaps, long thin ringed tail coiled at the feet, dark hand-like clawed feet, round neckless body, Morai green-and-white, green eyes; painted realism, not a plush; no purple. B3 sexes matched (same artist, size, build). B1a/D4 pass."
+  },
+  {
+   "subject": "Convor_f",
+   "picture": "design/RimMandrake/flyer_kept_vs_cutout/redraw/Convor_f/Convor_f_south.png",
+   "facing": "south",
+   "kind": "grounded",
+   "verdict": "KEEP-AS-OPTION",
+   "notes": "As east; C1 south looks at camera."
+  },
+  {
+   "subject": "Convor_f",
+   "picture": "design/RimMandrake/flyer_kept_vs_cutout/redraw/Convor_f/Convor_f_north.png",
+   "facing": "north",
+   "kind": "grounded",
+   "verdict": "KEEP-AS-OPTION",
+   "notes": "C1 holds: back of head and ear-flaps, tail coil, no eyes or face."
+  },
+  {
+   "subject": "Convor_f",
+   "picture": "/mnt/d/ClaudeWork/scratch/flyredraw/frames/Convor_f/Convor_f_Flying_{1..4}_east.png",
+   "facing": "east",
+   "kind": "flight",
+   "verdict": "KEEP-AS-OPTION",
+   "notes": "Body plate still, head and eyes level, wings whole across frames; C4/C5a pass."
+  },
+  {
+   "subject": "Convor_f",
+   "picture": "/mnt/d/ClaudeWork/scratch/flyredraw/frames/Convor_f/Convor_f_Flying_{1..4}_south.png",
+   "facing": "south",
+   "kind": "flight",
+   "verdict": "KEEP-AS-OPTION",
+   "notes": "Body plate still, head and eyes level, wings whole across frames; C4/C5a pass."
+  },
+  {
+   "subject": "Convor_f",
+   "picture": "/mnt/d/ClaudeWork/scratch/flyredraw/frames/Convor_f/Convor_f_Flying_{1..4}_north.png",
+   "facing": "north",
+   "kind": "flight",
+   "verdict": "KEEP-AS-OPTION",
+   "notes": "Body plate still, head and eyes level, wings whole across frames; C4/C5a pass; C1 holds in flight (no face)."
+  }
+ ],
+ "polish": [
+  "Convor_f plumage carries teal-cyan iridescent highlights; it reads green overall, so the canon negative (no purple/blue, Kiros bird) holds, but a greener sheen would be safer.",
+  "All grounded masters: interior alpha 250-254, not fully 255; invisible in game.",
+  "Flight frames 1 and 3 are identical in Neebray, Convor, Convor_f and PekoPeko_m (beat cycle repeats); fine.",
+  "PekoPeko_m east flight: after the repair the beat is small - wingtip top travels 52-79 px on the 512 canvas (was 52-127), about 5% of the frame; it reads at 128 px/cell and as a slight flutter at 32 px/cell. Not a flaw (no constraint sets a beat size). South/north beats still read clearly."
+ ],
+ "proposals": [
+  "C5a could name the cut-out warp artifact directly: 'a wing edge that stair-steps or tears into fragments at the extreme of its beat' (seen in Neebray S f2, PekoPeko_m S/N f2, BeldonC S f2) - the specks clause covers it only by reading.",
+  "A flight constraint could set a minimum readable beat (e.g. wingtip travel >= 8% of the flight canvas between extreme frames), since a wider bend zone trades tearing for a smaller beat (PekoPeko_m east, repair check 2026-12-06)."
+ ],
+ "contract": {
+  "item": "RIMMANDRAKE_REDRAW_FLYERS_FROM_CANON_CONVOR_MORE_ALIEN",
+  "family": "art_judge_brief",
+  "sha": "7833694de5",
+  "passed": [
+   {
+    "clause": "C1",
+    "evidence": [
+     "design/RimMandrake/flyer_kept_vs_cutout/redraw/Neebray/Neebray_north.png",
+     "design/RimMandrake/flyer_kept_vs_cutout/redraw/BeldonC/BeldonC_north.png",
+     "design/RimMandrake/flyer_kept_vs_cutout/redraw/PekoPeko_m/PekoPeko_m_north.png",
+     "design/RimMandrake/flyer_kept_vs_cutout/redraw/Convor/Convor_north.png",
+     "design/RimMandrake/flyer_kept_vs_cutout/redraw/Convor_f/Convor_f_north.png"
+    ]
+   },
+   {
+    "clause": "C4",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge/Neebray_parts.png",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge/BeldonC_parts.png",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge/PekoPeko_m_parts.png",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge/Convor_parts.png",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge/Convor_f_parts.png"
+    ]
+   },
+   {
+    "clause": "B1a",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge/Neebray_panel_ground.png",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge/BeldonC_panel_ground.png",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge/PekoPeko_m_panel_ground.png",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge/Convor_panel_ground.png",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge/Convor_f_panel_ground.png"
+    ]
+   },
+   {
+    "clause": "B3",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge_work/beldon_sibling.png",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge_work/peko_sibling.png",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge_work/convor_ground.png"
+    ]
+   },
+   {
+    "clause": "D4",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge_work/alpha_redraw.txt",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge_work/alpha2_redraw.txt",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge_work/border.txt"
+    ]
+   },
+   {
+    "clause": "C5a",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge/Neebray_grid2.png",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge/BeldonC_grid2.png",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge/PekoPeko_m_grid2.png",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge/Convor_grid2.png",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge/Convor_f_grid2.png",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge_work/rc/nee_s2_3x.png",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge/Neebray_grid2.png",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge_work/rc/bc_leftfin.png",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge_work/rc/bc_ns.png",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge_work/rc/bc_leftfin.png",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge_work/rc/bc_ns.png",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge_work/rc/pk_sn2.png",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge_work/rc/pk_tips_south.png",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge_work/rc/pk_sn2.png",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge_work/rc/pk_tips_north.png"
+    ]
+   }
+  ],
+  "refusals": [],
+  "first_look_refusals_resolved": [
+   "C5a Neebray south",
+   "C5a BeldonC north",
+   "C5a BeldonC south",
+   "C5a PekoPeko_m south",
+   "C5a PekoPeko_m north"
+  ]
+ },
+ "repair_check": {
+  "look": "second and last look (no third)",
+  "frames": "/mnt/d/ClaudeWork/scratch/flyredraw/frames (rebuilt in place; first-look frames in frames_judged1/)",
+  "repair": "coordinator: falloff >= 1.8 x stroke angle x wing length on all 15 facings; masters and poses unchanged",
+  "changed": [
+   {
+    "subject": "Neebray",
+    "facing": "south",
+    "from": "REMOVE",
+    "to": "KEEP-AS-OPTION",
+    "seen": "Frame 2 membrane edges now smooth and whole; frames 1-4 clean.",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge_work/rc/nee_s2_3x.png",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge/Neebray_grid2.png"
+    ]
+   },
+   {
+    "subject": "BeldonC",
+    "facing": "north",
+    "from": "REMOVE",
+    "to": "KEEP-AS-OPTION",
+    "seen": "Frame 3 left fin whole, no fin-root fragment or hinge hole left on the body; frames 1-3 clean.",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge_work/rc/bc_leftfin.png",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge_work/rc/bc_ns.png"
+    ]
+   },
+   {
+    "subject": "BeldonC",
+    "facing": "south",
+    "from": "REMOVE",
+    "to": "KEEP-AS-OPTION",
+    "seen": "Frame 2 fin top smooth (no smeared stair-step), frame 3 no stray spike; frames 1-3 clean.",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge_work/rc/bc_leftfin.png",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge_work/rc/bc_ns.png"
+    ]
+   },
+   {
+    "subject": "PekoPeko_m",
+    "facing": "south",
+    "from": "REMOVE",
+    "to": "KEEP-AS-OPTION",
+    "seen": "Frame 2 both wingtips whole, no loose specks or shreds; frames 1-4 clean.",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge_work/rc/pk_sn2.png",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge_work/rc/pk_tips_south.png"
+    ]
+   },
+   {
+    "subject": "PekoPeko_m",
+    "facing": "north",
+    "from": "REMOVE",
+    "to": "KEEP-AS-OPTION",
+    "seen": "Frame 2 both wingtips whole, no torn fragments; frames 1-4 clean.",
+    "evidence": [
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge_work/rc/pk_sn2.png",
+     "/mnt/d/ClaudeWork/scratch/flyredraw/judge_work/rc/pk_tips_north.png"
+    ]
+   }
+  ],
+  "polish_spots": "BeldonC east f3 fin-top step and shred: gone (rc/bc_east.png). PekoPeko_m east f2 combed lower edge: gone (rc/pk_east.png). Convor east f2 far-wing notch and combed edge: gone (rc/Convor_east_f2.png). Convor north f2 shoulder step: gone (rc/Convor_north_f2.png). Convor_f north f2 tip specks: gone (rc/Convor_f_north_f2.png).",
+  "glance_other_facings": "Neebray E/N, BeldonC E, PekoPeko_m E, Convor and Convor_f all facings (judge/*_grid2.png): nothing new broken; body still, head and eyes level, wings whole.",
+  "probes": "72 flight files: no isolated alpha specks in any frame; border alpha <= 8 (faint haze, same as first look, not clipping) (rc/d4.txt).",
+  "pekopeko_east_beat": "small but readable: wingtip travel 27 px of 512 (was 75); polish only."
+ }
+}

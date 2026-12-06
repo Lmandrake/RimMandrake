@@ -1,0 +1,435 @@
+{
+ "set": "PekoPeko_m_canon",
+ "folder": "src/RimStarWars/SWBestiary/Textures/swanimals/PekoPeko",
+ "prefix": "PekoPeko_m_Flying_",
+ "note": "RIMMANDRAKE_REDRAW_FLYERS_FROM_CANON_CONVOR_MORE_ALIEN (2026-12-06): cut-out from generated flying masters of the canon redraw (design/RimMandrake/flyer_kept_vs_cutout/redraw/PekoPeko_m/PekoPeko_m_flymaster_<facing>.png, 512 px, edits of the accepted grounded east). South and north: both spread wings beat about the shoulders; east: the raised wing pair swings down through the stroke (vertical squash through the shoulder line, |sy| >= 0.55). Head, neck, body, legs and the tail train stay in the plate. Candidate for his pick; nothing installed. Falloff per facing >= 1.8 x stroke angle (rad) x wing length: a narrower bend zone folds the far wing into torn jags (judge 2026-12-06, C5a).",
+ "facings": {
+  "east": {
+   "master": 1,
+   "order": "over",
+   "falloff": 357,
+   "source": {
+    "path": "design/RimMandrake/flyer_kept_vs_cutout/redraw/PekoPeko_m/PekoPeko_m_flymaster_east.png",
+    "rev": null,
+    "pad": 0,
+    "opaque_from": 250
+   },
+   "protect": [
+    [
+     [
+      372,
+      200
+     ],
+     [
+      512,
+      200
+     ],
+     [
+      512,
+      300
+     ],
+     [
+      366,
+      300
+     ]
+    ]
+   ],
+   "wings": [
+    {
+     "poly": [
+      [
+       110,
+       24
+      ],
+      [
+       400,
+       24
+      ],
+      [
+       400,
+       236
+      ],
+      [
+       378,
+       258
+      ],
+      [
+       352,
+       270
+      ],
+      [
+       330,
+       278
+      ],
+      [
+       300,
+       286
+      ],
+      [
+       270,
+       292
+      ],
+      [
+       240,
+       292
+      ],
+      [
+       200,
+       286
+      ],
+      [
+       150,
+       276
+      ],
+      [
+       110,
+       270
+      ]
+     ],
+     "hinge": [
+      320,
+      284
+     ],
+     "sign": 1,
+     "order": "over",
+     "poses": [
+      [
+       16,
+       0.92
+      ],
+      [
+       34,
+       0.85
+      ],
+      [
+       16,
+       0.92
+      ],
+      [
+       0,
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "south": {
+   "master": 1,
+   "order": "under",
+   "falloff": 174,
+   "source": {
+    "path": "design/RimMandrake/flyer_kept_vs_cutout/redraw/PekoPeko_m/PekoPeko_m_flymaster_south.png",
+    "rev": null,
+    "pad": 0,
+    "opaque_from": 250
+   },
+   "protect": [
+    [
+     [
+      222,
+      20
+     ],
+     [
+      290,
+      20
+     ],
+     [
+      294,
+      250
+     ],
+     [
+      304,
+      512
+     ],
+     [
+      208,
+      512
+     ],
+     [
+      218,
+      250
+     ]
+    ]
+   ],
+   "wings": [
+    {
+     "poly": [
+      [
+       0,
+       90
+      ],
+      [
+       140,
+       100
+      ],
+      [
+       200,
+       118
+      ],
+      [
+       226,
+       132
+      ],
+      [
+       232,
+       160
+      ],
+      [
+       228,
+       200
+      ],
+      [
+       216,
+       244
+      ],
+      [
+       200,
+       260
+      ],
+      [
+       0,
+       260
+      ]
+     ],
+     "hinge": [
+      226,
+      150
+     ],
+     "sign": -1,
+     "poses": [
+      [
+       0,
+       1.0
+      ],
+      [
+       22,
+       0.95
+      ],
+      [
+       0,
+       1.0
+      ],
+      [
+       -18,
+       0.95
+      ]
+     ]
+    },
+    {
+     "poly": [
+      [
+       512,
+       90
+      ],
+      [
+       372,
+       100
+      ],
+      [
+       312,
+       118
+      ],
+      [
+       286,
+       132
+      ],
+      [
+       280,
+       160
+      ],
+      [
+       284,
+       200
+      ],
+      [
+       296,
+       244
+      ],
+      [
+       312,
+       260
+      ],
+      [
+       512,
+       260
+      ]
+     ],
+     "hinge": [
+      286,
+      150
+     ],
+     "sign": 1,
+     "poses": [
+      [
+       0,
+       1.0
+      ],
+      [
+       22,
+       0.95
+      ],
+      [
+       0,
+       1.0
+      ],
+      [
+       -18,
+       0.95
+      ]
+     ]
+    }
+   ]
+  },
+  "north": {
+   "master": 1,
+   "order": "under",
+   "falloff": 166,
+   "source": {
+    "path": "design/RimMandrake/flyer_kept_vs_cutout/redraw/PekoPeko_m/PekoPeko_m_flymaster_north.png",
+    "rev": null,
+    "pad": 0,
+    "opaque_from": 250
+   },
+   "protect": [
+    [
+     [
+      222,
+      60
+     ],
+     [
+      290,
+      60
+     ],
+     [
+      294,
+      240
+     ],
+     [
+      304,
+      512
+     ],
+     [
+      208,
+      512
+     ],
+     [
+      218,
+      240
+     ]
+    ]
+   ],
+   "wings": [
+    {
+     "poly": [
+      [
+       0,
+       120
+      ],
+      [
+       220,
+       120
+      ],
+      [
+       228,
+       150
+      ],
+      [
+       226,
+       200
+      ],
+      [
+       222,
+       228
+      ],
+      [
+       200,
+       256
+      ],
+      [
+       0,
+       256
+      ]
+     ],
+     "hinge": [
+      226,
+      175
+     ],
+     "sign": -1,
+     "poses": [
+      [
+       0,
+       1.0
+      ],
+      [
+       22,
+       0.95
+      ],
+      [
+       0,
+       1.0
+      ],
+      [
+       -18,
+       0.95
+      ]
+     ]
+    },
+    {
+     "poly": [
+      [
+       512,
+       120
+      ],
+      [
+       292,
+       120
+      ],
+      [
+       284,
+       150
+      ],
+      [
+       286,
+       200
+      ],
+      [
+       290,
+       228
+      ],
+      [
+       312,
+       256
+      ],
+      [
+       512,
+       256
+      ]
+     ],
+     "hinge": [
+      286,
+      175
+     ],
+     "sign": 1,
+     "poses": [
+      [
+       0,
+       1.0
+      ],
+      [
+       22,
+       0.95
+      ],
+      [
+       0,
+       1.0
+      ],
+      [
+       -18,
+       0.95
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

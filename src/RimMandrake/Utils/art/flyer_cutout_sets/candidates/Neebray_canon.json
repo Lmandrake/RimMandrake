@@ -1,0 +1,545 @@
+{
+ "set": "Neebray_canon",
+ "folder": "src/RimStarWars/SWBestiary/Textures/swanimals/Neebray",
+ "prefix": "Neebray_Flying_",
+ "note": "RIMMANDRAKE_REDRAW_FLYERS_FROM_CANON_CONVOR_MORE_ALIEN (2026-12-06): cut-out from the canon redraw statics in design/RimMandrake/flyer_kept_vs_cutout/redraw/Neebray (256 px), padded 20 px a side to 296. The two big wings beat about their roots (+-16 deg); the head, body and both tail fins stay in the plate. Candidate for his pick; nothing installed. Falloff per facing >= 1.8 x stroke angle (rad) x wing length: a narrower bend zone folds the far wing into torn jags (judge 2026-12-06, C5a).",
+ "facings": {
+  "east": {
+   "master": 1,
+   "order": "over",
+   "falloff": 75,
+   "source": {
+    "path": "design/RimMandrake/flyer_kept_vs_cutout/redraw/Neebray/Neebray_east.png",
+    "rev": null,
+    "pad": 20,
+    "opaque_from": 250
+   },
+   "protect": [
+    [
+     [
+      172,
+      86
+     ],
+     [
+      284,
+      86
+     ],
+     [
+      284,
+      204
+     ],
+     [
+      172,
+      204
+     ]
+    ]
+   ],
+   "wings": [
+    {
+     "poly": [
+      [
+       14,
+       36
+      ],
+      [
+       150,
+       36
+      ],
+      [
+       170,
+       90
+      ],
+      [
+       172,
+       108
+      ],
+      [
+       165,
+       122
+      ],
+      [
+       155,
+       129
+      ],
+      [
+       140,
+       133
+      ],
+      [
+       120,
+       133
+      ],
+      [
+       100,
+       127
+      ],
+      [
+       80,
+       118
+      ],
+      [
+       58,
+       104
+      ],
+      [
+       34,
+       88
+      ],
+      [
+       14,
+       74
+      ]
+     ],
+     "hinge": [
+      156,
+      128
+     ],
+     "sign": -1,
+     "order": "over",
+     "poses": [
+      [
+       0,
+       1.0
+      ],
+      [
+       14,
+       1.0
+      ],
+      [
+       0,
+       1.0
+      ],
+      [
+       -14,
+       1.0
+      ]
+     ]
+    },
+    {
+     "poly": [
+      [
+       24,
+       250
+      ],
+      [
+       24,
+       204
+      ],
+      [
+       60,
+       198
+      ],
+      [
+       86,
+       190
+      ],
+      [
+       104,
+       182
+      ],
+      [
+       122,
+       186
+      ],
+      [
+       140,
+       192
+      ],
+      [
+       160,
+       194
+      ],
+      [
+       176,
+       194
+      ],
+      [
+       178,
+       206
+      ],
+      [
+       160,
+       250
+      ]
+     ],
+     "hinge": [
+      160,
+      192
+     ],
+     "sign": -1,
+     "order": "over",
+     "poses": [
+      [
+       0,
+       1.0
+      ],
+      [
+       10,
+       1.0
+      ],
+      [
+       0,
+       1.0
+      ],
+      [
+       -10,
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "south": {
+   "master": 1,
+   "order": "under",
+   "falloff": 51,
+   "source": {
+    "path": "design/RimMandrake/flyer_kept_vs_cutout/redraw/Neebray/Neebray_south.png",
+    "rev": null,
+    "pad": 20,
+    "opaque_from": 250
+   },
+   "protect": [
+    [
+     [
+      100,
+      90
+     ],
+     [
+      196,
+      90
+     ],
+     [
+      196,
+      215
+     ],
+     [
+      100,
+      215
+     ]
+    ]
+   ],
+   "wings": [
+    {
+     "poly": [
+      [
+       16,
+       88
+      ],
+      [
+       50,
+       90
+      ],
+      [
+       80,
+       106
+      ],
+      [
+       98,
+       124
+      ],
+      [
+       102,
+       138
+      ],
+      [
+       100,
+       152
+      ],
+      [
+       96,
+       166
+      ],
+      [
+       90,
+       178
+      ],
+      [
+       70,
+       184
+      ],
+      [
+       40,
+       178
+      ],
+      [
+       24,
+       150
+      ],
+      [
+       16,
+       110
+      ]
+     ],
+     "hinge": [
+      98,
+      146
+     ],
+     "sign": -1,
+     "poses": [
+      [
+       0,
+       1.0
+      ],
+      [
+       16,
+       1.0
+      ],
+      [
+       0,
+       1.0
+      ],
+      [
+       -16,
+       1.0
+      ]
+     ]
+    },
+    {
+     "poly": [
+      [
+       280,
+       88
+      ],
+      [
+       246,
+       90
+      ],
+      [
+       216,
+       106
+      ],
+      [
+       198,
+       124
+      ],
+      [
+       194,
+       138
+      ],
+      [
+       196,
+       152
+      ],
+      [
+       200,
+       166
+      ],
+      [
+       206,
+       178
+      ],
+      [
+       226,
+       184
+      ],
+      [
+       256,
+       178
+      ],
+      [
+       272,
+       150
+      ],
+      [
+       280,
+       110
+      ]
+     ],
+     "hinge": [
+      198,
+      146
+     ],
+     "sign": 1,
+     "poses": [
+      [
+       0,
+       1.0
+      ],
+      [
+       16,
+       1.0
+      ],
+      [
+       0,
+       1.0
+      ],
+      [
+       -16,
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "north": {
+   "master": 1,
+   "order": "under",
+   "falloff": 61,
+   "source": {
+    "path": "design/RimMandrake/flyer_kept_vs_cutout/redraw/Neebray/Neebray_north.png",
+    "rev": null,
+    "pad": 20,
+    "opaque_from": 250
+   },
+   "protect": [
+    [
+     [
+      128,
+      78
+     ],
+     [
+      168,
+      78
+     ],
+     [
+      182,
+      108
+     ],
+     [
+      186,
+      140
+     ],
+     [
+      182,
+      166
+     ],
+     [
+      114,
+      166
+     ],
+     [
+      110,
+      140
+     ],
+     [
+      114,
+      108
+     ]
+    ],
+    [
+     [
+      104,
+      174
+     ],
+     [
+      192,
+      174
+     ],
+     [
+      196,
+      208
+     ],
+     [
+      100,
+      208
+     ]
+    ]
+   ],
+   "wings": [
+    {
+     "poly": [
+      [
+       8,
+       78
+      ],
+      [
+       122,
+       78
+      ],
+      [
+       122,
+       170
+      ],
+      [
+       100,
+       178
+      ],
+      [
+       60,
+       182
+      ],
+      [
+       8,
+       172
+      ]
+     ],
+     "hinge": [
+      116,
+      130
+     ],
+     "sign": -1,
+     "poses": [
+      [
+       0,
+       1.0
+      ],
+      [
+       16,
+       1.0
+      ],
+      [
+       0,
+       1.0
+      ],
+      [
+       -16,
+       1.0
+      ]
+     ]
+    },
+    {
+     "poly": [
+      [
+       288,
+       78
+      ],
+      [
+       174,
+       78
+      ],
+      [
+       174,
+       170
+      ],
+      [
+       196,
+       178
+      ],
+      [
+       236,
+       182
+      ],
+      [
+       288,
+       172
+      ]
+     ],
+     "hinge": [
+      180,
+      130
+     ],
+     "sign": 1,
+     "poses": [
+      [
+       0,
+       1.0
+      ],
+      [
+       16,
+       1.0
+      ],
+      [
+       0,
+       1.0
+      ],
+      [
+       -16,
+       1.0
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

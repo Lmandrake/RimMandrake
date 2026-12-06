@@ -1,0 +1,198 @@
+{
+ "Neebray": {
+  "title": "Neebray: canon redraw (A) against what ships",
+  "order": [
+   "canon",
+   "grounded",
+   "flight"
+  ],
+  "rows": {
+   "canon": {
+    "heading": "Canon (and the kept sibling)",
+    "show_now": true,
+    "per_line": 3,
+    "pictures": {
+     "wookieepedia_canon_2.webp": {
+      "mark": "now",
+      "label": "canon: adult, orange brow eyes, spar-edged wings"
+     },
+     "wookieepedia_legends_1.webp": {
+      "mark": "now",
+      "label": "canon: adults in flight (The Clone Wars)"
+     }
+    }
+   },
+   "grounded": {
+    "heading": "Grounded (east, south, north)",
+    "now_label": "now: a red fish with small bead eyes",
+    "marks": {
+     "A": "six amber brow eyes, manta wings with a spar, toothed mouth"
+    },
+    "per_line": 2,
+    "notes": ""
+   },
+   "flight": {
+    "heading": "Flight frames",
+    "now_label": "now: flat cartoon, a different creature",
+    "marks": {
+     "A": "the grounded Neebray, wings beat"
+    },
+    "per_line": 2,
+    "notes": "Flight: rows east, south, north; columns are the frames. The body holds still; only the wings beat. Every canvas scaled to one size, as the game draws it."
+   }
+  }
+ },
+ "BeldonC": {
+  "title": "Beldon female (BeldonC): canon redraw (A) against what ships",
+  "order": [
+   "canon",
+   "grounded",
+   "flight"
+  ],
+  "rows": {
+   "canon": {
+    "heading": "Canon (and the kept sibling)",
+    "show_now": true,
+    "per_line": 3,
+    "pictures": {
+     "wookieepedia_woswfg.webp": {
+      "mark": "now",
+      "label": "canon: field-guide plate (orange bladders, frilled crowns, fins, tendrils)"
+     },
+     "Beldon_male_kept_now.png": {
+      "mark": "now",
+      "label": "sibling: male Beldon, kept (his 'initial offering')"
+     }
+    }
+   },
+   "grounded": {
+    "heading": "Grounded (east, south, north)",
+    "now_label": "now: pink-red donor cartoon with a black outline",
+    "marks": {
+     "A": "painted like the male: peach-orange bladders, rose speckles, fins"
+    },
+    "per_line": 2,
+    "notes": ""
+   },
+   "flight": {
+    "heading": "Flight frames",
+    "now_label": "now: the same drawings, no fin beat",
+    "marks": {
+     "A": "side fins beat, bladders and tendrils still"
+    },
+    "per_line": 2,
+    "notes": "Flight: rows east, south, north; columns are the frames. The body holds still; only the wings beat. Every canvas scaled to one size, as the game draws it."
+   }
+  }
+ },
+ "PekoPeko_m": {
+  "title": "PekoPeko male: canon redraw (A) against what ships",
+  "order": [
+   "canon",
+   "grounded",
+   "flight"
+  ],
+  "rows": {
+   "canon": {
+    "heading": "Canon (and the kept sibling)",
+    "show_now": true,
+    "per_line": 3,
+    "pictures": {
+     "wookieepedia_fieldguide.jpg": {
+      "mark": "now",
+      "label": "canon: field-guide plate (his 'Follow #3 closely')"
+     },
+     "wookieepedia_infobox.jpg": {
+      "mark": "now",
+      "label": "canon: infobox"
+     },
+     "PekoPeko_f_kept_now.png": {
+      "mark": "now",
+      "label": "sibling: female PekoPeko, kept"
+     }
+    }
+   },
+   "grounded": {
+    "heading": "Grounded (east, south, north)",
+    "now_label": "now: flat cartoon with an outline, stub neck",
+    "marks": {
+     "A": "the field-guide bird, painted like the female: S neck, crest, yellow throat, gold-tipped train"
+    },
+    "per_line": 2,
+    "notes": ""
+   },
+   "flight": {
+    "heading": "Flight frames",
+    "now_label": "now: cartoon frames plus one stray painted phoenix",
+    "marks": {
+     "A": "the grounded bird, wings beat"
+    },
+    "per_line": 2,
+    "notes": "Flight: rows east, south, north; columns are the frames. The body holds still; only the wings beat. Every canvas scaled to one size, as the game draws it."
+   }
+  }
+ },
+ "Convor": {
+  "title": "Convor male and female: canon redraw (A), more alien, against what ships",
+  "order": [
+   "canon",
+   "male_grounded",
+   "male_flight",
+   "female_grounded",
+   "female_flight"
+  ],
+  "rows": {
+   "canon": {
+    "heading": "Canon (and the kept sibling)",
+    "show_now": true,
+    "per_line": 3,
+    "pictures": {
+     "wookieepedia_convoree_infobox.png": {
+      "mark": "now",
+      "label": "canon: Card Trader render (eyes, side ear-flaps, coiled tail)"
+     },
+     "starwarscom_morai_ahsoka.jpg": {
+      "mark": "now",
+      "label": "canon: Morai (green and white, green eyes)"
+     }
+    }
+   },
+   "male_grounded": {
+    "heading": "Male, grounded",
+    "now_label": "now: an Earth owl with a lemur tail",
+    "marks": {
+     "A": "large wet amber eyes, side ear-flaps, green sheen, thin coiled tail, bare dark feet"
+    },
+    "per_line": 2,
+    "notes": ""
+   },
+   "male_flight": {
+    "heading": "Male, flight frames",
+    "now_label": "now: flat cartoon with an outline",
+    "marks": {
+     "A": "the grounded male, wings beat"
+    },
+    "per_line": 2,
+    "notes": "Flight: rows east, south, north; columns are the frames. The body holds still; only the wings beat. Every canvas scaled to one size, as the game draws it."
+   },
+   "female_grounded": {
+    "heading": "Female, grounded",
+    "now_label": "now: flat cartoon, tiny dot eyes",
+    "marks": {
+     "A": "Morai colours: green and white, large green eyes, same body as the male"
+    },
+    "per_line": 2,
+    "notes": ""
+   },
+   "female_flight": {
+    "heading": "Female, flight frames",
+    "now_label": "now: flat cartoon with an outline",
+    "marks": {
+     "A": "the grounded female, wings beat"
+    },
+    "per_line": 2,
+    "notes": "Flight: rows east, south, north; columns are the frames. The body holds still; only the wings beat. Every canvas scaled to one size, as the game draws it."
+   }
+  }
+ }
+}

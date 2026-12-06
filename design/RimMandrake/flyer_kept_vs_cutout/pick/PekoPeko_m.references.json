@@ -1,0 +1,29 @@
+{
+ "canon": [
+  {
+   "path": "design/RimStarWars/canon_references/pekopeko/wookieepedia_fieldguide.jpg"
+  },
+  {
+   "path": "design/RimStarWars/canon_references/pekopeko/wookieepedia_infobox.jpg"
+  },
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick/PekoPeko_f_kept_now.png"
+  }
+ ],
+ "grounded": [
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick/PekoPeko_m_grounded_now.png"
+  },
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick/PekoPeko_m_grounded_A.png"
+  }
+ ],
+ "flight": [
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick/PekoPeko_m_flight_now.png"
+  },
+  {
+   "path": "design/RimMandrake/flyer_kept_vs_cutout/pick/PekoPeko_m_flight_A.png"
+  }
+ ]
+}
