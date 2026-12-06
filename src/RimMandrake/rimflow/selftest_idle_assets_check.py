@@ -13,6 +13,7 @@ import shutil
 import sys
 import tempfile
 from types import SimpleNamespace as NS
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -139,6 +140,15 @@ def t_owner_holds_are_not_findings():
     assert _kinds(res2) == ["needs_conductor Graffiti", "off_ready mod:FlowWorks"], _kinds(res2)
 
 
+def t_owner_hold_suppresses_a_true_control_end():
+    IA = _ia()
+    control = dict(FLOWWORKS_OFF, extra=json.dumps({"end": {"kind": "closed", "item": "FLOWWORKS_GATE"}}))
+    owner = dict(CAULDRON_HOLD, scope=control["scope"])
+    src = replay_445(switches=[control, owner], end_check=lambda end: (True, "the gate closed"))
+    assert "off_end_holds mod:FlowWorks" not in _kinds(IA.findings(src, NOW)), IA.verdict_lines(IA.findings(src, NOW))
+    assert "off_end_holds mod:FlowWorks" in _kinds(IA.findings(dict(src, switches=[control]), NOW))
+
+
 def t_an_account_at_its_leave_line_is_quiet():
     IA = _ia()
     res = IA.findings(replay_445(account=(False, "every account is at its leave line (steven 100%, lukas 97%)")), NOW)
@@ -209,6 +219,51 @@ def t_a_blind_source_reads_could_not_look():
             ["needs_conductor:Graffiti:cycle_limit"], "a streak was lost or counted on a blind reading: %s" % p
     finally:
         shutil.rmtree(root, ignore_errors=True)
+
+
+def t_condition_reader_exception_preserves_other_findings_and_the_streak():
+    IA = _ia()
+
+    def unavailable(_):
+        raise OSError("reader disk unavailable")
+
+    control = dict(FLOWWORKS_OFF, extra=json.dumps({"end": {"kind": "closed", "item": "FLOWWORKS_GATE"}}))
+    for name, src, broken, key in (
+        ("readiness", replay_445(), unavailable, "off_ready:mod:FlowWorks:ct_000395"),
+        ("end_check", replay_445(switches=[control], end_check=lambda end: (True, "the gate closed")),
+         unavailable, "off_end:mod:FlowWorks:ct_000395"),
+        ("end_check", replay_445(switches=[control], end_check=lambda end: (True, "the gate closed")),
+         lambda end: None, "off_end:mod:FlowWorks:ct_000395"),
+    ):
+        with tempfile.TemporaryDirectory(prefix="ia_condition_") as root:
+            _tick(IA, root, src, NOW)
+            rc, lines, posted = _tick(IA, root, dict(src, **{name: broken}), NOW + 1800)
+            assert rc == 0 and any(ln.startswith("needs_conductor Graffiti") for ln in lines), lines
+            cause = "reader disk unavailable" if broken is unavailable else "returned no reading"
+            assert any(ln.startswith("could not look: " + name) and cause in ln for ln in lines), lines
+            assert IA.load_state(root)["findings"][key]["n"] == 1, lines
+            assert all(key not in keys for _, keys in posted), posted
+            _, _, posted = _tick(IA, root, src, NOW + 3600)
+            assert any(key in keys for _, keys in posted), posted
+
+
+def t_stale_lane_does_not_supply_asset_counts():
+    IA = _ia()
+    import game_lock as GL
+    import machine_line as ML
+
+    lane = dict(replay_445()["lane"], machines={"SteveDesktop": {"live": 0, "max_live": 2}})
+    with patch.object(IA, "_lane", return_value=lane), patch.object(ML, "read_local", return_value={
+        "cores": 14, "load1": 9.8, "load5": 9.0,
+    }), patch.object(ML, "line_of", return_value=(21, None, "")), patch.object(GL, "query_all", return_value=[]):
+        assets = IA._assets()
+
+    src = replay_445(lane=lane, assets=assets)
+    fresh = IA.findings(src, NOW)
+    assert any("SteveDesktop lane room: 0 of 2" in f["line"] for f in fresh["findings"]), fresh
+    stale = IA.findings(dict(src, lane=dict(lane, at=NOW - 4 * 3600)), NOW)
+    assert stale["findings"] and any(name == "lane" for name, _ in stale["blind"]), stale
+    assert all("SteveDesktop lane room: 0 of 2" not in f["line"] for f in stale["findings"]), stale["findings"][0]["line"]
 
 
 def t_four_answers_stay_apart():
@@ -318,8 +373,10 @@ def t_restart_wake_shows_the_findings():
 def main():
     failed = 0
     tests = [t_replay_of_four_forty_five_finds_all_three, t_owner_holds_are_not_findings,
+             t_owner_hold_suppresses_a_true_control_end,
              t_an_account_at_its_leave_line_is_quiet, t_one_reading_alone_delivers_nothing,
-             t_a_blind_source_reads_could_not_look, t_four_answers_stay_apart,
+             t_a_blind_source_reads_could_not_look, t_condition_reader_exception_preserves_other_findings_and_the_streak,
+             t_stale_lane_does_not_supply_asset_counts, t_four_answers_stay_apart,
              t_nothing_found_prints_nothing_to_the_window, t_delivery_uses_the_run_end_wake,
              t_restart_wake_shows_the_findings]
     for t in tests:

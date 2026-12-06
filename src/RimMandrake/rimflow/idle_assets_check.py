@@ -113,6 +113,21 @@ class _Src(object):
             return None
         return rd
 
+    def condition(self, name, reader, arg, scope):
+        try:
+            answer = reader(arg)
+        except (Exception, SystemExit) as e:
+            answer = Blind("%s: %s" % (type(e).__name__, e))
+        if isinstance(answer, Blind):
+            ok, reading = None, answer.cause
+        elif answer is None:
+            ok, reading = None, "it returned no reading"
+        else:
+            ok, reading = answer
+        if ok is None:
+            self.blind_one(name, "%s: %s" % (scope, reading))
+        return ok, reading
+
 
 def _finding(kind, subject, sources, idle, waits, act):
     return {"key": None, "kind": kind, "subject": subject, "sources": list(sources), "idle": idle, "waits": waits,
@@ -134,15 +149,20 @@ def findings(src, now):
         return {"findings": [], "blind": S.blind, "quiet": "the account gate refuses, so no work could start "
                 "(every account at its leave line, or the switching plan drains): %s" % _one(account[1])}
     assets = S.get("assets")
-    idle = "; ".join(assets) if isinstance(assets, (list, tuple)) and assets else (
-        "none read as idle" if isinstance(assets, (list, tuple)) else "the assets could not be read")
+    lane = S.reading("lane")
+    asset_lines = list(assets) if isinstance(assets, (list, tuple)) else ["the assets could not be read"]
+    if lane is not None:
+        machine = (lane.get("machines") or {}).get("SteveDesktop")
+        if machine:
+            asset_lines.append("SteveDesktop lane room: %s of %s lane slots live" % (
+                machine.get("live"), machine.get("max_live")))
+    idle = "; ".join(asset_lines) or "none read as idle"
 
     switches = S.get("switches")
     owner_mods = None if switches is None else {
         s["scope"][4:] for s in switches if s.get("layer") == "owner" and str(s.get("scope")).startswith("mod:")}
 
     # idle_room: the Workshop lane's own reading of startable tickets beside a free lane slot
-    lane = S.reading("lane")
     if lane is not None:
         ir = lane.get("idle_room")
         if isinstance(ir, dict) and (ir.get("n") or 0) > 0:
@@ -190,17 +210,17 @@ def findings(src, now):
             if s.get("layer") != "control":
                 continue
             scope = str(s.get("scope"))
+            short = scope[4:] if scope.startswith("mod:") else scope
+            if scope.startswith("mod:") and short in owner_mods:
+                continue
             end = _end_of(s)
             his = (" The off carries his words: “%s”; the Conductor reads them against the state now."
                    % _one(s.get("said"), 300)) if s.get("said") else ""
-            short = scope[4:] if scope.startswith("mod:") else scope
             if isinstance(end, dict) and end.get("kind") in ("closed", "ready", "cmd"):
                 if end_check is None:
                     continue
-                ok, reading = end_check(end)
-                if ok is None:
-                    S.blind_one("end_check", "%s: %s" % (scope, reading))
-                elif ok:
+                ok, reading = S.condition("end_check", end_check, end, scope)
+                if ok:
                     import pipe_off_end as POE
                     f = _finding("off_end_holds", scope, ["switches", "end_check"], idle,
                                  "%s is off (%s) and its end condition %s reads %s; the Maturation tick's sweep lifts such "
@@ -211,14 +231,12 @@ def findings(src, now):
                     f["key"] = "off_end:%s:%s" % (scope, s.get("act"))
                     out.append(f)
                 continue
-            if end is not None or not scope.startswith("mod:") or owner_mods is None or short in owner_mods:
+            if end is not None or not scope.startswith("mod:"):
                 continue
             if readiness is None:
                 continue
-            ok, reading = readiness(short)
-            if ok is None:
-                S.blind_one("readiness", "%s: %s" % (short, reading))
-            elif ok:
+            ok, reading = S.condition("readiness", readiness, short, scope)
+            if ok:
                 f = _finding("off_ready", scope, ["switches", "readiness"], idle,
                              "%s is off (act %s: %s) and its newest readiness list reads READY (%s).%s" % (
                                  short, s.get("act"), _one(s.get("why"), 240), reading, his),
@@ -343,8 +361,7 @@ def _account():
 
 
 def _assets():
-    """-> lines: this machine's load against its line (machine_line), SteveDesktop's lane room (the lane reading), and
-    each free game of this machine (game_lock)."""
+    """-> lines: this machine's load against its line (machine_line) and its free games (game_lock)."""
     import machine_line as ML
     import game_lock as GL
     import game_names
@@ -357,12 +374,6 @@ def _assets():
         import socket
         out.append("%s: load %.1f %s its line %s" % (socket.gethostname(), max(r["load1"], r["load5"]), "under" if line and max(
             r["load1"], r["load5"]) < line else "at or over" if line else "against", "%g" % line if line else why))
-    try:
-        m = (_lane().get("machines") or {}).get("SteveDesktop") or {}
-        if m:
-            out.append("SteveDesktop lane room: %s of %s lane slots live" % (m.get("live"), m.get("max_live")))
-    except Exception as e:  # noqa: BLE001
-        out.append("SteveDesktop lane room: COULD NOT LOOK (the lane reading: %s)" % type(e).__name__)
     for q in GL.query_all():
         if q.get("state") == "FREE":
             out.append("%s: FREE" % game_names.show(q.get("game")))
