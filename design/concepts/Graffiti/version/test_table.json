@@ -222,11 +222,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 5.52,
-    "last": "settings screens selftest: 866/866 ok",
-    "at": "2026-12-06T02:29:56Z",
+    "seconds": 5.26,
+    "last": "settings screens selftest: 867/867 ok",
+    "at": "2026-12-06T05:04:15Z",
     "result": "PASS",
-    "build": "53e5c29df45395e79cfb",
+    "build": "b04bfd42841f588a1879",
     "command": "python3 src/RimMandrake/Utils/selftest_settings_screens.py",
     "margins": []
    }
@@ -434,11 +434,11 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "rc": 2,
-    "seconds": 0.26,
-    "last": "T_RAID_TAG_BUILT_WALL_ONLY: UNMEASURED - def dump missing: C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios/DefDump/defs/ThingDef.json (python3 src/RimMandrake/Utils/refresh.py)",
-    "at": "2026-12-06T04:18:41Z",
-    "result": "FAIL",
+    "rc": 0,
+    "seconds": 17.22,
+    "last": "T_RAID_TAG_BUILT_WALL_ONLY: PASS - raid tags reach built walls only (watch: fixed copy green, 4 mutants red)",
+    "at": "2026-12-06T05:04:32Z",
+    "result": "PASS",
     "build": "fcea9843f7d8a59ad2ec",
     "command": "python3 src/RimMandrake/Utils/selftest_graffiti_raid_tag_wall.py",
     "margins": []

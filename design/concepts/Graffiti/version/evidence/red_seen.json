@@ -1,16 +1,29 @@
 {
+ "T_RAID_TAG_BUILT_WALL_ONLY": {
+  "at": "2026-12-06T05:05:26Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_graffiti_raid_tag_wall.py",
+  "file": "src/RimMandrake/Utils/selftest_graffiti_raid_tag_wall.py",
+  "last": "T_RAID_TAG_BUILT_WALL_ONLY: FAIL - a raid tag can land on natural rock: MineableGold, Granite and 18 more raw rock defs (watch: fixed copy green, 4 mutants red)",
+  "patch": "--- a/src/RimMandrake/Graffiti/Source/GraffitiJobUtility.cs\n+++ b/src/RimMandrake/Graffiti/Source/GraffitiJobUtility.cs\n@@ -331,7 +331,7 @@\n \n         internal static bool IsBuiltWall(ThingDef def)\n         {\n-            return def.Fillage == FillCategory.Full && def.building?.isNaturalRock != true && def.graphicData?.Linked == true;\n+            return def.Fillage == FillCategory.Full && def.graphicData?.Linked == true;\n         }\n \n         /// <summary>An exterior cell: unroofed, and its room known and psychologically outdoors (Verse.Room, rw16).</summary>\n",
+  "patch_files": [
+   "src/RimMandrake/Graffiti/Source/GraffitiJobUtility.cs"
+  ],
+  "patch_sha": "2de1dfa5a6512827",
+  "rc": 1,
+  "test_blob": "21e8fab2ac4b5eb498418ab8123369c51dec8af0"
+ },
  "T_SETTINGS_SCREENS": {
-  "at": "2026-12-06T00:00:49Z",
+  "at": "2026-12-06T05:05:37Z",
   "command": "python3 src/RimMandrake/Utils/selftest_settings_screens.py",
   "file": "src/RimMandrake/Utils/selftest_settings_screens.py",
-  "last": "settings screens selftest: 865/866 ok",
+  "last": "settings screens selftest: 866/867 ok",
   "patch": "diff --git a/src/RimMandrake/Graffiti/Source/RM_GraffitiMod.cs b/src/RimMandrake/Graffiti/Source/RM_GraffitiMod.cs\nindex b5d09d02c3..09798746a8 100644\n--- a/src/RimMandrake/Graffiti/Source/RM_GraffitiMod.cs\n+++ b/src/RimMandrake/Graffiti/Source/RM_GraffitiMod.cs\n@@ -56,7 +56,7 @@ namespace RimMandrake.Graffiti\n         public override void ExposeData()\n         {\n             base.ExposeData();\n-            Scribe_Values.Look(ref paintingEnabled, \"paintingEnabled\", true);\n+            Scribe_Values.Look(ref paintingEnabled, \"paintingEnabled\", true); Scribe_Values.Look(ref plantedOrphanSetting, \"rmPlantedOrphan\");\n             Scribe_Values.Look(ref paintIntervalTicks, \"paintIntervalTicks\", 250);\n             Scribe_Values.Look(ref viewerReactionEnabled, \"viewerReactionEnabled\", true);\n             Scribe_Values.Look(ref breachBiasEnabled, \"breachBiasEnabled\", true);\n",
   "patch_files": [
    "src/RimMandrake/Graffiti/Source/RM_GraffitiMod.cs"
   ],
   "patch_sha": "1b9b3673e572479f",
   "rc": 1,
-  "test_blob": "c3555ce5f8e28a0736be98afb16b2b89c21a7b0a"
+  "test_blob": "f831827fdd17ca7ac9c744b3f4dade0e70b2b5bd"
  },
  "T_SIGIL_COVERAGE": {
   "at": "2026-12-06T02:28:56Z",
