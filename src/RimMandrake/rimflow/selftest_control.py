@@ -3412,6 +3412,11 @@ def t_gates_on_stevedesktop_read_archmagis_copy():
                 check(False, "the one-mod rule raises Unreadable on a stale copy", row)
             except C.Unreadable as e:
                 check("stale" in str(e), "the one-mod rule keeps the stale copy's cause", str(e))
+        try:
+            got_pp = PP.store_entries()
+            check(False, "the pause reader raises Unreadable on a stale copy", got_pp)
+        except C.Unreadable as e:
+            check("stale" in str(e), "the pause reader keeps the stale copy's cause", str(e))
     finally:
         if old is None:
             os.environ.pop("RM_CONTROL_SNAPSHOT", None)
