@@ -2337,11 +2337,50 @@ def t_early_row_before_the_version_opened_is_the_earlier_versions():
     _across("early-row-before-the-version-opened-is-the-earlier-versions")
 
 
+def t_code_home_reads_the_named_folders():
+    """A mod built inside another mod's folder (DirectSun in Creature Behaviors) names it in
+    design/concepts/<Mod>/code_home.json; the relation reads that folder as the mod's, and `only` as the mod's own
+    paths: a whole-mod check reruns on a change to them, never on the rest of the folder (item
+    RIMMANDRAKE_READ_MOD_CODE_HOME_DIRECTSUN_HAS_NO_FOLDER). Red before: the relation read src/RimMandrake/Homed, which
+    does not exist, so a whole-mod check read untouched on every change (a stale PASS)."""
+    tr = Tree()
+    try:
+        P = "src/RimMandrake/Planted"
+        tr.write("design/concepts/Homed/code_home.json", json.dumps({"homes": [
+            {"folder": P, "only": [P + "/Source/A.cs", P + "/Source/B.cs"]}]}))
+        tests = {"sc_h1": {"id": "sc_h1", "kind": "live_minimal", "stage": "6", "tier": "t", "reads": [P + "/Source/A.cs"]},
+                 "sc_hw": {"id": "sc_hw", "kind": "live_minimal", "stage": "6", "tier": "t", "exercises": ["*"]}}
+        tr.write("design/concepts/Homed/version/test_table.json", json.dumps({"tests": tests}, indent=1))
+        base = tr.commit("Homed")
+        tr.edit(P + "/Source/C.cs", "v = 0", "v = 1")
+        tr.commit("C.cs, outside Homed's only")
+        rows = {t: {"mod_sha": base} for t in tests}
+        outside = RR.relate(tr.root, "Homed", tests, rows)
+        tr.edit(P + "/Source/A.cs", "v = 0", "v = 1")
+        tr.commit("A.cs, Homed's own")
+        inside = RR.relate(tr.root, "Homed", tests, rows)
+        one, w1 = RR.declared({"reads": [P + "/Source/A.cs"]}, "Homed", tr.root)
+        two, w2 = RR.declared({"reads": [P]}, "Homed", tr.root)
+        ok("code-home-reads-the-named-folders: the mod's root is the folder its code_home names",
+           RR.mod_root("Homed", tr.root) == P and RR.mod_root(MOD, tr.root) == P, RR.mod_root("Homed", tr.root))
+        ok("code-home-reads-the-named-folders: a change outside `only` touches no check and is not listed undeclared",
+           outside["rows"]["sc_hw"]["state"] == "untouched" and outside["rows"]["sc_h1"]["state"] == "untouched"
+           and P + "/Source/C.cs" not in outside["undeclared"], (outside["rows"], outside["undeclared"]))
+        ok("code-home-reads-the-named-folders: a change to an `only` path reruns the whole-mod check and its reader",
+           inside["rows"]["sc_hw"]["state"] == "touched" and inside["rows"]["sc_h1"]["state"] == "touched",
+           inside["rows"])
+        ok("code-home-reads-the-named-folders: one own file declared is not the whole mod; the folder is",
+           not w1 and w2, (one, w1, two, w2))
+    finally:
+        tr.close()
+
+
 def main():
     if "--mutate" in sys.argv:
         _mutate(sys.argv[sys.argv.index("--mutate") + 1])
     before = _ledger_digest()
     t_declared_paths_are_exercises_reads_and_file()
+    t_code_home_reads_the_named_folders()
     t_untouched_row_counts()
     t_touched_check_reruns()
     t_undeclared_change_reruns_nothing_and_is_listed()

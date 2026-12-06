@@ -468,13 +468,62 @@ def t_a_look_starts_only_on_a_built_mod():
     return ok, (rc_bad, rc_live, text[:600], n_after_refusals, rc_l, why_l[:300], err2.getvalue()[:300])
 
 
+HOME_MOD = "HomeMod"
+HCON = "design/concepts/HomeMod"
+
+
+def _home_files(home):
+    """HomeMod: a mod with no folder of its own, whose code lives in FixMod's folder (code_home.json names it)."""
+    fs = {HCON + "/code_home.json": home if isinstance(home, str) else json.dumps(home)}
+    for rel in ("version/locked_bars.json", "version/test_table.json", "version/runtime_surface.md"):
+        fs[HCON + "/" + rel] = BASE[CON + "/" + rel].replace('"mod": "FixMod"', '"mod": "HomeMod"')
+    return fs
+
+
+def t_a_code_home_names_the_folders():
+    """A mod built in another mod's folder (DirectSun in Creature Behaviors) reads its code from the folders that
+    design/concepts/<Mod>/code_home.json names; `only` narrows what makes its census stale; a malformed or absent home
+    is a fault with its path to pass, never a pass (item RIMMANDRAKE_READ_MOD_CODE_HOME_DIRECTSUN_HAS_NO_FOLDER)."""
+    R = repo()
+    git(R.root, "checkout", "-q", "--detach", R.built)
+    home = {"mod": HOME_MOD, "homes": [{"folder": SRC, "only": [SRC + "/Source/Game", SRC + "/Defs"]}]}
+    R.put(_home_files(home))
+    R.commit("HomeMod's code home and version files")
+    R.put({HCON + "/version/build_state.md": page()})
+    built = R.commit("HomeMod's census")
+    good = MB.read(R.root, HOME_MOD, built)
+    R.put({SRC + "/Patches/Fire.xml": FIRE_PATCH.replace("WoodLog", "Steel")})
+    outside = MB.read(R.root, HOME_MOD, R.commit("a FixMod patch outside HomeMod's only"))
+    R.put({SRC + "/Defs/Things.xml": "<Defs><ThingDef><defName>RM_FixThing</defName></ThingDef><ThingDef>"
+                                     "<defName>RM_Two</defName></ThingDef></Defs>\n"})
+    inside = MB.read(R.root, HOME_MOD, R.commit("a def inside HomeMod's only"))
+    git(R.root, "checkout", "-q", "--detach", built)
+    R.put(_home_files({"mod": HOME_MOD, "homes": [{"folder": "src/RimMandrake/NoSuchMod"}]}))
+    gone = MB.read(R.root, HOME_MOD, R.commit("a home that does not exist"))
+    git(R.root, "checkout", "-q", "--detach", built)
+    R.put(_home_files("{not json"))
+    bad = MB.read(R.root, HOME_MOD, R.commit("a home that does not parse"))
+    git(R.root, "checkout", "-q", "--detach", built)
+    R.put(_home_files({"mod": HOME_MOD, "homes": [{"folder": SRC, "only": ["src/RimMandrake/OtherMod/Source"]}]}))
+    astray = MB.read(R.root, HOME_MOD, R.commit("an only outside its folder"))
+    git(R.root, "checkout", "-q", "--detach", R.built)
+    dflt = MB.code_homes(MOD, lambda rel: None, lambda rel: rel == SRC)
+    ok = (good["state"] == MB.BUILT and outside["state"] == MB.BUILT
+          and has(inside, "is older than the change") and has(gone, "code_home.json", "NoSuchMod")
+          and has(bad, "code_home.json") and has(astray, "code_home.json", "OtherMod")
+          and dflt == ([{"folder": SRC, "only": None}], None))
+    return ok, (good["state"], faults(good), outside["state"], faults(outside), faults(inside), faults(gone),
+                faults(bad), faults(astray), dflt)
+
+
 def main():
     tests = (t_check_exits_by_state, t_a_page_is_owed, t_a_page_older_than_the_code_is_stale, t_a_not_built_row_is_red,
              t_every_locked_bar_has_a_row, t_every_contract_has_a_row, t_a_where_resolves, t_about_and_package_id,
              t_the_dll_matches_its_source, t_defs_parse, t_each_bar_has_a_runnable_test_row,
              t_the_runtime_surface_is_present, t_form_faults_are_repaired_with_a_note,
              t_the_offline_build_exit_reads_it, t_show_names_the_reading_on_the_offline_card,
-             t_the_live_gate_refuses_an_unbuilt_mod, t_a_look_starts_only_on_a_built_mod)
+             t_the_live_gate_refuses_an_unbuilt_mod, t_a_look_starts_only_on_a_built_mod,
+             t_a_code_home_names_the_folders)
     failed = 0
     for t in tests:
         try:

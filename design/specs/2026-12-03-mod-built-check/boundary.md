@@ -56,7 +56,11 @@ spaces; a state word in another case or with `_` or `-` for the space (`Built`, 
 - **a-git-revision.** The check reads git objects at one revision (default `HEAD` of the clone; `--rev` names
   another), never the working tree: a file that is not committed is not built.
 - **a-mod-folder.** `src/<RimMandrake|RimStarWars|RimUtinni>/<Mod>/` with `About/About.xml`, and `Source/`,
-  `Defs/`, `Patches/` and `Assemblies/` where the mod has them.
+  `Defs/`, `Patches/` and `Assemblies/` where the mod has them. Or, for a mod built inside other mods'
+  folders (DirectSun in Creature Behaviors and four more), the folders that `design/concepts/<Mod>/code_home.json`
+  names: `{"homes": [{"folder": "src/<tier>/<Name>", "only": ["<path under it>", ...]}]}`. Each home is read as a mod
+  folder (its About, Defs, Patches and DLL); `only`, when given, names the whole files or folders of that home that are
+  this mod's, and only a change to them makes the census stale.
 - **a-version-folder.** `design/concepts/<Mod>/version/` with `locked_bars.json`, `test_table.json`, `build_state.md`
   and, where the mod has one, `runtime_surface.md`; `design/concepts/<Mod>/contracts.md` where the mod has one.
 
@@ -124,5 +128,11 @@ spaces; a state word in another case or with `_` or `-` for the space (`Built`, 
 - **a-look-starts-only-on-a-built-mod.** `judge_beside.py look <Mod> blind_round|live_game` exits 2 and launches
   nothing while the reading at the look's commit is not BUILT, and prints the faults and the path to pass; the tick's
   `maturation_dispatch.launch_card_look` starts no unit then and returns the same text.
+- **a-code-home-names-the-folders.** A mod with `code_home.json` is read in the folders it names: BUILT when they hold
+  its build; a change outside every `only` leaves the census fresh, a change inside one makes it stale. A
+  `code_home.json` that does not parse, names a folder that is not `src/<tier>/<Name>` or is absent, or has an `only`
+  path outside its folder is a fault that names the file. With no `code_home.json`, the folder is `src/<tier>/<Mod>`
+  as before. `maturation.game_build` reads every home and is built only when each one is (item
+  `RIMMANDRAKE_READ_MOD_CODE_HOME_DIRECTSUN_HAS_NO_FOLDER`).
 
 Later lists beside this page: `polish.md`.

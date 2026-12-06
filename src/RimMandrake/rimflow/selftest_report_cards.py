@@ -1014,6 +1014,29 @@ def t_the_room_has_no_history():
               "the-room-has-no-history: no .git folder and no git history in room")
 
 
+def t_the_room_holds_the_code_of_a_homed_mod():
+    """A mod built inside another mod's folder (DirectSun in Creature Behaviors) names it in code_home.json; its room
+    holds its own code from there (each home's `only`), and none of the rest of that folder (item
+    RIMMANDRAKE_READ_MOD_CODE_HOME_DIRECTSUN_HAS_NO_FOLDER). Red before: the room copied src/RimMandrake/<Mod>, which
+    does not exist, so the judge got no code of the mod."""
+    root, _sha, tt = _make_mod_repo()
+    homed = "Homed"
+    sha = commit_file(root, "design/concepts/%s/code_home.json" % homed, json.dumps({"homes": [
+        {"folder": "src/RimMandrake/%s" % MOD, "only": ["src/RimMandrake/%s/Kernel.cs" % MOD,
+                                                         "src/RimMandrake/%s/ModSettings.cs" % MOD]}]}))
+    room = tempfile.mkdtemp(prefix="room_homed_", dir=_TMP)
+    JB.build_room(root, sha, homed, "blind_round", room, ["B1"], test_table=tt)
+    walked = sorted(os.path.relpath(os.path.join(dp, f), room).replace("\\", "/")
+                    for dp, _ds, fs in os.walk(room) for f in fs)
+    room2 = tempfile.mkdtemp(prefix="room_homed_l1_", dir=_TMP)
+    JB.build_room(root, sha, homed, "blind_round", room2, ["B1"], test_table=tt, lane="lane1", kernels=[], settings=[])
+    added = JB.expand_after_lane_one(root, sha, homed, room2, ["B1"], test_table=tt, lane1_committed=True)
+    k, ui = "src/RimMandrake/%s/ModSettings.cs" % MOD, "src/RimMandrake/%s/Ui.cs" % MOD     # Kernel.cs: the test's file
+    return ok(k in walked and ui not in walked and k in added and ui not in added,
+              "the-room-holds-the-code-of-a-homed-mod: the room of a mod with code_home.json holds its own code from "
+              "the named folder and no other file of that folder (walked=%s; added=%s)" % (walked, added))
+
+
 def t_the_room_of_lane_one_holds_no_file_outside_its_list():
     root, sha, tt = _make_mod_repo()
     room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
@@ -3684,7 +3707,7 @@ def main(argv=None):
              t_the_room_holds_only_its_allowed_list,
              t_the_room_holds_the_shared_files_of_the_judged_commit,
              t_the_room_has_no_history,
-             t_the_room_of_lane_one_holds_no_file_outside_its_list,
+             t_the_room_of_lane_one_holds_no_file_outside_its_list, t_the_room_holds_the_code_of_a_homed_mod,
              t_the_program_computes_the_scope,
              t_a_look_is_owed_only_for_the_delta,
              t_a_card_reads_a_look_for_each_owed_line_item,

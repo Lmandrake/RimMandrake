@@ -273,8 +273,50 @@ def _says_none(paths):
     return any(_clean(p) == NONE for p in paths)
 
 
-def mod_root(mod):
-    return "src/RimMandrake/%s" % mod
+_HOMES = {}
+
+
+def code_homes(mod, root=None):
+    """-> the homes that design/concepts/<Mod>/code_home.json names in the work tree of root (default this repo), as
+    mod_built.code_homes reads them, or None when the mod names none (no such file, or one that cannot be used: the
+    Stage 3 check refuses that file by name). Read once per (root, mod). Item
+    RIMMANDRAKE_READ_MOD_CODE_HOME_DIRECTSUN_HAS_NO_FOLDER: DirectSun's code is in Creature Behaviors and four more."""
+    root = os.path.abspath(root or REPO)
+    key = (root, mod)
+    if key not in _HOMES:
+        import mod_built as MBT
+
+        def read(rel):
+            try:
+                with open(os.path.join(root, rel), encoding="utf-8") as f:
+                    return f.read()
+            except (OSError, UnicodeDecodeError):
+                return None
+        homes = None
+        if read("design/concepts/%s/%s" % (mod, MBT.CODE_HOME)) is not None:
+            got, problem = MBT.code_homes(mod, read, lambda rel: os.path.isdir(os.path.join(root, rel)))
+            homes = got if got and not problem else None
+        _HOMES[key] = homes
+    return _HOMES[key]
+
+
+def mod_root(mod, root=None):
+    """The mod's source folder: the first home its code_home.json names, else src/RimMandrake/<Mod>."""
+    homes = code_homes(mod, root)
+    return homes[0]["folder"] if homes else "src/RimMandrake/%s" % mod
+
+
+def mod_scopes(mod, root=None):
+    """The paths that are the mod's own code: each home's `only`, or its whole folder; [mod_root] with no code_home."""
+    homes = code_homes(mod, root)
+    if not homes:
+        return [mod_root(mod, root)]
+    import mod_built as MBT
+    return MBT.scopes(homes)
+
+
+def _covers_any(scopes, f):
+    return any(covers(sc, f) for sc in scopes)
 
 
 def in_repo(p):
@@ -285,7 +327,7 @@ def in_repo(p):
     return bool(p) and not p.startswith("/") and not re.match(r"^[A-Za-z]:", p) and ".." not in p.split("/")
 
 
-def declared(spec, mod):
+def declared(spec, mod, root=None):
     """-> (paths, whole): the paths a check declares (exercises + reads + file), and whether it declares the whole mod
     (exercises "*", the mod folder itself or a parent of it, or a full-list check)."""
     spec = spec or {}
@@ -296,7 +338,7 @@ def declared(spec, mod):
     if spec.get("file"):
         raw.append(spec["file"])
     paths, whole = [], spec.get("kind") == "live_full"
-    root = mod_root(mod)
+    scopes = mod_scopes(mod, root)
     for r in raw:
         if str(r).strip() == WHOLE:
             whole = True
@@ -304,8 +346,8 @@ def declared(spec, mod):
         p = _clean(r)
         if not p or p == NONE:
             continue
-        if (root + "/").startswith(p.rstrip("/") + "/"):        # the mod folder or a parent of it
-            whole = True
+        if all((sc + "/").startswith(p.rstrip("/") + "/") for sc in scopes):   # the mod folder or a parent of it
+            whole = True        # (a mod with several own paths: a parent of every one of them)
             continue
         paths.append(p)
     return sorted(set(paths)), whole
@@ -1277,10 +1319,10 @@ def cs_reach(units, seeds, owned, added=frozenset(), names_only=False):
 
 # ---- the relation ---------------------------------------------------------------------------------------------------
 
-def _srchash_hashes(text, mod):
+def _srchash_hashes(text, mod, root=None):
     """{C# file a DLL is compiled from, repo-relative: its hash}, from its .srchash (paths relative to Source/)."""
     out = {}
-    base = mod_root(mod) + "/Source"
+    base = mod_root(mod, root) + "/Source"
     for ln in (text or "").splitlines():
         if ln.startswith("#") or " " not in ln:
             continue
@@ -1292,10 +1334,11 @@ def _srchash_hashes(text, mod):
 def compiled(git, mod, sha):
     """{repo path: hash}: every C# file the mod's DLLs were compiled from at the commit, by its .srchash files."""
     out = {}
-    names = git.show(sha, mod_root(mod) + "/Assemblies")
+    names = git.show(sha, mod_root(mod, git.root) + "/Assemblies")
     for p in names.splitlines() if names else ():       # None: the mod has no Assemblies folder at the commit
         if p.endswith(".srchash"):
-            for f, h in _srchash_hashes(git.show(sha, "%s/Assemblies/%s" % (mod_root(mod), p)), mod).items():
+            for f, h in _srchash_hashes(git.show(sha, "%s/Assemblies/%s" % (mod_root(mod, git.root), p)), mod,
+                                        git.root).items():
                 out[f] = "%s %s" % (out[f], h) if f in out else h       # a file two DLLs share
     return out
 
@@ -1303,9 +1346,9 @@ def compiled(git, mod, sha):
 def scope(git, mod, sha, specs):
     """The paths a change is read under: the mod's source, its design folder, every path a check declares, and every
     C# file the mod's DLLs are compiled from."""
-    paths = {mod_root(mod), "design/concepts/%s" % mod}
+    paths = {mod_root(mod, git.root), "design/concepts/%s" % mod} | set(mod_scopes(mod, git.root))
     for s in specs.values():
-        paths.update(declared(s, mod)[0])
+        paths.update(declared(s, mod, git.root)[0])
     paths.update(compiled(git, mod, sha))
     return sorted(p for p in paths if in_repo(p))
 
@@ -1341,7 +1384,7 @@ class Relation:
             return
         keep = set()
         for sha in (self.new, nxt):
-            m = self.git.tree(sha, mod_root(self.mod) + "/") if sha else None
+            m = self.git.tree(sha, mod_root(self.mod, self.root) + "/") if sha else None
             if m is not None:       # a tree git cannot list keeps nothing: a later read of its files asks git again
                 keep.update(m.values())
         for k in [k for k in self._py if isinstance(k, tuple) and (o in k or (k[0] in BLOB_KINDS and k[1] not in keep))]:
@@ -1370,7 +1413,7 @@ class Relation:
         does not rerun for these alone (media-bytes-alone-touch-no-whole-mod-check). git unable to say: an empty set."""
         if old not in self._redrawn:
             out = self.git._git("diff", "--no-renames", "--name-only", "--diff-filter=M", old, self.new, "--",
-                                mod_root(self.mod))
+                                mod_root(self.mod, self.root))
             names = (out.decode("utf-8", "replace") if isinstance(out, bytes) else out or "").splitlines()
             self._redrawn[old] = frozenset(f for f in names if f.lower().endswith(MEDIA_EXT))
         return self._redrawn[old]
@@ -1379,9 +1422,9 @@ class Relation:
         """True when the mod's .hashignore at NEW lists the path: a file that never ships and never changes what the mod
         does, so the mod hash (modcheck/status.py mod_hash, same grammar) leaves it out. A mod without the file: False."""
         if not hasattr(self, "_ignore"):
-            txt = self.git.show(self.new, mod_root(self.mod) + "/.hashignore") if self.new else None
+            txt = self.git.show(self.new, mod_root(self.mod, self.root) + "/.hashignore") if self.new else None
             self._ignore = [l.split("#")[0].strip() for l in (txt or "").splitlines() if l.split("#")[0].strip()]
-        root = mod_root(self.mod) + "/"
+        root = mod_root(self.mod, self.root) + "/"
         if not path.startswith(root):
             return False
         rel = path[len(root):]
@@ -1403,8 +1446,8 @@ class Relation:
 
     def _blob_of(self, sha, path):
         """The file's blob id at the commit from one `ls-tree` of the mod (None outside the mod or when git cannot say)."""
-        if sha and path.startswith(mod_root(self.mod) + "/"):
-            self.git.tree(sha, mod_root(self.mod) + "/")
+        if sha and path.startswith(mod_root(self.mod, self.root) + "/"):
+            self.git.tree(sha, mod_root(self.mod, self.root) + "/")
         return self.git.blob(sha, path)
 
     def _per_blob(self, kind, sha, path, make):
@@ -1429,7 +1472,7 @@ class Relation:
         """{module stem: [repo paths]} of the mod's Python files at the commit."""
         k = ("ls", sha)
         if k not in self._py:
-            out = self.git._git("ls-tree", "-r", "--name-only", sha, "--", mod_root(self.mod) + "/")
+            out = self.git._git("ls-tree", "-r", "--name-only", sha, "--", mod_root(self.mod, self.root) + "/")
             m = {}
             for f in (out.decode().splitlines() if out else []):
                 if f.endswith(".py"):
@@ -1463,8 +1506,8 @@ class Relation:
         follow the distinct contents, not the commits the rows stand on; None when absent or unreadable."""
         k = ("cs", sha, path)
         if k not in self._py:
-            if sha and path.startswith(mod_root(self.mod) + "/"):
-                self.git.tree(sha, mod_root(self.mod) + "/")    # one read of the mod's tree names each file's blob
+            if sha and path.startswith(mod_root(self.mod, self.root) + "/"):
+                self.git.tree(sha, mod_root(self.mod, self.root) + "/")    # one read of the mod's tree names each file's blob
             bid = self.git.blob(sha, path)
             bk = ("csblob", bid)
             if bid is not None and bk in self._py:
@@ -1505,7 +1548,7 @@ class Relation:
         k = ("named", sha, path, name)
         if k not in self._py:
             if ("modsrc", sha) not in self._py:
-                out = self.git._git("ls-tree", "-r", "--name-only", sha, "--", mod_root(self.mod) + "/")
+                out = self.git._git("ls-tree", "-r", "--name-only", sha, "--", mod_root(self.mod, self.root) + "/")
                 self._py[("modsrc", sha)] = None if out is None else [
                     f for f in out.decode().splitlines() if f.endswith((".cs", ".py"))]
             files = self._py[("modsrc", sha)]
@@ -1580,11 +1623,11 @@ class Relation:
         project, every C# file of the mod counts."""
         k = ("csown", sha)
         if k not in self._py:
-            out = self.git._git("ls-tree", "-r", "--name-only", sha, "--", mod_root(self.mod) + "/")
+            out = self.git._git("ls-tree", "-r", "--name-only", sha, "--", mod_root(self.mod, self.root) + "/")
             files = out.decode().splitlines() if out else []
             built = set()
             for p in files:
-                if p.startswith(mod_root(self.mod) + "/Assemblies/") and p.endswith(".srchash"):
+                if p.startswith(mod_root(self.mod, self.root) + "/Assemblies/") and p.endswith(".srchash"):
                     txt = self.git.show(sha, p)
                     if txt is None:                 # a .srchash git cannot show: which project ships is unknown
                         built = set()
@@ -1596,7 +1639,7 @@ class Relation:
 
             def project(f):
                 d = f.rsplit("/", 1)[0]
-                while d.startswith(mod_root(self.mod)):
+                while d.startswith(mod_root(self.mod, self.root)):
                     mine = [p for p in projs if p.rsplit("/", 1)[0] == d]
                     if mine:
                         return mine[0]
@@ -1905,7 +1948,7 @@ class Relation:
         if whole:
             return True
         seeds = {s for s in (tid, spec.get("entry")) if s}
-        tree = self.git.tree(self.new, mod_root(self.mod) + "/") if self.new else None
+        tree = self.git.tree(self.new, mod_root(self.mod, self.root) + "/") if self.new else None
         files = {p for p in paths if p.endswith(".cs")} | {f for f in (tree or {}) if f.endswith(".cs")
                                                            and any(covers(p, f) for p in paths)}
         return not any(self._cs_reach(self.new, f, seeds)[1] for f in sorted(files))
@@ -1923,7 +1966,7 @@ class Relation:
         spec = spec or {}
         k = ("paths", self._decl_key(tid, spec))
         if k not in self._py:           # parsed once per declaration, not on each call (GSS by parts: 14,781 calls)
-            paths, whole = declared(dict(spec, exercises=self._declared_exercises(tid, spec)), self.mod)
+            paths, whole = declared(dict(spec, exercises=self._declared_exercises(tid, spec)), self.mod, self.root)
             self._py[k] = (tuple(paths), whole)
         paths, whole = self._py[k]
         return list(paths), whole
@@ -1976,8 +2019,9 @@ class Relation:
             if keys:
                 return "touched", "its test-table entry changed (%s)" % ", ".join(keys), ["test_table.json"]
         if whole:
-            under = [f for f in ch if covers(mod_root(self.mod), f)]
-            mine_ = [p for p in paths if _clean(p).rstrip("/") != mod_root(self.mod)]
+            own = mod_scopes(self.mod, self.root)
+            under = [f for f in ch if _covers_any(own, f)]
+            mine_ = [p for p in paths if _clean(p).rstrip("/") not in own]
             redrawn = self.media_redrawn(o)
             # an ignored file never ships, but a check that declares it reads it (its own script above all); new bytes of
             # a texture or sound that stays at its path are judged as pictures, by the checks that declare it
@@ -2101,9 +2145,9 @@ class Relation:
             decl.update(p for p in self._paths(t, s or {})[0] if p not in parts)
             for f in parts:
                 by_part.setdefault(f, []).append(t)
-        out = []
+        out, own = [], mod_scopes(self.mod, self.root)
         for f in ch:
-            if not covers(mod_root(self.mod), f) or derived(f) or any(covers(p, f) for p in decl):
+            if not _covers_any(own, f) or derived(f) or any(covers(p, f) for p in decl):
                 continue
             if f not in by_part:
                 out.append(f)

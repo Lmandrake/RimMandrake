@@ -259,6 +259,11 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   as it is at the judged commit.
 - **the-room-has-no-history.**
   A room holds no git history and no commit message of the work.
+- **the-room-holds-the-code-of-a-homed-mod.**
+  For a mod built inside other mods' folders, whose `design/concepts/<Mod>/code_home.json` names them (form:
+  `design/specs/2026-12-03-mod-built-check/boundary.md`, a-mod-folder), the room holds the mod's own code from there
+  (each home's `only`, or its whole folder) and no other file of those folders; the room of lane 1 gains the same code
+  after its tests are committed (item `RIMMANDRAKE_READ_MOD_CODE_HOME_DIRECTSUN_HAS_NO_FOLDER`).
 - **the-room-of-lane-one-holds-no-file-outside-its-list.**
   In the blind round, before the judge's own tests are committed, the room holds the locked bars, the logic kernels
   and the settings as shipped, and no other file of the judged tree; the rest of the allowed list is copied in only

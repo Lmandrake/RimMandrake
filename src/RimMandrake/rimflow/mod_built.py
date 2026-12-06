@@ -286,11 +286,59 @@ def _key(s):
 
 
 # ------------------------------------------------------------------ the reading
+CODE_HOME = "code_home.json"
+_HOME_RX = re.compile(r"^src/(?:%s)/[A-Za-z0-9_]+$" % "|".join(SRC_TIERS))
+
+
+def code_homes(mod, read, isdir):
+    """-> (homes, problem). homes: [{"folder": "src/<tier>/<Name>", "only": [repo-relative paths] or None}], the
+    folders that hold the mod's code. A mod built inside other mods' folders (DirectSun in Creature Behaviors and four
+    more) names them in design/concepts/<Mod>/code_home.json: {"homes": [{"folder": ..., "only": [...]}]}; `only`, when
+    given, names the paths under the folder that are this mod's (whole files or folders, never a part of a name). With no
+    such file, the one folder src/<tier>/<Mod> that exists, or [] when none does. problem: why the file cannot be
+    used (it does not parse, a folder is not a shipping folder or is absent, an `only` path lies outside its folder),
+    else None. read(rel) -> text or None; isdir(rel) -> bool (item RIMMANDRAKE_READ_MOD_CODE_HOME_DIRECTSUN_HAS_NO_FOLDER)."""
+    rel = "design/concepts/%s/%s" % (mod, CODE_HOME)
+    text = read(rel)
+    if text is None:
+        for t in SRC_TIERS:
+            if isdir("src/%s/%s" % (t, mod)):
+                return [{"folder": "src/%s/%s" % (t, mod), "only": None}], None
+        return [], None
+    try:
+        homes = json.loads(text).get("homes")
+    except (ValueError, AttributeError) as e:
+        return [], "%s does not parse as an object: %s" % (rel, e)
+    if not isinstance(homes, list) or not homes:
+        return [], "%s names no homes" % rel
+    out = []
+    for h in homes:
+        f = h.get("folder") if isinstance(h, dict) else None
+        if not isinstance(f, str) or not _HOME_RX.match(f.rstrip("/")):
+            return [], "%s: %r is not a shipping folder src/<%s>/<Name>" % (rel, f, "|".join(SRC_TIERS))
+        f = f.rstrip("/")
+        if not isdir(f):
+            return [], "%s names %s, which is absent" % (rel, f)
+        only = h.get("only")
+        if only is not None:
+            if not isinstance(only, list) or not only or not all(isinstance(x, str) for x in only):
+                return [], "%s: the only of %s is not a list of paths" % (rel, f)
+            only = [x.rstrip("/") for x in only]
+            astray = [x for x in only if not (x + "/").startswith(f + "/")]
+            if astray:
+                return [], "%s: the only of %s names %s, outside that folder" % (rel, f, ", ".join(astray))
+        out.append({"folder": f, "only": only})
+    return out, None
+
+
+def scopes(homes):
+    """-> the repo-relative paths that are the mod's code: each home's `only`, or its whole folder."""
+    return [p for h in homes for p in (h["only"] or [h["folder"]])]
+
+
 def mod_folder(tree, mod):
-    for t in SRC_TIERS:
-        if tree.files("src/%s/%s" % (t, mod)):
-            return "src/%s/%s" % (t, mod)
-    return None
+    homes, _ = code_homes(mod, tree.text, lambda f: bool(tree.files(f)))
+    return homes[0]["folder"] if homes else None
 
 
 def read(root, mod, rev="HEAD"):
@@ -314,20 +362,27 @@ def _read(tree, mod):
     faults, notes = [], []
     fault = lambda what, path: faults.append((what, path))   # noqa: E731
     concept = "design/concepts/%s" % mod
-    src = mod_folder(tree, mod)
-    if src is None:
+    homes, problem = code_homes(mod, tree.text, lambda f: bool(tree.files(f)))
+    if problem:
+        fault(problem, "correct %s/%s: each home a folder src/<tier>/<Name> that exists, each only path under its "
+                       "folder (form: %s)" % (concept, CODE_HOME, FORM))
+        return _result(tree, faults, notes, {})
+    if not homes:
         if not tree.files(concept):
             raise Blind("no mod %s at %s: neither src/<%s>/%s nor %s is tracked" % (
                 mod, tree.sha[:12], "|".join(SRC_TIERS), mod, concept))
-        fault("the mod has no source folder src/<%s>/%s" % ("|".join(SRC_TIERS), mod),
-              "build the mod (its About, Source, Defs and DLL) to plan.md")
+        fault("the mod has no source folder src/<%s>/%s and no %s/%s" % ("|".join(SRC_TIERS), mod, concept, CODE_HOME),
+              "build the mod (its About, Source, Defs and DLL) to plan.md; a mod built inside other mods' folders "
+              "names them in %s/%s (form: %s)" % (concept, CODE_HOME, FORM))
         return _result(tree, faults, notes, {})
-    sfiles = tree.files(src)
+    src = homes[0]["folder"]
+    sfiles = [p for h in homes for p in tree.files(h["folder"])]
+    home_of = lambda p: next((h["folder"] for h in homes if p.startswith(h["folder"] + "/")), src)  # noqa: E731
     page_path = "%s/%s" % (concept, PAGE)
 
     # -- words of the mod's code: Source .cs and Defs .xml (Patches XML is parsed below, never read as a definition)
-    code = [p for p in sfiles if (p.startswith(src + "/Source/") and p.endswith(".cs"))
-            or (p.startswith(src + "/Defs/") and p.endswith(".xml"))]
+    code = [p for p in sfiles if (p.startswith(home_of(p) + "/Source/") and p.endswith(".cs"))
+            or (p.startswith(home_of(p) + "/Defs/") and p.endswith(".xml"))]
     words, file_words = set(), {}
 
     def words_of(p):
@@ -341,25 +396,29 @@ def _read(tree, mod):
             raise Blind("%s is listed at %s but could not be read" % (p, tree.sha[:12]))
         words |= w
 
-    # -- About.xml and packageId
-    about = tree.read(src + "/About/About.xml")
-    if about is None:
-        fault("%s/About/About.xml is absent" % src, "write About/About.xml with its packageId (design/NAMING_SCHEME_PLAN.md)")
-    else:
+    # -- About.xml and packageId, of each home
+    for hf in [h["folder"] for h in homes]:
+        about = tree.read(hf + "/About/About.xml")
+        if about is None:
+            fault("%s/About/About.xml is absent" % hf,
+                  "write About/About.xml with its packageId (design/NAMING_SCHEME_PLAN.md)")
+            continue
         try:
             pid = ET.fromstring(about).findtext("packageId")     # None: no element (the file parsed)
             if pid is None or not pid.strip():
-                fault("%s/About/About.xml has no packageId" % src,
+                fault("%s/About/About.xml has no packageId" % hf,
                       "give About.xml its packageId mandrake.<tier>.<modname> (design/NAMING_SCHEME_PLAN.md)")
         except ET.ParseError as e:
-            fault("%s/About/About.xml does not parse: %s" % (src, e), "repair the XML of About.xml")
+            fault("%s/About/About.xml does not parse: %s" % (hf, e), "repair the XML of About.xml")
 
     # -- the DLL and its .srchash
-    csproj = [p for p in sfiles if p.endswith(".csproj") and "/SelfTest" not in p]
     dlls = [p for p in sfiles if p.endswith(".dll") and "/Assemblies/" in p]
-    build = "build the DLL with `python3 src/RimMandrake/Utils/winbuild.py %s` and commit it with its .srchash" % mod
-    if csproj and not dlls:
-        fault("the C# project %s has no DLL under Assemblies/" % csproj[0], build)
+    build = "build the DLL with `python3 src/RimMandrake/Utils/winbuild.py %s` and commit it with its .srchash" % (
+        mod if len(homes) == 1 and src.endswith("/" + mod) else "<the home's mod>")
+    for hf in [h["folder"] for h in homes]:
+        csproj = [p for p in sfiles if p.startswith(hf + "/") and p.endswith(".csproj") and "/SelfTest" not in p]
+        if csproj and not any(d.startswith(hf + "/") for d in dlls):
+            fault("the C# project %s has no DLL under Assemblies/" % csproj[0], build)
     if dlls:
         import dll_source_stamp as DSS
         for d in dlls:
@@ -455,12 +514,14 @@ def _read(tree, mod):
     rows = parsed["rows"]
 
     # A census is stale after a change to code, definitions or game patches.
-    build_paths = (src + "/Source", src + "/Defs", src + "/Patches")
+    build_paths = tuple(p for h in homes for p in (
+        [x for x in h["only"] if x.startswith((h["folder"] + "/Source", h["folder"] + "/Defs", h["folder"] + "/Patches"))]
+        if h["only"] else [h["folder"] + "/Source", h["folder"] + "/Defs", h["folder"] + "/Patches"]))
     src_ch = tree.last_change(*build_paths)
     page_ch = tree.last_change(page_path)
     if src_ch and page_ch and not tree.is_ancestor(src_ch, page_ch):
         fault("%s (last changed in %s) is older than the change %s under %s (Source, Defs or Patches)" % (
-            PAGE, page_ch[:10], src_ch[:10], src),
+            PAGE, page_ch[:10], src_ch[:10], ", ".join(h["folder"] for h in homes)),
             "a run that did not write the code reads the change since the page (`git diff %s %s -- %s`) "
             "against the rows, brings %s up to date and commits it" % (page_ch[:10], src_ch[:10], " ".join(build_paths), page_path))
 
@@ -492,14 +553,13 @@ def _read(tree, mod):
                   "add a row with source `contract %s` to %s" % (c, page_path))
 
     # each where resolves
-    sdir = src + "/Source/"
-
     def resolve(p):
         p = p[2:] if p.startswith("./") else p
-        for cand in (sdir + p, src + "/" + p, p, concept + "/" + p, concept + "/version/" + p):
+        cands = [h["folder"] + "/Source/" + p for h in homes] + [h["folder"] + "/" + p for h in homes]
+        for cand in cands + [p, concept + "/" + p, concept + "/version/" + p]:
             if cand in sfiles or tree.exists(cand):
                 return cand
-        hits = [f for f in sfiles if f == src + "/" + p or f.endswith("/" + p)]
+        hits = [f for f in sfiles if f.endswith("/" + p)]
         return hits[0] if len(hits) == 1 else None
     rm_asks = []     # (row id, RM_ word) not in the mod's own code: read in one search of src/
     for r in rows:

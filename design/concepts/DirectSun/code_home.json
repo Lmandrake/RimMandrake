@@ -1,0 +1,99 @@
+{
+ "mod": "DirectSun",
+ "why": "Direct Sun has no folder of its own: it is built in place in Creature Behaviors (the Conductor's ruling of 2026-11-26 on SUNSHADE_MIGRATE_MOVE_NOT_CHANGE; where it ships is the owner's open question). plan.md \u00a7structure names these parts. Each `only` lists the whole files and folders that are Direct Sun's; a file the build adds (the mountain layer, the light share) is added here in the same commit. Form: design/specs/2026-12-03-mod-built-check/boundary.md (a-mod-folder). Held content (Stillsand's skeletons, sun-powered tables and mirage) is not here: it is read from its defs only.",
+ "homes": [
+  {
+   "folder": "src/RimMandrake/CreatureBehaviors",
+   "only": [
+    "src/RimMandrake/CreatureBehaviors/Source/RM_AirHeat.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CompProperties_ShadowCaster.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_Comp_ShadowCaster.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_FalseShade.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_Gizmo_SunLoad.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_GlareBlind.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_JobGiver_FollowShadowCaster.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_JobGiver_SeekShade.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_JobGiver_WanderInShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_PinnedSun.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeLayer.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PinnedSunExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PinnedSunPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SeekShadeExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeClothExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeGear.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeHaze.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeHop.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeOverlay.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadePatchGraph.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeSeekingWanderExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunFlareOcclusionPatch.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_TidalSunGlowMath.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_TidalSunGlowPatch.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_TreeCrownExtension.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_TreeCrownPatches.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_WorldSunPatch.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/SelfTest",
+    "src/RimMandrake/CreatureBehaviors/Defs/ThinkTreeDefs/RM_ThinkTree_ShadeSeekingWander.xml",
+    "src/RimMandrake/CreatureBehaviors/Defs/ThinkTreeDefs/RM_ThinkTree_ShadowFollow.xml",
+    "src/RimMandrake/CreatureBehaviors/Defs/ThinkTreeDefs/RM_ThinkTree_ShadeHop.xml",
+    "src/RimMandrake/CreatureBehaviors/Defs/HediffDefs/RM_GlareBlind_Hediffs.xml",
+    "src/RimMandrake/CreatureBehaviors/Defs/GeneDefs/RM_GlareAdapted.xml",
+    "src/RimMandrake/CreatureBehaviors/Defs/JobDefs/RM_JobDefs.xml",
+    "src/RimMandrake/CreatureBehaviors/Patches/RM_TreeCrowns_Giants.xml",
+    "src/RimMandrake/CreatureBehaviors/Patches/RM_DirectSun_WeatherSun.xml",
+    "src/RimMandrake/CreatureBehaviors/Patches/RM_DirectSun_LegacyFields.xml"
+   ]
+  },
+  {
+   "folder": "src/RimMandrake/EnvironmentalHazards",
+   "only": [
+    "src/RimMandrake/EnvironmentalHazards/Source/RM_ShadeLessons.cs",
+    "src/RimMandrake/EnvironmentalHazards/Source/RM_ShadeLessonsProof.cs",
+    "src/RimMandrake/EnvironmentalHazards/Defs/ThingDefs_Buildings/RM_ShadeGear.xml",
+    "src/RimMandrake/EnvironmentalHazards/Defs/ThingDefs_Buildings/RM_DecoyShadeTarp.xml",
+    "src/RimMandrake/EnvironmentalHazards/Defs/ResearchProjectDefs/RM_ShadeLessons_Research.xml",
+    "src/RimMandrake/EnvironmentalHazards/Defs/ResearchProjectDefs/RM_DecoyShadeResearch.xml",
+    "src/RimMandrake/EnvironmentalHazards/Patches/RM_ShadeLessons_Sources.xml"
+   ]
+  },
+  {
+   "folder": "src/RimMandrake/TheForge",
+   "only": [
+    "src/RimMandrake/TheForge/Defs/GameConditionDefs/RM_ForgeAirHeat.xml"
+   ]
+  },
+  {
+   "folder": "src/RimMandrake/TerminalBiomes",
+   "only": [
+    "src/RimMandrake/TerminalBiomes/Defs/GameConditionDefs/RM_ScaldAirHeat.xml"
+   ]
+  },
+  {
+   "folder": "src/RimMandrake/Greentide",
+   "only": [
+    "src/RimMandrake/Greentide/Defs/GameConditionDefs/RM_GreentideAirHeat.xml"
+   ]
+  },
+  {
+   "folder": "src/RimMandrake/SolarMirrors",
+   "only": [
+    "src/RimMandrake/SolarMirrors/Source/RM_InsolationPatch.cs",
+    "src/RimMandrake/SolarMirrors/Source/RM_MapComponent_MirrorLight.cs"
+   ]
+  },
+  {
+   "folder": "src/RimMandrake/LongShade",
+   "only": [
+    "src/RimMandrake/LongShade/Defs/ThingDefs_Buildings/RM_LongShadeMast.xml",
+    "src/RimMandrake/LongShade/Defs/ThingDefs_Buildings/RM_LureAwning.xml"
+   ]
+  }
+ ]
+}

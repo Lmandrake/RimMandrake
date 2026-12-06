@@ -115,6 +115,20 @@ def t_game_build_reading():
            "defs do not stand in for the DLL a C# project owes (%s)" % g["why"])
         write(r, "src/RimMandrake/Ver/1.6/Assemblies/V.dll", "MZ")
         ok(M.game_build(r, "Ver")["state"] == "built", "the DLL in the version folder is a build")
+        # a mod built inside other mods' folders: design/concepts/<Mod>/code_home.json names them, each read
+        # (item RIMMANDRAKE_READ_MOD_CODE_HOME_DIRECTSUN_HAS_NO_FOLDER)
+        write(r, "design/concepts/Sunny/code_home.json", json.dumps({"homes": [
+            {"folder": "src/RimMandrake/%s" % MOD}, {"folder": "src/RimMandrake/Content"}]}))
+        g = M.game_build(r, "Sunny")
+        ok(g["state"] == "built" and "src/RimMandrake/Content" in g["why"],
+           "a mod whose code_home names two built folders is a build, both named (%s)" % g)
+        os.remove(os.path.join(r, "src/RimMandrake/%s/Assemblies/RM_X.dll" % MOD))
+        g = M.game_build(r, "Sunny")
+        ok(g["state"] == "none" and "src/RimMandrake/%s" % MOD in g["why"],
+           "one home with no DLL makes the mod no build, named (%s)" % g)
+        write(r, "design/concepts/Sunny/code_home.json", json.dumps({"homes": [{"folder": "src/RimMandrake/Gone"}]}))
+        g = M.game_build(r, "Sunny")
+        ok(g["state"] == "none" and "code_home.json" in g["why"], "a home that is absent is no build, named (%s)" % g)
     finally:
         shutil.rmtree(r, ignore_errors=True)
 

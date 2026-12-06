@@ -64,6 +64,12 @@ stage (the in-game build match, the Stage 6 exit, the visit brief, `./pipe why`,
 
 ## PROMISES (each one is owed a test of the same name)
 
+- **code-home-reads-the-named-folders.** For a mod whose `design/concepts/<Mod>/code_home.json` names its homes (form:
+  `design/specs/2026-12-03-mod-built-check/boundary.md`, a-mod-folder), `mod_root` is the first home and the mod's own
+  code is each home's `only`, or its whole folder: a whole-mod check reruns on a change to that code and on no other
+  change, the undeclared list holds only that code, and a check that declares one own file is not whole (the parent of
+  every own path is). The file is read from the work tree of the root, once per process (item
+  `RIMMANDRAKE_READ_MOD_CODE_HOME_DIRECTSUN_HAS_NO_FOLDER`).
 - **declared-paths-are-exercises-reads-and-file.** The paths a check declares are its `exercises`, its `reads` and its
   `file`, together.
 - **untouched-row-counts.** A row made on an earlier commit counts when no changed file is one its check declares, or

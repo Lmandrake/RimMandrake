@@ -213,12 +213,37 @@ def game_build(root, mod):
     built: About/About.xml, and a DLL in each Assemblies folder that one of its C# projects builds into, or (no such
     project) Defs or Patches XML. none: no folder in any tier, no About.xml, a project's Assemblies folder with no DLL,
     or neither code nor XML. UNM: the folder could not be read (never built). Item
-    RIMMANDRAKE_FIX_STAGE_THREE_EXIT_PASSES_WITH_NO_RUNTIME: Ignition 0.1.0 left Stage 3 with no DLL."""
+    RIMMANDRAKE_FIX_STAGE_THREE_EXIT_PASSES_WITH_NO_RUNTIME: Ignition 0.1.0 left Stage 3 with no DLL. A mod built inside
+    other mods' folders is read in each folder that design/concepts/<Mod>/code_home.json names (mod_built.code_homes):
+    built only when every one is (item RIMMANDRAKE_READ_MOD_CODE_HOME_DIRECTSUN_HAS_NO_FOLDER)."""
+    import mod_built as MBT
     root = os.path.abspath(root)
-    folder = next((os.path.join(root, "src", t, mod) for t in SRC_TIERS
-                   if os.path.isdir(os.path.join(root, "src", t, mod))), None)
-    if folder is None:
+
+    def read(rel):
+        try:
+            with open(os.path.join(root, rel), encoding="utf-8") as f:
+                return f.read()
+        except FileNotFoundError:
+            return None
+        except OSError as e:
+            return "{unreadable: %s}" % e        # read by code_homes as a file that does not parse: never a pass
+    homes, problem = MBT.code_homes(mod, read, lambda rel: os.path.isdir(os.path.join(root, rel)))
+    if problem:
+        return {"state": "none", "folder": None, "why": problem}
+    if not homes:
         return {"state": "none", "folder": None, "why": "no source folder src/<%s>/%s" % ("|".join(SRC_TIERS), mod)}
+    if len(homes) == 1:
+        return _game_build_folder(root, os.path.join(root, homes[0]["folder"]))
+    each = [_game_build_folder(root, os.path.join(root, h["folder"])) for h in homes]
+    for want in (UNM, "none"):
+        bad = [g for g in each if g["state"] == want]
+        if bad:
+            return {"state": want, "folder": bad[0]["folder"], "why": "; ".join(g["why"] for g in bad)}
+    return {"state": "built", "folder": each[0]["folder"], "why": "every home of %s is built: %s" % (
+        mod, "; ".join(g["why"] for g in each))}
+
+
+def _game_build_folder(root, folder):
     shown = os.path.relpath(folder, root)
     try:
         if not os.path.isfile(os.path.join(folder, "About", "About.xml")):
@@ -2380,7 +2405,8 @@ def run_diff(root, mod):
     at, item = rec.get("at"), rec.get("item")
     if not isinstance(at, (int, float)) or not item:
         return None, "the run record of %s names no launch time or item" % unit
-    paths = ["src/RimMandrake/%s" % mod, "design/concepts/%s" % mod]
+    import rerun_relation as RR      # a mod built inside other mods' folders: its own code there (code_home.json)
+    paths = list(RR.mod_scopes(mod, root)) + ["design/concepts/%s" % mod]
     try:
         base = subprocess.run(["git", "-C", root, "rev-list", "-1", "--before=@%d" % int(at), "origin/main"],
                               capture_output=True, text=True, timeout=60).stdout.strip()
