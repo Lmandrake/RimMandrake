@@ -74,9 +74,12 @@
    "stage": "4-5",
    "file": "src/RimMandrake/Utils/selftest_wreckedmachines_fuzz.py",
    "check": "C_kernel_fuzz",
-   "observes": "The seeded fuzz of the shipped Verse-free kernel (src/RimMandrake/Utils/selftest_wreckedmachines_fuzz.py): for every settings value the ratios stay ordered Wrecked, Kludged, Refurbished and below the Original.",
+   "observes": "The seeded fuzz of the shipped Verse-free kernel (src/RimMandrake/Utils/selftest_wreckedmachines_fuzz.py): for every settings value the ratios stay ordered Wrecked, Kludged, Refurbished and below the Original; the autofarmer's head moves at its level's ratio of the Original's speed (family autofarmer, row plan_autofarmer_kludged_speed: a run takes the ideal time / ratio within 3 head steps and 0.5% drift, every row worked once); who may lift a wreck follows the def's data (family lift, row plan_lift_as_data, rule R_lift: any pawn as shipped, exactly the named pawns when narrowed, a narrowing that names nobody narrows nothing).",
    "reads": [
-    "src/RimMandrake/Utils/selftest_wreckedmachines_fuzz.py"
+    "src/RimMandrake/Utils/selftest_wreckedmachines_fuzz.py",
+    "src/RimMandrake/WreckedMachines/Source/Kernel/RM_WreckedMachinesKernel.cs",
+    "src/RimMandrake/WreckedMachines/Source/SelfTest/AutofarmerLiftFuzz.cs",
+    "src/RimMandrake/WreckedMachines/Source/SelfTest/WreckedFuzz.cs"
    ],
    "command": "python3 src/RimMandrake/Utils/selftest_wreckedmachines_fuzz.py",
    "runs_today": {
@@ -341,7 +344,9 @@
    "check": "C_old_save",
    "observes": "A save made on the factory mod without this mod, holding working factory machines, loads with this mod added: the machines stand and work as before, and the log is clean (floor line save_compat).",
    "reads": [
-    "src/RimMandrake/WreckedMachines"
+    "src/RimMandrake/WreckedMachines/validation.py",
+    "src/RimMandrake/WreckedMachines/Source/RM_WreckedMachinesProof.cs",
+    "src/RimMandrake/Utils/modset_builder.py"
    ],
    "command": "python.exe src/RimMandrake/Utils/modcheck/cli.py run WreckedMachines --chains scene_old_save",
    "floor_line": "save_compat (floor.json names this check for it)",
@@ -349,17 +354,23 @@
    "built_in_stage": "3",
    "runs_today": {
     "ran": false,
-    "why": "specified at the lock of 0.1.0 (tree check C_old_save); Stage 3 builds it and records it red first (maturation.py red-seen)"
+    "why": "written 2026-12-05 and not run: the next live pass runs the maker, then the scene (recorded UNRUN in in_game/unrun.jsonl)"
    },
    "file_note": "the file is proposed by the table maker; the builder may place it elsewhere and remakes the table",
    "tier": "wreckedmachines_solo",
    "entry": "scene_old_save",
-   "entry_exists": false,
+   "entry_exists": true,
    "why_game": "floor.json line save_compat: the game's own save loader resolves an older save's machines against the defs with this mod added; no offline reader of a save applies the game's def resolution",
    "why_game_by": "steward, from the locked text it quotes",
    "why_full_list": null,
-   "command_note": "small list wreckedmachines_solo; entry ABSENT until written",
-   "test_kind": "A"
+   "command_note": "small list wreckedmachines_solo, after the maker has written RM_WM_OLD_SAVE_BEFORE_THE_MOD on wreckedmachines_old_save_maker; entry written 2026-12-05 (RIMMANDRAKE_BUILD_WRECKEDMACHINES_RULE_ROWS_LIFT_AND_OLD_SAVE)",
+   "test_kind": "A",
+   "maker": {
+    "chain": "make_old_save",
+    "tier": "wreckedmachines_old_save_maker",
+    "command": "python3 src/RimMandrake/Utils/modset_builder.py --tier wreckedmachines_old_save_maker --apply; restart the game; MODCHECK_KEEP_MODLIST=1 python.exe src/RimMandrake/Utils/modcheck/cli.py run WreckedMachines --chains make_old_save",
+    "writes": "the save RM_WM_OLD_SAVE_BEFORE_THE_MOD"
+   }
   },
   "T_LINT_DEFS": {
    "id": "T_LINT_DEFS",
@@ -1447,6 +1458,40 @@
     "ran": false,
     "why": "Stage 8: the owner's own walk"
    }
+  },
+  "T_TAKE_APART_NO_COMPONENT": {
+   "id": "T_TAKE_APART_NO_COMPONENT",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/WreckedMachines/selftest_wm_take_apart.py",
+   "observes": "rule R_destroyable, row plan_refurbished_take_apart: every def of the mod whose costList holds the Ancient Component leaves none when taken apart or destroyed (building/leavingsBlacklist, as GenLeaving.DoLeavingsFor reads it), and onboard.py's stamp writes the same for the next machine. Red first on the 20 Refurbished defs and the stamp; plants (a def without the blacklist, one with the component forced) read red. The live read of the same rule is sc_no_handouts (machines_taken_apart_leave_no_component).",
+   "reads": [
+    "src/RimMandrake/WreckedMachines/selftest_wm_take_apart.py",
+    "src/RimMandrake/WreckedMachines/Source/onboard.py",
+    "src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_Autofarmer.xml",
+    "src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_Autoloom.xml",
+    "src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_AutomatedAlloyForge.xml",
+    "src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_AutomatedAmmunitionPress.xml",
+    "src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_AutomatedAssembler.xml",
+    "src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_AutomatedBiofuelRefinery.xml",
+    "src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_AutomatedCannery.xml",
+    "src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_AutomatedCrematorium.xml",
+    "src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_AutomatedDistillery.xml",
+    "src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_AutomatedDrillPlatform.xml",
+    "src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_AutomatedFishfarm.xml",
+    "src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_AutomatedMachiningBay.xml",
+    "src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_AutomatedMasonrySaw.xml",
+    "src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_AutomatedMincer.xml",
+    "src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_AutomatedSmelter.xml",
+    "src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_ConveyorOven.xml",
+    "src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_MedicineGranulator.xml",
+    "src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_Mobile.xml",
+    "src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_NeutroamineSynthesizer.xml"
+   ],
+   "command": "python3 src/RimMandrake/WreckedMachines/selftest_wm_take_apart.py",
+   "cheaper_why": "the cheapest test: an offline read of the defs; the live take-apart in sc_no_handouts stays the in-game reading",
+   "new": true,
+   "built_in_stage": "3"
   }
  },
  "bars": [
@@ -2049,14 +2094,16 @@
     "sc_component_gate"
    ],
    "supports": [
-    "sc_old_save"
+    "sc_old_save",
+    "T_TAKE_APART_NO_COMPONENT"
    ],
    "pair_rules": {
     "sc_menu_and_research": "R1 full round",
     "sc_no_handouts": "R1 full round",
     "sc_cannery_tier": "R1 delta round",
     "sc_component_gate": "R1 delta round",
-    "sc_old_save": "R10 steward: the leaf's accept line 'A colony that loads an older save keeps the working factory machines that already stand in it'; floor.json line save_compat names check C_old_save"
+    "sc_old_save": "R10 steward: the leaf's accept line 'A colony that loads an older save keeps the working factory machines that already stand in it'; floor.json line save_compat names check C_old_save",
+    "T_TAKE_APART_NO_COMPONENT": "R8 a built offline test whose file names a deciding scene (sc_no_handouts)"
    },
    "held": [],
    "offline_decides": [],
@@ -2103,14 +2150,16 @@
    "supports": [
     "T_REPAIR_STATE_WALK",
     "sc_uninstall_during_repair",
-    "sc_repair_needs_ground"
+    "sc_repair_needs_ground",
+    "T_KERNEL_FUZZ"
    ],
    "pair_rules": {
     "sc_carry_wreck_home": "R1 full round",
     "sc_caravan_wreck_home": "R1 delta round",
     "T_REPAIR_STATE_WALK": "R8 meeting machine_level",
     "sc_uninstall_during_repair": "R8 interaction",
-    "sc_repair_needs_ground": "R8 interaction"
+    "sc_repair_needs_ground": "R8 interaction",
+    "T_KERNEL_FUZZ": "R8 the offline test of a check that a meeting whose members hold the bar names (carried_form holds R_lift; the fuzz family lift reads it)"
    },
    "held": [],
    "offline_decides": [],

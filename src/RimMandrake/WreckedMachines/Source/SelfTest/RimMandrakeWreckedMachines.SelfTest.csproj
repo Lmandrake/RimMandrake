@@ -28,6 +28,7 @@
     <Compile Include="WreckedFuzz.cs" />
     <Compile Include="RepairWalk.cs" />
     <Compile Include="PlacementFuzz.cs" />
+    <Compile Include="AutofarmerLiftFuzz.cs" />
     <Compile Include="Program.cs" />
   </ItemGroup>
 

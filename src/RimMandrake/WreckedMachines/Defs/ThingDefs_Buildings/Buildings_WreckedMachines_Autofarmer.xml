@@ -231,6 +231,9 @@
       <li>VanillaFurnitureExpandedFactory.PlaceWorker_Autofarmer</li>
     </placeWorkers>
     <building>
+      <leavingsBlacklist>
+        <li>RM_WM_AncientComponent</li>
+      </leavingsBlacklist>
       <sowTag>Ground</sowTag>
       <buildingTags>
         <li>Production</li>

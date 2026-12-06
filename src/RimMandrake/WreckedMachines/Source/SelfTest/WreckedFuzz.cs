@@ -7,6 +7,7 @@
 //             stack lands and then pays each remaining stack once; cremation pays only for a corpse with the toggle on
 //   scale     power output (producers only, never above the original), emanator mood, material counts and research cost under their sliders
 //   found, handout  where wrecks and components are placed, and what the base game's generators may hand out (PlacementFuzz.cs)
+//   autofarmer, lift  the autofarmer's Kludged and Refurbished speed, and who may lift a wreck (AutofarmerLiftFuzz.cs)
 //   process   which processes a Kludged and a Refurbished level run: the row's part, everything on the level's def as loaded (a
 //             neighbour's patch stays, whether or not the donor has that process too), nothing else, the same when applied again
 // A failing case prints `family seed N: message`; --fuzz-seed N replays it. PROVISIONAL: ratios 0.001 / 0.2 / 0.75 are owner-ruled defaults;
@@ -312,6 +313,8 @@ namespace RimMandrake.WreckedMachines.SelfTest
                 ("process", () => Process(N(6000), S(1))),
                 ("found", () => PlacementFuzz.Found(N(3000), S(1))),
                 ("handout", () => PlacementFuzz.Handout(N(2000), S(1))),
+                ("autofarmer", () => AutofarmerLiftFuzz.Autofarmer(N(1500), S(1))),
+                ("lift", () => AutofarmerLiftFuzz.Lift(N(2000), S(1))),
             };
             foreach (var f in fam)
             {
@@ -331,6 +334,9 @@ namespace RimMandrake.WreckedMachines.SelfTest
                 Console.WriteLine($"reached: process lists with a neighbour's process on the donor and on our Kludged def {NeighbourOnBoth}, a donor list made in code {MadeInCode}, a row that names {RowNamed}, a row that counts {RowCounted}");
                 if (NeighbourOnBoth == 0 || MadeInCode == 0 || RowNamed == 0 || RowCounted == 0) { Console.WriteLine("FAIL the process-list fuzz never reached a situation (blind)"); ok = false; }
                 Console.WriteLine($"reached: ruin-map plans {PlacementFuzz.RuinPlans}, ordinary wrecks {PlacementFuzz.OrdinaryWrecks}, components {PlacementFuzz.Components}, tables with a line off or weightless {PlacementFuzz.OffSkipped}, weight checks {PlacementFuzz.WeightChecks}");
+                Console.WriteLine($"autofarmer speed over {AutofarmerLiftFuzz.ScaledCycles} scaled runs: worst rounding {AutofarmerLiftFuzz.WorstSteps:F2} head steps, worst drift beyond 3 steps {AutofarmerLiftFuzz.WorstDrift:P4} (limit {AutofarmerLiftFuzz.DriftLimit:P1})");
+                Console.WriteLine($"reached: autofarmer cycles scaled {AutofarmerLiftFuzz.ScaledCycles}, left at the Original's speed {AutofarmerLiftFuzz.OriginalCycles}; lift rules that narrow {AutofarmerLiftFuzz.Narrowed}, pawns they exclude {AutofarmerLiftFuzz.Excluded}");
+                if (AutofarmerLiftFuzz.ScaledCycles == 0 || AutofarmerLiftFuzz.OriginalCycles == 0 || AutofarmerLiftFuzz.Narrowed == 0 || AutofarmerLiftFuzz.Excluded == 0) { Console.WriteLine("FAIL the autofarmer or lift fuzz never reached a situation (blind)"); ok = false; }
                 if (PlacementFuzz.RuinPlans == 0 || PlacementFuzz.OrdinaryWrecks == 0 || PlacementFuzz.Components == 0 || PlacementFuzz.OffSkipped == 0 || PlacementFuzz.WeightChecks == 0) { Console.WriteLine("FAIL the placement fuzz never reached a situation (blind)"); ok = false; }
             }
             Console.WriteLine($"wreckedmachines fuzz: {Cases} cases, {Steps} steps, {sw.Elapsed.TotalSeconds:F2}s total -> {(ok ? "OK" : "FAILED")}");

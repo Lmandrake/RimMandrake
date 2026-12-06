@@ -258,6 +258,9 @@
     <hasInteractionCell>false</hasInteractionCell>
     <surfaceType>Item</surfaceType>
     <building>
+      <leavingsBlacklist>
+        <li>RM_WM_AncientComponent</li>
+      </leavingsBlacklist>
       <relatedBuildCommands>
         <li>VFEFactory_FactoryHopper</li>
       </relatedBuildCommands>

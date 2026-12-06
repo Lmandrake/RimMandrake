@@ -2755,6 +2755,137 @@ def scene_caravan_wreck_home(t):
                 raise ExpectationFailed("one colonist and the wreck read %s of %s: a carried form with no weight" % (m.get("usage"), m.get("capacity")))
 
 
+
+# --------------------------------------------------------------------------- sc_old_save (check C_old_save, floor line save_compat)
+# Two runs on two lists. make_old_save runs on the tier wreckedmachines_old_save_maker (the mod's small list WITHOUT this mod) and
+# saves a colony of working factory and base-game machines; scene_old_save runs on wreckedmachines_solo (this mod added) and loads
+# that save. The maker is not a scene_ chain: it runs where this mod's proof type cannot answer.
+OLD_SAVE_NAME = "RM_WM_OLD_SAVE_BEFORE_THE_MOD"
+OLD_SAVE_MAKER = ("python3 src/RimMandrake/Utils/modset_builder.py --tier wreckedmachines_old_save_maker --apply; restart the "
+                  "game; MODCHECK_KEEP_MODLIST=1 python.exe src/RimMandrake/Utils/modcheck/cli.py run WreckedMachines "
+                  "--chains make_old_save")
+# The machines the old save holds, each an Original of a line of this mod (ORIGINAL; the autofarmer is the factory machine with no
+# processor comp, row plan_autofarmer_kludged_speed). Placed at these offsets from the map's anchor, south-facing, on factory floor.
+OLD_SAVE_MACHINES = (("VFEFactory_AutomatedSmelter", -12, 0), ("VFEFactory_Autoloom", -2, 0), ("VFEFactory_Autofarmer", 10, 0),
+                     ("VanometricPowerCell", 20, -2), ("PsychicEmanator", 17, 2))
+# Every powered machine stands within 6 cells of the conduit row at z - 3 (the game's power connector reach; scene_levels_do_their_work
+# reads its machines connected at 5 cells).
+OLD_SAVE_WORK_TICKS = 2500              # one in-game hour after the load: the machines tick and the log is read after it
+LOAD_ERROR_NEEDLES = ("Could not resolve", "Could not find", "Could not load", "Exception", "compressed", "shortHash")
+
+
+def _old_save_read(t, want):
+    """What the loaded game shows of the old save's machines -> [faults]: each def of `want` stands (the factory mod's or the base
+    game's own def, never swapped to a level of this mod), is on a powered net, is not broken down, and a factory machine with a
+    process tab still offers the processes its def lists. [] when every machine reads as before."""
+    bad = []
+    for defname, _x, _z in want:
+        rows = (t.bridge_call("jawa/list_things", defName=defname, limit=50) or {}).get("things") or []
+        if not rows:
+            bad.append("%s does not stand" % defname)
+            continue
+        tid = rows[0]["id"]
+        lvl = _proof(t, "Level", tid)
+        if lvl and lvl[0].get("_word") not in (None, "", "none", "Original"):
+            bad.append("%s reads as level %s of this mod" % (defname, lvl[0].get("_word")))
+        if defname != "VanometricPowerCell":
+            pn = t.bridge_call("jawa/power_net", thing=tid) or {}
+            net = pn.get("net") or {}
+            if not (pn.get("connected") and net.get("hasPowerSource")):
+                bad.append("%s is not on a powered net: %s" % (defname, str(pn)[:120]))
+        if "broken down" in _inspect(t, tid).lower():
+            bad.append("%s is broken down" % defname)
+        if defname.startswith("VFEFactory_") and defname != "VFEFactory_Autofarmer":
+            procs, raw = _proc_names(t, tid)
+            if not procs:
+                bad.append("%s offers no process after the load: %s" % (defname, str(raw)[:120]))
+    return bad
+
+
+@suite.chain("make_old_save")
+def make_old_save(t):
+    """The maker of sc_old_save, on the tier without this mod: a powered colony of OLD_SAVE_MACHINES on factory floor, saved as
+    OLD_SAVE_NAME. Its start refuses to run with this mod loaded (the save would not be one made before the mod)."""
+    x, z = t.anchor
+    with t.component("start_make_old_save"):
+        if _live(t):
+            here = _loaded(t, "mandrake.rm.wreckedmachines")
+            if here is not False:
+                raise ExpectationFailed("start: this mod is %s in the loaded list; the old save is made without it (tier "
+                                        "wreckedmachines_old_save_maker)" % ("loaded" if here else "UNREAD"))
+            if _loaded(t, "vanillaexpanded.vfefactory") is not True:
+                raise ExpectationFailed("start: the factory mod is not loaded")
+    with t.component("old_colony_saved"):
+        if _live(t):
+            _floor(t, FACTORY_FLOOR, x - 16, z - 4, 34, 12)
+            ids = {}
+            for defname, dx, dz in OLD_SAVE_MACHINES:
+                ids[defname] = _build(t, defname, x + dx, z + dz)
+            t.bridge_call("jawa/build_batch", faction="player",
+                          ops=";".join("%s:%d,%d" % (CONDUIT, cx, z - 3) for cx in range(x - 16, x + 22)))
+            for cx in (x + 22, x + 23, x + 24):
+                _build(t, "VanometricPowerCell", cx, z - 2)
+            t.wait_ticks(250)
+            bad = []
+            for defname, tid in ids.items():
+                if defname == "VanometricPowerCell":
+                    continue
+                pn = t.bridge_call("jawa/power_net", thing=tid) or {}
+                if not (pn.get("connected") and (pn.get("net") or {}).get("hasPowerSource")):
+                    bad.append("%s is not on a powered net: %s" % (defname, str(pn)[:120]))
+            if bad:
+                raise ExpectationFailed("staging: %s" % "; ".join(bad))
+            sv = t.bridge_call("rimworld/save_game", saveName=OLD_SAVE_NAME) or {}
+            if not sv.get("success", True):
+                raise ExpectationFailed("the save %s was not written: %s" % (OLD_SAVE_NAME, str(sv)[:160]))
+            t._current.detail = "saved %s: %s" % (OLD_SAVE_NAME, ", ".join(sorted(ids)))
+
+
+@suite.chain("scene_old_save")
+def scene_old_save(t):
+    """sc_old_save (check C_old_save, floor line save_compat): a save made on the factory mod without this mod, holding working
+    factory machines, loads with this mod added: the machines stand as the factory mod's and the base game's own machines, stay
+    powered and keep their processes, and the log is clean through the load and an hour of play. Control: the same read, after
+    one of the machines is taken off the map, names it missing (the read can fail)."""
+    st = {}
+    with t.component("start_old_save"):
+        if _live(t):
+            _proof(t, "Loaded")                  # this mod is loaded: its proof type answers
+            t.bridge_call("jawa/drain_log", limit=2000)                     # what came before the load is not this scene's
+            ld = t.bridge_call("rimworld/load_game_ready", saveName=OLD_SAVE_NAME, ignoreModCompatibility=True,
+                               timeoutMs=240000) or {}
+            if not ld.get("success", False):
+                raise ExpectationFailed("start: the old save %s did not load (%s); make it first: %s"
+                                        % (OLD_SAVE_NAME, str(ld)[:160], OLD_SAVE_MAKER))
+            _proof(t, "Loaded")
+            if _loaded(t, "mandrake.rm.wreckedmachines") is not True:
+                raise ExpectationFailed("start: this mod is not in the loaded list after the load")
+            START_MARK(t, "sc_old_save")
+    with t.component("old_machines_stand_and_work"):
+        if _live(t):
+            t.wait_ticks(OLD_SAVE_WORK_TICKS)
+            bad = _old_save_read(t, OLD_SAVE_MACHINES)
+            if bad:
+                raise ExpectationFailed("after the load with this mod added: %s" % "; ".join(bad))
+    with t.component("log_clean_through_the_load"):
+        if _live(t):
+            r = t.bridge_call("jawa/drain_log", limit=2000, errorsOnly=True) or {}
+            if t._guard() and not r.get("success"):
+                raise ExpectationFailed("UNMEASURED: jawa/drain_log did not answer: %r" % (r,))
+            errs = [m.get("text", "") for m in r.get("messages") or []]
+            ours = [e for e in errs if any(n.lower() in e.lower() for n in ERROR_NEEDLES + LOAD_ERROR_NEEDLES)]
+            t._current.detail = "%d errors logged through the load, %d of them load or mod errors" % (len(errs), len(ours))
+            if ours:
+                raise ExpectationFailed("the log is not clean: %s" % [e[:160] for e in ours[:8]])
+    with t.component("control_missing_machine_is_named"):
+        if _live(t):
+            rows = (t.bridge_call("jawa/list_things", defName="VFEFactory_Autoloom", limit=5) or {}).get("things") or []
+            if rows:
+                t.bridge_call("jawa/destroy_batch", rects="%d,%d,1,1" % (int(rows[0]["x"]), int(rows[0]["z"])), categories="Building")
+            bad = _old_save_read(t, OLD_SAVE_MACHINES)
+            if not any("VFEFactory_Autoloom does not stand" in b for b in bad):
+                raise ExpectationFailed("the read did not name the autoloom taken off the map: %s" % bad)
+
 if __name__ == "__main__":
     problems = static_checks()
     print("STATIC: %s" % ("PASS (0 findings)" if not problems else "FAIL"))

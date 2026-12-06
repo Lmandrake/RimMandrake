@@ -156,3 +156,42 @@ namespace RimMandrake.WreckedMachines
         }
     }
 }
+
+namespace RimMandrake.WreckedMachines
+{
+    /// <summary>Row plan_autofarmer_kludged_speed: the factory mod's autofarmer has no processor comp, so Patch_LevelWorkSpeed never
+    /// reaches it. Its work is the travel of its harvester head (Building_Autofarmer.currentOffset, moved a fixed step each tick by its
+    /// own Tick: read from the 1.6 assembly, ilspycmd, 2026-12-05). The postfix scales that tick's move by the level's ratio
+    /// (RM_WreckedMachinesKernel.AutofarmerOffset, read offline by the fuzz family "autofarmer"), so a Kludged or Refurbished autofarmer
+    /// takes 1 / ratio as long to sweep its field. The donor and any autofarmer that is not one of our levels are left alone.</summary>
+    [HarmonyLib.HarmonyPatch(typeof(VanillaFurnitureExpandedFactory.Building_Autofarmer), "Tick")]
+    [RimMandrake.Shared.PatchFeature("A Kludged or Refurbished autofarmer sweeps its field at its level's ratio of the original's speed")]
+    public static class Patch_AutofarmerSpeed
+    {
+        private static readonly HarmonyLib.AccessTools.FieldRef<VanillaFurnitureExpandedFactory.Building_Autofarmer, float> Offset =
+            HarmonyLib.AccessTools.FieldRefAccess<VanillaFurnitureExpandedFactory.Building_Autofarmer, float>("currentOffset");
+
+        private static readonly HarmonyLib.AccessTools.FieldRef<VanillaFurnitureExpandedFactory.Building_Autofarmer,
+            VanillaFurnitureExpandedFactory.Building_Autofarmer.AutofarmerState> State =
+            HarmonyLib.AccessTools.FieldRefAccess<VanillaFurnitureExpandedFactory.Building_Autofarmer,
+                VanillaFurnitureExpandedFactory.Building_Autofarmer.AutofarmerState>("state");
+
+        public static void Prefix(VanillaFurnitureExpandedFactory.Building_Autofarmer __instance, out float __state)
+        {
+            __state = Offset(__instance);
+        }
+
+        public static void Postfix(VanillaFurnitureExpandedFactory.Building_Autofarmer __instance, float __state)
+        {
+            float ratio = RM_ProcessLists.RatioOf(__instance.def);
+            if (ratio == 1f) return;
+            float after = Offset(__instance);
+            var st = State(__instance);
+            bool stillOut = st == VanillaFurnitureExpandedFactory.Building_Autofarmer.AutofarmerState.MovingForward
+                            || st == VanillaFurnitureExpandedFactory.Building_Autofarmer.AutofarmerState.MovingBackward;
+            float now = RM_WreckedMachinesKernel.AutofarmerOffset(__state, after, ratio, stillOut);
+            Offset(__instance) = now;
+            if (now != after) RM_ProcessLists.Record(__instance, System.Math.Abs(after - __state), System.Math.Abs(now - __state));
+        }
+    }
+}

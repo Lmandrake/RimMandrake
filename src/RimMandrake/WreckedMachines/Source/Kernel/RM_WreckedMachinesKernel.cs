@@ -120,6 +120,33 @@ namespace RimMandrake.WreckedMachines
             }
         }
 
+        /// <summary>The autofarmer's head position after one tick at a level's ratio (row plan_autofarmer_kludged_speed). The factory
+        /// mod's autofarmer has no processor comp: its work is the travel of its head, <c>currentOffset</c>, moved by its own Tick from
+        /// <paramref name="before"/> to <paramref name="after"/>. On a tick after which the head is still out (going out, turning at
+        /// the zone's end, or coming back) the move is scaled by <paramref name="ratio"/>. The tick that brings it home and ends the
+        /// run is left as the donor made it (scaled, it would leave the head parked off its base), and so is a tick that did not move
+        /// it and a ratio that is not strictly between 0 and 1 (the Original, and the zero or broken ratio that the process postfix also
+        /// leaves alone). Read by the fuzz family "autofarmer".</summary>
+        public static float AutofarmerOffset(float before, float after, float ratio, bool stillOut)
+        {
+            if (!stillOut || !(ratio > 0f && ratio < 1f) || after == before) return after;
+            return before + (after - before) * ratio;
+        }
+
+        /// <summary>Who may lift a machine (rule R_lift): the data on its def. <paramref name="anyone"/> (the shipped value) lets every
+        /// pawn lift it. Otherwise a pawn may when its race, xenotype or pawn kind is named in the matching list; a rule that names
+        /// nothing narrows nothing, so no data leaves a wreck that no pawn can lift. Read by the fuzz family "lift".</summary>
+        public static bool LiftAllows(bool anyone, IList<string> races, IList<string> xenotypes, IList<string> kinds,
+            string race, string xenotype, string kind)
+        {
+            if (anyone) return true;
+            int named = (races?.Count ?? 0) + (xenotypes?.Count ?? 0) + (kinds?.Count ?? 0);
+            if (named == 0) return true;
+            return Named(races, race) || Named(xenotypes, xenotype) || Named(kinds, kind);
+        }
+
+        private static bool Named(IList<string> list, string name) => name != null && list != null && list.Contains(name);
+
         /// <summary>Material count after the cost slider: scaled, rounded, never below one.</summary>
         public static int ScaledCount(int baseCount, float factor)
         {

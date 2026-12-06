@@ -457,6 +457,18 @@ TIERS = {
         "forbid": ["petetimessix.researchreinvented"],
         "dlc": True,
     },
+    "wreckedmachines_old_save_maker": {
+        "why": "One run of WreckedMachines 0.1.0, make_old_save, the maker of the scene sc_old_save (check C_old_save, floor "
+               "line save_compat): the wreckedmachines_solo list WITHOUT WreckedMachines, so the save it writes is one made "
+               "on the factory mod before this mod was added. scene_old_save then loads it on wreckedmachines_solo. "
+               "WreckedMachines is forbidden, so a stale copy on the list fails the build of the list and not the scene.",
+        "want": [BRIDGE, CHARACTER_EDITOR, "VanillaExpanded.VFEFactory",
+                 "petetimessix.researchreinvented", "mandrake.rm.flowworks",
+                 "vanillaexpanded.vbrewe", "vanillaexpanded.vcooke", "vanillaexpanded.gravship",
+                 "vanillaracesexpanded.genie", "vanillaexpanded.vchemfuele", "vanillaexpanded.vgeneticse"],
+        "forbid": ["mandrake.rm.wreckedmachines"],
+        "dlc": True,
+    },
     "wreckedmachines_cannery": {
         "why": "One scene of WreckedMachines 0.1.0, sc_cannery_tier (plan.md; floor.json line test_isolation): the "
                "wreckedmachines_solo list plus Vanilla Cooking Expanded (VanillaExpanded.VCookE, workshop "

@@ -47,6 +47,23 @@ namespace RimMandrake.WreckedMachines
         // Projects a soothing psychic field (ThoughtWorker_SalvagedEmanatorSoothe).
         public bool emanates;
 
+        // Who may lift this machine (rule R_lift; RM_Lift.cs; RM_WreckedMachinesKernel.LiftAllows). As shipped, any pawn. A layer above
+        // narrows it by patching these fields: liftByAnyone false and one or more races, xenotypes or pawn kinds named (a name from a
+        // mod that may be absent goes on its <li> with MayRequire). A pawn that matches one name may lift the machine by whatever
+        // order it has; any other pawn may not, by any order. A narrowing that names nothing narrows nothing.
+        public bool liftByAnyone = true;
+        public List<ThingDef> liftRaces;
+        public List<XenotypeDef> liftXenotypes;
+        public List<PawnKindDef> liftPawnKinds;
+
+        public override IEnumerable<string> ConfigErrors()
+        {
+            foreach (string e in base.ConfigErrors()) yield return e;
+            if (!liftByAnyone && (liftRaces?.Count ?? 0) + (liftXenotypes?.Count ?? 0) + (liftPawnKinds?.Count ?? 0) == 0)
+                yield return "WreckedMachineGrade (line " + line + "): liftByAnyone is false and no race, xenotype or pawn kind is named; "
+                             + "any pawn may still lift it (a narrowing that names nobody narrows nothing)";
+        }
+
         public static float RatioFor(MachineGrade grade)
         {
             return RM_WreckedMachinesKernel.RatioFor((int)grade, WreckedMachinesSettings.Ladder);

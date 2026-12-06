@@ -46,9 +46,9 @@ Made by `pilot_throwaway/make_test_table.py`, 2026-11-27T15:04:46-0800. A bar pa
 | inv_grade_changed_signal | inventory, approved | 6 | sc_repair_on_machine, T_REPAIR_STATE_WALK | - | yes | - |
 | inv_turret_line | inventory, later | 4-5 | T_LATER_STAYS_OUT | - | yes | - |
 | inv_more_factory_machines | inventory, approved | 6 | sc_menu_and_research, sc_three_looks_rows, sc_cannery_tier, sc_every_machine_onboarded, T_ONBOARDED_SET, T_ONBOARDING_COMPLETE | sc_forge_plasteel, LOOK_STAGE8 | yes | - |
-| only_by_repair | live | 6 | sc_menu_and_research, sc_no_handouts, sc_cannery_tier, sc_component_gate | sc_old_save | yes | - |
+| only_by_repair | live | 6 | sc_menu_and_research, sc_no_handouts, sc_cannery_tier, sc_component_gate | sc_old_save, T_TAKE_APART_NO_COMPONENT | yes | - |
 | wreck_is_found | live | 6 | sc_ruin_holds_wrecks, sc_rare_wreck_ordinary_map | T_REPAIR_STATE_WALK | yes | - |
-| wreck_comes_home | live | 6 | sc_carry_wreck_home, sc_caravan_wreck_home | T_REPAIR_STATE_WALK, sc_uninstall_during_repair, sc_repair_needs_ground | yes | - |
+| wreck_comes_home | live | 6 | sc_carry_wreck_home, sc_caravan_wreck_home | T_REPAIR_STATE_WALK, sc_uninstall_during_repair, sc_repair_needs_ground, T_KERNEL_FUZZ | yes | - |
 | study_opens_research | live | 6 | sc_study_opens_first_project, sc_second_study, sc_whole_second_order, sc_study_without_research_reinvented, sc_every_machine_onboarded, T_ONBOARDED_SET, T_ONBOARDING_COMPLETE | T_REPAIR_STATE_WALK | yes | - |
 | repair_on_the_machine | live | 6 | sc_repair_on_machine, sc_repair_cancelled, sc_repair_needs_ground, sc_component_gate, sc_every_machine_onboarded, sc_cannery_tier, T_ONBOARDED_SET, T_ONBOARDING_COMPLETE | T_REPAIR_STATE_WALK, sc_uninstall_during_repair | yes | - |
 | levels_of_function | live | 6 | sc_levels_do_their_work, sc_forge_plasteel, sc_cell_and_emanator, sc_levels_under_settings, sc_every_machine_onboarded, sc_cannery_tier, T_ONBOARDED_SET, T_ONBOARDING_COMPLETE | T_LEVEL_NUMBERS, T_REPAIR_STATE_WALK, T_ONBOARDING_TABLE_OFFLINE, T_KERNEL_FUZZ | yes | - |
@@ -64,6 +64,7 @@ Made by `pilot_throwaway/make_test_table.py`, 2026-11-27T15:04:46-0800. A bar pa
 | test | kind | stage | file::entry | today |
 |---|---|---|---|---|
 | T_KERNEL_FUZZ | offline | 4-5 | src/RimMandrake/Utils/selftest_wreckedmachines_fuzz.py | PASS |
+| T_TAKE_APART_NO_COMPONENT | offline | 4-5 | src/RimMandrake/WreckedMachines/selftest_wm_take_apart.py | PASS |
 | T_SALVAGE_RULE | offline | 4-5 | src/RimMandrake/WreckedMachines/selftest_salvage_rule.py | PASS |
 | T_ONBOARDED_SET | offline | 4-5 | src/RimMandrake/WreckedMachines/selftest_wm_onboarded_set.py | PASS |
 | T_ONBOARDING_COMPLETE | offline | 4-5 | src/RimMandrake/WreckedMachines/selftest_wm_onboarding_complete.py | PASS |
@@ -73,7 +74,7 @@ Made by `pilot_throwaway/make_test_table.py`, 2026-11-27T15:04:46-0800. A bar pa
 | T_NEIGHBOUR_NAMES | offline | 4-5 | src/RimMandrake/WreckedMachines/selftest_wm_neighbour_names.py | PASS |
 | T_FORGE_GATES_GONE | offline | 4-5 | src/RimMandrake/WreckedMachines/selftest_wm_forge_gates_gone.py | PASS |
 | T_DISTILLATION_LOADS | offline | 4-5 | src/RimMandrake/WreckedMachines/selftest_wm_distillation_loads.py | PASS |
-| sc_old_save | live_minimal | 6 | src/RimMandrake/WreckedMachines/validation.py::scene_old_save | specified, Stage 3 builds it |
+| sc_old_save | live_minimal | 6 | src/RimMandrake/WreckedMachines/validation.py::scene_old_save | entry written 2026-12-05, not run (maker make_old_save on wreckedmachines_old_save_maker first) |
 | T_LINT_DEFS | offline | 4-5 | src/RimMandrake/Utils/lint_wreckedmachines_defs.py | PASS |
 | T_LINT_PLANTS | offline | 4-5 | src/RimMandrake/Utils/selftest_wreckedmachines_lint.py | PASS |
 | T_STATIC | offline | 4-5 | src/RimMandrake/WreckedMachines/validation.py | PASS |

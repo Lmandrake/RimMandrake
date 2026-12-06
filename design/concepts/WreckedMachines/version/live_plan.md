@@ -9,7 +9,7 @@ Three scenarios stage what the test table's 27 live checks stage one by one. Eac
 - `sc_study_without_research_reinvented` runs in `smelter_comes_home`, on the tier `wreckedmachines_no_research_reinvented`. It is the only check that decides that study opens research on a game without Research Reinvented.
 - `sc_cannery_tier` runs in `ancient_factory_floor`, on the tier `wreckedmachines_cannery`. That tier is a subset of `wreckedmachines_solo`, which holds Vanilla Cooking Expanded since 2026-11-27. So the scene could run on the solo load and save one load. `plan.md` (a locked input) names the tier, so the change waits for the next version.
 
-No scenario stages a raid. `sc_old_save` decides no bar (floor line `save_compat`). It runs in `ancient_factory_floor` because the live gate refuses a check that is in no scenario. Its entry point `scene_old_save` is not written yet (`build_state.md` row `plan_old_save`).
+No scenario stages a raid. `sc_old_save` decides no bar (floor line `save_compat`). It runs in `ancient_factory_floor` because the live gate refuses a check that is in no scenario. Its entry point `scene_old_save` loads the save `RM_WM_OLD_SAVE_BEFORE_THE_MOD`, which the chain `make_old_save` writes first on the tier `wreckedmachines_old_save_maker` (the small list without this mod; `test_table.json`, `sc_old_save.maker`).
 
 version: 0.1.0
 

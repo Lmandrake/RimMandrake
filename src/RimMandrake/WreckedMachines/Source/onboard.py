@@ -597,6 +597,18 @@ def derive(donor, row, level, key, number, tx, procs_kl):
             pr.append(mk("processes"))
     else:
         d.find("statBases").addprevious(etree.Comment(" The donor has no processor comp: the Kludged level's slower work is set by C#. ")) if kl else None
+    if cl.find(COMPONENT) is not None:
+        # rule R_destroyable: a level taken apart leaves ordinary scrap and never the component. GenLeaving.DoLeavingsFor skips
+        # a costList entry that building/leavingsBlacklist names (selftest_wm_take_apart.py, T_TAKE_APART_NO_COMPONENT).
+        b = d.find("building")
+        if b is None:
+            b = sub(d, "building")
+        lb = b.find("leavingsBlacklist")
+        if lb is None:
+            lb = mk("leavingsBlacklist")
+            b.insert(0, lb)             # first in <building>, where the shipped levels hold it
+        if COMPONENT not in [(li.text or "").strip() for li in lb.findall("li")]:
+            sub(lb, "li", COMPONENT)
     if kl:
         comps.append(study_comp(2, number, tx))
     comps.append(machine_comp())

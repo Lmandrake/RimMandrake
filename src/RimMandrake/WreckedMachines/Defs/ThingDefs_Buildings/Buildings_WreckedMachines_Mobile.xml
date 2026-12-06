@@ -224,6 +224,11 @@
         <original>VanometricPowerCell</original>
       </li>
     </modExtensions>
+    <building>
+      <leavingsBlacklist>
+        <li>RM_WM_AncientComponent</li>
+      </leavingsBlacklist>
+    </building>
   </ThingDef>
 
   <!-- ================= PSYCHIC EMANATOR LINE ================= -->
@@ -428,6 +433,11 @@
         <emanates>true</emanates>
       </li>
     </modExtensions>
+    <building>
+      <leavingsBlacklist>
+        <li>RM_WM_AncientComponent</li>
+      </leavingsBlacklist>
+    </building>
   </ThingDef>
 
 </Defs>
