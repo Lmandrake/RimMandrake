@@ -353,11 +353,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.85,
+    "seconds": 1.0,
     "last": "T_DISTILLATION_LOADS: PASS (7 rows, 0 not PASS)",
-    "at": "2026-12-06T12:18:24Z",
+    "at": "2026-12-06T13:17:25Z",
     "result": "PASS",
-    "build": "3f00c714421275b9bd6e",
+    "build": "ced82cb3d04da555f61c",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_wm_distillation_loads.py",
     "margins": []
    }
@@ -1124,11 +1124,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.66,
+    "seconds": 0.77,
     "last": "wrecked_links: 26 wrecked defs judged, 5 owe pipes, 25 owe conduit, 0 problems",
-    "at": "2026-12-06T12:18:25Z",
+    "at": "2026-12-06T13:17:26Z",
     "result": "PASS",
-    "build": "26fe7ec2882fa8d7baca",
+    "build": "be14e9ca5036bed64055",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_wrecked_links_draw_in.py",
     "margins": []
    },
