@@ -298,6 +298,30 @@ def t_failed_extract_keeps_existing_cache(game: Path, tmp: Path) -> None:
           and picture.is_file() and picture.read_bytes() == pixels)
 
 
+def t_extract_survives_a_transient_rename_lock(game: Path, tmp: Path) -> None:
+    """Archmagi 2026-12-05: the final rename of the built cache on a Windows drive raised PermissionError once; the
+    same rename passed seconds later."""
+    real, calls = os.replace, {"n": 0}
+
+    def flaky(a, b):
+        calls["n"] += 1
+        if calls["n"] <= 2:
+            raise PermissionError(13, "Permission denied", str(a))
+        return real(a, b)
+
+    out = tmp / "flaky" / "bundle_textures"
+    V.os.replace = flaky
+    V.RENAME_WAIT = 0.0
+    try:
+        st = V.extract(out, game=game, legacy=None, log=lambda *_: None)
+        check("extract_survives_a_transient_rename_lock", (out / "index.csv").is_file() and st["failed"] == [],
+              f"calls {calls['n']}")
+    except PermissionError as ex:
+        check("extract_survives_a_transient_rename_lock", False, f"raised {ex}")
+    finally:
+        V.os.replace = real
+
+
 def t_bundle_root_prefers_built_cache(tmp: Path) -> None:
     old = os.environ.get("RM_BUNDLE_TEXTURES")
     try:
@@ -326,6 +350,7 @@ def main() -> int:
         t_which_prefers_split_and_last_pack(game)
         t_extract_writes_bundle_layout(game, tmp)
         t_failed_extract_keeps_existing_cache(game, tmp)
+        t_extract_survives_a_transient_rename_lock(game, tmp)
         t_bundle_root_prefers_built_cache(tmp)
         for z in V._ZIPS.values():
             z.close()

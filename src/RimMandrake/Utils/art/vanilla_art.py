@@ -457,6 +457,25 @@ def bundle_root(quiet: bool = False) -> Path:
     return LEGACY_BUNDLES
 
 
+# A folder rename on a Windows drive can fail while Windows still holds a file of the new tree (Archmagi 2026-12-05:
+# PermissionError once, the same rename passed seconds later). The deadline guards a lock that never clears (a hang);
+# it is over 10 times the one lock measured (under 10 s).
+RENAME_DEADLINE = 120.0
+RENAME_WAIT = 2.0
+
+
+def _rename(src: Path, dst: Path) -> None:
+    t0 = time.time()
+    while True:
+        try:
+            os.replace(src, dst)
+            return
+        except PermissionError:
+            if time.time() - t0 > RENAME_DEADLINE:
+                raise
+            time.sleep(RENAME_WAIT)
+
+
 def extract(out: Path | None = None, game: Path | None = None, legacy: Path | None = LEGACY_BUNDLES,
             log=print) -> dict:
     """Decode every texture of every pack into `out` in the bundle_textures layout. The non-Ludeon folders and rows
@@ -526,12 +545,12 @@ def extract(out: Path | None = None, game: Path | None = None, legacy: Path | No
         old = out.with_name(out.name + ".old")
         if old.exists():
             shutil.rmtree(old)
-        os.replace(out, old)
-        os.replace(tmp, out)
+        _rename(out, old)
+        _rename(tmp, out)
         shutil.rmtree(old)
     else:
         out.parent.mkdir(parents=True, exist_ok=True)
-        os.replace(tmp, out)
+        _rename(tmp, out)
     return stamp
 
 

@@ -47,8 +47,13 @@ checks that `join` inverts it for every BC7 command class and for BC1/BC4/BC5, a
   layout (container `assets/data/<sourceKey>/textures/<texpath>.png`), drops the 1.6 Ludeon rows, carries the 1.6 mod
   rows and folders, stamps the game build, and a rebuild replaces the cache whole. `cached` finds a picture by bare
   name or texPath, the last pack winning.
+- **extract_survives_a_transient_rename_lock.** A final folder rename that raises PermissionError and then passes
+  (a Windows drive that still holds a new file, Archmagi 2026-12-05) still publishes the cache.
 - **bundle_root_prefers_built_cache.** `bundle_root()` names the built cache; with no cache it names the 1.6 extract.
 
 ## LIMITS
 
-None. `extract` takes about 6.5 min on SteveDesktop for 8722 pictures; nothing bounds it.
+- `RENAME_DEADLINE` 120 s: the retries of the final folder rename stop there and the PermissionError is raised. Danger:
+  a Windows lock that never clears would hang `extract`. Evidence: Archmagi 2026-12-05, one PermissionError on that
+  rename; the same rename passed on the next try, under 10 s later.
+- Nothing bounds the decode. `extract` takes about 6.5 min on SteveDesktop and 5.5 min on Archmagi for 8722 pictures.
