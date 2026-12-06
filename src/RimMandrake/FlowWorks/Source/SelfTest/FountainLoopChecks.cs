@@ -95,6 +95,18 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Report("fountain supply/head cap, loop conservation, ditch return, and freeze/thaw", bad, 0, n, first);
             });
 
+            Case("FountainLoop_routes_basin_liquid_before_switching", () =>
+            {
+                string source = RiverSwitchFlipChecks.Src(Path.Combine("Machinery", "Building_RM_Fountain.cs"));
+                Assert(source.Contains("Scribe_Defs.Look(ref basinLiquid,"),
+                    "a save with a full water basin must retain its identity before switching to fuel");
+                int drain = source.IndexOf("RouteNotch(basinLiquid, loopState.BasinDl", StringComparison.Ordinal);
+                int debit = source.IndexOf("bestTank.TryRemoveLiquid", StringComparison.Ordinal);
+                Assert(drain >= 0 && drain < debit, "a full water basin must be routed before fuel is drawn");
+                Assert(source.Contains("RM_LiquidSpill.Spill(Map,"),
+                    "overflow with no ditch must reach the ground spill path");
+            });
+
             Case("FountainLoop_defs_and_runtime_wiring", () =>
             {
                 int bad = 0, n = 0;

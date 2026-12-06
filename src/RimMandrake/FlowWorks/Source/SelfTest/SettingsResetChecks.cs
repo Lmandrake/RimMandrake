@@ -26,6 +26,16 @@ namespace RimMandrake.FlowWorks.SelfTest
 
         public static void Run(Action<string, Action> Case)
         {
+            Case("MachinerySettings_picker_tooltip_explains_fountain_fuel", () =>
+            {
+                string source = RiverSwitchFlipChecks.Src(Path.Combine("Machinery", "RM_MachinerySettings.cs"));
+                int start = source.IndexOf("Set liquid choice per tank and outlet on shared pipe networks", StringComparison.Ordinal);
+                int end = source.IndexOf("list.CheckboxLabeled", start, StringComparison.Ordinal);
+                string picker = source.Substring(start, end - start);
+                if (!picker.Contains("Fountains exclude fuel unless you chose it"))
+                    throw new Exception("the picker tooltip promises largest-stock fuel to an unset fountain");
+            });
+
             Case("MachinerySettings_toggle_rows_scan_the_defs_once_not_every_frame", () =>
             {
                 string src = RiverSwitchFlipChecks.Src(Path.Combine("Machinery", "RM_MachinerySettings.cs"));

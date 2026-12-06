@@ -350,7 +350,7 @@ namespace RimMandrake.FlowWorks.Machinery
 			list.CheckboxLabeled("Tank sides show stored liquid level and colour", ref tankGaugeEnabled,
 				"On: tanks display a sight glass (Scrapper/Industrial) or inset window (Modern/Futuristic) showing liquid depth and stored liquid colour. Off: hidden.");
 			list.CheckboxLabeled("Set liquid choice per tank and outlet on shared pipe networks", ref liquidPickerEnabled,
-				"On: tanks and outlets can choose a liquid so water and fuel stay apart on one network; an outlet waits if its liquid is absent. Off: largest-stock fallback.");
+				"On: tanks and outlets can choose a liquid so water and fuel stay apart on one network; an outlet waits if its liquid is absent. Off: outlets use the largest stock available to them. Fountains exclude fuel unless you chose it for that fountain.");
 			list.CheckboxLabeled("Central network monitor opens the pipe network panel", ref networkMonitorEnabled,
 				"On: placing a central monitor on a network unlocks the network stock, flow, and choice panel from the monitor or any connected part. Off: panel disabled.");
 			list.CheckboxLabeled("Pipe-fed fountains run and return liquid", ref fountainEnabled,

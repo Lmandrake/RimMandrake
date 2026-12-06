@@ -25,6 +25,7 @@ namespace RimMandrake.FlowWorks.Machinery
 		public LiquidDef chosenLiquid;
 		public float maxHeadCells = 1.5f;
 		public LiquidDef activeLiquid;
+		private LiquidDef basinLiquid;
 		public float lastSupplyRatio;
 		public RM_FountainLoopMath.FountainState loopState;
 
@@ -34,6 +35,7 @@ namespace RimMandrake.FlowWorks.Machinery
 		public override void SpawnSetup(Map map, bool respawningAfterLoad)
 		{
 			base.SpawnSetup(map, respawningAfterLoad);
+			if (loopState.BasinDl > 0 && basinLiquid == null) basinLiquid = activeLiquid;
 			loopState.BasinCapacityDl = BasinCapacityDl;
 		}
 
@@ -43,6 +45,7 @@ namespace RimMandrake.FlowWorks.Machinery
 			Scribe_Defs.Look(ref chosenLiquid, "rmChosenLiquid");
 			Scribe_Values.Look(ref maxHeadCells, "rmMaxHeadCells", 1.5f);
 			Scribe_Defs.Look(ref activeLiquid, "rmActiveLiquid");
+			Scribe_Defs.Look(ref basinLiquid, "rmBasinLiquid");
 			Scribe_Values.Look(ref lastSupplyRatio, "rmLastSupplyRatio", 0f);
 			Scribe_Values.Look(ref loopState.BasinDl, "rmBasinDl", 0L);
 			Scribe_Values.Look(ref loopState.SpilledDl, "rmSpilledDl", 0L);
@@ -93,7 +96,6 @@ namespace RimMandrake.FlowWorks.Machinery
 				loopState.JetHeightCells = 0f;
 				return;
 			}
-			activeLiquid = liq;
 			foreach (Building_LiquidTank t in RM_LiquidNet.TanksFor(this))
 			{
 				if (!t.Empty && t.GivesToMachines && t.storedLiquid == liq)
@@ -111,16 +113,29 @@ namespace RimMandrake.FlowWorks.Machinery
 			var profile = RM_FountainLookMath.ProfileForLiquid(liq.defName);
 			float ambientC = Position.GetTemperature(Map);
 			bool hasDitch = AdjacentDitchCell(out IntVec3 ditchCell);
+			loopState.DitchDl = 0;
+			if (loopState.BasinDl > 0 && basinLiquid != liq)
+			{
+				float freezePoint = RM_FountainLookMath.ProfileForLiquid(basinLiquid?.defName).FreezePointC;
+				if (basinLiquid == null || ambientC <= freezePoint || ambientC <= profile.FreezePointC)
+				{
+					lastSupplyRatio = 0f;
+					loopState.JetHeightCells = 0f;
+					return;
+				}
+				RouteNotch(basinLiquid, loopState.BasinDl, hasDitch, ditchCell);
+				loopState.BasinDl = 0;
+			}
+			activeLiquid = liq;
 
 			loopState.BasinCapacityDl = BasinCapacityDl;
 			loopState.SourceTankDl = bestTank.storedUnits;
-			loopState.DitchDl = 0;
+			long ditchBeforeCycle = loopState.DitchDl;
 			loopState.ReturnTankDl = 0;
 			long prevSource = loopState.SourceTankDl;
-			long prevSpilled = loopState.SpilledDl;
 
 			RM_FountainLoopMath.StepCycle(ref loopState, Design, pumpOfferDl, 0, maxHeadCells,
-				ambientC, profile.FreezePointC, hasDitch);
+				ambientC, profile.FreezePointC, true);
 
 			int drawn = (int)Math.Max(0L, prevSource - loopState.SourceTankDl);
 			// a frozen cycle draws nothing, but the fountain is fed: its look reads the feed and shows ice, not a dry bowl
@@ -129,16 +144,38 @@ namespace RimMandrake.FlowWorks.Machinery
 			{
 				using var theftActor = RimMandrake.FlowWorks.Machinery.RM_LiquidTheft.As(this);
 				bestTank.TryRemoveLiquid(drawn);
+				basinLiquid = liq;
 			}
-			long notchDl = hasDitch ? loopState.DitchDl : (loopState.SpilledDl - prevSpilled);
-			if (notchDl > 0 && hasDitch)
+			long notchDl = loopState.DitchDl - ditchBeforeCycle;
+			loopState.DitchDl = ditchBeforeCycle;
+			RouteNotch(liq, notchDl, hasDitch, ditchCell);
+		}
+
+		private void RouteNotch(LiquidDef liquid, long volumeDl, bool hasDitch, IntVec3 ditchCell)
+		{
+			if (volumeDl <= 0) return;
+			if (hasDitch)
 			{
 				RM_MapComponent_Excavation eng = Map.GetComponent<RM_MapComponent_Excavation>();
-				FluidDef fd = liq.canalFluid ?? DefDatabase<FluidDef>.GetNamedSilentFail("RM_Fluid_Water");
-				if (eng != null && fd != null)
+				FluidDef fluid = liquid.canalFluid;
+				if (eng != null && fluid != null)
 				{
-					eng.TryPourDl(ditchCell, fd, notchDl);
+					long roomDl = eng.PourRoomDl(ditchCell, fluid, volumeDl);
+					if (roomDl > 0 && eng.TryPourDl(ditchCell, fluid, roomDl))
+					{
+						volumeDl -= roomDl;
+						loopState.DitchDl += roomDl;
+					}
 				}
+			}
+			IntVec3 ground = Position + IntVec3.South;
+			if (!ground.InBounds(Map)) ground = Position;
+			while (volumeDl > 0)
+			{
+				int spill = (int)Math.Min(volumeDl, int.MaxValue);
+				RM_LiquidSpill.Spill(Map, ground, liquid, spill);
+				loopState.SpilledDl += spill;
+				volumeDl -= spill;
 			}
 		}
 
@@ -210,6 +247,25 @@ namespace RimMandrake.FlowWorks.Machinery
 			{
 				yield return RM_NetworkMonitor.PanelGizmo(Map, this);
 			}
+		}
+
+		/// <summary>Read a staged fountain after a rare tick. setCap selects the low head setting for the scene.</summary>
+		public static string ProofFountainHead(string arg)
+		{
+			Map map = Find.CurrentMap;
+			string[] parts = arg?.Split(',');
+			if (map == null || parts == null || parts.Length != 3
+				|| !int.TryParse(parts[0], out int x) || !int.TryParse(parts[1], out int z))
+				return "REFUSED: expected x,z,phase";
+			IntVec3 cell = new IntVec3(x, 0, z);
+			if (!cell.InBounds(map)) return "REFUSED: cell out of bounds";
+			foreach (Thing thing in cell.GetThingList(map))
+			{
+				if (!(thing is Building_RM_Fountain fountain) || !fountain.Spawned) continue;
+				if (parts[2] == "setCap") fountain.maxHeadCells = 0.14f;
+				return FormattableString.Invariant($"FOUNTAINHEAD supply={fountain.lastSupplyRatio:R} head={fountain.loopState.JetHeightCells:R} cap={fountain.maxHeadCells:R}");
+			}
+			return "REFUSED: no fountain at cell";
 		}
 
 		/// <summary>Live proof readout for scene_fountain_loop.</summary>

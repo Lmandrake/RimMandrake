@@ -118,6 +118,17 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Report("a full tank spills the rain it cannot hold", bad, 0, n, first);
             });
 
+            Case("RainCollect_fraction_spills_at_capacity", () =>
+            {
+                double remainder = 0;
+                int Fill(int ticks) => RM_RainCollectMath.FillTankUnits(true, false, null, null,
+                    99, 100, ref remainder, 1f, "Rain", ticks, 1);
+
+                Assert(Fill(4) == 1, "four ticks must fill the last unit");
+                Assert(Fill(2) == 0, "rain that fell past capacity filled room opened later");
+                Assert(Fill(1) == 1, "fractional rain while room is available must carry forward");
+            });
+
             Case("RainCollect_runtime_wiring", () =>
             {
                 int bad = 0, n = 0;

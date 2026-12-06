@@ -116,6 +116,7 @@ namespace RimMandrake.FlowWorks.Sheet
 			int room = Math.Max(0, capacityUnits - currentUnits);
 			if (room <= 0)
 			{
+				remainderDl = 0.0;
 				return 0;
 			}
 			double dl = CollectLitresExact(enabled, anyCellRoofed, rainRate, weatherDefName, elapsedTicks, footprintCells, litresPerCellPerDay) * DlPerLitre;
@@ -130,9 +131,8 @@ namespace RimMandrake.FlowWorks.Sheet
 				return 0;
 			}
 			int take = (int)Math.Min(room, whole);
-			// The whole decilitres leave the remainder even when the room caps the take: what the tank could not hold spilled
-			// (blind cycle 1: banking it poured a storm's overflow into the tank the next time it was emptied).
-			remainderDl = Math.Max(0.0, remainderDl - whole);
+			// Once the tank is full, even the fractional decilitre has nowhere to collect.
+			remainderDl = take == room ? 0.0 : Math.Max(0.0, remainderDl - whole);
 			return take;
 		}
 	}

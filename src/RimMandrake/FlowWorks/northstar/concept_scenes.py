@@ -4423,7 +4423,10 @@ def _fountain_loop(S):
 
     ditch = [(ox + x, oz + 2) for x in range(4, 14)]
     S.dig(ditch, 2)
+    battery = (ox + 3, oz + 4)
+    sites = [(ox + x, oz + 3) for x in (6, 9, 12)]
     ops = [
+        'Battery:%d,%d,0' % battery,
         'RM_LiquidTank:%d,%d' % (ox + 1, oz + 3),
         'RM_LiquidPump:%d,%d' % (ox + 3, oz + 3),
         'RM_PoolIntake:%d,%d' % (ox + 4, oz + 2),
@@ -4432,12 +4435,43 @@ def _fountain_loop(S):
         'RM_Fountain_CairnSpring:%d,%d' % (ox + 12, oz + 3),
     ] + ['RM_UniversalPipe:%d,%d' % (x, oz + 3) for x in range(ox + 2, ox + 13)]
     S.call('jawa/build_batch', ops=';'.join(ops), faction='player', wipeExisting=False)
-    S.call('jawa/static_call', type='RimMandrake.FlowWorks.LiquidTypes.FlowWorksTankDebug',
-           method='ProofSetTank', arg='%d,%d;RM_Liquid_FreshWater;60000' % (ox + 1, oz + 3))
-    S.ticks(90)
-    S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, w=16, h=7, outputPath='fountain_loop.png')
+    S.ticks(2)
+    batteries = S.call('jawa/list_things', defName='Battery', rect='%d,%d,1,1' % battery).get('things') or []
+    require(len(batteries) == 1 and batteries[0].get('id'), 'the fountain pump battery was not built')
+    charge = S.call('jawa/battery_set', thing=batteries[0]['id'], mode='setPct', value=1.0)
+    require((charge.get('storedEnergyPctAfter') or 0) >= 0.99, 'the fountain pump battery was not charged')
+    tank = S.sc(NSP, 'ProofTank', '%d,%d;Store;RM_Liquid_FreshWater;60000' % (ox + 1, oz + 3))
+    require(tank.startswith('TANK') and _num(tank, 'units') == 60000, 'the fountain stock was not staged')
 
-    r = S.sc(FNT_CLS, 'ProofFountainLoop', '')
+    def wait_for_pump(x):
+        powered = _poll_ticks(S, lambda: S.hp('pump:%d,%d' % (x, oz + 3)).get('powered'), 400)
+        require(powered is not None, 'the fountain pump at x=%d did not power on' % x)
+        S.ticks(300)
+
+    def read_heads(phase):
+        return [S.sc(FNT_CLS, 'ProofFountainHead', '%d,%d,%s' % (cell + (phase,))) for cell in sites]
+
+    wait_for_pump(ox + 3)
+    low = read_heads('low')
+    S.call('jawa/build_batch', ops='RM_LiquidPump:%d,%d' % (ox + 4, oz + 3),
+           faction='player', wipeExisting=False)
+    wait_for_pump(ox + 4)
+    high = read_heads('high')
+    read_heads('setCap')
+    S.ticks(300)
+    capped_heads = read_heads('capped')
+    reads = [[(_num(r, 'supply'), _num(r, 'head'), _num(r, 'cap')) if r.startswith('FOUNTAINHEAD ') else (None,) * 3
+              for r in phase] for phase in (low, high, capped_heads)]
+    seen = all(None not in row for phase in reads for row in phase)
+    offered = seen and all(0 < a[0] < b[0] and c[0] == b[0] and abs(c[2] - 0.14) < 1e-5
+                           for a, b, c in zip(*reads))
+    S.row('FL_each_live_jet_rises_and_caps',
+          offered and all(0 < a[1] < b[1] <= b[2] and b[1] > c[2] and 0 < c[1] <= c[2]
+                          for a, b, c in zip(*reads)),
+          {'low': low, 'high': high, 'capped': capped_heads}, unmeasured=not offered)
+    S.shot('capped', (ox, oz), 16, 7)
+
+    r = S.sc(FNT_CLS, 'ProofFountainLoop', 'probe')
     blind = not isinstance(r, str) or not r.startswith('FOUNTAINLOOP')
     spawned = None if blind else _num(r, 'spawned')
     rises = None if blind else _num(r, 'rises')

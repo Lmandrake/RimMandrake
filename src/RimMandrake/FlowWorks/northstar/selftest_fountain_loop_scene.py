@@ -22,6 +22,9 @@ class Fake:
     def ticks(self, n):
         return {'success': True}
 
+    def probe_of(self, *args):
+        return {'success': True, 'powered': True}
+
     def call(self, tool, **kw):
         if tool in ('jawa/destroy_batch', 'jawa/set_terrain_batch', 'jawa/set_roof_batch', 'jawa/weather_set',
                     'jawa/flowworks_excavation_drive', 'jawa/build_batch', 'rimworld/screenshot_cell_rect', 'jawa/clear_ui'):
@@ -31,8 +34,23 @@ class Fake:
             if self.fault == 'ERROR_LINE' and kw.get('afterSequence') is not None:
                 logs.append({'Sequence': self.seq + 1, 'Level': 'Error', 'Message': 'Exception in Building_RM_Fountain'})
             return {'success': True, 'logs': [e for e in logs if e['Sequence'] > (kw.get('afterSequence') or -1)]}
-        if tool == 'jawa/static_call' and kw.get('method') == 'ProofSetTank':
-            return {'success': True, 'result': 'OK'}
+        if tool == 'jawa/list_things':
+            return {'success': True, 'things': [{'id': 'Battery1'}]}
+        if tool == 'jawa/battery_set':
+            return {'success': True, 'storedEnergyPctAfter': 1.0}
+        if tool == 'jawa/static_call' and kw.get('method') == 'ProofFountainHead':
+            x, _, phase = kw['args'].split(',')
+            i = (int(x) - C.O[0] - 10) // 3
+            low = (0.34, 0.20, 0.14)[i]
+            high = (0.57, 0.33, 0.26)[i]
+            if self.fault == 'FIXED_CAIRN' and i == 2:
+                high = low
+            height = {'low': low, 'high': high, 'setCap': high, 'capped': min(high, 0.14)}[phase]
+            supply = 1 if phase == 'low' else 2
+            cap = 0.14 if phase in ('setCap', 'capped') else 1.5
+            return {'success': True, 'result': f'FOUNTAINHEAD supply={supply} head={height} cap={cap}'}
+        if tool == 'jawa/static_call' and kw.get('method') in ('ProofSetTank', 'ProofTank'):
+            return {'success': True, 'result': 'TANK units=60000'}
         if tool == 'jawa/static_call' and kw.get('type') == C.FNT_CLS and kw.get('method') == 'ProofFountainLoop':
             if self.fault == 'BLIND':
                 return {'success': True, 'result': 'REFUSED: no map'}
@@ -57,10 +75,13 @@ def main():
         r = run(flt)
         rows = {x['id']: x['status'] for x in r['rows']}
         assert r['status'] == 'FAIL' and rows[rid] == 'FAIL', (flt, rows)
+    r = run('FIXED_CAIRN')
+    rows = {x['id']: x['status'] for x in r['rows']}
+    assert rows['FL_each_live_jet_rises_and_caps'] == 'FAIL', rows
     r = run('BLIND')
     rows = {x['id']: x['status'] for x in r['rows']}
     assert rows['FL_three_designs_and_head_cap'] == 'UNMEASURED', rows
-    print('selftest_fountain_loop_scene: PASS (5/5 cases: clean + 3 faults + 1 vacuous)')
+    print('selftest_fountain_loop_scene: PASS (6/6 cases: clean + 4 faults + 1 vacuous)')
 
 
 if __name__ == '__main__':
