@@ -33,6 +33,10 @@ so it read `blocked` for good, and no unit started that could sync it. Measured 
   `role:<name>:clone_level`. A clone that is not a role clone is never synced. A role clone folder that does not exist
   is no clone yet (the first launch of the role makes it): the tick does not compare it, does not sync it and raises
   no alarm. Red on the parent: no sync was asked.
+- **cap-quiet-while-role-off.** While a switch stands on `role:<name>`, a concept at its daily chain cap gets no
+  request and no `role:<name>:chain_cap` alarm (`role_launch.chain_ask`, `role_switched_off`), and the cap is not
+  marked as said: with the role on again and the concept still capped, the alarm rings once. Red on the parent: the
+  alarm rang 43 min after the role was switched off (incident roles-20261206003418).
 
 ## LIMITS
 

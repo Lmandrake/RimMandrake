@@ -3138,10 +3138,20 @@ def chain_cap(cfg, concept, n):
 
 def chain_capped(rs, cfg, concept, stage, now):
     """True when chain_ask would HOLD `concept` on the per-concept daily chain cap right now (a deliberate hold that
-    already raised role:<Role>:chain_cap once, so the stall reader must not count it too)."""
+    raised role:<Role>:chain_cap once, or whose role is switched off, so the stall reader must not count it too)."""
     counts, _stages, forward = chain_cap_view(rs, cfg, concept, stage, now)
     n, cap = chain_cap(cfg, concept, counts.get("%s %s" % (day_of(now), concept), 0))
     return n >= cap and not forward
+
+
+def role_switched_off(name, now):
+    """True when a live switch stands on role:<name> (`pipe off role:<name>`). An unreadable store reads False, so the
+    chain_cap alarm still rings. Only the switch rows are read: a rule that refuses a bare role spec is not a switch."""
+    import control as C
+    try:
+        return any(row["scope"] == "role:%s" % name for row in C.switches(now=now))
+    except C.Unreadable:
+        return False
 
 
 def chain_ask(name, rs, cfg, concept, stage, now, act, chained_from, item, mode, cause, after, reasons=None):
@@ -3159,6 +3169,9 @@ def chain_ask(name, rs, cfg, concept, stage, now, act, chained_from, item, mode,
     n, cap = chain_cap(cfg, concept, counts.get(key, 0))
     rs["chain_stages_day"] = stages
     if n >= cap and not forward:
+        if role_switched_off(name, now):
+            rs["chain_day"] = counts
+            return None                           # nothing of a switched-off role can loop; not marked as said
         said = [k for k in rs.get("chain_cap_said") or [] if str(k).startswith(day + " ")]
         rs["chain_day"] = counts
         if key in said:

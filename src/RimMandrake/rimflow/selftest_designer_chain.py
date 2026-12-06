@@ -449,9 +449,46 @@ def t_idle_clone_levelled():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def t_cap_quiet_while_role_off():
+    """Incident roles-20261206003418: the Conductor switched role:Designer off (ct_000730), and 43 min later the orphan
+    sweep rang role:Designer:chain_cap "it is looping" for MachineLooks. A switched-off role starts nothing, so the cap
+    has nothing to say until the role is on again."""
+    import shutil
+    import tempfile
+    import control as C
+    tmp = tempfile.mkdtemp(prefix="st_cap_role_off_")
+    old = os.environ.get("RM_CONTROL_DB")
+    os.environ["RM_CONTROL_DB"] = os.path.join(tmp, "control.db")
+    try:
+        C.init()
+        rs = {"chain_day": {"%s %s" % (RL.day_of(T), C1): 2}}
+        cfg = dict(RL.ROLE_DEFAULTS, **dict(designer_row(), chain_max_per_day=2))
+
+        def ask():
+            acts = []
+            req = RL.chain_ask("Designer", rs, cfg, C1, 1, T, lambda **kw: acts.append(kw), "orphan-sweep", "X_ITEM",
+                               "run", "orphan sweep", None)
+            return req, [a.get("kind") for a in acts if a["do"] == "alarm"]
+
+        C.switch("role:Designer", True, "selftest: role off")
+        got = ask()
+        check(got == (None, []), "cap-quiet-while-role-off: no request and no chain_cap alarm: %r" % (got,))
+        C.switch("role:Designer", False, "selftest: role on")
+        got = ask()
+        check(got == (None, ["role:Designer:chain_cap"]),
+              "cap-quiet-while-role-off: the role on again, still capped, rings once: %r" % (got,))
+    finally:
+        if old is None:
+            os.environ.pop("RM_CONTROL_DB", None)
+        else:
+            os.environ["RM_CONTROL_DB"] = old
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def main():
     for t in (test_row, test_done_chains, test_no_chain_states, test_queue_behind_pending, test_daily_cap, test_cap_brakes_loops_not_forward_stages,
-              test_orphan_sweep, test_rejected_sweep, test_parked_record, t_idle_clone_levelled):
+              test_orphan_sweep, test_rejected_sweep, test_parked_record, t_idle_clone_levelled,
+              t_cap_quiet_while_role_off):
         t()
     print("selftest_designer_chain: %s" % ("FAIL %d" % len(FAILS) if FAILS else "PASS"))
     return 1 if FAILS else 0
