@@ -34,8 +34,9 @@ The evidence behind these lines, and the old lines that are no longer true, are 
 - 🔴 **RimWorld 1.7 (the Waylith engine, `RimWorld.exe`) has no `resources.assets` and no DLC AssetBundles.** Its art is
   `Resources/Textures/<texPath>.<png|psd|jpg>.dds[.split]` (Core) and `Textures/<texPath>.<ext>.dds[.split]` (DLC)
   entries in zstd-compressed `Assets.zip` files (zip method 93; Python 3.14's `zipfile` reads it, older Pythons refuse).
-  Each entry is a DX10 DDS with its full mip chain, a channel swizzle at header offset 32 (a grey BC4 texture reads
-  R,R,R,1) and an alpha mode at offset 144 (2 = premultiplied). A `.split` entry stores the BC7/BC1/BC4/BC5 blocks with
+  Each entry is a DDS texture file with the extended DX10 header (148 bytes) and its full mip chain, a channel swizzle at
+  header offset 32 (a grey single-channel BC4 block-compressed texture reads R,R,R,1) and an alpha mode at offset 144
+  (2 = premultiplied). A `.split` entry stores the BC7/BC1/BC4/BC5 blocks with
   the endpoint and index bytes apart (the game's AssetBake `--split-blocks`); a raw decode of it is noise.
   `src/RimMandrake/Utils/art/vanilla_art.py` rebuilds the blocks with a port of the game's own code
   (`Waylith.dll`: `DdsFile.TryJoin`, `Bc7StreamSplit.TryJoin`) and writes a PNG by texPath (`png`, `which`, `ls`).
@@ -43,7 +44,7 @@ The evidence behind these lines, and the old lines that are no longer true, are 
   (`index.csv` + `ludeon.rimworld.<pack>/textures/<texPath>.png`), carrying the 1.6 extract's mod AssetBundle rows when
   that folder exists. `vanilla_art.bundle_root()` names the cache that gametex, the contact sheets, the scale panel and
   the donor tools read. Rebuild it after a game update (a stale cache warns on stderr). Measured 2026-12-05 on
-  1.7.5028: 8722 pictures, 0 failures; Core pictures match the 1.6 ones within BC7 noise.
+  1.7.5028: 8722 pictures, 0 failures; Core pictures match the 1.6 ones within the small error of BC7 (the 4x4-block colour compression that both builds use).
 - An extractor that reads only bundles still leaves every vanilla item blank. The blank looks like a bug in your
   resolver (the code that turns a texPath into a file). The actual cause is a missing source.
 - ⛔ **The game's art (`Assets.zip`, `resources.assets` on 1.6) exists only where the game is installed: the Windows
