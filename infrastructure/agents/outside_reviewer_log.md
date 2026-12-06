@@ -2410,3 +2410,17 @@ Outcome: CLEAN
 - what: Read `selftest_list_dispatch.py` (3,354 lines) whole against `design/specs/2026-11-23-list-dispatch/boundary.md` (74 of 74 promises covered, `selftest_list_dispatch: PASS (0 fail)`), and read both updated boundary pages whole against their covering tests (`boundary_check.py` 23 of 23 and 15 of 15; `selftest_code_review_page_state.py` 0 failures; `selftest_codebase_now.py` 15 of 15 pass). Marked all three files clean. Census now reads `RESULT: 0 left of 2178 matched` (RC=0).
 - landed: main (with this log entry)
 - machine: nothing
+
+## DEF_AUDIT WreckedMachines   Sat Dec  5 20:44:47 PST 2026
+- files: 68 XML files under src/RimMandrake/WreckedMachines/ (including the 2026-12-05 20:23 PST additions/edits to Placement_WreckedMachines.xml, Items_WreckedMachines.xml, and WreckedMachines_PristineSmelterArt.xml)
+- result: AUDIT 0
+- what: Audited all 68 XML files of WreckedMachines against `src/`, RimWorld `Data/`, VFE Factory 1.6 (`3686924415`), and Research Reinvented 1.6 (`2868392160`). Found 0 faults across all four checks (`animal-density`, `mayrequire-top-level`, `xpath-matches-nothing`, `undeclared-defname`), 0 `validate_patch.py` errors, and 0 unresolved sites (`could not look: 0`).
+- landed: branch outside-review/DEF_AUDIT_WreckedMachines (6528ce6928f)
+- machine: nothing
+
+## SCAN_UNREAD_PIPELINE selftest_test_budgets.py   Sat Dec  5 20:46:08 PST 2026
+- files: src/RimMandrake/Utils/selftest_test_budgets.py
+- result: CLEAN
+- what: Read `selftest_test_budgets.py` (888 lines) whole against `design/specs/2026-12-04-test-time-budgets/boundary.md` (21 of 21 promises covered by `boundary_check.py`). Ran `selftest_test_budgets.py`: all 30 tests passed (`OK: 0 failure(s)`, temp dir cleaned up in `finally`, no live state touched). Marked clean. Census now reads `RESULT: 0 left of 2178 matched` (RC=0).
+- landed: main (with this log entry)
+- machine: nothing
