@@ -114,6 +114,21 @@ def main() -> int:
         check(any("disagrees" in x for x in w) and any("stretch" in x for x in w), f"both mismatches warned ({w})")
         check(common.size_warnings({"status": "measured", "quad": [10.0, 5.0]}, {"width": 1024, "height": 512},
                                    "10") == [], "a matching filing warns nothing")
+        # an east/west view of a non-square Graphic_Multi is drawn on the turned quad (vanilla AncientCryptosleepPod:
+        # drawSize (1,2), south 64x128, east 128x64): its 2:1 canvas is right, and a portrait east canvas is the fault
+        q12 = {"status": "measured", "kind": "thing", "quad": [1.0, 2.0]}
+        check(common.size_warnings(q12, {"width": 256, "height": 128}, "2", facings=["east"]) == [],
+              "an east view on the turned quad warns nothing")
+        check(any("stretch" in x for x in common.size_warnings(q12, {"width": 128, "height": 256}, "2",
+                                                                facings=["east"])),
+              "a portrait east canvas of a (1,2) quad warns")
+        check(any("stretch" in x for x in common.size_warnings(q12, {"width": 256, "height": 128}, "2",
+                                                                facings=["south"])),
+              "a landscape south canvas of a (1,2) quad still warns")
+        check(common.size_warnings(dict(q12, kind="animal"), {"width": 128, "height": 256}, "2", facings=["east"]) == [],
+              "an animal's east view keeps its quad (a pawn mesh is never turned)")
+        w = common.size_warnings(q12, {"width": 128, "height": 256}, "2", facings=["south", "east"])
+        check(len(w) == 1 and "east" in w[0], f"a mixed row warns for the facing whose quad it does not fit ({w})")
 
         # 7. an old job (filed before this change) still gets a size sentence, marked UNMEASURED
         old = {"id": "old", "prompt": "x", "canvas": {"width": 256, "height": 256}, "drawsize": 1.0}

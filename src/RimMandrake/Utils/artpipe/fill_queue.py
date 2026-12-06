@@ -382,7 +382,7 @@ def row_to_jobs(row: dict, default_channel: str = "codex",
         in_game_size = {"status": "none", "source": f"no subject ({binding['no_subject']})"}
     else:
         in_game_size = {"status": "unmeasured", "source": "UNMEASURED — sizing not run for this filing"}
-    for w in common.size_warnings(in_game_size, canvas, row.get("drawsize")):
+    for w in common.size_warnings(in_game_size, canvas, row.get("drawsize"), facings):
         print(f"  ⚠️  {base_id}: {w} (ART_SHEETS_SCALE_CELLS_WIDEN_TOO_LATE)", file=sys.stderr)
     if str(row.get("drawsize") or "").strip():
         ds, ds_from = float(row["drawsize"]), "row"

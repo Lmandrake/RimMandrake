@@ -270,9 +270,12 @@ def size_clause(job: dict) -> str:
     return f"In-game size: {how}.{stated} {HUMAN_SCALE_LINE}"
 
 
-def size_warnings(size: dict, canvas: dict, row_drawsize) -> list[str]:
+def size_warnings(size: dict, canvas: dict, row_drawsize, facings=()) -> list[str]:
     """What is wrong between a measured size and the filing: a stated drawsize that disagrees with the def, or a canvas
-    whose aspect differs from the quad's (the engine stretches the canvas onto the quad, so the art is distorted)."""
+    whose aspect differs from the quad's (the engine stretches the canvas onto the quad, so the art is distorted).
+    An east or west view of a thing is drawn on the turned quad (Graphic.MeshAt turns drawSize for a horizontal rotation;
+    vanilla AncientCryptosleepPod, drawSize (1,2): south 64x128, east 128x64), so FACINGS names the views the canvas is
+    for. A pawn's mesh set keeps one quad for every rotation: an animal's view is never turned."""
     out = []
     if size.get("status") != "measured" or not size.get("quad") or None in size["quad"]:
         return out
@@ -285,8 +288,17 @@ def size_warnings(size: dict, canvas: dict, row_drawsize) -> list[str]:
         if rd is not None and abs(rd - max(w, h)) > 0.05 * max(w, h):
             out.append(f"row drawsize {rd:g} disagrees with the def's measured {w:g} x {h:g}-cell quad")
     cw, ch = canvas.get("width"), canvas.get("height")
-    if cw and ch and w and h and abs((cw / ch) / (w / h) - 1) > 0.05:
-        out.append(f"canvas {cw}x{ch} (aspect {cw / ch:.2f}) is not the quad's aspect {w / h:.2f} — "
+    if not (cw and ch and w and h):
+        return out
+    views = [f for f in (facings or ()) if f] or [None]
+    bad = {}
+    for f in views:
+        aspect = h / w if f in ("east", "west") and size.get("kind") == "thing" else w / h
+        if abs((cw / ch) / aspect - 1) > 0.05:
+            bad.setdefault(round(aspect, 2), []).append(f)
+    for aspect, fs in bad.items():
+        which = "" if fs == [None] else f" of the {'/'.join(fs)} view"
+        out.append(f"canvas {cw}x{ch} (aspect {cw / ch:.2f}) is not the quad's aspect {aspect:.2f}{which} — "
                    f"the engine will stretch the art")
     return out
 
