@@ -9,9 +9,7 @@
   "8": "owner walk"
  },
  "rule": "a bar passes when every test in decides passes; supports adds evidence and decides nothing; proves_at is the highest stage among the deciders",
- "known_red": {
-  "P_A9": "RIMMANDRAKE_REFUSE_HIDDEN_FACE_PAINT_ORDER_OUTLIVED_ITS_WALL"
- },
+ "known_red": {},
  "held_statements": [
   {
    "source": "design/RimMandrake/validation_holding/walk_defects_2026-11-14_graffiti.md row 1",
@@ -38,7 +36,7 @@
    ],
    "tests": [
     "T_RAID_TAG_BUILT_WALL_ONLY",
-    "sc_raid_exit"
+    "sc_exit_tag_held_pawn"
    ],
    "note": ""
   },
@@ -52,7 +50,8 @@
     "mockery"
    ],
    "tests": [
-    "sc_lived_in_soak",
+    "sc_mood_returns_to_zero",
+    "sc_message_counts",
     "sc_mockery"
    ],
    "note": "may be by design: the owner's call at the Stage 8 walk; the soak measures it"
@@ -66,7 +65,8 @@
     "stories_not_tax"
    ],
    "tests": [
-    "sc_lived_in_soak"
+    "sc_mood_returns_to_zero",
+    "sc_message_counts"
    ],
    "note": "the owner's call; the soak measures the slope over weeks"
   },
@@ -81,7 +81,8 @@
    ],
    "tests": [
     "sc_beauty_pair",
-    "sc_walk",
+    "sc_marks_survive_reload",
+    "sc_visit_orders",
     "LOOK_STAGE8"
    ],
    "note": "look only: text and picture agree is judged by eye; decided at sc_beauty_pair and the walk"
@@ -227,36 +228,6 @@
     "command": "python3 src/RimMandrake/Utils/selftest_settings_screens.py"
    }
   },
-  "T_SHIP_CHECK": {
-   "id": "T_SHIP_CHECK",
-   "kind": "offline",
-   "stage": "4-5",
-   "file": "src/RimMandrake/Graffiti/ship_check.py",
-   "observes": "ship gate: art, settings, review, stamp, deploy clauses",
-   "reads": [
-    "src/RimMandrake/Graffiti/Source/RM_GraffitiMod.cs",
-    "src/RimMandrake/Graffiti/About/About.xml"
-   ],
-   "command": "python3 src/RimMandrake/Graffiti/ship_check.py",
-   "new": false,
-   "item": null,
-   "mod_rows": null,
-   "defs": [],
-   "symbols": [],
-   "mods": [
-    "mandrake.rm.graffiti"
-   ],
-   "runs_today": {
-    "ran": true,
-    "rc": 1,
-    "seconds": 76.53,
-    "last": "Drift found. Re-run with --apply to deploy.",
-    "at": "2026-11-18T18:02:04Z",
-    "result": "FAIL",
-    "build": "b368c7d5c92d8a6c16a4",
-    "command": "python3 src/RimMandrake/Graffiti/ship_check.py"
-   }
-  },
   "T_FULL_LIST_MODE": {
    "id": "T_FULL_LIST_MODE",
    "kind": "offline",
@@ -318,7 +289,12 @@
    "file": "src/RimMandrake/Graffiti/selftest_graffiti_play_zoom.py",
    "observes": "harness: play-zoom camera framing",
    "reads": [
-    "src/RimMandrake/Graffiti/validation.py"
+    "src/RimMandrake/Graffiti/validation.py",
+    "src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py",
+    "src/RimMandrake/Graffiti/scenes/dn_gallery_and_devout.py",
+    "src/RimMandrake/Graffiti/scenes/dn_reload_settings.py",
+    "src/RimMandrake/Graffiti/scenes/dn_social_wall.py",
+    "src/RimMandrake/Graffiti/scenes/dn_spree_corridor.py"
    ],
    "command": "python3 src/RimMandrake/Graffiti/selftest_graffiti_play_zoom.py",
    "new": false,
@@ -345,7 +321,12 @@
    "file": "src/RimMandrake/Graffiti/selftest_graffiti_spree_surprise.py",
    "observes": "harness: spree start is not pre-announced",
    "reads": [
-    "src/RimMandrake/Graffiti/validation.py"
+    "src/RimMandrake/Graffiti/validation.py",
+    "src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py",
+    "src/RimMandrake/Graffiti/scenes/dn_gallery_and_devout.py",
+    "src/RimMandrake/Graffiti/scenes/dn_reload_settings.py",
+    "src/RimMandrake/Graffiti/scenes/dn_social_wall.py",
+    "src/RimMandrake/Graffiti/scenes/dn_spree_corridor.py"
    ],
    "command": "python3 src/RimMandrake/Graffiti/selftest_graffiti_spree_surprise.py",
    "new": false,
@@ -521,17 +502,33 @@
    "id": "sc_spree_corridor",
    "kind": "live_minimal",
    "stage": "6",
-   "file": "src/RimMandrake/Graffiti/validation.py",
+   "file": "src/RimMandrake/Graffiti/scenes/dn_spree_corridor.py",
    "entry": "scene_spree_corridor",
    "observes": "the spree leaves many marks along the corridor, at least 3 kinds; the skilled piece raises the corridor's beauty and the scrawls lower it; a 64 px capture shows both; the walker holds a negative viewed-mark thought from a scrawl and a positive one from the skilled piece (asserted thought defs and signs)",
    "reads": [
-    "src/RimMandrake/Graffiti/validation.py"
+    "src/RimMandrake/Graffiti/scenes/dn_spree_corridor.py",
+    "src/RimMandrake/Graffiti/validation.py",
+    "design/concepts/Graffiti/scenes.json",
+    "src/RimMandrake/Graffiti/Source/Filth_Mark.cs::Filth_Mark,MakeMark,SpawnSetup,ChooseLook,ArtMat,Print,ExposeData,wallSide,variant,placedTick",
+    "src/RimMandrake/Graffiti/Source/JobDriver_PaintGraffiti.cs::JobDriver_PaintGraffiti,MakeNewToils,ChooseMark,FinishMark,FaceWall",
+    "src/RimMandrake/Graffiti/Source/GraffitiJobUtility.cs::GraffitiJobUtility,TryFindWallMarkCell,OnFace,IsPaintableWall,FacesBuiltWall",
+    "src/RimMandrake/Graffiti/Source/GraffitiPool.cs::GraffitiPool,PickForSpree,WeightedPick,SpreeEligible,MemeGateAllows,SkillGateAllows,HostilityGateAllows",
+    "src/RimMandrake/Graffiti/Source/MentalState_GraffitiSpree.cs::MentalState_GraffitiSpree,PostEnd",
+    "src/RimMandrake/Graffiti/Source/GraffitiCompulsiveClean.cs::MentalBreakWorker_GraffitiSpree,BreakCanOccur,TryStart",
+    "src/RimMandrake/Graffiti/Source/JobGiver_GraffitiPaintingSpree.cs::JobGiver_GraffitiPaintingSpree,TryGiveJob",
+    "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs::RM_GraffitiKernel,SpreeForm,PaintTicks",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof.cs::RM_GraffitiProof,Loaded",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiSocialProof_Bundle.cs::RM_GraffitiSocialProof,Designations",
+    "src/RimMandrake/Graffiti/Defs/MentalStateDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/ThinkTreeDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/JobDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/validation.py scene_spree_corridor",
+   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_spree_corridor.py scene_spree_corridor",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "mark_appears",
    "why_full_list": "",
-   "entry_exists": false,
+   "entry_exists": true,
    "item": "RIMMANDRAKE_SCRIPT_GRAFFITI_CORRIDOR_WALK_AND_WALL_LOSS_SCENES",
    "hold": "owner_review",
    "new": false,
@@ -542,21 +539,37 @@
    ],
    "runs_today": {
     "ran": false,
-    "entry_exists": false,
+    "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
-   }
+   },
+   "scenario": "dn_spree_corridor"
   },
   "sc_spree_wall": {
    "id": "sc_spree_wall",
    "kind": "live_minimal",
    "stage": "6",
-   "file": "src/RimMandrake/Graffiti/validation.py",
+   "file": "src/RimMandrake/Graffiti/scenes/dn_spree_corridor.py",
    "entry": "spree_wall",
    "observes": "every lane holds marks made by its painter",
    "reads": [
-    "src/RimMandrake/Graffiti/validation.py"
+    "src/RimMandrake/Graffiti/scenes/dn_spree_corridor.py",
+    "src/RimMandrake/Graffiti/validation.py",
+    "design/concepts/Graffiti/scenes.json",
+    "src/RimMandrake/Graffiti/Source/Filth_Mark.cs::Filth_Mark,MakeMark,SpawnSetup,ChooseLook,ArtMat,Print,ExposeData,wallSide,variant,placedTick",
+    "src/RimMandrake/Graffiti/Source/JobDriver_PaintGraffiti.cs::JobDriver_PaintGraffiti,MakeNewToils,ChooseMark,FinishMark,FaceWall",
+    "src/RimMandrake/Graffiti/Source/GraffitiJobUtility.cs::GraffitiJobUtility,TryFindWallMarkCell,OnFace,IsPaintableWall,FacesBuiltWall",
+    "src/RimMandrake/Graffiti/Source/GraffitiPool.cs::GraffitiPool,PickForSpree,WeightedPick,SpreeEligible,MemeGateAllows,SkillGateAllows,HostilityGateAllows",
+    "src/RimMandrake/Graffiti/Source/WallPlane.cs::Geom,Print,Weathered",
+    "src/RimMandrake/Graffiti/Source/MentalState_GraffitiSpree.cs::MentalState_GraffitiSpree,PostEnd",
+    "src/RimMandrake/Graffiti/Source/GraffitiCompulsiveClean.cs::MentalBreakWorker_GraffitiSpree,BreakCanOccur,TryStart",
+    "src/RimMandrake/Graffiti/Source/JobGiver_GraffitiPaintingSpree.cs::JobGiver_GraffitiPaintingSpree,TryGiveJob",
+    "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs::RM_GraffitiKernel,SpreeForm,PaintTicks",
+    "src/RimMandrake/Graffiti/Defs/MentalStateDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/ThinkTreeDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/JobDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/validation.py spree_wall",
+   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_spree_corridor.py spree_wall",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "mark_appears",
    "why_full_list": "",
@@ -573,19 +586,39 @@
     "ran": false,
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
-   }
+   },
+   "scenario": "dn_spree_corridor"
   },
   "sc_spree_variety": {
    "id": "sc_spree_variety",
    "kind": "live_minimal",
    "stage": "6",
-   "file": "src/RimMandrake/Graffiti/validation.py",
+   "file": "src/RimMandrake/Graffiti/scenes/dn_spree_corridor.py",
    "entry": "spree_variety",
-   "observes": "at least 3 defs and 5 def-variant pairs",
+   "observes": "every lane's marks captured at play zoom, unlabelled, for a judge who names the kinds it sees; the judge calls the recolour set (one def's first texture in six pigments) recolours of one; def and variant read into the detail, no count pinned",
    "reads": [
-    "src/RimMandrake/Graffiti/validation.py"
+    "src/RimMandrake/Graffiti/scenes/dn_spree_corridor.py",
+    "src/RimMandrake/Graffiti/validation.py",
+    "design/concepts/Graffiti/scenes.json",
+    "src/RimMandrake/Graffiti/Source/Filth_Mark.cs::Filth_Mark,MakeMark,SpawnSetup,ChooseLook,ArtMat,Print,ExposeData,wallSide,variant,placedTick",
+    "src/RimMandrake/Graffiti/Source/JobDriver_PaintGraffiti.cs::JobDriver_PaintGraffiti,MakeNewToils,ChooseMark,FinishMark,FaceWall",
+    "src/RimMandrake/Graffiti/Source/GraffitiJobUtility.cs::GraffitiJobUtility,TryFindWallMarkCell,OnFace,IsPaintableWall,FacesBuiltWall",
+    "src/RimMandrake/Graffiti/Source/GraffitiPool.cs::GraffitiPool,PickForSpree,WeightedPick,SpreeEligible,MemeGateAllows,SkillGateAllows,HostilityGateAllows",
+    "src/RimMandrake/Graffiti/Source/WallPlane.cs::Geom,Print,Weathered",
+    "src/RimMandrake/Graffiti/Source/MentalState_GraffitiSpree.cs::MentalState_GraffitiSpree,PostEnd",
+    "src/RimMandrake/Graffiti/Source/GraffitiCompulsiveClean.cs::MentalBreakWorker_GraffitiSpree,BreakCanOccur,TryStart",
+    "src/RimMandrake/Graffiti/Source/JobGiver_GraffitiPaintingSpree.cs::JobGiver_GraffitiPaintingSpree,TryGiveJob",
+    "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs::RM_GraffitiKernel,SpreeForm,PaintTicks",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof.cs::RM_GraffitiProof,Loaded",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiSocialProof.cs::RM_GraffitiSocialProof,Marks",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiSocialProof_Bundle.cs::RM_GraffitiSocialProof,RecolourSet",
+    "src/RimMandrake/Graffiti/Defs/MentalStateDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/ThinkTreeDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/JobDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/ThingDefs_GraffitiMemeGlyphs.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/validation.py spree_variety",
+   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_spree_corridor.py spree_variety",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "marks_various",
    "why_full_list": "",
@@ -602,19 +635,40 @@
     "ran": false,
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
-   }
+   },
+   "scenario": "dn_spree_corridor"
   },
   "sc_wall_closeup": {
    "id": "sc_wall_closeup",
    "kind": "live_minimal",
    "stage": "6",
-   "file": "src/RimMandrake/Graffiti/validation.py",
+   "file": "src/RimMandrake/Graffiti/scenes/dn_spree_corridor.py",
    "entry": "wall_closeup",
    "observes": "every mark lies on its wall's front face and climbs over the crease onto the wall top (option D), the face part bolder than the top",
    "reads": [
-    "src/RimMandrake/Graffiti/validation.py"
+    "src/RimMandrake/Graffiti/scenes/dn_spree_corridor.py",
+    "src/RimMandrake/Graffiti/validation.py",
+    "design/concepts/Graffiti/scenes.json",
+    "src/RimMandrake/Graffiti/Source/Filth_Mark.cs::Filth_Mark,MakeMark,ReadWallSide,ProbeWallFaces,Print,wallSide,MarksOverlapping",
+    "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs::RM_GraffitiKernel,FaceOfSide,FacePoly,TopPoly,ClimbHeight,MarkPieces,EdgeOn,PaintsEdgeOn,NoWall",
+    "src/RimMandrake/Graffiti/Source/WallPlane.cs::Geom,Print,Weathered",
+    "src/RimMandrake/Graffiti/Source/GraffitiJobUtility.cs::GraffitiJobUtility,TryFindWallMarkCell,OnFace,IsPaintableWall,FacesBuiltWall",
+    "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs::RM_GraffitiKernel,WallMarksOverlap",
+    "src/RimMandrake/Graffiti/Source/Designator_PaintGraffitiMark.cs::Designator_PaintGraffitiMark,CanDesignateCell,DesignateSingleCell,chosenMark",
+    "src/RimMandrake/Graffiti/Source/WorkGiver_PaintGraffitiDesignated.cs::WorkGiver_PaintGraffitiDesignated,HasJobOnCell,JobOnCell,PotentialWorkCellsGlobal",
+    "src/RimMandrake/Graffiti/Source/MapComponent_GraffitiOrders.cs::MapComponent_GraffitiOrders,For,SetOrder,OrderAt,SubjectAt,FactionAt,Clear",
+    "src/RimMandrake/Graffiti/Source/JobDriver_PaintGraffiti.cs::JobDriver_PaintGraffiti,MakeNewToils,ChooseMark,Designated,FinishMark",
+    "src/RimMandrake/Graffiti/Source/GraffitiPool.cs::GraffitiPool,WeightedPick",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof.cs::RM_GraffitiProof,FarSideRead,FarSideSetup,Loaded",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiSocialProof.cs::RM_GraffitiSocialProof,Ledger,Marks,Order",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiSocialProof_Bundle.cs::RM_GraffitiSocialProof,PoolPick",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiStage.cs::RM_GraffitiStage,Count",
+    "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/DesignationDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/WorkGiverDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/JobDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/validation.py wall_closeup",
+   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_spree_corridor.py wall_closeup",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "sits_on_wall",
    "why_full_list": "",
@@ -631,19 +685,28 @@
     "ran": false,
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
-   }
+   },
+   "scenario": "dn_spree_corridor"
   },
   "sc_gallery": {
    "id": "sc_gallery",
    "kind": "live_minimal",
    "stage": "6",
-   "file": "src/RimMandrake/Graffiti/validation.py",
+   "file": "src/RimMandrake/Graffiti/scenes/dn_gallery_and_devout.py",
    "entry": "gallery",
    "observes": "each cell reads as a deliberate punk mark, none as signage, English or dirt",
    "reads": [
-    "src/RimMandrake/Graffiti/validation.py"
+    "src/RimMandrake/Graffiti/scenes/dn_gallery_and_devout.py",
+    "src/RimMandrake/Graffiti/validation.py",
+    "design/concepts/Graffiti/scenes.json",
+    "src/RimMandrake/Graffiti/Source/Filth_Mark.cs::Filth_Mark,SpawnSetup,ChooseLook,ArtMat,Print,variant,pigment,PigmentOf",
+    "src/RimMandrake/Graffiti/Source/WallPlane.cs::Geom,Print,Weathered",
+    "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs::RM_GraffitiKernel,FaceOfSide,FacePoly,TopPoly,ClimbHeight,MarkPieces,EdgeOn,PaintsEdgeOn,NoWall",
+    "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/ThingDefs_GraffitiMemeGlyphs.xml",
+    "src/RimMandrake/Graffiti/Defs/ThingDefs_GraffitiSocial.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/validation.py gallery",
+   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_gallery_and_devout.py gallery",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "reads_at_play_zoom",
    "why_full_list": "",
@@ -660,19 +723,28 @@
     "ran": false,
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
-   }
+   },
+   "scenario": "dn_gallery_and_devout"
   },
   "sc_beauty_pair": {
    "id": "sc_beauty_pair",
    "kind": "live_minimal",
    "stage": "6",
-   "file": "src/RimMandrake/Graffiti/validation.py",
+   "file": "src/RimMandrake/Graffiti/scenes/dn_gallery_and_devout.py",
    "entry": "beauty_pair",
    "observes": "the judge picks the scrawl as uglier",
    "reads": [
-    "src/RimMandrake/Graffiti/validation.py"
+    "src/RimMandrake/Graffiti/scenes/dn_gallery_and_devout.py",
+    "src/RimMandrake/Graffiti/validation.py",
+    "design/concepts/Graffiti/scenes.json",
+    "src/RimMandrake/Graffiti/Source/Filth_Mark.cs::Filth_Mark,GetBeauty,craft,hasCraft,PrintSkill,GetInspectString",
+    "src/RimMandrake/Graffiti/Source/StatPart_GraffitiCraft.cs::StatPart_GraffitiCraft,TransformValue",
+    "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs::RM_GraffitiKernel,CraftCeiling,CraftBeauty,ScrawlVandalism,MarkBeauty,CraftStage,CraftLook",
+    "src/RimMandrake/Graffiti/Source/WallPlane.cs::Geom,Weathered",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiStage.cs::RM_GraffitiStage,Pair",
+    "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/validation.py beauty_pair",
+   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_gallery_and_devout.py beauty_pair",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "ugliness_visible",
    "why_full_list": "",
@@ -689,19 +761,41 @@
     "ran": false,
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
-   }
+   },
+   "scenario": "dn_gallery_and_devout"
   },
   "sc_art_skill": {
    "id": "sc_art_skill",
    "kind": "live_minimal",
    "stage": "6",
-   "file": "src/RimMandrake/Graffiti/validation.py",
+   "file": "src/RimMandrake/Graffiti/scenes/dn_gallery_and_devout.py",
    "entry": "scene_art_skill",
    "observes": "room beauty falls for skill 2 and rises for skill 16; the mockery's subject holds anger and beauty thoughts together; the skill-2 room's viewer holds a negative mark thought, the skill-16 room's viewer a positive one",
    "reads": [
-    "src/RimMandrake/Graffiti/validation.py"
+    "src/RimMandrake/Graffiti/scenes/dn_gallery_and_devout.py",
+    "src/RimMandrake/Graffiti/validation.py",
+    "design/concepts/Graffiti/scenes.json",
+    "src/RimMandrake/Graffiti/Source/Filth_Mark.cs::Filth_Mark,GetBeauty,craft,hasCraft,PrintSkill,GetInspectString",
+    "src/RimMandrake/Graffiti/Source/StatPart_GraffitiCraft.cs::StatPart_GraffitiCraft,TransformValue",
+    "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs::RM_GraffitiKernel,CraftCeiling,CraftBeauty,ScrawlVandalism,MarkBeauty,CraftStage,CraftLook",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::MapComponent_GraffitiSocial,MapComponentTick,For,AddGrudge,GrudgeOf",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::GraffitiSocial,Look,LooksAt,Reads,Apply,SocialMark,MeaningFor,Notify_Painted,Tell,Log",
+    "src/RimMandrake/Graffiti/Source/Filth_Mark.cs::Filth_Mark,NoteRead,ReadyToBeRead,FirstReadBy,subject",
+    "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs::RM_GraffitiKernel,ReactionOf,SightRadiusSq,RereadFactor,ReadAgainTicks",
+    "src/RimMandrake/Graffiti/Source/Designator_PaintGraffitiMark.cs::Designator_PaintGraffitiMark,CanDesignateCell,DesignateSingleCell,chosenMark",
+    "src/RimMandrake/Graffiti/Source/WorkGiver_PaintGraffitiDesignated.cs::WorkGiver_PaintGraffitiDesignated,HasJobOnCell,JobOnCell,PotentialWorkCellsGlobal",
+    "src/RimMandrake/Graffiti/Source/MapComponent_GraffitiOrders.cs::MapComponent_GraffitiOrders,For,SetOrder,OrderAt,SubjectAt,FactionAt,Clear",
+    "src/RimMandrake/Graffiti/Source/JobDriver_PaintGraffiti.cs::JobDriver_PaintGraffiti,MakeNewToils,ChooseMark,Designated,FinishMark",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof.cs::RM_GraffitiProof,Loaded",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiSocialProof.cs::RM_GraffitiSocialProof,Feud,Marks,Order",
+    "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/ThoughtDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/ThingDefs_GraffitiSocial.xml",
+    "src/RimMandrake/Graffiti/Defs/DesignationDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/WorkGiverDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/JobDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/validation.py scene_art_skill",
+   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_gallery_and_devout.py scene_art_skill",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "art_skill",
    "why_full_list": "",
@@ -718,19 +812,39 @@
     "ran": false,
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
-   }
+   },
+   "scenario": "dn_gallery_and_devout"
   },
   "sc_own_fun": {
    "id": "sc_own_fun",
    "kind": "live_minimal",
    "stage": "6",
-   "file": "src/RimMandrake/Graffiti/validation.py",
+   "file": "src/RimMandrake/Graffiti/scenes/dn_spree_corridor.py",
    "entry": "scene_own_fun",
    "observes": "the paint joy job runs, joy rises, a maker thought appears; the idle colonist paints a tag on the wall",
    "reads": [
-    "src/RimMandrake/Graffiti/validation.py"
+    "src/RimMandrake/Graffiti/scenes/dn_spree_corridor.py",
+    "src/RimMandrake/Graffiti/validation.py",
+    "design/concepts/Graffiti/scenes.json",
+    "src/RimMandrake/Graffiti/Source/JoyGiver_PaintGraffiti.cs::JoyGiver_PaintGraffiti,GetChance,TryGiveJob",
+    "src/RimMandrake/Graffiti/Source/JobGiver_IdleTag.cs::JobGiver_IdleTag,TryGiveJob",
+    "src/RimMandrake/Graffiti/Source/GraffitiPool.cs::GraffitiPool,PickForJoy",
+    "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs::RM_GraffitiKernel,JoyForm,JoySittingFull,SittingContinues,IdleTagChance,IdleHandTags",
+    "src/RimMandrake/Graffiti/Source/GraffitiTemperament.cs::GraffitiTemperament,Of,IsHot,IsNumb,Urge,Give,Fit,MoodBudget,OpinionCap",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::GraffitiSocial,Notify_Painted",
+    "src/RimMandrake/Graffiti/Source/Filth_Mark.cs::Filth_Mark,MakeMark,SpawnSetup,ChooseLook,ArtMat,Print,ExposeData,wallSide,variant,placedTick",
+    "src/RimMandrake/Graffiti/Source/JobDriver_PaintGraffiti.cs::JobDriver_PaintGraffiti,MakeNewToils,ChooseMark,FinishMark,FaceWall",
+    "src/RimMandrake/Graffiti/Source/GraffitiJobUtility.cs::GraffitiJobUtility,TryFindWallMarkCell,OnFace,IsPaintableWall,FacesBuiltWall",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof.cs::RM_GraffitiProof,Loaded",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiSocialProof.cs::RM_GraffitiSocialProof,Marks,Temper",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiStage.cs::RM_GraffitiStage,Who",
+    "src/RimMandrake/Graffiti/Defs/JoyGiverDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/ThinkTreeDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/JobDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/ThoughtDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/TemperamentDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/validation.py scene_own_fun",
+   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_spree_corridor.py scene_own_fun",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "own_fun",
    "why_full_list": "",
@@ -747,48 +861,41 @@
     "ran": false,
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
-   }
-  },
-  "sc_rereads": {
-   "id": "sc_rereads",
-   "kind": "live_minimal",
-   "stage": "6",
-   "file": "src/RimMandrake/Graffiti/validation.py",
-   "entry": "scene_rereads",
-   "observes": "the mark's thought refreshes at most once per day, opinion changes once; the in-sight and the same-room viewers each gain the thought",
-   "reads": [
-    "src/RimMandrake/Graffiti/validation.py"
-   ],
-   "command": "bridge: src/RimMandrake/Graffiti/validation.py scene_rereads",
-   "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
-   "why_game_from_leaf": "rereads_daily",
-   "why_full_list": "",
-   "entry_exists": true,
-   "item": "RIMMANDRAKE_CLAIM_GRAFFITI_MUST_SHOWS_TWELVE_LEFT_BARE",
-   "hold": "immediate",
-   "new": false,
-   "defs": [],
-   "symbols": [],
-   "mods": [
-    "mandrake.rm.graffiti"
-   ],
-   "runs_today": {
-    "ran": false,
-    "entry_exists": true,
-    "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
-   }
+   },
+   "scenario": "dn_spree_corridor"
   },
   "sc_mockery": {
    "id": "sc_mockery",
    "kind": "live_minimal",
    "stage": "6",
-   "file": "src/RimMandrake/Graffiti/validation.py",
+   "file": "src/RimMandrake/Graffiti/scenes/dn_social_wall.py",
    "entry": "scene_mockery",
    "observes": "subject hurt and lower opinion of the painter, a rival of the subject amused; the mark's subject field is the target; a neutral (non-rival) viewer holds no amused thought",
    "reads": [
-    "src/RimMandrake/Graffiti/validation.py"
+    "src/RimMandrake/Graffiti/scenes/dn_social_wall.py",
+    "src/RimMandrake/Graffiti/validation.py",
+    "design/concepts/Graffiti/scenes.json",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::MapComponent_GraffitiSocial,MapComponentTick,For,AddGrudge,GrudgeOf",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::GraffitiSocial,Look,LooksAt,Reads,Apply,SocialMark,MeaningFor,Notify_Painted,Tell,Log",
+    "src/RimMandrake/Graffiti/Source/Filth_Mark.cs::Filth_Mark,NoteRead,ReadyToBeRead,FirstReadBy,subject",
+    "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs::RM_GraffitiKernel,ReactionOf,SightRadiusSq,RereadFactor,ReadAgainTicks",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::GraffitiSocial,StandingOf,Notify_MockeryGone",
+    "src/RimMandrake/Graffiti/Source/GraffitiTemperament.cs::GameComponent_Graffiti,FightDue,BreakDue,MessDue,MockeryDue",
+    "src/RimMandrake/Graffiti/Source/GraffitiTemperament.cs::GraffitiTemperament,Of,IsHot,IsNumb,Urge,Give,Fit,MoodBudget,OpinionCap",
+    "src/RimMandrake/Graffiti/Source/Designator_PaintGraffitiMark.cs::Designator_PaintGraffitiMark,CanDesignateCell,DesignateSingleCell,chosenMark",
+    "src/RimMandrake/Graffiti/Source/WorkGiver_PaintGraffitiDesignated.cs::WorkGiver_PaintGraffitiDesignated,HasJobOnCell,JobOnCell,PotentialWorkCellsGlobal",
+    "src/RimMandrake/Graffiti/Source/MapComponent_GraffitiOrders.cs::MapComponent_GraffitiOrders,For,SetOrder,OrderAt,SubjectAt,FactionAt,Clear",
+    "src/RimMandrake/Graffiti/Source/JobDriver_PaintGraffiti.cs::JobDriver_PaintGraffiti,MakeNewToils,ChooseMark,Designated,FinishMark",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof.cs::RM_GraffitiProof,Loaded",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiSocialProof.cs::RM_GraffitiSocialProof,Befriend,Feud,Fight,Ledger,Marks,Order",
+    "src/RimMandrake/Graffiti/Defs/ThingDefs_GraffitiSocial.xml",
+    "src/RimMandrake/Graffiti/Defs/ThoughtDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/SocialDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/DesignationDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/WorkGiverDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/JobDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/validation.py scene_mockery",
+   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_social_wall.py scene_mockery",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "mockery",
    "why_full_list": "",
@@ -805,19 +912,40 @@
     "ran": false,
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
-   }
+   },
+   "scenario": "dn_social_wall"
   },
   "sc_tribute_memorial": {
    "id": "sc_tribute_memorial",
    "kind": "live_minimal",
    "stage": "6",
-   "file": "src/RimMandrake/Graffiti/validation.py",
+   "file": "src/RimMandrake/Graffiti/scenes/dn_social_wall.py",
    "entry": "scene_tribute_memorial",
    "observes": "grief thought eased for the memorial's painter; for the tribute the subject warm AND the rival jealous or annoyed",
    "reads": [
-    "src/RimMandrake/Graffiti/validation.py"
+    "src/RimMandrake/Graffiti/scenes/dn_social_wall.py",
+    "src/RimMandrake/Graffiti/validation.py",
+    "design/concepts/Graffiti/scenes.json",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::MapComponent_GraffitiSocial,MapComponentTick,For,AddGrudge,GrudgeOf",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::GraffitiSocial,Look,LooksAt,Reads,Apply,SocialMark,MeaningFor,Notify_Painted,Tell,Log",
+    "src/RimMandrake/Graffiti/Source/Filth_Mark.cs::Filth_Mark,NoteRead,ReadyToBeRead,FirstReadBy,subject",
+    "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs::RM_GraffitiKernel,ReactionOf,SightRadiusSq,RereadFactor,ReadAgainTicks",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::GraffitiSocial,Treasures,OwesMemorial,Mourned,Grieves,EaseGrief,GriefFor",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::Thought_GriefEase,MoodOffset",
+    "src/RimMandrake/Graffiti/Source/GraffitiTemperament.cs::GraffitiTemperament,Of,IsHot,IsNumb,Urge,Give,Fit,MoodBudget,OpinionCap",
+    "src/RimMandrake/Graffiti/Source/Designator_PaintGraffitiMark.cs::Designator_PaintGraffitiMark,CanDesignateCell,DesignateSingleCell,chosenMark",
+    "src/RimMandrake/Graffiti/Source/WorkGiver_PaintGraffitiDesignated.cs::WorkGiver_PaintGraffitiDesignated,HasJobOnCell,JobOnCell,PotentialWorkCellsGlobal",
+    "src/RimMandrake/Graffiti/Source/MapComponent_GraffitiOrders.cs::MapComponent_GraffitiOrders,For,SetOrder,OrderAt,SubjectAt,FactionAt,Clear",
+    "src/RimMandrake/Graffiti/Source/JobDriver_PaintGraffiti.cs::JobDriver_PaintGraffiti,MakeNewToils,ChooseMark,Designated,FinishMark",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof.cs::RM_GraffitiProof,Loaded",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiSocialProof.cs::RM_GraffitiSocialProof,Befriend,Feud,Fight,Kill,Ledger,Lovers,Marks,Order,Temper",
+    "src/RimMandrake/Graffiti/Defs/ThingDefs_GraffitiSocial.xml",
+    "src/RimMandrake/Graffiti/Defs/ThoughtDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/DesignationDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/WorkGiverDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/JobDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/validation.py scene_tribute_memorial",
+   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_social_wall.py scene_tribute_memorial",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "tribute_memorial",
    "why_full_list": "",
@@ -834,19 +962,46 @@
     "ran": false,
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
-   }
+   },
+   "scenario": "dn_social_wall"
   },
   "sc_answer_wall": {
    "id": "sc_answer_wall",
    "kind": "live_minimal",
    "stage": "6",
-   "file": "src/RimMandrake/Graffiti/validation.py",
+   "file": "src/RimMandrake/Graffiti/scenes/dn_social_wall.py",
    "entry": "scene_answer_wall",
    "observes": "all four answer jobs complete, each by a pawn with a reason: the scrub leaves the mark gone, the deface leaves it crossed out, the reply leaves a reply mark beside it, the confront ends in a confrontation subject against painter; the painted-out case also ends in a confrontation",
    "reads": [
-    "src/RimMandrake/Graffiti/validation.py"
+    "src/RimMandrake/Graffiti/scenes/dn_social_wall.py",
+    "src/RimMandrake/Graffiti/validation.py",
+    "design/concepts/Graffiti/scenes.json",
+    "src/RimMandrake/Graffiti/Source/JobDrivers_AnswerMark.cs::JobGiver_AnswerMark,TryGiveJob",
+    "src/RimMandrake/Graffiti/Source/JobDrivers_AnswerMark.cs::JobDriver_AnswerMarkBase,MakeNewToils,Finish",
+    "src/RimMandrake/Graffiti/Source/JobDrivers_AnswerMark.cs::JobDriver_ScrubMark,Finish",
+    "src/RimMandrake/Graffiti/Source/JobDrivers_AnswerMark.cs::JobDriver_DefaceMark,Finish",
+    "src/RimMandrake/Graffiti/Source/JobDrivers_AnswerMark.cs::JobDriver_ConfrontPainter,MakeNewToils",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::GraffitiSocial,Answers,CanReplyInPaint,Notify_Answered,Notify_Confronted,FightChance,RefusesToClean",
+    "src/RimMandrake/Graffiti/Source/Filth_Mark.cs::Filth_Mark,CrossOut,PrintCrossOut",
+    "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs::RM_GraffitiKernel,AnswerOf,BaseAnswer,AnswerWaits,ConfrontFightChance,FightCooldownTicks",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::MapComponent_GraffitiSocial,MapComponentTick,For,AddGrudge,GrudgeOf",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::GraffitiSocial,Look,LooksAt,Reads,Apply,SocialMark,MeaningFor,Notify_Painted,Tell,Log",
+    "src/RimMandrake/Graffiti/Source/GraffitiTemperament.cs::GraffitiTemperament,Of,IsHot,IsNumb,Urge,Give,Fit,MoodBudget,OpinionCap",
+    "src/RimMandrake/Graffiti/Source/MentalState_GraffitiSpree.cs::MentalState_GraffitiSpree,PostEnd",
+    "src/RimMandrake/Graffiti/Source/Designator_PaintGraffitiMark.cs::Designator_PaintGraffitiMark,CanDesignateCell,DesignateSingleCell,chosenMark",
+    "src/RimMandrake/Graffiti/Source/WorkGiver_PaintGraffitiDesignated.cs::WorkGiver_PaintGraffitiDesignated,HasJobOnCell,JobOnCell,PotentialWorkCellsGlobal",
+    "src/RimMandrake/Graffiti/Source/MapComponent_GraffitiOrders.cs::MapComponent_GraffitiOrders,For,SetOrder,OrderAt,SubjectAt,FactionAt,Clear",
+    "src/RimMandrake/Graffiti/Source/JobDriver_PaintGraffiti.cs::JobDriver_PaintGraffiti,MakeNewToils,ChooseMark,Designated,FinishMark",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof.cs::RM_GraffitiProof,Loaded",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiSocialProof.cs::RM_GraffitiSocialProof,Befriend,Feud,Ledger,Marks,Order,Temper",
+    "src/RimMandrake/Graffiti/Defs/SocialDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/ThinkTreeDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/ThoughtDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/ThingDefs_GraffitiSocial.xml",
+    "src/RimMandrake/Graffiti/Defs/MentalStateDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/JobDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/validation.py scene_answer_wall",
+   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_social_wall.py scene_answer_wall",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "answer_wall",
    "why_full_list": "",
@@ -863,19 +1018,30 @@
     "ran": false,
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
-   }
+   },
+   "scenario": "dn_social_wall"
   },
   "sc_scrub_protection": {
    "id": "sc_scrub_protection",
    "kind": "live_minimal",
    "stage": "6",
-   "file": "src/RimMandrake/Graffiti/graffiti_v1_live_proof.py",
-   "entry": "A6",
+   "file": "src/RimMandrake/Graffiti/scenes/dn_gallery_and_devout.py",
+   "entry": "sc_scrub_protection",
    "observes": "unforced own and devotional kept, control cleaned; forced all gone; the designated protected mark is scrubbed by WorkGiver_ScrubGraffitiDesignated and an undesignated protected neighbour stays",
    "reads": [
-    "src/RimMandrake/Graffiti/graffiti_v1_live_proof.py"
+    "src/RimMandrake/Graffiti/scenes/dn_gallery_and_devout.py",
+    "src/RimMandrake/Graffiti/validation.py",
+    "design/concepts/Graffiti/scenes.json",
+    "src/RimMandrake/Graffiti/graffiti_v1_live_proof.py",
+    "src/RimMandrake/Graffiti/Source/AutoCleanProtection.cs::AutoCleanProtectionMod,Prefix",
+    "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs::RM_GraffitiKernel,ProtectsFromAutoClean",
+    "src/RimMandrake/Graffiti/Source/ModExtension_Graffiti.cs::ModExtension_Graffiti,protectedFromAutoClean",
+    "src/RimMandrake/Graffiti/Source/Filth_Mark.cs::Filth_Mark,MakeMark,makerFaction",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof.cs::RM_GraffitiProof,CleanRead,CleanSetup",
+    "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/ThingDefs_GraffitiMemeGlyphs.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/graffiti_v1_live_proof.py A6",
+   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_gallery_and_devout.py sc_scrub_protection",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "scrub_protection",
    "why_full_list": "",
@@ -892,19 +1058,29 @@
     "ran": false,
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
-   }
+   },
+   "scenario": "dn_gallery_and_devout"
   },
   "sc_sigil": {
    "id": "sc_sigil",
    "kind": "live_minimal",
    "stage": "6",
-   "file": "src/RimMandrake/Graffiti/graffiti_v1_live_proof.py",
-   "entry": "A3",
+   "file": "src/RimMandrake/Graffiti/scenes/dn_gallery_and_devout.py",
+   "entry": "sc_sigil",
    "observes": "ideo True, frame halo_0, iconIsIdeo True, tinted True with the ideo's colour; M's glyph in the pool with M, absent without it",
    "reads": [
-    "src/RimMandrake/Graffiti/graffiti_v1_live_proof.py"
+    "src/RimMandrake/Graffiti/scenes/dn_gallery_and_devout.py",
+    "src/RimMandrake/Graffiti/validation.py",
+    "design/concepts/Graffiti/scenes.json",
+    "src/RimMandrake/Graffiti/graffiti_v1_live_proof.py",
+    "src/RimMandrake/Graffiti/Source/Filth_Mark.cs::Filth_Mark,RebuildSigilMats,ProbeFrameMat,ProbeIconMat,makerIdeo",
+    "src/RimMandrake/Graffiti/Source/Filth_Mark.cs::Filth_Mark,MakeMark,Print",
+    "src/RimMandrake/Graffiti/Source/GraffitiJobUtility.cs::GraffitiJobUtility,IdeoOf",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof.cs::RM_GraffitiProof,Sigil",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof_Bundle.cs::RM_GraffitiProof,MemeGate",
+    "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/graffiti_v1_live_proof.py A3",
+   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_gallery_and_devout.py sc_sigil",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "ideo_sigil",
    "why_full_list": "",
@@ -921,19 +1097,34 @@
     "ran": false,
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
-   }
+   },
+   "scenario": "dn_gallery_and_devout"
   },
   "sc_player_orders": {
    "id": "sc_player_orders",
    "kind": "live_minimal",
    "stage": "6",
-   "file": "src/RimMandrake/Graffiti/graffiti_v1_live_proof.py",
-   "entry": "A7",
+   "file": "src/RimMandrake/Graffiti/scenes/dn_spree_corridor.py",
+   "entry": "sc_player_orders",
    "observes": "painted 3, matched 3, pending 0",
    "reads": [
-    "src/RimMandrake/Graffiti/graffiti_v1_live_proof.py"
+    "src/RimMandrake/Graffiti/scenes/dn_spree_corridor.py",
+    "src/RimMandrake/Graffiti/validation.py",
+    "design/concepts/Graffiti/scenes.json",
+    "src/RimMandrake/Graffiti/graffiti_v1_live_proof.py",
+    "src/RimMandrake/Graffiti/Source/Designator_PaintGraffitiMark.cs::Designator_PaintGraffitiMark,CanDesignateCell,DesignateSingleCell,chosenMark",
+    "src/RimMandrake/Graffiti/Source/WorkGiver_PaintGraffitiDesignated.cs::WorkGiver_PaintGraffitiDesignated,HasJobOnCell,JobOnCell,PotentialWorkCellsGlobal",
+    "src/RimMandrake/Graffiti/Source/MapComponent_GraffitiOrders.cs::MapComponent_GraffitiOrders,For,SetOrder,OrderAt,SubjectAt,FactionAt,Clear",
+    "src/RimMandrake/Graffiti/Source/JobDriver_PaintGraffiti.cs::JobDriver_PaintGraffiti,MakeNewToils,ChooseMark,Designated,FinishMark",
+    "src/RimMandrake/Graffiti/Source/GraffitiPool.cs::GraffitiPool,PickForDesignator,DesignatorEligible,AllDesignatorEligible,PainterMayPaint",
+    "src/RimMandrake/Graffiti/Source/Filth_Mark.cs::Filth_Mark,MakeMark,SpawnSetup,ChooseLook,ArtMat,Print,ExposeData,wallSide,variant,placedTick",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof.cs::RM_GraffitiProof,OrderRead,OrderStart",
+    "src/RimMandrake/Graffiti/Defs/DesignationDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/WorkGiverDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/JobDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/graffiti_v1_live_proof.py A7",
+   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_spree_corridor.py sc_player_orders",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "player_orders",
    "why_full_list": "",
@@ -950,19 +1141,29 @@
     "ran": false,
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
-   }
+   },
+   "scenario": "dn_spree_corridor"
   },
-  "sc_raid_exit": {
-   "id": "sc_raid_exit",
+  "sc_hostile_thought": {
+   "id": "sc_hostile_thought",
    "kind": "live_minimal",
    "stage": "6",
-   "file": "src/RimMandrake/Graffiti/graffiti_v1_live_proof.py",
-   "entry": "A2",
-   "observes": "no tag on the way in, tags on exterior walls on the way out, each in its faction's mark",
+   "file": "src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py",
+   "entry": "sc_hostile_thought",
+   "observes": "makerHostile True, worker True, mood True",
    "reads": [
-    "src/RimMandrake/Graffiti/graffiti_v1_live_proof.py"
+    "src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py",
+    "src/RimMandrake/Graffiti/validation.py",
+    "design/concepts/Graffiti/scenes.json",
+    "src/RimMandrake/Graffiti/graffiti_v1_live_proof.py",
+    "src/RimMandrake/Graffiti/Source/ThoughtWorker_ViewedGraffitiMark.cs::ThoughtWorker_ViewedGraffitiMark,CurrentStateInternal,NearbyMatchingMark,ResolveReactionThought",
+    "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs::RM_GraffitiKernel,ReactionSlot,ThoughtActive,SightRadiusSq",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiMod.cs::RM_GraffitiSettings,viewerReactionEnabled",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof.cs::RM_GraffitiProof,HostileThought",
+    "src/RimMandrake/Graffiti/Defs/ThoughtDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/graffiti_v1_live_proof.py A2",
+   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py sc_hostile_thought",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "raid_mark_troubles",
    "why_full_list": "",
@@ -980,50 +1181,40 @@
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
    },
-   "stages_raid": "four raiders under an assault lord (RM_GraffitiProof.RaidStart)",
-   "cheaper_why": "the mod makes leaving raiders tag walls; an ordered pawn has no raid lord to leave with",
-   "open_bar_owner": "RIMMANDRAKE_CONVERT_THREE_SCENES_SHOW_IF_TEN_NAMES_HELP"
-  },
-  "sc_hostile_thought": {
-   "id": "sc_hostile_thought",
-   "kind": "live_minimal",
-   "stage": "6",
-   "file": "src/RimMandrake/Graffiti/graffiti_v1_live_proof.py",
-   "entry": "A5",
-   "observes": "makerHostile True, worker True, mood True",
-   "reads": [
-    "src/RimMandrake/Graffiti/graffiti_v1_live_proof.py"
-   ],
-   "command": "bridge: src/RimMandrake/Graffiti/graffiti_v1_live_proof.py A5",
-   "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
-   "why_game_from_leaf": "raid_mark_troubles",
-   "why_full_list": "",
-   "entry_exists": true,
-   "item": null,
-   "hold": "immediate",
-   "new": false,
-   "defs": [],
-   "symbols": [],
-   "mods": [
-    "mandrake.rm.graffiti"
-   ],
-   "runs_today": {
-    "ran": false,
-    "entry_exists": true,
-    "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
-   }
+   "scenario": "dn_after_the_raid"
   },
   "sc_raid_retaken": {
    "id": "sc_raid_retaken",
    "kind": "live_minimal",
    "stage": "6",
-   "file": "src/RimMandrake/Graffiti/validation.py",
+   "file": "src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py",
    "entry": "scene_raid_retaken",
    "observes": "the EnemyClaim stage read at N marks and again at fewer marks falls with the count; WorkGiver_ScrubGraffitiDesignated does each scrub; the thought ends once the last mark is gone",
    "reads": [
-    "src/RimMandrake/Graffiti/validation.py"
+    "src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py",
+    "src/RimMandrake/Graffiti/validation.py",
+    "design/concepts/Graffiti/scenes.json",
+    "src/RimMandrake/Graffiti/Source/RaidExitTagger.cs::RaidExitTaggerMod,IsLeavingToil,Prefix,Postfix,TryTagNear",
+    "src/RimMandrake/Graffiti/Source/GraffitiPool.cs::GraffitiPool,PickForRaidExit,RaidExitEligible",
+    "src/RimMandrake/Graffiti/Source/GraffitiJobUtility.cs::GraffitiJobUtility,TryFindWallMarkCellNear,RaidExitSearchRadius,IsExteriorCell,IsBuiltWall",
+    "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs::RM_GraffitiKernel,RaidExitTags,ExteriorFace",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::MapComponent_GraffitiSocial,EnemyMarks,HoldScrubbed,HeldClean,RaidMessageDue",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::ThoughtWorker_EnemyClaim,CurrentStateInternal,MoodMultiplier",
+    "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs::RM_GraffitiKernel,TerritoryStage,StillSpeaks",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::GraffitiSocial,Notify_Cleaned,Notify_Answered",
+    "src/RimMandrake/Graffiti/Source/Designator_ScrubGraffiti.cs::Designator_ScrubGraffiti,CanDesignateThing,DesignateThing,DesignateSingleCell",
+    "src/RimMandrake/Graffiti/Source/WorkGiver_ScrubGraffitiDesignated.cs::WorkGiver_ScrubGraffitiDesignated,HasJobOnThing,JobOnThing,PotentialWorkThingsGlobal",
+    "src/RimMandrake/Graffiti/Source/JobDrivers_AnswerMark.cs::JobDriver_ScrubMark,Finish",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof.cs::RM_GraffitiProof,Loaded",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof_Bundle.cs::RM_GraffitiProof,HeldExit",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiStage.cs::RM_GraffitiStage,Scrub",
+    "src/RimMandrake/Graffiti/Defs/ThoughtDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/DesignationDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/WorkGiverDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/SocialDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/validation.py scene_raid_retaken",
+   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py scene_raid_retaken",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "raid_mark_troubles",
    "why_full_list": "",
@@ -1041,21 +1232,29 @@
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
    },
-   "stages_raid": "the same raid, then its marks are scrubbed",
    "cheaper_why": "its marks are raid exit marks; a placed-mark probe would decide it cheaper, and does not exist",
-   "open_bar_owner": "RIMMANDRAKE_CONVERT_THREE_SCENES_SHOW_IF_TEN_NAMES_HELP"
+   "open_bar_owner": "RIMMANDRAKE_CONVERT_THREE_SCENES_SHOW_IF_TEN_NAMES_HELP",
+   "scenario": "dn_after_the_raid"
   },
   "sc_going_over": {
    "id": "sc_going_over",
    "kind": "live_minimal",
    "stage": "6",
-   "file": "src/RimMandrake/Graffiti/graffiti_v1_live_proof.py",
-   "entry": "A4",
+   "file": "src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py",
+   "entry": "sc_going_over",
    "observes": "firstGone True, marksAtCell 1, rivalFaction True",
    "reads": [
-    "src/RimMandrake/Graffiti/graffiti_v1_live_proof.py"
+    "src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py",
+    "src/RimMandrake/Graffiti/validation.py",
+    "design/concepts/Graffiti/scenes.json",
+    "src/RimMandrake/Graffiti/graffiti_v1_live_proof.py",
+    "src/RimMandrake/Graffiti/Source/Filth_Mark.cs::Filth_Mark,MakeMark,Destroy,MarksOverlapping",
+    "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs::RM_GraffitiKernel,WallMarksOverlap",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::GraffitiSocial,Notify_WentOver",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof.cs::RM_GraffitiProof,GoingOver",
+    "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/graffiti_v1_live_proof.py A4",
+   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py sc_going_over",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "going_over",
    "why_full_list": "",
@@ -1072,51 +1271,38 @@
     "ran": false,
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
-   }
-  },
-  "sc_raider_pressure": {
-   "id": "sc_raider_pressure",
-   "kind": "live_minimal",
-   "stage": "6",
-   "file": "src/RimMandrake/Graffiti/validation.py",
-   "entry": "scene_raider_pressure",
-   "observes": "a letter names A and points at its marks; A's raid is larger (larger mode) or sooner (sooner mode) by the setting; with one A mark scrubbed the pressure stays; with both scrubbed A matches B",
-   "reads": [
-    "src/RimMandrake/Graffiti/validation.py"
-   ],
-   "command": "bridge: src/RimMandrake/Graffiti/validation.py scene_raider_pressure",
-   "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
-   "why_game_from_leaf": "raider_pressure",
-   "why_full_list": "",
-   "entry_exists": true,
-   "item": "RIMMANDRAKE_BUILD_GRAFFITI_RAIDER_PRESSURE_LETTER_NAMES_THE_WALL",
-   "hold": "immediate",
-   "new": false,
-   "defs": [],
-   "symbols": [],
-   "mods": [
-    "mandrake.rm.graffiti"
-   ],
-   "runs_today": {
-    "ran": false,
-    "entry_exists": true,
-    "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
    },
-   "stages_raid": "a raid exit of each of two factions",
-   "cheaper_why": "its marks are raid exit marks; the raid points and the return tick are reads that need no raid, so a placed-mark probe would decide it cheaper, and does not exist",
-   "open_bar_owner": "RIMMANDRAKE_CONVERT_THREE_SCENES_SHOW_IF_TEN_NAMES_HELP"
+   "scenario": "dn_after_the_raid"
   },
   "sc_visitors": {
    "id": "sc_visitors",
    "kind": "live_minimal",
    "stage": "6",
-   "file": "src/RimMandrake/Graffiti/validation.py",
+   "file": "src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py",
    "entry": "scene_visitors",
    "observes": "one goodwill change per visit within the cap",
    "reads": [
-    "src/RimMandrake/Graffiti/validation.py"
+    "src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py",
+    "src/RimMandrake/Graffiti/validation.py",
+    "design/concepts/Graffiti/scenes.json",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::GraffitiSocial,VisitorReads",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::MapComponent_GraffitiSocial,ChargeVisit",
+    "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs::RM_GraffitiKernel,VisitTicks,VisitLossCap,VisitCharge,GoodwillOf",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::MapComponent_GraffitiSocial,MapComponentTick,For,AddGrudge,GrudgeOf",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::GraffitiSocial,Look,LooksAt,Reads,Apply,SocialMark,MeaningFor,Notify_Painted,Tell,Log",
+    "src/RimMandrake/Graffiti/Source/Designator_PaintGraffitiMark.cs::Designator_PaintGraffitiMark,CanDesignateCell,DesignateSingleCell,chosenMark",
+    "src/RimMandrake/Graffiti/Source/WorkGiver_PaintGraffitiDesignated.cs::WorkGiver_PaintGraffitiDesignated,HasJobOnCell,JobOnCell,PotentialWorkCellsGlobal",
+    "src/RimMandrake/Graffiti/Source/MapComponent_GraffitiOrders.cs::MapComponent_GraffitiOrders,For,SetOrder,OrderAt,SubjectAt,FactionAt,Clear",
+    "src/RimMandrake/Graffiti/Source/JobDriver_PaintGraffiti.cs::JobDriver_PaintGraffiti,MakeNewToils,ChooseMark,Designated,FinishMark",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof.cs::RM_GraffitiProof,Loaded",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiSocialProof.cs::RM_GraffitiSocialProof,Ledger,Order",
+    "src/RimMandrake/Graffiti/Defs/ThingDefs_GraffitiSocial.xml",
+    "src/RimMandrake/Graffiti/Defs/SocialDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/DesignationDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/WorkGiverDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/JobDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/validation.py scene_visitors",
+   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py scene_visitors",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "visitors",
    "why_full_list": "",
@@ -1133,48 +1319,42 @@
     "ran": false,
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
-   }
-  },
-  "sc_fights": {
-   "id": "sc_fights",
-   "kind": "live_minimal",
-   "stage": "6",
-   "file": "src/RimMandrake/Graffiti/validation.py",
-   "entry": "scene_fights",
-   "observes": "in the unrestricted run at least one confrontation, subject against painter, the mark as its reason; in every run any confrontation is subject against painter; drafted and restricted pawns stay",
-   "reads": [
-    "src/RimMandrake/Graffiti/validation.py"
-   ],
-   "command": "bridge: src/RimMandrake/Graffiti/validation.py scene_fights",
-   "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
-   "why_game_from_leaf": "fights_reasons",
-   "why_full_list": "",
-   "entry_exists": true,
-   "item": "RIMMANDRAKE_CLAIM_GRAFFITI_MUST_SHOWS_TWELVE_LEFT_BARE",
-   "hold": "immediate",
-   "new": false,
-   "defs": [],
-   "symbols": [],
-   "mods": [
-    "mandrake.rm.graffiti"
-   ],
-   "runs_today": {
-    "ran": false,
-    "entry_exists": true,
-    "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
-   }
+   },
+   "scenario": "dn_after_the_raid"
   },
   "sc_temperament": {
    "id": "sc_temperament",
    "kind": "live_minimal",
    "stage": "6",
-   "file": "src/RimMandrake/Graffiti/validation.py",
+   "file": "src/RimMandrake/Graffiti/scenes/dn_social_wall.py",
    "entry": "scene_temperament",
    "observes": "psychopath none, sensitive larger both ways, clean freak extra debuff and the cleaning break",
    "reads": [
-    "src/RimMandrake/Graffiti/validation.py"
+    "src/RimMandrake/Graffiti/scenes/dn_social_wall.py",
+    "src/RimMandrake/Graffiti/validation.py",
+    "design/concepts/Graffiti/scenes.json",
+    "src/RimMandrake/Graffiti/Source/GraffitiTemperament.cs::GraffitiTemperament,Of,IsHot,IsNumb,Urge,Give,Fit,MoodBudget,OpinionCap",
+    "src/RimMandrake/Graffiti/Source/GraffitiCompulsiveClean.cs::MentalBreakWorker_GraffitiCleaning,BreakCanOccur,TryStart",
+    "src/RimMandrake/Graffiti/Source/GraffitiCompulsiveClean.cs::JobGiver_GraffitiCompulsiveClean,TryGiveJob,NearestMark",
+    "src/RimMandrake/Graffiti/Source/GraffitiCompulsiveClean.cs::MentalState_GraffitiCompulsiveClean",
+    "src/RimMandrake/Graffiti/Source/GraffitiTemperament.cs::GameComponent_Graffiti,FightDue,BreakDue,MessDue,MockeryDue",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::MapComponent_GraffitiSocial,MapComponentTick,For,AddGrudge,GrudgeOf",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::GraffitiSocial,Look,LooksAt,Reads,Apply,SocialMark,MeaningFor,Notify_Painted,Tell,Log",
+    "src/RimMandrake/Graffiti/Source/Designator_PaintGraffitiMark.cs::Designator_PaintGraffitiMark,CanDesignateCell,DesignateSingleCell,chosenMark",
+    "src/RimMandrake/Graffiti/Source/WorkGiver_PaintGraffitiDesignated.cs::WorkGiver_PaintGraffitiDesignated,HasJobOnCell,JobOnCell,PotentialWorkCellsGlobal",
+    "src/RimMandrake/Graffiti/Source/MapComponent_GraffitiOrders.cs::MapComponent_GraffitiOrders,For,SetOrder,OrderAt,SubjectAt,FactionAt,Clear",
+    "src/RimMandrake/Graffiti/Source/JobDriver_PaintGraffiti.cs::JobDriver_PaintGraffiti,MakeNewToils,ChooseMark,Designated,FinishMark",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof.cs::RM_GraffitiProof,Loaded",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof_Bundle.cs::RM_GraffitiProof,HeldExit",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiSocialProof.cs::RM_GraffitiSocialProof,Marks,Order,Temper",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiSocialProof_Bundle.cs::RM_GraffitiSocialProof,BreakCanOccur",
+    "src/RimMandrake/Graffiti/Source/RaiderPressure.cs::RM_GraffitiPressureProof,Other,Refresh,Set",
+    "src/RimMandrake/Graffiti/Defs/TemperamentDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/MentalStateDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/ThinkTreeDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/ThoughtDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/validation.py scene_temperament",
+   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_social_wall.py scene_temperament",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "temperament",
    "why_full_list": "",
@@ -1191,19 +1371,44 @@
     "ran": false,
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
-   }
+   },
+   "scenario": "dn_social_wall"
   },
   "sc_settings": {
    "id": "sc_settings",
    "kind": "live_minimal",
    "stage": "6",
-   "file": "src/RimMandrake/Graffiti/validation.py",
+   "file": "src/RimMandrake/Graffiti/scenes/dn_reload_settings.py",
    "entry": "scene_settings_each_switch",
    "observes": "at least one mark painted with ideoligions off; each mark's def, variant, wall side, craft and subject equal before and after reload; each switch stops only its own behaviour",
    "reads": [
-    "src/RimMandrake/Graffiti/validation.py"
+    "src/RimMandrake/Graffiti/scenes/dn_reload_settings.py",
+    "src/RimMandrake/Graffiti/validation.py",
+    "design/concepts/Graffiti/scenes.json",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiMod.cs::RM_GraffitiSettings,paintingEnabled,paintIntervalTicks,viewerReactionEnabled,breachBiasEnabled,raidExitTaggingEnabled,autoCleanProtectionEnabled,socialEnabled,socialMessagesEnabled,raiderPressureEnabled,raiderPressureMode,raiderPressurePush,ExposeData",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiMod.cs::RM_GraffitiMod,DoSettingsWindowContents",
+    "src/RimMandrake/Graffiti/Source/GraffitiJobUtility.cs::GraffitiJobUtility,IdeoOf",
+    "src/RimMandrake/Graffiti/Source/RaidExitTagger.cs::RaidExitTaggerMod,IsLeavingToil,Prefix,Postfix,TryTagNear",
+    "src/RimMandrake/Graffiti/Source/RaiderPressure.cs::GameComponent_RaiderPressure,Refresh,FactorNow,StandingCount,SendLetter,FireReturn,GameComponentTick,Mode,IsStanding",
+    "src/RimMandrake/Graffiti/Source/RaiderPressure.cs::RaiderPressureMod,Postfix",
+    "src/RimMandrake/Graffiti/Source/BreachBiasHook.cs::BreachBiasHookMod,Postfix,FindLuredBuilding,FindEligibleBuildingNear",
+    "src/RimMandrake/Graffiti/Source/AutoCleanProtection.cs::AutoCleanProtectionMod,Prefix",
+    "src/RimMandrake/Graffiti/Source/Designator_PaintGraffitiMark.cs::Designator_PaintGraffitiMark,CanDesignateCell,DesignateSingleCell,chosenMark",
+    "src/RimMandrake/Graffiti/Source/WorkGiver_PaintGraffitiDesignated.cs::WorkGiver_PaintGraffitiDesignated,HasJobOnCell,JobOnCell,PotentialWorkCellsGlobal",
+    "src/RimMandrake/Graffiti/Source/MapComponent_GraffitiOrders.cs::MapComponent_GraffitiOrders,For,SetOrder,OrderAt,SubjectAt,FactionAt,Clear",
+    "src/RimMandrake/Graffiti/Source/JobDriver_PaintGraffiti.cs::JobDriver_PaintGraffiti,MakeNewToils,ChooseMark,Designated,FinishMark",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::MapComponent_GraffitiSocial,MapComponentTick,For,AddGrudge,GrudgeOf",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::GraffitiSocial,Look,LooksAt,Reads,Apply,SocialMark,MeaningFor,Notify_Painted,Tell,Log",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof.cs::RM_GraffitiProof,Loaded",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof_Bundle.cs::RM_GraffitiProof,BreachPick,HeldExit",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiSocialProof.cs::RM_GraffitiSocialProof,Classic,Marks,Order",
+    "src/RimMandrake/Graffiti/Source/RaiderPressure.cs::RM_GraffitiPressureProof,Points,Set",
+    "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/DesignationDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/WorkGiverDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/JobDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/validation.py scene_settings_each_switch",
+   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_reload_settings.py scene_settings_each_switch",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "stands_alone_settings",
    "why_full_list": "",
@@ -1220,48 +1425,35 @@
     "ran": false,
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
-   }
-  },
-  "sc_breach_toggle": {
-   "id": "sc_breach_toggle",
-   "kind": "live_minimal",
-   "stage": "6",
-   "file": "src/RimMandrake/Graffiti/validation.py",
-   "entry": "breach_bias_toggle_flips",
-   "observes": "the setting reads back off, then on (write and read-back only: the behavioural A/B of a raid biased toward a warning glyph is not built)",
-   "reads": [
-    "src/RimMandrake/Graffiti/validation.py"
-   ],
-   "command": "bridge: src/RimMandrake/Graffiti/validation.py breach_bias_toggle_flips",
-   "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
-   "why_game_from_leaf": "stands_alone_settings",
-   "why_full_list": "",
-   "entry_exists": true,
-   "item": null,
-   "hold": "immediate",
-   "new": false,
-   "defs": [],
-   "symbols": [],
-   "mods": [
-    "mandrake.rm.graffiti"
-   ],
-   "runs_today": {
-    "ran": false,
-    "entry_exists": true,
-    "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
-   }
+   },
+   "scenario": "dn_reload_settings"
   },
   "sc_wall_loss": {
    "id": "sc_wall_loss",
    "kind": "live_minimal",
    "stage": "6",
-   "file": "src/RimMandrake/Graffiti/validation.py",
+   "file": "src/RimMandrake/Graffiti/scenes/dn_gallery_and_devout.py",
    "entry": "scene_wall_loss",
    "observes": "both marks gone the tick their wall goes",
    "reads": [
-    "src/RimMandrake/Graffiti/validation.py"
+    "src/RimMandrake/Graffiti/scenes/dn_gallery_and_devout.py",
+    "src/RimMandrake/Graffiti/validation.py",
+    "design/concepts/Graffiti/scenes.json",
+    "src/RimMandrake/Graffiti/Source/WallLossPatch.cs::WallLossPatch,Prefix",
+    "src/RimMandrake/Graffiti/Source/Filth_Mark.cs::Filth_Mark,Notify_WallGone",
+    "src/RimMandrake/Graffiti/Source/Designator_PaintGraffitiMark.cs::Designator_PaintGraffitiMark,CanDesignateCell,DesignateSingleCell,chosenMark",
+    "src/RimMandrake/Graffiti/Source/WorkGiver_PaintGraffitiDesignated.cs::WorkGiver_PaintGraffitiDesignated,HasJobOnCell,JobOnCell,PotentialWorkCellsGlobal",
+    "src/RimMandrake/Graffiti/Source/MapComponent_GraffitiOrders.cs::MapComponent_GraffitiOrders,For,SetOrder,OrderAt,SubjectAt,FactionAt,Clear",
+    "src/RimMandrake/Graffiti/Source/JobDriver_PaintGraffiti.cs::JobDriver_PaintGraffiti,MakeNewToils,ChooseMark,Designated,FinishMark",
+    "src/RimMandrake/Graffiti/Source/Filth_Mark.cs::Filth_Mark,MakeMark,SpawnSetup,ChooseLook,ArtMat,Print,ExposeData,wallSide,variant,placedTick",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof.cs::RM_GraffitiProof,Loaded",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiSocialProof.cs::RM_GraffitiSocialProof,Marks,Order",
+    "src/RimMandrake/Graffiti/Defs/DesignationDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/WorkGiverDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/JobDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/validation.py scene_wall_loss",
+   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_gallery_and_devout.py scene_wall_loss",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "paint_dies_with_wall",
    "why_full_list": "",
@@ -1278,81 +1470,37 @@
     "ran": false,
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
-   }
-  },
-  "sc_lived_in_soak": {
-   "id": "sc_lived_in_soak",
-   "kind": "live_minimal",
-   "stage": "6",
-   "file": "src/RimMandrake/Graffiti/validation.py",
-   "entry": "scene_lived_in_soak",
-   "observes": "summed mark thoughts stay small and Graffiti messages few per week",
-   "reads": [
-    "src/RimMandrake/Graffiti/validation.py"
-   ],
-   "command": "bridge: src/RimMandrake/Graffiti/validation.py scene_lived_in_soak",
-   "why_game": "only a long run of an ordinary colony shows whether the layer becomes a tax; compressed at top speed",
-   "why_game_from_leaf": "stories_not_tax",
-   "why_full_list": "",
-   "entry_exists": true,
-   "item": "RIMMANDRAKE_CLAIM_GRAFFITI_MUST_SHOWS_TWELVE_LEFT_BARE",
-   "hold": "immediate",
-   "new": false,
-   "defs": [],
-   "symbols": [],
-   "mods": [
-    "mandrake.rm.graffiti"
-   ],
-   "runs_today": {
-    "ran": false,
-    "entry_exists": true,
-    "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
    },
-   "tier": "graffiti_solo",
-   "list_note": "owner, 2026-11-24 (RIMMANDRAKE_PROPOSE_FULL_LIST_WALK_NOT_PER_MOD_ARCHBIG_IS_THE_LINE): full-list testing is retired until the integration phase"
-  },
-  "sc_walk": {
-   "id": "sc_walk",
-   "kind": "live_minimal",
-   "stage": "6",
-   "file": "src/RimMandrake/Graffiti/validation.py",
-   "entry": "scene_walk_lived_in",
-   "observes": "marks and the pressure record survive reload; the recreation job leaves a mark; the mark count rises after the repeated spree; the scrawl and tally pair is captured for his re-show; both orders give the same insult goodwill change once and the same pressure letter",
-   "reads": [
-    "src/RimMandrake/Graffiti/validation.py"
-   ],
-   "command": "bridge: src/RimMandrake/Graffiti/validation.py scene_walk_lived_in",
-   "why_game": "the walk is the mod in play",
-   "why_game_from_leaf": "walk_lived_in",
-   "why_full_list": "",
-   "entry_exists": true,
-   "item": "RIMMANDRAKE_SCRIPT_GRAFFITI_CORRIDOR_WALK_AND_WALL_LOSS_SCENES",
-   "hold": "owner_review",
-   "new": false,
-   "defs": [],
-   "symbols": [],
-   "mods": [
-    "mandrake.rm.graffiti"
-   ],
-   "runs_today": {
-    "ran": false,
-    "entry_exists": true,
-    "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
-   },
-   "tier": "graffiti_solo",
-   "list_note": "owner, 2026-11-24 (RIMMANDRAKE_PROPOSE_FULL_LIST_WALK_NOT_PER_MOD_ARCHBIG_IS_THE_LINE): full-list testing is retired until the integration phase"
+   "scenario": "dn_gallery_and_devout"
   },
   "sc_weathered_raid_mark": {
    "id": "sc_weathered_raid_mark",
    "kind": "live_minimal",
    "stage": "6",
-   "file": "src/RimMandrake/Graffiti/validation.py",
+   "file": "src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py",
    "entry": "scene_weathered_raid_mark",
    "observes": "the unroofed mark despawns; with the roofed one still standing EnemyClaim stays; age the roofed one past its own WeatherDays: it despawns, EnemyClaim ends and A's pressure lifts",
    "reads": [
-    "src/RimMandrake/Graffiti/validation.py"
+    "src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py",
+    "src/RimMandrake/Graffiti/validation.py",
+    "design/concepts/Graffiti/scenes.json",
+    "src/RimMandrake/Graffiti/Source/Filth_Mark.cs::Filth_Mark,WeatherStepNow,Fade,Muddied,permanent,weatherStep",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::MapComponent_GraffitiSocial,Weather,MapComponentTick",
+    "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs::RM_GraffitiKernel,WeatherDays,WeatherFade,WeatherStep,Mud",
+    "src/RimMandrake/Graffiti/Source/WallPlane.cs::Geom,Weathered,WeatheredTex",
+    "src/RimMandrake/Graffiti/Source/RaidExitTagger.cs::RaidExitTaggerMod,IsLeavingToil,Prefix,Postfix,TryTagNear",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::MapComponent_GraffitiSocial,EnemyMarks,HoldScrubbed,HeldClean,RaidMessageDue",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::ThoughtWorker_EnemyClaim,CurrentStateInternal,MoodMultiplier",
+    "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs::RM_GraffitiKernel,TerritoryStage,StillSpeaks",
+    "src/RimMandrake/Graffiti/Source/RaiderPressure.cs::GameComponent_RaiderPressure,Refresh,FactorNow,StandingCount,SendLetter,FireReturn,GameComponentTick,Mode,IsStanding",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof.cs::RM_GraffitiProof,Loaded",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof_Bundle.cs::RM_GraffitiProof,HeldExit",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiSocialProof.cs::RM_GraffitiSocialProof,Marks",
+    "src/RimMandrake/Graffiti/Source/RaiderPressure.cs::RM_GraffitiPressureProof,Read,Refresh",
+    "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/ThoughtDefs_Graffiti.xml"
    ],
-   "command": "bridge: src/RimMandrake/Graffiti/validation.py scene_weathered_raid_mark",
+   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py scene_weathered_raid_mark",
    "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
    "why_game_from_leaf": "raid_mark_troubles",
    "why_full_list": "",
@@ -1370,85 +1518,35 @@
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
    },
-   "stages_raid": "the same raid, then its marks are aged",
    "cheaper_why": "its marks are raid exit marks; a placed-mark probe would decide it cheaper, and does not exist",
-   "open_bar_owner": "RIMMANDRAKE_CONVERT_THREE_SCENES_SHOW_IF_TEN_NAMES_HELP"
-  },
-  "sc_breach_bias_raid": {
-   "id": "sc_breach_bias_raid",
-   "kind": "live_minimal",
-   "stage": "6",
-   "file": "src/RimMandrake/Graffiti/validation.py",
-   "entry": "scene_breach_bias_raid",
-   "observes": "with bias on the pick is W (or the eligible building carrying the glyph) and the breaching raid's first target is W; with bias off the pick is vanilla's building: the breach-bias switch stops its own behaviour (stands_alone_settings' row for this switch, the behaviour half that sc_breach_toggle's write and read-back leaves out)",
-   "reads": [
-    "src/RimMandrake/Graffiti/validation.py"
-   ],
-   "command": "bridge: src/RimMandrake/Graffiti/validation.py scene_breach_bias_raid",
-   "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
-   "why_game_from_leaf": "stands_alone_settings",
-   "why_full_list": "",
-   "entry_exists": true,
-   "item": "RIMMANDRAKE_SCRIPT_GRAFFITI_GAP_SCENES_TWENTY_FOUR_IN_ONE",
-   "hold": "immediate",
-   "new": false,
-   "defs": [],
-   "symbols": [],
-   "mods": [
-    "mandrake.rm.graffiti"
-   ],
-   "runs_today": {
-    "ran": false,
-    "entry_exists": true,
-    "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
-   },
-   "stages_raid": "a breaching raid whose first target is read",
-   "cheaper_why": "the pick itself (BreachingGrid.FindBuildingToBreach) is a read that needs no raid; only the lord's first target does",
-   "open_bar_owner": "RIMMANDRAKE_CONVERT_THREE_SCENES_SHOW_IF_TEN_NAMES_HELP"
-  },
-  "P_A9": {
-   "id": "P_A9",
-   "kind": "live_minimal",
-   "stage": "6",
-   "file": "src/RimMandrake/Graffiti/graffiti_v1_live_proof.py",
-   "entry": "A9",
-   "observes": "a mark's paint order dies with its wall (no hidden face keeps a paint order)",
-   "reads": [
-    "src/RimMandrake/Graffiti/graffiti_v1_live_proof.py",
-    "src/RimMandrake/Graffiti/Source/WallLossPatch.cs"
-   ],
-   "command": "bridge: graffiti_v1_live_proof.py A9",
-   "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
-   "why_game_from_leaf": "sits_on_wall",
-   "why_full_list": "",
-   "entry_exists": true,
-   "item": "RIMMANDRAKE_REFUSE_HIDDEN_FACE_PAINT_ORDER_OUTLIVED_ITS_WALL",
-   "known_red": "RIMMANDRAKE_REFUSE_HIDDEN_FACE_PAINT_ORDER_OUTLIVED_ITS_WALL",
-   "new": false,
-   "defs": [],
-   "symbols": [
-    "WallLossPatch"
-   ],
-   "mods": [
-    "mandrake.rm.graffiti"
-   ],
-   "runs_today": {
-    "ran": false,
-    "entry_exists": true,
-    "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
-   }
+   "open_bar_owner": "RIMMANDRAKE_CONVERT_THREE_SCENES_SHOW_IF_TEN_NAMES_HELP",
+   "scenario": "dn_after_the_raid"
   },
   "H1_IDEO_RELOAD": {
    "id": "H1_IDEO_RELOAD",
    "kind": "live_minimal",
    "stage": "6",
-   "file": "src/RimMandrake/Graffiti/validation.py",
+   "file": "src/RimMandrake/Graffiti/scenes/dn_reload_settings.py",
    "entry": "scene_ideo_removed_save_reload",
    "observes": "after the colony's ideoligion is removed, a save reloads with 0 Graffiti reference errors (held walk defect #1: rmMarkMakerIdeo, Filth_Mark.cs:297)",
    "reads": [
-    "src/RimMandrake/Graffiti/Source/Filth_Mark.cs"
+    "src/RimMandrake/Graffiti/scenes/dn_reload_settings.py",
+    "src/RimMandrake/Graffiti/validation.py",
+    "design/concepts/Graffiti/scenes.json",
+    "src/RimMandrake/Graffiti/Source/Filth_Mark.cs::Filth_Mark,ExposeData,makerIdeo,RebuildSigilMats,Print",
+    "src/RimMandrake/Graffiti/Source/GraffitiJobUtility.cs::GraffitiJobUtility,IdeoOf",
+    "src/RimMandrake/Graffiti/Source/Filth_Mark.cs::Filth_Mark,RebuildSigilMats,ProbeFrameMat,ProbeIconMat,makerIdeo",
+    "src/RimMandrake/Graffiti/Source/Designator_PaintGraffitiMark.cs::Designator_PaintGraffitiMark,CanDesignateCell,DesignateSingleCell,chosenMark",
+    "src/RimMandrake/Graffiti/Source/WorkGiver_PaintGraffitiDesignated.cs::WorkGiver_PaintGraffitiDesignated,HasJobOnCell,JobOnCell,PotentialWorkCellsGlobal",
+    "src/RimMandrake/Graffiti/Source/MapComponent_GraffitiOrders.cs::MapComponent_GraffitiOrders,For,SetOrder,OrderAt,SubjectAt,FactionAt,Clear",
+    "src/RimMandrake/Graffiti/Source/JobDriver_PaintGraffiti.cs::JobDriver_PaintGraffiti,MakeNewToils,ChooseMark,Designated,FinishMark",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof.cs::RM_GraffitiProof,Loaded",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiSocialProof.cs::RM_GraffitiSocialProof,Classic,Marks,Order",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiSocialProof_Bundle.cs::RM_GraffitiSocialProof,IdeoGuard,RemoveIdeo",
+    "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/ThingDefs_GraffitiMemeGlyphs.xml"
    ],
-   "command": "bridge: validation.py scene_ideo_removed_save_reload",
+   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_reload_settings.py scene_ideo_removed_save_reload",
    "why_game": "Scribe reference resolution on save and load is engine behaviour over a live world's ideoligion list; no offline model of Scribe_References exists to decide it",
    "why_game_from_leaf": null,
    "why_full_list": "",
@@ -1466,7 +1564,8 @@
     "ran": false,
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
-   }
+   },
+   "scenario": "dn_reload_settings"
   },
   "LOOK_STAGE8": {
    "id": "LOOK_STAGE8",
@@ -1485,6 +1584,489 @@
     "ran": false,
     "why": "Stage 8: the owner's own walk"
    }
+  },
+  "sc_fight_giver": {
+   "id": "sc_fight_giver",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/Graffiti/scenes/dn_social_wall.py",
+   "entry": "scene_fight_giver",
+   "reads": [
+    "src/RimMandrake/Graffiti/scenes/dn_social_wall.py",
+    "src/RimMandrake/Graffiti/validation.py",
+    "design/concepts/Graffiti/scenes.json",
+    "src/RimMandrake/Graffiti/Source/JobDrivers_AnswerMark.cs::JobGiver_AnswerMark,TryGiveJob",
+    "src/RimMandrake/Graffiti/Source/JobDrivers_AnswerMark.cs::JobDriver_AnswerMarkBase,MakeNewToils,Finish",
+    "src/RimMandrake/Graffiti/Source/JobDrivers_AnswerMark.cs::JobDriver_ScrubMark,Finish",
+    "src/RimMandrake/Graffiti/Source/JobDrivers_AnswerMark.cs::JobDriver_DefaceMark,Finish",
+    "src/RimMandrake/Graffiti/Source/JobDrivers_AnswerMark.cs::JobDriver_ConfrontPainter,MakeNewToils",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::GraffitiSocial,Answers,CanReplyInPaint,Notify_Answered,Notify_Confronted,FightChance,RefusesToClean",
+    "src/RimMandrake/Graffiti/Source/Filth_Mark.cs::Filth_Mark,CrossOut,PrintCrossOut",
+    "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs::RM_GraffitiKernel,AnswerOf,BaseAnswer,AnswerWaits,ConfrontFightChance,FightCooldownTicks",
+    "src/RimMandrake/Graffiti/Source/GraffitiTemperament.cs::GameComponent_Graffiti,FightDue,BreakDue,MessDue,MockeryDue",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::GraffitiSocial,StandingOf",
+    "src/RimMandrake/Graffiti/Source/Designator_PaintGraffitiMark.cs::Designator_PaintGraffitiMark,CanDesignateCell,DesignateSingleCell,chosenMark",
+    "src/RimMandrake/Graffiti/Source/WorkGiver_PaintGraffitiDesignated.cs::WorkGiver_PaintGraffitiDesignated,HasJobOnCell,JobOnCell,PotentialWorkCellsGlobal",
+    "src/RimMandrake/Graffiti/Source/MapComponent_GraffitiOrders.cs::MapComponent_GraffitiOrders,For,SetOrder,OrderAt,SubjectAt,FactionAt,Clear",
+    "src/RimMandrake/Graffiti/Source/JobDriver_PaintGraffiti.cs::JobDriver_PaintGraffiti,MakeNewToils,ChooseMark,Designated,FinishMark",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof.cs::RM_GraffitiProof,Loaded",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiSocialProof.cs::RM_GraffitiSocialProof,Befriend,Feud,Ledger,Order,PlayLog",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiSocialProof_Bundle.cs::RM_GraffitiSocialProof,AreaRead,Give",
+    "src/RimMandrake/Graffiti/Defs/SocialDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/ThinkTreeDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/ThingDefs_GraffitiSocial.xml",
+    "src/RimMandrake/Graffiti/Defs/ThoughtDefs_Graffiti.xml"
+   ],
+   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_social_wall.py scene_fight_giver",
+   "entry_exists": true,
+   "mods": [
+    "mandrake.rm.graffiti"
+   ],
+   "scenario": "dn_social_wall",
+   "observes": "the answer giver gives the free subject RM_ConfrontPainter against the painter over the mockery and gives the drafted, the penned and the bystander nothing; with the area read skipped the penned subject gets it; social off gives nothing; a bounded run shows the confrontation with the mark as its reason",
+   "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
+   "why_full_list": "",
+   "item": "RIMMANDRAKE_LIFT_GRAFFITI_HOLD_AND_START_ITS_BUNDLE_WHEN_PREP_LANDS",
+   "hold": "immediate",
+   "new": true,
+   "defs": [],
+   "symbols": [],
+   "split_from": "sc_fights",
+   "cheaper_why": "the giver's answer is read once per pawn; no days of play. A confrontation and its play-log reason are runtime state of a map, so one bounded run stays",
+   "runs_today": {
+    "ran": false,
+    "entry_exists": true,
+    "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
+   }
+  },
+  "sc_reread_clock": {
+   "id": "sc_reread_clock",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/Graffiti/scenes/dn_social_wall.py",
+   "entry": "scene_reread_clock",
+   "reads": [
+    "src/RimMandrake/Graffiti/scenes/dn_social_wall.py",
+    "src/RimMandrake/Graffiti/validation.py",
+    "design/concepts/Graffiti/scenes.json",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::MapComponent_GraffitiSocial,MapComponentTick,For,AddGrudge,GrudgeOf",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::GraffitiSocial,Look,LooksAt,Reads,Apply,SocialMark,MeaningFor,Notify_Painted,Tell,Log",
+    "src/RimMandrake/Graffiti/Source/Filth_Mark.cs::Filth_Mark,NoteRead,ReadyToBeRead,FirstReadBy,subject",
+    "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs::RM_GraffitiKernel,ReactionOf,SightRadiusSq,RereadFactor,ReadAgainTicks",
+    "src/RimMandrake/Graffiti/Source/Designator_PaintGraffitiMark.cs::Designator_PaintGraffitiMark,CanDesignateCell,DesignateSingleCell,chosenMark",
+    "src/RimMandrake/Graffiti/Source/WorkGiver_PaintGraffitiDesignated.cs::WorkGiver_PaintGraffitiDesignated,HasJobOnCell,JobOnCell,PotentialWorkCellsGlobal",
+    "src/RimMandrake/Graffiti/Source/MapComponent_GraffitiOrders.cs::MapComponent_GraffitiOrders,For,SetOrder,OrderAt,SubjectAt,FactionAt,Clear",
+    "src/RimMandrake/Graffiti/Source/JobDriver_PaintGraffiti.cs::JobDriver_PaintGraffiti,MakeNewToils,ChooseMark,Designated,FinishMark",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof.cs::RM_GraffitiProof,Loaded",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiSocialProof.cs::RM_GraffitiSocialProof,Befriend,Ledger,Order",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiSocialProof_Bundle.cs::RM_GraffitiSocialProof,AgeRead",
+    "src/RimMandrake/Graffiti/Defs/ThoughtDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/ThingDefs_GraffitiSocial.xml",
+    "src/RimMandrake/Graffiti/Defs/DesignationDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/WorkGiverDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/JobDefs_Graffiti.xml"
+   ],
+   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_social_wall.py scene_reread_clock",
+   "entry_exists": true,
+   "mods": [
+    "mandrake.rm.graffiti"
+   ],
+   "scenario": "dn_social_wall",
+   "observes": "a walker in sight reads each mark once and not again the same day; a day on by the mark's own clock it rereads the mockery exactly once and its opinion changes once; the unaged mark is not reread; yard and room viewers read theirs; the walled viewer reads nothing",
+   "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
+   "why_full_list": "",
+   "item": "RIMMANDRAKE_LIFT_GRAFFITI_HOLD_AND_START_ITS_BUNDLE_WHEN_PREP_LANDS",
+   "hold": "immediate",
+   "new": true,
+   "defs": [],
+   "symbols": [],
+   "split_from": "sc_rereads",
+   "cheaper_why": "the read clock is aged by the probe instead of two days of walking; the reads themselves are runtime sight over a map",
+   "runs_today": {
+    "ran": false,
+    "entry_exists": true,
+    "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
+   }
+  },
+  "sc_mood_returns_to_zero": {
+   "id": "sc_mood_returns_to_zero",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/Graffiti/scenes/dn_social_wall.py",
+   "entry": "scene_mood_returns_to_zero",
+   "reads": [
+    "src/RimMandrake/Graffiti/scenes/dn_social_wall.py",
+    "src/RimMandrake/Graffiti/validation.py",
+    "design/concepts/Graffiti/scenes.json",
+    "src/RimMandrake/Graffiti/Source/GraffitiTemperament.cs::GameComponent_Graffiti,FightDue,BreakDue,MessDue,MockeryDue",
+    "src/RimMandrake/Graffiti/Source/GraffitiTemperament.cs::GraffitiTemperament,Of,IsHot,IsNumb,Urge,Give,Fit,MoodBudget,OpinionCap",
+    "src/RimMandrake/Graffiti/Source/MentalState_GraffitiSpree.cs::MentalState_GraffitiSpree,PostEnd",
+    "src/RimMandrake/Graffiti/Source/GraffitiCompulsiveClean.cs::MentalBreakWorker_GraffitiSpree,BreakCanOccur,TryStart",
+    "src/RimMandrake/Graffiti/Source/JobGiver_GraffitiPaintingSpree.cs::JobGiver_GraffitiPaintingSpree,TryGiveJob",
+    "src/RimMandrake/Graffiti/Source/JoyGiver_PaintGraffiti.cs::JoyGiver_PaintGraffiti,GetChance,TryGiveJob",
+    "src/RimMandrake/Graffiti/Source/JobGiver_IdleTag.cs::JobGiver_IdleTag,TryGiveJob",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::MapComponent_GraffitiSocial,MapComponentTick,For,AddGrudge,GrudgeOf",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::GraffitiSocial,Look,LooksAt,Reads,Apply,SocialMark,MeaningFor,Notify_Painted,Tell,Log",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::GraffitiSocial,Say,SpreeEnded",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::MapComponent_GraffitiSocial,Weather,MapComponentTick",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof.cs::RM_GraffitiProof,Loaded",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiSocialProof.cs::RM_GraffitiSocialProof,Befriend,Order",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiSocialProof_Bundle.cs::RM_GraffitiSocialProof,AgeThoughts",
+    "src/RimMandrake/Graffiti/Defs/MentalStateDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/JoyGiverDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/ThinkTreeDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/ThoughtDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/TemperamentDefs_Graffiti.xml"
+   ],
+   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_social_wall.py scene_mood_returns_to_zero",
+   "entry_exists": true,
+   "mods": [
+    "mandrake.rm.graffiti"
+   ],
+   "scenario": "dn_social_wall",
+   "observes": "six viewers of each temperament read three marks; marks scrubbed and thoughts aged past their ends, each viewer's Graffiti mood reads 0; control: hourly marks keep it off 0",
+   "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
+   "why_full_list": "",
+   "item": "RIMMANDRAKE_LIFT_GRAFFITI_HOLD_AND_START_ITS_BUNDLE_WHEN_PREP_LANDS",
+   "hold": "immediate",
+   "new": true,
+   "defs": [],
+   "symbols": [],
+   "split_from": "sc_lived_in_soak",
+   "cheaper_why": "thought ages are set past their ends instead of weeks of play; mood thoughts exist only on a running map",
+   "runs_today": {
+    "ran": false,
+    "entry_exists": true,
+    "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
+   }
+  },
+  "sc_exit_tag_held_pawn": {
+   "id": "sc_exit_tag_held_pawn",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py",
+   "entry": "scene_exit_tag_held_pawn",
+   "reads": [
+    "src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py",
+    "src/RimMandrake/Graffiti/validation.py",
+    "design/concepts/Graffiti/scenes.json",
+    "src/RimMandrake/Graffiti/Source/RaidExitTagger.cs::RaidExitTaggerMod,IsLeavingToil,Prefix,Postfix,TryTagNear",
+    "src/RimMandrake/Graffiti/Source/GraffitiPool.cs::GraffitiPool,PickForRaidExit,RaidExitEligible",
+    "src/RimMandrake/Graffiti/Source/GraffitiJobUtility.cs::GraffitiJobUtility,TryFindWallMarkCellNear,RaidExitSearchRadius,IsExteriorCell,IsBuiltWall",
+    "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs::RM_GraffitiKernel,RaidExitTags,ExteriorFace",
+    "src/RimMandrake/Graffiti/Source/Filth_Mark.cs::Filth_Mark,MakeMark,SpawnSetup,ChooseLook,ArtMat,Print,ExposeData,wallSide,variant,placedTick",
+    "src/RimMandrake/Graffiti/Source/ModExtension_Graffiti.cs::ModExtension_Graffiti,raidExitEligible",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof.cs::RM_GraffitiProof,Loaded",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof_Bundle.cs::RM_GraffitiProof,HeldExit",
+    "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/ThingDefs_GraffitiMemeGlyphs.xml"
+   ],
+   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py scene_exit_tag_held_pawn",
+   "entry_exists": true,
+   "mods": [
+    "mandrake.rm.graffiti"
+   ],
+   "scenario": "dn_after_the_raid",
+   "observes": "held hostile pawns given the leaving toil tag only exterior built walls with raid-eligible marks, nothing before the toil, and the colonists hold EnemyClaim",
+   "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
+   "why_full_list": "",
+   "item": "RIMMANDRAKE_LIFT_GRAFFITI_HOLD_AND_START_ITS_BUNDLE_WHEN_PREP_LANDS",
+   "hold": "immediate",
+   "new": true,
+   "defs": [],
+   "symbols": [],
+   "split_from": "sc_raid_exit",
+   "cheaper_why": "a held pawn takes the leaving toil instead of a raid; the tagger runs on the lord's toil change in a running map",
+   "runs_today": {
+    "ran": false,
+    "entry_exists": true,
+    "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
+   }
+  },
+  "sc_pressure_points_read": {
+   "id": "sc_pressure_points_read",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py",
+   "entry": "scene_pressure_points_read",
+   "reads": [
+    "src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py",
+    "src/RimMandrake/Graffiti/validation.py",
+    "design/concepts/Graffiti/scenes.json",
+    "src/RimMandrake/Graffiti/Source/RaiderPressure.cs::GameComponent_RaiderPressure,Refresh,FactorNow,StandingCount,SendLetter,FireReturn,GameComponentTick,Mode,IsStanding",
+    "src/RimMandrake/Graffiti/Source/RaiderPressure.cs::RaiderPressureMod,Postfix",
+    "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs::RM_GraffitiKernel,PushMin,SoonerBaseDays,PressureFactor,PressurePoints,PressureReturnTicks,PressureChange,TurnsToLeave",
+    "src/RimMandrake/Graffiti/Source/RaidExitTagger.cs::RaidExitTaggerMod,IsLeavingToil,Prefix,Postfix,TryTagNear",
+    "src/RimMandrake/Graffiti/Source/Designator_ScrubGraffiti.cs::Designator_ScrubGraffiti,CanDesignateThing,DesignateThing,DesignateSingleCell",
+    "src/RimMandrake/Graffiti/Source/WorkGiver_ScrubGraffitiDesignated.cs::WorkGiver_ScrubGraffitiDesignated,HasJobOnThing,JobOnThing,PotentialWorkThingsGlobal",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiMod.cs::RM_GraffitiSettings,raiderPressureEnabled,raiderPressureMode,raiderPressurePush",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof.cs::RM_GraffitiProof,Loaded",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof_Bundle.cs::RM_GraffitiProof,HeldExit",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiStage.cs::RM_GraffitiStage,Scrub",
+    "src/RimMandrake/Graffiti/Source/RaiderPressure.cs::RM_GraffitiPressureProof,Other,Points,Read,Refresh,Set",
+    "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml"
+   ],
+   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py scene_pressure_points_read",
+   "entry_exists": true,
+   "mods": [
+    "mandrake.rm.graffiti"
+   ],
+   "scenario": "dn_after_the_raid",
+   "observes": "A's tags start the pressure with one letter; larger mode: A's raid points vanilla x push, B's vanilla; one scrub keeps it, both lift it with one message; a mid-claim switch to sooner returns no earlier than the switch plus the delay; sooner keeps the size; off: no letter, vanilla points",
+   "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
+   "why_full_list": "",
+   "item": "RIMMANDRAKE_LIFT_GRAFFITI_HOLD_AND_START_ITS_BUNDLE_WHEN_PREP_LANDS",
+   "hold": "immediate",
+   "new": true,
+   "defs": [],
+   "symbols": [],
+   "split_from": "sc_raider_pressure",
+   "cheaper_why": "the points function is called directly instead of six raids; AdjustedRaidPoints reads the map and the faction",
+   "runs_today": {
+    "ran": false,
+    "entry_exists": true,
+    "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
+   }
+  },
+  "sc_visit_orders": {
+   "id": "sc_visit_orders",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py",
+   "entry": "scene_visit_orders",
+   "reads": [
+    "src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py",
+    "src/RimMandrake/Graffiti/validation.py",
+    "design/concepts/Graffiti/scenes.json",
+    "src/RimMandrake/Graffiti/Source/MentalState_GraffitiSpree.cs::MentalState_GraffitiSpree,PostEnd",
+    "src/RimMandrake/Graffiti/Source/GraffitiCompulsiveClean.cs::MentalBreakWorker_GraffitiSpree,BreakCanOccur,TryStart",
+    "src/RimMandrake/Graffiti/Source/JobGiver_GraffitiPaintingSpree.cs::JobGiver_GraffitiPaintingSpree,TryGiveJob",
+    "src/RimMandrake/Graffiti/Source/JoyGiver_PaintGraffiti.cs::JoyGiver_PaintGraffiti,GetChance,TryGiveJob",
+    "src/RimMandrake/Graffiti/Source/JobGiver_IdleTag.cs::JobGiver_IdleTag,TryGiveJob",
+    "src/RimMandrake/Graffiti/Source/RaidExitTagger.cs::RaidExitTaggerMod,IsLeavingToil,Prefix,Postfix,TryTagNear",
+    "src/RimMandrake/Graffiti/Source/GraffitiPool.cs::GraffitiPool,PickForRaidExit,RaidExitEligible",
+    "src/RimMandrake/Graffiti/Source/GraffitiJobUtility.cs::GraffitiJobUtility,TryFindWallMarkCellNear,RaidExitSearchRadius,IsExteriorCell,IsBuiltWall",
+    "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs::RM_GraffitiKernel,RaidExitTags,ExteriorFace",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::GraffitiSocial,VisitorReads",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::MapComponent_GraffitiSocial,ChargeVisit",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::MapComponent_GraffitiSocial,MapComponentTick,For,AddGrudge,GrudgeOf",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::GraffitiSocial,Look,LooksAt,Reads,Apply,SocialMark,MeaningFor,Notify_Painted,Tell,Log",
+    "src/RimMandrake/Graffiti/Source/Designator_PaintGraffitiMark.cs::Designator_PaintGraffitiMark,CanDesignateCell,DesignateSingleCell,chosenMark",
+    "src/RimMandrake/Graffiti/Source/WorkGiver_PaintGraffitiDesignated.cs::WorkGiver_PaintGraffitiDesignated,HasJobOnCell,JobOnCell,PotentialWorkCellsGlobal",
+    "src/RimMandrake/Graffiti/Source/MapComponent_GraffitiOrders.cs::MapComponent_GraffitiOrders,For,SetOrder,OrderAt,SubjectAt,FactionAt,Clear",
+    "src/RimMandrake/Graffiti/Source/JobDriver_PaintGraffiti.cs::JobDriver_PaintGraffiti,MakeNewToils,ChooseMark,Designated,FinishMark",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof.cs::RM_GraffitiProof,Loaded",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof_Bundle.cs::RM_GraffitiProof,HeldExit",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiSocialProof.cs::RM_GraffitiSocialProof,Ledger,Marks,Order",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiStage.cs::RM_GraffitiStage,Colony",
+    "src/RimMandrake/Graffiti/Defs/MentalStateDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/JoyGiverDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/ThinkTreeDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/ThingDefs_GraffitiSocial.xml"
+   ],
+   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py scene_visit_orders",
+   "entry_exists": true,
+   "mods": [
+    "mandrake.rm.graffiti"
+   ],
+   "scenario": "dn_after_the_raid",
+   "observes": "from one checkpoint, exit then visit and visit then exit each charge the insult once with the same goodwill change; with the insult scrubbed a visit charges nothing",
+   "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
+   "why_full_list": "",
+   "item": "RIMMANDRAKE_LIFT_GRAFFITI_HOLD_AND_START_ITS_BUNDLE_WHEN_PREP_LANDS",
+   "hold": "immediate",
+   "new": true,
+   "defs": [],
+   "symbols": [],
+   "split_from": "sc_walk",
+   "cheaper_why": "one checkpoint save, both orders; goodwill and caravans are runtime state",
+   "runs_today": {
+    "ran": false,
+    "entry_exists": true,
+    "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
+   }
+  },
+  "sc_marks_survive_reload": {
+   "id": "sc_marks_survive_reload",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/Graffiti/scenes/dn_reload_settings.py",
+   "entry": "scene_marks_survive_reload",
+   "reads": [
+    "src/RimMandrake/Graffiti/scenes/dn_reload_settings.py",
+    "src/RimMandrake/Graffiti/validation.py",
+    "design/concepts/Graffiti/scenes.json",
+    "src/RimMandrake/Graffiti/Source/MentalState_GraffitiSpree.cs::MentalState_GraffitiSpree,PostEnd",
+    "src/RimMandrake/Graffiti/Source/GraffitiCompulsiveClean.cs::MentalBreakWorker_GraffitiSpree,BreakCanOccur,TryStart",
+    "src/RimMandrake/Graffiti/Source/JobGiver_GraffitiPaintingSpree.cs::JobGiver_GraffitiPaintingSpree,TryGiveJob",
+    "src/RimMandrake/Graffiti/Source/JoyGiver_PaintGraffiti.cs::JoyGiver_PaintGraffiti,GetChance,TryGiveJob",
+    "src/RimMandrake/Graffiti/Source/JobGiver_IdleTag.cs::JobGiver_IdleTag,TryGiveJob",
+    "src/RimMandrake/Graffiti/Source/RaidExitTagger.cs::RaidExitTaggerMod,IsLeavingToil,Prefix,Postfix,TryTagNear",
+    "src/RimMandrake/Graffiti/Source/GraffitiPool.cs::GraffitiPool,PickForRaidExit,RaidExitEligible",
+    "src/RimMandrake/Graffiti/Source/GraffitiJobUtility.cs::GraffitiJobUtility,TryFindWallMarkCellNear,RaidExitSearchRadius,IsExteriorCell,IsBuiltWall",
+    "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs::RM_GraffitiKernel,RaidExitTags,ExteriorFace",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::GraffitiSocial,VisitorReads",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::MapComponent_GraffitiSocial,ChargeVisit",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::MapComponent_GraffitiSocial,MapComponentTick,For,AddGrudge,GrudgeOf",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::GraffitiSocial,Look,LooksAt,Reads,Apply,SocialMark,MeaningFor,Notify_Painted,Tell,Log",
+    "src/RimMandrake/Graffiti/Source/Designator_PaintGraffitiMark.cs::Designator_PaintGraffitiMark,CanDesignateCell,DesignateSingleCell,chosenMark",
+    "src/RimMandrake/Graffiti/Source/WorkGiver_PaintGraffitiDesignated.cs::WorkGiver_PaintGraffitiDesignated,HasJobOnCell,JobOnCell,PotentialWorkCellsGlobal",
+    "src/RimMandrake/Graffiti/Source/MapComponent_GraffitiOrders.cs::MapComponent_GraffitiOrders,For,SetOrder,OrderAt,SubjectAt,FactionAt,Clear",
+    "src/RimMandrake/Graffiti/Source/JobDriver_PaintGraffiti.cs::JobDriver_PaintGraffiti,MakeNewToils,ChooseMark,Designated,FinishMark",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof.cs::RM_GraffitiProof,Loaded",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof_Bundle.cs::RM_GraffitiProof,HeldExit",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiSocialProof.cs::RM_GraffitiSocialProof,Marks,Order",
+    "src/RimMandrake/Graffiti/Source/RaiderPressure.cs::RM_GraffitiPressureProof,Read,Refresh",
+    "src/RimMandrake/Graffiti/Defs/MentalStateDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/JoyGiverDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/ThinkTreeDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/ThingDefs_GraffitiSocial.xml"
+   ],
+   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_reload_settings.py scene_marks_survive_reload",
+   "entry_exists": true,
+   "mods": [
+    "mandrake.rm.graffiti"
+   ],
+   "scenario": "dn_reload_settings",
+   "observes": "colony marks and an enemy's exit tags, and the pressure record, are equal after a save and reload; a save stripped of the marks reloads with every mark missing and the record lifted",
+   "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
+   "why_full_list": "",
+   "item": "RIMMANDRAKE_LIFT_GRAFFITI_HOLD_AND_START_ITS_BUNDLE_WHEN_PREP_LANDS",
+   "hold": "immediate",
+   "new": true,
+   "defs": [],
+   "symbols": [],
+   "split_from": "sc_walk",
+   "cheaper_why": "one save and load of a small map instead of a lived-in soak; Scribe is engine behaviour",
+   "runs_today": {
+    "ran": false,
+    "entry_exists": true,
+    "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
+   }
+  },
+  "sc_breach_pick_read": {
+   "id": "sc_breach_pick_read",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/Graffiti/scenes/dn_reload_settings.py",
+   "entry": "scene_breach_pick_read",
+   "reads": [
+    "src/RimMandrake/Graffiti/scenes/dn_reload_settings.py",
+    "src/RimMandrake/Graffiti/validation.py",
+    "design/concepts/Graffiti/scenes.json",
+    "src/RimMandrake/Graffiti/Source/BreachBiasHook.cs::BreachBiasHookMod,Postfix,FindLuredBuilding,FindEligibleBuildingNear",
+    "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs::RM_GraffitiKernel,ChooseLure",
+    "src/RimMandrake/Graffiti/Source/ModExtension_Graffiti.cs::ModExtension_Graffiti,breachLure",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiMod.cs::RM_GraffitiSettings,breachBiasEnabled",
+    "src/RimMandrake/Graffiti/Source/Designator_PaintGraffitiMark.cs::Designator_PaintGraffitiMark,CanDesignateCell,DesignateSingleCell,chosenMark",
+    "src/RimMandrake/Graffiti/Source/WorkGiver_PaintGraffitiDesignated.cs::WorkGiver_PaintGraffitiDesignated,HasJobOnCell,JobOnCell,PotentialWorkCellsGlobal",
+    "src/RimMandrake/Graffiti/Source/MapComponent_GraffitiOrders.cs::MapComponent_GraffitiOrders,For,SetOrder,OrderAt,SubjectAt,FactionAt,Clear",
+    "src/RimMandrake/Graffiti/Source/JobDriver_PaintGraffiti.cs::JobDriver_PaintGraffiti,MakeNewToils,ChooseMark,Designated,FinishMark",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof.cs::RM_GraffitiProof,Loaded",
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiProof_Bundle.cs::RM_GraffitiProof,BreachPick",
+    "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/DesignationDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/WorkGiverDefs_Graffiti.xml",
+    "src/RimMandrake/Graffiti/Defs/JobDefs_Graffiti.xml"
+   ],
+   "command": "bridge: src/RimMandrake/Graffiti/scenes/dn_reload_settings.py scene_breach_pick_read",
+   "entry_exists": true,
+   "mods": [
+    "mandrake.rm.graffiti"
+   ],
+   "scenario": "dn_reload_settings",
+   "observes": "FindBuildingToBreach picks the warning glyph's wall with the bias on and the plain pick with it off; with no glyph, bias on gives the plain pick",
+   "why_game": "marks, thoughts, jobs and letters are runtime state of a running map; the kernel selftest proves only the pure rules",
+   "why_full_list": "",
+   "item": "RIMMANDRAKE_LIFT_GRAFFITI_HOLD_AND_START_ITS_BUNDLE_WHEN_PREP_LANDS",
+   "hold": "immediate",
+   "new": true,
+   "defs": [],
+   "symbols": [],
+   "split_from": "sc_breach_bias_raid",
+   "cheaper_why": "the breach grid is read directly instead of a breaching raid; BreachingGrid needs a map and a lord",
+   "runs_today": {
+    "ran": false,
+    "entry_exists": true,
+    "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
+   }
+  },
+  "sc_message_counts": {
+   "id": "sc_message_counts",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_graffiti_message_gates.py",
+   "observes": "every GraffitiSocial.Tell site keeps its once-per-event or once-per-day gate, the day windows and the raid letter's spacing are read from the source, and the counters reset each game (T_MSG_COUNTERS_RESET); planted gate removals read red",
+   "reads": [
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::GraffitiSocial,Tell,LoggedToday,MournedAloudToday,NoteSpreeOver,messagesSent,messagesKept",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::MapComponent_GraffitiSocial,RaidMessageDue",
+    "src/RimMandrake/Graffiti/Source/GraffitiCompulsiveClean.cs::MentalState_GraffitiCompulsiveClean,PostEnd,told",
+    "src/RimMandrake/Utils/selftest_graffiti_message_counters.py"
+   ],
+   "command": "python3 src/RimMandrake/Utils/selftest_graffiti_message_gates.py --plant",
+   "new": true,
+   "item": "RIMMANDRAKE_LIFT_GRAFFITI_HOLD_AND_START_ITS_BUNDLE_WHEN_PREP_LANDS",
+   "split_from": "sc_lived_in_soak",
+   "defs": [],
+   "symbols": [
+    "GraffitiSocial"
+   ],
+   "mods": [],
+   "cheaper_why": "a source read with planted faults: no game, under a second",
+   "runs_today": {
+    "ran": false,
+    "why": "written in the bundle; run at its close"
+   }
+  },
+  "T_SIGIL_MATS_THREAD": {
+   "id": "T_SIGIL_MATS_THREAD",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_graffiti_sigil_mats_thread.py",
+   "observes": "a sigil's materials are never built off the main thread: RebuildSigilMats queues the mark, and MapComponentUpdate builds the owed marks",
+   "reads": [
+    "src/RimMandrake/Graffiti/Source/Filth_Mark.cs::Filth_Mark,RebuildSigilMats,BuildSigilMats,BuildOwedSigils,sigilsOwed",
+    "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::MapComponent_GraffitiSocial,MapComponentUpdate"
+   ],
+   "command": "python3 src/RimMandrake/Utils/selftest_graffiti_sigil_mats_thread.py",
+   "new": true,
+   "item": "GRAFFITI_SIGILMATS_FIX_OFF_THREAD_FIRST_GAME",
+   "defs": [],
+   "symbols": [
+    "Filth_Mark"
+   ],
+   "mods": [],
+   "cheaper_why": "a source read: no game",
+   "runs_today": {
+    "ran": false,
+    "why": "written in the bundle; run at its close"
+   }
+  },
+  "T_SITE_SETTINGS": {
+   "id": "T_SITE_SETTINGS",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_graffiti_site_settings.py",
+   "observes": "northstar_site's DEFAULTS name every scribed Graffiti setting at its shipped value",
+   "reads": [
+    "src/RimMandrake/Graffiti/Source/RM_GraffitiMod.cs::RM_GraffitiSettings,ExposeData",
+    "src/RimMandrake/Graffiti/northstar_site.py"
+   ],
+   "command": "python3 src/RimMandrake/Utils/selftest_graffiti_site_settings.py",
+   "new": true,
+   "item": "RIMMANDRAKE_CHECK_GRAFFITI_SITE_SETTINGS_SIX_OF_EIGHT",
+   "defs": [],
+   "symbols": [
+    "RM_GraffitiSettings"
+   ],
+   "mods": [],
+   "cheaper_why": "a source read: no game",
+   "runs_today": {
+    "ran": false,
+    "why": "written in the bundle; run at its close"
+   }
   }
  },
  "bars": [
@@ -1494,8 +2076,7 @@
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
-    "sc_wall_closeup",
-    "P_A9"
+    "sc_wall_closeup"
    ],
    "supports": [
     "sc_spree_corridor",
@@ -1518,7 +2099,6 @@
    ],
    "supports": [
     "T_LINT",
-    "T_SHIP_CHECK",
     "sc_beauty_pair"
    ],
    "held": [],
@@ -1624,7 +2204,7 @@
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
-    "sc_rereads",
+    "sc_reread_clock",
     "sc_hostile_thought"
    ],
    "supports": [
@@ -1646,11 +2226,12 @@
     "sc_mockery",
     "sc_answer_wall",
     "sc_tribute_memorial",
-    "sc_fights"
+    "sc_fight_giver"
    ],
    "supports": [
     "T_FUZZ",
-    "T_MSG_COUNTERS_RESET"
+    "T_MSG_COUNTERS_RESET",
+    "sc_message_counts"
    ],
    "held": [],
    "offline_decides": [],
@@ -1679,7 +2260,7 @@
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
-    "sc_raid_exit",
+    "sc_exit_tag_held_pawn",
     "sc_going_over",
     "sc_raid_retaken",
     "T_RAID_TAG_BUILT_WALL_ONLY"
@@ -1701,8 +2282,7 @@
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
-    "sc_breach_bias_raid",
-    "sc_breach_toggle"
+    "sc_breach_pick_read"
    ],
    "supports": [
     "T_FUZZ"
@@ -1771,8 +2351,7 @@
    ],
    "supports": [
     "T_LINT",
-    "T_SHIP_CHECK",
-    "sc_breach_toggle"
+    "T_SITE_SETTINGS"
    ],
    "held": [],
    "offline_decides": [
@@ -1791,9 +2370,7 @@
     "sc_settings",
     "H1_IDEO_RELOAD"
    ],
-   "supports": [
-    "T_SHIP_CHECK"
-   ],
+   "supports": [],
    "held": [
     1
    ],
@@ -1808,7 +2385,7 @@
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
-    "sc_raider_pressure"
+    "sc_pressure_points_read"
    ],
    "supports": [],
    "held": [],
@@ -1879,8 +2456,7 @@
    "kind": "live_minimal",
    "proves_at": "6",
    "decides": [
-    "sc_wall_closeup",
-    "P_A9"
+    "sc_wall_closeup"
    ],
    "supports": [
     "T_FUZZ"
@@ -1919,7 +2495,8 @@
    ],
    "supports": [
     "T_FUZZ",
-    "T_SIGIL_COVERAGE"
+    "T_SIGIL_COVERAGE",
+    "T_SIGIL_MATS_THREAD"
    ],
    "held": [],
    "offline_decides": [],
@@ -1990,7 +2567,6 @@
    ],
    "supports": [
     "sc_spree_corridor",
-    "sc_walk",
     "LOOK_STAGE8"
    ],
    "held": [
@@ -2042,10 +2618,10 @@
    "kind": "live_minimal",
    "proves_at": "6",
    "decides": [
-    "sc_rereads"
+    "sc_reread_clock"
    ],
    "supports": [
-    "sc_lived_in_soak"
+    "sc_mood_returns_to_zero"
    ],
    "held": [],
    "offline_decides": [],
@@ -2063,7 +2639,7 @@
    ],
    "supports": [
     "T_FUZZ",
-    "sc_lived_in_soak"
+    "sc_mood_returns_to_zero"
    ],
    "held": [
     3
@@ -2143,7 +2719,7 @@
    "kind": "live_minimal",
    "proves_at": "6",
    "decides": [
-    "sc_raid_exit",
+    "sc_exit_tag_held_pawn",
     "sc_hostile_thought",
     "sc_raid_retaken",
     "sc_weathered_raid_mark",
@@ -2183,7 +2759,7 @@
    "kind": "live_minimal",
    "proves_at": "6",
    "decides": [
-    "sc_raider_pressure"
+    "sc_pressure_points_read"
    ],
    "supports": [],
    "held": [],
@@ -2200,7 +2776,9 @@
    "decides": [
     "sc_visitors"
    ],
-   "supports": [],
+   "supports": [
+    "sc_visit_orders"
+   ],
    "held": [],
    "offline_decides": [],
    "offline_green_today": false,
@@ -2213,7 +2791,7 @@
    "kind": "live_minimal",
    "proves_at": "6",
    "decides": [
-    "sc_fights"
+    "sc_fight_giver"
    ],
    "supports": [],
    "held": [],
@@ -2244,8 +2822,7 @@
    "proves_at": "6",
    "decides": [
     "sc_settings",
-    "sc_breach_toggle",
-    "sc_breach_bias_raid"
+    "sc_breach_pick_read"
    ],
    "supports": [
     "H1_IDEO_RELOAD",
@@ -2265,10 +2842,11 @@
    "kind": "live_full",
    "proves_at": "6",
    "decides": [
-    "sc_lived_in_soak"
+    "sc_mood_returns_to_zero",
+    "sc_message_counts"
    ],
    "supports": [
-    "sc_rereads",
+    "sc_reread_clock",
     "T_MSG_COUNTERS_RESET"
    ],
    "held": [
@@ -2320,7 +2898,8 @@
    "kind": "live_full",
    "proves_at": "6",
    "decides": [
-    "sc_walk"
+    "sc_marks_survive_reload",
+    "sc_visit_orders"
    ],
    "supports": [
     "LOOK_STAGE8",

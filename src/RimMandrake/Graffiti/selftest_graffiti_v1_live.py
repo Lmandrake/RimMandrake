@@ -260,7 +260,7 @@ check({"SpreeRead", "CleanDone", "DesignateRead"} <= called, "the method scan is
 for m in sorted(called):
     check(re.search(r"public static string %s\(string args\)" % m, src), "probe method %s missing from RM_GraffitiProof.cs" % m)
 check(P.PROBE == "RimMandrake.Graffiti.RM_GraffitiProof" and "namespace RimMandrake.Graffiti" in src
-      and "public static class RM_GraffitiProof" in src, "PROBE type name does not match the C# class")
+      and re.search(r"public static (partial )?class RM_GraffitiProof\b", src), "PROBE type name does not match the C# class")
 csproj = open(os.path.join(HERE, "Source", "Graffiti.csproj"), encoding="utf-8").read()
 check('Compile Include="RM_GraffitiProof.cs"' in csproj, "RM_GraffitiProof.cs is not compiled")
 

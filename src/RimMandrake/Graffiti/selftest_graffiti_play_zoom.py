@@ -7,7 +7,7 @@ is too small"). `rimworld/screenshot_cell_rect` with no rootSize shoots at the C
 (g19/zt_0.txt); rootSize 7.35 gave 64.3 (g19/zt_7.35.txt). The bar asks for ~64 px per cell measured on the PNG
 (Graffiti_trial_plan.md 3.9). A HARNESS defect: the mod was never shown at the zoom it is judged at.
 
-S1  every validation.py screenshot inside a component that claims a judged bar passes ppc=PLAY_PPC (64 +/- 5%), except
+S1  every validation.py and scenes/*.py screenshot inside a component that claims a judged bar passes ppc=PLAY_PPC (64 +/- 5%), except
     spree_variety (44 cells wide, judged fine at the current zoom); red on the held code (no ppc anywhere).
 S2  play_zoom.shoot against a simulated camera (px per cell = 472.8 / rootSize, the live constant; screen 2304x985 px):
     a probe learns K, the shot is taken at rootSize K/64 and measures 64 px per cell.
@@ -101,7 +101,9 @@ def _judged_shots(path):
 
 def s1_validation():
     import validation as V
-    shots = _judged_shots(os.path.join(HERE, "validation.py"))
+    import glob
+    shots = [s for f in [os.path.join(HERE, "validation.py")] + sorted(glob.glob(os.path.join(HERE, "scenes", "*.py")))
+             for s in _judged_shots(f)]          # the scenes live in scenes/*.py since the 0.1.0 split
     judged = [s for s in shots if s[1] and "spree_variety" not in s[0]]
     bad = [s for s in judged if s[2] != "PLAY_PPC"]
     check("S1 every judged Graffiti shot passes ppc=PLAY_PPC (%d shots)" % len(judged), judged and not bad, bad)

@@ -1,0 +1,4 @@
+{
+ "what": "Graffiti 0.1.0 (bundle step 2): each live check's C# is in its test-table row's `reads`, as file::Type,members parts, not here. read_keys_plan.md measured why: in `exercises` the relation trusts the list alone and missed 40 to 160 relations in the replay; in `reads` it missed none. So `checks` is empty on purpose.",
+ "checks": {}
+}

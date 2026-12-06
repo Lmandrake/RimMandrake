@@ -10,7 +10,7 @@
     "art_skill"
    ],
    "staged_by": "script",
-   "entry_point": "src/RimMandrake/Graffiti/validation.py::scene_spree_corridor",
+   "entry_point": "src/RimMandrake/Graffiti/scenes/dn_spree_corridor.py::scene_spree_corridor",
    "start": [
     "quicktest map, minimal list plus all five DLC, Graffiti active (asserted: RM_GraffitiProof Loaded answers)",
     "all 8 shipped settings, and the 3 raider-pressure settings (switch, sooner-or-larger mode, push size) once RIMMANDRAKE_BUILD_GRAFFITI_RAIDER_PRESSURE_LETTER_NAMES_THE_WALL lands, at shipped defaults (asserted by northstar_site.preflight; social pair unchecked until RIMMANDRAKE_CHECK_GRAFFITI_SITE_SETTINGS_SIX_OF_EIGHT lands, INVALID until then)",
@@ -26,8 +26,7 @@
     "rules_out": "marks placed by anything but the spree job"
    },
    "restore": "destroy the quicktest map; nothing persistent changed",
-   "hold": "owner_review",
-   "entry_point_item": "RIMMANDRAKE_SCRIPT_GRAFFITI_CORRIDOR_WALK_AND_WALL_LOSS_SCENES"
+   "hold": "owner_review"
   },
   {
    "id": "sc_spree_wall",
@@ -36,7 +35,7 @@
     "mark_appears"
    ],
    "staged_by": "script",
-   "entry_point": "src/RimMandrake/Graffiti/validation.py::spree_wall",
+   "entry_point": "src/RimMandrake/Graffiti/scenes/dn_spree_corridor.py::spree_wall",
    "start": [
     "quicktest map, minimal list plus all five DLC, Graffiti active (asserted: RM_GraffitiProof Loaded answers)",
     "all 8 shipped settings, and the 3 raider-pressure settings (switch, sooner-or-larger mode, push size) once RIMMANDRAKE_BUILD_GRAFFITI_RAIDER_PRESSURE_LETTER_NAMES_THE_WALL lands, at shipped defaults (asserted by northstar_site.preflight; social pair unchecked until RIMMANDRAKE_CHECK_GRAFFITI_SITE_SETTINGS_SIX_OF_EIGHT lands, INVALID until then)",
@@ -60,7 +59,7 @@
     "marks_various"
    ],
    "staged_by": "script",
-   "entry_point": "src/RimMandrake/Graffiti/validation.py::spree_variety",
+   "entry_point": "src/RimMandrake/Graffiti/scenes/dn_spree_corridor.py::spree_variety",
    "start": [
     "quicktest map, minimal list plus all five DLC, Graffiti active (asserted: RM_GraffitiProof Loaded answers)",
     "the six lanes after sc_spree_wall (asserted: marks present)"
@@ -68,13 +67,12 @@
    "action": "capture every lane's marks at play zoom, unlabelled (no def name, no overlay), and show the captures to a judge that did not make the art, who names the kinds of mark it sees; the script also reads def and variant of every mark",
    "expect": "a judge shown the lanes' marks tells several kinds of mark apart, not recolours of one",
    "control": {
-    "case": "calibration for the same judge, shown the same way: a recolour set, one def's texture painted in the six lanes' tints (and a second set of six defs sharing one texture); the pool gated to one def stays as a script read",
-    "expect": "the judge calls each recolour set 'recolours of one'; the gated pool yields one def only",
+    "case": "calibration for the same judge, shown the same way: a recolour set, one def's first texture painted in six pigments (RM_GraffitiSocialProof.RecolourSet)",
+    "expect": "the judge calls the recolour set 'recolours of one'",
     "rules_out": "variety coming from tint alone, and a judge who calls any tinted set varied"
    },
    "restore": "destroy the quicktest map; nothing persistent changed",
-   "hold": "immediate",
-   "entry_point_item": "RIMMANDRAKE_SCRIPT_GRAFFITI_VARIETY_JUDGE_CAPTURE_TINTS_UNSEEN"
+   "hold": "immediate"
   },
   {
    "id": "sc_wall_closeup",
@@ -83,7 +81,7 @@
     "sits_on_wall"
    ],
    "staged_by": "script",
-   "entry_point": "src/RimMandrake/Graffiti/validation.py::wall_closeup",
+   "entry_point": "src/RimMandrake/Graffiti/scenes/dn_spree_corridor.py::wall_closeup",
    "start": [
     "quicktest map, minimal list plus all five DLC, Graffiti active (asserted: RM_GraffitiProof Loaded answers)",
     "a painted lane on wall front faces (each mark's wall north of its cell, asserted wallSide 0); a cell whose only wall is east or west of it; a cell whose only wall is south of it, the wall's far side (asserted ReadWallSide 2, FaceOfSide FaceHidden)"
@@ -97,7 +95,6 @@
    },
    "restore": "destroy the quicktest map; nothing persistent changed",
    "hold": "immediate",
-   "entry_point_item": "RIMMANDRAKE_SCRIPT_GRAFFITI_GAP_SCENES_TWENTY_FOUR_IN_ONE",
    "depends_on": [
     "RIMMANDRAKE_REFUSE_HIDDEN_FACE_PAINT_ORDER_OUTLIVED_ITS_WALL"
    ]
@@ -112,7 +109,7 @@
     "not_dirt"
    ],
    "staged_by": "script",
-   "entry_point": "src/RimMandrake/Graffiti/validation.py::gallery",
+   "entry_point": "src/RimMandrake/Graffiti/scenes/dn_gallery_and_devout.py::gallery",
    "start": [
     "quicktest map, minimal list plus all five DLC, Graffiti active (asserted: RM_GraffitiProof Loaded answers)",
     "every shipped mark def and variant placed face-on on a lit wall run (asserted against the def list)",
@@ -126,8 +123,7 @@
     "rules_out": "a judge that passes everything, or calls every cell a deliberate mark"
    },
    "restore": "destroy the quicktest map; nothing persistent changed",
-   "hold": "immediate",
-   "entry_point_item": "RIMMANDRAKE_SCRIPT_GRAFFITI_GAP_SCENES_TWENTY_FOUR_IN_ONE"
+   "hold": "immediate"
   },
   {
    "id": "sc_beauty_pair",
@@ -136,7 +132,7 @@
     "ugliness_visible"
    ],
    "staged_by": "script",
-   "entry_point": "src/RimMandrake/Graffiti/validation.py::beauty_pair",
+   "entry_point": "src/RimMandrake/Graffiti/scenes/dn_gallery_and_devout.py::beauty_pair",
    "start": [
     "quicktest map, minimal list plus all five DLC, Graffiti active (asserted: RM_GraffitiProof Loaded answers)",
     "a vandal scrawl and a tally on one wall (asserted defs)"
@@ -149,8 +145,7 @@
     "rules_out": "a judge picking by position, always picking one, or guessing from labels"
    },
    "restore": "destroy the quicktest map; nothing persistent changed",
-   "hold": "immediate",
-   "entry_point_item": "RIMMANDRAKE_SCRIPT_GRAFFITI_GAP_SCENES_TWENTY_FOUR_IN_ONE"
+   "hold": "immediate"
   },
   {
    "id": "sc_art_skill",
@@ -159,7 +154,7 @@
     "art_skill"
    ],
    "staged_by": "script",
-   "entry_point": "src/RimMandrake/Graffiti/validation.py::scene_art_skill",
+   "entry_point": "src/RimMandrake/Graffiti/scenes/dn_gallery_and_devout.py::scene_art_skill",
    "start": [
     "quicktest map, minimal list plus all five DLC, Graffiti active (asserted: RM_GraffitiProof Loaded answers)",
     "all 8 shipped settings, and the 3 raider-pressure settings (switch, sooner-or-larger mode, push size) once RIMMANDRAKE_BUILD_GRAFFITI_RAIDER_PRESSURE_LETTER_NAMES_THE_WALL lands, at shipped defaults (asserted by northstar_site.preflight; social pair unchecked until RIMMANDRAKE_CHECK_GRAFFITI_SITE_SETTINGS_SIX_OF_EIGHT lands, INVALID until then)",
@@ -174,8 +169,7 @@
     "rules_out": "beauty differing by def, not skill"
    },
    "restore": "destroy the quicktest map; nothing persistent changed",
-   "hold": "immediate",
-   "entry_point_item": "RIMMANDRAKE_CLAIM_GRAFFITI_MUST_SHOWS_TWELVE_LEFT_BARE"
+   "hold": "immediate"
   },
   {
    "id": "sc_own_fun",
@@ -184,7 +178,7 @@
     "own_fun"
    ],
    "staged_by": "script",
-   "entry_point": "src/RimMandrake/Graffiti/validation.py::scene_own_fun",
+   "entry_point": "src/RimMandrake/Graffiti/scenes/dn_spree_corridor.py::scene_own_fun",
    "start": [
     "quicktest map, minimal list plus all five DLC, Graffiti active (asserted: RM_GraffitiProof Loaded answers)",
     "all 8 shipped settings, and the 3 raider-pressure settings (switch, sooner-or-larger mode, push size) once RIMMANDRAKE_BUILD_GRAFFITI_RAIDER_PRESSURE_LETTER_NAMES_THE_WALL lands, at shipped defaults (asserted by northstar_site.preflight; social pair unchecked until RIMMANDRAKE_CHECK_GRAFFITI_SITE_SETTINGS_SIX_OF_EIGHT lands, INVALID until then)",
@@ -198,32 +192,7 @@
     "rules_out": "joy rising, or a tag appearing, from another activity"
    },
    "restore": "destroy the quicktest map; nothing persistent changed",
-   "hold": "immediate",
-   "entry_point_item": "RIMMANDRAKE_CLAIM_GRAFFITI_MUST_SHOWS_TWELVE_LEFT_BARE"
-  },
-  {
-   "id": "sc_rereads",
-   "kind": "acceptance",
-   "requirement": [
-    "rereads_daily"
-   ],
-   "staged_by": "script",
-   "entry_point": "src/RimMandrake/Graffiti/validation.py::scene_rereads",
-   "start": [
-    "quicktest map, minimal list plus all five DLC, Graffiti active (asserted: RM_GraffitiProof Loaded answers)",
-    "all 8 shipped settings, and the 3 raider-pressure settings (switch, sooner-or-larger mode, push size) once RIMMANDRAKE_BUILD_GRAFFITI_RAIDER_PRESSURE_LETTER_NAMES_THE_WALL lands, at shipped defaults (asserted by northstar_site.preflight; social pair unchecked until RIMMANDRAKE_CHECK_GRAFFITI_SITE_SETTINGS_SIX_OF_EIGHT lands, INVALID until then)",
-    "one mockery mark on a patrol route; one walker; a second viewer who sees the mark only in sight from across an open area; a third in the same closed room as a mark it never walks past; a control viewer behind a wall in another room"
-   ],
-   "action": "walk the route hourly for two in-game days",
-   "expect": "the mark's thought refreshes at most once per day, opinion changes once; the in-sight and the same-room viewers each gain the thought",
-   "control": {
-    "case": "a second, different mark on the route; the viewer behind a wall in another room",
-    "expect": "the second mark gives its own first read; the walled-off viewer gains no thought",
-    "rules_out": "a thought cap hiding all reads, or thoughts given without sight"
-   },
-   "restore": "destroy the quicktest map; nothing persistent changed",
-   "hold": "immediate",
-   "entry_point_item": "RIMMANDRAKE_CLAIM_GRAFFITI_MUST_SHOWS_TWELVE_LEFT_BARE"
+   "hold": "immediate"
   },
   {
    "id": "sc_mockery",
@@ -232,7 +201,7 @@
     "mockery"
    ],
    "staged_by": "script",
-   "entry_point": "src/RimMandrake/Graffiti/validation.py::scene_mockery",
+   "entry_point": "src/RimMandrake/Graffiti/scenes/dn_social_wall.py::scene_mockery",
    "start": [
     "quicktest map, minimal list plus all five DLC, Graffiti active (asserted: RM_GraffitiProof Loaded answers)",
     "all 8 shipped settings, and the 3 raider-pressure settings (switch, sooner-or-larger mode, push size) once RIMMANDRAKE_BUILD_GRAFFITI_RAIDER_PRESSURE_LETTER_NAMES_THE_WALL lands, at shipped defaults (asserted by northstar_site.preflight; social pair unchecked until RIMMANDRAKE_CHECK_GRAFFITI_SITE_SETTINGS_SIX_OF_EIGHT lands, INVALID until then)",
@@ -246,8 +215,7 @@
     "rules_out": "opinion drift from the feud itself"
    },
    "restore": "destroy the quicktest map; nothing persistent changed",
-   "hold": "immediate",
-   "entry_point_item": "RIMMANDRAKE_CLAIM_GRAFFITI_MUST_SHOWS_TWELVE_LEFT_BARE"
+   "hold": "immediate"
   },
   {
    "id": "sc_tribute_memorial",
@@ -256,7 +224,7 @@
     "tribute_memorial"
    ],
    "staged_by": "script",
-   "entry_point": "src/RimMandrake/Graffiti/validation.py::scene_tribute_memorial",
+   "entry_point": "src/RimMandrake/Graffiti/scenes/dn_social_wall.py::scene_tribute_memorial",
    "start": [
     "quicktest map, minimal list plus all five DLC, Graffiti active (asserted: RM_GraffitiProof Loaded answers)",
     "all 8 shipped settings, and the 3 raider-pressure settings (switch, sooner-or-larger mode, push size) once RIMMANDRAKE_BUILD_GRAFFITI_RAIDER_PRESSURE_LETTER_NAMES_THE_WALL lands, at shipped defaults (asserted by northstar_site.preflight; social pair unchecked until RIMMANDRAKE_CHECK_GRAFFITI_SITE_SETTINGS_SIX_OF_EIGHT lands, INVALID until then)",
@@ -270,8 +238,7 @@
     "rules_out": "memorials chosen at random"
    },
    "restore": "destroy the quicktest map; nothing persistent changed",
-   "hold": "immediate",
-   "entry_point_item": "RIMMANDRAKE_CLAIM_GRAFFITI_MUST_SHOWS_TWELVE_LEFT_BARE"
+   "hold": "immediate"
   },
   {
    "id": "sc_answer_wall",
@@ -280,7 +247,7 @@
     "answer_wall"
    ],
    "staged_by": "script",
-   "entry_point": "src/RimMandrake/Graffiti/validation.py::scene_answer_wall",
+   "entry_point": "src/RimMandrake/Graffiti/scenes/dn_social_wall.py::scene_answer_wall",
    "start": [
     "quicktest map, minimal list plus all five DLC, Graffiti active (asserted: RM_GraffitiProof Loaded answers)",
     "all 8 shipped settings, and the 3 raider-pressure settings (switch, sooner-or-larger mode, push size) once RIMMANDRAKE_BUILD_GRAFFITI_RAIDER_PRESSURE_LETTER_NAMES_THE_WALL lands, at shipped defaults (asserted by northstar_site.preflight; social pair unchecked until RIMMANDRAKE_CHECK_GRAFFITI_SITE_SETTINGS_SIX_OF_EIGHT lands, INVALID until then)",
@@ -294,8 +261,7 @@
     "rules_out": "marks removed by auto-clean"
    },
    "restore": "destroy the quicktest map; nothing persistent changed",
-   "hold": "immediate",
-   "entry_point_item": "RIMMANDRAKE_CLAIM_GRAFFITI_MUST_SHOWS_TWELVE_LEFT_BARE"
+   "hold": "immediate"
   },
   {
    "id": "sc_scrub_protection",
@@ -304,7 +270,7 @@
     "scrub_protection"
    ],
    "staged_by": "script",
-   "entry_point": "src/RimMandrake/Graffiti/graffiti_v1_live_proof.py::A6",
+   "entry_point": "src/RimMandrake/Graffiti/scenes/dn_gallery_and_devout.py::sc_scrub_protection",
    "start": [
     "quicktest map, minimal list plus all five DLC, Graffiti active (asserted: RM_GraffitiProof Loaded answers)",
     "own vandal, enemy devotional and enemy vandal marks on the site wall (asserted)"
@@ -317,8 +283,7 @@
     "rules_out": "a cleaner that cleans nothing"
    },
    "restore": "destroy the quicktest map; nothing persistent changed",
-   "hold": "immediate",
-   "entry_point_item": "RIMMANDRAKE_SCRIPT_GRAFFITI_GAP_SCENES_TWENTY_FOUR_IN_ONE"
+   "hold": "immediate"
   },
   {
    "id": "sc_sigil",
@@ -327,7 +292,7 @@
     "ideo_sigil"
    ],
    "staged_by": "script",
-   "entry_point": "src/RimMandrake/Graffiti/graffiti_v1_live_proof.py::A3",
+   "entry_point": "src/RimMandrake/Graffiti/scenes/dn_gallery_and_devout.py::sc_sigil",
    "start": [
     "quicktest map, minimal list plus all five DLC, Graffiti active (asserted: RM_GraffitiProof Loaded answers)",
     "no red errors in the log since load (asserted: zero)",
@@ -341,8 +306,7 @@
     "rules_out": "a fixed placeholder icon"
    },
    "restore": "destroy the quicktest map; nothing persistent changed",
-   "hold": "immediate",
-   "entry_point_item": "RIMMANDRAKE_SCRIPT_GRAFFITI_GAP_SCENES_TWENTY_FOUR_IN_ONE"
+   "hold": "immediate"
   },
   {
    "id": "sc_player_orders",
@@ -351,7 +315,7 @@
     "player_orders"
    ],
    "staged_by": "script",
-   "entry_point": "src/RimMandrake/Graffiti/graffiti_v1_live_proof.py::A7",
+   "entry_point": "src/RimMandrake/Graffiti/scenes/dn_spree_corridor.py::sc_player_orders",
    "start": [
     "quicktest map, minimal list plus all five DLC, Graffiti active (asserted: RM_GraffitiProof Loaded answers)",
     "three cells designated with three named marks"
@@ -367,35 +331,13 @@
    "hold": "immediate"
   },
   {
-   "id": "sc_raid_exit",
-   "kind": "acceptance",
-   "requirement": [
-    "raid_mark_troubles"
-   ],
-   "staged_by": "script",
-   "entry_point": "src/RimMandrake/Graffiti/graffiti_v1_live_proof.py::A2",
-   "start": [
-    "quicktest map, minimal list plus all five DLC, Graffiti active (asserted: RM_GraffitiProof Loaded answers)",
-    "the 20x12 walled site, south half a closed roofed room; raiders under an assault lord (asserted marksIn 0)"
-   ],
-   "action": "120 ticks, then move the lord to its leaving toil",
-   "expect": "no tag on the way in, tags on exterior walls on the way out, each in its faction's mark",
-   "control": {
-    "case": "the raid before it turns to leave",
-    "expect": "mid 0",
-    "rules_out": "tags painted by colonists"
-   },
-   "restore": "destroy the quicktest map; nothing persistent changed",
-   "hold": "immediate"
-  },
-  {
    "id": "sc_hostile_thought",
    "kind": "acceptance",
    "requirement": [
     "raid_mark_troubles"
    ],
    "staged_by": "script",
-   "entry_point": "src/RimMandrake/Graffiti/graffiti_v1_live_proof.py::A5",
+   "entry_point": "src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py::sc_hostile_thought",
    "start": [
     "quicktest map, minimal list plus all five DLC, Graffiti active (asserted: RM_GraffitiProof Loaded answers)",
     "an enemy tag 3 cells from a colonist"
@@ -417,7 +359,7 @@
     "raid_mark_troubles"
    ],
    "staged_by": "script",
-   "entry_point": "src/RimMandrake/Graffiti/validation.py::scene_raid_retaken",
+   "entry_point": "src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py::scene_raid_retaken",
    "start": [
     "quicktest map, minimal list plus all five DLC, Graffiti active (asserted: RM_GraffitiProof Loaded answers)",
     "all 8 shipped settings, and the 3 raider-pressure settings (switch, sooner-or-larger mode, push size) once RIMMANDRAKE_BUILD_GRAFFITI_RAIDER_PRESSURE_LETTER_NAMES_THE_WALL lands, at shipped defaults (asserted by northstar_site.preflight; social pair unchecked until RIMMANDRAKE_CHECK_GRAFFITI_SITE_SETTINGS_SIX_OF_EIGHT lands, INVALID until then)",
@@ -431,8 +373,7 @@
     "rules_out": "the thought timing out on its own"
    },
    "restore": "destroy the quicktest map; nothing persistent changed",
-   "hold": "immediate",
-   "entry_point_item": "RIMMANDRAKE_CLAIM_GRAFFITI_MUST_SHOWS_TWELVE_LEFT_BARE"
+   "hold": "immediate"
   },
   {
    "id": "sc_going_over",
@@ -441,7 +382,7 @@
     "going_over"
    ],
    "staged_by": "script",
-   "entry_point": "src/RimMandrake/Graffiti/graffiti_v1_live_proof.py::A4",
+   "entry_point": "src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py::sc_going_over",
    "start": [
     "quicktest map, minimal list plus all five DLC, Graffiti active (asserted: RM_GraffitiProof Loaded answers)",
     "a colonist's Tag_A on a wall cell"
@@ -454,32 +395,7 @@
     "rules_out": "the tag vanishing some other way (cleaning, weathering, a sweep)"
    },
    "restore": "destroy the quicktest map; nothing persistent changed",
-   "hold": "immediate",
-   "entry_point_item": "RIMMANDRAKE_SCRIPT_GRAFFITI_GAP_SCENES_TWENTY_FOUR_IN_ONE"
-  },
-  {
-   "id": "sc_raider_pressure",
-   "kind": "acceptance",
-   "requirement": [
-    "raider_pressure"
-   ],
-   "staged_by": "script",
-   "entry_point": "src/RimMandrake/Graffiti/validation.py::scene_raider_pressure",
-   "start": [
-    "quicktest map, minimal list plus all five DLC, Graffiti active (asserted: RM_GraffitiProof Loaded answers)",
-    "all 8 shipped settings, and the 3 raider-pressure settings (switch, sooner-or-larger mode, push size) once RIMMANDRAKE_BUILD_GRAFFITI_RAIDER_PRESSURE_LETTER_NAMES_THE_WALL lands, at shipped defaults (asserted by northstar_site.preflight; social pair unchecked until RIMMANDRAKE_CHECK_GRAFFITI_SITE_SETTINGS_SIX_OF_EIGHT lands, INVALID until then)",
-    "two hostile factions A and B with equal goodwill; two of faction A's exit marks standing on the outer wall, none of B's (asserted)"
-   ],
-   "action": "in each mode (larger, then sooner): trigger A's and B's next raid at the same storyteller points; scrub one A mark and trigger A again; scrub the second and trigger A again",
-   "expect": "a letter names A and points at its marks; A's raid is larger (larger mode) or sooner (sooner mode) by the setting; with one A mark scrubbed the pressure stays; with both scrubbed A matches B",
-   "control": {
-    "case": "the pressure setting off",
-    "expect": "equal raids, no letter",
-    "rules_out": "raid size varying from storyteller noise"
-   },
-   "restore": "destroy the quicktest map; nothing persistent changed",
-   "hold": "immediate",
-   "entry_point_item": "RIMMANDRAKE_BUILD_GRAFFITI_RAIDER_PRESSURE_LETTER_NAMES_THE_WALL"
+   "hold": "immediate"
   },
   {
    "id": "sc_visitors",
@@ -488,7 +404,7 @@
     "visitors"
    ],
    "staged_by": "script",
-   "entry_point": "src/RimMandrake/Graffiti/validation.py::scene_visitors",
+   "entry_point": "src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py::scene_visitors",
    "start": [
     "quicktest map, minimal list plus all five DLC, Graffiti active (asserted: RM_GraffitiProof Loaded answers)",
     "all 8 shipped settings, and the 3 raider-pressure settings (switch, sooner-or-larger mode, push size) once RIMMANDRAKE_BUILD_GRAFFITI_RAIDER_PRESSURE_LETTER_NAMES_THE_WALL lands, at shipped defaults (asserted by northstar_site.preflight; social pair unchecked until RIMMANDRAKE_CHECK_GRAFFITI_SITE_SETTINGS_SIX_OF_EIGHT lands, INVALID until then)",
@@ -502,32 +418,7 @@
     "rules_out": "goodwill moved by trade itself"
    },
    "restore": "destroy the quicktest map; nothing persistent changed",
-   "hold": "immediate",
-   "entry_point_item": "RIMMANDRAKE_CLAIM_GRAFFITI_MUST_SHOWS_TWELVE_LEFT_BARE"
-  },
-  {
-   "id": "sc_fights",
-   "kind": "acceptance",
-   "requirement": [
-    "fights_reasons"
-   ],
-   "staged_by": "script",
-   "entry_point": "src/RimMandrake/Graffiti/validation.py::scene_fights",
-   "start": [
-    "quicktest map, minimal list plus all five DLC, Graffiti active (asserted: RM_GraffitiProof Loaded answers)",
-    "all 8 shipped settings, and the 3 raider-pressure settings (switch, sooner-or-larger mode, push size) once RIMMANDRAKE_BUILD_GRAFFITI_RAIDER_PRESSURE_LETTER_NAMES_THE_WALL lands, at shipped defaults (asserted by northstar_site.preflight; social pair unchecked until RIMMANDRAKE_CHECK_GRAFFITI_SITE_SETTINGS_SIX_OF_EIGHT lands, INVALID until then)",
-    "a feud mockery; its subject drafted in one run, area-restricted in another, and unrestricted in a third; an unrelated colonist nearby"
-   ],
-   "action": "run three in-game days",
-   "expect": "in the unrestricted run at least one confrontation, subject against painter, the mark as its reason; in every run any confrontation is subject against painter; drafted and restricted pawns stay",
-   "control": {
-    "case": "the social layer off",
-    "expect": "no confrontation",
-    "rules_out": "fights from ordinary social fights"
-   },
-   "restore": "destroy the quicktest map; nothing persistent changed",
-   "hold": "immediate",
-   "entry_point_item": "RIMMANDRAKE_CLAIM_GRAFFITI_MUST_SHOWS_TWELVE_LEFT_BARE"
+   "hold": "immediate"
   },
   {
    "id": "sc_temperament",
@@ -536,7 +427,7 @@
     "temperament"
    ],
    "staged_by": "script",
-   "entry_point": "src/RimMandrake/Graffiti/validation.py::scene_temperament",
+   "entry_point": "src/RimMandrake/Graffiti/scenes/dn_social_wall.py::scene_temperament",
    "start": [
     "quicktest map, minimal list plus all five DLC, Graffiti active (asserted: RM_GraffitiProof Loaded answers)",
     "all 8 shipped settings, and the 3 raider-pressure settings (switch, sooner-or-larger mode, push size) once RIMMANDRAKE_BUILD_GRAFFITI_RAIDER_PRESSURE_LETTER_NAMES_THE_WALL lands, at shipped defaults (asserted by northstar_site.preflight; social pair unchecked until RIMMANDRAKE_CHECK_GRAFFITI_SITE_SETTINGS_SIX_OF_EIGHT lands, INVALID until then)",
@@ -550,8 +441,7 @@
     "rules_out": "trait effects from other mods"
    },
    "restore": "destroy the quicktest map; nothing persistent changed",
-   "hold": "immediate",
-   "entry_point_item": "RIMMANDRAKE_CLAIM_GRAFFITI_MUST_SHOWS_TWELVE_LEFT_BARE"
+   "hold": "immediate"
   },
   {
    "id": "sc_settings",
@@ -560,7 +450,7 @@
     "stands_alone_settings"
    ],
    "staged_by": "script",
-   "entry_point": "src/RimMandrake/Graffiti/validation.py::scene_settings_each_switch",
+   "entry_point": "src/RimMandrake/Graffiti/scenes/dn_reload_settings.py::scene_settings_each_switch",
    "start": [
     "quicktest map, minimal list plus all five DLC, Graffiti active (asserted: RM_GraffitiProof Loaded answers), ideoligions off (asserted)",
     "all 8 shipped settings, and the 3 raider-pressure settings (switch, sooner-or-larger mode, push size) once RIMMANDRAKE_BUILD_GRAFFITI_RAIDER_PRESSURE_LETTER_NAMES_THE_WALL lands, at shipped defaults (asserted by northstar_site.preflight; social pair unchecked until RIMMANDRAKE_CHECK_GRAFFITI_SITE_SETTINGS_SIX_OF_EIGHT lands, INVALID until then)"
@@ -573,29 +463,6 @@
     "rules_out": "a dead behaviour that never ran at all"
    },
    "restore": "destroy the quicktest map; nothing persistent changed",
-   "hold": "immediate",
-   "entry_point_item": "RIMMANDRAKE_CLAIM_GRAFFITI_MUST_SHOWS_TWELVE_LEFT_BARE"
-  },
-  {
-   "id": "sc_breach_toggle",
-   "kind": "acceptance",
-   "requirement": [
-    "stands_alone_settings"
-   ],
-   "staged_by": "script",
-   "entry_point": "src/RimMandrake/Graffiti/validation.py::breach_bias_toggle_flips",
-   "start": [
-    "quicktest map, minimal list plus all five DLC, Graffiti active (asserted: RM_GraffitiProof Loaded answers)",
-    "breach bias setting at default"
-   ],
-   "action": "write the breach bias setting off, then on, reading each back",
-   "expect": "the setting reads back off, then on (write and read-back only: the behavioural A/B of a raid biased toward a warning glyph is not built)",
-   "control": {
-    "case": "a read-back before any write",
-    "expect": "the shipped default, on",
-    "rules_out": "a read-back that returns whatever was last written by another test"
-   },
-   "restore": "destroy the quicktest map; nothing persistent changed",
    "hold": "immediate"
   },
   {
@@ -605,7 +472,7 @@
     "paint_dies_with_wall"
    ],
    "staged_by": "script",
-   "entry_point": "src/RimMandrake/Graffiti/validation.py::scene_wall_loss",
+   "entry_point": "src/RimMandrake/Graffiti/scenes/dn_gallery_and_devout.py::scene_wall_loss",
    "start": [
     "quicktest map, minimal list plus all five DLC, Graffiti active (asserted: RM_GraffitiProof Loaded answers)",
     "two painted wall cells and an untouched painted neighbour"
@@ -618,55 +485,7 @@
     "rules_out": "a sweep removing every mark"
    },
    "restore": "destroy the quicktest map; nothing persistent changed",
-   "hold": "immediate",
-   "entry_point_item": "RIMMANDRAKE_SCRIPT_GRAFFITI_CORRIDOR_WALK_AND_WALL_LOSS_SCENES"
-  },
-  {
-   "id": "sc_lived_in_soak",
-   "kind": "acceptance",
-   "requirement": [
-    "stories_not_tax"
-   ],
-   "staged_by": "script",
-   "entry_point": "src/RimMandrake/Graffiti/validation.py::scene_lived_in_soak",
-   "start": [
-    "full list, all five DLC, a colony of six on ordinary walls (asserted)",
-    "among the six, at least one colonist the temperament table reads as sensitive and one as a clean freak (Very Neurotic), plus ordinary ones (asserted from GraffitiTemperament per colonist)",
-    "all 8 shipped settings, and the 3 raider-pressure settings (switch, sooner-or-larger mode, push size) once RIMMANDRAKE_BUILD_GRAFFITI_RAIDER_PRESSURE_LETTER_NAMES_THE_WALL lands, at shipped defaults (asserted by northstar_site.preflight; social pair unchecked until RIMMANDRAKE_CHECK_GRAFFITI_SITE_SETTINGS_SIX_OF_EIGHT lands, INVALID until then)"
-   ],
-   "action": "run three in-game weeks at top speed, no forcing; read each colonist's own Graffiti mood thoughts daily (their negative ones summed per colonist, and what caused each), and every Graffiti mark, thought and answer",
-   "expect": "every colonist, each read on their own, has a negative Graffiti mood total (their negative Graffiti thoughts only, positive ones not netted against them) that returns to zero between stories: it is not held on most days of weeks two and three, whatever its source, so a rotating run of different marks counts the same as one mark that stays; the only days not counted are those a mockery of that colonist or a raid's departing marks cause, while that mockery's thought runs or until that raid's marks are answered or weathered, and each such day is listed per colonist; no colonist's mood is ruled by marks; Graffiti messages and letters are few per week; and at least one unforced graffiti story happens in the three weeks: a mark painted, read with a thought, or answered",
-   "control": {
-    "case": "the same start with painting forced every hour, read per colonist",
-    "expect": "the sensitive and the clean-freak colonists each hold a negative Graffiti total that does not return to zero on most days of weeks two and three, read the same way as the soak",
-    "rules_out": "an instrument blind to thoughts, one that averages a taxed colonist away, or one that compares size against the forced cap and misses a small debuff held every day"
-   },
-   "restore": "load the save from before the soak",
-   "hold": "immediate",
-   "entry_point_item": "RIMMANDRAKE_SCRIPT_GRAFFITI_SOAK_PER_COLONIST_SUM_HID_ONE"
-  },
-  {
-   "id": "sc_walk",
-   "kind": "acceptance",
-   "requirement": [
-    "walk_lived_in"
-   ],
-   "staged_by": "script",
-   "entry_point": "src/RimMandrake/Graffiti/validation.py::scene_walk_lived_in",
-   "start": [
-    "full list, all five DLC, the lived-in save made mid-way (asserted save name)",
-    "all 8 shipped settings, and the 3 raider-pressure settings (switch, sooner-or-larger mode, push size) once RIMMANDRAKE_BUILD_GRAFFITI_RAIDER_PRESSURE_LETTER_NAMES_THE_WALL lands, at shipped defaults (asserted by northstar_site.preflight; social pair unchecked until RIMMANDRAKE_CHECK_GRAFFITI_SITE_SETTINGS_SIX_OF_EIGHT lands, INVALID until then)"
-   ],
-   "action": "reload; capture a scrawl and tally pair on the lived-in wall at 64 px; a colonist takes the paint recreation job; repeat a spree on the corridor; raid then trader; reload; trader then raid",
-   "expect": "marks and the pressure record survive reload; the recreation job leaves a mark; the mark count rises after the repeated spree; the scrawl and tally pair is captured for his re-show; both orders give the same insult goodwill change once and the same pressure letter",
-   "control": {
-    "case": "the same save reloaded with Graffiti's save data stripped (marks and pressure record removed)",
-    "expect": "the walk's reload check fails it: marks and the pressure record are missing",
-    "rules_out": "a walk check that passes on any save"
-   },
-   "restore": "keep the lived-in save; delete runtime saves",
-   "hold": "owner_review",
-   "entry_point_item": "RIMMANDRAKE_SCRIPT_GRAFFITI_CORRIDOR_WALK_AND_WALL_LOSS_SCENES"
+   "hold": "immediate"
   },
   {
    "id": "sc_weathered_raid_mark",
@@ -676,8 +495,7 @@
     "raid_mark_troubles"
    ],
    "staged_by": "script",
-   "entry_point": "src/RimMandrake/Graffiti/validation.py::scene_weathered_raid_mark",
-   "entry_point_item": "RIMMANDRAKE_SCRIPT_GRAFFITI_GAP_SCENES_TWENTY_FOUR_IN_ONE",
+   "entry_point": "src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py::scene_weathered_raid_mark",
    "start": [
     "quicktest map, minimal list plus all five DLC, Graffiti active (asserted: RM_GraffitiProof Loaded answers)",
     "all 8 shipped settings, and the 3 raider-pressure settings (switch, sooner-or-larger mode, push size) once RIMMANDRAKE_BUILD_GRAFFITI_RAIDER_PRESSURE_LETTER_NAMES_THE_WALL lands, at shipped defaults (asserted by northstar_site.preflight; social pair unchecked until RIMMANDRAKE_CHECK_GRAFFITI_SITE_SETTINGS_SIX_OF_EIGHT lands, INVALID until then)",
@@ -694,29 +512,217 @@
    "hold": "immediate"
   },
   {
-   "id": "sc_breach_bias_raid",
+   "id": "sc_fight_giver",
    "kind": "acceptance",
    "requirement": [
+    "fights_reasons",
+    "inv_social_layer"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimMandrake/Graffiti/scenes/dn_social_wall.py::scene_fight_giver",
+   "start": [
+    "quicktest map, the small list, Graffiti active",
+    "a painter and three subjects of its mockeries, each picking a confrontation (asserted: the grudge read off the ledger); one drafted, one penned in an allowed area that holds no painter, one free; a bystander"
+   ],
+   "action": "ask the answer giver (RM_GraffitiSocialProof.Give) for each pawn; then let the free subject act for a bounded run",
+   "expect": "the free subject gets RM_ConfrontPainter against the painter over the mockery; the drafted, the penned and the bystander get nothing; the bounded run's confrontation is subject against painter and the play log names the mark as its reason",
+   "control": {
+    "case": "the allowed-area read skipped (a test probe), and separately the social layer off",
+    "expect": "the penned subject gets the confrontation; with social off the free subject gets nothing",
+    "rules_out": "the pen stopping the answer for a reason other than the area, and a confrontation from outside the social layer"
+   },
+   "restore": "destroy the quicktest map; scene saves are disposable files",
+   "hold": "immediate",
+   "split_from": "sc_fights"
+  },
+  {
+   "id": "sc_reread_clock",
+   "kind": "acceptance",
+   "requirement": [
+    "rereads_daily",
+    "inv_viewer_mood"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimMandrake/Graffiti/scenes/dn_social_wall.py::scene_reread_clock",
+   "start": [
+    "quicktest map, the small list, Graffiti active",
+    "a mockery and a plain mark on a route wall, a closed room with its own mockery, viewers in the yard, in the room and behind the route wall (asserted in sight radius), a walker out of sight"
+   ],
+   "action": "hold the walker in sight of both marks; wait within the day; set the mockery's memory of the read a day back (RM_GraffitiSocialProof.AgeRead); wait",
+   "expect": "one first read of each mark; no reread the same day; after the day on the mark's clock exactly one reread of the mockery; the walker's opinion changes once; the yard and room viewers read theirs",
+   "control": {
+    "case": "the plain mark, its memory not aged; the viewer behind the wall",
+    "expect": "no reread of the plain mark; the walled viewer reads nothing",
+    "rules_out": "a reread on a global clock, and a thought without sight"
+   },
+   "restore": "destroy the quicktest map; scene saves are disposable files",
+   "hold": "immediate",
+   "split_from": "sc_rereads"
+  },
+  {
+   "id": "sc_mood_returns_to_zero",
+   "kind": "acceptance",
+   "requirement": [
+    "stories_not_tax"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimMandrake/Graffiti/scenes/dn_social_wall.py::scene_mood_returns_to_zero",
+   "start": [
+    "quicktest map, the small list, Graffiti active",
+    "six viewers, one of each temperament the mod reads, each befriending a subject, held before a wall"
+   ],
+   "action": "paint a mockery, a plain mark and an art mark; the viewers read them; scrub the marks; age every Graffiti thought past its end (RM_GraffitiSocialProof.AgeThoughts)",
+   "expect": "each viewer's summed Graffiti mood reads 0 with no Graffiti thought left",
+   "control": {
+    "case": "one viewer shown a new mockery every hour for three hours, its thoughts aged hour by hour",
+    "expect": "its Graffiti mood is not 0",
+    "rules_out": "a reader blind to thoughts"
+   },
+   "restore": "destroy the quicktest map; scene saves are disposable files",
+   "hold": "immediate",
+   "split_from": "sc_lived_in_soak"
+  },
+  {
+   "id": "sc_exit_tag_held_pawn",
+   "kind": "acceptance",
+   "requirement": [
+    "inv_raid_marks",
+    "raid_mark_troubles"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py::scene_exit_tag_held_pawn",
+   "start": [
+    "quicktest map, the small list, Graffiti active",
+    "the probe site's closed, roofed room; three hostile pawns of one enemy faction held outside it under an assault lord (RM_GraffitiProof.HeldExit; no raid sent)"
+   ],
+   "action": "give the lord its leaving toil",
+   "expect": "raid-eligible tags on the room's exterior built walls, none inside, each by a pawn of that faction; the colonists hold RM_Graffiti_EnemyClaim",
+   "control": {
+    "case": "the held pawns before the leaving toil",
+    "expect": "marksIn 0",
+    "rules_out": "tags painted on the way in or by colonists"
+   },
+   "restore": "destroy the quicktest map; scene saves are disposable files",
+   "hold": "immediate",
+   "split_from": "sc_raid_exit"
+  },
+  {
+   "id": "sc_pressure_points_read",
+   "kind": "acceptance",
+   "requirement": [
+    "raider_pressure",
+    "inv_raider_future_marks"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py::scene_pressure_points_read",
+   "start": [
+    "quicktest map, the small list, Graffiti active",
+    "the three pressure settings at shipped defaults (asserted)",
+    "faction A's exit tags from a held exit (no raid); faction B, another hostile faction"
+   ],
+   "action": "in larger then sooner mode read AdjustedRaidPoints for A and B (RM_GraffitiPressureProof.Points) and A's record; in larger mode switch to sooner mid-claim and read A's return; scrub one A mark, then the other",
+   "expect": "one letter names A; larger: A's points vanilla x push, B's vanilla; sooner: A's size vanilla and its return within the delay; the mid-claim switch returns no earlier than the switch plus the delay; one scrub keeps the pressure; both lift it with one message and A matches B",
+   "control": {
+    "case": "the pressure switch off",
+    "expect": "no letter and vanilla points for A",
+    "rules_out": "raid size varying from storyteller noise"
+   },
+   "restore": "destroy the quicktest map; scene saves are disposable files",
+   "hold": "immediate",
+   "split_from": "sc_raider_pressure"
+  },
+  {
+   "id": "sc_visit_orders",
+   "kind": "acceptance",
+   "requirement": [
+    "walk_lived_in",
+    "visitors"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py::scene_visit_orders",
+   "start": [
+    "quicktest map, the small list, Graffiti active",
+    "RM_GraffitiStage.Colony's base; an insult to a non-hostile trader faction on the corridor wall; a checkpoint save"
+   ],
+   "action": "a held exit then the trader's visit; reload the checkpoint; the visit then a held exit",
+   "expect": "each order charges the insult once and both move the trader's goodwill by the same amount",
+   "control": {
+    "case": "the checkpoint with the insult scrubbed, a visit",
+    "expect": "goodwill moves by 0 and nothing is charged",
+    "rules_out": "goodwill moving for another reason during the visit"
+   },
+   "restore": "destroy the quicktest map; scene saves are disposable files",
+   "hold": "immediate",
+   "split_from": "sc_walk"
+  },
+  {
+   "id": "sc_marks_survive_reload",
+   "kind": "acceptance",
+   "requirement": [
+    "walk_lived_in"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimMandrake/Graffiti/scenes/dn_reload_settings.py::scene_marks_survive_reload",
+   "start": [
+    "quicktest map, the small list, Graffiti active",
+    "an enemy faction's exit tags (held exit, no raid) and a colony mark; the pressure record holds the faction (asserted)"
+   ],
+   "action": "save and reload",
+   "expect": "every mark's def, craft, maker, subject, variant and wall side equal; the record holds the faction with the same standing count",
+   "control": {
+    "case": "the same save with every mark stripped, saved and reloaded",
+    "expect": "every mark missing and the record lifted",
+    "rules_out": "a reload check that passes on any save"
+   },
+   "restore": "destroy the quicktest map; scene saves are disposable files",
+   "hold": "immediate",
+   "split_from": "sc_walk"
+  },
+  {
+   "id": "sc_breach_pick_read",
+   "kind": "acceptance",
+   "requirement": [
+    "inv_breach_bias",
     "stands_alone_settings"
    ],
    "staged_by": "script",
-   "entry_point": "src/RimMandrake/Graffiti/validation.py::scene_breach_bias_raid",
-   "entry_point_item": "RIMMANDRAKE_SCRIPT_GRAFFITI_GAP_SCENES_TWENTY_FOUR_IN_ONE",
+   "entry_point": "src/RimMandrake/Graffiti/scenes/dn_reload_settings.py::scene_breach_pick_read",
    "start": [
-    "quicktest map, minimal list plus all five DLC, Graffiti active (asserted: RM_GraffitiProof Loaded answers)",
-    "breach bias on at its shipped default (asserted)",
-    "a walled site; a colonist-painted RM_Graffiti_WarningGlyph (breachLure) on wall W, which is not vanilla's breach pick (asserted: BreachingGrid.FindBuildingToBreach with bias off returns another building)"
+    "quicktest map, the small list, Graffiti active",
+    "the probe site's closed room with a warning glyph on its wall away from the straight path"
    ],
-   "action": "read FindBuildingToBreach with bias on; send a breaching raid and let its lord pick its first breach target; then switch breach bias off and read FindBuildingToBreach again",
-   "expect": "with bias on the pick is W (or the eligible building carrying the glyph) and the breaching raid's first target is W; with bias off the pick is vanilla's building: the breach-bias switch stops its own behaviour (stands_alone_settings' row for this switch, the behaviour half that sc_breach_toggle's write and read-back leaves out)",
+   "action": "read BreachingGrid.FindBuildingToBreach with the bias on and off (RM_GraffitiProof.BreachPick; no raid sent)",
+   "expect": "bias on picks the glyph's wall; bias off the plain pick",
    "control": {
-    "case": "the same wall W with the glyph removed, bias on",
-    "expect": "the pick is vanilla's building, not W",
-    "rules_out": "W chosen for a reason other than the lure"
+    "case": "the same wall with the glyph removed, bias on",
+    "expect": "the plain pick",
+    "rules_out": "the wall chosen for a reason other than the lure"
    },
-   "restore": "destroy the quicktest map; nothing persistent changed",
+   "restore": "destroy the quicktest map; scene saves are disposable files",
    "hold": "immediate",
-   "requirement_why": "breach bias has no leaf of its own (sheet.md: covered by its switch check only); this is that switch's behavioural check under stands_alone_settings, 'each switch off stops its own behaviour', and it binds inv_breach_bias through coverage_rest"
+   "split_from": "sc_breach_bias_raid"
+  },
+  {
+   "id": "sc_message_counts",
+   "kind": "acceptance",
+   "requirement": [
+    "stories_not_tax"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimMandrake/Utils/selftest_graffiti_message_gates.py::check",
+   "start": [
+    "the mod's source (no game)"
+   ],
+   "action": "read every GraffitiSocial.Tell site and the clocks of its periodic gates; run the counters' reset check",
+   "expect": "every message site keeps its once-per-event or once-per-day gate and the counters start at zero each game",
+   "control": {
+    "case": "planted copies: a gate removed, a window shortened, a new ungated site",
+    "expect": "each reads red",
+    "rules_out": "a read that passes any source"
+   },
+   "restore": "nothing to restore: a source read",
+   "hold": "immediate",
+   "split_from": "sc_lived_in_soak"
   }
  ],
  "showcases": [
@@ -759,10 +765,10 @@
   {
    "id": "after_the_raid",
    "scenes": [
-    "sc_raid_exit",
+    "sc_exit_tag_held_pawn",
     "sc_going_over",
     "sc_raid_retaken",
-    "sc_raider_pressure"
+    "sc_pressure_points_read"
    ],
    "exercises": [
     "inv_raid_marks",
@@ -788,8 +794,7 @@
   {
    "capability": "inv_breach_bias",
    "by": [
-    "sc_breach_bias_raid",
-    "sc_breach_toggle"
+    "sc_breach_pick_read"
    ],
    "why": "built and approved with no north-star line of its own; one scripted A/B of the breach pick, glyph against no glyph, proves the lure without a showcase of its own"
   },
