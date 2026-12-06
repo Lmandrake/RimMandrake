@@ -700,6 +700,17 @@ def main():
         for k, v in was.items():
             os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
         check(err is None and "1 green" in out, "a game-b publisher's game choice never reaches a door test (%r)" % err)
+        # RIMMANDRAKE_AUTOBUILD_WRECKEDMACHINES_ONE_BARS_LEFT: a judge-look unit carries RM_CONTROL_DB=<the live store>
+        # (launch_card_look), and control.db_path() takes it before a test's own store, so four door tests opened the live
+        # store under the guard and the WreckedMachines blind look of 2026-12-06 could not publish its verdict.
+        script(tmp, "storevar.py", "import os, sys\nw = os.environ.get('RM_CONTROL_DB')\n"
+               "print('FAIL the publisher\\'s control store leaked: %s' % w) if w else print('ok')\nsys.exit(1 if w else 0)\n")
+        fixture(tmp, ["storevar.py"])
+        was = os.environ.get("RM_CONTROL_DB")
+        os.environ["RM_CONTROL_DB"] = "/nowhere/control.db"
+        err, out = call(tmp, ["src/a.py"])
+        os.environ.pop("RM_CONTROL_DB", None) if was is None else os.environ.__setitem__("RM_CONTROL_DB", was)
+        check(err is None and "1 green" in out, "a publisher's RM_CONTROL_DB never reaches a door test (%r)" % err)
     cfg = json.load(open(os.path.join(HERE, "..", "..", "..", P.TREE_CHECKS)))
     root = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
     listed = [c["test"] for c in cfg["checks"] + cfg.get("nightly_only", [])]

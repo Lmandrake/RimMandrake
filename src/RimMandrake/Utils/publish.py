@@ -2510,6 +2510,11 @@ LEDGER_IDENTITY = ("RM_MODLEDGER_WRITER", "RM_MODLEDGER_TOKEN")
 # as PRE-EXISTING reds that hid real ones (measured 2026-11-21).
 GAME_CHOICE = ("RM_GAME_INSTANCE", "RM_GAME_USERDATA", "RM_GAME_LOGDIR", "GABP_SERVER_PORT", "GABP_TOKEN",
                "RIMFLOW_DRIVER_LOCK")
+# RIMMANDRAKE_AUTOBUILD_WRECKEDMACHINES_ONE_BARS_LEFT: the same for the publisher's control store. A judge-look unit carries
+# RM_CONTROL_DB=<the live store> (maturation_dispatch.launch_card_look), control.db_path() takes it before a test's own
+# store, and four door tests then opened the live store under the guard: the WreckedMachines blind look of 2026-12-06 could
+# not publish its verdict.
+LIVE_STORE = ("RM_CONTROL_DB",)
 
 
 # RIMMANDRAKE_RERUN_DOOR_CHECK_DEAD_ON_ENOMEM_NOT_RED: a check killed by the machine's memory measured nothing, and one
@@ -2524,10 +2529,10 @@ CHECK_CAP_S = 6000
 
 
 def door_env():
-    """The environment of each check the door runs: the publisher's, less its ledger identity and game choice, plus the
+    """The environment of each check the door runs: the publisher's, less its ledger identity, game choice and control store, plus the
     door's flag (rimflow/test_process.DOOR_MARK): a check that reads the live load, account or game is red at its first
     run, never only when the machine is busy (RIMMANDRAKE_GUARD_LIVE_READS_IN_TESTS_FAIL_AT_AUTHOR)."""
-    env = {k: v for k, v in os.environ.items() if k not in LEDGER_IDENTITY + GAME_CHOICE}
+    env = {k: v for k, v in os.environ.items() if k not in LEDGER_IDENTITY + GAME_CHOICE + LIVE_STORE}
     env["RM_DOOR_NO_LIVE_READS"] = "1"      # test_process.DOOR_MARK
     return env
 
