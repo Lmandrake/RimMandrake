@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -546,10 +547,21 @@ def t_map_by_mod_with_default_resolves_per_mod():
         bad_db = os.path.join(root, "corrupt.db")
         with open(bad_db, "w", encoding="utf-8") as f:
             f.write("not sqlite")
-        os.environ["RM_CONTROL_DB"] = bad_db
-        ans = MD.read_build_provider()
+        mods = ("FlowWorks", "Pyrelands", "ExplosiveKnockback")
+        _, world, _, run_tick = make_harness(root, sd, clog, mods=mods)
+        read_provider = MD.read_build_provider
+        ans = read_provider(p=bad_db)
         ok(not ans.ok and ans.kind == "could_not_look",
            "unreadable control store returns COULD NOT LOOK from read_build_provider (got %r)" % (ans,))
+
+        # Other store readers have their own holds. Keep them healthy to exercise the provider read's hold.
+        with patch.object(MD, "read_build_provider", side_effect=lambda: read_provider(p=bad_db)):
+            rows = run_tick(apply=True)["mods"]
+        ok(all(rows[mod].get("klass") == "held" and "build_provider" in rows[mod].get("why", "")
+               for mod in mods),
+           "an unreadable provider setting holds every advancing mod")
+        ok(not world["claude_launches"] and not world["whole_sends"],
+           "an unreadable provider setting starts neither builder")
     finally:
         cleanup_env(root, saved)
 

@@ -122,11 +122,16 @@ def deterministic(nodes):
 
 
 def reader_nodes(path):
-    """Module-level imports plus every function that calls setting() or overlay_step()."""
+    """Imports, setting-reading functions, and module-level paths those functions read."""
     tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+    paths = {}
     for stmt in tree.body:
         if isinstance(stmt, (ast.Import, ast.ImportFrom)):
             yield stmt
+        if isinstance(stmt, ast.Assign) and isinstance(stmt.value, ast.Call):
+            for target in stmt.targets:
+                if isinstance(target, ast.Name):
+                    paths[target.id] = stmt.value
     for node in ast.walk(tree):
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
             calls_setting = any(
@@ -137,7 +142,13 @@ def reader_nodes(path):
                 for n in ast.walk(node)
             )
             if calls_setting:
-                yield from ast.walk(node)
+                for part in ast.walk(node):
+                    yield part
+                    if isinstance(part, ast.Call) and isinstance(part.func, ast.Attribute):
+                        method = part.func
+                        if (method.attr in {"read_text", "read_bytes", "open"}
+                                and isinstance(method.value, ast.Name) and method.value.id in paths):
+                            yield paths[method.value.id]
 
 
 def t_every_act_is_a_program(tmp):
@@ -151,6 +162,18 @@ def t_every_act_is_a_program(tmp):
     for source in ("subprocess.run(['codex'])", "from openai import OpenAI", "Path('policy.md').read_text()",
                    "def read_it():\n    setting('x')\n    subprocess.run(['codex'])\n"):
         refused(AssertionError, lambda s=source: deterministic(ast.walk(ast.parse(s))))
+
+    reader = tmp / "reader.py"
+    source = (
+        "from pathlib import Path\n"
+        "RULE = Path('policy.md')\n"
+        "def read_it():\n"
+        "    return setting('x') and RULE.read_text()\n"
+    )
+    reader.write_text(source, encoding="utf-8")
+    refused(AssertionError, lambda: deterministic(reader_nodes(reader)))
+    reader.write_text(source.replace("policy.md", "config.json"), encoding="utf-8")
+    deterministic(reader_nodes(reader))
 
 
 def t_a_setting_is_declared_in_code(tmp):
