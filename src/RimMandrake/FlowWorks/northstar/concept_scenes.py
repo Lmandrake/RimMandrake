@@ -3742,6 +3742,114 @@ def _pipe_down_pit_wall(S):
           unmeasured=tap.lost > 0)
 
 
+# 0.2.0 bar dig_fill_repair_in_one_place (live decider sc_dig_controls):
+# verifies that Dig, Fill and Repair live in one Architect > Orders button (Designator_RM_DigControls), every supported
+# depth is offered, the preview's cells and work match what the control designates on a soil patch, sand is refused with
+# its reason, and a real colonist dig completes and is timed. Forbidden: liquid made; a new error line in Player.log.
+DC_CTRL = 'RimMandrake.FlowWorks.Designator_RM_DigControls'
+DC_FW_SET = 'RimMandrake.FlowWorks.RimMandrakeFlowWorksSettings'
+DC_DIG_STEP_TICKS = 500
+DC_DIG_MAX_TICKS = 20000          # generous hang bound for one 0.5 m soil cut (shipped ~7,529 ticks at MiningSpeed 1.0)
+
+
+def _dig_controls(S):
+    import validation_core as V
+    tap = V.tap_start(S.B)
+    ox, oz = O[0] + 4, O[1] + 4
+    S.setting('unifiedDigControlsEnabled', True, DC_FW_SET)
+    S.setting('digToDepthEnabled', True, DC_FW_SET)
+    S.setting('fillInEnabled', True, DC_FW_SET)
+    S.setting('sandMudSlidesBackEnabled', True, DC_FW_SET)
+    S.call('jawa/destroy_batch', rects='%d,%d,22,16' % (ox - 2, oz - 2), categories='Building,Plant,Item,Filth')
+    S.call('jawa/set_terrain_batch', ops='Soil:%d,%d,22,16;Sand:%d,%d,3,3' % (ox - 2, oz - 2, ox + 8, oz + 2))
+    S.call('jawa/set_roof_batch', ops='None:%d,%d,22,16' % (ox - 2, oz - 2))
+    S.call('jawa/weather_set', weather='Clear', lockWeather=True)
+    S.ticks(2)
+
+    def read_ctrl(arg):
+        txt = S.sc(DC_CTRL, 'ProofControl', arg)
+        ok_head = isinstance(txt, str) and txt.split(' ', 1)[0] in ('ORDERS', 'PREVIEW', 'ORDER')
+        return (kv(txt) if ok_head else {}), txt
+
+    # 1) Orders tab: dig, fill and repair in one place, every supported depth offered
+    ord_d, ord_txt = read_ctrl('orders')
+    blind_ord = not ord_d
+    vis = ord_d.get('visible', '')
+    modes = int(ord_d.get('modes') or 0) if not blind_ord else 0
+    depths = int(ord_d.get('depths') or 0) if not blind_ord else 0
+    dmin = int(ord_d.get('min') or 0) if not blind_ord else 0
+    dmax = int(ord_d.get('max') or 0) if not blind_ord else 0
+    S.row('DC_orders_in_one_place',
+          not blind_ord and vis == 'Designator_RM_DigControls' and modes >= 5 and depths >= 4 and dmin == 1 and dmax == depths,
+          {'raw': ord_txt, 'visible': vis, 'modes': modes, 'depths': depths, 'min': dmin, 'max': dmax,
+           'limit': 'visible=Designator_RM_DigControls, modes>=5, depths>=4, 1..depths'},
+          unmeasured=blind_ord)
+
+    # 2) Preview vs designated cells and work on a 2x2 Soil patch at depth 2 notches (1.0 m)
+    soil_rect = '%d,%d,2,2' % (ox + 2, oz + 2)
+    pv_d, pv_txt = read_ctrl('preview;DigToDepth;2;' + soil_rect)
+    or_d, or_txt = read_ctrl('order;DigToDepth;2;' + soil_rect)
+    blind_pv = not pv_d or not or_d
+    pv_acc = int(pv_d.get('accepted') or -1) if not blind_pv else -1
+    or_des = int(or_d.get('designated') or -1) if not blind_pv else -1
+    pv_work = int(pv_d.get('work') or 0) if not blind_pv else 0
+    or_work = int(or_d.get('work') or 0) if not blind_pv else 0
+    pv_notches = int(pv_d.get('notches') or 0) if not blind_pv else 0
+    S.shot('dig_controls_preview', (ox, oz), 14, 10)
+    S.row('DC_preview_matches_jobs',
+          not blind_pv and pv_acc == 4 and or_des == pv_acc and pv_notches == 8 and pv_work > 0 and or_work == pv_work,
+          {'preview': pv_txt, 'order': or_txt, 'limit': 'accepted=designated=4, notches=8, preview work == order work > 0'},
+          unmeasured=blind_pv)
+
+    # 3) Loose ground (Sand) refused with its reason
+    sand_rect = '%d,%d,3,3' % (ox + 8, oz + 2)
+    sn_d, sn_txt = read_ctrl('order;DigStep;1;' + sand_rect)
+    blind_sn = not sn_d
+    sn_acc = int(sn_d.get('accepted') or -1) if not blind_sn else -1
+    sn_des = int(sn_d.get('designated') or -1) if not blind_sn else -1
+    sn_ref = int(sn_d.get('refused') or -1) if not blind_sn else -1
+    why_pv = str(sn_d.get('firstRefusal', '')).lower()
+    why_des = str(sn_d.get('desRefusal', '')).lower()
+    S.row('DC_sand_refused_with_reason',
+          not blind_sn and sn_acc == 0 and sn_des == 0 and sn_ref == 9 and 'slide' in why_pv and 'slide' in why_des,
+          {'raw': sn_txt, 'limit': 'accepted=0, designated=0, refused=9, reason explains slide back in'},
+          unmeasured=blind_sn)
+
+    # 4) A real dig timed by a colonist with a shovel on one Soil square
+    dig_cell = (ox + 3, oz + 6)
+    pawn_id = S.pawn('Colonist', (ox + 2, oz + 6), 'player')
+    S.call('jawa/spawn_batch', ops='RM_Shovel:%d,%d,1' % (ox + 2, oz + 7), stuff='Steel')
+    S.call('jawa/set_work_priority', pawnId=pawn_id, workType='Mining', priority=1)
+    timed_d, timed_txt = read_ctrl('order;DigStep;1;%d,%d,1,1' % dig_cell)
+    require(timed_d.get('designated') == '1', 'timed dig square did not designate: %s' % timed_txt)
+    elapsed, final_d = 0, None
+    while elapsed < DC_DIG_MAX_TICKS:
+        S.ticks(DC_DIG_STEP_TICKS)
+        elapsed += DC_DIG_STEP_TICKS
+        rows = S.cells([dig_cell]) or []
+        final_d = rows[0].get('dEff') if rows else None
+        if final_d is not None and int(final_d) >= 1:
+            break
+    blind_dig = final_d is None
+    S.row('DC_real_dig_timed',
+          not blind_dig and int(final_d) >= 1 and elapsed > 0,
+          {'cell': dig_cell, 'depthAfter': final_d, 'elapsedTicks': elapsed, 'boundTicks': DC_DIG_MAX_TICKS,
+           'pawn': pawn_id, 'limit': 'depthAfter >= 1 within bound'},
+          unmeasured=blind_dig)
+
+    # 5) Forbidden effects: no liquid made, no new error line
+    plot_cells = [(x, z) for x in range(ox, ox + 12) for z in range(oz, oz + 10)]
+    rows = S.cells(plot_cells) or []
+    blind_liq = len(rows) < len(plot_cells) or any(q.get('dl') is None for q in rows)
+    total_dl = 0 if blind_liq else sum(int(q['dl']) for q in rows)
+    S.row('DC_no_liquid_made', not blind_liq and total_dl == 0,
+          {'totalDl': total_dl, 'limit': '0'}, unmeasured=blind_liq)
+    errs = [e for e in tap.since() if str(e.get('Level', '')).lower() in ('error', 'exception')]
+    S.row('DC_no_new_error_line', not errs,
+          {'errors': [str(e.get('Message', ''))[:160] for e in errs[:5]], 'count': len(errs), 'lostEntries': tap.lost},
+          unmeasured=tap.lost > 0)
+
+
 def _vacuous(v):
     """A read that cannot carry a verdict: nothing, a REFUSED reply, or every field empty/zero. Its row is UNMEASURED."""
     if v is None or (isinstance(v, str) and (not v.strip() or 'REFUSED' in v)):
@@ -4477,6 +4585,7 @@ scene_drawbridge_shores = _run('scene_drawbridge_shores', _drawbridge_shores)
 scene_canal_film_crops = _run('scene_canal_film_crops', _canal_film_crops)
 scene_pump_station_gain = _run('scene_pump_station_gain', _pump_station_gain)
 scene_pipe_down_pit_wall = _run('scene_pipe_down_pit_wall', _pipe_down_pit_wall)
+scene_dig_controls = _run('scene_dig_controls', _dig_controls)
 STAGE3_SCENES = {f.__name__: f for f in (scene_fill_front, scene_one_surface, scene_source_pays, scene_pawn_height,
                  scene_hose_look, scene_trench_cover, scene_ice, scene_moat_raid, scene_moat_walkers,
                  scene_trench_cover_pawns, scene_islands_walker, scene_toss_flame, scene_wetting,
@@ -4484,7 +4593,8 @@ STAGE3_SCENES = {f.__name__: f for f in (scene_fill_front, scene_one_surface, sc
                  scene_geyser_tub, scene_coating_wash, scene_walk_reload, scene_walk_switch,
                  scene_walk_second_order, scene_source_draws, scene_source_refills, scene_lake_endless,
                  scene_sprinkler_pump, scene_faucet_drink, scene_one_network, scene_reel_deployed,
-                 scene_drawbridge_shores, scene_canal_film_crops, scene_pump_station_gain, scene_pipe_down_pit_wall)}
+                 scene_drawbridge_shores, scene_canal_film_crops, scene_pump_station_gain, scene_pipe_down_pit_wall,
+                 scene_dig_controls)}
 
 
 def _hole_prison_stage(B, snapshot, reload_snapshot, receipt, save_mid=None, load_mid=None):

@@ -168,6 +168,19 @@
   "rc": 1,
   "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
  },
+ "T_DIG_CONTROLS_OFFLINE": {
+  "at": "2026-12-06T09:22:34Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only DigControls*",
+  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "last": "preview vs job work/cell mismatches (worst work diff 3773996800): worst 2124 over limit 0 in 7680 cases; first: DigStep t=4 d=0 Soil lab=0.25 rock=1 rises=True: preview 3200 (1n) != job 800 (1n)",
+  "patch": "--- a/src/RimMandrake/FlowWorks/Source/RM_DigControlsMath.cs\n+++ b/src/RimMandrake/FlowWorks/Source/RM_DigControlsMath.cs\n@@ -180,7 +180,7 @@\n \t\t/// <summary>Single source of truth for one cut notch's work (called by both preview and JobDriver_DigCanal.BaseWorkAmount).</summary>\n \t\tpublic static int CutNotchWork(int currentDepth, bool isHardGround, float rockWorkMult, float labourMult, bool costRisesWithDepth)\n \t\t{\n-\t\t\treturn RM_DigDepthMath.LabourWork(CutNotchBaseWork(currentDepth, isHardGround, rockWorkMult, costRisesWithDepth), labourMult);\n+\t\t\treturn CutNotchBaseWork(currentDepth, isHardGround, rockWorkMult, costRisesWithDepth);   // PLANTED: preview omits labour multiplier so it differs from the job\n \t\t}\n \n \t\t/// <summary>Single source of truth for one fill notch's work (called by both preview and JobDriver_FillInCanal.BaseWorkAmount).</summary>\n",
+  "patch_files": [
+   "src/RimMandrake/FlowWorks/Source/RM_DigControlsMath.cs"
+  ],
+  "patch_sha": "186aabc02aa42910",
+  "rc": 1,
+  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+ },
  "T_DOORS": {
   "at": "2026-11-28T09:37:17Z",
   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only FLOWWORKS*,FlowDoor*,FlowDoorFacing*,Grate*,Ruling18*,Sluice*",

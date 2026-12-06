@@ -49,9 +49,18 @@ namespace RimMandrake.FlowWorks
 			"RM_PackedSnow", "VEE_DenseSnow_Rough",
 		};
 
-		/// <summary>Owner 2026-10-25: "you can't dig in sand or mud (just slides back in)". Name words for modded mud,
-		/// slime, quicksand and marsh that do not say so in their categoryType.</summary>
-		private static readonly string[] SlumpWords = { "Mud", "Slime", "Quicksand", "Marsh" };
+		/// <summary>Owner 2026-10-25: "you can't dig in sand or mud (just slides back in)". Bar dig_fill_repair_in_one_place:
+		/// "Loose ground such as sand or loose snow refuses a dig and says why." IceTerrains (RM_PackedSnow, VEE_DenseSnow_Rough)
+		/// is checked before Slumps in Classify, so packed/dense snow stays Ice while loose snow terrains slump.</summary>
+		private static readonly string[] SlumpWords = { "Mud", "Slime", "Quicksand", "Marsh", "Snow" };
+
+		/// <summary>True when <paramref name="defName"/> is a loose snow terrain (contains "Snow" and is not packed/dense snow in
+		/// <see cref="IceTerrains"/>).</summary>
+		public static bool IsLooseSnow(string defName)
+		{
+			return defName != null && !IceTerrains.Contains(defName)
+				&& defName.IndexOf("Snow", System.StringComparison.OrdinalIgnoreCase) >= 0;
+		}
 
 		/// <summary>Precedence: water, then the ice list, then the card's rubble list (it outranks a layerable flag and a Sand category: salt
 		/// crusts are categoryType Sand), then player floors, then everything that slides back in, then rock, then soil.</summary>

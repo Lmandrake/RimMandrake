@@ -31,6 +31,8 @@ namespace RimMandrake.FlowWorks
 			hotKey = KeyBindingDefOf.Misc6;
 		}
 
+		public override bool Visible => !RimMandrakeFlowWorksSettings.unifiedDigControlsEnabled && base.Visible;
+
 		public override AcceptanceReport CanDesignateCell(IntVec3 c)
 		{
 			return CanDigCell(c, 0);
@@ -141,6 +143,7 @@ namespace RimMandrake.FlowWorks
 			// The newer order wins, as vanilla's mine/deconstruct designators do: a cell marked both to dig and to
 			// fill in would have pawns dig a level and fill it back for no net change.
 			Map.designationManager.TryRemoveDesignation(c, RimMandrakeFlowWorks_DefOf.RM_FillInCanal);
+			Map.GetComponent<RM_MapComponent_GroundRestore>()?.Forget(c);
 			Map.designationManager.AddDesignation(new Designation(c, RimMandrakeFlowWorks_DefOf.RM_DigCanal));
 			Map.GetComponent<RM_MapComponent_Excavation>()?.SetDigTarget(c, 0);   // a plain order is one notch
 		}
@@ -237,6 +240,7 @@ namespace RimMandrake.FlowWorks
 		public override void DesignateSingleCell(IntVec3 c)
 		{
 			Map.designationManager.TryRemoveDesignation(c, RimMandrakeFlowWorks_DefOf.RM_FillInCanal);
+			Map.GetComponent<RM_MapComponent_GroundRestore>()?.Forget(c);
 			if (Map.designationManager.DesignationAt(c, RimMandrakeFlowWorks_DefOf.RM_DigCanal) == null)
 			{
 				Map.designationManager.AddDesignation(new Designation(c, RimMandrakeFlowWorks_DefOf.RM_DigCanal));

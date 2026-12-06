@@ -13,6 +13,8 @@ namespace RimMandrake.FlowWorks
 	{
 		public const string SlidesBackReason = "Sand and mud slide back in: they cannot be dug.";
 
+		public const string LooseSnowSlidesBackReason = "Loose snow slides back in: it cannot be dug.";
+
 		public static RM_GroundClass ClassOf(TerrainDef t)
 		{
 			if (t == null)
@@ -73,7 +75,7 @@ namespace RimMandrake.FlowWorks
 				TerrainDef ground = surface ? terrain : (map.GetComponent<RM_MapComponent_Excavation>()?.OriginalTerrainAt(c));
 				if (ground != null && ClassOf(ground) == RM_GroundClass.Slumps)
 				{
-					return SlidesBackReason;
+					return RM_GroundClassMath.IsLooseSnow(ground.defName) ? LooseSnowSlidesBackReason : SlidesBackReason;
 				}
 			}
 			if (!surface)

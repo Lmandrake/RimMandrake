@@ -777,7 +777,7 @@ namespace RimMandrake.FlowWorks
 
 		public override string Label => defaultLabel;
 
-		public override bool Visible => RM_LadderParitySettings.breachRepairEnabled && base.Visible;
+		public override bool Visible => RM_LadderParitySettings.breachRepairEnabled && !RimMandrakeFlowWorksSettings.unifiedDigControlsEnabled && base.Visible;
 
 		private int TargetFor(IntVec3 c)
 		{

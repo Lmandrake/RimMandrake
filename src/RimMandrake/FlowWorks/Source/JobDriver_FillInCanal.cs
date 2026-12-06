@@ -37,8 +37,10 @@ namespace RimMandrake.FlowWorks
 				{
 					current = 1;
 				}
-				// DIG_FILL_TUNE_HOURS_OF_SHOVEL_WORK (owner card 2026-10-25): "... or filling a ditch takes hours".
-				return RM_DigDepthMath.LabourWork(RM_ExcavationDepth.WorkToDeepen((byte)(current - 1)) / 2, RimMandrakeFlowWorksSettings.digLabourMultiplier);
+				// DIG_FILL_TUNE_HOURS_OF_SHOVEL_WORK + dig_fill_repair_in_one_place: shared with RM_DigControlsMath preview.
+				return RM_DigControlsMath.FillNotchWork(current,
+					RimMandrakeFlowWorksSettings.digLabourMultiplier,
+					RimMandrakeFlowWorksSettings.digCostRisesWithDepth);
 			}
 		}
 
@@ -67,6 +69,8 @@ namespace RimMandrake.FlowWorks
 			// layout that dropped the fetch toils on load would put the saved toil index on the wrong toil.
 			// SHOVELS_BUILD_NO_DIGGING_BARE_HANDED: no shovel in the pack, no filling (the WorkGiver fetches one first)
 			this.FailOn(() => !RM_Shovels.Ready(pawn));
+			// dig_fill_repair_in_one_place: cancelling the fill order immediately stops the job before hauling/tipping spoil
+			this.FailOn(() => !RM_DigControlsMath.FillShouldContinue(Map != null && Map.designationManager.DesignationAt(TargetLocA, DesDef) != null));
 			Toil check = ToilMaker.MakeToil("RM_FillPaidCheck");
 			check.initAction = delegate
 			{
@@ -87,7 +91,9 @@ namespace RimMandrake.FlowWorks
 			{
 				Thing carried = pawn.carryTracker.CarriedThing;
 				RM_MapComponent_FillCredit credit = Map.GetComponent<RM_MapComponent_FillCredit>();
-				if (carried == null || credit == null)
+				bool hasDes = Map.designationManager.DesignationAt(TargetLocA, DesDef) != null;
+				if (carried == null || credit == null
+					|| !RM_DigControlsMath.FillMaySpendSpoil(hasDes, RimMandrakeFlowWorksSettings.fillCostsSpoilEnabled, RM_GroundClassMath.CreditShort(CreditHere())))
 				{
 					EndJobWith(JobCondition.Incompletable);
 					return;

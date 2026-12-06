@@ -2279,6 +2279,7 @@ namespace RimMandrake.FlowWorks.SelfTest
             LineCrossingChecks.Run(Case);      // PIPE_POLES_BUILD_SAG_WITH_SUBSTANCE: line tag + P2 crossing table, style never changes permission (LineCrossingChecks.cs)
             LineDigBreakChecks.Run(Case);      // PIPE_POLES_BUILD_SAG_WITH_SUBSTANCE phase 2: a committed dig breaks lines once, a cancel breaks nothing (LineDigBreakChecks.cs)
             PipeAtPitBuriedChecks.Run(Case);   // buried_pipe_shows_and_exposes (0.2.0): a buried pipe hides until a cut reaches it, then shows and still carries (PipeAtPitBuriedChecks.cs)
+            DigControlsChecks.Run(Case);       // dig_fill_repair_in_one_place (0.2.0): unified dig/fill/repair control, true preview, loose ground refusal, cancel stops spoil (DigControlsChecks.cs)
             PowerCordChecks.Run(Case);         // POWER_CORD_BUILD_BENDS_WHERE_CONDUIT_BREAKS: the cord def is caught by the crossing table, the dig break and the leaf cut (PowerCordChecks.cs)
             DeckCollapseLinesChecks.Run(Case); // PIPE_POLES_BUILD_SAG_WITH_SUBSTANCE phase 3: a collapsing deck drops its cords as a live wire once and reels in its hoses (DeckCollapseLinesChecks.cs)
             PipePoleChecks.Run(Case);          // PIPE_POLES_BUILD_SAG_WITH_SUBSTANCE phase 4: pipe pole support rule, span cap, sag extremes, not pawn topology (PipePoleChecks.cs)

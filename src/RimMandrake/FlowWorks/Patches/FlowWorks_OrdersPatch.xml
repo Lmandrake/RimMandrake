@@ -8,6 +8,7 @@
     <match Class="PatchOperationAdd">
       <xpath>/Defs/DesignationCategoryDef[defName="Orders"]/specialDesignatorClasses</xpath>
       <value>
+        <li>RimMandrake.FlowWorks.Designator_RM_DigControls</li>  <!-- dig_fill_repair_in_one_place (0.2.0): unified control (legacy 5 hide while on) -->
         <li>RimMandrake.FlowWorks.Designator_DigCanal</li>
         <li>RimMandrake.FlowWorks.Designator_DigCanalTo</li>
         <li>RimMandrake.FlowWorks.Designator_FillInCanal</li>

@@ -58,6 +58,7 @@ SETTINGS = {
         "lakeDepthScale": 1.0, "lakeFloorRoughness": 1.0, "lakeShoreShelfMetres": 0.0, "lakeWayOutMetres": 1.0,   # LAKE_FLOORS_BUILD_MOUNTAINS_RUN_DEEP
         "drainableLakeMaxCells": 40000.0,
         "pondDepthEnabled": True, "pondMudDays": 2.0, "pondStageWritesPerPulse": 400.0,   # POND_DEPTH_BUILD_SHALLOWS_BEFORE_MUD
+        "unifiedDigControlsEnabled": True,   # dig_fill_repair_in_one_place (FlowWorks 0.2.0): unified Dig/Fill/Repair Orders button
         "rainFillsExcavationsEnabled": True, "liquidLooksEnabled": True, "pitOutlineEnabled": True, "pitHidesShadowEnabled": True, "edgeSinksEnabled": True,
         "minLimitlessBodyCells": 50.0, "refillRateMultiplier": 1.0,
         "rainFillPerPulse": 0.01, "rainPocketApproxEnabled": True,   # RAIN_POCKET_APPROX

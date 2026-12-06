@@ -46,6 +46,8 @@ namespace RimMandrake.FlowWorks
 			hotKey = KeyBindingDefOf.Misc7;
 		}
 
+		public override bool Visible => !RimMandrakeFlowWorksSettings.unifiedDigControlsEnabled && base.Visible;
+
 		public override AcceptanceReport CanDesignateCell(IntVec3 c)
 		{
 			if (!c.InBounds(Map) || c.Fogged(Map))

@@ -208,6 +208,8 @@
     <Compile Include="RM_PitPrisonProof.cs" />
     <Compile Include="RM_WaterLookProofs.cs" />
     <Compile Include="RM_LiquidStock.cs" />
+    <Compile Include="RM_DigControlsMath.cs" />
+    <Compile Include="Designator_RM_DigControls.cs" />
     <Compile Include="Designator_DigCanal.cs" />
     <Compile Include="WorkGiver_DigCanal.cs" />
     <Compile Include="JobDriver_DigCanal.cs" />

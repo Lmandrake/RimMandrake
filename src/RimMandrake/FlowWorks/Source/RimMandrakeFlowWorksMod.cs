@@ -50,6 +50,9 @@ namespace RimMandrake.FlowWorks
         public static float pulseIntervalTicks = 250f;
         public static float flowPerPulse = 1f;
         public static bool digToDepthEnabled = true;
+        // dig_fill_repair_in_one_place (FlowWorks 0.2.0): one Orders button uniting Dig (any depth), Fill, Restore and Repair
+        // with a live cut-and-work preview; off restores the five separate legacy buttons.
+        public static bool unifiedDigControlsEnabled = true;
         // The COLONIST dig cap. PIT_DEPTH_WIDEN_TWO_METRES_TO_EIGHT (owner R5, 2026-10-17): a setting from 2 to 20 m.
         // DEEP_DIG_BUILD_DROIDS_TAKE_THE_SHOVEL (owner card 2026-10-21, "Colonists 2 m, machines deeper"): shipped 2 m.
         // In notches (0.5 m); shown in metres. Lowering it never shallows a square already dug. The field keeps its name:
@@ -566,6 +569,7 @@ namespace RimMandrake.FlowWorks
             Scribe_Values.Look(ref pulseIntervalTicks, "pulseIntervalTicks", 250f);
             Scribe_Values.Look(ref flowPerPulse, "flowPerPulse", 1f);
             Scribe_Values.Look(ref digToDepthEnabled, "digToDepthEnabled", true);
+            Scribe_Values.Look(ref unifiedDigControlsEnabled, "unifiedDigControlsEnabled", true);
             Scribe_Values.Look(ref maxDigDepth, "maxDigDepth", 4f);
             Scribe_Values.Look(ref machineDigEnabled, "machineDigEnabled", true);
             Scribe_Values.Look(ref maxMachineDigDepth, "maxMachineDigDepth", 40f);
@@ -847,13 +851,13 @@ namespace RimMandrake.FlowWorks
             .Declare("digToDepthEnabled", "maxDigDepth", "digCostRisesWithDepth", "machineDigEnabled")
             .Declare("machineDigEnabled", "maxMachineDigDepth")
             .Declare("digRockChunksEnabled", "digRockChunkMultiplier", "digSoilChunkPercent", "digDeepStoneEnabled")
-            .Independent("sandMudSlidesBackEnabled", "digSpoilEnabled", "fillCostsSpoilEnabled", "mineGravelEnabled", "gravelRecipesEnabled", "iceDigEnabled", "digLabourMultiplier", "shovelRequired")
+            .Independent("sandMudSlidesBackEnabled", "digSpoilEnabled", "fillCostsSpoilEnabled", "mineGravelEnabled", "gravelRecipesEnabled", "iceDigEnabled", "digLabourMultiplier", "shovelRequired", "unifiedDigControlsEnabled")
             .Declare("iceDigEnabled", "iceMeltCoolingPerSecond")
             .Declare("liquidDrillingEnabled", "drillUnitsPerCycle")
             .Declare("swaleEnabled", "swaleRateMultiplier")
             .Independent("pulseIntervalTicks", "digToDepthEnabled", "drillYieldChanceMultiplier", "wardenFromLipEnabled", "waterBodyTypeFlipFixEnabled",
                          "pitDrowningHeadFraction")
-            .Name("depthEngineEnabled", "Depth engine").Name("digToDepthEnabled", "Dig deeper").Name("machineDigEnabled", "Machines dig deeper")
+            .Name("depthEngineEnabled", "Depth engine").Name("digToDepthEnabled", "Dig deeper").Name("unifiedDigControlsEnabled", "Unified dig, fill and repair control").Name("machineDigEnabled", "Machines dig deeper")
             .Name("pondDepthEnabled", "Ponds shallow out before they turn to mud")
                         .Name("refillEnabled", "Bodies refill").Name("rainFillsExcavationsEnabled", "Rain fills open excavations")
             .Name("viscosityEnabled", "Thick liquids flow slower than water")
@@ -1035,7 +1039,7 @@ namespace RimMandrake.FlowWorks
             sectionsDrawn = 0;
             RimMandrake.Shared.SettingsKitMastersDrawer.ResetAllButton(list, "Flow Works excavation, flow and pit", ResetAllFields);
 
-            if (Section(list, "Digging", new[] { "mouseoverDepthEnabled", "digToDepthEnabled", "maxDigDepth", "machineDigEnabled", "maxMachineDigDepth", "digCostRisesWithDepth" }))
+            if (Section(list, "Digging", new[] { "mouseoverDepthEnabled", "unifiedDigControlsEnabled", "digToDepthEnabled", "maxDigDepth", "machineDigEnabled", "maxMachineDigDepth", "digCostRisesWithDepth" }))
             {
 
             list.CheckboxLabeled("Show liquid depth and litres under the mouse", ref mouseoverDepthEnabled,
@@ -1044,6 +1048,10 @@ namespace RimMandrake.FlowWorks
               + "channels and pits show their depth and the water in them; ponds and lakes show their floor and the water standing "
               + "over it; seas and rivers at the map edge say they never run dry. Off: "
               + "vanilla's line only.");
+
+            list.CheckboxLabeled("Unified dig, fill and repair control", ref unifiedDigControlsEnabled,
+                "On: Dig, Fill, Restore ground and Repair breach live in one Orders control with a depth picker and live work preview. "
+              + "Off: the five separate legacy Orders buttons appear instead.");
 
             list.CheckboxLabeled("Dig deeper", ref digToDepthEnabled,
                 "Digging a channel that is already dug cuts it another half-metre further down, to the deepest dig set "

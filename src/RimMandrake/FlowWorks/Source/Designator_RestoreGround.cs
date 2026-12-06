@@ -67,6 +67,8 @@ namespace RimMandrake.FlowWorks
 
 		public bool Tracks(IntVec3 c) => tracked.ContainsKey(c);
 
+		public void Forget(IntVec3 c) => tracked.Remove(c);
+
 		public int Count => tracked.Count;
 
 		public void Track(IntVec3 c)
@@ -107,7 +109,8 @@ namespace RimMandrake.FlowWorks
 					forget.Add(c);
 					continue;
 				}
-				if (map.designationManager.DesignationAt(c, RimMandrakeFlowWorks_DefOf.RM_FillInCanal) != null)
+				bool hasFill = map.designationManager.DesignationAt(c, RimMandrakeFlowWorks_DefOf.RM_FillInCanal) != null;
+				if (hasFill)
 				{
 					continue;
 				}
@@ -116,15 +119,11 @@ namespace RimMandrake.FlowWorks
 					forget.Add(c);   // the order went without a job done: cancelled
 					continue;
 				}
-				if (c.GetEdifice(map) != null)
+				if (c.GetEdifice(map) != null || !RimMandrakeFlowWorksSettings.fillInEnabled
+					|| !RM_DigControlsMath.RestoreShouldRenew(hasFill, d, kv.Value, ex.CanFillIn(c)))
 				{
-					forget.Add(c);   // something was built on it: the island is not wanted any more
+					forget.Add(c);   // built on or cannot fill: stop renewing
 					continue;
-				}
-				if (!RimMandrakeFlowWorksSettings.fillInEnabled || !ex.CanFillIn(c))
-				{
-					forget.Add(c);   // no fill order can stand here now: holding an invisible intent would leave the player
-					continue;        // nothing to Cancel (review r1), so the restore ends and the player orders it again
 				}
 				// a pawn standing on the square does not pause it: the order is re-added (so Cancel can always see it) and the
 				// fill job waits for the square like any other order
