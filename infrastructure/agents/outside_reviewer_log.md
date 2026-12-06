@@ -2109,3 +2109,38 @@ Outcome: CLEAN
 - what: Read `scene_library_mutants.py` whole against `design/specs/2026-11-23-scene-library/boundary.md`. Verified isolated temp copies, exact single-match replacement, and expected-test failure matching across all 48 mutants. Ran cleanly: 48 of 48 plants seen red. Marked clean.
 - landed: main (with this log entry)
 - machine: nothing
+
+## SCAN_UNREAD_PIPELINE small_list.py   Sat Dec  5 18:39:47 PST 2026
+- files: src/RimMandrake/Utils/small_list.py
+- result: CLEAN
+- what: Read `small_list.py` whole against `2026-11-24-full-list-walk-not-per-mod/boundary.md` and `2026-11-28-joint-walk/boundary.md`. Verified `needs`, drvfs scan retries, folded biomes, DLC/zoom/Character Editor/Cherry Picker checks, and joint-list union checks. `code_review_status.py check` read CLEAN (20/20 and 14/14). Marked clean.
+- landed: main (with this log entry)
+- machine: nothing
+
+## SCAN_UNREAD_PIPELINE stage_map.py   Sat Dec  5 18:39:47 PST 2026
+- files: src/RimMandrake/Utils/stage_map.py
+- result: CLEAN
+- what: Read `stage_map.py` whole against `design/specs/2026-11-23-bridge-v2/boundary.md` §THE STAGE MAP. Verified WSLENV cleanup, driver lock wrap, quicktest/green-room provisioning, read-back current-map check before empty, terrain/fog clear, and `stage_made` write. `selftest_prove_stage_map_rows.py` passed (4 checks). Marked clean.
+- landed: main (with this log entry)
+- machine: nothing
+
+## SCAN_UNREAD_PIPELINE art_calibration.py   Sat Dec  5 18:39:47 PST 2026
+- files: src/RimMandrake/rimflow/art_calibration.py
+- result: CLEAN
+- what: Read `art_calibration.py` whole against its docstring contract and `selftest_art_calibration.py`. Verified sha256 pins, taste filtering, clause parsing, play-zoom staging, `spend_watchdog` cap, one-time re-ask, and `north_rear`/`b2` outcome routing. `selftest_art_calibration.py` passed (`0 failure(s)`). Marked clean.
+- landed: main (with this log entry)
+- machine: nothing
+
+## SCAN_UNREAD_PIPELINE close_check.py   Sat Dec  5 18:39:47 PST 2026
+- files: src/RimMandrake/rimflow/close_check.py, src/RimMandrake/rimflow/selftest_close_check.py
+- result: CLEAN
+- what: Read `close_check.py` and `selftest_close_check.py` whole against `design/specs/2026-11-23-close-check/boundary.md`. Verified git Unmeasured handling, substance vs form split, reopen window retention on failure, dry-run safety, and isolated temp-dir tests. `code_review_status.py check` read CLEAN (10 of 10). Marked both clean.
+- landed: main (with this log entry)
+- machine: nothing
+
+## SCAN_UNREAD_PIPELINE control_snapshot.py   Sat Dec  5 18:39:47 PST 2026
+- files: src/RimMandrake/rimflow/control_snapshot.py
+- result: CLEAN
+- what: Read `control_snapshot.py` whole against `design/specs/2026-11-29-one-control-store/boundary.md`. Verified single-transaction build, flock push serialization, atomic temp+fsync+replace write, and stale/malformed `SettingUnreadable` guards. `selftest_control_settings.py` passed (30 of 30). Marked clean.
+- landed: main (with this log entry)
+- machine: nothing
