@@ -1,0 +1,161 @@
+{
+  "mod": "Graffiti",
+  "why": "Visit 1 of 0.1.0 (2026-12-06): the walk map that src/RimMandrake/Graffiti/walk_build.py builds on one fresh quicktest map from the mod's own staging probes (RM_GraffitiStage, RM_GraffitiSocialProof). No station shows a finished event (no raid, no blast): no START twin is owed. Raids are paused (raid_pause.py), so the raid-mark bars are decided by their stage-6 checks and shown on no station. Rects are what the probes answer on the quicktest's 250 x 250 map.",
+  "save": "GRAFFITI_0.1.0_WALK_REBUILT_20261206_104002",
+  "rebuild": {
+    "why": "one fresh quicktest map, every station built by walk_build.py, which saves GRAFFITI_0.1.0_WALK; the load step loads it back",
+    "steps": [
+      {
+        "run": "src/RimMandrake/Graffiti/walk_build.py",
+        "args": [
+          "{out}",
+          "--save",
+          "GRAFFITI_0.1.0_WALK",
+          "--record-as",
+          "GRAFFITI_0.1.0_WALK_REBUILT"
+        ]
+      },
+      {
+        "load": "GRAFFITI_0.1.0_WALK"
+      }
+    ],
+    "save_as": "GRAFFITI_0.1.0_WALK_REBUILT"
+  },
+  "stations": [
+    {
+      "name": "Colony and spree corridor",
+      "rect": [
+        103,
+        110,
+        44,
+        30
+      ],
+      "bars": [
+        "mark_appears",
+        "marks_various",
+        "inv_spree",
+        "own_fun",
+        "walk_lived_in"
+      ],
+      "look": "A lived-in base (bedrooms, hall, workshop, corridor between them). Two colonists ran a painting spree for 5000 ticks before the save: their marks stand along the corridor and the rooms. Unpause and watch the colonists live with the walls: joy painting, idle tags, viewers' thoughts (Needs tab)."
+    },
+    {
+      "name": "Social wall",
+      "rect": [
+        107,
+        126,
+        22,
+        10
+      ],
+      "bars": [
+        "mockery",
+        "tribute_memorial",
+        "ideo_sigil",
+        "inv_ideo_sigils",
+        "fights_reasons",
+        "inv_social_layer"
+      ],
+      "look": "The hall's back wall, painted by the player's orders: a mockery by GrfWkMock about GrfWkSubj (they feud), a tribute by GrfWkLove to GrfWkSubj (lovers), the faith's halo sigil and its drip-frame sigil by GrfWkFaith. Read each colonist's thoughts and opinions (Social tab, Log); the subject may confront the painter."
+    },
+    {
+      "name": "Outside wall",
+      "rect": [
+        127,
+        110,
+        16,
+        5
+      ],
+      "bars": [
+        "inv_breach_bias",
+        "visitors",
+        "inv_visitors"
+      ],
+      "look": "The colony's outer south wall: a warning glyph and an insult to a hostile faction, painted by GrfWkOut. Read the glyph and the insult at play zoom, outdoors."
+    },
+    {
+      "name": "Gallery",
+      "rect": [
+        111,
+        12,
+        28,
+        22
+      ],
+      "bars": [
+        "inv_mark_art_set",
+        "reads_at_play_zoom",
+        "punk_register",
+        "no_english",
+        "not_dirt"
+      ],
+      "look": "Every mark of the mod on rows of steel, granite and wood wall, with vanilla filth (dirt, trash, blood, rubble, vomit, slime) on the floor in front for comparison. Each should read as a deliberate punk mark: no signage, no English, never dirt."
+    },
+    {
+      "name": "Faces room",
+      "rect": [
+        10,
+        12,
+        20,
+        16
+      ],
+      "bars": [
+        "sits_on_wall",
+        "inv_mark_on_wall"
+      ],
+      "look": "One room: the same tag on each of its four walls from inside, and on each wall's outer face. Each mark lies on its wall's face and climbs onto the wall top."
+    },
+    {
+      "name": "Same hand pair",
+      "rect": [
+        6,
+        214,
+        43,
+        5
+      ],
+      "bars": [
+        "ugliness_visible"
+      ],
+      "look": "One colonist's hand: a vandal scrawl beside a tally, left to right. The scrawl should look uglier, and its inspect line and Beauty agree."
+    },
+    {
+      "name": "Craft ladder",
+      "rect": [
+        6,
+        224,
+        29,
+        5
+      ],
+      "bars": [
+        "art_skill",
+        "inv_beauty_and_craft"
+      ],
+      "look": "One mark at every craft from awful to legendary, left to right on one wall: what seven skill levels leave."
+    },
+    {
+      "name": "Beauty ladder",
+      "rect": [
+        6,
+        234,
+        34,
+        5
+      ],
+      "bars": [
+        "inv_beauty_and_craft"
+      ],
+      "look": "Every mark on one wall, worst Beauty on the left, best on the right. Turn on the Beauty overlay to read each."
+    },
+    {
+      "name": "Ugliest hands beside dirt",
+      "rect": [
+        10,
+        40,
+        32,
+        7
+      ],
+      "bars": [
+        "not_dirt",
+        "ugliness_visible"
+      ],
+      "look": "The ugliest hands (awful scrawls) on one lit wall with vanilla dirt at the wall's foot: ugly paint should still read as paint, not dirt."
+    }
+  ]
+}

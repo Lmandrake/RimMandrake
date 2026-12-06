@@ -1,0 +1,42 @@
+{
+ "cells": {
+  "G1": {
+   "hash": "1980b7ec8b7619a5cf2dfe480271f9777ae91dc3b6677cb63e37d997f57e611a",
+   "name": "Colony and spree corridor"
+  },
+  "G2": {
+   "hash": "10643f7c47b6a0c4dfafcfa5d5a3489c0130460cbc9bcc133ce81806efc16548",
+   "name": "Gallery"
+  },
+  "G3": {
+   "hash": "fe4cf7dcdb71dca629f5f32bf0635dc08f5eb709bc33a4624160e08d2de64026",
+   "name": "Faces room"
+  },
+  "G4": {
+   "hash": "1db2bb05a757f33696b28115dd67e83a1901efeffd1dd3d22f7184c9d4ef145b",
+   "name": "Same hand pair"
+  },
+  "G5": {
+   "hash": "ccc228637d534454a90999ed2ee5061e6202384ef9148672035dc0cbb1516e52",
+   "name": "Craft ladder"
+  },
+  "G6": {
+   "hash": "f2f25fdfe16b30aeae8e46b5e38d9c0dbd989553a0eb7b7e39e2415ee8124ba7",
+   "name": "Beauty ladder"
+  },
+  "G7": {
+   "hash": "7d84550ddf525f0bc4c735e2ceb36829fd73b483a34c1d9ff24435c2587472b5",
+   "name": "Ugliest hands beside dirt"
+  },
+  "G8": {
+   "hash": "9e9dd3676b9bc8cd215dad5032e096c86f635a8eeb608ff62bc5c0a9d535e00f",
+   "name": "Social wall"
+  },
+  "G9": {
+   "hash": "4ce35fa71111d1d01d914f03d61d692691e4c1d60d7c1242869c1dab705380a5",
+   "name": "Outside wall"
+  }
+ },
+ "save": "GRAFFITI_0.1.0_WALK_REBUILT_20261206_104002",
+ "staged_at": "2026-12-06T10:40:19-08:00"
+}

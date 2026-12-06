@@ -1,0 +1,15 @@
+# Graffiti 0.1.0 walk: grid key
+
+Save `GRAFFITI_0.1.0_WALK_REBUILT_20261206_104002` on ArchBig (tier graffiti_solo, 12 mods), staged 2026-12-06 10:40 PST by `walk_stage.py Graffiti --game ArchBig --rebuild` (builder `src/RimMandrake/Graffiti/walk_build.py`). Captures: `D:\ClaudeWork\rimmandrake\showings\walk_stage_Graffiti_20261206_103925`. Each station has a sign book (key G1..G9) at its lower-left corner. Every cell is new since his last look (he has not looked at Graffiti before).
+
+| # | sign | station | cells (x, z, w, h) | bars | what to look at |
+|---|---|---|---|---|---|
+| 1 | G1 | Colony and spree corridor | 103, 110, 44, 30 | mark_appears, marks_various, inv_spree, own_fun, walk_lived_in | A lived-in base (bedrooms, hall, workshop, corridor between them). Two colonists ran a painting spree for 5000 ticks before the save: their marks stand along the corridor and the rooms. Unpause and watch the colonists live with the walls: joy painting, idle tags, viewers' thoughts (Needs tab). |
+| 2 | G8 | Social wall | 107, 126, 22, 10 | mockery, tribute_memorial, ideo_sigil, inv_ideo_sigils, fights_reasons, inv_social_layer | The hall's back wall, painted by the player's orders: a mockery by GrfWkMock about GrfWkSubj (they feud), a tribute by GrfWkLove to GrfWkSubj (lovers), the faith's halo sigil and its drip-frame sigil by GrfWkFaith. Read each colonist's thoughts and opinions (Social tab, Log); the subject may confront the painter. |
+| 3 | G9 | Outside wall | 127, 110, 16, 5 | inv_breach_bias, visitors, inv_visitors | The colony's outer south wall: a warning glyph and an insult to a hostile faction, painted by GrfWkOut. Read the glyph and the insult at play zoom, outdoors. |
+| 4 | G2 | Gallery | 111, 12, 28, 22 | inv_mark_art_set, reads_at_play_zoom, punk_register, no_english, not_dirt | Every mark of the mod on rows of steel, granite and wood wall, with vanilla filth (dirt, trash, blood, rubble, vomit, slime) on the floor in front for comparison. Each should read as a deliberate punk mark: no signage, no English, never dirt. |
+| 5 | G3 | Faces room | 10, 12, 20, 16 | sits_on_wall, inv_mark_on_wall | One room: the same tag on each of its four walls from inside, and on each wall's outer face. Each mark lies on its wall's face and climbs onto the wall top. |
+| 6 | G4 | Same hand pair | 6, 214, 43, 5 | ugliness_visible | One colonist's hand: a vandal scrawl beside a tally, left to right. The scrawl should look uglier, and its inspect line and Beauty agree. |
+| 7 | G5 | Craft ladder | 6, 224, 29, 5 | art_skill, inv_beauty_and_craft | One mark at every craft from awful to legendary, left to right on one wall: what seven skill levels leave. |
+| 8 | G6 | Beauty ladder | 6, 234, 34, 5 | inv_beauty_and_craft | Every mark on one wall, worst Beauty on the left, best on the right. Turn on the Beauty overlay to read each. |
+| 9 | G7 | Ugliest hands beside dirt | 10, 40, 32, 7 | not_dirt, ugliness_visible | The ugliest hands (awful scrawls) on one lit wall with vanilla dirt at the wall's foot: ugly paint should still read as paint, not dirt. |
