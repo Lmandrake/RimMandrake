@@ -204,6 +204,54 @@ namespace RimMandrake.FlowWorks.LiquidTypes
             return string.IsNullOrEmpty(baseString) ? content : baseString + "\n" + content;
         }
 
+        private static Material gaugeFrameMat;
+
+        /// <summary>tank_side_shows_fill_and_liquid (FlowWorks 0.2.0): sight glass (Scrapper/Industrial) or inset window
+        /// (Modern/Futuristic) showing fill fraction and stored liquid colour.</summary>
+        protected override void DrawAt(Vector3 drawLoc, bool flip = false)
+        {
+            base.DrawAt(drawLoc, flip);
+            string look = Machinery.RM_LiquidJoins.LookOf(this) ?? Machinery.RM_MachinerySettings.pipeDefaultLook;
+            Color col = storedLiquid != null ? storedLiquid.color : Color.clear;
+            var q = Machinery.RM_TankGaugeMath.Compute(
+                Machinery.RM_MachinerySettings.tankGaugeEnabled, look, storedUnits, Capacity, col.r, col.g, col.b, col.a);
+            if (!q.Visible) return;
+            gaugeFrameMat ??= SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.08f, 0.09f, 0.10f, 0.78f));
+            float y = drawLoc.y + Altitudes.AltInc * 1.5f;
+            Vector3 framePos = new Vector3(drawLoc.x + q.OffsetX, y, drawLoc.z + q.OffsetZ);
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(framePos, Quaternion.identity, new Vector3(q.FrameWidth, 1f, q.FrameHeight)), gaugeFrameMat, 0);
+            if (q.FillHeight > 0.002f)
+            {
+                float fillZ = framePos.z - (q.FrameHeight - q.FillHeight) * 0.5f;
+                Vector3 fillPos = new Vector3(framePos.x, y + 0.001f, fillZ);
+                Material fillMat = SolidColorMaterials.SimpleSolidColorMaterial(new Color(q.R, q.G, q.B, q.A));
+                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(fillPos, Quaternion.identity, new Vector3(q.FrameWidth * 0.72f, 1f, q.FillHeight)), fillMat, 0);
+            }
+        }
+
+        /// <summary>Live proof readout for scene_tank_gauges: checks gauge visibility, fill parity, and colour parity across spawned tanks.</summary>
+        public static string ProofTankGauges(string arg)
+        {
+            Map map = Find.CurrentMap;
+            if (map == null) return "REFUSED: no map";
+            int total = 0, matched = 0, empty = 0, partial = 0, full = 0;
+            foreach (Thing b in map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingArtificial))
+            {
+                if (!(b is Building_LiquidTank t) || !t.Spawned) continue;
+                total++;
+                string look = Machinery.RM_LiquidJoins.LookOf(t) ?? Machinery.RM_MachinerySettings.pipeDefaultLook;
+                Color col = t.storedLiquid != null ? t.storedLiquid.color : Color.clear;
+                var q = Machinery.RM_TankGaugeMath.Compute(
+                    Machinery.RM_MachinerySettings.tankGaugeEnabled, look, t.storedUnits, t.Capacity, col.r, col.g, col.b, col.a);
+                float want = Machinery.RM_TankGaugeMath.FillFraction(t.storedUnits, t.Capacity);
+                if (q.Visible && System.Math.Abs(q.Fill - want) < 1e-4f) matched++;
+                if (want <= 0f) empty++;
+                else if (want >= 0.999f) full++;
+                else partial++;
+            }
+            return $"TANKGAUGES total={total} matched={matched} empty={empty} partial={partial} full={full}";
+        }
+
         public override void ExposeData()
         {
             base.ExposeData();

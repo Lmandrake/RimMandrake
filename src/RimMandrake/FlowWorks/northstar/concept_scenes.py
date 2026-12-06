@@ -4290,6 +4290,50 @@ def _pit_depth_look(S):
     S.row('PDL_no_new_error_line', not errs, {'count': len(errs), 'lost': tap.lost}, unmeasured=tap.lost > 0)
 
 
+# sc_tank_gauges (FlowWorks 0.2.0 bar tank_side_shows_fill_and_liquid): tanks at empty, partial, and full holding
+# water and tar across looks; screenshot beside ProofTankGauges state read.
+TG_TANK = 'RimMandrake.FlowWorks.LiquidTypes.Building_LiquidTank'
+
+
+def _tank_gauges(S):
+    import validation_core as V
+    tap = V.tap_start(S.B)
+    ox, oz = O[0] + 4, O[1] + 4
+    S.call('jawa/destroy_batch', rects='%d,%d,20,10' % (ox - 2, oz - 2), categories='Building,Plant,Item,Filth')
+    S.call('jawa/set_terrain_batch', ops='Soil:%d,%d,20,10' % (ox - 2, oz - 2))
+    S.call('jawa/set_roof_batch', ops='None:%d,%d,20,10' % (ox - 2, oz - 2))
+    S.call('jawa/weather_set', weather='Clear', lockWeather=True)
+
+    ops = [
+        'RM_LiquidTank:%d,%d' % (ox + 2, oz + 2),   # empty
+        'RM_LiquidTank:%d,%d' % (ox + 6, oz + 2),   # partial water
+        'RM_LiquidTank:%d,%d' % (ox + 10, oz + 2),  # full water
+        'RM_LiquidTank:%d,%d' % (ox + 14, oz + 2),  # partial tar
+    ]
+    S.call('jawa/build_batch', ops=';'.join(ops), faction='player', wipeExisting=False)
+    S.call('jawa/static_call', type='RimMandrake.FlowWorks.LiquidTypes.FlowWorksTankDebug',
+           method='ProofSetTank', arg='%d,%d;RM_Liquid_FreshWater;80000' % (ox + 6, oz + 2))
+    S.call('jawa/static_call', type='RimMandrake.FlowWorks.LiquidTypes.FlowWorksTankDebug',
+           method='ProofSetTank', arg='%d,%d;RM_Liquid_FreshWater;160000' % (ox + 10, oz + 2))
+    S.call('jawa/static_call', type='RimMandrake.FlowWorks.LiquidTypes.FlowWorksTankDebug',
+           method='ProofSetTank', arg='%d,%d;RM_Liquid_Tar;80000' % (ox + 14, oz + 2))
+    S.ticks(60)
+    S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, w=18, h=6, outputPath='tank_gauges.png')
+
+    r = S.sc(TG_TANK, 'ProofTankGauges', '')
+    blind = not isinstance(r, str) or not r.startswith('TANKGAUGES')
+    tot = None if blind else _num(r, 'total')
+    matched = None if blind else _num(r, 'matched')
+    empty = None if blind else _num(r, 'empty')
+    partial = None if blind else _num(r, 'partial')
+    full = None if blind else _num(r, 'full')
+    S.row('TG_fill_matches_stock', not blind and (tot or 0) >= 4 and matched == tot, {'read': r}, unmeasured=blind)
+    S.row('TG_empty_partial_full_seen', not blind and (empty or 0) >= 1 and (partial or 0) >= 1 and (full or 0) >= 1,
+          {'read': r}, unmeasured=blind)
+    errs = [e for e in tap.since() if str(e.get('Level', '')).lower() in ('error', 'exception')]
+    S.row('TG_no_new_error_line', not errs, {'count': len(errs), 'lost': tap.lost}, unmeasured=tap.lost > 0)
+
+
 def _vacuous(v):
     """A read that cannot carry a verdict: nothing, a REFUSED reply, or every field empty/zero. Its row is UNMEASURED."""
     if v is None or (isinstance(v, str) and (not v.strip() or 'REFUSED' in v)):
@@ -5035,6 +5079,7 @@ scene_works_rebuild_turn = _run('scene_works_rebuild_turn', _works_rebuild_turn)
 scene_rain_fills_moat = _run('scene_rain_fills_moat', _rain_fills_moat)
 scene_swale_soaks = _run('scene_swale_soaks', _swale_soaks)
 scene_pit_depth_look = _run('scene_pit_depth_look', _pit_depth_look)
+scene_tank_gauges = _run('scene_tank_gauges', _tank_gauges)
 STAGE3_SCENES = {f.__name__: f for f in (scene_fill_front, scene_one_surface, scene_source_pays, scene_pawn_height,
                  scene_hose_look, scene_trench_cover, scene_ice, scene_moat_raid, scene_moat_walkers,
                  scene_trench_cover_pawns, scene_islands_walker, scene_toss_flame, scene_wetting,
@@ -5045,7 +5090,7 @@ STAGE3_SCENES = {f.__name__: f for f in (scene_fill_front, scene_one_surface, sc
                  scene_drawbridge_shores, scene_canal_film_crops, scene_pump_station_gain, scene_pipe_down_pit_wall,
                  scene_dig_controls, scene_pool_intake_lift, scene_pour_spreads, scene_wet_sluice_face,
                  scene_hidden_body_sign, scene_steel_span_pawn, scene_works_rebuild_turn, scene_rain_fills_moat,
-                 scene_swale_soaks, scene_pit_depth_look)}
+                 scene_swale_soaks, scene_pit_depth_look, scene_tank_gauges)}
 
 
 def _hole_prison_stage(B, snapshot, reload_snapshot, receipt, save_mid=None, load_mid=None):

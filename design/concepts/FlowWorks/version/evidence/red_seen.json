@@ -636,6 +636,19 @@
   "rc": 1,
   "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
  },
+ "T_TANK_GAUGE_OFFLINE": {
+  "at": "2026-12-06T14:34:42Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only TankGauge*",
+  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "last": "tank gauge look geometry, fill fraction, and liquid colour: worst 128 over limit 0 in 480 cases; first: Scrapper/Water stock=0: fill=1 != 0",
+  "patch": "--- a/src/RimMandrake/FlowWorks/Source/Machinery/RM_TankGaugeMath.cs\n+++ b/src/RimMandrake/FlowWorks/Source/Machinery/RM_TankGaugeMath.cs\n@@ -55,7 +55,7 @@\n \t\t\t\treturn default;\n \t\t\t}\n \t\t\tTankGaugeKind kind = KindForLook(look);\n-\t\t\tfloat fill = FillFraction(storedUnits, capacity);\n+\t\t\tfloat fill = 1.0f;\n \t\t\tfloat fw = kind == TankGaugeKind.InsetWindow ? 0.42f : 0.14f;\n \t\t\tfloat fh = kind == TankGaugeKind.InsetWindow ? 0.56f : 0.72f;\n \t\t\tfloat ox = kind == TankGaugeKind.InsetWindow ? 0.0f : 0.34f;\n",
+  "patch_files": [
+   "src/RimMandrake/FlowWorks/Source/Machinery/RM_TankGaugeMath.cs"
+  ],
+  "patch_sha": "d91e218e8b94c627",
+  "rc": 1,
+  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+ },
  "T_TOSS_FLAME_OFFLINE": {
   "at": "2026-11-23T10:12:34Z",
   "command": "python3 src/RimMandrake/FlowWorks/selftest_stage3_owed.py --only toss_flame",

@@ -115,6 +115,9 @@ namespace RimMandrake.FlowWorks.Machinery
 		/// <summary>pool_intake_feeds_pump (0.2.0): fixed pool intakes buildable in deep liquid beside standable shore feed pumps on their network.</summary>
 		public static bool poolIntakeEnabled = true;
 
+		/// <summary>tank_side_shows_fill_and_liquid (0.2.0): draw tank side fill gauge (sight glass on Scrapper/Industrial, inset window on Modern/Futuristic).</summary>
+		public static bool tankGaugeEnabled = true;
+
 		private static List<string> disabledMachines = new List<string>();
 
 		// Shipped value of every public static bool/float/int/string setting above, read from the field initialisers.
@@ -192,6 +195,7 @@ namespace RimMandrake.FlowWorks.Machinery
 			Scribe_Values.Look(ref buriedPipeEnabled, "buriedPipeEnabled", true);
 			Scribe_Values.Look(ref pipeFollowsPitEnabled, "pipeFollowsPitEnabled", true);
 			Scribe_Values.Look(ref poolIntakeEnabled, "poolIntakeEnabled", true);
+			Scribe_Values.Look(ref tankGaugeEnabled, "tankGaugeEnabled", true);
 			Scribe_Values.Look(ref pipePoleMaxSpan, "pipePoleMaxSpan", 12f);
 			Scribe_Values.Look(ref pipePoleSag, "pipePoleSag", 0.02f);
 			Scribe_Values.Look(ref litresPerFilth, "litresPerFilth", 400);
@@ -327,6 +331,8 @@ namespace RimMandrake.FlowWorks.Machinery
 			}
 			list.CheckboxLabeled("Pool intakes draw from deep pools for pumps", ref poolIntakeEnabled,
 				"On: pool intakes can be built in deep liquid beside a standable shore and feed pumps on their network. Off: hidden from build menu and inactive.");
+			list.CheckboxLabeled("Tank sides show fill level and liquid colour", ref tankGaugeEnabled,
+				"On: tanks display a sight glass (Scrapper/Industrial) or inset window (Modern/Futuristic) showing fill height and stored liquid colour. Off: hidden.");
 			bool linksWas = pipeLinksIntoMachines, fitWas = joinFittings, underWas = pipesUnderToCentre, varWas = pipeStraightVariants;
 			list.CheckboxLabeled("Pipes run right up to the tanks and machines they join (art only)", ref pipeLinksIntoMachines,
 				"On: a pipe beside a tank, pump or still draws its run on to the shared edge, so you can see it joins. Off: it ends in a cap short of it. Needs a restart to take effect if it was off at startup.");
