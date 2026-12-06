@@ -148,6 +148,120 @@
     "OWNER:1795845540958282276"
    ],
    "text": "One command is one drag over an area. The feller fells every tree in the area, one after another, and is then free. The digger's command is one drag over the footprint of one pit. A drag is not a standing work area: it ends when the work in it is done. An interrupted command is given up, and the player drags again over the rest. This replaces his card of 2026-11-27 (one click, one tree or one pit square)."
+  },
+  {
+   "id": "d_training_trainable",
+   "speaker": "agent",
+   "delegated_by": "Designer, Evidence-for-Ask (no evidence against the obvious answer)",
+   "source": [
+    "CONDUCTOR:1796536916576167845",
+    "OWNER:1796536251217112774"
+   ],
+   "text": "Each species gets one new trainable on the Animals tab, after Obedience, as vanilla Dig and AttackTarget sit. Only an animal that has learned it shows the command."
+  },
+  {
+   "id": "d_ordered_pit_depth",
+   "speaker": "agent",
+   "delegated_by": "Designer, Evidence-for-Ask (no evidence against the obvious answer)",
+   "source": [
+    "CONDUCTOR:1796536916576167845",
+    "src/RimMandrake/FlowWorks/Source/RM_DigDepthMath.cs",
+    "OWNER:1795854059200685877"
+   ],
+   "text": "One drag digs every cell of the footprint to the depth that a colonist's FlowWorks dig reaches under its Mod Setting (2 m by default), in FlowWorks' own steps. Each cell is a real FlowWorks pit cell with its spoil. A deeper dig stays with machine labour (his card of 2026-10-21, src/RimMandrake/FlowWorks/Source/RM_DigDepthMath.cs). The animal is exceptional in speed, not in depth."
+  },
+  {
+   "id": "d_not_vanilla_dig",
+   "speaker": "agent",
+   "delegated_by": "Designer, Evidence-for-Ask (no evidence against the obvious answer)",
+   "source": [
+    "CONDUCTOR:1796536916576167845",
+    "OWNER:1795854059200685877",
+    "OWNER:1796520133053919133"
+   ],
+   "text": "Our digger does not carry vanilla Odyssey's Dig. Its ordered work is the pit (meta-rule (a)); its rock mining is only its own habit. The megavole mines rock that the player marks; our digger mines rock that nobody marked and digs the pits that the player drags. No job has two systems."
+  },
+  {
+   "id": "d_command_reads_like_attack_target",
+   "speaker": "agent",
+   "delegated_by": "Designer, Evidence-for-Ask (no evidence against the obvious answer)",
+   "source": [
+    "CONDUCTOR:1796536916576167845",
+    "OWNER:1796536263089556438"
+   ],
+   "text": "The command reads like vanilla AttackTarget: a button on the selected trained animal, then the drag. A refusal shows its reason at the drag."
+  },
+  {
+   "id": "d_habit_sign",
+   "speaker": "agent",
+   "delegated_by": "Designer, Evidence-for-Ask (no evidence against the obvious answer)",
+   "source": [
+    "CONDUCTOR:1796536916576167845",
+    "design/RimMandrake/standing_rulings.md"
+   ],
+   "text": "Every unordered act (a pit dug, rock mined, a tree felled, a sapling left, a pit filled back) leaves a sign that the player can trace to the animal. A routine act sends no letter. Stage 3 picks the form."
+  },
+  {
+   "id": "d_command_leaves_pen",
+   "speaker": "agent",
+   "delegated_by": "Designer, Evidence-for-Ask (no evidence against the obvious answer)",
+   "source": [
+    "CONDUCTOR:1796536916576167845",
+    "OWNER:1796520107795814366"
+   ],
+   "text": "A command takes a penned animal out of its pen to the area. After the command ends (done or given up), the animal is a pen animal outside its pen, and vanilla's handlers take it back. Until then its habit may act near it."
+  },
+  {
+   "id": "d_reload_not_interruption",
+   "speaker": "agent",
+   "delegated_by": "Designer, Evidence-for-Ask (no evidence against the obvious answer)",
+   "source": [
+    "CONDUCTOR:1796536916576167845",
+    "OWNER:1795936242449803640"
+   ],
+   "text": "A save and a load is not an interruption: a command in progress goes on after a load."
+  },
+  {
+   "id": "d_yield_as_colonist",
+   "speaker": "agent",
+   "delegated_by": "Designer, Evidence-for-Ask (no evidence against the obvious answer)",
+   "source": [
+    "CONDUCTOR:1796536916576167845",
+    "OWNER:1795936242449803640"
+   ],
+   "text": "A felled tree gives wood, and a dug pit gives spoil, as a colonist's work does."
+  },
+  {
+   "id": "d_sapling_where_it_grows",
+   "speaker": "agent",
+   "delegated_by": "Designer, Evidence-for-Ask (no evidence against the obvious answer)",
+   "source": [
+    "CONDUCTOR:1796536916576167845",
+    "GUIDING_PRINCIPLES.md",
+    "OWNER:1796520107795814366"
+   ],
+   "text": "The feller leaves a sapling only on a cell where that tree can grow (GUIDING_PRINCIPLES.md entry 1: conditions, not biome). With no such cell near it, it leaves none."
+  },
+  {
+   "id": "d_feller_bounded_by_pen",
+   "speaker": "agent",
+   "delegated_by": "Designer, Evidence-for-Ask (no evidence against the obvious answer)",
+   "source": [
+    "CONDUCTOR:1796536916576167845",
+    "OWNER:1796520107795814366"
+   ],
+   "text": "The feller's own felling is bounded by the pen only, home area included, as his words say ('wanted or no')."
+  },
+  {
+   "id": "d_digger_reach_pen_only",
+   "speaker": "agent",
+   "delegated_by": "Designer, Evidence-for-Ask (the fresh review struck the ask as already answered)",
+   "source": [
+    "CONDUCTOR:1796537016162123963",
+    "OWNER:1796520133053919133",
+    "OWNER:1796520107795814366"
+   ],
+   "text": "The digger's own rock mining and its filling-back of pits are bounded by the pen only, home area included. Only its own pits stay outside the home area (meta-rule (b)). He picked rock mining with no bound on a card that named its cost, tunnels where he did not choose. In a mountain base, a pen with built walls holds it; a pen cut into rock does not."
   }
  ],
  "asks": [
@@ -293,19 +407,23 @@
   },
   {
    "id": "ask_ordered_dig_result",
-   "status": "draft",
+   "status": "struck",
    "source": "OWNER:1795854059200685877",
    "text": "When you click 'dig here' on soil, the result is a FlowWorks pit cell (depth, fills with rain). One click = one cell to what depth: one dig step, or the full depth a colonist would dig?",
    "evidence_against": "",
-   "about": []
+   "about": [],
+   "struck_why": "taken delegated, no evidence against the obvious answer (d_ordered_pit_depth, CONDUCTOR:1796536916576167845)",
+   "struck_by": "rm-role-designer-1796536723"
   },
   {
    "id": "ask_training_form",
-   "status": "draft",
+   "status": "struck",
    "source": "OWNER:1795845538111727449",
    "text": "How does the player see that an animal can take orders: a new trainable on the Animals tab (as vanilla Dig and Attack-target are), or does any adult of the species take orders once tamed?",
    "evidence_against": "",
-   "about": []
+   "about": [],
+   "struck_why": "taken delegated, no evidence against the obvious answer (d_training_trainable, CONDUCTOR:1796536916576167845)",
+   "struck_by": "rm-role-designer-1796536723"
   },
   {
    "id": "a_root_2",
@@ -406,8 +524,39 @@
    "evidence_against": "",
    "offers_removal": false,
    "author": "rm-role-designer-1796520466",
-   "status": "draft",
-   "source": "OWNER:1796520133053919133"
+   "status": "struck",
+   "source": "OWNER:1796520133053919133",
+   "struck_why": "reworded and widened to the backfill as a_digger_reach",
+   "struck_by": "rm-role-designer-1796536723"
+  },
+  {
+   "id": "a_digger_reach",
+   "text": "With no order, your digger digs pits outside the home area and mines rock (your 'Both 2 + 3'). Where may its own rock mining and its filling-back of pits reach? (a) Outside the home area only, as its pits: the home area that you draw is the one line that keeps all of the digger's own work out of the base. (b) Anywhere near it, home area included; only the pen bounds it. I recommend (a). The case: a mountain base. A digger in it, loose or penned, mines the natural rock near it, the rock walls of its own pen included. It can open a room to the outside, or widen a room until the overhead mountain caves in. Under (b), your brake 'pen it on ground it cannot dig' does not hold in a mountain, because a pen cut into rock has walls that it can mine. Under (b), it can also fill back a pit that you dug on purpose inside the base, such as a moat. What (a) costs: in a mountain base, the risk that you wanted lives at the edge of the base, never inside it. This does not touch the feller: by your words, it fells a tree near it wherever it is.",
+   "decision": "whether the digger's unordered rock mining and pit filling-back may act inside the home area",
+   "about": [
+    "inv_digger_own_digging",
+    "inv_digger_backfills",
+    "inv_pen_contains_habit"
+   ],
+   "owner_cites": [
+    "OWNER:1796520133053919133",
+    "OWNER:1796520107795814366",
+    "OWNER:1795854059200685877"
+   ],
+   "evidence_against": "The obvious answer is (a), one line for all of the digger's own work. Against it: he bound only the pits by the home area. He picked 'Real pits on its own, never inside the home area' and 'Rock, as a colonist mines rock' together ('Both 2 + 3', OWNER:1796520133053919133), and he named the pen, not the home area, as the control, with the work 'wanted or no' (OWNER:1796520107795814366). So (a) narrows his rule (c), which he picked with no bound. That is not mine to narrow without him.",
+   "offers_removal": false,
+   "author": "rm-role-designer-1796536723",
+   "status": "struck",
+   "source": [
+    "OWNER:1796520133053919133",
+    "OWNER:1796520107795814366"
+   ],
+   "review": {
+    "by": "rm-judge a3e716d97bc0a2b6d (fresh Opus, not the author)",
+    "verdict": "struck",
+    "why": "Already answered by his words: he picked 'Rock, as a colonist mines rock' with no home-area bound on a card that named the cost 'tunnels where he did not choose' (OWNER:1796520133053919133), and named the pen as the control, 'wanted or no' (OWNER:1796520107795814366). The facts hold (mining opens rooms; a roof cell with no support within about 6 cells caves in), but a pen with built walls keeps his brake. Fix taken: recorded delegated as d_digger_reach_pen_only, the filling-back included."
+   },
+   "struck_why": "taken delegated as d_digger_reach_pen_only (CONDUCTOR:1796537016162123963)"
   }
  ],
  "inventory": [
@@ -498,12 +647,15 @@
   },
   {
    "id": "inv_training_directs",
-   "text": "Training lets the player direct the animal's work to a chosen place (the form of training is open).",
+   "text": "Training lets the player direct the animal's work: one new trainable per species on the Animals tab, after Obedience (d_training_trainable).",
    "impl": "absent",
    "search_scope": "src/ (no UtilityCreatures code); vanilla Odyssey has TrainableDef Dig and AttackTarget (RimSage, Defs/Odyssey/ThingDefs_Races/Races_Animal.xml:2582)",
    "proof": "missing",
    "scope": "approved",
-   "source": "OWNER:1795845538111727449"
+   "source": [
+    "OWNER:1795845538111727449",
+    "CONDUCTOR:1796536916576167845"
+   ]
   },
   {
    "id": "inv_mod_settings",
@@ -586,17 +738,27 @@
  "contradictions": [
   {
    "id": "c_vanilla_dig_trainable",
-   "status": "open",
+   "status": "resolved",
    "text": "Vanilla Odyssey (every DLC is assumed) already has TrainableDef Dig: 'The animal will mine rock designated for mining. Animals are generally slow and inefficient at mining.' Only the megavole carries it (specialTrainables). His meta-rule (c), 'standard mountain-type mining', is therefore a vanilla capability. The design must say whether our digger opts into vanilla Dig (and is exceptional at it, per his balance) or has its own route, and must not ship two dig systems a player cannot tell apart.",
    "source": "design/concepts/UtilityCreatures/admission_proposal.md",
    "asked_in": "a_digger_habit, a_which_animals",
-   "note": "He chose rock mining for our digger knowing the megavole cost (OWNER:1796520133053919133). Open for stage 2: how the player tells our digger's mining from vanilla Dig (and whether ours rides vanilla Dig)."
+   "note": "He chose rock mining for our digger knowing the megavole cost (OWNER:1796520133053919133). Open for stage 2: how the player tells our digger's mining from vanilla Dig (and whether ours rides vanilla Dig).",
+   "resolved": true,
+   "resolution": {
+    "source": "CONDUCTOR:1796536916576167845",
+    "text": "d_not_vanilla_dig: our digger does not carry vanilla Dig; its ordered work is the pit, its rock mining only its habit; each unordered act names the animal (d_habit_sign)."
+   }
   },
   {
    "id": "c_vanilla_attack_target",
-   "status": "open",
+   "status": "resolved",
    "text": "Vanilla Odyssey has TrainableDef AttackTarget: a trained animal ordered at one target (Pawn_PlayerSettings, Pawn_TrainingTracker). It is the vanilla precedent for a click order to an animal; the order UI should read like it.",
-   "source": "design/concepts/UtilityCreatures/admission_proposal.md"
+   "source": "design/concepts/UtilityCreatures/admission_proposal.md",
+   "resolved": true,
+   "resolution": {
+    "source": "CONDUCTOR:1796536916576167845",
+    "text": "d_command_reads_like_attack_target: a button on the selected trained animal, then the drag."
+   }
   },
   {
    "id": "c_own_digging_vs_colony",
@@ -618,7 +780,8 @@
    "resolution": {
     "source": "OWNER:1796536263089556438",
     "text": "He picked one drag over an area. The newer words win over his card of 2026-11-27; d_one_click_one_job is replaced by d_command_one_drag."
-   }
+   },
+   "resolved": true
   }
  ],
  "neighbours": [

@@ -69,3 +69,20 @@ One fresh read (rm-judge acd476790ab008c28): both pass; three fixes taken (see t
   click, one tree or square", "A drag that survives a break".
 
 Stage 1 is done. Contradiction c_command_size is resolved: one drag over an area replaces his card of 2026-11-27.
+
+## 2026-12-05 stage 2, the edge (run rm-role-designer-1796536723), about 10:05 PM PST
+
+No ask went to him. Each edge was taken delegated under the Evidence-for-Ask rule, on two ledger notes
+(CONDUCTOR:1796536916576167845, CONDUCTOR:1796537016162123963). The calls are `record.json` decisions
+d_training_trainable, d_ordered_pit_depth, d_not_vanilla_dig, d_command_reads_like_attack_target, d_habit_sign,
+d_command_leaves_pen, d_reload_not_interruption, d_yield_as_colonist, d_sapling_where_it_grows, d_feller_bounded_by_pen
+and d_digger_reach_pen_only.
+
+- Drafted for him and struck: a_digger_reach (whether the home area bounds the digger's own rock mining and its
+  filling-back of pits). A fresh Opus read (rm-judge a3e716d97bc0a2b6d) struck it as already answered: he picked rock
+  mining with no bound on a card that named the cost "tunnels where he did not choose", and named the pen as the
+  control. Taken as d_digger_reach_pen_only. One card from him undoes it.
+- Struck as taken: ask_ordered_dig_result (d_ordered_pit_depth), ask_training_form (d_training_trainable),
+  ask_home_area_rock (widened into a_digger_reach).
+- Resolved: c_vanilla_dig_trainable (our digger does not carry vanilla Dig), c_vanilla_attack_target (the command reads
+  like AttackTarget).
