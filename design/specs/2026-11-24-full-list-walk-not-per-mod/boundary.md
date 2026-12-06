@@ -27,6 +27,11 @@ exit still reads its own walk savegame against its own small list.
 
 ## PROMISES (each one is owed a test of the same name)
 
+- **a-homed-mod-needs-what-its-own-files-need.** A mod built inside other mods' folders, whose
+  `design/concepts/<Mod>/code_home.json` names them (form: `design/specs/2026-12-03-mod-built-check/boundary.md`,
+  a-mod-folder), needs what each home's `About.xml` and the Defs and Patches among its `only` paths need, and nothing
+  that the rest of those folders needs; a file that cannot be used is COULD NOT LOOK (item
+  `RIMMANDRAKE_READ_MOD_CODE_HOME_DIRECTSUN_HAS_NO_FOLDER`).
 - **a-patched-mod-absent-from-the-list-fails.** A mod that the source depends on, patches behind FindMod or names in MayRequire, and
   that is on the whole list he plays, must be on the small list.
 - **a-mod-he-does-not-play-is-named-not-failed.** Such a mod that is not on the whole list reads OFF LIST.

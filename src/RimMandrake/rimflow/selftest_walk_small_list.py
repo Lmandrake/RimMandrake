@@ -258,6 +258,26 @@ def t_a_list_that_cannot_be_read_is_said():
         check("could not be read" in (M.walk_small_list_why("/r", "M", 1, walk) or ""), "a-list-that-cannot-be-read-is-said")
 
 
+def t_a_homed_mod_needs_what_its_own_files_need():
+    """A mod built inside another mod's folder (DirectSun in Creature Behaviors) names it in code_home.json: it needs
+    what each home's About.xml and its own `only` files need, never what the rest of that folder needs (item
+    RIMMANDRAKE_READ_MOD_CODE_HOME_DIRECTSUN_HAS_NO_FOLDER). Red before: mod_dir raised "no source folder"."""
+    H = "src/RimMandrake/Host"
+    root = tree({H + "/About/About.xml": "<ModMetaData><modDependencies><li><packageId>Dep.Mod</packageId></li>"
+                                          "</modDependencies></ModMetaData>",
+                 H + "/Defs/mine.xml": '<Defs><ThingDef MayRequire="Mine.Dep"/></Defs>',
+                 H + "/Defs/other.xml": '<Defs><ThingDef MayRequire="Other.Dep"/></Defs>',
+                 "design/concepts/Homed/code_home.json": json.dumps({"homes": [{"folder": H, "only": [H + "/Defs/mine.xml"]}]}),
+                 "design/concepts/Host/x.md": "x"})
+    try:
+        got = set(SL.mod_needs(root, "Homed"))
+    except Exception as e:      # noqa: BLE001  the red reading before the fix
+        got = "%s: %s" % (type(e).__name__, e)
+    host = set(SL.mod_needs(root, "Host")) if hasattr(SL, "mod_needs") else None
+    check(got == {("id", "dep.mod"), ("id", "mine.dep")} and host == {("id", "dep.mod"), ("id", "mine.dep"), ("id", "other.dep")},
+          "a-homed-mod-needs-what-its-own-files-need (%s; host %s)" % (got, host))
+
+
 def main():
     for t in (t_a_patched_mod_absent_from_the_list_fails,
               t_a_mod_he_does_not_play_is_named_not_failed,
@@ -277,7 +297,7 @@ def main():
               t_a_visit_that_opened_before_the_ruling_keeps_its_save,
               t_the_exit_reads_the_list_too,
               t_an_opening_time_that_cannot_be_read_is_said,
-              t_a_list_that_cannot_be_read_is_said):
+              t_a_list_that_cannot_be_read_is_said, t_a_homed_mod_needs_what_its_own_files_need):
         t()
     print("%d of %d checks failed" % (len(BAD), N[0]))
     return 1 if BAD else 0

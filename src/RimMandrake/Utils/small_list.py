@@ -88,9 +88,43 @@ def mod_dir(root, mod):
     raise CouldNotLook("no source folder of %s under src/" % mod)
 
 
-def needs(moddir):
+def mod_needs(root, mod):
+    """-> needs() of the mod: of its folder src/<tier>/<Mod>, or, for a mod built inside other mods' folders, of each
+    folder that design/concepts/<Mod>/code_home.json names: its About.xml and the Defs and Patches among its `only`
+    paths (mod_built.code_homes; item RIMMANDRAKE_READ_MOD_CODE_HOME_DIRECTSUN_HAS_NO_FOLDER). CouldNotLook when the file
+    cannot be used, or the mod has no folder."""
+    rimflow = os.path.join(os.path.dirname(HERE), "rimflow")
+    if rimflow not in sys.path:
+        sys.path.insert(0, rimflow)
+    import mod_built as MBT
+
+    def read(rel):
+        try:
+            with open(os.path.join(root, rel), encoding="utf-8") as f:
+                return f.read()
+        except FileNotFoundError:
+            return None
+        except (OSError, UnicodeDecodeError) as e:
+            raise CouldNotLook("%s: %s" % (rel, e))
+    homes, problem = MBT.code_homes(mod, read, lambda rel: os.path.isdir(os.path.join(root, rel)))
+    if problem:
+        raise CouldNotLook(problem)
+    if not homes:
+        raise CouldNotLook("no source folder of %s under src/" % mod)
+    out = {}
+    for h in homes:
+        d = os.path.join(root, h["folder"])
+        own = None if h["only"] is None else [os.path.relpath(os.path.join(root, x), d).replace(os.sep, "/")
+                                               for x in h["only"]]
+        for k, rels in needs(d, own).items():
+            out.setdefault(k, set()).update("%s/%s" % (h["folder"], r) if len(homes) > 1 or own else r for r in rels)
+    return {k: sorted(v) for k, v in out.items()}
+
+
+def needs(moddir, only=None):
     """-> {("id"|"name"|"any", key): sorted relative paths}. An "any" key holds its packageIds joined by commas, a "name" key
-    the names of one FindMod joined by newlines; one of them is enough."""
+    the names of one FindMod joined by newlines; one of them is enough. only: the paths under moddir (files or folders)
+    whose Defs and Patches are read; About.xml is always read."""
     out = {}
 
     def put(kind, key, rel):
@@ -101,6 +135,8 @@ def needs(moddir):
     for f in dict.fromkeys(files):
         rel = os.path.relpath(f, moddir).replace(os.sep, "/")
         if re.search(r"(^|/)(bin|obj|review|diag)/", rel):
+            continue
+        if only is not None and rel != "About/About.xml" and not any(rel == o or rel.startswith(o + "/") for o in only):
             continue
         try:
             r = ET.parse(f).getroot()
@@ -245,7 +281,7 @@ def check(root, mod, installed, full, fold):
     tl, bad = resolve(sp["tier"], installed)
     if bad:
         return ["tier %s is refused: %s" % (sp["tier"], "; ".join(bad))], []
-    return judge(needs(mod_dir(root, mod)), sp.get("also"), tl, with_our_names(installed, root), full, fold)
+    return judge(mod_needs(root, mod), sp.get("also"), tl, with_our_names(installed, root), full, fold)
 
 
 def walk_save_why(root, mod, save_mods, installed=None):
@@ -315,7 +351,7 @@ def check_joint(root, mods, installed, full, fold):
     named = with_our_names(installed, root)
     for m in mods:
         sp = load_spec(root, m)
-        faults += ["%s: %s" % (m, x) for x in judge(needs(mod_dir(root, m)), sp.get("also"), tl, named, full, fold)[0]]
+        faults += ["%s: %s" % (m, x) for x in judge(mod_needs(root, m), sp.get("also"), tl, named, full, fold)[0]]
     return faults
 
 

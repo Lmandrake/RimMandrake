@@ -1,0 +1,22 @@
+{
+  "mod": "DirectSun",
+  "tier": "mods__mandrake_rm_biomes__mandrake_rm_solarmirrors__mandrake_rm_flowworks__mandrake_rm_luminouspigment__ray1203_simplecamerasetting__void_charactereditor",
+  "why": "Direct Sun has no folder of its own (design/concepts/DirectSun/code_home.json): its code and defs ship in Baroque Biomes (mandrake.rm.biomes holds Creature Behaviors, Environmental Hazards, the Forge, Terminal Biomes, Greentide and Long Shade) and in Solar Mirrors (the panel's light). Flow Works and Luminous Pigment are dependencies of those homes' About.xml. The tier adds the bridge, Gimme Some Slack and all five expansions by itself.",
+  "packages": [
+    "ludeon.rimworld",
+    "ludeon.rimworld.royalty",
+    "ludeon.rimworld.ideology",
+    "ludeon.rimworld.biotech",
+    "ludeon.rimworld.anomaly",
+    "ludeon.rimworld.odyssey",
+    "brrainz.harmony",
+    "mandrake.rm.biomes",
+    "mandrake.rm.solarmirrors",
+    "mandrake.rm.flowworks",
+    "mandrake.rm.luminouspigment",
+    "ray1203.simplecamerasetting",
+    "void.charactereditor",
+    "brrainz.rimbridgeserver",
+    "mandrake.rm.gimmesomeslack"
+  ]
+}
