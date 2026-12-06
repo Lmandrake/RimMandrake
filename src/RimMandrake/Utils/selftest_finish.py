@@ -19,11 +19,13 @@ CLI = "src/RimMandrake/rimflow/cli.py"
 
 class Runner:
     def __init__(self, *, published=(0, f"PUBLISHED {SHA}"), outcome=(0, "holds"),
-                 close=(0, "closed"), commit=SHA):
+                 close=(0, "closed"), commit=SHA, head_on_main=True, proved_on_main=True):
         self.published = published
         self.outcome = outcome
         self.close = close
         self.commit = commit
+        self.head_on_main = head_on_main
+        self.proved_on_main = proved_on_main
         self.calls = []
 
     def __call__(self, argv):
@@ -37,6 +39,11 @@ class Runner:
         if argv[1:3] == [CLI, "close"]:
             return self.close
         if argv[0] == "git":
+            if "merge-base" in argv and "--is-ancestor" in argv:
+                rev = argv[argv.index("--is-ancestor") + 1]
+                if rev == "HEAD":
+                    return (0 if self.head_on_main else 1), ""
+                return (0 if self.proved_on_main else 1), ""
             return 0, self.commit
         return 0, "ok"
 
@@ -64,6 +71,18 @@ def t_explicit_paths_only():
     odd.result(subject="-change")
     publish_call = next(call for call in odd.calls if call[0] == "./publish")
     check.assertEqual(publish_call, ["./publish", "-m=-change", "--", "src/a.py"])
+    ahead = Runner(head_on_main=False)
+    ahead_result = ahead.result()
+    check.assertEqual(ahead_result["status"], "stopped")
+    check.assertIn("unpublished commits", ahead_result["why"])
+    check.assertEqual(sum(call[0] == "./publish" for call in ahead.calls), 0)
+    check.assertEqual(ahead.ledger("close"), [])
+    for bad_path, snippet in (("src", "individually"), ("../outside.py", "inside this clone")):
+        bad = Runner()
+        bad_result = bad.result(paths=[bad_path])
+        check.assertEqual(bad_result["status"], "stopped")
+        check.assertIn(snippet, bad_result["why"])
+        check.assertEqual(sum(call[0] == "./publish" for call in bad.calls), 0)
 
 
 def t_literal_publish_staging():
@@ -110,6 +129,11 @@ def t_the_landed_sha_is_proven():
     check.assertNotIn(OTHER, run.ledger("close")[0])
     actions = [argv[2] for argv in run.calls if argv[0] == "git"]
     check.assertLess(actions.index("fetch"), actions.index("merge-base"))
+    unpushed = Runner(proved_on_main=False)
+    unpushed_result = unpushed.result()
+    check.assertEqual(unpushed_result["status"], "could_not_look")
+    check.assertIn("not on origin/main", unpushed_result["why"])
+    check.assertEqual(unpushed.ledger("close"), [])
 
 def t_the_outcome_check_stands_in_the_path():
     run = Runner(outcome=(1, "fails\nmissing evidence"))
