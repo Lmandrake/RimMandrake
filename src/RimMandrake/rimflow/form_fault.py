@@ -55,8 +55,11 @@ def refusal(what, repair):
 
 
 def repair_of(text):
-    """-> the REPAIR line's text of a refusal, or None."""
-    m = re.search(r"^%s(.+)$" % re.escape(REPAIR_HEAD), str(text or ""), re.M)
+    """Return the full repair from a form refusal, or the REPAIR line from surrounding text."""
+    text = str(text or "")
+    m = re.search(r"^%s(.+)$" % re.escape(REPAIR_HEAD), text, re.M)
+    if m and text.startswith(FORM_HEAD):
+        return text[m.start(1):].strip()
     return m.group(1).strip() if m else None
 
 

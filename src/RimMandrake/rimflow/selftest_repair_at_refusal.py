@@ -96,6 +96,10 @@ def t_form_refusal_names_its_repair():
           and raised and FF.fault_class(t) == "form",
           "form-refusal-names-its-repair: head, REPAIR line read back, an empty repair raises (%s)" % raised)
 
+    repair = "add the card text\nrepeat the launch"
+    check(FF.repair_of(FF.refusal("the brief is incomplete", repair)) == repair,
+          "form-refusal-names-its-repair: a multiline repair reads back whole")
+
 
 def t_every_brief_carries_the_repair_line():
     import detached_helper as DH
@@ -130,15 +134,29 @@ def t_a_launch_that_never_started_is_form():
 def t_a_repair_launch_refused_names_the_conductor():
     st, s = state_with("steward", never_started("steward", LOCK_FILE))
     sync(st)
-    fx = {"repair_launch": lambda *a, **k: (False, "LAUNCH FAILED rm-x: pool full", None),
-          "record": lambda u: None, "live": lambda r: "running"}
-    rows = None
-    for _ in range(MD.REPAIR_LAUNCH_MOST + 1):
+    calls = []
+
+    def refuse(*args, **kwargs):
+        calls.append(args)
+        return False, "LAUNCH FAILED rm-x: pool full", None
+
+    fx = {"repair_launch": refuse, "record": lambda u: None, "live": lambda r: "running"}
+
+    def tick():
         rows = [{"mod": "FakeFlow", "decision": "launch", "why": "owed"}]
         MD.form_repair_step("/nonexistent", {}, st, rows, ["FakeFlow"], NOW, True, fx)
-    check(rows[0]["decision"] == "repairing" and "Conductor" in (rows[0].get("need") or "") and RV.faults(s) == 0,
-          "a-repair-launch-refused-names-the-conductor: after %d refused repair launches: %s / %s" % (
-              MD.REPAIR_LAUNCH_MOST, rows[0]["decision"], (rows[0].get("need") or "-")[:90]))
+        return rows[0]
+
+    for _ in range(MD.REPAIR_LAUNCH_MOST - 1):
+        tick()
+    last_attempt = tick()
+    check(len(calls) == MD.REPAIR_LAUNCH_MOST and not last_attempt.get("need"),
+          "a-repair-launch-refused-names-the-conductor: the last allowed try is made before asking")
+    stopped = tick()
+    check(stopped["decision"] == "repairing" and "Conductor" in (stopped.get("need") or "")
+          and len(calls) == MD.REPAIR_LAUNCH_MOST and RV.faults(s) == 0,
+          "a-repair-launch-refused-names-the-conductor: %d refused launches, decision %s, need %s" % (
+              len(calls), stopped["decision"], stopped.get("need")))
 
 
 def t_the_launch_refusals_count_no_fault():
