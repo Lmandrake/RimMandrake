@@ -13,6 +13,7 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+from unittest.mock import patch
 
 FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
@@ -173,13 +174,43 @@ def t_a_continuation_escalation_launches_nothing():
           "a continuation's row asks none even when its model reads sonnet")
 
 
+def t_a_torn_escalations_file():
+    promise = "a-torn-escalations-file"
+    with tempfile.TemporaryDirectory(dir=TMP) as root:
+        path = Path(root) / "escalations.jsonl"
+        st = {"alarms": {}, "incident": {"esc_cursor": 1}}
+        sch = shipped()
+
+        def execute(now):
+            acts = [dict(apass([]), do="incident", at=D.iso(now))]
+            D.execute(acts, sch, st, root, True, now)
+            return acts[0]
+
+        with patch.object(OE, "path", return_value=path):
+            execute(T0)
+            journal = Path(root) / "journal.jsonl"
+            check(promise, not journal.exists(), "a quiet snapshot does not add a journal line")
+            st["incident"]["esc_cursor"] = 1
+            path.write_text(json.dumps({"unit": "rm-role-operations-1", "model": "opus"}) + "\n"
+                            "{incomplete\n", encoding="utf-8")
+            acts = [execute(T0 + offset) for offset in (60, 120)]
+        rows = [json.loads(line) for line in journal.read_text(encoding="utf-8").splitlines()] if journal.exists() else []
+        diagnostic = "escalations.jsonl does not read: no escalation moved"
+        check(promise, [row.get("result") for row in rows] == [diagnostic, diagnostic]
+              and all(act.get("result") == diagnostic for act in acts),
+              "each otherwise quiet applied pass reports the torn file", rows)
+        check(promise, st["incident"]["esc_cursor"] == 1 and not st.get("roles"),
+              "a torn file moves no escalation and asks no run", st)
+
+
 def main():
     t_a_revisit_only_run_launches_on_sonnet()
     t_a_first_look_and_a_mixed_batch_stay_on_opus()
     t_the_economy_pass_and_a_covered_slot_stay_on_opus()
     t_a_sonnet_escalation_launches_one_opus_continuation_with_its_notes()
     t_a_continuation_escalation_launches_nothing()
-    n = 5
+    t_a_torn_escalations_file()
+    n = 6
     print("selftest_ops_escalate: %d of %d promises pass%s" % (n - len(FAILED), n,
                                                                "" if not FAILED else " (FAIL: %s)" % ", ".join(sorted(FAILED))))
     return 1 if FAILED else 0

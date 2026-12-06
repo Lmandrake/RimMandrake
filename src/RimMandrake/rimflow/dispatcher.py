@@ -2207,7 +2207,7 @@ def execute(actions, sch, st, root, apply, now, fx=None, persist=None, deadline=
                 signal_alarm(sch, st, a["kind"], a.get("why"), now)
             if stamped and st["alarms"].get(a["kind"]) == now and (a.get("severity") is not None or a.get("impact") is not None):
                 st.setdefault("alarm_told", {})[a["kind"]] = {"severity": a.get("severity"), "impact": a.get("impact")}
-            if a["do"] == "incident" and not a["rows"] and not a["rings"]:
+            if a["do"] == "incident" and not a["rows"] and not a["rings"] and res in (None, "stamped"):
                 continue        # the snapshot stamp of a quiet tick is not a journal line
             a["result"] = res if apply else ("DRY: " + (res or "would %s" % a["do"]))
             journal(root, dict(a, message=None, pending=None) if a.get("message") or a.get("pending") else a)
