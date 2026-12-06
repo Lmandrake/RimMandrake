@@ -86,6 +86,13 @@ def main() -> int:
         put(ours / S.PROBES[2], png(99))
         ok(any("changed" in f for f in S.check(m, repo)), "check fails on changed bytes")
         put(ours / S.PROBES[2], probe_bytes[S.PROBES[2]])
+        eye = "SWX/Pawn/HeadAttachments/x/eye.png"
+        put(ours / eye, png(98))
+        ok(any(eye in f and "changed" in f for f in S.check(m, repo)),
+           "check fails on changed bytes for an unmatched texture")
+        (ours / eye).unlink()
+        ok(any(eye in f and "missing" in f for f in S.check(m, repo)),
+           "check fails on a missing unmatched texture")
         ok(S.check(dict(m, blind=["x"]), repo), "a blind manifest never passes")
 
         evs = S.donor_events(m)

@@ -8,7 +8,7 @@
   3. build: an unparseable pending/active job refuses the build before any scan (was: its def looked untargeted and
      was filed again as a duplicate job).
   4. requeue --dry-run lists the job a real run would requeue and moves nothing.
-Offline: temp dirs only, every subprocess faked.
+Offline: temp dirs only, the fill subprocess uses only fixture queue directories.
 """
 from __future__ import annotations
 
@@ -172,8 +172,34 @@ def case_dry_parity():
           "4 the dry run lists a rate-limited job and moves nothing", buf.getvalue())
 
 
+def case_submit_partial_facings():
+    art = new_art()
+    jid = "dregen_RM_X_body_v1"
+    row = {"id": jid, "rimflow_item_id": "SELFTEST", "no_subject": "fixture", "biome_neutral": True,
+           "prompt": "One painted creature.", "canvas_w": 256, "canvas_h": 256,
+           "facings": ["east", "north", "south"]}
+    jobs = art / "jobs.json"
+    jobs.write_text(json.dumps({"rows": [row]}))
+    for facing in ("east", "north"):
+        (art / "pending" / f"{jid}_{facing}.json").write_text(json.dumps({"id": f"{jid}_{facing}"}))
+
+    run = subprocess.run
+
+    def isolated_fill(cmd, **kwargs):
+        dirs = [arg for state in ("pending", "active", "done", "failed")
+                for arg in (f"--{state}-dir", str(art / state))]
+        return run(cmd + dirs, timeout=30, **kwargs)
+
+    with swap(DJ, ART=art), swap(DJ.subprocess, run=isolated_fill):
+        rc = DJ.submit_one(jobs, cap=3, dry=False)
+    south = art / "pending" / f"{jid}_south.json"
+    check(rc == 0 and south.is_file() and json.loads(south.read_text()).get("derive_from") == f"{jid}_east"
+          and len(list((art / "pending").glob("*.json"))) == 3,
+          "5 submit fills only the missing facing within the cap and retains its east master", rc)
+
+
 def main() -> int:
-    for c in (case_journal, case_manifest_rename, case_build_refuses, case_dry_parity):
+    for c in (case_journal, case_manifest_rename, case_build_refuses, case_dry_parity, case_submit_partial_facings):
         try:
             c()
         except Exception as e:                             # noqa: BLE001

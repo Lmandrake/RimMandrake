@@ -131,7 +131,8 @@ def check(m: dict, repo: Path) -> list[str]:
     for pr in PROBES:
         if pr not in rows:
             bad.append(f"probe {pr}: not matched to a donor in the manifest")
-    for rel, r in rows.items():
+    for r in m["rows"] + m["unmatched"]:
+        rel = r["ours"]
         p = repo / m.get("ours_root", OURS) / rel
         if not p.is_file():
             bad.append(f"{rel}: missing from the repo")

@@ -444,7 +444,7 @@ def build(audit_p: Path, census_p: Path, plan_p: Path | None, out: Path, sw_only
     rows = uniq
     for r in rows:
         ids = [r["id"]] if not r["facings"] else [f"{r['id']}_{f}" for f in r["facings"]]
-        if any(i in filed_ids for i in ids):
+        if all(i in filed_ids for i in ids):
             r["_already_filed"] = True
     rows.sort(key=lambda r: (r["priority"], r["id"]))
     out.write_text(json.dumps({"generated": BA.A.now(), "git_head": subprocess.run(
@@ -506,12 +506,13 @@ def submit_one(jobs_p: Path, cap: int, dry: bool):
     for r in J["rows"]:
         if room <= 0:
             break
-        n = max(1, len(r["facings"]))
         ids = [r["id"]] if not r["facings"] else [f"{r['id']}_{f}" for f in r["facings"]]
-        if any(i in filed for i in ids):
+        n = sum(i not in filed for i in ids)
+        if n == 0:
             continue
         if n > room:                       # every facing counts against the cap, the first row too (#14)
             break
+        # Keep the full facing list so fill_queue still derives from an east master already filed.
         batch.append({k: v for k, v in r.items() if not k.startswith("_") and k not in ("kind", "biomes", "why")})
         room -= n
     if not batch:
@@ -520,7 +521,7 @@ def submit_one(jobs_p: Path, cap: int, dry: bool):
     tmp = ART / "_refs" / f"donor_regen_batch_{BA.A.now().replace(':', '')}.json"
     tmp.parent.mkdir(exist_ok=True)
     tmp.write_text(json.dumps(batch, indent=1))
-    cmd = [sys.executable, str(REPO / "src/RimMandrake/Utils/artpipe/fill_queue.py"), "--input", str(tmp)]
+    cmd = [sys.executable, str(REPO / "src/RimMandrake/Utils/artpipe/fill_queue.py"), "--input", str(tmp), "--skip-existing"]
     if dry:
         cmd.append("--dry-run")
     print(f"filing {len(batch)} rows from {jobs_p.name}: {batch[0]['id']} .. {batch[-1]['id']}  (batch file {tmp})")

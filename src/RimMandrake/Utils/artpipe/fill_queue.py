@@ -335,7 +335,7 @@ def _refuse_unlocked_frames(row: dict) -> None:
 
 def row_to_jobs(row: dict, default_channel: str = "codex",
                  derive_facings: bool = True, no_subject: str | None = None, world=None,
-                 size_resolver=None) -> list[dict]:
+                 size_resolver=None, *, dry_run: bool = False) -> list[dict]:
     missing = [f for f in REQUIRED_ROW_FIELDS if not row.get(f)]
     if missing:
         raise ValueError(f"row {row.get('id', '?')!r} missing {missing}")
@@ -420,8 +420,10 @@ def row_to_jobs(row: dict, default_channel: str = "codex",
         # Pinned: the job carries the art store's copy, not the filer's path. A helper clone is deleted (or slim, with
         # no media) by the time the daemon runs the job; 378 xart_* jobs failed in 0.1 s that way, 2026-11-03
         # (XART_FAILS_DIAGNOSE_TENTH_SECOND_RENDERS). The store is content-addressed, so the copy never changes.
-        import artledger  # noqa: E402 — Utils/art is on sys.path (artreg above)
-        reference = str(artledger.store_path(artledger.store_put_file(ref_path.resolve())))
+        reference = str(ref_path.resolve())
+        if not dry_run:
+            import artledger  # noqa: E402 — Utils/art is on sys.path (artreg above)
+            reference = str(artledger.store_path(artledger.store_put_file(Path(reference))))
 
     # csv.DictReader gives '' (not a missing key) for a blank cell, and
     # int('') raises — `row.get('priority') or 50` treats a blank cell the
@@ -623,6 +625,8 @@ def main(argv=None) -> int:
                           "pre-§2 behavior")
     ap.add_argument("--dry-run", action="store_true",
                      help="print what would be filed, write nothing")
+    ap.add_argument("--skip-existing", action="store_true",
+                    help="resume partial rows by skipping job IDs already in the queue or its history")
     ap.add_argument("--no-subject", metavar="WHY", default=None,
                      help="file rows without target_def, recording WHY on each job "
                           "(templates, glyphs, fixtures) — ART_SUBJECT_RESOLVER_1")
@@ -650,7 +654,7 @@ def main(argv=None) -> int:
         try:
             jobs = row_to_jobs(row, default_channel=args.channel,
                                 derive_facings=args.derive_facings,
-                                no_subject=args.no_subject)
+                                no_subject=args.no_subject, dry_run=args.dry_run)
         except ValueError as exc:
             errors.append(str(exc))
             continue
@@ -660,7 +664,10 @@ def main(argv=None) -> int:
                           args.failed_dir, args.dry_run)
                 filed += 1
             except DuplicateJobId as exc:
-                duplicates.append(str(exc))
+                if args.skip_existing:
+                    print(f"skipped existing: {exc}")
+                else:
+                    duplicates.append(str(exc))
             except InvalidJob as exc:
                 errors.append(str(exc))
 

@@ -496,6 +496,11 @@ def test_fill_queue_pins_reference_so_it_outlives_its_clone():
         fill = [sys.executable, str(HERE / "fill_queue.py"), "--input", str(lst), "--no-subject", "selftest fixture",
                 "--pending-dir", str(q.pending), "--active-dir", str(q.active),
                 "--done-dir", str(q.done), "--failed-dir", str(q.failed)]
+        preview = subprocess.run(fill + ["--dry-run"], capture_output=True, text=True, timeout=30, env=env)
+        ok("fill_queue: dry-run validates a new reference without writing to the store or queue",
+           preview.returncode == 0 and "would write" in preview.stdout
+           and not (q.root / "artstore").exists() and not list(q.pending.iterdir()),
+           preview.stdout + preview.stderr)
         proc = subprocess.run(fill, capture_output=True, text=True, timeout=30, env=env)
         ok("fill_queue: a reference inside a clone is accepted", proc.returncode == 0, proc.stdout + proc.stderr)
         filed = q.pending / "cloneref.json"
