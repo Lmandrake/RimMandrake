@@ -881,6 +881,17 @@ namespace RimMandrake.FlowWorks.Sheet
 					drinkCells.Add(k);
 				}
 			}
+			// pour_spreads_inspect_tells (0.2.0): paced spread of poured bulges by each liquid's own viscosity
+			if (RM_SheetSettings.pourSpreadEnabled && state != null && fluids.Count > 0)
+			{
+				int pt = RimMandrakeFlowWorksSettings.PulseIntervalTicks;
+				for (int fi = 0; fi < fluids.Count; fi++)
+				{
+					FluidDef fd = fluids[fi];
+					if (fd == null) continue;
+					RM_PourSpreadMath.StepPourSpread(state, world, prm, (byte)(fi + 1), fd.ticksPerTile, pt, filmCause);
+				}
+			}
 		}
 
 		/// <summary>The drawer's read: the held moisture and whether the ground soaks (damp shows only on soaking ground).</summary>
@@ -1314,6 +1325,25 @@ namespace RimMandrake.FlowWorks.Sheet
 			int i = map.cellIndices.CellToIndex(c);
 			Tier t = state.Tiers[i];
 			return t == Tier.None && state.Dl[i] > 0 ? NextTier(Tier.None, state.Dl[i], prm) : t;
+		}
+
+		/// <summary>pour_spreads_inspect_tells (0.2.0): deposit a pour as an initial bulge at <paramref name="origin"/>
+		/// so subsequent pulses spread it outward at the fluid's own pace.</summary>
+		public int PourBulge(IntVec3 origin, FluidDef fluid, int amountDl)
+		{
+			if (fluid == null || amountDl <= 0 || !origin.InBounds(map)) return 0;
+			Ensure();
+			byte fk = Key(fluid);
+			if (fk == 0) return 0;
+			int idx = map.cellIndices.CellToIndex(origin);
+			ClassifyCell(idx);
+			int put = RM_PourSpreadMath.PourBulge(state, world, prm, idx, amountDl, fk, filmCause);
+			if (put > 0)
+			{
+				if (!state.Occ.Contains(idx)) state.Occ.Add(idx);
+				map.mapDrawer.MapMeshDirty(origin, (ulong)MapMeshFlagDefOf.Terrain);
+			}
+			return put;
 		}
 
 		public int DlAt(IntVec3 c) => state == null || !c.InBounds(map) ? 0 : state.Dl[map.cellIndices.CellToIndex(c)];

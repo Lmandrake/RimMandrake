@@ -3936,6 +3936,62 @@ def _pool_intake_lift(S):
     S.row('PIL_no_new_error_line', not errs, {'count': len(errs), 'lost': tap.lost}, unmeasured=tap.lost > 0)
 
 
+# pour_spreads_inspect_tells (FlowWorks 0.2.0): water pour and tar pour side by side spread over time at each liquid's
+# own pace and look; inspect on a wet cell names wetness, source and plant draw.
+PS_SHEET_PROOFS = 'RimMandrake.FlowWorks.Sheet.RM_SheetProofs'
+PS_SHEET_SET = 'RimMandrake.FlowWorks.Sheet.RM_SheetSettings'
+
+
+def _pour_spreads(S):
+    import validation_core as V
+    tap = V.tap_start(S.B)
+    ox, oz = O[0] + 4, O[1] + 4
+    S.setting('pourSpreadEnabled', True, PS_SHEET_SET)
+    S.setting('canalFilmEnabled', True, PS_SHEET_SET)
+    S.setting('otherLiquidsSpillEnabled', True, PS_SHEET_SET)
+    S.call('jawa/destroy_batch', rects='%d,%d,24,14' % (ox - 2, oz - 2), categories='Building,Plant,Item,Filth')
+    S.call('jawa/set_terrain_batch', ops='Soil:%d,%d,24,14' % (ox - 2, oz - 2))
+    S.call('jawa/set_roof_batch', ops='None:%d,%d,24,14' % (ox - 2, oz - 2))
+    S.call('jawa/weather_set', weather='Clear', lockWeather=True)
+    water_origin = (ox + 4, oz + 5)
+    tar_origin = (ox + 14, oz + 5)
+    S.call('jawa/spawn_batch', ops='Plant_Rice:%d,%d' % (water_origin[0] + 1, water_origin[1]))
+
+    pw = S.sc(PS_SHEET_PROOFS, 'ProofSheetPour', '%d,%d;RM_Fluid_Water;1600' % water_origin)
+    pt = S.sc(PS_SHEET_PROOFS, 'ProofSheetPour', '%d,%d;RM_Fluid_Tar;1600' % tar_origin)
+    S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, w=20, h=11, outputPath='pour_spreads_t0.png')
+
+    def rect_read(cx, cz):
+        r = S.sc(PS_SHEET_PROOFS, 'ProofSheetRect', '%d;%d;7;7' % (cx - 3, cz - 3))
+        if not isinstance(r, str) or not r.startswith('SHEETRECT'):
+            return None, None
+        return _num(r, 'wet'), _num(r, 'maxDl')
+
+    w_wet0, w_max0 = rect_read(*water_origin)
+    t_wet0, t_max0 = rect_read(*tar_origin)
+    for _ in range(4):
+        S.ticks(250)
+    S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, w=20, h=11, outputPath='pour_spreads_t4.png')
+    w_wet4, w_max4 = rect_read(*water_origin)
+    t_wet4, t_max4 = rect_read(*tar_origin)
+    insp = S.sc(PS_SHEET_PROOFS, 'ProofSheetInspect', '%d,%d' % (water_origin[0] + 1, water_origin[1]))
+
+    blind_p = not (isinstance(pw, str) and pw.startswith('SHEETPOUR') and isinstance(pt, str) and pt.startswith('SHEETPOUR'))
+    blind_r = None in (w_wet0, w_max0, t_wet0, t_max0, w_wet4, w_max4, t_wet4, t_max4)
+    S.row('PS_bulges_then_spreads', not (blind_p or blind_r) and w_wet0 == 1 and t_wet0 == 1 and w_wet4 > 1 and t_wet4 > 1,
+          {'w0': (w_wet0, w_max0), 'w4': (w_wet4, w_max4), 't0': (t_wet0, t_max0), 't4': (t_wet4, t_max4)},
+          unmeasured=blind_p or blind_r)
+    S.row('PS_water_faster_than_tar', not blind_r and w_max4 < t_max4 and w_wet4 >= t_wet4,
+          {'w4': (w_wet4, w_max4), 't4': (t_wet4, t_max4)}, unmeasured=blind_r)
+    blind_i = not isinstance(insp, str) or not insp.startswith('SHEETINSPECT')
+    low = (insp or '').lower()
+    S.row('PS_inspect_tells_wetness_source_and_plant_draw',
+          not blind_i and 'cm' in low and ('spilled' in low or 'canal' in low or 'rain' in low) and 'plants drink' in low,
+          {'inspect': insp}, unmeasured=blind_i)
+    errs = [e for e in tap.since() if str(e.get('Level', '')).lower() in ('error', 'exception')]
+    S.row('PS_no_new_error_line', not errs, {'count': len(errs), 'lost': tap.lost}, unmeasured=tap.lost > 0)
+
+
 def _vacuous(v):
     """A read that cannot carry a verdict: nothing, a REFUSED reply, or every field empty/zero. Its row is UNMEASURED."""
     if v is None or (isinstance(v, str) and (not v.strip() or 'REFUSED' in v)):
@@ -4673,6 +4729,7 @@ scene_pump_station_gain = _run('scene_pump_station_gain', _pump_station_gain)
 scene_pipe_down_pit_wall = _run('scene_pipe_down_pit_wall', _pipe_down_pit_wall)
 scene_dig_controls = _run('scene_dig_controls', _dig_controls)
 scene_pool_intake_lift = _run('scene_pool_intake_lift', _pool_intake_lift)
+scene_pour_spreads = _run('scene_pour_spreads', _pour_spreads)
 STAGE3_SCENES = {f.__name__: f for f in (scene_fill_front, scene_one_surface, scene_source_pays, scene_pawn_height,
                  scene_hose_look, scene_trench_cover, scene_ice, scene_moat_raid, scene_moat_walkers,
                  scene_trench_cover_pawns, scene_islands_walker, scene_toss_flame, scene_wetting,
@@ -4681,7 +4738,7 @@ STAGE3_SCENES = {f.__name__: f for f in (scene_fill_front, scene_one_surface, sc
                  scene_walk_second_order, scene_source_draws, scene_source_refills, scene_lake_endless,
                  scene_sprinkler_pump, scene_faucet_drink, scene_one_network, scene_reel_deployed,
                  scene_drawbridge_shores, scene_canal_film_crops, scene_pump_station_gain, scene_pipe_down_pit_wall,
-                 scene_dig_controls, scene_pool_intake_lift)}
+                 scene_dig_controls, scene_pool_intake_lift, scene_pour_spreads)}
 
 
 def _hole_prison_stage(B, snapshot, reload_snapshot, receipt, save_mid=None, load_mid=None):

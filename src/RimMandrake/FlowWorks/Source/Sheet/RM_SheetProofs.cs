@@ -279,5 +279,27 @@ namespace RimMandrake.FlowWorks.Sheet
 			bool lit = sheet.TryLight(c);
 			return "SHEETFIRE lit=" + B(lit) + " burning=" + sheet.BurningCount + " burned=" + (sheet.ProofState?.Burned ?? 0);
 		}
+
+		/// <summary>x,z;FluidDef;dl → pour_spreads_inspect_tells: deposit a paced bulge pour at x,z.</summary>
+		public static string ProofSheetPour(string arg)
+		{
+			if (!Ctx(out Map map, out RM_MapComponent_Sheet sheet, out string refused)) return refused;
+			string[] p = (arg ?? "").Split(';');
+			if (p.Length != 3 || !Cell(p[0], map, out IntVec3 c) || !int.TryParse(p[2], out int dl) || dl <= 0)
+				return "REFUSED: arg must be x,z;FluidDef;dl";
+			FluidDef fd = DefDatabase<FluidDef>.GetNamedSilentFail(p[1].Trim());
+			if (fd == null) return "REFUSED: unknown FluidDef " + p[1];
+			int put = sheet.PourBulge(c, fd, dl);
+			return "SHEETPOUR put=" + put + " dl=" + sheet.DlAt(c) + " wet=" + sheet.WetCells;
+		}
+
+		/// <summary>x,z → pour_spreads_inspect_tells: read the inspect line (wetness, source, plant draw) at x,z.</summary>
+		public static string ProofSheetInspect(string arg)
+		{
+			if (!Ctx(out Map map, out RM_MapComponent_Sheet sheet, out string refused)) return refused;
+			if (!Cell(arg, map, out IntVec3 c)) return "REFUSED: arg must be x,z";
+			string text = RM_MapComponent_Sheet.ReadoutAt(map, c) ?? "";
+			return "SHEETINSPECT dl=" + sheet.DlAt(c) + " text=" + text;
+		}
 	}
 }

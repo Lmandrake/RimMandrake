@@ -339,6 +339,8 @@
     <Compile Include="SheetWaterChecks.cs" />
     <Compile Include="..\RM_FilmMath.cs" />
     <Compile Include="FilmChecks.cs" />
+    <Compile Include="..\RM_PourSpreadMath.cs" />
+    <Compile Include="PourSpreadChecks.cs" />
     <Compile Include="..\RM_FloodReleaseMath.cs" />
     <Compile Include="FloodReleaseChecks.cs" />
     <Compile Include="..\Rivers\RM_RiverMath.cs" />

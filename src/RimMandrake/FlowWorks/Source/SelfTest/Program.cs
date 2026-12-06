@@ -2319,6 +2319,7 @@ namespace RimMandrake.FlowWorks.SelfTest
             WaterLookChecks.Run(Case);         // WATER_ART_CANDIDATES_BUILD_WHAT_HE_APPROVED: deep navy tint steps, wet-wall shadow band, settings (WaterLookChecks.cs)
             SheetWaterChecks.Run(Case);        // CANAL_OVERFLOW_BUILD_EVERY_PUDDLE_AUDITED stage 0: the sheet-water kernel (SheetWaterChecks.cs)
             FilmChecks.Run(Case);              // FlowWorks 0.2.0 canal_film_crops_drink: a canal's thin film, crop drink, canal debit (FilmChecks.cs)
+            PourSpreadChecks.Run(Case);        // FlowWorks 0.2.0 pour_spreads_inspect_tells: paced pour bulge, per-liquid viscosity spread, inspect (PourSpreadChecks.cs)
             FloodReleaseChecks.Run(Case);      // CANAL_OVERFLOW step 1: Flood_FlowWorks' four accounting faults fixed (FloodReleaseChecks.cs)
             BlindCycle1Checks.Run(Case);       // FlowWorks 0.1.0 blind challenge cycle 1: cases where a decider stayed green over a broken behaviour (BlindCycle1Checks.cs)
             BlindCycle3Checks.Run(Case);       // FlowWorks 0.1.0 blind challenge cycle 3: cases where a decider stayed green over a planted fault (BlindCycle3Checks.cs)

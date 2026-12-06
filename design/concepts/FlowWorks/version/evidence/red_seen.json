@@ -221,15 +221,15 @@
   "test_blob": "b2225384005543e872cf9c0caee3be6c1b6dfa81"
  },
  "T_FILM_OFFLINE": {
-  "at": "2026-12-06T03:59:24Z",
+  "at": "2026-12-06T12:37:52Z",
   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only Film*",
   "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
-  "last": "the water film around the fuel is still topped up (not a vacuous pass)",
-  "patch": "--- a/src/RimMandrake/FlowWorks/Source/RM_FilmMath.cs\n+++ b/src/RimMandrake/FlowWorks/Source/RM_FilmMath.cs\n@@ -150,7 +150,7 @@\n \t\t\t\tvar offer = new SpillOffer { LipNearestFirst = one, AmountDl = lack, Fluid = water, From = Source.Canal };\n \t\t\t\tint can = PreviewSpill(s, w, p, offer);\n \t\t\t\tif (can <= 0) continue;\n-\t\t\t\tint got = debit == null ? 0 : Math.Max(0, Math.Min(can, debit(x.Canal, can)));\n+\t\t\t\tint got = can; // PLANTED: the film wets without debiting its canal\n \t\t\t\tif (got <= 0) continue;\n \t\t\t\toffer.AmountDl = got;\n \t\t\t\tint put = ResolveSpills(s, w, p, new[] { offer })[0];\n",
+  "last": "pour bulge, per-liquid pace, conservation and inspect: worst 12 over limit 0 in 12 cases; first: water peak 291 not lower than tar peak 291 (pt=125, vol=600)",
+  "patch": "--- a/src/RimMandrake/FlowWorks/Source/RM_PourSpreadMath.cs\n+++ b/src/RimMandrake/FlowWorks/Source/RM_PourSpreadMath.cs\n@@ -22,7 +22,7 @@ namespace RimMandrake.FlowWorks\n \t\tpublic static double SpreadSharePerPulse(int ticksPerTile, int pulseTicks)\n \t\t{\n \t\t\tif (pulseTicks <= 0) return 0.0;\n-\t\t\tint tpt = Math.Max(15, ticksPerTile <= 0 ? DefaultWaterTicksPerTile : ticksPerTile);\n+\t\t\tint tpt = DefaultWaterTicksPerTile;   // PLANTED: ignores liquid viscosity so tar spreads at water's pace\n \t\t\tdouble raw = (pulseTicks / (double)tpt) * 0.15;\n \t\t\tif (raw < 0.04) return 0.04;\n \t\t\tif (raw > 0.55) return 0.55;\n",
   "patch_files": [
-   "src/RimMandrake/FlowWorks/Source/RM_FilmMath.cs"
+   "src/RimMandrake/FlowWorks/Source/RM_PourSpreadMath.cs"
   ],
-  "patch_sha": "6291b06e6a99920e",
+  "patch_sha": "a7e57896e790686f",
   "rc": 1,
   "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
  },

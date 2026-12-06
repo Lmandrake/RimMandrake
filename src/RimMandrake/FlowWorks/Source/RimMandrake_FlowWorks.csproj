@@ -166,6 +166,7 @@
     <Compile Include="RM_SlimeMath.cs" />
     <Compile Include="RM_SheetMath.cs" />
     <Compile Include="RM_FilmMath.cs" />
+    <Compile Include="RM_PourSpreadMath.cs" />
     <Compile Include="RM_FloodReleaseMath.cs" />
     <Compile Include="Sheet\RM_MapComponent_Sheet.cs" />
     <Compile Include="Sheet\RM_SheetSettings.cs" />
