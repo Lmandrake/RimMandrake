@@ -90,6 +90,13 @@ A check holds a place inside a budget by its record: real catches per second of 
   `.sh` path under `src/`, `.claude/` and `infrastructure/githooks/` that differs between the pointer and HEAD takes the
   pointer's bytes in the working tree; a path that HEAD deleted and the pointer holds is written back. A non-file at a
   code path, or one that a hand changed during the sync itself, is left alone, and the overlay says so.
+- **runner_clone_leaves_mod_code_at_head.** A mod's own folder is the mod's build, not the pipeline's code. The overlay
+  leaves at HEAD's bytes every path under `src/RimMandrake/<Folder>/` whose folder name starts with a capital letter
+  (except `Utils`), and every path under `src/` outside `src/RimMandrake/`. So a mod's certificate reads the same in
+  the runner clone as in every other clone. A clone laid by an older rule gives such a path back to HEAD at its next
+  sync. Incident: on 2026-12-06 the dispatch clone held FlowWorks's selftests at the pointer's bytes, its certificate
+  refused 43 of 78 bars as stale stamps that a clean clone certified, and the zero-token rerun could not clear them
+  (RIMMANDRAKE_REPAIR_FLOWWORKS_FORM_REFUSAL_AT_THE_RUN_EIGHT).
 - **runner_clone_parks_a_hand_path.** A runner clone has no hands. Before each sync or lay plans the overlay, each
   tracked code path (or held rules file) whose bytes are no commit's (not HEAD's, the target's or the pointer's, nor
   the overlay's own) is copied to `.git/rm-dirty-parked-hand-*/` and takes HEAD's bytes, with a line that names the

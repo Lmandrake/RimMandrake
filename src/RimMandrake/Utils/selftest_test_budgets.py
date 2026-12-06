@@ -532,6 +532,42 @@ def t_runner_clone_runs_verified_code():
        "a hand edit is never overwritten: %s" % kept)
 
 
+def t_runner_clone_leaves_mod_code_at_head():
+    """A mod's own folder is the mod's build, never the pipeline's code: the overlay leaves it at HEAD's bytes, so every
+    clone hashes a mod's deciders alike. RIMMANDRAKE_REPAIR_FLOWWORKS_FORM_REFUSAL_AT_THE_RUN_EIGHT: the dispatch clone
+    held FlowWorks' selftests at the pointer's bytes, its certificate refused 43 bars as stale stamps that every other
+    clone certified, and the zero-token rerun (in a pool clone at HEAD) could never clear them (2026-12-06)."""
+    fresh_root()
+    origin, work, runner, v1 = runner_fixture()
+    mod, pipe, other = ("src/RimMandrake/FlowWorks/selftest_x.py", "src/RimMandrake/rimflow/tick.py",
+                        "src/RimStarWars/Mod/tool.py")
+    for rel in (mod, pipe, other):
+        write(os.path.join(work, rel), "p\n")
+    git(work, "add", "-A"), git(work, "commit", "-qm", "pointer"), git(work, "push", "-q", "origin", "main")
+    pointer = git(work, "rev-parse", "HEAD")
+    for rel in (mod, pipe, other):
+        write(os.path.join(work, rel), "h\n")
+    git(work, "add", "-A"), git(work, "commit", "-qm", "head"), git(work, "push", "-q", "origin", "main")
+    VP.write(pointer, ROOT)
+    git(runner, "pull", "-q", "--ff-only", "origin", "main")
+    ok(VP.is_code(pipe) and VP.is_code("src/RimMandrake/Utils/x.py") and VP.is_code(".claude/hooks/x.py")
+       and not VP.is_code(mod) and not VP.is_code(other), "a mod's folder is no pipeline code")
+    # a clone laid by the older rule holds the mod's bytes at the pointer; the next lay gives them back to HEAD
+    old_rule = VP.is_code
+    VP.is_code = lambda p: p.startswith(VP.CODE_DIRS) and p.endswith(VP.CODE_SUFFIXES)
+    try:
+        quiet(VP.lay, runner, ROOT)
+    finally:
+        VP.is_code = old_rule
+    ok(read(os.path.join(runner, mod)) == "p\n", "fixture: the older rule held the mod's file at the pointer")
+    n, why = quiet(VP.lay, runner, ROOT)[0]
+    ok(why is None and read(os.path.join(runner, pipe)) == "p\n", "the pipeline's code holds the pointer's bytes")
+    ok(read(os.path.join(runner, mod)) == "h\n" and read(os.path.join(runner, other)) == "h\n",
+       "a mod's code holds HEAD's bytes, so its certificate reads as in every clone: %r %r" % (
+           read(os.path.join(runner, mod)), read(os.path.join(runner, other))))
+    ok(mod not in VP.laid_paths(runner), "the overlay record no longer owns the mod's file")
+
+
 def _parked(runner, rel):
     """-> the bytes of each parked copy of `rel` under the runner's git dir (rm-dirty-parked-hand-*)."""
     gd = os.path.join(runner, ".git")
@@ -958,7 +994,7 @@ def main():
              t_door_cuts_a_check_at_the_budget, t_a_red_at_the_door_still_refuses, t_budget_waits_for_the_pointer,
              t_guard_requires_current_runner_and_successful_reading, t_one_setting_restores_today, t_tip_check_moves_the_pointer_on_green, t_tip_check_red_holds_the_pointer, t_tip_check_runs_under_the_door_bypass, t_tip_check_clears_its_alarm_on_green,
              t_tip_check_accepts_green_solo_rerun,
-             t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone, t_tip_check_starts_the_pointer, t_runner_clone_runs_verified_code, t_runner_clone_parks_a_hand_path,
+             t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone, t_tip_check_starts_the_pointer, t_runner_clone_runs_verified_code, t_runner_clone_leaves_mod_code_at_head, t_runner_clone_parks_a_hand_path,
              t_runner_clone_holds_rules_with_their_code, t_runner_sync_is_one_command,
              t_runner_sync_refusal_records_not_ok,
              t_a_runner_read_never_sees_head_bytes_during_sync,

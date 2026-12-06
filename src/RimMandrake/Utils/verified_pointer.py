@@ -154,8 +154,23 @@ def _overlay_path(repo):
     return os.path.join(_gitdir(repo), OVERLAY_FILE)
 
 
+# A mod's own folder (src/RimMandrake/<Mod>/, and every tree under src/ beside src/RimMandrake/) is the mod's build, not
+# the pipeline's code: the tip check does not verify it, nothing the runner's timers run imports it, and the certificate
+# hashes it as the mod's build. Held at the pointer's bytes, the runner clone's certificate refused bars that every other
+# clone certified, and the zero-token rerun could never clear them (RIMMANDRAKE_REPAIR_FLOWWORKS_FORM_REFUSAL_AT_THE_RUN_EIGHT:
+# FlowWorks, 43 of 78 bars, 2026-12-06). The pipeline's folders under src/RimMandrake/ are Utils and the lowercase ones
+# (rimflow, bridgetools, contracts, mapsynth).
+def is_mod_path(path):
+    parts = path.split("/")
+    if parts[0] != "src" or len(parts) < 3:
+        return False
+    if parts[1] != "RimMandrake":
+        return True
+    return len(parts) > 3 and parts[2][:1].isupper() and parts[2] != "Utils"
+
+
 def is_code(path):
-    return path.startswith(CODE_DIRS) and path.endswith(CODE_SUFFIXES)
+    return path.startswith(CODE_DIRS) and path.endswith(CODE_SUFFIXES) and not is_mod_path(path)
 
 
 def _blob_hash(data):
