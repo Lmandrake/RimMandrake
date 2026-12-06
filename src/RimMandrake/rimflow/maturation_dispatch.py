@@ -712,7 +712,10 @@ def add_blind(root, mod, f, runs):
         if not JB.cycle_inputs_current(root, mod, f["cycle"], "HEAD"):
             f.update(owed="exit not met", exit=dict(f["exit"], state="not_met",
                      why=["the blind cycle's sealed reading is absent or its judged inputs changed"]))
-    f["certificate"] = M.certificate(root, mod, "blind_challenge")
+    # the certificate of the move this reading leads to: an exit met moves the record into in_game, and advance reads
+    # judge_certificate --to in_game there (RIMMANDRAKE_REPAIR_GRAFFITI_FORM_REFUSAL_AT_THE_GATE); a cycle to launch
+    # reads it --to blind_challenge
+    f["certificate"] = M.certificate(root, mod, "in_game" if f.get("owed") == "exit met" else "blind_challenge")
     f["known_red"] = known_red(root, mod)          # cert_wait's red-decider route reads which items owe them
     f["cert_rerun_result"] = rerun_result(mod)     # cert_wait's zero-token rerun reads its last result
     f["cert_rerun_landed"] = rerun_landed(root, f["cert_rerun_result"])
@@ -2942,6 +2945,14 @@ def decide_blind(cfg, s, f, row, put, now, account, live_total, releases=None):
     if owed == "resume":
         return decide_void_resume(cfg, s, f, row, put, n, vid, account, live_total, releases)
     if owed == "exit met":
+        # the move the exit makes is refused by advance's judge_certificate clause while the certificate refuses: read
+        # it first and take the gates' routes (zero-token rerun, red-decider builder, red-proof run, or the named wait),
+        # never an exit_met that the autonomy layer completes as a card advance then refuses
+        # (RIMMANDRAKE_REPAIR_GRAFFITI_FORM_REFUSAL_AT_THE_GATE: Graffiti, 2026-12-05 8:40 PM PST)
+        cw = cert_wait(f, put, mod, "in_game", "the move into in-game acceptance", (cfg, s, row, now),
+                       (account, live_total, releases))
+        if cw:
+            return cw == "launch"
         put("exit_met", "blind cycle %s: exit met (%s)" % (n, (ex.get("why") or ["-"])[0]),
             "blind cycle %s: exit met (a program's reading of %s); the steward reads it and confirms: maturation.py "
             "advance %s --to in_game --steward-confirms \"...\" (a Conductor step; the program never advances)"

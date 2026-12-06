@@ -2591,6 +2591,110 @@ def cert_red_gates_main():
     return 1 if FAILS else 0
 
 
+def cert_blind_exit_main():
+    """RIMMANDRAKE_REPAIR_GRAFFITI_FORM_REFUSAL_AT_THE_GATE (measured 2026-12-05 8:40 PM PST): Graffiti's blind cycle read
+    exit met, the autonomy layer completed the Blind challenge card (autocard), and maturation.advance refused the move
+    into in-game acceptance on its judge_certificate clause: `RuntimeError: the completion of the Blind challenge card
+    of Graffiti was refused: ["judge_certificate"]`, booked as a form repair. The certificate then refused a stale stamp
+    (T_SETTINGS_SCREENS), a red decider (T_RAID_TAG_BUILT_WALL_ONLY) and two red proofs. The cycle and visit gates read
+    the certificate before they launch (cert_wait); the blind exit did not. Promise: at the blind exit the tick reads the
+    certificate the move into in_game reads (add_blind's certificate is --to in_game when the exit is met) and a
+    refusing one takes the same routes as the gates (zero-token rerun, red-decider builder, red-proof run, or the named
+    certificate wait), never exit_met and never an autocard that advance refuses. Written before the fix and watched
+    failing on the parent."""
+    FAILS.clear()
+    now = CLOCK
+    mod = "Graffiti"
+
+    def stale(tests):
+        return [{"bar": "bar_" + t.lower(), "test": t, "clause": "ran_on_this_build", "status": "REFUSED",
+                 "observed": "the recorded run was on build old", "would_pass": "runs_today.build == %s-b1" % t,
+                 "smallest_fix": "python3 src/RimMandrake/rimflow/maturation.py certificate %s --run" % mod}
+                for t in tests]
+    redrow = {"bar": "inv_raid_marks", "test": "T_RAID_TAG_BUILT_WALL_ONLY", "clause": "green", "status": "REFUSED",
+              "observed": "rc 2, result FAIL", "smallest_fix": "make it green"}
+    proofrow = {"bar": "inv_settings", "test": "T_SETTINGS_SCREENS", "clause": "red_seen", "status": "REFUSED",
+                "observed": "a deciding test nobody has seen fail", "smallest_fix": "maturation.py red-seen"}
+
+    def facts(rows):
+        f = {"mod": mod, "stage": "blind_challenge", "version": "0.1.0", "live_units": [], "stage_runs": {},
+             "run_tokens": {}, "killed": {}, "ingame_live": [], "ingame_games": {}, "owed": "exit met",
+             "exit": {"state": "met", "why": ["the judge passed every new bar"], "record": "blind/cycle_1"},
+             "cycle": 1, "visit_first": 1, "blind_runs": [], "known_red": {}, "cert_rerun_result": None,
+             "certificate": {"ok": not any(r["status"] == "REFUSED" for r in rows), "rows": rows, "to": "in_game",
+                             "mod": mod}}
+        return {mod: f}
+
+    cfg = dict(load_cfg(), advancing=[mod], max_live=1, launch_tries=3, ingame_enabled=True, blind_enabled=True,
+               game_instances=["a"])
+    aut_fx = {"open_items": lambda ids: [], "designer_state": lambda m: None, "version_locked": lambda m: True,
+              "version_evidence": lambda m: None}
+    for rows_in, label, want in ((stale(["T_SETTINGS_SCREENS"]), "stale stamps alone", "cert_rerun_key"),
+                                 ([redrow] + stale(["T_SETTINGS_SCREENS"]), "a red decider beside a stale stamp",
+                                  "cert_reds"),
+                                 ([proofrow], "a red proof alone", "cert_reds")):
+        st = {"mods": {}}
+        fs = facts(rows_in)
+        try:
+            rows, la = MD.decide(cfg, st, fs, now, (True, "ok"), releases=[], bridge=FREE_BRIDGE)
+            rows, la = MD.AUT.resolve(".", cfg, st, fs, rows, la, now, aut_fx)
+        except Exception as e:      # noqa: BLE001
+            rows, la = [{"decision": "crashed: %s: %s" % (type(e).__name__, e)}], []
+        r = rows[0]
+        ok(r.get("decision") != "exit_met" and r.get("aut") != "autocard" and la == [mod] and r.get(want),
+           "cert blind exit (%s): exit met with a refusing certificate takes the certificate's route (%s), never "
+           "exit_met or an autocard (%s, aut %s, la %s: %s)" % (label, want, r.get("decision"), r.get("aut"), la,
+                                                                str(r.get("why"))[:200]))
+        gate = (r.get("cert_gate") or {}).get("to") if want == "cert_reds" else (
+            "in_game" if r.get("stale_key") == MD.stale_key(fs[mod]["certificate"]) else None)
+        ok(gate == "in_game", "cert blind exit (%s): the route names the in_game gate, or the rerun keys this build's "
+           "stale stamps (%s)" % (label, gate))
+    # nothing launchable (the red route's one try spent): the named certificate wait, never exit_met
+    st = {"mods": {mod: {"cert_red": {"unit": "rm-cert-red-1", "at": now - 7200, "stage": "blind_challenge",
+                                      "tests": ["T_RAID_TAG_BUILT_WALL_ONLY"], "items": {}}}}}
+    fs = facts([redrow])
+    rows, la = MD.decide(cfg, st, fs, now, (True, "ok"), releases=[], bridge=FREE_BRIDGE)
+    rows, la = MD.AUT.resolve(".", cfg, st, fs, rows, la, now, aut_fx)
+    ok(not la and rows[0].get("decision") not in ("exit_met",) and rows[0].get("aut") != "autocard",
+       "cert blind exit: the red route already tried: no launch, no exit_met, no autocard (%s, aut %s)" % (
+           rows[0].get("decision"), rows[0].get("aut")))
+    # must stay green: a certificate that passes leaves the exit met and its autocard
+    st = {"mods": {}}
+    fs = facts([])
+    rows, la = MD.decide(cfg, st, fs, now, (True, "ok"), releases=[], bridge=FREE_BRIDGE)
+    ok(rows[0].get("decision") == "exit_met", "cert blind exit: a passing certificate keeps exit_met (%s)" %
+       rows[0].get("decision"))
+    rows, la = MD.AUT.resolve(".", cfg, st, fs, rows, la, now, aut_fx)
+    ok(rows[0].get("aut") == "autocard" and rows[0].get("card_to") == "in_game",
+       "cert blind exit: a passing certificate keeps the autocard into in_game (%s -> %s)" % (
+           rows[0].get("aut"), rows[0].get("card_to")))
+    # add_blind reads the certificate of the move the exit makes: --to in_game when the exit is met
+    saved = (MD.M.blind_facts, MD.M.certificate, MD.loop_events, MD.look_rows)
+    import judge_beside as JB
+    saved_jb = JB.cycle_inputs_current
+    seen = []
+    try:
+        MD.M.certificate = lambda root, m, to="blind_challenge": seen.append(to) or {"ok": True, "rows": [], "to": to}
+        MD.loop_events = lambda *a, **k: []
+        MD.look_rows = lambda *a, **k: []
+        JB.cycle_inputs_current = lambda *a, **k: True
+        for owed, to in (("exit met", "in_game"), ("cycle", "blind_challenge")):
+            seen.clear()
+            MD.M.blind_facts = lambda root, m, owed=owed: {"owed": owed, "cycle": 1, "exit": {"state": "met"},
+                                                            "opened": None}
+            try:
+                f = MD.add_blind(".", mod, {"stage": "blind_challenge", "mod": mod}, [])
+            except Exception as e:      # noqa: BLE001
+                f = {"certificate": {"to": "crashed: %s: %s" % (type(e).__name__, e)}}
+            ok(seen == [to] and (f.get("certificate") or {}).get("to") == to,
+               "cert blind exit: add_blind with owed %r reads the certificate --to %s (read %s)" % (owed, to, seen))
+    finally:
+        MD.M.blind_facts, MD.M.certificate, MD.loop_events, MD.look_rows = saved
+        JB.cycle_inputs_current = saved_jb
+    print("cert blind exit: %d failed" % len(FAILS) if FAILS else "ALL PASS")
+    return 1 if FAILS else 0
+
+
 def kill_clear_main():
     """RIMMANDRAKE_ENACT_TOKENS_NOT_DOLLARS_NO_LIVE_HOLD, measured 2026-11-16: Gimme Some Slack's in-game visit 1 started
     on try 3 (two launches had failed on a transient fault), the Conductor stopped it at 5:59 AM PST to stage his look,
@@ -2906,6 +3010,8 @@ if __name__ == "__main__":
             sys.exit(cert_rerun_gates_main())
         if "--cert-red-gates" in sys.argv[1:]:
             sys.exit(cert_red_gates_main())
+        if "--cert-blind-exit" in sys.argv[1:]:
+            sys.exit(cert_blind_exit_main())
         if "--kill-clear" in sys.argv[1:]:
             sys.exit(kill_clear_main())
         if "--test-pilot" in sys.argv[1:]:
@@ -2930,6 +3036,7 @@ if __name__ == "__main__":
         rc = cert_rerun_main() or rc
         rc = cert_rerun_gates_main() or rc
         rc = cert_red_gates_main() or rc
+        rc = cert_blind_exit_main() or rc
         rc = kill_clear_main() or rc
         rc = priority_main() or rc
         rc = test_pilot_main() or rc
