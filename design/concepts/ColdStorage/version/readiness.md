@@ -44,7 +44,7 @@ the first Designer run by hand. On (b), the same two acts apply to Cuisine, afte
 ## What one fix sends back
 
 Measured on 2026-12-05 with the real `rerun_relation.Relation` at `462ff6f0f2`:
-`readiness_replay/replay_coldstorage.py`, with its output in `readiness_replay/replay_out.json`. ColdStorage has no test
+`design/specs/2026-12-05-coldstorage-readiness/replay/replay_coldstorage.py`, with its output in `replay_out.json` beside it. ColdStorage has no test
 table yet. So the replay builds the table that its existing checks make: the offline `selftest_coldstorage.py` and the
 six clauses A1 to A6 of `coldstorage_live_proof.py`. Each check declares the files that it reads or exercises, and never a
 whole folder. The replay then asks the relation about each of the 24 real commits that changed ColdStorage's shipped

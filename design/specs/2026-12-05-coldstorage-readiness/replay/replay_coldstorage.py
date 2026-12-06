@@ -6,14 +6,14 @@ ColdStorage has no test table yet (no locked bars). This replay builds the table
 reads or exercises (never a whole folder), and asks the REAL change relation (rerun_relation.Relation) which checks
 each real commit that changed ColdStorage's shipped code would send back. Read-only: no clone, no commit, no game.
 
-Usage: python3 design/concepts/ColdStorage/version/readiness_replay/replay_coldstorage.py [N commits, default 24]
+Usage: python3 design/specs/2026-12-05-coldstorage-readiness/replay/replay_coldstorage.py [N commits, default 24]
 """
 import json
 import os
 import subprocess
 import sys
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", ".."))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "src", "RimMandrake", "rimflow"))
 import rerun_relation as RR  # noqa: E402
 
