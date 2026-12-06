@@ -255,7 +255,11 @@ namespace RimMandrake.FlowWorks.Sheet
 				}
 			}
 			float pulsesPerDay = GenDate.TicksPerDay / (float)RimMandrakeFlowWorksSettings.PulseIntervalTicks;
-			float soakCm = map.terrainGrid.UnderTerrainAt(c) != null ? 0f : SoakCmPerDay(baseT);
+			TerrainDef topTerrain = map.terrainGrid.TopTerrainAt(c);
+			bool isSwaleFloor = topTerrain != null && topTerrain.defName == RM_SwaleFloorMath.SwaleTerrainDefName;
+			float soakCm = isSwaleFloor
+				? RM_SwaleFloorMath.SoakCmPerDay(true, RM_SheetSettings.soakCmPerDaySoil)
+				: (map.terrainGrid.UnderTerrainAt(c) != null ? 0f : SoakCmPerDay(baseT));
 			world.SoakMilliDl[idx] = Mathf.RoundToInt(soakCm * DlPerCm * 1000f / pulsesPerDay);
 			world.EvapMilliDl[idx] = RM_SheetTemp.EvapMilliDl(cellQ, RM_SheetSettings.dryCmPerDayAt20C, EvapMaxFactor,
 				map.roofGrid.Roofed(c) ? RM_SheetSettings.roofedDryPercent / 100f : 1f, DlPerCm, pulsesPerDay);
@@ -376,6 +380,10 @@ namespace RimMandrake.FlowWorks.Sheet
 				return 0f;
 			}
 			string n = t.defName ?? "";
+			if (n == RM_SwaleFloorMath.SwaleTerrainDefName)
+			{
+				return RM_SwaleFloorMath.SoakCmPerDay(true, RM_SheetSettings.soakCmPerDaySoil);
+			}
 			if (n.IndexOf("Mud", StringComparison.OrdinalIgnoreCase) >= 0 || n.IndexOf("Marsh", StringComparison.OrdinalIgnoreCase) >= 0
 				|| n.IndexOf("Ice", StringComparison.OrdinalIgnoreCase) >= 0)
 			{

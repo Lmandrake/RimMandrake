@@ -144,18 +144,8 @@ namespace RimMandrake.FlowWorks
 			return up.InBounds(t.Map) ? d - eng.HollowDepthAt(up) : d;
 		}
 
-		private static ThingDef swaleDef;
-		private static bool swaleResolved;
-
-		private static bool IsSwale(ThingDef d)
-		{
-			if (!swaleResolved)
-			{
-				swaleDef = DefDatabase<ThingDef>.GetNamedSilentFail("RM_Swale");
-				swaleResolved = true;
-			}
-			return d == swaleDef && d != null;
-		}
+		// swale_soaks_and_enriches (FlowWorks 0.2.0): RM_Swale is now a TerrainDef floor, never a Building ThingDef.
+		private static bool IsSwale(ThingDef d) => false;
 
 		/// <summary>The drawn height (m) of a thing standing on the floor, or 0 when it is not one this draws.</summary>
 		private static float StandingMetres(Thing t)

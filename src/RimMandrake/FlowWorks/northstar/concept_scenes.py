@@ -4216,6 +4216,38 @@ def _rain_fills_moat(S):
     S.row('RFM_no_new_error_line', not errs, {'count': len(errs), 'lost': tap.lost}, unmeasured=tap.lost > 0)
 
 
+# sc_swale_soaks (FlowWorks 0.2.0 bar swale_soaks_and_enriches): a swale floor (TerrainDef RM_Swale) laid beside plain
+# soil/sand, watered alike: swale soaks strictly faster than plain soil and enriches neighbouring soil; capture shows floor.
+SWS_RULES = 'RimMandrake.FlowWorks.RM_SwaleRules'
+
+
+def _swale_soaks(S):
+    import validation_core as V
+    tap = V.tap_start(S.B)
+    ox, oz = O[0] + 4, O[1] + 4
+    S.call('jawa/destroy_batch', rects='%d,%d,14,10' % (ox - 2, oz - 2), categories='Building,Plant,Item,Filth')
+    S.call('jawa/set_terrain_batch', ops='Sand:%d,%d,6,6;Soil:%d,%d,6,6' % (ox, oz, ox + 6, oz))
+    S.call('jawa/set_terrain_batch', ops='RM_Swale:%d,%d,2,2' % (ox + 2, oz + 2))
+    S.call('jawa/set_roof_batch', ops='None:%d,%d,14,10' % (ox - 2, oz - 2))
+    S.call('jawa/weather_set', weather='Rain', lockWeather=True)
+    S.ticks(60)
+    S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, w=12, h=6, outputPath='swale_soaks.png')
+
+    r = S.sc(SWS_RULES, 'ProofSwaleSoak', '')
+    blind = not isinstance(r, str) or not r.startswith('SWALE')
+    has_terr = None if blind else _num(r, 'hasTerr')
+    has_thing = None if blind else _num(r, 'hasThing')
+    plain = None if blind else _num(r, 'plainSoak')
+    swale = None if blind else _num(r, 'swaleSoak')
+    stepped = None if blind else _num(r, 'stepped')
+    S.row('SWS_is_floor_not_building', not blind and has_terr == 1 and has_thing == 0, {'read': r}, unmeasured=blind)
+    S.row('SWS_soaks_faster_than_soil', not blind and None not in (plain, swale) and swale > plain,
+          {'read': r}, unmeasured=blind)
+    S.row('SWS_enriches_neighbours', not blind and (stepped or 0) >= 1, {'read': r}, unmeasured=blind)
+    errs = [e for e in tap.since() if str(e.get('Level', '')).lower() in ('error', 'exception')]
+    S.row('SWS_no_new_error_line', not errs, {'count': len(errs), 'lost': tap.lost}, unmeasured=tap.lost > 0)
+
+
 def _vacuous(v):
     """A read that cannot carry a verdict: nothing, a REFUSED reply, or every field empty/zero. Its row is UNMEASURED."""
     if v is None or (isinstance(v, str) and (not v.strip() or 'REFUSED' in v)):
@@ -4959,6 +4991,7 @@ scene_hidden_body_sign = _run('scene_hidden_body_sign', _hidden_body_sign)
 scene_steel_span_pawn = _run('scene_steel_span_pawn', _steel_span_pawn)
 scene_works_rebuild_turn = _run('scene_works_rebuild_turn', _works_rebuild_turn)
 scene_rain_fills_moat = _run('scene_rain_fills_moat', _rain_fills_moat)
+scene_swale_soaks = _run('scene_swale_soaks', _swale_soaks)
 STAGE3_SCENES = {f.__name__: f for f in (scene_fill_front, scene_one_surface, scene_source_pays, scene_pawn_height,
                  scene_hose_look, scene_trench_cover, scene_ice, scene_moat_raid, scene_moat_walkers,
                  scene_trench_cover_pawns, scene_islands_walker, scene_toss_flame, scene_wetting,
@@ -4968,7 +5001,8 @@ STAGE3_SCENES = {f.__name__: f for f in (scene_fill_front, scene_one_surface, sc
                  scene_sprinkler_pump, scene_faucet_drink, scene_one_network, scene_reel_deployed,
                  scene_drawbridge_shores, scene_canal_film_crops, scene_pump_station_gain, scene_pipe_down_pit_wall,
                  scene_dig_controls, scene_pool_intake_lift, scene_pour_spreads, scene_wet_sluice_face,
-                 scene_hidden_body_sign, scene_steel_span_pawn, scene_works_rebuild_turn, scene_rain_fills_moat)}
+                 scene_hidden_body_sign, scene_steel_span_pawn, scene_works_rebuild_turn, scene_rain_fills_moat,
+                 scene_swale_soaks)}
 
 
 def _hole_prison_stage(B, snapshot, reload_snapshot, receipt, save_mid=None, load_mid=None):

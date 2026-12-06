@@ -427,7 +427,7 @@ FEATURES = [
      "generated map here has one"),
     ("set", r"^(riverSteamEnabled|puffRateMultiplier)$", "River steam", M + "as coloured river steam"),
     ("def", r"^TerrainDef/RM_DeepSand$", "Deep sand", "land_deepsand"),
-    ("def", r"^ThingDef/RM_Swale$", "Swale", "land_swale"),
+    ("def", r"^TerrainDef/RM_Swale$", "Swale", "land_swale"),
     ("tex", r"Canals/RM_Swale", "Swale art", "land_swale"),
     ("set", r"^swale", "Swale", "land_swale"),
     # ---- rivers: looks on the main map, mechanics on map R

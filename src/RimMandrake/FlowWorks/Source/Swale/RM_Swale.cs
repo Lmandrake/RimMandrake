@@ -74,19 +74,19 @@ namespace RimMandrake.FlowWorks
 			{
 				return;
 			}
-			if (!RM_SwaleRules.IsFed(parent.Map, parent.Position))
+			if (RM_SwaleRules.IsFed(parent.Map, parent.Position))
 			{
-				return; // dry: nothing banks
-			}
-			fedProgress += GenTicks.TickRareInterval * RimMandrakeFlowWorksSettings.SwaleRateMultiplier;
-			if (fedProgress < Props.ticksPerStep)
-			{
-				return;
-			}
-			fedProgress = 0f;
-			if (RM_SwaleRules.TryStep(parent.Map, parent.Position, Props, out _, out _, out _))
-			{
-				stepsTaken++;
+				int steps = RM_SwaleFloorMath.StepEnrichment(
+					RimMandrakeFlowWorksSettings.swaleEnabled, true,
+					RimMandrakeFlowWorksSettings.SwaleRateMultiplier,
+					GenTicks.TickRareInterval, Props.ticksPerStep, ref fedProgress);
+				for (int i = 0; i < steps; i++)
+				{
+					if (RM_SwaleRules.TryStep(parent.Map, parent.Position, Props, out _, out _, out _))
+					{
+						stepsTaken++;
+					}
+				}
 			}
 		}
 
@@ -125,7 +125,13 @@ namespace RimMandrake.FlowWorks
 			{
 				return fluid.defName == "RM_Fluid_Water";
 			}
-			return IsWaterTerrain(map.terrainGrid.TerrainAt(cell));
+			if (IsWaterTerrain(map.terrainGrid.TerrainAt(cell)))
+			{
+				return true;
+			}
+			Sheet.RM_MapComponent_Sheet sheet = Sheet.RM_MapComponent_Sheet.Of(map);
+			return sheet != null && sheet.DlAt(cell) > 0
+				&& (sheet.FluidAt(cell) == null || sheet.FluidAt(cell).defName == "RM_Fluid_Water");
 		}
 
 		public static bool IsWaterTerrain(TerrainDef t)
@@ -196,8 +202,35 @@ namespace RimMandrake.FlowWorks
 			return true;
 		}
 
+		private static CompProperties_Swale defaultFloorProps;
+
+		public static CompProperties_Swale DefaultFloorProps()
+		{
+			if (defaultFloorProps == null || defaultFloorProps.ladder.NullOrEmpty())
+			{
+				var p = new CompProperties_Swale
+				{
+					radius = RM_SwaleFloorMath.DefaultRadius,
+					ticksPerStep = RM_SwaleFloorMath.DefaultTicksPerStep,
+				};
+				foreach (string defName in RM_SwaleFloorMath.DefaultLadder)
+				{
+					TerrainDef td = DefDatabase<TerrainDef>.GetNamedSilentFail(defName);
+					if (td != null) p.ladder.Add(td);
+				}
+				defaultFloorProps = p;
+			}
+			return defaultFloorProps;
+		}
+
+		public static bool IsSwaleFloorAt(Map map, IntVec3 cell)
+		{
+			if (map == null || !cell.InBounds(map)) return false;
+			return map.terrainGrid.TerrainAt(cell)?.defName == RM_SwaleFloorMath.SwaleTerrainDefName;
+		}
+
 		/// <summary>Bridge proof (jawa/static_call): fire one step NOW on the
-		/// swale at <paramref name="cell"/>, gated exactly as the tick is
+		/// swale floor (or legacy building) at <paramref name="cell"/>, gated exactly as the tick is
 		/// (Mod Settings switch, then fed). "STEP (x,z) A->B | fed True",
 		/// "CAPPED | fed True", "DRY", "OFF" or "REFUSED: ...".</summary>
 		public static string ProofStep(Map map, IntVec3 cell)
@@ -206,9 +239,17 @@ namespace RimMandrake.FlowWorks
 			{
 				return "REFUSED: no map";
 			}
-			Building b = cell.GetFirstBuilding(map);
-			RM_CompSwale comp = b?.GetComp<RM_CompSwale>();
-			if (comp == null)
+			CompProperties_Swale props = null;
+			if (IsSwaleFloorAt(map, cell))
+			{
+				props = DefaultFloorProps();
+			}
+			else
+			{
+				Building b = cell.GetFirstBuilding(map);
+				props = b?.GetComp<RM_CompSwale>()?.Props;
+			}
+			if (props == null)
 			{
 				return "REFUSED: no swale at " + cell;
 			}
@@ -220,9 +261,85 @@ namespace RimMandrake.FlowWorks
 			{
 				return "DRY";
 			}
-			return TryStep(map, cell, comp.Props, out IntVec3 c, out TerrainDef f, out TerrainDef t)
+			return TryStep(map, cell, props, out IntVec3 c, out TerrainDef f, out TerrainDef t)
 				? "STEP (" + c.x + "," + c.z + ") " + f.defName + "->" + t.defName + " | fed True"
 				: "CAPPED | fed True";
+		}
+
+		/// <summary>Live proof readout for scene_swale_soaks: compares swale vs plain soil soak rate and checks floor TerrainDef.</summary>
+		public static string ProofSwaleSoak(string arg)
+		{
+			Map map = Find.CurrentMap;
+			if (map == null) return "REFUSED: no map";
+			bool hasTerr = DefDatabase<TerrainDef>.GetNamedSilentFail(RM_SwaleFloorMath.SwaleTerrainDefName) != null;
+			bool hasThing = DefDatabase<ThingDef>.GetNamedSilentFail(RM_SwaleFloorMath.SwaleTerrainDefName) != null;
+			float plainSoak = RM_SwaleFloorMath.SoakCmPerDay(false, Sheet.RM_SheetSettings.soakCmPerDaySoil);
+			float swaleSoak = RM_SwaleFloorMath.SoakCmPerDay(true, Sheet.RM_SheetSettings.soakCmPerDaySoil);
+			int stepped = 0;
+			int swaleCells = 0;
+			CompProperties_Swale props = DefaultFloorProps();
+			foreach (IntVec3 c in map.AllCells)
+			{
+				if (!IsSwaleFloorAt(map, c)) continue;
+				swaleCells++;
+				if (RimMandrakeFlowWorksSettings.swaleEnabled && IsFed(map, c) && TryStep(map, c, props, out _, out _, out _))
+				{
+					stepped++;
+				}
+			}
+			return $"SWALE hasTerr={(hasTerr ? 1 : 0)} hasThing={(hasThing ? 1 : 0)} plainSoak={plainSoak:0.0} swaleSoak={swaleSoak:0.0} swaleCells={swaleCells} stepped={stepped}";
+		}
+	}
+
+	/// <summary>swale_soaks_and_enriches (FlowWorks 0.2.0): rare-tick MapComponent driving RM_Swale TerrainDef floor cells
+	/// so they enrich neighbouring soil while fed with water, without needing a Building ThingDef.</summary>
+	public class RM_MapComponent_Swale : MapComponent
+	{
+		private readonly Dictionary<int, float> progressByCell = new Dictionary<int, float>();
+
+		public RM_MapComponent_Swale(Map map) : base(map) { }
+
+		public override void MapComponentTick()
+		{
+			if (!RimMandrakeFlowWorksSettings.swaleEnabled || map == null)
+			{
+				return;
+			}
+			if (Find.TickManager.TicksGame % GenTicks.TickRareInterval != 0)
+			{
+				return;
+			}
+			CompProperties_Swale props = RM_SwaleRules.DefaultFloorProps();
+			if (props == null || props.ladder.NullOrEmpty())
+			{
+				return;
+			}
+			TerrainGrid tg = map.terrainGrid;
+			CellIndices ci = map.cellIndices;
+			int n = ci.NumGridCells;
+			for (int idx = 0; idx < n; idx++)
+			{
+				TerrainDef t = tg.TerrainAt(idx);
+				if (t == null || t.defName != RM_SwaleFloorMath.SwaleTerrainDefName)
+				{
+					continue;
+				}
+				IntVec3 c = ci.IndexToCell(idx);
+				if (!RM_SwaleRules.IsFed(map, c))
+				{
+					continue;
+				}
+				progressByCell.TryGetValue(idx, out float prog);
+				int steps = RM_SwaleFloorMath.StepEnrichment(
+					RimMandrakeFlowWorksSettings.swaleEnabled, true,
+					RimMandrakeFlowWorksSettings.SwaleRateMultiplier,
+					GenTicks.TickRareInterval, props.ticksPerStep, ref prog);
+				progressByCell[idx] = prog;
+				for (int s = 0; s < steps; s++)
+				{
+					RM_SwaleRules.TryStep(map, c, props, out _, out _, out _);
+				}
+			}
 		}
 	}
 

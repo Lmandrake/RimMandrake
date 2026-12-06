@@ -518,4 +518,26 @@
     </modExtensions>
   </TerrainDef>
 
+  <!-- swale_soaks_and_enriches (FlowWorks 0.2.0): soaking floor tile (mulch over dark loam).
+       Drinks water faster than plain soil (RM_SwaleFloorMath) and enriches nearby soil along
+       Sand -> Soil -> SoilRich while fed with water (RM_MapComponent_Swale). -->
+  <TerrainDef ParentName="FloorBase">
+    <defName>RM_Swale</defName>
+    <label>swale</label>
+    <description>A mulch-and-loam soaking floor that absorbs water faster than plain soil and slowly enriches nearby ground (sand to soil to rich soil) while wet. It does nothing dry, and never makes ground richer than rich soil.</description>
+    <texturePath>Things/Building/FlowWorks/Canals/RM_Swale</texturePath>
+    <designationCategory>Floors</designationCategory>
+    <layerable>true</layerable>
+    <renderPrecedence>245</renderPrecedence>
+    <fertility>0</fertility>
+    <pathCost>0</pathCost>
+    <costList>
+      <WoodLog>15</WoodLog>
+    </costList>
+    <statBases>
+      <WorkToBuild>600</WorkToBuild>
+      <Beauty>0</Beauty>
+    </statBases>
+  </TerrainDef>
+
 </Defs>
