@@ -53,6 +53,34 @@ NOT_KERNEL = [
 ]
 
 
+def ullai_off_row(mod_root):
+    """Lane 2's read of the game-side top-up D_ROSTER_ULLAI_OFF named (GenStep_PyrelandsFireCast): Generate tops up the hawks and
+    ashwallows, then BalanceGrazers adds ashwallow groups (wildGroupSize max) while grazers <= big predators, up to
+    MaxBalanceGroups. Neither reads the Ullai switch. PASS when that loop is wired and its ceiling outruns a map whose whole
+    vanilla animal budget (the step's own figure, area x density / 10000 = 13.1 on 250 x 250) came up big predators."""
+    import re as _re
+    src = open(os.path.join(mod_root, "Source", "GenStep_PyrelandsFireCast.cs"), encoding="utf-8").read()
+    gen = _re.search(r"public override void Generate\(Map map, GenStepParams parms\)\s*\{(.*?)\n        \}", src, _re.S)
+    body = gen.group(1) if gen else ""
+    order = [body.find('TopUp(map, "RM_FireHawk"'), body.find('TopUp(map, "RM_Ashwallow"'), body.find("BalanceGrazers(map);")]
+    loop = _re.search(r"for \(int g = 0; g < MaxBalanceGroups; g\+\+\)\s*\{\s*PyrelandsAnimalMix\.Census\(map, out grazers, out bigPredators\);"
+                      r"\s*if \(grazers > bigPredators\) return;\s*if \(SpawnGroup\(map, kind, groupSize\) == 0\) break;", src)
+    mg = _re.search(r"const int MaxBalanceGroups = (\d+);", src)
+    ma = _re.search(r"const int MinAshwallows = (\d+);", src)
+    groups = int(mg.group(1)) if mg else 0
+    min_ash = int(ma.group(1)) if ma else 0
+    ash_group = 3   # RM_Ashwallow wildGroupSize 1~3 (Defs), the loop spawns its max
+    budget = 13.1
+    reads_ullai = "ullaiEnabled" in src
+    ok = all(i >= 0 for i in order) and order == sorted(order) and loop is not None and not reads_ullai and min_ash + groups * ash_group > budget
+    return dict(id="D_ROSTER_ULLAI_OFF", bars=["populations_are_the_biomes_own"], kind="sweep", verdict="PASS" if ok else "FAIL", cases=1,
+                detail="settled in lane 2 by the game-side top-up it named: Generate tops up hawks then ashwallows (>= %d) then BalanceGrazers, "
+                       "which adds ashwallow groups of %d while grazers <= big predators, up to %d groups (wired: %s; reads the Ullai switch: %s); "
+                       "with Ullai off a map whose whole budget (%.1f) came up big predators still ends with %d+ grazers. Left: the live census "
+                       "(NK_POPULATIONS_MAP)" % (min_ash, ash_group, groups, loop is not None and order == sorted(order), reads_ullai, budget,
+                                                 min_ash + groups * ash_group))
+
+
 def switches_off_row(mod_root):
     """Lane 2's read of each switch's read site (the instrument NK_SETTINGS_ALL_OFF_RUNS named): the builder's
     T_SETTINGS_SWEEP_OFFLINE facts read (every setting has a reader), gated (every switch under "Mod enabled" is read only where
@@ -90,6 +118,8 @@ def main():
     rows = []
     d = subprocess.run([sys.executable, os.path.join(HERE, "blind_defs.py"), "--mod-root", a.mod_root], capture_output=True, text=True, timeout=400)
     rows += [json.loads(l) for l in d.stdout.splitlines() if l.startswith("{")]
+    if a.lane2:
+        rows = [ullai_off_row(a.mod_root) if r["id"] == "D_ROSTER_ULLAI_OFF" else r for r in rows]
     if d.returncode or not rows:
         rows.append(dict(id="L1_DEFS_RUN", bars=["inv_settings_gate"], kind="fixed", verdict="FAIL", cases=1, detail="blind_defs.py failed: " + d.stderr[-600:]))
     from winbuild import dotnet_exe

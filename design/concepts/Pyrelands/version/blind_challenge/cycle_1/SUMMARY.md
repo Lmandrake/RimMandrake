@@ -8,11 +8,13 @@ Recorded blind at 2026-12-06 ~22:20Z (UTC), from the bars (tree.json, sheet.md, 
 inventory words of record.json), the settings as shipped and the Defs/Patches/Textures/Languages, before any builder test or
 code beyond the named kernels. 53 rows [measured]: 36 PASS, 1 FAIL, 14 UNSETTLED (13 not_kernel rows owed to Stage 6, 1 sweep
 row D_ROSTER_ULLAI_OFF), 2 INFO. Run: `python3 lane1/run_lane1.py` (exit 1 while the FAIL stands).
-After the fixes, `lane2/lane1_rows_after_fix.jsonl` (`run_lane1.py --lane2`): 53 rows, 38 PASS, 0 FAIL, 13 UNSETTLED (all
+After the fixes, `lane2/lane1_rows_after_fix.jsonl` (`run_lane1.py --lane2`): 53 rows, 39 PASS, 0 FAIL, 12 UNSETTLED (all
 not_kernel, each naming only Stage 6 bars), 2 INFO [measured]. Three edits after the blind record, each shown both ways:
 - D_SWITCH_LIST's matcher keyed on field names; it now reads the checkbox whose label names ash fall, cinderfall and black
   rain: FAIL on the parent's RM_PyrelandsMod.cs, PASS on the fix.
-- D_ROSTER_ULLAI_OFF is now kind not_kernel (a form repair: what it leaves undecided is the game-side top-up and spawn).
+- D_ROSTER_ULLAI_OFF settled in lane 2 by the game-side top-up it named: GenStep_PyrelandsFireCast's BalanceGrazers adds
+  ashwallow groups while grazers <= big predators (up to 10 groups of 3), never reading the Ullai switch: FAIL with that call
+  removed, PASS on the build (`lane2/check_repairs.jsonl`). The live census stays with NK_POPULATIONS_MAP.
 - NK_SETTINGS_ALL_OFF_RUNS names an offline bar, so lane 2 settles it by the instrument the row named, the read of each
   switch's read site (T_SETTINGS_SWEEP_OFFLINE facts read, gated, entry_gated, job_ends_off): FAIL with PF_GATE_IGNORES_MASTER
   planted, PASS on the real build (`lane2/check_repairs.jsonl`). The in-game "runs clean" read stays with sc_walk's gate-off step.
@@ -77,10 +79,9 @@ and 2 mutants), new T_FRONT_ACROSS_WIND_OFFLINE, preflight_pyrelands.py DEFAULTS
 Red-seen recorded for T_CONDITIONS_NOT_BIOME_OFFLINE and T_SETTINGS_SWEEP_OFFLINE (version/evidence/red_seen.json).
 
 ## Unsettled
-13 not_kernel rows after the fixes, each owed to Stage 6 (bars proving at 6 or later): populations, walk season, ruins,
-weather looks, fire catches, smoke chokes, grass under ash, burn from upwind, one ash one lung, hawk letter live, ash field
-live, burn clock declared, and D_ROSTER_ULLAI_OFF (with Ullai herds off, grazers 0.88 vs big predators 1.10 by spawn share;
-settles with a fresh-map census with ullaiEnabled off).
+12 not_kernel rows after the fixes, each owed to Stage 6 (bars proving at 6 or later): populations (the live census),
+walk season, ruins, weather looks, fire catches, smoke chokes, grass under ash, burn from upwind, one ash one lung, hawk
+letter live, ash field live, burn clock declared.
 
 ## Exit
 offline_bars: {inv_settings_gate: green, inv_art_and_text: green, mechanics_switch_plain_no_biome: green}
