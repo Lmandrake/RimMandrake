@@ -15,6 +15,7 @@ import shlex
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -173,6 +174,7 @@ def _env(td, seat="BENCH"):
 
 def cli(td, *args, git_cwd=None):
     env = _env(td)
+    env["AGENT_STORAGE_ROOT"] = td
     if git_cwd:
         env["RIMFLOW_GIT_CWD"] = git_cwd
     p = subprocess.run([sys.executable, CLI] + list(args), env=env, cwd=REPO, capture_output=True, text=True,
@@ -285,6 +287,18 @@ def t_the_cli_opens_and_closes_a_direct_line_in_one_line_each():
             evs, w = world(td)
             chk(lambda: rc == 2 and w.items[op[0]].state != "done" and "not on origin/main" in out,
                 "direct close with a local sha: the line stays open, publish first (rc %s; %s)" % (rc, (err or out)[-200:]))
+
+        if op:
+            from fresh_read_beside import write_record
+
+            full = _git(repo, "rev-parse", shas["code"])
+            store = Path(td, "scratch", "rimmandrake", "fresh_reads")
+            write_record(store / full / "fixture.json",
+                         {"commit": full, "decisions": {"tool.py": {"decision": "PASS"}}})
+            rc, out, err = cli(td, "direct", "close", op[0], shas["code"], git_cwd=repo)
+            _, w = world(td)
+            chk(lambda: rc == 0 and w.items[op[0]].state == "done",
+                "direct close with a sealed read of tool.py: done (rc %s; %s)" % (rc, err or out))
 
         rc, _, _ = cli(td, "direct", "open", "fix the café tool", git_cwd=repo)
         evs, _ = world(td)

@@ -1255,6 +1255,9 @@ def t_an_open_direct_line_is_launched_once_by_one_worker():
             stack.enter_context(fixture)
         world = LM.replay([filing])
         stack.enter_context(patch.object(LE, "_world", return_value=world))
+        # Make the fixture ineligible for ordinary Shape intake so only the open mark admits it.
+        shipped = dict(ld._shipped(), shape_from="2026-12-06T00:00:00Z")
+        stack.enter_context(patch.object(ld, "_shipped", return_value=shipped))
         facts = ld.gather({}, NOW)
     rows, launches = ld.decide(dict(CFG), {"items": {}}, facts, NOW, account=(True, ""))
     chk(lambda: launches == [iid] and any(r["item"] == iid and r.get("kind") == "direct" for r in rows),
