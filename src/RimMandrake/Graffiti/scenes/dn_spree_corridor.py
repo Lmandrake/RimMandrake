@@ -559,7 +559,7 @@ def scene_spree_corridor(t):
             beauty["ctl_bare"] = _room_beauty(t, (x0 + 10, zk))
             t._current.detail = "bare beauty %s / control %s" % (beauty["bare"], beauty["ctl_bare"])
 
-    with t.component("spree_marks_the_corridor", shows=["mark_appears"]):
+    with t.component("spree_marks_the_corridor", shows=["mark_actually_appears"]):
         if t._guard():
             t.bridge_call("jawa/set_draft", pawnId="GrfRun", drafted=False)
             r = t.bridge_call("jawa/pawn_force_mental_break", pawn="GrfRun", breakDef=SPREE_BREAK)
@@ -578,7 +578,7 @@ def scene_spree_corridor(t):
                 raise ExpectationFailed("the spree's marks did not lower the corridor's beauty: %s -> %s" % (beauty["bare"], beauty["spree"]))
             t._current.detail = "%d marks, kinds %s; beauty %s -> %s" % (len(marks), kinds, beauty["bare"], beauty["spree"])
 
-    with t.component("skilled_piece_raises_beauty", shows=["art_skill", "ugliness_visible"]):
+    with t.component("skilled_piece_raises_beauty", shows=["art_skill_goes_into_the_art", "mark_ugliness_is_visible"]):
         if t._guard():
             taken = {(m["x"], m["z"]) for m in _marks_in(t, rect)}
             free = sorted(((cx, zc) for cx in range(x0 + 2, x0 + CORRIDOR_LEN - 2) if (cx, zc) not in taken), key=lambda c: abs(c[0] - (x0 + 10)))
