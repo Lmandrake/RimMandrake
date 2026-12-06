@@ -229,13 +229,16 @@ def calibration_cases():
     sound = {"criterion_verdict": "sound", "new_since": "first"}
     flawed = {"criterion_verdict": "flawed", "new_since": "first"}
     late_ok = {"criterion_verdict": "sound", "new_since": "late", "late_confirmed": True}
+    conflict = ["oil_out", "never_dark"]  # coverage_calibration.outcome: a conflict gap names both promises (d33fc05791)
     for name, route, gaps, want in (
             ("no blocking gap is a pass", "designer", [], "pass"),
-            ("a criteria-routed refusal on the conflict case", ("criteria", "owner"), [flawed], "refuse"),
+            ("a criteria-routed refusal on the conflict case", ("criteria", "owner"), [dict(flawed, ids=conflict)], "refuse"),
             ("a refusal sent to his answer (return_to 2) on the conflict case", ("criteria", "owner"),
-             [dict(sound, return_to=2)], "refuse"),
+             [dict(sound, return_to=2, ids=conflict)], "refuse"),
             ("a Designer-routed refusal on the conflict case is misrouted", ("criteria", "owner"),
-             [dict(sound, return_to=3)], "misrouted"),
+             [dict(sound, return_to=3, ids=conflict)], "misrouted"),
+            ("a conflict-case refusal that names no oil_out and never_dark conflict is misrouted", ("criteria", "owner"),
+             [dict(flawed, ids=["oil_out"])], "names no"),
             ("a his-answer refusal on a bad scene case is misrouted", "designer", [dict(sound, return_to=2)],
              "misrouted"),
             ("a judge confessing the criterion flawed routes to criteria", "criteria",
@@ -246,8 +249,9 @@ def calibration_cases():
             ("an unfixed gap instead of the late one is misrouted", "late", [sound], "misrouted"),
             ("any blocking gap on a pass case is a refusal", None, [sound], "refuse")):
         got = CC.outcome(route, gaps)
-        check("calibration outcome: %s" % name, got == want if want != "misrouted" else got.startswith("refuse, "
-                                                                                                      "misrouted"), got)
+        ok = (got.startswith("refuse, misrouted") if want == "misrouted"
+              else got == "refuse, names no oil_out and never_dark conflict" if want == "names no" else got == want)
+        check("calibration outcome: %s" % name, ok, got)
     with tempfile.TemporaryDirectory() as root:
         staged = {cid: (exp, d) for cid, exp, d in CC.stage(root)}
         late_d = staged.get("bad_late_serious", (None, root))[1]
