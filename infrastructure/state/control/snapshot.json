@@ -13,7 +13,7 @@
   "Pyrelands"
  ],
  "all_switches": [],
- "last_act_at": 1796589807.7760475,
+ "last_act_at": 1796591715.4518194,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000664",
@@ -117,10 +117,10 @@
    "store": true
   }
  },
- "rev": 736,
+ "rev": 738,
  "schema": 1,
- "sent_at": 1796590298.4587584,
- "sent_at_utc": "2026-12-06T20:51:38Z",
+ "sent_at": 1796592099.7080626,
+ "sent_at_utc": "2026-12-06T21:21:39Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -657,16 +657,6 @@
  },
  "source_host": "Archmagi",
  "switches": [
-  {
-   "act": "ct_000735",
-   "at_pacific": "2026-12-06 12:36:47 PM PST",
-   "date": "2026-12-06",
-   "layer": "control",
-   "said": null,
-   "scope": "game:a",
-   "until": null,
-   "why": "his walk: Graffiti, he asked at 12:25 PM PST 2026-12-06"
-  },
   {
    "act": "ct_000001",
    "at_pacific": "2026-11-18 11:56:47 AM PST",
