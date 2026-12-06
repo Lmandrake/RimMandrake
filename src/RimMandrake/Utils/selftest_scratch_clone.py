@@ -126,6 +126,45 @@ def t_github_main_past_a_lagging_mirror_is_landed(work: Path, scr: Path, plant) 
           "asking GitHub leaves the mirror's FETCH_HEAD unchanged")
 
 
+def t_a_published_twin_whose_shard_context_moved_is_landed(work: Path, scr: Path, plant) -> None:
+    """Page: design/specs/2026-12-03-unlanded-asks-github/boundary.md. Run inside main()'s fixture, after the GitHub test.
+    RIMMANDRAKE_EXCUSE_PUBLISHED_TWIN_WHOSE_REVIEW_FLAG_CONTEXT_MOVED (seats incident seats-20261206003720): ./publish re-made
+    two direct-line commits on a newer main. Their code patch landed as it was, but each also appended a line to
+    infrastructure/state/code_review/flags/BENCH.jsonl, and that append landed in another context. So the whole patch-id
+    differed, and the clone read "2 commit(s) on no remote" though main held every line of it."""
+    import scratch_reap as sr
+    flags = "infrastructure/state/code_review/flags/BENCH.jsonl"
+    subject = "direct fix with a review flag"
+    cases = (("flagtwin", "fix\n", '{"flag":"mine"}\n'), ("flaglost", "fix\n", '{"flag":"never landed"}\n'),
+             ("flagcode", "another fix\n", '{"flag":"mine"}\n'))
+    for n, code, line in cases:
+        c = plant(n)
+        (c / flags).parent.mkdir(parents=True, exist_ok=True)
+        (c / "fixed.py").write_text(code)
+        (c / flags).write_text(line)
+        sh("git", "-C", str(c), "add", "fixed.py", flags)
+        subprocess.run(["git", "-C", str(c), "commit", "-q", "-m", subject], check=True,
+                       env={**os.environ, "GIT_AUTHOR_DATE": "1700008000 +0000", "GIT_COMMITTER_DATE": "1700008000 +0000"})
+    main_env = {**os.environ, "GIT_AUTHOR_DATE": "1700008100 +0000", "GIT_COMMITTER_DATE": "1700008100 +0000"}
+    (work / flags).parent.mkdir(parents=True, exist_ok=True)
+    (work / flags).write_text('{"flag":"another run landed first"}\n')
+    sh("git", "-C", str(work), "add", flags)
+    subprocess.run(["git", "-C", str(work), "commit", "-q", "-m", "another run's flag"], check=True, env=main_env)
+    (work / "fixed.py").write_text("fix\n")
+    (work / flags).write_text('{"flag":"another run landed first"}\n{"flag":"mine"}\n')
+    sh("git", "-C", str(work), "add", "fixed.py", flags)
+    subprocess.run(["git", "-C", str(work), "commit", "-q", "-m", subject], check=True, env=main_env)
+    sh("git", "-C", str(work), "push", "-q", str(BASE / "mirror.git"), "HEAD:refs/remotes/origin/main")
+    sr._MIRROR_TIPS = sc._MAIN_PRINTS = None
+    sr._TRUE_TIP.clear()
+    check(sc.clone_unlanded(scr / "flagtwin")[0] == [],
+          f"a twin whose code main holds and whose shard lines main holds is landed: {sc.clone_unlanded(scr / 'flagtwin')}")
+    check("1 commit(s) on no remote" in sc.clone_unlanded(scr / "flaglost")[0],
+          f"a twin whose shard line main lacks is held: {sc.clone_unlanded(scr / 'flaglost')}")
+    check("1 commit(s) on no remote" in sc.clone_unlanded(scr / "flagcode")[0],
+          f"a same-subject commit whose code differs is held: {sc.clone_unlanded(scr / 'flagcode')}")
+
+
 def main() -> int:
     BASE.mkdir(parents=True)
     try:
@@ -802,6 +841,7 @@ def main() -> int:
                        check=True, env={**os.environ, "GIT_AUTHOR_DATE": "1700005900 +0000", "GIT_COMMITTER_DATE": "1700005900 +0000"})
         check("1 commit(s) on no remote" in sc.clone_unlanded(scr / "foreign")[0], "a foreign repo's unpushed commit is held")
         t_github_main_past_a_lagging_mirror_is_landed(work, scr, plant)
+        t_a_published_twin_whose_shard_context_moved_is_landed(work, scr, plant)
         sr_git, sr.git = sr.git, lambda *a, **k: subprocess.CompletedProcess(a, 128, "", "fatal: planted")
         try:
             check("unreadable" in " ".join(sc.clone_unlanded(scr / "pushed")[0]), "a clone that cannot be read is held, not clean")

@@ -1003,7 +1003,7 @@ def _patch_id(repo: Path, sha: str) -> str | None:
     return (r.stdout.split() or [None])[0] if r.returncode == 0 else None
 
 
-def rebased_on_main(c: Path, sha: str, subject: str) -> bool:
+def rebased_on_main(c: Path, sha: str, subject: str, tip: str | None = None) -> bool:
     """RIMMANDRAKE_EXEMPT_LANDED_PRESYNC_BACKUPS_REBASE_HID_THE_PRINT: seat_sync rebases a clone's commit onto main and keeps
     the original on a backup/*-pre-sync-* branch. The landed twin keeps the subject and the patch, not the author or committer
     second (both moved 19-40 s on two real twins, 2026-11-15). Only main's commits of the same subject are asked, so a reading
@@ -1014,7 +1014,50 @@ def rebased_on_main(c: Path, sha: str, subject: str) -> bool:
     if not subject or 'Revert "%s"' % subject in _MAIN_BY_SUBJECT or len(twins) > MAX_TWINS:
         return False
     mine = patch_id(c, sha) if twins else None
-    return bool(mine) and any(patch_id(sr.origin_mirrors()[0], h) == mine for h in twins)
+    if bool(mine) and any(patch_id(sr.origin_mirrors()[0], h) == mine for h in twins):
+        return True
+    # RIMMANDRAKE_EXCUSE_PUBLISHED_TWIN_WHOSE_REVIEW_FLAG_CONTEXT_MOVED (seats-20261206003720): ./publish re-made a commit on a
+    # newer main; its code patch landed as it was, but a line it appended to a noise .jsonl shard landed in another context,
+    # so the whole patch-id differed. The twin is landed when the patch outside those shards matches and main (tip) holds
+    # every line of each shard at this commit. No shard, no tip, a deleted shard or any doubt is work.
+    if not twins or not tip or not shard_lines_on_main(c, sha, tip):
+        return False
+    code = code_patch_id(c, sha)
+    return bool(code) and any(code_patch_id(sr.origin_mirrors()[0], h) == code for h in twins)
+
+
+NOISE_SHARD_EXCLUDES = tuple(f":(exclude,glob){p}**/*.jsonl" for p in POOL_NOISE)
+
+
+def code_patch_id(repo: Path, sha: str) -> str | None:
+    """patch_id of one commit with every noise .jsonl shard left out (verbatim, as patch_id), or None (nothing else changed,
+    or git cannot read it). Cached per sha."""
+    key = (str(repo), sha, "code")
+    if key not in _PATCH_IDS:
+        import scratch_reap as sr
+        show = sr.git(repo, "show", "--no-color", "--format=commit %H", sha, "--", ".", *NOISE_SHARD_EXCLUDES)
+        r = sr.git(repo, "patch-id", "--verbatim", stdin=show.stdout) if not show.returncode and show.stdout.strip() else None
+        _PATCH_IDS[key] = (r.stdout.split() or [None])[0] if r is not None and r.returncode == 0 else None
+    return _PATCH_IDS[key]
+
+
+def shard_lines_on_main(c: Path, sha: str, tip: str) -> bool:
+    """True when the commit changes at least one noise .jsonl shard and main (tip) holds every line of each such shard as it
+    stands at the commit. A deleted shard, an unreadable blob or any doubt: False."""
+    import scratch_reap as sr
+    try:
+        r = sr.git(c, "diff-tree", "--no-commit-id", "--name-only", "-r", "-z", sha)
+        shards = [f for f in r.stdout.split("\0") if f.startswith(POOL_NOISE) and f.endswith(".jsonl")]
+        if r.returncode or not shards:
+            return False
+        for f in shards:
+            mine, theirs = sr.git(c, "cat-file", "blob", f"{sha}:{f}"), sr.git(c, "cat-file", "blob", f"{tip}:{f}")
+            if mine.returncode or theirs.returncode or not holds_content(
+                    f, mine.stdout.encode("utf-8", "surrogateescape"), theirs.stdout.encode("utf-8", "surrogateescape")):
+                return False
+        return True
+    except (OSError, subprocess.SubprocessError):
+        return False
 
 
 def ledger_commit_on_mirror(c: Path, sha: str, tip: str) -> bool:
@@ -1085,7 +1128,7 @@ def clone_unlanded(c: Path) -> tuple[list[str], float]:
         if d.returncode:
             return ["unreadable: the commits the mirror lacks"], 0.0
         prints = main_prints()
-        n = sum(at + " " + ct not in prints and not rebased_on_main(c, h, subject) and not ledger_commit_on_mirror(c, h, tips[0])
+        n = sum(at + " " + ct not in prints and not rebased_on_main(c, h, subject, tips[0]) and not ledger_commit_on_mirror(c, h, tips[0])
                 for at, ct, h, subject in split_log(d.stdout))
         if n:
             out.append(f"{n} commit(s) on no remote")

@@ -44,6 +44,13 @@ trusted, and stays untrusted: a clone's origin can be another local clone (`loca
   reads no commit on no remote. A commit on no ref of GitHub is still held, also when the clone's own tracking ref
   points at it. With no origin on the mirror, or an origin that cannot be reached, the commit is held. Asking GitHub
   moves no ref of the mirror.
+- **a-published-twin-whose-shard-context-moved-is-landed.** A clone's commit whose same-subject twin on main has the same
+  patch outside the noise `.jsonl` shards (`POOL_NOISE`), and whose shard lines at that commit main's tip all holds, reads
+  no commit on no remote. A twin whose shard line main lacks, or whose code differs, is still held. Item
+  `RIMMANDRAKE_EXCUSE_PUBLISHED_TWIN_WHOSE_REVIEW_FLAG_CONTEXT_MOVED`: on 2026-12-06 (UTC) `./publish` re-made two
+  direct-line commits on a newer main; each appended a line to `infrastructure/state/code_review/flags/BENCH.jsonl` that
+  landed in another context, so the whole patch-id differed and the restart rang `restart:BENCH:clone_unlanded`
+  (incident `seats-20261206003720`).
 
 ## LIMITS
 
@@ -57,3 +64,6 @@ trusted, and stays untrusted: a clone's origin can be another local clone (`loca
 - The real host, 2026-12-03 12:19 PM PST: this run's own clone against the real mirror (25 min behind GitHub) read "51
   commit(s) on no remote" by the mirror alone and none with `true_tip` (15.7 s, the fetch included); its three
   uncommitted files were still held, and the mirror's ref did not move.
+- 2026-12-05 (PST), the shard twin: red on the base (the twin read "1 commit(s) on no remote"); red with the shard-line
+  check planted away (the twin whose line main lacks read landed); green on the fix. The real host: the clone
+  `/home/mandrake/rm/scratch/BENCH/direct-line` read "2 commit(s) on no remote" before and none after (8 s).
