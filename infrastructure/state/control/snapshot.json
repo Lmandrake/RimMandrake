@@ -7,10 +7,11 @@
   "DirectSun",
   "ColdStorage",
   "MachineLooks",
-  "UtilityCreatures"
+  "UtilityCreatures",
+  "ExplosiveKnockback"
  ],
  "all_switches": [],
- "last_act_at": 1796555139.6931152,
+ "last_act_at": 1796555610.5814815,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000664",
@@ -130,10 +131,10 @@
    "store": true
   }
  },
- "rev": 698,
+ "rev": 705,
  "schema": 1,
- "sent_at": 1796555192.1849284,
- "sent_at_utc": "2026-12-06T11:06:32Z",
+ "sent_at": 1796556092.5453024,
+ "sent_at_utc": "2026-12-06T11:21:32Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -325,7 +326,8 @@
    "DirectSun",
    "ColdStorage",
    "MachineLooks",
-   "UtilityCreatures"
+   "UtilityCreatures",
+   "ExplosiveKnockback"
   ],
   "mod_pipeline.blind_auto_cycles_per_visit": 1,
   "mod_pipeline.blind_cap_tokens": 50000000,
