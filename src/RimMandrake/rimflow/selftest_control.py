@@ -48,6 +48,7 @@ os.environ["RM_CONTROL_MODS"] = "Graffiti,Cauldron,Pyrelands"
 os.environ["RM_CONTROL_TICK_UNIT"] = ""
 os.environ["RM_MATURATION_DISPATCH_DIR"] = os.path.join(TMP, "md")
 os.environ["RM_CONTROL_CONCEPTS"] = os.path.join(TMP, "concepts")
+os.environ["RM_PIPE_ROOT"] = TMP
 os.makedirs(os.environ["RM_MATURATION_DISPATCH_DIR"])
 os.makedirs(os.environ["RM_CONTROL_CONCEPTS"])
 import control as C  # noqa: E402
