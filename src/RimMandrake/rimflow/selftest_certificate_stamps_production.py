@@ -16,6 +16,9 @@ Cases (page: design/specs/2026-12-06-certificate-stamps-production/boundary.md),
                                           the mod; a declared .cs of a shipped (Library) project adds nothing.
   test-build-stamps-the-mod-for-test-files  a test that declares only test files is stale after any change of its mod
                                           folder (Defs, Source); a media file (absent in a slim clone) changes nothing.
+  test-build-skips-media-in-declared-dirs a test that declares a mod or general folder in reads skips media files (a
+                                          slim clone and full clone give one id), while an explicit Textures/Sounds read
+                                          still hashes media.
   certify-memo-ends-with-the-call         a certify() call reads each file once, and a second call after a change sees
                                           the change (the memo lives for one call).
   run-offline-stamps-the-build-at-start  a change during a successful run leaves its stamp stale.
@@ -159,6 +162,28 @@ def t_test_build_stamps_the_mod_for_test_files():
         shutil.rmtree(d)
 
 
+def t_test_build_skips_media_in_declared_dirs():
+    d = fixture()
+    try:
+        dir_row = {"file": MOD + "/selftest_fix_defs.py", "reads": [MOD]}
+        defs_row = {"file": MOD + "/selftest_fix_defs.py", "reads": [MOD + "/Defs"]}
+        tex_row = {"file": MOD + "/selftest_fix_defs.py", "reads": [MOD + "/Textures"]}
+        ok(moves(d, dir_row, "Defs/Things.xml"), "a declared mod folder is staled by a def change")
+        ok(not moves(d, dir_row, "Textures/a.png"), "a media edit inside a declared mod folder changes nothing")
+        full_id = JC.test_build(d, dir_row)
+        full_blob = JC.test_blob(d, {"file": MOD})
+        ok(moves(d, tex_row, "Textures/a.png"), "an explicit Textures/ read still hashes media changes")
+        ok(JC.test_build(d, defs_row) == JC.build_id(d, [MOD + "/Defs", MOD + "/selftest_fix_defs.py"]),
+           "a declared folder without media keeps the same build_id format")
+        os.remove(os.path.join(d, MOD, "Textures/a.png"))
+        ok(full_id == JC.test_build(d, dir_row),
+           "a slim clone (media absent) gives the same test_build as a full clone for a declared mod folder")
+        ok(full_blob == JC.test_blob(d, {"file": MOD}),
+           "a slim clone (media absent) gives the same dir test_blob as a full clone")
+    finally:
+        shutil.rmtree(d)
+
+
 def table(d, tests, bars):
     p = os.path.join(d, "design", "concepts", "Fix", "version", "test_table.json")
     os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -284,6 +309,7 @@ def t_run_offline_batch_red_runs_each_alone():
 def main():
     for t in (t_test_build_counts_the_test_program, t_test_build_counts_source_without_project,
               t_test_build_keeps_a_production_declaration, t_test_build_stamps_the_mod_for_test_files,
+              t_test_build_skips_media_in_declared_dirs,
               t_certify_memo_ends_with_the_call, t_run_offline_stamps_the_build_at_start,
               t_run_offline_batches_only_lists,
               t_run_offline_batch_red_runs_each_alone):

@@ -153,10 +153,12 @@ def _file_hash(p, store=None):
     return digest
 
 
-def build_id(root, paths):
+def build_id(root, paths, skip_media=False):
     """-> a hash of the CONTENT of these repo-relative files, in a fixed order; a directory hashes every file under it
     (by its path inside the directory), a missing path hashes as missing. Content, never a time: the same bytes give
-    the same id. A file is read only when its stat stamp moved since its last hash (_file_hash's store)."""
+    the same id. A file is read only when its stat stamp moved since its last hash (_file_hash's store).
+    skip_media: skip MEDIA_EXT files when walking a directory whose own path is not under MEDIA_DIRS (Textures/Sounds),
+    so a slim clone (no media on disk) and a full clone give the same id for declared mod/evidence directories."""
     h = hashlib.sha256()
     store = _hash_store(root)
     seen = _scope.setdefault(("file", os.path.normpath(root)), {}) if _scope is not None else None
@@ -171,10 +173,13 @@ def build_id(root, paths):
                 seen[p] = line
             h.update(line)
         elif os.path.isdir(full):
+            drop_media = skip_media and not any(part in MEDIA_DIRS for part in p.replace("\\", "/").split("/"))
             h.update(("D %s\n" % p).encode())
             for d, dirs, files in os.walk(full):
                 dirs[:] = sorted(x for x in dirs if x not in ("bin", "obj", "__pycache__", ".git"))
                 for f in sorted(files):
+                    if drop_media and f.lower().endswith(MEDIA_EXT):
+                        continue
                     fp = os.path.join(d, f)
                     h.update(("  %s %s\n" % (os.path.relpath(fp, full), _file_hash(fp, store))).encode())
         else:
@@ -185,6 +190,7 @@ def build_id(root, paths):
 APPEND_ONLY = ("infrastructure/state/ledger/",)
 # media: a slim clone holds none, so a stamp that hashed them would differ between a slim and a full clone of one commit
 MEDIA_EXT = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".tga", ".dds", ".psd", ".wav", ".ogg", ".mp3", ".mp4")
+MEDIA_DIRS = ("Textures", "Sounds")
 SKIP_DIRS = ("bin", "obj", "__pycache__", ".git")
 _scope = None           # a memo that lives for one certify() call only (the tree does not change while it reads)
 
@@ -315,7 +321,7 @@ def test_build(root, t):
     """-> build_id of test_paths: the test's reads and file, and the production code its run builds or reads."""
     paths = test_paths(root, t)
     key = ("build", os.path.normpath(root), tuple(paths))
-    return _scoped(key, lambda: build_id(root, paths))
+    return _scoped(key, lambda: build_id(root, paths, skip_media=True))
 
 
 def read_table(root, mod):
@@ -578,7 +584,7 @@ def test_blob(root, t):
     f = t.get("file") if isinstance(t, dict) else None
     p = os.path.join(root, f) if f else None
     if p and os.path.isdir(p):
-        return "append-only" if str(f).startswith(APPEND_ONLY) else "dir:" + build_id(root, [f])
+        return "append-only" if str(f).startswith(APPEND_ONLY) else "dir:" + build_id(root, [f], skip_media=True)
     if not p or not os.path.isfile(p):
         return "missing"
     with open(p, "rb") as fh:

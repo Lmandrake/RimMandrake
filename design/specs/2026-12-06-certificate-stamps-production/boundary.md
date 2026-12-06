@@ -33,7 +33,8 @@ Python bar deciders declared only their own file. After a production change, the
   change of the mod stales it (root `CLAUDE.md` §After a change: a check whose relation cannot be read runs again).
   Declaring its reads narrows it.
 - A declared `.cs` of a shipped (Library) project adds nothing: the declaration is precise there.
-- Media (`.png`, `.wav`, ...) never count: a slim clone holds none, and both clones must give one id.
+- Media (`.png`, `.wav`, ...) never count in mod or general folder reads: a slim clone holds none, and both clones must
+  give one id. Only an explicit `Textures/` or `Sounds/` directory read still hashes media.
 
 ## Failures it does not survive
 
@@ -54,6 +55,9 @@ Python bar deciders declared only their own file. After a production change, the
   of the mod. A declared `.cs` of a shipped project adds nothing.
 - **test-build-stamps-the-mod-for-test-files.** A test that declares only test files is stale after any change of its
   mod folder. A media file changes nothing, and a slim clone gives the same id as a full one.
+- **test-build-skips-media-in-declared-dirs.** A test that declares a mod or general folder in `reads` (or as its
+  directory `file`) skips `MEDIA_EXT` files, so a slim clone and a full clone give the same id, while an explicit
+  `Textures/` or `Sounds/` directory read still hashes media.
 - **certify-memo-ends-with-the-call.** One `certify()` call reads each file once (a test program's list, a mod
   folder's hash), and a later call after a change sees the change. FlowWorks certifies in about 0.3 s.
 - **run-offline-batches-only-lists.** Tests whose commands differ only in their `--only` case list run as one command
