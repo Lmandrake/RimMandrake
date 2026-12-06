@@ -28,3 +28,21 @@
 **Picked:** Two new species of ours (Recommended)
 **Its description:** Why: you said we will spec out many kinds of utility animals and their odd behaviour together. You get two creatures designed for their jobs, each with its own look and home biome. You pay: two sets of art, a home biome each, and one design sitting with you per species.
 **Other options:** Two animals the player has · One new, one existing
+
+## What the card said
+
+<!-- answered 2026-12-06T05:50:27Z; recorded by `note` (OWNER); written by rimflow, never by hand -->
+
+**Question:** Utility Creatures waits on two answers from the Designer. First, the mod in one paragraph, written from your three answers of today: "Utility creatures adds powerful working animals, new species of ours, each with a nature. Left alone, each is mostly peaceful, but now and then it works whatever is near it, wanted or not: the digger digs pits outside the home area and mines rock; the feller fells trees. Each nature also runs the other way: the feller now and then leaves a sapling of a kind it felled, and the digger now and then fills a pit back in. Once trained, it takes a command for a big, rough job and does it much faster than a colonist. A command it cannot carry out is refused at once, with the reason; an interrupted command is given up. Refined work stays with colonists. Control is training, the command, and where each is penned." The words "big, rough job" are the Designer's, not yours. (Hard to read? Type STE, Binding or Both for a rewrite.) Is this paragraph the mod now?
+**Picked:** Yes, this is the mod (Recommended)
+**Its description:** Why: it joins your three answers with nothing added but the phrase 'big, rough job'. Buys: the Designer goes on to the next stage. Costs: that phrase becomes the mod's wording unless you change it. Recommended because every clause traces to your words.
+**Other options:** Yes, but soften 'now and then' · No, the unwanted work goes
+
+## What the card said
+
+<!-- answered 2026-12-06T05:50:27Z; recorded by `note` (OWNER); written by rimflow, never by hand -->
+
+**Question:** Second Designer ask on Utility Creatures. You command the feller to clear the trees by a new field. Your card of 2026-11-27 said one click is one job: one tree or one pit square. Today you wrote "One command could be to 'clear an area of trees' or 'dig a big pit'". Both cannot be the rule. By your own rule an interrupted command is given up. What is one command?
+**Picked:** One drag over an area (Recommended)
+**Its description:** Why: your newest words describe an area. Buys: one drag fells every tree in the box; one drag is the footprint of one pit. Costs: a meal break gives up the rest and you drag again; the per-click cost that you named for balance is gone. Recommended because it matches 'powerful beast'.
+**Other options:** One click, one tree or square · A drag that survives a break
