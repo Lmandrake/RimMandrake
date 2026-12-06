@@ -315,6 +315,9 @@ def t_a_cleared_nightly_group_reads_zero():
         got = IN.trigger_state(clauses, {"t": now, "points": pts}, now, True)
         check(p, got[0] == want, "%s: the absent group is %s" % (name, want), got)
     read = {"testing.nightly_unparked_reds": {"m": "MEASURED", "v": 0, "x": {"detail_read": True}}}
+    zero = IN.parse_trigger("testing.red_abc == 0")
+    got = IN.trigger_state(zero, {"t": now, "points": read}, now, True)
+    check(p, got[0] == "crossed", "an absent group from a measured night crosses the equality to zero", got)
     got = IN.trigger_state(IN.parse_trigger("testing.vv_gone > 0"), {"t": now, "points": read}, now, True)
     check(p, got[0] == "blind", "another absent metric stays blind", got)
     got = IN.trigger_state(clauses, {"t": now, "points": read}, now, False)
