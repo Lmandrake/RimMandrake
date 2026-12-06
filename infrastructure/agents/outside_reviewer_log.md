@@ -2003,3 +2003,10 @@ Outcome: CLEAN
 - what: Read `src/RimMandrake/Utils/account_plan_mutants.py` whole against its contract and referenced boundary pages (`design/specs/2026-11-24-account-plan-one-file/boundary.md`, `design/specs/2026-11-27-account-line-schedule/boundary.md`; no boundary page lists it in `Code:`). Verified all 140 planted-fault anchors match uniquely once in current code, no promise name is a prefix of another, unknown promise names refuse cleanly with exit 2, isolated temp copies clean up in `finally`, and control plus sample plant (`live_account_stays_until_its_own_line`) pass (`PASS (1 of 1 caught, control green)`). Marked clean.
 - landed: main (with this log entry)
 - machine: nothing
+
+## SCAN_UNREAD_PIPELINE clone_pack.py   2026-12-05 17:43 PST
+- files: src/RimMandrake/Utils/clone_pack.py
+- result: CLEAN
+- what: Read `clone_pack.py` whole against `design/specs/2026-11-27-timer-clone-packing/boundary.md` (5 of 5 promises) and `selftest_clone_pack.py`. Verified hold config writes, unit-file worktree discovery, 6 h dead temp cleanup, geometric repacking, and per-clone error isolation. `selftest_clone_pack.py` passed (`OK: 0 failed`). Marked clean.
+- landed: main (with this log entry)
+- machine: nothing
