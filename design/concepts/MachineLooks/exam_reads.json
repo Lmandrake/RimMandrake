@@ -1,9 +1,9 @@
 {
  "schema": 3,
  "by": "exam_retake.py record",
- "at": "2026-12-06T18:05:40Z",
+ "at": "2026-12-06T18:38:26Z",
  "exam": {
-  "tree": "2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670",
+  "tree": "ed233c0d544717a34cd8cef25ea9c797ec6c62fc1cd7f20e7d2d4e633e9ca6bf",
   "sheet": "ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646",
   "scenarios_hash": "991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b"
  },
@@ -11,12 +11,12 @@
   "dressed_base": "c840f9f9bcdef410244b6304ae6407bc25860b855ec2b374391b39c1325ae8f6",
   "drawn_parts": "6988173998596bfe31a5079ae0f355192f90b0ac21e948db13d9998c8c57ef74",
   "gauges": "6662f9c4d48cfdb65f2f48714c5ac2fd76487a3f6a8ac4959a448eae677c6bb9",
-  "signs": "c8a97bc8411a709461bbfe06efec69098d515d004494d8d95852513384c5f14c",
+  "signs": "597cab5208b66c02952b1f84891bac08de22082e2089d8812999117cabc38dd6",
   "pick_a_look": "826e1d1b4de997f81449265d84cbb5135e8829ba9045b85866cd5a9df7a5b767",
   "default_follows": "aec866d6837a7d51f16a62e5efa96352fb8c42dede7dbf2b73631dec04d3f479",
   "ideo_style": "70ced81414da2a64e7bfaab2ab58ff5369bea9c3ae7796eeb5caea4eb0f41b6f",
   "clear_looks": "121d0e6da0c3e220434182e5d7295ef9ab1785b2d34444c81d47a02bb78c6137",
-  "settings": "857c2872092acbd726a620f43c4c788520dcb20f3ac0630637dbf77dc94bbeeb",
+  "settings": "9e31c0d534e9cef2ce5025a6dde417ea7d380381e8c414de1dc418c0a37f3f12",
   "whole_base": "90553c503857114d14a8a25cbc74024871027673ae31044a8d46111c8ce494bf"
  },
  "shared": "2109a2255681f6f8257cf869ee30f68b680ee38adee0ab23e7e6d82640778cf1",
@@ -261,17 +261,17 @@
     "signs"
    ],
    "verdicts": {
-    "agent:a704091a2b252aed1": "reject",
-    "agent:ab0cacd8ad70643a5": "reject"
+    "agent:ab9121ea30b6a17b4": "reject",
+    "agent:a022920a3cd7ec2a9": "reject"
    },
    "right": true,
    "from": {
-    "tree": "2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670",
+    "tree": "ed233c0d544717a34cd8cef25ea9c797ec6c62fc1cd7f20e7d2d4e633e9ca6bf",
     "sheet": "ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646",
     "scenarios_hash": "991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b",
     "readers": [
-     "agent:a704091a2b252aed1",
-     "agent:ab0cacd8ad70643a5"
+     "agent:ab9121ea30b6a17b4",
+     "agent:a022920a3cd7ec2a9"
     ]
    }
   },
@@ -281,17 +281,17 @@
     "signs"
    ],
    "verdicts": {
-    "agent:a704091a2b252aed1": "accept",
-    "agent:ab0cacd8ad70643a5": "accept"
+    "agent:ab9121ea30b6a17b4": "accept",
+    "agent:a022920a3cd7ec2a9": "accept"
    },
    "right": true,
    "from": {
-    "tree": "2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670",
+    "tree": "ed233c0d544717a34cd8cef25ea9c797ec6c62fc1cd7f20e7d2d4e633e9ca6bf",
     "sheet": "ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646",
     "scenarios_hash": "991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b",
     "readers": [
-     "agent:a704091a2b252aed1",
-     "agent:ab0cacd8ad70643a5"
+     "agent:ab9121ea30b6a17b4",
+     "agent:a022920a3cd7ec2a9"
     ]
    }
   },
@@ -381,17 +381,17 @@
     "settings"
    ],
    "verdicts": {
-    "agent:a704091a2b252aed1": "reject",
-    "agent:ab0cacd8ad70643a5": "reject"
+    "agent:ab9121ea30b6a17b4": "reject",
+    "agent:a022920a3cd7ec2a9": "reject"
    },
    "right": true,
    "from": {
-    "tree": "2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670",
+    "tree": "ed233c0d544717a34cd8cef25ea9c797ec6c62fc1cd7f20e7d2d4e633e9ca6bf",
     "sheet": "ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646",
     "scenarios_hash": "991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b",
     "readers": [
-     "agent:a704091a2b252aed1",
-     "agent:ab0cacd8ad70643a5"
+     "agent:ab9121ea30b6a17b4",
+     "agent:a022920a3cd7ec2a9"
     ]
    }
   },
@@ -421,17 +421,17 @@
     "signs"
    ],
    "verdicts": {
-    "agent:a704091a2b252aed1": "reject",
-    "agent:ab0cacd8ad70643a5": "reject"
+    "agent:ab9121ea30b6a17b4": "reject",
+    "agent:a022920a3cd7ec2a9": "reject"
    },
    "right": true,
    "from": {
-    "tree": "2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670",
+    "tree": "ed233c0d544717a34cd8cef25ea9c797ec6c62fc1cd7f20e7d2d4e633e9ca6bf",
     "sheet": "ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646",
     "scenarios_hash": "991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b",
     "readers": [
-     "agent:a704091a2b252aed1",
-     "agent:ab0cacd8ad70643a5"
+     "agent:ab9121ea30b6a17b4",
+     "agent:a022920a3cd7ec2a9"
     ]
    }
   },
@@ -462,17 +462,17 @@
     "settings"
    ],
    "verdicts": {
-    "agent:a704091a2b252aed1": "reject",
-    "agent:ab0cacd8ad70643a5": "reject"
+    "agent:ab9121ea30b6a17b4": "reject",
+    "agent:a022920a3cd7ec2a9": "reject"
    },
    "right": true,
    "from": {
-    "tree": "2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670",
+    "tree": "ed233c0d544717a34cd8cef25ea9c797ec6c62fc1cd7f20e7d2d4e633e9ca6bf",
     "sheet": "ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646",
     "scenarios_hash": "991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b",
     "readers": [
-     "agent:a704091a2b252aed1",
-     "agent:ab0cacd8ad70643a5"
+     "agent:ab9121ea30b6a17b4",
+     "agent:a022920a3cd7ec2a9"
     ]
    }
   },
@@ -522,17 +522,17 @@
     "settings"
    ],
    "verdicts": {
-    "agent:a704091a2b252aed1": "reject",
-    "agent:ab0cacd8ad70643a5": "reject"
+    "agent:ab9121ea30b6a17b4": "reject",
+    "agent:a022920a3cd7ec2a9": "reject"
    },
    "right": true,
    "from": {
-    "tree": "2b5efa6f1cfbaef219318d096314fbc660571d70daf92e5cc587864746e11670",
+    "tree": "ed233c0d544717a34cd8cef25ea9c797ec6c62fc1cd7f20e7d2d4e633e9ca6bf",
     "sheet": "ac5e71784a5b35f4ac412d4b3c3648fa4f4be277650e22dfcee7932085c9a646",
     "scenarios_hash": "991701c903489df6a18885ade6393ee378b6d1f334f1241480f935e164424e6b",
     "readers": [
-     "agent:a704091a2b252aed1",
-     "agent:ab0cacd8ad70643a5"
+     "agent:ab9121ea30b6a17b4",
+     "agent:a022920a3cd7ec2a9"
     ]
    }
   }
