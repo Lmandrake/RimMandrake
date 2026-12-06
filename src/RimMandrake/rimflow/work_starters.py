@@ -220,6 +220,24 @@ STARTERS = {
                "host_switch": "no Claude work", "load_line": "its own slice caps it (mutation.slice CPUQuota, Nice 19, "
                                                                "idle IO), so its load yields to every run",
                "account_line": _NO_MODEL}},
+    "outside_reviewer_keeper": {
+        "file": "rimflow/outside_reviewer_keeper.py", "path": ["tick"],
+        "what": "the Archmagi Gemini outside reviewer keeper (rm-outside-reviewer-keep.timer): keeps one standing "
+                "Gemini review session running",
+        "reads": {"pipe_off": "control.blocked"},
+        "na": {"owner_hold": "it keeps one standing Gemini outside-reviewer session across the repo, not a mod build "
+                             "or game visit; it modifies no held mod",
+               "game_pause": "it runs the outside reviewer (code reviews, pipeline scan, rulings digest, def audit), "
+                             "no mod build or game run",
+               "review_pause": "ticket_lane.code_review_pause saves Claude and Codex account room on the ticket lane; "
+                               "this keeper runs Gemini via agy and is paused by pipe off family:outside_reviewer_keep",
+               "raid_pause": "it stages no scene",
+               "host_switch": _ARCHMAGI,
+               "load_line": "it keeps at most one standing Nice=10 Gemini CLI session on Archmagi (waiting on remote "
+                            "model calls), not a pool of local Claude runs; pipe off family:outside_reviewer_keep "
+                            "pauses it",
+               "account_line": "it runs Gemini through agy (checked by agy models), not the Claude or Codex accounts "
+                               "that account_plan meters"}},
 }
 
 # ---- what makes a start ---------------------------------------------------------------------------------------------

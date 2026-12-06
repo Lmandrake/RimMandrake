@@ -2312,3 +2312,10 @@ Outcome: CLEAN
 - what: Read 54 passing `rimflow/selftest_*.py` files whole against their production modules and boundary promises. Re-read `selftest_rerun_relation.py` whole after upstream edits and re-ran it (0 of 192 checks failed). Verified all 54 selftests pass locally with exit code 0. Marked all 54 files clean. Census now reads `RESULT: 1655 left of 2173 matched` (1 `.py` file left: `selftest_work_starters_census.py`).
 - landed: main (with this log entry)
 - machine: nothing
+
+## SCAN_UNREAD_PIPELINE selftest_work_starters_census.py   2026-12-05 19:20 PST
+- files: src/RimMandrake/rimflow/selftest_work_starters_census.py, src/RimMandrake/rimflow/work_starters.py
+- result: PROBLEM
+- what: Read `selftest_work_starters_census.py`, `work_starters.py`, and `outside_reviewer_keeper.py` whole against `each-starter-of-work-reads-what-binds-it`. `work_starters.py census` and `selftest_work_starters_census.py` failed on `origin/main` because `outside_reviewer_keeper.py:213` was absent from `STARTERS`. Added `outside_reviewer_keeper` to `STARTERS` in `work_starters.py`, reading `control.blocked` and documenting its seven non-applicable kinds. Verified `work_starters.py census` exits 0 (0 faults), `selftest_work_starters_census.py` passes 6/6, and `selftest_control_settings.py` passes 30/30. Flagged `work_starters.py` and marked `selftest_work_starters_census.py` clean. Census now reads `RESULT: 1659 left of 2178 matched` (0 code files left; 387 `.md`, 1271 `.json`, 1 `.jsonl` left).
+- landed: main (with this log entry)
+- machine: nothing
