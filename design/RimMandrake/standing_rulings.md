@@ -641,7 +641,9 @@ The rule:
     2026-12-05 as a delegated evidence-for-ask call. No gate in `code_review_status.py flag` asks for the ordinary
     case: a required field is a form that a reader fills by reflex, and the weekly examination ends such a flag.
 - **New pipeline machinery gets the same blind read.** The same fresh read covers new pipeline machinery in that commit.
-  Include the new files in the read's paths. The standing reading checks and briefs still serve tickets already filed.
+  Include the new files in the read's paths. The checks and briefs in `src/RimMandrake/rimflow/fresh_reader.py` and
+  `src/RimMandrake/rimflow/new_machinery_review.py` (under `src/RimMandrake/rimflow/roles/code_review.md`) still serve
+  reader tickets already filed.
 - **Flagged files are examined about weekly.**
   - Read the list with `code_review_status.py list --flagged`.
   - For each file, ask one question: must the definition of significant change, or is this code really unstable?
