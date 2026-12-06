@@ -2,4 +2,4 @@
 
 One line per minor finding; nobody fixes these (standing ruling "Code is clean when its promises are tested").
 
-- (none yet)
+- `src/RimMandrake/rimflow/selftest_launch_wait_and_deploy.py`: `Fixture.close()` and `stale_tick()` do not remove their `tempfile.mkdtemp` directories on exit.
