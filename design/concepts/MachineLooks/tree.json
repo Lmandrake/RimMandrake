@@ -144,7 +144,7 @@
    },
    "accept": [
     "A Modern heater with its power cut shows a clean, flat red bolt with vanilla's outline, pulsing as vanilla's does.",
-    "A Gimme Some Slack battery in the Scrapper look shows a rusty, hand-painted no-power sign, though the battery is another mod's picture."
+    "A Gimme Some Slack battery in the Scrapper look, broken down, shows a rusty, hand-painted broken-down sign, and a powered Gimme Some Slack light in the same look with its power cut shows that look's no-power sign, though both are another mod's pictures."
    ],
    "reject": [
     "Vanilla's signs tinted per look, still the basegame cartoon.",
@@ -326,7 +326,8 @@
    },
    "accept": [
     "Turrets switched off: every turret draws vanilla's base, gun and signs; switched back on, the Scrapper turrets are Scrapper again.",
-    "With every group switched off, the mod adds nothing a player sees, and the colony runs on."
+    "With every group switched off, the mod adds nothing a player sees, and the colony runs on.",
+    "A turret built while turrets are switched off draws vanilla's picture, and when turrets are switched on again it wears the default look with no pick, like any machine built with no style."
    ],
    "reject": [
     "A switch that only stops new machines taking a look while built ones stay styled.",

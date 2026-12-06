@@ -1,0 +1,1 @@
+{"against": "rm-coverage-judge-1796580461", "claims": [{"gap": "g2", "evidence": "tree.json signs.accept[1] now names a broken-down Gimme Some Slack battery (BrokenDown, the one machine-state sign vanilla shows over a battery) and a powered Gimme Some Slack light with its power cut for the no-power sign; sc_dressed_base already stages both (judge fix, round 1)."}]}
