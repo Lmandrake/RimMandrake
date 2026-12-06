@@ -23,6 +23,7 @@ import datetime
 import hashlib
 import json
 import os
+import shutil
 import stat
 import subprocess
 import sys
@@ -38,6 +39,7 @@ READING_REL = os.path.join("tip-check", "reading.json")
 RUNNERS_REL = os.path.join("tip-check", "runners.json")
 OVERLAY_FILE = "rm-verified-overlay.json"           # in the runner clone's git dir
 MARK_KEY = "rm.runsVerified"
+HAND_PARK = "rm-dirty-parked-hand"                  # in the runner clone's git dir: a hand's bytes, kept (park_hand_paths)
 CODE_DIRS = ("src/", ".claude/", "infrastructure/githooks/")
 CODE_SUFFIXES = (".py", ".sh")
 # A rules file that its code cannot run without, by name: held with that code, never alone. No pause or hold file goes here.
@@ -267,6 +269,64 @@ def give_back(repo, say=print):
     return kept
 
 
+def _has_commit(repo, rev):
+    return bool(rev) and _git(repo, "cat-file", "-e", rev + "^{commit}", check=False).returncode == 0
+
+
+def park_hand_paths(repo, head, target, root=None, say=print):
+    """A runner clone has no hands (runner_clone_parks_a_hand_path). Each tracked code path (or held rules file) whose
+    working bytes are no commit's (not HEAD's, the target's or the pointer's, nor the overlay's own) is copied to
+    .git/rm-dirty-parked-hand-*/<path> and takes HEAD's bytes, before the overlay is planned. So the clone runs one
+    commit's code: a hand's form_fault.py lacking a name that the pointer's maturation_dispatch.py called crashed every
+    dispatch tick for 75 min (2026-12-05). -> the parked paths."""
+    dirty = [p for p in _git(repo, "diff", "--name-only", "-z", "--no-renames", "HEAD").stdout.split("\0")
+             if p and (is_code(p) or p in RULES_OF)]
+    if not dirty:
+        return []
+    doc, failure = _read_json(_overlay_path(repo))
+    if failure and failure != "none yet":
+        raise RuntimeError(f"could not read the runner overlay: {failure}")
+    previous = _owned_entries(doc)
+    revs = [r for r in dict.fromkeys((head, target, sha(root or rm_root()))) if _has_commit(repo, r)]
+    hand = []
+    for p in dirty:
+        current = _file_entry(repo, p)
+        if current == "other" or _tree_entry(repo, head, p)[1] is None:
+            continue        # a non-file, or a path HEAD lacks: plan_overlay names it a hand path and leaves it
+        known = set()
+        for rev in revs:
+            mode, blob = _tree_entry(repo, rev, p)
+            known.add(f"{mode} {blob}" if blob else None)
+        if current not in known and not _matches(current, previous.get(p, ())):
+            hand.append(p)
+    if not hand:
+        return []
+    gd = _gitdir(repo)
+    for _ in range(64):
+        park = os.path.join(gd, "%s-%s-%d-%s" % (HAND_PARK, time.strftime("%Y%m%d_%H%M%S"), os.getpid(),
+                                                 os.urandom(3).hex()))
+        try:
+            os.mkdir(park)
+            break
+        except FileExistsError:
+            continue
+    else:
+        raise RuntimeError(f"64 park names under {gd} were all taken; nothing was parked")
+    for p in hand:
+        if os.path.lexists(os.path.join(repo, p)):
+            os.makedirs(os.path.dirname(os.path.join(park, p)) or park, exist_ok=True)
+            shutil.copy2(os.path.join(repo, p), os.path.join(park, p))
+    with open(os.path.join(park, "PARKED.txt"), "w", encoding="utf-8") as f:
+        f.write("%s: bytes of no commit in the runner clone %s (HEAD %s), parked by verified_pointer.park_hand_paths; "
+                "the clone took HEAD's bytes. A path absent here was deleted by the hand.\n%s\n"
+                % (_now_iso(), repo, head[:12], "\n".join(hand)))
+    _git(repo, "checkout", "-q", head, "--", *hand)
+    _record_runner(repo, root, parked=hand[:20], parked_at=_now_iso(), park=park)
+    say("verified_pointer: %d code path(s) held bytes of no commit (a hand): parked in %s, HEAD's bytes laid: %s"
+        % (len(hand), park, ", ".join(hand[:5])))
+    return hand
+
+
 def _wanted(repo, pointer, head):
     if not pointer:
         return {}, "no last-verified pointer"
@@ -390,6 +450,7 @@ def lay(repo, root=None, say=print):
     from seat_sync import Git
 
     head = _git(repo, "rev-parse", "HEAD").stdout.strip()
+    park_hand_paths(repo, head, head, root, say)
     return plan_overlay(Git(repo), head, head, root).apply(say)
 
 

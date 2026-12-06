@@ -529,6 +529,60 @@ def t_runner_clone_runs_verified_code():
        "a hand edit is never overwritten: %s" % kept)
 
 
+def _parked(runner, rel):
+    """-> the bytes of each parked copy of `rel` under the runner's git dir (rm-dirty-parked-hand-*)."""
+    gd = os.path.join(runner, ".git")
+    return [read(os.path.join(gd, d, rel)) for d in sorted(os.listdir(gd))
+            if d.startswith(VP.HAND_PARK) and os.path.isfile(os.path.join(gd, d, rel))]
+
+
+def t_runner_clone_parks_a_hand_path():
+    # The incident of 2026-12-05 22:32 to 23:47 PST (RIMMANDRAKE_REPAIR_RUNNER_HAND_PATH_FROZE_TICK): the dispatch clone
+    # held form_fault.py at bytes no commit had, while maturation_dispatch.py moved on to call a name those bytes lacked.
+    fresh_root()
+    _, work, runner, _ = runner_fixture()
+    git(runner, "config", VP.MARK_KEY, "true")
+    import seat_sync
+
+    def land(files, msg):
+        for rel, text in files.items():
+            write(os.path.join(work, rel), text)
+        git(work, "add", "-A"), git(work, "commit", "-qm", msg), git(work, "push", "-q", "origin", "main")
+        return git(work, "rev-parse", "HEAD")
+
+    VP.write(land({"src/a.py": "def landing():\n    return 1\n", "src/b.py": "from a import landing\n"}, "a and b"), ROOT)
+    rc, out = quiet(seat_sync.main, ["--repo", runner])
+    ok(rc == 0, "the runner syncs to the commit that adds landing: %s" % out[-300:])
+    foreign = "def other():\n    return 0\n"
+    write(os.path.join(runner, "src/a.py"), foreign)          # a hand: bytes of no commit, without landing
+    VP.write(land({"infrastructure/state/data.txt": "d3\n"}, "data only"), ROOT)
+    rc, out = quiet(seat_sync.main, ["--repo", runner])
+    ok(rc == 0, "a sync over a hand path passes: %s" % out[-300:])
+    r = subprocess.run([sys.executable, "-I", "-c", "import sys; sys.path.insert(0, 'src'); import b"], cwd=runner,
+                       capture_output=True, text=True, timeout=60)  # budget: danger=a hung import holds the selftest; longest=0.1 s; 600x
+    ok(r.returncode == 0, "the runner runs one commit's code (import b): %s" % r.stderr[-300:])
+    ok(_parked(runner, "src/a.py") == [foreign], "the hand's bytes are parked, not lost: %s" % _parked(runner, "src/a.py"))
+    ok("parked" in out and "src/a.py" in out, "the sync says what it parked: %s" % out[-400:])
+    rec, _ = VP._read_json(os.path.join(ROOT, VP.RUNNERS_REL))
+    ok(any("src/a.py" in (v.get("parked") or []) for v in rec.values()), "runners.json names the parked path: %s" % rec)
+    # a hand on a path that the overlay holds: the pointer's bytes come back, the hand's are parked
+    VP.write(git(work, "rev-parse", "HEAD"), ROOT)
+    land({"src/a.py": "def landing():\n    return 2\n"}, "a v2")
+    rc, out = quiet(seat_sync.main, ["--repo", runner])
+    ok(rc == 0 and read(os.path.join(runner, "src/a.py")) == "def landing():\n    return 1\n",
+       "the overlay holds a.py at the pointer's bytes: %s" % out[-300:])
+    write(os.path.join(runner, "src/a.py"), "hand\n")
+    rc, out = quiet(seat_sync.main, ["--repo", runner])
+    ok(rc == 0 and read(os.path.join(runner, "src/a.py")) == "def landing():\n    return 1\n",
+       "a hand on a held path gives way to the pointer's bytes: %r %s" % (read(os.path.join(runner, "src/a.py")), out[-300:]))
+    ok("hand\n" in _parked(runner, "src/a.py"), "the held path's hand bytes are parked: %s" % _parked(runner, "src/a.py"))
+    ok(git(runner, "status", "--porcelain", "--", "src/b.py") == "", "a path with no hand is not touched")
+    # a dry run writes nothing
+    write(os.path.join(runner, "src/b.py"), "hand\n")
+    rc, out = quiet(seat_sync.main, ["--repo", runner, "--dry-run"])
+    ok(read(os.path.join(runner, "src/b.py")) == "hand\n", "a dry run parks nothing: %s" % out[-300:])
+
+
 def t_runner_clone_holds_rules_with_their_code():
     fresh_root()
     origin, work, runner, _ = runner_fixture()
@@ -901,7 +955,7 @@ def main():
              t_door_cuts_a_check_at_the_budget, t_a_red_at_the_door_still_refuses, t_budget_waits_for_the_pointer,
              t_guard_requires_current_runner_and_successful_reading, t_one_setting_restores_today, t_tip_check_moves_the_pointer_on_green, t_tip_check_red_holds_the_pointer, t_tip_check_runs_under_the_door_bypass, t_tip_check_clears_its_alarm_on_green,
              t_tip_check_accepts_green_solo_rerun,
-             t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone, t_tip_check_starts_the_pointer, t_runner_clone_runs_verified_code,
+             t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone, t_tip_check_starts_the_pointer, t_runner_clone_runs_verified_code, t_runner_clone_parks_a_hand_path,
              t_runner_clone_holds_rules_with_their_code, t_runner_sync_is_one_command,
              t_runner_sync_refusal_records_not_ok,
              t_a_runner_read_never_sees_head_bytes_during_sync,

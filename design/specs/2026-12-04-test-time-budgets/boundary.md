@@ -88,8 +88,16 @@ A check holds a place inside a budget by its record: real catches per second of 
 - **runner_clone_runs_verified_code.** A runner clone (one marked by `verified_pointer.py mark <clone>`, the clone that
   the timers and the launchers run from) holds the newest data and the pointer's code. After each sync, every `.py` and
   `.sh` path under `src/`, `.claude/` and `infrastructure/githooks/` that differs between the pointer and HEAD takes the
-  pointer's bytes in the working tree; a path that HEAD deleted and the pointer holds is written back. A path whose
-  bytes are neither the pointer's nor HEAD's was edited by a hand. The overlay leaves it alone and says so.
+  pointer's bytes in the working tree; a path that HEAD deleted and the pointer holds is written back. A non-file at a
+  code path, or one that a hand changed during the sync itself, is left alone, and the overlay says so.
+- **runner_clone_parks_a_hand_path.** A runner clone has no hands. Before each sync or lay plans the overlay, each
+  tracked code path (or held rules file) whose bytes are no commit's (not HEAD's, the target's or the pointer's, nor
+  the overlay's own) is copied to `.git/rm-dirty-parked-hand-*/` and takes HEAD's bytes, with a line that names the
+  paths and the park, and `parked` in `runners.json`. So the clone always runs one commit's code. A dry run parks
+  nothing. `give_back` (unmark) still leaves a hand's bytes as they are. To run a fix in a runner clone, publish it.
+  Incident: on 2026-12-05 from 22:32 to 23:47 PST a hand's `form_fault.py` without `landing` stayed in the dispatch
+  clone while `maturation_dispatch.py` moved on to call it, and every dispatch tick died
+  (RIMMANDRAKE_REPAIR_RUNNER_HAND_PATH_FROZE_TICK).
   `ops_clocks.py check` does not count a path that holds the
   overlay's bytes as a local edit of the deploy (`verified_pointer.laid_paths`); a hand edit still counts.
 - **runner_clone_holds_rules_with_their_code.** A rules file named in `verified_pointer.RULES_OF` (today

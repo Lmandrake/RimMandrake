@@ -1051,6 +1051,8 @@ def _sync(g, a, seat, runner=None):
         if runner is not None:
             head = g.run("rev-parse", "HEAD").strip()
             up = g.run("rev-parse", "refs/remotes/origin/main").strip()
+            if not a.dry_run:      # a runner clone has no hands: a hand's code is parked first (park_hand_paths)
+                runner.park_hand_paths(g.repo, head, up, say=lambda s: print(s, file=sys.stderr))
             overlay = runner.plan_overlay(g, head, up)
         protected = overlay.protected if overlay is not None else ()
         p = plan(g, tuple(a.superseded), protected=protected)
