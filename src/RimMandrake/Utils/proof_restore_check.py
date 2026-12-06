@@ -61,7 +61,6 @@ BASELINE: dict[str, tuple[str, int]] = {
     'src/RimMandrake/FlowWorks/Source/RM_NorthstarProofs.cs::unrestored-on-throw::RimMandrakeFlowWorksSettings.pitSteppedReliefEnabled': ('RIMMANDRAKE_RESTORE_FLOWWORKS_PIT_PROOF_SETTINGS_FOUR_NEW_LEAKS', 1),
     'src/RimMandrake/FlowWorks/northstar/pawn_in_liquid_matrix.py::unrestored-on-throw::raw': ('RIMMANDRAKE_RESTORE_FLOWWORKS_PIT_PROOF_SETTINGS_FOUR_NEW_LEAKS', 2),
     'src/RimMandrake/FlowWorks/northstar/stepped_pit_stage.py::unrestored-on-throw::raw': ('RIMMANDRAKE_RESTORE_FLOWWORKS_PIT_PROOF_SETTINGS_FOUR_NEW_LEAKS', 1),
-    'src/RimMandrake/Graffiti/Source/RM_GraffitiProof_Bundle.cs::unrestored-on-throw::RM_GraffitiSettings.breachBiasEnabled': ('RIMMANDRAKE_RESTORE_GRAFFITI_BREACH_BIAS_INSIDE_PROBE_TRY', 1),
 }
 
 # ------------------------------------------------------------------------------------------------------------ C#
