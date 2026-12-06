@@ -153,12 +153,29 @@ def sc_command_yard(bridge):
     _call(bridge, "jawa/spawn_batch", things=stand1_trees + stand2_trees + stand_extras)
     _call(bridge, "jawa/build_batch", buildings=[{"defName": "Wall", "stuff": "BlocksGranite", "x": cx - 7, "z": cz + 7}])
 
-    # Spawn trained + untrained beasts, megavole control, and skill-20 colonist with shovel.
+    # Fenced pen with pen marker around the trained feller (stand 1 lies outside the fence: R_COMMAND_LEAVES_PEN).
+    feller_pen = []
+    for x in range(cx - 15, cx - 9):
+        feller_pen.append({"defName": "Fence", "stuff": "WoodLog", "x": x, "z": cz - 2})
+        feller_pen.append({"defName": "Fence", "stuff": "WoodLog", "x": x, "z": cz + 2})
+    for z in range(cz - 1, cz + 2):
+        feller_pen.append({"defName": "Fence", "stuff": "WoodLog", "x": cx - 15, "z": z})
+        feller_pen.append({"defName": "Fence", "stuff": "WoodLog", "x": cx - 10, "z": z})
+    feller_pen.append({"defName": "FenceGate", "stuff": "WoodLog", "x": cx - 12, "z": cz + 2})
+    feller_pen.append({"defName": "PenMarker", "stuff": "WoodLog", "x": cx - 12, "z": cz})
+    _call(bridge, "jawa/build_batch", buildings=feller_pen)
+
+    # Spawn trained + untrained beasts, megavole control, and matched colonist control.
     digger_trained = _call(bridge, "jawa/spawn_pawn", kind="RM_UtilityDigger", faction="PlayerColony", x=cx + 2, z=cz)
     digger_untrained = _call(bridge, "jawa/spawn_pawn", kind="RM_UtilityDigger", faction="PlayerColony", x=cx + 2, z=cz - 4)
     feller_trained = _call(bridge, "jawa/spawn_pawn", kind="RM_UtilityFeller", faction="PlayerColony", x=cx - 12, z=cz)
-    feller_untrained = _call(bridge, "jawa/spawn_pawn", kind="RM_UtilityFeller", faction="PlayerColony", x=cx - 12, z=cz - 4)
+    feller_untrained = _call(bridge, "jawa/spawn_pawn", kind="RM_UtilityFeller", faction="PlayerColony", x=cx - 12, z=cz - 6)
     megavole = _call(bridge, "jawa/spawn_pawn", kind="Megavole", faction="PlayerColony", x=cx, z=cz - 6)
+    colonist = _call(bridge, "jawa/spawn_pawn", kind="Colonist", faction="PlayerColony", x=cx - 6, z=cz + 10)
+    col_id = colonist.get("thingId") or colonist.get("id")
+    if col_id:
+        _call(bridge, "jawa/set_work_priority", pawnId=col_id, workType="PlantCutting", priority=1)
+        _call(bridge, "jawa/designate_batch", designation="CutPlant", cells=[{"x": cx - 10 + i, "z": cz + 10} for i in range(4)])
 
     d_id = digger_trained.get("thingId") or digger_trained.get("id")
     du_id = digger_untrained.get("thingId") or digger_untrained.get("id")
@@ -213,6 +230,37 @@ def sc_command_yard(bridge):
     pit_rep = _call(bridge, "jawa/flowworks_excavation_report", cells=[{"x": cx + 4, "z": cz}, {"x": cx + 5, "z": cz}])
     notes["pit_report"] = pit_rep
 
+    # Changed FlowWorks dig-depth setting control (d_ordered_pit_depth; restored in finally).
+    fw_type = "RimMandrake.FlowWorks.RimMandrakeFlowWorksSettings"
+    prior_depth = _call(bridge, "jawa/mod_settings_field", type=fw_type, field="maxDigDepth")
+    prior_val = prior_depth.get("value", 4.0) if isinstance(prior_depth, dict) else 4.0
+    try:
+        _call(bridge, "jawa/mod_settings_field", type=fw_type, field="maxDigDepth", value=6.0)
+        deep_ok = _parse_kv_line(_result_text(_static_call(bridge, "ProofTriggerDrag", f"{d_id},{cx+8},{cz},{cx+8},{cz}")))
+        if deep_ok.get("accepted") != "True" or int(deep_ok.get("targetDepth", 0)) != 6:
+            raise AssertionError(f"dig_pit changed FlowWorks depth expected targetDepth=6, got {deep_ok}")
+        for _ in range(30):
+            _call(bridge, "jawa/safe_advance", ticks=500)
+            sd_d = _parse_kv_line(_result_text(_static_call(bridge, "ProofPawnState", str(d_id))))
+            if sd_d.get("activeCmd") == "False":
+                break
+        notes["changed_depth_report"] = _call(bridge, "jawa/flowworks_excavation_report", cells=[{"x": cx + 8, "z": cz}])
+    finally:
+        _call(bridge, "jawa/mod_settings_field", type=fw_type, field="maxDigDepth", value=prior_val)
+
+    # Mid-clearing autosave checkpoint verifying Scribe persistence of active command (d_reload_not_interruption).
+    _call(bridge, "jawa/spawn_batch", things=[{"defName": "Plant_TreeOak", "x": cx - 4 + i, "z": cz + 12} for i in range(3)])
+    fell2 = _parse_kv_line(_result_text(_static_call(bridge, "ProofTriggerDrag", f"{f_id},{cx-4},{cz+12},{cx-2},{cz+12}")))
+    if fell2.get("accepted") != "True":
+        raise AssertionError(f"mid-save clearing drag refused: {fell2}")
+    _call(bridge, "jawa/safe_advance", ticks=100)
+    _call(bridge, "jawa/autosave_now")
+    for _ in range(20):
+        _call(bridge, "jawa/safe_advance", ticks=500)
+        sf2 = _parse_kv_line(_result_text(_static_call(bridge, "ProofPawnState", str(f_id))))
+        if sf2.get("activeCmd") == "False":
+            break
+
     # 5. Interruption / give-up: start a second pit, drop digger's food need low mid-job, verify give-up text & no return.
     dig2 = _parse_kv_line(_result_text(_static_call(bridge, "ProofTriggerDrag", f"{d_id},{cx+6},{cz+2},{cx+7},{cz+2}")))
     if dig2.get("accepted") != "True":
@@ -247,13 +295,33 @@ def sc_left_to_nature(bridge):
     # Home area over west half of loose digger's open soil; east half outside home area.
     _call(bridge, "jawa/paint_area", area="Home", cells=[{"x": x, "z": z} for x in range(cx - 8, cx) for z in range(cz - 4, cz + 5)], value=True)
 
-    # Trees of two known kinds near loose feller + sand patch beside them.
+    # Natural rock face for digger rock-mining + two FlowWorks pits (one with RM_Gravel spoil heap beside it, one spoil-less).
+    _call(bridge, "jawa/spawn_batch", things=[
+        {"defName": "Granite", "x": cx + 4, "z": cz - 2},
+        {"defName": "Granite", "x": cx + 4, "z": cz - 1},
+        {"defName": "RM_Gravel", "x": cx + 2, "z": cz + 3, "stackCount": 5},
+    ])
+    _call(bridge, "jawa/flowworks_excavation_drive", cells=[{"x": cx + 2, "z": cz + 2, "depth": 3}, {"x": cx - 14, "z": cz - 14, "depth": 3}])
+
+    # Trees of two known kinds near loose feller + sand patch beside them + wild-ground pen with a third tree kind.
     trees = (
         [{"defName": "Plant_TreeOak", "x": cx - 12 + i, "z": cz + 6} for i in range(4)]
         + [{"defName": "Plant_TreeBirch", "x": cx - 12 + i, "z": cz + 8} for i in range(4)]
+        + [{"defName": "Plant_TreePine", "x": cx + 10 + i, "z": cz - 11} for i in range(3)]
     )
     _call(bridge, "jawa/spawn_batch", things=trees)
     _call(bridge, "jawa/set_terrain_batch", cells=[{"x": cx - 12 + i, "z": cz + 10, "terrain": "Sand"} for i in range(4)])
+
+    # Wild-ground pen with pine trees (pen_holds: penned feller on wild ground works inside its pen only).
+    wild_pen = []
+    for x in range(cx + 8, cx + 15):
+        wild_pen.append({"defName": "Fence", "stuff": "WoodLog", "x": x, "z": cz - 14})
+        wild_pen.append({"defName": "Fence", "stuff": "WoodLog", "x": x, "z": cz - 8})
+    for z in range(cz - 13, cz - 8):
+        wild_pen.append({"defName": "Fence", "stuff": "WoodLog", "x": cx + 8, "z": z})
+        wild_pen.append({"defName": "Fence", "stuff": "WoodLog", "x": cx + 14, "z": z})
+    wild_pen.append({"defName": "PenMarker", "stuff": "WoodLog", "x": cx + 11, "z": cz - 11})
+    _call(bridge, "jawa/build_batch", buildings=wild_pen)
 
     # Penned tiled enclosure (stone tiles + built walls + pen marker) with workable soil/trees JUST outside.
     pen_walls = []

@@ -1,0 +1,321 @@
+{
+ "baseline": {
+  "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_gizmo_rule.py": {
+   "labels": [
+    "FAIL: UtilityCreatures SelfTest build failed"
+   ],
+   "rc": 23,
+   "seconds": 2.8,
+   "tail": "FAIL: UtilityCreatures SelfTest build failed",
+   "timed_out": false
+  },
+  "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_nature_kernel.py": {
+   "labels": [
+    "FAIL: UtilityCreatures SelfTest build failed"
+   ],
+   "rc": 23,
+   "seconds": 2.9,
+   "tail": "FAIL: UtilityCreatures SelfTest build failed",
+   "timed_out": false
+  },
+  "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_order_kernel.py": {
+   "labels": [
+    "FAIL: UtilityCreatures SelfTest build failed"
+   ],
+   "rc": 23,
+   "seconds": 12.8,
+   "tail": "FAIL: UtilityCreatures SelfTest build failed",
+   "timed_out": false
+  },
+  "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_out_stays_out.py": {
+   "labels": [],
+   "rc": 0,
+   "seconds": 0.2,
+   "tail": "METRICS[out_stays_out]: cases_read=17 worst_faults=0 limit=0",
+   "timed_out": false
+  },
+  "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_settings.py": {
+   "labels": [
+    "FAIL: UtilityCreatures SelfTest build failed"
+   ],
+   "rc": 23,
+   "seconds": 3.4,
+   "tail": "FAIL: UtilityCreatures SelfTest build failed",
+   "timed_out": false
+  },
+  "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_species_defs.py": {
+   "labels": [],
+   "rc": 0,
+   "seconds": 0.1,
+   "tail": "METRICS[species_defs]: cases_read=13 worst_faults=0 limit=0",
+   "timed_out": false
+  }
+ },
+ "commands": [
+  "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_order_kernel.py",
+  "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_gizmo_rule.py",
+  "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_nature_kernel.py",
+  "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_settings.py",
+  "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_species_defs.py",
+  "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_out_stays_out.py"
+ ],
+ "counts": {
+  "COULD NOT LOOK": 1,
+  "GUARDED": 0,
+  "INVALID": 0,
+  "UNGUARDED": 7
+ },
+ "dirty": false,
+ "files": {
+  "src/RimMandrake/UtilityCreatures/Source/RM_CompUtilityCreature.cs": "UNGUARDED",
+  "src/RimMandrake/UtilityCreatures/Source/RM_Designator_UtilityCommand.cs": "UNGUARDED",
+  "src/RimMandrake/UtilityCreatures/Source/RM_JobDrivers.cs": "UNGUARDED",
+  "src/RimMandrake/UtilityCreatures/Source/RM_JobGivers.cs": "UNGUARDED",
+  "src/RimMandrake/UtilityCreatures/Source/RM_MapComponent_UtilitySigns.cs": "UNGUARDED",
+  "src/RimMandrake/UtilityCreatures/Source/RM_UtilityCreaturesDefOf.cs": "COULD NOT LOOK",
+  "src/RimMandrake/UtilityCreatures/Source/RM_UtilityCreaturesProof.cs": "UNGUARDED",
+  "src/RimMandrake/UtilityCreatures/Source/UtilityCreaturesMod.cs": "UNGUARDED"
+ },
+ "folder": "src/RimMandrake/UtilityCreatures",
+ "game_side_files": [
+  "src/RimMandrake/UtilityCreatures/Source/RM_CompUtilityCreature.cs",
+  "src/RimMandrake/UtilityCreatures/Source/RM_Designator_UtilityCommand.cs",
+  "src/RimMandrake/UtilityCreatures/Source/RM_JobDrivers.cs",
+  "src/RimMandrake/UtilityCreatures/Source/RM_JobGivers.cs",
+  "src/RimMandrake/UtilityCreatures/Source/RM_MapComponent_UtilitySigns.cs",
+  "src/RimMandrake/UtilityCreatures/Source/RM_UtilityCreaturesDefOf.cs",
+  "src/RimMandrake/UtilityCreatures/Source/RM_UtilityCreaturesProof.cs",
+  "src/RimMandrake/UtilityCreatures/Source/UtilityCreaturesMod.cs"
+ ],
+ "made_at": "2026-12-06T14:31:37-0800",
+ "mod": "UtilityCreatures",
+ "mode": "sites",
+ "plants": [
+  {
+   "by": null,
+   "files": [
+    "src/RimMandrake/UtilityCreatures/Source/RM_CompUtilityCreature.cs"
+   ],
+   "id": "RM_CompUtilityCreature.cs",
+   "labels": [],
+   "reading": "SURVIVED",
+   "seconds": 12.6,
+   "sites": [
+    {
+     "line": 149,
+     "op": "!=",
+     "to": "=="
+    },
+    {
+     "line": 331,
+     "op": "==",
+     "to": "!="
+    },
+    {
+     "line": 529,
+     "op": "true",
+     "to": "false"
+    }
+   ],
+   "why": "every offline command read as at the baseline"
+  },
+  {
+   "by": null,
+   "files": [
+    "src/RimMandrake/UtilityCreatures/Source/RM_Designator_UtilityCommand.cs"
+   ],
+   "id": "RM_Designator_UtilityCommand.cs",
+   "labels": [],
+   "reading": "SURVIVED",
+   "seconds": 12.5,
+   "sites": [
+    {
+     "line": 31,
+     "op": "false",
+     "to": "true"
+    },
+    {
+     "line": 40,
+     "op": "||",
+     "to": "&&"
+    },
+    {
+     "line": 68,
+     "op": "==",
+     "to": "!="
+    }
+   ],
+   "why": "every offline command read as at the baseline"
+  },
+  {
+   "by": null,
+   "files": [
+    "src/RimMandrake/UtilityCreatures/Source/RM_JobDrivers.cs"
+   ],
+   "id": "RM_JobDrivers.cs",
+   "labels": [],
+   "reading": "SURVIVED",
+   "seconds": 12.2,
+   "sites": [
+    {
+     "line": 53,
+     "op": "==",
+     "to": "!="
+    },
+    {
+     "line": 244,
+     "op": ">=",
+     "to": "<"
+    },
+    {
+     "line": 474,
+     "op": "true",
+     "to": "false"
+    }
+   ],
+   "why": "every offline command read as at the baseline"
+  },
+  {
+   "by": null,
+   "files": [
+    "src/RimMandrake/UtilityCreatures/Source/RM_JobGivers.cs"
+   ],
+   "id": "RM_JobGivers.cs",
+   "labels": [],
+   "reading": "SURVIVED",
+   "seconds": 14.7,
+   "sites": [
+    {
+     "line": 21,
+     "op": "||",
+     "to": "&&"
+    },
+    {
+     "line": 92,
+     "op": "||",
+     "to": "&&"
+    },
+    {
+     "line": 167,
+     "op": "==",
+     "to": "!="
+    }
+   ],
+   "why": "every offline command read as at the baseline"
+  },
+  {
+   "by": null,
+   "files": [
+    "src/RimMandrake/UtilityCreatures/Source/RM_MapComponent_UtilitySigns.cs"
+   ],
+   "id": "RM_MapComponent_UtilitySigns.cs",
+   "labels": [],
+   "reading": "SURVIVED",
+   "seconds": 12.2,
+   "sites": [
+    {
+     "line": 32,
+     "op": "==",
+     "to": "!="
+    },
+    {
+     "line": 59,
+     "op": "&&",
+     "to": "||"
+    },
+    {
+     "line": 86,
+     "op": "==",
+     "to": "!="
+    }
+   ],
+   "why": "every offline command read as at the baseline"
+  },
+  {
+   "by": null,
+   "files": [
+    "src/RimMandrake/UtilityCreatures/Source/RM_UtilityCreaturesDefOf.cs"
+   ],
+   "id": "RM_UtilityCreaturesDefOf.cs",
+   "labels": [],
+   "reading": "COULD NOT LOOK",
+   "seconds": 0,
+   "sites": [],
+   "why": "the file has no site to flip"
+  },
+  {
+   "by": null,
+   "files": [
+    "src/RimMandrake/UtilityCreatures/Source/RM_UtilityCreaturesProof.cs"
+   ],
+   "id": "RM_UtilityCreaturesProof.cs",
+   "labels": [],
+   "reading": "SURVIVED",
+   "seconds": 12.1,
+   "sites": [
+    {
+     "line": 95,
+     "op": "||",
+     "to": "&&"
+    },
+    {
+     "line": 145,
+     "op": "false",
+     "to": "true"
+    },
+    {
+     "line": 170,
+     "op": "==",
+     "to": "!="
+    }
+   ],
+   "why": "every offline command read as at the baseline"
+  },
+  {
+   "by": null,
+   "files": [
+    "src/RimMandrake/UtilityCreatures/Source/UtilityCreaturesMod.cs"
+   ],
+   "id": "UtilityCreaturesMod.cs",
+   "labels": [],
+   "reading": "SURVIVED",
+   "seconds": 14.1,
+   "sites": [
+    {
+     "line": 57,
+     "op": "true",
+     "to": "false"
+    },
+    {
+     "line": 173,
+     "op": "==",
+     "to": "!="
+    },
+    {
+     "line": 240,
+     "op": "||",
+     "to": "&&"
+    }
+   ],
+   "why": "every offline command read as at the baseline"
+  }
+ ],
+ "rev": "ac6ee9a94dcc37ec48058c9550d877c8ab5ad2d6",
+ "roots": [
+  "design/concepts/UtilityCreatures",
+  "src/RimMandrake/FlowWorks/Source",
+  "src/RimMandrake/UtilityCreatures",
+  "src/RimMandrake/Utils"
+ ],
+ "sites_per_file": 3,
+ "state": "READ",
+ "unguarded": [
+  "src/RimMandrake/UtilityCreatures/Source/RM_CompUtilityCreature.cs",
+  "src/RimMandrake/UtilityCreatures/Source/RM_Designator_UtilityCommand.cs",
+  "src/RimMandrake/UtilityCreatures/Source/RM_JobDrivers.cs",
+  "src/RimMandrake/UtilityCreatures/Source/RM_JobGivers.cs",
+  "src/RimMandrake/UtilityCreatures/Source/RM_MapComponent_UtilitySigns.cs",
+  "src/RimMandrake/UtilityCreatures/Source/RM_UtilityCreaturesProof.cs",
+  "src/RimMandrake/UtilityCreatures/Source/UtilityCreaturesMod.cs"
+ ]
+}
