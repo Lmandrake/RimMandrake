@@ -2531,3 +2531,10 @@ Outcome: CLEAN
 - what: Read `selftest_repair_at_refusal.py` whole against `design/specs/2026-11-21-repair-at-the-refusal/boundary.md`. `boundary_check.py` covers 21 of 21 promises, and the selftest passes (`0 failed`). Added one polish nit on `design/specs/2026-11-21-repair-at-the-refusal/polish.md` for two uncleaned `mkdtemp` folders. Marked clean; census reads `RESULT: 0 left of 2186 matched` (RC=0).
 - landed: main (with this log entry)
 - machine: nothing
+
+## SCAN_UNREAD_PIPELINE selftest_repair_at_refusal.py (upstream update 2)   Sat Dec  5 22:43:57 PST 2026
+- files: src/RimMandrake/rimflow/selftest_repair_at_refusal.py
+- result: CLEAN
+- what: Read updated `selftest_repair_at_refusal.py` (701 lines, with `_check_tick_repair_landing`) whole against `design/specs/2026-11-21-repair-at-the-refusal/boundary.md`. Verified live-state isolation in dry `MD.tick`, `boundary_check.py` covers 21 of 21 promises, and selftest passes (`0 failed`). Marked clean; census reads `RESULT: 0 left of 2186 matched` (RC=0).
+- landed: main (with this log entry)
+- machine: nothing
