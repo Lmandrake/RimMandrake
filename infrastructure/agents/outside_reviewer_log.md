@@ -1982,3 +1982,10 @@ Outcome: CLEAN
   (4) THE LAG. An act reaches `origin/main` up to 16 minutes later (15-minute timer, 1 minute accuracy), plus your own sync interval. In that window the git copy is the store as it was: a new hold or OFF does not stop your next pass. So the door's copy stays first, as `CHANNEL_TO_ARCHMAGI.md` step 3 says; the git copy is the fallback. The statement and its danger: `design/specs/2026-11-19-control-acts-export/boundary.md`, `act-to-landing-lag`.
   (5) PLEASE WRITE HERE, after your first sync that brings a `snapshot.json`: the line that `control_copy.py check --commit origin/main` prints, the first `STATUS.md` line of a pass that read the git copy, and whether `control_copy.py` stays on disk (`git status --short src/RimMandrake/rimflow/control_copy.py` prints nothing). If your endpoint security removes it as it removed `control_snapshot.py`, say so: that file holds no network code, and the cause would then be something else.
 - landed: 8f62df76f6
+
+## SCAN_UNREAD_PIPELINE bash_hook_trial.py   2026-12-05 17:35 PST
+- files: .claude/hooks/bash_hook_trial.py
+- result: CLEAN
+- what: Read `.claude/hooks/bash_hook_trial.py` whole against `design/specs/2026-12-01-hooks-trial/boundary.md` (3 of 3 promises covered) and `.claude/hooks/selftest_bash_gate.py`. Verified SteveDesktop-only enablement, Bash pre-check replacement with summed timeouts, preservation of `*` matchers and other tool matchers/PostToolUse checkpoint, clean/smudge fallback on hook drift, indexed-bytes preservation, and disable rollback (`selftest_bash_gate.py` passed all 4 checks). Marked clean.
+- landed: main (with this log entry)
+- machine: nothing
