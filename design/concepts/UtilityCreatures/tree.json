@@ -6,7 +6,13 @@
  "root_ref": "design/concepts/UtilityCreatures/root.md#north-star",
  "root_state": "VALIDATED",
  "root_hash": "3714a6488cac63736f0bab140875f6986854c01c6c48163a39c564f991fcd903",
- "coverage": null,
+ "coverage": {
+  "signed_by": "CoverageJudge",
+  "at": "2026-12-06T08:33:47Z",
+  "tree_hash": "ca963d52d51793da51527e83b9cb3123fb75df63e29241ddcd210f7af8d0d6e1",
+  "sheet_hash": "5e812cb9b093c866004c3c6545515195f80ab4ee4cfd438e0e7b16aa4ddb484b",
+  "ledger_item": "RIMMANDRAKE_DESIGN_UTILITY_CREATURES_FIRST_TOUCH_TWO_ANIMALS"
+ },
  "floor": {
   "ref": "concept_floor.json",
   "hash": "9f5d9b761d114cdd8ac7505f14c1e5a7209ed812eca9008fd0daad2b204a1d68",

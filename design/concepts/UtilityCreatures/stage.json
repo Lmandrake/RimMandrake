@@ -226,10 +226,24 @@
     "ref": "run rm-role-designer-1796545657",
     "stage": 4,
     "tokens": 228613
+   },
+   {
+    "at": "2026-12-06T08:33:47Z",
+    "kind": "review",
+    "ref": "rm-coverage-judge-1796545941",
+    "stage": 5,
+    "tokens": 267075
+   },
+   {
+    "at": "2026-12-06T08:34:04Z",
+    "kind": "stage",
+    "ref": "run rm-role-designer-1796545877",
+    "stage": 5,
+    "tokens": 0
    }
   ],
   "reserve": 60000,
-  "spent": 15624304
+  "spent": 15891379
  },
  "coverage_releases": [
   {
@@ -331,6 +345,38 @@
    "unmeasured_calls": 0,
    "unplaced": 0,
    "verdict": "not_covered",
+   "void_system": null
+  },
+  {
+   "at": "2026-12-06T08:32:21Z",
+   "error": null,
+   "error_kind": null,
+   "fix_chain_ended": null,
+   "gaps": 0,
+   "ids": [],
+   "judge": "rm-coverage-judge-1796545941",
+   "judge_fixed": false,
+   "late": [
+    "feller_nature",
+    "inv_feller_replants",
+    "digger_nature",
+    "inv_digger_backfills"
+   ],
+   "new_on_unchanged": 1,
+   "new_unsettled": 0,
+   "not_owner_said": 0,
+   "overturned": 0,
+   "owner_said_unmeasured": 0,
+   "parent": null,
+   "reader_void_system": null,
+   "repair_blocks": [],
+   "stale_inputs": null,
+   "tags": {},
+   "tokens": 267075,
+   "tree": "ca963d52d51793da51527e83b9cb3123fb75df63e29241ddcd210f7af8d0d6e1",
+   "unmeasured_calls": 0,
+   "unplaced": 0,
+   "verdict": "covered",
    "void_system": null
   }
  ],
@@ -673,6 +719,24 @@
    "stage": 5,
    "what": "exam_map",
    "why": "read map recorded for 20 scenarios"
+  },
+  {
+   "at": "2026-12-06T08:32:18Z",
+   "stage": 5,
+   "what": "over_budget",
+   "why": "15624304 of 4000000 spent; run rm-role-designer-1796545877 goes on with 3940000 (advisory)"
+  },
+  {
+   "at": "2026-12-06T08:32:19Z",
+   "stage": 5,
+   "what": "open",
+   "why": "run rm-role-designer-1796545877, stage 5, budget 3940000"
+  },
+  {
+   "at": "2026-12-06T08:34:05Z",
+   "stage": 5,
+   "what": "close",
+   "why": "run rm-role-designer-1796545877: stage 5 done"
   }
  ],
  "item": "RIMMANDRAKE_DESIGN_UTILITY_CREATURES_FIRST_TOUCH_TWO_ANIMALS",
@@ -952,12 +1016,42 @@
    "run": "rm-role-designer-1796545657",
    "stage": 4,
    "summary": "Exam carried, no retake. The passed exam (20 scenarios, 20/20 right, accept_where_reject_core 0, no challenger misses, control on digger_nature missed e11 and x6) was taken on tree ca963d52 and sheet 5e812cb9, which are still the current inputs: the stage-5 coverage fix 2 and the stage-3 re-acceptance (run rm-role-designer-1796545497) changed only scenes.json (sc_left_to_nature). exam_retake.py plan read NONE_TOUCHED (20 answers stand); exam_retake.py carry with an empty fresh file restamped the inputs, and exam_retake.py record rewrote exam_reads.json (20 scenarios over 11 leaves). No helper was spawned."
+  },
+  {
+   "at": "2026-12-06T08:34:05Z",
+   "by": "program",
+   "inputs": {
+    "exam": "460baae0282ae9645a3ae10dd7b425971494c72ed5ca66bd6e08f5e740953b91",
+    "floor": "e9ffb919491f46704d3cf0ddd579f1ea6f0a34f77c6e1aca185a210ecd77d961",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "5b3d4b9fd462d1f5890d45be2229ae83426a4f716fb0feae6f3b2b631fd42ae8",
+    "scenes": "226fd6740536b1906b6f3bf112a78235a8b87430b13b8341a65b031e6ccd68ef",
+    "sheet": "5e812cb9b093c866004c3c6545515195f80ab4ee4cfd438e0e7b16aa4ddb484b",
+    "tree": "ca963d52d51793da51527e83b9cb3123fb75df63e29241ddcd210f7af8d0d6e1"
+   },
+   "manifest": {
+    "designer.md": "42861d900774e478fa5a81dd0733e2c993b06697d66a559b47aa2d6c4c8d93f0",
+    "designer_lock.md": "30f6cbb386c39181a89f77ad0b6b060cef558335448758c7c54c9dbaf2197876"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "c46fb38a61710a7fa28f1fc6900eb60eddb84943",
+    "floor": "c46fb38a61710a7fa28f1fc6900eb60eddb84943",
+    "root": "c46fb38a61710a7fa28f1fc6900eb60eddb84943",
+    "scenes": "c46fb38a61710a7fa28f1fc6900eb60eddb84943",
+    "sheet": "c46fb38a61710a7fa28f1fc6900eb60eddb84943",
+    "tree": "c46fb38a61710a7fa28f1fc6900eb60eddb84943"
+   },
+   "run": "rm-role-designer-1796545877",
+   "stage": 5,
+   "summary": "locked by program: rm-coverage-judge-1796545941 returned covered and signed the tree"
   }
  ],
  "runner": "claude",
  "running": null,
  "schema": 1,
  "stage": 5,
- "status": "ready",
+ "status": "locked",
  "waiting_owner_feed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 }
