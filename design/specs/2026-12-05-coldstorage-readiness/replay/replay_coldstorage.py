@@ -12,6 +12,7 @@ import json
 import os
 import subprocess
 import sys
+from statistics import median
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "src", "RimMandrake", "rimflow"))
@@ -70,11 +71,10 @@ def main(n):
         out.append(rec)
         print("%s %2d+%du of %d (live %d of 6)  %s" % (rec["sha"], len(touched), len(unread), len(T),
                                                       rec["live_back"], rec["subject"][:70]), flush=True)
-    back = sorted(len(r["touched"]) + len(r["unreadable"]) for r in out)
-    live = sorted(r["live_back"] for r in out)
-    med = (lambda xs: xs[len(xs) // 2] if xs else None)
+    back = [len(r["touched"]) + len(r["unreadable"]) for r in out]
+    live = [r["live_back"] for r in out]
     print("median checks sent back: %s of %d; median live clauses: %s of 6; commits: %d" % (
-        med(back), len(T), med(live), len(out)))
+        median(back) if back else None, len(T), median(live) if live else None, len(out)))
     json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "replay_out.json"), "w"), indent=1)
 
 
