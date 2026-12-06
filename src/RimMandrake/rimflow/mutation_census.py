@@ -89,8 +89,12 @@ def _skip_string(t, i):
         verbatim = verbatim or t[j] == "@"
         j += 1
     if t.startswith('"""', j):                       # raw string literal
-        k = t.find('"""', j + 3)
-        return n if k < 0 else k + 3
+        end = j + 3
+        while end < n and t[end] == '"':
+            end += 1
+        delimiter = t[j:end]
+        k = t.find(delimiter, end)
+        return n if k < 0 else k + len(delimiter)
     interp = "$" in t[i:j]
     q = t[j]
     j += 1

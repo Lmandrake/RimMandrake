@@ -130,6 +130,7 @@ def t_sites_skip_comments_strings_and_operator_declarations():
          ' public static bool operator ==(X a, X b) => a.v == b.v;\n'
          ' public static bool operator true(X a) => false;\n'
          ' void F() { var s = "a == b"; var v = @"q ""=="" r"; var i = $"{(k ? "m==" : "n")} || {j}";\n'
+         ' var raw = """"a """ == b"""";\n'
          ' char c = \'\\\'\'; x >>= 1; y <<= 2; f = q => q >= 3; if (a && b) z = true; }\n}\n')
     got = [(op, t[off - 2:off + len(op) + 2]) for off, op in MC.sites(t)]
     ops = [op for op, _ in got]
