@@ -24,8 +24,8 @@ Python bar deciders declared only their own file. After a production change, the
 ## What the build covers
 
 - The declared reads and file.
-- For a declared `.cs` whose nearest `.csproj` (walking up to the root) is a test program: every file that program
-  compiles, and the project file. The SelfTest is one exe, and its runner names every check. So a type-name closure from
+- For a declared `.cs` whose nearest `.csproj` (walking up to the root) is a test program: every file in the lexical compile
+  set described above, and the project file. The SelfTest is one exe, and its runner names every check. So a type-name closure from
   one check reaches all of the program (measured: each of the 32 FlowWorks C# rows reached all 129 production files).
 - For a declared `.cs` in a `SelfTest` folder with no `.csproj` above it: every `.cs` under the nearest `Source` folder.
 - When every path above is a test file (`selftest_*`, `test_*`, or in a `SelfTest*`/`tests` folder): the whole mod
@@ -46,8 +46,8 @@ Python bar deciders declared only their own file. After a production change, the
 ## Promises
 
 - **test-build-counts-the-test-program.** A row that declares only SelfTest `.cs` is stale after a change of a
-  production file its Exe project compiles (by name or by glob) or of the project file, and not after a change of a file
-  the project does not compile.
+  production file in the lexical compile set or of the project file. Changes to undeclared files outside that set
+  leave the stamp unchanged. Files in the set that are excluded by MSBuild can still stale the stamp.
 - **test-build-counts-source-without-project.** With no `.csproj` above a declared SelfTest `.cs`, a change of any `.cs`
   under the nearest `Source` folder stales it.
 - **test-build-keeps-a-production-declaration.** A test that declares a production file is not staled by another file
