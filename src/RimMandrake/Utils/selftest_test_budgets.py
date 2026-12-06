@@ -666,6 +666,11 @@ def t_runner_sync_is_one_command():
     ok(read(os.path.join(runner, "src/tool.py")) == "v1\n", "the code stays the pointer's")
     rec, _ = VP._read_json(os.path.join(ROOT, VP.RUNNERS_REL))
     ok(any(v.get("ok") for v in rec.values()), "the sync is recorded for the guard: %s" % rec)
+    VP.write("f" * 40, ROOT)  # This commit is absent from the fixture runner and its origin.
+    rc, out = quiet(seat_sync.main, ["--repo", runner])
+    ok(rc != 0, f"sync refuses an unavailable pointer with an existing overlay: {out}")
+    ok(read(os.path.join(runner, "src/tool.py")) == "v1\n" and read(os.path.join(runner, "src/old.py")) == "old\n",
+       "the refused sync preserves both held files")
     VP.write(git(work, "rev-parse", "HEAD"), ROOT)
     rc, out = quiet(seat_sync.main, ["--repo", runner])
     ok(rc == 0 and "IN SYNC" in out, f"a pointer-only advance syncs: {out}")
