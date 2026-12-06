@@ -138,7 +138,7 @@ namespace RimMandrake.FlowWorks.SelfTest
                     string got = RM_LiquidPickerMath.ResolveOutletLiquid(pickerOn, chosen, stock, fb);
                     Need(got == null || !fuel(got) || got == chosen, $"seed 1796584913 case {i}: chose {chosen ?? "nothing"}, picker {pickerOn}, fed {got}");
                     string bestSafe = stock.Where(kv => !fuel(kv.Key) || kv.Key == chosen).OrderByDescending(kv => kv.Value).Select(kv => kv.Key).FirstOrDefault();
-                    Need(fb == null ? bestSafe == null : stock[fb] == stock[bestSafe], $"case {i}: fallback {fb} not the largest allowed stock {bestSafe}");
+                    Need(fb == null ? bestSafe == null : bestSafe != null && stock[fb] == stock[bestSafe], $"case {i}: fallback {fb} not the largest allowed stock {bestSafe}");
                 }
                 string bld = RiverSwitchFlipChecks.Src(Path.Combine("Machinery", "Building_RM_Fountain.cs"));
                 Need(bld.Contains("RM_LiquidPickerMath.FountainFallback("), "Building_RM_Fountain does not take its fallback from FountainFallback");
