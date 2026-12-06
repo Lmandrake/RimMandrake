@@ -1,6 +1,9 @@
 # Gemini and Claude work on Archmagi (`agy` lane)
 
-Code: `src/RimMandrake/rimflow/gemini_lane.py`.
+Code: `src/RimMandrake/rimflow/gemini_lane.py`; Gemini first in the ticket lane: `src/RimMandrake/rimflow/codex_lane.py`
+(`gemini_room`, `gemini_fit`, `after_gemini`, `offer_gemini`, `plan`), `src/RimMandrake/Utils/account_plan.py` (the `agy`
+meter account), `src/RimMandrake/rimflow/list_dispatch.py` (the Opus pick after Gemini's tries) and the control store's
+switch `ticket_lane.codex_lane.gemini_first` (`src/RimMandrake/rimflow/control_settings.py`, step `gemini-first`).
 
 ## Accepts
 
@@ -13,6 +16,54 @@ account. A whole job with an `agy` `claude-` model on Archmagi may take `bridge`
 non-Claude models and other hosts take `offline` work only. When Augur's Antigravity snapshot
 is absent, the owner's budget assumption is one Claude Max account.
 
+### Gemini first (the owner's order of 2026-12-05; item RIMMANDRAKE_MAKE_THE_TICKET_LANE_SEND_EASIER_CODE_TICKETS_AND)
+
+Each ticket-lane tick on Archmagi reads one Gemini room (`codex_lane.gemini_room`): the switch, Gemini's leave line, the
+sign-in, a quota refusal, a closed 5-hour window, the machine's load line and the run records. Then:
+
+- An easy ticket goes to Gemini before Codex. An easy ticket has no provider order, is a build (not a machinery review,
+  not a picture), and is one that the lane takes today (`eligible`: its check runs a selftest or an acceptance script
+  and fails now, offline work, not parked). The unit is a whole Gemini job with the default Gemini model.
+- A fresh read goes to Gemini as before, and now also needs Gemini's leave line and a Gemini slot.
+- When Gemini cannot take the ticket, it takes today's route at once (Codex, else the Claude lane). Nothing waits for
+  Gemini. The row of that route says why Gemini could not take it.
+- Opus keeps every other ticket: any other check, a mod's work, live work, a machinery review, a provider order, a
+  judge, and every blind boundary as the rules place them.
+- A Gemini result lands only when the ticket's own check holds on the published result (`gemini_lane.run`). After
+  `GEMINI_TRIES` (2) tries whose check did not hold, the lane writes one note on the ticket naming each job folder
+  (its `answer.md` and `result.json`). The Claude lane then gives the ticket an Opus run, never the Sonnet run that
+  its test check would pick (`after_gemini`).
+
+Pacing reuses Codex's door. Gemini's pool is the meter account `agy` of the account plan (`./acct account add agy`).
+Its reading is Augur's Antigravity row of the Gemini pool. Its leave line is a step of the plan, normally a line
+schedule that ramps down over Gemini's week (`./acct line agy --schedule "..."`), so that the pool lasts to its
+reset. `./acct can-use agy` is the answer (`gemini_lane.advice`), and `codex_lane.share` reads it as it reads Codex's
+answer. With no plan step, no reading or an unread plan, the answer is COULD NOT LOOK and the lane sends no new Gemini
+job.
+
+The switch `ticket_lane.codex_lane.gemini_first` (`./pipe set ticket_lane.codex_lane.gemini_first false --why "..."`)
+turns the rule off. Off means today's routes, with fresh reads offered to Gemini without its leave line. A switch that
+cannot be read (no row yet: `control_settings.py migrate gemini-first` writes the first row) is also off. Its cause
+is in the lane state (`codex_lane.gemini_first`). This is the fail-closed direction: no new Gemini start.
+
+Offline simulation: yes. The tests drive the real `list_dispatch.tick` and the real `codex_lane` and `account_plan`
+functions. Fakes stand in for Gemini's leave line, the switch, the sign-in, the Antigravity pools, the launchers and
+the ledger note. The replay of today's real queue is the lane's own dry tick on Archmagi (`list_dispatch.py tick
+--dry-run`: `would_gemini` rows). `work_router.py replay` replays the provider orders of December 1 only, and so it
+cannot decide this rule.
+
+## LIMITS
+
+- `GEMINI_MAX_LIVE` (2; `codex_lane.gemini_max_live` in `list_dispatch.json`): the Gemini units at once on Archmagi.
+  Danger: memory failure. In 10 `rm-gemini-job` units of 2026-12-02 to 2026-12-05 (journal "Consumed" lines), the
+  clone and checks of a Gemini whole job peaked at 6 to 12.5 GB on a 27 GB machine. Archmagi failed at memory on
+  2026-11-29. Ends no work: an easy ticket over the limit takes today's route.
+- `GEMINI_TRIES` (2): the owner's order ("a Gemini run that fails its check twice hands the ticket to Opus"). Ends no
+  work: the ticket goes to an Opus run.
+- The machine load line (`ticket_lane.machine_load_per_core`) still holds every Gemini start. In those units, a
+  Gemini job used 0.2 to 1.0 of a core over its run (CPU time over wall time), and its memory peak is the larger cost.
+  The model runs off the machine, but the clone and the checks run on it. This change does not move the line.
+
 ## Failures outside the boundary
 
 When Augur's live Antigravity quota snapshot (`fleet.antigravity`) is absent or stale, quota
@@ -21,9 +72,20 @@ and reset stay unmeasured. A provider refusal is a receipt (booked to that model
 unavailable Git publication remains unverified. Offline simulation uses a fake model runner
 and the same outcome-check interface as the live lane.
 
+A Gemini week that resets early or late leaves a weekday line schedule out of step with the pool's week until the
+Conductor types the schedule again (`./acct status` prints each point that is outside the week).
+
 ## PROMISES
 
 - **a gemini run requires a gemini model.** A missing model, an unknown name (including a bare `claude-opus`), or an orchestrator starts no process.
 - **a fresh read returns one verified record.** One Gemini call receives the reader brief. The lane records success only after the item's check reads holds in the published result.
 - **one gemini account has unmeasured allowance.** Both known logins describe a single account. A quota refusal yields a failed receipt with the provider's evidence.
 - **agy_claude_model_is_admitted_and_booked_to_its_own_pool.** The three doors (`gemini_lane.usable_model`, `run_gemini_job.py` `model.txt`, and `work_router.py send --model`) accept a `claude-` model listed by `agy models` and still refuse orchestrator and unknown names. A `claude-` run books to the `agy claude+gpt` pool rather than the `agy` gemini pool in the lane record and router room readings; a whole job with a `claude-` model on Archmagi may take bridge work; and `work_router.py send --help` states these rules.
+- **an easy ticket goes to gemini first while its line has room.** With the switch on, Gemini's leave line reading yes and a free slot, an easy ticket (a selftest or acceptance check, no order) is sent to Gemini before Codex as a whole job whose packet names the provider `gemini` and the default Gemini model.
+- **an easy ticket takes todays route when gemini has no room.** Gemini at or under its leave line, a line that cannot be read, no sign-in, a closed 5-hour window or full Gemini slots send the easy ticket to Codex in the same tick; its row says why Gemini could not take it. Over the machine's load line neither provider sends it.
+- **a hard ticket never goes to gemini.** A check that is no test, a mod's work, live work and a machinery review never reach Gemini first.
+- **an ordered ticket keeps its order.** A ticket ordered to Codex goes to Codex; a ticket ordered to Claude or Gemini is not sent by Gemini first.
+- **the switch off restores todays routes.** The switch off, or a switch that cannot be read, gives today's routes: the easy ticket to Codex and a fresh read to Gemini without the leave line; the switch is the control store's row.
+- **fresh reads take gemini line and slots.** With the switch on, a fresh read goes to Gemini only while Gemini's leave line reads yes and a Gemini slot is free; otherwise the Claude lane keeps it.
+- **two failed gemini tries hand the ticket to opus.** A Gemini try whose check does not hold on the published result is counted; after one, Gemini tries again; after two, the lane writes one note naming the job folders, and the Claude lane launches Opus for the ticket. A try whose check holds counts nothing.
+- **gemini pacing is the account plans leave line.** `./acct account add agy` adds Gemini's pool as a meter account, and `can_use` answers for it from its reading against its step's line: a line schedule that ramps over the week refuses a pool spent faster than the week and allows the rest near the reset; no reading is COULD NOT LOOK.

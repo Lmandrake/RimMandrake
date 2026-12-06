@@ -191,6 +191,20 @@ def read_augur_pools(now, *, snapshot_path=None):
     return out
 
 
+def advice(now=None):
+    """-> {"state": OK | LINE | UNMEASURED, "why": one line}: the account plan's answer for the Gemini pool
+    (`./acct can-use agy`), the door that paces Codex (codex_advice.advice) read for Gemini. OK: the pool is over its
+    leave line; LINE: at or under it; UNMEASURED: no plan step, no reading, or the plan could not be read."""
+    if os.environ.get("RM_UNDER_SELFTEST") and not os.environ.get("RM_ACCOUNT_PLAN_DIR"):
+        return {"state": "UNMEASURED", "why": "selftest child: the live account plan is not read"}
+    import account_plan as AP
+    try:
+        rc, line = AP.meter_answer(AP.AGY, now)
+    except Exception as e:  # noqa: BLE001  a gate that broke is could not look, by name
+        return {"state": "UNMEASURED", "why": "COULD NOT LOOK: the account plan broke (%s: %s)" % (type(e).__name__, e)}
+    return {"state": {AP.OK: "OK", AP.NO: "LINE"}.get(rc, "UNMEASURED"), "why": line}
+
+
 def pool_room_refusal(pool, pools, now):
     """Return a refusal reason if `pool` has a fresh MEASURED exhausted weekly or 5-hour window, else None."""
     import account_plan as AP

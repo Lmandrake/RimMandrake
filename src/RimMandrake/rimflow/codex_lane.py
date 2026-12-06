@@ -52,6 +52,17 @@ DEFAULT_RX = r"^cmd:.*(selftest_|_accept\.py)"
 # a blind review ticket of new machinery (new_machinery_review.file_review writes this check): Codex reads the files by
 # roles/code_review.md and a Sonnet judge records the read; a build cannot pass it, since no build writes review records
 REVIEW_CHECK = "cmd:python3 src/RimMandrake/rimflow/new_machinery_review.py holds "
+# Gemini first (item RIMMANDRAKE_MAKE_THE_TICKET_LANE_SEND_EASIER_CODE_TICKETS_AND; the owner's order of 2026-12-05):
+# an easy ticket (its check runs a selftest or an acceptance script) and a fresh read go to Gemini while Gemini's
+# leave line (`./acct can-use agy`) and its slots have room; else they take today's route. The control store's switch.
+GEMINI_FIRST = "ticket_lane.codex_lane.gemini_first"
+# Not a limit that ends work: after this many Gemini tries whose check did not hold, the ticket goes to an Opus run
+# (the order: "a Gemini run that fails its check twice hands the ticket to Opus with what it tried").
+GEMINI_TRIES = 2
+# budget: danger=memory failure on Archmagi (27 GB): a Gemini whole job's clone and checks peaked at 6 to 12.5 GB in
+# budget: the units of 2026-12-02 to 2026-12-05 (journal "Consumed": 10 rm-gemini-job units), and Archmagi failed at
+# budget: memory on 2026-11-29; evidence=those journal lines. Ends no work: an easy ticket over it takes today's route.
+GEMINI_MAX_LIVE = 2
 RECEIPT_RX = re.compile(r"\[consult\] receipt job (\S+)")
 # Hang guard (the class of call_deadline_lint.py) for one `systemctl --user is-active` read.
 SYSTEMCTL_TIMEOUT_S = 60  # budget: class=call
@@ -112,15 +123,16 @@ def read_notice():
     return AP.read_json(os.path.join(str(AP.notice_dir()), "notice.json"))
 
 
-def share(adv):
-    """-> (ok, why) from codex_advice.advice(): Codex is over its leave line (his share of the Codex week). A line that
-    could not be read sends nothing: the lane is a bulk sender, and a blind meter could spend his share."""
+def share(adv, label="Codex"):
+    """-> (ok, why) from codex_advice.advice() (or gemini_lane.advice(), label "Gemini"): the pool is over its leave
+    line (his share of its week). A line that could not be read sends nothing: the lane is a bulk sender, and a blind
+    meter could spend his share."""
     st = (adv or {}).get("state")
     if st == "OK":
-        return True, adv.get("why") or "Codex is over its line"
+        return True, adv.get("why") or "%s is over its line" % label
     if st == "LINE":
-        return False, "Codex is at its leave line: %s" % (adv.get("why") or "")
-    return False, "COULD NOT LOOK at Codex's leave line: %s" % ((adv or {}).get("why") or "no advice")
+        return False, "%s is at its leave line: %s" % (label, adv.get("why") or "")
+    return False, "COULD NOT LOOK at %s's leave line: %s" % (label, (adv or {}).get("why") or "no advice")
 
 
 def read_advice():
@@ -333,10 +345,13 @@ def claim_refusal(iid, state=None):
     return None
 
 
-def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
-    """Plan sends, landings, and provider returns. Edits only the lane state passed in."""
+def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None):
+    """Plan sends, landings, and provider returns. Edits only the lane state passed in. gemini: gemini_room()'s reading
+    when the Gemini-first switch is on (None: today's routes); an easy ticket goes to Gemini before Codex while it
+    reads ok and its slots have room."""
     c = lane_cfg(cfg)
-    out = {"take": [], "send": [], "land": [], "free": [], "rows": [], "check_first": set(), "return_to_claude": []}
+    out = {"take": [], "send": [], "land": [], "free": [], "rows": [], "check_first": set(), "return_to_claude": [],
+           "gemini_handoff": [], "gemini_passed": {}}
     if not c.get("enabled") and not cst.get("items"):
         return out
     recs = cst.setdefault("items", {})
@@ -379,6 +394,11 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
             res = r.get("remote_result") if r.get("host") else result_of(r.get("job") or "")
             if res and res.get("state") in ("built", "failed", "void", "whole_returned"):
                 r.update(state=res["state"], why=res.get("why"), at=now)
+                if r.get("kind") == "gemini" and res["state"] == "whole_returned" and res.get("outcome") != "holds":
+                    # a Gemini try whose check did not hold on the published result: GEMINI_TRIES of them hand the
+                    # ticket to an Opus run (gemini_fit, gemini_handoff)
+                    r["gemini_failed"] = int(r.get("gemini_failed") or 0) + 1
+                    r["gemini_jobs"] = list(r.get("gemini_jobs") or []) + [r.get("job")]
                 if str(r.get("kind") or "").startswith("gemini"):
                     import gemini_lane as GL
 
@@ -474,6 +494,9 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
             else:
                 row(iid, "codex_built", "Codex's result passes its check; the lander waits for the account gate: %s"
                     % _one(account[1], 200))
+    if gemini is not None:      # the Gemini units live after this tick's results: each one holds a slot
+        gemini["live"] = sum(1 for x in recs.values()
+                             if x.get("state") == "sent" and str(x.get("kind") or "").startswith("gemini"))
     # Codex's own room decides a send; the Claude room is said and decides nothing (his order by card, 2026-12-01
     # about 9:24 AM PST: "For CODEX, BURN BABY BURN! We should have been using it harder.")
     if not c.get("enabled") or facts.get("paused"):
@@ -507,6 +530,21 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
                 out["return_to_claude"].append(iid)
                 row(iid, "codex_return_to_claude", "Codex lane returns this ticket to Claude: " + repair)
                 continue
+        if gemini is not None and not repair and gemini_fit(it, r, kind, rx, now):
+            if gemini.get("ok") and gemini["live"] < gemini["max_live"]:
+                gemini["live"] += 1
+                out["take"].append(iid)
+                out["send"].append(iid)
+                out["kinds"][iid] = "gemini"
+                row(iid, "gemini_send", "Gemini first: its check runs a test, so Gemini builds it (%s; %d of %d "
+                    "Gemini slots live before it); the lane lands it only when its check holds on the published result"
+                    % (_one(gemini.get("why"), 160), gemini["live"] - 1, gemini["max_live"]))
+                continue
+            out["gemini_passed"][iid] = (_one(gemini.get("why"), 200) if not gemini.get("ok") else
+                                         "its %d slots are full" % gemini["max_live"])
+        if (gemini is not None and int(r.get("gemini_failed") or 0) >= GEMINI_TRIES and not r.get("handoff_noted")
+                and not ordered_here(it) and it.get("verdict") == "fails"):
+            out["gemini_handoff"].append(iid)
         if not share_r[0]:
             if ordered_here(it):
                 out["take"].append(iid)
@@ -560,6 +598,9 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
                "builds it" if kind == "build" else "reviews its files by roles/code_review.md",
                ("on %s: %s" % (host, placement) if host else "its check decides")
                if kind == "build" else "one Sonnet judge records the read"))
+    for r_ in out["rows"]:      # an easy ticket that Gemini could not take says why on the row of its route
+        if r_["item"] in out["gemini_passed"]:
+            r_["why"] = "Gemini cannot take it now (%s); %s" % (out["gemini_passed"][r_["item"]], r_["why"])
     return out
 
 
@@ -836,12 +877,14 @@ def execute(cfg, cst, out, facts, now, fx=None):
             hand = dict(hand, whole=True, brief=CHECK_FIRST_BRIEF)
         whole = bool(hand.get("whole") or kind.startswith("gemini") or
                      (kind == "build" and (host or lane_cfg(cfg).get("whole_first"))))
+        if kind.startswith("gemini") and not hand.get("provider"):
+            import gemini_lane as GL     # the lane's own Gemini send (Gemini first, a fresh read): the default model
+
+            hand = dict(hand, provider="gemini", model=GL.DEFAULT_MODEL, account=GL.POOL)
         if kind == "gemini-read":
-            import gemini_lane as GL
             from fresh_reader import brief_block
 
-            hand = dict(hand, provider="gemini", model=hand.get("model") or GL.DEFAULT_MODEL,
-                        brief=brief_block(it) + "\n" + (hand.get("brief") or ""))
+            hand = dict(hand, brief=brief_block(it) + "\n" + (hand.get("brief") or ""))
         packet = dict(item=iid, effect=it.get("effect"), title=it.get("title"), out=_one(it.get("out"), 2000),
                       kind=kind, at=now, attempt=attempt, brief="", **{k: v for k, v in hand.items() if k != "brief"})
         packet.update(whole=whole, brief=hand.get("brief", ""))
@@ -867,6 +910,9 @@ def execute(cfg, cst, out, facts, now, fx=None):
             unit = unit_of(packet)
         attempt_record = dict(state="sent", job=job, unit=unit, at=now, kind=kind, whole=whole, host=host,
                               attempt=attempt, direct=bool(packet.get("direct")), voids=int(previous.get("voids") or 0))
+        for key in ("gemini_failed", "gemini_jobs"):     # the count of Gemini tries spans its attempts
+            if previous.get(key):
+                attempt_record[key] = previous[key]
         if check_first:
             attempt_record["check_first"] = True
         if packet.get("direct"):
@@ -901,6 +947,21 @@ def execute(cfg, cst, out, facts, now, fx=None):
                              why="never started: " + _one(text, 300),
                              voids=attempt_record["voids"] + 1)
             rows[iid].update(decision="codex_launch_failed", why=_one(text, 300) or "rc %s" % rc)
+    for iid in out.get("gemini_handoff") or ():
+        rec = recs.get(iid) or {}
+        jobs = [j for j in rec.get("gemini_jobs") or () if j]
+        text = ("GEMINI LANE: %d Gemini tries did not make this ticket's check hold on the published result (the last: "
+                "%s). An Opus run takes it now. What Gemini tried: the answer.md and result.json of each job: %s"
+                % (int(rec.get("gemini_failed") or 0), _one(rec.get("why"), 300), "; ".join(jobs) or "no job recorded"))
+        try:
+            rc = (fx.get("note") or note)(iid, text)
+        except (OSError, subprocess.SubprocessError) as exc:
+            rc = "%s: %s" % (type(exc).__name__, exc)
+        if rc == 0:
+            rec["handoff_noted"] = True
+        else:       # the note is tried again at the next tick; the Opus run takes the ticket either way
+            out["rows"].append(dict(item=iid, decision="gemini_handoff_note_failed",
+                                    why="the note of Gemini's tries could not be written (%s)" % rc))
     for job in out.get("free") or ():
         (fx.get("codex_free_job") or free_job_clone)(job)
     for iid in out["land"]:
@@ -1110,10 +1171,11 @@ def step(cfg, st, facts, now, fx, apply, account):
                         dispatch_queued(cfg, cst, iid, hand, now, dict(fx, persist_lane=persist))
                 except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
                     cst["items"][iid]["why"] = f"COULD NOT LOOK: routed job reconciliation: {exc}"
-        out = plan(cfg, cst, facts, now, room_r, share_r, account, alive)
         from work_router import gemini_account
-        offer_gemini(cfg, cst, out, facts, now,
-                     fx.get("gemini_available") or (lambda: gemini_account().kind == "value"))
+        available = fx.get("gemini_available") or (lambda: gemini_account().kind == "value")
+        gemini = gemini_room(cfg, cst, facts, now, fx, available)
+        out = plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=gemini)
+        offer_gemini(cfg, cst, out, facts, now, available, gemini=gemini)
         if apply:
             import list_dispatch as LD
             persist = lambda: LD._write(os.path.join(LD.sdir(), "state.json"), st)
@@ -1121,7 +1183,7 @@ def step(cfg, st, facts, now, fx, apply, account):
         else:
             for r in out["rows"]:
                 r["decision"] = DRY.get(r["decision"], r["decision"])
-        return take_out(facts, out["take"]), out["rows"]
+        return after_gemini(take_out(facts, out["take"]), cst), out["rows"]
     except Exception as e:  # noqa: BLE001
         claimed = [iid for iid, rec in (st.get("codex_lane", {}).get("items") or {}).items()
                    if rec.get("direct") and rec.get("state") in ("queued", "sent")]
@@ -1143,7 +1205,99 @@ def gemini_park(item, now, manual=False):
     return (item.get("off_unreadable") or item.get("held") or off or (park.why if park else None))
 
 
-def offer_gemini(cfg, cst, out, facts, now, available):
+def gemini_first_on(fx=None):
+    """-> (on, why): the control store's switch ticket_lane.codex_lane.gemini_first (`./pipe settings`; its first row
+    comes from list_dispatch.json, default on). A switch that cannot be read is off, with its cause: the lane keeps
+    today's routes."""
+    fx = fx or {}
+    try:
+        if "gemini_first" in fx:
+            value = fx["gemini_first"]()
+        else:
+            import control_settings as S
+            value = S.setting(GEMINI_FIRST)
+    except Exception as e:  # noqa: BLE001 - an unread switch keeps today's routes, by name
+        return False, "COULD NOT LOOK at the switch %s (%s: %s): today's routes" % (
+            GEMINI_FIRST, type(e).__name__, _one(e, 200))
+    if value is True:
+        return True, "on"
+    return False, "the switch %s is off: today's routes" % GEMINI_FIRST
+
+
+def gemini_room(cfg, cst, facts, now, fx, available):
+    """-> None when the Gemini-first rule is off (today's routes), else {ok, why, max_live, live}: may the lane send a
+    new Gemini job now. Gemini's pacing is its leave line in the account plan (gemini_lane.advice, `./acct can-use
+    agy`), read by share() as Codex's is; then the sign-in, a quota refusal, a closed 5-hour window and the machine's
+    load line. The slots (max_live) are counted by plan()."""
+    lane = lane_cfg(cfg)
+    if not lane.get("gemini"):
+        return None
+    on, why = gemini_first_on(fx)
+    cst["gemini_first"] = {"at": now, "on": on, "why": why}
+    if not on:
+        return None
+    import gemini_lane as GL
+    import list_dispatch as LD
+
+    room = {"ok": False, "why": "", "max_live": int(lane.get("gemini_max_live", GEMINI_MAX_LIVE)), "live": 0}
+    ok, why = share((fx["gemini_advice"] if "gemini_advice" in fx else GL.advice)(), "Gemini")
+    if ok:
+        over, owhy, unread = LD.machine_load(cfg, facts.get("load"), facts.get("cores"))
+        try:
+            pools = (fx["agy_pools"] if "agy_pools" in fx else GL.read_augur_pools)(now)
+            closed = GL.pool_room_refusal(GL.POOL, pools, now)
+        except (OSError, ValueError) as e:
+            closed = "COULD NOT LOOK at the Antigravity pools: %s" % _one(e, 200)
+        if not available():
+            ok, why = False, "Archmagi has no Gemini sign-in"
+        elif cst.get("gemini_quota"):
+            ok, why = False, "the shared Gemini account reported quota exhaustion: %s" % _one(cst["gemini_quota"], 200)
+        elif closed:
+            ok, why = False, closed
+        elif over or unread:
+            ok, why = False, owhy
+        elif facts.get("runs") is None:
+            ok, why = False, "the run records could not be read"
+    room.update(ok=ok, why=why)
+    cst["gemini_last"] = {"at": now, "ok": ok, "why": why}
+    return room
+
+
+def gemini_fit(it, rec, kind, rx, now):
+    """-> True for a ticket that Gemini first takes: no provider order, a build (not a machinery review, not a picture),
+    eligible() for the lane (its check runs a selftest or an acceptance script and fails now, offline work, not parked),
+    and no try yet, a void try, or fewer than GEMINI_TRIES Gemini tries that did not make its check hold."""
+    if str((it or {}).get("provider") or "").strip() or kind != "build" or picture_product(it):
+        return False
+    if not eligible(it, rx, now)[0]:
+        return False
+    state = rec.get("state")
+    if state in (None, "void_seen"):
+        return True
+    return state == "whole_returned" and rec.get("kind") == "gemini" and int(rec.get("gemini_failed") or 0) < GEMINI_TRIES
+
+
+def after_gemini(facts, cst):
+    """-> facts where each ticket with GEMINI_TRIES failed Gemini tries carries `after_gemini`: the Claude lane gives
+    it an Opus run (list_dispatch.decide), never the Sonnet run that its test check would pick."""
+    items = facts.get("items")
+    recs = (cst or {}).get("items") or {}
+    marked = {iid: rec for iid, rec in recs.items()
+              if int(rec.get("gemini_failed") or 0) >= GEMINI_TRIES and items and iid in items}
+    if not marked:
+        return facts
+    f = dict(facts)
+    f["items"] = dict(items)
+    for iid, rec in marked.items():
+        f["items"][iid] = dict(items[iid], after_gemini="%d Gemini tries did not make its check hold (the last: %s): "
+                               "an Opus run takes it with what Gemini tried (the ticket's GEMINI LANE note)"
+                               % (int(rec["gemini_failed"]), _one(rec.get("why"), 200)))
+    return f
+
+
+def offer_gemini(cfg, cst, out, facts, now, available, gemini=None):
+    """Send fresh reads to Gemini. gemini: gemini_room()'s reading when the Gemini-first rule is on: a read then also
+    needs Gemini's leave line and a Gemini slot. None: today's offer."""
     import fresh_reader as FR
     import list_dispatch as LD
 
@@ -1170,11 +1324,16 @@ def offer_gemini(cfg, cst, out, facts, now, available):
             out["rows"].append({"item": iid, "decision": "gemini_waits",
                                 "why": "the shared Gemini account reported quota exhaustion"})
             continue
+        if gemini is not None:      # the rule's pacing and slots: a read that Gemini cannot take stays with Claude
+            if not gemini.get("ok") or gemini["live"] >= gemini["max_live"]:
+                continue
+            gemini["live"] += 1
         live += 1
         out["take"].append(iid)
         out["send"].append(iid)
         out["kinds"][iid] = "gemini-read"
-        out["rows"].append({"item": iid, "decision": "gemini_send", "why": "Archmagi has room for a fresh Gemini read"})
+        out["rows"].append({"item": iid, "decision": "gemini_send", "why": "Archmagi has room for a fresh Gemini read"
+                            + ("; %s" % _one(gemini.get("why"), 160) if gemini is not None else "")})
 
 
 def hand_facts(iid, now):

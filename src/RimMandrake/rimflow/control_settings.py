@@ -35,6 +35,7 @@ STEPS = {
     "slot-allocator": 3,
     "role-schedule": 3,
     "account-plan": 3,
+    "gemini-first": 2,
 }
 SCOPE = "settings"
 # budget: danger=a locked store holds a launch decision or a settings read; its reach leaves no record; no record of its run
@@ -510,6 +511,11 @@ DECLARATIONS = registry((
                 "Repeated voided Codex launches resend the same system failure on every tick.",
                 "CLAUDE.md fault of form: cap voided retries at 2 per ticket before handing back.",
                 "caps-and-limits", _LANE, ("codex_lane", "max_voids_per_item")),
+    # Its own step: a declaration added to a migrated step has no row and stops every overlay_step reader of that step.
+    Declaration("ticket_lane.codex_lane.gemini_first", ValueType("bool"), 2,
+                "Easy tickets and fresh reads keep going to Gemini when an operator needs today's routes back.",
+                "The owner's order of 2026-12-05: easy code work and reads drain Gemini first; one switch turns it off.",
+                "gemini-first", _LANE, ("codex_lane", "gemini_first")),
     Declaration("mod_pipeline.cap_tokens", ValueType("int", bounds=(1_000_000, 250_000_000)), 2,
                 "Runaway unattended builder burn spends an entire account in one run.",
                 "Owner 2026-11-12: do not let any burn reach 90M; 37.5M weighted_v2 tokens bounds Opus builds.",
@@ -1610,6 +1616,9 @@ def _clean_numbers(obj):
 _OPTIONAL_SOURCE_DEFAULTS = {
     ("account_plan/plan.json", ("machines",)): {},
     ("account_plan/plan.json", ("ledger_item",)): None,
+    # The first row of a switch declared after its file's keys moved: the rule ships on (the owner's order of
+    # 2026-12-05); `./pipe set ticket_lane.codex_lane.gemini_first false` turns it off.
+    (_LANE, ("codex_lane", "gemini_first")): True,
 }
 
 

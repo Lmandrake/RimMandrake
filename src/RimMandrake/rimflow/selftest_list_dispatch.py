@@ -3093,7 +3093,8 @@ def t_the_claude_pause_holds_starts_on_both_hosts():
              "ADOPT": it(effect=None, verdict=None, accept="a/b_accept.py", accept_s=1.0)}
     facts = {"items": items, "runs": {"LIVE": {"live": ["u-live"]}}, "load": 0.5, "cores": 8}
     fx = {"facts": lambda st: facts, "account": lambda: (True, "free"),
-          "codex_notice": lambda: None, "codex_advice": lambda: {"state": "OK"}, "gemini_available": lambda: True}
+          "codex_notice": lambda: None, "codex_advice": lambda: {"state": "OK"}, "gemini_available": lambda: True,
+          "gemini_first": lambda: False}      # the pause, not Gemini first (selftest_gemini_lane), is tested here
     state = {"codex_lane": {"items": {"LANDER": {"state": "built"}}}}
     with tempfile.TemporaryDirectory() as d, patch.dict(os.environ, {"RM_LIST_DISPATCH_DIR": d}), \
             patch.object(ld, "switch_refuses", return_value=None):

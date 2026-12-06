@@ -1091,6 +1091,7 @@ def t_claude_saving_review_pause_admits_zero_claude_steps_but_honors_pipe_off():
         fxo = Fx()
         fx = fxo.tick_fx({"READ": item(**fresh, off=switch)})
         fx["gemini_available"] = lambda: True
+        fx["gemini_first"] = lambda: False      # today's read route; Gemini first's pacing: selftest_gemini_lane
         result = LD.tick(c, True, fx=fx, now=NOW)
         assert fxo.codex == wanted and not fxo.claude, result["items"]
         assert result["items"]["READ"]["decision"] == ("gemini_sent" if wanted else "off"), result["items"]

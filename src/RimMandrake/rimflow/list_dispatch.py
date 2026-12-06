@@ -1268,6 +1268,8 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             model, mwhy = "opus", "a second look is a judgement"
         elif repair:
             model, mwhy = "opus", "the repair of a check that cannot look is a judgement"
+        elif it.get("after_gemini"):    # codex_lane.after_gemini: Gemini's tries failed; Opus, never Sonnet
+            model, mwhy = "opus", it["after_gemini"]
         elif NMR.is_review(it):
             if not NMR.parse_title(it["title"])[0]:
                 put("blind", "the machinery review ticket does not name its files and writer")

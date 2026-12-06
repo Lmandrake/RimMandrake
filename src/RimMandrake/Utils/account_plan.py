@@ -49,6 +49,10 @@ ACCOUNT_PLAN_STEP = "account-plan"
 # The store's values may only be stricter (>= these floors). When the store cannot be read,
 # no new run starts and the timed pass brakes act on these floors so no account hits 0%.
 SAFETY_LEAVE_FLOOR_PCT = 1.0
+# The Gemini pool of the Antigravity account (gemini_lane.POOL): a meter account like Codex. Its reading comes from
+# Augur's snapshot (gemini_lane.read_augur_pools), and the ticket lane paces Gemini by its leave line (item
+# RIMMANDRAKE_MAKE_THE_TICKET_LANE_SEND_EASIER_CODE_TICKETS_AND).
+AGY = "agy"
 SAFETY_LAST_ACCOUNT_FLOOR_PCT = 2.0
 SAFETY_EMERGENCY_FLOOR_PCT = 1.0
 SAFETY_BRAKE_END_CFG = {
@@ -821,7 +825,7 @@ def gather(now=None, slow=False) -> dict:
             "store_rev": plan_store_rev(),
             "markers": markers, "state": ACT.load_state(), "hold_file": (ACT.OUT / "HOLD").exists(),
             "codex": codex, "genai": cache.get("genai"), "slow_at": cache.get("at"), "entry": entry,
-            "load": load, "ncpu": os.cpu_count() or 1}
+            AGY: agy_reading(now), "load": load, "ncpu": os.cpu_count() or 1}
 
 
 def entry_level(series, switches, account):
@@ -840,7 +844,28 @@ def entry_level(series, switches, account):
 
 
 def readings_of(f) -> dict:
-    return {a: reading(r, f["now"]) for a, r in (f.get("rows") or {}).items()}
+    """The Claude rows as the plan reads them, and Gemini's reading (f["agy"], a reading already) when the frame has it.
+    Codex's reading is added by each caller (f["codex"])."""
+    rd = {a: reading(r, f["now"]) for a, r in (f.get("rows") or {}).items()}
+    if isinstance(f.get(AGY), dict):
+        rd[AGY] = f[AGY]
+    return rd
+
+
+def agy_reading(now) -> dict:
+    """Gemini's weekly reading (the `agy` pool) from Augur's live snapshot, as the plan reads it: UNMEASURED by name
+    when the snapshot has no such row or cannot be read."""
+    try:
+        _rimflow_mods()
+        import gemini_lane as GL
+        row = GL.read_augur_pools(now).get(GL.POOL)
+    except Exception as e:  # noqa: BLE001  a reader that broke is could not look, by name
+        return {**reading(None, now), "why": "COULD NOT LOOK: the Antigravity reader failed (%s: %s)" % (
+            type(e).__name__, e)}
+    r = reading(row, now)
+    if row is None:
+        r["why"] = "Augur's snapshot has no reading of the Gemini pool"
+    return r
 
 
 def frame_env(f):
@@ -1931,6 +1956,8 @@ def meter_answer(a, now=None, slow=False):
         return COULD_NOT_LOOK, "COULD NOT LOOK: " + why
     if os.environ.get("RM_ACCOUNT_PLAN_FRAME"):
         return can_use(plan, gather(now), a)
+    if a == AGY:            # Gemini's reading is a file of Augur's: no slow meter, no cache
+        return can_use(plan, {"now": now, "rows": {}, AGY: agy_reading(now)}, a)
     if slow:
         try:
             import account_usage as AU
@@ -2849,6 +2876,16 @@ def change_of(a, now):
         return fn, {"hold": "hold", "pin": "pin %s" % getattr(a, "account", ""),
                     "switch": "switch to %s%s" % (getattr(a, "account", ""), " now" if getattr(a, "now", False) else
                                                   " when no run is live")}[c]
+    if c == "account":
+        def fn(p):
+            if a.name in p["accounts"]:
+                raise Refused("%s is already an account of the plan (kind %s); repair: ./acct step add <name> --use %s"
+                              % (a.name, p["accounts"][a.name].get("kind"), a.name))
+            if not re.fullmatch(r"[a-z][a-z0-9.+-]{0,63}", a.name):
+                raise Refused("`%s` is no account name; repair: lower-case letters, digits and . + -" % a.name)
+            p["accounts"][a.name] = {"kind": a.kind}
+            return p
+        return fn, "account add %s (%s); it has no step until ./acct step add <name> --use %s" % (a.name, a.kind, a.name)
     if c == "machine":
         def fn(p):
             ms = p.setdefault("machines", {})
@@ -3228,6 +3265,8 @@ CHANGE (each write prints its undo; --why "..." or --owner-said "..." records th
   ./acct step add|set|rm|move NAME ...    a step of the plan (use, leave, warn, until, when, a life)
   ./acct set numbers.K=V     one number of the plan (./acct plan prints them)
   ./acct machine add NAME --ssh SSHNAME   another machine that gets this plan's decision (./acct machine rm NAME)
+  ./acct account add NAME    a meter account (a pool our work spends; `agy` is Gemini's); then ./acct step add NAME --use
+                             NAME and ./acct line NAME --schedule "..." pace it; ./acct can-use agy is the Gemini door
   ./acct whatif -- <a write> the same write on a copy: now, next and the week ahead, before and after; writes nothing
   ./acct undo [REV]          the plan as it was before that change
 
@@ -3268,6 +3307,11 @@ def parser():
     p = sub.add_parser("can-use", help="may a job go to this account now; with no account: may a new run start here")
     p.add_argument("account", nargs="?")
     p.add_argument("--carried", action="store_true", help="the run is a continuation of a live run")
+    p = sub.add_parser("account", parents=[who], help="add a meter account (a pool our work spends, paced by its "
+                       "leave line); Claude accounts come from the account switcher")
+    p.add_argument("act", choices=("add",))
+    p.add_argument("name")
+    p.add_argument("--kind", default="meter", choices=("meter",))
     p = sub.add_parser("machine", parents=[who], help="a machine that gets this plan's decision for its account")
     p.add_argument("act", choices=("add", "rm"))
     p.add_argument("name")
@@ -3313,7 +3357,7 @@ def parser():
     return ap
 
 
-WRITES = ("order", "line", "step", "set", "switch", "pin", "unpin", "hold", "release", "machine")
+WRITES = ("order", "line", "step", "set", "switch", "pin", "unpin", "hold", "release", "machine", "account")
 
 
 def main(argv=None) -> int:
