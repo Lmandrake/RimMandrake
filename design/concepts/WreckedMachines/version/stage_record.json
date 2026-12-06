@@ -2,10 +2,10 @@
   "schema": 1,
   "mod": "WreckedMachines",
   "version": "0.1.0",
-  "stage": "offline_build",
-  "stage_label": "Offline build (Stage 3)",
-  "since": "2026-11-27T05:35:44-08:00",
-  "since_from": "advance by BENCH",
+  "stage": "blind_challenge",
+  "stage_label": "Blind challenge, tests first (Stages 4 and 5)",
+  "since": "2026-12-05T22:30:53-08:00",
+  "since_from": "advance by RUNNER",
   "at_door": false,
   "seeded": {
     "at": "2026-11-26T16:58:30-08:00",
@@ -15,8 +15,8 @@
     "run_records": "read"
   },
   "cycles": {
-    "visit": 0,
-    "total": 0
+    "visit": 1,
+    "total": 1
   },
   "pre_human_arrivals": 0,
   "moves": [
@@ -79,6 +79,33 @@
         "preflight_record",
         "steward_confirms"
       ]
+    },
+    {
+      "from": "offline_build",
+      "to": "blind_challenge",
+      "at": "2026-12-05T22:30:53-08:00",
+      "by": "RUNNER",
+      "why": "Offline build complete: every exit test passes, read beside the live builder run rm-detached-bench-rimmandrake-autobuild-wreckedmachines-on-1796536771, which goes on",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "steward_confirms": "the program's reading of the exit on f148e372d734: every exit test passes, read beside the live builder run rm-detached-bench-rimmandrake-autobuild-wreckedmachines-on-1796536771, which goes on",
+        "card": "offline_build",
+        "card_by": "program",
+        "card_commit": "f148e372d734f17b89e42ecce88587b9815733ff"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "every_bar_has_a_check_that_runs",
+        "game_side_build",
+        "mod_built",
+        "table_version",
+        "one_round",
+        "judge_certificate"
+      ]
     }
   ],
   "spend": [
@@ -94,5 +121,15 @@
       "source": "design/concepts/WreckedMachines/version/VERSION.json tokens_spent",
       "kind": "mixed: measured and estimated charges, see VERSION.json measured_from"
     }
-  ]
+  ],
+  "cards": {
+    "offline_build": {
+      "card": "offline_build",
+      "by": "program",
+      "commit": "f148e372d734f17b89e42ecce88587b9815733ff",
+      "at": "2026-12-06T06:30:24Z",
+      "why": "every exit test passes, read beside the live builder run rm-detached-bench-rimmandrake-autobuild-wreckedmachines-on-1796536771, which goes on",
+      "version": "0.1.0"
+    }
+  }
 }

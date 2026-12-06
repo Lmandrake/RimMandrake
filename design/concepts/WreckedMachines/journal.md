@@ -18,9 +18,8 @@ beautifully. Of course it should intelligently subagent fanout as needed."
 
 ## The mod as it stands
 
-- **Waiting on:** nothing: every Stage 3 exit test passes (2026-12-05 10:16 PM PST); the Conductor or the tick moves the
-  stage
-- **Stage now:** Stage 3, offline build, since 2026-11-27 5:35 AM PST (`version/stage_record.json`).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-05 10:30 PM PST).
+- **Stage now:** Stages 4 and 5, the blind challenge (tests first), since 2026-12-05 10:30 PM PST (`version/stage_record.json`).
 - **Mod:** `src/RimMandrake/WreckedMachines` (mandrake.rm.wreckedmachines, namespace RimMandrake.WreckedMachines,
   prefix RM_), the generic RimMandrake tier. The Utinni layer and ship parts are later work.
 - **Design Version:** 0.1.0, locked on 2026-11-27 by the pipeline (`version/VERSION.json`). Its 30 bars are in
@@ -202,3 +201,16 @@ beautifully. Of course it should intelligently subagent fanout as needed."
 - **Tool.** The mod's throwaway table maker would have deleted hand-kept entries of `version/test_table.json` (the whole
   `T_TAKE_APART_NO_COMPONENT`, three reads of `T_KERNEL_FUZZ`, three of `sc_old_save`); it now refuses and names them. The table
   on disk stays the record, stamped by `certificate --run`.
+
+### 2026-12-05 10:30 PM PST, stage change: Offline build (Stage 3) to Blind challenge, tests first (Stages 4 and 5) (by RUNNER)
+
+- Why: Offline build complete: every exit test passes, read beside the live builder run rm-detached-bench-rimmandrake-autobuild-wreckedmachines-on-1796536771, which goes on
+- Checks passed: order, by, version, hold, every_bar_has_a_check_that_runs, game_side_build, mod_built, table_version, one_round, judge_certificate.
+- Steward confirms: the program's reading of the exit on f148e372d734: every exit test passes, read beside the live builder run rm-detached-bench-rimmandrake-autobuild-wreckedmachines-on-1796536771, which goes on
+- Card: offline_build
+- Card by: program
+- Card commit: f148e372d734f17b89e42ecce88587b9815733ff
+- Blind cycle 1 of this visit (1 in all).
+- Was, "Stage now": - **Stage now:** Stage 3, offline build, since 2026-11-27 5:35 AM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** nothing: every Stage 3 exit test passes (2026-12-05 10:16 PM PST); the Conductor or the tick moves the stage
+- Record: `version/stage_record.json`.
