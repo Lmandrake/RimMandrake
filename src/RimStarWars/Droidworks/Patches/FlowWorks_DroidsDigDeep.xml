@@ -10,7 +10,7 @@
 <Patch>
   <Operation Class="PatchOperationFindMod">
     <mods>
-      <li>RimMandrake: FlowWorks</li>
+      <li>FlowWorks: Earth &amp; Water</li>
     </mods>
     <match Class="PatchOperationConditional">
       <xpath>/Defs/FleshTypeDef[defName="RSW_DW_FleshType_Droid"]/modExtensions</xpath>

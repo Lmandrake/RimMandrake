@@ -14,7 +14,7 @@
 <Patch>
   <Operation Class="PatchOperationFindMod">
     <mods>
-      <li>RimMandrake: FlowWorks</li>
+      <li>FlowWorks: Earth &amp; Water</li>
     </mods>
     <match Class="PatchOperationAddModExtension">
       <xpath>Defs/TerrainDef[defName="RM_ScaldWaterDeep" or defName="RM_ScaldWaterOceanDeep" or defName="RM_ScaldWaterMovingChestDeep" or defName="RM_ScaldWaterShallow" or defName="RM_ScaldWaterOceanShallow" or defName="RM_ScaldWaterMovingShallow"]</xpath>

@@ -6,7 +6,7 @@
        reachable water kills nothing. Both mods stay optional. -->
   <Operation Class="PatchOperationFindMod">
     <mods>
-      <li>RimMandrake: FlowWorks</li>
+      <li>FlowWorks: Earth &amp; Water</li>
     </mods>
     <match Class="PatchOperationAddModExtension">
       <success>Always</success>

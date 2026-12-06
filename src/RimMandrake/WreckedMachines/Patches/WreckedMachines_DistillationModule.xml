@@ -17,7 +17,7 @@
 <Patch>
   <Operation Class="PatchOperationFindMod">
     <mods>
-      <li>RimMandrake: FlowWorks</li>
+      <li>FlowWorks: Earth &amp; Water</li>
     </mods>
     <match Class="PatchOperationAdd">
       <xpath>Defs</xpath>
