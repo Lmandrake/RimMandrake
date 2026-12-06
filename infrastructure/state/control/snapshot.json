@@ -10,7 +10,7 @@
   "UtilityCreatures"
  ],
  "all_switches": [],
- "last_act_at": 1796536664.7341752,
+ "last_act_at": 1796538802.0539844,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000664",
@@ -19,14 +19,6 @@
    "date": "2026-12-05",
    "mod": "ColdStorage",
    "said": "his word of 2026-11-20: Cold Storage is too small to be a mod alone and is something for later; it stays off until he says whether it advances alone, folds into Cuisine, or stays parked. The readiness list of 2026-12-05 (092da40328) reads NOT READY on this one point only"
-  },
-  "Graffiti": {
-   "act": "ct_000672",
-   "at_pacific": "2026-12-05 09:57:44 PM PST",
-   "control": true,
-   "date": "2026-12-05",
-   "mod": "Graffiti",
-   "said": "RIMMANDRAKE_REPAIR_GRAFFITI_FORM_REFUSAL_AT_THE_RUN_TWO: the dispatch tick runs the verified pointer bd5d30c0fe, which lacks the fix dca31056d5 (blind exit reads the in_game certificate) and the landing wait cff0c9bd5c; on that code Graffiti's only act at its blind exit is the autocard that advance refuses on judge_certificate, and each resend costs a repair run. Paused until the pointer can pass the fixes; on resume the fixed code routes Graffiti's red decider (T_RAID_TAG_BUILT_WALL_ONLY) to its builder. Undo: maturation_dispatch.py resume Graffiti"
   },
   "MachineLooks": {
    "act": "ct_000665",
@@ -114,10 +106,10 @@
    "store": true
   }
  },
- "rev": 672,
+ "rev": 675,
  "schema": 1,
- "sent_at": 1796537187.9639354,
- "sent_at_utc": "2026-12-06T06:06:27Z",
+ "sent_at": 1796538988.1895256,
+ "sent_at_utc": "2026-12-06T06:36:28Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -210,7 +202,7 @@
     "why": "Once the system account restores (it does this first), we can switch to it and then all holds are off."
    }
   ],
-  "account_plan.rev": 22,
+  "account_plan.rev": 24,
   "account_plan.steps": [
    {
     "ends": "2026-12-01T23:59:00-08:00",
@@ -245,10 +237,10 @@
     "why": "from switching_plan.json exception SYSTEM_THEN_STEVEN_TO_FLOOR_2026_11_20"
    },
    {
-    "ends_at_reset_of": "steven",
-    "from": "2026-12-02T20:30:07-08:00",
-    "leave": 100,
-    "name": "steven.T17",
+    "ends": "2026-12-07T00:00:00-08:00",
+    "from": "2026-12-05T22:30:14-08:00",
+    "leave": 52,
+    "name": "steven.T24",
     "use": "steven"
    },
    {
@@ -698,16 +690,6 @@
    "scope": "mod:GelatinousSlime",
    "until": null,
    "why": "his hold (mod_owner_hold.json): And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think."
-  },
-  {
-   "act": "ct_000672",
-   "at_pacific": "2026-12-05 09:57:44 PM PST",
-   "date": "2026-12-06",
-   "layer": "control",
-   "said": null,
-   "scope": "mod:Graffiti",
-   "until": 1796543864.734167,
-   "why": "RIMMANDRAKE_REPAIR_GRAFFITI_FORM_REFUSAL_AT_THE_RUN_TWO: the dispatch tick runs the verified pointer bd5d30c0fe, which lacks the fix dca31056d5 (blind exit reads the in_game certificate) and the landing wait cff0c9bd5c; on that code Graffiti's only act at its blind exit is the autocard that advance refuses on judge_certificate, and each resend costs a repair run. Paused until the pointer can pass the fixes; on resume the fixed code routes Graffiti's red decider (T_RAID_TAG_BUILT_WALL_ONLY) to its builder. Undo: maturation_dispatch.py resume Graffiti"
   },
   {
    "act": "ct_000006",
