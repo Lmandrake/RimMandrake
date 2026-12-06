@@ -496,7 +496,7 @@ def scene_own_fun(t):
             lines0 = {n: _marks_by(t, n) for n in (fun, idle)}
             before = {n: len(v) for n, v in lines0.items()}
             joys(0.2, 0.9)
-            jobs, gives, waited = set(), set(), 0
+            jobs, gives, gives_on, waited = set(), set(), set(), 0
             while waited < 15000 and t._guard():
                 t.wait_ticks(500)
                 waited += 500
@@ -504,7 +504,16 @@ def scene_own_fun(t):
                 for nick in (fun, idle):
                     jobs.add((nick, (who.get(nick) or {}).get("job")))
                 gives.add((who.get(fun) or {}).get("give"))
+                # the opportunity, read at the same instant with painting on (no tick passes): the joy giver would hand this hand the paint
+                # job. Without it the control passed on a planted build whose joy giver ignored the switch, the hand bored of the joy kind
+                # (visit 1 on ArchBig, 2026-12-06: the control ruled nothing out)
+                t.set_setting(SETTINGS, {"paintingEnabled": True})
+                gives_on.add((_who(t).get(fun) or {}).get("give"))
+                t.set_setting(SETTINGS, {"paintingEnabled": False})
             if t._guard():
+                if PAINT_JOB not in gives_on:
+                    raise ExpectationFailed("SITE: with painting on, the joy giver never offered %s the paint job at any poll (%s): the control had "
+                                            "no opportunity" % (fun, sorted(gives_on, key=str)))
                 after = {n: len(_marks_by(t, n)) for n in (fun, idle)}
                 painted = [j for j in jobs if j[1] == PAINT_JOB]
                 if painted or after != before or gives - {"null"}:
