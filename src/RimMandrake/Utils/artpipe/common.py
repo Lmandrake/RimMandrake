@@ -249,6 +249,8 @@ def size_clause(job: dict) -> str:
     if st == "measured" and size.get("quad") and None not in size["quad"]:
         w, h = size["quad"]
         kind = size.get("kind") or "thing"
+        if size.get("kind") == "thing" and job.get("facing") in ("east", "west"):
+            w, h = h, w
         bits = [f"In-game size (measured from the live def dump): the engine stretches the WHOLE {cw}x{ch} canvas "
                 f"onto a {w:g} x {h:g}-cell quad"]
         if size.get("footprint"):

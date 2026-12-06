@@ -130,6 +130,16 @@ def main() -> int:
         w = common.size_warnings(q12, {"width": 128, "height": 256}, "2", facings=["south", "east"])
         check(len(w) == 1 and "east" in w[0], f"a mixed row warns for the facing whose quad it does not fit ({w})")
 
+        for facing in ("east", "west"):
+            turned = job(r, "RM_TestStill", cw=896, ch=512, facings=facing)
+            p = artpiped.build_job_prompt(turned)
+            check("3.5 x 2-cell quad" in p and "256 canvas px = 1 cell" in p,
+                  f"a building's {facing} brief uses the turned quad and scale")
+
+        east_pawn = job(r, "RSW_TestWhaleKind", facings="east")
+        check("10 x 5-cell quad" in artpiped.build_job_prompt(east_pawn),
+              "an animal's east brief keeps the unturned quad")
+
         # 7. an old job (filed before this change) still gets a size sentence, marked UNMEASURED
         old = {"id": "old", "prompt": "x", "canvas": {"width": 256, "height": 256}, "drawsize": 1.0}
         check("In-game size: UNMEASURED" in artpiped.build_job_prompt(old), "a pre-change job says UNMEASURED")
