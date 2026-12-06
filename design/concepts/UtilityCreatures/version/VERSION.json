@@ -1,21 +1,24 @@
 {
- "mod": "UtilityCreatures",
- "version": "0.1.0",
- "state": "open: admitted at intake 2026-11-28; no locked design yet; the first-version scope in admission_proposal.md is his card answers plus open points for the Designer",
- "ruled_on": "2026-11-27",
- "ruled_by": "owner",
- "owner_words": "his card of 9:25 PM PST 2026-11-27 picked Utility creatures to flesh out now (OWNER:1795844069039574736); his design answers: OWNER:1795845538111727449, OWNER:1795845540958282276, OWNER:1795854059200685877, OWNER:1795854061455867739, OWNER:1795854063779182180",
- "record": "UtilityCreatures",
- "bars_total": "UNMEASURED",
- "bars_met": "UNMEASURED",
- "judge_rounds": 0,
- "tokens_spent": 0,
- "measured_from": {
-  "bars_total": "no Designer tree yet; the Designer's Lock step sets the bars",
-  "tokens_spent": "no Designer stage has run on this concept; the two design-talk passes of 2026-11-27 ran in the Conductor window and are not charged here"
- },
- "caveats": [
-  "animals only: droid work orders belong to the droid mod (his card of 11:59 PM PST 2026-11-27, OWNER:1795854061455867739)",
-  "admitted by item RIMMANDRAKE_FLESH_OUT_UTILITY_CREATURES_AND_SHARED_SPOTS_HIS_PICK; first-touch Designer item RIMMANDRAKE_DESIGN_UTILITY_CREATURES_FIRST_TOUCH_TWO_ANIMALS"
- ]
+  "mod": "UtilityCreatures",
+  "version": "0.1.0",
+  "state": "locked",
+  "locked_on": "2026-12-06",
+  "locked_by": "pipeline",
+  "per_ruling": "RIMMANDRAKE_ENACT_EVIDENCE_FOR_ASK_VERSION_ASKED_EVERY_TIME",
+  "why": "the concept tree is locked and no recorded evidence says 0.1.0 is wrong: a new mod's first Design Version is 0.1.0 (his Evidence-for-Ask ruling, 2026-11-15)",
+  "bars_total": 28,
+  "bars_met": "UNMEASURED",
+  "judge_rounds": 3,
+  "tokens_spent": 15891379,
+  "locked_from_commit": "e3a6041cfdd91c6ed2ddff0c29721749a8dc920b",
+  "measured_from": {
+    "bars_total": "coverage_judge.required_ids(record.json inventory + tree.json leaves)",
+    "judge_rounds": "coverage_judge.rounds(stage.json)",
+    "tokens_spent": "stage.json budget.spent",
+    "bars_met": "not measured at the lock: the preflight and judges measure it"
+  },
+  "caveats": [
+    "stage.json `locked` is the concept tree's gate; this file is the Design Version lock",
+    "locked by the pipeline under his Evidence-for-Ask ruling, not on his card: version_evidence() read no recorded evidence against 0.1.0"
+  ]
 }
