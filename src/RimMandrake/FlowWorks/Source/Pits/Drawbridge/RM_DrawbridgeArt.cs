@@ -494,10 +494,14 @@ namespace RimMandrake.FlowWorks.Pits
 				IntVec3 step = l.hingeAtFirst ? r.dir.FacingCell : r.dir.Opposite.FacingCell;
 				if (RM_Drawbridges.HingeIndex(l) == i)
 				{
-					DrawbridgeArtPaths.FrameArt art = DrawbridgeArtPaths.Frame(r.tier);
+					DrawbridgeArtPaths.FrameArt art = DrawbridgeArtPaths.Frame(r.tier, LookOf(r));
+					DrawbridgeArtPaths.ShoreLayers shore = DrawbridgeArtPaths.ShoreLayersFor(RM_DrawbridgeSettings.cleanShores);
 					Vector3 c = anchor.TrueCenter();
 					c.y = AltitudeLayer.FloorEmplacement.AltitudeFor();
-					PrintRect(layer, art.Pad, c, 1f, 1f, (l.hingeAtFirst ? r.dir : r.dir.Opposite).AsAngle + art.PadTurn);
+					if (shore.Pad)
+					{
+						PrintRect(layer, art.Pad, c, 1f, 1f, (l.hingeAtFirst ? r.dir : r.dir.Opposite).AsAngle + art.PadTurn);
+					}
 					if (lane == 0)
 					{
 						PrintFrame(layer, r, art, step, Lip(r, l, step));
@@ -539,8 +543,10 @@ namespace RimMandrake.FlowWorks.Pits
 				{
 					PrintRect(layer, art.Beam, new Vector3(x0 + (x1 - x0) * (k + 0.5f) / n, topY, top - beam * 0.5f), (x1 - x0) / n + 0.004f, beam, 0f);
 				}
-				PrintRect(layer, art.PostLeft, new Vector3(left.x, postY, left.z + h * 0.5f), w, h, 0f);
-				PrintRect(layer, art.PostRight, new Vector3(right.x, postY, right.z + h * 0.5f), w, h, 0f);
+				// a look's post may stand taller than the 72 row the lintel hangs from: drawn whole, its foot on the same line
+				float hp = (float)(DrawbridgeFrameMath.PostH * art.PostScale);
+				PrintRect(layer, art.PostLeft, new Vector3(left.x, postY, left.z + hp * 0.5f), w, hp, 0f);
+				PrintRect(layer, art.PostRight, new Vector3(right.x, postY, right.z + hp * 0.5f), w, hp, 0f);
 				return;
 			}
 			Vector3 back = a.z > b.z ? a : b, front = a.z > b.z ? b : a;   // edge-on: the far post, the lintel end to end, the near post
@@ -563,14 +569,21 @@ namespace RimMandrake.FlowWorks.Pits
 			IntVec3 step = l.hingeAtFirst ? r.dir.FacingCell : r.dir.Opposite.FacingCell;
 			IntVec3 side = r.Side;
 			Vector3 o = Lip(r, l, step);
-			DrawbridgeArtPaths.FrameArt art = DrawbridgeArtPaths.Frame(r.tier);
+			DrawbridgeArtPaths.FrameArt art = DrawbridgeArtPaths.Frame(r.tier, LookOf(r));
+			DrawbridgeArtPaths.ShoreLayers shore = DrawbridgeArtPaths.ShoreLayersFor(RM_DrawbridgeSettings.cleanShores);
 			int length = l.Span.Length;
 			Vector3 f = o + step.ToVector3() * (length + 0.26f);
 			f.y = AltitudeLayer.FloorEmplacement.AltitudeFor();
 			Vector2 size = step.x == 0 ? new Vector2(r.width, 0.36f) : new Vector2(0.36f, r.width);
-			Printer_Plane.PrintPlane(layer, f, size + Vector2.one * 0.06f, MaterialPool.MatFrom(BaseContent.WhiteTex, ShaderDatabase.Cutout, Ink), 0f, false, null, null, 0f);
+			if (shore.Ink)
+			{
+				Printer_Plane.PrintPlane(layer, f, size + Vector2.one * 0.06f, MaterialPool.MatFrom(BaseContent.WhiteTex, ShaderDatabase.Cutout, Ink), 0f, false, null, null, 0f);
+			}
 			f.y += Altitudes.AltInc * 0.2f;
-			PrintRect(layer, DrawbridgeArtPaths.Footing, f, size.x, size.y, 0f, 0.55f);
+			if (shore.Footing)
+			{
+				PrintRect(layer, DrawbridgeArtPaths.Footing, f, size.x, size.y, 0f, 0.55f);
+			}
 			float y = AltitudeLayer.Building.AltitudeFor();
 			for (int k = 0; k < 2; k++)
 			{
@@ -812,6 +825,10 @@ namespace RimMandrake.FlowWorks.Pits
 		/// doorway. Edge-on (an east or west bridge) it is the panel's edge. False when no picture exists: the vanilla door draws.</summary>
 		public static bool DrawGate(Building_Door gate, Vector3 drawLoc, SuspensionTier t, string look, bool sideways, float openPct)
 		{
+			if (!DrawbridgeArtPaths.ShoreLayersFor(RM_DrawbridgeSettings.cleanShores).GatePanel)
+			{
+				return true;   // clean shores: no gate leaves on the player's floor; the gate still shuts the passage (its door logic)
+			}
 			DrawbridgeArtPaths.Cut cut = DrawbridgeArtPaths.GatePanel(t, sideways);
 			Material mat = MatOrNull(cut.Path);
 			if (mat == null)

@@ -657,24 +657,36 @@ namespace RimMandrake.FlowWorks.SelfTest
 
             Case("Drawbridge_Looks_paths_look_first_then_material", () =>
             {
+                // REPAIRED 2026-12-05 for the 0.2.0 bar drawbridge_clean_shores_and_looks: this case pinned the card of 2026-10-22
+                // ("Material picks win", material first, look second); the owner's later words replace it (README "The steel
+                // drawbridge draws its look": "All option A's shown for each 4 styles approved and preferred"; "The timber bridge
+                // has no look choice"). The exact file names it pins are unchanged; only the order and timber's look are new.
+                string D = DrawbridgeArtPaths.Dir;
+                foreach (string look in DrawbridgeArtPaths.Looks)
+                {
+                    // steel: the look's picture first, the material's as its stand-in
+                    string[] leaf = DrawbridgeArtPaths.LeafUp(SuspensionTier.Steel, look, "Face");
+                    Assert(leaf.Length == 2 && leaf[0] == D + "RM_DrawbridgeLeafUp_Face_" + look && leaf[1] == D + "RM_DrawbridgeLeafUp_Steel_Face",
+                        "can-fail: steel leaf look first, then material: " + string.Join(",", leaf));
+                    Assert(DrawbridgeArtPaths.Planks(SuspensionTier.Steel, look)[0] == D + "RM_DrawbridgePlanks_" + look
+                        && DrawbridgeArtPaths.Planks(SuspensionTier.Steel, look)[1] == D + "RM_DrawbridgePlanks_Steel", "can-fail: steel planks look first, then material");
+                    string[] winch = DrawbridgeArtPaths.Winch(SuspensionTier.Steel, look);
+                    Assert(winch.Length == 3 && winch[0] == D + "RM_DrawbridgeWinch_Steel_" + look && winch[1] == D + "RM_DrawbridgeWinch_Timber_" + look
+                        && winch[2] == D + "RM_DrawbridgeWinch_Steel",
+                        "can-fail: steel winch: the look's steel winch, else its rope winch (Scrapper hauls with rope), else the material's: " + string.Join(",", winch));
+                    Assert(DrawbridgeArtPaths.Gate(SuspensionTier.Steel, look, false)[0] == D + "RM_DrawbridgeGate_Closed_" + look
+                        && DrawbridgeArtPaths.Gate(SuspensionTier.Steel, look, false)[1] == D + "RM_DrawbridgeGate_Steel_Closed"
+                        && DrawbridgeArtPaths.Gate(SuspensionTier.Steel, look, true)[0] == D + "RM_DrawbridgeGate_Open_" + look, "can-fail: steel gate look then material");
+                    // timber: its own look only, whatever look its bridge record carries
+                    Assert(DrawbridgeArtPaths.LeafUp(SuspensionTier.Timber, look, "Face").SequenceEqual(new[] { D + "RM_DrawbridgeLeafUp_Timber_Face" })
+                        && DrawbridgeArtPaths.Planks(SuspensionTier.Timber, look).SequenceEqual(new[] { D + "RM_DrawbridgePlanks_Timber" })
+                        && DrawbridgeArtPaths.Winch(SuspensionTier.Timber, look).SequenceEqual(new[] { D + "RM_DrawbridgeWinch_Timber" })
+                        && DrawbridgeArtPaths.Gate(SuspensionTier.Timber, look, false).SequenceEqual(new[] { D + "RM_DrawbridgeGate_Timber_Closed" })
+                        && DrawbridgeArtPaths.Gate(SuspensionTier.Timber, look, true).SequenceEqual(new[] { D + "RM_DrawbridgeGate_Timber_Open" }),
+                        "can-fail: a timber drawbridge asks only its material's pictures");
+                }
                 foreach (SuspensionTier t in new[] { SuspensionTier.Timber, SuspensionTier.Steel })
                 {
-                    string m = t == SuspensionTier.Steel ? "Steel" : "Timber";
-                    foreach (string look in DrawbridgeArtPaths.Looks)
-                    {
-                        string[] leaf = DrawbridgeArtPaths.LeafUp(t, look, "Face");
-                        // DRAWBRIDGE_LOOKS_FIX_HIS_PICKS_OUTRANK (owner by card 2026-10-22, "Material picks win"): material first, look second
-                        Assert(leaf.Length == 2 && leaf[0] == DrawbridgeArtPaths.Dir + "RM_DrawbridgeLeafUp_" + m + "_Face"
-                            && leaf[1] == DrawbridgeArtPaths.Dir + "RM_DrawbridgeLeafUp_Face_" + look, "can-fail: leaf material first, then look: " + string.Join(",", leaf));
-                        Assert(DrawbridgeArtPaths.Planks(t, look)[0] == DrawbridgeArtPaths.Dir + "RM_DrawbridgePlanks_" + m
-                            && DrawbridgeArtPaths.Planks(t, look)[1] == DrawbridgeArtPaths.Dir + "RM_DrawbridgePlanks_" + look, "can-fail: planks material first, then look");
-                        Assert(DrawbridgeArtPaths.Winch(t, look)[0] == DrawbridgeArtPaths.Dir + "RM_DrawbridgeWinch_" + m
-                            && DrawbridgeArtPaths.Winch(t, look)[1] == DrawbridgeArtPaths.Dir + "RM_DrawbridgeWinch_" + m + "_" + look,
-                            "can-fail: winch material first; a look's winch keeps its material (the drive differs)");
-                        Assert(DrawbridgeArtPaths.Gate(t, look, false)[0] == DrawbridgeArtPaths.Dir + "RM_DrawbridgeGate_" + m + "_Closed"
-                            && DrawbridgeArtPaths.Gate(t, look, false)[1] == DrawbridgeArtPaths.Dir + "RM_DrawbridgeGate_Closed_" + look
-                            && DrawbridgeArtPaths.Gate(t, look, true)[0] == DrawbridgeArtPaths.Dir + "RM_DrawbridgeGate_" + m + "_Open", "can-fail: gate material then look");
-                    }
                     Assert(DrawbridgeArtPaths.LeafUp(t, null, "Edge").Length == 1, "no looks loaded: the material's picture only");
                 }
                 Assert(DrawbridgeArtPaths.GateFacing(false) == "_south" && DrawbridgeArtPaths.GateFacing(true) == "_east",

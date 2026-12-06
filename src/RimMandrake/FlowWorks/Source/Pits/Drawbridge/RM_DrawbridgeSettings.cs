@@ -18,6 +18,9 @@ namespace RimMandrake.FlowWorks.Pits
 		public static float raidPlankChance = 0.35f;
 		/// <summary>DRAWBRIDGE_BUILD_ONE_DRAG_DOES_IT_ALL: the drawbridge drag also plans a gate per lane behind each hinge anchor.</summary>
 		public static bool gatesWithDrag = true;
+		/// <summary>0.2.0 bar drawbridge_clean_shores_and_looks: the drawbridge draws no threshold pad, far-bank footing or gate
+		/// panel, so the player's own floor shows on both shores (README "The timber drawbridge draws clean shores").</summary>
+		public static bool cleanShores = true;
 
 		// FLOWWORKS_RESET_BUILD_TWELVE_SCREENS_MISSING: shipped value of every public static bool/float/int setting above. MUST stay
 		// below the LAST public setting field (C# runs static initialisers in textual order).
@@ -38,6 +41,7 @@ namespace RimMandrake.FlowWorks.Pits
 			Scribe_Values.Look(ref raidsBringPlanks, "rmDrawbridgeRaidPlanks", true);
 			Scribe_Values.Look(ref raidPlankChance, "rmDrawbridgeRaidPlankChance", 0.35f);
 			Scribe_Values.Look(ref gatesWithDrag, "rmDrawbridgeGatesWithDrag", true);
+			Scribe_Values.Look(ref cleanShores, "rmDrawbridgeCleanShores", true);
 		}
 
 		public static void DoSettingsSection(Listing_Standard list)
@@ -53,6 +57,10 @@ namespace RimMandrake.FlowWorks.Pits
 				"On, dragging a drawbridge also plans a drawbridge gate on the bank square behind each lane's hinge anchor (in a wall "
 			  + "line there, it replaces that wall square). Off: only the deck, anchors and winch houses. The winch houses always come "
 			  + "with the drag. A drawbridge works without gates.");
+			list.CheckboxLabeled("  Clean shores", ref cleanShores,
+				"On, a drawbridge stands on your own floor: no threshold pad, no grey footing on the far bank and no gate panel are "
+			  + "drawn, only its frame, winch, leaf and pegs. A gate still shuts the passage while the leaf is up. Off: the old pad, "
+			  + "footing and gate panel. A built drawbridge's shores redraw when its map is next loaded.");
 			list.Label("  Raise speed: x" + raiseSpeed.ToString("0.00"), tooltip:
 				"x1: a timber leaf about 4 s a square by hand, a steel leaf about 2 s by motor (PROVISIONAL).");
 			raiseSpeed = Mathf.Round(list.Slider(raiseSpeed, 0.25f, 4f) * 20f) / 20f;

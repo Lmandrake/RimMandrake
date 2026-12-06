@@ -3051,6 +3051,144 @@ def _islands_walker(S):
     S.row('ISLW_he_walks_off_over_the_dropped_leaf', at is not None and at[0] <= O[0], {'at': at}, unmeasured=at is None or not down)
 
 
+# sc_drawbridge_shores (bar drawbridge_clean_shores_and_looks, FlowWorks 0.2.0): a timber drawbridge and a steel drawbridge
+# in each steel look (Scrapper, Industrial, Modern, Futuristic), laid by the mod's one-drag button (ProofOneDrag, the look
+# picked as the chooser picks it) over a dug trench, on a player floor. Each plot is read (ProofArt: the shore layers the
+# setting draws, the parts' texture paths) and captured lowered and raised. One colonist per plot is ordered across while
+# every leaf is raised (refused: he stays on his bank) and again once every leaf is lowered (the control: he crosses).
+# The shore floor is read before the bridges and after the scene (unchanged), the trench stays dry (no liquid made), and
+# no new error line reaches the journal. The leaves move by ProofDevSet ...;instant (as sc_islands and
+# drawbridge_look_stage): a leaf moves only with a powered or worked winch, and the drive is not this bar.
+DS_SET = 'RimMandrake.FlowWorks.Pits.RM_DrawbridgeSettings'
+DS_FLOOR = 'SterileTile'          # Core Terrain_Floors.xml: a pale player floor, so a pad or footing drawn on it shows
+DS_W, DS_L = 2, 4                 # lanes and leaf length: drawbridge_look_stage CASES (2, 4)
+DS_DZ = 5                         # rows between plots: 2 lanes, a frame post beside each, one clear row
+DS_DEEP = 8                       # notches (4 m): drawbridge_look_stage DEEP; sc_islands' 4 m channel holds a walker
+DS_WAIT = ISLW_WAIT               # ticks for an ordered colonist to cross (sc_islands_walker's wait)
+DS_LOOKS = ('Scrapper', 'Industrial', 'Modern', 'Futuristic')   # Machinery.PipeStyles looks (REEL_LOOKS)
+
+
+def _ds_layout():
+    """The pure plot: X the hinge anchors' column, one plot per (material, look), lane 0 at z, lane 1 at z - 1 (an east drag
+    steps its lanes to -z: drawbridge_look_stage.grid). Trench x X+1..X+L over every plot and two rows past; the colonists'
+    yard west of it, closed by walls at x X-6 and rows zlo-3 / zhi+3 (to the trench's corner)."""
+    X, Zb = O[0] + 8, O[1] + 4
+    plots = [('timber', None)] + [('steel', L) for L in DS_LOOKS]
+    out = []
+    for i, (mat, look) in enumerate(plots):
+        z = Zb + DS_DZ * i
+        out.append({'name': mat if look is None else 'steel_' + look, 'mat': mat, 'look': look, 'z': z,
+                    'start': (X, z), 'end': (X + DS_L + 1, z - (DS_W - 1)), 'deck': (X + 1, z),
+                    'from': (X - 4, z), 'to': (X + DS_L + 3, z)})
+    zlo, zhi = Zb - (DS_W - 1), Zb + DS_DZ * (len(plots) - 1)
+    trench = [(X + i, z) for i in range(1, DS_L + 1) for z in range(zlo - 2, zhi + 3)]
+    walls = ([(x, zlo - 3) for x in range(X - 6, X + 2)] + [(x, zhi + 3) for x in range(X - 6, X + 2)]
+             + [(X - 6, z) for z in range(zlo - 2, zhi + 3)])
+    shores = '%d,%d,3,%d;%d,%d,3,%d' % (X - 2, zlo - 2, zhi - zlo + 5, X + DS_L + 1, zlo - 2, zhi - zlo + 5)
+    return {'X': X, 'zlo': zlo, 'zhi': zhi, 'plots': out, 'trench': trench, 'walls': walls, 'shores': shores,
+            'rect': (X - 8, zlo - 4, DS_L + 16, zhi - zlo + 9)}
+
+
+def _ds_floor(S, G):
+    """The shore floor as get_terrain_batch's replayable ops string; None when the read gave nothing."""
+    r = S.call('jawa/get_terrain_batch', rects=G['shores'])
+    return r.get('ops') or None
+
+
+def _ds_set_all(S, G, way):
+    """Every leaf raised or lowered at once; a leaf that does not read its new state is a staging fault."""
+    for P in G['plots']:
+        txt = S.sc(DPROOF, 'ProofDevSet', '%d,%d;%s;instant' % (P['deck'] + (way,)))
+        d = kv(txt)
+        want = 'raised' if way == 'raise' else 'lowered'
+        require(d.get('target') == want and (d.get('progress', '0') != '0') == (way == 'raise'),
+                '%s leaf did not go %s: %s' % (P['name'], 'up' if way == 'raise' else 'down', txt))
+    S.ticks(2)
+    return [kv(S.sc(DPROOF, 'ProofLeaf', '%d,%d' % P['deck'])) for P in G['plots']]
+
+
+def _ds_cross(S, G, pids):
+    for P, pid in zip(G['plots'], pids):
+        S.call('jawa/order_pawn', pawnId=pid, x=P['to'][0], z=P['to'][1], waitTicks=0, draft=True)
+    S.ticks(DS_WAIT)
+    return [_at(S, pid) for pid in pids]
+
+
+def _drawbridge_shores(S):
+    import validation_core as V
+    tap = V.LogTap(S.B)
+    S.setting('cleanShores', True, DS_SET)                    # the shipped default (Mod Settings > Drawbridges, on)
+    G = _ds_layout()
+    X, (rx, rz, rw, rh) = G['X'], G['rect']
+    S.call('jawa/destroy_batch', rects='%d,%d,%d,%d' % G['rect'], categories='All')
+    S.call('jawa/set_terrain_batch', ops='%s:%d,%d,%d,%d' % ((DS_FLOOR,) + G['rect']))
+    S.call('jawa/set_roof_batch', ops='None:%d,%d,%d,%d' % G['rect'])
+    S.dig(G['trench'], DS_DEEP)
+    S.call('jawa/spawn_batch', ops=';'.join('Wall:%d,%d' % q for q in G['walls']), stuff='BlocksGranite')
+    floor0, wet0 = _ds_floor(S, G), S.dl(G['trench'])
+    require(floor0 and DS_FLOOR in floor0, 'the shore floor was not laid: %s' % floor0)
+    for P in G['plots']:
+        txt = S.sc(DPROOF, 'ProofOneDrag', '%d,%d;%d,%d;%s' % (P['start'] + P['end'] + (P['mat'],))
+                   + (';' + P['look'] if P['look'] else ''))
+        d = kv(txt)
+        require(d.get('ok') == 'True' and d.get('linked') == '1', '%s was not laid by one drag with its winch: %s' % (P['name'], txt))
+        P['drag'] = txt
+    S.ticks(2)
+    arts = [S.sc(DPROOF, 'ProofArt', '%d,%d' % P['deck']) for P in G['plots']]
+    S.shot('lowered', (rx, rz), rw, rh)
+    for P in G['plots']:
+        S.shot('lowered_' + P['name'].lower(), (X - 3, P['z'] - 3), DS_L + 8, 6)
+    pids = [S.pawn('Colonist', P['from'], 'player') for P in G['plots']]
+    up = _ds_set_all(S, G, 'raise')
+    S.shot('raised', (rx, rz), rw, rh)
+    for P in G['plots']:
+        S.shot('raised_' + P['name'].lower(), (X - 3, P['z'] - 3), DS_L + 8, 6)
+    at_up = _ds_cross(S, G, pids)
+    down = _ds_set_all(S, G, 'lower')
+    at_down = _ds_cross(S, G, pids)
+    floor1, wet1 = _ds_floor(S, G), S.dl(G['trench'])
+
+    crossed = [a is not None and a[0] >= X + DS_L + 1 for a in at_down]
+    S.row('DS_lowered_lets_pawn_cross', all(crossed),
+          {'at': at_down, 'want': 'x >= %d' % (X + DS_L + 1), 'leaves': [l.get('progress') for l in down]},
+          unmeasured=None in at_down)
+    held = [a is not None and a[0] <= X for a in at_up]
+    raised = all(l.get('target') == 'raised' and l.get('progress', '0') != '0' for l in up)
+    S.row('DS_raised_refuses_pawn', all(held),
+          ('the lowered control did not cross, so a refusal says nothing; ' if not all(crossed) else '')
+          + str({'at': at_up, 'want': 'x <= %d' % X, 'leaves': [l.get('progress') for l in up]}),
+          unmeasured=None in at_up or not raised or not all(crossed))
+    A = [kv(a) for a in arts]
+    blind = [P['name'] for P, a, d in zip(G['plots'], arts, A) if not a.startswith('DRAWART tier=') or not d.get('leaf')]
+    shore = [(P['name'], {k: d.get(k) for k in ('clean', 'pad', 'footing', 'ink', 'gatePanel')}) for P, d in zip(G['plots'], A)]
+    S.row('DS_shores_clean', not blind and all(d.get('clean') == 'True' and all(d.get(k) == 'False' for k in
+                                                ('pad', 'footing', 'ink', 'gatePanel')) for d in A),
+          {'shore': shore, 'unread': blind}, unmeasured=bool(blind))
+    parts = ('leaf', 'winch', 'frame', 'edge', 'moor')
+    for P, a, d in zip(G['plots'], arts, A):
+        paths = [d.get(k) or '-' for k in parts]
+        missing = [p for p in paths if p.startswith('missing:')]
+        if P['look'] is None:
+            shown = [p for p in paths if any(L in p for L in DS_LOOKS)]
+            S.row('DS_timber_draws_one_look', not missing and not shown and d.get('tier') == 'Timber',
+                  {'looksShown': shown, 'missing': missing, 'art': a}, unmeasured=P['name'] in blind or d.get('winch') == '-')
+        else:
+            L = P['look']
+            S.row('DS_steel_%s_draws_its_look' % L, not missing and d.get('picked') == L and d.get('look') == L
+                  and d.get('tier') == 'Steel' and all(L in p for p in paths),
+                  {'notOfLook': [p for p in paths if L not in p], 'missing': missing, 'art': a},
+                  unmeasured=P['name'] in blind or d.get('winch') == '-')
+    S.row('DS_shore_floor_kept', floor0 == floor1, {'before': floor0, 'after': floor1}, unmeasured=not floor1)
+    S.row('DS_no_liquid_made_or_lost', wet0 == wet1 and all(v == 0 for v in wet1),
+          {'trenchCells': len(wet1), 'wetBefore': sum(1 for v in wet0 if v), 'wetAfter': sum(1 for v in wet1 if v),
+           'want': 'every trench square dry before and after (no source, no fill)'},
+          unmeasured=None in wet0 + wet1 or not wet1)
+    errs = [e for e in tap.since() if str(e.get('Level', '')).lower() in ('error', 'exception')]
+    S.row('DS_no_new_error_line', not errs,
+          {'errors': [str(e.get('Message', ''))[:160] for e in errs[:5]], 'count': len(errs), 'lostEntries': tap.lost},
+          unmeasured=tap.lost > 0)
+
+
 def _vacuous(v):
     """A read that cannot carry a verdict: nothing, a REFUSED reply, or every field empty/zero. Its row is UNMEASURED."""
     if v is None or (isinstance(v, str) and (not v.strip() or 'REFUSED' in v)):
@@ -3782,13 +3920,15 @@ scene_faucet_drink = _run('scene_faucet_drink', lambda S: _garden(S, nets='F', c
 scene_geyser_tub = _run('scene_geyser_tub', _geyser_tub)
 scene_coating_wash = _run('scene_coating_wash', _coating_wash)
 scene_reel_deployed = _run('scene_reel_deployed', _reel_deployed)
+scene_drawbridge_shores = _run('scene_drawbridge_shores', _drawbridge_shores)
 STAGE3_SCENES = {f.__name__: f for f in (scene_fill_front, scene_one_surface, scene_source_pays, scene_pawn_height,
                  scene_hose_look, scene_trench_cover, scene_ice, scene_moat_raid, scene_moat_walkers,
                  scene_trench_cover_pawns, scene_islands_walker, scene_toss_flame, scene_wetting,
                  scene_fetch_fallen, scene_islands, scene_walk_moat_season, scene_pit_trap_raid, scene_garden,
                  scene_geyser_tub, scene_coating_wash, scene_walk_reload, scene_walk_switch,
                  scene_walk_second_order, scene_source_draws, scene_source_refills, scene_lake_endless,
-                 scene_sprinkler_pump, scene_faucet_drink, scene_one_network, scene_reel_deployed)}
+                 scene_sprinkler_pump, scene_faucet_drink, scene_one_network, scene_reel_deployed,
+                 scene_drawbridge_shores)}
 
 
 def _hole_prison_stage(B, snapshot, reload_snapshot, receipt, save_mid=None, load_mid=None):

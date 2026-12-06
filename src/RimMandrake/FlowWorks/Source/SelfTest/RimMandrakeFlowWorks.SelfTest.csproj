@@ -121,6 +121,7 @@
     <Compile Include="CoverFloorSurveyChecks.cs" />
     <Compile Include="..\RM_DrawbridgeMath.cs" />
     <Compile Include="DrawbridgeChecks.cs" />
+    <Compile Include="DrawbridgeLookChecks.cs" />
     <Compile Include="..\Machinery\RM_LineCrossingMath.cs" />
     <Compile Include="LineCrossingChecks.cs" />
     <Compile Include="..\Machinery\RM_LineDigBreakMath.cs" />

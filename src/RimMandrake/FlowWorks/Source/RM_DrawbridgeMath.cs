@@ -575,12 +575,14 @@ namespace RimMandrake.FlowWorks
 
 	/// <summary>
 	/// DRAWBRIDGE_LOOKS_WIRE_PICTURES_IN_WINGS: the texPath candidates of every drawbridge picture, best first, for a material
-	/// (Timber/Steel) and a look (Scrapper/Industrial/Modern/Futuristic; null = no looks loaded). DRAWBRIDGE_LOOKS_FIX_HIS_PICKS_OUTRANK
-	/// (owner by card 2026-10-22, "Material picks win": a Timber drawbridge always shows your Timber picture; looks only restyle
-	/// pipes and machinery): the MATERIAL's picture wins; a part the material has no picture for falls back to the look's
-	/// picture (today only the timber gate shut). Names follow the installed art (bridge_art_redraw, 2026-10-21): material files are &lt;part&gt;_&lt;M&gt;[_&lt;view&gt;], look
-	/// files &lt;part&gt;_&lt;view|state&gt;_&lt;Look&gt; (the winch keeps its material in the look name, as its drive differs). Pure:
-	/// the game reads the first candidate that exists (RM_DrawbridgeArt); selftest_flowworks_drawbridge_art.py checks them on disk.
+	/// (Timber/Steel) and a look (Scrapper/Industrial/Modern/Futuristic; null = no looks loaded). 0.2.0 bar
+	/// drawbridge_clean_shores_and_looks (owner: "All option A's shown for each 4 styles approved and preferred"; README "The
+	/// steel drawbridge draws its look"), which replaces the 2026-10-22 card "Material picks win": a STEEL drawbridge's chosen
+	/// look wins, its material's picture stands in where the look has none; a TIMBER drawbridge has its one timber look and no
+	/// chooser, so it asks only its material's pictures. Names follow the installed art (bridge_art_redraw, 2026-10-21): material
+	/// files are &lt;part&gt;_&lt;M&gt;[_&lt;view&gt;], look files &lt;part&gt;_&lt;view|state&gt;_&lt;Look&gt; (the winch keeps its material in the look
+	/// name, as its drive differs). Pure: the game reads the first candidate that exists (RM_DrawbridgeArt);
+	/// selftest_flowworks_drawbridge_art.py checks them on disk.
 	/// </summary>
 	public static class DrawbridgeArtPaths
 	{
@@ -595,34 +597,62 @@ namespace RimMandrake.FlowWorks
 			return t == SuspensionTier.Steel ? "Steel" : "Timber";
 		}
 
-		private static string[] LookThenMaterial(string look, string lookPath, string materialPath)
+		/// <summary>The look a drawbridge of this material draws in, given its bridge's look: a steel drawbridge its chosen look,
+		/// a timber one none (its one timber look; it offers no chooser, RM_SuspensionMath.OffersLookChoice).</summary>
+		public static string LookFor(SuspensionTier t, string look)
 		{
-			return look == null ? new[] { materialPath } : new[] { materialPath, lookPath };
+			return t == SuspensionTier.Steel ? look : null;
+		}
+
+		private static string[] LookThenMaterial(SuspensionTier t, string look, string lookPath, string materialPath)
+		{
+			look = LookFor(t, look);
+			return look == null ? new[] { materialPath } : new[] { lookPath, materialPath };
 		}
 
 		/// <summary>The raised leaf, one view (Face, Underside, Edge); a single picture.</summary>
 		public static string[] LeafUp(SuspensionTier t, string look, string view)
 		{
-			return LookThenMaterial(look, Dir + "RM_DrawbridgeLeafUp_" + view + "_" + look, Dir + "RM_DrawbridgeLeafUp_" + Material(t) + "_" + view);
+			return LookThenMaterial(t, look, Dir + "RM_DrawbridgeLeafUp_" + view + "_" + look, Dir + "RM_DrawbridgeLeafUp_" + Material(t) + "_" + view);
 		}
 
 		/// <summary>The art planks beside the hinge; a single picture.</summary>
 		public static string[] Planks(SuspensionTier t, string look)
 		{
-			return LookThenMaterial(look, Dir + "RM_DrawbridgePlanks_" + look, Dir + "RM_DrawbridgePlanks_" + Material(t));
+			return LookThenMaterial(t, look, Dir + "RM_DrawbridgePlanks_" + look, Dir + "RM_DrawbridgePlanks_" + Material(t));
 		}
 
 		/// <summary>The winch house; a Graphic_Multi base path (_south/_east/_north).</summary>
 		public static string[] Winch(SuspensionTier t, string look)
 		{
-			return LookThenMaterial(look, Dir + "RM_DrawbridgeWinch_" + Material(t) + "_" + look, Dir + "RM_DrawbridgeWinch_" + Material(t));
+			string[] c = LookThenMaterial(t, look, Dir + "RM_DrawbridgeWinch_" + Material(t) + "_" + look, Dir + "RM_DrawbridgeWinch_" + Material(t));
+			if (c.Length == 1 || t != SuspensionTier.Steel)
+			{
+				return c;
+			}
+			// a look with no steel winch of its own hauls with rope: the Scrapper look (README L385, "The Scrapper look hauls with
+			// rope"; only RM_DrawbridgeWinch_Timber_Scrapper is installed)
+			return new[] { c[0], Dir + "RM_DrawbridgeWinch_Timber_" + look, c[1] };
 		}
 
 		/// <summary>The gate leaf shut or open; a base path with _south (face-on; north reuses it) and _east (edge-on).</summary>
 		public static string[] Gate(SuspensionTier t, string look, bool open)
 		{
 			string state = open ? "Open" : "Closed";
-			return LookThenMaterial(look, Dir + "RM_DrawbridgeGate_" + state + "_" + look, Dir + "RM_DrawbridgeGate_" + Material(t) + "_" + state);
+			return LookThenMaterial(t, look, Dir + "RM_DrawbridgeGate_" + state + "_" + look, Dir + "RM_DrawbridgeGate_" + Material(t) + "_" + state);
+		}
+
+		/// <summary>Which shore layers a drawbridge prints: the hinge bank's threshold pad, the far bank's footing and its dark
+		/// outline (Ink), and the gate square's panel.</summary>
+		public struct ShoreLayers
+		{
+			public bool Pad, Footing, Ink, GatePanel;
+		}
+
+		public static ShoreLayers ShoreLayersFor(bool cleanShores)
+		{
+			// on (the default): the player's own floor shows on both shores (README "The timber drawbridge draws clean shores")
+			return new ShoreLayers { Pad = !cleanShores, Footing = !cleanShores, Ink = !cleanShores, GatePanel = !cleanShores };
 		}
 
 		/// <summary>The gate's facing file for a door rotation: a door in an east-west wall turns North and shows its face
@@ -654,6 +684,8 @@ namespace RimMandrake.FlowWorks
 		{
 			public Cut PostLeft, PostRight, PostEdge, Beam, BeamTop, Pad, Moor;
 			public float BeamDrop, BeamDepth, MoorW, MoorH, PadTurn;
+			/// <summary>The posts' drawn height over PostH (1 = the 300 px of the material pictures).</summary>
+			public float PostScale;
 		}
 
 		/// <summary>The scale the open gate picture is drawn at in the frame: its 300 px stand PostH tall.</summary>
@@ -662,18 +694,49 @@ namespace RimMandrake.FlowWorks
 		/// <summary>One repeat of the lintel (126 px of the picture).</summary>
 		public const float BeamUnit = 126f / 256f * GateScale;
 
+		/// <summary>The top row (px of 384) of a look's open-gate post, measured from the installed RM_DrawbridgeGate_Open_&lt;L&gt;_south
+		/// (first row with alpha &gt; 16 in columns 11..66, 2026-12-05); the material pictures' posts top out at 74/77, under the 72 cut.</summary>
+		public static float PostTopPx(string look)
+		{
+			switch (look)
+			{
+				case "Scrapper": return 53f;
+				case "Industrial": return 66f;
+				case "Modern": return 48f;
+				case "Futuristic": return 70f;
+				default: return 72f;
+			}
+		}
+
 		public static readonly Cut Footing = new Cut("Things/Building/FlowWorks/SuspensionBridge/RM_SuspensionAnchor_Steel_north", 256, 256, 60, 120, 190, 190);
 
 		public static FrameArt Frame(SuspensionTier t)
 		{
+			return Frame(t, null);
+		}
+
+		/// <summary>The frame of a drawbridge of this material in its bridge's look: a steel drawbridge in a look cuts its posts,
+		/// lintel and edge from that look's open gate and its pegs from that look's anchor (README L385, "draws that look's leaf,
+		/// winch, frame and pegs"); a timber one (or no look loaded) from the material's pictures.</summary>
+		public static FrameArt Frame(SuspensionTier t, string look)
+		{
 			bool steel = t == SuspensionTier.Steel;
+			look = LookFor(t, look);
 			string face = Dir + "RM_DrawbridgeGate_" + Material(t) + "_Open_south", edge = Dir + "RM_DrawbridgeGate_" + Material(t) + "_Open_east";
 			const string susp = "Things/Building/FlowWorks/SuspensionBridge/";
 			float beam1 = steel ? 122 : 150;
-			return new FrameArt
+			// the posts' cut: from row 72 of the material pictures (their posts top out at 74/77) or from a look's taller post top
+			float top = 72f;
+			if (look != null)
 			{
-				PostLeft = new Cut(face, 256, 384, 11, 72, 66, 372),
-				PostRight = new Cut(face, 256, 384, 189, 72, 244, 372),
+				face = Dir + "RM_DrawbridgeGate_Open_" + look + "_south";
+				edge = Dir + "RM_DrawbridgeGate_Open_" + look + "_east";
+				top = PostTopPx(look) < 72f ? PostTopPx(look) : 72f;
+			}
+			FrameArt art = new FrameArt
+			{
+				PostLeft = new Cut(face, 256, 384, 11, top, 66, 372),
+				PostRight = new Cut(face, 256, 384, 189, top, 244, 372),
 				PostEdge = new Cut(edge, 256, 384, 94, 10, 162, 374),
 				Beam = new Cut(face, 256, 384, 64, 84, 190, beam1),
 				BeamTop = new Cut(face, 256, 384, 64, steel ? 86 : 88, 190, steel ? 120 : 112),
@@ -686,7 +749,18 @@ namespace RimMandrake.FlowWorks
 					: new Cut(susp + "RM_SuspensionAnchor_Timber_north", 256, 256, 54, 104, 108, 190),
 				MoorW = steel ? 0.225f : 0.21f,
 				MoorH = steel ? 0.42f : 0.335f,
+				// the material posts' 300 px (72..372) stand PostH; a taller look post is drawn whole at the same px scale
+				PostScale = (372f - top) / 300f,
 			};
+			if (look != null)
+			{
+				// the look's pegs: its anchor post, the timber peg cut (each look's post fills that cut, measured 0.60..0.67 of
+				// its width against the timber picture's 0.64), at the timber peg's size
+				art.Moor = new Cut("RimMandrake/FlowWorks/SuspensionBridge/" + look + "/RM_SuspensionAnchor_Timber_north", 256, 256, 54, 104, 108, 190);
+				art.MoorW = 0.21f;
+				art.MoorH = 0.335f;
+			}
+			return art;
 		}
 
 		/// <summary>The gate square's panel: half a lane of the shut gate's planks face on; a lane of the gate's edge side on.</summary>
@@ -1037,6 +1111,46 @@ namespace RimMandrake.FlowWorks
 				return lane == -1 || lane == width;
 			}
 			return (index == h - 1 || index == h + 1) && lane >= 0 && lane < width;
+		}
+
+		/// <summary>One leaf a drawbridge gate might belong to (RM_Drawbridges.LeafOfGate), in the map's bridge order. Behind: the
+		/// gate stands on this leaf's gate square (a lane of the bridge, one bank square behind the hinge anchor). Beside: it
+		/// stands cardinally beside one of the leaf's hinge anchors (the old adjacency link).</summary>
+		public struct GateCandidate
+		{
+			public bool Behind;
+			public bool Beside;
+		}
+
+		/// <summary>The candidate a gate at (lane, index) of this leaf's bridge makes.</summary>
+		public static GateCandidate GateCandidateAt(LeafSpan l, int width, int lane, int index)
+		{
+			return new GateCandidate
+			{
+				Behind = lane >= 0 && lane < width && index == GateIndex(l),
+				Beside = BesideHinge(l, width, lane, index),
+			};
+		}
+
+		/// <summary>The leaf a gate reads (its art and its passage), or -1.</summary>
+		public static int PickGateLeaf(IList<GateCandidate> leaves)
+		{
+			for (int i = 0; i < leaves.Count; i++)
+			{
+				if (leaves[i].Behind)
+				{
+					return i;
+				}
+			}
+			// a gate on no leaf's gate square (built before the one drag) keeps the old adjacency link
+			for (int i = 0; i < leaves.Count; i++)
+			{
+				if (leaves[i].Beside)
+				{
+					return i;
+				}
+			}
+			return -1;
 		}
 
 		/// <summary>Q/E (the placing rotation) picks the winch side: north/east = the clockwise side, south/west = the other.</summary>

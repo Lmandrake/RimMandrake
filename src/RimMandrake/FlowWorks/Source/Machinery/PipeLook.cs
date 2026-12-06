@@ -505,7 +505,15 @@ namespace RimMandrake.FlowWorks.Machinery
     [HarmonyPatch(typeof(Designator_Build), nameof(Designator_Build.ProcessInput))]
     internal static class Patch_Pipe_DesignatorBuild_ProcessInput
     {
-        private static void Postfix(Designator_Build __instance) => PipeStyleIndex.core?.ProcessInputPostfix(__instance, 0x5E1E72);
+        private static void Postfix(Designator_Build __instance)
+        {
+            // the rope and the timber bridge's build buttons open no look menu: they have their one look (OffersLookChoice)
+            if (__instance is Pits.Designator_SuspensionBridge b && !RM_SuspensionMath.OffersLookChoice(b.Tier))
+            {
+                return;
+            }
+            PipeStyleIndex.core?.ProcessInputPostfix(__instance, 0x5E1E72);
+        }
     }
 
     [PatchFeature("Universal pipe: look picker")]

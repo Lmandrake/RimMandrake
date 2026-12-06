@@ -250,6 +250,36 @@ namespace RimMandrake.FlowWorks.Pits
 				+ " standing=" + standing + "/" + squares;
 		}
 
+		/// <summary>"x,z" (a square of a drawbridge): what its own art code draws now, through the calls the print and the draw make
+		/// (LookOf, DrawbridgeArtPaths.Frame and ShoreLayersFor with the Mod Setting, LeafUp, the winch house's own Graphic). For
+		/// sc_drawbridge_shores (bar drawbridge_clean_shores_and_looks). A part's picture reads its path, "missing:path" when no
+		/// such texture is installed, "-" when there is none. → "DRAWART tier=T look=L|- picked=L|- clean=b pad=b footing=b
+		/// ink=b gatePanel=b leaf=P winch=P frame=P edge=P moor=P"; "DRAWART none" off a drawbridge.</summary>
+		public static string ProofArt(string arg)
+		{
+			Map map = Find.CurrentMap;
+			if (map == null || !Cell(arg, out IntVec3 c))
+			{
+				return "REFUSED: arg must be x,z on the current map";
+			}
+			SuspensionBridgeRecord r = c.InBounds(map) ? RM_MapComponent_SuspensionBridges.Of(map)?.RecordAt(c) : null;
+			if (r == null || !r.IsDrawbridge)
+			{
+				return "DRAWART none";
+			}
+			string look = RM_DrawbridgeArt.LookOf(r);
+			DrawbridgeArtPaths.FrameArt art = DrawbridgeArtPaths.Frame(r.tier, look);
+			DrawbridgeArtPaths.ShoreLayers shore = DrawbridgeArtPaths.ShoreLayersFor(RM_DrawbridgeSettings.cleanShores);
+			string Has(string p) => p == null ? "-" : RM_DrawbridgeArt.MatOrNull(p) != null ? p : "missing:" + p;
+			RM_DrawbridgeArt.LeafUp(r.tier, look, RM_DrawbridgeArt.LeafView.Face, out string leaf);
+			Building_DrawbridgeWinch w = r.leaves.Select(l => l.winch).FirstOrDefault(x => x != null && x.Spawned);
+			string winch = w?.Graphic?.path;
+			return "DRAWART tier=" + r.tier + " look=" + (look ?? "-") + " picked=" + (r.look ?? "-") + " clean=" + RM_DrawbridgeSettings.cleanShores
+				+ " pad=" + shore.Pad + " footing=" + shore.Footing + " ink=" + shore.Ink + " gatePanel=" + shore.GatePanel
+				+ " leaf=" + (leaf ?? "-") + " winch=" + (winch ?? "-") + " frame=" + Has(art.PostLeft.Path) + " edge=" + Has(art.PostEdge.Path)
+				+ " moor=" + Has(art.Moor.Path);
+		}
+
 		/// <summary>"x,z;raise|lower[;instant]": RM_Drawbridges.DevSetTarget. 'instant' (staging only, never a claim) also sets
 		/// the progress to the target and runs what one drive step runs there: the production Tip (once per raise), Apply and
 		/// Fall. → "DEVSET target=raised|lowered progress=N"</summary>

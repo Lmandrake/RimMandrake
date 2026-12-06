@@ -1130,7 +1130,8 @@ namespace RimMandrake.FlowWorks.Pits
 			Map map = parent.Map;
 			SuspensionBridgeRecord r = map == null || parent.Faction != Faction.OfPlayer ? null
 				: RM_MapComponent_SuspensionBridges.Of(map)?.RecordAt(parent.Position);
-			if (r == null || !RM_SuspensionLooks.StyledDefs.Contains(parent.def.defName))
+			// the rope and the timber bridge have their one look (RM_SuspensionMath.OffersLookChoice)
+			if (r == null || !RM_SuspensionLooks.StyledDefs.Contains(parent.def.defName) || !RM_SuspensionMath.OffersLookChoice(r.tier))
 			{
 				yield break;
 			}

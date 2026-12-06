@@ -747,7 +747,10 @@ namespace RimMandrake.FlowWorks.Pits
 			}
 		}
 
-		/// <summary>Phase 6 (R7): the leaf a gate stands at: the gate is cardinally beside one of the leaf's hinge anchors.</summary>
+		/// <summary>Phase 6 (R7): the leaf a gate stands at. A gate on a leaf's own gate square (one bank square behind its hinge
+		/// anchor, where the drag plans it) reads that leaf before any leaf whose hinge anchor it merely stands beside, so a gate
+		/// between two parallel drawbridges reads its own (RM_DrawbridgePackageMath.PickGateLeaf); a gate built off the gate
+		/// square keeps the old adjacency link.</summary>
 		public static bool LeafOfGate(Building gate, out SuspensionBridgeRecord rec, out DrawbridgeLeaf leaf)
 		{
 			rec = null;
@@ -757,26 +760,32 @@ namespace RimMandrake.FlowWorks.Pits
 			{
 				return false;
 			}
+			List<RM_DrawbridgePackageMath.GateCandidate> cands = new List<RM_DrawbridgePackageMath.GateCandidate>();
+			List<SuspensionBridgeRecord> recs = new List<SuspensionBridgeRecord>();
+			List<DrawbridgeLeaf> leaves = new List<DrawbridgeLeaf>();
 			foreach (SuspensionBridgeRecord r in comp.Bridges)
 			{
 				if (!r.IsDrawbridge)
 				{
 					continue;
 				}
+				IntVec3 d = gate.Position - r.origin, f = r.dir.FacingCell, s = r.Side;
+				int along = d.x * f.x + d.z * f.z, across = d.x * s.x + d.z * s.z;
 				foreach (DrawbridgeLeaf l in r.leaves)
 				{
-					for (int lane = 0; lane < r.width; lane++)
-					{
-						if (gate.Position.AdjacentToCardinal(r.Cell(lane, HingeIndex(l))))
-						{
-							rec = r;
-							leaf = l;
-							return true;
-						}
-					}
+					cands.Add(RM_DrawbridgePackageMath.GateCandidateAt(l.Span, r.width, across, along));
+					recs.Add(r);
+					leaves.Add(l);
 				}
 			}
-			return false;
+			int pick = RM_DrawbridgePackageMath.PickGateLeaf(cands);
+			if (pick < 0)
+			{
+				return false;
+			}
+			rec = recs[pick];
+			leaf = leaves[pick];
+			return true;
 		}
 
 		/// <summary>The leaf (and its bridge) a winch house works, or false.</summary>

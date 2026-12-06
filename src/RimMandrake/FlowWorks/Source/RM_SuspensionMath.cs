@@ -51,6 +51,15 @@ namespace RimMandrake.FlowWorks
 	/// </summary>
 	public static class RM_SuspensionMath
 	{
+		/// <summary>Whether a bridge of this material offers Choose style (its built gizmo and its build button's look menu). The
+		/// rope and the timber bridge have their one look (owner, 0.2.0 bar drawbridge_clean_shores_and_looks, README "The timber
+		/// bridge has no look choice": "You don't need styles for wooden bridges: you don't have them for ropes, don't need them
+		/// for wooden either."); steel and heavy keep the four looks.</summary>
+		public static bool OffersLookChoice(SuspensionTier t)
+		{
+			return t == SuspensionTier.Steel || t == SuspensionTier.Heavy;
+		}
+
 		/// <summary>Widest drawbridge, timber or steel: 4, the widest plain bridge (DRAWBRIDGE_WIDEN_FOUR_LANES_TO_MATCH, owner card
 		/// 2026-10-25 "Should drawbridges stay at most 3 wide? → Allow 4 wide"; was 1 to 3).</summary>
 		public const int DrawbridgeMaxWidth = 4;

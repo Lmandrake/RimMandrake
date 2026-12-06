@@ -1,9 +1,14 @@
 """DRAWBRIDGE_LOOKS_WIRE_PICTURES_IN_WINGS: every drawbridge picture the code can ask for resolves to an installed PNG
 (no magenta, no silent stand-in) for every material x look, through the same candidate order the game uses
-(Source/RM_DrawbridgeMath.cs DrawbridgeArtPaths: the material's picture, else the look's;
-DRAWBRIDGE_LOOKS_FIX_HIS_PICKS_OUTRANK, owner by card 2026-10-22 "Material picks win"). Multi pictures need their
-facing files: winch _south/_east/_north, gate _south/_east (north reuses south). Also: every Drawbridge/ texPath a def
-names exists, and the laid raid plank's two pieces exist.
+(Source/RM_DrawbridgeMath.cs DrawbridgeArtPaths; 0.2.0 bar drawbridge_clean_shores_and_looks, which replaces the card of
+2026-10-22 "Material picks win": a STEEL drawbridge asks its look's picture first, the material's as stand-in, and its winch
+the look's rope winch before the material's (the Scrapper look hauls with rope); a TIMBER drawbridge asks only its
+material's pictures, whatever look its record carries). Multi pictures need their facing files: winch _south/_east/_north,
+gate _south/_east (north reuses south). A steel drawbridge in each look must resolve to that look's OWN picture for every
+part, its frame (the look's open gate, both facings) and its pegs (the look's anchor) included ("the art resolver returns
+each look's own installed picture", README "The steel drawbridge draws its look"); each look's post top
+(DrawbridgeArtPaths.PostTopPx) is re-measured from the installed picture. Also: every Drawbridge/ texPath a def names
+exists, and the laid raid plank's two pieces exist.
 
 Nothing is owed now: the shut Timber gate and the Scrapper shut gate were installed 2026-10-22 (owner card, drafts A-D). A newly missing picture FAILS.
 
@@ -38,26 +43,58 @@ CS_FORMULAS = [
     'Dir + "RM_DrawbridgePlanks_" + look, Dir + "RM_DrawbridgePlanks_" + Material(t)',
     'Dir + "RM_DrawbridgeWinch_" + Material(t) + "_" + look, Dir + "RM_DrawbridgeWinch_" + Material(t)',
     'Dir + "RM_DrawbridgeGate_" + state + "_" + look, Dir + "RM_DrawbridgeGate_" + Material(t) + "_" + state',
-    'return look == null ? new[] { materialPath } : new[] { materialPath, lookPath };',
+    'return look == null ? new[] { materialPath } : new[] { lookPath, materialPath };',
+    'return t == SuspensionTier.Steel ? look : null;',
+    'return new[] { c[0], Dir + "RM_DrawbridgeWinch_Timber_" + look, c[1] };',
+    'face = Dir + "RM_DrawbridgeGate_Open_" + look + "_south";',
+    'edge = Dir + "RM_DrawbridgeGate_Open_" + look + "_east";',
+    'art.Moor = new Cut("RimMandrake/FlowWorks/SuspensionBridge/" + look + "/RM_SuspensionAnchor_Timber_north", 256, 256, 54, 104, 108, 190);',
     'public const string RaidPlankLaid = Dir + "RM_RaidPlank_Laid";',
     'public const string RaidPlankLaidEnd = Dir + "RM_RaidPlank_LaidEnd";',
 ]
 
 
-def cands(look, look_path, mat_path):
-    return [mat_path] if look is None else [mat_path, look_path]
+def look_for(m, look):
+    return look if m == "Steel" else None
+
+
+def cands(m, look, look_path, mat_path):
+    return [mat_path] if look_for(m, look) is None else [look_path, mat_path]
 
 
 def parts(m, look):
     """(part, candidate base paths, facing suffixes every candidate must have to count)."""
     out = []
     for v in VIEWS:
-        out.append(("LeafUp_" + v, cands(look, DIR + "RM_DrawbridgeLeafUp_" + v + "_" + str(look), DIR + "RM_DrawbridgeLeafUp_" + m + "_" + v), [""]))
-    out.append(("Planks", cands(look, DIR + "RM_DrawbridgePlanks_" + str(look), DIR + "RM_DrawbridgePlanks_" + m), [""]))
-    out.append(("Winch", cands(look, DIR + "RM_DrawbridgeWinch_" + m + "_" + str(look), DIR + "RM_DrawbridgeWinch_" + m), ["_south", "_east", "_north"]))
+        out.append(("LeafUp_" + v, cands(m, look, DIR + "RM_DrawbridgeLeafUp_" + v + "_" + str(look), DIR + "RM_DrawbridgeLeafUp_" + m + "_" + v), [""]))
+    out.append(("Planks", cands(m, look, DIR + "RM_DrawbridgePlanks_" + str(look), DIR + "RM_DrawbridgePlanks_" + m), [""]))
+    w = cands(m, look, DIR + "RM_DrawbridgeWinch_" + m + "_" + str(look), DIR + "RM_DrawbridgeWinch_" + m)
+    if len(w) == 2:
+        w = [w[0], DIR + "RM_DrawbridgeWinch_Timber_" + look, w[1]]
+    out.append(("Winch", w, ["_south", "_east", "_north"]))
     for state in ("Closed", "Open"):
-        out.append(("Gate" + state, cands(look, DIR + "RM_DrawbridgeGate_" + state + "_" + str(look), DIR + "RM_DrawbridgeGate_" + m + "_" + state), ["_south", "_east"]))
+        out.append(("Gate" + state, cands(m, look, DIR + "RM_DrawbridgeGate_" + state + "_" + str(look), DIR + "RM_DrawbridgeGate_" + m + "_" + state), ["_south", "_east"]))
+    if look_for(m, look) is not None:
+        out.append(("FrameFace", [DIR + "RM_DrawbridgeGate_Open_" + look], ["_south", "_east"]))
+        out.append(("Pegs", ["RimMandrake/FlowWorks/SuspensionBridge/" + look + "/RM_SuspensionAnchor_Timber_north"], [""]))
     return out
+
+
+def post_top_px(tex, look):
+    """First row with alpha > 16 in columns 11..66 of the look's open gate (the left post's cut), or None."""
+    try:
+        from PIL import Image
+    except ImportError:
+        return None
+    path = os.path.join(tex, DIR + "RM_DrawbridgeGate_Open_" + look + "_south.png")
+    if not os.path.isfile(path):
+        return None
+    im = Image.open(path).convert("RGBA")
+    a = im.getchannel("A")
+    for y in range(im.height):
+        if any(a.getpixel((x, y)) > 16 for x in range(11, 66)):
+            return y
+    return None
 
 
 def exists(tex, path):
@@ -87,9 +124,20 @@ def run(tex):
                     fails.append("no picture for %s %s %s (candidates %s)" % (part, m, look, cs))
                 elif hit is not None and key in OWED:
                     fails.append("OWED picture now installed, drop it from OWED: %s -> %s" % (key, hit))
+                elif hit is not None and look_for(m, look) is not None and look not in hit:
+                    fails.append("steel %s %s resolves to a picture not of its look: %s" % (look, part, hit))
                 elif hit is not None and hit != cs[0]:
                     fallbacks += 1
                     lines.append("  fallback %-14s %-6s %-10s -> %s" % (part, m, look, hit.split("/")[-1]))
+    table = dict(re.findall(r'case "(\w+)": return (\d+)f;', src))
+    for look in LOOKS:
+        measured = post_top_px(tex, look)
+        if measured is None:
+            fails.append("post top of %s not measurable (picture or PIL missing)" % look)
+        elif str(measured) != table.get(look):
+            fails.append("PostTopPx(%s) = %s in the C#, measured %s" % (look, table.get(look), measured))
+        else:
+            lines.append("  post top %-10s measured %d px = PostTopPx" % (look, measured))
     for p in ("RM_RaidPlank_Laid", "RM_RaidPlank_LaidEnd", "RM_RaidPlank"):
         if not exists(tex, DIR + p):
             fails.append("raid plank picture missing: " + p)
@@ -125,7 +173,7 @@ def main():
         for f in fails:
             print("FAIL", f)
         return 1
-    print("ok: drawbridge art resolves for 2 materials x 5 looks (incl. none); %d fall back to the look picture; %d owed" % (fallbacks, len(OWED)))
+    print("ok: drawbridge art resolves for 2 materials x 5 looks (incl. none), each steel look to its own picture; %d fall back past the first candidate; %d owed" % (fallbacks, len(OWED)))
     return 0
 
 

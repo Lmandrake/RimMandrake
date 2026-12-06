@@ -181,6 +181,19 @@
   "rc": 1,
   "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
  },
+ "T_DRAWBRIDGE_LOOK_OFFLINE": {
+  "at": "2026-12-06T02:52:53Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only DrawbridgeLook*",
+  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "last": "can-fail: steel Scrapper LeafUp_Face asks Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeLeafUp_Steel_Face first",
+  "patch": "--- a/src/RimMandrake/FlowWorks/Source/RM_DrawbridgeMath.cs\n+++ b/src/RimMandrake/FlowWorks/Source/RM_DrawbridgeMath.cs\n@@ -607,7 +607,7 @@\n \t\tprivate static string[] LookThenMaterial(SuspensionTier t, string look, string lookPath, string materialPath)\n \t\t{\n \t\t\tlook = LookFor(t, look);\n-\t\t\treturn look == null ? new[] { materialPath } : new[] { lookPath, materialPath };\n+\t\t\treturn look == null ? new[] { materialPath } : new[] { materialPath, lookPath };\n \t\t}\n \n \t\t/// <summary>The raised leaf, one view (Face, Underside, Edge); a single picture.</summary>\n",
+  "patch_files": [
+   "src/RimMandrake/FlowWorks/Source/RM_DrawbridgeMath.cs"
+  ],
+  "patch_sha": "b52af23a32b95721",
+  "rc": 1,
+  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+ },
  "T_FETCH_FALLEN_OFFLINE": {
   "at": "2026-11-23T10:12:36Z",
   "command": "python3 src/RimMandrake/FlowWorks/selftest_stage3_owed.py --only fetch_fallen",
