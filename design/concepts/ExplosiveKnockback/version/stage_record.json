@@ -2,10 +2,10 @@
   "schema": 1,
   "mod": "ExplosiveKnockback",
   "version": "0.3.0",
-  "stage": "preflight",
-  "stage_label": "Preflight (Stage 2)",
-  "since": "2026-12-06T00:55:16-08:00",
-  "since_from": "next-version by BENCH",
+  "stage": "offline_build",
+  "stage_label": "Offline build (Stage 3)",
+  "since": "2026-12-06T03:05:09-08:00",
+  "since_from": "advance by CONDUCTOR",
   "at_door": false,
   "seeded": {
     "at": "2026-12-06T00:55:16-08:00",
@@ -31,6 +31,25 @@
       "confirmed": {
         "scope_answer": "OWNER:1796542557322476758"
       }
+    },
+    {
+      "from": "preflight",
+      "to": "offline_build",
+      "at": "2026-12-06T03:05:09-08:00",
+      "by": "CONDUCTOR",
+      "why": "the preflight of 0.3.0 routes all 12 remaining refusals to the offline build; the build goes to Gemini on his order of 12:05 AM PST 2026-12-06",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "owner_said": "per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS: the preflight of 0.3.0 routes all 12 remaining refusals to the offline build; the build goes to Gemini on his order of 12:05 AM PST 2026-12-06"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "preflight_record"
+      ]
     }
   ]
 }
