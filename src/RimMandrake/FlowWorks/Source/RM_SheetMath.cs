@@ -29,7 +29,7 @@ namespace RimMandrake.FlowWorks
 	/// </summary>
 	public static class RM_SheetMath
 	{
-		public const int KernelVersion = 2; // 2: D8 levelling, D10 ice tier (no v1 saves exist)
+		public const int KernelVersion = 3; // 2: D8 levelling, D10 ice tier (no v1 saves exist); 3: canal film (Source.Canal, Drunk exit, DrinkRem). Load reads 2 and 3
 
 		/// <summary>1 cm of liquid over one square (2 m²) = 20 L = 200 dL.</summary>
 		public const int DlPerCm = RM_Volume.UnitsPerLevel / RM_Volume.CentimetresPerNotch;
@@ -62,8 +62,11 @@ namespace RimMandrake.FlowWorks
 			Sink = 5,      // limitless natural water: takes all mobile water, disclosed as "joined the lake"
 		}
 
-		public enum Source : byte { Pump = 0, Rain = 1, Flood = 2, FillIn = 3, Gravity = 4 }
-		public const int SourceCount = 5;
+		/// <summary>Canal (0.2.0 canal_film_crops_drink): a filled canal topping up the thin film on the ground it reaches; the
+		/// engine debits the canal exactly what it credits (RM_FilmMath.TopUp).</summary>
+		public enum Source : byte { Pump = 0, Rain = 1, Flood = 2, FillIn = 3, Gravity = 4, Canal = 5 }
+		public const int SourceCount = 6;
+		private const int SourceCountV2 = 5; // a version-2 save holds the five sources before Canal
 
 		/// <summary>Ice (D10) is its own tier: the same dL, frozen in place. It is drawn as ice, neither flows, returns nor
 		/// soaks, and pauses the D3 crop timer; it thaws back to the depth tier its dL calls for.</summary>
@@ -120,7 +123,9 @@ namespace RimMandrake.FlowWorks
 			public readonly List<(int cell, int stand)> CropDrowning = new List<(int, int)>();
 			public readonly List<(int cell, Tier from, Tier to)> TierChanged = new List<(int, Tier, Tier)>();
 			public readonly List<(int cell, int dl)> Returned = new List<(int, int)>(); // credit these through the engine
-			public void Clear() { Soaked.Clear(); CropDrowning.Clear(); TierChanged.Clear(); Returned.Clear(); }
+			/// <summary>canal_film_crops_drink: what living plants drank this pulse, per cell (water only).</summary>
+			public readonly List<(int cell, int dl)> Drunk = new List<(int, int)>();
+			public void Clear() { Soaked.Clear(); CropDrowning.Clear(); TierChanged.Clear(); Returned.Clear(); Drunk.Clear(); }
 		}
 
 		/// <summary>The map's topology and rates as the engine sees it this pulse. NOT persisted by the kernel: the
@@ -134,6 +139,10 @@ namespace RimMandrake.FlowWorks
 			public readonly int[] SoakMilliDl;     // per pulse, by base-terrain class (0 on rock, floors, ice, mud, water)
 			public readonly int[] EvapMilliDl;     // per pulse, by temperature and roof (0 at or below 0 °C)
 			public readonly int[] TempDeciC;       // D10: outdoor/room temperature in tenths of °C (default 20 °C)
+			/// <summary>canal_film_crops_drink: what a living plant on the cell drinks per pulse, milli-dL (0 = no plant); only
+			/// <see cref="DrinkFluid"/> is drunk, never on ice.</summary>
+			public readonly int[] DrinkMilliDl;
+			public byte DrinkFluid;               // the fluid plants drink (water); 0 = none
 			public FluidRule[] Fluids = new FluidRule[256];
 
 			/// <summary>Stage 1 (§6 item 1): the engine's atomic credit for a Receiver: (cell, wanted dL, fluid) → dL it actually
@@ -145,7 +154,7 @@ namespace RimMandrake.FlowWorks
 				W = w; H = h;
 				int n = w * h;
 				Kinds = new Kind[n]; RoomDl = new int[n]; BodyFluid = new byte[n];
-				SoakMilliDl = new int[n]; EvapMilliDl = new int[n]; TempDeciC = new int[n];
+				SoakMilliDl = new int[n]; EvapMilliDl = new int[n]; TempDeciC = new int[n]; DrinkMilliDl = new int[n];
 				for (int c = 0; c < n; c++) TempDeciC[c] = 200;
 				for (int f = 1; f < 256; f++) Fluids[f] = new FluidRule { InfiltrationPermille = 1000, EvaporationPermille = 1000 };
 			}
@@ -156,7 +165,8 @@ namespace RimMandrake.FlowWorks
 				Array.Copy(Kinds, c.Kinds, Kinds.Length); Array.Copy(RoomDl, c.RoomDl, RoomDl.Length);
 				Array.Copy(BodyFluid, c.BodyFluid, BodyFluid.Length);
 				Array.Copy(SoakMilliDl, c.SoakMilliDl, SoakMilliDl.Length); Array.Copy(EvapMilliDl, c.EvapMilliDl, EvapMilliDl.Length);
-				Array.Copy(TempDeciC, c.TempDeciC, TempDeciC.Length);
+				Array.Copy(TempDeciC, c.TempDeciC, TempDeciC.Length); Array.Copy(DrinkMilliDl, c.DrinkMilliDl, DrinkMilliDl.Length);
+				c.DrinkFluid = DrinkFluid;
 				c.Fluids = (FluidRule[])Fluids.Clone();
 				c.Credit = Credit;
 				return c;
@@ -171,7 +181,7 @@ namespace RimMandrake.FlowWorks
 			public readonly int W, H;
 			public int[] Dl;            // sheet water per cell
 			public byte[] Fluid;        // 0 = dry
-			public int[] SoakRem, EvapRem; // milli-dL remainders
+			public int[] SoakRem, EvapRem, DrinkRem; // milli-dL remainders
 			public Tier[] Tiers;        // hysteresis state
 			public int[] Stand;         // D3: consecutive pulses at CropStandMinTier or above (saturates at kill+1)
 			public byte[] Calm;         // pulses without incident flux; >= SleepAfterPulses = asleep (skips flow only)
@@ -179,6 +189,7 @@ namespace RimMandrake.FlowWorks
 			public long Pulse;
 			public readonly long[] In = new long[SourceCount];
 			public long Returned, JoinedLake, Soaked, Evaporated, Burned, Purged;
+			public long Drunk; // canal_film_crops_drink: drunk by living plants (an exit, like Soaked)
 			internal readonly List<int> Occ = new List<int>(); // wet cells, ascending; rebuilt on load
 			internal readonly List<(int cell, Tier was)> Dried = new List<(int, Tier)>(); // reported by the next pulse; not saved (a dry cell has no picture to keep)
 			internal readonly Scratch Work = new Scratch(); // per-pulse working memory, reused (never saved, never part of the state)
@@ -187,13 +198,13 @@ namespace RimMandrake.FlowWorks
 			{
 				W = w; H = h; Salt = salt;
 				int n = w * h;
-				Dl = new int[n]; Fluid = new byte[n]; SoakRem = new int[n]; EvapRem = new int[n];
+				Dl = new int[n]; Fluid = new byte[n]; SoakRem = new int[n]; EvapRem = new int[n]; DrinkRem = new int[n];
 				Tiers = new Tier[n]; Stand = new int[n]; Calm = new byte[n];
 			}
 
 			public long TotalIn { get { long s = 0; for (int i = 0; i < SourceCount; i++) s += In[i]; return s; } }
 			public long Standing { get { long s = 0; foreach (int c in Occ) s += Dl[c]; return s; } }
-			public long TotalOut => Returned + JoinedLake + Soaked + Evaporated + Burned + Purged;
+			public long TotalOut => Returned + JoinedLake + Soaked + Evaporated + Burned + Purged + Drunk;
 			public int WetCount => Occ.Count;
 			public bool LedgerCloses => TotalIn == Standing + TotalOut;
 		}
@@ -248,7 +259,7 @@ namespace RimMandrake.FlowWorks
 		private static readonly int[] DX = { 0, 1, 0, -1 }; // N, E, S, W in RimWorld's (x, z): index = z * W + x
 		private static readonly int[] DZ = { 1, 0, -1, 0 };
 
-		private static int Neighbour(int w, int h, int cell, int d)
+		public static int Neighbour(int w, int h, int cell, int d)
 		{
 			int x = cell % w + DX[d], z = cell / w + DZ[d];
 			return x < 0 || z < 0 || x >= w || z >= h ? -1 : z * w + x;
@@ -626,6 +637,15 @@ namespace RimMandrake.FlowWorks
 					s.SoakRem[c] = (int)(acc % 1000);
 					if (take > 0) { s.Dl[c] -= take; s.Soaked += take; rep?.Soaked.Add((c, take, s.Fluid[c])); }
 				}
+				// canal_film_crops_drink: a living plant drinks its cell's water (film or standing), never ice or another liquid
+				long drinkRate = w.DrinkFluid != 0 && s.Fluid[c] == w.DrinkFluid && s.Tiers[c] != Tier.Ice ? w.DrinkMilliDl[c] : 0;
+				if (drinkRate > 0)
+				{
+					long acc = s.DrinkRem[c] + drinkRate;
+					int take = (int)Math.Min(acc / 1000, s.Dl[c]);
+					s.DrinkRem[c] = (int)(acc % 1000);
+					if (take > 0) { s.Dl[c] -= take; s.Drunk += take; rep?.Drunk.Add((c, take)); }
+				}
 				if (evapRate > 0)
 				{
 					long acc = s.EvapRem[c] + evapRate;
@@ -635,7 +655,7 @@ namespace RimMandrake.FlowWorks
 				}
 				// a loss lowers this cell: a sleeping neighbour still holding MOBILE water wakes (no stranded water);
 				// neighbours at or below retention stay asleep, so a settled puddle stays cheap
-				if (soakRate > 0 || evapRate > 0)
+				if (soakRate > 0 || evapRate > 0 || drinkRate > 0)
 					for (int d = 0; d < 4; d++)
 					{
 						int j = Neighbour(s.W, s.H, c, d);
@@ -817,7 +837,7 @@ namespace RimMandrake.FlowWorks
 				int c = s.Occ[i];
 				if (s.Dl[c] > 0) { s.Occ[k++] = c; continue; }
 				if (s.Tiers[c] != Tier.None) s.Dried.Add((c, s.Tiers[c]));
-				s.Fluid[c] = 0; s.SoakRem[c] = 0; s.EvapRem[c] = 0; s.Stand[c] = 0; s.Calm[c] = 0; s.Tiers[c] = Tier.None;
+				s.Fluid[c] = 0; s.SoakRem[c] = 0; s.EvapRem[c] = 0; s.DrinkRem[c] = 0; s.Stand[c] = 0; s.Calm[c] = 0; s.Tiers[c] = Tier.None;
 			}
 			s.Occ.RemoveRange(k, s.Occ.Count - k);
 		}
@@ -933,12 +953,13 @@ namespace RimMandrake.FlowWorks
 				bw.Write(KernelVersion); bw.Write(s.W); bw.Write(s.H); bw.Write(s.Salt); bw.Write(s.Pulse);
 				for (int i = 0; i < SourceCount; i++) bw.Write(s.In[i]);
 				bw.Write(s.Returned); bw.Write(s.JoinedLake); bw.Write(s.Soaked); bw.Write(s.Evaporated); bw.Write(s.Burned); bw.Write(s.Purged);
+				bw.Write(s.Drunk);
 				// sparse: only wet cells carry state (a dry cell's fields are all zero by Compact)
 				bw.Write(s.Occ.Count);
 				foreach (int c in s.Occ)
 				{
 					bw.Write(c); bw.Write(s.Dl[c]); bw.Write(s.Fluid[c]); bw.Write(s.SoakRem[c]); bw.Write(s.EvapRem[c]);
-					bw.Write((byte)s.Tiers[c]); bw.Write(s.Stand[c]); bw.Write(s.Calm[c]);
+					bw.Write((byte)s.Tiers[c]); bw.Write(s.Stand[c]); bw.Write(s.Calm[c]); bw.Write(s.DrinkRem[c]);
 				}
 				bw.Flush();
 				return ms.ToArray();
@@ -950,19 +971,22 @@ namespace RimMandrake.FlowWorks
 			using (var br = new BinaryReader(new MemoryStream(data)))
 			{
 				int ver = br.ReadInt32();
-				if (ver != KernelVersion) throw new InvalidDataException("sheet kernel version " + ver + ", this build reads " + KernelVersion);
+				if (ver != KernelVersion && ver != 2) throw new InvalidDataException("sheet kernel version " + ver + ", this build reads " + KernelVersion);
 				int w = br.ReadInt32(), h = br.ReadInt32();
 				var s = new State(w, h, br.ReadUInt32());
 				s.Pulse = br.ReadInt64();
-				for (int i = 0; i < SourceCount; i++) s.In[i] = br.ReadInt64();
+				int sources = ver == 2 ? SourceCountV2 : SourceCount;
+				for (int i = 0; i < sources; i++) s.In[i] = br.ReadInt64();
 				s.Returned = br.ReadInt64(); s.JoinedLake = br.ReadInt64(); s.Soaked = br.ReadInt64();
 				s.Evaporated = br.ReadInt64(); s.Burned = br.ReadInt64(); s.Purged = br.ReadInt64();
+				if (ver >= 3) s.Drunk = br.ReadInt64();
 				int nWet = br.ReadInt32();
 				for (int k = 0; k < nWet; k++)
 				{
 					int c = br.ReadInt32();
 					s.Dl[c] = br.ReadInt32(); s.Fluid[c] = br.ReadByte(); s.SoakRem[c] = br.ReadInt32(); s.EvapRem[c] = br.ReadInt32();
 					s.Tiers[c] = (Tier)br.ReadByte(); s.Stand[c] = br.ReadInt32(); s.Calm[c] = br.ReadByte();
+					if (ver >= 3) s.DrinkRem[c] = br.ReadInt32();
 					s.Occ.Add(c);
 				}
 				s.Occ.Sort();

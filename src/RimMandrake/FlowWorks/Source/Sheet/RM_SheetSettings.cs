@@ -32,6 +32,10 @@ namespace RimMandrake.FlowWorks.Sheet
 		public static bool irrigateEnabled = true;         // D3: soaked-in water irrigates (Explosive Growth soak, when loaded)
 		public static bool pawnEffectsEnabled = true;      // path cost + SoakingWet at sheet depth; drowning in deep standing water
 		public static bool putsOutFireEnabled = true;      // water sheets put out fire
+		// 0.2.0 canal_film_crops_drink: a filled canal keeps the ground it reaches damp (one thin film); crops drink it and the
+		// canal pays. Not behind sheetOverflowEnabled: wetting is not overflow. Off: no film, no drink, as in 0.1.0.
+		public static bool canalFilmEnabled = true;
+		public static float cropDrinkCmPerDay = 0.5f;      // a growing plant at full growth rate (FAO-56: reference ET0 is about 5 mm/day)
 
 		// all liquids (owner 2026-10-22: "Build for all flowworks liquids.")
 		public static bool otherLiquidsSpillEnabled = true; // every FlowWorks liquid spills, not only water (each by its FluidDef)
@@ -87,6 +91,8 @@ namespace RimMandrake.FlowWorks.Sheet
 			Scribe_Values.Look(ref irrigateEnabled, "sheetIrrigates", true);
 			Scribe_Values.Look(ref pawnEffectsEnabled, "sheetPawnEffects", true);
 			Scribe_Values.Look(ref putsOutFireEnabled, "sheetPutsOutFire", true);
+			Scribe_Values.Look(ref canalFilmEnabled, "sheetCanalFilm", true);
+			Scribe_Values.Look(ref cropDrinkCmPerDay, "sheetCropDrinkCmPerDay", 0.5f);
 			Scribe_Values.Look(ref otherLiquidsSpillEnabled, "sheetOtherLiquidsSpill", true);
 			Scribe_Values.Look(ref fuelSpillsBurnEnabled, "sheetFuelSpillsBurn", true);
 			Scribe_Values.Look(ref sheetCapCm, "sheetCapCm", 50);
@@ -146,6 +152,13 @@ namespace RimMandrake.FlowWorks.Sheet
 			list.CheckboxLabeled("  Pawns wade (slower, soaking wet) and can drown lying in deep water", ref pawnEffectsEnabled);
 			list.CheckboxLabeled("  Spilled water puts out fire", ref putsOutFireEnabled,
 				"Any spill that does not burn puts out a fire standing in it; spilled fuel never does.");
+			list.Label("Canal wetting (on whether or not channels overflow):");
+			list.CheckboxLabeled("  A filled canal keeps the ground beside it damp, and crops there drink from it", ref canalFilmEnabled,
+				"On: a canal of water at least half full keeps the ground two squares out damp (a part-filled one, the square "
+				+ "beside it), on ground that soaks in. The canal pays for every drop the ground soaks, dries or the plants drink. "
+				+ "Damp ground is not flooded: no wading, no drowning. Off: canals wet nothing.");
+			cropDrinkCmPerDay = Mathf.Round(list.SliderLabeled("A growing plant drinks: " + cropDrinkCmPerDay.ToString("0.0") + " cm a day",
+				cropDrinkCmPerDay, 0f, 2f, 0.5f, "At full growth; a resting plant drinks nothing. Taken from damp ground or standing water.") * 10f) / 10f;
 			list.Label("Tuning (the defaults are the shipped game; loss rates are first guesses, to be tuned):");
 			sheetCapCm = Mathf.RoundToInt(list.SliderLabeled("Deepest a sheet can stand: " + sheetCapCm + " cm", sheetCapCm, 5f, 100f, 0.5f,
 				"Only a walled yard gets this deep. Lowering it stops further filling; water already deeper stays and drains away."));

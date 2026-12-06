@@ -691,6 +691,7 @@ namespace RimMandrake.FlowWorks.Sheet
 		/// levelled the same pulse). Runs only while the depth engine is on (it applies on reload; a game loaded off dries standing water once, D7).</summary>
 		public void EnginePulse()
 		{
+			FilmPass(); // first: a dry map beside a filled canal gets its film too
 			if (state == null)
 			{
 				return;
@@ -739,6 +740,125 @@ namespace RimMandrake.FlowWorks.Sheet
 			perfAllocB += Math.Max(0, GC.GetTotalMemory(false) - mem0);
 			perfWetMax = Math.Max(perfWetMax, state.WetCount);
 		}
+
+		// ── canal film (0.2.0 bar canal_film_crops_drink): the canal wets the ground it reaches with the kernel's own thin
+		// film and pays for what the ground takes; living plants on wet ground drink (the kernel's Drunk exit) ──
+
+		private RM_FilmMath.Cause[] filmCause;
+		private readonly List<RM_FilmMath.Canal> filmCanals = new List<RM_FilmMath.Canal>();
+		private readonly List<int> filmCanalCells = new List<int>();
+		private readonly HashSet<int> filmSeen = new HashSet<int>();
+		private readonly List<int> drinkCells = new List<int>();
+
+		private void ClearDrink()
+		{
+			if (world == null)
+			{
+				drinkCells.Clear();
+				return;
+			}
+			foreach (int k in drinkCells)
+			{
+				world.DrinkMilliDl[k] = 0;
+			}
+			drinkCells.Clear();
+			world.DrinkFluid = 0;
+		}
+
+		/// <summary>One pulse of canal wetting and plant drink, before the kernel steps. Off (Mod Setting canalFilmEnabled):
+		/// no film, no drink, the 0.1.0 behaviour.</summary>
+		private void FilmPass()
+		{
+			if (!RM_SheetSettings.canalFilmEnabled || map == null)
+			{
+				ClearDrink();
+				return;
+			}
+			RM_MapComponent_Excavation e = Engine;
+			filmCanalCells.Clear();
+			if (e != null)
+			{
+				foreach (IntVec3 c in e.ExcavatedCells)
+				{
+					if (e.FluidAt(c) == Water && e.WaterDlAt(c) > 0)
+					{
+						filmCanalCells.Add(map.cellIndices.CellToIndex(c));
+					}
+				}
+				filmCanalCells.Sort(); // ExcavatedCells is a HashSet: sort for one order on every machine
+			}
+			if (filmCanalCells.Count == 0 && (state == null || state.WetCount == 0))
+			{
+				ClearDrink();
+				return;
+			}
+			Ensure();
+			byte water = Key(Water);
+			int W = state.W, H = state.H;
+			if (filmCause == null || filmCause.Length != W * H)
+			{
+				filmCause = new RM_FilmMath.Cause[W * H];
+			}
+			// classify the canal cells and the ground they can reach this pulse (kind, soak, temperature), as the kernel will
+			filmCanals.Clear();
+			filmSeen.Clear();
+			int r = RM_FilmMath.FullReachSquares;
+			foreach (int k in filmCanalCells)
+			{
+				IntVec3 c = map.cellIndices.IndexToCell(k);
+				filmCanals.Add(new RM_FilmMath.Canal { Cell = k, WaterDl = e.WaterDlAt(c), CapDl = e.DepthAt(c) * (long)RM_LevelSolve.U, Fluid = water });
+				int x = k % W, z = k / W;
+				for (int dz = -r; dz <= r; dz++)
+				{
+					for (int dx = -r; dx <= r; dx++)
+					{
+						int nx = x + dx, nz = z + dz;
+						if (Math.Abs(dx) + Math.Abs(dz) > r || nx < 0 || nz < 0 || nx >= W || nz >= H)
+						{
+							continue;
+						}
+						int n = nz * W + nx;
+						if (filmSeen.Add(n))
+						{
+							ClassifyCell(n);
+						}
+					}
+				}
+			}
+			if (filmCanals.Count > 0)
+			{
+				int pulseTicks = RimMandrakeFlowWorksSettings.PulseIntervalTicks;
+				float rainRate = map.weatherManager != null ? map.weatherManager.RainRate : 0f;
+				int rain = RM_FilmMath.RainDlPerPulse(rainRate, pulseTicks);
+				RM_FilmMath.Wet(state, world, prm, filmCanals, water, rain,
+					k => map.roofGrid.Roofed(map.cellIndices.IndexToCell(k)),
+					(k, want) => (int)e.TryTakeDl(map.cellIndices.IndexToCell(k), want, out _),
+					filmCause);
+			}
+			// plant drink: every living plant on wet ground drinks water at its growth rate (the kernel takes it)
+			ClearDrink();
+			world.DrinkFluid = water;
+			float pulsesPerDay = GenDate.TicksPerDay / (float)RimMandrakeFlowWorksSettings.PulseIntervalTicks;
+			foreach (int k in state.Occ)
+			{
+				Plant plant = map.cellIndices.IndexToCell(k).GetPlant(map);
+				if (plant == null || plant.Destroyed)
+				{
+					continue;
+				}
+				int drink = RM_FilmMath.DrinkMilliDl(plant.GrowthRate, RM_SheetSettings.cropDrinkCmPerDay, pulsesPerDay);
+				if (drink > 0)
+				{
+					world.DrinkMilliDl[k] = drink;
+					drinkCells.Add(k);
+				}
+			}
+		}
+
+		/// <summary>The drawer's read: the held moisture and whether the ground soaks (damp shows only on soaking ground).</summary>
+		public int RetentionDl => prm.RetentionDl;
+
+		public bool SoaksAt(IntVec3 c) => world != null && c.InBounds(map) && world.SoakMilliDl[map.cellIndices.CellToIndex(c)] > 0;
 
 		// ── Stage 2 effects (D3 crops and irrigation, pawns, fire): read from the grid, never from a picture (§6 item 2) ──
 
@@ -805,7 +925,7 @@ namespace RimMandrake.FlowWorks.Sheet
 				}
 			}
 			// D3: water that soaked in irrigates (water only: another liquid soaking in waters nothing)
-			if (RM_SheetSettings.irrigateEnabled && rep.Soaked.Count > 0 && SoakApi != null)
+			if (RM_SheetSettings.irrigateEnabled && (rep.Soaked.Count > 0 || rep.Drunk.Count > 0) && SoakApi != null)
 			{
 				soakCells.Clear();
 				// the liquid the kernel reports for each soak, not a snapshot taken before the pulse: fuel or poison that
@@ -817,6 +937,11 @@ namespace RimMandrake.FlowWorks.Sheet
 					{
 						soakCells.Add(map.cellIndices.IndexToCell(k));
 					}
+				}
+				// canal_film_crops_drink: a plant that drank water this pulse is watered too (the kernel drinks only water)
+				foreach (var (k, _) in rep.Drunk)
+				{
+					soakCells.Add(map.cellIndices.IndexToCell(k));
 				}
 				try
 				{
@@ -1024,6 +1149,8 @@ namespace RimMandrake.FlowWorks.Sheet
 
 		// ── proof accessors (RM_SheetProofs) ──
 		internal State ProofState => state;
+		internal World ProofWorld => world;
+		internal RM_FilmMath.Cause[] ProofFilmCause => filmCause;
 		internal Params ProofParams { get { Ensure(); return prm; } }
 
 		/// <summary>CANAL_OVERFLOW round 4 diag: TicksGame of the last kernel pulse (not saved: -1 until the first pulse after a
@@ -1177,10 +1304,16 @@ namespace RimMandrake.FlowWorks.Sheet
 			{
 				return null;
 			}
-			string what = (s.FluidOf(s.state.Fluid[map.cellIndices.CellToIndex(c)])?.label ?? "liquid").CapitalizeFirst();
-			string depth = (dl / (double)DlPerCm).ToString(dl < 10 * DlPerCm ? "0.0" : "0", System.Globalization.CultureInfo.InvariantCulture);
-			return "Spilled " + what.ToLowerInvariant() + " " + depth + " cm (" + RM_Volume.FormatLitres(dl / (double)RM_Volume.UnitsPerLitre) + ")"
-				+ (s.TierAt(c) == Tier.Ice ? ", frozen" : s.IsBurning(c) ? ", burning" : "");
+			int idx = map.cellIndices.CellToIndex(c);
+			string what = (s.FluidOf(s.state.Fluid[idx])?.label ?? "liquid").ToLowerInvariant();
+			// canal_film_crops_drink: one read gives the wetness, its source and the plant draw
+			float pulsesPerDay = GenDate.TicksPerDay / (float)RimMandrakeFlowWorksSettings.PulseIntervalTicks;
+			string line = RM_FilmMath.Inspect(RM_FilmMath.Read(s.state, s.world, s.prm, idx, s.filmCause), what, pulsesPerDay);
+			if (line == null)
+			{
+				return null;
+			}
+			return line + " (" + RM_Volume.FormatLitres(dl / (double)RM_Volume.UnitsPerLitre) + ")" + (s.IsBurning(c) ? ", burning" : "");
 		}
 
 		public string LedgerLine()
@@ -1197,6 +1330,7 @@ namespace RimMandrake.FlowWorks.Sheet
 			return "spilled " + L(state.TotalIn) + "; standing " + L(state.Standing) + " on " + state.WetCount + " squares; ran back "
 				+ L(state.Returned) + ", joined lakes " + L(state.JoinedLake) + ", soaked " + L(state.Soaked) + ", dried "
 				+ L(state.Evaporated) + ", burned " + L(state.Burned) + ", dried by hand " + L(state.Purged)
+				+ "; canals wetted ground with " + L(state.In[(int)Source.Canal]) + ", plants drank " + L(state.Drunk)
 				+ (state.LedgerCloses ? "" : " (LEDGER OPEN: a bug)")
 				+ "; released floods with nowhere to go lost " + L(releaseLost);
 		}

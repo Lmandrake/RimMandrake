@@ -59,7 +59,8 @@ namespace RimMandrake.FlowWorks.Sheet
 				+ " inFillIn=" + In(Source.FillIn) + " inGravity=" + In(Source.Gravity)
 				+ " standing=" + (s?.Standing ?? 0) + " wet=" + (s?.WetCount ?? 0) + " returned=" + (s?.Returned ?? 0)
 				+ " joined=" + (s?.JoinedLake ?? 0) + " soaked=" + (s?.Soaked ?? 0) + " evaporated=" + (s?.Evaporated ?? 0)
-				+ " burned=" + (s?.Burned ?? 0) + " purged=" + (s?.Purged ?? 0) + " closes=" + B(s == null || s.LedgerCloses)
+				+ " burned=" + (s?.Burned ?? 0) + " purged=" + (s?.Purged ?? 0) + " inCanal=" + In(Source.Canal) + " drunk=" + (s?.Drunk ?? 0)
+				+ " film=" + B(RM_SheetSettings.canalFilmEnabled) + " closes=" + B(s == null || s.LedgerCloses)
 				+ " releaseLost=" + (map.GetComponent<RM_MapComponent_Excavation>()?.ReleaseLostDl ?? 0) + " burning=" + sheet.BurningCount
 				+ " destroyedDl=" + DestroyedDl(map) + " pulse=" + (s?.Pulse ?? 0) + " pulseTicks=" + RimMandrakeFlowWorksSettings.PulseIntervalTicks
 				+ " retention=" + p.RetentionDl + " minReceive=" + p.MinReceiveDl + " cap=" + p.SheetCapDl + " maxWet=" + p.MaxWetCells
@@ -127,6 +128,32 @@ namespace RimMandrake.FlowWorks.Sheet
 			int stand = s == null ? 0 : s.Stand[map.cellIndices.CellToIndex(c)];
 			return "SHEETCELL dl=" + sheet.DlAt(c) + " tier=" + sheet.TierAt(c) + " kind=" + sheet.KindAt(c) + " stand=" + stand
 				+ " fluid=" + (sheet.FluidAt(c)?.defName ?? "-") + " burning=" + B(sheet.IsBurning(c));
+		}
+
+		/// <summary>x,z → FILMCELL (canal_film_crops_drink): one stock read of the square through RM_FilmMath.Read, the same
+		/// read the drawer and the inspect line use: dl, look, paint, cause, the plant draw (milli-dL a pulse), the plant there and
+		/// the inspect line.</summary>
+		public static string ProofFilmCell(string arg)
+		{
+			if (!Ctx(out Map map, out RM_MapComponent_Sheet sheet, out string refused))
+			{
+				return refused;
+			}
+			if (!Cell(arg, map, out IntVec3 c))
+			{
+				return "REFUSED: arg must be x,z on the current map";
+			}
+			Plant plant = c.GetPlant(map);
+			string plantTxt = plant == null ? "-" : plant.def.defName;
+			State s = sheet.ProofState;
+			World w = sheet.ProofWorld;
+			if (s == null || w == null)
+			{
+				return "FILMCELL dl=0 look=Dry paint=None cause=None drink=0 plant=" + plantTxt + " inspect=-";
+			}
+			RM_FilmMath.CellRead r = RM_FilmMath.Read(s, w, sheet.ProofParams, map.cellIndices.CellToIndex(c), sheet.ProofFilmCause);
+			return "FILMCELL dl=" + r.Dl + " look=" + r.Look + " paint=" + r.Paint + " cause=" + r.Cause + " drink=" + r.DrinkMilliDl
+				+ " plant=" + plantTxt + " inspect=" + (RM_MapComponent_Sheet.ReadoutAt(map, c) ?? "-");
 		}
 
 		/// <summary>x,z;dl;Source[;FluidDef] → STAGING through RM_MapComponent_Sheet.Offer (the production entry; the switches are

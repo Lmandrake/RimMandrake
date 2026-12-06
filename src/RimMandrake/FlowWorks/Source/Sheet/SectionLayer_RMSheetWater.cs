@@ -21,6 +21,18 @@ namespace RimMandrake.FlowWorks.Sheet
 
 		public override bool Visible => DebugViewSettings.drawTerrain;
 
+		private static Material damp;
+
+		/// <summary>Damp ground: darkened earth, faint (our own look, PROVISIONAL like the tints above).</summary>
+		private static Material Damp()
+		{
+			if (damp == null)
+			{
+				damp = MaterialPool.MatFrom(BaseContent.WhiteTex, ShaderDatabase.Transparent, new Color(0.20f, 0.16f, 0.12f, 0.25f));
+			}
+			return damp;
+		}
+
 		private static Material Mat(Tier t)
 		{
 			if (film == null)
@@ -75,7 +87,11 @@ namespace RimMandrake.FlowWorks.Sheet
 			foreach (IntVec3 c in section.CellRect)
 			{
 				Tier tier = s.TierAt(c);
-				Material m = tier == Tier.Ice ? Mat(tier) : MatFor(s.FluidAt(c), tier);
+				// canal_film_crops_drink: water held in soaking ground (a canal's film) reads as damp earth, not a sheet
+				RM_FilmMath.Paint paint = RM_FilmMath.PaintOf(tier, s.DlAt(c), s.RetentionDl, s.SoaksAt(c));
+				Material m = tier == Tier.Ice ? Mat(tier)
+					: paint == RM_FilmMath.Paint.Damp && s.FluidAt(c) == RimMandrakeFlowWorks_DefOf.RM_Fluid_Water ? Damp()
+					: MatFor(s.FluidAt(c), tier);
 				if (m == null)
 				{
 					continue;

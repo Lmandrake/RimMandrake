@@ -3189,6 +3189,121 @@ def _drawbridge_shores(S):
           unmeasured=tap.lost > 0)
 
 
+# 0.2.0 bar canal_film_crops_drink (live decider sc_canal_film_crops). A potato field beside a filled canal and its twin beside a
+# dry canal; a day later the film is read cell by cell (RM_SheetProofs.ProofFilmCell: depth, look, paint, cause, drink, plant,
+# inspect), the canal's debit against the sheet ledger's canal inflow, and the crops' drink. Then a shallow flood stands in a
+# walled pen of the same field, beyond the film's reach: standing water only there, the crops under it drink, then drown at the
+# crop-drown delay while the film's crops beside it live (a film never counts toward the crop timer, owner).
+FILM_FIELD_ROWS = 5                  # field rows north of the canal: the film's 2 squares (owner 2026-11-04), the 3rd unreached, the pen
+FILM_DAY = 60000                     # one in-game day (GenDate.TicksPerDay): the film tops up each pulse, the crops drink a day
+FILM_BASE_PULSE_TICKS = 250          # RM_SheetMath.CropDelayBasePulseTicks: the setting's own pulse unit
+FILM_DROWN_BASE = 120                # cropDrownPulses at its 250-tick base: the Mod Settings slider floor, half a day
+FILM_FLOOD_DL = 2000                 # 10 cm per pen square: past SheetUpDl (3 cm) with a day of soil soak (2 cm), drying and drink
+                                     # (0.5 cm each) spent, about twice over (our own margin); "shallow" against a 50 cm cap
+FILM_X = 3                           # the read column: 3 squares in from the canal's west end, 4 clear of the pen wall
+
+
+def _film_cell(S, c):
+    txt = S.sc(SHEET, 'ProofFilmCell', '%d,%d' % c)
+    return txt, kv(txt) if txt.startswith('FILMCELL') else {}
+
+
+def _film_ledger(S):
+    txt = S.sc(SHEET, 'ProofSheetLedger')
+    d = kv(txt)
+    return d, txt
+
+
+def _canal_film_crops(S):
+    import validation_core as V
+    tap = V.LogTap(S.B)
+    x0, z0 = O
+    canal, dry = _line(x0, z0, 12), _line(x0, z0 + 10, 12)
+    pen = [(x, z) for x in range(x0 + 8, x0 + 11) for z in (z0 + 4, z0 + 5)]
+    walls = ([(x, z) for x in range(x0 + 7, x0 + 12) for z in (z0 + 3, z0 + 6)]
+             + [(x, z) for x in (x0 + 7, x0 + 11) for z in (z0 + 4, z0 + 5)])
+    rect = (x0 - 1, z0 - 3, 14, 15)
+    S.call('jawa/destroy_batch', rects='%d,%d,%d,%d' % rect, categories='All')
+    S.call('jawa/set_terrain_batch', ops='%d,%d,%d,%d' % rect, terrainDef='Soil')
+    S.call('jawa/set_roof_batch', ops='None:%d,%d,%d,%d' % rect)
+    S.setting('canalFilmEnabled', True, SHEET_SET)          # the shipped default (Mod Settings > Canal overflow: canal film)
+    S.setting('sheetOverflowEnabled', False, SHEET_SET)     # shipped default: the film is not overflow and needs no overflow
+    S.setting('cropsDrownEnabled', True, SHEET_SET)         # shipped default
+    S.setting('cropDrownPulses', FILM_DROWN_BASE, SHEET_SET)
+    S.dig(canal + dry, 4); S.fill(canal, 1.5, WATER)
+    S.call('jawa/spawn_batch', ops=';'.join('Wall:%d,%d' % q for q in walls), stuff='BlocksGranite')
+    S.call('jawa/set_plants', ops='Plant_Potato:%d,%d,12,%d;Plant_Potato:%d,%d,12,3' % (x0, z0 + 1, FILM_FIELD_ROWS, x0, z0 + 7),
+           density=1.0, growth=0.1)
+    wet = [(x0 + FILM_X, z0 + d) for d in (1, 2, 3)]        # 1, 2 and 3 squares from the filled canal
+    twin = [(x0 + FILM_X, z0 + 10 - d) for d in (1, 2)]     # 1 and 2 squares from the dry canal
+    row1 = [(x, z0 + 1) for x in range(x0, x0 + 7)]          # the bank row west of the pen wall
+    c0, l0 = S.dl(canal), _film_ledger(S)[0]
+    p0 = [_film_cell(S, c)[1].get('plant') for c in wet + twin + pen]
+    require(all(v and v > 0 for v in c0) and all(v == 0 for v in S.dl(dry)),
+            'canals not staged: filled %s, dry %s' % (c0, S.dl(dry)))
+    require(all(p == 'Plant_Potato' for p in p0), 'the field was not planted: %s' % p0)
+    require(l0.get('film') == 'True', 'the film switch did not take: %s' % l0)
+
+    S.ticks(FILM_DAY)
+    W = [_film_cell(S, c) for c in wet]
+    T = [_film_cell(S, c) for c in twin]
+    R = [_film_cell(S, c)[1] for c in row1]
+    c1, (l1, _) = S.dl(canal), _film_ledger(S)
+    S.shot('film', (x0 - 1, z0 - 3), 14, 15)
+    blind = not all(d for _, d in W + T) or not all(R) or None in c1 or 'inCanal' not in l1
+    S.row('FILM_wets_two_squares_then_none',
+          all(int(d.get('dl', 0)) > 0 and d.get('cause') == 'Canal' for _, d in W[:2]) and int(W[2][1].get('dl', 1)) == 0,
+          {'by distance 1,2,3': [(d.get('dl'), d.get('cause')) for _, d in W], 'want': 'wet from a canal at 1 and 2, dry at 3'},
+          unmeasured=blind)
+    S.row('FILM_dry_twin_stays_dry', all(d.get('dl') == '0' and d.get('look') == 'Dry' for _, d in T),
+          {'by distance 1,2': [(d.get('dl'), d.get('look')) for _, d in T]}, unmeasured=blind)
+    S.row('FILM_reads_damp_not_standing', all(d.get('look') == 'Damp' and d.get('paint') == 'Damp' for d in R)
+          and 'Damp ground' in W[0][0],
+          {'bank row look/paint': [(d.get('look'), d.get('paint')) for d in R], 'inspect': W[0][0][-120:]}, unmeasured=blind)
+    drunk = int(l1.get('drunk', 0)) - int(l0.get('drunk', 0))
+    S.row('FILM_crops_drink_the_film', all(int(d.get('drink', 0)) > 0 and d.get('plant') == 'Plant_Potato' for _, d in W[:2])
+          and drunk > 0 and 'plants drink' in W[0][0],
+          {'drink milli-dL/pulse at 1,2': [d.get('drink') for _, d in W[:2]], 'ledgerDrunkDl': drunk}, unmeasured=blind)
+    paid, drop = int(l1.get('inCanal', 0)) - int(l0.get('inCanal', 0)), sum(c0) - sum(c1 or [0])
+    S.row('FILM_canal_pays_what_ground_takes', paid > 0 and drop >= paid and l1.get('closes') == 'True',
+          {'groundTookDl': paid, 'canalDropDl': drop, 'ledgerCloses': l1.get('closes'),
+           'want': 'the canal fell by at least what the ground took; the sheet ledger closes'}, unmeasured=blind)
+
+    S.setting('sheetOverflowEnabled', True, SHEET_SET)      # the flood is overflow: on for this half only
+    before = [_film_cell(S, c)[1] for c in pen]
+    spills = [kv(S.sc(SHEET, 'ProofSheetSpill', '%d,%d;%d;Flood' % (c + (FILM_FLOOD_DL,)))) for c in pen]
+    S.ticks(500)                                            # two pulses at the 250-tick default: the flood settles in the pen
+    F = [_film_cell(S, c)[1] for c in pen]
+    bank = _film_cell(S, row1[FILM_X])[1]
+    flooded = all(int(s.get('accepted', 0)) > 0 for s in spills)
+    S.row('FILM_damp_before_standing', all(d.get('look') == 'Dry' for d in before)
+          and all(d.get('look') == 'Standing' for d in F) and bank.get('look') == 'Damp',
+          {'penBefore': [d.get('look') for d in before], 'penAfter': [(d.get('dl'), d.get('look')) for d in F],
+           'bankBeside': bank.get('look'), 'spilled': [s.get('accepted') for s in spills]}, unmeasured=not flooded)
+    S.row('FILM_plants_drink_standing_water', all(int(d.get('drink', 0)) > 0 for d in F if d.get('plant') == 'Plant_Potato')
+          and any(d.get('plant') == 'Plant_Potato' for d in F),
+          {'penDrink': [(d.get('plant'), d.get('drink')) for d in F]}, unmeasured=not flooded)
+    S.shot('flood', (x0 - 1, z0 - 3), 14, 15)
+
+    S.ticks(2 * FILM_DROWN_BASE * FILM_BASE_PULSE_TICKS)  # twice the half-day delay (our own margin)
+    G = [_film_cell(S, c)[1] for c in pen]
+    Wd = [_film_cell(S, c)[1] for c in wet[:2]]
+    c2, (l2, _) = S.dl(canal), _film_ledger(S)
+    stood = all(d.get('look') == 'Standing' or d.get('plant') != 'Plant_Potato' for d in G)
+    S.row('FILM_flooded_crop_drowns', all(d.get('plant') != 'Plant_Potato' for d in G),
+          {'penPlants': [(d.get('plant'), d.get('look')) for d in G]}, unmeasured=not flooded or not stood)
+    S.row('FILM_film_crop_lives', all(d.get('plant') == 'Plant_Potato' and d.get('look') == 'Damp' for d in Wd),
+          {'filmCrops': [(d.get('plant'), d.get('look')) for d in Wd]}, unmeasured=not all(Wd))
+    paid2, drop2 = int(l2.get('inCanal', 0)) - int(l0.get('inCanal', 0)), sum(c0) - sum(c2 or [0])
+    S.row('FILM_no_liquid_made', l2.get('closes') == 'True' and drop2 >= paid2,
+          {'ledger': l2, 'canalDropDl': drop2, 'groundTookDl': paid2}, unmeasured=None in (c2 or [None]))
+    S.shot('drowned', (x0 - 1, z0 - 3), 14, 15)
+    errs = [e for e in tap.since() if str(e.get('Level', '')).lower() in ('error', 'exception')]
+    S.row('FILM_no_new_error_line', not errs,
+          {'errors': [str(e.get('Message', ''))[:160] for e in errs[:5]], 'count': len(errs), 'lostEntries': tap.lost},
+          unmeasured=tap.lost > 0)
+
+
 def _vacuous(v):
     """A read that cannot carry a verdict: nothing, a REFUSED reply, or every field empty/zero. Its row is UNMEASURED."""
     if v is None or (isinstance(v, str) and (not v.strip() or 'REFUSED' in v)):
@@ -3921,6 +4036,7 @@ scene_geyser_tub = _run('scene_geyser_tub', _geyser_tub)
 scene_coating_wash = _run('scene_coating_wash', _coating_wash)
 scene_reel_deployed = _run('scene_reel_deployed', _reel_deployed)
 scene_drawbridge_shores = _run('scene_drawbridge_shores', _drawbridge_shores)
+scene_canal_film_crops = _run('scene_canal_film_crops', _canal_film_crops)
 STAGE3_SCENES = {f.__name__: f for f in (scene_fill_front, scene_one_surface, scene_source_pays, scene_pawn_height,
                  scene_hose_look, scene_trench_cover, scene_ice, scene_moat_raid, scene_moat_walkers,
                  scene_trench_cover_pawns, scene_islands_walker, scene_toss_flame, scene_wetting,
@@ -3928,7 +4044,7 @@ STAGE3_SCENES = {f.__name__: f for f in (scene_fill_front, scene_one_surface, sc
                  scene_geyser_tub, scene_coating_wash, scene_walk_reload, scene_walk_switch,
                  scene_walk_second_order, scene_source_draws, scene_source_refills, scene_lake_endless,
                  scene_sprinkler_pump, scene_faucet_drink, scene_one_network, scene_reel_deployed,
-                 scene_drawbridge_shores)}
+                 scene_drawbridge_shores, scene_canal_film_crops)}
 
 
 def _hole_prison_stage(B, snapshot, reload_snapshot, receipt, save_mid=None, load_mid=None):
