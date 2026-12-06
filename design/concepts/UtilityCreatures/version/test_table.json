@@ -299,7 +299,15 @@
     "T_ORDER_KERNEL",
     "sc_whole_season"
    ],
-   "scope": "approved"
+   "scope": "approved",
+   "offline_decides": [],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "not_runnable_today": [
+    "sc_command_yard"
+   ]
   },
   {
    "id": "inv_refuse_at_click",
@@ -311,7 +319,18 @@
     "T_ORDER_KERNEL"
    ],
    "supports": [],
-   "scope": "approved"
+   "scope": "approved",
+   "offline_decides": [
+    "T_ORDER_KERNEL"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "not_runnable_today": [
+    "sc_command_yard",
+    "T_ORDER_KERNEL"
+   ]
   },
   {
    "id": "inv_interrupted_dropped",
@@ -325,7 +344,18 @@
    "supports": [
     "sc_whole_season"
    ],
-   "scope": "approved"
+   "scope": "approved",
+   "offline_decides": [
+    "T_ORDER_KERNEL"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "not_runnable_today": [
+    "sc_command_yard",
+    "T_ORDER_KERNEL"
+   ]
   },
   {
    "id": "inv_exceptional_at_task",
@@ -338,7 +368,15 @@
    "supports": [
     "T_SPEED_READING"
    ],
-   "scope": "approved"
+   "scope": "approved",
+   "offline_decides": [],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "not_runnable_today": [
+    "sc_command_yard"
+   ]
   },
   {
    "id": "inv_digger_ordered_pit",
@@ -351,7 +389,15 @@
    "supports": [
     "sc_whole_season"
    ],
-   "scope": "approved"
+   "scope": "approved",
+   "offline_decides": [],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "not_runnable_today": [
+    "sc_command_yard"
+   ]
   },
   {
    "id": "inv_digger_own_digging",
@@ -366,7 +412,18 @@
     "T_RATE_READING",
     "sc_whole_season"
    ],
-   "scope": "approved"
+   "scope": "approved",
+   "offline_decides": [
+    "T_NATURE_KERNEL"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "not_runnable_today": [
+    "sc_left_to_nature",
+    "T_NATURE_KERNEL"
+   ]
   },
   {
    "id": "inv_cutter_ordered_cut",
@@ -379,7 +436,15 @@
    "supports": [
     "sc_whole_season"
    ],
-   "scope": "approved"
+   "scope": "approved",
+   "offline_decides": [],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "not_runnable_today": [
+    "sc_command_yard"
+   ]
   },
   {
    "id": "inv_cutter_own_behaviour",
@@ -394,7 +459,18 @@
     "T_RATE_READING",
     "sc_whole_season"
    ],
-   "scope": "approved"
+   "scope": "approved",
+   "offline_decides": [
+    "T_NATURE_KERNEL"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "not_runnable_today": [
+    "sc_left_to_nature",
+    "T_NATURE_KERNEL"
+   ]
   },
   {
    "id": "inv_training_directs",
@@ -408,7 +484,18 @@
    "supports": [
     "T_SPECIES_DEFS"
    ],
-   "scope": "approved"
+   "scope": "approved",
+   "offline_decides": [
+    "T_GIZMO_RULE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "not_runnable_today": [
+    "sc_command_yard",
+    "T_GIZMO_RULE"
+   ]
   },
   {
    "id": "inv_mod_settings",
@@ -422,7 +509,18 @@
    "supports": [
     "sc_left_to_nature"
    ],
-   "scope": "approved"
+   "scope": "approved",
+   "offline_decides": [
+    "T_SETTINGS_SWITCHES"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "not_runnable_today": [
+    "T_SETTINGS_SWITCHES",
+    "LIVE_SETTINGS_PAGE"
+   ]
   },
   {
    "id": "inv_droid_orders",
@@ -435,7 +533,17 @@
    "supports": [
     "T_SPECIES_DEFS"
    ],
-   "scope": "out"
+   "scope": "out",
+   "offline_decides": [
+    "T_OUT_STAYS_OUT"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "not_runnable_today": [
+    "T_OUT_STAYS_OUT"
+   ]
   },
   {
    "id": "inv_shovel_for_animals",
@@ -448,7 +556,17 @@
    "supports": [
     "sc_command_yard"
    ],
-   "scope": "out"
+   "scope": "out",
+   "offline_decides": [
+    "T_OUT_STAYS_OUT"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "not_runnable_today": [
+    "T_OUT_STAYS_OUT"
+   ]
   },
   {
    "id": "inv_standing_area_or_queue",
@@ -462,7 +580,19 @@
    "supports": [
     "sc_command_yard"
    ],
-   "scope": "out"
+   "scope": "out",
+   "offline_decides": [
+    "T_OUT_STAYS_OUT",
+    "T_ORDER_KERNEL"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "not_runnable_today": [
+    "T_OUT_STAYS_OUT",
+    "T_ORDER_KERNEL"
+   ]
   },
   {
    "id": "inv_feller_replants",
@@ -476,7 +606,18 @@
    "supports": [
     "sc_whole_season"
    ],
-   "scope": "approved"
+   "scope": "approved",
+   "offline_decides": [
+    "T_NATURE_KERNEL"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "not_runnable_today": [
+    "sc_left_to_nature",
+    "T_NATURE_KERNEL"
+   ]
   },
   {
    "id": "inv_digger_backfills",
@@ -490,7 +631,18 @@
    "supports": [
     "sc_whole_season"
    ],
-   "scope": "approved"
+   "scope": "approved",
+   "offline_decides": [
+    "T_NATURE_KERNEL"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "not_runnable_today": [
+    "sc_left_to_nature",
+    "T_NATURE_KERNEL"
+   ]
   },
   {
    "id": "inv_pen_contains_habit",
@@ -504,7 +656,18 @@
    "supports": [
     "sc_whole_season"
    ],
-   "scope": "approved"
+   "scope": "approved",
+   "offline_decides": [
+    "T_NATURE_KERNEL"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "not_runnable_today": [
+    "sc_left_to_nature",
+    "T_NATURE_KERNEL"
+   ]
   },
   {
    "id": "inv_two_new_species",
@@ -518,7 +681,15 @@
     "T_SPECIES_DEFS",
     "LOOK_STAGE8"
    ],
-   "scope": "approved"
+   "scope": "approved",
+   "offline_decides": [],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "not_runnable_today": [
+    "sc_command_yard"
+   ]
   },
   {
    "id": "two_beasts",
@@ -532,6 +703,14 @@
     "T_SPECIES_DEFS",
     "LOOK_STAGE8",
     "sc_whole_season"
+   ],
+   "offline_decides": [],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "not_runnable_today": [
+    "sc_command_yard"
    ]
   },
   {
@@ -546,6 +725,17 @@
    "supports": [
     "T_SETTINGS_SWITCHES",
     "sc_whole_season"
+   ],
+   "offline_decides": [
+    "T_GIZMO_RULE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "not_runnable_today": [
+    "sc_command_yard",
+    "T_GIZMO_RULE"
    ]
   },
   {
@@ -560,6 +750,14 @@
     "T_SPEED_READING",
     "T_LOG_CLEAN",
     "sc_whole_season"
+   ],
+   "offline_decides": [],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "not_runnable_today": [
+    "sc_command_yard"
    ]
   },
   {
@@ -574,6 +772,14 @@
     "T_SPEED_READING",
     "T_LOG_CLEAN",
     "sc_whole_season"
+   ],
+   "offline_decides": [],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "not_runnable_today": [
+    "sc_command_yard"
    ]
   },
   {
@@ -585,7 +791,18 @@
     "sc_command_yard",
     "T_ORDER_KERNEL"
    ],
-   "supports": []
+   "supports": [],
+   "offline_decides": [
+    "T_ORDER_KERNEL"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "not_runnable_today": [
+    "sc_command_yard",
+    "T_ORDER_KERNEL"
+   ]
   },
   {
    "id": "given_up",
@@ -598,6 +815,17 @@
    ],
    "supports": [
     "sc_whole_season"
+   ],
+   "offline_decides": [
+    "T_ORDER_KERNEL"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "not_runnable_today": [
+    "sc_command_yard",
+    "T_ORDER_KERNEL"
    ]
   },
   {
@@ -612,6 +840,17 @@
    "supports": [
     "T_RATE_READING",
     "sc_whole_season"
+   ],
+   "offline_decides": [
+    "T_NATURE_KERNEL"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "not_runnable_today": [
+    "sc_left_to_nature",
+    "T_NATURE_KERNEL"
    ]
   },
   {
@@ -626,6 +865,17 @@
    "supports": [
     "T_RATE_READING",
     "sc_whole_season"
+   ],
+   "offline_decides": [
+    "T_NATURE_KERNEL"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "not_runnable_today": [
+    "sc_left_to_nature",
+    "T_NATURE_KERNEL"
    ]
   },
   {
@@ -639,6 +889,17 @@
    ],
    "supports": [
     "sc_whole_season"
+   ],
+   "offline_decides": [
+    "T_NATURE_KERNEL"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "not_runnable_today": [
+    "sc_left_to_nature",
+    "T_NATURE_KERNEL"
    ]
   },
   {
@@ -655,6 +916,17 @@
     "T_GIZMO_RULE",
     "sc_left_to_nature",
     "T_LOG_CLEAN"
+   ],
+   "offline_decides": [
+    "T_SETTINGS_SWITCHES"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "not_runnable_today": [
+    "T_SETTINGS_SWITCHES",
+    "LIVE_SETTINGS_PAGE"
    ]
   },
   {
@@ -668,6 +940,14 @@
    "supports": [
     "T_LOG_CLEAN",
     "LOOK_STAGE8"
+   ],
+   "offline_decides": [],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "not_runnable_today": [
+    "sc_whole_season"
    ]
   }
  ]
