@@ -2891,7 +2891,7 @@ def repair_landing(root, code_at, cause=None):
             return False, ("the code this tick runs (%s) does not hold %s, the head of main as the repair ended; it "
                            "does once the verified pointer passes it (verified_pointer.py show)" % (
                                code_at[:12], tip[:12]))
-        return None, "could not look: git merge-base exited %d: %s" % (a.returncode, a.stderr.strip()[:200])
+        return None, "could not look: git merge-base exited %d: %s" % (a.returncode, a.stderr.strip())
     return landed
 
 
