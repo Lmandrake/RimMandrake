@@ -1,0 +1,7 @@
+{
+ "run": "rm-role-designer-1796545497",
+ "stage": 3,
+ "outcome": "done",
+ "summary": "Stage 3 re-accepted after the stage-5 coverage fix 2 (landed 1c65ba3999, released by the Conductor role in stage.json coverage_release) edited scenes.json. The edit is confined to sc_left_to_nature: the spoiled pit's heap now holds more spoil than one level's refill and the read is 'the heap holds less spoil after the raise' (not 'used up'); the spoil-less pit lies beyond the refill's spoil search from the first heap; and a walled ring of a fourth tree kind near the loose feller, out of its reach, with the control that no sapling of that kind appears. I read the edit against record.json: it agrees with d_nature_both_ways and d_sapling_where_it_grows (a sapling only of a kind that feller felled), inv_digger_backfills (refill takes spoil, makes none from nothing) and d_digger_reach_pen_only; no decision conflicts. Per designer_lock.md the run does not redo or claim a judge_fixed gap, so it writes no coverage_fixes.json; the next fresh judge checks fix 2. Tree, sheet, plan and floor are unchanged. concept_tree.py lint: Gate A PASS. designer_stage.py showcases: set accepted (the_big_jobs 8 new, left_to_its_nature 5 new, overlap 0.00). The previous run of this stage was rejected only for a missing result.json; this file is that result.",
+ "quick_look": {"offer": false, "why": "nothing of the mod is built; there is no code to look at"}
+}
