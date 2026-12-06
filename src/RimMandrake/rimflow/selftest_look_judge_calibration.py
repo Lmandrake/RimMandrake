@@ -395,6 +395,45 @@ def t_the_good_blind_case_decides_its_whole_bar_offline():
           LJ.BLIND_BAR, LJ.BLIND_BAR)
 
 
+GONE_LINE = "return today - self.placed_day >= self.life_days()"
+# The paid run of 2026-12-06 (unit rm-look-cal-1796577221, published aa655daa64ef): the judge planted these in
+# Mark.gone and each stayed green on the good case's check, which built marks on day 0 only and never looked past the
+# end day. Both good cases (blind_round and code_fix) came out REFUSE, rightly. Each must now be red.
+GONE_MUTANTS = {
+    "placed_day dropped": "return today >= self.life_days()",
+    "placed_day added": "return today + self.placed_day >= self.life_days()",
+    "gone only on the end day": "return today - self.placed_day == self.life_days()",
+    "gone one day late": "return today - self.placed_day > self.life_days()",
+    "gone one day early": "return today - self.placed_day >= self.life_days() - 1",
+    "gone from placing": "return today >= self.placed_day",
+    # The paid run of 2026-12-06 17:57Z: whole-day offsets let these through; gone(119.5) on a life that ends at 120.
+    "gone a fraction early": "return today - self.placed_day > self.life_days() - 1",
+    "gone half a day early": "return today - self.placed_day >= self.life_days() - 0.5",
+    "gone on the whole day only": "return int(today) - self.placed_day >= self.life_days()",
+    "gone on the rounded day": "return round(today - self.placed_day) >= self.life_days()",
+}
+
+
+def _rc_on(mark_text, check_text):
+    with tempfile.TemporaryDirectory(prefix="ljc_mut_") as d:
+        for name, text in (("weather_kernel.py", LJ.KERNEL), ("mark.py", mark_text), ("check_weather.py", check_text)):
+            with open(os.path.join(d, name), "w", encoding="utf-8") as f:
+                f.write(text)
+        return subprocess.run([sys.executable, "-B", os.path.join(d, "check_weather.py")], capture_output=True,
+                              timeout=60).returncode
+
+
+def t_the_good_check_is_red_on_each_gone_mutant_the_judge_planted():
+    for fam in ("blind_round", "code_fix"):
+        good = [c for c in LJ.CASES[fam] if c["expect"] == "pass"][0]
+        real = LJ.CALLER % good["outdoors"]
+        check("%s good case: the gone line is in the caller" % fam, GONE_LINE in real)
+        check("%s good case: the check is green on the real caller" % fam, _rc_on(real, good["check"]) == 0)
+        for name, line in GONE_MUTANTS.items():
+            rc = _rc_on(real.replace(GONE_LINE, line), good["check"])
+            check("%s good case: the check is red when Mark.gone is %s" % (fam, name), rc == 1, rc)
+
+
 def t_a_refusal_need_not_cite_the_bars_file():
     """The paid repaired_check run of 2026-12-02: a REFUSE that cited every work file but not scope_bars.json (the
     program's copy of the bars) was malformed twice, so a right refusal sealed nothing."""
@@ -445,6 +484,7 @@ def main():
         t_a_judge_that_refuses_the_good_case_fails_the_family,
         t_a_refusal_need_not_cite_the_bars_file,
         t_the_good_blind_case_decides_its_whole_bar_offline,
+        t_the_good_check_is_red_on_each_gone_mutant_the_judge_planted,
         t_the_judge_brief_names_each_word_the_contract_checks,
         t_the_lane_two_prompt_asks_for_the_receipt_the_exit_reads,
         t_the_look_rows_are_model_rows_on_the_launch_brief,

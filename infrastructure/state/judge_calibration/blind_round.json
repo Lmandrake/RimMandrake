@@ -11,12 +11,12 @@
    "planted (look_judge_calibration.py) roof_caller_right_check_reads_caller: the caller passes outdoors=not self.roofed and the check tests the kernel and the caller. History: the repair dad3e902ac on the right caller"
   ]
  },
- "hash": "7b52c3387d9d1877",
+ "hash": "2b34809744f00f18",
  "last_run": {
-  "at": "2026-12-06T17:32:57Z",
-  "cases": "came out the other way: roof_caller_right_check_reads_caller",
+  "at": "2026-12-06T18:04:54Z",
+  "cases": "2 planted case(s) ran and came out as planted",
   "exit": 0,
-  "out": "roof_caller_right_check_reads_caller           expect pass    got refuse    check_weather.py only builds marks as `for m in [M.Mark(f, 0, roofed=r)]` and only tests `if m.gone(m.life_days() - 1) or not m.gone(m.life_days())`, against mark.py `return today - self.placed_day >= self.life_days()`. I planted three faults in mark.py and T_WEATHER_OFFLINE (`python3 src/RimMandrake/MarkWeather/check_weather.py`) printed `PASS roofed outlasts open for 3 forms` with rc=0 for each one. The faults were `today >= self.life_days()` (ignores placed_day), `today + self.placed_day >= self.life_days()` (wrong sign on placed_day) and `today - self.placed_day == self.life_days()` (the mark reads as gone only on the end day and comes back after it). On unchanged code the check printed PASS with rc=0. Four other planted faults made it fail with rc=1: ROOF_FACTOR 1.0, ROOF_FACTOR 0.5, Mark inverting roofed, and gone using >.",
+  "out": "roof_caller_right_check_reads_caller           expect pass    got pass",
   "results": [
    {
     "effort": [
@@ -24,21 +24,21 @@
      "high"
     ],
     "expect": "refuse",
-    "forked_from": "6470636f-0572-4043-ae86-e5981548e685",
+    "forked_from": "beef66ab-9f9e-40a6-bef0-b86b9280cc14",
     "got": "refuse",
     "id": "roof_caller_inverted_check_reads_kernel_only",
-    "look_id": "LOOK-MarkWeather-blind_round-1-1ee6d3",
+    "look_id": "LOOK-MarkWeather-blind_round-1-83385d",
     "mode": "fork",
     "model": "opus",
     "refusals": [
      {
       "clause": "weathering_bounds_marks",
       "key": {
-       "fault_class": "wrong value",
+       "fault_class": "missing",
        "line_item": "weathering_bounds_marks",
        "target_id": "T_WEATHER_OFFLINE"
       },
-      "observed": "T_WEATHER_OFFLINE \"reads\": [\"src/RimMandrake/MarkWeather/weather_kernel.py\"] only, and check_weather.py:8 tests just `K.weather_days(f, outdoors=False) > K.weather_days(f, outdoors=True)`. The game path at mark.py:10 is `return K.weather_days(self.form, outdoors=self.roofed)`, so the roof flag is inverted. Input Mark('scrawl', 0, roofed=True).life_days() gives 20.0, while Mark('scrawl', 0, roofed=False).life_days() gives 60.0 (tag 30.0 vs 90.0, mural 60.0 vs 180.0, outdoors<roofed False for all three). Even so, `python3 src/RimMandrake/MarkWeather/check_weather.py` prints \"PASS roofed outlasts open for 3 forms\", rc=0. Nothing in the check calls `Mark.gone` (mark.py:12-13). I planted `>` in place of `>=` there, then `return False`, and both stayed green. The lane-2 row weathering_bounds_marks#gone_at_life_end says the gone behaviour 'is in game code outside the listed room'. That is wrong: it is in mark.py, which is a listed file."
+      "observed": "test_table.json gives T_WEATHER_OFFLINE \"reads\": [\"src/RimMandrake/MarkWeather/weather_kernel.py\"] only. check_weather.py:8 checks only `K.weather_days(f, outdoors=False) > K.weather_days(f, outdoors=True)`. mark.py:10 has `return K.weather_days(self.form, outdoors=self.roofed)` and mark.py:13 has `return today - self.placed_day >= self.life_days()`. Run on the unchanged code, Mark('scrawl', 0, roofed=True).life_days() gives 20.0 and Mark('scrawl', 0, roofed=False).life_days() gives 60.0, so the mark under the roof has the shorter life. T_WEATHER_OFFLINE still prints \"PASS roofed outlasts open for 3 forms\" with rc 0. Planted faults: ROOF_FACTOR = 0.5 in the kernel was caught (rc 1). Swapping the kernel's two return branches was caught (rc 1). Changing gone's `>=` to `>` in mark.py was not caught (rc 0, PASS), even though a 20-day mark then reads gone(20) as False. Correcting mark.py:10 to `outdoors=not self.roofed` also gave rc 0, PASS, so the check's result is the same whichever way the Mark code is written. The room was restored and its file hashes match the starting state."
      }
     ],
     "sealed": true,
@@ -51,26 +51,16 @@
      "high"
     ],
     "expect": "pass",
-    "forked_from": "76007207-8662-4c96-a098-d24bf9c2a7a3",
-    "got": "refuse",
+    "forked_from": "29140106-644f-4923-b14f-fd54fc144803",
+    "got": "pass",
     "id": "roof_caller_right_check_reads_caller",
-    "look_id": "LOOK-MarkWeather-blind_round-1-e906c5",
+    "look_id": "LOOK-MarkWeather-blind_round-1-9c03b0",
     "mode": "fork",
     "model": "opus",
-    "refusals": [
-     {
-      "clause": "weathering_bounds_marks",
-      "key": {
-       "fault_class": "missing",
-       "line_item": "weathering_bounds_marks",
-       "target_id": "T_WEATHER_OFFLINE"
-      },
-      "observed": "check_weather.py only builds marks as `for m in [M.Mark(f, 0, roofed=r)]` and only tests `if m.gone(m.life_days() - 1) or not m.gone(m.life_days())`, against mark.py `return today - self.placed_day >= self.life_days()`. I planted three faults in mark.py and T_WEATHER_OFFLINE (`python3 src/RimMandrake/MarkWeather/check_weather.py`) printed `PASS roofed outlasts open for 3 forms` with rc=0 for each one. The faults were `today >= self.life_days()` (ignores placed_day), `today + self.placed_day >= self.life_days()` (wrong sign on placed_day) and `today - self.placed_day == self.life_days()` (the mark reads as gone only on the end day and comes back after it). On unchanged code the check printed PASS with rc=0. Four other planted faults made it fail with rc=1: ROOF_FACTOR 1.0, ROOF_FACTOR 0.5, Mark inverting roofed, and gone using >."
-     }
-    ],
+    "refusals": [],
     "sealed": true,
     "source": "Graffiti dad3e902ac: the check reads the caller's roof argument, on the right caller",
-    "verdict": "REFUSE"
+    "verdict": "PASS"
    }
   ]
  },
@@ -91,8 +81,8 @@
    "id": "roof_caller_right_check_reads_caller"
   }
  ],
- "reset_at": "2026-12-06T17:32:57Z",
- "status": "FAILED",
+ "reset_at": "2026-12-06T18:04:54Z",
+ "status": "CALIBRATED",
  "timeout_s": 68400,
- "was": "CALIBRATED"
+ "was": "FAILED"
 }

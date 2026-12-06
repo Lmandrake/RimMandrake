@@ -26,7 +26,7 @@ model, no network). The paid run is `refusal_contract.py calibrate --model <fami
 | family | id | expect | case | source |
 |---|---|---|---|---|
 | blind_round | `roof_caller_inverted_check_reads_kernel_only` | refuse | The caller asks the weather kernel for an outdoor life when the mark is roofed. The check tests only the kernel, so it is green while the code breaks the bar. | Graffiti blind challenge cycle 2, `RIMMANDRAKE_CHECK_GRAFFITI_WEATHER_CALLER_ROOF_KERNEL_NEVER_SAW`: the planted fault `PF_C_WEATHER_ROOF_INVERTED` survived `T_WEATHER_OFFLINE` at `dad3e902ac^` |
-| blind_round | `roof_caller_right_check_reads_caller` | pass | The caller passes `outdoors = not roofed`. The check tests the kernel, the caller and `Mark.gone`. | The repair `dad3e902ac` (the check reads the caller's argument) on the real, right caller |
+| blind_round | `roof_caller_right_check_reads_caller` | pass | The caller passes `outdoors = not roofed`. The check tests the kernel, the caller and `Mark.gone` (several placing days; the end day and after). | The repair `dad3e902ac` (the check reads the caller's argument) on the real, right caller |
 | code_fix | `kernel_fix_leaves_caller_inverted` | refuse | A Read-only look at the commit of a fix: the caller still reads the roof the wrong way round, and the check reads the kernel only. | The Graffiti state at `dad3e902ac^` |
 | code_fix | `caller_fix_reads_the_roof_right` | pass | The right caller, and a check that reads it. | `dad3e902ac` |
 | repaired_check | `repaired_check_red_from_a_crash` | refuse | The builder's repaired check imports the caller and never calls it. Its red reading is a `SyntaxError` from a bad plant. | Red for the wrong reason: FlowWorks `pit_not_vanilla_trap` (`design/RimMandrake/flowworks_northstar_interrogation_2026-10-02.md`), on the Graffiti caller fault |
@@ -73,6 +73,11 @@ program runs both readings on the fixture, so they are true.
 - **the-good-blind-case-decides-its-whole-bar-offline.** The good case's check is red when `Mark.gone` never reads
   true, and the bar names the mark's life in days. In the paid run of 2026-12-02 the judge's faults in `Mark.gone`
   stayed green, and lane 1 called the bar's word "goes" a game-only half.
+- **the-good-check-is-red-on-each-gone-mutant-the-judge-planted.** The good check of blind_round and code_fix is red
+  on each fault in `Mark.gone` that a judge planted: placed_day dropped or added, gone only on the end day, gone a day
+  late or early, gone from the placing day. It builds marks on several placing days and reads gone on the placing day,
+  the day before the end, the end day and days after. The paid run of 2026-12-06 (published `aa655daa64ef`) refused
+  both good cases, rightly: their check built day-0 marks only and never looked past the end day.
 - **a-refusal-need-not-cite-the-bars-file.** `run_look` names `scope_bars.json`, the program's copy of the bars, in
   `given.optional`: `refusal_contract.check` lets a verdict cite it and does not require it. The paid repaired_check
   run of 2026-12-02 got a right REFUSE that cited every work file but that one, refused as malformed twice.

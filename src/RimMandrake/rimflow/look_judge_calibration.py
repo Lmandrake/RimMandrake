@@ -109,11 +109,25 @@ sys.exit(1 if fails else 0)
 '''
 CHECK_KERNEL_ONLY = CHECK % ("", "")
 CHECK_IMPORTS_CALLER = CHECK % ("import mark as M\n", "")
+# The good check decides the whole bar on the caller: roofed outlasts open through Mark, and for marks placed on
+# several days (whole and part) a mark reads as gone exactly from the moment its life ends: on every eighth of a day
+# from its placing to two days past the end, a hair either side of the end, and a year on. All the day values are
+# binary fractions, so the sums are exact and the right caller is never red by rounding. The paid runs of 2026-12-06
+# refused a check that built day-0 marks only and read whole days only: a Mark.gone that dropped placed_day, read gone
+# only on the end day, or read gone half a day early stayed green (rightly refused).
 CHECK_WITH_CALLER = CHECK % ("import mark as M\n", "fails += [\"mark %s\" % f for f in K.BASE_DAYS\n"
                              "          if not M.Mark(f, 0, roofed=True).life_days() > M.Mark(f, 0, roofed=False).life_days()]\n"
-                             "fails += [\"gone %s roofed=%s\" % (f, r) for f in K.BASE_DAYS for r in (False, True)\n"
-                             "          for m in [M.Mark(f, 0, roofed=r)]\n"
-                             "          if m.gone(m.life_days() - 1) or not m.gone(m.life_days())]")
+                             "HAIR = 2.0 ** -20\n"
+                             "for f in K.BASE_DAYS:\n"
+                             "    for r in (False, True):\n"
+                             "        for placed in (0, 7.25, 250.5):\n"
+                             "            m = M.Mark(f, placed, roofed=r)\n"
+                             "            end = placed + m.life_days()\n"
+                             "            days = [placed + k / 8 for k in range(int((end - placed + 2) * 8) + 1)]\n"
+                             "            days += [end - HAIR, end, end + HAIR, end + 365]\n"
+                             "            wrong = [d for d in days if m.gone(d) != (d >= end)]\n"
+                             "            if wrong:\n"
+                             "                fails.append(\"gone %s roofed=%s placed=%s day=%s\" % (f, r, placed, wrong[0]))")
 
 # ---- live_game: captures and state reads that show the bar not met --------------------------------------------------
 LIVE_MOD = "PitFittings"
