@@ -404,6 +404,23 @@ def main():
         ok("intake_closed" not in [r["clause"] for r in e["verdict"]["refusals"]]
            and "intake_closed" in [p["clause"] for p in e["verdict"]["passed"]],
            "his words open intake for one mod before any walk")
+        # a walk on a passed version counts: next-version keeps the old record as version/stage_record_<v>.json and
+        # starts a fresh one, so the current record alone forgets every walk (RIMMANDRAKE_REPAIR_UTILITYCREATURES_FORM_
+        # REFUSAL_AT_THE_RUN_TWO: UtilityCreatures was refused intake_closed on every tick, 2026-12-06, while
+        # FlowWorks, Pyrelands and others had passed his walk)
+        kept = os.path.join(M.mod_dir(root, "FlowWorks"), "version", "stage_record_0.0.9.json")
+        with open(kept, "w", encoding="utf-8") as f:
+            json.dump({"mod": "FlowWorks", "version": "0.0.9", "stage": "passed",
+                       "moves": [{"from": "pre_human", "to": "his_walk"}, {"from": "his_walk", "to": "passed"}]}, f)
+        e = M.evaluate(root, "PyrelandsMechanics", "designer", by="BENCH", why="x")
+        ok("intake_closed" in [p["clause"] for p in e["verdict"]["passed"]],
+           "a walk kept in an earlier version's record opens intake")
+        with open(kept, "w", encoding="utf-8") as f:
+            f.write("{not json (selftest)")
+        e = M.evaluate(root, "PyrelandsMechanics", "designer", by="BENCH", why="x")
+        ok("intake_closed" in [r["clause"] for r in e["verdict"]["refusals"]],
+           "an unreadable kept record is no walk: intake stays closed")
+        os.remove(kept)
 
         # designer to preflight needs the lock; preflight to offline build needs a preflight record
         refused(M.advance(root, "SpineTestMod", "preflight", by="BENCH", why="x"), "locked", "an unlocked version")

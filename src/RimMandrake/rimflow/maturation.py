@@ -807,13 +807,21 @@ def live_known_red_owed(root, tt, bar_ids):
 
 
 def _reached(root, stage):
-    """Mods (other than none) whose record has ever stood at `stage`."""
+    """Mods (other than none) whose record has ever stood at `stage`, in any Design Version: next_version keeps the old
+    record as version/stage_record_<version>.json and starts a fresh one, so the current record alone forgets every
+    stage an earlier version reached (RIMMANDRAKE_REPAIR_UTILITYCREATURES_FORM_REFUSAL_AT_THE_RUN_TWO). An unreadable
+    record counts as no reach."""
     out = []
     croot = os.path.join(root, "design", "concepts")
     for f in sorted(os.listdir(croot)) if os.path.isdir(croot) else []:
-        r = load(root, f)
-        if r and (r.get("stage") == stage or any(mv.get("to") == stage for mv in r.get("moves") or [])):
-            out.append(f)
+        kept = sorted(os.path.relpath(p, mod_dir(root, f)).replace(os.sep, "/")
+                      for p in glob.glob(os.path.join(mod_dir(root, f), "version", "stage_record_*.json")))
+        for p in [RECORD] + kept:
+            r, _ = read_json(root, f, p)
+            if isinstance(r, dict) and (r.get("stage") == stage or any(
+                    isinstance(mv, dict) and mv.get("to") == stage for mv in r.get("moves") or [])):
+                out.append(f)
+                break
     return out
 
 
