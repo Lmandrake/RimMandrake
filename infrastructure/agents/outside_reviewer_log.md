@@ -2059,3 +2059,11 @@ Outcome: CLEAN
 - what: Read `scene_compare.py` whole against `design/specs/2026-11-24-play-vs-step/boundary.md` (8 of 8 promises) and `selftest_scene_compare.py`. Verified tick-by-tick track/event/end comparison ignoring `WALL` fields, `COULD_NOT_COMPARE` on missing tick ranges or incomplete traces, replay/save/rand refusal checks, `judge_arms` repeatability and counting rules, and comparison-key scoping. `selftest_scene_compare.py` passed (`9 checks passed`). Marked clean.
 - landed: main (with this log entry)
 - machine: nothing
+
+
+## PREFLIGHT   Sat Dec  5 18:25:56 PST 2026
+- files: src/RimMandrake/Utils/game_watcher.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi WSL. `./sync` (RC=0, synced to 5e56c088e), open Kind 1 ticket list (RC=0, 1 open: `RIMMANDRAKE_READ_FIX_EEA60B2D96_WITH_FRESH_EYES`), brief print (RC=0), `fresh_reader.py holds` (RC=1, DIRTY), open Kind 2 list (RC=0, 1 open: `RIMMANDRAKE_REVIEW_FINISH_LANDING_COMMAND_FRESH`), `code_review_status.py check src/RimMandrake/Utils/game_watcher.py` (RC=0, CLEAN 10 of 10), `./publish --help` (RC=0), and `gemini_scan_census.py --list` (`RESULT: 1765 left of 2173 matched`) all ran cleanly.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL Linux; all preflight commands ran cleanly)
