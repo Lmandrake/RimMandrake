@@ -82,8 +82,7 @@ def t_a_diverging_stage_asks_the_conductor():
 def t_a_passed_or_held_mod_asks_nothing():
     root = tree(hold={"holds": [{"mod": "Held", "date": "2026-11-16", "said": "hold it"}]},
                 record={"mod": "Passed", "version": "0.2.0", "stage": "passed"})
-    prev = os.environ.get("RM_OWNER_HOLD_FILE")
-    os.environ["RM_OWNER_HOLD_FILE"] = os.path.join(root, HOLD)
+    prev = os.environ.pop("RM_OWNER_HOLD_FILE", None)
     try:
         d = MC.read_all(root)
         check("a-passed-or-held-mod-asks-nothing: only Free asks", lines_by_mod(root) == ["Free"], MC.needs_lines(d))

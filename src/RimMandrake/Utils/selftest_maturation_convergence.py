@@ -208,14 +208,16 @@ def main():
         check("8 the line says it pauses nothing", all("pauses nothing" in x for x in lines), lines)
 
         # 8b: a passed or held mod asks nothing (RIMMANDRAKE_HUSH_DIVERGING_ASKS_ON_PASSED_AND_HELD_MODS)
-        import control as C
-        C.hold_owner("Churn", "test owner hold", date="2026-12-01")
+        hold = os.path.join(root, "src", "RimMandrake", "rimflow", "mod_owner_hold.json")
+        os.makedirs(os.path.dirname(hold), exist_ok=True)
+        with open(hold, "w", encoding="utf-8") as f:
+            json.dump({"holds": [{"mod": "Churn", "said": "test owner hold", "date": "2026-12-01"}]}, f)
         with open(os.path.join(root, MC.CONCEPTS, "Rising", "version", "stage_record.json"), "w") as f:
             json.dump({"mod": "Rising", "version": "0.1.0", "stage": "passed"}, f)
         d2 = MC.read_all(root)
         check("8b held Churn and passed Rising raise no line", MC.needs_lines(d2) == [] and
               d2["quiet"] == {"Churn": "held by the owner", "Rising": "version 0.1.0 passed"}, d2.get("quiet"))
-        C.lift_owner("Churn", "test owner lift")
+        os.remove(hold)
         os.remove(os.path.join(root, MC.CONCEPTS, "Rising", "version", "stage_record.json"))
         check("8b the lines return once the hold and the pass are gone", len(MC.needs_lines(MC.read_all(root))) == 3)
 

@@ -46,7 +46,6 @@ from pathlib import Path
 _SETTINGS_MODULE = str(Path(__file__).resolve().parent.parent / "rimflow")
 if _SETTINGS_MODULE not in sys.path:
     sys.path.insert(0, _SETTINGS_MODULE)
-from settings_source import settings_path  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -359,8 +358,9 @@ def quiet_mods(root, mods):
     if rf not in sys.path:
         sys.path.insert(0, rf)
     import mod_owner_hold as MOH
+    mirror = os.path.abspath(os.path.join(root, "src", "RimMandrake", "rimflow", "mod_owner_hold.json"))
     try:
-        for m, h in MOH.load().items():
+        for m, h in MOH.load_file(mirror).items():
             if not h.get("control") and m in mods:
                 out[m] = "held by the owner"
     except MOH.Unreadable:
