@@ -29,7 +29,9 @@ RUNTIME = ("about 12 minutes: the main map about 6 (fresh quicktest map ~1.5 min
            "~60 placing calls) plus its save. Budget 20 minutes before calling it stuck.")
 
 M = "matrix: "
-S = "staged by northstar/owner_review_stage.py "   # the owner sees these in that script, not on the review map
+S = "staged by northstar/owner_review_stage.py "
+# added after this review map froze: its station is on the walk map of the version that added it (walk_stage.py)
+AFTER_FREEZE = M + "added after this map froze; the walk map of the version that added it shows it"   # the owner sees these in that script, not on the review map
 # (kind, regex on the item's name, feature, where shown). kind: def | set | gizmo | tex.
 FEATURES = [
     # ---- digging
@@ -297,6 +299,15 @@ FEATURES = [
     ("def", r"^ThingDef/RM_(LiquidTankTall|UniversalCargoTankXTall)$", "Tall and extra-tall tanks", "tank_sizes"),
     ("tex", r"RM_(LiquidTankTall|UniversalCargoTankXTall)\.png$", "Tall tank art (placeholder)", "tank_sizes"),
     ("def", r"^ThingDef/RM_(LiquidTank|UniversalCargoTank|LiquidPump)$", "Tank, cargo tank, pump", "carry_tanks"),
+    # ---- pieces added after this map froze (0.2.0 machinery, sheet switches, reel and shore settings)
+    ('def', r"^ThingDef/RM_Fountain_", 'Fountains (tiered bowl, spout pillar, cairn spring)', AFTER_FREEZE),
+    ('def', r"^ThingDef/RM_(BuriedPipe|PoolIntake|CentralMonitor)$", 'Buried pipe, pool intake, network monitor', AFTER_FREEZE),
+    ('set', r"^(buriedPipeEnabled|pipeFollowsPitEnabled|poolIntakeEnabled|tankGaugeEnabled|liquidPickerEnabled|networkMonitorEnabled|fountainEnabled|fountainMotionEnabled|pumpRateEnabled|unifiedDigControlsEnabled)$", '0.2.0 machinery switches', AFTER_FREEZE),
+    ('set', r"^(canalFilmEnabled|pourSpreadEnabled|rainCollectionEnabled|cropDrinkCmPerDay)$", '0.2.0 sheet switches (film, pour, rain, crop drink)', AFTER_FREEZE),
+    ('set', r"^(reelFeedHidesUnderArt|cleanShores)$", 'Reel feed under art, clean drawbridge shores', AFTER_FREEZE),
+    ('gizmo', r'^"Dig / Fill"$', 'Unified dig / fill designator', AFTER_FREEZE),
+    ('gizmo', r"Max head:", 'Fountain max head readout', AFTER_FREEZE),
+    ('gizmo', r'^"Network panel"$', 'Network panel button', AFTER_FREEZE),
     ("tex", r"RM_(LiquidTank|UniversalCargoTank|LiquidPump)\.png$", "Tank and pump art", "carry_tanks"),
     ("set", r"^liquidPumpEnabled$", "Pumps", "carry_tanks"),
     ("gizmo", r"RMFlow_PumpMode", "Pump Draw / Pour button", "pump_pour"),

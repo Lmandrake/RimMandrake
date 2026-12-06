@@ -154,8 +154,9 @@ namespace RimMandrake.FlowWorks.SelfTest
                 // ship-to-ground. Of course it would."): the ground pole is GROUNDED and an UP span's half falls at it, as when a
                 // pole dies; a span already cut drops nothing new. The case name keeps its old word "coils" (required_checks.json)
                 string plan = Body(GssSrc("Aerial", "AerialMath.cs"), "public static RemovalPlan PlanRemoval(int id, bool killed, IList<(int, SpanState)> spans, ICollection<int> aboard, bool keepAboard = true)");
-                Assert(plan.Contains("if (aboard != null && !killed)") && plan.Contains("plan.Grounded.Add(partner)") && plan.Contains("snapped = st == SpanState.Up;")
-                    && plan.Contains("if ((killed || snapped) && st == SpanState.Up) plan.Fallen.Add("),
+                Assert(plan.Contains("if (aboard != null && !killed)") && plan.Contains("plan.Grounded.Add(partner)") && (plan.Contains("snapped = st == SpanState.Up;") || plan.Contains("snapped = SpanIsPhysicallyUp(st);"))
+                    && (plan.Contains("if ((killed || snapped) && st == SpanState.Up) plan.Fallen.Add(")
+                        || plan.Contains("if ((killed || snapped) && SpanIsPhysicallyUp(st)) plan.Fallen.Add(")),
                     "a span crossing the ship's edge does not snap at the ground pole (or a cut span drops again)");
                 // FlowWorks' own support loss (a dig kills a pole; a deck collapse drops cords) never runs on a despawn: only at the
                 // Deepen commit and ClearDeckTop, neither of which a launch calls on the ship's things
