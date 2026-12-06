@@ -44,6 +44,33 @@ What: Mineable heartwood blob, invisible bookkeeping core, bark/heartwood art, f
 
 Why outside this version: Designer decision (delegated): A second settlement system: mineable living rooms, crush, regrowth and sealing. Fellable Greatbole plants remain. Ticket: T7.
 
+### The greatbole as the owner means it (his words of 2026-12-06)
+
+He calls it the Great Arbole. At his look at the crown shadow experiment on 2026-12-06 (his capture:
+`design/concepts/Greentide/owner_capture_20261206_greatbole_walk.png`) he wrote, whole:
+
+> Oh dear. So there's been a vast miscommunication about the Great Arbole. The intention was that the tree would appear to look like a literal "mineable region of wood" because the tree is SO BIG that it's trunk is just a large region of the map filled in with wood, essentially "projecting out of the screen towards the player". Then, the shade region surrounding the Great Arbole would depict a VAST region of shade from the crown "above" the screen for a huge chunk of the map. Instead I'm seeing a large (and unselectable) tree with a big fat trunk and narrow top, with large circles of shade surrounding it in a grid. There had also been a discussion that when the player zooms WAY out on the map, a "canopy" view overlays the map, showing the true "huge region of leaves" that covers the map, explaining the shade. That was all in the Great Arbole mod, and I understand that's not quite what you're showing me, but I want to make sure that all exists and is properly recorded. Please confirm in that Biome that this is the content recorded. Now... for this shade walk... what subset of that functionality was intended to be shown? I can't imagine it passes. In no situation should there be a large grid of circular shade spots...
+
+What his words name, and where each part stands on 2026-12-06:
+
+- **The trunk is a mineable region of wood.** Recorded and partly built: the living greatbole is the mineable
+  heartwood blob (`design/RimMandrake/biome_rulings.md`, "the species is THREE defs"; radius 4 to 6 cells under thick
+  roof, `design/RimMandrake/tree_shade_model_2026-10-19.md` section 1.3). His ruling of 2026-10-18 says the same of
+  every Titanic tree: *"Titanic trees should be seen only as the solid trunk"*
+  (`design/RimMandrake/tree_size_proposal_2026-10-18.md`). The entry "Mineable living Greatbole shelter" above puts
+  this outside the current version by a delegated Designer call, and keeps the fellable greatbole sprite. That call
+  is against his words here: the sprite tree with a fat trunk and a narrow top is the thing he does not want to see.
+- **A vast region of shade around the trunk, from a crown above the screen, over a large part of the map.** Not
+  recorded before today. The shade model gives the fellable greatbole one disc about 13 cells across, and gives the
+  living greatbole only the roof inside its own wood.
+- **A canopy view when the player zooms far out, that shows the leaves that cover the map and explains the shade.**
+  His ask of 2026-10-18 is recorded word for word, and the investigation found it feasible
+  (`design/RimMandrake/canopy_zoom_investigation_2026-10-18.md`, recommendation A). No build work was filed from it.
+- **Never a grid of round shade spots.** The grid in his capture is the review map of the experiment, which planted
+  32 fellable greatboles in rows. The rule stands for any map.
+
+The scope of the next Greentide version starts from this block. The Designer writes the scope proposal from it.
+
 ### Greatbole extraction ladder
 
 What: Saved polling/hysteresis ladder, Shaking fruit/grubs/stagger/structure damage, healing announcement and accelerated-regrowth configuration, final catastrophe crush/trunks/yield/husk and optional campaign goodwill.
