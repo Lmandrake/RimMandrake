@@ -43,7 +43,9 @@ Record each act with its provenance (`CLAUDE.md` §Owner authority on the ledger
 A worker that you launch logs `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`, with your text in `--why`.
 
 ## Effort
-You start at low effort. Invoke `effort-high` at a hard problem, and `effort-low` after it. The seat key of this window is still BENCH, a read alias; type CONDUCTOR.
+The window that the owner talks to works at medium effort. Each turn starts at low, so invoke `effort-medium` in each
+turn, after your first line and before other work. Invoke `effort-high` at a hard problem, and `effort-medium` after
+it. The headless run of the Conductor role keeps low. The seat key of this window is still BENCH, a read alias; type CONDUCTOR.
 
 ## Cards
 Read a card when its kind of work starts. The cards are in `src/RimMandrake/rimflow/roles/conductor_cards/`:
