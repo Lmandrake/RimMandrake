@@ -569,6 +569,48 @@ def t_runner_sync_is_one_command():
     ok(read(os.path.join(runner, "src/tool.py")) == "v1\n", "the code stays the pointer's")
     rec, _ = VP._read_json(os.path.join(ROOT, VP.RUNNERS_REL))
     ok(any(v.get("ok") for v in rec.values()), "the sync is recorded for the guard: %s" % rec)
+    VP.write(git(work, "rev-parse", "HEAD"), ROOT)
+    rc, out = quiet(seat_sync.main, ["--repo", runner])
+    ok(rc == 0 and "IN SYNC" in out, f"a pointer-only advance syncs: {out}")
+    ok(read(os.path.join(runner, "src/tool.py")) == "v3\n", "the code advances with the pointer")
+    ok(not os.path.exists(os.path.join(runner, "src/old.py")), "a verified deletion takes effect")
+    ok(git(runner, "status", "--porcelain") == "", "retiring an overlay leaves HEAD's index and files in place")
+
+
+def t_a_runner_read_never_sees_head_bytes_during_sync():
+    fresh_root()
+    _, work, runner, v1 = runner_fixture()
+    VP.write(v1, ROOT)
+    git(runner, "config", VP.MARK_KEY, "true")
+    tool = os.path.join(runner, "src/tool.py")
+    deleted = os.path.join(runner, "src/old.py")
+    import seat_sync
+    run = seat_sync.Git.run
+    bad_reads = []
+
+    def read_during_git(g, *args, **kwargs):
+        result = run(g, *args, **kwargs)
+        for path, expected in ((tool, "v1\n"), (deleted, "old\n")):
+            actual = read(path) if os.path.isfile(path) else None
+            if actual != expected:
+                bad_reads.append(f"{args[0]} at {os.path.basename(path)}: {actual!r}")
+        return result
+
+    with mock.patch.object(seat_sync.Git, "run", read_during_git):
+        for _ in range(2):
+            rc, out = quiet(seat_sync.main, ["--repo", runner])
+            ok(rc == 0 and git(runner, "rev-parse", "HEAD") == git(work, "rev-parse", "HEAD"),
+               f"runner synced with its code held in place: {out}")
+        os.remove(os.path.join(work, "src/tool.py"))
+        write(os.path.join(work, "src/old.py"), "new incarnation\n")
+        write(os.path.join(work, "infrastructure/state/data.txt"), "d3\n")
+        git(work, "add", "-A"), git(work, "commit", "-qm", "v3"), git(work, "push", "-q", "origin", "main")
+        rc, out = quiet(seat_sync.main, ["--repo", runner])
+        ok(rc == 0 and "SYNCED" in out, f"runner synced across a held deletion and re-addition: {out}")
+    ok(read(os.path.join(runner, "infrastructure/state/data.txt")) == "d3\n", "runner advances its data")
+    ok(git(runner, "write-tree") == git(work, "rev-parse", "HEAD^{tree}"),
+       "the runner index matches origin, so the held bytes cannot ride a staged commit")
+    ok(not bad_reads, f"a reader saw code change during sync: {bad_reads[:6]}")
 
 
 # ---- the nightly -------------------------------------------------------------------------------------------------
@@ -577,12 +619,16 @@ def t_runner_sync_reports_overlay_write_failure():
     fresh_root()
     _, _, runner, v1 = runner_fixture()
     VP.write(v1, ROOT)
+    git(runner, "pull", "-q", "--ff-only", "origin", "main")
     git(runner, "config", VP.MARK_KEY, "true")
     import seat_sync
     with mock.patch.object(VP, "_write_blob", side_effect=OSError("fixture disk full")):
         rc, out = quiet(seat_sync.main, ["--repo", runner])
-    ok(rc != 0 and "fixture disk full" in out and "SYNCED" not in out,
+    ok(rc != 0 and "fixture disk full" in out and "IN SYNC" not in out,
        "a failed overlay write cannot report a successful runner sync: %s %s" % (rc, out))
+    rc, out = quiet(seat_sync.main, ["--repo", runner])
+    ok(rc == 0 and read(os.path.join(runner, "src/tool.py")) == "v1\n",
+       f"retry finishes the interrupted overlay update: {out}")
 
 
 def t_nightly_ends_a_running_mod_test_at_the_deadline():
@@ -815,6 +861,7 @@ def main():
              t_tip_check_accepts_green_solo_rerun,
              t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone, t_tip_check_starts_the_pointer, t_runner_clone_runs_verified_code,
              t_runner_clone_holds_rules_with_their_code, t_runner_sync_is_one_command,
+             t_a_runner_read_never_sees_head_bytes_during_sync,
              t_runner_sync_reports_overlay_write_failure, t_nightly_ends_a_running_mod_test_at_the_deadline,
              t_nightly_fits_one_hour, t_left_out_goes_to_the_weekly_pass, t_weekly_service_reports_failure,
              t_record_skips_malformed_tip_line, t_nightly_catch_requires_previous_night_pass, t_record_counts_catches_not_noise,

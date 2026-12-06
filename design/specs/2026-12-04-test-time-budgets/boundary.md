@@ -88,16 +88,21 @@ A check holds a place inside a budget by its record: real catches per second of 
 - **runner_clone_runs_verified_code.** A runner clone (one marked by `verified_pointer.py mark <clone>`, the clone that
   the timers and the launchers run from) holds the newest data and the pointer's code. After each sync, every `.py` and
   `.sh` path under `src/`, `.claude/` and `infrastructure/githooks/` that differs between the pointer and HEAD takes the
-  pointer's bytes in the working tree; a path that HEAD deleted and the pointer holds is written back. Before each
-  sync, each such path is given back to HEAD's bytes. A path whose bytes are neither the pointer's nor HEAD's was edited
-  by a hand: it is never overwritten, and the sync says so. `ops_clocks.py check` does not count a path that holds the
+  pointer's bytes in the working tree; a path that HEAD deleted and the pointer holds is written back. A path whose
+  bytes are neither the pointer's nor HEAD's was edited by a hand. The overlay leaves it alone and says so.
+  `ops_clocks.py check` does not count a path that holds the
   overlay's bytes as a local edit of the deploy (`verified_pointer.laid_paths`); a hand edit still counts.
 - **runner_clone_holds_rules_with_their_code.** A rules file named in `verified_pointer.RULES_OF` (today
   `ops_watch_rules.json`, read by `ops_watch.py`) takes the pointer's bytes while its code is held back, so old code
   never reads new rules. A change of the rules alone stays the newest. Such a file holds no pause and no hold.
-- **runner_sync_is_one_command.** `verified_pointer.py sync <clone>` gives back the overlay, runs `seat_sync.py`, and lays
-  the overlay again. `seat_sync.py` does the same for a marked clone, so `land.sh` and the tick keep the overlay. The
+- **runner_sync_is_one_command.** `verified_pointer.py sync <clone>` runs `seat_sync.py` on a marked clone, so
+  `land.sh` and the tick keep the overlay. The
   units that pulled the runner clone with `git pull --ff-only` run this command instead.
+- **a_runner_read_never_sees_head_bytes_during_sync.** With the pointer fixed, a reader sees the pointer's files
+  throughout sync, including when origin changes, deletes or re-adds a held file. Data and the branch still advance.
+  A pointer change applies verified file changes after the Git update, using atomic replacement for each file.
+  A sync with an existing overlay refuses if the pointer is unavailable or an upstream file/directory change
+  makes it impossible to keep the held paths.
 - **pointer_pull_copies_the_project_pointer.** One tip check runs for the project, on Archmagi. Another machine
   (SteveDesktop) reads its pointer: `pointer_pull.py run --from archmagi-wsl --runner <clone>` (unit
   `rm-verified-pointer`, SteveDesktop only, every 5 minutes) copies `pointer.json`, `reading.json`, `state.json` and

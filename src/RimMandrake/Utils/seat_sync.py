@@ -37,6 +37,7 @@ import argparse
 import collections
 import ctypes
 import fcntl
+import functools
 import hashlib
 import os
 import shutil
@@ -85,10 +86,13 @@ class Git:
     def __init__(self, repo: str):
         self.repo = repo
 
-    def run(self, *a, check=True, inp: str | None = None) -> str:
+    def run(self, *a, check=True, inp: str | None = None, index: str | None = None) -> str:
         # surrogateescape: a patch is bytes, and a text file may hold a stray non-UTF-8 byte; it must round-trip into
         # patch-id, never crash the landing (RIMMANDRAKE_DECODE_LANDING_PATCHES_AS_BYTES_STRAY_BYTE_CRASHED).
-        r = _run_group(["git", "-C", self.repo, *a], inp=inp, text=True, errors="surrogateescape", env=_git_env())
+        env = _git_env()
+        if index is not None:
+            env["GIT_INDEX_FILE"] = index
+        r = _run_group(["git", "-C", self.repo, *a], inp=inp, text=True, errors="surrogateescape", env=env)
         if check and r.returncode:
             raise Refused(f"git {' '.join(a[:3])} failed: {(r.stderr or r.stdout).strip()}")
         return r.stdout
@@ -300,7 +304,7 @@ def _check_displaced(g: Git, head: str, target: str) -> None:
                       f"refs/rm-rescued/{orig}. Run `git cherry-pick {orig[:12]}`, then re-run.")
 
 
-def reset_keep(g: Git, head: str, target: str, keep: list[str] | None = None) -> str:
+def reset_keep(g: Git, head: str, target: str, keep: list[str] | None = None, protected=()) -> str:
     """`git reset --keep <target>` that never deletes a file upstream merely STOPPED TRACKING, and is not
     stopped by an untracked file that already holds exactly what the move would write.
 
@@ -313,7 +317,8 @@ def reset_keep(g: Git, head: str, target: str, keep: list[str] | None = None) ->
     itself refuses. publish.py calls this too, so both ways a seat clone moves main keep the files."""
     if keep is None:
         keep = untracked_upstream(g, head, target)
-    same, other = untracked_added(g, head, target, keep)
+    keep = [p for p in keep if p not in protected]
+    same, other = untracked_added(g, head, target, [*keep, *protected])
     if other:
         raise Refused(f"{len(other)} untracked path(s) sit where the move adds a DIFFERENT file (or cannot be "
                       f"hashed: a symlink, a directory, an unreadable file): " + ", ".join(other[:8])
@@ -323,7 +328,7 @@ def reset_keep(g: Git, head: str, target: str, keep: list[str] | None = None) ->
     if same:
         park, parked = _park_added(g, same)
     try:
-        note = _reset_keep_moved(g, head, target, keep)
+        note = _reset_keep_moved(g, head, target, keep, protected)
     except BaseException:
         if park is not None and g.run("rev-parse", "HEAD", check=False).strip() != target:
             stuck = _unpark_added(g, park, parked)  # the branch did not move: put our copies back
@@ -337,9 +342,25 @@ def reset_keep(g: Git, head: str, target: str, keep: list[str] | None = None) ->
     return note
 
 
-def _reset_keep_moved(g: Git, head: str, target: str, keep: list[str]) -> str:
-    if not keep:
+def _reset_worktree(g: Git, head: str, target: str, protected) -> None:
+    if not protected:
         g.run("reset", "-q", "--keep", target)
+        return
+    # Use the target's entries on both sides of the worktree update for protected paths. Git then carries their
+    # working files through even when the target deletes a path. The mixed reset updates only the index and refs.
+    with tempfile.TemporaryDirectory(prefix="rm-sync-index-", dir=os.path.dirname(sync_lock_path(g))) as tmp:
+        index = os.path.join(tmp, "index")
+        g.run("read-tree", head, index=index)
+        g.run("reset", "-q", target, "--pathspec-from-file=-", "--pathspec-file-nul",
+              inp="\0".join(sorted(protected)) + "\0", index=index)
+        base = g.run("write-tree", index=index).strip()
+    g.run("read-tree", "-m", "-u", base, target)
+    g.run("reset", "-q", "--mixed", "--no-refresh", target)
+
+
+def _reset_keep_moved(g: Git, head: str, target: str, keep: list[str], protected=()) -> str:
+    if not keep:
+        _reset_worktree(g, head, target, protected)
         _check_displaced(g, head, target)
         return ""
     aside = _new_park("rm-untrack-keep", Path(g.run("rev-parse", "--absolute-git-dir").strip()))
@@ -353,7 +374,7 @@ def _reset_keep_moved(g: Git, head: str, target: str, keep: list[str]) -> str:
             moved.append(k)
         g.run("rm", "-q", "--cached", "--ignore-unmatch", "--pathspec-from-file=-", "--pathspec-file-nul", inp=nul)
         try:
-            g.run("reset", "-q", "--keep", target)
+            _reset_worktree(g, head, target, protected)
         except Refused:
             g.run("reset", "-q", "--pathspec-from-file=-", "--pathspec-file-nul", inp=nul)
             raise
@@ -757,17 +778,18 @@ def _undo_carries(g: Git, items: list[dict], park: Path) -> str:
             f"files hold the peer's bytes plus upstream's; originals in {park}")
 
 
-def reset_merging(g: Git, head: str, target: str, keep: list[str] | None = None) -> str:
+def reset_merging(g: Git, head: str, target: str, keep: list[str] | None = None, protected=()) -> str:
     """reset_keep that carries live dirty files across the move instead of refusing on them (see the block above).
     Raises DirtyConflict, with every carry already made taken back out, only on a real overlap. Each dirty file's bytes are parked under
     .git/rm-dirty-parked/ first and stay there if anything fails after the first write."""
     if keep is None:
         keep = untracked_upstream(g, head, target)
-    items, stuck = dirty_merges(g, head, target, keep)
+    reset = functools.partial(reset_keep, protected=protected) if protected else reset_keep
+    items, stuck = dirty_merges(g, head, target, [*keep, *protected])
     if stuck:
         raise DirtyConflict(stuck)
     if not items:
-        return reset_keep(g, head, target, keep)
+        return reset(g, head, target, keep)
     parks = Path(g.run("rev-parse", "--absolute-git-dir").strip()) / PARK_DIR
     left = sorted(d.name for d in parks.iterdir()) if parks.is_dir() else []    # a run that died: its originals stay
     torn = sorted(str(f) for f in parks.glob(f"*/{REORDER_PARK}/*.jsonl")) if parks.is_dir() else []
@@ -796,7 +818,7 @@ def reset_merging(g: Git, head: str, target: str, keep: list[str] | None = None)
         g.run("update-index", "-z", "--index-info",
               inp="".join(f"{it['mode']} {it['blob']}\t{it['path']}\0" for it in items))
         try:
-            note = reset_keep(g, head, target, keep)
+            note = reset(g, head, target, keep)
         except Refused:
             if g.run("rev-parse", "HEAD").strip() == head:   # only the old HEAD owns the pre-carry index
                 back = "".join((f"{it['index'].split()[0]} {it['index'].split()[1]}\t{it['path']}\0" if it["index"]
@@ -871,7 +893,7 @@ def unlanded(g: Git) -> list[dict]:
     return [r for r in _local_commits(g, head, up) if not r["how"]]
 
 
-def plan(g: Git, superseded: tuple = ()) -> dict:
+def plan(g: Git, superseded: tuple = (), *, protected=()) -> dict:
     gd = Path(g.run("rev-parse", "--absolute-git-dir").strip())
     for marker in ("rebase-merge", "rebase-apply", "MERGE_HEAD", "CHERRY_PICK_HEAD", "REVERT_HEAD"):
         if (gd / marker).exists():
@@ -901,16 +923,28 @@ def plan(g: Git, superseded: tuple = ()) -> dict:
         raise Refused(f"local commit {row['subject']} is NOT on origin/main ({len(row['diff'])} path(s) differ, e.g. "
                       f"{row['diff'][0]}). Land it first (land.sh <sha> <paths>), then sync")
     # 2. files upstream stopped tracking stay on disk (with any local edit), so they never block the move
-    p["keep"] = untracked_upstream(g, head, up)
+    p["keep"] = [path for path in untracked_upstream(g, head, up) if path not in protected]
     # 3. dirty tracked paths that the move would rewrite
-    changing = set(g.lines("diff", "--name-only", "-z", "--no-renames", head, up)) - set(p["keep"])
+    changing = set(g.lines("diff", "--name-only", "-z", "--no-renames", head, up))
+    if protected:
+        parents = {str(parent) for path in changing for parent in Path(path).parents}
+        overlap = sorted(path for path in protected if path in parents or any(
+            str(parent) in changing for parent in Path(path).parents))
+        if overlap:
+            raise Refused(f"the move changes the file/directory layout of held code: {', '.join(overlap[:8])}")
+        staged = set(g.lines("diff", "--cached", "--name-only", "-z", "--no-renames", head)) & set(protected)
+        if staged:
+            staged.intersection_update(g.lines("diff", "--cached", "--name-only", "-z", "--no-renames", up))
+        if staged:
+            raise Refused(f"staged edits to held code: {', '.join(sorted(staged)[:8])}")
+    changing -= set(p["keep"]) | set(protected)
     dirty = set(g.lines("diff", "--name-only", "-z", "--no-renames", "HEAD")) & changing
     if dirty:
         dl = sorted(dirty)
         ub, wt = g.blobs(up, dl), g.wt_hashes(dl)
         bad = [d for d in dl if ub.get(d) != wt.get(d)]
         p["stage"] = [d for d in dl if d not in bad]
-        stuck = set(dirty_merges(g, head, up, p["keep"])[1])
+        stuck = set(dirty_merges(g, head, up, [*p["keep"], *protected])[1])
         if stuck:
             bl = sorted(stuck)
             raise Refused(f"{len(bl)} dirty file(s) really overlap upstream's change: "
@@ -918,7 +952,7 @@ def plan(g: Git, superseded: tuple = ()) -> dict:
                           + ". Publish or move aside YOUR edit to those paths, then sync")
         p["merge"] = [d for d in bad]
     # 4. untracked files where upstream adds a file
-    added = set(g.lines("diff", "--name-only", "-z", "--no-renames", "--diff-filter=A", head, up))
+    added = set(g.lines("diff", "--name-only", "-z", "--no-renames", "--diff-filter=A", head, up)) - set(protected)
     al, untracked = sorted(added), set()
     for i in range(0, len(al), 500):    # chunked like blobs(): a big landing would overflow one argv (E2BIG)
         untracked.update(g.lines("ls-files", "-z", "--others", "--", *al[i:i + 500]))
@@ -932,7 +966,7 @@ def plan(g: Git, superseded: tuple = ()) -> dict:
     return p
 
 
-def apply(g: Git, p: dict, seat: str) -> str:
+def apply(g: Git, p: dict, seat: str, *, protected=()) -> str:
     stamp = time.strftime("%Y%m%d_%H%M%S")
     notes = []
     if p["local"]:
@@ -955,7 +989,7 @@ def apply(g: Git, p: dict, seat: str) -> str:
     for i in range(0, len(stage), 500):
         g.run("add", "-A", "--", *stage[i:i + 500])
     try:
-        note = reset_merging(g, p["head"], p["up"], p["keep"])
+        note = reset_merging(g, p["head"], p["up"], p["keep"], protected)
     except Refused as e:   # say what already happened (moved files, backup branch) before the refusal
         raise Refused(f"{e}" + (f" (already done: {'; '.join(notes)})" if notes else ""))
     if note:
@@ -965,7 +999,7 @@ def apply(g: Git, p: dict, seat: str) -> str:
 
 def sync_lock_path(g: Git) -> str:
     """The clone's one sync lock, in its git dir: every sync of the clone (./sync, ./publish, the runner units) holds it
-    from the overlay's give-back to its lay again."""
+    through the overlay update."""
     return os.path.join(g.run("rev-parse", "--absolute-git-dir").strip(), "rm-seat-sync.lock")
 
 
@@ -996,48 +1030,39 @@ def main(argv=None) -> int:
 
 def _main_locked(g, a) -> int:
     seat = os.path.basename(g.repo)
-    # runner_sync_is_one_command (design/specs/2026-12-04-test-time-budgets/boundary.md): a runner clone gives its
-    # overlay of the last-verified pointer's code back before the sync and lays it again after, so the sync sees a clean
-    # tree and the timers keep running the pointer's code. Its lines go to stderr: callers read stdout's last line.
     runner = None
-    if not a.dry_run:
-        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        try:
-            import verified_pointer as VP
-            if VP.is_runner(g.repo):
-                runner = VP
-                VP.give_back(g.repo, say=lambda s: print(s, file=sys.stderr))
-        except (ImportError, OSError, RuntimeError, subprocess.SubprocessError) as e:
-            print("verified_pointer: the overlay could not be given back: %s" % e, file=sys.stderr)
-            runner = None
-    success = []
-    overlay_error = None
     try:
-        rc = _sync(g, a, seat, success.append)
-    finally:
-        if runner is not None:
-            try:
-                _n, why = runner.lay(g.repo, say=lambda s: print(s, file=sys.stderr))
-                if why:
-                    print("verified_pointer: %s" % why, file=sys.stderr)
-            except (OSError, RuntimeError, subprocess.SubprocessError) as e:
-                overlay_error = "verified_pointer: the overlay could not be laid: %s" % e
-                print(overlay_error, file=sys.stderr)
-    if rc == 0 and overlay_error:
-        print(f"REFUSED: {overlay_error}")
+        # Some offline users load seat_sync directly by path.
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import verified_pointer as VP
+        if VP.is_runner(g.repo):
+            runner = VP
+        return _sync(g, a, seat, runner=runner)
+    except (OSError, RuntimeError, subprocess.SubprocessError) as e:
+        print(f"REFUSED: {e}")
         return 1
-    for line in success:
-        print(line)
-    return rc
 
 
-def _sync(g, a, seat, success=print):
+def _sync(g, a, seat, runner=None):
     try:
         if not a.no_fetch:
             g.run("fetch", "-q", "origin")
-        p = plan(g, tuple(a.superseded))
+        overlay = None
+        if runner is not None:
+            head = g.run("rev-parse", "HEAD").strip()
+            up = g.run("rev-parse", "refs/remotes/origin/main").strip()
+            overlay = runner.plan_overlay(g, head, up)
+        protected = overlay.protected if overlay is not None else ()
+        p = plan(g, tuple(a.superseded), protected=protected)
+        if overlay is not None and (p["head"], p["up"]) != (head, up):
+            raise Refused("HEAD or origin/main moved while reading the runner overlay. Re-run sync.")
+        def finish():
+            if overlay is not None and not a.dry_run:
+                overlay.apply(say=lambda s: print(s, file=sys.stderr))
+
         if p["already"]:
-            success(f"IN SYNC {p['head'][:9]}")
+            finish()
+            print(f"IN SYNC {p['head'][:9]}")
             return 0
         for subj, how in p["local"]:
             print(f"  local {subj}  [{how}]")
@@ -1052,11 +1077,12 @@ def _sync(g, a, seat, success=print):
         if a.dry_run:
             print(f"WOULD SYNC {p['head'][:9]} -> {p['up'][:9]}")
             return 0
-        note = apply(g, p, seat)
+        note = apply(g, p, seat, protected=protected)
+        finish()
     except Refused as e:
         print(f"REFUSED: {e}")
         return 1
-    success(f"SYNCED {p['head'][:9]} -> {p['up'][:9]}" + (f"  ({note})" if note else ""))
+    print(f"SYNCED {p['head'][:9]} -> {p['up'][:9]}" + (f"  ({note})" if note else ""))
     return 0
 
 

@@ -6,14 +6,14 @@ Page: design/specs/2026-12-04-test-time-budgets/boundary.md (runner_clone_runs_v
 budget_waits_for_the_pointer). Item RIMMANDRAKE_BUILD_TEST_TIME_BUDGETS_DOOR_120_SECONDS_NIGHTLY_ONE_HOUR.
 
 The owner's card of 2026-12-04, "How should pipeline code land?": Land first, pointer guards. A runner clone (the clone
-that the timers and the launchers run from) keeps the newest data (ledger, state, design) and the pointer's code: after
-each sync, each code path that differs between the pointer and HEAD takes the pointer's bytes in the working tree (the
-overlay). Before each sync the overlay is given back, so the sync sees a clean tree.
+that the timers and the launchers run from) keeps the newest data (ledger, state, design) and the pointer's code.
+Sync leaves held files in place while Git moves the branch and data. Afterwards it replaces files whose verified
+bytes or mode changed.
 
     verified_pointer.py show                  the pointer, the tip check's last reading, the runners, and whether it guards
     verified_pointer.py mark <clone>          make <clone> a runner clone (git config rm.runsVerified true), then sync it
     verified_pointer.py unmark <clone>        give the overlay back and stop
-    verified_pointer.py sync <clone>          give back, seat_sync.py, lay again (what the units run)
+    verified_pointer.py sync <clone>          run seat_sync.py with the overlay (what the units run)
     verified_pointer.py lay|give-back <clone> one half, by hand
 
 Exit: 0 done; 1 refused (the line says why); 3 could not look.
@@ -23,10 +23,12 @@ import datetime
 import hashlib
 import json
 import os
+import stat
 import subprocess
 import sys
 import tempfile
 import time
+from dataclasses import dataclass
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -127,7 +129,8 @@ def guarding(root=None, now=None):
 # ---- the runner clone -----------------------------------------------------------------------------------------------
 
 def _git(repo, *a, check=True, binary=False):
-    r = subprocess.run(["git", "-C", repo, *a], capture_output=True, text=not binary, timeout=GIT_S,
+    r = subprocess.run(["git", "-C", repo, "--literal-pathspecs", *a], capture_output=True, text=not binary,
+                       errors=None if binary else "surrogateescape", timeout=GIT_S,
                        stdin=subprocess.DEVNULL)
     if check and r.returncode:
         err = r.stderr.decode(errors="replace") if binary else r.stderr
@@ -165,6 +168,18 @@ def _file_blob(repo, path):
         return _blob_hash(f.read())
 
 
+def _file_entry(repo, path):
+    """The working file's mode and blob, None if absent, or an entry Git must not overwrite as an overlay."""
+    full = os.path.join(repo, path)
+    try:
+        mode = os.lstat(full).st_mode
+    except FileNotFoundError:
+        return None
+    if not stat.S_ISREG(mode):
+        return "other"
+    return f"{'100755' if mode & stat.S_IXUSR else '100644'} {_file_blob(repo, path)}"
+
+
 def _tree_entry(repo, rev, path):
     """-> (mode, blob) of `path` at `rev`, or (None, None)."""
     r = _git(repo, "ls-tree", "-z", rev, "--", path, check=False)
@@ -178,11 +193,15 @@ def _write_blob(repo, path, blob, mode):
     data = _git(repo, "cat-file", "blob", blob, binary=True).stdout
     full = os.path.join(repo, path)
     os.makedirs(os.path.dirname(full) or ".", exist_ok=True)
-    tmp = full + ".rm-overlay-tmp"
-    with open(tmp, "wb") as f:
-        f.write(data)
-    os.chmod(tmp, 0o755 if mode == "100755" else 0o644)
-    os.replace(tmp, full)
+    fd, tmp = tempfile.mkstemp(prefix=".rm-overlay-", dir=os.path.dirname(full))
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+            os.fchmod(f.fileno(), 0o755 if mode == "100755" else 0o644)
+        os.replace(tmp, full)
+    finally:
+        if os.path.exists(tmp):
+            os.remove(tmp)
 
 
 def _record_runner(repo, root, **kw):
@@ -201,7 +220,24 @@ def laid_paths(repo):
         doc, _why = _read_json(_overlay_path(repo))
     except (OSError, RuntimeError, subprocess.SubprocessError):
         return set()
-    return {p for p, e in (doc.get("paths") or {}).items() if isinstance(e, dict) and _file_blob(repo, p) == e.get("p")}
+    return {p for p, entries in _owned_entries(doc).items() if _matches(_file_entry(repo, p), entries)}
+
+
+def _owned_entries(doc):
+    owned = {}
+    for entries in (doc.get("paths") or {}, doc.get("pending") or {}):
+        for path, entry in entries.items():
+            if isinstance(entry, dict) and entry.get("p"):
+                owned.setdefault(path, []).append(entry)
+    return owned
+
+
+def _matches(current, entries):
+    if current is None or current == "other":
+        return False
+    mode, blob = current.split()
+    # Older records stored only blobs.
+    return any(blob == entry["p"] and mode == entry.get("mode", mode) for entry in entries)
 
 
 def give_back(repo, say=print):
@@ -212,23 +248,17 @@ def give_back(repo, say=print):
     if not doc:
         return []
     kept = []
-    for p, e in sorted((doc.get("paths") or {}).items()):
-        now = _file_blob(repo, p)
-        if now != e.get("p"):
-            if now != e.get("h"):
-                kept.append(p)
-            continue
+    for p, entries in sorted(_owned_entries(doc).items()):
+        now = _file_entry(repo, p)
         mode, head_blob = _tree_entry(repo, "HEAD", p)
-        if head_blob is None:
-            if e.get("h") is None:              # HEAD deleted it: the overlay wrote it back; take it away again
-                os.remove(os.path.join(repo, p))
-            else:
+        if not _matches(now, entries):
+            if now != (f"{mode} {head_blob}" if head_blob else None):
                 kept.append(p)
             continue
-        if head_blob != e.get("h"):             # HEAD moved this path under the overlay (a pull past the sync): leave it
-            kept.append(p)
+        if not any(e.get("h") == head_blob for e in entries):
+            kept.append(p)                     # HEAD moved outside seat_sync
             continue
-        _git(repo, "checkout", "-q", "HEAD", "--", p)
+        _set_file(repo, p, f"{mode} {head_blob}" if head_blob else None, now)
     os.remove(path)
     if kept:
         say("verified_pointer: %d overlaid path(s) changed by a hand, left as they are: %s"
@@ -236,61 +266,134 @@ def give_back(repo, say=print):
     return kept
 
 
-def lay(repo, root=None, say=print):
-    """Lay the overlay on a runner clone: each code path that differs between the pointer and HEAD takes the pointer's
-    bytes. -> (n overlaid, why) ; why is None on success."""
+def _wanted(repo, pointer, head):
+    if not pointer:
+        return {}, "no last-verified pointer"
+    if _git(repo, "cat-file", "-e", pointer + "^{commit}", check=False).returncode:
+        return {}, f"the pointer {pointer[:12]} is not in this clone (fetch it)"
+    if head == pointer or _git(repo, "merge-base", "--is-ancestor", head, pointer, check=False).returncode == 0:
+        return {}, None
+    if _git(repo, "merge-base", "--is-ancestor", pointer, head, check=False).returncode:
+        return {}, f"the pointer {pointer[:12]} is not an ancestor of HEAD {head[:12]}"
+    parts = _git(repo, "diff", "--raw", "--no-abbrev", "--no-renames", "-z", pointer, head).stdout.split("\0")
+    changed = {}
+    for meta, path in zip(parts[0::2], parts[1::2]):
+        pmode, _hmode, pblob, hblob, _status = meta[1:].split()
+        if pmode in ("100644", "100755"):
+            changed[path] = {"p": pblob, "h": hblob if hblob.strip("0") else None, "mode": pmode}
+    return {path: entry for path, entry in changed.items()
+            if is_code(path) or (RULES_OF.get(path) in changed and is_code(RULES_OF[path]))}, None
+
+
+def _set_file(repo, path, wanted, current):
+    if wanted == current:
+        return
+    if wanted is None:
+        os.remove(os.path.join(repo, path))
+    else:
+        mode, blob = wanted.split()
+        _write_blob(repo, path, blob, mode)
+
+
+@dataclass
+class Overlay:
+    repo: str
+    root: str
+    head: str
+    pointer: str | None
+    wanted: dict
+    snapshots: dict
+    target: dict
+    hand: list
+    why: str | None
+
+    @property
+    def protected(self):
+        return self.snapshots.keys()
+
+    def apply(self, say=print):
+        if self.why:
+            _record_runner(self.repo, self.root, synced_at=_now_iso(), ok=False, why=self.why)
+            say(f"verified_pointer: {self.why}: the clone runs HEAD's code")
+            return 0, self.why
+        if _git(self.repo, "rev-parse", "HEAD").stdout.strip() != self.head:
+            raise RuntimeError("HEAD moved while applying the runner overlay. Re-run sync.")
+        path = _overlay_path(self.repo)
+        laid, before, pending = {}, {}, {}
+        transitions = {}
+        for rel, snapshot in self.snapshots.items():
+            entry = self.wanted.get(rel)
+            desired = f"{entry['mode']} {entry['p']}" if entry else self.target.get(rel)
+            if _file_entry(self.repo, rel) != snapshot:
+                self.hand.append(rel)
+                continue
+            if entry:
+                laid[rel] = entry
+            if desired != snapshot:
+                transitions[rel] = (desired, snapshot)
+                if entry:
+                    pending[rel] = entry
+                if snapshot:
+                    mode, blob = snapshot.split()
+                    head_blob = self.target[rel].split()[1] if rel in self.target else None
+                    before[rel] = {"p": blob, "h": head_blob, "mode": mode}
+        record = {"pointer": self.pointer, "head": self.head, "at": _now_iso()}
+        if transitions:
+            # A retry can recognize both the previous file and a replacement already written before an interruption.
+            _write_json(path, dict(record, paths={**laid, **before}, pending=pending))
+            for rel, (desired, snapshot) in transitions.items():
+                _set_file(self.repo, rel, desired, snapshot)
+        _write_json(path, dict(record, paths=laid))
+        _record_runner(self.repo, self.root, synced_at=_now_iso(), ok=True, pointer=self.pointer, head=self.head,
+                       overlaid=len(laid), hand=self.hand[:20])
+        if self.hand:
+            say("verified_pointer: %d code path(s) changed by a hand are not overlaid: %s"
+                % (len(self.hand), ", ".join(self.hand[:5])))
+        say("verified_pointer: %s runs the code of %s (%d path(s) overlaid), data of %s"
+            % (self.repo, self.pointer[:12], len(laid), self.head[:12]))
+        return len(laid), None
+
+
+def plan_overlay(g, head, target, root=None):
+    """Read the intended overlay and the files Git must leave in place. No writes until the branch has moved."""
     root = root or rm_root()
-    p = sha(root)
-    if not p:
-        _record_runner(repo, root, synced_at=_now_iso(), ok=False, why="no pointer")
-        return 0, "no last-verified pointer: the clone runs HEAD's code"
-    head = _git(repo, "rev-parse", "HEAD").stdout.strip()
-    if _git(repo, "cat-file", "-e", p + "^{commit}", check=False).returncode:
-        _record_runner(repo, root, synced_at=_now_iso(), ok=False, why="pointer not in clone")
-        return 0, "the pointer %s is not in this clone (fetch it): the clone runs HEAD's code" % p[:12]
-    if p == head or _git(repo, "merge-base", "--is-ancestor", head, p, check=False).returncode == 0:
-        _record_runner(repo, root, synced_at=_now_iso(), ok=True, pointer=p, head=head, overlaid=0)
-        return 0, None                          # HEAD is the pointer or older: its code is verified already
-    if _git(repo, "merge-base", "--is-ancestor", p, head, check=False).returncode:
-        _record_runner(repo, root, synced_at=_now_iso(), ok=False, why="pointer not under HEAD")
-        return 0, "the pointer %s is not an ancestor of HEAD %s: the clone runs HEAD's code" % (p[:12], head[:12])
-    r = _git(repo, "diff", "--name-status", "--no-renames", "-z", p, head)
-    parts = [x for x in r.stdout.split("\0") if x]
-    entries, hand = {}, []
-    changed = [path for st, path in zip(parts[0::2], parts[1::2]) if st[0] != "A"]
-
-    def hold(path):
-        pmode, pblob = _tree_entry(repo, p, path)
-        hmode, hblob = _tree_entry(repo, head, path)
-        if pblob is None:
-            return
-        now = _file_blob(repo, path)
-        if now not in (hblob, pblob):
+    doc, failure = _read_json(_overlay_path(g.repo))
+    if failure and failure != "none yet":
+        raise RuntimeError(f"could not read the runner overlay: {failure}")
+    previous = _owned_entries(doc)
+    pointer = sha(root)
+    wanted, why = _wanted(g.repo, pointer, target)
+    if why and previous:
+        raise RuntimeError(f"{why}; the existing runner overlay stays in place")
+    paths = sorted(previous.keys() | wanted.keys())
+    old = g.entries(head, paths)
+    incoming = old if head == target else g.entries(target, paths)
+    snapshots, hand = {}, []
+    for path in sorted(paths, key=lambda p: p in RULES_OF):
+        if RULES_OF.get(path) in hand:
+            wanted.pop(path, None)
+            if path not in previous:
+                continue
+        current = _file_entry(g.repo, path)
+        entry = wanted.get(path)
+        intended = f"{entry['mode']} {entry['p']}" if entry else incoming.get(path)
+        if current != "other" and (current in (old.get(path), intended) or _matches(current, previous.get(path, ()))):
+            snapshots[path] = current
+        else:
             hand.append(path)
-            return
-        if now != pblob:
-            _write_blob(repo, path, pblob, pmode)
-        entries[path] = {"p": pblob, "h": hblob}
+    return Overlay(g.repo, root, target, pointer, wanted, snapshots, incoming, hand, why)
 
-    for path in changed:
-        if is_code(path):
-            hold(path)
-    for path in changed:
-        if RULES_OF.get(path) in entries:
-            hold(path)
-    _write_json(_overlay_path(repo), {"pointer": p, "head": head, "at": _now_iso(), "paths": entries})
-    _record_runner(repo, root, synced_at=_now_iso(), ok=True, pointer=p, head=head, overlaid=len(entries),
-                   hand=hand[:20])
-    if hand:
-        say("verified_pointer: %d code path(s) changed by a hand are not overlaid: %s" % (len(hand), ", ".join(hand[:5])))
-    say("verified_pointer: %s runs the code of %s (%d path(s) overlaid), data of %s"
-        % (repo, p[:12], len(entries), head[:12]))
-    return len(entries), None
+
+def lay(repo, root=None, say=print):
+    """Lay the overlay against the clone's current HEAD. Return the number overlaid and any pointer problem."""
+    from seat_sync import Git
+
+    head = _git(repo, "rev-parse", "HEAD").stdout.strip()
+    return plan_overlay(Git(repo), head, head, root).apply(say)
 
 
 def sync(repo, root=None, say=print, runner=subprocess.run):
-    """give_back, seat_sync.py (which lays again on a marked clone), and lay when seat_sync did not run. -> seat_sync's
-    exit code and last line."""
+    """Run seat_sync.py. Return its exit code and last line."""
     r = runner([sys.executable, os.path.join(HERE, "seat_sync.py"), "--repo", repo], capture_output=True, text=True,
                timeout=GIT_S * 2, stdin=subprocess.DEVNULL)
     lines = ((r.stdout or "") + (r.stderr or "")).strip().splitlines()
