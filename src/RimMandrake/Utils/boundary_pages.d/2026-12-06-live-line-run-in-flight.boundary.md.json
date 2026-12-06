@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-06-live-line-run-in-flight/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_live_run_in_flight.py"
+}

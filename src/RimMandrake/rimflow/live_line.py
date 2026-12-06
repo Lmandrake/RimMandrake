@@ -19,6 +19,10 @@ A reading older than the commit while the commit itself is younger than max_age 
 not had its cadence to run since (LIVECHECK_FIX_JUMPS_THE_GUN; fourteen fixes ended live_broken minutes after landing).
 check() still returns a reason (the close gate refuses), but as a NotYet, which not_yet() tells apart so a caller waits.
 Once the commit is older than max_age with no newer reading, the unit missed its cadence: that is broken.
+
+A timer's last firing older than max_age while the run that firing started is still in flight, inside the service's own
+finite TimeoutStartUSec, holds: the timer cannot fire again until that run ends (_in_flight;
+design/specs/2026-12-06-live-line-run-in-flight/boundary.md). A `reading=` line is judged by its reading alone.
 """
 import json
 import os
@@ -327,8 +331,56 @@ def check(line, settings=None, now=None, not_before=0, runner=subprocess.run, st
     if mt < not_before:        # before the age test: a stale reading under a fresh commit is still a wait
         return _predates(name, now, not_before, p["max_age_s"])
     if now - mt > p["max_age_s"]:
-        return "%s is %d s old (max %d)" % (name, now - mt, p["max_age_s"])
+        why = "%s is %d s old (max %d)" % (name, now - mt, p["max_age_s"])
+        if p["reading"]:          # a run in flight excuses the firing's age, never a reading's
+            return why
+        flight = _in_flight(unit, mt, now, runner)
+        if flight is True:
+            return None
+        return why + flight if flight else why
     return None
+
+
+SPAN_S = {"us": 1e-6, "ms": 1e-3, "s": 1, "min": 60, "h": 3600, "d": 86400, "w": 604800, "M": 2629800, "y": 31557600}
+SPAN_RX = re.compile(r"(\d+(?:\.\d+)?)(us|ms|s|min|h|d|w|M|y)")
+
+
+def _span_s(text):
+    """systemd's time span ('1h', '1min 30s', '500ms') -> seconds | None (infinity, empty or unreadable)."""
+    parts = (text or "").split()
+    if not parts:
+        return None
+    total = 0.0
+    for part in parts:
+        m = SPAN_RX.fullmatch(part)
+        if not m:
+            return None
+        total += float(m.group(1)) * SPAN_S[m.group(2)]
+    return int(total) if total == int(total) else total
+
+
+def _in_flight(timer, fired, now, runner):
+    """A timer cannot fire while the run that its last firing started still runs (OnUnitInactiveSec), so the firing
+    ages through a long run of a unit that works (BENCH_WIRE_BACKSTOP_STILL_ON_GOODBYE, 2026-12-06: an 812 s beat read
+    as an outage). -> True: the run that this firing started is in flight, inside its own finite TimeoutStartUSec (the
+    hang guard systemd enforces) | a ' (...)' tail that says the run is past that timeout | None: no such run, or it
+    cannot be read; the age is judged as before."""
+    if not timer.endswith(".timer"):
+        return None
+    svc = (_systemctl_show(timer, "Triggers", runner).split() or [""])[0]
+    if not svc.endswith(".service"):
+        return None
+    if _systemctl_show(svc, "SubState", runner) not in ("start", "running"):
+        return None
+    start = _systemctl_show(svc, "ExecMainStartTimestamp", runner)
+    if not start.isdigit() or int(start) < fired - 5:     # a run that this firing did not start
+        return None
+    limit = _span_s(_systemctl_show(svc, "TimeoutStartUSec", runner))
+    if not limit:
+        return None
+    if now - int(start) <= limit:
+        return True
+    return " (its run in flight is past its %d s timeout)" % limit
 
 
 def can_see(runner=subprocess.run):

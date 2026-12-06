@@ -1,0 +1,42 @@
+# BOUNDARY: a timer's run in flight is alive (`live_line.check`), Design Version 0.1.0
+
+Code: `src/RimMandrake/rimflow/live_line.py` (`_in_flight`, `_span_s`, `SPAN_S`, `SPAN_RX` and the age branch of
+`check` that calls them). Item: `BENCH_WIRE_BACKSTOP_STILL_ON_GOODBYE`. Why: a oneshot service under
+`OnUnitInactiveSec` cannot fire again while its run lasts, so a promise `unit=<timer> max_age=N` read "N s old" during
+a long run of a unit that worked. On 2026-12-06T00:33Z the deadman read "last firing of rm-metronome.timer is 812 s old
+(max 600)" while beat 31696's dispatch phase ran 757 s inside its 1000 s limit; the beat ended exit 0, and the ring
+reopened two items and launched their fixers. The same ring hit rm-dispatcher.timer on 2026-11-04 (623 s, max 600).
+Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_live_run_in_flight.py`. This page covers only
+these parts of the file.
+
+## ACCEPTS (the only inputs this is built for)
+
+- **a-timer-that-triggers-one-service.** A `.timer` whose `Triggers` names a `.service` (the first one is read).
+- **systemd-spans.** `TimeoutStartUSec` in systemd's span form (`1h`, `1min 30s`, `500ms`, `infinity`).
+
+## DOES NOT SURVIVE (not promised)
+
+- **a-run-that-hangs-inside-its-timeout.** A run that hangs reads alive until its `TimeoutStartUSec` ends it (rm-metronome:
+  1 h; its phases are also cut at their own limits). The age promise then names the timeout. A promise that must see a
+  hang sooner names a `reading=` that the run writes as it works.
+- **a-timer-that-triggers-several-services.** Only the first service in `Triggers` is read.
+
+## PROMISES (each one is owed a test of the same name)
+
+- **a-run-in-flight-within-its-timeout-is-alive.** The run that the last firing started (SubState `start` or
+  `running`, begun no earlier than 5 s before the firing), inside its finite `TimeoutStartUSec`, makes the age promise hold.
+- **a-dead-service-is-judged-as-before.** No run in flight: the age is judged as before, in the old words.
+- **a-run-past-its-timeout-is-broken.** A run older than its timeout is broken, and the reason says the timeout.
+- **a-run-with-no-finite-timeout-is-judged-as-before.** `infinity`, empty or unreadable: nothing is excused.
+- **only-the-run-this-firing-started-counts.** A run begun before the last firing excuses nothing.
+- **a-simple-service-that-runs-counts.** SubState `running` (Type=simple) is a run in flight.
+- **an-unreadable-service-is-judged-as-before.** A systemctl call that fails excuses nothing.
+- **a-reading-is-never-excused.** A line with `reading=` is judged by the reading's age alone.
+- **an-owned-timer-reads-the-metronome-run.** A timer that a metronome phase owns reads rm-metronome.service's run.
+- **systemd-spans-read.** `_span_s` reads systemd's span forms to seconds, and `infinity`, empty or unknown to None.
+
+## Offline simulation: yes
+
+The test drives the real `check` against a fake `systemctl` (the runner argument), at the instance's own clock. The
+fake answers `show -P <prop>` as `systemctl --user show --timestamp=unix` does; one live probe on 2026-12-06 read a real
+beat in flight (`_in_flight -> True`, ExecMainStartTimestamp equal to LastTriggerUSec, TimeoutStartUSec `1h`).

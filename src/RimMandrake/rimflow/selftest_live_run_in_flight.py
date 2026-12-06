@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""selftest: a timer whose run is still in flight is alive, inside that run's own systemd timeout (live_line.check).
+
+A oneshot service under OnUnitInactiveSec cannot fire again while its run lasts, so "last firing N s old" grows through
+a long run of a unit that is working. Instance (BENCH_WIRE_BACKSTOP_STILL_ON_GOODBYE, 2026-12-06T00:33Z): the deadman
+read "last firing of rm-metronome.timer is 812 s old (max 600)" while beat 31696's dispatch phase ran 757 s (its limit
+1000 s) and the beat ended exit 0 at 16:32:13 PST; the ring reopened two items and launched their fixers. The same ring
+hit rm-dispatcher.timer on 2026-11-04 (623 s, max 600). Page: design/specs/2026-12-06-live-line-run-in-flight/boundary.md.
+
+    python3 src/RimMandrake/rimflow/selftest_live_run_in_flight.py
+"""
+import json
+import os
+import shutil
+import subprocess as SP
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import live_line as L  # noqa: E402
+
+FAILS = []
+NOW = 1_796_517_201          # 2026-12-06T00:33:21Z, the ring
+FIRED = NOW - 812            # beat 31696 began 16:19:33 PST
+
+
+def check(ok, msg):
+    print(("ok    " if ok else "FAIL  ") + msg)
+    if not ok:
+        FAILS.append(msg)
+
+
+def sysd(svc=None, timer="rm-metronome.timer", fired=FIRED, err=None):
+    """A fake systemctl. `svc` = the props of the service the timer triggers ({} = dead). `err` = props that fail."""
+    svc = dict({"SubState": "dead", "ActiveState": "inactive"}, **(svc or {}))
+    seen = []
+
+    def run(argv, **kw):
+        seen.append(argv)
+        verb, unit = argv[2], argv[-1]
+        if verb in ("is-enabled", "is-active"):
+            ok = unit == "rm-metronome.timer" or unit == timer
+            out = ("enabled" if verb == "is-enabled" else "active") if ok else "inactive"
+            return SP.CompletedProcess(argv, 0, out, "")
+        prop = argv[argv.index("-P") + 1]
+        if err and prop in err:
+            raise OSError("ssh: connection refused")
+        if unit.endswith(".timer"):
+            out = {"LastTriggerUSec": "@%d" % fired, "Triggers": unit[:-6] + ".service"}.get(prop, "")
+        else:
+            out = str(svc.get(prop, ""))
+        return SP.CompletedProcess(argv, 0, out, "")
+    run.seen = seen
+    return run
+
+
+def running(start=FIRED + 1, timeout="1h", sub="start"):
+    return {"SubState": sub, "ActiveState": "activating", "ExecMainStartTimestamp": "@%d" % start,
+            "TimeoutStartUSec": timeout}
+
+
+LINE = "unit=rm-metronome.timer max_age=10m"
+
+
+def t_a_run_in_flight_within_its_timeout_is_alive(tmp):
+    got = L.check(LINE, now=NOW, runner=sysd(running()))
+    check(got is None, "a-run-in-flight-within-its-timeout-is-alive: the 812 s beat that ended exit 0 holds (got %r)"
+          % got)
+
+
+def t_a_dead_service_is_judged_as_before(tmp):
+    got = L.check(LINE, now=NOW, runner=sysd({}))
+    check(bool(got) and "812 s old (max 600)" in got, "a-dead-service-is-judged-as-before: no run in flight, 812 s is "
+                                                      "broken in the old words (got %r)" % got)
+
+
+def t_a_run_past_its_timeout_is_broken(tmp):
+    got = L.check(LINE, now=NOW, runner=sysd(running(timeout="10min")))
+    check(bool(got) and "812 s old" in got and "timeout" in got,
+          "a-run-past-its-timeout-is-broken: a run older than its 600 s TimeoutStartUSec is broken, and says the "
+          "timeout (got %r)" % got)
+
+
+def t_a_run_with_no_finite_timeout_is_judged_as_before(tmp):
+    for t in ("infinity", "", "error OSError"):
+        got = L.check(LINE, now=NOW, runner=sysd(running(timeout=t)))
+        check(bool(got) and "812 s old" in got, "a-run-with-no-finite-timeout-is-judged-as-before: TimeoutStartUSec "
+                                                "%r excuses nothing (got %r)" % (t, got))
+
+
+def t_only_the_run_this_firing_started_counts(tmp):
+    got = L.check(LINE, now=NOW, runner=sysd(running(start=FIRED - 3600)))
+    check(bool(got) and "812 s old" in got, "only-the-run-this-firing-started-counts: a run begun an hour before the "
+                                            "last firing excuses nothing (got %r)" % got)
+
+
+def t_a_simple_service_that_runs_counts(tmp):
+    got = L.check(LINE, now=NOW, runner=sysd(running(sub="running")))
+    check(got is None, "a-simple-service-that-runs-counts: SubState 'running' is in flight (got %r)" % got)
+
+
+def t_an_unreadable_service_is_judged_as_before(tmp):
+    got = L.check(LINE, now=NOW, runner=sysd(running(), err={"Triggers", "SubState"}))
+    check(bool(got) and "812 s old" in got, "an-unreadable-service-is-judged-as-before: a systemctl that fails "
+                                            "excuses nothing (got %r)" % got)
+
+
+def t_a_reading_is_never_excused(tmp):
+    reading = os.path.join(tmp, "out.json")
+    with open(reading, "w") as f:
+        f.write("{}")
+    os.utime(reading, (NOW - 3000, NOW - 3000))
+    got = L.check("unit=rm-metronome.timer reading=%s max_age=10m" % reading, now=NOW, runner=sysd(running()))
+    check(bool(got) and "reading" in got and "old" in got, "a-reading-is-never-excused: a stale reading is broken "
+                                                           "while a run is in flight (got %r)" % got)
+
+
+def t_an_owned_timer_reads_the_metronome_run(tmp):
+    table = os.path.join(tmp, "phases.json")
+    with open(table, "w") as f:
+        json.dump({"phases": {"dispatch": {"owns": ["rm-dispatcher.timer"]}}}, f)
+    run = sysd(running())
+    got = L.check("unit=rm-dispatcher.timer max_age=10m", now=NOW, runner=run, phases=table)
+    asked = [a[-1] for a in run.seen if a[2] == "show"]
+    check(got is None and "rm-metronome.service" in asked and "rm-dispatcher.service" not in asked,
+          "an-owned-timer-reads-the-metronome-run: the metronome's beat in flight holds the owned timer (got %r, "
+          "asked %r)" % (got, asked))
+
+
+def t_systemd_spans_read(tmp):
+    span = getattr(L, "_span_s", None)
+    if span is None:
+        check(False, "systemd-spans-read: live_line has no _span_s")
+        return
+    for text, want in (("1h", 3600), ("15min", 900), ("1min 30s", 90), ("500ms", 0.5), ("2d 3h", 183600),
+                       ("1w", 604800), ("infinity", None), ("", None), ("soon", None)):
+        got = span(text)
+        check(got == want, "systemd-spans-read: %r -> %r (got %r)" % (text, want, got))
+
+
+def main():
+    tmp = tempfile.mkdtemp(prefix="selftest_live_run_in_flight_")
+    try:
+        t_a_run_in_flight_within_its_timeout_is_alive(tmp)
+        t_a_dead_service_is_judged_as_before(tmp)
+        t_a_run_past_its_timeout_is_broken(tmp)
+        t_a_run_with_no_finite_timeout_is_judged_as_before(tmp)
+        t_only_the_run_this_firing_started_counts(tmp)
+        t_a_simple_service_that_runs_counts(tmp)
+        t_an_unreadable_service_is_judged_as_before(tmp)
+        t_a_reading_is_never_excused(tmp)
+        t_an_owned_timer_reads_the_metronome_run(tmp)
+        t_systemd_spans_read(tmp)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    print("%d failure(s)" % len(FAILS))
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
