@@ -40,3 +40,4 @@ Lines written after that change:
   the caps (PoleGeometryTable, T_SPAN_ENDS_ON_INSULATORS_OFFLINE), so a span that does not leave along a stub shows the stub as a second,
   dangling wire. risk: at station 39 a span that leaves the pole north or south draws beside a painted stub that leads nowhere; erase the
   stubs by `art install` with a judge (no keep mark on the pole pictures), then rerun `wire_pole_art.py` and the check.
+- version/exercises.json, the 24 entries whose `why` says "derived by narrow_exercises.py" (the 0.3.0 checks and ten support rows), risk: each lists every C# file its declared C# reaches by type names (about 73 of 73), by parts, so a change in any Harmony patch, map component or other entry type reruns them where a list read from the scene would not; a hand-read list replaces the derived one, then `narrow_exercises.py` narrows it again.
