@@ -141,8 +141,34 @@ namespace RimMandrake.Ignition
             picked = IntVec3.Invalid;
             var list = new List<Cell2>(candidates.Count);
             foreach (IntVec3 c in candidates) if (c.InBounds(map)) list.Add(C2(c));
-            if (!fireEdge.TrySelectSafeEdgeIgnition(gameMap, WeatherWind, list, C2(centre), out Cell2 sel)) return false;
+            if (!RM_MovingFireKernel.SelectIncomingEdge(gameMap, fireEdge, WeatherWind, Prevailing, list, C2(centre),
+                S.IncomingFiresEnabled, out Cell2 sel, out _)) return false;
             picked = IV(sel);
+            return true;
+        }
+
+        /// <summary>Public incoming-fire contract (bar incoming_fire_from_upwind): chooses an upwind fuelled edge cell,
+        /// lights it through the moving edge, and returns the exact lit cell so the caller's warning points at the fire
+        /// that took. When incomingFiresEnabled is off, returns false with Disabled so the caller sends no warning.</summary>
+        public bool TryStartIncomingFire(IReadOnlyList<IntVec3> candidates, IntVec3 centre, string cause, string actor,
+            out IntVec3 litCell, out IncomingFireStatus status)
+        {
+            litCell = IntVec3.Invalid;
+            var list = new List<Cell2>(candidates != null ? candidates.Count : 0);
+            if (candidates != null)
+                for (int k = 0; k < candidates.Count; k++)
+                    if (candidates[k].InBounds(map)) list.Add(C2(candidates[k]));
+            if (!RM_MovingFireKernel.TryStartIncomingFire(gameMap, fireEdge, WeatherWind, Prevailing, list, C2(centre),
+                Now, S, cause, actor, OnKernelIgnited, out Cell2 sel, out status))
+            {
+                if (status == IncomingFireStatus.WaitingNoUpwindFuel) incomingWaited++;
+                return false;
+            }
+            litCell = IV(sel);
+            incomingLitX = litCell.x;
+            incomingLitZ = litCell.z;
+            incomingWarnX = litCell.x;
+            incomingWarnZ = litCell.z;
             return true;
         }
 
@@ -153,7 +179,9 @@ namespace RimMandrake.Ignition
             if (litTick[i] < 0) litTick[i] = t;
             if (declaredGroundFuel.Contains(i) && spillLitTick[i] < 0) spillLitTick[i] = t;
             burnCause[i] = burn.Cause;
-            burnActor[i] = RM_BurnRead.Name(burn.ActorId);
+            string actorName = RM_BurnRead.Name(burn.ActorId);
+            burnActor[i] = actorName;
+            RecordFireOrigin(cell, t, burn.Cause, actorName);
             embers.RegisterFireSource(t, cell, burn);
             IntVec3 c = IV(cell);
             if (c.GetFirstThing(map, ThingDefOf.Fire) == null)
@@ -232,6 +260,8 @@ namespace RimMandrake.Ignition
                     spreadLitTick[si] = Now;
                     spreadSourceX[si] = source.X;
                 }
+                RecordFireSpread(source, cell, Now, burnCause.TryGetValue(si, out string bc) ? bc : "unknown",
+                    burnActor.TryGetValue(si, out string ba) ? ba : "unknown");
             });
             EmitHearths(t);
             TickEmbers(t, before, wind);
@@ -263,6 +293,7 @@ namespace RimMandrake.Ignition
                     // the spot fire keeps its flight's lineage (contract AshAndBurn: cause and actor through spread)
                     burnCause[i] = string.IsNullOrEmpty(landing.Flight.Cause) ? "ember" : landing.Flight.Cause;
                     burnActor[i] = RM_BurnRead.Name(landing.Flight.ActorId);
+                    RecordFireSpread(landing.Flight.Source, tg, t, burnCause[i], burnActor[i]);
                     IntVec3 c = IV(tg);
                     if (c.GetFirstThing(map, ThingDefOf.Fire) == null)
                     {
@@ -416,6 +447,25 @@ namespace RimMandrake.Ignition
                 foreach (Cell2 c in fireEdge.Fires.Keys) { sx += c.X; sz += c.Y; }
                 return new IntVec3((int)(sx / fireEdge.Fires.Count), 0, (int)(sz / fireEdge.Fires.Count));
             }
+        }
+    }
+
+    /// <summary>Public static incoming-fire entry for tenant mods (Pyrelands fire clock, bar incoming_fire_from_upwind).
+    /// Returns true with litCell when an upwind edge fire took; false with Disabled when switched off (send no warning)
+    /// or WaitingNoUpwindFuel when no safe upwind edge has fuel.</summary>
+    public static class RM_IgnitionIncomingFire
+    {
+        public static bool TryStart(Map map, IReadOnlyList<IntVec3> candidates, IntVec3 centre, string cause, string actor,
+            out IntVec3 litCell, out IncomingFireStatus status)
+        {
+            RM_IgnitionMapComponent comp = RM_IgnitionMapComponent.Of(map);
+            if (comp == null)
+            {
+                litCell = IntVec3.Invalid;
+                status = IncomingFireStatus.Disabled;
+                return false;
+            }
+            return comp.TryStartIncomingFire(candidates, centre, cause, actor, out litCell, out status);
         }
     }
 }

@@ -511,8 +511,11 @@
       "src/RimMandrake/Ignition/Source/Game/Fan.cs",
       "src/RimMandrake/Ignition/Source/Game/Fire.cs",
       "src/RimMandrake/Ignition/Source/Game/FireOrders.cs",
+      "src/RimMandrake/Ignition/Source/Game/FireSense.cs",
+      "src/RimMandrake/Ignition/Source/Game/FireStartMark.cs",
       "src/RimMandrake/Ignition/Source/Game/FireWeather.cs",
       "src/RimMandrake/Ignition/Source/Game/Fixtures.cs",
+      "src/RimMandrake/Ignition/Source/Game/FoamPath.cs",
       "src/RimMandrake/Ignition/Source/Game/GasAndHazard.cs",
       "src/RimMandrake/Ignition/Source/Game/Generated/RM_SurfaceFields.g.cs",
       "src/RimMandrake/Ignition/Source/Game/HeatAshSky.cs",
@@ -521,6 +524,7 @@
       "src/RimMandrake/Ignition/Source/Game/RM_GameIgnitionMap.cs",
       "src/RimMandrake/Ignition/Source/Game/RM_IgnitionMapComponent.cs",
       "src/RimMandrake/Ignition/Source/Game/SmokePaint.cs",
+      "src/RimMandrake/Ignition/Source/Game/Soot.cs",
       "src/RimMandrake/Ignition/Source/Game/Wind.cs",
       "src/RimMandrake/Ignition/Source/Kernel/"
     ],
@@ -563,6 +567,78 @@
       "src/RimMandrake/Ignition/Source/Game/FireOrders.cs",
       "src/RimMandrake/Ignition/Source/Game/Cover.cs",
       "src/RimMandrake/Ignition/Source/Game/Comps.cs::RM_CompShotWatch,CompProperties_ShotWatch"
+    ],
+    "sc_ash_storm": [
+      "src/RimMandrake/Ignition/Source/RM_IgnitionMod.cs",
+      "src/RimMandrake/Ignition/Source/RM_IgnitionSettings.cs",
+      "src/RimMandrake/Ignition/Source/Kernel/RM_IgnitionSettingsData.cs",
+      "src/RimMandrake/Ignition/Source/Kernel/RM_IgnitionTypes.cs",
+      "src/RimMandrake/Ignition/Source/Game/RM_IgnitionMapComponent.cs",
+      "src/RimMandrake/Ignition/Source/Game/Generated/RM_SurfaceFields.g.cs",
+      "src/RimMandrake/Ignition/Source/Game/Fixtures.cs",
+      "src/RimMandrake/Ignition/Source/Game/Wind.cs",
+      "src/RimMandrake/Ignition/Source/Kernel/RM_WindKernel.cs",
+      "src/RimMandrake/Ignition/Source/Game/HeatAshSky.cs",
+      "src/RimMandrake/Ignition/Source/Game/DunesAdapter.cs",
+      "src/RimMandrake/Ignition/Source/Kernel/RM_AshKernel.cs",
+      "src/RimMandrake/Ignition/Source/Game/Jobs.cs"
+    ],
+    "sc_each_effect_once": [
+      "src/RimMandrake/Ignition/Source/RM_IgnitionMod.cs",
+      "src/RimMandrake/Ignition/Source/RM_IgnitionSettings.cs",
+      "src/RimMandrake/Ignition/Source/Kernel/RM_IgnitionSettingsData.cs",
+      "src/RimMandrake/Ignition/Source/Game/RM_IgnitionMapComponent.cs",
+      "src/RimMandrake/Ignition/Source/Game/Generated/RM_SurfaceFields.g.cs",
+      "src/RimMandrake/Ignition/Source/Game/Fixtures.cs",
+      "src/RimMandrake/Ignition/Source/Game/Blast.cs",
+      "src/RimMandrake/Ignition/Source/Game/Soot.cs",
+      "src/RimMandrake/Ignition/Source/Kernel/RM_BlastKernel.cs",
+      "src/RimMandrake/Ignition/Source/Kernel/RM_SootKernel.cs"
+    ],
+    "sc_foam_path_through_fire": [
+      "src/RimMandrake/Ignition/Source/RM_IgnitionMod.cs",
+      "src/RimMandrake/Ignition/Source/RM_IgnitionSettings.cs",
+      "src/RimMandrake/Ignition/Source/Kernel/RM_IgnitionSettingsData.cs",
+      "src/RimMandrake/Ignition/Source/Game/RM_IgnitionMapComponent.cs",
+      "src/RimMandrake/Ignition/Source/Game/Generated/RM_SurfaceFields.g.cs",
+      "src/RimMandrake/Ignition/Source/Game/Fixtures.cs",
+      "src/RimMandrake/Ignition/Source/Game/Fire.cs",
+      "src/RimMandrake/Ignition/Source/Game/FoamPath.cs",
+      "src/RimMandrake/Ignition/Source/Kernel/RM_FoamPathKernel.cs"
+    ],
+    "sc_fire_sense": [
+      "src/RimMandrake/Ignition/Source/RM_IgnitionMod.cs",
+      "src/RimMandrake/Ignition/Source/RM_IgnitionSettings.cs",
+      "src/RimMandrake/Ignition/Source/Kernel/RM_IgnitionSettingsData.cs",
+      "src/RimMandrake/Ignition/Source/Game/RM_IgnitionMapComponent.cs",
+      "src/RimMandrake/Ignition/Source/Game/Generated/RM_SurfaceFields.g.cs",
+      "src/RimMandrake/Ignition/Source/Game/Fixtures.cs",
+      "src/RimMandrake/Ignition/Source/Game/Wind.cs",
+      "src/RimMandrake/Ignition/Source/Game/FireSense.cs",
+      "src/RimMandrake/Ignition/Source/Kernel/RM_FireSenseKernel.cs"
+    ],
+    "sc_incoming_fire_upwind": [
+      "src/RimMandrake/Ignition/Source/RM_IgnitionMod.cs",
+      "src/RimMandrake/Ignition/Source/RM_IgnitionSettings.cs",
+      "src/RimMandrake/Ignition/Source/Kernel/RM_IgnitionSettingsData.cs",
+      "src/RimMandrake/Ignition/Source/Game/RM_IgnitionMapComponent.cs",
+      "src/RimMandrake/Ignition/Source/Game/Generated/RM_SurfaceFields.g.cs",
+      "src/RimMandrake/Ignition/Source/Game/Fixtures.cs",
+      "src/RimMandrake/Ignition/Source/Game/Wind.cs",
+      "src/RimMandrake/Ignition/Source/Game/Fire.cs",
+      "src/RimMandrake/Ignition/Source/Kernel/RM_FireEdgeKernel.cs",
+      "src/RimMandrake/Ignition/Source/Kernel/RM_MovingFireKernel.cs"
+    ],
+    "sc_fire_start_mark": [
+      "src/RimMandrake/Ignition/Source/RM_IgnitionMod.cs",
+      "src/RimMandrake/Ignition/Source/RM_IgnitionSettings.cs",
+      "src/RimMandrake/Ignition/Source/Kernel/RM_IgnitionSettingsData.cs",
+      "src/RimMandrake/Ignition/Source/Game/RM_IgnitionMapComponent.cs",
+      "src/RimMandrake/Ignition/Source/Game/Generated/RM_SurfaceFields.g.cs",
+      "src/RimMandrake/Ignition/Source/Game/Fixtures.cs",
+      "src/RimMandrake/Ignition/Source/Game/Fire.cs",
+      "src/RimMandrake/Ignition/Source/Game/FireStartMark.cs",
+      "src/RimMandrake/Ignition/Source/Kernel/RM_BurnRecordKernel.cs"
     ]
   }
 }

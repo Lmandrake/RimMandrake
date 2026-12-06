@@ -1,0 +1,227 @@
+// Pure C# fire-start mark & burn-lineage kernel (Game/FireStartMark.cs, bar fire_start_mark, Ignition 0.2.0).
+// Bar: "After a large fire the player finds a mark on the map where the fire started and reads what lit it."
+// Tracks each fire's origin cell, cause and actor through spread, extinction and save/load; places a selectable mark
+// once the fire reaches LargeFireCells; formats plain cause text (lightning, blast, order, named creature/device,
+// or unknown); fades the mark with the burn scar. Zero Verse/UnityEngine dependencies.
+using System;
+using System.Collections.Generic;
+
+namespace RimMandrake.Ignition
+{
+    public sealed class RM_FireIncident
+    {
+        public int Id;
+        public Cell2 Origin;
+        public string Cause;
+        public string Actor;
+        public int StartTick;
+        public int LastActiveTick;
+        public int BurnedCells;
+        public bool MarkPlaced;
+        public int MarkPlacedTick;
+        public bool MarkFaded;
+    }
+
+    public struct BurnRecordSnapshot
+    {
+        public int NextId;
+        public List<RM_FireIncident> Incidents;
+        public List<KeyValuePair<Cell2, int>> CellToIncident;
+    }
+
+    public sealed class RM_BurnRecordKernel
+    {
+        /// <summary>Minimum distinct burning/burned cells for a fire to count as a large fire that leaves a start mark.</summary>
+        public const int LargeFireCells = 6;
+
+        /// <summary>How long a fire-start mark lingers before fading with the scar (5 in-game days, matching soot/scar life).</summary>
+        public const int MarkFadeTicks = 300000;
+
+        /// <summary>Minimum lifetime before plant regrowth on the origin cell can fade the mark (1 in-game day).</summary>
+        public const int MinMarkTicksBeforeRegrowthFade = 60000;
+
+        private int _nextId = 1;
+        private readonly Dictionary<int, RM_FireIncident> _incidents = new Dictionary<int, RM_FireIncident>();
+        private readonly Dictionary<Cell2, int> _cellToIncident = new Dictionary<Cell2, int>();
+
+        public IReadOnlyDictionary<int, RM_FireIncident> Incidents => _incidents;
+
+        /// <summary>Record a new fire ignition at origin (or attach to an existing incident if origin already belongs to one).</summary>
+        public RM_FireIncident NoteOrigin(Cell2 origin, int tick, string cause, string actor)
+        {
+            if (_cellToIncident.TryGetValue(origin, out int existingId) && _incidents.TryGetValue(existingId, out RM_FireIncident existing))
+            {
+                existing.LastActiveTick = Math.Max(existing.LastActiveTick, tick);
+                return existing;
+            }
+            var inc = new RM_FireIncident
+            {
+                Id = _nextId++,
+                Origin = origin,
+                Cause = NormalizeCause(cause),
+                Actor = NormalizeActor(actor),
+                StartTick = tick,
+                LastActiveTick = tick,
+                BurnedCells = 1,
+                MarkPlaced = false,
+                MarkPlacedTick = -1,
+                MarkFaded = false,
+            };
+            _incidents[inc.Id] = inc;
+            _cellToIncident[origin] = inc.Id;
+            return inc;
+        }
+
+        /// <summary>Record fire spread (direct or ember) from source to target, preserving origin lineage and counting cells.</summary>
+        public RM_FireIncident NoteSpread(Cell2 source, Cell2 target, int tick, string fallbackCause = "unknown", string fallbackActor = "unknown")
+        {
+            if (!_cellToIncident.TryGetValue(source, out int id) || !_incidents.TryGetValue(id, out RM_FireIncident inc))
+            {
+                inc = NoteOrigin(source, tick, fallbackCause, fallbackActor);
+            }
+            inc.LastActiveTick = Math.Max(inc.LastActiveTick, tick);
+            if (!_cellToIncident.ContainsKey(target))
+            {
+                _cellToIncident[target] = inc.Id;
+                inc.BurnedCells++;
+            }
+            return inc;
+        }
+
+        /// <summary>Returns all incidents that now qualify for a fire-start mark (large fire, not yet marked, switch on)
+        /// and marks them as placed at nowTick.</summary>
+        public List<RM_FireIncident> CollectMarksToPlace(bool fireStartMarkEnabled, int nowTick)
+        {
+            var due = new List<RM_FireIncident>();
+            if (!fireStartMarkEnabled) return due;
+            foreach (RM_FireIncident inc in _incidents.Values)
+            {
+                if (!inc.MarkPlaced && !inc.MarkFaded && inc.BurnedCells >= LargeFireCells)
+                {
+                    inc.MarkPlaced = true;
+                    inc.MarkPlacedTick = nowTick;
+                    due.Add(inc);
+                }
+            }
+            return due;
+        }
+
+        public bool TryGetIncidentAt(Cell2 cell, out RM_FireIncident incident)
+        {
+            if (_cellToIncident.TryGetValue(cell, out int id) && _incidents.TryGetValue(id, out incident))
+                return true;
+            incident = null;
+            return false;
+        }
+
+        /// <summary>Whether a placed mark should fade away with the burn scar.</summary>
+        public static bool ShouldFadeMark(int placedTick, int nowTick, bool groundRegrown)
+        {
+            if (placedTick < 0) return false;
+            int age = nowTick - placedTick;
+            if (age >= MarkFadeTicks) return true;
+            if (groundRegrown && age >= MinMarkTicksBeforeRegrowthFade) return true;
+            return false;
+        }
+
+        public static string NormalizeCause(string cause)
+        {
+            if (string.IsNullOrWhiteSpace(cause)) return "unknown";
+            string c = cause.Trim().ToLowerInvariant();
+            if (c.Contains("lightning") || c.Contains("flashstorm")) return "lightning";
+            if (c.Contains("blast") || c.Contains("explosion") || c.Contains("flash")) return "blast";
+            if (c == "order" || c == "rag" || c == "fire_order" || c == "burning_rag" || c == "light_fire") return "order";
+            if (c == "declared_device" || c == "device") return "device";
+            if (c == "creature" || c == "animal" || c == "attached") return "creature";
+            if (c == "incoming_fire" || c == "burn_query") return "incoming_fire";
+            if (c == "vanilla" || c == "unknown") return "unknown";
+            return cause.Trim();
+        }
+
+        public static string NormalizeActor(string actor)
+        {
+            if (string.IsNullOrWhiteSpace(actor)) return "unknown";
+            string a = actor.Trim();
+            return string.Equals(a, "unknown", StringComparison.OrdinalIgnoreCase) ? "unknown" : a;
+        }
+
+        /// <summary>Plain player-facing text describing what lit the fire (names lightning, blast, order, named creature/device, or unknown).</summary>
+        public static string FormatCause(string cause, string actor)
+        {
+            string c = NormalizeCause(cause);
+            string a = NormalizeActor(actor);
+            bool hasActor = a != "unknown";
+
+            switch (c)
+            {
+                case "lightning":
+                    return "Lit by lightning.";
+                case "blast":
+                    return hasActor ? $"Lit by a hot blast ({a})." : "Lit by a hot blast.";
+                case "order":
+                    return hasActor ? $"Lit by order ({a})." : "Lit by deliberate order.";
+                case "device":
+                    return hasActor ? $"Lit by device: {a}." : "Lit by a fiery device.";
+                case "creature":
+                    return hasActor ? $"Lit by creature: {a}." : "Lit by a burning creature.";
+                case "incoming_fire":
+                    return hasActor ? $"Started as an incoming fire ({a})." : "Started as an incoming fire from upwind.";
+                case "unknown":
+                    return hasActor ? $"Lit by {a}." : "Started from an unknown cause.";
+                default:
+                    return hasActor ? $"Lit by {c} ({a})." : $"Lit by {c}.";
+            }
+        }
+
+        public static string FormatInspect(string cause, string actor, int burnedCells)
+        {
+            string line = FormatCause(cause, actor);
+            if (burnedCells > 0)
+                return $"Fire started here. {line} Spread across {burnedCells} cells.";
+            return $"Fire started here. {line}";
+        }
+
+        public BurnRecordSnapshot SaveState()
+        {
+            var incs = new List<RM_FireIncident>(_incidents.Count);
+            foreach (RM_FireIncident inc in _incidents.Values)
+            {
+                incs.Add(new RM_FireIncident
+                {
+                    Id = inc.Id,
+                    Origin = inc.Origin,
+                    Cause = inc.Cause,
+                    Actor = inc.Actor,
+                    StartTick = inc.StartTick,
+                    LastActiveTick = inc.LastActiveTick,
+                    BurnedCells = inc.BurnedCells,
+                    MarkPlaced = inc.MarkPlaced,
+                    MarkPlacedTick = inc.MarkPlacedTick,
+                    MarkFaded = inc.MarkFaded,
+                });
+            }
+            var cells = new List<KeyValuePair<Cell2, int>>(_cellToIncident);
+            return new BurnRecordSnapshot { NextId = _nextId, Incidents = incs, CellToIncident = cells };
+        }
+
+        public void LoadState(BurnRecordSnapshot snap)
+        {
+            _incidents.Clear();
+            _cellToIncident.Clear();
+            _nextId = Math.Max(1, snap.NextId);
+            if (snap.Incidents != null)
+            {
+                for (int i = 0; i < snap.Incidents.Count; i++)
+                {
+                    RM_FireIncident inc = snap.Incidents[i];
+                    _incidents[inc.Id] = inc;
+                }
+            }
+            if (snap.CellToIncident != null)
+            {
+                for (int i = 0; i < snap.CellToIncident.Count; i++)
+                    _cellToIncident[snap.CellToIncident[i].Key] = snap.CellToIncident[i].Value;
+            }
+        }
+    }
+}

@@ -83,6 +83,10 @@ SCENES = [
     ("sc_ash", "acceptance", ("ash",), "ashEnabled"),
     ("sc_ash_storm", "acceptance", ("ash_storm",), "ashStormEnabled"),
     ("sc_each_effect_once", "acceptance", ("each_effect_once",), None),
+    ("sc_foam_path_through_fire", "acceptance", ("foam_path_through_fire",), "foamPathEnabled"),
+    ("sc_fire_sense", "acceptance", ("fire_sense",), "fireSenseEnabled"),
+    ("sc_incoming_fire_upwind", "acceptance", ("incoming_fire_from_upwind",), "incomingFiresEnabled"),
+    ("sc_fire_start_mark", "acceptance", ("fire_start_mark",), "fireStartMarkEnabled"),
     ("sc_black", "acceptance", ("black",), "movingFireEnabled"),
     ("sc_red_sun", "acceptance", ("red_sun",), "redSunEnabled"),
     ("sc_shimmer", "acceptance", ("shimmer",), "shimmerEnabled"),
@@ -107,6 +111,11 @@ EXPECTED_FEATURE_TOGGLES = (
     "shimmerEnabled",
     "sootEnabled",
     "ashStormEnabled",
+    "foamPathEnabled",
+    "fireSenseEnabled",
+    "mealBeforeFireDutyEnabled",
+    "incomingFiresEnabled",
+    "fireStartMarkEnabled",
 )
 
 CRITERIA = [

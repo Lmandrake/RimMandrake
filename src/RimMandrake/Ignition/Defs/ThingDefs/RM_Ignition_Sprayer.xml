@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Ignition 0.2.0 (bar foam_path_through_fire, moved from Pyrelands): handheld firefoam sprayer and its retardant splash
+    projectile. Reuses vanilla DamageDefOf.Extinguish and Filth_FireFoam. Description notes that a shield belt blocks it.
+  -->
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>RM_IgnitionBullet_FirefoamSplash</defName>
+    <label>firefoam splash</label>
+    <altitudeLayer>Projectile</altitudeLayer>
+    <category>Projectile</category>
+    <graphicData>
+      <shaderType>TransparentPostLight</shaderType>
+      <texPath>Things/Projectile/RM_IgnitionBullet_FirefoamSplash/RM_IgnitionBullet_FirefoamSplash</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <neverMultiSelect>True</neverMultiSelect>
+    <projectile>
+      <damageDef>Extinguish</damageDef>
+      <speed>60</speed>
+      <explosionRadius>2.5</explosionRadius>
+      <soundExplode>Explosion_EMP</soundExplode>
+      <postExplosionSpawnThingDef>Filth_FireFoam</postExplosionSpawnThingDef>
+      <postExplosionSpawnChance>1</postExplosionSpawnChance>
+      <postExplosionSpawnThingCount>2</postExplosionSpawnThingCount>
+      <applyDamageToExplosionCellsNeighbors>true</applyDamageToExplosionCellsNeighbors>
+      <explosionEffect>ExtinguisherExplosion</explosionEffect>
+    </projectile>
+    <thingClass>Projectile_Explosive</thingClass>
+    <tickerType>Normal</tickerType>
+    <useHitPoints>False</useHitPoints>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseHumanMakeableGun">
+    <defName>RM_IgnitionFirefoamSprayer</defName>
+    <label>firefoam sprayer</label>
+    <description>A salvaged tank-and-nozzle rig cobbled together for walking through live fire. It throws a short-ranged splash of retardant foam onto fire in the carrier's way, buying time to reach a job and return unburned. Because it fires as a ranged tool, wearing a shield belt blocks it from firing.</description>
+    <allowedArchonexusCount>10</allowedArchonexusCount>
+    <altitudeLayer>Item</altitudeLayer>
+    <alwaysHaulable>true</alwaysHaulable>
+    <category>Item</category>
+    <costList>
+      <Steel>40</Steel>
+      <Chemfuel>15</Chemfuel>
+    </costList>
+    <drawerType>MapMeshOnly</drawerType>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <equipmentType>Primary</equipmentType>
+    <graphicData>
+      <onGroundRandomRotateAngle>35</onGroundRandomRotateAngle>
+      <texPath>Things/Item/Equipment/WeaponRanged/RM_IgnitionFirefoamSprayer</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <pathCost>14</pathCost>
+    <possessionCount>1</possessionCount>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <researchPrerequisite>Firefoam</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>2</Crafting>
+      </skillRequirements>
+      <displayPriority>400</displayPriority>
+    </recipeMaker>
+    <rotatable>false</rotatable>
+    <selectable>true</selectable>
+    <smeltable>true</smeltable>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.3</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+      <Beauty>-6</Beauty>
+      <SellPriceFactor>0.2</SellPriceFactor>
+      <WorkToMake>3000</WorkToMake>
+      <Mass>3.5</Mass>
+      <AccuracyTouch>0.95</AccuracyTouch>
+      <AccuracyShort>0.9</AccuracyShort>
+      <AccuracyMedium>0.7</AccuracyMedium>
+      <AccuracyLong>0.4</AccuracyLong>
+      <RangedWeapon_Cooldown>3.5</RangedWeapon_Cooldown>
+    </statBases>
+    <techLevel>Industrial</techLevel>
+    <thingClass>ThingWithComps</thingClass>
+    <tickerType>Never</tickerType>
+    <tools>
+      <li>
+        <label>nozzle</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>6</power>
+        <cooldownTime>2.2</cooldownTime>
+      </li>
+    </tools>
+    <tradeTags>
+      <li>WeaponRanged</li>
+    </tradeTags>
+    <uiIconScale>1.4</uiIconScale>
+    <useHitPoints>true</useHitPoints>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>RM_IgnitionBullet_FirefoamSplash</defaultProjectile>
+        <warmupTime>0.6</warmupTime>
+        <range>9.9</range>
+        <forcedMissRadius>1.5</forcedMissRadius>
+        <soundCast>Explosion_FirefoamPopper</soundCast>
+        <muzzleFlashScale>4</muzzleFlashScale>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+          <canTargetFires>true</canTargetFires>
+        </targetParams>
+      </li>
+    </verbs>
+    <weaponClasses>
+      <li>Ranged</li>
+      <li>RangedLight</li>
+    </weaponClasses>
+    <weaponTags Inherit="False">
+      <li>RM_IgnitionFirefoamSprayer</li>
+    </weaponTags>
+  </ThingDef>
+
+</Defs>

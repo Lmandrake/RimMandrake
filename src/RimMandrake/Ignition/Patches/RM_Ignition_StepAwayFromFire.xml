@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Ignition 0.2.0 (bar fire_sense, moved from Pyrelands): a person steps off ground that fire has reached or is about
+       to reach on any map where fire burns (physical conditions, no biome). -->
+  <Operation Class="PatchOperationInsert">
+    <xpath>Defs/ThinkTreeDef[defName="HumanlikeConstant"]/thinkRoot/subNodes/li[@Class="ThinkNode_ConditionalCanDoConstantThinkTreeJobNow"]/subNodes/li[@Class="JobGiver_FleePotentialExplosion"]</xpath>
+    <order>Append</order>
+    <value>
+      <li Class="RimMandrake.Ignition.JobGiver_RM_IgnitionStepAwayFromFire" />
+    </value>
+  </Operation>
+</Patch>

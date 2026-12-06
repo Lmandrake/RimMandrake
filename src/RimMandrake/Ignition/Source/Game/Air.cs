@@ -21,6 +21,14 @@ namespace RimMandrake.Ignition
         public double Heat;
     }
 
+    /// <summary>The SmokeSource contract for a weather: a WeatherDef carrying this extension emits visible weather smoke
+    /// banks across the map while it holds (Ignition 0.2.0: one lung harm and visible smoke banks). Ignition names no other mod's weather.</summary>
+    public class RM_IgnitionWeatherSmoke : DefModExtension
+    {
+        public float amount = 0.65f;
+        public int spacing = 18;
+    }
+
     public partial class RM_IgnitionMapComponent
     {
         public const double CampfireSmokePerStep = 0.30;
@@ -76,6 +84,7 @@ namespace RimMandrake.Ignition
             var over = new List<SmokeEmission>();
             var under = new List<SmokeEmission>();
             CollectFireEmissions(head);
+            CollectWeatherSmokeEmissions(t, head);
             foreach (DeclaredSmokeSource s in smokeSources.Values)
             {
                 if (s.AmountPerStep <= 0 || s.Cells.Count == 0) continue;
@@ -144,6 +153,26 @@ namespace RimMandrake.Ignition
                 double size = overlay.Props.fireSize;
                 if (size < 0.5) continue;   // torches and lamps: no plume of their own
                 into.Add(new SmokeEmission(C2(b.Position), CampfireSmokePerStep * Math.Min(1.5, size), SmokeMaterialKind.OrdinaryFire));
+            }
+        }
+
+        /// <summary>When the active weather declares RM_IgnitionWeatherSmoke, emit visible rolling weather smoke banks
+        /// across the map on a moving grid so they read at play zoom over the whole map.</summary>
+        private void CollectWeatherSmokeEmissions(int t, List<SmokeEmission> into)
+        {
+            if (!S.SmokeAndVentilationEnabled) return;
+            RM_IgnitionWeatherSmoke ws = map?.weatherManager?.curWeather?.GetModExtension<RM_IgnitionWeatherSmoke>();
+            if (ws == null || ws.amount <= 0f) return;
+            int step = Math.Max(8, ws.spacing);
+            int phase = (t / IgnitionMath.AirStepTicks) % step;
+            for (int x = phase; x < Width; x += step)
+            {
+                for (int z = (phase * 7) % step; z < Height; z += step)
+                {
+                    var c = new IntVec3(x, 0, z);
+                    if (!c.InBounds(map) || c.Roofed(map)) continue;
+                    into.Add(new SmokeEmission(C2(c), ws.amount, SmokeMaterialKind.Weather));
+                }
             }
         }
 

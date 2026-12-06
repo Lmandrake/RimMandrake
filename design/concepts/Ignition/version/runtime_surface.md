@@ -84,6 +84,14 @@ Conventions:
 | `deckLitTick` | int[] map-sized: the tick a fire first stood on a declared deck's surface over the cell (deck height), -1 never |
 | `spillLitTick` | int[] map-sized: the tick a declared liquid fuel spill on this cell (at its real height or depth) was lit through the IgnitionLaw, -1 never |
 | `blackSafe` | bool[] map-sized: the shared read now: the cell is spent ground (burned) that is cool, breathable and connected to open ground, so a fleeing pawn may choose it |
+| `foamCastsStarted` | int: automatic firefoam sprayer casts started on this map since load (cumulative) |
+| `fireSenseSteps` | int: step-away-from-fire jobs issued by Fire sense on this map since load (cumulative) |
+| `incomingLitX` | int: map x of the latest incoming fire lit through the safe-ignition query, -1 none |
+| `incomingLitZ` | int: map z of the latest incoming fire lit through the safe-ignition query, -1 none |
+| `incomingWarnX` | int: map x the latest incoming fire warning points at, -1 none |
+| `incomingWarnZ` | int: map z the latest incoming fire warning points at, -1 none |
+| `incomingWaited` | int: incoming fire queries that waited for lack of a safe upwind edge since load (cumulative) |
+| `fireStartMarksPlaced` | int: fire-start marks placed on this map after large fires since load (cumulative) |
 | `wallHotCue` | float[] map-sized: the drawn local hot-face cue (glow) on the wall standing in the cell, 0 none |
 | `wallLitTick` | int[] map-sized: the tick heat conducted through a wall lit the fuel in this cell, -1 never |
 | `directSun` | float[] map-sized: the Direct Sun Ignition reads on the cell now (0 shaded or night .. 1 full sun) |
@@ -177,6 +185,9 @@ SmokeMaterialKind ordinals: Grass 0, Tar 1, OrdinaryFire 2, Blast 3, Weather 4.
 | `RM_SmokeHole` | ThingDef: a smoke hole a player opens in a roofed room's roof; while it stands the room vents through it (a room port: portShare > 0 at its cell) |
 | `RM_SmokeGoggles` | ThingDef: eye-only smoke goggles (apparel on the eyes, no breath seal): eyeProtection > 0, breathProtection 0 |
 | `RM_WetGround` | JobDef: a pawn wets the target cell's ground fuel with water (the supported water action: firebreak preparation, or suppression of an exposed native grass or wood fire) |
+| `RM_IgnitionFirefoamSprayer` | ThingDef: handheld firefoam sprayer that foams fire along a carrier's path (bar foam_path_through_fire) |
+| `RM_IgnitionStepAwayFromFire` | JobDef: a person steps clear of fire that reached or is about to reach them (bar fire_sense) |
+| `RM_FireStartMark` | ThingDef: selectable scorched mark at the start cell of a large fire naming what lit it (bar fire_start_mark) |
 | `RM_SweepAsh` | JobDef: a pawn sweeps the ash off the target cell (ash only; sand and snow keep their depth) |
 
 ## Test fixtures (dev-only buildables, `Defs/Fixtures/`)
@@ -234,6 +245,8 @@ so a scene drives the mod with a placed thing and never with a live write (a tun
 | `RM_IgnitionFixture_DeclaredIgniter` | a declared device source (IgnitionLaw, hot) that submits one fire attempt at the cell 1 east of it at +300 after placement |
 | `RM_IgnitionFixture_DeclaredIgniterInert` | the device of RM_IgnitionFixture_DeclaredIgniter declared inactive (heat 0); submits the same attempt at +300 |
 | `RM_IgnitionFixture_UndeclaredIgniter` | submits the same attempt as RM_IgnitionFixture_DeclaredIgniter at +300 with no source declaration (an absent declaration) |
+| `RM_IgnitionFixture_LightningFire` | on placement lights a fire on its cell with cause lightning (bar fire_start_mark) |
+| `RM_IgnitionFixture_HungryColonist` | on placement marks its 7x7 rect in the home area and lowers the colonist on its cell to urgently hungry so meal-before-fire-duty can be tested (bar fire_sense) |
 | `RM_IgnitionFixture_HotBlastRadiusSix` | on placement broadcasts ONE hot blast notice (AirWave, hot) of radius 6 at its cell with a fresh event identity, sent twice with that identity (deduplication) |
 | `RM_IgnitionFixture_HarmlessBlast` | on placement broadcasts ONE harmless (not hot) blast notice (AirWave) of radius 6 at its cell with a fresh event identity |
 | `RM_IgnitionFixture_VanillaBomb` | on placement sets off one vanilla Bomb explosion (GenExplosion.DoExplosion) of radius 3.9 and damage 12 at its cell: every mod that hears Explosion.StartExplosion hears it |

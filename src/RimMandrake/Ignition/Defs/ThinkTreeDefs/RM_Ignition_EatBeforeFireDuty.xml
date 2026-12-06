@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Ignition 0.2.0 (bar fire_sense, moved from Pyrelands): on any map where a fire burns, an urgently hungry colonist
+  eats before taking emergency fire duty. Humanlike_PostDuty sits above emergency work in Core's Humanlike tree.
+-->
+<Defs>
+  <ThinkTreeDef>
+    <defName>RM_IgnitionEatBeforeFireDuty</defName>
+    <insertTag>Humanlike_PostDuty</insertTag>
+    <insertPriority>90</insertPriority>
+    <thinkRoot Class="RimMandrake.Ignition.ThinkNode_ConditionalIgnitionFireDutyColonist">
+      <subNodes>
+        <li Class="ThinkNode_Tagger">
+          <tagToGive>SatisfyingNeeds</tagToGive>
+          <subNodes>
+            <li Class="JobGiver_GetFood">
+              <minCategory>UrgentlyHungry</minCategory>
+              <leaveJoinableLordIfIssuesJob>true</leaveJoinableLordIfIssuesJob>
+            </li>
+          </subNodes>
+        </li>
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+</Defs>

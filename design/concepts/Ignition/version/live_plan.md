@@ -1,10 +1,11 @@
-# Ignition 0.1.0: the dense live plan
+# Ignition 0.2.0: the dense live plan
 
 Written before any live run of this plan (owner, 2026-12-03: *"I want dense overlapping minimal live test scenarios as a
-prerequisite before any live testing."*). Build complete and offline green at `e0cb9cb7` (`build_state.md`; the item's
-PROGRESS note of 2026-12-03).
+prerequisite before any live testing."*). Updated for Ignition 0.2.0 (27 locked bars, folding blast smoke/soot into
+`dn_steady_works`, incoming fire into `dn_turn_north`, and foam path, fire sense and fire-start mark into one dense
+`dn_fire_rules` scenario, plus map-wide `dn_ash_storm` and joint-list `dn_each_effect_once`).
 
-version: 0.1.0
+version: 0.2.0
 
 ## Scenarios
 
@@ -13,14 +14,17 @@ The machine-read summary of the plan (`src/RimMandrake/rimflow/live_plan.py`). E
 | scenario | runs | bars | PASS reads | FAIL reads |
 |---|---|---|---|---|
 | dn_calm_air | sc_cover, sc_breathing, sc_shelter, sc_shimmer | cover, breathing, shelter, shimmer | every row of each member scene reads PASS on its readings (the rows listed under dn_calm_air below) | any row of a member scene reads FAIL, or a staged row is INVALID |
-| dn_steady_works | sc_hot_wall, sc_fan, sc_fire_orders, sc_blast | hot_wall, fan, fire_orders, blast | every row of each member scene reads PASS on its readings (the rows listed under dn_steady_works below) | any row of a member scene reads FAIL, or a staged row is INVALID |
+| dn_steady_works | sc_hot_wall, sc_fan, sc_fire_orders, sc_blast | hot_wall, fan, fire_orders, blast, blast_show_smoke, blast_show_soot_on_things, blast_show_soot_on_pawns | every row of each member scene reads PASS on its readings (the rows listed under dn_steady_works below) | any row of a member scene reads FAIL, or a staged row is INVALID |
 | dn_steady_front | sc_black | black | every row of each member scene reads PASS on its readings (the rows listed under dn_steady_front below) | any row of a member scene reads FAIL, or a staged row is INVALID |
 | dn_fire_weather | sc_fire_weather | fire_weather | every row of each member scene reads PASS on its readings (the rows listed under dn_fire_weather below) | any row of a member scene reads FAIL, or a staged row is INVALID |
-| dn_turn_north | sc_plumes, sc_ash, sc_whole_fire | plumes, ash, whole_fire | every row of each member scene reads PASS on its readings (the rows listed under dn_turn_north below) | any row of a member scene reads FAIL, or a staged row is INVALID |
+| dn_turn_north | sc_plumes, sc_ash, sc_whole_fire, sc_incoming_fire_upwind | plumes, ash, whole_fire, incoming_fire_from_upwind | every row of each member scene reads PASS on its readings (the rows listed under dn_turn_north below) | any row of a member scene reads FAIL, or a staged row is INVALID |
 | dn_turning_wind | sc_turning_wind | turning_wind | every row of each member scene reads PASS on its readings (the rows listed under dn_turning_wind below) | any row of a member scene reads FAIL, or a staged row is INVALID |
 | dn_fire_edge | sc_fire_edge | fire_edge | every row of each member scene reads PASS on its readings (the rows listed under dn_fire_edge below) | any row of a member scene reads FAIL, or a staged row is INVALID |
 | dn_embers | sc_embers | embers | every row of each member scene reads PASS on its readings (the rows listed under dn_embers below) | any row of a member scene reads FAIL, or a staged row is INVALID |
 | dn_red_sun | sc_red_sun | red_sun | every row of each member scene reads PASS on its readings (the rows listed under dn_red_sun below) | any row of a member scene reads FAIL, or a staged row is INVALID |
+| dn_fire_rules | sc_foam_path_through_fire, sc_fire_sense, sc_fire_start_mark | foam_path_through_fire, fire_sense, fire_start_mark | every row of each member scene reads PASS on its readings (the rows listed under dn_fire_rules below) | any row of a member scene reads FAIL, or a staged row is INVALID |
+| dn_ash_storm | sc_ash_storm | ash_storm | every row of each member scene reads PASS on its readings (the rows listed under dn_ash_storm below) | any row of a member scene reads FAIL, or a staged row is INVALID |
+| dn_each_effect_once | sc_each_effect_once | each_effect_once | every row of each member scene reads PASS on its readings (the rows listed under dn_each_effect_once below) | any row of a member scene reads FAIL, or a staged row is INVALID |
 | sc_settings | sc_settings | settings | every row of each member scene reads PASS on its readings (the rows listed under sc_settings below) | any row of a member scene reads FAIL, or a staged row is INVALID |
 
 ## Matrix
@@ -39,7 +43,16 @@ The machine-read summary of the plan (`src/RimMandrake/rimflow/live_plan.py`). E
 | cover | dn_calm_air |
 | fan | dn_steady_works |
 | blast | dn_steady_works |
+| blast_show_smoke | dn_steady_works |
+| blast_show_soot_on_things | dn_steady_works |
+| blast_show_soot_on_pawns | dn_steady_works |
 | ash | dn_turn_north |
+| ash_storm | dn_ash_storm |
+| each_effect_once | dn_each_effect_once |
+| foam_path_through_fire | dn_fire_rules |
+| fire_sense | dn_fire_rules |
+| incoming_fire_from_upwind | dn_turn_north |
+| fire_start_mark | dn_fire_rules |
 | black | dn_steady_front |
 | red_sun | dn_red_sun |
 | shimmer | dn_calm_air |
@@ -848,4 +861,32 @@ PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predi
 - `blast_off`: the hot blast adds no handled notice, lays no soot and does not light the hay
 
 Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `all_off_breaks_vanilla_fire`, `blast_still_handled`, `embers_ride_on`, `equipment_dead`, `hot_wall_coupled`, `orders_broken`, `renderer_only_air`, `shimmer_display_only`.
+
+## 11. dn_fire_rules (Ignition 0.2.0)
+
+Command: `python.exe src\RimMandrake\Utils\scene.py accept src\RimMandrake\Ignition\scenes\dn_fire_rules.py --game <free game>`
+
+Three steady/ordinary-wind move-in & part-two stations side by side on one 200 x 200 map:
+- `sc_foam_path_through_fire` (`foam_path_through_fire`): PASS when `staged_equipped`, `foamed_path`, `reached_and_returned`, `unburned` all PASS; FAIL if carrier does not foam, fails to cross/return, or takes burn injury.
+- `sc_fire_sense` (`fire_sense`): PASS when `staged_hungry`, `stepped_off_fire`, `wall_shields`, `ate_before_fire_duty` all PASS; FAIL if exposed pawn stays in fire, walled pawn flees across wall, or hungry colonist starves on fire duty.
+- `sc_fire_start_mark` (`fire_start_mark`): PASS when `marks_placed`, `mark_lightning`, `mark_blast`, `mark_device`, `three_distinct_texts` all PASS; FAIL if fewer than 3 marks appear or cause text is missing/indistinct.
+
+## 12. dn_ash_storm (Ignition 0.2.0)
+
+Command: `python.exe src\RimMandrake\Utils\scene.py accept src\RimMandrake\Ignition\scenes\dn_ash_storm.py --game <free game>`
+
+Alone because the ash fall is map-wide:
+- `sc_ash_storm` (`ash_storm`): PASS when `storm_on`, `path_buried`, `roof_clear`, `mound_A`, `mound_B`, `roofed_R_loose`, `sweep_A`, `sweep_B` all PASS; FAIL on absent storm, roof leak, missed burial, or lost/duplicated sweep.
+
+## 13. dn_each_effect_once (Ignition 0.2.0)
+
+Command: `python.exe src\RimMandrake\Utils\scene.py accept src\RimMandrake\Ignition\scenes\dn_each_effect_once.py --game <free game>`
+
+Alone on the joint list (Ignition + Explosive Knockback + Baroque Biomes/Pyrelands):
+- `sc_each_effect_once` (`each_effect_once`): PASS when `one_blast_smoke`, `one_wall_soot`, `one_floor_soot`, `one_pawn_soot` all PASS; FAIL when any effect is doubled or missing.
+
+## Additional member in dn_turn_north (Ignition 0.2.0)
+
+- `sc_incoming_fire_upwind` (`incoming_fire_from_upwind`): PASS when `upwind_east_wind`, `blocked_upwind_waits`, `turned_wind_north_upwind` all PASS; FAIL if blocked upwind lights downwind fuel, warning target mismatches lit cell, or wind turn is ignored.
+
 

@@ -28,12 +28,18 @@ namespace RimMandrake.Ignition
         public static bool shimmerEnabled = true;
         public static bool sootEnabled = true;
         public static bool ashStormEnabled = true;
+        public static bool foamPathEnabled = true;
+        public static bool fireSenseEnabled = true;
+        public static bool mealBeforeFireDutyEnabled = true;
+        public static bool incomingFiresEnabled = true;
+        public static bool fireStartMarkEnabled = true;
 
         // Tuning controls — defaults equal shipped behaviour.
         public static float windStrengthScale = 1.0f;
         public static bool prevailingBearingOverrideEnabled = false;
         public static float prevailingBearingDegrees = 0.0f;
         public static float prevailingBearingBias = 0.35f;
+        public static float firePace = 1.0f;
         public static float smokeDangerScale = 1.0f;
         public static float ventilationScale = 1.0f;
         public static float shimmerStrength = 1.0f;
@@ -57,10 +63,16 @@ namespace RimMandrake.Ignition
                 ShimmerEnabled = shimmerEnabled,
                 SootEnabled = sootEnabled,
                 AshStormEnabled = ashStormEnabled,
+                FoamPathEnabled = foamPathEnabled,
+                FireSenseEnabled = fireSenseEnabled,
+                MealBeforeFireDutyEnabled = mealBeforeFireDutyEnabled,
+                IncomingFiresEnabled = incomingFiresEnabled,
+                FireStartMarkEnabled = fireStartMarkEnabled,
                 WindStrengthScale = windStrengthScale,
                 PrevailingBearingOverrideEnabled = prevailingBearingOverrideEnabled,
                 PrevailingBearingDegrees = prevailingBearingDegrees,
                 PrevailingBearingBias = prevailingBearingBias,
+                FirePace = firePace,
                 SmokeDangerScale = smokeDangerScale,
                 VentilationScale = ventilationScale,
                 ShimmerStrength = shimmerStrength,
@@ -85,11 +97,17 @@ namespace RimMandrake.Ignition
             Scribe_Values.Look(ref shimmerEnabled, "shimmerEnabled", true);
             Scribe_Values.Look(ref sootEnabled, "sootEnabled", true);
             Scribe_Values.Look(ref ashStormEnabled, "ashStormEnabled", true);
+            Scribe_Values.Look(ref foamPathEnabled, "foamPathEnabled", true);
+            Scribe_Values.Look(ref fireSenseEnabled, "fireSenseEnabled", true);
+            Scribe_Values.Look(ref mealBeforeFireDutyEnabled, "mealBeforeFireDutyEnabled", true);
+            Scribe_Values.Look(ref incomingFiresEnabled, "incomingFiresEnabled", true);
+            Scribe_Values.Look(ref fireStartMarkEnabled, "fireStartMarkEnabled", true);
 
             Scribe_Values.Look(ref windStrengthScale, "windStrengthScale", 1.0f);
             Scribe_Values.Look(ref prevailingBearingOverrideEnabled, "prevailingBearingOverrideEnabled", false);
             Scribe_Values.Look(ref prevailingBearingDegrees, "prevailingBearingDegrees", 0.0f);
             Scribe_Values.Look(ref prevailingBearingBias, "prevailingBearingBias", 0.35f);
+            Scribe_Values.Look(ref firePace, "firePace", 1.0f);
             Scribe_Values.Look(ref smokeDangerScale, "smokeDangerScale", 1.0f);
             Scribe_Values.Look(ref ventilationScale, "ventilationScale", 1.0f);
             Scribe_Values.Look(ref shimmerStrength, "shimmerStrength", 1.0f);
@@ -167,8 +185,10 @@ namespace RimMandrake.Ignition
             if (Group(list, "Wind and Fire", RimMandrake.Shared.SettingScope.Now, new[]
             {
                 "windEnabled", "windStrengthScale", "prevailingBearingOverrideEnabled",
-                "prevailingBearingDegrees", "prevailingBearingBias", "movingFireEnabled",
+                "prevailingBearingDegrees", "prevailingBearingBias", "movingFireEnabled", "firePace",
                 "fireWeatherEnabled", "fireOrdersEnabled", "hotWallsEnabled",
+                "foamPathEnabled", "fireSenseEnabled", "mealBeforeFireDutyEnabled",
+                "incomingFiresEnabled", "fireStartMarkEnabled",
             }))
             {
                 list.CheckboxLabeled("Wind enhancements and readers", ref windEnabled,
@@ -186,6 +206,18 @@ namespace RimMandrake.Ignition
                 }
                 list.CheckboxLabeled("Moving fire front and continuous embers", ref movingFireEnabled,
                     "Sparse wind-driven fuel front and airborne embers on every fire. Off: restores vanilla fire spread.");
+                list.Label("Fire pace: " + firePace.ToString("0.00") + "x");
+                firePace = list.Slider(firePace, 0.25f, 2.5f);
+                list.CheckboxLabeled("Firefoam path (automatic foam)", ref foamPathEnabled,
+                    "A colonist carrying the firefoam sprayer automatically foams fire in their way while doing an ordered job. Off: manual aiming still works.");
+                list.CheckboxLabeled("Fire sense (step away from fire)", ref fireSenseEnabled,
+                    "Colonists avoid wandering into fire and step off cells that fire has reached or is about to reach. Off: vanilla pathing.");
+                list.CheckboxLabeled("Meal before fire duty", ref mealBeforeFireDutyEnabled,
+                    "An urgently hungry undrafted colonist eats before fighting fires on any map where a fire burns. Off: vanilla work priority.");
+                list.CheckboxLabeled("Incoming fires from upwind", ref incomingFiresEnabled,
+                    "Allows declared incoming fires to enter from a fuelled upwind edge. Off: incoming fires do not start and declaring mods send no warning.");
+                list.CheckboxLabeled("Fire-start mark", ref fireStartMarkEnabled,
+                    "Leaves a selectable scorched mark at the start cell of a large fire naming what lit it. Off: no new marks placed.");
                 list.CheckboxLabeled("Local fire weather (inflow and lofting)", ref fireWeatherEnabled,
                     "Broad hot fronts draw nearby air inward and loft smoke. Off: background wind only.");
                 list.CheckboxLabeled("Deliberate fire orders (direct light and burning rag)", ref fireOrdersEnabled,

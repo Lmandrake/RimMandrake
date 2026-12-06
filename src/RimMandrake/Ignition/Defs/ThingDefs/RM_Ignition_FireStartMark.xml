@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Ignition 0.2.0 (bar fire_start_mark): selectable scorched mark placed at the start cell of a large fire.
+       Placeholder texture (tinted scorched ground spot); dedicated art can replace texPath via `art install`. -->
+  <ThingDef>
+    <defName>RM_FireStartMark</defName>
+    <label>fire-start mark</label>
+    <description>The scorched point where a large fire began. Select it to read what lit the fire. Fades as the burn scar heals.</description>
+    <thingClass>RimMandrake.Ignition.Thing_RM_FireStartMark</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Things/Building/Misc/PartySpot</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(0.32, 0.16, 0.08)</color>
+      <drawSize>(0.85, 0.85)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <useHitPoints>false</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <rotatable>false</rotatable>
+    <selectable>true</selectable>
+    <neverMultiSelect>true</neverMultiSelect>
+    <drawerType>MapMeshOnly</drawerType>
+    <building>
+      <isEdifice>false</isEdifice>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <isInert>true</isInert>
+    </building>
+    <statBases>
+      <Flammability>0</Flammability>
+    </statBases>
+  </ThingDef>
+</Defs>

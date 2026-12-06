@@ -121,6 +121,8 @@ F = {
     "RM_IgnitionFixture_PackItemsHere": rect("PackItems", 1, 1, 0, 0),
     "RM_IgnitionFixture_ShotPreview": {"kind": "ShotPreview", "dx": 14, "dz": -2},
     "RM_IgnitionFixture_UndeclaredIgniter": {"kind": "Igniter", "heat": 0.0, "delay": 300, "dx": 1, "dz": 0, "undeclared": "true"},
+    "RM_IgnitionFixture_LightningFire": {"kind": "LightningFire"},
+    "RM_IgnitionFixture_HungryColonist": rect("HungryColonist", 7, 7),
 }
 
 COMPS_EXTRA = {

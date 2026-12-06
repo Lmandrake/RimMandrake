@@ -40,6 +40,7 @@ namespace RimMandrake.Ignition
             AllocateSurface(N);
             InitWind();
             InitFire();
+            InitBurnRecord();
             InitAir();
             InitHeat();
             InitAsh();
@@ -82,6 +83,8 @@ namespace RimMandrake.Ignition
             {
                 TickWind(t);
                 TickFire(t);
+                TickFoamPath(t);
+                TickFireStartMarks(t);
                 TickAir(t);
                 TickHeat(t);
                 TickBlack(t);
@@ -119,6 +122,7 @@ namespace RimMandrake.Ignition
                 AllocateSurface(N);
                 InitWind();
                 InitFire();
+                InitBurnRecord();
                 InitAir();
                 InitHeat();
                 InitAsh();
@@ -127,6 +131,7 @@ namespace RimMandrake.Ignition
             }
             ExposeWind();
             ExposeFire();
+            ExposeBurnRecord();
             ExposeAir();
             ExposeHeat();
             ExposeAsh();

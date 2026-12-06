@@ -606,11 +606,11 @@
       "runs_today": {
         "ran": true,
         "rc": 0,
-        "seconds": 42.73,
+        "seconds": 42.91,
         "last": "IGNITION_SELFTEST: PASS (11/11 checks passed)",
-        "at": "2026-12-06T10:55:04Z",
+        "at": "2026-12-06T11:38:40Z",
         "result": "PASS",
-        "build": "80a61ace508dd52756c7",
+        "build": "d7cd6d0cc556ae10ccd1",
         "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py",
         "margins": []
       },
@@ -632,9 +632,9 @@
       ],
       "runs_today": {
         "ran": true,
-        "rc": 1,
-        "result": "FAIL",
-        "last": "SCENES: FAIL (20 scenes read, 4 problems)"
+        "rc": 0,
+        "result": "PASS",
+        "last": "SCENES: PASS (24 scenes read, 0 problems)"
       }
     },
     "embers/broad_fire_throws_farther_in_held_gale": {
@@ -652,11 +652,11 @@
       "runs_today": {
         "ran": true,
         "rc": 0,
-        "seconds": 6.19,
+        "seconds": 3.73,
         "last": "PASS [csharp_kernels:embers]: IGNITION_KERNELS (embers): PASS (8/8 passed, 0 failed)",
-        "at": "2026-12-06T10:55:13Z",
+        "at": "2026-12-06T11:38:46Z",
         "result": "PASS",
-        "build": "6a888566724c6946a8ea",
+        "build": "b68ff2ce86f9f57f23c6",
         "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only embers",
         "margins": []
       }
@@ -676,11 +676,11 @@
       "runs_today": {
         "ran": true,
         "rc": 0,
-        "seconds": 2.59,
+        "seconds": 3.16,
         "last": "PASS [csharp_kernels:black]: IGNITION_KERNELS (black): PASS (10/10 passed, 0 failed)",
-        "at": "2026-12-06T10:55:15Z",
+        "at": "2026-12-06T11:38:49Z",
         "result": "PASS",
-        "build": "6a888566724c6946a8ea",
+        "build": "b68ff2ce86f9f57f23c6",
         "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only black",
         "margins": []
       }
@@ -703,11 +703,11 @@
       "runs_today": {
         "ran": true,
         "rc": 0,
-        "seconds": 2.79,
+        "seconds": 3.02,
         "last": "PASS [csharp_kernels:game_rules]: IGNITION_KERNELS (game_rules): PASS (46/46 passed, 0 failed)",
-        "at": "2026-12-06T10:55:18Z",
+        "at": "2026-12-06T11:38:52Z",
         "result": "PASS",
-        "build": "6a888566724c6946a8ea",
+        "build": "b68ff2ce86f9f57f23c6",
         "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
         "margins": []
       }
@@ -729,11 +729,11 @@
       "runs_today": {
         "ran": true,
         "rc": 0,
-        "seconds": 5.84,
+        "seconds": 3.25,
         "last": "PASS [csharp_kernels:game_rules]: IGNITION_KERNELS (game_rules): PASS (46/46 passed, 0 failed)",
-        "at": "2026-12-06T10:55:24Z",
+        "at": "2026-12-06T11:38:55Z",
         "result": "PASS",
-        "build": "6a888566724c6946a8ea",
+        "build": "b68ff2ce86f9f57f23c6",
         "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
         "margins": []
       }
@@ -755,11 +755,11 @@
       "runs_today": {
         "ran": true,
         "rc": 0,
-        "seconds": 2.32,
+        "seconds": 3.5,
         "last": "PASS [csharp_kernels:game_rules]: IGNITION_KERNELS (game_rules): PASS (46/46 passed, 0 failed)",
-        "at": "2026-12-06T10:55:26Z",
+        "at": "2026-12-06T11:38:59Z",
         "result": "PASS",
-        "build": "6a888566724c6946a8ea",
+        "build": "b68ff2ce86f9f57f23c6",
         "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
         "margins": []
       }
@@ -781,11 +781,11 @@
       "runs_today": {
         "ran": true,
         "rc": 0,
-        "seconds": 2.28,
+        "seconds": 4.14,
         "last": "PASS [csharp_kernels:game_rules]: IGNITION_KERNELS (game_rules): PASS (46/46 passed, 0 failed)",
-        "at": "2026-12-06T10:55:28Z",
+        "at": "2026-12-06T11:39:03Z",
         "result": "PASS",
-        "build": "6a888566724c6946a8ea",
+        "build": "b68ff2ce86f9f57f23c6",
         "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
         "margins": []
       }
@@ -807,11 +807,11 @@
       "runs_today": {
         "ran": true,
         "rc": 0,
-        "seconds": 2.21,
+        "seconds": 3.39,
         "last": "PASS [csharp_kernels:game_rules]: IGNITION_KERNELS (game_rules): PASS (46/46 passed, 0 failed)",
-        "at": "2026-12-06T10:55:31Z",
+        "at": "2026-12-06T11:39:06Z",
         "result": "PASS",
-        "build": "6a888566724c6946a8ea",
+        "build": "b68ff2ce86f9f57f23c6",
         "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
         "margins": []
       }
@@ -833,11 +833,11 @@
       "runs_today": {
         "ran": true,
         "rc": 0,
-        "seconds": 6.89,
+        "seconds": 3.72,
         "last": "PASS [csharp_kernels:game_rules]: IGNITION_KERNELS (game_rules): PASS (46/46 passed, 0 failed)",
-        "at": "2026-12-06T10:55:37Z",
+        "at": "2026-12-06T11:39:10Z",
         "result": "PASS",
-        "build": "6a888566724c6946a8ea",
+        "build": "b68ff2ce86f9f57f23c6",
         "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
         "margins": []
       }
@@ -859,11 +859,11 @@
       "runs_today": {
         "ran": true,
         "rc": 0,
-        "seconds": 5.2,
+        "seconds": 3.4,
         "last": "PASS [csharp_kernels:plumes]: IGNITION_KERNELS (plumes): PASS (6/6 passed, 0 failed)",
-        "at": "2026-12-06T10:55:43Z",
+        "at": "2026-12-06T11:39:13Z",
         "result": "PASS",
-        "build": "6a888566724c6946a8ea",
+        "build": "b68ff2ce86f9f57f23c6",
         "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only plumes",
         "margins": []
       }
@@ -883,11 +883,11 @@
       "runs_today": {
         "ran": true,
         "rc": 0,
-        "seconds": 2.73,
+        "seconds": 3.51,
         "last": "PASS [csharp_kernels:game_rules]: IGNITION_KERNELS (game_rules): PASS (46/46 passed, 0 failed)",
-        "at": "2026-12-06T10:55:45Z",
+        "at": "2026-12-06T11:39:17Z",
         "result": "PASS",
-        "build": "6a888566724c6946a8ea",
+        "build": "b68ff2ce86f9f57f23c6",
         "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
         "margins": []
       }
@@ -907,11 +907,11 @@
       "runs_today": {
         "ran": true,
         "rc": 0,
-        "seconds": 2.72,
+        "seconds": 3.84,
         "last": "PASS [csharp_kernels:game_rules]: IGNITION_KERNELS (game_rules): PASS (46/46 passed, 0 failed)",
-        "at": "2026-12-06T10:55:48Z",
+        "at": "2026-12-06T11:39:21Z",
         "result": "PASS",
-        "build": "6a888566724c6946a8ea",
+        "build": "b68ff2ce86f9f57f23c6",
         "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only game_rules",
         "margins": []
       }
@@ -934,11 +934,11 @@
       "runs_today": {
         "ran": true,
         "rc": 0,
-        "seconds": 2.5,
+        "seconds": 3.3,
         "last": "PASS [csharp_kernels:blast_show]: IGNITION_KERNELS (blast_show): PASS (6/6 passed, 0 failed)",
-        "at": "2026-12-06T10:55:51Z",
+        "at": "2026-12-06T11:39:24Z",
         "result": "PASS",
-        "build": "6a888566724c6946a8ea",
+        "build": "b68ff2ce86f9f57f23c6",
         "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only blast_show",
         "margins": []
       }
@@ -962,11 +962,11 @@
       "runs_today": {
         "ran": true,
         "rc": 0,
-        "seconds": 2.43,
+        "seconds": 3.58,
         "last": "PASS [csharp_kernels:soot]: IGNITION_KERNELS (soot): PASS (11/11 passed, 0 failed)",
-        "at": "2026-12-06T10:55:53Z",
+        "at": "2026-12-06T11:39:28Z",
         "result": "PASS",
-        "build": "2c58eeb8dc622f51c505",
+        "build": "327d2c49e78292c01938",
         "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only soot",
         "margins": []
       }
@@ -990,11 +990,11 @@
       "runs_today": {
         "ran": true,
         "rc": 0,
-        "seconds": 2.31,
+        "seconds": 3.53,
         "last": "PASS [csharp_kernels:soot]: IGNITION_KERNELS (soot): PASS (11/11 passed, 0 failed)",
-        "at": "2026-12-06T10:55:55Z",
+        "at": "2026-12-06T11:39:31Z",
         "result": "PASS",
-        "build": "2c58eeb8dc622f51c505",
+        "build": "327d2c49e78292c01938",
         "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only soot",
         "margins": []
       }
@@ -1026,11 +1026,11 @@
       "runs_today": {
         "ran": true,
         "rc": 1,
-        "seconds": 0.15,
-        "last": "HANDOFF_CENSUS: FAIL (0 of 8 rows hold; 7 effects, 1 declarations)",
-        "at": "2026-12-06T10:55:56Z",
+        "seconds": 0.31,
+        "last": "HANDOFF_CENSUS: FAIL (2 of 8 rows hold; 7 effects, 1 declarations)",
+        "at": "2026-12-06T11:39:31Z",
         "result": "FAIL",
-        "build": "1990d87e81a44bedb1fc",
+        "build": "95c65b6c9165e56a0332",
         "command": "python3 src/RimMandrake/Ignition/selftest_handoff_census.py",
         "margins": []
       },
@@ -1084,12 +1084,12 @@
       "for_bar": "foam_path_through_fire",
       "runs_today": {
         "ran": true,
-        "rc": 1,
-        "seconds": 2.47,
-        "last": "ERROR: No tests matched --only 'foam_path'",
-        "at": "2026-12-06T10:55:58Z",
-        "result": "FAIL",
-        "build": "150e732f970f4d7213bf",
+        "rc": 0,
+        "seconds": 3.84,
+        "last": "PASS [csharp_kernels:foam_path]: IGNITION_KERNELS (foam_path): PASS (4/4 passed, 0 failed)",
+        "at": "2026-12-06T11:39:35Z",
+        "result": "PASS",
+        "build": "b68ff2ce86f9f57f23c6",
         "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only foam_path",
         "margins": []
       }
@@ -1107,21 +1107,24 @@
       "reads": [
         "src/RimMandrake/Ignition/scenes/sc_foam_path_through_fire.py",
         "src/RimMandrake/Ignition/scenes/common.py",
-        "src/RimMandrake/Ignition/scenes/surface.py"
+        "src/RimMandrake/Ignition/scenes/surface.py",
+        "src/RimMandrake/Ignition/scenes/dense.py",
+        "src/RimMandrake/Ignition/scenes/dn_fire_rules.py"
       ],
       "observes": "Pyrelands sc_firefoam_sprayer moved onto Ignition with a test ordered job and no Pyrelands item: carrier foams a way through live fire, completes the job and returns unburned; switching automatic foam off stops auto shots while manual aiming works. Red first on 0.1.0.",
       "cheaper_why": "Actual pawn job pathing, weapon stance and firefoam interaction require the running game.",
-      "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/sc_foam_path_through_fire.py --game <free game>",
+      "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/dn_fire_rules.py --game <free game>",
       "new": true,
       "built_in_stage": "3",
       "for_bar": "foam_path_through_fire",
       "runs_today": {
-        "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/sc_foam_path_through_fire.py --game <free game>",
+        "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/dn_fire_rules.py --game <free game>",
         "ran": false,
-        "entry_exists": false,
-        "offline_decision": "FAIL",
-        "why": "not runnable: no scene module src/RimMandrake/Ignition/scenes/sc_foam_path_through_fire.py"
-      }
+        "entry_exists": true,
+        "offline_decision": "PASS",
+        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+      },
+      "scenario": "dn_fire_rules"
     },
     "T_FIRE_SENSE_OFFLINE": {
       "id": "T_FIRE_SENSE_OFFLINE",
@@ -1139,12 +1142,12 @@
       "for_bar": "fire_sense",
       "runs_today": {
         "ran": true,
-        "rc": 1,
-        "seconds": 2.4,
-        "last": "ERROR: No tests matched --only 'fire_sense'",
-        "at": "2026-12-06T10:56:00Z",
-        "result": "FAIL",
-        "build": "b98009010eed81e3ae2f",
+        "rc": 0,
+        "seconds": 3.26,
+        "last": "PASS [csharp_kernels:fire_sense]: IGNITION_KERNELS (fire_sense): PASS (5/5 passed, 0 failed)",
+        "at": "2026-12-06T11:39:39Z",
+        "result": "PASS",
+        "build": "b68ff2ce86f9f57f23c6",
         "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only fire_sense",
         "margins": []
       }
@@ -1162,21 +1165,24 @@
       "reads": [
         "src/RimMandrake/Ignition/scenes/sc_fire_sense.py",
         "src/RimMandrake/Ignition/scenes/common.py",
-        "src/RimMandrake/Ignition/scenes/surface.py"
+        "src/RimMandrake/Ignition/scenes/surface.py",
+        "src/RimMandrake/Ignition/scenes/dense.py",
+        "src/RimMandrake/Ignition/scenes/dn_fire_rules.py"
       ],
       "observes": "Moved Pyrelands sc_fire_sense on ordinary soil grass: colonist steps clear of fire; fire-capable urgently hungry undrafted colonist eats before taking fire duty (work priority verified). Red first on 0.1.0.",
       "cheaper_why": "Think-tree job priority and live fire avoidance require the running game.",
-      "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/sc_fire_sense.py --game <free game>",
+      "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/dn_fire_rules.py --game <free game>",
       "new": true,
       "built_in_stage": "3",
       "for_bar": "fire_sense",
       "runs_today": {
-        "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/sc_fire_sense.py --game <free game>",
+        "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/dn_fire_rules.py --game <free game>",
         "ran": false,
-        "entry_exists": false,
-        "offline_decision": "FAIL",
-        "why": "not runnable: no scene module src/RimMandrake/Ignition/scenes/sc_fire_sense.py"
-      }
+        "entry_exists": true,
+        "offline_decision": "PASS",
+        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+      },
+      "scenario": "dn_fire_rules"
     },
     "T_INCOMING_FIRE_UPWIND_OFFLINE": {
       "id": "T_INCOMING_FIRE_UPWIND_OFFLINE",
@@ -1194,12 +1200,12 @@
       "for_bar": "incoming_fire_from_upwind",
       "runs_today": {
         "ran": true,
-        "rc": 1,
-        "seconds": 2.84,
-        "last": "ERROR: No tests matched --only 'incoming_fire'",
-        "at": "2026-12-06T10:56:03Z",
-        "result": "FAIL",
-        "build": "89ab76575d1e53e240d5",
+        "rc": 0,
+        "seconds": 4.07,
+        "last": "PASS [csharp_kernels:incoming_fire]: IGNITION_KERNELS (incoming_fire): PASS (5/5 passed, 0 failed)",
+        "at": "2026-12-06T11:39:43Z",
+        "result": "PASS",
+        "build": "b68ff2ce86f9f57f23c6",
         "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only incoming_fire",
         "margins": []
       }
@@ -1217,21 +1223,24 @@
       "reads": [
         "src/RimMandrake/Ignition/scenes/sc_incoming_fire_upwind.py",
         "src/RimMandrake/Ignition/scenes/common.py",
-        "src/RimMandrake/Ignition/scenes/surface.py"
+        "src/RimMandrake/Ignition/scenes/surface.py",
+        "src/RimMandrake/Ignition/scenes/dense.py",
+        "src/RimMandrake/Ignition/scenes/dn_turn_north.py"
       ],
       "observes": "Extends 0.1.0 RM_IgnitionFixture_BurnQuery scene with turned wind and a declared caller: incoming fire starts on the upwind fuelled edge, the warning points at the fire that took, and a blocked upwind edge leaves the event waiting.",
       "cheaper_why": "Actual wind turn, map-edge fire start and letter target require the running game.",
-      "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/sc_incoming_fire_upwind.py --game <free game>",
+      "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/dn_turn_north.py --game <free game>",
       "new": true,
       "built_in_stage": "3",
       "for_bar": "incoming_fire_from_upwind",
       "runs_today": {
-        "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/sc_incoming_fire_upwind.py --game <free game>",
+        "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/dn_turn_north.py --game <free game>",
         "ran": false,
-        "entry_exists": false,
-        "offline_decision": "FAIL",
-        "why": "not runnable: no scene module src/RimMandrake/Ignition/scenes/sc_incoming_fire_upwind.py"
-      }
+        "entry_exists": true,
+        "offline_decision": "PASS",
+        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+      },
+      "scenario": "dn_turn_north"
     },
     "T_ASH_STORM_OFFLINE": {
       "id": "T_ASH_STORM_OFFLINE",
@@ -1250,11 +1259,11 @@
       "runs_today": {
         "ran": true,
         "rc": 0,
-        "seconds": 10.72,
+        "seconds": 11.7,
         "last": "PASS [csharp_kernels:ash_storm]: IGNITION_KERNELS (ash_storm): PASS (8/8 passed, 0 failed)",
-        "at": "2026-12-06T10:56:14Z",
+        "at": "2026-12-06T11:39:54Z",
         "result": "PASS",
-        "build": "6a888566724c6946a8ea",
+        "build": "b68ff2ce86f9f57f23c6",
         "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only ash_storm",
         "margins": []
       }
@@ -1307,12 +1316,12 @@
       "for_bar": "fire_start_mark",
       "runs_today": {
         "ran": true,
-        "rc": 1,
-        "seconds": 2.35,
-        "last": "ERROR: No tests matched --only 'fire_start_mark'",
-        "at": "2026-12-06T10:56:16Z",
-        "result": "FAIL",
-        "build": "063ff78f2cd3e1c24e62",
+        "rc": 0,
+        "seconds": 3.02,
+        "last": "PASS [csharp_kernels:fire_start_mark]: IGNITION_KERNELS (fire_start_mark): PASS (4/4 passed, 0 failed)",
+        "at": "2026-12-06T11:39:57Z",
+        "result": "PASS",
+        "build": "b68ff2ce86f9f57f23c6",
         "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only fire_start_mark",
         "margins": []
       }
@@ -1330,21 +1339,24 @@
       "reads": [
         "src/RimMandrake/Ignition/scenes/sc_fire_start_mark.py",
         "src/RimMandrake/Ignition/scenes/common.py",
-        "src/RimMandrake/Ignition/scenes/surface.py"
+        "src/RimMandrake/Ignition/scenes/surface.py",
+        "src/RimMandrake/Ignition/scenes/dense.py",
+        "src/RimMandrake/Ignition/scenes/dn_fire_rules.py"
       ],
       "observes": "Three large fires started by distinct causes: each leaves a selectable mark at its start cell whose inspect text names the cause, survives reload, and is captured for the art judge. Red first on 0.1.0.",
       "cheaper_why": "Visible mark rendering and selectable inspect readout require the running game.",
-      "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/sc_fire_start_mark.py --game <free game>",
+      "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/dn_fire_rules.py --game <free game>",
       "new": true,
       "built_in_stage": "3",
       "for_bar": "fire_start_mark",
       "runs_today": {
-        "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/sc_fire_start_mark.py --game <free game>",
+        "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/scenes/dn_fire_rules.py --game <free game>",
         "ran": false,
-        "entry_exists": false,
-        "offline_decision": "FAIL",
-        "why": "not runnable: no scene module src/RimMandrake/Ignition/scenes/sc_fire_start_mark.py"
-      }
+        "entry_exists": true,
+        "offline_decision": "PASS",
+        "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
+      },
+      "scenario": "dn_fire_rules"
     }
   },
   "bars": [
@@ -1837,9 +1849,9 @@
         "T_FOAM_PATH_GATE_OFFLINE"
       ],
       "offline_green_today": false,
-      "every_decider_runnable_today": false,
-      "any_test_runnable_today": false,
-      "any_decider_runnable_today": false,
+      "every_decider_runnable_today": true,
+      "any_test_runnable_today": true,
+      "any_decider_runnable_today": true,
       "new_in": "0.2.0"
     },
     {
@@ -1860,9 +1872,9 @@
         "T_FIRE_SENSE_OFFLINE"
       ],
       "offline_green_today": false,
-      "every_decider_runnable_today": false,
-      "any_test_runnable_today": false,
-      "any_decider_runnable_today": false,
+      "every_decider_runnable_today": true,
+      "any_test_runnable_today": true,
+      "any_decider_runnable_today": true,
       "new_in": "0.2.0"
     },
     {
@@ -1883,9 +1895,9 @@
         "T_INCOMING_FIRE_UPWIND_OFFLINE"
       ],
       "offline_green_today": false,
-      "every_decider_runnable_today": false,
-      "any_test_runnable_today": false,
-      "any_decider_runnable_today": false,
+      "every_decider_runnable_today": true,
+      "any_test_runnable_today": true,
+      "any_decider_runnable_today": true,
       "new_in": "0.2.0"
     },
     {
@@ -1929,9 +1941,9 @@
         "T_FIRE_START_MARK_OFFLINE"
       ],
       "offline_green_today": false,
-      "every_decider_runnable_today": false,
-      "any_test_runnable_today": false,
-      "any_decider_runnable_today": false,
+      "every_decider_runnable_today": true,
+      "any_test_runnable_today": true,
+      "any_decider_runnable_today": true,
       "new_in": "0.2.0"
     }
   ],

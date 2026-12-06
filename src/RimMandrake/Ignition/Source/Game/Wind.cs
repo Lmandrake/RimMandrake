@@ -6,6 +6,14 @@ using Verse;
 
 namespace RimMandrake.Ignition
 {
+    /// <summary>The Wind contract for a biome: a BiomeDef that carries this extension declares its prevailing ground
+    /// bearing to Ignition when a map loads in that biome (bar incoming_fire_from_upwind). Ignition names no other mod's biome.</summary>
+    public class RM_IgnitionBiomeWind : DefModExtension
+    {
+        public float prevailingBearingDegrees = 0f;
+        public float prevailingBias = 0.35f;
+    }
+
     public partial class RM_IgnitionMapComponent
     {
         public const int WindStepTicks = 15;
@@ -37,6 +45,9 @@ namespace RimMandrake.Ignition
         {
             if (windKernel == null) windKernel = new RM_WindKernel(biasSeed: (ulong)(map.uniqueID * 7919 + 101), gustSeed: (ulong)(map.uniqueID * 104729 + 202));
             if (wanderRng == 0UL) wanderRng = (ulong)(map.uniqueID + 1) * 0x9E3779B97F4A7C15UL;
+            RM_IgnitionBiomeWind biomeWind = map?.Biome?.GetModExtension<RM_IgnitionBiomeWind>();
+            if (biomeWind != null && !prevailingRegs.ContainsKey("biome:" + map.Biome.defName))
+                RegisterPrevailingBearing("biome:" + map.Biome.defName, biomeWind.prevailingBearingDegrees, biomeWind.prevailingBias);
         }
 
         // ------------------------------------------------------------ the public Wind contract

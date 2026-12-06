@@ -277,6 +277,28 @@ namespace RimMandrake.Ignition
                     if (Props.wet && !afterLoad) foreach (IntVec3 c in Rect()) m.WetCell(c, 1f);
                     applied = true;
                     break;
+                case "LightningFire":
+                    if (!afterLoad && !done)
+                    {
+                        done = m.TryIgnite(parent.Position, "lightning", null);
+                    }
+                    applied = true;
+                    break;
+                case "HungryColonist":
+                    if (!afterLoad && !done)
+                    {
+                        Pawn hp = parent.Position.GetFirstPawn(parent.Map);
+                        if (hp != null && hp.needs?.food != null)
+                        {
+                            hp.needs.food.CurLevelPercentage = 0.08f;
+                            done = true;
+                        }
+                        Area_Home home = parent.Map.areaManager.Home;
+                        if (home != null)
+                            foreach (IntVec3 c in Rect()) home[c] = true;
+                    }
+                    applied = true;
+                    break;
             }
         }
 
@@ -430,10 +452,22 @@ namespace RimMandrake.Ignition
                     break;
                 case "BurnQuery":
                     if (done || rel % Math.Max(1, Props.period) != 0) break;
-                    if (m.TrySelectSafeIgnition(Rect(), parent.Position, out IntVec3 pick) && m.TryIgnite(pick, "burn_query"))
+                    if (m.TryStartIncomingFire(Rect(), parent.Position, "burn_query", "BurnQueryFixture", out _, out _))
                     {
                         applied = true;
                         done = true;
+                    }
+                    break;
+                case "HungryColonist":
+                    if (!done)
+                    {
+                        Pawn hp = parent.Position.GetFirstPawn(parent.Map);
+                        if (hp != null && hp.needs?.food != null)
+                        {
+                            hp.needs.food.CurLevelPercentage = 0.08f;
+                            done = true;
+                            applied = true;
+                        }
                     }
                     break;
                 case "InertGasSpark":

@@ -1,0 +1,101 @@
+"""Ignition scene sc_fire_sense, bar fire_sense: "A person steps off ground that the fire has reached or is about to
+reach instead of standing in it, and a starving colonist eats before taking fire duty."
+
+Staged on ordinary Soil + Plant_Grass (physical conditions, no biome):
+  - `stepper` stands undrafted at (6, 12) beside a live Fire at (5, 12) -> steps clear via RM_IgnitionStepAwayFromFire.
+  - `walled` stands undrafted at (16, 12) behind a granite wall at x=15 with a Fire at (14, 12) -> control stays put.
+  - `hungry` stands at (8, 4) with RM_IgnitionFixture_HungryColonist (sets food to urgently hungry and marks home area),
+    a MealSurvivalPack beside them at (9, 4), and a Fire at (10, 4) -> eats before taking fire duty.
+
+    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_fire_sense.py --game <free game>
+    python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_fire_sense.py --plant fireSenseEnabled_off
+"""
+import math
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import common as K  # noqa: E402
+
+BAR, SCENE, FEATURE = "fire_sense", "sc_fire_sense", "fireSenseEnabled"
+STATION = dict(size=(22, 18), margin=4)
+VANILLA_VERIFIED = {"Colonist", "Soil", "Plant_Grass", "Fire", "Wall", "BlocksGranite", "MealSurvivalPack", "Wait"}
+STEPPER = (6, 12)
+STEPPER_FIRE = (5, 12)
+WALLED = (16, 12)
+WALL = [(15, 10), (15, 11), (15, 12), (15, 13), (15, 14)]
+WALLED_FIRE = (14, 12)
+HUNGRY = (8, 4)
+MEAL = (9, 4)
+HOME_FIRE = (10, 4)
+
+
+def contract():
+    return K.standard_contract("person steps clear of nearby fire on their side of a wall and hungry colonist eats before fire duty",
+                               ["stepper", "walled", "hungry"])
+
+
+def collect(s, rd):
+    things = {
+        "wall": dict(thing="Wall", stuff="BlocksGranite", at=WALL),
+        "meal": dict(thing="MealSurvivalPack", at=MEAL),
+        "hungry_fx": dict(thing="RM_IgnitionFixture_HungryColonist", at=HUNGRY),
+        "grass": dict(thing="Plant_Grass", at=[STEPPER_FIRE, WALLED_FIRE, HOME_FIRE]),
+    }
+    K.stage(s, rd, station=STATION, things=things,
+            cast={"stepper": dict(kind="Colonist", at=STEPPER),
+                  "walled": dict(kind="Colonist", at=WALLED),
+                  "hungry": dict(kind="Colonist", at=HUNGRY)},
+            terrain={"soil": dict(rect=(0, 0, 22, 18), terrain="Soil")})
+    K.play(s, 30)
+    rd.map_field("t0.steps", "fireSenseSteps")
+    rd.read("t0.food", "hungry", "needs.food.CurLevelPercentage")
+    with s.act.batch() as b:
+        b.place("Fire", rd.at(STEPPER_FIRE))
+        b.place("Fire", rd.at(WALLED_FIRE))
+        b.place("Fire", rd.at(HOME_FIRE))
+    K.play(s, 600)
+    rd.map_field("S1.steps", "fireSenseSteps")
+    rd.pos("S1.stepper.pos", "stepper")
+    rd.read("S1.stepper.health", "stepper", "health.summaryHealth.SummaryHealthPercent")
+    rd.pos("S1.walled.pos", "walled")
+    rd.read("S1.food", "hungry", "needs.food.CurLevelPercentage")
+    rd.shot("shot.S1", (0, 0, 22, 18), "fire_sense_S1")
+    K.final_run(s, contract())
+
+
+def _dist(a, b):
+    return math.hypot(a[0] - b[0], a[1] - b[1])
+
+
+def decide(readings):
+    R = K.Rows(readings)
+    R.staged("staged_hungry", "hungry colonist started urgently hungry (food < 0.2)",
+             lambda f0: f0 < 0.2, "t0.food")
+    R.check("stepped_off_fire", "stepper moved clear of the fire beside them without burn injury (S1)",
+            lambda s0, s1, p, h: s1 > s0 and _dist(p, STEPPER_FIRE) >= 3.0 and h >= 0.99,
+            "t0.steps", "S1.steps", "S1.stepper.pos", "S1.stepper.health")
+    R.check("wall_shields", "walled colonist behind a stone wall stayed put (control, S1)",
+            lambda p: _dist(p, WALLED) <= 2.5, "S1.walled.pos")
+    R.check("ate_before_fire_duty", "urgently hungry colonist ate before fighting the home-area fire (S1)",
+            lambda f0, f1: f1 > f0 + 0.15, "t0.food", "S1.food")
+    return R.rows
+
+
+GOOD = {
+    "t0.steps": 0,
+    "t0.food": 0.08,
+    "S1.steps": 1,
+    "S1.stepper.pos": (11, 12),
+    "S1.stepper.health": 1.0,
+    "S1.walled.pos": (16, 12),
+    "S1.food": 0.85,
+}
+PLANTS = {
+    "no_step_away": {"S1.steps": 0, "S1.stepper.pos": (6, 12), "S1.stepper.health": 0.80},
+    "fled_through_wall": {"S1.walled.pos": (21, 12)},
+    "starved_on_fire_duty": {"S1.food": 0.04},
+}
+
+if __name__ == "__main__":
+    K.run(sys.modules[__name__])

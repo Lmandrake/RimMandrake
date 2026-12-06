@@ -1369,6 +1369,12 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(defaults.ShimmerEnabled, "ShimmerEnabled default ON");
                 TestRunner.AssertTrue(defaults.SootEnabled, "SootEnabled default ON");
                 TestRunner.AssertTrue(defaults.AshStormEnabled, "AshStormEnabled default ON");
+                TestRunner.AssertTrue(defaults.FoamPathEnabled, "FoamPathEnabled default ON");
+                TestRunner.AssertTrue(defaults.FireSenseEnabled, "FireSenseEnabled default ON");
+                TestRunner.AssertTrue(defaults.MealBeforeFireDutyEnabled, "MealBeforeFireDutyEnabled default ON");
+                TestRunner.AssertTrue(defaults.IncomingFiresEnabled, "IncomingFiresEnabled default ON");
+                TestRunner.AssertTrue(defaults.FireStartMarkEnabled, "FireStartMarkEnabled default ON");
+                TestRunner.AssertNear(1.0, defaults.FirePace, 1e-6, "FirePace default 1.0");
 
                 RM_IgnitionSettingsData allOff = RM_IgnitionSettingsData.AllOff();
                 TestRunner.AssertTrue(!allOff.AnyFeatureEnabled(), "AllOff must disable every toggle");

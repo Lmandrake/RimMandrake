@@ -84,7 +84,7 @@ namespace RimMandrake.Ignition
             new Cell2(1, -1), new Cell2(1, 1), new Cell2(-1, 1), new Cell2(-1, -1),
         };
 
-        public double Pace { get; }
+        public double Pace { get; private set; }
         public Dictionary<Cell2, BurnRecord> Fires { get; } = new Dictionary<Cell2, BurnRecord>();
         public HashSet<Cell2> Ignited { get; } = new HashSet<Cell2>();
         public Dictionary<CellPair, HeatLink> Links { get; } = new Dictionary<CellPair, HeatLink>();
@@ -306,10 +306,25 @@ namespace RimMandrake.Ignition
             if (settings != null && !settings.MovingFireEnabled)
                 return;
 
+            bool paceChanged = false;
+            if (settings != null)
+            {
+                double nextPace = RM_MovingFireKernel.EffectiveFirePace(settings);
+                if (Math.Abs(nextPace - Pace) > 1e-6)
+                {
+                    Pace = nextPace;
+                    paceChanged = true;
+                }
+            }
+
             if (!_hasWind)
             {
                 _wind = wind;
                 _hasWind = true;
+            }
+            else if (paceChanged)
+            {
+                Replan(map, currentTick, _wind);
             }
 
             while (_queue.Count > 0 && _queue.Peek().When <= currentTick)

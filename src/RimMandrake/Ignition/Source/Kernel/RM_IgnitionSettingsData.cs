@@ -23,15 +23,21 @@ namespace RimMandrake.Ignition
         public bool AshEnabled = true;
         public bool RedSunEnabled = true;
         public bool ShimmerEnabled = true;
-        // Ignition 0.2.0 (VERSION.json mod_settings): soot on things and pawns after a blast; the ash storm rule.
+        // Ignition 0.2.0 (VERSION.json mod_settings): soot, ash storm, foam path, fire sense, meal before fire duty, incoming fires, fire-start mark.
         public bool SootEnabled = true;
         public bool AshStormEnabled = true;
+        public bool FoamPathEnabled = true;
+        public bool FireSenseEnabled = true;
+        public bool MealBeforeFireDutyEnabled = true;
+        public bool IncomingFiresEnabled = true;
+        public bool FireStartMarkEnabled = true;
 
         // Tuning controls (defaults equal the shipped behaviour).
         public float WindStrengthScale = 1.0f;
         public bool PrevailingBearingOverrideEnabled = false;
         public float PrevailingBearingDegrees = 0.0f;
         public float PrevailingBearingBias = 0.35f;
+        public float FirePace = 1.0f;
         public float SmokeDangerScale = 1.0f;
         public float VentilationScale = 1.0f;
         public float ShimmerStrength = 1.0f;
@@ -60,10 +66,16 @@ namespace RimMandrake.Ignition
                 ShimmerEnabled = false,
                 SootEnabled = false,
                 AshStormEnabled = false,
+                FoamPathEnabled = false,
+                FireSenseEnabled = false,
+                MealBeforeFireDutyEnabled = false,
+                IncomingFiresEnabled = false,
+                FireStartMarkEnabled = false,
                 WindStrengthScale = 1.0f,
                 PrevailingBearingOverrideEnabled = false,
                 PrevailingBearingDegrees = 0.0f,
                 PrevailingBearingBias = 0.35f,
+                FirePace = 1.0f,
                 SmokeDangerScale = 1.0f,
                 VentilationScale = 1.0f,
                 ShimmerStrength = 0.0f,
@@ -91,7 +103,12 @@ namespace RimMandrake.Ignition
                 || RedSunEnabled
                 || ShimmerEnabled
                 || SootEnabled
-                || AshStormEnabled;
+                || AshStormEnabled
+                || FoamPathEnabled
+                || FireSenseEnabled
+                || MealBeforeFireDutyEnabled
+                || IncomingFiresEnabled
+                || FireStartMarkEnabled;
         }
     }
 }

@@ -22,4 +22,10 @@
     <driverClass>RimMandrake.Ignition.JobDriver_RM_SweepAsh</driverClass>
     <reportString>sweeping ash at TargetA.</reportString>
   </JobDef>
+  <JobDef>
+    <defName>RM_IgnitionStepAwayFromFire</defName>
+    <driverClass>JobDriver_Goto</driverClass>
+    <reportString>stepping clear of the fire.</reportString>
+    <checkOverrideOnDamage>OnlyIfInstigatorNotJobTarget</checkOverrideOnDamage>
+  </JobDef>
 </Defs>

@@ -1,19 +1,19 @@
 {
  "T_ASH_STORM_OFFLINE": {
-  "at": "2026-12-06T10:34:45Z",
+  "at": "2026-12-06T11:41:19Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only ash_storm",
   "file": "src/RimMandrake/Ignition/Source/SelfTest/AshStormTests.cs",
-  "last": "IGNITION_KERNELS (ash_storm): FAIL (5/7 passed, 2 failed)",
+  "last": "IGNITION_KERNELS (ash_storm): FAIL (6/8 passed, 2 failed)",
   "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_AshKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_AshKernel.cs\n@@ -273,7 +273,7 @@\n         /// <summary>How much more ash a storm lofts: an open path buries in about one game hour of storm, so a player who\n         /// watches at speed 3 sees the yard go under in about twenty seconds (his words: \"watch an ash storm bury everything\n         /// like snow\").</summary>\n-        public const double StormLoft = 4.0;\n+        public const double StormLoft = 1.0;\n         /// <summary>Storm sheets drawn per air step at a hard wind (more in harder wind, up to twice at a gale).</summary>\n         public const int SheetsAtHardWind = 4;\n         /// <summary>Screen speed of a sheet at a hard wind (cells per second), faster in harder wind.</summary>\n",
   "patch_files": [
    "src/RimMandrake/Ignition/Source/Kernel/RM_AshKernel.cs"
   ],
   "patch_sha": "bcd61e9017c7d0fa",
   "rc": 1,
-  "test_blob": "211815437765c28cf5db2dbfa292631e1e1922af"
+  "test_blob": "d4b0d3363becb21dfaf335e7bdb792bb6a4ca838"
  },
  "T_BLAST_SHOW_SMOKE_OFFLINE": {
-  "at": "2026-12-06T10:34:29Z",
+  "at": "2026-12-06T11:40:46Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only blast_show",
   "file": "src/RimMandrake/Ignition/Source/SelfTest/BlastShowTests.cs",
   "last": "IGNITION_KERNELS (blast_show): FAIL (5/6 passed, 1 failed)",
@@ -23,7 +23,59 @@
   ],
   "patch_sha": "2a5e311083bf5598",
   "rc": 1,
-  "test_blob": "5532366e60c144c628a9ce2071422de6c4b2c144"
+  "test_blob": "c7a5a298694654760e47fb46c7c2bc757b8aa373"
+ },
+ "T_FIRE_SENSE_OFFLINE": {
+  "at": "2026-12-06T11:41:31Z",
+  "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only fire_sense",
+  "file": "src/RimMandrake/Ignition/Source/SelfTest/FireSenseTests.cs",
+  "last": "IGNITION_KERNELS (fire_sense): FAIL (4/5 passed, 1 failed)",
+  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_FireSenseKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_FireSenseKernel.cs\n@@ -66,7 +66,7 @@\n             int fx, int fz, int fireRoom,\n             WindSample wind)\n         {\n-            if (fireRoom != pawnRoom) return false;\n+            // PLANTED: wall no longer shields pawn\n             int dx = px - fx;\n             int dz = pz - fz;\n             int cheb = Math.Max(Math.Abs(dx), Math.Abs(dz));\n",
+  "patch_files": [
+   "src/RimMandrake/Ignition/Source/Kernel/RM_FireSenseKernel.cs"
+  ],
+  "patch_sha": "1a5e1abd7139eefb",
+  "rc": 1,
+  "test_blob": "58311b721b849c016674249988d15efa0e0db5fa"
+ },
+ "T_FIRE_START_MARK_OFFLINE": {
+  "at": "2026-12-06T11:41:47Z",
+  "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only fire_start_mark",
+  "file": "src/RimMandrake/Ignition/Source/SelfTest/FireStartMarkTests.cs",
+  "last": "IGNITION_KERNELS (fire_start_mark): FAIL (3/4 passed, 1 failed)",
+  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_BurnRecordKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_BurnRecordKernel.cs\n@@ -32,7 +32,7 @@\n     public sealed class RM_BurnRecordKernel\n     {\n         /// <summary>Minimum distinct burning/burned cells for a fire to count as a large fire that leaves a start mark.</summary>\n-        public const int LargeFireCells = 6;\n+        public const int LargeFireCells = 1;\n \n         /// <summary>How long a fire-start mark lingers before fading with the scar (5 in-game days, matching soot/scar life).</summary>\n         public const int MarkFadeTicks = 300000;\n",
+  "patch_files": [
+   "src/RimMandrake/Ignition/Source/Kernel/RM_BurnRecordKernel.cs"
+  ],
+  "patch_sha": "a0a845d4ce9e44d3",
+  "rc": 1,
+  "test_blob": "f6b1c53485de3183e75f54f178dfb822838e61c6"
+ },
+ "T_FOAM_PATH_GATE_OFFLINE": {
+  "at": "2026-12-06T11:41:25Z",
+  "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only foam_path",
+  "file": "src/RimMandrake/Ignition/Source/SelfTest/FoamPathTests.cs",
+  "last": "IGNITION_KERNELS (foam_path): FAIL (3/4 passed, 1 failed)",
+  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_FoamPathKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_FoamPathKernel.cs\n@@ -51,7 +51,7 @@\n             if (!carriesSprayer) return RM_FoamGate.NoSprayer;\n             if (!ours) return RM_FoamGate.NotOurs;\n             if (drafted) return RM_FoamGate.Drafted;\n-            if (sleeping) return RM_FoamGate.Sleeping;\n+            // PLANTED: sleeping carrier allowed to auto-fire\n             if (incapable) return RM_FoamGate.Incapable;\n             if (busy) return RM_FoamGate.Busy;\n             if (!ready) return RM_FoamGate.NotReady;\n",
+  "patch_files": [
+   "src/RimMandrake/Ignition/Source/Kernel/RM_FoamPathKernel.cs"
+  ],
+  "patch_sha": "1d8e28d75f95b074",
+  "rc": 1,
+  "test_blob": "b436f41c1493cded175b029cdde892032f60f527"
+ },
+ "T_INCOMING_FIRE_UPWIND_OFFLINE": {
+  "at": "2026-12-06T11:41:38Z",
+  "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only incoming_fire",
+  "file": "src/RimMandrake/Ignition/Source/SelfTest/IncomingFireTests.cs",
+  "last": "IGNITION_KERNELS (incoming_fire): FAIL (4/5 passed, 1 failed)",
+  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_MovingFireKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_MovingFireKernel.cs\n@@ -49,7 +49,7 @@\n             out IncomingFireStatus status)\n         {\n             selected = default(Cell2);\n-            if (!incomingFiresEnabled)\n+            if (false && !incomingFiresEnabled)\n             {\n                 status = IncomingFireStatus.Disabled;\n                 return false;\n",
+  "patch_files": [
+   "src/RimMandrake/Ignition/Source/Kernel/RM_MovingFireKernel.cs"
+  ],
+  "patch_sha": "436023252f4e5136",
+  "rc": 1,
+  "test_blob": "d7cb74edf5c62f6cb23e5a771f054f6a9a4eb154"
  },
  "T_KERNEL_AND_CENSUS": {
   "at": "2026-12-04T21:28:35Z",
@@ -52,20 +104,20 @@
   "test_blob": "5e8c81725aa5536d7e919a2b2c5b0fbf214649a5"
  },
  "T_SOOT_ON_PAWNS_OFFLINE": {
-  "at": "2026-12-06T10:34:23Z",
+  "at": "2026-12-06T11:41:00Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only soot",
   "file": "src/RimMandrake/Ignition/Source/SelfTest/SootTests.cs",
   "last": "IGNITION_KERNELS (soot): FAIL (10/11 passed, 1 failed)",
-  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_SootKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_SootKernel.cs\n@@ -229,6 +229,6 @@\n         }\n \n         /// <summary>Standing in water, or out in rain under no roof, washes the soot off.</summary>\n-        public static bool Washes(bool inWater, double rainRate, bool roofed) => inWater || (!roofed && rainRate > WashingRain);\n+        public static bool Washes(bool inWater, double rainRate, bool roofed) => !roofed && rainRate > WashingRain;\n     }\n }\n",
+  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_SootKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_SootKernel.cs\n@@ -232,6 +232,6 @@\n         }\n \n         /// <summary>Standing in water, or out in rain under no roof, washes the soot off.</summary>\n-        public static bool Washes(bool inWater, double rainRate, bool roofed) => inWater || (!roofed && rainRate > WashingRain);\n+        public static bool Washes(bool inWater, double rainRate, bool roofed) => !roofed && rainRate > WashingRain;\n     }\n }\n",
   "patch_files": [
    "src/RimMandrake/Ignition/Source/Kernel/RM_SootKernel.cs"
   ],
-  "patch_sha": "e07104b36992caf7",
+  "patch_sha": "7e5675081c8bf29e",
   "rc": 1,
-  "test_blob": "2966e87115c57e4d0d4b95e963e268ff46974b83"
+  "test_blob": "b3b91b250981db7e28a0e7b8b9da6422ae51788b"
  },
  "T_SOOT_ON_THINGS_OFFLINE": {
-  "at": "2026-12-06T10:34:17Z",
+  "at": "2026-12-06T11:40:52Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only soot",
   "file": "src/RimMandrake/Ignition/Source/SelfTest/SootTests.cs",
   "last": "IGNITION_KERNELS (soot): FAIL (10/11 passed, 1 failed)",
@@ -75,7 +127,7 @@
   ],
   "patch_sha": "aa92b2aab771d1e3",
   "rc": 1,
-  "test_blob": "2966e87115c57e4d0d4b95e963e268ff46974b83"
+  "test_blob": "b3b91b250981db7e28a0e7b8b9da6422ae51788b"
  },
  "black/smoke_retreat_never_ends_on_unsafe_black": {
   "at": "2026-12-04T12:21:39Z",
@@ -91,17 +143,17 @@
   "test_blob": "4a25758ece8c6d182982fe29d5f8c4876a83d3e3"
  },
  "embers/broad_fire_throws_farther_in_held_gale": {
-  "at": "2026-12-05T11:23:27Z",
+  "at": "2026-12-06T11:40:30Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only embers",
   "file": "src/RimMandrake/Ignition/Source/SelfTest/KernelTests.cs",
   "last": "IGNITION_KERNELS (embers): FAIL (6/8 passed, 2 failed)",
-  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_EmberKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_EmberKernel.cs\n@@ -188,7 +188,7 @@\n         }\n \n         /// <summary>The share of a flight that meets the surface flow: 1 / (1 + Loft) (1 for a flight no column lofted).</summary>\n-        public static double SurfaceShare(EmberFlight flight) => 1.0 / (1.0 + Math.Max(0.0, flight.Loft));\n+        public static double SurfaceShare(EmberFlight flight) => 1.0; // PLANTED: a lofted flight meets the surface flow for its whole flight\n \n         /// <summary>The flight's ground velocity (cells per tick) in the wind that blows over it: the wind drift the\n         /// kernel adds each step plus the flight's own scatter. weather: the shared weather wind of the step; with it, a\n",
+  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_EmberKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_EmberKernel.cs\n@@ -188,7 +188,7 @@\n         }\n \n         /// <summary>The share of a flight that meets the surface flow: 1 / (1 + Loft) (1 for a flight no column lofted).</summary>\n-        public static double SurfaceShare(EmberFlight flight) => 1.0 / (1.0 + Math.Max(0.0, flight.Loft));\n+        public static double SurfaceShare(EmberFlight flight) => 1.0;\n \n         /// <summary>The flight's ground velocity (cells per tick) in the wind that blows over it: the wind drift the\n         /// kernel adds each step plus the flight's own scatter. weather: the shared weather wind of the step; with it, a\n",
   "patch_files": [
    "src/RimMandrake/Ignition/Source/Kernel/RM_EmberKernel.cs"
   ],
-  "patch_sha": "be3bd714475b05ff",
+  "patch_sha": "94e8e2d262dd3d0b",
   "rc": 1,
-  "test_blob": "326a1d91d12014a210ca7a91729abe24cedd2b45"
+  "test_blob": "d61994d472eaef949f4836b61edaa5071090bc30"
  },
  "game_rules/fire_smoke_leaves_its_own_inflow": {
   "at": "2026-12-05T05:30:17Z",
@@ -208,16 +260,16 @@
   "test_blob": "46ad62837a5a7eeb7c33b860f1c68a1e56c5d5e1"
  },
  "plumes/calm_cloud_diffuses_out_and_thins_away": {
-  "at": "2026-12-05T11:23:13Z",
+  "at": "2026-12-06T11:40:38Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only plumes",
   "file": "src/RimMandrake/Ignition/Source/SelfTest/KernelTests.cs",
   "last": "IGNITION_KERNELS (plumes): FAIL (3/6 passed, 3 failed)",
-  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_PlumeKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_PlumeKernel.cs\n@@ -53,7 +53,7 @@\n         /// many puffs overlap (a cloud ends by thinning away, not by its puffs reaching an age at once).</summary>\n         public const double DiluteFloor = 0.0005;\n \n-        public static double SpreadGrowth(double age) => DiffusiveGrowth * age + TurbulentGrowth * age * age;\n+        public static double SpreadGrowth(double age) => DiffusiveGrowth * age; // PLANTED: the old linear law, a calm cloud only shrinks\n \n         /// <summary>The density at a puff's centre.</summary>\n         public static double PeakDensity(SmokePuff p) => p.Mass / (2.0 * Math.PI * p.Spread);\n",
+  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_PlumeKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_PlumeKernel.cs\n@@ -53,7 +53,7 @@\n         /// many puffs overlap (a cloud ends by thinning away, not by its puffs reaching an age at once).</summary>\n         public const double DiluteFloor = 0.0005;\n \n-        public static double SpreadGrowth(double age) => DiffusiveGrowth * age + TurbulentGrowth * age * age;\n+        public static double SpreadGrowth(double age) => DiffusiveGrowth * age;\n \n         /// <summary>The density at a puff's centre.</summary>\n         public static double PeakDensity(SmokePuff p) => p.Mass / (2.0 * Math.PI * p.Spread);\n",
   "patch_files": [
    "src/RimMandrake/Ignition/Source/Kernel/RM_PlumeKernel.cs"
   ],
-  "patch_sha": "33bd1de16b11d7a4",
+  "patch_sha": "fd30519992edeeca",
   "rc": 1,
-  "test_blob": "326a1d91d12014a210ca7a91729abe24cedd2b45"
+  "test_blob": "d61994d472eaef949f4836b61edaa5071090bc30"
  }
 }

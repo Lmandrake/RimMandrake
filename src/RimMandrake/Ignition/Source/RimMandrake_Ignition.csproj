@@ -36,14 +36,18 @@
     <Compile Include="..\..\_Shared\SettingsKit\SettingsKitCore.cs" Link="Shared\SettingsKitCore.cs" />
     <Compile Include="..\..\_Shared\SettingsKit\SettingsKitDrawer.cs" Link="Shared\SettingsKitDrawer.cs" />
     <Compile Include="Kernel\RM_AshKernel.cs" />
+    <Compile Include="Kernel\RM_BurnRecordKernel.cs" />
     <Compile Include="Kernel\RM_SmokePaint.cs" />
     <Compile Include="Kernel\RM_BlastKernel.cs" />
     <Compile Include="Kernel\RM_EmberKernel.cs" />
     <Compile Include="Kernel\RM_FireEdgeKernel.cs" />
+    <Compile Include="Kernel\RM_FireSenseKernel.cs" />
+    <Compile Include="Kernel\RM_FoamPathKernel.cs" />
     <Compile Include="Kernel\RM_GameRulesKernel.cs" />
     <Compile Include="Kernel\RM_IgnitionContractsKernel.cs" />
     <Compile Include="Kernel\RM_IgnitionSettingsData.cs" />
     <Compile Include="Kernel\RM_IgnitionTypes.cs" />
+    <Compile Include="Kernel\RM_MovingFireKernel.cs" />
     <Compile Include="Kernel\RM_PlumeKernel.cs" />
     <Compile Include="Kernel\RM_RoomExchangeKernel.cs" />
     <Compile Include="Kernel\RM_SkyKernel.cs" />
@@ -61,7 +65,10 @@
     <Compile Include="Game\Fan.cs" />
     <Compile Include="Game\Fire.cs" />
     <Compile Include="Game\FireOrders.cs" />
+    <Compile Include="Game\FireSense.cs" />
+    <Compile Include="Game\FireStartMark.cs" />
     <Compile Include="Game\FireWeather.cs" />
+    <Compile Include="Game\FoamPath.cs" />
     <Compile Include="Game\Breathing.cs" />
     <Compile Include="Game\Fixtures.cs" />
     <Compile Include="Game\GasAndHazard.cs" />

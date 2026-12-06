@@ -393,6 +393,19 @@
   </ThingDef>
 
   <ThingDef ParentName="RM_IgnitionFixtureBase">
+    <defName>RM_IgnitionFixture_HungryColonist</defName>
+    <label>Ignition fixture: HungryColonist</label>
+    <description>Dev-only test fixture. on placement marks its 7x7 rect in the home area and lowers the colonist on its cell to urgently hungry so meal-before-fire-duty can be tested (bar fire_sense)</description>
+    <comps>
+      <li Class="RimMandrake.Ignition.CompProperties_IgnitionFixture">
+        <kind>HungryColonist</kind>
+        <w>7</w>
+        <h>7</h>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RM_IgnitionFixtureBase">
     <defName>RM_IgnitionFixture_InertGasSpark</defName>
     <label>Ignition fixture: InertGasSpark</label>
     <description>Dev-only test fixture. on placement releases an UNDECLARED gas cloud of radius 2 at its cell and sends a spark (an ignition notice) into it at +60</description>
@@ -401,6 +414,17 @@
         <kind>InertGasSpark</kind>
         <radius>2</radius>
         <delay>60</delay>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="RM_IgnitionFixtureBase">
+    <defName>RM_IgnitionFixture_LightningFire</defName>
+    <label>Ignition fixture: LightningFire</label>
+    <description>Dev-only test fixture. on placement lights a fire on its cell with cause lightning (bar fire_start_mark)</description>
+    <comps>
+      <li Class="RimMandrake.Ignition.CompProperties_IgnitionFixture">
+        <kind>LightningFire</kind>
       </li>
     </comps>
   </ThingDef>

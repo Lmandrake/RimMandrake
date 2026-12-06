@@ -136,6 +136,22 @@ namespace RimMandrake.Ignition
         public int[] spillLitTick;
         /// <summary>the shared read now: the cell is spent ground (burned) that is cool, breathable and connected to open ground, so a fleeing pawn may choose it</summary>
         public bool[] blackSafe;
+        /// <summary>automatic firefoam sprayer casts started on this map since load (cumulative)</summary>
+        public int foamCastsStarted;
+        /// <summary>step-away-from-fire jobs issued by Fire sense on this map since load (cumulative)</summary>
+        public int fireSenseSteps;
+        /// <summary>map x of the latest incoming fire lit through the safe-ignition query, -1 none</summary>
+        public int incomingLitX = -1;
+        /// <summary>map z of the latest incoming fire lit through the safe-ignition query, -1 none</summary>
+        public int incomingLitZ = -1;
+        /// <summary>map x the latest incoming fire warning points at, -1 none</summary>
+        public int incomingWarnX = -1;
+        /// <summary>map z the latest incoming fire warning points at, -1 none</summary>
+        public int incomingWarnZ = -1;
+        /// <summary>incoming fire queries that waited for lack of a safe upwind edge since load (cumulative)</summary>
+        public int incomingWaited;
+        /// <summary>fire-start marks placed on this map after large fires since load (cumulative)</summary>
+        public int fireStartMarksPlaced;
         /// <summary>the drawn local hot-face cue (glow) on the wall standing in the cell, 0 none</summary>
         public float[] wallHotCue;
         /// <summary>the tick heat conducted through a wall lit the fuel in this cell, -1 never</summary>

@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dense  # noqa: E402
 
 SCENARIO = "dn_turn_north"
-MEMBERS = ("sc_plumes", "sc_ash", "sc_whole_fire")
+MEMBERS = ("sc_plumes", "sc_ash", "sc_whole_fire", "sc_incoming_fire_upwind")
 BIG_MAP = True             # True: the dense stage save (dense.dense_save, 200 x 200); False: the game's ordinary stage save
 MARGIN = 12              # cells kept clear around every station (the members' own margin when larger)
 # no EARLY_LOOK: the keeper save EarlyLook_Ignition_0.1.0 was made in live pass 1 and looked at (version/early_look.json);

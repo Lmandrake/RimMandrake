@@ -465,6 +465,94 @@
       },
       "restore": "The scene library's teardown removes the staged things; the stage save is reloaded for the next scene.",
       "hold": []
+    },
+    {
+      "id": "sc_foam_path_through_fire",
+      "kind": "acceptance",
+      "requirement": [
+        "foam_path_through_fire"
+      ],
+      "staged_by": "script",
+      "entry_point": "src/RimMandrake/Ignition/validation.py::sc_foam_path_through_fire",
+      "entry_point_item": "RIMMANDRAKE_AUTOBUILD_IGNITION_TEN_BARS_LEFT",
+      "start": [
+        "Stage a colonist on ordinary soil with RM_IgnitionFirefoamSprayer, a burning grass line between the colonist and a Steel target, and no Pyrelands item."
+      ],
+      "action": "Equip the sprayer, order the colonist across the live fire line to the goal and back, and read automatic foam casts, Filth_FireFoam along the fire line, positions and health.",
+      "expect": "The carrier foams a way through the fire line, reaches the goal, returns to start unburned, and switching automatic foam off leaves manual aim working.",
+      "control": {
+        "case": "Offline T_FOAM_PATH_GATE_OFFLINE checks all 256 gate states (including sleeping carrier), mid-aim cancellation when switched off, and shield belt text.",
+        "expect": "Auto-foam fires only when awake and enabled; manual aim continues when auto-foam switches off.",
+        "rules_out": "Carrier walking into fire without foaming, burning on the way, or failing to reach the goal."
+      },
+      "restore": "The scene library's teardown removes the staged things; the stage save is reloaded for the next scene.",
+      "hold": []
+    },
+    {
+      "id": "sc_fire_sense",
+      "kind": "acceptance",
+      "requirement": [
+        "fire_sense"
+      ],
+      "staged_by": "script",
+      "entry_point": "src/RimMandrake/Ignition/validation.py::sc_fire_sense",
+      "entry_point_item": "RIMMANDRAKE_AUTOBUILD_IGNITION_TEN_BARS_LEFT",
+      "start": [
+        "On ordinary soil grass stage three colonists: one beside a fire, one behind a granite wall opposite a fire (control), and one urgently hungry with a meal and a home-area fire."
+      ],
+      "action": "Run 600 ticks and read fireSenseSteps, colonist positions, health and food level.",
+      "expect": "The exposed colonist steps clear unburned, the wall-shielded colonist stays put, and the hungry colonist eats before taking fire duty.",
+      "control": {
+        "case": "A wall-shielded colonist on the far side of a granite wall.",
+        "expect": "Does not flee through or across a wall.",
+        "rules_out": "Standing in fire, fleeing through walls, and starving on fire duty."
+      },
+      "restore": "The scene library's teardown removes the staged things; the stage save is reloaded for the next scene.",
+      "hold": []
+    },
+    {
+      "id": "sc_incoming_fire_upwind",
+      "kind": "acceptance",
+      "requirement": [
+        "incoming_fire_from_upwind"
+      ],
+      "staged_by": "script",
+      "entry_point": "src/RimMandrake/Ignition/validation.py::sc_incoming_fire_upwind",
+      "entry_point_item": "RIMMANDRAKE_AUTOBUILD_IGNITION_TEN_BARS_LEFT",
+      "start": [
+        "Stage three BurnQuery patches under RM_IgnitionFixture_WindScript_TurnNorth: Patch A open dry grass, Patch B with bare gravel on the upwind west half, and Patch C open dry grass placed after wind turns north."
+      ],
+      "action": "Run past both wind phases and read incomingLitX/Z, incomingWarnX/Z, incomingWaited, and litTick on each edge.",
+      "expect": "Patch A takes on its west upwind edge with warning matching the lit cell, Patch B waits without lighting downwind grass, and Patch C takes on its south upwind edge after the turn.",
+      "control": {
+        "case": "Patch B with a bare upwind edge and dry grass downwind.",
+        "expect": "Waits (incomingWaited >= 1) and lights zero downwind cells.",
+        "rules_out": "Lighting downwind fuel when upwind is blocked, warning pointing at the wrong cell, and ignoring wind turns."
+      },
+      "restore": "The scene library's teardown removes the staged things; the stage save is reloaded for the next scene.",
+      "hold": []
+    },
+    {
+      "id": "sc_fire_start_mark",
+      "kind": "acceptance",
+      "requirement": [
+        "fire_start_mark"
+      ],
+      "staged_by": "script",
+      "entry_point": "src/RimMandrake/Ignition/validation.py::sc_fire_start_mark",
+      "entry_point_item": "RIMMANDRAKE_AUTOBUILD_IGNITION_TEN_BARS_LEFT",
+      "start": [
+        "Stage three separate dry grass patches under steady wind and start each with a distinct cause: lightning, hot blast, and declared device."
+      ],
+      "action": "Let each fire spread past LargeFireCells, read fireStartMarksPlaced and each RM_FireStartMark's inspectText, and capture the marks.",
+      "expect": "Three selectable marks appear at the start cells with three distinct inspect texts naming lightning, blast and device.",
+      "control": {
+        "case": "Offline T_FIRE_START_MARK_OFFLINE verifies small fires place no mark, reload keeps origin/cause, and marks fade with the scar.",
+        "expect": "Only large fires place marks and each cause text is distinct.",
+        "rules_out": "Missing marks, wrong cause text, or marks lost on spread."
+      },
+      "restore": "The scene library's teardown removes the staged things; the stage save is reloaded for the next scene.",
+      "hold": []
     }
   ],
   "showcases": [

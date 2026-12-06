@@ -147,5 +147,7 @@ namespace RimMandrake.Ignition
 
         private static string Esc(string s) => (s ?? "unknown").Replace(";", ",");
         private static string Un(string s) => string.IsNullOrEmpty(s) ? "unknown" : s;
+        internal static string EscPublic(string s) => Esc(s);
+        internal static string UnPublic(string s) => Un(s);
     }
 }

@@ -20,7 +20,13 @@ namespace RimMandrake.Ignition.SelfTest
                 else if (args[i] == "--only" && i + 1 < args.Length)
                     only = args[++i].Trim().ToLowerInvariant();
                 else if (args[i] == "--defs" && i + 1 < args.Length)
-                    SootTests.DefsDir = args[++i];
+                {
+                    string defs = args[++i];
+                    SootTests.DefsDir = defs;
+                    FoamPathTests.DefsDir = defs;
+                    FireSenseTests.DefsDir = defs;
+                    FireStartMarkTests.DefsDir = defs;
+                }
             }
 
             if (!Directory.Exists(caseDir))
@@ -57,6 +63,10 @@ namespace RimMandrake.Ignition.SelfTest
             if (Run("soot")) SootTests.Run(runner);
             if (Run("blast_show")) BlastShowTests.Run(runner);
             if (Run("ash_storm")) AshStormTests.Run(runner);
+            if (Run("foam_path")) FoamPathTests.Run(runner);
+            if (Run("fire_sense")) FireSenseTests.Run(runner);
+            if (Run("incoming_fire")) IncomingFireTests.Run(runner);
+            if (Run("fire_start_mark")) FireStartMarkTests.Run(runner);
 
             int total = runner.Passed + runner.Failed;
             if (total == 0)

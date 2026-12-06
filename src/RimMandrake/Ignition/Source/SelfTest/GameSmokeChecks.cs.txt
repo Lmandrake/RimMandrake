@@ -124,18 +124,22 @@ namespace RimMandrake.Ignition
         private static void LookPuffs(ref List<SmokePuff> puffs, string label) { }
         private void InitWind() { }
         private void InitFire() { }
+        private void InitBurnRecord() { }
         private void InitAir() { }
         private void InitHeat() { }
         private void InitAsh() { }
         private void AfterLoadFire() { }
         private void ExposeWind() { }
         private void ExposeFire() { }
+        private void ExposeBurnRecord() { }
         private void ExposeHeat() { }
         private void ExposeAsh() { }
         private void ExposeBlast() { }
         private void ExposeSoot() { }
         private void TickWind(int t) { }
         private void TickFire(int t) { }
+        private void TickFoamPath(int t) { }
+        private void TickFireStartMarks(int t) { }
         private void TickAir(int t) { }
         private void TickHeat(int t) { }
         private void TickBlack(int t) { }

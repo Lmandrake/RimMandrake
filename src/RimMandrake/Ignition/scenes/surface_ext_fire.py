@@ -44,11 +44,23 @@ MAP_FIELDS = {
     # the black (bar black): Ignition's shared route read
     "blackSafe": "bool[] map-sized: the shared read now: the cell is spent ground (burned) that is cool, breathable and "
                  "connected to open ground, so a fleeing pawn may choose it",
+    # Ignition 0.2.0: foam path, fire sense, incoming fire from upwind, fire-start mark
+    "foamCastsStarted": "int: automatic firefoam sprayer casts started on this map since load (cumulative)",
+    "fireSenseSteps": "int: step-away-from-fire jobs issued by Fire sense on this map since load (cumulative)",
+    "incomingLitX": "int: map x of the latest incoming fire lit through the safe-ignition query, -1 none",
+    "incomingLitZ": "int: map z of the latest incoming fire lit through the safe-ignition query, -1 none",
+    "incomingWarnX": "int: map x the latest incoming fire warning points at, -1 none",
+    "incomingWarnZ": "int: map z the latest incoming fire warning points at, -1 none",
+    "incomingWaited": "int: incoming fire queries that waited for lack of a safe upwind edge since load (cumulative)",
+    "fireStartMarksPlaced": "int: fire-start marks placed on this map after large fires since load (cumulative)",
 }
 
 DEFS = {
     "RM_WetGround": "JobDef: a pawn wets the target cell's ground fuel with water (the supported water action: firebreak "
                     "preparation, or suppression of an exposed native grass or wood fire)",
+    "RM_IgnitionFirefoamSprayer": "ThingDef: handheld firefoam sprayer that foams fire along a carrier's path (bar foam_path_through_fire)",
+    "RM_IgnitionStepAwayFromFire": "JobDef: a person steps clear of fire that reached or is about to reach them (bar fire_sense)",
+    "RM_FireStartMark": "ThingDef: selectable scorched mark at the start cell of a large fire naming what lit it (bar fire_start_mark)",
 }
 
 FIXTURES = {
@@ -96,4 +108,7 @@ FIXTURES = {
                                                "0); submits the same attempt at +300",
     "RM_IgnitionFixture_UndeclaredIgniter": "submits the same attempt as RM_IgnitionFixture_DeclaredIgniter at +300 with no "
                                             "source declaration (an absent declaration)",
+    "RM_IgnitionFixture_LightningFire": "on placement lights a fire on its cell with cause lightning (bar fire_start_mark)",
+    "RM_IgnitionFixture_HungryColonist": "on placement marks its 7x7 rect in the home area and lowers the colonist on its "
+                                         "cell to urgently hungry so meal-before-fire-duty can be tested (bar fire_sense)",
 }
