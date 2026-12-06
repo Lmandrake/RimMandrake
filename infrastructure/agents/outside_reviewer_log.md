@@ -2010,3 +2010,10 @@ Outcome: CLEAN
 - what: Read `clone_pack.py` whole against `design/specs/2026-11-27-timer-clone-packing/boundary.md` (5 of 5 promises) and `selftest_clone_pack.py`. Verified hold config writes, unit-file worktree discovery, 6 h dead temp cleanup, geometric repacking, and per-clone error isolation. `selftest_clone_pack.py` passed (`OK: 0 failed`). Marked clean.
 - landed: main (with this log entry)
 - machine: nothing
+
+## SCAN_UNREAD_PIPELINE finish.py   2026-12-05 17:49 PST
+- files: src/RimMandrake/Utils/finish.py, src/RimMandrake/Utils/selftest_finish.py
+- result: TEST GAP
+- what: Read `finish.py` whole against `design/specs/2026-11-23-one-landing-command/boundary.md`, `selftest_finish.py`, and `rank1_landing_accept.py`. `finish.py` kept every promise, but neither test exercised refusing unpublished HEAD commits, directory or outside-clone paths, or a SHA not on origin/main. Added those checks to `selftest_finish.py` (`53cd6c62ddc11f8e3e1408b9d242a3c1a92d53e7`). Verified all 4 planted faults fail red and the real code passes (`PASS 9/9`, `PASS 18/18`). Marked both files clean.
+- landed: main 53cd6c62ddc11f8e3e1408b9d242a3c1a92d53e7 (test) + this log and clean records
+- machine: nothing
