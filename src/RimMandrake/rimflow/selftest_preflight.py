@@ -21,6 +21,7 @@ import maturation as M  # noqa: E402
 
 MOD = "Mod"
 CON = "design/concepts/Mod"
+OFFLINE_MARKER = "offline_ran"
 FAILS = []
 
 
@@ -67,7 +68,8 @@ def fixture(tt=None, extra=None, scene_requirements=None):
     write(root, CON + "/record.json", {"inventory": [{"id": "b2", "impl_evidence": ["src/Mod/A.cs"]}]})
     write(root, "src/Mod/A.cs", "class A {}\n")
     write(root, "src/Mod/live.py", "def scene_a(s):\n    return 1\n")
-    write(root, "src/Mod/selftest_ok.py", "print('ALL PASS')\n")
+    write(root, "src/Mod/selftest_ok.py",
+          "from pathlib import Path\nPath(%r).touch()\nprint('ALL PASS')\n" % OFFLINE_MARKER)
     write(root, "src/Mod/selftest_red.py", "import sys\nprint('1/2 passed')\nsys.exit(1)\n")
     write(root, "infrastructure/state/ledger/events/BENCH.jsonl", '{"id": "ITEM_A", "event": "file"}\n')
     blob = subprocess.run(["git", "hash-object", os.path.join(root, CON, "scenes.json")], capture_output=True,
@@ -107,6 +109,7 @@ def t_a_sound_table_passes():
         rc, pf = run(root)
         ok(rc == 0 and pf and pf["verdict"] == "pass", "a sound table: verdict pass, exit 0 (rc %s, %s)" % (
             rc, (pf or {}).get("refusals")))
+        ok(os.path.isfile(os.path.join(root, OFFLINE_MARKER)), "a sound table: built offline command ran")
         ok(M.read_preflight_exit(root, MOD, "0.1.0")[0], "a sound table: maturation.read_preflight_exit passes")
     finally:
         shutil.rmtree(root, ignore_errors=True)
@@ -236,6 +239,7 @@ def t_no_run_is_unmeasured():
     root = fixture()
     try:
         rc, pf = run(root, "--no-run")
+        ok(not os.path.exists(os.path.join(root, OFFLINE_MARKER)), "--no-run: built offline command was skipped")
         c = [x for x in pf["checks"] if x["id"] == "offline_green"][0]
         ok(c["verdict"] == "unmeasured" and pf["verdict"] == "refuse" and has(pf, "offline_green", "Stage 2"),
            "--no-run: offline_green unmeasured, verdict refuse, route Stage 2 (%s, %s)" % (c["verdict"], routes(pf)))
