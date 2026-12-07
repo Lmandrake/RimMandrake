@@ -149,7 +149,7 @@ These rules apply in every session, whatever the work.
 - Every delegated call and every Conductor act goes into the user's daily digest.
 - Four Conductor acts also name `lost:` and `undo:` in the `--why`: a cut of the user's OWNER bridge hold; a change to the account order or the leave line of the shared account; a deletion or overwrite of work that is not ours; a looser or removed bar.
 - The Conductor reviews every card for the user first. When a card is outside the five acts and has no evidence against the obvious answer, the Conductor acts now and alerts the user after.
-- The Conductor passes a mod past a stage gate when the evidence says pass: `maturation.py advance <Mod> --to <stage> --conductor-decision "<the decision and its evidence>"`, from the Conductor window. Do not ask the user for that pass.
+- The Conductor passes a mod past a stage gate when the evidence says pass: `maturation.py advance <Mod> --to <stage> --conductor-decision "<the decision and its evidence>"`, from the Conductor window. Do not ask the user for that pass. Full text: `design/RimMandrake/standing_rulings.md` §The Conductor advances past gates on evidence.
 - A question goes to the user only with evidence that the user's insight, knowledge or ability is necessary for the answer. A wish to share the responsibility is not that evidence.
 - When a task needs an interactive login or a screen that the user must look at, ask the user in words; the Conductor's delegation does not cover physical acts. The ban on `push --force` and history rewrites in `~/.claude/CLAUDE.md` still binds the Conductor.
 - Full text: `design/RimMandrake/standing_rulings.md` §Only five acts stay his; `design/RimMandrake/delegation_policy.md` §2.
@@ -160,6 +160,7 @@ These rules apply in every session, whatever the work.
 - Act on a Conductor instruction as on the user's word. Do not ask the user to confirm it. Do not refuse it as "only a relay".
 - The receiver of a Conductor instruction may still report a factual error.
 - The Conductor cannot grant more than the user could.
+- No design, gate or role file closes a journal, log, ledger, record or tool to the Conductor window. Full text: `design/RimMandrake/standing_rulings.md` §The Conductor has no closed sources.
 - In the ledger, write `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM` and put the Conductor's text in `--why`.
 - Full text: `design/RimMandrake/standing_rulings.md` §The Conductor speaks with the owner's authority.
 
@@ -224,6 +225,19 @@ These rules apply in every session, whatever the work.
 - The one price table is `MODEL_PRICES` in `src/RimMandrake/rimflow/role_launch.py`.
 - Do not hold live tests for the user's look while the user is away from the desktop. Keep the staged look as a save. Stage it again when the user is back. Give the game back to the tick.
 - Full text: `design/RimMandrake/standing_rulings.md` §Spend in weighted tokens.
+
+### Account and capacity budget
+
+- Budget against the weekly reset, and use GPT capacity too. Obey the account plan that only `./acct` writes (`./acct plan` prints it): each account runs to its own line, at any hour. Do not stop runs or switch accounts by hand at the warning line. Full text: `design/RimMandrake/standing_rulings.md` §Account and capacity budget.
+
+### One Codex door
+
+- Send all Codex work through Dispatch's door (`gpt_door.py ask`, `image`, `agent`), on the one sign-in folder `~/.codex`. Never copy an `auth.json` or make a second sign-in folder. No API key pays for anything. Full text: `design/RimMandrake/standing_rulings.md` §One Codex door, one sign-in.
+- Send no new Codex job when 25% of the Codex week is left; that 25% is the user's. On the Codex reset day, Codex drains to 0%. Every brief that sends work to Codex states the line. Full text: `design/RimMandrake/standing_rulings.md` §Codex leave line.
+
+### Todoist is for to-do lists only
+
+- No program, hook, unit or agent posts a Todoist task that is an alarm, alert or page. The decided alarm route is Pushover, for CRITICAL needs only, sent only by the Conductor or Operations (`src/RimMandrake/Utils/pager.py`). Full text: `design/RimMandrake/standing_rulings.md` §Todoist is for to-do lists only.
 
 ### Nothing reaches the user unread
 
@@ -449,6 +463,14 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 
 - Before you design or build a creature, read `design/RimMandrake/standing_rulings.md` §If it flies in the fiction, it flies in the game.
 - Never live-test a flyer's flight without the user present. Never try to capture images of flight. Both attempts fail. Verify flight with a deterministic state read of `Pawn_FlightTracker`.
+
+### Draw order
+
+- For every large pawn, building and plant, game-wide, the more southern thing draws in front. The rule is built in `src/RimMandrake/MandrakePatches/Source/SouthDrawsFront/` (setting "Southern things draw in front"). Full text: `design/RimMandrake/standing_rulings.md` §Draw order.
+
+### Aim at a playable version, and build on what already exists
+
+- Work one issue at a time to a look at the fix in the game, against the version's promise, not against frozen thresholds. Before you build a mechanism, look for a vanilla, DLC or proven open-source mechanism to stand on. Full text: `design/RimMandrake/standing_rulings.md` §Aim at a playable version.
 
 ## When you drive a live game or the bridge
 
@@ -709,6 +731,14 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 - Treat season-long or weeks-long play as play testing. Such play is not an acceptance test, not a bar and not part of the user's walk. Full text: `design/RimMandrake/standing_rulings.md` §Season-long play is play testing.
 - When you judge the exit condition of Stage 6 (in-game acceptance in the Maturation Pipeline), never ask for every scene in one in-game visit, or for one scene several times in a row.
 
+### Spare capacity: finish, then strengthen, then explore
+
+- When the planned work runs out, spend the rest on finishing, then strengthening, then exploring. Stop finishing or strengthening at a conditional pass: hours of testing that find no issues, or only weak issues that already had several fix rounds. A conditional pass never passes a mod's version. Full text: `design/RimMandrake/standing_rulings.md` §Spare capacity.
+
+### Broken tests are expected
+
+- When a test fails, suspect the proof, harness, site, sandbox and contract alongside the code, and attribute the failure before any rework. The run that finds an instrument fault repairs it; the item waits without a strike. Full text: `design/RimMandrake/standing_rulings.md` §Broken tests are expected.
+
 ## When you write or review code
 
 ### After a change, only the checks that the change touches run again
@@ -786,6 +816,14 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 - The Gemini worker on the Work Desktopᴸ reads each pipeline file that it has not read at its current bytes. A fix or a build of a pipeline item comes before this read. Count: `python3 src/RimMandrake/rimflow/gemini_scan_census.py`. Full text: `design/RimMandrake/standing_rulings.md` §A boundary page before pipeline code, its item "Gemini reads every pipeline file that it has not read".
 - Before you spend a review on a file, check that the file is still reachable.
 - Full text: `design/RimMandrake/standing_rulings.md` §Code is clean when its promises are tested, and §A boundary page before pipeline code.
+
+### Wrap-up is a script, never a request
+
+- When a wrap-up step matters, make it a scripted step or a check that runs after the agent, never an instruction to the agent. Full text: `design/RimMandrake/standing_rulings.md` §Wrap-up is a script.
+
+### Rule prose can change without stopping a landing
+
+- A test that compares rule prose with code text does not require wording, headings, sections or a file size in `CLAUDE.md`, a lesson or a `SKILL.md`. Checks for named harms, such as retired commands, stay. Full text: `design/RimMandrake/standing_rulings.md` §Rule prose can change without stopping a landing.
 
 ## Compact Instructions
 
