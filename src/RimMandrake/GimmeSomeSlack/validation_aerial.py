@@ -2326,9 +2326,18 @@ def WJ1_link_unlink_retract_jobs(B, rows):
     V.row(rows, "WJ1_unlink_job_completes", "PASS" if split_after else "FAIL", "MOD",
           {"wirejob": wj_u, "done": done_unlink, "net1": n1_after, "net2": n2_after})
     # 3. Safely retract broken wires (orphaned partner killed + cut span; colonist not shocked by retracted wires)
+    # Blind cycle 1 (judge-1796606538): the bar's far pole "out of reach" stands with its half of the cut wire lying at it;
+    # retracting at p1 must clear that half too ("none of them is left on the ground"). A cut span p1-p3, then a span limit
+    # under p1-p3's length, puts p3 out of reach while it stands.
     B.ap("link:%d,%d" % (id1, id2))
     B.ap("kill:%d" % id2)
     B.ticks(6)
+    B.ap("link:%d,%d" % (id1, id3))
+    B.ticks(2)
+    B.ap("cut:%d,%d" % (id1, id3))
+    B.ap("set:maxSpan=8")
+    B.ticks(4)
+    far_before = B.ap("retractstate:%d" % id3)
     rs_before = B.ap("retractstate:%d" % id1)
     shocks_before = B.ap("zapstats").get("shocks", 0)
     rj = B.ap("retractjob:%d" % id1)
@@ -2347,6 +2356,24 @@ def WJ1_link_unlink_retract_jobs(B, rows):
                   and rs_after.get("cut", 1) == 0 and shocks_after == shocks_before)
     V.row(rows, "WJ1_retract_job_clears_safely", "PASS" if retract_ok else "FAIL", "MOD",
           {"before": rs_before, "job": rj, "after": rs_after, "shocksBefore": shocks_before, "shocksAfter": shocks_after})
+    # the far pole's half: staged (p3 had a fallen half and a cut link before), and gone after the retract at p1
+    far_after = B.ap("retractstate:%d" % id3)
+    far_staged = far_before.get("fallen", 0) >= 1 and far_before.get("cut", 0) >= 1
+    far_clear = lambda st: st.get("fallen", 1) == 0 and st.get("cut", 1) == 0
+    # control, a state known bad: the same wire cut again leaves a half at the far pole; the read must call that not clear
+    B.ap("set:maxSpan=20")
+    B.ap("link:%d,%d" % (id1, id3))
+    B.ticks(2)
+    B.ap("cut:%d,%d" % (id1, id3))
+    B.ticks(2)
+    far_bad = B.ap("retractstate:%d" % id3)
+    control_red = not far_clear(far_bad)
+    if not far_staged or not control_red:
+        V.row(rows, "WJ1_retract_clears_far_pole_half", "UNMEASURED", "SITE",
+              {"farBefore": far_before, "farAfter": far_after, "controlBad": far_bad, "controlRed": control_red})
+    else:
+        V.row(rows, "WJ1_retract_clears_far_pole_half", "PASS" if (done_retract and far_clear(far_after)) else "FAIL", "MOD",
+              {"farBefore": far_before, "farAfter": far_after, "controlBad": far_bad, "controlRed": control_red})
     lg1 = B.call("rimbridge/list_logs", limit=50, minimumLevel="error").get("logs") or []
     errs = [e for e in lg1 if (e.get("Sequence") or 0) > base]
     V.row(rows, "WJ1_no_log_errors", "PASS" if not errs else "FAIL", "MOD", {"errors": len(errs)})

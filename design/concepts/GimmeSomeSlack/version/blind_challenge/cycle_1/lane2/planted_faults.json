@@ -1,0 +1,166 @@
+[
+ {
+  "id": "PF_K_PLANNED_CARRIES_POWER",
+  "file": "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs",
+  "old": "public static bool SpanCarriesPower(SpanState state) => state == SpanState.Up || state == SpanState.Unlinking;",
+  "new": "public static bool SpanCarriesPower(SpanState state) => state == SpanState.Up || state == SpanState.Unlinking || state == SpanState.Planned;",
+  "bars": [
+   "link_is_colonist_job"
+  ]
+ },
+ {
+  "id": "PF_K_UNLINK_INSTANT_WITH_JOBS",
+  "file": "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs",
+  "old": "            return (false, SpanState.Unlinking);\n",
+  "new": "            return (true, null);\n",
+  "bars": [
+   "unlink_is_colonist_job"
+  ]
+ },
+ {
+  "id": "PF_K_LAUNCH_WARN_IGNORED",
+  "file": "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs",
+  "old": "if (!warn || anchors == null) return named;",
+  "new": "if (anchors == null) return named;",
+  "bars": [
+   "launch_warning_switch_off"
+  ]
+ },
+ {
+  "id": "PF_K_LAUNCH_NAMES_CUT",
+  "file": "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs",
+  "old": "                        snapped = SpanIsPhysicallyUp(st);",
+  "new": "                        snapped = true;",
+  "bars": [
+   "launch_names_wires_that_snap"
+  ]
+ },
+ {
+  "id": "PF_K_RETRACT_SKIPS_CUT",
+  "file": "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs",
+  "old": "                    if (links[i].state == SpanState.Cut) plan.CutPartnerIds.Add(links[i].otherId);",
+  "new": "                    if (links[i].state == SpanState.Up) plan.CutPartnerIds.Add(links[i].otherId);",
+  "bars": [
+   "retract_broken_wires_job"
+  ]
+ },
+ {
+  "id": "PF_K_LEAN_ONE_SIDE",
+  "file": "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs",
+  "old": "            f.Lean = Math.Sign(cross) * leanMag;",
+  "new": "            f.Lean = leanMag;",
+  "bars": [
+   "wires_lean_with_ignition_wind"
+  ]
+ },
+ {
+  "id": "PF_K_CALM_SWAYS",
+  "file": "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs",
+  "old": "            if (isCalm || speed <= 1e-6 || strength <= 0 || sag <= 0) { f.Still = true; return f; }",
+  "new": "            if (speed <= 1e-6 || strength <= 0 || sag <= 0) { f.Still = true; return f; }",
+  "bars": [
+   "wires_lean_with_ignition_wind"
+  ]
+ },
+ {
+  "id": "PF_K_FALLEN_CELLS_POINTS_ONLY",
+  "file": "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs",
+  "old": "                        if ((x == (int)Math.Floor(a.X) && z == (int)Math.Floor(a.Z)) || ClipsCell(a, b, x, z))",
+  "new": "                        if ((x == (int)Math.Floor(a.X) && z == (int)Math.Floor(a.Z)))",
+  "bars": [
+   "fallen_wire_curves_onto_ground"
+  ]
+ },
+ {
+  "id": "PF_K_ZAP_PERSON_ANIMAL_STAGGERED",
+  "file": "src/RimMandrake/GimmeSomeSlack/Source/Aerial/ZapRule.cs",
+  "old": "public const double LargeAnimalBodySize = 2.5;",
+  "new": "public const double LargeAnimalBodySize = 0.5;",
+  "bars": [
+   "zap_reads_the_body"
+  ]
+ },
+ {
+  "id": "PF_K_SALT_LIKE_FRESH",
+  "file": "src/RimMandrake/GimmeSomeSlack/Source/Aerial/ConductiveLiquid.cs",
+  "old": "                case LiquidConductivity.Strong: return 10;",
+  "new": "                case LiquidConductivity.Strong: return 6;",
+  "bars": [
+   "liquid_conducts_by_its_nature"
+  ]
+ },
+ {
+  "id": "PF_G_CUT_SPAN_UNLINK_ORDERED",
+  "file": "src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs",
+  "old": "if (la != null && lb != null && la.state == SpanState.Up)\n",
+  "new": "if (la != null && lb != null && la.state != SpanState.Planned)\n",
+  "bars": [
+   "unlink_is_colonist_job"
+  ]
+ },
+ {
+  "id": "PF_G_PLAYER_LINK_INSTANT",
+  "file": "src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs",
+  "old": "SpanState initialState = AerialMath.OrderLink(false, SpanState.Up, useJob, !byHand) ?? SpanState.Up;",
+  "new": "SpanState initialState = AerialMath.OrderLink(false, SpanState.Up, false, !byHand) ?? SpanState.Up;",
+  "bars": [
+   "link_is_colonist_job"
+  ]
+ },
+ {
+  "id": "PF_G_RETRACT_LEAVES_FAR_HALF",
+  "file": "src/RimMandrake/GimmeSomeSlack/Source/Aerial/RetractJob.cs",
+  "old": "int pf = partner.fallen.RemoveAll(f => f.cutPartner == a.thingIDNumber);",
+  "new": "int pf = 0;",
+  "bars": [
+   "retract_broken_wires_job"
+  ]
+ },
+ {
+  "id": "PF_G_DEAD_FLOOR_ZAPS",
+  "file": "src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs",
+  "old": "if (!ShockFloorRule.IsLive(AerialSettings.shockOn, AerialSettings.shockFloorsEnabled, powered)) continue;",
+  "new": "if (!ShockFloorRule.IsLive(AerialSettings.shockOn, AerialSettings.shockFloorsEnabled, true)) continue;",
+  "bars": [
+   "shock_floor_zaps_crossers",
+   "shock_floor_laid_like_floor"
+  ]
+ },
+ {
+  "id": "PF_G_DEAD_END_ELECTRIFIES_WATER",
+  "file": "src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_MapComponent_Aerial.cs",
+  "old": "                    if (cg.EndLive(e.NetCell) != true) continue;\n                    (int ex, int ez)",
+  "new": "                    (int ex, int ez)",
+  "bars": [
+   "electrified_liquid_shown_and_cut",
+   "live_wire_electrifies_liquid"
+  ]
+ },
+ {
+  "id": "PF_G_DRY_GROUND_CONDUCTS",
+  "file": "src/RimMandrake/GimmeSomeSlack/Source/ConductivityExtension.cs",
+  "old": "ext?.conductivity, ext != null, d.IsWater, d.extinguishesFire,",
+  "new": "ext?.conductivity, ext != null, true, true,",
+  "bars": [
+   "liquid_conducts_by_its_nature"
+  ]
+ },
+ {
+  "id": "PF_P_SEA_LIKE_FRESH",
+  "file": "src/RimMandrake/GimmeSomeSlack/Patches/RM_VanillaSeaConductivity.xml",
+  "old": "<conductivity>Strong</conductivity>",
+  "new": "<conductivity>Water</conductivity>",
+  "bars": [
+   "liquid_conducts_by_its_nature"
+  ]
+ },
+ {
+  "id": "PF_G_DIALOG_IGNORES_WARN_SWITCH",
+  "file": "src/RimMandrake/GimmeSomeSlack/Source/Aerial/LaunchWireWarning.cs",
+  "old": "if (!AerialSettings.warnSnapAtLaunch || engine?.Map == null) return;",
+  "new": "if (engine?.Map == null) return;",
+  "bars": [
+   "launch_warning_switch_off"
+  ]
+ }
+]

@@ -1,0 +1,5 @@
+{"tests_edited": [
+ {"path": "src/RimMandrake/GimmeSomeSlack/validation_aerial.py", "test": "sc_wire_jobs_live", "entry": "WJ1_link_unlink_retract_jobs",
+  "why": "the scene staged only a destroyed partner; the bar's far pole out of reach, standing with its half of the cut wire, was never staged, so 'none of them is left on the ground' at the far pole was read by nothing (planted PF_G_RETRACT_LEAVES_FAR_HALF survived every decider). Added: a cut span p1-p3 with p3 out of reach (span limit 8), row WJ1_retract_clears_far_pole_half after the retract, and its control (a state known bad: the wire cut again leaves a half at p3; the read must call it not clear). Nothing removed or loosened.",
+  "sha256_before": "009980dc6b558c64", "sha256_after": "108f281c1b9de729"}
+]}
