@@ -459,12 +459,37 @@ def t_shadow_write_records_or_skips_safely():
         now=T0.timestamp(), path=p, table=TABLE, state_of=lambda iid: None)
     assert what == "new" and rec_out["ticket"] == "none" and rec_out["about"] == "run:overmeasure", rec_out
     assert rec_out["at"] == H.iso(T0), rec_out
-    os.environ.setdefault("RM_UNDER_SELFTEST", "1")
-    skipped, swhat = H.shadow_write(
+    t_iso = T0 + dt.timedelta(minutes=5)
+    iso_out, iso_what = H.shadow_write(
         {"writer": "overmeasure", "kind": "checks ran that no change touched", "outcome": "alarm",
-         "about": "run:overmeasure", "text": "NEEDS CONDUCTOR (overmeasure): live guard"},
-        now=T0, path=H.LIVE_JOURNAL, table=TABLE, state_of=no_ledger)
-    assert skipped is None and swhat == "test-skip", (skipped, swhat)
+         "about": "mod:Pyrelands", "text": "NEEDS CONDUCTOR (overmeasure): iso time"},
+        now=H.iso(t_iso), path=p, table=TABLE, state_of=no_ledger)
+    assert iso_what == "new" and iso_out["at"] == H.iso(t_iso), (iso_out, iso_what)
+    os.environ.setdefault("RM_UNDER_SELFTEST", "1")
+    skip_err = io.StringIO()
+    with contextlib.redirect_stderr(skip_err):
+        skipped, swhat = H.shadow_write(
+            {"writer": "overmeasure", "kind": "checks ran that no change touched", "outcome": "alarm",
+             "about": "run:overmeasure", "text": "NEEDS CONDUCTOR (overmeasure): live guard"},
+            now=T0, path=H.LIVE_JOURNAL, table=TABLE, state_of=no_ledger)
+    assert skipped is None and swhat == "test-skip" and not skip_err.getvalue(), (skipped, swhat, skip_err.getvalue())
+    ref_err = io.StringIO()
+    with contextlib.redirect_stderr(ref_err):
+        bad_rec, bad_what = H.shadow_write(
+            {"writer": "overmeasure", "kind": "checks ran that no change touched", "outcome": "failed",
+             "about": "run:overmeasure"},
+            now=T0, path=p, table=TABLE, state_of=no_ledger)
+    assert bad_rec is None and bad_what == "error" and "reason" in ref_err.getvalue(), (bad_rec, bad_what, ref_err.getvalue())
+    torn = jpath("shadow_write_torn")
+    with open(torn, "w", encoding="utf-8") as f:
+        f.write("{not json\n")
+    io_err = io.StringIO()
+    with contextlib.redirect_stderr(io_err):
+        torn_rec, torn_what = H.shadow_write(
+            {"writer": "overmeasure", "kind": "checks ran that no change touched", "outcome": "alarm",
+             "about": "run:overmeasure"},
+            now=T0, path=torn, table=TABLE, state_of=no_ledger)
+    assert torn_rec is None and torn_what == "error" and io_err.getvalue(), (torn_rec, torn_what, io_err.getvalue())
 
 
 def main():
