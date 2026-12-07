@@ -2708,6 +2708,17 @@ that folder once instead of listing every file inside it.
 """
 
 
+# The lane-2 words of a cycle look (the text after the packet). The calibration rows hash these two constants with
+# JUDGE_INSTRUCTIONS and judge_launch_spec, not the code around them (design/specs/2026-12-07-keep-judge-authority/boundary.md).
+LANE2_PREFIX = "\nLane 1 is sealed. Use these independent rows in lane 2: "
+LANE2_SUFFIX = ("\nRerun the scoped offline deciders and plant faults to show the checks find them. Restore "
+                "every planted change after reading it. A PASS also returns blind_receipt with "
+                "reruns (list of test, command, rc, result (the word PASS or FAIL only)), faults (list of objects with id, class (Problem or "
+                "Polish) and what; a PASS lists only Polish; [] when none), tests_edited (list), and "
+                "planted_results (list of id, command, observed, caught, tree_clean_after). Report a refusal "
+                "instead of editing the judged code. Work inside this room.")
+
+
 def look_store():
     import detached_helper as DH
     return os.environ.get("RM_CARDS_LOOK_STORE") or os.path.join(DH.state_dir(), "judge_looks")
@@ -3044,13 +3055,7 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
             if retry_errors:
                 text += "\nCorrect these contract errors in your answer: " + json.dumps(retry_errors)
             if cycle:
-                text += ("\nLane 1 is sealed. Use these independent rows in lane 2: " + json.dumps(lane_one) +
-                         "\nRerun the scoped offline deciders and plant faults to show the checks find them. Restore "
-                         "every planted change after reading it. A PASS also returns blind_receipt with "
-                         "reruns (list of test, command, rc, result (the word PASS or FAIL only)), faults (list of objects with id, class (Problem or "
-                         "Polish) and what; a PASS lists only Polish; [] when none), tests_edited (list), and "
-                         "planted_results (list of id, command, observed, caught, tree_clean_after). Report a refusal "
-                         "instead of editing the judged code. Work inside this room.")
+                text += LANE2_PREFIX + json.dumps(lane_one) + LANE2_SUFFIX
             return text
 
         prompt = _render_prompt()

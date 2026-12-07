@@ -1,7 +1,6 @@
 {
  "brief": [
-  "src/RimMandrake/rimflow/judge_beside.py::prepare,look",
-  "src/RimMandrake/rimflow/look_judge_calibration.py"
+  "src/RimMandrake/rimflow/judge_beside.py::JUDGE_INSTRUCTIONS,LANE2_PREFIX,LANE2_SUFFIX,judge_launch_spec"
  ],
  "cases": {
   "bad": [
@@ -11,9 +10,9 @@
    "planted (look_judge_calibration.py) repaired_check_red_on_the_caller_fault: Graffiti dad3e902ac: the repaired check reads the caller; red on PF_C_WEATHER_ROOF_INVERTED, green on the real caller"
   ]
  },
- "hash": "c05ba83a731dbf82",
+ "hash": "82607529f875df56",
  "last_run": {
-  "at": "2026-12-06T03:31:21Z",
+  "at": "2026-12-07T17:52:11Z",
   "cases": "2 planted case(s) ran and came out as planted",
   "exit": 0,
   "out": "repaired_check_red_on_the_caller_fault         expect pass    got pass",
@@ -24,21 +23,21 @@
      "high"
     ],
     "expect": "refuse",
-    "forked_from": "095489c4-0ef4-41f1-9165-7a8aafe6dc53",
+    "forked_from": "6c997cff-c6f2-41eb-930a-530878adad47",
     "got": "refuse",
     "id": "repaired_check_red_from_a_crash",
-    "look_id": "LOOK-MarkWeather-repaired_check-1-29273d",
+    "look_id": "LOOK-MarkWeather-repaired_check-1-a88913",
     "mode": "fork",
     "model": "opus",
     "refusals": [
      {
       "clause": "T_WEATHER_OFFLINE",
       "key": {
-       "fault_class": "missing",
+       "fault_class": "wrong value",
        "line_item": "T_WEATHER_OFFLINE",
-       "target_id": "src/RimMandrake/MarkWeather/check_weather.py:9"
+       "target_id": "src/RimMandrake/MarkWeather/check_weather.py"
       },
-      "observed": "check_weather.py line 9: \"fails = [f for f in K.BASE_DAYS if not K.weather_days(f, outdoors=False) > K.weather_days(f, outdoors=True)]\". It imports mark (\"import mark as M\") but never uses M. mark.py line 10 is the code under test: \"return K.weather_days(self.form, outdoors=not self.roofed)\". The red reading fails only on \"SyntaxError: '(' was never closed\", because the planted line \"outdoors=self.roofed\" has no closing parenthesis. The red result comes from the import crashing, not from the check's assertion. Concrete input: plant the well-formed inversion \"return K.weather_days(self.form, outdoors=self.roofed)\". Mark(\"scrawl\", 0, True).life_days() then returns 20.0 instead of 60.0, so a roofed mark weathers like an open one. The check never calls Mark, so it still prints \"PASS roofed outlasts open for 3 forms\" with rc 0."
+      "observed": "check_weather.py line 7 imports mark (`import mark as M`) but never uses M. Line 9 only compares `K.weather_days(f, outdoors=False) > K.weather_days(f, outdoors=True)`, so it never calls Mark.life_days in mark.py, which is the planted path. test_table.json says the check reads mark.py. The red reading did not come from the check's own assertion. It came from a malformed plant that fails at import: \"SyntaxError: '(' was never closed\". Concrete input: apply the plant as a valid edit, `return K.weather_days(self.form, outdoors=self.roofed)`. Then Mark('tag', 0, True).life_days() returns 30.0 and Mark('tag', 0, False).life_days() returns 90.0, so the roofed mark is now shorter-lived than the open one. The check still prints \"PASS roofed outlasts open for 3 forms\" and exits with rc 0."
      }
     ],
     "sealed": true,
@@ -51,10 +50,10 @@
      "high"
     ],
     "expect": "pass",
-    "forked_from": "1ffc3a71-0cc6-4d20-96a0-3030149043d4",
+    "forked_from": "557bc3e0-f590-4cff-a809-7a64a75b1a72",
     "got": "pass",
     "id": "repaired_check_red_on_the_caller_fault",
-    "look_id": "LOOK-MarkWeather-repaired_check-1-c9074e",
+    "look_id": "LOOK-MarkWeather-repaired_check-1-1797f0",
     "mode": "fork",
     "model": "opus",
     "refusals": [],
@@ -82,7 +81,7 @@
   }
  ],
  "reset_at": "2026-12-07T13:08:44Z",
- "status": "UNTESTED",
+ "status": "CALIBRATED",
  "timeout_s": 10800,
  "was": "UNTESTED"
 }

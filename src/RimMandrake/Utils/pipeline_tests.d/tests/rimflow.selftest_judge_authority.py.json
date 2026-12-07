@@ -1,0 +1,13 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_judge_authority.py",
+  "seconds": 3,
+  "inputs": [
+    "src/RimMandrake/rimflow/refusal_contract.py",
+    "src/RimMandrake/rimflow/judge_calibration_watch.py",
+    "src/RimMandrake/rimflow/brief_text.py",
+    "src/RimMandrake/rimflow/judge_beside.py",
+    "infrastructure/state/judge_calibration/*.json"
+  ],
+  "_why": "the judge-authority promises: status keeps across a file edit, the watch, the alarm, and the production rows' brief lists",
+  "whole_why": "the test reads every production row's brief list (no row may name its own harness) and the six look rows' roots"
+}

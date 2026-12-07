@@ -126,7 +126,7 @@ def t_an_edited_docstring_leaves_the_row_calibrated():
         def put(text):
             with open(path, "w", encoding="utf-8") as f:
                 f.write(text)
-            return RC.status("fam")
+            return RC.status("fam"), RC.stale("fam")
         put(SRC)
         with open(reg, "w", encoding="utf-8") as f:
             json.dump({"families": {"fam": {"brief": ["b.py"], "hash": RC.brief_hash(["b.py"], root),
@@ -138,7 +138,7 @@ def t_an_edited_docstring_leaves_the_row_calibrated():
         finally:
             for k, v in keep.items():
                 os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
-        check("an-edited-docstring-leaves-the-row-calibrated", got == ("CALIBRATED", "CALIBRATED", "UNTESTED"), got)
+        check("an-edited-docstring-leaves-the-row-calibrated", got == (("CALIBRATED", False), ("CALIBRATED", False), ("CALIBRATED", True)), got)
 
 
 REACH_SRC = SRC + '''

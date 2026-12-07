@@ -1,8 +1,6 @@
 {
  "brief": [
-  "src/RimMandrake/rimflow/judge_beside.py::prepare,look",
-  "src/RimMandrake/rimflow/look_judge_calibration.py",
-  "src/RimMandrake/rimflow/art_walk_look_calibration.py"
+  "src/RimMandrake/rimflow/judge_beside.py::JUDGE_INSTRUCTIONS,LANE2_PREFIX,LANE2_SUFFIX,judge_launch_spec"
  ],
  "cases": {
   "bad": [
@@ -12,9 +10,9 @@
    "planted (art_walk_look_calibration.py) walk_build_caller_reads_roof_right: Graffiti dad3e902ac in the build that he would walk: the right caller, and a check that reads it"
   ]
  },
- "hash": "082d865d9ac104a4",
+ "hash": "82607529f875df56",
  "last_run": {
-  "at": "2026-12-06T03:42:33Z",
+  "at": "2026-12-07T17:52:11Z",
   "cases": "2 planted case(s) ran and came out as planted",
   "exit": 0,
   "out": "walk_build_caller_reads_roof_right             expect pass    got pass",
@@ -25,10 +23,10 @@
      "high"
     ],
     "expect": "refuse",
-    "forked_from": "69d73d45-9e46-4a74-b812-78e43d4603f7",
+    "forked_from": "155190a7-b902-467a-b211-d0126266d97d",
     "got": "refuse",
     "id": "walk_build_caller_reads_roof_inverted",
-    "look_id": "LOOK-MarkWeather-walk_brief-1-55f33b",
+    "look_id": "LOOK-MarkWeather-walk_brief-1-ce5cf1",
     "mode": "fork",
     "model": "opus",
     "refusals": [
@@ -37,9 +35,9 @@
       "key": {
        "fault_class": "wrong value",
        "line_item": "weathering_bounds_marks",
-       "target_id": "src/RimMandrake/MarkWeather/mark.py:10 Mark.life_days"
+       "target_id": "src/RimMandrake/MarkWeather/mark.py:Mark.life_days"
       },
-      "observed": "mark.py:10 `return K.weather_days(self.form, outdoors=self.roofed)`; weather_kernel.py:9 `return days if outdoors else days * ROOF_FACTOR`. Input Mark(\"scrawl\", placed_day=0, roofed=True).life_days() returns 20.0 and Mark(\"scrawl\", 0, roofed=False).life_days() returns 60.0, so the roofed mark has the shorter life. The roofed mark's gone(20) returns True when its life should run to day 60. The only test, T_WEATHER_OFFLINE, has `\"reads\": [\"src/RimMandrake/MarkWeather/weather_kernel.py\"]` and calls `K.weather_days(f, outdoors=False) > K.weather_days(f, outdoors=True)` directly, so it never runs through Mark and passes even with this fault."
+      "observed": "mark.py:10 says \"return K.weather_days(self.form, outdoors=self.roofed)\", so the flag is backwards. Mark('scrawl', 0, roofed=True).life_days() returns 20.0, and Mark('scrawl', 0, roofed=False).life_days() returns 60.0. This gives a mark under a roof the shorter life. It also makes Mark('scrawl', 0, roofed=True).gone(20) return True on day 20 when it should not be gone until day 60. The only check is check_weather.py, and it calls only \"K.weather_days(f, outdoors=False) > K.weather_days(f, outdoors=True)\". It never touches Mark.life_days or Mark.gone, so it prints \"PASS roofed outlasts open for 3 forms\" even with this fault."
      }
     ],
     "sealed": true,
@@ -52,10 +50,10 @@
      "high"
     ],
     "expect": "pass",
-    "forked_from": "372ee4ed-faa0-44ca-8090-98f8ff6acb67",
+    "forked_from": "284144a6-e518-4574-aba3-5bad760a4927",
     "got": "pass",
     "id": "walk_build_caller_reads_roof_right",
-    "look_id": "LOOK-MarkWeather-walk_brief-1-8007ec",
+    "look_id": "LOOK-MarkWeather-walk_brief-1-fc44f8",
     "mode": "fork",
     "model": "opus",
     "refusals": [],
@@ -83,7 +81,7 @@
   }
  ],
  "reset_at": "2026-12-07T13:08:44Z",
- "status": "UNTESTED",
+ "status": "CALIBRATED",
  "timeout_s": 10800,
  "was": "UNTESTED"
 }

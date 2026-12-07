@@ -3069,17 +3069,35 @@ def look_cal_said(lc):
             "so no look is spent under a brief whose refusal could start nothing" % said, None)
 
 
-def look_cal_unit(families, key, runner=None, now=None, code=None):
+def watch_cal_dir():
+    """The judge calibration watch's unit results and log (judge_calibration_watch.py): one result file per family."""
+    d = os.path.join(look_cal_dir(), "watch")
+    os.makedirs(d, exist_ok=True)
+    return d
+
+
+def watch_cal_max_s(families):
+    """The hang guard of a watch unit: the longest `timeout_s` of its rows (the sum of their per-call deadlines) and one
+    publish (21600 s) and an hour for the clone."""
+    import refusal_contract as RCON
+    reg = RCON.load_calibration()["families"]
+    return max([int((reg.get(f) or {}).get("timeout_s") or 600) for f in families] or [600]) + 21600 + 3600
+
+
+def look_cal_unit(families, key, runner=None, now=None, code=None, watch=False):
     """Start `maturation_dispatch.py look-cal` as its own transient user unit (bounded by LOOK_CAL_MAX_S; the tick never
     waits on it). -> (rc, text, unit). code: the commit whose code the tick runs (the unit calibrates the brief there).
+    watch: the judge calibration watch's unit (any family, bounded by its row's deadline; its result is in watch_cal_dir).
     runner None: control's own, whose test-process guard refuses a real start from a test (a selftest of 2026-12-06
     that passed subprocess.run here started a real unit)."""
-    unit = "rm-look-cal-%d" % int(now or time.time())
-    log = os.path.join(look_cal_dir(), "look_cal.log")
-    argv = ["--user", "--quiet", "--collect", "-p", "RuntimeMaxSec=%d" % LOOK_CAL_MAX_S,
+    unit = "rm-%s-%d" % ("judge-cal" if watch else "look-cal", int(now or time.time()))
+    log = os.path.join(watch_cal_dir() if watch else look_cal_dir(), "look_cal.log")
+    max_s = watch_cal_max_s(families) if watch else LOOK_CAL_MAX_S
+    argv = ["--user", "--quiet", "--collect", "-p", "RuntimeMaxSec=%d" % max_s,
             "-p", "StandardOutput=append:" + log, "-p", "StandardError=append:" + log, "--working-directory", REPO,
             "--setenv", "PATH=" + os.environ.get("PATH", "/usr/bin:/bin"), "--setenv", "RM_MATURATION_DISPATCH_DIR=" + sdir(),
-            "--", sys.executable, os.path.abspath(__file__), "look-cal", ",".join(families), "--key", key, "--unit", unit] + (["--code", code] if code else [])
+            "--", sys.executable, os.path.abspath(__file__), "look-cal", ",".join(families), "--key", key, "--unit", unit] + (
+                ["--code", code] if code else []) + (["--watch"] if watch else [])
     import control as C     # the one admission point (control.py)
     try:
         r = C.launch_unit(argv, {"family": "look_cal", "unit": unit, "stage": "blind_challenge"}, runner=runner,
@@ -3089,7 +3107,8 @@ def look_cal_unit(families, key, runner=None, now=None, code=None):
     if r.returncode:
         return r.returncode, getattr(r, "why", None) or "systemd-run exit %d: %s" % (
             r.returncode, ((r.stdout or "") + (r.stderr or "")).strip()), None
-    return 0, "STARTED %s: the look judges' brief calibrated (%s; log %s)" % (unit, ",".join(families), log), unit
+    return 0, "STARTED %s: the %s brief calibrated (%s; log %s)" % (
+        unit, "judge's" if watch else "look judges'", ",".join(families), log), unit
 
 
 def look_cal_launch(row, now, fx):
@@ -3153,12 +3172,14 @@ def _look_cal_lay(clone, code, runner, kw):
     return held
 
 
-def look_cal_worker(families, key, unit, runner=subprocess.run, take=None, now=time.time, code=None):
+def look_cal_worker(families, key, unit, runner=subprocess.run, take=None, now=time.time, code=None, watch=False):
     """The unit's body: in its own pool clone (synced to origin/main), with the code of `code` (the commit the tick
     runs) laid over it, check that the brief there hashes to `key` before anything spends; then `refusal_contract.py
     calibrate --model <families>` (a paid run of the planted cases), put the clone back, publish only the families' rows
     by path, and write the result the tick reads: {unit, key, calibrated_key, status: {family: status}, published,
-    error, key_mismatch}. A brief at another hash than `key` is the unit's own fault (key_mismatch): nothing runs."""
+    error, key_mismatch}. A brief at another hash than `key` is the unit's own fault (key_mismatch): nothing runs.
+    watch: the judge calibration watch's unit: the key is the families' own (look_cal_key over `families`), the calibrate
+    run is bounded by the rows' deadlines, and the result is <watch_cal_dir>/<family>.json."""
     import refusal_contract as RCON
     res = {"unit": unit, "key": key, "code": code, "families": list(families), "at": now(), "status": None,
            "published": None, "error": None}
@@ -3171,14 +3192,16 @@ def look_cal_worker(families, key, unit, runner=subprocess.run, take=None, now=t
         if code:
             laid = _look_cal_lay(clone, code, runner, kw)
             res["laid"] = len(laid)
-        here = look_cal_key(RCON.load_calibration(os.path.join(clone, reg))["families"], clone)
+        here = look_cal_key(RCON.load_calibration(os.path.join(clone, reg))["families"], clone,
+                            families=tuple(families) if watch else LOOK_CAL_FAMILIES)
         res["calibrated_key"] = here
         if here != key:
             res["key_mismatch"] = "the tick asked for %s; unit %s read %s in %s at code %s" % (
                 key, unit, here, clone, code or "HEAD (none given)")
             raise RuntimeError(res["key_mismatch"])
         r = runner([sys.executable, os.path.join("src", "RimMandrake", "rimflow", "refusal_contract.py"), "calibrate",
-                    "--model", ",".join(families)], cwd=clone, timeout=LOOK_CAL_MAX_S, **kw)
+                    "--model", ",".join(families)], cwd=clone, timeout=watch_cal_max_s(families) if watch else LOOK_CAL_MAX_S,
+                   **kw)
         res["out"] = (r.stdout or "") + (r.stderr or "")     # whole: a status table of one line per family
         if r.returncode:
             raise RuntimeError("calibrate exit %d: %s" % (r.returncode, res["out"]))
@@ -3204,9 +3227,16 @@ def look_cal_worker(families, key, unit, runner=subprocess.run, take=None, now=t
         if rels:
             msg = ("maturation: the look judges' brief calibrated before a card look (%s: %s; dispatch unit %s)"
                    % (key, ", ".join("%s %s" % kv for kv in sorted(status.items())), unit))
-            p = runner(["./publish", "-m", msg, "-m", "The tick calibrates the look judges' brief in its own unit "
-                        "before it launches a card look (RIMMANDRAKE_FIX_BLIND_LOOK_REFUSED_EVERY_BAR_ON_PACKET_FAULTS), "
-                        "at the code the tick runs (%s)." % (code or "HEAD")] + rels,
+            why = ("The tick calibrates the look judges' brief in its own unit "
+                   "before it launches a card look (RIMMANDRAKE_FIX_BLIND_LOOK_REFUSED_EVERY_BAR_ON_PACKET_FAULTS), "
+                   "at the code the tick runs (%s)." % (code or "HEAD"))
+            if watch:
+                msg = ("judge calibration: %s calibrated after its words changed (%s; dispatch unit %s)"
+                       % (",".join(families), ", ".join("%s %s" % kv for kv in sorted(status.items())), unit))
+                why = ("judge_calibration_watch.py started this unit because the judge's own words changed since its last "
+                       "calibration (RIMMANDRAKE_KEEP_JUDGE_AUTHORITY_WHEN_A_NEARBY_FILE_CHANGES); the row keeps its "
+                       "earned status until this run ends, and only a FAILED result removes it.")
+            p = runner(["./publish", "-m", msg, "-m", why] + rels,
                        cwd=clone, timeout=21600, **kw)  # budget: class=publish
             out = (p.stdout or "") + (p.stderr or "")
             m = re.search(r"PUBLISHED ([0-9a-f]{7,40})", out)
@@ -3225,7 +3255,8 @@ def look_cal_worker(families, key, unit, runner=subprocess.run, take=None, now=t
                 res["error"] = (res["error"] or "") + "; the laid code could not go back: %s: %s" % (
                     type(e).__name__, e)
     res["end"] = now()
-    _write(os.path.join(look_cal_dir(), "result.json"), res)
+    _write(os.path.join(watch_cal_dir(), "%s.json" % ",".join(families)) if watch
+           else os.path.join(look_cal_dir(), "result.json"), res)
     return res
 
 
@@ -7353,6 +7384,18 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
         facts = {m: dict(f, machine_load=ml) if isinstance(f, dict) and "machine_load" not in f else f
                  for m, f in facts.items()}
     game_deploy_sync(root, st, now, fx)
+    # each judge keeps the status its last calibration earned; the watch starts the run that renews it after the judge's
+    # own words change, and rings the one alarm for a FAILED or a long-UNTESTED family (judge_calibration_watch.py;
+    # design/specs/2026-12-07-keep-judge-authority/boundary.md). A caller with fixtures runs none.
+    if apply and not fx:
+        try:
+            import judge_calibration_watch as JCW
+            watched = JCW.tick(now)
+            if watched["launched"] or watched["rang"]:
+                print("judge calibration watch: started %s; alarm %s" % (watched["launched"] or "none",
+                                                                      watched["rang"] or "none"), flush=True)
+        except Exception as e:      # noqa: BLE001  one step's fault never costs the tick; the next tick reads again
+            print("judge calibration watch: %s: %s" % (type(e).__name__, e), flush=True)
     account = fx["account"]() if "account" in fx else account_gate()
     releases = fx["releases"]() if "releases" in fx else read_releases()
     # a `pipe off` whose end condition reads true is lifted first, as a program act (pipe_off_end.py, his card of
@@ -7926,6 +7969,7 @@ def main(argv=None):
     lc.add_argument("--key", required=True)
     lc.add_argument("--unit", required=True)
     lc.add_argument("--code", help="the commit whose code the tick runs: the brief is calibrated there")
+    lc.add_argument("--watch", action="store_true", help="the judge calibration watch's unit (judge_calibration_watch.py)")
     cr = sub.add_parser("cert-rerun", help="the certificate rerun unit's body: certificate MOD --run in a pool clone, "
                                            "publish the table, write the result the tick reads (zero tokens)")
     cr.add_argument("mod")
@@ -7997,7 +8041,7 @@ def main(argv=None):
         print(json.dumps(fc, indent=1, default=str) if o.json else "\n".join(forecast_lines(fc)))
         return 0
     if o.cmd == "look-cal":
-        res = look_cal_worker([f for f in o.families.split(",") if f], o.key, o.unit, code=o.code)
+        res = look_cal_worker([f for f in o.families.split(",") if f], o.key, o.unit, code=o.code, watch=o.watch)
         print(json.dumps(res, indent=1))
         return 1 if res.get("error") else 0
     if o.cmd == "cert-rerun":

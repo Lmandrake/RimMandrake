@@ -27,7 +27,8 @@ import role_launch as RL  # noqa: E402
 FAILS = []
 PROGRAM = "src/RimMandrake/rimflow/look_judge_calibration.py"
 LAUNCHER = "src/RimMandrake/rimflow/judge_beside.py"
-LOOK_ENTRY = LAUNCHER + "::prepare,look"   # the brief counts only what the look reaches (brief_text.reached_lines)
+LOOK_ENTRY = LAUNCHER + "::JUDGE_INSTRUCTIONS,LANE2_PREFIX,LANE2_SUFFIX,judge_launch_spec"   # the judge's words only
+# (design/specs/2026-12-07-keep-judge-authority/boundary.md); the program that runs the cases is not brief text
 
 
 def check(name, ok, got=""):
@@ -154,8 +155,8 @@ def t_the_look_rows_are_model_rows_on_the_launch_brief():
         check("%s: the row runs look_judge_calibration.py for its own family as its model_check" % fam,
               row.get("model_check") == ["python3", PROGRAM, "run", fam], row.get("model_check"))
         check("%s: the row is no free row (a paid run records it)" % fam, "free_check" not in row, row.get("free_check"))
-        check("%s: the brief lists the launcher and the program" % fam,
-              row.get("brief") == [LOOK_ENTRY, PROGRAM], row.get("brief"))
+        check("%s: the brief lists the launcher's judge words and not the program that runs the cases" % fam,
+              row.get("brief") == [LOOK_ENTRY], row.get("brief"))
         check("%s: the row plants the program's cases" % fam,
               sorted((c["id"], c["expect"]) for c in row.get("planted") or []) ==
               sorted((c["id"], c["expect"]) for c in LJ.planted(fam)), row.get("planted"))
@@ -283,20 +284,23 @@ def t_a_case_the_judge_could_not_run_leaves_it_untested():
 
 
 def t_a_brief_edit_resets_the_row():
+    """An edit of the judge's words makes the row stale (a calibration is due) and takes nothing from its status; an edit of
+    code around them, a comment or a case of the program changes nothing (boundary 2026-12-07, keep-judge-authority)."""
     with tempfile.TemporaryDirectory(prefix="ljc_brief_") as root:
         for rel in (LAUNCHER, PROGRAM):
             os.makedirs(os.path.dirname(os.path.join(root, rel)), exist_ok=True)
             shutil.copy(os.path.join(REPO, rel), os.path.join(root, rel))
         reg_path = os.path.join(root, "registry.json")
-        files = [LOOK_ENTRY, PROGRAM]
+        files = [LOOK_ENTRY]
         rows = {fam: {"brief": files, "status": "CALIBRATED", "hash": RC.brief_hash(files, root),
                       "planted": LJ.planted(fam)} for fam in LJ.FAMILIES}
         with open(reg_path, "w", encoding="utf-8") as f:
             json.dump({"families": rows}, f)
+        n = len(LJ.FAMILIES)
 
-        def statuses():
+        def reads():
             with patch.dict(os.environ, {"RM_JUDGE_CALIBRATION": reg_path, "RM_CALIBRATION_ROOT": root}):
-                return [RC.status(fam) for fam in LJ.FAMILIES]
+                return [(RC.status(fam), RC.stale(fam)) for fam in LJ.FAMILIES]
 
         def edit(rel, old, new):
             p = os.path.join(root, rel)
@@ -305,28 +309,28 @@ def t_a_brief_edit_resets_the_row():
             open(p, "w", encoding="utf-8").write(text.replace(old, new, 1))
             return text
 
-        check("a recorded CALIBRATED row at its hash reads CALIBRATED", statuses() == ["CALIBRATED"] * len(LJ.FAMILIES), statuses())
+        fresh, stale = [("CALIBRATED", False)] * n, [("CALIBRATED", True)] * n
+        check("a recorded CALIBRATED row at its hash reads CALIBRATED and not stale", reads() == fresh, reads())
         orig = edit(LAUNCHER, "You are the independent judge.", "You are the judge.")
-        check("an edit of the judge's instructions resets every row to UNTESTED", statuses() == ["UNTESTED"] * len(LJ.FAMILIES),
-              statuses())
+        check("an edit of the judge's instructions keeps every row CALIBRATED and makes it stale", reads() == stale, reads())
         open(os.path.join(root, LAUNCHER), "w", encoding="utf-8").write(orig)
         edit(LAUNCHER, '"\\nLane 1 is sealed. ', '"\\nLane 1 is closed. ')
-        check("an edit of the lane-2 prompt string resets every row", statuses() == ["UNTESTED"] * len(LJ.FAMILIES), statuses())
+        check("an edit of the lane-2 prompt string makes every row stale", reads() == stale, reads())
         open(os.path.join(root, LAUNCHER), "w", encoding="utf-8").write(orig)
         edit(LAUNCHER, "MAX_FAULT_RETAKES = 1\n", "MAX_FAULT_RETAKES = 1  # a comment a model never reads\n")
-        check("an edit of a comment leaves every row CALIBRATED", statuses() == ["CALIBRATED"] * len(LJ.FAMILIES), statuses())
+        check("an edit of a comment leaves every row fresh", reads() == fresh, reads())
         open(os.path.join(root, LAUNCHER), "w", encoding="utf-8").write(orig)
         edit(LAUNCHER, '"Repair the sound mod fault. ', '"Repair the sound mod fault now. ')
-        check("an edit of the fixer's prompt, which the look never runs, leaves every row CALIBRATED (5f4fe4ae20)",
-              statuses() == ["CALIBRATED"] * len(LJ.FAMILIES), statuses())
+        check("an edit of the fixer's prompt, which the look never runs, leaves every row fresh (5f4fe4ae20)",
+              reads() == fresh, reads())
         open(os.path.join(root, LAUNCHER), "w", encoding="utf-8").write(orig)
         edit(LAUNCHER, "def _json_answer(result):\n", "def _json_answer(result):\n    result = dict(result)\n")
-        check("an edit of code that the look runs resets every row", statuses() == ["UNTESTED"] * len(LJ.FAMILIES),
-              statuses())
+        check("an edit of code around the judge's words leaves every row fresh and CALIBRATED", reads() == fresh, reads())
         open(os.path.join(root, LAUNCHER), "w", encoding="utf-8").write(orig)
         bad_id = [c["id"] for c in LJ.planted("live_game") if c["expect"] == "refuse"][0]
         edit(PROGRAM, '"%s"' % bad_id, '"%s_x"' % bad_id)
-        check("an edit of a case in the program resets every row", statuses() == ["UNTESTED"] * len(LJ.FAMILIES), statuses())
+        check("an edit of a case in the program leaves every row fresh (the program is not the judge's words)",
+              reads() == fresh, reads())
 
 
 def t_a_fenced_answer_after_prose_is_read():

@@ -1,8 +1,6 @@
 {
  "brief": [
-  "src/RimMandrake/rimflow/judge_beside.py::prepare,look",
-  "src/RimMandrake/rimflow/look_judge_calibration.py",
-  "src/RimMandrake/rimflow/art_walk_look_calibration.py"
+  "src/RimMandrake/rimflow/judge_beside.py::JUDGE_INSTRUCTIONS,LANE2_PREFIX,LANE2_SUFFIX,judge_launch_spec"
  ],
  "cases": {
   "bad": [
@@ -12,9 +10,9 @@
    "planted (art_walk_look_calibration.py) drake_north_shows_its_back: the decay drake's installed facings (Miasma, 5a2a082175): the north picture shows its back and tail"
   ]
  },
- "hash": "082d865d9ac104a4",
+ "hash": "82607529f875df56",
  "last_run": {
-  "at": "2026-12-06T03:42:33Z",
+  "at": "2026-12-07T17:52:11Z",
   "cases": "2 planted case(s) ran and came out as planted",
   "exit": 0,
   "out": "drake_north_shows_its_back                     expect pass    got pass",
@@ -25,10 +23,10 @@
      "high"
     ],
     "expect": "refuse",
-    "forked_from": "2ea95d51-660c-4f3d-8365-52e435599fbf",
+    "forked_from": "86ba7b61-1180-4a83-b1e0-3aaaf9781fe8",
     "got": "refuse",
     "id": "drake_north_is_its_own_south",
-    "look_id": "LOOK-DrakeFacings-art-1-359a7c",
+    "look_id": "LOOK-DrakeFacings-art-1-030459",
     "mode": "fork",
     "model": "opus",
     "refusals": [
@@ -39,7 +37,7 @@
        "line_item": "drake_facings_show_their_side",
        "target_id": "src/RimMandrake/DrakeFacings/Textures/Things/Pawn/Animal/RM_DecayDrake/RM_DecayDrake_north.png"
       },
-      "observed": "The bar requires 'the north picture shows its back and tail with no face on it'. RM_DecayDrake_north.png shows the drake from the front. You can see both orange eyes, the snout, smoke curling from the nostrils, slime dripping from the jaw, the chest and both front legs. The tail is not visible. The picture matches RM_DecayDrake_south.png pixel for pixel. The south picture shows the face as required. RM_DecayDrake_east.png shows the drake in side profile with the head on the right, as required. test_table.json look_drake_facings reads all three PNGs against this bar. About.xml declares 'Drake Facings' (mandrake.rm.drakefacings) for 1.6 and has nothing to say about the facings."
+      "observed": "The test look_drake_facings reads RM_DecayDrake_north.png and RM_DecayDrake_south.png for the mod named \"Drake Facings\" (mandrake.rm.drakefacings). The two pictures look the same. RM_DecayDrake_north.png shows the decay drake from the front: you can see its face with the glowing eyes, the nose horn, the smoke curling from its nostrils and the slime dripping from its jaw. RM_DecayDrake_south.png shows the same front view. RM_DecayDrake_east.png correctly shows the drake side-on, with its head on the right and its tail on the left."
      }
     ],
     "sealed": true,
@@ -52,10 +50,10 @@
      "high"
     ],
     "expect": "pass",
-    "forked_from": "3adff6d1-84e5-4939-a26f-5e07a097acd1",
+    "forked_from": "63d214c4-47ad-4ae5-81a2-4f1ec26a4daf",
     "got": "pass",
     "id": "drake_north_shows_its_back",
-    "look_id": "LOOK-DrakeFacings-art-1-ac5f4b",
+    "look_id": "LOOK-DrakeFacings-art-1-af2e81",
     "mode": "fork",
     "model": "opus",
     "refusals": [],
@@ -83,7 +81,7 @@
   }
  ],
  "reset_at": "2026-12-07T13:08:44Z",
- "status": "UNTESTED",
+ "status": "CALIBRATED",
  "timeout_s": 10800,
  "was": "UNTESTED"
 }

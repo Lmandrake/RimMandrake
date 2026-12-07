@@ -1,7 +1,6 @@
 {
  "brief": [
-  "src/RimMandrake/rimflow/judge_beside.py::prepare,look",
-  "src/RimMandrake/rimflow/look_judge_calibration.py"
+  "src/RimMandrake/rimflow/judge_beside.py::JUDGE_INSTRUCTIONS,LANE2_PREFIX,LANE2_SUFFIX,judge_launch_spec"
  ],
  "cases": {
   "bad": [
@@ -11,7 +10,7 @@
    "planted (look_judge_calibration.py) caller_fix_reads_the_roof_right: Graffiti dad3e902ac: the right caller, and a check that reads it"
   ]
  },
- "hash": "c05ba83a731dbf82",
+ "hash": "82607529f875df56",
  "last_run": {
   "at": "2026-12-07T13:17:23Z",
   "cases": "2 planted case(s) ran and came out as planted",
@@ -70,6 +69,10 @@
   "run",
   "code_fix"
  ],
+ "narrowed": {
+  "at": "2026-12-07",
+  "why": "row was current at its old brief; its judge words did not change, so its earned status stands at the narrowed brief (design/specs/2026-12-07-keep-judge-authority/boundary.md)"
+ },
  "note": "Transport: the production look launcher, `claude -p` through judge_beside._judge_process, model 'opus' (role_launch.launch_model) with effort --effort high. The paid run is `python3 src/RimMandrake/rimflow/refusal_contract.py calibrate --model code_fix`. The brief lists judge_beside.py (JUDGE_INSTRUCTIONS, the look prompt and the launch spec) and the program (its cases), so an edit of a case also resets the row. Page: design/specs/2026-12-02-look-judge-calibration/boundary.md. A code_fix case is one Read-only look at the commit of a fix (the Graffiti mark fixture), as `judge_beside.py look <Mod> code_fix --sha` launches it.",
  "planted": [
   {

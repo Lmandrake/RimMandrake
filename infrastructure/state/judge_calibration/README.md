@@ -4,11 +4,13 @@ One JSON file per judge family. The file name is the family name. `refusal_contr
 folder. Spec: `design/specs/2026-11-12-refusal-contract-for-judges-and-gates.md` section 5.
 
 - Only a CALIBRATED brief's verdict, either way, has a consequence: a refusal sends work back, a pass signs.
-- A brief is CALIBRATED only by a check on its current brief hash whose case results show that every `planted` case
+- A brief is CALIBRATED by a check on a brief hash whose case results show that every `planted` case
   ran and came out as planted, good and bad both (`refusal_contract.judge_cases`).
 - A `model_check` family spends to run. It runs only on `refusal_contract.py calibrate --model <family>`. Its file
-  keeps the paid record: `status`, `hash`, `last_run`, `was`, `reset_at`. An edit to a brief file makes the family
-  read UNTESTED at once (`refusal_contract.status`).
+  keeps the paid record: `status`, `hash`, `last_run`, `was`, `reset_at`. An edit to a brief file keeps the family's
+  status and makes it read `stale` (`refusal_contract.stale`); `judge_calibration_watch.py`, called by the tick, starts the
+  calibration unit that renews it, and only a FAILED run removes the status. A row's `brief` names the text the judge
+  reads, never the harness that runs its cases (`design/specs/2026-12-07-keep-judge-authority/boundary.md`).
 - A `free_check` family is deterministic and costs about a second. Its file holds the definition only. Its status is
   generated where it is read: `refusal_contract.status` runs the free check and caches the result under the refusal
   store (`RM_REFUSAL_DIR`), keyed by the hash of the brief, the check and the planted cases. Never write a `status`,

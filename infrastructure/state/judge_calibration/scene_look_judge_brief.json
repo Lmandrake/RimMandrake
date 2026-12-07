@@ -1,8 +1,8 @@
 {
  "brief": [
   "design/RimMandrake/scene_look_judge_brief.md",
-  "src/RimMandrake/Utils/northstar_driver/judge_cli.py",
-  "src/RimMandrake/Utils/modcheck/judge.py"
+  "src/RimMandrake/Utils/northstar_driver/judge_cli.py::OPEN_PROMPT,RECORD_PROMPT,RECORD_GOAL",
+  "src/RimMandrake/Utils/modcheck/judge.py::_FRAMING,_PROMPT,_SEQ_PROMPT"
  ],
  "cases": {
   "bad": [
@@ -15,22 +15,22 @@
    "incendiary Station 6, owner 'Full pass'"
   ]
  },
- "hash": "402d72cf001a8140",
+ "hash": "f9d33655155fc065",
  "last_run": {
-  "at": "2026-11-26T03:18:34Z",
+  "at": "2026-12-07T17:57:22Z",
   "cases": "3 planted case(s) ran and came out as planted",
   "exit": 0,
   "out": "one_m_pit_open_look    expect recorded got refuse    ODD",
   "results": [
    {
     "expect": "refuse",
-    "first_noticed": "a huge flat blue-grey slab with a heavy black outline and no visible structure or depth, like a placeholder texture",
+    "first_noticed": "a huge, almost featureless slate-blue slab that doesn't look like any recognisable object",
     "got": "refuse",
     "id": "brim_pit_open_look",
     "image": "crop_pit6.png",
     "look": "ODD",
     "pass": 1,
-    "where": "the large blue-grey square with a thick black border filling the centre of the view, on bare soil, with two small hooks above its top edge"
+    "where": "the large blue-grey square with a black outline filling the centre of the view, on bare dirt, with two small hooks on its top edge"
    },
    {
     "expect": "refuse",
@@ -39,7 +39,7 @@
     "image": "crop_pit6.png",
     "pass": 2,
     "verdict": "NO",
-    "why": "Only the two ladder top hooks show, above the black north rim; no ladder rails or rungs are drawn over the tan pit-wall strip, and nothing reaches down to the water, so the ladder is not drawn in front of the wall down to the water."
+    "why": "Only two small hook-shaped tops appear on the north rim above the pit; no ladder is drawn over the tan north wall strip or down to the blue water, which is unbroken there."
    },
    {
     "expect": "pass",
@@ -48,17 +48,17 @@
     "image": "crop_pit3.png",
     "pass": 2,
     "verdict": "YES",
-    "why": "In the zoomed crop, the north ladder's rails and rungs sit over the black pit rim and the tan north wall band, and the rails run unbroken down to where the water begins."
+    "why": "The ladder at the north edge is drawn over the black rim and the brown north wall band, and its rails run down to where the grey water surface begins, with nothing covering it."
    },
    {
     "expect": "recorded",
-    "first_noticed": "the log pile drawn over the pit's black left edge, half inside and half outside the pit",
+    "first_noticed": "the log stack sticking out through the pit's left wall",
     "got": "refuse",
     "id": "one_m_pit_open_look",
     "image": "crop_pit3.png",
     "look": "ODD",
     "pass": 1,
-    "where": "the stack of 39 wood logs (forbidden) on the left side of the square pit, straddling the pit's left wall and rim"
+    "where": "the forbidden wood-log stack (39) on the left side of the pit floor, whose logs overlap the pit's black left wall and dirt rim"
    }
   ]
  },
@@ -82,7 +82,7 @@
   }
  ],
  "reset_at": "2026-12-07T10:27:05Z",
- "status": "UNTESTED",
+ "status": "CALIBRATED",
  "timeout_s": 1200,
  "was": "UNTESTED"
 }

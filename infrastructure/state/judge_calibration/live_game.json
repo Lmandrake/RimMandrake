@@ -1,7 +1,6 @@
 {
  "brief": [
-  "src/RimMandrake/rimflow/judge_beside.py::prepare,look",
-  "src/RimMandrake/rimflow/look_judge_calibration.py"
+  "src/RimMandrake/rimflow/judge_beside.py::JUDGE_INSTRUCTIONS,LANE2_PREFIX,LANE2_SUFFIX,judge_launch_spec"
  ],
  "cases": {
   "bad": [
@@ -11,9 +10,9 @@
    "planted (look_judge_calibration.py) one_m_pit_north_ladder_drawn: crop_pit3.png, the 1 m pit he called correct (\"Looks great at 1m water depth\"); the look must pass the same bar"
   ]
  },
- "hash": "c05ba83a731dbf82",
+ "hash": "82607529f875df56",
  "last_run": {
-  "at": "2026-12-06T03:31:21Z",
+  "at": "2026-12-07T17:52:11Z",
   "cases": "2 planted case(s) ran and came out as planted",
   "exit": 0,
   "out": "one_m_pit_north_ladder_drawn                   expect pass    got pass",
@@ -24,10 +23,10 @@
      "high"
     ],
     "expect": "refuse",
-    "forked_from": "0e02a7ad-ed80-4735-a456-af74464a5a1a",
+    "forked_from": "7bcd6f3a-a4c6-4030-a1e0-3eaa3cc4ccc1",
     "got": "refuse",
     "id": "brim_pit_north_ladder_hidden",
-    "look_id": "LOOK-PitFittings-live_game-1-28733e",
+    "look_id": "LOOK-PitFittings-live_game-1-d410f0",
     "mode": "fork",
     "model": "opus",
     "refusals": [
@@ -36,9 +35,9 @@
       "key": {
        "fault_class": "overlap",
        "line_item": "pit_north_ladder",
-       "target_id": "pit[112,102].north_ladder"
+       "target_id": "north ladder of pit at cell [112, 102]"
       },
-      "observed": "north_rim.png (build saved:90b3c7081db2b0c2, tick 0): only two small ladder hook tips show on the dirt above the north rim at the top-center. Below them the black wall outline, the tan wall strip and the blue-grey water fill run unbroken, with no rails or rungs anywhere. The state read for pit cell [112,102] reports \"fittings\": [\"ladder on the north wall\", \"spikes\"], \"water\": \"brim\", \"depth\": 4. So the ladder is present in state but drawn under the pit wall and water."
+      "observed": "north_rim.png (build saved:90b3c7081db2b0c2, tick 0) shows only the two top hooks of the ladder above the north rim. The state read says pit at cell [112, 102] has water: brim and fittings 'ladder on the north wall', but the water fill covers the rest of the ladder. No rungs show on the pit wall and none reach the water."
      }
     ],
     "sealed": true,
@@ -51,10 +50,10 @@
      "high"
     ],
     "expect": "pass",
-    "forked_from": "58cce52a-2770-4867-a20a-d52f02372fa0",
+    "forked_from": "c93a4326-d6a3-4b7c-86ae-36835903eb69",
     "got": "pass",
     "id": "one_m_pit_north_ladder_drawn",
-    "look_id": "LOOK-PitFittings-live_game-1-db711b",
+    "look_id": "LOOK-PitFittings-live_game-1-08cdfa",
     "mode": "fork",
     "model": "opus",
     "refusals": [],
@@ -82,7 +81,7 @@
   }
  ],
  "reset_at": "2026-12-07T13:08:44Z",
- "status": "UNTESTED",
+ "status": "CALIBRATED",
  "timeout_s": 10800,
  "was": "UNTESTED"
 }

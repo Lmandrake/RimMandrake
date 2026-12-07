@@ -118,7 +118,8 @@ def t_a_free_family_is_generated_where_read():
         F.edit_brief("an edit\n")
         check("an edited brief re-runs the free check at the new hash", RC.status("free") == "CALIBRATED"
               and F.n_runs() == 2, F.n_runs())
-        check("an edited brief reads the model family UNTESTED", RC.status("paid") == "UNTESTED")
+        check("an edited brief keeps the model family's earned status and reads it stale (a run is due)",
+              RC.status("paid") == "CALIBRATED" and RC.stale("paid") is True, (RC.status("paid"), RC.stale("paid")))
         F.script(got_bad="pass")
         check("an edited check re-runs too, and a case that came out the other way reads FAILED",
               RC.status("free") == "FAILED" and F.n_runs() == 3, (RC.status("free"), F.n_runs()))
@@ -148,9 +149,9 @@ def t_calibrate_writes_no_generated_row():
             RC.main(["calibrate", "--no-run"])
         check("calibrate --no-run writes no family file", F.files() == before)
         RC.calibrate()
-        check("calibrate over an edited brief writes the model family's reset into its own file only",
-              json.load(open(os.path.join(F.cal, "paid.json")))["status"] == "UNTESTED"
-              and F.files()["free.json"] == before["free.json"], F.files()["paid.json"][:200])
+        check("calibrate over an edited brief writes no reset into any file (the row keeps its earned status)",
+              json.load(open(os.path.join(F.cal, "paid.json")))["status"] == "CALIBRATED" and F.files() == before,
+              F.files()["paid.json"][:200])
 
 
 def t_a_free_check_never_runs_inside_itself():
@@ -190,12 +191,13 @@ def main():
         check("a CALIBRATED brief at its hash is not advisory", RC.advisory("fam") is False)
         with open(os.path.join(root, "b.md"), "a") as f:
             f.write("one more line\n")
-        check("an edited brief reads UNTESTED at once, before any calibrate run", RC.status("fam") == "UNTESTED")
+        check("an edited brief keeps its earned status and reads stale, before any calibrate run",
+              RC.status("fam") == "CALIBRATED" and RC.stale("fam") is True)
         out = RC.calibrate(path, root, run_free=False)
-        check("an edit to the brief resets it to UNTESTED", out["families"]["fam"]["status"] == "UNTESTED", out)
+        check("an edit to the brief resets nothing", out["families"]["fam"]["status"] == "CALIBRATED", out)
         os.environ["RM_JUDGE_CALIBRATION"] = path
         os.environ["RM_CALIBRATION_ROOT"] = root
-        check("an UNTESTED brief's refusals are advisory", RC.advisory("fam") is True)
+        check("an UNTESTED brief's refusals are advisory", RC.advisory("no_such_row_untested") is True)
         check("a family with no row is advisory (UNTESTED)", RC.advisory("no_such_family") is True)
         # the free check (RIMMANDRAKE_EARN_CALIBRATION_BOTH_WAYS): exit 0 is not enough; every planted case must have
         # run and come out as planted, both ways, before a brief is CALIBRATED
@@ -247,8 +249,9 @@ def main():
         with open(path, "rb") as f:
             after = f.read()
         check("calibrate --no-run leaves the registry bytes unchanged", rc == 0 and before == after)
-        check("calibrate --no-run reports the edited brief as UNTESTED", "UNTESTED" in buf.getvalue()
-              and "CALIBRATED" not in buf.getvalue().split("ok", 1)[-1].splitlines()[0], buf.getvalue())
+        check("calibrate --no-run reports the edited brief as CALIBRATED and stale",
+              "stale" in buf.getvalue().split("\nok", 1)[-1].splitlines()[0]
+              and "CALIBRATED" in buf.getvalue().split("\nok", 1)[-1].splitlines()[0], buf.getvalue())
 
         # the coverage judge: an UNTESTED brief's well-formed refusal does not send the Designer back
         import selftest_coverage_refusal_record as T

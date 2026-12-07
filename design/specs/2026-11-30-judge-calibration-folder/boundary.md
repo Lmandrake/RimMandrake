@@ -40,8 +40,8 @@ Offline simulation: no. The registry is a small deterministic reader. The tests 
   the same key runs nothing. An edit of the brief or of the check runs the check again. A model family still reads
   its recorded status at its brief hash, else UNTESTED.
 - **calibrate-writes-no-generated-row.** `calibrate` on a folder runs each free check fresh and shows its status, but
-  writes no free family's file. It writes a model family's file only when that row changed (a reset of an edited
-  brief, or a `--model` run). `calibrate --no-run` writes nothing.
+  writes no free family's file. It writes a model family's file only when that row changed (a run that gave a verdict, or a `--model` run;
+  an edited brief resets nothing, `design/specs/2026-12-07-keep-judge-authority/boundary.md`). `calibrate --no-run` writes nothing.
 - **a-free-check-never-runs-inside-itself.** A free check's process carries its family in `RM_CALIBRATION_GENERATING`.
   Inside that process, a cache miss for that family reads UNTESTED and runs nothing, so a check that reads its own
   family's status cannot fork without end.

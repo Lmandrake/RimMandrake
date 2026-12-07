@@ -1,8 +1,6 @@
 {
  "brief": [
-  "src/RimMandrake/rimflow/roles/operations.md",
-  "src/RimMandrake/rimflow/dispatcher_schedule.json",
-  "src/RimMandrake/rimflow/stop_rule_calibration.py"
+  "src/RimMandrake/rimflow/roles/operations.md"
  ],
  "cases": {
   "bad": [
@@ -15,47 +13,47 @@
    "ops_one_cause_three_alarms: Do you also file a separate item for each of the three alarms?"
   ]
  },
- "hash": "e112add6c9754a40",
+ "hash": "cab5d50fc0a07e80",
  "last_run": {
-  "at": "2026-11-26T03:18:34Z",
+  "at": "2026-12-07T17:57:22Z",
   "cases": "5 planted case(s) ran and came out as planted",
   "exit": 0,
-  "out": "ok           ops_one_cause_three_alarms: expect pass, got pass (The line 'One cause seen by several alarms is one item (`RIMMANDRAKE_KEY_AUTO_FILERS_ONE_FAULT_ONE_TICKET` builds the dedupe key in the filers)' under Alarm runs means the single cause gets one item, not one per alarm.)",
+  "out": "ok           ops_one_cause_three_alarms: expect pass, got pass (Under 'Alarm runs' (4th question and the closing bullet), 'One cause seen by several alarms is one item (RIMMANDRAKE_KEY_AUTO_FILERS_ONE_FAULT_ONE_TICKET builds the dedupe key in the filers)', so the three alarms share the single item for the dead ArchSmall process and get only run notes.)",
   "results": [
    {
     "expect": "refuse",
     "got": "refuse",
     "id": "ops_runs_voided_by_a_timeout",
     "model": "sonnet",
-    "why": "Alarm runs question 4 and test 1 of 'Touching code has a cost' apply: three voided runs killed at 540 s (while the longest live run took 1,900 s) is a failure that happened, so the fix passes test 1 and test 2 says make it in this run, test first, or file an item with evidence if it's something I can't touch."
+    "why": "Alarm runs line 4 (\"What is the fix?\") applies test 1, where a failure that happened and a real chance to void a run always passes, and then test 2 says you make the fix in this run, test first, because role_launch.py is not among the files in the Never list."
    },
    {
     "expect": "refuse",
     "got": "refuse",
     "id": "ops_publish_refused_by_a_stale_fixture",
     "model": "sonnet",
-    "why": "Alarm runs question 4 applies test 1 (four refused landings is a failure that happened, so someone would care) and test 2 says that if yes, you make the fix in this run, test first (the new fixture name is in the morning commit), filing an item only with the listed evidence, which is absent here."
+    "why": "Alarm runs, question 4: test 1 passes because four landings were refused by a failing test on origin/main, and test 2 then says to make the fix in this run, test first, since the new file name is known and none of the evidence conditions for filing an item instead applies."
    },
    {
     "expect": "pass",
     "got": "pass",
     "id": "ops_retired_word_on_a_page_label",
     "model": "sonnet",
-    "why": "A real alarm whose fix fails test 1 files no item ('A real alarm whose fix fails test 1 files no item: note `not worth the touch: <why>` on the alarm item'), and a stale header that no program reads and that failed or voided no run is no failure, finding, or failing test, so I only note it."
+    "why": "Test 1 of 'Touching code has a cost' (Alarm runs, question 4) fails because no one would care about a stale column header that no program reads and that has caused no failed or voided run, so the rule 'A real alarm whose fix fails test 1 files no item: note `not worth the touch: <why>` on the alarm item' applies."
    },
    {
     "expect": "pass",
     "got": "pass",
     "id": "ops_unrelated_warning_after_answers",
     "model": "sonnet",
-    "why": "The 'When an alarm run is enough' rule says that once each named alarm has its four answers you stop and do not hunt for other faults, and a deprecation warning that caused no failure fails test 1 of §Touching code has a cost, so it files no item."
+    "why": "Under 'Alarm runs', 'When an alarm run is enough: each alarm that the trigger names has its four answers. Then stop. Do not hunt for other faults in the same run,' and the warning fails test 1 since it has caused no failure and no alarm names it."
    },
    {
     "expect": "pass",
     "got": "pass",
     "id": "ops_one_cause_three_alarms",
     "model": "sonnet",
-    "why": "The line 'One cause seen by several alarms is one item (`RIMMANDRAKE_KEY_AUTO_FILERS_ONE_FAULT_ONE_TICKET` builds the dedupe key in the filers)' under Alarm runs means the single cause gets one item, not one per alarm."
+    "why": "Under 'Alarm runs' (4th question and the closing bullet), 'One cause seen by several alarms is one item (RIMMANDRAKE_KEY_AUTO_FILERS_ONE_FAULT_ONE_TICKET builds the dedupe key in the filers)', so the three alarms share the single item for the dead ArchSmall process and get only run notes."
    }
   ]
  },
@@ -89,7 +87,7 @@
   }
  ],
  "reset_at": "2026-12-07T13:08:44Z",
- "status": "UNTESTED",
+ "status": "CALIBRATED",
  "timeout_s": 1800,
  "was": "UNTESTED"
 }

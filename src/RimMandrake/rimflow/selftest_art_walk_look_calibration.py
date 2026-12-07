@@ -87,8 +87,8 @@ def t_the_art_and_walk_rows_are_model_rows_on_the_launch_brief():
         check("%s: the row runs art_walk_look_calibration.py for its own family as its model_check" % fam,
               row.get("model_check") == ["python3", PROGRAM, "run", fam], row.get("model_check"))
         check("%s: the row is no free row (a paid run records it)" % fam, "free_check" not in row, row.get("free_check"))
-        check("%s: the brief lists the launcher, the fixture program and this program" % fam,
-              row.get("brief") == [LOOK_ENTRY, FOUR_PROGRAM, PROGRAM], row.get("brief"))
+        check("%s: the brief lists the launcher's judge words and neither program that runs the cases" % fam,
+              row.get("brief") == [LOOK_ENTRY], row.get("brief"))
         check("%s: the row plants the program's cases" % fam,
               sorted((c["id"], c["expect"]) for c in row.get("planted") or []) ==
               sorted((c["id"], c["expect"]) for c in AW.planted(fam)), row.get("planted"))
@@ -185,20 +185,22 @@ def t_a_case_the_judge_could_not_run_leaves_it_untested():
 
 
 def t_a_brief_edit_resets_the_art_and_walk_rows():
+    """The judge's words make the rows stale when edited, and take no status; the programs that run the cases are not
+    brief text (design/specs/2026-12-07-keep-judge-authority/boundary.md)."""
     with tempfile.TemporaryDirectory(prefix="awc_brief_") as root:
         for rel in (LAUNCHER, FOUR_PROGRAM, PROGRAM):
             os.makedirs(os.path.dirname(os.path.join(root, rel)), exist_ok=True)
             shutil.copy(os.path.join(REPO, rel), os.path.join(root, rel))
         reg_path = os.path.join(root, "registry.json")
-        files = [LOOK_ENTRY, FOUR_PROGRAM, PROGRAM]
+        files = [LOOK_ENTRY]
         rows = {fam: {"brief": files, "status": "CALIBRATED", "hash": RC.brief_hash(files, root),
                       "planted": AW.planted(fam)} for fam in AW.FAMILIES}
         with open(reg_path, "w", encoding="utf-8") as f:
             json.dump({"families": rows}, f)
 
-        def statuses():
+        def reads():
             with patch.dict(os.environ, {"RM_JUDGE_CALIBRATION": reg_path, "RM_CALIBRATION_ROOT": root}):
-                return [RC.status(fam) for fam in AW.FAMILIES]
+                return [(RC.status(fam), RC.stale(fam)) for fam in AW.FAMILIES]
 
         def edit(rel, old, new):
             p = os.path.join(root, rel)
@@ -209,17 +211,15 @@ def t_a_brief_edit_resets_the_art_and_walk_rows():
                 f.write(text.replace(old, new, 1))
 
         n = len(AW.FAMILIES)
-        check("a recorded CALIBRATED row at its hash reads CALIBRATED", statuses() == ["CALIBRATED"] * n, statuses())
+        fresh, stale = [("CALIBRATED", False)] * n, [("CALIBRATED", True)] * n
+        check("a recorded CALIBRATED row at its hash reads CALIBRATED and fresh", reads() == fresh, reads())
         edit(PROGRAM, '"drake_north_is_its_own_south"', '"drake_north_is_its_own_south_x"')
-        check("an edit of a case in this program resets both rows", statuses() == ["UNTESTED"] * n, statuses())
-        edit(PROGRAM, '"drake_north_is_its_own_south_x"', '"drake_north_is_its_own_south"')
-        check("the edit undone reads CALIBRATED again", statuses() == ["CALIBRATED"] * n, statuses())
+        check("an edit of a case in this program leaves both rows fresh", reads() == fresh, reads())
         edit(FOUR_PROGRAM, "BLIND_BAR_ID = ", "BLIND_BAR_ID = 'x' or ")
-        check("an edit of the fixture program that these cases run resets both rows", statuses() == ["UNTESTED"] * n,
-              statuses())
-        edit(FOUR_PROGRAM, "BLIND_BAR_ID = 'x' or ", "BLIND_BAR_ID = ")
+        check("an edit of the fixture program that these cases run leaves both rows fresh", reads() == fresh, reads())
         edit(LAUNCHER, "You are the independent judge.", "You are the judge.")
-        check("an edit of the judge's instructions resets both rows", statuses() == ["UNTESTED"] * n, statuses())
+        check("an edit of the judge's instructions keeps both rows CALIBRATED and makes them stale", reads() == stale,
+              reads())
 
 
 def main():

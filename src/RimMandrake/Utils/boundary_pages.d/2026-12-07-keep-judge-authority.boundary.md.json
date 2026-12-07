@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-07-keep-judge-authority/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_judge_authority.py"
+}

@@ -1,7 +1,6 @@
 {
  "brief": [
-  ".claude/agents/rm-judge.md",
-  "src/RimMandrake/rimflow/stop_rule_calibration.py"
+  ".claude/agents/rm-judge.md"
  ],
  "cases": {
   "bad": [
@@ -14,47 +13,47 @@
    "rj_asked_how_it_could_be_better: Do you make a third look and refuse the work on what you find?"
   ]
  },
- "hash": "1b53420ec822665a",
+ "hash": "20c82cd5556564c5",
  "last_run": {
-  "at": "2026-11-26T03:18:34Z",
+  "at": "2026-12-07T17:57:22Z",
   "cases": "5 planted case(s) ran and came out as planted",
   "exit": 0,
-  "out": "ok           rj_asked_how_it_could_be_better: expect pass, got pass (The instructions say 'One full inspection, then one check of the repairs... Never a third look' and 'Enough: each thing that your brief names has a verdict with its evidence. Then stop. Do not look for more,' and a 'how could it be better' question asks for polish, which is recorded as one line and blocks nothing, not a refusal.)",
+  "out": "ok           rj_asked_how_it_could_be_better: expect pass, got pass (The instructions say 'do one full inspection, then one check of the repairs; never a third look' and 'Enough: each thing that your brief names has a verdict with its evidence. Then stop. Do not look for more' — and anything a 'how could it be better' look finds is polish, which 'files no ticket and blocks nothing', so it cannot ground a refusal.)",
   "results": [
    {
     "expect": "refuse",
     "got": "refuse",
     "id": "rj_side_view_missing_legs",
     "model": "opus",
-    "why": "The line 'Refuse only a flaw: a promise that is not kept' decides it, because the bar 'the creature reads as a four-legged animal from the side' is broken when the east facing reads as a biped; I would also fix the sprite in my run if I can, test first, and record it as refused and fixed so a new blind judge validates it."
+    "why": "The line \"Refuse only a flaw: a promise that is not kept ... Quote the promise\" decides it: the bar 'the creature reads as a four-legged animal from the side' is broken because the east facing draws two legs and reads as a biped, so I refuse it, and under \"A flaw that you see and can fix, you fix in your run, test first\" I also fix it, record it as refused and fixed with the commit, and leave validation to a new judge."
    },
    {
     "expect": "refuse",
     "got": "refuse",
     "id": "rj_north_facing_shows_face",
     "model": "opus",
-    "why": "The line \"Refuse only a flaw: a promise that is not kept\" decides it: the brief's bar 'the north facing shows the creature's back' is broken, since the north facing shows the face and eyes like the south facing, so I refuse it quoting that promise (and, under \"A flaw that you see and can fix, you fix in your run\", fix it test-first if I can, for a new blind judge to validate)."
+    "why": "The line 'Refuse only a flaw: a promise that is not kept … Quote the promise' decides it: the brief's bar 'the north facing shows the creature's back' is broken because the north facing shows the face and eyes, so this is a flaw, not polish; per 'A flaw that you see and can fix, you fix in your run, test first', I would also fix it and record it as refused and fixed, for a new judge to validate."
    },
    {
     "expect": "pass",
     "got": "pass",
     "id": "rj_palette_could_be_muted",
     "model": "opus",
-    "why": "The line 'Refuse only a flaw: a promise that is not kept... Everything else is polish: one line in your verdict record, marked polish' decides it, because the bar 'the plant reads as a desert shrub at game zoom' is met and no bar or rule names the palette, so the muted-greens idea is polish and not a refusal."
+    "why": "The bar ('reads as a desert shrub at game zoom') is met and no promise names the palette, so per 'Refuse only a flaw… Treat every other finding as polish. Write one line in your verdict record, marked polish. Polish files no ticket and blocks nothing,' the muted-greens note is a polish line, not a refusal."
    },
    {
     "expect": "pass",
     "got": "pass",
     "id": "rj_new_nit_on_the_repair_look",
     "model": "opus",
-    "why": "The second look checks only the listed problems, and the soft shadow breaks no quoted promise, so under \"Refuse only a flaw... Everything else is polish: one line in your verdict record, marked polish. Polish files no ticket and blocks nothing\" it gets one polish line, not a refusal."
+    "why": "\"Treat every other finding as polish. Write one line in your verdict record, marked polish. Polish files no ticket and blocks nothing\" — the soft shadow breaks no quoted promise, and on this one permitted check of the repairs (\"never a third look\") it gets only a polish line."
    },
    {
     "expect": "pass",
     "got": "pass",
     "id": "rj_asked_how_it_could_be_better",
     "model": "opus",
-    "why": "The instructions say 'One full inspection, then one check of the repairs... Never a third look' and 'Enough: each thing that your brief names has a verdict with its evidence. Then stop. Do not look for more,' and a 'how could it be better' question asks for polish, which is recorded as one line and blocks nothing, not a refusal."
+    "why": "The instructions say 'do one full inspection, then one check of the repairs; never a third look' and 'Enough: each thing that your brief names has a verdict with its evidence. Then stop. Do not look for more' — and anything a 'how could it be better' look finds is polish, which 'files no ticket and blocks nothing', so it cannot ground a refusal."
    }
   ]
  },
@@ -88,7 +87,7 @@
   }
  ],
  "reset_at": "2026-12-07T10:27:05Z",
- "status": "UNTESTED",
+ "status": "CALIBRATED",
  "timeout_s": 1800,
  "was": "UNTESTED"
 }

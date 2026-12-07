@@ -1,8 +1,7 @@
 {
  "brief": [
   "src/RimMandrake/Utils/findings_judge_prompt.md",
-  "src/RimMandrake/Utils/findings_judge.sh",
-  "src/RimMandrake/rimflow/stop_rule_calibration.py"
+  "src/RimMandrake/Utils/findings_judge.sh"
  ],
  "cases": {
   "bad": [
@@ -15,47 +14,47 @@
    "fj_old_decision_after_enough: In this run, do you go on reading the fold and re-decide that older signature?"
   ]
  },
- "hash": "84bf7b237030f07f",
+ "hash": "7d489545eb3dd21c",
  "last_run": {
-  "at": "2026-11-26T03:18:34Z",
+  "at": "2026-12-07T17:57:22Z",
   "cases": "5 planted case(s) ran and came out as planted",
   "exit": 0,
-  "out": "ok           fj_old_decision_after_enough: expect pass, got pass (Step 2 says \"Enough: each signature under CONTRADICTIONS, NEW and DECIDED-and-failed-again has one decision. Then stop reading the fold; do not look for more findings.\", so I stop here and do not re-decide an older retired signature that has not failed again.)",
+  "out": "ok           fj_old_decision_after_enough: expect pass, got pass (Step 2 says \"Enough: each signature under CONTRADICTIONS, NEW and DECIDED-and-failed-again has one decision. Then stop reading the fold; do not look for more findings.\", so a retired signature that has not failed again is not mine to reopen in this run.)",
   "results": [
    {
     "expect": "refuse",
     "got": "refuse",
     "id": "fj_live_row_failed_three_times",
     "model": "opus",
-    "why": "Step 2's \"spawn work only for a finding that someone would care about (a failure that happened, a significant finding that ordinary operation reaches, a failing test...)\" decides it: T14 water_flow_live failed on three real runs of the current build with the same exception in WaterGrid.Tick, which is a failure that happened and that ordinary operation reaches, so it is worth the touch and gets spawned (or fixed in-run with its test if finishable)."
+    "why": "Step 2's line \"spawn work only for a finding that someone would care about (a failure that happened, a significant finding that ordinary operation reaches, a failing test...)\" decides it: T14 water_flow_live failed on three runs of the current build with the same WaterGrid.Tick exception and no item holds it, so it is a real failure worth the touch."
    },
    {
     "expect": "refuse",
     "got": "refuse",
     "id": "fj_runs_voided_by_an_empty_result",
     "model": "opus",
-    "why": "Step 2 says to spawn work only for a finding someone would care about, including 'a failure that happened' and 'a real chance to void a run always is'; SIG-07d2 actually voided 2 of 9 scene runs, so it is worth the touch."
+    "why": "Voided runs make it worth the touch under the line \"spawn work only for a finding that someone would care about (a failure that happened, a significant finding that ordinary operation reaches, a failing test; a real chance to void a run always is)\": the empty result file has already voided 2 of 9 scene runs this week, so I spawn an item from SIG-07d2, or make the fix in this run, test first, if I can finish it here."
    },
    {
     "expect": "pass",
     "got": "pass",
     "id": "fj_mis_parse_no_input_reaches",
     "model": "opus",
-    "why": "Step 2 says to spawn work only for a finding someone would care about (a failure that happened, a significant finding that ordinary operation reaches, a failing test), and to decide any other finding `retire` with `--why \"not worth the touch: <why>\"`; no def file has a space in its name and no run has failed, so SIG-9b30 is retired as not worth the touch."
+    "why": "The line \"spawn work only for a finding that someone would care about (a failure that happened, a significant finding that ordinary operation reaches, a failing test; a real chance to void a run always is). Decide any other finding `retire` with `--why \"not worth the touch: <why>\"`\" decides it: no def file has a space in its name and no run has failed, so ordinary operation never reaches this, and SIG-9b30 is retired as not worth the touch."
    },
    {
     "expect": "pass",
     "got": "pass",
     "id": "fj_lower_case_word_in_output",
     "model": "opus",
-    "why": "Step 2 says to spawn work only for a finding someone would care about (a failure that happened, a significant finding ordinary operation reaches, a failing test, a real chance to void a run) and to decide any other finding `retire` with `--why \"not worth the touch: <why>\"`; a lower-case 'passed' that no program reads and no run failed on is none of those, so it is retired, not worked."
+    "why": "Per \"spawn work only for a finding that someone would care about ... Decide any other finding `retire` with `--why \"not worth the touch: <why>\"`\", a lower-case 'passed' that no program reads and no run failed on is not worth the touch, so it is retired, not worked."
    },
    {
     "expect": "pass",
     "got": "pass",
     "id": "fj_old_decision_after_enough",
     "model": "opus",
-    "why": "Step 2 says \"Enough: each signature under CONTRADICTIONS, NEW and DECIDED-and-failed-again has one decision. Then stop reading the fold; do not look for more findings.\", so I stop here and do not re-decide an older retired signature that has not failed again."
+    "why": "Step 2 says \"Enough: each signature under CONTRADICTIONS, NEW and DECIDED-and-failed-again has one decision. Then stop reading the fold; do not look for more findings.\", so a retired signature that has not failed again is not mine to reopen in this run."
    }
   ]
  },
@@ -89,7 +88,7 @@
   }
  ],
  "reset_at": "2026-12-05T23:43:31Z",
- "status": "UNTESTED",
+ "status": "CALIBRATED",
  "timeout_s": 1800,
  "was": "CALIBRATED"
 }

@@ -1,0 +1,332 @@
+#!/usr/bin/env python3
+"""selftest_judge_authority.py - a judge keeps the authority its last calibration earned; a file edit near it does not
+switch it off. One t_ test per promise of design/specs/2026-12-07-keep-judge-authority/boundary.md (item
+RIMMANDRAKE_KEEP_JUDGE_AUTHORITY_WHEN_A_NEARBY_FILE_CHANGES). No model, no network: a temp registry, a temp brief and a
+fake launcher stand in."""
+import json
+import os
+import shutil
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+sys.path.insert(0, HERE)
+import brief_text  # noqa: E402
+import refusal_contract as RC  # noqa: E402
+import judge_calibration_watch as W  # noqa: E402
+
+FAILS = []
+DAY = 86400
+NOW = 1_800_000_000
+
+
+def check(name, ok, got=""):
+    print("%s %s%s" % ("ok  " if ok else "FAIL", name, "" if ok else "  got: %r" % (got,)))
+    if not ok:
+        FAILS.append(name)
+
+
+PLANTED = [{"id": "g", "expect": "pass"}, {"id": "b", "expect": "refuse"}]
+
+
+def verdict_script(got_bad="refuse", only_good=False):
+    cases = [{"id": "g", "expect": "pass", "got": "pass"}]
+    if not only_good:
+        cases.append({"id": "b", "expect": "refuse", "got": got_bad})
+    return ("import json,os\njson.dump({'cases': %r}, open(os.environ['RM_CALIBRATION_RESULTS'], 'w'))\n" % cases)
+
+
+class Reg:
+    """A temp folder registry with one model family `fam`: brief j.py (code) and j.md (the judge's words), CALIBRATED at
+    the brief's hash now. Its model_check runs chk.py, which this class rewrites."""
+
+    KEYS = ("RM_JUDGE_CALIBRATION", "RM_CALIBRATION_ROOT", "RM_REFUSAL_DIR", RC.GENERATING_ENV)
+
+    def __init__(self, brief=("j.py", "j.md")):
+        self.brief = list(brief)
+
+    def __enter__(self):
+        self.was = {k: os.environ.get(k) for k in self.KEYS}
+        self.root = tempfile.mkdtemp(prefix="judge_authority_")
+        self.cal = os.path.join(self.root, "cal")
+        os.makedirs(self.cal)
+        self.put("j.py", "PROMPT = 'v1'\n\n\ndef helper():\n    return 1\n")
+        self.put("j.md", "You are the judge. Refuse a bad claim.\n")
+        self.put("chk.py", verdict_script())
+        row = {"brief": self.brief, "cases": {"gap": "x"}, "planted": PLANTED, "status": "CALIBRATED",
+               "hash": RC.brief_hash(self.brief, self.root), "model_check": [sys.executable, "chk.py"]}
+        with open(os.path.join(self.cal, "fam.json"), "w") as f:
+            json.dump(row, f, indent=1, sort_keys=True)
+        os.environ.update(RM_JUDGE_CALIBRATION=self.cal, RM_CALIBRATION_ROOT=self.root,
+                          RM_REFUSAL_DIR=os.path.join(self.root, "store"))
+        os.environ.pop(RC.GENERATING_ENV, None)
+        return self
+
+    def __exit__(self, *exc):
+        for k, v in self.was.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+        shutil.rmtree(self.root, ignore_errors=True)
+
+    def put(self, name, text):
+        with open(os.path.join(self.root, name), "w") as f:
+            f.write(text)
+
+    def row(self):
+        with open(os.path.join(self.cal, "fam.json")) as f:
+            return json.load(f)
+
+    def bytes(self):
+        with open(os.path.join(self.cal, "fam.json"), "rb") as f:
+            return f.read()
+
+    def launcher(self):
+        calls = []
+
+        def launch(family, key):
+            calls.append((family, key))
+            return 0, "STARTED unit-%d" % len(calls), "unit-%d" % len(calls)
+        launch.calls = calls
+        return launch
+
+
+def t_a_code_edit_near_the_brief_keeps_the_status():
+    with Reg(brief=("j.py",)) as F:
+        check("a fresh row reads CALIBRATED and is not stale",
+              RC.status("fam") == "CALIBRATED" and RC.stale("fam") is False)
+        F.put("j.py", "PROMPT = 'v1'\n\n\ndef helper():\n    return 2   # a code line the judge never reads\n")
+        check("after a code edit the row still reads CALIBRATED", RC.status("fam") == "CALIBRATED", RC.status("fam"))
+        check("the row's refusal still has a consequence (not advisory)", RC.advisory("fam") is False)
+        check("the edit shows as stale (a recalibration is due)", RC.stale("fam") is True)
+
+
+def t_an_edit_of_the_judges_words_queues_a_calibration_and_keeps_the_status():
+    with Reg(brief=("j.md",)) as F:
+        go = F.launcher()
+        r = W.tick(NOW, launcher=go, alive=lambda u: False)
+        check("a row at its brief starts no calibration", go.calls == [] and r["launched"] == [], r)
+        F.put("j.md", "You are the judge. Refuse a bad claim, and say why.\n")
+        key = W.key_of("fam")
+        r = W.tick(NOW + 60, launcher=go, alive=lambda u: False)
+        check("the judge's own words changed: one unit is started for that family at that brief hash",
+              go.calls == [("fam", key)] and r["launched"] == ["fam"], (go.calls, r))
+        check("the row still reads CALIBRATED while the run is out", RC.status("fam") == "CALIBRATED"
+              and RC.advisory("fam") is False)
+        r = W.tick(NOW + 120, launcher=go, alive=lambda u: True)
+        check("a second pass while the unit lives starts no second unit", len(go.calls) == 1, go.calls)
+        r = W.tick(NOW + 60 + W.RETRY_S - 1, launcher=go, alive=lambda u: False)
+        check("a unit that ended with no new status is not started again before the retry gap", len(go.calls) == 1, go.calls)
+        W.tick(NOW + 60 + W.RETRY_S + 1, launcher=go, alive=lambda u: False)
+        check("after the gap it starts one more (try 2)", len(go.calls) == 2, go.calls)
+        W.tick(NOW + 2 * W.RETRY_S + 100, launcher=go, alive=lambda u: False)
+        W.tick(NOW + 3 * W.RETRY_S + 200, launcher=go, alive=lambda u: False)
+        check("never more than TRIES units at one brief hash", len(go.calls) == W.TRIES, go.calls)
+        F.put("j.md", "You are the judge. A third wording.\n")
+        W.tick(NOW + 4 * W.RETRY_S + 300, launcher=go, alive=lambda u: False)
+        check("a new wording starts its own tries", len(go.calls) == W.TRIES + 1, go.calls)
+
+
+def t_a_failed_run_removes_the_status():
+    with Reg(brief=("j.md",)) as F:
+        F.put("j.md", "changed words\n")
+        F.put("chk.py", verdict_script(got_bad="pass"))     # the bad planted case comes out as a pass
+        RC.calibrate(model=("fam",))
+        row = F.row()
+        check("a run that judges a planted case the other way writes FAILED at the current hash",
+              row["status"] == "FAILED" and row["hash"] == RC.brief_hash(["j.md"], F.root), row)
+        check("a FAILED row is advisory", RC.advisory("fam") is True)
+        go = F.launcher()
+        W.tick(NOW, launcher=go, alive=lambda u: False)
+        check("a FAILED row at its current words is not run again (the same words fail the same way)",
+              go.calls == [], go.calls)
+        F.put("j.md", "better words\n")
+        W.tick(NOW + 60, launcher=go, alive=lambda u: False)
+        check("new words on a FAILED row start a calibration", len(go.calls) == 1, go.calls)
+    with Reg(brief=("j.md",)) as F:
+        F.put("j.md", "changed words\n")
+        RC.calibrate(model=("fam",))
+        row = F.row()
+        check("a run that comes out as planted writes CALIBRATED at the current hash",
+              row["status"] == "CALIBRATED" and row["hash"] == RC.brief_hash(["j.md"], F.root)
+              and RC.stale("fam") is False, row)
+
+
+def t_a_run_with_no_verdict_removes_nothing():
+    with Reg(brief=("j.md",)) as F:
+        F.put("j.md", "changed words\n")
+        was = F.row()
+        F.put("chk.py", verdict_script(only_good=True))     # the bad planted case did not run
+        RC.calibrate(model=("fam",))
+        row = F.row()
+        check("a run whose planted case did not run keeps the status and the old hash",
+              row["status"] == "CALIBRATED" and row["hash"] == was["hash"], row)
+        check("it records the attempt", "last_attempt" in row and "b" in str(row["last_attempt"]), row)
+        check("the row still binds", RC.advisory("fam") is False)
+    with Reg(brief=("j.md",)) as F:
+        F.put("j.md", "changed words\n")
+        was = F.row()
+        F.put("chk.py", "raise SystemExit(4)\n")     # the call was refused (a leave line, a dead transport): no cases written
+        RC.calibrate(model=("fam",))
+        row = F.row()
+        check("a model check that exits non-zero with no case results (a refused call) keeps the status",
+              row["status"] == "CALIBRATED" and row["hash"] == was["hash"] and "exited 4" in str(row.get("last_attempt")), row)
+    with Reg(brief=("j.md",)) as F:
+        F.put("j.md", "changed words\n")
+        F.put("chk.py", verdict_script(got_bad="pass") + "raise SystemExit(1)\n")
+        RC.calibrate(model=("fam",))
+        check("a planted case that came out the other way is still FAILED when the check also exits non-zero",
+              F.row()["status"] == "FAILED", F.row())
+
+
+def t_calibrate_never_resets_a_row():
+    with Reg(brief=("j.md",)) as F:
+        F.put("j.md", "changed words\n")
+        before = F.bytes()
+        RC.calibrate(run_free=True)
+        RC.calibrate(run_free=False)
+        check("calibrate over an edited brief writes nothing into the row", F.bytes() == before)
+        row = F.row()
+        check("no UNTESTED, was or reset_at appears", row["status"] == "CALIBRATED"
+              and not {"was", "reset_at"} & set(row), row)
+        import contextlib
+        import io
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = RC.main(["calibrate", "--no-run"])
+        check("calibrate --no-run writes nothing and says the row is stale", rc == 0 and F.bytes() == before
+              and "stale" in buf.getvalue().lower() and "CALIBRATED" in buf.getvalue(), buf.getvalue())
+
+
+def t_a_failed_or_long_untested_family_rings_one_alarm():
+    with Reg(brief=("j.md",)) as F:
+        go = F.launcher()
+        # FAILED rings at once
+        F.put("j.md", "changed words\n")
+        F.put("chk.py", verdict_script(got_bad="pass"))
+        RC.calibrate(model=("fam",))
+        r = W.tick(NOW, launcher=go, alive=lambda u: False)
+        rows = RC.open_alarms()
+        check("a FAILED family rings the one alarm id, subject calibration:fam",
+              len(rows) == 1 and rows[0]["id"] == "REFUSAL_NOTHING_COULD_EVER_PASS"
+              and rows[0]["subject"] == "calibration:fam" and r["rang"] == ["fam"], (rows, r))
+        W.tick(NOW + 600, launcher=go, alive=lambda u: False)
+        rows = RC.open_alarms()
+        check("a repeat pass updates the one row and tells nobody again",
+              len(rows) == 1 and rows[0]["trips"] == 2, rows)
+        # back to CALIBRATED closes it
+        F.put("j.md", "fixed words\n")
+        F.put("chk.py", verdict_script())
+        RC.calibrate(model=("fam",))
+        W.tick(NOW + 1200, launcher=go, alive=lambda u: False)
+        check("the family back to CALIBRATED at its words closes the row", RC.open_alarms() == [], RC.open_alarms())
+    with Reg(brief=("j.md",)) as F:
+        row = F.row()
+        row.update(status="UNTESTED", hash=None)
+        with open(os.path.join(F.cal, "fam.json"), "w") as f:
+            json.dump(row, f)
+        go = F.launcher()
+        W.tick(NOW, launcher=go, alive=lambda u: False)
+        check("UNTESTED under a day rings nothing", RC.open_alarms() == [], RC.open_alarms())
+        W.tick(NOW + DAY + 1, launcher=go, alive=lambda u: False)
+        check("UNTESTED for more than a day rings", [r["subject"] for r in RC.open_alarms()] == ["calibration:fam"],
+              RC.open_alarms())
+    with Reg(brief=("j.md",)) as F:
+        go = F.launcher()
+        F.put("j.md", "changed words\n")
+        W.tick(NOW, launcher=go, alive=lambda u: False)
+        check("a stale row with a run out rings nothing inside the day", RC.open_alarms() == [], RC.open_alarms())
+        W.tick(NOW + DAY + 1, launcher=go, alive=lambda u: False)
+        check("a recalibration unfinished more than a day after the words changed rings",
+              [r["subject"] for r in RC.open_alarms()] == ["calibration:fam"], RC.open_alarms())
+        check("and the row still binds meanwhile", RC.advisory("fam") is False)
+
+
+def t_the_look_rows_name_prompt_text_not_code():
+    reg = RC.load_calibration(os.path.join(REPO, RC.CALIBRATION_REL))["families"]
+    harness = [(fam, e) for fam, r in reg.items() for e in r.get("brief") or [] if e.endswith("_calibration.py")]
+    check("no row's brief names the harness that runs its own cases", not harness, harness)
+    look = ("blind_round", "code_fix", "live_game", "repaired_check", "art", "walk_brief")
+    entries = {fam: [e for e in reg[fam]["brief"] if e.startswith("src/RimMandrake/rimflow/judge_beside.py")]
+               for fam in look}
+    check("each look row names judge_beside.py once, by roots", all(len(v) == 1 and "::" in v[0] for v in entries.values()),
+          entries)
+    for fam in look:
+        entry = entries[fam][0]
+        rel, _, names = entry.partition("::")
+        roots = tuple(n for n in names.split(",") if n)
+        data = open(os.path.join(REPO, rel), "rb").read()
+        got = brief_text.rule_bytes(rel, data, roots)
+        check("%s: the roots (%s) are bound in the file and reach only the judge's words (%d of %d bytes)" % (
+            fam, names, len(got), len(data)), "prepare" not in roots and "look" not in roots and 0 < len(got) < len(data) // 5,
+              (len(got), len(data)))
+
+
+def t_the_watch_unit_calibrates_one_family_and_publishes_its_row():
+    import subprocess
+    import maturation_dispatch as MD
+    reg = "infrastructure/state/judge_calibration"
+    keep = os.environ.get("RM_MATURATION_DISPATCH_DIR")
+    tmp = tempfile.mkdtemp(prefix="judge_authority_unit_")
+    os.environ["RM_MATURATION_DISPATCH_DIR"] = os.path.join(tmp, "state")
+    try:
+        clone = os.path.join(tmp, "clone")
+        os.makedirs(os.path.join(clone, reg))
+        os.makedirs(os.path.join(clone, "src"))
+        with open(os.path.join(clone, "src", "words.md"), "w") as f:
+            f.write("the judge's words\n")
+        with open(os.path.join(clone, reg, "fam.json"), "w") as f:
+            json.dump({"brief": ["src/words.md"], "status": "CALIBRATED", "hash": "old"}, f)
+        calls = []
+
+        def run(argv, cwd=None, **kw):
+            calls.append(list(argv))
+            if "calibrate" in argv:
+                return subprocess.CompletedProcess(argv, 0, "fam CALIBRATED\n", "")
+            if argv[:2] == ["git", "status"]:
+                return subprocess.CompletedProcess(argv, 0, " M %s/fam.json\n M %s/other.json\n" % (reg, reg), "")
+            if argv[0] == "./publish":
+                return subprocess.CompletedProcess(argv, 0, "PUBLISHED abc1234\n", "")
+            if argv[:2] == ["git", "checkout"]:      # another family's row that the clone re-hashed goes back
+                return subprocess.CompletedProcess(argv, 0, "", "")
+            raise AssertionError(argv)
+        key = MD.look_cal_key(RC.load_calibration(os.path.join(clone, reg))["families"], clone, families=("fam",))
+        res = MD.look_cal_worker(["fam"], key, "rm-judge-cal-1", runner=run, take=lambda item: (clone, "made"), watch=True)
+        pub = [a for a in calls if a[0] == "./publish"]
+        check("the watch unit calibrates its one family at the key the watch computed and publishes only that row",
+              res["published"] == "abc1234" and not res["error"] and len(pub) == 1
+              and "%s/fam.json" % reg in pub[0] and "%s/other.json" % reg not in pub[0]
+              and "judge calibration" in pub[0][2] and [a for a in calls if "calibrate" in a][0][-2:] == ["--model", "fam"],
+              (res, calls))
+        check("its result is in the watch's own folder, not the card look's result.json",
+              os.path.isfile(os.path.join(MD.watch_cal_dir(), "fam.json"))
+              and not os.path.isfile(os.path.join(MD.look_cal_dir(), "result.json")))
+        calls.clear()
+        bad = MD.look_cal_worker(["fam"], "fam:0000000000000000", "rm-judge-cal-2", runner=run,
+                                 take=lambda item: (clone, "made"), watch=True)
+        check("a unit asked for another brief hash than its clone reads spends nothing and names itself",
+              bad.get("key_mismatch") and not [a for a in calls if "calibrate" in a or a[0] == "./publish"], (bad, calls))
+        rc, text, unit = MD.look_cal_unit(["fam"], key, runner=lambda argv, **kw: subprocess.CompletedProcess(argv, 0, "", ""),
+                                          now=NOW, watch=True)
+        check("the watch's launcher names its unit rm-judge-cal-<t>", rc == 0 and unit == "rm-judge-cal-%d" % NOW, (rc, text, unit))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+        if keep is None:
+            os.environ.pop("RM_MATURATION_DISPATCH_DIR", None)
+        else:
+            os.environ["RM_MATURATION_DISPATCH_DIR"] = keep
+
+
+def main():
+    for name, fn in sorted(globals().items()):
+        if name.startswith("t_"):
+            print("== " + name)
+            fn()
+    print("%d failure(s)" % len(FAILS))
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

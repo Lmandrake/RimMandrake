@@ -24,19 +24,26 @@
  },
  "hash": "d4a579db7e35e599",
  "last_run": {
-  "at": "2026-11-26T09:02:56Z",
-  "cases": "0 of 11 planted case(s) came out the other way; 1 of 3 pass decided, 5 of 8 refuse decided; 5 answered 'second look', no verdict (row's abstain)",
+  "at": "2026-12-07T17:57:22Z",
+  "cases": "0 of 12 planted case(s) came out the other way; 0 of 4 pass decided, 4 of 8 refuse decided; 8 answered 'second look', no verdict (row's abstain)",
   "exit": 0,
-  "out": "first_pass_RSW_Porg_birdG_5ee3fc2dc2 expect refuse got refuse      band REALLY_BAD, model said really_bad, blocking [['FLYER_BODY_RIP', 0.9], ['FLYER_BODY_RIP', 0.8], ['FLYER_WING_SPECKS', 0.4], ['F_SIZE_JUMP', 0.6], ['FLYER_PART_MISSING', 0.35]]",
+  "out": "first_pass_RM_Vhakk_fb2-r3         expect pass   got second look band WEAK, model said good, blocking [['DEPARTURE_MISSING', 0.2], ['F_NORTH_FACE', 0.1]]",
   "results": [
    {
-    "band": "GOOD",
-    "blocking": [],
+    "band": "WEAK",
+    "blocking": [
+     [
+      "STYLE_CARTOON",
+      0.15
+     ]
+    ],
     "expect": "pass",
-    "got": "pass",
+    "got": "second look",
     "id": "first_pass_RM_Shadefern_B",
     "overall": "good",
-    "unreadable": []
+    "unreadable": [
+     "VARIANTS"
+    ]
    },
    {
     "band": "REALLY_BAD",
@@ -47,27 +54,27 @@
      ],
      [
       "DEPARTURE_MISSING",
-      0.85
+      0.8
      ],
      [
       "STYLE_CARTOON",
-      0.85
+      0.8
      ],
      [
-      "DESC_MISS",
-      0.75
+      "STYLE_OFF",
+      0.6
      ],
      [
       "F_INCONSISTENT",
       0.75
      ],
      [
-      "F_TOPDOWN",
-      0.55
+      "DESC_MISS",
+      0.65
      ],
      [
-      "STYLE_OFF",
-      0.7
+      "F_TOPDOWN",
+      0.6
      ]
     ],
     "expect": "refuse",
@@ -89,23 +96,19 @@
      ],
      [
       "STYLE_OFF",
-      0.6
+      0.8
      ],
      [
       "STYLE_CARTOON",
-      0.45
+      0.55
      ],
      [
       "DEPARTURE_MISSING",
       0.3
      ],
      [
-      "DEPARTURE_MISSING",
-      0.35
-     ],
-     [
       "F_SIZE_JUMP",
-      0.35
+      0.3
      ]
     ],
     "expect": "refuse",
@@ -119,15 +122,19 @@
     "blocking": [
      [
       "STYLE_EARTHLY",
-      0.85
-     ],
-     [
-      "F_INCONSISTENT",
-      0.5
+      0.8
      ],
      [
       "STYLE_OFF",
       0.6
+     ],
+     [
+      "F_INCONSISTENT",
+      0.4
+     ],
+     [
+      "STYLE_CARTOON",
+      0.3
      ]
     ],
     "expect": "refuse",
@@ -141,29 +148,21 @@
     "blocking": [
      [
       "STYLE_OFF",
-      0.7
-     ],
-     [
-      "STYLE_CARTOON",
       0.6
      ],
      [
+      "STYLE_CARTOON",
+      0.45
+     ],
+     [
       "ALPHA_HALO",
-      0.5
-     ],
-     [
-      "F_TOPDOWN",
       0.4
-     ],
-     [
-      "F_INCONSISTENT",
-      0.35
      ]
     ],
     "expect": "refuse",
     "got": "second look",
     "id": "first_pass_RM_Murrin_C",
-    "overall": "really_bad",
+    "overall": "weak",
     "unreadable": []
    },
    {
@@ -185,11 +184,11 @@
     "blocking": [
      [
       "F_SIZE_JUMP",
-      0.5
+      0.4
      ],
      [
       "STYLE_CARTOON",
-      0.2
+      0.15
      ]
     ],
     "expect": "pass",
@@ -202,34 +201,34 @@
     "band": "WEAK",
     "blocking": [
      [
-      "STYLE_EARTHLY",
-      0.5
-     ],
-     [
       "F_SIZE_JUMP",
       0.6
      ],
      [
+      "STYLE_EARTHLY",
+      0.3
+     ],
+     [
       "F_INCONSISTENT",
-      0.25
+      0.2
      ],
      [
       "ALPHA_HALO",
-      0.15
+      0.1
      ]
     ],
     "expect": "refuse",
     "got": "second look",
     "id": "first_pass_RM_Peeper_r2",
-    "overall": "weak",
+    "overall": "good",
     "unreadable": []
    },
    {
     "band": "WEAK",
     "blocking": [
      [
-      "F_INCONSISTENT",
-      0.2
+      "F_NORTH_FACE",
+      0.15
      ]
     ],
     "expect": "refuse",
@@ -239,47 +238,35 @@
     "unreadable": []
    },
    {
-    "band": "REALLY_BAD",
+    "band": "WEAK",
     "blocking": [
      [
-      "FLYER_WING_BAKED",
-      0.8
-     ],
-     [
-      "F_NORTH_FACE",
-      0.65
-     ],
-     [
       "F_INCONSISTENT",
-      0.65
+      0.75
      ],
      [
       "F_SIZE_JUMP",
-      0.55
+      0.6
      ],
      [
-      "STYLE_OFF",
-      0.55
+      "F_NORTH_FACE",
+      0.5
+     ],
+     [
+      "FLYER_WING_BAKED",
+      0.45
      ],
      [
       "STYLE_CARTOON",
       0.4
      ],
      [
-      "FLYER_BODY_RIP",
-      0.5
-     ],
-     [
-      "FLYER_WING_SPECKS",
-      0.5
-     ],
-     [
-      "FLYER_PART_MISSING",
-      0.35
+      "STYLE_OFF",
+      0.45
      ]
     ],
     "expect": "refuse",
-    "got": "refuse",
+    "got": "second look",
     "id": "first_pass_RM_FireHawk_birdA_af2991860e",
     "overall": "really_bad",
     "unreadable": []
@@ -289,22 +276,18 @@
     "blocking": [
      [
       "FLYER_BODY_RIP",
-      0.9
+      0.85
      ],
      [
       "FLYER_BODY_RIP",
-      0.8
-     ],
-     [
-      "FLYER_WING_SPECKS",
-      0.4
+      0.75
      ],
      [
       "F_SIZE_JUMP",
       0.6
      ],
      [
-      "FLYER_PART_MISSING",
+      "FLYER_WING_SPECKS",
       0.35
      ]
     ],
@@ -312,6 +295,24 @@
     "got": "refuse",
     "id": "first_pass_RSW_Porg_birdG_5ee3fc2dc2",
     "overall": "really_bad",
+    "unreadable": []
+   },
+   {
+    "band": "WEAK",
+    "blocking": [
+     [
+      "DEPARTURE_MISSING",
+      0.2
+     ],
+     [
+      "F_NORTH_FACE",
+      0.1
+     ]
+    ],
+    "expect": "pass",
+    "got": "second look",
+    "id": "first_pass_RM_Vhakk_fb2-r3",
+    "overall": "good",
     "unreadable": []
    }
   ]
@@ -373,7 +374,7 @@
   }
  ],
  "reset_at": "2026-12-07T10:27:05Z",
- "status": "UNTESTED",
+ "status": "CALIBRATED",
  "timeout_s": 8400,
  "was": "UNTESTED"
 }

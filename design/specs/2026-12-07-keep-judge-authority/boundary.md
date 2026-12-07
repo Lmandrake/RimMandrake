@@ -1,0 +1,82 @@
+# BOUNDARY: a judge keeps the authority its last calibration earned; a file edit near it does not switch it off
+
+Code: the calibration part of `src/RimMandrake/rimflow/refusal_contract.py` (`status`, `stale`, `calibrate`) and the
+watch `src/RimMandrake/rimflow/judge_calibration_watch.py` (called from the tick, `maturation_dispatch.py`). Tests:
+`src/RimMandrake/rimflow/selftest_judge_authority.py`, one `t_` test per promise, with the promise's name.
+Item: `RIMMANDRAKE_KEEP_JUDGE_AUTHORITY_WHEN_A_NEARBY_FILE_CHANGES`. Conductor's order, 2026-12-07.
+Replaces the rule of `design/specs/2026-11-30-judge-calibration-folder/boundary.md` and of the README of
+`infrastructure/state/judge_calibration/` that said an edited brief makes its row read UNTESTED at once.
+
+Why (measured 2026-12-07 9:45 AM PST): 12 of 18 judge rows read UNTESTED, so twelve judges refused into the air
+(`refusal_contract.advisory`). A row's `brief` listed whole code files (`coverage_judge.py`, `judge_beside.py::prepare,look`,
+`dispatcher_schedule.json`, role files). Those change on most days, and each change reset the row. Eleven rows were reset
+today; ten had last run with every planted case as planted. Hand recalibrations of 2026-12-05 were lost in two days. Only
+the tick recalibrated, and only `blind_round` and `code_fix`. Nothing rang when a family fell to UNTESTED. The user,
+6:33 AM PST 2026-12-07: "If there are checks for hashes and fingerprints based on guiding documents, they may fail (and we
+shouldn't be doing things like that anyway)."
+
+Offline simulation: no. The status reader and the watch are small deterministic code. The tests run the real code on a temp
+registry, a temp brief file and a fake launcher.
+
+## ACCEPTS
+
+- A registry row with a recorded `status` (a model_check family, or a free_check row in a single-file registry), the
+  `hash` of its `brief` at the run that earned the status, and the `brief` list that names the judge's own words.
+- A brief entry `path::root,root` (brief_text.py): a prompt file whole, or the module-level statements that the roots reach.
+
+## DOES NOT SURVIVE (not promised)
+
+- A change to the judge's inputs that the brief list does not name (the room builder, the packet fields, the model flag
+  outside the launch spec). It keeps the status and starts no run. Name such code as a root when it is the judge's words.
+- A recalibration unit killed by a system failure. It spends no try (its key stays at the same tries); the day-long alarm
+  rings if the row stays unfinished.
+
+## PROMISES (each one is owed a check of the same name)
+
+- **a-code-edit-near-the-brief-keeps-the-status.** A row that reads CALIBRATED still reads CALIBRATED after an edit of a
+  code file that its old brief list named. Danger guarded: the 2026-12-07 loss of ten earned statuses to file edits that no
+  model reads.
+- **an-edit-of-the-judges-words-queues-a-calibration-and-keeps-the-status.** After an edit of the text the judge reads, the
+  row still reads CALIBRATED (`stale` reads True), and the watch starts one calibration unit for that family at that brief
+  hash, with no hand. A second watch pass at the same hash, while the unit lives or after its tries, starts no second unit.
+  Danger: a paid run per tick, and a judge that never earns its status back.
+- **a-failed-run-removes-the-status.** `calibrate --model <family>` that ends FAILED writes FAILED and the brief hash it ran
+  at; `advisory` then reads True. A FAILED row is not run again at the same hash (the same words fail the same way).
+- **a-run-with-no-verdict-removes-nothing.** A run that ends UNTESTED (a planted case did not run, a transport fault) on a
+  row that read CALIBRATED or FAILED keeps that status and hash, and records the attempt in `last_attempt`. Danger: a
+  network fault or a kill taking a judge off that earned its status.
+- **calibrate-never-resets-a-row.** `calibrate` (any form) writes no `UNTESTED`, `was` or `reset_at` for a row because its
+  brief hash moved. `calibrate --no-run` writes nothing and prints `stale` for such a row.
+- **a-failed-or-long-untested-family-rings-one-alarm.** A family that reads FAILED, or UNTESTED for more than a day, or whose
+  recalibration is unfinished more than a day after its words changed, raises the alarm `REFUSAL_NOTHING_COULD_EVER_PASS`
+  (the fixed id; one row per family, subject `calibration:<family>`). A repeat updates the row and tells nobody again. A
+  family back to CALIBRATED at its current brief closes the row. Danger: twelve judges refusing into the air for days with
+  nobody told.
+- **the-look-rows-name-prompt-text-not-code.** No row's `brief` names the harness that runs its own cases
+  (`*_calibration.py`, `look_judge_calibration.py`); the six look rows name `judge_beside.py` by the roots that hold the
+  judge's words (`JUDGE_INSTRUCTIONS`, the lane-2 text, `judge_launch_spec`), not `prepare,look`.
+
+- **the-watch-unit-calibrates-one-family-and-publishes-its-row.** The unit the watch starts (`maturation_dispatch.py
+  look-cal <family> --watch`, `look_cal_worker(..., watch=True)`) checks that its clone's brief hash for that family is the
+  key the watch computed (else it spends nothing), runs `calibrate --model <family>`, publishes only that family's row, and
+  writes its result under the watch's own folder, never the card look's `result.json`.
+
+## BRIEFS NARROWED (2026-12-07; the danger each choice guards: a recalibration paid for an edit no model reads)
+
+- The six look rows: `judge_beside.py::JUDGE_INSTRUCTIONS,LANE2_PREFIX,LANE2_SUFFIX,judge_launch_spec`. The lane-2 words moved
+  from the body of `look` into the two constants, byte for byte. The harness files (`look_judge_calibration.py`,
+  `art_walk_look_calibration.py`) left every brief. Not read any more: the room builder, the packet fields, the prompt
+  glue inside `look`.
+- `coverage_judge`: the prompt constants of `coverage_judge.py`, the two designer role files and `bar_rule.py::RULE_TEXT`.
+  Not read any more: the glue text inside its prompt functions.
+- `scene_look_judge_brief`: the brief, the prompt constants of `judge_cli.py` and `modcheck/judge.py`.
+- `findings_judge_stop`, `operations_alarm_stop`, `rm_judge_stop`: the prompt files only. `dispatcher_schedule.json` and
+  `stop_rule_calibration.py` left. Not read any more: a model change in `dispatcher_schedule.json` alone.
+- A row that was CALIBRATED at its old brief (blind_round, code_fix) kept that status and took the narrowed hash, because its
+  old hash matched the files at origin/main and the words did not change (`narrowed` in the row).
+
+## LIMITS
+
+- A family is recalibrated at most `TRIES` (2) times per brief hash, at least `RETRY_S` (6 h) apart. Danger: a calibration
+  that cannot end, paid again each tick. Evidence: the look judges' `LOOK_CAL_TRIES` of 2 (2026-12-06).
+- The alarm line is 1 day (`ALARM_AFTER_S`), the user's decision of the Conductor's order (2026-12-07).

@@ -40,8 +40,10 @@ answers a repeat (same item, clause, criterion hash, evidence content and sha) f
                                     [--second-read R]   classify a criteria change {clause: text}; exit 1 if refused
     python3 src/RimMandrake/rimflow/refusal_contract.py calibrate [--no-run | --model <family>]   the judge calibration
                                     registry (infrastructure/state/judge_calibration/, one file per family; a
-                                    free_check family's status is generated where read, never committed): an edited brief resets to
-                                    UNTESTED (a .py docstring or comment is not brief text: brief_text.py),
+                                    free_check family's status is generated where read, never committed): an edited brief resets nothing
+                                    (the row keeps the status its last run earned and reads `stale`; the tick's watch,
+                                    judge_calibration_watch.py, starts the new run; a .py docstring or comment is not
+                                    brief text: brief_text.py),
                                     free deterministic checks run (--model runs a family's model_check, which
                                     spends); a check must show every planted case ran and came out as planted, both
                                     ways (a row's `tolerate` and `abstain`, each set by a named ruling, bend this:
@@ -785,16 +787,25 @@ def free_status(family, row, run=True, root=None):
 
 
 def status(family):
-    """-> the family's calibration status now: a generated row's status from its free check (cached), else its recorded
-    status if its brief is unchanged since, else UNTESTED."""
+    """-> the family's calibration status now: a generated row's status from its free check (cached), else the status
+    that its last calibration earned, else UNTESTED. An edit of a file near the brief does not move it
+    (design/specs/2026-12-07-keep-judge-authority/boundary.md): `stale` says that a new run is due, and only a run that ends
+    FAILED removes a status."""
     row = load_calibration()["families"].get(family)
     if generated(row):
         return free_status(family, row)[0]
     if not isinstance(row, dict) or row.get("status") not in CAL_STATUS:
         return "UNTESTED"
-    if row.get("hash") != brief_hash(row.get("brief") or [], calibration_root()):
-        return "UNTESTED"
     return row["status"]
+
+
+def stale(family, row=None):
+    """-> True when a recorded row's brief has changed since the run that earned its status (a calibration is due), False
+    when it has not, None for a generated row (its status is made where it is read) or a family with no row."""
+    row = row if row is not None else load_calibration()["families"].get(family)
+    if not isinstance(row, dict) or generated(row):
+        return None
+    return row.get("hash") != brief_hash(row.get("brief") or [], calibration_root())
 
 
 def advisory(family):
@@ -889,9 +900,11 @@ def judge_row(row, results):
 
 # budget: danger=a calibration check that never ends holds the calibration; never reached in the 14 days to 2026-11-24; no
 # budget: record of its run
-def run_check(cmd, root, row, timeout=600, family=None):
+def run_check(cmd, root, row, timeout=600, family=None, model=False):
     """Run one calibration check with RESULTS_ENV set; judge its results by the registry row. -> (status, last_run).
-    The check's process carries GENERATING_ENV with its family added (free_status reads it)."""
+    The check's process carries GENERATING_ENV with its family added (free_status reads it). model: a paid check; one that
+    exits non-zero and wrote no case results (a call refused by a leave line, a dead transport, a kill) gave no verdict, so it
+    reads UNTESTED and not FAILED: only a planted case that came out the other way is FAILED (boundary keep-judge-authority)."""
     import subprocess
     import tempfile
     env = dict(os.environ)
@@ -910,7 +923,14 @@ def run_check(cmd, root, row, timeout=600, family=None):
                 results = json.load(f)
         except (OSError, ValueError):
             results = None
-    if code != 0:
+    cases = isinstance(results, dict) and isinstance(results.get("cases"), list) and results["cases"]
+    if code != 0 and model and not cases:
+        st, why = "UNTESTED", "no verdict: the check exited %s and wrote no case results" % code
+    elif code != 0 and model:
+        st, why = judge_row(row, results)
+        why = "exit %s; %s" % (code, why)
+        st = "FAILED" if st == "FAILED" else "UNTESTED"
+    elif code != 0:
         st, why = "FAILED", "exit %s" % code
     else:
         st, why = judge_row(row, results)
@@ -921,9 +941,11 @@ def run_check(cmd, root, row, timeout=600, family=None):
 
 
 def calibrate(path=None, root=None, run_free=True, now=None, model=()):
-    """Re-read every row: an edited brief resets to UNTESTED; a row with a `free_check` command (deterministic, no
-    model) is run; a family named in `model` has its `model_check` run (it spends: never by default). A check sets
-    its status by judge_cases over the case results it writes to $RM_CALIBRATION_RESULTS, at the current hash.
+    """Re-read every row: a row with a `free_check` command (deterministic, no model) is run; a family named in `model`
+    has its `model_check` run (it spends: never by default). A check sets its status by judge_cases over the case results
+    it writes to $RM_CALIBRATION_RESULTS, at the current hash. An edited brief resets nothing: the row keeps the status
+    that its last run earned (`stale` says a run is due); a run ending FAILED replaces it, a run ending UNTESTED over a
+    CALIBRATED or FAILED row is only recorded as `last_attempt`.
     A single-file registry is written back whole. A folder registry writes only the file of a family whose row changed;
     a generated row (free_check, no recorded status) is run into its cache and shown, never written into its file.
     With run_free False and no model it only reports: nothing is written (`calibrate --no-run`)."""
@@ -942,13 +964,15 @@ def calibrate(path=None, root=None, run_free=True, now=None, model=()):
             st, last = free_status(fam, row, run=run_free, root=root)
             row.update(status=st, last_run=last)     # shown, not written
             continue
-        h = brief_hash(row.get("brief") or [], root)
-        if row.get("hash") != h:
-            row.update(status="UNTESTED", was=row.get("status"), hash=h, reset_at=at)
         cmd = row.get("model_check") if fam in model else row.get("free_check") if run_free else None
         if cmd:
-            row["status"], row["last_run"] = run_check(cmd, root, row, timeout=int(row.get("timeout_s") or 600))
-            row["last_run"]["at"] = at
+            st, last = run_check(cmd, root, row, timeout=int(row.get("timeout_s") or 600), model=fam in model)
+            last["at"] = at
+            if st == "UNTESTED" and row.get("status") in ("CALIBRATED", "FAILED"):
+                row["last_attempt"] = last      # a run that gave no verdict removes nothing (boundary: a-run-with-no-verdict)
+            else:
+                row.update(status=st, last_run=last, hash=brief_hash(row.get("brief") or [], root))
+                row.pop("last_attempt", None)
     if not (run_free or model):
         return reg
     if not folder:
@@ -1188,7 +1212,9 @@ def main(argv=None):
         reg = calibrate(run_free="--no-run" not in argv and not model, model=model)
         for fam, row in sorted(reg["families"].items()):
             lr = row.get("last_run") or {}
-            print("%-24s %-10s %s" % (fam, row.get("status", "UNTESTED"), lr.get("cases") or lr.get("out", "")))
+            late = " (stale: its brief changed since this run; a calibration is due)" if row.get("hash") and stale(
+                fam, row) and row.get("status") in ("CALIBRATED", "FAILED") else ""
+            print("%-24s %-10s %s%s" % (fam, row.get("status", "UNTESTED"), lr.get("cases") or lr.get("out", ""), late))
         try:
             import coverage_judge
             for f in coverage_judge.unproven_signatures(calibration_root()):

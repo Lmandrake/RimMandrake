@@ -203,7 +203,7 @@ These rules apply in every session, whatever the work.
 - `--owner-said` records the user's words as the user typed them, a question included.
 - The user's five acts, the user's holds, the user's OWNER bridge hold and `./pipe` stops still bind. No helper gains this.
 - **A refusal carries its path to pass.** Before you write or run a judge or a gate, read `design/RimMandrake/standing_rulings.md` §A refusal carries its path to pass.
-- Only a refusal from a CALIBRATED briefᴸ sends work back.
+- Only a refusal from a CALIBRATED briefᴸ sends work back. A brief keeps the status that its last calibration earned. A file edit near the brief removes nothing; only an edit of the judge's own words starts a new calibration, by a program, and only a FAILED result removes the status.
 - Full text: `design/RimMandrake/standing_rulings.md` §A fault of form is repaired where it is found.
 
 ### No limit without the danger it guards

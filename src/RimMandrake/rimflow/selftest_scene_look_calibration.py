@@ -92,7 +92,8 @@ def main():
           and {c["expect"] for c in SL.planted()} == {"pass", "refuse"}, row.get("planted"))
     check("the row's brief files include the judge's two prompts' homes",
           {"design/RimMandrake/scene_look_judge_brief.md", "src/RimMandrake/Utils/northstar_driver/judge_cli.py",
-           "src/RimMandrake/Utils/modcheck/judge.py"} <= set(row.get("brief") or []), row.get("brief"))
+           "src/RimMandrake/Utils/modcheck/judge.py"} <= {e.partition("::")[0] for e in row.get("brief") or []},
+          row.get("brief"))   # an entry may name its prompt constants (path::ROOT), boundary keep-judge-authority
     check("both crops are in the corpus on their pins", all(SL.image_problem(n) is None for n in SL.PINS),
           [SL.image_problem(n) for n in SL.PINS])
 

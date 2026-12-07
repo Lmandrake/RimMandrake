@@ -2294,10 +2294,11 @@ def submit_main():
            % (s.get("counted"), item_counts().get("refused"), n_before, len(rows_in_store())))
         ok("NOT COUNTED" in said(r), "and the run says so: %r" % said(r))
         write_cal()
-        # a brief whose files moved since it was calibrated is UNTESTED again, by the hash alone
+        # a brief whose files moved since it was calibrated keeps the status its last run earned (boundary
+        # design/specs/2026-12-07-keep-judge-authority/boundary.md); `stale` says a calibration is due
         write_cal(status="CALIBRATED", hash_="0" * 16)
-        ok(RC.status(FAM) == "UNTESTED", "an edited brief is UNTESTED until it is calibrated again (%s)"
-           % RC.status(FAM))
+        ok(RC.status(FAM) == "CALIBRATED" and RC.stale(FAM) is True,
+           "an edited brief keeps its earned status and reads stale (%s, stale %s)" % (RC.status(FAM), RC.stale(FAM)))
         write_cal()
 
         # ---- F: a malformed verdict (a gate bug) is stored as malformed, counted against nothing, and exits 3 ---

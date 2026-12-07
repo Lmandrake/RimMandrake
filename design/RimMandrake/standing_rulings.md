@@ -2318,8 +2318,19 @@ swift action: repair the criterion, then rejudge the item at once.
     user's own review). A change to an owner
     bar is a card for the user, or the Conductor's recorded act (§Only five acts stay his). The Conductor's act for a
     looser bar names `lost:` and `undo:`.
-- **Only a CALIBRATED brief's refusal has a consequence** (`infrastructure/state/judge_calibration.json`). An edit to a
-  brief resets it to UNTESTED. An UNTESTED brief's refusal is stored and shown only.
+- **Only a CALIBRATED brief's refusal has a consequence** (`infrastructure/state/judge_calibration/`, one file per
+  family). A brief keeps the status that its last calibration earned. An edit of a file near the brief (code, a
+  harness, a schedule file) removes nothing. Each row's `brief` names only the text that the judge reads (a prompt
+  file, or the prompt constants of a code file by `path.py::ROOT,ROOT`). After an edit of that text, the row reads
+  `stale`, and the program `judge_calibration_watch.py` (called by the tick) starts one calibration unit for that
+  family, with no hand; the earlier status stands until that run ends. Only a run that ends FAILED removes the status.
+  A run that ends with no verdict (a refused call, a kill) removes nothing. A family that reads FAILED, UNTESTED for
+  more than a day, or stale with no finished run for more than a day rings the one alarm
+  `REFUSAL_NOTHING_COULD_EVER_PASS` (subject `calibration:<family>`). An UNTESTED brief's refusal is stored and shown only.
+  Conductor's ruling change of 2026-12-07 (measured that day: twelve of eighteen rows read UNTESTED because a file edit
+  near the brief reset them; the user's words, 6:33 AM PST 2026-12-07: "If there are checks for hashes and fingerprints
+  based on guiding documents, they may fail (and we shouldn't be doing things like that anyway)."). Page:
+  `design/specs/2026-12-07-keep-judge-authority/boundary.md`.
 - **Loops stop.** A family is one judge brief or one gate's set of clauses.
   - The third refusal of one clause triggers repair. The third refusal also raises the alarm
     `REFUSAL_NOTHING_COULD_EVER_PASS` to the Conductor.
