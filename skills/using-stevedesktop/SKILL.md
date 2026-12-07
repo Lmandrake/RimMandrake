@@ -1,0 +1,66 @@
+---
+name: using-stevedesktop
+description: "Use before ANY act on SteveDesktop (the second machine; games Steve1 and Steve2) that is not a plain test-lane submit: before you move, grow, shrink, mount, delete, relocate or 'free room for' anything there (a clone, the pool, store.git, a check tree, rm.vhdx, a folder on C: or D:), before you answer a disk, room, pool or 'SHORT' alarm of SteveDesktop (rm-pool-room, rm-ssd-check, LIVE_RESTORE_RM_POOL_ROOM), before you run a command there over ssh, and whenever a plan says 'put it on D:, it has 9 TB free'. Covers the two disks and why D: is forbidden for work, the owner's order that was broken once and undone, where room is found instead, what is Steve's and never ours to delete, and the ssh doors."
+---
+
+# Using SteveDesktop
+
+The full reference is `infrastructure/stevedesktop/RUNBOOK.md`. Read its section "~/rm lives on its own disk on the NVMe"
+before any act on a disk there. This skill holds the laws that an agent breaks when it has not read that section.
+
+## The law of the two disks
+
+SteveDesktop has one fast disk and one slow disk.
+
+| disk | what it is | room | what lives there |
+|---|---|---|---|
+| `C:` | the only NVMe (931 GB) | nearly full, with Steve's own files | `C:\WSL\rmssd\rm.vhdx`: an 80 GiB fixed disk, mounted in WSL at `~/rm` |
+| `D:` | a 14 TB SATA hard disk | thousands of GB free | the WSL root volume (`D:\WSL\Ubuntu\ext4.vhdx`), the games' instance folders, backups |
+
+- **Nothing that work reads or writes all the time goes to `D:`, to `/` or to `Z:`.** This includes every clone, the
+  run-clone pool (`~/rm/runs/clones`), `store.git`, `mirror.git` and `rm.vhdx` itself. The free room on `D:` is not an
+  answer to a shortage of room.
+- The reason is speed. Git on the hard disk is many times slower. Every pool clone reads `store.git` through its
+  alternates, so one slow tree slows every run on the machine. A 4.7 GB tree write measured 121 s on the hard disk and
+  24 s on the NVMe.
+- The clones once sat on the hard disk. The owner called it "Uselessly Slow", ordered them to the NVMe (2026-11-25),
+  and a later move of the pool off the NVMe had to be undone. Items:
+  `RIMMANDRAKE_MOVE_STEVEDESKTOP_CLONES_TO_SSD_LINUX_DRIVE_SITS_ON_HARD_DISK`,
+  `RIMMANDRAKE_RETURN_STEVEDESKTOP_POOL_TO_NVME_HE_MOVED_IT_THERE`.
+- `df -h /` inside WSL shows about 900 GB free. That is the hard disk. It is not room for work.
+- Check where a path is: `findmnt -T <path>` names the `rmssd` disk for everything under `~/rm`.
+
+## A shortage of room is solved on the work disk
+
+When `rm-pool-room` reads SHORT, or a clone is refused:
+
+1. Read the reading: `~/.local/state/rm-ssd/pool_room.json` (free GB, each clone and its size, how many runs fit).
+2. Look for dead weight on the work disk first:
+   - a clone in `~/rm/runs/clones` whose item is closed or whose run ended days ago;
+   - a folder in `~/rm/scratch` of a run that failed to launch;
+   - a second kept check tree (`rm-treecheck-kept-1`, `rm-treecheck-text`): the machine keeps one;
+   - `store.git` that wants a repack (`git -C ~/rm/store.git repack -a -d --keep-unreachable`).
+3. Remove dead weight through the tool that owns it (the scratch reaper, the clone return). These tools bundle
+   unlanded work first. Do not `rm -rf` a clone.
+4. If the disk is still short, read `design/specs/2026-12-02-stevedesktop-work-disk-room/plan.md`. It measured that ten
+   full clones do not fit on this NVMe. The two ways out are the owner's: a second NVMe disk (a money spend), or a lift
+   of his order for one named tree. Bring him that, with the measurement. Do not choose `D:` for him.
+
+Never delete or re-seed `store.git` without a `git repack -a -d` in each borrower first (the RUNBOOK says why).
+
+## What is Steve's
+
+`C:` is full of Steve's own files (his OneDrive, his old RimWorld saves). None of that is ours to delete, move or
+compress. Ours on `C:` is only `C:\WSL\rmssd\` and `C:\SteveDesktop\`. The check `verify` fails under 20 GB free on
+`C:`, so do not grow `rm.vhdx` into the last margin.
+
+## Reaching the machine
+
+- `ssh stevedesktop-wsl '<command>'` lands in WSL (bash). Use this door for Linux commands.
+- `ssh stevedesktop '<command>'` lands in Windows PowerShell. Linux commands fail there, and nested quotes break. To run
+  several Linux lines through this door, send them on stdin:
+  `printf '%s\n' 'cmd one' 'cmd two' | ssh stevedesktop 'wsl -e bash -l -s'`.
+- The SSH session has no Windows administrator right. The RUNBOOK names the one elevated route.
+- An unmount of `~/rm`, a `wsl --shutdown` or a reboot ends every run on the machine. Read
+  `detached_helper.py status` there first, and act only when no run holds the machine.
+- Test work goes through the test lane (`testq submit`), not through a hand at ssh.

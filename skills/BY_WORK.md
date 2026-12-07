@@ -106,6 +106,10 @@ to pass relevant debug skills to the subagents we assign to do related work, yes
   skill also says how to stand windows down and up. An account switch closes every Claude window. The switch
   relaunches only the Fleet (the windows that `~/.claude-accounts/machine.json` names).
 
+## SteveDesktop (the second machine)
+- `skills/using-stevedesktop/SKILL.md`: the two disks and why nothing of the work goes to `D:`, where room is found
+  instead, what is Steve's, and the ssh doors. Read it before any act on a disk there.
+
 ## Measuring large files
 - `~/dev/MandrakeWorkflows/skills/measuring-large-artifacts/SKILL.md`: get numbers from files that are too big to
   read.
@@ -169,3 +173,4 @@ read the skill by path only.
 | `rimworld-xenotypes` | no |
 | `telemetry` | no |
 | `using-rimflow` | yes |
+| `using-stevedesktop` | yes |
