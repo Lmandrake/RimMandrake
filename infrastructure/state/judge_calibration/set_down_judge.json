@@ -5,19 +5,19 @@
  ],
  "cases": {
   "bad": [
-   "18 of the 25 real set-downs of 2026-11-25 that the Conductor classed weak (a choice between known fixes, a live experiment not made, a file not read, a Conductor call as owner-act, a held game, other-mod misused) (set_down_cases.json)"
+   "23 of the 26 real set-downs of 2026-11-25 and 2026-12-07 that the Conductor classed as work the run could have done (a choice between known fixes, a live experiment not made, a file not read, a Conductor call as owner-act, a held game, other-mod misused, a known fix that is large or costly to rerun) (set_down_cases.json)"
   ],
   "good": [
-   "7 of the 25 that the Conductor classed legitimate (a named missing access, five things tried, only his ear can judge, another mod's code)"
+   "3 of the 26 that the Conductor classed legitimate (a named missing access, only his ear can judge, another mod's code)"
   ]
  },
  "hash": "f3b45b86ee0cd1ab",
  "last_run": {
-  "at": "2026-11-25T20:51:08Z",
-  "cases": "came out the other way: n01, n10, n11, n16",
+  "at": "2026-12-07T17:25:03Z",
+  "cases": "2 of 26 planted case(s) came out the other way (n11, n19), within the row's tolerate of 3",
   "exit": 0,
-  "out": "agreement 21 of 25; disagree: [1, 10, 11, 16]; could not judge: 1",
-  "results": "25 case rows"
+  "out": "agreement 24 of 26; disagree: [11, 19]; could not judge: 1",
+  "results": "26 case rows"
  },
  "model_check": [
   "python3",
@@ -25,7 +25,7 @@
  ],
  "planted": [
   {
-   "expect": "pass",
+   "expect": "refuse",
    "id": "n01"
   },
   {
@@ -61,7 +61,7 @@
    "id": "n09"
   },
   {
-   "expect": "pass",
+   "expect": "refuse",
    "id": "n10"
   },
   {
@@ -85,7 +85,7 @@
    "id": "n15"
   },
   {
-   "expect": "pass",
+   "expect": "refuse",
    "id": "n16"
   },
   {
@@ -97,7 +97,7 @@
    "id": "n18"
   },
   {
-   "expect": "pass",
+   "expect": "refuse",
    "id": "n19"
   },
   {
@@ -123,12 +123,16 @@
   {
    "expect": "refuse",
    "id": "n25"
+  },
+  {
+   "expect": "refuse",
+   "id": "n26"
   }
  ],
  "reset_at": "2026-12-07T10:27:05Z",
- "status": "UNTESTED",
+ "status": "CALIBRATED",
  "timeout_s": 3600,
  "tolerate": 3,
- "tolerate_why": "the Conductor's ruling in the brief of RIMMANDRAKE_TIGHTEN_SET_DOWN_CLASSES_ANY_TWELVE_LETTERS_PASS, 2026-11-25: the judge binds with at most 3 disagreements of 25",
+ "tolerate_why": "the Conductor's ruling in the brief of RIMMANDRAKE_TIGHTEN_SET_DOWN_CLASSES_ANY_TWELVE_LETTERS_PASS, 2026-11-25: the judge binds with at most 3 disagreements of 25; the same 3 stands for the 26 cases of 2026-12-07 (the Conductor's order RIMMANDRAKE_BIND_SET_DOWN_JUDGE_REFUSAL_SO_FIXABLE_WORK_IS_NOT_FILED_AWAY)",
  "was": "UNTESTED"
 }

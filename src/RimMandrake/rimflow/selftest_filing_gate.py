@@ -828,8 +828,45 @@ def t_the_judge_binds_only_when_calibrated():
     check("tolerate 3: four other ways are FAILED", RC.judge_cases(planted, res, tolerate=3)[0] == "FAILED")
     reg = RC.load_calibration(os.path.join(REPO, RC.CALIBRATION_REL))
     row = reg["families"].get("set_down_judge") or {}
-    check("the registry row: 25 planted, tolerate 3, a model check", len(row.get("planted") or []) == 25 and
-          row.get("tolerate") == 3 and row.get("model_check"), row.get("tolerate"))
+    want = sorted((("n%02d" % n), c["label"]) for n, c in REAL.items())
+    have = sorted((c["id"], c["expect"]) for c in row.get("planted") or [])
+    check("the registry row plants every case of set_down_cases.json with its label, tolerate 3, a model check",
+          have == want and row.get("tolerate") == 3 and row.get("model_check"), [x for x in have if x not in want])
+    _the_flowworks_set_down_of_2026_12_07_is_refused_when_the_judge_binds()
+    import set_down_calibration as SC
+    calls, real_judge, real_table = [], SC.SJ.judge, SC.TABLE
+    SC.SJ.judge = lambda *a, **k: calls.append(a) or {"verdict": "PASS"}
+    SC.TABLE = os.path.join(TMP, "help_table.md")
+    try:
+        ok = SC.main(["--help"]) == 0 and not calls and not os.path.exists(SC.TABLE)
+    finally:
+        SC.SJ.judge, SC.TABLE = real_judge, real_table
+    check("--help prints the usage and runs no judge call and writes no table", ok, calls)
+
+
+def _the_flowworks_set_down_of_2026_12_07_is_refused_when_the_judge_binds():
+    """Case 26: the judge refused it rightly and did not bind, so FlowWorks went back to offline build."""
+    refused = lambda sd, earlier: {"verdict": "REFUSED", "requirement": "fix-unknown", "missing": (
+        "The cause is not unknown: the set-down states it (each proof reads constants instead of the map)."), "next_act": (
+        "Rewrite the five proofs, test first, to read the staged map, then rerun the visit rows.")}
+    out, states = {}, {}
+    for binds in (False, True):
+        st = states[binds] = scratch("flowworks_%s" % binds)
+        out[binds] = FG.at_door("file", REAL[26]["id"], REAL[26]["title"], "task", unit=UNIT, owner=False, program="",
+                                not_now=real(26), did_it=None, not_worth_it=None, state_dir=st,
+                                facts_fn=lambda: (LIVE, lambda m: m == "FlowWorks"), look_sha=lambda s: {},
+                                now="2026-12-07T11:51:11Z", judge_fn=refused, binds=lambda b=binds: b)
+    check("shadow: the FlowWorks set-down is filed", out[False].go and out[False].record["judge"]["binds"] is False, out[False])
+    d = out[True]
+    check("calibrated: refused at the door, exit 6", not d.go and d.rc == 6, d)
+    check("calibrated: the refusal tells the run to fix it, names what is missing and the next act, and the way out",
+          FG.FIXER in d.text and "each proof reads constants" in d.text and "Next: Rewrite the five proofs" in d.text
+          and "--did-it" in d.text, d.text)
+    check("calibrated: the refusal is recorded, so the run must resolve it before it ends",
+          [r["id"] for r in lines_of(states[True])] == [REAL[26]["id"]], lines_of(states[True]))
+    src = open(os.path.join(HERE, "cli.py"), encoding="utf-8").read()
+    check("the real door passes the judge and its calibration to the gate",
+          "judge_fn=_set_down_judge(), binds=_set_down_binds" in src)
 
 
 def t_the_judge_is_told_no_spend():

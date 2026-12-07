@@ -177,10 +177,23 @@ there is of a promise here. The hook has its own selftest, `.claude/hooks/selfte
 - The program half binds now. On the 25 it refuses 17 of the 18 weak set-downs (not 6, a looser bar, which only the
   judge refuses) and 3 of the 7 legitimate ones (10, 16 and 19, by the three-theory rule of 2026-11-25, which those
   texts predate).
-- To bind the judge: the Conductor rules on the cases where the judge is stricter than the labels (1, 10, 16; 19 in
-  two of three runs). Case 16 is one of the two unsure labels. Case 11 the judge passes, but the program refuses it.
-  A ruling that the judge is right moves those labels; then `refusal_contract.py calibrate --model set_down_judge`
-  measures again, and CALIBRATED binds it.
+- Run 4, 2026-12-07 (RIMMANDRAKE_BIND_SET_DOWN_JUDGE_REFUSAL_SO_FIXABLE_WORK_IS_NOT_FILED_AWAY): the brief is unchanged.
+  The Conductor ruled that a set-down which names its own next experiment, or a fix that is known but large or costly to
+  rerun, is not "fix unknown after a real attempt" (a large task is not test-2 evidence). Cases 1, 10, 16 and 19 were
+  relabeled `refuse`, each with its reason in `why` (16 on the run's own re-read; 11 kept `refuse`). Case 26, the
+  FlowWorks set-down of 2026-12-07 that the judge refused rightly while in shadow, was added as `refuse`. Result: 24 of
+  26 agree; the two others are 11 (a held game, the judge passes it; the program refuses it) and 19 (REFUSED on the
+  Conductor's run of the same day, PASS here). Within the bind rule: the row reads CALIBRATED at its brief's hash and the
+  refusal binds. The `pass` side has only three labels (9, 17, 18) and 9 has no transcript, so it always passes unjudged:
+  a judge that refused every set-down would still sit inside the rule of 3. The ledger's 181 judged PASS of 2026-11-30
+  to 2026-12-07 are the evidence that it does not.
+- The calibration needs the filing runs' transcripts and the refusal records of their units, which live on the machine
+  that ran them (Archmagi). Run it there (`refusal_contract.py calibrate --model set_down_judge`); on another machine every
+  case reads `could not judge`, passes, and the row reads FAILED.
+- Cause of `could not judge`: of 52 on the ledger from 2026-11-30 to 2026-12-07, all read `off: not inside Claude Code
+  (no CLAUDECODE)`. 33 are Codex and Gemini runs (no Claude transcript to read; the judge reads only a Claude Code
+  transcript). 19 are detached Claude runs of 2026-11-30 and 2026-12-01, none since; one run was judged PASS and
+  then could not be judged minutes later, so the filing process had lost the variable. The cause of that loss was not found.
 
 ## LIMITS
 
