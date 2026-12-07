@@ -1,6 +1,6 @@
 # Biome mod architecture — one RimMandrake.Biomes mod, one section per biome
 
-_Design spec, 2026-09-20. Implements the owner ruling of the same day, **as amended by §7
+_Design spec, 2026-09-20. Implements the user ruling of the same day, **as amended by §7
 Q17 (2026-09-27): the per-biome mods merge NOW into ONE player-facing `RimMandrake.Biomes`
 mod with per-biome toggles (AlphaBiomes shape); everything below about per-biome content
 ownership, tiers, sittings and patch layering is unchanged, but "its own mod" now means
@@ -9,14 +9,14 @@ ownership, tiers, sittings and patch layering is unchanged, but "its own mod" no
 
 ## 1. The ruling and the amendment
 
-**Owner, 2026-09-20, verbatim:** *"please make sure that each of our actively converted
+**The user, 2026-09-20, verbatim:** *"please make sure that each of our actively converted
 biomes is its own mod at the RimMandrake level. Lanterndeep, two deserts, pyrelands, the
 rot, etc. only Star Wars creatures become patches applies from the utinni scenario layer."*
 
 **BENCH's amendment, same day, load-bearing.** "Its own mod at the RimMandrake level" had
 been built four times to mean *a BiomeDef with a `workerClass` that scores tiles and places
 itself*. On Ash'karr that can never put a biome on the map: there is no worldgen, the world
-is hand-painted and frozen (CLAUDE.md, owner 2026-08-15). `RM_FE_Pyrelands` is the proof —
+is hand-painted and frozen (CLAUDE.md, the user 2026-08-15). `RM_FE_Pyrelands` is the proof —
 self-contained, well built, and nothing of its own has ever placed it on the planet.
 Whether the Pyrelands tiles carry it today or the relabelled donor grassland is a
 live-read question (`PYRELANDS_WRONG_BIOME_DEF_1`; `GRASSLANDS_TILES_CSV_STALE_1` is open
@@ -54,7 +54,7 @@ Related rulings this spec rides on, all already recorded:
 - `BIOME_WORLD_SWITCH_WAVE_1` (closed, DONE live 2026-09-12) — 17,667 tiles were repainted
   donor→`RUT_` in one bridge session with `world/biome_world_switch_apply.py`. A repaint
   is a proven operation; the terminal `RUT_`→`RM_` paint is the same operation again,
-  **once** (owner, same day: *"we will do the painting once and for all"*).
+  **once** (the user, same day: *"we will do the painting once and for all"*).
 - `MOD_OPTIONS_RETROFIT_1` — every mod ships settings; biome-kit mechanics are enable-able
   in other biomes without the biome (§6).
 - `design/NAMING_SCHEME_PLAN.md` — `mandrake.rm.<modname>`, `RM_` defNames, namespace
@@ -70,14 +70,14 @@ nothing else: no tile count schedules, gates or defers any work in this spec. Cu
 `src/RimUtinni/UtinniPatches/Defs/BiomeDefs/RUT_*.xml` (26 files) and the four existing
 RimMandrake mods. Sheet = the frozen definition sheet under
 `design/Jawa/worldbuilding/biomes/`. Every target name marked **PROPOSED** is a name this
-spec invents and the owner has not seen; the rest already exist in the repo.
+spec invents and the user has not seen; the rest already exist in the repo.
 
-**The grouping rule.** The owner said *each* converted biome is its own mod, so standalone
+**The grouping rule.** The user said *each* converted biome is its own mod, so standalone
 is the default and a kit needs a reason. The only reason accepted here is: **two painted
 defs are one place under one frozen sheet, and the sheet describes them as one system.**
 That is true exactly twice. Every other pairing considered (the two deserts; Nightside Ice
 + Blue Desert; Poison Forest + Contagion) failed it — separate sheets, separate identities,
-and in the deserts' case the owner named them separately in the ruling.
+and in the deserts' case the user named them separately in the ruling.
 
 ### 2a. Standalone mods — 23 biomes, 23 mods
 
@@ -87,9 +87,9 @@ each rewrite kept and lost is in `design/concepts/<Biome>/rewrite_choices.md`, a
 
 | # | painted def today | tiles (record) | campaign label (stays in Utinni) | sheet | target mod folder `src/RimMandrake/` | packageId | BiomeDef defName | status |
 |---|---|---:|---|---|---|---|---|---|
-| 1 | `RUT_ExtremeDesert` | 3969 | the Stillsand / the Dune Sea (RULED 2026-09-21 — §7 Q2) | `design/concepts/Stillsand/design.md` (the old Stillsand Dune Sea sheet and old Stillsand Deep Desert sheet were deleted 2026-11-28) (one merged roster, R22) | `Stillsand` | `mandrake.rm.stillsand` | `RM_Stillsand` | PROPOSED — owner-named standalone |
-| 2 | `RUT_Desert` | 2390 | the Long Shade (RULED 2026-09-21 — §7 Q2) | `design/concepts/LongShade/design.md` (the old Long Shade sheet was deleted 2026-11-28) | `LongShade` | `mandrake.rm.longshade` | `RM_LongShade` | PROPOSED — owner-named standalone; name from the sheet's identity (shadows four times an object's height at a 14° sun) |
-| 3 | `RUT_TheRot` | 2204 | the Rot | `design/concepts/TheRot/design.md` (the old Rot sheet was deleted 2026-11-28), `kits/rot_kit_spec.md` | `TheRot` | `mandrake.rm.therot` | `RM_TheRot` | PROPOSED — owner-named standalone; absorbs `mandrake.rut.rotsporekit` (151 files, biome mechanics, not campaign) |
+| 1 | `RUT_ExtremeDesert` | 3969 | the Stillsand / the Dune Sea (RULED 2026-09-21 — §7 Q2) | `design/concepts/Stillsand/design.md` (the old Stillsand Dune Sea sheet and old Stillsand Deep Desert sheet were deleted 2026-11-28) (one merged roster, R22) | `Stillsand` | `mandrake.rm.stillsand` | `RM_Stillsand` | PROPOSED — user-named standalone |
+| 2 | `RUT_Desert` | 2390 | the Long Shade (RULED 2026-09-21 — §7 Q2) | `design/concepts/LongShade/design.md` (the old Long Shade sheet was deleted 2026-11-28) | `LongShade` | `mandrake.rm.longshade` | `RM_LongShade` | PROPOSED — user-named standalone; name from the sheet's identity (shadows four times an object's height at a 14° sun) |
+| 3 | `RUT_TheRot` | 2204 | the Rot | `design/concepts/TheRot/design.md` (the old Rot sheet was deleted 2026-11-28), `kits/rot_kit_spec.md` | `TheRot` | `mandrake.rm.therot` | `RM_TheRot` | PROPOSED — user-named standalone; absorbs `mandrake.rut.rotsporekit` (151 files, biome mechanics, not campaign) |
 | 4 | `RUT_Wastes` | 1853 | the Wasteland | `design/concepts/Wastes/design.md` (the old Wastes sheet was deleted 2026-11-28) | `Wasteland` | `mandrake.rm.wastes` | `RM_Wastes` | PROPOSED; owns the `RUT_WastesBrine*` terrain family |
 | 5 | `RUT_SleepingIce` | 1506 | the Nightside Ice | `design/concepts/SleepingIce/design.md` (the old Sleeping Ice sheet was deleted 2026-11-28) | `SleepingIce` | `mandrake.rm.sleepingice` | `RM_SleepingIce` | PROPOSED; thin (no plants by design) but it is a Lantern Deeps host surface |
 | 6 | `RUT_Abyss` | 1135 | the Abyss | `design/concepts/Abyss/design.md` (the old Abyss sheet was deleted 2026-11-28) | `Abyss` | `mandrake.rm.abyss` | `RM_Abyss` | PROPOSED |
@@ -115,15 +115,15 @@ each rewrite kept and lost is in `design/concepts/<Biome>/rewrite_choices.md`, a
 
 | # | painted defs today | tiles (record) | sheet (one sheet, one system) | target mod folder | packageId | BiomeDef defNames | why one mod |
 |---|---|---:|---|---|---|---|---|
-| 24 | `RUT_PropaneLake` | 57 | the Chill | `the_propane_lakes.md` (`_def_bindings_2026-09-09.md`) | `TerminalBiomes` | `mandrake.rm.terminalbiomes` | `RM_TheChill` | 🔴 RULED 2026-09-21 §7 Q1 — an ocean biome made of propane, its own biome, shipping in the four-biome `TerminalBiomes` mod with a Mod Settings toggle. `RUT_Umbra`, the Auroral Umbra, is its own painted land biome (owner 2026-10-19, `world_remake_2026-10-19/13_owner_rulings_2026-10-19.md` row 18), still `RUT_`-tier and not yet swept into this migration; add it as its own row when this wave reaches it. |
+| 24 | `RUT_PropaneLake` | 57 | the Chill | `the_propane_lakes.md` (`_def_bindings_2026-09-09.md`) | `TerminalBiomes` | `mandrake.rm.terminalbiomes` | `RM_TheChill` | 🔴 RULED 2026-09-21 §7 Q1 — an ocean biome made of propane, its own biome, shipping in the four-biome `TerminalBiomes` mod with a Mod Settings toggle. `RUT_Umbra`, the Auroral Umbra, is its own painted land biome (the user 2026-10-19, `world_remake_2026-10-19/13_owner_rulings_2026-10-19.md` row 18), still `RUT_`-tier and not yet swept into this migration; add it as its own row when this wave reaches it. |
 | 25–26 | `RUT_TwilightSea` + `RUT_GreySea` | 607 + 472 | the Twilight Sea, the Grey Sea | `terminator_sea.md` (surface), `the_twilight_deep.md` / `the_grey_deep.md` (floors) | `TerminalBiomes` | `mandrake.rm.terminalbiomes` | `RM_TwilightSea`, `RM_GreySea` | 🔴 RULED 2026-09-21 §7 Q1 — two of the four biomes in the shared `TerminalBiomes` mod, each independently toggleable. |
 
 **Totals: 27 painted defs → 25 mods (23 standalone + 2 kits).** Four of the 25 mod folders
 already exist; 21 are new.
 
-### 2c. Not a worldmap biome, still owner-named: the Lantern Deeps
+### 2c. Not a worldmap biome, still user-named: the Lantern Deeps
 
-`design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps sheet; deleted 2026-11-28) (FROZEN 2026-09-07): *"Not a worldmap biome (owner: 'that was a
+`design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps sheet; deleted 2026-11-28) (FROZEN 2026-09-07): *"Not a worldmap biome (the user: 'that was a
 mistake') — an injected underground layer beneath any nightside map"* at ≤ −40 °C. No surface tile carries it, by
 design. MEASURED this pass: it already has its
 own def — `RUT_LanternDeeps` in `src/RimUtinni/LanternDeeps/Defs/Biomes/RUT_LanternDeeps.xml`
@@ -190,7 +190,7 @@ it would, the line is a patch.
   reference internally; the move is the moment to check, file by file.
 - **The flora.** `mandrake.rut.ashkarrflora` (35 files) is per-biome plant content named
   for the planet. Plants are what a biome IS; the RimMandrake def's `wildPlants` must
-  point at defs the same mod ships. §7 Q8 asks the owner whether it splits into the biome
+  point at defs the same mod ships. §7 Q8 asks the user whether it splits into the biome
   mods (this spec's recommendation) or stays a campaign pack.
 
 ### 3d. The load-order consequence
@@ -252,11 +252,11 @@ Whether their folders sit in the live Mods directory is UNMEASURED here.
   `RSW_Diggerpede` — belong in Utinni. The 2 `sarg.alphaanimals` and 1
   `oskarpotocki.vfe.insectoid2` rows are inline-eligible, which is Q9's real scope.
   `RUT_Sytheclaw` is a campaign original per §7 Q10, not Star Wars.
-  (2026-10-08, owner card: the diggerpede is renamed gristle and ported to `RM_Gristle`, cast inline
+  (2026-10-08, the user's card: the diggerpede is renamed gristle and ported to `RM_Gristle`, cast inline
   in `RM_Greentide` — it was never canon; `RSW_Diggerpede` survives only for the frozen `RUT_Greentide`.)
   ✅ **The Utinni PATCH half of step 2 — the ANIMALS — is BUILT** (2026-09-22):
   `UtinniPatches/Patches/WildAnimals_Greentide.xml`, all 27 rows, sum 9.318, verified
-  row-for-row and weight-for-weight against the frozen `RUT_` def. Per the owner's
+  row-for-row and weight-for-weight against the frozen `RUT_` def. Per the user's
   2026-09-19 donor ruling it casts **our own `RSW_` ports**, not Mlie's bare defNames — all
   22 exist, each confirmed present as both a `PawnKindDef` and a `ThingDef` (the key resolves
   to a `PawnKindDef`; a `ThingDef` name there fails silently). The 2 `AA_` and 1 `VFEI2_` rows
@@ -273,7 +273,7 @@ Whether their folders sit in the live Mods directory is UNMEASURED here.
   `RUT_` roster.)
 - **Deleted:** `src/RimUtinni/UtinniPatches/Defs/BiomeDefs/RUT_Greentide.xml`, at Phase B step 4.
 - Why this way round and not the other: `GREENTIDE_STANDALONE_MOD_1` (closed) already
-  ruled the mod RimMandrake-tier on the owner's card; the `RUT_` twin was authored by
+  ruled the mod RimMandrake-tier on the user's card; the `RUT_` twin was authored by
   `BIOME_OWNERSHIP_WAVE_1` two days earlier to get the tiles off the donor and never
   reconciled. ⛔ The old summary of that — *"the content is the `RUT_` file's; the home is
   the `RM_` mod's"* — is what produced the wrong merge instruction above, and it is false
@@ -284,13 +284,13 @@ Whether their folders sit in the live Mods directory is UNMEASURED here.
 ### 4b. Slime — `RM_GelatinousSlime` (198 lines, 134 defs/ops across 24 def files) vs `RUT_Slime` (110 lines)
 
 - **Survivor: `mandrake.rm.gelatinousslime`, `RM_GelatinousSlime` — RULED 2026-09-21**
-  (owner decision, taken by question card rather than in prose, so there is no verbatim
+  (the user's decision, taken by question card rather than in prose, so there is no verbatim
   quote to cite; item `SLIME_STANDALONE_MOD_1`). This one
   is the opposite shape to Greentide: the RimMandrake mod is the richer article (slime terrain
   ladder, compressor, gene archive, antidote, four plants, `SlimeMod.cs` settings) and the
   `RUT_` twin is thin. As of 2026-09-21 it also carries the full 33-target A/B-list gene
   system (`SLIME_GENE_ARCHIVE_BUILD_1`, live-verified), widening the gap further.
-- **NOT merged (owner, 2026-09-23 — §7 Q14):** `RM_GelatinousSlime` stays donor-free and thin. `RUT_Slime.xml`'s
+- **NOT merged (the user, 2026-09-23 — §7 Q14):** `RM_GelatinousSlime` stays donor-free and thin. `RUT_Slime.xml`'s
   10 fauna entries (7 `AA_`, 2 `GR_`, 1 `RM_Titanoslime`) are not copied across; the Titanoslime is already in
   both, and the rest of the roster is filled with new creatures of ours, not donor rows. Compare only the
   terrain-by-fertility and weather tables at the move.
@@ -353,7 +353,7 @@ there.
 
 ## 5. Migration sequence
 
-**Owner, 2026-09-20, verbatim:** *"Don't worry about worldmap painting. Once we have all
+**The user, 2026-09-20, verbatim:** *"Don't worry about worldmap painting. Once we have all
 the biomes in mods we will do the painting once and for all."*
 
 So the sequence has two phases and the second happens once. **Phase A builds every
@@ -395,7 +395,7 @@ count decides what is done first.
    op for `RM_X` beside the `RUT_X` one, so both defs behave identically until Phase B.
 5. **Prove `RM_X` loads and plays** — minimal list + this mod + `mandrake.rut.patches` +
    all five expansions (`rimworld-load-round`; every test list carries every expansion,
-   owner 2026-09-19). Zero new Config errors; `validate_patch.py --live --defs` on the new
+   the user 2026-09-19). Zero new Config errors; `validate_patch.py --live --defs` on the new
    Utinni fauna patch (an unmatched `PatchOperationAdd` is silent). A quicktest map on a
    scratch world whose landing tile is set to `RM_X` through `jawa/world_*` at
    `Page_SelectStartingSite` (`rimworld-world-editing`) — never the canonical save.
@@ -466,7 +466,7 @@ does. Archived `world/*.rws` copies keep old hashes and are history, not live ar
 
 ## 6. Mod Settings and feature gating
 
-Owner, 2026-09-12 (`MOD_OPTIONS_RETROFIT_1`): every mod ships a real settings screen —
+The user, 2026-09-12 (`MOD_OPTIONS_RETROFIT_1`): every mod ships a real settings screen —
 on/off per major feature, tuning where a number is the experience, defaults = shipped
 behaviour, all-off degrades gracefully, and **biome-kit mechanics are feature-gated so they
 can be enabled in other biomes WITHOUT the biome.**
@@ -523,11 +523,11 @@ remove behaviour, not defs. This is the bar `MOD_OPTIONS_RETROFIT_1`'s verify li
 ("toggling a feature off provably disables it live or at next map-gen, say which"), and
 each biome mod's `validation.py` states which of the two it is per toggle.
 
-## 7. Owner rulings, and what is still open
+## 7. The user's rulings, and what is still open
 
 🔴 **Ruled 2026-09-21 (BENCH question cards). These are decisions, not recommendations.**
 
-**Q1 — the two kits: RE-SCOPED by his answer, verbatim.**
+**Q1 — the two kits: RE-SCOPED by the user's answer, verbatim.**
 
 > *"Umbra is a region not a biome. The Propane Lake is an ocean-biome made of propane,
 > definitely its own biome. Propane, Grey, Twilight, and Scald biomes can all share one
@@ -549,14 +549,14 @@ dead — do not build it.
 Drafts: `Transient/biome_name_drafts_2026-09-21.md`.
 
 - `RUT_ExtremeDesert` → **the Stillsand** (`RM_Stillsand`, `mandrake.rm.stillsand`) —
-  owner picked draft row 1 over the recommended row 0. Rows 1 and 20 can start.
+  the user picked draft row 1 over the recommended row 0. Rows 1 and 20 can start.
 - `RUT_Desert` → **the Long Shade** (`RM_LongShade`, `mandrake.rm.longshade`) — owner
   picked the recommended row.
 - `RUT_AridShrubland` → **the Leaning Scrub** (`RM_LeaningScrub`,
   `mandrake.rm.leaningscrub`). Ruled second, after the vegetation question underneath it:
-  the owner read the biome as man-high scrub over low fuzz, the sheet said knee-high
+  the user read the biome as man-high scrub over low fuzz, the sheet said knee-high
   everywhere while also claiming "sightlines are gone, cover is everywhere, for
-  everything", and he ruled the knee-high canopy STANDS — cover is for things smaller
+  everything", and the user ruled the knee-high canopy STANDS — cover is for things smaller
   than a person, people stand out, and venomvine alone is man-height or more. The false
   sentences were deleted from the old Leaning Scrub sheet, which carried the amendment. That sheet was deleted on
   2026-11-28; the knee-high canopy is now in `design/concepts/LeaningScrub/design.md`.
@@ -569,9 +569,9 @@ merges into the RimMandrake mod under the campaign label "the Cracked Lands". On
 one mod. The Cracked Lands does NOT get its own row.
 
 **Q5 — "Scarlands" collides with vanilla: RENAME OURS. RULED 2026-09-21: `Warscar`.**
-🔴 **The no-article exception is REVERSED — the label is now `the Warscar`** (owner,
-decision taken by question card 2026-09-26, when he ruled the house form applies to
-every biome with no exceptions; this overturns his 2026-09-21 "drop the article" call
+🔴 **The no-article exception is REVERSED — the label is now `the Warscar`** (the user,
+decision taken by question card 2026-09-26, when the user ruled the house form applies to
+every biome with no exceptions; this overturns the user's 2026-09-21 "drop the article" call
 on this one label). Every biome label is now `the Xxx` — MEASURED 2026-09-26, 27 of 27.
 Not the DLC's label,
 not keeping the name. `RUT_Scarlands`'s own `<label>` is changed to `Warscar` immediately
@@ -593,10 +593,10 @@ The `AA_`, `VFEI2_`, `GR_` and similar donor entries stay in the `RM_` defs with
 originally written this rule said "donor fauna", which would have admitted
 `mlie.starwarsanimalcollection` rows into `RM_` defs. It never meant that.
 
-**Q11 — may a RimMandrake-tier def name a Star Wars creature at all? NO, NEVER.** Owner,
+**Q11 — may a RimMandrake-tier def name a Star Wars creature at all? NO, NEVER.** The user,
 2026-09-22, typed into a **question-card note** — valid owner-said provenance as of that same
-day, when he ruled card text counts and `block_forged_owner_said.py` was widened to accept it
-(an option label he merely clicked still does not count):
+day, when the user ruled card text counts and `block_forged_owner_said.py` was widened to accept it
+(an option label the user merely clicked still does not count):
 
 > *"RimMandrake should not name star wars ever. RimMandrake.StarWars purely centers around
 > this. Utinni is all about this particular scenario."*
@@ -618,7 +618,7 @@ to our own `RSW_` defs is both preferred and IP-clean — that is `DONOR_DEFS_PO
 and it is the long-term answer for all 97 rows.
 
 **Q11a — does Q11 forbid a name that merely SOUNDS like Star Wars? NO. The line is IP, not
-flavour.** Owner, 2026-09-22, typed into a question-card note, asked what a biome looks like for
+flavour.** The user, 2026-09-22, typed into a question-card note, asked what a biome looks like for
 a player with none of the Star Wars content installed:
 
 > *"The fact that we will use "star wars style" naming doesn't mean they have to live in the star
@@ -644,13 +644,13 @@ that reading was wrong and was corrected on `GREENTIDE_JUNGLE_TREE_ROSTER_1` the
 **Q6 — the Lantern Deeps' def and tier: MOVE IT UP.** The whole mod becomes
 `mandrake.rm.lanterndeeps` with the def renamed `RM_LanternDeeps`; only the Kotor stygium
 gate patch carves back out to Utinni. (Q6b — allowlist vs temperature test — was already
-settled by a closed item and was never his to answer.)
+settled by a closed item and was never the user's to answer.)
 
 **Q7 — the two-def window: ADD A WARN HOOK.** For the duration between the split and the
 final paint, a hook WARNs on any edit under `UtinniPatches/Defs/BiomeDefs/`. Not a hard
 block — an emergency correction to a frozen def must stay possible. ⚠️ Note for whoever
 builds it: a WARN hook's output goes to the OWNER's screen, not to an agent's — an agent
-never sees it fire, so the hook is a guard for him, not a check an agent can rely on.
+never sees it fire, so the hook is a guard for the user, not a check an agent can rely on.
 
 **Q10 — the seven misfiled creatures: ALL SEVEN MOVE TO RIMMANDRAKE.** `RUT_FurnaceBeast`,
 `RUT_FireHawk`, `RUT_Emberscythe`, `RUT_FireWasp`, `RUT_Flamefang`, `RUT_Barbslinger` and
@@ -666,7 +666,7 @@ renames. Never a sweep inside Phase A.
 
 **Q13 — content wired into TWO biome mods (`RUT_ScorchedStars` Wasteland + Warscar,
 `RUT_Dewshrooms` Rot + Weeping Stones, `JOE_Cephalope`/`JOE_Landopus` Stillsand + Long Shade,
-root causeways Greentide + Fever Wood): DUPLICATE, THEN DIVERGE.** Owner, 2026-09-23,
+root causeways Greentide + Fever Wood): DUPLICATE, THEN DIVERGE.** The user, 2026-09-23,
 verbatim: *"We duplicated and then regenerate one of them into its own variant."* Each mod
 carries its own copy under its own defName; the second copy is regenerated — art and
 identity — into a distinct variant. No commons library, no cross-mod dependency.
@@ -676,13 +676,13 @@ identity — into a distinct variant. No commons library, no cross-mod dependenc
 "merged in" instruction is withdrawn above. Holes are filled with new creatures of ours.
 
 **Q15 — does Warscar absorb `mandrake.rut.scarlandsladder`? NO — and the general rule.**
-Owner, 2026-09-23, verbatim: *"All bio mods will eventually be at the top level and not be
+The user, 2026-09-23, verbatim: *"All bio mods will eventually be at the top level and not be
 Star Wars or OT specific. Then patches will be applied at the deeper levels."* The ladder is
 Ashfall Road lore stages — campaign content — so it stays RimUtinni and patches the top-level
 Warscar mod. §2a row 20 and §3c are corrected accordingly.
 
 **Q16 — may a top-level (RM-tier) biome mod REQUIRE another mod? YES — "free" means free
-of the franchise, not dependency-free.** Owner, 2026-09-24 (Sump sitting), verbatim: *"It
+of the franchise, not dependency-free.** The user, 2026-09-24 (Sump sitting), verbatim: *"It
 is ok for the free mod to require other mods. It is free of the utinni scenario and Star
 Wars entanglement that's all. But the utinni layer should rename it to our own form of
 gas. Let's call it Sumpgas."* Ruled on `RM_TheSump` leaning on Vanilla Helixien Gas
@@ -693,7 +693,7 @@ dependencies like any Workshop mod. Replacing a donor's cast with our own specie
 the ruled default where the sitting rules it (identity, not a dependency ban).
 
 **Q17 — the biome mods PACKAGE AS ONE PLAYER-FACING MOD, MERGED NOW.** Decision taken by
-question card, 2026-09-27, on the owner's own framing (he proposed "a single
+question card, 2026-09-27, on the user's own framing (the user proposed "a single
 RimMandrake.Biomes mod that players can configure/select from like AlphaBiomes does",
 noting "it might be simpler"). The deciding facts: the campaign ships a fixed savegame
 referencing every biome def, so per-mod player selection never existed for the campaign;
@@ -709,7 +709,7 @@ defs). Non-biome mods (FlowWorks, Graffiti, Oracle, TheBazaar, …) stay indepen
 Execution and the open sub-decisions (final name, exact mod roster, folder/packaging
 strategy, assembly count, modcheck/deploy re-keying): `BIOME_MOD_UNIFICATION_1`.
 🔴 **Executed 2026-09-28** — all 29 entries live inside `mandrake.rm.biomes` on the
-owner's list, 3 clean cold loads. Closing record:
+the user's list, 3 clean cold loads. Closing record:
 `design/RimMandrake/biome_mod_unification_spec.md`'s own "EXECUTED" section.
 
 ### Nothing is open
@@ -717,5 +717,5 @@ owner's list, 3 clean cold loads. Closing record:
 🔴 **All seventeen questions in this section are RULED — Q1–Q10 as of 2026-09-21, Q11 as of
 2026-09-22, Q12–Q15 as of 2026-09-23, Q16 as of 2026-09-24, Q17 as of 2026-09-27 — and every name is picked.** Q5 landed (`Warscar`); Q2 landed in full — `the
 Stillsand`, `the Long Shade`, `the Leaning Scrub`; Q11 narrowed Q9 and put every Star Wars
-fauna row in the Utinni layer. **Nothing in this spec is waiting on the owner. Every row can
+fauna row in the Utinni layer. **Nothing in this spec is waiting on the user. Every row can
 start.**

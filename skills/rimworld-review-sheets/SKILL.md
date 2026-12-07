@@ -2,12 +2,12 @@
 name: rimworld-review-sheets
 description: >-
   Use before building, serving, refreshing, enacting or retiring any RimMandrake review sheet, and before
-  showing the owner ANY game art to judge — creature, plant, building, item, junk, gear or icon sprites, artpipe
+  showing the user ANY game art to judge — creature, plant, building, item, junk, gear or icon sprites, artpipe
   renders, reskins. The RimWorld layer over the general `review-sheets` skill: every picture with a real
   in-game size is shown at true scale beside a vanilla human (enforced in code at serve, commit and phone),
-  sheets are built and gated by art_sheet.py, served by serve_gated.py, and his rulings are carried out by
-  `art.py enact`. Also use when a sheet is "missing the scaled portrayal", repeats rows he already ruled,
-  loses or moves his picks, re-fires a note he already had followed, is not listed where the owner looks, or a
+  sheets are built and gated by art_sheet.py, served by serve_gated.py, and the user's rulings are carried out by
+  `art.py enact`. Also use when a sheet is "missing the scaled portrayal", repeats rows the user already ruled,
+  loses or moves the user's picks, re-fires a note the user already had followed, is not listed where the user looks, or a
   sheet tool refuses. Not for live in-game staging (rimworld-live-review).
 ---
 
@@ -19,21 +19,21 @@ holds what RimMandrake adds. Where this skill is stricter than the general skill
 
 Four terms in this file:
 
-- **The sidecar** is the server process of one sheet. The sidecar writes each click of the owner to the sheet's
+- **The sidecar** is the server process of one sheet. The sidecar writes each click of the user to the sheet's
   `.decisions.json`.
 - **A stamp** is the `scaled-review-gate` tag that the gate puts in the HTML of a sheet that passed. The stamp holds a
   hash of the HTML. So a hand edit after the gate makes the stamp invalid.
-- **A letter** is the name of one column of pictures on a sheet. His picks are letters.
+- **A letter** is the name of one column of pictures on a sheet. The user's picks are letters.
 - **Donor art** is art from a mod that is not ours. Vanilla art counts as donor art too.
 
-## Rule 0 — Canon stands beside every creature picture he judges (owner, 2026-11-28)
+## Rule 0 — Canon stands beside every creature picture the user judges (the user, 2026-11-28)
 
-- A sheet that asks the owner to judge the art of a creature shows the creature's canon pictures beside our
+- A sheet that asks the user to judge the art of a creature shows the creature's canon pictures beside our
   pictures, in a labelled row. The canon is the creature's folder in `design/RimStarWars/canon_references/`. When the
   creature has no folder, the row says "no canon in the library".
-- Before the owner sees a sheet, a judge agent that did not make the art checks each offered picture. The judge agent
+- Before the user sees a sheet, a judge agent that did not make the art checks each offered picture. The judge agent
   compares the picture with canon and with the creature's kept pictures, and removes each picture that fails. A picture that the judge agent
-  would call bad is never offered to him.
+  would call bad is never offered to the user.
 - A redraw of a creature takes its design from canon and from the creature's kept pictures. A redraw does not
   invent a new design.
 - The facing-set sheet (`src/RimMandrake/Utils/art/facing_set_sheet.py`) draws the canon row. Full text:
@@ -41,7 +41,7 @@ Four terms in this file:
 
 ## Rule 1 — game art is shown at its true in-game size. The tools enforce it.
 
-Owner, 2026-10-04: *"I also need to know the cell size for each of these flora and fauna too, with a
+The user, 2026-10-04: *"I also need to know the cell size for each of these flora and fauna too, with a
 realistic game human for scale. It's the only way I can judge the art quality/resolution."*
 
 - A skill alone failed within an hour (2026-10-05). So code now enforces this rule.
@@ -81,7 +81,7 @@ realistic game human for scale. It's the only way I can judge the art quality/re
 1. **Build** the sheet (see "Which builder").
    - To **check** any sheet, run `scaled_review_gate.py check <html>`.
    - To see whether a sheet shows game art, run `game_art.py classify <html>`.
-2. **Read it first** (owner, 2026-10-22: *"Read it first and see if it's obviously broken, malfunctioning, or
+2. **Read it first** (the user, 2026-10-22: *"Read it first and see if it's obviously broken, malfunctioning, or
    problematic before wasting a human's time to tell that to you."*).
    - Look at every row yourself, or give every row to a naive judge. A naive judge is a fresh Opus that did not make
      the sheet. For a big sheet, use `gpt_consult.py`.
@@ -99,28 +99,28 @@ realistic game human for scale. It's the only way I can judge the art quality/re
 3. **Serve** the sheet with `serve_gated.py` only.
    - Send the output of `serve_gated.py` to `<sheet>.serve.log` beside the sheet. `refresh_sheets.py` and the status
      tooling find the output there.
-   - RimPulse is retired. So the owner has the URL only from you. Give him the URL.
-   - The page writes every click as he goes (owner, 2026-10-31).
+   - RimPulse is retired. So the user has the URL only from you. Give the user the URL.
+   - The page writes every click as the user goes (the user, 2026-10-31).
 4. **Refresh** the sheets as renders land. Run `refresh_sheets.py`.
    - `refresh_sheets.py` keeps URLs stable and rebuilds only the changed sheets.
    - For a rebuilt sheet that is pinned (tracked), `refresh_sheets.py` prints an `UNPUBLISHED:` line with a publish
      command. Run that command.
-5. **Remap** after any rebuild of a sheet that he has touched. Run `remap_decisions.py` (a dry run), then run the
-   command again with `--apply`. The remap keeps every letter that he picked on the same pictures. `--apply` skips a
+5. **Remap** after any rebuild of a sheet that the user has touched. Run `remap_decisions.py` (a dry run), then run the
+   command again with `--apply`. The remap keeps every letter that the user picked on the same pictures. `--apply` skips a
    file with an orphaned letter. Resolve that letter first.
-6. **Enact** the sheet when he says that the sheet is done. Run `art.py enact <decisions.json>` (a dry run), then run
+6. **Enact** the sheet when the user says that the sheet is done. Run `art.py enact <decisions.json>` (a dry run), then run
    the command again with `--apply`.
-   - `--hold <subject>` leaves out the rows that wait for a sitting with him.
+   - `--hold <subject>` leaves out the rows that wait for a sitting with the user.
    - Some notes ask for a picture and also for a change to the def. After the def half is done, pass
      `--mark-done <row>`.
-   - Enact in one pass, with at most one batched card for the conflicts (owner, 2026-10-08).
+   - Enact in one pass, with at most one batched card for the conflicts (the user, 2026-10-08).
 7. **Audit** the enact with a fresh read of the art ledger and artpipe.
    - Never audit the enact from its own summary.
    - The art ledger is the event record in `infrastructure/state/art/events/`. Read the art ledger with
      `art.py status <subject>`.
    - artpipe is the queue that draws the pictures.
 8. **Clear followed notes.** Enact moves a note that was followed into `notes_followed`.
-   - Before you act on a raw note, check that the note was not already followed (owner, 2026-10-08: *"You shouldn't
+   - Before you act on a raw note, check that the note was not already followed (the user, 2026-10-08: *"You shouldn't
      leave my notes AFTER you follow the notes... it can produce accidental multiple firings."*).
 
 The other files of this skill:
@@ -129,61 +129,61 @@ The other files of this skill:
 - `references/art_requirements.md` holds the 14 rulings, verbatim, and says which tool refuses what.
 - `references/traps.md` holds the failures that have actually happened, each with its check.
 
-## Sheet behaviour he has ruled
+## Sheet behaviour the user has ruled
 
-- **Group similar rows under an expandable parent; a click never makes an item vanish** (owner, 2026-10-10): *"it should collapse similar items together "Biome sheets: 23" and when you click on it, it expands to show the sub-items that are themselves clickable. Things should NEVER just "drop off" when you click on them."*
-- **No "accept unchanged" control; an untouched row on a returned sheet means accepted** (owner, 2026-10-12): *"I also HATE the "accept unchanged." I never return a sheet without reviewing every item, so please assume "accept unchanged" is true if I didn't change anything."* Retiring the current art and picking another happens in the same pass.
+- **Group similar rows under an expandable parent; a click never makes an item vanish** (the user, 2026-10-10): *"it should collapse similar items together "Biome sheets: 23" and when you click on it, it expands to show the sub-items that are themselves clickable. Things should NEVER just "drop off" when you click on them."*
+- **No "accept unchanged" control; an untouched row on a returned sheet means accepted** (the user, 2026-10-12): *"I also HATE the "accept unchanged." I never return a sheet without reviewing every item, so please assume "accept unchanged" is true if I didn't change anything."* Retiring the current art and picking another happens in the same pass.
 
-## Before he sees a sheet
+## Before the user sees a sheet
 
 - [ ] The seat or a naive judge read every row. No broken row is on the sheet: fix or drop it.
 - [ ] Each creature row shows its canon pictures, or says "no canon in the library". The judge compared each offered
       picture with canon and with the kept pictures, and removed each picture that failed (Rule 0).
-- [ ] `prereview.py check <html>` reads OK. The one-line `caught` goes to him with the link.
+- [ ] `prereview.py check <html>` reads OK. The one-line `caught` goes to the user with the link.
 - [ ] `art_sheet.py` built the sheet. `scaled_review_gate.py check` reads PASS, and `game_art.py deliver <html>` reads OK.
 - [ ] Every row whose def has a world size has a scale panel. A size that was not measured reads FALLBACK, and the row
       is flagged.
 - [ ] The donor-only rows (rows whose only art is donor art) are 0. Otherwise each such row has a pending render job, and
-      the count is shown to him.
+      the count is shown to the user.
 - [ ] `serve_gated.py` serves the sheet into `<sheet>.serve.log`, and the URL answers 200.
-- [ ] For a sheet that he has touched: `remap_decisions.py` reports 0 orphaned, and `letter_mismatches` = 0. A letter
+- [ ] For a sheet that the user has touched: `remap_decisions.py` reports 0 orphaned, and `letter_mismatches` = 0. A letter
       is orphaned when its pictures are no longer in the row.
-- [ ] He gets the served `http://localhost` URL and nothing else.
-  - Never give him a copy of the sheet. Never give him a `/home/`, `/mnt/` or `\\wsl.localhost` path.
-  - If a sheet has no server, serve the sheet first. Do the same for a link in an owner pile. An owner
-    pile is a `Transient/owner_pile…` page of work for him.
-  - His device can be unable to reach that URL (a phone off the tailnet). Then export the sheet with
+- [ ] The user gets the served `http://localhost` URL and nothing else.
+  - Never give the user a copy of the sheet. Never give the user a `/home/`, `/mnt/` or `\\wsl.localhost` path.
+  - If a sheet has no server, serve the sheet first. Do the same for a link in an user pile. An user
+    pile is a `Transient/owner_pile…` page of work for the user.
+  - The user's device can be unable to reach that URL (a phone off the tailnet). Then export the sheet with
     `sheet_to_artifact.py`. Publish that page privately (`references/lifecycle.md`).
   - Code enforces this:
     - A page that its sidecar (its live writer) does not serve blocks picks. The page names the URL. The code is
       `sheet_live_guard.py`, and `scaled_review_gate.py` checks it as requirement 16 (req 16).
     - A hook refuses a copy out of the clone, and a copy refuses to serve.
     - `owner_doc_lint.py` refuses those paths in piles, Transient docs and cards.
-- **Every sheet shown must be truly new.** "Please ensure that each sheet is truly new." (owner)
-  - Before a sheet reaches him by link, card or phone, prove these four things. Say them in one line:
+- **Every sheet shown must be truly new.** "Please ensure that each sheet is truly new." (the user)
+  - Before a sheet reaches the user by link, card or phone, prove these four things. Say them in one line:
     - You built the sheet this sitting. The sheet is not an older sheet, served again.
-    - The `ruled_elsewhere` collapse of `art_sheet.py` shows 0 un-collapsed rows that he ruled on another sheet. A row
-      is fine if its only new thing is a redraw that he asked for.
+    - The `ruled_elsewhere` collapse of `art_sheet.py` shows 0 un-collapsed rows that the user ruled on another sheet. A row
+      is fine if its only new thing is a redraw that the user asked for.
     - `python3 src/RimMandrake/Utils/art/sheet_freshness.py verify <html>` exits 0.
     - The `.decisions.json` of the sheet is not already finished. `review_queue.py` counts a sheet as closed when the
       file is frozen, is `returned`, or has the `reviewStatus` state `ruled`. A sheet with none of these three marks can still be finished. So also check
       that its picks are not already enacted.
   - If any check fails, rebuild or drop the sheet. Never send the sheet with a caveat.
-- **One row = one decision about one thing, and he must be able to tell what he is clicking** (owner: "I have no idea what you want me to click on.").
+- **One row = one decision about one thing, and the user must be able to tell what the user is clicking** (the user: "I have no idea what you want me to click on.").
   - Each row describes plainly what the thing is, where the thing is placed and how the thing is used.
   - Name each option for what the option DOES ("use the new art" / "keep what ships"). Never name options "Body" vs
     "No longer needed".
   - Never put four unrelated items in one choice.
   - Every candidate in a row depicts the SAME object. Split a style x content matrix (e.g. 4 tech styles x 3 liquids)
-    into separate questions. Owner: "it was making me choose between different objects".
+    into separate questions. The user: "it was making me choose between different objects".
   - Before you offer the candidates, check that they differ by bytes. A "new" render was once byte-for-byte the
     current art.
   - A gated `art_sheet --subjects` sheet is built for gating and true scale. The sheet is not built for a person who
     decides. If the builder cannot give the description, ask by question card.
   - A prereview that judges the picture quality of each row does not catch this fault. Ask "are all candidates the
     same object?"
-- **When candidates are per-look variants** (Scrapper / Industrial / Modern / Futuristic), the sheet lets him accept all looks together.
-  - Never force one "use this" per row as if the looks were rival options (owner: "just accept the art").
+- **When candidates are per-look variants** (Scrapper / Industrial / Modern / Futuristic), the sheet lets the user accept all looks together.
+  - Never force one "use this" per row as if the looks were rival options (the user: "just accept the art").
 - **A sheet's `.prereview.json` is a record of one clone's look, not proof the sheet is fine where it is served.**
   - One sheet was served from a clone where 18 of its untracked thumbnails (`Transient/biome_ffar/img`) never existed.
     Every row of that sheet read STALE.

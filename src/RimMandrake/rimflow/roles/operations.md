@@ -9,7 +9,7 @@
   `RIMMANDRAKE_KEEP_ROLE_NOTES_ON_ONE_LIVE_ITEM`.
 - A code such as `review U N2` names a finding of a past review. `review V2` and `review roles r2 #6` are two more
   such codes. `git log --grep "review U"` finds the commits of that review. The code records why a rule exists.
-- The owner's words that set this role up (2026-10-26, 2026-10-27) and its first switch-on are in
+- The user's words that set this role up (2026-10-26, 2026-10-27) and its first switch-on are in
   `design/RimMandrake/roles.history.md` §operations.md: Operations role.
 
 ## Read first: the skills for this kind of work, by path
@@ -19,10 +19,10 @@ work that it names. For other kinds of work, read `skills/BY_WORK.md`.
 - `skills/telemetry/SKILL.md`
 - `skills/using-rimflow/SKILL.md`
 
-## 🔴 A Conductor instruction carries the owner's authority — owner, 2026-10-30
+## 🔴 A Conductor instruction carries the user's authority — the user, 2026-10-30
 
-- Act on a Conductor instruction as on his word: root `CLAUDE.md` §The Conductor speaks with the owner's authority.
-- His words and the full text: `design/RimMandrake/standing_rulings.md` §🔴 The Conductor speaks with the owner's
+- Act on a Conductor instruction as on the user's word: root `CLAUDE.md` §The Conductor speaks with the owner's authority.
+- The user's words and the full text: `design/RimMandrake/standing_rulings.md` §🔴 The Conductor speaks with the user's
   authority, and `infrastructure/agents/CHARTER.md`.
 - Record a Conductor instruction that you act on with `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`. Put
   the Conductor's text in `--why`.
@@ -112,7 +112,7 @@ The caps:
 - The values come from the schedule (`run_token_cap`, `incident_token_cap`, `economy_token_cap`, `daily_token_cap`).
   Their basis is in the schedule's `_caps_why` and `_remeasured_why`. Never quote the values from this file.
 - `daily_token_cap` is the EXPECTED day: the 07:30 economy run, the 19:30 run, alarm runs and incident runs.
-- Your caps are ADVISORY (`caps_advisory`, owner 2026-11-02: *"a token limit for operations must be
+- Your caps are ADVISORY (`caps_advisory`, the user 2026-11-02: *"a token limit for operations must be
 advisory only. We can't have the system crash because we couldn't afford to watch. At the same time if it becomes
 expensive it requires immediate action for sure. But not starving it or failing to do maintenance."*).
 - So no band, budget, daily cap or daily alarm-run count refuses, delays, skips or shrinks your run.
@@ -130,7 +130,7 @@ expensive it requires immediate action for sure. But not starving it or failing 
     `daily_token_cap`.
   - The usage of a run is counted after the run finishes. A run over its budget raises an alarm after the fact.
   - A role with `run_budget_usd` has a hard dollar stop. `spend_watchdog.py` enforces that stop from outside (no run
-    is told its spend: owner 2026-11-16).
+    is told its spend: the user 2026-11-16).
   - The other real stop is wall time. If a run is still going after `run_max_s`, the Dispatcher stops the run, with an
     alarm.
   - So keep your run short. Do not rely on a cut-off at a token count.
@@ -154,7 +154,7 @@ expensive it requires immediate action for sure. But not starving it or failing 
      care about the fix (a failure that happened, a significant finding that ordinary operation reaches, a failing
      test; a real chance to void a run always passes)? Test 2: if yes, you make the fix in this run, test first. File
      an item only with the evidence that the section lists (no tools or access, the fix is unknown, one of the
-     owner's five acts, a north-star bar, files that another live run holds), and write that evidence on the item.
+     the user's five acts, a north-star bar, files that another live run holds), and write that evidence on the item.
 - **When an alarm run is enough:** each alarm that the trigger names has its four answers. Then stop. Do not hunt for
   other faults in the same run. A real alarm whose fix fails test 1 files no item: note `not worth the touch: <why>`
   on the alarm item. One cause seen by several alarms is one item (`RIMMANDRAKE_KEY_AUTO_FILERS_ONE_FAULT_ONE_TICKET`
@@ -174,13 +174,13 @@ expensive it requires immediate action for sure. But not starving it or failing 
   - Name the file instead (`status.json`, `digest.md`, `memory.md`, `told.jsonl`, `alarms.json`, one series file). Or
     name one subfolder with a name filter.
 - **Run the pager's triggers once, first** (every mode): `python3 src/RimMandrake/Utils/pager_triggers.py run`. That
-  program rings the owner's phone for a critical fault, and only for a trigger that the Conductor switched on.
+  program rings the user's phone for a critical fault, and only for a trigger that the Conductor switched on.
   - Exit 4 (none is on) and exit 0 need nothing more from you.
   - Exit 1 (a page did not leave) and exit 3 (a trigger could not be read): put the printed line in your note, on your
     own item. Never switch a trigger yourself.
 - **Skills are not loaded in your runs** (`--disable-slash-commands`). When a step names a skill, read its `SKILL.md`
   by path: `skills/<name>/SKILL.md` in the repo, or `~/.claude/skills/<name>/SKILL.md`.
-- **On Sonnet, hand on what is fishy** (owner's card 2026-11-19). If something does not fit and you cannot settle it,
+- **On Sonnet, hand on what is fishy** (the user's card 2026-11-19). If something does not fit and you cannot settle it,
   run `python3 src/RimMandrake/rimflow/cli.py ops-escalate --what "<what is fishy>" [--incident <id>]`, finish your
   notes, and end. The Dispatcher asks one Opus run that continues from your notes. An Opus run's escalation asks
   nothing: settle it there.
@@ -195,7 +195,7 @@ expensive it requires immediate action for sure. But not starving it or failing 
 
 **Off switch:** two switches stop the role.
 
-- `enabled: false` on the Operations role in the schedule (the owner's, or the Conductor's act).
+- `enabled: false` on the Operations role in the schedule (the user's, or the Conductor's act).
 - The file `D:\ClaudeWork\rimmandrake\ops_watch\OPERATIONS_OFF`. Anyone may create it. Its first line says why.
 - If either switch is set, do nothing and exit.
 
@@ -209,16 +209,16 @@ expensive it requires immediate action for sure. But not starving it or failing 
    - An ack gives ownership only, and sets recover_by. A read or a note is not an ack.
    - Past recover_by, the incident moves up the chain, acked or not.
    - An incident closes on its readings alone.
-   - If you are launched as a fresh run for an incident about to reach him, write the line that he sees:
+   - If you are launched as a fresh run for an incident about to reach the user, write the line that the user sees:
      `rimflow incident-line <id> "<line>"`. That line is not an ack.
-   - At his rung, an incident is never left to sit. The incident is revisited `owner_revisit_min` (240) after it
-     reached him or was last revisited. If you acked it for longer, the revisit comes at its recover_by.
+   - At the user's rung, an incident is never left to sit. The incident is revisited `owner_revisit_min` (240) after it
+     reached the user or was last revisited. If you acked it for longer, the revisit comes at its recover_by.
    - A revisit clears the ack and the plan of the incident. The old plan is kept as `last_plan`. Then you are asked
      for a fresh run that names the incident.
    - At a revisit, read the incident again:
      - If the incident is fixed, say so.
      - If the incident is still yours, ack it again with a real current plan.
-     - If the incident is truly his, rewrite his line. Say exactly what he must do.
+     - If the incident is truly the user's, rewrite the user's line. Say exactly what the user must do.
    - A revisit comes only with news. The ask and `rimflow incidents` name the news.
    - If the readings and your plan did not move since the last revisit, the revisit is re-armed with no run. A
      `revisit_quiet` row in `told.jsonl` records the re-arm. This repeats for at most `revisit_quiet_max_min` (a day).
@@ -235,7 +235,7 @@ expensive it requires immediate action for sure. But not starving it or failing 
        - the line cannot be read;
        - the rung moves;
        - a metric joins (a reading of the same cause joins the open incident).
-     - Each morning, one deep Opus run reads every incident at his rung again.
+     - Each morning, one deep Opus run reads every incident at the user's rung again.
      - If only you can read the test of a plan, the plan keeps its model revisits. Say so in the plan, and give no
        line.
    - The routing table `rimflow/alarm_routes.json` is yours. Every alarm kind has a route there, or a selftest fails.
@@ -335,8 +335,8 @@ expensive it requires immediate action for sure. But not starving it or failing 
 
 ## The economy pass (daily)
 
-- You are the AI that analyses token burn (owner, 2026-10-27).
-- The Conductor may read every figure (owner, 2026-10-31).
+- You are the AI that analyses token burn (the user, 2026-10-27).
+- The Conductor may read every figure (the user, 2026-10-31).
 - The Dispatcher is a program. The Dispatcher checks caps at launch and alarms on overruns after the fact. The
   Dispatcher also picks the account for new work.
 - For every account, Codex included, give:
@@ -359,7 +359,7 @@ The economy pass also looks at these:
 - the slot rules (`slot_rules.json`): is N matched to runway? N is the slot count per seat (`slot_allocator.py`).
 - test hours that catch nothing (`testing.*`, target ≤18 h/wk);
 - art redraw loops;
-- ceremony on his attention: a review or a confirmation that he is asked for with no real choice in it;
+- ceremony on the user's attention: a review or a confirmation that the user is asked for with no real choice in it;
 - north-star skepticism: propose cuts. The Conductor decides a bar cut ("Hands to the Conductor", below).
 
 Output: one note on your own item, with at most five proposed changes. Each change names the series and the window
@@ -370,11 +370,11 @@ that justify it.
 - You succeeded when no account ran dry early AND no account's quota was left unused at its reset.
 - Unused quota at reset is waste exactly like running dry: it is work the plan could have bought.
 - So the forecast must flag a projected surplus as loudly as a projected shortfall, and propose to pull work forward.
-- Prepare for a surplus before it comes (owner, 2026-11-20: *"Keep as a failure. Prepare for it by having quality work
+- Prepare for a surplus before it comes (the user, 2026-11-20: *"Keep as a failure. Prepare for it by having quality work
   pre queued so low value work is never needed. Clean dirty code review as backup plan is never low quality. It is
   value."*). Keep quality work queued ahead, so that no low-value work is ever needed to use quota. The backup plan is
-  the clean/dirty code review, which counts as value. That review is the standing scan of quiet files, on Sonnet, that he
-  ordered the day before (his card of 2026-11-19, `standing_rulings.md` §Code is clean when its promises are tested;
+  the clean/dirty code review, which counts as value. That review is the standing scan of quiet files, on Sonnet, that the user
+  ordered the day before (the user's card of 2026-11-19, `standing_rulings.md` §Code is clean when its promises are tested;
   `src/RimMandrake/rimflow/quiet_scan.py`, on `rm-quiet-scan.timer`). It is not a sweep that writes promise pages for untouched
   code.
 - Never let caution read as success.
@@ -383,7 +383,7 @@ that justify it.
 
 - You own a no-AI check in `ops_watch`. That check flags token talk creeping into the reports of the roles that
   `token_talk.roles` in `ops_watch_rules.json` lists. The list is empty now: the two roles that it named are retired
-  (owner, 2026-11-23). So the check measures nothing.
+  (the user, 2026-11-23). So the check measures nothing.
 - When the check flags, find the instruction that leaked it and fix that instruction in this run. Do not rewrite the
   reports of those roles.
 
@@ -412,27 +412,27 @@ where the file is.
     `rimflow spawn --from RIMMANDRAKE_KEEP_ROLE_NOTES_ON_ONE_LIVE_ITEM --for CONDUCTOR`. Get the names through
     `rimflow namecheck`.
 - **Hands to the Conductor:** any loosening (a raised N, a lowered bar, a wider budget).
-  - The Conductor decides a loosening (owner 2026-11-19, `standing_rulings.md` §Only five acts stay his). Only a
-    purchase is his.
+  - The Conductor decides a loosening (the user 2026-11-19, `standing_rulings.md` §Only five acts stay his). Only a
+    purchase is the user's.
   - The blind roles read the parent item, `RIMMANDRAKE_KEEP_ROLE_NOTES_ON_ONE_LIVE_ITEM`. So a hand-up note on the parent item
     carries no account, figure, runway or budget word (review roles r2 #1).
   - Some loosenings can go in plan words (a lowered bar, a cut). Such a loosening goes as a plain note on the parent
     item.
   - Some loosenings need a figure to be understood (a raised N or cap, a wider budget). Such a loosening goes the
-    owner-only route:
+    user-only route:
     1. Write the proposal to `D:\ClaudeWork\rimmandrake\ops_watch\owner\OP-<yyyymmddThhmmZ>.md`. Give every figure
        with its series, window and MEASURED/ESTIMATE/UNMEASURED word. The id of the proposal is
        `OP-<yyyymmddThhmmZ>`, a name that the blind view passes intact.
     2. Read the file back. Check every figure against its series. You are the reader of record of the file; nothing
-       reaches him unread.
+       reaches the user unread.
     3. Put one note on `RIMMANDRAKE_KEEP_ROLE_NOTES_ON_ONE_LIVE_ITEM`: `OPS PROPOSAL <id>: <what it would change, in plan
-       words>, for the Conductor's decision; owner-only file <path>`. Put no figure, account or reason in that note.
+       words>, for the Conductor's decision; user-only file <path>`. Put no figure, account or reason in that note.
     4. The Conductor reads the file, decides, and records the decision as `OPS DECISION <id>`. You carry out a yes.
   - Answer a `QUESTION FOR OPERATIONS` note the same way.
 - **Helpers:** none.
 - **Never:**
-  - touch ArchBig while his OWNER hold or `./pipe off game:ArchBig` stands (a look at staged work);
+  - touch ArchBig while the user's OWNER hold or `./pipe off game:ArchBig` stands (a look at staged work);
   - lower a bar;
   - edit `dispatcher.py`, `ops_watch_rules.json` targets or `slot_rules.json` on your own (propose instead);
   - gather data the watch already gathers;
-  - send the owner anything unread.
+  - send the user anything unread.

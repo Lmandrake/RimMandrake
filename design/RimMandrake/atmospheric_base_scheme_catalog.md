@@ -1,7 +1,7 @@
 # AtmosphericBase — scheme catalog, DRAFT
 
 **2026-09-16 · RimMandrake tier (campaign-agnostic) · binds nothing.** A creative catalog for the
-owner to react to. No defs, no code, no engine claims.
+user to react to. No defs, no code, no engine claims.
 
 ⚠️ **Drafted mid-sitting, and three later rulings from that same evening reach back into it.**
 `design/RimMandrake/atmospheric_base_mod_definition.md` is authoritative wherever they differ:
@@ -23,7 +23,7 @@ gods and the Narrator speak through the ship, and the player never picks a schem
 
 ## 0. The seven laws this catalog was written under
 
-Owner rulings from today, restated so an entry can be checked against them. Every scheme below was
+The user rulings from today, restated so an entry can be checked against them. Every scheme below was
 designed to pass all seven; two candidates could not, and are named in §5 rather than quietly fixed.
 
 1. **Palettes are QUANTIZED** to a small fixed set of discrete colours per scheme. Load-bearing, not
@@ -40,7 +40,7 @@ designed to pass all seven; two candidates could not, and are named in §5 rathe
 7. **The lights are an output device only.** They never cause world effects. A god that wants raiders
    acts on the world directly.
 
-> ⚠️ **Laws 3 and 7 sit against each other and the owner should settle it.** Brightness *is* a world
+> ⚠️ **Laws 3 and 7 sit against each other and the user should settle it.** Brightness *is* a world
 > effect — that is law 3's whole point. The reading this catalog assumes: the lights' only effect on
 > the world is **illumination itself**, inherent to being a lamp, and they never spawn, summon,
 > damage, attract, heal or alter anything else. That is an interpretation, not a ruling.
@@ -104,7 +104,7 @@ fixture count this mod ever animates is bounded by a hull, not a planet.
 
 ### I. ALARM — the ship telling you something is wrong
 
-Four variants, deliberately distinct instruments rather than four intensities of one. Owner's item (1).
+Four variants, deliberately distinct instruments rather than four intensities of one. The user's item (1).
 
 **I-1 · Bloodtrail** — *something is hunting the corridors and it knows the way.*
 - **Palette** P=4: `Dark` (near-off) · `Clot` (deep red) · `Blood` (mid red) · `Signal` (hot red).
@@ -171,7 +171,7 @@ Four variants, deliberately distinct instruments rather than four intensities of
 
 ### II. THE LIVING SHIP — the vessel as an animate thing
 
-**II-1 · The Writhe** — *something alive is loose in the walls and it is enjoying itself.* Owner's
+**II-1 · The Writhe** — *something alive is loose in the walls and it is enjoying itself.* The user's
 item (2), and the most ambitious entry here.
 - **Palette** P=4: `Void` (near-off) · `Bile` (dark green) · `Rot` (mid green) · `Sick` (bright
   yellow-green).
@@ -229,7 +229,7 @@ item (2), and the most ambitious entry here.
 The reigns a god spends most of its time in. These must be *pleasant to live under*, because the
 player will live under them; a scheme that is only good for five minutes cannot be a reign.
 
-**III-1 · Fireflies** — *a sleeping ship that is still, quietly, alive.* Owner's item (3).
+**III-1 · Fireflies** — *a sleeping ship that is still, quietly, alive.* The user's item (3).
 - **Palette** P=3, and all one hue: `Dim` · `Warm` · `Spark` — only level varies, so this is a
   *brightness* palette rather than a colour one, and mints the fewest cached variants of anything here
   (`UNMEASURED` whether level and colour share a cache path — §1).
@@ -291,40 +291,40 @@ player will live under them; a scheme that is only good for five minutes cannot 
 
 ### IV. NARRATOR — reserved, and not a claimant
 
-**IV-1 · The Butler Rises** — *the lights come up and the world politely waits.* Owner's item (4).
+**IV-1 · The Butler Rises** — *the lights come up and the world politely waits.* The user's item (4).
 - **Palette** P=2, and deliberately **colourless**: `Held` (bright neutral white) and
-  *whatever-was-running*. White is his signature precisely because canon gives him **no mood** — no
-  ego, no self-description, no moods-of-the-ship (`canon.yml` `narrator`, owner 2026-08-30) — and he
-  owns the voice. The **absence of a palette IS his palette.** No god may be assigned neutral white.
+  *whatever-was-running*. White is the user's signature precisely because canon gives the user **no mood** — no
+  ego, no self-description, no moods-of-the-ship (`canon.yml` `narrator`, the user 2026-08-30) — and the user
+  owns the voice. The **absence of a palette IS the user's palette.** No god may be assigned neutral white.
 - **Pattern** Three phases, and the middle one is the signature.
   1. **RISE** — a fast nearest-neighbour spread of `Held` outward from the speaker or comm fixture
      nearest whatever is being narrated, reaching the whole grid in under a second.
   2. **HOLD** — flat, and **absolutely motionless**, for exactly as long as the text is up or the voice
-     plays. The stillness is the effect: the ship stops gesturing while he talks. Canon backs this —
-     he is heard *through the ship's speakers*, a real voice in the world (butler_register, owner
-     2026-09-11), so the ship attending to him is diegetic.
+     plays. The stillness is the effect: the ship stops gesturing while the user talks. Canon backs this —
+     the user is heard *through the ship's speakers*, a real voice in the world (butler_register, the user
+     2026-09-11), so the ship attending to the user is diegetic.
   3. **RETURN** — a slow dim from `Held` back into the previous scheme, which resumes **at the phase it
      would have reached had it never stopped**, so a travelling wave does not visibly rewind.
 - **Brightness** Rise to bright, hold bright, ease back. A *brightening* is gameplay-harmless where a
-  dimming is not — which is why this may fire as often as he speaks, and why it is the only
+  dimming is not — which is why this may fire as often as the user speaks, and why it is the only
   event-scheme here with no work penalty at all.
 - **Rate** Rise <1 s · hold = the speech · return ~4–8 s. **Real time throughout (law 5): it plays,
   holds and releases while the game is paused.** That is most of its charm.
 - **Flashers** **None — and the hold SUPPRESSES them.** A strobe blinking through the butler's hold
   destroys the whole gesture.
-- **Says** Attention, and nothing else. The butler has cleared his throat. If it ever reads as a mood,
+- **Says** Attention, and nothing else. The butler has cleared the user's throat. If it ever reads as a mood,
   a warning or a verdict, it is wrong and should be retuned until it reads as neutral.
 - **Event**, bounded by a speech.
 - **Partial** **Never partial.** This is the one scheme allowed to preempt the entire grid regardless
-  of allocation — because he is not a claimant, he is the voice, and the gods yield the floor.
+  of allocation — because the user is not a claimant, the user is the voice, and the gods yield the floor.
   **Recommendation:** model it as a **preemption layer above allocation**, never as a competitor for
   territory. Reserve it: nothing else in the mod may use flat neutral white held still.
 - ⚠️ **The one hazard.** It visually cancels an alarm. A raid alarm going white-and-still for six
   seconds while the butler quips is a legibility risk with real gameplay cost. Three options for the
-  owner: (a) exempt the ALARM family from preemption entirely; (b) let flashers alone keep running
+  user: (a) exempt the ALARM family from preemption entirely; (b) let flashers alone keep running
   when the underlying scheme is an alarm; (c) accept it as a dramatic beat and let the raid land.
 
-**IV-2 · The Aside** — *he is muttering to himself, not addressing the room.*
+**IV-2 · The Aside** — *the user is muttering to the user, not addressing the room.*
 - Subordinate variant for the lore-leak lines that do not deserve a full hold. **One** fixture — the
   nearest, or a single beacon — rises to `Held` and dims back over a few seconds. The rest of the ship
   keeps running its scheme untouched. P=2, no flashers, no preemption, real time, harmless.
@@ -439,13 +439,13 @@ player will live under them; a scheme that is only good for five minutes cannot 
   as the light gathering itself for more.
 - **Brightness** **Above** normal, and rising. Notable as the only scheme whose gameplay pressure is
   not a dimming — bright light is not a work penalty, so this one is an *assault on the player's eye*
-  rather than on his colony's output. Whether that is enough of a bane is an owner call.
+  rather than on the user's colony's output. Whether that is enough of a bane is an the user's call.
 - **Rate** Slow pulse, ~10–20 s per cycle. Few changes per fixture.
-- **Flashers** No, and it would be wrong: Sh'kaar is not a strobe, he is an excess.
+- **Flashers** No, and it would be wrong: Sh'kaar is not a strobe, the user is an excess.
 - **Says** Sh'kaar the All-Searing, pleased — which is bad news. Exposure, killing light, attention
   from the wrong god.
 - **Hours — technically safe** (no dimming, no penalty), which makes it a nastier long reign than the
-  dark ones: unpleasant without being measurable. Flag for the owner as possibly *too* comfortable.
+  dark ones: unpleasant without being measurable. Flag for the user as possibly *too* comfortable.
 - **Partial** Weakens badly. Its power is having nowhere outside it, so at half the grid it is just
   bright. **Recommendation:** require a large allocation share, or suppress it below one.
 
@@ -495,7 +495,7 @@ handing the speed to a few designated flashers does not produce a weaker version
 different scheme (which already exists — Standing Red, I-3). Dead, not deferred.
 
 **REFUSED · Total Dark** — the mourning family taken to zero: every fixture off, the ship silent. It
-fails law 6 in a way I did not expect and that is worth the owner's attention: **it is
+fails law 6 in a way I did not expect and that is worth the user's attention: **it is
 indistinguishable from an actual blackout.** A scheme that cannot be told apart from a power failure
 cannot carry meaning — the player will read a god's deepest statement of grief as a battery problem
 and go check the conduits. So the Mourning family **floors at `Ember`** (VI-2) and never reaches zero,
@@ -558,7 +558,7 @@ is not.
 2. **Standing Red** (I-3) — mass `r_m = 0`; cost is `f · r_f · k` with `f` small by construction. The
    fastest-*looking* scheme in the catalog is close to its cheapest. This is what law 4 buys.
 3. **The Butler Rises** (IV-1) — a bounded burst, then `r_m = 0` through the hold. Near-free while
-   held, which is why it can fire on every line he speaks.
+   held, which is why it can fire on every line the user speaks.
 4. **The Tell** (VII-3) — one fixture, occasionally. Cheaper than any territory slice would be, which
    is an argument for the tremor beyond the aesthetic one.
 5. **Lamplight · Ledger Gold · Tidewater · The Long Dim** (III-2, III-4, III-3, VI-2) — low `r_m`,
@@ -594,7 +594,7 @@ Every engine-dependent assumption in this document, in one place.
 3. The cost of one glow-grid update, and whether it is **area-scoped** (§6 — could reorder the ranking).
 4. Whether an **off-tick real-time update hook** exists that keeps running while the game is paused.
    **Law 5 depends entirely on this**; if it does not exist, every gesture here degrades to game time
-   and the pause behaviour the owner asked for is not available.
+   and the pause behaviour the user asked for is not available.
 5. Whether **power-conduit adjacency** is cheaply enumerable at runtime (II-2; degrades gracefully).
 6. Whether **level** and **colour** share a cache path (III-1's claim to be the cheapest palette).
 7. The count of colour-adjustable fixtures on a real Utinni — that is the player's build, not a
@@ -602,7 +602,7 @@ Every engine-dependent assumption in this document, in one place.
 
 ---
 
-## 8. What the owner should rule on
+## 8. What the user should rule on
 
 1. **Laws 3 vs 7.** Is "illumination is the lights' only world effect" the right reading? (§0)
 2. **The Butler's preemption vs alarms.** Exempt the alarm family, exempt only the flashers, or accept

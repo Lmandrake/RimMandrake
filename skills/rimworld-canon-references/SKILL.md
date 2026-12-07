@@ -10,7 +10,7 @@ species and creature. A directory holds an entry (a `description.md` file) and i
 exists because a text-only prompt invents appearance wrong.** `AGENT_BRIEF.md` in the library opens with that reason,
 and that reason is the whole point.
 
-`design/RimMandrake/standing_rulings.md` §What is where says what the library holds, and holds the owner's standing
+`design/RimMandrake/standing_rulings.md` §What is where says what the library holds, and holds the user's standing
 rules for the library.
 
 One rule governs this file: **for any subject with an entry, the entry is the brief. Read the entry before you draw,
@@ -123,7 +123,7 @@ non-canon.**
 - **"Star Wars style" naming is not Star Wars IP: the tier line is IP, not flavour.**
   - An invented exotic name may live in the franchise-free `RM_` tier. Only a genuine canon name routes through the
     Utinni patch layer.
-  - Owner, 2026-09-22: "The top mod without star wars will look precisely the same as the star wars enhanced one save
+  - The user, 2026-09-22: "The top mod without star wars will look precisely the same as the star wars enhanced one save
     for any star wars beasts we populate it with".
   - The ruling is question Q11a (a name that only sounds like Star Wars) in
     `design/RimMandrake/biome_mod_architecture.md`.
@@ -145,7 +145,7 @@ non-canon.**
 
 ## 3. Classify the defect BEFORE proposing a fix
 
-The three classes and their fixes are the owner's. The table is in `AGENT_BRIEF.md > Two sections every entry must
+The three classes and their fixes are the user's. The table is in `AGENT_BRIEF.md > Two sections every entry must
 carry`. `design/RimMandrake/standing_rulings.md` §What is where restates the classes. The table does not say **how to
 tell which class you are looking at**. So ask these questions in order:
 
@@ -177,7 +177,7 @@ applies in each case.
 Most entries have an empty `## ruling`. The words `(empty — owner has not reviewed …)` also mean an empty ruling.
 Empty is the normal state, and the entry is fully usable.
 
-- The owner rules on a deliberate departure from canon (`AGENT_BRIEF.md`, his ruling of 2026-09-15). The
+- The user rules on a deliberate departure from canon (`AGENT_BRIEF.md`, the user's ruling of 2026-09-15). The
   Conductor may rule on one too, as its own recorded act (§5).
 - Ambiguity and contested regens go to an art-judge agent first (`design/RimMandrake/delegation_policy.md`,
   2026-10-22).
@@ -188,24 +188,24 @@ an empty ruling into a blocker.
 Where a ruling **does** exist:
 
 - **The ruling outranks the sourced canon and the visual brief**, including the library's own earlier read. Example:
-  the owner rejected the quadruped finding in `gizka`. The brief's line was superseded. The entry now says bipedal.
+  the user rejected the quadruped finding in `gizka`. The brief's line was superseded. The entry now says bipedal.
 - **The ruling usually names a specific image FILENAME** as the reference of record. Use the file that the ruling
   names, not your own pick from the directory.
 - The ruling often carries verbatim instructions ("Follow #3 closely", "Make it Olive colored").
-- The named file can be gone: a later ruling of the owner deleted it (for example `cancell` and `dragonsnake`). Then
+- The named file can be gone: a later ruling of the user deleted it (for example `cancell` and `dragonsnake`). Then
   follow the later ruling. The entry's `## Visual brief` or `## ruling` says what replaced the file.
 
-⚠️ **Reading a drafted checklist to the owner line by line is how you find out which items were never his intent.**
+⚠️ **Reading a drafted checklist to the user line by line is how you find out which items were never the user's intent.**
 One sitting read such a checklist, in the style of `## Must show`. That sitting produced three rulings that DELETED
 art. One ruling turned a doc's own self-described hardest, precedent-less asset into an asset that was already on the
-list. If the owner cannot accept a line, the cause is usually not a sourcing error. Usually somebody invented a design
-claim and never tested it against his intent.
+list. If the user cannot accept a line, the cause is usually not a sourcing error. Usually somebody invented a design
+claim and never tested it against the user's intent.
 
 ---
 
-## 5. Cosmetic changes are judged by a second agent, not asked of the owner
+## 5. Cosmetic changes are judged by a second agent, not asked of the user
 
-Owner, 2026-10-22: *"Nearly everything including art."* The policy is `design/RimMandrake/delegation_policy.md`. The
+The user, 2026-10-22: *"Nearly everything including art."* The policy is `design/RimMandrake/delegation_policy.md`. The
 constraints are in `design/RimMandrake/art_judge_brief.md`. The brief keeps the reason of the old rule: a pawn cosmetic
 change must not break animated faces. Read this table at the moment that you are about to act:
 
@@ -213,8 +213,8 @@ change must not break animated faces. Read this table at the moment that you are
 |---|---|
 | record a finding, limit or contradiction **in the entry** | nothing — recording is not fixing |
 | add/remove/swap a head, eye, skin, hair or body gene | a judge agent's KEEP (brief §F, Cosmetic changes to pawns), logged `--why "delegated: cosmetic"` |
-| change a `texPath`, or replace shipped art with a regen | a judge agent's KEEP; never over a picture he KEPT (that stays his; the open exceptions are in policy §2) |
-| depart from canon deliberately, or write an entry's `## ruling` | the owner, or the Conductor window as its own recorded act (policy §2). A helper, judge or other seat only records a ruling that one of them gave |
+| change a `texPath`, or replace shipped art with a regen | a judge agent's KEEP; never over a picture the user KEPT (that stays the user's; the open exceptions are in policy §2) |
+| depart from canon deliberately, or write an entry's `## ruling` | the user, or the Conductor window as its own recorded act (policy §2). A helper, judge or other seat only records a ruling that one of them gave |
 
 ---
 
@@ -241,7 +241,7 @@ Entries cite defNames and repo paths, and both move. Make three checks, all offl
 - an upstream Wookieepedia `File:` title;
 - a sibling sprite that lives under `design/Jawa/fauna/sprites/`;
 - another entry's asset, by cross-reference (`mon_calamari` names a bad image that `rakata/` once held);
-- an image that the entry records as deleted or absent. The realism sweep of 2026-10-08 (the owner's order to replace
+- an image that the entry records as deleted or absent. The realism sweep of 2026-10-08 (the user's order to replace
   cartoon images) deleted many images. And "there is **no** `donor_current_sprite.png`" is a correct statement that
   repo art is missing, not a dangling reference.
 
@@ -252,7 +252,7 @@ Entries cite defNames and repo paths, and both move. Make three checks, all offl
 - **Writing or refreshing an entry**: `canon_references/AGENT_BRIEF.md`. That file is the operating doc. `AGENT_BRIEF.md`
   holds the format, sourcing discipline, the fetching route, the 2000px-image trap that kills a session, and the
   write-incrementally rule. This skill only says how to *consume* what that file produces.
-- **The owner's library-wide rulings** (the three defect classes, what an empty ruling means):
+- **The user's library-wide rulings** (the three defect classes, what an empty ruling means):
   `design/RimMandrake/standing_rulings.md` §What is where, and `AGENT_BRIEF.md`.
 - **Sprite craft** → `generating-rimworld-sprites`.
 - **Genes, heads and why a species "has no art"** → `rimworld-xenotypes`.
@@ -265,7 +265,7 @@ Entries cite defNames and repo paths, and both move. Make three checks, all offl
 - Those lines are entry authors' recorded findings. `AGENT_BRIEF.md` says of the
   `useSkinShader: false` limit that what actually renders needs in-game confirmation.
 - RimSage (`mcp__rimsage__*`) answers on Archmagi (the Windows desktop) only. RimSage has never connected on the Laptop
-  (the owner's Mac, `mt-400028`). So what the shader or the renderer actually does **cannot be measured on the Laptop
+  (the user's Mac, `mt-400028`). So what the shader or the renderer actually does **cannot be measured on the Laptop
   at all**.
 - Cite the limit as the entry's finding, or answer UNMEASURED.
 

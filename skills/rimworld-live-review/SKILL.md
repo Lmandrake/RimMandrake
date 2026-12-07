@@ -36,7 +36,7 @@ twice as much here, because the proof is a picture.
 Screenshots land in `.../RimWorld by Ludeon Studios/Screenshots/`. Copy them to `Transient/` and view them. **A
 screenshot is a cache, not an observation**, until you have looked at it.
 
-🔴 **No walkthrough map or review save reaches him until you have looked at every station** (owner, 2026-10-22:
+🔴 **No walkthrough map or review save reaches the user until you have looked at every station** (the user, 2026-10-22:
 *"No walkthrough maps unless you've zoomed in on every station and stared at the screenshot for potential issues
 related to the mod, ok? Typical graphics problems, connections, making sure each graphic objects is recognizable as
 what it is"*). At each station:
@@ -47,22 +47,22 @@ what it is"*). At each station:
    - Does every connection meet (hose into reel, pipe into fitting)?
    - Does anything run under a building, or draw over a thing that belongs on top of it?
    - Is each object recognisable as what it is?
-3. Fix or remove a broken station. Then tell him in one line what you caught.
+3. Fix or remove a broken station. Then tell the user in one line what you caught.
 
 On the 2026-10-22 FlowWorks walk, checks of the framing alone missed exactly these faults. A naive Opus judge may do the
 staring. The rule is `standing_rulings.md` §Nothing reaches the owner unread.
 
 ## This vs a review sheet — and why neither verdict is final
 
-A quick game load on a SMALL mod list, staged with this skill, is a standing review tier, not a fallback (owner
+A quick game load on a SMALL mod list, staged with this skill, is a standing review tier, not a fallback (the user
 ruling, first art walk, 2026-09-14).
 
 - Use the live scene for questions of zoom level and scale. There the live scene beats a sheet. The pattern: a trimmed
   list (MINIMAL + content mods + overrides), a quicktest map, a spawn of each batch, a walk.
 - Use a sheet for a side-by-side comparison and for a check against canon.
 
-⚠️ **Neither verdict is durable on its own.** The owner said "call those done" of creatures that he saw in game. When he
-saw the same creatures on a sheet, he reversed that verdict to rerender. Bolotaur and Gualaar both went that way in one
+⚠️ **Neither verdict is durable on its own.** The user said "call those done" of creatures that the user saw in game. When the user
+saw the same creatures on a sheet, the user reversed that verdict to rerender. Bolotaur and Gualaar both went that way in one
 sitting (2026-09-15). So a shot that reads fine in the moment does not close the review. Before you call a batch of
 creatures finished, serve the sheet too.
 
@@ -78,7 +78,7 @@ The bridge answers Python in milliseconds. Each call that *you* issue as the mod
 - A biome review is ~50 bridge calls. Those calls make one Python invocation and one screenshot to read, not fifty turns
   of yours.
 
-**You are authorized to grow these scripts whenever it saves round trips** (owner, 2026-09-17). You may add options and
+**You are authorized to grow these scripts whenever it saves round trips** (the user, 2026-09-17). You may add options and
 whole new capabilities, on two conditions:
 
 1. Document the flag in the `--help` text or docstring of the script.
@@ -90,7 +90,7 @@ them behind a flag instead.
 
 **A scene for a mechanism mod comes from the mod's own proof script**, never staged by hand. Use the script's
 `prepare_site`, its dry plot (a plot with no water source beside it) and its control cases. The reason: a hand-staged
-scene shows something that the proof never reproduces. Then the owner judges a scene that nobody can rebuild.
+scene shows something that the proof never reproduces. Then the user judges a scene that nobody can rebuild.
 
 - Validate the site in the script first (water/source margin:
   `skills/live-debugging-proof-harness/references/lightspeed-authoring.md` §4).
@@ -143,7 +143,7 @@ python.exe src/RimMandrake/Utils/stage_review.py --map 1 \
 
 - `--layout grid` (the default) puts each kind on its own verified-open cell. The grid is **legible for art review**.
 - `--layout cluster` piles the counts around one point. The cluster gives the mood of a dense herd, but **tall pawns
-  overlap and hide each other, so never use it to judge one creature's art** (owner, 2026-09-17).
+  overlap and hide each other, so never use it to judge one creature's art** (the user, 2026-09-17).
 
 The sections below say *why* each step is there. Read them to understand the flags, and to stage by hand when the
 helper falls short.
@@ -217,7 +217,7 @@ keep the map (`Settlement.ShouldRemoveMapNow` holds the full list):
   (a settlement, site or camp), `jawa/world_tile_map_generate` by default makes a settlement of the player (parameter
   `faction`). On a tile
   that already has a **Settlement** of another faction, the map is not a home map. Read `parentFaction` in the reply.
-- **A living colonist stands on the map.** The fix for a non-home map (owner, 2026-09-17) is to **spawn a few colonists
+- **A living colonist stands on the map.** The fix for a non-home map (the user, 2026-09-17) is to **spawn a few colonists
   on it**: `jawa/spawn_pawn faction:"PlayerColony"`. While one lives, the engine does not cull the map. Then you can step
   and pause freely. The map does not become a home map, whatever the heading of this section says.
 
@@ -290,7 +290,7 @@ More traps for this section: [references/traps.md](references/traps.md) § 4. Pl
 
 ## 5. The shot — light, weather, fog, UI, frame
 
-The default capture, owner-ruled: **midday + clear first, then the biome's signature weather.** The clear midday pass
+The default capture, user-ruled: **midday + clear first, then the biome's signature weather.** The clear midday pass
 shows true colour and density. The signature pass (ashfall, blackrain, cinderfall…) shows the mood that defines the
 biome.
 
@@ -308,7 +308,7 @@ biome.
 - **Frame:** `rimworld/frame_cell_rect {x,z,width,height,paddingCells}` zooms to fit a rect. The call has been seen
   not to move the camera on its own. So the helper jumps to the rect centre first, then frames, then reads
   `get_camera_state` back.
-- 🔴 **`frame_cell_rect` does not zoom IN past the current zoom.** On the owner's full list the root size 24 gives a
+- 🔴 **`frame_cell_rect` does not zoom IN past the current zoom.** On the user's full list the root size 24 gives a
   ~149-cell-wide view. So a shot "framed on X, only X on screen" holds half the map. Call `set_camera_zoom` with the
   `sizeRange.min` value first, then frame. An 11-mod test list hid this fault, because its camera mod starts zoomed in
   (2026-10-11).
@@ -337,7 +337,7 @@ More traps for this section: [references/traps.md](references/traps.md) § 5. Th
 
 Some tests need a pawn to *perform* an action: build a structure, operate a bench, haul, plant. When the pawn cannot reach
 the job or is unfit to work, RimWorld silently never does the job. So a "nothing happened" result is usually
-the pawn, not the mechanism. The owner's checklist, 2026-09-17:
+the pawn, not the mechanism. The user's checklist, 2026-09-17:
 
 - **Put a HEALTHY colonist right next to the job.** With distance and a partial path, the job never starts.
   `prep_worker()` in `stage_review.py` spawns a fresh `PlayerColony` colonist at the job cell, so no distant
@@ -352,20 +352,20 @@ the pawn, not the mechanism. The owner's checklist, 2026-09-17:
 
 ## 6. Save one keeper per biome
 
-The owner's standing ruling is "review options as savegames". After you stage a biome well, **save it** (`--save <NAME>`).
-Then he can walk it, zoom it and read tooltips himself later.
+The user's standing ruling is "review options as savegames". After you stage a biome well, **save it** (`--save <NAME>`).
+Then the user can walk it, zoom it and read tooltips the user later.
 
 🔴 **Verify the save landed**: stat the named file in the Saves folder. `rimworld/save_game` has written the CURRENT slot
 instead of the given name. So if you trust the returned path, you can overwrite a keeper. The helper stats
 `Saves/<name>.rws` and reports its size.
 
-Keepers stay until the owner says delete. Name them per biome (`PYRELANDS_REVIEW`, `SCALD_REVIEW`, …).
+Keepers stay until the user says delete. Name them per biome (`PYRELANDS_REVIEW`, `SCALD_REVIEW`, …).
 
 A keeper save records its mod list, and the game refuses a load that misses any of them (save.missing_mods). A live proof that needs a review save builds it on the list it runs on (`human_review.py --build --load <site fixture> --save`).
 
 ## 7. Reset cadence for a biome-by-biome campaign
 
-When you test every biome in turn, the reset rule is simple (owner, 2026-09-17):
+When you test every biome in turn, the reset rule is simple (the user, 2026-09-17):
 
 - **If you changed files** (a def, a biome XML, an assembly): the running game holds the old defs in memory. A deploy to
   the Mods folder is not enough on its own. **Restart the game**, so that it parses the files at startup, then re-stage.
@@ -384,7 +384,7 @@ When you test every biome in turn, the reset rule is simple (owner, 2026-09-17):
   a step warns about "losing items from the game", ignore the warning: the map is a throwaway review map, and you reload
   to reset anyway.
 - Never write over a canonical world save (`infrastructure/state/CANONICAL_SAVE.md`). Every other save is disposable, but
-  a save that waits for his review stays until he rules. Always say which map a shot came from.
+  a save that waits for the user's review stays until the user rules. Always say which map a shot came from.
 
 ## 8. The scripts this composes
 
@@ -453,12 +453,12 @@ Bith 5. Only Ugnaught, Nelvaanian and Umbaran carry exactly 1, so a single pawn 
 Spawn **4+ per species in a labelled column**. If you do not, the reviewer rules on one random draw and believes that the
 draw is the species.
 
-## 8d. A line-up the owner must RECOGNISE — his five corrections (owner, 2026-10-06)
+## 8d. A line-up the user must RECOGNISE — the user's five corrections (the user, 2026-10-06)
 
 The 2026-10-06 xenotype grid failed review on all five counts. `stage_xenotype_grid.py` now does each one. Each one
 applies to any line-up of species, creatures or kinds:
 
-1. **Label by what he recognises: the race or species, never the pawn's random name.**
+1. **Label by what the user recognises: the race or species, never the pawn's random name.**
    *"you should have labeled each of them by the Race I'm supposed to recognize, not by
    random names."* Rename every subject (`jawa/set_pawn_identity single=<race>`) and pin a `jawa/review_label` above it.
 2. **Face the camera.** *"they are looking away from the camera."* DRAFT the subjects and let a few ticks pass (*"If you
@@ -479,9 +479,9 @@ applies to any line-up of species, creatures or kinds:
 `ticksGame` is near 0 AND no subject from the last run is there. Or restart the game, which takes under a minute on a
 small test list. Save the finished line-up as a keeper.
 
-When you refer to an image, **open the image for him, in front of his windows**
+When you refer to an image, **open the image for the user, in front of the user's windows**
 (`python3 src/RimMandrake/Utils/open_front.py <path>`). A bare `powershell.exe Start-Process` from WSL opens it behind
-his windows. Never hand him a bare link. Read the image yourself first.
+the user's windows. Never hand the user a bare link. Read the image yourself first.
 
 ## 9. When a shot still comes out wrong — the checklist
 

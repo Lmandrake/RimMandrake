@@ -2,7 +2,7 @@
      infrastructure/state/items/RAKATAN_ARCHOTECH_MACHINES_1.md, and reconciled
      against that item's later rulings the same day (revised ratios, the 1.0
      donor rung, the withdrawal of "exceeds modern", the layer-1 assembly, the
-     Ninefold impulse API). That item is the authority on what the owner said
+     Ninefold impulse API). That item is the authority on what the user said
      and ruled; this file is the design that follows from it. Where the two
      differ, the item wins and this file is wrong. Nothing on the item's
      "Still open" list is decided here.
@@ -20,7 +20,7 @@ one part of the way back but never all the way. There are exactly three states
 a found machine can be in — **Wrecked**, **Kludged**, **Refurbished** — one
 ladder for every ancient thing, fixed installation or carried relic, and
 **three-quarters** of the original is the ceiling no hand passes unless the
-player switches the cap off himself. The original — the ordinary modern machine
+player switches the cap off the user. The original — the ordinary modern machine
 the mod's donor already ships — sits above all three at 1.0, out of reach by
 default, which is the whole point: **you use this mod when you cannot build the
 real thing at all.** Everything else in this design is about who climbs the
@@ -97,9 +97,9 @@ for every ancient thing.
 Ruling 2 caps it: nothing equals or exceeds the original, and the cap is
 enforced at **0.75 by a default rather than by arithmetic** — a **Mod Setting,
 defaulting to OFF**, allows full restoration to 1.0. A player may switch it on;
-that is deliberately his choice, and with it off 0.75 is hard.
+that is deliberately the user's choice, and with it off 0.75 is hard.
 
-**1.0 means the UNMODIFIED DONOR DEF — the ordinary modern machine.** Owner:
+**1.0 means the UNMODIFIED DONOR DEF — the ordinary modern machine.** The user:
 *"this mod generally will be used when you CANNOT build the original technology
 (that's the current intention)."* So the ladder does **not** climb past modern
 rim-tech and was never meant to: a Refurbished machine is a **substitute for
@@ -108,11 +108,11 @@ working machine, built from scrap, when you could not have built the real one at
 all. Its value is availability, not power, and **nothing in this mod needs
 balancing against a fear of it being too strong.**
 
-**Every ratio is player-tunable.** Owner: *"Mod settings should allow the player
+**Every ratio is player-tunable.** The user: *"Mod settings should allow the player
 to modify the functionality of each setting."* The three numbers above are
 defaults, not constants (§7).
 
-⚠️ **And the ratios are PER DEVICE CLASS, not universal.** Owner: *"the 0.001
+⚠️ **And the ratios are PER DEVICE CLASS, not universal.** The user: *"the 0.001
 weak output is intended for batteries, not factories and other functional
 devices, to allow the 'flickering faint LED look'."* 0.001 exists to make a dying
 battery flicker; it is the battery number and nothing else. **A Wrecked factory
@@ -128,7 +128,7 @@ Two shapes of machine, and the ladder is easy on one and hard on the other.
 **Scalar machines** have a single number for capability. A battery's capability
 is stored charge; the ratios apply exactly and unambiguously, and the fiction
 lands for free — *"their batteries just slowly lose capacity over millennia yet
-still work"* is a spec, not a metaphor. This is the case the owner reached for
+still work"* is a spec, not a metaphor. This is the case the user reached for
 to explain the idea, and it is the easiest case there is.
 
 **Compound machines** have no single number. A factory's capability is
@@ -163,7 +163,7 @@ no 0.75 column, because no 0.75 def exists yet.
 **The bold column is the 1.0 rung, and that is what resolves it.** The shipped
 top tier is field-for-field identical to the donor's modern machine,
 deliberately — the XML says so at its own costList: *"Identical to the donor,
-per the owner's 'otherwise identical mechanics underneath'. Every field below
+per the user's 'otherwise identical mechanics underneath'. Every field below
 this line matches `VFEFactory_AutomatedSmelter` except texPath, defName, label
 and description. Keep it that way — this def is the A/B comparison target."*
 Under ruling 1 that instruction is **still correct** — but the def it describes
@@ -246,7 +246,7 @@ instruction to ship a machine that produces one ingot per century.
 - On a **scalar** machine, implement it **literally** — a battery holding a
   thousandth of its charge is harmless, cheap, and delivers the fiction perfectly
   the first time a player checks it. This is the case 0.001 was chosen for and the
-  only case it is ruled for: the owner's stated purpose is the *"flickering faint
+  only case it is ruled for: the user's stated purpose is the *"flickering faint
   LED look"* of a dying battery.
 
 🔴 **0.001 is therefore not the compound-machine number, and the compound number
@@ -316,12 +316,12 @@ layer below's defName; the reverse never happens.
 | the Utinni's own wreck placement | 3 | map authoring, not a def |
 | the sacred-scrap deconstruct restriction | 3 | it is a precept/policy, so it is the clan's |
 
-🔴 **Every cosmetic row above is a delegated art call** (owner, 2026-10-22,
+🔴 **Every cosmetic row above is a delegated art call** (the user, 2026-10-22,
 `design/RimMandrake/delegation_policy.md`): grade art, the layer-2 reskin, texPath
 moves, any skin, head, eye or render-node change is made once a judge agent (not
 the maker) returns KEEP against `design/RimMandrake/art_judge_brief.md` — which
 keeps the 2026-09-15 reason: a change must not break animated faces. Logged
-`--why "delegated: cosmetic"`; he reviews the curated result.
+`--why "delegated: cosmetic"`; the user reviews the curated result.
 
 **Two placements worth stating because they look like layer 1 and are not.**
 Sacred scrap is a *clan rule* — `wrecked_machines_resurrection.md` item 4 ruled
@@ -336,7 +336,7 @@ is made of them.
 
 ### 4.1 Manual refurbishment — components plus tech from the ship
 
-Owner, verbatim: *"refurbishment requires Ancient Components, a truly scarce and
+The user, verbatim: *"refurbishment requires Ancient Components, a truly scarce and
 valuable resource as well as the tech to do so (from the ship)."*
 
 - **Ancient Components** are the gate on every grade step. Scarcity caps the
@@ -353,7 +353,7 @@ valuable resource as well as the tech to do so (from the ship)."*
 
 ### 4.2 The floor — the ship's recovery
 
-Owner, verbatim on the timing: *"players will be manually upgrading systems for
+The user, verbatim on the timing: *"players will be manually upgrading systems for
 quite some time long before the ship gets the ability to 'bring everything up
 to some base level' across the board. It raises the floor to save the players
 from manually repairing everything all the time."*
@@ -394,7 +394,7 @@ touches machines aboard the ship, it is operating in the same territory as that
 authored sequence. Whether the floor *is* that sequence seen from another angle,
 or a second mechanism beside it, is not stated anywhere. It should be.
 
-### 4.4 The tension the owner flagged — framed, not decided
+### 4.4 The tension the user flagged — framed, not decided
 
 Two paths that both raise a machine's grade must not make each other pointless,
 and with only three grades there is very little room between them. This is on
@@ -409,7 +409,7 @@ would be no peak above the floor). The optional 1.0 rung does not rescue that
 third case: it is **off by default**, so a design that needs a peak above the
 floor would depend on a setting most players never touch.
 
-⇒ **The owner's own words may already dissolve this.** *"the ship's auto-repair
+⇒ **The user's own words may already dissolve this.** *"the ship's auto-repair
 systems … refurbish ever-larger machines onboard automatically"* describes a
 progression axis of **size**, not grade: a fixed target grade that reaches
 steadily bigger machines, so the meter is "how large a thing can she handle
@@ -450,7 +450,7 @@ finally getting its home.
 
 **The constraint nobody has priced.** The player's ideoligion is not generated
 at runtime — it is `The Salvation.rid`, a fully expanded runtime ideo with 103
-precepts, the owner's approved artifact, loaded at game start
+precepts, the user's approved artifact, loaded at game start
 (`ideoligion/APPROVED.md`: *"A `FactionDef` ideo block is a constraint on
 generation … There is no field that accepts a `.rid`"*). A new precept therefore
 needs **two** things: a `PreceptDef`, and an entry in the `.rid`, injected by
@@ -472,9 +472,9 @@ layer is promised. Marked UNVERIFIED (§8 U10), not asserted.
 
 ### 5.3 The divine reaction — both scalars
 
-Ruling 7 in the item records the owner's words — *"The ship has its literall
+Ruling 7 in the item records the user's words — *"The ship has its literall
 'mood' (vector among the gods) increased when ancient relic artifacts are
-installed on the ship"* — and flags which scalar he meant as UNRULED. The
+installed on the ship"* — and flags which scalar the user meant as UNRULED. The
 session resolved it: **both.**
 
 - **Satiation** — the signed per-god ledger, moved by what the colony does. A
@@ -494,7 +494,7 @@ entry point at all** — Mood is a private self-driven random walk
 (`StepMoodWalk`), and there is no method that moves it from outside. A
 temporary lift also implies decay, which is new saved state.
 
-⇒ Ruling 7 cannot be built in layer 3 alone, and **the owner has authorized the
+⇒ Ruling 7 cannot be built in layer 3 alone, and **the user has authorized the
 piece it needs**: a **generic external-impulse API in Ninefold** so that anything
 can nudge a god's Mood, with relics as its first caller. So this is settled, not
 a conflict — "both scalars" is buildable, and the one-layer-down cost is
@@ -530,32 +530,32 @@ Session record: it pleases **⑨ Ozzik** and **⑤ Rekko**, and angers **① Ish
 
 Why each, in the terms their own shipped matrix pages already use:
 
-- **Ozzik** — ambition's god. Every advancement feeds him "regardless", and
-  refurbishment is advancement wearing a humble face. His satiation is a
+- **Ozzik** — ambition's god. Every advancement feeds the user "regardless", and
+  refurbishment is advancement wearing a humble face. The user's satiation is a
   pride-meter that draws fire, so this is a cost, not a reward.
-- **Rekko** — salvage's god. His DEEDS + literally include *restoring
-  wrecks/ruins-finds*; he cannot be offended by a restoration. And his
+- **Rekko** — salvage's god. The user's DEEDS + literally include *restoring
+  wrecks/ruins-finds*; the user cannot be offended by a restoration. And the user's
   Body-vision is full restoration.
 - **Ishko** — a Refurbished machine runs, and a running machine draws power,
   throws heat, makes light and noise. A working factory is a colony that can be
   seen. A reliquary of them cannot be hidden at all.
-- **Ta'Baa** — the better a fixed installation works, the more it roots you. His
-  L curse is *The Burning of the Root*: he destroys the thing keeping you here.
+- **Ta'Baa** — the better a fixed installation works, the more it roots you. The user's
+  L curse is *The Burning of the Root*: the user destroys the thing keeping you here.
   A Refurbished factory is that thing, by definition.
-- **Oomo** — chambers given to machines instead of broods. He already fights Ohm
+- **Oomo** — chambers given to machines instead of broods. The user already fights Ohm
   over exactly this, and dislikes even a droid idling in a sleeping room.
 
 **The fracture.** Canon's bloc map (`divine_satiation_engine.md` §4d) files
 **Ishko + Ta'Baa + Oomo + Rekko** together as the humble/resilient survival
 bloc — hide, flee, seed, restore — and names **Rekko ⇄ Ozzik** as the sharpest
 internal war in the pantheon. On this one act, Rekko votes with Ozzik against
-his own three blocmates.
+the user's own three blocmates.
 
 That is not a bug in the bloc map; it is the most interesting thing the ladder
 does. The bloc holds on *what the ship should become*, and splits on *what the
 clan should do this afternoon*. Rekko's alignment is with the deed, not with the
-politics: a wreck brought back is his sacrament regardless of who else is offended,
-and he will take the same side as his flat opposite to get it. It gives the
+politics: a wreck brought back is the user's sacrament regardless of who else is offended,
+and the user will take the same side as the user's flat opposite to get it. It gives the
 Council of Voices an argument that cannot be predicted from the blocs — and it
 gives the player a real, legible choice, because there is no configuration of
 piety in which refurbishing is free.
@@ -563,9 +563,9 @@ piety in which refurbishing is free.
 **Two consequences that fall out without new rules.** High Ozzik satiation is
 already a standing upward bias on Sh'kaar's and Zizzik's rolls (§8), so
 refurbishment feeds both hungry gods through the pride channel. And ② **Ohm** is
-unnamed by the ruling but his shipped page awards satiation for *"machines built
+unnamed by the ruling but the user's shipped page awards satiation for *"machines built
 and powered"* and *"ship systems restored"* — refurbishment is the single most
-Ohm-pleasing act in the mod. Leaving him off the list would contradict a page
+Ohm-pleasing act in the mod. Leaving the user off the list would contradict a page
 that has already shipped (→ §9.2-D).
 
 ### 5.5 Two canon lines this collides with
@@ -575,8 +575,8 @@ under the house rule wrong material is deleted rather than annotated. Naming
 them here so the correction is a decision and not a discovery:
 
 1. **Ozzik's matrix page, DEEDS −**: *"grief-valve: restoring RAKATAN works
-   feeds his grief-side gently **without the pride spike**"* — filed under
-   humility, and repeated in his L-curse tail. Ruling 4 says reaching for the
+   feeds the user's grief-side gently **without the pride spike**"* — filed under
+   humility, and repeated in the user's L-curse tail. Ruling 4 says reaching for the
    top grade *is* the pride spike. A reconciliation exists and is worth one
    line: **grade decides which face of Ozzik answers.** Kludging a dead ancient
    thing is humble work and feeds the grief-side. Reaching for Refurbished —
@@ -586,7 +586,7 @@ them here so the correction is a decision and not a discovery:
    is the only true path.**"* Ruling 2 caps every hand at three-quarters by
    default, so Rekko's platform is **unattainable in the shipped configuration** —
    the one god whose vision of the ship cannot be delivered, in an endgame that is
-   a contest over which vision wins the hull. That is either excellent tragedy (he
+   a contest over which vision wins the hull. That is either excellent tragedy (the user
    is the god who is right about what to want and wrong about whether it can be
    had) or a hole in the endgame. It should be one of those on purpose.
 
@@ -604,7 +604,7 @@ them here so the correction is a decision and not a discovery:
 
 Ruling 9: the artefact in front of the pawn is the research subject, and the
 route is Research Reinvented's `SpecialResearchOpportunityDef` with
-`opportunityType Analyse`. **Not Anomaly's study system** — owner-benched
+`opportunityType Analyse`. **Not Anomaly's study system** — user-benched
 (*"not fun to user"*), and `CompStudiable` gates on monolith level, which this
 campaign's `generateMonolith false` never raises.
 
@@ -641,7 +641,7 @@ Three things the grade ladder adds to it:
    rungs this gets worse, because the player may want to keep studying after
    rung one.
 3. **`targetIterations 5.0`** under RR's default `ReverseEngineering` category is
-   the "slowly" the owner asked for, tuned by RR's author rather than invented
+   the "slowly" the user asked for, tuned by RR's author rather than invented
    here. The first dial to reach for is our own def's `importanceMultiplier`,
    because it is scoped to our machine. **Do not patch RR's category settings** —
    they are global across the whole stack.
@@ -654,11 +654,11 @@ carried relic is.
 
 ## 7. Mod Settings — layer 1
 
-House rule, owner 2026-09-12: every mod ships a real settings screen — on/off
+House rule, the user 2026-09-12: every mod ships a real settings screen — on/off
 per major feature, tuning where a number is the experience, defaults = shipped
 behaviour, all-off degrades gracefully.
 
-**The assembly question is closed: layer 1 gets one.** Owner, 2026-09-15 — the
+**The assembly question is closed: layer 1 gets one.** The user, 2026-09-15 — the
 pure-XML protection is **REVERSED**, and the false `MOD_OPTIONS_RETROFIT_1`
 exemption (*"pure texture reskins, no `Source/` dir, nothing to toggle beyond
 enabling/disabling the mod itself"*) has been deleted. Both clauses of it were
@@ -684,7 +684,7 @@ the exception is load-bearing:
 | Ancient Components as the gate | on/off | on | off: grade steps cost only ordinary materials — the "I do not want a scarcity economy" switch |
 | Ancient Component cost multiplier | slider | 1.0 | the scarcity dial |
 | worth-by-size multiplier | slider | 1.0 | scales relic market value — the wealth/raid-points wire in §2.5 |
-| **the three grade ratios, per device class** | sliders | 0.001 / 0.2 / 0.75 | the ratios themselves. Owner: *"Mod settings should allow the player to modify the functionality of each setting."* Because the ratios are **per device class** (§2), one global triple is the wrong shape — a scalar (battery) group and a compound (factory) group at minimum, and the compound Wrecked value is unset (§9.1) |
+| **the three grade ratios, per device class** | sliders | 0.001 / 0.2 / 0.75 | the ratios themselves. The user: *"Mod settings should allow the player to modify the functionality of each setting."* Because the ratios are **per device class** (§2), one global triple is the wrong shape — a scalar (battery) group and a compound (factory) group at minimum, and the compound Wrecked value is unset (§9.1) |
 | Wrecked destructibility | on/off | on | whether a Wrecked relic can be destroyed at all (§9.2-F) |
 | grade-change signal | on/off | on | publishes the neutral signal layer 3 subscribes to. **Labelled**: off breaks dependent mods' reactions |
 
@@ -741,7 +741,7 @@ source says so itself.
   socket?
 - Can the ship's floor ever reach `Refurbished`, or does it stop at `Kludged` —
   with only three grades, the floor has very little room to move. *(§4.4 offers
-  a reading that may dissolve this: the owner's own "ever-larger machines"
+  a reading that may dissolve this: the user's own "ever-larger machines"
   describes a size axis, not a grade axis.)*
 - Does the reliquary need to be readable by the endgame's contest over the
   ship's future, or does Salvation Engine keep that to itself?
@@ -783,7 +783,7 @@ which suffix. **No defName is invented here.**
 (§2.5.) It also feeds Ozzik's "wealth milestones", and the floor makes the hoard
 appreciate with no player input.
 
-**D. Is ② Ohm pleased by refurbishment?** His shipped matrix page says he must
+**D. Is ② Ohm pleased by refurbishment?** The user's shipped matrix page says the user must
 be — *"machines built and powered"*, *"ship systems restored"*. Ruling 4 names
 only Ozzik and "others". Also unstated: ④ Mob'Unloo's view of a relic that is
 sacred and therefore unsellable.
@@ -827,7 +827,7 @@ the player's dial; get swamped by it and the impulse does nothing. It is
 Ninefold's call, and it is the last thing standing between ruling 7 and code.
 
 **L. Which grade does Rekko's endgame vision read?** (§5.5-2.) With the 1.0 rung
-gated behind a default-off setting, his *"full restoration is the only true path"*
+gated behind a default-off setting, the user's *"full restoration is the only true path"*
 is deliverable in one configuration and not the other. The endgame contest cannot
 be written until that reads one way.
 
@@ -843,7 +843,7 @@ below was changed by this pass.
 here.** The item says `_Repaired` → `_Refurbished`, written before 1.0 existed;
 but the `_Repaired` def is field-for-field donor-identical, which makes it the
 **1.0 rung**, not the 0.75 Refurbished grade (§2.2). One def has to become 1.0 and
-a second has to be authored at 0.75. Which suffix goes where is the owner's, and
+a second has to be authored at 0.75. Which suffix goes where is the user's, and
 no name is invented (§9.2-B).
 
 **Rename cost, first, because it decides the order of work.** Per

@@ -4,10 +4,10 @@ This page tells you how to draw one building in several grades of wear (for exam
 Pristine) and in the four facings (south, east, north, west), so that every picture is plainly the SAME machine and
 every wound, fix and patch sits on the same part in every facing.
 
-The method was made on the FlowWorks tar refinery in four runs. The owner passed the result. This page writes the
+The method was made on the FlowWorks tar refinery in four runs. The user passed the result. This page writes the
 order that those runs really used, with what failed on the way. It does not write the order from one sentence.
 
-The owner's words that ordered this page (about 9:40 PM PST 2026-11-30):
+The user's words that ordered this page (about 9:40 PM PST 2026-11-30):
 
 > Save the technique of drawing the pristine version of something, THEN learning how to degrade it various stages, THEN
 > learning how to rotate it (if that is indeed what you did) by recording that in the art generation skills please as
@@ -24,11 +24,11 @@ holds a rigid part map.
 
 ## The grade names
 
-The owner's names, from Wrecked to new: **Wrecked, Kludged, Refurbished, Pristine** (his words of about 9:22 PM PST
+The user's names, from Wrecked to new: **Wrecked, Kludged, Refurbished, Pristine** (the user's words of about 9:22 PM PST
 2026-11-30). Older pages and the tar refinery's file names say **Repaired** for the grade Refurbished. They are the same
 grade. Wrecked Machines calls the fourth level **Original**; its picture is the Pristine picture.
 
-His guidance for each grade, and the improved prompts that drew them, are in
+The user's guidance for each grade, and the improved prompts that drew them, are in
 `design/concepts/FlowWorks/version/next_version/works_four_levels_guidance_2026-11-30.md` and
 `design/concepts/FlowWorks/version/next_version/art_tar_refinery_four_levels_2026-11-30.md`. In short:
 
@@ -37,7 +37,7 @@ His guidance for each grade, and the improved prompts that drew them, are in
   car radiator for fins, a gas bottle for a lost vessel, rope and knotted cloth ties). A few lamps are lit.
 - **Refurbished:** each wrong fix is now a permanent mend that still reads wrong (wrong-colour welded plates, a pipe of
   the wrong metal, a bulging housing, a clamp that holds a lid shut). No straps, rope, leaks or open holes.
-- **Pristine:** the factory-new machine. For FlowWorks he asked that it be spacer technology (white composite, steady
+- **Pristine:** the factory-new machine. For FlowWorks the user asked that it be spacer technology (white composite, steady
   cyan LEDs, status lights), so that the baseline repairs stand out against it.
 
 The binding rule: each grade reads LOUDLY as its own grade at a glance, and no worn grade can pass for Pristine.
@@ -47,16 +47,16 @@ The binding rule: each grade reads LOUDLY as its own grade at a glance, and no w
 | step | input | output | who decides |
 |---|---|---|---|
 | 1. Part map and story sites, offline | one picture of the machine, its footprint | a list of parts in cells, a list of story sites, and a table: for each site and facing, full, partial or hidden | the maker; a program draws the table |
-| 2. Pristine in all four facings | the blockout of each facing (or a donor's four facings) and a look source | four Pristine pictures | a blind turning check; the owner's look |
-| 3. Each worn grade, SOUTH facing only, chained | the Pristine south; then each accepted grade | Wrecked south from Pristine south, Kludged south from Wrecked south, Refurbished south from Kludged south | a blind level check of each picture; a one-machine check of the four souths; the owner's look |
+| 2. Pristine in all four facings | the blockout of each facing (or a donor's four facings) and a look source | four Pristine pictures | a blind turning check; the user's look |
+| 3. Each worn grade, SOUTH facing only, chained | the Pristine south; then each accepted grade | Wrecked south from Pristine south, Kludged south from Wrecked south, Refurbished south from Kludged south | a blind level check of each picture; a one-machine check of the four souths; the user's look |
 | 4. The other three facings of each grade, all at once | ONE 2 x 2 sheet of the four Pristine facings, plus the accepted south of the grade | the grade's east, north and west, cut from one edited sheet | a blind turning check; a blind level check of each picture |
 | 5. Focused repairs | one accepted picture (or sheet) with one flaw | the same picture with only that flaw changed | the same check that found the flaw, once more |
-| 6. The pick image | the accepted pictures | one image: grades by facings, at true scale beside a vanilla human | the owner |
+| 6. The pick image | the accepted pictures | one image: grades by facings, at true scale beside a vanilla human | the user |
 
 **Where the record differs from the sentence "pristine, THEN degrade, THEN rotate":**
 
 - The Pristine is turned to all four facings FIRST, before any damage. The damaged pictures are never turned.
-- The degrade is learned on ONE facing (south), with the owner's look, before any other facing of a worn grade is
+- The degrade is learned on ONE facing (south), with the user's look, before any other facing of a worn grade is
   drawn.
 - The other facings of a worn grade are not drawn by turning the south picture. They are drawn by degrading the four
   Pristine facings together, in one edit of one sheet, with the accepted south of that grade as the model of each
@@ -66,7 +66,7 @@ The binding rule: each grade reads LOUDLY as its own grade at a glance, and no w
 - On the south facing the grades are chained (each from the grade before it). On the sheet, each grade is drawn from
   the Pristine sheet, not from the sheet of the grade before it.
 
-The owner proposed the sheet step himself, after the per-facing method kept a turning flaw: "you may need to generate
+The user proposed the sheet step the user, after the per-facing method kept a turning flaw: "you may need to generate
 all the rotations of the Pristine building first, then attempt to degrade all of them at the same time to get
 consistent effects" (about 8:05 AM PST 2026-11-30).
 
@@ -144,11 +144,11 @@ python3 .../tar_refinery_refine/refine.py turning Pristine 1
 - Wrecked south is one edit of the Pristine south. Kludged south is one edit of the accepted Wrecked south.
   Refurbished south is one edit of the accepted Kludged south. Each edit sees the picture of the grade before it, so
   each fix sits on its wound (`LEVEL_SOUTH` and `level_south()` in `refine.py`). In the refine round, each edit also
-  got the earlier picture of the same grade that the owner had judged, as image 2, so that what he accepted carried
+  got the earlier picture of the same grade that the user had judged, as image 2, so that what the user accepted carried
   over. A first draw of a new machine has no such picture.
 - **Repaint the WHOLE machine.** The first run kept every pristine pixel outside small wound regions (a paste-back).
-  That made the same machine exactly, and the owner refused it: "the wrecked isn't wrecked enough". On the next run,
-  which he called "MUCH closer", about 70% of the machine's pixels changed by more than 40 grey levels against the
+  That made the same machine exactly, and the user refused it: "the wrecked isn't wrecked enough". On the next run,
+  which the user called "MUCH closer", about 70% of the machine's pixels changed by more than 40 grey levels against the
   Pristine.
 - Every prompt carries:
   - `SURFACE[grade]`: what every surface shows at that grade, not only the sites;
@@ -162,7 +162,7 @@ python3 .../tar_refinery_refine/refine.py turning Pristine 1
   1.25 and a shift, best alpha overlap). A chained edit redraws the machine larger or higher, and the fit undoes that.
 - Draw two candidates of each prompt (`@A`, `@B`). The maker picks one by eye; the blind checks then judge it.
 - **The checks:** each picture alone in the blind level check, and the four souths in the one-machine check (Step 7).
-  Then the owner looks at the four souths. On the tar refinery, the Kludged and Refurbished sheets waited for his pass
+  Then the user looks at the four souths. On the tar refinery, the Kludged and Refurbished sheets waited for the user's pass
   of the souths; the Wrecked sheet was a trial in the same run as the new souths.
 
 ```
@@ -230,10 +230,10 @@ size. For a machine that the game shows larger than the cell, see "What is not k
 
 ## Step 6: the pick image
 
-One image for the owner: the grades as rows, the facings as columns, a vanilla human at the same scale, and each
+One image for the user: the grades as rows, the facings as columns, a vanilla human at the same scale, and each
 picture again at true scale. Under each picture: what the blind judge named it. A picture that failed a check gets a red
 frame and the word FAILED. `refine.py pick <out.png>`, `facings.py pick <out.png>`, `facings.py clamppick <out.png>`.
-Put it under `D:\ClaudeWork\rimmandrake\showings\` and look at it before he does.
+Put it under `D:\ClaudeWork\rimmandrake\showings\` and look at it before the user does.
 
 ## Step 7: the checks
 
@@ -248,7 +248,7 @@ with the picture under a random name. Records go to `judge/` beside the script.
 | **turning** (`refine.py turning`, `facings.py turning`) | the four facings of one grade, beside the story table and the site forms | is each wound, fix and patch where the table puts it, on the right side for each facing | SENSIBLE (or MOSTLY with no item of severity flaw), one machine YES |
 | **clamp** (question 5 of the level check, `CLAMP_QUESTION`) | the same picture at full size | for each clamp, name the TWO separate things between its jaws; do both pads touch; is the screw tight | `clamp_holds()` true for every clamp |
 
-- A picture that no judge checked does not reach the owner. After a repair, the check that found the flaw runs again
+- A picture that no judge checked does not reach the user. After a repair, the check that found the flaw runs again
   on the repaired picture.
 - The judge can misread a single picture. Twice it called a near-square picture "not the 2:1 shape of a 2 x 4
   footprint". The maker measured the same extent on the passed Pristine and ruled it a wrong reading, with the numbers
@@ -264,7 +264,7 @@ with the picture under a random name. Records go to `judge/` beside the script.
 - **`STEADY`** (`refine.py`): no smoke, steam, flame, sparks or glow from a hole in the picture. No lamp, LED or
   screen is lit either (§No lit light in permanent object art). Smoke, flame and light belong to a layer; `EMITTERS`
   lists where, by part and facing (`refine.py emitters`).
-- **`CLAMP`** (`refine.py`), sharpened by the owner (about 9:08 PM PST 2026-11-30): "Just please make sure the Clamps
+- **`CLAMP`** (`refine.py`), sharpened by the user (about 9:08 PM PST 2026-11-30): "Just please make sure the Clamps
   are actually applying useful pressure to clamp two things together: clamp something shut, clamp two objects
   together. That's what they're for. They are not adhered on the side of a box like an ornament." A clamp presses two
   named things together. Draw it where two parts meet at an edge of the silhouette (`LID_PARTS` and `LID_CLAMP` in
@@ -275,12 +275,12 @@ with the picture under a random name. Records go to `judge/` beside the script.
 
 ## No lit light in permanent object art
 
-The owner, about 10:36 PM PST 2026-11-30: "For the smelter art, you should not encode glowing lights into an object. Lights should turn on when power is connected not as part of permanent art. But it's ok to keep them as suggestions. I think it would be very cool if the light flickered and erratically shone in the kludged and held solid in the refurbished with occasional pulses of power from within."
+The user, about 10:36 PM PST 2026-11-30: "For the smelter art, you should not encode glowing lights into an object. Lights should turn on when power is connected not as part of permanent art. But it's ok to keep them as suggestions. I think it would be very cool if the light flickered and erratically shone in the kludged and held solid in the refurbished with occasional pulses of power from within."
 
 - **The rule, for all object art:** the permanent picture shows no lit light, flame or glow. Each lamp, LED strip,
   screen and heat ring stays in the picture as a dark, cold fixture. The light is a separate layer that the game draws
   only while the object works.
-- **A machine's light is what it is.** For the smelter he said, about 10:48 PM PST 2026-11-30: "The smelter's lights don't come from bulbs. It is a smelter. It's the presence of (or malfunctioning levels of) flame and smoke within." So the smelter's
+- **A machine's light is what it is.** For the smelter the user said, about 10:48 PM PST 2026-11-30: "The smelter's lights don't come from bulbs. It is a smelter. It's the presence of (or malfunctioning levels of) flame and smoke within." So the smelter's
   light is its fire, seen through the openings of its heat ring, with its smoke. Ask what makes the light of each
   machine before you draw it as bulbs.
 - **The grades tell the story through the light:** its colour, how regularly it is present, and its animation (flicker
@@ -307,14 +307,14 @@ What failed:
 |---|---|
 | A program cannot tell bright paint (a hazard stripe, a painted arrow, an orange cable) from a lamp left lit: both are bright, saturated pixels in the cold picture | the program reports such blobs as a reading; the blind judge decides "reads as off" |
 | Codex left short cyan LED strips lit in two cold edits (Kludged east and north) | darken them by program at the strips of the working picture (`lights.py douse`); one repair look |
-| The first prompt turned off bulbs; he then said the smelter's light is its fire | ask what makes the light before the first draw |
+| The first prompt turned off bulbs; the user then said the smelter's light is its fire | ask what makes the light before the first draw |
 | A pulse from 0.88 to 1.0 of the layer's strength was too faint to see | hold at 0.8 and pulse with a hotter, whiter glow of the same openings |
 
 ## What failed, and the repair
 
 | failure | where it was seen | repair |
 |---|---|---|
-| The worn grades were timid; the owner refused them | first run: per-facing edits pasted back only inside wound regions | repaint the whole machine at each grade (Step 3) |
+| The worn grades were timid; the user refused them | first run: per-facing edits pasted back only inside wound regions | repaint the whole machine at each grade (Step 3) |
 | A correct wound was cut off | first run, north: the Pristine painting put the exchanger lower than the blockout | check where each part landed on the Pristine before drawing grades; correct the table (`OVERRIDES`) or redraw the Pristine |
 | Wounds did not agree between facings (an open glowing hole on a face that hides that wound; a wound on the wrong side; the front's end cap drawn on the back end) | per-facing edits of Kludged east, Wrecked west, Repaired north | the 2 x 2 sheet with `EVERY` (Step 4); side and end words in each site (`ENDS`) |
 | One facing kept a part whole that another facing showed broken | first Wrecked sheet: the north tank frame | the `EVERY` list |
@@ -323,7 +323,7 @@ What failed:
 | An end view became the long front view | Repaired west | `KEEP_END` |
 | A fallen piece lay on the ground beside the skid | Wrecked east | the footprint rule |
 | A clamp lay flat on a face, or showed one jaw (an ornament) | Repaired, south then three facings, over several rounds | words alone did not fix it. A clamp drawn on a face seen head-on comes out flat. Make the clamp squeeze two parts at an edge of the silhouette: a separate lid on a rim, in profile; on a facing that cannot see that edge, draw no clamp. Then ask the clamp question that names two things |
-| The judge passed a clamp that the owner refused | the old clamp question ("does it grip an edge?") | the new question: name the two things between the jaws, or it is an "ornament" |
+| The judge passed a clamp that the user refused | the old clamp question ("does it grip an edge?") | the new question: name the two things between the jaws, or it is an "ornament" |
 | Kludged did not read as spacer under the salvage at the game's size | Kludged, all facings | a focused edit (`SPACER_SHOW`) helped only at a large size. Not solved: see "What is not known" |
 | A part changed colour between grades (the feed tank turned pale) | Kludged south round 2 | keep each part's base colour in every prompt; the one-machine judge calls it polish |
 | A raw edit changed a part that no wound named (a red vessel turned green) | first run, Kludged east | a redraw; on the passed method, the one-machine and turning checks catch it |
@@ -361,7 +361,7 @@ All tar refinery files are in `src/RimMandrake/FlowWorks/art_source/`:
 | file | what it holds |
 |---|---|
 | `NextArt_2026-11-29/tar_refinery_three_states/geometry.py` | `PARTS`, the renderer and blockouts, the first wound sites, `OVERRIDES` |
-| `NextArt_2026-11-29/tar_refinery_three_states/draw.py` | the Pristine per facing from the blockout (`pristine`); the paste-back states (refused by the owner: do not reuse) |
+| `NextArt_2026-11-29/tar_refinery_three_states/draw.py` | the Pristine per facing from the blockout (`pristine`); the paste-back states (refused by the user: do not reuse) |
 | `NextArt_2026-11-29/common.py` | `codex_one()`: one Codex `$imagegen` call through `codex_image.py` (path from `src/RimMandrake/Utils/image_skills.py`) |
 | `NextArt_2026-11-30/tar_refinery_four_levels/story.py` | the story `SITES`, `SURFACE`, `ENDS`, `story_table.md` |
 | `NextArt_2026-11-30/tar_refinery_four_levels/draw4.py` | `CAM`, `FACING`, `fit()`, `stats()`, `media()` |

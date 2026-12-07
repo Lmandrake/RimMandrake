@@ -1,11 +1,11 @@
 ---
 name: rimworld-art-evaluation
-description: Automated evaluation of RimMandrake game art — creatures (walkers, swimmers, flyers, catch items), plants, and machines with ports — by the owner's pipeline. Opus scores first; good is auto-accepted, really bad is regenerated, weak goes to a targeted GPT second look; GPT strong-accept accepts, anything else regenerates with reason-driven prompt edits (3 rounds, then escalate), and every decision lands on a shadow review sheet afterwards until a template earns trust. Use whenever a render or regen lands and must be judged, before ANY art reaches the owner, when a review sheet needs its prereview record, when asked "does this art look right / is this facing / perspective / pipe bore correct", when a catch item, flyer or machine assembly needs judging, when the owner overrides an agent art verdict or a live walk finds bad art the pipeline passed (that is a criteria-ledger entry), and when prompts, templates or severity rules for art judging change (re-run the regression set).
+description: Automated evaluation of RimMandrake game art — creatures (walkers, swimmers, flyers, catch items), plants, and machines with ports — by the user's pipeline. Opus scores first; good is auto-accepted, really bad is regenerated, weak goes to a targeted GPT second look; GPT strong-accept accepts, anything else regenerates with reason-driven prompt edits (3 rounds, then escalate), and every decision lands on a shadow review sheet afterwards until a template earns trust. Use whenever a render or regen lands and must be judged, before ANY art reaches the user, when a review sheet needs its prereview record, when asked "does this art look right / is this facing / perspective / pipe bore correct", when a catch item, flyer or machine assembly needs judging, when the user overrides an agent art verdict or a live walk finds bad art the pipeline passed (that is a criteria-ledger entry), and when prompts, templates or severity rules for art judging change (re-run the regression set).
 ---
 
-# RimWorld art evaluation — the owner's pipeline, with guards
+# RimWorld art evaluation — the user's pipeline, with guards
 
-Owner, 2026-10-23, verbatim (by card):
+The user, 2026-10-23, verbatim (by card):
 
 > *"Opus scores first. If it says good, auto-accept. If it says really bad, regen. If it says weak/need a call, send
 > to GPT. If GPT says strong accept, accept, otherwise regen. If Human live walk notices a problem, look back and
@@ -19,7 +19,7 @@ Owner, 2026-10-23, verbatim (by card):
 Why it is built this way: a pilot of 47 subjects tested both reviewers
 (`design/RimMandrake/automated_art_evaluation_design_2026-10-23.md` §6). The pilot found two things:
 
-- **Opus sees the owner's defect almost every time but files it as polish.** Polish is a fault that does not stop an
+- **Opus sees the user's defect almost every time but files it as polish.** Polish is a fault that does not stop an
   accept.
 - **GPT rules hard but perceives less.**
 
@@ -35,8 +35,8 @@ Opus first pass (claude -p, Read only) ─ band by severity_policy.md
    │ GOOD        = 0 blocking findings + every checklist item ok (or allowed n/a) + model did not doubt      ─► ACCEPT
    │ REALLY_BAD  = a gross code, or a blocking finding at confidence ≥ 0.8                      ─► REGEN
    │ WEAK        = anything else                                                                ─► GPT
-   │ owner-KEPT art: routed the same, needs a revert record (else HOLD_KEPT); a redraw is flagged
-   │   "replaced your kept art" on the shadow sheet with REVERT (owner card 2026-10-23)
+   │ user-KEPT art: routed the same, needs a revert record (else HOLD_KEPT); a redraw is flagged
+   │   "replaced your kept art" on the shadow sheet with REVERT (the user's card 2026-10-23)
    ▼
 GPT targeted second look (gpt_consult.py + images): answers EACH Opus concern confirmed/refuted/unclear
    │ strong_accept AND every concern refuted WITH evidence AND no blocking finding of its own   ─► ACCEPT
@@ -57,8 +57,8 @@ cd src/RimMandrake/Utils/art_eval
 python3 runner.py brief <DEF:LETTER>...                 # departures brief for invented creatures/plants (once per subject)
 python3 runner.py run --spec <spec.json>... --run-id <id> [--record] [--file-regens]
 python3 runner.py run --pilot RM_Ssurr:B RM_HulduCatch:C:D --run-id <id> --test   # pilot-bundle subjects, no side effects
-python3 shadow.py build <run id>                        # the owner's quick sheet AFTER the run (+ prereview.json)
-python3 shadow.py ingest <sheet>.decisions.json --run <run id>   # his KEEP/OVERRIDE → shadow log + criteria ledger
+python3 shadow.py build <run id>                        # the user's quick sheet AFTER the run (+ prereview.json)
+python3 shadow.py ingest <sheet>.decisions.json --run <run id>   # the user's KEEP/OVERRIDE → shadow log + criteria ledger
 python3 shadow.py status                                # per-template streak vs the turn-off threshold
 python3 ledger.py add|fix|list                          # the criteria ledger (how the pipeline learns)
 python3 runner.py regress [--run-id <id> --max-new 4]  # re-run the regression set after ANY prompt/template/policy change (11 rows ~13 min: run in parts, resume with --run-id)
@@ -76,29 +76,29 @@ python3 selftest_art_eval.py                            # pure parts + a mocked 
 - **A production run** does not use `--test`.
   - Add `--record`. The runner then writes `infrastructure/state/delegated/<date>/<subject>.json` (delegation_policy §3).
   - Add `--file-regens` only when the regens should actually be drawn. The runner then files the jobs with artpipe
-    `fill_queue.py`. You may file a redraw for any texture slot (any facing of any picture), owner-kept art included.
-    A redraw of owner-kept art needs a revert record before its install. The runner writes the revert record in the
+    `fill_queue.py`. You may file a redraw for any texture slot (any facing of any picture), user-kept art included.
+    A redraw of user-kept art needs a revert record before its install. The runner writes the revert record in the
     run's `decisions.jsonl`: `replaces_kept` with `revert` ([references/pipeline.md](references/pipeline.md) §5).
     `revert` holds the `art.py install` commands that put the kept picture back. Install the redraw with
     `art.py install --by-card`, and cite the card.
   - The spec must hold `owner_kept`. Without that field, the runner turns a REGEN into `HOLD_INPUT`.
     `fauna_spec.py` writes the field from the art ledger.
 - **Timer.** `rm-arteval-autojudge.timer` runs `auto_judge.py run` every 2 hours. That pass judges finished art-eval renders.
-- **Fresh rounds and owner prompts** (owner card 2026-10-24, "After round 3 fate → 1 + user improved prompts"):
+- **Fresh rounds and the user's prompts** (the user's card 2026-10-24, "After round 3 fate → 1 + user improved prompts"):
   - Never hand-edit `regen_rounds.json` or decision logs.
   - To start a fresh series of rounds, run `fauna_drive.py reset <DEF>... --source-run <run> --by-card "…"`.
-    - A reset is the owner's decision. The tool also takes `--owner-said` or `--per-ruling`.
+    - A reset is the user's decision. The tool also takes `--owner-said` or `--per-ruling`.
     - The command appends a line to `infrastructure/state/art_eval/round_resets.jsonl`.
     - Every counter then counts the new series: the runner cap, and fauna_drive rows / candidates / install.
     - The job ids carry the series (`arteval_<DEF>_s1r1_south`).
   - Then run `fauna_drive.py rows <source run> --only <DEF>... --out <rows.json> --file`. That command files round 1.
-  - His prompt text for a creature is used VERBATIM inside the template's style sentences, never reworded. Only
+  - The user's prompt text for a creature is used VERBATIM inside the template's style sentences, never reworded. Only
     `fauna_drive.py rows` uses the text; `--file-regens` and the timer do not. The text has two sources:
     `fauna_drive.py owner-prompt <DEF> --text … --owner-said …`, or a `prompt` field on an `owner_escalations_*` sheet row.
-  - A free sheet `note` is never a prompt, because his notes are complaints and instructions. Record a note with
+  - A free sheet `note` is never a prompt, because the user's notes are complaints and instructions. Record a note with
     `owner-prompt` only when the note really is prompt text.
-  - `fauna_drive.py prompts` lists the owner prompts that it found.
-  - If he keeps or picks the creature's art meanwhile, end the series with `fauna_drive.py stop <DEF>... --why|--by-card …`.
+  - `fauna_drive.py prompts` lists the user prompts that it found.
+  - If the user keeps or picks the creature's art meanwhile, end the series with `fauna_drive.py stop <DEF>... --why|--by-card …`.
     Then rows/candidates/install refuse the creature.
   - Code: `src/RimMandrake/Utils/art_eval/round_series.py`.
 - A spec is JSON: `subject, label, template (creature|plant|machine), module, description, invented,
@@ -113,13 +113,13 @@ More traps for this section: [references/traps.md](references/traps.md) § Run i
 - A redraw of a creature takes its design from canon and from the creature's kept pictures. A redraw does not invent a
   new design. Give the generator the canon pictures and the kept pictures as references.
 - The judge gets the creature's canon pictures in its input (`design/RimStarWars/canon_references/<slug>/`), beside
-  the kept pictures. Before the owner sees a sheet, a judge agent that did not make the art checks each offered
+  the kept pictures. Before the user sees a sheet, a judge agent that did not make the art checks each offered
   picture. The judge agent compares the picture with canon and with the kept pictures, and removes each picture that
   fails. A picture that the judge agent
-  would call bad is never offered to him.
-- A sheet that asks the owner to judge the art of a creature shows the canon pictures beside our pictures
+  would call bad is never offered to the user.
+- A sheet that asks the user to judge the art of a creature shows the canon pictures beside our pictures
   (`rimworld-review-sheets` Rule 0). Full text: `design/RimMandrake/standing_rulings.md` §Canon stands beside every
-  creature picture he judges.
+  creature picture the user judges.
 
 ## Before you trust a decision
 
@@ -128,23 +128,23 @@ More traps for this section: [references/traps.md](references/traps.md) § Run i
    The sheet from art_sheet shows installed art and renders that it finds by name or by `--jobs`.
    `shadow.py` also passes the judged pictures to art_sheet with `--references`. Give production specs their
    `artpipe_job`, so that the render is a column.
-2. **Nothing reaches the owner unread** still holds. The pipeline's look IS the prereview (`looked_by judge:<models>`).
+2. **Nothing reaches the user unread** still holds. The pipeline's look IS the prereview (`looked_by judge:<models>`).
    But the sheet itself must render. Build the sheet with `art_sheet.py` only (`rimworld-review-sheets`).
 3. **A prompt, template or policy change re-runs `runner.py regress`** before the change decides anything. Never pool two
    runs on different versions. The run's `versions_key` names every prompt version, the severity policy and the creature
    template. For a plant or a machine, the template version is in `prompt_versions` of each decision, not in `versions_key`.
 4. **Machines without an in-game assembled capture are held, not judged.** Captures come from a keeper save via
    `rimworld-live-review`, batched.
-5. **Never live-test a flyer to get frames** (owner). Judge flight from the flip-book stills.
+5. **Never live-test a flyer to get frames** (the user). Judge flight from the flip-book stills.
    - A pass from stills is not evidence about motion. Judges passed three faults: a wing baked into the plate, squash noise,
-     and flesh that rips away with the wing. He saw all three at speed. The plate is the body layer without the wings.
+     and flesh that rips away with the wing. The user saw all three at speed. The plate is the body layer without the wings.
    - Give a flyer judge the `flyer_eye_checks.py parts` sheet and every frame at full size.
    - Count only the faults that the flyer judge finds. Its pass counts for nothing.
    - Score any flyer check against `../rimworld-sprite-facings/references/flyer_truth_set.md`.
 
 More traps for this section: [references/traps.md](references/traps.md) § Before you trust a decision.
 
-## When the owner (or a live walk) disagrees
+## When the user (or a live walk) disagrees
 
 - Every override or walk finding is a criteria-ledger entry the same day (`ledger.py add --owner-said "<his words>"`).
 - Then comes a fix. The fix names the check / prompt line / policy row that changed. The fix also adds a regression example
@@ -158,28 +158,28 @@ Format and examples: `references/criteria_ledger.md`.
 
 | file | what |
 |---|---|
-| `references/pipeline.md` | the owner's rules and each guard, routing table, shadow mode, his answers to the open questions |
+| `references/pipeline.md` | the user's rules and each guard, routing table, shadow mode, the user's answers to the open questions |
 | `references/schema.md` | card, reviewer replies, decision record, regen job |
 | `references/severity_policy.md` | every reason code: blocking / polish / gross, and the card facts that demote one (machine-read) |
 | `references/templates/{creature,plant,machine,head}.md` | the class module sent to reviewers + required panels + checklist (machine-read); `head` also holds the greyscale limits of its code gate (`head_truth.py`) |
 | `references/prompts/*.md` | preamble, opus_first_pass, gpt_targeted_second_look, regen_prompt_edit, departures_brief (versioned) |
 | `references/criteria_ledger.md` | the learning loop |
-| `references/prompt_variants_<date>.md` | variant races against owner verdicts: tables, decisions (method in the 2026-10-23 file) |
+| `references/prompt_variants_<date>.md` | variant races against the user's verdicts: tables, decisions (method in the 2026-10-23 file) |
 | `src/RimMandrake/Utils/art_eval/` | policy.py (pure), cards.py, runner.py, shadow.py, ledger.py, selftest_art_eval.py, and the tools named above |
 | `infrastructure/state/art_eval/` | settings.json, runs/<id>/, criteria_ledger.jsonl, regression.jsonl, briefs/, shadow_log.jsonl, and the records named above |
 
 Neighbours:
 
-- `rimworld-review-sheets`: his page.
+- `rimworld-review-sheets`: the user's page.
 - `design/RimMandrake/art_judge_brief.md`: the constraint IDs that the codes cite.
 - `rimworld-sprite-facings` and `generating-rimworld-sprites`: the facts that the preamble quotes.
 - `rimworld-live-review`: machine captures.
 - `chatgpt-consult`: GPT is guidance, never a grading key.
 
-**Style memory**, learned from his overrides: `design/RimMandrake/art_style_memory.md`. That file is a reference for the art
+**Style memory**, learned from the user's overrides: `design/RimMandrake/art_style_memory.md`. That file is a reference for the art
 judge, not a constraint. The pipeline, its timers and its judge run exactly as this skill says.
 
-## Subagent budget — read before spawning ANY helper for this pipeline (owner, 2026-10-23)
+## Subagent budget — read before spawning ANY helper for this pipeline (the user, 2026-10-23)
 
 Helpers on this stream burned the account's Opus session limit in one morning. The limits below are that day's answer. The
 full text and the measured incident are in `references/subagent_budget.md`. The hard rules:
