@@ -1821,8 +1821,11 @@ def t_one_status_read_starts_a_few_git_processes():
            "for each old commit and a few more, with no `show` and no `rev-parse` for each name",
            len(calls) <= 6 * olds + 8 and "show" not in kinds and kinds.get("rev-parse", 0) <= 2,
            {"calls": len(calls), "by kind": kinds})
-        ok("one-status-read-starts-a-few-git-processes: the batched reads relate every row (none unreadable)",
-           not res["unreadable"] and len(res["rows"]) == 30, {"unreadable": res["unreadable"]})
+        # Only rows on the last old build already include every change to Deep.In.
+        want = {t: "untouched" if row["mod_sha"] == shas[-1] else "touched" for t, row in rows.items()}
+        got = {t: row["state"] for t, row in res["rows"].items()}
+        ok("one-status-read-starts-a-few-git-processes: only rows that already include the last Deep.In change count",
+           got == want, {t: (got.get(t), want.get(t)) for t in got.keys() | want.keys() if got.get(t) != want.get(t)})
     finally:
         RR._SHARED.clear()
         tr.close()
