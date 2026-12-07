@@ -401,7 +401,6 @@ public static class RmWin {
     DateTime startUtc = DateTime.UtcNow;
     CheckHold();                      // a guard that starts on a game held for him starts paused (the file is made before it)
     G("ready", "\"prev\":" + Win(prev) + ",\"windows\":" + startWins.Count + ",\"pid\":" + Process.GetCurrentProcess().Id);
-    File.WriteAllText(readyPath, "READY");
     // The hooks live on their own thread, which does nothing but run them, so an event is acted on the moment it
     // comes. On the polling thread the window scan held events back: the guard acted 88 to 118 ms after a new game
     // window showed (MEASURED 2026-11-27). Both threads take `gate` before they touch the shared state.
@@ -442,6 +441,7 @@ public static class RmWin {
     hookThread.IsBackground = true;
     hookThread.Start();
     hooked.WaitOne(10000);
+    File.WriteAllText(readyPath, "READY");
     long t0 = Now(), doneAt = -1, lastLogCheck = 0, firstSeen = -1; HashSet<int> seen = new HashSet<int>(); string why = "bound";
     while (true) {
       CheckHold();
