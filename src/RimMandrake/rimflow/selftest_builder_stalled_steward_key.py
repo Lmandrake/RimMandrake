@@ -109,7 +109,10 @@ def test_builder_stalled_keeps_stopped_builder_key():
 
 
 def _git(cwd, *args):
-    r = subprocess.run(["git", "-C", cwd, *args], capture_output=True, text=True, check=True)
+    who = {"GIT_AUTHOR_NAME": "selftest", "GIT_AUTHOR_EMAIL": "selftest@example.invalid",
+           "GIT_COMMITTER_NAME": "selftest", "GIT_COMMITTER_EMAIL": "selftest@example.invalid"}
+    r = subprocess.run(["git", "-C", cwd, *args], capture_output=True, text=True, check=True,
+                       env=dict(os.environ, **who))
     return r.stdout.strip()
 
 

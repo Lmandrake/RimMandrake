@@ -356,7 +356,7 @@ def t_the_tick_reads_the_code_it_runs():
 
 
 def _check_tick_repair_landing(repo, path, pointer, head):
-    """The dry tick reports would_launch only if the real landing gate admits the mod."""
+    """The landing gate uses the code loaded before an applying tick syncs the clone."""
     from unittest.mock import patch
     import control as C
 
@@ -374,21 +374,30 @@ def _check_tick_repair_landing(repo, path, pointer, head):
     def forecast():
         return MD.tick(repo, cfg, False, fx=fx, now=NOW)
 
+    def sync_clone():
+        with open(path, "w") as f:
+            f.write("fixed = 2\n")
+        return "sync: IN SYNC " + head[:9]
+
+    fx.update(sync_clone=sync_clone, clone=lambda: (0, 0), clone_head=lambda: head)
+
     # Give the tick one act to send, independent of stage logic or the host's live controls.
     with (patch.object(MD, "sdir", return_value=repo),
           patch.object(MD, "REPO", repo),
           patch.object(MD, "read_state", return_value=st),
           patch.object(MD.OH, "load", side_effect=dict),
+          patch.object(C, "heartbeat", return_value=None),
           patch.object(C, "queue_apply", side_effect=list),
           patch.object(MD.PC, "state", return_value={}),
           patch.object(MD.PC, "off", return_value=None),
+          patch.object(MD, "execute") as execute,
           patch.object(MD, "decide", side_effect=lambda *a, **kw: (
               [{"mod": mod, "decision": "launch", "why": "steward owed"}], [mod]))):
         behind_rd = forecast()
         behind = behind_rd["mods"][mod]
-        # The pointer has reached HEAD, so the next tick runs HEAD's bytes.
-        with open(path, "w") as f:
-            f.write("fixed = 2\n")
+        applied_rd = MD.tick(repo, cfg, True, fx=fx, now=NOW)
+        sent = execute.call_args.args[4]
+        # The sync laid HEAD's bytes, which the next tick loads.
         caught_up_rd = forecast()
         caught_up = caught_up_rd["mods"][mod]
     why = str(behind["why"])
@@ -396,6 +405,10 @@ def _check_tick_repair_landing(repo, path, pointer, head):
           and pointer[:12] in why and head[:12] in why and caught_up["decision"] == "would_launch",
           "the-tick-reads-the-code-it-runs: tick waits on the overlay and resumes at HEAD (%s, %s; %s)" % (
               behind["decision"], caught_up["decision"], why))
+    applied = applied_rd["mods"][mod]
+    check(applied_rd.get("running_code") == pointer and applied["decision"] == "repairing" and not sent,
+          "the-tick-reads-the-code-it-runs: applying tick still uses the pre-sync pointer (%s, %s, sent %s)" %
+          (applied_rd.get("running_code"), applied["decision"], sent))
     # RIMMANDRAKE_HUNT_TICK_KEPT_RENAME_STOP_AFTER_FIX_WRECKEDMACHINES (2026-12-05 7:32 PM PST): the reading and the
     # clone status line must carry running_code so a runner clone overlaid behind HEAD never reads as if HEAD ran.
     sl = "\n".join(MD.status_lines(dict(behind_rd, clone={"measured": True, "behind": 0, "ahead": 0}), NOW))
