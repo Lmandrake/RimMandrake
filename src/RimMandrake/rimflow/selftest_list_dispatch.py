@@ -3088,14 +3088,19 @@ def t_a_ready_row_says_which_host_would_take_it():
     rows, _l = LD()._decide(dict(hcfg), {"items": {}}, facts, NOW, (True, ""), {"pipeline:read-x": "holds for a larger bundle"})
     chk(lambda: rows[0]["decision"] == "bundle_hold" and rows[0].get("host_no") == {"SteveDesktop": None},
         "a bundle_hold row says which host would take it (%s, %s)" % (rows[0]["decision"], rows[0].get("host_no")))
-    # the tick's reading.json carries it, which the page reads (seen live 2026-11-28 12:01 PM PST: the rows had it, the
-    # written reading did not)
-    tf = {"items": {"A": it(), "B": it(), "C": it()}, "runs": {}, "other_live": 0, "hosts": full}
-    fx = {"facts": lambda st: tf, "account": lambda: (True, ""), "launch": lambda *a, **k: (0, "DETACHED u9", "u9"),
-          "need": lambda *a: None, "close": lambda *a: (0, ""), "effect": lambda *a: (0, "")}
-    rd = LD().tick(hcfg, apply=False, fx=fx, now=NOW)
+    # The status page reads host_no from the applied tick's reading.json.
+    tf = {"items": {"A": it(), "B": it(), "C": it()}, "runs": {}, "other_live": 0, "hosts": full,
+          "bundle_handoffs": {}, "close_handoffs": {}}
+    fx = {"facts": lambda st: tf, "account": lambda: (True, ""),
+          "launch": lambda iid, *a, **k: (0, "DETACHED u-" + iid, "u-" + iid),
+          "need": lambda *a: None, "close": lambda *a: (0, ""), "effect": lambda *a: (0, ""),
+          "reap_chore": lambda *a: [], "bundle_waits": lambda *a: None}
+    with tempfile.TemporaryDirectory(prefix="ld_host_no_") as d, patch.dict(os.environ, RM_LIST_DISPATCH_DIR=d):
+        LD().tick(hcfg, apply=True, fx=fx, now=NOW)
+        rd = json.loads(Path(d, "reading.json").read_text(encoding="utf-8"))
     chk(lambda: rd["items"]["C"].get("host_no") == {"SteveDesktop": None},
         "the written reading carries host_no (%s)" % rd["items"]["C"])
+
 
 
 def t_the_claude_pause_holds_starts_on_both_hosts():

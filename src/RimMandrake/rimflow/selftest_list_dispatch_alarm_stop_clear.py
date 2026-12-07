@@ -371,9 +371,14 @@ def t_reading_settled_alarm_with_stale_guard_refusal_waits_and_closes_not_stops(
           "reading-settled alarm with stale-guard refusal waits instead of stopping or launching close_fix "
           "(%s, needs=%d, launched=%s)" % (r2["decision"], len(needs), launched))
 
-    r2h, l2h = step(st, t0 + 900, with_handoff=True)
-    check(r2h["decision"] == "alarm_clear_wait" and not needs and not launched and not l2h,
-          "same with a close-refused-first handoff in inbox (%s, needs=%d, launched=%s)"
+    # The inbox alone supplies the refusal, even with an older close-fix attempt.
+    handoff_state = stopped_state(t0)
+    del handoff_state["items"][ID]["close_refused"], handoff_state["items"][ID]["told"]
+    close_count = len(closes)
+    r2h, l2h = step(handoff_state, t0 + 900, with_handoff=True)
+    check(r2h["decision"] == "alarm_clear_wait" and not r2h.get("need") and not needs
+          and not launched and not l2h and len(closes) == close_count,
+          "a handoff without a stored refusal waits with no close, launch, or need (%s, needs=%d, launched=%s)"
           % (r2h["decision"], len(needs), launched))
 
     # Once ops_watch clears, the lane closes --ring-class true-reading (bypassing stale guard) with no stop and no need.
