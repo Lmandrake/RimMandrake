@@ -4014,3 +4014,12 @@ Outcome: CLEAN
 - what: Read both updated files whole with `door_reads_refresh.py`, `tip_check.py`, and `selftest_publish_small_lane.py`. Confirmed the updated `wait.lock` and `give_way` handoff matches `tip_waiting`, `give_way`, and `wait_for_verifier`. `boundary_check.py` covers 25 of 25 promises. `selftest_publish_delta.py --mutants` passed all 28 tests and caught all 14 planted faults. Marked both files clean at `613986e38d4`. `gemini_scan_census.py` reads `RESULT: 0 left of 2245 matched`.
 - landed: main (with this log entry and clean records)
 - machine: nothing
+
+
+
+## PREFLIGHT   Mon Dec  7 07:39:38 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `c0c6d348e` -> `505a042863a`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_FE8D1680E2_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2245 matched`: 2072 read, 173 flagged, 0 left), Kind 4 `rulings.csv` (336 BARE rows / 335 unique, 0 missing from 39 digest files under `infrastructure/agents/outside_review/rulings_digest/*.md`), and Kind 5 def audit (0 XML files changed under `src/` since `7e410d19be0`; all 136 mods under `src/` current). No review job remains across job kinds 1 through 5.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
