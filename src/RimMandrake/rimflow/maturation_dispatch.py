@@ -3185,7 +3185,8 @@ def look_cal_worker(families, key, unit, runner=subprocess.run, take=None, now=t
         status = {}
         for fam in families:
             with open(os.path.join(clone, reg, fam + ".json"), encoding="utf-8") as fh:
-                status[fam] = (json.load(fh) or {}).get("status") or "UNTESTED"
+                row_data = json.load(fh)
+                status[fam] = (row_data.get("status") if isinstance(row_data, dict) else None) or "UNTESTED"
         res["status"] = status
         g = runner(["git", "status", "--porcelain", "--", reg], cwd=clone, timeout=120, **kw)  # budget: class=call
         if g.returncode:
@@ -3867,8 +3868,8 @@ def repair_landing(root, code_at, cause=None):
         try:
             r = git("rev-parse", "--verify", "-q", "refs/remotes/origin/main^{commit}")
         except (OSError, subprocess.SubprocessError):
-            return None
-        return r.stdout.strip() if r.returncode == 0 and r.stdout.strip() else None
+            r = None
+        return r.stdout.strip() if r is not None and r.returncode == 0 and r.stdout.strip() else None
 
     def landed(rec):
         tip = rec.get("tip")

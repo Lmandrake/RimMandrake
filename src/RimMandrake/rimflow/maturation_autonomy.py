@@ -1995,7 +1995,8 @@ def _preflight_unit_holds(row, x, root, fx):
         row.update(decision="live", aut=None, waits_on="%s (zero-token preflight)" % unit,
                    why="the preflight unit %s runs preflight.py for %s" % (unit, row["mod"]))
         return True
-    res = (fx.get("preflight_result") or MD.preflight_result)(row["mod"]) or {}
+    got_res = (fx.get("preflight_result") or MD.preflight_result)(row["mod"])
+    res = got_res if isinstance(got_res, dict) else {}
     mine = res.get("unit") == unit
     x["landed"] = res.get("text") if mine else "the unit ended and left no result"
     if not (mine and res.get("state") == "ok"):
@@ -2334,7 +2335,8 @@ def fixer_needs_game(root, row, fx=None):
     if not grp:
         return False
     if fx and "item_needs" in fx:
-        needs = fx["item_needs"](grp) or {}
+        got_needs = fx["item_needs"](grp)
+        needs = got_needs if isinstance(got_needs, dict) else {}
     elif root:
         needs = M.ledger_needs(root, grp)
     else:
