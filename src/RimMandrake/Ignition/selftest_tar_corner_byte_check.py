@@ -66,15 +66,24 @@ LINEAR_SCAN_METHOD = """        public static byte TarCutVertexByte(double share
 def _wsl_to_win(path: Path) -> str:
     p = str(path.resolve())
     if p.startswith("/mnt/") and len(p) > 6 and p[6] == "/":
-        return f"{p[5].upper()}:\\{p[7:].replace('/', '\\')}"
+        tail = p[7:].replace('/', '\\')
+        return f"{p[5].upper()}:\\{tail}"
     return p
 
 
 def _find_dotnet() -> str | None:
-    if str(HERE) not in sys.path:
-        sys.path.insert(0, str(HERE))
-    import selftest_ignition  # noqa: E402
-    return selftest_ignition.find_dotnet()
+    # Keep this entry point runnable on Python 3.11, where selftest_ignition
+    # cannot be imported because its WSL path conversion uses Python 3.12 syntax.
+    for candidate in (
+        shutil.which("dotnet"),
+        "/opt/homebrew/bin/dotnet",
+        "/usr/local/bin/dotnet",
+        "/mnt/c/Users/Mandrake/.dotnet/dotnet.exe",
+        "/mnt/c/Program Files/dotnet/dotnet.exe",
+    ):
+        if candidate and os.path.isfile(candidate):
+            return candidate
+    return None
 
 
 def _stage_parent(dotnet: str) -> Path | None:
