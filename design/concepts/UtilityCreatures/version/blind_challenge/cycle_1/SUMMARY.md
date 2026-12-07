@@ -59,7 +59,12 @@ ends `tree_clean_after: true` [measured].
 - The refill Problem: test first at 6d479bb (red: `selftest_utilitycreatures_nature_kernel.py` rc 1, "never asks
   RM_NatureKernel.RefillRaisesLevel"). Fix at 9185afc (green: rc 0, 46 checks). The DLL is rebuilt with its .srchash.
   `maturation.py red-seen UtilityCreatures T_NATURE_KERNEL` is recorded on the fix-reversed plant. One fresh reader of
-  this fix is owed (the steward run, or `fresh_reader.py`: see Owed).
+  this fix is owed.
+- The fresh reader (`fresh_reader.py read --fix 9185afc`, sealed at
+  `/mnt/d/ClaudeWork/scratch/rimmandrake/fresh_reads/9185afcd2a1fe9f159658bfe84e6b9dd9b1d2da0/`): RM_NatureKernel.cs PASS.
+  RM_JobDrivers.cs FIX: an own-pit dig whose cell joins the home area mid-job still cut. The reader repaired it at
+  1cbb724 (a recheck before DeepenWithin, a selftest check) and flagged the file, so there is no third read. After
+  that repair, T_NATURE_KERNEL, T_SETTINGS_SWITCHES and T_OUT_STAYS_OUT rerun PASS (`reruns_after_fix.jsonl`, at 06d96b8).
 - The scene repair: 0c88b13 (validation.py), unrun.
 
 ## Steward's decisions enacted
@@ -87,4 +92,4 @@ exit_met: false
 - The scene Problem is open until the repaired scenes are seen FAIL on a plant and PASS on the build. That is their
   first live run (Stage 6). Item `RIMMANDRAKE_SHOW_UTILITYCREATURES_SCENE_REPAIRS_BOTH_WAYS_LIVE` (needs game-up); the
   plant is `PF_CALLER_LOAD_FORGETS_COMMAND`. The Conductor decides whether the version moves to Stage 6 with it.
-- One fresh reader of the refill fix 9185afc.
+- `lane2/fix_reviews.jsonl` is the steward's to write. The fresh reader's sealed verdict above is its evidence.

@@ -19,5 +19,13 @@
   "before": "713d9c74ffc5892874d5fa3f68345f090591daae",
   "after": "eba671128bec647da7ca1c5d07e8243db25d2079",
   "sha": "0c88b13d59a7186e932938f2bd87767208e13afd"
+ },
+ {
+  "path": "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_nature_kernel.py",
+  "why": "edited by the fresh reader of 9185afc (not by this judge), in its repair 1cbb724: a check that the own-pit dig rechecks the home area before DeepenWithin; listed so the next judge sees it",
+  "before": "9c0167f10fabaf70a0b8824b304c52409a0fcc3a",
+  "after": "f36747c6fe50c4a4800ce1f64d48cddeb892b726",
+  "sha": "1cbb72449b9b9026b65b4b509cdcb2423044cad7",
+  "by": "fresh reader session 01a24df0-bac6-7ae1-a8b7-7c3f907097d4"
  }
 ]
