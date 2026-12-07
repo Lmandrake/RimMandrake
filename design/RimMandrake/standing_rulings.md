@@ -1995,13 +1995,7 @@ Item `RIMMANDRAKE_ENACT_PYTHON_CANNOT_REACH_IT_AUTHORIZES_BRIDGE_CSHARP`.
 Ledger: RIMMANDRAKE_DESIGN_BRIDGE_TWO_PYTHON_TESTS_FEW_RICH_ENTRY_POINTS, RIMMANDRAKE_DESIGN_BRIDGE_TWO_REBUILD_OR_IMPROVE_CODE_READ
 ## A cleansed design passes all three checks
 
-A cleansed design is a mod's design after the pass that strips out extras. The card (item
-`RIMMANDRAKE_ENACT_FOUR_CARD_ANSWERS_ON_HIS_TWO_WAY_RULINGS`) asked which checks a cleansed design must pass when the
-held biome mods return. The user picked all three, as today.
-
-- The three checks are the whole-mod check (`designer_cleanse.py review`), the cold-reader exam (stage 4, `exam.json`) and
-  the coverage judge (stage 5).
-- No agent switches one of the three off for a cleansed design.
+Full text: `src/RimMandrake/rimflow/roles/designer.md` §What gates a cleansed design: all three checks.
 
 Ledger: RIMMANDRAKE_ENACT_FOUR_CARD_ANSWERS_ON_HIS_TWO_WAY_RULINGS
 ## Mod Design Versions use Semantic Versioning

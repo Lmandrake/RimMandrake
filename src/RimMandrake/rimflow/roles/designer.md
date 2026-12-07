@@ -215,9 +215,10 @@ you write the ticket. A waiver the user already gave (in the concept's record) i
 
 ## What gates a cleansed design: all three checks
 
-The user's card of 2026-11-23 (8:57 AM PST) asked which checks a cleansed design must pass. The user picked **All three, as today**:
-the whole-mod check, the cold-reader exam and the coverage judge (`standing_rulings.md` §A cleansed design passes all
-three checks). The whole-mod check is the cleanse pass's gate (`designer_cleanse.py review`). The card's description of
+A cleansed design is a mod's design after the pass that strips out extras. The user's card of 2026-11-23 (8:57 AM PST;
+item `RIMMANDRAKE_ENACT_FOUR_CARD_ANSWERS_ON_HIS_TWO_WAY_RULINGS`) asked which checks a cleansed design must pass when the
+held biome mods return. The user picked **All three, as today**: the whole-mod check, the cold-reader exam (stage 4,
+`exam.json`) and the coverage judge (stage 5). No agent switches one of the three off for a cleansed design. The whole-mod check is the cleanse pass's gate (`designer_cleanse.py review`). The card's description of
 that check: *"One fresh reviewer hunts bars that conflict, promised mechanics with no spec, scenes with the main mechanic
 off, and tuning numbers; one round of fixes, then lock."* The stage machine does not change: stage 4 still ends on
 `exam.json`, and stage 5 still on coverage. The launcher enforces both, and you do not skip them.
