@@ -112,6 +112,15 @@ def t_a_close_writes_one_done_record():
         assert first["settled"] and not fixture.inbox()
 
 
+def t_a_journal_failure_is_reported_and_the_close_stays_recorded():
+    with scratch_close() as fixture:
+        Path(fixture.journal).mkdir()
+        _, said = fixture.close(*NO_CODE)
+        assert "could not record the hand-off" in said, said
+        item = cli.model.replay(cli.model.read()).items[ITEM]
+        assert item.state == "done", item.state
+
+
 def t_a_pending_live_promise_records_its_repair():
     with scratch_close() as fixture:
         changes = SimpleNamespace(ok=True, value=[("rm-fixture.timer", "1234567", 0, "M")])
@@ -149,6 +158,7 @@ def t_a_close_after_reopening_starts_a_new_episode():
 
 def main():
     for test in (t_each_close_refusal_names_its_repair, t_a_close_writes_one_done_record,
+                 t_a_journal_failure_is_reported_and_the_close_stays_recorded,
                  t_a_pending_live_promise_records_its_repair, t_a_close_after_reopening_starts_a_new_episode):
         test()
         print("PASS", test.__name__)
