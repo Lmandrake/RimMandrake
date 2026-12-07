@@ -153,3 +153,4 @@
 {"claim_id": null, "event": "end", "machine": "MT-515497", "outcome": "handed_back", "reason": "no outcome check on marked ticket", "sha": null, "ticket": "RIMMANDRAKE_PAY_SCENE_DEBT_WHEN_ITS_GAME_RELOADS", "ticket_event_ts": "2026-12-07T10:30:30Z", "time": "2026-12-07T10:34:39Z"}
 {"claim_id": "gw-3de04704e954", "event": "take", "machine": "MT-515497", "ticket": "RIMMANDRAKE_ROUTE_BUNDLE_REFUSALS_BY_THEIR_REFUSAL_CLASS", "time": "2026-12-07T10:38:05Z"}
 {"claim_id": "gw-dcc0b261e81b", "event": "take", "machine": "MT-515497", "ticket": "RIMMANDRAKE_FIX_CONTROL_SNAPSHOT_HOST_PROBE_LINT", "time": "2026-12-07T10:41:25Z"}
+{"claim_id": "gw-0644d0da3f87", "event": "take", "machine": "MT-515497", "ticket": "RIMMANDRAKE_CONSUME_CLOSE_REPAIRS_FROM_HANDOFF_INBOX", "time": "2026-12-07T10:53:36Z"}
