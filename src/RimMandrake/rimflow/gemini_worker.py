@@ -4548,7 +4548,7 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                     if ok_ss:
                         break
                     printer("gemini-worker: %s sync try %d of %d failed: %s"
-                            % (slot_id, try_no, SLOT_SYNC_TRIES, " ".join(str(ss_out).split())[-300:]))
+                            % (slot_id, try_no, SLOT_SYNC_TRIES, " ".join(str(ss_out).split())[-300:]))  # cut-ok: terminal display; full ss_out is raised if all tries fail
                     if try_no < SLOT_SYNC_TRIES:
                         sleep_fn(sync_retry_wait_s)
                 if not ok_ss:
