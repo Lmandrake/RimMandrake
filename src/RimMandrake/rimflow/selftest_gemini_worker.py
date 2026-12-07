@@ -496,8 +496,9 @@ def t_stop_file_ends_cleanly_and_waits_until_removed():
     GW = _gw()
     repo = _make_fake_repo("stop_file")
     stop_path = os.path.join(repo, GW.STOP_REL)
-    with open(stop_path, "w", encoding="utf-8") as f:
-        f.write("owner requested pause\n")
+    def sync_stop():
+        Path(stop_path).write_text("owner requested pause\n", encoding="utf-8")
+        return True, "SYNCED"
 
     events = [_ev_file("RM_STOP_1", title="Should not be claimed while STOP exists")]
     claimed = []
@@ -509,10 +510,12 @@ def t_stop_file_ends_cleanly_and_waits_until_removed():
         machine="WorkDesktop",
         now_fn=lambda: NOW,
         signin_check=lambda: (True, "ok"),
-        syncer=lambda: (True, "SYNCED"),
+        syncer=sync_stop,
         events_reader=lambda: events,
         publisher=lambda m, p: published.append((m, p)) or (True, "ok", "sha"),
         session_runner=lambda *a, **k: claimed.append(1) or {"rc": 0},
+        effect_runner=lambda _check, _repo: ("fails", "fixture outcome"),
+        changed_files_reader=lambda: [],
         printer=lines.append,
     )
     assert out["action"] == "stopped", out

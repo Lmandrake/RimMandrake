@@ -207,6 +207,7 @@ def t_changed_code_with_job_in_flight_waits_until_job_ends():
 
     exec_calls = []
     exec_while_in_flight = []
+    landed_at_exec = []
     in_flight = {"count": 0}
     mu = threading.Lock()
     started_tickets = []
@@ -248,7 +249,12 @@ def t_changed_code_with_job_in_flight_waits_until_job_ends():
                 in_flight["count"] -= 1
 
     def spy_exec():
+        landed = subprocess.run(
+            ["git", "show", "refs/heads/main:docs/one.txt"], cwd=upstream,
+            capture_output=True, text=True, check=False,
+        )
         with mu:
+            landed_at_exec.append(landed.returncode == 0 and landed.stdout.strip() == "DONE1")
             exec_calls.append(time.monotonic())
             if in_flight["count"] > 0:
                 exec_while_in_flight.append(in_flight["count"])
@@ -302,9 +308,7 @@ def t_changed_code_with_job_in_flight_waits_until_job_ends():
     assert exec_while_in_flight == [], "re-exec ran with job(s) in flight: %r" % (exec_while_in_flight,)
     assert started_tickets == ["RM_IN_FLIGHT_ONE"], "second ticket must wait for restarted worker: %r" % (started_tickets,)
 
-    # Verify job 1's fix actually landed cleanly before re-exec.
-    sync_repo(coord)
-    assert (coord / "docs" / "one.txt").read_text(encoding="utf-8").strip() == "DONE1"
+    assert landed_at_exec == [True], "job 1 fix was absent on origin/main at re-exec: %r" % (landed_at_exec,)
 
 
 def t_default_reexec_invokes_os_execv():
