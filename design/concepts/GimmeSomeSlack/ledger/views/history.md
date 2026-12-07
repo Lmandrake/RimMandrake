@@ -1,5 +1,5 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":454521,"DISPATCH":30994,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"HOLDER.run-1796569030":830,"HOLDER.run-1796605750":849,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037,"JUDGE.judge-1796606538":1115} body_sha256=020acd812f262a8654058ff67559431941a85c21d82521c574e497dae8415dd0 -->
-# GimmeSomeSlack — mod ledger history (734 events, merged across shards)
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":454521,"DISPATCH":32148,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"HOLDER.run-1796569030":830,"HOLDER.run-1796605750":849,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037,"JUDGE.judge-1796606538":18071} body_sha256=71d7aaf1ded361b43883e4d045fc0e241a76c21d9e3e89dc3190830127c75d59 -->
+# GimmeSomeSlack — mod ledger history (760 events, merged across shards)
 
 - 2026-11-16T07:11:06Z BACKFILL#1 spend spend v0.1.0: 
 - 2026-11-16T07:11:06Z BACKFILL#2 stage.accepted stage v0.1.0: offline_build -> blind_challenge: Stage 3 exit: every bar has a check that runs; the one walk bar proves at Stage 8
@@ -735,3 +735,29 @@
 - 2026-12-07T01:20:58Z DISPATCH#87 session.id session v0.4.0: 
 - 2026-12-07T01:23:38Z DISPATCH#88 run.start run v0.4.0: 
 - 2026-12-07T01:35:45Z JUDGE.judge-1796606538#1 finding.open finding:RIMMANDRAKE_STOP_CUT_WIRE_UNLINK_REPOWERING_ITS_NETS v0.4.0: AerialMath.OrderUnlink(Cut, wireWorkIsJob=true) returns Unlinking, which SpanCarriesPower and SpanIsPhysicallyUp read true: a cut wire ordered down would bridge its nets and hang strung until a colonist works it. Lane 2 reads whether a caller reaches it.
+- 2026-12-07T02:51:50Z JUDGE.judge-1796606538#2 finding.open finding:RIMMANDRAKE_STAGE_GSS_RETRACT_SCENE_FAR_POLE_NEVER_STOOD v0.4.0: sc_wire_jobs_live staged only a destroyed partner: no far pole stood out of reach with its half of the cut wire, so a retract that leaves that half on the ground (planted PF_G_RETRACT_LEAVES_FAR_HALF) passed every decider.
+- 2026-12-07T02:51:50Z JUDGE.judge-1796606538#3 finding.open finding:RIMMANDRAKE_STAGE_GSS_WIRE_JOB_SCENE_WORKER_TOO_FAR v0.4.0: sc_wire_jobs_live's first live run: colonists ~30 cells off, the link job outran the 1200-tick wait (link/unlink rows FAIL on a job in progress), and part 3's live wires knocked out a colonist still at p1; the clock governor stopped the run.
+- 2026-12-07T02:51:50Z JUDGE.judge-1796606538#4 live.run bar:link_is_colonist_job v0.4.0: 
+- 2026-12-07T02:51:51Z JUDGE.judge-1796606538#5 live.run bar:link_is_colonist_job v0.4.0: 
+- 2026-12-07T02:51:51Z JUDGE.judge-1796606538#6 live.run bar:unlink_is_colonist_job v0.4.0: 
+- 2026-12-07T02:51:51Z JUDGE.judge-1796606538#7 live.run bar:unlink_is_colonist_job v0.4.0: 
+- 2026-12-07T02:51:51Z JUDGE.judge-1796606538#8 live.run bar:retract_broken_wires_job v0.4.0: 
+- 2026-12-07T02:51:51Z JUDGE.judge-1796606538#9 live.run bar:retract_broken_wires_job v0.4.0: 
+- 2026-12-07T02:51:51Z JUDGE.judge-1796606538#10 live.run bar:retract_broken_wires_job v0.4.0: 
+- 2026-12-07T02:51:52Z JUDGE.judge-1796606538#11 live.run bar:link_is_colonist_job v0.4.0: 
+- 2026-12-07T02:51:52Z JUDGE.judge-1796606538#12 live.run bar:unlink_is_colonist_job v0.4.0: 
+- 2026-12-07T02:52:01Z JUDGE.judge-1796606538#13 test.run bar:cords_join_stubs_on_position_and_slope v0.4.0: 
+- 2026-12-07T02:52:01Z JUDGE.judge-1796606538#14 test.run bar:cords_join_stubs_on_position_and_slope v0.4.0: 
+- 2026-12-07T02:52:01Z JUDGE.judge-1796606538#15 test.run bar:cords_join_stubs_on_position_and_slope v0.4.0: 
+- 2026-12-07T02:52:02Z JUDGE.judge-1796606538#16 test.run bar:cords_join_stubs_on_position_and_slope v0.4.0: 
+- 2026-12-07T02:52:02Z JUDGE.judge-1796606538#17 test.run bar:launch_names_wires_that_snap v0.4.0: 
+- 2026-12-07T02:52:02Z JUDGE.judge-1796606538#18 test.run bar:fallen_wire_curves_onto_ground v0.4.0: 
+- 2026-12-07T02:52:02Z JUDGE.judge-1796606538#19 test.run bar:retract_broken_wires_job v0.4.0: 
+- 2026-12-07T02:52:02Z JUDGE.judge-1796606538#20 test.run bar:link_is_colonist_job v0.4.0: 
+- 2026-12-07T02:52:02Z JUDGE.judge-1796606538#21 test.run bar:shock_floor_laid_like_floor v0.4.0: 
+- 2026-12-07T02:52:02Z JUDGE.judge-1796606538#22 test.run bar:zap_reads_the_body v0.4.0: 
+- 2026-12-07T02:52:03Z JUDGE.judge-1796606538#23 test.run bar:live_wire_electrifies_liquid v0.4.0: 
+- 2026-12-07T02:52:03Z JUDGE.judge-1796606538#24 test.run bar:wires_lean_with_ignition_wind v0.4.0: 
+- 2026-12-07T02:52:03Z JUDGE.judge-1796606538#25 test.run bar:new_switches_plain_default_on v0.4.0: 
+- 2026-12-07T05:47:57Z DISPATCH#89 judge.sealed judge v0.4.0: 
+- 2026-12-07T05:47:57Z DISPATCH#90 run.end run v0.4.0: 

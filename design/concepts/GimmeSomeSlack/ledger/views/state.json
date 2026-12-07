@@ -1,10 +1,10 @@
 {
  "_view": {
-  "body_sha256": "2827b23b5b20e8a5631df82757852804ef769435b4aef9cf1d171fd57f960fb2",
+  "body_sha256": "ab94804e1b5f1275978c829dee3133ecd7e68eb89654e06c49232c82abb033f1",
   "reducer": 1,
   "shards": {
    "BACKFILL": 454521,
-   "DISPATCH": 30994,
+   "DISPATCH": 32148,
    "HOLDER.run-1794828190": 994,
    "HOLDER.run-1796106785": 5457,
    "HOLDER.run-1796126506": 1164,
@@ -13,7 +13,7 @@
    "HOLDER.run-1796605750": 849,
    "JUDGE.judge-1794822790": 13753,
    "JUDGE.judge-1794822890": 2037,
-   "JUDGE.judge-1796606538": 1115
+   "JUDGE.judge-1796606538": 18071
   }
  },
  "state": {
@@ -1213,7 +1213,7 @@
     "ts": "2026-11-19T23:47:37Z"
    }
   },
-  "events": 734,
+  "events": 760,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -3268,6 +3268,40 @@
     "ts": "2026-11-16T11:37:54Z",
     "version": "0.1.0"
    },
+   "finding:RIMMANDRAKE_STAGE_GSS_RETRACT_SCENE_FAR_POLE_NEVER_STOOD": {
+    "accept": "the scene on Steve2: rc 0 on the release DLL, rc 1 with PF_G_RETRACT_LEAVES_FAR_HALF planted",
+    "bars": [
+     "retract_broken_wires_job"
+    ],
+    "by": "JUDGE.judge-1796606538",
+    "claim": null,
+    "class": "problem",
+    "code_sha": null,
+    "proposed_fix": "src/RimMandrake/GimmeSomeSlack/validation_aerial.py WJ1: stage a cut span to a standing far pole out of reach; row WJ1_retract_clears_far_pole_half reads that half gone, with a known-bad control",
+    "status": "open",
+    "tags": [],
+    "text": "sc_wire_jobs_live staged only a destroyed partner: no far pole stood out of reach with its half of the cut wire, so a retract that leaves that half on the ground (planted PF_G_RETRACT_LEAVES_FAR_HALF) passed every decider.",
+    "ts": "2026-12-07T02:51:50Z",
+    "version": "0.4.0"
+   },
+   "finding:RIMMANDRAKE_STAGE_GSS_WIRE_JOB_SCENE_WORKER_TOO_FAR": {
+    "accept": "the scene on Steve2: 9/9 PASS on the release DLL; link and unlink rows FAIL with PF_G_PLAYER_LINK_INSTANT + PF_K_UNLINK_INSTANT_WITH_JOBS planted",
+    "bars": [
+     "link_is_colonist_job",
+     "unlink_is_colonist_job",
+     "retract_broken_wires_job"
+    ],
+    "by": "JUDGE.judge-1796606538",
+    "claim": null,
+    "class": "problem",
+    "code_sha": null,
+    "proposed_fix": "validation_aerial.py: one worker beside p1 undrafted, others parked drafted off the wires, before parts 1 and 3; job waits 120 x 30 ticks",
+    "status": "open",
+    "tags": [],
+    "text": "sc_wire_jobs_live's first live run: colonists ~30 cells off, the link job outran the 1200-tick wait (link/unlink rows FAIL on a job in progress), and part 3's live wires knocked out a colonist still at p1; the clock governor stopped the run.",
+    "ts": "2026-12-07T02:51:50Z",
+    "version": "0.4.0"
+   },
    "finding:RIMMANDRAKE_STEADY_GSS_FAULTED_GRAPH_JOB_NEVER_SETTLES": {
     "accept": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --perdig-only --no-export exits 0 in 5 of 5 runs (base: 0 of 2)",
     "bars": [],
@@ -3989,6 +4023,204 @@
     "subject": "bar:cords_meet_walls_at_face",
     "text": "visit_1 sc_walls UNMEASURED (runner None)",
     "ts": "2026-11-19T23:47:21Z"
+   },
+   {
+    "by": "JUDGE.judge-1796606538",
+    "kind": "live.run",
+    "result": "UNMEASURED",
+    "sha": "c8988faa8a6294d531930d470ffa57825529f330",
+    "subject": "bar:link_is_colonist_job",
+    "text": "",
+    "ts": "2026-12-07T02:51:50Z"
+   },
+   {
+    "by": "JUDGE.judge-1796606538",
+    "kind": "live.run",
+    "result": "PASS",
+    "sha": "7f4fe98be3c014b33dbc00c51f7894bf99313bf2",
+    "subject": "bar:link_is_colonist_job",
+    "text": "",
+    "ts": "2026-12-07T02:51:51Z"
+   },
+   {
+    "by": "JUDGE.judge-1796606538",
+    "kind": "live.run",
+    "result": "UNMEASURED",
+    "sha": "c8988faa8a6294d531930d470ffa57825529f330",
+    "subject": "bar:unlink_is_colonist_job",
+    "text": "",
+    "ts": "2026-12-07T02:51:51Z"
+   },
+   {
+    "by": "JUDGE.judge-1796606538",
+    "kind": "live.run",
+    "result": "PASS",
+    "sha": "7f4fe98be3c014b33dbc00c51f7894bf99313bf2",
+    "subject": "bar:unlink_is_colonist_job",
+    "text": "",
+    "ts": "2026-12-07T02:51:51Z"
+   },
+   {
+    "by": "JUDGE.judge-1796606538",
+    "kind": "live.run",
+    "result": "UNMEASURED",
+    "sha": "c8988faa8a6294d531930d470ffa57825529f330",
+    "subject": "bar:retract_broken_wires_job",
+    "text": "",
+    "ts": "2026-12-07T02:51:51Z"
+   },
+   {
+    "by": "JUDGE.judge-1796606538",
+    "kind": "live.run",
+    "result": "PASS",
+    "sha": "7f4fe98be3c014b33dbc00c51f7894bf99313bf2",
+    "subject": "bar:retract_broken_wires_job",
+    "text": "",
+    "ts": "2026-12-07T02:51:51Z"
+   },
+   {
+    "by": "JUDGE.judge-1796606538",
+    "kind": "live.run",
+    "result": "FAIL",
+    "sha": "7f4fe98be3c014b33dbc00c51f7894bf99313bf2",
+    "subject": "bar:retract_broken_wires_job",
+    "text": "",
+    "ts": "2026-12-07T02:51:51Z"
+   },
+   {
+    "by": "JUDGE.judge-1796606538",
+    "kind": "live.run",
+    "result": "FAIL",
+    "sha": "7f4fe98be3c014b33dbc00c51f7894bf99313bf2",
+    "subject": "bar:link_is_colonist_job",
+    "text": "",
+    "ts": "2026-12-07T02:51:52Z"
+   },
+   {
+    "by": "JUDGE.judge-1796606538",
+    "kind": "live.run",
+    "result": "FAIL",
+    "sha": "7f4fe98be3c014b33dbc00c51f7894bf99313bf2",
+    "subject": "bar:unlink_is_colonist_job",
+    "text": "",
+    "ts": "2026-12-07T02:51:52Z"
+   },
+   {
+    "by": "JUDGE.judge-1796606538",
+    "kind": "test.run",
+    "result": "PASS",
+    "sha": "e72d2abf4f1ae4ca7f832dd61139c9bd5e7b252e",
+    "subject": "bar:cords_join_stubs_on_position_and_slope",
+    "text": "",
+    "ts": "2026-12-07T02:52:01Z"
+   },
+   {
+    "by": "JUDGE.judge-1796606538",
+    "kind": "test.run",
+    "result": "PASS",
+    "sha": "e72d2abf4f1ae4ca7f832dd61139c9bd5e7b252e",
+    "subject": "bar:cords_join_stubs_on_position_and_slope",
+    "text": "",
+    "ts": "2026-12-07T02:52:01Z"
+   },
+   {
+    "by": "JUDGE.judge-1796606538",
+    "kind": "test.run",
+    "result": "PASS",
+    "sha": "e72d2abf4f1ae4ca7f832dd61139c9bd5e7b252e",
+    "subject": "bar:cords_join_stubs_on_position_and_slope",
+    "text": "",
+    "ts": "2026-12-07T02:52:01Z"
+   },
+   {
+    "by": "JUDGE.judge-1796606538",
+    "kind": "test.run",
+    "result": "PASS",
+    "sha": "e72d2abf4f1ae4ca7f832dd61139c9bd5e7b252e",
+    "subject": "bar:cords_join_stubs_on_position_and_slope",
+    "text": "",
+    "ts": "2026-12-07T02:52:02Z"
+   },
+   {
+    "by": "JUDGE.judge-1796606538",
+    "kind": "test.run",
+    "result": "PASS",
+    "sha": "e72d2abf4f1ae4ca7f832dd61139c9bd5e7b252e",
+    "subject": "bar:launch_names_wires_that_snap",
+    "text": "",
+    "ts": "2026-12-07T02:52:02Z"
+   },
+   {
+    "by": "JUDGE.judge-1796606538",
+    "kind": "test.run",
+    "result": "PASS",
+    "sha": "e72d2abf4f1ae4ca7f832dd61139c9bd5e7b252e",
+    "subject": "bar:fallen_wire_curves_onto_ground",
+    "text": "",
+    "ts": "2026-12-07T02:52:02Z"
+   },
+   {
+    "by": "JUDGE.judge-1796606538",
+    "kind": "test.run",
+    "result": "PASS",
+    "sha": "e72d2abf4f1ae4ca7f832dd61139c9bd5e7b252e",
+    "subject": "bar:retract_broken_wires_job",
+    "text": "",
+    "ts": "2026-12-07T02:52:02Z"
+   },
+   {
+    "by": "JUDGE.judge-1796606538",
+    "kind": "test.run",
+    "result": "PASS",
+    "sha": "e72d2abf4f1ae4ca7f832dd61139c9bd5e7b252e",
+    "subject": "bar:link_is_colonist_job",
+    "text": "",
+    "ts": "2026-12-07T02:52:02Z"
+   },
+   {
+    "by": "JUDGE.judge-1796606538",
+    "kind": "test.run",
+    "result": "PASS",
+    "sha": "e72d2abf4f1ae4ca7f832dd61139c9bd5e7b252e",
+    "subject": "bar:shock_floor_laid_like_floor",
+    "text": "",
+    "ts": "2026-12-07T02:52:02Z"
+   },
+   {
+    "by": "JUDGE.judge-1796606538",
+    "kind": "test.run",
+    "result": "PASS",
+    "sha": "e72d2abf4f1ae4ca7f832dd61139c9bd5e7b252e",
+    "subject": "bar:zap_reads_the_body",
+    "text": "",
+    "ts": "2026-12-07T02:52:02Z"
+   },
+   {
+    "by": "JUDGE.judge-1796606538",
+    "kind": "test.run",
+    "result": "PASS",
+    "sha": "e72d2abf4f1ae4ca7f832dd61139c9bd5e7b252e",
+    "subject": "bar:live_wire_electrifies_liquid",
+    "text": "",
+    "ts": "2026-12-07T02:52:03Z"
+   },
+   {
+    "by": "JUDGE.judge-1796606538",
+    "kind": "test.run",
+    "result": "PASS",
+    "sha": "e72d2abf4f1ae4ca7f832dd61139c9bd5e7b252e",
+    "subject": "bar:wires_lean_with_ignition_wind",
+    "text": "",
+    "ts": "2026-12-07T02:52:03Z"
+   },
+   {
+    "by": "JUDGE.judge-1796606538",
+    "kind": "test.run",
+    "result": "PASS",
+    "sha": "e72d2abf4f1ae4ca7f832dd61139c9bd5e7b252e",
+    "subject": "bar:new_switches_plain_default_on",
+    "text": "",
+    "ts": "2026-12-07T02:52:03Z"
    }
   ],
   "traps": {
