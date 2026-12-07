@@ -2,10 +2,15 @@
 # item RIMMANDRAKE_REVIVE_FIVE_PROMISED_THINGS_SILENTLY_NOT_HAPPENING). It hangs on no role. A close that claims work that
 # main does not hold is reopened by a `fail` run on the same item. No model. Runs from the dispatch clone.
 # Reading: D:\ClaudeWork\rimmandrake\close_check\reading.json (WSL /mnt/d/ClaudeWork/rimmandrake/close_check/reading.json)
+# Also, first: the daily assessment of the hand-off writers (rimflow/handoff_record.py assess --apply; design
+# design/specs/2026-12-06-pipeline-integration/design.md §7 step 3; item RIMMANDRAKE_MOVE_WRITERS_TO_HANDOFF_FORM_SINGLY).
+# It switches each writer that meets the rule and holds or puts back the others. Its reading:
+# /mnt/d/ClaudeWork/rimmandrake/dispatcher/handoff_assess_reading.json. The leading `-` keeps a failed assessment from
+# stopping the close check; a stale reading is what shows it (the item's live promise).
 # Install:  cp src/RimMandrake/Utils/systemd/rm-close-check.{service,timer} ~/.config/systemd/user/
 #           systemctl --user daemon-reload && systemctl --user enable --now rm-close-check.timer
 [Unit]
-Description=RimMandrake daily no-AI check of every closed item
+Description=RimMandrake daily no-AI check of every closed item, after the hand-off writer assessment
 
 [Service]
 Type=oneshot
@@ -13,8 +18,10 @@ WorkingDirectory=/home/mandrake/rm/dispatch
 Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
 Environment=PYTHONUNBUFFERED=1
 Environment=RM_ROLE_UNIT=rm-close-check.service
+ExecStart=-/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/handoff_record.py assess --apply
 ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/close_check.py run --apply
 Nice=10
 MemoryMax=3G
-# Hang guard: two ledger replays, two git calls and one rimflow write per finding.
+# Hang guard: two ledger replays, two git calls and one rimflow write per finding; the assessment's replay
+# of the two measured weeks takes about 20 s (measured 2026-12-07).
 TimeoutStartSec=60min

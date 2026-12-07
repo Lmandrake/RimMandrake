@@ -1572,10 +1572,11 @@ _SHADOW_DISP_RULES = (
 
 
 def _shadow_escalation(a, first, now):
+    """-> the hand-off record beside an escalation line, or None (an incident line: incident.py writes its own)."""
     import re
     k = str(a.get("kind") or "")
     if k.startswith("incident:"):
-        return
+        return None
     if HERE not in sys.path:
         sys.path.insert(0, HERE)
     import handoff_record as HR
@@ -1604,8 +1605,8 @@ def _shadow_escalation(a, first, now):
                 kind, outcome, reason = rk, oc, rs
                 break
     ticket = str(a.get("ticket") or "").strip() or "none"
-    HR.shadow_write({"writer": writer, "ticket": ticket, "about": about, "kind": kind,
-                     "outcome": outcome, "reason": reason, "evidence": k or writer, "text": first}, now=now)
+    return HR.shadow_write({"writer": writer, "ticket": ticket, "about": about, "kind": kind,
+                            "outcome": outcome, "reason": reason, "evidence": k or writer, "text": first}, now=now)[0]
 
 
 def conductor_log(sch, a, now):
@@ -1627,9 +1628,12 @@ def conductor_log(sch, a, now):
     why = a.get("blind") or a.get("why")
     rf = a.get("raise_first") or ("%s idle with work waiting." % a.get("seat") if a.get("seat") else "Read the line above.")
     line = "\n%s — DISPATCHER ESCALATION (%s): %s\n  RAISE FIRST: %s\n" % (iso(now), a.get("kind"), why, rf)
+    import handoff_record as HR
+    rec = _shadow_escalation(a, "DISPATCHER ESCALATION (%s): %s  RAISE FIRST: %s" % (a.get("kind"), why, rf), now)
+    if not HR.old_line_owed(rec):      # a live writer whose record a program takes (design.md §7 step 3)
+        return "hand-off record %s to %s; no conductor log line" % (rec["key"], rec["to"])
     with open(path, "a", encoding="utf-8") as f:
         f.write(line)
-    _shadow_escalation(a, "DISPATCHER ESCALATION (%s): %s  RAISE FIRST: %s" % (a.get("kind"), why, rf), now)
     return "conductor log appended: %s" % path
 
 

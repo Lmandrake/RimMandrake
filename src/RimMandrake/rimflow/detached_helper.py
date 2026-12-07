@@ -2971,11 +2971,30 @@ _SHADOW_END_RULES = (
 )
 
 
+def _kept_clone_record(text):
+    """-> the unsettled kept-clone record that clone_return_handoff wrote for this KEPT line, or None."""
+    import handoff_record as HR
+    m = re.search(r"clone (\S+) KEPT", text)
+    if not m:
+        return None
+    try:
+        for r in HR.state(HR.read_events()).values():
+            if (not r["settled"] and r.get("writer") == "detached_helper" and r.get("kind") == HR.CLONE_KEEP_KIND
+                    and r.get("about") == "clone:" + m.group(1)):
+                return r
+    except (OSError, ValueError):
+        return None
+    return None
+
+
 def _shadow_run_end_line(text, now):
+    """-> the hand-off record beside a run-end line, or None (no record: the line is always written)."""
     if re.match(r"^\S+ on \S+(?: \([A-Z]+ seat\))?(?: on \w+)?: success\b", text):
-        return
-    if re.search(r"clone \S+ (?:returned|KEPT)", text):
-        return
+        return None
+    if re.search(r"clone \S+ KEPT", text):
+        return _kept_clone_record(text)
+    if re.search(r"clone \S+ returned", text):
+        return None
     import handoff_record as HR
     kind, outcome, reason = "run ended: other", "info", "-"
     for rx, k, oc, rs in _SHADOW_END_RULES:
@@ -2984,14 +3003,16 @@ def _shadow_run_end_line(text, now):
             break
     unit = text.split(None, 1)[0] if text.strip() else "detached_helper"
     m_item = re.search(r"\bon ((?:[A-Z][A-Z0-9]*_){2,}[A-Z0-9]+)\b", text)
-    HR.shadow_write({"writer": "detached_helper", "ticket": m_item.group(1) if m_item else "none",
-                     "about": "run:" + unit, "kind": kind, "outcome": outcome, "reason": reason,
-                     "evidence": "run:" + unit, "text": "DETACHED RUN ENDED: " + text}, now=now)
+    return HR.shadow_write({"writer": "detached_helper", "ticket": m_item.group(1) if m_item else "none",
+                            "about": "run:" + unit, "kind": kind, "outcome": outcome, "reason": reason,
+                            "evidence": "run:" + unit, "text": "DETACHED RUN ENDED: " + text}, now=now)[0]
 
 
-def conductor_line(text, now, path=None, head="DETACHED RUN ENDED"):
+def conductor_line(text, now, path=None, head="DETACHED RUN ENDED", owed=True):
     """One line in the Conductor log. Same guard as dispatcher.conductor_log: a test process never writes the real log.
-    head: the line's kind (stop_resume writes "STOP RESUME")."""
+    head: the line's kind (stop_resume writes "STOP RESUME"). owed: False when the caller's hand-off record says its
+    writer is live and a program takes the record (handoff_record.old_line_owed): the guards run, no line is written.
+    A run-end line writes its record first and its line only while owed (design.md §7 step 3)."""
     import doorbell
     path = path or conductor_log_path()
     if (os.path.abspath(path) == os.path.abspath(REAL_LOG)
@@ -2999,10 +3020,14 @@ def conductor_line(text, now, path=None, head="DETACHED RUN ENDED"):
         raise RuntimeError("refusing to write the REAL conductor log from a test process: " + path)
     import conductor_log_guard
     conductor_log_guard.refuse_if_test(path)
+    if head == "DETACHED RUN ENDED":
+        import handoff_record as HR
+        rec = _shadow_run_end_line(text, now)
+        owed = owed and (rec is None or HR.old_line_owed(rec))
+    if not owed:
+        return path
     with open(path, "a", encoding="utf-8") as f:
         f.write("\n%s — %s: %s\n" % (iso(now), head, text))
-    if head == "DETACHED RUN ENDED":
-        _shadow_run_end_line(text, now)
     return path
 
 

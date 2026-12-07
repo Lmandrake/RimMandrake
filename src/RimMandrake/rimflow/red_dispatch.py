@@ -676,14 +676,15 @@ def conductor_need(text, now, path=None):
             and os.environ.get("RM_DISPATCHER_STATE", doorbell.DEFAULT_STATE) != doorbell.DEFAULT_STATE):
         raise RuntimeError("refusing to write the REAL conductor log from a test process: " + path)
     conductor_log_guard.refuse_if_test(path)
-    with open(path, "a", encoding="utf-8") as f:
-        f.write("\n%s — NEEDS CONDUCTOR (red_dispatch): %s\n" % (DH.iso(now), text))
     import handoff_record as HR
     m_item = re.search(r"\b((?:[A-Z][A-Z0-9]*_){2,}[A-Z0-9]+)\b", text)
-    HR.shadow_write({"writer": "red_dispatch", "ticket": m_item.group(1) if m_item else "none",
-                     "about": "run:red_dispatch", "kind": "fix attempt ended, red item still ready",
-                     "outcome": "failed", "reason": "fix-unknown", "evidence": "red_dispatch",
-                     "text": "NEEDS CONDUCTOR (red_dispatch): " + text}, now=now)
+    rec, _ = HR.shadow_write({"writer": "red_dispatch", "ticket": m_item.group(1) if m_item else "none",
+                              "about": "run:red_dispatch", "kind": "fix attempt ended, red item still ready",
+                              "outcome": "failed", "reason": "fix-unknown", "evidence": "red_dispatch",
+                              "text": "NEEDS CONDUCTOR (red_dispatch): " + text}, now=now)
+    if HR.old_line_owed(rec):         # a live writer whose record a program takes writes no line (§7 step 3)
+        with open(path, "a", encoding="utf-8") as f:
+            f.write("\n%s — NEEDS CONDUCTOR (red_dispatch): %s\n" % (DH.iso(now), text))
     return path
 
 

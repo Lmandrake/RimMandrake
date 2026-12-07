@@ -37,16 +37,17 @@ def main(argv=None, runner=subprocess.run):
         return 2
     text = "what happened: %(what)s | why it matters: %(why_it_matters)s | next step: %(next_step)s | cost: %(cost)s" % val
     import detached_helper as D
+    import handoff_record as HR
     now = time.time()
+    rec, _ = HR.shadow_write({"writer": "maturation_dispatch", "ticket": a.item.strip(), "about": "run:hunt_open",
+                              "kind": "hunt opened", "outcome": "alarm", "reason": "-", "evidence": "hunt_open",
+                              "text": "HUNT OPENED (RAISE FIRST): %s: %s" % (a.item.strip(), text)}, now=now)
     try:
-        path = D.conductor_line("%s: %s" % (a.item.strip(), text), now, head="HUNT OPENED (RAISE FIRST)")
+        path = D.conductor_line("%s: %s" % (a.item.strip(), text), now, head="HUNT OPENED (RAISE FIRST)",
+                                owed=HR.old_line_owed(rec))
     except (OSError, RuntimeError) as e:
         print("FAILED: the Conductor log line was not written (%s); no note was tried" % e)
         return 3
-    import handoff_record as HR
-    HR.shadow_write({"writer": "maturation_dispatch", "ticket": a.item.strip(), "about": "run:hunt_open",
-                     "kind": "hunt opened", "outcome": "alarm", "reason": "-", "evidence": "hunt_open",
-                     "text": "HUNT OPENED (RAISE FIRST): %s: %s" % (a.item.strip(), text)}, now=now)
     print("HUNT OPENED line written: %s" % path)
     if os.environ.get("RM_HUNT_OPEN_NO_NOTE"):
         print("note NOT written (RM_HUNT_OPEN_NO_NOTE)")

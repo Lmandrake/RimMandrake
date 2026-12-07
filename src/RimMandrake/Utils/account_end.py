@@ -287,13 +287,15 @@ class Orders:
 
 # ------------------------------------------------------------------ records (impure)
 def conductor_line(text, now):
+    """The hand-off record first (a ruling line only), then the line while it is owed (design.md §7 step 3)."""
     import detached_helper as DH
-    DH.conductor_line(text, now, head="ACCOUNT END")
+    import handoff_record as HR
+    rec = None
     if "needs your ruling" in text:
-        import handoff_record as HR
-        HR.shadow_write({"writer": "account_plan", "ticket": "none", "about": "run:account_plan",
-                         "kind": "account needs his ruling", "outcome": "info", "reason": "-",
-                         "evidence": "account_plan", "text": "ACCOUNT END: " + text}, now=now)
+        rec, _ = HR.shadow_write({"writer": "account_plan", "ticket": "none", "about": "run:account_plan",
+                                  "kind": "account needs his ruling", "outcome": "info", "reason": "-",
+                                  "evidence": "account_plan", "text": "ACCOUNT END: " + text}, now=now)
+    DH.conductor_line(text, now, head="ACCOUNT END", owed=HR.old_line_owed(rec))
 
 
 def ledger_events(texts):

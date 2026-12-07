@@ -84,9 +84,9 @@ case "${1:-}" in
     first=$(grep -m 1 -v '^[[:space:]]*$' "$IN/$n.md" | tr -d '\r' | cut -c1-300)
     ts=$(date -u +%Y-%m-%dT%H:%M:%SZ)
     line="NEEDS CONDUCTOR (work desktop door): message $n from the Work Desktop: $first | full text: $IN/$n.md"
-    printf '\n%s — %s\n' "$ts" "$line" >> "$LOG" \
-      || { echo "STORED $n, BUT the Conductor's log could not be written: the Conductor reads $IN by hand" >&2; exit 2; }
-    python3 - "$REPO" "$ts" "$line" "$IN/$n.md" <<'PY' || true
+    # The hand-off record first; the old line only while it is owed (handoff_record.old_line_owed, design.md §7 step 3).
+    # The python prints NOT OWED only for a live writer whose record a program takes; any failure keeps the line.
+    owed=$(python3 - "$REPO" "$ts" "$line" "$IN/$n.md" <<'PY' 2>/dev/null || echo OWED
 import re, sys
 sys.path.insert(0, sys.argv[1] + "/src/RimMandrake/rimflow")
 import handoff_record as HR
@@ -99,9 +99,15 @@ elif re.search(r"from the Work Desktop: (?:URGENT|LEAK|ALERT|BLOCKED|STUCK)", li
     kind, oc = "message: alert or finding", "alarm"
 else:
     kind, oc = "message: other", "info"
-HR.shadow_write({"writer": "work_desktop_door", "ticket": "none", "about": "run:work_desktop_door",
-                 "kind": kind, "outcome": oc, "reason": "-", "evidence": ev, "text": line}, now=ts)
+rec, _ = HR.shadow_write({"writer": "work_desktop_door", "ticket": "none", "about": "run:work_desktop_door",
+                          "kind": kind, "outcome": oc, "reason": "-", "evidence": ev, "text": line}, now=ts)
+print("OWED" if HR.old_line_owed(rec) else "NOT OWED")
 PY
+)
+    if [ "$owed" != "NOT OWED" ]; then
+      printf '\n%s — %s\n' "$ts" "$line" >> "$LOG" \
+        || { echo "STORED $n, BUT the Conductor's log could not be written: the Conductor reads $IN by hand" >&2; exit 2; }
+    fi
     echo "RECEIVED $n"
     ;;
   hear)

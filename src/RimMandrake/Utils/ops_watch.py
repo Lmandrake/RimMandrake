@@ -4803,8 +4803,6 @@ def tell_conductor(path, line, aid, now, log, cur=None):
         return True
     try:
         conductor_guard().refuse_if_test(path)
-        with open(path, "a", encoding="utf-8") as f:
-            f.write("\n" + line)
         rimflow_dir = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rimflow"))
         if rimflow_dir not in sys.path:
             sys.path.insert(0, rimflow_dir)
@@ -4812,9 +4810,12 @@ def tell_conductor(path, line, aid, now, log, cur=None):
         first = re.sub(r"^-\s+\S+\s+", "", line.strip())
         kind = "Ops alarm worse" if first.startswith("ops_watch WORSE") else "Ops alarm opened"
         m_item = re.search(r"\b((?:[A-Z][A-Z0-9]*_){2,}[A-Z0-9]+)\b", first)
-        HR.shadow_write({"writer": "ops_watch", "ticket": m_item.group(1) if m_item else "none",
-                         "about": "run:ops_watch", "kind": kind, "outcome": "alarm", "reason": "-",
-                         "evidence": aid or "ops_watch", "text": first}, now=now)
+        rec, _ = HR.shadow_write({"writer": "ops_watch", "ticket": m_item.group(1) if m_item else "none",
+                                  "about": "run:ops_watch", "kind": kind, "outcome": "alarm", "reason": "-",
+                                  "evidence": aid or "ops_watch", "text": first}, now=now)
+        if HR.old_line_owed(rec):     # a live writer whose record a program takes writes no line (§7 step 3)
+            with open(path, "a", encoding="utf-8") as f:
+                f.write("\n" + line)
         return True
     except OSError as e:
         log.append({"ts": iso(now), "event": "conductor_log_failed", "aid": aid, "error": str(e)})

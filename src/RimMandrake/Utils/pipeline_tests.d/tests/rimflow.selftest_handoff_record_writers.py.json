@@ -1,6 +1,6 @@
 {
   "test": "src/RimMandrake/rimflow/selftest_handoff_record_writers.py",
-  "seconds": 30,
+  "seconds": 45,
   "inputs": [
     "src/RimMandrake/rimflow/handoff_record.py",
     "src/RimMandrake/rimflow/handoff_routes.json",
@@ -23,7 +23,10 @@
     "src/RimMandrake/Utils/account_end.py",
     "src/RimMandrake/Utils/pager.py",
     "src/RimMandrake/Utils/work_desktop_door.sh",
-    "design/specs/2026-11-28-pipeline-repairs-told/repairs_told.py"
+    "design/specs/2026-11-28-pipeline-repairs-told/repairs_told.py",
+    "src/RimMandrake/rimflow/run_host.py",
+    "design/specs/2026-12-06-pipeline-integration/measure.py",
+    "src/RimMandrake/rimflow/list_effect.py"
   ],
-  "_why": "design.md §7 and §9 (RIMMANDRAKE_MOVE_WRITERS_TO_HANDOFF_FORM_SINGLY): every shadow writer matches measure.py + census() with zero router table gaps"
+  "_why": "design.md §7 (RIMMANDRAKE_MOVE_WRITERS_TO_HANDOFF_FORM_SINGLY): every shadow writer matches measure.py + census() with zero router table gaps; each writer, live, writes its old line only beside a record to the Conductor or the user; the run-end relay reads the journal"
 }

@@ -223,12 +223,13 @@ def raise_line(text):
     path = DH.conductor_log_path()
     conductor_log_guard.refuse_if_test(path)
     now = time.time()
-    with open(path, "a", encoding="utf-8") as f:
-        f.write("\n%s — NEEDS CONDUCTOR (repairs_told): %s\n" % (DH.iso(now), text))
     import handoff_record as HR
-    HR.shadow_write({"writer": "repairs_told", "ticket": ITEM, "about": "run:repairs_told",
-                     "kind": "tell him a line", "outcome": "info", "reason": "-",
-                     "evidence": "repairs_told", "text": "NEEDS CONDUCTOR (repairs_told): " + text}, now=now)
+    rec, _ = HR.shadow_write({"writer": "repairs_told", "ticket": ITEM, "about": "run:repairs_told",
+                              "kind": "tell him a line", "outcome": "info", "reason": "-",
+                              "evidence": "repairs_told", "text": "NEEDS CONDUCTOR (repairs_told): " + text}, now=now)
+    if HR.old_line_owed(rec):         # a live writer whose record a program takes writes no line (§7 step 3)
+        with open(path, "a", encoding="utf-8") as f:
+            f.write("\n%s — NEEDS CONDUCTOR (repairs_told): %s\n" % (DH.iso(now), text))
 
 
 def run_remote(part):

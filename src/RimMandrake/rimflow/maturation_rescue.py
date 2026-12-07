@@ -614,15 +614,18 @@ def write_log(line, fx=None):
         p = conductor_log_path(fx)
         import conductor_log_guard
         conductor_log_guard.refuse_if_test(p)
-        with open(p, "a", encoding="utf-8") as f:
-            f.write("\n" + line)
         import handoff_record as HR
         m = re.match(r"^RESCUE PROPOSED: (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ) (\S+) (.*)", line.strip())
+        rec = None
         if m:
-            HR.shadow_write({"writer": "maturation_rescue", "ticket": "none", "about": "mod:" + m.group(2),
-                             "kind": "rescue proposed", "outcome": "alarm", "reason": "-",
-                             "evidence": "mod:" + m.group(2),
-                             "text": "RESCUE PROPOSED: %s %s" % (m.group(2), m.group(3))}, now=m.group(1))
+            rec, _ = HR.shadow_write({"writer": "maturation_rescue", "ticket": "none", "about": "mod:" + m.group(2),
+                                      "kind": "rescue proposed", "outcome": "alarm", "reason": "-",
+                                      "evidence": "mod:" + m.group(2),
+                                      "text": "RESCUE PROPOSED: %s %s" % (m.group(2), m.group(3))}, now=m.group(1))
+        if not HR.old_line_owed(rec):
+            return "logged"           # the record carries it: a live writer whose record a program takes (§7 step 3)
+        with open(p, "a", encoding="utf-8") as f:
+            f.write("\n" + line)
         return "logged"
     except (OSError, ValueError, KeyError, TypeError) as e:
         return "conductor log failed: %s" % e

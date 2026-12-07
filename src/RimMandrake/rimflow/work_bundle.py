@@ -1703,8 +1703,9 @@ _SHADOW_ITEM_RX = re.compile(r"\b((?:[A-Z][A-Z0-9]*_){2,}[A-Z0-9]+)\b")
 
 
 def _shadow_bundle_line(line, now):
+    """-> the hand-off record beside a bundle line, or None (the line has no record)."""
     if re.search(r"ENDED: every member has an outcome", line):
-        return
+        return None
     import handoff_record as HR
     if re.search(r"ALARM .*not restarted", line):
         kind, outcome, reason = "bundle not restarted (alarm)", "failed", "launch-failed"
@@ -1717,17 +1718,18 @@ def _shadow_bundle_line(line, now):
     m_item = _SHADOW_ITEM_RX.search(line)
     m_bid = re.search(r"work bundle (\S+)", line)
     about = "run:%s" % (m_bid.group(1) if m_bid else "work_bundle")
-    HR.shadow_write({"writer": "work_bundle", "ticket": m_item.group(1) if m_item else "none",
-                     "about": about, "kind": kind, "outcome": outcome, "reason": reason,
-                     "evidence": about, "text": "WORK BUNDLE: " + line}, now=now)
+    return HR.shadow_write({"writer": "work_bundle", "ticket": m_item.group(1) if m_item else "none",
+                            "about": about, "kind": kind, "outcome": outcome, "reason": reason,
+                            "evidence": about, "text": "WORK BUNDLE: " + line}, now=now)[0]
 
 
 def conductor_say(line, now=None, *, emit_handoff=True):
+    """One WORK BUNDLE line: its hand-off record first, the line only while owed (design.md §7 step 3)."""
     import detached_helper as DH
+    import handoff_record as HR
     t = time.time() if now is None else now
-    DH.conductor_line(line, t, head="WORK BUNDLE")
-    if emit_handoff:
-        _shadow_bundle_line(line, t)
+    rec = _shadow_bundle_line(line, t) if emit_handoff else None
+    DH.conductor_line(line, t, head="WORK BUNDLE", owed=HR.old_line_owed(rec))
 
 
 def refusal_line(bundle, member, outcome):

@@ -346,8 +346,8 @@ def _off():
 
 
 def _need(text, now):
+    """The hand-off record first; the NEEDS CONDUCTOR line only while it is owed (design.md §7 step 3)."""
     import list_effect as LE
-    res = LE.conductor_need(text, now, source="outside_review_lander")
     import re
     import handoff_record as HR
     m_br = re.search(r"outside-review branch (\S+)", text)
@@ -357,10 +357,12 @@ def _need(text, now):
     else:
         kind, outcome, reason = "other", "info", "-"
     about = ("branch:" + m_br.group(1)) if m_br else "run:outside_review_lander"
-    HR.shadow_write({"writer": "outside_review_lander", "ticket": m_id.group(1) if m_id else "none",
-                     "about": about, "kind": kind, "outcome": outcome, "reason": reason,
-                     "evidence": about, "text": "NEEDS CONDUCTOR (outside_review_lander): " + text}, now=now)
-    return res
+    rec, _ = HR.shadow_write({"writer": "outside_review_lander", "ticket": m_id.group(1) if m_id else "none",
+                              "about": about, "kind": kind, "outcome": outcome, "reason": reason,
+                              "evidence": about, "text": "NEEDS CONDUCTOR (outside_review_lander): " + text}, now=now)
+    if not HR.old_line_owed(rec):
+        return None
+    return LE.conductor_need(text, now, source="outside_review_lander")
 
 
 SEAT = "BENCH"

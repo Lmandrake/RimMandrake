@@ -273,18 +273,19 @@ def observe(now, rd, fx=None, tick_dir=None, facts=None):
                 continue
             secs = dict((k, v) for k, v in row["checks"]).get(check, 0)
             line = ask_line(row, check, secs)
+            import handoff_record as HR
+            rec, _ = HR.shadow_write({"writer": "maturation_dispatch", "ticket": row.get("item") or "none",
+                                      "about": "run:" + (row.get("unit") or "run_peek"),
+                                      "kind": "a run long on one check", "outcome": "alarm", "reason": "-",
+                                      "evidence": "run:" + (row.get("unit") or "run_peek"), "text": line}, now=now)
             try:
-                (fx.get("log") or (lambda text: DH.conductor_line(text[len(HEAD) + 2:], now, head=HEAD)))(line)
+                if HR.old_line_owed(rec):     # a live writer whose record a program takes writes no line (§7 step 3)
+                    (fx.get("log") or (lambda text: DH.conductor_line(text[len(HEAD) + 2:], now, head=HEAD)))(line)
                 said = "logged"
             except Exception as e:  # noqa: BLE001  an unwritten log line is tried again at the next tick
                 said = "conductor log failed: %s" % e
             if said == "logged":
                 seen.add(key)
-                import handoff_record as HR
-                HR.shadow_write({"writer": "maturation_dispatch", "ticket": row.get("item") or "none",
-                                 "about": "run:" + (row.get("unit") or "run_peek"),
-                                 "kind": "a run long on one check", "outcome": "alarm", "reason": "-",
-                                 "evidence": "run:" + (row.get("unit") or "run_peek"), "text": line}, now=now)
             rd.setdefault("needs_conductor", []).append(line)
             told.append({"unit": row["unit"], "check": check, "min": secs // 60, "log": said})
     _write(sp, sorted(seen))

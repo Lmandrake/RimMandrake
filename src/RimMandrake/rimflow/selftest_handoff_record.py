@@ -26,8 +26,15 @@ FAILS = []
 TMP = tempfile.mkdtemp(prefix="selftest_handoff_record_")
 
 
+os.environ["RM_CONDUCTOR_LOG"] = os.path.join(TMP, "conductor_log.md")   # the bridge's lines, never the real log
+os.environ.pop("RM_HANDOFF_WRITERS", None)
+
+
 def jpath(name):
-    return os.path.join(TMP, name + ".jsonl")
+    """A journal of its own folder: the writer state file sits beside the journal, so no two tests share one."""
+    d = os.path.join(TMP, name)
+    os.makedirs(d, exist_ok=True)
+    return os.path.join(d, "handoffs.jsonl")
 
 
 def no_ledger(iid):
@@ -44,6 +51,13 @@ def rec(**kw):
 def w(path, at_min=0, table=None, **kw):
     return H.write(rec(**kw), path=path, table=table or TABLE, now=T0 + dt.timedelta(minutes=at_min),
                    state_of=no_ledger)
+
+
+def no_since(table=None):
+    """A copy of the table with no `writers_since`: a test that counts lines at T0 (before the real shadow start)."""
+    t = copy.deepcopy(table or TABLE)
+    t.pop("writers_since", None)
+    return t
 
 
 def live_table(*writers):
@@ -411,12 +425,16 @@ def t_the_census_reads_each_writer():
     w(p, writer="maturation_rescue", ticket=None, about="mod:Pyrelands", kind="rescue proposed", outcome="alarm",
       reason=None, text="RESCUE PROPOSED: Pyrelands")
     w(p, writer="whole_jobs", kind="job ended: done", outcome="done", reason=None)
-    c = H.census(days=7, path=p, now=T0 + dt.timedelta(hours=1), table=TABLE,
+    c = H.census(days=7, path=p, now=T0 + dt.timedelta(hours=1), table=no_since(),
                  lines=old + [{"writer": "maturation_rescue", "first": "RESCUE PROPOSED: Pyrelands", "ts": T0}])
     got = {k: c[k]["verdict"] for k in ("outside_review_lander", "list_effect", "maturation_rescue", "whole_jobs", "pager")}
     want = {"outside_review_lander": "both", "list_effect": "old", "maturation_rescue": "cutover", "whole_jobs": "form",
             "pager": "none"}
     assert got == want, "census verdicts %r, want %r" % (got, want)
+    # --check: a verdict outside form/cutover/none, or a writer still in shadow, keeps it from holding (ticket 9)
+    bad = H.census_check(c)
+    assert "outside_review_lander (both, shadow)" in bad and "pager (shadow)" in bad, bad
+    assert not [b for b in bad if b.startswith(("rimflow_close", "incident"))], bad
 
 
 def t_the_census_matches_a_repeat_inside_its_window():
@@ -425,7 +443,7 @@ def t_the_census_matches_a_repeat_inside_its_window():
     _, what = w(p, text="failure reported again")
     assert what == "repeat"
     lines = [{"writer": "list_dispatch", "first": "failure reported again", "ts": T0}]
-    got = H.census(path=p, now=T0 + dt.timedelta(hours=1), table=TABLE, lines=lines)["list_dispatch"]
+    got = H.census(days=7, path=p, now=T0 + dt.timedelta(hours=1), table=no_since(), lines=lines)["list_dispatch"]
     assert got["verdict"] == "both" and got["matched"] == 1, got
 
 
@@ -492,6 +510,164 @@ def t_shadow_write_records_or_skips_safely():
     assert torn_rec is None and torn_what == "error" and io_err.getvalue(), (torn_rec, torn_what, io_err.getvalue())
 
 
+# ---- each writer switches on its own evidence (design.md §7, Design Version 0.1.1) ----------------------------------------
+
+S0 = dt.datetime(2026, 12, 7, 11, 35, 22, tzinfo=dt.timezone.utc)      # the table's writers_since
+
+
+def no_evidence(writer):
+    raise AssertionError("the replay was asked for %s, which is not silent" % writer)
+
+
+def ld_line(at, text):
+    return {"writer": "list_dispatch", "first": text, "ts": at}
+
+
+def ld_rec(p, at, text, **kw):
+    r = dict(writer="list_dispatch", text=text)
+    r.update(kw)
+    return H.write(rec(**r), path=p, table=TABLE, now=at, state_of=no_ledger)
+
+
+def t_the_census_counts_each_writer_from_its_own_start():
+    p = jpath("census_start")
+    lines = [ld_line(S0 - dt.timedelta(hours=2), "a line written before the shadow commit landed"),
+             ld_line(S0 + dt.timedelta(hours=1), "a line with its record")]
+    ld_rec(p, S0 + dt.timedelta(hours=1), "a line with its record")
+    v = H.census(path=p, now=S0 + dt.timedelta(hours=2), table=TABLE, lines=lines, states={"writers": {}})["list_dispatch"]
+    assert v["verdict"] == "both" and v["old"] == 1 and v["start"] == H.iso(S0), v
+    # a switch since starts the count again: the line with its record is now before the start
+    st = {"writers": {"list_dispatch": {"state": "shadow", "since": H.iso(S0 + dt.timedelta(hours=1, minutes=30))}}}
+    v2 = H.census(path=p, now=S0 + dt.timedelta(hours=2), table=TABLE, lines=lines, states=st)["list_dispatch"]
+    assert v2["verdict"] == "none" and v2["events"] == 0, v2
+
+
+def _assess(p, now, lines, evidence=no_evidence, apply=True):
+    return {r["writer"]: r for r in H.assess(now=now, path=p, table=TABLE, lines=lines, apply=apply, evidence=evidence)}
+
+
+def t_a_writer_with_enough_events_switches_and_one_unmatched_holds_only_it():
+    p = jpath("assess_switch")
+    lines = []
+    for n in range(3):
+        at = S0 + dt.timedelta(hours=n + 1)
+        text = "NEEDS CONDUCTOR (list_dispatch): T_%d: work runs ended and the check still fails" % n
+        lines.append(ld_line(at, text))
+        ld_rec(p, at, text, ticket="T_ONE_TWO_%d" % n)
+    at = S0 + dt.timedelta(hours=1)
+    lines.append({"writer": "pager", "first": "PAGER: SENT critical:disk", "ts": at})          # no record: unmatched
+    lines.append({"writer": "overmeasure", "first": "NEEDS CONDUCTOR (overmeasure): x", "ts": at})
+    H.write({"writer": "overmeasure", "kind": "checks ran that no change touched", "outcome": "alarm",
+             "about": "run:overmeasure", "text": "NEEDS CONDUCTOR (overmeasure): x"}, path=p, table=TABLE, now=at,
+            state_of=no_ledger)
+    rows = _assess(p, S0 + dt.timedelta(hours=5), lines)
+    assert rows["list_dispatch"]["verdict"] == "switch" and rows["list_dispatch"]["acted"] == "switched to live", \
+        rows["list_dispatch"]
+    assert rows["pager"]["verdict"] == "hold" and "PAGER: SENT" in rows["pager"]["why"], rows["pager"]
+    assert rows["overmeasure"]["verdict"] == "wait", rows["overmeasure"]
+    held = [r for r in rows.values() if r["verdict"] == "hold"]
+    assert [r["writer"] for r in held] == ["pager"], held
+    tb = H.load_routes()
+    assert H.live(tb, "list_dispatch", journal=p) and not H.live(tb, "pager", journal=p)
+    recs = [r for r in H.state(H.read_events(p)).values() if r["writer"] == H.ASSESS_WRITER]
+    kinds = sorted((r["about"], r["kind"], r["to"]) for r in recs)
+    assert kinds == [("run:handoff_assess/list_dispatch", "writer switched to live", "nobody"),
+                     ("run:handoff_assess/pager", "writer held in shadow", "Conductor")], kinds
+
+
+def t_a_rare_writer_and_a_silent_writer_switch_after_three_days():
+    p = jpath("assess_rare")
+    at = S0 + dt.timedelta(hours=1)
+    text = "NEEDS CONDUCTOR (red_dispatch): T_RED_ONE: fix attempt ended, item still ready"
+    lines = [{"writer": "red_dispatch", "first": text, "ts": at}]
+    H.write({"writer": "red_dispatch", "kind": "fix attempt ended, red item still ready", "outcome": "failed",
+             "reason": "fix-unknown", "ticket": "T_RED_ONE", "ticket_state": "open", "text": text},
+            path=p, table=TABLE, now=at, state_of=no_ledger)
+    asked = []
+
+    def ev(writer):
+        asked.append(writer)
+        return (writer != "hand"), "the replay %s" % ("holds" if writer != "hand" else "routed a kind to a gap")
+    early = _assess(p, S0 + dt.timedelta(days=2), lines, apply=False)
+    assert early["red_dispatch"]["verdict"] == "wait" and early["pager"]["verdict"] == "wait", (early["red_dispatch"],
+                                                                                               early["pager"])
+    rows = _assess(p, S0 + dt.timedelta(days=3, minutes=1), lines, evidence=ev)
+    assert rows["red_dispatch"]["verdict"] == "switch" and "rare" in rows["red_dispatch"]["why"], rows["red_dispatch"]
+    assert rows["pager"]["verdict"] == "switch" and "silent" in rows["pager"]["why"], rows["pager"]
+    assert rows["hand"]["verdict"] == "hold" and "gap" in rows["hand"]["why"], rows["hand"]
+    assert "red_dispatch" not in asked and "pager" in asked, asked
+
+
+def t_a_live_writer_whose_record_fails_goes_back_to_shadow():
+    p = jpath("assess_back")
+    tb = live_table()
+    H.set_writer("list_dispatch", "live", "test: live", "selftest", now=S0, table=tb, journal=p)
+    H.set_writer("work_bundle", "live", "test: live", "selftest", now=S0, table=tb, journal=p)
+    H.set_writer("ops_watch", "live", "test: live", "selftest", now=S0, table=tb, journal=p)
+    at = S0 + dt.timedelta(hours=1)
+    r, _ = ld_rec(p, at, None, ticket="T_REFUSED_ONE")
+    H.settle(r["key"], "list_dispatch", H.REFUSED_ACT + " the ticket names no unit", path=p, now=at)
+    # work_bundle: a record that the table cannot route (a gap)
+    t2 = copy.deepcopy(TABLE)
+    t2["kinds"].append("a kind with no row")
+    H.write({"writer": "work_bundle", "kind": "a kind with no row", "outcome": "alarm", "about": "run:work_bundle"},
+            path=p, table=t2, now=at, state_of=no_ledger)
+    lines = [{"writer": "ops_watch", "first": "ops_watch ALARM OPS_X: an old line whose record was not written",
+              "ts": at}]
+    rows = _assess(p, S0 + dt.timedelta(hours=3), lines)
+    for w_ in ("list_dispatch", "work_bundle", "ops_watch"):
+        assert rows[w_]["verdict"] == "back" and rows[w_]["acted"] == "switched to shadow", rows[w_]
+        assert not H.live(TABLE, w_, journal=p), w_
+    assert "refused by its receiver" in rows["list_dispatch"]["why"] and "gap" in rows["work_bundle"]["why"] \
+        and "old line with no record" in rows["ops_watch"]["why"], rows
+    assert rows["rimflow_close"]["verdict"] == "live", rows["rimflow_close"]
+    # the one command: back to shadow by hand, then live again
+    changed, rr = H.set_writer("list_dispatch", "live", "repaired", "selftest", now=S0 + dt.timedelta(hours=4),
+                               journal=p)
+    assert changed and H.live(TABLE, "list_dispatch", journal=p) and rr["kind"] == "writer switched to live"
+    changed, rr = H.set_writer("list_dispatch", "shadow", "by hand", "selftest", now=S0 + dt.timedelta(hours=5),
+                               journal=p)
+    assert changed and not H.live(TABLE, "list_dispatch", journal=p) and rr["to"] == "Conductor", rr
+
+
+def t_the_daily_assessment_run_twice_changes_nothing_the_second_time():
+    p = jpath("assess_twice")
+    lines = [{"writer": "pager", "first": "PAGER: SENT critical:disk", "ts": S0 + dt.timedelta(hours=1)}]
+    for n in range(3):
+        at = S0 + dt.timedelta(hours=n + 1)
+        text = "NEEDS CONDUCTOR (list_dispatch): T_%d: work runs ended and the check still fails" % n
+        lines.append(ld_line(at, text))
+        ld_rec(p, at, text, ticket="T_ONE_TWO_%d" % n)
+    now = S0 + dt.timedelta(days=3, hours=1)
+    ev = lambda w_: (True, "the replay holds")                                                # noqa: E731
+    first = _assess(p, now, lines, evidence=ev)
+    sp = H.writers_path(journal=p)
+    j1, s1 = open(p).read(), open(sp).read()
+    second = _assess(p, now + dt.timedelta(hours=1), lines, evidence=ev)
+    assert open(p).read() == j1 and open(sp).read() == s1, "the second run changed the journal or the writer states"
+    assert not any(r["acted"] for r in second.values()), [r for r in second.values() if r["acted"]]
+    assert first["pager"]["acted"] == "hold recorded" and first["list_dispatch"]["acted"], first
+
+
+def t_a_switch_is_data_and_delivers_only_what_it_wrote_live():
+    p = jpath("switch_data")
+    before, _ = ld_rec(p, S0 + dt.timedelta(hours=1), "written in shadow", ticket="T_BEFORE_ONE")
+    assert H.old_line_owed(before, table=TABLE, journal=p), "a shadow writer's old line is owed"
+    H.set_writer("list_dispatch", "live", "test", "selftest", now=S0 + dt.timedelta(hours=2), journal=p)
+    after, _ = ld_rec(p, S0 + dt.timedelta(hours=3), "written live", ticket="T_AFTER_ONE")
+    assert after["to"] == "list_dispatch" and not H.old_line_owed(after, table=TABLE, journal=p), after
+    cond, _ = H.write(rec(writer="list_dispatch", kind="close-fix run ended, close still refused (guard)",
+                          outcome="refused", reason="close-refused", ticket="T_COND_ONE"),
+                      path=p, table=TABLE, now=S0 + dt.timedelta(hours=3), state_of=no_ledger)
+    assert cond["to"] == "Conductor" and H.old_line_owed(cond, table=TABLE, journal=p), cond
+    assert H.old_line_owed(None, table=TABLE, journal=p), "a record that was not written keeps its old line"
+    got = [r["ticket"] for r in H.inbox("list_dispatch", path=p, now=S0 + dt.timedelta(hours=4), table=TABLE)]
+    assert got == ["T_AFTER_ONE"], "inbox delivered %r, want only the record written live" % got
+    with open(H.writers_path(journal=p), "w") as f:
+        f.write("{torn")
+    assert not H.live(TABLE, "list_dispatch", journal=p), "a torn state file must leave the table's start state"
+
+
 def main():
     for fn in (
             t_a_missing_field_is_repaired_or_refused_by_name,
@@ -519,6 +695,12 @@ def main():
             t_the_census_matches_a_repeat_inside_its_window,
             t_the_replay_checks_hold,
             t_shadow_write_records_or_skips_safely,
+            t_the_census_counts_each_writer_from_its_own_start,
+            t_a_writer_with_enough_events_switches_and_one_unmatched_holds_only_it,
+            t_a_rare_writer_and_a_silent_writer_switch_after_three_days,
+            t_a_live_writer_whose_record_fails_goes_back_to_shadow,
+            t_the_daily_assessment_run_twice_changes_nothing_the_second_time,
+            t_a_switch_is_data_and_delivers_only_what_it_wrote_live,
     ):
         run(fn)
     shutil.rmtree(TMP, ignore_errors=True)

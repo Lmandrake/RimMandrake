@@ -429,6 +429,18 @@ def _class_relayed(x, now):
         pass
 
 
+def _journal_ends():
+    """-> the units whose run end the hand-off journal holds: a live launcher writes no DETACHED RUN ENDED line for a
+    record that a program takes (handoff_record.old_line_owed, design.md §7 step 3), so the log alone would relay the
+    same end, and post its wake, at every beat. A journal that cannot be read adds nothing (the log still counts)."""
+    try:
+        import handoff_record as HR
+        return {str(r.get("about"))[4:] for r in HR.state(HR.read_events()).values()
+                if r.get("writer") == "detached_helper" and str(r.get("about") or "").startswith("run:")}
+    except Exception:  # noqa: BLE001 - the relay never fails on the journal
+        return set()
+
+
 def relay_ends(host, now=None, runner=subprocess.run, log_path=None, waker=None):
     """Each run that ended on `host` in the last RELAY_WINDOW_S and has no DETACHED RUN ENDED line in this machine's
     Conductor log gets one (the host's own finish cannot write it: the log is on this machine). A new line of a run that
@@ -453,6 +465,7 @@ def relay_ends(host, now=None, runner=subprocess.run, log_path=None, waker=None)
         pass
     except OSError as e:
         return 5, "relay ends: COULD NOT LOOK at the Conductor log %s: %s" % (path, e)
+    seen |= _journal_ends()
     ends = host_ends(host, now - RELAY_WINDOW_S, runner)
     if ends is None:
         return 5, "relay ends: COULD NOT LOOK at %s's run records (ssh)" % host

@@ -3842,7 +3842,8 @@ _SHADOW_LD_RULES = (
     (r"launches in a row never started", "launches in a row never started", "failed", "launch-failed"),
     (r"work bundle \S+ refused it", "work bundle refused the ticket", "refused", "fix-unknown"),
     (r"each tick's gates held them", "the lane's own gates held the ticket", "refused", "held"),
-    (r"outcome check (?:\S+ )?holds", "check holds, close refused", "refused", "close-refused"),
+    (r"outcome check (?:\S+ )?holds|holds, but `rimflow close` refused", "check holds, close refused", "refused",
+     "close-refused"),
     (r"still fails", "check still fails (other cause)", "failed", "fix-unknown"),
 )
 _SHADOW_ITEM_RX = re.compile(r"\b((?:[A-Z][A-Z0-9]*_){2,}[A-Z0-9]+)\b")
@@ -3858,13 +3859,16 @@ def _shadow_list_dispatch_line(text, now):
                 reason = "launch-failed"
             break
     m_item = _SHADOW_ITEM_RX.search(text)
-    HR.shadow_write({"writer": FAMILY, "ticket": m_item.group(1) if m_item else "none",
-                     "about": "run:" + FAMILY, "kind": kind, "outcome": outcome, "reason": reason,
-                     "evidence": "list_dispatch", "text": "NEEDS CONDUCTOR (list_dispatch): " + text}, now=now)
+    return HR.shadow_write({"writer": FAMILY, "ticket": m_item.group(1) if m_item else "none",
+                            "about": "run:" + FAMILY, "kind": kind, "outcome": outcome, "reason": reason,
+                            "evidence": "list_dispatch", "text": "NEEDS CONDUCTOR (list_dispatch): " + text},
+                           now=now)[0]
 
 
-def conductor_need(text, now, path=None, *, emit_handoff=True):
-    """One Needs Conductor line in the Conductor log (the guards red_dispatch.conductor_need uses)."""
+def conductor_need(text, now, path=None, *, emit_handoff=True, owed=True):
+    """One Needs Conductor line in the Conductor log (the guards red_dispatch.conductor_need uses). The hand-off record
+    is written first; the line only while it is owed (handoff_record.old_line_owed: design.md §7 step 3). owed: the
+    caller's own record already decided it (emit_handoff False)."""
     import detached_helper as DH
     import doorbell
     import conductor_log_guard
@@ -3873,10 +3877,12 @@ def conductor_need(text, now, path=None, *, emit_handoff=True):
             and os.environ.get("RM_DISPATCHER_STATE", doorbell.DEFAULT_STATE) != doorbell.DEFAULT_STATE):
         raise RuntimeError("refusing to write the REAL conductor log from a test process: " + path)
     conductor_log_guard.refuse_if_test(path)
-    with open(path, "a", encoding="utf-8") as f:
-        f.write("\n%s — NEEDS CONDUCTOR (list_dispatch): %s\n" % (DH.iso(now), text))
     if emit_handoff:
-        _shadow_list_dispatch_line(text, now)
+        import handoff_record as HR
+        owed = HR.old_line_owed(_shadow_list_dispatch_line(text, now))
+    if owed:
+        with open(path, "a", encoding="utf-8") as f:
+            f.write("\n%s — NEEDS CONDUCTOR (list_dispatch): %s\n" % (DH.iso(now), text))
     return path
 
 
@@ -3892,11 +3898,11 @@ def _report_shape_failure(row, now):
             else "no outcome check and no route")
     need = row["need"]
     try:
-        HR.write({"writer": FAMILY, "ticket": row["item"], "ticket_state": "open", "kind": kind,
+        return HR.write({"writer": FAMILY, "ticket": row["item"], "ticket_state": "open", "kind": kind,
                   "outcome": "failed" if reason == "fix-unknown" else "refused", "reason": reason,
                   "evidence": "run:%s" % unit if unit else need["why_not_recovered"],
                   "text": "NEEDS CONDUCTOR (list_dispatch): " + _need_text(need)},
-                 now=dt.datetime.fromtimestamp(now, dt.timezone.utc))
+                 now=dt.datetime.fromtimestamp(now, dt.timezone.utc))[0]
     except (OSError, HR.Refused) as e:
         row["handoff_failed"] = str(e)
         print("list_dispatch: could not write the Shape failure for %s: %s" % (row["item"], e), file=sys.stderr)
@@ -3907,18 +3913,18 @@ def _report_close_fix_failure(row, now):
     from test_process import under_test
 
     if (under_test() or os.environ.get("RIMFLOW_LEDGER")) and not os.environ.get(HR.ENV_JOURNAL):
-        return
+        return None
     cause, unit, refusal = row["close_fix_failure"]
     kind = _close_fix_failed_kind(cause)
     need = row["need"]
     try:
-        HR.write({"writer": FAMILY, "ticket": row["item"], "ticket_state": "open", "kind": kind,
+        return HR.write({"writer": FAMILY, "ticket": row["item"], "ticket_state": "open", "kind": kind,
                   "outcome": "refused", "reason": "close-refused",
                   "evidence": "run:%s" % unit if unit else refusal,
                   "next_act": "read run %s's notes on %s and the refusal (%s)"
                               % (unit or "?", row["item"], _one(refusal, 400)),
                   "text": "NEEDS CONDUCTOR (list_dispatch): " + _need_text(need)},
-                 now=dt.datetime.fromtimestamp(now, dt.timezone.utc))
+                 now=dt.datetime.fromtimestamp(now, dt.timezone.utc))[0]
     except (OSError, HR.Refused) as e:
         row["handoff_failed"] = str(e)
         print("list_dispatch: could not write the close-fix failure for %s: %s" % (row["item"], e), file=sys.stderr)
@@ -4085,13 +4091,16 @@ def execute(cfg, st, rows, launches, facts, now, fx=None):
             apply_bundle_park(row, it, now, fx.get("handoff_park", park_for_bundle))
             continue
         if row.get("need"):
+            own = []                       # the records these rows wrote: their line is written only while owed
             if row.get("shape_failure"):
-                _report_shape_failure(row, now)
+                own.append(_report_shape_failure(row, now))
             if row.get("close_fix_failure"):
-                _report_close_fix_failure(row, now)
+                own.append(_report_close_fix_failure(row, now))
             try:
                 if (row.get("shape_failure") or row.get("close_fix_failure")) and do_need is conductor_need:
-                    do_need(_need_text(row["need"]), now, emit_handoff=False)
+                    import handoff_record as HR
+                    do_need(_need_text(row["need"]), now, emit_handoff=False,
+                            owed=all(HR.old_line_owed(r) for r in own))
                 else:
                     do_need(_need_text(row["need"]), now)
                 s[row.pop("told_key", "told")] = row.pop("told_fp")

@@ -611,7 +611,7 @@ def close_handoff(iid, row, now, evidence, ring=None):
             record.update(kind="check holds, close refused", outcome="refused",
                           reason="already-closed" if closed else "close-refused",
                           text=f"NEEDS CONDUCTOR (list_effect): {ring['text']}")
-        HR.write(record, now=dt.datetime.fromtimestamp(now, dt.timezone.utc))
+        row["handoff_record"] = HR.write(record, now=dt.datetime.fromtimestamp(now, dt.timezone.utc))[0]
     except (OSError, HR.Refused) as exc:
         row["handoff_failed"] = str(exc)
     return ticket_state
@@ -651,7 +651,8 @@ def ring_once(iid, s, row, fx, do_need, now):
         s.pop("ring", None)
         return
     try:
-        do_need(ring["text"], now)
+        if HR.old_line_owed(row.pop("handoff_record", None)):   # live: a program takes the record (§7 step 3)
+            do_need(ring["text"], now)
     except Exception as e:  # noqa: BLE001 - said on the row; the ring stays pending for the next beat
         row["need_failed"] = "%s: %s" % (type(e).__name__, e)
         return

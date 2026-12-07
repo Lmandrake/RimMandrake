@@ -2,8 +2,10 @@
 
 Code: `src/RimMandrake/rimflow/handoff_record.py` and its table `src/RimMandrake/rimflow/handoff_routes.json`. Tests: each
 promise has a test of its name in `src/RimMandrake/rimflow/selftest_handoff_record.py`; the replay promise is the
-command `handoff_record.py replay --check`. Design: `design.md` beside this page (Design Version 0.1.0, locked
-2026-12-07). Item `RIMMANDRAKE_BUILD_HANDOFF_FORM_ONE_WRITER_ONE_TABLE`.
+command `handoff_record.py replay --check`. Design: `design.md` beside this page (Design Version 0.1.1, locked
+2026-12-07; 0.1.1 changes §7 steps 2 and 3). The writer switch promises have tests of their names in
+`selftest_handoff_record.py` and `selftest_handoff_record_writers.py` (items
+`RIMMANDRAKE_BUILD_HANDOFF_FORM_ONE_WRITER_ONE_TABLE`, `RIMMANDRAKE_MOVE_WRITERS_TO_HANDOFF_FORM_SINGLY`). Item `RIMMANDRAKE_BUILD_HANDOFF_FORM_ONE_WRITER_ONE_TABLE`.
 
 The failure it repairs: the programs of the pipeline write their results as free text to the Conductor's log, and no
 program reads them, so tickets wait for a hand (`measurement.md`: 982 asking lines in two weeks; medians of 200 h and
@@ -20,7 +22,9 @@ Offline simulation: yes (`design.md` §8). The replay runs the real `write` and 
 - **the-table-in-the-repo.** `handoff_routes.json` as it is committed: `reasons`, `kinds`, `writers` (each `shadow` or
   `live`), `receivers`, `rows`, `inbox_limit_h`, `conductor_reads_journal`.
 - **the-measured-period.** For `replay`: the Conductor log, the ledger and the incident store of Archmagi, read with
-  the rules of `measure.py`. For `census`: the Conductor log of the last days.
+  the rules of `measure.py`. For `census` and `assess`: the Conductor log since each writer's own start.
+- **a-writer-state-file-of-its-own.** `handoff_writers.json` beside the journal (or `RM_HANDOFF_WRITERS`), written only
+  by `set_writer` and `assess`, or absent (no switch yet).
 
 ## DOES NOT SURVIVE (not promised)
 
@@ -34,8 +38,15 @@ Offline simulation: yes (`design.md` §8). The replay runs the real `write` and 
 - **an-old-line-that-names-no-subject.** In `replay`, an old line with no item, incident, seat, mod or clone gets the
   subject `run:<writer>`, so its lines of one kind fold into one case while it is unsettled.
 
+- **a-torn-writer-state-file.** A writer state file that does not parse is read as no switch: each writer has the
+  table's start state (its old lines stay, shadow records are not delivered) until the file is repaired. A message
+  says so on stderr; `assess` stops with COULD NOT LOOK (exit 3).
+
 ## LIMITS
 
+- **switch_rule.events (3) and switch_rule.rare_after_days (3).** Danger and evidence beside the numbers in
+  `handoff_routes.json` and `design.md` §7 step 3: a shadow call on one branch only would switch on one lucky event;
+  a wrong switch is caught by the next assessment.
 - **inbox_limit_h (24 h).** Danger: a record stays forever in the inbox of a program that has stopped. Evidence:
   tickets waited 200 h and more at the median with no program reading them (`measurement.md`, the twenty kinds, rows 1,
   2, 4, 5) [measured]. 24 h until the receivers' longest tick or run is measured; then 10 times that. A row whose act is
@@ -84,7 +95,29 @@ Offline simulation: yes (`design.md` §8). The replay runs the real `write` and 
 - **a-line-that-does-not-parse-is-could-not-look.** A journal line that does not parse raises COULD NOT LOOK; an absent
   journal reads as empty.
 - **the-census-reads-each-writer.** `census` reads `none`, `old`, `partial`, `both`, `cutover` or `form` for each writer,
-  matching old lines to the text of records and of their repeats.
+  matching old lines to the text of records and of their repeats. `census --check` holds only when each writer reads
+  `form`, `cutover` or `none` and is live (a silent writer still in shadow has not moved).
+- **the-census-counts-each-writer-from-its-own-start.** A line or record from before the writer's start (its
+  `writers_since`, or its last switch) is not counted; `--days` only cuts the count shorter.
+- **a-line-that-measure-leaves-unclassified-counts-by-its-tag.** A `NEEDS CONDUCTOR (<writer>)` line that `measure.py`
+  does not classify counts for that writer in `census` and `assess` (not in `replay`).
+- **a-writer-with-enough-events-switches-and-one-unmatched-holds-only-it.** `assess --apply` switches a shadow writer
+  with `switch_rule.events` events and no fault, and holds a writer with a fault, writing one record that names it;
+  no other writer is held.
+- **a-rare-writer-and-a-silent-writer-switch-after-three-days.** After `rare_after_days` of shadow, a writer with at
+  least one event and no fault switches; a writer with none switches only when the replay holds for it.
+- **a-live-writer-whose-record-fails-goes-back-to-shadow.** A live writer with an old line and no record, a record that
+  routes to a gap, or a record settled `refused:` goes back to shadow, its count starting again; `writer <w> shadow`
+  does the same by hand.
+- **the-daily-assessment-run-twice-changes-nothing-the-second-time.** A second `assess --apply` with nothing new
+  writes no record and leaves the writer state file as it was.
+- **a-switch-is-data-and-delivers-only-what-it-wrote-live.** `live()` and `old_line_owed()` read the writer state file;
+  a live writer's old line is owed only for a record to the Conductor or the user, or one that was not written; `inbox`
+  delivers only records written after the writer switched to live.
+- **a-live-writer-writes-no-old-line-off-the-conductor.** Each §7 writer site writes its record first and its old line
+  only while `old_line_owed` (the `_live` tests of `selftest_handoff_record_writers.py`).
+- **relay-ends-reads-the-journal-for-a-run-end-with-no-old-line.** `run_host.relay_ends` counts a run end that the
+  journal holds as already written (its `_live` test).
 - **the-replay-checks-hold.** `handoff_record.py replay --check` exits 0 only when the replay checks of `design.md` §5
   hold (tested by the command itself, ticket `RIMMANDRAKE_REPLAY_MEASURED_TWO_WEEKS_THROUGH_HANDOFF_ROUTER`).
 - **shadow-write-records-or-skips-safely.** `shadow_write` normalises epoch/ISO times, falls back to `about` when a

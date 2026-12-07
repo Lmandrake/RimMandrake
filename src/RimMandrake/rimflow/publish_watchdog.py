@@ -275,17 +275,17 @@ def write_line(text, now, log_path):
         return None
     import re
     import detached_helper as D
-    res = D.conductor_line(text, now, log_path, head=HEAD)
+    import handoff_record as HR
+    rec = None
     if not re.search(r"died without|dead waiter|no longer holds|can be read again|reads again", text):
-        import handoff_record as HR
         if "cannot be read" in text:
             kind, outcome, reason = "origin/main cannot be read", "failed", "no-tool"
         else:
             kind, outcome, reason = "other watchdog line", "info", "-"
-        HR.shadow_write({"writer": "publish_watchdog", "ticket": "none", "about": "run:publish_watchdog",
-                         "kind": kind, "outcome": outcome, "reason": reason,
-                         "evidence": "publish_watchdog", "text": "%s: %s" % (HEAD, text)}, now=now)
-    return res
+        rec, _ = HR.shadow_write({"writer": "publish_watchdog", "ticket": "none", "about": "run:publish_watchdog",
+                                  "kind": kind, "outcome": outcome, "reason": reason,
+                                  "evidence": "publish_watchdog", "text": "%s: %s" % (HEAD, text)}, now=now)
+    return D.conductor_line(text, now, log_path, head=HEAD, owed=HR.old_line_owed(rec))
 
 
 class Ticker:

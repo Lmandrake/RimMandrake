@@ -4,9 +4,11 @@ Item `RIMMANDRAKE_DESIGN_PIPELINE_HANDOFF_ONE_FORM_ONE_PAGE`, steps 2 and 3 of t
 measurement, `measurement.md` and `components.json` beside this page. The user reviewed this page and answered §10 on
 2026-12-07. One Codex review round followed (§11). The tickets of §6 are filed.
 
-**Design Version 0.1.0, LOCKED on 2026-12-07.** The Codex round was the one review round before the lock (0.1.0-rc.1).
-Its changes are corrections to 0.1.0, not a new version. A change to this page after the lock is a new version
-(`~/dev/Lodestar/claude/rules/design-versions.md`).
+**Design Version 0.1.1, LOCKED on 2026-12-07.** 0.1.0 was locked on 2026-12-07; the Codex round was the one review
+round before that lock (0.1.0-rc.1), and its changes are corrections to 0.1.0. 0.1.1 changes only §7 steps 2 and 3:
+each writer switches on its own evidence, assessed each day by a program, in place of a fixed 7-day shadow (the user's
+suggestion of 2026-12-07 and the Conductor's decision, item `RIMMANDRAKE_MOVE_WRITERS_TO_HANDOFF_FORM_SINGLY`). A change
+to this page after the lock is a new version (`~/dev/Lodestar/claude/rules/design-versions.md`).
 
 Each number on this page comes from `components.json` or from the replay of §8. A sentence or table row that holds
 such numbers ends with [measured]. The period of the measurement is 2026-11-22 to 2026-12-06 (Pacific). A **case** is
@@ -391,7 +393,7 @@ check is the plain command, so that "could not look" (exit 3) is not read as "fa
 | 6 | `RIMMANDRAKE_SHAPE_UNSHAPED_TICKETS_AT_FILING_NOT_AT_CONDUCTOR` | §5.5 | `cmd:python3 src/RimMandrake/rimflow/selftest_handoff_record_shape.py`: a ticket filed with no check gives one `no-check` record to `list_dispatch` |
 | 7 | `RIMMANDRAKE_RETURN_KEPT_CLONES_BY_SWEEP_NOT_BY_HAND` | §5.4 | `cmd:python3 src/RimMandrake/rimflow/selftest_handoff_record_clone.py`: three failed returns give three records, the third with `try` 3 and `to: Operations` |
 | 8 | `RIMMANDRAKE_ACK_INCIDENTS_BY_THEIR_PROGRAM_NOT_BY_HAND` | §5.6 | `cmd:python3 src/RimMandrake/rimflow/selftest_handoff_record_incident.py`: a new incident gives an Operations run and no Conductor record; a refused run gives one |
-| 9 | `RIMMANDRAKE_MOVE_WRITERS_TO_HANDOFF_FORM_SINGLY` | §7, the other writers | `cmd:python3 src/RimMandrake/rimflow/handoff_record.py census --check`: every writer of §7 reads `form`, `cutover` or `none` |
+| 9 | `RIMMANDRAKE_MOVE_WRITERS_TO_HANDOFF_FORM_SINGLY` | §7, the other writers | `cmd:python3 src/RimMandrake/rimflow/handoff_record.py census --check`: every writer of §7 reads `form`, `cutover` or `none`, and is live |
 | 10 | `RIMMANDRAKE_RETIRE_OLD_CONDUCTOR_LINES_AFTER_LAST_WRITER_MOVES` | stop the old log lines; `run_end_wake.py` and the Conductor's page read the journal; `conductor_reads_journal` becomes true | `cmd:python3 src/RimMandrake/rimflow/handoff_record.py census --check --retired`: every writer reads `form` or `none`: no old line is left |
 
 Ticket 1 comes first, because every other ticket uses it. Ticket 2 comes second, because it tells whether the router
@@ -412,14 +414,45 @@ writers. One row, the hand-written ask, is not a program.
    old line, whole. The writer is `shadow` in the writer list, so no receiver acts on its records: the old line still
    goes to the Conductor log, and the Conductor still acts on it. Nothing that reads the log changes. One actor acts on
    each fact.
-2. **Census.** `handoff_record.py census` compares, for 7 days, each old line of the writer with the records. An old line
-   is matched when a record, or a repeat of a record, carries its text. It reads `old` (lines with no record),
-   `partial` (some lines with no record), `both` (each line has its record), `cutover` (old lines only beside records to
-   the Conductor) or `form` (records only).
-3. **Cutover, in one commit.** When the census reads `both` for 7 days, the writer becomes `live` in the writer list and
-   stops its old line for each record whose `to` is not the Conductor, in the same commit. From then on its receivers
-   act on its records. Records with `to: Conductor` still write the old line until ticket 10; the census then reads
-   `cutover`.
+2. **Census, from each writer's own start.** `handoff_record.py census` compares each old line of the writer with the
+   records. The count starts at the writer's own shadow start (`writers_since` in the table, or the time of its last
+   switch), never at a fixed window: lines that the writer wrote before it shadowed are not evidence for or against
+   it. An old line is matched when a record, or a repeat of a record, carries its text. It reads `old` (lines with no
+   record), `partial` (some lines with no record), `both` (each line has its record), `cutover` (old lines only beside
+   records to the Conductor or the user) or `form` (records only). A `NEEDS CONDUCTOR (<writer>)` line in a wording that
+   `measure.py` does not know counts for the writer that its tag names.
+3. **Switch, on the writer's own evidence, each day.** `handoff_record.py assess --apply` runs once a day (in
+   `rm-close-check.service`, before the close check) and assesses each writer alone:
+   - **Basic function** is: each old line since the start has its record, each record names a receiver that the table
+     holds (no `gap`), and no receiver refused a record (it settled it with an act that starts `refused:`).
+   - A shadow writer with **3 events** (records and repeats since its start) and no fault switches to `live`. Danger
+     that the count guards: a writer whose shadow call sits on one branch of its code would switch on one lucky event,
+     and then drop the old line of a branch that writes no record. A wrong switch costs little (a record that the
+     table cannot route still goes to the Conductor, and the next assessment puts a failing writer back).
+   - A writer with fewer events switches after **3 days** of shadow if none is unmatched. A writer with no event in 3
+     days switches on the replay of §8 alone: the replay's checks hold and it routed none of the writer's measured lines
+     to a gap.
+   - **One fault holds only that writer.** The assessment writes one record (`writer held in shadow`, to the Conductor
+     by the bridge) that names the fault, and writes it again only when the faults change. It holds no other writer.
+     The repair is in the writer's code or rules, or a router row; then `handoff_record.py writer <writer> shadow --why
+     "repaired at <sha>"` starts the writer's count again.
+   - The numbers are data: `switch_rule` in `handoff_routes.json`.
+
+   **The switch is data, not a code commit.** The table's `writers` gives each writer its start state; each switch
+   since is in `handoff_writers.json` beside the journal, and that file wins. Each writer writes its record first and
+   its old line only while `handoff_record.old_line_owed(record)` is true: when the record could not be written, when the
+   writer is not live, or when the record goes to the Conductor or the user (their readers move to the journal only
+   with ticket 10). A receiver gets only the records that a writer wrote while it was live. Each switch and each hold
+   writes one hand-off record (writer `handoff_assess`); the Conductor is not a step of the switch.
+
+   **Back to shadow.** `handoff_record.py writer <writer> shadow --why "…"` is the one command. The assessment does it
+   itself when a live writer's records **fail**: an old line since its live start that has no record (its record write
+   failed), a record that routes to a `gap`, or a record that its receiver settled with an act that starts `refused:`.
+   The back-to-shadow record goes to the Conductor by the bridge.
+
+   **The relay of run ends.** A live launcher writes no `DETACHED RUN ENDED` line for a record that a program takes, so
+   `run_host.relay_ends` reads the journal beside the log; else it would write the same end of a SteveDesktop run, and
+   post its wake, at every beat.
 4. **Retire.** Ticket 10 moves the last readers of the log (`run_end_wake.py`, `conductor_measure.py`, the Conductor's
    page) to the journal and sets `conductor_reads_journal` to true. Then the old lines stop, and the census reads `form`.
 
@@ -427,7 +460,8 @@ writers. One row, the hand-written ask, is not a program.
 Conductor before ticket 10: while `conductor_reads_journal` is false, `write` puts each of its records to the Conductor
 as one `NEEDS CONDUCTOR (handoff <writer>)` line in the Conductor log.
 
-**The order of the writers.** By the measured cost of their kinds, largest first: the work bundle (`work_bundle.py`),
+**The order of the writers.** Each writer switches alone, on its own evidence (step 3). The shadow calls went in by
+the measured cost of their kinds, largest first: the work bundle (`work_bundle.py`),
 the ticket lane (`list_dispatch.py`), the launcher and its return step (`detached_helper.py`, `run_end_class.py`), the
 outcome checker (`list_effect.py`), the job runner (`whole_jobs.py`), the incident ladder and the Ops dispatcher tick
 (`incident.py`, `dispatcher.py`), the Dispatch tick (`maturation_dispatch.py`, `maturation_rescue.py`), the

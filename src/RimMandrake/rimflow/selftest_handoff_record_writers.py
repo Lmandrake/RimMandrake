@@ -7,6 +7,7 @@ Every test writes only temporary Conductor logs and temporary hand-off journals 
 Exit 0 all pass; 1 a test failed (named).
 """
 import datetime as dt
+import json
 import os
 import shutil
 import sys
@@ -26,6 +27,8 @@ TS = T0.timestamp()
 FAILS = []
 TMP = tempfile.mkdtemp(prefix="selftest_handoff_writers_")
 _MEASURE = None
+LIVE = False      # the second pass: every writer live in the writer state file beside the test journal (§7, 0.1.1)
+os.environ.pop("RM_HANDOFF_WRITERS", None)
 
 
 def _get_measure():
@@ -37,23 +40,55 @@ def _get_measure():
 
 def _env_ctx(tag):
     """Prepare isolated temp log + temp handoff journal + temp dispatcher state for one writer test."""
-    d = os.path.join(TMP, tag)
+    d = os.path.join(TMP, tag + ("_live" if LIVE else ""))
     os.makedirs(d, exist_ok=True)
     log_p = os.path.join(d, "conductor_log.md")
     j_p = os.path.join(d, "handoffs.jsonl")
     open(log_p, "w", encoding="utf-8").close()
+    if LIVE:
+        t = HR.load_routes()
+        with open(os.path.join(d, HR.WRITERS_FILE), "w", encoding="utf-8") as f:
+            json.dump({"writers": {w: {"state": "live", "since": HR.iso(T0 - dt.timedelta(hours=1)), "why": "test",
+                                       "by": "selftest"} for w in t["writers"]}, "last": {}}, f)
     return d, log_p, j_p
 
 
-def _check_census(log_p, j_p, writer, expected_verdicts=("both", "cutover")):
-    """Parse `log_p` with measure.py (exact census pipeline) and verify every line of `writer` matched and no gap row."""
+def _lines(log_p):
+    """The classified lines of a test log, by the census's own rules (measure.py, and the writer's tag)."""
     M = _get_measure()
     orig_log = M.SRC["conductor_log"]
     M.SRC["conductor_log"] = log_p
     try:
-        lines = HR.conductor_lines(T0 - dt.timedelta(hours=1), T0 + dt.timedelta(hours=1), M=M)
+        return HR.conductor_lines(T0 - dt.timedelta(hours=1), T0 + dt.timedelta(hours=1), M=M, tagged=True)
     finally:
         M.SRC["conductor_log"] = orig_log
+
+
+def _check_live(log_p, j_p, writer):
+    """Live pass: each record of `writer` has its old line only when it goes to the Conductor or the user."""
+    with open(log_p, encoding="utf-8") as f:
+        log = " ".join(f.read().split())
+    firsts = {" ".join(ln["first"].split()) for ln in _lines(log_p) if ln["writer"] == writer}
+    recs = [r for r in HR.state(HR.read_events(j_p)).values() if r.get("writer") == writer]
+    assert recs, "%s wrote no record in the live pass" % writer
+    for r in recs:
+        for t in r["texts"]:
+            nt = " ".join(t.split())
+            present = nt in firsts or nt in log
+            if r["to"] in HR.KEEPS_OLD_LINE:
+                assert present, "%s: a record to %s lost its old line: %r" % (writer, r["to"], t)
+            else:
+                assert not present, "%s: live, but wrote the old line of a record to %s: %r" % (writer, r["to"], t)
+    gaps = [(r["kind"], r["reason"]) for r in recs if r.get("route_row") == "gap"]
+    assert not gaps, "%s hit router table gap(s): %r" % (writer, gaps)
+    return {"old": len(recs), "matched": len(recs)}, recs
+
+
+def _check_census(log_p, j_p, writer, expected_verdicts=("both", "cutover")):
+    """Parse `log_p` with measure.py (exact census pipeline) and verify every line of `writer` matched and no gap row."""
+    if LIVE:
+        return _check_live(log_p, j_p, writer)
+    lines = _lines(log_p)
     c = HR.census(days=7, path=j_p, now=T0 + dt.timedelta(minutes=5), lines=lines)
     got = c[writer]
     assert got["old"] > 0, "%s wrote 0 classified lines to %s (all lines: %r)" % (writer, log_p, lines)
@@ -84,7 +119,7 @@ def _with_env(env_updates, fn):
 
 
 def run(fn):
-    name = fn.__name__[2:]
+    name = fn.__name__[2:] + ("_live" if LIVE else "")
     try:
         fn()
         print("PASS %s" % name)
@@ -122,8 +157,9 @@ def t_list_dispatch_lines_shadow_and_match_census():
         row = {"item": "RIMMANDRAKE_FAKE_FOUR", "shape_failure": ("fix-unknown", "rm-shape-1"),
                "need": {"outcome": "RIMMANDRAKE_FAKE_FOUR: Shape run rm-shape-1 ended and the item still has neither",
                         "why_not_recovered": "ended unshaped", "smallest_act": "shape it"}}
-        LD._report_shape_failure(row, TS)
-        LD.conductor_need(LD._need_text(row["need"]), TS, path=log_p, emit_handoff=False)
+        own = LD._report_shape_failure(row, TS)        # as the tick does: the row's own record decides its line
+        LD.conductor_need(LD._need_text(row["need"]), TS, path=log_p, emit_handoff=False,
+                          owed=HR.old_line_owed(own))
 
     _with_env({"RM_CONDUCTOR_LOG": log_p, "RM_HANDOFF_JOURNAL": j_p, "RM_DISPATCHER_STATE": d}, go)
     got, recs = _check_census(log_p, j_p, "list_dispatch")
@@ -279,7 +315,7 @@ def t_small_table1_writers_shadow_and_match_census():
                            ("red_dispatch", 1), ("repairs_told", 1), ("work_desktop_door", 4)):
         got, recs = _check_census(log_p, j_p, w_name)
         assert got["old"] == want_n and len(recs) == want_n, (w_name, got, len(recs))
-        if w_name == "repairs_told":
+        if w_name == "repairs_told" and not LIVE:
             assert recs[0]["to"] == "Conductor", recs[0]
 
 
@@ -301,7 +337,67 @@ def t_zero_router_gaps_across_all_measure_rules():
     assert not gaps, "measure.py rules still hitting router gap: %r" % gaps
 
 
+def t_a_line_that_measure_leaves_unclassified_counts_by_its_tag():
+    """A NEEDS CONDUCTOR line in a wording that measure.py does not know (2026-12-07T12:45:53Z, list_dispatch: `its
+    outcome check ... holds, but rimflow close refused it`) still counts for its writer in the census."""
+    import list_dispatch as LD
+    d, log_p, j_p = _env_ctx("unclassified_tag")
+    text = ("OPS_FAKE_THING_ABCD: its outcome check cmd:python3 x.py --at origin/main holds, but `rimflow close` "
+            "refused it (the stop is the close, not the check) | not recovered: the check holds but the alarm has not "
+            "read clear in 70 min since `rimflow close` refused")
+
+    def go():
+        LD.conductor_need(text, TS, path=log_p)
+
+    _with_env({"RM_CONDUCTOR_LOG": log_p, "RM_HANDOFF_JOURNAL": j_p, "RM_DISPATCHER_STATE": d}, go)
+    got, recs = _check_census(log_p, j_p, "list_dispatch", expected_verdicts=("both", "cutover", "form"))
+    assert len(recs) == 1 and recs[0]["reason"] == "close-refused", recs
+
+
+def t_relay_ends_reads_the_journal_for_a_run_end_with_no_old_line():
+    """A live launcher writes no DETACHED RUN ENDED line for a record that a program takes, so the relay of another
+    host's run ends must read the journal too, or it writes the same end (and its wake) at every beat."""
+    import run_host as RH
+    d, log_p, j_p = _env_ctx("relay")
+    ended = {"unit": "rm-detached-steve-killed-1", "item": "RIMMANDRAKE_FAKE_RELAY", "ended": TS - 60,
+             "state": "killed", "result": "exit-code"}
+    calls = []
+
+    def go():
+        orig = (RH.door, RH.host_ends, RH._class_relayed, RH.wakes_here)
+        RH.door = lambda h: True
+        RH.host_ends = lambda h, since, runner: [dict(ended)]
+        RH._class_relayed = lambda x, now: calls.append(x["unit"])
+        RH.wakes_here = lambda x: False
+        try:
+            RH.relay_ends("stevedesktop", now=TS, log_path=log_p)
+            RH.relay_ends("stevedesktop", now=TS + 300, log_path=log_p)
+        finally:
+            RH.door, RH.host_ends, RH._class_relayed, RH.wakes_here = orig
+
+    _with_env({"RM_CONDUCTOR_LOG": log_p, "RM_HANDOFF_JOURNAL": j_p, "RM_DISPATCHER_STATE": d}, go)
+    assert calls == ["rm-detached-steve-killed-1"], "the relay wrote the run end %d times: %r" % (len(calls), calls)
+
+
+def t_a_live_writer_writes_no_old_line_off_the_conductor():
+    """Every §7 writer site, each writer live (LIVE): its record first, its old line only for a record to the Conductor
+    or the user (handoff_record.old_line_owed)."""
+    assert LIVE, "runs in the live pass"
+    for fn in (t_work_bundle_other_lines_shadow_and_match_census,
+               t_list_dispatch_lines_shadow_and_match_census,
+               t_detached_helper_run_ends_and_clone_kept_match_census,
+               t_dispatcher_and_seat_restart_shadow_and_match_census,
+               t_maturation_dispatch_rescue_and_build_provider_shadow_and_match_census,
+               t_lander_left_open_and_publish_watchdog_shadow_and_match_census,
+               t_small_table1_writers_shadow_and_match_census):
+        try:
+            fn()
+        except AssertionError as e:
+            raise AssertionError("%s: %s" % (fn.__name__[2:], e))
+
+
 def main():
+    global LIVE
     for fn in (
             t_work_bundle_other_lines_shadow_and_match_census,
             t_list_dispatch_lines_shadow_and_match_census,
@@ -311,6 +407,13 @@ def main():
             t_lander_left_open_and_publish_watchdog_shadow_and_match_census,
             t_small_table1_writers_shadow_and_match_census,
             t_zero_router_gaps_across_all_measure_rules,
+            t_a_line_that_measure_leaves_unclassified_counts_by_its_tag,
+    ):
+        run(fn)
+    LIVE = True       # the same writers, each live: the old line only beside a record to the Conductor or the user
+    for fn in (
+            t_a_live_writer_writes_no_old_line_off_the_conductor,
+            t_relay_ends_reads_the_journal_for_a_run_end_with_no_old_line,
     ):
         run(fn)
     shutil.rmtree(TMP, ignore_errors=True)

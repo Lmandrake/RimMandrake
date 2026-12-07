@@ -753,12 +753,13 @@ def conductor_need(text, now, path=None):
             and os.environ.get("RM_DISPATCHER_STATE", doorbell.DEFAULT_STATE) != doorbell.DEFAULT_STATE):
         raise RuntimeError("refusing to write the REAL conductor log from a test process: " + path)
     conductor_log_guard.refuse_if_test(path)
-    with open(path, "a", encoding="utf-8") as f:
-        f.write("\n%s — NEEDS CONDUCTOR (overmeasure): %s\n" % (DH.iso(now), text))
     import handoff_record as HR
-    HR.shadow_write({"writer": "overmeasure", "ticket": "none", "about": "run:overmeasure",
-                     "kind": "checks ran that no change touched", "outcome": "alarm", "reason": "-",
-                     "evidence": "overmeasure", "text": "NEEDS CONDUCTOR (overmeasure): " + text}, now=now)
+    rec, _ = HR.shadow_write({"writer": "overmeasure", "ticket": "none", "about": "run:overmeasure",
+                              "kind": "checks ran that no change touched", "outcome": "alarm", "reason": "-",
+                              "evidence": "overmeasure", "text": "NEEDS CONDUCTOR (overmeasure): " + text}, now=now)
+    if HR.old_line_owed(rec):         # a live writer whose record a program takes writes no line (§7 step 3)
+        with open(path, "a", encoding="utf-8") as f:
+            f.write("\n%s — NEEDS CONDUCTOR (overmeasure): %s\n" % (DH.iso(now), text))
 
 
 # ---- the tick ---------------------------------------------------------------------------------------------------------

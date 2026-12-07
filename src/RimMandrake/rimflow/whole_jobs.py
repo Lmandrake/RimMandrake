@@ -453,17 +453,20 @@ def record_end(iid, rec, result, end, now, path=None):
         fcntl.flock(log, fcntl.LOCK_EX)
         log.seek(0)
         if not any(f" — NEEDS CONDUCTOR {tag} " in line for line in log):
-            ticket_state = None
+            ticket_state = rec = None
             try:
                 ticket_state = HR.ledger_state(iid)
                 kind, outcome, reason = END_HANDOFFS.get(status, ("job ended: other state", "info", "-"))
-                HR.write({"writer": "whole_jobs", "ticket": iid if ticket_state else None,
-                          "ticket_state": ticket_state, "about": f"run:{unit}",
-                          "kind": kind, "outcome": outcome, "reason": reason,
-                          "evidence": f"run:{unit}", "text": text}, now=HR.parse_iso(stamp(now)))
+                # once_per_run: a live writer writes no line, so the log no longer shows the end was told; the
+                # journal does (the same run's record is kept, not repeated)
+                rec, _ = HR.write({"writer": "whole_jobs", "ticket": iid if ticket_state else None,
+                                   "ticket_state": ticket_state, "about": f"run:{unit}",
+                                   "kind": kind, "outcome": outcome, "reason": reason,
+                                   "evidence": f"run:{unit}", "text": text}, now=HR.parse_iso(stamp(now)),
+                                  once_per_run=True)
             except (OSError, HR.Refused) as exc:
                 print(f"whole_jobs: could not write the hand-off for {unit}: {exc}", file=sys.stderr)
-            if ticket_state not in HR.CLOSED:
+            if ticket_state not in HR.CLOSED and HR.old_line_owed(rec):
                 log.write(f"\n{stamp(when)} — {text}\n")
                 log.flush()
                 os.fsync(log.fileno())

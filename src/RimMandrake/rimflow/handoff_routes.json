@@ -1,5 +1,5 @@
 {
- "_doc": "The router table of the hand-off record (design/specs/2026-12-06-pipeline-integration/design.md §4; code src/RimMandrake/rimflow/handoff_record.py). Rows: first match wins. A row's match: outcome, reason, kind, writer (lists), try_min, try_max, ticket ('any' = the record names a ticket, 'open' = names an open ticket, 'none' = names none). to: a receiver, or 'writer' for the record's own writer. limit_h: null = no inbox limit (the act is a wait). A record that matches no row goes to the Conductor as a gap. writers: each writer and its state; 'shadow' = it writes records beside its old log line and no receiver acts on them (design.md §7 steps 1-2); 'live' = its records are delivered and its old line is stopped. kinds: the kind names of measure.py's rules, and each kind added with its row.",
+ "_doc": "The router table of the hand-off record (design/specs/2026-12-06-pipeline-integration/design.md §4; code src/RimMandrake/rimflow/handoff_record.py). Rows: first match wins. A row's match: outcome, reason, kind, writer (lists), try_min, try_max, ticket ('any' = the record names a ticket, 'open' = names an open ticket, 'none' = names none). to: a receiver, or 'writer' for the record's own writer. limit_h: null = no inbox limit (the act is a wait). A record that matches no row goes to the Conductor as a gap. writers: each writer and its state; 'shadow' = it writes records beside its old log line and no receiver acts on them (design.md §7 steps 1-2); 'live' = its records are delivered and its old line is stopped for a record that goes neither to the Conductor nor to the user. This is each writer's start state; the daily assessment (handoff_record.py assess) switches a writer on its own evidence and writes the switch in handoff_writers.json beside the journal, which wins. kinds: the kind names of measure.py's rules, and each kind added with its row.",
  "inbox_limit_h": {
   "default": 24
  },
@@ -51,7 +51,8 @@
   "rimflow_file": "live",
   "hand": "shadow",
   "rimflow_close": "live",
-  "Operations": "live"
+  "Operations": "live",
+  "handoff_assess": "live"
  },
  "receivers": [
   "list_dispatch",
@@ -197,7 +198,10 @@
   "close refused (the close commit (--sha) is missing, unpublished or wrong)",
   "close refused (a guard)",
   "close refused (an owed criterion)",
-  "close refused (other)"
+  "close refused (other)",
+  "writer switched to live",
+  "writer held in shadow",
+  "writer back to shadow"
  ],
  "rows": [
   {
@@ -212,6 +216,17 @@
    },
    "to": "Conductor",
    "act": "read the incident and the Operations run's notes: Operations could not act"
+  },
+  {
+   "id": "writer-faults",
+   "match": {
+    "kind": [
+     "writer held in shadow",
+     "writer back to shadow"
+    ]
+   },
+   "to": "Conductor",
+   "act": "repair the writer's fault that the record names (its shadow call, its kind rules or a router row), then `handoff_record.py writer <writer> shadow --why \"repaired at <sha>\"` starts its count again; the daily assessment switches it on new evidence"
   },
   {
    "id": "done-open-ticket",
@@ -610,5 +625,39 @@
    "to": "Conductor",
    "act": "a decision that no program makes today"
   }
- ]
+ ],
+ "writers_since": {
+  "work_bundle": "2026-12-07T11:35:22Z",
+  "list_dispatch": "2026-12-07T11:35:22Z",
+  "detached_helper": "2026-12-07T11:35:22Z",
+  "run_end_class": "2026-12-07T11:35:22Z",
+  "list_effect": "2026-12-07T11:35:22Z",
+  "whole_jobs": "2026-12-07T11:35:22Z",
+  "incident": "2026-12-07T11:35:22Z",
+  "dispatcher": "2026-12-07T11:35:22Z",
+  "seat_restart": "2026-12-07T11:35:22Z",
+  "maturation_dispatch": "2026-12-07T11:35:22Z",
+  "maturation_rescue": "2026-12-07T11:35:22Z",
+  "outside_review_lander": "2026-12-07T11:35:22Z",
+  "left_open_continue": "2026-12-07T11:35:22Z",
+  "publish_watchdog": "2026-12-07T11:35:22Z",
+  "ops_watch": "2026-12-07T11:35:22Z",
+  "account_plan": "2026-12-07T11:35:22Z",
+  "pager": "2026-12-07T11:35:22Z",
+  "overmeasure": "2026-12-07T11:35:22Z",
+  "red_dispatch": "2026-12-07T11:35:22Z",
+  "work_desktop_door": "2026-12-07T11:35:22Z",
+  "repairs_told": "2026-12-07T11:35:22Z",
+  "rimflow_file": "2026-12-07T11:35:22Z",
+  "hand": "2026-12-07T11:35:22Z",
+  "rimflow_close": "2026-12-07T11:35:22Z",
+  "Operations": "2026-12-07T11:35:22Z",
+  "handoff_assess": "2026-12-07T11:35:22Z"
+ },
+ "_writers_since_doc": "The time each writer's start state (in `writers`) began: the count of the daily assessment starts here, so lines a writer wrote before it shadowed are not evidence. 2026-12-07T11:35:22Z: every shadow commit of design.md §7 step 1 had landed (ledger note on RIMMANDRAKE_MOVE_WRITERS_TO_HANDOFF_FORM_SINGLY). A switch since is in handoff_writers.json beside the journal, and wins (handoff_record.writer_state).",
+ "switch_rule": {
+  "events": 3,
+  "rare_after_days": 3,
+  "_danger": "events: a writer whose shadow call sits on one branch of its code would switch on one lucky event and then drop the old line of a branch that writes no record; three events of real work, none unmatched, show the call on its real path more than once. A wrong switch costs little: a record that the table cannot route still goes to the Conductor, and the next assessment puts a failing writer back to shadow. rare_after_days: a writer with few events would otherwise wait for ever; three days of shadow with none unmatched (or, silent, the replay of design.md §8) is the evidence the user asked for (2026-12-07: basic function, tuned after)."
+ }
 }
