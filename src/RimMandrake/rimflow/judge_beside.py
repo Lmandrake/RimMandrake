@@ -65,6 +65,15 @@ import time_budget            # noqa: E402
 
 LOOK_KINDS = ("blind_round", "code_fix", "live_game", "repaired_check", "art", "walk_brief")
 PICTURE_KINDS = ("live_game", "art")
+VERDICT_CLASSES = ("PASS", "REFUSE", "COULD NOT LOOK", "LATER STAGE", "BAR FLAWED", "POLISH")
+NON_REFUSAL_BUCKETS = ("could_not_look", "later_stage", "bar_flawed")
+_VERDICT_ALIASES = {
+    "COULD_NOT_LOOK": "COULD NOT LOOK",
+    "LATER_STAGE": "LATER STAGE",
+    "BAR_FLAWED": "BAR FLAWED",
+}
+# Maximum room-repair retries when a look returns COULD NOT LOOK naming missing commit files (no loop).
+MAX_ROOM_REPAIRS = 1
 FAULT_CLASSES = (
     "crash",
     "wrong value",
@@ -517,18 +526,37 @@ def picture_look_valid(verdict, current_build, mod_list_hash=None):
 
 def card_looks_complete(owed_items, sealed_verdicts, commit, touched=None, current_build=None,
                         kind="blind_round", mod_list_hash=None):
-    """-> (True, []) when EVERY owed line item has a valid sealed PASS look of `kind` on `commit` (or untouched
-    since it; for picture looks, on `current_build`), else (False, missing_list)."""
+    """-> (True, []) when EVERY owed line item has a valid sealed PASS/POLISH look of `kind` on `commit` (or untouched
+    since it; for picture looks, on `current_build`; for non-live cards, a bar handed off in `later_stage` as owed
+    work for that later stage never holds this card back), else (False, missing_list)."""
     missing = []
     by_item = {}
     for v in sealed_verdicts or ():
         if not isinstance(v, dict) or v.get("void") or not v.get("sealed"):
             continue
-        if v.get("verdict") != "PASS":
-            continue
         if kind and v.get("kind") and v.get("kind") != kind:
             continue
-        for item in v.get("scope") or ():
+        vword = normalize_verdict_word(v.get("verdict"))
+        settled = set()
+        if vword in ("PASS", "POLISH"):
+            passed_rows = v.get("passed") or ()
+            if passed_rows:
+                for p in passed_rows:
+                    cid = p.get("clause") if isinstance(p, dict) else str(p)
+                    if cid:
+                        settled.add(cid)
+            elif vword == "PASS":
+                settled.update(v.get("scope") or ())
+        if kind not in PICTURE_KINDS:
+            later_rows = v.get("later_stage") or ()
+            if later_rows:
+                for row in later_rows:
+                    cid = row.get("clause") if isinstance(row, dict) else str(row)
+                    if cid:
+                        settled.add(cid)
+            elif vword == "LATER STAGE":
+                settled.update(v.get("scope") or ())
+        for item in settled:
             by_item.setdefault(item, []).append(v)
     for item in owed_items or ():
         ok = False
@@ -957,19 +985,315 @@ def look_given(commit, computed_scope, bars, manifest, room, is_live):
     }
 
 
+_REPO_PATH_RE = re.compile(r"(?<![A-Za-z0-9_./-])((?:src|design|infrastructure|skills)/[A-Za-z0-9_./-]+)")
+_MISSING_INPUT_MARKERS = (
+    "filenotfounderror",
+    "modulenotfounderror",
+    "no such file or directory",
+    "link_stat",
+    "directory.build.props",
+    "directory.build.targets",
+    "canon_references could not be read",
+    "not in the room",
+    "missing from the room",
+    "absent from the room",
+    "cannot run in the room",
+)
+_LATER_STAGE_MARKERS = (
+    "no recorded live run",
+    "live scene",
+    "live_minimal",
+    "owner walk",
+    "only kernel and static checks",
+    "scene(s) on the proof build",
+    "play the raid walk",
+    "rerun both live scenes",
+    "rerun the two live scenes",
+    "run sc_",
+)
+
+
+def normalize_verdict_word(raw):
+    s = " ".join(str(raw or "").upper().split())
+    return _VERDICT_ALIASES.get(s, s)
+
+
+def normalize_polish_items(raw_polish):
+    """Normalize polish entries into [{"clause"?: str, "file"?: str, "what": str}, ...]."""
+    out = []
+    if not isinstance(raw_polish, list):
+        return out
+    for item in raw_polish:
+        if isinstance(item, str) and item.strip():
+            out.append({"what": " ".join(item.split())})
+        elif isinstance(item, dict):
+            what = " ".join(str(item.get("what") or item.get("note") or item.get("text") or "").split())
+            if not what:
+                continue
+            rec = {"what": what}
+            clause = str(item.get("clause") or item.get("bar") or item.get("line_item") or "").strip()
+            if clause:
+                rec["clause"] = clause
+            fpath = str(item.get("file") or item.get("path") or "").strip()
+            if fpath:
+                rec["file"] = fpath
+            out.append(rec)
+    return out
+
+
+def _extract_missing_paths(rec):
+    """-> ordered list of unique repo-relative paths named as missing in a could_not_look or refusal record."""
+    found = []
+    seen = set()
+
+    def _add(p):
+        norm = str(p or "").strip().strip("`'\".,;:()[]").replace("\\", "/").lstrip("./")
+        if norm and norm not in seen:
+            seen.add(norm)
+            found.append(norm)
+
+    if isinstance(rec, dict):
+        for p in rec.get("missing") or ():
+            if isinstance(p, str) and p.strip():
+                _add(p)
+        fix = rec.get("smallest_fix") if isinstance(rec.get("smallest_fix"), dict) else {}
+        for text in (rec.get("why"), rec.get("observed"), fix.get("what")):
+            if isinstance(text, str):
+                for m in _REPO_PATH_RE.findall(text):
+                    _add(m)
+    return found
+
+
+def _classify_misfiled_refusal(ref, *, bars=None, kind=None, round_checks_map=None):
+    """Detect a refusal entry that actually belongs in `could_not_look`, `later_stage`, `bar_flawed`, or `polish`.
+    -> (bucket_name, converted_entry) or (None, None) when the entry is a real mod/check refusal."""
+    if not isinstance(ref, dict):
+        return None, None
+    clause = str(ref.get("clause") or (ref.get("key") or {}).get("line_item") or "").strip()
+    obs = " ".join(str(ref.get("observed") or "").split())
+    fix = ref.get("smallest_fix") if isinstance(ref.get("smallest_fix"), dict) else {}
+    fix_what = " ".join(str(fix.get("what") or "").split())
+    cost = str(fix.get("cost") or "").strip().lower()
+    cver = str(ref.get("criterion_verdict") or "").strip().lower()
+    ev = ref.get("evidence") if isinstance(ref.get("evidence"), list) else []
+    explicit = normalize_verdict_word(ref.get("class") or ref.get("verdict_class"))
+
+    if explicit == "POLISH":
+        item = {"what": obs or fix_what or "polish note"}
+        if clause:
+            item["clause"] = clause
+        return "polish", item
+    if explicit == "COULD NOT LOOK":
+        return "could_not_look", {"clause": clause, "missing": _extract_missing_paths(ref),
+                                  "why": obs or fix_what or "room lacks required input", "evidence": ev}
+    if explicit == "LATER STAGE":
+        return "later_stage", {"clause": clause, "stage": str(ref.get("stage") or "in_game"),
+                               "why": obs or fix_what or "decided by a later stage", "evidence": ev}
+    if explicit == "BAR FLAWED":
+        return "bar_flawed", {"clause": clause, "criterion_verdict": cver or "flawed",
+                              "why": obs or fix_what or "bar criterion is flawed", "evidence": ev}
+
+    low = (obs + " " + fix_what).lower()
+    # 1. BAR FLAWED: criterion_verdict is flawed/unattainable and bar text is only its id or fix requires owner rewrite
+    bar_text = str((bars or {}).get(clause, "")).strip() if clause else ""
+    if cver in ("flawed", "unattainable") and ((clause and bar_text == clause) or cost == "owner"):
+        return "bar_flawed", {"clause": clause, "criterion_verdict": cver,
+                              "why": obs or fix_what or "bar criterion is flawed", "evidence": ev}
+
+    # 2. COULD NOT LOOK (explicit check-crash / missing-file errors take precedence over later-stage)
+    crash_missing = any(m in low for m in (
+        "filenotfounderror", "modulenotfounderror", "no such file or directory",
+        "link_stat", "directory.build.props", "directory.build.targets",
+        "canon_references could not be read", "cannot run in the room",
+    ))
+    if crash_missing:
+        return "could_not_look", {"clause": clause, "missing": _extract_missing_paths(ref),
+                                  "why": obs or fix_what, "evidence": ev}
+
+    # 3. LATER STAGE: offline/blind_round look refusing a bar whose checks belong to a later stage (live game / walk)
+    if kind in ("blind_round", "code_fix"):
+        rc_entry = (round_checks_map or {}).get(clause) if isinstance(round_checks_map, dict) else None
+        live_only_by_table = (isinstance(rc_entry, dict)
+                              and not (rc_entry.get("judged_in_this_look") or ())
+                              and bool(rc_entry.get("a_later_card")))
+        if live_only_by_table and (cost == "rerun" or any(m in low for m in _LATER_STAGE_MARKERS)):
+            stage = "his_walk" if "walk" in low and "live" not in low else "in_game"
+            return "later_stage", {"clause": clause, "stage": stage,
+                                   "why": obs or fix_what or "no offline check; decided by a later stage",
+                                   "evidence": ev}
+        if cost == "rerun" and any(m in low for m in _LATER_STAGE_MARKERS):
+            stage = "his_walk" if "owner walk" in low or "raid walk" in low else "in_game"
+            return "later_stage", {"clause": clause, "stage": stage, "why": obs or fix_what, "evidence": ev}
+
+    # 4. COULD NOT LOOK (missing room inputs phrased without a Python traceback)
+    has_missing_marker = any(m in low for m in _MISSING_INPUT_MARKERS)
+    room_add_rerun = (cost == "rerun" and ("to the room" in low or "in the room" in low)
+                      and any(w in low for w in ("add ", "put ", "missing", "absent", "could not be read")))
+    if has_missing_marker or room_add_rerun:
+        return "could_not_look", {"clause": clause, "missing": _extract_missing_paths(ref),
+                                  "why": obs or fix_what, "evidence": ev}
+
+    return None, None
+
+
+def normalize_and_classify_verdict(verdict_obj, *, scope=None, bars=None, kind=None, round_checks_map=None):
+    """Normalize verdict class names and move any mis-filed non-refusal entries out of `refusals` into
+    `could_not_look`, `later_stage`, `bar_flawed`, or `polish`.
+    -> (normalized_verdict, reclassified_notes)."""
+    if not isinstance(verdict_obj, dict):
+        return verdict_obj, []
+    out = dict(verdict_obj)
+    word = normalize_verdict_word(out.get("verdict"))
+    if word:
+        out["verdict"] = word
+    for b in NON_REFUSAL_BUCKETS:
+        if b in out and isinstance(out[b], list):
+            out[b] = [dict(x) if isinstance(x, dict) else x for x in out[b]]
+    if "passed" in out and isinstance(out["passed"], list):
+        out["passed"] = [dict(x) if isinstance(x, dict) else x for x in out["passed"]]
+    if "polish" in out and isinstance(out["polish"], list):
+        out["polish"] = normalize_polish_items(out["polish"])
+
+    # If a judge returns top-level COULD NOT LOOK / LATER STAGE / BAR FLAWED with top-level `why` and omits the
+    # per-clause bucket, expand it across any unplaced scope clauses (fault of form repaired where found).
+    bucket_for_word = {
+        "COULD NOT LOOK": "could_not_look",
+        "LATER STAGE": "later_stage",
+        "BAR FLAWED": "bar_flawed",
+    }
+    if word in bucket_for_word and not out.get(bucket_for_word[word]) and out.get("why") and scope:
+        placed = set()
+        for p in out.get("passed") or ():
+            placed.add(p.get("clause") if isinstance(p, dict) else str(p))
+        for b in NON_REFUSAL_BUCKETS:
+            for e in out.get(b) or ():
+                if isinstance(e, dict) and e.get("clause"):
+                    placed.add(str(e["clause"]))
+        for r in out.get("refusals") or ():
+            if isinstance(r, dict) and r.get("clause"):
+                placed.add(str(r["clause"]))
+        entries = []
+        for c in scope:
+            if c in placed:
+                continue
+            ent = {"clause": c, "why": str(out["why"])}
+            if word == "COULD NOT LOOK" and out.get("missing"):
+                ent["missing"] = list(out["missing"])
+            elif word == "LATER STAGE":
+                ent["stage"] = str(out.get("stage") or "in_game")
+            elif word == "BAR FLAWED":
+                ent["criterion_verdict"] = str(out.get("criterion_verdict") or "flawed")
+            entries.append(ent)
+        if entries:
+            out[bucket_for_word[word]] = entries
+
+    reclassified = []
+    refs = out.get("refusals")
+    if isinstance(refs, list) and refs:
+        kept_refs = []
+        for ref in refs:
+            bucket, entry = _classify_misfiled_refusal(ref, bars=bars, kind=kind, round_checks_map=round_checks_map)
+            if bucket is None:
+                kept_refs.append(ref)
+                continue
+            out.setdefault(bucket, []).append(entry)
+            clause = entry.get("clause") or (ref.get("clause") if isinstance(ref, dict) else "")
+            if bucket == "polish" and clause:
+                passed_list = out.setdefault("passed", [])
+                if not any((p.get("clause") if isinstance(p, dict) else str(p)) == clause for p in passed_list):
+                    passed_list.append({"clause": clause, "evidence": list(ref.get("evidence") or ())})
+            reclassified.append({"clause": clause, "to": bucket, "why": entry.get("why") or entry.get("what")})
+        if reclassified:
+            out["refusals"] = kept_refs
+            if word == "REFUSE" and not kept_refs:
+                if out.get("could_not_look"):
+                    out["verdict"] = "COULD NOT LOOK"
+                elif out.get("bar_flawed"):
+                    out["verdict"] = "BAR FLAWED"
+                elif out.get("later_stage"):
+                    out["verdict"] = "LATER STAGE"
+                elif out.get("polish"):
+                    out["verdict"] = "POLISH"
+                else:
+                    out["verdict"] = "PASS"
+    return out, reclassified
+
+
+def _validate_non_refusal_verdict(verdict, given, decision):
+    """Validate PASS, POLISH, COULD NOT LOOK, LATER STAGE, and BAR FLAWED verdicts."""
+    import refusal_contract as RC_MOD
+    errs = []
+    if verdict.get("refusals"):
+        return ["%s verdict must not carry refusals (use REFUSE when refusals is non-empty)" % decision]
+    if decision in ("PASS", "POLISH"):
+        if verdict.get("could_not_look") or verdict.get("bar_flawed"):
+            return ["%s verdict must not carry could_not_look or bar_flawed entries" % decision]
+        if decision == "POLISH" and not normalize_polish_items(verdict.get("polish") or []):
+            return ["POLISH verdict must carry at least one polish entry"]
+        RC_MOD._check_polish(verdict, errs)
+        if verdict.get("later_stage") is not None:
+            RC_MOD._bucket_entries(verdict, "later_stage", errs)
+        return errs
+
+    # COULD NOT LOOK, LATER STAGE, BAR FLAWED:
+    req_bucket = {
+        "COULD NOT LOOK": "could_not_look",
+        "LATER STAGE": "later_stage",
+        "BAR FLAWED": "bar_flawed",
+    }[decision]
+    passed = verdict.get("passed", [])
+    if not isinstance(passed, list) or any(not isinstance(row, (str, dict)) for row in passed):
+        return ["passed must be a list of clause names or objects with clause and evidence"]
+    crit = {str(k): v for k, v in (given or {}).get("criteria", {}).items()}
+    inputs = RC_MOD._inputs(given) if isinstance(given, dict) else {}
+    seen_ev = set()
+    passed_set = set()
+    for p in RC_MOD._passed(verdict):
+        if crit and p["clause"] not in crit:
+            errs.append("passed: %r is not in the criterion set" % p["clause"])
+        passed_set.add(p["clause"])
+        if p["evidence"] and inputs:
+            RC_MOD._ev_texts("passed %s" % p["clause"], p["evidence"], inputs, given, errs, seen_ev)
+    bucket_clauses = {}
+    counts = {}
+    for bucket in NON_REFUSAL_BUCKETS:
+        entries = RC_MOD._bucket_entries(verdict, bucket, errs)
+        counts[bucket] = len(entries)
+        for entry in entries:
+            c = entry["clause"]
+            if c:
+                if crit and c not in crit:
+                    errs.append("%s: %r is not in the criterion set" % (bucket, c))
+                if c in bucket_clauses:
+                    errs.append("clause %r appears in both %s and %s" % (c, bucket_clauses[c], bucket))
+                elif c in passed_set:
+                    errs.append("clause %r appears in both passed and %s" % (c, bucket))
+                else:
+                    bucket_clauses[c] = bucket
+            if entry["evidence"] and inputs:
+                RC_MOD._ev_texts("%s %s" % (bucket, c or "no clause"), entry["evidence"], inputs, given, errs, seen_ev)
+    RC_MOD._check_polish(verdict, errs)
+    if counts.get(req_bucket, 0) == 0:
+        errs.append("%s verdict must carry at least one %s entry" % (decision, req_bucket))
+    if crit:
+        unjudged = sorted(set(crit) - passed_set - set(bucket_clauses))
+        if unjudged:
+            errs.append("coverage: clauses neither passed nor classed: %s" % ", ".join(unjudged))
+    return errs
+
+
 def validate_verdict(verdict, given):
-    """Validate a judge's verdict against refusal_contract.check + fault keys on every Problem.
+    """Validate a judge's verdict across all verdict classes (PASS, REFUSE, COULD NOT LOOK, LATER STAGE,
+    BAR FLAWED, POLISH) against refusal_contract.check + fault keys on every real refusal.
     -> list of errors (empty = valid)."""
     import refusal_contract as RC_MOD
     if not isinstance(verdict, dict):
         return ["verdict is not a JSON object"]
-    decision = str(verdict.get("verdict") or "").upper()
-    if decision not in ("PASS", "REFUSE"):
-        return ["verdict must be PASS or REFUSE, got %r" % verdict.get("verdict")]
-    if decision == "PASS":
-        if verdict.get("refusals"):
-            return ["PASS verdict must not carry refusals"]
-        return []
+    decision = normalize_verdict_word(verdict.get("verdict"))
+    if decision not in VERDICT_CLASSES:
+        return ["verdict must be one of %s, got %r" % (", ".join(VERDICT_CLASSES), verdict.get("verdict"))]
+    if decision != "REFUSE":
+        return _validate_non_refusal_verdict(verdict, given, decision)
     passed = verdict.get("passed", [])
     if not isinstance(passed, list) or any(not isinstance(row, (str, dict)) for row in passed):
         return ["passed must be a list of clause names or objects with clause and evidence"]
@@ -1136,15 +1460,17 @@ _INPUT_COVERAGE = "coverage: given inputs in no passed or refused evidence:"
 
 def expand_folder_evidence(verdict_obj, given):
     """The tool repairs a fault of form itself (standing_rulings.md §A fault of form is repaired where it is found): a
-    refusal or pass that cites a folder holding given inputs cites those inputs. Measured 2026-12-06: the third
-    WreckedMachines blind look cited a folder in 18 of 29 refusals, each 'not one of the inputs', and stopped.
+    refusal, pass, or classed entry that cites a folder holding given inputs cites those inputs. Measured 2026-12-06:
+    the third WreckedMachines blind look cited a folder in 18 of 29 refusals, each 'not one of the inputs', and stopped.
     -> the citations repaired, as 'folder -> n inputs' lines (the verdict is changed in place)."""
     import refusal_contract as RCON
     inputs = sorted(RCON._inputs(given))
     notes = []
     if not isinstance(verdict_obj, dict):
         return notes
-    recs = [r for r in (verdict_obj.get("refusals") or []) + (verdict_obj.get("passed") or []) if isinstance(r, dict)]
+    recs = []
+    for k in ("refusals", "passed") + NON_REFUSAL_BUCKETS:
+        recs.extend(r for r in (verdict_obj.get(k) or []) if isinstance(r, dict))
     for rec in recs:
         ev = rec.get("evidence")
         if not isinstance(ev, list):
@@ -1162,25 +1488,101 @@ def expand_folder_evidence(verdict_obj, given):
     return notes
 
 
+def repair_room(root, commit, mod, room, missing_paths, manifest):
+    """Copy missing repo-relative paths from `commit` into `room` when a judge returns COULD NOT LOOK for absent
+    inputs. Strictly refuses symlinks, paths outside the repo, `.git`, and forbidden mod paths (`FORBIDDEN_MOD_PATHS`).
+    Updates `manifest['files']` in place. -> {'added': [...], 'skipped': [...]}."""
+    added, skipped = [], []
+    existing = set(manifest.get("files") or ())
+    for raw in missing_paths or ():
+        if not isinstance(raw, str) or not raw.strip():
+            continue
+        try:
+            rel = _check_safe_rel(raw.strip())
+        except Refused:
+            skipped.append(str(raw))
+            continue
+        if _is_forbidden_mod_path(mod, rel) or rel in existing:
+            skipped.append(rel)
+            continue
+        ent = git_ls_tree(root, commit, rel)
+        if _is_blind(ent) or not ent:
+            skipped.append(rel)
+            continue
+        if any(mode == "120000" for mode, _p in ent):
+            skipped.append(rel)
+            continue
+        for _mode, p in ent:
+            if _is_forbidden_mod_path(mod, p) or p in existing:
+                continue
+            _copy_from_commit(root, commit, p, room, ent)
+            existing.add(p)
+            added.append(p)
+    manifest["files"] = sorted(existing)
+    return {"added": sorted(set(added)), "skipped": sorted(set(skipped))}
+
+
+def record_polish_lines(root, mod, look_id, commit, polish_items):
+    """Append one bullet line per polish item to `design/concepts/<Mod>/version/polish.md`.
+    Never duplicates an exact existing line. -> list of lines written."""
+    items = normalize_polish_items(polish_items)
+    if not items:
+        return []
+    path = os.path.join(root, "design", "concepts", mod, "version", "polish.md")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    existing = open(path, encoding="utf-8", errors="replace").read() if os.path.isfile(path) else ""
+    existing_lines = set(existing.splitlines())
+    written = []
+    short = str(commit or "")[:12]
+    for it in items:
+        prefix = ""
+        if it.get("file") and it.get("clause"):
+            prefix = "`%s` (bar `%s`, look %s @ %s): " % (it["file"], it["clause"], look_id, short)
+        elif it.get("file"):
+            prefix = "`%s` (look %s @ %s): " % (it["file"], look_id, short)
+        elif it.get("clause"):
+            prefix = "bar `%s` (look %s @ %s): " % (it["clause"], look_id, short)
+        else:
+            prefix = "(look %s @ %s): " % (look_id, short)
+        line = "- " + prefix + it["what"]
+        if line not in existing_lines:
+            existing_lines.add(line)
+            written.append(line)
+    if written:
+        with open(path, "a", encoding="utf-8") as fh:
+            if not existing:
+                fh.write("# %s polish list\n\n" % mod)
+            elif not existing.endswith("\n"):
+                fh.write("\n")
+            for line in written:
+                fh.write(line + "\n")
+    return written
+
+
 def set_aside_malformed(verdict_obj, errs, given, validate=None):
     """A fault of form never stops the work (standing_rulings.md §A fault of form is repaired where it is found). After
     the one re-ask, a refusal that is still malformed is set aside with its form errors: it binds nothing and stays on
-    the record (refusals_set_aside). -> (verdict, set_aside, errs left). Nothing is set aside, and every error stays,
-    when an error names no refusal (the verdict's own shape) or when no well-formed refusal would be left (WreckedMachines
-    blind look of 2026-12-06: 4 of 25 refusals quoted too few words, and the stop lost the 21 sound ones)."""
+    the record (refusals_set_aside). An input-coverage-only error on otherwise well-formed refusals becomes a form note
+    (form_notes) instead of stopping the look (ExplosiveKnockback blind look 2026-12-06 21:13Z).
+    -> (verdict, set_aside, errs left). Nothing is set aside, and every error stays, when an error names no refusal
+    (other than input coverage) or when no well-formed refusal would be left."""
     validate = validate or validate_verdict
     refs = (verdict_obj or {}).get("refusals") if isinstance(verdict_obj, dict) else None
     if not isinstance(refs, list):
         return verdict_obj, [], errs
     by = {}
+    cov_notes = []
     for e in errs:
         if str(e).startswith(_INPUT_COVERAGE):     # names no refusal; a note once the look goes on (below)
+            cov_notes.append(str(e))
             continue
         m = _REFUSAL_AT.match(str(e))
         if not m or int(m.group(1)) >= len(refs):
             return verdict_obj, [], errs
         by.setdefault(int(m.group(1)), []).append(str(e))
     if not by:
+        if cov_notes and refs:
+            return verdict_obj, [{"refusal": None, "form_errors": cov_notes}], []
         return verdict_obj, [], errs
     keep = [r for i, r in enumerate(refs) if i not in by]
     if not keep:
@@ -1364,43 +1766,93 @@ def run_look(
                         continue
                     return stopped_rec
 
-            # Check 3: validate refusal contract + fault keys; ask judge ONCE more if malformed
+            # Check 3: normalize/classify verdict classes, validate contract + fault keys; ask judge ONCE more if malformed.
+            rc_map = round_checks(test_table, computed_scope) if (kind == "blind_round" and isinstance(test_table, dict)) else None
+            repaired_room_files = []
+            room_repairs = 0
+            total_reask_spend = 0
+
+            def _prepare_and_check(raw_v, cur_given):
+                norm_v, reclassed = normalize_and_classify_verdict(
+                    raw_v, scope=computed_scope, bars=bars, kind=kind, round_checks_map=rc_map,
+                )
+                ev_rep = expand_folder_evidence(norm_v, cur_given)
+                v_errs = validate_verdict(norm_v, cur_given)
+                return norm_v, reclassed, ev_rep, v_errs
+
+            def _check_second_run(res_next, extra_tok):
+                tp2 = res_next.get("transcript")
+                out2 = check_look_transcript_in_room(
+                    tp2, room, reading_list=(prep_rec or {}).get("reading_list") or (), repo_root=root,
+                    skip_message_ids=res_next.get("prep_message_ids") or (),
+                ) if tp2 and os.path.isfile(tp2) else []
+                why2 = res_next.get("blindness_refused") or (("read outside room: " + ", ".join(out2)) if out2 else "")
+                if is_live and (bridge.read_tick() != tick_end or bridge.scene_fingerprint() != live_ev["scene_fp_start"]):
+                    why2 = "live state moved during the form repair"
+                if why2:
+                    return True, _our_fault_stop(look_id, why2, spend_tokens + extra_tok)
+                return False, None
+
             given = given_builder(packet) if given_builder else look_given(commit, computed_scope, bars, manifest, room, is_live)
-            verdict_obj = res.get("verdict_obj")
-            evidence_repaired = expand_folder_evidence(verdict_obj, given)
-            errs = validate_verdict(verdict_obj, given)
+            verdict_obj, reclassified, evidence_repaired, errs = _prepare_and_check(res.get("verdict_obj"), given)
             reasked = False
-            reask_spend = 0
             set_aside = []
             if errs:
                 reasked = True
                 res2 = judge_runner(packet=packet, launch=launch, attempt=attempt, retry_errors=errs)
                 sp2 = fork_spend(res2, model=(prep_rec or {}).get("model", "opus"))
                 if not _is_blind(sp2):
-                    reask_spend = sp2
+                    total_reask_spend += sp2
                     last_spend += sp2
-                verdict_obj = res2.get("verdict_obj")
-                evidence_repaired = expand_folder_evidence(verdict_obj, given)
-                errs = validate_verdict(verdict_obj, given)
-                tp = res2.get("transcript")
-                outside = check_look_transcript_in_room(
-                    tp, room, reading_list=(prep_rec or {}).get("reading_list") or (), repo_root=root,
-                    skip_message_ids=res2.get("prep_message_ids") or (),
-                ) if tp and os.path.isfile(tp) else []
-                why = res2.get("blindness_refused") or (("read outside room: " + ", ".join(outside)) if outside else "")
-                if is_live and (bridge.read_tick() != tick_end or bridge.scene_fingerprint() != live_ev["scene_fp_start"]):
-                    why = "live state moved during the form repair"
-                if why:
-                    stopped_rec = _our_fault_stop(look_id, why, spend_tokens + reask_spend)
+                fault_hit, stopped_rec = _check_second_run(res2, total_reask_spend)
+                if fault_hit:
                     if stopped_rec is None:
                         continue
                     return stopped_rec
+                verdict_obj, reclassified, evidence_repaired, errs = _prepare_and_check(res2.get("verdict_obj"), given)
                 if errs:
                     verdict_obj, set_aside, errs = set_aside_malformed(verdict_obj, errs, given)
                 if errs:
-                    _book(spend_tokens + reask_spend, look_id, True)
+                    _book(spend_tokens + total_reask_spend, look_id, True)
                     raise Refused("malformed judge verdict after re-ask: %s" % "; ".join(errs[:4]))
                 res = res2
+
+            # Check 4: on COULD NOT LOOK naming missing commit files, repair the room once and ask again (no fixer).
+            retake_outer = False
+            while isinstance(verdict_obj, dict) and verdict_obj.get("could_not_look") and room_repairs < MAX_ROOM_REPAIRS:
+                missing_paths = []
+                for ent in verdict_obj.get("could_not_look") or ():
+                    for mp in _extract_missing_paths(ent):
+                        if mp not in missing_paths:
+                            missing_paths.append(mp)
+                rep = repair_room(root, commit, mod, room, missing_paths, manifest)
+                if not rep["added"]:
+                    break
+                room_repairs += 1
+                repaired_room_files.extend(rep["added"])
+                packet = build_packet(req, computed_scope, role_file, bars, evidence_payload, manifest, look_id)
+                given = given_builder(packet) if given_builder else look_given(commit, computed_scope, bars, manifest, room, is_live)
+                res_rep = judge_runner(packet=packet, launch=launch, attempt=attempt, retry_errors=None)
+                sp_rep = fork_spend(res_rep, model=(prep_rec or {}).get("model", "opus"))
+                if not _is_blind(sp_rep):
+                    total_reask_spend += sp_rep
+                    last_spend += sp_rep
+                fault_hit, stopped_rec = _check_second_run(res_rep, total_reask_spend)
+                if fault_hit:
+                    if stopped_rec is None:
+                        retake_outer = True
+                        break
+                    return stopped_rec
+                verdict_obj, reclassified, evidence_repaired, errs = _prepare_and_check(res_rep.get("verdict_obj"), given)
+                set_aside = []
+                if errs:
+                    verdict_obj, set_aside, errs = set_aside_malformed(verdict_obj, errs, given)
+                if errs:
+                    _book(spend_tokens + total_reask_spend, look_id, True)
+                    raise Refused("malformed judge verdict after room repair: %s" % "; ".join(errs[:4]))
+                res = res_rep
+            if retake_outer:
+                continue
 
             judge_ctx = session_context_tokens(res, transcript=res.get("transcript"))
             judge_session = {
@@ -1412,11 +1864,14 @@ def run_look(
             if judge_ctx is not None:
                 judge_session["context_tokens"] = judge_ctx
 
-            _book(spend_tokens + reask_spend, look_id, False)
-            verdict_word = str(verdict_obj["verdict"]).upper()
+            _book(spend_tokens + total_reask_spend, look_id, False)
+            verdict_word = normalize_verdict_word(verdict_obj["verdict"])
             calibrated = (calibration_status == "CALIBRATED")
-            starts_fix = (verdict_word == "REFUSE" and calibrated)
-            holds_card = (verdict_word == "REFUSE" and calibrated)
+            has_refusals = bool(verdict_obj.get("refusals"))
+            starts_fix = (verdict_word == "REFUSE" and has_refusals and calibrated)
+            holds_card = (verdict_word == "REFUSE" and has_refusals and calibrated)
+            polish_items = normalize_polish_items(verdict_obj.get("polish") or [])
+            polish_lines_written = record_polish_lines(root, mod, look_id, commit, polish_items) if polish_items else []
 
             record = {
                 "look_id": look_id,
@@ -1435,6 +1890,13 @@ def run_look(
                 "verdict": verdict_word,
                 "refusals": verdict_obj.get("refusals") or [],
                 "passed": verdict_obj.get("passed") or [],
+                "could_not_look": verdict_obj.get("could_not_look") or [],
+                "later_stage": verdict_obj.get("later_stage") or [],
+                "bar_flawed": verdict_obj.get("bar_flawed") or [],
+                "polish": polish_items,
+                "polish_lines_written": polish_lines_written,
+                "repaired_room_files": repaired_room_files,
+                "reclassified_refusals": reclassified,
                 "reasked_for_contract": reasked,
                 "refusals_set_aside": [x for x in set_aside if x.get("refusal") is not None],
                 "form_notes": [n for x in set_aside if x.get("refusal") is None for n in x["form_errors"]],
@@ -1461,7 +1923,7 @@ def run_look(
             elif deployed_build:
                 record["loaded_build"] = deployed_build
                 record["mod_list_hash"] = mod_list_hash
-            if verdict_word == "PASS" and pass_evidence:
+            if verdict_word in ("PASS", "POLISH") and pass_evidence:
                 record.update(pass_evidence(verdict_obj))
 
             # SEAL BEFORE ANY EXCHANGE AND BEFORE RELEASING LOCK BACK TO BUILDER
@@ -1854,6 +2316,10 @@ def run_judge_loop(
     stopped = {}                # line_item -> why
     passed = set()
     polish = []
+    could_not_look_items = []
+    later_stage_items = []
+    later_stage_ids = set()
+    bar_flawed_items = []
     needs_conductor = []
     alarms = []
     neutral_reads = []
@@ -1862,8 +2328,44 @@ def run_judge_loop(
     dead_readings = []
     resumed_sessions = set()
 
+    def _consume_non_refusal_buckets(src, scope_items):
+        for p_note in normalize_polish_items(src.get("polish") or ()):
+            polish.append(p_note)
+        for p_item in src.get("passed") or ():
+            c_id = p_item.get("clause") if isinstance(p_item, dict) else str(p_item)
+            if c_id in scope_items:
+                passed.add(c_id)
+        for ent in src.get("later_stage") or ():
+            if not isinstance(ent, dict):
+                ent = {"clause": str(ent), "stage": "in_game", "why": "decided by a later stage"}
+            cid = str(ent.get("clause") or "")
+            if cid and cid in scope_items:
+                later_stage_ids.add(cid)
+            later_stage_items.append(ent)
+        for ent in src.get("could_not_look") or ():
+            if not isinstance(ent, dict):
+                ent = {"clause": str(ent), "why": "room lacks required input"}
+            cid = str(ent.get("clause") or "")
+            could_not_look_items.append(ent)
+            if cid and cid in scope_items:
+                stopped[cid] = "COULD NOT LOOK: %s" % (ent.get("why") or "room lacks required input")
+        for ent in src.get("bar_flawed") or ():
+            if not isinstance(ent, dict):
+                ent = {"clause": str(ent), "criterion_verdict": "flawed", "why": "bar criterion is flawed"}
+            cid = str(ent.get("clause") or "")
+            bar_flawed_items.append(ent)
+            if cid and cid in scope_items:
+                if neutral_fixer_fn:
+                    nf_res = neutral_fixer_fn(cid, ent, list(looks))
+                    neutral_reads.append({"bar": cid, "result": nf_res})
+                msg = "%s: bar %s classed BAR FLAWED (criteria repair route): %s" % (
+                    mod, cid, ent.get("why") or "flawed criterion")
+                passed.discard(cid)
+                stopped[cid] = msg
+                needs_conductor.append(msg)
+
     while active:
-        scope_now = [li for li in active if li not in stopped and li not in passed]
+        scope_now = [li for li in active if li not in stopped and li not in passed and li not in later_stage_ids]
         if not scope_now:
             break
         # Verify fork vs cold start (never reuse a session that saw a packet or acted as fixer)
@@ -1885,16 +2387,50 @@ def run_judge_loop(
         rounds += 1
         actor = res.get("actor", "judge")
         writer = res.get("writer") or ("JUDGE.%s" % look_id)
-        verdict = str(res.get("verdict") or "").upper()
+        verdict = normalize_verdict_word(res.get("verdict"))
         assert_only_judge_writes_pass(actor, verdict, writer=writer)
 
         looks.append({"round": rounds, "look_id": look_id, "commit": commit, "scope": list(scope_now),
                       "mode": mode, "verdict": verdict, "packet": pkt})
 
-        if verdict == "PASS":
+        if verdict in ("PASS", "POLISH"):
+            _consume_non_refusal_buckets(res, scope_now)
             for li in scope_now:
-                passed.add(li)
-            active = [li for li in active if li not in passed and li not in stopped]
+                if li not in later_stage_ids and li not in stopped:
+                    passed.add(li)
+            active = [li for li in active if li not in passed and li not in stopped and li not in later_stage_ids]
+            continue
+
+        if verdict == "LATER STAGE":
+            _consume_non_refusal_buckets(res, scope_now)
+            for li in scope_now:
+                if li not in passed and li not in later_stage_ids and li not in stopped:
+                    later_stage_ids.add(li)
+                    later_stage_items.append({"clause": li, "stage": "in_game", "why": "decided by a later stage"})
+            active = [li for li in active if li not in passed and li not in stopped and li not in later_stage_ids]
+            continue
+
+        if verdict == "COULD NOT LOOK":
+            _consume_non_refusal_buckets(res, scope_now)
+            for li in scope_now:
+                if li not in passed and li not in later_stage_ids and li not in stopped:
+                    stopped[li] = "COULD NOT LOOK: room lacks required input"
+            active = [li for li in active if li not in passed and li not in stopped and li not in later_stage_ids]
+            continue
+
+        if verdict == "BAR FLAWED":
+            _consume_non_refusal_buckets(res, scope_now)
+            for li in scope_now:
+                if li not in passed and li not in later_stage_ids and li not in stopped:
+                    ent = {"clause": li, "criterion_verdict": "flawed", "why": "bar criterion is flawed"}
+                    bar_flawed_items.append(ent)
+                    if neutral_fixer_fn:
+                        nf_res = neutral_fixer_fn(li, ent, list(looks))
+                        neutral_reads.append({"bar": li, "result": nf_res})
+                    msg = "%s: bar %s classed BAR FLAWED (criteria repair route)" % (mod, li)
+                    stopped[li] = msg
+                    needs_conductor.append(msg)
+            active = [li for li in active if li not in passed and li not in stopped and li not in later_stage_ids]
             continue
 
         if verdict != "REFUSE":
@@ -1909,15 +2445,17 @@ def run_judge_loop(
         lacking = [r for r in refusals if not has_concrete_case(r)[0]]
         if lacking:
             res_retry = look_fn(packet=pkt, mode=mode, commit=commit, round_no=rounds, retry_concrete=True)
-            retry_v = str((res_retry or {}).get("verdict") or "").upper() if isinstance(res_retry, dict) else ""
-            if retry_v == "PASS":
+            retry_v = normalize_verdict_word((res_retry or {}).get("verdict")) if isinstance(res_retry, dict) else ""
+            if retry_v in ("PASS", "POLISH"):
                 assert_only_judge_writes_pass(
                     res_retry.get("actor", "judge"), "PASS",
                     writer=res_retry.get("writer") or ("JUDGE.%s" % look_id),
                 )
+                _consume_non_refusal_buckets(res_retry, scope_now)
                 for li in scope_now:
-                    passed.add(li)
-                active = [li for li in active if li not in passed and li not in stopped]
+                    if li not in later_stage_ids and li not in stopped:
+                        passed.add(li)
+                active = [li for li in active if li not in passed and li not in stopped and li not in later_stage_ids]
                 continue
             if retry_v == "REFUSE":
                 refusals = list(res_retry.get("refusals") or ())
@@ -1943,12 +2481,9 @@ def run_judge_loop(
                     stopped.setdefault(li, "recorded as polish (no concrete case)")
                 break
 
-        # Mark passed items in a mixed verdict (clauses in res.get("passed"))
+        # Consume passed, polish, later_stage, could_not_look and bar_flawed items in a mixed verdict
         passed_src = res_retry if (lacking and retry_v == "REFUSE") else res
-        for p_item in passed_src.get("passed") or ():
-            c_id = p_item.get("clause") if isinstance(p_item, dict) else str(p_item)
-            if c_id in scope_now:
-                passed.add(c_id)
+        _consume_non_refusal_buckets(passed_src, scope_now)
 
         # Pre-check each concrete refusal (standing count, Stop 2, Stop 3), then batch surviving refusals into ONE
         # fix step for the refusing judge (never repeatedly resuming the same judge session once per refusal).
@@ -2107,12 +2642,12 @@ def run_judge_loop(
         # Prepare scope for look n+1 on the published commit (including any builder changes landed beside the fix)
         prev_commit = commit
         commit = new_commit
-        remaining = [li for li in active if li not in passed and li not in stopped]
+        remaining = [li for li in active if li not in passed and li not in stopped and li not in later_stage_ids]
         if touched_since_fn and commit != prev_commit:
             extra_raw = touched_since_fn(prev_commit, commit)
             extra_touched = extra_raw if isinstance(extra_raw, (list, tuple, set)) else ()
             for li in extra_touched:
-                if li not in stopped:
+                if li not in stopped and li not in later_stage_ids:
                     passed.discard(li)
                     if li not in remaining:
                         remaining.append(li)
@@ -2126,6 +2661,9 @@ def run_judge_loop(
         "passed": sorted(passed),
         "stopped": stopped,
         "polish": polish,
+        "could_not_look": could_not_look_items,
+        "later_stage": later_stage_items,
+        "bar_flawed": bar_flawed_items,
         "needs_conductor": needs_conductor,
         "alarms": alarms,
         "neutral_reads": neutral_reads,
@@ -2136,22 +2674,37 @@ def run_judge_loop(
 
 JUDGE_INSTRUCTIONS = """You are the independent judge. Read only the listed room and use only the scope in the program's packet.
 Judge the work against the bar and its evidence. A Problem requires a concrete input and wrong observable result.
-Return only a JSON object with verdict PASS or REFUSE, a refusals array and a passed array. On REFUSE, each bar of
-the scope is in exactly one refusal or passed entry. A passed entry has clause (a bar id) and evidence paths. Each
-listed file is an evidence path of a refusal or a passed entry; a file is never a clause. For each refusal give
-clause (the bar id from the packet, exactly), criterion_hash (from the packet), evidence paths, observed (quote the
-words of that evidence), would_pass (the result that would pass), criterion_verdict, criterion_why (one sentence),
-smallest_fix (what, attainable (yes or no), cost), and key (line_item (the clause again), target_id, fault_class).
-criterion_verdict judges the bar, not the work: sound (the bar is right and the work misses it), flawed or
-unattainable. cost is one of edit, rerun, new instrument or owner.
-Class polish separately and keep it out of the refusals. Give no verdict when the evidence cannot be read.
+Return only a JSON object with verdict PASS, REFUSE, COULD NOT LOOK, LATER STAGE, BAR FLAWED or POLISH, and the arrays
+refusals, passed, could_not_look, later_stage, bar_flawed and polish (omit or leave empty any unused array).
+Every bar of the scope is in exactly one of passed, refusals, could_not_look, later_stage or bar_flawed:
+- passed: a bar that passes. A passed entry has clause (a bar id) and evidence paths.
+- refusals: ONLY a real fault of the mod or its check. Use verdict REFUSE only when refusals is non-empty. Each listed
+  file is an evidence path of a refusal or a passed entry; a file is never a clause. For each refusal give clause (the
+  bar id from the packet, exactly), criterion_hash (from the packet), evidence paths, observed (quote the words of that
+  evidence), would_pass (the result that would pass), criterion_verdict, criterion_why (one sentence), smallest_fix
+  (what, attainable (yes or no), cost), and key (line_item (the clause again), target_id, fault_class).
+  criterion_verdict judges the bar, not the work: sound (the bar is right and the work misses it), flawed or
+  unattainable. cost is one of edit, rerun, new instrument or owner.
+- could_not_look (COULD NOT LOOK): the room lacks a check's input or the check cannot build or run here (an apparatus
+  fault, never a mod fault). Give clause (bar id), missing (list of missing repo-relative paths, if known), why (one
+  sentence quoting the error) and optional evidence. The program repairs the room and asks again; never put this in refusals.
+- later_stage (LATER STAGE): the bar requires evidence that only a later stage gives (such as a live game scene or the
+  owner's walk in an offline look). Give clause (bar id), stage (e.g. in_game or his_walk), why (one sentence) and
+  optional evidence. The stage hands this to that later stage as owed work; never put this in refusals.
+- bar_flawed (BAR FLAWED): the bar's own text is flawed (only its id, or contradicts another bar). Give clause (bar id),
+  criterion_verdict (flawed or unattainable), why (one sentence) and optional evidence. This goes to criteria repair,
+  never to the mod fixer.
+- polish (POLISH): non-blocking tweaks, naming nits or minor suggestions that must never hold up a bar. Class polish
+  separately and keep it out of the refusals. Give clause (optional bar id), file (optional repo-relative path) and
+  what (one plain sentence; written as one line on version/polish.md). A bar with only polish still goes in passed.
+Give no verdict when the evidence cannot be read.
 A blind_round look comes before the live pass. It judges the checks of each bar, not the finished game. The packet's
 round_checks names, for each bar, the checks judged in this look (they run offline) and the checks of a later card
 (the live scenes). Judge whether the checks of this look would go red on code that breaks the part of the bar that
 they decide. A live run is not owed in a blind_round look: its absence is never a refusal. A bar with no check judged
-in this look has nothing to challenge here: put it in passed, with the test table as its evidence.
+in this look has nothing to challenge here: put it in later_stage (LATER STAGE), with the test table as its evidence.
 A path ending in "/" in files is a folded folder (files_folded gives its file count): use Glob/Read inside it, and cite
-specific files or that folder.
+that folder once instead of listing every file inside it.
 """
 
 
@@ -2987,7 +3540,7 @@ def run_card_remediation(root, mod, kind, commit, model, runner, inspect, *,
                 print(why, file=sys.stderr)
     verdict = latest or (round_records[-1] if round_records else {})
     event = record_event(cause, **details)
-    if cause == "validated" and verdict.get("verdict") == "PASS":
+    if cause == "validated" and verdict.get("verdict") in ("PASS", "POLISH", "LATER STAGE"):
         return {**verdict, "loop": event}
     return {"verdict": "STOPPED", "commit": last_commit, "loop": event}
 
@@ -3012,6 +3565,10 @@ def run_cycle(root, mod, commit, model, cycle, cap, runner, *, take=None, publis
         paths = ["design/concepts/%s/%s" % (mod, SEALED_REL)]
         if verdict.get("cycle_evidence"):
             paths.append(verdict["cycle_evidence"])
+        polish_rel = "design/concepts/%s/version/polish.md" % mod
+        polish_dirty = _git(clone, "status", "--porcelain", "--", polish_rel)
+        if verdict.get("polish_lines_written") or (not _is_blind(polish_dirty) and bool(polish_dirty.strip())):
+            paths.append(polish_rel)
         if verdict.get("sealed") or verdict.get("loop"):
             if publish:
                 publish(clone, paths)
@@ -3393,18 +3950,18 @@ def main(argv=None, *, root=REPO, runner=subprocess.run, take=None, publish=None
                     raise Refused("a blind stage look needs its cycle and spend line")
                 verdict = run_cycle(root, a.mod, commit, a.model, a.cycle, a.cap_tokens, runner, take=take, publish=publish)
                 print(json.dumps(verdict, sort_keys=True))
-                return 0 if verdict.get("verdict") == "PASS" else 1
+                return 0 if verdict.get("verdict") in ("PASS", "POLISH", "LATER STAGE") else 1
             if a.cmd == "look" and a.kind == "live_game":
                 verdict = live_look(root, a.mod, commit, a.model, runner, a.game, a.scene, take=take)
                 print(json.dumps(verdict, sort_keys=True))
-                return 0 if verdict.get("verdict") == "PASS" else 1
+                return 0 if verdict.get("verdict") in ("PASS", "POLISH", "LATER STAGE") else 1
             prep = prepare(root, a.mod, a.kind, commit, a.model, runner)
             if a.cmd == "prepare":
                 print("PREPARED %s %s" % (a.mod, a.kind))
                 return 0
             verdict = look(root, a.mod, a.kind, commit, a.model, runner, prep=prep)
             print(json.dumps(verdict, sort_keys=True))
-            return 0 if verdict.get("verdict") == "PASS" else 1
+            return 0 if verdict.get("verdict") in ("PASS", "POLISH", "LATER STAGE") else 1
         except (Refused, CouldNotLook, OSError, ValueError, RL.UnknownModel, subprocess.SubprocessError) as exc:
             print("Look could not finish: %s" % exc, file=sys.stderr)
             return 2

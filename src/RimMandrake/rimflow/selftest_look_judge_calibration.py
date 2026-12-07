@@ -451,8 +451,8 @@ def t_a_blind_round_look_judges_its_checks_before_the_live_pass():
     check("the brief says a blind_round look owes no live run",
           "A live run is not owed in a blind_round look: its absence is never a refusal" in text, text[-700:])
     check("the brief names round_checks, the checks this look judges", "round_checks" in text)
-    check("the brief says to pass a bar with no check judged in this look",
-          "A bar with no check judged in this look has nothing to challenge here: put it in passed" in text)
+    check("the brief says to class a bar with no check judged in this look as LATER STAGE",
+          "A bar with no check judged in this look has nothing to challenge here: put it in later_stage (LATER STAGE)" in text)
     table = {"bars": [{"id": "thrown", "proves_at": "6", "decides": ["T_KERNEL", "sc_throw"],
                        "offline_decides": ["T_KERNEL"]},
                       {"id": "old", "proves_at": "6", "decides": ["T_A", "sc_b"]},

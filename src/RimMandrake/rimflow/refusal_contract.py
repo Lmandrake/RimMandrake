@@ -188,6 +188,7 @@ FIELDS = ("clause", "criterion_hash", "evidence", "observed", "would_pass", "sma
           "criterion_why")
 VERDICTS = ("sound", "flawed", "unattainable")
 COSTS = ("edit", "rerun", "new instrument", "owner")
+NON_REFUSAL_BUCKETS = ("could_not_look", "later_stage", "bar_flawed")
 NEW_SINCE = ("unfixed", "changed", "regression")       # each as "<tag>:<what>"; or the bare "late"
 # Phrases that say a thing failed without saying what would pass. A would_pass/smallest_fix left with fewer than
 # MIN_WORDS content words once these and the stopwords are struck is empty.
@@ -276,6 +277,49 @@ def _passed(verdict):
         out.append({"clause": str(p), "evidence": []} if isinstance(p, str) else
                    {"clause": str(p.get("clause")), "evidence": _evidence(p)})
     return out
+
+
+def _bucket_entries(verdict, bucket, errs):
+    """Read a non-refusal verdict bucket (`could_not_look`, `later_stage`, `bar_flawed`)."""
+    raw = verdict.get(bucket)
+    if raw is None:
+        return []
+    if not isinstance(raw, list):
+        errs.append("%s: must be a list" % bucket)
+        return []
+    out = []
+    for i, rec in enumerate(raw):
+        if not isinstance(rec, dict):
+            errs.append("%s %d: not an object" % (bucket, i))
+            continue
+        clause = str(rec.get("clause") or "").strip()
+        why = str(rec.get("why") or "").strip()
+        if not clause:
+            errs.append("%s %d: clause is missing or empty" % (bucket, i))
+        if not why:
+            errs.append("%s %d (%s): why is missing or empty" % (bucket, i, clause or "no clause"))
+        out.append({"clause": clause, "why": why, "evidence": _evidence(rec)})
+    return out
+
+
+def _check_polish(verdict, errs):
+    """Validate optional `polish` entries (non-blocking notes, never refusals)."""
+    raw = verdict.get("polish")
+    if raw is None:
+        return
+    if not isinstance(raw, list):
+        errs.append("polish: must be a list")
+        return
+    for i, rec in enumerate(raw):
+        if isinstance(rec, str):
+            if not rec.strip():
+                errs.append("polish %d: empty note" % i)
+        elif isinstance(rec, dict):
+            what = str(rec.get("what") or rec.get("note") or rec.get("text") or "").strip()
+            if not what:
+                errs.append("polish %d: what is missing or empty" % i)
+        else:
+            errs.append("polish %d: must be a string or object with 'what'" % i)
 
 
 OBSERVED_SHARED = 2   # observed must share this many distinct content words (3+ letters) with its evidence lines
@@ -386,13 +430,34 @@ def check(verdict, given=None, prior=0):
             errs.append("passed: %r is not in the criterion set" % p["clause"])
         # RIMMANDRAKE_CHECK_PASSED_CONTRACT_EVIDENCE: a pass's evidence is checked as a refusal's is (lines in bounds)
         _ev_texts("passed %s" % p["clause"], p["evidence"], inputs, given, errs, seen_ev)
-    both = sorted(set(clauses) & {p["clause"] for p in passed})
+    bucket_clauses = {}
+    for bucket in NON_REFUSAL_BUCKETS:
+        for entry in _bucket_entries(verdict, bucket, errs):
+            c = entry["clause"]
+            if c:
+                if c not in crit:
+                    errs.append("%s: %r is not in the criterion set" % (bucket, c))
+                if c in bucket_clauses:
+                    errs.append("clause %r appears in both %s and %s" % (c, bucket_clauses[c], bucket))
+                else:
+                    bucket_clauses[c] = bucket
+            if entry["evidence"]:
+                _ev_texts("%s %s" % (bucket, c or "no clause"), entry["evidence"], inputs, given, errs, seen_ev)
+    _check_polish(verdict, errs)
+    passed_set = {p["clause"] for p in passed}
+    both = sorted(set(clauses) & passed_set)
     if both:
         errs.append("clauses both passed and refused: %s" % ", ".join(both))
+    overlap_ref = sorted(set(clauses) & set(bucket_clauses))
+    if overlap_ref:
+        errs.append("clauses both refused and classed otherwise: %s" % ", ".join(overlap_ref))
+    overlap_pass = sorted(passed_set & set(bucket_clauses))
+    if overlap_pass:
+        errs.append("clauses both passed and classed otherwise: %s" % ", ".join(overlap_pass))
     dup = sorted(c for c, n in clauses.items() if n > 1)
     if dup:
         errs.append("one record per clause; repeated: %s" % ", ".join(dup))
-    unjudged = sorted(set(crit) - set(clauses) - {p["clause"] for p in passed})
+    unjudged = sorted(set(crit) - set(clauses) - passed_set - set(bucket_clauses))
     if unjudged:
         errs.append("coverage: clauses neither passed nor refused: %s" % ", ".join(unjudged))
     unread = sorted(set(inputs) - seen_ev - {str(r) for r in given.get("optional") or ()})

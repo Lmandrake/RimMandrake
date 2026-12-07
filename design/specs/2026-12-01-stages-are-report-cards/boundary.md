@@ -393,6 +393,20 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   well-formed refusals. The input-coverage error (given inputs in no evidence) names no refusal and becomes a form
   note (`form_notes`). The look still stops, as before, when another error names no refusal or no well-formed refusal
   is left.
+- **an-input-coverage-error-alone-becomes-a-form-note.**
+  After the one re-ask, when every refusal is well-formed and the only remaining contract error is
+  `coverage: given inputs in no passed or refused evidence`, the look seals with those refusals and records the
+  coverage line in `form_notes` instead of stopping on a malformed verdict. (ExplosiveKnockback blind look,
+  2026-12-06 21:13Z.)
+- **a-look-classes-missing-inputs-later-stage-flawed-bars-and-polish.**
+  A look verdict distinguishes `COULD NOT LOOK` (missing room input or unbuildable check: the program copies missing
+  non-forbidden commit files into the room once and asks again; if unrepairable, seals `COULD NOT LOOK` with
+  `starts_fix=False` and counts no refusal), `LATER STAGE` (bar needs a later stage such as live game or walk: handed
+  off as owed work, never holds an offline card open, starts no fix), `BAR FLAWED` (bar criterion itself is flawed:
+  routes to criteria repair via the neutral fixer, never starts a mod or check fixer), and `POLISH` (appends one line
+  per item to `design/concepts/<Mod>/version/polish.md`, never holds up a bar), beside `REFUSE` for real mod or check
+  faults. The judge loop starts a fix step only for `REFUSE`. (Conductor reading of 28 sealed looks across four mods,
+  2026-12-06 6:45 PM PST: 24 REFUSE, 0 polish lines.)
 - **a-cited-folder-is-read-as-the-given-files-in-it.**
   Before the contract check, a refusal or pass that cites a folder holding given inputs cites those inputs instead
   (`evidence_repaired` on the look record names each folder and its count); a cited path that holds no given input is

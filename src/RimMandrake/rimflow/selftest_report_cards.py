@@ -1889,6 +1889,115 @@ def t_a_cited_folder_is_read_as_the_given_files_in_it():
                  res.get("form_notes")))
 
 
+def t_an_input_coverage_error_alone_becomes_a_form_note():
+    """ExplosiveKnockback blind look 2026-12-06 21:13Z stopped on `coverage: given inputs in no passed or refused
+    evidence` alone after re-ask even though every refusal was well-formed."""
+    root, sha, tt = _make_mod_repo()
+    crit = {"B1": "B1: works cleanly"}
+
+    def runner(packet, launch, attempt, retry_errors):
+        return {"verdict_obj": _valid_refusal(sha), "usage": {"input_tokens": 100, "output_tokens": 10}}
+
+    res = JB.run_look(
+        root, {"mod": MOD, "kind": "code_fix", "sha": sha}, tempfile.mkdtemp(dir=_TMP), ["B1"],
+        "roles/code_review.md", crit, runner, test_table=tt,
+        given_builder=lambda pkt: {"sha": sha, "criteria": crit, "root": pkt["room"],
+                                   "inputs": {"src/RimMandrake/TestMod/Kernel.cs": None,
+                                              "src/RimMandrake/TestMod/Uncited.cs": "extra context file"}})
+    return ok(res.get("verdict") == "REFUSE" and len(res.get("refusals") or []) == 1
+              and not (res.get("refusals_set_aside") or [])
+              and any("coverage: given inputs" in n for n in (res.get("form_notes") or [])),
+              "an-input-coverage-error-alone-becomes-a-form-note: verdict=%s refs=%d notes=%s"
+              % (res.get("verdict"), len(res.get("refusals") or []), res.get("form_notes")))
+
+
+def t_a_look_classes_missing_inputs_later_stage_flawed_bars_and_polish():
+    """RIMMANDRAKE_FIX_LOOK_JUDGE_REFUSES_FOR_MISSING_INPUTS_AND_LATER_STAGE: look verdicts distinguish COULD NOT LOOK
+    (with one-shot room repair for commit files, refusing forbidden paths), LATER STAGE (owed work, never holds offline
+    card), BAR FLAWED (criteria repair via neutral fixer), and POLISH (one line on version/polish.md) beside REFUSE."""
+    root, sha, tt = _make_mod_repo()
+    # Add a shared helper outside the mod folder to the commit for room repair testing
+    helper_rel = "src/RimMandrake/_Shared/Extra.cs"
+    helper_abs = os.path.join(root, helper_rel)
+    os.makedirs(os.path.dirname(helper_abs), exist_ok=True)
+    with open(helper_abs, "w", encoding="utf-8") as fh:
+        fh.write("public static class Extra { public static int V => 1; }\n")
+    subprocess.run(["git", "-C", root, "add", helper_rel], check=True, capture_output=True)
+    subprocess.run(["git", "-C", root, "commit", "-q", "-m", "add shared helper"], check=True, capture_output=True)
+    sha = subprocess.run(["git", "-C", root, "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
+
+    # 1. COULD NOT LOOK -> repairs room once from commit and re-asks
+    crit = {"B1": "B1: works cleanly"}
+    calls = []
+
+    def repair_runner(packet, launch, attempt, retry_errors):
+        calls.append(len(packet["files"]))
+        if not os.path.isfile(os.path.join(packet["room"], helper_rel)):
+            return {"verdict_obj": {"verdict": "COULD NOT LOOK", "passed": [], "refusals": [],
+                                    "could_not_look": [{"clause": "B1", "missing": [helper_rel],
+                                                        "why": "FileNotFoundError: Extra.cs absent"}]},
+                    "usage": {"input_tokens": 50, "output_tokens": 10}}
+        return {"verdict_obj": {"verdict": "PASS", "passed": [{"clause": "B1", "evidence": [helper_rel]}],
+                                "refusals": []},
+                "usage": {"input_tokens": 50, "output_tokens": 10}}
+
+    rep_res = JB.run_look(root, {"mod": MOD, "kind": "blind_round", "sha": sha},
+                          tempfile.mkdtemp(dir=_TMP), ["B1"], "judge.md", crit, repair_runner, test_table=tt)
+    repaired_ok = (len(calls) == 2 and rep_res.get("verdict") == "PASS"
+                   and helper_rel in (rep_res.get("repaired_room_files") or []))
+
+    # 2. LATER STAGE -> seals LATER STAGE, starts_fix=False, card_looks_complete reads met
+    later_res = JB.run_look(
+        root, {"mod": MOD, "kind": "blind_round", "sha": sha}, tempfile.mkdtemp(dir=_TMP), ["B1"], "judge.md", crit,
+        lambda **kw: {"verdict_obj": {"verdict": "LATER STAGE", "passed": [], "refusals": [],
+                                      "later_stage": [{"clause": "B1", "stage": "in_game",
+                                                       "why": "Needs live game scene"}]},
+                      "usage": {"input_tokens": 50, "output_tokens": 10}},
+        test_table=tt,
+    )
+    later_ok = (later_res.get("verdict") == "LATER STAGE" and later_res.get("starts_fix") is False
+                and JB.card_looks_complete(["B1"], [later_res], sha, kind="blind_round")[0])
+
+    # 3. BAR FLAWED -> seals BAR FLAWED, loop routes to neutral_fixer_fn and starts 0 mod fixers
+    flawed_res = JB.run_look(
+        root, {"mod": MOD, "kind": "blind_round", "sha": sha}, tempfile.mkdtemp(dir=_TMP), ["B1"], "judge.md",
+        {"B1": "B1"},
+        lambda **kw: {"verdict_obj": {"verdict": "BAR FLAWED", "passed": [], "refusals": [],
+                                      "bar_flawed": [{"clause": "B1", "criterion_verdict": "flawed",
+                                                      "why": "Bar text is only its id"}]},
+                      "usage": {"input_tokens": 50, "output_tokens": 10}},
+        test_table=tt,
+    )
+    nf_seen, fx_seen = [], []
+    loop_flawed = JB.run_judge_loop(
+        root, MOD, "blind_round", sha, ["B1"], tempfile.mkdtemp(dir=_TMP), "judge.md", {"B1": "B1"},
+        look_fn=lambda **kw: flawed_res,
+        mod_fixer_fn=lambda **kw: fx_seen.append(kw) or {},
+        neutral_fixer_fn=lambda li, ref, looks: nf_seen.append(li) or {"criterion_verdict": "flawed"},
+        fixer_clone=tempfile.mkdtemp(dir=_TMP),
+    )
+    flawed_ok = (flawed_res.get("verdict") == "BAR FLAWED" and flawed_res.get("starts_fix") is False
+                 and nf_seen == ["B1"] and not fx_seen and not loop_flawed.get("bar_refusals"))
+
+    # 4. POLISH -> appends one line to design/concepts/<Mod>/version/polish.md, starts no fix
+    polish_res = JB.run_look(
+        root, {"mod": MOD, "kind": "blind_round", "sha": sha}, tempfile.mkdtemp(dir=_TMP), ["B1"], "judge.md", crit,
+        lambda **kw: {"verdict_obj": {"verdict": "POLISH", "passed": [{"clause": "B1", "evidence": []}],
+                                      "refusals": [],
+                                      "polish": [{"clause": "B1", "file": "src/RimMandrake/TestMod/Kernel.cs",
+                                                  "what": "rename helper parameter for readability"}]},
+                      "usage": {"input_tokens": 50, "output_tokens": 10}},
+        test_table=tt,
+    )
+    ptxt = open(os.path.join(root, "design", "concepts", MOD, "version", "polish.md"), encoding="utf-8").read()
+    polish_ok = (polish_res.get("verdict") == "POLISH" and polish_res.get("starts_fix") is False
+                 and "rename helper parameter for readability" in ptxt)
+
+    return ok(repaired_ok and later_ok and flawed_ok and polish_ok,
+              "a-look-classes-missing-inputs-later-stage-flawed-bars-and-polish: repaired=%s later=%s flawed=%s polish=%s"
+              % (repaired_ok, later_ok, flawed_ok, polish_ok))
+
+
 def t_an_untested_briefs_refusal_starts_no_fix():
     root, sha, tt = _make_mod_repo()
     exchanged = []
@@ -4432,6 +4541,8 @@ def main(argv=None):
              t_the_verdict_is_sealed_before_any_exchange,
              t_a_refusal_is_a_record_of_the_refusal_contract,
              t_a_refusal_still_malformed_after_the_reask_is_set_aside,
+             t_an_input_coverage_error_alone_becomes_a_form_note,
+             t_a_look_classes_missing_inputs_later_stage_flawed_bars_and_polish,
              t_a_cited_folder_is_read_as_the_given_files_in_it,
              t_an_untested_briefs_refusal_starts_no_fix,
              t_a_verdict_names_what_it_judged,

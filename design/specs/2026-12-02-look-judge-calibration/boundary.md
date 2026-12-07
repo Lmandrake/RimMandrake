@@ -91,11 +91,12 @@ program runs both readings on the fixture, so they are true.
   reply with no JSON object stays malformed. The paid run of 2026-12-02 saw lane 1 write a sentence before its fenced
   rows, and both blind_round cases did not run.
 - **a-blind-round-look-judges-its-checks-before-the-live-pass.** `JUDGE_INSTRUCTIONS` says that a blind_round look
-  comes before the live pass, judges the checks of each bar, owes no live run, and passes a bar with no check to judge
-  in this look. Each blind_round packet carries `round_checks` (`judge_beside.round_checks`): for each bar of the
-  scope, the checks judged in this look (its `offline_decides`, else its deciders whose test proves offline) and the
-  checks of a later card. A live_game packet carries none. ExplosiveKnockback 0.3.0, 2026-12-06: 28 of the look's
-  72 refusals said the room held "only kernel and static checks, no recorded live run".
+  comes before the live pass, judges the checks of each bar, owes no live run, and classes a bar with no check to judge
+  in this look as `LATER STAGE` (`later_stage`, handed to that stage as owed work). Each blind_round packet carries
+  `round_checks` (`judge_beside.round_checks`): for each bar of the scope, the checks judged in this look (its
+  `offline_decides`, else its deciders whose test proves offline) and the checks of a later card. A live_game packet
+  carries none. ExplosiveKnockback 0.3.0, 2026-12-06: 28 of the look's 72 refusals said the room held "only kernel and
+  static checks, no recorded live run".
 - **the-judge-brief-names-each-word-the-contract-checks.** `JUDGE_INSTRUCTIONS` names each word that
   `refusal_contract.check` accepts in a refusal: the criterion_verdict words (`VERDICTS`), the smallest_fix costs
   (`COSTS`), attainable as yes or no, and the clause as the bar id. It says that a passed entry's clause is a bar id
