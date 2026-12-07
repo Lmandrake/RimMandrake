@@ -216,6 +216,9 @@ def _run_csharp_harness(dotnet: str, only: str | None) -> tuple[bool, str]:
         # the shipped Defs, staged beside the harness for the cases that read a shipped def (soot/pawn_soot_harms_nobody)
         shutil.rmtree(stage / "Defs", ignore_errors=True)
         shutil.copytree(HERE / "Defs", stage / "Defs")
+        # and the shipped Patches beside them (fire_sense/shipped_defs_and_thinktree_wiring reads the step-away patch there)
+        shutil.rmtree(stage / "Patches", ignore_errors=True)
+        shutil.copytree(HERE / "Patches", stage / "Patches")
         cmd = [dotnet, "run", "--project", csproj, "-c", "Release", "--", "--cases", cases_arg,
                "--defs", _wsl_to_win(stage / "Defs")]
         if only:

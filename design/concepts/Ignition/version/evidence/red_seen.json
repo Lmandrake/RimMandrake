@@ -26,17 +26,17 @@
   "test_blob": "852a1e9d0db6325b09c2cbdc90bc3760d7ec1b89"
  },
  "T_FIRE_SENSE_OFFLINE": {
-  "at": "2026-12-06T12:04:55Z",
+  "at": "2026-12-07T06:15:57Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only fire_sense",
   "file": "src/RimMandrake/Ignition/Source/SelfTest/FireSenseTests.cs",
   "last": "IGNITION_KERNELS (fire_sense): FAIL (4/5 passed, 1 failed)",
-  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_FireSenseKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_FireSenseKernel.cs\n@@ -68,7 +68,7 @@\n             WindSample wind,\n             bool lineClear = true)\n         {\n-            if (!lineClear || fireRoom != pawnRoom) return false;\n+            // PLANTED: wall and LOS no longer shield pawn\n             int dx = px - fx;\n             int dz = pz - fz;\n             int cheb = Math.Max(Math.Abs(dx), Math.Abs(dz));\n",
+  "patch": "--- a/src/RimMandrake/Ignition/Patches/RM_Ignition_StepAwayFromFire.xml\n+++ b/src/RimMandrake/Ignition/Patches/RM_Ignition_StepAwayFromFire.xml\n@@ -2,11 +2,5 @@\n <Patch>\n   <!-- Ignition 0.2.0 (bar fire_sense, moved from Pyrelands): a person steps off ground that fire has reached or is about\n        to reach on any map where fire burns (physical conditions, no biome). -->\n-  <Operation Class=\"PatchOperationInsert\">\n-    <xpath>Defs/ThinkTreeDef[defName=\"HumanlikeConstant\"]/thinkRoot/subNodes/li[@Class=\"ThinkNode_ConditionalCanDoConstantThinkTreeJobNow\"]/subNodes/li[@Class=\"JobGiver_FleePotentialExplosion\"]</xpath>\n-    <order>Append</order>\n-    <value>\n-      <li Class=\"RimMandrake.Ignition.JobGiver_RM_IgnitionStepAwayFromFire\" />\n-    </value>\n-  </Operation>\n+  <!-- removed: <li Class=\"RimMandrake.Ignition.JobGiver_RM_IgnitionStepAwayFromFire\" /> -->\n </Patch>\n",
   "patch_files": [
-   "src/RimMandrake/Ignition/Source/Kernel/RM_FireSenseKernel.cs"
+   "src/RimMandrake/Ignition/Patches/RM_Ignition_StepAwayFromFire.xml"
   ],
-  "patch_sha": "60f99c6204cbcbe1",
+  "patch_sha": "09669bd8e24b1147",
   "rc": 1,
-  "test_blob": "2097ec8d57921286b10a521df39cbeb72ab49bec"
+  "test_blob": "5d59f8d03eb96b2a9a7f44d931a71a1940a977aa"
  },
  "T_FIRE_START_MARK_OFFLINE": {
   "at": "2026-12-06T12:05:04Z",

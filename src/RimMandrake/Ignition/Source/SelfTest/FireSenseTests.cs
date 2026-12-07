@@ -13,6 +13,29 @@ namespace RimMandrake.Ignition.SelfTest
     {
         public static string DefsDir;
 
+        /// <summary>A step-away destination leads away from the fire: it is farther from every fire than the pawn is, and the
+        /// straight walk to it crosses no fire cell (judge look LOOK-Ignition-blind_round-1: a destination on the far side of
+        /// the fire, clear of it, passed).</summary>
+        private static bool LeadsAway(int px, int pz, Cell2 dest, IReadOnlyList<Cell2> fires, out string why)
+        {
+            foreach (Cell2 f in fires)
+            {
+                double from = Math.Sqrt((px - f.X) * (px - f.X) + (pz - f.Y) * (pz - f.Y));
+                double to = Math.Sqrt((dest.X - f.X) * (dest.X - f.X) + (dest.Y - f.Y) * (dest.Y - f.Y));
+                if (!(to > from)) { why = $"dest ({dest.X},{dest.Y}) is {to:F2} from the fire at ({f.X},{f.Y}), the pawn {from:F2}"; return false; }
+            }
+            int steps = 4 * Math.Max(Math.Abs(dest.X - px), Math.Abs(dest.Y - pz)) + 1;
+            for (int i = 1; i <= steps; i++)
+            {
+                double u = i / (double)steps;
+                int cx = (int)Math.Round(px + (dest.X - px) * u), cz = (int)Math.Round(pz + (dest.Y - pz) * u);
+                foreach (Cell2 f in fires)
+                    if (cx == f.X && cz == f.Y) { why = $"the walk to ({dest.X},{dest.Y}) crosses the fire at ({f.X},{f.Y})"; return false; }
+            }
+            why = $"dest ({dest.X},{dest.Y})";
+            return true;
+        }
+
         public static void Run(TestRunner t)
         {
             t.RunCase("fire_sense/step_away_gate_regimes_and_exemptions", () =>
@@ -88,6 +111,7 @@ namespace RimMandrake.Ignition.SelfTest
                     TestRunner.AssertTrue(okWalk, $"angle {deg}: walking dest found");
                     double dist = Math.Sqrt((dest.X - fx) * (dest.X - fx) + (dest.Y - fz) * (dest.Y - fz));
                     TestRunner.AssertTrue(dist >= RM_FireSenseKernel.SafeClear, $"angle {deg}: dest clear of fire ({dist:F2} >= {RM_FireSenseKernel.SafeClear})");
+                    TestRunner.AssertTrue(LeadsAway(20, 20, dest, fires, out string why), $"angle {deg}: the walk leads away from the fire ({why})");
 
                     bool okCrawl = RM_FireSenseKernel.PickStepAwayDest(20, 20, fires, true,
                         (x, z, clr) => Math.Sqrt((x - fx) * (x - fx) + (z - fz) * (z - fz)) >= clr,
@@ -95,6 +119,7 @@ namespace RimMandrake.Ignition.SelfTest
                     TestRunner.AssertTrue(okCrawl, $"angle {deg}: crawler dest found");
                     double cdist = Math.Sqrt((cdest.X - 20) * (cdest.X - 20) + (cdest.Y - 20) * (cdest.Y - 20));
                     TestRunner.AssertTrue(cdist <= 5.0, $"angle {deg}: crawler dest stays nearby ({cdist:F2} <= 5)");
+                    TestRunner.AssertTrue(LeadsAway(20, 20, cdest, fires, out string cwhy), $"angle {deg}: the crawl leads away from the fire ({cwhy})");
                     anglesTested++;
                     worstClearOk++;
                 }
@@ -104,6 +129,7 @@ namespace RimMandrake.Ignition.SelfTest
                     (x, z, clr) => z != 20 && Math.Sqrt((x - 19) * (x - 19) + (z - 20) * (z - 20)) >= clr,
                     out Cell2 fdest);
                 TestRunner.AssertTrue(flank && fdest.Y != 20, "blocked straight retreat fans out to flank");
+                TestRunner.AssertTrue(LeadsAway(20, 20, fdest, westFire, out string fwhy), $"the flank leads away from the fire ({fwhy})");
                 Console.WriteLine($"  fire_sense/pick_step_away_dest_all_directions_and_crawler: {anglesTested} angles + flank verified ({worstClearOk} clear)");
             });
 
@@ -158,13 +184,21 @@ namespace RimMandrake.Ignition.SelfTest
                     eat.SelectSingleNode("//li[@Class='JobGiver_GetFood']/minCategory")?.InnerText?.Trim(),
                     "eat-before-fire-duty fires at UrgentlyHungry");
 
+                // The step-away job giver runs only while the patch inserts it into HumanlikeConstant: the patch file must be
+                // there and its live operation (an XML comment is no operation) must insert the job giver (judge look
+                // LOOK-Ignition-blind_round-1: a missing file and a commented-out operation both passed the text search).
                 string patchPath = Path.Combine(modRoot, "Patches", "RM_Ignition_StepAwayFromFire.xml");
-                if (File.Exists(patchPath))
+                TestRunner.AssertTrue(File.Exists(patchPath), $"the step-away patch is shipped at {patchPath}");
+                var patch = new XmlDocument();
+                patch.Load(patchPath);
+                bool inserted = false;
+                foreach (XmlNode op in patch.SelectNodes("/Patch/Operation[@Class='PatchOperationInsert']"))
                 {
-                    string patchText = File.ReadAllText(patchPath);
-                    TestRunner.AssertTrue(patchText.Contains("JobGiver_RM_IgnitionStepAwayFromFire"),
-                        "HumanlikeConstant patch inserts JobGiver_RM_IgnitionStepAwayFromFire");
+                    string xpath = op.SelectSingleNode("xpath")?.InnerText ?? "";
+                    bool giver = op.SelectSingleNode("value/li[@Class='RimMandrake.Ignition.JobGiver_RM_IgnitionStepAwayFromFire']") != null;
+                    if (giver && xpath.Contains("ThinkTreeDef[defName=\"HumanlikeConstant\"]")) inserted = true;
                 }
+                TestRunner.AssertTrue(inserted, "a live PatchOperationInsert puts JobGiver_RM_IgnitionStepAwayFromFire into HumanlikeConstant");
                 Console.WriteLine("  fire_sense/shipped_defs_and_thinktree_wiring: JobDef, ThinkTreeDef, and Patch verified");
             });
         }
