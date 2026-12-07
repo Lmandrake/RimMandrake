@@ -205,12 +205,42 @@ def t_review_counterexamples():
     check.assertEqual(sim.starts, 1)
 
 
+def t_simulation_isolates_live_host_state():
+    import gemini_lane
+    import test_process
+    import whole_jobs
+
+    case = next(c for c in cases() if c["id"] == "gemini-sonnet-portfolio")
+    full_arch_lane = {"items": {f"LIVE_{i}": {"state": "sent", "kind": "gemini"} for i in range(6)}}
+
+    def fail_live_read(*_args, **_kwargs):
+        raise AssertionError("router_sim read live host state")
+
+    # Live list_dispatch state.json with full Archmagi Gemini slots must not block simulated Gemini routing.
+    with patch.object(S.CL, "saved_status", return_value=full_arch_lane):
+        sim = S.replay(case["events"], case.get("epoch", S.EPOCH))
+    for expected in case["expect"]:
+        check.assertIn(expected, sim.trace, sim.trace)
+
+    # Live repo whole_job_room.json, Augur snapshot, and SteveDesktop SSH room must never be read.
+    with patch.object(S.CL, "saved_status", side_effect=fail_live_read), \
+            patch.object(gemini_lane, "desktop_room", side_effect=fail_live_read), \
+            patch.object(S.R, "antigravity_reading", side_effect=fail_live_read), \
+            patch.object(S.R.AS, "read_codex", side_effect=fail_live_read), \
+            patch.object(test_process, "under_test", return_value=False), \
+            patch.object(whole_jobs, "read_room", side_effect=fail_live_read):
+        sim = S.replay(case["events"], case.get("epoch", S.EPOCH))
+    for expected in case["expect"]:
+        check.assertIn(expected, sim.trace, sim.trace)
+
+
 
 def main():
     tests = unittest.TestSuite(unittest.FunctionTestCase(fn) for fn in (
         t_history_checkpoints_use_real_decisions, t_event_arrival_and_pickup_are_distinct,
         t_quota_truth_and_observations_are_distinct, t_stop_checks_each_machine,
         t_adversarial_events_are_reproducible, t_planted_faults_turn_checks_red, t_review_counterexamples, t_recorded_account_passes_calibrate,
+        t_simulation_isolates_live_host_state,
     ))
     return not unittest.TextTestRunner(verbosity=2).run(tests).wasSuccessful()
 

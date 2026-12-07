@@ -146,7 +146,8 @@ class Simulation:
                    reset=AP.stamp(sample["week_resets_at"]), ok=measured, state=sample["source"],
                    burn_h=self.burn_rates.get("codex"))
         timed = dict(at=at, codex=row)
-        with patch.object(R, "object_file", return_value=timed):
+        with patch.object(R, "object_file", return_value=timed), \
+                patch.object(R.AS, "read_codex", return_value=None):
             return R.codex_reading(self.now)
 
     def facts(self, host):
@@ -197,9 +198,12 @@ class Simulation:
                     codex=dict(load=m.load, cores=m.cores, tools=m.codex, pool=m.codex and clones > 0))
 
     def snapshot(self, host=ARCH, item=None):
+        import gemini_lane
+        import whole_jobs
+
         frame, stale = self.facts(ARCH)
         errors = {}
-        accounts = R.account_rows(self.policy, frame, frame["rows"], frame["codex"], stale, self.now, errors)
+        accounts = R.account_rows(self.policy, frame, frame["rows"], frame["codex"], stale, self.now, errors, agy={})
         arch, steve = self.hosts[ARCH], self.hosts[STEVE]
         dispatch = dict(at=self.now, machines={name: self.host_facts(name) for name in self.hosts},
                         items={})
@@ -207,10 +211,16 @@ class Simulation:
         load = R.PR.value(arch.load) if arch.up and arch.load is not None else R.PR.could_not_look("load unavailable")
         remote = R.PR.value(notice) if steve.up else R.PR.could_not_look("SteveDesktop unreachable")
         gemini = R.PR.value("agy") if arch.up and arch.gemini else R.PR.empty()
+        lane = {"items": {iid: {"state": "sent", "kind": "gemini", "host": None if a.host == ARCH else a.host}
+                          for iid, a in self.attempts.items() if a.state in LIVE and a.provider == "Gemini"}}
+        steve_room = ({"load": steve.load, "cores": steve.cores, "why": None}
+                      if steve.up and steve.gemini else {"why": "Gemini CLI or sign-in marker is missing"})
         with patch.object(LD, "load_now", return_value=load), \
                 patch.object(R, "object_file", return_value=remote), \
                 patch.object(R, "gemini_account", return_value=gemini), \
-                patch.object(R.CL, "saved_status", return_value={"items": {}}):  # not the live lane's Gemini slots
+                patch.object(R.CL, "saved_status", return_value=lane), \
+                patch.object(gemini_lane, "desktop_room", return_value={"why": "Work Desktop not simulated"}), \
+                patch.object(whole_jobs, "read_room", return_value=steve_room):
             machines = R.machines_of(dispatch, self.cfg, frame if arch.up else None, self.policy, self.now, errors)
         candidates, items, waits = {}, {}, []
         for iid, ticket in sorted(self.tickets.items(), key=lambda pair: (pair[1]["priority"], pair[1]["filed"], pair[0])):
