@@ -3781,3 +3781,18 @@ Outcome: CLEAN
 - what: Read all 29 unread pipeline files whole: `selftest_handoff_record_shape.py`, 6 boundary pages, `roles/builder.md`, 14 judge calibration JSONs, 5 registry JSONs, `alarm_routes.json`, and `handoff_routes.json`. All seven boundary checks passed with 100% coverage (`boundary_check.py`: 62/62, 7/7, 12/12, 27/27, 20/20, 6/6, 4/4). All 15 covering selftests and `tests_name_their_part.py check` (0 refused) passed. Verified all 14 calibration JSONs and 5 registry JSONs parse cleanly with existing paths. Marked all 29 files clean at `45d0d67edac`. `gemini_scan_census.py` reads `RESULT: 0 left of 2230 matched`.
 - landed: main (with this log entry and clean records)
 - machine: nothing
+
+
+## DEF_AUDIT Pyrelands   Mon Dec  7 02:56:26 PST 2026
+- files: 40 XML files under src/RimMandrake/Pyrelands/ (re-audited after `e7a2b7c715d`: edited `About/About.xml`)
+- result: AUDIT 0
+- what: Re-audited all 40 Pyrelands XML files against `src/` and RimWorld `Data/` after `e7a2b7c715d`. Found 0 faults across `animal-density`, `mayrequire-top-level`, `xpath-matches-nothing`, and `undeclared-defname`, and 0 could not look. `validate_patch.py` returned 0 errors on all 6 patch files and 32 def files. Verified `About/About.xml` lists `mandrake.rm.ignition` in `loadAfter` without circular dependencies. Branch `outside-review/DEF_AUDIT_Pyrelands` already holds the matching audit (`read: 40 XML files; findings: 0; could not look: 0`).
+- landed: main (with this log entry); branch `outside-review/DEF_AUDIT_Pyrelands` unchanged
+- machine: nothing
+
+## DEF_AUDIT Ignition   Mon Dec  7 02:56:26 PST 2026
+- files: 15 XML files under src/RimMandrake/Ignition/ (re-audited after `e7a2b7c715d`: edited `About/About.xml`)
+- result: AUDIT 0
+- what: Re-audited all 15 Ignition XML files against `src/` and RimWorld `Data/` after `e7a2b7c715d`. Found 0 faults across all four checks and 0 could not look. `validate_patch.py` returned 0 errors on `Patches/` and `Defs/`, and `Ignition/validation.py --static` passed (`0 findings`). Verified `About/About.xml` removed the circular `mandrake.rm.biomes` dependency. Branch `outside-review/DEF_AUDIT_Ignition` already holds the matching audit (`read: 15 XML files; findings: 0; could not look: 0`).
+- landed: main (with this log entry); branch `outside-review/DEF_AUDIT_Ignition` unchanged
+- machine: nothing
