@@ -379,6 +379,18 @@ def t_quiet_files_lists_the_quiet_scans_candidates(tmp):
           and doc.get("paused") is None and doc.get("files") == ["src/RimMandrake/M/old.cs"] and doc.get("total") == 2,
           "quiet-files returns quiet mod C# first and honors limit", (r.returncode, r.stdout, r.stderr))
 
+    CS.set_values({"ticket_lane.code_review_pause.on": True,
+                   "ticket_lane.code_review_pause.reason": "quiet-files regression"}, "selftest", p=str(db))
+    try:
+        r = run_door(["quiet-files", "1"], env)
+        paused = json.loads(r.stdout.decode("utf-8")) if r.returncode == 0 else None
+        check(r.returncode == 0 and isinstance(paused, dict) and paused.get("enabled") is True
+              and "quiet-files regression" in (paused.get("paused") or "")
+              and paused.get("files") == [] and paused.get("total") == 0,
+              "quiet-files returns no candidates during a code review pause", (r.returncode, r.stdout, r.stderr))
+    finally:
+        CS.set_values({"ticket_lane.code_review_pause.on": False}, "selftest", p=str(db))
+
     CS.set_values({"quiet_scan.enabled": False}, "selftest", p=str(db))
     r = run_door(["quiet-files"], env)
     doc_off = json.loads(r.stdout.decode("utf-8")) if r.returncode == 0 else None

@@ -13,6 +13,7 @@ import shutil
 import sys
 import tempfile
 from pathlib import Path
+from unittest import mock
 
 os.environ.setdefault("RM_UNDER_SELFTEST", "1")
 HERE = Path(__file__).resolve().parent
@@ -23,6 +24,32 @@ for _p in (str(RIMFLOW), str(UTILS)):
         sys.path.insert(0, _p)
 
 
+def check_applied_tick_yields(sqs):
+    import control
+    import gemini_lane
+    import pipeline_pause
+    import scratch_clone
+
+    scan = sqs.QS
+    launch = mock.Mock(return_value=(0, "DETACHED rm-local", "rm-local"))
+    with (
+        sqs.own_state(),
+        mock.patch.object(control, "blocked", return_value=None),
+        mock.patch.object(pipeline_pause, "blocks", return_value=None),
+        mock.patch.object(scan, "_mod_reading", return_value={"at": sqs.NOW, "mods": {}}),
+        mock.patch.object(scan, "_live_records", return_value=[]),
+        mock.patch.object(scratch_clone, "pool_admit", return_value=None),
+        mock.patch.object(scan, "git"),
+        mock.patch.object(scan, "gather_files", return_value=sqs.files_facts()),
+        mock.patch.object(scan, "pause_facts", return_value={"review": None, "game_paused": {}, "blind": None}),
+        mock.patch.object(gemini_lane, "desktop_room", return_value={"load": 1.0, "cores": 16, "why": None}),
+        mock.patch.object(gemini_lane, "advice", return_value={"state": "OK", "why": "agy has 80% left"}),
+    ):
+        result = scan.tick(sqs.CFG, True, {"account": lambda: (True, ""), "launch": launch}, sqs.NOW)
+    sqs.eq(result["decision"], "work_desktop", "applied tick with a ready Work Desktop")
+    launch.assert_not_called()
+
+
 def main():
     import selftest_quiet_scan as SQS
     import selftest_work_desktop_door as SWD
@@ -31,6 +58,7 @@ def main():
     SQS.t_the_run_names_no_model_and_knows_the_method()
     print("PASS quiet_scan names no model")
     SQS.t_work_desktop_door_gets_the_file_list_and_archmagi_yields_to_it()
+    check_applied_tick_yields(SQS)
     print("PASS quiet_scan door_files_doc and Work Desktop yield")
 
     tmp = Path(tempfile.mkdtemp(prefix="accept_quiet_door_"))

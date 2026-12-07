@@ -216,6 +216,11 @@ def t_a_picked_file_ends_clean_flagged_or_with_a_noted_reason():
     assert rc == 2 and "./publish" in said, (rc, said)
     rc, said = QS.end(p, "u1", "flagged", None, root, NOW, look=look)
     assert rc == 2 and "is not FLAGGED" in said, (rc, said)
+    st["flag"] = True
+    rc, said = QS.end(p, "u1", "flagged", None, root, NOW, look=look)
+    assert rc == 2 and "./publish" in said, (rc, said)
+    eq(QS.ends(), [], "an unlanded flag records no outcome")
+    st["flag"] = False
     rc, said = QS.end(p, "u1", "noted", "  ", root, NOW, look=look)
     assert rc == 2 and "--reason" in said, (rc, said)
     rc, said = QS.end(p, "u1", "gone", None, root, NOW, look=look)
