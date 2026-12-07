@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "a6389c2d45a6ec8f490d0bcb456f200f3f917f85c2e6881f011e4ae4f060db2a",
+  "body_sha256": "421c7d4810987058f7a54e4d892046df82e4b2992efec5af86cf8359c3d47d48",
   "reducer": 1,
   "shards": {
    "BACKFILL": 905362,
@@ -53,7 +53,7 @@
    "HOLDER.run-1795915597": 1023,
    "HOLDER.run-1795916658": 11214,
    "HOLDER.run-1795954221": 3372,
-   "HOLDER.run-1796630038": 5645,
+   "HOLDER.run-1796630038": 9619,
    "JUDGE.judge-1794833810": 53964,
    "JUDGE.judge-1794849236": 35843,
    "JUDGE.judge-1795134433": 11686,
@@ -1457,10 +1457,10 @@
   },
   "checkpoint": {
    "by": "HOLDER.run-1796630038",
-   "done": "visit 1 cont. 2: 6 scenes repaired+planted PASS; moat_walkers PASS; scene.py accept fix e790d1b462 so ladder and tank-port PASS; 5 scenes planted PASS (653e332439); 5 no-map proofs unrepaired, owner RIMMANDRAKE_REBUILD_FLOWWORKS_LIVE_PROOFS_TO_READ_THE_MAP",
-   "next": "Stage the 0.2.0 walk save on flowworks_list, then WATER_ONE_SURFACE_LIVE, the other-tier checks and the exit block",
-   "ruled_out": "walk_switch loss is the film; moat_walkers not the swim grid; PSG loss is hose hold; accept failures were the 32,767-char line",
-   "ts": "2026-12-07T11:58:31Z"
+   "done": "visit 1 cont. 3: walk save staged clean (stager fixes ca482090ac 4721f2d984); pass re-run on the new load order and each declared tier; build_match 62 count; WATER_ONE_SURFACE repair 7826baf9fd+ce80672d76; 16 runs classed 643e28b435; exit_met false",
+   "next": "class the five MissingMethodException runs MOD FAILURE with mod_fix 895dafde23 rows; class the six Steve1 runs; carry the two hunts",
+   "ruled_out": "walk misses: camera, open menu, hidden HUD, god mode, async click (cause: faction dialogs); gate FAIL: canal film",
+   "ts": "2026-12-07T15:46:32Z"
   },
   "decisions": {
    "finding:CANAL_FRONT_FIX_WRONG_END_WETS_FIRST": {
@@ -1912,7 +1912,7 @@
     "ts": "2026-11-16T07:16:23Z"
    }
   },
-  "events": 2172,
+  "events": 2184,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -8158,7 +8158,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-07T11:58:31Z",
+   "last": "2026-12-07T15:46:32Z",
    "lease": "run-1796630038",
    "released": false,
    "token": 73
