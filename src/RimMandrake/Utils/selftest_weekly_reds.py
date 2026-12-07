@@ -16,7 +16,9 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from functools import partial
 from pathlib import Path
+from unittest import mock
 
 HERE = Path(__file__).resolve().parent
 FIXTURE_ROOT = HERE.parent / "rimflow/fixtures/settings"
@@ -182,6 +184,15 @@ try:
           OW.stale_for_close(next(iter(mon_groups.values())), [K.epoch("2026-11-02T10:00:00Z")]),
           next(iter(mon_groups.values())))
 
+    write_nightly(night_sec(W_NIGHT_MON, []), W_NIGHT_MON,
+                  [(B, "PASS", []), (C, "UNMEASURED", ["nightly deadline ended the check"])])
+    deferred = K.measure(OPEN, W_NOW_MON, with_cop=True)
+    deferred_groups = deferred["cop"]["groups"]
+    check("1e3: a newer nightly UNMEASURED preserves the active weekly red's failure signature",
+          len(deferred_groups) == 1 and deferred_groups[0]["tests"] == [C]
+          and deferred_groups[0]["sig"] == W_ERR2[1] and deferred_groups[0]["seen_at"] == W_SUN,
+          deferred_groups)
+
     # Age rule: day +5 (<= MAX_WEEKLY_AGE_H) still routes and goes overdue; day +9 (> MAX_WEEKLY_AGE_H) ages out without blinding nightly
     W_NIGHT_D5 = "2026-11-06T11:00:00Z"
     W_NOW_D5 = K.epoch("2026-11-06T14:00:00Z")
@@ -266,13 +277,17 @@ subprocess.run(G + ["-C", str(origin), "add", "f.txt"], check=True)
 subprocess.run(G + ["-C", str(origin), "commit", "-q", "-m", "init"], check=True)
 clean_clone = TMP / "nightly_clone"
 seen = {}
-try:
-    rc = NS.run(str(TMP), clone=str(clean_clone), origin=str(origin), remainder=True,
-                runner=lambda argv, **kw: (seen.update(argv=argv, **kw), subprocess.CompletedProcess(argv, 0))[1])
-except TypeError as e:
-    rc = -1
-    seen = {"error": str(e)}
-check("2b: nightly_scope.run(..., remainder=True) runs run_selftests --nightly --remainder inside the clean clone",
+
+
+def capture_runner(argv, **kwargs):
+    seen.update(argv=argv, **kwargs)
+    return subprocess.CompletedProcess(argv, 0)
+
+
+run_with_fixture = partial(NS.run, str(TMP), clone=str(clean_clone), origin=str(origin), runner=capture_runner)
+with mock.patch.object(NS, "run", run_with_fixture):
+    rc = NS.main(["run", "--remainder"])
+check("2b: nightly_scope.py run --remainder runs run_selftests --nightly --remainder inside the clean clone",
       rc == 0 and seen.get("cwd") == str(clean_clone)
       and seen.get("argv", [])[1:] == [str(clean_clone / "src/RimMandrake/Utils/run_selftests.py"), "--nightly", "--remainder"],
       (rc, seen))

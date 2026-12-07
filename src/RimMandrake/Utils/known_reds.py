@@ -427,14 +427,10 @@ def measure(open_ids, now, with_cop=False):
             merged_det = dict(ndet)
             if wdet is not None:
                 w = ws[-1]
-                if w["t"] > ns[-1]["t"]:
-                    for t in weekly_reds:
-                        if t in wdet:
-                            merged_det[t] = wdet[t]
-                else:
-                    for t in weekly_reds:
-                        if t not in merged_det and t in wdet:
-                            merged_det[t] = wdet[t]
+                for t in weekly_reds & wdet.keys():
+                    # Only a nightly red can replace a weekly failure signature.
+                    if w["t"] > ns[-1]["t"] or t not in ns[-1]["reds"] or t not in ndet:
+                        merged_det[t] = wdet[t]
         c = cop(v, ns, merged_det, now, red_deadline_h(), extra_passes=ws if ws else None)
         c["detail_read"] = det_ok
         v["cop"] = c
