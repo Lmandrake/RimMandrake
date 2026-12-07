@@ -140,6 +140,9 @@ def t_ordinary_stop_matches_parent():
 
 
 def t_frames_stopped(d):
+    for phase in ("save", "longEvent"):
+        write(d, dict(HB, paused=True, phase=phase, mainBeatMono=3500, silentS=100))
+        read(d, "could_not_look", "a %s stall needs other evidence, not frames_stopped" % phase)
     hb = dict(HB, paused=True, mainBeatMono=3500, silentS=100)
     write(d, hb)
     first = read(d, "frames_stopped", "a fresh writer sees stopped frames despite the last pause flag")
@@ -210,7 +213,17 @@ def t_frame_exceptions(d):
 
 def t_stuck_load(d):
     write(d, dict(HB, scene="loading", sceneSinceMono=3550))
-    read(d, "loading", "a recent load can still finish")
+    loading = read(d, "loading", "a recent load can still finish")
+    write(d, dict(HB, scene="loading", sceneSinceMono=3550, hbSeq=43, watchdogMono=3610, mainBeatMono=3609))
+    loading_next = read(d, "loading", "a recent load still in progress")
+    out = io.StringIO()
+    with patch.object(W, "read", side_effect=[loading, loading_next]) as sample, \
+         patch.object(W.time, "sleep"), patch.object(W.time, "monotonic", side_effect=[0, 10]), \
+         patch.object(GI, "_exe", return_value="taskkill.exe"), patch.object(GI, "_run") as kill, \
+         contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+        assert GI.main(["stop", "--broken", "--instance", "ArchBig"]) == 3, out.getvalue()
+    assert sample.call_count == 1, "an ordinary load must be refused before stop confirmation"
+    kill.assert_not_called()
     write(d, dict(HB, scene="loading", sceneSinceMono=2950))
     first = read(d, "stuck_load", "frames advance but map initialization has not ended")
     write(d, dict(HB, scene="loading", sceneSinceMono=2950, hbSeq=44, watchdogMono=3610, mainBeatMono=3609))
@@ -329,6 +342,14 @@ def t_could_not_look(d):
          contextlib.redirect_stdout(out):
         assert W.main(["ArchBig"]) == 0
     assert json.loads(out.getvalue())["state"] == "ticking", out.getvalue()
+    blind = W.Reading("could_not_look", "no heartbeat")
+    out = io.StringIO()
+    with patch.object(W, "read", return_value=blind) as sample, \
+         patch.object(GI, "_exe", return_value="taskkill.exe"), patch.object(GI, "_run") as kill, \
+         contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+        rc = GI.main(["stop", "--broken", "--instance", "ArchBig"])
+    assert rc == 2 and sample.call_count == 1 and "BLIND:" in out.getvalue(), out.getvalue()
+    kill.assert_not_called()
     t_blind_admission_records_once(d)
 
 
