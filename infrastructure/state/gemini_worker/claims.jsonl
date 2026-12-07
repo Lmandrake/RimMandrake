@@ -163,3 +163,4 @@
 {"claim_id": "gw-e7f26f89066c", "event": "take", "machine": "MT-515497", "ticket": "OPS_SCRATCH_DIRT_MEASURE_AT_END_YOGQ", "time": "2026-12-07T11:46:43Z"}
 {"claim_id": "gw-32fae940612f", "event": "take", "machine": "MT-515497", "ticket": "OPS_SCRATCH_OUTSIDE_CAP_DRAIN_CLCI_TBVP", "time": "2026-12-07T11:49:44Z"}
 {"claim_id": "gw-c468aba0f996", "event": "take", "machine": "MT-515497", "ticket": "RIMMANDRAKE_FIX_JUDGE_FIX_LEAVES_BUILD_STATE_STALE_REPAIR_RUN_EACH_TIME", "time": "2026-12-07T12:03:29Z"}
+{"claim_id": "gw-b1d30d15629f", "event": "take", "machine": "MT-515497", "ticket": "RIMMANDRAKE_ROUTE_TICK_STEWARD_REPAIR_ROUTE_RUNS_TO_GEMINI", "time": "2026-12-07T12:15:43Z"}
