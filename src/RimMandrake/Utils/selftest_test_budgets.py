@@ -670,16 +670,16 @@ def runner_fixture():
     for d in (work,):
         git(d, "config", "user.email", "t@t"), git(d, "config", "user.name", "t")
     git(work, "checkout", "-q", "-b", "main")
-    write(os.path.join(work, "src/tool.py"), "v1\n", 0o755)
-    write(os.path.join(work, "src/old.py"), "old\n")
+    write(os.path.join(work, "src/RimMandrake/Utils/tool.py"), "v1\n", 0o755)
+    write(os.path.join(work, "src/RimMandrake/Utils/old.py"), "old\n")
     write(os.path.join(work, "infrastructure/state/data.txt"), "d1\n")
     git(work, "add", "-A"), git(work, "commit", "-qm", "v1"), git(work, "push", "-q", "origin", "main")
     v1 = git(work, "rev-parse", "HEAD")
     subprocess.run(["git", "clone", "-q", origin, runner], check=True, capture_output=True)
     git(runner, "config", "user.email", "t@t"), git(runner, "config", "user.name", "t")
-    write(os.path.join(work, "src/tool.py"), "v2\n", 0o755)
-    os.remove(os.path.join(work, "src/old.py"))
-    write(os.path.join(work, "src/new.py"), "new\n")
+    write(os.path.join(work, "src/RimMandrake/Utils/tool.py"), "v2\n", 0o755)
+    os.remove(os.path.join(work, "src/RimMandrake/Utils/old.py"))
+    write(os.path.join(work, "src/RimMandrake/Utils/new.py"), "new\n")
     write(os.path.join(work, "infrastructure/state/data.txt"), "d2\n")
     git(work, "add", "-A"), git(work, "commit", "-qm", "v2"), git(work, "push", "-q", "origin", "main")
     return origin, work, runner, v1
@@ -697,24 +697,24 @@ def t_runner_clone_runs_verified_code():
     git(runner, "pull", "-q", "--ff-only", "origin", "main")
     n, why = quiet(VP.lay, runner, ROOT)[0]
     ok(why is None and n == 2, "two code paths overlaid (changed and deleted): %s %s" % (n, why))
-    ok(read(os.path.join(runner, "src/tool.py")) == "v1\n", "the changed code holds the pointer's bytes")
-    ok(os.access(os.path.join(runner, "src/tool.py"), os.X_OK), "the pointer's mode is kept")
-    ok(read(os.path.join(runner, "src/old.py")) == "old\n", "code HEAD deleted is written back")
+    ok(read(os.path.join(runner, "src/RimMandrake/Utils/tool.py")) == "v1\n", "the changed code holds the pointer's bytes")
+    ok(os.access(os.path.join(runner, "src/RimMandrake/Utils/tool.py"), os.X_OK), "the pointer's mode is kept")
+    ok(read(os.path.join(runner, "src/RimMandrake/Utils/old.py")) == "old\n", "code HEAD deleted is written back")
     ok(read(os.path.join(runner, "infrastructure/state/data.txt")) == "d2\n", "data stays the newest")
-    ok(os.path.isfile(os.path.join(runner, "src/new.py")), "code the pointer lacks stays (nothing imports it there)")
+    ok(os.path.isfile(os.path.join(runner, "src/RimMandrake/Utils/new.py")), "code the pointer lacks stays (nothing imports it there)")
     import ops_clocks
     ok(ops_clocks.deploy_dirty(runner) == [], "the overlay is not a local edit of the deploy: %s" % ops_clocks.deploy_dirty(runner))
-    write(os.path.join(runner, "src/new.py"), "hand\n")
+    write(os.path.join(runner, "src/RimMandrake/Utils/new.py"), "hand\n")
     ok(len(ops_clocks.deploy_dirty(runner)) == 1, "a hand edit beside the overlay is still a local edit")
-    git(runner, "checkout", "-q", "--", "src/new.py")
+    git(runner, "checkout", "-q", "--", "src/RimMandrake/Utils/new.py")
     kept = quiet(VP.give_back, runner)[0]
-    ok(kept == [] and read(os.path.join(runner, "src/tool.py")) == "v2\n" and not os.path.exists(
-        os.path.join(runner, "src/old.py")), "give_back returns HEAD's bytes")
+    ok(kept == [] and read(os.path.join(runner, "src/RimMandrake/Utils/tool.py")) == "v2\n" and not os.path.exists(
+        os.path.join(runner, "src/RimMandrake/Utils/old.py")), "give_back returns HEAD's bytes")
     ok(git(runner, "status", "--porcelain") == "", "after give_back the clone is clean: %r" % git(runner, "status", "--porcelain"))
     quiet(VP.lay, runner, ROOT)
-    write(os.path.join(runner, "src/tool.py"), "hand\n")
+    write(os.path.join(runner, "src/RimMandrake/Utils/tool.py"), "hand\n")
     kept = quiet(VP.give_back, runner)[0]
-    ok(kept == ["src/tool.py"] and read(os.path.join(runner, "src/tool.py")) == "hand\n",
+    ok(kept == ["src/RimMandrake/Utils/tool.py"] and read(os.path.join(runner, "src/RimMandrake/Utils/tool.py")) == "hand\n",
        "a hand edit is never overwritten: %s" % kept)
 
 
@@ -775,37 +775,37 @@ def t_runner_clone_parks_a_hand_path():
         git(work, "add", "-A"), git(work, "commit", "-qm", msg), git(work, "push", "-q", "origin", "main")
         return git(work, "rev-parse", "HEAD")
 
-    VP.write(land({"src/a.py": "def landing():\n    return 1\n", "src/b.py": "from a import landing\n"}, "a and b"), ROOT)
+    VP.write(land({"src/RimMandrake/Utils/a.py": "def landing():\n    return 1\n", "src/RimMandrake/Utils/b.py": "from a import landing\n"}, "a and b"), ROOT)
     rc, out = quiet(seat_sync.main, ["--repo", runner])
     ok(rc == 0, "the runner syncs to the commit that adds landing: %s" % out[-300:])
     foreign = "def other():\n    return 0\n"
-    write(os.path.join(runner, "src/a.py"), foreign)          # a hand: bytes of no commit, without landing
+    write(os.path.join(runner, "src/RimMandrake/Utils/a.py"), foreign)          # a hand: bytes of no commit, without landing
     VP.write(land({"infrastructure/state/data.txt": "d3\n"}, "data only"), ROOT)
     rc, out = quiet(seat_sync.main, ["--repo", runner])
     ok(rc == 0, "a sync over a hand path passes: %s" % out[-300:])
-    r = subprocess.run([sys.executable, "-I", "-c", "import sys; sys.path.insert(0, 'src'); import b"], cwd=runner,
+    r = subprocess.run([sys.executable, "-I", "-c", "import sys; sys.path.insert(0, 'src/RimMandrake/Utils'); import b"], cwd=runner,
                        capture_output=True, text=True, timeout=60)  # budget: danger=a hung import holds the selftest; longest=0.1 s; 600x
     ok(r.returncode == 0, "the runner runs one commit's code (import b): %s" % r.stderr[-300:])
-    ok(_parked(runner, "src/a.py") == [foreign], "the hand's bytes are parked, not lost: %s" % _parked(runner, "src/a.py"))
-    ok("parked" in out and "src/a.py" in out, "the sync says what it parked: %s" % out[-400:])
+    ok(_parked(runner, "src/RimMandrake/Utils/a.py") == [foreign], "the hand's bytes are parked, not lost: %s" % _parked(runner, "src/RimMandrake/Utils/a.py"))
+    ok("parked" in out and "src/RimMandrake/Utils/a.py" in out, "the sync says what it parked: %s" % out[-400:])
     rec, _ = VP._read_json(os.path.join(ROOT, VP.RUNNERS_REL))
-    ok(any("src/a.py" in (v.get("parked") or []) for v in rec.values()), "runners.json names the parked path: %s" % rec)
+    ok(any("src/RimMandrake/Utils/a.py" in (v.get("parked") or []) for v in rec.values()), "runners.json names the parked path: %s" % rec)
     # a hand on a path that the overlay holds: the pointer's bytes come back, the hand's are parked
     VP.write(git(work, "rev-parse", "HEAD"), ROOT)
-    land({"src/a.py": "def landing():\n    return 2\n"}, "a v2")
+    land({"src/RimMandrake/Utils/a.py": "def landing():\n    return 2\n"}, "a v2")
     rc, out = quiet(seat_sync.main, ["--repo", runner])
-    ok(rc == 0 and read(os.path.join(runner, "src/a.py")) == "def landing():\n    return 1\n",
+    ok(rc == 0 and read(os.path.join(runner, "src/RimMandrake/Utils/a.py")) == "def landing():\n    return 1\n",
        "the overlay holds a.py at the pointer's bytes: %s" % out[-300:])
-    write(os.path.join(runner, "src/a.py"), "hand\n")
+    write(os.path.join(runner, "src/RimMandrake/Utils/a.py"), "hand\n")
     rc, out = quiet(seat_sync.main, ["--repo", runner])
-    ok(rc == 0 and read(os.path.join(runner, "src/a.py")) == "def landing():\n    return 1\n",
-       "a hand on a held path gives way to the pointer's bytes: %r %s" % (read(os.path.join(runner, "src/a.py")), out[-300:]))
-    ok("hand\n" in _parked(runner, "src/a.py"), "the held path's hand bytes are parked: %s" % _parked(runner, "src/a.py"))
-    ok(git(runner, "status", "--porcelain", "--", "src/b.py") == "", "a path with no hand is not touched")
+    ok(rc == 0 and read(os.path.join(runner, "src/RimMandrake/Utils/a.py")) == "def landing():\n    return 1\n",
+       "a hand on a held path gives way to the pointer's bytes: %r %s" % (read(os.path.join(runner, "src/RimMandrake/Utils/a.py")), out[-300:]))
+    ok("hand\n" in _parked(runner, "src/RimMandrake/Utils/a.py"), "the held path's hand bytes are parked: %s" % _parked(runner, "src/RimMandrake/Utils/a.py"))
+    ok(git(runner, "status", "--porcelain", "--", "src/RimMandrake/Utils/b.py") == "", "a path with no hand is not touched")
     # a dry run writes nothing
-    write(os.path.join(runner, "src/b.py"), "hand\n")
+    write(os.path.join(runner, "src/RimMandrake/Utils/b.py"), "hand\n")
     rc, out = quiet(seat_sync.main, ["--repo", runner, "--dry-run"])
-    ok(read(os.path.join(runner, "src/b.py")) == "hand\n", "a dry run parks nothing: %s" % out[-300:])
+    ok(read(os.path.join(runner, "src/RimMandrake/Utils/b.py")) == "hand\n", "a dry run parks nothing: %s" % out[-300:])
 
 
 def t_runner_clone_holds_rules_with_their_code():
@@ -842,26 +842,26 @@ def t_runner_sync_is_one_command():
     import seat_sync
     rc, out = quiet(seat_sync.main, ["--repo", runner])
     ok(rc == 0 and git(runner, "rev-parse", "HEAD") == git(work, "rev-parse", "HEAD"), "seat_sync moved the runner: %s" % out)
-    ok(read(os.path.join(runner, "src/tool.py")) == "v1\n", "seat_sync laid the overlay after the sync")
-    write(os.path.join(work, "src/tool.py"), "v3\n", 0o755)
+    ok(read(os.path.join(runner, "src/RimMandrake/Utils/tool.py")) == "v1\n", "seat_sync laid the overlay after the sync")
+    write(os.path.join(work, "src/RimMandrake/Utils/tool.py"), "v3\n", 0o755)
     write(os.path.join(work, "infrastructure/state/data.txt"), "d3\n")
     git(work, "commit", "-qam", "v3"), git(work, "push", "-q", "origin", "main")
     rc, out = quiet(seat_sync.main, ["--repo", runner])
     ok(rc == 0 and "SYNCED" in out, "a second sync passes over the overlay: %s" % out[-400:])
     ok(read(os.path.join(runner, "infrastructure/state/data.txt")) == "d3\n", "the data moved to v3")
-    ok(read(os.path.join(runner, "src/tool.py")) == "v1\n", "the code stays the pointer's")
+    ok(read(os.path.join(runner, "src/RimMandrake/Utils/tool.py")) == "v1\n", "the code stays the pointer's")
     rec, _ = VP._read_json(os.path.join(ROOT, VP.RUNNERS_REL))
     ok(any(v.get("ok") for v in rec.values()), "the sync is recorded for the guard: %s" % rec)
     VP.write("f" * 40, ROOT)  # This commit is absent from the fixture runner and its origin.
     rc, out = quiet(seat_sync.main, ["--repo", runner])
     ok(rc != 0, f"sync refuses an unavailable pointer with an existing overlay: {out}")
-    ok(read(os.path.join(runner, "src/tool.py")) == "v1\n" and read(os.path.join(runner, "src/old.py")) == "old\n",
+    ok(read(os.path.join(runner, "src/RimMandrake/Utils/tool.py")) == "v1\n" and read(os.path.join(runner, "src/RimMandrake/Utils/old.py")) == "old\n",
        "the refused sync preserves both held files")
     VP.write(git(work, "rev-parse", "HEAD"), ROOT)
     rc, out = quiet(seat_sync.main, ["--repo", runner])
     ok(rc == 0 and "IN SYNC" in out, f"a pointer-only advance syncs: {out}")
-    ok(read(os.path.join(runner, "src/tool.py")) == "v3\n", "the code advances with the pointer")
-    ok(not os.path.exists(os.path.join(runner, "src/old.py")), "a verified deletion takes effect")
+    ok(read(os.path.join(runner, "src/RimMandrake/Utils/tool.py")) == "v3\n", "the code advances with the pointer")
+    ok(not os.path.exists(os.path.join(runner, "src/RimMandrake/Utils/old.py")), "a verified deletion takes effect")
     ok(git(runner, "status", "--porcelain") == "", "retiring an overlay leaves HEAD's index and files in place")
 
 
@@ -870,8 +870,8 @@ def t_a_runner_read_never_sees_head_bytes_during_sync():
     _, work, runner, v1 = runner_fixture()
     VP.write(v1, ROOT)
     git(runner, "config", VP.MARK_KEY, "true")
-    tool = os.path.join(runner, "src/tool.py")
-    deleted = os.path.join(runner, "src/old.py")
+    tool = os.path.join(runner, "src/RimMandrake/Utils/tool.py")
+    deleted = os.path.join(runner, "src/RimMandrake/Utils/old.py")
     import seat_sync
     run = seat_sync.Git.run
     bad_reads = []
@@ -889,8 +889,8 @@ def t_a_runner_read_never_sees_head_bytes_during_sync():
             rc, out = quiet(seat_sync.main, ["--repo", runner])
             ok(rc == 0 and git(runner, "rev-parse", "HEAD") == git(work, "rev-parse", "HEAD"),
                f"runner synced with its code held in place: {out}")
-        os.remove(os.path.join(work, "src/tool.py"))
-        write(os.path.join(work, "src/old.py"), "new incarnation\n")
+        os.remove(os.path.join(work, "src/RimMandrake/Utils/tool.py"))
+        write(os.path.join(work, "src/RimMandrake/Utils/old.py"), "new incarnation\n")
         write(os.path.join(work, "infrastructure/state/data.txt"), "d3\n")
         git(work, "add", "-A"), git(work, "commit", "-qm", "v3"), git(work, "push", "-q", "origin", "main")
         rc, out = quiet(seat_sync.main, ["--repo", runner])
@@ -915,7 +915,7 @@ def t_runner_sync_reports_overlay_write_failure():
     ok(rc != 0 and "fixture disk full" in out and "IN SYNC" not in out,
        "a failed overlay write cannot report a successful runner sync: %s %s" % (rc, out))
     rc, out = quiet(seat_sync.main, ["--repo", runner])
-    ok(rc == 0 and read(os.path.join(runner, "src/tool.py")) == "v1\n",
+    ok(rc == 0 and read(os.path.join(runner, "src/RimMandrake/Utils/tool.py")) == "v1\n",
        f"retry finishes the interrupted overlay update: {out}")
 
 
@@ -937,7 +937,7 @@ def t_runner_sync_refusal_records_not_ok():
     rec0[key].pop("synced_at", None)
     VP._write_json(os.path.join(ROOT, VP.RUNNERS_REL), rec0)
     # Now seat_sync refuses (rc=2): verified_pointer.sync must record ok=False, rc, synced_at, and refusal line
-    refusal = "REFUSED: 1 dirty file(s) really overlap upstream's change: src/tool.py"
+    refusal = "REFUSED: 1 dirty file(s) really overlap upstream's change: src/RimMandrake/Utils/tool.py"
     fake = lambda argv, **kw: subprocess.CompletedProcess(argv, 2, refusal + "\n", "")
     said = []
     rc1, last1 = VP.sync(runner, root=ROOT, say=said.append, runner=fake)

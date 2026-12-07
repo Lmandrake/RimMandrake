@@ -280,10 +280,12 @@ def decide(K, root: Path, loud=False) -> list:
         check("q" not in led.quarantined(), "quarantine clears")
         h = K.Hasher(state)
         p.write_text("sameX")
-        a = h.file(str(p))
         os.utime(p, ns=(5, 5))
+        saved_times = p.stat()
+        a = h.file(str(p))
         p.write_text("sameY")
-        check(a != h.file(str(p)), "a same-size rewrite rehashes")
+        os.utime(p, ns=(saved_times.st_atime_ns, saved_times.st_mtime_ns))
+        check(a != h.file(str(p)), "a same-size rewrite that preserves mtime rehashes")
         check(h.probe(str(repo / "nope")) is None and h.probe(str(repo)).startswith("d"), "probe names type")
         check(K.Hasher.listing(str(repo / "nope")) is None, "a missing dir lists as nothing")
         led2 = K.Ledger(repo, root / "state2")
@@ -497,6 +499,7 @@ MUTANTS = [
     ("env read dropped", 'env = {n for n in envs | set(ENV_ALWAYS) if n not in ENV_PER_RUN}', 'env = {n for n in set(ENV_ALWAYS) if n not in ENV_PER_RUN}'),
     ("per-run env kept", 'env = {n for n in envs | set(ENV_ALWAYS) if n not in ENV_PER_RUN}', 'env = envs | set(ENV_ALWAYS)'),
     ("memo ignores size+mtime", 'k = f"{p}|{st.st_size}|{st.st_mtime_ns}|{st.st_ctime_ns}"', 'k = p'),
+    ("memo ignores ctime", '|{st.st_ctime_ns}"', '"'),
     ("probe drops size", 'f"f{kind}{st.st_size}:{mode}"', 'f"f{kind}:{mode}"'),
     ("file ignores permissions", 'h = f"{h}:{_stat.S_IMODE(st.st_mode):o}"', 'pass'),
     ("listing ignores the filter", 'entries = [e for e in entries if e.name.split(".")[0] in keep]', 'pass'),

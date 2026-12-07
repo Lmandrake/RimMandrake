@@ -61,12 +61,18 @@ def t_generated_repair_follows_the_pushed_tree(a, b):
     SP.quiet(P.publish, a, ["gen.txt"], "generated base")
     SP.sh(b, "fetch", "-q", "origin")
     SP.sh(b, "reset", "--keep", "origin/main")
-    SP.write(a, test, """from pathlib import Path
+    checked = Path(a).parent / "checked.jsonl"
+    SP.write(a, test, """import json
+from pathlib import Path
 root = Path(__file__).parent
-if (root / "mine.txt").exists() and (root / "gen.txt").read_text() != (root / "peer.txt").read_text() + "mine\\n":
-    print("FAIL stale generated output")
-    raise SystemExit(1)
-""")
+if (root / "mine.txt").exists():
+    generated = (root / "gen.txt").read_text()
+    if generated != (root / "peer.txt").read_text() + "mine\\n":
+        print("FAIL stale generated output")
+        raise SystemExit(1)
+    with Path(%r).open("a") as log:
+        log.write(json.dumps(generated) + "\\n")
+""" % str(checked))
     SP.write(a, "mine.txt", "mine\n")
     SP.write(b, "peer.txt", "first peer\n")
     SP.write(b, "gen.txt", "first peer\n")
@@ -78,6 +84,9 @@ if (root / "mine.txt").exists() and (root / "gen.txt").read_text() != (root / "p
         return ["gen.txt"]
 
     def race(attempt):
+        expected = "first peer\nmine\n" if attempt == 0 else "second peer\nmine\n"
+        observed = [json.loads(line) for line in checked.read_text().splitlines()] if checked.exists() else []
+        assert expected in observed, ("repaired output was not checked before the push", expected, observed)
         if attempt == 0:
             SP.write(b, "peer.txt", "second peer\n")
             SP.write(b, "gen.txt", "second peer\n")
