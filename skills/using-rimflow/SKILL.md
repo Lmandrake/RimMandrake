@@ -36,7 +36,7 @@ rimflow is one master queue. rimflow makes the queue from an append-only ledger.
 
 ```
 rimflow file <ID> --for FOR --title TITLE [--kind K] [--row N]
-             [--target-field v1|v2] [--needs offline|deploy|game-up|bridge|harvest|owner]
+             [--target-field v1|v2] [--needs offline|deploy|game-up|bridge|harvest|the user]
              [--spec PATH] [--caused-by ID] [--replaces ID]
              [--not-now "<class>: <evidence>"] [--did-it SHA] [--not-worth-it "<why>"]
              [--effect CHECK] [--holds-why WHY]
@@ -76,7 +76,7 @@ rimflow bridge {take,release,who,give,idle} [to] [--for PURPOSE] [--force]
              [--idle-ok] [--flyer] [--host HOST] [--mine] [--despite-hold WHY]
              `who` only reads; `idle` reports whether a take with --idle-ok would succeed, and takes
              nothing; `take`/`release`/`give` write the ledger. --force takes it from an awake other
-             window (recorded). `give` is the owner's switch, for ArchBig only.
+             window (recorded). `give` is the user's switch, for ArchBig only.
 
 rimflow sweep --transient    lists what is in Transient/ and stray TRANSIENT_* files, with ages.
              LISTS ONLY, no ledger write.
@@ -100,7 +100,7 @@ The incidents behind these rules: [references/history.md](references/history.md)
   `ls -t infrastructure/state/items/` is enough. The newest item outranks an older note.
 - 🔴 **`rimflow unblock` refuses another seat's in-flight item, and names the right move itself.** Correct the false
   prose in the item file of that seat. Commit by explicit path. Use `note` to nudge that seat. Do not force the state.
-  (Two cases are not refused: BENCH on an item that OWNER owns, and an act with an owner flag.)
+  (Two cases are not refused: BENCH on an item that OWNER owns, and an act with the user flag.)
 - ⚠️ **A gate citing an item by name should be treated as suspect the moment that item's own state changes, not just
   after weeks.** A gate here is prose that says "blocked by", "waits on", "until" or the like about an item.
   `rimflow lint --citations` reports such prose as STALE_GATE when the named item is closed, dropped or superseded. The sweep found prose that called an item "still open/blocked"
@@ -120,7 +120,7 @@ The incidents behind these rules: [references/history.md](references/history.md)
   - When you solve an item, fix both its `needs:` and its stale opening section. If you do not, the next window gets
     your dead theory as top-priority work.
   - Classify items by their `state:`, never by a name list.
-- **Any seat closes dead items.** (owner) "when any queue item is found to have been completed, totally invalidated or superceded, or otherwise rendered into something no longer worthy of being considered for activity, ANY SEAT may denote this in its log, record which seat ruled this, and CLOSE it completely."
+- **Any seat closes dead items.** (the user) "when any queue item is found to have been completed, totally invalidated or superceded, or otherwise rendered into something no longer worthy of being considered for activity, ANY SEAT may denote this in its log, record which seat ruled this, and CLOSE it completely."
   - `close`/`drop`/`supersede` are `who: "any"` in `model.py`.
   - Pass `--reason` with the proof, and no owner-quote flag.
   - Done means proven. A subagent's verdict is not the proof.
@@ -212,27 +212,27 @@ none of these. The run-end text of `detached_helper` names each one to the Condu
 
 ## Provenance: `--owner-said`, `--by-card`, `--per-ruling`, `--why`
 
-The owner ruled these flags by question card, 2026-10-11. The transcript-proof guards were deleted that day. The
-guards had found 0 forgeries, and 95% of their refusals were his real words. Each kind of authority has one field. So
+The user ruled these flags by question card, 2026-10-11. The transcript-proof guards were deleted that day. The
+guards had found 0 forgeries, and 95% of their refusals were the user's real words. Each kind of authority has one field. So
 nothing lands in `ownerSaid` by mistake:
 
 | flag | event field | acts as OWNER? | what goes in it |
 |---|---|---|---|
-| `--owner-said "…"` | `ownerSaid` | yes | **his words.** You may fix typos and join two of his own sentences, if the meaning is unchanged. Never your words. |
-| `--by-card ["question → picked option"]` | `byCard` | yes | a decision that he took by a click on a question-card option. The label is OUR text, so it never goes in `--owner-said`. Words that he TYPED into the card's notes/Other may go there. A bare `--by-card` takes the card that he answered last. |
-| `--per-ruling <item-id\|event>` | `perRuling` | yes | a standing ruling of his, cited by its item id or ledger event (e.g. `OWNER.jsonl:<tsn>`). You do not quote the ruling again. **A ruling stands until he changes it.** rimflow refuses a value with spaces (that is a quote, not a reference). rimflow also refuses a reference that names no item and no ledger event. |
+| `--owner-said "…"` | `ownerSaid` | yes | **the user's words.** You may fix typos and join two of the user's own sentences, if the meaning is unchanged. Never your words. |
+| `--by-card ["question → picked option"]` | `byCard` | yes | a decision that the user took by a click on a question-card option. The label is OUR text, so it never goes in `--owner-said`. Words that the user TYPED into the card's notes/Other may go there. A bare `--by-card` takes the card that the user answered last. |
+| `--per-ruling <item-id\|event>` | `perRuling` | yes | a standing ruling of the user's, cited by its item id or ledger event (e.g. `OWNER.jsonl:<tsn>`). You do not quote the ruling again. **A ruling stands until the user changes it.** rimflow refuses a value with spaces (that is a quote, not a reference). rimflow also refuses a reference that names no item and no ledger event. |
 | `--why "…"` | `why` | **no** | your own reason in your own words (a restart that you decided, an investigation note). It grants nothing. You may combine it with any other flag in this table. |
 
-- **A delegated decision** (`design/RimMandrake/delegation_policy.md`, owner 2026-10-22) is `--why "delegated: <class>"`.
-  The decision is ours, not his. ⛔ Never pass `--per-ruling` with the delegation item to make the call read as OWNER.
+- **A delegated decision** (`design/RimMandrake/delegation_policy.md`, the user 2026-10-22) is `--why "delegated: <class>"`.
+  The decision is ours, not the user's. ⛔ Never pass `--per-ruling` with the delegation item to make the call read as OWNER.
   The ruling authorises the class, not the call.
 - rimflow checks only the **shape** of the quote. rimflow refuses an empty quote. rimflow records a question or a bare assent
-  ("yes") as he typed it. For a bare assent with no `--why`, rimflow prints a note that asks for one (owner 2026-11-20).
+  ("yes") as the user typed it. For a bare assent with no `--why`, rimflow prints a note that asks for one (the user 2026-11-20).
 - `note --owner-said` stamps the WHOLE event as OWNER-authored. For your own text, use a bare `note` (plus `--why` if
   useful).
-- To carry a new ruling of his at once, with no model, use `python3 src/RimMandrake/rimflow/ruling_fast.py <ITEM> --said
-  "<his words>" --section "<standing_rulings.md heading>" [--hold <Mod>]... [--park <ID>]...`. The command records his
-  words, holds or parks what you name, lands his words in `standing_rulings.md`, and files the slow part as one owed
+- To carry a new ruling of the user's at once, with no model, use `python3 src/RimMandrake/rimflow/ruling_fast.py <ITEM> --said
+  "<his words>" --section "<standing_rulings.md heading>" [--hold <Mod>]... [--park <ID>]...`. The command records the user's
+  words, holds or parks what you name, lands the user's words in `standing_rulings.md`, and files the slow part as one owed
   item.
 - `rimflow show <ID>` prints each field with a label (`owner said “…”`, `decided by card:`, `per standing ruling`,
   `agent's reason:`).
@@ -243,7 +243,7 @@ More traps for this section: [references/traps.md](references/traps.md) § Prove
 
 ## Seat identity
 
-- `RIMFLOW_SEAT` beats `--seat`. rimflow refuses a write when nothing names the seat (an owner flag names OWNER). rimflow
+- `RIMFLOW_SEAT` beats `--seat`. rimflow refuses a write when nothing names the seat (the user flag names OWNER). rimflow
   also refuses a seat that it does not know.
 - On the Mac laptop, neither rimflow nor `handoff.py` can derive the seat. That machine has no seat profile.
   `CLAUDE_CODE_SESSION_ID` is unset there, so `set_agent_window.sh` does only the window half. So pass an **explicit
@@ -323,7 +323,7 @@ A projection is a view that a program makes from the ledger, for example `rimflo
   decay sweep is any pass that checks if open items are already done or stale. Such a sweep checks each item again in a
   fresh origin clone (`git fetch` and compare, or `scratch_clone.py`), never in the view of a stale seat clone.
 - 🔴 **Never re-derive item state from raw events by hand — fold through `model.replay(events, observe=cb)`.** A reader
-  that knew only the `needs` verb missed `implemented` and `file --needs owner`. So the old RimPulse board hid 29 owner
+  that knew only the `needs` verb missed `implemented` and `file --needs owner`. So the old RimPulse board hid 29 the user
   items, and listed one item 9.5 h after it moved (2026-10-11).
 - `model.replay` calls `observe(ev, world, ok)` after every folded event. So `observe` tells you which event moved a
   field, and you do not write the verbs again.
@@ -352,13 +352,13 @@ There are several games. Each game has its own lock, and one holder at a time:
 - A holder is a process. When the process ends, the game is free at once. A live holder holds. `--force` cuts a live
   holder, and is recorded. (A SteveDesktop game that you take from another machine is different: run `take` again within
   45 min to keep it.)
-- 🔴 **His OWNER hold is the exception** (owner, by card 2026-10-30: *"45 minutes after my last interaction, or I deliberately release it"*).
-  - No take, `--force` or release by a seat works until 45 min after his last deliberate interaction.
-  - His deliberate interactions are: an OWNER ledger event that his own hands wrote; `./bridge`; `./game`; his chat prompt
-    to any seat; his answer to a question card. The take of his hold starts the clock too. An
-    event that an agent relays for him does not count.
+- 🔴 **The user's OWNER hold is the exception** (the user, by card 2026-10-30: *"45 minutes after my last interaction, or I deliberately release it"*).
+  - No take, `--force` or release by a seat works until 45 min after the user's last deliberate interaction.
+  - The user's deliberate interactions are: an OWNER ledger event that the user's own hands wrote; `./bridge`; `./game`; the user's chat prompt
+    to any seat; the user's answer to a question card. The take of the user's hold starts the clock too. An
+    event that an agent relays for the user does not count.
   - An unmeasured signal refuses (`rimflow/owner_interaction.py`).
-  - Only the Conductor window may cut his hold sooner, and never for a flyer's flight. The flags of that act are in
+  - Only the Conductor window may cut the user's hold sooner, and never for a flyer's flight. The flags of that act are in
     CLAUDE.md "The bridge is passed through one file".
 - Nothing announces a release. Run `game_lock.py query all` again, or take another free game.
 

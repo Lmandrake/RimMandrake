@@ -34,13 +34,13 @@ of this in `tree.json`.
 - **Control**: the control passes when the expected rejection or absence occurs. The control must distinguish the
   intended mechanism from a plausible alternative explanation (`rules_out`). Removal of the object is not automatically
   a useful control. The positive case needs evidence that it used the mechanism.
-- **Hold**: whether the scene ends at once or stays up for his review.
+- **Hold**: whether the scene ends at once or stays up for the user's review.
 - **Recovery**: before a scene changes persistent state, the runner records how to restore that state. The command is
   `designer_stage.py scene-begin <dir> --scene <id> --recovery "<what to put back>"`. A normal exit restores the
   state and closes the entry (`scene-end`). An `owner_review` scene is held instead (`scene-hold --until "<when>"`).
   After an interrupted run, the open entry stays. The launcher then refuses every further run on the concept until
   the entry is restored or held.
-- **Reset is housekeeping** (owner, 2026-11-17; `design/RimMandrake/standing_rulings.md` §Resetting a test scene). To
+- **Reset is housekeeping** (the user, 2026-11-17; `design/RimMandrake/standing_rulings.md` §Resetting a test scene). To
   reset or clean up a scene is the harness's job (save before, reload after). A reset is never a mod deliverable or a build
   item for the mod. A reset is never a coverage gap, and never a Problem or Polish finding. Write the `restore` line.
   Nobody judges that line.
@@ -48,7 +48,7 @@ of this in `tree.json`.
   build item. You write no code.
 - Each live-only bar (`live_only: true`), and each experience or walk leaf of an old tree off the offline tier,
   is decided by at least one acceptance scene. A showcase never stands in for that scene.
-- 🔴 **Scenes are dense, overlapping and minimal, never one for each bar** (owner, 2026-12-03: *"I want dense
+- 🔴 **Scenes are dense, overlapping and minimal, never one for each bar** (the user, 2026-12-03: *"I want dense
   overlapping minimal live test scenarios as a prerequisite before any live testing."*). One scene stages one place
   where many bars act at the same time, and decides each of them. Scenes may overlap. Write the smallest set of scenes
   that decides every live bar: a scene whose bars other scenes all decide is not in the set. The builder lands this
@@ -104,7 +104,7 @@ A smaller mod list is cheaper than the full list.
 ## The showcase set
 
 A mod's face is an **ordered list of showcases**, not one first-judged scene. A showcase is a group of scenes from this
-file that he judges as the mod's face. In `scenes.json`, beside `scenes`:
+file that the user judges as the mod's face. In `scenes.json`, beside `scenes`:
 
 ```
 "showcases": [
@@ -121,20 +121,20 @@ file that he judges as the mod's face. In `scenes.json`, beside `scenes`:
     an entry.
   - `exercises` names the capabilities that the showcase really uses in play, not those that the showcase merely has on
     the map.
-- **Showcase 1 is the flagship he picked.** The first two bullets are the two routes to that pick.
-  - His own pick: the showcase's `decision` names the record.json decision (speaker `owner`) that records his pick, with
+- **Showcase 1 is the flagship the user picked.** The first two bullets are the two routes to that pick.
+  - The user's own pick: the showcase's `decision` names the record.json decision (speaker `owner`) that records the user's pick, with
     `"flagship": "<this showcase id>"`. The showcase's `source` shares that decision's `OWNER:<tsn>`.
   - Or the pick is a recorded delegated call, under the Evidence-for-Ask rule (designer.md,
     `RIMMANDRAKE_ENACT_EVIDENCE_FOR_ASK_VERSION_ASKED_EVERY_TIME`). The call is an OWNER.jsonl event, per-ruling that
     item, about THIS concept. The event's why starts with `delegated: evidence-for-ask`. A decision records the event, with
     speaker `conductor`, `delegated: "evidence-for-ask"`, `"flagship": "<this showcase id>"` and source `CONDUCTOR:<tsn>`.
     The showcase's `source` shares that source. A decision that `answers` an ask names one in `record.asks` whose
-    `evidence_against` is empty. (An ask that carries evidence waits for him.)
-  - Once recorded, that pick is settled: never ask the same choice again. Changed owner input reopens work, as
-    designer.md says. His root approval is not a pick, by either route.
+    `evidence_against` is empty. (An ask that carries evidence waits for the user.)
+  - Once recorded, that pick is settled: never ask the same choice again. Changed the user input reopens work, as
+    designer.md says. The user's root approval is not a pick, by either route.
   - With no pick recorded, take the obvious pick by that delegated call. The Conductor writes the event of the call. In
-    that case, ask him at stage 2 only with concrete evidence against it, written in the ask's `evidence_against`.
-  - Lock's first-touch certification is his or the Conductor window's act (owner 2026-11-19, RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS),
+    that case, ask the user at stage 2 only with concrete evidence against it, written in the ask's `evidence_against`.
+  - Lock's first-touch certification is the user's or the Conductor window's act (the user 2026-11-19, RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS),
     never another agent's.
   - A mod whose only units are built but scoped out has no showcase. `coverage_rest` covers those units.
 - **Each next showcase is chosen greedily.** Of the candidates, pick the one that newly exercises the most capabilities
@@ -145,7 +145,7 @@ file that he judges as the mod's face. In `scenes.json`, beside `scenes`:
   - Both numbers were replayed against ten concepts' showcase sets on 2026-11-18 and kept. `status` in that file says
     what was measured.
   - Above the overlap limit, every shared capability carries its staging reason in `overlap_why`.
-  - A scene he named that is not orthogonal stays a scene. Example: FlowWorks' pit trap and island bridges both reuse
+  - A scene the user named that is not orthogonal stays a scene. Example: FlowWorks' pit trap and island bridges both reuse
     the moat's pits and drawbridges. Such a scene is a showcase only if it passes these rules, or its shared capabilities
     carry `overlap_why`.
 - **Stop criterion: efficient coverage.** Add showcases until no candidate newly exercises at least
@@ -159,13 +159,13 @@ file that he judges as the mod's face. In `scenes.json`, beside `scenes`:
 What the program checks: `designer_stage.py showcases <dir>` prints it, and stage 3 and stage 5 refuse on it. The
 command prints the new-coverage count and the overlap of each showcase. The checks are these:
 
-- Showcase 1 must be bound to his recorded pick.
+- Showcase 1 must be bound to the user's recorded pick.
 - A later showcase must newly exercise at least `min_new_after_first`.
 - Greedy order: no later showcase offered more new capabilities at an earlier position.
 - An overlap over the limit needs a staging reason for each shared capability.
 - Each `coverage_rest` entry must name a real scene or leaf and a why.
 - Every unit must be covered.
 
-The program does not judge whether two showcases are "very different" in play. The stage 4 exam and his review judge that.
+The program does not judge whether two showcases are "very different" in play. The stage 4 exam and the user's review judge that.
 
-Authority: a Conductor instruction carries his authority (`--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`), never his quotation; the rules are in `designer.md`.
+Authority: a Conductor instruction carries the user's authority (`--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`), never the user's quotation; the rules are in `designer.md`.

@@ -6,7 +6,7 @@ description: Author RimWorld's PLANET from the bridge - tiles, biomes, elevation
 # Editing the world from outside, at the world screen
 
 This skill holds facts that were measured on a live game, or read in code. The code is the 1.6 source or the companion.
-Sections 0 to 2, 4 and 5 were mostly measured at `Page_SelectStartingSite`. The owner created a throwaway world for that.
+Sections 0 to 2, 4 and 5 were mostly measured at `Page_SelectStartingSite`. The user created a throwaway world for that.
 Do not infer world-screen behaviour from map-screen behaviour. Almost none of the map-screen behaviour transfers.
 
 Dates, measurements and corrected lines: [references/history.md](references/history.md).

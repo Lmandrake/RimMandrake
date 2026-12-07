@@ -225,7 +225,7 @@ Config/Mod_1635901197_FacialAnimationMod.xml
 **Our mod ships the opt-out, so a player needs no setting.** StarWarsRaces holds the list as data in
 `src/RimStarWars/StarWarsRaces/Defs/Misc/RSW_FacialAnimationOptOut.xml`. Its C# postfixes
 `FacialAnimationModSettings.ShouldDrawRaceXenoType(Pawn)`, resolved by name. The mod setting `hideFacialAnimationFace`
-turns the opt-out on (the default) or off. Any other mod that ships an opt-out must do it in C# too. The owner's own
+turns the opt-out on (the default) or off. Any other mod that ships an opt-out must do it in C# too. The user's own
 config is not evidence that players get the same. `python3 src/RimStarWars/StarWarsRaces/selftest_fa_optout.py` fails
 when a xenotype with an `RSW_` head is not on the list. The live check of the opt-out is still owed (item
 `FACE_OPTOUT_REPAIR_ONLY_AT_HOME`).
@@ -237,7 +237,7 @@ protects, re-key `IgnoreEnableAnimationForRaceXenoTypeListAA` and restart. A ren
 dead reference, and **all 70 new species rendered with human faces at once.**
 
 `RSW_MandrakeJawa`, the clan's own xenotype, is not on the shipped list. Its head gene `RSW_Jawa_Head_Plain` forces
-vanilla heads. Its key in the owner's FA file is the old name `Human-MandrakeJawa`, so nothing excludes it now. Whether
+vanilla heads. Its key in the user's FA file is the old name `Human-MandrakeJawa`, so nothing excludes it now. Whether
 FA then hides the Jawa's glow eyes is UNMEASURED.
 
 **Which species need the opt-out? Decide by what the genes DRAW, not by how alien the species looks:**
@@ -328,7 +328,7 @@ five and yields those.
 
 One mod can ship two xenotypes for the same species: a hand-built set and a generated one, both labelled "Jawa".
 Nothing in play tells them apart, because the pawn inspect panel shows the label and not the defName. In this repo, a
-`defaultFactionDef PlayerColony` pawn kind rolled the 24-gene generated one for weeks. The owner's ratified set sat
+`defaultFactionDef PlayerColony` pawn kind rolled the 24-gene generated one for weeks. The user's ratified set sat
 unused. Nobody saw it, because both said "Jawa". The ratified set is `RSW_MandrakeJawa` (38 genes); the generated one
 is `RSW_RimMandrakeJawa` (24).
 
@@ -409,7 +409,7 @@ The pawn editor loads that file, and **no def can reference it**: `PawnKindDef.x
 
 **To use one, promote it into a real def: transcribe its genes.** The def and the `.xtp` are then two separate things,
 and they drift. Write in the def's comment which differences are on purpose. `RSW_MandrakeJawa` has 38 genes, and its
-`.xtp` has 35. The three extra genes are the owner's rulings. Keep all three when someone transcribes the file again.
+`.xtp` has 35. The three extra genes are the user's rulings. Keep all three when someone transcribes the file again.
 
 🔴 **The `.xtp` carries only `name` and `inheritable`, the gene list and `iconDef`. Whoever transcribed it INVENTED
 every other field in the promoted def.** We found `canGenerateAsCombatant false` invented that way. That field stopped a

@@ -1,6 +1,6 @@
 # The standing scan of quiet files: you read code files one at a time
 
-You are one run of the standing scan that the owner ordered by card on 2026-11-19. A program picks each file: a code file that
+You are one run of the standing scan that the user ordered by card on 2026-11-19. A program picks each file: a code file that
 no commit changed for 7 days or more, mod content first. You read that file whole and you end it. You are offline: use no
 game and no bridge.
 
@@ -43,7 +43,7 @@ false answer. Do not write a page.
      cost, the polish rule). A style point in any other file is one line on `polish.md` beside its page.
    - A bar (a sentence about what the player sees or can do, in a mod's `## north star` section or its
      `version/locked_bars.json`) is never yours to change.
-   - When the fix needs one of his five acts, is unknown after a real attempt, or needs a game while `python3
+   - When the fix needs one of the user's five acts, is unknown after a real attempt, or needs a game while `python3
      src/RimMandrake/rimflow/game_lock.py query all` shows none free, file one ticket that names what you tried and the
      failure with its concrete case (`rimflow file`, the line in the footer), and end the file `noted`
      with the ticket's id. Search the ledger for the failure first.
@@ -62,4 +62,4 @@ One whole read per file, one fix round, one fresh reader. A file that ends is ne
 
 End with a summary of at most 5 lines: each file, its outcome, and what was fixed.
 
-Authority: a Conductor instruction carries his authority (`--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`), never his quotation.
+Authority: a Conductor instruction carries the user's authority (`--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`), never the user's quotation.

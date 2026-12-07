@@ -6,7 +6,7 @@ resume): never launch a worker for an act that costs less than its brief.
 ## The launch
 - `python3 src/RimMandrake/rimflow/detached_helper.py launch --seat CONDUCTOR --item <ID> --brief-file <F> --model
   sonnet|opus --budget-usd <cap>`. It survives your restart, and its end wakes this window. Use the Agent tool
-  only for the live fixer of a walk (`walk.md`), or on his order.
+  only for the live fixer of a walk (`walk.md`), or on the user's order.
 - Tickets of one home, one mod or one file set go as one bundle (`pipeline.md`).
 - Size the cap to the job; there is no default. A `--resume` without `--budget-usd` keeps the cap of the earlier run.
   Never tell the worker its spend (`CLAUDE.md` §No launched agent is told its spend).
@@ -15,10 +15,10 @@ resume): never launch a worker for an act that costs less than its brief.
 - A Fable worker only for design or a very hard problem; a Fable Rescue takes `--effort high`. The ladder:
   `infrastructure/agents/Agent_Policy.md`.
 - A Codex lane takes its tickets from `python3 src/RimMandrake/rimflow/list_home.py offer`, never from `list`.
-- A ticket that records his order for Codex or Gemini: file it with `--provider codex|gemini`, or the ticket lane
+- A ticket that records the user's order for Codex or Gemini: file it with `--provider codex|gemini`, or the ticket lane
   starts a Claude run on it within minutes.
 - A load hold on a hand launch is a machine brake, no gate to repair: use `--host` for a machine under its line,
-  or wait. `--despite-load` is only for a run that lowers the load or works on another machine. His order is no
+  or wait. `--despite-load` is only for a run that lowers the load or works on another machine. The user's order is no
   such reason; a subagent is no way past it.
 
 ## What every brief says

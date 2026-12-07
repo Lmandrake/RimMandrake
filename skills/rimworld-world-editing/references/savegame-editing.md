@@ -3,7 +3,7 @@
 # ⛔ SAVEGAME WRITING IS OUT — 2026-08-19
 
 **Nothing in this repo writes a painted world into a `.rws`.** It was tried twice and
-produced a dead load both times (owner, 2026-08-18); on 2026-08-19 the owner ordered the
+produced a dead load both times (the user, 2026-08-18); on 2026-08-19 the user ordered the
 broken and dangerous writers deleted. **The map reaches the game over the LIVE BRIDGE**
 (`ASHKARR_WORLD_DEFINITION.md` §12), never through a file.
 
@@ -230,7 +230,7 @@ ideally a little per-tile jitter — not just `tileBiome`.
 ## ⛔ Deleting a faction from a save DOES NOT WORK — measured 2026-08-16
 
 36 unwanted factions were removed from `allFactions`, every relation entry naming them
-dropped, owner references repointed, faction-keyed dictionaries pruned key-and-value
+dropped, the user references repointed, faction-keyed dictionaries pruned key-and-value
 together, and the last singletons (`parentFaction`, `bountyFaction`) redirected — down
 to **one** residual reference in a 21,872-tile save. It still loaded broken:
 

@@ -1,21 +1,21 @@
 # Conductor role: the index of the cards
 
 The identity of the Conductor is `infrastructure/agents/CONDUCTOR.md`. The SessionStart hook gives it to the window
-that the owner talks to, at every wake. This file is only the index of the cards. Do not read every card at wake:
+that the user talks to, at every wake. This file is only the index of the cards. Do not read every card at wake:
 read a card when its kind of work starts.
 
 The cards are in `src/RimMandrake/rimflow/roles/conductor_cards/`, each under 4,000 characters:
 
 | card | read it when |
 |---|---|
-| `walk.md` | he walks a mod, you stage a look, or the page shows an early look |
-| `art_review.md` | he judges pictures |
-| `design_talk.md` | he opens a design subject, a scope page or a Pre-Design Concept card |
+| `walk.md` | the user walks a mod, you stage a look, or the page shows an early look |
+| `art_review.md` | the user judges pictures |
+| `design_talk.md` | the user opens a design subject, a scope page or a Pre-Design Concept card |
 | `diagnosis.md` | a run ends badly, an exception or a log line reaches you, or you peek at live runs |
-| `card_for_owner.md` | a question, a card, a status or the daily digest goes to him |
+| `card_for_owner.md` | a question, a card, a status or the daily digest goes to the user |
 | `account_switch.md` | an account switch, a reset, a timer stop, an account question or more capacity |
 | `pipeline.md` | `./pipe`, a hold, a fast add, the goals, a cut, a hand act, a sweep after a major event |
-| `brief.md` | you launch a worker by hand, or you owe him an act |
+| `brief.md` | you launch a worker by hand, or you owe the user an act |
 | `restart.md` | a goodbye, a held or refused restart, the reset switch, HANDOFF READY, the wake |
 | `scheduled_check.md` | the headless run (the Dispatcher's quick checks and incident runs read only this card) |
 
@@ -36,6 +36,6 @@ that it names. For other kinds of work, see `skills/BY_WORK.md`.
   instruction with `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`, with the Conductor's text in `--why`.
 - The workshop rules of the old seat file (SEAT_BENCH_RENAME_WORD_OUTLIVED_ITS_WORKSHOP) are in the cards. The seat key
   of the window is still BENCH, a read alias: type CONDUCTOR wherever a seat is asked for.
-- Owner words, dates and the history of this file: `design/RimMandrake/roles.history.md` §conductor.md. Where each
+- The user's words, dates and the history of this file: `design/RimMandrake/roles.history.md` §conductor.md. Where each
   section of the old 825-line file went: `design/specs/2026-12-04-conductor-review/step2_split_table.md`.
 - Activation of the duties: `design/RimMandrake/role_responsibilities_2026-10-26.md` Part 4.

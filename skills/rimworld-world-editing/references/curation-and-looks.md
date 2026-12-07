@@ -11,7 +11,7 @@ a blacklist silently lets the new content in. With **336 `TileMutatorDef`s acros
 plus **113 `LandmarkDef`s**, that is the difference between a planet that stays curated
 and one that drifts every time the Workshop updates.
 
-⛔ **We are NOT using Cherry Picker for this.** Owner's ruling: *"we won't use Cherrypicker
+⛔ **We are NOT using Cherry Picker for this.** The user's ruling: *"we won't use Cherrypicker
 here, but simply clean the map."* Mutators and landmarks are stored **in the save**, so
 the decision is applied as a **world edit** — strip everything unwhitelisted out of
 `tileMutatorDefs` / the landmarks dict. That is strictly better than removing the def:
@@ -64,7 +64,7 @@ landmark list. Review by MOD, not alphabetically.
 - **Coplanar world draw layers z-fight.** `WorldDrawLayer.Visible` is true for an unselected layer, so a layer at the surface radius (`RM_SeabedLayer`) drew grey ring hexes through the planet (the honeycomb). Hiding it with `Visible=false` left its terrain layer Dirty forever and `WorldRenderer` queued a GeneratingPlanet long event every frame (black planet, ~10 min); the dirty check must ignore hidden coplanar layers.
 - **`Custom/WorldOcean` ignores mesh UV0**: a sea fed depths 0 to -100000 m drew byte-identical pixels, so giving a sea the ocean material does not restore depth (`WorldTerrain` clamps non-ocean vertices below 0 m, a separate problem). Shore/deep shading needs an overlay (RM_WorldLook films), not the shader; the comment in `RM_WorldTerrainShader.cs` saying WorldOcean reads depth from the uvs is wrong.
 - **A world overlay that WRITES depth at another layer's height hides it.** The border blend at +0.01 sat at `WorldDrawLayer_Rivers`' height and hid the river on every biome-border tile (dashed rivers with whole link data). Check z-order (rivers +0.01, hills +0.005, roads +0.02) before blaming data; `blendLift` is now 0.003.
-- **A world-map pattern meant to span many tiles must not be painted into a biome FACE texture**: a face repeats every ~3 tiles, so at planet zoom the pattern becomes camouflage speckle. Use `RM_WorldLook`'s swirl layer (world-planar UVs, own texture per biome, settable repeat). A dark sea face is LIFTED by the global sea films (deep film navy at 0.5 over a value-22 face reads 39 and rings each island), so 'darker than every other sea' needs a per-sea film exemption, not just a darker face. A dark still water face breaks the `biome_worldfaces` water rule (val 60-140, sd 3-9) when the owner orders it, so record the exception before the verdict refuses it.
+- **A world-map pattern meant to span many tiles must not be painted into a biome FACE texture**: a face repeats every ~3 tiles, so at planet zoom the pattern becomes camouflage speckle. Use `RM_WorldLook`'s swirl layer (world-planar UVs, own texture per biome, settable repeat). A dark sea face is LIFTED by the global sea films (deep film navy at 0.5 over a value-22 face reads 39 and rings each island), so 'darker than every other sea' needs a per-sea film exemption, not just a darker face. A dark still water face breaks the `biome_worldfaces` water rule (val 60-140, sd 3-9) when the user orders it, so record the exception before the verdict refuses it.
 - **A PlanetLayer's `zoomInToLayer`/`zoomOutToLayer` is not a harmless link.** Vanilla 1.6 `WorldCameraDriver` auto-SELECTS `Selected.zoomInToLayer` whenever zoom passes MinAltitude (and `zoomOutToLayer` only above 1100, the max) when `Prefs.ZoomSwitchWorldLayer` is on. A custom layer reachable only by ship (`RM_SeabedLayer`) must never be a zoom target from the surface; both fields are scribed, so removing the setter is not enough for old saves: clear the saved route on load.
 
 ## 15. ✅ FROZEN: the world-map element whitelist — owner, 2026-08-16
@@ -78,10 +78,10 @@ landmark list. Review by MOD, not alphabetically.
 
 ⚠️ **The 2 undecided are STRIPPED, deliberately** — `VEE_Cactus_Barrel` and
 `VEE_Cactus_Beavertail`, both occurring 0 times in the current world. Under whitelist
-posture, undecided means excluded; the owner froze with them open, so that is the call.
+posture, undecided means excluded; the user froze with them open, so that is the call.
 
 🔴 **`worldmap_prefill.py` now REFUSES to run.** It would regenerate CHECK's original
-guesses over the owner's work. It requires
+guesses over the user's work. It requires
 `--i-know-this-overwrites-the-owners-decisions` to proceed. `worldmap_review.py` is
 unaffected — regenerating the SHEET is safe and reads the frozen file.
 

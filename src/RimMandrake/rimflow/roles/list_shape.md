@@ -22,20 +22,20 @@ of:
   A check names one test file or case, never a whole suite (`run_selftests.py --only <test>`, not the whole run).
   A part already met takes `holds_why` with its evidence.
 - A route with `who`, `ask` and `resumes`. The answerer updates the split to record the answer.
-  Use `owner` for one of his five acts or an ask supported by evidence.
+  Use `owner` for one of the user's five acts or an ask supported by evidence.
   Use `conductor` for an act reserved to that window or a decision between goals.
-  Use `judge` for an independent taste call. Use `review` for a look in a sitting with the owner.
+  Use `judge` for an independent taste call. Use `review` for a look in a sitting with the user.
 
 Write the split with `python3 src/RimMandrake/rimflow/cli.py shape {item} --parts '<json list>' --seat BENCH
 --why "<work run or bundle ID>" --publish`. A check part uses `name`, `effect`, and `fooled_by`. A routed part
 uses `name` and `route`, whose value is the object described above. Keep any parts and checks already recorded.
 Repair any refusal the command names and run it again.
 
-Then work the parts you can in this same run. Observe owner holds and pipeline stops, including after a home
+Then work the parts you can in this same run. Observe the user holds and pipeline stops, including after a home
 or a requirement changes. If recording the split requires a home, write the home that the evidence supports first.
 For a bundle member with an unresolved blocker, follow the Builder role's refusal or wait rule. For a singleton,
 record a `LEFT OPEN:` note with the blocker and next act, or a dated wait. The written split
 carries any routed part while you finish the independent parts.
 
-A Conductor instruction carries the owner's authority. Record the instruction with
+A Conductor instruction carries the user's authority. Record the instruction with
 `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM` and put its text in `--why`.
