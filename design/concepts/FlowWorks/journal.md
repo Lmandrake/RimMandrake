@@ -12,7 +12,7 @@ now, offline only"). Its table matches the pilot's columns (`design/concepts/Exp
 - **Design Version 0.1.0, locked** on his word 2026-11-13 (`version/VERSION.json`: "Yes, lock the other four mods").
   Code exists and is large: `src/RimMandrake/FlowWorks/` (C# mod, a 325+ case C# SelfTest, about 168 Python selftests,
   a northstar proof harness).
-- **Stage now:** Stages 4 and 5, the blind challenge (tests first), since 2026-12-06 10:20 AM PST (`version/stage_record.json`).
+- **Stage now:** Stages 4 and 5, the blind challenge (tests first), since 2026-12-06 5:53 PM PST (`version/stage_record.json`).
 - **Bars:** 55 = 28 inventory rows of `record.json` + 27 leaves of `tree.json` (`coverage_judge.required_ids()`); 59 at the
   lock, his card of 2026-11-14 added `inv_geyser_tub` and `inv_liquid_coating` (61), and his card of 2026-11-14 ~9:43 PM
   PST moved the four wetting bars to 0.2.0 (57), and his word of 2026-11-23 ~11:05 PM PST moved the raid proof to 0.2.0
@@ -23,7 +23,7 @@ now, offline only"). Its table matches the pilot's columns (`design/concepts/Exp
 - **Held look statements for this mod:** 103 rows in five files of `design/RimMandrake/validation_holding/` (2026-11-12:
   56 rows; 2026-11-13 morning: 18; 2026-11-13 dig interface: 2; 2026-11-13 evening: 5; 2026-11-14: 22); 83 are placed
   in `version/test_table.json`, all 103 placed. [measured, preflight C8, 2:40 PM PST]
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 10:20 AM PST).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 5:53 PM PST).
 
 ### The vision (his root paragraph, approved 2026-11-04, OWNER:1793794915205594887; eight lines in `version/vision.md`)
 
@@ -97,6 +97,7 @@ now, offline only"). Its table matches the pilot's columns (`design/concepts/Exp
 - CONDUCTOR INTERVENED (stage 6, 2026-11-23 11:30 PM PST, kind re-pin): `version/bars.md` and `version/locked_bars.json` re-pinned for tree.json, sheet.md, scenes.json, record.json and plan.md after the raid move; tree hash now `c5d360b8c9`, sheet hash `6d0efc4bb0`. The Arbiter's coverage signature still names the lock's hashes, so `concept_tree.py gate` refuses on hash, and on north-star line `raiders_never_shelter_in_a_cage`, whose leaf is 0.2.0 now; nothing in Stage 6 reads that gate. Source: this journal's raid deferral line above.
 - CONDUCTOR INTERVENED (stage 6, 2026-11-19 8:41 PM PST, kind decision): route b on RIMMANDRAKE_UNBLOCK_GAME_ONLY_ADVANCE_AT_BLIND_EXIT: no fifth blind cycle. Source: maturation.py advance by CONDUCTOR, cycle 3.
 - CONDUCTOR INTERVENED (stage 6, 2026-11-21 6:32 PM PST, kind decision): In-game checks that count from a build older than the C# they exercise must run again BEFORE his walk, so that his walk is not the first reader of those bars. Sending FlowWorks back to the in-game stage for exactly those checks is decided: do it. Source: maturation.py advance by BENCH, cycle 3.
+- CONDUCTOR INTERVENED (stage 4+5, 2026-12-06 5:53 PM PST, kind decision): No second blind round. Cycle 1's exit block reads exit_met true with 0 problems open; the only thing owed is the steward's one fresh read of the four mod fixes of this cycle (lane2/fix_reviews.jsonl). Un-pause so that the steward run does that read. Source: maturation.py advance by CONDUCTOR, cycle 2.
 
 ### 2026-11-14 11:24 PST, advance begins (rm-builder, detached, offline only)
 
@@ -689,4 +690,14 @@ None open; question 3 (the dig speed) is answered in the history entry of 2026-1
 - Blind cycle 1 of this visit (1 in all).
 - Was, "Stage now": - **Stage now:** Stage 3, offline build, since 2026-12-05 4:58 PM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-05 4:58 PM PST).
+- Record: `version/stage_record.json`.
+
+### 2026-12-06 5:53 PM PST, stage change: Blind challenge, tests first (Stages 4 and 5) to Blind challenge, tests first (Stages 4 and 5) (by CONDUCTOR)
+
+- Why: Conductor: the stop is the one-round card's ask for a decision, and the decision is the fresh read only
+- Checks passed: order, by, version, hold, one_round, judge_certificate.
+- Conductor decision: No second blind round. Cycle 1's exit block reads exit_met true with 0 problems open; the only thing owed is the steward's one fresh read of the four mod fixes of this cycle (lane2/fix_reviews.jsonl). Un-pause so that the steward run does that read.
+- Blind cycle 2 of this visit (2 in all).
+- Was, "Stage now": - **Stage now:** Stages 4 and 5, the blind challenge (tests first), since 2026-12-06 10:20 AM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 10:20 AM PST).
 - Record: `version/stage_record.json`.

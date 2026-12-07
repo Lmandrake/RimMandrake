@@ -4,7 +4,7 @@
   "version": "0.2.0",
   "stage": "blind_challenge",
   "stage_label": "Blind challenge, tests first (Stages 4 and 5)",
-  "since": "2026-12-06T10:20:45-08:00",
+  "since": "2026-12-06T17:53:13-08:00",
   "since_from": "advance by CONDUCTOR",
   "at_door": false,
   "seeded": {
@@ -14,8 +14,8 @@
     "previous": "version/stage_record_0.1.0.json"
   },
   "cycles": {
-    "visit": 1,
-    "total": 1
+    "visit": 2,
+    "total": 2
   },
   "pre_human_arrivals": 0,
   "spend": [],
@@ -66,6 +66,26 @@
         "game_side_build",
         "mod_built",
         "table_version",
+        "one_round",
+        "judge_certificate"
+      ]
+    },
+    {
+      "from": "blind_challenge",
+      "to": "blind_challenge",
+      "at": "2026-12-06T17:53:13-08:00",
+      "by": "CONDUCTOR",
+      "why": "Conductor: the stop is the one-round card's ask for a decision, and the decision is the fresh read only",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "conductor_decision": "No second blind round. Cycle 1's exit block reads exit_met true with 0 problems open; the only thing owed is the steward's one fresh read of the four mod fixes of this cycle (lane2/fix_reviews.jsonl). Un-pause so that the steward run does that read."
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
         "one_round",
         "judge_certificate"
       ]
