@@ -845,18 +845,75 @@ def t_the_judge_is_on_for_every_harness_run_and_off_for_a_bare_shell():
         check("the judge is off for a bare shell, and says so", not on and "off" in why, (on, why))
         on, why = SJ.wanted({"CODEX_THREAD_ID": "01a2-x", "RM_SET_DOWN_JUDGE": "0"})
         check("the switch turns it off for a Codex run", not on and "RM_SET_DOWN_JUDGE" in why, (on, why))
-        # the judge of a Codex run as the door calls it: its rollout is read, a fresh call is made, a verdict comes back
-        d = scratch("codex_door")
-        home = os.path.join(d, "h", "sessions", "2026", "12", "07")
-        os.makedirs(home)
-        transcript(os.path.join(home, "rollout-2026-12-07T10-00-00-01a23b16-3381-71f2-a456-4cd2312cd6ef.jsonl"),
-                   codex_rows())
-        env = {"CODEX_THREAD_ID": "01a23b16-3381-71f2-a456-4cd2312cd6ef", "CODEX_HOME": os.path.join(d, "h")}
-        ask, seen = fake_judge('{"verdict": "PASS", "requirement": "fix-unknown", "missing": "", "next_act": ""}')
-        path, why = SJ.transcript_of_this_run(env)
-        v = SJ.judge(SD, path, [], ask=ask)
-        check("a Codex run's set-down is judged on its own rollout", v["verdict"] == "PASS" and
-              "grep -c Scar Player.log" in seen["prompt"], (v, why))
+
+    _codex_filing_door_refuses_with_a_calibrated_judge()
+
+
+def _codex_filing_door_refuses_with_a_calibrated_judge():
+    import harness_transcript as HT
+    import refusal_contract as RC
+    import set_down_judge as SJ
+
+    fresh_cli("codex_door")
+    env, d = cli_env("codex_door")
+    for mark in HT.CLAUDE_MARKS:
+        env.pop(mark, None)
+    thread = "01a23b16-3381-71f2-a456-4cd2312cd6ef"
+    home = os.path.join(d, "codexhome")
+    day = os.path.join(home, "sessions", "2026", "12", "07")
+    os.makedirs(day)
+    rows = codex_rows()[:-1]
+    before_filing = (datetime.now(timezone.utc) - timedelta(minutes=1)).isoformat()
+    for row in rows:
+        row["timestamp"] = before_filing
+    transcript(os.path.join(day, "rollout-2026-12-07T10-00-00-" + thread + ".jsonl"), rows)
+
+    registry = os.path.join(d, "calibration.json")
+    brief = [os.path.relpath(SJ.BRIEF, REPO)]
+    with open(registry, "w", encoding="utf-8") as f:
+        json.dump({"families": {SJ.FAMILY: {
+            "status": "CALIBRATED", "brief": brief, "hash": RC.brief_hash(brief, REPO),
+        }}}, f)
+    prompt_path = os.path.join(d, "prompt.txt")
+    env.update(CODEX_HOME=home, CODEX_THREAD_ID=thread, RM_SET_DOWN_JUDGE="1",
+               RM_JUDGE_CALIBRATION=registry, RM_CALIBRATION_ROOT=REPO)
+
+    # Run the real CLI in a child with the test-only judge switch and model call replaced.
+    bootstrap = """
+import json
+import sys
+from functools import partial
+from pathlib import Path
+from unittest.mock import patch
+
+sys.path[:0] = sys.argv[1:3]
+import cli
+import set_down_judge as SJ
+
+def ask(prompt):
+    Path(sys.argv[3]).write_text(prompt, encoding="utf-8")
+    return json.dumps({"verdict": "REFUSED", "requirement": "fix-unknown",
+                       "missing": "no experiment was run", "next_act": "run the scene twice"})
+
+with patch("test_process.under_test", return_value=False), patch.object(SJ, "judge", partial(SJ.judge, ask=ask)):
+    sys.exit(cli.main(sys.argv[4:]))
+"""
+    r = subprocess.run([sys.executable, "-c", bootstrap, HERE, os.path.join(os.path.dirname(HERE), "Utils"),
+                        prompt_path, "file", ID, "--for", "CONDUCTOR", "--kind", "bug", "--title", "probe",
+                        "--not-now", THREE_THEORIES], env=env, cwd=REPO, capture_output=True, text=True,
+                       timeout=time_budget.RIMFLOW_S, stdin=subprocess.DEVNULL)
+    prompt = ""
+    if os.path.exists(prompt_path):
+        with open(prompt_path, encoding="utf-8") as f:
+            prompt = f.read()
+    check("the CLI judge receives the Codex command and output",
+          "grep -c Scar Player.log" in prompt and "LISTING-OF-THE-FOLDER" in prompt, r.stdout + r.stderr)
+    check("the calibrated Codex judgment refuses and writes no filing event",
+          r.returncode == 6 and "run the scene twice" in r.stdout and events(env, ID) == [],
+          (r.returncode, r.stdout, r.stderr))
+    left = FG.unresolved(UNIT, env["RM_DISPATCHER_STATE"])
+    check("the CLI records the judge's refusal", left and
+          [(row["id"], "no experiment was run" in row["why"]) for row in left] == [(ID, True)], left)
 
 
 def t_a_run_of_a_harness_with_no_reader_is_not_judged_by_guess():
