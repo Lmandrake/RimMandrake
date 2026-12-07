@@ -94,8 +94,8 @@ def t_hand_run_the_books_now_own_is_folded():
         for u in ("own-1", "hand-2"):
             MH._append(MH.ACTS, MH._act("run-" + u, 1.0, "hand_run", "F", "launched by hand: " + u))
         st = {"mods": {"F": {"cleared": [{"at": 2, "released": {"fixers": {"X": {"unit": "own-1", "item": "X"}}}}]}}}
-        MH._fold_tick_own(st, 10.0)
-        MH._fold_tick_own(st, 20.0)
+        MH._fold_tick_own(st, 10.0, {"lane_units": lambda: set(), "record": lambda u: None})
+        MH._fold_tick_own(st, 20.0, {"lane_units": lambda: set(), "record": lambda u: None})
         folds = [r for r in MH._lines(MH.FOLDS)]
         check([r["id"] for r in folds] == ["run-own-1"], "only the run the books hold folds, once", folds)
     finally:
@@ -241,18 +241,142 @@ def t_pass_on_his_recorded_words_folds():
     root, saved, st = _hands_site("fbr_words_", [
         {"from": "his_walk", "to": "passed", "at": MH.iso(t + 100), "by": "CONDUCTOR", "why": "the walk is recorded",
          "confirmed": {"owner_said": "OWNER:1795714498917797906"}},
+        {"from": "his_walk", "to": "offline_build", "at": MH.iso(t + 120), "by": "CONDUCTOR", "why": "road back",
+         "confirmed": {"owner_said": "OWNER:1795714498917797907"}},
+        {"from": "in_game", "to": "passed", "at": MH.iso(t + 140), "by": "CONDUCTOR", "why": "direct pass",
+         "confirmed": {"owner_said": "OWNER:1795714498917797908"}},
         {"from": "his_walk", "to": "passed", "at": MH.iso(t + 200), "by": "CONDUCTOR", "why": "still waiting for his words",
          "confirmed": {}}], t)
     try:
         MH.observe(root, {"advancing": ["K"]}, st, {"K": {"runs_seen": []}}, t + 3600, {"needs_conductor": []},
-                   {"events": lambda: [], "known": lambda: set(), "record": lambda u: None, "quiet_gap": True})
+                   {"events": lambda: [], "known": lambda: set(), "record": lambda u: None,
+                    "lane_units": lambda: set(), "quiet_gap": True})
         folds = MH.read_folds()
-        a1, a2 = "move-K-%d" % (t + 100), "move-K-%d" % (t + 200)
+        a1, a_off, a_to, a2 = ("move-K-%d" % (t + d) for d in (100, 120, 140, 200))
         ids = {a["id"] for a in MH.read_acts()}
-        check({a1, a2} <= ids, "both moves are recorded as hand moves", sorted(ids))
-        check(a1 in folds and "five acts" in folds[a1].get("why", ""), "the pass that carries his words folds, naming why",
-              folds.get(a1))
+        check({a1, a_off, a_to, a2} <= ids, "all four moves are recorded as hand moves", sorted(ids))
+        check(all(k in folds and "five acts" in folds[k].get("why", "") for k in (a1, a_off, a_to)),
+              "moves to passed or off his_walk carrying his words fold, naming why",
+              {k: folds.get(k) for k in (a1, a_off, a_to)})
         check(a2 not in folds, "the pass with no words of his stays open", sorted(folds))
+    finally:
+        _hands_done(root, saved)
+
+
+def t_conductor_reasoned_act_folds_by_itself():
+    """RIMMANDRAKE_DECIDE_HAND_ACT_FOLD_RULE_FOR_CONDUCTOR_MOVES: a Conductor hand_move (outside owner-gated
+    transitions), hand_close, or ceiling_release by CONDUCTOR, BENCH, or OWNER with a substantive reason (>= 4 words or
+    direct line / delegated: conductor act) or recorded authority (owner_said, conductor_decision, or ledger
+    perRuling/ownerSaid/byCard) folds once by itself; owner-gated moves (his_walk ->, -> passed, at passed ->) without
+    owner evidence, unreasoned acts, non-Conductor actors, and pipeline-gap acts (hand_run, tick_gap, clear,
+    settings_edit, manual, coverage_release) stay open."""
+    import json
+    import maturation_dispatch as MD
+    t = MH.BASELINE_TS + 1e6
+    root, saved, st = _hands_site("fbr_cond_", [
+        {"from": "preflight", "to": "offline_build", "at": MH.iso(t + 100), "by": "CONDUCTOR",
+         "why": "Stage 2 preflight routes all remaining refusals to the offline build"},
+        {"from": "offline_build", "to": "blind_challenge", "at": MH.iso(t + 110), "by": "OWNER",
+         "why": "Owner moves mod directly into blind challenge review"},
+        {"from": "preflight", "to": "offline_build", "at": MH.iso(t + 120), "by": "CONDUCTOR",
+         "why": "delegated: conductor act"},
+        {"from": "preflight", "to": "offline_build", "at": MH.iso(t + 130), "by": "CONDUCTOR",
+         "why": "route", "confirmed": {"owner_said": "OWNER:1795714498917797999"}},
+        {"from": "blind_challenge", "to": "blind_challenge", "at": MH.iso(t + 140), "by": "BENCH",
+         "why": "one round", "confirmed": {"conductor_decision": "no second blind round"}},
+        {"from": "offline_build", "to": "blind_challenge", "at": MH.iso(t + 150), "by": "CONDUCTOR",
+         "why": "by hand"},
+        {"from": "his_walk", "to": "passed", "at": MH.iso(t + 200), "by": "CONDUCTOR",
+         "why": "five words here without owner evidence", "confirmed": {}},
+        {"from": "his_walk", "to": "in_game", "at": MH.iso(t + 210), "by": "CONDUCTOR",
+         "why": "five words off walk without owner evidence", "confirmed": {}},
+        {"from": "in_game", "to": "passed", "at": MH.iso(t + 220), "by": "CONDUCTOR",
+         "why": "five words to passed without owner evidence", "confirmed": {}},
+        {"from": "0.2.0 at passed", "to": "preflight", "at": MH.iso(t + 230), "by": "BENCH",
+         "why": "five words opening next version without scope answer", "confirmed": {}},
+        {"from": "preflight", "to": "offline_build", "at": MH.iso(t + 250), "by": "BUILD",
+         "why": "non conductor actor should never fold automatically"}], t)
+    try:
+        with open(os.path.join(root, "design", "concepts", "K", "stage.json"), "w", encoding="utf-8") as f:
+            json.dump({"coverage_releases": [{"at": MH.iso(t + 260),
+                                              "why": "coverage release with five words stays open"}]}, f)
+        with open(MD.releases_path(), "w", encoding="utf-8") as f:
+            f.write(json.dumps({"id": "rel-cond", "ts": MH.iso(t + 300), "mod": "K", "stage": "in_game",
+                                "by": "BENCH", "read_tokens": 25_000_000, "release_tokens": 5_000_000,
+                                "why": "one more visit past ceiling while mod converges"}) + "\n")
+            f.write(json.dumps({"id": "rel-terse", "ts": MH.iso(t + 310), "mod": "K", "stage": "in_game",
+                                "by": "BENCH", "read_tokens": 25_000_000, "release_tokens": 5_000_000,
+                                "why": "by hand"}) + "\n")
+        st["hands"]["cfg"] = {"advancing": ["K"], "max_live": 4}
+        st["mods"]["K"] = {
+            "cleared": [{"at": t + 270, "why": "clear act with five words stays open", "was": None}],
+            "steward": {
+                "k1": {"unit": "rm-st-1", "item": "RIMMANDRAKE_CLOSE_REASONED"},
+                "k2": {"unit": "rm-st-2", "item": "RIMMANDRAKE_CLOSE_TERSE"},
+                "k3": {"unit": "rm-st-3", "item": "RIMMANDRAKE_CLOSE_PERRULING"},
+                "k4": {"unit": "rm-st-4", "item": "RIMMANDRAKE_CLOSE_OWNERSAID"},
+                "k5": {"unit": "rm-st-5", "item": "RIMMANDRAKE_CLOSE_BYCARD"},
+            },
+        }
+        MH._append(MH.ACTS, MH._act("manual-gap-1", t + 280, "manual", "K", "manual act by CONDUCTOR",
+                                    "manual act with five words stays open") | {"recorded": t + 280})
+        MH._append(MH.ACTS, MH._act("gap-gap-1", t + 285, "tick_gap", "-", "the tick did not run for 30 min",
+                                    "tick gap with five words stays open") | {"recorded": t + 285})
+        events = [
+            {"event": "close", "id": "RIMMANDRAKE_CLOSE_REASONED", "seat": "BENCH", "ts": MH.iso(t + 320),
+             "why": "direct line"},
+            {"event": "close", "id": "RIMMANDRAKE_CLOSE_TERSE", "seat": "BENCH", "ts": MH.iso(t + 330),
+             "why": ""},
+            {"event": "drop", "id": "RIMMANDRAKE_CLOSE_PERRULING", "seat": "CONDUCTOR", "ts": MH.iso(t + 331),
+             "why": "", "perRuling": "RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS"},
+            {"event": "supersede", "id": "RIMMANDRAKE_CLOSE_OWNERSAID", "seat": "OWNER", "ts": MH.iso(t + 332),
+             "why": "done", "ownerSaid": "owner approved supersede"},
+            {"event": "close", "id": "RIMMANDRAKE_CLOSE_BYCARD", "seat": "BENCH", "ts": MH.iso(t + 333),
+             "why": "done", "byCard": "card: close it"},
+        ]
+        facts = {"K": {"stage": "blind_challenge", "runs_seen": [
+            {"unit": "rm-hand-judge", "item": "RIMMANDRAKE_JUDGE_K_BLIND_CYCLE_ONE", "at": t + 340}]}}
+        fx = {"events": lambda: events, "known": lambda: set(), "record": lambda u: None,
+              "lane_units": lambda: set(), "quiet_gap": True}
+        rd = {"needs_conductor": []}
+        MH.observe(root, {"advancing": ["K"], "max_live": 6}, st, facts, t + 26 * 3600, rd, fx)
+        folds = MH.read_folds()
+        m_ok = "move-K-%d" % (t + 100)
+        m_owner = "move-K-%d" % (t + 110)
+        m_del = "move-K-%d" % (t + 120)
+        m_os = "move-K-%d" % (t + 130)
+        m_cdec = "move-K-%d" % (t + 140)
+        m_terse = "move-K-%d" % (t + 150)
+        m_walk = "move-K-%d" % (t + 200)
+        m_walk_off = "move-K-%d" % (t + 210)
+        m_to_passed = "move-K-%d" % (t + 220)
+        m_at_passed = "move-K-%d" % (t + 230)
+        m_build = "move-K-%d" % (t + 250)
+        cov_id = "covrel-K-%d" % (t + 260)
+        clear_id = "clear-K-%d" % (t + 270)
+        c_ok = "close-RIMMANDRAKE_CLOSE_REASONED-%d" % (t + 320)
+        c_terse = "close-RIMMANDRAKE_CLOSE_TERSE-%d" % (t + 330)
+        c_pr = "close-RIMMANDRAKE_CLOSE_PERRULING-%d" % (t + 331)
+        c_os = "close-RIMMANDRAKE_CLOSE_OWNERSAID-%d" % (t + 332)
+        c_bc = "close-RIMMANDRAKE_CLOSE_BYCARD-%d" % (t + 333)
+        settings_ids = [a["id"] for a in MH.read_acts() if a["kind"] == "settings_edit"]
+        should_fold = [m_ok, m_owner, m_del, m_os, m_cdec, "rel-cond", c_ok, c_pr, c_os, c_bc]
+        check(set(should_fold) <= set(folds),
+              "reasoned/authorized Conductor, BENCH, and OWNER moves, releases, and closes fold by themselves",
+              {k: folds.get(k) for k in should_fold if k not in folds})
+        stay_open = [m_terse, m_walk, m_walk_off, m_to_passed, m_at_passed, m_build, "rel-terse", c_terse,
+                     "run-rm-hand-judge", cov_id, clear_id, "manual-gap-1", "gap-gap-1"] + settings_ids
+        check(len(settings_ids) == 1 and not any(k in folds for k in stay_open),
+              "unreasoned acts, owner-gated moves without owner evidence, non-Conductor actor, and pipeline-gap acts "
+              "stay open",
+              {k: folds.get(k) for k in stay_open if k in folds})
+        # settings_edit happened at now (0 h old), so all other stay_open acts are overdue at 26 h
+        check(rd["hand_acts"]["overdue"] == len(stay_open) - len(settings_ids),
+              "only the non-folding acts older than 24 h read overdue at 26 h", rd["hand_acts"])
+        # idempotence across ticks
+        MH.observe(root, {"advancing": ["K"], "max_live": 6}, st, facts, t + 26 * 3600 + 60, {"needs_conductor": []}, fx)
+        n = sum(1 for r in MH._lines(MH.FOLDS) if r["id"] == m_ok)
+        check(n == 1, "a Conductor fold is written once across ticks", n)
     finally:
         _hands_done(root, saved)
 
@@ -265,7 +389,7 @@ def main(argv=None):
               t_blind_ledger_on_road_back_is_named, t_unreadable_prior_verdict_is_no_baseline,
               t_unreadable_run_record_spend_is_unmeasured, t_hand_run_the_books_now_own_is_folded,
               t_lane_launched_run_is_no_hand_run, t_stage_move_time_reads_its_offset,
-              t_pass_on_his_recorded_words_folds):
+              t_pass_on_his_recorded_words_folds, t_conductor_reasoned_act_folds_by_itself):
         if only is not None and t.__name__ not in only:
             continue
         print("== %s" % t.__name__)

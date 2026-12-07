@@ -49,6 +49,9 @@ MUT = [
  ("maturation_hands", "t_pass_on_his_recorded_words_folds",
   "        if a[\"id\"] in folds or a.get(\"kind\") != \"hand_move\" or not a.get(\"owner_said\"):",
   "        if a[\"id\"] in folds or a.get(\"kind\") != \"hand_move\" or not a.get(\"owner_said\") or True:"),
+ ("maturation_hands", "t_conductor_reasoned_act_folds_by_itself",
+  "        if not (_has_conductor_reason(a.get(\"why\")) or has_auth):",
+  "        if True:"),
 ]
 
 

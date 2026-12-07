@@ -29,6 +29,8 @@ What it proves, one section per child item:
            a program, and a move by OWNER from another stage, stay open
   clock    a stage move at 2026-11-26T09:35:38-08:00 lists as 17:35:38Z under its old id, and a pass move that carries
            his --owner-said event folds (the two promise tests of design/specs/2026-11-19-failed-before-reads/boundary.md)
+  conductor_acts  a non-owner-gated Conductor hand_move, hand_close, or ceiling_release with a substantive reason or
+           recorded authority folds by itself, while a hand_run stays open and overdue at 25 h
 """
 import argparse
 import inspect
@@ -328,9 +330,10 @@ def acts_main():
                 {"from": "blind_challenge", "to": "in_game", "at": iso(t0 + 420), "by": "BENCH", "why": "steward",
                  "unit": "rm-detached-steward-1"}]}, f)
         with open(MD.releases_path(), "w") as f:
+            # terse <4-word why: stays open as control for acts 7-14 (reasoned Conductor releases fold in conductor_acts)
             f.write(json.dumps({"id": "rel-hand", "ts": iso(t0 + 10), "mod": "A", "stage": "blind_challenge",
                                 "by": "BENCH", "read_usd": 86.0, "release_usd": 20.0,
-                                "why": "the mod is converging"}) + "\n")
+                                "why": "converging"}) + "\n")
             f.write(json.dumps({"id": "rel-auto", "ts": iso(t0 + 20), "mod": "A", "stage": "blind_challenge",
                                 "by": "RUNNER", "read_usd": 86.0, "release_usd": 20.0, "auto": True,
                                 "why": "delegated: killed-run refund"}) + "\n")
@@ -1024,6 +1027,80 @@ def clock_main():
         ok(rc == 0, "clock: %s" % t, "" if rc == 0 else out.getvalue()[-500:])
 
 
+def conductor_acts_main():
+    """RIMMANDRAKE_DECIDE_HAND_ACT_FOLD_RULE_FOR_CONDUCTOR_MOVES: a Conductor hand_move (outside owner-gated
+    transitions), hand_close, or ceiling_release with a substantive reason (>= 4 words or direct line / delegated:
+    conductor act) or recorded authority folds by itself, so 25 h later hand_acts_overdue reads 0; a hand_run,
+    tick_gap, clear, unreasoned act, non-Conductor actor, or owner-gated move without owner evidence still reads
+    overdue."""
+    if MH is None:
+        ok(False, "conductor acts: maturation_hands.py exists")
+        return
+    root = tempfile.mkdtemp(prefix="mat_hands_cond_")
+    was = os.environ.get("RM_MATURATION_DISPATCH_DIR")
+    os.environ["RM_MATURATION_DISPATCH_DIR"] = os.path.join(root, "state")
+    try:
+        MD.sdir()
+        os.makedirs(os.path.join(root, "design", "concepts", "C", "version"))
+        t0 = NOW
+        # Part 1: the ticket's exact acceptance case — a CONDUCTOR hand_move with a why open 25 h reads overdue 0
+        with open(os.path.join(root, "design", "concepts", "C", "version", "stage_record.json"), "w") as f:
+            json.dump({"moves": [
+                {"from": "offline_build", "to": "blind_challenge", "at": MH.iso(t0), "by": "CONDUCTOR",
+                 "why": "Stage 3 complete: all offline exit tests pass on main"},
+                {"from": "blind_challenge", "to": "blind_challenge", "at": MH.iso(t0 + 10), "by": "CONDUCTOR",
+                 "why": "one round", "confirmed": {"conductor_decision": "no second blind round; fresh read only"}},
+                {"from": "preflight", "to": "offline_build", "at": MH.iso(t0 + 20), "by": "CONDUCTOR",
+                 "why": "route", "confirmed": {"owner_said": "per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS: build on Gemini"}}]}, f)
+        with open(MD.releases_path(), "w") as f:
+            f.write(json.dumps({"id": "rel-cond-1", "ts": MH.iso(t0 + 30), "mod": "C", "stage": "blind_challenge",
+                                "by": "BENCH", "read_tokens": 25_000_000, "release_tokens": 5_000_000,
+                                "why": "Conductor release under 2026-11-15 card: mod is converging"}) + "\n")
+        st = {"hands": {"since": t0 - 10, "last_tick": t0 + 25 * 3600 - 60},
+              "mods": {"C": {"steward": {"k1": {"unit": "rm-st-1", "item": "RIMMANDRAKE_CLOSE_C_DIRECT"},
+                                         "k2": {"unit": "rm-st-2", "item": "RIMMANDRAKE_CLOSE_C_DEL"},
+                                         "k3": {"unit": "rm-st-3", "item": "RIMMANDRAKE_CLOSE_C_AUTH"}}}}}
+        events = [
+            {"event": "close", "id": "RIMMANDRAKE_CLOSE_C_DIRECT", "seat": "BENCH", "ts": MH.iso(t0 + 40),
+             "why": "direct line"},
+            {"event": "drop", "id": "RIMMANDRAKE_CLOSE_C_DEL", "seat": "CONDUCTOR", "ts": MH.iso(t0 + 45),
+             "why": "delegated: conductor act"},
+            {"event": "drop", "id": "RIMMANDRAKE_CLOSE_C_AUTH", "seat": "CONDUCTOR", "ts": MH.iso(t0 + 50),
+             "why": "", "perRuling": "RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS"}]
+        fx = {"events": lambda: events, "known": lambda: set(), "record": lambda u: None,
+              "lane_units": lambda: set(), "quiet_gap": True}
+        rd = {"needs_conductor": []}
+        MH.observe(root, dict(CFG, advancing=["C"]), st, {"C": {"stage": "blind_challenge", "runs_seen": []}},
+                   t0 + 25 * 3600, rd, fx)
+        ok(rd["hand_acts"]["overdue"] == 0 and rd["hand_acts"]["open"] == 0,
+           "conductor acts 1: CONDUCTOR hand_moves (reasoned / conductor_decision / owner_said), ceiling_release, "
+           "and reasoned/direct-line hand_closes fold by themselves; 25 h later overdue reads 0", rd["hand_acts"])
+        # Part 2: a hand_run on the same mod still reads overdue 1 at 25 h
+        facts_run = {"C": {"stage": "blind_challenge", "runs_seen": [
+            {"unit": "rm-hand-judge-c", "item": "RIMMANDRAKE_JUDGE_C_BLIND_CYCLE_ONE", "at": t0 + 60}]}}
+        rd2 = {"needs_conductor": []}
+        MH.observe(root, dict(CFG, advancing=["C"]), st, facts_run, t0 + 25 * 3600 + 60, rd2, fx)
+        ok(rd2["hand_acts"]["overdue"] == 1 and rd2["hand_acts"]["ids"] == ["run-rm-hand-judge-c"],
+           "conductor acts 2: a hand_run still stays open and reads overdue 1 at 25 h", rd2["hand_acts"])
+        # Part 3: already-recorded open Conductor moves fold on backfill/next tick without manual fold
+        old_id = "move-C-%d" % (t0 + 70)
+        MH._append(MH.ACTS, MH._act(old_id, t0 + 70, "hand_move", "C",
+                                    "moved blind_challenge -> in_game by CONDUCTOR, naming no run",
+                                    "Conductor call under 2026-12-06 ruling: mod passes blind challenge")
+                   | {"recorded": t0 + 80})
+        rd3 = {"needs_conductor": []}
+        MH.observe(root, dict(CFG, advancing=["C"]), st, facts_run, t0 + 25 * 3600 + 120, rd3, fx)
+        ok(old_id in MH.read_folds() and rd3["hand_acts"]["overdue"] == 1,
+           "conductor acts 3: an already-recorded open Conductor move folds automatically on the next tick",
+           (MH.read_folds().get(old_id), rd3["hand_acts"]))
+    finally:
+        if was is None:
+            os.environ.pop("RM_MATURATION_DISPATCH_DIR", None)
+        else:
+            os.environ["RM_MATURATION_DISPATCH_DIR"] = was
+        shutil.rmtree(root, ignore_errors=True)
+
+
 def cli_main():
     result = subprocess.run([sys.executable, __file__, "--only", "his-walk"], capture_output=True, text=True)
     ok(result.returncode != 0 and "his-walk" in result.stderr and "all PASS" not in result.stdout,
@@ -1035,7 +1112,7 @@ SECTIONS = (("stalled", stalled_main), ("stop", stop_main), ("retry", retry_main
             ("acts", acts_main), ("chores", chores_main), ("false_hands", false_hands_main),
             ("road_back", road_back_main), ("fold_later", fold_later_main), ("reclass", reclass_main),
             ("continued", continued_main), ("his_walk", his_walk_main),
-            ("clock", clock_main), ("cli", cli_main))
+            ("clock", clock_main), ("conductor_acts", conductor_acts_main), ("cli", cli_main))
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
