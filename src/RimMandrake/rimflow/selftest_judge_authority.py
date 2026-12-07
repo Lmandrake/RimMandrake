@@ -41,7 +41,7 @@ class Reg:
     """A temp folder registry with one model family `fam`: brief j.py (code) and j.md (the judge's words), CALIBRATED at
     the brief's hash now. Its model_check runs chk.py, which this class rewrites."""
 
-    KEYS = ("RM_JUDGE_CALIBRATION", "RM_CALIBRATION_ROOT", "RM_REFUSAL_DIR", RC.GENERATING_ENV)
+    KEYS = ("RM_JUDGE_CALIBRATION", "RM_CALIBRATION_ROOT", "RM_REFUSAL_DIR", "RM_MATURATION_DISPATCH_DIR", RC.GENERATING_ENV)
 
     def __init__(self, brief=("j.py", "j.md")):
         self.brief = list(brief)
@@ -59,7 +59,8 @@ class Reg:
         with open(os.path.join(self.cal, "fam.json"), "w") as f:
             json.dump(row, f, indent=1, sort_keys=True)
         os.environ.update(RM_JUDGE_CALIBRATION=self.cal, RM_CALIBRATION_ROOT=self.root,
-                          RM_REFUSAL_DIR=os.path.join(self.root, "store"))
+                          RM_REFUSAL_DIR=os.path.join(self.root, "store"),
+                          RM_MATURATION_DISPATCH_DIR=os.path.join(self.root, "dispatch"))
         os.environ.pop(RC.GENERATING_ENV, None)
         return self
 
@@ -90,6 +91,7 @@ class Reg:
             calls.append((family, key))
             return 0, "STARTED unit-%d" % len(calls), "unit-%d" % len(calls)
         launch.calls = calls
+        launch.done = lambda fam: {"unit": "unit-%d" % len(calls)}      # the last unit ended with its own result
         return launch
 
 
@@ -106,26 +108,37 @@ def t_a_code_edit_near_the_brief_keeps_the_status():
 def t_an_edit_of_the_judges_words_queues_a_calibration_and_keeps_the_status():
     with Reg(brief=("j.md",)) as F:
         go = F.launcher()
-        r = W.tick(NOW, launcher=go, alive=lambda u: False)
+        r = W.tick(NOW, launcher=go, alive=lambda u: False, result=go.done)
         check("a row at its brief starts no calibration", go.calls == [] and r["launched"] == [], r)
         F.put("j.md", "You are the judge. Refuse a bad claim, and say why.\n")
         key = W.key_of("fam")
-        r = W.tick(NOW + 60, launcher=go, alive=lambda u: False)
+        r = W.tick(NOW + 60, launcher=go, alive=lambda u: False, result=go.done)
         check("the judge's own words changed: one unit is started for that family at that brief hash",
               go.calls == [("fam", key)] and r["launched"] == ["fam"], (go.calls, r))
         check("the row still reads CALIBRATED while the run is out", RC.status("fam") == "CALIBRATED"
               and RC.advisory("fam") is False)
         r = W.tick(NOW + 120, launcher=go, alive=lambda u: True)
         check("a second pass while the unit lives starts no second unit", len(go.calls) == 1, go.calls)
-        r = W.tick(NOW + 60 + W.RETRY_S - 1, launcher=go, alive=lambda u: False)
+        r = W.tick(NOW + 60 + W.RETRY_S - 1, launcher=go, alive=lambda u: False, result=go.done)
         check("a unit that ended with no new status is not started again before the retry gap", len(go.calls) == 1, go.calls)
-        W.tick(NOW + 60 + W.RETRY_S + 1, launcher=go, alive=lambda u: False)
+        W.tick(NOW + 60 + W.RETRY_S + 1, launcher=go, alive=lambda u: False, result=go.done)
         check("after the gap it starts one more (try 2)", len(go.calls) == 2, go.calls)
-        W.tick(NOW + 2 * W.RETRY_S + 100, launcher=go, alive=lambda u: False)
-        W.tick(NOW + 3 * W.RETRY_S + 200, launcher=go, alive=lambda u: False)
+        W.tick(NOW + 2 * W.RETRY_S + 100, launcher=go, alive=lambda u: False, result=go.done)
+        W.tick(NOW + 3 * W.RETRY_S + 200, launcher=go, alive=lambda u: False, result=go.done)
         check("never more than TRIES units at one brief hash", len(go.calls) == W.TRIES, go.calls)
         F.put("j.md", "You are the judge. A third wording.\n")
-        W.tick(NOW + 4 * W.RETRY_S + 300, launcher=go, alive=lambda u: False)
+        # a unit that ended with no result of its own (a system kill) spends no try
+        gone = F.launcher()
+        F.put("j.md", "You are the judge. A fourth wording.\n")
+        t0 = NOW + 10 * W.RETRY_S
+        W.tick(t0, launcher=gone, alive=lambda u: False, result=lambda fam: None)
+        W.tick(t0 + W.RETRY_S + 1, launcher=gone, alive=lambda u: False, result=lambda fam: None)
+        W.tick(t0 + 2 * W.RETRY_S + 2, launcher=gone, alive=lambda u: False, result=lambda fam: None)
+        W.tick(t0 + 3 * W.RETRY_S + 3, launcher=gone, alive=lambda u: False, result=lambda fam: None)
+        check("units killed before any result spend no try: a fresh unit still starts every retry gap", len(gone.calls) >= 3,
+              gone.calls)
+        F.put("j.md", "You are the judge. A third wording.\n")
+        W.tick(NOW + 4 * W.RETRY_S + 300, launcher=go, alive=lambda u: False, result=go.done)
         check("a new wording starts its own tries", len(go.calls) == W.TRIES + 1, go.calls)
 
 
@@ -320,10 +333,17 @@ def t_the_watch_unit_calibrates_one_family_and_publishes_its_row():
 
 
 def main():
-    for name, fn in sorted(globals().items()):
-        if name.startswith("t_"):
-            print("== " + name)
-            fn()
+    tests = (t_a_code_edit_near_the_brief_keeps_the_status,
+             t_an_edit_of_the_judges_words_queues_a_calibration_and_keeps_the_status,
+             t_a_failed_run_removes_the_status,
+             t_a_run_with_no_verdict_removes_nothing,
+             t_calibrate_never_resets_a_row,
+             t_a_failed_or_long_untested_family_rings_one_alarm,
+             t_the_look_rows_name_prompt_text_not_code,
+             t_the_watch_unit_calibrates_one_family_and_publishes_its_row)
+    for fn in tests:
+        print("== " + fn.__name__)
+        fn()
     print("%d failure(s)" % len(FAILS))
     return 1 if FAILS else 0
 

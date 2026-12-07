@@ -2708,17 +2708,6 @@ that folder once instead of listing every file inside it.
 """
 
 
-# The lane-2 words of a cycle look (the text after the packet). The calibration rows hash these two constants with
-# JUDGE_INSTRUCTIONS and judge_launch_spec, not the code around them (design/specs/2026-12-07-keep-judge-authority/boundary.md).
-LANE2_PREFIX = "\nLane 1 is sealed. Use these independent rows in lane 2: "
-LANE2_SUFFIX = ("\nRerun the scoped offline deciders and plant faults to show the checks find them. Restore "
-                "every planted change after reading it. A PASS also returns blind_receipt with "
-                "reruns (list of test, command, rc, result (the word PASS or FAIL only)), faults (list of objects with id, class (Problem or "
-                "Polish) and what; a PASS lists only Polish; [] when none), tests_edited (list), and "
-                "planted_results (list of id, command, observed, caught, tree_clean_after). Report a refusal "
-                "instead of editing the judged code. Work inside this room.")
-
-
 def look_store():
     import detached_helper as DH
     return os.environ.get("RM_CARDS_LOOK_STORE") or os.path.join(DH.state_dir(), "judge_looks")
@@ -2973,6 +2962,17 @@ def _json_answer(result):
             if isinstance(answer, dict):
                 return answer
         return {"malformed": str(exc)}
+
+
+# The lane-2 words of a cycle look (the text after the packet). The calibration rows hash these two constants with
+# JUDGE_INSTRUCTIONS and judge_launch_spec, not the code around them (design/specs/2026-12-07-keep-judge-authority/boundary.md).
+LANE2_PREFIX = "\nLane 1 is sealed. Use these independent rows in lane 2: "
+LANE2_SUFFIX = ("\nRerun the scoped offline deciders and plant faults to show the checks find them. Restore "
+                "every planted change after reading it. A PASS also returns blind_receipt with "
+                "reruns (list of test, command, rc, result (the word PASS or FAIL only)), faults (list of objects with id, class (Problem or "
+                "Polish) and what; a PASS lists only Polish; [] when none), tests_edited (list), and "
+                "planted_results (list of id, command, observed, caught, tree_clean_after). Report a refusal "
+                "instead of editing the judged code. Work inside this room.")
 
 
 def prepare(root, mod, kind, commit, model, runner):

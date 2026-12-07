@@ -281,6 +281,10 @@
    "n": 1,
    "why": "re-plans once when origin/main moves while leveling the review plan; on a second move tick returns COULD_NOT_LOOK without charging any review branch or trial, and the next tick runs again"
   },
+  "src/RimMandrake/rimflow/judge_calibration_watch.py::tick::b['tries'] >= TRIES": {
+   "n": 1,
+   "why": "counts calibration units started at one brief hash; a unit killed before its result, or whose clone read another hash, is given back once (the result check just above it; CLAUDE.md: a system failure spends no trial); a FAILED row is read apart as the brief's fault"
+  },
   "src/RimMandrake/rimflow/maturation_dispatch.py::decide::fails >= WHOLE_JOB_MAX_FAILS": {
    "n": 1,
    "why": "counts Stage 3 whole-job build failures on the same AUTOBUILD ticket (explicitly voided runs are spared via void_why); two failures stop the mod and post for the Conductor without falling back to Claude (RIMMANDRAKE_BUILD_TICK_SENDS_MOD_BUILDS_TO_GEMINI_BY_ONE_SETTING)"

@@ -20,6 +20,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import probe_result  # noqa: E402
 import refusal_contract as RC  # noqa: E402
 
 TRIES = 2               # calibration units at one brief hash. Danger: a calibration that cannot end, paid every tick
@@ -33,10 +34,9 @@ def book_path():
 
 
 def _book():
-    try:
-        return RC._read(book_path())
-    except (OSError, ValueError):
-        return {}
+    """-> the book; none yet reads {}. A book that exists and cannot be read raises: an empty book would start a unit that
+    the real one already counts."""
+    return RC._read(book_path())
 
 
 def key_of(family):
@@ -56,19 +56,31 @@ def readings():
 
 
 def _alive_default(unit):
+    """-> True, False, or a could-not-look answer (not False: the unit counts as alive, so nothing doubles)."""
     try:
         import maturation_dispatch as MD
-        return MD.unit_active(unit)
-    except Exception:       # noqa: BLE001  could not look: the unit counts as alive, so nothing doubles
-        return None
+        got = MD.unit_active(unit)
+        return got if got is not None else probe_result.could_not_look("systemd could not say whether %s runs" % unit)
+    except Exception as e:      # noqa: BLE001
+        return probe_result.could_not_look("%s: %s" % (type(e).__name__, e))
 
 
-def tick(now=None, launcher=None, alive=None):
+def _result_default(family):
+    """-> the last watch unit's result for `family` (look_cal_worker writes it), or None."""
+    import maturation_dispatch as MD
+    path = os.path.join(MD.watch_cal_dir(), "%s.json" % family)
+    return RC._read(path) if os.path.isfile(path) else None      # none yet reads None; a bad file raises
+
+
+def tick(now=None, launcher=None, alive=None, result=None):
     """One pass. -> {"launched": [family], "rang": [family], "cleared": [family], "waiting": {family: why}}.
-    launcher(family, key) -> (rc, text, unit); alive(unit) -> True, False or None (could not look: counts as alive)."""
+    launcher(family, key) -> (rc, text, unit); alive(unit) -> True, False or None (could not look: counts as alive);
+    result(family) -> the last unit's result dict or None. A unit that ended with no result of its own (a system kill) or
+    with a key_mismatch spends no try: it is given back once (CLAUDE.md, a system failure spends no trial)."""
     now = time.time() if now is None else now
     launcher = launcher or default_launcher
     alive = alive or _alive_default
+    result = result or _result_default
     book = _book()
     res = {"launched": [], "rang": [], "cleared": [], "waiting": {}}
     for r in readings():
@@ -92,6 +104,11 @@ def tick(now=None, launcher=None, alive=None):
             b.update(key=r["key"], tries=0, at=None, unit=None)       # new words: their own tries
         # a unit of this key that has ended without moving the status leaves tries and `at` as they were
         live = bool(b.get("unit")) and alive(b["unit"]) is not False
+        if b.get("unit") and not live and b.get("refunded") != b["unit"]:
+            got = result(fam)
+            if not (isinstance(got, dict) and got.get("unit") == b["unit"] and not got.get("key_mismatch")):
+                b["tries"] = max(0, int(b.get("tries") or 0) - 1)      # killed before its result, or the unit's own fault
+                b["refunded"] = b["unit"]
         if state != "FAILED":       # the same words that FAILED would fail the same way: no run
             if live:
                 res["waiting"][fam] = "unit %s is calibrating it" % b["unit"]
