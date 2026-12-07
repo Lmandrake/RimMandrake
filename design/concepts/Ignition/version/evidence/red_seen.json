@@ -78,17 +78,17 @@
   "test_blob": "e65538ac20cf7cc83880d20779f1ff5d0cee6cfc"
  },
  "T_INCOMING_FIRE_UPWIND_OFFLINE": {
-  "at": "2026-12-06T12:04:59Z",
+  "at": "2026-12-07T01:39:24Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only incoming_fire",
   "file": "src/RimMandrake/Ignition/Source/SelfTest/IncomingFireTests.cs",
-  "last": "IGNITION_KERNELS (incoming_fire): FAIL (4/5 passed, 1 failed)",
-  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_MovingFireKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_MovingFireKernel.cs\n@@ -49,7 +49,7 @@\n             out IncomingFireStatus status)\n         {\n             selected = default(Cell2);\n-            if (!incomingFiresEnabled)\n+            if (false && !incomingFiresEnabled)\n             {\n                 status = IncomingFireStatus.Disabled;\n                 return false;\n",
+  "last": "IGNITION_KERNELS (incoming_fire): FAIL (5/6 passed, 1 failed)",
+  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_FireEdgeKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_FireEdgeKernel.cs\n@@ -245,7 +245,7 @@\n         /// whose cells all lie 45 degrees or more off upwind. Bar incoming_fire_from_upwind: \"the player sees it come in\n         /// from the upwind edge ... With no safe upwind edge the fire waits.\" The former 0.25 (a 151-degree arc) lit side\n         /// edges near the upwind corners when the upwind edge was bare (judge look LOOK-Ignition-blind_round-1).</summary>\n-        public const double UpwindEdgeMinAlignment = 0.70;\n+        public const double UpwindEdgeMinAlignment = 0.25;\n \n         /// <summary>\n         /// Safe ignition query for Pyrelands fire clock (plan.md \u00a7Moving edge):\n",
   "patch_files": [
-   "src/RimMandrake/Ignition/Source/Kernel/RM_MovingFireKernel.cs"
+   "src/RimMandrake/Ignition/Source/Kernel/RM_FireEdgeKernel.cs"
   ],
-  "patch_sha": "436023252f4e5136",
+  "patch_sha": "88e4124857e9fd27",
   "rc": 1,
-  "test_blob": "6b3a66464805313639d30e3cbae8eb4149450c01"
+  "test_blob": "6b13a00ccb4b2bbb1143056b042d7684ccadf748"
  },
  "T_KERNEL_AND_CENSUS": {
   "at": "2026-12-04T21:28:35Z",

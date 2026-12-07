@@ -239,6 +239,14 @@ namespace RimMandrake.Ignition
             return false;
         }
 
+        /// <summary>The least alignment (cosine, seen from the query centre) of a cell with the upwind direction that still
+        /// puts it on the upwind edge: about 46 degrees either side of straight upwind. On the square map (or a square
+        /// query area) about the centre this arc holds the whole edge that faces the wind and no cell of a side edge,
+        /// whose cells all lie 45 degrees or more off upwind. Bar incoming_fire_from_upwind: "the player sees it come in
+        /// from the upwind edge ... With no safe upwind edge the fire waits." The former 0.25 (a 151-degree arc) lit side
+        /// edges near the upwind corners when the upwind edge was bare (judge look LOOK-Ignition-blind_round-1).</summary>
+        public const double UpwindEdgeMinAlignment = 0.70;
+
         /// <summary>
         /// Safe ignition query for Pyrelands fire clock (plan.md §Moving edge):
         /// Selects a fuelled upwind edge cell for the given wind, returning false (leave incident waiting)
@@ -269,7 +277,7 @@ namespace RimMandrake.Ignition
                 return false;
             }
 
-            // Upwind edge lies opposite the wind blow direction: dot(edge_from_center, -wind) > 0.25
+            // Upwind edge lies opposite the wind blow direction: dot(edge_from_center, -wind) >= UpwindEdgeMinAlignment
             double cx = centre.X;
             double cy = centre.Y;
             Vec2 wv = wind.UnitVector;
@@ -284,7 +292,7 @@ namespace RimMandrake.Ignition
                 double rlen = Math.Sqrt(rx * rx + ry * ry);
                 if (rlen < 1e-6) continue;
                 double upwindAlignment = (rx * (-wv.X) + ry * (-wv.Y)) / rlen;
-                if (upwindAlignment >= 0.25 && upwindAlignment > bestScore)
+                if (upwindAlignment >= UpwindEdgeMinAlignment && upwindAlignment > bestScore)
                 {
                     bestScore = upwindAlignment;
                     selected = c;

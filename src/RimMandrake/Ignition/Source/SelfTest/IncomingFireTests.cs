@@ -91,6 +91,70 @@ namespace RimMandrake.Ignition.SelfTest
                 Console.WriteLine("  incoming_fire/blocked_upwind_edge_waits_never_lights_downwind: bare + foam/submerged wait verified");
             });
 
+            // Judge look LOOK-Ignition-blind_round-1 (sealed refusal, key T_INCOMING_FIRE_UPWIND_OFFLINE, "missing"): with the
+            // upwind edge bare and fuel only on the side edges near the upwind corners, the fire must wait. It must not come in
+            // from a side edge. Before the fix the 0.25 alignment gate (a 151-degree arc) lit (6,5) on the south edge here.
+            t.RunCase("incoming_fire/side_edge_fuel_only_waits_and_lit_cell_is_on_the_upwind_edge", () =>
+            {
+                var perimeter = Perimeter(5, 5, 21); // x 5..25, y 5..25; centre (15,15)
+                var centre = new Cell2(15, 15);
+                WindSample eastWind = new WindSample(5.0, 0.0); // blows east (+x): the upwind edge is the west edge x = 5
+
+                // 1. The refusal's case: the west edge (corners included) bare, dry grass on the south and north edges x 6..14.
+                var sideMap = new FakeMap(40, FuelKind.Bare, 1.0);
+                for (int x = 6; x <= 14; x++)
+                {
+                    sideMap.SetFuel(new Cell2(x, 5), FuelKind.Dry);
+                    sideMap.SetFuel(new Cell2(x, 25), FuelKind.Dry);
+                }
+                var sideEdge = new RM_FireEdgeKernel();
+                bool sideLit = RM_MovingFireKernel.TryStartIncomingFire(
+                    sideMap, sideEdge, eastWind, default(PrevailingWindSpec), perimeter, centre, 100,
+                    RM_IgnitionSettingsData.ShippedDefaults(), "incoming_fire", "caller", null,
+                    out Cell2 sideCell, out IncomingFireStatus sideStatus);
+                TestRunner.AssertTrue(!sideLit,
+                    $"side-edge fuel only: the fire must wait, but it came in at ({sideCell.X},{sideCell.Y}) on a side edge");
+                TestRunner.AssertEqual(IncomingFireStatus.WaitingNoUpwindFuel, sideStatus, "side-edge fuel only: status");
+                TestRunner.AssertEqual(0, sideEdge.Fires.Count, "side-edge fuel only: zero fires");
+
+                // 2. Every wind bearing: fuel only the perimeter cells that lie off the upwind edge (more than 47 degrees from
+                // upwind, seen from the centre). The fire waits at every bearing; a side-edge or downwind ignition is a failure.
+                int waits = 0;
+                for (int deg = 0; deg < 360; deg += 5)
+                {
+                    WindSample wind = new WindSample(5.0, deg);
+                    Vec2 wv = wind.UnitVector;
+                    var map = new FakeMap(40, FuelKind.Bare, 1.0);
+                    foreach (Cell2 c in perimeter)
+                    {
+                        double rx = c.X - centre.X, ry = c.Y - centre.Y;
+                        double dot = (rx * (-wv.X) + ry * (-wv.Y)) / Math.Sqrt(rx * rx + ry * ry);
+                        if (dot < Math.Cos(47.0 * Math.PI / 180.0)) map.SetFuel(c, FuelKind.Dry);
+                    }
+                    var edge = new RM_FireEdgeKernel();
+                    bool lit = RM_MovingFireKernel.TryStartIncomingFire(
+                        map, edge, wind, default(PrevailingWindSpec), perimeter, centre, 100,
+                        RM_IgnitionSettingsData.ShippedDefaults(), "incoming_fire", "caller", null,
+                        out Cell2 cell, out IncomingFireStatus st);
+                    TestRunner.AssertTrue(!lit && st == IncomingFireStatus.WaitingNoUpwindFuel && edge.Fires.Count == 0,
+                        $"angle {deg}: upwind edge bare, expected the fire to wait, got {st} at ({cell.X},{cell.Y})");
+                    waits++;
+                }
+
+                // 3. The whole upwind edge serves, not only its middle: fuel only the west edge next to a corner.
+                var cornerMap = new FakeMap(40, FuelKind.Bare, 1.0);
+                var nearCorner = new Cell2(5, 6);
+                cornerMap.SetFuel(nearCorner, FuelKind.Dry);
+                var cornerEdge = new RM_FireEdgeKernel();
+                bool cornerLit = RM_MovingFireKernel.TryStartIncomingFire(
+                    cornerMap, cornerEdge, eastWind, default(PrevailingWindSpec), perimeter, centre, 100,
+                    RM_IgnitionSettingsData.ShippedDefaults(), "incoming_fire", "caller", null,
+                    out Cell2 cornerCell, out IncomingFireStatus cornerStatus);
+                TestRunner.AssertTrue(cornerLit && cornerStatus == IncomingFireStatus.Lit, $"west edge near the corner lights, got {cornerStatus}");
+                TestRunner.AssertEqual(nearCorner, cornerCell, "the lit cell is the fuelled west-edge cell");
+                Console.WriteLine($"  incoming_fire/side_edge_fuel_only_waits_and_lit_cell_is_on_the_upwind_edge: side-only waits, {waits} bearings wait with the upwind edge bare, west edge near corner lights at ({cornerCell.X},{cornerCell.Y})");
+            });
+
             t.RunCase("incoming_fire/calm_serves_any_fuelled_edge_and_prevailing_biases_choice", () =>
             {
                 var map = new FakeMap(40, FuelKind.Bare, 1.0);
