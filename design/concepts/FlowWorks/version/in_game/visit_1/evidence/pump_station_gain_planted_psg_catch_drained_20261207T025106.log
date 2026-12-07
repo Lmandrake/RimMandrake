@@ -1,0 +1,6 @@
+FAIL design\concepts\FlowWorks\version\in_game\visit_1\evidence\pump_station_gain_planted_psg_catch_drained_20261207T025106.json AssertionError("rows not all PASS: [('PSG_station_keeps_every_end_fed', 'PASS'), ('PSG_small_pump_cannot_keep_them', 'PASS'), ('PSG_station_draws_deep', 'PASS'), ('PSG_small_pump_refuses_deep', 'PASS'), ('PSG_due_sprinkler_sprays_under_load', 'PASS'), ('PSG_no_liquid_made', 'FAIL'), ('PSG_no_new_error_line', 'PASS')]")
+[bridge split] 51.7 s wall: load 0.3 / ticks 11.7 / reads 3.3 / other 10.6 / outside calls 25.8 s
+[bridge split] WARN 934 calls of jawa/mod_settings_fields (6.0 s): batch them
+[bridge split] WARN 183 calls of jawa/flowworks_excavation_drive (1.1 s): batch them
+[bridge split] WARN 115 calls of jawa/flowworks_excavation_rect (2.0 s): batch them
+[bridge split] WARN 57 calls of jawa/safe_advance (11.7 s): batch them

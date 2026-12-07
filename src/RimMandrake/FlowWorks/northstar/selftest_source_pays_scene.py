@@ -246,6 +246,10 @@ class Fake:
             return {'success': True, 'weather': {'current': self.weather, 'rainRate': 1.0 if self.weather == 'Rain' else 0.0}}
         if tool == 'jawa/spawn_batch':
             return {'success': True}
+        if tool == 'jawa/list_pawns':            # ticks_fed tops up the calm site's colonists between steps
+            return {'success': True, 'pawns': [{'id': 'Colonist_1', 'dead': False}]}
+        if tool == 'jawa/pawn_need':
+            return {'success': True}
         if tool == 'jawa/mod_settings_field':
             if kw.get('action') == 'set':
                 self.settings[kw['field']] = kw.get('value')

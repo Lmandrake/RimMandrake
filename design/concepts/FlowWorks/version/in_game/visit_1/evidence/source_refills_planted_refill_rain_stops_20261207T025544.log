@@ -1,0 +1,7 @@
+FAIL design\concepts\FlowWorks\version\in_game\visit_1\evidence\source_refills_planted_refill_rain_stops_20261207T025544.json AssertionError("rows not all PASS: [('SRC_refill_visible', 'FAIL')]")
+[bridge split] 104.2 s wall: load 0.3 / ticks 67.1 / reads 4.5 / other 8.6 / outside calls 23.7 s
+[bridge split] WARN 567 calls of jawa/pawn_need (3.8 s): batch them
+[bridge split] WARN 200 calls of jawa/flowworks_excavation_drive (1.6 s): batch them
+[bridge split] WARN 197 calls of jawa/list_pawns (3.1 s): batch them
+[bridge split] WARN 190 calls of jawa/static_call (1.4 s): batch them
+[bridge split] WARN 190 calls of jawa/safe_advance (67.1 s): batch them

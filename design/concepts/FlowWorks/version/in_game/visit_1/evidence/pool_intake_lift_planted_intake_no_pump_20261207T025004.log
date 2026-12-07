@@ -1,0 +1,2 @@
+FAIL design\concepts\FlowWorks\version\in_game\visit_1\evidence\pool_intake_lift_planted_intake_no_pump_20261207T025004.json AssertionError("rows not all PASS: [('PIL_pool_falls_and_tank_fills', 'FAIL'), ('PIL_control_without_pump_draws_nothing', 'PASS'), ('PIL_stops_past_lift_or_exposed_with_reason', 'PASS'), ('PIL_control_inspect_says_no_pump', 'PASS'), ('PIL_no_new_error_line', 'PASS')]")
+[bridge split] 16.3 s wall: load 0.3 / ticks 0.8 / reads 1.3 / other 2.0 / outside calls 12.0 s

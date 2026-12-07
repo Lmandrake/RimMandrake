@@ -87,6 +87,9 @@ class Fake:
                 ox, oz = C.O[0] + 4, C.O[1] + 4
                 xy = tuple(map(int, a.split(',')))
                 if xy == (ox + 4, oz + 3):
+                    if self.fault == 'IDLE_NOT_LIFT':      # stopped, but for no pump: no lift reason in the inspect text
+                        self.stopped = True
+                        return {'success': True, 'result': 'INTAKE present=True pump=False liquid=True lift=0.0 surf=-7.5 drawing=False inspect=Idle: no working pump on this network.'}
                     if self.fault == 'NO_STOP_REASON':
                         return {'success': True, 'result': 'INTAKE present=True pump=True liquid=True lift=8.0 surf=-8.5 drawing=True inspect=Active'}
                     self.stopped = True
@@ -107,6 +110,7 @@ def main():
     for flt, row_id in (('NO_DRAW', 'PIL_pool_falls_and_tank_fills'),
                         ('CONTROL_DRAWS', 'PIL_control_without_pump_draws_nothing'),
                         ('NO_STOP_REASON', 'PIL_stops_past_lift_or_exposed_with_reason'),
+                        ('IDLE_NOT_LIFT', 'PIL_stops_past_lift_or_exposed_with_reason'),
                         ('ERROR_LINE', 'PIL_no_new_error_line')):
         r = run(flt)
         row = {x['id']: x['status'] for x in r['rows']}
@@ -116,7 +120,7 @@ def main():
         r = run(flt)
         row = {x['id']: x['status'] for x in r['rows']}
         assert row[row_id] == 'UNMEASURED', (flt, row)
-    print('selftest_pool_intake_lift_scene: PASS (7/7 cases: clean + 4 faults + 2 vacuous)')
+    print('selftest_pool_intake_lift_scene: PASS (8/8 cases: clean + 5 faults + 2 vacuous)')
 
 
 if __name__ == '__main__':

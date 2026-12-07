@@ -996,9 +996,11 @@ def _source_refills(S):
     S.setting('rainFillPerPulse', SRC_RAIN_FILL)
     S.call('jawa/weather_set', unlock=True)
     S.call('jawa/weather_set', weather='Rain', lockWeather=True)
+    # fed between steps: the calm site's colonists starve inside a game day and the governor stops the advance (visit 1
+    # 2026-12-07, the planted refill_rain_stops reading: 'starving' before its 90,000-tick bound), as sc_canal_film_crops
     waited, first_txt, first = 0, None, None
     while waited < SRC_RAIN_ONSET_MAX:
-        S.ticks(SRC_RAIN_STEP); waited += SRC_RAIN_STEP
+        S.ticks_fed(SRC_RAIN_STEP); waited += SRC_RAIN_STEP
         first_txt = S.sc(NSP, 'ProofReadout', probe)
         first = _litres(first_txt)
         if first is None or first > 0:
@@ -1013,7 +1015,7 @@ def _source_refills(S):
     # lumps of rain the pond reads a litre or two lower (visit 1 2026-12-07 on ArchBig: 1250 L then 1249 L 500 ticks later,
     # and the old `!=` read that debit as the next read and FAILED). A fall is not the refill's progress, and it is no rise.
     while first and rose < SRC_RAIN_ONSET_MAX:
-        S.ticks(SRC_RAIN_STEP); rose += SRC_RAIN_STEP
+        S.ticks_fed(SRC_RAIN_STEP); rose += SRC_RAIN_STEP
         second = _litres(S.sc(NSP, 'ProofReadout', probe))
         if second is None or second > first:
             break
@@ -4009,8 +4011,10 @@ def _pool_intake_lift(S):
     S.row('PIL_control_without_pump_draws_nothing', not blind_b and pB1 == pB0 and tB1 == tB0,
           {'poolBefore': pB0, 'poolAfter': pB1, 'tankBefore': tB0, 'tankAfter': tB1}, unmeasured=blind_b)
     blind_stA = not isinstance(stA, str) or not stA.startswith('INTAKE') or tA1 is None or tA2 is None
-    stopped_ok = (not blind_stA) and ('drawing=False' in stA) and ('lift' in stA.lower() or 'exposed' in stA.lower()) \
-        and tA2 == tA1
+    # the REASON is read from the inspect text alone: the state's own 'lift=' field matched 'lift' on every line, so an
+    # intake idle for no pump passed (visit 1 2026-12-07, the planted intake_no_pump reading)
+    reason = stA.split('inspect=', 1)[1].lower() if not blind_stA and 'inspect=' in stA else ''
+    stopped_ok = (not blind_stA) and ('drawing=False' in stA) and ('lift' in reason or 'exposed' in reason) and tA2 == tA1
     S.row('PIL_stops_past_lift_or_exposed_with_reason', stopped_ok,
           {'intakeA': stA, 'afterTicks': chunks * PIL_CHUNK, 'bound': PIL_DRAW_CHUNKS_MAX * PIL_CHUNK,
            'tankAAtStopThenOneChunkLater': (tA1, tA2), 'series': series[-4:]}, unmeasured=blind_stA)

@@ -1,0 +1,2 @@
+FAIL design\concepts\FlowWorks\version\in_game\visit_1\evidence\rain_fills_moat_planted_rain_moat_roofed_20261207T024942.json AssertionError("rows not all PASS: [('RFM_open_rises_heavy_and_black', 'FAIL'), ('RFM_roofed_and_fuel_stay_dry', 'PASS'), ('RFM_no_new_error_line', 'PASS')]")
+[bridge split] 21.7 s wall: load 0.3 / ticks 6.2 / reads 1.2 / other 2.3 / outside calls 11.7 s
