@@ -3309,3 +3309,12 @@ Outcome: CLEAN
 - what: Re-audited all 244 SWBestiary XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks (`validate_patch.py`: 9 patch files, 0 errors; 0 parse errors; 0 undeclared defNames). Verified `RSW_PekoPeko_Indigo`, flight draw sizes, and all 121 tracked textures across the three edited race files. Only the third-party `DA_LeviathanCrab` target in `Waterline_Lane1.xml` remains could not look. Branch `outside-review/DEF_AUDIT_SWBestiary` (`3fe408456c4`) already holds the matching audit (`read: 244 XML files; findings: 0; could not look: 1`). Rechecked kinds 1 through 5 at `12ae6330742`: `RESULT: 0 left of 2197 matched`; no review jobs remain.
 - landed: main (with this log entry); branch `outside-review/DEF_AUDIT_SWBestiary` (`3fe408456c4`) unchanged
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE pipeline-control-surface boundary.md   Sun Dec  6 16:06:33 PST 2026
+- files: design/specs/2026-11-18-pipeline-control-surface/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-11-18-pipeline-control-surface/boundary.md` whole against `selftest_control.py` and `control.py`. Verified `boundary_check.py` covers 46 of 46 promises and `selftest_control.py` passes (`PASS selftest_control`, `SC_RC=0`). Confirmed `pipe_own`, `ProbeMod`, `run_delay` handling, and every cited repo path match the page. Marked clean; `gemini_scan_census.py` reads `RESULT: 0 left of 2197 matched`.
+- landed: main (with this log entry and clean record)
+- machine: nothing
