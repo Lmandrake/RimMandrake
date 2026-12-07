@@ -70,17 +70,20 @@ def test_identity():
     # CONDUCTOR.md is the whole identity; the role file is an index of the cards (owner's card 2026-12-04)
     check(bool(read(CONDUCTOR)), "CONDUCTOR.md exists")
     low = " ".join(read(CONDUCTOR).lower().split())   # prose wraps: match across line breaks
-    for needle, what in (("the only voice to him", "the single voice to him"),
-                         ("the first line of each reply answers his message", "the reply-first rule"),
-                         ("progress through to an observed outcome", "progress to an observed outcome"),
-                         ("the divergent part of design together", "design with him"),
-                         ("his five acts", "his five acts"),
-                         ("every hold and stop of his", "his holds and stops"),
-                         ("his current instruction, before any general authority", "his current instruction first"),
-                         ("with no `--per-ruling`", "a delegated call takes no ruling flag"),
-                         ("never a number from memory", "numbers never from memory"),
-                         ("src/rimmandrake/rimflow/roles/conductor_cards/", "the cards")):
-        check(needle in low, "CONDUCTOR.md states %s" % what)
+    # "him"/"his" became "the user" (the user's ruling, 2026-12-06): the probes on those rules are regexes that take both
+    E = re.escape
+    for needle, what in ((r"the only voice to (him|the user)", "the single voice to the user"),
+                         (r"the first line of each reply answers (his|the user's) message", "the reply-first rule"),
+                         (E("progress through to an observed outcome"), "progress to an observed outcome"),
+                         (r"you and (he|the user) do the divergent part of design", "design with the user"),
+                         (r"(his|the) five acts", "the user's five acts"),
+                         (r"every hold and stop of (his|the user's)", "the user's holds and stops"),
+                         (r"(his|the user's) current instruction, before any general authority",
+                          "the user's current instruction first"),
+                         (E("with no `--per-ruling`"), "a delegated call takes no ruling flag"),
+                         (E("never a number from memory"), "numbers never from memory"),
+                         (E("src/rimmandrake/rimflow/roles/conductor_cards/"), "the cards")):
+        check(re.search(needle, low) is not None, "CONDUCTOR.md states %s" % what)
     for bad in ("report and wait", "wait for him", "nominal", "interactive mode", "v3", "never done in-window"):
         check(bad not in low, "CONDUCTOR.md no longer says %r" % bad)
     goals = " ".join(read(os.path.join(CARDS, "pipeline.md")).lower().split())
