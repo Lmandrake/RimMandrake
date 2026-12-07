@@ -4315,6 +4315,8 @@ def main(argv=None):
             rc, text = 2, "return: give --unit U, or --all"
         elif args.all:
             rc, text = return_all(publish_ledger=not args.no_publish_ledger, grace_s=args.grace_s)
+            import job_clone_return      # the sweep's second half: a stranded Codex clone (cx-*) gets the same return
+            text = "\n".join([text] + job_clone_return.return_strays())
         else:
             rc, text = return_clone(args.unit, publish_ledger=not args.no_publish_ledger)
     else:

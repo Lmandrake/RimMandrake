@@ -201,3 +201,31 @@ def finish_job(job, clone, result, *, borrowed):
             outcome = {"status": "borrowed", "reason": "cwd.txt names the working directory"} if borrowed else return_clone(clone, job)
             json.dump(dict(result, clone=clone, clone_return=outcome), out)
         os.replace(receipt, job / "done.json")
+
+
+def return_strays(stranded=None, returner=None):
+    """The hourly return sweep's second half: a Codex scratch clone (cx-*) that holds work no remote has, that nothing has
+    touched for an hour and that no live run owns (the pool's own `stranded` reading) gets the same save-then-free return
+    as a finished job's clone. A session that committed in its own clone and stopped (a second Codex session landed the
+    same fix, 2026-12-07 cx-harness-repair-cause-4c678ad7) left it to ring disk.pool_breach until someone returned it by
+    hand (OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL). return_clone keeps the clone, with its reason, on any doubt.
+    -> one line per clone; never raises."""
+    out = []
+    try:
+        if stranded is None:
+            import scratch_clone
+            stranded = scratch_clone.scratch_stranded().get("stranded") or []
+        for path in stranded:
+            name = Path(path).name
+            if not name.startswith("cx-"):
+                continue
+            item = "STRAY_" + re.sub(r"[^A-Z0-9]+", "_", name.upper()).strip("_")
+            job = Path(tempfile.mkdtemp(prefix="stray-return-"))
+            try:
+                receipt = (returner or return_clone)(path, job, item=item)
+            finally:
+                shutil.rmtree(job, ignore_errors=True)
+            out.append("stray %s: %s%s" % (name, receipt.get("status"), " (%s)" % receipt["reason"] if receipt.get("reason") else ""))
+    except Exception as e:  # noqa: BLE001 - a sweep that cannot look says so; it never stops the run sweep before it
+        out.append("stray sweep could not look: %s: %s" % (type(e).__name__, e))
+    return out
