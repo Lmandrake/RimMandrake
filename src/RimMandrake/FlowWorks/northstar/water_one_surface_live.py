@@ -61,6 +61,10 @@ def verdicts(reads, wet_of):
     out = {}
     blind = [k for k, v in reads.items() if not v or not v.get("success") or "colours" not in json.dumps(v)]
     one, second, drained, half = [], [], [], []
+    # A shut gate's own square is judged by SLUICE_SHEET_ON_WET_HALF, never as a drained floor: 0.2.0's
+    # water_reaches_shut_sluice_face draws the wet side's sheet up to the panel, on a gate square that holds 0 dL itself
+    # (visit 1 of 0.2.0, ArchBig 2026-12-07: gates 8 and 10, 0.58 of the square).
+    gate_squares = set(GATES.values())
     for sq, c in reads.items():
         if sq in blind:
             continue
@@ -68,7 +72,7 @@ def verdicts(reads, wet_of):
         wet = wet_of.get(sq)
         if wet:
             one.append((sq, len(cols), round(mixed, 4), [list(k) for k in cols]))
-        if wet is False:
+        if wet is False and sq not in gate_squares:
             fade = [d for d in c["draws"] if d["layer"] == "SectionLayer_Terrain" and d["drawn"] and "water" in (d["material"] or "").lower()]
             cover = [d for d in c["draws"] if d["layer"] == WALLS and d["drawn"] and d["renderQueue"] >= 2440 and d["renderQueue"] < SHEET_QUEUE
                      and d["area"] >= 0.999 and d["aMin"] == 255 and "Terrain" in (d["shader"] or "")]
@@ -88,7 +92,7 @@ def verdicts(reads, wet_of):
     for st, g in GATES.items():
         row = SLUICE_ROWS[st]
         sides = [wet_of.get(sq) for sq in row if sq != g]
-        if g not in reads or wet_of.get(g) is not True or not (True in sides and False in sides):
+        if g not in reads or wet_of.get(g) is None or g in blind or not (True in sides and False in sides):
             continue
         area = sum(sheet_colours(reads[g])[0].values())
         half.append((st, round(area, 4)))
