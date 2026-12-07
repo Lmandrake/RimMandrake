@@ -602,6 +602,10 @@ def t_shadow_sends_gemini_overflow_to_the_work_desktop():
     check.assertEqual((rows["LIST"]["provider"], rows["LIST"]["machine"]), ("Gemini", R.ARCH))
     # a ticket ordered to Gemini with a check is the Work Desktop worker's marked-ticket pass's, whatever Archmagi has
     check.assertEqual((rows["CHECKED"]["provider"], rows["CHECKED"]["machine"]), ("Gemini", gemini_lane.WORK_DESKTOP))
+    rows = plan_for([gemini_lane.WORK_DESKTOP])
+    check.assertEqual(rows["LIST"]["machine"], R.ARCH)
+    check.assertIsNone(rows["CHECKED"]["provider"], rows["CHECKED"])
+    check.assertIn("Work Desktop: its 1 Gemini slots are full", rows["CHECKED"]["why"])
     rows = plan_for([None, None])                    # Archmagi's slots full: the Work Desktop
     check.assertEqual((rows["LIST"]["provider"], rows["LIST"]["machine"]), ("Gemini", gemini_lane.WORK_DESKTOP))
     rows = plan_for([None, None, gemini_lane.WORK_DESKTOP])      # both full: it waits, and the row says why for each
