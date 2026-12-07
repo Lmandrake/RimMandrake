@@ -967,13 +967,16 @@ def his_word_line(rec):
         hw.get("reading"))
 
 
-def exit_met_clause(root, mod, rec, cur, owner, clause, rec_ref, req_ref, game_only_bars=None):
+def exit_met_clause(root, mod, rec, cur, owner, clause, rec_ref, req_ref, game_only_bars=None, conductor=None):
     """RIMMANDRAKE_BIND_ADVANCE_TO_EXIT_READINGS: a forward move out of the blind challenge or the in-game stage needs
     the program's exit reading met (read_exit of the current cycle, read_ingame_exit of the current visit) with nothing
     blocking it; a steward's word alone no longer moves a mod past either. The only override is his OWNER event
     (--owner-said OWNER:<tsn>) newer than the reading it overrides (the newest of the cycle or visit's opening and its
     evidence files). A reading that cannot be made is not met; a reader that is itself wrong is repaired, never waved
-    past. game_only_bars ({bar: [item ids]}, given only when the move is game-only and its `game_only` clause passed)
+    past. The Conductor window's own decision (--conductor-decision, from the window: conductor_decides) passes the clause
+    too, recorded as the Conductor's act (owner, 2026-12-06, item
+    RIMMANDRAKE_ENACT_CONDUCTOR_ADVANCES_PAST_GATES_LATER_PHASE_NEVER_HOLDS: "Of COURSE you can advance something past
+    gates... that's literally one of your functions!"); no helper, steward run or tick gains this. game_only_bars ({bar: [item ids]}, given only when the move is game-only and its `game_only` clause passed)
     reads the blind exit the game-only way (read_exit; RIMMANDRAKE_UNBLOCK_GAME_ONLY_ADVANCE_AT_BLIND_EXIT)."""
     tt, terr = read_json(root, mod, "version/test_table.json")
     blocked = [] if tt is not None else ["version/test_table.json: %s" % terr]
@@ -998,17 +1001,35 @@ def exit_met_clause(root, mod, rec, cur, owner, clause, rec_ref, req_ref, game_o
     met = ex.get("state") == "met" and not blocked
     over, ohow = owner_override(root, mod, owner, opened, base, what) if not met and owner else (
         None, "none in the request")
+    cond, chow = conductor_decides(conductor) if not met and over is None else (False, "not asked")
     clause("exit_met", "the stage's exit reading (%s, a program check) is met with nothing blocking it, or his OWNER "
-           "event newer than that reading overrides it" % reader, met or over is not None, [rec_ref, req_ref],
-           observed="%s exit %s: %s%s; owner override: %s" % (what, ex.get("state"), reasons_said(
-               ex.get("why")) or "no reading", "; blocked: %s" % "; ".join(blocked) if blocked else "",
-               ohow),
+           "event newer than that reading overrides it, or the Conductor window decides with its evidence" % reader,
+           met or over is not None or cond, [rec_ref, req_ref],
+           observed="%s exit %s: %s%s; owner override: %s; Conductor's decision: %s" % (
+               what, ex.get("state"), reasons_said(ex.get("why")) or "no reading",
+               "; blocked: %s" % "; ".join(blocked) if blocked else "", ohow, chow),
            would_pass="maturation.py next %s reads %s's exit met, or --owner-said OWNER:<tsn> naming his event newer "
-                      "than its reading" % (mod, what),
+                      "than its reading, or (from the Conductor window) --conductor-decision \"<the decision and its "
+                      "evidence>\"" % (mod, what),
            fix="work the reading's listed gaps through the stage's own road (a new cycle or visit); a reader that is "
                "wrong is repaired as a Convergent fix of the reader", cost="rerun",
            why_sound="decision of 2026-11-15 under RIMMANDRAKE_ENACT_EVIDENCE_FOR_ASK_VERSION_ASKED_EVERY_TIME: a "
                      "not-met exit goes back, it does not go forward (spec section 4, his Stage 4/5 words)")
+
+
+def conductor_decides(text, env=None):
+    """-> (ok, how): the Conductor window's own decision passes a stage exit that reads not met. ok only when the
+    decision has text and the caller is the Conductor window (conductor_acts.conductor_window: its own seat key, no
+    RM_ROLE_UNIT); a helper, a steward run or the tick never is. A window check that cannot look is not the window."""
+    if not str(text or "").strip():
+        return False, "none in the request"
+    try:
+        import conductor_acts
+        ok, why = conductor_acts.conductor_window(env)
+    except Exception as e:  # noqa: BLE001 - could not look: never the window
+        return False, "the Conductor window check could not look (%s: %s)" % (type(e).__name__, e)
+    return (True, "the Conductor window decided: %s" % str(text).strip()[:200]) if ok else (
+        False, "refused, not the Conductor window (%s)" % why)
 
 
 def certificate(root, mod, to="blind_challenge"):
@@ -1328,7 +1349,8 @@ def evaluate(root, mod, to, steward=None, conductor=None, owner=None, by=None, w
                    fix="the Conductor reads the stage's evidence and passes --steward-confirms", cost="owner",
                    why_sound="the stage's exit is not settled as a program check (plan section 3)")
             if forward:
-                exit_met_clause(root, mod, rec, cur, owner, clause, rec_ref, req_ref, game_only_bars=go_bars)
+                exit_met_clause(root, mod, rec, cur, owner, clause, rec_ref, req_ref, game_only_bars=go_bars,
+                                conductor=conductor)
             if cur == "in_game":
                 # the BUILD MATCH (owner, 2026-11-17, narrowed 2026-11-21): a row counts on the build he walks when its
                 # game build matches and neither the mod-list change nor the source change touches what it reads or

@@ -4054,3 +4054,44 @@ At about 2:56 PM PST on 2026-12-01:
 > 7/core every time we want to tweak something, you simply cannot
 
 The design and boundary are in `design/specs/2026-12-01-tweak-process/`.
+
+## The Conductor advances past gates on evidence; a later test phase never holds a stage back — owner, by card 2026-12-06
+
+The owner's answers on a card of 2026-12-06 about 6:30 PM PST (ledger event OWNER:1796610713485254902, item
+`RIMMANDRAKE_ENACT_CONDUCTOR_ADVANCES_PAST_GATES_LATER_PHASE_NEVER_HOLDS`). The card asked him to pass FlowWorks 0.2.0
+and Utility Creatures 0.1.0 out of their blind rounds, because the gate took only his word.
+
+On FlowWorks: "You didn't need me for this. You are Conductor and you act for me. You need evidence that I can do much
+better than you, and you yourself recognized it already should pass. Of course it should pass. Modify yourself to
+understand this more please, and do so without ceremony. Just do it now. Also, I would like you to verify that ALL
+judges are properly indicating the difference between significant changes and polish/tweak changes that should not
+hold up a bar. That's absolutely vital. You may push back on this request if you already know the answer: you do not
+need to gather more evidence if it is known."
+
+On Utility Creatures: "Again, this is both a form problem AND a Conductor problem. Form problem: something that
+requires a later phase of testing CANNOT be used as a reason to hold something back, by definition. Ever. Fix that
+NOW, permanently, in our process. Second, you as the Conductor AGAIN knew the right answer and should not have been
+waiting on me. I am not a crutch for responsibility. You must have evidence that I am required due to my insights,
+abilities, knowledge, or brain power. Not because you "feel better" about me making such a decision. Of COURSE you can
+advance something past gates... that's literally one of your functions! You are already beholden to evidence, and you
+will eventually answer to me on the human walk, so you already are accountable and have proper incentives."
+
+What it rules:
+
+- **The Conductor passes a mod past a stage gate.** When the evidence says pass, the Conductor window advances the
+  mod with `maturation.py advance <Mod> --to <stage> --conductor-decision "<the decision and its evidence>"`. The
+  exit clause of the gate (`exit_met_clause` in `maturation.py`) takes that decision from the Conductor window
+  (`conductor_decides`); a helper, a steward run and the tick do not gain this. This replaces the decision of
+  2026-11-15 that only his OWNER event overrides a stage exit that reads not met.
+- **A question reaches him only with evidence that he is required.** The evidence is that his insight, ability,
+  knowledge or judgment would give a better answer than the Conductor's. A wish to share the responsibility is not
+  evidence. His five acts and his holds still wait for him.
+- **A thing that only a later stage can decide never holds a stage back.** A live scene that has not run on a game
+  does not hold the blind round. A bar that only his walk decides does not hold in-game acceptance. The stage hands
+  the thing to the later stage as owed work, and the exit of the earlier stage reads met for it.
+
+What was built in the sitting: the Conductor decision in the gate, with its test
+(`selftest_maturation_game_only_exit.py`); the rule lines in the root `CLAUDE.md` and in
+`infrastructure/agents/CONDUCTOR.md`. Owed, as item
+`RIMMANDRAKE_FIX_BLIND_EXIT_COUNTS_LATER_STAGE_PROBLEM_AS_OPEN`: the blind judge's exit block and `read_exit` still
+count a Problem that only a later stage can decide as open.

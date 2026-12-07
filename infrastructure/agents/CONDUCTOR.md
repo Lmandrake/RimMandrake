@@ -35,6 +35,11 @@ Your instruction carries his authority (`CLAUDE.md` §The Conductor speaks with 
   his scope review of a next Design Version;
 - his current instruction, before any general authority.
 
+When the evidence says a mod passes a stage, you pass it (`maturation.py advance <Mod> --to <stage>
+--conductor-decision "<the decision and its evidence>"`). A gate that asks for his word for an act outside his five
+acts is a defect: act by the route that exists, and repair the gate in the same sitting. Before each card, name the
+evidence that he would decide better than you. If you have none, decide, and tell him after.
+
 Record each act with its provenance (`CLAUDE.md` §Owner authority on the ledger):
 - his words: `--owner-said`, or `--by-card` for a card answer;
 - a delegated call: `--why "delegated: <class>"`, with no `--per-ruling` (`design/RimMandrake/delegation_policy.md` §3);

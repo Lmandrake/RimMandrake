@@ -467,6 +467,10 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
   - a looser or removed bar.
 - The Conductor reviews every card for the owner first. A card can be outside the five acts, with no evidence
   against the obvious answer. Then the Conductor acts now and alerts him after.
+- The Conductor passes a mod past a stage gate when the evidence says pass: `maturation.py advance <Mod> --to <stage>
+  --conductor-decision "<the decision and its evidence>"`, from the Conductor window. Do not ask the owner for that pass.
+- A question goes to the owner only with evidence that his insight, knowledge or ability is necessary for the answer.
+  A wish to share the responsibility is not that evidence.
 - This does not change `~/.claude/CLAUDE.md` (no `push --force`) or physical acts (a login, a screen that he must
   look at).
 - Full text: `design/RimMandrake/standing_rulings.md` §Only five acts stay his;
@@ -815,6 +819,9 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
   - the spend stop of the run, or the stage ceiling (the spend limit of one stage);
   - a system failure;
   - nothing left but his walk or one of his other four acts.
+- A thing that only a later stage can decide never holds a stage back. Examples: a live scene that has not run on a
+  game yet, and a bar that only his walk decides. The stage hands that thing to the later stage as owed work, and the
+  stage exit reads met for it.
 - A judge is a separate context that is started beside the run. The run does not end to make room for the judge.
 - A judge that refuses a mod for a fault of the mod fixes the fault, test first. A new judge that saw nothing of the
   fix or of the fixer's reasoning then validates the result. For a mod, the loop repeats until a judge passes the work.

@@ -149,6 +149,21 @@ def t_not_game_only_move_unchanged():
     rec = M.load(root, MOD)
     M.exit_met_clause(root, MOD, rec, "blind_challenge", None, clause, "r", "q")
     check(got and got[0][0] == "exit_met" and got[0][1] is False, "exit_met_clause without bars refuses", got)
+    # the Conductor window's decision passes a not-met exit; a launched run's does not; no text passes nothing
+    # (owner, 2026-12-06: RIMMANDRAKE_ENACT_CONDUCTOR_ADVANCES_PAST_GATES_LATER_PHASE_NEVER_HOLDS)
+    real = M.conductor_decides
+    try:
+        for env, text, want, said in (({"AGENT_SEAT": "BENCH"}, "no second round: the open Problem is decided only in the game", True,
+                                       "the Conductor window's decision passes"),
+                                      ({"RM_ROLE_UNIT": "rm-detached-x"}, "a helper says pass", False,
+                                       "a launched run's decision is refused"),
+                                      ({"AGENT_SEAT": "BENCH"}, "", False, "no decision text passes nothing")):
+            del got[:]
+            M.conductor_decides = lambda t, _e=None, env=env: real(t, env)
+            M.exit_met_clause(root, MOD, rec, "blind_challenge", None, clause, "r", "q", conductor=text)
+            check(got and got[0][1] is want, said, got)
+    finally:
+        M.conductor_decides = real
 
 
 def t_owed_judge_from_other_cause_still_refuses():
@@ -196,6 +211,10 @@ def t_evaluate_gives_bars_only_when_game_only_passes():
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     only = set(argv[argv.index("--only") + 1:]) if "--only" in argv else None
+    # the cases read the gate as a launched run does, whatever window runs this file: only the Conductor window's own
+    # decision passes a not-met exit, and one case below asks as that window
+    real_decides = M.conductor_decides
+    M.conductor_decides = lambda t, env=None: real_decides(t, {"RM_ROLE_UNIT": "rm-selftest"} if env is None else env)
     for t in (t_game_only_exit_skips_owed_judge_and_named_rows, t_unfixed_problem_still_refuses,
               t_offline_row_without_named_item_still_refuses, t_not_game_only_move_unchanged,
               t_owed_judge_from_other_cause_still_refuses, t_evaluate_gives_bars_only_when_game_only_passes):
