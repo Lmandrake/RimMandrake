@@ -2,10 +2,10 @@
   "schema": 1,
   "mod": "Pyrelands",
   "version": "0.3.0",
-  "stage": "blind_challenge",
-  "stage_label": "Blind challenge, tests first (Stages 4 and 5)",
-  "since": "2026-12-06T11:10:07-08:00",
-  "since_from": "advance by RUNNER",
+  "stage": "in_game",
+  "stage_label": "In-game acceptance (Stage 6)",
+  "since": "2026-12-06T17:32:55-08:00",
+  "since_from": "advance by BENCH",
   "at_door": false,
   "seeded": {
     "at": "2026-12-06T01:03:19-08:00",
@@ -75,6 +75,27 @@
         "mod_built",
         "table_version",
         "one_round",
+        "judge_certificate"
+      ]
+    },
+    {
+      "from": "blind_challenge",
+      "to": "in_game",
+      "at": "2026-12-06T17:32:55-08:00",
+      "by": "BENCH",
+      "why": "steward: blind cycle 1 exit met after the one fresh read of fix ad3a7ae21a3 (both faults sound, rows e68892b64de); offline deciders restamped 5a277679f2e, certificate --to in_game OK",
+      "unit": "rm-detached-bench-rimmandrake-route-pyrelands-cycle-one-fa-1796606093",
+      "item": "RIMMANDRAKE_ROUTE_PYRELANDS_CYCLE_ONE_FAILURES_BACK",
+      "confirmed": {
+        "steward_confirms": "read SUMMARY.md, faults.json, fixes.jsonl, tests_edited.json and the edited-test diffs (only additions, nothing weakened); read fix ad3a7ae21a3 once: T_FRONT_ACROSS_WIND_OFFLINE, T_CONDITIONS_NOT_BIOME_OFFLINE, T_SETTINGS_SWEEP_OFFLINE rc 1 at parent ac223e9024, rc 0 at the fix; verdict sound for both; no open Problem; 8 not_kernel rows owed to Stage 6"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "steward_confirms",
+        "exit_met",
         "judge_certificate"
       ]
     }
