@@ -62,13 +62,17 @@ for the Conductor's hand. The refusal texts of that night are in the dispatch st
 - **a-repair-that-did-not-hold-counts-once.** The same refusal (same fingerprint) after a finished repair run adds
   1 system fault, with the cause "the repair of <what> did not hold".
 - **a-repair-acts-again-on-its-fixed-code.** A form repair run that ended done is marked `landing`. The mod's own work
-  then waits, its row `repairing:` with the reason, until the code the tick runs holds `tip`: the head of main the
-  first time the tick read it after the run ended (every commit the repair published is in it). Then `landed_at` is
+  then waits, its row `repairing:` with the reason, until the code the tick runs holds `tip`: the head of origin/main (the clone's `refs/remotes/origin/main`, read
+  after a best-effort fetch, never the runner clone's HEAD, which can be a local commit no pointer holds) the first time
+  the tick read it after the run ended (every commit the repair published is in it). A record whose stored `tip` origin/main
+  does not hold is corrected to origin/main's head at its next read and says so in `tip_note`; origin/main unreadable is the
+  named wait. Then `landed_at` is
   written and the mod acts. A landing that cannot be read is the same named wait. The record stays `done`, never an
   open repair: no second repair run starts. A done record with no `landing` mark waits for nothing. Evidence:
   RIMMANDRAKE_REPAIR_GRAFFITI_FORM_REFUSAL_AT_THE_RUN_TWO (2026-12-05 9:01 PM PST): the dispatch clone ran the
   verified pointer 9d0e46b533 while its HEAD held the repair's fix dca31056d5; the tick resent the same autocard at
-  the repair's end, it came back refused, was booked "did not hold" and cost a second repair run. Red on the parent.
+  the repair's end, it came back refused, was booked "did not hold" and cost a second repair run. Red on the parent. The tip is a commit origin/main holds: `the-repair-tip-is-a-commit-origin-holds` (red on the
+  parent: Ignition waited 85 minutes on a local ledger commit, 2026-12-07 4:45 AM PST).
 - **the-tick-reads-the-code-it-runs.** `maturation_dispatch.running_code(root)` is the commit whose code the tick
   loaded, read before the tick's sync: in a runner clone (`verified_pointer.py`) with its overlay laid, the pointer;
   else HEAD; could_not_look where HEAD cannot be read. `repair_landing` reads a tip against it (True, False, or None

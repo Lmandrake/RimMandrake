@@ -323,6 +323,7 @@ def t_the_tick_reads_the_code_it_runs():
             f.write("fixed = 2\n")
         _git(d, "commit", "-q", "-am", "b")
         b = _git(d, "rev-parse", "HEAD")
+        _git(d, "update-ref", "refs/remotes/origin/main", b)     # origin holds HEAD (the repair's tip is read from it)
         plain = MD.running_code(d).value
         # a runner clone with the pointer's bytes laid over HEAD
         _git(d, "config", VP.MARK_KEY, "true")
@@ -346,7 +347,7 @@ def t_the_tick_reads_the_code_it_runs():
               "could not look where no clone is (%r)" % (plain == b, laid == a, gone))
         check(behind[0] is False and ahead[0] is True and fresh[0] is True and rec.get("tip") == b
               and blind[0] is None and "could not look" in blind[1],
-              "the-tick-reads-the-code-it-runs: the landing reads False behind, True at the tip, takes the tip from HEAD "
+              "the-tick-reads-the-code-it-runs: the landing reads False behind, True at the tip, takes the tip from origin/main "
               "once, could not look without the code (%s %s %s %s %s)" % (behind, ahead, fresh, rec.get("tip"), blind))
         check(stamp == _git(d, "rev-parse", a + ":src/RimMandrake/rimflow") != _git(d, "rev-parse", "HEAD:src/RimMandrake/rimflow"),
               "the-tick-reads-the-code-it-runs: the code stamp is the running commit's rimflow tree (%s)" % stamp)
@@ -416,6 +417,54 @@ def _check_tick_repair_landing(repo, path, pointer, head):
           and ("running code " + pointer[:10]) in sl,
           "the-tick-reads-the-code-it-runs: reading and status line record running_code (%r, %r, %r)" % (
               behind_rd.get("running_code"), caught_up_rd.get("running_code"), sl))
+
+
+def t_the_repair_tip_is_a_commit_origin_holds():
+    """RIMMANDRAKE_MAKE_THE_MOD_TICK_S_REPAIR_WAIT_NAME_A (2026-12-07 4:45 AM PST): Ignition read `repairing:` for 85 minutes
+    after its repair was in the code the tick ran, because the tip came from the runner clone's HEAD, a local ledger commit
+    (e09fd16a622d) that no pointer can ever hold. Promise: the tip a repair record stores is a commit origin/main holds
+    (the clone's refs/remotes/origin/main); a record that stores a tip origin/main does not hold is corrected at its next
+    read, with a note; an origin/main that cannot be read is could not look."""
+    import shutil
+    d = tempfile.mkdtemp(prefix="rm-selftest-repair-tip-")
+    try:
+        _git(d, "init", "-q")
+        p = os.path.join(d, "x.txt")
+        with open(p, "w") as f:
+            f.write("a\n")
+        _git(d, "add", "-A")
+        _git(d, "commit", "-q", "-m", "a")
+        a = _git(d, "rev-parse", "HEAD")
+        # origin's repair: a commit on a that the clone knows as origin/main (as a fetch leaves it)
+        repair = _git(d, "commit-tree", a + "^{tree}", "-p", a, "-m", "the repair, published")
+        # the runner clone's HEAD: a local commit (a ledger note) that origin never holds
+        with open(p, "w") as f:
+            f.write("local\n")
+        _git(d, "commit", "-q", "-am", "ledger: DISPATCHER notes (0)")
+        local = _git(d, "rev-parse", "HEAD")
+        none_yet = MD.repair_landing(d, repair)({})
+        _git(d, "update-ref", "refs/remotes/origin/main", repair)
+        rec = {}
+        got = MD.repair_landing(d, repair)(rec)
+        # a record written by the old code: its tip is the local commit
+        old = {"tip": local}
+        fixed = MD.repair_landing(d, repair)(old)
+        held = {"tip": a}
+        keeps = MD.repair_landing(d, repair)(held)
+        check(none_yet[0] is None and "could not look" in none_yet[1],
+              "the-repair-tip-is-a-commit-origin-holds: no origin/main to read is could not look (%s)" % (none_yet,))
+        check(got[0] is True and rec.get("tip") == repair,
+              "the-repair-tip-is-a-commit-origin-holds: the tip is origin/main's head, not the local HEAD %s, and the "
+              "wait ends once the code holds it (%s, tip %s)" % (local[:10], got, str(rec.get("tip"))[:10]))
+        check(fixed[0] is True and old.get("tip") == repair and local[:12] in str(old.get("tip_note"))
+              and "origin/main" in str(old.get("tip_note")),
+              "the-repair-tip-is-a-commit-origin-holds: a stored tip origin/main does not hold is corrected at its next "
+              "read and a note says so (%s, tip %s, note %r)" % (fixed, str(old.get("tip"))[:10], old.get("tip_note")))
+        check(keeps[0] is True and held.get("tip") == a and not held.get("tip_note"),
+              "the-repair-tip-is-a-commit-origin-holds: a stored tip origin/main holds is left alone (%s, tip %s)" % (
+                  keeps, str(held.get("tip"))[:10]))
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
 
 
 def t_a_killed_repair_run_is_no_repair():
@@ -706,6 +755,7 @@ def main():
               t_the_launch_refusals_count_no_fault, t_a_dead_run_still_counts_one,
               t_form_refusal_is_repaired_not_resent, t_a_repair_that_did_not_hold_counts_once,
               t_a_repair_acts_again_on_its_fixed_code, t_the_tick_reads_the_code_it_runs,
+              t_the_repair_tip_is_a_commit_origin_holds,
               t_a_killed_repair_run_is_no_repair, t_the_trip_starts_a_repair, t_a_tick_with_stand_ins_launches_nothing_real,
               t_a_refused_repair_launch_reuses_its_filed_item, t_repairing_is_a_named_wait_never_paused,
               t_a_pool_refusal_is_a_wait, t_a_pool_refused_repair_launch_spends_no_try,

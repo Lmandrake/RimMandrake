@@ -3688,34 +3688,62 @@ def code_commit(answer):
 
 def repair_landing(root, code_at, cause=None):
     """-> landed(rec) -> (True | False | None, why): does the code this tick runs (code_at, running_code's commit) hold
-    rec's tip, the head of main the first time it was read after the repair run ended (written on rec, once)? Every
-    commit the repair published is in that tip. None is could not look (no tip, no code, git failed): the mod waits."""
+    rec's tip, the head of origin/main the first time it was read after the repair run ended (written on rec, once)? Every
+    commit the repair published is in that tip. The tip is the clone's refs/remotes/origin/main, never HEAD: a runner
+    clone's HEAD can be a local commit (a ledger note) that origin never holds under that name, so no pointer could ever
+    hold it (RIMMANDRAKE_MAKE_THE_MOD_TICK_S_REPAIR_WAIT_NAME_A, 2026-12-07 4:45 AM PST: Ignition read `repairing:` 85
+    minutes after its repair was in the code the tick ran). A record that stores a tip origin/main does not hold (written
+    by the code before this) is given origin/main's head at its next read and rec["tip_note"] says so. The head is read
+    after a best-effort `git fetch origin main`, so a repair published since the last sync is in it; a failed fetch reads
+    the ref as the clone knows it. None is could not look (no origin/main, no code, git failed): the mod waits."""
     import time_budget as TB
 
+    def git(*a):
+        return subprocess.run(["git", "-C", root, *a], capture_output=True, text=True, timeout=TB.CALL_S,
+                              stdin=subprocess.DEVNULL)   # hang guard (class call)
+
+    def origin_head():
+        """-> the commit of refs/remotes/origin/main, or None."""
+        try:
+            git("fetch", "-q", "origin", "main")       # best effort: a failed fetch leaves the ref as it was
+        except (OSError, subprocess.SubprocessError):
+            pass
+        try:
+            r = git("rev-parse", "--verify", "-q", "refs/remotes/origin/main^{commit}")
+        except (OSError, subprocess.SubprocessError):
+            return None
+        return r.stdout.strip() if r.returncode == 0 and r.stdout.strip() else None
+
     def landed(rec):
-        if not rec.get("tip"):
+        tip = rec.get("tip")
+        if tip:
             try:
-                r = subprocess.run(["git", "-C", root, "rev-parse", "--verify", "-q", "HEAD"], capture_output=True,
-                                   text=True, timeout=TB.CALL_S, stdin=subprocess.DEVNULL)   # hang guard (class call)
-                rec["tip"] = r.stdout.strip() if r.returncode == 0 and r.stdout.strip() else None
+                held = git("merge-base", "--is-ancestor", tip, "refs/remotes/origin/main")
             except (OSError, subprocess.SubprocessError):
-                rec["tip"] = None
+                held = None
+            if held is not None and held.returncode == 1:     # origin/main does not hold the stored tip: correct it
+                head = origin_head()
+                if head:
+                    rec["tip_note"] = ("the tip %s is not on origin/main (a commit of %s only); it is now origin/main's "
+                                       "head %s" % (tip[:12], root, head[:12]))
+                    rec["tip"] = head
+        else:
+            rec["tip"] = origin_head()
         tip = rec.get("tip")
         if not tip:
-            return None, "could not look: the head of %s cannot be read" % root
+            return None, "could not look: origin/main cannot be read in %s" % root
         if not code_at:
             return None, "could not look: the commit of the code this tick runs cannot be read (%s)" % (
                 cause or "no commit given")
         try:
-            a = subprocess.run(["git", "-C", root, "merge-base", "--is-ancestor", tip, code_at], capture_output=True,
-                               text=True, timeout=TB.CALL_S, stdin=subprocess.DEVNULL)   # hang guard (class call)
+            a = git("merge-base", "--is-ancestor", tip, code_at)
         except (OSError, subprocess.SubprocessError) as e:
             return None, "could not look: git merge-base: %s: %s" % (type(e).__name__, e)
         if a.returncode == 0:
             return True, "the code this tick runs (%s) holds %s" % (code_at[:12], tip[:12])
         if a.returncode == 1:
-            return False, ("the code this tick runs (%s) does not hold %s, the head of main as the repair ended; it "
-                           "does once the verified pointer passes it (verified_pointer.py show)" % (
+            return False, ("the code this tick runs (%s) does not hold %s, the head of origin/main as the repair ended; "
+                           "it does once the verified pointer passes it (verified_pointer.py show)" % (
                                code_at[:12], tip[:12]))
         return None, "could not look: git merge-base exited %d: %s" % (a.returncode, a.stderr.strip())
     return landed
