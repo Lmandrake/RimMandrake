@@ -1188,12 +1188,13 @@ def t_nightly_does_not_start_a_test_the_hour_cannot_hold():
     has left is deferred to the weekly remainder pass instead of started; a test with no record still starts."""
     rec = rec_of({"src/RimMandrake/Utils/m_long.py": (3, 0, 1000.0), "src/RimMandrake/Utils/m_short.py": (3, 0, 5.0)})
     long_t, short_t, new_t = (RS.REPO_ROOT / ("src/RimMandrake/Utils/%s.py" % n) for n in ("m_long", "m_short", "m_new"))
+    too_short = getattr(RS, "_hour_too_short", lambda _path: False)   # a runner without it reads red here, not a crash
     with mock.patch.object(RS, "_NIGHTLY", [{"deadline": time.monotonic() + 59, "rec": rec}]):
-        ok(RS._hour_too_short(long_t), "a 1000 s test with 59 s of the hour left is not started")
-        ok(not RS._hour_too_short(short_t), "a 5 s test with 59 s of the hour left is started")
-        ok(not RS._hour_too_short(new_t), "a test with no record is started (its length is not known)")
+        ok(too_short(long_t), "a 1000 s test with 59 s of the hour left is not started")
+        ok(not too_short(short_t), "a 5 s test with 59 s of the hour left is started")
+        ok(not too_short(new_t), "a test with no record is started (its length is not known)")
     with mock.patch.object(RS, "_NIGHTLY", [None]):
-        ok(not RS._hour_too_short(long_t), "outside a nightly nothing is held back")
+        ok(not too_short(long_t), "outside a nightly nothing is held back")
 
 
 def t_nightly_fits_one_hour():
