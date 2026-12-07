@@ -125,12 +125,13 @@ def t_door_fits_its_budget():
                 mock.patch.object(P, "_run_selected_tree", side_effect=lambda *a, **k: ran.update(tree=k["selected"])), \
                 mock.patch.object(P, "run_selected_pipeline", side_effect=lambda t, sel, *a, **k: ran.update(pipe=sel)), \
                 mock.patch.object(TB, "fit", side_effect=_fit1):
-            quiet(P._budgeted_checks, TMP, ["edited.py"], (None, None), pipe_rows, {}, budget, committed=True)
+            _, out = quiet(P._budgeted_checks, TMP, ["edited.py"], (None, None), pipe_rows, {}, budget, committed=True)
     finally:
         DT._STACK.remove(drec)
     ran_names = {c["test"] for c in ran.get("tree", [])} | {c["test"] for c in ran.get("pipe", [])}
     ok("slow.py" not in ran_names and "edited.py" in ran_names, "the door runs the fit only: %s" % sorted(ran_names))
     ok("slow.py" in (drec.get("deferred") or []), "the door's record names the deferred check: %s" % drec.get("deferred"))
+    ok("slow.py" in out and "DEFERRED" in out, "the door prints the left-out check: %r" % out[-300:])
 
 
 _REAL_FIT = TB.fit
@@ -292,6 +293,13 @@ def t_door_counts_from_the_publish_start():
         f.write(json.dumps({"checks": [], "result": "REFUSED: red", "checks_end_s": 1.0, "total_s": 900.0}) + "\n")
     rec = TB.record(door_log=log, root=ROOT)
     ok(rec.tail_s() == 18.0, "the landing reserve is the 90th percentile of the landed tails: %s" % rec.tail_s())
+    with open(log, "w") as f:
+        for _ in range(10):
+            f.write(json.dumps({"checks": [], "result": "PUBLISHED old", "checks_end_s": 1.0, "total_s": 901.0}) + "\n")
+        for _ in range(TB.TAIL_SAMPLE):
+            f.write(json.dumps({"checks": [], "result": "PUBLISHED new", "checks_end_s": 10.0, "total_s": 25.0}) + "\n")
+    ok(TB.record(door_log=log, root=ROOT).tail_s() == 15.0,
+       "the landing reserve uses only the last TAIL_SAMPLE landed publishes")
     ok(TB.Record().tail_s() == TB.DOOR_TAIL_S, "with no record, the reserve is DOOR_TAIL_S")
     src = open(os.path.join(HERE, "publish.py")).read()
     ok("checks_end_s=" in src, "the publish records where its checks ended, so the tail is measured")
@@ -343,6 +351,38 @@ def t_a_budgeted_check_starts_only_if_it_can_finish():
        % (um, os.path.exists(mark)))
     ok("short.py" not in um, "a check that fits still runs: %s" % um)
     ok(time.monotonic() - t0 < 8, "nothing waits for the deadline (%.1f s)" % (time.monotonic() - t0))
+    # after taking a check slot, a check whose estimate no longer fits the time left is deferred without starting
+    mark2 = os.path.join(tree, "started_after_slot")
+    after = check_script(tree, "after_slot.py", "open(%r, 'w').close()" % mark2)
+    real_mono, offset, entered = time.monotonic, [0.0], []
+
+    @contextlib.contextmanager
+    def slow_slot(gate_dir, name, say_once=None, deadline=None):
+        entered.append(name)
+        offset[0] += 10.0
+        yield
+
+    um2 = set()
+    with mock.patch.object(time, "monotonic", side_effect=lambda: real_mono() + offset[0]), \
+            mock.patch.object(TS, "check_slot", side_effect=slow_slot):
+        quiet(P._run_tree_checks, tree, {"checks": [after]}, unmeasured=um2,
+              deadline=real_mono() + 20.0, estimate=lambda t: 15.0)
+    ok(entered == ["after_slot.py"] and "after_slot.py" in um2 and not os.path.exists(mark2),
+       "a check that no longer fits after taking a check slot is deferred, not started: entered=%s um=%s started=%s"
+       % (entered, um2, os.path.exists(mark2)))
+    # the door passes an estimate that gives an unrecorded check the median of all recorded checks
+    rec = rec_of({"known.py": (5, 0, 12.0), "other.py": (5, 0, 28.0)})
+    seen_est = {}
+    rows = [{"test": "known.py"}, {"test": "unknown.py"}]
+    budget = {"deadline": time.monotonic() + 120, "rec": rec, "red": set()}
+    with mock.patch.object(P, "_committed", return_value={"checks": rows}), \
+            mock.patch.object(P, "_tree_selected", return_value=rows), \
+            mock.patch.object(P, "_run_selected_tree", side_effect=lambda *a, **k: seen_est.update(fn=k.get("estimate"))), \
+            mock.patch.object(P, "run_selected_pipeline", side_effect=lambda *a, **k: None):
+        quiet(P._budgeted_checks, TMP, ["x"], (None, None), [], {}, budget, committed=True)
+    est_fn = seen_est.get("fn")
+    ok(callable(est_fn) and est_fn("known.py") == 12.0 and est_fn("unknown.py") == rec.typical_s(),
+       "the door's estimate uses recorded median and typical_s for unrecorded checks: %r" % (est_fn,))
 
 
 def t_guard_requires_current_runner_and_successful_reading():
@@ -565,6 +605,21 @@ def t_tip_check_runs_under_the_door_bypass():
         reading, out = run_tip(clone, [])
     ok(reading["ran"] == ["check_a.py"] and reading["moved"], "the door's bypass does not empty the tip check: %s %s"
        % (reading["ran"], out[-300:]))
+    # RM_PUBLISH_MEASURE_PAST_BYPASS makes one publish run its checks past both env and host-file bypasses
+    bypass_file = os.path.join(TMP, "publish_bypass")
+    write(bypass_file, "host bypass reason\n")
+    with mock.patch.object(P, "DOOR_BYPASS_FILE", bypass_file):
+        with mock.patch.dict(os.environ, {"RM_PUBLISH_SKIP_TREE_CHECKS": "env bypass"}, clear=False):
+            os.environ.pop(P.MEASURE_PAST_BYPASS, None)
+            ok(P.door_bypass("RM_PUBLISH_SKIP_TREE_CHECKS", HERE) == "env bypass", "env bypass active without measure var")
+            os.environ[P.MEASURE_PAST_BYPASS] = "measure three publishes"
+            ok(P.door_bypass("RM_PUBLISH_SKIP_TREE_CHECKS", HERE) == "", "measure var runs checks past env bypass")
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("RM_PUBLISH_SKIP_TREE_CHECKS", None)
+            os.environ.pop(P.MEASURE_PAST_BYPASS, None)
+            ok("host bypass reason" in P.door_bypass("RM_PUBLISH_SKIP_TREE_CHECKS", HERE), "host bypass active without measure var")
+            os.environ[P.MEASURE_PAST_BYPASS] = "measure three publishes"
+            ok(P.door_bypass("RM_PUBLISH_SKIP_TREE_CHECKS", HERE) == "", "measure var runs checks past host bypass file")
 
 
 def t_tip_check_red_holds_the_pointer():
@@ -1095,7 +1150,7 @@ def t_pointer_pull_copies_the_project_pointer():
     (copied, why), _ = quiet(PP.pull, "archmagi-wsl", root=ROOT, remote_root=src, runner=over_ssh)
     ok(why is None and "state.json" not in copied and VP.sha(ROOT) == "d" * 40,
        "an absent optional file is skipped, the rest copied: %r %r" % (copied, why))
-    ok(not VP.guarding(ROOT)[0], "a stale source reading, copied as it is, does not guard: today's full door")
+    ok(not VP.guarding(ROOT)[0], "a stale source reading, copied as it is, does not guard")
 
     order = []
     rc, _ = quiet(PP.run, "archmagi-wsl", "/clone", root=ROOT, remote_root=src, runner=down,
