@@ -40,8 +40,8 @@ judge's row read UNTESTED from then on, so its refusals bound nobody, and nothin
 - **a-non-python-brief-counts-whole.** Every byte of a `.md` or `.json` file counts.
 - **the-docstring-commit-of-2026-11-24-keeps-the-hash.** `coverage_judge.py` as it was before and after that commit's
   edit (its two docstring lines) hashes the same, and a one-word edit of its prompt does not.
-- **an-edited-docstring-leaves-the-row-calibrated.** `refusal_contract.status` reads CALIBRATED after a docstring edit
-  of a brief's `.py` file, and UNTESTED after a prompt edit.
+- **an-edited-docstring-leaves-the-row-calibrated.** `refusal_contract.status` reads CALIBRATED and `stale` reads False
+  after a docstring edit of a brief's `.py` file. After a prompt edit, `status` keeps CALIBRATED and `stale` reads True.
 - **an-edit-the-look-never-reaches-keeps-the-hash.** In a reached entry, an edit of a statement that no root reaches
   (another function's prompt, a constant only it reads, the `__main__` guard) does not move the hash.
 - **an-edit-the-look-reaches-moves-the-hash.** In a reached entry, an edit of a root, of a function or a constant that

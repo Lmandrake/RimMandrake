@@ -37,8 +37,8 @@ Offline simulation: no. The registry is a small deterministic reader. The tests 
 - **a-free-family-is-generated-where-read.** `status()` of a free family with no recorded status runs its free check
   and judges the results by the row (`judge_cases`). The result is cached under the refusal store, keyed by the hash
   of the brief, the bytes of each file that the check command names, and the row's judging fields. A second read at
-  the same key runs nothing. An edit of the brief or of the check runs the check again. A model family still reads
-  its recorded status at its brief hash, else UNTESTED.
+  the same key runs nothing. An edit of the brief or of the check runs the check again. A model family keeps its
+  recorded status across a brief edit (`stale` reads True), else UNTESTED when unrecorded.
 - **calibrate-writes-no-generated-row.** `calibrate` on a folder runs each free check fresh and shows its status, but
   writes no free family's file. It writes a model family's file only when that row changed (a run that gave a verdict, or a `--model` run;
   an edited brief resets nothing, `design/specs/2026-12-07-keep-judge-authority/boundary.md`). `calibrate --no-run` writes nothing.
