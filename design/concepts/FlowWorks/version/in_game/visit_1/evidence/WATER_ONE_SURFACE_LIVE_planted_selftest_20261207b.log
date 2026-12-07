@@ -1,0 +1,15 @@
+ok    clean: every rule PASS
+ok    can-fail: two sheet alphas on a wet square -> ONE_SHEET FAIL
+ok    can-fail: a graded (mixed-colour) sheet -> ONE_SHEET FAIL
+ok    can-fail: the deep tint on a dug square -> NO_SECOND FAIL
+ok    can-fail: the wet-wall band -> NO_SECOND FAIL
+ok    can-fail: a drained square under vanilla's water fade, no reprint -> DRAINED FAIL
+ok    can-fail: a drained square drawing a sheet -> DRAINED FAIL
+ok    can-fail: the gate's sheet over its drained half -> SLUICE FAIL
+ok    a 0 dL shut gate with the wet side's sheet to its panel: DRAINED and SLUICE PASS
+ok    can-fail: a 0 dL gate drawing the sheet over its whole square -> SLUICE FAIL
+ok    can-fail: a 0 dL shut gate missing its wet-side sheet -> SLUICE FAIL
+ok    can-fail: a drained floor beside a 0 dL gate drawing half a sheet -> DRAINED FAIL
+ok    a square the census cannot read: every rule UNMEASURED
+ok    no drained square: DRAINED and SLUICE UNMEASURED, never PASS
+0 FAIL
