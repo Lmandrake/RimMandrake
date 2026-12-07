@@ -1962,12 +1962,13 @@ def _handoff_spin(seat, cfg, new, old, ro, now, act):
 
 
 PROC_ROOT = "/proc"
-DETACHED_CGROUP = re.compile(r"/" + DETACHED_UNIT + r"[^/\n]+\.service(?=/|$)", re.M)
+CODEX_LANE_UNIT = "rm-codex-lane-"     # codex_lane.py's worker units: also a systemd-run service, outside every window
+DETACHED_CGROUP = re.compile(r"/(?:%s|%s)[^/\n]+\.service(?=/|$)" % (DETACHED_UNIT, CODEX_LANE_UNIT), re.M)
 
 
 def detached_run_in(c):
-    """True when a process of a detached run (its own rm-detached-*.service: a window's kill leaves it running) has its
-    cwd in clone `c`. A process that cannot be read counts as not there, so the clone rings."""
+    """True when a process of a detached run or a codex-lane worker (its own rm-detached-*.service or
+    rm-codex-lane-*.service: a window's kill leaves it running) has its cwd in clone `c`. A process that cannot be read counts as not there, so the clone rings."""
     pre = os.path.realpath(c)
     for d in glob.glob(os.path.join(PROC_ROOT, "[0-9]*")):
         try:

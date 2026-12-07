@@ -20,6 +20,7 @@ import scratch_clone as SC  # noqa: E402
 import seat_restart as SR  # noqa: E402
 
 DETACHED = "0::/user.slice/user@1000.service/app.slice/rm-detached-bench-some-item-1.service\n"
+CODEX_LANE = "0::/user.slice/user@1000.service/app.slice/rm-codex-lane-rimmandrake-some-item-1796620043.service\n"
 WINDOW = "0::/user.slice/user@1000.service/app.slice/claude-seat-BENCH-42.scope\n"
 FAILS = []
 
@@ -63,6 +64,12 @@ def t_live_detached_run_does_not_ring():
     check(alarms == [], "a clone that a live detached run holds does not ring", alarms)
     check({os.path.basename(k): v for k, v in rs["clones"].items()} == {"builder": WORK},
           "the restart record still names it for the wake", rs)
+    # incident seats-20261207052342: a codex-lane worker (its own rm-codex-lane-*.service, which a window's kill
+    # leaves running) held cx-rimmandrake-hunt-tick-kept-ren-1796620043 and the restart rang.
+    rs, alarms = tidy({"cx-job": WORK}, [("cx-job", CODEX_LANE)])
+    check(alarms == [], "a clone that a live codex-lane worker holds does not ring", alarms)
+    check(list(map(os.path.basename, rs["clones"])) == ["cx-job"], "the restart record still names the codex-lane clone",
+          rs)
     sch = {"seat_restart": {"enabled": True, "seats": {"BENCH": {"kind": "conductor"}}}}
     action = {"pid": 42, "session_id": "old", "argv": []}
     with tempfile.TemporaryDirectory(prefix="selftest_restart_wake_") as root:

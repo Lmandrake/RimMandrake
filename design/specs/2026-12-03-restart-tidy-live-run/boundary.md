@@ -26,5 +26,6 @@ also read clones of live jobs.
 
 - A detached run that ends after the tidy read it, and leaves work in a clone that its return step does not touch
   (a clone given with `--clone`), rings at the seat's next restart, not at this one. Nothing deletes the clone.
-- An outside job that is not a detached run (a Gemini or Codex job with no `rm-detached-*` unit) still rings.
+- An outside job that runs in neither an `rm-detached-*` nor an `rm-codex-lane-*` unit still rings. A codex-lane
+  worker counts as a live run (incident `seats-20261207052342`).
 - A `/proc` entry that cannot be read counts as no process there, so the clone rings.
