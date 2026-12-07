@@ -4317,3 +4317,12 @@ Outcome: CLEAN
 - what: Read `selftest_list_dispatch.py` whole at `77cbafc1247` against `design/specs/2026-11-23-list-dispatch/boundary.md`. `boundary_check.py` covered 75 of 75 promises, and `selftest_list_dispatch.py` passed (`0 fail`). Marked `src/RimMandrake/rimflow/selftest_list_dispatch.py` clean at `77cbafc1247`. `gemini_scan_census.py` reads `RESULT: 0 left of 2259 matched`.
 - landed: main (with this log entry and clean record)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE quiet-scan, work-desktop-door, work-desktop-gemini-worker (4 files)   Mon Dec  7 13:03:32 PST 2026
+- files: src/RimMandrake/rimflow/selftest_quiet_scan.py, design/specs/2026-11-24-quiet-scan/boundary.md, design/specs/2026-12-01-work-desktop-gemini-worker/boundary.md, design/specs/2026-12-07-work-desktop-door/boundary.md
+- result: TEST GAP (selftest_quiet_scan.py); CLEAN (3 boundary pages)
+- what: Read all four files whole against `quiet_scan.py`, `work_desktop_door.sh`, `gemini_worker.py`, and their selftests. Found four Reason-2 test gaps on `work-desktop-door-gets-the-file-list-and-archmagi-yields-to-it` in `selftest_quiet_scan.py`. Added checks for `door_files_doc` `pipe off`, pipeline pause, unreadable control or pause stores, and applied `tick` yielding to `work_desktop`. Verified all four new checks fail on planted faults and pass on real code (`selftest_quiet_scan.py` 14/14, `boundary_check.py` 14 of 14). `selftest_work_desktop_door.py` (8 of 8, 0 fail) and `selftest_gemini_worker.py` (49 of 49, 56 of 56 pass) both passed. Landed the test fix as `ed5e09002a7`, and marked all four files clean at `ed5e09002a7`. `gemini_scan_census.py` reads `RESULT: 0 left of 2259 matched`.
+- landed: ed5e09002a7 (test fix on main); clean records and this log entry on main
+- machine: nothing
