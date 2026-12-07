@@ -576,6 +576,51 @@ def t_an_unmarked_ticket_whose_whole_job_is_in_hand_is_not_taken_again():
     assert [it.id for it in sel["eligible"]] == ["RM_SENT", "RM_FREE"], [it.id for it in sel["eligible"]]
 
 
+def t_a_ticket_the_archmagi_lane_holds_is_not_taken():
+    """2026-12-07: the Archmagi Gemini lane sent RIMMANDRAKE_ROUTE_WEEKLY_REMAINDER_REDS_TO_BUILD_COP at 00:57 PST and
+    the worker's slot-2 took it again at 01:16. The worker reads the lane's holds through the door (`gemini-holds`)
+    and takes none of them; a door that cannot be read leaves today's selection."""
+    events = [_ev_file("RM_LANE", provider=None, effect="path-has:docs/a.txt::A", ts="2026-12-01T10:00:00Z"),
+              _ev_file("RM_MARK", effect="path-has:docs/m.txt::M", ts="2026-12-01T10:30:00Z"),
+              _ev_file("RM_FREE", provider=None, effect="path-has:docs/b.txt::B", ts="2026-12-01T11:00:00Z")]
+    sel = GW.select_unmarked_checked_tickets(events, [], modset=set(), now=NOW, lane_holds={"RM_LANE"})
+    assert [it.id for it in sel["eligible"]] == ["RM_FREE"], [it.id for it in sel["eligible"]]
+    sel = GW.select_marked_tickets(events, [], now=NOW, lane_holds={"RM_MARK"})
+    assert [it.id for it in sel["eligible"]] == [], [it.id for it in sel["eligible"]]
+    # the door's answer, and a door that cannot be read
+    fake = Path(TMP) / "fake_door.sh"
+    fake.write_text('#!/bin/sh\n[ "$1" = gemini-holds ] && echo \'{"schema": 1, "at": 1, "holds": ["RM_LANE"]}\'\n',
+                    encoding="utf-8")
+    fake.chmod(0o755)
+    assert GW.door_gemini_holds(door_cmd=[str(fake)]) == {"RM_LANE"}
+    bad = Path(TMP) / "bad_door.sh"
+    bad.write_text("#!/bin/sh\necho 'COULD NOT LOOK' >&2; exit 2\n", encoding="utf-8")
+    bad.chmod(0o755)
+    assert GW.door_gemini_holds(door_cmd=[str(bad)]) is None
+    # a pass takes the lane's holds from the door: the held ticket is not taken
+    upstream, coord, state = _make_git_fixture("lane_holds")
+    sync_repo, publish_repo, _ = _make_git_sync_and_publish(upstream)
+    ran = []
+
+    def fake_session(prompt, model, cwd, session_dir, timeout=None):
+        tid = "RM_FREE" if "RM_FREE" in prompt else "RM_LANE"
+        ran.append(tid)
+        rel = "docs/b.txt" if tid == "RM_FREE" else "docs/a.txt"
+        (Path(cwd) / "docs").mkdir(parents=True, exist_ok=True)
+        (Path(cwd) / rel).write_text(("B" if tid == "RM_FREE" else "A") + "\n", encoding="utf-8")
+        return {"rc": 0, "answer": "done"}
+
+    res = GW.run_slots_pass(
+        repo=str(coord), state_dir=str(state), machine="WorkDesktop", slots=1, now_fn=lambda: NOW,
+        signin_check=lambda: (True, "ok"), syncer=lambda: sync_repo(coord), slot_syncer=sync_repo,
+        events_reader=lambda: events[:1] + events[2:], slot_publisher=publish_repo, session_runner=fake_session,
+        fresh_reader=lambda r, ch, bp, tf, mn, sd: {"verdict": "CLEAN", "reads": 1, "records": []},
+        review_status_runner=lambda act, rel: (True, "OK"), modset_reader=lambda: set(), door_cmd=[str(fake)],
+    )
+    assert res["action"] == "slots_done", res
+    assert ran == ["RM_FREE"], ran
+
+
 def main():
     tests = (
         t_slots_run_multiple_tickets_in_isolated_checkouts_within_cap,
@@ -587,6 +632,7 @@ def main():
         t_a_slot_clones_and_catches_up_from_the_coordinator_on_this_disk,
         t_waiting_for_conductor_drops_a_publish_failure_whose_ticket_is_closed,
         t_an_unmarked_ticket_whose_whole_job_is_in_hand_is_not_taken_again,
+        t_a_ticket_the_archmagi_lane_holds_is_not_taken,
     )
     bad = 0
     for fn in tests:

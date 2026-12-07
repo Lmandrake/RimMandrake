@@ -468,6 +468,23 @@ def _run_door(args, *, door_cmd=None, stdin_text=None, timeout=DOOR_TIMEOUT_S):
     return r.stdout
 
 
+LANE_HOLDS_WHY = "the Archmagi Gemini lane holds it (door gemini-holds)"
+
+
+def door_gemini_holds(door_cmd=None):
+    """-> the set of tickets the Archmagi Gemini lane works now (`DOOR gemini-holds`), or None when the door could not
+    be read: then the pass selects as before. One ticket ran on both machines on 2026-12-07 (sent on Archmagi at 00:57
+    PST, taken here at 01:16)."""
+    try:
+        data = json.loads(_run_door(["gemini-holds"], door_cmd=door_cmd))
+    except (DoorError, ValueError):
+        return None
+    holds = data.get("holds") if isinstance(data, dict) and data.get("schema") == 1 else None
+    if not isinstance(holds, list) or not all(isinstance(t, str) for t in holds):
+        return None
+    return set(holds)
+
+
 def door_ping(door_cmd=None):
     """Run `DOOR ping`. Returns (True, line) or (False, error_text)."""
     try:
@@ -1737,7 +1754,7 @@ def refusal_reason(item, prose="", held_mods=(), hands_off_globs=(), changed_fil
 
 
 def select_marked_tickets(events, claims_records, hands_off_globs=(), held_mods=(), now=None, prose_reader=None,
-                          advancing_mods=None, modset=None, stopped_tickets=None):
+                          advancing_mods=None, modset=None, stopped_tickets=None, lane_holds=None):
     """Pure selector over ledger events and claims records.
 
     Returns dict:
@@ -1760,6 +1777,9 @@ def select_marked_tickets(events, claims_records, hands_off_globs=(), held_mods=
             continue
         if stopped_tickets and it.id in stopped_tickets:
             skipped.append((it, "stopped by STOP_TICKET: %s" % stopped_tickets[it.id]))
+            continue
+        if lane_holds and it.id in lane_holds:
+            skipped.append((it, LANE_HOLDS_WHY))
             continue
         if it.id.startswith(MATURATION_BUILD_PREFIX):
             skipped.append((it, "a Maturation Pipeline build ticket: the tick sends it as a whole job"))
@@ -1892,7 +1912,7 @@ def _open_route_part(item):
 
 def select_unmarked_checked_tickets(events, claims_records, hands_off_globs=(), held_mods=(),
                                     modset=None, now=None, prose_reader=None, advancing_mods=None,
-                                    stopped_tickets=None):
+                                    stopped_tickets=None, lane_holds=None):
     """Select offered list tickets with an outcome check and NO provider mark, oldest first.
 
     Excludes tickets owned by their filer (`list_shape.filer_owns`, e.g. `kind == "owed"`),
@@ -1927,6 +1947,9 @@ def select_unmarked_checked_tickets(events, claims_records, hands_off_globs=(), 
             continue
         if it.id in whole_in_hand:
             skipped.append((it, "its whole job is in hand"))
+            continue
+        if lane_holds and it.id in lane_holds:
+            skipped.append((it, LANE_HOLDS_WHY))
             continue
         own = LS.filer_owns(it)
         if own:
@@ -3856,10 +3879,11 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
 
     hands_off_globs = read_hands_off(os.path.join(repo, HANDS_OFF_REL))
     claims = read_claims(claims_path)
+    lane_holds = door_gemini_holds(door_cmd)
     sel = select_marked_tickets(events, claims, hands_off_globs=hands_off_globs, held_mods=held_mods,
                                 now=now, prose_reader=lambda tid: read_item_prose(repo, tid),
                                 advancing_mods=advancing_mods, modset=modset,
-                                stopped_tickets=stopped_tickets)
+                                stopped_tickets=stopped_tickets, lane_holds=lane_holds)
     wj_sel = select_whole_jobs(repo, claims, hands_off_globs=hands_off_globs, held_mods=held_mods,
                                advancing_mods=advancing_mods, modset=modset,
                                stopped_tickets=stopped_tickets)
@@ -3907,6 +3931,7 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
             events, claims, hands_off_globs=hands_off_globs, held_mods=held_mods,
             modset=ms_reader(), now=now, advancing_mods=advancing_mods,
             prose_reader=lambda tid: read_item_prose(repo, tid), stopped_tickets=stopped_tickets,
+            lane_holds=lane_holds,
         )
 
     if not sel["eligible"] and not wj_sel["eligible"] and not unmarked_sel["eligible"]:
@@ -4033,7 +4058,7 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                     cur_marked = select_marked_tickets(
                         cur_events, cur_claims, hands_off_globs=ho_globs, held_mods=hm,
                         now=cur_now, prose_reader=lambda tid: read_item_prose(repo, tid),
-                        advancing_mods=adv, modset=cur_ms, stopped_tickets=cur_stopped,
+                        advancing_mods=adv, modset=cur_ms, stopped_tickets=cur_stopped, lane_holds=lane_holds,
                     )
                     cur_wj = select_whole_jobs(repo, cur_claims, hands_off_globs=ho_globs, held_mods=hm,
                                                advancing_mods=adv, modset=cur_ms, stopped_tickets=cur_stopped)
@@ -4047,6 +4072,7 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                             cur_events, cur_claims, hands_off_globs=ho_globs, held_mods=hm,
                             modset=ms_reader(), now=cur_now, advancing_mods=adv,
                             prose_reader=lambda tid: read_item_prose(repo, tid), stopped_tickets=cur_stopped,
+                            lane_holds=lane_holds,
                         )
 
                     # Priority: marked gemini tickets -> committed whole jobs -> unmarked checked tickets

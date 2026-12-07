@@ -49,7 +49,7 @@ If a command fails, do not work around it. Find which of these it is, and write 
   the rule is the user's to change in the Tailscale admin console.
 - A timeout: write the output of `docker exec tailscale-gmail tailscale ping archmagi-wsl`.
 
-## Step 2: the door, and its six verbs
+## Step 2: the door, and its seven verbs
 
 One script on Archmagi is the whole interface: `/home/mandrake/rm/bench/src/RimMandrake/Utils/work_desktop_door.sh`
 (in git: `src/RimMandrake/Utils/work_desktop_door.sh`; read it, it is short). Call it only through the pipe of step 1.
@@ -68,6 +68,7 @@ docker exec -i tailscale-gmail tailscale ssh mandrake@archmagi-wsl /home/mandrak
 | `DOOR hear <N>` | prints every message from the Conductor numbered above N, then `LAST <n>`. Keep `<n>` and pass it next time. `DOOR hear 0` prints all of them. | 0 |
 | `DOOR follow <N>` | the same, and then it stays open and prints each new message as the Conductor writes it. This is the standing pipe. | runs until you close it |
 | `DOOR snapshot` | prints the whole control store copy as one JSON document: `schema`, `rev`, `sent_at`, `settings` (every setting, `mod_pipeline.advancing` among them), `owner_holds`, `mod_switches`, `all_switches`, `advancing`. It is the same document that SteveDesktop gets each minute. | 0; 2 if Archmagi could not build it |
+| `DOOR gemini-holds` | prints `{"schema": 1, "at", "holds": [...]}`: the tickets that the Archmagi Gemini lane works now. Your worker takes none of them (`gemini_worker.door_gemini_holds`). | 0; 2 if Archmagi could not read its lane |
 | (`tell`) | the Conductor's own verb, run on Archmagi. Not for you. | |
 
 Exit 2 always means "could not look", with the cause on standard error. It never means "nothing there".

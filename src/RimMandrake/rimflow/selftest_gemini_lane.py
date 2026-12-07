@@ -328,11 +328,12 @@ def _cfg(**lane):
 class _Tick(object):
     """One tick's fakes: Gemini's line, the switch and the sign-in; what each lane launched; the notes written."""
     def __init__(self, gemini=G_OK, first=True, available=True, load=1.0, pools=None, lean=None, onboard=None,
-                 games=None, desktop=None):
+                 games=None, desktop=None, desktop_takes=None):
         self.gemini, self.first, self.available, self.load, self.pools = gemini, first, available, load, pools or {}
         self.lean, self.onboard = lean, onboard     # lean None: the switch is read from the (seeded test) store
         self.games = games
         self.desktop = desktop      # the Work Desktop's whole-job room reading; None: the lane's own reading
+        self.desktop_takes = desktop_takes      # tickets the Work Desktop worker has an open take on
         self.claude, self.codex, self.notes, self.packets, self.needs = [], [], [], [], []
         self.remote = []            # (host, packet) of each send to a host other than Archmagi
 
@@ -368,6 +369,8 @@ class _Tick(object):
             fx["claude_for_mod_builds"] = lean
         if self.desktop is not None:
             fx["gemini_desktop_room"] = lambda: self.desktop
+        if self.desktop_takes is not None:
+            fx["gemini_desktop_takes"] = lambda: self.desktop_takes
 
         def remote_launch(host, packet):
             self.remote.append((host, packet))
@@ -961,6 +964,45 @@ def t_an_ordered_gemini_ticket_with_no_check_goes_as_a_whole_job():
         assert t.remote == [] and t.codex == [], (iid, t.remote, rd["items"].get(iid))
 
 
+def t_one_gemini_ticket_runs_on_one_machine():
+    """2026-12-07: RIMMANDRAKE_ROUTE_WEEKLY_REMAINDER_REDS_TO_BUILD_COP was sent to Gemini on Archmagi at 00:57 PST and
+    taken by the Work Desktop worker's slot-2 at 01:16. The lane sends no ticket that the Work Desktop worker has an
+    open take on (claims.jsonl), and tells the worker which tickets it holds on Archmagi (gemini_holds_doc, read through
+    `work_desktop_door.sh gemini-holds`)."""
+    import codex_lane as CL
+    t = _Tick(lean=True, desktop_takes={"P"})
+    rd = _tick({"P": _item(effect=NOTEST), "Q": _item(effect=NOTEST)}, t, apply=True)
+    assert [p["item"] for p in t.packets] == ["Q"], (t.packets, rd["items"].get("P"))
+    d, why = _decision(rd, "P")
+    assert d == "gemini_waits" and "Work Desktop worker" in why, (d, why)
+    t = _Tick(desktop_takes={"E"})        # an easy ticket under Gemini first, too
+    rd = _tick({"E": _item()}, t, apply=True)
+    assert t.packets == [] or all(p["provider"] != "gemini" for p in t.packets), t.packets
+    # what the worker reads: the tickets of the lane's Gemini jobs on Archmagi, never a Work Desktop job's
+    doc = CL.gemini_holds_doc(lane={"items": {
+        "A": {"state": "sent", "kind": "gemini"}, "B": {"state": "sent", "kind": "gemini-review"},
+        "C": {"state": "sent", "kind": "gemini", "host": GL.WORK_DESKTOP}, "D": {"state": "whole_returned",
+                                                                                 "kind": "gemini"},
+        "E": {"state": "sent", "kind": "build"}}}, now=NOW)
+    assert doc == {"schema": 1, "at": NOW, "holds": ["A", "B"]}, doc
+    # the worker's open takes: a take with no end of its claim; a whole job names its item; a take older than the
+    # worker's session hang guard is a dead worker's, not a live session (five such takes on 2026-12-07)
+    def take(t, cid, when, end=False):
+        return json.dumps(dict(event="end" if end else "take", ticket=t, claim_id=cid, time=when,
+                               **({"outcome": "left"} if end else {})))
+    claims = os.path.join(_TMP, "claims.jsonl")
+    with open(claims, "w", encoding="utf-8") as f:
+        f.write("\n".join((take("LIVE", "c1", "2026-11-28T09:00:00Z"), take("DONE", "c2", "2026-11-28T08:00:00Z"),
+                           take("DONE", "c2", "2026-11-28T08:30:00Z", end=True),
+                           take("whole_job:JOB-0123abcd", "c3", "2026-11-28T09:10:00Z"),
+                           take("DEAD", "c4", "2026-11-26T09:00:00Z"))) + "\n")
+    from datetime import datetime
+    got = CL.desktop_takes(claims, now=datetime.fromisoformat("2026-11-28T10:00:00+00:00").timestamp())
+    assert got == {"LIVE", "JOB"}, got
+    door = open(os.path.join(REPO, "src", "RimMandrake", "Utils", "work_desktop_door.sh"), encoding="utf-8").read()
+    assert "gemini-holds)" in door and "gemini_holds_doc" in door, "the door has no gemini-holds verb"
+
+
 def main():
     tests = (t_a_gemini_run_requires_a_gemini_model, t_live_model_list_controls_admission,
              t_a_fresh_read_returns_one_verified_record,
@@ -981,7 +1023,8 @@ def main():
              t_claude_for_mod_builds_is_on_by_default_and_off_restores_todays_routes,
              t_gemini_work_goes_to_the_work_desktop_when_archmagi_has_no_room,
              t_the_work_desktop_takes_no_mod_or_live_work,
-             t_an_ordered_gemini_ticket_with_no_check_goes_as_a_whole_job)
+             t_an_ordered_gemini_ticket_with_no_check_goes_as_a_whole_job,
+             t_one_gemini_ticket_runs_on_one_machine)
     try:
         for test in tests:
             test()

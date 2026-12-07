@@ -38,6 +38,8 @@
   "src/RimMandrake/rimflow/control_acts_export.py::_copy_rev::except-returns-empty": 1,
   "src/RimMandrake/rimflow/gemini_worker.py::_pending_door_messages::except-returns-empty": 1,
   "src/RimMandrake/rimflow/gemini_worker.py::run_slots_pass.acquire_next_work::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/gemini_worker.py::door_gemini_holds::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/gemini_worker.py::closed_tickets::except-returns-empty": 1,
   "src/RimMandrake/Utils/publish.py::nightly_door_list::or-empty": 2,
   "src/RimMandrake/rimflow/game_lock.py::_data_root::except-returns-empty": 1,
   "src/RimMandrake/rimflow/early_look.py::_read::except-returns-empty": 1,
@@ -438,6 +440,12 @@
   ],
   "src/RimMandrake/rimflow/gemini_worker.py::run_slots_pass.acquire_next_work::except-returns-empty": [
    "NOT A COLLAPSE: an unreadable control replica writes its cause to STATUS.md under Waiting for Conductor, records the slot error and takes no ticket (fail closed); None means 'take nothing', never 'nothing to take'."
+  ],
+  "src/RimMandrake/rimflow/gemini_worker.py::door_gemini_holds::except-returns-empty": [
+   "NOT A COLLAPSE: None is the could-not-look answer, never an empty set: the pass then selects as it did before the door verb existed (boundary page of the worker, a_ticket_the_archmagi_lane_holds_is_not_taken); an empty set comes only from a door that answered with no holds."
+  ],
+  "src/RimMandrake/rimflow/gemini_worker.py::closed_tickets::except-returns-empty": [
+   "NOT A COLLAPSE: None is the could-not-look answer, never an empty set: render_status then keeps every publish failure listed under Waiting for Conductor (boundary page of the worker, waiting_for_conductor_drops_a_publish_failure_whose_ticket_is_closed)."
   ],
   "src/RimMandrake/Utils/publish.py::nightly_door_list::or-empty": [
    "NOT A COLLAPSE: an absent whole-tree manifest contributes zero whole-tree entries. A file that cannot be parsed raises.",

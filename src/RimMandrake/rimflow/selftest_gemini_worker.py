@@ -1071,6 +1071,11 @@ def t_an_unmarked_ticket_whose_whole_job_is_in_hand_is_not_taken_again():
     S.t_an_unmarked_ticket_whose_whole_job_is_in_hand_is_not_taken_again()
 
 
+def t_a_ticket_the_archmagi_lane_holds_is_not_taken():
+    import selftest_gemini_worker_slots as S
+    S.t_a_ticket_the_archmagi_lane_holds_is_not_taken()
+
+
 def t_slots_run_multiple_tickets_in_isolated_checkouts_within_cap():
     import selftest_gemini_worker_slots as S
     S.t_slots_run_multiple_tickets_in_isolated_checkouts_within_cap()
@@ -1753,6 +1758,7 @@ def main():
         t_a_slot_clones_and_catches_up_from_the_coordinator_on_this_disk,
         t_waiting_for_conductor_drops_a_publish_failure_whose_ticket_is_closed,
         t_an_unmarked_ticket_whose_whole_job_is_in_hand_is_not_taken_again,
+        t_a_ticket_the_archmagi_lane_holds_is_not_taken,
         t_slots_never_overlap_tickets_naming_same_file,
         t_wedged_slot_ends_by_hang_guard_without_blocking_other_slots,
         t_slot_landings_serialize_and_retry_when_main_moves,

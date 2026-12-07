@@ -73,6 +73,13 @@ GEMINI_MAX_LIVE = 4
 # The Work Desktop worker's own slots (gemini_worker.DEFAULT_SLOTS): its jobs run on its machine and hold none of
 # Archmagi's GEMINI_MAX_LIVE. Not a limit that ends work: a ticket over it waits for a slot on either machine.
 GEMINI_DESKTOP_MAX_LIVE = 4
+# The Work Desktop worker's claim records, published in git (gemini_worker.CLAIMS_REL).
+DESKTOP_CLAIMS = "infrastructure/state/gemini_worker/claims.jsonl"
+# budget: danger=a take left by a worker that died never ends and would hold its ticket from the lane forever (five
+# budget: such takes on 2026-12-07, from 2026-12-02 to 2026-12-06); evidence=the worker's session hang guard
+# budget: (gemini_worker.WHOLE_SESSION_HANG_S, 24 h) ends every live session first, and the longest of 54 ended takes in
+# budget: claims.jsonl to 2026-12-07 ran 140 min; longest=8406s (claims.jsonl, measured 2026-12-07).
+DESKTOP_TAKE_LIVE_S = 24 * 60 * 60
 # A Stage 3 build ticket of the Maturation Pipeline: maturation_dispatch files it ordered to its provider and sends it
 # itself (whole_jobs.place with its build_mod), so the lane leaves it.
 MATURATION_BUILD_PREFIX = "RIMMANDRAKE_AUTOBUILD_"
@@ -603,6 +610,12 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None, lea
         # members of a live bundle went to Codex on 2026-11-27 and two builds of each met on the same files.
         run = (runs or {}).get(iid) or {}
         if runs is None or run.get("bundle") or run.get("live"):
+            continue
+        # the Work Desktop worker has an open take on it (claims.jsonl): that machine works it, no run starts here
+        # (2026-12-07: one ticket ran on both machines, sent here at 00:57 PST and taken there at 01:16)
+        if gemini is not None and iid in (gemini.get("desktop_takes") or ()):
+            out["take"].append(iid)
+            row(iid, "gemini_waits", "the Work Desktop worker holds it (an open take in %s)" % DESKTOP_CLAIMS)
             continue
         # The provider order otherwise masks the ticket's own park in the Claude starter's reading.
         if ordered_here(it) and it.get("verdict") != "holds" and (why := parked(it, now)):
@@ -1429,9 +1442,70 @@ def gemini_room(cfg, cst, facts, now, fx, available):
         except Exception as e:  # noqa: BLE001 - a room that could not be read is could not look, by name
             desk_why = "COULD NOT LOOK at the Work Desktop's room: %s: %s" % (type(e).__name__, _one(e, 200))
         desk_ok = not desk_why
-    room.update(ok=ok, why=why, desktop_ok=desk_ok, desktop_why=desk_why or "")
+    try:
+        takes = (fx["gemini_desktop_takes"]() if "gemini_desktop_takes" in fx else desktop_takes())
+    except (OSError, ValueError) as e:      # unread: the lane sends as before, and says so
+        takes, cst["gemini_takes_why"] = set(), "COULD NOT LOOK at %s: %s" % (DESKTOP_CLAIMS, _one(e, 200))
+    room.update(ok=ok, why=why, desktop_ok=desk_ok, desktop_why=desk_why or "", desktop_takes=set(takes))
     cst["gemini_last"] = {"at": now, "ok": ok, "why": why, "desktop_ok": desk_ok, "desktop_why": desk_why or ""}
     return room
+
+
+def desktop_takes(path=None, now=None):
+    """-> the ledger items that the Work Desktop worker has an open take on: a `take` line of its claims file with no
+    `end` of the same claim (a whole job's key whole_job:<ITEM>-<hex> names its item), taken within DESKTOP_TAKE_LIVE_S.
+    A selftest reads none."""
+    from datetime import datetime
+    import list_dispatch as LD
+    import test_process
+
+    now = time.time() if now is None else now
+    if path is None:
+        if test_process.under_test():
+            return set()
+        path = os.path.join(LD.REPO, DESKTOP_CLAIMS)
+    if not os.path.exists(path):
+        return set()
+    open_takes = {}
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            if not line.strip():
+                continue
+            rec = json.loads(line)
+            ticket, cid = rec.get("ticket"), rec.get("claim_id")
+            if not ticket:
+                continue
+            if rec.get("event") == "take":
+                try:
+                    at = datetime.fromisoformat(str(rec.get("time")).replace("Z", "+00:00")).timestamp()
+                except ValueError:
+                    at = None       # a take with no readable time counts: it may be live
+                if at is not None and now - at > DESKTOP_TAKE_LIVE_S:
+                    continue
+                open_takes.setdefault(ticket, set()).add(cid)
+            elif rec.get("event") == "end":
+                held = open_takes.get(ticket) or set()
+                if cid:
+                    held.discard(cid)
+                elif rec.get("outcome") != "handed_back" and held:
+                    held.pop()
+                if not held:
+                    open_takes.pop(ticket, None)
+    out = set()
+    for ticket in open_takes:
+        name = ticket[len("whole_job:"):] if ticket.startswith("whole_job:") else None
+        out.add(name.rsplit("-", 1)[0] if name else ticket)
+    return out
+
+
+def gemini_holds_doc(lane=None, now=None):
+    """-> {"schema": 1, "at", "holds": [ticket ids]}: the lane's Gemini jobs that run on Archmagi now (state sent, a
+    Gemini kind, no host). The Work Desktop worker reads it through `work_desktop_door.sh gemini-holds` and takes none
+    of them. Raises when the lane state cannot be read (the door then says COULD NOT LOOK)."""
+    lane = saved_status() if lane is None else lane
+    holds = sorted(iid for iid, r in (lane.get("items") or {}).items()
+                   if r.get("state") == "sent" and str(r.get("kind") or "").startswith("gemini") and not r.get("host"))
+    return {"schema": 1, "at": time.time() if now is None else now, "holds": holds}
 
 
 def desktop_room_refusal(cfg, fx, now):

@@ -71,7 +71,7 @@ def base_env(root, log, db, extra_bin=None):
     return env
 
 
-def test_verbs_and_bounds(tmp):
+def t_verbs_and_bounds(tmp):
     import control as C
     import control_settings as CS
 
@@ -145,7 +145,28 @@ def test_verbs_and_bounds(tmp):
     check(r.returncode == 2, "snapshot on corrupt control DB exits 2", r.returncode)
 
 
-def test_lock_failures_refuse_and_clean_up(tmp):
+def t_gemini_holds_lists_the_lanes_archmagi_jobs(tmp):
+    root = tmp / "door_holds"
+    env = base_env(root, tmp / "conductor_log_holds.md", tmp / "unused.db")
+    # gemini-holds: the tickets of the Archmagi lane's Gemini jobs now, never a Work Desktop job's (2026-12-07: one
+    # ticket ran on both machines); a lane state that cannot be read says COULD NOT LOOK with exit 2
+    lane_dir = tmp / "list_dispatch"
+    lane_dir.mkdir()
+    (lane_dir / "state.json").write_text(json.dumps({"codex_lane": {"items": {
+        "A": {"state": "sent", "kind": "gemini"}, "B": {"state": "sent", "kind": "gemini", "host": "Work Desktop"},
+        "C": {"state": "whole_returned", "kind": "gemini"}}}}), encoding="utf-8")
+    env_h = dict(env, RM_LIST_DISPATCH_DIR=str(lane_dir))
+    r = run_door(["gemini-holds"], env_h)
+    doc = json.loads(r.stdout.decode("utf-8")) if r.returncode == 0 else None
+    check(r.returncode == 0 and isinstance(doc, dict) and doc.get("holds") == ["A"] and doc.get("schema") == 1,
+          "gemini-holds lists the lane's Gemini jobs on Archmagi only", (r.returncode, r.stdout, r.stderr))
+    (lane_dir / "state.json").write_text("{not json", encoding="utf-8")
+    r = run_door(["gemini-holds"], env_h)
+    check(r.returncode == 2 and b"COULD NOT LOOK" in r.stderr, "gemini-holds on unreadable lane state exits 2",
+          (r.returncode, r.stderr))
+
+
+def t_lock_failures_refuse_and_clean_up(tmp):
     root = tmp / "door_lockfail"
     log = tmp / "conductor_lockfail.md"
     db = tmp / "missing.db"
@@ -182,7 +203,7 @@ def test_lock_failures_refuse_and_clean_up(tmp):
           (r.returncode, leftovers2, r.stderr.decode("utf-8", "replace")))
 
 
-def test_hear_last_never_skips_concurrent_message(tmp):
+def t_hear_last_never_skips_concurrent_message(tmp):
     """If a Conductor tell lands while hear is streaming message 1, LAST must stay 1 (not 2) so
     the Work Desktop does not advance its cursor past message 2 without reading it."""
     root = tmp / "door_race"
@@ -213,7 +234,7 @@ exec "{real_cat}" "$@"
           "hear reports the last message it printed during concurrent arrival", (last_line, saw_2, out))
 
 
-def test_follow_never_repeats_a_concurrent_message(tmp):
+def t_follow_never_repeats_a_concurrent_message(tmp):
     """follow: a tell that lands between follow's read of the newest number and its listing is printed once, never
     twice (the upper bound of show_from). The sleep shim makes the 5 s poll fast; the run stops after a few polls."""
     import time
@@ -244,7 +265,7 @@ exec "{real_ls}" "$@"
     check(n1 == 1 and n2 == 1, "follow prints a message that lands mid-print exactly once", (n1, n2, out))
 
 
-def test_hear_reads_a_leading_zero_name(tmp):
+def t_hear_reads_a_leading_zero_name(tmp):
     """hear above N compares names as base-10 numbers: 08.md is message 8, not a bash octal error."""
     root = tmp / "door_octal_hear"
     (root / "from_conductor").mkdir(parents=True)
@@ -256,7 +277,7 @@ def test_hear_reads_a_leading_zero_name(tmp):
           "hear 7 prints message 08 and its LAST", (r.returncode, out, r.stderr.decode("utf-8", "replace")))
 
 
-def test_leading_zero_message_number_no_octal_crash(tmp):
+def t_leading_zero_message_number_no_octal_crash(tmp):
     root = tmp / "door_octal"
     (root / "from_conductor").mkdir(parents=True)
     (root / "from_conductor" / "08.md").write_text("legacy padded\n", encoding="utf-8")
@@ -279,12 +300,13 @@ def test_leading_zero_message_number_no_octal_crash(tmp):
 def main():
     tmp = Path(tempfile.mkdtemp(prefix="selftest_work_desktop_door_"))
     try:
-        test_verbs_and_bounds(tmp)
-        test_lock_failures_refuse_and_clean_up(tmp)
-        test_hear_last_never_skips_concurrent_message(tmp)
-        test_leading_zero_message_number_no_octal_crash(tmp)
-        test_follow_never_repeats_a_concurrent_message(tmp)
-        test_hear_reads_a_leading_zero_name(tmp)
+        t_verbs_and_bounds(tmp)
+        t_lock_failures_refuse_and_clean_up(tmp)
+        t_hear_last_never_skips_concurrent_message(tmp)
+        t_leading_zero_message_number_no_octal_crash(tmp)
+        t_follow_never_repeats_a_concurrent_message(tmp)
+        t_hear_reads_a_leading_zero_name(tmp)
+        t_gemini_holds_lists_the_lanes_archmagi_jobs(tmp)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print("%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
