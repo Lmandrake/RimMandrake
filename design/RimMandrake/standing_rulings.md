@@ -3024,23 +3024,7 @@ The detail behind each fact is in the file that the fact names.
   `official` dump is the only design target.
 ## The weekly Crystallize pass improves the agents and carries the skill proposals
 
-Crystallize is the consolidation pass (the `crystallize` skill of MandrakeWorkflows). For this project it has two jobs.
-
-- **Crystallize improves the agents and the skills.** The weekly pass does this work. The daily
-  improvement pass was deleted.
-  - Each pass asks, for each role file and each skill, if the evidence since the last pass improves it.
-- **Crystallize carries the skill and tool proposals.**
-    - This covers a proposal for a new skill, and a proposal to move a skill
-    or tool up to the user-level tools. Such a proposal goes in the weekly report, not on a daily card.
-  - Each entry gives its name, what moves, why it is general, and the measured evidence. The user decides each one.
-  - First entry owed: `RIMMANDRAKE_PROPOSE_PROSE_CHECK_TO_USER_TOOLS_BELOW_TWELVE`.
-- **The Conductor decides the weekly sheet rows; Mandrake reads the digest** (the user, by card Sat 2026-11-28 2:17 AM PST:
-  "Conductor decides, digest (Recommended)"). This settles the rows that the `crystallize` skill's table calls "his to
-  change": in this repo the Conductor decides them, logged `--per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS`,
-  and the user's daily digest tells the user after.
-- The report is `CYCLE_REPORT.md` in `D:\ClaudeWork\rimmandrake\conductor\crystallize_<year>W<week>\`.
-- Measured 2026-11-23: the pass runs and applies edits, but it has not been weekly. Its last two runs were 31 days apart
-  (2026-10-19 and 2026-11-19). `RIMMANDRAKE_REVIVE_WEEKLY_CRYSTALLIZE_RAN_31_DAYS_APART` holds the repair.
+Full text: `src/RimMandrake/Utils/crystallize_weekly_brief.md` §The weekly Crystallize pass improves the agents and carries the skill proposals.
 
 Ledger: AGENT_IMPROVE_BUILD_JUDGED_DAILY_DIFFS, RIMMANDRAKE_ENACT_HIS_CARD_ARTIST_DAILY_PASS_SKILL_CARDS_RETIRED, LESSONS_KEEPER_WIRE_AUDITOR_GETS_THE_BROOM
 ## Sittings with the owner keep the advanced-zoom mod

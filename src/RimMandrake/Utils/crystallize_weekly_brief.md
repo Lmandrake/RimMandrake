@@ -3,8 +3,7 @@ rm-crystallize.timer launched you (`src/RimMandrake/Utils/crystallize_weekly.py`
 wait for the owner and do not ask him anything in this run.
 
 Read first:
-- `design/RimMandrake/standing_rulings.md` §The weekly Crystallize pass improves the agents. That section names the
-  two jobs of this pass.
+- The two jobs of this pass, below ("The weekly Crystallize pass improves the agents and carries the skill proposals").
 - The `crystallize` skill (`~/dev/MandrakeWorkflows/skills/crystallize/SKILL.md` and the reference files that it
   names; the skill is reached by path, not as a global skill). Its table
   "What needs Mandrake and what does not" decides what you land and what goes on his sheet.
@@ -31,6 +30,21 @@ The jobs, in this order:
    or tool up to the user-level tools. Each entry gives its name, what moves, why it is general, and the measured
    evidence. He decides each one. Look at the open ledger items whose name starts `RIMMANDRAKE_PROPOSE_` and at the
    lessons whose home is a user-level tool or skill.
+
+The weekly Crystallize pass improves the agents and carries the skill proposals. Crystallize is the consolidation
+pass (the `crystallize` skill of MandrakeWorkflows). For this project it has two jobs:
+- Crystallize improves the agents and the skills. The weekly pass does this work; the daily improvement pass was
+  deleted. Each pass asks, for each role file and each skill, if the evidence since the last pass improves it (job 2).
+- Crystallize carries the skill and tool proposals: a proposal for a new skill, and a proposal to move a skill or tool
+  up to the user-level tools. Such a proposal goes in the weekly report, not on a daily card (job 5). The user decides
+  each one. First entry owed: `RIMMANDRAKE_PROPOSE_PROSE_CHECK_TO_USER_TOOLS_BELOW_TWELVE`.
+- The Conductor decides the weekly sheet rows; the user reads the digest (the user, by card Sat 2026-11-28 2:17 AM PST:
+  "Conductor decides, digest (Recommended)"). This settles the rows that the `crystallize` skill's table calls "his to
+  change": in this repo the Conductor decides them, logged `--per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS`,
+  and the user's daily digest tells the user after.
+- The report is `CYCLE_REPORT.md` in `D:\ClaudeWork\rimmandrake\conductor\crystallize_<year>W<week>\`.
+- Measured 2026-11-23: the pass ran and applied edits, but it had not been weekly. Its last two runs were 31 days apart
+  (2026-10-19 and 2026-11-19). `RIMMANDRAKE_REVIVE_WEEKLY_CRYSTALLIZE_RAN_31_DAYS_APART` holds the repair.
 
 Land with `./publish` and explicit paths, one commit for each kind of change, subjects that start `crystallize {WEEK}:`.
 The project rules still bind: CLAUDE.md §Correctness outranks seat ownership, §Touching code has a cost, and
