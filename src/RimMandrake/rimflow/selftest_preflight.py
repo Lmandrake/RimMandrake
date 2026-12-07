@@ -322,8 +322,10 @@ def t_no_run_is_unmeasured():
         rc, pf = run(root, "--no-run")
         ok(not os.path.exists(os.path.join(root, OFFLINE_MARKER)), "--no-run: built offline command was skipped")
         c = [x for x in pf["checks"] if x["id"] == "offline_green"][0]
-        ok(c["verdict"] == "unmeasured" and pf["verdict"] == "refuse" and has(pf, "offline_green", "Stage 2"),
-           "--no-run: offline_green unmeasured, verdict refuse, route Stage 2 (%s, %s)" % (c["verdict"], routes(pf)))
+        ok(rc == 1 and c["verdict"] == "unmeasured" and pf["verdict"] == "refuse"
+           and has(pf, "offline_green", "Stage 2"),
+           "--no-run: exit 1, offline_green unmeasured, verdict refuse, route Stage 2 (rc %s, %s, %s)" % (
+               rc, c["verdict"], routes(pf)))
         ok(not M.read_preflight_exit(root, MOD, "0.1.0")[0], "--no-run: the exit refuses")
     finally:
         shutil.rmtree(root, ignore_errors=True)
