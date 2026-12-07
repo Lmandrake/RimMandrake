@@ -5,4 +5,4 @@ No findings across `animal-density`, `mayrequire-top-level`, `xpath-matches-noth
 could not look:
 - none
 
-read: 44 XML files; findings: 0; could not look: 0
+read: 40 XML files; findings: 0; could not look: 0
