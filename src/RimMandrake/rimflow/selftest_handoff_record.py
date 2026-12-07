@@ -586,6 +586,29 @@ def t_a_writer_with_enough_events_switches_and_one_unmatched_holds_only_it():
                      ("run:handoff_assess/pager", "writer held in shadow, repair filed", "nobody")], kinds
 
 
+def t_a_line_that_measure_leaves_unclassified_counts_by_its_tag():
+    p = jpath("unclassified_tag")
+    at = S0 + dt.timedelta(hours=1)
+    now = at + dt.timedelta(hours=1)
+    line = "NEEDS CONDUCTOR (list_dispatch): fixture message"
+    measure = H._measure()
+    log = os.path.join(TMP, "unclassified.log")
+    incidents = os.path.join(TMP, "unclassified_incidents.jsonl")
+    with open(log, "w", encoding="utf-8") as f:
+        f.write("%s — %s\n" % (H.iso(at), line))
+    with open(incidents, "w", encoding="utf-8"):
+        pass
+    with patch.dict(measure.SRC, conductor_log=log, incident_store=incidents, ledger=os.path.dirname(p)), \
+            patch.object(H, "_measure", return_value=measure):
+        classified, = measure.classify_log(measure.log_entries(S0, now))
+        assert classified["component"] == "unclassified", classified
+        census = H.census(path=p, now=now, table=TABLE)["list_dispatch"]
+        assert census["old"] == 1 and any(line in entry for entry in census["unmatched"]), census
+        rows = _assess(p, now, lines=None, apply=False)
+        assert rows["list_dispatch"]["verdict"] == "hold" and line in rows["list_dispatch"]["why"], rows["list_dispatch"]
+        assert H.replay(p, since=S0, until=now, table=TABLE) == []
+
+
 def t_a_held_writer_starts_its_own_repair():
     # file_repair: a new writer files its ticket; an open one is noted; after a close the next number is filed
     calls = []
@@ -750,6 +773,7 @@ def main():
             t_shadow_write_records_or_skips_safely,
             t_the_census_counts_each_writer_from_its_own_start,
             t_a_writer_with_enough_events_switches_and_one_unmatched_holds_only_it,
+            t_a_line_that_measure_leaves_unclassified_counts_by_its_tag,
             t_a_held_writer_starts_its_own_repair,
             t_a_rare_writer_and_a_silent_writer_switch_after_three_days,
             t_a_live_writer_whose_record_fails_goes_back_to_shadow,
