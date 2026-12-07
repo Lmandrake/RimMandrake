@@ -36,7 +36,7 @@ REAL_STATE = "/mnt/d/ClaudeWork/rimmandrake/dispatcher"
 # account's rate of requests. Five at once is the shape guiding_prose's reader has not needed; no rate refusal is on
 # record for five.
 WORKERS = 5
-BIND_TOLERATE = 3   # the Conductor's ruling (brief of 2026-11-25): at most 3 disagreements of 25
+BIND_TOLERATE = 3   # the Conductor's ruling (brief of 2026-11-25): at most 3 disagreements; the row's `tolerate` is the one in force
 
 
 def case_id(c):
@@ -98,16 +98,16 @@ def table(cases, raw, at):
         rows.append("| %d | %s | %s%s | %s | %s | %s | %s | %s | %s |" % (
             c["n"], c["class"], c["label"], " (unsure)" if c.get("unsure") else "", v.get("verdict"),
             "yes" if agree else "**no**", prog, gate if gate == c["label"] else "**%s**" % gate,
-            FT.fit(str(v.get("missing") or v.get("why") or "").replace("|", "/"), 160), v.get("seconds")))
+            str(v.get("missing") or v.get("why") or "").replace("|", "/"), v.get("seconds")))   # whole: a committed page cites no side file
     n = len(cases)
     secs = [raw[case_id(c)].get("seconds") or 0 for c in cases]
     binds = len(wrong) <= BIND_TOLERATE
-    head = ["# The set-down judge on the 25 real set-downs: agreement with the Conductor's classes", "",
+    head = ["# The set-down judge on the %d real set-downs: agreement with the Conductor's classes" % n, "",
             "Run at %s by `python3 src/RimMandrake/rimflow/set_down_calibration.py` (item "
             "`RIMMANDRAKE_TIGHTEN_SET_DOWN_CLASSES_ANY_TWELVE_LETTERS_PASS`). The cases and the rebuilt labels are in "
             "`set_down_cases.json` beside this file; each label is a reconstruction from the Conductor's counts, and "
-            "`unsure` marks the two that the counts do not fix. A `could not judge` counts as a pass (the door passes "
-            "it). The judge binds at most %d disagreements of 25 (the Conductor's ruling)." % (at, BIND_TOLERATE), "",
+            "`unsure` marks a label that the counts do not fix. A `could not judge` counts as a pass (the door passes "
+            "it). The judge binds at most %d disagreements of %d (the Conductor's ruling)." % (at, BIND_TOLERATE, n), "",
             "**Measured: %d of %d agree; %d disagree%s.** Longest call: %.0f s; median: %.0f s." % (
                 n - len(wrong), n, len(wrong), (" (cases %s)" % ", ".join(map(str, wrong))) if wrong else "",
                 max(secs), sorted(secs)[len(secs) // 2]),
@@ -121,6 +121,9 @@ def table(cases, raw, at):
 
 
 def main(argv):
+    if argv[:1] in (["-h"], ["--help"]):    # a help ask runs nothing: it once ran all the judge calls and rewrote the table
+        print(__doc__)
+        return 0
     with open(CASES, encoding="utf-8") as f:
         cases = json.load(f)["cases"]
     at = time.strftime("%Y-%m-%d %H:%M %Z")
