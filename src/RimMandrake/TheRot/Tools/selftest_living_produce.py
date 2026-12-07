@@ -44,6 +44,9 @@ def check_flora_xml(xml_text: str, targets=TARGETS) -> list[str]:
     except ET.ParseError as exc:
         return [f"XML parse error: {exc}"]
 
+    if root.tag != "Defs":
+        return [f"expected <Defs> root, found <{root.tag}>"]
+
     by_name: dict[str, list[ET.Element]] = {name: [] for name in targets}
     for td in root.findall("ThingDef"):
         dn = (td.findtext("defName") or "").strip()
@@ -124,6 +127,9 @@ def run_planted_faults() -> list[tuple[str, bool]]:
     )
     cases: list[tuple[str, bool]] = []
     cases.append(("planted: valid pair passes", check_flora_xml(good) == []))
+
+    wrong_root = good.replace("<Defs>", "<InvalidRoot>").replace("</Defs>", "</InvalidRoot>")
+    cases.append(("planted: wrong root fails", any("expected <Defs>" in f for f in check_flora_xml(wrong_root))))
 
     no_ext = good.replace(f'<modExtensions><li Class="{EXT_CLASS}" MayRequire="{ACTING_PKG}" /></modExtensions>', "", 1)
     cases.append(("planted: missing modExtensions fails", any("missing <modExtensions>" in f for f in check_flora_xml(no_ext))))
