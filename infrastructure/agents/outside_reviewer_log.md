@@ -3654,3 +3654,13 @@ Outcome: CLEAN
 - what: Re-audited all 308 XML files of `UtinniPatches` against `src/` and RimWorld `Data/`. Confirmed `RotDecayHarvest_LivingProduce.xml` is gone, clearing that prior `xpath-matches-nothing` finding. Static `validate_patch.py` reported 0 errors across 163 patch files, with 0 faults across the four core checks. Only the prior `other:` finding (`ClimbingGear_JawaFactions.xml:19`) and 35 third-party could not look entries remain. Updated `infrastructure/agents/outside_review/def_audit/UtinniPatches.md` on `outside-review/DEF_AUDIT_UtinniPatches` (`946327c6392`).
 - landed: branch outside-review/DEF_AUDIT_UtinniPatches (946327c6392); log on main
 - machine: nothing
+
+
+
+
+## SCAN_UNREAD_PIPELINE control-snapshot, rerun-relation, and 5 boundary pages (8 files)   Sun Dec  6 23:56:43 PST 2026
+- files: src/RimMandrake/Utils/systemd/rm-control-snapshot.service, src/RimMandrake/rimflow/selftest_control_settings.py, src/RimMandrake/rimflow/selftest_rerun_relation.py, design/specs/2026-11-19-one-fault-one-ticket/boundary.md, design/specs/2026-11-21-rerun-only-related/boundary.md, design/specs/2026-11-26-one-call-walk-stage/boundary.md, design/specs/2026-12-03-restart-tidy-live-run/boundary.md, design/specs/2026-12-05-preflight-one-program/boundary.md
+- result: CLEAN
+- what: Read all 8 files whole against their code, boundary pages, and selftests. Verified `rm-control-snapshot.service` (`TimeoutStartSec=330s` with budget) and `selftest_control_settings.py` (31/31 promises passed). Verified `selftest_rerun_relation.py` and its boundary page (55/55 promises, 0/201 failed). Verified the four other boundary pages: `one-fault-one-ticket` (12/12), `one-call-walk-stage` (25/25), `restart-tidy-live-run` (2/2), and `preflight-one-program` (12/12). All selftests passed with 0 failures. Marked all 8 files clean at `ea156e2c34c`; `gemini_scan_census.py` reads `RESULT: 0 left of 2198 matched`.
+- landed: main (with this log entry and clean records)
+- machine: nothing
