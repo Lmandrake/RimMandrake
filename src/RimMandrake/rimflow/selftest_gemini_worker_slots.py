@@ -558,6 +558,24 @@ def t_waiting_for_conductor_drops_a_publish_failure_whose_ticket_is_closed():
     assert "RM_OPEN" in waiting and "RM_DONE" not in waiting, waiting
 
 
+def t_an_unmarked_ticket_whose_whole_job_is_in_hand_is_not_taken_again():
+    """The unmarked pass deduplicated by claim key only; a whole job is claimed as whole_job:<ITEM>-<hex>, so the same
+    ticket could run twice on the Work Desktop. The tick now sends overflow list tickets there as whole jobs
+    (RIMMANDRAKE_FIND_WHY_ROUTER_SENDS_WORK_DESKTOP_NOTHING)."""
+    events = [_ev_file("RM_SENT", provider=None, effect="path-has:docs/a.txt::A", ts="2026-12-01T10:00:00Z"),
+              _ev_file("RM_FREE", provider=None, effect="path-has:docs/b.txt::B", ts="2026-12-01T11:00:00Z")]
+    claims = [{"event": "take", "ticket": "whole_job:RM_SENT-0123abcd", "claim_id": "gw-1", "machine": "W",
+               "time": "2026-12-02T01:00:00Z"}]
+    sel = GW.select_unmarked_checked_tickets(events, claims, modset=set(), now=NOW)
+    assert [it.id for it in sel["eligible"]] == ["RM_FREE"], [it.id for it in sel["eligible"]]
+    assert any(it.id == "RM_SENT" and "whole job" in why for it, why in sel["skipped"]), sel["skipped"]
+    # once that whole job ends, the ticket is the unmarked pass's again
+    claims.append({"event": "end", "ticket": "whole_job:RM_SENT-0123abcd", "claim_id": "gw-1", "machine": "W",
+                   "outcome": "left", "reason": "x", "sha": None, "time": "2026-12-02T02:00:00Z"})
+    sel = GW.select_unmarked_checked_tickets(events, claims, modset=set(), now=NOW)
+    assert [it.id for it in sel["eligible"]] == ["RM_SENT", "RM_FREE"], [it.id for it in sel["eligible"]]
+
+
 def main():
     tests = (
         t_slots_run_multiple_tickets_in_isolated_checkouts_within_cap,
@@ -568,6 +586,7 @@ def main():
         t_hang_guard_ends_the_session_process_group,
         t_a_slot_clones_and_catches_up_from_the_coordinator_on_this_disk,
         t_waiting_for_conductor_drops_a_publish_failure_whose_ticket_is_closed,
+        t_an_unmarked_ticket_whose_whole_job_is_in_hand_is_not_taken_again,
     )
     bad = 0
     for fn in tests:

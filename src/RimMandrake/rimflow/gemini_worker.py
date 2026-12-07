@@ -1912,6 +1912,8 @@ def select_unmarked_checked_tickets(events, claims_records, hands_off_globs=(), 
 
     eligible = []
     skipped = []
+    # a whole job in hand is claimed as whole_job:<ITEM>-<hex>, not by its item: its ticket is not taken a second time
+    whole_in_hand = {publish_failed_item(k) for k in cstate["active"] if k.startswith(whole_job_claim_key(""))}
     ordered = sorted(
         world.items.values(),
         key=lambda it: (filed_ts.get(it.id, float("inf")), getattr(it, "created_index", 0), it.id),
@@ -1922,6 +1924,9 @@ def select_unmarked_checked_tickets(events, claims_records, hands_off_globs=(), 
         if (getattr(it, "provider", None) or "").strip():
             continue
         if not (getattr(it, "effect", None) or "").strip():
+            continue
+        if it.id in whole_in_hand:
+            skipped.append((it, "its whole job is in hand"))
             continue
         own = LS.filer_owns(it)
         if own:
