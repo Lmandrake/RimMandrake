@@ -3683,3 +3683,12 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `1a4632c43` -> `3139fde6f07`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_FE8D1680E2_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2198 matched`: `design/specs/2026-12-01-stages-are-report-cards/boundary.md`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique, 0 missing from 39 digest files under `infrastructure/agents/outside_review/rulings_digest/*.md`), and Kind 5 def audit (0 XML files changed under `src/` since `25f7615be5c`). Proceeding to Kind 3 unread pipeline file `design/specs/2026-12-01-stages-are-report-cards/boundary.md`.
 - landed: main (with this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+## SCAN_UNREAD_PIPELINE stages-are-report-cards boundary.md (1 file)   Mon Dec  7 00:44:46 PST 2026
+- files: design/specs/2026-12-01-stages-are-report-cards/boundary.md
+- result: CLEAN
+- what: Read `boundary.md` whole against its code, calibration JSONs, and selftests. `boundary_check.py` covers 123 of 123 promises, `selftest_report_cards.py` passes (0 failed), and `selftest_live_judge_remediation.py` passes (12 of 12). Verified all cited paths and constants (`LOOK_CAL_FAMILIES`, `LOOK_CAL_TRIES`, `LOOK_CAL_MAX_S`, `REPAIR_LAUNCH_MOST`, `holder_context_ceiling_tokens`). Added one minor nit on `polish.md` for the stale intro line on ticket 7 PLANNED marks. Marked clean at `89d76a79711`; `gemini_scan_census.py` reads `RESULT: 0 left of 2198 matched`.
+- landed: main (with this log entry, clean record, and polish.md)
+- machine: nothing
