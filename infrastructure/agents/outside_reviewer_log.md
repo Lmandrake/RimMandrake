@@ -3719,3 +3719,11 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `20c586455` -> `7dec3f677` -> `c5305e780`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_FE8D1680E2_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2199 matched`: `src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_weekly_reds.py.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique, 0 missing from 39 digest files under `infrastructure/agents/outside_review/rulings_digest/*.md`), and Kind 5 def audit (0 XML files changed under `src/` since `25f7615be5c`; all 136 mods under `src/` current). Proceeding to Kind 3 unread pipeline file `src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_weekly_reds.py.json`.
 - landed: main (with this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+## SCAN_UNREAD_PIPELINE Utils.selftest_weekly_reds.py.json (1 file)   Mon Dec  7 01:30:37 PST 2026
+- files: src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_weekly_reds.py.json
+- result: CLEAN
+- what: Read `Utils.selftest_weekly_reds.py.json` whole against the `shared-lists` and `tests-name-their-part` boundary pages and `selftest_weekly_reds.py`. All five narrow inputs exist, `row_name` matches, and `tests_name_their_part.py` refused 0 entries. Both `selftest_weekly_reds.py` (15/15, 0.12 s) and `selftest_shared_lists.py` passed. Marked clean at `9c39e9091d3`. `gemini_scan_census.py` reads `RESULT: 0 left of 2199 matched`.
+- landed: main (with this log entry and clean record)
+- machine: nothing
