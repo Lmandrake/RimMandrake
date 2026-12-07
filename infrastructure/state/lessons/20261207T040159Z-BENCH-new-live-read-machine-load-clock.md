@@ -1,0 +1,3 @@
+A new live read (machine load, a clock, a live file) reached from code that selftests drive must be stubbed in each of those selftests in the same commit: under the door (RM_DOOR_NO_LIVE_READS) the read raises TEST READ LIVE STATE. When the first landing defers those selftests past the budget, the red reaches main, and the next publish reads it as PRE-EXISTING and lands. Before landing, run each selftest that reaches the new read with RM_DOOR_NO_LIVE_READS=1 (grep the callers, and any fixture that runs the runner as a subprocess).
+item: RIMMANDRAKE_FIT_PUBLISH_DOOR_TO_BUDGET_WHEN_POINTER_STALE
+home: skills/clone-landing-commits/SKILL.md
