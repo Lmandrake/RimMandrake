@@ -46,7 +46,7 @@ MOVED_BY = {
 # list_dispatch decisions taken before the item's check ran (lane-row-to-verdict)
 _NOT_RUN = ("disabled", "pipeline_paused", "off", "adopt", "would_adopt", "adopted", "adopt_refused", "adopt_too_heavy",
             "no_effect", "not_found", "closed", "mod_work", "walk_wait")
-_HOLDS = ("close", "would_close", "closed_by_check", "close_refused")
+_HOLDS = ("close", "would_close", "closed_by_check", "close_refused", "alarm_clear_wait")
 
 
 def g(o, k, default=None):

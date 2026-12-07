@@ -401,6 +401,8 @@ def check(sim, rd):
             ok = on_open
         elif d == "system_wait":
             ok = isinstance(since, (int, float)) and since + 3600 > now
+        elif d == "alarm_clear_wait":   # list_dispatch ends it: a close at ops_watch's clear, or one stop at its tell
+            ok = True
         elif d == "bundle_hold":    # work_bundle.hold_systems: the hold ends at hold_until, or earlier at five ready
             hu = (r or {}).get("hold_until")
             ok = isinstance(hu, (int, float)) and hu > now

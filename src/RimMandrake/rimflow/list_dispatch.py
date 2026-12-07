@@ -13,6 +13,9 @@ items waited for the Conductor's hand, because no program launched them. The sha
 Per open list item that carries an outcome check (step 1, list_effect.py), raised items first (`rimflow raise`), then
 oldest item that another waits on, then oldest filing, one decision:
   close           the check holds (work already done): closed as the pipeline's act; nothing launches
+  alarm_clear_wait  an alarm item whose check holds and whose close was refused for the died-N guard or for no clear
+                  reading: it waits for ops_watch's cleared note since the newest ring, then closes --ring-class
+                  true-reading; still not clear ALARM_CLEAR_TELL_S after the refusal: stopped, one Needs Conductor line
   blind | no_effect  the check is unmeasured | the item has no check
   adopt           no check, but its ## verify names an existing *_accept.py: attached as `cmd:python3 <path>` (seen
                   failing by the step-1 gate); nothing launches on that tick
@@ -1025,6 +1028,28 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                     put(hold_kind, "the check holds and %s, so that run owns the close that `rimflow close` "
                         "refused: %s" % (hold_why, _one(ref.get("why"), 200)))
                 continue
+            if (ref and it.get("alarm") and hold_kind not in ("blind", "unseen")
+                    and ALARM_REFUSAL.search(str(ref.get("why") or ""))):
+                tried = ref.get("ring_class") and ref.get("fp") == [it.get("effect"), it.get("events")]
+                if it.get("ring_clear") and not tried:
+                    row["ring_class"] = "true-reading"
+                    put("close", "the check holds and ops_watch read the alarm clear since its newest ring: the ring "
+                        "read real state truly, so the lane closes it --ring-class true-reading (the plain close was "
+                        "refused: %s)" % _one(ref.get("why"), 160))
+                    continue
+                if not tried:
+                    since = ref.get("at") if isinstance(ref.get("at"), (int, float)) else now
+                    if now - since < ALARM_CLEAR_TELL_S:
+                        put("alarm_clear_wait", "the check holds and `rimflow close` refused (%s); the alarm has not "
+                            "read clear since its newest ring, so the lane waits for ops_watch's cleared note and then "
+                            "closes it --ring-class true-reading (waited %d of %d min)"
+                            % (_one(ref.get("why"), 160), (now - since) // 60, ALARM_CLEAR_TELL_S // 60))
+                        continue
+                    stop("the check holds but the alarm has not read clear in %d min since `rimflow close` refused "
+                         "(%s): the check and the alarm disagree" % ((now - since) // 60, _one(ref.get("why"), 300)),
+                         "read ops_watch's reading of the alarm and the item's check: if the alarm is wrong, repair it "
+                         "(a guard shown failing, then close); if the check is wrong, give the item a right check")
+                    continue
             if ref.get("fp") != [it.get("effect"), it.get("events")]:
                 # a run that still works the item closes it, or this tick does after that run ends (item
                 # RIMMANDRAKE_HOLD_EFFECT_CLOSE_WHILE_RUN_LIVE_TWO_MISFIRES: two closes under a live run on 2026-12-01)
@@ -2782,6 +2807,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
                                                  and sf["filed"] >= LS._epoch(cfg["shape_from"])))})
         if ww:
             d["walk_wait"] = ww
+        d.update(alarm_facts(x))    # an alarm's ring and its clear reading: the lane closes a true ring itself (decide)
         # the direct line and the window claim (boundary 2026-12-05-direct-line): list_shape.filer_owns reads both
         d["direct"] = x.direct[2] if getattr(x, "direct", None) else None
         d["window_claim"] = bool(getattr(x, "window_claim", False))
@@ -3429,10 +3455,30 @@ def attach(iid, check, why):
     return r.returncode, ((r.stdout or "") + (r.stderr or "")).strip()
 
 
-def close(iid, text, why, publish=True):
+def close(iid, text, why, publish=True, ring_class=None):
     import list_effect as LE
     os.environ["RM_ROLE_UNIT"] = os.environ.get("RM_ROLE_UNIT") or UNIT
-    return LE.close_item(iid, text, why, publish)
+    return LE.close_item(iid, text, why, publish, ring_class=ring_class)
+
+
+# An alarm item whose check holds and whose close the gate refused for the died-N guard, or for no clear reading since its
+# newest ring, waits for ops_watch's cleared note and then closes --ring-class true-reading (item
+# RIMMANDRAKE_FIX_ALARM_CLOSE_WAITS_FOR_CLEAR_NOT_CONDUCTOR; OPS_INGAME_VISIT_DRIVE_DPOF on 2026-12-06: refused at 22:15Z,
+# cleared at 22:35Z, closed by the Conductor's hand).
+ALARM_REFUSAL = re.compile(r"this fix died \d+ time|no clear reading of its alarm")
+# Not a limit that ends work: the wait after which an alarm that has not read clear while its check holds is told to the
+# Conductor once. The danger: the check and the alarm disagree, and only a reader can say which one is wrong. The ticket
+# names an hour; the one measured clear came 20 min after the refused close.
+ALARM_CLEAR_TELL_S = 3600
+
+
+def alarm_facts(x):
+    """-> {"alarm": True, "ring_clear": bool} for a ledger item an alarm rang (a RUNNER `live` broken), else {}.
+    ring_clear: ops_watch's cleared note since the newest ring, while the outage stands (a sweep's `kept` ends the outage
+    and is the deadman's reading of a promise, not this alarm's clear: it does not count here)."""
+    if not (getattr(x, "live_repeats", 0) or 0):
+        return {}
+    return {"alarm": True, "ring_clear": bool(getattr(x, "ring_clear", False) and getattr(x, "live_broken", None))}
 
 
 def conductor_need(text, now, path=None):
@@ -3490,7 +3536,13 @@ def execute(cfg, st, rows, launches, facts, now, fx=None):
         if row["decision"] == "close":
             text = "outcome check holds (list_dispatch, before a Work run): %s | output: %s" % (
                 it.get("effect"), _one(it.get("out"), 400) or "(none)")
-            rc, said = do_close(iid, text, "pipeline act (list_dispatch tick, %s): the item's outcome check holds" % UNIT)
+            kw = {}
+            if row.get("ring_class"):
+                kw["ring_class"] = row["ring_class"]
+                text = ("the alarm read real state truly: ops_watch read it clear since its newest ring, and its %s"
+                        % text)
+            rc, said = do_close(iid, text, "pipeline act (list_dispatch tick, %s): the item's outcome check holds" % UNIT,
+                                **kw)
             if rc in (0, WRITTEN_NOT_LANDED):
                 row["decision"] = "closed_by_check"
                 if rc:
@@ -3500,7 +3552,8 @@ def execute(cfg, st, rows, launches, facts, now, fx=None):
                 if rc == LE.LIVE_BLIND:
                     row["could_not_look"] = row["why"]
             else:
-                s["close_refused"] = {"fp": [it.get("effect"), it.get("events")], "why": _one(said, 600), "at": now}
+                s["close_refused"] = {"fp": [it.get("effect"), it.get("events")], "why": _one(said, 600), "at": now,
+                                      **({"ring_class": row["ring_class"]} if row.get("ring_class") else {})}
                 row.update(decision="close_refused", why=_one(said, 300))
             continue
         if row["decision"] == "adopt":

@@ -24,6 +24,10 @@ UTILS = os.path.join(os.path.dirname(HERE), "Utils")
 sys.path[:0] = [HERE, UTILS]
 TMP = tempfile.mkdtemp(prefix="selftest_true_reading_ring_")
 os.environ["RM_OPS_WATCH_DIR"] = os.path.join(TMP, "ops")      # nothing here reads or writes the real alarm log
+os.environ["RM_UNDER_SELFTEST"] = "1"                         # the lane's tick half: its state and run records in TMP
+for _k, _d in (("RM_LIST_DISPATCH_DIR", "ld"), ("RM_WORK_BUNDLE_DIR", "bundles"), ("RM_DISPATCHER_STATE", "state")):
+    os.environ[_k] = os.path.join(TMP, _d)
+    os.makedirs(os.environ[_k], exist_ok=True)
 import model  # noqa: E402
 from settings_source import SETTINGS_NAMES  # noqa: E402
 
@@ -215,6 +219,104 @@ def t_the_cli_close_takes_the_class_and_carries_its_evidence():
     check(r.returncode == 0, "the lane's close (no ring class) closes the condition alarm on its reading " + (r.stdout + r.stderr)[-1500:])
 
 
+LANE_REFUSAL = ("close refused (a guard): close: %s has not earned its close at b4b0efa000: guard this fix died 1 time(s), "
+                "so it closes only with a class guard test shown failing on the instance: `rimflow guard %s --test "
+                "<selftest*.py> [--instance \"<args>\"]`" % (ID, ID))
+
+
+def t_the_lane_closes_a_true_alarm_once_ops_watch_clears():
+    """RIMMANDRAKE_FIX_ALARM_CLOSE_WAITS_FOR_CLEAR_NOT_CONDUCTOR: on 2026-12-06 OPS_INGAME_VISIT_DRIVE_DPOF rang truly, its
+    check held at 22:15Z, the lane's close was refused for the guard (the fix died), and the lane raised NEEDS CONDUCTOR;
+    ops_watch's cleared note came at 22:35Z and the Conductor closed it by hand --ring-class true-reading. This replays
+    that order through the lane's real decide and execute (fake close, need and launch): ring, check holds, no cleared
+    note (a wait, no line), cleared note (the lane closes it true-reading), and a clear that never comes (one line)."""
+    import list_dispatch as LD
+    cfg = {"enabled": True, "max_live": 2, "max_chain_depth": 2, "max_runs_per_item": 2, "max_never_started": 2,
+           "sonnet_cap_usd": 5, "opus_cap_usd": 12, "seat": "BENCH"}
+    t0 = 1_800_000_000.0
+    facts_of = getattr(LD, "alarm_facts", lambda x: {})
+    evs = list(DIED)       # filed, a fix closed it, the alarm rang again: the item is open and its guard is owed
+    closes, needs, launched = [], [], []
+
+    def fake_close(iid, text, why, ring_class=None):    # the real gate's half that decides: model's fold of `evs`
+        closes.append(ring_class)
+        x = item(*evs)
+        if ring_class == "true-reading":
+            if model.ring_unclear(x):
+                return 1, "close refused (a guard): close: %s. Nothing changed." % model.ring_unclear(x)
+            x = model.as_true_reading(x)
+        return (1, LANE_REFUSAL) if model.guard_owed(x) else (0, "closed")
+
+    fx = {"close": fake_close, "need": lambda text, now: needs.append(text) or "log",
+          "launch": lambda *a, **k: launched.append(a[0]) or (0, "", "u-new")}
+
+    def tick(st, now, runs=None):
+        x = item(*evs)
+        f = {"state": x.state, "blocked": False, "effect": "cmd:x", "verdict": "holds", "depth": 0, "waits_on": [],
+             "out": "holds", "title": "Ops alarm", "events": len(x.history)}
+        f.update(facts_of(x))
+        facts = {"items": {ID: f}, "runs": runs if runs is not None else {ID: {"ended": ["u-fix"]}}, "other_live": 0}
+        rows, launches = LD.decide(dict(cfg), st, facts, now)
+        LD.execute(dict(cfg), st, rows, launches, facts, now, fx=fx)
+        return rows[0]
+
+    def fresh():        # the earlier close-fix run of the item ended (OPS_INGAME_VISIT_DRIVE_DPOF's of 2026-11-29)
+        return {"items": {ID: {"attempts": [{"at": t0 - 86400, "unit": "u-fix", "model": "opus", "cap": 12,
+                                              "kind": "close_fix", "failed": None}]}}}
+
+    check(LD.alarm_facts(item(*DIED)) == {"alarm": True, "ring_clear": False}
+          if hasattr(LD, "alarm_facts") else False, "the lane's facts name a rung alarm with no clear reading")
+    check(not facts_of(item(FILED, PASS1, CLOSED)), "an item no alarm rang is no alarm")
+    st = fresh()
+    r = tick(st, t0)
+    check(r["decision"] == "close_refused" and closes == [None] and not needs,
+          "the check holds: the lane closes; the guard refuses it (%s, %s)" % (r["decision"], closes))
+    r = tick(st, t0 + 600)
+    check(r["decision"] == "alarm_clear_wait" and not needs and not launched,
+          "the check holds, the alarm has not read clear: the lane waits, with no NEEDS CONDUCTOR line and no run "
+          "(%s; lines %d; launched %s)" % (r["decision"], len(needs), launched))
+    evs.append(CLEARED)
+    r = tick(st, t0 + 1200)
+    check(r["decision"] == "closed_by_check" and closes[-1] == "true-reading" and not needs,
+          "after ops_watch's cleared note the lane closes it --ring-class true-reading (%s, %s, lines %d)"
+          % (r["decision"], closes, len(needs)))
+    evs.pop()
+    st, closes[:] = fresh(), []
+    tick(st, t0)
+    r = tick(st, t0 + 600 + 3601)
+    check(r["decision"] == "stopped" and len(needs) == 1 and "clear" in needs[0],
+          "a clear that does not come within the hour: one NEEDS CONDUCTOR line that says so (%s, %s)"
+          % (r["decision"], needs))
+    needs[:] = []
+    st = fresh()
+    st["items"][ID]["close_refused"] = {"fp": ["cmd:x", len(item(*evs).history)], "at": t0, "why":
+                                        "close refused (a guard): close: %s: no clear reading of its alarm since its "
+                                        "newest ring" % ID}
+    r = tick(st, t0 + 600)
+    check(r["decision"] == "alarm_clear_wait" and not needs, "a 'no clear reading' refusal waits the same (%s)" % r["decision"])
+    st = fresh()
+    st["items"][ID]["close_refused"] = {"fp": ["cmd:x", len(item(*evs).history)], "at": t0,
+                                        "why": "close refused (a cause this tool does not know): something odd"}
+    r = tick(st, t0 + 600)
+    check(r["decision"] != "alarm_clear_wait", "another refusal is not an alarm's wait (%s)" % r["decision"])
+    evs.append(CLEARED)
+    st = fresh()
+    st["items"][ID]["close_refused"] = {"fp": ["cmd:x", len(item(*evs).history)], "at": t0, "why": LANE_REFUSAL,
+                                        "ring_class": "true-reading"}
+    r = tick(st, t0 + 600)
+    check(r["decision"] != "close" and not r.get("ring_class"), "a true-reading close the gate refused is not sent again "
+          "unchanged on the next tick (%s)" % r["decision"])
+    evs.pop()
+    import list_effect as LE
+    from unittest import mock
+    seen = []
+    with mock.patch.object(LE.subprocess, "run", lambda argv, **k: seen.append(argv) or SP.CompletedProcess(argv, 0, "", "")):
+        LE.close_item(ID, "k = 0", "w", False, **({"ring_class": "true-reading"} if "ring_class" in
+                                                    LE.close_item.__code__.co_varnames else {}))
+    check(bool(seen) and seen[0][-2:] == ["--ring-class", "true-reading"], "the close carries --ring-class true-reading "
+          "to rimflow close (%s)" % (seen[0][-4:] if seen else None))
+
+
 def main():
     try:
         for fn in (t_a_true_reading_close_after_a_clear_reading_counts_no_death,
@@ -224,7 +326,8 @@ def main():
                    t_a_condition_alarm_closed_by_its_reading_reopens_and_closes_on_its_reading,
                    t_a_fix_that_died_still_needs_its_guard,
                    t_an_unknown_ring_class_is_refused,
-                   t_the_cli_close_takes_the_class_and_carries_its_evidence):
+                   t_the_cli_close_takes_the_class_and_carries_its_evidence,
+                   t_the_lane_closes_a_true_alarm_once_ops_watch_clears):
             try:
                 fn()
             except Exception as e:  # noqa: BLE001  a test that dies is a failing promise, and the others still run

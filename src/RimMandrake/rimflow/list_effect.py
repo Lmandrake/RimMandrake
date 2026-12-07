@@ -385,11 +385,12 @@ LIVE_WAIT, LIVE_BLIND = 5, 6          # shared close results for both ticks, sep
 LIVE_WAIT_PREFIX = "close: live promise pending: "
 
 
-def close_item(iid, text, why, publish):
+def close_item(iid, text, why, publish, ring_class=None):
     """`rimflow close <iid> --no-code <text>` as the pipeline's act. -> (rc, output). An item that is already done is
-    closed (rc 0): its own run closed it between the tick's read and this close."""
+    closed (rc 0): its own run closed it between the tick's read and this close. ring_class: `--ring-class` for an alarm
+    item whose ring read real state truly (list_dispatch closes such an item once ops_watch reads it clear)."""
     argv = [sys.executable, os.path.join(HERE, "cli.py"), "close", iid, "--no-code", text, "--seat", "BENCH",
-            "--why", why] + (["--publish"] if publish else [])
+            "--why", why] + (["--publish"] if publish else []) + (["--ring-class", ring_class] if ring_class else [])
     env = dict(os.environ)
     env["RM_ROLE_UNIT"] = os.environ.get("RM_ROLE_UNIT") or UNIT
     env["RIMFLOW_SEAT"] = "BENCH"

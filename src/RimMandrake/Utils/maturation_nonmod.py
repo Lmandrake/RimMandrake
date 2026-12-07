@@ -99,7 +99,7 @@ GROUP_OF = dict([(d, "ready") for d in READY] +
                                           "adopted")] +
                 [(d, "off") for d in ("off", "held", "disabled", "pipeline_paused")] +
                 [(d, "waiting") for d in ("waiting", "blocked", "waits_on", "bundle_live", "waits_game",
-                                          "judge_waits_game", "system_wait")] +
+                                          "judge_waits_game", "system_wait", "alarm_clear_wait")] +
                 [(d, "provider") for d in ("ordered", "codex_order_waits")] +
                 [("codex_built", "post_build")] +
                 [(d, "shape") for d in ("no_effect", "reshape", "adopt_too_heavy")] +
