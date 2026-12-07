@@ -19,6 +19,24 @@ def main(argv):
         i = argv.index("--spoiled-by")
         spoiled, argv = argv[i + 1], argv[:i] + argv[i + 2:]
     test, at, outcome, why = argv
+    if outcome == "UNRESOLVED":
+        # A runner wrote a weaker outcome than the run showed (run_row.py writes COULD NOT LOOK on every UNMEASURED row):
+        # the outcome is corrected to UNRESOLVED, which holds the scene's pass, and the correction is recorded beside it.
+        p = os.path.join(HERE, "rows.jsonl")
+        lines = open(p, encoding="utf-8").read().splitlines()
+        hits = [i for i, l in enumerate(lines) if l.strip() and json.loads(l).get("test") == test and json.loads(l).get("at") == at]
+        if len(hits) != 1 or len(why.split()) < 6:
+            print("REFUSED: %d rows match, or why under six words" % len(hits))
+            return 2
+        r = json.loads(lines[hits[0]])
+        r["outcome_corrected"] = {"from": r.get("outcome"), "why": why,
+                                  "by": os.environ.get("RM_UNIT") or "rm-detached-bench-visit-1-run-two"}
+        r["outcome"] = "UNRESOLVED"
+        lines[hits[0]] = json.dumps(r)
+        with open(p, "w", encoding="utf-8") as f:
+            f.write("\n".join(lines) + "\n")
+        print("outcome of %s at %s: UNRESOLVED (was %s)" % (test, at, r["outcome_corrected"]["from"]))
+        return 0
     if outcome not in OTHER_SIX or len(why.split()) < 6:
         print("REFUSED: outcome must be one of %s and why six words at least" % (OTHER_SIX,))
         return 2

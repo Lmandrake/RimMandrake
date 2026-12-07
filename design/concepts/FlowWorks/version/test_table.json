@@ -6285,7 +6285,7 @@
    "id": "sc_rain_fills_moat",
    "kind": "live_minimal",
    "stage": "6",
-   "tier": "flowworks",
+   "tier": "flowworks_list",
    "file": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
    "entry": "scene_rain_fills_moat",
    "entry_exists": true,
@@ -6319,7 +6319,8 @@
      "build": "release"
     },
     "by": "testq_blocks.py"
-   }
+   },
+   "tier_why": "its fuel-rain case sets Pyrelands' RM_FE_BlackRain (composed in Baroque Biomes), which the 13-mod tier flowworks lacks (visit 1 of 0.2.0, ArchBig 2026-12-07: 'No WeatherDef RM_FE_BlackRain'); its command names the small list, flowworks_list"
   },
   "sc_dig_controls": {
    "id": "sc_dig_controls",

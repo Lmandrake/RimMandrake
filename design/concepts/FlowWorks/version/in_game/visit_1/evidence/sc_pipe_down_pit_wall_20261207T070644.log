@@ -1,0 +1,4 @@
+PASS \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_ONE_RUN_TWO.det\design\concepts\FlowWorks\version\in_game\visit_1\evidence\sc_pipe_down_pit_wall_20261207T070644.json 
+[bridge split] 25.9 s wall: load 0.5 / ticks 6.9 / reads 2.7 / other 3.2 / outside calls 12.6 s
+[bridge split] WARN 120 calls of jawa/mod_settings_fields (1.4 s): batch them
+[bridge split] WARN 63 calls of rimbridge/list_logs (0.0 s): batch them

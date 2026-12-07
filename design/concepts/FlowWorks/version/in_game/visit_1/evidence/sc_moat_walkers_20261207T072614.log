@@ -1,0 +1,7 @@
+FAIL \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_ONE_RUN_TWO.det\design\concepts\FlowWorks\version\in_game\visit_1\evidence\sc_moat_walkers_20261207T072614.json AssertionError("rows not all PASS: [('MW_raised_leaf_swims_and_tires', 'UNMEASURED'), ('MW_drains_fast', 'PASS'), ('MW_drained_moat_is_not_walked_over', 'PASS'), ('MW_chemfuel_pumped', 'PASS'), ('MW_moat_burns', 'PASS'), ('MW_lowered_leaf_bears_him_dry', 'PASS')]")
+[bridge split] 66.0 s wall: load 0.3 / ticks 21.9 / reads 2.0 / other 10.3 / outside calls 31.4 s
+[bridge split] WARN 533 calls of jawa/static_call (3.4 s): batch them
+[bridge split] WARN 484 calls of jawa/flowworks_excavation_drive (3.3 s): batch them
+[bridge split] WARN 143 calls of jawa/safe_advance (21.9 s): batch them
+[bridge split] WARN 130 calls of jawa/site_state (0.8 s): batch them
+[bridge split] WARN 57 calls of jawa/window_list_close (0.3 s): batch them

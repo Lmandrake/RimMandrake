@@ -1,0 +1,2 @@
+FAIL \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_ONE_RUN_TWO.det\design\concepts\FlowWorks\version\in_game\visit_1\evidence\sc_rain_fills_moat_20261207T071148.json AssertionError("rows not all PASS: [('scene_rain_fills_moat_staging', 'UNMEASURED')]")
+[bridge split] 12.3 s wall: load 0.2 / ticks 1.4 / reads 1.2 / other 0.5 / outside calls 9.0 s

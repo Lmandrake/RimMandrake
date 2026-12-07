@@ -1,0 +1,16 @@
+====================================================================================================
+R1. The river carries whoever stands in it
+  R1.a    MATCHES    mod grid: current=7472 fast=3805 edge=3667
+  colonist Human474130 staged at (125, 125) in WaterMovingChestDeep
+         screenshot: \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_ONE_RUN_TWO.det\Transient\fw_scenes\live\rivers\R1_p00.png
+  step 1 (+60 ticks): colonist at (125, 125)
+  step 2 (+60 ticks): colonist at (125, 125)
+  step 3 (+60 ticks): colonist at (125, 125)
+  step 4 (+60 ticks): colonist at (125, 125)
+  step 5 (+60 ticks): colonist at (127, 125)
+  step 6 (+60 ticks): colonist at (128, 125)
+         screenshot: \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_ONE_RUN_TWO.det\Transient\fw_scenes\live\rivers\R1_p06.png
+  R1.b    MATCHES    moved 3 squares: [(125, 125), (125, 125), (125, 125), (125, 125), (125, 125), (127, 125), (128, 125)]
+  R1.c    MATCHES    fast-lane shove test: MOVED 3 from 238,119 to 241,119 lane=2
+index: \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_ONE_RUN_TWO.det\Transient\fw_scenes\live\rivers\index.html
+[bridge split] 9.2 s wall: load 0.0 / ticks 1.8 / reads 0.2 / other 0.7 / outside calls 6.5 s
