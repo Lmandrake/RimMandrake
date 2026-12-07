@@ -84,6 +84,7 @@ class Rig:
         os.environ["RM_CONDUCTOR_LOG"] = self.log
         D.state_root = lambda apply: self.root + "/state"
         self.runs = []
+        self.live_window = None
         real = json.load(open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json"), encoding="utf-8"))
         self.sch = dict(real, seats={}, ledger_notes=False, publish=False,
                         signal_watch={"enabled": False}, no_handoff={"conductor_log": self.log},
@@ -112,7 +113,7 @@ class Rig:
         ro = {"ops": lambda: json.load(open(self.sch["ops_status"], encoding="utf-8")), "account": lambda: "acct",
               "unit_state": lambda u: "inactive", "result": lambda r: None, "off": lambda p: None,
               "scope": lambda u: None, "procs": lambda u: [], "ledger": lambda: {"events": [], "world": None},
-              "pending_stores": lambda: None, "window_live": lambda n: (False, "")}
+              "pending_stores": lambda: None, "window_live": lambda n: (n == self.live_window, "test window")}
         inc = D.incident_obs(self.sch)
         inc["events"] = lambda: self.ledger
         return {"paused": None, "agents": {"state": "MEASURED", "sessions": []}, "peek": lambda s: None,
@@ -189,15 +190,22 @@ def test_new_incident_gives_operations_run_and_no_conductor_record():
 
 def test_self_healing_incident_closes_with_no_record_to_anyone():
     r = Rig("self_heal")
-    r.tick(T0, seats__idle_with_work_min=40)
+    r.live_window = "test Operations window"
+    next(role for role in r.sch["roles"] if role["name"] == "Operations")["window_name"] = r.live_window
+    acts = r.tick(T0, seats__idle_with_work_min=40)
+    incs = r.inc()
+    check("incident opens while its first Operations run is held",
+          len(incs) == 1 and incs[0]["state"] == "open" and not r.runs
+          and any(a["do"] == "role_hold" and a["role"] == "Operations" and "test window" in a["why"] for a in acts),
+          (incs, acts))
     r.tick(T0 + 10 * M_SEC, seats__idle_with_work_min=0)
     r.tick(T0 + 35 * M_SEC, seats__idle_with_work_min=0)
     r.tick(T0 + 75 * M_SEC, seats__idle_with_work_min=0)
     x = r.inc()[0]
     mine = [e for e in H.read_events(r.journal) if e.get("about") == "incident:" + x["id"]]
-    check("incident whose readings return to normal before rung 1 closes with no hand-off record to anyone",
-          x["state"] == "closed" and mine == [] and r.conductor_records(T0 + 75 * M_SEC) == [],
-          (x, mine, r.conductor_records(T0 + 75 * M_SEC)))
+    check("incident whose readings return to normal before the first run closes with no hand-off record to anyone",
+          x["state"] == "closed" and not r.runs and mine == [] and r.conductor_records(T0 + 75 * M_SEC) == [],
+          (x, r.runs, mine, r.conductor_records(T0 + 75 * M_SEC)))
 
 
 def test_ops_run_end_record_acknowledges_and_clerk_watches_trigger():
