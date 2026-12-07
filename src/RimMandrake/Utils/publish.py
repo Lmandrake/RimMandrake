@@ -1362,8 +1362,10 @@ def door_checks(top, changed, *, landing=None, forms=None, look=None):
     with slot as gate:
         if gate is not None:
             t_slot = time.monotonic()
-            gate.take("tree checks")
-            DT.add("slot_wait_s", time.monotonic() - t_slot)
+            try:
+                gate.take("tree checks")
+            finally:        # a publish killed while it waits records the wait it had, not a measured zero
+                DT.add("slot_wait_s", time.monotonic() - t_slot)
             batch_look()
         checkout = full_head_tree(top, rev=rev, what=what, lands=True, lane=None if wide else TEXT_LANE)
         if budget is not None:
