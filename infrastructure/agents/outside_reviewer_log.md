@@ -3759,3 +3759,9 @@ Outcome: CLEAN
 - what: Read all 22 files whole against `handoff_record.py`, `list_effect.py`, `whole_jobs.py`, `cli.py`, and `list_dispatch.py`. All seven boundary pages match their tests with 100% coverage (`boundary_check.py`: 21/21, 25/25, 4/4, 20/20, 1/1, 4/4, 4/4). All eight selftests, `handoff_record.py replay --check` (`REPLAY HOLDS`), and `tests_name_their_part.py check` (0 refused) passed. Marked all 22 files clean at `765df6d052d`. `gemini_scan_census.py` reads `RESULT: 0 left of 2224 matched`.
 - landed: main (with this log entry and clean records)
 - machine: nothing
+
+
+## RIMMANDRAKE_PAY_SCENE_DEBT_WHEN_ITS_GAME_RELOADS   2026-12-07 02:34 PST
+- result: HANDED BACK
+- why: no outcome check on marked ticket
+- machine: MT-515497
