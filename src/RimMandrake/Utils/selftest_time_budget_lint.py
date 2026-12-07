@@ -103,6 +103,10 @@ def t_a_systemd_run_property_is_a_budget():
           "systemd-run-property: RuntimeMaxSec=3600 in an argument list is a budget with no danger (%s)" % r)
     check(len(py("A = ['-p', 'TimeoutStopSec=90']\n")) == 1, "systemd-run-property: TimeoutStopSec")
     check(len(py("A = ['-p', 'TimeoutStartSec=600']\n")) == 1, "systemd-run-property: TimeoutStartSec")
+    for directive in ("TimeoutSec", "WatchdogSec"):
+        r = py("ARGV = ['systemd-run', '-p', '%s=90', '--', 'x']\n" % directive)
+        check(len(r) == 1 and directive in r[0] and "names no danger" in r[0],
+              "systemd-run-property: %s=90 in an argument list is a budget with no danger (%s)" % (directive, r))
     tagged = ("# budget: danger=a hung return holds its clone; evidence=x; longest=300s (a record)\n"
               "ARGV = ['systemd-run', '-p', 'RuntimeMaxSec=3600', '--', 'x']\n")
     check(py(tagged) == [], "systemd-run-property: a tag above it, 10x its longest run, is green")
