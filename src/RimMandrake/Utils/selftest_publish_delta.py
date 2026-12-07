@@ -147,18 +147,24 @@ def t_directory_open_does_not_read_descendants():
             DR.keep(tmp, test, rec, blobs)
             assert DR.relation(tmp, test, {"src/existing.txt"}, blobs, listed=set())[0] == expected, test
         assert "src" not in DR.parse(os.path.join(tmp, "probe.py.rec"))["files"]
+        store = os.path.join(tmp, P.DOOR_READS)
         legacy = Path(tmp) / "legacy.rec"
         legacy.write_text("R src\n")
-        DR.keep(tmp, "legacy.py", legacy, blobs)
-        assert DR.relation(tmp, "legacy.py", {"src/existing.txt"}, blobs, listed=set())[0] == "not touched"
-        legacy_doc = Path(DR.records(tmp, "legacy.py")[0])
+        DR.keep(store, "legacy.py", legacy, blobs)
+        assert DR.relation(store, "legacy.py", {"src/existing.txt"}, blobs, listed=set())[0] == "not touched"
+        legacy_doc = Path(DR.records(store, "legacy.py")[0])
         parsed = json.loads(legacy_doc.read_text())
         parsed.pop("git_paths")
         parsed["format"] = 3
         legacy_doc.write_text(json.dumps(parsed))
-        assert DR.relation(tmp, "legacy.py", {"src/existing.txt"}, blobs, listed=set())[0] == "unknown"
-        assert DR.observed_input(tmp, "legacy.py", {"src/existing.txt"}, set()) is None
-        assert DR.freshness(tmp, "legacy.py", blobs)[0] == "blind"
+        assert DR.relation(store, "legacy.py", {"src/existing.txt"}, blobs, listed=set())[0] == "unknown"
+        assert DR.observed_input(store, "legacy.py", {"src/existing.txt"}, set()) is None
+        assert DR.freshness(store, "legacy.py", blobs)[0] == "blind"
+        # Legacy narrowing keeps a check selected by the import closure when its read record cannot decide.
+        check = {"test": "legacy.py"}
+        base = P.out(root, "rev-parse", "HEAD"), None
+        with patch.object(P, "RM_ROOT", tmp):
+            assert P.narrow_by_reads(root, [check], ["src/existing.txt"], base, {}) == [check]
         assert DR.relation(tmp, "listing.py", {"src/new.txt"}, blobs, listed={"src/new.txt"})[0] == "touched"
         fds = os.path.join(tmp, "fds.rec")
         assert hooked(root, "fds.py", fds).returncode == 0
