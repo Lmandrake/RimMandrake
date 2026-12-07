@@ -13,7 +13,7 @@
   "Pyrelands"
  ],
  "all_switches": [],
- "last_act_at": 1796621775.586672,
+ "last_act_at": 1796624407.6025205,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000664",
@@ -133,10 +133,10 @@
    "store": true
   }
  },
- "rev": 760,
+ "rev": 765,
  "schema": 1,
- "sent_at": 1796621802.696344,
- "sent_at_utc": "2026-12-07T05:36:42Z",
+ "sent_at": 1796624503.440588,
+ "sent_at_utc": "2026-12-07T06:21:43Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -680,6 +680,16 @@
  },
  "source_host": "Archmagi",
  "switches": [
+  {
+   "act": "ct_000763",
+   "at_pacific": "2026-12-06 10:13:03 PM PST",
+   "date": "2026-12-07",
+   "layer": "control",
+   "said": null,
+   "scope": "game:a",
+   "until": null,
+   "why": "the user walk of Graffiti 0.1.0, staged and READY"
+  },
   {
    "act": "ct_000001",
    "at_pacific": "2026-11-18 11:56:47 AM PST",
