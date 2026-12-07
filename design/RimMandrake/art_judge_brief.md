@@ -86,7 +86,9 @@ If one of these is missing, answer `UNSURE: not given <what>`. Never guess the m
   back: calibration case Danglemaw r1, which the user purged (2026-10-24); the diagonal: the user 2026-12-02 ("If the animal
   doesn't lend itself to look at head-on, turning it a little diagonal helps."; Vizhik, Heemin, Murrin and Vhakk)
 - C2. Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO. West mirrors
-  east unless a west file exists. — `rimworld-sprite-facings`; The user 2026-11-19 ("Allow the Judge to bounce
+  east unless a west file exists. A diagonal south or north facing of a long body (C1) shows a shorter silhouette than
+  the side view, because the body is foreshortened. That alone is not REDO. The user accepted Vhakk's diagonal north at
+  190 px against 230 px for south on 2026-12-02. — `rimworld-sprite-facings`; The user 2026-11-19 ("Allow the Judge to bounce
   incorrectly sized creatures")
 - C3. A building's south facing is drawn from the measured building camera (orthographic, ~35°; a round top is an
   ellipse 0.56 tall for its width). — `design/RimMandrake/building_camera_perspective_2026-10-14.md`

@@ -77,6 +77,21 @@ def malformed(root):
         errs = RC.check(v, g)
         check("malformed: %s is refused for that reason" % name, any(why in e for e in errs), errs)
     check("good: the well-formed verdict has no errors", RC.check(good(), g) == [], RC.check(good(), g))
+    # RIMMANDRAKE_FIX_LIVE_GAME_LOOK_REFUSAL_MALFORMED_ON_PICTURE_EVIDENCE: a refusal that cites a picture AND a text
+    # file describes the picture; its observed need not share words with the text file (live_game look, 2026-12-07)
+    with open(os.path.join(root, "shot.png"), "wb") as f:
+        f.write(b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR")
+    gp = {"root": root, "criteria": dict(CRIT), "inputs": ["scene.log", "shot.png"]}
+    vp = good()
+    vp["passed"] = [{"clause": "C2", "evidence": ["scene.log"]}]
+    vp["refusals"][0].update(evidence=["shot.png", "scene.log"],
+                             observed="only two hook tops show above the rim, no rails cross the tan wall strip")
+    check("picture+text evidence: observed that describes the picture is well formed",
+          not any("observed quotes" in e for e in RC.check(vp, gp)), RC.check(vp, gp))
+    vt = good()
+    vt["refusals"][0].update(evidence=["scene.log:2", "scene.log"], observed="seems wrong to me")
+    check("text-only evidence: observed quoting nothing is still refused",
+          any("quotes no token" in e for e in RC.check(vt, g)), RC.check(vt, g))
     v = good()
     v["refusals"][0].pop("new_since", None)
     check("new_since: optional on the first refusal, required after", RC.check(v, g, prior=0) == []

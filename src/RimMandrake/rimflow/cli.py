@@ -3363,25 +3363,6 @@ def cmd_guard(args, seat):
     return 0
 
 
-def _evidence_shadow(args, sha, no_code, found, live):
-    """RIMFLOW_BUILD_ONE_EVIDENCE_RECORD 09b: the evidence-record predicate beside the close's gates, logged, deciding
-    nothing. Called once the close is decided - `_close_gate` refused (`found`), or `_live_gate` refused or returned
-    `live`, the CHECKED line (RELENTLESS_EVIDENCE_HARDEN_GATE_SHADOW: logging before the live gate counted a close it
-    then refused as agreement). evidence_gate.shadow never raises; the guard here covers its import too: a shadow never
-    refuses a close. A throwaway ledger (a selftest's) never writes the real store's shadow log: it speaks only with a
-    RM_RUNS_ROOT of its own, and the real one a worker's selftest inherits is not that (evidence_gate.own_root)."""
-    try:
-        import evidence_gate
-        test_ledger = os.environ.get("RIMFLOW_LEDGER") or model.EVENTS != os.path.join(model.LEDGER, "events.jsonl")
-        if test_ledger and not evidence_gate.own_root(os.environ.get("RM_RUNS_ROOT")):
-            return
-        said = bool(model.OWNER_SAID or model.BY_CARD or model.PER_RULING or args.seat_is_owner)
-        evidence_gate.shadow(args.id, sha, no_code, found, live, cwd=os.environ.get("RIMFLOW_GIT_CWD") or _HERE,
-                             by=evidence_gate.closed_by(said, model.AGENT_WHY))
-    except Exception as ex:      # noqa: BLE001
-        print("close: %s: evidence shadow failed (%s); the close is unaffected" % (args.id, ex), file=sys.stderr)
-
-
 def _true_reading_gate(args, it, words):
     """`close --ring-class true-reading` (RIMMANDRAKE_COUNT_TRUE_ALARM_RING_NOT_AS_DEAD_FIX): a ring that read real state
     truly is no death of the fix. -> the item as the close leaves its deaths, for `_close_gate`; or `die` with the path."""
@@ -3413,9 +3394,7 @@ def _close_gate(args, it, sha, no_code):
         found += _sha_refusals(args.id, sha, said or model.AGENT_WHY)
     if not said and not getattr(args, "true_reading", False) and not model.guard_owed(it) and it.live_repeats and it.guard:
         found += _guard_refusals(it, sha)
-    args.shadow_owed = not found        # a passed gate is logged after _live_gate decides (cmd_close)
     if found:
-        _evidence_shadow(args, sha, no_code, found, None)
         die("close: %s has not earned its close at %s:\n%s\n\nA criterion passes with `rimflow verify %s --criterion <C> "
             "--result pass --config <cfg> --evidence <path>`; a fail needs a pass after it (`rimflow close %s --sha %s "
             "--evidence \"<what ran and its result>\"` records one with the close). His word on this close (--owner-said, --by-card), or the Conductor window's act "
@@ -3626,22 +3605,15 @@ def _close(args, seat, evs, w):
     if form_notes:
         ev["form_notes"] = form_notes
     ev.update(rest[0])
-    try:
-        if no_code and it is not None and it.open and os.environ.get("RM_ROLE_UNIT") in (
-                "rm-list-dispatch.service", "rm-list-effect.service"):
-            line, pending, refusal = _check_close_live(args, it, evs, seat)
-            if pending is not None:
-                if refusal:
-                    _close_refused(args.id, it, refusal, repair=refusal)
-                return pending
-        else:
-            line = _live_gate("close", args, it, None if no_code else sha)
-    except SystemExit:
-        if getattr(args, "shadow_owed", False):
-            _evidence_shadow(args, sha, no_code, [("live", "the live gate refused the close")], None)
-        raise
-    if getattr(args, "shadow_owed", False):
-        _evidence_shadow(args, sha, no_code, [], line)
+    if no_code and it is not None and it.open and os.environ.get("RM_ROLE_UNIT") in (
+            "rm-list-dispatch.service", "rm-list-effect.service"):
+        line, pending, refusal = _check_close_live(args, it, evs, seat)
+        if pending is not None:
+            if refusal:
+                _close_refused(args.id, it, refusal, repair=refusal)
+            return pending
+    else:
+        line = _live_gate("close", args, it, None if no_code else sha)
     if line:
         ev["live"] = line
     # The close's own pass can finish a built item that owes nothing above L0 (built -> done). Then the pass IS the

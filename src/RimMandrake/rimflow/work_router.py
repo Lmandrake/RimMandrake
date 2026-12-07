@@ -1220,6 +1220,23 @@ def preview_send(item, provider, model=None, host=None):
                 why=why or "ticket gates pass; pickup still checks machine and account room")
 
 
+def record_plan(snapshot, path=None):
+    """RIMMANDRAKE_MEASURE_ROUTER_PLAN_AGAINST_REAL_PLACEMENT: append this cycle's plan rows, with the snapshot time, to
+    the jsonl named by RM_ROUTER_PLAN_LOG (the page unit sets it; no variable, no log), so a later read can join each
+    real placement to the last plan before it. One line per cycle, only the route fields. A log that cannot be written
+    never fails the page: the page is the product, and the missing line shows as a gap in `at`."""
+    path = path or os.environ.get("RM_ROUTER_PLAN_LOG")
+    if not path:
+        return
+    try:
+        rows = [{k: r.get(k) for k in ("item", "machine", "provider", "account")} for r in plan(snapshot)]
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(json.dumps({"at": snapshot["at"], "rows": rows}, allow_nan=False) + "\n")
+    except (OSError, ValueError, KeyError) as exc:
+        print(f"plan log not written: {exc}", file=sys.stderr)
+
+
 def main(argv=None):
     from gemini_lane import WORK_DESKTOP
 
@@ -1295,6 +1312,7 @@ def main(argv=None):
     snapshot = collect()
     if args.command == "page":
         print(render(snapshot), end="")
+        record_plan(snapshot)
     else:
         result = snapshot if args.command == "snapshot" else dict(schema=snapshot["schema"], at=snapshot["at"],
                                                                  rows=plan(snapshot), errors=snapshot["errors"])

@@ -9,5 +9,7 @@ Description=Render the private RimMandrake work router page
 Type=oneshot
 WorkingDirectory=/home/mandrake/rm/dispatch
 Environment=PYTHONDONTWRITEBYTECODE=1
+# Each cycle's plan rows, kept for the plan-against-placement read (RIMMANDRAKE_MEASURE_ROUTER_PLAN_AGAINST_REAL_PLACEMENT):
+Environment=RM_ROUTER_PLAN_LOG=/mnt/d/ClaudeWork/rimmandrake/router/plan_log.jsonl
 ExecStart=/bin/sh -ec 'page=/mnt/d/ClaudeWork/rimmandrake/router/ROUTER_NOW.md; tmp=$$(mktemp "$$page.XXXXXX"); trap "rm -f -- \"$$tmp\"" EXIT; /usr/bin/python3 src/RimMandrake/rimflow/work_router.py page > "$$tmp"; test -s "$$tmp"; mv -f -- "$$tmp" "$$page"'
 Nice=10

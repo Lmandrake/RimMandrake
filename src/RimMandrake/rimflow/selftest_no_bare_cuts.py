@@ -11,7 +11,7 @@ This lint fails on a bare literal slice of 3+ digits (`x[:600]`, `x[-1500:]`) or
 scanned files (rimflow and every Utils tool). A slice that is not a text cut (a list, a dedup key, a filename, a search window) carries
 `# cut-ok: <why>` on its line. Selftests are not scanned (they build long strings on purpose).
 
-OWED: designer_stage.py, coverage_judge.py, refusal_contract.py and evidence_gate.py were being rebuilt by another
+OWED: designer_stage.py, coverage_judge.py, and refusal_contract.py were being rebuilt by another
 helper (refusal-contract T1-T3) and are not scanned yet; their sites are listed in the census. Two-digit slices
 (`[:80]`) are not caught: most are ids, slugs and hashes, and a pass over them is owed.
 """

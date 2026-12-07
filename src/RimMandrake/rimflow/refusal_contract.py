@@ -391,7 +391,10 @@ def check(verdict, given=None, prior=0):
                 errs.append("%s: criterion_hash %s is not the hash of the clause's text (%s)"
                             % (where, rec["criterion_hash"], criterion_hash(crit[c])))
         texts = _ev_texts(where, _evidence(rec), inputs, given, errs, seen_ev)
-        if texts and rec.get("observed"):
+        # a picture among the cited evidence is checked by ref alone, and `observed` may describe it: sharing words with
+        # the cited text files is then not required (RIMMANDRAKE_FIX_LIVE_GAME_LOOK_REFUSAL_MALFORMED_ON_PICTURE_EVIDENCE)
+        cites_picture = any(_split(e)[0] in inputs and _text_of(_split(e)[0], given) is None for e in _evidence(rec))
+        if texts and rec.get("observed") and not cites_picture:
             have = set(_words(" ".join(texts)))
             shared = {w for w in _words(rec["observed"]) if len(w) >= 3 and w not in STOP and w in have}
             if len(shared) < OBSERVED_SHARED:

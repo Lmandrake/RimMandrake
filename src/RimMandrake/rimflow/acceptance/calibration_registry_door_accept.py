@@ -2,8 +2,7 @@
 """Acceptance test for RIMMANDRAKE_SELECT_CALIBRATION_TEST_ON_REGISTRY_EDIT_JSON_UNSEEN.
 
 selftest_calibration_rows_current.py holds the production calibration rows CALIBRATED at the door, but the door
-(publish.pipeline_selection) never runs it for a change to the registry alone or to evidence_gate_corpus.json (a brief
-file of evidence_gate): door_inputs reads .py files and same-stem .json only, and neither path is a pipeline_files
+(publish.pipeline_selection) never runs it for a change to the registry alone: door_inputs reads .py files and same-stem .json only, and neither path is a pipeline_files
 pattern. So a commit that deletes the maturation_advance row, or edits the corpus, lands with no recheck. Measured
 2026-11-18 on the commit that added the test: both selections are empty.
 
@@ -31,8 +30,6 @@ def selected(path):
 
 rows = [("a registry-only change selects the calibration-rows test",
          TEST in selected("infrastructure/state/judge_calibration/maturation_advance.json")),
-        ("an evidence_gate_corpus.json change selects the calibration-rows test",
-         TEST in selected("src/RimMandrake/rimflow/evidence_gate_corpus.json")),
         ("an unrelated .json change selects nothing", selected("src/RimMandrake/rimflow/mod_owner_hold_unrelated.json")
          == [])]
 for name, ok in rows:

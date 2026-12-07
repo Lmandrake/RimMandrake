@@ -3,8 +3,7 @@
   "fix": "remove recorded generated fields from the free-check row",
   "test": "src/RimMandrake/rimflow/selftest_calibration_rows_current.py",
   "inputs": [
-    "infrastructure/state/judge_calibration/*.json",
-    "src/RimMandrake/rimflow/evidence_gate_corpus.json"
+    "infrastructure/state/judge_calibration/*.json"
   ],
   "seconds": 1.9
 }

@@ -68,7 +68,6 @@ ALLOW = (
     ("src/RimMandrake/rimflow/incident.py", '"RELENTLESS"', "old ledger lines of that seat are no reader's acts"),
     ("src/RimMandrake/rimflow/incident.py", '"relentless"', "purges old alarm ids of the removed collector family"),
     ("src/RimMandrake/Utils/ops_watch.py", '"relentless"', "purges old alarm ids of the removed collector family"),
-    ("src/RimMandrake/rimflow/evidence_gate.py", '"relentless"', "TICK_WHY: classifies old closes in the evidence corpus"),
     ("src/RimMandrake/rimflow/wrapup.py", "relentless supervisor takes the item", "TICK_START_WHY: old start lines are no window's claim"),
     ("src/RimMandrake/rimflow/modledger_backfill.py", "relentless:", "strips the old note prefix when it mines old ledger text"),
     ("src/RimMandrake/rimflow/delivery_metrics.py", "rm-relentless-", "prices old runs from spend records keyed by their unit names"),

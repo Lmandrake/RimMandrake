@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_evidence_gate_retired.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/rimflow/cli.py",
+    "infrastructure/state/judge_calibration/*.json"
+  ],
+  "whole_why": "a retired file must stay absent from the registry folder"
+}

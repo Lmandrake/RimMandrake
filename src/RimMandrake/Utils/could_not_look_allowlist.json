@@ -151,16 +151,6 @@
   "src/RimMandrake/rimflow/detached_helper.py::read_item::except-returns-empty": 1,
   "src/RimMandrake/rimflow/detached_helper.py::read_record::except-returns-empty": 1,
   "src/RimMandrake/rimflow/detached_helper.py::session_of::or-empty": 1,
-  "src/RimMandrake/rimflow/evidence_gate.py::_first_at::or-empty": 1,
-  "src/RimMandrake/rimflow/evidence_gate.py::_index_rows::except-returns-empty": 1,
-  "src/RimMandrake/rimflow/evidence_gate.py::_iso::except-returns-empty": 1,
-  "src/RimMandrake/rimflow/evidence_gate.py::_item_ids::except-returns-empty": 1,
-  "src/RimMandrake/rimflow/evidence_gate.py::_load_state::except-returns-empty": 1,
-  "src/RimMandrake/rimflow/evidence_gate.py::_receipt_wedged::except-returns-empty": 1,
-  "src/RimMandrake/rimflow/evidence_gate.py::_state::or-empty": 1,
-  "src/RimMandrake/rimflow/evidence_gate.py::_wedge_from::or-empty": 1,
-  "src/RimMandrake/rimflow/evidence_gate.py::rescore::or-empty": 2,
-  "src/RimMandrake/rimflow/evidence_gate.py::shadow::except-returns-empty": 1,
   "src/RimMandrake/rimflow/exam_retake.py::carry::or-empty": 1,
   "src/RimMandrake/rimflow/exam_retake.py::record::or-empty": 1,
   "src/RimMandrake/rimflow/incident.py::_epoch::except-returns-empty": 1,
@@ -801,37 +791,6 @@
    "unread by owner's card 2026-11-19: only files that failed before are read"
   ],
   "src/RimMandrake/rimflow/detached_helper.py::session_of::or-empty": [
-   "unread by owner's card 2026-11-19: only files that failed before are read"
-  ],
-  "src/RimMandrake/rimflow/evidence_gate.py::_first_at::or-empty": [
-   "unread by owner's card 2026-11-19: only files that failed before are read"
-  ],
-  "src/RimMandrake/rimflow/evidence_gate.py::_index_rows::except-returns-empty": [
-   "unread by owner's card 2026-11-19: only files that failed before are read"
-  ],
-  "src/RimMandrake/rimflow/evidence_gate.py::_iso::except-returns-empty": [
-   "unread by owner's card 2026-11-19: only files that failed before are read"
-  ],
-  "src/RimMandrake/rimflow/evidence_gate.py::_item_ids::except-returns-empty": [
-   "unread by owner's card 2026-11-19: only files that failed before are read"
-  ],
-  "src/RimMandrake/rimflow/evidence_gate.py::_load_state::except-returns-empty": [
-   "unread by owner's card 2026-11-19: only files that failed before are read"
-  ],
-  "src/RimMandrake/rimflow/evidence_gate.py::_receipt_wedged::except-returns-empty": [
-   "unread by owner's card 2026-11-19: only files that failed before are read"
-  ],
-  "src/RimMandrake/rimflow/evidence_gate.py::_state::or-empty": [
-   "unread by owner's card 2026-11-19: only files that failed before are read"
-  ],
-  "src/RimMandrake/rimflow/evidence_gate.py::_wedge_from::or-empty": [
-   "unread by owner's card 2026-11-19: only files that failed before are read"
-  ],
-  "src/RimMandrake/rimflow/evidence_gate.py::rescore::or-empty": [
-   "unread by owner's card 2026-11-19: only files that failed before are read",
-   "unread by owner's card 2026-11-19: only files that failed before are read"
-  ],
-  "src/RimMandrake/rimflow/evidence_gate.py::shadow::except-returns-empty": [
    "unread by owner's card 2026-11-19: only files that failed before are read"
   ],
   "src/RimMandrake/rimflow/exam_retake.py::carry::or-empty": [

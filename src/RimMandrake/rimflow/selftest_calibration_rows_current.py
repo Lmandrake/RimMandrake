@@ -34,7 +34,6 @@ import refusal_contract as RC  # noqa: E402
 # ties this test to them
 REQUIRED = {
     "maturation_advance": ("src/RimMandrake/rimflow/maturation.py",),
-    "evidence_gate": ("src/RimMandrake/rimflow/evidence_gate.py",),
 }
 FIX = "run the family's free_check, read which planted case came out the other way, and fix the brief or the check"
 FAILS = []

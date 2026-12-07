@@ -17,7 +17,7 @@ sys.path.insert(0, HERE)
 import refusal_contract as RC  # noqa: E402
 
 FAILS = []
-LIVE = ("coverage_judge", "art_judge_brief", "scene_look_judge_brief", "art_eval_first_pass", "evidence_gate")
+LIVE = ("coverage_judge", "art_judge_brief", "scene_look_judge_brief", "art_eval_first_pass")
 
 
 def check(name, ok, got=""):

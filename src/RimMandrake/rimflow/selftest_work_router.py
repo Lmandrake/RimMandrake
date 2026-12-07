@@ -4,6 +4,7 @@ import contextlib
 import copy
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -357,6 +358,37 @@ def t_commands_only_read_and_render():
         check.assertIn("missing fixture", errors["Detached records"])
 
 
+# RIMMANDRAKE_MEASURE_ROUTER_PLAN_AGAINST_REAL_PLACEMENT: the page job keeps each cycle's plan rows (with the snapshot
+# time) in a jsonl, so a later read can join a plan to the real placement. Red first: main wrote no such log.
+def t_page_keeps_each_cycle_plan_rows_with_their_snapshot_time():
+    import tempfile
+    s = snapshot(offers=[{"item": "T", "codex_only": True}])
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, "router", "plan_log.jsonl")
+        with patch.object(R, "collect", return_value=s), patch.dict(os.environ, {"RM_ROUTER_PLAN_LOG": path}):
+            for _ in range(2):
+                with contextlib.redirect_stdout(io.StringIO()):
+                    check.assertEqual(R.main(["page"]), 0)
+        with open(path, encoding="utf-8") as f:
+            lines = [json.loads(line) for line in f]
+        check.assertEqual(len(lines), 2)
+        check.assertEqual(lines[0]["at"], NOW)
+        check.assertEqual([r["item"] for r in lines[0]["rows"]], ["T"])
+        check.assertEqual(set(lines[0]["rows"][0]), {"item", "machine", "provider", "account"})
+        # a read command writes nothing, and a page with no log path writes no log
+        before = os.listdir(os.path.join(tmp, "router"))
+        with patch.object(R, "collect", return_value=s), patch.dict(os.environ, {"RM_ROUTER_PLAN_LOG": path}):
+            with contextlib.redirect_stdout(io.StringIO()):
+                R.main(["plan"])
+        check.assertEqual(os.listdir(os.path.join(tmp, "router")), before)
+        check.assertEqual(sum(1 for _ in open(path, encoding="utf-8")), 2)
+        with patch.object(R, "collect", return_value=s), patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("RM_ROUTER_PLAN_LOG", None)
+            with contextlib.redirect_stdout(io.StringIO()):
+                check.assertEqual(R.main(["page"]), 0)
+        check.assertEqual(sum(1 for _ in open(path, encoding="utf-8")), 2)
+
+
 def t_an_unpublished_filing_cannot_queue_a_whole_job():
     import whole_jobs as WJ
 
@@ -569,6 +601,7 @@ def main():
         t_dec1_morning_shows_why_codex_is_idle,
         t_routes_use_recorded_evidence_and_weighted_spend,
         t_commands_only_read_and_render,
+        t_page_keeps_each_cycle_plan_rows_with_their_snapshot_time,
         t_an_unpublished_filing_cannot_queue_a_whole_job,
         t_dec1_replay_shows_four_wrong_provider_starts,
         t_replay_counts_reset_room_only_with_evidence,
