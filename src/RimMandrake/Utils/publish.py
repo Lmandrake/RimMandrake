@@ -2734,10 +2734,7 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
     def cannot_finish(c, end):
         if end is None or estimate is None:
             return False
-        try:
-            s = estimate(c["test"])
-        except (KeyError, TypeError, ValueError):
-            return False
+        s = estimate(c["test"])
         return s is not None and time.monotonic() + s > end
 
     def one(c, tree=top, budgeted=True):
