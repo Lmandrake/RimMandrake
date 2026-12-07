@@ -6,7 +6,7 @@
 # Install:  cp src/RimMandrake/Utils/systemd/rm-maturation-page.{service,timer} ~/.config/systemd/user/
 #           systemctl --user daemon-reload && systemctl --user enable --now rm-maturation-page.timer
 [Unit]
-Description=RimMandrake Maturation Pipeline page (MATURATION_NOW), 60 s after each build
+Description=RimMandrake Maturation Pipeline page (MATURATION_NOW), on change and every 15 min
 
 [Service]
 Type=oneshot

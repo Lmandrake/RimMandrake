@@ -268,7 +268,7 @@ def t_could_not_look_says_unmeasured():
 
 
 def t_stale_clone_says_unmeasured():
-    for age in (2 * 3600.0, None):
+    for age in (CN.STALE_S + 3600.0, None):
         rc, facts, out = build(repo(fetch_age=age))
         assert rc == 3, (age, rc)
         assert facts["totals"] is None and any("fetch" in c for c in facts["causes"]), facts["causes"]
@@ -293,7 +293,7 @@ const totals = [{textContent: '4 files'}, {textContent: '7 lines'}];
 global.document = {body: {dataset: {built: '%s'}}, getElementById: id => els[id],
   querySelectorAll: q => q === '.total' ? totals : []};
 """ % facts["built"]
-    for now_s, want_stale in ((facts["built"] + 1800, False), (facts["built"] + 3 * 3600, True)):
+    for now_s, want_stale in ((facts["built"] + CN.STALE_S // 2, False), (facts["built"] + CN.STALE_S + 3600, True)):
         js = stub + "Date.now = () => %d;\n" % (now_s * 1000) + m.group(1) + \
             "\nconsole.log(JSON.stringify({hidden: els.stale.hidden, t: totals.map(x => x.textContent)}));"
         r = subprocess.run([_node(), "-e", js], capture_output=True, text=True, timeout=30)

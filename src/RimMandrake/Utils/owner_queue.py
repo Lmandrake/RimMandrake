@@ -474,8 +474,9 @@ def needs_you(items, rel, questions=None, evs=None, turns=None, passes=None, cer
 
 # ---- the owner's one view (design/specs/2026-11-23-owner-one-view/boundary.md) ------------------------------------
 # A shared view is fresh while it is younger than this. Danger: a reader would show rows of a build that stopped.
-# Evidence: Maturation Now writes the view each minute, and the live promise on view.json asks five minutes.
-VIEW_FRESH_S = 300
+# Evidence: Maturation Now builds on change and falls back to every 15 min (moved from 60 s / 300 s on 2026-12-07,
+# RIMMANDRAKE_CUT_IDLE_UPKEEP_CPU_TICKS_RECOMPUTE_UNCHANGED_FACTS), and the deadman floor on view.json is 45 min.
+VIEW_FRESH_S = 2700
 UNM = "UNMEASURED"
 
 

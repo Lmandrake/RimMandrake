@@ -405,11 +405,34 @@ MOVED_READINGS = {
     "/home/mandrake/rm/relentless/store/timer_guard_reading": "/home/mandrake/rm/runs/store/timer_guard_reading",
 }
 
+# Closed items cannot be re-closed to raise max_age= when a timer's cadence is intentionally lengthened
+# (RIMMANDRAKE_CUT_IDLE_UPKEEP_CPU_TICKS_RECOMPUTE_UNCHANGED_FACTS, user cadence rulings 2026-12-07):
+# any ledger promise for that unit with a tighter max_age= is swept at this floor; looser limits stay untouched.
+CADENCE_FLOORS = {
+    # rm-codebase-now.timer moved from OnUnitActiveSec=15min (max_age=1h) to daily OnCalendar=*-*-* 06:00:00 (STALE_S=36h)
+    "rm-codebase-now.timer": ("36h", 36 * 3600),
+    # rm-maturation-page.timer moved from OnUnitInactiveSec=60s (max_age=5m, 30m) to on-change + OnUnitInactiveSec=15min
+    "rm-maturation-page.timer": ("45m", 45 * 60),
+}
+
 
 def moved(line):
-    """A ledger promise line with any moved reading= path replaced by its new home. Pure."""
+    """A ledger promise line with any moved reading= path replaced by its new home, and any tightened max_age= raised
+    to the unit's current cadence floor (CADENCE_FLOORS). Pure."""
     for old, new in MOVED_READINGS.items():
         line = (line or "").replace("reading=" + old, "reading=" + new)
+    if not line or "max_age=" not in line:
+        return line
+    m_unit = re.search(r"(?:^|\s)unit=(\S+)", line)
+    if not m_unit or m_unit.group(1) not in CADENCE_FLOORS:
+        return line
+    floor_str, floor_s = CADENCE_FLOORS[m_unit.group(1)]
+    m_age = re.search(r"(?:^|\s)max_age=(\d+)([smhd])\b", line)
+    if not m_age:
+        return line
+    mult = {"s": 1, "m": 60, "h": 3600, "d": 86400}[m_age.group(2)]
+    if int(m_age.group(1)) * mult < floor_s:
+        line = re.sub(r"(\bmax_age=)\d+[smhd]\b", r"\g<1>" + floor_str, line, count=1)
     return line
 
 

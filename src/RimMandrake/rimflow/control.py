@@ -1605,6 +1605,7 @@ def cmd_model(o):
     r = set_model(m, o.model, o.why, owner_said=o.owner_said, per_ruling=o.per_ruling, idem=o.idem)
     if r["replayed"]:
         return ["%s model: already applied as %s (idempotency key %s): nothing changed" % (m, r["act"]["id"], o.idem)]
+    page_now()
     if r["after"]:
         import mod_model as MM
         now_ = "%s (%s), its builder caps x%g" % (r["after"], MM.pin_id(r["after"]), float(MM.cap_scale(r["after"])))
@@ -1909,6 +1910,7 @@ def cmd_queue(o):
     if r["replayed"]:
         return ["queue %s %s: already done as %s (idempotency key %s): nothing changed" % (o.op, m, r["act"]["id"],
                                                                                          o.idem)]
+    page_now()
     return ["queue %s %s: %s -> %s" % (o.op, m, " > ".join(r["before"]) or "[]", " > ".join(r["after"]) or "[]"),
             _who_line(r["act"]), "undo: pipe queue <top|bottom|move|drop|add> <Mod> --why \"...\" (a queue act is "
                                  "changed by the next one)"]
@@ -3730,6 +3732,18 @@ def tick_now():
             else "tick NOT started (exit %d: %s); the timer runs it within 60 s" % (rc, said.strip()[:80]))
 
 
+def page_now():
+    """An act that changes pipeline or mod state asks for MATURATION_NOW at once (non-blocking) instead of waiting up
+    to 15 min (RIMMANDRAKE_CUT_IDLE_UPKEEP_CPU_TICKS_RECOMPUTE_UNCHANGED_FACTS). -> line or None (a test store asks for
+    none unless RM_CONTROL_PAGE_UNIT names one)."""
+    unit = os.environ.get("RM_CONTROL_PAGE_UNIT", "rm-maturation-page.service" if is_live() else "")
+    if not unit:
+        return None
+    rc, said = _systemctl(["start", "--no-block", unit], 5)
+    return ("page build started" if rc == 0
+            else "page build NOT started (exit %d: %s); the timer runs it within 15 min" % (rc, said.strip()[:80]))
+
+
 # ---------------------------------------------------------------- the command line
 
 def _who_line(a):
@@ -3788,6 +3802,7 @@ def cmd_switch(o, off):
     else:
         t = tick_now()
         lines.append(_who_line(r["act"]) + ("; " + t if t else ""))
+    page_now()
     lines.append("undo: pipe %s %s --why \"...\"" % ("on" if off else "off", o.target))
     return lines0 + lines
 
@@ -3921,6 +3936,8 @@ def cmd_stop(o):
     undo_line = ["undo: pipe undo %s --why \"...\" (withdraws the order while the run has not obeyed it)" %
                  r["act"]["id"]] if r["act"] else []
     missing_run = mode != "kill" and r["act"] is None and not far
+    if r["act"] is not None:
+        page_now()
     return (FAILED if bad or not far_ok or missing_run else OK), [head[:400]] + far + [l2[:400]] + then_line + undo_line  # cut-ok: terminal display
 
 
@@ -3941,6 +3958,7 @@ def cmd_void(o):
     if r["replayed"]:
         return ["%s is already void (%s): nothing changed" % (o.run, r["act"]["id"])]
     extra = _void_books(o, r)
+    page_now()
     return ["%s: void; %d reservation(s) given back%s; no stage moved%s" % (
         o.run, r["given"], " (mod %s)" % r["mod"] if r["mod"] else "", extra),
             _who_line(r["act"]),
@@ -3998,6 +4016,7 @@ def cmd_grant(o):
     if r["replayed"]:
         return ["%s look: already granted as %s (idempotency key %s): nothing changed" % (m, r["act"]["id"], o.idem)]
     t = tick_now()
+    page_now()
     return ["%s look (window %s): granted %d -> %d" % (m, win or "none", r["before"]["granted"], r["after"]["granted"]),
             _who_line(r["act"]) + ("; " + t if t else ""),
             "undo: pipe grant %s look %+d --why \"...\" --per-ruling %s" % (m, -n, r["act"]["id"])]

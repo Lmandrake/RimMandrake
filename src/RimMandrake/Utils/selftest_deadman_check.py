@@ -179,6 +179,20 @@ def sweeps():
     p = DM.promises({"I": It(live=TQ)}, [])
     check(p == [{"item": "I", "line": TQ.replace("tick.log", "steward.json")}],
           "a promise on testq's event tick.log is swept against the steward.json each tick writes: %r" % p)
+    # Cadence floors (RIMMANDRAKE_CUT_IDLE_UPKEEP_CPU_TICKS_RECOMPUTE_UNCHANGED_FACTS):
+    # rm-codebase-now.timer moved to daily (floor 36h); rm-maturation-page.timer moved to 15min fallback (floor 45m).
+    CB = "unit=rm-codebase-now.timer reading=/mnt/d/ClaudeWork/rimmandrake/conductor/CODEBASE_NOW.html max_age=1h"
+    check(DM.promises({"I": It(live=CB)}, []) == [{"item": "I", "line": CB.replace("max_age=1h", "max_age=36h")}],
+          "rm-codebase-now.timer max_age=1h is raised to its 36h daily floor")
+    MP5 = "unit=rm-maturation-page.timer reading=/mnt/d/ClaudeWork/rimmandrake/dispatcher/owner_view/view.json max_age=5m"
+    MP30 = "unit=rm-maturation-page.timer reading=/mnt/d/ClaudeWork/rimmandrake/conductor/MATURATION_NOW.md max_age=30m"
+    MP1H = "unit=rm-maturation-page.timer reading=/mnt/d/ClaudeWork/rimmandrake/conductor/MATURATION_NOW.md max_age=1h"
+    check(DM.promises({"I": It(live=MP5)}, []) == [{"item": "I", "line": MP5.replace("max_age=5m", "max_age=45m")}],
+          "rm-maturation-page.timer max_age=5m is raised to its 45m floor")
+    check(DM.promises({"I": It(live=MP30)}, []) == [{"item": "I", "line": MP30.replace("max_age=30m", "max_age=45m")}],
+          "rm-maturation-page.timer max_age=30m is raised to its 45m floor")
+    check(DM.promises({"I": It(live=MP1H)}, []) == [{"item": "I", "line": MP1H}],
+          "rm-maturation-page.timer max_age=1h stays 1h (floor never tightens a looser limit)")
     # an old pause record excuses nothing; a pending restart does
     (TMP / "ops/timers_pauses.json").write_text(json.dumps({"timer-resume-1.timer": ["rm-dead.timer"]}))
     import subprocess as SP

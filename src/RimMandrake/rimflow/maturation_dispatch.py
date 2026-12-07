@@ -7354,11 +7354,255 @@ def size_spend_lines(root, cfg, st, now, fx=None):
         return {"_error": "%s: %s" % (type(e).__name__, e)}
 
 
+IDLE_SKIP_QUIET_DECISIONS = frozenset((
+    "owner_hold", "control_off", "pipeline_paused", "disabled", "not_advancing",
+    "owner", "blocked", "designer_blocked", "cards_open", "cycle_limit",
+    "fixer_spent", "fix_chain_ended", "coverage_stop", "system_fault",
+    "refused", "seed_refused", "designer_chain_cap",
+))
+
+
+def _stat_sig(path):
+    """-> [mtime_ns, size_or_ctime_ns] | 'absent' | ('err', cause). Used by idle_fingerprint (never guesses unchanged)."""
+    try:
+        st = os.stat(path)
+    except FileNotFoundError:
+        return "absent"
+    except OSError as e:
+        return ("err", "%s: %s" % (type(e).__name__, e))
+    return [st.st_mtime_ns, st.st_ctime_ns if os.path.isdir(path) else st.st_size]
+
+
+def _git_head(root):
+    """-> (sha, None) | (None, why). One cheap rev-parse HEAD; failure disables idle skip."""
+    try:
+        r = subprocess.run(["git", "-C", root, "rev-parse", "HEAD"], capture_output=True, text=True, timeout=10,
+                           stdin=subprocess.DEVNULL)
+    except (OSError, subprocess.SubprocessError) as e:
+        return None, "git rev-parse: %s: %s" % (type(e).__name__, e)
+    if r.returncode != 0 or not (r.stdout or "").strip():
+        return None, "git rev-parse failed (rc=%s)" % r.returncode
+    return r.stdout.strip(), None
+
+
+def _ledger_sig(root):
+    """-> ([[name, mtime_ns, size], ...], None) | (None, why) for infrastructure/state/ledger/events/."""
+    d = os.path.join(root, "infrastructure", "state", "ledger", "events")
+    if not os.path.isdir(d):
+        return [], None
+    try:
+        rows = []
+        for e in os.scandir(d):
+            if e.is_file():
+                s = e.stat()
+                rows.append([e.name, s.st_mtime_ns, s.st_size])
+        rows.sort()
+        return rows, None
+    except OSError as e:
+        return None, "ledger scandir: %s: %s" % (type(e).__name__, e)
+
+
+def _live_mod_units(fx):
+    """-> (sorted unit list, None) | (None, why). Any live detached or Designer unit forces a full tick."""
+    if fx and "live_mod_units" in fx:
+        got = fx["live_mod_units"]() if callable(fx["live_mod_units"]) else fx["live_mod_units"]
+        return (sorted(str(x) for x in got), None) if isinstance(got, (list, tuple, set)) else (None, "invalid fixture")
+    try:
+        r = subprocess.run(["systemctl", "--user", "list-units", "--state=active,activating", "--no-legend",
+                            "--no-pager", "rm-detached-*", "rm-role-designer-*"],
+                           capture_output=True, text=True, timeout=10, stdin=subprocess.DEVNULL)
+    except (OSError, subprocess.SubprocessError) as e:
+        return None, "systemctl list-units: %s: %s" % (type(e).__name__, e)
+    if r.returncode != 0:
+        return None, "systemctl list-units failed (rc=%s)" % r.returncode
+    units = sorted(ln.split()[0] for ln in (r.stdout or "").splitlines() if ln.split())
+    return units, None
+
+
+def _control_idle_sig(now):
+    """-> ({rev, runs, has_end}, None) | (None, why). Unreadable control store always forces a full tick."""
+    import control as C
+    try:
+        c = C.read()
+        try:
+            r = C.rev(c)
+            runs = sorted([row[0], row[1]] for row in c.execute(
+                "SELECT unit, state FROM runs WHERE state IN ('admitted', 'started') "
+                "AND ((mod IS NOT NULL AND mod != '') OR role='Designer' OR (stage IS NOT NULL AND stage != ''))"
+            ).fetchall())
+            has_end = c.execute(
+                "SELECT 1 FROM switches WHERE (extra IS NOT NULL AND extra LIKE '%\"end\"%') "
+                "OR (until IS NOT NULL AND until <= ?) LIMIT 1", (now,)
+            ).fetchone() is not None
+        finally:
+            c.close()
+        return {"rev": r, "runs": runs, "has_end": has_end}, None
+    except Exception as e:      # noqa: BLE001  unreadable store never permits idle skip
+        return None, "control store: %s: %s" % (type(e).__name__, e)
+
+
+def _has_live_tracked_run(st):
+    """True when state.json tracks any live or in-flight mod run, repair, deploy, or watched card."""
+    if not isinstance(st, dict):
+        return True
+    if (st.get("cards") or {}).get("watch"):
+        return True
+    for s in (st.get("mods") or {}).values():
+        if not isinstance(s, dict):
+            continue
+        if game_deploy_running(s):
+            return True
+        for kind in ("form_repairs", "fault_repairs"):
+            if any(isinstance(r, dict) and r.get("state") == "running" for r in s.get(kind) or []):
+                return True
+        if any(isinstance(r, dict) and not r.get("ended") for r in s.get("ledger_runs") or []):
+            return True
+        if any(isinstance(r, dict) and r.get("program_look") and not r.get("ended") for r in s.get("blind_auto") or []):
+            return True
+        if any(e.get("state") in ("queued", "sent", "running") for e in _tracked_whole_entries(s)):
+            return True
+    return False
+
+
+def _prev_reading_is_quiet(prev_rd):
+    """True only when the last reading had no live run, no launch, no error, no clone lag, and only quiet decisions."""
+    if not isinstance(prev_rd, dict) or not isinstance(prev_rd.get("mods"), dict):
+        return False
+    if prev_rd.get("launched") or prev_rd.get("idle_owed_mods") or prev_rd.get("stalled"):
+        return False
+    if any(k.endswith("_error") and v for k, v in prev_rd.items()):
+        return False
+    prev_clone = prev_rd.get("clone")
+    if isinstance(prev_clone, dict) and ((prev_clone.get("behind") or 0) > 0 or (prev_clone.get("ahead") or 0) > 0):
+        return False
+    for r in prev_rd["mods"].values():
+        if not isinstance(r, dict) or r.get("live") or r.get("decision") not in IDLE_SKIP_QUIET_DECISIONS:
+            return False
+    return True
+
+
+def _pause_has_due_expiry(now):
+    """True when pause.json holds an active entry whose `until` has reached or passed `now`."""
+    try:
+        doc = PP.load()
+    except Exception:       # noqa: BLE001  unreadable pause file forces a full tick
+        return True
+    entries = []
+    if isinstance(doc.get("all"), dict):
+        entries.append(doc["all"])
+    for e in (doc.get("mods") or {}).values():
+        if isinstance(e, dict):
+            entries.append(e)
+    return any(isinstance(e.get("until"), (int, float)) and now >= e["until"] for e in entries)
+
+
+def idle_fingerprint(root, cfg, st, code_at, now, fx=None):
+    """-> (fp_dict, None) | (None, why). Captures every input that can change a quiet Maturation tick's answer:
+    HEAD commit, running code commit, ledger shards, control store rev & mod runs, detached run records dir,
+    live mod systemd units, holds/pause/releases/config/concepts files. Any unreadable input returns (None, why)
+    so the tick falls back to a full gather."""
+    head, why = _git_head(root)
+    if why:
+        return None, why
+    led, why = _ledger_sig(root)
+    if why:
+        return None, why
+    ctl, why = _control_idle_sig(now)
+    if why:
+        return None, why
+    if ctl["has_end"]:
+        return None, "active switch with end condition or due expiry"
+    if ctl["runs"]:
+        return None, "live mod run(s) in control store: %s" % ctl["runs"]
+    live_units, why = _live_mod_units(fx)
+    if why:
+        return None, why
+    if live_units:
+        return None, "live mod unit(s): %s" % live_units
+    sigs = {
+        "runs_dir": _stat_sig(DH.runs_dir(create=False)),
+        "holds_file": _stat_sig(OH._explicit_file() or OH.PATH),
+        "pause_file": _stat_sig(PP.path()),
+        "releases_file": _stat_sig(releases_path()),
+        "cfg_file": _stat_sig(CFG_PATH),
+        "concepts_dir": _stat_sig(os.path.join(root, "design", "concepts")),
+    }
+    for k, v in sigs.items():
+        if isinstance(v, tuple) and v[0] == "err":
+            return None, "%s: %s" % (k, v[1])
+    fp = {
+        "head": head,
+        "code_at": code_at,
+        "ledger": led,
+        "control_rev": ctl["rev"],
+        "enabled": bool(cfg.get("enabled")),
+        "advancing": list(cfg.get("advancing") or []),
+        **sigs,
+    }
+    if any(_tracked_whole_entries(s) for s in ((st or {}).get("mods") or {}).values() if isinstance(s, dict)):
+        try:
+            import list_dispatch as LD
+            fp["codex_lane"] = _stat_sig(os.path.join(LD.sdir(), "state.json"))
+        except Exception as e:      # noqa: BLE001
+            return None, "codex_lane state: %s: %s" % (type(e).__name__, e)
+    return fp, None
+
+
+def _read_prev_reading(path):
+    """-> (prior_reading_dict, None) | (None, why). Unreadable prior reading disables idle skip."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            got = json.load(f)
+    except (OSError, ValueError) as e:
+        return None, "%s: %s" % (type(e).__name__, e)
+    return (got, None) if isinstance(got, dict) else (None, "not a dict")
+
+
+def _reading_change_sig(rd):
+    """Stable non-clock summary of a tick reading: changes here trigger an on-change rm-maturation-page.service build."""
+    if not isinstance(rd, dict):
+        return None
+    mods = {}
+    for m, r in sorted((rd.get("mods") or {}).items()):
+        if isinstance(r, dict):
+            mods[m] = {k: r.get(k) for k in ("stage", "decision", "klass", "live", "why", "refused", "status", "unit")}
+    return {
+        "enabled": rd.get("enabled"),
+        "running_code": rd.get("running_code"),
+        "launched": list(rd.get("launched") or []),
+        "idle_owed_mods": list(rd.get("idle_owed_mods") or []),
+        "stalled": list(rd.get("stalled") or []),
+        "needs_conductor": list(rd.get("needs_conductor") or []),
+        "voids": list(rd.get("voids") or []),
+        "pipeline_pause": rd.get("pipeline_pause"),
+        "mods": mods,
+    }
+
+
+def trigger_page(fx=None):
+    """Ask systemd to run rm-maturation-page.service in its own cgroup (non-blocking) when tick state changed.
+    Never starts maturation_now.py as a child of the tick. Fixtures only trigger when fx supplies 'page_trigger'."""
+    if fx and "page_trigger" in fx:
+        return fx["page_trigger"]()
+    if fx:
+        return None
+    unit = os.environ.get("RM_MATURATION_PAGE_UNIT", "rm-maturation-page.service")
+    if not unit:
+        return None
+    try:
+        r = subprocess.run(["systemctl", "--user", "start", "--no-block", unit],
+                           capture_output=True, text=True, timeout=5, stdin=subprocess.DEVNULL)
+        return "page build started" if r.returncode == 0 else "page build NOT started (rc=%d)" % r.returncode
+    except (OSError, subprocess.SubprocessError) as e:
+        return "page build NOT started (%s: %s)" % (type(e).__name__, e)
+
+
 def _tick(root, cfg, apply, fx=None, now=None, page=False):
     fx = fx or {}
     now = now or time.time()
     d = sdir()
     st = read_state(os.path.join(d, "state.json"))
+    prev_rd = _read_prev_reading(os.path.join(d, "reading.json"))[0] if apply else None
     record = fx.get("record") or DH.read_record
     mod_of = entry_mods(st)     # sync_system's callbacks name no mod: each entry's own, for its launch_tries account
     RV.sync_system(st, record, keep_failed=lambda b, x: still_retried(cfg, b, x, mod_of.get(id(x))),
@@ -7372,6 +7616,36 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
     # the clone every timer runs from, moved level first, its unlanded DISPATCH lines landed (sync_clone); a caller
     # with fixtures (a selftest) syncs nothing unless it stands one in
     clone_sync = sync_clone(root, fx) if apply and (not fx or "sync_clone" in fx) else None
+    # Idle-skip gate (RIMMANDRAKE_CUT_IDLE_UPKEEP_CPU_TICKS_RECOMPUTE_UNCHANGED_FACTS, user cadence ruling 2026-12-07):
+    # with no live mod run, no new commit, ledger line, control store revision, run end or pause expiry since the last
+    # quiet pass, reuse the prior reading without running gather(), while keeping tick_read, reading.json and ticks.jsonl fresh.
+    if apply and "facts" not in fx and not page and _prev_reading_is_quiet(prev_rd) and not _has_live_tracked_run(st) \
+            and not _pause_has_due_expiry(now):
+        prior_skip = st.get("_idle_skip")
+        fp, _ = idle_fingerprint(root, cfg, st, code_at, now, fx)
+        if fp is not None and isinstance(prior_skip, dict) and fp == prior_skip.get("fp"):
+            clone = clone_reading(st, now, (fx.get("clone") or (lambda: clone_counts(root)))(),
+                                  head=_head_sha((fx.get("clone_head") or (lambda: clone_head(root)))()))
+            if not ((clone or {}).get("behind") or (clone or {}).get("ahead")):
+                import control as C
+                C.heartbeat("tick_read")
+                rd = dict(prev_rd)
+                rd["at"] = now
+                rd["at_pac"] = pac(now)
+                rd["skipped_gather"] = True
+                rd["unchanged_since"] = prior_skip.get("since") or prev_rd.get("at")
+                rd["clone"] = clone
+                rd["clone_sync"] = clone_sync
+                _write(os.path.join(d, "state.json"), st)
+                _write(os.path.join(d, "reading.json"), rd)
+                with open(os.path.join(d, "ticks.jsonl"), "a", encoding="utf-8") as f:
+                    f.write(json.dumps({"at": now, "skipped_gather": True,
+                                        "decisions": {m: [r.get("decision"), r.get("refused"), r.get("klass")]
+                                                      for m, r in (rd.get("mods") or {}).items()
+                                                      if isinstance(r, dict)},
+                                        "launched": [],
+                                        **({"running_code": code_at[:10]} if code_at else {})}) + "\n")
+                return rd
     aut = fx.get("autonomy", True)      # False: the per-stage decision alone (selftest_maturation_dispatch's layer)
     shipped = cfg                       # the file's own values, before widen adds discovered mods (maturation_hands)
     cfg = AUT.widen(root, cfg, st, apply, fx) if aut else cfg   # Designer concepts seen and seeded; the game queue
@@ -7643,6 +7917,15 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
                 OM.observe(root, st, facts, now, rd, fx.get("overmeasure"))
         except Exception as e:      # noqa: BLE001  this reading failing never costs the tick
             rd["overmeasure_error"] = "%s: %s" % (e.__class__.__name__, e)
+        if "facts" not in fx and _prev_reading_is_quiet(rd) and not _has_live_tracked_run(st) and not stale \
+                and not ((clone or {}).get("behind") or (clone or {}).get("ahead")):
+            post_fp, _ = idle_fingerprint(root, shipped, st, code_at, now, fx)
+            if post_fp is not None:
+                st["_idle_skip"] = {"fp": post_fp, "since": now}
+            else:
+                st.pop("_idle_skip", None)
+        else:
+            st.pop("_idle_skip", None)
         _write(os.path.join(d, "state.json"), st)
         _write(os.path.join(d, "reading.json"), rd)
         with open(os.path.join(d, "ticks.jsonl"), "a", encoding="utf-8") as f:
@@ -7650,6 +7933,8 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
                                                          for r in rows},
                                 "launched": rd["launched"],
                                 **({"running_code": code_at[:10]} if code_at else {})}) + "\n")
+        if not page and (prev_rd is None or _reading_change_sig(rd) != _reading_change_sig(prev_rd)):
+            trigger_page(fx)
     # The page is built by its own unit (rm-maturation-page.timer), not here: as a child of the tick it ran in the tick's
     # cgroup, ~326 MB beside the tick's ~340 MB and 46 s of each tick's wall; the unit read 1G peaks and a 5 min tick at
     # its 1G MemoryMax (journal 2026-11-23 02:15-02:31 PST; RIMMANDRAKE_SLIM_TICK_MEMORY_PAGE_BUILD_HITS_ONE_GIG_TICK_TOOK_FIVE_MIN,

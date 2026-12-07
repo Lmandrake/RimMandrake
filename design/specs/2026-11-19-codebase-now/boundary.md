@@ -65,10 +65,10 @@ answers one question only: which code files a cold read found clean, and which c
 - **could-not-look-says-unmeasured.** When git or the review record cannot be read, the run still writes a page.
   That page reads UNMEASURED with the cause in place of every total, paints no file, and the run exits 3. It never
   shows 0 and never green. Tested by `t_could_not_look_says_unmeasured`.
-- **stale-clone-says-unmeasured.** When the clone's last fetch (`.git/FETCH_HEAD`) is more than 1 hour old, or
+- **stale-clone-says-unmeasured.** When the clone's last fetch (`.git/FETCH_HEAD`) is more than `STALE_S` (36 hours) old, or
   absent, every total reads UNMEASURED with the fetch age, because the record may be behind origin. Tested by
   `t_stale_clone_says_unmeasured`.
-- **stale-page-says-so.** The page holds its build time. Opened more than 1 hour after that time, it shows a STALE
+- **stale-page-says-so.** The page holds its build time. Opened more than `STALE_S` (36 hours) after that time, it shows a STALE
   banner and hides every total behind UNMEASURED. Tested by `t_stale_page_says_so`.
 - **whole-page-or-none.** The page is written to a temporary file and renamed. A reader never sees half a page, and
   the page's modification time is the reading `rm-deadman` checks. Tested by `t_whole_page_or_none`.
@@ -80,9 +80,10 @@ answers one question only: which code files a cold read found clean, and which c
 
 ## LIMITS
 
-- **1 hour, the stale line for a page and for a clone fetch.** Danger: a timer that died leaves a page that looks
-  current. The timer runs every 15 minutes, and the dispatch clone fetches every few minutes (measured 2026-11-19), so
-  an age past 1 hour means a dead run. Evidence that runs die: `rm-deadman` exists because promises died.
+- **36 hours, the stale line for a page and for a clone fetch.** Danger: a timer that died leaves a page that looks
+  current. The timer runs once a day (and on demand; moved from 15 minutes / 1 hour on 2026-12-07 per user ruling,
+  `RIMMANDRAKE_CUT_IDLE_UPKEEP_CPU_TICKS_RECOMPUTE_UNCHANGED_FACTS`), so an age past 36 hours means a missed daily run.
+  Evidence that runs die: `rm-deadman` exists because promises died.
 - **24 hours, the tests cache age.** Danger: a tests verdict that a change to an unlisted file broke
   (a-tests-file-that-reads-other-files). Without the cache, each run would start every boundary tests file, about two
   minutes for 14 files (measured 2026-11-19, `code_review_status.TESTS_TIMEOUT_S` comment).

@@ -1,11 +1,12 @@
-# 60 s after each page build ends - see rm-maturation-page.service.
+# Built on change by the pipeline (tick / control acts), and otherwise 15 min after each build ends.
+# Previous cadence: 60 s after each build (changed 2026-12-07, RIMMANDRAKE_CUT_IDLE_UPKEEP_CPU_TICKS_RECOMPUTE_UNCHANGED_FACTS).
 [Unit]
-Description=RimMandrake Maturation Pipeline page, 60 s after each build
+Description=RimMandrake Maturation Pipeline page, on change and every 15 min
 
 [Timer]
 OnBootSec=4min
-OnUnitInactiveSec=60s
-AccuracySec=5s
+OnUnitInactiveSec=15min
+AccuracySec=15s
 
 [Install]
 WantedBy=timers.target

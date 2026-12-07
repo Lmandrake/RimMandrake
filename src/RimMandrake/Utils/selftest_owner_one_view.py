@@ -231,6 +231,7 @@ def t_each_limit_names_its_danger():
 
 
 def t_the_live_promise_follows_the_shared_view_file():
+    import deadman_check
     import doorbell
     import live_line
 
@@ -239,7 +240,7 @@ def t_the_live_promise_follows_the_shared_view_file():
     with open(path, encoding="utf-8") as f:
         match = re.search(r"^## live\n(\S[^\n]*)", f.read(), re.M)
     assert match, "the owner-view item has no live line"
-    line = match[1]
+    line = deadman_check.moved(match[1])
     p = live_line.parse(line)
     assert p["unit"] == "rm-maturation-page.timer" and p["max_age_s"] == OQ.VIEW_FRESH_S, p
     assert live_line.local_path(p["reading"]) == os.path.join(doorbell.DEFAULT_STATE, "owner_view", "view.json"), p

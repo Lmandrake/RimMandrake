@@ -102,14 +102,15 @@ Why: on 2026-11-23 Fleet Now listed 4 things for him and Maturation Now's "Needs
   MATURATION_NOW draws the same rows and counts) calls `owner_queue.one_view`. `maturation_now.live_facts` writes the
   view it built (`write_view`).
 - **the-live-promise-follows-the-shared-view-file.** The item's `## live` line names the timer that builds Maturation
-  Now and the `owner_view/view.json` it writes. The line holds when the timer is enabled and active and the file is
-  within `VIEW_FRESH_S` (five minutes). A firing alone cannot prove that the view was written.
+  Now and the `owner_view/view.json` it writes. Swept through `deadman_check.moved`, the line holds when the timer is
+  enabled and active and the file is within `VIEW_FRESH_S` (45 minutes, matching the on-change + 15-minute fallback
+  cadence). A firing alone cannot prove that the view was written.
 - **each-limit-names-its-danger.** `WINDOW_S`, `TTL_S`, `NAMES_SHOWN` and `VIEW_FRESH_S` are written beside their
   dangers.
 
 ## LIFE CYCLES
 
-- **a Maturation Now build (every minute):** `live_facts` → `owner_queue.needs_you` → `owner_queue.ours` →
+- **a Maturation Now build (on change, else every 15 min):** `live_facts` → `owner_queue.needs_you` → `owner_queue.ours` →
   `no_home.reading` (cached) → `write_view` → `needs_md`/`needs_html` call `one_view`.
 
 Later lists beside this page: `polish.md` (none yet).

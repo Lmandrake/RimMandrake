@@ -21,7 +21,7 @@ FLAGGED (his card: a file whose one blind reread also found and fixed a signific
 read from code_review_status.flags(); when the flag list cannot be read, the legend says UNMEASURED with its cause.
 
 Exit 0: the page holds measured totals. Exit 3: the page was written, and it says UNMEASURED with the cause (git or the
-review record could not be read, or the clone's last fetch is over 1 hour old).
+review record could not be read, or the clone's last fetch is over 36 hours old).
 """
 import argparse
 import hashlib
@@ -54,8 +54,8 @@ EXCLUDED_TREES = ("whittle/", "infrastructure/whittle_claude/") + tuple(CH.EXCLU
 EXCLUDED_PARTS = tuple(CH.EXCLUDE_PARTS)
 
 # LIMITS (boundary page §LIMITS). Danger: a dead timer, or a clone that stopped fetching, leaves a page that looks
-# current. The timer runs every 15 min and the dispatch clone fetches every few minutes (measured 2026-11-19).
-STALE_S = 3600
+# current. The timer runs once a day (and on demand; moved from 15 min on 2026-12-07 per user ruling, old STALE_S=3600).
+STALE_S = 36 * 3600
 # Danger: a tests verdict that a change to an unlisted file broke. Without a cache each run starts every boundary
 # tests file, about two minutes for 14 of them (code_review_status.TESTS_TIMEOUT_S comment, 2026-11-19).
 TESTS_CACHE_S = 24 * 3600
@@ -643,8 +643,8 @@ def render(facts, native_out):
          '<title>CODEBASE_NOW: clean and dirty code</title><style>%s</style></head>' % CSS,
          '<body data-built="%d">' % facts["built"],
          '<h1>CODEBASE_NOW: which code a cold read found clean</h1>',
-         '<p class="sub">Built %s by <code>codebase_now.py</code> (no model, no network), every 15 min by '
-         '<code>rm-codebase-now.timer</code>. Clone <code>%s</code>, HEAD %s; last fetch %s; newest review record %s.'
+         '<p class="sub">Built %s by <code>codebase_now.py</code> (no model, no network), once a day by '
+         '<code>rm-codebase-now.timer</code> (and on demand). Clone <code>%s</code>, HEAD %s; last fetch %s; newest review record %s.'
          '</p>' % (e(facts["built_local"]), e(facts["root"]),
                    e("%s (%s)" % (head["sha"], head["time"])) if head else "UNMEASURED",
                    e(span(facts["fetch_age_s"]) + " ago") if facts["fetch_age_s"] is not None else "UNMEASURED",

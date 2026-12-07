@@ -248,6 +248,7 @@ def lift(mod, said=None, path=None, per_ruling=None, why=None):
             raise KeyError("%s is not held" % mod)
         if env_file:
             _mirror_or_alarm(env_file, "lift %s" % key(mod))
+        C.page_now()
         return f or gone
 
     def change(doc):
@@ -279,6 +280,7 @@ def hold(mod, said, date=None):
     C.hold_owner(key(mod), said, date=date)
     if env_file:
         _mirror_or_alarm(env_file, "hold %s" % key(mod))
+    C.page_now()
     return C.mod_holds()[key(mod)]
 
 
