@@ -4391,3 +4391,11 @@ Outcome: CLEAN
 - what: Read all fifteen files whole against their pages and code. `selftest_stop_hold.py` passed (`ALL PASS`, 6 of 6 promises). `selftest_filing_refusal_before_stop.py` passed (15 of 15 cases). `selftest_filing_gate.py` passed (`ALL PASS`, 50 of 50 promises). `selftest_shared_lists.py` and `tests_name_their_part.py check` (0 refused) both passed. Added polish notes beside both boundary pages for `ensure_repo_hooks` pre-existing non-Stop config cleanup and two stale prose lines in `filing-gate/boundary.md`. Marked all fifteen files clean at `9a953f7c4e3`. `gemini_scan_census.py` reads `RESULT: 0 left of 2278 matched`.
 - landed: main (with this log entry, clean records, and polish lines)
 - machine: nothing
+
+
+## PREFLIGHT   Mon Dec  7 14:30:23 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced to `18080bfe9cf`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2270 matched`: `src/RimMandrake/rimflow/selftest_router_sim.py`), and Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing from 39 digest files). Proceeding to Kind 3 unread pipeline files, then checking Kind 5 def audits.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
