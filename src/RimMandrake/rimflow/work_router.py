@@ -1220,6 +1220,37 @@ def preview_send(item, provider, model=None, host=None):
                 why=why or "ticket gates pass; pickup still checks machine and account room")
 
 
+def agreement(log, runs):
+    """RIMMANDRAKE_MEASURE_ROUTER_PLAN_AGAINST_REAL_PLACEMENT: join each real launch (a run row: item, at, provider,
+    machine) to the LAST plan row for its item in a log taken at or before the launch (`record_plan`'s lines). Counts, each
+    launch in exactly one: agree, provider_differs, machine_differs (same provider), planned_to_wait (the plan placed
+    nothing and the launch happened anyway), no_plan_before (no plan row for the item at or before the launch: not
+    agreement). A launch with no start time is counted no_plan_before: it cannot be joined."""
+    lines = sorted((line for line in log if number(line.get("at"))), key=lambda line: line["at"])
+    out = dict(launches=0, agree=0, provider_differs=0, machine_differs=0, planned_to_wait=0, no_plan_before=0)
+    for run in runs:
+        out["launches"] += 1
+        planned = None
+        if number(run.get("at")):
+            for line in lines:
+                if line["at"] > run["at"]:
+                    break
+                for row in line.get("rows") or ():
+                    if row.get("item") == run.get("item"):
+                        planned = row
+        if planned is None:
+            out["no_plan_before"] += 1
+        elif planned.get("provider") is None:
+            out["planned_to_wait"] += 1
+        elif planned.get("provider") != run.get("provider"):
+            out["provider_differs"] += 1
+        elif planned.get("machine") != run.get("machine"):
+            out["machine_differs"] += 1
+        else:
+            out["agree"] += 1
+    return out
+
+
 def record_plan(snapshot, path=None):
     """RIMMANDRAKE_MEASURE_ROUTER_PLAN_AGAINST_REAL_PLACEMENT: append this cycle's plan rows, with the snapshot time, to
     the jsonl named by RM_ROUTER_PLAN_LOG (the page unit sets it; no variable, no log), so a later read can join each
@@ -1244,6 +1275,7 @@ def main(argv=None):
     subs = parser.add_subparsers(dest="command", required=True)
     for command in ("snapshot", "page", "plan"):
         subs.add_parser(command)
+    subs.add_parser("agreement", help="the plan log against the launches of today (runs the snapshot read)")
     subs.add_parser("replay").add_argument("fixture", nargs="?", type=Path)
     send = subs.add_parser(
         "send",
@@ -1310,6 +1342,20 @@ def main(argv=None):
         print(json.dumps(replay(object_file(args.fixture or REPLAY_FIXTURE)), indent=2, allow_nan=False))
         return 0
     snapshot = collect()
+    if args.command == "agreement":
+        path = os.environ.get("RM_ROUTER_PLAN_LOG")
+        if not path or not os.path.exists(path):
+            print(f"{CNL}: no plan log at {path or 'RM_ROUTER_PLAN_LOG (unset)'}; the page unit writes it", file=sys.stderr)
+            return 2
+        try:
+            with open(path, encoding="utf-8") as f:
+                log = [json.loads(line) for line in f if line.strip()]
+        except (OSError, ValueError) as exc:
+            print(f"{CNL}: plan log: {exc}", file=sys.stderr)
+            return 2
+        print(json.dumps(agreement(log, [r for r in snapshot.get("runs") or () if r.get("at") is not None]),
+                         indent=2, allow_nan=False))
+        return 0
     if args.command == "page":
         print(render(snapshot), end="")
         record_plan(snapshot)

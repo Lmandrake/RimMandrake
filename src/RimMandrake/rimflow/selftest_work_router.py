@@ -122,6 +122,7 @@ def t_unread_inputs_do_not_look_empty_on_the_page():
                 elif source == "SteveDesktop account notice":
                     check.assertEqual(s["machines"][R.STEVE]["gate_why"], s["errors"][source])
                 elif source == "Claude lane":
+                    check.assertIsNone(json.loads(json.dumps(s))["waits"])
                     check.assertIn("**Shadow plan and waits** · COULD NOT LOOK (shadow rows), COULD NOT LOOK (recorded waits)", page)
                 else:
                     check.assertIn("**Routes** · COULD NOT LOOK", page)
@@ -389,6 +390,34 @@ def t_page_keeps_each_cycle_plan_rows_with_their_snapshot_time():
         check.assertEqual(sum(1 for _ in open(path, encoding="utf-8")), 2)
 
 
+# RIMMANDRAKE_MEASURE_ROUTER_PLAN_AGAINST_REAL_PLACEMENT: each real launch is joined to the LAST plan row for its item
+# taken at or before the launch; a launch with no such row is counted apart, never as agreement.
+def t_agreement_joins_each_launch_to_the_last_plan_before_it():
+    log = [
+        {"at": 100, "rows": [{"item": "T", "machine": "Archmagi", "provider": "Claude", "account": "steven"},
+                             {"item": "W", "machine": None, "provider": None, "account": None}]},
+        {"at": 200, "rows": [{"item": "T", "machine": "Archmagi", "provider": "Codex", "account": "codex"}]},
+    ]
+    runs = [
+        {"item": "T", "at": 150, "provider": "Claude", "machine": "Archmagi"},     # last plan before it: at 100, agrees
+        {"item": "T", "at": 250, "provider": "Codex", "machine": "SteveDesktop"},  # last plan: at 200, machine differs
+        {"item": "T", "at": 260, "provider": "Claude", "machine": "Archmagi"},     # last plan: at 200, provider differs
+        {"item": "U", "at": 150, "provider": "Claude", "machine": "Archmagi"},     # never planned
+        {"item": "T", "at": 50, "provider": "Claude", "machine": "Archmagi"},      # before the first plan line
+        {"item": "W", "at": 150, "provider": "Claude", "machine": "Archmagi"},     # planned to wait, launched anyway
+    ]
+    out = R.agreement(log, runs)
+    check.assertEqual(out["launches"], 6)
+    check.assertEqual(out["agree"], 1)
+    check.assertEqual(out["provider_differs"], 1)
+    check.assertEqual(out["machine_differs"], 1)
+    check.assertEqual(out["no_plan_before"], 2)       # U, and T at 50
+    check.assertEqual(out["planned_to_wait"], 1)      # W
+    check.assertEqual(out["planned_to_wait"] + out["agree"] + out["provider_differs"] + out["machine_differs"]
+                      + out["no_plan_before"], out["launches"])
+    check.assertEqual(R.agreement([], runs)["no_plan_before"], 6)
+
+
 def t_an_unpublished_filing_cannot_queue_a_whole_job():
     import whole_jobs as WJ
 
@@ -602,6 +631,7 @@ def main():
         t_routes_use_recorded_evidence_and_weighted_spend,
         t_commands_only_read_and_render,
         t_page_keeps_each_cycle_plan_rows_with_their_snapshot_time,
+        t_agreement_joins_each_launch_to_the_last_plan_before_it,
         t_an_unpublished_filing_cannot_queue_a_whole_job,
         t_dec1_replay_shows_four_wrong_provider_starts,
         t_replay_counts_reset_room_only_with_evidence,
