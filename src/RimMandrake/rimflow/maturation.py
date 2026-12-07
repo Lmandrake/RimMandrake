@@ -4324,6 +4324,9 @@ def exit_block(summary):
     m = re.search(r"problems_open\s*[:=]\s*`?(\d+)", sec)
     if m:
         got["problems_open"] = int(m.group(1))
+    m = re.search(r"problems_later_stage\s*[:=]\s*`?(\d+)", sec)
+    if m:
+        got["problems_later_stage"] = int(m.group(1))
     m = re.search(r"exit_met\s*[:=]\s*`?(true|false)\b", sec, re.I)
     if m:
         got["exit_met"] = m.group(1).lower() == "true"
@@ -4332,6 +4335,85 @@ def exit_block(summary):
 
 JUDGE_SAYS_FALSE = "the judge's block says exit_met false"
 AGAINST_WRONG = ("check", "scene")
+LATER_STAGE_CLASS = "Problem_stage6"
+LATER_STAGE_CLASSES = ("problem_stage6", "problem (stage 6)", "problem_later_stage")
+LATER_STAGE_VALUES = ("6", "stage 6", "stage6", "in_game")
+HIS_WALK_CLASS = "HIS_WALK"
+HIS_WALK_STAGES = ("8", "stage 8", "stage8", "his_walk")
+
+
+def _fault_bars(x):
+    """-> unique bar ids named on a faults.json record (from both `bars` and `bar`, preserving order)."""
+    out = []
+    for raw in (x.get("bars"), x.get("bar")):
+        for b in _split_bars(raw):
+            if b not in out:
+                out.append(b)
+    return out
+
+
+def _is_later_stage_marked(x):
+    """-> True when faults.json record x is marked as a Problem decided at a later stage (Stage 6)."""
+    if not isinstance(x, dict):
+        return False
+    cls = fault_class(x).strip().lower()
+    if cls in LATER_STAGE_CLASSES:
+        return True
+    return cls.startswith("problem") and str(x.get("decided_at") or "").strip().lower() in LATER_STAGE_VALUES
+
+
+def _open_ledger_ids(root, ids):
+    """-> (set of open item ids among ids, error or None). An unreadable ledger returns (None, why), never empty."""
+    want = [str(i).strip() for i in ids if ITEM_RE.match(str(i or "").strip())]
+    if not want:
+        return set(), None
+    try:
+        return {x["id"] for x in ledger_items_caused_by(root, [], named=want)}, None
+    except (OSError, ValueError) as e:
+        return None, "%s: %s" % (type(e).__name__, e)
+
+
+def later_stage_problem(root, x, tt, open_items=None, ledger_err=None):
+    """-> (True, info) when open Problem x can only be decided at Stage 6 and carries a named open ledger item (and
+    `plant` when against check or scene), else (False, why). Every bar x names must exist in test_table.json and prove
+    outside OFFLINE_PROVES, and any check x names must not be offline (owner 2026-12-06,
+    RIMMANDRAKE_FIX_BLIND_EXIT_COUNTS_LATER_STAGE_PROBLEM_AS_OPEN)."""
+    at = {b.get("id"): str(b.get("proves_at")) for b in (tt or {}).get("bars") or [] if isinstance(b, dict) and b.get("id")}
+    bars = _fault_bars(x)
+    if not bars:
+        return False, "names no bar, so whether the offline round can decide it is unknown"
+    unknown = [b for b in bars if b not in at]
+    if unknown:
+        return False, "bar(s) %s are not in version/test_table.json" % ", ".join(unknown)
+    off = [b for b in bars if at[b] in OFFLINE_PROVES]
+    if off:
+        return False, "bar(s) %s prove offline (%s), so the offline round can decide it" % (
+            ", ".join(off), ", ".join(sorted({at[b] for b in off})))
+    tests = (tt or {}).get("tests") or {}
+    named_checks = []
+    for key in ("check", "checks", "test", "tests"):
+        for cid in _split_bars(x.get(key)):
+            if cid not in named_checks:
+                named_checks.append(cid)
+    for cid in named_checks:
+        t = tests.get(cid)
+        if isinstance(t, dict) and (str(t.get("kind") or "").lower() == "offline"
+                                    or str(t.get("stage") or "") in OFFLINE_PROVES):
+            return False, "check %s is an offline check, so the offline round can decide it" % cid
+    item = str(x.get("item") or "").strip()
+    if not ITEM_RE.match(item):
+        return False, "names no rimflow item (`item`: %r)" % (item or None)
+    if open_items is None and ledger_err is None:
+        open_items, ledger_err = _open_ledger_ids(root, [item])
+    if ledger_err is not None:
+        return False, "the ledger could not be read to verify item %s (%s)" % (item, ledger_err)
+    if item not in open_items:
+        return False, "named item %s is not an open item on the ledger" % item
+    plant = str(x.get("plant") or "").strip()
+    if str(x.get("against") or "").strip().lower() in AGAINST_WRONG and not plant:
+        return False, "against %s with no `plant` naming the fault Stage 6 must plant to show it both ways" % x.get("against")
+    return True, {"id": x.get("id", "?"), "item": item, "plant": plant or None, "bars": bars,
+                  "against": x.get("against"), "decided_at": "6"}
 
 
 def _commit_paths(root, sha):
@@ -4505,12 +4587,30 @@ def read_exit(root, mod, n, tt=None, game_only_bars=None, scope=None, *, verdict
         why.append("%d fault(s) in lane2/faults.json have no class Problem or Polish: %s (an unclassed fault is never "
                    "counted, so it could hide an open Problem)" % (len(unclassed), ", ".join(unclassed[:8])))
     problems = [x for x in faults if isinstance(x, dict) and fault_class(x).startswith("Problem")]
-    open_ = [x.get("id", "?") for x in problems if not str(x.get("status", "")).startswith("FIXED")]
+    not_fixed = [x for x in problems if not str(x.get("status", "")).startswith("FIXED")]
+    ls_cands = [str(x.get("item") or "").strip() for x in not_fixed if _is_later_stage_marked(x)]
+    ls_open, ls_err = _open_ledger_ids(root, ls_cands) if ls_cands else (set(), None)
+    open_, later_stage = [], []
+    for x in not_fixed:
+        if _is_later_stage_marked(x):
+            ok_ls, res_ls = later_stage_problem(root, x, tt, open_items=ls_open, ledger_err=ls_err)
+            if ok_ls:
+                later_stage.append(res_ls)
+            else:
+                open_.append(x.get("id", "?"))
+                why.append("Problem %s marked later-stage cannot defer to Stage 6 (%s)" % (x.get("id", "?"), res_ls))
+        else:
+            open_.append(x.get("id", "?"))
     out["checks"]["problems_open"] = len(open_)
+    if later_stage:
+        out["checks"]["problems_later_stage"] = later_stage
     if open_:
         why.append("%d Problem(s) not FIXED: %s" % (len(open_), ", ".join(open_)))
     if blk["problems_open"] != len(open_):
         why.append("the block says problems_open %d; faults.json has %d" % (blk["problems_open"], len(open_)))
+    if "problems_later_stage" in blk and blk["problems_later_stage"] != len(later_stage):
+        why.append("the block says problems_later_stage %d; faults.json has %d" % (
+            blk["problems_later_stage"], len(later_stage)))
     for x in problems:
         if str(x.get("status", "")).startswith("FIXED"):
             fx = fixes.get(x.get("id"))
@@ -4641,13 +4741,16 @@ def read_exit(root, mod, n, tt=None, game_only_bars=None, scope=None, *, verdict
     out["state"] = "not_met" if why else "met"
     if not why:
         pol = out["checks"].get("lane1_fail_left_as_polish") or {}
-        why.append("the block says exit_met %s and every file check agrees (%d offline bars, %d deciders rerun PASS)%s%s"
+        why.append("the block says exit_met %s and every file check agrees (%d offline bars, %d deciders rerun PASS)%s%s%s"
                    % ("true" if blk["exit_met"] else "false (read as the owed fix reader, now done)"
                       if out["checks"].get("fix_readers_sound") else "false (the owed judge, not counted on a game-only "
                       "move)", len(bars), sum(len(x[1]) for x in bars), "; lane-1 FAIL left as Polish, not part of passing (the "
                       "steward confirms the move): %s" % ", ".join("%s (%s)" % kv for kv in sorted(pol.items()))
                       if pol else "", "; lane-1 not_kernel UNSETTLED row(s) deferred to Stage 6, owed there: %s" % ", ".join(
-                          deferred[:8]) if deferred else ""))
+                          deferred[:8]) if deferred else "",
+                      "; later-stage Problem(s) deferred to Stage 6, owed there: %s" % ", ".join(
+                          "%s (item %s%s)" % (e["id"], e["item"], ", plant %s" % e["plant"] if e.get("plant") else "")
+                          for e in later_stage[:8]) if later_stage else ""))
         if out["checks"].get("judge_owed_not_counted_game_only"):
             why.append("game-only move: the fresh reader owed for %d FIXED Problem(s) (%s) is not counted; each fix "
                        "was shown red then green in lane2/fixes.jsonl" % (len(fixed), ", ".join(fixed[:6])))
@@ -5072,10 +5175,15 @@ def blind_brief_text(root, mod, cap_usd=None):
           "**Watch for this.** An offline test that reads source text, not behaviour, can stay green while the "
           "behaviour breaks. A planted behaviour fault that survives a green decider is a Problem against the test.", "",
           "**Faults.** Write each one to `lane2/faults.json` (`{\"faults\": [...]}`) as a refusal record: `id` (a "
-          "rimflow name; `python3 src/RimMandrake/rimflow/cli.py namecheck`), `class` (Problem or Polish), `bar`, "
-          "`criterion`, `evidence[]`, `would_pass`, `smallest_fix`, `verdict_on_criterion`, `status` (PENDING, FIXED "
-          "<sha>, or NOTED_FOR_CONDUCTOR), `against` (mod, check or scene: which one is wrong)%s. File a fault as a rimflow "
-          "item (skill `using-rimflow`, `--why`) only when it passes test 1 below and you do not fix it in this cycle." % (
+          "rimflow name; `python3 src/RimMandrake/rimflow/cli.py namecheck`), `class` (Problem, Problem_stage6, or "
+          "Polish), `bar`, `bars`, `criterion`, `evidence[]`, `would_pass`, `smallest_fix`, `verdict_on_criterion`, "
+          "`status` (PENDING, FIXED <sha>, DEFERRED_STAGE_6, or NOTED_FOR_CONDUCTOR), `against` (mod, check or scene: "
+          "which one is wrong)%s. For a Problem that only Stage 6 can decide (such as a repair of a live scene that has "
+          "never run on a game, whose every bar proves outside stages 2 and 4-5): class it `Problem_stage6` with "
+          "`decided_at: \"6\"`, file an open rimflow item (`needs: game-up`) naming it in `item`, name the fault Stage "
+          "6 must plant in `plant` (required when `against` is `check` or `scene`), and set `status: \"DEFERRED_STAGE_6\"`; "
+          "Stage 6 then owes that item at its first visit. File any other fault as a rimflow item (skill `using-rimflow`, "
+          "`--why`) only when it passes test 1 below and you do not fix it in this cycle." % (
               ", `miss_of` (%d when the fault is in material unchanged since cycle %d)" % (n - 1, n - 1)
               if n >= 2 else "")]
 
@@ -5128,15 +5236,18 @@ def blind_brief_text(root, mod, cap_usd=None):
           "and `python3 src/RimMandrake/Utils/run_selftests.py --only <tests>` on the tests you touched. Commit lane 1, "
           "then the fixes, then the record; then `./publish`.", "",
           "## The exit, and who reads it", "",
-          "**The exit condition:** every offline bar (%s) is green on your rerun, and no Problem is left PENDING or "
-          "NOTED_FOR_CONDUCTOR, and each mod fix you made is shown red then green with your `unit` on its row. Write "
+          "**The exit condition:** every offline bar (%s) is green on your rerun, and no offline-decidable Problem is "
+          "left PENDING or NOTED_FOR_CONDUCTOR, and each mod fix you made is shown red then green with your `unit` on "
+          "its row. A `Problem_stage6` (every bar proving outside stages 2 and 4-5, with a named open `item` and, for a "
+          "check or scene, its `plant`) does not hold this round back: count it in `problems_later_stage` (not "
+          "`problems_open`), and Stage 6 owes that item at its first visit. Write "
           "exit_met: true when that holds, also when you fixed the mod: the reader then waits only for the one fresh "
           "reader of each mod fix (owner, 2026-11-20, in place of a whole new blind cycle). A check or scene repair "
           "shown on its plant and on the real build owes no reader." % (
               ", ".join("`%s`" % b for b, _ in bars) or "none in the table: say so in Exit"), "",
-          "Write the Exit section as this block, exactly these three keys (a program reads it):", "",
+          "Write the Exit section as this block (a program reads it; `problems_later_stage` may be omitted when 0):", "",
           "```", "## Exit", "offline_bars: {%s}" % ", ".join("%s: green|red" % b for b, _ in bars),
-          "problems_open: N", "exit_met: true|false", "```", "",
+          "problems_open: N", "problems_later_stage: M", "exit_met: true|false", "```", "",
           "`python3 src/RimMandrake/rimflow/maturation.py next %s` reads that block and checks it against your files "
           "(each offline bar's deciders PASS in `reruns.jsonl` or `reruns_after_fix.jsonl`, no Problem not FIXED, each "
           "FIXED one red then green in `fixes.jsonl`, no FAIL row in lane 1 or, after the fixes, in `%s`, "
@@ -5283,6 +5394,67 @@ def walk_brief_raid_why(root, mod, n, tt, text):
         if not re.search(r"(?<![A-Za-z0-9_])%s(?![A-Za-z0-9_])" % re.escape(b), text or "")]
 
 
+def _is_his_walk_marked(r):
+    """-> True when a Stage-6 row is marked as deferred to his walk (Stage 8)."""
+    if not isinstance(r, dict):
+        return False
+    return (str(r.get("class") or "").strip().upper() == HIS_WALK_CLASS
+            or str(r.get("decided_at") or "").strip().lower() in HIS_WALK_STAGES)
+
+
+def his_walk_check_deferred(root, t, r, tt, open_items=None, ledger_err=None):
+    """-> (True, info) when Stage-6 check t decides only Stage-8 (`proves_at` 8) bars and row r names an open rimflow
+    item on the ledger, else (False, why). Owner 2026-12-06: a bar only his walk decides never holds Stage 6 back."""
+    bars = _bars_of(tt, t)
+    if not bars:
+        return False, "decides no bar in version/test_table.json, so whether only his walk decides it is unknown"
+    at = {b.get("id"): str(b.get("proves_at") or "") for b in (tt or {}).get("bars") or [] if isinstance(b, dict) and b.get("id")}
+    non_walk = [b for b in bars if at.get(b) != "8"]
+    if non_walk:
+        return False, "bar(s) %s prove at %s, not Stage 8 (his walk), so Stage 6 can decide it" % (
+            ", ".join(non_walk), ", ".join(sorted({at.get(b) or "?" for b in non_walk})))
+    item = str(r.get("item") or r.get("owner") or "").strip()
+    if not ITEM_RE.match(item):
+        return False, "names no rimflow item (`item` or `owner`: %r)" % (item or None)
+    if open_items is None and ledger_err is None:
+        open_items, ledger_err = _open_ledger_ids(root, [item])
+    if ledger_err is not None:
+        return False, "the ledger could not be read to verify item %s (%s)" % (item, ledger_err)
+    if item not in open_items:
+        return False, "named item %s is not an open item on the ledger" % item
+    return True, {"test": t, "bars": bars, "item": item}
+
+
+def walk_deferred_items(root, mod, n, tt):
+    """-> [{test, bars, item}] for Stage-6 checks deferred to his walk (Stage 8) in visit n (or carried into it)."""
+    if not isinstance(tt, dict):
+        return []
+    checks = ingame_tests(tt)
+    rows = BM.carried_rows(root, mod, n)
+    at = {b.get("id"): str(b.get("proves_at") or "") for b in tt.get("bars") or [] if isinstance(b, dict) and b.get("id")}
+    out = []
+    for t, _ in checks:
+        r = rows.get(t)
+        if not _is_his_walk_marked(r):
+            continue
+        bars = _bars_of(tt, t)
+        item = str(r.get("item") or r.get("owner") or "").strip()
+        if bars and all(at.get(b) == "8" for b in bars) and ITEM_RE.match(item):
+            out.append({"test": t, "bars": bars, "item": item})
+    return out
+
+
+def walk_brief_deferred_why(root, mod, n, tt, text):
+    """-> [why] a walk brief does not name a bar deferred from Stage 6 to his walk (under Known, not fixed)."""
+    out = []
+    for d in walk_deferred_items(root, mod, n, tt):
+        for b in d["bars"]:
+            if not re.search(r"(?<![A-Za-z0-9_])%s(?![A-Za-z0-9_])" % re.escape(b), text or ""):
+                out.append("the brief does not name the walk-owed bar %s (deferred from in-game visit %d via %s, "
+                           "item %s): say so under \"Known, not fixed\"" % (b, n, d["test"], d["item"]))
+    return out
+
+
 def moved_to_next(root, mod, what):
     """-> the ids of `bars_moved_to_next_version` or `scenes_moved_to_next_version` (what: "bars" | "scenes") of VERSION.json,
     the parts of the version that left it by his word; [] when it names none or cannot be read (nothing moved: each scene
@@ -5405,7 +5577,10 @@ def ingame_exit_block(summary):
     m = re.search(r"ingame_rows\s*[:=]\s*\{([^}]*)\}", sec)
     if m:
         got["ingame_rows"] = {k: v.lower() for k, v in re.findall(
-            r"[`\"']?([A-Za-z0-9_]+)[`\"']?\s*:\s*[`\"']?(pass|fail|unmeasured)\b", m.group(1), re.I)}
+            r"[`\"']?([A-Za-z0-9_]+)[`\"']?\s*:\s*[`\"']?(pass|fail|unmeasured|his_walk)\b", m.group(1), re.I)}
+    m = re.search(r"his_walk_owed\s*[:=]\s*`?(\d+)", sec)
+    if m:
+        got["his_walk_owed"] = int(m.group(1))
     m = re.search(r"strange_open\s*[:=]\s*`?(\d+)", sec)
     if m:
         got["strange_open"] = int(m.group(1))
@@ -6229,6 +6404,10 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
     kinds = {t: LK.reading(x, runs.get(t)) for t, x in checks}
     out["paused_raids"] = RP.read_scenes(root, mod, n, tt)
     lines_ = out["lines"] = {}
+    hw_cands = [str(last[t].get("item") or last[t].get("owner") or "").strip()
+                for t, _ in checks if t in last and _is_his_walk_marked(last[t])]
+    hw_open, hw_err = _open_ledger_ids(root, hw_cands) if hw_cands else (set(), None)
+    his_walk_deferred, hw_errors = [], {}
     for t, _ in checks:
         r, k = last.get(t), kinds[t]
         if r is not None and k is not None:
@@ -6238,9 +6417,39 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
         cnt = line_class(r, earlier.get(t)) if r is not None else "no_row"
         if k is not None and r is not None and k["count"] in LK.HOLDS and cnt != "mod":
             cnt = k["count"]
+        hw_item = None
+        if r is not None and _is_his_walk_marked(r) and not earlier.get(t):
+            ok_hw, res_hw = his_walk_check_deferred(root, t, r, tt, open_items=hw_open, ledger_err=hw_err)
+            if ok_hw and cnt not in ("unresolved", "refused", "tag"):
+                cnt = "his_walk"
+                hw_item = res_hw["item"]
+                his_walk_deferred.append(res_hw)
+            elif not ok_hw:
+                hw_errors[t] = res_hw
         rp = r.get("repair") if r is not None and isinstance(r.get("repair"), dict) else {}
         cls = str(r.get("class") or rp.get("class") or "").upper() if r is not None else ""
         lines_[t] = {"count": cnt, "class": cls or None, "bars": _bars_of(tt, t)}
+        if hw_item:
+            lines_[t]["item"] = hw_item
+    if his_walk_deferred:
+        out["his_walk_deferred"] = his_walk_deferred
+    if cycle_numbers(root, mod):
+        bdebts = ingame_debts(root, mod, tt)
+        bls = bdebts.get("later_stage_problems") or []
+        if bls:
+            b_open, b_err = _open_ledger_ids(root, [e.get("item") for e in bls])
+            if b_err is not None:
+                why.append("blind cycle %s handed later-stage Problem(s) to Stage 6, and the ledger could not be read "
+                           "(%s): whether their item(s) are closed is unknown" % (bdebts.get("cycle"), b_err))
+            else:
+                still_open = [e for e in bls if e.get("item") in b_open]
+                if still_open:
+                    out["blind_owed_items"] = still_open
+                    for e in still_open:
+                        why.append("blind cycle %s handed later-stage Problem %s to Stage 6 (item %s%s), and that item "
+                                   "is still open on the ledger: show it both ways on this visit and close it" % (
+                                       bdebts.get("cycle"), e.get("id"), e.get("item"),
+                                       ", plant %s" % e["plant"] if e.get("plant") else ""))
     # the scene verdict ledger (scene_verdicts.py; Bridge v2 decision 12): a check whose scene has runs in
     # version/scene_runs.jsonl keeps its pass only when the ledger reads PASS (a tuned, tainted, uncompared, PROOF or
     # wrong-map run counts for nothing; an UNRESOLVED run holds). The ledger never turns any other line into a pass.
@@ -6344,6 +6553,17 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
                 out["rows"][t] = k["rows"] or v
                 ln["why"] = "; ".join(k["why"])
                 continue
+        if cnt == "his_walk":
+            out["rows"][t] = "HIS_WALK"
+            if claim == "pass":
+                why.append("in-game check %s reads pass in the block, but it is deferred to his walk (item %s)" % (
+                    t, ln.get("item")))
+            elif not builder_rows and claim not in ("his_walk", "unmeasured"):
+                why.append("in-game check %s reads %s in the block (expected his_walk or unmeasured)" % (
+                    t, claim or "nothing (left out)"))
+            continue
+        if t in hw_errors:
+            why.append("in-game check %s marked HIS_WALK cannot defer to his walk (%s)" % (t, hw_errors[t]))
         if cnt == "needless":
             why.append("in-game check %s is classed %s and no bar needs it (another check decides each of its bars "
                        "%s): remove it from the test table (and delete it when nothing else names it), with one line "
@@ -6430,10 +6650,14 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
         why.append("bar %s is undecided: its in-game check(s) %s are not counted (%s) and no other in-game check of it "
                    "counts: repair one in the sitting, seen FAIL on a plant and PASS on the real build, and re-run it" % (
                        b, ", ".join(undecided[b]), "; ".join(lines_[t]["why"] for t in undecided[b])))
+    if "his_walk_owed" in blk and blk["his_walk_owed"] != len(his_walk_deferred):
+        why.append("the block says his_walk_owed %d; rows.jsonl defers %d" % (
+            blk["his_walk_owed"], len(his_walk_deferred)))
     # RIMMANDRAKE_BIND_STAGE_EVIDENCE_TO_ONE_BUILD: a short hash agrees with a long one it starts
     # rows made on several builds (a check rerun after a change, beside rows carried from before it) are judged each from
     # its own commit by the build match below (owner, 2026-11-21); the build is then the mod's source now
-    shas = sorted({str(last[t].get("mod_sha")) for t, _ in checks if t in last and lines_[t]["count"] != "needless"
+    shas = sorted({str(last[t].get("mod_sha")) for t, _ in checks if t in last
+                   and lines_[t]["count"] not in ("needless", "his_walk")
                    and SHA_RE.match(str(last[t].get("mod_sha") or ""))}, key=len)
     one = all(b.startswith(a) for i, a in enumerate(shas) for b in shas[i + 1:])
     out["build"] = shas[-1] if shas and one else None
@@ -6445,7 +6669,7 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
             list_owed = BM.planned_list_owed(root, mod, checks, last, relation["new"])
             stale = out["builder_owed"] = {}
             for t, _ in checks:
-                if t not in last:
+                if t not in last or lines_[t]["count"] == "his_walk":
                     continue
                 row = relation["rows"].get(t) or {}
                 if row.get("state") != "untouched" or t in list_owed:
@@ -6475,7 +6699,8 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
         why.append("%s(%s: %s): no in-game check counts until it does" % (
             BLIND_MATCH if BM.could_not_look(e) else "the build match could not run ", type(e).__name__, e))
     out["build_match"] = bm
-    if bm and not one and not bm.get("rerun") and not bm.get("deploy"):
+    bm_rerun = [t for t in ((bm or {}).get("rerun") or []) if lines_.get(t, {}).get("count") != "his_walk"]
+    if bm and not one and not bm_rerun and not bm.get("deploy"):
         out["build"] = BM.source_sha(root, mod)       # every row counts on the source now: that is the build
     elif not one and not bm:
         why.append("the rows name more than one build (mod_sha %s) and no build match read them" % ", ".join(shas))
@@ -6486,7 +6711,7 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
             bm["walk_why"]))
     elif bm:
         why.extend("in-game check %s does not count on the walk build (%s): re-run it" % (t, bm["rows"][t]["why"])
-                   for t in bm["rerun"])
+                   for t in bm_rerun)
     st = _jsonl(os.path.join(d, "strange.jsonl"))
     if st is None:
         why.append("strange.jsonl is missing (an empty file says nothing strange was seen)")
@@ -6524,11 +6749,14 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
             why.append("the driver's block says exit_met false, read as the owed fix reader, now done: %d mod fix(es) "
                        "each read sound by one fresh reader (%s)" % (len(sound), ", ".join(str(c)[:10] for c in sound[:6])))
         nc = sorted(t for t, ln in lines_.items() if ln["count"] == "not_counted")
+        hw = sorted(t for t, ln in lines_.items() if ln["count"] == "his_walk")
         rep = sorted(t for t, ln in lines_.items() if ln["count"] == "pass" and ln.get("repair"))
-        why.append("%d of %d in-game checks PASS on checked sites%s%s; strange things all explained or filed; savegame %s%s"
-                   % (len(checks) - len(nc), len(checks), "; repaired in the sitting and shown both ways: %s" % ", ".join(
+        why.append("%d of %d in-game checks PASS on checked sites%s%s%s; strange things all explained or filed; savegame %s%s"
+                   % (len(checks) - len(nc) - len(hw), len(checks), "; repaired in the sitting and shown both ways: %s" % ", ".join(
                        rep) if rep else "", "; not counted, every bar still decided: %s" % ", ".join(
-                       "%s (%s)" % (t, lines_[t]["why"]) for t in nc) if nc else "", sv,
+                       "%s (%s)" % (t, lines_[t]["why"]) for t in nc) if nc else "",
+                      "; deferred to his walk, owed there: %s" % ", ".join(
+                          "%s (item %s)" % (t, lines_[t].get("item")) for t in hw) if hw else "", sv,
                    "; " + RP.said(out["paused_raids"]) if RP.said(out["paused_raids"]) else ""))
     return out
 
@@ -6812,6 +7040,8 @@ def render_walk_brief(root, mod, *, spec=None, save=None):
 
     gaps = ["- Bar `%s` is open; its raid scene is paused: %s." % (b, ", ".join(scenes))
             for b, scenes in sorted(RP.open_bars(RP.read_scenes(root, mod, n, tt)).items())]
+    gaps += ["- Bar `%s` is owed at his walk (deferred from in-game visit %d via `%s`, item `%s`)." % (
+        b, n, d["test"], d["item"]) for d in walk_deferred_items(root, mod, n, tt) for b in d["bars"]]
     gaps += ["- Bar `%s` moved to the next version." % b for b in moved_to_next(root, mod, "bars")]
     gaps += unread + ["- %s" % w for w in wr["why"]]
     if pins["why"]:
@@ -6873,7 +7103,9 @@ def read_walk_brief(root, mod, rec):
         out["why"].append("written_by %s made evidence writes for this version (a move or an in-game row): the brief "
                           "is a fresh read" % m.group(1))
     tt, _ = read_json(root, mod, "version/test_table.json")
-    out["why"] += walk_brief_raid_why(root, mod, max(1, len(ingame_openings(rec))), tt, text)
+    vn = max(1, len(ingame_openings(rec)))
+    out["why"] += walk_brief_raid_why(root, mod, vn, tt, text)
+    out["why"] += walk_brief_deferred_why(root, mod, vn, tt, text)
     out["why"] += walk_brief_moved_why(root, mod, text)
     out["why"] += walk_brief_pins_why(root, mod, text)
     return out
@@ -7275,8 +7507,8 @@ def ingame_debts(root, mod, tt=None):
     if tt is None:
         tt, _ = read_json(root, mod, "version/test_table.json")
     have = cycle_numbers(root, mod)
-    out = {"cycle": max(have) if have else None, "fixed_problems": [], "scene_polish": [], "planted_misses": [],
-           "lane1_unsettled": [], "items": [], "owed_text": "", "unsettled_text": ""}
+    out = {"cycle": max(have) if have else None, "fixed_problems": [], "later_stage_problems": [], "scene_polish": [],
+           "planted_misses": [], "lane1_unsettled": [], "items": [], "owed_text": "", "unsettled_text": ""}
     if not have:
         return out
     base = "%s/cycle_%d" % (BLIND_DIR, out["cycle"])
@@ -7289,12 +7521,16 @@ def ingame_debts(root, mod, tt=None):
     for x in faults:
         if not isinstance(x, dict):
             continue
-        bars = _split_bars(x.get("bar") or x.get("bars"))
+        bars = _fault_bars(x)
         e = {"id": x.get("id"), "bars": bars, "checks": _stage6_of_bars(tt, bars), "status": x.get("status"),
              "fix": x.get("smallest_fix") or ""}
         cls = fault_class(x)
         if cls.startswith("Problem") and str(x.get("status", "")).startswith("FIXED") and e["checks"]:
             out["fixed_problems"].append(e)
+        elif _is_later_stage_marked(x) and not str(x.get("status", "")).startswith("FIXED"):
+            out["later_stage_problems"].append(dict(
+                e, item=str(x.get("item") or "").strip(), plant=str(x.get("plant") or "").strip(),
+                against=x.get("against"), decided_at="6"))
         elif cls.startswith("Polish") and re.search(r"scene|live|stage 6", "%s %s" % (x.get("id"), e["fix"]), re.I):
             out["scene_polish"].append(e)
     pf, _ = read_json(root, mod, base + "/lane2/planted_faults.json")
@@ -7312,7 +7548,9 @@ def ingame_debts(root, mod, tt=None):
             bars = _split_bars(r.get("bars"))
             out["lane1_unsettled"].append({"id": r.get("id"), "bars": bars, "detail": r.get("detail") or "",
                                            "checks": _stage6_of_bars(tt, bars)})
-    out["items"] = ledger_items_caused_by(root, [x.get("id") for x in faults if isinstance(x, dict) and x.get("id")])
+    ls_items = [e["item"] for e in out["later_stage_problems"] if ITEM_RE.match(e.get("item") or "")]
+    out["items"] = ledger_items_caused_by(root, [x.get("id") for x in faults if isinstance(x, dict) and x.get("id")],
+                                          named=ls_items)
     return out
 
 
@@ -8025,6 +8263,12 @@ def ingame_brief_text(root, mod, cap_usd=None, seat="BENCH"):
         L.append("- Problem `%s` (bars %s), %s, never run live: run %s and show the fixed behaviour in the game (%s)."
                  % (e["id"], ", ".join(e["bars"]), e["status"], ", ".join("`%s`" % c for c in e["checks"]),
                     e["fix"][:200]))  # cut-ok: report display line
+    for e in debts["later_stage_problems"]:
+        L.append("- Later-stage Problem `%s` (decided at Stage 6, item `%s`%s, bars %s): run %s, show it FAIL on the "
+                 "plant and PASS on the build, and close `%s` (%s)."
+                 % (e["id"], e.get("item") or "none", ", plant `%s`" % e["plant"] if e.get("plant") else "",
+                    ", ".join(e["bars"]), ", ".join("`%s`" % c for c in e["checks"]) or "none named",
+                    e.get("item") or "its item", e["fix"][:200]))  # cut-ok: report display line
     for e in debts["scene_polish"]:
         L.append("- Polish `%s` (bars %s): %s; scene %s." % (e["id"], ", ".join(e["bars"]), e["fix"][:200],  # cut-ok: report display line
                                                            ", ".join("`%s`" % c for c in e["checks"]) or "none named"))
@@ -8038,7 +8282,8 @@ def ingame_brief_text(root, mod, cap_usd=None, seat="BENCH"):
     for e in debts["lane1_unsettled"]:
         L.append("- Lane 1 `%s` UNSETTLED (bars %s): %s; checks %s." % (
             e["id"], ", ".join(e["bars"]), e["detail"], ", ".join("`%s`" % c for c in e["checks"]) or "none"))
-    if not any(debts[k] for k in ("fixed_problems", "scene_polish", "planted_misses", "items", "lane1_unsettled")):
+    if not any(debts[k] for k in ("fixed_problems", "later_stage_problems", "scene_polish", "planted_misses", "items",
+                                  "lane1_unsettled")):
         L.append("- nothing read from the cycle's files")
     if debts.get("owed_text"):
         L += ["", "The cycle's SUMMARY.md, \"Owed\", as written:", ""] + ["> " + x for x in debts["owed_text"].split("\n")]
@@ -8105,6 +8350,12 @@ def ingame_brief_text(root, mod, cap_usd=None, seat="BENCH"):
           "test table (`design/concepts/%s/version/test_table.json`: the entry, and its id in each bar's `decides`), "
           "delete its code when nothing else names it, and write one line on `%s/polish.md` as the record. No item. The "
           "exit reads a needless check left in the table as not met." % (mod, vdir),
+          "- **Bar that only his walk (Stage 8) decides** (`class: \"HIS_WALK\"`, `decided_at: \"8\"`, `item: <open "
+          "rimflow item>`): a check whose every bar proves at Stage 8 (`proves_at: \"8\"`) never holds Stage 6 back. "
+          "Write `class: \"HIS_WALK\"`, `decided_at: \"8\"`, `item: <open item>` on its row and `<check>: his_walk` "
+          "(or `unmeasured`) in `ingame_rows` (with optional `his_walk_owed: N` in Exit); `read_ingame_exit` reads it "
+          "met and hands the bar and item to his walk brief. A check deciding any Stage-6 or offline bar, or carrying "
+          "no named open item, still reads not met.",
           "- A FAIL or UNMEASURED row with no class never passes: the exit reads it not met. A spoiled run needs no class and no "
           "later PASS: with no valid run beside it, its line reads `spoiled` and the scene runs again.",
           "- **File your own failures before you end**, while you hold them: each line that still goes back (a mod "
@@ -8144,7 +8395,7 @@ def ingame_brief_text(root, mod, cap_usd=None, seat="BENCH"):
           "a notes sign, and call `record(\"%s\", <save>, CELLS)` once the save is written (`src/RimMandrake/Utils/look_changed_labels.py`)." % (mod, mod, mod),
           "- `SUMMARY.md`: what ran, what failed and what you did about it, the owed cases one by one, then this block "
           "(the program reads it):", "",
-          "```", "## Exit", "```", "ingame_rows: {%s}" % ", ".join("%s: pass|fail|unmeasured" % k for k in checks[:3])
+          "```", "## Exit", "```", "ingame_rows: {%s}" % ", ".join("%s: pass|fail|unmeasured|his_walk" % k for k in checks[:3])
           + (" ... every one of the %d" % len(checks) if len(checks) > 3 else ""),
           "strange_open: <count neither explained nor filed>", "savegame: <its full path>", "exit_met: true|false",
           "```", "```", "",

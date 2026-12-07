@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_later_stage_exit.py",
+  "seconds": 15,
+  "inputs": [
+    "src/RimMandrake/rimflow/maturation.py",
+    "src/RimMandrake/rimflow/selftest_later_stage_exit.py",
+    "design/specs/2026-12-07-later-stage-exit-deferral/boundary.md"
+  ],
+  "_why": "later-stage deferral at blind and in-game exits (RIMMANDRAKE_FIX_BLIND_EXIT_COUNTS_LATER_STAGE_PROBLEM_AS_OPEN)"
+}
