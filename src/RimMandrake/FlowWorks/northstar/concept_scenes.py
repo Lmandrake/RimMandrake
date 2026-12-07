@@ -445,6 +445,16 @@ class _Stage:
         # governed chunks (jawa/safe_advance, many ticks a frame); step_game_ticks ran one tick a frame (Stage 6 visit 1)
         self.B.ticks(n)
 
+    def ticks_fed(self, n, chunk=2500):
+        """n ticks in chunks, every colonist's Food topped up between them: the calm site's colonists starve inside one
+        game day and the governor stops the advance (sc_canal_film_crops, visit 1 2026-12-07: 'starving' at tick 480)."""
+        while n > 0:
+            for p in self.call('jawa/list_pawns', faction='player').get('pawns') or []:
+                if p.get('id') and not p.get('dead'):
+                    self.B.call('jawa/pawn_need', pawn=p['id'], action='need', need='Food', level=1.0)
+            self.ticks(min(chunk, n))
+            n -= chunk
+
     def pulse(self, n):
         self.B.call('jawa/flowworks_pulse', count=n, x=0, z=0, w=0, h=0, includeBodies=False)
 
@@ -3270,7 +3280,7 @@ def _canal_film_crops(S):
     require(all(p == 'Plant_Potato' for p in p0), 'the field was not planted: %s' % p0)
     require(l0.get('film') == 'True', 'the film switch did not take: %s' % l0)
 
-    S.ticks(FILM_DAY)
+    S.ticks_fed(FILM_DAY)
     W = [_film_cell(S, c) for c in wet]
     T = [_film_cell(S, c) for c in twin]
     R = [_film_cell(S, c)[1] for c in row1]
@@ -3311,7 +3321,7 @@ def _canal_film_crops(S):
           {'penDrink': [(d.get('plant'), d.get('drink')) for d in F]}, unmeasured=not flooded)
     S.shot('flood', (x0 - 1, z0 - 3), 14, 15)
 
-    S.ticks(2 * FILM_DROWN_BASE * FILM_BASE_PULSE_TICKS)  # twice the half-day delay (our own margin)
+    S.ticks_fed(2 * FILM_DROWN_BASE * FILM_BASE_PULSE_TICKS)  # twice the half-day delay (our own margin)
     G = [_film_cell(S, c)[1] for c in pen]
     Wd = [_film_cell(S, c)[1] for c in wet[:2]]
     c2, (l2, _) = S.dl(canal), _film_ledger(S)
