@@ -14,6 +14,7 @@ Tests with a fake session runner and a local bare git origin:
 - STATUS.md shows each slot and its ticket.
 """
 import atexit
+import json
 import os
 import signal
 import shutil
@@ -476,6 +477,87 @@ def t_hang_guard_ends_the_session_process_group():
             pass
 
 
+def t_a_slot_clones_and_catches_up_from_the_coordinator_on_this_disk():
+    """RIMMANDRAKE_FIND_WHY_ROUTER_SENDS_WORK_DESKTOP_NOTHING: from 2026-12-06 09:43 PST every Work Desktop slot job
+    ended 'slot sync failed': `git fetch -q origin` in slot-1/3/4 timed out at 300 s (once 1800 s), and slot-2 never
+    took a job. origin/main grows about 15 MiB of new objects an hour (157 MiB a day, measured on Archmagi 2026-12-07);
+    a slot idle for hours had to pull that from GitHub over the Work Desktop's link, and each cut fetch started over.
+    The coordinator clone syncs every pass and stays current: a slot takes its objects from it on this disk first."""
+    upstream, coord, state = _make_git_fixture("slot_catch_up")
+    sync_repo, publish_repo, _ = _make_git_sync_and_publish(upstream)
+    # 1. a new slot clones from the coordinator on this disk: the origin it then fetches is never asked for history
+    #    (an origin that cannot be reached at clone time still yields a slot, pointed at the real origin)
+    _git(coord, "remote", "set-url", "origin", str(Path(TMP) / "slot_catch_up" / "unreachable.git"))
+    slot9 = GW.ensure_slot_checkout(str(coord), str(state), "slot-9")
+    assert _git(slot9, "remote", "get-url", "origin").strip().endswith("unreachable.git"), slot9
+    assert _git(slot9, "rev-parse", "HEAD").strip() == _git(coord, "rev-parse", "HEAD").strip()
+    _git(coord, "remote", "set-url", "origin", str(upstream))
+    # 2. an existing slot falls behind while the coordinator stays current
+    slot = GW.ensure_slot_checkout(str(coord), str(state), "slot-1")
+    _git(slot, "remote", "set-url", "origin", str(upstream))
+    other = Path(TMP) / "slot_catch_up" / "other"
+    _git(Path(TMP) / "slot_catch_up", "clone", "-q", str(upstream), str(other))
+    _git(other, "config", "user.name", "Fixture")
+    _git(other, "config", "user.email", "fixture@example.invalid")
+    for i in range(3):
+        (other / ("moved_%d.txt" % i)).write_text("x%d\n" % i, encoding="utf-8")
+        _git(other, "add", "--all")
+        _git(other, "commit", "-q", "-m", "upstream moves %d" % i)
+    _git(other, "push", "-q", "origin", "HEAD:main")
+    sync_repo(coord)
+    tip = _git(coord, "rev-parse", "refs/remotes/origin/main").strip()
+    held = {}
+
+    def slot_sync(repo_path):
+        r = subprocess.run(["git", "cat-file", "-e", tip + "^{commit}"], cwd=str(repo_path), capture_output=True)
+        held[os.path.basename(os.path.dirname(str(repo_path)))] = r.returncode == 0
+        return sync_repo(repo_path)
+
+    def fake_session(prompt, model, cwd, session_dir, timeout=None):
+        (Path(cwd) / "docs").mkdir(parents=True, exist_ok=True)
+        (Path(cwd) / "docs" / "RM_CATCH.txt").write_text("DONE_RM_CATCH\n", encoding="utf-8")
+        return {"rc": 0, "answer": "done"}
+
+    res = GW.run_slots_pass(
+        repo=str(coord), state_dir=str(state), machine="WorkDesktop", slots=1, now_fn=lambda: NOW,
+        signin_check=lambda: (True, "ok"), syncer=lambda: sync_repo(coord), slot_syncer=slot_sync,
+        events_reader=lambda: [_ev_file("RM_CATCH", effect="path-has:docs/RM_CATCH.txt::DONE_RM_CATCH")],
+        slot_publisher=publish_repo, session_runner=fake_session,
+        fresh_reader=lambda r, ch, bp, tf, mn, sd: {"verdict": "CLEAN", "reads": 1, "records": []},
+        review_status_runner=lambda act, rel: (True, "OK"),
+    )
+    assert res["action"] == "slots_done", res
+    assert held == {"slot-1": True}, "the slot must hold the coordinator's origin/main before its sync: %r" % held
+
+
+def t_waiting_for_conductor_drops_a_publish_failure_whose_ticket_is_closed():
+    """2026-12-07: STATUS.md listed RIMMANDRAKE_RUN_GEMINI_WORKER_SLOTS_SIDE_BY_SIDE_ONE_TICKET_AT_A_TIME_TODAY and
+    RIMMANDRAKE_WIDEN_GEMINI_WORKER_TO_WHOLE_JOBS_AND_UNMARKED_CHECKED_TICKETS under Waiting for Conductor five days
+    after both closed (2026-12-02): a publish failure left the list only by a later landed end of the worker's own."""
+    def failed(tid):
+        return {"event": "end", "ticket": tid, "outcome": "publish_failed", "claim_id": None, "reason": "push refused",
+                "patch_path": "/p", "log_path": "/l", "branch": "outside-review/x", "time": "2026-12-02T01:00:00Z"}
+    claims = [failed("RM_DONE"), failed("RM_OPEN"), failed("whole_job:RM_JOB-0123abcd")]
+    md = GW.render_status(NOW, None, claims, closed={"RM_DONE", "RM_JOB"})
+    waiting = md.split("## Waiting for Conductor", 1)[1]
+    assert "RM_OPEN" in waiting, md
+    assert "RM_DONE" not in waiting and "RM_JOB" not in waiting, md
+    # no reading of the ledger (closed None): every failure stays listed, as before
+    md = GW.render_status(NOW, None, claims)
+    assert "RM_DONE" in md.split("## Waiting for Conductor", 1)[1], md
+    # write_status reads the ledger of its own repo
+    base = Path(TMP) / "status_closed"
+    ledger = base / "infrastructure" / "state" / "ledger" / "events.jsonl"
+    ledger.parent.mkdir(parents=True, exist_ok=True)
+    ledger.write_text("\n".join(json.dumps(e) for e in (
+        _ev_file("RM_DONE"), _ev_file("RM_OPEN"),
+        {"event": "close", "id": "RM_DONE", "seat": "OWNER", "ts": "2026-12-02T02:00:00Z", "sha": "abc1234"})) + "\n",
+        encoding="utf-8")
+    GW.write_status(str(base), NOW, None, claims[:2])
+    waiting = (base / GW.STATUS_REL).read_text(encoding="utf-8").split("## Waiting for Conductor", 1)[1]
+    assert "RM_OPEN" in waiting and "RM_DONE" not in waiting, waiting
+
+
 def main():
     tests = (
         t_slots_run_multiple_tickets_in_isolated_checkouts_within_cap,
@@ -484,6 +566,8 @@ def main():
         t_slot_landings_serialize_and_retry_when_main_moves,
         t_status_file_shows_each_slot_and_its_ticket,
         t_hang_guard_ends_the_session_process_group,
+        t_a_slot_clones_and_catches_up_from_the_coordinator_on_this_disk,
+        t_waiting_for_conductor_drops_a_publish_failure_whose_ticket_is_closed,
     )
     bad = 0
     for fn in tests:

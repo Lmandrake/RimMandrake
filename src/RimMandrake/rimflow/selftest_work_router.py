@@ -210,10 +210,14 @@ def t_structured_provider_orders_bind_shadow():
     ):
         offers = R.offer_rows(items, lane, {}, R.LD.load_cfg(), NOW, {})
     check.assertEqual({o["item"] for o in offers}, set(items))
-    check.assertEqual({r["item"]: r["provider"] for r in R.plan(snapshot(offers=offers))},
-                      {"codex": "Codex", "claude": "Claude", "gemini": "Gemini"})
+    # an order to Gemini with a check is the Work Desktop worker's marked-ticket pass's: the Archmagi lane takes no
+    # provider order (codex_lane.gemini_fit), so the shadow names the Work Desktop or waits
+    s = snapshot(offers=offers)
+    s["machines"]["Work Desktop"] = dict(load_open=True, gemini_account="agy")
+    check.assertEqual({r["item"]: (r["provider"], r["machine"]) for r in R.plan(s)},
+                      {"codex": ("Codex", "Archmagi"), "claude": ("Claude", "SteveDesktop"),
+                       "gemini": ("Gemini", "Work Desktop")})
     no_read = dict(snapshot(offers=offers))
-    no_read["machines"]["Archmagi"]["gemini_account"] = None
     check.assertIsNone(next(r for r in R.plan(no_read) if r["item"] == "gemini")["provider"])
 
 
@@ -502,6 +506,50 @@ def t_agy_pools_stay_separate_in_router_room_and_runs():
         check.assertEqual(by_item, {"A1": GL.POOL, "A2": GL.CLAUDE_POOL})
 
 
+def t_shadow_sends_gemini_overflow_to_the_work_desktop():
+    """RIMMANDRAKE_FIND_WHY_ROUTER_SENDS_WORK_DESKTOP_NOTHING (2026-12-07 1:00 AM PST): the plan named Archmagi for 11
+    Gemini rows and the Work Desktop for none while Archmagi's 4 Gemini slots were full and the Work Desktop had room.
+    Archmagi takes Gemini work while its own lane slots have room; then the Work Desktop, up to its own slots."""
+    import gemini_lane
+    import test_process
+    import whole_jobs
+
+    offers = [dict(item="LIST", provider_order="gemini", needs="offline", has_check=False),
+              dict(item="CHECKED", provider_order="gemini", needs="offline", has_check=True)]
+    dispatch = dict(at=NOW, machines={R.ARCH: dict(live=0, max_live=2), R.STEVE: dict(live=0, max_live=2)})
+    cfg = dict(machine_load_per_core=1, codex_lane=dict(gemini=True, gemini_max_live=2, gemini_desktop_max_live=1))
+
+    def plan_for(sent):
+        lane = {"items": {"G%d" % i: dict(state="sent", kind="gemini", host=host) for i, host in enumerate(sent)}}
+        s = snapshot(offers=offers)
+        with patch.object(R.LD, "load_now", return_value=R.PR.value(1)), \
+                patch.object(R, "object_file", return_value=dict(account="steven", at=R.AP.iso(NOW))), \
+                patch.object(R, "gemini_account", return_value=R.PR.value("agy")), \
+                patch.object(R.CL, "saved_status", return_value=lane), \
+                patch.object(gemini_lane, "desktop_room", return_value=dict(load=2, cores=16, why=None)), \
+                patch.object(test_process, "under_test", return_value=False), \
+                patch.object(whole_jobs, "read_room", return_value=dict(why="Gemini CLI or sign-in marker is missing")):
+            s["machines"] = R.machines_of(dispatch, cfg, None, None, NOW, s["errors"])
+        return {r["item"]: r for r in R.plan(s)}
+
+    rows = plan_for([None])                          # one of Archmagi's two slots held
+    check.assertEqual((rows["LIST"]["provider"], rows["LIST"]["machine"]), ("Gemini", R.ARCH))
+    # a ticket ordered to Gemini with a check is the Work Desktop worker's marked-ticket pass's, whatever Archmagi has
+    check.assertEqual((rows["CHECKED"]["provider"], rows["CHECKED"]["machine"]), ("Gemini", gemini_lane.WORK_DESKTOP))
+    rows = plan_for([None, None])                    # Archmagi's slots full: the Work Desktop
+    check.assertEqual((rows["LIST"]["provider"], rows["LIST"]["machine"]), ("Gemini", gemini_lane.WORK_DESKTOP))
+    rows = plan_for([None, None, gemini_lane.WORK_DESKTOP])      # both full: it waits, and the row says why for each
+    check.assertIsNone(rows["LIST"]["provider"], rows["LIST"])
+    check.assertIn("Archmagi: its 2 Gemini slots are full", rows["LIST"]["why"])
+    check.assertIn("Work Desktop: its 1 Gemini slots are full", rows["LIST"]["why"])
+    # a Stage 3 build or a game home asks for a live game: never the Work Desktop (two came back so, 2026-12-06)
+    offers[:] = [dict(item="RIMMANDRAKE_AUTOBUILD_X_ONE_BARS_LEFT", provider_order="gemini", needs="offline"),
+                 dict(item="ART", provider_order="gemini", needs="offline", home="game:art-review")]
+    rows = plan_for([None, None])
+    for iid in ("RIMMANDRAKE_AUTOBUILD_X_ONE_BARS_LEFT", "ART"):
+        check.assertNotEqual(rows[iid]["machine"], gemini_lane.WORK_DESKTOP, rows[iid])
+
+
 def main():
     tests = (
         t_stale_readings_are_labeled,
@@ -524,6 +572,7 @@ def main():
         t_replay_counts_reset_room_only_with_evidence,
         t_dec1_evening_replay_keeps_source_evidence,
         t_agy_pools_stay_separate_in_router_room_and_runs,
+        t_shadow_sends_gemini_overflow_to_the_work_desktop,
     )
     for test in tests:
         test()

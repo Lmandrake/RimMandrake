@@ -328,11 +328,13 @@ def _cfg(**lane):
 class _Tick(object):
     """One tick's fakes: Gemini's line, the switch and the sign-in; what each lane launched; the notes written."""
     def __init__(self, gemini=G_OK, first=True, available=True, load=1.0, pools=None, lean=None, onboard=None,
-                 games=None):
+                 games=None, desktop=None):
         self.gemini, self.first, self.available, self.load, self.pools = gemini, first, available, load, pools or {}
         self.lean, self.onboard = lean, onboard     # lean None: the switch is read from the (seeded test) store
         self.games = games
+        self.desktop = desktop      # the Work Desktop's whole-job room reading; None: the lane's own reading
         self.claude, self.codex, self.notes, self.packets, self.needs = [], [], [], [], []
+        self.remote = []            # (host, packet) of each send to a host other than Archmagi
 
     def fx(self, items):
         def first():
@@ -364,6 +366,13 @@ class _Tick(object):
               "note": lambda iid, text: self.notes.append((iid, text)) or 0}
         if self.lean is not None:
             fx["claude_for_mod_builds"] = lean
+        if self.desktop is not None:
+            fx["gemini_desktop_room"] = lambda: self.desktop
+
+        def remote_launch(host, packet):
+            self.remote.append((host, packet))
+            return 0, "the job folder reached the worker's queue", "rm-gemini-job-%s" % packet["item"]
+        fx["codex_remote_launch"] = remote_launch
         return fx
 
 
@@ -857,6 +866,101 @@ def _point(t):
     return "%s %02d:%02d" % (AP.DAYS[d.weekday()].capitalize(), d.hour, d.minute)
 
 
+# ---- the Work Desktop takes Gemini work that Archmagi has no room for (RIMMANDRAKE_FIND_WHY_ROUTER_SENDS_WORK_DESKTOP_NOTHING)
+
+DESK = {"load": 2.0, "cores": 16, "why": None}       # the worker's whole-job room: ready, far under its load line
+
+
+def t_gemini_work_goes_to_the_work_desktop_when_archmagi_has_no_room():
+    """2026-12-07 1:05 AM PST: 19 tickets read gemini_waits on Archmagi's load line (18.7 on 14 cores) while the Work
+    Desktop advertised whole-job room at load 9 on 16 cores. Archmagi's room is its own; the Work Desktop's is its own."""
+    import codex_lane as CL
+    # Archmagi over its load line: the list ticket goes to the Work Desktop as a whole Gemini job
+    t = _Tick(lean=True, load=99.0, desktop=DESK)
+    rd = _tick({"P": _item(effect=NOTEST)}, t)
+    d, why = _decision(rd, "P")
+    assert d == "would_gemini" and GL.WORK_DESKTOP in why, (d, why)
+    t = _Tick(lean=True, load=99.0, desktop=DESK)
+    rd = _tick({"P": _item(effect=NOTEST)}, t, apply=True)
+    assert _decision(rd, "P")[0] == "gemini_sent", rd["items"]["P"]
+    assert [h for h, _ in t.remote] == [GL.WORK_DESKTOP] and t.codex == [] and t.claude == [], (t.remote, t.codex)
+    pk = t.remote[0][1]
+    assert pk["provider"] == "gemini" and pk["whole"] is True and pk.get("list_first") is True, pk
+    st = json.load(open(os.path.join(os.environ["RM_LIST_DISPATCH_DIR"], "state.json"), encoding="utf-8"))
+    rec = st["codex_lane"]["items"]["P"]
+    assert rec["state"] == "sent" and rec["host"] == GL.WORK_DESKTOP, rec
+    # an easy ticket (a test) under Gemini first goes there too, not only list tickets
+    rd = _tick({"E": _item()}, _Tick(load=99.0, desktop=DESK))
+    d, why = _decision(rd, "E")
+    assert d == "would_gemini" and GL.WORK_DESKTOP in why, (d, why)
+    # Archmagi's slots full: the overflow goes to the Work Desktop up to its own slots, and only the rest waits
+    t = _Tick(lean=True, desktop=DESK)
+    items = {"A": _item(effect=NOTEST), "B": _item(effect=NOTEST), "C": _item(effect=NOTEST)}
+    rd = _tick(items, t, apply=True, gemini_max_live=1, gemini_desktop_max_live=1)
+    got = sorted(_decision(rd, i)[0] for i in items)
+    assert got == ["gemini_sent", "gemini_sent", "gemini_waits"], got
+    assert len(t.codex) == 1 and [h for h, _ in t.remote] == [GL.WORK_DESKTOP], (t.codex, t.remote)
+    # a Work Desktop job holds a Work Desktop slot, never an Archmagi slot: the next tick sends one more on Archmagi?
+    # No: Archmagi's one slot is held by its own job; the Work Desktop's one slot by its own. The third still waits.
+    rd = _tick(items, t, keep=True, gemini_max_live=1, gemini_desktop_max_live=1)
+    waiting = [i for i in items if _decision(rd, i)[0] == "gemini_waits"]
+    assert len(waiting) == 1 and "slots are full" in _decision(rd, waiting[0])[1], rd["items"]
+    # with one more Archmagi slot, that ticket goes to Archmagi: the Work Desktop's job does not hold Archmagi's room
+    rd = _tick(items, t, keep=True, gemini_max_live=2, gemini_desktop_max_live=1)
+    assert _decision(rd, waiting[0])[0] == "would_gemini", rd["items"][waiting[0]]
+    assert GL.WORK_DESKTOP not in _decision(rd, waiting[0])[1], rd["items"][waiting[0]]
+    # the Work Desktop not ready: the ticket waits, and its row names both machines' reasons
+    t = _Tick(lean=True, load=99.0, desktop={"why": "the Work Desktop whole-job reading is stale"})
+    rd = _tick({"P": _item(effect=NOTEST)}, t)
+    ok, got = _waits(rd, "P")
+    assert ok and "Archmagi" in got[2] and "reading is stale" in got[2], got
+    # the account's own refusal (its leave line) holds both machines
+    t = _Tick(lean=True, gemini=G_LINE, desktop=DESK)
+    rd = _tick({"P": _item(effect=NOTEST)}, t, apply=True)
+    assert _waits(rd, "P")[0] and t.remote == [] and t.codex == [], (rd["items"]["P"], t.remote)
+    assert CL.GEMINI_DESKTOP_MAX_LIVE >= 1
+
+
+def t_the_work_desktop_takes_no_mod_or_live_work():
+    """The worker on the Work Desktop has no game: it hands back a job that asks for a live game (2026-12-06, twice).
+    A mod's files, a game home, a Stage 3 build or work beyond offline never go there."""
+    cases = {"names a mod's files": ("N", _item(effect=NOTEST, mod_work={"mod": None, "names": ["src/Mods/X/a.xml"]})),
+             "a game home": ("H", _item(effect=NOTEST, home="game:art-review")),
+             "a mod reading that could not be made": ("U", _item(effect=NOTEST, mod_work={"unreadable": "x"}))}
+    for case, (iid, it) in cases.items():
+        t = _Tick(lean=True, load=99.0, desktop=DESK)
+        rd = _tick({iid: it}, t, apply=True)
+        assert t.remote == [], (case, t.remote, rd["items"].get(iid))
+    t = _Tick(load=99.0, desktop=DESK)
+    rd = _tick({"N": _item(effect=EASY, mod_work={"mod": None, "names": ["src/Mods/X/a.xml"]})}, t, apply=True)
+    assert t.remote == [], (t.remote, rd["items"].get("N"))
+
+
+def t_an_ordered_gemini_ticket_with_no_check_goes_as_a_whole_job():
+    """2026-12-07: 11 tickets ordered to Gemini waited for 'gemini'; the Work Desktop's marked-ticket pass handed back 8
+    of them for 'no outcome check' (24 such hand-backs in claims.jsonl), and the lane took no ticket with an order. A
+    whole Gemini job takes a ticket with no check: it reads the ticket first and writes its check first."""
+    t = _Tick(desktop={"why": "not under this test"})
+    rd = _tick({"G": _item(provider="gemini", effect=None, verdict=None)}, t, apply=True)
+    assert _decision(rd, "G")[0] == "gemini_sent", rd["items"].get("G")
+    assert len(t.packets) == 1 and t.packets[0].get("list_first") is True and t.packets[0]["whole"], t.packets
+    # Archmagi over its line: the Work Desktop takes it
+    t = _Tick(load=99.0, desktop=DESK)
+    rd = _tick({"G": _item(provider="gemini", effect=None, verdict=None)}, t, apply=True)
+    assert [h for h, _ in t.remote] == [GL.WORK_DESKTOP], (t.remote, rd["items"].get("G"))
+    # with a check the Work Desktop worker's marked-ticket pass takes it itself: the lane leaves it (no double run)
+    t = _Tick(load=99.0, desktop=DESK)
+    rd = _tick({"G": _item(provider="gemini")}, t, apply=True)
+    assert t.remote == [] and t.codex == [], (t.remote, rd["items"].get("G"))
+    # a Stage 3 build (RIMMANDRAKE_AUTOBUILD_*) is the Maturation Pipeline's own send; ordered elsewhere: not Gemini's
+    for iid, it in (("RIMMANDRAKE_AUTOBUILD_X_ONE_BARS_LEFT", _item(provider="gemini", effect=None, verdict=None)),
+                    ("K", _item(provider="claude", effect=None, verdict=None)),
+                    ("W", _item(provider="gemini", effect=None, verdict=None, needs="bridge"))):
+        t = _Tick(load=99.0, desktop=DESK)
+        rd = _tick({iid: it}, t, apply=True)
+        assert t.remote == [] and t.codex == [], (iid, t.remote, rd["items"].get(iid))
+
+
 def main():
     tests = (t_a_gemini_run_requires_a_gemini_model, t_live_model_list_controls_admission,
              t_a_fresh_read_returns_one_verified_record,
@@ -874,7 +978,10 @@ def main():
              t_claude_for_mod_builds_keeps_blocks_alarms_live_graphics_failed_and_ordered_tickets,
              t_claude_for_mod_builds_tells_the_conductor_once_after_a_day_of_waiting,
              t_claude_for_mod_builds_counts_a_gemini_try_that_leaves_the_ticket_open,
-             t_claude_for_mod_builds_is_on_by_default_and_off_restores_todays_routes)
+             t_claude_for_mod_builds_is_on_by_default_and_off_restores_todays_routes,
+             t_gemini_work_goes_to_the_work_desktop_when_archmagi_has_no_room,
+             t_the_work_desktop_takes_no_mod_or_live_work,
+             t_an_ordered_gemini_ticket_with_no_check_goes_as_a_whole_job)
     try:
         for test in tests:
             test()

@@ -70,6 +70,12 @@ GEMINI_TRIES = 2
 # budget: publishes). 16.3 - 4 x 2 = 8.3 GiB stays over the reserve of 4 GiB (treecheck_slots.MEM_RESERVE_GIB);
 # budget: evidence=those readings. Ends no work: a ticket over it takes today's route.
 GEMINI_MAX_LIVE = 4
+# The Work Desktop worker's own slots (gemini_worker.DEFAULT_SLOTS): its jobs run on its machine and hold none of
+# Archmagi's GEMINI_MAX_LIVE. Not a limit that ends work: a ticket over it waits for a slot on either machine.
+GEMINI_DESKTOP_MAX_LIVE = 4
+# A Stage 3 build ticket of the Maturation Pipeline: maturation_dispatch files it ordered to its provider and sends it
+# itself (whole_jobs.place with its build_mod), so the lane leaves it.
+MATURATION_BUILD_PREFIX = "RIMMANDRAKE_AUTOBUILD_"
 GEMINI_JOB_GIB = 2.0
 GEMINI_LOW_AVAILABLE_GIB = 16.3
 GEMINI_KINDS = ("gemini", "gemini-review")
@@ -550,9 +556,38 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None, lea
             else:
                 row(iid, "codex_built", "Codex's result passes its check; the lander waits for the account gate: %s"
                     % _one(account[1], 200))
-    if gemini is not None:      # the Gemini units live after this tick's results: each one holds a slot
-        gemini["live"] = sum(1 for x in recs.values()
-                             if x.get("state") == "sent" and str(x.get("kind") or "").startswith("gemini"))
+    if gemini is not None:      # the Gemini units live after this tick's results: each one holds a slot of its machine
+        from gemini_lane import WORK_DESKTOP
+
+        sent_gemini = [x for x in recs.values()
+                       if x.get("state") == "sent" and str(x.get("kind") or "").startswith("gemini")]
+        gemini["live"] = sum(1 for x in sent_gemini if not x.get("host"))
+        gemini["desktop_live"] = sum(1 for x in sent_gemini if x.get("host") == WORK_DESKTOP)
+
+    def gemini_place(iid, it):
+        """-> (None, None): Archmagi takes it; (WORK_DESKTOP, None): the Work Desktop takes it; (None, why): neither
+        machine has room. Archmagi first; the Work Desktop when Archmagi has no room (RIMMANDRAKE_FIND_WHY_ROUTER_SENDS_
+        WORK_DESKTOP_NOTHING: 19 tickets waited on Archmagi's load line while the Work Desktop advertised room)."""
+        from gemini_lane import WORK_DESKTOP
+
+        if gemini.get("ok") and gemini["live"] < gemini["max_live"]:
+            gemini["live"] += 1
+            return None, None
+        local = _one(gemini.get("why"), 160) if not gemini.get("ok") else "its %d slots are full" % gemini["max_live"]
+        desk = (desktop_refuses(iid, it) or (_one(gemini.get("desktop_why"), 160) if not gemini.get("desktop_ok") else
+                "its %d slots are full" % gemini.get("desktop_max", 0)
+                if gemini.get("desktop_live", 0) >= gemini.get("desktop_max", 0) else None))
+        if desk is None:
+            gemini["desktop_live"] = gemini.get("desktop_live", 0) + 1
+            out["send_hosts"][iid] = WORK_DESKTOP
+            return WORK_DESKTOP, None
+        return None, local if desk == local else "Archmagi: %s; %s: %s" % (local, WORK_DESKTOP, desk)
+
+    def gemini_slots(host):
+        if host:
+            return " on the %s (%d of %d of its slots live before it)" % (
+                host, gemini["desktop_live"] - 1, gemini["desktop_max"])
+        return " (%d of %d Gemini slots live before it)" % (gemini["live"] - 1, gemini["max_live"])
     # Codex's own room decides a send; the Claude room is said and decides nothing (his order by card, 2026-12-01
     # about 9:24 AM PST: "For CODEX, BURN BABY BURN! We should have been using it harder.")
     if not c.get("enabled") or facts.get("paused"):
@@ -586,36 +621,48 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None, lea
                 out["return_to_claude"].append(iid)
                 row(iid, "codex_return_to_claude", "Codex lane returns this ticket to Claude: " + repair)
                 continue
+        if gemini is not None and not repair and gemini_order_fit(iid, it, r, now):
+            # ordered to Gemini with no outcome check: the Work Desktop worker's marked-ticket pass hands such a ticket
+            # back ("no outcome check on marked ticket"), so a whole Gemini job takes it and writes its check first
+            host, wait = gemini_place(iid, it)
+            out["take"].append(iid)
+            if wait:
+                row(iid, "gemini_waits", "it is ordered to Gemini and has no check: it waits for Gemini room (%s)"
+                    % _one(wait, 300))
+                continue
+            out["send"].append(iid)
+            out["kinds"][iid] = "gemini"
+            out["list_first"].add(iid)
+            row(iid, "gemini_send", "ordered to Gemini, with no check: a whole Gemini job reads it against today's code "
+                "and closes, drops, or writes its check first (%s)%s" % (_one(gemini.get("why"), 160), gemini_slots(host)))
+            continue
         if gemini is not None and not repair and gemini_fit(it, r, kind, rx, now):
-            if gemini.get("ok") and gemini["live"] < gemini["max_live"]:
-                gemini["live"] += 1
+            host, wait = gemini_place(iid, it)
+            if not wait:
                 out["take"].append(iid)
                 out["send"].append(iid)
                 out["kinds"][iid] = "gemini-review" if kind == "review" else "gemini"
-                row(iid, "gemini_send", "Gemini first: %s (%s; %d of %d Gemini slots live before it); the lane lands "
-                    "it only when its check holds on the published result"
+                row(iid, "gemini_send", "Gemini first: %s (%s)%s; the lane lands it only when its check holds on the "
+                    "published result"
                     % ("Gemini reads the new machinery by roles/code_review.md" if kind == "review" else
-                       "its check runs a test, so Gemini builds it",
-                       _one(gemini.get("why"), 160), gemini["live"] - 1, gemini["max_live"]))
+                       "its check runs a test, so Gemini builds it", _one(gemini.get("why"), 160), gemini_slots(host)))
                 continue
-            out["gemini_passed"][iid] = (_one(gemini.get("why"), 200) if not gemini.get("ok") else
-                                         "its %d slots are full" % gemini["max_live"])
+            out["gemini_passed"][iid] = _one(wait, 300)
         elif lean and not repair and gemini_list_fit(iid, it, r, now):
             # MOD_BUILDS_ONLY: a list ticket with no test goes to Gemini as a whole job that writes its check first;
             # with no Gemini room it waits (lean_waits), and the Claude lane says why on its row
-            if gemini is not None and gemini.get("ok") and gemini["live"] < gemini["max_live"]:
-                gemini["live"] += 1
+            host, wait = gemini_place(iid, it) if gemini is not None else (None, None)
+            if gemini is not None and not wait:
                 out["take"].append(iid)
                 out["send"].append(iid)
                 out["kinds"][iid] = "gemini"
                 out["list_first"].add(iid)
                 row(iid, "gemini_send", "%s Gemini first, also with no test: Gemini reads it against today's code and "
-                    "closes, drops, or writes its check first (%s; %d of %d Gemini slots live before it)"
-                    % (LEAN_HEAD, _one(gemini.get("why"), 160), gemini["live"] - 1, gemini["max_live"]))
+                    "closes, drops, or writes its check first (%s)%s"
+                    % (LEAN_HEAD, _one(gemini.get("why"), 160), gemini_slots(host)))
                 continue
             out["lean_waits"][iid] = ("the Gemini-first rule is off (%s)" % _one(cst.get("gemini_first", {}).get(
-                "why") or "the lane has no Gemini", 200) if gemini is None else _one(gemini.get("why"), 200)
-                if not gemini.get("ok") else "its %d slots are full" % gemini["max_live"])
+                "why") or "the lane has no Gemini", 200) if gemini is None else _one(wait, 300))
         if (gemini is not None and int(r.get("gemini_failed") or 0) >= GEMINI_TRIES and not r.get("handoff_noted")
                 and not ordered_here(it) and kind == "build" and (
                     it.get("verdict") == "fails" or (r.get("list_first") and it.get("verdict") != "holds"))):
@@ -1350,8 +1397,11 @@ def gemini_room(cfg, cst, facts, now, fx, available):
     import gemini_lane as GL
     import list_dispatch as LD
 
-    room = {"ok": False, "why": "", "max_live": int(lane.get("gemini_max_live", GEMINI_MAX_LIVE)), "live": 0}
+    room = {"ok": False, "why": "", "max_live": int(lane.get("gemini_max_live", GEMINI_MAX_LIVE)), "live": 0,
+            "desktop_ok": False, "desktop_why": "",
+            "desktop_max": int(lane.get("gemini_desktop_max_live", GEMINI_DESKTOP_MAX_LIVE)), "desktop_live": 0}
     ok, why = share((fx["gemini_advice"] if "gemini_advice" in fx else GL.advice)(), "Gemini")
+    account_why = None if ok else why      # the account's refusal holds both machines; the rest is each machine's own
     if ok:
         over, owhy, unread = LD.machine_load(cfg, facts.get("load"), facts.get("cores"))
         try:
@@ -1359,19 +1409,84 @@ def gemini_room(cfg, cst, facts, now, fx, available):
             closed = GL.pool_room_refusal(GL.POOL, pools, now)
         except (OSError, ValueError) as e:
             closed = "COULD NOT LOOK at the Antigravity pools: %s" % _one(e, 200)
+        if cst.get("gemini_quota"):
+            account_why = "the shared Gemini account reported quota exhaustion: %s" % _one(cst["gemini_quota"], 200)
+        elif closed:
+            account_why = closed
+        elif facts.get("runs") is None:
+            account_why = "the run records could not be read"
         if not available():
             ok, why = False, "Archmagi has no Gemini sign-in"
-        elif cst.get("gemini_quota"):
-            ok, why = False, "the shared Gemini account reported quota exhaustion: %s" % _one(cst["gemini_quota"], 200)
-        elif closed:
-            ok, why = False, closed
+        elif account_why:
+            ok, why = False, account_why
         elif over or unread:
             ok, why = False, owhy
-        elif facts.get("runs") is None:
-            ok, why = False, "the run records could not be read"
-    room.update(ok=ok, why=why)
-    cst["gemini_last"] = {"at": now, "ok": ok, "why": why}
+    if account_why:
+        desk_ok, desk_why = False, account_why
+    else:
+        try:
+            desk_why = desktop_room_refusal(cfg, fx, now)
+        except Exception as e:  # noqa: BLE001 - a room that could not be read is could not look, by name
+            desk_why = "COULD NOT LOOK at the Work Desktop's room: %s: %s" % (type(e).__name__, _one(e, 200))
+        desk_ok = not desk_why
+    room.update(ok=ok, why=why, desktop_ok=desk_ok, desktop_why=desk_why or "")
+    cst["gemini_last"] = {"at": now, "ok": ok, "why": why, "desktop_ok": desk_ok, "desktop_why": desk_why or ""}
     return room
+
+
+def desktop_room_refusal(cfg, fx, now):
+    """-> why the Work Desktop's Gemini worker takes no whole job now, else None: its published room
+    (gemini_worker.py writes whole_job_room.json every 15 minutes; gemini_lane.desktop_room) and its load line
+    (whole_jobs.room_refusal). A selftest reads fx["gemini_desktop_room"], else no room."""
+    import gemini_lane as GL
+    import list_dispatch as LD
+    import test_process
+    from whole_jobs import room_refusal
+
+    if "gemini_desktop_room" in fx:
+        reading = fx["gemini_desktop_room"]()
+    elif test_process.under_test():
+        return "a selftest reads no Work Desktop room"
+    else:
+        reading = GL.desktop_room(LD.REPO, now)
+    return room_refusal(cfg or {}, reading)
+
+
+def desktop_refuses(iid, it):
+    """-> why the Work Desktop takes no whole job of this ticket, else None. Its worker has no game and works pipeline
+    files offline (whole_jobs.place, LD.switch_refuses): no mod's work, no mod's files, no game home, no reading that
+    could not be made, nothing beyond offline work, and no Stage 3 build (two came back 'asks for a live game',
+    2026-12-06)."""
+    it = it or {}
+    mw = it.get("mod_work") or {}
+    if (it.get("needs") or "offline") != "offline":
+        return "it takes offline work only (this ticket needs %s)" % it.get("needs")
+    if str(iid).startswith(MATURATION_BUILD_PREFIX):
+        return "it takes no Stage 3 build"
+    if mw.get("unreadable"):
+        return "it takes no ticket whose mod could not be read"
+    if mod_item(it) or mw.get("names") or str(it.get("home") or "").startswith("game:"):
+        return "it takes offline pipeline work, never a mod's or a game's"
+    return None
+
+
+def gemini_order_fit(iid, it, rec, now):
+    """-> True for a ticket ordered to Gemini that no Gemini starter takes today: no outcome check (the Work Desktop
+    worker's marked-ticket pass takes a ticket with a check, and hands back one without), offline work, not a Stage 3
+    build (maturation_dispatch sends those), not claimed or parked or in a live run's hands, and no try yet, a void
+    try, or fewer than GEMINI_TRIES Gemini tries that left it open."""
+    it = it or {}
+    if str(it.get("provider") or "").strip().lower() != "gemini" or it.get("effect"):
+        return False
+    if str(iid).startswith(MATURATION_BUILD_PREFIX) or (it.get("needs") or "offline") != "offline":
+        return False
+    if it.get("claimed") or gemini_park(it, now):
+        return False
+    state = (rec or {}).get("state")
+    if state in (None, "void_seen"):
+        return True
+    return (state == "whole_returned" and rec.get("kind") == "gemini"
+            and int(rec.get("gemini_failed") or 0) < GEMINI_TRIES)
 
 
 def gemini_fit(it, rec, kind, rx, now):

@@ -1056,6 +1056,16 @@ def t_landed_fix_recovers_failed_end_record():
     assert len(sessions) == 1, sessions
 
 
+def t_a_slot_clones_and_catches_up_from_the_coordinator_on_this_disk():
+    import selftest_gemini_worker_slots as S
+    S.t_a_slot_clones_and_catches_up_from_the_coordinator_on_this_disk()
+
+
+def t_waiting_for_conductor_drops_a_publish_failure_whose_ticket_is_closed():
+    import selftest_gemini_worker_slots as S
+    S.t_waiting_for_conductor_drops_a_publish_failure_whose_ticket_is_closed()
+
+
 def t_slots_run_multiple_tickets_in_isolated_checkouts_within_cap():
     import selftest_gemini_worker_slots as S
     S.t_slots_run_multiple_tickets_in_isolated_checkouts_within_cap()
@@ -1735,6 +1745,8 @@ def main():
         t_publish_failure_keeps_finished_fix_and_retries_without_another_session,
         t_landed_fix_recovers_failed_end_record,
         t_slots_run_multiple_tickets_in_isolated_checkouts_within_cap,
+        t_a_slot_clones_and_catches_up_from_the_coordinator_on_this_disk,
+        t_waiting_for_conductor_drops_a_publish_failure_whose_ticket_is_closed,
         t_slots_never_overlap_tickets_naming_same_file,
         t_wedged_slot_ends_by_hang_guard_without_blocking_other_slots,
         t_slot_landings_serialize_and_retry_when_main_moves,

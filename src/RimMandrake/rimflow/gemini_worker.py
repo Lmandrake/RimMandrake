@@ -2279,8 +2279,33 @@ def record_hand_back(repo, ticket_id, machine, now, reason, claim_id=None, ticke
     return [CLAIMS_REL, LOG_REL]
 
 
-def render_status(last_pass_epoch, ticket_in_hand, claims_records, waiting_for_conductor=(), slots=None):
-    """Program-generated Markdown for `infrastructure/agents/gemini_worker/STATUS.md`."""
+def publish_failed_item(ticket):
+    """-> the ledger item of a claim key: a ticket id, or the item of a whole job's attempt (whole_job:<ITEM>-<hex>)."""
+    name = ticket.removeprefix(whole_job_claim_key(""))
+    return name.rsplit("-", 1)[0] if name != ticket else ticket
+
+
+def closed_tickets(repo, tickets):
+    """-> the set of these tickets' ledger items that are closed in the ledger of `repo` (done, dropped, superseded),
+    or None when that ledger could not be read. Reads only the repo's own ledger, never another checkout's."""
+    root = os.path.join(repo, "infrastructure", "state", "ledger")
+    if not (os.path.exists(os.path.join(root, "events.jsonl")) or os.path.isdir(os.path.join(root, "events"))):
+        return None
+    try:
+        world = replay_events(_default_events_reader(repo))
+    except Exception:  # noqa: BLE001 - a ledger that could not be read keeps every line listed
+        return None
+    out = set()
+    for t in tickets:
+        it = world.items.get(publish_failed_item(t))
+        if it is not None and it.state in ("done", "dropped", "superseded"):
+            out.add(publish_failed_item(t))
+    return out
+
+
+def render_status(last_pass_epoch, ticket_in_hand, claims_records, waiting_for_conductor=(), slots=None, closed=None):
+    """Program-generated Markdown for `infrastructure/agents/gemini_worker/STATUS.md`. closed: ledger items that are
+    closed; a publish failure of one leaves Waiting for Conductor (None: no ledger reading, every failure stays)."""
     today = pacific_date(last_pass_epoch)
     cstate = replay_claims(claims_records)
 
@@ -2334,6 +2359,8 @@ def render_status(last_pass_epoch, ticket_in_hand, claims_records, waiting_for_c
     lines.extend(["", "## Waiting for Conductor"])
     waiting = list(waiting_for_conductor)
     for ticket, failure in cstate["publish_failed"].items():
+        if closed and publish_failed_item(ticket) in closed:
+            continue
         waiting.append("`%s` — %s (patch: `%s`, log: `%s`, branch: `%s`%s)" % (
             ticket, failure["reason"], failure["patch_path"], failure["log_path"], failure["branch"],
             ", push failed: " + failure["branch_error"] if failure.get("branch_error") else "",
@@ -2350,7 +2377,10 @@ def render_status(last_pass_epoch, ticket_in_hand, claims_records, waiting_for_c
 def write_status(repo, last_pass_epoch, ticket_in_hand, claims_records, waiting_for_conductor=(), slots=None):
     path = os.path.join(repo, STATUS_REL)
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    text = render_status(last_pass_epoch, ticket_in_hand, claims_records, waiting_for_conductor, slots=slots)
+    failed = replay_claims(claims_records)["publish_failed"]
+    closed = closed_tickets(repo, failed) if failed else None
+    text = render_status(last_pass_epoch, ticket_in_hand, claims_records, waiting_for_conductor, slots=slots,
+                         closed=closed)
     with open(path, "w", encoding="utf-8") as f:
         f.write(text)
     return STATUS_REL
@@ -3524,10 +3554,19 @@ def ensure_slot_checkout(coordinator_repo, state_dir, slot_id, origin_url=None):
     url = origin_url
     if not url:
         url = worker_git(coordinator_repo, "remote", "get-url", "origin").decode("utf-8").strip()
-    r = subprocess.run(["git", "clone", "--quiet", url, slot_repo],
+    # Clone from the coordinator on this disk, then point origin at the real origin. A clone from GitHub moved the
+    # whole history over the Work Desktop's link; slot-2 never took a job (claims.jsonl to 2026-12-07).
+    r = subprocess.run(["git", "clone", "--quiet", os.path.abspath(coordinator_repo), slot_repo],
                        capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=time_budget.CALL_S)
     if r.returncode != 0:
         raise RuntimeError("git clone for %s failed: %s" % (slot_id, (r.stderr or r.stdout).strip()))
+    worker_git(slot_repo, "remote", "set-url", "origin", url)
+    # the slot's main is the coordinator's origin/main, never a local commit of the coordinator's
+    ok, why = prime_slot_from_coordinator(coordinator_repo, slot_repo)
+    if ok:
+        worker_git(slot_repo, "update-ref", "refs/remotes/origin/main", COORDINATOR_MAIN_REF)
+        worker_git(slot_repo, "checkout", "-q", "-B", "main", "refs/remotes/origin/main")
+        worker_git(slot_repo, "branch", "-q", "--set-upstream-to", "origin/main", "main")
     for key in ("user.name", "user.email"):
         rc = subprocess.run(["git", "config", "--local", "--get", key], cwd=coordinator_repo,
                             capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=time_budget.CALL_S)
@@ -3535,6 +3574,24 @@ def ensure_slot_checkout(coordinator_repo, state_dir, slot_id, origin_url=None):
             subprocess.run(["git", "config", "--local", key, rc.stdout.strip()], cwd=slot_repo,
                            capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=time_budget.CALL_S)
     return slot_repo
+
+
+# The coordinator's origin/main, held in each slot under its own name: a ref is a "have" when the slot then fetches
+# origin, so GitHub sends only what the coordinator has not fetched yet.
+COORDINATOR_MAIN_REF = "refs/worker/coordinator-main"
+
+
+def prime_slot_from_coordinator(coordinator_repo, slot_repo):
+    """Fetch the coordinator's origin/main into the slot from this disk. -> (ok, text). From 2026-12-06 09:43 PST every
+    slot sync timed out on `git fetch -q origin` (300 s; once 1800 s): origin/main grows about 15 MiB of objects an hour,
+    a slot idle for hours had to pull them over the Work Desktop's link, and each cut fetch started over. The
+    coordinator syncs every pass and stays current. A failure here is said and the slot's own sync still runs."""
+    try:
+        worker_git(slot_repo, "fetch", "--quiet", "--no-tags", os.path.abspath(coordinator_repo),
+                   "+refs/remotes/origin/main:" + COORDINATOR_MAIN_REF)
+    except RuntimeError as exc:
+        return False, str(exc)
+    return True, "PRIMED"
 
 
 def default_slot_sync(slot_repo):
@@ -4081,6 +4138,10 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
             w_kind, w_key, w_obj, claim_id, _c_sha, started_at = got
             outcome = {"slot": slot_id, "ticket": w_key, "action": "left"}
             try:
+                ok_pr, pr_out = prime_slot_from_coordinator(repo, slot_repo)
+                if not ok_pr:
+                    printer("gemini-worker: %s could not take the coordinator's objects (%s); its own sync runs"
+                            % (slot_id, pr_out.splitlines()[0] if pr_out else "no output"))
                 ok_ss, ss_out = slot_syn(slot_repo)
                 if not ok_ss:
                     raise RuntimeError("slot sync failed: %s" % ss_out)

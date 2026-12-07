@@ -452,6 +452,24 @@ def machines_of(dispatch, cfg, frame, policy, now, errors):
                               gemini_account=gemini.value if host == ARCH and gemini.kind == "value" else None)
     room = desktop_room(LD.REPO, now)
     wait = room_refusal(cfg or {}, room)
+    # Each machine's Gemini slots, as the lane counts them (codex_lane.plan): a sent Gemini job holds a slot of the
+    # machine it runs on. Archmagi's sign-in and load alone said "room" while its 4 slots were full (2026-12-07).
+    lane_cfg = CL.lane_cfg(cfg or {})
+    lane = read_value(errors, "Codex lane", CL.saved_status)
+    if lane is not None:
+        sent = [r for r in (lane.get("items") or {}).values()
+                if r.get("state") == "sent" and str(r.get("kind") or "").startswith("gemini")]
+        for name, held, most in (
+                (ARCH, sum(1 for r in sent if not r.get("host")),
+                 int(lane_cfg.get("gemini_max_live", CL.GEMINI_MAX_LIVE))),
+                (WORK_DESKTOP, sum(1 for r in sent if r.get("host") == WORK_DESKTOP),
+                 int(lane_cfg.get("gemini_desktop_max_live", CL.GEMINI_DESKTOP_MAX_LIVE)))):
+            if held >= most:
+                full = f"its {most} Gemini slots are full"
+                if name == ARCH:
+                    machines[ARCH]["gemini_why"] = full
+                else:
+                    wait = wait or full
     machines[WORK_DESKTOP] = dict(load=room.get("load"), load_open=not wait, gemini_why=wait,
                                   gemini_account=None if wait else "agy")
     if not under_test():
@@ -544,6 +562,7 @@ def offer_rows(items, status, state, cfg, now, errors):
         kind = CL.kind_of(facts)
         test_proven, _ = CL.eligible(facts, rx, now)
         rows.append(dict(item=iid, codex_only=order, provider_order=getattr(it, "provider", None),
+                         has_check=bool(it.effect), home=(it.home or {}).get("home"),
                          picture=CL.picture_product(dict(title=it.title)), test_proven=test_proven,
                          codex_kind=kind, needs=it.needs,
                          read_only=read_only or FR.is_reader(it) or NMR.is_review(it), host_no=view.get("host_no") or {}))
@@ -585,7 +604,7 @@ def plan(snapshot):
             elif codex_only:
                 why = f"ordered to Codex; wait for {block}"
             else:
-                from gemini_lane import POOL, is_claude_model, pool_of, usable_model
+                from gemini_lane import POOL, WORK_DESKTOP, is_claude_model, pool_of, usable_model
 
                 needs = offer.get("needs") or "offline"
                 offer_model = offer.get("model")
@@ -608,6 +627,12 @@ def plan(snapshot):
                         gemini_waits.append(f"{name}: bridge work on an agy claude- model runs on Archmagi only")
                         continue
                     reason = pool_closed or offer.get("host_no", {}).get(name) or host.get("gemini_why")
+                    if not reason and ordered == "gemini" and offer.get("has_check") and name != WORK_DESKTOP:
+                        # gemini_worker.py's marked-ticket pass takes it; the lane takes only an order with no check
+                        reason = "a ticket ordered to Gemini with a check is the Work Desktop worker's own pick"
+                    if not reason and name == WORK_DESKTOP:
+                        reason = CL.desktop_refuses(offer["item"], dict(needs=needs, home=offer.get("home"),
+                                                                        mod_work=offer.get("mod_work")))
                     if not reason and host.get("gemini_load_open", host.get("load_open")) is not True:
                         reason = host.get("load_why") or "whole-job machine room is unreadable"
                     if not reason and host.get("gemini_account"):
