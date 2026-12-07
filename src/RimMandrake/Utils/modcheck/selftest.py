@@ -497,6 +497,7 @@ def t_restore_full_runs_even_when_a_mod_load_fails():
     property here: a mod that fails to even LOAD (bad validation.py, no
     suite) must not leave the owner's list on MINIMAL."""
     import subprocess
+    from unittest.mock import patch
     calls = []
     real_run = subprocess.run
 
@@ -510,10 +511,11 @@ def t_restore_full_runs_even_when_a_mod_load_fails():
 
     subprocess.run = fake_run
     try:
-        try:
-            runner.run([("Definitely_Not_A_Real_Mod_Folder", "X_1")], dry_run=False)
-        except RuntimeError:
-            pass
+        with patch.dict(os.environ, {"MODCHECK_STALE_KEEP_COMPOSED": ""}):
+            try:
+                runner.run([("Definitely_Not_A_Real_Mod_Folder", "X_1")], dry_run=False)
+            except RuntimeError:
+                pass
         restore_calls = [c for c in calls if "--restore" in c]
         check("runner: restore_full is called even after a load failure",
              len(restore_calls) == 1, calls)
@@ -526,6 +528,7 @@ def t_a_caller_that_owns_its_game_is_left_on_the_composed_list():
     The owner's ruling of 2026-10-24 says there is no restore step. FULL.LATEST is the old 1.6 wide list, and its
     Workshop mods with no 1.7 rang disk.rimworld_version_off after every Steve job (6 on Steve2, 2026-12-07)."""
     import subprocess
+    from unittest.mock import patch
     calls = []
     real_run = subprocess.run
 
@@ -538,17 +541,16 @@ def t_a_caller_that_owns_its_game_is_left_on_the_composed_list():
         return R()
 
     subprocess.run = fake_run
-    os.environ["MODCHECK_STALE_KEEP_COMPOSED"] = "1"
     try:
-        try:
-            runner.run([("Definitely_Not_A_Real_Mod_Folder", "X_1")], dry_run=False)
-        except RuntimeError:
-            pass
+        with patch.dict(os.environ, {"MODCHECK_STALE_KEEP_COMPOSED": "1"}):
+            try:
+                runner.run([("Definitely_Not_A_Real_Mod_Folder", "X_1")], dry_run=False)
+            except RuntimeError:
+                pass
         restore_calls = [c for c in calls if "--restore" in c]
         check("runner: a caller that owns its game (MODCHECK_STALE_KEEP_COMPOSED=1) gets no FULL restore",
               not restore_calls, calls)
     finally:
-        os.environ.pop("MODCHECK_STALE_KEEP_COMPOSED", None)
         subprocess.run = real_run
 
 
