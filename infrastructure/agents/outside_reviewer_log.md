@@ -4167,3 +4167,12 @@ Outcome: CLEAN
 - what: Read all three files whole against `code_review_status.py` and `selftest_code_review_tagged_commit.py`. Upstream commit `96ac430019d` closed the same two Reason-2 test gaps on `reopen`, `flag`, and `unflag` during this read. Verified `boundary_check.py` covers 6 of 6 promises and `selftest_code_review_tagged_commit.py` passes 6 of 6. Verified `code_review_status.py` reads CLEAN, `selftest_shared_lists.py` passes, and `tests_name_their_part.py check` refuses 0. Marked all three files clean at `a4a20d2bc33`. `gemini_scan_census.py` reads `RESULT: 23 left of 2255 matched`.
 - landed: main (with this log entry and clean records)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE keep-judge-authority, calibration rows, brief-text, filing-gate boundary (22 files)   Mon Dec  7 10:28:25 PST 2026
+- files: src/RimMandrake/rimflow/selftest_brief_text.py, design/specs/2026-11-24-brief-text-hash/boundary.md, design/specs/2026-11-30-judge-calibration-folder/boundary.md, design/specs/2026-12-07-keep-judge-authority/boundary.md, design/specs/2026-11-24-filing-gate/boundary.md, 13 infrastructure/state/judge_calibration/*.json files, src/RimMandrake/Utils/boundary_pages.d/2026-12-07-keep-judge-authority.boundary.md.json, src/RimMandrake/Utils/failure_counter_list.json, src/RimMandrake/Utils/pipeline_tests.d/pipeline_files/rimflow.judge_calibration_watch.py.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_judge_authority.py.json
+- result: PROBLEM
+- what: Reason 3 (wrong page promise lines) on two boundary pages. `2026-11-30-judge-calibration-folder/boundary.md` claimed a model family reads UNTESTED when its brief hash moved. `2026-11-24-brief-text-hash/boundary.md` claimed `refusal_contract.status` reads UNTESTED after a prompt edit. Both contradicted `refusal_contract.status`, `selftest_judge_calibration.py`, and `selftest_brief_text.py`. Fixed both lines in `b7655613049a` and flagged both boundary pages. Verified `selftest_judge_authority.py` (0 fail), `selftest_judge_calibration.py` (PASS), `selftest_brief_text.py` (ALL PASS), `selftest_calibration_rows_current.py` (ALL PASS), and `failure_counter_lint.py` (87 OK). Verified all 13 calibration rows read CALIBRATED, not stale, with every narrowed root bound. Marked the other 20 files clean at `b7655613049`. `gemini_scan_census.py` reads `RESULT: 1 left of 2255 matched` (`selftest_filing_gate.py` updated upstream).
+- landed: main b7655613049a (boundary page fixes) + this log, clean records, and flags
+- machine: nothing
