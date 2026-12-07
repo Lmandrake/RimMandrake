@@ -8,6 +8,7 @@ The fixture (block_card_when_he_is_away_fixture.jsonl) is five real records of t
 
     python3 .claude/hooks/selftest_block_card_when_he_is_away.py
 """
+from datetime import datetime
 import json
 import os
 import shutil
@@ -15,6 +16,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from zoneinfo import ZoneInfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "src", "RimMandrake", "Utils"))
@@ -97,9 +99,20 @@ def hook(pay, env_extra=None, now=None, drop=("RM_ROLE_UNIT",)):
     return r.returncode, r.stderr
 
 
+def peer_msg(t, name="AGENT BENCH", text="status update"):
+    return {"type": "user", "timestamp": iso(t), "origin": {"kind": "peer", "name": name},
+            "message": {"role": "user", "content": '<cross-session-message from-name="%s">%s</cross-session-message>' % (name, text)}}
+
+
+def pst_str(t):
+    return datetime.fromtimestamp(t, ZoneInfo("America/Los_Angeles")).strftime("%-I:%M %p %Z")
+
+
 def t_card_stopped_when_he_is_away():
-    rc, err = hook(payload(transcript("away.jsonl", [typed(NOW - 1500), ring(NOW - 20)])))
-    check("card-stopped-when-he-is-away", rc == 2 and "25 min" in err and "No response for 20 mins, assuming AFK" in err and "reply text" in err, "rc=%s %s" % (rc, err))
+    acted = NOW - 1500
+    rc, err = hook(payload(transcript("away.jsonl", [typed(acted), ring(NOW - 20)])), now=NOW)
+    check("card-stopped-when-he-is-away", rc == 2 and "25 min" in err and pst_str(acted) in err
+          and "No response for 20 mins, assuming AFK" in err and "reply text" in err, "rc=%s %s" % (rc, err))
 
 
 def t_refusal_names_both_ways_on():
@@ -140,7 +153,9 @@ def t_machine_input_is_not_his():
     rc, _ = hook(payload(transcript("machine.jsonl", [typed(NOW - 1500), ring(NOW - 10)])))
     sdk = typed(NOW - 10, text="Continue the queued work.", source="sdk")
     rc_sdk, _ = hook(payload(transcript("sdk.jsonl", [typed(NOW - 1500), sdk])))
-    check("machine-input-is-not-his", rc == 2 and rc_sdk == 2, "notification rc=%s sdk rc=%s" % (rc, rc_sdk))
+    rc_peer, _ = hook(payload(transcript("peer.jsonl", [typed(NOW - 1500), peer_msg(NOW - 10)])))
+    check("machine-input-is-not-his", rc == 2 and rc_sdk == 2 and rc_peer == 2,
+          "notification rc=%s sdk rc=%s peer rc=%s" % (rc, rc_sdk, rc_peer))
 
 
 def t_no_message_of_his_is_away():
@@ -159,10 +174,10 @@ def t_unreadable_transcript_says_could_not_look():
 
 def t_malformed_line_is_skipped():
     rc, _ = hook(payload(transcript("torn.jsonl", [typed(NOW - 30)], tail='{"type": "user", "timest')))
-    p = transcript("mid.jsonl", [typed(NOW - 30)])
+    p = transcript("mid.jsonl", [typed(NOW - 1500)])
     with open(p, "a") as f:
         f.write("not json \"user\"\n")
-        f.write(json.dumps(ring(NOW - 5)) + "\n")
+        f.write(json.dumps(typed(NOW - 30)) + "\n")
     rc2, _ = hook(payload(p))
     check("malformed-line-is-skipped", rc == 0 and rc2 == 0, "rc=%s rc2=%s" % (rc, rc2))
 
@@ -188,7 +203,7 @@ HIS_ANSWER = 1796462133.062  # 2026-12-05T09:15:33.062Z, his card answer in the 
 
 def t_real_card_of_2026_12_05_is_stopped():
     rc, err = hook(payload(FIXTURE), now=CARD_AT)
-    check("real-card-of-2026-12-05-is-stopped", rc == 2 and "72 min" in err, "rc=%s %s" % (rc, err))
+    check("real-card-of-2026-12-05-is-stopped", rc == 2 and "72 min" in err and "1:15 AM PST" in err, "rc=%s %s" % (rc, err))
 
 
 def t_real_transcript_passes_30s_after_his_answer():
