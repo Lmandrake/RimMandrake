@@ -575,6 +575,36 @@ def t_work_desktop_door_gets_the_file_list_and_archmagi_yields_to_it():
             doc_gp = QS.door_files_doc(root=root, cfg=CFG, now=t, limit=10)
         eq(doc_gp["files"], [], "game-paused mod excluded from door list")
 
+        # Control-store off (`pipe off`) and pipeline pause each return empty list with paused reason
+        with mock.patch.object(C, "blocked", lambda spec: "OFF by pipe"), mock.patch.object(PP, "blocks", lambda mod, now: None), \
+                mock.patch.object(QS, "_flags", dict), mock.patch.object(QS, "_records", dict), \
+                mock.patch.object(QS, "_holds", dict), mock.patch.object(QS, "pause_facts", lambda f: dict(no_pauses)):
+            doc_pipe = QS.door_files_doc(root=root, cfg=CFG, now=t, limit=10)
+        eq((doc_pipe["enabled"], doc_pipe["files"], doc_pipe["total"]), (True, [], 0), "door pipe off")
+        assert "OFF by pipe" in (doc_pipe["paused"] or ""), doc_pipe
+
+        with mock.patch.object(C, "blocked", lambda spec: None), mock.patch.object(PP, "blocks", lambda mod, now: "pipeline paused"), \
+                mock.patch.object(QS, "_flags", dict), mock.patch.object(QS, "_records", dict), \
+                mock.patch.object(QS, "_holds", dict), mock.patch.object(QS, "pause_facts", lambda f: dict(no_pauses)):
+            doc_pp = QS.door_files_doc(root=root, cfg=CFG, now=t, limit=10)
+        eq((doc_pp["enabled"], doc_pp["files"], doc_pp["total"]), (True, [], 0), "door pipeline pause")
+        assert "pipeline paused" in (doc_pp["paused"] or ""), doc_pp
+
+        # Unreadable control store or pause store raises Blind (never returns candidates or empty)
+        def _boom(*a, **k):
+            raise RuntimeError("store unreadable")
+        for label, c_fn, p_fn in (("control store", _boom, lambda mod, now: None),
+                                  ("pause store", lambda spec: None, _boom)):
+            with mock.patch.object(C, "blocked", c_fn), mock.patch.object(PP, "blocks", p_fn), \
+                    mock.patch.object(QS, "_flags", dict), mock.patch.object(QS, "_records", dict), \
+                    mock.patch.object(QS, "_holds", dict), mock.patch.object(QS, "pause_facts", lambda f: dict(no_pauses)):
+                try:
+                    QS.door_files_doc(root=root, cfg=CFG, now=t, limit=10)
+                except QS.Blind:
+                    pass
+                else:
+                    raise AssertionError("unreadable %s did not raise Blind" % label)
+
         # Unreadable pause or git raises Blind (never returns empty)
         with mock.patch.object(C, "blocked", lambda spec: None), mock.patch.object(PP, "blocks", lambda mod, now: None), \
                 mock.patch.object(QS, "_flags", dict), mock.patch.object(QS, "_records", dict), \
@@ -594,6 +624,16 @@ def t_work_desktop_door_gets_the_file_list_and_archmagi_yields_to_it():
     # --hand still launches a hand read even when Work Desktop is ready
     d_hand = QS.decide(CFG, {}, facts(work_desktop="Work Desktop Gemini worker has room"), NOW, hand="manual check")
     eq(d_hand["decision"], "launch", "--hand bypasses work_desktop yield")
+    # tick with apply=True writes work_desktop and launches nothing; --hand launches once
+    launched_wd = []
+    with own_state():
+        fx_wd = {"facts": lambda cfg, st_, now: facts(work_desktop="Work Desktop Gemini worker has room"),
+                 "account": lambda: (True, ""),
+                 "launch": lambda cfg: launched_wd.append(1) or (0, "DETACHED u-wd", "u-wd")}
+        eq(QS.tick(CFG, True, fx_wd, NOW)["decision"], "work_desktop", "applied tick yields to Work Desktop")
+        eq(launched_wd, [], "applied tick launches nothing when Work Desktop has room")
+        eq(QS.tick(CFG, True, fx_wd, NOW + 10, hand="manual check")["decision"], "launched", "applied tick --hand launches")
+        eq(launched_wd, [1], "applied tick --hand launches once")
 
     # work_desktop_room reads gemini_lane.desktop_room + gemini_lane.advice
     with mock.patch.object(GL, "desktop_room", lambda r, now=None: {"load": 1.0, "cores": 16, "why": None}), \
