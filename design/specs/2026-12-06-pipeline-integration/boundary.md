@@ -99,8 +99,6 @@ Offline simulation: yes (`design.md` §8). The replay runs the real `write` and 
   `form`, `cutover` or `none` and is live (a silent writer still in shadow has not moved).
 - **the-census-counts-each-writer-from-its-own-start.** A line or record from before the writer's start (its
   `writers_since`, or its last switch) is not counted; `--days` only cuts the count shorter.
-- **a-line-that-measure-leaves-unclassified-counts-by-its-tag.** A `NEEDS CONDUCTOR (<writer>)` line that `measure.py`
-  does not classify counts for that writer in `census` and `assess` (not in `replay`).
 - **a-writer-with-enough-events-switches-and-one-unmatched-holds-only-it.** `assess --apply` switches a shadow writer
   with `switch_rule.events` events and no fault, and holds a writer with a fault, writing one record that names it;
   no other writer is held.
@@ -118,15 +116,23 @@ Offline simulation: yes (`design.md` §8). The replay runs the real `write` and 
 - **a-switch-is-data-and-delivers-only-what-it-wrote-live.** `live()` and `old_line_owed()` read the writer state file;
   a live writer's old line is owed only for a record to the Conductor or the user, or one that was not written; `inbox`
   delivers only records written after the writer switched to live.
-- **a-live-writer-writes-no-old-line-off-the-conductor.** Each §7 writer site writes its record first and its old line
-  only while `old_line_owed` (the `_live` tests of `selftest_handoff_record_writers.py`).
-- **relay-ends-reads-the-journal-for-a-run-end-with-no-old-line.** `run_host.relay_ends` counts a run end that the
-  journal holds as already written (its `_live` test).
 - **the-replay-checks-hold.** `handoff_record.py replay --check` exits 0 only when the replay checks of `design.md` §5
   hold (tested by the command itself, ticket `RIMMANDRAKE_REPLAY_MEASURED_TWO_WEEKS_THROUGH_HANDOFF_ROUTER`).
 - **shadow-write-records-or-skips-safely.** `shadow_write` normalises epoch/ISO times, falls back to `about` when a
   named ticket is absent from the ledger, skips silently when a test points at the real journal, and never raises to
   break its caller.
+
+## WRITER SWITCHES (`selftest_handoff_record_writers.py`)
+
+Each promise below exercises the §7 writer call sites across the pipeline and has a test of its name in
+`src/RimMandrake/rimflow/selftest_handoff_record_writers.py`.
+
+- **a-line-that-measure-leaves-unclassified-counts-by-its-tag.** A `NEEDS CONDUCTOR (<writer>)` line that `measure.py`
+  does not classify counts for that writer in `census` and `assess` (not in `replay`).
+- **a-live-writer-writes-no-old-line-off-the-conductor.** Each §7 writer site writes its record first and its old line
+  only while `old_line_owed` (the `_live` tests of `selftest_handoff_record_writers.py`).
+- **relay-ends-reads-the-journal-for-a-run-end-with-no-old-line.** `run_host.relay_ends` counts a run end that the
+  journal holds as already written (its `_live` test).
 
 The kept-clone return lifecycle has its own page at `clone-return/boundary.md`.
 Work bundle refusals have their own page at `bundle-refusals/boundary.md`.
