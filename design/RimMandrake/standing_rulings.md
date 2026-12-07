@@ -1254,14 +1254,7 @@ Ledger: RIMMANDRAKE_BUILD_ONE_GAME_LOCK_CLAIM_FOUR_RECORDS_DISAGREE, TESTPILOT_F
 Ledger: V3_ROLES_BUILD_EIGHT_CHAIRS_ONE_TABLE
 ## The Test Pilot is a permanent way of working
 
-- The Test Pilot was adopted whatever the verdict of the arena trial was. (The arena trial compared pipeline
-  architectures. The arena trial is retired.)
-- Two things go to an `rm-testpilot` agent (`.claude/agents/rm-testpilot.md`) instead of more code-and-retest cycles:
-  - an item with 3 non-pass runs in a row;
-  - a defect that needs live observation.
-- The rule and its measurement are in `src/RimMandrake/rimflow/testpilot_route.py`. `rimflow pilot` prints the ticket.
-- Each sitting ends with an update to the mod's functional script. The update says what the sitting learned, false
-  theories included.
+Full text: `src/RimMandrake/rimflow/roles/builder.md` §The Test Pilot is a permanent way of working.
 
 Ledger: TESTPILOT_DESIGN_PROOF_BEFORE_RELOAD, CAUSEWAY_DIAGNOSE_WAITS_AT_THE_LIP
 ## Retest only after a code change

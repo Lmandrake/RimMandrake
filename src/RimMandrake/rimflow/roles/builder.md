@@ -32,6 +32,18 @@ definition). Nothing in this table states a spend.
 A Rescue and a Sitting start stuck: the ordinary path already failed. A Work Bundle goes stuck when its fix does not
 come after a real attempt. Then the Work Bundle takes "When you are stuck" too.
 
+### The Test Pilot is a permanent way of working
+
+- The Test Pilot was adopted whatever the verdict of the arena trial was. (The arena trial compared pipeline
+  architectures. The arena trial is retired.)
+- Two things go to an `rm-testpilot` agent (`.claude/agents/rm-testpilot.md`, the Sitting) instead of more
+  code-and-retest cycles:
+  - an item with 3 non-pass runs in a row;
+  - a defect that needs live observation.
+- The rule and its measurement are in `src/RimMandrake/rimflow/testpilot_route.py`. `rimflow pilot` prints the ticket.
+- Each sitting ends with an update to the mod's functional script. The update says what the sitting learned, false
+  theories included ("Ending", below).
+
 ## Your authority
 
 - An instruction from the Conductor carries the user's authority. Act on it. Ask nobody to confirm it. Record each one
