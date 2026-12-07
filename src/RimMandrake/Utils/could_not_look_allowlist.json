@@ -38,6 +38,7 @@
   "src/RimMandrake/rimflow/control_acts_export.py::_copy_rev::except-returns-empty": 1,
   "src/RimMandrake/rimflow/gemini_worker.py::_pending_door_messages::except-returns-empty": 1,
   "src/RimMandrake/rimflow/gemini_worker.py::run_slots_pass.acquire_next_work::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/gemini_lane.py::last_claim_at::except-returns-empty": 2,
   "src/RimMandrake/rimflow/gemini_worker.py::door_gemini_holds::except-returns-empty": 1,
   "src/RimMandrake/rimflow/gemini_worker.py::closed_tickets::except-returns-empty": 1,
   "src/RimMandrake/Utils/publish.py::nightly_door_list::or-empty": 2,
@@ -437,6 +438,9 @@
   ],
   "src/RimMandrake/rimflow/gemini_worker.py::_pending_door_messages::except-returns-empty": [
    "NOT A COLLAPSE: an absent pending-messages file means no Conductor message is pending (the file is written only when a message arrives). A file that cannot be read or parsed raises."
+  ],
+  "src/RimMandrake/rimflow/gemini_lane.py::last_claim_at::except-returns-empty": [
+   "NOT A COLLAPSE: None is the could-not-look answer: desktop_room then decides by the room file's own time, exactly as before this sign of life existed; None never makes a stale room fresh."
   ],
   "src/RimMandrake/rimflow/gemini_worker.py::run_slots_pass.acquire_next_work::except-returns-empty": [
    "NOT A COLLAPSE: an unreadable control replica writes its cause to STATUS.md under Waiting for Conductor, records the slot error and takes no ticket (fail closed); None means 'take nothing', never 'nothing to take'."

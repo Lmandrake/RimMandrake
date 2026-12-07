@@ -1003,6 +1003,36 @@ def t_one_gemini_ticket_runs_on_one_machine():
     assert "gemini-holds)" in door and "gemini_holds_doc" in door, "the door has no gemini-holds verb"
 
 
+def t_a_busy_worker_keeps_its_room_fresh_by_its_claims():
+    """2026-12-07 2:17 AM PST: the tick read 'the Work Desktop whole-job reading is stale' while the worker claimed
+    tickets at 01:59 and 02:14. A free slot advertises the room once and its thread ends, so in a long pass the room
+    file ages past NOTICE_FRESH_S. A claim record of the worker within that window is the worker's sign of life."""
+    from account_plan import NOTICE_FRESH_S
+    from datetime import datetime, timezone
+
+    def iso(t):
+        return datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    root = os.path.join(_TMP, "busy_room")
+    room_p = os.path.join(root, str(GL.WORKER), "whole_job_room.json")
+    claims_p = os.path.join(root, "infrastructure", "state", "gemini_worker", "claims.jsonl")
+    os.makedirs(os.path.dirname(room_p), exist_ok=True)
+    os.makedirs(os.path.dirname(claims_p), exist_ok=True)
+
+    def setup(room_age, claim_age, ready=True):
+        with open(room_p, "w", encoding="utf-8") as f:
+            json.dump({"at": NOW - room_age, "cores": 16, "load": 9.0, "protocol": 1, "ready": ready,
+                       "why": None if ready else "the Work Desktop STOP file is present"}, f)
+        with open(claims_p, "w", encoding="utf-8") as f:
+            f.write(json.dumps({"event": "take", "ticket": "X", "claim_id": "c", "time": iso(NOW - claim_age)}) + "\n")
+
+    setup(NOTICE_FRESH_S + 900, 300)
+    assert GL.desktop_room(root, NOW) == {"load": 9.0, "cores": 16, "why": None}, GL.desktop_room(root, NOW)
+    setup(NOTICE_FRESH_S + 900, NOTICE_FRESH_S + 60)        # no sign of life: stale, as before
+    assert "stale" in (GL.desktop_room(root, NOW).get("why") or ""), GL.desktop_room(root, NOW)
+    setup(NOTICE_FRESH_S + 900, 300, ready=False)            # a worker that said it cannot take a whole job
+    assert GL.desktop_room(root, NOW).get("why"), GL.desktop_room(root, NOW)
+
+
 def main():
     tests = (t_a_gemini_run_requires_a_gemini_model, t_live_model_list_controls_admission,
              t_a_fresh_read_returns_one_verified_record,
@@ -1024,7 +1054,8 @@ def main():
              t_gemini_work_goes_to_the_work_desktop_when_archmagi_has_no_room,
              t_the_work_desktop_takes_no_mod_or_live_work,
              t_an_ordered_gemini_ticket_with_no_check_goes_as_a_whole_job,
-             t_one_gemini_ticket_runs_on_one_machine)
+             t_one_gemini_ticket_runs_on_one_machine,
+             t_a_busy_worker_keeps_its_room_fresh_by_its_claims)
     try:
         for test in tests:
             test()

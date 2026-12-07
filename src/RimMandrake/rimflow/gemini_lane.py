@@ -233,10 +233,34 @@ def desktop_room(root, now=None):
         return {"why": "the Work Desktop whole-job reading is not an object"}
     at = room.get("at")
     if type(at) not in (int, float) or not 0 <= now - at <= NOTICE_FRESH_S:
-        return {"why": "the Work Desktop whole-job reading is stale"}
+        # a busy worker advertises once per free slot, so in a long pass the file ages; a claim record of the worker
+        # within the same window is its sign of life (2026-12-07: stale at 02:17 PST, claims at 01:59 and 02:14)
+        alive = last_claim_at(root)
+        if type(at) not in (int, float) or alive is None or not 0 <= now - alive <= NOTICE_FRESH_S:
+            return {"why": "the Work Desktop whole-job reading is stale"}
     if room.get("protocol") != 1 or room.get("ready") is not True:
         return {"why": room.get("why") or "the Work Desktop worker cannot take a whole job"}
     return {"load": room.get("load"), "cores": room.get("cores"), "why": None}
+
+
+def last_claim_at(root):
+    """-> the epoch of the newest record in the worker's published claims.jsonl, or None when there is none or the file
+    cannot be read (then the room's own time decides)."""
+    from datetime import datetime
+
+    path = Path(root) / "infrastructure" / "state" / "gemini_worker" / "claims.jsonl"
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return None
+    for line in reversed(lines):
+        if not line.strip():
+            continue
+        try:
+            return datetime.fromisoformat(str(json.loads(line).get("time")).replace("Z", "+00:00")).timestamp()
+        except (ValueError, AttributeError):
+            return None
+    return None
 
 
 def desktop_job(attempt):
