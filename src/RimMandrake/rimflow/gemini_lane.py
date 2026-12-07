@@ -317,6 +317,12 @@ def published_check(effect, clone):
     return codex_lane.run_check(effect, clone)
 
 
+def agy_exe():
+    """The agy binary by a path that a unit can run: a systemd unit's PATH may lack ~/.local/bin."""
+    local = os.path.expanduser("~/.local/bin/agy")
+    return shutil.which("agy") or (local if os.path.exists(local) else "agy")
+
+
 def run(clone, prompt, model, job, effect, *, runner=subprocess.run, check=None):
     """Run one named agy model (gemini-* or claude-*) and keep the provider answer separate from the checked outcome."""
     import codex_lane
@@ -326,7 +332,7 @@ def run(clone, prompt, model, job, effect, *, runner=subprocess.run, check=None)
     if not usable_model(model):
         return dict(record, state="refused",
                     why="name a gemini- or claude- model listed by 'agy models', for example " + DEFAULT_MODEL)
-    argv = ["agy", "--print", prompt, "--model", model, "--dangerously-skip-permissions"]
+    argv = [agy_exe(), "--print", prompt, "--model", model, "--dangerously-skip-permissions"]
     try:
         result = runner(argv, cwd=clone, stdin=subprocess.DEVNULL, capture_output=True, text=True,
                         timeout=codex_lane.GIT_TIMEOUT_S)

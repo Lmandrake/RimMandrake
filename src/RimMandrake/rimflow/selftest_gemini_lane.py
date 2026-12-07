@@ -823,6 +823,29 @@ def t_claude_for_mod_builds_is_on_by_default_and_off_restores_todays_routes():
     assert _decision(rd, "P")[0] == "would_launch", rd["items"].get("P")
 
 
+def t_run_finds_agy_outside_the_path():
+    """A unit's PATH may lack ~/.local/bin: run() names the installed binary by its full path (failure of
+    2026-12-06: two hand sends ended "[Errno 2] No such file or directory: 'agy'")."""
+    home = tempfile.mkdtemp(dir=_TMP)
+    exe = Path(home, ".local", "bin", "agy")
+    exe.parent.mkdir(parents=True)
+    exe.write_text("#!/bin/sh\n", encoding="utf-8")
+    exe.chmod(0o755)
+    job = tempfile.mkdtemp(dir=_TMP)
+    seen = []
+    from unittest.mock import patch
+
+    def fake(argv, **kwargs):
+        seen.append(argv)
+        return CompletedProcess(argv, 0, stdout="ok", stderr="")
+
+    with patch.dict(os.environ, {"HOME": home, "PATH": "/nonexistent"}), \
+            patch.object(GL, "usable_model", return_value=True):
+        res = GL.run(job, "p", GL.DEFAULT_MODEL, job, None, runner=fake)
+    assert res["state"] == "whole_returned", res
+    assert seen and seen[0][0] == str(exe), seen
+
+
 def _point(t):
     import account_plan as AP
     from datetime import datetime
@@ -841,7 +864,7 @@ def main():
              t_the_switch_off_restores_todays_routes, t_fresh_reads_take_gemini_line_and_slots,
              t_two_failed_gemini_tries_hand_the_ticket_to_opus, t_a_machinery_review_goes_to_gemini_first,
              t_failed_gemini_reviews_go_to_codex_not_opus, t_graphics_keep_their_route,
-             t_the_gemini_cap_is_set_from_the_measurement, t_gemini_pacing_is_the_account_plans_leave_line,
+             t_run_finds_agy_outside_the_path, t_the_gemini_cap_is_set_from_the_measurement, t_gemini_pacing_is_the_account_plans_leave_line,
              t_claude_for_mod_builds_sends_a_list_ticket_to_gemini_first_with_the_check_first_brief,
              t_claude_for_mod_builds_holds_a_list_ticket_that_gemini_cannot_take_now,
              t_claude_for_mod_builds_keeps_blocks_alarms_live_graphics_failed_and_ordered_tickets,
