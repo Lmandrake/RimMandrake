@@ -931,7 +931,7 @@ creatures, or gear on a pawn.
   option is at which cell.
 - **Saves stay until the user says delete** while the user may still judge them. The next review does not
   overwrite them. A save that nothing reads any more is a leftover. Archive it, delete it, and list it in the user's
-  digest (`delegation_policy.md` §2).
+  digest (`delegation_policy.md` §5).
 - 🔴 **Back up the Saves folder's keepers first and stat it afterwards.**
   `rimworld/save_game` has silently written the CURRENT slot instead of `saveName`.
   Confirm that a NEW file appeared and that no existing file changed size. Never trust the
@@ -2636,7 +2636,8 @@ Ledger: RIMMANDRAKE_PAUSE_NIGHTLY_SWEEP_WRONG_PHASE_UNTIL_MOD_FINISHED
 - **Weighted by model too.** The unit is `weighted_v2`.
   - The usage fields are input, 5-minute and 1-hour cache writes, cache reads, and output. Each field is weighed at that
     model's own list price. The sum is divided by the list price of one uncached Opus 5.5 input token (= 1).
-  - The one table is `role_launch.MODEL_PRICES`, from Anthropic's published list prices. A model that is not in the
+  - The one table is Lodestar's `sync/models.json` (Anthropic's published list prices), read as
+    `role_launch.MODEL_PRICES`. A model that is not in the
     table fails by name. There is no fallback weight.
   - A run is weighed from its result's `modelUsage` (the whole process, subagents included). Without one, the run is
     weighed from its usage and its model.
