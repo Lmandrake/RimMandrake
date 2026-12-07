@@ -135,6 +135,8 @@ class World:
             self.settings[key] = str(kw['value']).lower() == 'true'
             return {'success': True}
         if tool == 'jawa/static_call':
+            if not kw.get('args'):                         # the bridge reads '' as a call with no argument: a one-string proof is not found
+                return {'success': False, 'message': 'No public static %s with 0 params.' % kw['method']}
             return {'success': True, 'result': self.static(kw['method'], kw.get('args') or '')}
         return {'success': True}
 
@@ -253,11 +255,22 @@ class World:
                        % (t['base'], grade, t['x'], t['z'], t['rot'], t['minx'], t['minz'], t['w'], t['h'], 3, 3, 1, ';'.join(ports), label))
         return 'WORKS things=%d|%s' % (len(out), '|'.join(out))
 
+    def p_ProofBuild(self, arg):                           # the mod's own drag: a record, anchors at the ends, decks between
+        (x1, z1), (x2, z2) = (tuple(int(v) for v in q.split(',')) for q in arg.split(';')[:2])
+        for x in range(x1, x2 + 1):
+            self.build('RM_SuspensionAnchor_Steel' if x in (x1, x2) else 'RM_SuspensionDeck_Steel', x, z1, 0, False)
+        self.bridge = True
+        return 'BUILD ok=True anchors=2 decks=%d blueprints=0 records=1 reason=-' % (x2 - x1 - 1)
+
     def p_ProofBridgeLook(self, arg):
+        if not getattr(self, 'bridge', False):
+            return 'REFUSED: no bridge at ' + arg
         self.look = arg.split(';')[1] if ';' in arg else self.look
         return 'BRIDGELOOK gizmo=True changed=1 record=%s parts=' % self.look
 
     def p_ProofSteelSpanPawn(self, arg):
+        if not getattr(self, 'bridge', False):
+            return 'REFUSED: no bridge at ' + arg
         rails = [t for t in self.things if t['name'] == 'RM_SuspensionRailing']
         pawn_alt = 0.5
         near = pawn_alt + 0.35 if rails else float('nan')

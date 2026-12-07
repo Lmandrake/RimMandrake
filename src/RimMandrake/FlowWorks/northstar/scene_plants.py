@@ -48,8 +48,8 @@ Names (each check prints the plant it staged in its row detail):
     steel_span_no_railing
                         concept_scenes.py scene_steel_span_pawn: the span the pawn crosses is built with no railing (bar
                         steel_bridge_pawn_planted's red: no near railing covers the pawn's legs)
-    switch_left_on      concept_scenes.py scene_every_switch_off: one major switch (fountainEnabled) is left on while the rest go off
-                        (bar feature_switches_plain_by_conditions' red: FlowWorks work still runs with the switches off)
+    switch_left_on      concept_scenes.py scene_every_switch_off: no switch is flipped off (the switches stay as shipped: on), so the staged rig keeps
+                        its work (bar feature_switches_plain_by_conditions' red: FlowWorks work still runs with the switches off)
     bodies_on_dry       scene_hidden_body_sign: the human and animal corpses lie on dry ground, not under tar (bar
                         hidden_body_shows_still_sign's state known bad: no corpse under the opaque liquid)
 

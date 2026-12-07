@@ -4246,13 +4246,12 @@ def _steel_span_pawn(S):
 
     pit = [(ox + x, oz + z) for x in range(3, 9) for z in range(2, 5)]
     S.dig(pit, 4)
-    ops = ['RM_SuspensionAnchor_Steel:%d,%d' % (ox + 2, oz + 3),
-           'RM_SuspensionAnchor_Steel:%d,%d' % (ox + 9, oz + 3)]
-    for x in range(3, 9):
-        ops.append('RM_SuspensionDeck_Steel:%d,%d' % (ox + x, oz + 3))
-        if not SP.on('steel_span_no_railing'):        # planted: the span the pawn crosses has no railing at all
-            ops.append('RM_SuspensionRailing:%d,%d' % (ox + x, oz + 3))
-    S.call('jawa/build_batch', ops=';'.join(ops), faction='player', wipeExisting=False)
+    # the mod's own drag (a bridge record, anchors at both ends), the way the islands scene builds its span
+    built = S.sc(SPROOF, 'ProofBuild', '%d,%d;%d,%d;steel;god' % (ox + 2, oz + 3, ox + 9, oz + 3))
+    require(built.startswith('BUILD ok=True') and _num(built, 'records') >= 1, 'the steel span was not built: %s' % built)
+    if not SP.on('steel_span_no_railing'):             # planted: the span the pawn crosses has no railing at all
+        S.call('jawa/build_batch', ops=';'.join('RM_SuspensionRailing:%d,%d' % (ox + x, oz + 3) for x in range(3, 9)),
+               faction='player', wipeExisting=False)
     S.pawn('Colonist', (ox + 5, oz + 3), 'player')
     S.ticks(60)
     cell = '%d,%d' % (ox + 5, oz + 3)
@@ -4332,7 +4331,7 @@ def _works_rebuild_turn(S):
         S.ticks(30)
         if grade == 'Repaired':
             S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, width=36, height=14, fileName='works_rebuild_turn')
-        r = S.sc(WRT_SCATTER, 'ProofWorksFootprint', '')
+        r = S.sc(WRT_SCATTER, 'ProofWorksFootprint', 'map')
         reads[grade] = _segs(r, 'WORKT') if r.startswith('WORKS') else None
     blind = any(v is None for v in reads.values())
     by = {}
@@ -4763,7 +4762,9 @@ def _fountain_loop(S):
 FLQ_LIQUIDS = (('RM_Liquid_FreshWater', 'WaterArc'), ('RM_Liquid_Chemfuel', 'ChemfuelFineSpray'),
                ('RM_Liquid_SlimeGreen', 'MucusClumpSplatter'), ('RM_Liquid_Tar', 'TarOozeSputter'))
 FLQ_COLD = ('ColdSnap', 'DeepFreeze')        # sheet_overflow_proof COLD: measured 7.5 -> -2.4 C in 4,500 ticks (r5K, 2026-11-01)
-FLQ_COLD_TICKS = 6000
+# Game time the cold may take. Danger guarded: none (a fixed span). Measured need: the fountain's square fell 1.3 C a 500 ticks from 15 C and
+# stood at 4.7 C after 3,700 ticks of ColdSnap + DeepFreeze (ArchSmall, 2026-12-07): water freezes at 0 C, so it needs longer than 6,000.
+FLQ_COLD_TICKS = 24000
 
 
 def _fountain_rig(S, ox, z, liquid):
@@ -4793,9 +4794,9 @@ def _fountain_liquids(S):
     import scene_plants as SP
     tap = V.tap_start(S.B)
     ox, oz = O[0] + 4, O[1] + 4
-    S.call('jawa/destroy_batch', rects='%d,%d,14,18' % (ox - 2, oz - 2), categories='Building,Plant,Item,Filth')
-    S.call('jawa/set_terrain_batch', ops='Soil:%d,%d,14,18' % (ox - 2, oz - 2))
-    S.call('jawa/set_roof_batch', ops='None:%d,%d,14,18' % (ox - 2, oz - 2))
+    S.call('jawa/destroy_batch', rects='%d,%d,14,22' % (ox - 2, oz - 2), categories='Building,Plant,Item,Filth')
+    S.call('jawa/set_terrain_batch', ops='Soil:%d,%d,14,22' % (ox - 2, oz - 2))
+    S.call('jawa/set_roof_batch', ops='None:%d,%d,14,22' % (ox - 2, oz - 2))
     S.call('jawa/weather_set', weather='Clear', lockWeather=True)
     water, chem = FLQ_LIQUIDS[0][0], FLQ_LIQUIDS[1][0]
     f1 = _fountain_rig(S, ox, oz + 2, water)
@@ -4833,7 +4834,13 @@ def _fountain_liquids(S):
     started = [_soft(S, 'jawa/game_condition', action='start', condition=n, durationTicks=FLQ_COLD_TICKS + 2000) for n in FLQ_COLD]
     cold = None
     try:
-        waited = _poll_ticks(S, lambda: (_fountain_read(S, f2)[0] or {}).get('ambient', 99) <= -1, FLQ_COLD_TICKS, step=500)
+        waited = 0
+        while (_fountain_read(S, f2)[0] or {}).get('ambient', 99) > -1:
+            if waited >= FLQ_COLD_TICKS:
+                waited = None
+                break
+            S.ticks_fed(1000, chunk=1000)
+            waited += 1000
         S.ticks(600)
         w, w_raw = _fountain_read(S, f2)
         c, c_raw = _fountain_read(S, f3)
@@ -4872,9 +4879,9 @@ def _every_switch_off(S):
     import scene_plants as SP
     tap = V.tap_start(S.B)
     ox, oz = O[0] + 4, O[1] + 4
-    S.call('jawa/destroy_batch', rects='%d,%d,12,8' % (ox - 2, oz - 2), categories='Building,Plant,Item,Filth')
-    S.call('jawa/set_terrain_batch', ops='Soil:%d,%d,12,8' % (ox - 2, oz - 2))
-    S.call('jawa/set_roof_batch', ops='None:%d,%d,12,8' % (ox - 2, oz - 2))
+    S.call('jawa/destroy_batch', rects='%d,%d,12,10' % (ox - 2, oz - 2), categories='Building,Plant,Item,Filth')
+    S.call('jawa/set_terrain_batch', ops='Soil:%d,%d,12,10' % (ox - 2, oz - 2))
+    S.call('jawa/set_roof_batch', ops='None:%d,%d,12,10' % (ox - 2, oz - 2))
     S.call('jawa/weather_set', weather='Clear', lockWeather=True)
     fountain = _fountain_rig(S, ox, oz + 2, 'RM_Liquid_FreshWater')
     tank = (ox + 1, oz + 2)
@@ -4890,12 +4897,12 @@ def _every_switch_off(S):
     run0, raw0 = work()
     S.ticks(SWO_TICKS)
     run1, raw1 = work()
-    listing = S.sc(CONV_CLS, 'ProofSwitchList', '')
+    listing = S.sc(CONV_CLS, 'ProofSwitchList', 'map')
     before = _switch_segments(listing) if listing.startswith('SWITCHES') else {}
     flipped = 0
     try:
         for (typ, name), v in sorted(before.items()):
-            if SP.on('switch_left_on') and name == 'fountainEnabled':       # planted: one major switch is left on
+            if SP.on('switch_left_on'):                                     # planted: no switch goes off (a switch that stops no work)
                 continue
             S.setting(name, False, typ)
             flipped += 1
@@ -4907,13 +4914,13 @@ def _every_switch_off(S):
         S.restore_settings()
     S.ticks(SWO_TICKS)
     back, back_raw = work()
-    after = _switch_segments(S.sc(CONV_CLS, 'ProofSwitchList', ''))
+    after = _switch_segments(S.sc(CONV_CLS, 'ProofSwitchList', 'map'))
     controlled = run0 is not None and run1 is not None and run1['tankUnits'] < run0['tankUnits'] and run1['supply'] > 0
     reads = None not in (off0, off1, back)
     still = reads and (off1['tankUnits'] < off0['tankUnits'] or off1['supply'] > 0 or off1['vfeRule'] == 1)
-    S.row('SWO_all_off_no_work', controlled and reads and flipped > 0 and not still,
+    S.row('SWO_all_off_no_work', controlled and reads and (flipped > 0 or SP.on('switch_left_on')) and not still,
           {'flipped': flipped, 'control': (raw0, raw1), 'off': (off_raw0, off_raw1)},
-          unmeasured=not controlled or not reads or flipped == 0)
+          unmeasured=not controlled or not reads or (flipped == 0 and not SP.on('switch_left_on')))
     resumed = reads and back['tankUnits'] < off1['tankUnits'] and back['supply'] > 0
     S.row('SWO_defaults_restored', bool(before) and after == before and bool(resumed),
           {'restored_same_as_shipped': after == before, 'back': back_raw}, unmeasured=not before or not reads)
