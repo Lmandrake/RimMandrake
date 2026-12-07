@@ -75,7 +75,7 @@ def t_a_journal_failure_leaves_the_filing_in_place():
         assert ITEM in (root / "events" / "BENCH.jsonl").read_text()
 
 
-def t_the_lane_settles_intake_when_it_acts():
+def tick_filing_intake(launch_result, expected_decision):
     with fixture():
         file()
         records = list_dispatch.filing_handoffs({ITEM: object()})
@@ -87,7 +87,7 @@ def t_the_lane_settles_intake_when_it_acts():
 
         def launch(iid, model, cap, brief, seat, mod, **kwargs):
             launches.append((iid, brief))
-            return 0, "", "test-intake"
+            return launch_result
 
         fx = {"facts": lambda _: facts, "account": lambda: (True, ""), "launch": launch,
               "reap_chore": lambda *_: [], "need": lambda *_: None}
@@ -99,10 +99,18 @@ def t_the_lane_settles_intake_when_it_acts():
             assert not launches
             assert len(handoff_record.inbox("list_dispatch")) == 1
             facts.pop("paused")
-            list_dispatch.tick(CFG, True, fx=fx, now=NOW + 1)
+            reading = list_dispatch.tick(CFG, True, fx=fx, now=NOW + 1)
         assert [iid for iid, _ in launches] == [ITEM], launches
         assert "rimflow shape" in launches[0][1], launches[0][1]
-        assert handoff_record.inbox("list_dispatch") == []
+        assert reading["items"][ITEM]["decision"] == expected_decision, reading["items"][ITEM]
+        return [record["key"] for record in handoff_record.inbox("list_dispatch")], records[ITEM]["key"]
+
+
+def t_the_lane_settles_intake_when_it_acts():
+    pending, _ = tick_filing_intake((0, "", "test-intake"), "launched")
+    assert pending == [], pending
+    pending, key = tick_filing_intake((1, "fixture launch failed", None), "launch_failed")
+    assert pending == [key], pending
     with fixture():
         file()
         cli("close", ITEM, "--no-code", "fixture already resolved")
