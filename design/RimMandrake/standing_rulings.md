@@ -3348,6 +3348,12 @@ What it rules:
 - **A gap is a written defect.** Where one provider cannot do a job yet, the component's boundary page names the
   missing part and its reason. The gap is repaired; it is not a design. A repair that is very large goes to the
   user as a question, with its cost.
+- **A reservation needs evidence, and it is written where it is enforced.** Some jobs may stay with one model or
+  harness. Each such reservation rests on evidence that the others do the job worse or cannot do it. The decision is
+  recorded exactly, in the guard that enforces it and on the component's boundary page: the job, the provider, the
+  evidence, the date. With no reservation, the job works on every provider. A judge is a possible case: it is not
+  known whether a calibration holds across models, and a calibration of every judge on every model may cost too
+  much. That is a valid reservation only when a measurement shows it.
 - **What stays.** The one Codex door, the Codex leave line, the account lines and the rule that a blind judge did not
   make the work are not changed by this ruling.
 

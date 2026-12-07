@@ -235,6 +235,7 @@ These rules apply in every session, whatever the work.
 - Build each pipeline component, interface, agent role and product so that a Claude Code run, a Codex (GPT) run or an agy (Gemini) run can do the job. The account plan picks the provider. The design does not.
 - Give each thing that a component takes from a run or hands to a run (a brief, a record, a transcript, a result) a form that all three harnesses read and write. A component that reads the files, environment variables or flags of one harness leaves the runs of the other two unchecked, or unable to start.
 - Where one provider cannot do a job yet, write the missing part and its reason on the component's boundary page. Treat it as a defect to repair, not as a design.
+- Reserve a job for one model or harness only on evidence that the others do it worse or cannot do it. Record the reservation in the guard that enforces it and on the component's boundary page: the job, the provider, the evidence, the date. A guard that refuses a provider with no such record is a defect.
 - Full text: `design/RimMandrake/standing_rulings.md` §Any provider can do any pipeline job.
 
 ### One Codex door
