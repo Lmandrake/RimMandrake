@@ -1,0 +1,6477 @@
+{
+  "script": "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_ONE_RUN_TWO.det\\src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py",
+  "started": 1796652159.675062,
+  "mode": "live",
+  "calls": [
+    {
+      "tool": "jawa/destroy_batch",
+      "args": {
+        "rects": "62,62,22,16",
+        "categories": "Building,Plant,Item,Filth"
+      },
+      "result": {
+        "success": true,
+        "message": "Destroyed 56 thing(s) across 352 cell(s).",
+        "cellsExamined": 352,
+        "outOfBounds": 0,
+        "destroyed": 56,
+        "pawnsSkipped": 0,
+        "undestroyableSkipped": 0,
+        "perCategory": {
+          "Filth": 27,
+          "Plant": 19,
+          "Item": 10
+        },
+        "samples": [
+          {
+            "x": 63,
+            "z": 62,
+            "def": "Filth_RubbleRock",
+            "category": "Filth"
+          },
+          {
+            "x": 63,
+            "z": 64,
+            "def": "Plant_Grass",
+            "category": "Plant"
+          },
+          {
+            "x": 63,
+            "z": 72,
+            "def": "Plant_Dandelion",
+            "category": "Plant"
+          },
+          {
+            "x": 64,
+            "z": 70,
+            "def": "Plant_Bush",
+            "category": "Plant"
+          },
+          {
+            "x": 65,
+            "z": 67,
+            "def": "Plant_Grass",
+            "category": "Plant"
+          },
+          {
+            "x": 66,
+            "z": 65,
+            "def": "Plant_PincushionCactus",
+            "category": "Plant"
+          },
+          {
+            "x": 66,
+            "z": 67,
+            "def": "Plant_Grass",
+            "category": "Plant"
+          },
+          {
+            "x": 66,
+            "z": 69,
+            "def": "Plant_Grass",
+            "category": "Plant"
+          }
+        ],
+        "readBack": {
+          "ok": true,
+          "tool": "jawa/destroy_batch",
+          "faults": [],
+          "frameOpen": 124995,
+          "frameReply": 124995,
+          "sameFrame": true,
+          "rows": 56,
+          "rowsWrong": 0,
+          "wrong": [],
+          "made": [
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12566",
+              "x": 63,
+              "z": 62,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass6348",
+              "x": 63,
+              "z": 64,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Dandelion3407",
+              "x": 63,
+              "z": 72,
+              "got": {
+                "def": "Plant_Dandelion",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Bush5479",
+              "x": 64,
+              "z": 70,
+              "got": {
+                "def": "Plant_Bush",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass4096",
+              "x": 65,
+              "z": 67,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_PincushionCactus8731",
+              "x": 66,
+              "z": 65,
+              "got": {
+                "def": "Plant_PincushionCactus",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass5366",
+              "x": 66,
+              "z": 67,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass4252",
+              "x": 66,
+              "z": 69,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass4448",
+              "x": 66,
+              "z": 71,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass6482",
+              "x": 67,
+              "z": 63,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass5406",
+              "x": 67,
+              "z": 65,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass9123",
+              "x": 67,
+              "z": 66,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass4079",
+              "x": 68,
+              "z": 62,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Bush6886",
+              "x": 68,
+              "z": 69,
+              "got": {
+                "def": "Plant_Bush",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass9487",
+              "x": 69,
+              "z": 67,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass6729",
+              "x": 69,
+              "z": 68,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Dandelion3970",
+              "x": 70,
+              "z": 71,
+              "got": {
+                "def": "Plant_Dandelion",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Dandelion7333",
+              "x": 71,
+              "z": 68,
+              "got": {
+                "def": "Plant_Dandelion",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass3283",
+              "x": 72,
+              "z": 67,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12800",
+              "x": 75,
+              "z": 72,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12799",
+              "x": 75,
+              "z": 74,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12795",
+              "x": 76,
+              "z": 72,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "ChunkMarble19002",
+              "x": 76,
+              "z": 73,
+              "got": {
+                "def": "ChunkMarble",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12801",
+              "x": 76,
+              "z": 73,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12794",
+              "x": 76,
+              "z": 74,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12798",
+              "x": 77,
+              "z": 72,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "ChunkMarble19003",
+              "x": 77,
+              "z": 73,
+              "got": {
+                "def": "ChunkMarble",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12796",
+              "x": 77,
+              "z": 73,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12789",
+              "x": 77,
+              "z": 74,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12645",
+              "x": 78,
+              "z": 64,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12647",
+              "x": 78,
+              "z": 65,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "ChunkMarble19004",
+              "x": 78,
+              "z": 73,
+              "got": {
+                "def": "ChunkMarble",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12790",
+              "x": 78,
+              "z": 73,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12793",
+              "x": 78,
+              "z": 74,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "ChunkMarble18696",
+              "x": 79,
+              "z": 64,
+              "got": {
+                "def": "ChunkMarble",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12654",
+              "x": 79,
+              "z": 65,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12656",
+              "x": 79,
+              "z": 66,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12788",
+              "x": 79,
+              "z": 74,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "ChunkMarble18697",
+              "x": 80,
+              "z": 64,
+              "got": {
+                "def": "ChunkMarble",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12651",
+              "x": 80,
+              "z": 64,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "ChunkMarble18720",
+              "x": 80,
+              "z": 65,
+              "got": {
+                "def": "ChunkMarble",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "ChunkMarble18748",
+              "x": 80,
+              "z": 66,
+              "got": {
+                "def": "ChunkMarble",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12661",
+              "x": 80,
+              "z": 66,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "ChunkMarble18783",
+              "x": 80,
+              "z": 67,
+              "got": {
+                "def": "ChunkMarble",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12649",
+              "x": 81,
+              "z": 63,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12650",
+              "x": 81,
+              "z": 65,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12655",
+              "x": 81,
+              "z": 66,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12660",
+              "x": 81,
+              "z": 67,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12807",
+              "x": 82,
+              "z": 75,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12805",
+              "x": 82,
+              "z": 76,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            }
+          ],
+          "leftBlocking": 0,
+          "leftKept": 0,
+          "left": [],
+          "digest": "633a687c12e47383"
+        },
+        "ticksGame": 2,
+        "operation": {
+          "OperationId": "op_1c0f2b59d95c4e2897ea13e56531441b",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 7
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2
+        }
+      }
+    },
+    {
+      "tool": "jawa/set_terrain_batch",
+      "args": {
+        "ops": "Soil:62,62,22,16;Sand:72,66,3,3"
+      },
+      "result": {
+        "success": true,
+        "message": "Applied 2/2 op(s): 330 cell(s) changed, 31 already correct.",
+        "layer": "top",
+        "opsRequested": 2,
+        "opsApplied": 2,
+        "cellsRequested": 361,
+        "cellsChanged": 330,
+        "cellsAlreadyCorrect": 31,
+        "cellsOutOfBounds": 0,
+        "cellsFailedVerify": 0,
+        "refreshed": true,
+        "cellsRefreshed": 321,
+        "errors": [],
+        "samples": [
+          {
+            "x": 62,
+            "z": 62,
+            "before": "Soil",
+            "after": "Soil",
+            "applied": true
+          },
+          {
+            "x": 62,
+            "z": 63,
+            "before": "Soil",
+            "after": "Soil",
+            "applied": true
+          },
+          {
+            "x": 62,
+            "z": 64,
+            "before": "Gravel",
+            "after": "Soil",
+            "applied": true
+          },
+          {
+            "x": 62,
+            "z": 65,
+            "before": "Gravel",
+            "after": "Soil",
+            "applied": true
+          },
+          {
+            "x": 62,
+            "z": 66,
+            "before": "Gravel",
+            "after": "Soil",
+            "applied": true
+          },
+          {
+            "x": 62,
+            "z": 67,
+            "before": "Gravel",
+            "after": "Soil",
+            "applied": true
+          },
+          {
+            "x": 62,
+            "z": 68,
+            "before": "Gravel",
+            "after": "Soil",
+            "applied": true
+          },
+          {
+            "x": 62,
+            "z": 69,
+            "before": "Gravel",
+            "after": "Soil",
+            "applied": true
+          }
+        ],
+        "mapSize": {
+          "x": 250,
+          "z": 250
+        },
+        "readBack": {
+          "ok": true,
+          "tool": "jawa/set_terrain_batch",
+          "faults": [],
+          "frameOpen": 124997,
+          "frameReply": 124997,
+          "sameFrame": true,
+          "rows": 361,
+          "rowsWrong": 0,
+          "wrong": [],
+          "made": [
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 62,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 63,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 64,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 65,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 66,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 67,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 68,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 69,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 70,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 71,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 72,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 73,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 74,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 75,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 76,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 77,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 62,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 63,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 64,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 65,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 66,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 67,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 68,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 69,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 70,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 71,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 72,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 73,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 74,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 75,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 76,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 77,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 62,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 63,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 64,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 65,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 66,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 67,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 68,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 69,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 70,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 71,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 72,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 73,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 74,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 75,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 76,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 77,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 65,
+              "z": 62,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 65,
+              "z": 63,
+              "got": {
+                "terrain": "Soil"
+              }
+            }
+          ],
+          "leftBlocking": 0,
+          "leftKept": 0,
+          "left": [],
+          "digest": "5710fc236447dc3d"
+        },
+        "ticksGame": 2,
+        "operation": {
+          "OperationId": "op_4b628b3c3c21455fa0502bbd0b9a58c2",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 15
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2
+        }
+      }
+    },
+    {
+      "tool": "jawa/set_roof_batch",
+      "args": {
+        "ops": "None:62,62,22,16"
+      },
+      "result": {
+        "success": true,
+        "message": "Roofed 0 cell(s) across 1 op(s).",
+        "opsRequested": 1,
+        "cellsChanged": 0,
+        "cellsFailedVerify": 0,
+        "cellsOutOfBounds": 0,
+        "perDef": {},
+        "errors": [],
+        "ticksGame": 2,
+        "operation": {
+          "OperationId": "op_bb79d04b69794130894cbbc4d47ab343",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 4
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2
+        }
+      }
+    },
+    {
+      "tool": "jawa/weather_set",
+      "args": {
+        "weather": "Clear",
+        "lockWeather": true
+      },
+      "result": {
+        "success": true,
+        "before": "Clear",
+        "after": "Clear",
+        "lockInForce": true,
+        "gamePaused": true,
+        "notes": [
+          "registered a PERMANENT GameCondition_ForceWeather - this is the only durable weather control"
+        ],
+        "ticksGame": 2,
+        "operation": {
+          "OperationId": "op_f7a1cadd3f204d21b874a58878d97074",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 5
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2
+        }
+      }
+    },
+    {
+      "tool": "jawa/static_call",
+      "args": [
+        "RimMandrake.FlowWorks.Designator_RM_DigControls",
+        "ProofControl",
+        "orders"
+      ],
+      "result": {
+        "success": true,
+        "method": "System.String ProofControl(System.String)",
+        "result": "ORDERS visible=Designator_RM_DigControls modes=5 depths=40 min=1 max=40",
+        "thingArgs": [],
+        "ticksGame": 4,
+        "operation": {
+          "OperationId": "op_6e6d84264d17464e8da51bab94f482b9",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 7
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 4
+        }
+      }
+    },
+    {
+      "tool": "jawa/static_call",
+      "args": [
+        "RimMandrake.FlowWorks.Designator_RM_DigControls",
+        "ProofControl",
+        "preview;DigToDepth;2;66,66,2,2"
+      ],
+      "result": {
+        "success": true,
+        "method": "System.String ProofControl(System.String)",
+        "result": "PREVIEW accepted=4 refused=0 designated=0 notches=8 work=153600 hours=36.141 firstRefusal=- desRefusal=-",
+        "thingArgs": [],
+        "ticksGame": 4,
+        "operation": {
+          "OperationId": "op_346e79a9767f48a2a6712f6a6c76e112",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 7
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 4
+        }
+      }
+    },
+    {
+      "tool": "jawa/static_call",
+      "args": [
+        "RimMandrake.FlowWorks.Designator_RM_DigControls",
+        "ProofControl",
+        "order;DigToDepth;2;66,66,2,2"
+      ],
+      "result": {
+        "success": true,
+        "method": "System.String ProofControl(System.String)",
+        "result": "ORDER accepted=4 refused=0 designated=4 notches=8 work=153600 hours=36.141 firstRefusal=- desRefusal=-",
+        "thingArgs": [],
+        "ticksGame": 4,
+        "operation": {
+          "OperationId": "op_a8ad64fd4f9140b88dbaef7bd57c35ca",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 5
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 4
+        }
+      }
+    },
+    {
+      "tool": "jawa/static_call",
+      "args": [
+        "RimMandrake.FlowWorks.Designator_RM_DigControls",
+        "ProofControl",
+        "order;DigStep;1;72,66,3,3"
+      ],
+      "result": {
+        "success": true,
+        "method": "System.String ProofControl(System.String)",
+        "result": "ORDER accepted=0 refused=9 designated=0 notches=0 work=0 hours=0 firstRefusal=Sand_and_mud_slide_back_in:_they_cannot_be_dug. desRefusal=Sand_and_mud_slide_back_in:_they_cannot_be_dug.",
+        "thingArgs": [],
+        "ticksGame": 4,
+        "operation": {
+          "OperationId": "op_68716ac1f0c64d7e818cee7c1117c3da",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 6
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 4
+        }
+      }
+    },
+    {
+      "tool": "jawa/spawn_pawn",
+      "args": {
+        "kindDef": "Colonist",
+        "x": 66,
+        "z": 70,
+        "faction": "player",
+        "count": 1,
+        "xenotype": "Baseliner"
+      },
+      "result": {
+        "success": true,
+        "message": "Spawned 1/1 Colonist in faction PlayerColony as Baseliner.",
+        "spawnedCount": 1,
+        "failedCount": 0,
+        "substitutedCount": 0,
+        "xenotypeRequested": "Baseliner",
+        "pawns": [
+          {
+            "ok": true,
+            "id": "Human21169",
+            "name": "Mie",
+            "kindRequested": "Colonist",
+            "kindActual": "Colonist",
+            "kindSubstituted": false,
+            "faction": "PlayerColony",
+            "hostile": false,
+            "x": 66,
+            "z": 70,
+            "spawned": true,
+            "xenotype": "Baseliner",
+            "xenotypeRequested": "Baseliner",
+            "xenotypeApplied": true
+          }
+        ],
+        "readBack": {
+          "ok": true,
+          "tool": "jawa/spawn_pawn",
+          "faults": [],
+          "frameOpen": 125036,
+          "frameReply": 125036,
+          "sameFrame": true,
+          "rows": 1,
+          "rowsWrong": 0,
+          "wrong": [],
+          "made": [
+            {
+              "op": "pawn",
+              "id": "Human21169",
+              "x": 66,
+              "z": 70,
+              "got": {
+                "cell": "66,70",
+                "faction": "PlayerColony",
+                "kind": "Colonist",
+                "spawned": "True",
+                "xenotype": "Baseliner"
+              }
+            }
+          ],
+          "leftBlocking": 0,
+          "leftKept": 0,
+          "left": [],
+          "digest": "ef08fed8c6f8c4f7"
+        },
+        "ticksGame": 4,
+        "operation": {
+          "OperationId": "op_a72d926a953b423382b1003f6cd8e9d4",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 8
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 4
+        }
+      }
+    },
+    {
+      "tool": "jawa/spawn_batch",
+      "args": {
+        "ops": "RM_Shovel:66,71,1",
+        "stuff": "Steel"
+      },
+      "result": {
+        "success": true,
+        "message": "Placed 1 thing(s) of 1 requested across 1 of 1 op(s).",
+        "opsRequested": 1,
+        "spawned": 1,
+        "failed": 0,
+        "thingsRequested": 1,
+        "thingsPlaced": 1,
+        "thingsShort": 0,
+        "stacksOverLimit": 0,
+        "cellsOutOfBounds": 0,
+        "perDef": {
+          "RM_Shovel": 1
+        },
+        "errors": [],
+        "ticksGame": 4,
+        "operation": {
+          "OperationId": "op_8e8782526d0644cb9829dc53520476cc",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 5
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 4
+        }
+      }
+    },
+    {
+      "tool": "jawa/set_work_priority",
+      "args": {
+        "pawnId": "Human21169",
+        "workType": "Mining",
+        "priority": 1
+      },
+      "result": {
+        "success": true,
+        "requested": 1,
+        "readBack": 3,
+        "stageReadBack": {
+          "ok": true,
+          "tool": "jawa/set_work_priority",
+          "faults": [],
+          "frameOpen": 125038,
+          "frameReply": 125038,
+          "sameFrame": true,
+          "rows": 1,
+          "rowsWrong": 0,
+          "wrong": [],
+          "made": [
+            {
+              "op": "work_priority",
+              "id": "Human21169",
+              "x": 66,
+              "z": 70,
+              "got": {
+                "effectivePriority": "3",
+                "manualPrioritiesOn": "False",
+                "priority": "1"
+              }
+            }
+          ],
+          "leftBlocking": 0,
+          "leftKept": 0,
+          "left": [],
+          "digest": "ff5988bef1e82b7c"
+        },
+        "manualPrioritiesOn": false,
+        "note": "useWorkPriorities is OFF: GetPriority returns 3 for any active work type. See stageReadBack for the stored priority.",
+        "operation": {
+          "OperationId": "op_c27a34a4a6ac49879e0f3db6e5ce8f26",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 7
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 4
+        }
+      }
+    },
+    {
+      "tool": "jawa/set_pawn_skill",
+      "args": {
+        "pawn": "Human21169",
+        "skill": "Mining",
+        "level": 8
+      },
+      "result": {
+        "success": true,
+        "skill": "Mining",
+        "before": {
+          "levelRaw": 4,
+          "levelEffective": 4,
+          "passion": "Minor",
+          "xp": 0.0,
+          "disabled": false
+        },
+        "after": {
+          "levelRaw": 8,
+          "levelEffective": 8,
+          "passion": "Minor",
+          "xp": 0.0
+        },
+        "readBack": {
+          "ok": true,
+          "tool": "jawa/set_pawn_skill",
+          "faults": [],
+          "frameOpen": 125040,
+          "frameReply": 125040,
+          "sameFrame": true,
+          "rows": 1,
+          "rowsWrong": 0,
+          "wrong": [],
+          "made": [
+            {
+              "op": "skill",
+              "id": "Human21169",
+              "x": 66,
+              "z": 70,
+              "got": {
+                "levelEffective": "8",
+                "levelRaw": "8",
+                "passion": "Minor",
+                "skill": "Mining",
+                "xp": "0"
+              }
+            }
+          ],
+          "leftBlocking": 0,
+          "leftKept": 0,
+          "left": [],
+          "digest": "304f8c32ec266858"
+        },
+        "wroteLevel": 8,
+        "readBackMatches": true,
+        "note": "levelEffective includes aptitudes; levelRaw is what was written. Compare against levelRaw.",
+        "ticksGame": 4,
+        "operation": {
+          "OperationId": "op_f8fd9bec5782425ca092f061ea066868",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 14
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 4
+        }
+      }
+    },
+    {
+      "tool": "jawa/static_call",
+      "args": [
+        "RimMandrake.FlowWorks.Designator_RM_DigControls",
+        "ProofControl",
+        "order;DigStep;1;67,70,1,1"
+      ],
+      "result": {
+        "success": true,
+        "method": "System.String ProofControl(System.String)",
+        "result": "ORDER accepted=1 refused=0 designated=1 notches=1 work=12800 hours=3.012 firstRefusal=- desRefusal=-",
+        "thingArgs": [],
+        "ticksGame": 4,
+        "operation": {
+          "OperationId": "op_c8bd6a0b339845cbac55b4f8602f5a1f",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 4
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 4
+        }
+      }
+    },
+    {
+      "tool": "jawa/list_pawns",
+      "args": {
+        "faction": "player"
+      },
+      "result": {
+        "success": true,
+        "message": "4 pawn(s).",
+        "pawns": [
+          {
+            "id": "Human475",
+            "name": "Rowan",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 124,
+            "z": 119,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human478",
+            "name": "Ellison",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 119,
+            "z": 111,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human483",
+            "name": "Shiki",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 119,
+            "z": 110,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human21169",
+            "name": "Mie",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 66,
+            "z": 70,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          }
+        ],
+        "returned": 4,
+        "truncated": 0,
+        "totalOnMap": 4,
+        "ticksGame": 4,
+        "operation": {
+          "OperationId": "op_f994358d4f55478fb7306a565fe600a7",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 15
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 4
+        }
+      }
+    },
+    {
+      "tool": "jawa/flowworks_excavation_rect",
+      "args": {
+        "x": 67,
+        "z": 70,
+        "w": 1,
+        "h": 1
+      },
+      "result": {
+        "success": true,
+        "mapId": 0,
+        "rect": {
+          "x": 67,
+          "z": 70,
+          "w": 1,
+          "h": 1
+        },
+        "cellCount": 1,
+        "cellsScanned": 1,
+        "rows": [
+          {
+            "x": 67,
+            "z": 70,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          }
+        ],
+        "sumDl": 0,
+        "excavatedInRect": 0,
+        "sourceInRect": 0,
+        "sinkInRect": 0,
+        "getterDisagreements": 0,
+        "excavatedCellCount": 0,
+        "sinkTransferredTotal": 0.0,
+        "overflowDestroyedTotal": 0.0,
+        "ticksGame": 504,
+        "operation": {
+          "OperationId": "op_dee745fc7bea4db0a97b7bfb533d0f47",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 13
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 504
+        }
+      }
+    },
+    {
+      "tool": "jawa/list_pawns",
+      "args": {
+        "faction": "player"
+      },
+      "result": {
+        "success": true,
+        "message": "4 pawn(s).",
+        "pawns": [
+          {
+            "id": "Human475",
+            "name": "Rowan",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 117,
+            "z": 112,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human478",
+            "name": "Ellison",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 125,
+            "z": 113,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human483",
+            "name": "Shiki",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 122,
+            "z": 115,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human21169",
+            "name": "Mie",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 66,
+            "z": 71,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          }
+        ],
+        "returned": 4,
+        "truncated": 0,
+        "totalOnMap": 4,
+        "ticksGame": 504,
+        "operation": {
+          "OperationId": "op_917e79d404bb45ea99973d6eaae084fd",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 13
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 504
+        }
+      }
+    },
+    {
+      "tool": "jawa/flowworks_excavation_rect",
+      "args": {
+        "x": 67,
+        "z": 70,
+        "w": 1,
+        "h": 1
+      },
+      "result": {
+        "success": true,
+        "mapId": 0,
+        "rect": {
+          "x": 67,
+          "z": 70,
+          "w": 1,
+          "h": 1
+        },
+        "cellCount": 1,
+        "cellsScanned": 1,
+        "rows": [
+          {
+            "x": 67,
+            "z": 70,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          }
+        ],
+        "sumDl": 0,
+        "excavatedInRect": 0,
+        "sourceInRect": 0,
+        "sinkInRect": 0,
+        "getterDisagreements": 0,
+        "excavatedCellCount": 0,
+        "sinkTransferredTotal": 0.0,
+        "overflowDestroyedTotal": 0.0,
+        "ticksGame": 1004,
+        "operation": {
+          "OperationId": "op_f6ce515fa2a24e069b9d1ccb3c4f4665",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 13
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 1004
+        }
+      }
+    },
+    {
+      "tool": "jawa/list_pawns",
+      "args": {
+        "faction": "player"
+      },
+      "result": {
+        "success": true,
+        "message": "4 pawn(s).",
+        "pawns": [
+          {
+            "id": "Human475",
+            "name": "Rowan",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 120,
+            "z": 108,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human478",
+            "name": "Ellison",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 117,
+            "z": 108,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human483",
+            "name": "Shiki",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 116,
+            "z": 118,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human21169",
+            "name": "Mie",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 66,
+            "z": 71,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          }
+        ],
+        "returned": 4,
+        "truncated": 0,
+        "totalOnMap": 4,
+        "ticksGame": 1004,
+        "operation": {
+          "OperationId": "op_952b328900f54f568ef8822147636704",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 14
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 1004
+        }
+      }
+    },
+    {
+      "tool": "jawa/flowworks_excavation_rect",
+      "args": {
+        "x": 67,
+        "z": 70,
+        "w": 1,
+        "h": 1
+      },
+      "result": {
+        "success": true,
+        "mapId": 0,
+        "rect": {
+          "x": 67,
+          "z": 70,
+          "w": 1,
+          "h": 1
+        },
+        "cellCount": 1,
+        "cellsScanned": 1,
+        "rows": [
+          {
+            "x": 67,
+            "z": 70,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          }
+        ],
+        "sumDl": 0,
+        "excavatedInRect": 0,
+        "sourceInRect": 0,
+        "sinkInRect": 0,
+        "getterDisagreements": 0,
+        "excavatedCellCount": 0,
+        "sinkTransferredTotal": 0.0,
+        "overflowDestroyedTotal": 0.0,
+        "ticksGame": 1504,
+        "operation": {
+          "OperationId": "op_647ab0cd1967448abb5d2d10100d3eb1",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 12
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 1504
+        }
+      }
+    },
+    {
+      "tool": "jawa/list_pawns",
+      "args": {
+        "faction": "player"
+      },
+      "result": {
+        "success": true,
+        "message": "4 pawn(s).",
+        "pawns": [
+          {
+            "id": "Human475",
+            "name": "Rowan",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 123,
+            "z": 109,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human478",
+            "name": "Ellison",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 107,
+            "z": 108,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human483",
+            "name": "Shiki",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 116,
+            "z": 110,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human21169",
+            "name": "Mie",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 66,
+            "z": 71,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          }
+        ],
+        "returned": 4,
+        "truncated": 0,
+        "totalOnMap": 4,
+        "ticksGame": 1504,
+        "operation": {
+          "OperationId": "op_d53b1f98de02404494d7767f44b53808",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 12
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 1504
+        }
+      }
+    },
+    {
+      "tool": "jawa/flowworks_excavation_rect",
+      "args": {
+        "x": 67,
+        "z": 70,
+        "w": 1,
+        "h": 1
+      },
+      "result": {
+        "success": true,
+        "mapId": 0,
+        "rect": {
+          "x": 67,
+          "z": 70,
+          "w": 1,
+          "h": 1
+        },
+        "cellCount": 1,
+        "cellsScanned": 1,
+        "rows": [
+          {
+            "x": 67,
+            "z": 70,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          }
+        ],
+        "sumDl": 0,
+        "excavatedInRect": 0,
+        "sourceInRect": 0,
+        "sinkInRect": 0,
+        "getterDisagreements": 0,
+        "excavatedCellCount": 0,
+        "sinkTransferredTotal": 0.0,
+        "overflowDestroyedTotal": 0.0,
+        "ticksGame": 2004,
+        "operation": {
+          "OperationId": "op_14662b4ed79c4a3c9493337eba2b9b3d",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 14
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2004
+        }
+      }
+    },
+    {
+      "tool": "jawa/list_pawns",
+      "args": {
+        "faction": "player"
+      },
+      "result": {
+        "success": true,
+        "message": "4 pawn(s).",
+        "pawns": [
+          {
+            "id": "Human475",
+            "name": "Rowan",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 123,
+            "z": 110,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human478",
+            "name": "Ellison",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 98,
+            "z": 101,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human483",
+            "name": "Shiki",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 116,
+            "z": 105,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human21169",
+            "name": "Mie",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 66,
+            "z": 71,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          }
+        ],
+        "returned": 4,
+        "truncated": 0,
+        "totalOnMap": 4,
+        "ticksGame": 2004,
+        "operation": {
+          "OperationId": "op_0f0a00e8761240fa853499c0f639ef2a",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 15
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2004
+        }
+      }
+    },
+    {
+      "tool": "jawa/flowworks_excavation_rect",
+      "args": {
+        "x": 67,
+        "z": 70,
+        "w": 1,
+        "h": 1
+      },
+      "result": {
+        "success": true,
+        "mapId": 0,
+        "rect": {
+          "x": 67,
+          "z": 70,
+          "w": 1,
+          "h": 1
+        },
+        "cellCount": 1,
+        "cellsScanned": 1,
+        "rows": [
+          {
+            "x": 67,
+            "z": 70,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          }
+        ],
+        "sumDl": 0,
+        "excavatedInRect": 0,
+        "sourceInRect": 0,
+        "sinkInRect": 0,
+        "getterDisagreements": 0,
+        "excavatedCellCount": 0,
+        "sinkTransferredTotal": 0.0,
+        "overflowDestroyedTotal": 0.0,
+        "ticksGame": 2504,
+        "operation": {
+          "OperationId": "op_9fc07850d6e5447690e8308e4ba49427",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 13
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2504
+        }
+      }
+    },
+    {
+      "tool": "jawa/list_pawns",
+      "args": {
+        "faction": "player"
+      },
+      "result": {
+        "success": true,
+        "message": "4 pawn(s).",
+        "pawns": [
+          {
+            "id": "Human475",
+            "name": "Rowan",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 120,
+            "z": 100,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human478",
+            "name": "Ellison",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 89,
+            "z": 92,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human483",
+            "name": "Shiki",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 106,
+            "z": 97,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human21169",
+            "name": "Mie",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 66,
+            "z": 71,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          }
+        ],
+        "returned": 4,
+        "truncated": 0,
+        "totalOnMap": 4,
+        "ticksGame": 2504,
+        "operation": {
+          "OperationId": "op_084b284570e64faaa5632513a15d64b9",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 15
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2504
+        }
+      }
+    },
+    {
+      "tool": "jawa/flowworks_excavation_rect",
+      "args": {
+        "x": 67,
+        "z": 70,
+        "w": 1,
+        "h": 1
+      },
+      "result": {
+        "success": true,
+        "mapId": 0,
+        "rect": {
+          "x": 67,
+          "z": 70,
+          "w": 1,
+          "h": 1
+        },
+        "cellCount": 1,
+        "cellsScanned": 1,
+        "rows": [
+          {
+            "x": 67,
+            "z": 70,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          }
+        ],
+        "sumDl": 0,
+        "excavatedInRect": 0,
+        "sourceInRect": 0,
+        "sinkInRect": 0,
+        "getterDisagreements": 0,
+        "excavatedCellCount": 0,
+        "sinkTransferredTotal": 0.0,
+        "overflowDestroyedTotal": 0.0,
+        "ticksGame": 3004,
+        "operation": {
+          "OperationId": "op_e889019f215441e48454adbff5c3234a",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 13
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 3004
+        }
+      }
+    },
+    {
+      "tool": "jawa/list_pawns",
+      "args": {
+        "faction": "player"
+      },
+      "result": {
+        "success": true,
+        "message": "4 pawn(s).",
+        "pawns": [
+          {
+            "id": "Human475",
+            "name": "Rowan",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 115,
+            "z": 100,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human478",
+            "name": "Ellison",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 80,
+            "z": 83,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human483",
+            "name": "Shiki",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 96,
+            "z": 94,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human21169",
+            "name": "Mie",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 66,
+            "z": 71,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          }
+        ],
+        "returned": 4,
+        "truncated": 0,
+        "totalOnMap": 4,
+        "ticksGame": 3004,
+        "operation": {
+          "OperationId": "op_adfe20daae724b4ca1904c5a8298c932",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 10
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 3004
+        }
+      }
+    },
+    {
+      "tool": "jawa/flowworks_excavation_rect",
+      "args": {
+        "x": 67,
+        "z": 70,
+        "w": 1,
+        "h": 1
+      },
+      "result": {
+        "success": true,
+        "mapId": 0,
+        "rect": {
+          "x": 67,
+          "z": 70,
+          "w": 1,
+          "h": 1
+        },
+        "cellCount": 1,
+        "cellsScanned": 1,
+        "rows": [
+          {
+            "x": 67,
+            "z": 70,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          }
+        ],
+        "sumDl": 0,
+        "excavatedInRect": 0,
+        "sourceInRect": 0,
+        "sinkInRect": 0,
+        "getterDisagreements": 0,
+        "excavatedCellCount": 0,
+        "sinkTransferredTotal": 0.0,
+        "overflowDestroyedTotal": 0.0,
+        "ticksGame": 3504,
+        "operation": {
+          "OperationId": "op_66985542fbf747598c82bdfee68e4cdb",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 14
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 3504
+        }
+      }
+    },
+    {
+      "tool": "jawa/list_pawns",
+      "args": {
+        "faction": "player"
+      },
+      "result": {
+        "success": true,
+        "message": "4 pawn(s).",
+        "pawns": [
+          {
+            "id": "Human475",
+            "name": "Rowan",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 107,
+            "z": 101,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human478",
+            "name": "Ellison",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 72,
+            "z": 75,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human483",
+            "name": "Shiki",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 86,
+            "z": 88,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human21169",
+            "name": "Mie",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 66,
+            "z": 71,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          }
+        ],
+        "returned": 4,
+        "truncated": 0,
+        "totalOnMap": 4,
+        "ticksGame": 3504,
+        "operation": {
+          "OperationId": "op_c85f36b69c5b493499cd8d9ccad53b9a",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 15
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 3504
+        }
+      }
+    },
+    {
+      "tool": "jawa/flowworks_excavation_rect",
+      "args": {
+        "x": 67,
+        "z": 70,
+        "w": 1,
+        "h": 1
+      },
+      "result": {
+        "success": true,
+        "mapId": 0,
+        "rect": {
+          "x": 67,
+          "z": 70,
+          "w": 1,
+          "h": 1
+        },
+        "cellCount": 1,
+        "cellsScanned": 1,
+        "rows": [
+          {
+            "x": 67,
+            "z": 70,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          }
+        ],
+        "sumDl": 0,
+        "excavatedInRect": 0,
+        "sourceInRect": 0,
+        "sinkInRect": 0,
+        "getterDisagreements": 0,
+        "excavatedCellCount": 0,
+        "sinkTransferredTotal": 0.0,
+        "overflowDestroyedTotal": 0.0,
+        "ticksGame": 4004,
+        "operation": {
+          "OperationId": "op_5bc60a9db89f44c69700f684165f6972",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 14
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 4004
+        }
+      }
+    },
+    {
+      "tool": "jawa/list_pawns",
+      "args": {
+        "faction": "player"
+      },
+      "result": {
+        "success": true,
+        "message": "4 pawn(s).",
+        "pawns": [
+          {
+            "id": "Human475",
+            "name": "Rowan",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 98,
+            "z": 98,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human478",
+            "name": "Ellison",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 65,
+            "z": 74,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human483",
+            "name": "Shiki",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 76,
+            "z": 78,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human21169",
+            "name": "Mie",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 66,
+            "z": 71,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          }
+        ],
+        "returned": 4,
+        "truncated": 0,
+        "totalOnMap": 4,
+        "ticksGame": 4004,
+        "operation": {
+          "OperationId": "op_008f1e63646a4155aa262ca534dac2c5",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 15
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 4004
+        }
+      }
+    },
+    {
+      "tool": "jawa/flowworks_excavation_rect",
+      "args": {
+        "x": 67,
+        "z": 70,
+        "w": 1,
+        "h": 1
+      },
+      "result": {
+        "success": true,
+        "mapId": 0,
+        "rect": {
+          "x": 67,
+          "z": 70,
+          "w": 1,
+          "h": 1
+        },
+        "cellCount": 1,
+        "cellsScanned": 1,
+        "rows": [
+          {
+            "x": 67,
+            "z": 70,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          }
+        ],
+        "sumDl": 0,
+        "excavatedInRect": 0,
+        "sourceInRect": 0,
+        "sinkInRect": 0,
+        "getterDisagreements": 0,
+        "excavatedCellCount": 0,
+        "sinkTransferredTotal": 0.0,
+        "overflowDestroyedTotal": 0.0,
+        "ticksGame": 4504,
+        "operation": {
+          "OperationId": "op_bcf3339243fd43d78147c66d11a4a69f",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 14
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 4504
+        }
+      }
+    },
+    {
+      "tool": "jawa/list_pawns",
+      "args": {
+        "faction": "player"
+      },
+      "result": {
+        "success": true,
+        "message": "4 pawn(s).",
+        "pawns": [
+          {
+            "id": "Human475",
+            "name": "Rowan",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 88,
+            "z": 89,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human478",
+            "name": "Ellison",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 65,
+            "z": 75,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human483",
+            "name": "Shiki",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 68,
+            "z": 70,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human21169",
+            "name": "Mie",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 66,
+            "z": 71,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          }
+        ],
+        "returned": 4,
+        "truncated": 0,
+        "totalOnMap": 4,
+        "ticksGame": 4504,
+        "operation": {
+          "OperationId": "op_bc6d54c839a74ab7b1634a7ce44990eb",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 15
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 4504
+        }
+      }
+    },
+    {
+      "tool": "jawa/flowworks_excavation_rect",
+      "args": {
+        "x": 67,
+        "z": 70,
+        "w": 1,
+        "h": 1
+      },
+      "result": {
+        "success": true,
+        "mapId": 0,
+        "rect": {
+          "x": 67,
+          "z": 70,
+          "w": 1,
+          "h": 1
+        },
+        "cellCount": 1,
+        "cellsScanned": 1,
+        "rows": [
+          {
+            "x": 67,
+            "z": 70,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          }
+        ],
+        "sumDl": 0,
+        "excavatedInRect": 0,
+        "sourceInRect": 0,
+        "sinkInRect": 0,
+        "getterDisagreements": 0,
+        "excavatedCellCount": 0,
+        "sinkTransferredTotal": 0.0,
+        "overflowDestroyedTotal": 0.0,
+        "ticksGame": 5004,
+        "operation": {
+          "OperationId": "op_ac4f7e6828264b51be5bdb5a09428eda",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 13
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 5004
+        }
+      }
+    },
+    {
+      "tool": "jawa/list_pawns",
+      "args": {
+        "faction": "player"
+      },
+      "result": {
+        "success": true,
+        "message": "4 pawn(s).",
+        "pawns": [
+          {
+            "id": "Human475",
+            "name": "Rowan",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 85,
+            "z": 87,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human478",
+            "name": "Ellison",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 67,
+            "z": 76,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human483",
+            "name": "Shiki",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 64,
+            "z": 67,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human21169",
+            "name": "Mie",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 66,
+            "z": 71,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          }
+        ],
+        "returned": 4,
+        "truncated": 0,
+        "totalOnMap": 4,
+        "ticksGame": 5004,
+        "operation": {
+          "OperationId": "op_76593c5b79f54a8581db8e3b15fadd7a",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 15
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 5004
+        }
+      }
+    },
+    {
+      "tool": "jawa/flowworks_excavation_rect",
+      "args": {
+        "x": 67,
+        "z": 70,
+        "w": 1,
+        "h": 1
+      },
+      "result": {
+        "success": true,
+        "mapId": 0,
+        "rect": {
+          "x": 67,
+          "z": 70,
+          "w": 1,
+          "h": 1
+        },
+        "cellCount": 1,
+        "cellsScanned": 1,
+        "rows": [
+          {
+            "x": 67,
+            "z": 70,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          }
+        ],
+        "sumDl": 0,
+        "excavatedInRect": 0,
+        "sourceInRect": 0,
+        "sinkInRect": 0,
+        "getterDisagreements": 0,
+        "excavatedCellCount": 0,
+        "sinkTransferredTotal": 0.0,
+        "overflowDestroyedTotal": 0.0,
+        "ticksGame": 5504,
+        "operation": {
+          "OperationId": "op_aafbf0a55434404dbf0237b133b61b84",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 14
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 5504
+        }
+      }
+    },
+    {
+      "tool": "jawa/list_pawns",
+      "args": {
+        "faction": "player"
+      },
+      "result": {
+        "success": true,
+        "message": "4 pawn(s).",
+        "pawns": [
+          {
+            "id": "Human475",
+            "name": "Rowan",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 75,
+            "z": 86,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human478",
+            "name": "Ellison",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 60,
+            "z": 69,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human483",
+            "name": "Shiki",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 62,
+            "z": 71,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human21169",
+            "name": "Mie",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 66,
+            "z": 71,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          }
+        ],
+        "returned": 4,
+        "truncated": 0,
+        "totalOnMap": 4,
+        "ticksGame": 5504,
+        "operation": {
+          "OperationId": "op_70d7fbaefadb42b785fd61382eb8f84e",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 15
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 5504
+        }
+      }
+    },
+    {
+      "tool": "jawa/flowworks_excavation_rect",
+      "args": {
+        "x": 67,
+        "z": 70,
+        "w": 1,
+        "h": 1
+      },
+      "result": {
+        "success": true,
+        "mapId": 0,
+        "rect": {
+          "x": 67,
+          "z": 70,
+          "w": 1,
+          "h": 1
+        },
+        "cellCount": 1,
+        "cellsScanned": 1,
+        "rows": [
+          {
+            "x": 67,
+            "z": 70,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          }
+        ],
+        "sumDl": 0,
+        "excavatedInRect": 0,
+        "sourceInRect": 0,
+        "sinkInRect": 0,
+        "getterDisagreements": 0,
+        "excavatedCellCount": 0,
+        "sinkTransferredTotal": 0.0,
+        "overflowDestroyedTotal": 0.0,
+        "ticksGame": 6004,
+        "operation": {
+          "OperationId": "op_0f5679cbc7f64575a4df945ab864842b",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 13
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 6004
+        }
+      }
+    },
+    {
+      "tool": "jawa/list_pawns",
+      "args": {
+        "faction": "player"
+      },
+      "result": {
+        "success": true,
+        "message": "4 pawn(s).",
+        "pawns": [
+          {
+            "id": "Human475",
+            "name": "Rowan",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 65,
+            "z": 77,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human478",
+            "name": "Ellison",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 63,
+            "z": 74,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human483",
+            "name": "Shiki",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 64,
+            "z": 73,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human21169",
+            "name": "Mie",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 66,
+            "z": 71,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          }
+        ],
+        "returned": 4,
+        "truncated": 0,
+        "totalOnMap": 4,
+        "ticksGame": 6004,
+        "operation": {
+          "OperationId": "op_d73f8177b7f2415c8f95b9b5d0ac91b6",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 15
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 6004
+        }
+      }
+    },
+    {
+      "tool": "jawa/flowworks_excavation_rect",
+      "args": {
+        "x": 67,
+        "z": 70,
+        "w": 1,
+        "h": 1
+      },
+      "result": {
+        "success": true,
+        "mapId": 0,
+        "rect": {
+          "x": 67,
+          "z": 70,
+          "w": 1,
+          "h": 1
+        },
+        "cellCount": 1,
+        "cellsScanned": 1,
+        "rows": [
+          {
+            "x": 67,
+            "z": 70,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          }
+        ],
+        "sumDl": 0,
+        "excavatedInRect": 0,
+        "sourceInRect": 0,
+        "sinkInRect": 0,
+        "getterDisagreements": 0,
+        "excavatedCellCount": 0,
+        "sinkTransferredTotal": 0.0,
+        "overflowDestroyedTotal": 0.0,
+        "ticksGame": 6504,
+        "operation": {
+          "OperationId": "op_b1cef7b676624cce8af1a03c568d4cff",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 13
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 6504
+        }
+      }
+    },
+    {
+      "tool": "jawa/list_pawns",
+      "args": {
+        "faction": "player"
+      },
+      "result": {
+        "success": true,
+        "message": "4 pawn(s).",
+        "pawns": [
+          {
+            "id": "Human475",
+            "name": "Rowan",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 62,
+            "z": 73,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human478",
+            "name": "Ellison",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 59,
+            "z": 78,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human483",
+            "name": "Shiki",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 68,
+            "z": 73,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human21169",
+            "name": "Mie",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 66,
+            "z": 71,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          }
+        ],
+        "returned": 4,
+        "truncated": 0,
+        "totalOnMap": 4,
+        "ticksGame": 6504,
+        "operation": {
+          "OperationId": "op_a85a89fe4baa494d8c7082380f3adc12",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 14
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 6504
+        }
+      }
+    },
+    {
+      "tool": "jawa/flowworks_excavation_rect",
+      "args": {
+        "x": 67,
+        "z": 70,
+        "w": 1,
+        "h": 1
+      },
+      "result": {
+        "success": true,
+        "mapId": 0,
+        "rect": {
+          "x": 67,
+          "z": 70,
+          "w": 1,
+          "h": 1
+        },
+        "cellCount": 1,
+        "cellsScanned": 1,
+        "rows": [
+          {
+            "x": 67,
+            "z": 70,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          }
+        ],
+        "sumDl": 0,
+        "excavatedInRect": 0,
+        "sourceInRect": 0,
+        "sinkInRect": 0,
+        "getterDisagreements": 0,
+        "excavatedCellCount": 0,
+        "sinkTransferredTotal": 0.0,
+        "overflowDestroyedTotal": 0.0,
+        "ticksGame": 7004,
+        "operation": {
+          "OperationId": "op_01c7d5f18aa14a7ea62afcacd8f99113",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 14
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 7004
+        }
+      }
+    },
+    {
+      "tool": "jawa/list_pawns",
+      "args": {
+        "faction": "player"
+      },
+      "result": {
+        "success": true,
+        "message": "4 pawn(s).",
+        "pawns": [
+          {
+            "id": "Human475",
+            "name": "Rowan",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 60,
+            "z": 72,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human478",
+            "name": "Ellison",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 61,
+            "z": 74,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human483",
+            "name": "Shiki",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 66,
+            "z": 77,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human21169",
+            "name": "Mie",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 66,
+            "z": 71,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          }
+        ],
+        "returned": 4,
+        "truncated": 0,
+        "totalOnMap": 4,
+        "ticksGame": 7004,
+        "operation": {
+          "OperationId": "op_47933af5c9d64ecdbfda97f79a15c623",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 15
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 7004
+        }
+      }
+    },
+    {
+      "tool": "jawa/flowworks_excavation_rect",
+      "args": {
+        "x": 67,
+        "z": 70,
+        "w": 1,
+        "h": 1
+      },
+      "result": {
+        "success": true,
+        "mapId": 0,
+        "rect": {
+          "x": 67,
+          "z": 70,
+          "w": 1,
+          "h": 1
+        },
+        "cellCount": 1,
+        "cellsScanned": 1,
+        "rows": [
+          {
+            "x": 67,
+            "z": 70,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          }
+        ],
+        "sumDl": 0,
+        "excavatedInRect": 0,
+        "sourceInRect": 0,
+        "sinkInRect": 0,
+        "getterDisagreements": 0,
+        "excavatedCellCount": 0,
+        "sinkTransferredTotal": 0.0,
+        "overflowDestroyedTotal": 0.0,
+        "ticksGame": 7504,
+        "operation": {
+          "OperationId": "op_696d3b3344a14438aaa09188ef9209b4",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 14
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 7504
+        }
+      }
+    },
+    {
+      "tool": "jawa/list_pawns",
+      "args": {
+        "faction": "player"
+      },
+      "result": {
+        "success": true,
+        "message": "4 pawn(s).",
+        "pawns": [
+          {
+            "id": "Human475",
+            "name": "Rowan",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 58,
+            "z": 76,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human478",
+            "name": "Ellison",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 60,
+            "z": 70,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human483",
+            "name": "Shiki",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 67,
+            "z": 73,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human21169",
+            "name": "Mie",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 66,
+            "z": 71,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          }
+        ],
+        "returned": 4,
+        "truncated": 0,
+        "totalOnMap": 4,
+        "ticksGame": 7504,
+        "operation": {
+          "OperationId": "op_181850f23c39496f80e12b295079dee4",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 15
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 7504
+        }
+      }
+    },
+    {
+      "tool": "jawa/flowworks_excavation_rect",
+      "args": {
+        "x": 67,
+        "z": 70,
+        "w": 1,
+        "h": 1
+      },
+      "result": {
+        "success": true,
+        "mapId": 0,
+        "rect": {
+          "x": 67,
+          "z": 70,
+          "w": 1,
+          "h": 1
+        },
+        "cellCount": 1,
+        "cellsScanned": 1,
+        "rows": [
+          {
+            "x": 67,
+            "z": 70,
+            "d": 1,
+            "dEff": 1,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": true,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "RM_Channel_Empty"
+          }
+        ],
+        "sumDl": 0,
+        "excavatedInRect": 1,
+        "sourceInRect": 0,
+        "sinkInRect": 0,
+        "getterDisagreements": 0,
+        "excavatedCellCount": 1,
+        "sinkTransferredTotal": 0.0,
+        "overflowDestroyedTotal": 0.0,
+        "ticksGame": 8004,
+        "operation": {
+          "OperationId": "op_ccb9fb789d18403cb7756db10825adfd",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 13
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 8004
+        }
+      }
+    },
+    {
+      "tool": "jawa/flowworks_excavation_rect",
+      "args": {
+        "x": 64,
+        "z": 64,
+        "w": 12,
+        "h": 10
+      },
+      "result": {
+        "success": true,
+        "mapId": 0,
+        "rect": {
+          "x": 64,
+          "z": 64,
+          "w": 12,
+          "h": 10
+        },
+        "cellCount": 120,
+        "cellsScanned": 120,
+        "rows": [
+          {
+            "x": 64,
+            "z": 64,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 65,
+            "z": 64,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 66,
+            "z": 64,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 67,
+            "z": 64,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 68,
+            "z": 64,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 69,
+            "z": 64,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 70,
+            "z": 64,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 71,
+            "z": 64,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 72,
+            "z": 64,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 73,
+            "z": 64,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 74,
+            "z": 64,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 75,
+            "z": 64,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 64,
+            "z": 65,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 65,
+            "z": 65,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 66,
+            "z": 65,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 67,
+            "z": 65,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 68,
+            "z": 65,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 69,
+            "z": 65,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 70,
+            "z": 65,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 71,
+            "z": 65,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 72,
+            "z": 65,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 73,
+            "z": 65,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 74,
+            "z": 65,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 75,
+            "z": 65,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 64,
+            "z": 66,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 65,
+            "z": 66,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 66,
+            "z": 66,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 67,
+            "z": 66,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 68,
+            "z": 66,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 69,
+            "z": 66,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 70,
+            "z": 66,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 71,
+            "z": 66,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 72,
+            "z": 66,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Sand"
+          },
+          {
+            "x": 73,
+            "z": 66,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Sand"
+          },
+          {
+            "x": 74,
+            "z": 66,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Sand"
+          },
+          {
+            "x": 75,
+            "z": 66,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 64,
+            "z": 67,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 65,
+            "z": 67,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 66,
+            "z": 67,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 67,
+            "z": 67,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 68,
+            "z": 67,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 69,
+            "z": 67,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 70,
+            "z": 67,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 71,
+            "z": 67,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 72,
+            "z": 67,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Sand"
+          },
+          {
+            "x": 73,
+            "z": 67,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Sand"
+          },
+          {
+            "x": 74,
+            "z": 67,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Sand"
+          },
+          {
+            "x": 75,
+            "z": 67,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 64,
+            "z": 68,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 65,
+            "z": 68,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 66,
+            "z": 68,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 67,
+            "z": 68,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 68,
+            "z": 68,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 69,
+            "z": 68,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 70,
+            "z": 68,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 71,
+            "z": 68,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 72,
+            "z": 68,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Sand"
+          },
+          {
+            "x": 73,
+            "z": 68,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Sand"
+          },
+          {
+            "x": 74,
+            "z": 68,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Sand"
+          },
+          {
+            "x": 75,
+            "z": 68,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 64,
+            "z": 69,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 65,
+            "z": 69,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 66,
+            "z": 69,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 67,
+            "z": 69,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 68,
+            "z": 69,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 69,
+            "z": 69,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 70,
+            "z": 69,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 71,
+            "z": 69,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 72,
+            "z": 69,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 73,
+            "z": 69,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 74,
+            "z": 69,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 75,
+            "z": 69,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 64,
+            "z": 70,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 65,
+            "z": 70,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 66,
+            "z": 70,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 67,
+            "z": 70,
+            "d": 1,
+            "dEff": 1,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": true,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "RM_Channel_Empty"
+          },
+          {
+            "x": 68,
+            "z": 70,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 69,
+            "z": 70,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 70,
+            "z": 70,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 71,
+            "z": 70,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 72,
+            "z": 70,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 73,
+            "z": 70,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 74,
+            "z": 70,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 75,
+            "z": 70,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 64,
+            "z": 71,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 65,
+            "z": 71,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 66,
+            "z": 71,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 67,
+            "z": 71,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 68,
+            "z": 71,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 69,
+            "z": 71,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 70,
+            "z": 71,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 71,
+            "z": 71,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 72,
+            "z": 71,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 73,
+            "z": 71,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 74,
+            "z": 71,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 75,
+            "z": 71,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 64,
+            "z": 72,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 65,
+            "z": 72,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 66,
+            "z": 72,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 67,
+            "z": 72,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 68,
+            "z": 72,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 69,
+            "z": 72,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 70,
+            "z": 72,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 71,
+            "z": 72,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 72,
+            "z": 72,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 73,
+            "z": 72,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 74,
+            "z": 72,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 75,
+            "z": 72,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 64,
+            "z": 73,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 65,
+            "z": 73,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 66,
+            "z": 73,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 67,
+            "z": 73,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 68,
+            "z": 73,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 69,
+            "z": 73,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 70,
+            "z": 73,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 71,
+            "z": 73,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 72,
+            "z": 73,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 73,
+            "z": 73,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 74,
+            "z": 73,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          },
+          {
+            "x": 75,
+            "z": 73,
+            "d": 0,
+            "dEff": 0,
+            "dl": 0,
+            "waterM": 0.0,
+            "isExcavated": false,
+            "isSource": false,
+            "isSink": false,
+            "terrain": "Soil"
+          }
+        ],
+        "sumDl": 0,
+        "excavatedInRect": 1,
+        "sourceInRect": 0,
+        "sinkInRect": 0,
+        "getterDisagreements": 0,
+        "excavatedCellCount": 1,
+        "sinkTransferredTotal": 0.0,
+        "overflowDestroyedTotal": 0.0,
+        "ticksGame": 8004,
+        "operation": {
+          "OperationId": "op_9e04ee3fba844f37a2a37dfba842206e",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 15
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 8004
+        }
+      }
+    }
+  ],
+  "plants": [],
+  "site": {
+    "site": "calm",
+    "save": "RM_TestSite_calm_v3",
+    "utc": "2026-12-07T14:02:39Z",
+    "problems": [],
+    "load_s": 2.6,
+    "quietMap": {
+      "profile": "quiet_site",
+      "suite": "isolated",
+      "row": "test_site_saves_load_calm",
+      "topic": null,
+      "controls": [
+        {
+          "name": "threat_structures_cleared",
+          "what": "hostile threat structures vanished at setup (vitals classifier: turret, spawner, dormant, condition causer, non-humanlike faction); keep_defs spared",
+          "hides": "hive/infestation/mech-cluster interactions; insect-faction behaviour on the site",
+          "readBack": {
+            "removed": [],
+            "threatsAfter": 0,
+            "kept": 0,
+            "errors": []
+          }
+        },
+        {
+          "name": "hostiles_removed",
+          "what": "hostile pawns present at setup removed by Vanish (no death action, no corpse)",
+          "hides": "combat interactions with the mod's things",
+          "readBack": {
+            "acted": 0,
+            "residue": []
+          }
+        },
+        {
+          "name": "proximity_letters_sent",
+          "what": "every CompProximityLetter marked sent (the mapgen void monolith's 'Fallen monolith')",
+          "hides": "the Anomaly monolith discovery letter and any mod building's proximity letter",
+          "readBack": {
+            "letters": [
+              [
+                "VoidMonolith",
+                "Fallen monolith",
+                true
+              ]
+            ],
+            "unsentAfter": 0
+          }
+        },
+        {
+          "name": "modal_broker",
+          "what": "explicit window handlers only (MODAL_HANDLERS); an unknown force-pause window is CAPTURED and blocks the row, never closed blindly; the same window still open after its handler escalates",
+          "hides": "the handled dialog's other choices (VEF new-faction: 'Do nothing' means the faction is not spawned)",
+          "readBack": {
+            "handled": [
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 789,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:649:4:18",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 790,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:650:4:18",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 791,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:651:4:18",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 792,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:652:4:18",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 793,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:653:4:21",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 794,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:654:4:21",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 795,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:655:4:21",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 796,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:656:4:24",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 797,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:657:4:24",
+                "closed": true,
+                "error": null
+              }
+            ],
+            "unknown": []
+          }
+        }
+      ],
+      "notSuppressed": [
+        "active quests and their parts (never ended by default: ending a quest changes the world)",
+        "scenario parts (ScenPart_CreateIncident ticks outside the storyteller)",
+        "existing game conditions, map/world/game components and mod tickers",
+        "hives and other pawn-spawning structures, births, egg hatching, breeders",
+        "pending drop pods / shuttles / transporters, caravans and world pawns arriving",
+        "weather transitions, fires, existing hostile behaviour"
+      ],
+      "keepDefs": [],
+      "events": [],
+      "problems": [],
+      "verify": null,
+      "arrivals": [],
+      "note": "enableStoryteller is not saved with the game: re-apply after any load"
+    },
+    "sky": {
+      "weather": [
+        {
+          "after": "Clear",
+          "ok": true
+        },
+        {
+          "after": "Clear",
+          "ok": true
+        }
+      ],
+      "extinguished": 0,
+      "strayFires": 0,
+      "verified": true,
+      "error": null
+    },
+    "check": {
+      "site": "calm",
+      "utc": "2026-12-07T14:02:44Z",
+      "problems": [],
+      "map": {
+        "tile": 112579,
+        "mapId": 0,
+        "sizeX": 250,
+        "sizeZ": 250,
+        "mapBiome": "AridShrubland",
+        "outdoorTempNow": 13.9428425
+      },
+      "foggedCells": 0,
+      "triggers": 0,
+      "danger": [],
+      "ruins": 0,
+      "hostiles": [],
+      "threatStructures": [],
+      "fires": 0,
+      "weather": {
+        "current": "Clear",
+        "rainRate": 0.0
+      },
+      "colonists": [
+        [
+          "Human475",
+          false
+        ],
+        [
+          "Human478",
+          false
+        ],
+        [
+          "Human483",
+          false
+        ]
+      ],
+      "verified": true
+    },
+    "ready_s": 4.8,
+    "verified": true
+  },
+  "scene": "scene_dig_controls",
+  "rows": [
+    {
+      "id": "DC_orders_in_one_place",
+      "status": "PASS",
+      "kind": "MOD",
+      "detail": "{'raw': 'ORDERS visible=Designator_RM_DigControls modes=5 depths=40 min=1 max=40', 'visible': 'Designator_RM_DigControls', 'modes': 5, 'depths': 40, 'min': 1, 'max': 40, 'limit': 'visible=Designator_RM_DigControls, modes>=5, depths>=4, 1..depths'}"
+    },
+    {
+      "id": "DC_preview_matches_jobs",
+      "status": "PASS",
+      "kind": "MOD",
+      "detail": "{'preview': 'PREVIEW accepted=4 refused=0 designated=0 notches=8 work=153600 hours=36.141 firstRefusal=- desRefusal=-', 'order': 'ORDER accepted=4 refused=0 designated=4 notches=8 work=153600 hours=36.141 firstRefusal=- desRefusal=-', 'limit': 'accepted=designated=4, notches=8, preview work == order work > 0'}"
+    },
+    {
+      "id": "DC_sand_refused_with_reason",
+      "status": "PASS",
+      "kind": "MOD",
+      "detail": "{'raw': 'ORDER accepted=0 refused=9 designated=0 notches=0 work=0 hours=0 firstRefusal=Sand_and_mud_slide_back_in:_they_cannot_be_dug. desRefusal=Sand_and_mud_slide_back_in:_they_cannot_be_dug.', 'limit': 'accepted=0, designated=0, refused=9, reason explains slide back in'}"
+    },
+    {
+      "id": "DC_real_dig_timed",
+      "status": "PASS",
+      "kind": "MOD",
+      "detail": "{'cell': (67, 70), 'depthAfter': 1, 'elapsedTicks': 8000, 'boundTicks': 20000, 'pawn': 'Human21169', 'limit': 'depthAfter >= 1 within bound'}"
+    },
+    {
+      "id": "DC_no_liquid_made",
+      "status": "PASS",
+      "kind": "MOD",
+      "detail": "{'totalDl': 0, 'limit': '0'}"
+    },
+    {
+      "id": "DC_no_new_error_line",
+      "status": "PASS",
+      "kind": "MOD",
+      "detail": "{'errors': [], 'count': 0, 'lostEntries': 0}"
+    }
+  ],
+  "status": "PASS",
+  "finished": 1796652181.3847892
+}

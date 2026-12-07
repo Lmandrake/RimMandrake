@@ -8,7 +8,7 @@
   "assembly_matches": 1,
   "config": "min-22",
   "assembly_identical": true,
-  "ticks_per_s": 1680.1,
+  "ticks_per_s": 1300.6,
   "b4_staged": true
  },
  "zones": {
@@ -179,9 +179,9 @@
    }
   ],
   "B0": 1.6,
-  "B4_ticks": 9500,
-  "B4": 39.2,
-  "total_s": 40.9
+  "B4_ticks": 11000,
+  "B4": 44.3,
+  "total_s": 46.0
  },
  "rows": [
   {
@@ -222,8 +222,8 @@
    "cls": "HARNESS",
    "detail": {
     "ticks": 600,
-    "wall_s": 0.36,
-    "ticks_per_s": 1680.1,
+    "wall_s": 0.46,
+    "ticks_per_s": 1300.6,
     "frameBudgetMs": 150.0
    },
    "block": "B0",
@@ -288,16 +288,16 @@
    "id": "B4_grenade_no_blast_cover",
    "item": "TRENCH_COVER_BUILD_SANDBAGS_MADE_OF_DIRT",
    "criterion": "A4",
-   "status": "FAIL",
+   "status": "PASS",
    "cls": "MOD",
    "detail": {
-    "trench": 22.59,
-    "open": 30.31,
+    "trench": 28.43,
+    "open": 26.29,
     "n": 6,
     "trials": [
      {
-      "trench": 30.56,
-      "open": 33.89,
+      "trench": 40.56,
+      "open": 30.56,
       "ok": true,
       "healed": [
        true,
@@ -306,20 +306,21 @@
       "added": {
        "trench": {
         "RM_IgnitionSoot": 0.5,
-        "Shredded": 30.0,
-        "RM_EyeSting": 0.061503574
+        "Crack": 15.0,
+        "Shredded": 25.0,
+        "RM_EyeSting": 0.06353964
        },
        "open": {
         "RM_IgnitionSoot": 0.5,
-        "Shredded": 19.9999995,
-        "Crack": 13.333333,
-        "RM_EyeSting": 0.061503574
+        "Crack": 10.0,
+        "Shredded": 20.0,
+        "RM_EyeSting": 0.06353964
        }
       }
      },
      {
       "trench": 20.0,
-      "open": 30.0,
+      "open": 25.0,
       "ok": true,
       "healed": [
        true,
@@ -331,13 +332,67 @@
        },
        "open": {
         "Shredded": 25.0,
-        "Crack": 5.0,
-        "BloodLoss": 0.0019999999
+        "BloodLoss": 0.0023999999
+       }
+      }
+     },
+     {
+      "trench": 30.0,
+      "open": 20.5,
+      "ok": true,
+      "healed": [
+       true,
+       true
+      ],
+      "added": {
+       "trench": {
+        "Crack": 10.0,
+        "Shredded": 20.0
+       },
+       "open": {
+        "Crack": 10.0,
+        "Shredded": 10.0,
+        "MissingBodyPart": 0.5
        }
       }
      },
      {
       "trench": 25.0,
+      "open": 25.0,
+      "ok": true,
+      "healed": [
+       true,
+       true
+      ],
+      "added": {
+       "trench": {
+        "Shredded": 25.0
+       },
+       "open": {
+        "Shredded": 20.0,
+        "Crack": 5.0
+       }
+      }
+     },
+     {
+      "trench": 25.0,
+      "open": 26.67,
+      "ok": true,
+      "healed": [
+       true,
+       true
+      ],
+      "added": {
+       "trench": {
+        "Shredded": 25.0
+       },
+       "open": {
+        "Shredded": 26.666666
+       }
+      }
+     },
+     {
+      "trench": 30.0,
       "open": 30.0,
       "ok": true,
       "healed": [
@@ -346,64 +401,12 @@
       ],
       "added": {
        "trench": {
-        "Crack": 5.0,
-        "Shredded": 20.0
+        "Shredded": 25.0,
+        "Crack": 5.0
        },
        "open": {
-        "Shredded": 30.0
-       }
-      }
-     },
-     {
-      "trench": 20.0,
-      "open": 40.0,
-      "ok": true,
-      "healed": [
-       true,
-       true
-      ],
-      "added": {
-       "trench": {
-        "Shredded": 20.0
-       },
-       "open": {
-        "Shredded": 26.666666,
-        "Crack": 13.333333
-       }
-      }
-     },
-     {
-      "trench": 20.0,
-      "open": 28.0,
-      "ok": true,
-      "healed": [
-       true,
-       true
-      ],
-      "added": {
-       "trench": {
-        "Shredded": 20.0
-       },
-       "open": {
-        "Shredded": 18.0,
+        "Shredded": 20.0,
         "Crack": 10.0
-       }
-      }
-     },
-     {
-      "trench": 20.0,
-      "open": 20.0,
-      "ok": true,
-      "healed": [
-       true,
-       true
-      ],
-      "added": {
-       "trench": {
-        "Shredded": 20.0
-       },
-       "open": {
-        "Shredded": 20.0
        }
       }
      }
@@ -449,7 +452,7 @@
     "trail": [
      {
       "n": 1,
-      "total": 62.5,
+      "total": 60.7,
       "depths": [
        4.0
       ],
@@ -457,7 +460,7 @@
      },
      {
       "n": 2,
-      "total": 123.2,
+      "total": 121.5,
       "depths": [
        4.0,
        4.0
@@ -481,7 +484,7 @@
     "trail": [
      {
       "n": 1,
-      "total": 60.3,
+      "total": 60.7,
       "depths": [
        4.0
       ],
@@ -489,7 +492,7 @@
      },
      {
       "n": 2,
-      "total": 121.2,
+      "total": 121.5,
       "depths": [
        4.0,
        4.0
@@ -498,7 +501,7 @@
      },
      {
       "n": 3,
-      "total": 182.0,
+      "total": 184.0,
       "depths": [
        4.0,
        4.0,
@@ -508,7 +511,7 @@
      },
      {
       "n": 4,
-      "total": 242.7,
+      "total": 244.9,
       "depths": [
        4.0,
        4.0,
@@ -538,7 +541,7 @@
      "commonFish": [
       "Fish_Tilapia"
      ],
-     "population": 16.886816
+     "population": 15.080976
     },
     "fwBody": {
      "id": null,
@@ -592,16 +595,16 @@
    "status": "PASS",
    "cls": "MOD",
    "detail": {
-    "gear": "{'success': True, 'action': 'wear', 'displaced': [], 'notes': [], 'readBack': {'ok': True, 'tool': 'jawa/pawn_gear', 'faults': [], 'frameOpen': 160302, 'frameRe",
+    "gear": "{'success': True, 'action': 'wear', 'displaced': [], 'notes': [], 'readBack': {'ok': True, 'tool': 'jawa/pawn_gear', 'faults': [], 'frameOpen': 192616, 'frameRe",
     "pawn": {
      "cell": [
-      52,
-      25
+      53,
+      24
      ],
      "depth": 0.0,
      "held": "False",
      "trapped": "False",
-     "raw": "CLIMB k=7 held=False trapped=False cell=52,25 | POCKET k=7 comp=0 pocket=False size=62500 depth=0 gen=1500 built=1500 rebuilds=306"
+     "raw": "CLIMB k=7 held=False trapped=False cell=53,24 | POCKET k=7 comp=0 pocket=False size=62500 depth=0 gen=1500 built=1500 rebuilds=306"
     },
     "orderTaken": true
    },
@@ -638,7 +641,7 @@
    "detail": {
     "jumper": "Longjump via Hemogenic+LongjumpLegs",
     "staged": "{'success': True, 'steps': [\"{'success': True, 'action': 'add', 'notes': ['added as xenogene; Notify_GenesCha\", \"{'success': True, 'action': 'add', 'notes': ['a",
-    "jump": "{'success': True, 'action': 'cast', 'mode': 'job', 'accepted': True, 'ticksElapsed': 124, 'timedOut': False, 'waitEnded': 'ticks', 'speedChanged': True, 'speedR",
+    "jump": "{'success': True, 'action': 'cast', 'mode': 'job', 'accepted': True, 'ticksElapsed': 120, 'timedOut': False, 'waitEnded': 'ticks', 'speedChanged': True, 'speedR",
     "pawn": {
      "cell": [
       67,
@@ -650,10 +653,8 @@
      "raw": "CLIMB k=2 held=False trapped=False cell=67,17 | POCKET k=2 comp=3 pocket=True size=9 depth=6 gen=1500 built=1500 rebuilds=306"
     },
     "hediffs": {
-     "Stab": 3.0,
-     "Frail": 0.001,
-     "BadBack": 0.001,
-     "Scarification": 2.5
+     "Scratch": 6.0,
+     "Scarification": 0.5
     },
     "owed": "jump back out, skip, knockback-still-falls: not read"
    },
@@ -728,9 +729,9 @@
      },
      "size": 96,
      "trackedCells": 96,
-     "population": 16.886816,
+     "population": 15.080976,
      "maxPopulation": 20.0,
-     "populationPct": 0.8443408,
+     "populationPct": 0.75404876,
      "populationFactor": 0.030646153,
      "hasFish": true,
      "commonFish": [
@@ -750,14 +751,14 @@
       "stacks": 1
      }
     ],
-    "jobTicks": 11340,
+    "jobTicks": 9375,
     "fishCell": {
-     "x": 116,
-     "z": 22
+     "x": 118,
+     "z": 25
     },
     "standSpot": {
-     "x": 115,
-     "z": 22,
+     "x": 118,
+     "z": 26,
      "terrain": "WaterShallow"
     },
     "whyNot": null
@@ -769,20 +770,25 @@
    "id": "B4_dehydration_rate",
    "item": "THIRST_BUILD_OWN_BOTTLES_DUBS_FRIENDLY",
    "criterion": "T6",
-   "status": "FAIL",
-   "cls": "MOD",
+   "status": "UNMEASURED",
+   "cls": "HARNESS",
    "detail": {
     "sev": [
      0.00225,
-     0.02474999
+     0.02549999
     ],
-    "ticks": 9000,
-    "projected60k": 0.14999993333333334,
+    "ticks": 10500,
+    "projected60k": null,
     "home": [
      183,
      17
     ],
-    "wandered": [],
+    "wandered": [
+     [
+      182,
+      17
+     ]
+    ],
     "how": "INFERRED from the measured rate"
    },
    "block": "B4",

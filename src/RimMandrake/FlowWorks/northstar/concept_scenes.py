@@ -255,8 +255,10 @@ def scene_hole_prison(B, snapshot, reload_snapshot, receipt, *, relative=True, a
             require(job['job'] in ('FeedPatient', 'DeliverFood'), 'ordinary food work giver refused: '+str(job))
             step(2400)
             s1 = state(p)
-            require(float(s1['food']) > float(s0['food']) + 0.2, 'no ingestion after ordinary feeding')
+            # recorded before the check, so a failing pair leaves its readings (visit 1 of 0.2.0: the second pair failed and
+            # left none, and the run could not be classed)
             receipt['feeding'].append({'before': s0, 'workgiver': job, 'after': s1, 'worker': state(w)})
+            require(float(s1['food']) > float(s0['food']) + 0.2, 'no ingestion after ordinary feeding')
         receipt['tending'] = []
         for w, p in zip(wardens, raiders):
             s0 = state(p)

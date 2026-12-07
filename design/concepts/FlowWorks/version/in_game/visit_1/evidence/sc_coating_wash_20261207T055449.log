@@ -1,0 +1,2 @@
+PASS \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_ONE_RUN_TWO.det\design\concepts\FlowWorks\version\in_game\visit_1\evidence\sc_coating_wash_20261207T055449.json 
+[bridge split] 41.5 s wall: load 0.3 / ticks 0.0 / reads 1.2 / other 28.7 / outside calls 11.2 s
