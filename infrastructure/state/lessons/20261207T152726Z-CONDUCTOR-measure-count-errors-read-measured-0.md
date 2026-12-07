@@ -1,0 +1,2 @@
+measure count-errors read MEASURED 0 on every RimWorld 1.7 Player.log until MandrakeWorkflows a532d3e0 (2026-12-07). In 1.7, each record starts with a timestamp and a level ('2026-12-07 05:40:52.268 ERROR [Verse] ...'), and the error patterns matched only at the start of a line. ArchSmall's log, with 256 error lines, read 0. Before you trust a zero from a log counter on a new game version or log format, check that the counter finds one known ERROR line.
+home: infrastructure/state/facts/instrument_traps.md
