@@ -115,7 +115,7 @@ there is of a promise here. The hook has its own selftest, `.claude/hooks/selfte
   or Gemini whole job) puts `filing_refusals` on the job's `done.json`: the lines of `filing_gate.run_end_lines` for the
   job's unit (`RM_ROLE_UNIT`), `could not look` when the record cannot be read. The Stop hook that holds a Claude run
   is not run by Codex or `agy`; this line is their only reader (the hook layer: census, for the user's decision).
-- **the-judge-binds-only-when-calibrated.** While the row `set_down_judge` is not CALIBRATED at its brief's hash, the
+- **the-judge-binds-only-when-calibrated.** While the row `set_down_judge` is not CALIBRATED (a changed brief keeps the status its last run earned: keep-judge-authority page), the
   judge is in shadow: its verdict goes on the event (`not_now.judge`, `binds: false`) and in
   `<state>/set_down_judge/<unit>.jsonl`, and it stops nothing. When CALIBRATED, a REFUSED verdict refuses at the door
   (exit 6, recorded) with the judge's missing part and next act. `judge_cases` reads a row's `tolerate` (the count of

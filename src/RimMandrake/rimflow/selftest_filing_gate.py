@@ -977,7 +977,8 @@ def t_the_judge_binds_only_when_calibrated():
         check("a CALIBRATED row with a matching brief hash binds", SJ.binding())
         with open(brief, "a", encoding="utf-8") as f:
             f.write("Changed brief.\n")
-        check("a CALIBRATED row with a stale brief hash stays in shadow", not SJ.binding())
+        check("a CALIBRATED row keeps its authority when its brief changes, and says a new run is due "
+              "(design/specs/2026-12-07-keep-judge-authority/boundary.md)", SJ.binding() and RC.stale("set_down_judge"))
     planted = [{"id": "c%d" % i, "expect": "pass" if i % 2 else "refuse"} for i in range(10)]
     res = {"cases": [dict(c, got=c["expect"]) for c in planted]}
     check("tolerate 0: every case as planted is CALIBRATED", RC.judge_cases(planted, res)[0] == "CALIBRATED")
