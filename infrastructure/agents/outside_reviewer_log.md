@@ -4299,3 +4299,12 @@ Outcome: CLEAN
 - what: Read all nine files whole against their pages and code. `selftest_door_record_files.py` and `selftest_publish_delta.py` passed (`ALL PASS`, 27 of 27 promises). `selftest_control_settings.py` passed (31 of 31 promises), and `control_snapshot.py` reads CLEAN. `selftest_ticket_lane_advancing_list.py`, `selftest_one_mod_rule.py` (11 of 11), `selftest_shared_lists.py`, and `tests_name_their_part.py check` (0 refused) all passed. `list-dispatch/boundary.md` covers 74 of 74 promises. Marked all nine files clean at `b3b2a0927da`. `gemini_scan_census.py` reads `RESULT: 0 left of 2258 matched`.
 - landed: main (with this log entry and clean records)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE alarm-stop-clear, control-settings, true-reading-ring (5 files)   Mon Dec  7 12:51:04 PST 2026
+- files: src/RimMandrake/rimflow/selftest_control_settings.py, src/RimMandrake/rimflow/selftest_list_dispatch.py, design/specs/2026-11-23-list-dispatch/boundary.md, design/specs/2026-11-29-true-reading-ring/boundary.md, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_list_dispatch_alarm_stop_clear.py.json
+- result: CLEAN
+- what: Read all five files whole against their boundary pages and code. `selftest_control_settings.py` passed (31 of 31 promises), including malformed `mod_switches` snapshot stop checks. `selftest_list_dispatch.py` passed (75 of 75 promises, `0 fail`), and `selftest_list_dispatch_alarm_stop_clear.py` passed. `selftest_true_reading_ring.py` passed (9 of 9 promises). `selftest_shared_lists.py` and `tests_name_their_part.py check` (0 refused) both passed. Marked all five files clean at `780b9e3fa95`. `gemini_scan_census.py` reads `RESULT: 0 left of 2259 matched`.
+- landed: main (with this log entry and clean records)
+- machine: nothing
