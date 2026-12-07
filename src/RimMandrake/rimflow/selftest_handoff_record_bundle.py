@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+"""Exercise the bundle refusal hand-off with temporary stores and fake external acts."""
+import copy
+import os
+from pathlib import Path
+import tempfile
+from types import SimpleNamespace
+from unittest.mock import patch
+
+import handoff_record as HR
+import list_dispatch as LD
+import owner_queue as OQ
+import work_bundle as WB
+
+NOW = 1796637500
+ITEM = "RIMMANDRAKE_FIX_TEST_BUNDLE_REFUSAL"
+BUNDLE = "WB-item-test-refusal"
+UNIT = "rm-detached-test-bundle"
+CFG = {"enabled": True, "max_live": 4, "opus_cap_usd": 5, "sonnet_cap_usd": 1}
+
+
+def scenario(root, reason, detail, live=True):
+    journal = root / "handoffs.jsonl"
+    table = copy.deepcopy(HR.load_routes())
+    table["writers"]["work_bundle"] = "live" if live else "shadow"
+    wb = {"id": BUNDLE, "system": "pipeline:test", "members": [ITEM], "at": NOW - 10,
+          "state": "live", "units": [{"unit": UNIT}], "state_file": "bundle.json"}
+    ticket = {"state": "proposed", "effect": "cmd:false", "verdict": "fails", "out": "red"}
+    facts = {"items": {ITEM: ticket}, "systems": {ITEM: wb["system"]},
+             "runs": {ITEM: {"live": [], "ended": [UNIT]}}, "other_live": 0}
+    launched, parked, old = [], [], []
+    cfg = CFG
+    receiver = "work_router" if reason == "no-tool" else "list_dispatch"
+    if reason == "no-tool":
+        cfg = dict(CFG, hosts={"SteveDesktop": {"max_live": 1}})
+        ticket["needs"] = "offline"
+        facts["hosts"] = {"SteveDesktop": {"live": 0, "left": 99}}
+        facts["runs"][ITEM]["bundle_refused"] = {"unit": UNIT, "host": "SteveDesktop"}
+
+    def launch(iid, model, cap, brief, seat, mod, **kwargs):
+        unit = "rm-detached-test-%d" % (len(launched) + 1)
+        launched.append((iid, model, brief, kwargs.get("env") or {}, unit, kwargs.get("host")))
+        return 0, "", unit
+
+    def park(iid, args):
+        parked.append((iid, args))
+        if args[0] == "wait":
+            ticket.update(wait_until=HR.parse_iso(args[2]).timestamp(), wait_reason=args[-1])
+        else:
+            ticket.update(blocked=True, blocked_reason=args[-1])
+        return 0, ""
+
+    def tick(now):
+        return LD.tick(cfg, True, now=now, fx={
+            "facts": lambda st: facts, "account": lambda: (True, ""), "launch": launch,
+            "handoff_park": park, "need": lambda line, at: old.append(line),
+            "reap_chore": lambda *args: [], "bundle_waits": lambda *args: None,
+        })
+
+    env = {HR.ENV_JOURNAL: str(journal), "RM_LIST_DISPATCH_DIR": str(root / "lane"),
+           "RM_WORK_BUNDLE_DIR": str(root / "bundles")}
+    with patch.dict(os.environ, env), patch.object(HR, "load_routes", return_value=table):
+        WB.store_write(wb)
+        outcome = WB.outcomes(wb, {ITEM: {"state": "proposed", "refusal_ts": NOW - 5,
+                                         "refusal": f"REFUSED BY BUNDLE: {reason}: {detail}"}}, NOW)
+        plan = {"act": "end", "outcomes": outcome, "ended_now": 1, "why": "each member has an outcome"}
+        WB.note_end(BUNDLE, plan, UNIT, NOW, say=old.append)
+        records = HR.state(HR.read_events())
+        assert len(records) == 1, f"expected a bundle refusal in the journal, got {records}"
+        rec = next(iter(records.values()))
+        assert (rec["writer"], rec["reason"], rec["try"], rec["evidence"]) == (
+            "work_bundle", reason, 1, "run:" + UNIT), rec
+        assert detail in rec["next_act"], rec
+        assert bool(HR.inbox(receiver)) == live
+        WB.note_end(BUNDLE, plan, UNIT, NOW + 1, say=old.append)
+        assert len(HR.read_events()) == 1, "repeated finish must not rewrite the refusal"
+        if not live:
+            assert any(rec["text"].endswith(line) for line in old)
+            return
+        assert not any("refused:" in line for line in old), old
+        ticket["off"] = "stopped by the user"
+        tick(NOW + 1)
+        assert not launched and not parked and HR.inbox(receiver), "a stop must hold the hand-off"
+        del ticket["off"]
+        tick(NOW + 2)
+        tick(NOW + 3)
+        assert not HR.inbox(receiver), "the receiver did not settle the action"
+        if reason == "fix-unknown":
+            assert len(launched) == 1 and not parked, (launched, parked)
+            assert launched[0][:2] == (ITEM, "opus") and detail in launched[0][2]
+            first = launched[0][4]
+            facts["runs"][ITEM]["ended"].append(first)
+            tick(NOW + 4)
+            assert len(launched) == 2, launched
+            assert launched[1][3].get("RM_CLAUDE_AGENT") == "rm-consult", launched[1]
+            assert first in launched[1][2] and UNIT in launched[1][2]
+            tick(NOW + 5)
+            assert len(launched) == 2, launched
+        elif reason == "no-tool":
+            assert not parked and len(launched) == 1 and launched[0][5] is None, launched
+        else:
+            assert not launched and len(parked) == 1, (launched, parked)
+            iid, args = parked[0]
+            assert iid == ITEM and detail in args[-1]
+            assert args[0] == ("wait" if reason == "owner-act" else "block"), args
+            if reason == "owner-act":
+                assert HR.parse_iso(args[2]).timestamp() > NOW
+                waiting = SimpleNamespace(id=ITEM, title="Bundle member", open=True, needs="offline",
+                                          wait_until=args[2], wait_reason=args[-1])
+                page = OQ.needs_you({ITEM: waiting}, {}, questions={}, now=NOW + 3)
+                assert len(page["lines"]) == 1 and detail in page["lines"][0]["q"], page
+
+
+def t_fix_unknown_gets_one_work_run_then_one_consult(root):
+    scenario(root, "fix-unknown", "the lane still loses the result after two probes")
+
+
+def t_owner_act_gets_a_dated_wait(root):
+    scenario(root, "owner-act", "the user's live flight test")
+
+
+def t_next_version_gets_a_block_and_no_run(root):
+    scenario(root, "next-version", "the mod's 0.2.0 version opens")
+
+
+def t_a_shadow_refusal_stays_with_the_old_reader(root):
+    scenario(root, "fix-unknown", "the lane still loses the result after two probes", live=False)
+
+
+def t_no_tool_uses_an_alternate_host(root):
+    scenario(root, "no-tool", "this job needs tools available on Archmagi")
+
+
+def t_a_remote_bundle_delivers_once(root):
+    table = HR.load_routes()
+    table["writers"]["work_bundle"] = "live"
+    bundle = {"id": BUNDLE, "system": "pipeline:test", "state": "live", "members": [ITEM], "at": NOW - 10,
+              "units": [{"unit": UNIT}], "state_file": "bundle.json"}
+    facts = {ITEM: {"state": "proposed", "refusal_ts": NOW - 5,
+                    "refusal": "REFUSED BY BUNDLE: next-version: waits for 0.2.0"}}
+    env = {HR.ENV_JOURNAL: str(root / "handoffs.jsonl"), "RM_WORK_BUNDLE_DIR": str(root / "steve"),
+           "RM_HOST": "stevedesktop"}
+    with patch.dict(os.environ, env), patch.object(HR, "load_routes", return_value=table):
+        WB.store_write(bundle)
+        plan = WB.plan_restart(bundle, facts, {"unit": UNIT}, NOW)
+        WB.note_end(BUNDLE, plan, UNIT, NOW, say=lambda line: None)
+        remote = WB.store_read(BUNDLE)
+        assert not HR.read_events(), "the remote host must only write its own bundle store"
+        with patch.dict(os.environ, {"RM_WORK_BUNDLE_DIR": str(root / "arch"), "RM_HOST": "archmagi"}):
+            marker = dict(bundle, host="SteveDesktop")
+            WB.store_write(marker)
+            bundles = {BUNDLE: marker}
+            WB.refresh_remote(bundles, NOW + 1, read=lambda b: (remote, None))
+            WB.deliver_refusals(bundles[BUNDLE], NOW + 1)
+            rec, = HR.inbox("list_dispatch")
+            assert rec["evidence"] == "run:" + UNIT and rec["reason"] == "next-version", rec
+            HR.settle(rec["key"], "list_dispatch", "blocked")
+            WB.store_write(dict(bundles[BUNDLE], told=[]))
+            WB.deliver_refusals(WB.store_read(BUNDLE), NOW + 2)
+            assert len(HR.read_events()) == 2, "repeat delivery must retain the settled record"
+
+
+def main():
+    for check in (t_fix_unknown_gets_one_work_run_then_one_consult, t_owner_act_gets_a_dated_wait,
+                  t_next_version_gets_a_block_and_no_run, t_a_shadow_refusal_stays_with_the_old_reader,
+                  t_no_tool_uses_an_alternate_host, t_a_remote_bundle_delivers_once):
+        with tempfile.TemporaryDirectory() as td:
+            check(Path(td))
+        print("PASS", check.__name__)
+
+
+if __name__ == "__main__":
+    main()

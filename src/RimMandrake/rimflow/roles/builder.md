@@ -458,8 +458,11 @@ say so. ... But there must be a reason or else the bundle keeps going."
 - A reason is about the ticket: it cannot be proven; it is not about this unit; it needs one of the user's five acts;
   it changes a north-star bar; another live run holds its files; the fix is unknown after a real attempt (say what you
   tried and what would settle it).
-- Write the refusal on the ticket with `rimflow note`, starting `REFUSED BY BUNDLE:`, with the reason and its evidence.
-  A ticket that is not about this unit goes to its right home; it is not dropped. Write it for a reader with no context.
+- Record the refusal with `python3 src/RimMandrake/rimflow/work_bundle.py refuse <item> --reason <class> --evidence "<what you tried or what must happen next>"`.
+  The classes are `fix-unknown`, `no-tool`, `owner-act`, `files-held`, `independent`, `other-mod`,
+  `other-unit`, `next-version`, and `held`. Name the act for `owner-act`, the holder as `run:<unit>` for
+  `files-held`, and the new home as `mod:<folder>` for `other-mod`. Give the version or hold that releases
+  a block. Include `item:<ID>` if a ledger ticket tracks that event.
 
 ## Never
 
@@ -513,5 +516,5 @@ For a reader with no context, in plain sentences:
   `python3 src/RimMandrake/rimflow/work_bundle.py live <bundle id> --for "<what>" -- <the check's command>`. When no
   game is free, it runs nothing, prints each game's answer and records `UNRUN` with the command; then follow "The live
   pass".
-- The pipeline reads each ticket's outcome from the ledger: a close, a drop, a dated wait, or a note that starts
-  `REFUSED BY BUNDLE:`. A ticket with none of these is open, and the bundle restarts until each has an outcome.
+- The pipeline reads each ticket's outcome from the ledger. The bundle finish step sends classified refusals
+  to the hand-off journal. The bundle restarts while members still lack an outcome.

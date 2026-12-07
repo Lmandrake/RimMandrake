@@ -1,0 +1,14 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_handoff_record_bundle.py",
+  "seconds": 8,
+  "inputs": [
+    "src/RimMandrake/rimflow/work_bundle.py",
+    "src/RimMandrake/rimflow/list_dispatch.py",
+    "src/RimMandrake/rimflow/handoff_record.py",
+    "src/RimMandrake/rimflow/handoff_routes.json",
+    "src/RimMandrake/rimflow/work_router.py",
+    "src/RimMandrake/rimflow/codex_lane.py",
+    "src/RimMandrake/Utils/owner_queue.py"
+  ],
+  "_why": "Checks classified bundle refusals through bundle finish, the journal and the ticket lane."
+}

@@ -840,6 +840,74 @@ def yield_to_room(cfg, st, facts, now, account, hold, until):
         until.pop(took, None)
 
 
+BUNDLE_RUN_ROUTES = {
+    "fix-unknown-first": "work",
+    "fix-unknown-consult": "consult",
+    "fix-unknown-pilot": "pilot",
+    "other-unit": "work",
+    "independent": "review",
+    "files-held-ticket": "work",
+    "elsewhere": "work",
+}
+BUNDLE_PARK_ROUTES = {"owner-act-ticket", "next-version", "held", "files-held-ticket", "other-mod", "elsewhere"}
+
+
+def bundle_inbox(now):
+    """Read this writer's delivered refusals, including the work router's offers that this lane must leave alone."""
+    import handoff_record as HR
+    import work_bundle as WB
+    from test_process import under_test
+
+    if under_test() and not os.environ.get(HR.ENV_JOURNAL):
+        return {}
+    table = HR.load_routes()
+    if not HR.live(table, "work_bundle"):
+        return {}
+    at = HR.dt.datetime.fromtimestamp(now, HR.dt.timezone.utc)
+    records = HR.inbox("list_dispatch", now=at, table=table) + HR.inbox("work_router", now=at, table=table)
+    picked = {}
+    for r in sorted(records, key=lambda r: r["seq"], reverse=True):
+        if r["writer"] == "work_bundle" and r["kind"] == WB.BUNDLE_REFUSAL_KIND:
+            picked.setdefault(r["ticket"], r)
+    return picked
+
+
+def safe_bundle_inbox(now):
+    try:
+        return bundle_inbox(now)
+    except (OSError, ValueError, RuntimeError) as err:
+        print("list_dispatch: could not read the bundle refusal inbox: %s" % err, file=sys.stderr)
+        return {}
+
+
+def bundle_recovery(pending, attempts, run, ticket):
+    """Choose the routed action. A red, completed solo step advances an existing fix-unknown episode."""
+    if pending:
+        if pending["route_row"] == "files-held-ticket" and not pending.get("holder_ended"):
+            return None
+        if pending["route_row"] == "elsewhere":
+            refused = run.get("bundle_refused") or {}
+            if pending["evidence"] != "run:" + str(refused.get("unit")) or not refused.get("host"):
+                return None
+            return dict(pending, exclude_host=refused["host"])
+        return pending if pending["route_row"] in BUNDLE_RUN_ROUTES else None
+    last = next((a for a in reversed(attempts) if not a.get("failed")), {})
+    prior = last.get("bundle_handoff")
+    if not prior or prior["reason"] != "fix-unknown":
+        return None
+    if last.get("void"):
+        return prior
+    if (prior["try"] >= 3 or last["unit"] not in (run.get("ended") or ())
+            or (ticket.get("effect") and ticket.get("verdict") != "fails")
+            or (ticket.get("shape_at") or 0) > last["at"]):
+        return None
+    import handoff_record as HR
+
+    follow = {**prior, "try": prior["try"] + 1, "previous_unit": last["unit"], "from_inbox": False}
+    _, act, route_row = HR.route(follow)
+    return dict(follow, route_row=route_row, next_act=act + "\n" + prior["next_act"])
+
+
 def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
     """-> (rows, launches): one pass of decide. hold: {system: why} of the systems whose rows wait for a larger bundle."""
     import codex_lane as CL
@@ -874,6 +942,9 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             if not a.get("failed") and not a.get("void") and a.get("unit") in (run.get("system") or {}):
                 a.update(void=run["system"][a["unit"]], void_at=now)
         done = spent(att)
+        handoff = (facts.get("bundle_handoffs") or {}).get(iid)
+        recovery = bundle_recovery(handoff, att, run, it)
+        solo = recovery is not None
         row = {"item": iid}
         rows.append(row)
 
@@ -895,6 +966,15 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         kind_intake = bool(kind and not it.get("effect"))
         if it.get("state") in CLOSED:
             put("closed", "the item is %s" % it.get("state"))
+            continue
+        if handoff and handoff["route_row"] in BUNDLE_PARK_ROUTES and not solo:
+            if not cfg.get("enabled") or paused or it.get("off") or it.get("off_unreadable"):
+                put("off", paused or it.get("off") or it.get("off_unreadable") or "list_dispatch is disabled")
+            elif runs_blind or run.get("bundle") or run.get("live") or it.get("claimed"):
+                put("handoff_wait", "the bundle refusal waits until the ticket is free")
+            else:
+                put("handoff_park", handoff["next_act"])
+                row["handoff"] = handoff
             continue
         mw = it.get("mod_work")     # mod_work.of: a mod's ticket is the Maturation Pipeline's, never the lane's
         if isinstance(mw, dict) and mw.get("unreadable"):
@@ -1000,7 +1080,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             elif acc:
                 put("adopt", "no outcome check; its ## verify runs %s, attached as its check this tick" % acc)
                 row["accept"] = acc
-            elif it.get("shape_due") or kind_intake:
+            elif it.get("shape_due") or kind_intake or solo:
                 shape = True
             else:
                 put("no_effect", "the item carries no outcome check and is not due for intake: %s"
@@ -1178,12 +1258,16 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                 put("unseen", "run %s is neither live nor seen ended in the run records; no second launch" % last.get("unit"))
                 continue
         refused = run.get("bundle_refused")
-        if refused and work:     # its bundle refused it, with a reason: the Conductor reads that reason
+        if refused and work and not solo:     # the old path while the work bundle shadows its refusals
+            if refused.get("classified"):
+                put("stopped", "work bundle %s recorded its refusal: %s" % (
+                    refused["id"], _one(refused["why"], 300)))
+                continue
             stop("work bundle %s refused it: %s" % (refused.get("id"), _one(refused.get("why"), 300)),
                  "read the refusal on %s, then act on its reason: drop it, re-home it, or `list_dispatch.py clear %s --why "
                  "...` for one more run" % (iid, iid))
             continue
-        if work and not offer and not close_fix and not take:
+        if work and not offer and not close_fix and not take and not solo:
             # An offer's new incident is its own reason to run; close_fix is set ONLY when the closing run has already
             # ended and counts only close-fix runs (above)
             last = work[-1]
@@ -1282,7 +1366,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                 put("off", pause)
                 continue
             row["intake"] = True
-        if kind and not (judge or offer or game or repair or close_fix or take or ctake):
+        if kind and not (judge or offer or game or repair or close_fix or take or ctake or solo):
             row["local_only"] = True    # launch_kinds: the kind bundle runs on Archmagi, so no host's room fits it
             if not account[0]:
                 # the account gate, not a room gate: slots_full here read as startable beside a free Archmagi
@@ -1296,16 +1380,21 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             row["host_no"] = host_refusals(cfg, gated)      # the page counts what SteveDesktop could take
         from work_router import workshop_host
 
-        host, hwhy = workshop_host("claude", cfg, facts, gated, placed)
+        exclude_host = recovery.get("exclude_host") if recovery else None
+        host, hwhy = workshop_host("claude", cfg, facts, gated, placed,
+                                   **({"exclude": exclude_host} if exclude_host else {}))
+        if not host and exclude_host == "Archmagi":
+            put("handoff_wait", "the work router found no alternate host: %s" % (hwhy or "none configured"))
+            continue
         if not host and not account[0]:
             put("account_hold", account[1] or "the account gate holds launches")
             continue
         hs = (facts.get("systems") or {}).get(iid)
-        if hold and hs in hold and not (judge or offer or game or repair or close_fix or take or ctake):
+        if hold and hs in hold and not (judge or offer or game or repair or close_fix or take or ctake or solo):
             put("bundle_hold", hold[hs])        # work_bundle.hold_systems: before the room gates, so it takes no slot
             continue
         if hs is not None and (hs in led or hs in (facts.get("bundles_live") or {})) and not (
-                judge or offer or game or repair or close_fix or take or ctake):
+                judge or offer or game or repair or close_fix or take or ctake or solo):
             # a bundle is one run: a member of a bundle that leads this tick, or of a live bundle, takes no slot of its
             # own; work_bundle.group reads it bundled or bundle_live (a-bundle-takes-one-slot)
             put("launch", "joins the bundle of %s" % hs)
@@ -1348,7 +1437,12 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         if pool and not it.get("clone_exists") and not host:     # Archmagi's pool: a host run makes its clone there
             put("pool_full", pool)
             continue
-        if dline:
+        if solo and not ctake and not close_fix:
+            model, mwhy = "opus", recovery["next_act"]
+            if recovery["route_row"] == "fix-unknown-pilot":
+                import maturation_autonomy as MA
+                model = MA.pilot_run_model(REPO, model)
+        elif dline:
             model, mwhy = "opus", "an open direct line: a known job one worker does on the short path"
         elif ctake:
             model, mwhy = "opus", "judging whether a chain at its limit is a loop is a judgement"
@@ -1374,6 +1468,8 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         else:
             model, mwhy = pick_model(cfg, it.get("effect"))
         cap = cfg.get("%s_cap_usd" % model, _shipped().get("%s_cap_usd" % model))   # a partial cfg keeps the shipped cap
+        if solo and recovery["route_row"] == "fix-unknown-pilot" and cap is None:
+            cap = cfg.get("opus_cap_usd", _shipped().get("opus_cap_usd"))
         if not (isinstance(cap, (int, float)) and not isinstance(cap, bool) and cap > 0):
             put("no_cap", "list_dispatch.json has no positive %s_cap_usd; nothing launches without a cap" % model)
             continue
@@ -1382,13 +1478,17 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             row["host"] = host
         else:
             live_total += 1
-        if hs is not None and not (judge or offer or game or repair or close_fix or take or ctake or dline):
+        if hs is not None and not (judge or offer or game or repair or close_fix or take or ctake or dline or solo):
             led.add(hs)     # its other ready tickets join this run, as work_bundle.group groups them
         if ctake:
             row.pop("judge", None)      # the take run judges the chain, not the routed ask
             row.update(model=model, cap=cap, run_n=len(done) + 1, kind="chain_take")
             put("launch", "a chain take run: %s (%s); its chain of causes already holds %s lane runs (%s is the most) "
                           "and no take run has judged it" % (model, mwhy, it.get("depth"), cfg.get("max_chain_depth", 2)))
+        elif solo and not close_fix:
+            row.update(model=model, cap=cap, run_n=recovery["try"], handoff=recovery,
+                       kind=BUNDLE_RUN_ROUTES[recovery["route_row"]])
+            put("launch", mwhy)
         elif dline:
             row.update(model=model, cap=cap, run_n=1, kind="direct")
             put("launch", "an open direct line: one short-path run, %s (%s); that run holds it to its end" % (model, mwhy))
@@ -2755,6 +2855,19 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
     except OSError as e:
         print("list_dispatch: could not read the Shape hand-offs: %s" % e, file=sys.stderr)
     intake_answers = {iid: "ticket is %s" % w.items[iid].state for iid in intake_handoffs if iid not in open_}
+    handoffs = safe_bundle_inbox(now)
+    recovering = {i for i, s in ((st or {}).get("items") or {}).items()
+                  if (s.get("attempts") or [{}])[-1].get("bundle_handoff")}
+    for record in handoffs.values():
+        if record["route_row"] == "files-held-ticket":
+            import detached_helper as DH
+            holder = re.search(r"\brun:([A-Za-z0-9_.@-]+)", record["next_act"])
+            if holder:
+                try:
+                    owner = DH.read_record(holder[1])
+                    record["holder_ended"] = bool(owner and owner.get("status") == "finished")
+                except (OSError, ValueError):
+                    pass
     waited_on = set()
     for x in open_.values():
         for b in (x.blocked_on,) + tuple(x.blocked_also or ()):
@@ -2816,7 +2929,8 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
         tdue = cdue is not None and cdue <= now
         if iid in intake_handoffs and (not LS.needs_shape_run(sf) or LS.filer_owns(sf) or mw.get("mod")):
             intake_answers[iid] = "the ledger now gives the ticket a check, route or holder"
-        if (not kf["kind_bundle"] and getattr(x, "provider", None) != "codex" and
+        if (iid not in handoffs and iid not in recovering and not kf["kind_bundle"]
+                and getattr(x, "provider", None) != "codex" and
                 not listed(x.effect, acc, sdue, sf["route"], lane_cause, ww,
                            take=tdue or LS._direct_mark(x, x.kind) == "open")):     # an open direct line gets a row
             continue
@@ -2920,6 +3034,9 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
                 WB.refresh_remote(bundles, now, events=LM.read)
             except Exception as e:  # noqa: BLE001 - a marker that cannot be refreshed stays as it was: live holds
                 print("work_bundle.refresh_remote: %s: %s" % (type(e).__name__, e), file=sys.stderr)
+            if keep:
+                for bundle in bundles.values():
+                    WB.deliver_refusals(bundle, now)
             runs = WB.overlay(runs, ordered, bundles, live=unit_live)
             bundles_live = WB.live_bundles(bundles)
             systems = {}
@@ -3026,6 +3143,9 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
             host["codex"] = codex_room(name, host.get("pool_more"))
     return {"items": ordered, "runs": runs, "other_live": 0, "paused": paused, "systems": systems,
             "intake_handoffs": intake_handoffs, "intake_answers": intake_answers,
+            "bundle_handoffs": handoffs,
+            "closed_handoffs": {r["key"]: (r["to"], "ticket is " + w.items[i].state) for i, r in handoffs.items()
+                                if i in w.items and w.items[i].state in CLOSED},
             "pause": pause_reading(ordered), "game_pause": game_pause_reading(ordered),
             "bundles_live": bundles_live, "join": join, "onboard": onboard, "old": old,
             "pool": _pool(), "live_lane": live, "load": load.value if load.ok else None, "recent": recent,
@@ -3589,6 +3709,81 @@ def _bundle_waits(rows, facts, now=None):
                   file=sys.stderr)
 
 
+def park_for_bundle(iid, args):
+    """Record a bundle route's wait, block or home through rimflow."""
+    argv = [sys.executable, os.path.join(HERE, "cli.py"), args[0], iid, *args[1:], "--seat", "BENCH",
+            "--why", "pipeline act (list_dispatch): apply the bundle hand-off", "--publish"]
+    env = dict(os.environ, RM_ROLE_UNIT=os.environ.get("RM_ROLE_UNIT") or UNIT, RIMFLOW_SEAT="BENCH")
+    for key in ("CLAUDE_SESSION_ID", "CLAUDE_CODE_SESSION_ID"):
+        env.pop(key, None)
+    try:
+        r = subprocess.run(argv, cwd=REPO, env=env, capture_output=True, text=True, timeout=EFFECT_TIMEOUT_S,
+                           stdin=subprocess.DEVNULL, errors="replace")
+    except (OSError, subprocess.TimeoutExpired) as err:
+        return 99, str(err)
+    return r.returncode, (r.stdout + r.stderr).strip()
+
+
+def apply_bundle_park(row, ticket, now, write):
+    import handoff_record as HR
+
+    rec = row["handoff"]
+    route = rec["route_row"]
+    reason = rec["next_act"]
+    if route in ("elsewhere", "files-held-ticket"):
+        row.update(decision="handoff_wait", why=reason)
+        return
+    if route == "owner-act-ticket":
+        due = HR.iso(HR.dt.datetime.fromtimestamp(now + 86400, HR.dt.timezone.utc))
+        reason = "owner-act: " + reason
+        args = ["wait", "--until", due, "--reason", reason]
+        already = ticket.get("wait_reason") == reason
+    elif route == "other-mod":
+        match = re.search(r"\bmod:([A-Za-z][A-Za-z0-9_]*)\b", reason)
+        if not match:
+            row.update(decision="handoff_wait", why=reason + ". The bundle must name the destination as mod:<name>.")
+            return
+        home = "mod:" + match[1]
+        args = ["home", "--home", home, "--group", ticket.get("group") or "work",
+                "--flag", "CANNOT TELL", "--reason", reason]
+        already = ticket.get("home") == home
+    else:
+        target = re.search(r"\bitem:([A-Z][A-Z0-9_]+)\b", reason)
+        args = ["block", *(["--on", target[1]] if target else ["--kind", "external"]), "--reason", reason]
+        already = ticket.get("blocked_reason") == reason
+    park = SC.check_facts(ticket, now)
+    if not already and park is not None and park.kind != "ordered":
+        row.update(decision="handoff_wait", why="the ticket already has a hold, wait or provider order")
+        return
+    rc, said = (0, "") if already else write(row["item"], args)
+    if rc in (0, WRITTEN_NOT_LANDED):
+        row.update(decision={"wait": "waiting", "block": "blocked", "home": "rehomed"}[args[0]],
+                   settle_bundle=(rec["key"], (rec["to"], "%s recorded on the ticket" % args[0])))
+    else:
+        row.update(decision="handoff_wait", why=_one(said, 600) or "rimflow returned %s" % rc)
+
+
+def bundle_run_brief(iid, it, row):
+    rec = row["handoff"]
+    evidence = "\n\nBundle hand-off, try %d. Earlier run: %s.\n%s\n" % (
+        rec["try"], rec["evidence"], rec["next_act"])
+    if rec.get("previous_unit"):
+        evidence += "The lane's preceding run was %s.\n" % rec["previous_unit"]
+    kind = row["kind"]
+    if kind == "consult":
+        return ("Read the ticket and both earlier runs' notes for %s (use rimflow show). Return the failed "
+                "approaches and hypotheses, each with an observation that would test it. Change nothing.\n" % iid
+                + evidence), {"RM_CLAUDE_AGENT": "rm-consult"}
+    if kind == "pilot":
+        import testpilot_route as TR
+        return (TR.brief({"id": iid, "why": rec["next_act"]}, None, detached=True, agent=True) + evidence,
+                {"RM_CLAUDE_AGENT": "rm-testpilot"})
+    if kind == "review":
+        return ("Read the ticket %s and the work named by the bundle's evidence. Follow "
+                "src/RimMandrake/rimflow/roles/code_review.md as the independent reader.\n" % iid + evidence), {}
+    return brief_text(iid, it, row) + evidence, {}
+
+
 def execute(cfg, st, rows, launches, facts, now, fx=None):
     import list_effect as LE
     fx = fx or {}
@@ -3600,6 +3795,9 @@ def execute(cfg, st, rows, launches, facts, now, fx=None):
         iid = row["item"]
         it = items.get(iid) or {}
         s = sti.setdefault(iid, {}) if not iid.startswith("-") else {}
+        if row["decision"] == "handoff_park":
+            apply_bundle_park(row, it, now, fx.get("handoff_park", park_for_bundle))
+            continue
         if row.get("need"):
             if row.get("shape_failure"):
                 _report_shape_failure(row, now)
@@ -3649,7 +3847,10 @@ def execute(cfg, st, rows, launches, facts, now, fx=None):
         if row.get("bundle"):       # work_bundle.py: one run for every ready member of the system
             launch_bundle_row(cfg, st, row, items, now, do_launch, remote=fx.get("remote"), rows=rows)
             continue
-        if row.get("kind") == "lane_cause":
+        agent_env = {}
+        if row.get("handoff"):
+            brief, agent_env = bundle_run_brief(iid, it, row)
+        elif row.get("kind") == "lane_cause":
             brief = lane_cause_brief_text(iid, it, row)
         elif row.get("kind") == "take":
             brief = take_brief_text(iid, it, row)
@@ -3672,6 +3873,8 @@ def execute(cfg, st, rows, launches, facts, now, fx=None):
         from list_home import is_art_work
         if is_art_work(it) and run_mod(it):   # an art ticket of a mod says so: art passes the one-mod rule (control)
             kw["env"] = dict(kw.get("env") or {}, RM_CONTROL_WORK="art")
+        if agent_env:
+            kw["env"] = dict(kw.get("env") or {}, **agent_env)
         rc, text, unit = do_launch(iid, row["model"], row["cap"], brief, cfg.get("seat", "BENCH"), run_mod(it), **kw)
         if rc and ONE_RUN in (text or ""):    # a run that landed after this tick read the records holds it: no attempt
             row.update(decision="live", why="at launch: " + (_one(text, 300) or "a live run holds it"))
@@ -3687,6 +3890,11 @@ def execute(cfg, st, rows, launches, facts, now, fx=None):
                                              "failed": None if ok else "never started: " + (_one(text, 400) or "rc %s" % rc)})
         if ok:
             row.update(decision="launched", unit=unit)
+            if row.get("handoff"):
+                rec = row["handoff"]
+                s["attempts"][-1]["bundle_handoff"] = rec
+                if rec.get("from_inbox", True):
+                    row["settle_bundle"] = rec["key"], (rec["to"], "%s started as %s" % (row["kind"], unit))
         else:
             row.update(decision="launch_failed", why=_one(text, 300) or "rc %s" % rc)
 
@@ -3781,6 +3989,18 @@ def tick(cfg, apply, fx=None, now=None, only=None):
     try:
         st = _read(os.path.join(d, "state.json"), {})     # a dry tick reads it and writes nothing
         facts = fx["facts"](st) if "facts" in fx else gather(st, now, load_lag_s=cfg.get("load_lag_s"), keep=apply)
+        if "bundle_handoffs" not in facts:
+            facts = dict(facts, bundle_handoffs=safe_bundle_inbox(now))
+        pending = dict(facts["bundle_handoffs"])
+        settled = dict(facts.get("closed_handoffs") or {})
+        attempts = {i: s.get("attempts") or [] for i, s in (st.get("items") or {}).items()}
+        for iid, record in list(pending.items()):
+            for attempt in attempts.get(iid, ()):
+                if (attempt.get("bundle_handoff") or {}).get("key") == record["key"] and attempt.get("unit"):
+                    settled[record["key"]] = record["to"], "run %s already started" % attempt["unit"]
+                    del pending[iid]
+                    break
+        facts = dict(facts, bundle_handoffs=pending)
         account = fx["account"]() if "account" in fx else account_gate()
         gone = []
         if only and facts.get("items") is not None:     # the Conductor's run-now: these items, every gate
@@ -3795,6 +4015,16 @@ def tick(cfg, apply, fx=None, now=None, only=None):
             lean_on, lean_why = CL.mod_builds_only_on(fx)
             st["claude_for_mod_builds"] = {"at": now, "on": lean_on, "why": lean_why}
             facts = dict(facts, claude_lean=lean_on)
+        items = facts.get("items") or {}
+        codex_items = (st.get("codex_lane") or {}).get("items") or {}
+        reserved = {i for i in pending.keys() | attempts.keys() if i in items
+                    and items[i].get("provider") in (None, "claude")
+                    and (codex_items.get(i) or {}).get("state") not in ("queued", "sent", "built", "landing")
+                    and (i in pending or bundle_recovery(None, attempts.get(i, ()),
+                                                         (facts.get("runs") or {}).get(i) or {}, items[i]))}
+        facts = dict(facts, bundle_recovery_items=reserved)
+        if reserved and isinstance(facts.get("join"), dict):
+            facts = dict(facts, join={i: system for i, system in facts["join"].items() if i not in reserved})
         lane_facts, cx_rows = (facts, []) if only else CL.step(cfg, st, facts, now, fx, apply, account)
         if only and lane_facts.get("items") is not None:
             claims = {iid: CL.claim_refusal(iid, st.get("codex_lane") or {}) for iid in lane_facts["items"]}
@@ -3881,6 +4111,13 @@ def tick(cfg, apply, fx=None, now=None, only=None):
             _write(os.path.join(d, "state.json"), st)
             if not only:
                 _settle_filing_handoffs(facts, rows, now)
+            import handoff_record as HR
+            settled.update(r["settle_bundle"] for r in rows if r.get("settle_bundle"))
+            for key, (receiver, act) in settled.items():
+                try:
+                    HR.settle(key, receiver, act)
+                except (OSError, ValueError) as err:
+                    print("list_dispatch: could not settle bundle hand-off %s: %s" % (key, err), file=sys.stderr)
             _write(os.path.join(d, "reading.json"), run_now_reading(
                 _read(os.path.join(d, "reading.json"), None), rd, only, set(facts.get("lane_items") or ()))
                 if only else rd)

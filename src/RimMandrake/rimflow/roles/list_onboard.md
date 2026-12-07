@@ -57,9 +57,9 @@ finish the group in hand, write the state file (what is done, what the next cont
 and end. The pipeline restarts a fresh run of you from that file.
 
 Every member ends with one outcome: closed (fixed or done already), dropped, superseded, routed, a dated wait (`cli.py
-wait <ID> --until <YYYY-MM-DD> --reason "<who acts next and on what>"`), or a note
-that starts `REFUSED BY BUNDLE:` with its reason (the section "A refusal has a reason" of src/RimMandrake/rimflow/roles/builder.md). A full context, a long
-run or a spend stop is never a reason.
+wait <ID> --until <YYYY-MM-DD> --reason "<who acts next and on what>"`), or a refusal. Use `work_bundle.py refuse`
+with its class and evidence. The command records a `REFUSED BY BUNDLE:` note for bundle finish. See "A refusal has
+a reason" in src/RimMandrake/rimflow/roles/builder.md. A full context, a long run or a spend stop is never a reason.
 
 {fixer}
 

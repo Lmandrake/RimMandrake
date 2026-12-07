@@ -97,15 +97,22 @@ def lane_route(it):
     return r if isinstance(r, dict) and r.get("who") in HIS_ROUTES else None
 
 
+def owner_act_wait(it):
+    """The ticket lane's dated wait for a classified bundle refusal."""
+    reason = str(getattr(it, "wait_reason", None) or "")
+    return reason.removeprefix("owner-act: ") if reason.startswith("owner-act: ") else ""
+
+
 def routed(it):
     """The ledger sends it to him: needs=owner, an owner block, or the lane's Shape route (lane_route)."""
-    return bool(it is not None and it.open and (it.needs == "owner" or lane_route(it) is not None or
+    return bool(it is not None and it.open and (it.needs == "owner" or owner_act_wait(it) or lane_route(it) is not None or
                                                 (getattr(it, "blocked", False) and getattr(it, "blocked_kind", None) == "owner")))
 
 
 def _routing_event(e, it):
     return ((e.get("event") == "needs" and e.get("to") == "owner")
             or (e.get("event") in ("file", "spawn") and e.get("needs") == "owner")
+            or (e.get("event") == "wait" and str(e.get("reason") or "").startswith("owner-act: "))
             or (e.get("event") == "block" and e.get("kind") == "owner")
             or (e.get("event") == "shape" and isinstance(e.get("parts"), list) and lane_route(it) is not None))
 
@@ -203,7 +210,7 @@ def sitting_ask(it, questions=None):
     """True when the item's own ask (its question line, title, owner block reason and lane ask) is a sitting of his
     (SITTING_RX): such an ask stays his after a note (`is_his`), never ours."""
     q = (load_questions() if questions is None else questions).get(getattr(it, "id", None) or "", "")
-    text = " ".join(str(x or "") for x in (q, getattr(it, "title", None), getattr(it, "blocked_reason", None),
+    text = " ".join(str(x or "") for x in (q, getattr(it, "title", None), getattr(it, "blocked_reason", None), owner_act_wait(it),
                                             (lane_route(it) or {}).get("ask")))
     return bool(SITTING_RX.search(text))
 
@@ -413,7 +420,8 @@ def is_his(it, rs, evs=None, turns=None, passes=None, certs=None, items=None, no
         return True
     lane = lane_route(it) is not None   # the lane routes before any wait (list_dispatch.decide): a helper's wait hides nothing
     return routed(it) and tooling_hold(rs) is None and (not answered(it, evs) or sitting_ask(it, questions)) \
-        and not awaiting_designer(it, passes) and not certified(it, certs) and (lane or not later(it, items, now)) \
+        and not awaiting_designer(it, passes) and not certified(it, certs) \
+        and (lane or owner_act_wait(it) or not later(it, items, now)) \
         and not waits_on_him(it, evs) and (evs is None or vetted(it, evs))
 
 
@@ -426,7 +434,8 @@ def needs_you(items, rel, questions=None, evs=None, turns=None, passes=None, cer
     def line(iid, it, active=False):
         why = str(getattr(it, "blocked_reason", None) or "") if getattr(it, "blocked_kind", None) == "owner" else ""
         ask = str((lane_route(it) or {}).get("ask") or "")      # the lane's own question to him
-        return {"item": iid, "q": (turns.get(iid) or (ask if active else "") or questions.get(iid) or why or ask or it.title or iid).strip()}
+        return {"item": iid, "q": (turns.get(iid) or (ask if active else "") or questions.get(iid) or owner_act_wait(it)
+                                  or why or ask or it.title or iid).strip()}
     t_now = time.time() if now is None else now
 
     def aged(iid, it, active=False):      # oldest ask first, with the age of the ask (part 1 of the stuck-items repairs)
@@ -450,7 +459,8 @@ def needs_you(items, rel, questions=None, evs=None, turns=None, passes=None, cer
     sealed = [line(iid, it) for iid, it in sorted(items.items()) if iid not in turns and routed(it)
               and tooling_hold(rel.get(iid)) is None and not answered(it, evs) and not awaiting_designer(it, passes)
               and certified(it, certs)]
-    ahead = [line(iid, it) for iid, it in sorted(items.items()) if iid not in turns and later(it, items, now)
+    ahead = [line(iid, it) for iid, it in sorted(items.items()) if iid not in turns and not owner_act_wait(it)
+             and later(it, items, now)
              and is_his(it, rel.get(iid), evs, passes=passes, certs=certs, items={}, now=float("inf"), questions=questions)]
     # every wait on him, answered or not (a note does not end a wait on his phase, hold or word): kind "phase" for a phase
     # or a mod hold, "word" for an owner block on his word, so the page can name each wait on his word

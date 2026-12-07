@@ -149,12 +149,13 @@ bundle began), `routed`, `rehomed` and `needs` (see their promises). A member wi
   `restarting` is a live state and would hold its members for good.
 - **the-conductor-ends-a-dead-bundle.** `work_bundle.py end <bundle> --why "..."` marks a bundle ended by hand, with its
   reason and one Conductor line: the way out for a run whose finish never ran.
-- **a-bundle-with-every-outcome-ends.** When every member has an outcome, the bundle reads `ended`. Each `refused`
-  member's reason goes to the Conductor log, once.
+- **a-bundle-with-every-outcome-ends.** When every member has an outcome, the bundle reads `ended`.
+  An older unclassified refusal goes to the Conductor log once. Classified refusals use the
+  [hand-off journal](../2026-12-06-pipeline-integration/bundle-refusals/boundary.md).
 - **a-code-bundle-gets-one-fresh-read.** The builder's brief asks it to wait for a fresh read of its fix while it
   is alive. The read comes from `fresh_reader.py read` and its sealed record. The bundle's end never files or starts a reader.
-- **a-refused-member-is-stopped-with-its-reason.** In the lane, an open member refused in an ended bundle reads
-  `stopped`, and its Needs Conductor line quotes the refusal.
+- **a-refused-member-is-stopped-with-its-reason.** In the lane, a member with a legacy refusal reads
+  `stopped`, and its Needs Conductor line quotes the reason. The hand-off inbox routes classified refusals.
 - **live-pass-takes-a-free-game-or-says-unrun.** `work_bundle.py live <id> --for "..." -- CMD` asks `game_lock.py
   query` for the games of the machine it runs on (ArchBig, then ArchSmall; on SteveDesktop, Steve1, then Steve2), and runs CMD under `game_lock.py run` on the first free one. When no game is free
   (held, his hold, `pipe off`, or could not look), it runs nothing and records `UNRUN` with the exact command and each

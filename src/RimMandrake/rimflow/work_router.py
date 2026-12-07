@@ -483,9 +483,11 @@ def machines_of(dispatch, cfg, frame, policy, now, errors):
     return machines
 
 
-def workshop_host(provider, cfg, facts, offer, placed=None):
+def workshop_host(provider, cfg, facts, offer, placed=None, exclude=None):
     """The applied tick's machine decision for a ready, unclaimed Workshop offer."""
     if provider == "claude":
+        if exclude:
+            cfg = dict(cfg, hosts={name: room for name, room in (cfg.get("hosts") or {}).items() if name != exclude})
         return LD.host_first(cfg, facts.get("hosts"), placed or {}, offer)
     from codex_host import place
 

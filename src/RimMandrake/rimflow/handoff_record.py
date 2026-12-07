@@ -367,13 +367,14 @@ def _append(path, ev):
         os.fsync(f.fileno())
 
 
-def write(raw, path=None, table=None, now=None, state_of=ledger_state, conductor_log=None):
+def write(raw, path=None, table=None, now=None, state_of=ledger_state, conductor_log=None, *, once_per_run=False):
     """Write one hand-off record. -> (record, what) where what is `new` or `repeat`.
 
     The router fills `to`, `try` and `repeats`. A record whose case (subject, kind, reason) has an unsettled record
     already adds one to that record's `repeats`, and its newest evidence and next act replace the old ones; no new
     record is written (one record for each case). A new record to the Conductor from a live writer that wrote no old
-    line is also written to the Conductor log while the Conductor does not read the journal (the bridge)."""
+    line is also written to the Conductor log while the Conductor does not read the journal (the bridge).
+    A writer retrying delivery can opt to keep the first record of the same case, writer and run."""
     table = table or load_routes()
     rec, notes = normalise(raw, table, now=now, state_of=state_of)
     p = journal_path(path)
@@ -381,6 +382,10 @@ def write(raw, path=None, table=None, now=None, state_of=ledger_state, conductor
     with _locked(p):
         recs = state(read_events(p))
         case = case_of(rec)
+        if once_per_run and attempt_of(rec):
+            for r in recs.values():
+                if (r["writer"] == rec["writer"] and case_of(r) == case and attempt_of(r) == attempt_of(rec)):
+                    return r, "already"
         # Every successful close ends an episode, including another close after a regression reopened the item.
         for r in (() if closes_ticket(rec) else recs.values()):
             if not r["settled"] and case_of(r) == case:

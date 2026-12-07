@@ -89,5 +89,6 @@ Offline simulation: yes (`design.md` §8). The replay runs the real `write` and 
   hold (tested by the command itself, ticket `RIMMANDRAKE_REPLAY_MEASURED_TWO_WEEKS_THROUGH_HANDOFF_ROUTER`).
 
 The kept-clone return lifecycle has its own page at `clone-return/boundary.md`.
+Work bundle refusals have their own page at `bundle-refusals/boundary.md`.
 
 Later lists beside this page: `polish.md`; `next_version.md` (none yet).

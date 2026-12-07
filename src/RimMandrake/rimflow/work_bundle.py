@@ -367,6 +367,11 @@ ENV = "RM_WORK_BUNDLE"
 LIVE_STATES = ("launching", "live", "restarting")
 REFUSED_HEAD = "REFUSED BY BUNDLE:"
 REFUSED_HEADS = (REFUSED_HEAD, "BUNDLE REFUSED:")     # the role (roles/builder.md) writes the first
+BUNDLE_REFUSAL_KIND = "bundle refused or stopped"
+BUNDLE_REFUSAL_REASONS = frozenset({
+    "fix-unknown", "no-tool", "owner-act", "files-held", "independent", "other-mod",
+    "other-unit", "next-version", "held",
+})
 # a head with a short qualifier before its colon ("REFUSED BY BUNDLE (the L4 level only): ...") is a refusal too: a
 # fault of form in the head never turns a reasoned refusal into an open member
 _REFUSED_RE = re.compile(r"^\s*(REFUSED BY BUNDLE|BUNDLE REFUSED)\b[^:\n]*:", re.I)
@@ -803,7 +808,7 @@ def group(rows, launches, systems, live, join=None):
         # that cannot look, whose brief names that repair, and a close-fix run, whose brief carries its close's refusal,
         # and a take run, whose brief takes a wait that named the Conductor (list_dispatch.take_brief_text), and a chain
         # take run, whose brief judges a chain at its limit and whose kind is its once-only record (chain_take_brief_text)
-        if (r.get("kind") in ("shape", "lane_cause", "close_fix", "take", "chain_take", "direct") or r.get("judge") or r.get("game")
+        if (r.get("handoff") or r.get("kind") in ("shape", "lane_cause", "close_fix", "take", "chain_take", "direct") or r.get("judge") or r.get("game")
                 or r.get("repair_check") or i not in systems):
             if i in launches:
                 keep.append(i)
@@ -1210,7 +1215,9 @@ def overlay(runs, ids, bundles, live):
             elif b.get("state") == "gated" and (b.get("outcomes") or {}).get(m, {}).get("outcome", "open") == "open":
                 r["bundle_resume"] = b["id"]      # a gate refused its restart: the lane owes it one more run
             if (b.get("outcomes") or {}).get(m, {}).get("outcome") == "refused":
-                r["bundle_refused"] = {"id": b["id"], "why": b["outcomes"][m].get("why")}
+                outcome = b["outcomes"][m]
+                r["bundle_refused"] = {"id": b["id"], "why": outcome.get("why"), "classified": bool(outcome.get("reason")),
+                                       "host": b.get("host") or "Archmagi", "unit": outcome.get("refusal_run")}
     return runs
 
 
@@ -1530,6 +1537,20 @@ def cmd_step(o):
     return 0
 
 
+def cmd_refuse(o):
+    """Record the runner's evidence in the checkout that bundle finish reads."""
+    import time_budget as TB
+
+    detail = o.evidence.strip()
+    if not detail:
+        print("REFUSED: --evidence must name what the run tried or what lifts the refusal.", file=sys.stderr)
+        return 2
+    result = subprocess.run([sys.executable, os.path.join(HERE, "cli.py"), "note", o.item,
+                             "--text", f"{REFUSED_HEAD} {o.reason}: {detail}", "--publish"],
+                            timeout=TB.RIMFLOW_S, stdin=subprocess.DEVNULL)
+    return result.returncode
+
+
 # ---- part 4: outcomes, restart and the guard on progress ------------------------------------------------------------
 
 HAND_KILL_RX = re.compile(r"^killed: (?!(?:signal|unknown)\b)")     # mark_killed writes its reason; a death reads signal
@@ -1628,6 +1649,10 @@ def outcomes(rec, facts, now):
                       % f["home"]}
         elif refused:
             out[m] = {"outcome": "refused", "why": f["refusal"]}
+            head = _REFUSED_RE.match(f["refusal"])
+            reason, _, detail = f["refusal"][head.end():].strip().partition(":") if head else ("", "", "")
+            if reason in BUNDLE_REFUSAL_REASONS and detail.strip():
+                out[m].update(reason=reason, detail=detail.strip(), ticket_state=st or "open")
         elif waits:
             out[m] = {"outcome": "waits", "why": "a dated wait to %s" % f["wait_until"]}
         elif routed:
@@ -1679,6 +1704,44 @@ def conductor_say(line, now=None):
     DH.conductor_line(line, now or time.time(), head="WORK BUNDLE")
 
 
+def refusal_line(bundle, member, outcome):
+    return "work bundle %s (%s): %s refused: %s" % (
+        bundle["id"], bundle["system"], member, _one(outcome["why"], 400))
+
+
+def deliver_refusals(bundle, now, say=None):
+    """Deliver classified outcomes from one bundle record, local or copied from its host."""
+    import handoff_record as HR
+    if not any(o.get("reason") and o.get("refusal_run") and m not in (bundle.get("told") or ())
+               for m, o in (bundle.get("outcomes") or {}).items()):
+        return
+    say = say or (lambda line: conductor_say(line, now))
+    with _lock():
+        rec = store_read(bundle["id"]) or bundle
+        told = set(rec.get("told") or [])
+        try:
+            table = HR.load_routes()
+            shadow = not HR.live(table, "work_bundle")
+            for member, outcome in (rec.get("outcomes") or {}).items():
+                unit = outcome.get("refusal_run")
+                if not outcome.get("reason") or not unit or member in told:
+                    continue
+                line = refusal_line(rec, member, outcome)
+                HR.write({"writer": "work_bundle", "ticket": member, "kind": BUNDLE_REFUSAL_KIND,
+                          "outcome": "refused", "reason": outcome["reason"], "next_act": outcome["detail"],
+                          "ticket_state": outcome["ticket_state"] if outcome["ticket_state"] in HR.CLOSED else "open",
+                          "evidence": "run:" + unit, "text": "WORK BUNDLE: " + line if shadow else None},
+                         now=HR.dt.datetime.fromtimestamp(now, HR.dt.timezone.utc), table=table, once_per_run=True)
+                if shadow:
+                    say(line)
+                told.add(member)
+        except (OSError, ValueError, RuntimeError) as err:
+            print("work_bundle: could not deliver refusals for %s: %s" % (rec["id"], err), file=sys.stderr)
+        if told != set(rec.get("told") or []):
+            rec["told"] = bundle["told"] = sorted(told)
+            store_write(rec)
+
+
 def note_end(bid, q, unit, now, say=None):
     """Write what a run's end decided on the record: outcomes, the unit's count, the state; each refusal and a raise
     reach the Conductor log once."""
@@ -1688,7 +1751,8 @@ def note_end(bid, q, unit, now, say=None):
         rec = store_read(bid)
         if not rec:
             return None
-        rec["outcomes"] = q.get("outcomes") or rec.get("outcomes") or {}
+        previous = rec.get("outcomes") or {}
+        rec["outcomes"] = {m: dict(o) for m, o in (q.get("outcomes") or previous).items()}
         rec["outcomes_at"] = now
         for u in rec.get("units") or []:
             if u.get("unit") == unit:
@@ -1701,8 +1765,10 @@ def note_end(bid, q, unit, now, say=None):
         lines = []
         for m in rec["members"]:
             oc = rec["outcomes"].get(m) or {}
-            if oc.get("outcome") == "refused" and m not in told:
-                lines.append("work bundle %s (%s): %s refused: %s" % (bid, rec["system"], m, _one(oc.get("why"), 400)))
+            if oc.get("reason"):
+                oc["refusal_run"] = (previous.get(m) or {}).get("refusal_run") or unit
+            elif oc.get("outcome") == "refused" and m not in told:
+                lines.append(refusal_line(rec, m, oc))
                 told.add(m)
         if q["act"] == "raise" and "raise" not in told:
             lines.append("ALARM work bundle %s (%s) is not restarted: %s. Look at its state file %s; restart it by hand "
@@ -1715,6 +1781,9 @@ def note_end(bid, q, unit, now, say=None):
         store_write(rec)
     finally:
         lk.close()
+    import game_names as GN
+    if GN.machine() != "stevedesktop":
+        deliver_refusals(rec, now, say=say)
     for line in lines:
         try:
             say(line)
@@ -2426,6 +2495,10 @@ def parse(argv=None):
     s = sub.add_parser("step", help="the worker writes the step it is on, for the page")
     s.add_argument("bundle")
     s.add_argument("step")
+    s = sub.add_parser("refuse", help="record a classified refusal for one bundle member")
+    s.add_argument("item")
+    s.add_argument("--reason", required=True, choices=sorted(BUNDLE_REFUSAL_REASONS))
+    s.add_argument("--evidence", required=True)
     s = sub.add_parser("sample", help="record the current ticket's transcript at a boundary")
     s.add_argument("bundle")
     s.add_argument("member")
@@ -2448,7 +2521,7 @@ def parse(argv=None):
 
 def main(argv=None):
     o = parse(argv)
-    return {"sort": cmd_sort, "launch": cmd_launch, "context": cmd_context, "step": cmd_step, "live": cmd_live,
+    return {"sort": cmd_sort, "launch": cmd_launch, "context": cmd_context, "step": cmd_step, "refuse": cmd_refuse, "live": cmd_live,
             "end": cmd_end, "sample": cmd_sample, "samples": cmd_samples}[o.verb](o)
 
 

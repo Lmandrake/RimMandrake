@@ -617,6 +617,8 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None, lea
             out["take"].append(iid)
             row(iid, "gemini_waits", "the Work Desktop worker holds it (an open take in %s)" % DESKTOP_CLAIMS)
             continue
+        if iid in (facts.get("bundle_recovery_items") or ()):
+            continue
         # The provider order otherwise masks the ticket's own park in the Claude starter's reading.
         if ordered_here(it) and it.get("verdict") != "holds" and (why := parked(it, now)):
             out["take"].append(iid)
@@ -1700,6 +1702,8 @@ def offer_gemini(cfg, cst, out, facts, now, available, gemini=None):
         if live >= int(lane.get("max_live", 2)):
             break
         if iid in out["take"] or iid in records or not FR.is_reader(item) or gemini_park(item, now):
+            continue
+        if iid in (facts.get("bundle_recovery_items") or ()):
             continue
         run = facts["runs"].get(iid) or {}
         if item.get("claimed") or run.get("live") or run.get("bundle") or item.get("needs") not in (None, "offline"):
