@@ -590,6 +590,27 @@ def t_a_judge_loop_fix_keeps_the_page_fresh():
     same["seal_sha256"] = JB._seal_digest(same)
     R.put({verdicts_rel: "\n".join(json.dumps(x, sort_keys=True) for x in (refuse, same, loop_rec)) + "\n"})
     same_read = MB.read(R.root, MOD, R.commit("same judge pass"))
+    # Two refusals from successive looks, two recorded fixes, and a fresh judge's PASS at the final fix.
+    git(R.root, "checkout", "-q", "--detach", fix_sha)
+    R.put({
+        SRC + "/Source/Game/Fire.cs": fire_v3,
+        SRC + "/Assemblies/FixMod.dll": dll_v3,
+        SRC + "/Assemblies/FixMod.dll.srchash": stamp(fire_v3, dll_v3),
+    })
+    second_fix = R.commit("second judge-loop fix")
+    second_refuse = dict(refuse, look_id=passed["look_id"], writer=passed["writer"], commit=fix_sha,
+                         sealed_at=passed["sealed_at"])
+    second_refuse["seal_sha256"] = JB._seal_digest(second_refuse)
+    final_id = "LOOK-FixMod-blind_round-1-r3"
+    final_pass = dict(passed, look_id=final_id, writer="JUDGE." + final_id, commit=second_fix,
+                      sealed_at="2026-12-07T02:10:00Z")
+    final_pass["seal_sha256"] = JB._seal_digest(final_pass)
+    multi_loop = dict(loop_rec, commit=second_fix, looks=[refuse["look_id"], second_refuse["look_id"], final_id],
+                      repairs=loop_rec["repairs"] + [{"kind": "mod_fault", "commit": second_fix,
+                                                     "baseline": fix_sha, "look_id": second_refuse["look_id"]}])
+    R.put({verdicts_rel: "\n".join(json.dumps(x, sort_keys=True)
+                                  for x in (refuse, second_refuse, final_pass, multi_loop)) + "\n"})
+    multi_read = MB.read(R.root, MOD, R.commit("publish validation of both repairs"))
     git(R.root, "checkout", "-q", "--detach", R.built)
     # Helper checks used by judge_beside.run_card_remediation
     cc_prod = MB.code_changes_at(R.root, MOD, R.built, [SRC + "/Source/Game/Fire.cs", SRC + "/Source/SelfTest/T.cs"])
@@ -599,11 +620,13 @@ def t_a_judge_loop_fix_keeps_the_page_fresh():
           and any("judge-loop validation:" in n for n in val_read["notes"])
           and has(outside_read, "is older than the change")
           and has(same_read, "is older than the change")
+          and multi_read["state"] == MB.BUILT
+          and any("judge-loop validation:" in n for n in multi_read["notes"])
           and cc_prod == [SRC + "/Source/Game/Fire.cs"] and cc_test == []
           and MB.page_not_older_than_code(R.root, MOD, R.built) is True
           and MB.page_not_older_than_code(R.root, MOD, fix_sha) is False)
     return ok, (faults(unval), val_read["state"], val_read["notes"], faults(outside_read), faults(same_read),
-                cc_prod, cc_test)
+                multi_read["state"], faults(multi_read), cc_prod, cc_test)
 
 
 def main():

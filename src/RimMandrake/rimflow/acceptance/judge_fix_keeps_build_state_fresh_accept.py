@@ -13,6 +13,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -357,7 +358,8 @@ def test_judge_loop_fixer_instruction_and_check():
     # 1. Fixer updates build_state.md in same commit -> loop passes and tip reads BUILT with no repair run
     root1, rc1, res1, prompts1, tip1, err1 = _run_loop_case("loop_updates_page", update_page=True)
     check("fixer prompt instructs updating build_state.md in same commit",
-          prompts1 and "build_state.md" in prompts1[0], prompts1[:1])
+          prompts1 and re.search(r"\bupdate\b[^.]*\bbuild_state\.md\b[^.]*\bin the same commit\b",
+                                 prompts1[0], re.IGNORECASE), prompts1[:1])
     check("judge loop with updated build_state.md passes", rc1 == 0 and res1.get("verdict") == "PASS",
           (rc1, res1, err1))
     mb1 = MB.read(root1, MOD, tip1)
