@@ -352,7 +352,8 @@ def t_a_spent_live_set_at_stage6_goes_with_the_visit_to_a_free_game():
     Conductor launched a run by hand. The real tick (decide, the autonomy layer, execute) runs here on the in-game
     fixture of selftest_maturation (Pyrelands, visit 1 owed), a non-pilot as Graffiti was, with a stand-in bridge per
     game (the game lock) and a fake launcher: both games free -> one launch on a free game that carries the item;
-    both games held -> a wait that names each game; after that run ended with the item still open -> the pause."""
+    while the carrying run is live -> live; after that run ends with the item still open -> the pause;
+    both games held -> a wait that names each game."""
     import control
     import selftest_maturation as SM
     import selftest_maturation_dispatch as SD
@@ -413,6 +414,10 @@ def t_a_spent_live_set_at_stage6_goes_with_the_visit_to_a_free_game():
         game = (first[0][1].get("game") if first else None)
         ok_launch = (r1.get("decision") == "launched" and len(first) == 1 and game in ("a", "b")
                      and item in (first[0][1].get("game_items") or []) and not r1.get("need"))
+        world["live"] = ["u-visit"]
+        running = tick(300)
+        ok_live = running.get("decision") == "live" and len(launched) == 1
+        world["live"] = []
         r2 = tick(600)      # the carrying run ended (nothing live) and the item is still open: the pause, no 2nd launch
         ok_spent = r2.get("decision") == "fixer_spent" and len(launched) == 1
         seed()
@@ -428,9 +433,10 @@ def t_a_spent_live_set_at_stage6_goes_with_the_visit_to_a_free_game():
                         launch=lambda *a, **k: seen.append(k) or (0, "DETACHED u", "u"), game_items=[item], game="a")
         ok_brief = bool(seen) and item in str(seen[0].get("preface")) and "LEFT OPEN:" in str(seen[0].get("preface")) \
             and "game_items" not in seen[0]
-        return ok_launch and ok_spent and ok_wait and ok_brief, {"brief": ok_brief,
+        return ok_launch and ok_live and ok_spent and ok_wait and ok_brief, {"brief": ok_brief,
                                                     "free": (r1.get("decision"), r1.get("why"), r1.get("need"),
                                                              [k for _a, k in first]),
+                                                    "live": (running.get("decision"), running.get("why")),
                                                     "after": (r2.get("decision"), r2.get("why")),
                                                     "held": (r3.get("decision"), text, r3.get("need"))}
     finally:
