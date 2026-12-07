@@ -92,11 +92,13 @@ def t_a_missing_field_is_repaired_or_refused_by_name():
         assert "no-such-reason" in str(e)
     else:
         raise AssertionError("an unknown reason was written")
-    r, what = H.write(rec(ticket_state=None, at="not a time", to="Conductor", **{"try": 7}), path=p, table=TABLE,
+    r, what = H.write(rec(ticket_state=None, at="not a time", to="Conductor", repeats=7, **{"try": 7}),
+                      path=p, table=TABLE,
                       now=T0, state_of=lambda i: "open")
     assert what == "new" and r["ticket_state"] == "open", "ticket_state was not read from the ledger"
     assert r["at"] == H.iso(T0), "a bad `at` was not replaced by the time of writing"
     assert r["try"] == 1 and r["to"] == "list_dispatch", "the writer's own to/try were taken"
+    assert r["repeats"] == 0, "the writer's own repeats count was taken"
     r2, _ = w(p, outcome="alarm", reason=None, kind="a run long on one check", ticket="T_ALARM_ONE")
     assert r2["reason"] == "-" and r2["to"] == "Conductor", "an alarm with no reason was not written with '-'"
 
