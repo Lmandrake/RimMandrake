@@ -235,8 +235,29 @@ def t_simulation_isolates_live_host_state():
 
 
 
+class RouterSimCase(unittest.TestCase):
+    def __init__(self, fn):
+        self._fn = fn
+        super().__init__(methodName="runTest")
+
+    def id(self):
+        return f"{type(self).__module__}.{type(self).__name__}.{self._fn.__name__}"
+
+    def __str__(self):
+        return f"{self._fn.__name__} ({type(self).__name__})"
+
+    def runTest(self):
+        global check
+        prev = check
+        check = self
+        try:
+            self._fn()
+        finally:
+            check = prev
+
+
 def main():
-    tests = unittest.TestSuite(unittest.FunctionTestCase(fn) for fn in (
+    tests = unittest.TestSuite(RouterSimCase(fn) for fn in (
         t_history_checkpoints_use_real_decisions, t_event_arrival_and_pickup_are_distinct,
         t_quota_truth_and_observations_are_distinct, t_stop_checks_each_machine,
         t_adversarial_events_are_reproducible, t_planted_faults_turn_checks_red, t_review_counterexamples, t_recorded_account_passes_calibrate,
