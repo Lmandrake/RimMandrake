@@ -122,7 +122,10 @@ def t_unread_inputs_do_not_look_empty_on_the_page():
                 elif source == "SteveDesktop account notice":
                     check.assertEqual(s["machines"][R.STEVE]["gate_why"], s["errors"][source])
                 elif source == "Claude lane":
-                    check.assertIsNone(json.loads(json.dumps(s))["waits"])
+                    output = io.StringIO()
+                    with patch.object(R, "collect", return_value=s), contextlib.redirect_stdout(output):
+                        check.assertEqual(R.main(["snapshot"]), 0)
+                    check.assertIsNone(json.loads(output.getvalue())["waits"])
                     check.assertIn("**Shadow plan and waits** · COULD NOT LOOK (shadow rows), COULD NOT LOOK (recorded waits)", page)
                 else:
                     check.assertIn("**Routes** · COULD NOT LOOK", page)

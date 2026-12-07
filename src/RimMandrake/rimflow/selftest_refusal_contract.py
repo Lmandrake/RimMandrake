@@ -86,8 +86,8 @@ def malformed(root):
     vp["passed"] = [{"clause": "C2", "evidence": ["scene.log"]}]
     vp["refusals"][0].update(evidence=["shot.png", "scene.log"],
                              observed="only two hook tops show above the rim, no rails cross the tan wall strip")
-    check("picture+text evidence: observed that describes the picture is well formed",
-          not any("observed quotes" in e for e in RC.check(vp, gp)), RC.check(vp, gp))
+    errors = RC.check(vp, gp)
+    check("picture+text evidence: observed that describes the picture is well formed", errors == [], errors)
     vt = good()
     vt["refusals"][0].update(evidence=["scene.log:2", "scene.log"], observed="seems wrong to me")
     check("text-only evidence: observed quoting nothing is still refused",
