@@ -119,7 +119,7 @@ def dwell(evs, ids, end, lapse=LAPSE_CALLS):
             focus, quiet = frozenset(hits), 0
         else:
             quiet += 1
-            if quiet > lapse:
+            if quiet >= lapse:
                 focus = frozenset()
         nxt = evs[i + 1][0] if i + 1 < len(evs) else end
         for k in focus:

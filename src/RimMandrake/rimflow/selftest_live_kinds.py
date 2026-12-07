@@ -381,7 +381,10 @@ def t_hunt_open_tells_both():
         none = not os.path.exists(log) and not seen
         ok = H.main(full, runner(0))
         text = open(log, encoding="utf-8").read()
-        noted = len(seen) == 1 and seen[0][2:4] == ["note", full[0]] and "HUNT OPENED: what happened: lifted once" in seen[0][5]
+        payload = ("what happened: lifted once | why it matters: a prisoner escapes | next step: order the rescue | "
+                   "cost: one load")
+        noted = (len(seen) == 1 and seen[0][2:5] == ["note", full[0], "--text"]
+                 and seen[0][5] == "HUNT OPENED: " + payload)
         failed = H.main(full, runner(4))
         os.environ["RM_CONDUCTOR_LOG"] = os.path.join(d, "no_such_dir", "log.md")
         n = len(seen)
@@ -392,7 +395,7 @@ def t_hunt_open_tells_both():
         os.environ.pop("RM_CONDUCTOR_LOG") if old is None else os.environ.update(RM_CONDUCTOR_LOG=old)
         shutil.rmtree(d, ignore_errors=True)
     return (blanks == [2] * 5 and none and ok == 0 and text.count("HUNT OPENED") == 1 and "RAISE FIRST" in text
-            and full[0] in text and noted and failed == 4 and nolog == 3 and len(seen) == n), (
+            and full[0] + ": " + payload in text and noted and failed == 4 and nolog == 3 and len(seen) == n), (
         blanks, none, ok, text, noted, failed, nolog)
 
 

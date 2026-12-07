@@ -118,6 +118,10 @@ def t_a_check_time_is_never_longer_than_the_run():
 
 
 def t_the_focus_lapses():
+    evs = [(T0, "run sc_gas")] + [(T0 + i, "ls") for i in range(1, RP.LAPSE_CALLS + 1)]
+    tot, focus = RP.dwell(evs, set(IDS), T0 + 4000)
+    check("the-focus-lapses: clears on the tenth unnamed call", tot == {"sc_gas": RP.LAPSE_CALLS} and focus == [],
+          "%s %s" % (tot, focus))
     evs = [(T0, "run sc_gas")] + [(T0 + 10 * (i + 1), "ls") for i in range(11)] + [(T0 + 7200, "ls")]
     tot, focus = RP.dwell(evs, set(IDS), T0 + 7300)
     check("the-focus-lapses", tot.get("sc_gas", 0) <= 110 and focus == [], "%s %s" % (tot, focus))
