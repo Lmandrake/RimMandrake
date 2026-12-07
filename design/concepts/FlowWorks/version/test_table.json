@@ -5160,6 +5160,8 @@
   },
   "sc_ladder_weight": {
    "id": "sc_ladder_weight",
+   "map_kinds": ["settlement", "colony"],
+   "map_kinds_why": "the scene loads its fixture save, a debug quicktest colony (250 x 250) with its starting colonists: a colony map, registered as a colony stage 2026-12-07 so its runs name their map kind",
    "kind": "live_minimal",
    "stage": "6",
    "file": "src/RimMandrake/FlowWorks/northstar/scene_ladder_weight.py",
@@ -5217,6 +5219,8 @@
   },
   "sc_tank_port_first_hose": {
    "id": "sc_tank_port_first_hose",
+   "map_kinds": ["settlement", "colony"],
+   "map_kinds_why": "the scene loads its fixture save, a debug quicktest colony (250 x 250) with its starting colonists: a colony map, registered as a colony stage 2026-12-07 so its runs name their map kind",
    "kind": "live_minimal",
    "stage": "6",
    "file": "src/RimMandrake/FlowWorks/northstar/scene_tank_port_first_hose.py",
