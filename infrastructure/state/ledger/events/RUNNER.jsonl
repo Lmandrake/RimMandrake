@@ -14349,3 +14349,8 @@
 {"seat":"RUNNER","event":"raise","id":"OPS_TIMER_REPAIR_PRXC_XKGA","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-07T15:01:34Z","tsn":1796655694291811890}
 {"seat":"RUNNER","event":"live","id":"OPS_RIMWORLD_VERSION_OFF_RESTORE_WZOJ","result":"broken","detail":"Ops alarm RIMWORLD_VERSION_OFF: games off the expected RimWorld version: Workshop mod rw.mod.simplestairs (3526906079) on Archmagi, loaded by ArchSmall, lost Ri","ts":"2026-12-07T15:01:43Z","tsn":1796655703308398216}
 {"seat":"RUNNER","event":"raise","id":"OPS_RIMWORLD_VERSION_OFF_RESTORE_WZOJ","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-07T15:01:52Z","tsn":1796655712245160579}
+{"seat":"RUNNER","event":"live","id":"OPS_INGAME_VISIT_NO_PROGRESS_FYQL","result":"kept","detail":"sweep: running again","ts":"2026-12-07T15:04:16Z","tsn":1796655856327728898}
+{"seat":"RUNNER","event":"live","id":"OPS_MATURATION_HAND_ACT_UNFOLDED_ZLWA","result":"kept","detail":"sweep: running again","ts":"2026-12-07T15:04:25Z","tsn":1796655865813330739}
+{"seat":"RUNNER","event":"live","id":"OPS_RIMWORLD_VERSION_OFF_RESTORE_WZOJ","result":"kept","detail":"sweep: running again","ts":"2026-12-07T15:04:37Z","tsn":1796655877193669601}
+{"seat":"RUNNER","event":"live","id":"OPS_TIMER_REPAIR_PRXC_XKGA","result":"kept","detail":"sweep: running again","ts":"2026-12-07T15:04:47Z","tsn":1796655887312211263}
+{"seat":"RUNNER","event":"note","id":"OPS_INGAME_VISIT_DRIVE_DPOF","text":"ops_watch: cleared at 2026-12-07T15:09:59Z (maturation.ingame_visit_owed_no_driver_min now 0.0)","ts":"2026-12-07T15:10:13Z","tsn":1796656213194091050}
