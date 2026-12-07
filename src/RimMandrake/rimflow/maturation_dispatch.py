@@ -233,6 +233,9 @@ BUILD_PROVIDER_SETTING = "mod_pipeline.build_provider"
 STEWARD_PROVIDER_SETTING = "mod_pipeline.steward_provider"
 BUILD_PROVIDERS = ("claude", "gemini", "codex")
 DEFAULT_BUILD_PROVIDER = "claude"
+# Live units that run on the Codex or Gemini/Antigravity account, never on the Claude account
+# (RIMMANDRAKE_COUNT_ONLY_CLAUDE_RUNS_AGAINST_MOD_LIVE_CAP).
+NON_CLAUDE_UNIT_PREFIXES = ("rm-codex-lane-", "rm-codex-job-", "rm-gemini-job-", "whole-job:")
 WHOLE_JOB_FAIL_OUTCOMES = ("error", "hang guard", "stalled", "killed", "void")
 # danger=a broken whole-job Stage 3 build fails on every tick in an unattended loop; evidence=ticket
 # RIMMANDRAKE_BUILD_TICK_SENDS_MOD_BUILDS_TO_GEMINI_BY_ONE_SETTING and codex_lane.GEMINI_TRIES=2; ends no work
@@ -392,9 +395,19 @@ def overlay_whole_jobs(cfg, st, facts, fx=None):
                     continue
             req = rec.get("request") if isinstance(rec.get("request"), dict) else {}
             prov = str(req.get("provider") or rec.get("provider") or "").strip().lower()
+            if not prov:
+                kind = str(rec.get("kind") or "").strip().lower()
+                unit_hint = str(rec.get("unit") or "")
+                if kind.startswith("gemini") or unit_hint.startswith("rm-gemini-job-"):
+                    prov = "gemini"
+                elif not rec.get("direct") or unit_hint.startswith(("rm-codex-lane-", "rm-codex-job-")):
+                    prov = "codex"
+                else:
+                    bp = build_provider(cfg, mod)
+                    prov = bp if bp != DEFAULT_BUILD_PROVIDER else "codex"
             entry = {
                 "item": iid, "state": rec.get("state"), "unit": rec.get("unit"),
-                "provider": prov or build_provider(cfg, mod), "host": rec.get("host") or "Archmagi",
+                "provider": prov, "host": rec.get("host") or "Archmagi",
                 "attempt": rec.get("attempt"), "outcome": rec.get("outcome"),
                 "ended": rec.get("ended") or rec.get("remote_finished_at"),
                 "why": rec.get("why"), "queued_at": rec.get("queued_at") or rec.get("at"),
@@ -419,8 +432,17 @@ def overlay_whole_jobs(cfg, st, facts, fx=None):
             iid = row.get("item")
             if iid not in tracked_items and _whole_item_mod(iid, row, adv) != mod:
                 continue
-            prov = str(row.get("provider") or "").strip().lower() or build_provider(cfg, mod)
+            prov = str(row.get("provider") or "").strip().lower()
             unit = row.get("unit")
+            if not prov:
+                unit_hint = str(unit or "")
+                if unit_hint.startswith("rm-gemini-job-"):
+                    prov = "gemini"
+                elif unit_hint.startswith(("rm-codex-job-", "rm-codex-lane-")):
+                    prov = "codex"
+                else:
+                    bp = build_provider(cfg, mod)
+                    prov = bp if bp != DEFAULT_BUILD_PROVIDER else "codex"
             if row.get("status") == "running" and unit:
                 if unit not in live:
                     live.append(unit)
@@ -443,8 +465,15 @@ def overlay_whole_jobs(cfg, st, facts, fx=None):
             if (isinstance(got, dict) and got.get("unit") and not str(got["unit"]).startswith("whole-job:")
                     and (not te.get("unit") or str(te.get("unit")).startswith("whole-job:"))):
                 te["unit"] = got["unit"]
+        nc = list(f.get("non_claude_units") or [])
+        for e in whole_live:
+            u = e.get("unit")
+            if u and u not in nc and str(e.get("provider") or "").strip().lower() != DEFAULT_BUILD_PROVIDER:
+                nc.append(u)
         extra = {"live_units": live, "last_end": last_end, "whole_live": whole_live,
                  "whole_queued": whole_queued, "whole_by_item": by_item}
+        if nc:
+            extra["non_claude_units"] = nc
         if ws["unread"]:
             extra["whole_job_unread"] = ws["unread"]
         out[mod] = dict(f, **extra)
@@ -642,11 +671,50 @@ def is_build_item(item):
     return len(parts) > 2 and parts[1] == "BUILD"
 
 
+def _is_non_claude_provider(prov):
+    """True when a run's provider or model names Codex or Gemini (not the Claude account)."""
+    p = str(prov or "").strip().lower()
+    return p in ("codex", "gemini") or p.startswith(("codex", "gemini"))
+
+
+def is_non_claude_unit(unit, f=None):
+    """True when `unit` runs on Codex or Gemini (not the Claude account), so it does not count against
+    mod_pipeline.max_live (RIMMANDRAKE_COUNT_ONLY_CLAUDE_RUNS_AGAINST_MOD_LIVE_CAP)."""
+    u = str(unit or "")
+    if u.startswith(NON_CLAUDE_UNIT_PREFIXES):
+        return True
+    if isinstance(f, dict):
+        if u in (f.get("non_claude_units") or ()) or u in (f.get("non_claude_live") or ()):
+            return True
+        for e in f.get("whole_live") or ():
+            if isinstance(e, dict) and e.get("unit") == u:
+                if str(e.get("provider") or "").strip().lower() != DEFAULT_BUILD_PROVIDER:
+                    return True
+    return False
+
+
+def claude_live_units(f):
+    """-> deduplicated list of live Claude mod runs in `f` that count against mod_pipeline.max_live (excluding
+    Workshop Pipeline lane_units and Codex/Gemini runs). None when live_units cannot be read."""
+    live = (f or {}).get("live_units")
+    if not isinstance(live, list):
+        return None
+    lane = set(f.get("lane_units") or ())
+    seen, out = set(), []
+    for u in live:
+        if u in seen or u in lane or is_non_claude_unit(u, f):
+            continue
+        seen.add(u)
+        out.append(u)
+    return out
+
+
 def live_unit_facts(runs, beside=()):
-    """-> {"live_units", "lane_units", "id_units"} of a mod's placed runs (maturation_now.runs_for_mods). live_units: the
-    live runs placed on the mod, but a lane run beside its files. lane_units: those the ticket lane launched. id_units:
-    those that only their item id places on the mod (no RM_CONTROL_MOD at launch: a hand-launched pipeline repair), which
-    a stop order of the mod's report card does not reach, his hold aside
+    """-> {"live_units", "lane_units", "id_units", "non_claude_units"} of a mod's placed runs
+    (maturation_now.runs_for_mods). live_units: the live runs placed on the mod, but a lane run beside its files.
+    lane_units: those the ticket lane launched. non_claude_units: Codex/Gemini runs that do not count against
+    mod_pipeline.max_live. id_units: those that only their item id places on the mod (no RM_CONTROL_MOD at launch:
+    a hand-launched pipeline repair), which a stop order of the mod's report card does not reach, his hold aside
     (RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK). text_units: those whose launch declared text only
     (RM_CONTROL_WORK=design, or RM_READ_ONLY), a builder aside, which his hold's stop leaves alone when the hold
     allows a design pass (RIMMANDRAKE_FIX_REPORT_CARD_STOP_IGNORES_DESIGN_PASS_ON_HELD_MOD)."""
@@ -658,6 +726,9 @@ def live_unit_facts(runs, beside=()):
                            and (r.get("read_only") or r.get("work") == "design")],
             "lane_units": [r["unit"] for r in runs if r.get("live") and r.get("lane") == LIST_LANE
                            and r["unit"] not in beside],
+            "non_claude_units": [r["unit"] for r in runs if r["unit"] in live
+                                 and (is_non_claude_unit(r["unit"])
+                                      or _is_non_claude_provider(r.get("provider") or r.get("model")))],
             "id_units": [r["unit"] for r in runs if r["unit"] in live and r.get("by") == MN.BY_ITEM_ID]}
 
 
@@ -1321,7 +1392,7 @@ def one_run_fence(facts, rows, launches):
         own = (facts.get(row["mod"]) or {}).get("own_live")
         if row.get("beside") and set(own or ()) <= set(row["beside"]):
             continue    # a judge beside the builder run holds no lease of its own, so it fences nothing
-        if own and takes_slot(row) and (row["mod"] in launches or row.get("decision") == "slots_full"):
+        if own and (takes_slot(row) or row.get("whole_job")) and (row["mod"] in launches or row.get("decision") == "slots_full"):
             row.update(decision="live", aut=None, waits_on=", ".join(own), why="%s is live on it: one ledger run per "
                        "mod; it was: %s" % (", ".join(own), row.get("why")))
             row.pop("need", None)
@@ -1521,24 +1592,29 @@ def add_visit_writers(root, out, records=None, ledger=None):
 
 
 def occupancy(facts):
-    """-> the live runs on advancing mods, or None when any mod's live runs cannot be read: an unknown occupancy is
-    never counted as zero (RIMMANDRAKE_RESERVE_CAP_BEFORE_LAUNCH; it used to skip a non-list and launch). A Workshop Pipeline
-    run on a mod's list item keeps the mod's files (it is live on the mod) and takes no mod slot: that lane has its own
-    (design/specs/2026-11-23-list-dispatch/boundary.md, a-lane-run-on-a-mod-takes-no-mod-slot)."""
-    occ = [f.get("live_units") for f in facts.values()]
-    if not all(isinstance(x, list) for x in occ):
-        return None
-    return sum(len(set(f["live_units"]) - set(f.get("lane_units") or ())) for f in facts.values())
+    """-> the live Claude runs on advancing mods that count against mod_pipeline.max_live, or None when any mod's live
+    runs cannot be read: an unknown occupancy is never counted as zero (RIMMANDRAKE_RESERVE_CAP_BEFORE_LAUNCH; it used
+    to skip a non-list and launch). Excludes Workshop Pipeline lane_units (that lane has its own max_live:
+    design/specs/2026-11-23-list-dispatch/boundary.md, a-lane-run-on-a-mod-takes-no-mod-slot) and Codex/Gemini runs
+    (mod_pipeline.max_live guards Claude runs on the Claude account:
+    RIMMANDRAKE_COUNT_ONLY_CLAUDE_RUNS_AGAINST_MOD_LIVE_CAP)."""
+    total = 0
+    for f in facts.values():
+        cu = claude_live_units(f)
+        if cu is None:
+            return None
+        total += len(cu)
+    return total
 
 
 def no_slot(cfg, live_total, put):
-    """True (the row put) when no launch slot is free: max_live reached, or the occupancy unknown (fails closed)."""
+    """True (the row put) when no Claude launch slot is free: max_live reached, or the occupancy unknown (fails closed)."""
     if live_total is None:
         put("slots_unknown", "the live runs of an advancing mod cannot be read, so the live count is unknown; nothing "
             "launches on an unknown occupancy")
         return True
     if live_total >= int(cfg.get("max_live", 2)):
-        put("slots_full", "%d live runs on advancing mods, the most is %s" % (live_total, cfg.get("max_live", 2)))
+        put("slots_full", "%d live Claude runs on advancing mods, the most is %s" % (live_total, cfg.get("max_live", 2)))
         return True
     return False
 
@@ -1931,6 +2007,10 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
         row = {"mod": mod, "stage": f.get("stage", UNM), "owed": f.get("owed"), "refused": n,
                "refused_ids": ids, "live": f.get("live_units"), "hand_steps": f.get("hand_steps"),
                "bar_fp": f.get("bar_fp")}
+        if isinstance(f.get("live_units"), list):
+            nc_live = [u for u in f["live_units"] if is_non_claude_unit(u, f)]
+            if nc_live:
+                row["non_claude_live"] = nc_live
         if f.get("version"):
             row["version"] = f["version"]
         rows.append(row)
@@ -1964,18 +2044,21 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
             s.pop("owed_since", None)
             s.pop("watch", None)
             if decide_blind(cfg, s, f, row, put, now, account, live_total, releases, fx=fx):
-                # a zero-token rerun or a look riding beside a live builder run takes no additional run slot
-                live_total += 0 if (row.get("cert_rerun_key") or row.get("beside")) else 1
+                # a zero-token rerun, a non-Claude whole job, or a look riding beside a live builder run takes no Claude slot
+                if live_total is not None and not (row.get("cert_rerun_key") or row.get("beside") or row.get("whole_job")):
+                    live_total += 1
                 launches.append(mod)
             continue
         if f.get("stage") == "in_game":
             s.pop("owed_since", None)
             s.pop("watch", None)
             if decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge, releases, games_of, fx=fx):
-                if row.get("cert_reds"):            # the offline builder on red deciders: a run slot, no game
-                    live_total += 1
+                if row.get("cert_reds"):            # the offline builder on red deciders: a Claude slot if Claude, no game
+                    if live_total is not None and not row.get("whole_job"):
+                        live_total += 1
                 elif not row.get("cert_rerun_key"):     # a zero-token rerun takes no run slot and drives no game
-                    live_total += 0 if row.get("game_deploy_start") else 1      # a deploy unit drives a game, no slot
+                    if live_total is not None and not row.get("game_deploy_start"):
+                        live_total += 1      # a deploy unit drives a game, no slot
                     drivers.append("(this tick: %s)" % mod)
                     games_of[drivers[-1]] = row.get("game", "a")
                 launches.append(mod)
@@ -2169,7 +2252,8 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
             got = cert_red_decide(cfg, s, f, row, put, now, account, live_total, cap if cap_ok else 0, releases, fx=fx)
             got = got or cert_rerun_decide(cfg, s, f, row, put, now)
             if got == "launch":
-                live_total += 0 if row.get("cert_rerun_key") else 1     # a zero-token rerun takes no builder slot
+                if live_total is not None and not (row.get("cert_rerun_key") or row.get("whole_job")):
+                    live_total += 1     # a zero-token rerun or non-Claude whole job takes no Claude slot
                 launches.append(mod)
             elif not got:
                 cert_put(put, mod, "blind_challenge", f.get("certificate_why"), f.get("certificate_fix"),
@@ -2272,9 +2356,6 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
                                         "key": "nosignin|%s|%s" % (mod, prov), "why": stop_why}
                 put("provider_unavailable", stop_why, stop_why)
                 continue
-            if no_slot(cfg, live_total, put):
-                continue
-            live_total += 1
             bars = [i for i in ids if i not in M.NON_BAR_REFUSALS]
             whole = mod == "Ignition" and f.get("version") == "0.1.0"
             batch = bars if whole else batch_of(bars, cfg.get("build_batch_bars"))
@@ -2445,10 +2526,6 @@ def cert_red_decide(cfg, s, f, row, put, now, account, live_total, cap, releases
             row["provider_stop"] = {"mod": mod, "provider": prov,
                                     "key": "nosignin|%s|%s" % (mod, prov), "why": stop_why}
             put("provider_unavailable", stop_why, stop_why)
-            return "decided"
-        if no_slot(cfg, live_total, put):
-            if row.get("decision") == "slots_full":
-                row["waits_on"] = cert_red_waits(row)
             return "decided"
         row["provider"] = prov
         row["whole_job"] = True
@@ -5866,7 +5943,7 @@ def pilot_holders(root, cfg, st, facts, rows, launches, now, fx=None):
         elif not account[0]:
             put("account_hold", account[1])
             continue
-        if no_slot(cfg, planned, put):
+        if not use_whole_holder and no_slot(cfg, planned, put):
             continue
         game, whys = None, []
         if game_set:        # the game-only items, on the first free game: a driven game, or one taken this tick, is not
@@ -5906,10 +5983,11 @@ NO_SLOT_AUT = AUT.ACTS     # the pipeline's acts on a concept, not runs: no slot
 
 
 def takes_slot(row):
-    """True when ROW's launch takes a run slot: a zero-token certificate rerun, a deploy unit, a look riding beside
-    a live builder run (`beside`), and the pipeline's acts take none."""
+    """True when ROW's launch takes a Claude run slot (mod_pipeline.max_live): a zero-token certificate rerun, a deploy
+    unit, a look riding beside a live builder run (`beside`), a non-Claude whole job (`whole_job`), and the pipeline's
+    acts take none."""
     return (not row.get("cert_rerun_key") and not row.get("game_deploy_start")
-            and not row.get("beside") and row.get("aut") not in NO_SLOT_AUT)
+            and not row.get("beside") and not row.get("whole_job") and row.get("aut") not in NO_SLOT_AUT)
 
 
 def slots_ahead(rows, launches, mod):
@@ -5944,7 +6022,7 @@ def prioritise(cfg, st, facts, rows, launches, root=None):
             launches = [m for m in launches if m != mod]
             row.update(decision="slots_full", aut=None, waits_on=cert_red_waits(row, ahead) if row.get("cert_reds")
                        else "a free slot%s" % (" (launch priority: %s first)" % ", ".join(ahead) if ahead else ""),
-                why="%d live runs on advancing mods%s, the most is %d; it was: %s" % (
+                why="%d live Claude runs on advancing mods%s, the most is %d; it was: %s" % (
                     base, " plus %s ahead of it on the advancing list (launch priority)" % ", ".join(ahead)
                     if ahead else "", most, row.get("why")))
             continue
@@ -6580,9 +6658,11 @@ def reading(cfg, rows, now):
                          if r.get("decision") == "launched"],
             "needs_conductor": [r["need"] for r in rows if r.get("need")],
             "mods": {r["mod"]: {k: r.get(k) for k in ("decision", "why", "stage", "owed", "refused", "live",
-                                                       "idle_min", "stage_tokens", "stage_live", "cycle", "visit", "exit", "klass",
-                                                       "stop_lifted", "batch", "launch", "pipeline_paused", "build_provider",
-                                                       "steward_provider")}
+                                                       "non_claude_live", "idle_min", "stage_tokens", "stage_live",
+                                                       "cycle", "visit", "exit", "klass", "stop_lifted", "batch",
+                                                       "launch", "pipeline_paused", "build_provider",
+                                                       "steward_provider")
+                                if k != "non_claude_live" or r.get(k)}
                      for r in rows}}
 
 
@@ -7198,9 +7278,10 @@ def held_rows(holds, facts):
     for mod, h in sorted(holds.items()):
         f = next((v for k, v in facts.items() if OH.key(k) == mod), None) or {}
         live = [u for u in f.get("live_units") or [] if isinstance(u, str)]
+        nc = [u for u in live if is_non_claude_unit(u, f)]
         txt = OH.status(h) + ("; %s live on it, allowed to finish" % ", ".join(live) if live else "")
         out.append({"mod": mod, "stage": f.get("stage", UNM), "live": live, "decision": "owner_hold", "klass": "held",
-                    "status": txt, "why": txt})
+                    "status": txt, "why": txt, **({"non_claude_live": nc} if nc else {})})
     return out
 
 
@@ -7211,9 +7292,11 @@ def paused_rows(pz, mods, facts):
     for mod in mods:
         f = facts.get(mod) or {}
         live = [u for u in f.get("live_units") or [] if isinstance(u, str)]
+        nc = [u for u in live if is_non_claude_unit(u, f)]
         txt = PP.reason(pz, mod) + ("; %s live on it, allowed to finish" % ", ".join(live) if live else "")
         out.append({"mod": mod, "stage": f.get("stage", UNM), "live": live, "decision": "pipeline_paused",
-                    "klass": "planned", "pipeline_paused": txt, "status": txt, "why": txt})
+                    "klass": "planned", "pipeline_paused": txt, "status": txt, "why": txt,
+                    **({"non_claude_live": nc} if nc else {})})
     return out
 
 

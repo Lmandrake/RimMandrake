@@ -118,8 +118,16 @@ def tick_of(mod, rd, path, why, now):
     w = str(row.get("why") or row.get("status") or "")
     since = (" for %s min" % row["for_min"]) if isinstance(row.get("for_min"), int) else ""
     waits = " | waits on: %s" % row["waits_on"] if row.get("waits_on") else ""
-    # busy: the mods whose rows name a live run (what a full-slots row waits behind; the row itself names none)
-    busy = sorted(m for m, r in tick_rows(rd).items() if r.get("live"))
+    # busy: the mods whose rows name a live Claude run (what a full-slots row waits behind; Codex-lane and Gemini
+    # runs do not count against mod_pipeline.max_live: RIMMANDRAKE_COUNT_ONLY_CLAUDE_RUNS_AGAINST_MOD_LIVE_CAP)
+    _nc_prefixes = ("rm-codex-lane-", "rm-codex-job-", "rm-gemini-job-", "whole-job:")
+    def _has_claude_live(r):
+        lv = r.get("live")
+        if not isinstance(lv, list):
+            return bool(lv)
+        nc = set(r.get("non_claude_live") or ())
+        return any(not (str(u).startswith(_nc_prefixes) or u in nc) for u in lv)
+    busy = sorted(m for m, r in tick_rows(rd).items() if _has_claude_live(r))
     return {"line": "dispatch tick (%s): %s (%s)%s: %s%s" % (at, dec, k, since, w, waits), "decision": dec, "klass": k,
             "why": w, "for_min": row.get("for_min"), "at_pac": at, "age_s": age, "stale": False,
             "status": row.get("status"), "act": row.get("act"), "busy": busy}

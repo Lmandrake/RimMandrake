@@ -1106,8 +1106,10 @@ def resolve(root, cfg, st, facts, rows, launches, now, fx=None):
         # one automatic run per state, then a steward or fixer within the caps
         if row.get("aut"):
             launches = [m for m in launches if m != mod]
-            ok, why = _gate(cfg, s, row, None if base is None else base + len([m for m in launches if m not in acts]), ver,
-                            live=f.get("live_units"), f=f, root=root, fx=fx)
+            ok, why = _gate(cfg, s, row,
+                            None if base is None else base + sum(
+                                1 for r in rows if r["mod"] in launches and r["mod"] not in acts and MD.takes_slot(r)),
+                            ver, live=f.get("live_units"), f=f, root=root, fx=fx)
             if ok:
                 launches = launches + [mod]
             else:
@@ -2432,12 +2434,6 @@ def _gate(cfg, s, row, live_total, ver, live=None, f=None, root=None, fx=None):
             row["provider_stop"] = {"mod": row["mod"], "provider": sprov,
                                     "key": "nosignin|%s|%s|%s" % (row["aut"], row["mod"], sprov), "why": stop_why}
             return False, ("provider_unavailable", stop_why)
-        if live_total is None:
-            return False, ("slots_unknown", "the live runs of an advancing mod cannot be read; the %s run waits on a "
-                           "readable occupancy" % row["aut"])
-        if live_total >= int(cfg.get("max_live", 2)):
-            return False, ("slots_full", "%d live runs on advancing mods, the most is %s; the %s run (%s) waits for a slot" % (
-                live_total, cfg.get("max_live", 2), row["aut"], row.get("steward_kind") or row.get("fix_item")))
         row["cap"] = 0
         row["whole_job"] = True
         row["provider"] = sprov
@@ -2454,7 +2450,7 @@ def _gate(cfg, s, row, live_total, ver, live=None, f=None, root=None, fx=None):
         return False, ("slots_unknown", "the live runs of an advancing mod cannot be read; the %s run waits on a "
                        "readable occupancy" % row["aut"])
     if live_total >= int(cfg.get("max_live", 2)):
-        return False, ("slots_full", "%d live runs on advancing mods, the most is %s; the %s run (%s) waits for a slot" % (
+        return False, ("slots_full", "%d live Claude runs on advancing mods, the most is %s; the %s run (%s) waits for a slot" % (
             live_total, cfg.get("max_live", 2), row["aut"], row.get("steward_kind") or row.get("fix_item")))
     row["cap"] = cap
     return True, None

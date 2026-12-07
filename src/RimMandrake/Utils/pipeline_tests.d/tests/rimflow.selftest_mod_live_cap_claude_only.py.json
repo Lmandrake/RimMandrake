@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_mod_live_cap_claude_only.py",
+  "seconds": 20,
+  "inputs": [
+    "src/RimMandrake/rimflow/maturation_dispatch.py",
+    "src/RimMandrake/rimflow/maturation_autonomy.py",
+    "src/RimMandrake/Utils/maturation_now.py",
+    "src/RimMandrake/rimflow/mod_next.py",
+    "src/RimMandrake/rimflow/selftest_mod_live_cap_claude_only.py"
+  ],
+  "_why": "mod_pipeline.max_live counts only Claude runs, excluding Codex-lane and Gemini runs"
+}

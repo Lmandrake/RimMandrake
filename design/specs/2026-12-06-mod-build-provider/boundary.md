@@ -26,7 +26,8 @@ sent builds while the Conductor window slept.
   `("claude", "gemini", "codex")` (migration step `mod-build-provider`, initial row `null` = unset). `build_provider(cfg, mod)`
   also accepts a `{mod/default: provider}` map in `cfg`.
 - **stage-3-offline-build.** Advancing mods at `offline_build` with build-work refusals, respecting owner holds,
-  `pipe off`, pipeline pause, `enabled`, `stale_clone`, `one_mod_gate`, `one_run_fence` and `max_live`.
+  `pipe off`, pipeline pause, `enabled`, `stale_clone`, `one_mod_gate`, and `one_run_fence` (`mod_pipeline.max_live`
+  guards Claude runs on the Claude account and does not count or gate Codex/Gemini whole jobs).
 - **permitted-whole-job-hosts.** Archmagi and SteveDesktop (when SteveDesktop is not switched to pipeline-only). Work
   Desktop takes offline pipeline work only and is never a permitted host for mod builds.
 

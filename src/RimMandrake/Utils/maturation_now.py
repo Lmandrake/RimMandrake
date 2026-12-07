@@ -1417,27 +1417,41 @@ def pipeline_units(path):
     return units if ticks else None
 
 
+_NON_CLAUDE_PREFIXES = ("rm-codex-lane-", "rm-codex-job-", "rm-gemini-job-", "whole-job:")
+
+
 def slots_line(rd, launched, max_live):
-    """Who holds the launch slots (RIMMANDRAKE_SHOW_SLOTS_CONDUCTOR_APART_FROM_MODS). max_live counts every live run on
-    an advancing mod, the Conductor's hand launches included (the owner raised it to 4 rather than exempt them), so
-    the line shows the trade: the pipeline's launches apart from the Conductor's. The live runs are the reading's,
-    the pipeline's are ticks.jsonl's; a run the tick never launched is the Conductor's."""
-    lv = {m: (r or {}).get("live") for m, r in (rd.get("mods") or {}).items()}
+    """Who holds the Claude launch slots (RIMMANDRAKE_SHOW_SLOTS_CONDUCTOR_APART_FROM_MODS;
+    RIMMANDRAKE_COUNT_ONLY_CLAUDE_RUNS_AGAINST_MOD_LIVE_CAP). max_live counts every live Claude run on an advancing
+    mod, the Conductor's hand launches included, and excludes Codex-lane and Gemini runs (listed outside cap when live).
+    The live runs are the reading's, the pipeline's are ticks.jsonl's; a Claude run the tick never launched is the
+    Conductor's."""
+    mods_rd = rd.get("mods") or {}
+    lv = {m: (r or {}).get("live") for m, r in mods_rd.items()}
     bad = sorted(m for m, v in lv.items() if not isinstance(v, list))
     if bad:
         return "Slots: UNMEASURED live runs of max_live %s (cannot read %s's live runs)" % (max_live, ", ".join(bad))
-    live = [(m, u) for m, v in sorted(lv.items()) for u in v]
+    live, non_claude = [], []
+    for m, v in sorted(lv.items()):
+        nc_set = set((mods_rd.get(m) or {}).get("non_claude_live") or ())
+        for u in v:
+            if str(u).startswith(_NON_CLAUDE_PREFIXES) or u in nc_set:
+                non_claude.append((m, u))
+            else:
+                live.append((m, u))
     head = "Slots: %d live of max_live %s (the Conductor's launches count against it)" % (len(live), max_live)
+    extra = ("; outside cap (non-Claude): %d (%s)" % (
+        len(non_claude), "; ".join("%s: %s" % (m, u) for m, u in non_claude))) if non_claude else ""
     if launched is None:
-        return head + ": who launched them UNMEASURED (no readable tick in ticks.jsonl)"
+        return head + ": who launched them UNMEASURED (no readable tick in ticks.jsonl)" + extra
     pipe = [(m, u) for m, u in live if u in launched]
     cond = [(m, u) for m, u in live if u not in launched]
     per = {}
     for m, _ in pipe:
         per[m] = per.get(m, 0) + 1
-    return "%s: %d launched by the pipeline (%s), %d by the Conductor (%s)" % (
+    return "%s: %d launched by the pipeline (%s), %d by the Conductor (%s)%s" % (
         head, len(pipe), ", ".join("%s %d" % (m, n) for m, n in sorted(per.items())) or "none",
-        len(cond), "; ".join("%s: %s" % (m, u) for m, u in cond) or "none")
+        len(cond), "; ".join("%s: %s" % (m, u) for m, u in cond) or "none", extra)
 
 
 def dispatch_pipeline(now, errors):
