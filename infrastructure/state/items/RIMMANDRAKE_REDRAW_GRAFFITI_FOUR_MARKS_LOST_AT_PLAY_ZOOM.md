@@ -16,10 +16,10 @@ after a judge that did not make it passes it. The second half, a staging repair:
 tier-A IdeoSigil defs with no maker ideoligion, so the look shows them without their icon; spawn them through a maker of
 the colony ideoligion.
 
-Owner context (for the Conductor): his own look at about 1:00 PM PST 2026-12-06 passed reads_at_play_zoom at the
-Gallery of the walk save (about 38 px, one copy per def). Whether that pass stands over this refusal is his call; the
-steward note of RIMMANDRAKE_ROUTE_GRAFFITI_VISIT_TWO_FAILURES_BACK holds the card text. If he rules that his pass stands,
-this redraw moves to the next-version list and the item is dropped with that reason.
+His ruling: his own look at about 1:00 PM PST 2026-12-06 passed reads_at_play_zoom at the Gallery of the walk save
+(about 38 px, one copy per def), and at about 6:00 PM PST he ruled that this pass stands over the sealed look's refusal
+("Let graffiti continue.", ledger OWNER:1796608267751368104). This redraw is next-version work of Graffiti; it does not
+hold version 0.1.0 and sends nothing back.
 
 ## verify
 
