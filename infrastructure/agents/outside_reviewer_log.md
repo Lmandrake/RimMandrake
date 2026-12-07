@@ -3834,3 +3834,11 @@ Outcome: CLEAN
 - result: HANDED BACK
 - why: no outcome check on marked ticket
 - machine: MT-515497
+
+
+## SCAN_UNREAD_PIPELINE pipeline_pause, report-cards boundary, builder.md, handoff routes, and selftests (7 files)   Mon Dec  7 03:46:09 PST 2026
+- files: src/RimMandrake/rimflow/pipeline_pause.py, src/RimMandrake/rimflow/selftest_live_kinds.py, src/RimMandrake/rimflow/selftest_run_peek.py, design/specs/2026-12-01-stages-are-report-cards/boundary.md, src/RimMandrake/rimflow/roles/builder.md, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_handoff_record_writers.py.json, src/RimMandrake/rimflow/handoff_routes.json
+- result: CLEAN
+- what: Read all seven files whole against their pages and tests. `code_review_status.py check` reads CLEAN on `pipeline_pause.py` (46/46) and `builder.md` (62/62, 18/18, 10/10). `boundary_check.py` covers 127 of 127 promises on `2026-12-01-stages-are-report-cards/boundary.md`. `selftest_pipeline_pause.py`, `selftest_report_cards.py`, `selftest_live_kinds.py` (28 tests, 26/26 mutants), `selftest_run_peek.py`, `selftest_handoff_record.py`, `selftest_handoff_record_writers.py`, `selftest_offline_model_rule.py`, `selftest_fresh_judge_beside_game.py`, `selftest_shared_lists.py`, and `tests_name_their_part.py check` (0 refused) all passed. All 22 inputs in `rimflow.selftest_handoff_record_writers.py.json` exist. Marked all seven files clean at `dee5b42014c`. `gemini_scan_census.py` reads `RESULT: 0 left of 2231 matched`.
+- landed: main (with this log entry and clean records)
+- machine: nothing
