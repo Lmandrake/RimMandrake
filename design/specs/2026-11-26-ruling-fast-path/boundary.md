@@ -32,8 +32,8 @@ The command composes parts that exist. It writes no second copy of any of them:
 - **local-commits-under-the-text.** The text commit lands with `./publish`, which also pushes the clone's earlier
   local commits. When the clone holds an unpublished commit of code, the text commit then takes the ordinary door and
   waits for a slot. The command says so in its output before it publishes.
-- **a-section-heading-that-moves.** The section is found by its heading text at the moment of the call. Its words go
-  at the end of that section.
+- **a-section-heading-that-moves.** The section is found by its heading text at the moment of the call. The bullet goes
+  at the end of that section, before its Ledger line.
 - **a-ledger-write-that-fails-half-way.** The acts run in order and stop at the first failure, with the cause named.
   The acts before it stay done (the ledger is append-only); the undo line names how to take each back.
 - **the-hold-mirror.** `mod_owner_hold.py hold` writes the hold into the control store, which binds every launch at
@@ -44,11 +44,16 @@ The command composes parts that exist. It writes no second copy of any of them:
 ## PROMISES (each one is owed a test of the same name)
 
 - **the-acts-run-in-order.** The command records his words on the item (`--owner-said`), then holds each named mod and
-  parks each named ticket with his words, then writes his words into the named section, then files one follow-up item
+  parks each named ticket with his words, then puts the item on the named section's Ledger line with its bullet, then
+  files one follow-up item
   of kind `owed` caused by the item. The ledger acts land through the ledger door before the text is written. The
   text lands through `./publish` of `standing_rulings.md` alone.
-- **his-words-go-in-word-for-word-with-the-event-date.** The section gains one bullet that holds his words exactly as
-  given, the Pacific date and time of the ledger event that recorded them, that event's `tsn`, and the item.
+- **the-item-goes-on-the-ledger-line-with-a-rule-text-owed-bullet.** The section's `Ledger: <ITEM>, ...` line gains the
+  item once (the command makes the line at the end of the section when it is missing, and never adds an item twice). The
+  section gains one bullet, `Rule text owed for the ruling on <ITEM> (<Pacific time>, OWNER event <tsn>): <follow-up
+  item>`, which holds no quote of the user. The user's words live on the ledger, and
+  `src/RimMandrake/rimflow/owner_rulings.py --item <ITEM>` reads them. On the Conductor's route the bullet is the
+  Conductor's text (the ruling and the reason), and the item goes on the Ledger line too.
 - **only-what-the-caller-names.** The command holds only the mods and parks only the tickets that the call names. With
   none named, it holds and parks nothing. It never searches for a mod or a ticket.
 - **a-bad-call-does-nothing.** The command refuses before its first act, and names the repair, when: it has neither
@@ -56,8 +61,8 @@ The command composes parts that exist. It writes no second copy of any of them:
   act alone, `mod_owner_hold.py`); the item, a ticket to park or a mod to hold does not exist; the heading matches no section or more than one;
   `standing_rulings.md` has uncommitted edits in the clone.
 - **the-follow-up-holds-the-slow-part.** The follow-up item names the slow part: the rule line in `CLAUDE.md`, the
-  search for lines that say the opposite, the search for tickets that he did not name, and (when a mod was held) the
-  publish of the hold mirror.
+  search for lines that say the opposite, the search for tickets that he did not name, the ruling written as rule text
+  in its section in place of the "Rule text owed" bullet, and (when a mod was held) the publish of the hold mirror.
 - **the-conductor-route-cites-the-ruling.** With `--per-ruling` and `--why`, the note and each park cite the ruling
   (CLAUDE.md §A fault of form is repaired where it is found: no tool refuses the Conductor's act for lack of a quote).
   The bullet says that the act is the Conductor's under that ruling, and gives the reason as our text, never quoted as

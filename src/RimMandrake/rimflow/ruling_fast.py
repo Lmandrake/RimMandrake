@@ -17,11 +17,16 @@ The acts, in this order (each one an existing part; none is copied here):
   2. each named mod held:          mod_owner_hold.py hold <Mod> --said "<words>"   (the control store binds at once)
      each named ticket parked:     rimflow block <ID> --kind owner --owner-said "<words>"
      then acts 1 and 2 land:       ./publish --ledger OWNER.jsonl <seat shard>
-  3. his words, word for word, with the date of act 1's ledger event, as one bullet at the end of the section of
-     design/RimMandrake/standing_rulings.md whose heading is --section; it lands by ./publish of that file alone (a
-     text-only commit takes the text door, no tree-check slot: publish.py text_door)
+  3. in the section of design/RimMandrake/standing_rulings.md whose heading is --section, which holds rule text and
+     ends with a `Ledger: <ITEM>, ...` line: ITEM goes on that Ledger line once (the line is made at the end of the
+     section when it is missing), and one bullet says rule text is owed for the ruling on ITEM, with the Pacific time
+     and tsn of act 1's ledger event and the follow-up item's id. The file holds no quote of the user: the user's words
+     live on the ledger, and owner_rulings.py --item ITEM reads them. On the Conductor's route the bullet cites the
+     ruling and the reason (our text) instead. It lands by ./publish of that file alone (a text-only commit takes the
+     text door, no tree-check slot: publish.py text_door)
   4. one follow-up item of kind owed (rimflow file), caused by ITEM, for the slow part: the rule line in CLAUDE.md, the
-     lines that say the opposite, the tickets he did not name, and the publish of the hold mirror when a mod was held.
+     lines that say the opposite, the tickets he did not name, the ruling written as rule text in its section in place
+     of the "Rule text owed" bullet, and the publish of the hold mirror when a mod was held.
 It acts only on what the call names: no --hold and no --park means nothing is held or parked. A bad call (blank words,
 an unknown item, ticket or mod, a heading that matches no section or two, uncommitted edits in standing_rulings.md) is
 refused before the first act. It prints at most 5 lines. Exit 0 done, 2 refused (nothing done), 1 an act failed (the
@@ -116,17 +121,17 @@ def when_pacific(ts):
     return p.strftime("%a %Y-%m-%d ") + p.strftime("%I:%M %p %Z").lstrip("0")
 
 
-def bullet(words, event, item, title="", holds=(), parks=(), per_ruling="", why=""):
-    """-> the bullet's lines: his words exactly, the event's Pacific time, tsn and item; wrapped at WIDTH. On the
-    Conductor's route (per_ruling): the ruling and the reason, which are our text, so they are never quoted as his."""
+def bullet(event, item, follow, title="", holds=(), parks=(), per_ruling="", why=""):
+    """-> the bullet's lines, wrapped at WIDTH: rule text is owed for the ruling on the item, with the event's Pacific
+    time and tsn and the follow-up item that owes it. It holds no quote of the user (the user's words are on the
+    ledger). On the Conductor's route (per_ruling): the ruling and the reason, which are our text."""
     lead = "**%s** " % title.strip() if title.strip() else ""
     if per_ruling:
         text = "- %s(the Conductor's act per standing ruling `%s`, %s, OWNER event `%s` on `%s`): %s" % (
             lead, per_ruling, when_pacific(event["ts"]), event.get("tsn") or "?", item, " ".join(why.split()))
     else:
-        text = "- %s(owner, %s, OWNER event `%s` on `%s`): *\"%s\"*" % (lead, when_pacific(event["ts"]),
-                                                                       event.get("tsn") or "?", item,
-                                                                       " ".join(words.split()))
+        text = "- %sRule text owed for the ruling on `%s` (%s, OWNER event `%s`): %s." % (
+            lead, item, when_pacific(event["ts"]), event.get("tsn") or "?", follow)
     done = []
     if holds:
         done.append("`mod_owner_hold.py hold` holds %s" % ", ".join("`%s`" % m for m in holds))
@@ -144,6 +149,34 @@ def insert(lines, start, end, new):
     tail = lines[last]
     gap = [] if (last != start and (tail.lstrip().startswith(("-", "*")) or tail.startswith(" "))) else [""]
     return lines[:last + 1] + gap + new + lines[last + 1:]
+
+
+LEDGER_RX = re.compile(r"^Ledger:\s*(.*?)\s*$")
+
+
+def land_in_section(lines, start, end, item, new):
+    """-> the file's lines with the bullet `new` at the end of the section [start, end) and `item` on the section's
+    `Ledger:` line, once. The bullet goes before the Ledger line; a section with no Ledger line gets one after the
+    bullet."""
+    at = next((j for j in range(end - 1, start, -1) if LEDGER_RX.match(lines[j])), None)
+    if at is None:
+        out = insert(lines, start, end, new)
+        pos = _after(out, new, start)
+        return out[:pos] + ["", "Ledger: %s" % item] + out[pos:]
+    have = [x.strip() for x in LEDGER_RX.match(lines[at]).group(1).split(",") if x.strip()]
+    led = "Ledger: %s" % ", ".join(have + ([] if item in have else [item]))
+    body = lines[:at] + [led] + lines[at + 1:]
+    out = insert(body, start, at, new)
+    pos = _after(out, new, start)
+    return out[:pos] + ([""] if out[pos].strip() else []) + out[pos:]
+
+
+def _after(out, new, start):
+    """-> the index just after the inserted bullet `new` in `out`, searching from `start`."""
+    for k in range(start, len(out) - len(new) + 1):
+        if out[k:k + len(new)] == new:
+            return k + len(new)
+    raise ValueError("the bullet is not in the section after its insert")
 
 
 def follow_up_name(item, taken):
@@ -166,9 +199,10 @@ def follow_up_title(item, event, words, section, holds, parks):
     t = ("Carry the slow part of his ruling on %s (OWNER event %s, %s; his words: \"%s\"; its fast part landed by "
          "ruling_fast.py): write the rule line in CLAUDE.md that points at design/RimMandrake/standing_rulings.md §%s; "
          "search the repo for lines that say the opposite and fix each; search the list for tickets that he did not "
-         "name and that his words touch, and park or change each" % (item, event.get("tsn") or "?",
-                                                                    when_pacific(event["ts"]), " ".join(words.split()),
-                                                                    section))
+         "name and that his words touch, and park or change each; write the ruling as rule text in "
+         "design/RimMandrake/standing_rulings.md §%s, in place of the \"Rule text owed\" bullet for %s" % (
+             item, event.get("tsn") or "?", when_pacific(event["ts"]), " ".join(words.split()), section, section,
+             item))
     if holds:
         t += ("; publish the hold mirror src/RimMandrake/rimflow/mod_owner_hold.json (python3 "
               "src/RimMandrake/rimflow/mod_owner_hold.py mirror, then ./publish it): the hold of %s binds now in the "
@@ -236,6 +270,7 @@ def run(o, doors, rules_path=None, out=None):
         say("REFUSED (nothing done): %s" % e)
         return 2
     step, done, text_sha, follow = "record his words", [], None, ""
+    follow_name = o.follow_up or follow_up_name(o.item, doors.item_exists)
     try:
         why = o.why.strip() or "ruling_fast.py: the fast part of his ruling, carried at once"
         route = o.per_ruling.strip()
@@ -261,19 +296,20 @@ def run(o, doors, rules_path=None, out=None):
             % ("his words" if not route else "the act per %s" % route, o.item, event.get("tsn") or "?", when, "; held %s (binds now in the control store; its mirror "
                "mod_owner_hold.json is written here, unpublished)" % ", ".join(holds) if holds else "",
                "; parked %s" % ", ".join(parks) if parks else "", sha1[:12], s1))
-        step = "write his words into %s" % RULES
-        new = insert(lines, start, end, bullet(o.said, event, o.item, o.title, holds, parks, route, why))
+        step = "write the Ledger line and the bullet into %s" % RULES
+        new = land_in_section(lines, start, end, o.item,
+                              bullet(event, o.item, follow_name, o.title, holds, parks, route, why))
         with open(rules_path, "w", encoding="utf-8") as f:
             f.write("\n".join(new))
         local = doors.local_commits()
         step = "land %s" % RULES
-        text_sha, s2 = doors.publish_text(rules_path, "%s: his words into standing_rulings.md §%s (ruling_fast.py)"
+        text_sha, s2 = doors.publish_text(rules_path, "%s: on the Ledger line of standing_rulings.md §%s (ruling_fast.py)"
                                           % (o.item, lines[start].lstrip("# ").strip()))
-        say("LANDED his words in %s §%s: PUBLISHED %s (%.1f s%s)"
+        say("LANDED the Ledger line and the bullet in %s §%s: PUBLISHED %s (%.1f s%s)"
             % (RULES, lines[start].lstrip("# ").strip(), text_sha[:12], s2,
                "; %d earlier local commit(s) of this clone rode with it" % len(local) if local else ""))
         step = "file the follow-up"
-        follow = o.follow_up or follow_up_name(o.item, doors.item_exists)
+        follow = follow_name
         doors.file(follow, follow_up_title(o.item, event, o.said or "per standing ruling %s: %s" % (route, why),
                                            lines[start].lstrip("# ").strip(), holds, parks), o.item, why)
         sha3, _s3 = doors.publish_ledger("ledger: %s filed for the slow part of his ruling on %s" % (follow, o.item))

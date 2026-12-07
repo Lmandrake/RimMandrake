@@ -133,24 +133,49 @@ def t_the_acts_run_in_order():
     check(bool(f) and f[0][3] == "ITEM_A", "the-acts-run-in-order: the follow-up is caused by the item")
 
 
-def t_his_words_go_in_word_for_word_with_the_event_date():
+def t_the_item_goes_on_the_ledger_line_with_a_rule_text_owed_bullet():
     RF = load()
+    name = "the-item-goes-on-the-ledger-line-with-a-rule-text-owed-bullet"
     rules, d = setup()
     rc, _out = call(RF, d, rules, ["ITEM_A", "--said", WORDS, "--section", "Owner hold"])
     new = open(rules).read()
-    flat = " ".join(new.split())
-    added = [ln for ln in new.splitlines() if ln not in RULES.splitlines()]
-    check(rc == 0 and ('*"%s"*' % WORDS) in flat,
-          "his-words-go-in-word-for-word-with-the-event-date: his words are in the file exactly (rc %s)" % rc)
-    check("2026-11-26 12:45 PM PST" in flat and "1795725958667522790" in flat and "ITEM_A" in flat,
-          "his-words-go-in-word-for-word-with-the-event-date: the bullet carries the event's Pacific time, tsn and item "
-          "(%r)" % added)
     sec = new.split("## Owner hold", 1)[1].split("\n## ", 1)[0]
-    check(WORDS.split()[0] in sec and new.index("Its words stay.") < new.index(WORDS.split(".")[0][:20]),
-          "his-words-go-in-word-for-word-with-the-event-date: the bullet sits at the end of the named section")
-    check(new.replace("\n".join(added) + "\n", "", 1) == RULES,
-          "his-words-go-in-word-for-word-with-the-event-date: nothing else in the file changed")
-    check(all(len(ln) <= 120 for ln in added), "his-words-go-in-word-for-word-with-the-event-date: lines wrap at 120")
+    led = [ln for ln in sec.splitlines() if ln.startswith("Ledger:")]
+    check(rc == 0 and led == ["Ledger: ITEM_A"],
+          "%s: a section with no Ledger line gets one, holding the item once (rc %s, %r)" % (name, rc, led))
+    check(sec.rstrip().endswith("Ledger: ITEM_A") and new.index("Its words stay.") < new.index("Rule text owed"),
+          "%s: the bullet and the Ledger line sit at the end of the named section (%r)" % (name, sec))
+    flat = " ".join(sec.split())
+    f = [e for e in d.log if e[0] == "file"]
+    check("Rule text owed for the ruling on `ITEM_A`" in flat and "2026-11-26 12:45 PM PST" in flat
+          and "1795725958667522790" in flat and bool(f) and f[0][1] in flat,
+          "%s: the bullet names the item, the Pacific time, the tsn and the follow-up item (%r)" % (name, flat))
+    words_flat = " ".join(new.split())
+    check(all(frag not in words_flat for frag in (WORDS, WORDS.split(".")[0], "The tribes sleep")) and '*"' not in new,
+          "%s: the file holds no quote of the user's words" % name)
+    added = [ln for ln in new.splitlines() if ln not in RULES.splitlines()]
+    check(all(len(ln) <= 120 for ln in added), "%s: lines wrap at 120" % name)
+    rest = new.split("## Mod Design Versions", 1)[1]
+    check(rest == RULES.split("## Mod Design Versions", 1)[1], "%s: the other sections are unchanged" % name)
+    rc2, _o = call(RF, d, rules, ["TICKET_B", "--said", WORDS, "--section", "Owner hold"])
+    new2 = open(rules).read()
+    sec2 = new2.split("## Owner hold", 1)[1].split("\n## ", 1)[0]
+    led2 = [ln for ln in sec2.splitlines() if ln.startswith("Ledger:")]
+    check(rc2 == 0 and led2 == ["Ledger: ITEM_A, TICKET_B"] and sec2.count("Rule text owed") == 2,
+          "%s: a second ruling on the same section adds a second item to the same Ledger line (rc %s, %r)"
+          % (name, rc2, led2))
+    rc3, _o = call(RF, d, rules, ["ITEM_A", "--said", WORDS, "--section", "Owner hold"])
+    sec3 = open(rules).read().split("## Owner hold", 1)[1].split("\n## ", 1)[0]
+    check(rc3 == 0 and [ln for ln in sec3.splitlines() if ln.startswith("Ledger:")] == ["Ledger: ITEM_A, TICKET_B"],
+          "%s: an item already on the Ledger line is never added twice (%r)" % (name, sec3))
+    rules, d = setup()
+    open(rules, "w").write(RULES.replace("- A judge refuses flaws.\n", "- A judge refuses flaws.\n\nLedger: OLD_ONE\n"))
+    rc4, _o = call(RF, d, rules, ["ITEM_A", "--per-ruling", "RULING_X", "--why", "the Conductor's order", "--section",
+                                  "Mod Design Versions, the judge layer"])
+    tail = open(rules).read().split("## Mod Design Versions, the judge layer", 1)[1]
+    check(rc4 == 0 and tail.rstrip().endswith("Ledger: OLD_ONE, ITEM_A") and tail.count("Ledger:") == 1
+          and tail.index("the Conductor's act per standing ruling") < tail.index("Ledger:"),
+          "%s: on the Conductor's route the item joins the existing Ledger line, after the bullet (%r)" % (name, tail))
 
 
 def t_only_what_the_caller_names():
@@ -252,7 +277,7 @@ def t_the_conductor_route_cites_the_ruling():
 
 
 def main():
-    for t in (t_the_acts_run_in_order, t_his_words_go_in_word_for_word_with_the_event_date,
+    for t in (t_the_acts_run_in_order, t_the_item_goes_on_the_ledger_line_with_a_rule_text_owed_bullet,
               t_only_what_the_caller_names, t_a_bad_call_does_nothing, t_the_follow_up_holds_the_slow_part,
               t_at_most_five_lines, t_the_conductor_route_cites_the_ruling):
         try:
