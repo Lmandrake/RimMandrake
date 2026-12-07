@@ -3,10 +3,10 @@ id: RIMMANDRAKE_SLIM_STANDING_RULINGS_TO_RULE_TEXT_KEEP_POINTERS
 title: Slim standing_rulings.md to rule text in place; every § pointer keeps working
 project: rimmaster
 type: build
-status: open
+status: blocked
 owner: lukas
 created: 2026-12-06T23:49:59-08:00
-updated: 2026-12-06T23:49:59-08:00
+updated: 2026-12-07T04:05:53-08:00
 source: manual
 check: "{\"reason\":\"a command check needs the owner-side trusted flag; the acceptance test is in the body\",\"review_by\":\"2026-12-20\",\"type\":\"gap\"}"
 ---
@@ -26,3 +26,4 @@ Acceptance test: `grep -c '^## ' design/RimMandrake/standing_rulings.md` prints 
 
 ## Log
 - 2026-12-06T23:49 mt-400028/ticket: new (manual)
+- 2026-12-07T04:05 mt-400028/ticket: blocked (All steps landed (slim, 12 moves, 1 retired section deleted, ruling_fast.py, 12 CLAUDE.md lines). Acceptance: dangling pointers 22 -> 17 holds; word drop 56,420 -> 42,110 holds; the self-tests that read the file exit as before (23 of 23 after the moves) holds; heading count is 90, not 89, because 'Biome art never blocks' is kept on purpose: its lines 'All biome art in game now is ACCEPTED' and 'Open review sheets stay open' are in no other section, so whether it is overtaken is the user's call. Lift on that answer.)
