@@ -11,7 +11,7 @@
    "7 of the 25 that the Conductor classed legitimate (a named missing access, five things tried, only his ear can judge, another mod's code)"
   ]
  },
- "hash": "8e4ac281721adb97",
+ "hash": "f3b45b86ee0cd1ab",
  "last_run": {
   "at": "2026-11-25T20:51:08Z",
   "cases": "came out the other way: n01, n10, n11, n16",
@@ -125,7 +125,7 @@
    "id": "n25"
   }
  ],
- "reset_at": "2026-12-05T23:43:31Z",
+ "reset_at": "2026-12-07T10:27:05Z",
  "status": "UNTESTED",
  "timeout_s": 3600,
  "tolerate": 3,

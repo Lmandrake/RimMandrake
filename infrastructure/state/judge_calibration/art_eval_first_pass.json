@@ -22,7 +22,7 @@
    "infrastructure/state/art_eval/regression.jsonl rows expect ACCEPT, less `taste` rows"
   ]
  },
- "hash": "190aeee61e2192b7",
+ "hash": "d4a579db7e35e599",
  "last_run": {
   "at": "2026-11-26T09:02:56Z",
   "cases": "0 of 11 planted case(s) came out the other way; 1 of 3 pass decided, 5 of 8 refuse decided; 5 answered 'second look', no verdict (row's abstain)",
@@ -372,8 +372,8 @@
    "id": "first_pass_RM_Vhakk_fb2-r3"
   }
  ],
- "reset_at": "2026-12-05T23:43:31Z",
+ "reset_at": "2026-12-07T10:27:05Z",
  "status": "UNTESTED",
  "timeout_s": 8400,
- "was": "CALIBRATED"
+ "was": "UNTESTED"
 }

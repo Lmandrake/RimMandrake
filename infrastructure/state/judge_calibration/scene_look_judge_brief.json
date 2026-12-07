@@ -15,7 +15,7 @@
    "incendiary Station 6, owner 'Full pass'"
   ]
  },
- "hash": "1648130774671dd7",
+ "hash": "402d72cf001a8140",
  "last_run": {
   "at": "2026-11-26T03:18:34Z",
   "cases": "3 planted case(s) ran and came out as planted",
@@ -81,8 +81,8 @@
    "id": "one_m_pit_ladder_bar"
   }
  ],
- "reset_at": "2026-12-05T23:43:31Z",
+ "reset_at": "2026-12-07T10:27:05Z",
  "status": "UNTESTED",
  "timeout_s": 1200,
- "was": "CALIBRATED"
+ "was": "UNTESTED"
 }
