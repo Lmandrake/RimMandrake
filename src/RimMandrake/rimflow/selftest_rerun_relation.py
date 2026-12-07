@@ -23,6 +23,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from copy import deepcopy
 from unittest.mock import patch
 
@@ -2533,19 +2534,19 @@ class _disk:
         os.environ["RM_RELATE_DISK"] = self.was or "0"
 
 
-def _fresh_answer(tr, rows, tests):
+def _fresh_answer(tr, rows, tests, compare_mod_lists=False):
     """The answer with nothing kept: one relation, computed."""
     RR.forget()
     RR._HOMES.clear()       # the code homes are read once per process, as the next tick's process reads them
     was = os.environ["RM_RELATE_DISK"]
     os.environ["RM_RELATE_DISK"] = "0"
     try:
-        return RR.relate(tr.root, MOD, tests, rows)
+        return RR.relate(tr.root, MOD, tests, rows, compare_mod_lists=compare_mod_lists)
     finally:
         os.environ["RM_RELATE_DISK"] = was
 
 
-def _kept_answer(tr, rows, tests):
+def _kept_answer(tr, rows, tests, compare_mod_lists=False):
     """-> (answer, computed): the answer as the next process would get it (the shared store empty), and whether it had to
     be computed."""
     RR.forget()
@@ -2553,7 +2554,7 @@ def _kept_answer(tr, rows, tests):
     seen, real = [], RR._relate
     RR._relate = lambda *a, **k: (seen.append(1), real(*a, **k))[1]
     try:
-        return RR.relate(tr.root, MOD, tests, rows), bool(seen)
+        return RR.relate(tr.root, MOD, tests, rows, compare_mod_lists=compare_mod_lists), bool(seen)
     finally:
         RR._relate = real
 
@@ -2656,6 +2657,69 @@ def t_a_kept_answer_stands_only_for_the_same_question():
             nogit = lambda *a, **k: subprocess.CompletedProcess(a, 1, b"", b"")    # noqa: E731
             ok(name + ": nothing is kept for a runner that is not git", RR._disk_slot(
                 RR.Relation(tr.root, MOD, tests, runner=nogit), tests, rows, None, False, None, nogit) is None)
+            with patch.dict(os.environ, {"RM_RELATE_DISK": "0"}):
+                ok(name + ": nothing is kept when RM_RELATE_DISK=0",
+                   RR._disk_slot(RR.Relation(tr.root, MOD, tests), tests, rows, None, False, None, subprocess.run) is None)
+            plain = tempfile.mkdtemp(prefix="rerun_relation_nogit_")
+            try:
+                rel_nogit = RR.Relation(tr.root, MOD, tests)
+                rel_nogit.root = plain
+                ok(name + ": nothing is kept for a clone with no .git folder",
+                   RR._disk_slot(rel_nogit, tests, rows, None, False, None, subprocess.run) is None)
+            finally:
+                shutil.rmtree(plain, ignore_errors=True)
+            code_dir = tempfile.mkdtemp(prefix="rerun_relation_code_")
+            try:
+                code_files = ("rerun_relation.py", "declaration_check.py", "mod_built.py")
+                for nm in code_files:
+                    shutil.copyfile(os.path.join(RR.HERE, nm), os.path.join(code_dir, nm))
+                RR.forget()
+                RR._HOMES.clear()
+                with patch.object(RR, "HERE", code_dir):
+                    base_slot = RR._disk_slot(RR.Relation(tr.root, MOD, tests), tests, rows, None, False, None, subprocess.run)
+                    changed_slots = {}
+                    for nm in code_files:
+                        p_nm = os.path.join(code_dir, nm)
+                        orig = open(p_nm, "rb").read()
+                        with open(p_nm, "ab") as f:
+                            f.write(b"\n# changed\n")
+                        changed_slots[nm] = RR._disk_slot(
+                            RR.Relation(tr.root, MOD, tests), tests, rows, None, False, None, subprocess.run)
+                        with open(p_nm, "wb") as f:
+                            f.write(orig)
+                ok(name + ": changed relation code is another question",
+                   base_slot is not None and all(s is not None and s != base_slot for s in changed_slots.values()),
+                   (base_slot, changed_slots))
+            finally:
+                shutil.rmtree(code_dir, ignore_errors=True)
+            tr.git("branch", "mark", tr.base)
+            by_branch = {t: {"mod_sha": "mark"} for t in tests}
+            first_br, _ = _kept_answer(tr, by_branch, tests)
+            tr.git("branch", "-f", "mark", c1)
+            got_br, computed = _kept_answer(tr, by_branch, tests)
+            ok(name + ": a row named by a branch that moves is related again",
+               computed and first_br["rows"]["sc_a"]["state"] == "touched"
+               and got_br["rows"]["sc_a"]["state"] == "untouched"
+               and got_br == _fresh_answer(tr, by_branch, tests), (computed, got_br["rows"]["sc_a"]))
+            tier_tests = deepcopy(tests)
+            tier_tests["sc_b"]["tier"] = "t2"
+            tr.set_table(tier_tests)
+            tr.commit("tier changed")
+            got_false, _ = _kept_answer(tr, rows, tier_tests, compare_mod_lists=False)
+            got_true, computed = _kept_answer(tr, rows, tier_tests, compare_mod_lists=True)
+            ok(name + ": another compare_mod_lists flag is another question",
+               computed and got_false["rows"]["sc_b"]["state"] == "touched"
+               and got_true["rows"]["sc_b"]["state"] == "untouched"
+               and got_true == _fresh_answer(tr, rows, tier_tests, compare_mod_lists=True),
+               (computed, got_false["rows"]["sc_b"], got_true["rows"]["sc_b"]))
+            stale = os.path.join(tr.root, ".git", RR.DISK_DIR, "stale.json")
+            os.makedirs(os.path.dirname(stale), exist_ok=True)
+            with open(stale, "w") as f:
+                f.write("{}")
+            old_t = time.time() - RR.DISK_KEEP_S - 60
+            os.utime(stale, (old_t, old_t))
+            _kept_answer(tr, all_rows(c1, tier_tests), tier_tests, compare_mod_lists=True)
+            ok(name + ": files not asked for in three days are removed", not os.path.exists(stale), stale)
     finally:
         tr.close()
 
