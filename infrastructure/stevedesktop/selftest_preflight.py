@@ -300,6 +300,56 @@ with patch.dict(sys.modules, {"game_paths": SimpleNamespace(GAME_DIR=rb_default)
 check(any(n == "rimbridge_version" for n, _ in res["refused"]),
       "check(): TESTQ_MODS_DIR selects the stale 1.7 install over the compatible default install")
 
+# display_sleep (HARNESS_REPAIR_CAUSE_4C678AD7_2, 2026-12-07): on RimWorld 1.7 (Waylith), Win32Platform.OnPowerSetting
+# sets DisplayOff=true on GUID_CONSOLE_DISPLAY_STATE=0, which sets _occluded=true and skips FrameRenderer.CaptureFrame()
+# (both OnGUI and screenshots) while OnUpdate keeps answering the bridge. SteveDesktop's 30-min VIDEOIDLE made
+# rimworld/get_ui_layout time out on Dialog_NewFactionSpawning even with RimBridgeServer 2.8.0.
+PCFG_0 = Out(0, "Power Scheme GUID: 381b4222 (Balanced)\n  Subgroup GUID: 7516b95f (Display)\n"
+                "    Power Setting GUID: 3c0bc021 (Turn off display after)\n"
+                "      GUID Alias: VIDEOIDLE\n"
+                "    Current AC Power Setting Index: 0x00000000\n"
+                "    Current DC Power Setting Index: 0x0000012c\n")
+PCFG_1800 = Out(0, PCFG_0.stdout.replace("0x00000000", "0x00000708"))
+check(P.read_display_timeout(runner=lambda argv, **kw: PCFG_0) == 0, "read_display_timeout: AC 0x0 -> 0 s")
+check(P.read_display_timeout(runner=lambda argv, **kw: PCFG_1800) == 1800, "read_display_timeout: AC 0x708 -> 1800 s")
+for bad, what in ((Out(1, "", "denied"), "powercfg exit 1"), (Out(0, "no index here"), "powercfg missing AC index")):
+    try:
+        P.read_display_timeout(runner=lambda argv, _b=bad, **kw: _b)
+        check(False, "read_display_timeout raises on " + what)
+    except ValueError:
+        check(True, "read_display_timeout raises on " + what)
+check(P.check_display_sleep(lambda: 0) == (None, None), "display_sleep: AC timeout 0 -> no refusal")
+r = P.check_display_sleep(lambda: 1800)
+check(r[0] and "VIDEOIDLE" in r[0] and "1800" in r[0] and "monitor-timeout-ac 0" in r[0],
+      "display_sleep: AC timeout 1800 s -> refusal naming VIDEOIDLE and cure")
+r = P.check_display_sleep(blind)
+check(r[0] is None and r[1] and "cannot read" in r[1], "display_sleep: unreadable -> skipped, never refused")
+res = P.check(nojob, RUNNER, clone=noclone, env={}, audio_read=lambda: (4, "STOPPED"),
+              game_dir=rb_fresh, display_read=lambda: 1800, hostname="SteveDesktop")
+check(any(n == "display_sleep" for n, _ in res["refused"]) and "display_sleep" in P.note_of(res),
+      "check(): non-zero AC display timeout on SteveDesktop is refused, named in note")
+res = P.check(nojob, RUNNER, clone=noclone, env={}, audio_read=lambda: (4, "STOPPED"),
+              game_dir=rb_fresh, display_read=lambda: 0, hostname="SteveDesktop")
+check(not [x for x in res["refused"] if x[0] == "display_sleep"],
+      "check(): AC display timeout 0 on SteveDesktop -> no display_sleep refusal")
+res = P.check(nojob, RUNNER, clone=noclone, env={"TESTQ_PREFLIGHT_DISPLAY_SLEEP": "0"},
+              audio_read=lambda: (4, "STOPPED"), game_dir=rb_fresh, display_read=lambda: 1800, hostname="SteveDesktop")
+check(not [x for x in res["refused"] if x[0] == "display_sleep"],
+      "TESTQ_PREFLIGHT_DISPLAY_SLEEP=0: the display_sleep check does not run")
+res = P.check(nojob, RUNNER, clone=noclone, env={}, audio_read=lambda: (4, "STOPPED"),
+              game_dir=rb_fresh, display_read=blind, hostname="SteveDesktop")
+check(any(s.startswith("display_sleep: cannot read") for s in res["skipped"]),
+      "check(): unreadable display timeout is listed in skipped")
+res = P.check(nojob, RUNNER, clone=noclone, env={}, audio_read=lambda: (4, "STOPPED"),
+              game_dir=rb_fresh, hostname="Archmagi")
+check(not [x for x in res["refused"] if x[0] == "display_sleep"]
+      and any(s.startswith("display_sleep: not SteveDesktop") for s in res["skipped"]),
+      "check(): non-SteveDesktop host skips display_sleep so Archmagi desk policy never blocks worker selftests")
+res = P.check(nojob, RUNNER, clone=noclone, env={"TESTQ_PREFLIGHT_DISPLAY_SLEEP": "1"},
+              audio_read=lambda: (4, "STOPPED"), game_dir=rb_fresh, display_read=lambda: 1800, hostname="Archmagi")
+check(any(n == "display_sleep" for n, _ in res["refused"]),
+      "TESTQ_PREFLIGHT_DISPLAY_SLEEP=1: runs display_sleep check even off SteveDesktop")
+
 # worker: a refusal is a finished REFUSED/PREFLIGHT attempt, nothing spawned
 check("PREFLIGHT" in S.CAUSES, "schema CAUSES has PREFLIGHT")
 src = open(os.path.join(HERE, "worker.py")).read()

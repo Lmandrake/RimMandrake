@@ -33,6 +33,14 @@ Only causes that HAPPENED have a check (the census is in design/RimMandrake/test
                 major.minor version in `<supportedVersions>` (or lacks `<major.minor>/` when versioned folders exist) is
                 refused before the job runs; Workshop games without a local copy or unreadable `Version.txt` are skipped.
                 TESTQ_PREFLIGHT_RIMBRIDGE_VERSION=0 turns it off.
+  display_sleep (HARNESS_REPAIR_CAUSE_4C678AD7_2, 2026-12-07) On RimWorld 1.7 (Waylith), Windows display sleep
+                (GUID_CONSOLE_DISPLAY_STATE=0) sets Win32Platform.DisplayOff=true -> _occluded=true -> ShouldPresent=false,
+                so EngineApplication.RunFrame runs OnUpdate (the bridge still answers) and returns before
+                FrameRenderer.CaptureFrame (stopping both OnGUI and screenshots); rimworld/get_ui_layout then times out
+                after 2000 ms on Dialog_NewFactionSpawning even with RimBridgeServer 2.8.0. On SteveDesktop (or with
+                TESTQ_PREFLIGHT_DISPLAY_SLEEP=1), a non-zero AC VIDEOIDLE timeout is refused before the job runs; other
+                hosts (Archmagi) and unreadable powercfg states are skipped, never refused.
+                TESTQ_PREFLIGHT_DISPLAY_SLEEP=0 turns it off.
 
 Opt-in (never the cause of an INVALID, and 10 s each): TESTQ_PREFLIGHT_TIER_BUILD=1 runs `modset_builder --tier T`
 (its plan, no --apply) and refuses on an unknown tier or a REFUSING line - not on NOT INSTALLED, which the deploy that
@@ -46,6 +54,7 @@ import json
 import os
 import re
 import shutil
+import socket
 import subprocess
 import sys
 import tempfile
@@ -258,6 +267,34 @@ def check_audio_driver(read=read_driver):
             % (AUDIO_DRIVER, "LOADED" if v == "LOADED" else "re-enabled", start, state, AUDIO_DRIVER)), None
 
 
+def read_display_timeout(win32=WIN32, runner=subprocess.run):
+    """-> AC display sleep timeout (VIDEOIDLE) in seconds (0 = Never). Raises OSError/ValueError when unreadable."""
+    # budget: danger=a hung powercfg.exe (WSL interop) holds the SteveDesktop worker's preflight, and so the lane;
+    # budget: measured 0.03-0.08 s on Archmagi and SteveDesktop (2026-12-07)
+    r = runner([os.path.join(win32, "powercfg.exe"), "/query", "SCHEME_CURRENT", "SUB_VIDEO", "VIDEOIDLE"],
+               stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=30)
+    if r.returncode != 0:
+        raise ValueError("powercfg.exe exit %d: %r" % (r.returncode, (r.stdout + r.stderr)[-120:]))
+    m = re.search(r"Current AC Power Setting Index:\s*0x([0-9a-fA-F]+)", r.stdout)
+    if not m:
+        raise ValueError("powercfg.exe gave no AC VIDEOIDLE index: %r" % r.stdout[-120:])
+    return int(m.group(1), 16)
+
+
+def check_display_sleep(read=read_display_timeout):
+    """-> (refusal or None, skipped reason or None): SteveDesktop AC display sleep must be 0 (Never) so RimWorld 1.7
+    Waylith does not receive DisplayOff and stop FrameRenderer.CaptureFrame (OnGUI + screenshots)."""
+    try:
+        timeout_s = read()
+    except (OSError, ValueError, subprocess.SubprocessError) as e:
+        return None, "cannot read VIDEOIDLE (%s: %s)" % (type(e).__name__, str(e)[:100])
+    if timeout_s == 0:
+        return None, None
+    return ("AC display sleep timeout (VIDEOIDLE) is %d s (want 0): RimWorld 1.7 (Waylith) stops OnGUI and screenshots "
+            "when Windows turns off the display (DisplayOff -> _occluded), causing get_ui_layout timeouts and modal_stuck. "
+            "Turn it off: powercfg /change monitor-timeout-ac 0" % timeout_s), None
+
+
 def _resolve_game_dir(runner, game_dir=None, env=None):
     """-> the game install directory holding Version.txt and Mods/, or None if unresolvable."""
     if game_dir:
@@ -356,7 +393,8 @@ def check_tier_build(job, runner):
     return None
 
 
-def check(job, runner, clone=None, config=None, backups=None, env=None, audio_read=None, game_dir=None):
+def check(job, runner, clone=None, config=None, backups=None, env=None, audio_read=None, game_dir=None,
+          display_read=None, hostname=None):
     """-> {"refused": [(check, reason)], "fixed": [note], "skipped": [note]}. Never raises: a crashed check is skipped."""
     env = os.environ if env is None else env
     res = {"refused": [], "fixed": [], "skipped": []}
@@ -413,6 +451,17 @@ def check(job, runner, clone=None, config=None, backups=None, env=None, audio_re
                 res["refused"].append(("rimbridge_version", r[0]))
             if r[1]:
                 res["skipped"].append("rimbridge_version: " + r[1])
+    if env.get("TESTQ_PREFLIGHT_DISPLAY_SLEEP") != "0":
+        host = (hostname if hostname is not None else socket.gethostname()).lower()
+        if host.startswith("stevedesktop") or env.get("TESTQ_PREFLIGHT_DISPLAY_SLEEP") == "1":
+            r = run("display_sleep", lambda: check_display_sleep(display_read or read_display_timeout))
+            if r:
+                if r[0]:
+                    res["refused"].append(("display_sleep", r[0]))
+                if r[1]:
+                    res["skipped"].append("display_sleep: " + r[1])
+        else:
+            res["skipped"].append("display_sleep: not SteveDesktop (%s)" % host)
     return res
 
 

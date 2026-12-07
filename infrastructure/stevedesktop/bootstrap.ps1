@@ -313,7 +313,9 @@ function Show-Banner([string]$title, [string]$color) {
 function Set-PowerPolicy {
     Invoke-Native 'powercfg.exe' @('/change', 'standby-timeout-ac', '0') | Out-Null
     Invoke-Native 'powercfg.exe' @('/change', 'hibernate-timeout-ac', '0') | Out-Null
-    Invoke-Native 'powercfg.exe' @('/change', 'monitor-timeout-ac', '30') | Out-Null
+    # RimWorld 1.7 (Waylith) stops OnGUI/rendering on GUID_CONSOLE_DISPLAY_STATE=0 (DisplayOff -> _occluded);
+    # keep the display awake on AC so unattended testq runs never hit get_ui_layout / screenshot timeouts (HARNESS_REPAIR_CAUSE_4C678AD7_2).
+    Invoke-Native 'powercfg.exe' @('/change', 'monitor-timeout-ac', '0') | Out-Null
     # Also disables Fast Startup, which breaks Wake-on-LAN from power-off on many boards.
     Invoke-Native 'powercfg.exe' @('/hibernate', 'off') | Out-Null
     # Unattended-sleep timeout (hidden setting) to 0 as well.
@@ -321,7 +323,7 @@ function Set-PowerPolicy {
     Invoke-Native 'powercfg.exe' @('/setactive', 'SCHEME_CURRENT') | Out-Null
     $q = Invoke-Native 'powercfg.exe' @('/query', 'SCHEME_CURRENT', 'SUB_SLEEP', 'STANDBYIDLE')
     if ($q -notmatch 'Current AC Power Setting Index:\s*0x00000000') { return 'set; could not confirm standby AC = 0 (non-English Windows?)' }
-    return 'never sleep/hibernate on AC, fast startup off'
+    return 'never sleep/hibernate/display-off on AC, fast startup off'
 }
 
 function Set-WakeOnLan {

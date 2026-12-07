@@ -22,6 +22,17 @@ def main():
     print("%d bare native call(s) under Stop" % len(bad))
     for b in bad:
         print("  FAIL:", b)
+    # HARNESS_REPAIR_CAUSE_4C678AD7_2 (2026-12-07): RimWorld 1.7 (Waylith) stops OnGUI/rendering when Windows turns off
+    # the console display (DisplayOff -> _occluded -> ShouldPresent=false). Bootstrap and automation must disable AC
+    # monitor sleep (monitor-timeout-ac 0) so unattended runs never hit get_ui_layout / screenshot timeouts.
+    bs_text = "\n".join(SRC)
+    auto_text = (Path(__file__).parent / "kit" / "automation.ps1").read_text(encoding="utf-8")
+    if not re.search(r"'monitor-timeout-ac',\s*'0'", bs_text):
+        bad.append("bootstrap.ps1 does not set monitor-timeout-ac to 0")
+        print("  FAIL:", bad[-1])
+    if not re.search(r"powercfg\s+/change\s+monitor-timeout-ac\s+0\b", auto_text):
+        bad.append("kit/automation.ps1 does not set monitor-timeout-ac to 0")
+        print("  FAIL:", bad[-1])
     return 1 if bad else 0
 
 
