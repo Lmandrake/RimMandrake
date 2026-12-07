@@ -95,7 +95,14 @@ def test_map_fire_clears_live_kernel_state(text=None):
             "using System; using System.Collections; using System.Collections.Generic; using System.Linq; "
             "using System.Reflection; using System.Threading; using System.Threading.Tasks; "
             "static partial class Bridge {\n" + methods.group() + "\n" + entry.group() + "\n}", encoding="utf-8")
-        result = subprocess.run([dotnet, "run", "--project", str(project)], cwd=tmp, text=True,
+        env = {
+            **os.environ,
+            "DOTNET_CLI_UI_LANGUAGE": "en-US",
+            "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT": "1",
+            "DOTNET_ROLL_FORWARD": os.environ.get("DOTNET_ROLL_FORWARD", "Major"),
+            "DOTNET_NOLOGO": "1",
+        }
+        result = subprocess.run([dotnet, "run", "--project", str(project)], cwd=tmp, env=env, text=True,
                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=120)
     check("MapFire removes the in-rect front and ember through the landing tick",
           result.returncode == 0 and "PASS: in-rect front and ember cleared through landing" in result.stdout,
