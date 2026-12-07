@@ -9,6 +9,7 @@ check for the UNMEASURED call too. The live halves are each scene's `live_comman
 
   python3 <this file>     exit 0 = every check PASS, 1 = any FAIL
 """
+import ast
 import os
 import re
 import sys
@@ -86,6 +87,14 @@ def func_bodies(text, prefix):
     return "\n".join(got)
 
 
+def calls_helper(body, helper):
+    if not body:
+        return False
+    return any(isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == helper
+               and len(node.args) == 1 and isinstance(node.args[0], ast.Name) and node.args[0].id == "t"
+               and not node.keywords for node in ast.walk(ast.parse(body)))
+
+
 def checks(text):
     out = []
     for scene, chain, new, strings in SCENES:
@@ -95,7 +104,7 @@ def checks(text):
         if new:
             parts = (body or "") + "\n" + func_bodies(text, helper)
         else:
-            out.append(("%s: %s calls %s(t)" % (scene, chain, helper), bool(body) and (helper + "(t)") in body))
+            out.append(("%s: %s calls %s(t)" % (scene, chain, helper), calls_helper(body, helper)))
             parts = func_bodies(text, helper)
         missing = [s for s in strings if s not in parts]
         out.append(("%s: parts make the owed reads%s" % (scene, (" (missing %s)" % ", ".join(missing)) if missing else ""),
@@ -109,6 +118,10 @@ def checks(text):
 def main():
     text = open(VALIDATION, encoding="utf-8").read()
     res = checks(text)
+    planted = text.replace("    _ten_cinderfall(t)\n", "    # _ten_cinderfall(t)\n", 1)
+    call_check = "sc_three_skies: cinderfall calls _ten_cinderfall(t)"
+    res.append(("a commented-out cinderfall helper call fails its wiring check",
+                planted != text and dict(checks(planted)).get(call_check) is False))
     for what, ok in res:
         print("%s %s" % ("PASS" if ok else "FAIL", what))
     bad = sum(1 for _, ok in res if not ok)

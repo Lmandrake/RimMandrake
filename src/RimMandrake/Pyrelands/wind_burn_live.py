@@ -240,10 +240,10 @@ def main():
                      for f in IGN_SET}
 
         def setf(f, v):
-            rb.call("jawa/mod_settings_field", {"typeName": S, "action": "set", "field": f, "value": str(v)})
+            return rb.call("jawa/mod_settings_field", {"typeName": S, "action": "set", "field": f, "value": str(v)})
 
         def setf_ign(f, v):
-            rb.call("jawa/mod_settings_field", {"typeName": IGN_S, "action": "set", "field": f, "value": str(v)})
+            return rb.call("jawa/mod_settings_field", {"typeName": IGN_S, "action": "set", "field": f, "value": str(v)})
 
         def set_wind(compass_deg):
             if compass_deg < 0:
@@ -374,15 +374,19 @@ def main():
                     except Exception:  # noqa: BLE001 - fixture expires by itself within 6000 ticks
                         pass
                     bad = []
-                    for f, v in prior_pyre.items():           # every field, even after one write fails
+                    for f, v in prior_pyre.items():
                         try:
-                            setf(f, v)
-                        except Exception as ex:  # noqa: BLE001 - recorded; the scene's own error keeps propagating
+                            reply = setf(f, v)
+                            if not (reply or {}).get("success"):
+                                bad.append("%s: %r" % (f, reply))
+                        except Exception as ex:  # keep restoring the remaining fields
                             bad.append("%s: %r" % (f, ex))
                     for f, v in prior_ign.items():
                         try:
-                            setf_ign(f, v)
-                        except Exception as ex:  # noqa: BLE001 - recorded; the scene's own error keeps propagating
+                            reply = setf_ign(f, v)
+                            if not (reply or {}).get("success"):
+                                bad.append("%s.%s: %r" % (IGN_S, f, reply))
+                        except Exception as ex:  # keep restoring the remaining fields
                             bad.append("%s.%s: %r" % (IGN_S, f, ex))
                     out["settings_restore_errors"] = bad
         finally:

@@ -34,11 +34,14 @@ what it is given, so parts 3-5 read them as set.
 
     python3 src/RimMandrake/Pyrelands/selftest_pyrelands_wind_burn_rows.py
 """
+import contextlib
+import io
 import math
 import os
 import re
 import sys
 import types
+from unittest.mock import patch
 
 import numpy as np
 
@@ -82,6 +85,73 @@ GOOD_C = {"fires_before": 0, "lit": 9, "fires_at_0_then_every_250": [9, 6, 2, 0,
 
 def verdict(f=GOOD_F, r=GOOD_R, b=GOOD_B, c=GOOD_C):
     return W.verdict_rows(f, r, b, c)
+
+
+def live_start_and_restore(*, wrong_wind=False, refuse_restore=False):
+    """Drive main through the bridge with independently scripted wind and setting replies."""
+    class Bridge:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_):
+            pass
+
+        def call(self, tool, params):
+            if tool == "jawa/mod_settings_field":
+                field = params["field"]
+                if params["action"] == "get":
+                    return {"value": settings[field]}
+                if refuse_restore and restoring and field == "movingFireEnabled":
+                    return {"success": False, "message": "planted restore refusal"}
+                settings[field] = params["value"]
+                return {"success": True}
+            if tool == "jawa/static_call":
+                self.bearing = float(params["args"])
+                return {"result": True}
+            if tool == "jawa/map_comp_read":
+                bearing = 237 if wrong_wind and self.bearing == 0 else self.bearing
+                return {"values": {"windBearingDeg": bearing}}
+            if tool == "jawa/list_things":
+                return {"countMatched": 0}
+            if tool == "jawa/map_fire":
+                return {"firesStarted": 9}
+
+    @contextlib.contextmanager
+    def snapshot(*_):
+        yield types.SimpleNamespace(evidence={"restore_errors": []})
+
+    def rows(f, r, b, c):
+        nonlocal restoring
+        restoring = True
+        # Keep the real start verdict and isolate it from scripted fire counts.
+        return verdict_rows(f, r, b, c)[:1]
+
+    settings = dict.fromkeys((*W.SET, *W.IGN_SET), "False")
+    settings["firePace"] = "0.75"
+    restoring = False
+    verdict_rows = W.verdict_rows
+    evidence = {}
+    bridge = Bridge()
+    with patch.multiple(W, RimBridge=lambda *_: bridge, resolve_endpoint=lambda: (None, None, None),
+                        scene_snapshot=snapshot, verdict_rows=rows, out=evidence), \
+            patch.object(W, "open", return_value=io.StringIO(), create=True), \
+            contextlib.redirect_stdout(io.StringIO()):
+        status = W.main()
+    return status, evidence, settings
+
+
+status, evidence, settings = live_start_and_restore()
+check(status == 0 and evidence["rows"][0][1] and settings["movingFireEnabled"] == "False",
+      "live start accepts the measured bearing and restores moving fire")
+
+status, evidence, _ = live_start_and_restore(wrong_wind=True)
+check(status == 1 and not evidence["rows"][0][1],
+      "live start refuses east when the component reports a different bearing")
+
+status, evidence, settings = live_start_and_restore(refuse_restore=True)
+check(status == 1 and any("movingFireEnabled" in err for err in evidence["settings_restore_errors"])
+      and settings["firePace"] == "0.75",
+      "a refused movingFireEnabled restore fails the scene and the following restore still runs")
 
 
 NAMES = [n for n, _, _ in verdict()]
