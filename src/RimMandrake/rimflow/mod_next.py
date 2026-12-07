@@ -118,9 +118,11 @@ def tick_of(mod, rd, path, why, now):
     w = str(row.get("why") or row.get("status") or "")
     since = (" for %s min" % row["for_min"]) if isinstance(row.get("for_min"), int) else ""
     waits = " | waits on: %s" % row["waits_on"] if row.get("waits_on") else ""
+    # busy: the mods whose rows name a live run (what a full-slots row waits behind; the row itself names none)
+    busy = sorted(m for m, r in tick_rows(rd).items() if r.get("live"))
     return {"line": "dispatch tick (%s): %s (%s)%s: %s%s" % (at, dec, k, since, w, waits), "decision": dec, "klass": k,
             "why": w, "for_min": row.get("for_min"), "at_pac": at, "age_s": age, "stale": False,
-            "status": row.get("status"), "act": row.get("act")}
+            "status": row.get("status"), "act": row.get("act"), "busy": busy}
 
 
 # ---- the readers, live or fixtures ------------------------------------------------------------------------------------

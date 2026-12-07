@@ -170,10 +170,80 @@ def t_a_badge_of_a_mod_with_no_live_run_names_the_next_step_and_who_takes_it():
     return bad
 
 
+def t_a_waiting_mod_names_what_it_waits_for():
+    """RIMMANDRAKE_NAME_WHAT_EACH_WAITING_MOD_WAITS_FOR_ON_PAGE (the user, 2026-12-07: "Everything else says Waits its step.
+    I don't even know what that means... Waits for... what?"): for each decision the Dispatch tick can write, the real
+    chain (a tick row, mod_next.next_for, maturation_now) gives a badge that names the thing the mod waits for. It is
+    never "waits: its step". The chain is the real one; only the stores are fixtures."""
+    import re
+    import time
+    mn = importlib.import_module("maturation_now")
+    mnx = importlib.import_module("mod_next")
+    aut = importlib.import_module("maturation_autonomy")
+    rimflow = os.path.dirname(os.path.abspath(__file__))
+    with open(os.path.join(rimflow, "maturation_dispatch.py"), encoding="utf-8") as f:
+        src = f.read()
+    # every decision the tick writes: put("<decision>", ...) and row.update(decision="<decision>"), and the wait set
+    decisions = sorted(set(re.findall(r'put\("([a-z_]+)"', src)) | set(re.findall(r'decision="([a-z_]+)"', src))
+                       | set(aut.WAIT) | set(aut.PLANNED))
+    now = time.time()
+    bad = []
+
+    def chain(dec, extra_rows=None, row_extra=None):
+        row = {"decision": dec, "why": "the tick's words for %s" % dec, "live": []}
+        row.update(row_extra or {})
+        if dec == "slots_full":
+            row["why"] = "3 live runs on advancing mods, the most is 2"
+        mods = {"FooMod": row}
+        mods.update(extra_rows or {})
+        reading = {"at": now - 30, "at_pac": "8:00 AM PST", "mods": mods}
+        src_ = {"holds": lambda: {}, "blocked": lambda spec: None, "pause": lambda n: {},
+                "reading": lambda: (reading, "/fx/reading.json", None), "stage": lambda root, mod: "offline_build",
+                "gate": lambda root, mod: {}}
+        r = mnx.next_for("/fx", "FooMod", now=now, gate=False, src=src_)
+        m = {"name": "FooMod", "column": "3", "held": False, "runs": []}
+        m.update(mn.wait_fields(r))
+        m["status"], m["status_what"] = mn.badge_of(m)
+        return m, mn.status_word(m), mn.status_word(m, short=True)
+
+    for dec in decisions:
+        if dec in ("launch", "launched", "would_launch", "owner_hold", "owner", "rested"):
+            continue        # a launch is "the tick launches it"; a hold, an owner step and a rest have their own words
+        m, long_, short = chain(dec)
+        if "its step" in short or "its step" in long_:
+            bad.append("%s: still says its step (%r / %r)" % (dec, short, long_))
+        if dec not in getattr(mn, "TICK_WAIT", {}):
+            bad.append("%s: no row in maturation_now.TICK_WAIT (add what a mod in this decision waits for)" % dec)
+        if short in ("waiting", "", "waits: " + dec.replace("_", " ")) and dec not in getattr(mn, "TICK_WAIT", {}):
+            bad.append("%s: badge %r does not name the thing" % (dec, short))
+    # the three of 2026-12-07, with the facts the page reads
+    m, long_, short = chain("slots_full", {"Ign": {"decision": "live", "why": "x", "live": ["rm-x"]},
+                                           "Flow": {"decision": "live", "why": "y", "live": ["rm-y"]}})
+    if short != "waits: a free run slot" or "Flow, Ign" not in long_ or "3 live runs" not in long_:
+        bad.append("slots_full: %r / %r" % (short, long_))
+    m, long_, short = chain("driver_busy")
+    if short != "waits: a free game" or "free game" not in long_:
+        bad.append("driver_busy: %r / %r" % (short, long_))
+    m, long_, short = chain("stopped", None, {"klass": "paused"})
+    if "Conductor" not in short or "stopped" not in short or "the Conductor" not in long_[:60]:
+        bad.append("stopped: %r / %r" % (short, long_))
+    # a decision the table lacks still names itself; a wait whose decision was not read says could not look
+    m, long_, short = chain("brand_new_decision")
+    if "brand new decision" not in short or "its step" in short:
+        bad.append("an unlisted decision: %r" % short)
+    m = {"name": "FooMod", "column": "3", "held": False, "runs": [], "waits_on": "waiting: some words that name nothing"}
+    m["status"], m["status_what"] = mn.badge_of(m)
+    short, long_ = mn.status_word(m, short=True), mn.status_word(m)
+    if short != "could not look" or "could not look" not in long_ or "some words that name nothing" not in long_:
+        bad.append("no decision read: %r / %r" % (short, long_))
+    return bad
+
+
 def main():
     tests = (t_one_answer, t_id_before_title, t_a_tie_names_none, t_one_alias_table, t_a_run_is_on_its_recorded_stage,
              t_a_run_is_placed_by_its_record_or_its_id_never_its_title,
-             t_a_badge_of_a_mod_with_no_live_run_names_the_next_step_and_who_takes_it)
+             t_a_badge_of_a_mod_with_no_live_run_names_the_next_step_and_who_takes_it,
+             t_a_waiting_mod_names_what_it_waits_for)
     fails = 0
     for t in tests:
         bad = t()

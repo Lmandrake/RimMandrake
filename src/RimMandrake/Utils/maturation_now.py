@@ -340,11 +340,12 @@ _READERS = {}
 
 
 def mod_next_text(root, folder, held_state=None, live=True):
-    """-> ("Waits on", "Next") for one mod: mod_next.next_for without the exit tests (the one home; one read of each
-    store per page). A mod held at intake ("not started") waits on that. A reading that fails says UNMEASURED."""
+    """-> ("Waits on", "Next", who, act, tick) for one mod: mod_next.next_for without the exit tests (the one home; one
+    read of each store per page). A mod held at intake ("not started") waits on that. A reading that fails says
+    UNMEASURED. tick: {"decision", "busy"} of the tick's row when the wait is the tick's own words, else None."""
     if not live:        # --no-live: the holds, switches, pause and tick reading are live stores, not read
         why = "UNMEASURED (--no-live: the holds, switches and the Dispatch tick's reading are not read)"
-        return (held_state or why), why, None, None
+        return (held_state or why), why, None, None, None
     try:
         import mod_next as MN   # noqa: E402
         if "src" not in _READERS:
@@ -352,20 +353,25 @@ def mod_next_text(root, folder, held_state=None, live=True):
         r = MN.next_for(root, folder, gate=False, src=_READERS["src"])
     except Exception as e:      # noqa: BLE001  the page still builds; the box says why it is blind
         why = "UNMEASURED (mod_next: %s: %s)" % (type(e).__name__, e)
-        return (held_state or why), why, None, None
+        return (held_state or why), why, None, None, None
     f = wait_fields(r)
     if held_state:
-        f.update(waits_on=held_state, who=None, act=None)
-    return f["waits_on"], f["next"], f["who"], f["act"]
+        f.update(waits_on=held_state, who=None, act=None, tick=None)
+    return f["waits_on"], f["next"], f["who"], f["act"], f["tick"]
 
 
 def wait_fields(r):
-    """-> {"waits_on", "next", "who", "act"} of one mod_next.next_for answer. who: "the owner", "the Conductor", "a run"
-    or None, from the tick's class or the block, never from the words; act: the smallest act that clears the wait, when
-    the tick named one (RIMMANDRAKE_REWORD_CHART_PAUSE_NAMES_WHO_ACTS_NOT_HOLDING_FOR_USER)."""
+    """-> {"waits_on", "next", "who", "act", "tick"} of one mod_next.next_for answer. who: "the owner", "the
+    Conductor", "a run" or None, from the tick's class or the block, never from the words; act: the smallest act that
+    clears the wait, when the tick named one (RIMMANDRAKE_REWORD_CHART_PAUSE_NAMES_WHO_ACTS_NOT_HOLDING_FOR_USER).
+    tick: {"decision", "busy"} when the wait is the tick's own row (a hold, a switch or a pause of the stores has its
+    own words and the tick's decision says nothing of it), else None (RIMMANDRAKE_NAME_WHAT_EACH_WAITING_MOD_WAITS_FOR_ON_PAGE)."""
     mr = r["may_run"]
     wait = ("nothing: it may run (%s)" % mr["why"] if mr["result"] == "yes" else "%s: %s" % (mr["result"], mr["why"]))
-    return {"waits_on": wait, "next": r["next"], "who": mr.get("who"), "act": mr.get("act")}
+    t = r.get("tick") or {}
+    tk = ({"decision": t["decision"], "busy": list(t.get("busy") or [])}
+          if t.get("decision") and mr["why"] == t.get("why") and mr["result"] != "yes" else None)
+    return {"waits_on": wait, "next": r["next"], "who": mr.get("who"), "act": mr.get("act"), "tick": tk}
 
 
 def stops_text(root, folder, version):
@@ -475,11 +481,12 @@ def read_mod(root, folder, names, live=True):
     if m["state"].lower().startswith("not started"):
         m["held"] = True
     m["owner_lock"] = bool(m["versionless"] and str(m["designer_status"]).lower().startswith("locked"))
-    m["waits_on"], m["next"], m["who"], m["act"] = mod_next_text(root, folder, m["state"] if m["held"] else None, live)
+    m["waits_on"], m["next"], m["who"], m["act"], m["tick"] = mod_next_text(
+        root, folder, m["state"] if m["held"] else None, live)
     if m["versionless"] and not re.match(r"(held|off|paused|UNMEASURED)\b", m["waits_on"]):   # a hold outranks the Designer
         m["waits_on"] = ("the owner's lock: the Designer tree is locked, no Design Version is named yet" if m["owner_lock"]
                          else (m["designer_why"] or "the Designer; no Design Version named yet"))
-        m["who"], m["act"] = None, None     # the tick's who and act were of the wait this replaces
+        m["who"], m["act"], m["tick"] = None, None, None     # the tick's who, act and decision were of the wait this replaces
     if m["column"] == "passed":
         m["rest"] = read_rest(root, folder)
     m["questions"] = j.get("questions") or ""
@@ -834,6 +841,76 @@ def read_rest(root, folder):
     return {"pages": pages, "answer": str(d.get("scope_answer") or "").strip(), "err": None}
 
 
+# What a mod waits for, by the tick's own decision (maturation_dispatch.py, maturation_autonomy.py): (the badge, the
+# thing in words). The badge is short for a chip; the words lead the long badge. A decision that is not here still names
+# itself (tick_wait); a wait whose decision was not read says "could not look", never "its step".
+TICK_WAIT = {
+    "live": ("waits: a live run", "a run that is live on it"),
+    "settling": ("waits: a run's result", "the result of a run that just ended, which is read a few minutes after the end"),
+    "slots_full": ("waits: a free run slot", "a free run slot"),
+    "slots_unknown": ("could not look: run slots", "could not look: the live runs cannot be counted, so no slot is known"),
+    "driver_busy": ("waits: a free game", "a free game: every game has a live run"),
+    "bridge_held": ("waits: a free game", "a free game: none can be taken now"),
+    "no_game_free": ("waits: a free game", "a free game"),
+    "account_hold": ("waits: the account plan", "the account plan to allow a launch"),
+    "designer_wait": ("waits: the Designer", "the Designer's run"),
+    "designer_first_run": ("waits: first Designer run", "its first Designer run, a hand act"),
+    "upstream_wait": ("waits: another mod", "another mod's version to pass"),
+    "whole_job_queued": ("waits: room for its job", "room on a host for its queued whole job"),
+    "queued": ("waits: a queued run", "its queued run to start"),
+    "launch_retry": ("waits: a relaunch", "the relaunch of a run that was killed"),
+    "launch_wait": ("waits: a launch to start", "its launch, which waits on a cause that ends by itself"),
+    "certificate": ("waits: its certificate", "its offline certificate"),
+    "repairing": ("waits: a repair run", "a repair run on a fault of form"),
+    "road_back_wait": ("waits: dated waits", "the dated waits of its open road-back items"),
+    "load_wait": ("waits: machine load", "the load of the machine to fall"),
+    "no_cap": ("waits: a spend cap", "a positive spend cap in the settings"),
+    "ceiling": ("waits: the spend limit", "the stage's spend limit, which the Conductor reads"),
+    "blind": ("could not look: records", "could not look: a record that the tick must read cannot be read"),
+    "blind_off": ("switched off: blind round", "the blind round, which its setting switched off"),
+    "ingame_off": ("switched off: in-game runs", "in-game runs, which their setting switched off"),
+    "disabled": ("switched off: this step", "this step, which its setting disabled"),
+    "pipeline_paused": ("paused: the pipeline", "the pipeline, which is paused"),
+    "provider_unavailable": ("waits: a model provider", "a model provider that can take the run"),
+    "provider_unknown": ("stopped: model provider", "a known model provider: the one named cannot be used"),
+    "model_unknown": ("stopped: model price", "a model pin that can be priced"),
+    "stopped": ("stopped: Conductor reads it", "the Conductor to read a stop"),
+    "holder_spent": ("stopped: holder run spent", "the Conductor: the one holder run of this set of items is spent"),
+    "hand_run_seen": ("stopped: a hand run", "the Conductor to read a hand run that wrote no record"),
+    "auto_spent": ("stopped: auto runs spent", "the Conductor: the visit's automatic runs are spent"),
+    "exit_met": ("exit met: Conductor acts", "the Conductor to read a recorded exit that is met"),
+    "exit_not_met": ("exit not met: Conductor", "the Conductor to read a recorded exit that is not met"),
+    "cycle_unfinished": ("stopped: no exit block", "the Conductor: a cycle ended with no exit block"),
+    "visit_unfinished": ("stopped: no exit block", "the Conductor: a visit ended with no exit block"),
+    "ready": ("ready: Conductor advances", "the Conductor to advance it: every exit test passes"),
+    "hand_step": ("waits: a hand step", "a hand step"),
+    "batch_fix": ("waits: a batch fix", "a batch fix"),
+    "not_offline": ("no tick step here", "no automatic step: only the offline build, the blind round and in-game acceptance have one"),
+    "refused": ("refused: Conductor reads", "the Conductor to read a refusal"),
+    "launch_failed": ("stopped: a launch failed", "the Conductor: a launch failed"),
+    "stale_clone": ("waits: a fresh clone", "a clone that is level with main"),
+    "system_fault": ("stopped: a system fault", "the system fault to be repaired"),
+    "blocked": ("blocked: Conductor reads", "a block that the Conductor reads"),
+    "held": ("held: Conductor reads", "a hold that the Conductor reads"),
+    "not_advancing": ("not advancing", "its turn: it is not on the advancing list (the one-mod rule)"),
+    "control_off": ("switched off", "its switch, which is off"),
+    "owner_hold": ("your hold", "your hold"),
+}
+
+
+def tick_wait(m):
+    """-> (badge, thing in words) of a wait that is the tick's own row, from its decision (TICK_WAIT); a decision that the
+    table lacks still names itself. None when the wait is not the tick's row or the tick's decision was not read."""
+    t = m.get("tick")
+    d = t.get("decision") if isinstance(t, dict) else None
+    if not d:
+        return None
+    badge, thing = TICK_WAIT.get(d) or ("waits: " + d.replace("_", " "), "the tick's step %r" % d)
+    if d == "slots_full" and t.get("busy"):
+        thing += " (busy: %s)" % ", ".join(t["busy"])
+    return badge, thing
+
+
 def wait_reason(m):
     """-> (status key, long words, short words) for a mod that is not held and has no live run: its next step and who
     takes it. A passed mod that rests is "rests" (calm); a wait on an act somebody owes is "waiting". A reason that cannot
@@ -856,18 +933,24 @@ def wait_reason(m):
                 "could not look")
     x = re.match(r"nothing: it may run \((.*)\)\s*$", w, re.S)
     w = ("the tick launches it: " + x.group(1)) if x else re.sub(r"^waiting:\s*", "", who_line(m, plain_wait(w)))
+    tw = tick_wait(m)       # what the tick's own decision says it waits for (a hold or switch of the stores has no row)
     short = ("your hold" if w.startswith("your hold") else "switched off" if w.startswith("switched off")
+             else tw[0] if tw
              else "waits: owner" if re.search(r"(?i)owner|his answer|card", w) else "waits: tick" if re.search(r"(?i)tick", w)
-             else "waits: its step")
+             else "could not look")
     # who acts comes from the tick's class, not from the words: a pause whose words say "card" is not his
     # (RIMMANDRAKE_REWORD_CHART_PAUSE_NAMES_WHO_ACTS_NOT_HOLDING_FOR_USER); the words decide only where nobody is named
     who = m.get("who")
     if who == "the owner":
         short = "waits: owner"
     elif who == "the Conductor":
-        short = "Conductor acts"
+        short = tw[0] if tw else "Conductor acts"
     elif who == "a run" and short == "waits: owner":
         short = "waits: a run"
+    if short == "could not look":       # no decision and no words name it: say so, with what was not read
+        return "waiting", "could not look: the tick's decision for this wait was not read (%s)" % clip(w, 100), short
+    if tw and who not in ("the owner", "the Conductor"):      # a Conductor or owner act keeps its own leading words
+        w = "%s; %s" % (tw[1], w)
     return "waiting", "waiting: " + clip(w, 150), short
 
 
