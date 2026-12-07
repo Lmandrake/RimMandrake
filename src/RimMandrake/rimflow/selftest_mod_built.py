@@ -229,8 +229,19 @@ def t_a_change_to_the_offline_tests_leaves_the_page_fresh():
     tests_only = R.plant(case, "a new offline case")
     both = R.plant(dict(case, **{SRC + "/Patches/Fire.xml": FIRE_PATCH.replace("WoodLog", "Steel")}),
                    "an offline case and a patch")
-    return (tests_only["state"] == MB.BUILT and has(both, "is older than the change %s" % both["rev"][:10]),
-            (tests_only["state"], faults(tests_only), faults(both)))
+    fire_cs = FIRE_CS.replace("int fieldA;", "int fieldA = 1;")
+    rebuilt_dll = b"MZ rebuilt fixture dll"
+    both_source = R.plant({
+        **case,
+        SRC + "/Source/Game/Fire.cs": fire_cs,
+        SRC + "/Assemblies/FixMod.dll": rebuilt_dll,
+        SRC + "/Assemblies/FixMod.dll.srchash": stamp(fire_cs, rebuilt_dll),
+    }, "an offline case and rebuilt production code")
+    return (tests_only["state"] == MB.BUILT
+            and has(both, "is older than the change %s" % both["rev"][:10])
+            and has(both_source, "is older than the change %s" % both_source["rev"][:10])
+            and len(both_source["faults"]) == 1,
+            (tests_only["state"], faults(tests_only), faults(both), both_source["state"], faults(both_source)))
 
 
 def t_a_not_built_row_is_red():
