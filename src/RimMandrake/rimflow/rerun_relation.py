@@ -79,6 +79,9 @@ REACHED = "~"       # F.cs::~ : the members of F.cs that the check's other decla
 # ---- git, cached ----------------------------------------------------------------------------------------------------
 
 FULL_SHA = re.compile(r"^[0-9a-f]{40}$")
+_OBJECT_HEAD = re.compile(rb"^[0-9a-f]{40} (blob|tree|commit|tag) (\d+)$")     # the line `cat-file --batch` gives before an object
+# the files a tree read ahead holds text of: what the relation reads (code, defs, tables, hashes), never textures or sounds
+TEXT_FILES = re.compile(r"(\.(cs|py|xml|json|srchash|md|txt|csproj|props|targets|ya?ml)|/\.hashignore)$", re.I)
 # A blob at a full commit id never changes, so reads at one are shared by every Git and Relation of one process that
 # uses the same root and runner (item RIMMANDRAKE_FIND_SLOW_PIPELINE_COMMANDS_HE_ASKED_FOR_INSTANT_ONES: the forecast
 # rebuilt the relations on each of 31 simulated ticks, 62 s of git reads each). Keyed by runner, so a test's fake runner
@@ -109,10 +112,13 @@ class Git:
     def __init__(self, root, runner=subprocess.run):
         self.root, self.run, self._show, self._rev, self._diff = root, runner, {}, {}, {}
         self._tree, self._blob_at, self._text = {}, {}, {}     # trees read; (sha, path) -> blob id; blob id -> text
+        self._ahead_done, self._anc = set(), {}                # trees whose text files were read ahead; (a, b) -> bool
+        self._want = {}                                         # commit -> files outside any tree read that a caller will ask for
 
-    def _git(self, *args):
+    def _git(self, *args, stdin=None):
+        kw = {} if stdin is None else {"input": stdin}
         try:
-            r = self.run(["git", "-C", self.root] + list(args), capture_output=True, timeout=120)
+            r = self.run(["git", "-C", self.root] + list(args), capture_output=True, timeout=120, **kw)
         except (OSError, subprocess.SubprocessError):
             return None
         return r.stdout if r.returncode == 0 else None
@@ -124,7 +130,38 @@ class Git:
         if sha not in self._rev:
             out = self._git("rev-parse", "--verify", "--quiet", "%s^{commit}" % sha)
             self._rev[sha] = out.decode().strip() if out else None
+            if self._rev[sha] and FULL_SHA.match(self._rev[sha]):
+                self._rev.setdefault(self._rev[sha], self._rev[sha])    # asked again by its full id: no second read
         return self._rev[sha]
+
+    def revs(self, shas):
+        """rev() of each name, read ahead in ONE `cat-file --batch-check`, so that the later rev() calls ask git nothing.
+        A name that git cannot resolve reads as None, as rev() reads it; a call that fails reads ahead nothing (rev() then
+        asks for each name alone). A full commit id that one Git resolved is resolved at no other with the same runner."""
+        todo = []
+        for sha in dict.fromkeys(shas):
+            if not sha or not isinstance(sha, str) or sha in self._rev or any(c in sha for c in "\n\r\0"):
+                continue
+            store, sk = _shared("rev", self.root, self.run, sha, None)
+            if store is not None and sk in store:
+                self._rev[sha] = store[sk]
+            else:
+                todo.append(sha)
+        if not todo:
+            return
+        out = self._git("cat-file", "--batch-check", stdin=("".join("%s^{commit}\n" % x for x in todo)).encode())
+        lines = out.decode("utf-8", "replace").split("\n") if out is not None else []
+        if len(lines) < len(todo):      # git said less than it was asked: nothing is trusted
+            return
+        for sha, ln in zip(todo, lines):
+            f = ln.split()
+            full = f[0] if len(f) == 3 and f[1] == "commit" and FULL_SHA.match(f[0]) else None
+            self._rev[sha] = full
+            if full is not None:
+                self._rev.setdefault(full, full)
+            store, sk = _shared("rev", self.root, self.run, sha, None)
+            if store is not None and full is not None:
+                store[sk] = full
 
     def tree(self, sha, prefix):
         """{path: blob id} of every file under `prefix` at the commit, read once; None when git cannot say. After it, a
@@ -132,7 +169,10 @@ class Git:
         k = (sha, prefix)
         if k not in self._tree:
             store, sk = _shared("tree", self.root, self.run, sha, prefix)
-            if store is not None and sk in store:
+            part = self._part_of_read_tree(sha, prefix)
+            if part is not None:        # a folder of a tree already read: no second `ls-tree`
+                m = part
+            elif store is not None and sk in store:
                 m = store[sk]
             else:
                 out = self._git("ls-tree", "-r", "-z", sha, "--", prefix) if sha else None
@@ -149,6 +189,20 @@ class Git:
                 self._blob_at[(sha, p)] = b
         return self._tree[k]
 
+    def _part_of_read_tree(self, sha, prefix):
+        """The files under folder `prefix` from a tree already read at the commit that holds the whole folder, else None."""
+        if not (sha and prefix.endswith("/")):
+            return None
+        for (s, p), m in self._tree.items():
+            if s == sha and m is not None and p != prefix and p.endswith("/") and prefix.startswith(p):
+                return {f: b for f, b in m.items() if f.startswith(prefix)}
+        return None
+
+    def names(self, sha, prefix):
+        """The paths of every file under `prefix` at the commit in git's order (one tree read), or None when git cannot say."""
+        m = self.tree(sha, prefix)
+        return None if m is None else list(m)
+
     def blob(self, sha, path):
         """The blob id of the file at the commit when a tree read holds it, else None (then the file is read by commit)."""
         return self._blob_at.get((sha, path))
@@ -164,6 +218,12 @@ class Git:
             store, sk = _shared("show", self.root, self.run, sha, path)
             if store is not None and sk in store:
                 self._show[k] = store[sk]
+            elif bid is not None and self._read_ahead(sha, path) and bid in self._text:
+                self._show[k] = self._text[bid]
+                return self._show[k]
+            elif bid is None and (self._absent(sha, path) or (self._read_wanted(sha, path) and k in self._show)):
+                self._show.setdefault(k, None)
+                return self._show[k]
             else:
                 out = self._git("show", "%s:%s" % (sha, path))
                 self._show[k] = out.decode("utf-8", "replace") if out is not None else None
@@ -173,9 +233,155 @@ class Git:
                 self._text[bid] = self._show[k]
         return self._show[k]
 
+    def _read_ahead(self, sha, path):
+        """After a read of `path` that no earlier read held: the text files (TEXT_FILES) of every tree read at the commit
+        that holds `path`, in ONE `cat-file --batch`, once per tree. A mod's files are then read by the dozen at one cost,
+        not by one `git show` each. True when a batch ran; a blob git does not give stays unread (its `git show` follows)."""
+        want, trees = {}, []
+        for key, m in self._tree.items():
+            if key[0] == sha and m is not None and path in m and key not in self._ahead_done:
+                trees.append(key)
+                for p, b in m.items():
+                    if b not in self._text and b not in want and TEXT_FILES.search(p):
+                        want[b] = p
+        self._ahead_done.update(trees)
+        if not want:
+            return False
+        got = self.cat(list(want))
+        if got is None:
+            return False
+        for b, raw in got.items():
+            self._text[b] = raw.decode("utf-8", "replace")
+        for key in trees:           # the text goes to the shared store by (commit, path), as a `show` puts it there
+            for p, b in self._tree[key].items():
+                store, sk = _shared("show", self.root, self.run, sha, p)
+                if store is not None and b in got and sk not in store:
+                    store[sk] = self._text[b]
+        return True
+
+    def _batch(self, specs):
+        """One entry for each object name in `specs`, in ONE `cat-file --batch`: ("blob", bytes), ("missing", None) or
+        ("other", None) (a folder or a commit); None when the call fails or its answer cannot be read."""
+        out = self._git("cat-file", "--batch", stdin=("".join(x + "\n" for x in specs)).encode()) if specs else b""
+        if out is None:
+            return None
+        got, pos = [], 0
+        for _ in specs:
+            nl = out.find(b"\n", pos)
+            if nl < 0:
+                return None
+            head, pos = out[pos:nl], nl + 1
+            m = _OBJECT_HEAD.match(head)
+            if m:
+                n = int(m.group(2))
+                if pos + n + 1 > len(out):
+                    return None
+                got.append(("blob", out[pos:pos + n]) if m.group(1) == b"blob" else ("other", None))
+                pos += n + 1
+            elif head.endswith(b" missing"):
+                got.append(("missing", None))
+            else:
+                return None
+        return got
+
+    def cat(self, blobs):
+        """{blob id: bytes} of each blob in ONE `cat-file --batch`; a blob git does not give is left out; None when the
+        call fails."""
+        ids = [b for b in dict.fromkeys(blobs) if FULL_SHA.match(b)]
+        got = self._batch(ids)
+        return None if got is None else {b: g[1] for b, g in zip(ids, got) if g[0] == "blob"}
+
+    def want(self, sha, paths):
+        """Files at the commit that the caller will read and that no tree read holds (outside the mod): the first of
+        them read is read with all the others in ONE `cat-file --batch`, not by a `git show` each."""
+        if sha:
+            self._want.setdefault(sha, set()).update(p for p in paths if p and not p.endswith("/"))
+
+    def _read_wanted(self, sha, path):
+        """Read every wanted file of the commit that is not read yet, in one batch, when `path` is one of them. A file
+        git does not have reads as None; a folder or a failed call is left to its own `git show`. True when it ran."""
+        if path not in self._want.get(sha, ()):
+            return False
+        todo = []
+        for p in sorted(self._want[sha]):
+            store, sk = _shared("show", self.root, self.run, sha, p)
+            if (sha, p) in self._show or self.blob(sha, p) is not None:
+                continue
+            if store is not None and sk in store:
+                self._show[(sha, p)] = store[sk]
+            elif not self._absent(sha, p):
+                todo.append(p)
+        self._want[sha].difference_update(todo)     # asked once: a folder or a failed call is then read alone
+        got = self._batch(["%s:%s" % (sha, p) for p in todo])
+        if got is None:
+            return False
+        for p, (kind, raw) in zip(todo, got):
+            if kind == "other":
+                continue
+            self._show[(sha, p)] = raw.decode("utf-8", "replace") if kind == "blob" else None
+            store, sk = _shared("show", self.root, self.run, sha, p)
+            if store is not None and kind == "blob":     # a missing file is not shared: it may be a passing fault
+                store[sk] = self._show[(sha, p)]
+        return True
+
+    def _absent(self, sha, path):
+        """True when a tree read at the commit covers `path` and lists no file there: the commit lacks it."""
+        for (s, pre), m in self._tree.items():
+            if s == sha and m is not None and path.startswith(pre) and pre.endswith("/") and path not in m \
+                    and not path.endswith("/") and not any(f.startswith(path + "/") for f in m):
+                return True
+        return False
+
+    def is_ancestor(self, pairs):
+        """{(a, b): True when commit a is b or an ancestor of b} for each pair of commits, in two git calls (the best common
+        ancestor X of them all, then the commits above X with their parents, walked here). The same as one `merge-base
+        --is-ancestor` per pair, which is what a pair git cannot answer by the batch (not full ids, no one common ancestor) is asked as; a pair whose git call fails is False."""
+        pairs = list(dict.fromkeys(pairs))
+        todo = []
+        for pr in pairs:
+            if pr[0] == pr[1]:
+                self._anc[pr] = True
+            elif pr not in self._anc:
+                store, sk = _shared("anc", self.root, self.run, pr[0], pr[1])
+                if store is not None and sk in store:
+                    self._anc[pr] = store[sk]
+                else:
+                    todo.append(pr)
+        shas = sorted({x for pr in todo for x in pr})
+        if len(todo) > 1 and all(isinstance(x, str) and FULL_SHA.match(x) for x in shas):
+            base = self._git("merge-base", "--octopus", *shas)
+            bases = base.decode().split() if base else []
+            lst = self._git("rev-list", "--parents", *shas, "--not", bases[0]) if len(bases) == 1 else None
+            if lst is not None:
+                parents = {}
+                for ln in lst.decode().splitlines():
+                    f = ln.split()
+                    if f:
+                        parents[f[0]] = f[1:]
+                for a, b in todo:
+                    if a == bases[0]:
+                        self._anc[(a, b)] = True        # X is an ancestor of every commit asked about
+                        continue
+                    seen, stack = set(), [b] if b in parents else []
+                    while stack and a not in seen:
+                        c = stack.pop()
+                        if c not in seen:
+                            seen.add(c)
+                            stack.extend(x for x in parents.get(c, ()) if x in parents)
+                    self._anc[(a, b)] = a in seen
+        for a, b in todo:
+            if (a, b) not in self._anc:
+                self._anc[(a, b)] = self._git("merge-base", "--is-ancestor", a, b) is not None
+        for pr in todo:
+            store, sk = _shared("anc", self.root, self.run, pr[0], pr[1])
+            if store is not None:       # two full commit ids: the answer never changes
+                store[sk] = self._anc[pr]
+        return {pr: self._anc[pr] for pr in pairs}
+
     def drop(self, sha, keep=()):
         """Forget the reads made at commit `sha` (its trees, blob ids, texts and diffs), here and in the shared store, and
         every held text whose blob is not in `keep`: a relation done with an old commit holds none of its contents."""
+        self._want.pop(sha, None)
         for d in (self._show, self._tree, self._blob_at):
             for k in [k for k in d if k[0] == sha]:
                 del d[k]
@@ -1334,12 +1540,13 @@ def _srchash_hashes(text, mod, root=None):
 def compiled(git, mod, sha):
     """{repo path: hash}: every C# file the mod's DLLs were compiled from at the commit, by its .srchash files."""
     out = {}
-    names = git.show(sha, mod_root(mod, git.root) + "/Assemblies")
-    for p in names.splitlines() if names else ():       # None: the mod has no Assemblies folder at the commit
-        if p.endswith(".srchash"):
-            for f, h in _srchash_hashes(git.show(sha, "%s/Assemblies/%s" % (mod_root(mod, git.root), p)), mod,
-                                        git.root).items():
+    folder = mod_root(mod, git.root) + "/Assemblies/"
+    names = git.names(sha, folder)
+    for p in names or ():       # None: git cannot list it; empty: the mod has no Assemblies folder at the commit
+        if p.endswith(".srchash") and "/" not in p[len(folder):]:
+            for f, h in _srchash_hashes(git.show(sha, p), mod, git.root).items():
                 out[f] = "%s %s" % (out[f], h) if f in out else h       # a file two DLLs share
+    git.want(sha, [f for f in out if in_repo(f)])
     return out
 
 
@@ -1349,6 +1556,7 @@ def scope(git, mod, sha, specs):
     paths = {mod_root(mod, git.root), "design/concepts/%s" % mod} | set(mod_scopes(mod, git.root))
     for s in specs.values():
         paths.update(declared(s, mod, git.root)[0])
+    git.want(sha, [p for p in paths if in_repo(p)] + ["design/concepts/%s/version/test_table.json" % mod])
     paths.update(compiled(git, mod, sha))
     return sorted(p for p in paths if in_repo(p))
 
@@ -1472,9 +1680,8 @@ class Relation:
         """{module stem: [repo paths]} of the mod's Python files at the commit."""
         k = ("ls", sha)
         if k not in self._py:
-            out = self.git._git("ls-tree", "-r", "--name-only", sha, "--", mod_root(self.mod, self.root) + "/")
             m = {}
-            for f in (out.decode().splitlines() if out else []):
+            for f in self.git.names(sha, mod_root(self.mod, self.root) + "/") or []:
                 if f.endswith(".py"):
                     m.setdefault(os.path.basename(f)[:-3], []).append(f)
             self._py[k] = m
@@ -1548,9 +1755,8 @@ class Relation:
         k = ("named", sha, path, name)
         if k not in self._py:
             if ("modsrc", sha) not in self._py:
-                out = self.git._git("ls-tree", "-r", "--name-only", sha, "--", mod_root(self.mod, self.root) + "/")
-                self._py[("modsrc", sha)] = None if out is None else [
-                    f for f in out.decode().splitlines() if f.endswith((".cs", ".py"))]
+                out = self.git.names(sha, mod_root(self.mod, self.root) + "/")
+                self._py[("modsrc", sha)] = None if out is None else [f for f in out if f.endswith((".cs", ".py"))]
             files = self._py[("modsrc", sha)]
             rx = re.compile(r"(?<![A-Za-z0-9_])%s(?![A-Za-z0-9_])" % re.escape(name))
             texts = [self.git.show(sha, f) for f in files or () if f != path]
@@ -1623,8 +1829,7 @@ class Relation:
         project, every C# file of the mod counts."""
         k = ("csown", sha)
         if k not in self._py:
-            out = self.git._git("ls-tree", "-r", "--name-only", sha, "--", mod_root(self.mod, self.root) + "/")
-            files = out.decode().splitlines() if out else []
+            files = self.git.names(sha, mod_root(self.mod, self.root) + "/") or []
             built = set()
             for p in files:
                 if p.startswith(mod_root(self.mod, self.root) + "/Assemblies/") and p.endswith(".srchash"):
@@ -2204,6 +2409,7 @@ def _relate(rel, tests, last_rows):
     # the rows are related one old commit at a time, and each commit's reads are dropped after its rows: the relation's
     # memory follows one old commit, not how many its rows stand on; the answers and their order are the table's
     by = {}
+    rel.git.revs(last_rows[t].get("mod_sha") for t in tests if last_rows.get(t))      # every commit named, in one git call
     for t in tests:
         if last_rows.get(t):
             by.setdefault(rel.git.rev(last_rows[t].get("mod_sha")), []).append(t)

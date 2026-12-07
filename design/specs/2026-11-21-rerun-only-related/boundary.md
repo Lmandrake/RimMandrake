@@ -300,3 +300,13 @@ stage (the in-game build match, the Stage 6 exit, the visit brief, `./pipe why`,
   type or under `~`.
 
 Later lists beside this page: `polish.md`.
+- **one-status-read-starts-a-few-git-processes.** One `relate` starts git by the old commit, never by the file, the check
+  or the commit name: a tree read of the mod for each commit (a folder of a tree already read is cut from it), one
+  `cat-file --batch` for the text files of that tree and one for the files outside the mod that the checks declare, one
+  `diff` for each commit pair, one `cat-file --batch-check` for every commit name, and one `rev-list` for every
+  ancestry pair. A file a read tree does not list is absent and starts no `git show`. (Measured 2026-12-06: `./pipe why
+  Pyrelands` in its in-game visit started 412 git processes, 244 of them `git show`, 70 `rev-parse` and 42 `merge-base`.)
+- **batched-git-reads-equal-the-per-file-reads.** The batched reads (`Git.revs`, a tree read with its read-ahead, `Git.want`,
+  `Git.is_ancestor`) answer what one `git rev-parse --verify`, `git show` and `git merge-base --is-ancestor` answer for each
+  name, file and pair, including a missing file, a commit git does not know, an empty file and a file that is not UTF-8;
+  a read that fails is None, never empty text, and a pair that the batch cannot answer is asked alone.

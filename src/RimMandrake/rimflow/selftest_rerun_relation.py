@@ -1775,6 +1775,170 @@ def t_repeated_relation_reads_nothing_again():
         tr.close()
 
 
+def _counting_runner(calls):
+    def counting(argv, *a, **k):
+        calls.append(list(argv))
+        return subprocess.run(argv, *a, **k)
+    return counting
+
+
+def t_one_status_read_starts_a_few_git_processes():
+    """One relate() of a table with many rows on many old commits starts git by the commit, not by the file: a status
+    read of Pyrelands in its in-game visit started 412 git processes, 6 to 12 s (2026-12-06). Here 12 old commits, 30
+    checks and 33 C# files: the count follows the commits (a tree read, a batch of its files, a batch of the files
+    outside the mod and one diff for each), never the files or the checks."""
+    import tempfile as _t
+    tr = Tree()
+    try:
+        src = "src/RimMandrake/Planted/Source/"
+        tr.write(src + "Proof.cs", PROOF_CS.replace("s.a = Helper(1);", "s.a = Helper(1) + Verd.Off(1);"))
+        tr.write(src + "Other.cs", PROOF_OTHER_CS)
+        tr.write(src + "Verd.cs", VERD_CS)
+        tr.write(src + "Deep.cs", DEEP_CS)
+        for i in range(30):
+            tr.write(src + "Fill%d.cs" % i, _filler_cs(i))
+        tr.write("src/RimMandrake/_Shared/Kit/Kit.cs", "namespace Kit { public static class K { public static int V = 0; } }\n")
+        base = _proof_tests()["sc_alpha"]
+        olds = 12
+        tests = {"sc_alpha_%d" % i: dict(base, id="sc_alpha_%d" % i,
+                                         reads=base["reads"] + ["src/RimMandrake/_Shared/Kit/Kit.cs"]) for i in range(30)}
+        tr.set_table(tests)
+        shas = [tr.commit("base")]
+        for i in range(1, olds):
+            tr.edit(src + "Deep.cs", "int y) => y + %d;" % (i - 1) if i > 1 else "int y) => y;", "int y) => y + %d;" % i)
+            shas.append(tr.commit("build %d" % i))
+        tr.edit(src + "Deep.cs", "int Out() => 4;", "int Out() => 5;")
+        tr.commit("now")
+        rows = {t: {"mod_sha": shas[i % olds]} for i, t in enumerate(tests)}
+        RR._SHARED.clear()
+        calls = []
+        res = RR.relate(tr.root, MOD, tests, rows, runner=_counting_runner(calls))
+        RR._SHARED.clear()
+        kinds = {}
+        for c in calls:
+            kinds[c[3]] = kinds.get(c[3], 0) + 1
+        ok("one-status-read-starts-a-few-git-processes: 12 old commits, 30 rows, 33 C# files start at most 6 git processes "
+           "for each old commit and a few more, with no `show` and no `rev-parse` for each name",
+           len(calls) <= 6 * olds + 8 and "show" not in kinds and kinds.get("rev-parse", 0) <= 2,
+           {"calls": len(calls), "by kind": kinds})
+        ok("one-status-read-starts-a-few-git-processes: the batched reads relate every row (none unreadable)",
+           not res["unreadable"] and len(res["rows"]) == 30, {"unreadable": res["unreadable"]})
+    finally:
+        RR._SHARED.clear()
+        tr.close()
+
+
+def _oracle_show(root, sha, path):
+    r = subprocess.run(["git", "-C", root, "show", "%s:%s" % (sha, path)], capture_output=True, timeout=60)
+    return r.stdout.decode("utf-8", "replace") if r.returncode == 0 else None
+
+
+def _oracle_rev(root, name):
+    r = subprocess.run(["git", "-C", root, "rev-parse", "--verify", "--quiet", "%s^{commit}" % name],
+                       capture_output=True, timeout=60)
+    return r.stdout.decode().strip() if r.returncode == 0 and r.stdout.strip() else None
+
+
+def _oracle_anc(root, a, b):
+    return subprocess.run(["git", "-C", root, "merge-base", "--is-ancestor", a, b], capture_output=True,
+                          timeout=60).returncode == 0
+
+
+def t_batched_git_reads_equal_the_per_file_reads():
+    """The batched reads (revs, tree + read-ahead + show, want, is_ancestor) give what one `git rev-parse`, `git show`
+    and `git merge-base --is-ancestor` for each name, file and pair give, on a real repository with a missing file, a
+    commit git does not know, an empty file, a file that is not UTF-8, a file outside the mod, a diverged branch and a
+    merge. A read that fails is None, never empty text."""
+    tr = Tree()
+    try:
+        mod = "src/RimMandrake/Planted/"
+        tr.write(mod + "Source/Empty.cs", "")
+        with open(os.path.join(tr.root, mod, "Source/Raw.cs"), "wb") as f:
+            f.write(b"class R { /* \xff\xfe */ }\n")
+        tr.write(mod + "Source/Gone.cs", "class G {}\n")
+        tr.write("src/RimMandrake/_Shared/Kit/Kit.cs", "class K {}\n")
+        c1 = tr.commit("one")
+        os.remove(os.path.join(tr.root, mod, "Source/Gone.cs"))
+        tr.edit(mod + "Source/A.cs", "v = 0", "v = 1")
+        c2 = tr.commit("two")
+        tr.git("checkout", "-q", "-b", "side", c1)
+        tr.edit(mod + "Source/B.cs", "v = 0", "v = 2")
+        s1 = tr.commit("side")
+        tr.git("checkout", "-q", "main")
+        tr.edit(mod + "Source/C.cs", "v = 0", "v = 3")
+        c3 = tr.commit("three")
+        tr.git("merge", "-q", "--no-edit", "side")
+        m = tr.git("rev-parse", "HEAD")
+        shas = [c1, c2, c3, s1, m]
+        # revs: every kind of name, as one rev-parse for each name reads it
+        names = ["HEAD", c2, c2[:10], "f" * 40, "nonsense", "main", "side", "HEAD~1", c1 + "^{tree}", None, ""]
+        g = RR.Git(tr.root)
+        g.revs(names)
+        calls = []
+        g2 = RR.Git(tr.root, _counting_runner(calls))
+        g2.revs(names)
+        bad = {n: (g.rev(n), _oracle_rev(tr.root, n)) for n in names if n and g.rev(n) != _oracle_rev(tr.root, n)}
+        ok("batched-git-reads-equal-the-per-file-reads: revs() reads each name as `rev-parse --verify` reads it, in one call",
+           not bad and len(calls) == 1, {"bad": bad, "calls": len(calls)})
+        # show: files under the read tree (read ahead), outside it (wanted), missing, empty, not UTF-8, deleted, a folder
+        paths = [mod + "Source/A.cs", mod + "Source/B.cs", mod + "Source/Empty.cs", mod + "Source/Raw.cs",
+                 mod + "Source/Gone.cs", mod + "Source/Nope.cs", mod + "Defs/B.xml", "src/RimMandrake/_Shared/Kit/Kit.cs",
+                 "src/RimMandrake/_Shared/Kit/Missing.cs", "design/concepts/Planted/scenes.json"]
+        diffs, calls = {}, []
+        for sha in shas + ["f" * 40]:
+            g = RR.Git(tr.root, _counting_runner(calls))
+            g.tree(sha, mod)                      # no trailing slash: read as git reads it, no sub-tree to share
+            g.tree(sha, mod + "Source/")
+            g.want(sha, [p for p in paths if not p.startswith(mod)])
+            for p in paths:
+                got, want = g.show(sha, p), _oracle_show(tr.root, sha, p)
+                if got != want:
+                    diffs[(sha[:8], p)] = (got, want)
+        ok("batched-git-reads-equal-the-per-file-reads: show() of each file at each commit is what `git show` gives (a "
+           "missing file, a commit git does not know: None; an empty file: empty text)", not diffs, diffs)
+        empty = RR.Git(tr.root)
+        empty.tree(c1, mod + "Source/")
+        ok("batched-git-reads-equal-the-per-file-reads: an empty file reads as empty text and a missing one as None",
+           empty.show(c1, mod + "Source/Empty.cs") == "" and empty.show(c1, mod + "Source/Nope.cs") is None, "")
+        # a folder of a tree already read is the same listing as its own ls-tree
+        g = RR.Git(tr.root)
+        whole = g.tree(m, mod)
+        part = g.tree(m, mod + "Source/")
+        oracle = RR.Git(tr.root).tree(m, mod + "Source/")
+        ok("batched-git-reads-equal-the-per-file-reads: a folder of a tree already read lists as its own tree read lists it",
+           part == oracle and part, {"part": part, "oracle": oracle})
+        del whole
+        # is_ancestor: every ordered pair (diverged, merged, equal), then with a commit git does not know
+        pairs = [(a, b) for a in shas for b in shas]
+        calls = []
+        g = RR.Git(tr.root, _counting_runner(calls))
+        got = g.is_ancestor(pairs)
+        want = {p: _oracle_anc(tr.root, *p) for p in pairs}
+        ok("batched-git-reads-equal-the-per-file-reads: is_ancestor() answers each pair as `merge-base --is-ancestor` does, "
+           "in a few calls", got == want and len(calls) <= 3, {"calls": len(calls), "diff": {p: (got[p], want[p]) for p in pairs
+                                                                                        if got[p] != want[p]}})
+        odd = [(c1, "0" * 40), ("0" * 40, c1), (c1, c1), (c1, "HEAD"), (c2, m)]
+        g = RR.Git(tr.root)
+        got = g.is_ancestor(odd)
+        want = {p: _oracle_anc(tr.root, *p) for p in odd}
+        ok("batched-git-reads-equal-the-per-file-reads: is_ancestor() with a commit git does not know, or a name, "
+           "asks each pair alone and answers as git does", got == want, {"got": got, "want": want})
+        # a git that fails: None, never empty text
+        def failing(argv, *a, **k):
+            return subprocess.CompletedProcess(argv, 1, b"", b"fatal")
+        g = RR.Git(tr.root, failing)
+        g.revs([c1, "HEAD"])
+        g.tree(c1, mod + "Source/")
+        g.want(c1, ["design/concepts/Planted/scenes.json"])
+        ok("batched-git-reads-equal-the-per-file-reads: when git fails every read is None, never empty text",
+           g.rev(c1) is None and g.show(c1, mod + "Source/A.cs") is None
+           and g.show(c1, "design/concepts/Planted/scenes.json") is None and g.names(c1, mod + "Source/") is None,
+           (g.rev(c1), g.show(c1, mod + "Source/A.cs")))
+    finally:
+        RR._SHARED.clear()
+        tr.close()
+
+
 def _filler_cs(i, gen=0):
     """A C# file of one type with forty members; `gen` gives every member a new body (another content of the file)."""
     body = "".join("        public static int M%d_%d(int x) { int y = x + %d; return y * %d; }\n" % (i, j, j + 1000 * gen, i)
@@ -2427,6 +2591,8 @@ def main():
     t_csharp_held_once_per_file_content()
     t_relation_holds_no_copy_per_old_commit()
     t_repeated_relation_reads_nothing_again()
+    t_one_status_read_starts_a_few_git_processes()
+    t_batched_git_reads_equal_the_per_file_reads()
     t_csharp_parse_leaves_no_cycle()
     t_csharp_parses_share_their_words()
     t_python_read_once_per_content()

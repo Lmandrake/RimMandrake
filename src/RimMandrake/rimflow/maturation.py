@@ -7448,6 +7448,10 @@ def unrun_owed(root, mod, tt=None, carried=None, git=None):
     opened = ingame_openings(rec) if rec else {}
     g = git or BM.RR.Git(root)
     held_, out = {}, []
+    deciding = {u.get("check"): last.get(u.get("check")) for u in rows}
+    g.revs([u.get("sha") for u in rows] + [(r or {}).get("mod_sha") for r in deciding.values()])     # one git call
+    g.is_ancestor([(g.rev(u.get("sha")), g.rev(r.get("mod_sha"))) for u in rows for r in [deciding[u.get("check")]]
+                   if r and not LK.spoiled(r) and g.rev(u.get("sha")) and g.rev(r.get("mod_sha"))])   # and one for all pairs
     for u in rows:
         r = last.get(u.get("check"))
         if not r or LK.spoiled(r):
@@ -7456,7 +7460,7 @@ def unrun_owed(root, mod, tt=None, carried=None, git=None):
         a, b = g.rev(u.get("sha")), g.rev(r.get("mod_sha"))
         if a and b:
             if (a, b) not in held_:
-                held_[(a, b)] = a == b or g._git("merge-base", "--is-ancestor", a, b) is not None
+                held_[(a, b)] = g.is_ancestor([(a, b)])[(a, b)]
             if not held_[(a, b)]:
                 out.append(dict(u, owed_why="its last row ran on %s, which does not hold %s" % (
                     r.get("mod_sha"), u.get("sha"))))

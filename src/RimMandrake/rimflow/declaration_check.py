@@ -208,10 +208,10 @@ class Evidence:
             ix["switch"], ix["defs"] = new["switch"], new["defs"]
             self._idx[key] = ix
             return ix
-        out = rel.git._git("ls-tree", "-r", "--name-only", sha, "--", RR.mod_root(rel.mod) + "/")
+        out = rel.git.names(sha, RR.mod_root(rel.mod) + "/")
         if out is None:
             raise CouldNotLook("git cannot list the mod at %s" % sha[:10])
-        for p in out.decode().splitlines():
+        for p in out:
             if not p.endswith(".xml") or "/Defs/" not in p:
                 continue
             txt = rel.git.show(sha, p)

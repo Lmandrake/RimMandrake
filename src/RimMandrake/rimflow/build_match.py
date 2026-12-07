@@ -997,6 +997,7 @@ def planned_list_owed(root, mod, tests, last, new):
     git = RR.Git(root)
     small = "design/concepts/%s/version/small_list.json" % mod
     out, tiers = {}, None
+    git.revs((last.get(t) or {}).get("mod_sha") for t, _ in tests)      # every commit named, in one git call
     for t, spec in tests:
         r = last.get(t) or {}
         old = git.rev(r.get("mod_sha"))
