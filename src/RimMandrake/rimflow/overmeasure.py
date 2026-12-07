@@ -438,6 +438,13 @@ def _walk_passes_from_prev(vd, olds, version=None):
     return out
 
 
+def _passed_item_id(li):
+    if isinstance(li, dict):
+        v = li.get("clause") or li.get("line_item") or li.get("id")
+        return str(v) if v else None
+    return str(li) if li else None
+
+
 def _apply_verdict_to_prior(prior, rec):
     commit = rec.get("commit") or rec.get("sha")
     verdict = str(rec.get("verdict") or "").upper()
@@ -448,11 +455,15 @@ def _apply_verdict_to_prior(prior, rec):
         extra["mod_list_hash"] = rec.get("mod_list_hash")
     if verdict == "PASS":
         for li in (rec.get("passed") or rec.get("scope") or ()):
-            prior[str(li)] = dict({"verdict": "PASS", "commit": commit, "mod_sha": commit,
+            cid = _passed_item_id(li)
+            if cid:
+                prior[cid] = dict({"verdict": "PASS", "commit": commit, "mod_sha": commit,
                                    "look_id": rec.get("look_id")}, **extra)
     else:
         for li in (rec.get("passed") or ()):
-            prior[str(li)] = dict({"verdict": "PASS", "commit": commit, "mod_sha": commit,
+            cid = _passed_item_id(li)
+            if cid:
+                prior[cid] = dict({"verdict": "PASS", "commit": commit, "mod_sha": commit,
                                    "look_id": rec.get("look_id")}, **extra)
         for ref in (rec.get("refusals") or ()):
             if isinstance(ref, dict):
@@ -529,8 +540,8 @@ def _picture_look_owed(rec):
 
 def disk_looks(root, mod, version):
     """Read sealed non-void judge looks from `version/judge_looks/verdicts.jsonl` (with prior passes keyed by look
-    kind from `version/previous/<v>/judge_looks/verdicts.jsonl`, earlier looks of this version, and passed previous
-    walks from `version/passes/<v>.json`)."""
+    kind from `version/previous/<v>/judge_looks/verdicts.jsonl`, earlier-version rows of `verdicts.jsonl`, earlier
+    looks of this version, and passed previous walks from `version/passes/<v>.json`)."""
     import maturation as M
     vd = os.path.join(M.mod_dir(root, mod), "version")
     cur_rows = [r for r in _jsonl(os.path.join(vd, SEALED_LOOKS_REL))
@@ -544,13 +555,22 @@ def disk_looks(root, mod, version):
     for v in olds:
         for r in _jsonl(os.path.join(prev, v, SEALED_LOOKS_REL)):
             if isinstance(r, dict) and r.get("sealed") and not r.get("void"):
-                _apply_verdict_to_prior(prior_by_kind.setdefault(str(r.get("kind") or ""), {}), r)
+                kk = str(r.get("kind") or "")
+                if kk != "blind_round":
+                    _apply_verdict_to_prior(prior_by_kind.setdefault(kk, {}), r)
+    cur_k = _vkey(version) if version else None
     tt, _ = table(root, mod)
     out = []
     for idx, rec in enumerate(cur_rows):
-        commit = rec.get("commit") or rec.get("sha")
+        rv = rec.get("version")
         kind_key = str(rec.get("kind") or "")
         k_prior = prior_by_kind.setdefault(kind_key, {})
+        if rv and version and rv != version:
+            rvk = _vkey(rv)
+            if rvk and cur_k and rvk < cur_k and kind_key != "blind_round":
+                _apply_verdict_to_prior(k_prior, rec)
+            continue
+        commit = rec.get("commit") or rec.get("sha")
         out.append({
             "look_id": str(rec.get("look_id") or ("look_%d" % (idx + 1))),
             "commit": commit,

@@ -4393,7 +4393,7 @@ def check_repair(root, x, fx, edited):
                                                                                                                   None)
 
 
-def read_exit(root, mod, n, tt=None, game_only_bars=None, scope=None):
+def read_exit(root, mod, n, tt=None, game_only_bars=None, scope=None, *, verdict_root=None):
     """-> {cycle, state, why[], claimed, checks}: the program's reading of cycle n's exit.
 
     state: absent (no cycle_n folder) | no_exit_block (no Exit block with the three keys yet: a cycle in progress, or
@@ -4427,7 +4427,8 @@ def read_exit(root, mod, n, tt=None, game_only_bars=None, scope=None):
     if not os.path.isdir(d):
         out["state"] = "absent"
         return out
-    blk = exit_block(read_text(root, mod, base + "/SUMMARY.md"))
+    summary_text = read_text(root, mod, base + "/SUMMARY.md")
+    blk = exit_block(summary_text)
     out["claimed"] = blk
     if not blk or not all(k in blk for k in EXIT_KEYS):
         out["state"] = "no_exit_block"
@@ -4463,15 +4464,32 @@ def read_exit(root, mod, n, tt=None, game_only_bars=None, scope=None):
                 v = "PASS with rc %s (a rerun PASS needs its rc 0)" % r.get("rc", "unrecorded")
             reruns[t] = v
     tests = (tt or {}).get("tests") or {}
+    judged_commit = None
+    if isinstance(summary_text, str):
+        first_line = summary_text.splitlines()[:1]
+        m_jc = re.fullmatch(r"Judged commit: ([0-9a-f]{40})", first_line[0]) if first_line else None
+        if m_jc:
+            judged_commit = m_jc.group(1)
+    prior_passed = None
+    used_prior = set()
     for b, deciders in bars:
-        for t in deciders:
-            if reruns.get(t) != "PASS":
-                x = tests.get(t) if isinstance(tests.get(t), dict) else {}
-                why.append("decider %s of offline bar %s %s on this cycle's rerun%s" % (
-                    t, b, ("reads " + reruns[t]) if t in reruns else "has no row",
-                    "; it is a record with no command to rerun: give it one in test_table.json (a check that the "
-                    "record is still there, unchanged: rimflow/record_check.py), then rerun it" if x.get("kind") == "record"
-                    and not x.get("command") else ""))
+        missing = [t for t in deciders if reruns.get(t) != "PASS"]
+        if missing and judged_commit:
+            if prior_passed is None:
+                import judge_beside as JB
+                prior_passed = JB.prior_blind_passed_bars(verdict_root or root, mod, judged_commit, tt)
+            if b in prior_passed:
+                used_prior.add(b)
+                continue
+        for t in missing:
+            x = tests.get(t) if isinstance(tests.get(t), dict) else {}
+            why.append("decider %s of offline bar %s %s on this cycle's rerun%s" % (
+                t, b, ("reads " + reruns[t]) if t in reruns else "has no row",
+                "; it is a record with no command to rerun: give it one in test_table.json (a check that the "
+                "record is still there, unchanged: rimflow/record_check.py), then rerun it" if x.get("kind") == "record"
+                and not x.get("command") else ""))
+    if used_prior:
+        out["checks"]["prior_look_passed_bars"] = sorted(used_prior)
     fj, ferr = read_json(root, mod, base + "/lane2/faults.json")
     faults = (fj.get("faults") if isinstance(fj, dict) else fj) if fj is not None else None
     if not isinstance(faults, list):

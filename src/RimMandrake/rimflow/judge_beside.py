@@ -1961,7 +1961,90 @@ def round_checks(table, scope):
     return out
 
 
-def look_inputs(root, mod, kind, commit):
+def _prior_look_passes(root, mod, kind, version=None, *, exclude_cycle_pass_at=None):
+    """-> {line_item: {verdict, commit, loaded_build?, mod_list_hash?}} from earlier valid sealed non-void
+    looks of `kind` in `version/previous/<v>/judge_looks/verdicts.jsonl` and `version/judge_looks/verdicts.jsonl`.
+    For `blind_round`, only looks of the same version count (a previous version's blind round does not skip a bar
+    that is new or changed in this version's round; untouched bars from the previous version are already excluded
+    by round_scope)."""
+    import overmeasure as OM
+
+    vd = os.path.join(root, "design", "concepts", mod, "version")
+    cur_k = OM._vkey(version) if version else None
+    rows = []
+    if kind != "blind_round":
+        prev = os.path.join(vd, "previous")
+        for v in OM._previous_versions(vd, version):
+            p = os.path.join(prev, v, OM.SEALED_LOOKS_REL)
+            if not os.path.isfile(p):
+                continue
+            with open(p, encoding="utf-8", errors="replace") as fh:
+                for ln in fh:
+                    ln = ln.strip()
+                    if not ln:
+                        continue
+                    try:
+                        rec = json.loads(ln)
+                    except ValueError:
+                        continue
+                    if isinstance(rec, dict) and rec.get("sealed"):
+                        rows.append(rec)
+    rows.extend(read_sealed_verdicts(root, mod))
+    prior = {}
+    for rec in rows:
+        if rec.get("void") or rec.get("kind") != kind or not valid_seal(rec):
+            continue
+        if (exclude_cycle_pass_at and rec.get("cycle") is not None
+                and rec.get("commit") == exclude_cycle_pass_at
+                and str(rec.get("verdict") or "").upper() == "PASS"):
+            continue
+        rv = rec.get("version")
+        if rv and version:
+            if kind == "blind_round":
+                if rv != version:
+                    continue
+            else:
+                rvk = OM._vkey(rv)
+                if rvk and cur_k and rvk > cur_k:
+                    continue
+        OM._apply_verdict_to_prior(prior, rec)
+    return prior
+
+
+def prior_blind_passed_bars(root, mod, commit, table=None):
+    """-> set of bar ids that have a valid sealed non-void `blind_round` PASS of the current version in `root`
+    (excluding a cycle-closing PASS at `commit` itself) and whose declared read paths and bar sources are untouched
+    between that pass's commit and `commit`."""
+    import maturation as M
+    import report_cards as RC
+
+    if not commit:
+        return set()
+    prefix = "design/concepts/%s/" % mod
+    if table is None:
+        try:
+            table = _commit_json(root, commit, prefix + "version/test_table.json")
+        except (CouldNotLook, Refused):
+            return set()
+    table_bars = {bar["id"]: bar for bar in (table or {}).get("bars", []) if isinstance(bar, dict) and bar.get("id")}
+    last_passes = _prior_look_passes(root, mod, "blind_round", (table or {}).get("version"),
+                                     exclude_cycle_pass_at=commit)
+    passed = set()
+    for item, prev in last_passes.items():
+        if item not in table_bars or not isinstance(prev, dict) or prev.get("verdict") != "PASS":
+            continue
+        p_sha = prev.get("commit")
+        if not p_sha:
+            continue
+        paths = _scope_read_paths(table, [item]) + [prefix + source for source in M._sources(table_bars[item])]
+        if not paths:
+            continue
+        if RC.git_touched(root, paths)(p_sha, commit) is False:
+            passed.add(item)
+    return passed
+
+
+def look_inputs(root, mod, kind, commit, *, current_build=None, mod_list_hash=None):
     import maturation as M
     import report_cards as RC
     import overmeasure as OM
@@ -1977,12 +2060,17 @@ def look_inputs(root, mod, kind, commit):
     vd = os.path.join(root, base)
     previous = os.path.join(vd, "previous")
     earlier = OM._walk_passes_from_prev(vd, os.listdir(previous) if os.path.isdir(previous) else [], tt.get("version"))
+    last_passes = _prior_look_passes(root, mod, kind, tt.get("version"))
     def reads(item, prev):
         if not prev.get("commit"):
             return None
         paths = _scope_read_paths(tt, [item]) + [prefix + source for source in M._sources(table_bars[item])]
+        if not paths:
+            return None
         return RC.git_touched(root, paths)(prev["commit"], commit)
-    owed = compute_scope(items, round_scope=scope["in"], walk_passes=earlier, touched=reads, kind=kind)["owed"]
+    owed = compute_scope(items, round_scope=scope["in"], last_passes=last_passes, walk_passes=earlier,
+                         touched=reads, kind=kind, current_build=current_build,
+                         mod_list_hash=mod_list_hash)["owed"]
     bars = {}
     for item in owed:
         words = table_bars[item].get("text")
@@ -2108,13 +2196,15 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
          look_options=None, room=None):
     import refusal_contract as RCON
 
-    table, scope, bars = look_inputs(root, mod, kind, commit)
+    options = dict(look_options or {})
+    table, scope, bars = look_inputs(root, mod, kind, commit,
+                                     current_build=options.get("deployed_build"),
+                                     mod_list_hash=options.get("mod_list_hash"))
     request = {"mod": mod, "kind": kind, "sha": commit}
     if game:
         request["game"] = game
     if scene:
         request["scene"] = scene
-    options = dict(look_options or {})
     repaired = None
     if kind == "repaired_check":
         repaired = repaired_look_rows(root, mod, commit)
@@ -2235,7 +2325,7 @@ def verify_cycle_evidence(root, mod, cycle, commit, table, lane_one, receipt):
     with tempfile.TemporaryDirectory(prefix="card-cycle-", dir=os.path.dirname(dest)) as tmp:
         for path, value in files.items():
             _write_room_file(tmp, rel + "/" + path, value)
-        exit_read = M.read_exit(tmp, mod, cycle, tt=table, scope=scope)
+        exit_read = M.read_exit(tmp, mod, cycle, tt=table, scope=scope, verdict_root=root)
         if exit_read["state"] != "met":
             raise Refused("blind stage exit is open: %s" % "; ".join(exit_read["why"]))
         os.rename(os.path.join(tmp, rel), dest)
@@ -2336,7 +2426,7 @@ def card_launch_runner(mod, kind, model, cap, runner, *, game=None):
 
 
 def run_card_remediation(root, mod, kind, commit, model, runner, inspect, *,
-                         fixer_clone=None, take=None, game=None, scene=None, scene_at=None):
+                         fixer_clone=None, take=None, game=None, scene=None, scene_at=None, build_at=None):
     """Production transport for the mod judge loop. Only sealed refusals can start a repair."""
     import control as C
     import detached_helper as DH
@@ -2526,9 +2616,10 @@ def run_card_remediation(root, mod, kind, commit, model, runner, inspect, *,
     def touched(before, after):
         import report_cards as RC
 
-        _, eligible, _ = look_inputs(root, mod, kind, after)
+        cur_build, cur_ml = build_at(after) if build_at else (None, None)
+        _, eligible, _ = look_inputs(root, mod, kind, after, current_build=cur_build, mod_list_hash=cur_ml)
         if kind == "blind_round":
-            return eligible  # The cycle receipt must still cover the full round.
+            return eligible
         current_scene = scene_at(after)
         scene_changed = current_scene != scene_at(before)
         return [item for item in eligible if item in current_scene["bars"]
@@ -2912,8 +3003,13 @@ def live_look(root, mod, commit, model, runner, game, scene, *, take=None):
                 return look(root, mod, "live_game", pin, model, bounded, prep=prep, game=game, scene=scene,
                             look_options=options, room=room)
 
+            def build_at(pin):
+                live.commit = pin
+                live.contract = scene_at(pin)
+                return live.identity()
+
             return run_card_remediation(root, mod, "live_game", commit, model, bounded, inspect, game=game, take=take,
-                                        scene=scene, scene_at=scene_at)
+                                        scene=scene, scene_at=scene_at, build_at=build_at)
     finally:
         bridge.close()
 

@@ -1,0 +1,300 @@
+#!/usr/bin/env python3
+"""Acceptance test for RIMMANDRAKE_FIX_LOOK_SCOPING_UNTOUCHED_PASSED_ITEMS.
+
+Verifies both look scope computation (`judge_beside.py` + `maturation.py`) and the look over-measure
+detector (`overmeasure.py`):
+1. `judge_beside.look_inputs` excludes untouched line items passed by an earlier valid sealed look of the
+   same kind (`blind_round`, `live_game`), re-includes them when touched (or when deployed build / mod list
+   changes for picture looks), ignores unsealed/voided looks, clears a pass on a newer REFUSE, and does not
+   let an earlier version's blind_round pass skip a bar that is new/changed in the new version's round.
+2. When a follow-up `blind_round --cycle N` look scopes only the remaining owed bar(s) and passes them,
+   `verify_cycle_evidence` and `maturation.read_exit` accept the cycle exit using the untouched earlier
+   sealed blind_round pass for the skipped bar(s), and still refuse if a skipped bar was touched.
+3. `overmeasure.disk_looks` ignores earlier-version rows in the shared `version/judge_looks/verdicts.jsonl`
+   as current-version looks (preventing the Ignition 0.2.0 false positive on 0.1.0 looks), and
+   `_apply_verdict_to_prior` extracts clause ids from dict entries in `rec["passed"]`.
+"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "Utils"))
+
+import judge_beside as JB  # noqa: E402
+import maturation as M  # noqa: E402
+import overmeasure as OM  # noqa: E402
+
+MOD = "LookScopeMod"
+FAILS = []
+
+
+def check(name, ok, got=""):
+    print("%s %s%s" % ("ok  " if ok else "FAIL", name, "" if ok else "  got: %s" % (got,)))
+    if not ok:
+        FAILS.append(name)
+
+
+def git(root, *args):
+    r = subprocess.run(["git", "-C", root, *args], capture_output=True, text=True, check=True)
+    return r.stdout.strip()
+
+
+def commit_file(root, rel, content, msg="update"):
+    p = os.path.join(root, rel)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w", encoding="utf-8") as fh:
+        fh.write(content)
+    git(root, "add", rel)
+    git(root, "commit", "-q", "-m", msg)
+    return git(root, "rev-parse", "HEAD")
+
+
+def seal_row(root, mod, rec):
+    rec = dict(rec)
+    rec["sealed"] = True
+    rec.setdefault("void", False)
+    rec["seal_sha256"] = JB._seal_digest(rec)
+    p = os.path.join(root, "design", "concepts", mod, JB.SEALED_REL)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(rec, sort_keys=True) + "\n")
+    return rec
+
+
+def make_repo(version="0.1.0", live_bars=False):
+    root = tempfile.mkdtemp(prefix="look_scope_accept_")
+    git(root, "init", "-q")
+    git(root, "config", "user.email", "accept@example.invalid")
+    git(root, "config", "user.name", "Accept")
+    base = "design/concepts/%s/version/" % MOD
+    proves = "6" if live_bars else "4-5"
+    stage = "6" if live_bars else "4"
+    tt = {
+        "version": version,
+        "tests": {
+            "T_A": {"id": "T_A", "kind": "live" if live_bars else "offline", "stage": stage,
+                    "command": "python3 a.py", "reads": ["src/RimMandrake/%s/a.cs" % MOD]},
+            "T_B": {"id": "T_B", "kind": "live" if live_bars else "offline", "stage": stage,
+                    "command": "python3 b.py", "reads": ["src/RimMandrake/%s/b.cs" % MOD]},
+        },
+        "bars": [
+            {"id": "BAR_A", "text": "bar A holds", "proves_at": proves, "decides": ["T_A"]},
+            {"id": "BAR_B", "text": "bar B holds", "proves_at": proves, "decides": ["T_B"]},
+        ],
+    }
+    commit_file(root, "src/RimMandrake/%s/a.cs" % MOD, "class A { int v = 1; }\n", "init a")
+    commit_file(root, "src/RimMandrake/%s/b.cs" % MOD, "class B { int v = 1; }\n", "init b")
+    commit_file(root, base + "VERSION.json", json.dumps({"version": version, "state": "locked"}), "version")
+    commit_file(root, base + "stage_record.json", json.dumps({
+        "mod": MOD, "version": version, "stage": "blind_challenge", "cycles": {"total": 1, "visit": 0}, "moves": [],
+    }), "stage_record")
+    c1 = commit_file(root, base + "test_table.json", json.dumps(tt), "test_table")
+    return root, c1, tt
+
+
+def t_blind_round_skips_untouched_earlier_pass():
+    root, c1, _ = make_repo("0.1.0", live_bars=False)
+    try:
+        # 1. Sealed REFUSE at c1 passing BAR_A (dict entry, as real judge_beside seals it) and refusing BAR_B
+        seal_row(root, MOD, {
+            "look_id": "LOOK-1", "mod": MOD, "version": "0.1.0", "kind": "blind_round", "commit": c1,
+            "scope": ["BAR_A", "BAR_B"], "verdict": "REFUSE",
+            "passed": [{"clause": "BAR_A", "evidence": ["src/RimMandrake/%s/a.cs" % MOD]}],
+            "refusals": [{"clause": "BAR_B", "key": {"line_item": "BAR_B", "target_id": "b.cs", "fault_class": "wrong"}}],
+        })
+        c2 = commit_file(root, "src/RimMandrake/%s/b.cs" % MOD, "class B { int v = 2; }\n", "fix b only")
+        _, owed_c2, _ = JB.look_inputs(root, MOD, "blind_round", c2)
+        check("blind_round: untouched passed BAR_A is skipped at c2", owed_c2 == ["BAR_B"], owed_c2)
+
+        # 2. Touching a.cs makes BAR_A owed again
+        c3 = commit_file(root, "src/RimMandrake/%s/a.cs" % MOD, "class A { int v = 2; }\n", "touch a")
+        _, owed_c3, _ = JB.look_inputs(root, MOD, "blind_round", c3)
+        check("blind_round: touched BAR_A is owed again at c3", owed_c3 == ["BAR_A", "BAR_B"], owed_c3)
+
+        # 3. Newer REFUSE on BAR_A clears earlier PASS even on unchanged files
+        seal_row(root, MOD, {
+            "look_id": "LOOK-2", "mod": MOD, "version": "0.1.0", "kind": "blind_round", "commit": c2,
+            "scope": ["BAR_A"], "verdict": "REFUSE", "passed": [],
+            "refusals": [{"clause": "BAR_A", "key": {"line_item": "BAR_A", "target_id": "a.cs", "fault_class": "wrong"}}],
+        })
+        _, owed_after_refuse, _ = JB.look_inputs(root, MOD, "blind_round", c2)
+        check("blind_round: newer REFUSE clears earlier PASS", owed_after_refuse == ["BAR_A", "BAR_B"], owed_after_refuse)
+
+        # 4. Unsealed or voided PASS never skips BAR_A
+        p = os.path.join(root, "design", "concepts", MOD, JB.SEALED_REL)
+        with open(p, "w", encoding="utf-8") as fh:
+            fh.write(json.dumps({
+                "look_id": "LOOK-FORGED", "mod": MOD, "version": "0.1.0", "kind": "blind_round", "commit": c1,
+                "scope": ["BAR_A"], "verdict": "PASS", "passed": [{"clause": "BAR_A"}],
+                "refusals": [], "sealed": True, "void": False, "seal_sha256": "0" * 64,
+            }) + "\n")
+        seal_row(root, MOD, {
+            "look_id": "LOOK-VOID", "mod": MOD, "version": "0.1.0", "kind": "blind_round", "commit": c1,
+            "scope": ["BAR_A"], "verdict": "PASS", "passed": [{"clause": "BAR_A"}],
+            "refusals": [], "void": True,
+        })
+        _, owed_bad, _ = JB.look_inputs(root, MOD, "blind_round", c2)
+        check("blind_round: forged or voided PASS never skips", owed_bad == ["BAR_A", "BAR_B"], owed_bad)
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def t_live_game_skips_same_build_and_rescopes_new_build():
+    root, c1, _ = make_repo("0.1.0", live_bars=True)
+    try:
+        seal_row(root, MOD, {
+            "look_id": "LOOK-LIVE-1", "mod": MOD, "version": "0.1.0", "kind": "live_game", "commit": c1,
+            "loaded_build": "sha256:build1", "mod_list_hash": "sha256:ml1",
+            "scope": ["BAR_A", "BAR_B"], "verdict": "REFUSE",
+            "passed": [{"clause": "BAR_A", "evidence": ["station.png"]}],
+            "refusals": [{"clause": "BAR_B", "key": {"line_item": "BAR_B", "target_id": "st", "fault_class": "wrong"}}],
+        })
+        c2 = commit_file(root, "src/RimMandrake/%s/b.cs" % MOD, "class B { int v = 2; }\n", "fix b")
+        try:
+            _, same_b, _ = JB.look_inputs(root, MOD, "live_game", c2,
+                                          current_build="sha256:build1", mod_list_hash="sha256:ml1")
+            _, new_b, _ = JB.look_inputs(root, MOD, "live_game", c2,
+                                         current_build="sha256:build2", mod_list_hash="sha256:ml1")
+            _, new_ml, _ = JB.look_inputs(root, MOD, "live_game", c2,
+                                          current_build="sha256:build1", mod_list_hash="sha256:ml2")
+        except TypeError as exc:
+            check("live_game: look_inputs accepts current_build and mod_list_hash", False, exc)
+            return
+        check("live_game: same deployed build & mod list skips passed BAR_A", same_b == ["BAR_B"], same_b)
+        check("live_game: changed deployed build re-owes BAR_A", new_b == ["BAR_A", "BAR_B"], new_b)
+        check("live_game: changed mod_list_hash re-owes BAR_A", new_ml == ["BAR_A", "BAR_B"], new_ml)
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def t_blind_cycle_exit_accepts_untouched_prior_pass_and_refuses_touched():
+    root, c1, tt = make_repo("0.1.0", live_bars=False)
+    try:
+        seal_row(root, MOD, {
+            "look_id": "LOOK-C1-1", "mod": MOD, "version": "0.1.0", "kind": "blind_round", "commit": c1,
+            "scope": ["BAR_A", "BAR_B"], "verdict": "REFUSE",
+            "passed": [{"clause": "BAR_A", "evidence": ["src/RimMandrake/%s/a.cs" % MOD]}],
+            "refusals": [{"clause": "BAR_B", "key": {"line_item": "BAR_B", "target_id": "b.cs", "fault_class": "wrong"}}],
+        })
+        c2 = commit_file(root, "src/RimMandrake/%s/b.cs" % MOD, "class B { int v = 2; }\n", "fix b only")
+        lane1 = [{"id": "p_b", "bars": ["BAR_B"], "kind": "check", "verdict": "PASS", "cases": 1, "detail": "ok"}]
+        receipt_b_only = {
+            "reruns": [{"test": "T_B", "command": "python3 b.py", "rc": 0, "result": "PASS"}],
+            "faults": [], "tests_edited": [],
+            "planted_results": [{"id": "pf_b", "caught": True, "tree_clean_after": True}],
+        }
+        err_ok = ""
+        try:
+            JB.verify_cycle_evidence(root, MOD, 1, c2, tt, lane1, receipt_b_only)
+        except Exception as e:
+            err_ok = "%s: %s" % (type(e).__name__, e)
+        ex = M.read_exit(root, MOD, 1, tt=tt) if not err_ok else {"state": "err", "why": [err_ok]}
+        check("blind_cycle: exit met when BAR_A passed earlier & untouched and BAR_B rerun passes",
+              not err_ok and ex.get("state") == "met", (err_ok, ex))
+
+        # Now touch a.cs at c3 -> cycle 2 with only T_B in reruns MUST be refused (BAR_A was touched!)
+        c3 = commit_file(root, "src/RimMandrake/%s/a.cs" % MOD, "class A { int v = 3; }\n", "touch a")
+        refused_touched = False
+        try:
+            JB.verify_cycle_evidence(root, MOD, 2, c3, tt, lane1, receipt_b_only)
+        except JB.Refused as e:
+            refused_touched = "T_A" in str(e)
+        check("blind_cycle: exit refused when earlier-passed BAR_A was touched since its pass",
+              refused_touched, refused_touched)
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def t_blind_round_cross_version_isolation():
+    root, c1, tt1 = make_repo("0.1.0", live_bars=False)
+    orig_tag_show = M._tag_show
+    try:
+        git(root, "tag", "mod/%s/v0.1.0" % MOD, c1)
+        M._tag_show = lambda rev, path: git(root, "show", "%s:%s" % (rev, path))
+        seal_row(root, MOD, {
+            "look_id": "LOOK-V1", "mod": MOD, "version": "0.1.0", "kind": "blind_round", "commit": c1,
+            "scope": ["BAR_A", "BAR_B"], "verdict": "PASS",
+            "passed": [{"clause": "BAR_A"}, {"clause": "BAR_B"}], "refusals": [],
+        })
+        base = "design/concepts/%s/version/" % MOD
+        tt2 = json.loads(json.dumps(tt1))
+        tt2["version"] = "0.2.0"
+        tt2["tests"]["T_A"]["command"] = "python3 a.py --v2"
+        commit_file(root, base + "VERSION.json", json.dumps({"version": "0.2.0", "state": "locked"}), "v0.2.0")
+        commit_file(root, base + "stage_record.json", json.dumps({
+            "mod": MOD, "version": "0.2.0", "stage": "blind_challenge",
+            "seeded": {"from_version": "0.1.0"}, "cycles": {"total": 1, "visit": 0}, "moves": [],
+        }), "v0.2.0 record")
+        commit_file(root, base + "passes/0.1.0.json", json.dumps({
+            "mod": MOD, "version": "0.1.0", "commit": c1, "build": {"mod_sha": c1[:10]},
+            "bars": {"locked": ["BAR_A", "BAR_B"]},
+        }), "pass 0.1.0")
+        c2 = commit_file(root, base + "test_table.json", json.dumps(tt2), "v0.2.0 table")
+        _, owed, _ = JB.look_inputs(root, MOD, "blind_round", c2)
+        check("blind_round: 0.1.0 blind PASS does not skip BAR_A whose check changed in 0.2.0",
+              owed == ["BAR_A"], owed)
+    finally:
+        M._tag_show = orig_tag_show
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def t_overmeasure_version_filter_and_dict_passed():
+    root, c1, _ = make_repo("0.2.0", live_bars=False)
+    try:
+        base = "design/concepts/%s/version/" % MOD
+        # passes/0.1.0.json covers ONLY BAR_WALK_ONLY (not BAR_A), so BAR_A's prior pass comes ONLY from LOOK-020-1
+        commit_file(root, base + "passes/0.1.0.json", json.dumps({
+            "mod": MOD, "version": "0.1.0", "commit": c1, "build": {"mod_sha": c1[:10]},
+            "bars": {"locked": ["BAR_WALK_ONLY"]},
+        }), "pass 0.1.0")
+        # 1. An 0.1.0 live_game look sitting in shared verdicts.jsonl must NOT be judged as a 0.2.0 look
+        seal_row(root, MOD, {
+            "look_id": "LOOK-OLD-010", "mod": MOD, "version": "0.1.0", "kind": "live_game", "commit": c1,
+            "loaded_build": "sha256:old", "mod_list_hash": "sha256:ml",
+            "scope": ["BAR_WALK_ONLY"], "verdict": "PASS",
+            "passed": [{"clause": "BAR_WALK_ONLY", "evidence": ["x.png"]}], "refusals": [],
+        })
+        looks_v2 = OM.disk_looks(root, MOD, "0.2.0")
+        check("overmeasure: 0.1.0 look in verdicts.jsonl is not emitted for 0.2.0",
+              [l["look_id"] for l in looks_v2] == [], [l["look_id"] for l in looks_v2])
+
+        # 2. Dict entries in rec["passed"] are extracted so a re-scoped untouched bar in 0.2.0 IS flagged OVER
+        seal_row(root, MOD, {
+            "look_id": "LOOK-020-1", "mod": MOD, "version": "0.2.0", "kind": "blind_round", "commit": c1,
+            "scope": ["BAR_A", "BAR_B"], "verdict": "REFUSE",
+            "passed": [{"clause": "BAR_A", "evidence": ["src/RimMandrake/%s/a.cs" % MOD]}],
+            "refusals": [{"clause": "BAR_B", "key": {"line_item": "BAR_B", "target_id": "b.cs", "fault_class": "wrong"}}],
+        })
+        c2 = commit_file(root, "src/RimMandrake/%s/b.cs" % MOD, "class B { int v = 2; }\n", "fix b only")
+        seal_row(root, MOD, {
+            "look_id": "LOOK-020-2", "mod": MOD, "version": "0.2.0", "kind": "blind_round", "commit": c2,
+            "scope": ["BAR_A", "BAR_B"], "verdict": "PASS",
+            "passed": [{"clause": "BAR_A"}, {"clause": "BAR_B"}], "refusals": [],
+        })
+        looks_v2 = OM.disk_looks(root, MOD, "0.2.0")
+        lk2 = next(l for l in looks_v2 if l["look_id"] == "LOOK-020-2")
+        res = OM.judge_look(lk2["scope"], lk2["prior_passes"], lk2["relate"],
+                            walk_passes=lk2["walk_passes"], owed=lk2["owed"])
+        check("overmeasure: dict rec['passed'] is parsed and flags untouched re-scoped BAR_A as OVER",
+              res["over"] == ["BAR_A"], res)
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def main():
+    t_blind_round_skips_untouched_earlier_pass()
+    t_live_game_skips_same_build_and_rescopes_new_build()
+    t_blind_cycle_exit_accepts_untouched_prior_pass_and_refuses_touched()
+    t_blind_round_cross_version_isolation()
+    t_overmeasure_version_filter_and_dict_passed()
+    print("%d FAILED: %s" % (len(FAILS), ", ".join(FAILS)) if FAILS else "ALL PASSED")
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
