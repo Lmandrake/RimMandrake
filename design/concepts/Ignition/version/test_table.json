@@ -1196,6 +1196,7 @@
    "file": "src/RimMandrake/Ignition/Source/SelfTest/IncomingFireTests.cs",
    "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only incoming_fire",
    "reads": [
+    "src/RimMandrake/Ignition/Source/Kernel/RM_FireEdgeKernel.cs",
     "src/RimMandrake/Ignition/Source/Kernel/RM_MovingFireKernel.cs",
     "src/RimMandrake/Ignition/Source/SelfTest/IncomingFireTests.cs"
    ],

@@ -239,13 +239,33 @@ namespace RimMandrake.Ignition
             return false;
         }
 
-        /// <summary>The least alignment (cosine, seen from the query centre) of a cell with the upwind direction that still
-        /// puts it on the upwind edge: about 46 degrees either side of straight upwind. On the square map (or a square
-        /// query area) about the centre this arc holds the whole edge that faces the wind and no cell of a side edge,
-        /// whose cells all lie 45 degrees or more off upwind. Bar incoming_fire_from_upwind: "the player sees it come in
-        /// from the upwind edge ... With no safe upwind edge the fire waits." The former 0.25 (a 151-degree arc) lit side
-        /// edges near the upwind corners when the upwind edge was bare (judge look LOOK-Ignition-blind_round-1).</summary>
+        /// <summary>The least alignment (cosine, seen from the query centre) of a cell with the upwind direction: about 46
+        /// degrees either side of straight upwind. This arc only narrows the choice along the edge that faces the wind; it
+        /// does not decide which edge a cell is on. That is OnWindwardSide's work: on a large map the integer map.Center
+        /// and the 45-degree corner put side-edge cells next to the upwind corners inside any such arc (judge look
+        /// LOOK-Ignition-blind_round-1-7542cf: east wind on a 250 map lit (1,249) on the north edge). Bar
+        /// incoming_fire_from_upwind: "the player sees it come in from the upwind edge ... With no safe upwind edge the
+        /// fire waits."</summary>
         public const double UpwindEdgeMinAlignment = 0.70;
+
+        /// <summary>True when the cell lies on a side of the candidates' area that faces the wind best (both sides at an
+        /// exact diagonal). The area is the box that the candidates span about the centre, with its own extent on each of
+        /// the four sides, so an integer centre off the true middle moves no corner. A cell's side is the one that its
+        /// offset reaches furthest toward, as a share of that side's extent; a corner cell is on both of its sides.</summary>
+        private static bool OnWindwardSide(double rx, double ry, Vec2 wv, double west, double east, double south, double north)
+        {
+            // the cell itself is a candidate, so each extent it divides by is at least its own offset (never 0)
+            double nx = rx < 0 ? rx / west : rx > 0 ? rx / east : 0.0;
+            double ny = ry < 0 ? ry / south : ry > 0 ? ry / north : 0.0;
+            // dot of each side's outward normal with the upwind direction (-wind)
+            double faceW = wv.X, faceE = -wv.X, faceS = wv.Y, faceN = -wv.Y;
+            double best = Math.Max(Math.Max(faceW, faceE), Math.Max(faceS, faceN)) - 1e-9;
+            const double tie = 1e-9;
+            bool onX = Math.Abs(nx) >= Math.Abs(ny) - tie;   // on the west or east side
+            bool onY = Math.Abs(ny) >= Math.Abs(nx) - tie;   // on the south or north side
+            return (onX && nx < 0 && faceW >= best) || (onX && nx > 0 && faceE >= best)
+                || (onY && ny < 0 && faceS >= best) || (onY && ny > 0 && faceN >= best);
+        }
 
         /// <summary>
         /// Safe ignition query for Pyrelands fire clock (plan.md §Moving edge):
@@ -277,10 +297,18 @@ namespace RimMandrake.Ignition
                 return false;
             }
 
-            // Upwind edge lies opposite the wind blow direction: dot(edge_from_center, -wind) >= UpwindEdgeMinAlignment
+            // Upwind edge: the side of the candidates' area that faces the wind (OnWindwardSide), and on it a cell within
+            // the arc dot(edge_from_center, -wind) >= UpwindEdgeMinAlignment.
             double cx = centre.X;
             double cy = centre.Y;
             Vec2 wv = wind.UnitVector;
+            double west = 0, east = 0, south = 0, north = 0;   // the area's extent from the centre on each side
+            for (int i = 0; i < candidateEdgeCells.Count; i++)
+            {
+                double ex = candidateEdgeCells[i].X - cx, ey = candidateEdgeCells[i].Y - cy;
+                west = Math.Max(west, -ex); east = Math.Max(east, ex);
+                south = Math.Max(south, -ey); north = Math.Max(north, ey);
+            }
             double bestScore = double.NegativeInfinity;
             bool found = false;
             for (int i = 0; i < candidateEdgeCells.Count; i++)
@@ -291,6 +319,7 @@ namespace RimMandrake.Ignition
                 double ry = c.Y - cy;
                 double rlen = Math.Sqrt(rx * rx + ry * ry);
                 if (rlen < 1e-6) continue;
+                if (!OnWindwardSide(rx, ry, wv, west, east, south, north)) continue;
                 double upwindAlignment = (rx * (-wv.X) + ry * (-wv.Y)) / rlen;
                 if (upwindAlignment >= UpwindEdgeMinAlignment && upwindAlignment > bestScore)
                 {

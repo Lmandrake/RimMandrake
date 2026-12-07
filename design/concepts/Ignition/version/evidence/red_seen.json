@@ -78,17 +78,17 @@
   "test_blob": "556f47233be6babd8f8502eb92f3b1668246f76b"
  },
  "T_INCOMING_FIRE_UPWIND_OFFLINE": {
-  "at": "2026-12-07T01:39:24Z",
+  "at": "2026-12-07T15:38:57Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only incoming_fire",
   "file": "src/RimMandrake/Ignition/Source/SelfTest/IncomingFireTests.cs",
-  "last": "IGNITION_KERNELS (incoming_fire): FAIL (5/6 passed, 1 failed)",
-  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_FireEdgeKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_FireEdgeKernel.cs\n@@ -245,7 +245,7 @@\n         /// whose cells all lie 45 degrees or more off upwind. Bar incoming_fire_from_upwind: \"the player sees it come in\n         /// from the upwind edge ... With no safe upwind edge the fire waits.\" The former 0.25 (a 151-degree arc) lit side\n         /// edges near the upwind corners when the upwind edge was bare (judge look LOOK-Ignition-blind_round-1).</summary>\n-        public const double UpwindEdgeMinAlignment = 0.70;\n+        public const double UpwindEdgeMinAlignment = 0.25;\n \n         /// <summary>\n         /// Safe ignition query for Pyrelands fire clock (plan.md \u00a7Moving edge):\n",
+  "last": "IGNITION_KERNELS (incoming_fire): FAIL (6/7 passed, 1 failed)",
+  "patch": "diff --git a/src/RimMandrake/Ignition/Source/Kernel/RM_FireEdgeKernel.cs b/src/RimMandrake/Ignition/Source/Kernel/RM_FireEdgeKernel.cs\nindex 0bc63aaebe1..824e4e8ee2d 100644\n--- a/src/RimMandrake/Ignition/Source/Kernel/RM_FireEdgeKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_FireEdgeKernel.cs\n@@ -319,7 +319,6 @@ namespace RimMandrake.Ignition\n                 double ry = c.Y - cy;\n                 double rlen = Math.Sqrt(rx * rx + ry * ry);\n                 if (rlen < 1e-6) continue;\n-                if (!OnWindwardSide(rx, ry, wv, west, east, south, north)) continue;\n                 double upwindAlignment = (rx * (-wv.X) + ry * (-wv.Y)) / rlen;\n                 if (upwindAlignment >= UpwindEdgeMinAlignment && upwindAlignment > bestScore)\n                 {\n",
   "patch_files": [
    "src/RimMandrake/Ignition/Source/Kernel/RM_FireEdgeKernel.cs"
   ],
-  "patch_sha": "88e4124857e9fd27",
+  "patch_sha": "23913833a55dad24",
   "rc": 1,
-  "test_blob": "6b13a00ccb4b2bbb1143056b042d7684ccadf748"
+  "test_blob": "0f721184a4233b6391aa3ba68fe069399ab4d4f4"
  },
  "T_KERNEL_AND_CENSUS": {
   "at": "2026-12-04T21:28:35Z",

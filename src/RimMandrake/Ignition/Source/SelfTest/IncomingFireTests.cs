@@ -25,8 +25,84 @@ namespace RimMandrake.Ignition.SelfTest
             return list;
         }
 
+        private static List<Cell2> RectPerimeter(int x0, int y0, int w, int h)
+        {
+            var list = new List<Cell2>();
+            for (int x = x0; x < x0 + w; x++)
+            {
+                list.Add(new Cell2(x, y0));
+                list.Add(new Cell2(x, y0 + h - 1));
+            }
+            for (int y = y0 + 1; y < y0 + h - 1; y++)
+            {
+                list.Add(new Cell2(x0, y));
+                list.Add(new Cell2(x0 + w - 1, y));
+            }
+            return list;
+        }
+
+        /// <summary>True when the cell lies on an edge line of the area (x0..x0+w-1, y0..y0+h-1) whose outward normal faces
+        /// the wind best (dot with the upwind direction; both edges at an exact diagonal).</summary>
+        private static bool OnFacingEdge(Cell2 c, int x0, int y0, int w, int h, WindSample wind)
+        {
+            Vec2 wv = wind.UnitVector;
+            double west = wv.X, east = -wv.X, south = wv.Y, north = -wv.Y; // dot(outward normal, -wind)
+            double best = Math.Max(Math.Max(west, east), Math.Max(south, north)) - 1e-9;
+            return (c.X == x0 && west >= best) || (c.X == x0 + w - 1 && east >= best)
+                || (c.Y == y0 && south >= best) || (c.Y == y0 + h - 1 && north >= best);
+        }
+
+        /// <summary>Bar incoming_fire_from_upwind, "With no safe upwind edge the fire waits", on the areas the game asks
+        /// about: a whole map of 200, 250 or 275 cells with RimWorld's map.Center (size / 2, as Pyrelands' fire clock
+        /// passes it) and a wide burn-query rectangle. At every wind bearing the edge that faces the wind is bare and every
+        /// other edge is fuelled: the fire waits. With only that edge fuelled, the fire comes in on it. Judge look
+        /// LOOK-Ignition-blind_round-1-7542cf: on the 250 map in east wind the fire came in at (1,249) on the north edge.</summary>
+        private static string BareFacingEdgeWaits(int mapSize, int x0, int y0, int w, int h, Cell2 centre)
+        {
+            var area = RectPerimeter(x0, y0, w, h);
+            int waits = 0, lits = 0;
+            for (int deg = 0; deg < 360; deg += 5)
+            {
+                WindSample wind = new WindSample(5.0, deg);
+                var bareMap = new FakeMap(mapSize, FuelKind.Dry, 1.0);
+                var fuelMap = new FakeMap(mapSize, FuelKind.Bare, 1.0);
+                foreach (Cell2 c in area)
+                {
+                    if (OnFacingEdge(c, x0, y0, w, h, wind)) { bareMap.SetFuel(c, FuelKind.Bare); fuelMap.SetFuel(c, FuelKind.Dry); }
+                }
+                var bareEdge = new RM_FireEdgeKernel();
+                bool lit = RM_MovingFireKernel.TryStartIncomingFire(
+                    bareMap, bareEdge, wind, default(PrevailingWindSpec), area, centre, 100,
+                    RM_IgnitionSettingsData.ShippedDefaults(), "incoming_fire", "caller", null,
+                    out Cell2 cell, out IncomingFireStatus st);
+                TestRunner.AssertTrue(!lit && st == IncomingFireStatus.WaitingNoUpwindFuel && bareEdge.Fires.Count == 0,
+                    $"{w}x{h} area, centre ({centre.X},{centre.Y}), bearing {deg}: the edge facing the wind is bare, the fire must wait, got {st} at ({cell.X},{cell.Y})");
+                waits++;
+
+                var fuelEdge = new RM_FireEdgeKernel();
+                bool fuelLit = RM_MovingFireKernel.TryStartIncomingFire(
+                    fuelMap, fuelEdge, wind, default(PrevailingWindSpec), area, centre, 100,
+                    RM_IgnitionSettingsData.ShippedDefaults(), "incoming_fire", "caller", null,
+                    out Cell2 fuelCell, out IncomingFireStatus fuelSt);
+                TestRunner.AssertTrue(fuelLit && fuelSt == IncomingFireStatus.Lit && fuelEdge.Fires.ContainsKey(fuelCell)
+                    && OnFacingEdge(fuelCell, x0, y0, w, h, wind),
+                    $"{w}x{h} area, bearing {deg}: only the edge facing the wind is fuelled, the fire must come in on it, got {fuelSt} at ({fuelCell.X},{fuelCell.Y})");
+                lits++;
+            }
+            return $"{w}x{h} centre ({centre.X},{centre.Y}): {waits} bearings wait, {lits} light on the facing edge";
+        }
+
         public static void Run(TestRunner t)
         {
+            t.RunCase("incoming_fire/real_map_sizes_bare_upwind_edge_waits", () =>
+            {
+                var lines = new List<string>();
+                foreach (int n in new[] { 200, 250, 275 })
+                    lines.Add(BareFacingEdgeWaits(n, 0, 0, n, n, new Cell2(n / 2, n / 2)));
+                lines.Add(BareFacingEdgeWaits(80, 5, 5, 61, 21, new Cell2(35, 15)));
+                Console.WriteLine($"  incoming_fire/real_map_sizes_bare_upwind_edge_waits: {string.Join("; ", lines)}");
+            });
+
             t.RunCase("incoming_fire/all_72_wind_angles_pick_upwind_edge", () =>
             {
                 var map = new FakeMap(40, FuelKind.Dry, 1.0);

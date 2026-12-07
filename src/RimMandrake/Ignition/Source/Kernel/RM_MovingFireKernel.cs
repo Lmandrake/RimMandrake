@@ -34,7 +34,8 @@ namespace RimMandrake.Ignition
         /// <summary>Selects a safe upwind fuelled edge cell for an incoming fire announced by another mod (e.g. Pyrelands).
         /// - When incomingFiresEnabled is false: returns Disabled so the declaring mod sends no warning.
         /// - When wind is blowing: picks the best eligible fuelled cell on the upwind edge
-        ///   (dot with -wind >= RM_FireEdgeKernel.UpwindEdgeMinAlignment, about 46 degrees either side of upwind).
+        ///   (the side of the candidates' area that faces the wind, and on it dot with -wind >=
+        ///   RM_FireEdgeKernel.UpwindEdgeMinAlignment, about 46 degrees either side of upwind).
         ///   If no upwind edge cell has eligible fuel, returns WaitingNoUpwindFuel so the fire waits.
         /// - When wind is calm: prefers an eligible cell on the declared prevailing upwind edge if prevailing is enabled;
         ///   otherwise any eligible fuelled edge cell may serve.</summary>
