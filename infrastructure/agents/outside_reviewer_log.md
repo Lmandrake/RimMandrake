@@ -4326,3 +4326,12 @@ Outcome: CLEAN
 - what: Read all four files whole against `quiet_scan.py`, `work_desktop_door.sh`, `gemini_worker.py`, and their selftests. Found four Reason-2 test gaps on `work-desktop-door-gets-the-file-list-and-archmagi-yields-to-it` in `selftest_quiet_scan.py`. Added checks for `door_files_doc` `pipe off`, pipeline pause, unreadable control or pause stores, and applied `tick` yielding to `work_desktop`. Verified all four new checks fail on planted faults and pass on real code (`selftest_quiet_scan.py` 14/14, `boundary_check.py` 14 of 14). `selftest_work_desktop_door.py` (8 of 8, 0 fail) and `selftest_gemini_worker.py` (49 of 49, 56 of 56 pass) both passed. Landed the test fix as `ed5e09002a7`, and marked all four files clean at `ed5e09002a7`. `gemini_scan_census.py` reads `RESULT: 0 left of 2259 matched`.
 - landed: ed5e09002a7 (test fix on main); clean records and this log entry on main
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE router-sim, item-identity, work-router (3 files)   Mon Dec  7 13:07:00 PST 2026
+- files: src/RimMandrake/rimflow/router_sim.py, design/specs/2026-11-22-item-identity/boundary.md, design/specs/2026-12-01-work-router/boundary.md
+- result: CLEAN
+- what: Read all three files whole against their code and selftests. `router_sim.py` passed `boundary_check.py` (8 of 8) and `selftest_router_sim.py` (8 tests OK). `item-identity/boundary.md` matched `item_identity.py` and passed `boundary_check.py` (9 of 9) and `selftest_item_identity.py` (9 of 9 pass). `work-router/boundary.md` matched `work_router.py` and passed `boundary_check.py` (22 of 22), `selftest_work_router.py` (24 promises passed), and `selftest_art_passes_game_pause.py` (9 tests OK). Marked all three files clean at `89ea5122a53`. `gemini_scan_census.py` reads `RESULT: 0 left of 2259 matched`.
+- landed: main (with this log entry and clean records)
+- machine: nothing
