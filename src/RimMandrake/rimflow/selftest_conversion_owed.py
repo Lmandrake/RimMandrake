@@ -275,7 +275,9 @@ def t_rule_texts_corrected():
           and "we're not going to validate that at this time" in " ".join(sr.split()),   # his words, any line wrap
           "standing_rulings: his 2026-10-15 words stay")
     gp = read("GUIDING_PRINCIPLES.md")
-    entries = [ln for ln in gp.splitlines() if ln.startswith("## ") and "(RULED " in ln]
+    # an entry is a numbered `## N. ` heading; the headings carry no "(RULED <date>)" tag (the user, 2026-12-07: no
+    # provenance in guiding documents)
+    entries = [ln for ln in gp.splitlines() if re.match(r"## \d+\. ", ln)]
     check(1 <= len(entries) <= 7, "GUIDING_PRINCIPLES.md has 1 to 7 ruled entries", len(entries))
     check("## Proposed, not ruled" in gp, "GUIDING_PRINCIPLES.md keeps a place for proposals")
 
