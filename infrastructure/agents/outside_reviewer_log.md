@@ -3926,3 +3926,12 @@ Outcome: CLEAN
 - result: HANDED BACK
 - why: asks for a live game
 - machine: MT-515497
+
+
+
+## SCAN_UNREAD_PIPELINE judge_calibration rows (8 files)   Mon Dec  7 05:35:42 PST 2026
+- files: infrastructure/state/judge_calibration/art.json, infrastructure/state/judge_calibration/blind_round.json, infrastructure/state/judge_calibration/code_fix.json, infrastructure/state/judge_calibration/coverage_judge.json, infrastructure/state/judge_calibration/live_game.json, infrastructure/state/judge_calibration/operations_alarm_stop.json, infrastructure/state/judge_calibration/repaired_check.json, infrastructure/state/judge_calibration/walk_brief.json
+- result: CLEAN
+- what: Read all eight model-check rows whole against `2026-11-30-judge-calibration-folder/boundary.md`. `selftest_judge_calibration.py`, `selftest_calibration_rows_current.py`, `selftest_refusal_contract.py`, and `selftest_look_judge_calibration.py` all passed. `refusal_contract.py calibrate --no-run` exited 0 and matched every status. Marked all eight files clean at `6f6161e9830`. `gemini_scan_census.py` reads `RESULT: 3 left of 2237 matched` (new files landed upstream).
+- landed: main (with this log entry and clean records)
+- machine: nothing
