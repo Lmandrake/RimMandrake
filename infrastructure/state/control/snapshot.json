@@ -12,8 +12,19 @@
   "GimmeSomeSlack",
   "Pyrelands"
  ],
- "all_switches": [],
- "last_act_at": 1796673270.5933182,
+ "all_switches": [
+  {
+   "act": "ct_000798",
+   "at_pacific": "2026-12-07 12:56:25 PM PST",
+   "date": "2026-12-07",
+   "layer": "control",
+   "said": "No, I'd like it closed sooner so we can get to work on much more than waiting for just these items. This is wasting our time. I don't want to throw away their work, but NO, no more items!",
+   "scope": "all",
+   "until": null,
+   "why": "No new start of any kind until after the Archmagi reboot of 2026-12-07; live runs finish. Undo after the reboot: ./pipe on all"
+  }
+ ],
+ "last_act_at": 1796677124.6266665,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000664",
@@ -181,10 +192,10 @@
    "store": true
   }
  },
- "rev": 797,
+ "rev": 801,
  "schema": 1,
- "sent_at": 1796674013.4313042,
- "sent_at_utc": "2026-12-07T20:06:53Z",
+ "sent_at": 1796677613.5051227,
+ "sent_at_utc": "2026-12-07T21:06:53Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -728,6 +739,16 @@
  },
  "source_host": "Archmagi",
  "switches": [
+  {
+   "act": "ct_000798",
+   "at_pacific": "2026-12-07 12:56:25 PM PST",
+   "date": "2026-12-07",
+   "layer": "control",
+   "said": "No, I'd like it closed sooner so we can get to work on much more than waiting for just these items. This is wasting our time. I don't want to throw away their work, but NO, no more items!",
+   "scope": "all",
+   "until": null,
+   "why": "No new start of any kind until after the Archmagi reboot of 2026-12-07; live runs finish. Undo after the reboot: ./pipe on all"
+  },
   {
    "act": "ct_000769",
    "at_pacific": "2026-12-07 02:35:02 AM PST",
