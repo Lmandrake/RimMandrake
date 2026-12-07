@@ -191,6 +191,19 @@ def t_the_conductor_is_asked_once():
     check("the-conductor-is-asked-once", len(logged) == 1 and line.startswith(RP.HEAD + ": u-long") and asks
           and "sc_barrage" in line and len(rd.get("needs_conductor") or []) == 1 and not rd2.get("needs_conductor")
           and rd2["peek"]["long"] == {"u-long": ["sc_barrage"]}, "%s | %s" % (logged, rd2.get("needs_conductor")))
+    def peek_with_second_long(n, units):
+        rows = fx["peek"](n, units)
+        return [
+            dict(row, long=row["long"] + ["sc_gas"], checks=row["checks"] + [["sc_gas", RP.LONG_S]])
+            if row["unit"] == "u-long" else row for row in rows
+        ]
+
+    later = RP.observe(now + 120, {}, dict(fx, peek=peek_with_second_long), sd, facts)
+    new_lines = logged[1:]
+    check("the-conductor-is-asked-once: a second check on the same run is new",
+          len(new_lines) == 1 and "on check sc_gas." in new_lines[0]
+          and later.get("needs_conductor") == new_lines, "%s | %s" % (new_lines, later.get("needs_conductor")))
+
     failing = []
 
     def bad_log(text):
