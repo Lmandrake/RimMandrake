@@ -124,10 +124,9 @@ def _load_stop(bounded_run=None):
 
 def tip_waiting(root):
     """-> True while a tip check waits for the verifier lock (it holds TIP_WAIT_LOCK_REL)."""
-    try:
-        fd = os.open(os.path.join(root, TIP_WAIT_LOCK_REL), os.O_RDONLY)
-    except FileNotFoundError:           # no tip check has ever waited on this root
-        return False
+    path = os.path.join(root, TIP_WAIT_LOCK_REL)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    fd = os.open(path, os.O_CREAT | os.O_RDWR, 0o644)
     try:
         fcntl.flock(fd, fcntl.LOCK_SH | fcntl.LOCK_NB)
         return False

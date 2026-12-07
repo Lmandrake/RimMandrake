@@ -615,7 +615,7 @@ def t_refresh_yields_to_a_waiting_tip_check():
             """What tip_check.check does when it finds the lock held: wait for it, run, let it go."""
             vlock = os.open(os.path.join(tmp, RR.VERIFIER_LOCK), os.O_CREAT | os.O_RDWR, 0o644)
             try:
-                took, _waited = RR.wait_for_verifier(vlock, tmp, wait_s=20, poll_s=0.05)
+                took, _waited = RR.wait_for_verifier(vlock, tmp, wait_s=20, poll_s=0.05)  # budget: fixture
                 tip["took"] = took
                 if took:
                     events.append("tip check runs")
