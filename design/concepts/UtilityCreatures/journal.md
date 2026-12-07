@@ -11,8 +11,8 @@ Admission does not move it past intake.
 
 ## The mod as it stands
 
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 2:49 PM PST).
-- **Stage now:** Stages 4 and 5, the blind challenge (tests first), since 2026-12-06 2:49 PM PST (`version/stage_record.json`).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 6:32 PM PST).
+- **Stage now:** Stage 6, in-game acceptance, since 2026-12-06 6:32 PM PST (`version/stage_record.json`).
 - **Mod:** `src/RimMandrake/UtilityCreatures` (proposed: mandrake.rm.utilitycreatures, namespace
   RimMandrake.UtilityCreatures, prefix RM_). The folder does not exist yet.
 - **Design Version:** 0.1.0, open (`version/VERSION.json`). No locked design. His answers so far and the open points:
@@ -80,4 +80,14 @@ Admission does not move it past intake.
 - Blind cycle 1 of this visit (1 in all).
 - Was, "Stage now": - **Stage now:** Stage 3, offline build, since 2026-12-06 7:37 AM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 7:37 AM PST).
+- Record: `version/stage_record.json`.
+
+### 2026-12-06 6:32 PM PST, stage change: Blind challenge, tests first (Stages 4 and 5) to In-game acceptance (Stage 6) (by CONDUCTOR)
+
+- Why: Conductor's call under his ruling of 6:30 PM PST 2026-12-06: a thing that a later test phase decides never holds a stage back
+- Checks passed: order, by, version, hold, steward_confirms, exit_met, judge_certificate.
+- Steward confirms: Conductor read blind cycle 1 (run rm-detached-bench-rimmandrake-judge-utilitycreatures-blind-1796601813): one mod Problem fixed test first; the one open Problem is a repair of three live scenes that only a game can show, item RIMMANDRAKE_SHOW_UTILITYCREATURES_SCENE_REPAIRS_BOTH_WAYS_LIVE, owed at the first in-game visit
+- Owner said: OWNER:1796610713485254902
+- Was, "Stage now": - **Stage now:** Stages 4 and 5, the blind challenge (tests first), since 2026-12-06 2:49 PM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 2:49 PM PST).
 - Record: `version/stage_record.json`.

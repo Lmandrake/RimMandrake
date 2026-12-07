@@ -2,9 +2,9 @@
   "schema": 1,
   "mod": "FlowWorks",
   "version": "0.2.0",
-  "stage": "blind_challenge",
-  "stage_label": "Blind challenge, tests first (Stages 4 and 5)",
-  "since": "2026-12-06T17:53:13-08:00",
+  "stage": "in_game",
+  "stage_label": "In-game acceptance (Stage 6)",
+  "since": "2026-12-06T18:32:06-08:00",
   "since_from": "advance by CONDUCTOR",
   "at_door": false,
   "seeded": {
@@ -87,6 +87,28 @@
         "version",
         "hold",
         "one_round",
+        "judge_certificate"
+      ]
+    },
+    {
+      "from": "blind_challenge",
+      "to": "in_game",
+      "at": "2026-12-06T18:32:06-08:00",
+      "by": "CONDUCTOR",
+      "why": "Conductor's call, which his ruling of 6:30 PM PST 2026-12-06 says is the Conductor's to make: FlowWorks 0.2.0 passes its blind challenge",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "steward_confirms": "Conductor read blind cycle 1 (exit_met true, 0 problems open, four mod fixes read once by an outside reader who fixed three more files at 0a0d3fb8fa) and the stopped cycle 2's lane 1 (39 PASS, 0 FAIL on the changed code)",
+        "owner_said": "OWNER:1796610713485254902"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "steward_confirms",
+        "exit_met",
         "judge_certificate"
       ]
     }

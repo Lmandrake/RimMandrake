@@ -61,11 +61,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 3.83,
+    "seconds": 8.38,
     "last": "SUMMARY suite=order checks=251 failures=0",
-    "at": "2026-12-06T22:14:42Z",
+    "at": "2026-12-07T02:32:22Z",
     "result": "PASS",
-    "build": "7d16096fb230c20fe2b7",
+    "build": "bf3b9600a769d087fff9",
     "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_order_kernel.py",
     "margins": []
    }
@@ -89,11 +89,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 3.64,
+    "seconds": 2.49,
     "last": "SUMMARY suite=gizmo checks=2 failures=0",
-    "at": "2026-12-06T22:14:45Z",
+    "at": "2026-12-07T02:32:25Z",
     "result": "PASS",
-    "build": "88a8c3e5dd8f4630c422",
+    "build": "347108113e691ef027e7",
     "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_gizmo_rule.py",
     "margins": []
    }
@@ -119,11 +119,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 4.3,
-    "last": "SUMMARY suite=nature checks=40 failures=0",
-    "at": "2026-12-06T22:14:50Z",
+    "seconds": 2.79,
+    "last": "SUMMARY suite=nature checks=46 failures=0",
+    "at": "2026-12-07T02:32:28Z",
     "result": "PASS",
-    "build": "d0df49d4118640c9614e",
+    "build": "2cb1dba2b7bf44fce412",
     "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_nature_kernel.py",
     "margins": []
    }
@@ -149,11 +149,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 4.37,
+    "seconds": 2.92,
     "last": "SUMMARY suite=settings checks=27 failures=0",
-    "at": "2026-12-06T22:14:54Z",
+    "at": "2026-12-07T02:32:31Z",
     "result": "PASS",
-    "build": "31a32e32f7bf7bf64b7a",
+    "build": "220a6863b7028a69d46b",
     "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_settings.py",
     "margins": []
    }
@@ -210,9 +210,9 @@
     "rc": 0,
     "seconds": 0.03,
     "last": "METRICS[out_stays_out]: cases_read=17 worst_faults=0 limit=0",
-    "at": "2026-12-06T22:28:52Z",
+    "at": "2026-12-07T02:32:31Z",
     "result": "PASS",
-    "build": "12cfec19ae581e44acae",
+    "build": "1f7f2194e44eac903511",
     "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_out_stays_out.py",
     "margins": []
    }

@@ -2,10 +2,10 @@
   "schema": 1,
   "mod": "UtilityCreatures",
   "version": "0.1.0",
-  "stage": "blind_challenge",
-  "stage_label": "Blind challenge, tests first (Stages 4 and 5)",
-  "since": "2026-12-06T14:49:03-08:00",
-  "since_from": "advance by RUNNER",
+  "stage": "in_game",
+  "stage_label": "In-game acceptance (Stage 6)",
+  "since": "2026-12-06T18:32:32-08:00",
+  "since_from": "advance by CONDUCTOR",
   "at_door": false,
   "seeded": {
     "at": "2026-11-28T21:49:50-08:00",
@@ -101,6 +101,28 @@
         "mod_built",
         "table_version",
         "one_round",
+        "judge_certificate"
+      ]
+    },
+    {
+      "from": "blind_challenge",
+      "to": "in_game",
+      "at": "2026-12-06T18:32:32-08:00",
+      "by": "CONDUCTOR",
+      "why": "Conductor's call under his ruling of 6:30 PM PST 2026-12-06: a thing that a later test phase decides never holds a stage back",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "steward_confirms": "Conductor read blind cycle 1 (run rm-detached-bench-rimmandrake-judge-utilitycreatures-blind-1796601813): one mod Problem fixed test first; the one open Problem is a repair of three live scenes that only a game can show, item RIMMANDRAKE_SHOW_UTILITYCREATURES_SCENE_REPAIRS_BOTH_WAYS_LIVE, owed at the first in-game visit",
+        "owner_said": "OWNER:1796610713485254902"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "steward_confirms",
+        "exit_met",
         "judge_certificate"
       ]
     }
