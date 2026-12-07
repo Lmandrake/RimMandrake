@@ -1,0 +1,1 @@
+An alarm that flaps between a value and 0 names a state that something writes back. Find the writer before you edit the guard's table: two runs edited game_versions.json while modcheck's restore_full() kept writing the old 1.6 list onto SteveDesktop after each job (incident disk-20261204153840, fix 31be7c94a4).
