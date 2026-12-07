@@ -13,7 +13,7 @@
   "Pyrelands"
  ],
  "all_switches": [],
- "last_act_at": 1796653984.8411868,
+ "last_act_at": 1796656667.2515016,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000664",
@@ -117,10 +117,10 @@
    "store": true
   }
  },
- "rev": 775,
+ "rev": 776,
  "schema": 1,
- "sent_at": 1796654208.7927334,
- "sent_at_utc": "2026-12-07T14:36:48Z",
+ "sent_at": 1796656909.339282,
+ "sent_at_utc": "2026-12-07T15:21:49Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -337,7 +337,7 @@
   "mod_pipeline.ingame_cap_tokens": 75000000,
   "mod_pipeline.ingame_enabled": true,
   "mod_pipeline.ingame_share": true,
-  "mod_pipeline.max_live": 4,
+  "mod_pipeline.max_live": 2,
   "mod_pipeline.settle_s": 180,
   "mod_pipeline.stage_ceiling_tokens": 250000000,
   "mod_pipeline.stage_hosts": true,
