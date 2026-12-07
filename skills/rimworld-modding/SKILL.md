@@ -72,7 +72,7 @@ Pick the source by the QUESTION, not by habit:
 - **For C# that `rimsage` misses, read the decompiled tree of the build you work on** (§1c): 1.7.5028 and 1.6.4871 under `D:\ClaudeWork\build\rimworld-source\`; the older 1.6 tree is `D:\ClaudeWork\rimmandrake\decomp\rw16` (the `.cs` files are in its `all` folder).
   - Before you trust a tree, compare the md5 of its `Assembly-CSharp.dll` with the installed file of the game you work on.
   - To decompile one type in seconds: `~/.dotnet/tools/ilspycmd -t <FullTypeName> <dll> > out.cs`. The `<dll>` is `<RimWorld>/Assembly-CSharp.dll` on a 1.7 install and `<RimWorld>/RimWorldWin64_Data/Managed/Assembly-CSharp.dll` on a 1.6 install.
-  - The Windows `ilspycmd.exe` (v8.2) is `C:\Users\<user>\.dotnet\tools\ilspycmd.exe`. From WSL, the path is `/mnt/c/Users/<user>/.dotnet/tools/ilspycmd.exe`. It reads only the 1.6 assembly.
+  - The Windows `ilspycmd.exe` (v8.2) is `C:\Users\<user>\.dotnet\tools\ilspycmd.exe`. From WSL, the path is `/mnt/c/Users/<user>/.dotnet/tools/ilspycmd.exe`. The Windows `ilspycmd.exe` reads only the 1.6 assembly.
   - A static helper can be in `Verse` and not in `Verse.Sound`. Write the output under `D:\ClaudeWork`.
 - The study of `rimsage`: `research\RimMandrake\reference\rimsage_rimcp_source_index_mcp.md`. The provenance of the decompile: `research\RimMandrake\reference\rimworld_decompiled_source.md`.
 
