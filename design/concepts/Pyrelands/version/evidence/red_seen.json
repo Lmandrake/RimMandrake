@@ -288,17 +288,17 @@
   "test_blob": "eb96e71fecc239ee7d533ce57bbd430f2618cd24"
  },
  "T_SITE": {
-  "at": "2026-12-06T17:08:29Z",
+  "at": "2026-12-07T16:12:36Z",
   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_site.py",
   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_site.py",
-  "last": "FAIL: 1 failure(s)",
-  "patch": "--- a/src/RimMandrake/Pyrelands/preflight_pyrelands.py\n+++ b/src/RimMandrake/Pyrelands/preflight_pyrelands.py\n@@ -70,7 +70,7 @@\n # (bar mechanics_switch_plain_no_biome, his cards of 2026-11-21: every mechanic runs by its conditions, a plain switch each);\n # ashfallRateMultiplier 1, scorchFruitMapCap 40.\n DEFAULTS = {\n-    \"pyrelandsEnabled\": True,\n+    \"pyrelandsEnabled\": False,\n     \"scorchFruitEnabled\": True, \"scorchFruitChance\": 0.05, \"scorchFruitMapCap\": 40,\n     \"biomeGenerationEnabled\": False, \"wildPlantAllowlistEnabled\": True,\n     \"plantGrowthStagesEnabled\": True, \"scorchedRuinsEnabled\": True,\n",
+  "last": "FAIL: 2 failure(s)",
+  "patch": "--- a/src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs\n+++ b/src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs\n@@ -69,7 +69,7 @@\n \n         // Ships OFF, labelled unsupported (owner card 2026-11-13: \"ship biomeGenerationEnabled OFF, labelled\n         // unsupported\"): players receive the frozen world and never generate one, so this switch is untested.\n-        public static bool biomeGenerationEnabled = false;\n+        public static bool biomeGenerationEnabled = true;\n \n         // PYRELANDS_FLORA_LEAK_1 \u2014 a Harmony postfix on WildPlantSpawner strips\n         // any wild-plant candidate off the RM_FE_ grass allowlist on a\n",
   "patch_files": [
-   "src/RimMandrake/Pyrelands/preflight_pyrelands.py"
+   "src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs"
   ],
-  "patch_sha": "0298a3a323af81ef",
+  "patch_sha": "8e3457b26ad8010b",
   "rc": 1,
-  "test_blob": "6374ee461f4b344f54ba055ca9c65b6f7f0fb496"
+  "test_blob": "9efdee94a3be6879016275b4b6f052b5bfe4a54e"
  },
  "T_SMOKE_WEATHER_ACCEPT": {
   "at": "2026-11-27T10:54:15Z",
