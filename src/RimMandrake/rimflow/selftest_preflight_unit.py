@@ -449,6 +449,14 @@ def t_a_table_refusal_starts_a_table_steward():
         check(len(launched) == 1 and again.get("steward_key") == key and again.get("decision") == "steward_spent",
               "a-table-refusal-starts-a-table-steward: the same refusals read again spend the key (%s)"
               % again.get("decision"))
+        changed_build = [refs[0], dict(refs[1], evidence="still owed to the build")]
+        _write_json(pf, {"mod": "PF", "version": "0.2.0", "verdict": "refuse", "exit_passes": False,
+                         "refusals": changed_build})
+        build_row = _table_steward_tick(root, "PF", st, launched)
+        check(len(launched) == 1 and build_row.get("steward_key") == key
+              and build_row.get("decision") == "steward_spent",
+              "a-table-refusal-starts-a-table-steward: a changed Stage 3 refusal leaves the key spent (%s)"
+              % build_row.get("decision"))
         changed = [dict(refs[0], evidence="a missing deciding test"), refs[1]]
         _write_json(pf, {"mod": "PF", "version": "0.2.0", "verdict": "refuse", "exit_passes": False,
                          "refusals": changed})
