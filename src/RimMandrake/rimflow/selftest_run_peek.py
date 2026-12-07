@@ -204,10 +204,17 @@ def t_the_conductor_is_asked_once():
 
 def t_the_peek_fails_quiet_in_the_tick():
     src = open(os.path.join(HERE, "maturation_dispatch.py"), encoding="utf-8").read()
+    tm = re.search(r"(?m)^def _tick\([^\n]*\n(.*?)(?=^(?:def |class )|\Z)", src, re.S)
+    tick = tm.group(1) if tm else ""
     m = re.search(r"try:[^\n]*\n\s+import run_peek as RP[^\n]*\n\s+RP\.observe\(now, rd, fx\.get\(\"peek\"\), d, "
-                  r"facts\)\n\s+except Exception as e:[^\n]*\n\s+rd\[\"peek_error\"\]", src)
-    check("the-peek-fails-quiet-in-the-tick", bool(m) and src.index("RP.observe(") < src.index(
-        '_write(os.path.join(d, "reading.json"), rd)'))
+                  r"facts\)\n\s+except Exception as e:[^\n]*\n\s+rd\[\"peek_error\"\]", tick)
+    write_at = tick.find('_write(os.path.join(d, "reading.json"), rd)', m.end()) if m else -1
+    has_ret = write_at != -1 and bool(re.search(r"(?m)^\s*return\b", tick[m.end():write_at]))
+    ok = bool(m) and write_at != -1 and not has_ret
+    said = ("no try/except RP.observe -> peek_error in _tick" if not m else
+            "return before reading.json write after RP.observe" if has_ret else
+            "no reading.json write after RP.observe in _tick")
+    check("the-peek-fails-quiet-in-the-tick", ok, said)
 
 
 def t_live_says_the_tick_runs_it():
