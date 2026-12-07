@@ -53,8 +53,7 @@ HARNESSES = ("claude", "codex", "agy")
 # budget: danger=a model that answers DONE without repairing would loop forever (Codex did so in 2 of 6 measured holds,
 # budget: FINDINGS.md 2026-12-07); design section 11.1 caps the Stop hold at 3 blocks per unit.
 MAX_BLOCKS = 3
-# budget: danger=a hung Stop hook fails open under all three harnesses (FINDINGS.md 2026-12-07) or stalls job pickup;
-# budget: evidence=a healthy Python Stop hook completes in <0.2 s; 10 s is >50x margin.
+# budget: danger=a hung Stop hook fails open under all three harnesses (FINDINGS.md 2026-12-07) or stalls job pickup; evidence=measured Stop hook runs in selftest_stop_hold.py finish in <0.2 s; longest=0.2s (measured local run 2026-12-07)
 CANARY_TIMEOUT_S = 10.0
 
 CANARY_TICKET_PREFIX = "RIMMANDRAKE_STOP_HOLD_CANARY_"
