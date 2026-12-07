@@ -12,7 +12,7 @@ now, offline only"). Its table matches the pilot's columns (`design/concepts/Exp
 - **Design Version 0.1.0, locked** on his word 2026-11-13 (`version/VERSION.json`: "Yes, lock the other four mods").
   Code exists and is large: `src/RimMandrake/FlowWorks/` (C# mod, a 325+ case C# SelfTest, about 168 Python selftests,
   a northstar proof harness).
-- **Stage now:** Stage 6, in-game acceptance, since 2026-12-06 6:32 PM PST (`version/stage_record.json`).
+- **Stage now:** Stage 3, offline build, since 2026-12-07 9:02 AM PST (`version/stage_record.json`).
 - **Bars:** 55 = 28 inventory rows of `record.json` + 27 leaves of `tree.json` (`coverage_judge.required_ids()`); 59 at the
   lock, his card of 2026-11-14 added `inv_geyser_tub` and `inv_liquid_coating` (61), and his card of 2026-11-14 ~9:43 PM
   PST moved the four wetting bars to 0.2.0 (57), and his word of 2026-11-23 ~11:05 PM PST moved the raid proof to 0.2.0
@@ -23,7 +23,7 @@ now, offline only"). Its table matches the pilot's columns (`design/concepts/Exp
 - **Held look statements for this mod:** 103 rows in five files of `design/RimMandrake/validation_holding/` (2026-11-12:
   56 rows; 2026-11-13 morning: 18; 2026-11-13 dig interface: 2; 2026-11-13 evening: 5; 2026-11-14: 22); 83 are placed
   in `version/test_table.json`, all 103 placed. [measured, preflight C8, 2:40 PM PST]
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 6:32 PM PST).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-07 9:02 AM PST).
 
 ### The vision (his root paragraph, approved 2026-11-04, OWNER:1793794915205594887; eight lines in `version/vision.md`)
 
@@ -710,4 +710,13 @@ None open; question 3 (the dig speed) is answered in the history entry of 2026-1
 - Owner said: OWNER:1796610713485254902
 - Was, "Stage now": - **Stage now:** Stages 4 and 5, the blind challenge (tests first), since 2026-12-06 5:53 PM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 5:53 PM PST).
+- Record: `version/stage_record.json`.
+
+### 2026-12-07 9:02 AM PST, stage change: In-game acceptance (Stage 6) to Offline build (Stage 3) (by BENCH)
+
+- Why: steward of in-game visit 1 (RIMMANDRAKE_ROUTE_FLOWWORKS_VISIT_ONE_FAILURES_BACK_RUN_TWO): five bars undecided (feature_switches_plain_by_conditions, fountain_liquid_reads_by_motion, pit_depth_reads_beside_pawn, steel_bridge_pawn_planted, works_on_approved_footprints): their checks' proofs are production C# that reads constants, not the staged map, so no plant can turn them red (CRITERION FLAW, unrepaired in the sitting); the repair rewrites the proofs and rebuilds the DLL, an offline build fix: RIMMANDRAKE_REBUILD_FLOWWORKS_LIVE_PROOFS_TO_READ_THE_MAP (must-fail selftest_live_proofs_read_the_map.py). The one fix reader owed (895dafde23) read sound. sc_moat_walkers' two UNRESOLVED runs stay for the user and the Conductor to class together (owner 2026-12-07) and send nothing back.
+- Checks passed: order, by, version, hold.
+- Steward confirms: read visit_1/SUMMARY.md and maturation.py next: 895dafde23 read once by this run (selftest rc 1 at parent, rc 0 at fix and main; diff sound) -> fix_reviews.jsonl sound; 5 undecided bars on RIMMANDRAKE_REBUILD_FLOWWORKS_LIVE_PROOFS_TO_READ_THE_MAP -> road back to offline_build; 2 UNRESOLVED sc_moat_walkers runs left to the user and the Conductor (no item from this run; hunt RIMMANDRAKE_WATCH_FLOWWORKS_MOAT_WALKER_STOOD_ON_LEAF_ANCHOR)
+- Was, "Stage now": - **Stage now:** Stage 6, in-game acceptance, since 2026-12-06 6:32 PM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 6:32 PM PST).
 - Record: `version/stage_record.json`.

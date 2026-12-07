@@ -2,10 +2,10 @@
   "schema": 1,
   "mod": "FlowWorks",
   "version": "0.2.0",
-  "stage": "in_game",
-  "stage_label": "In-game acceptance (Stage 6)",
-  "since": "2026-12-06T18:32:06-08:00",
-  "since_from": "advance by CONDUCTOR",
+  "stage": "offline_build",
+  "stage_label": "Offline build (Stage 3)",
+  "since": "2026-12-07T09:02:53-08:00",
+  "since_from": "advance by BENCH",
   "at_door": false,
   "seeded": {
     "at": "2026-11-30T22:39:20-08:00",
@@ -110,6 +110,24 @@
         "steward_confirms",
         "exit_met",
         "judge_certificate"
+      ]
+    },
+    {
+      "from": "in_game",
+      "to": "offline_build",
+      "at": "2026-12-07T09:02:53-08:00",
+      "by": "BENCH",
+      "why": "steward of in-game visit 1 (RIMMANDRAKE_ROUTE_FLOWWORKS_VISIT_ONE_FAILURES_BACK_RUN_TWO): five bars undecided (feature_switches_plain_by_conditions, fountain_liquid_reads_by_motion, pit_depth_reads_beside_pawn, steel_bridge_pawn_planted, works_on_approved_footprints): their checks' proofs are production C# that reads constants, not the staged map, so no plant can turn them red (CRITERION FLAW, unrepaired in the sitting); the repair rewrites the proofs and rebuilds the DLL, an offline build fix: RIMMANDRAKE_REBUILD_FLOWWORKS_LIVE_PROOFS_TO_READ_THE_MAP (must-fail selftest_live_proofs_read_the_map.py). The one fix reader owed (895dafde23) read sound. sc_moat_walkers' two UNRESOLVED runs stay for the user and the Conductor to class together (owner 2026-12-07) and send nothing back.",
+      "unit": "rm-detached-bench-rimmandrake-route-flowworks-visit-one-fa-1796662586",
+      "item": "RIMMANDRAKE_ROUTE_FLOWWORKS_VISIT_ONE_FAILURES_BACK_RUN_TWO",
+      "confirmed": {
+        "steward_confirms": "read visit_1/SUMMARY.md and maturation.py next: 895dafde23 read once by this run (selftest rc 1 at parent, rc 0 at fix and main; diff sound) -> fix_reviews.jsonl sound; 5 undecided bars on RIMMANDRAKE_REBUILD_FLOWWORKS_LIVE_PROOFS_TO_READ_THE_MAP -> road back to offline_build; 2 UNRESOLVED sc_moat_walkers runs left to the user and the Conductor (no item from this run; hunt RIMMANDRAKE_WATCH_FLOWWORKS_MOAT_WALKER_STOOD_ON_LEAF_ANCHOR)"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold"
       ]
     }
   ]
