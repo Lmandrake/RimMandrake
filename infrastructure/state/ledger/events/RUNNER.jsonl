@@ -14464,3 +14464,6 @@
 {"seat":"RUNNER","event":"raise","id":"OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-07T19:35:33Z","tsn":1796672133001553544}
 {"seat":"RUNNER","event":"live","id":"OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL","result":"kept","detail":"sweep: running again","ts":"2026-12-07T19:48:24Z","tsn":1796672904886178681}
 {"seat":"RUNNER","event":"note","id":"OPS_MATURATION_HAND_ACT_UNFOLDED_ZLWA","text":"ops_watch: cleared at 2026-12-07T20:16:38Z (maturation.hand_acts_overdue now 0)","ts":"2026-12-07T20:16:51Z","tsn":1796674611534522899}
+{"seat":"RUNNER","event":"live","id":"OPS_TIMER_REPAIR_PRXC_XKGA","result":"broken","detail":"Ops alarm TIMER_FAILED: timers.failed_units = 1 failed user units (MEASURED), line > 0","ts":"2026-12-07T20:37:34Z","tsn":1796675854783328981}
+{"seat":"RUNNER","event":"raise","id":"OPS_TIMER_REPAIR_PRXC_XKGA","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-07T20:37:44Z","tsn":1796675864696096302}
+{"seat":"RUNNER","event":"note","id":"OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL","text":"ops_watch: cleared at 2026-12-07T20:37:16Z (disk.pool_breach now 0)","ts":"2026-12-07T20:37:54Z","tsn":1796675874268158652}
