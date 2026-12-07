@@ -257,7 +257,8 @@ def batch_fixture(d):
         f.write("print('ok')")
     tests = {
         "T_ONE": dict(CS_ROW, kind="offline", command=base + " --only Stock*,Lake*"),
-        "T_TWO": dict(CS_ROW, kind="offline", command=base + " --only Lake*,Pond*"),
+        "T_TWO": dict(CS_ROW, kind="offline", command=base + " --only Lake*,Pond*",
+                      reads=CS_ROW["reads"] + [MOD + "/Defs/Things.xml"]),
         "T_LONE": dict(PY_ROW, kind="offline", command="python3 %s/selftest_fix_defs.py" % MOD),
     }
     return table(d, tests, [{"id": "B1", "proves_at": "2", "offline_decides": list(tests), "decides": list(tests)}])
@@ -276,8 +277,9 @@ def t_run_offline_batches_only_lists():
         one, two = tests["T_ONE"]["runs_today"], tests["T_TWO"]["runs_today"]
         ok(one["result"] == two["result"] == "PASS" and one["batch"] == two["batch"] == union[0],
            "each member is stamped PASS with the batch that ran")
-        ok(one["command"] == tests["T_ONE"]["command"] and one["build"] == JC.test_build(d, tests["T_ONE"]),
-           "with its own command and build, so certify reads it ran_on_this_build")
+        for tid, stamp in (("T_ONE", one), ("T_TWO", two)):
+            ok(stamp["command"] == tests[tid]["command"] and stamp["build"] == JC.test_build(d, tests[tid]),
+               "%s has its own command and build, so certify reads it ran_on_this_build" % tid)
         ok(s["ran"] == 3 and not s["failed"], "the summary counts each test once: %s" % s)
         calls.clear()
         JC.run_offline(d, "Fix", runner=lambda c, **k: (calls.append(c), R(0))[1], resume=True)
