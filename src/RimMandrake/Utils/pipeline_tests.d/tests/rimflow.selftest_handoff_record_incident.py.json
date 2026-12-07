@@ -1,0 +1,14 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_handoff_record_incident.py",
+  "seconds": 4,
+  "inputs": [
+    "src/RimMandrake/rimflow/incident.py",
+    "src/RimMandrake/rimflow/alarm_routes.json",
+    "src/RimMandrake/rimflow/fixtures/settings/rimflow/alarm_routes.json",
+    "src/RimMandrake/rimflow/dispatcher.py",
+    "src/RimMandrake/rimflow/handoff_record.py",
+    "src/RimMandrake/rimflow/handoff_routes.json",
+    "src/RimMandrake/rimflow/cli.py"
+  ],
+  "_why": "design.md §5.6 (RIMMANDRAKE_ACK_INCIDENTS_BY_THEIR_PROGRAM_NOT_BY_HAND): incidents go first to Operations, end record acks, refused run gives one Conductor record"
+}

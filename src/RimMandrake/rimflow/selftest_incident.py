@@ -176,60 +176,71 @@ def test_silent_reader():
     r.tick(T0 + 29 * M, seats__idle_with_work_min=69)
     check("still rung 0 before ack_within_min", r.inc()[0]["rung"] == 0, r.inc())
     r.tick(T0 + 30 * M, seats__idle_with_work_min=70)
-    check("reader silent: Conductor on time at 30 min", r.inc()[0]["rung"] == 1, r.inc())
+    check("reader silent: fresh Operations run on time at 30 min (design.md §5.6)", r.inc()[0]["rung"] == 1, r.inc())
     log = open(r.log).read()
-    check("the Conductor rung writes its log and asks a quick run", "INCIDENT" in log and r.conductor_quick(r.inc()[0]["id"]), (log, r.asked("Conductor")))
+    ops_ask = r.asked("Operations")
+    check("rung 1 asks a fresh Operations run and writes no Conductor log or Conductor quick run",
+          "INCIDENT" not in log and not r.conductor_quick(r.inc()[0]["id"])
+          and bool(ops_ask) and r.inc()[0]["id"] in (ops_ask.get("ids") or []), (log, ops_ask, r.asked("Conductor")))
     r.tick(T0 + 60 * M, seats__idle_with_work_min=100)
-    check("Operations-read: no fresh Operations rung at 60, the Conductor holds it (same role not asked twice)",
+    check("no duplicate fresh Operations rung at 60, rung 1 holds it until owner minute",
           r.inc()[0]["rung"] == 1 and not [e for e in r.evs("escalated") if e.get("rung") == 2], r.evs("escalated"))
     r.tick(T0 + 239 * M, seats__idle_with_work_min=100)
     check("distressed stays from him until 4 h", r.inc()[0]["rung"] == 1 and not r.snap()["owner"], r.snap())
     r.tick(T0 + 240 * M, seats__idle_with_work_min=100)
-    check("distressed reaches him at 4 h, straight from the Conductor", r.inc()[0]["rung"] == 3 and len(r.snap()["owner"]) == 1
+    check("distressed reaches him at 4 h, straight from Operations:fresh", r.inc()[0]["rung"] == 3 and len(r.snap()["owner"]) == 1
           and [e["rung"] for e in r.evs("escalated")] == [1, 3], (r.snap(), r.evs("escalated")))
 
 
 def test_chain_dedupe():
-    """INCIDENT_CHAIN_DEDUPE_OPERATIONS_RUNG: the policy rung "Operations:fresh" asked an Operations-read route's role a
-    second time; next after the reader is the Conductor, then him, at the ladder's own minutes."""
+    """RIMMANDRAKE_ACK_INCIDENTS_BY_THEIR_PROGRAM_NOT_BY_HAND (design.md §5.6): rung 1 is Operations:fresh (not
+    Conductor), duplicate chain entries are skipped, and rung 3 is owner at the ladder's own minutes."""
     t = IN.load_table()
     inc = lambda reader, rung, cls="distressed": {"id": "x", "reader": reader, "rung": rung, "rung_t": T0, "told_t": T0,
                                                   "ack_min": 30, "class": cls, "metrics": {"m": {}}}
-    check("chain: an Operations reader goes Operations, Conductor, him",
+    check("chain: an Operations reader goes Operations, Operations:fresh, him",
           [IN.next_rung(t, inc("Operations", 0)), IN.next_rung(t, inc("Operations", 1))] == [1, IN.OWNER_RUNG])
-    check("chain: a Conductor reader skips the Conductor rung, keeps the fresh Operations one",
-          [IN.next_rung(t, inc("Conductor", 0)), IN.next_rung(t, inc("Conductor", 2))] == [2, IN.OWNER_RUNG])
-    check("chain: a seat reader keeps every rung", [IN.next_rung(t, inc("BENCH", k)) for k in (0, 1, 2)] == [1, 2, 3])
+    check("chain: a Conductor reader goes Conductor, Operations:fresh, him",
+          [IN.next_rung(t, inc("Conductor", 0)), IN.next_rung(t, inc("Conductor", 1))] == [1, IN.OWNER_RUNG])
+    check("chain: a seat reader goes seat, Operations:fresh, him",
+          [IN.next_rung(t, inc("BENCH", 0)), IN.next_rung(t, inc("BENCH", 1))] == [1, IN.OWNER_RUNG])
     lad = t["policy"]["ladder"]
-    check("the skip moves him no earlier: Operations reader at the Conductor rung is due at the owner minute",
+    check("the skip moves him no earlier: rung 1 (Operations:fresh) is due at the owner minute",
           IN.next_due(t, inc("Operations", 1)) == T0 + lad["distressed"][1] * 60
           and IN.next_due(t, inc("Operations", 1, "emergency")) == T0 + lad["emergency"][1] * 60)
-    check("a Conductor reader at rung 0 waits at least its ack minute", IN.next_due(t, inc("Conductor", 0)) == T0 + max(30, lad["distressed"][0]) * 60)
+    check("a Conductor reader at rung 0 waits its ack minute before rung 1 (Operations:fresh)",
+          IN.next_due(t, inc("Conductor", 0)) == T0 + 30 * 60)
     ring = IN.ring_of(t, inc("Operations", 1), T0)
-    check("the Conductor rung of an Operations route is the last agent: it is asked for his line",
-          ring["reader"] == "Conductor" and ring["how"] == "quick_run" and "incident-line" in ring["text"], ring)
-    check("a rung with an agent still above it is not asked for his line", "incident-line" not in IN.ring_of(t, inc("BENCH", 1), T0)["text"])
+    check("rung 1 (Operations:fresh) is the last agent: it is asked for his line",
+          ring["reader"] == "Operations:fresh" and ring["how"] == "fresh_run" and "incident-line" in ring["text"], ring)
+    check("rung 0 with Operations:fresh above it is not asked for his line",
+          "incident-line" not in IN.ring_of(t, inc("BENCH", 0), T0)["text"])
     # gen 5: the cases the first test could not see go red on their mutant
     slow = dict(inc("Conductor", 0), ack_min=lad["distressed"][0] + 30)
     check("a Conductor reader whose ack minute is past the ladder's still waits its ack minute (skip moves nothing earlier)",
           IN.next_due(t, slow) == T0 + slow["ack_min"] * 60, IN.next_due(t, slow))
-    check("a seat reader keeps the ladder's own minutes on every rung",
-          [IN.next_due(t, dict(inc("BENCH", k), rung_t=T0 - 3600)) for k in (0, 1, 2)]
+    legacy = json.loads(json.dumps(t))
+    legacy["policy"]["chain"] = ["Conductor", "Operations:fresh", "owner"]
+    check("a 3-role chain keeps the ladder's own minutes on every rung for a seat reader",
+          [IN.next_due(legacy, dict(inc("BENCH", k), rung_t=T0 - 3600)) for k in (0, 1, 2)]
           == [T0 + 30 * 60, T0 + lad["distressed"][0] * 60, T0 + lad["distressed"][1] * 60])
     check("the fresh Operations rung of a seat route is the last agent and is asked for his line",
-          "incident-line" in IN.ring_of(t, inc("BENCH", 2), T0)["text"]
+          "incident-line" in IN.ring_of(t, inc("BENCH", 1), T0)["text"]
           and "incident-line" not in IN.ring_of(t, inc("Operations", 0), T0)["text"])
     r = Rig("dedupe_emergency")                       # Operations-read, emergency, every agent silent, through step()
     r.tick(T0, seats__idle_with_work_min=150)
     check("an emergency Operations-read incident opens with Operations as reader", r.inc()[0]["reader"] == "Operations", r.inc())
     for m in (30, 45, 59):
         r.tick(T0 + m * M, seats__idle_with_work_min=150)
-    check("emergency: Conductor at its ack minute, no fresh Operations rung, not him before 60",
+    check("emergency: Operations:fresh at its ack minute, no rung 2, not him before 60",
           r.inc()[0]["rung"] == 1 and not r.snap()["owner"] and [e["rung"] for e in r.evs("escalated")] == [1],
           (r.inc(), r.evs("escalated")))
-    check("emergency: the Conductor rung asked for his line", r.conductor_quick(r.inc()[0]["id"]), r.runs)
+    ops_ask = r.asked("Operations")
+    check("emergency: rung 1 asked a fresh Operations run (and no Conductor quick run)",
+          bool(ops_ask) and r.inc()[0]["id"] in (ops_ask.get("ids") or []) and not r.conductor_quick(r.inc()[0]["id"]),
+          (ops_ask, r.runs))
     r.tick(T0 + 60 * M, seats__idle_with_work_min=150)
-    check("emergency: him at 60, straight from the Conductor", r.inc()[0]["rung"] == IN.OWNER_RUNG and len(r.snap()["owner"]) == 1
+    check("emergency: him at 60, straight from Operations:fresh", r.inc()[0]["rung"] == IN.OWNER_RUNG and len(r.snap()["owner"]) == 1
           and [e["rung"] for e in r.evs("escalated")] == [1, IN.OWNER_RUNG], (r.snap(), r.evs("escalated")))
 
 

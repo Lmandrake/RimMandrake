@@ -33,6 +33,7 @@ The Dispatcher tick runs step() in decide (pure) and execute() in its execute pa
 incidents.json is the snapshot stamped every tick: pulse reads its `owner` rows, the deadman reads its age.
 """
 import calendar
+import datetime as dt
 import fnmatch
 import json
 import os
@@ -204,13 +205,13 @@ def role_of(reader):
 
 
 def next_rung(table, inc, rung=None):
-    """The rung an escalation moves to. A policy rung asking the route's reader's own role again is skipped
-    (INCIDENT_CHAIN_DEDUPE_OPERATIONS_RUNG: an Operations-read route went Operations, Conductor, fresh Operations, him;
-    the fresh run asked the same role twice), so its next rung is the Conductor and then him. His rung is never skipped."""
+    """The rung an escalation moves to. A policy rung asking a chain entry already rung (or, past rung 1, the route's
+    own role again) is skipped; his rung is never skipped (design.md §5.6: rung 1 is Operations:fresh, then owner)."""
     rung = inc["rung"] if rung is None else rung
     chain = chain_of(table, inc)
+    seen = set(chain[:rung + 1])
     r = rung + 1
-    while r < OWNER_RUNG and role_of(chain[r]) == role_of(chain[0]):
+    while r < OWNER_RUNG and (chain[r] in seen or (r > 1 and role_of(chain[r]) == role_of(chain[0]))):
         r += 1
     return r
 
@@ -237,12 +238,18 @@ def next_due(table, inc):
 def ring_of(table, inc, now, rung=None):
     rung = inc["rung"] if rung is None else rung
     reader = chain_of(table, inc)[rung]
-    head = "INCIDENT %s (%s, rung %d, %s): %s" % (inc["id"], inc["class"], rung, reader, ", ".join(sorted(inc["metrics"])))
+    metrics = sorted(inc["metrics"])
+    head = "INCIDENT %s (%s, rung %d, %s): %s" % (inc["id"], inc["class"], rung, reader, ", ".join(metrics))
     how = {"Operations": "alarm_run", "Conductor": "quick_run", "Operations:fresh": "fresh_run", "owner": "owner"}.get(reader)
-    why = head + ". rimflow incidents; rimflow ack %s --plan \"<next>\"." % inc["id"]
+    if role_of(reader) == "Operations":
+        why = (head + ". rimflow incidents; end with rimflow incident-read %s --plan \"<next>\" "
+               "--trigger \"<metric> <op> <number>\" (or --refused <reason> --why \"<why>\" to hand to Conductor)." % inc["id"])
+    else:
+        why = head + ". rimflow incidents; rimflow ack %s --plan \"<next>\"." % inc["id"]
     if reader != "owner" and rung < OWNER_RUNG and next_rung(table, inc, rung) == OWNER_RUNG:   # the last agent before him
         why += " This incident reaches him next: write his line, rimflow incident-line %s \"<line>\"." % inc["id"]
-    return {"id": inc["id"], "how": how or "doorbell", "reader": reader, "seat": None if how else reader, "text": why}
+    return {"id": inc["id"], "how": how or "doorbell", "reader": reader, "seat": None if how else reader,
+            "cause": inc.get("cause"), "metrics": metrics, "text": why}
 
 
 def revisit_ring(inc, was_plan, news=(), was_trigger=None, deep=False):
@@ -617,13 +624,14 @@ def standing_of(standing, metric, now, max_age_s):
     return None
 
 
-def step(table, rows, status, now, cursor=0, events=None, standing=None):
+def step(table, rows, status, now, cursor=0, events=None, standing=None, handoffs=None):
     """Pure. -> {rows, rings, keys, cursor, snapshot}. `events`: a callable -> ledger events, called only when an
     unacked incident names an item. `standing`: the Dispatcher's readings of its own alarms' sources (standing_of): a
     signal metric a reader covers is judged by it, held open while its source stands and closed on sustain_min once it
     is gone, instead of closing on event_quiet_min of silence while the source still stands (helpers-20261101162643,
     2026-11-02 11:29Z: helper_lost:3378fb18 closed on quiet across a 5.6 h tick gap, its receipt unacked, and the same
-    tick's repeat reopened it as a fix that died)."""
+    tick's repeat reopened it as a fix that died). `handoffs`: optional hand-off journal events (handoff_record.read_events)
+    so an Operations `incident read` end record with outcome `done` and a plan acknowledges its incident directly (§5.6)."""
     pol = table["policy"]
     incs, signals = fold(rows)
     out, rings = [], []
@@ -730,9 +738,21 @@ def step(table, rows, status, now, cursor=0, events=None, standing=None):
                 looked.add(inc["id"])
                 revisit(inc, revisit_reads(inc, status, bad, signals),
                         ["the daily deep read (once a day, on Opus), whatever its trigger line says"], deep=True)
+    applied_keys = {(r.get("handoff_key"), r.get("handoff_at")) for r in rows if r.get("handoff_key")}
+    reads_by_inc = _ops_done_reads(handoffs) if handoffs else {}
     for inc in sorted(incs.values(), key=lambda x: x["id"]):
         if inc["state"] != "open":
             continue
+        hr = _latest_unapplied_read(inc, reads_by_inc.get(inc["id"]) or (), applied_keys)
+        if hr:
+            plan, trig = parse_read_act(hr.get("next_act"))
+            if plan:
+                ev = str(hr.get("evidence") or "")
+                unit = ev[4:] if ev.startswith("run:") else None
+                emit("acked", inc, acked_t=now, ack_by="Operations", ack_unit=unit, handoff_key=hr["key"],
+                     handoff_at=hr.get("at"), plan=plan, auto_ack=False, trigger=trig,
+                     recover_by_t=now + pol["recover_min"] * 60, recover_by=iso(now + pol["recover_min"] * 60))
+                applied_keys.add((hr["key"], hr.get("at")))
         if inc["items"] and not inc.get("acked_t") and events is not None:
             hit = item_acted(events(), inc["items"], ack_since(inc))
             if hit:
@@ -857,6 +877,233 @@ def ack(iid, seat, plan, recover_min=None, path=None, now=None, trigger=None):
            "trigger": trigger, "recover_by_t": now + mins * 60, "recover_by": iso(now + mins * 60)}
     append([row], path)
     return row
+
+
+# ---- hand-off record integration (design/specs/2026-12-06-pipeline-integration/design.md §5.6) -------------------------
+
+_DONE_PREFIX = "none (the journal keeps it):"
+_UNACKED_BY_CAUSE = {
+    "seats": "incident unacked: seat restart stuck",
+    "queues": "incident unacked: queues stalled or blind",
+    "publish": "incident unacked: red tree check at publish",
+    "steve": "incident unacked: SteveDesktop lane",
+    "testing": "incident unacked: testing red",
+    "helpers": "incident unacked: long helper",
+    "refusals": "incident unacked: refusals that nothing could pass",
+    "timers": "incident unacked: timers failed",
+    "roles": "incident unacked: roles",
+    "accounts": "incident unacked: accounts",
+}
+
+
+def unacked_kind(cause, metrics=()):
+    """Map an incident's cause and metrics to its exact `incident unacked: ...` kind in handoff_routes.json."""
+    ms = [str(m) for m in (metrics or ())]
+    if cause == "maturation":
+        return "incident unacked: maturation.paused" if "maturation.paused" in ms else "incident unacked: maturation (other)"
+    if cause in ("work_belt", "disk") and any(m in ("disk.pool_breach", "disk.seat_dirt") for m in ms):
+        return "incident unacked: disk.pool or seat dirt"
+    if cause == "disk":
+        if any("scratch_dirty" in m or "scratch:sanity" in m for m in ms):
+            return "incident unacked: scratch dirt"
+        if any("load_over_line" in m for m in ms):
+            return "incident unacked: machine load over line"
+        if any("rimworld_version_off" in m for m in ms):
+            return "incident unacked: RimWorld version off"
+    if cause in ("unrouted", "tip_red") and any("tip:red" in m for m in ms):
+        return "incident unacked: red test on origin (unrouted)"
+    return _UNACKED_BY_CAUSE.get(cause, "incident unacked: other cause")
+
+
+def handoff_journal_path(path=None):
+    """-> hand-off journal path: explicit path, else RM_HANDOFF_JOURNAL, else isolated test state dir's handoffs.jsonl,
+    else handoff_record.LIVE_JOURNAL. Never leaks a test's incident writes to the live journal."""
+    if path:
+        return path
+    if os.environ.get("RM_HANDOFF_JOURNAL"):
+        return os.environ["RM_HANDOFF_JOURNAL"]
+    dstate = os.environ.get("RM_DISPATCHER_STATE")
+    if dstate and os.path.abspath(dstate) != os.path.abspath(REAL_STATE):
+        return os.path.join(dstate, "handoffs.jsonl")
+    odir = os.environ.get("RM_OPS_WATCH_DIR")
+    if odir and os.path.abspath(odir) != os.path.abspath(REAL_OPS):
+        return os.path.join(odir, "handoffs.jsonl")
+    return os.path.join(REAL_STATE, "handoffs.jsonl")
+
+
+def format_read_act(plan, trigger=None):
+    """Format an Operations incident-read plan (and optional trigger line) for a hand-off record's `next_act`."""
+    p = (plan or "").strip()
+    if not p:
+        raise ValueError("--plan: an incident read with outcome done names its plan")
+    if trigger is not None and str(trigger).strip():
+        t = "; ".join(x.strip() for x in str(trigger).split(";") if x.strip())
+        return "plan: %s | trigger: %s" % (p, t)
+    return "plan: %s" % p
+
+
+def parse_read_act(next_act):
+    """-> (plan or None, trigger or None) parsed from an Operations `incident read` record's `next_act`."""
+    s = str(next_act or "").strip()
+    if s == _DONE_PREFIX[:-1]:
+        return None, None
+    if s.startswith(_DONE_PREFIX):
+        s = s[len(_DONE_PREFIX):].strip()
+    if not s:
+        return None, None
+    trig = None
+    if " | trigger: " in s:
+        s, trig = s.split(" | trigger: ", 1)
+        trig = trig.strip() or None
+    s = s.strip()
+    if s.startswith("plan: "):
+        s = s[len("plan: "):].strip()
+    return (s or None), trig
+
+
+def _ops_done_reads(events):
+    """-> {incident_id: [read dicts]} for Operations `incident read` records with outcome `done`, including repeats
+    (a second read of the same incident is stored by handoff_record as a `repeat` event carrying the newer plan/time)."""
+    by, base = {}, {}
+    for ev in events or ():
+        if not isinstance(ev, dict):
+            continue
+        kind = ev.get("ev")
+        k = ev.get("key")
+        if (kind == "record" and ev.get("writer") == "Operations"
+                and ev.get("kind") == "incident read" and ev.get("outcome") == "done"):
+            ab = str(ev.get("about") or "")
+            if ab.startswith("incident:") and k:
+                iid = ab[len("incident:"):]
+                entry = {"key": k, "at": ev.get("at"), "next_act": ev.get("next_act"), "evidence": ev.get("evidence")}
+                base[k] = (iid, entry)
+                by.setdefault(iid, []).append(entry)
+        elif kind == "repeat" and k in base:
+            iid, prev = base[k]
+            entry = {"key": k, "at": ev.get("at") or prev["at"],
+                     "next_act": ev.get("act") or prev["next_act"],
+                     "evidence": ev.get("evidence") or prev["evidence"]}
+            base[k] = (iid, entry)
+            by.setdefault(iid, []).append(entry)
+    return by
+
+
+def _latest_unapplied_read(inc, recs, applied_keys):
+    """-> newest Operations `incident read` entry newer than the incident's open/ack/revisit floor, or None."""
+    floor = max(inc.get("told_t") or 0, inc.get("acked_t") or 0, inc.get("revisit_t") or 0,
+                inc.get("ack_cleared_t") or 0)
+    best = None
+    for r in recs:
+        k = r.get("key")
+        if not k or (k, r.get("at")) in applied_keys or (k, None) in applied_keys:
+            continue
+        rt = _epoch(r.get("at"))
+        if rt is None or rt < (inc.get("told_t") or 0):
+            continue
+        if floor > (inc.get("told_t") or 0) and rt <= floor:
+            continue
+        if best is None or rt >= best[0]:
+            best = (rt, r)
+    return best[1] if best else None
+
+
+def _handoff_mod():
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)
+    import handoff_record
+    return handoff_record
+
+
+def settle_unacked(iid, act, journal=None, now=None):
+    """Settle any unsettled `unacked` hand-off record in Operations' inbox for incident `iid`. -> keys settled."""
+    H = _handoff_mod()
+    jp = handoff_journal_path(journal)
+    if not os.path.exists(jp):
+        return []
+    now_dt = now if isinstance(now, dt.datetime) else dt.datetime.fromtimestamp(
+        time.time() if now is None else now, tz=dt.timezone.utc)
+    target = "incident:%s" % iid
+    settled = []
+    for k, r in H.state(H.read_events(jp)).items():
+        if not r["settled"] and r.get("to") == "Operations" and r.get("about") == target and r.get("reason") == "unacked":
+            H.settle(k, by="Operations", act=act, path=jp, now=now_dt)
+            settled.append(k)
+    return settled
+
+
+def record_read(iid, outcome="done", plan=None, trigger=None, reason=None, why=None, unit=None, recover_min=None,
+                path=None, journal=None, conductor_log=None, now=None, table=None):
+    """Record an Operations run's end for incident `iid` (design.md §5.6).
+
+    - outcome='done': writes Operations `incident read` hand-off record (`to: nobody`), settles any unsettled `unacked`
+      record for `iid`, and acknowledges `iid` in told.jsonl with `plan` and `trigger` (no hand `rimflow ack`).
+    - outcome='refused': writes Operations `incident read` hand-off record (`to: Conductor` via row `operations-refused`,
+      plus the bridge line while conductor_reads_journal is false), settles any `unacked` record, and writes no ack."""
+    if outcome not in ("done", "refused"):
+        raise ValueError("outcome must be 'done' or 'refused', not %r" % (outcome,))
+    now = time.time() if now is None else now
+    now_dt = dt.datetime.fromtimestamp(now, tz=dt.timezone.utc)
+    unit = unit or os.environ.get("RM_ROLE_UNIT") or None
+    H = _handoff_mod()
+    jp = handoff_journal_path(journal)
+    ev = ("run:%s" % unit) if unit else None
+    if outcome == "done":
+        if not (plan or "").strip():
+            raise ValueError("--plan: an incident read with outcome done names its plan")
+        if trigger is not None:
+            parse_trigger(trigger)
+            trigger = "; ".join(x.strip() for x in trigger.split(";") if x.strip())
+        rec, what = H.write({
+            "writer": "Operations", "ticket": "none", "kind": "incident read", "outcome": "done", "reason": "-",
+            "about": "incident:%s" % iid, "next_act": format_read_act(plan, trigger), "evidence": ev,
+        }, path=jp, now=now_dt, conductor_log=conductor_log)
+        settle_unacked(iid, "incident read (%s)" % rec["key"], journal=jp, now=now_dt)
+        rows = read_rows(path)
+        if rows is None:
+            raise ValueError("told.jsonl does not read")
+        inc = fold(rows)[0].get(iid)
+        ack_row = None
+        if inc and inc.get("state") == "open":
+            mins = recover_min or (table or load_table())["policy"]["recover_min"]
+            ack_row = {
+                "ev": "acked", "id": iid, "at": iso(now), "t": now, "acked_t": now,
+                "ack_by": "Operations", "ack_unit": unit, "handoff_key": rec["key"],
+                "handoff_at": rec.get("last_at") or rec.get("at"),
+                "plan": plan.strip(), "auto_ack": False, "trigger": trigger,
+                "recover_by_t": now + mins * 60, "recover_by": iso(now + mins * 60),
+            }
+            append([ack_row], path)
+        return {"record": rec, "what": what, "ack": ack_row}
+    rec, what = H.write({
+        "writer": "Operations", "ticket": "none", "kind": "incident read", "outcome": "refused",
+        "reason": reason, "about": "incident:%s" % iid, "next_act": (why or plan or None), "evidence": ev,
+    }, path=jp, now=now_dt, conductor_log=conductor_log)
+    settle_unacked(iid, "refused (%s); Conductor record %s" % (reason, rec["key"]), journal=jp, now=now_dt)
+    return {"record": rec, "what": what, "ack": None}
+
+
+def write_unacked(ring, now=None, journal=None):
+    """Write the `incident` `unacked` hand-off record for an escalated fresh-Operations ring -> (rec, what)."""
+    H = _handoff_mod()
+    now_dt = dt.datetime.fromtimestamp(time.time() if now is None else now, tz=dt.timezone.utc)
+    return H.write({
+        "writer": "incident", "ticket": "none", "about": "incident:%s" % ring["id"],
+        "kind": unacked_kind(ring.get("cause"), ring.get("metrics")), "outcome": "alarm",
+        "reason": "unacked", "next_act": ring.get("text"),
+    }, path=handoff_journal_path(journal), now=now_dt)
+
+
+def write_launch_refused(iid, outcome, text=None, now=None, journal=None, conductor_log=None):
+    """Write an Operations `refused` hand-off record when the launcher refused an incident run -> (rec, what)."""
+    H = _handoff_mod()
+    now_dt = dt.datetime.fromtimestamp(time.time() if now is None else now, tz=dt.timezone.utc)
+    jp = handoff_journal_path(journal)
+    rec, what = H.write({
+        "writer": "Operations", "ticket": "none", "kind": "incident read", "outcome": "refused",
+        "reason": "launch-failed", "about": "incident:%s" % iid, "next_act": str(outcome), "text": text,
+    }, path=jp, now=now_dt, conductor_log=conductor_log)
+    settle_unacked(iid, "launch refused (%s); Conductor record %s" % (outcome, rec["key"]), journal=jp, now=now_dt)
+    return rec, what
 
 
 def write_line(iid, seat, line, path=None, now=None):

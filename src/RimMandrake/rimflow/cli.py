@@ -1866,6 +1866,34 @@ def cmd_ack(args, seat):
           if row.get("trigger") else "no trigger line: at his rung its revisits stay model reads (--trigger gives one)")
 
 
+def cmd_incident_read(args, seat):
+    import incident
+    if args.refused and args.plan:
+        die("give either --plan (outcome done) or --refused <reason> (outcome refused), not both\n")
+    if not args.refused and not args.plan:
+        die("give --plan \"<next>\" (outcome done) or --refused <reason> [--why \"<why>\"] (outcome refused)\n")
+    outcome = "refused" if args.refused else "done"
+    try:
+        res = incident.record_read(
+            args.id, outcome=outcome, plan=args.plan, trigger=args.trigger,
+            reason=args.refused, why=args.agent_why, recover_min=args.recover_min,
+        )
+    except Exception as e:  # noqa: BLE001
+        die("%s\n" % e)
+    rec = res["record"]
+    if outcome == "refused":
+        print("%s refused (%s); hand-off record %s -> %s (row %s)"
+              % (args.id, args.refused, rec["key"], rec["to"], rec.get("route_row")))
+    else:
+        ack_row = res.get("ack")
+        if ack_row:
+            print("%s read and acked by Operations (record %s -> %s); recover by %s"
+                  % (args.id, rec["key"], rec["to"], ack_row["recover_by"]))
+        else:
+            print("%s read recorded (record %s -> %s; incident is no longer open)"
+                  % (args.id, rec["key"], rec["to"]))
+
+
 def _answered(incident, inc):
     """-> (hit or None, why it did not run or None). RIMMANDRAKE_STOP_ANSWERED_ASKS_RERAISED_THIRD_TIME_TO_HIM."""
     try:
@@ -5640,6 +5668,14 @@ def build_parser():
     s.add_argument("--trigger", help="the plan's line a program can check: '<metric> <op> <number>' (op < <= > >= == !=, "
                    "metric a status.json key) or 'after <YYYY-MM-DDTHH:MMZ>', joined by ';', any one true calls a run "
                    "(design/specs/2026-11-19-incident-clerk/boundary.md)")
+
+    s = add("incident-read", "record an Operations incident read end record (acks with --plan, or hands to Conductor with --refused)",
+            cmd_incident_read)
+    s.add_argument("id")
+    s.add_argument("--plan", help="what happens next (outcome done; acknowledges the incident)")
+    s.add_argument("--trigger", help="the plan's line a program can check (same syntax as rimflow ack --trigger)")
+    s.add_argument("--recover-min", dest="recover_min", type=int, help="minutes to recovery (default: the table's)")
+    s.add_argument("--refused", metavar="REASON", help="outcome refused with a reason from handoff_routes.json (routes to Conductor)")
 
     s = add("incident-line", "write the line he sees first; not an ack", cmd_incident_line)
     s.add_argument("id")

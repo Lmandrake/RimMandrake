@@ -205,9 +205,11 @@ expensive it requires immediate action for sure. But not starving it or failing 
 0. **Incidents first** (OP3, `rimflow/incident.py`, `D:\ClaudeWork\rimmandrake\ops_watch\told.jsonl`). OP3 is the
    requirement "One incident, from told to recovered" in `design/RimMandrake/operating_requirements_2026-11-01.md`.
    - `rimflow incidents` lists the open incidents.
-   - An alarm key `alarm:incident:<id>#<n>` means that you are the reader of that incident. Take the incident:
-     `rimflow ack <id> --plan "<next>"`.
-   - An ack gives ownership only, and sets recover_by. A read or a note is not an ack.
+   - You are an incident's first reader (fresh Operations run, not the Conductor; `design/specs/2026-12-06-pipeline-integration/design.md` §5.6).
+   - End each incident read with its hand-off end record:
+     - When you have a plan: `rimflow incident-read <id> --plan "<next>" --trigger "<metric> <op> <number>[; after <YYYY-MM-DDTHH:MMZ>]"`. That end record (`writer: Operations`, `kind: "incident read"`, `outcome: done`) IS the acknowledgement; no one types `rimflow ack`, and the incident clerk watches the trigger line.
+     - When you cannot act on the incident: `rimflow incident-read <id> --refused <reason> --why "<what blocked you>"`. Row `operations-refused` sends that refusal to the Conductor.
+   - An ack gives ownership only, and sets recover_by. A read or a note without an end record is not an ack.
    - Past recover_by, the incident moves up the chain, acked or not.
    - An incident closes on its readings alone.
    - If you are launched as a fresh run for an incident about to reach the user, write the line that the user sees:

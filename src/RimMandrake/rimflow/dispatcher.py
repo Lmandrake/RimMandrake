@@ -538,8 +538,9 @@ def incident_step(sch, st, obs, now, act, gate=None):
             raise_first="The incident ledger is torn.")
         return
     cursor = (st.get("incident") or {}).get("cursor", 0)
+    handoffs = reader["handoffs"]() if reader.get("handoffs") else None
     res = IN.step(reader["table"](), rows, reader["status"](), now, cursor=cursor if cursor <= len(rows) else 0,
-                  events=reader.get("events"), standing=st.get("standing"))
+                  events=reader.get("events"), standing=st.get("standing"), handoffs=handoffs)
     hold = None
     # an incident doorbell is a ring: the login and account gates hold it like the Dispatcher's own (review E #3)
     if gate and any(r.get("how") == "doorbell" for r in list(res["rings"]) + list((st.get("incident") or {}).get("held") or [])):
@@ -738,8 +739,11 @@ def _denied_hand(sch, st, ops, cond, incs, now, do_conductor):
         live = [i for i in ops.get("ids") or [] if (incs.get(i) or {}).get("state") == "open"
                 and (incs.get(i) or {}).get("rung", 0) < IN.OWNER_RUNG]
         dead = conductor_problem(sch)
-        do_conductor(sch, {"kind": "incident:denied", "why": "Operations run for %s %s" % (
-            ", ".join(ops.get("ids") or []) or "incidents", ops["outcome"]), "raise_first": "An incident run was denied."}, now)
+        denied_why = "Operations run for %s %s" % (", ".join(ops.get("ids") or []) or "incidents", ops["outcome"])
+        do_conductor(sch, {"kind": "incident:denied", "why": denied_why, "raise_first": "An incident run was denied."}, now)
+        clog = (sch.get("no_handoff") or {}).get("conductor_log")
+        for iid in live:
+            IN.write_launch_refused(iid, ops["outcome"], text=denied_why, now=now, conductor_log=clog)
         if dead:
             moved = _to_owner(incs, live, now, "Operations run %s and %s; moved to him now" % (ops["outcome"], dead))
             said.append("Operations run denied (%s), %s: %s to the owner rung" % (ops["outcome"], dead,
@@ -823,6 +827,9 @@ def incident_execute(a, sch, st, root, now, do_ring, do_conductor, do_file=None)
     structural-item filer, None while the tick holds no ingest.lock (the ring comes back next pass)."""
     ist = st.setdefault("incident", {})
     IN.append(a["rows"]) if a["rows"] else None
+    for row in a["rows"] or ():
+        if row.get("ev") in ("closed", "acked") and row.get("id"):
+            IN.settle_unacked(row["id"], "incident %s" % row["ev"], now=now)
     ist["cursor"] = a["cursor"]     # the rows it read: a signal landing behind ours is still ahead of it
     said = []
     denied = denied_runs(sch, st, root, now, do_conductor)
@@ -846,6 +853,10 @@ def incident_execute(a, sch, st, root, now, do_ring, do_conductor, do_file=None)
         sid = ss.get("session_id") if ss.get("session_t") == now else None   # stale (PAUSE skipped the refresh): unaddressed
         do_ring(root, seat, rid, text, sid) if sid else do_ring(root, seat, rid, text)
     if fresh:
+        for r in fresh:
+            if not r.get("revisit") and not r.get("handoff_written"):
+                IN.write_unacked(r, now=now)
+                r["handoff_written"] = True
         ids = [r["id"] for r in fresh]
         if len(fresh) == 1:
             text = fresh[0]["text"]
@@ -2469,7 +2480,13 @@ def incident_obs(sch):
             except Exception:  # noqa: BLE001 - no reading of the items: no ack by action this tick
                 cache["e"] = []
         return cache["e"]
-    return {"rows": IN.read_rows, "table": IN.load_table, "status": lambda: RL.read_ops(RL.ops_status_path(sch)), "events": events}
+    def handoffs():
+        try:
+            return IN._handoff_mod().read_events(IN.handoff_journal_path())
+        except Exception:  # noqa: BLE001 - unreadable journal: do not block incident step
+            return []
+    return {"rows": IN.read_rows, "table": IN.load_table, "status": lambda: RL.read_ops(RL.ops_status_path(sch)),
+            "events": events, "handoffs": handoffs}
 
 
 def default_obs(sch, root, st=None):

@@ -33,7 +33,7 @@
   "run_end_class": "shadow",
   "list_effect": "shadow",
   "whole_jobs": "shadow",
-  "incident": "shadow",
+  "incident": "live",
   "dispatcher": "shadow",
   "seat_restart": "shadow",
   "maturation_dispatch": "shadow",
@@ -51,7 +51,7 @@
   "rimflow_file": "live",
   "hand": "shadow",
   "rimflow_close": "live",
-  "Operations": "shadow"
+  "Operations": "live"
  },
  "receivers": [
   "list_dispatch",
