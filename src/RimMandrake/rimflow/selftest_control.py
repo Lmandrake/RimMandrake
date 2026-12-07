@@ -97,7 +97,10 @@ def pipe_own(*args, planted=0.0, env=None):
     wall time."""
     t0 = time.monotonic()
     r = subprocess.run([PY, "-c", _WRAP, TOOL, repr(float(planted))] + list(args), capture_output=True, text=True,
-                       timeout=60, env=dict(os.environ, **(env or {})))
+                       # budget: danger=a hung pipe call holds the selftest and the one control-selftest lock of every
+                       # budget: sibling clone; evidence=wall 17.4 s for one `pipe why` at machine load 46 (2026-12-06);
+                       # budget: longest=17.4s (one measured run under 28 CPU burners)
+                       timeout=180, env=dict(os.environ, **(env or {})))
     wall = time.monotonic() - t0
     err = r.stderr or ""
     m = _RD.search(err)
