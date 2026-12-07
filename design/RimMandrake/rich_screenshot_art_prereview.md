@@ -2,7 +2,7 @@
 
 Status: DRAFT design. Offline half built and selftested at `src/RimMandrake/Utils/artboard/`
 (26/26 on synthetic boards); first real trial in §12. Live half BUILT, compiled, NOT yet run live (§11).
-Authorized by the owner 2026-10-06: *"Pre-working some art review before the human's check is pretty
+Authorized by the user 2026-10-06: *"Pre-working some art review before the human's check is pretty
 important. And there it feels like taking very rich screenshots that can test MANY items at once and be
 segmented down into individual checks MIGHT be a way forward."*
 
@@ -16,10 +16,10 @@ than the one after it:
 
 - **(a) deterministic pixel checks** — milliseconds, no model: missing texture, empty cell, displaced
   subject, wrong colour family, draws outside its cells, cut-off texture, alpha hole, two states that must
-  differ rendering the same, drift from an owner-approved reference crop.
+  differ rendering the same, drift from an user-approved reference crop.
 - **(b) ONE batched vision read** of a labelled mosaic holding only the crops that passed (a), with a
   narrow per-tile question. One image read covers dozens of subjects.
-- **(c) the owner** sees only what (a)/(b) flagged plus the genuinely subjective calls, as a labelled board
+- **(c) the user** sees only what (a)/(b) flagged plus the genuinely subjective calls, as a labelled board
   with Accept / Change / Unclear — **and walks the same scene in game** (saved as a keeper), because
   visuals are reviewed in game, not in browser sheets.
 
@@ -30,7 +30,7 @@ goes"): across 49 h of live sessions, **model deliberation between tool calls is
 screenshots are 0.9%, image reads 0.2%, interpreting an image 0.8% (298 interpretations, median 3.7 s).
 So the expensive thing is not the picture, it is **an agent deciding per item**. Today's FlowWorks visual
 board (`src/RimMandrake/FlowWorks/review_map_visuals.py`) is 34 stations and ~700 bridge calls, and each
-station's look is judged one at a time — by the owner walking it, or by an agent reading one shot per
+station's look is judged one at a time — by the user walking it, or by an agent reading one shot per
 station. A contact board moves the per-item work into code: the agent's deliberation is spent once per
 **board**, on the few things code could not decide.
 
@@ -51,7 +51,7 @@ A **board recipe** (JSON, committed, deterministic) is the unit. It names:
   (`drawSize` beyond its footprint) + 0.5 cell of plain ground. Creatures: drawSize/1 cell + 2. Pits:
   the station plot (6×5) + 2. Plants: 1 + 2 (trees: drawSize, often 3+).
 - **ground**: ONE flat, mid-value terrain under the whole board (not the biome's busy floor), chosen to
-  contrast with the subjects. The owner's "biome's own ground colour" rule is for the TRUE-SCALE judgement
+  contrast with the subjects. The user's "biome's own ground colour" rule is for the TRUE-SCALE judgement
   and stays a separate row in (c); detection wants plain ground. Where the biome ground matters to the
   look (pits cut into dirt vs granite), the ground is part of the subject and the board uses a **plate**.
 - **conditions**: time of day (noon), weather locked clear, no roof, unfogged, game paused, pawns
@@ -87,7 +87,7 @@ footprint) to make the **core**, adds the **pad** to make the **crop**; the ring
 plain ground. A better source than cell rects is the thing's real **draw rect** (`DrawPos` ± `drawSize/2`)
 returned by the staging tool; the board format accepts it as `size`/`overhang` per subject.
 
-**Resolution per class** (the owner plays with enhanced zoom; never down-resolve):
+**Resolution per class** (the user plays with enhanced zoom; never down-resolve):
 
 | class | px/cell target | why |
 |---|---|---|
@@ -116,7 +116,7 @@ colour (good on flat ground, weaker on busy ground; the report says which mode r
 | `TRUNCATED` | a ruler-straight solid bbox side on an `organic` sprite, not at the crop edge | texture cut off at its draw rect / bad atlas |
 | `HOLE` | enclosed ground-coloured pixels ≥ 6% of the silhouette | alpha holes, missing layer; in ring mode also a body coloured like the ground (detail says so) |
 | `IDENTICAL` | two `differs_from` crops differ by < 6 mean | two states/facings/stages render the same |
-| `REF_DRIFT` | > 10% of core pixels changed vs the approved reference | anything changed since the owner accepted it |
+| `REF_DRIFT` | > 10% of core pixels changed vs the approved reference | anything changed since the user accepted it |
 
 Every check reports what it measured (`metrics` per row: fg shares, colour histogram, centroid offset,
 edge solidity, hole share, ref change). Thresholds live in `checks.DEFAULTS`, overridable per board.
@@ -136,7 +136,7 @@ never blurred), `vision_key.json` (tile → subject id, question, canon path, ti
   "is the liquid surface visibly different from the fill-1 tile beside it?"), never "is this good art".
 - ≤ ~48 tiles per mosaic so each tile stays ≥ 160 px; split by class, never mix pits with creatures.
 - Canon subjects: the mosaic is per-subject paired with the canon entry's `## Must show` text in the
-  prompt; the **reference images** go to the owner's board (§7), since the vision pass checks
+  prompt; the **reference images** go to the user's board (§7), since the vision pass checks
   presence of listed features, not likeness.
 - A model's FAIL is **evidence, not a verdict** (as with subagent verdicts): it routes the tile to the
   owner with the model's sentence attached; it never rejects art on its own.
@@ -144,37 +144,37 @@ never blurred), `vision_key.json` (tile → subject id, question, canon path, ti
 ## 7. Tier (c) what the owner sees
 
 - **In game, first:** the board is saved as a keeper savegame (one map, all options, grid key — the
-  2026-09-02 ruling) and he walks it at his own zoom. The board's grid key IS the recipe.
+  2026-09-02 ruling) and the user walks it at the user's own zoom. The board's grid key IS the recipe.
 - **Beside it, a short flagged list** (`owner_board.png` + the report): only subjects flagged by (a) or
   FAIL/UNSURE in (b), plus rows that are subjective by nature (style, canon likeness). Each row: the crop,
   the finding sentence, the canon reference images and `## Must show` when the subject has a canon entry,
   and Accept / Change / Unclear — recorded through the existing review-sheet machinery
   (decisions-as-data, `review-sheets` skill), never a hand-rolled page.
-- He never sees the passes. A count line says how many were checked and passed, by which tier.
+- The user never sees the passes. A count line says how many were checked and passed, by which tier.
 - **Never fullscreen or steal focus** to capture: the capture tool renders off-screen (§11). The
   system-screenshot route stays for the case where the bridge cannot render.
 
 ## 8. References: approval and storage
 
-- A reference is a **core crop** the owner Accepted, captured under a fixed **board recipe fingerprint**
+- A reference is a **core crop** the user Accepted, captured under a fixed **board recipe fingerprint**
   (zoom px/cell, ground, light, weather, mod-set fingerprint). A reference is only compared against crops
   with the same fingerprint — a crop at another zoom is not comparable and the check reports UNMEASURED.
-- `run.approve(out, ids, ref_dir)` copies Accepted crops; it must be called **only** on an owner Accept
-  or an art-ledger owner ruling — an agent's own pass never creates a reference (that would let an agent
+- `run.approve(out, ids, ref_dir)` copies Accepted crops; it must be called **only** on a user's Accept
+  or an art-ledger the user's ruling — an agent's own pass never creates a reference (that would let an agent
   approve its own art).
 - Storage: pixels in the content-addressed store beside the art ledger's (`D:\ClaudeWork\rimmandrake\artstore\`), not
   git. Proposed art-ledger event (for the ledger's owner to accept or reshape):
   `render_ref {slot, set, recipe_fp, crop_sha, said, via}` — the reference is bound to the **set version**
-  the owner kept, so installing a new set invalidates it automatically rather than drifting silently.
-  The owner's rulings stay in `infrastructure/state/art_rulings/`.
+  the user kept, so installing a new set invalidates it automatically rather than drifting silently.
+  The user's rulings stay in `infrastructure/state/art_rulings/`.
 
 ## 9. What it cannot decide
 
-- **Taste and canon likeness.** Whether a Nuna looks like a Nuna is the owner's (and the canon gate's);
+- **Taste and canon likeness.** Whether a Nuna looks like a Nuna is the user's (and the canon gate's);
   (a) checks presence and integrity, (b) checks listed features, neither rules on style.
 - **Motion.** Shimmer, wakes, flight cycles, Spastic wiggles are temporal; one frame cannot show them. A
   short frame-burst of the same rect could (diff between frames = "is it animated at all"), but flyers
-  are never live-tested unattended (owner, said three times) — flight stays a state read + a joint session.
+  are never live-tested unattended (the user, said three times) — flight stays a state read + a joint session.
 - **Depth/occlusion semantics** (is the pawn hidden *below the near lip* for the right reason) — a mask
   can say "less of the pawn is visible at D4 than D1" (a monotonic check, feasible), not why.
 - **Busy ground without a plate.** Ring mode on textured biome floor gives false HOLE/OVERFLOW (seen in
@@ -190,9 +190,9 @@ Per board, compared with today's 34-station FlowWorks visual board:
 |---|---|---|
 | staging | ~700 bridge calls (`station_ops`, one per cell op) ≈ 5–14 s bridge time at 6–20 ms/call | 1 `artboard_stage` call (§11), or ~40 batch calls with today's tools |
 | capture | 1 shot per station if an agent reviews (34 framings + shots) | 1 plate + 1 board capture per tile; ~3–6 tiles at 48–64 px/cell |
-| per-item decision | an agent interpretation per station (median 3.7 s each, plus deliberation — the 66%) or the owner per station | tier (a): < 1 s for the whole board, no model |
+| per-item decision | an agent interpretation per station (median 3.7 s each, plus deliberation — the 66%) or the user per station | tier (a): < 1 s for the whole board, no model |
 | model image reads | 34 | 1–3 mosaics |
-| owner attention | every station | flagged + subjective rows only, plus a walk of the keeper save |
+| the user's attention | every station | flagged + subjective rows only, plus a walk of the keeper save |
 
 The dominant saving is the agent turns, not the bridge: one deliberation per board instead of per item.
 Measured offline: the 13-subject trial (§12) segmented and checked in well under a second.
@@ -275,14 +275,14 @@ Result: 13 crops, all landing on the intended pawns; **8 passed (a), 5 flagged**
 - **False positives (2):** `Noob` and `Ems` HOLE — their tan bodies are the ground's own colour, so in
   ring mode only the dark outline counts as foreground and it encloses "ground". This is exactly the
   busy/matching-ground limit of §9; the HOLE detail now says so, and a plate removes it. (It is still a
-  legibility observation worth one line to the owner: those two skins vanish on this ground.)
+  legibility observation worth one line to the user: those two skins vanish on this ground.)
 - **Pawn name labels** sit inside every crop's ring and partly in the core; they must be suppressed at
   capture (`screenshot_mode`). They did not trip OVERFLOW here, but they would on a tighter pitch.
 - **Tier (b) on the 8 survivors, one read** (this agent, as the vision pass): all eight are single
   south-facing figures; `Sophie` is a thin dark sprite barely distinguishable from the ground (UNSURE —
   possible missing body layer), and `Fernandez`, `Nails`, `Sayuri`, `McCann` read grey/white — for a
   **skin** review that is UNSURE (default/unset skin vs a genuinely grey species needs the canon entry).
-  That is 5 owner rows out of 13, from one image read.
+  That is 5 the user's rows out of 13, from one image read.
 
 Not trialled: `Transient\pyre_artgrid.png` (Pyrelands creatures scattered on ember grass, alerts panel
 over the right third) — no grid, no recorded cells, so it cannot be segmented; it is the counter-example

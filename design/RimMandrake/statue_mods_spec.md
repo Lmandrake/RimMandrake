@@ -2,7 +2,7 @@
 
 # Statue mods spec — Utinni statues (RUT_) and Flame statues (RM_)
 
-Item: `STATUE_ART_EXPANSION_1`. Owner ruling 2026-09-25 (typed): *"Let's focus on the two new
+Item: `STATUE_ART_EXPANSION_1`. The user's ruling 2026-09-25 (typed): *"Let's focus on the two new
 things: Utinni-related statues, and then the Flame statues. Just two mods for now."*
 Decorative art for vanilla sculpture folders is DEFERRED and not designed here. All seven
 rulings and card decisions on the item, with provenance, are tabled in §4; the 16-brief art queue
@@ -32,7 +32,7 @@ route, placeholder `RM_FlameStatuary`, fuel routes). Engine facts below are mark
 
 - Pantheon of record: `design/Jawa/divine_satiation_engine.md` ("The Pantheon — canon of record",
   names LOCKED) and the figure law + per-god motifs in
-  `design/Jawa/art/gods/god_render_prompt_spec.md` (owner, 2026-09-05). Bust/full-figure renders of
+  `design/Jawa/art/gods/god_render_prompt_spec.md` (the user, 2026-09-05). Bust/full-figure renders of
   all nine already exist in `design/Jawa/art/gods/{busts,fullfigure}/` — these are the style
   references for the statues, NOT the statue art (they are paintings of living gods, not stone).
 - The faith is **The Salvation**; the Nine now run as personas inside the Cradle-Mind (the ship is
@@ -58,7 +58,7 @@ the small tier is votive objects rather than figures.
 | 2 | Ohm the All-Current | arms raised, too-long gnarled hands reaching; a dormant droid head at the base | large + grand |
 | 3 | Oomo the Unspilled | hunched, both hands cupping a single carved droplet; hem sagging | large |
 | 4 | Mob'Unloo the Ever-Owed | seated on a ledger-stone, scales in one hand, tally-scratches down the robe | large |
-| 5 | Rekko of the Second Hand | kneeling, mending a broken droid in his lap; robe patched from salvage | large + grand |
+| 5 | Rekko of the Second Hand | kneeling, mending a broken droid in the user's lap; robe patched from salvage | large + grand |
 | 6 | Ta'Baa the Unrooted | mid-stride off the plinth edge, robe wind-caught, face turned away | large |
 | 7 | Zizzik the Spark-Maker | crouched, slanted delighted eyes, one hand on a cracked machine part | large |
 | 8 | Sh'kaar the All-Searing | tall, rigid, hood thrown back into a sun-disc; the eyes are the widest and hottest | large + grand |
@@ -74,7 +74,7 @@ resized copy across tiers. Ohm's and Rekko's grands are in wave one (R9).
 
 ### 1.3 Attachment — one Statue buildable with a picker button
 
-Owner ruling R2 (typed, 2026-09-25): *"Either player picks or they are all separate objects, but
+The user's ruling R2 (typed, 2026-09-25): *"Either player picks or they are all separate objects, but
 it's important the player be able to choose who they are honoring."* A random god rolled from a
 style pool is NOT the mechanism. Decision R8 (question card, 2026-09-25): the shape is a **picker
 button on one Statue buildable**, not a 16-entry build-menu dropdown. It needs C#.
@@ -101,7 +101,7 @@ button on one Statue buildable**, not a 16-entry build-menu dropdown. It needs C
 - **Art description**: vanilla `CompProperties_Art` names the piece and writes its "depicts"
   text from a random tale via `nameMaker`/`descriptionMaker` (`NamerArtSculpture`,
   `ArtDescription_Sculpture` in `Buildings_Art.xml`). A statue with a chosen subject should instead
-  carry a per-god `RulePackDef` pair (name = the god's, description = one line of his tenet).
+  carry a per-god `RulePackDef` pair (name = the god's, description = one line of the user's tenet).
   Whether a custom `descriptionMaker` can bypass the tale entirely is UNMEASURED — FOUNDRY reads
   `CompArt.InitializeArt` before wiring; the fallback is the vanilla tale (a statue of Sh'kaar
   "depicting" a colonist's wedding is a tolerable v1 defect, not a blocker).
@@ -114,7 +114,7 @@ button on one Statue buildable**, not a 16-entry build-menu dropdown. It needs C
   sandstone/bone; per-god accent from the render spec as a mineral vein or inlaid metal (Ohm
   arc-blue, Sh'kaar white-gold, Ozzik purple/gold …). Eyes: two inlaid amber-glass stones,
   slightly uneven — the one non-stone highlight. Hands over-sized and gnarled. Hood always up
-  (Sh'kaar's thrown back INTO a carved sun-disc is the one exception and the reason he reads as dreadful).
+  (Sh'kaar's thrown back INTO a carved sun-disc is the one exception and the reason the user reads as dreadful).
   No spaceships, no gravship; sand crawlers, droids and scavenged tech welcome. Top-down-oblique
   RimWorld building angle, drop shadow off, alpha background.
 - **Canvas (drawSize×128, authored at 2× for the painterly register; enhanced-zoom mods void
@@ -250,8 +250,8 @@ errors. Every gate is read live by the comp each tick/draw, no restart.
 
 ### 2.5 Utinni flame variants later, without a hard dependency
 
-**Sh'kaar is the first flaming idol** — ruling R5 (question card, 2026-09-25) — and his statue
-burns in Mod 1's first release (R11); Ohm's and Rekko's grands stay cold until he says otherwise.
+**Sh'kaar is the first flaming idol** — ruling R5 (question card, 2026-09-25) — and the user's statue
+burns in Mod 1's first release (R11); Ohm's and Rekko's grands stay cold until the user says otherwise.
 The flame is part of Mod 1, with no Mod 2 dependency: when the picker (§1.3) selects Sh'kaar's
 grand carving, `RUT_Statue` carries the flame comps:
 `CompProperties_Refuelable` on Sumpgas, `CompProperties_Glower`, and **vanilla
@@ -315,7 +315,7 @@ Every ruling below is folded into §§0–3; this list is the provenance. R8–R
 | R2 | **The player MUST choose which god a statue honours.** A random roll from the Utinni pool alone is rejected. Either a picker on the sculpture or one buildable per god. | Typed, 2026-09-25: *"Either player picks or they are all separate objects, but it's important the player be able to choose who they are honoring"* |
 | R3 | **Wave one is all nine gods AND the four votives — 13 subjects.** | Decision taken by question card, 2026-09-25 (spec at `a2b5fe5c0`, old Q2). |
 | R4 | **Outside the campaign, flame statues burn Chemfuel only.** Inside it, Sumpgas (§2.3). No wood. | Decision taken by question card, 2026-09-25 (old Q3). |
-| R5 | **Sh'kaar is the first flaming idol.** Ohm's and Rekko's grands are not flame-variant candidates until he says so. | Decision taken by question card, 2026-09-25 (old Q4). |
+| R5 | **Sh'kaar is the first flaming idol.** Ohm's and Rekko's grands are not flame-variant candidates until the user says so. | Decision taken by question card, 2026-09-25 (old Q4). |
 | R6 | The fuel routes, in preference order: Sump gas, Helixien gas (if present instead or in addition), manual refuel otherwise. | Typed in the filing, 2026-09-25: *"Then we'd tie that in to the Sump mod, the Helixian gas mod (if that's present instead or in addition), or manual refueling if not."* |
 | R7 | The Steel Flame statuary art is a placeholder to replace. | Filing title, 2026-09-25. |
 | R8 | **Mod 1 is one Statue buildable with a picker button**, not a 16-entry dropdown of separate buildables. Needs C#. | Decision taken by question card, 2026-09-25 (O1). |
@@ -342,7 +342,7 @@ eyes as the only lit feature, over-sized gnarled five-fingered hands from deep s
 [ACCENT] as a mineral vein or inlaid metal, never paint. No fire, no glow, no ground shadow, no
 background scenery. Realistic painted natural-history register, matte carved-stone surface,
 soft painted edges, the silhouette carried by value contrast; never cartoonish, no outlines."*
-(Outline clause retired by the owner 2026-10-04, ART_VERSION_WRANGLING_1.)
+(Outline clause retired by the user 2026-10-04, ART_VERSION_WRANGLING_1.)
 Votives and the Crawler drop the hooded-figure clause. Art is authored grey-warm and
 desaturated so stuff colour can tint it (`useIngredientsForColor`).
 
@@ -360,12 +360,12 @@ texture reference.
 | # | Job id | Carving (picker entry) | Canvas | Visual brief (the `[MOTIF]` / `[ACCENT]` slots) | Existing art |
 |---|---|---|---|---|---|
 | 1 | `rut_idol_ishko_v1` | `RUT_Idol_Ishko` (large, 512) | 512 | The watcher half-sunk: the figure emerges only from the chest up out of the plinth, as if rising through a hatch; the robe's lower folds dissolve into the plinth's own stone so no hemline exists. Hood pulled low, the two eyes set LOW and small, the dimmest of the nine — barely-lit amber, watching. Hands flat on the hatch rim either side, fingers splayed. Accent near-black: a vein of obsidian running down the hood. The whole read is patience and ambush. | none; `god1_ishko.png`, `ishko_bust.png`, `ishko_fullfigure.png` as pose refs |
-| 2 | `rut_idol_ohm_v1` | `RUT_Idol_Ohm` (large, 512) | 512 | Both arms raised high, too-long gnarled hands open and reaching upward as if toward hands he lost; the sleeves fall back to the elbow. At the plinth base a dormant droid head lies on its side, carved in the same stone, one eye-socket empty. Eyes warm and confident, wide. Accent arc-blue: a thin inlaid copper-blue line arcing from fingertip to fingertip across the hood. Also the base for #2g. | none; `god2_ohm.png`, `ohm_bust_A/B.png`, `ohm_fullfigure.png` |
+| 2 | `rut_idol_ohm_v1` | `RUT_Idol_Ohm` (large, 512) | 512 | Both arms raised high, too-long gnarled hands open and reaching upward as if toward hands the user lost; the sleeves fall back to the elbow. At the plinth base a dormant droid head lies on its side, carved in the same stone, one eye-socket empty. Eyes warm and confident, wide. Accent arc-blue: a thin inlaid copper-blue line arcing from fingertip to fingertip across the hood. Also the base for #2g. | none; `god2_ohm.png`, `ohm_bust_A/B.png`, `ohm_fullfigure.png` |
 | 2g | `rut_idol_ohm_grand_v1` | `RUT_Idol_Ohm_Grand` (grand, 1024) | 1024 | Same figure as #2 at 2×2, but the base widens into a heap of three dormant droids in carved stone leaning against the plinth as pilgrims; a cable-relief runs from the heap up the robe's back. A distinct carving, not a resize. | none |
 | 3 | `rut_idol_oomo_v1` | `RUT_Idol_Oomo` (large, 512) | 512 | Hunched, shoulders forward, both cupped hands held close to the chest holding one single carved droplet the size of a fist; the hem of the robe sags and darkens (a darker stone band) as if damp. Eyes anxious, angled inward. Accent water-silver: the droplet is inlaid pale silver-grey stone, polished, the only smooth surface on the statue. | none; `god3_oomo.png`, `oomo_bust.png`, `oomo_fullfigure.png` |
 | 4 | `rut_idol_mobunloo_v1` | `RUT_Idol_MobUnloo` (large, 512) | 512 | Seated on a squat ledger-stone, a hand-scale (two pans on a beam) held up in one hand, the other hand resting on a stack of scavenged tokens; five-bar tally scratches carved down the front of the robe in rows. Eyes level and appraising. Accent copper/green: the scale pans inlaid verdigris copper. | none; `god4_mobunloo.png`, `mobunloo_bust.png`, `mobunloo_fullfigure.raw.png` |
-| 5 | `rut_idol_rekko_v1` | `RUT_Idol_Rekko` (large, 512) | 512 | Kneeling, a broken droid cradled across his lap, one hand inside its open chest cavity mending; the robe is carved as a patchwork of salvaged plates and stitched panels. Eyes the gentlest of the nine, half-closed, looking down at the droid. Accent salvage-bronze: the patch-seams inlaid dull bronze. Also the base for #5g. | none; `god5_rekko.png`, `rekko_bust.png` |
-| 5g | `rut_idol_rekko_grand_v1` | `RUT_Idol_Rekko_Grand` (grand, 1024) | 1024 | Same figure at 2×2, the plinth now a workbench-slab strewn with carved parts (a limb, a head, coiled cable) and a second, already-mended droid standing at his shoulder with one hand raised. A distinct carving, not a resize. | none |
+| 5 | `rut_idol_rekko_v1` | `RUT_Idol_Rekko` (large, 512) | 512 | Kneeling, a broken droid cradled across the user's lap, one hand inside its open chest cavity mending; the robe is carved as a patchwork of salvaged plates and stitched panels. Eyes the gentlest of the nine, half-closed, looking down at the droid. Accent salvage-bronze: the patch-seams inlaid dull bronze. Also the base for #5g. | none; `god5_rekko.png`, `rekko_bust.png` |
+| 5g | `rut_idol_rekko_grand_v1` | `RUT_Idol_Rekko_Grand` (grand, 1024) | 1024 | Same figure at 2×2, the plinth now a workbench-slab strewn with carved parts (a limb, a head, coiled cable) and a second, already-mended droid standing at the user's shoulder with one hand raised. A distinct carving, not a resize. | none |
 | 6 | `rut_idol_tabaa_v1` | `RUT_Idol_TaBaa` (large, 512) | 512 | Mid-stride, one foot already off the plinth's edge, the robe blown hard sideways as if wind-caught (carved folds streaming to one side), face turned away from the viewer toward the empty side of the plinth so only one eye is visible in profile. Accent wind-grey/gold: a thin gold line along the streaming hem. The plinth edge crumbles under the leading foot. | none; `god6_tabaa.png`, `tabaa_bust.png` |
 | 7 | `rut_idol_zizzik_v1` | `RUT_Idol_Zizzik` (large, 512) | 512 | Crouched low on the balls of the feet, one hand pressed flat on a cracked machine part (a split housing with a coil spilling out), the other hand raised with two fingers pinched as if about to flick something. Eyes slanted upward in delight — the only smiling eyes among the nine. Accent spark-green: the crack in the housing inlaid pale green stone. | none; `god7_zizzik.png`, `zizzik_bust.png` |
 | 8 | `rut_idol_shkaar_v1` | `RUT_Idol_Shkaar` (large, 512) | 512 | Tall, rigid, arms straight down and palms turned forward. **The one exception to hood-up:** the hood is thrown back and merges into a carved sun-disc behind the head, rays cut into the stone; the face is a void with the widest, hottest eyes of the nine, set high. Accent white-gold: the sun-disc's rays inlaid pale gold. Reads cruel and exposing, never heroic. | none; `god8_shkaar.png`, `shkaar_bust.png` |
@@ -381,16 +381,16 @@ later wave and are not briefed here.
 
 ## 6. Not yet ruled
 
-All of O1–O4 are decided (R8–R11). Left for FOUNDRY to raise with the owner if it bites:
+All of O1–O4 are decided (R8–R11). Left for FOUNDRY to raise with the user if it bites:
 
 - One `RUT_Statue` def has one footprint, but the carvings span 1×1 (small, large) and 2×2
   (grand). How the single buildable carries both footprints is not ruled.
-- Sh'kaar's flame comps (§2.5) attach when his grand carving is picked; the exact comp mechanics
+- Sh'kaar's flame comps (§2.5) attach when the user's grand carving is picked; the exact comp mechanics
   on a shared def are not ruled.
 
 ## 7. Build handoff (FOUNDRY)
 
-**Mods in scope** (owner scope note, 2026-09-25 — two mods only, vanilla-folder decorative art
+**Mods in scope** (the user scope note, 2026-09-25 — two mods only, vanilla-folder decorative art
 deferred):
 
 1. **Mod 1** `mandrake.rut.utinnistatues`, `src/RimUtinni/UtinniStatues/` — built first.

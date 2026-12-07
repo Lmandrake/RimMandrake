@@ -1,9 +1,9 @@
 # World remake: the mods to reinstate, and how
 
-> 🔒 **PRESERVED FILE. Do not delete, cull or "tidy" it.** The owner asked for it to be kept for the day the world is remade.
+> 🔒 **PRESERVED FILE. Do not delete, cull or "tidy" it.** The user asked for it to be kept for the day the world is remade.
 > Correct a row that turns out wrong (CLAUDE.md: delete wrong content, don't supersede it), but keep the file.
 
-Owner, 2026-10-21: *"Please make a careful note of the mods we would have to reinstate if we remade the world again and keep
+The user, 2026-10-21: *"Please make a careful note of the mods we would have to reinstate if we remade the world again and keep
 that in a specially preserved file with instructions."*
 
 **What a "remake" means here.** Re-creating Ash'karr from scratch: a new Create World pass at 21,872 tiles, then the paint
@@ -25,7 +25,7 @@ receive the save.
   resolves with **0 unresolved names** against the PAINT def closure (`RESOLVER.md`). So: a retired mod that is not on PAINT and
   that no paint input names was not needed to make the world.
 - Wave 4 (2026-10-20) then cut one PAINT mod, My Little Planet, as "world-creation only" — that is the one mod a remake
-  needs back. Everything else is conditional on an owner choice and is listed with its condition.
+  needs back. Everything else is conditional on a user's choice and is listed with its condition.
 - The original world (2026-08-21) was generated on a 578-mod list (`ModsConfig.FULL.20260821_WITH_factioncontrol.xml`).
   Its world-creation mods are each accounted for below (needed, still active, or retired with a cited reason).
 
@@ -34,7 +34,7 @@ receive the save.
 | class | retired mods | meaning |
 |---|---:|---|
 | **NEEDED-FOR-REMAKE** | **1** | must be back on the list before Create World |
-| **MAYBE** | **7** | needed only if the owner chooses the stated option |
+| **MAYBE** | **7** | needed only if the user chooses the stated option |
 | **UNMEASURED** | **2** | a link exists by name only; nobody has measured whether the mod supplies it |
 | NOT-NEEDED | 432 | 14 world-related ones are justified one by one below; the other 418 by the PAINT-run rule above |
 
@@ -49,9 +49,9 @@ profile); none is a world-creation mod except Geological Landforms (see Traps).
 Everything below happens **with the game DOWN** unless a step says otherwise. Read `06_remake_runbook.md` first; this file
 only covers the mod list. Hold the bridge (`rimflow bridge take --for "world remake"`) for the whole sitting.
 
-1. **Confirm the owner has ruled a remake.** `WORLD_REDRAFT.md` (owner 2026-08-21): *"Nobody schedules a remake to 'test'
+1. **Confirm the user has ruled a remake.** `WORLD_REDRAFT.md` (the user 2026-08-21): *"Nobody schedules a remake to 'test'
    something."* Every remake spends the irreversible Configure Factions pass. No ruling, no remake.
-2. **Decide the MAYBE rows with him first** (one question card): (a) carry Dungeon Pack's two hidden factions? (b) rings on?
+2. **Decide the MAYBE rows with the user first** (one question card): (a) carry Dungeon Pack's two hidden factions? (b) rings on?
    (c) original `The Salvation.rid` or the PAINT-clean one? Each "yes" adds that row's mods. Default = no.
 3. **Base list = `infrastructure/state/modlists/ModsConfig.PAINT.RULED_2026-10-20.xml`** — the only list a remake has been
    measured on. It **already contains** the NEEDED mod (`oblitus.mylittleplanet`, position 30 of 83, after
@@ -60,12 +60,12 @@ only covers the mod list. Hold the bridge (`rimflow bridge take --for "world rem
    - If PAINT has since been edited and lost a row, re-insert it from the tables below (`<li>packageId</li>`, after the named
      predecessor), then parse back: `python3 -c "import xml.etree.ElementTree as E,sys;a=[l.text for l in E.parse(sys.argv[1]).find('activeMods')];print(len(a),len(set(a)))" <file>`
      (count and distinct count must match; never `grep -c '<li>'`).
-   - For each MAYBE the owner said yes to: insert it into a **copy** of PAINT (e.g. `ModsConfig.PAINT.REMAKE_<date>.xml`),
+   - For each MAYBE the user said yes to: insert it into a **copy** of PAINT (e.g. `ModsConfig.PAINT.REMAKE_<date>.xml`),
      after its predecessor's position in FULL.LATEST order; for an ideo mod also add its active dependants listed under
      "Ideoligion mods that are active but not on PAINT" below. Parse back.
 4. **Check every folder exists** before swapping: each row's `workshop_id` under
    `C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\<id>` (all present 2026-10-21), and that its
-   `About\About.xml` `<packageId>` matches (compare lowercased). A missing folder is a Steam resubscribe — the owner's
+   `About\About.xml` `<packageId>` matches (compare lowercased). A missing folder is a Steam resubscribe — the user's
    action — and RimWorld silently drops an id it cannot find. Our own mods: `python3 src/RimMandrake/Utils/deploy_custom_mods.py`
    (plan; `--apply` only after reading it).
 5. **Checkpoints, then install the list.** `python3 src/RimMandrake/Utils/remake/checkpoint.py make --ids C1,C2,C3`
@@ -86,19 +86,19 @@ only covers the mod list. Hold the bridge (`rimflow bridge take --for "world rem
    `w9_run.py` refuses a world whose tile count is not 21,872.
 9. **Verify:** tile count 21,872; `alienWorldsFrameworkPlanetType` = TidallyLocked in the save; roster per G15 and
    `python3 src/RimMandrake/Utils/banned_factions.py check-save <save>` PASS; the three censuses of G11
-   (`save_class_census.py`, `save_def_census.py`, `save_adoption_check.py`); the owner's LOOK (G14).
+   (`save_class_census.py`, `save_def_census.py`, `save_adoption_check.py`); the user's LOOK (G14).
 10. **Afterwards:** restore the working list (checkpoint C2, game down). Record any mod you reinstated in the archive:
     `python3 src/RimMandrake/Utils/mod_archive.py add <packageId> --lifecycle ACTIVE-... --date <date> --doc design/RimMandrake/world_remake_reinstate_list.md --reason "..."`,
     then `python3 src/RimMandrake/Utils/mod_archive.py check`. Correct this file if anything here proved wrong.
 
 **Do NOT:**
 - expect a running game to see an edit of the live `ModsConfig.xml` (the next start reads it), or leave RimSort with a stale
-  view after the edit (tell him to hit Refresh);
+  view after the edit (tell the user to hit Refresh);
 - run `modcheck run <Mod>` during the sitting — it rewrites the live ModsConfig;
 - stamp `world/ASHKARR_WORLDMAP_*.csv` (the frozen RECORD, w9_run's default inputs): it carries pre-port donor names
   (`AB_*`, `sw_*`, pre-rename biomes) that need retired mods, and an 08-23 road/mutator lineage;
 - reinstate Alpha Biomes or any donor to make an old name resolve — port the name (`retired_mutators_port_map.json`);
-- burn a generation "to test" (owner 2026-08-21), or build anything that could roll a second planet (owner 2026-08-18);
+- burn a generation "to test" (the user 2026-08-21), or build anything that could roll a second planet (the user 2026-08-18);
 - `--restore-full` blind, or restore from an older `ModsConfig.FULL.*` (they predate the renames and the waves).
 
 ---
@@ -116,7 +116,7 @@ neighbour if present, else in About.xml `loadAfter` order. `state` measured 2026
 | MAYBE | `lovelydovey.recreation.witheuterpe` | Intimacy - Socio Butterfly | 3630896210 | Only if the remake loads the ORIGINAL player ideo `src/Jawa/ideoligion/The Salvation.rid` at S5 with every element intact: precept divorce [SEX_Divorce_Accepted] (removed.md:52). The PAINT-clean variant needs none of it (06_remake_runbook.md:60). Cut in Wave 4. | `ModsConfig.FULL.PRE_WAVE4_374.xml` line 328, after `lovelydovey.sex.withrosaline`; insert after `lovelydovey.sex.withrosaline` in today's FULL.LATEST | RETIRED-WAVE4; folder present; not in FULL.LATEST |
 | MAYBE | `mlie.dungeonpack` | Dungeon Pack (Continued) | 3765496911 | Only if the remade world must carry the 09-12 world's hidden factions TribalHostile and DP_GenericHostile (world/rescue_2026-10-19/ported/world_info.json factions). paint_inputs_remap.json factions_drop drops both PROVISIONAL ('mlie.dungeonpack not on PAINT; no settlement uses it'); world/paint_inputs_2026-10-20/README.md:36 says to reverse: remove from factions_drop and add the mod to PAINT. Cut in Wave 4 (register row 26). | `ModsConfig.FULL.PRE_WAVE4_374.xml` line 271, after `neronix17.retexture.charactereditor`; insert after `neronix17.retexture.charactereditor` in today's FULL.LATEST | RETIRED-WAVE4; folder present; not in FULL.LATEST |
 | MAYBE | `mlie.preceptsandmemesritualsmodule` | Precepts and Memes - Rituals module (Continued) | 2894628849 | Only if the remake loads the ORIGINAL player ideo `src/Jawa/ideoligion/The Salvation.rid` at S5 with every element intact: ritual Wealthy Records [QuarterlyReport] (removed.md:19). The PAINT-clean variant needs none of it (06_remake_runbook.md:60). Cut in Wave 4. | `ModsConfig.FULL.PRE_WAVE4_374.xml` line 282, after `mandrake.rm.planetpresetprime`; insert after `mandrake.rm.planetpresetprime` in today's FULL.LATEST | RETIRED-WAVE4; folder present; not in FULL.LATEST |
-| MAYBE | `rwnodetree.rwplanetatmosphere` | RW - Planet Atmosphere | 3272330410 | Planet rings / atmosphere on the world view. On the list when Ash'karr was first generated (ModsConfig.FULL.20260821_WITH_factioncontrol.xml). Owner 2026-10-20: 'I would also like to add back the Rings when we bring back the larger mod list' (infrastructure/state/modlists/README.md:45-48); already back in FULL.LATEST, not on PAINT/SHIP. Needed at the remake only if the owner wants the rings on during the globe LOOK (S9); whether it writes anything into a world save is UNMEASURED. | `ModsConfig.FULL.WAVE1_498_2026-10-19.xml` line 252, after `mandrake.rut.empirepursuit`; insert after `mandrake.rut.empirepursuit` in today's FULL.LATEST | RETIRED-WAVE2; folder present; in FULL.LATEST |
+| MAYBE | `rwnodetree.rwplanetatmosphere` | RW - Planet Atmosphere | 3272330410 | Planet rings / atmosphere on the world view. On the list when Ash'karr was first generated (ModsConfig.FULL.20260821_WITH_factioncontrol.xml). The user 2026-10-20: 'I would also like to add back the Rings when we bring back the larger mod list' (infrastructure/state/modlists/README.md:45-48); already back in FULL.LATEST, not on PAINT/SHIP. Needed at the remake only if the user wants the rings on during the globe LOOK (S9); whether it writes anything into a world save is UNMEASURED. | `ModsConfig.FULL.WAVE1_498_2026-10-19.xml` line 252, after `mandrake.rut.empirepursuit`; insert after `mandrake.rut.empirepursuit` in today's FULL.LATEST | RETIRED-WAVE2; folder present; in FULL.LATEST |
 | MAYBE | `telardo.romanceontherim` | Romance On The Rim | 2654432921 | Only if the remake loads the ORIGINAL player ideo `src/Jawa/ideoligion/The Salvation.rid` at S5 with every element intact: ritual wedding ceremony [RotR_Precept_WeddingCeremony] (removed.md:34). The PAINT-clean variant needs none of it (06_remake_runbook.md:60). Cut in Wave 4. | `ModsConfig.FULL.PRE_WAVE4_374.xml` line 288, after `co.uk.epicguru.factionloadout`; insert after `co.uk.epicguru.factionloadout` in today's FULL.LATEST | RETIRED-WAVE4; folder present; not in FULL.LATEST |
 | MAYBE | `thesepeople.ritualattachableoutcomes` | Custom Ritual Framework | 2561617361 | Only if the remake loads the ORIGINAL player ideo `src/Jawa/ideoligion/The Salvation.rid` at S5 with every element intact: ritual outcomes CallRain/GamblersPrayer + QuarterlyReport worker class (removed.md:19,22,25). The PAINT-clean variant needs none of it (06_remake_runbook.md:60). Cut in Wave 4. | `ModsConfig.FULL.PRE_WAVE4_374.xml` line 18, after `aoba.framework`; insert after `aoba.framework` in today's FULL.LATEST | RETIRED-WAVE4; folder present; not in FULL.LATEST |
 | UNMEASURED | `kxp.ideosymbolsasideograms` | Ideology symbols as Ideograms | 3199358915 | The Salvation.rid names KxPDefaultStyleBase / KxPSpikeyE (removed.md:62), which 'resolves in no dump (dangling everywhere)'. The link from that name to this mod is by prefix only; whether reinstating it restores the reference is UNMEASURED. Matters only for the original .rid. | `ModsConfig.FULL.WAVE1_498_2026-10-19.xml` line 147, after `amegakull.scvrole`; insert after `amegakull.scvrole` in today's FULL.LATEST | RETIRED-WAVE2; folder present; not in FULL.LATEST |
@@ -141,7 +141,7 @@ already holds it; this is for a list that lost it:
 ```
 
 No full remake ModsConfig is shipped here on purpose: the base is the existing PAINT file, and the MAYBE rows are the
-owner's choice at the sitting.
+the user's choice at the sitting.
 
 ## 2. Retired world-creation mods that are NOT needed, and why
 
@@ -150,9 +150,9 @@ retired mods are NOT-NEEDED by the PAINT-run rule (header); their rows are in th
 
 | packageId | name | workshop_id | lifecycle | why not needed (citation) |
 |---|---|---|---|---|
-| `boots.sensiblefactions` | Sensible Factions | 3531306011 | RETIRED-WAVE3 | On the 08-21 creation list (faction placer), but owner card 2026-10-19 row 6: 'If we don't need it, drop it permanently' (13_owner_rulings_2026-10-19.md:12; 11_ruled_keepcut.md:18); the 2026-10-20 remake roster passed G15 without it (06_remake_runbook.md:101). |
-| `grimterra.worldmap` | GRimTerra World Map | 3546956014 | RETIRED-EARLIER | World-map texture cosmetics; cut by owner card 2026-10-10 (commit 9769149ae). No world data. |
-| `iforgotmysocks.caravanadventures` | Caravan Adventures | 2558957509 | RETIRED-WAVE4 | Supplied CASacrilegHunters; owner 2026-10-20: 'We don't want those' (register:45); def banished in FactionSlate. |
+| `boots.sensiblefactions` | Sensible Factions | 3531306011 | RETIRED-WAVE3 | On the 08-21 creation list (faction placer), but the user's card 2026-10-19 row 6: 'If we don't need it, drop it permanently' (13_owner_rulings_2026-10-19.md:12; 11_ruled_keepcut.md:18); the 2026-10-20 remake roster passed G15 without it (06_remake_runbook.md:101). |
+| `grimterra.worldmap` | GRimTerra World Map | 3546956014 | RETIRED-EARLIER | World-map texture cosmetics; cut by the user's card 2026-10-10 (commit 9769149ae). No world data. |
+| `iforgotmysocks.caravanadventures` | Caravan Adventures | 2558957509 | RETIRED-WAVE4 | Supplied CASacrilegHunters; the user 2026-10-20: 'We don't want those' (register:45); def banished in FactionSlate. |
 | `mandrake.ashkarrlandmarkart` | UNKNOWN | - | RETIRED-EARLIER | Old id of `mandrake.rut.ashkarrlandmarkart` (rename 0fda62c94), which is active and on PAINT. |
 | `mandrake.jawafactionslate` | UNKNOWN | - | RETIRED-EARLIER | Old id; renamed `mandrake.rut.factionslate` (0fda62c94) then folded into UtinniPatches (485380d4c); `mandrake.rut.patches` is on PAINT. |
 | `mandrake.planetpresetprime` | UNKNOWN | - | RETIRED-EARLIER | Old id of `mandrake.rm.planetpresetprime` (rename 0fda62c94), which is active and on PAINT. |
@@ -161,9 +161,9 @@ retired mods are NOT-NEEDED by the PAINT-run rule (header); their rows are in th
 | `noxilie.regrow.wmb.advancedbiomes` | ReGrowth 2 World Map Beautification for Advanced Biomes (Continued) | 3564679844 | RETIRED-EARLIER | World-map texture cosmetics for a donor biome set; retired with it. No world data. |
 | `noxilie.regrow.wmb.alphabiomes` | ReGrowth 2 World Map Beautification for Alpha Biomes | 3564679302 | RETIRED-EARLIER | World-map texture cosmetics for a donor biome set; retired with it. No world data. |
 | `noxilie.regrow.wmb.morevanillabiomes` | ReGrowth 2 World Map Beautification for More Vanilla Biomes | 3564679624 | RETIRED-EARLIER | World-map texture cosmetics for a donor biome set. No world data. |
-| `sarg.alphabiomes` | Alpha Biomes | 1841354677 | RETIRED-EARLIER | Supplied the AB_ biomes/mutators/landmarks of the original world. All ported or defaulted in the paint bundle (retired_mutators_port_map.json; world/paint_inputs_2026-10-20/RESOLVER.md 0 unresolved). Owner: reproduce, then deprecate the donors. |
+| `sarg.alphabiomes` | Alpha Biomes | 1841354677 | RETIRED-EARLIER | Supplied the AB_ biomes/mutators/landmarks of the original world. All ported or defaulted in the paint bundle (retired_mutators_port_map.json; world/paint_inputs_2026-10-20/RESOLVER.md 0 unresolved). The user: reproduce, then deprecate the donors. |
 | `thereallemon.factioncontrol` | Faction Control (1.4-1.6) | 2882785581 | RETIRED-EARLIER | On the 08-21 creation list, removed the same day: owner 'I was wrong. We should remove the Faction Control mod.' (commit f1eb572fe). Faction counts come from the 1.6 Create World page + FactionSlate (06 G15). |
-| `zal.worldmapenhanced` | World Map Enhanced (Continued) | 3599967849 | RETIRED-EARLIER | World-map texture cosmetics; cut by owner card 2026-10-10 (commit 9769149ae). No world data. |
+| `zal.worldmapenhanced` | World Map Enhanced (Continued) | 3599967849 | RETIRED-EARLIER | World-map texture cosmetics; cut by the user's card 2026-10-10 (commit 9769149ae). No world data. |
 
 ## 3. Active mods that are not in SHIP but a remake uses
 
@@ -190,7 +190,7 @@ copy only if that step is wanted (each adds load time and was not on the measure
 | ACTIVE-NOT-FOR-REMAKE | `aleksey.betterstacktraces` | Better Stacktraces | 3541579129 | AUTHORING,DEV | Dev/test instrument or authoring aid; no role in world creation found (TSV reason: log instrument: proof_all.py parses its [Ref] lines). | folder present |
 | ACTIVE-NOT-FOR-REMAKE | `co.uk.epicguru.factionloadout` | Rimsential - Total Control: Continued | 3063465133 | AUTHORING | Dev/test instrument or authoring aid; no role in world creation found (TSV reason: pawnkind-gear editor; prime suspect for apparel bypass (SpeciesStartingGear_Tuning.xml:37)). | folder present |
 | ACTIVE-NOT-FOR-REMAKE | `co.uk.epicguru.whatsthatmod` | What's That Mod | 2258431182 | AUTHORING | Dev/test instrument or authoring aid; no role in world creation found (TSV reason: mod-source tooltip; manual dev aid only). | folder present |
-| ACTIVE-NOT-FOR-REMAKE | `lordfelix.rimcontrol` | Rim Control | 3774299554 | AUTHORING | Dev/test instrument or authoring aid; no role in world creation found (TSV reason: owner-adopted tuning tool; its override config is EMPTY (MEASURED), so leaving loses nothing). | folder present |
+| ACTIVE-NOT-FOR-REMAKE | `lordfelix.rimcontrol` | Rim Control | 3774299554 | AUTHORING | Dev/test instrument or authoring aid; no role in world creation found (TSV reason: user-adopted tuning tool; its override config is EMPTY (MEASURED), so leaving loses nothing). | folder present |
 | ACTIVE-NOT-FOR-REMAKE | `madeline.modmismatchformatter` | Better ModMismatch Window | 1872244972 | AUTHORING | Dev/test instrument or authoring aid; no role in world creation found (TSV reason: mismatch-dialog formatter; no consumer in our tooling). | folder present |
 | ACTIVE-NOT-FOR-REMAKE | `mandrake.rm.loadtracer` | Load Tracer (local) | - | AUTHORING,DEV | Dev/test instrument or authoring aid; no role in world creation found (TSV reason: our load-stall diagnostic; not player content). | no workshop id (local/ours) |
 | ACTIVE-NOT-FOR-REMAKE | `mandrake.rm.rimdefdump` | RimDefDump (local tooling) | - | AUTHORING,DEV | Dev/test instrument or authoring aid; no role in world creation found (TSV reason: our def-dump instrument; not player content). | no workshop id (local/ours) |
@@ -210,7 +210,7 @@ copy only if that step is wanted (each adds load time and was not on the measure
    stops the stamp; check the Player.log line before generating.
 3. **Alien Worlds default-planet trap.** With no Alien Worlds settings file, the planet type is `Default` (vanilla, not
    tidally locked) — MEASURED 2026-10-20 (`06_remake_runbook.md` line 58). Run `set_planet_type.py --check` after launch.
-4. **SHIP now carries Alien Worlds** (owner 2026-10-21: "Obviously."; both ids added to `ModsConfig.SHIP.RULED_2026-10-20.xml`, now 279),
+4. **SHIP now carries Alien Worlds** (the user 2026-10-21: "Obviously."; both ids added to `ModsConfig.SHIP.RULED_2026-10-20.xml`, now 279),
    so a world made on PAINT and played on SHIP keeps its tidal sun.
 5. **Folders and ids.** All 10 retired rows in section 1 and all 24 active rows in section 3 had their workshop folder
    present on 2026-10-21. Wave 4 did not unsubscribe anything (register line 68). A future unsubscribe empties the folder

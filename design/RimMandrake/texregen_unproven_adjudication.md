@@ -70,34 +70,34 @@ dhash threshold 10/256, measured: `{"resave": {"n": 268, "p50": 1, "p99": 9, "ov
 | 15 | HAND_MADE (OURS_RESAVED) | dhash <= 10/256 from our render |
 | 15 | STAND_IN (STAND_IN) | bytes from e3737f3a9e: STAT_NORM_WAVE2_RETIRE_1: port of Cephaloids / VE Succulents / VAE Waste content with its art |
 | 15 | HAND_MADE (OURS_PRELEDGER) | bytes from 23b12670b3: SW_SEA_MONSTERS_ART_1: image-model sea-beast art (scavenger swarm, reefback) before the art ledger |
-| 14 | OWNER_PICKED (OWNER_PICKED) | bytes from 02ab863c09: Lantern Deeps art wired; owner 2026-09-18: 'We approve all of the art review of Lantern deeps!' |
-| 11 | HAND_MADE (HAND_MADE) | bytes from 27b87b5608: faction marks built from the owner's references, then ring-carved by hand |
+| 14 | OWNER_PICKED (OWNER_PICKED) | bytes from 02ab863c09: Lantern Deeps art wired; the user 2026-09-18: 'We approve all of the art review of Lantern deeps!' |
+| 11 | HAND_MADE (HAND_MADE) | bytes from 27b87b5608: faction marks built from the user's references, then ring-carved by hand |
 | 10 | HAND_MADE (OURS_PRELEDGER) | bytes from a9ad6a949e: Art-review platform: 'install every gate-passed render awaiting verdict' |
 | 10 | OWNER_PICKED (OWNER_PICKED) | bytes from 37a31bab8e: SW_SEA_MONSTERS_ART_1: abyssal colo + sandos from 'kept mockups' |
-| 8 | OWNER_PICKED (OWNER_PICKED) | bytes from 57dd8e8879: SW_SEA_MONSTERS_ART_1: crimson opee, 'west IS the owner's kept mockup' |
+| 8 | OWNER_PICKED (OWNER_PICKED) | bytes from 57dd8e8879: SW_SEA_MONSTERS_ART_1: crimson opee, 'west IS the user's kept mockup' |
 | 8 | HAND_MADE (OURS_PRELEDGER) | bytes from fd3439b596: SeaBeasts: Starmaw and Lanternwhale generated (codex $imagegen) before the art ledger |
 | 7 | STAND_IN (STAND_IN) | bytes from ae40b6b241: KOTORCORE_ABSORPTION_MISSING_TEXTURES_1: 'Copied the real PNGs from those donor-adjacent mods' |
-| 6 | OWNER_PICKED (OWNER_PICKED) | bytes from ee57eaf398: SW_SEA_MONSTERS_ART_1: ShaleGorger 'Four facings from the owner's kept mockup' |
+| 6 | OWNER_PICKED (OWNER_PICKED) | bytes from ee57eaf398: SW_SEA_MONSTERS_ART_1: ShaleGorger 'Four facings from the user's kept mockup' |
 | 6 | STAND_IN (STAND_IN) | bytes from b544ff05fb: BMT_FAUNA_ABSORPTION_1: Rocktooth/Boneblade, 'art copied under swanimals/BiomesTeam/' |
 | 5 | STAND_IN (STAND_IN) | dhash <= 10/256 from a donor/vanilla extract |
 | 4 | HAND_MADE (OURS_PRELEDGER) | bytes from 853261aa72: SW_SEA_MONSTERS_ART_1: image-model scalefish (mee, faa, laa) before the art ledger |
-| 4 | OWNER_PICKED (OWNER_PICKED) | bytes from 8bc82c5d6d: Scorch-fruit candidates for owner review; 0da8422dfc ships the four per his sheet ruling |
+| 4 | OWNER_PICKED (OWNER_PICKED) | bytes from 8bc82c5d6d: Scorch-fruit candidates for the user's review; 0da8422dfc ships the four per the user's sheet ruling |
 | 4 | HAND_MADE (OURS_PRELEDGER) | bytes from 040c99f685: SCARROACH_CATHEDRALROACH_TEXTURES_MISSING_1: 'Generated original 512x512 art for both' |
 | 4 | HAND_MADE (OURS_PRELEDGER) | bytes from 43c20c453e: SW_SEA_MONSTERS_ART_1: image-model ThornbackColo facings before the art ledger |
 | 4 | STAND_IN (STAND_IN) | bytes from 589fecf3f2: POLLUTED_LANDS_FLORA_PORT_1: 'art copied from the live Workshop install' |
 | 4 | HAND_MADE (OURS_PRELEDGER) | bytes from a43c1f0109: ART_REGEN_WAVE4 renders wired |
 | 4 | HAND_MADE (OURS_PRELEDGER) | bytes from c4a01a4aee: Dorrak/Krissek/Vekkit: 'own art replaces tinted vanilla placeholders' |
-| 3 | OWNER_PICKED (OWNER_PICKED) | bytes from de490265d3: FORSAKEN_CRAGS_PREDATORS_BUILD_1: 'Art is the owner-approved mockup itself' |
+| 3 | OWNER_PICKED (OWNER_PICKED) | bytes from de490265d3: FORSAKEN_CRAGS_PREDATORS_BUILD_1: 'Art is the user-approved mockup itself' |
 | 3 | STAND_IN (STAND_IN) | bytes from 8062d94d32: SHRUBLAND_SCRAPNEST_BIRDS_1: 'Art/body reuses RSW_Whisperbird's under a new defName and retint' |
-| 2 | HAND_MADE (OURS_PRELEDGER) | bytes from 987e369fb0: CAVERNS_PARITY_BUILD_1 wall atlases: 'RGB 100% generated', donor alpha as layout only (owner card) |
+| 2 | HAND_MADE (OURS_PRELEDGER) | bytes from 987e369fb0: CAVERNS_PARITY_BUILD_1 wall atlases: 'RGB 100% generated', donor alpha as layout only (the user's card) |
 | 2 | STAND_IN (STAND_IN) | bytes from 1f993c3fc3: FILTH_ON_NATURAL_TERRAIN_NOOP_1: 'real Core dung-tinted art, copied under this mod's own Textures/' |
 | 2 | HAND_MADE (OURS_PRELEDGER) | bytes from d556f6b757: ART_PAINTERLY_RESTORATION_1: EmberGrass 'repainted painterly (Codex)' |
 | 2 | HAND_MADE (OURS_PRELEDGER) | bytes from 9d4ea39838: 'Wire finished renders' (Foundry tower entrance, salvage cache) |
-| 2 | OWNER_PICKED (OWNER_PICKED) | bytes from cec36a2f0b: Gizka: 'dino_v5 is the locked set (owner, 2026-09-17)' |
+| 2 | OWNER_PICKED (OWNER_PICKED) | bytes from cec36a2f0b: Gizka: 'dino_v5 is the locked set (the user, 2026-09-17)' |
 | 2 | STAND_IN (STAND_IN) | bytes from e44e838264: MLIE_FAUNA_ABSORPTION_1 Pass 22: Runyip/Scavrat/Scurrier ported with the donor mod's textures |
-| 2 | OWNER_PICKED (OWNER_PICKED) | bytes from b93da720e2: Stillsand sheet sitting 2 ingested: 30 installs of the owner's picks (Oommok) |
+| 2 | OWNER_PICKED (OWNER_PICKED) | bytes from b93da720e2: Stillsand sheet sitting 2 ingested: 30 installs of the user's picks (Oommok) |
 | 2 | HAND_MADE (OURS_PRELEDGER) | bytes from a4bcd5445c: BLUEDESERT_RULED_CONTENT_1: the ruled Blue Desert cast built with its own art (Zhaaz et al.) |
-| 2 | OWNER_PICKED (OWNER_PICKED) | bytes from 1d34f1070b: Abyss sheet sitting 2 ingested: 15 installs of the owner's picks (Cindermare) |
+| 2 | OWNER_PICKED (OWNER_PICKED) | bytes from 1d34f1070b: Abyss sheet sitting 2 ingested: 15 installs of the user's picks (Cindermare) |
 | 2 | HAND_MADE (OURS_PRELEDGER) | bytes from 3874f85e33: GelatinousSlime: gappo family, our art (lesser/greater art jobs queued alongside) |
 | 2 | HAND_MADE (OURS_PRELEDGER) | bytes from ffced15dca: SCALD_FLOOR_PASS_1: 'wire 14 Scald renders' (Noohm/Shulla 3-facing owned art) |
 | 2 | HAND_MADE (OURS_PRELEDGER) | bytes from 9349532535: Twilight Sea: 'wire 12 painterly floor creatures ... replacing flat placeholders' |
@@ -107,20 +107,20 @@ dhash threshold 10/256, measured: `{"resave": {"n": 268, "p50": 1, "p99": 9, "ov
 | 1 | HAND_MADE (OURS_PRELEDGER) | image-model style; dhash 17 from our RM_LashA_east render, the same lash (e0823872a5) |
 | 1 | HAND_MADE (HAND_MADE) | bytes from 79f3454dc5: GREATBOLE_BARK_EDGE_ART_1: bespoke atlas built cell-for-cell against vanilla Rock_Atlas |
 | 1 | HAND_MADE (OURS_PRELEDGER) | bytes from 0d1a84cf57: DEEP_FLORA_RENAME_1: twitching puffer v2 art wired (renders, purple-tinted) |
-| 1 | OWNER_PICKED (OWNER_PICKED) | bytes from 42b40b2ae2: Long Shade: 'the 7 owner-kept fills' |
+| 1 | OWNER_PICKED (OWNER_PICKED) | bytes from 42b40b2ae2: Long Shade: 'the 7 user-kept fills' |
 | 1 | STAND_IN (STAND_IN) | bytes from cd06277d89: Stillsand caves: 'wall and glyph art are placeholders, jobs queued' |
 | 1 | HAND_MADE (HAND_MADE) | script-drawn green blobs, 6 colours: a placeholder in effect (a86443642b names no source) |
 | 1 | HAND_MADE (OURS_PRELEDGER) | bytes from f6c01bf661: art review sheet 2026-09-12: validated creature renders (bytes entered with the sheet) |
 | 1 | STAND_IN (STAND_IN) | bytes from 60dfa5177c: FOOTPRINT_TRACK_GRID_1: 'print art is placeholder (artpipe jobs pending)' |
-| 1 | HAND_MADE (HAND_MADE) | bytes from 9cabd9ff93: Jawa faction icon redrawn (face in shadow) from the owner's reference |
-| 1 | STAND_IN (STAND_IN) | bytes from 58020220bb: RSW_Maguana port: 'Donor art accepted without review on owner ruling' |
+| 1 | HAND_MADE (HAND_MADE) | bytes from 9cabd9ff93: Jawa faction icon redrawn (face in shadow) from the user's reference |
+| 1 | STAND_IN (STAND_IN) | bytes from 58020220bb: RSW_Maguana port: 'Donor art accepted without review on the user's ruling' |
 | 1 | HAND_MADE (OURS_PRELEDGER) | bytes from 4202352cf5: Opee sprite pilot output (SW_SEA_MONSTERS_ART_1 toolchain) before the art ledger |
-| 1 | OWNER_PICKED (OWNER_PICKED) | bytes from b998d027f4: SW_SEA_MONSTERS_ART_1: ColoClawFish 'Four facings from the owner's kept mockup' |
-| 1 | OWNER_PICKED (OWNER_PICKED) | bytes from fd81873d50: Moornak, the trio's third entry built the same way as onnik (owner-picked mockup) |
-| 1 | OWNER_PICKED (OWNER_PICKED) | bytes from f4b6a37918: Onnik: 'a generated body sprite conformed from the owner's picked mockup' |
+| 1 | OWNER_PICKED (OWNER_PICKED) | bytes from b998d027f4: SW_SEA_MONSTERS_ART_1: ColoClawFish 'Four facings from the user's kept mockup' |
+| 1 | OWNER_PICKED (OWNER_PICKED) | bytes from fd81873d50: Moornak, the trio's third entry built the same way as onnik (user-picked mockup) |
+| 1 | OWNER_PICKED (OWNER_PICKED) | bytes from f4b6a37918: Onnik: 'a generated body sprite conformed from the user's picked mockup' |
 | 1 | HAND_MADE (OURS_PRELEDGER) | bytes from de21ea2dd5: FEVERWOOD_SAP_SUCKER_GUILD_1: new sap-suckers (Drommath et al.) shipped with their own art |
 | 1 | HAND_MADE (OURS_PRELEDGER) | bytes from 12f840ad64: Sheet art redos (BloodropMoth et al.): our redo renders installed in answer to sheet notes |
-| 1 | OWNER_PICKED (OWNER_PICKED) | bytes from 2647b50a6d: Quickgrass candidates for owner review; 5cc8965527: 'Owner approved the full stage set 2026-09-14' |
+| 1 | OWNER_PICKED (OWNER_PICKED) | bytes from 2647b50a6d: Quickgrass candidates for the user's review; 5cc8965527: 'Owner approved the full stage set 2026-09-14' |
 | 1 | HAND_MADE (OURS_PRELEDGER) | bytes from c4e6fca25d: Land the Rot artpipe backlog: 'new bespoke art replacing donor/placeholder texPaths' |
 | 1 | HAND_MADE (OURS_PRELEDGER) | bytes from 0859de966d: Wire 105 finished artpipe renders into their defs' texPaths |
 - defs: 

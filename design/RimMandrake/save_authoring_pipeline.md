@@ -1,7 +1,7 @@
-<!-- status: dead ; 2026-08-18 ; the owner banned offline savegame writing -->
+<!-- status: dead ; 2026-08-18 ; the user banned offline savegame writing -->
 > # ⛔ DEAD DOCUMENT — DO NOT FOLLOW ANYTHING BELOW
 >
-> ### status: `dead` · died **2026-08-18** · why: **the owner banned offline savegame writing**
+> ### status: `dead` · died **2026-08-18** · why: **the user banned offline savegame writing**
 >
 > ⚠️ Noted 2026-08-20: this file is **still linked from other docs and was still being
 > indexed as though it were live.** It is not. It is kept ONLY as a description of the `.rws`
@@ -11,7 +11,7 @@
 >
 > **What died, in one line: the whole save-writing pipeline described below.**
 >
-> **Owner, 2026-08-18: *"Please don't write to the savegame file anymore."*** Two offline
+> **The user, 2026-08-18: *"Please don't write to the savegame file anymore."*** Two offline
 > `.rws` writers passed every invariant check they had and still killed the game on load,
 > burning ~2 cold loads; nine save-writing scripts were **deleted** on 2026-08-19.
 >
@@ -21,7 +21,7 @@
 >
 > ✅ **The live route is `design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md` §12** —
 > vanilla worldgen runs untouched, a companion DLL stamps the authored tiles into the
-> live world before any map exists, and the owner saves.
+> live world before any map exists, and the user saves.
 >
 > **Kept, not deleted, for one reason:** the byte-level teardown of the `.rws` format
 > below is accurate and was expensive to produce. Read it as a **description of the
@@ -29,7 +29,7 @@
 
 # Save-Based World Authoring Pipeline — RimWorld 1.6 Jawa Gravship Campaign
 
-_How we build an exceptionally hand-crafted world by editing files directly instead of grinding the in-game UIs. Grounded in a byte-level teardown of Mr Samuel Streamer's **Gravtasm** starting save (`.rws`, RimWorld 1.6.4633 rev1261, 587 mods — ⛔ **his mod list, not ours** — 14.2 MB / 412k lines) pulled 2026-08-03._
+_How we build an exceptionally hand-crafted world by editing files directly instead of grinding the in-game UIs. Grounded in a byte-level teardown of Mr Samuel Streamer's **Gravtasm** starting save (`.rws`, RimWorld 1.6.4633 rev1261, 587 mods — ⛔ **the user's mod list, not ours** — 14.2 MB / 412k lines) pulled 2026-08-03._
 
 **Decision context:** save-based model chosen by user 2026-08-03 (see `Custom_World.md`). Goal = have CoWork do the high-volume authoring in files; reserve the mouse for the irreducible engine step.
 
@@ -107,7 +107,7 @@ Now proven safe for well-scoped edits, because the target nodes are legible:
 - Pawn story fields: `childhood`, `adulthood` (backstory defNames), `traits`, `bodyType`, `hairDef`, `headType`, `favoriteColorDef`, `birthLastName`.
 - Skill node: 12 `<li>` each with `<def>` (Shooting…Intellectual), `<level>`, `<passion>` (None/Minor/Major + modded passions like `AS_IntimatePassion` from Vanilla Skills Expanded — confirm ours before use).
 
-_All defNames above are from Streamer's 587-mod stack (⛔ **his 587, not ours** — not a count of our mod list and never to be reconciled with one); **confirm each against OUR installed mods before use** — never feed a guessed defName to a scenario/save edit (standing engineering rule)._
+_All defNames above are from Streamer's 587-mod stack (⛔ **the user's 587, not ours** — not a count of our mod list and never to be reconciled with one); **confirm each against OUR installed mods before use** — never feed a guessed defName to a scenario/save edit (standing engineering rule)._
 
 ---
 

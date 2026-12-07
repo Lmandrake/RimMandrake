@@ -3,7 +3,7 @@
 The file name says "pre-cherrypicker". That explanation is wrong (corrected 2026-11-23). The name stays, because code
 cites the path.
 
-**Ask "is this def in the game" through the accessor, never the dump (owner, 2026-12-03).** Every mod list loads
+**Ask "is this def in the game" through the accessor, never the dump (the user, 2026-12-03).** Every mod list loads
 Cherry Picker with the one list, `infrastructure/state/cherrypicker/CherryPicker.SHIP.xml`. The accessor
 `src/RimMandrake/Utils/game_defs.py` (`game_defs.in_game("ThingDef", "Apparel_GasMask")`) answers by type, after Cherry
 Picker: IN_GAME, CUT, RETIRED, ABSENT or UNMEASURED. `lint_def_existence.py` refuses a new file that reads the dump
@@ -33,8 +33,8 @@ the explanation above replaces it. Its measurements stand.
 Cherry Picker is the mod that removes defs while the game loads. Its kill list is the list of defs that it is
 configured to remove.
 
-🔴 **Measured 2026-08-23 by DECIDE, after the owner asked why animals he had already cut were still in an art review
-sheet. He was right; the sheet was wrong.**
+🔴 **Measured 2026-08-23 by DECIDE, after the user asked why animals the user had already cut were still in an art review
+sheet. The user was right; the sheet was wrong.**
 
 - The defect was filed as `DUMP_DERIVED_SHEETS_SHOW_CUT_1` for REP. This file holds the evidence.
 - DECIDE and REP are retired seat names.
@@ -42,7 +42,7 @@ sheet. He was right; the sheet was wrong.**
 🔴 **OWNER, 2026-08-23, reviewing the creature art sheet:** *"I had really thought I had already
 removed all of these terrestrial animals somewhere already."*
 
-**He had. The sheet was wrong, not his memory.**
+**The user had. The sheet was wrong, not the user's memory.**
 
 **Measured, three ways:**
 
@@ -59,7 +59,7 @@ direction.
 
 - Nearly every census, count, roster and **contact sheet** in this repo is built from the dump. Each one silently
   includes content that the running game does not have.
-- The owner spent a review pass judging animals that he had already cut. His question read as a memory failure. The failure was
+- The user spent a review pass judging animals that the user had already cut. The user's question read as a memory failure. The failure was
   in the instrument.
 
 ⛔ **The skill `rimworld-content-moderation` asserted the OPPOSITE** — *"the def dump is the post-removal state; a cut

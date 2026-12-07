@@ -2,14 +2,14 @@
 
 Item: `SCALD_STEAM_WEATHER_DESIGN_1`. Design only; nothing here is built. Written 2026-09-25
 against the live source tree and the RimSage 1.6/Odyssey decompile (every engine claim below is
-tagged MEASURED or UNMEASURED in §10); the owner's rulings of the same day are folded in (§9 lists
+tagged MEASURED or UNMEASURED in §10); the user's rulings of the same day are folded in (§9 lists
 them; §4, §5, §7 state the decided form). Build step 1 is §8. Companion docs: `infrastructure/state/items/SCALD_MECHANICS_1.md`
 (kit history), `design/Jawa/worldbuilding/biomes/kits/scald_kit_spec.md` (S1–S6),
 `design/Jawa/worldbuilding/biomes/the_scald.md` (FROZEN sheet).
 
 ## 0. Why this exists (owner's words and the live finding)
 
-Owner, 2026-09-25: *"It's worth talking about how we can make the Scald steam weather really
+The user, 2026-09-25: *"It's worth talking about how we can make the Scald steam weather really
 beautiful and interesting (and deadly without protective gear)."* And from the same live review:
 *"Everything appears to be burning. Is that the boiling water? Likely should make its own creatures
 immune to that. Do we already have the water's dangerous nature (and the protections available to
@@ -41,7 +41,7 @@ Answers, verified against source:
    values stand. ⇒ every protection in §5 has a price (research, materials, speed, heat) and
    **gear never reaches zero** (a floor on the exposure clock, §3.3). Native immunity (§6) is
    not traversal-for-free: natives are the water's own life, not a route the player can wear.
-4. **Alien macro-life lives in the boil** (owner, 2026-11-01: there is now alien macro life down there; the earlier "no macro-life" ban is withdrawn). The Scald has two places a pawn can be: the beach beside it (steam) and the seafloor under boiling water (bubbles). Nothing stands "on" the boil.
+4. **Alien macro-life lives in the boil** (the user, 2026-11-01: there is now alien macro life down there; the earlier "no macro-life" ban is withdrawn). The Scald has two places a pawn can be: the beach beside it (steam) and the seafloor under boiling water (bubbles). Nothing stands "on" the boil.
 5. **No drained, cooled or tamed Scald** — no building reduces the boil; the still day (§3.2) is a
    pause in the *breath*, never in the *boil*.
 6. **No vanilla-Earth flora or fauna.**
@@ -220,7 +220,7 @@ inherited by every animal and humanlike), if the cell's terrain has `burnDamage 
 
 **Design — terrain burn is the water's mechanic, and it stays plain `Burn`/Heat.** Ruled
 2026-09-25 (§9 ruling 2). It is vanilla, per-cell, immediate, already tuned, and already the
-owner's "burns to touch"; heat armor is the wading protection, which is a real cost (devilstrand,
+the user's "burns to touch"; heat armor is the wading protection, which is a real cost (devilstrand,
 hyperweave, the boil-suit's own `ArmorRating_Heat`, the Royal Rind's). No retype to `RUT_Scald`.
 Zero code for the water.
 
@@ -234,12 +234,12 @@ sets a pawn alight.
 
 ## 5. The player's protections — gear, research, buildings, real costs
 
-**The ladder, in the owner's words (typed, 2026-09-25):** *"Industrial research for a boil-suit,
+**The ladder, in the user's words (typed, 2026-09-25):** *"Industrial research for a boil-suit,
 but advanced vacsuit-types should be able to handle it too. And then there's the Royal Rind from
 the fruit of the great Bole."* Three rungs, then: **Royal Rind gear** (§5a, biological, from the
 Greentide), the **boil-suit** (Industrial research), and **sealed vacsuit-types** (Spacer, patched).
 
-**This ladder is the heat column of the two-axis gear matrix** the owner ruled 2026-09-25
+**This ladder is the heat column of the two-axis gear matrix** the user ruled 2026-09-25
 (*"vac/liquid (no air), extreme heat/cold (temp threat). Those are the two axes… Cheap tier,
 moderate tier, then delux set (all the way to space)"*) — `exposure_gear_matrix_spec.md`, whose
 §4a places each rung in its cell and adds the liquid column (air bladder, rebreather) this ladder
@@ -257,14 +257,14 @@ the fold, each garment carries the larger of its two pre-fold scald figures as h
 | **The still day** | clock stops map-wide for 12–24 h | waiting; ~4 days between | shipped lock |
 | **`RUT_ScaldMargin` cove** | the one water with no burn | must be sited as an isolated cove (bridge authoring, owed) | shipped def |
 | **`RM_Apparel_ScaldWrap`** (Neolithic) — hooded oil-waxed cloak, Shell layer, Torso/Neck/Head | `ArmorRating_Heat 0.45` + its stuff's heat armor (≈2× slower clock) | 30 cloth + 12 `RM_ScaldWalkerChitin` (the dive-hunt drop finally has a use); `Insulation_Heat −10` (it is hot inside), `MoveSpeed −0.15` | tailoring bench, no research |
-| **Royal Rind gear** (§5a, **Neolithic** — ruled) — `RM_Apparel_RindCoat` (proposed name), Shell, Torso/Neck/Shoulders/Arms | `ArmorRating_Heat 1.54` — alone on the 8% clock floor at every quality, **near-immune** to the steam (owner by card 2026-11-06) — plus **extreme heat and cold insulation** from the material (insulation numbers INVENTED) | the greatbole's fruit — a nasty grub fight or Fruitfall patience (`greatbole_harvest_spec.md` §2d, §3b); no research | tailoring bench, once the rind material exists |
+| **Royal Rind gear** (§5a, **Neolithic** — ruled) — `RM_Apparel_RindCoat` (proposed name), Shell, Torso/Neck/Shoulders/Arms | `ArmorRating_Heat 1.54` — alone on the 8% clock floor at every quality, **near-immune** to the steam (the user by card 2026-11-06) — plus **extreme heat and cold insulation** from the material (insulation numbers INVENTED) | the greatbole's fruit — a nasty grub fight or Fruitfall patience (`greatbole_harvest_spec.md` §2d, §3b); no research | tailoring bench, once the rind material exists |
 | **`RM_Apparel_BoilSuit`** (Industrial) — sealed hood-and-suit, Middle+Shell, full body | `ArmorRating_Heat 0.85` (≈7× slower clock; also blunts steam devils) | research **`RM_ScaldWorking`** (Industrial — **ruled**, §9 ruling 3; 1200 pts, prereq `ComplexClothing` INVENTED); 60 cloth + 20 chitin + 30 steel + 2 components; `MoveSpeed −0.35`, `Insulation_Heat −5`, Beauty −3, cannot wear with other Shell | machining table |
 | **Odyssey vacsuit + helmet** — **ruled in** (§9 ruling 4) | no patch: vanilla already gives each piece `ArmorRating_Heat 0.66`, so the pair sums past 1 and sits on the 8% floor — better than the boil-suit alone, the price of one kind of heat; any later sealed suit protects by its own heat armor | already `MoveSpeed −1.25`; Spacer tech, `OrbitalTech` research | vanilla |
 | **Tending** | burns are ordinary injuries; `RUT_ScaldExposure` is not tendable, only waited out indoors | medicine, bed time | vanilla |
 
 ### 5a. The Royal Rind — the biological rung (ruled in; no def exists)
 
-The owner named it (§5 quote) and `greatbole_harvest_spec.md` §3b already rules its three uses:
+The user named it (§5 quote) and `greatbole_harvest_spec.md` §3b already rules its three uses:
 *protection against our own killing biomes — the Contagion, the Scald, the Miasma*; a vacuum
 garment gated behind the expansion that supplies that mechanic; and a top luxury material. Its
 price is stated there too: *"those grubs are NASTY to deal with"* — difficulty, not scarcity.
@@ -338,7 +338,7 @@ no per-tick check; the giver simply never runs for them. `ComfyTemperatureMax 95
 file header as the rule. Exact defs and files: §8 step 1.
 
 Why not a gene: the natives are animals, and `hediffGiverSets` is the race-level switch the engine
-already honours. **Note, not a build step (owner, 2026-09-25, §9 ruling 10):** a *humanlike*
+already honours. **Note, not a build step (the user, 2026-09-25, §9 ruling 10):** a *humanlike*
 Scald native would need a gene — the shape of `RM_Gene_Furnaceblood` (`TheRot/Defs/GeneDefs/`) or
 `Jawa_MessImmunity.xml`'s patched-on gene (`UtinniPatches/Defs/GeneDefs/`) — and *"we don't have
 any plans for that at this time."* Nothing is cast, nothing is owed; if one is ever cast, that gene
@@ -449,8 +449,8 @@ lands with the hediff in step 4).
    **Royal Rind** waits on the Greentide's fruit item and butcher recipe; when those land, add the
    rind stuff stats and `RM_Apparel_RindCoat` (§5a) in the same XML pass.
 6. **Overlay material** (C#, one class rewritten): the copy-and-swap material, `ForcedOverlayColor`,
-   two textures; sky colour retune; accuracy/range. Proof: live look with the owner — this is the
-   one step that needs his eyes.
+   two textures; sky colour retune; accuracy/range. Proof: live look with the user — this is the
+   one step that needs the user's eyes.
 7. **Vent-flash** WeatherEvent + eventMakers + `Scald.S1.flash` gate.
 8. **Settings**: S1a/S1b/S7/S8 toggles, the S8 Harmony prefix, settings text.
 9. Sound: `RUT_ScaldBreath`, built.
@@ -471,13 +471,13 @@ Ruled by question card, 2026-09-25 (decisions taken by card; the one typed line 
    refusing the toggle — §7 S8 ships.
 6. **The Royal Rind (greatbole fruit) is a protection source.** Designed in §5a; no def exists yet.
 
-Typed by the owner, 2026-09-25, answering this spec's four follow-ups — verbatim: *"To make
+Typed by the user, 2026-09-25, answering this spec's four follow-ups — verbatim: *"To make
 clothing out of the Royal Rind would render you immune to heat and cold to extreme levels, yes.
 Neolithic, yes. Yes, deep water should burn harder. Yes, a native would need a gene, but we don't
 have any plans for that at this time"*:
 
 7. **Rind clothing protects the steam clock too, and grants extreme heat AND cold insulation** (§5a).
-   The steam half is **near-immune** (owner by card 2026-11-06, *"Near-immune: tiny floor"*): the
+   The steam half is **near-immune** (the user by card 2026-11-06, *"Near-immune: tiny floor"*): the
    coat alone sits on the 8% clock floor, never zero.
 8. **Rind gear is Neolithic** — tailoring bench, no research; the ladder reads rind → boil-suit →
    vacsuit by tech level (§5) — on the gear matrix (`exposure_gear_matrix_spec.md` §4a) that is

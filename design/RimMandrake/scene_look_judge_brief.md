@@ -9,18 +9,18 @@ Why this brief exists:
 - The per-station zoomed stare in `skills/rimworld-live-review/SKILL.md` (walkthrough section). That stare is a zoomed
   capture of every station, with a close look at each capture.
 
-The owner's words (2026-11-12): *"You are human player looking at this test from a game playing point of
+The user's words (2026-11-12): *"You are human player looking at this test from a game playing point of
 view... first, does anything look odd? Then, look specifically at (whatever the test required)."* and *"front-back
 ordering is always to be checked against expectations, as are appropriate relative sizes and recognizable appearance
 wrt what the objects are supposed to be (e.g. a ladder that suddenly looks like a waffle fails no matter its size,
 layer, and behavior)."*
 
 ## The owner's method: a matrix, pre-looked by a fresh open-question judge
-The owner looks at MATRIX scenes. In a matrix scene, one prepared cell (every fitting and facing, goods inside) is
+The user looks at MATRIX scenes. In a matrix scene, one prepared cell (every fitting and facing, goods inside) is
 replicated over the variables that matter (e.g. pit depth x water fill). A grid key goes with the scene. Lesson:
 `infrastructure/state/lessons/20261112T184403Z-CONDUCTOR-owner-looks-are-matrix-not-one.md`.
 
-Before he sees a matrix scene, two judges look at it:
+Before the user sees a matrix scene, two judges look at it:
 
 - Pass 1: a fresh judge, asked an open question, looks at the scene first (the pre-look).
 - Pass 2: a different judge then runs the checklist.
@@ -38,7 +38,7 @@ rule below).
   brim"), nothing more.
 - Never tell a judge what was changed, fixed, measured or passed. A judge told "the hose was fixed" checks the hose and
   stops looking.
-- Resetting a scene is harness housekeeping (owner, 2026-11-17: *"We shouldn't be judging Test Reset as a mod
+- Resetting a scene is harness housekeeping (the user, 2026-11-17: *"We shouldn't be judging Test Reset as a mod
   deliverable."*). Stage each frame from the save taken before the scene. A judge can call a leftover of an earlier
   scene ODD or WRONG (its filth, fire, scar or staged object). That answer is the presenter's reset to redo. It is
   never a finding against the mod, a Problem or a Polish entry.
@@ -49,7 +49,7 @@ of the map. Does anything look odd?"* Give no checklist, no expectation sentence
 
 The judge describes what it sees in each cell in plain words. The judge names anything odd, and where it is.
 
-In the 2026-11-12 calibration, both naive judges (no checklist, no expectation) caught the owner's fault. The fault
+In the 2026-11-12 calibration, both naive judges (no checklist, no expectation) caught the user's fault. The fault
 was the north ladder drawn behind the wall art in the brim pit
 (`D:\ClaudeWork\rimmandrake\conductor\scene_judge_20261112\RESULT.md`).
 
@@ -83,7 +83,7 @@ the judge files the reference cells as WRONG (calibration 2026-11-12).
   judge stops. The judge does not look for more.
 - Each pass is one look. A look after a repair re-judges only the cells that were ODD, WRONG or COULD NOT SEE. That
   look raises something new only where the repair itself changed what the cell shows.
-- There is no third look. What is still open goes to the owner as a short list (§The judge refuses flaws, not
+- There is no third look. What is still open goes to the user as a short list (§The judge refuses flaws, not
   polish, Rule 2).
 - The danger that this count of looks guards: a judge that is asked again never stops (Pyrelands stage 5 took nine
   recorded looks, 2026-11-17).
@@ -92,7 +92,7 @@ the judge files the reference cells as WRONG (calibration 2026-11-12).
 - This stop rule is UNTESTED until a calibration run checks it (`RIMMANDRAKE_CALIBRATE_JUDGE_STOP_RULES_WORDS_UNTIL_RUN`).
 
 ## North-star must-show bars: the same two passes, one entry point
-Owner pick 11 (2026-11-12; OWNER.jsonl tsn 1794524114165680240): one item, one judge
+The user pick 11 (2026-11-12; OWNER.jsonl tsn 1794524114165680240): one item, one judge
 (`RIMMANDRAKE_FOLD_FRAME_JUDGE_INTO_PRELOOK`). THIS brief judges the frames of a north-star run, through ONE entry
 point: `src/RimMandrake/Utils/northstar_driver/judge_cli.py`. cli.py and `src/RimMandrake/Graffiti/northstar_full.py`
 call `judge_cli.py` after a run. `judge_cli.py` is not a second judge.
@@ -101,7 +101,7 @@ call `judge_cli.py` after a run. `judge_cli.py` is not a second judge.
   That judge gets nothing else (no bar id, no bar text, no checklist).
   - A pass-1 ODD or WRONG is a doubt. `judge_cli.py` lists the doubt on every bar row judged on that capture (`doubts`, and
     "pass-1 doubt" in the row's evidence).
-  - Like every doubt here, a pass-1 doubt stands until the owner rules on it or a state read settles it.
+  - Like every doubt here, a pass-1 doubt stands until the user rules on it or a state read settles it.
   - A pass-1 doubt does not change the bar's status, because a bar passes or fails on its own promise
     (`standing_rulings.md` §The judge refuses flaws, not polish).
   - `judge_cli.py` counts COULD NOT SEE, an unreadable answer or a judge that could not run as "could not look",
@@ -176,16 +176,16 @@ neutral criteria fixer gets that cell line. The cell line never goes back to the
 ## A builder's "by design" never overrules a judge's doubt
 Every ODD or WRONG from either pass stands until one of two things answers it:
 
-- the owner rules on it; or
+- the user rules on it; or
 - a read of the game state settles it (the cell's true fill, the fitting's drawn cut line, the def), with the reading
   written beside the doubt.
 
 The builder saying "that is by design", and the presenter agreeing, is not an answer. In the 2026-11-12 calibration,
 the briefed judge said "pit6: WRONG ... the ladder is hidden except for its hooks". That answer was first scored a
-false alarm, because the builder's staging note said "at brim nothing shows". That pit held the owner's fault.
+false alarm, because the builder's staging note said "at brim nothing shows". That pit held the user's fault.
 
 ## Missed by the judge, caught by the owner (add a line each time)
-| date | scene | what he saw | what our proof said |
+| date | scene | what the user saw | what our proof said |
 |---|---|---|---|
 | 2026-11-12 | FlowWorks pit submerge scene, 2 m water (`RIMMANDRAKE_SUBMERGE_PIT_FITTINGS_BY_LEVEL`) | north ladder drawn behind the pit wall art (south ladder and 1 m correct) | 21/21 live rows PASS; no look at ordering. Calibration afterwards (n=1): both naive judges and the briefed judge flagged the brim pit's ladder; the briefed judge's doubt was then dismissed as "by design". `D:\ClaudeWork\rimmandrake\conductor\scene_judge_20261112\RESULT.md` |
 
@@ -196,6 +196,6 @@ false alarm, because the builder's staging note said "at brim nothing shows". Th
 - Every judge pass saves, beside its verdict, the exact file(s) that it was given (same pixels, no re-encode).
 - The verdict names each file, with its pixel size.
 - The verdict also says how each file was made from the source (crop box, scale factor).
-- A showing to the owner lists those files first.
+- A showing to the user lists those files first.
 - A crop that was only enlarged holds no more detail than its source. So say the source pixel size of the object
   judged.

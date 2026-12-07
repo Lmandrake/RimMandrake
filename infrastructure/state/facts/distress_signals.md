@@ -1,6 +1,6 @@
 # What predicts that a queue item is in trouble — measured 2026-08-23
 
-**Measured by REP with the owner, on `infrastructure/state/ledger/events.jsonl` as it stood 2026-08-23T20:4x PDT.**
+**Measured by REP with the user, on `infrastructure/state/ledger/events.jsonl` as it stood 2026-08-23T20:4x PDT.**
 
 - The ledger held 2,029 events and 436 items: 306 closed, 47 dropped, 83 open.
 - The ledger spanned 2026-08-21T05:05Z → 2026-08-24T03:06Z (2.92 days).
@@ -21,7 +21,7 @@
    - A narrower filter left six items that read as "claimed 70 h ago". That is the full age of the ledger. Every one of
      the six was an artifact.
 2. **`drop` is mostly not failure.** There are 47 drops.
-   - **38 are triage**: 24 blanket-v2 rulings, 9 owner rulings, 5 premises measured false.
+   - **38 are triage**: 24 blanket-v2 rulings, 9 the user's rulings, 5 premises measured false.
    - **Only 9 are failures**, 5 of them outside the backfill.
    - ⛔ **Do not fit a mortality model on this.** A sample of n=9 is noise. Track detention instead.
    - Detention means that an item lives longer than the p90 of its own kind (next section).
@@ -56,7 +56,7 @@ Absolute age is meaningless on a mixed board. This table shows the p90 life of i
 | blocked, unresolved | **5.62×** |
 | ≥2 notes since the last commit — talk without work | **3.20×** |
 | **upstream** reassign (CHECK→BUILD, CHECK→DECIDE, BUILD→DECIDE) | **2.28×** |
-| owner had to intervene (`ownerSaid` / `override`) | 2.13× |
+| the user had to intervene (`ownerSaid` / `override`) | 2.13× |
 | **downstream** reassign (DECIDE→BUILD→CHECK) | **0.55×** |
 
 **Direction is the whole signal, not movement.**

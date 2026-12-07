@@ -5,12 +5,12 @@
 Write one line for each fact. When a fact is superseded, replace its line. Never append a correction under a line.
 This file is unbudgeted, like everything in `facts/`.
 
-- **RimSort never blocks a config write.** RimSort writes only on an owner action (`skills/rimworld-start-prep/SKILL.md` §2), and the owner announces each Save. `ModsConfig.xml`, load
+- **RimSort never blocks a config write.** RimSort writes only on a user's action (`skills/rimworld-start-prep/SKILL.md` §2), and the user announces each Save. `ModsConfig.xml`, load
   order and user rules are writable game-up or game-down. After you edit, write one sentence: "RimSort is open, hit
   Refresh". Then move on.
-- **Nothing outside the repo is precious** (owner, 2026-08-15): maps, saves, colonies, deployed mod folders, live game
+- **Nothing outside the repo is precious** (the user, 2026-08-15): maps, saves, colonies, deployed mod folders, live game
   state. Destroy them freely. Do not ask. Do not infer that play has started: the trigger is an explicit announcement.
-- **Runtime data lives under the data root, never `D:\Luke\dev`** (owner, 2026-10-19: *"dev is my special
+- **Runtime data lives under the data root, never `D:\Luke\dev`** (the user, 2026-10-19: *"dev is my special
   directory for Lodestar-managed projects, not a temp dir for your stuff"*).
   - `src/RimMandrake/Utils/rmpaths.py` resolves the data root. The sources are `RM_DATA_ROOT`, else Lodestar
     `agent_storage.py rimmandrake`. On archmagi the data root is `D:\ClaudeWork\rimmandrake`.
@@ -21,17 +21,17 @@ This file is unbudgeted, like everything in `facts/`.
 - **`observed/` is the ONE capture root**, at the repo root. The former second root under `infrastructure/state/` merged
   in 2026-08-23. A second root manufactured a false "evidence missing" verdict three times. `rimflow verify` still accepts
   the old prefix in pre-merge ledger events.
-- **Unattended mod-list experiments** (owner, 2026-08-21) are permitted only with all three of these steps:
+- **Unattended mod-list experiments** (the user, 2026-08-21) are permitted only with all three of these steps:
   - Take a snapshot to `infrastructure/state/modlists/`, named for the test.
   - Sweep every installed workshop mod for dependents before you disable a mod.
-  - Announce loudly where he reads on waking. Name the snapshot and the restore.
+  - Announce loudly where the user reads on waking. Name the snapshot and the restore.
 - **Mode `afk`** suppresses every `needs: owner` item in `rimflow next`. Its sources: `--mode`, else `$RIMFLOW_MODE`
   (`_ctx` in `cli.py`).
 - **WSL cannot reach the bridge socket.** RimBridge binds Windows loopback and WSL2 is NAT-mode. So `127.0.0.1:5174` has
   *no route* from WSL. A refused connect is no reading at all. Drive the bridge under `python.exe`.
   - The instrument is `rimbridge_client.resolve_endpoint()` + a real `session/hello`. The instrument scrapes host, port
     AND per-launch token from `Player.log`. An empty token means "too early to say", never "down".
-- **Queue views render on write** (owner, 2026-08-27). Every `rimflow` mutation rewrites `queue/BENCH.md`/`FOUNDRY.md` in
+- **Queue views render on write** (the user, 2026-08-27). Every `rimflow` mutation rewrites `queue/BENCH.md`/`FOUNDRY.md` in
   the same command (`cli.py _emit`).
   - Since 2026-10-02 those views are gitignored, so a PULL does not refresh them. Read them with `rimflow queue <SEAT>`
     (renders, then prints).
@@ -113,8 +113,8 @@ This file is unbudgeted, like everything in `facts/`.
     to 1 FAIL. 33% of executions were repeats.
   - The skip-when-unchanged hit rate is not measurable from run tails (they truncate the skip summary). So do not call the
     repeats 'unchanged-input' before you measure.
-- **Owner ceremony is a large share of owner traffic (census 2026-10-26).**
-  - 40% of owner messages drive the machine (card pulls 7.4/d, go-ahead 6.4/d, restart 5.1/d, handoff 4.6/d, wake 4.1/d).
+- **The user ceremony is a large share of the user's traffic (census 2026-10-26).**
+  - 40% of the user's messages drive the machine (card pulls 7.4/d, go-ahead 6.4/d, restart 5.1/d, handoff 4.6/d, wake 4.1/d).
   - 5 card classes are 69-89% rule-predictable (~47 min/wk).
   - Of 21 owner defect reports since 10-12, 12 were findable by an instrument we own.
   - The art judge sends 74% to REGEN (802 of 1,086 decisions of the judge in use on 2026-10-26; one asset was regenerated 40 times).
@@ -124,8 +124,8 @@ This file is unbudgeted, like everything in `facts/`.
   (~L1304/1352).
   `modlist_swap.py`: capture ignores reorder; folder deps not transitive; DLC deps dropped; merge order of deps. Check
   each before you rely on the file.
-- **Seats stop quickly after the owner speaks:** median autonomous run 1.8 min per owner message, 64% under 5 min, only 7%
-  over an hour. 40% of his ~78 messages/day drive the machine (keep going, status pulls, orchestration).
+- **Seats stop quickly after the user speaks:** median autonomous run 1.8 min per the user's message, 64% under 5 min, only 7%
+  over an hour. 40% of the user's ~78 messages/day drive the machine (keep going, status pulls, orchestration).
   Evidence: `D:\ClaudeWork\rimmandrake\orch_record\friction_census.md` sections 1, 4b.
 - **Live-test waste is selection, not capacity.**
   - One run spent 66% of chain-minutes on re-running known work (offline-in-live 32%, PASS->PASS known-good 32%,
@@ -152,7 +152,7 @@ This file is unbudgeted, like everything in `facts/`.
 - **Build and 48 h-prove an unattended executor before any supervisor (auditor, COO, producer, board, inspector) gets authority.**
   - Every supervisor design fails on the same missing piece. Nothing wakes a sleeping seat, leases a command, sees the
     command acked or retries, and records the outcome.
-  - Watchers without an executor make the owner the dispatcher. Examples: a TPS drop recorded unseen, a reaper dry-run for
+  - Watchers without an executor make the user the dispatcher. Examples: a TPS drop recorded unseen, a reaper dry-run for
     8 d, a warn-only close gate, unapplied rulings, ~31 go/wake messages a day.
   - Also: 'closed' is not 'accepted'. Acceptance needs PASS on named scenarios on an identified build by a non-maker.
 
@@ -174,14 +174,14 @@ This file is unbudgeted, like everything in `facts/`.
   - Each later base holds every earlier real fix. So replay tasks that run side by side leak answers.
   - Across-task parallel trials need a constructed snapshot workload.
   - Evidence `D:\ClaudeWork\rimmandrake\parallel_add_on\evidence\trial25_sibling_relation.json`.
-- **The process simulator models the owner only as a ticket source and card answerer, so it understates his steering.**
-  - In the calibration week he was active 72% of minutes (85 msgs/day, helper launches ~3x higher when present).
-  - The simulated v2 lead (49 closes/day) is largely his live steering. An autonomous-only v2 is about 25 closes/day
+- **The process simulator models the user only as a ticket source and card answerer, so it understates the user's steering.**
+  - In the calibration week the user was active 72% of minutes (85 msgs/day, helper launches ~3x higher when present).
+  - The simulated v2 lead (49 closes/day) is largely the user's live steering. An autonomous-only v2 is about 25 closes/day
     (ESTIMATE, range 13-38).
-  - Any architecture comparison must model owner presence explicitly or use an unattended day.
+  - Any architecture comparison must model the user's presence explicitly or use an unattended day.
   - Source: `D:\ClaudeWork\rimmandrake\testpilot\v2_owner_augmentation.md`.
 - **A single Ralph loop is capacity-bound, not more efficient.**
   - On the calibrated v2/v3 world, sound work per token ties v2 (52% of members higher), while throughput is a third and
     backlog grows ~100/week.
-  - Its owner-message saving rests on one unmeasured assumption (Spearman +0.99 on the status-ping multiplier). Measure
+  - Its user-message saving rests on one unmeasured assumption (Spearman +0.99 on the status-ping multiplier). Measure
     the assumption with a one-week AB_test slice before you believe any nudge claim.

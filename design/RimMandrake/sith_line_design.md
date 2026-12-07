@@ -8,7 +8,7 @@ from RimSage (decompiled 1.6 + Biotech/Royalty defs) on 2026-10-09, not guessed.
 
 ## 0. Rulings this spec builds (do not re-litigate)
 
-- Owner, typed 2026-10-09: *"Redesign into a sith line among the empire as well as lurking in the Crags biome
+- The user, typed 2026-10-09: *"Redesign into a sith line among the empire as well as lurking in the Crags biome
   rarely. But none of the buildings are buildable by the player nor can they convert others to their line."*
 - Decided by question card 2026-10-09 (ledger note on the item):
   - "Crags" = **`RM_Abyss`** (`src/RimMandrake/Abyss`, folded at runtime into `mandrake.rm.biomes`).
@@ -90,7 +90,7 @@ claimed: the gene classes (`Gene_Hemogen`, `Gene_Deathrest`, …), `PrisonerInte
 ### 1.2 Relabelled (label + description, plus `labelShortAdj`/`resourceLabel`/`reportString` where present): 37
 
 The defNames stay. Each row gives the new name and its one-line flavour text, which becomes the
-description's first sentence. The wording is PROVISIONAL and the owner reads it at review. Canon terms were
+description's first sentence. The wording is PROVISIONAL and the user reads it at review. Canon terms were
 checked against Wookieepedia's search API on 2026-10-09: Inquisitorius ✓, Force drain ✓, Sith alchemy ✓,
 Sith holocron ✓, Sith Inquisitor ✓. Everything else is invented in a Star Wars style.
 
@@ -276,7 +276,7 @@ sanctum of about 13×13, PROVISIONAL, into the nearest rock mass, with a single 
 
 Deconstructing the buildings yields resources. They can't be minified (S8).
 
-**Not built:** the lair has no thralls (the owner said "a lone Sith"), so it adds no new creatures.
+**Not built:** the lair has no thralls (the user said "a lone Sith"), so it adds no new creatures.
 
 ## 4. Empire inclusion
 

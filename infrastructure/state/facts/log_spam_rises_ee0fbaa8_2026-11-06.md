@@ -24,7 +24,7 @@ Whole log: Mood Chain 17710 and Intimacy 8031 of 45024 lines. The item's "4691 '
 every line holding "lovin"; the exact phrase is on 2623.
 
 **The two switches, read from the DLLs.** Intimacy logs through `SexUtilities.HandNotesToEuterpe`, gated by its own
-`IntimacySettings.logging`, which defaults to TRUE (constructor IL, and no override in the owner's config), so it spams
+`IntimacySettings.logging`, which defaults to TRUE (constructor IL, and no override in the user's config), so it spams
 with Dev Mode off too. Mood Chain logs through `Hediff_MCRMoodChain.DebugLog`, gated by `Prefs.DevMode`, which every bridge
 session has on. Both are now dropped by `src/RimMandrake/MandrakePatches/Source/LogSpamOff/LogSpamOff.cs`, default on, with
 a Mod Settings checkbox.
