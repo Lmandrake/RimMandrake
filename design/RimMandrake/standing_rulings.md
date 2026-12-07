@@ -3319,3 +3319,32 @@ What was built in the sitting: the Conductor decision in the gate, with its test
 count a Problem that only a later stage can decide as open.
 
 Ledger: RIMMANDRAKE_ENACT_CONDUCTOR_ADVANCES_PAST_GATES_LATER_PHASE_NEVER_HOLDS
+
+## Any provider can do any pipeline job
+
+The user's ruling of 2026-12-07, written by the Conductor from the user's order. The user asked for the rule in improved
+words, so no quotation of the order stands here; the order is on the ledger event below.
+
+What it rules:
+
+- **A job is not tied to a provider.** Each pipeline component, interface, agent role and product is built so that
+  a Claude Code run, a Codex (GPT) run or an agy (Gemini) run can do the job. Which provider does it on a given day
+  follows the accounts (`./acct`), not the design. Some places are harder than others; the rule is the goal for all.
+- **One form at each joint.** A thing that a component takes from a run or hands to a run (a brief, a record, a
+  transcript, a result, a stop order, a sign of life) has a form that all three harnesses read and write. A
+  component that reads one harness's files, environment variables or flags leaves the other providers' runs
+  unchecked, or unable to start.
+- **A gap is a written defect.** Where one provider cannot do a job yet, the component's boundary page names the
+  missing part and its reason. The gap is repaired; it is not a design. A repair that is very large goes to the
+  user as a question, with its cost.
+- **What stays.** The one Codex door, the Codex leave line, the account lines and the rule that a blind judge did not
+  make the work are not changed by this ruling.
+
+The case that brought it, measured 2026-12-07: the set-down judge at the filing door read only Claude transcripts.
+Of 52 filings that it could not judge since 2026-11-30, 33 came from Codex or Gemini runs and passed unjudged
+(`off: no CLAUDECODE`), in the week when most work moved to those providers.
+
+Owed: the census of such places and their repairs, item
+`RIMMANDRAKE_MAKE_PIPELINE_JOINTS_WORK_FOR_ANY_PROVIDER`.
+
+Ledger: RIMMANDRAKE_MAKE_PIPELINE_JOINTS_WORK_FOR_ANY_PROVIDER

@@ -230,6 +230,13 @@ These rules apply in every session, whatever the work.
 
 - Budget against the weekly reset, and use GPT capacity too. Obey the account plan that only `./acct` writes (`./acct plan` prints it): each account runs to its own line, at any hour. Do not stop runs or switch accounts by hand at the warning line. Full text: `design/RimMandrake/standing_rulings.md` §Account and capacity budget.
 
+### Any provider can do any pipeline job
+
+- Build each pipeline component, interface, agent role and product so that a Claude Code run, a Codex (GPT) run or an agy (Gemini) run can do the job. The account plan picks the provider. The design does not.
+- Give each thing that a component takes from a run or hands to a run (a brief, a record, a transcript, a result) a form that all three harnesses read and write. A component that reads the files, environment variables or flags of one harness leaves the runs of the other two unchecked, or unable to start.
+- Where one provider cannot do a job yet, write the missing part and its reason on the component's boundary page. Treat it as a defect to repair, not as a design.
+- Full text: `design/RimMandrake/standing_rulings.md` §Any provider can do any pipeline job.
+
 ### One Codex door
 
 - Send all Codex work through Dispatch's door (`gpt_door.py ask`, `image`, `agent`), on the one sign-in folder `~/.codex`. Never copy an `auth.json` or make a second sign-in folder. No API key pays for anything. Full text: `design/RimMandrake/standing_rulings.md` §One Codex door, one sign-in.
