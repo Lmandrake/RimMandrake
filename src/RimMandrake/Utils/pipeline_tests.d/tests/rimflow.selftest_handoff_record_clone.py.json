@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_handoff_record_clone.py",
+  "seconds": 3,
+  "inputs": [
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "src/RimMandrake/rimflow/handoff_record.py",
+    "src/RimMandrake/rimflow/handoff_routes.json"
+  ],
+  "_why": "the same hand-off escalates on the third failed sweep return and settles on success"
+}

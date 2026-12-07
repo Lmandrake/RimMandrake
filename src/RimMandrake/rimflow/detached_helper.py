@@ -1194,13 +1194,38 @@ def publish_step(name, r):
     return "%s: no PUBLISHED line (exit 0)" % name
 
 
-def kept_why(rec, reason, root=None):
+def clone_return_text(rec, outcome, steps):
+    return "%s on %s: clone %s %s. %s. READ: rimflow show %s." % (
+        rec["unit"], rec["item"], rec["clone"], outcome, "; ".join(steps), rec["item"])
+
+
+def clone_return_handoff(rec, now, steps, root, failure=None):
+    """Write beside the old line during shadow rollout. A write fault leaves the return intact."""
+    import handoff_record as H
+
+    try:
+        if failure is None:
+            H.settle_returned_clone(rec["clone"], now=H.parse_iso(iso(now)))
+        elif os.path.isdir(os.path.dirname(os.path.abspath(H.journal_path()))):
+            ticket = rec["item"]
+            ticket_state = H.ledger_state(ticket)
+            H.write({"writer": "detached_helper", "kind": H.CLONE_KEEP_KIND, "reason": "clone-kept",
+                     "outcome": "failed", "ticket": ticket if ticket_state else "none", "ticket_state": ticket_state,
+                     "about": "clone:" + rec["clone"], "evidence": record_path(rec["unit"], root),
+                     "next_act": failure, "text": clone_return_text(rec, "KEPT", steps), "at": iso(now)})
+    except (OSError, H.Refused) as e:
+        steps.append("handoff journal FAILED: %s" % e)
+
+
+def kept_why(rec, reason, now, root=None):
     """A finished run's return that keeps its clone writes the reason into return_steps (never `returned`), so a later
     refusal names it instead of "its return step left no steps". The step leaves the clone's path out: the refusal
     names the clone, and a long path pushed the reason past the refusal's clip. -> "kept <clone>: <reason>"."""
-    rec["return_steps"] = ["kept: " + reason]
+    steps = ["kept: " + reason]
+    clone_return_handoff(rec, now, steps, root, failure=reason)
+    rec["return_steps"] = steps
     write_record(rec, root)
-    return "kept %s: %s" % (rec["clone"], reason)
+    return "kept %s: %s" % (rec["clone"], "; ".join([reason] + steps[1:]))
 
 
 def land_borrowed_transcripts(rec, runner=subprocess.run, busy=None, root=None, scan=None, cgroup_of=None):
@@ -1254,14 +1279,16 @@ def return_clone(unit, now=None, runner=subprocess.run, evictor=None, busy=None,
         return 0, "kept %s: the run is %s, not finished (its finish step has not recorded it)" % (clone, rec.get("status"))
     mates = other_users(rec, root, runner)
     if mates:
-        return 0, kept_why(rec, "still in use by %s" % ", ".join(mates), root)
+        return 0, kept_why(rec, "still in use by %s" % ", ".join(mates), now, root)
     if not os.path.isdir(clone):
-        rec.update(returned=now, return_steps=["clone already gone"])
+        steps = ["clone already gone"]
+        clone_return_handoff(rec, now, steps, root)
+        rec.update(returned=now, return_steps=steps)
         write_record(rec, root)
         return 0, "returned %s: the clone was already gone" % unit
     reaped = reap_leftovers(rec, scan, cgroup_of=cgroup_of)       # the run's own leftovers first: they are not "a process working in it"
     if (busy or clone_busy)(clone):
-        return 0, kept_why(rec, "a process is working in it%s" % ("; " + reaped if reaped else ""), root)
+        return 0, kept_why(rec, "a process is working in it%s" % ("; " + reaped if reaped else ""), now, root)
     steps = [reaped] if reaped else []
     carry = stop_resume_may_carry(rec.get("result"), _RL().read_result({"out": rec.get("out") or "",
                                                                           "err": rec.get("err") or ""}))
@@ -1323,6 +1350,7 @@ def return_clone(unit, now=None, runner=subprocess.run, evictor=None, busy=None,
     rec.update(return_steps=steps, bundle=bundle)
     if not kept:
         rec["returned"] = now
+    clone_return_handoff(rec, now, steps, root, failure=kept or None)
     write_record(rec, root)
     if carry and not kept:     # stop_resume waits for the return: start its sweep now (RIMMANDRAKE_FIX_ACCOUNT_SWITCH_KILLED_RUNS_GET_NO_CONTINUATION)
         try:
@@ -1343,9 +1371,8 @@ def return_clone(unit, now=None, runner=subprocess.run, evictor=None, busy=None,
         steps.append("no conductor log on this host (%s)" % (log_path or conductor_log_path()))     # SteveDesktop: none
     elif bundle or kept:
         try:
-            conductor_line("%s on %s: clone %s %s. %s. READ: rimflow show %s." % (
-                unit, item, clone, "KEPT" if kept else "returned, leftovers bundled at %s" % bundle, "; ".join(steps), item),
-                now, log_path)
+            outcome = "KEPT" if kept else "returned, leftovers bundled at %s" % bundle
+            conductor_line(clone_return_text(rec, outcome, steps), now, log_path)
         except Exception as e:  # noqa: BLE001
             steps.append("conductor log FAILED: %s" % e)
     return (1 if kept else 0), "%s %s: %s" % ("KEPT" if kept else "RETURNED", unit, "; ".join(steps))
@@ -1370,7 +1397,7 @@ def return_all(runner=subprocess.run, evictor=None, busy=None, publish_ledger=Tr
                finisher=None):
     """Every run whose pool .det clone is still standing and not returned, except a run that ended (or, for a dead one,
     started) less than grace_s ago: whoever launched it may still be reading the clone.
-    - a finished run: its return step never ran (systemd skipped it); it gets that step now.
+    - a finished run: its return step never ran (systemd skipped it), or it kept the clone; it gets that step now.
     - a dead run (recorded launching or running, its unit inactive, failed or not found: unit_reading "dead"): its finish
       never ran either. It is finished first (finisher, default finish_dead), then returned. A unit systemd cannot read
       is said as could not look and left; a run on another host is its host's."""

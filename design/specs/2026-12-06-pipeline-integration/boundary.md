@@ -67,6 +67,7 @@ Offline simulation: yes (`design.md` §8). The replay runs the real `write` and 
 - **a-key-is-unique-and-settle-takes-only-a-key.** Each record has its own key; settling an old record does not settle a
   newer one of the same case; `settle` refuses a case where a key is due.
 - **only-the-receiver-or-the-conductor-settles.** `settle` by another program is refused, with the receiver named.
+  The clone return step can also settle its own failure once it gives the clone back. See `clone-return/boundary.md`.
 - **a-narrow-row-comes-before-its-general-row.** No row is reached after a row that matches every record it matches.
 - **every-reason-in-the-list-has-a-row.** Each reason of the reason list is routed by a row, not as a gap.
 - **the-table-is-whole.** Row ids are unique; each row's receiver, kinds, reasons and writers are in their lists; each
@@ -86,5 +87,7 @@ Offline simulation: yes (`design.md` §8). The replay runs the real `write` and 
   matching old lines to the text of records and of their repeats.
 - **the-replay-checks-hold.** `handoff_record.py replay --check` exits 0 only when the replay checks of `design.md` §5
   hold (tested by the command itself, ticket `RIMMANDRAKE_REPLAY_MEASURED_TWO_WEEKS_THROUGH_HANDOFF_ROUTER`).
+
+The kept-clone return lifecycle has its own page at `clone-return/boundary.md`.
 
 Later lists beside this page: `polish.md`; `next_version.md` (none yet).

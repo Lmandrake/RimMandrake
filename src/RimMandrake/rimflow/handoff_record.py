@@ -48,6 +48,7 @@ FIELDS = ("writer", "ticket", "kind", "to", "next_act", "outcome", "reason", "ab
 SPECIAL_RECEIVERS = ("Conductor", "owner", "nobody")
 RESOURCE_ABOUT = ("clone", "branch")         # a subject that outlives its ticket: a closed ticket does not silence it
 WRITER_ITSELF = "writer"                      # a route row whose receiver is the record's own writer
+CLONE_KEEP_KIND = "clone kept, not returned"
 
 
 class Refused(ValueError):
@@ -231,6 +232,11 @@ def case_of(rec):
     return "%s|%s|%s" % (subject(rec), rec["kind"], rec["reason"])
 
 
+def _clone_return_failure(rec):
+    return (rec["writer"] == "detached_helper" and rec["kind"] == CLONE_KEEP_KIND and rec["reason"] == "clone-kept"
+            and (rec["about"] or "").startswith("clone:"))
+
+
 def attempt_of(rec):
     """The attempt a record reports: its run when the evidence names one (`run:<unit>`), else the record itself. Two
     reports of one run are one attempt (design.md §4, `try`)."""
@@ -315,7 +321,7 @@ def read_events(path=None):
 def _apply_repeat(r, ev):
     r["repeats"] += 1
     r["last_at"] = ev.get("at")
-    for f in ("evidence", "ticket_state", "to", "route_row"):
+    for f in ("evidence", "ticket_state", "to", "route_row", "try"):
         if ev.get(f):
             r[f] = ev[f]
     if ev.get("act"):
@@ -380,7 +386,11 @@ def write(raw, path=None, table=None, now=None, state_of=ledger_state, conductor
                 act = row["act"] if row else None
                 ev = {"ev": "repeat", "key": r["key"], "at": rec["at"], "evidence": rec["evidence"],
                       "ticket_state": rec["ticket_state"], "text": rec.get("text")}
-                if closed_ticket(rec) or r.get("route_row") == "closed-ticket":
+                if _clone_return_failure(rec):
+                    ev["try"] = r["try"] + 1
+                    to, act, row_id = route({**rec, "try": ev["try"]}, table)
+                    ev.update(to=to, route_row=row_id, act=act)
+                elif closed_ticket(rec) or r.get("route_row") == "closed-ticket":
                     to, act, row_id = route(dict(r, ticket_state=rec["ticket_state"]), table)
                     ev.update(to=to, route_row=row_id, act=act)
                 if rec["next_act"]:
@@ -388,7 +398,7 @@ def write(raw, path=None, table=None, now=None, state_of=ledger_state, conductor
                 _append(p, ev)
                 _apply_repeat(r, ev)
                 return r, "repeat"
-        rec["try"] = try_of(rec, recs)
+        rec["try"] = 1 if _clone_return_failure(rec) else try_of(rec, recs)
         to, act, row = route(rec, table)
         rec["to"] = to
         rec["next_act"] = act if not rec["next_act"] else "%s: %s" % (act, rec["next_act"])
@@ -436,10 +446,26 @@ def settle(key, by, act, path=None, now=None):
         if by not in (r["to"], "Conductor"):
             raise Refused("record %s is in the inbox of %s, not %s: only its receiver (or the Conductor) settles it"
                           % (key, r["to"], by))
-        ev = {"ev": "settle", "key": key, "by": by, "act": act, "at": iso(now or utcnow())}
-        _append(p, ev)
-        r["settled"] = {"by": by, "act": act, "at": ev["at"]}
+        _settle(p, r, by, act, now)
         return r, "settled"
+
+
+def _settle(path, record, by, act, now):
+    receipt = {"by": by, "act": act, "at": iso(now or utcnow())}
+    _append(path, dict(receipt, ev="settle", key=record["key"]))
+    record["settled"] = receipt
+
+
+def settle_returned_clone(clone, now=None):
+    """The return step resolved this clone's failure, including after escalation to Operations."""
+    path = journal_path()
+    if not os.path.exists(path):
+        return
+    _guard(path)
+    with _locked(path):
+        for record in state(read_events(path)).values():
+            if not record["settled"] and record["about"] == "clone:" + clone and _clone_return_failure(record):
+                _settle(path, record, "detached_helper", "returned the clone", now)
 
 
 def limit_of(table, r):

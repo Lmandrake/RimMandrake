@@ -17,6 +17,7 @@ TMP = tempfile.mkdtemp(prefix="selftest_detached_reap_")
 os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "state")
 os.environ["RM_DETACHED_POOL"] = os.path.join(TMP, "pool")
 os.environ["RM_CONDUCTOR_LOG"] = os.path.join(TMP, "conductor.md")
+os.environ["RM_HANDOFF_JOURNAL"] = os.path.join(TMP, "handoffs.jsonl")
 os.environ.setdefault("RM_UNDER_SELFTEST", "1")
 sys.path.insert(0, HERE)
 import detached_helper as DH  # noqa: E402
