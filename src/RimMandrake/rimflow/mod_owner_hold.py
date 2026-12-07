@@ -305,7 +305,9 @@ def render(doc, rows, lifts):
     for m, d, w, ls, cw in lifts:
         if (m, d, w, ls, cw) in have:
             continue
-        was = old.get(m) if old.get(m, {}).get("said") == w else None
+        was = old.get(m)
+        if was is not None and (was.get("date") or "", was.get("said")) != (d, w):
+            was = None
         base = was or {"mod": m, "date": d, "said": w}
         lifted.append(_by_conductor(base, cw) if cw is not None else dict(base, lifted_said=ls))
         have.add((m, d, w, ls, cw))

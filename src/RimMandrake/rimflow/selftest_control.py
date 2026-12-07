@@ -2617,6 +2617,15 @@ def t_hold_file_mirrors_the_store():
               and OH.drift()[0], "a bare mirror learns a row the store lacks and keeps it in the file")
 
 
+    stale = {"holds": [{"mod": "Graffiti", "date": "2026-11-18", "said": "stop Graffiti now"}]}
+    lifts = [("Graffiti", "2026-11-19", "stop Graffiti now", "go on Graffiti", None)]
+    first = OH.render(stale, {}, lifts)
+    check([row["date"] for row in first["lifted"]] == ["2026-11-19"],
+          "a lift keeps the store's date when the stale file has the same words on another date", first["lifted"])
+    check(json.dumps(OH.render(first, {}, lifts)) == json.dumps(first),
+          "rendering the same store lift twice leaves the mirror bytes unchanged")
+
+
 CLI = os.path.join(HERE, "cli.py")
 LIFT_RULING = "RIMMANDRAKE_ENACT_CONDUCTOR_MAY_LIFT_HOLD_NOT_HIM_ALONE"     # the owner's card of 2026-11-19
 
