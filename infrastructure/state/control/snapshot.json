@@ -13,7 +13,7 @@
   "Pyrelands"
  ],
  "all_switches": [],
- "last_act_at": 1796610093.5525565,
+ "last_act_at": 1796610734.3242204,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000664",
@@ -30,14 +30,6 @@
    "date": "2026-12-06",
    "mod": "DirectSun",
    "said": "his order of 12:05 AM PST 2026-12-06: the DirectSun build moves to Gemini, so the tick starts no Claude builder on it. Undo: ./pipe on DirectSun"
-  },
-  "FlowWorks": {
-   "act": "ct_000744",
-   "at_pacific": "2026-12-06 06:21:07 PM PST",
-   "control": true,
-   "date": "2026-12-06",
-   "mod": "FlowWorks",
-   "said": "Conductor: hold new starts so the tick does not launch another Opus judge for blind cycle 2, which my advance opened by mistake; the owner is asked to pass the round on his word. Undo: ./pipe on FlowWorks"
   },
   "MachineLooks": {
    "act": "ct_000665",
@@ -133,10 +125,10 @@
    "store": true
   }
  },
- "rev": 745,
+ "rev": 749,
  "schema": 1,
- "sent_at": 1796610101.3092382,
- "sent_at_utc": "2026-12-07T02:21:41Z",
+ "sent_at": 1796611001.320343,
+ "sent_at_utc": "2026-12-07T02:36:41Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -729,16 +721,6 @@
    "scope": "mod:FeverWood",
    "until": null,
    "why": "his hold (mod_owner_hold.json): And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think."
-  },
-  {
-   "act": "ct_000744",
-   "at_pacific": "2026-12-06 06:21:07 PM PST",
-   "date": "2026-12-07",
-   "layer": "control",
-   "said": null,
-   "scope": "mod:FlowWorks",
-   "until": null,
-   "why": "Conductor: hold new starts so the tick does not launch another Opus judge for blind cycle 2, which my advance opened by mistake; the owner is asked to pass the round on his word. Undo: ./pipe on FlowWorks"
   },
   {
    "act": "ct_000004",
