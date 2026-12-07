@@ -1028,7 +1028,10 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                     put(hold_kind, "the check holds and %s, so that run owns the close that `rimflow close` "
                         "refused: %s" % (hold_why, _one(ref.get("why"), 200)))
                 continue
-            if (ref and it.get("alarm") and hold_kind not in ("blind", "unseen")
+            same_ring = (ref.get("ring_n") == it.get("ring_n") if ref.get("ring_n") is not None
+                         else ref.get("fp") == [it.get("effect"), it.get("events")])
+            if (ref and it.get("alarm") and it.get("guard_owed", True) and same_ring
+                    and hold_kind not in ("blind", "unseen")
                     and ALARM_REFUSAL.search(str(ref.get("why") or ""))):
                 tried = ref.get("ring_class") and ref.get("fp") == [it.get("effect"), it.get("events")]
                 if it.get("ring_clear") and not tried:
@@ -3473,12 +3476,18 @@ ALARM_CLEAR_TELL_S = 3600
 
 
 def alarm_facts(x):
-    """-> {"alarm": True, "ring_clear": bool} for a ledger item an alarm rang (a RUNNER `live` broken), else {}.
+    """-> {"alarm": True, "ring_clear": bool, "ring_n": int, "guard_owed": bool} for a ledger item an alarm rang
+    (a RUNNER `live` broken), else {}.
     ring_clear: ops_watch's cleared note since the newest ring, while the outage stands (a sweep's `kept` ends the outage
     and is the deadman's reading of a promise, not this alarm's clear: it does not count here)."""
-    if not (getattr(x, "live_repeats", 0) or 0):
+    n = getattr(x, "live_repeats", 0) or 0
+    if not n:
         return {}
-    return {"alarm": True, "ring_clear": bool(getattr(x, "ring_clear", False) and getattr(x, "live_broken", None))}
+    import model as LM
+    return {"alarm": True,
+            "ring_clear": bool(getattr(x, "ring_clear", False) and getattr(x, "live_broken", None)),
+            "ring_n": n,
+            "guard_owed": bool(LM.guard_owed(x))}
 
 
 def conductor_need(text, now, path=None):
@@ -3544,6 +3553,7 @@ def execute(cfg, st, rows, launches, facts, now, fx=None):
             rc, said = do_close(iid, text, "pipeline act (list_dispatch tick, %s): the item's outcome check holds" % UNIT,
                                 **kw)
             if rc in (0, WRITTEN_NOT_LANDED):
+                s.pop("close_refused", None)
                 row["decision"] = "closed_by_check"
                 if rc:
                     row["why"] = "closed; the event is written, not landed yet: %s" % _one(said, 200)
@@ -3553,7 +3563,8 @@ def execute(cfg, st, rows, launches, facts, now, fx=None):
                     row["could_not_look"] = row["why"]
             else:
                 s["close_refused"] = {"fp": [it.get("effect"), it.get("events")], "why": _one(said, 600), "at": now,
-                                      **({"ring_class": row["ring_class"]} if row.get("ring_class") else {})}
+                                      **({"ring_class": row["ring_class"]} if row.get("ring_class") else {}),
+                                      **({"ring_n": it["ring_n"]} if it.get("ring_n") is not None else {})}
                 row.update(decision="close_refused", why=_one(said, 300))
             continue
         if row["decision"] == "adopt":

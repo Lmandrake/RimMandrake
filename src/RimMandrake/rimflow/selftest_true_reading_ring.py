@@ -285,9 +285,13 @@ def t_the_lane_closes_a_true_alarm_once_ops_watch_clears():
         return {"items": {ID: {"attempts": [{"at": t0 - 86400, "unit": "u-fix", "model": "opus", "cap": 12,
                                               "kind": "close_fix", "failed": None}]}}}
 
-    check(LD.alarm_facts(item(*DIED)) == {"alarm": True, "ring_clear": False}
-          if hasattr(LD, "alarm_facts") else False, "the lane's facts name a rung alarm with no clear reading")
+    af = LD.alarm_facts(item(*DIED)) if hasattr(LD, "alarm_facts") else {}
+    check(af.get("alarm") is True and af.get("ring_clear") is False,
+          "the lane's facts name a rung alarm with no clear reading (%s)" % af)
     check(not facts_of(item(FILED, PASS1, CLOSED)), "an item no alarm rang is no alarm")
+    af_kept = facts_of(item(*DIED, KEPT))
+    check(af_kept.get("alarm") is True and af_kept.get("ring_clear") is False,
+          "a sweep's kept is not this clear reading (%s)" % af_kept)
     st = fresh()
     r = tick(st, t0)
     check(r["decision"] == "close_refused" and closes == [None] and not needs,
@@ -296,13 +300,46 @@ def t_the_lane_closes_a_true_alarm_once_ops_watch_clears():
     check(r["decision"] == "alarm_clear_wait" and not needs and not launched,
           "the check holds, the alarm has not read clear: the lane waits, with no NEEDS CONDUCTOR line and no run "
           "(%s; lines %d; launched %s)" % (r["decision"], len(needs), launched))
+    evs.append(KEPT)
+    r = tick(st, t0 + 900)
+    check(r["decision"] == "alarm_clear_wait" and closes == [None] and not needs,
+          "a sweep's kept does not trigger a true-reading close (%s, %s)" % (r["decision"], closes))
+    evs.pop()
     evs.append(CLEARED)
     r = tick(st, t0 + 1200)
     check(r["decision"] == "closed_by_check" and closes[-1] == "true-reading" and not needs,
           "after ops_watch's cleared note the lane closes it --ring-class true-reading (%s, %s, lines %d)"
           % (r["decision"], closes, len(needs)))
-    evs.pop()
-    st, closes[:] = fresh(), []
+    # Re-ring after true-reading close (2 h later): stale close_refused from the prior outage must not trigger stopped
+    evs.extend([PASS3, TRUE, BROKEN])
+    r = tick(st, t0 + 7200)
+    check(r["decision"] == "closed_by_check" and closes[-1] is None and not needs,
+          "a repeat ring of a true-reading-settled alarm closes plain with no stale refusal stop (%s, %s, lines %d)"
+          % (r["decision"], closes, len(needs)))
+    evs[:] = list(DIED)
+    # Hand-closed with a fix that then dies on a new ring 2 h later: stale close_refused must not immediately stop
+    st, closes[:], needs[:] = fresh(), [], []
+    tick(st, t0)
+    evs.extend([GUARD, PASS2, RECLOSE, BROKEN])
+    r = tick(st, t0 + 7200)
+    check(r["decision"] == "close_refused" and closes[-1] is None and not needs,
+          "a new ring after a hand fix-close records a fresh refusal instead of stopping on the old one (%s, lines %d)"
+          % (r["decision"], len(needs)))
+    r = tick(st, t0 + 7800)
+    check(r["decision"] == "alarm_clear_wait" and not needs,
+          "after the fresh refusal on the new ring, the lane waits ALARM_CLEAR_TELL_S (%s, lines %d)"
+          % (r["decision"], len(needs)))
+    # Guard recorded on the refused ring before ops_watch clears: lane closes plain instead of waiting
+    evs[:] = list(DIED)
+    st, closes[:], needs[:] = fresh(), [], []
+    tick(st, t0)
+    evs.append(GUARD)
+    r = tick(st, t0 + 600)
+    check(r["decision"] == "closed_by_check" and closes[-1] is None and not needs,
+          "a guard recorded after the refusal lets the lane close plain without waiting for ops_watch (%s, %s)"
+          % (r["decision"], closes))
+    evs[:] = list(DIED)
+    st, closes[:], needs[:] = fresh(), [], []
     tick(st, t0)
     r = tick(st, t0 + 600 + 3601)
     check(r["decision"] == "stopped" and len(needs) == 1 and "clear" in needs[0],

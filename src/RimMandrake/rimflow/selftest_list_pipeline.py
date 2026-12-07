@@ -98,7 +98,7 @@ def t_a_promise_rides_beside_the_stage():
 
 def t_lane_row_to_verdict():
     need()
-    for d in ("close", "closed_by_check", "close_refused", "would_close"):
+    for d in ("close", "closed_by_check", "close_refused", "would_close", "alarm_clear_wait"):
         assert LP.lane_verdict(d) == "holds", d
     assert LP.lane_verdict("blind") == "unmeasured"
     for d in ("disabled", "pipeline_paused", "off", "adopt", "adopted", "adopt_too_heavy", "no_effect", "not_found"):
