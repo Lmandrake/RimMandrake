@@ -42,7 +42,7 @@ When `rm-pool-room` reads SHORT, or a clone is refused:
    - `store.git` that wants a repack (`git -C ~/rm/store.git repack -a -d --keep-unreachable`).
 3. Remove dead weight through the tool that owns it (the scratch reaper, the clone return). These tools bundle
    unlanded work first. Do not `rm -rf` a clone.
-4. If the disk is still short, read `design/specs/2026-12-02-stevedesktop-work-disk-room/plan.md`. It measured that ten
+4. If the disk is still short, read `design/specs/2026-12-02-stevedesktop-work-disk-room/plan.md`. That plan measured that ten
    full clones do not fit on this NVMe. The two ways out are the owner's: a second NVMe disk (a money spend), or a lift
    of his order for one named tree. Bring him that, with the measurement. Do not choose `D:` for him.
 
