@@ -1,21 +1,21 @@
 # Art review FACTS — the automatic sprite review ruleset
 
-Owner, 2026-09-15, filing this ruleset: *"We should add a series of competent art
+The user, 2026-09-15, filing this ruleset: *"We should add a series of competent art
 review rules, likely made into a skill, to enable competent automatic review."*
 
 ## 🔴 The framing ruling — these are FACTS, not quality metrics
 
-Owner, verbatim, same sitting:
+The user, verbatim, same sitting:
 
 > *"These aren't 'quality' or 'downscaling' type metrics. These are basic facts
 > that must be true. Different kind of metric."*
 
 This is the load-bearing distinction of the whole document, and it is what keeps
-this ruleset from becoming the thing he stood down on 2026-09-14 (*"the whole
+this ruleset from becoming the thing the user stood down on 2026-09-14 (*"the whole
 scoring metric nonsense"* — the fitted 3-band legibility gate, demoted to
 advisory-only by `ART_PAINTERLY_RESTORATION_1`).
 
-| the gate he killed | this ruleset |
+| the gate the user killed | this ruleset |
 |---|---|
 | produced a **score** | produces a **true/false** per stated fact |
 | ranked art by predicted quality | asserts a fact the art must satisfy |
@@ -33,12 +33,12 @@ resolve its input reports `UNMEASURED` and never falls back to an assumed value.
 
 ## Why this exists — measured, 2026-09-15
 
-The owner reviewed 28 Pyrelands rows on a sheet. My pre-fill ranked rows by
-*provenance* (had the restored painterly pipeline touched it) and he overruled 6
-of the first 9. Reading his notes as a group, every single reason he gave was a
+The user reviewed 28 Pyrelands rows on a sheet. My pre-fill ranked rows by
+*provenance* (had the restored painterly pipeline touched it) and the user overruled 6
+of the first 9. Reading the user's notes as a group, every single reason the user gave was a
 **checkable fact**, not a taste call:
 
-| his note | the fact it asserts |
+| the user's note | the fact it asserts |
 |---|---|
 | *"North is HUGE compared to east"* (Anooba) | facings agree on height |
 | *"South isn't south"* / *"Norht isn't north"* (Anooba, Orray, Iriaz) | facings actually face |
@@ -46,10 +46,10 @@ of the first 9. Reading his notes as a group, every single reason he gave was a
 | *"Four legs instead of 2. Not canon"* (Gizka) | anatomy matches the canon library |
 | *"cartoonish, redo to canon"* (Bolotaur, Iriaz) | style is the shipped style |
 
-Every one of those reached his eye because nothing checked it first. Two were
+Every one of those reached the user's eye because nothing checked it first. Two were
 already mechanically detectable and I only found them by hand: the Anooba height
 mismatch measured 1.85×, and three sprite sets turned out byte-identical to
-another variant — which is what actually caused the Nuna colour complaint he
+another variant — which is what actually caused the Nuna colour complaint the user
 could not name.
 
 ## The ruleset
@@ -61,7 +61,7 @@ could not name.
 | A1 | Transparency is real — genuine alpha, no baked matte, no opaque border ring, no near-white/near-black fill behind the subject | alpha channel inspection | built |
 | A2 | Boundaries are respected — drawn content does not touch or bleed off the canvas edge, and keeps a sane margin | alpha bbox vs canvas | built |
 | A3 | Size agrees across facings — **height** specifically; in our ground-camera art an animal's height does not change with viewing angle, while width legitimately does (top-down art: `facing_scale_lint.py`) | alpha-bbox height, max/min across the set | built, validated |
-| A4 | Retired: the owner ruled outlines OUT by card on 2026-10-04 (`ART_VERSION_WRANGLING_1`), so there is no outline check | none | removed |
+| A4 | Retired: the user ruled outlines OUT by card on 2026-10-04 (`ART_VERSION_WRANGLING_1`), so there is no outline check | none | removed |
 | A5 | No facing or variant is a duplicate of another | sha256 of pixel data across facings and across `_f`/`_m`, `X`/`XW` variants | built, validated |
 | A6 | Resolution is proportional to drawSize / bodySize — the canvas is what the creature's size warrants | `drawSize × 128` → next power of two; errs GENEROUS, so undersized is the violation and oversized is a note | owed |
 | A7 | Coloration agrees across facings — the same creature's palette in all three views | hue/saturation distribution over opaque pixels only, area-weighted | owed |
@@ -69,7 +69,7 @@ could not name.
 
 ### A8 — the convention, established empirically 2026-09-15
 
-The owner asked whether vanilla animals face toward/away like human pawns, or
+The user asked whether vanilla animals face toward/away like human pawns, or
 point up/down, and whether the base game was consistent. The donor corpus was
 measured first (vanilla: the end of this section), and it settles the shape
 question: `SWBestiary` has 190 three-facing sets, and in them
@@ -77,14 +77,14 @@ north and south are **bilaterally symmetric, axis-aligned** views while east is 
 profile. Porg north is a plain dark back; Porg south shows a white belly and
 eyes. Maxolotl north points its head away; south brings the gills to the viewer.
 
-So the two conventions the owner described are not rivals — they are the same
+So the two conventions the user described are not rivals — they are the same
 rule stated twice. Head away = up = north; head toward = down = south. The
 *additional* fact, and the one worth checking, is the **symmetry**.
 
 🔑 **This moves a check out of the vision tier.** Orray's north is a competent
 side profile, which no palette/alpha/outline check can see — but it scores 0.53
 on mirror symmetry against donor art's 0.96–1.00. Deterministic, free, and it
-agrees with the owner's eye on Orray, Iriaz and Anooba-south.
+agrees with the user's eye on Orray, Iriaz and Anooba-south.
 
 🔴 **The A/B that indicts the pipeline.** Three creatures carry both donor art and
 our regenerated override. Measured:
@@ -109,8 +109,8 @@ north scores 0.84 while showing teeth to camera. A8 catches *profile-as-north*;
 symmetry. A symmetric silhouette fits a front view and a top-down view alike, and `facing_scale_lint.py` models the
 vanilla north and south as top-down.
 
-🔑 **A3 is validated against the owner's eye.** It reports 1.85× on the one row he
-flagged by hand, and flags 8 of 19 creature rows — including 6 he had not yet
+🔑 **A3 is validated against the user's eye.** It reports 1.85× on the one row the user
+flagged by hand, and flags 8 of 19 creature rows — including 6 the user had not yet
 reached. A first attempt using `sqrt(w×h)` produced false positives on quadrupeds
 because it conflates aspect with scale; **height only** is the correct measure.
 
@@ -132,8 +132,8 @@ Neither check should be described as covering it alone.
 | B1 | The facings actually face — north away, south toward, east in profile | the dominant defect; `ARTPIPE_FACING_COHERENCE_1` |
 | B2 | No face or eyes are visible in the north posture | measured 2026-09-15: Anooba north is a full frontal face, teeth to camera |
 | B3 | Eyes ARE visible in the south posture, **if the creature has eyes** | the conditional is required — `AA_GreenGoo` is a faceless slime and has no rear cue possible either |
-| B4 | Anatomy matches the canon library | owner on Gizka: two legs, not four |
-| B5 | The style is the shipped painterly style, not the stood-down cartoonish one | owner rejected Bolotaur and Iriaz as *"cartoonish"* despite both passing through the painterly wave |
+| B4 | Anatomy matches the canon library | the user on Gizka: two legs, not four |
+| B5 | The style is the shipped painterly style, not the stood-down cartoonish one | the user rejected Bolotaur and Iriaz as *"cartoonish"* despite both passing through the painterly wave |
 
 ⚠️ B1–B3 defeat pixel math outright. Orray's north is a clean, competent side
 profile and Anooba's north is a clean, competent frontal face — both are
@@ -152,8 +152,8 @@ why the ruleset has two tiers and cannot have one.
    This does **not** reinstate the fitted legibility gate: B5 asks *is this the
    shipped style* (true/false), never *how good is this* (a score).
 3. **It runs inside the artpipe**, gating delivery — not as an after-the-fact sweep
-   over what already shipped. His reason is the whole point: *"I don't want these
-   strange versions."* A defect that reaches his eye has already cost him the
+   over what already shipped. The user's reason is the whole point: *"I don't want these
+   strange versions."* A defect that reaches the user's eye has already cost the user the
    review.
 
 ⚠️ **The retry cap this creates, and why it is not optional.** Every check now
@@ -169,11 +169,11 @@ So delivery-gating requires, in the same change as the gate itself:
 - a **bounded retry count** per target, after which the job stops regenerating;
 - a **PARKED state** that holds the sprite plus every finding against it, rather
   than discarding or delivering it — a refusal must not silently destroy the art;
-- **the findings surfaced where he decides**, so a parked target reaches a review
+- **the findings surfaced where the user decides**, so a parked target reaches a review
   sheet with the failed facts named. A check that refuses forever with nothing
   visible is indistinguishable from a pipeline that has stopped working.
 
-🔑 Parked is not rejected. A check may be wrong; the owner is the appeal.
+🔑 Parked is not rejected. A check may be wrong; the user is the appeal.
 
 ## Consumers
 
@@ -181,5 +181,5 @@ So delivery-gating requires, in the same change as the gate itself:
   should requeue rather than deliver.
 - `ARTPIPE_FACING_COHERENCE_1` — B1–B3 are its automatic detector.
 - `PYRELANDS_CREATURE_RERENDER_1` — the 28-row sheet is the validation corpus,
-  with owner verdicts in `Transient/pyrelands_art_review/pyrelands_art_decisions.json`.
+  with the user's verdicts in `Transient/pyrelands_art_review/pyrelands_art_decisions.json`.
 - `ART_PAINTERLY_RESTORATION_1` — owns the style law B5 tests against.

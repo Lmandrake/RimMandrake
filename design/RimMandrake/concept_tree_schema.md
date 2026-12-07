@@ -21,7 +21,7 @@ reword cannot happen by accident, and a changed leaf hash voids its binding by a
 | `budget.json` | A program, from history by leaf class | Everyone | `<store>/items/<ITEM>/budget.json` |
 | `contract.v<N>.json` | Supervisor, computed from the first, second and fourth | Build, Marker | `<store>/items/<ITEM>/` |
 
-The root stays in `design/validation_walks/<tier>/<Mod>.md` `## north star`, the location he ruled. The tree cites it; it never
+The root stays in `design/validation_walks/<tier>/<Mod>.md` `## north star`, the location the user ruled. The tree cites it; it never
 copies it, so a second copy cannot drift.
 
 ## Field owners
@@ -46,7 +46,7 @@ copies it, so a second copy cannot drift.
 | `owner_part` | tree | Concept | `no`, or `yes: <what he looks at>`. A mod's first GREEN forces `yes` | R§3, C§7 |
 | hold-outs | holdouts | Setter | Nothing in the tree. 1-3 per leaf; may not reach into `waived` | R§3.3, C§7 |
 
-**Corrections this file records.** Budget: Relentless §10 said the Producer proposes it; Concept §7 decided a program sets it, as the Producer is token-blind by his ruling. Relentless §10 is corrected to match. Eight fields: Relentless §3 says a goal is accepted when every leaf has all eight **after** the Setter binds; Concept §7 says the tree alone cannot hold all eight. Both hold: door lint A (a program, Concept §5) checks the tree's six, and intake checks the merged eight.
+**Corrections this file records.** Budget: Relentless §10 said the Producer proposes it; Concept §7 decided a program sets it, as the Producer is token-blind by the user's ruling. Relentless §10 is corrected to match. Eight fields: Relentless §3 says a goal is accepted when every leaf has all eight **after** the Setter binds; Concept §7 says the tree alone cannot hold all eight. Both hold: door lint A (a program, Concept §5) checks the tree's six, and intake checks the merged eight.
 
 **Additions at build (`concept_tree.py`, 2026-11-01).** Top-level `dry_walk: true` and a waiver's `stand_in: true` mark a rehearsal: they exist only under `design/concepts/_dry_walk/`, are refused anywhere else, and `gate` refuses every dry tree. A real waiver's `ref` is `OWNER:<tsn>`, and `gate` finds its `scope` in that event's words. `concept_floor.json` carries the provisional tier list until step 5 replaces it.
 
@@ -136,7 +136,7 @@ Computed, hash-locked, one clause per bound leaf plus clauses added by a tighten
 |---|---|---|
 | Add a clause under a leaf (tighten) | Marker, escape, finding | New `contract.v<N+1>`, old PASSes on that leaf void, tree untouched |
 | Add a `preserve` leaf | Setter's unsaid sweep, tooling goals only, before lock | New tree hash, `by: setter_sweep` |
-| Edit or remove a leaf, a waiver, floor line off | His word (`--owner-said`, or the Conductor's tag) | A loosening: new tree hash, Arbiter re-signs |
+| Edit or remove a leaf, a waiver, floor line off | The user's word (`--owner-said`, or the Conductor's tag) | A loosening: new tree hash, Arbiter re-signs |
 | A new concept | The Designer, in an amendment | New tree hash, Arbiter re-signs |
 | A worker, anywhere | Nothing | Build reads; it holds no pen on any of these files |
 

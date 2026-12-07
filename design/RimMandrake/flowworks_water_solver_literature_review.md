@@ -1,4 +1,4 @@
-> Provenance: copied unchanged from the owner's Downloads (C:\Users\Mandrake\Downloads\flowworks_water_solver_literature_review.md, file dated 2026-11-12 13:58), filed 2026-11-12 by BENCH; digest in design/plans/2026-11-12-flowworks-water-solver-bakeoff.md.
+> Provenance: copied unchanged from the user's Downloads (C:\Users\Mandrake\Downloads\flowworks_water_solver_literature_review.md, file dated 2026-11-12 13:58), filed 2026-11-12 by BENCH; digest in design/plans/2026-11-12-flowworks-water-solver-bakeoff.md.
 
 # FlowWorks: CPU-Efficient Water Simulation on a Single-Valued Elevation Grid
 

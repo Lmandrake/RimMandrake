@@ -1,7 +1,7 @@
-<!-- status: live ; planning discussion, owner + Fable, opened 2026-09-06 -->
+<!-- status: live ; planning discussion, the user + Fable, opened 2026-09-06 -->
 # Map content injection — the research path
 
-**Owner's brief, 2026-09-06 (planning mode, nothing built yet).** We need to inject
+**The user's brief, 2026-09-06 (planning mode, nothing built yet).** We need to inject
 a huge amount of coherent, high-quality content into the procedurally generated
 tile maps at the moment the gravship lands. Four content classes:
 
@@ -22,7 +22,7 @@ Three questions the plan must answer:
 
 Tools on the table: procedural Python, the bridge for live injection via Lua
 (no reload to try a design), and a small amount of Claude access. Open questions
-the owner posed verbatim:
+the user posed verbatim:
 
 - *Do we really want to code this into their procedural map generation?* (Landforms
   and mutators might teach us how.)
@@ -48,7 +48,7 @@ Saved under `research/RimMandrake/inspiration/map_injection_2026-09-06/`:
 
 Links from the brief:
 
-- Google image search "rimworld map ruins" and "rimworld crater" (owner's searches, 2026-09-06)
+- Google image search "rimworld map ruins" and "rimworld crater" (the user's searches, 2026-09-06)
 - https://www.reddit.com/r/RimWorld/comments/1etvph4/for_those_who_were_curious_about_my_450/ (450-tile-wide map showcase)
 - Mods to study: Geological Landforms, Ancient Urban Ruins, Gravship Crashes, vanilla ancient dangers / ruins / landforms / tile mutators.
 
@@ -87,8 +87,8 @@ regions are finalised.
 ### B. Post-generation live injection (bridge + Python + Lua) — the current route
 Python decides, the bridge writes, the game is already running.
 - **+** Iterate in milliseconds; see the result instantly; LLM can sit in the loop; every rimbench formation already works this way.
-- **−** The player's game must run the driver: fine on the owner's machine, impossible as a shipped self-contained mod; terrain/elevation rewrites after generation fight the engine (roofs, regions, fog, thick-roof mountains); ~40 bridge setters lie (`rimworld-bridge-silent-failures`).
-- **Question for the owner:** is the runtime audience only your machine, or must this ever run without Python present?
+- **−** The player's game must run the driver: fine on the user's machine, impossible as a shipped self-contained mod; terrain/elevation rewrites after generation fight the engine (roofs, regions, fog, thick-roof mountains); ~40 bridge setters lie (`rimworld-bridge-silent-failures`).
+- **Question for the user:** is the runtime audience only your machine, or must this ever run without Python present?
 
 ### C. Hybrid — author offline, apply at mapgen (the plan file is the contract)
 Python/Lua/LLM produce PLANS (data); one C# executor applies them at mapgen, and the same executor's debug action applies them live for iteration.
@@ -183,7 +183,7 @@ Source root: `D:\Luke\dev\reference\rimworld-decompiled\`.
 
 Workshop root `C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\<id>`.
 
-**ACTIVE on the owner's full list and directly relevant:**
+**ACTIVE on the user's full list and directly relevant:**
 
 | mod | packageId | mechanism (from its def folders) | id |
 |---|---|---|---|
@@ -359,7 +359,7 @@ clean pass. All three are the "silent success" class this project already hunts.
 
 Raw dumps: `Transient/_p2.json`, `_p2b.json`, `_p2c.json`, `_p2d.json`, `_p8.json`
 through `_p8e.json`, `_p9a.json`, `_p9c.json`, `_p9d.json`, `_p12.json`, `_p12b.json`.
-This pass was interrupted mid-synthesis (owner's ctrl-Z froze/backgrounded the
+This pass was interrupted mid-synthesis (the user's ctrl-Z froze/backgrounded the
 window); the raw evidence survived in `Transient/`, only the write-up was lost.
 
 **P2 — `SpawnPrefab`/`CreatePrefab` on a live map. CONFIRMED reachable, no new
@@ -465,7 +465,7 @@ nothing; the real names need `ilprobe` on
 vanilla mutators (Archipelago, Coast, Cove, Cliff*, CoastalIsland, DryLake, Fjord,
 Lake, LakeWithIsland, Oasis, Peninsula, Valley) — the emitter must not target those
 Ids. (d) The probe file was REMOVED from the live config after the test; at
-commonness 1 it would have hijacked landforms on the owner's real world.
+commonness 1 it would have hijacked landforms on the user's real world.
 
 ## 6. Synthesis after the first research pass
 
@@ -563,7 +563,7 @@ in this pass changed that.
 
 ## 7. Questions for the owner
 
-**Owner, mid-session 2026-09-06:** *"we had assumed previously the unfavorable but
+**The user, mid-session 2026-09-06:** *"we had assumed previously the unfavorable but
 necessary 'player lands in a boring map, then clicks GO! and the map improves around
 them through Bridge'. I'd take that, even though it's clumsy."* — so the runtime
 audience is this machine, and a Python driver at runtime is acceptable. Findings say
@@ -585,10 +585,10 @@ what is even possible.
 
 ## 9. Skeptical review and the shortest path — PROPOSAL, not ruled (2026-09-06)
 
-*Asked for by the owner: "analyze this plan and skeptically review it. Find the
+*Asked for by the user: "analyze this plan and skeptically review it. Find the
 shortest path to high quality playmaps without hundreds of human hours authoring
 content." A first draft of this section proposed transplanting the 44 hand-authored
-maps as shipped content; the owner corrected it the same day: **"We really had
+maps as shipped content; the user corrected it the same day: **"We really had
 intended to make algorithms capable of generating 'maps like this' — not some kind of
 nearest neighbor metric. I think we really need that. The maps were there simply as
 training or comparator data."** This is the corrected version. The goal is a
@@ -620,7 +620,7 @@ is a decision until §8 says so.*
    **regression** (a change to the generator that pushes outputs out of that
    distribution is caught without a human looking). Without them, every tuning
    iteration is by eye — which is the hundreds of hours coming back in disguise.
-   The owner's eye stays the judge; the statistics stop it being the only
+   The user's eye stays the judge; the statistics stop it being the only
    instrument.
 5. **The biggest generative asset on the machine is not in the plan.** P14 read
    Geological Landforms as "editor-serialised node graphs, not hand-authorable."
@@ -682,18 +682,18 @@ dither, drop it.
 | **1** | **P17 — GL round-trip.** ✅ **CONFIRMED 2026-09-06 (§5.8)** — the engine generated a map from a landform file we wrote; the terrain route is the GL-graph emitter (data only) | decided: step 6 = emitter, P10 stays deferred | done | none |
 | **2** | **R1 — offline terrain-grid renderer.** `savemap.py` grid (or a generated grid) → PNG, one fixed palette (colours from the captured terrain textures, `render-offline-from-live-captures`) | the iteration loop: hundreds of looks with no game | half a day | Python |
 | **3** | **R2 — corpus statistics.** Hash-only topology features over all 44 (no def names needed, `beautiful_tilemap.md` §6a): region-size distribution, perimeter/area per region, openness, adjacency structure, chokepoint count; stratified by size and version; plus the same over 10 vanilla-generated controls | calibration targets and the regression gate; the "is this map-like" instrument that is NOT a nearest-neighbour judge | half a day | Python |
-| **4** | **G1 — macro generator v0.** Input: biome sheet ¶ + seed. Chooser picks ONE premise (landform class from the GL/vanilla vocabulary + one anchor + one history line); emits a PLAN (JSON, human-readable) and a MASK. Output route depends on P17: a GL graph if yes, a mask for P10 if no. Rendered by R1; comparator sheet of 8 generated vs the 5 arid corpus maps at the same size; owner keeps/cuts | the first "map like this," or the exact way it is not | 2-3 days | Python |
+| **4** | **G1 — macro generator v0.** Input: biome sheet ¶ + seed. Chooser picks ONE premise (landform class from the GL/vanilla vocabulary + one anchor + one history line); emits a PLAN (JSON, human-readable) and a MASK. Output route depends on P17: a GL graph if yes, a mask for P10 if no. Rendered by R1; comparator sheet of 8 generated vs the 5 arid corpus maps at the same size; the user keeps/cuts | the first "map like this," or the exact way it is not | 2-3 days | Python |
 | **5** | **G2 — micro synthesis.** Neighbourhood statistics from the corpus grids applied under the G1 mask; comparator sheet vs calibrated dither | edges and ecotones that read as authored | 1-2 days; killed if no visible gain | Python |
 | **6** | **A1 — apply at mapgen.** If P17 yes: an emitter that writes the GL graph per tile (data-only, no C#). If no: P10, the mask-stamping `TileMutatorWorker` (C#, bounded) | terrain arrives at landing without a bridge pass | 2-3 days emitter, or 1-2 days C# | Python or C# |
 | **7** | **L2/L4 via the XML-only VEF route.** One scene end-to-end: rimplace template or live build → `PrefabDef` → `TileMutatorDef` (VEF spawner) → `LandmarkDef` → quicktest landing → screenshot. The corpus's ruin placements are the COMPARATOR for where G1 puts anchors | structures and dressing on generated terrain, no new C# | half a day | none |
 | **8** | **LLM as plan author.** Same PLAN schema as G1's chooser, written from the biome sheet ¶; graded by the same comparator sheet | compositional variety without hand work | after 4 | prompt + schema |
 | **9** | **Residents, cheap version.** Shell + `lord-defend-spawn` + sleep | "inhabited" that reads as such | per scene | none new |
-| **10** | **The loop.** R1 render → comparator sheet → owner keeps/cuts → R2 regression → tune → quicktest at milestones → review save with a grid key | the grader, with the owner as judge and statistics as the second instrument | ongoing | small |
+| **10** | **The loop.** R1 render → comparator sheet → the user keeps/cuts → R2 regression → tune → quicktest at milestones → review save with a grid key | the grader, with the user as judge and statistics as the second instrument | ongoing | small |
 
 **Deferred until a need is shown:** image-in-the-loop (B1) as anything but an idea
 source; P11 scatter defs (VEF `plantDefsWithCommonality` may cover it); finishing
 Inhabited's entry points; the GO-click bridge pass (kept only as the LLM-flavour
-pass). **Dropped:** whole-map transplant and chunk-cutting-as-content (owner,
+pass). **Dropped:** whole-map transplant and chunk-cutting-as-content (the user,
 2026-09-06 — the corpus is data, not content); any nearest-neighbour scorer.
 
 ### 9.4 The problems with the generative approach, honestly
@@ -719,7 +719,7 @@ pass). **Dropped:** whole-map transplant and chunk-cutting-as-content (owner,
 5. **Statistics can be gamed by the generator you tune with them.** Region-size and
    edge-complexity distributions can match while the map is nonsense. R2 is a
    regression gate and a calibration target; it is NEVER the acceptance test. Every
-   acceptance is a comparator sheet the owner looked at.
+   acceptance is a comparator sheet the user looked at.
 6. **Confounds in the corpus** (from `beautiful_tilemap.md` §6b): three game
    versions, eight sizes. A statistic that detects "is 500²" passes while measuring
    nothing. Stratify; match controls on size.
@@ -734,7 +734,7 @@ pass). **Dropped:** whole-map transplant and chunk-cutting-as-content (owner,
 9. **The offline renderer is a prerequisite everyone skips.** Without R1 every look
    costs a quicktest. Half a day, before the generator, not after.
 10. **Time, honestly.** Steps 1-6 are two to three weeks of one agent, most of it
-    offline Python with the owner looking at sheets every few days. The payoff is
+    offline Python with the user looking at sheets every few days. The payoff is
     open-ended variety at zero per-map cost; the risk is that step 4's first sheet
     says "one strong premise" is harder than the rules make it look — and that is
     a finding worth two weeks, because it is the finding the whole plan rests on.
@@ -745,7 +745,7 @@ pass). **Dropped:** whole-map transplant and chunk-cutting-as-content (owner,
 
 ## 8. Decisions
 
-Owner, by card, 2026-09-06:
+The user, by card, 2026-09-06:
 
 1. **Mapgen-time carries as much as it can bear; the bridge pass is kept for whatever cannot go there.** The test for putting a thing in the bridge pass is quality, never convenience; a great idea is never dropped because it only works live.
 2. **`PrefabDef` is the stored unit of a structure. rimplace (Lua) is the authoring language and compiles to it.** A sidecar carries what PrefabDef lacks (roofs, pawns, posts, clears) until proven otherwise.
@@ -753,15 +753,15 @@ Owner, by card, 2026-09-06:
 4. **Three content factories stand up in the first wave: LLM-from-biome-sheet, corpus mining of the 44 saves, live-build-and-export.** Hand authoring continues but is not the plan; it does not scale.
 5. **The probes in §6.4 run before anything is built on them.** Nothing below this line is built yet.
 
-Owner, by card, 2026-09-06 (later the same day, after the §9 review):
+The user, by card, 2026-09-06 (later the same day, after the §9 review):
 
 6. **The goal is a GENERATOR, not shipped corpus content.** *"We really had intended
    to make algorithms capable of generating 'maps like this' — not some kind of
    nearest neighbor metric. The maps were there simply as training or comparator
    data."* Whole-map transplant and chunk-cutting-as-content are DROPPED.
 7. **Corpus statistics are allowed as calibration and regression, never as
-   acceptance.** The owner's eye on a comparator sheet is the only acceptance.
-9. **Two terrain routes, converging — owner, 2026-09-06, on the first comparator
+   acceptance.** The user's eye on a comparator sheet is the only acceptance.
+9. **Two terrain routes, converging — the user, 2026-09-06, on the first comparator
    sheet** (`Transient/mapgen_v0/comparator_sheet.png`: chooser sound, painted
    terrain geometric and lifeless): *"All and more. Do both, accept they differ at
    first, but then go back and improve the painter until they converge. Keep

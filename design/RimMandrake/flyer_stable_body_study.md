@@ -6,9 +6,9 @@ study's conclusions: `design/RimMandrake/flier_frame_registration_audit_2026-10-
 `design/RimMandrake/flier_authoring_architecture_2026-10-21.md`. The counts in sections 1 and 2 are the 2026-10-08
 record; the live numbers are in the plan.
 
-> Owner, 2026-10-08: *"We probably want to go back and look at all the flyers to do a similar study of how you can prompt correctly to stabilize that body for the flyers. There's a lot of flyers that we're going to need to regenerate as soon as we get the official versions looking good in the static imagery. We don't want to settle on static images that look good but cannot be converted to flyers."*
+> The user, 2026-10-08: *"We probably want to go back and look at all the flyers to do a similar study of how you can prompt correctly to stabilize that body for the flyers. There's a lot of flyers that we're going to need to regenerate as soon as we get the official versions looking good in the static imagery. We don't want to settle on static images that look good but cannot be converted to flyers."*
 
-> Owner, 2026-10-08 (construction reference): *"The Star Wars donor mod did have some excellent stable flyers.
+> The user, 2026-10-08 (construction reference): *"The Star Wars donor mod did have some excellent stable flyers.
 > They simply were extremely cartoonish, so we can't use them, but they are good to study."*
 
 ## 1. Census — MEASURED 2026-10-08
@@ -22,7 +22,7 @@ ear flaps, fins, "flight" = fleeing); the verdicts are in the script's `ADJ` tab
 **Sanity probe:** firehawk 1, firewasp 1, screecher 1, hawkbat 1, mynock 1 — each known flyer found exactly once.
 
 **72 flyers:** 64 of ours with `MaxFlightTime`, **2 that should fly and do not** (`RM_BloodropMoth` "a pale,
-near-silent flier"; `RSW_FacetMoth` "flits about in dark caverns"), 1 owner call (`RSW_Baseopsis`, a giant earwig
+near-silent flier"; `RSW_FacetMoth` "flits about in dark caverns"), 1 the user's call (`RSW_Baseopsis`, a giant earwig
 whose "wings fold like paper"), and 5 donor-only defs whose flip-book the donor serves from its AssetBundle
 (Aiwha, Brezak, Drexl, Thranta, Tibidee). 17 have a canon entry. 16 donor flyers we ported (`RSW_*`) are
 counted once, under the port.
@@ -36,7 +36,7 @@ counted once, under the port.
 | **borrowed vanilla Chicken frames** (`RM_Kirruk`) | 1 | flies as a chicken |
 
 ⇒ **Not one of the 72 has a flip-book that is both ours in style and body-locked.** Static art: 64 have live art
-in the art ledger; 36 carry an owner ruling (latest: 21 keep, 11 redo, 3 replace-donor, 1 reject), and 19 of those
+in the art ledger; 36 carry the user's ruling (latest: 21 keep, 11 redo, 3 replace-donor, 1 reject), and 19 of those
 latest rulings are dated 2026-10-08, so the statics are being settled right now.
 
 ## 2. Sample judgements — eight body plans, looked at
@@ -83,7 +83,7 @@ placeholder; `RSW_Mynock`'s adult texPath was not resolved by the sheet script) 
 | **partial** | 3 | FireHawk, Zellik, Urusai | FireHawk N is a sliver; Zellik's wings drape over the torso like a cloak; Urusai's wings stay clear of the body but the static is already a spread flight pose |
 | **not convertible** | 10 | Vrisk, Sparkleech, Dustflutter, Soorrak, Sivvern, Shyrack, Sketto, Uvak, Whisperbird, Strill | spread wings cover the torso in S/N (Sparkleech, Dustflutter, Soorrak, Shyrack, Uvak); the static is already a flight pose, so there is no grounded body (Sivvern, Whisperbird E, Sketto S/N); there is no body apart from the wing (Vrisk); no wings drawn on a flyer (Strill) |
 
-⇒ **13 of the 19 kept statics we could judge (10 no + 3 partial) looked at risk** of being what the owner described:
+⇒ **13 of the 19 kept statics we could judge (10 no + 3 partial) looked at risk** of being what the user described:
 *"static images that look good but cannot be converted to flyers."* The cut-out rebuild of 2026-10-20 then produced
 body-locked sets for Uvak, Sketto and Hawkbat, all three called not convertible here, so spread wings on a master are
 not a dead end. "Not convertible" above means "needs a cut-out annotation", not "must be redrawn folded".
@@ -115,7 +115,7 @@ every facing. All of these must hold, measured on the exported PNGs:
 | exported body equality | byte-identical | replaces the study's guessed IoU and colour-drift bounds; the Sketto pilot's section 6 acceptance, plate 100 % identical |
 | body localiser (ECC, features, parts) | LOCKED: at most 1 px and 0.5 deg; parts 1.5 px and 1 deg | `flier_frame_registration_audit_2026-10-20.md` |
 | wing motion | FLAPS | identical copies pass a body-only gate |
-| locked share (`flyer_lock.py check`, a recipe 3 frame set) | E 0.45, S 0.25, N 0.25 | Sketto pilot: donor Sketto 0.48 / 0.41 / 0.40; owner card 2026-10-09 set S/N at 0.25, back view measures 0.260 |
+| locked share (`flyer_lock.py check`, a recipe 3 frame set) | E 0.45, S 0.25, N 0.25 | Sketto pilot: donor Sketto 0.48 / 0.41 / 0.40; the user's card 2026-10-09 set S/N at 0.25, back view measures 0.260 |
 
 The identity check by eye stays: same individual in every frame, judged from stills.
 
@@ -177,12 +177,12 @@ Tiers, as first planned, are the shape of `design/RimMandrake/flyer_regen_plan.j
 
 | tier | what | item |
 |---|---|---|
-| 1 | latest ruling is redo, reject or replace-donor: gate the new static before he sees it | `FLYER_TIER_ONE_REBUILD_REDO_ROWS_FIRST` |
-| 2 | kept but not convertible or partial: a cut-out or body pass that keeps his ruled look | `FLYER_TIER_TWO_REBUILD_KEPT_NEW_WINGS` |
+| 1 | latest ruling is redo, reject or replace-donor: gate the new static before the user sees it | `FLYER_TIER_ONE_REBUILD_REDO_ROWS_FIRST` |
+| 2 | kept but not convertible or partial: a cut-out or body pass that keeps the user's ruled look | `FLYER_TIER_TWO_REBUILD_KEPT_NEW_WINGS` |
 | 3 | kept and convertible: wings only | `FLYER_TIER_THREE_REBUILD_EASY_WINGS_ONLY` |
 | 4 | the rest, gated at their biome sitting | `FLYER_TIER_FOUR_REBUILD_UNRULED_AT_SITTING` |
 
-Held sets (`FLIER_FRAMES_AUDIT_BODY_NOT_WING_EXTREMES`) stay held until the owner has seen the line overlays. Female
+Held sets (`FLIER_FRAMES_AUDIT_BODY_NOT_WING_EXTREMES`) stay held until the user has seen the line overlays. Female
 frames: *"Only if the females and males are very different looking."* Male frames serve both sexes by default.
 
 ### Tooling

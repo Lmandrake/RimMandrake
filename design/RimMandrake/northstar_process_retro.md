@@ -2,10 +2,10 @@
 
 # Northstar process retro: GimmeSomeSlack to its validated bar
 
-Item `NORTHSTAR_PROCESS_RETRO_1`, written 2026-10-31. Owner's ask, 2026-10-05: review the process, not the mod; say what
+Item `NORTHSTAR_PROCESS_RETRO_1`, written 2026-10-31. The user's ask, 2026-10-05: review the process, not the mod; say what
 worked and what did not, update the skills, and build the Python helpers that would have made it easier.
 
-**The gate.** The item waited on GimmeSomeSlack GREEN. The owner took that off by card on 2026-10-20 ("Done after one live
+**The gate.** The item waited on GimmeSomeSlack GREEN. The user took that off by card on 2026-10-20 ("Done after one live
 pass", with the GSS checklist VALIDATED, 9/9 bars). `modcheck status` today reads GSS RED at a stale hash (FAIL 1, PASS 113,
 UNMEASURED 5). That is the mod's own state and was not re-measured or changed here.
 
@@ -20,7 +20,7 @@ yields under 2 free colonists, survives only in that handoff.
 - **One functional script per mod, ending in a recorded run.** The GSS proof reached 143 PASS + 1 SKIP on 2026-10-05, and
   each later regression had a named row to fail. Nothing here suggests changing it.
 - **The hash-bound record.** A run cannot outlive the code it measured. Staleness annoyed the agents, but it was honest.
-- **Seeding bars for him to cut.** Agents drafted 17 bars from his words; the checklist now validated has 9 lines. Drafting first made his review
+- **Seeding bars for the user to cut.** Agents drafted 17 bars from the user's words; the checklist now validated has 9 lines. Drafting first made the user's review
   a cut, not a blank page.
 - **Sharing review-map code early.** `modcheck/reviewmap.py` came out of the second builder (FlowWorks) and now carries
   `save_keeper`, `sweep_pawns` and the signs, so the rule "a save is OK only if exactly one new file appeared" lives once.
@@ -57,7 +57,7 @@ yields under 2 free colonists, survives only in that handoff.
 - **Staleness on any mod-folder edit is kept.** It is the discipline, and `.hashignore` plus run manifests (`modcheck/reuse.py`)
   have since handled the false alarms.
 - **Unknown statuses still read RED; they are not refused or made OK.** FlowWorks proofs emit `INFO` and `MEASURED` today.
-  Whether those should count as OK loosens a bar, which is the owner's. Refusing would block recording a real FAIL.
+  Whether those should count as OK loosens a bar, which is the user's. Refusing would block recording a real FAIL.
 - **The blind-scan hook is unchanged.** It was right; the missing piece was a tool for a wait.
 - **`live_session.py` still refuses unless FOUNDRY holds the bridge.** Since the v3 cutover that matches who owns live proofs.
 - **The `proof_all` test-profile preflight was not added.** It is a mod-proof change in FOUNDRY's lane, and editing the proof

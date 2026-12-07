@@ -1,7 +1,7 @@
 # FlowWorks — mod definition
 
-Status: agent-drafted 2026-09-16 from the owner's bench session, then ruled heavily — **36 numbered
-rulings** are recorded below and are his; unnumbered prose is still agent draft. Rulings 1-33 are
+Status: agent-drafted 2026-09-16 from the user's bench session, then ruled heavily — **36 numbered
+rulings** are recorded below and are the user's; unnumbered prose is still agent draft. Rulings 1-33 are
 2026-09-16; **34-36 are 2026-09-17** and each one DELETES art rather than adding it.
 
 **The mod is named `FlowWorks`** (ruling 20): `RimMandrake: FlowWorks`, packageId
@@ -26,7 +26,7 @@ Liquid Logistics` and are **not** this mod's to build." Ruling 20 contradicts th
 document by naming pumps and tanks as FlowWorks' own, and `LIQUID_LOGISTICS_MOD_1` was superseded
 2026-09-16 — that mod will never ship. The ruling wins.
 
-Framework pillar 2 — *pulsed spread only, no per-tick fluid sim, ever* — is an owner ruling, and
+Framework pillar 2 — *pulsed spread only, no per-tick fluid sim, ever* — is the user's ruling, and
 everything below stays inside it.
 
 **The pit's visual/art direction lives in the pit item, not a separate spec:**
@@ -53,17 +53,17 @@ irrigation, industry and terraforming riding the same engine.
    Defense is the spine: viscosity, ignition and escape times are the numbers tuned until they
    feel right. Terraforming is allowed to be rough.
 2. **Refill.** A limited source refills slowly from rain, season, and ground liquids oozing in.
-   His words: *"Less punishing but it can take quite a while to fill up from a very small natural
+   The user's words: *"Less punishing but it can take quite a while to fill up from a very small natural
    source."*
 3. **Acquisition — all four routes are real.** You can produce a liquid; you can drill it, on the
    right maps, with custom buildings — *"but that's part of Many Waters please add"*; you can pump
    it in from tanks or other areas; and you can find lakes, ponds, seeps, rivers and oceans.
 4. **Scarcity is stock, not rate.** A full reversal of the 2026-09-13 line: every source carries a
    real volume, "limitless" means a stock large enough that it never matters, and conservation of
-   mass is true everywhere. He accepted the stated costs — a map-edge source needs an arbitrarily
+   mass is true everywhere. The user accepted the stated costs — a map-edge source needs an arbitrarily
    huge number, and this invites *"can I drain the ocean?"* (answered in §5).
 
-Rulings 2 and 3 carry his verbatim words; 1 and 4 are recorded in summary form — if exact wording
+Rulings 2 and 3 carry the user's verbatim words; 1 and 4 are recorded in summary form — if exact wording
 matters later, take it from the session record, not from here.
 
 ## 3. The player loop, defense spine
@@ -104,7 +104,7 @@ against the current source, not the previous pass's prose.)*
 | Mechanic | State | Detail |
 |---|---|---|
 | Dig-canal designation, work giver, job | **BUILT** | `Designator_DigCanal` / `WorkGiver_DigCanal` / `JobDriver_DigCanal` carve `RM_Channel_Empty` into diggable soil; refuse edifices, water, existing channel, non-soil |
-| A source is a terrain cell, not a building | **BUILT** | Ruling 24 (owner, 2026-09-16) deleted `CompFluidReservoir` and its `Notify_CanalCellOpened` priming entirely (confirmed: zero remaining references outside deletion comments). A source is now a SUPERDEEP cell at `F = D`; `RM_MapComponent_Excavation`'s own pulse moves its liquid, no "priming" step exists or is needed |
+| A source is a terrain cell, not a building | **BUILT** | Ruling 24 (the user, 2026-09-16) deleted `CompFluidReservoir` and its `Notify_CanalCellOpened` priming entirely (confirmed: zero remaining references outside deletion comments). A source is now a SUPERDEEP cell at `F = D`; `RM_MapComponent_Excavation`'s own pulse moves its liquid, no "priming" step exists or is needed |
 | Recurring release cadence | **BUILT — the stock model ruling 4 asked for** | The old drip/re-flood `CompTickRare` fields (`dripVolume`, `reFloodVolume`, etc.) are gone with the comp that owned them. `RM_MapComponent_Excavation`'s pulse (`pulseIntervalTicks`, `flowPerPulse`, both Mod Settings) plus `RM_LiquidStock`'s debit-at-pulse-boundary stock (§5) replace it — a rate that **can** run dry |
 | Recoverable release | **BUILT** | `Flood_FlowWorks : Thing` (reimplemented over Core `Map.tempTerrain`/`TerrainGrid.SetTempTerrain`, DLC-free per `FLOWWORKS_BUILD_PROGRAM_1` Phase 3 — no longer a `RimWorld.Flood` subclass) lays fluid on temporary terrain and queues its removal; a release is destructive while it stands but recoverable |
 | Flow speed per liquid | **PARTIAL** | `FluidDef.ticksPerTile` is real and drives the rate; viscosity as a named concept with bands is still UNBUILT — no `viscosityClass` field exists on `FluidDef.cs` |
@@ -116,7 +116,7 @@ against the current source, not the previous pass's prose.)*
 | Parent body recedes in proportion | **BUILT** | `RM_LiquidStock` recession, LEGACY (gated `recessionEnabled`, used only while `pondDepthEnabled` is off; the level-surface solver replaces it): fewest same-liquid neighbours first, tie-broken by centroid distance then a deterministic per-cell hash; refill restores in reverse order |
 | Filled vs unfilled movement cost | **BUILT** | The dry ladder is differentiated (`pathCost` 30/45/80 on `RM_Channel_Empty/Mid/Deep`, 300 on `Superdeep`), and fill tiers vary too — water `Half` 42, `Brim`/`Superdeep` 300 (`Trace` inherits); tar `Trace` 100, `Half` 200, `Brim`/`Superdeep` 300. Not the flat `pathCost` 6 a stale reading once claimed |
 | Ignition, long burn, fire reaching the source | **BUILT OFFLINE 2026-10-05 (`RM_LiquidFire`, Phase 6), no live proof yet; the row below describes the superseded spike** | `LiquidIgnitionMapComponent` (`LIQUID_TYPES_SPIKES_1`) triggers only on an adjacent existing `Fire` Thing, then calls `FireUtility.TryStartFireIn` — vanilla's own entry point, which then rides vanilla's own `TrySpread`. Gated off by default (`liquidIgnitionEnabled = false`) and never ticked in a live game. The premise once flagged UNVERIFIED is now confirmed via RimSage against `RimWorld/FireUtility.cs:40-58,230-241` and `RimWorld/Fire.cs:242-280`: both read `TerrainDef.GetStatValueAbstract(StatDefOf.Flammability)` directly, with **no trigger of their own** — so a fluid terrain shipping `Flammability > 0` would auto-ignite on vanilla's own schedule with no thermal/electrical cause, violating the hard ban. That is exactly why fluid terrain must ship `Flammability ≈ 0` and the trigger lives in this component instead. "Burns for a very long time" and "lights its source" remain unbuilt |
-| Slime near-uncrossable, slow to escape | **BUILT OFFLINE 2026-10-16 (`SLIME_CROSSING_BUILD_SLIPPERY_SLOPE`), no live proof yet** | `RM_SlimeSlip` (FlowWorks, not GelatinousSlime): a pawn walking through a dug cell whose fluid has `FluidDef.slipperiness` > 0 (the four slimes ship 1) slips about once in three seconds at brim, each slip a stun with a "Slipped in the …" text; a slip on the climb out slides it back to the start of the step (×2 as often). Slime fill `pathCost` 200/300/450/450 so routes avoid it. Natural slime ground slips too (owner, 2026-10-16: *"Natural slime should also be slippery."*): `RM_SlipperyTerrain` on the 16 wet natural slime terrains (`Patches/Canals/RM_SlipperySlimeGround.xml`; hardened slime, slime grass and slime stone left out), no climb-out slide there; natural pools walk at 200 shallow / 450 deep. Mod Settings `slimeSlipEnabled` + three tuning numbers; math in `RM_SlimeMath` (SlimeChecks selftest); first script chain `slime_slip` in `northstar/extensions.py`; review map station 12 |
+| Slime near-uncrossable, slow to escape | **BUILT OFFLINE 2026-10-16 (`SLIME_CROSSING_BUILD_SLIPPERY_SLOPE`), no live proof yet** | `RM_SlimeSlip` (FlowWorks, not GelatinousSlime): a pawn walking through a dug cell whose fluid has `FluidDef.slipperiness` > 0 (the four slimes ship 1) slips about once in three seconds at brim, each slip a stun with a "Slipped in the …" text; a slip on the climb out slides it back to the start of the step (×2 as often). Slime fill `pathCost` 200/300/450/450 so routes avoid it. Natural slime ground slips too (the user, 2026-10-16: *"Natural slime should also be slippery."*): `RM_SlipperyTerrain` on the 16 wet natural slime terrains (`Patches/Canals/RM_SlipperySlimeGround.xml`; hardened slime, slime grass and slime stone left out), no climb-out slide there; natural pools walk at 200 shallow / 450 deep. Mod Settings `slimeSlipEnabled` + three tuning numbers; math in `RM_SlimeMath` (SlimeChecks selftest); first script chain `slime_slip` in `northstar/extensions.py`; review map station 12 |
 | Irrigation — plants near a filled canal act watered | **UNBUILT here, but SOLVED next door** | No effect of any kind in FlowWorks — but `CrackedLands` already ships the whole mechanism and it is copyable nearly verbatim. §11 |
 | Liquid roster | **PARTIAL** | Two `FluidDef`s now: `RM_Fluid_Water`, `RM_Fluid_Tar`. `RM_FluidSpring_Test` no longer exists — ruling 24 removed the source-as-building concept it was testing |
 | Mod Settings | **BUILT** | `RimMandrakeFlowWorksMod.cs` carries 22 public settings fields (MEASURED), roughly one per mechanic per the 2026-09-12 rule — not the three (`canalFlowEnabled`, `flowRateMultiplier`, `floodVolumeMultiplier`) a stale reading once named, and the drip/re-flood fields it also named are gone with `CompFluidReservoir` |
@@ -163,7 +163,7 @@ cells: fewest same-liquid neighbours first, tie-broken by greatest distance from
 by a deterministic per-cell hash so the order survives a save. That thins the body from the outside
 in and never fragments it; refill restores in reverse order. **A real problem here:** a *natural*
 lake cell is not temporary terrain, so `RemoveTempTerrain` cannot dry it — receding a natural body
-needs a direct write to a dry terrain (name TBD, per suite), irreversible unless the owner records
+needs a direct write to a dry terrain (name TBD, per suite), irreversible unless the user records
 the original terrain per cell and restores it on refill. Do that recording; a receding pond must not
 permanently launder the map's terrain.
 
@@ -172,7 +172,7 @@ what it consumes, a pump debits via §8.
 
 ### Filling a canal back in — displacement, and the one place liquid is destroyed
 
-**Owner, 2026-09-16:** *"There should also be a way to 'fill in' a canal that displaces liquid BACK.
+**The user, 2026-09-16:** *"There should also be a way to 'fill in' a canal that displaces liquid BACK.
 It does not destroy liquid if there's a place for it to go, but if it would 'overflow' it is
 destroyed."*
 
@@ -192,7 +192,7 @@ stated exception rather than an aspiration with silent leaks, and the exception 
 causes and can see. It also gives the defense loop a *reversible* move: a canal is no longer a
 one-way commitment of the source's stock — fill it back in before a raid that never came and you
 get most of your liquid back. That directly softens the "liquid spent is liquid gone" tension of
-loop step 3, which is a balance consequence worth him knowing about.
+loop step 3, which is a balance consequence worth the user knowing about.
 
 **Consequences — BUILT** (`CANAL_FILL_IN_DISPLACEMENT_1`). `Designator_FillInCanal` /
 `RM_FillInCanalJob` / `WorkGiver_FillInCanal` mirror the dig chain; `RM_MapComponent_Excavation.FillIn`
@@ -207,7 +207,7 @@ become silent just because the feature did.
 🔴 **The channel is served before the body, and that is load-bearing, not a preference.** A single
 mixed breadth-first walk lets a pond one cell away swallow the whole displacement while the canal
 beyond it stays exactly as it was: mass conserved, and consequence 3 above — the visible one, the one
-the owner named — gone.
+the user named — gone.
 
 ⚠️ Filling in must also restore the *original* terrain, not leave generic soil. The channel already
 knows how to give the floor back on drain (`SetTempTerrain` + `QueueRemoveTerrain`); a fill-in is the
@@ -287,9 +287,9 @@ what went, because each was previously called load-bearing here:
   halves of the mod. §5's note that "no depletion-indicating graphic exists in ANY mod in this repo"
   described a gap that no longer needs filling.
 - **Limited vs limitless indicator** — cut by ruling 35 as art (no glyph, no overlay). **Narrowed 2026-10-17:** a
-  limitless body (sea, edge river) carries a "never runs dry" mark in the depth readout (owner, 2026-10-17: *"Any natural body of water that is supposed to be 'clearly limitless' should be so marked, so players aren't shocked."*); a limited body shows nothing.
+  limitless body (sea, edge river) carries a "never runs dry" mark in the depth readout (the user, 2026-10-17: *"Any natural body of water that is supposed to be 'clearly limitless' should be so marked, so players aren't shocked."*); a limited body shows nothing.
 - **Irrigated soil** — cut by ruling 36. This list used to say "the whole irrigation motivation rests
-  on this one visual"; he ruled the yield is enough, so the ring is not drawn.
+  on this one visual"; the user ruled the yield is enough, so the ring is not drawn.
 
 ⚠️ **Source buildings** (spring and seep) also leave this list — ruling 24 already deleted the source
 *as a building*, and ruling 34 finishes it. The drill head remains ManyWaters' (ruling 3) and the pump
@@ -303,13 +303,13 @@ footprint. Liquid Logistics' hardware never writes terrain and never edits stock
 
 - `TryDebit(IntVec3 cellInBody, float fillUnits) → float actuallyTaken` — a pump calls this once per
   pulse. Less than requested is the pump's signal to stall; a limitless body always returns the full
-  request. Recession, if any, is done by the owner, not the caller.
+  request. Recession, if any, is done by the user, not the caller.
 - `TryCredit(IntVec3 cellInBody, float fillUnits) → float actuallyAccepted` — pumping *in*
   (ruling 3), clamped at `bodyCapacity`, so a tank can top a pond up.
 - `StockAt(IntVec3) → float?` and `IsLimitless(IntVec3) → bool` — read-only, for tooltips, gizmos and
   AI. `null` means the cell belongs to no known body.
 
-Tank capacity is in fill-units, so `5 * fluid.volumePerTile` is one tank per the owner's equivalence
+Tank capacity is in fill-units, so `5 * fluid.volumePerTile` is one tank per the user's equivalence
 and no pump ever needs a per-liquid conversion.
 
 **Liquid properties are declared in the core registry, never here.** `LiquidDef` carries
@@ -377,7 +377,7 @@ than inventing a parallel one. What Pits already established:
 - **The dug-obstacle cost convention lives on a BUILDING, not a terrain**: all three Pits ThingDefs
   use `passability` Standable with `pathCost` **30** (`Pit_OpenPits.xml:39-41`,
   `Pit_DigSites.xml:35-37`, `Pit_Cell.xml:64-66`). `RM_Channel_Empty` is a *terrain* at `pathCost`
-  **6** (`FlowWorks_Terrain.xml:16`). 🔑 So his line "an unfilled pit slows movement as per other
+  **6** (`FlowWorks_Terrain.xml:16`). 🔑 So the user's line "an unfilled pit slows movement as per other
   established dug barriers" is **not true today** — a dry channel costs a fifth of what a dug pit
   costs. Matching the established feel means raising the channel's cost toward 30 or moving the
   obstacle onto a building. Naming it because it is a one-line change that makes the dry-trench step
@@ -391,7 +391,7 @@ than inventing a parallel one. What Pits already established:
 - **"Cannot climb out at all" is already a solved case**: `CompPitFitting`'s `Water` fitting sets
   `BlocksEscape`, documented in `PitFittingType.cs:16` as "no climbing out at all", and
   `Building_PitCell.EscapeBlocked` does the same for a closed gate. Both disable the roll entirely.
-  That is the exact precedent for his slime phrasing, already written and already tested.
+  That is the exact precedent for the user's slime phrasing, already written and already tested.
 - **Slow-terrain analogues exist to match**: `RM_Slime_Liquid` at `pathCost` 25
   (`GelatinousSlime/Defs/TerrainDefs/SlimeTerrain.xml:117-136`, whose own description says "wading it
   is like wading warm syrup") and `RM_OozeDeep` at `pathCost` 200
@@ -455,7 +455,7 @@ with no Thing present. That is suggestive and it is **not evidence**; nobody has
 
 🔑 **But the design decision does not wait on it**, and this is the useful finding: vanilla `Fire`
 self-extinguishes once local fuel is gone. So even if terrain flammability works exactly as
-`About.xml` hopes, it buys only *catching* fire. Neither of his two actual requirements —
+`About.xml` hopes, it buys only *catching* fire. Neither of the user's two actual requirements —
 **"burn for a very long time"** and **"they will also light their source"** — can come from vanilla
 `Fire` behaviour, because both require something that knows the shape of the liquid over time. That is
 the channel owner of §6 option B.
@@ -496,7 +496,7 @@ natural quantisation, since a depth step is a volume (1,000 L a notch).
 continuum rather than a depth one, but the shape — several terrains, one substance, one gradient — is
 already established here and worth matching.
 
-✅ **DONE — `TAR_VISCOUS_SURFACE_ART_1`.** Owner, 2026-09-16: *"Agreed that Tar needs the viscosity
+✅ **DONE — `TAR_VISCOUS_SURFACE_ART_1`.** The user, 2026-09-16: *"Agreed that Tar needs the viscosity
 most of all."* Tar was the top art priority of this mod: the defense spine's signature liquid (a
 burning tar moat) and the liquid *least* served by tinted water — water tinted black still ripples
 like water, which reads as an oil slick rather than as something a raider wades through.
@@ -512,7 +512,7 @@ water — it rippled like water and read like water — which failed the spirit 
 `AB_SlimeRamp` for its slime rows under `MayRequire="sarg.alphabiomes"`. Propane remains unadopted —
 Alpha Biomes does ship a real `AB_PropaneLake` TerrainDef (`ParentName="WaterDeepBase"`, same
 non-`temporary` shape as `AB_Tar`), so the same conditional-retexture pattern should carry it, but
-that adoption is separate, still-open work; this item was tar only, per the owner's "Tar first."
+that adoption is separate, still-open work; this item was tar only, per the user's "Tar first."
 
 **So the authoring list shrinks to two things nothing can be adopted for** *(was four; rulings 34 and
 36 removed two on 2026-09-17)*:
@@ -548,11 +548,11 @@ Supersedes §13's framing of this as an open question, and answers open question
 **6. A canal draining on its own RETURNS its volume to the source.** Symmetry with fill-in
 displacement. Conservation of mass is therefore near-total, with **exactly one exception in the whole
 design**: overflow when displaced liquid has nowhere to go (§5). Answers the open half of question 3.
-⚠️ Consequence he accepted: this removes most of the cost of a mistake, so "bank the source until a
+⚠️ Consequence the user accepted: this removes most of the cost of a mistake, so "bank the source until a
 raid is inbound" is a weaker decision than it was under a lossy model. If the defense loop later feels
 slack, this is the line to revisit first — not the budget.
 
-**7. Burning consumes the liquid, but VERY slowly — with numbers.** His words:
+**7. Burning consumes the liquid, but VERY slowly — with numbers.** The user's words:
 
 > *"Yes, but VERY slowly. Going down 1 'fullness' level of the canal should take a day, and thus for
 > sources going down 1 level should take 5 days (5:1 density argument again). Thus, for a small burning
@@ -560,7 +560,7 @@ slack, this is the line to revisit first — not the budget.
 > indefinitely filling, because the source is replenishing. A natural source connected off-screen can
 > effectively burn forever (a very very long time, as we ruled before... some large number)."*
 
-That quote is history (the owner's words of 2026-09-16). The rule now, per
+That quote is history (the user's words of 2026-09-16). The rule now, per
 `flowworks_unified_depth_2026-10-17.md` §5.6: **one rate per burning square, 0.5 m a day** (D3: defaulted, veto-able), so:
 
 - a burning canal or pond square loses **0.5 m (one notch, 1,000 L) a day** while alight;
@@ -573,9 +573,9 @@ That quote is history (the owner's words of 2026-09-16). The rule now, per
 load-bearing for ruling 7 — a change to the tier count changes burn duration. Say so in the settings
 screen rather than letting a slider move two things silently.
 
-⚠️ One open implementation point: he said a limitless source is *"some large number"*, while §5
+⚠️ One open implementation point: the user said a limitless source is *"some large number"*, while §5
 recommends a sentinel flag instead. Both give identical play; the flag avoids serialising and
-rendering a magic number. Treated as an implementation detail unless he wants the literal.
+rendering a magic number. Treated as an implementation detail unless the user wants the literal.
 
 ## 15. Rulings — owner, 2026-09-16, third sitting: this mod is the engine
 
@@ -594,7 +594,7 @@ Immediate consequence already filed as `CANYON_FLOOD_ERASES_CANALS_1`: today a c
 permanent `SetTerrain` destroys a dug canal and returns it as `SoilRich`. Two owners for one cell is
 the bug the single engine removes.
 
-**9. Sinks.** His words: *"I suppose we should add Sinks too at the edge of the map that simply
+**9. Sinks.** The user's words: *"I suppose we should add Sinks too at the edge of the map that simply
 provide drainage from empty canals."* A sink is a map-edge drain: liquid entering it leaves the map.
 
 🔑 **A sink is the exact inverse of a limitless source, and that symmetry keeps conservation honest.**
@@ -611,7 +611,7 @@ a sink (fast, liquid leaves the map). Ruled 2026-09-16 (sixth sitting, ruling 28
 band, not a built structure** — any excavated cell near the map edge drains off-map; nothing to
 construct.
 
-**10. This mod needs a new name.** He ruled it, this date: *"clearly the Canals mod needs a better
+**10. This mod needs a new name.** The user ruled it, this date: *"clearly the Canals mod needs a better
 name now that it's a full liquid engine."* "FlowWorks" now names one driver of a mod that owns
 sources, sinks, occupancy, fill tiers, surface flooding and canals.
 
@@ -640,7 +640,7 @@ All of it. Universal containers, flexible tubing, pumps, surface transient flow,
 sinks."* One shipped mod owns the whole liquid domain: the occupancy engine, the liquid roster, the
 hardware, and every driver.
 
-He answered the release-cadence objection directly — *"I understand your argument about constant
+The user answered the release-cadence objection directly — *"I understand your argument about constant
 updates. I don't think that's actually going to happen. We're going to include a big set of options.
 Others can extend later via our framework."* So the roster is authored broadly ONCE rather than
 accreting, and third parties extend through the registry instead of us shipping rows forever.
@@ -651,7 +651,7 @@ universal pump and per-net adapters are Fluidity's. §8's "interface other mods 
 an *internal* boundary rather than a cross-mod contract; keep the boundary anyway, because it is what
 stops the hardware reaching into the stock bookkeeping directly.
 
-🔑 **The one objection he did NOT overrule, restated honestly because it is now his to manage.**
+🔑 **The one objection the user did NOT overrule, restated honestly because it is now the user's to manage.**
 Many Waters' slime rows tint **Alpha Biomes'** `AB_SlimeRamp` under `MayRequire="sarg.alphabiomes"`
 and its bottle art tints **Dubs Bad Hygiene's** texture. Absorbed, those become Fluidity's own soft
 dependencies. This is *manageable and not fatal* — `MayRequire` degrades gracefully by design, which
@@ -717,21 +717,21 @@ able to 'flap between' because it can't be reduced, it's limitless once and for 
 never re-evaluated — which removes the hysteresis problem the size floor would otherwise create, with
 no tuning and no flicker.
 
-⚠️ **Shown only on the limitless side.** Ruling 35 (2026-09-17) cut the indicator; on 2026-10-17 he narrowed it
-(owner, 2026-10-17: *"Any natural body of water that is supposed to be 'clearly limitless' should be so marked, so players aren't shocked."*): a limitless body carries a "never runs dry" mark in the depth readout
+⚠️ **Shown only on the limitless side.** Ruling 35 (2026-09-17) cut the indicator; on 2026-10-17 the user narrowed it
+(the user, 2026-10-17: *"Any natural body of water that is supposed to be 'clearly limitless' should be so marked, so players aren't shocked."*): a limitless body carries a "never runs dry" mark in the depth readout
 (`DEPTH_READOUT_BUILD_TWO_NUMBERS_NOT_ONE`); a limited body shows nothing, and there is still no glyph or overlay art.
 
-**17. A dry channel slows heavily — `pathCost` 30, matching Pits.** Makes his own line about "other
+**17. A dry channel slows heavily — `pathCost` 30, matching Pits.** Makes the user's own line about "other
 established dug barriers" true for the first time; today's flat 6 is a fifth of a dug pit. Raiders
 still path through and pay, so a dry trench shapes an approach rather than denying it.
 
 ## 18. Filling in natural water — advice he asked for (2026-09-16)
 
-His observation: the rules now let a player fill in naturally occurring shallow water, and *"that
+The user's observation: the rules now let a player fill in naturally occurring shallow water, and *"that
 doesn't bug me at all… I had assumed it morphs into whatever terrain is most abundantly beside it.
 Your advice is welcome here."*
 
-**His instinct is right, and it needs two guards plus one addition.**
+**The user's instinct is right, and it needs two guards plus one addition.**
 
 1. 🔴 **Ignore water when computing "most abundant neighbour."** A shoreline cell's most abundant
    neighbour is usually *more water*, so the naive rule fills water in with water and does nothing.
@@ -745,7 +745,7 @@ Your advice is welcome here."*
 3. **Make the dried result FERTILE — `SoilRich`, not `Soil`.** Reclaimed lakebed is the best farmland
    there is, and this is already the repo's own idiom: `CrackedLands.RecedeFlood()` converts flood
    cells to `SoilRich` under the comment *"death, then soil"*. Following it makes filling in shallow
-   water a genuine **farming** strategy on a desert world, which serves irrigation — his second-ranked
+   water a genuine **farming** strategy on a desert world, which serves irrigation — the user's second-ranked
    motivation — without a single new mechanic.
 
 **Two consequences worth stating, both benign:**
@@ -761,7 +761,7 @@ Your advice is welcome here."*
 
 ## 19. Canals and Pits — they compose, they do not merge
 
-He raised it 2026-09-16: *"It's worth thinking about how canals interact with Pits too."* The answer
+The user raised it 2026-09-16: *"It's worth thinking about how canals interact with Pits too."* The answer
 falls out of ruling 14's principle, and it removes work rather than adding it.
 
 **Pits already contains a liquid feature.** `CompPitFitting` ships a **`Water` fitting** whose
@@ -781,7 +781,7 @@ Three consequences, each of which deletes planned work:
    never needed: capture is Pits' despawn-into-`innerContainer`, which is built, tested and asserted by
    its own validator (`expect_pawn_despawned`). The slime line of §10's "needs its own mechanism" list
    is struck.
-2. **Fluidity does not need its own escape clock.** `PitEscapeUtility` already has the shape his slime
+2. **Fluidity does not need its own escape clock.** `PitEscapeUtility` already has the shape the user's slime
    prose asks for — a struggle interval, a chance from body size against depth tier, health and
    manipulation, and a hard `BlocksEscape` override. Slime supplies the *property*; the pit runs the
    clock.
@@ -817,7 +817,7 @@ sitting unbuilt to an engine that is about to exist.
 
 ## 20. Ruling 18 — Pits IS Canals: depth is the primitive (owner, 2026-09-16)
 
-He overruled §19's composition model, with a better argument than the one it replaced:
+The user overruled §19's composition model, with a better argument than the one it replaced:
 
 > *"I think Pit is indeed precisely the same thing as Canals and it's all one thing. It's effectively
 > the only 'z level' we bring into the terrain, and that's fundamental to how fluid flows... so yes it's
@@ -858,7 +858,7 @@ is a deep excavation with a gate. Capture is not a mod boundary, it is a **thres
 trench taxes a crossing, a deep one takes the pawn — so it is a continuum rather than two mods'
 behaviours meeting awkwardly.
 
-**A mechanic he named in passing and should not be lost:** *"they can be used to trap people, dump
+**A mechanic the user named in passing and should not be lost:** *"they can be used to trap people, dump
 liquid on them."* Liquid poured into an **occupied** excavation acts on the occupant — water drowns,
 acid burns, tar plus fire is the grimmest thing in the mod. That is a new interaction, not a
 restatement, and it is the strongest single expression of the defense spine.
@@ -866,8 +866,8 @@ restatement, and it is the strongest single expression of the defense spine.
 ⚠️ **Two operational cautions, neither an objection.**
 
 1. **The validation unit grows.** modcheck's unit is one whole mod and the north star is per mod
-   (owner, 2026-09-15). Pits' checklist is 11 must-show lines and Fluidity's is 13; merged, one
-   checklist covers excavation, liquids, hardware, rows, capture and fire. His accepted mitigation —
+   (the user, 2026-09-15). Pits' checklist is 11 must-show lines and Fluidity's is 13; merged, one
+   checklist covers excavation, liquids, hardware, rows, capture and fire. The user's accepted mitigation —
    grouping every line under its mechanic — still holds, but validating Fluidity will be a longer
    sitting than either mod alone, and it will sit at **REFUSED** for a long time because most lines
    will have no component claiming them. That is the system working, and it should be expected rather
@@ -882,12 +882,12 @@ restatement, and it is the strongest single expression of the defense spine.
 
 ## 21. Ruling 19 + the scope discipline — four depths (in metres), and how to get terraces without a Z-system
 
-**Ruling 19 (owner, 2026-09-16).** Four depths: **shallow 0.5 m, mid 1 m, deep 1.5 m, SUPERDEEP (the pit) 2 m** (metres per `flowworks_unified_depth_2026-10-17.md`; since 2026-10-17 colonists may dig deeper, to 8 m by default, and what traps is the step to the neighbour, per `flowworks_one_rebuild_plan_2026-10-17.md`) — all read as "how
+**Ruling 19 (the user, 2026-09-16).** Four depths: **shallow 0.5 m, mid 1 m, deep 1.5 m, SUPERDEEP (the pit) 2 m** (metres per `flowworks_unified_depth_2026-10-17.md`; since 2026-10-17 colonists may dig deeper, to 8 m by default, and what traps is the step to the neighbour, per `flowworks_one_rebuild_plan_2026-10-17.md`) — all read as "how
 far below the surface are they?". The player may terrace terrain and fill the terraces with liquids at
 varying depths. Terraces can act as pits for capture. **SUPERDEEP is the trapping level.** **A natural
 square's depth is its own floor**: 1 m or 2 m at the shore, deeper out in a lake. **Ladders** can be built to climb up and down walls.
 
-He then asked to be challenged: *"How can we capture a lot of great ideas here and gameplay without
+The user then asked to be challenged: *"How can we capture a lot of great ideas here and gameplay without
 inventing a whole z surface and physical fluid flow?"* This section is that answer.
 
 ### LAW 1 — We dig down. We never build up.
@@ -906,7 +906,7 @@ berm?" is a Z-system in disguise. The answer is a wall, or nothing.
 
 ### LAW 2 — Depth affects MOVEMENT, LIQUID and COVER. It never affects sight or height advantage.
 
-Owner, 2026-10-18 (replacing the old "never shooting" wording): *"This updates/replaces the old ruling that digging
+The user, 2026-10-18 (replacing the old "never shooting" wording): *"This updates/replaces the old ruling that digging
 does not change shooting. That is no longer true and needs replacing."* A pawn in a dug hole (wet or dry) takes cover
 from its walls, read from the 8 squares round it exactly like sandbags — no height model
 (`design/RimMandrake/canal_cover_design_2026-10-17.md`). A height advantage or line-of-sight change would still mean
@@ -918,7 +918,7 @@ different heights, and pressure/siphons. Every one is defensible in isolation an
 each one alone converts this into a different project.
 
 **The one sanctioned two-height cell:** pawns (only pawns) may walk under a **suspension bridge** whose floor is at
-least 2 m below its deck (owner, 2026-10-18: *"only for these new bridges uniquely, NOT actual tunnels."*;
+least 2 m below its deck (the user, 2026-10-18: *"only for these new bridges uniquely, NOT actual tunnels."*;
 `design/RimMandrake/suspension_bridge_construction_design_2026-10-18.md` §1.4). No roof, dug passage or other building
 ever grants it.
 
@@ -932,7 +932,7 @@ At each pulse (never per tick — pillar 2), for each connected body of water (p
 
 Water is not stored per square and does not move in whole 0.5 m notches. The notch is only the dig step and the
 picture-band step. No pressure, no velocity, no simulation. Full design: `design/RimMandrake/flowworks_level_surface_2026-10-17.md`. It still produces every
-behaviour he asked for:
+behaviour the user asked for:
 
 - **Terraces fill bottom-up.** The deep terrace fills before the shallow one, exactly as water does.
 - **A breach into a deeper cell drains the shallower one** — liquid seeks the low point for free.
@@ -951,7 +951,7 @@ shallower channel dug at its edge, and the water floods in until both are level.
 If a source is "a SUPERDEEP cell, full, replenished," then `CompFluidReservoir` and
 `RM_FluidSpring_Test` can disappear as concepts. A lake is not a building with a comp — it is deep
 full terrain. Limitless (ruling 16) is then "fed from off-map"; limited is "fed by rain, season and
-seepage" (ruling 2). Recommended, and flagged as an agent proposal rather than his ruling, because it
+seepage" (ruling 2). Recommended, and flagged as an agent proposal rather than the user's ruling, because it
 deletes two shipped concepts.
 
 ### Ladders — the whole vertical-movement system is one boolean
@@ -974,10 +974,10 @@ already is, so the two unify.
 
 1. **Terrace farming.** Shallow terraces that hold water, on a desert world, with the reclaim rule
    already making lakebed `SoilRich` (§18). Rice-paddy terracing becomes a player-authored form that
-   looks spectacular and needed no new mechanic. It also gives irrigation — his second-ranked
+   looks spectacular and needed no new mechanic. It also gives irrigation — the user's second-ranked
    motivation — something to *build* rather than merely benefit from.
 2. **The flood pipeline as a weapon.** Dig SUPERDEEP, let a raider fall in, *then* flood it. Depth
-   turns his "dump liquid on them" into a sequence with a decision at each step, and it is the
+   turns the user's "dump liquid on them" into a sequence with a decision at each step, and it is the
    strongest expression of the defense spine in the design.
 3. **Reading depth for free.** A filled cell shows its depth through vanilla's own shallow /
    chest-deep / deep ramp art (§13). A dry cell needs one inner-shadow edge treatment. Four depths ×
@@ -985,7 +985,7 @@ already is, so the two unify.
 
 ## 22. Rulings 20-22 (owner, 2026-09-16): FlowWorks, farming, and the pit shooting restriction
 
-**20. The name is `FlowWorks`.** His proposal, and it beats my `Liquid Flow` suggestion — recorded as
+**20. The name is `FlowWorks`.** The user's proposal, and it beats my `Liquid Flow` suggestion — recorded as
 the choice, superseding §15's recommendation. Why it is better: **"Works" carries the *built* half of
 the mod** — canals, terraces, ladders, sluice gates, pumps, tanks — which "Flow" alone misses entirely,
 and which is now half the design after ruling 19 made excavation the primitive. It reads as flow +
@@ -1024,10 +1024,10 @@ in a SUPERDEEP cell that is then flooded is in serious trouble, and with a flamm
 > outside should only be able to shoot into the pit from the edge as well. But that's the only
 > mechanic."*
 
-🔑 **Why this needs no height model.** He asked for a **restriction**, never a bonus — no height
+🔑 **Why this needs no height model.** The user asked for a **restriction**, never a bonus — no height
 advantage, no cover modifier, no accuracy change. That distinction is the whole cost difference: a
 restriction is one boolean gate on an existing check, while a bonus reaches into hit chance, cover
-math, AI target selection and player expectation. He picked the side that does not own an elevation
+math, AI target selection and player expectation. The user picked the side that does not own an elevation
 model.
 
 **Cheapest honest implementation, and the constraints it must respect:**
@@ -1057,7 +1057,7 @@ disappear as concepts — a source is a SUPERDEEP cell at `F = D`, limitless whe
 and limited when fed by rain, season and seepage (ruling 2). One primitive owns supply, and nothing has
 to stay in sync with the depth grid.
 
-⚠️ **The cost he accepted, restated so it is not a surprise:** this deletes the mod's only live-proven
+⚠️ **The cost the user accepted, restated so it is not a surprise:** this deletes the mod's only live-proven
 path. All three of FlowWorks' modcheck components assert against that comp (`primed=True`,
 `remainingVolume=60.0`, `nextDripTick - nowTick == 2500`) and its walk is written around
 `RM_FluidSpring_Test`. The validator and the walk must be rebuilt against the new primitive, and until
@@ -1070,7 +1070,7 @@ Decide which is drawn, or roofing a trap produces a visual lie.
 
 **26. SUPERDEEP captures as if dry; shallower is wadeable.** Fill does not change whether a pawn falls
 in — SUPERDEEP always takes them, and *then* the liquid acts on them (ruling 22). No drowning model is
-needed, and the **trap-then-flood pipeline is the intended path to lethality**. Consequence he accepted:
+needed, and the **trap-then-flood pipeline is the intended path to lethality**. Consequence the user accepted:
 a full 1.5 m canal is a tax, never a barrier, so **stopping power comes entirely from SUPERDEEP
 pits** — a water moat alone stops nobody.
 
@@ -1091,7 +1091,7 @@ checklist is VALIDATED"*), it needs no sprite work, and it is one command:
 python3 src/RimMandrake/Utils/modcheck/cli.py validate Pits --owner-said "<his words>"
 ```
 
-So the system gets proven today, the art is fixed after the merge as he ruled, and nothing is
+So the system gets proven today, the art is fixed after the merge as the user ruled, and nothing is
 sequenced behind anything. Recommended.
 
 ## 24. Rulings 28-33 (owner, 2026-09-16, sixth sitting — by card and by phone review)
@@ -1114,14 +1114,14 @@ destroy a Pits building on the filled cell (owed to the next FlowWorks code pass
 override mod. (Star Wars art lane, recorded here only because it rode the same sitting.)
 
 **32. FlowWorks art from the phone review: ladder ACCEPTED; sluice gate A ACCEPTED for wood and
-stone.** His words: "Ladder accepted. Sluice gate a is good for wood and stone. Should make a
+stone.** The user's words: "Ladder accepted. Sluice gate a is good for wood and stone. Should make a
 matching one for stone and metal too for harsher fluids. Same perspective as wood use it as a seed."
 So: a stone-and-metal sluice variant for harsher fluids is owed, generated with sluice A as the seed
 image, same perspective and composition.
 
-**33. The pit graphic gets real perspective, in the Quarry mod's manner.** His words: "The pit
+**33. The pit graphic gets real perspective, in the Quarry mod's manner.** The user's words: "The pit
 graphic itself should have some perspective to it. Check out quarry mod for art and inspiration.
-They already do this." He attached a Quarry screenshot: dark excavated earth with a lit top rim,
+They already do this." The user attached a Quarry screenshot: dark excavated earth with a lit top rim,
 shadowed inner walls and perspective-drawn ladders. This directs PIT_TRAP_VISUAL_REDESIGN_1 and the
 FlowWorks excavation art: the dry-pit/canal-bed treatment should read as walls with depth, not a
 flat tile with a lip shadow. Reference screenshot:
@@ -1129,18 +1129,18 @@ flat tile with a lip shadow. Reference screenshot:
 
 ## 25. Rulings 34-36 (owner, 2026-09-17, seventh sitting — walking the north-star checklist)
 
-Three rulings, produced by reading the walk's drafted `must show` lines back to him. **All three
+Three rulings, produced by reading the walk's drafted `must show` lines back to the user. **All three
 delete art.** Each is recorded with the line it killed, because every one of those lines was
 previously argued for in this document.
 
-**34. "Strained" is retired. A source is placed deep liquid reservoir terrain.** His words:
+**34. "Strained" is retired. A source is placed deep liquid reservoir terrain.** The user's words:
 
 > *"Strained isn't a thing anymore. We replaced 'sources' with just placed deep liquid reservoirs
 > just like a player would normally place on the map. Filled very deep tiles. Everything follows
 > from that."*
 
 This **finishes ruling 24** and promotes what §19 had explicitly flagged as an agent proposal rather
-than his ruling — *"the consequence worth taking: a SOURCE stops being a building"* — to settled
+than the user's ruling — *"the consequence worth taking: a SOURCE stops being a building"* — to settled
 design. A reservoir is authored the way a player would place terrain: very deep cells, filled.
 
 🔑 **What "everything follows from that" buys, and it is the largest simplification in this
@@ -1160,7 +1160,7 @@ condition — not the fact that liquid spent is liquid gone.
 
 **35. No limited-vs-limitless indicator — NARROWED 2026-10-17.** Card answer (2026-09-17): "Stock replaced it — cut
 the idea." The classification stays real in the simulation (ruling 16, sticky) and governs whether a
-body can be drawn down; it gets **no overlay glyph and no art.** On 2026-10-17 he narrowed it: owner, 2026-10-17: *"Any natural body of water that is supposed to be 'clearly limitless' should be so marked, so players aren't shocked."*
+body can be drawn down; it gets **no overlay glyph and no art.** On 2026-10-17 the user narrowed it, 2026-10-17: *"Any natural body of water that is supposed to be 'clearly limitless' should be so marked, so players aren't shocked."*
 So a **limitless** body's depth readout says it never runs dry (`DEPTH_READOUT_BUILD_TWO_NUMBERS_NOT_ONE`); a
 **limited** body shows no indicator (the player learns its size by drawing on it).
 
@@ -1169,7 +1169,7 @@ Neither the soil nor the plants require a distinct watered look, so the damp rin
 
 ⚠️ This **reverses a claim this document made twice** — §7 asset 10 said *"the whole irrigation
 motivation rests on this one visual"* and §5 listed irrigated ground as one of four precedent-less
-items. He was told that the consequence is a player who may irrigate for hours without perceiving
+items. The user was told that the consequence is a player who may irrigate for hours without perceiving
 that it works, and ruled anyway. Irrigation is second in the motivation ranking (ruling 1) and is
 still tuned, just not drawn.
 
@@ -1179,5 +1179,5 @@ The walk's `## north star` is rewritten in the same pass: two source lines and t
 deleted, the reservoir-facing lines reframed onto deep filled terrain, the limited-versus-limitless
 candidate dropped, and **two candidates promoted to real bars** — a visible fill front (so viscosity
 is watched rather than inferred) and a spent channel that reads scorched and empty after a burn.
-He deliberately did **not** promote a separate exhausted-source state, which is consistent with
+The user deliberately did **not** promote a separate exhausted-source state, which is consistent with
 ruling 34: there is no source object to be exhausted.

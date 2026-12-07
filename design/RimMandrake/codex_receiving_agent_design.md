@@ -223,7 +223,7 @@ codex.exe exec --sandbox workspace-write --skip-git-repo-check \
 run *and* the last few requests all timed out — that is the §1 wedge signature,
 and the honest response is to stop and say so, not to burn N workers on it.
 ⛔ **Never kill a `codex.exe` the supervisor did not start** — a persistent one
-may be the owner's own session.
+may be the user's own session.
 
 Then per request: wait with a timeout near **150 s** for a `generate`, **220 s**
 for a reference-carrying `edit` (cold p90 is 89 s; a 1.5 Mpx edit measured
@@ -253,7 +253,7 @@ the honest first deliverable is not the queue but a calibration run sweeping
 N ∈ {1,2,4,6} over the same eight prompts, reporting images/hour and failure rate
 per N. That number does not exist yet, and the wedge must clear before it can.
 
-**Open questions for the owner:**
+**Open questions for the user:**
 
 1. 🔴 **Is `codex.exe` PID 5028 yours?** ~14 generations have timed out against
    it; the channel is blocked as this is written, nothing below can be tested

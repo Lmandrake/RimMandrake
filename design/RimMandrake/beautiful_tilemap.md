@@ -2,8 +2,8 @@
 # Beautiful_Tilemap — concept spec
 
 **Status: `[v2]` concept. Nothing built.** Stashed for BUILD to evaluate; this
-must not become v1 without an owner ruling. **Tags:**
-`CONCEPT` = the owner's idea as given · `VERIFIED` = measured against files in
+must not become v1 without the user's ruling. **Tags:**
+`CONCEPT` = the user's idea as given · `VERIFIED` = measured against files in
 this repo · `ANALYSIS` = added critique, decided by nobody yet.
 
 ## 1. The concept — `CONCEPT`
@@ -57,7 +57,7 @@ mod set, no load.** The corpus is measurable offline, immediately.
 | `shortHash` depends on the loaded mod set | Constrains which metrics work on the corpus — §6a |
 
 ## 3. Added architecture — `ANALYSIS`
-Three parts with a clean seam, which settles the owner's mod-or-private question.
+Three parts with a clean seam, which settles the user's mod-or-private question.
 
 | part | does | deterministic? | shippable as a mod? |
 |---|---|---|---|
@@ -214,7 +214,7 @@ separates the populations.**
 | 4 | May a map the player already occupies change under them? | Repainting a colonised tile destroys plants and can strand buildings. Probably fresh tiles only — but that is a ruling |
 | 5 | Ship the metric as a mod, or keep everything internal? | Only affects part A, but changes how A is written from day one |
 | 6 | Which biomes are in scope? | Desert and arid are the campaign's own and well documented; the palette covers far more. Scoping cuts the work sharply |
-| 7 | How much surprise versus how much control? | Question 1 restated as taste — and only the owner can answer it |
+| 7 | How much surprise versus how much control? | Question 1 restated as taste — and only the user can answer it |
 
 **This spec builds and benchmarks nothing beyond the §2a decode census.** Every
 option above is open; the only claims presented as settled are tagged `VERIFIED`,

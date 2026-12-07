@@ -5,7 +5,7 @@ companion C# (`src/RimMandrake/bridgetools/JawaBench.BridgeTools/*.cs`) or from 
 run (`Transient/modcheck/*_summary.json`). Anything not read from one of those is marked
 **UNMEASURED**.
 
-Problem (owner): northstar/modcheck scripts fail for reasons that have nothing to do with the
+Problem (the user): northstar/modcheck scripts fail for reasons that have nothing to do with the
 mod: bad startup (map not cleared), or the game left running long enough that raids,
 predators, fires and letters take over. The report that comes back is "everyone is dead and
 I don't know why" or "all the meat disappeared". The goal is fewer "needs a human present"
@@ -20,7 +20,7 @@ taken on every surprise.
 | E1 | **7 colonists died during one modcheck session**, at ticks 302, 302, 903, 1504, 2698, 3298, 3298. There was also an "Insulting spree", two "Roof collapse" letters and a birth. The component's FAIL message talks only about a missing mod letter. | `Transient/modcheck/ShipMemory_summary.json`, component `reveals_on_stockpile`, evidence `jawa/letter_list` (21 letters) | This is exactly "everyone is dead and I don't know why". The evidence **was captured but never read**: nothing looked at `defName == "Death"`. The deaths come about 601 ticks apart, which matches a 600-tick cadence, so the cause is probably mechanical rather than random. The real cause is **UNMEASURED**. The letter stack is shared across the suites run on one map (`arrivalTick` 0 to 3298), so a detector must diff by `arrivalTick > chain_start_tick`, not read the whole stack. |
 | E2 | Colonist `Justice` (Human966) carried 6 **Burn** hediffs, Moving 0.73, during an ion-weapon suite that deals no fire damage | `Transient/modcheck/JawaIonWeapons_summary.json`, `default_severity_matches_xml_rate`, `jawa/list_pawns` row | An environmental fire hurt a bystander, and nothing flagged it. A colonist health detector would have. |
 | E3 | `Human53729 not found in jawa/list_pawns` and `Human53736 not found`. The list read `"50 pawn(s), 3 beyond the limit"`. | same file, `buildup_downs_alive_no_injury` / `default_severity_matches_xml_rate` | This is not a vanished pawn. It is **truncation at limit=50**: 46 factionless pawns (accumulated test litter or wildlife) pushed the target past the cap. A "pawn disappeared" detector has to rule this out before it raises the alarm. `suite._pawn_pos` uses `limit=500`, but suites' own `bridge_call`s do not. |
-| E4 | A scratch map raided within seconds by the tile's resident faction ("Totharth Mechhive"). The owner first read it as an attack on his real campaign. | `infrastructure/state/handoffs/FOUNDRY_REBOOT_HANDOFF_202609251942.md` lines 10-18 | Raids are not only storyteller rolls. The map's parent and its neighbours matter. `rimworld/list_letters` carries a `mapId`, which is how the attack was attributed. |
+| E4 | A scratch map raided within seconds by the tile's resident faction ("Totharth Mechhive"). The user first read it as an attack on his real campaign. | `infrastructure/state/handoffs/FOUNDRY_REBOOT_HANDOFF_202609251942.md` lines 10-18 | Raids are not only storyteller rolls. The map's parent and its neighbours matter. `rimworld/list_letters` carries a `mapId`, which is how the attack was attributed. |
 | E5 | An unpaused test after hostile droids spawned: 2 colonists dead and several downed about 2 in-game hours later | `skills/rimbridge/SKILL.md` §4b (2026-08-12) | The combination of calls is the hazard. The defence is a pre-unpause census of hostiles. |
 | E6 | `order_pawn` unpaused by default and ran the clock from tick 1035 to 19634 | `skills/rimbridge/references/traps.md` (order_pawn bullet) | Time passes behind a verb that does not look like a wait. The budget must be **measured off `ticksGame`**, not counted from `wait_ticks` calls. |
 | E7 | A 90k-tick blind run in which colonists minified and hauled off two gravship fuel tanks | `skills/rimbridge/SKILL.md` §4b | This is the "meat disappeared" shape: colony AI hauls, eats and reorganises anything that is not forbidden. |
@@ -275,7 +275,7 @@ class TickBudget:
     mechanism's inputs.
 - **Pause guarantee.** `wait_ticks` ends with a verified pause in a `finally`, so an exception
   mid-wait cannot leave the game running. The runner's `finally` adds a verified pause before
-  `sweep()`. A game left running after a script ends is the second root cause the owner named.
+  `sweep()`. A game left running after a script ends is the second root cause the user named.
 - **Watchdog outside the game.** A wall-clock guard in the runner (`signal.alarm` is not available on
   Windows `python.exe`, so use a `threading.Timer` that sets a flag checked between calls) gives each
   chain `max(120 s, budget_ticks / 60 × 2)` of wall time. On expiry: pause, screenshot, abort.
@@ -329,7 +329,7 @@ the helper that ran.
 - **Never one question alone.** Each verdict question has a guard that cannot see the biasing input.
 - **Confidence is a gate, never a ranker.** Below the gate, a human sees it; above, the code may act,
   **but only on things that are reversible and labelled** (a finding's routing tag, never a PASS).
-- **Jev never drives and never decides to stop time** (owner: "the LLM never drives"). It runs
+- **Jev never drives and never decides to stop time** (the user: "the LLM never drives"). It runs
   after a sweep has already paused the game, or after the run, over recorded evidence.
 
 ### Candidate uses, ranked by value
@@ -338,7 +338,7 @@ the helper that ran.
 |---|---|---|---|
 | 1 | **Unknown-def harm classifier**: classify a defName code does not recognise (a modded GameCondition, hediff, mental state, letter def, PawnKind) into a closed harm vocabulary, **once per def, cached** | The detectors' severity tables can only list defs someone wrote down, and this stack has 600+ mods. `RM_FE_AshFall` or `Archotechnic Requiem` are invisible to a fixed table. Feed the def's label and description from `jawa/get_defs`. The cache makes it nearly free, and every answer is a reviewable row in a file. | offline or between chunks; the answer is stored in `modcheck/harm_vocab.json` |
 | 2 | **Failure attribution**: route a FAIL to {mod defect, harness defect, bridge-tool defect, environment intrusion, unknown} | It cuts the "needs a human" flood at its source. About 20 labelled FAILs already exist in `Transient/modcheck/*_summary.json`: Aftermath's `UnknownParameterError` (harness), ResearchRetag's `'700'` vs `700.0` (harness), the E3 truncation (harness), ShipMemory with 7 deaths (environment). | post-run, over `component.detail` plus the surprise hits during that component |
-| 3 | **Cause-of-surprise classification**: "what killed / downed / injured this pawn" from a compact pawn record | It answers the owner's literal complaint. **Code goes first**: a hediff-to-cause table (Burn→fire, Bite/Scratch→animal, Gunshot/Cut+hostile nearby→raid, Malnutrition→starvation, mental state present→break). Jev runs only when the table returns 0 or ≥2 causes. | in the §6 sidecar step, paused |
+| 3 | **Cause-of-surprise classification**: "what killed / downed / injured this pawn" from a compact pawn record | It answers the user's literal complaint. **Code goes first**: a hediff-to-cause table (Burn→fire, Bite/Scratch→animal, Gunshot/Cut+hostile nearby→raid, Malnutrition→starvation, mental state present→break). Jev runs only when the table returns 0 or ≥2 causes. | in the §6 sidecar step, paused |
 | 4 | **Letter / alert triage** over labels since t0 | Letter labels are mod-authored prose ("She remembers the chains", "Archotechnic Requiem opportunity"), so a keyword list will rot. | per sweep (tripwire tier, new letters only, so usually 0 calls) |
 | 5 | **Log-line triage** for `drain_log` errors: {from the mod under test, from another mod, engine/bridge noise, harmless} | Useful, but the namespace or packageId substring answers most of it exactly, and a string match beats a model. Jev is only for lines with no namespace. | post-run |
 | 6 | **Before/after regression oracle**: code diffs two state dicts; Jev judges "is this change plausibly caused by `mod` (given its About description)?" per diff row | It attributes side effects (e.g. "all the meat disappeared" while a cooking mod is under test). It depends on rank 1's vocabulary. | post-run |
@@ -432,7 +432,7 @@ whether a letter is "new" (`arrivalTick` comparison).
 The key comes from `TYPESAFE_API_KEY` / `~/.config/consultjev/env`. **MEASURED 2026-10-01 on archmagi WSL:
 `~/.config/consultjev/env` does not exist and `TYPESAFE_API_KEY` is unset**, so Jev cannot be called
 from this machine today. The skill doc's paths are the Mac's (`/Users/mandrake`). Provisioning the key
-here is the owner's call (it is a credential). All
+here is the user's call (it is a credential). All
 calls are wrapped so that **Jev absent means a field `jev: "UNAVAILABLE"`**, never a failure: the
 harness must be whole without it, the same law as the in-game LLM. Runs where the bridge
 lives under `python.exe` call Jev **post-run from WSL python3**, over the sidecars. That avoids putting a
@@ -555,7 +555,7 @@ Registered in `run_selftests.py` (CLAUDE.md: run every selftest before a commit)
    wildlife spawns, all-DLC, a walled pen)? A save loads faster than a quicktest regenerates
    (**UNMEASURED**) and starts bland, so `prepare_bland_map` becomes a verifier, not a fixer.
 6. **Companion tools G1-G5**: build them all up front (one deploy cycle) or on demand?
-7. **Jev key on the Desktop**: provisioning `TYPESAFE_API_KEY` here is the owner's decision.
+7. **Jev key on the Desktop**: provisioning `TYPESAFE_API_KEY` here is the user's decision.
 8. **Wildlife exclusion**: until G5 exists, `kill_wildlife` must kill per id (N calls). Acceptable on
    a bland map (few animals). Is it acceptable on a quicktest map with 40+ animals?
 

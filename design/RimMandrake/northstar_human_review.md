@@ -1,8 +1,8 @@
 # The first-look savegame: the one standard for a save that the owner looks at
 
-This is the one standard for every savegame that the owner opens to look at a mod: above all the first human look,
-after the system judges the mod ready. The Maturation Pipeline builds that save in Stage 6 and he uses it in Stage 8
-(`design/specs/2026-11-13-maturation-pipeline.md`, rule 5). A save for a later look, or a save of options for him to
+This is the one standard for every savegame that the user opens to look at a mod: above all the first human look,
+after the system judges the mod ready. The Maturation Pipeline builds that save in Stage 6 and the user uses it in Stage 8
+(`design/specs/2026-11-13-maturation-pipeline.md`, rule 5). A save for a later look, or a save of options for the user to
 judge, follows the same standard.
 
 A biome mod adds the rules of its biome profile, `design/RimMandrake/biome_review_save_standard.md`: the biome's site
@@ -19,7 +19,7 @@ silent, this standard applies. No other file holds review-save rules.
   mechanics to test, the art to examine, etc. That showed more hidden bugs than anything."* and *"I need text signs
   added to the savegame to tell me what to DO at each station."*
 - 2026-11-12, the matrix scene (lesson
-  `infrastructure/state/lessons/20261112T184403Z-CONDUCTOR-owner-looks-are-matrix-not-one.md`): a scene for his look is
+  `infrastructure/state/lessons/20261112T184403Z-CONDUCTOR-owner-looks-are-matrix-not-one.md`): a scene for the user's look is
   one prepared cell replicated over the variables that matter, with a grid key. Then, on this standard: *"this is the
   generalized version of the matrix scenes... combine. It's important for "first human look" after the system thinks a
   mod is ready for the human to have a well prepared savegame like this that's dense and informative and intuitive and
@@ -32,9 +32,9 @@ silent, this standard applies. No other file holds review-save rules.
   (`design/RimMandrake/debug_process.md` §4, the visual-quality boundary).
 - **It is dense.** One save shows the whole version of the mod: every capability that a player can see, as a station
   or as a matrix grid (§Density).
-- **It is a deliverable.** The first-look save is kept until he says delete (`standing_rulings.md` §Options he must LOOK
-  at ship as a savegame). A working map that is not his look is disposable and is rebuilt at any time.
-- **It reaches him only after a pre-look** (§The pre-look). Nothing he finds on his look should be a missing texture, a
+- **It is a deliverable.** The first-look save is kept until the user says delete (`standing_rulings.md` §Options he must LOOK
+  at ship as a savegame). A working map that is not the user's look is disposable and is rebuilt at any time.
+- **It reaches the user only after a pre-look** (§The pre-look). Nothing the user finds on the user's look should be a missing texture, a
   stale file, an unlabelled thing or a cell that the agents did not look at.
 
 ## What the save holds
@@ -44,15 +44,15 @@ silent, this standard applies. No other file holds review-save rules.
 2. **The gallery**: numbered stations, one per key look or state (§Stations).
 3. **Matrix grids**: one prepared cell replicated over the variables that change the look (§Matrix grids).
 4. **Boards**: a sign with no build, for a thing that has no place on the ground (Mod Settings, events, world map).
-5. **The free area**: open ground, stocked, for him to build and try things (§The free area).
+5. **The free area**: open ground, stocked, for the user to build and try things (§The free area).
 6. **Creature pens**, for a mod that adds or changes creatures: one pen for each creature kind, staged by
-   `src/RimMandrake/Utils/modcheck/walk_pens.py` (owner, 2026-11-24). A biome mod's pens follow its profile §5.
+   `src/RimMandrake/Utils/modcheck/walk_pens.py` (the user, 2026-11-24). A biome mod's pens follow its profile §5.
 
 North is up. Blocks read top to bottom, then left to right, in walking order.
 
 ## Stations
 
-- **One station per key look or state** that he would want to compare. Stations are numbered 1..n in walking order.
+- **One station per key look or state** that the user would want to compare. Stations are numbered 1..n in walking order.
 - **Rows are families.** Inside a row, stations that differ in ONE thing stand next to each other (powered, then
   unpowered, then cut). The eye then compares neighbours, and nobody has to remember a picture from 100 cells away.
 - **A comparison has a control.** A station that claims a difference (X heats, Y grows faster, Z protects) has a
@@ -65,7 +65,7 @@ North is up. Blocks read top to bottom, then left to right, in walking order.
 - **A state that changes over time is staged frozen**, through the mechanic's own route, and named for its age
   ("burned 8000 ticks ago"). A station that shows an aftermath (a blast, a collapse, a flood) has a START twin beside
   it that shows the moment before; `save_keeper` refuses a save that lacks the twin (`src/RimMandrake/Utils/walk_twins.py`,
-  owner, 2026-11-23).
+  the user, 2026-11-23).
 - **No orphan station.** A station shows only content that a player's game can reach (a roster, patch, recipe,
   research, GenStep, incident or setting). Content that is built but not wired into play, or wired but not built, gets
   a line on the key sheet with its item id, not a station.
@@ -99,7 +99,7 @@ Worked example: the FlowWorks VISUALS block, pits D1 to D4 x dirt or stone x dry
 
 ## Density
 
-*"dense and informative and intuitive and well labeled"* (owner, 2026-11-12). Density is a rule for what the save
+*"dense and informative and intuitive and well labeled"* (the user, 2026-11-12). Density is a rule for what the save
 covers, not a count of things on the map.
 
 - **Every capability of the version that a player can see has a station, a grid cell or a board.** A capability that
@@ -112,9 +112,9 @@ covers, not a count of things on the map.
 
 ## The free area
 
-- Open ground next to the gallery, with nothing he can build there able to reach a station or a cell. For aerial or
+- Open ground next to the gallery, with nothing the user can build there able to reach a station or a cell. For aerial or
   ranged links, the link range applies between the gallery and the free area.
-- Stocked so that he builds without fetching anything: a charged power source where the mod uses power, a stub
+- Stocked so that the user builds without fetching anything: a charged power source where the mod uses power, a stub
   labelled *plug in here*, and stacks of every material that the mod's buildables cost.
 - It runs on the shipped defaults.
 
@@ -136,13 +136,13 @@ Text rules:
 - **The key is shared.** The station number or the cell coordinate is the same on the book, the label, the key sheet
   and `--goto`.
 - **A sign has a short title (at most 24 characters) and one clause (at most 56)**, then LOOK, DO and DECIDE. LOOK
-  names the thing to look at. DO is one imperative with the exact menu path. DECIDE is the question he answers, and it
+  names the thing to look at. DO is one imperative with the exact menu path. DECIDE is the question the user answers, and it
   ends in "?". Write each field as its own short field: a long description cut to fit ends mid-sentence on screen.
-- **A suspected weak spot is the DECIDE** ("does young grass read as young, or just small?"), so he is pointed at it.
+- **A suspected weak spot is the DECIDE** ("does young grass read as young, or just small?"), so the user is pointed at it.
 - **Plain words.** No defName unless the DO needs it. A dev-only lever is labelled as dev-only.
 - **A label sits above its subject, outside the footprint.** Never put a label over the thing to be judged.
 - **A changed cell says so.** Each station and cell is a cell record for `src/RimMandrake/Utils/look_changed_labels.py`.
-  A cell whose inputs changed since his last look is labelled *changed since your last look*, a new one *new*, and a
+  A cell whose inputs changed since the user's last look is labelled *changed since your last look*, a new one *new*, and a
   removed one is named on the notes sign (`design/RimMandrake/validation_map_and_rules.md` rule 2f).
 
 The key sheet (`KEYSHEET.md`, and `keysheet.html` to read once) names every station, every grid and every grid cell.
@@ -152,7 +152,7 @@ that is known and not fixed. The sheet repeats the save; it does not replace it.
 
 ## The calm world
 
-On the save, nothing moves unless he moves it.
+On the save, nothing moves unless the user moves it.
 
 - Weather Clear and locked. The clock pinned to daylight with `time_set_ticks`, which simulates nothing (noon, or the
   biome's brightest hour).
@@ -164,12 +164,12 @@ On the save, nothing moves unless he moves it.
 - The save is paused-only. It is not built to survive running. Each sign's *If you unpause* says what unpausing does,
   the bad things included.
 - Mod Settings at the shipped defaults.
-- Screenshot mode OFF at the end: he needs the UI to select things and use gizmos. The game is never fullscreened or
+- Screenshot mode OFF at the end: the user needs the UI to select things and use gizmos. The game is never fullscreened or
   focused.
 
 ## Interaction
 
-- **God mode ON, research finished.** He places, breaks and deconstructs anything at once.
+- **God mode ON, research finished.** The user places, breaks and deconstructs anything at once.
 - **`--goto <key>`** frames a station, a cell, a board, the free area (`F`) or the overview (`0`). The overview is only
   as wide as the camera's zoom limit, so per-station framing is the real navigation.
 - **One switch for a global setting.** When a setting is global and changes every station, do not fake several copies
@@ -179,7 +179,7 @@ On the save, nothing moves unless he moves it.
 
 ## The pre-look
 
-Nothing reaches him unread (`standing_rulings.md` §Nothing reaches the owner unread).
+Nothing reaches the user unread (`standing_rulings.md` §Nothing reaches the owner unread).
 
 1. **The builder looks once at every station and every cell**: an OS screenshot (`system_screenshot.py`) of each, read
    for legible labels and for each thing where its sign says it is.
@@ -187,14 +187,14 @@ Nothing reaches him unread (`standing_rulings.md` §Nothing reaches the owner un
    question, then a different judge with the checklist. Each gets the uncropped frame and one labelled crop per
    station and per grid cell, with the grid key, and is never told what was changed or fixed.
 3. **A station or cell that fails the pre-look is fixed, or it is named on the key sheet's "This build" block and in
-   the walk brief's known-not-fixed list** (`src/RimMandrake/rimflow/roles/walk_brief.md`). Then he is told that the
+   the walk brief's known-not-fixed list** (`src/RimMandrake/rimflow/roles/walk_brief.md`). Then the user is told that the
    save exists.
 
 ## Keeping and filing the save
 
 - **Back up the Saves folder first.** `save_keeper` (`reviewmap.py`) saves the game, refuses to overwrite a save of the
   same name, proves that exactly one save is new, and writes the label sidecar.
-- **The save is on the game where he looks**: ArchBig or ArchSmall, on the mod's small list
+- **The save is on the game where the user looks**: ArchBig or ArchSmall, on the mod's small list
   (`design/concepts/<Mod>/version/small_list.json`, which holds the advanced-zoom mod). A joint walk of several mods
   loads the union of their small lists (`walk_stage.py joint`; `standing_rulings.md` §One walk may cover several mods).
 - **Name**: `RM_<tag>_review_<YYYYMMDD>`, with the mod's short tag.
@@ -228,7 +228,7 @@ Nothing reaches him unread (`standing_rulings.md` §Nothing reaches the owner un
 - Do not let stations or cells share a supply or sit within reach of each other.
 - Do not put a label over the subject, or let the in-world text run longer than one clause.
 - Do not leave screenshot mode on, the game running, or weather and incidents live.
-- Do not hand him a command to paste. The agent builds and frames; he looks.
+- Do not hand the user a command to paste. The agent builds and frames; the user looks.
 - Do not live-test a flyer's flight here, and do not run removal checks here (`debug_process.md` §6b, extended).
 
 ## Worked examples
@@ -237,6 +237,6 @@ Nothing reaches him unread (`standing_rulings.md` §Nothing reaches the owner un
   in `src/RimMandrake/GimmeSomeSlack/review/`.
 - Matrix grid: the FlowWorks VISUALS block (`src/RimMandrake/FlowWorks/review_map.py`).
 - Biome profile: `src/RimMandrake/Pyrelands/human_review.py`, its `review/KEYSHEET.md` and `review/COVERAGE.md`.
-- The first save built to this whole standard is the first-look save of the first mod that reaches Stage 6 (owner's
-  design decision of 2026-11-18). Gimme Some Slack's waits until every MOD row of its proof passes (his card of
+- The first save built to this whole standard is the first-look save of the first mod that reaches Stage 6 (the user's
+  design decision of 2026-11-18). Gimme Some Slack's waits until every MOD row of its proof passes (the user's card of
   2026-11-13).

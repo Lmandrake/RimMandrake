@@ -1,20 +1,20 @@
 # North stars — binding a mod's intended EXPERIENCE to its validation run
 
-Owner-designed sitting 2026-09-15 (BENCH). Extends
+User-designed sitting 2026-09-15 (BENCH). Extends
 `mod_validation_runner_spec.md` (the modcheck rulings of 2026-09-12); it does not
 replace it. Everything in that spec still stands — this adds the half it was
 missing.
 
 ## Why this exists
 
-The owner, on seeing the pit mod do exactly what its spec asked and nothing more:
+The user, on seeing the pit mod do exactly what its spec asked and nothing more:
 
 > *"I was somewhat shocked and appalled when I saw the Pit mod doing precisely
 > what we asked it to do: and only that. A simple little trap that just Snares a
 > pawn to stand there staring at the camera, stuck in a trap with "Pit" written
 > on it. Not at all "falling in a pit" but I understand what happened."*
 
-**The pit mod was recorded GREEN when he said this.** Four findings, all measured
+**The pit mod was recorded GREEN when the user said this.** Four findings, all measured
 2026-09-15, explain how:
 
 1. **`component()` has no visual expectation.** Its signature is
@@ -67,25 +67,25 @@ Answered by card, this date. These four shape everything below.
 
 - **Unit: one whole mod.** One north star per shipped mod, matching the roster
   the walks and status registry already use — not per mechanic, not per test
-  scenario. *(He chose this over a finer unit with its cost stated: a per-mod
+  scenario. *(The user chose this over a finer unit with its cost stated: a per-mod
   checklist can sprawl or go vague. The mitigation is structural, not
   discretionary — see §1's grouping rule.)*
 - **Location: inside the existing walk file.** No new artifact class. The 77
   walks already carry code-anchored assertions and already reserve an `[S]`
   human-visual slot.
-- **Enforcement: per mod, as he validates each.** The visual floor binds only
-  where he has validated that mod's checklist. Every other mod behaves exactly
+- **Enforcement: per mod, as the user validates each.** The visual floor binds only
+  where the user has validated that mod's checklist. Every other mod behaves exactly
   as it does today. This makes the whole change additive — no existing script
   breaks.
-- **Judging: a model on every run, his own eyes once before a mod's first
+- **Judging: a model on every run, the user's own eyes once before a mod's first
   GREEN.** Mirrors the code-review rule already in force: the first pass is
   whole-file and human, later passes are incremental.
 
-- **Authorship** (his words, this date): *"I write vision, agent writes
+- **Authorship** (the user's words, this date): *"I write vision, agent writes
   checklist, I validate checklist before it's fully filed. That's the part
   that's missing: the last one."*
 
-**Ruling, owner 2026-09-16 — the axis is not only appearance.** A `must read`
+**Ruling, the user 2026-09-16 — the axis is not only appearance.** A `must read`
 axis is added for mods whose experience is TEXT, chosen over three alternatives
 (visual lines only for Oracle; accepting its written dismissal; exempting text
 mods to a separate gate), with the cost accepted: a spec change, a judge that can
@@ -97,7 +97,7 @@ for one class of read line, and §10.4 says which and why.
 
 Added to each mod's existing `design/validation_walks/<tier>/<Mod>.md`. Three
 parts below, plus a fourth for mods whose experience is TEXT rather than
-appearance — the `must read` axis of §10, added on the owner's ruling of
+appearance — the `must read` axis of §10, added on the user's ruling of
 2026-09-16. A mod may carry either axis or both; the format, the ids and the
 prose discipline are identical, and only the evidence and the judge differ.
 
@@ -215,12 +215,12 @@ New module, `modcheck/judge.py`. Runs once at the end of a run, per the
   ruling of 2026-09-05 for every LLM consumer in this repo. No API key, no base
   URL.
 - **The judge is never the only reader.** A mod's first GREEN requires the
-  owner's own eyes on the sheet (§5). The judge catches regressions afterward on
+  the user's own eyes on the sheet (§5). The judge catches regressions afterward on
   a bar it did not set.
 
 ⚠️ **The judge grades work its own kind produced.** That is the exact
 self-grading trap the global rules name, and it is the reason the checklist must
-carry his validation before it can bind. A model judging a screenshot against an
+carry the user's validation before it can bind. A model judging a screenshot against an
 agent-written bar would be two agents agreeing, which is not evidence.
 
 🔴 **Everything in this section is about SCREENSHOTS and does not carry to text.**
@@ -272,7 +272,7 @@ that travels, a darkness that writhes, a rise-hold-release, a return to what was
 underneath, two anger reactions each needing a before and an after — and
 `judge.py` took `shots[-1]`, the last screenshot only, under a prompt instructing
 the model to answer about that image alone. So the half of that mod carrying the
-owner's actual vision was structurally unjudgeable, silently, while every state
+the user's actual vision was structurally unjudgeable, silently, while every state
 assertion could pass. That is §Why's defect in the time dimension.
 
 - **The frames are already captured.** `component.screenshots` is a list and
@@ -295,12 +295,12 @@ assertion could pass. That is §Why's defect in the time dimension.
 
 #### 4b.1 Built — PROVISIONAL seed, 2026-10-01 (`NORTHSTAR_MOTION_FRAMES_1`)
 
-Authorised by the owner, 2026-10-01, overriding the 2026-09-17 deferral: *"There
+Authorised by the user, 2026-10-01, overriding the 2026-09-17 deferral: *"There
 will be many such mods that require a human nearby to build proper northstar
 scripts. You are mostly seeding the field right now with reasonable initial
 guesses for refinement later through debugging needs or live feedback."* So
 everything here is a first guess, to be refined by live use — not a settled
-design. It does not touch the AtmosphericBase checklist, which stays as he left it.
+design. It does not touch the AtmosphericBase checklist, which stays as the user left it.
 
 - **Walk syntax.** `` - [ ] `id` (change) — prose `` declares a change line;
   `` `id` (state) `` or a bare id is a state line. Either checklist (`must show`
@@ -341,14 +341,14 @@ A mod is GREEN only when all of:
    and every validated must-read line likewise (§10.5);
 3. every claimed line is judged YES on its evidence (§4); on an open-generator
    read line a model's YES counts too, as the weakest verdict the system produces
-   (owner ruling 2026-09-16, §10.4);
+   (the user's ruling 2026-09-16, §10.4);
 4. the mod's checklist is VALIDATED, not DRAFT — per axis: a mod with a
    VALIDATED `must show` and a DRAFT `must read` is bound by the first and not
    the second (§10.1);
-5. the owner has personally reviewed the sheet at least once — recorded, and
+5. the user has personally reviewed the sheet at least once — recorded, and
    required only for the mod's **first** GREEN.
 
-A DRAFT checklist cannot green a mod. That is the gate he identified as missing,
+A DRAFT checklist cannot green a mod. That is the gate the user identified as missing,
 and it belongs in a hook rather than in this paragraph.
 
 ⚠️ Consequence of 3 that should be stated rather than discovered: an open-generator
@@ -362,9 +362,9 @@ Extends `modcheck_status.json`, which already follows the CODE_REVIEW_STATUS
 pattern (per-mod hash, never hand-edited).
 
 - `modcheck validate <mod>` records the content hash of the north star section
-  and sets `state: VALIDATED`. Owner-authorised only.
+  and sets `state: VALIDATED`. User-authorised only.
 - **Any edit to the section reverts it to DRAFT automatically**, by hash
-  mismatch. His validation cannot be silently rewritten by a later agent — the
+  mismatch. The user's validation cannot be silently rewritten by a later agent — the
   single most important property of this design.
 - The existing `minor` declaration mechanism is unchanged and does not extend to
   checklists: there is no "minor" edit to a validated statement of intent.
@@ -372,7 +372,7 @@ pattern (per-mod hash, never hand-edited).
 ### 6a. The hash is scoped per AXIS — required BEFORE any read line is written
 
 The property above is the design's best one, and its cost of scale is now a
-RULING rather than an open defect. 🔴 **Owner, 2026-09-17**, asked whether the
+RULING rather than an open defect. 🔴 **The user, 2026-09-17**, asked whether the
 hash should cover the bars instead of the whole section — verbatim: *"Change no
 code — you just re-validate when prose is corrected."*
 
@@ -382,7 +382,7 @@ it and re-validate in the same sitting. ⛔ Never leave false text standing to
 protect a hash — that trade is ruled against. Bar-scoped hashing is **declined,
 not deferred** (`NORTHSTAR_HASH_SCOPE_1` dropped).
 
-🔑 **The per-axis cut below is a DIFFERENT, narrower change, and he KEPT it** —
+🔑 **The per-axis cut below is a DIFFERENT, narrower change, and the user KEPT it** —
 asked separately in the same sitting. It survives because it costs no
 re-validation, and because without it the read axis cannot be added to any
 already-validated mod at all.
@@ -406,13 +406,13 @@ So the rule is:
 - The read axis carries its **own** header fields inside its first block,
   `read-state:` and `read-validated-hash:`, excluded from both canonical forms
   exactly as `state:`/`validated-hash:` already are. A mod may therefore be
-  VALIDATED on one axis and DRAFT on the other, which is the normal case: he
+  VALIDATED on one axis and DRAFT on the other, which is the normal case: the user
   will rule on appearance and on prose in different sittings.
 - ✅ **This migration costs no re-validation.** Excluding a block that does not
   exist changes nothing, so Pits and Graffiti keep the hashes they already
-  carry — measured above, not assumed. That is precisely why he KEPT this cut on
+  carry — measured above, not assumed. That is precisely why the user KEPT this cut on
   2026-09-17 while declining the broader bar-vs-prose one: this cut is free,
-  whereas that one would have redefined what his four existing approvals cover
+  whereas that one would have redefined what the user's four existing approvals cover
   and cost a re-record on every one of them.
 - ⛔ **Do not write a read line into a walk that already has a VALIDATED
   `## must show` until this is built.** MEASURED 2026-09-16: today's
@@ -441,9 +441,9 @@ with code-anchored `## must be true`.
 
 **Owed:**
 
-| # | item | owner time |
+| # | item | the user's time |
 |---|---|---|
-| 6 | north star sections in 77 walks | **his vision + validation** |
+| 6 | north star sections in 77 walks | **the user's vision + validation** |
 | 7 | `validation.py` for the 59 mods that have a walk and no script | none |
 | 8 | axis-scoped hashing (§6a) — blocks writing a read line into any validated walk | none |
 | 9 | the `must read` machinery of §10: `reads=`, `capture_text`, `uncovered_reads`, the text judge's narrowed powers | none |
@@ -456,39 +456,39 @@ Two things 1–5 deliberately do NOT do, so nobody reads more into them:
 
 - **The toggle floor is still not wired into a run.** `floor.uncovered()` is
   called only from `selftest.py`, exactly as before. The visual floor was wired
-  because it binds nothing until he validates a mod; wiring the toggle floor
+  because it binds nothing until the user validates a mod; wiring the toggle floor
   would refuse mods today, against §MOD_OPTIONS_RETROFIT_1's own known gap.
 - **No mod's behaviour changed.** Every one of the 18 scripts has no `shows=`
   and no walk has a VALIDATED checklist, so every run still resolves exactly as
   it did. MEASURED 2026-09-16, the two recorded GREENs: **FlowWorks still
   records GREEN** (its walk has no `## north star` section at all), and **Pits
-  records `DRAFT-CHECKLIST`** — its checklist exists and is not his yet. So the
-  pit stops being green the moment it is next run, before he validates anything,
+  records `DRAFT-CHECKLIST`** — its checklist exists and is not the user's yet. So the
+  pit stops being green the moment it is next run, before the user validates anything,
   which is the first half of §9's falsification test arriving early.
 
 ## 8. Getting 77 of them written
 
-The constraint is his attention, not agent throughput. Everything below exists
+The constraint is the user's attention, not agent throughput. Everything below exists
 to spend less of it.
 
-- **He never writes from a blank page.** An agent drafts candidate must-show
+- **The user never writes from a blank page.** An agent drafts candidate must-show
   lines from what already exists — the walk's `## must be true`, the mod's
-  About.xml and Mod Settings toggles, its actual sprites — and he accepts, edits
-  or rejects them. He reacts rather than composes, and reaction is where he is
-  demonstrably sharpest: he identified the pit defect in one glance.
-- **His recorded words are already a source.** The pit's checklist was drafted
-  without him present, from verbatim quotes already in
-  `PIT_TRAP_VISUAL_REDESIGN_1`. Any mod he has ever ruled on has vision prose
+  About.xml and Mod Settings toggles, its actual sprites — and the user accepts, edits
+  or rejects them. The user reacts rather than composes, and reaction is where the user is
+  demonstrably sharpest: the user identified the pit defect in one glance.
+- **The user's recorded words are already a source.** The pit's checklist was drafted
+  without the user present, from verbatim quotes already in
+  `PIT_TRAP_VISUAL_REDESIGN_1`. Any mod the user has ever ruled on has vision prose
   sitting in the ledger or an item file.
 - **Batch by visual family, never alphabetically.** One sitting covers mods
   sharing a visual language (hazards; creatures; structures), so a judgement
   about one carries to the next.
-- 🔴 **Order by WHAT IS BEING BUILT NOW — owner ruling, 2026-09-17.** The next
+- 🔴 **Order by WHAT IS BEING BUILT NOW — the user's ruling, 2026-09-17.** The next
   batches follow the programmes in flight (the liquid work, the atmosphere work),
-  not the mods with the most existing art. His reason to prefer it, accepted with
+  not the mods with the most existing art. The user's reason to prefer it, accepted with
   its cost stated: a checklist written *before* the art exists is a specification
   that steers the build, while one written after is a grade handed down when
-  changing anything is expensive. **The cost he accepted:** already-shipped mods
+  changing anything is expensive. **The cost the user accepted:** already-shipped mods
   stay unjudged longer, including ones with placeholder art already measured
   (Antiquities, Inhabited).
 - **Then by PLAYER-FACING surface area, appearance or prose** — the ordering
@@ -505,7 +505,7 @@ to spend less of it.
   "no art" and are right, then conclude "nothing to check" and are wrong,
   because the mod speaks to the player in prose. Give those a read pass, not a
   visual one — Oracle, `Aftermath.md` and `AftermathRites.md` are all this shape.
-- **The 59 missing scripts do not wait on him.** They can be written with state
+- **The 59 missing scripts do not wait on the user.** They can be written with state
   assertions today and gain `shows=` when their mod's checklist is validated,
   because enforcement is per-mod. Streams 6 and 7 run in parallel; only 1–5
   block.
@@ -530,7 +530,7 @@ first, because the answer there is already known.
 
 ## 10. The `must read` axis — when the experience is TEXT
 
-Owner ruling, 2026-09-16: **add a `must read` axis.** Chosen over three
+The user's ruling, 2026-09-16: **add a `must read` axis.** Chosen over three
 alternatives (give Oracle visual lines only; accept its dismissal; exempt text
 mods to a separate gate), with the cost stated and accepted — a spec change, a
 judge that can assess prose, and a widening of the system past appearance.
@@ -552,7 +552,7 @@ assistant, and no amount of tuning it can, because the string it must judge does
 not exist until the call returns.
 
 🔑 **The generalisation:** the visual floor asks *is the thing on screen the
-thing he wanted*. For a text mod the artifact is not a picture and the question is
+thing the user wanted*. For a text mod the artifact is not a picture and the question is
 not appearance, but it is the same question, and a lint stands in the same
 relation to it that `facing_symmetry` stands to a sprite (§4a) — a real check
 that is not the check.
@@ -622,7 +622,7 @@ and the class fixes its evidence, its bar and who may pass it.
 |---|---|---|---|---|
 | **fixed** | one authored string in a def or in source | that string, captured from the player-facing channel | the string satisfies the line | the judge may pass it (§10.4) |
 | **enumerated** | a finite authored set drawn from at runtime | **every member of the set**, listed | all members satisfy the line | the judge may pass it |
-| **open** | a model, at runtime, unbounded | a batch of N samples captured in ONE run before anyone looks | k of N, both numbers the owner's | the judge may pass it — the weakest verdict (§10.4, owner 2026-09-16) |
+| **open** | a model, at runtime, unbounded | a batch of N samples captured in ONE run before anyone looks | k of N, both numbers the user's | the judge may pass it — the weakest verdict (§10.4, the user 2026-09-16) |
 | **absolute** (`cannot read` only) | any of the above | the same artifact as the axis it guards | **zero occurrences.** One counterexample fails the mod | the judge may FAIL it; a clean batch is not a pass, it is the absence of a failure |
 
 Consequences worth stating outright, because each one removes work:
@@ -651,10 +651,10 @@ Consequences worth stating outright, because each one removes work:
   evidence comes from the def, not from play, and needs no game running.
 - 🔑 **Push everything you can into `cannot read`.** An absolute line needs no N,
   no k and no statistics: a taboo violated once is violated. §1 already observed
-  that what he would reject carries more information than what he wants, and on
+  that what the user would reject carries more information than what the user wants, and on
   the read axis that is not a stylistic preference — it is the difference between
   a decidable bar and an undecidable one.
-- ⛔ **An open-class line's N and k are the owner's numbers, stated in the line.**
+- ⛔ **An open-class line's N and k are the user's numbers, stated in the line.**
   An agent may propose them and must mark the proposal as a proposal. A line with
   no N is unfalsifiable prose and is rejected by review.
 - 🔴 **The batch is captured in one pass, before anyone reads it, and the whole
@@ -705,15 +705,15 @@ discipline.
 
 🔴 **OWNER RULING, 2026-09-16, verbatim: "Let a model YES green a line."** This
 **replaces** the asymmetry originally specified here, under which a model's `YES` on
-an `open` line was recorded `NEEDS-OWNER` and could green nothing. He was shown that
+an `open` line was recorded `NEEDS-OWNER` and could green nothing. The user was shown that
 cost and the objection — that the same kind of thing which wrote the prose would be
-certifying it, and that `Agent_Policy.md`'s forbidden-place #4 covers text he reads as
-a conclusion — and ruled against it anyway. **His reasoning is sound and worth stating,
+certifying it, and that `Agent_Policy.md`'s forbidden-place #4 covers text the user reads as
+a conclusion — and ruled against it anyway. **The user's reasoning is sound and worth stating,
 because the two failure modes are not the same size.** The asymmetry's cost was
 *unbounded and unrecoverable*: any mod with an open read line could never go GREEN
 unattended, ever — a permanent tax on the one resource this entire system exists to
-conserve. The cost he accepted instead is *bounded and recoverable*: a tonally-flat
-letter slips through, he meets it in play, and re-opens the line. An off-register
+conserve. The cost the user accepted instead is *bounded and recoverable*: a tonally-flat
+letter slips through, the user meets it in play, and re-opens the line. An off-register
 letter is nowhere near the severity of a pawn standing upright in a 64px trap icon,
 which is what the visual axis exists for.
 
@@ -736,13 +736,13 @@ So, as of this ruling:
   neither does a `const string`; an open generator's output is a new object every
   time, so there is nothing for a regression guard to guard.
 - 🔴 **Model tier is opus.** `Agent_Policy.md`'s catcher table, row 4 — *"Only the
-  owner's eye — art, the world, prose he reads → opus"*. The tier requirement stands
-  untouched by the 2026-09-16 ruling: he lifted the *authority* limit, not the *tier*
+  the user's eye — art, the world, prose the user reads → opus"*. The tier requirement stands
+  untouched by the 2026-09-16 ruling: the user lifted the *authority* limit, not the *tier*
   floor, so a read verdict is never delegated to a cheaper model. That policy's
   forbidden-place #4 (*"Text the owner reads as a conclusion"*) now carries an
   explicit carve-out for north-star read verdicts, recorded there in the same change
   as this one.
-- ⛔ **No fan-out, no voting, no second opinion.** One judge, one owner. Several
+- ⛔ **No fan-out, no voting, no second opinion.** One judge, one user. Several
   reviewers agreeing on a contested register question is evidence of a shared
   blind spot, not of quality — and register is the contested case by definition,
   since the uncontested part is a substring check and belongs in the lint (§10.6).
@@ -790,7 +790,7 @@ with t.component("ohm_letter", toggle="enabled",
 ### 10.6 What a read line may NOT be
 
 The reciprocal of §10.0, and the thing that keeps this axis from becoming a way
-to spend the owner's attention on regex work.
+to spend the user's attention on regex work.
 
 ⛔ **A read line must be a question a string check cannot answer.** If a line is
 fully expressible as a substring, a length, a regex or a def read-back, it is not
@@ -804,7 +804,7 @@ settles, rather than the reverse.
 - 🔑 **But a `cannot read` line over lint-covered ground still earns its place**,
   and this is the one case where duplication is correct: the lint stops the string
   at runtime, and the validated line stops the LINT from being quietly weakened.
-  R-W6's laws are the owner's ruling; a later agent trimming a tell out of
+  R-W6's laws are the user's ruling; a later agent trimming a tell out of
   `SelfUnificationTells` to make a test pass is exactly the failure a validated
   statement of intent exists to catch. Write the line, and say in it that the lint
   is its enforcement.
@@ -825,7 +825,7 @@ only, bridge tooling and `Utils/` excluded):
 | walk files in total (unchanged) | 77 |
 
 ⚠️ That is a count of mod FOLDERS carrying the call, not of walks that need read
-lines — the judgement is per mod and is the owner's. Folder-to-walk mapping was
+lines — the judgement is per mod and is the user's. Folder-to-walk mapping was
 done by name only and is a lower bound. And it counts C# only: prose shipped
 purely in XML (labels, descriptions, backstories, `rulesStrings`) is not in it.
 
@@ -861,7 +861,7 @@ The named text surfaces, strongest case first:
 ## 11. The read axis's falsification test
 
 This axis fails if it does not turn Oracle red, and fails differently if it turns
-into owner-attention spent on lint work.
+into user-attention spent on lint work.
 
 ```
 PROVE   Oracle moves from unvalidated to REFUSED-or-RED once its read
@@ -887,7 +887,7 @@ improving; it is the sample being chosen.
 
 ## 12. The `must hear` axis — ruled, and deliberately not a gate
 
-Owner ruling, 2026-09-17: **add a third `must hear` axis**, chosen over binding
+The user's ruling, 2026-09-17: **add a third `must hear` axis**, chosen over binding
 only sound's fixed parts (bed defs, cue strings, volumes) and over leaving sound
 unjudged. It came with a condition, verbatim:
 
@@ -899,11 +899,11 @@ recorded and judged, but it **never refuses a mod and never holds a build**:
 - There is **no hear floor.** §10.5's read floor refuses a mod whose validated read
   lines have no component claiming them. The hear axis has no equivalent — an
   unclaimed hear line is not an error, because nothing about sound is expected to
-  be settled before he has played it.
+  be settled before the user has played it.
 - **Sound work does not wait for this axis to exist.** AtmosphericBase's sound
   channel proceeds now; the axis catches up. This is the opposite of the read
   axis, which had to exist before Oracle could be judged at all.
-- **He is the only judge, always** — audio has no screenshot, so there is no
+- **The user is the only judge, always** — audio has no screenshot, so there is no
   artifact a model can assess. Every hear line is effectively §10.2's `open`
   class in terms of who may pass it, but *without* the sampling apparatus, because
   a bed is not a generator: it is one authored sound that either plays in the right
@@ -915,6 +915,6 @@ recorded and judged, but it **never refuses a mod and never holds a build**:
 
 ⚠️ **Never specified, and now never will be via this route**: the section format,
 the evidence artifact, and whether a `hears=` join exists at all. `NORTH_STAR_HEAR_AXIS_1`
-was retired outright by the owner 2026-09-17 ("sound is validated by PLAYTESTING,
+was retired outright by the user 2026-09-17 ("sound is validated by PLAYTESTING,
 never by the automated north star script") — not merely non-blocking, dropped. Sound
-is judged by him in play, full stop. Do not build a gate here later without his word.
+is judged by the user in play, full stop. Do not build a gate here later without the user's word.

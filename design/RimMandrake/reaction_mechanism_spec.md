@@ -9,7 +9,7 @@ the shipped `RM_CompPlantAlarm`. Assembly: `mandrake.rm.creaturebehaviors`.
 ## Why this document exists
 
 **Four separate items are each about to build "a thing notices you and its neighbours react."** One of
-them already shipped. The owner's own instinct this session was to generalise on a mechanism's second
+them already shipped. The user's own instinct this session was to generalise on a mechanism's second
 occurrence rather than copy it; this is the fourth, so the question is no longer whether to generalise
 but what the generalisation actually is.
 
@@ -60,7 +60,7 @@ mod set without the content) and not for the mechanism.
    far a chain reaches, or how many pawns one disturbance can ultimately produce. In the open that is a
    bad fight; in a hive corridor where retreat is a single tile wide, it is a colony wipe with no
    decision in it.
-4. **No cancel path.** The stench grenade must be able to end a reaction in progress — the owner ruled
+4. **No cancel path.** The stench grenade must be able to end a reaction in progress — the user ruled
    it repels every animal in the biome, wasps included — and nothing in the shipped comp can be told to
    stop or to be ignored.
 
@@ -100,8 +100,8 @@ Each consumer owes a number, and the item that builds it must write the number d
 - **wasp hive** — how many wasps exist per hive and per map at once. ⚠️ This is a **performance** bound
   before it is a balance bound.
 - **ant hive** — how many ants converge, and 🔴 **the hive must telegraph** (sound, sealed doors, visible
-  rallying). A reacting enemy the player cannot read is unfair rather than tense; that was the owner's
-  own stated cost when he chose the reacting hive.
+  rallying). A reacting enemy the player cannot read is unfair rather than tense; that was the user's
+  own stated cost when the user chose the reacting hive.
 
 ⛔ **No consumer ships with "the default is fine."** The default is 18 cells and 2500 ticks, chosen for
 a single guardian plant in the Rot, and it is not a hive.

@@ -2,7 +2,7 @@
 
 This is the GSS instance of the contact-board method in `rich_screenshot_art_prereview.md`. The board is staged in game,
 captured off screen in one frame, cut into one crop per subject, and passed through the cheap checks and then one
-batched image read. After that, the owner's policy decides what happens to each finding.
+batched image read. After that, the user's policy decides what happens to each finding.
 
 **Status:** built and selftested offline. **Never run live.** The companion DLL has to be deployed with the game down first.
 
@@ -16,7 +16,7 @@ batched image read. After that, the owner's policy decides what happens to each 
 |---|---|---|
 | STAGING | a refused op, `OFF_CELL`, `OUT_OF_FRAME`, `BAD_BOARD` | Fixed silently: re-stage (nudge the origin, try another rotation, or fix the recipe) and re-capture. A staging fault hides the art, so it always comes first. |
 | ART_FIX | `MISSING_TEXTURE`, `HOLE`, `TRUNCATED`, or a catalogued draw-code defect | Fixed without asking. Search the art ledger first (`artpipe_state.py find`), then regenerate or patch, then re-run the board. |
-| JUDGEMENT | `WRONG_COLOUR`, `IDENTICAL`, `REF_DRIFT`, `OVERFLOW`, `EMPTY`, any vision FAIL or UNSURE, a catalogued design question, any check it does not know | Sent to the owner board, and nothing else is. |
+| JUDGEMENT | `WRONG_COLOUR`, `IDENTICAL`, `REF_DRIFT`, `OVERFLOW`, `EMPTY`, any vision FAIL or UNSURE, a catalogued design question, any check it does not know | Sent to the user board, and nothing else is. |
 
 The catalogue (`autofix.KNOWN`) currently holds two entries:
 - `cord_unpowered` is **ART_FIX**. GPT A19 confirmed that the dark power strip is drawn at aspect 1. The fix is to draw it at 0.5.
@@ -49,4 +49,4 @@ python3 -m artboard.live gss_states --origin <x,z>                 # stage, plat
 python3 -m artboard.autofix <out> --vision answers.txt             # triage.md: staging / art fix / owner
 ```
 
-Afterwards, save the board as a keeper so the owner can walk it in game (visuals are reviewed in game, not in browser sheets).
+Afterwards, save the board as a keeper so the user can walk it in game (visuals are reviewed in game, not in browser sheets).

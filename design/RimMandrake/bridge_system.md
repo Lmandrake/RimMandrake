@@ -2,7 +2,7 @@
 
 # The RimMandrake live-game bridge — architecture, control and intention
 
-*Written 2026-10-10 by FOUNDRY (offline pass, no bridge taken) on the owner's order:
+*Written 2026-10-10 by FOUNDRY (offline pass, no bridge taken) on the user's order:
 "document the ENTIRE bridge system and intention... all of it. Debugging, control,
 everything." This is the **architecture / control / intention** half. A sibling document
 covers debugging, observability and testing. Both are written to be handed to an external
@@ -34,7 +34,7 @@ live session at a time.*
 | **GABP** | the wire protocol RBS speaks (`gabp/1`) |
 | **GABS** | Pardeike's optional launcher/broker for RBS. **We do not use it.** We run "direct mode" |
 | **JawaBench** | *our* companion assembly `JawaBench.BridgeTools.dll`. It adds `jawa/*` and `deepfire/*` tools |
-| **seat / window** | an agent window: `BENCH` (with the owner) or `FOUNDRY` (autonomous queue). `OWNER` is the human |
+| **seat / window** | an agent window: `BENCH` (with the user) or `FOUNDRY` (autonomous queue). `OWNER` is the human |
 | **the lease / the lock** | who may drive the bridge. Recorded by `rimflow bridge` |
 | **belt** | FOUNDRY's continuous autonomous mode: subagents run live suites back to back |
 | **cold load** | launching RimWorld from nothing to a usable state |
@@ -57,22 +57,22 @@ human clicking**. Concretely, it is used to:
    (`skills/rimbridge/SKILL.md` §2, "The one law").
 2. **Author content in the live world.** Planet tiles and biomes (33+ `jawa/world_*`
    tools), maps, pawns (`skills/rimbridge/references/*-authoring.md`).
-3. **Stage scenes for the owner to judge.** Review maps and keeper savegames
+3. **Stage scenes for the user to judge.** Review maps and keeper savegames
    (CLAUDE.md "Options he must LOOK at ship as a savegame").
 4. **Run regression and north-star suites** unattended in "belt" mode
    (Relentless game_prove lane, `src/RimMandrake/rimflow/relentless_live_round.py`).
 5. **Observe health.** TPS, hangs and log loops (the sibling document's half).
 
-The ideal it serves (CLAUDE.md "How we debug", owner 2026-10-01): *every mod gets a
+The ideal it serves (CLAUDE.md "How we debug", the user 2026-10-01): *every mod gets a
 functional script and is debugged through it*. The bridge is what those scripts drive.
 
 ### 1.2 Who uses it
 
 | actor | how | authority |
 |---|---|---|
-| **OWNER** (Lukas) | plays the game; announces game state (`./game`); overrides the lease (`./bridge bench\|foundry\|free`) | final. His `./bridge` lands in the same ledger file |
+| **OWNER** (Lukas) | plays the game; announces game state (`./game`); overrides the lease (`./bridge bench\|foundry\|free`) | final. The user's `./bridge` lands in the same ledger file |
 | **FOUNDRY** | the main driver: belt suites, proofs, deploy→restart cycles | "FOUNDRY now owns bridge driving directly" (DOC `skills/rimbridge/SKILL.md:47-57`). It may reboot the game without asking (DOC `GAME_STATE_WORKFLOW.md:44-67`) |
-| **BENCH** | drives only for L3 evaluation sittings and joint live reviews with the owner | DOC `skills/rimbridge/SKILL.md:54-57` |
+| **BENCH** | drives only for L3 evaluation sittings and joint live reviews with the user | DOC `skills/rimbridge/SKILL.md:54-57` |
 | **subagents** of either seat | do the actual driving in belt mode ("one subagent engaged with the Bridge whenever it is available", the retired FOUNDRY.md, in git history) | inherit the parent seat's lease. **No per-subagent identity exists** (MEASURED, §4.1) |
 | **scheduled observers** | `tps_observer.py` (every 2 min) runs as a Windows scheduled task, per its docstring | read-only. They do not take the lease |
 
@@ -82,31 +82,31 @@ functional script and is debugged through it*. The bridge is what those scripts 
    drivers made the bridge **stuck, not crashed**. It recovered when the other call
    finished (DOC `skills/rimbridge/SKILL.md:97-105`, measured 2026-08-15). The bigger
    cost is that you cannot tell whose action changed the world.
-2. **The lease errs toward ALLOWING, never mutual lockout** (owner 2026-09-02, CLAUDE.md).
+2. **The lease errs toward ALLOWING, never mutual lockout** (the user 2026-09-02, CLAUDE.md).
    A hold whose seat has written no ledger event for 45 minutes is simply taken.
    `--force` always works and is recorded.
-3. **The owner overrides both seats** (`./bridge`).
-4. **Holding the bridge is blanket authorization** (owner 2026-09-19): start Steam, launch,
+3. **The user overrides both seats** (`./bridge`).
+4. **Holding the bridge is blanket authorization** (the user 2026-09-19): start Steam, launch,
    cold-load, kill and relaunch, all without asking.
-5. **A reboot is the seat's to call** (owner 2026-09-02). It is gated only on the bridge
+5. **A reboot is the seat's to call** (the user 2026-09-02). It is gated only on the bridge
    being free or yours, and on the ~15–25 min cost. With the game up, a seat may take the free bridge,
-   deploy and restart when the bridge is free, ours or stale (45 min), his OWNER hold only 45 min after his last interaction (owner card 2026-10-30), never for flyer
-   flight, each act in his digest (class `bridge idle`). His presence at the machine is not an event
-   (owner 2026-10-30): nothing waits on his input clock.
+   deploy and restart when the bridge is free, ours or stale (45 min), the user's OWNER hold only 45 min after the user's last interaction (the user's card 2026-10-30), never for flyer
+   flight, each act in the user's digest (class `bridge idle`). The user's presence at the machine is not an event
+   (the user 2026-10-30): nothing waits on the user's input clock.
 6. **`success: true` is not evidence.** Write → read back the raw field → look
    (DOC `skills/rimbridge/SKILL.md:39-41`).
-7. **The owner announces states the machine cannot see; anyone may measure the ones it can.**
-   DEPLOYING vs DOWN and GOING_DOWN vs UP are his. UP/DOWN/LOADING are measured by probe
+7. **The user announces states the machine cannot see; anyone may measure the ones it can.**
+   DEPLOYING vs DOWN and GOING_DOWN vs UP are the user's. UP/DOWN/LOADING are measured by probe
    (MEASURED `src/RimMandrake/rimflow/probe.py`, §4.2).
 
 ### 1.4 What the bridge is NOT for
 
-- ⛔ **Unattended live flight tests or flight screenshot hunts.** The owner said it three
+- ⛔ **Unattended live flight tests or flight screenshot hunts.** The user said it three
   times on 2026-09-25 (CLAUDE.md). Verify flight with a deterministic state read of
   `Pawn_FlightTracker` (`jawa/pawn_flight`), or wait for a joint session.
-- ⛔ **Fullscreening, maximizing or focus-stealing the game window** (owner 2026-10-04,
+- ⛔ **Fullscreening, maximizing or focus-stealing the game window** (the user 2026-10-04,
   memory `dont-fullscreen-or-focus-the-game`).
-- ⛔ **Hot-reloading defs.** `jawa/hot_reload_defs` is RETIRED (owner 2026-09-03). The
+- ⛔ **Hot-reloading defs.** `jawa/hot_reload_defs` is RETIRED (the user 2026-09-03). The
   client refuses it (MEASURED `rimbridge_client.py:160-181`, `_retired`). It is still
   compiled into the DLL (MEASURED: `hot_reload_defs` appears in `JawaBenchDebugGems1.cs`),
   so a client other than `rimbridge_client.py` can still call it.
@@ -116,7 +116,7 @@ functional script and is debugged through it*. The bridge is what those scripts 
 - ⛔ **Worldgen in any form.** Players receive a fixed world (CLAUDE.md). The world tools
   exist to author THE map, never to roll alternatives.
 - ⛔ **Proving DLC-absent configurations.** All five expansions are always loaded
-  (owner 2026-09-19 and 2026-09-26).
+  (the user 2026-09-19 and 2026-09-26).
 - ⛔ **Being an LLM transport.** In-game LLM calls shell out to `claude -p` (CLAUDE.md
   2026-09-05). The bridge is the *outside-in* control path only.
 
@@ -310,7 +310,7 @@ MEASURED `rimbridge_client.py:273-560`:
   `StepTicksAsync`, `RunForTicksAsync` and `RunUntilAsync`, and call other tools via
   `ctx.Tools.CallAsync` (DOC README:206-216).
 - **The bridge answering is not the game being drivable.** The game becomes drivable
-  ~40 s after the bridge first responds (owner measurement 2026-08-14). Hold mutations;
+  ~40 s after the bridge first responds (the user's measurement 2026-08-14). Hold mutations;
   `load_session.py --settle` waits this out (DOC `skills/rimbridge/SKILL.md:156-161`).
 - **Two concurrent clients:** each gets its own socket and session. The server-side
   serialization model is **UNVERIFIED** (no source). The only measurement is that two
@@ -532,11 +532,11 @@ on every driver (including subagents and ad-hoc `Transient/*.py` scripts) choosi
 
 (`infrastructure/GAME_STATE_WORKFLOW.md:22-38`; states in `model.py:283`.)
 
-- **Recorded** by `game` ledger events. The owner announces with `./game <state>`. A seat
-  relaying him adds `--said "<his words>"`; a restart a seat calls itself adds `--why "<its
-  reason>"` (each lands in its own event field; owner by card 2026-10-11).
+- **Recorded** by `game` ledger events. The user announces with `./game <state>`. A seat
+  relaying the user adds `--said "<his words>"`; a restart a seat calls itself adds `--why "<its
+  reason>"` (each lands in its own event field; the user by card 2026-10-11).
   `./game` builds a sentence and execs `broadcast.py`. From a seat that only stamps the ledger
-  and messages no window (owner 2026-09-29). From the owner it also broadcasts.
+  and messages no window (the user 2026-09-29). From the user it also broadcasts.
 - **Measured** by `rimflow/probe.py` (MEASURED):
   - **Process:** `tasklist.exe` finds `RimWorldWin64`.
   - **Bridge:** under WSL, `netstat.exe -ano -p TCP` shows LISTENING on the port scraped
@@ -550,7 +550,7 @@ on every driver (including subagents and ad-hoc `Transient/*.py` scripts) choosi
 - ⚠️ **"UP" means "a socket is LISTENING", not "the game is drivable".** The listener opens
   during the load, long before the ~40 s post-ready settle. It also stays open in a zombie
   session (§2.8) and while the main thread is wedged (runbook classes 2, 3, 7).
-- `./game` warns loudly (it never refuses) when the live ModsConfig is not the owner's FULL list
+- `./game` warns loudly (it never refuses) when the live ModsConfig is not the user's FULL list
   (MEASURED `game:114-128`). The check runs `modlist_swap.py --status` with stderr discarded,
   so a failing check is silent.
 - `rimflow next` offers `needs: bridge` items only when the state is UP or GOING_DOWN and the
@@ -567,7 +567,7 @@ on every driver (including subagents and ad-hoc `Transient/*.py` scripts) choosi
 | `bridgetools/launch_and_wait.sh` → `launch_ready.py` | `cmd.exe /c start "" steam://rungameid/294100` | `taskkill.exe /PID <pid> /F` per pre-existing game, waits for exit | old Player.log **moved** to `<data root>\scratch\playerlog_archive\` first; then one new process started after the launch, `Bridge token:` in a log written after the launch, listener owned by that PID, `rimbridge/ping` answers, no `Resetting mods config`, not Core-only (selftest `selftest_launch_ready.py`) | `Utils/load_policy.json`; deadline ends the attempt (exit 2), never kills |
 | `Utils/northstar_driver/live_session.py` | `powershell.exe Start-Process steam://rungameid/294100` | non-forced `taskkill`, 90 s grace, then gives up | a fresh Player.log within 90 s plus `Bridge token:` | 20 s sleep then up to 900 s |
 | `Utils/loadsweep/sweep_load.sh`, `biome_load_proof.sh`, `rimbench/gl_sheet_run.sh` | `steam.exe -applaunch 294100` | `taskkill.exe /F /IM` | `Bridge token:` | up to about 420 s |
-| owner | Steam UI | closes the game | his eyes | n/a |
+| owner | Steam UI | closes the game | the user's eyes | n/a |
 
 - CLAUDE.md says "kill by PID, not pattern" (memory `pkill-f-matches-my-own-shell`). Every
   scripted kill found uses **image name**, which is safe only because exactly one RimWorld is
@@ -642,7 +642,7 @@ on every driver (including subagents and ad-hoc `Transient/*.py` scripts) choosi
   screen to a BMP) and `system_click.py` (raw `SetCursorPos` plus mouse down and up, with no
   bounds or foreground check). Both are `python.exe` only. **Under WSL `python3` both print
   "Windows-only" and exit 0**, so a caller checking only the exit code records success. The
-  owner gave standing pre-authorisation for screenshots (2026-09-09). Clicks are meant for
+  the user gave standing pre-authorisation for screenshots (2026-09-09). Clicks are meant for
   native dialogs such as UAC or firewall prompts.
 
 ### 4.7 Background machinery (keep-alive, timers, scheduled tasks)
@@ -677,7 +677,7 @@ marked otherwise.
 | playtest journals and checkpoints | `GssPlaytest`, `FlowWorksPlaytest` | `SaveData\JawaBench\playtest\<runId>.jsonl`, `*.checkpoint.txt` | per run | **no cap or rotation found** | playtest collect tools |
 | exports / PNGs | various tools | `SaveData\DefDump\world_tiles_*`, `world_neighbors.csv`, artboard PNGs, `GenFilePaths.ScreenshotFolderPath` | on call | overwritten or unbounded | `worldview.py`, humans |
 | def dumps | `DefDumper` (RimDefDump mod) | `SaveData\DefDump\captures\<stamp>\` | `dump_request.txt` armed, then launch | `.keep` protects; the rest is UNVERIFIED | `refresh.py`, `game_paths.DEF_DUMP` |
-| dump registry | `refresh.py` | `infrastructure/state/dumps/REGISTRY.jsonl` (git) | owner freeze | append-only, line-sealed | `refresh.py` |
+| dump registry | `refresh.py` | `infrastructure/state/dumps/REGISTRY.jsonl` (git) | the user's freeze | append-only, line-sealed | `refresh.py` |
 | bridge session log | `rimbridge_client._log_session` | `D:\ClaudeWork\rimmandrake\scratch\bridge_sessions.jsonl` | every client session | **append, no rotation**; carries no seat | `northstar_driver/bridge_utilization.py` |
 | shared lease | rimflow | `D:\ClaudeWork\rimmandrake\scratch\BRIDGE_SHARED.json` | take, release, emit | overwritten | rimflow |
 | lease / game ledger | rimflow | `infrastructure/state/ledger/events/<SEAT>.jsonl` (git, `merge=union`) | events | append; git history | rimflow |
@@ -701,34 +701,34 @@ marked otherwise.
 
 ## 6. Safety rules and owner rulings
 
-Each rule below is an owner ruling (quoted where his words exist) or a hard-won project rule.
+Each rule below is the user's ruling (quoted where the user's words exist) or a hard-won project rule.
 The "enforced by" column states what actually stops a violation. "Convention" means nothing
 does.
 
 | # | rule | source | enforced by |
 |---|---|---|---|
-| S1 | **Holding the bridge is blanket authorization.** Start Steam, launch, cold-load, kill and relaunch without asking: *"Never ask that. If you have bridge, you may start steam, launch game, anything you need."* | owner 2026-09-19 (CLAUDE.md) | n/a (a permission, not a restriction) |
-| S2 | **A reboot is the seat's to call**, when the bridge is free or yours. ⛔ The exception is killing a game **he is actively playing**. If you cannot tell which game is loaded, ask one line | owner 2026-09-02 (`GAME_STATE_WORKFLOW.md:44-67`) | convention. Nothing reads which save is loaded |
-| S3 | **One driver at a time.** `rimflow bridge take`, then `release` the moment you stop. Errs toward allowing; the owner overrides | owner 2026-09-02 | the lease only (§4.1). Not enforced at the socket |
-| S4 | **Never live-test a flyer's flight unattended**, and never hunt flight screenshots. Use a state read (`jawa/pawn_flight`) or wait for the owner | owner ×3, 2026-09-25 | convention |
-| S5 | **Never fullscreen, maximize or focus-steal the game** for testing | owner 2026-10-04 | `game_focus`/`focus_heal` refuse unless `RM_FOCUS_OPT_IN` is set (§4.6) |
-| S6 | **Kill all hostiles on any review map**, at build time and on every visit (`jawa/destroy_bulk filter=nonColonists`, `jawa/incident_queue_clear`, Peaceful storyteller) | owner 2026-10-05 | implemented in `GimmeSomeSlack/human_review.py` `sweep_hostiles`; other review builders by convention |
-| S7 | **Save states are the safety net.** In-memory consequences (a pawn dying) are disposable. **What matters is never writing a bad save and never overwriting the wrong slot** | owner 2026-08-31 | convention |
+| S1 | **Holding the bridge is blanket authorization.** Start Steam, launch, cold-load, kill and relaunch without asking: *"Never ask that. If you have bridge, you may start steam, launch game, anything you need."* | the user 2026-09-19 (CLAUDE.md) | n/a (a permission, not a restriction) |
+| S2 | **A reboot is the seat's to call**, when the bridge is free or yours. ⛔ The exception is killing a game **the user is actively playing**. If you cannot tell which game is loaded, ask one line | the user 2026-09-02 (`GAME_STATE_WORKFLOW.md:44-67`) | convention. Nothing reads which save is loaded |
+| S3 | **One driver at a time.** `rimflow bridge take`, then `release` the moment you stop. Errs toward allowing; the user overrides | the user 2026-09-02 | the lease only (§4.1). Not enforced at the socket |
+| S4 | **Never live-test a flyer's flight unattended**, and never hunt flight screenshots. Use a state read (`jawa/pawn_flight`) or wait for the user | the user ×3, 2026-09-25 | convention |
+| S5 | **Never fullscreen, maximize or focus-steal the game** for testing | the user 2026-10-04 | `game_focus`/`focus_heal` refuse unless `RM_FOCUS_OPT_IN` is set (§4.6) |
+| S6 | **Kill all hostiles on any review map**, at build time and on every visit (`jawa/destroy_bulk filter=nonColonists`, `jawa/incident_queue_clear`, Peaceful storyteller) | the user 2026-10-05 | implemented in `GimmeSomeSlack/human_review.py` `sweep_hostiles`; other review builders by convention |
+| S7 | **Save states are the safety net.** In-memory consequences (a pawn dying) are disposable. **What matters is never writing a bad save and never overwriting the wrong slot** | the user 2026-08-31 | convention |
 | S8 | **Back up the Saves keepers before `save_game` and stat the folder afterwards.** It has written the current slot instead of `saveName` | CLAUDE.md "Options he must LOOK at…" | `save_guard.py` (hash-backup keepers, refuse a keeper or unknown current slot, verify by hash; `run -- <cmd>` wraps any script); `saved_base.save_base` uses it. `reviewmap.save_keeper` and ad-hoc `save_game` calls still bypass it |
-| S9 | **Options he must judge ship as a savegame**: one map, all options on a grid with a key. Saves stay until he deletes them | owner 2026-09-02 | convention |
+| S9 | **Options the user must judge ship as a savegame**: one map, all options on a grid with a key. Saves stay until the user deletes them | the user 2026-09-02 | convention |
 | S10 | **Keep hostile tests paused. Spawn hostiles at the map edge. Re-pause the moment a timed test ends.** Verify the pause by reading `ticksGame` twice | skill §4b (2026-08-12 casualties) | convention |
 | S11 | **`success: true` is not evidence.** Read back the raw field, then look | skill §2 | convention plus the tool-design rules (refusal lists) |
 | S12 | **Launch through Steam, never the bare exe** | memory 2026-08-30 | convention. All scripted launchers comply (MEASURED §4.3) |
 | S13 | **Never `search_debug_actions` on the full list; never call debug-action discovery from a suite** | skill §4; runbook row 8 | convention |
-| S14 | **`hot_reload_defs` is retired**; restart on the minimal list instead | owner 2026-09-03 | client refuses (`_retired`); the DLL still exports it |
+| S14 | **`hot_reload_defs` is retired**; restart on the minimal list instead | the user 2026-09-03 | client refuses (`_retired`); the DLL still exports it |
 | S15 | **GM (world-acting) tools are in the default build** (`--no-gm` leaves them out); `fire_raid` defaults to `dryRun=true` | csproj comment | build flag |
-| S16 | **All five DLCs in every test list** | owner 2026-09-19 | `modset_builder.tier_guard` |
-| S17 | **The owner announces DEPLOYING and GOING_DOWN**; a seat never stamps an inferred state | owner 2026-08-20/22 | `rimflow` schema (`ownerSaid` vs `why` fields) |
-| S18 | **`./game` from a seat stamps the ledger only** and never broadcasts to windows | owner 2026-09-29 | code (`broadcast.py`) |
-| S19 | **Prefer state reads to screenshots**; screenshot your own graphics before asking him to look; review visuals in game, not browser sheets | owner 2026-10-05 | convention |
+| S16 | **All five DLCs in every test list** | the user 2026-09-19 | `modset_builder.tier_guard` |
+| S17 | **The user announces DEPLOYING and GOING_DOWN**; a seat never stamps an inferred state | the user 2026-08-20/22 | `rimflow` schema (`ownerSaid` vs `why` fields) |
+| S18 | **`./game` from a seat stamps the ledger only** and never broadcasts to windows | the user 2026-09-29 | code (`broadcast.py`) |
+| S19 | **Prefer state reads to screenshots**; screenshot your own graphics before asking the user to look; review visuals in game, not browser sheets | the user 2026-10-05 | convention |
 | S20 | **A subagent waiting on a cold load must block in a foreground loop**, never end its turn to wait for a notification. A background agent dies after 600 s of silence | skill §0b; CLAUDE.md | convention (brief text) |
 | S21 | **Read `BRIDGE` / `bridge who`** to see whether the bridge is free | CLAUDE.md | convention |
-| S22 | **Never assume the bridge is unavailable**; check `bridge who` before briefing "no bridge" | owner 2026-09-26 | convention |
+| S22 | **Never assume the bridge is unavailable**; check `bridge who` before briefing "no bridge" | the user 2026-09-26 | convention |
 
 ---
 
@@ -762,7 +762,7 @@ costs a cold load or more, or misleads a decision; **M** = costs a session or mi
 |---|---|---|---|---|---|---|---|---|
 | P1 | **RBS/SDK version skew** | Steam auto-updates RBS (it did on 2026-10-07) under an already-built companion | companion register error and zero `jawa/` tools, **or** a `MissingMethodException` only when a particular tool runs | anyone trusting the csproj claim "skew impossible by construction" | `load_session.py`'s census gate; `get_bridge_status` lists companion errors (DOC README:216) | no record of which RBS version a run used; no auto-rebuild; not pinned | stamp the RBS version and SDK assembly hash into the `[JawaBench] context` line and the TPS session file. Rebuild the companion when it changes. Consider pinning RBS as a local (non-Workshop) mod copy | **H** |
 | P2 | **Attention gate blocks calls** | RBS 2.3.0 "blocking attention" after a hard log error or failed operation (DOC README:53). Whether direct mode is affected is UNVERIFIED | after the first red error, ordinary calls refuse or stall while diagnostics answer | a session diagnosing "the bridge broke" or "the game hung" | none. The client never calls `attention/current` or `ack` (MEASURED) | policy doc (`docs/attention-policy.md`) not on disk | fetch the upstream policy. Teach the client to detect an attention refusal, print it, and offer `attention/ack`. The watchdog should report the attention state | **H** (if direct mode is affected) |
-| P3 | **Lease not enforced at the socket** | a subagent, ad-hoc `Transient/*.py` or observer drives without `take` | wedged calls; world changes nobody can attribute | both seats, the owner | convention; `modset_builder` gate only | client and server know nothing of the lease | make `RimBridge.connect()` call `bridge_gate` for non-read tools (fail closed, with an explicit override flag), and write seat plus holder into `bridge_sessions.jsonl` | **H** |
+| P3 | **Lease not enforced at the socket** | a subagent, ad-hoc `Transient/*.py` or observer drives without `take` | wedged calls; world changes nobody can attribute | both seats, the user | convention; `modset_builder` gate only | client and server know nothing of the lease | make `RimBridge.connect()` call `bridge_gate` for non-read tools (fail closed, with an explicit override flag), and write seat plus holder into `bridge_sessions.jsonl` | **H** |
 | P4 | **Observer as a second driver** | `belt_watchdog` (main-thread `get_ui_state`, `tps_report`) or a scheduled observer connects while a suite has a long call in flight | probe times out → watchdog reads STALLED, or the suite's call stalls behind the probe | the watchdog's own verdict | probe timeouts (8 s per call) | no coordination between watchdog and runner | have runners publish "in long call until T" in the heartbeat, and have the watchdog skip main-thread probes inside that window | M |
 | P5 | **Partial companion load on minimal lists** | the companion hard-references five of our mod DLLs; a tier without them is loaded | some or all `jawa/` tools missing; `ReflectionTypeLoadException` | a tester concluding "tool X is broken" or "deploy failed" | init line tolerates partial types; a 19-mod list showed 301 tools on 2026-08-30 (DOC), so registration survived then | how RBS's registrar handles it now is UNVERIFIED | isolate mod-specific tools behind reflection, or a separate companion bundle per mod (`BridgeTools/JawaBench.FlowWorks/…`). Add a minimal-tier census to selftests | M |
 | P6 | **Duplicate tool name kills the whole provider** | two forks add the same `[Tool]` name, or a rename leaves an alias | every `jawa/` tool gone until restart (measured 2026-09-19) | everyone; it looks like a deploy failure | none at build time (today 398 unique, MEASURED) | `build.py` checks removals but not duplicates | `build.py` refuses on any duplicate name **or alias** in the compiled metadata | **H** |
@@ -773,12 +773,12 @@ costs a cold load or more, or misleads a decision; **M** = costs a session or mi
 | P11 | **Two RimWorld processes** | a Steam double-launch, or a relaunch before the old process exited | Player.log contention; port conflict; kill by image kills both | the probe ("RUNNING") | `taskkill /IM` kills all | no "exactly one process" assertion | assert one PID before launch and after load; kill by PID, as CLAUDE.md itself says | M |
 | P12 | **`launch_and_wait.sh` false "BRIDGE UP"** | the Steam launch silently fails (Steam not running, update pending, dialog). Stage 1 times out **without failing** and prints "log truncated" anyway, then stage 2 greps the **previous run's** log, finds the marker, and exits 0 (MEASURED from the script's control flow) | "BRIDGE UP after ~185s" with no game running | the caller and any agent chaining on its exit code | none (and its exit code is already known to be wrong in the other direction) | stage 1 has no failure exit | exit non-zero when truncation is never seen; require a RimWorld PID newer than the launch time; match the token line *after* truncation | **H** |
 | P13 | **ModsConfig reset to Core-only by RimWorld's recovery** | a def or patch exception during load (inert `MayRequire` on `<Operation>`, hit twice 2026-09-27) | the next launch is Core-only, so RBS is not active, no bridge at all, or a misleading partial game | launch wrappers (timeouts look like a slow load); P12 makes it look UP | `./game`'s warning, if anyone runs it | no pre-launch assertion of the intended tier | before every launch, parse ModsConfig and compare it with the intended tier's digest; after load, compare the `modSet` digest | **H** |
-| P14 | **Mod list loss or tearing** | `modset_builder` writes ModsConfig non-atomically; per-tier backups overwrite each other when tiers chain | a torn or wrong ModsConfig; `--restore` restores a test tier | the owner (he launches into a test list) | FULL.LATEST in git; a count-mismatch warning on restore | non-atomic write; backups not chained | atomic write; immutable timestamped backups; a `--restore` that refuses unless the count matches FULL.LATEST | M |
+| P14 | **Mod list loss or tearing** | `modset_builder` writes ModsConfig non-atomically; per-tier backups overwrite each other when tiers chain | a torn or wrong ModsConfig; `--restore` restores a test tier | the user (the user launches into a test list) | FULL.LATEST in git; a count-mismatch warning on restore | non-atomic write; backups not chained | atomic write; immutable timestamped backups; a `--restore` that refuses unless the count matches FULL.LATEST | M |
 | P15 | **Cold-load budget mismatches** | a slow load (first after reboot, a cache miss, a 33-minute load) | the watchdog says STALLED at 25 min and its remedy says kill → a healthy load is killed and the loop repeats; `launch_and_wait` gives up at ~5 min; `live_session` at 15 min | the watchdog's reader | none consistent; four different budgets in code | budgets are wall-clock constants, not progress-based | judge progress by Player.log growth and the last "Loading …" phase line; set the budget from measured history keyed by mod count; one shared constant | **H** |
 | P16 | **Timed-out mutation executes anyway, then gets retried** | a 30 s default timeout on a long call (flood ticks, map gen, save) | the late reply is dropped as abandoned, the action still happened, and the caller retries → double spawn, double raid, double save | the result counts | "never re-issue a call whose idempotence you have not established" (skill) | no idempotency key; no use of the operation journal | on timeout, poll `rimbridge/get_operation`/`wait_for_operation` by OperationId instead of retrying. Default the timeout by tool class | **H** |
-| P17 | **Main thread throttled (unfocused, Run in background off)** | the pref is lost (fresh Prefs.xml, a language switch saves prefs, a reinstall) or the owner minimises the game | `ping` OK, every main-thread call times out at 30 s, all-null `get_bridge_status` | the agent ("game hung") | watchdog signal; `focus_heal` | nothing asserts the pref before a run | preflight: read `Prefs.xml` (game down) or `jawa/prefs` (game up) and refuse an unattended run if `runInBackground` is false | M |
-| P18 | **Focus healing fights the owner** | `focus_heal` minimises his foreground window during his session | his windows minimise, keystrokes land in the game | n/a (a social cost) | ruling S5 | only with `RM_FOCUS_OPT_IN=minimise` (default off since 2026-10-10) | rely on Run in background, which `preflight()` checks | M |
-| P19 | **Our Harmony patches alter the game being measured** | the first `jawa/` call lazily installs patches on `Thing.TakeDamage`, `Pawn.Kill`, `Thing.Destroy`, `PawnGenerator.GeneratePawn`, `Pawn.SpawnSetup`, `IncidentWorker.TryExecute`, `TickManagerUpdate`, `Root.Update`, `SaveGame`/`LoadGame`, and a **blocking prefix on `WildAnimalSpawner`** | perf cost on hot paths, an exception in our postfix breaking gameplay, wild spawns blocked and left armed, and behaviour that differs between sessions with and without a `jawa/` call | TPS measurements, mod authors, **the owner's campaign** (same DLL) | try/catch around installs; counted drops | no "observer effect" statement per patch; no global off switch at runtime | one `jawa/instrumentation status\|off` tool; every patch reports its install state and cost in the context line; the blocking prefix auto-expires | **H** |
+| P17 | **Main thread throttled (unfocused, Run in background off)** | the pref is lost (fresh Prefs.xml, a language switch saves prefs, a reinstall) or the user minimises the game | `ping` OK, every main-thread call times out at 30 s, all-null `get_bridge_status` | the agent ("game hung") | watchdog signal; `focus_heal` | nothing asserts the pref before a run | preflight: read `Prefs.xml` (game down) or `jawa/prefs` (game up) and refuse an unattended run if `runInBackground` is false | M |
+| P18 | **Focus healing fights the user** | `focus_heal` minimises the user's foreground window during the user's session | the user's windows minimise, keystrokes land in the game | n/a (a social cost) | ruling S5 | only with `RM_FOCUS_OPT_IN=minimise` (default off since 2026-10-10) | rely on Run in background, which `preflight()` checks | M |
+| P19 | **Our Harmony patches alter the game being measured** | the first `jawa/` call lazily installs patches on `Thing.TakeDamage`, `Pawn.Kill`, `Thing.Destroy`, `PawnGenerator.GeneratePawn`, `Pawn.SpawnSetup`, `IncidentWorker.TryExecute`, `TickManagerUpdate`, `Root.Update`, `SaveGame`/`LoadGame`, and a **blocking prefix on `WildAnimalSpawner`** | perf cost on hot paths, an exception in our postfix breaking gameplay, wild spawns blocked and left armed, and behaviour that differs between sessions with and without a `jawa/` call | TPS measurements, mod authors, **the user's campaign** (same DLL) | try/catch around installs; counted drops | no "observer effect" statement per patch; no global off switch at runtime | one `jawa/instrumentation status\|off` tool; every patch reports its install state and cost in the context line; the blocking prefix auto-expires | **H** |
 | P20 | **World-acting tools on a canonical save** | the GM tools are in every game; a script aimed at a test map runs while a canonical world save is loaded | a raid, explosion, storyteller swap or `static_call` on that save | the script (it targets "current map") | `dryRun` defaults; S2's one-line question | no runtime knowledge of which save is loaded | companion refuses GM tools when the loaded save's name is in a campaign list (or the colony name matches) unless `confirmCampaign=true` | **H** |
 | P21 | **`save_game` overwrites the wrong slot** | `saveName` not honoured (state-dependent, 2026-08-24) | a keeper or campaign save overwritten | the caller (the tool returns the requested path with `exists:true`) | convention S8 | not enforced | a `jawa/save_as` tool that refuses if the target exists or differs from the current slot, and returns the real path plus size and mtime of every changed file | **C** |
 | P22 | **Zombie load reads as UP** | `ErrorWhileLoadingGame` after `game_loaded`; the process keeps answering | plausible numbers from a world in memory; the probe says UP | everyone, including `rimflow next` | the canary in some scripts (`first_light.py`, `w9_run.py`) | not in the probe, not universal | probe and session start: grep this run's log for `ErrorWhileLoadingGame` after settling; mark the game ZOMBIE and refuse bridge work | **H** |
@@ -800,9 +800,9 @@ costs a cold load or more, or misleads a decision; **M** = costs a session or mi
 | P38 | **Discovery tools livelock the full list** | `search_debug_actions` or `list_debug_action_roots` on 600 mods | AppHang, process killed, a cold load lost | a new agent following the README | skill warnings; runbook row 8 | client does not refuse them | add both to the client's refusal list when the modSet count exceeds N | M |
 | P39 | **`modlist_swap.py` while the game is up** | a swap during a session | file written; the game ignores it; the next launch differs from what the session believed | the next launcher | none (no running-game or lease check, MEASURED) | — | reuse `modset_builder`'s `game_running()` and `bridge_ok()` | M |
 | P40 | **OS tools report success under the wrong interpreter** | `system_screenshot.py` or `system_click.py` run with `python3` | exit 0, no file, no click | callers checking only the exit code | stderr line | exit code 0 | exit non-zero when not on Windows | L |
-| P41 | **Save corruption around our patches** | the TPS sampler patches `GameDataSaveLoader.SaveGame`/`LoadGame`; an exception or slow postfix during save | a partial or slow save | the owner | `UnpatchAll` rollback on install failure only | no proof that the save postfix is exception-safe | wrap every save/load patch body in try/catch with a counted error; a selftest that saves with patches installed | M |
+| P41 | **Save corruption around our patches** | the TPS sampler patches `GameDataSaveLoader.SaveGame`/`LoadGame`; an exception or slow postfix during save | a partial or slow save | the user | `UnpatchAll` rollback on install failure only | no proof that the save postfix is exception-safe | wrap every save/load patch body in try/catch with a counted error; a selftest that saves with patches installed | M |
 | P42 | **Upstream source missing locally** | the reviewer or an agent needs RBS internals (threading, attention, port fallback, registrar) | answers become UNVERIFIED or guessed | everyone | the Workshop README (473 lines) | `vendor/mod_sources/RimBridgeServer-main` referenced but absent | re-vendor the source at the installed version (2.3.0) with a commit SHA, and keep it in sync on update (ties to P1) | M |
-| P43 | **UltraSpeedBoost changes speed 4 everywhere** | RBS enables `TickManager.UltraSpeedBoost` at startup (DOC README:300) | speed-4 timing and TPS differ from vanilla, including in his campaign | perf numbers; the owner's feel of speed 4 | none | — | record the boost flag in each TPS session; decide whether to turn it off at startup for perf tests | L |
+| P43 | **UltraSpeedBoost changes speed 4 everywhere** | RBS enables `TickManager.UltraSpeedBoost` at startup (DOC README:300) | speed-4 timing and TPS differ from vanilla, including in the user's campaign | perf numbers; the user's feel of speed 4 | none | — | record the boost flag in each TPS session; decide whether to turn it off at startup for perf tests | L |
 | P44 | **One generation of Player.log** | two relaunches between observer passes, or a crash then an immediate relaunch | the crashing run's log is gone | crash forensics | companion archives Player-prev at start; observers every 2 min; the watchdog copies it | the companion can only archive if it loads; observers depend on scheduled tasks whose installation is not in the repo | launch wrappers copy `Player.log` to the archive *before* killing or launching | M |
 
 **The five scariest, in order:** P12 (a false "BRIDGE UP" from the previous run's log),

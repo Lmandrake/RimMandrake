@@ -1,19 +1,19 @@
 # Deep dive: how far does "no donor art kept" reach? (mod audit card C17)
 
-*FOUNDRY, 2026-10-10. Owner order, by card ("Study first"): work out what each reading of the rule costs
+*FOUNDRY, 2026-10-10. The user's order, by card ("Study first"): work out what each reading of the rule costs
 before deciding how far it reaches. Offline only: no bridge, no game, no game-code edits, no mod removed.
-Owner question C17 is in `design/RimMandrake/mod_audit/GPT_PACKAGE.md` and `OWNER_CARDS.md`.*
+The user question C17 is in `design/RimMandrake/mod_audit/GPT_PACKAGE.md` and `OWNER_CARDS.md`.*
 
 ## 1. The ruling being scoped
 
-- **2026-10-05, owner, typed** (memory note `no-donor-art-kept`; quoted in `mod_audit/SCENARIO_BRIEF.md` §2):
+- **2026-10-05, the user, typed** (memory note `no-donor-art-kept`; quoted in `mod_audit/SCENARIO_BRIEF.md` §2):
   *"any remaining MLIE, donor, alpha animals, alpha biomes, etc. art MUST be regenerated at least once for me
   tonight and wired into the sheets, ok? I don't want to review donor art. We're not keeping any."* Same day:
   *"I DO want to see donor art in "past art" so I can see where something came from though, please. I just
   don't want it to be all there is."*
 - **Same night, by question card:** vanilla Core/DLC art counts as donor too ("Replace vanilla too"). Every
   vanilla-only **row on a review sheet** also gets a render of ours.
-- **2026-10-03, owner, typed** (`design/RimMandrake/sound_sourcing_options_2026-10-02.md` line 3): *vanilla
+- **2026-10-03, the user, typed** (`design/RimMandrake/sound_sourcing_options_2026-10-02.md` line 3): *vanilla
   sounds ship as final for now, no retuning; sound work has not started.*
 
 Both art rulings were made **about biome review sheets** (creature, plant and terrain rows from the donor mods
@@ -193,7 +193,7 @@ bundle art):
 - 5,856 of 7,994 jobs came back ok (73%), so it takes about **1.37 jobs per accepted image**.
 - The last 7.5 days produced **3,220 ok images on 8 Codex workers, about 430 a day**. The daily peak is 665.
 - A job uses about **0.24%** of its worker's weekly Codex meter. The meters were at 99% and "grumpy" today.
-- Owner redos after review are not measured here. A **×1.25** allowance is an ASSUMPTION.
+- The user redos after review are not measured here. A **×1.25** allowance is an ASSUMPTION.
 
 So one image costs about 1.7 jobs, and one asset costs files-per-asset × 1.7 jobs.
 
@@ -214,8 +214,8 @@ So one image costs about 1.7 jobs, and one asset costs files-per-asset × 1.7 jo
 - **Sound.** There is no sound pipeline. Sound work has not started (the 2026-10-03 ruling).
   `D:\Luke\dev\MandrakeAudio\` holds 23.5 GB of Sonniss GDC2024 audio, not yet extracted. Every clip would be
   sourced and edited by hand.
-- **The binding constraint is the owner's review time, not the pipeline.** Under the 2026-10-05 ruling every
-  replaced asset is a sheet row he looks at, and biome sittings are one biome at a time.
+- **The binding constraint is the user's review time, not the pipeline.** Under the 2026-10-05 ruling every
+  replaced asset is a sheet row the user looks at, and biome sittings are one biome at a time.
 
 **Memory, which the rule does not save.** RimWorld loads **every** texture under every active mod's
 `Textures/` at startup, referenced or not (`ModContentHolder.ReloadAll`, RimSage). So:
@@ -267,10 +267,10 @@ ELIMINATE art (586 assets) leaves with the cut.
 ## 7. Candidate readings
 
 The jobs figure is files × 1.37 × 1.25. Days are files × 1.25 ÷ ~430 accepted images a day, with no other art
-queued. Owner review is in assets, one row each. All readings sit **on top of** the ~10 days of PHASE-OUT
+queued. The user's review is in assets, one row each. All readings sit **on top of** the ~10 days of PHASE-OUT
 biome-look redraws that every reading owes (§6).
 
-| | Reading | extra donor art to replace (KEEP mods) | + vanilla, if it counts | jobs / pipeline days | owner review rows | what the player sees |
+| | Reading | extra donor art to replace (KEEP mods) | + vanilla, if it counts | jobs / pipeline days | the user's review rows | what the player sees |
 |---|---|---|---|---|---|---|
 | **1** | **Biome look only**: creatures, plants and terrain, which is what the 2026-10-05 words were about | 167 assets / 416 images | ~611 firm-vanilla biome-look paths, only as rows on our biome sheets (already ruled) | ~710 / ~1.2 d | 167 | every animal, plant and floor of the world in our register; kept mods' furniture, apparel, mechs, icons and sounds as their authors made them |
 | **2** | **Everything the player sees in the world** (C17 option A): reading 1 + furniture, apparel, items, effects, pawn looks, vehicles and ideology styles | 2,382 assets / 5,537 images (+~268 bundle assets, Outland Genetics) | 2,345 to ~2,900 vanilla world paths (~5,900 to 7,300 images, est. at 2.5 per path) | ~9,500 / ~16 d (+~10,000 to 12,500 / ~17 to 21 d with vanilla) | ~2,650 (+2,345 or more) | a world wholly in our register; vanilla-standard menus and sounds |
@@ -288,7 +288,7 @@ biome-look redraws that every reading owes (§6).
   2. They add 2,400 to 3,500 review rows to a review queue that is already the bottleneck.
   3. Space Base Furniture alone is 102 rows and ~477 MB.
 - **The vanilla clause** adds about as much again as reading 2's donor art. It was ruled by card for **sheet rows**, not for the
-  game at large, and widening it is the owner's call (`VANILLA_ART_DECIDE_REACH`).
+  game at large, and widening it is the user's call (`VANILLA_ART_DECIDE_REACH`).
 - **Reading 4.** No sound tooling exists, and it reverses a standing typed ruling.
 
 ## 8. Recommendation
@@ -297,8 +297,8 @@ biome-look redraws that every reading owes (§6).
 limited to sheet rows.** This is **narrower than C17's option A**, which would redraw kept mods' apparel and
 furniture "as for any donor", meaning reading 2 in full. The narrowing is deliberate, for the reasons below.
 
-- The rule's purpose, in the owner's own words, is that he never again reviews donor art as the final look of
-  **our** content. Reading 1 covers every row he will ever see on a biome sheet, and it costs only 167 more
+- The rule's purpose, in the user's own words, is that the user never again reviews donor art as the final look of
+  **our** content. Reading 1 covers every row the user will ever see on a biome sheet, and it costs only 167 more
   assets (~1.2 pipeline days). The other 1,561 biome-look assets on PHASE-OUT mods are owed anyway, about 10
   days (§6). Ports have so far mostly copied donor images, so that debt is real, and it comes first.
 - World-visible art on kept mods (2,382 assets) is real but expensive. It also brings no memory gain and has a
@@ -314,14 +314,14 @@ furniture "as for any donor", meaning reading 2 in full. The narrowing is delibe
 - The **off-tone** sound mods (Metal Pipe, meme tantrums, Monty Python melee) are already ELIMINATE under C19,
   so they leave without any reading of this rule.
 
-This is a recommendation. The owner decides by card (`ART_RULE_DECIDE_REACH`).
+This is a recommendation. The user decides by card (`ART_RULE_DECIDE_REACH`).
 
 ## 9. Tickets (names pass `rimflow namecheck`; not filed)
 
 | name | what |
 |---|---|
-| `ART_RULE_DECIDE_REACH` | owner card: readings 1 to 4 of §7, recommendation §8; record the answer in `mod_audit/OWNER_RULINGS.md` and the memory note |
-| `VANILLA_ART_DECIDE_REACH` | owner card: does "vanilla counts as donor" stay limited to sheet rows (as ruled), or reach the 3,964 world and 1,643 interface vanilla paths in play? |
+| `ART_RULE_DECIDE_REACH` | the user's card: readings 1 to 4 of §7, recommendation §8; record the answer in `mod_audit/OWNER_RULINGS.md` and the memory note |
+| `VANILLA_ART_DECIDE_REACH` | the user's card: does "vanilla counts as donor" stay limited to sheet rows (as ruled), or reach the 3,964 world and 1,643 interface vanilla paths in play? |
 | `LOADSET_FIX_OLDER_VERSION_FALLBACK` | `rimworld_loadset.resolve_load_folders`: add the engine's newest-older-version-folder fallback (`ModContentPack.InitLoadFolders`) for mods with no `LoadFolders.xml` and no exact folder; then re-run `defscan.py` and `assemble.py`; the 3 Adaptive Storage packs and Medieval Signs read **def_total 0** today |
 | `KEPT_MODS_REDRAW_WORLD_ART` | reading 2's backlog: per KEEP mod, in §6 order, choose override, fork or cut, then queue its world-visible art; opens with Space Base Furniture (102 assets) and Slave Outfits (9) |
 | `BORROWED_ART_CENSUS_OUR_DEFS` | list the 54 donor-art and ~460 vanilla-art assets our own defs point at, **plus the 661 ledger slots and ≥337 assets whose "ours" file is a byte copy of donor art**, by mod, as input to the sheets |

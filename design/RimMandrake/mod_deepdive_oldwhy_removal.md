@@ -1,6 +1,6 @@
 # Removal consequence analysis: the five C15 "old why" mods
 
-Owner order, typed 2026-10-10: *"I would like to remove them all. But please evaluate the consequences deeply
+The user's order, typed 2026-10-10: *"I would like to remove them all. But please evaluate the consequences deeply
 so we don't get bitten."* This is the evaluation. Nothing has been removed from any list; no game code was
 edited. Offline only (no bridge, no game). Card: `mod_audit/OWNER_CARDS.md` C15; records `records/batch_07.md`,
 `batch_09.md`, `batch_11.md`.
@@ -193,7 +193,7 @@ goes from non-zero to zero.
 
 Power: removal **lowers** the enemy ceiling (Destiny exotics and charge-spacer guns out of generic raids, Goliath
 guns out of Jawa grunts' hands) and **narrows mechanoid raids** by about 30% of their kinds. The second is the real
-flavour hole; the owner's 2026-08-15 *"We are keeping the mechanoids"* (`design\Jawa\droid_ruling.md`,
+flavour hole; the user's 2026-08-15 *"We are keeping the mechanoids"* (`design\Jawa\droid_ruling.md`,
 `design\Jawa\worldbuilding\cherrypick_inbox.md`) is about the mechanoid faction existing, which survives on Core +
 Biotech + Odyssey kinds; the mod audit had read it as protecting Alpha Mechs specifically. Removal does not violate
 it, but the registry's KEEP reason for Alpha Mechs must be rewritten.
@@ -206,7 +206,7 @@ Replacement content, what must exist first:
 | Destiny | nothing | S | not needed |
 | WarCasket Expanded | nothing (VFE Pirates' own frames remain; `mandrake.rm.warcasket` is the long-term class) | S | not needed |
 | VQE Ancients | nothing for load safety. Flavour: the Rakata-vault quest line (`VQEQuestText_AreForsaken.xml`, `VQEPatients_AreRakata.xml`, `design\Jawa\worldbuilding\ANCIENTS_AS_RAKATA_SPEC.md`) disappears with it; replacing it is our own quest work, not a port | L if wanted | steam-only, no licence found (facts `source_kind steam-only`): port nothing, write our own |
-| Alpha Mechs | nothing for load safety. Flavour: mech-raid variety; replace with our own droid/mech threats per `droid_ruling.md` if the owner wants 23 kinds back | M-L | a GitHub name-match `Smxrez/Alpha-Mechs-ReExamined` exists, identity UNVERIFIED; do not port art |
+| Alpha Mechs | nothing for load safety. Flavour: mech-raid variety; replace with our own droid/mech threats per `droid_ruling.md` if the user wants 23 kinds back | M-L | a GitHub name-match `Smxrez/Alpha-Mechs-ReExamined` exists, identity UNVERIFIED; do not port art |
 
 ## 5. Safe removal order
 
@@ -219,11 +219,11 @@ the bisection order if that one load surprises.
 | 0 | Back up `ModsConfig.xml`, `infrastructure\state\modlists\ModsConfig.FULL.LATEST.xml`, `manifest.FULL.json`, the Cherry Picker config and the canonical save; stat the Saves folder | backups exist, sizes recorded |
 | 1 | `WeaponTags_Renormalise.xml` is GENERATED (`src\RimMandrake\Utils\weapon_tag_audit.py`, "do not hand-edit"), and its own precedent for a permanently cut mod is to DELETE that mod's rows. Regenerate it (or delete the six Alpha Mechs rows and the VWE FindMod block with a header note, as earlier cuts did). Deploy StarWarsPatches | `effective_def_lint.py` on the minus-Alpha-Mechs list: `failed_ops` back to the 3 baseline rows; on FULL: unchanged |
 | 2 | Change the RimAI row in the ResearchRetag manifest so `build_retag_patches.py` emits a surviving prerequisite (RimAI's own `RimAI_AI_Level3`, or one of our tree) instead of `AM_Cryptoharmonization`; regenerate; deploy ResearchRetag | rerun `oldwhy_scan.py`: 0 references outside string-only third-party defs; the RimAI project still has a prerequisite |
-| 3 | Decide the two save repairs (owner, card): the 5 `IdeoRelic` precepts with VWE relics, and the VEF `futureQuests` row `VQE_AncientLabComplex`. Either edit a COPY of the save (relic `thingDef` -> a surviving gun, futureQuests row removed) or accept them | `oldwhy_save.py` on the copy: 0 relic / futureQuests hits; size delta matches; never edit in place |
+| 3 | Decide the two save repairs (the user, card): the 5 `IdeoRelic` precepts with VWE relics, and the VEF `futureQuests` row `VQE_AncientLabComplex`. Either edit a COPY of the save (relic `thingDef` -> a surviving gun, futureQuests row removed) or accept them | `oldwhy_save.py` on the copy: 0 relic / futureQuests hits; size delta matches; never edit in place |
 | 4 | Retarget or retire the two Rakata backstories; leave the FindMod/Conditional patches in place (they are inert without their target and cost nothing) | lint unchanged |
 | 5 | Write the 546 list (remove the five ids; nothing else) as the live ModsConfig, with the expected-log list from section 3 in hand | Cherry Picker's 66 dead entries pruned first (offline config, so it costs no load); `effective_def_lint.py` on it: only **2** failed_ops (the 3 baseline rows minus `VQEPatients_AreRakata.xml`, which stops firing); `modset_builder`/manifest identical apart from the five |
 | 6 | ONE cold load; load the canonical (or repaired) save; read the FIRST exception, not the loudest | expected: no exception; the ~900-1,100 `Could not load reference`/`Null key` errors, five relic re-rolls, the drug-policy and auto-slaughter lines, the mod-mismatch dialog. Anything else is new |
-| 7 | Re-save under a NEW name and stat the Saves folder (the `save_game` slot trap), then decide with the owner whether it replaces `canon.yml` `start_savegame`; update registry rows, FULL.LATEST, `manifest.FULL.json`; optionally re-run the Armoury generators (their FindMod blocks for absent mods drop out) | second load of the re-saved game: 0 `Could not load reference` lines for these mods |
+| 7 | Re-save under a NEW name and stat the Saves folder (the `save_game` slot trap), then decide with the user whether it replaces `canon.yml` `start_savegame`; update registry rows, FULL.LATEST, `manifest.FULL.json`; optionally re-run the Armoury generators (their FindMod blocks for absent mods drop out) | second load of the re-saved game: 0 `Could not load reference` lines for these mods |
 
 Fallback bisection if step 6 shows an unexplained error: restore and remove Destiny + WarCasket Expanded first
 (zero lint delta), then VWE, then Ancients, then Alpha Mechs (the Harmony-heavy, most-referenced one).
@@ -237,7 +237,7 @@ Fallback bisection if step 6 shows an unexplained error: restore and remove Dest
 2. **Five ideoligions' relics are silently re-rolled at random.** `Precept_ThingDef.ExposeData` repairs a null relic
    on load: one error each, then `ThingDef = def.Worker.ThingDefs.RandomElement().def`, an UNWEIGHTED pick from every
    ThingDef with a `relicChance` (RimSage; review F3). No null survives, but five factions' named relics become
-   arbitrary weapons, possibly ones Cherry Picker cuts or the owner banned, and nothing reports which. MEASURED
+   arbitrary weapons, possibly ones Cherry Picker cuts or the user banned, and nothing reports which. MEASURED
    presence (5). Choose the replacement relics, or accept a random pick, before removal (step 3).
 3. **Our own generated patches break.** `WeaponTags_Renormalise.xml` logs six red patch failures the moment Alpha
    Mechs goes, and `RUT_ResearchRetag.xml` leaves RimAI's `RimAI_Subspace_Gravitic_Penetration` with ZERO
@@ -245,8 +245,8 @@ Fallback bisection if step 6 shows an unexplained error: restore and remove Dest
    one. Both are fixed at their generators (steps 1-2), never by a counter-patch.
 4. **~900-1,100 load errors and a mod-mismatch dialog on the first save load.** Expected and harmless, but a bridge
    `load_game_ready` behind a modal, or a launch gate that counts errors, will read it as a failure.
-5. **Mechanoid raids lose 7 of 23 kinds and three bosses.** Not a crash; a flavour hole the owner should see named
-   before he loses it. The audit's KEEP verdict for Alpha Mechs rested on reading the 2026-08-15 ruling as
+5. **Mechanoid raids lose 7 of 23 kinds and three bosses.** Not a crash; a flavour hole the user should see named
+   before the user loses it. The audit's KEEP verdict for Alpha Mechs rested on reading the 2026-08-15 ruling as
    protecting this mod.
 6. **Third-party code holding removed names:** Vanilla Trading Expanded's price history (127 def-keyed rows), Work
    Tab's priorities (72 rows), VEF's faction-spawning `ignoredFactions` row, Big and Small's `BS_scribedCache` (2 AM
@@ -274,12 +274,12 @@ Ancients edits `CookSpeed`, `EnvironmentDark`'s nullifying genes, and puts a `Di
 | `OLDWHY_MODS_RETIRE_IN_FIVE_STEPS` | the umbrella: steps 0-7 above, one cold load |
 | `WEAPONTAGS_RENORMALISE_HARDEN_AM_ROWS` | delete the six AM rows and the dead VWE block via `weapon_tag_audit.py` (step 1) |
 | `RETAG_RIMAI_PREREQ_RESTORE_LEVEL3` | make `build_retag_patches.py` emit a surviving prerequisite for `RimAI_Subspace_Gravitic_Penetration` (step 2) |
-| `SAVE_RELIC_PRECEPTS_REPAIR_VWE_NULLS` | the five VWE relic precepts (step 3; owner picks replacements or accepts the engine's random re-roll) |
+| `SAVE_RELIC_PRECEPTS_REPAIR_VWE_NULLS` | the five VWE relic precepts (step 3; the user picks replacements or accepts the engine's random re-roll) |
 | `VEF_FUTUREQUEST_PROBE_NULL_QUESTDEF` | prove or scrub the `VQE_AncientLabComplex` future-quest row (step 3) |
 | `RAKATA_BACKSTORIES_REWIRE_WITHOUT_VQEA` | the two orphaned Rakata backstories (step 4) |
 | `CHERRYPICKER_ENTRIES_PRUNE_DEAD_DEFS` | 66 dead Cherry Picker entries (step 7) |
 | `MODLIST_RECORDS_SYNC_AFTER_OLDWHY` | FULL.LATEST, manifest, registry rows, About loadAfter tidy (step 7) |
-| `MECHANOID_ROSTER_FILL_AFTER_ALPHAMECHS` | owner's call: replace the 7 lost mech kinds with our own, or accept 16 |
+| `MECHANOID_ROSTER_FILL_AFTER_ALPHAMECHS` | the user's call: replace the 7 lost mech kinds with our own, or accept 16 |
 | `MECH_GUNS_AUDIT_IN_JAWA_KITS` | independent of removal: our renormalise patch hands Goliath-class mech guns to Jawa grunts today |
 | `BIGSMALL_CACHE_PROBE_DEAD_AM_ORIGINALS` | check Big and Small tolerates its two cached AM originals |
 
