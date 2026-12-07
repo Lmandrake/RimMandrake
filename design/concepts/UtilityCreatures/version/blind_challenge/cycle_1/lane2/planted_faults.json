@@ -1,0 +1,166 @@
+[
+ {
+  "id": "PF_ORDER_BREAK_KEEPS_COMMAND",
+  "file": "src/RimMandrake/UtilityCreatures/Source/Kernel/RM_OrderKernel.cs",
+  "old": "\t\t\tRM_CommandKind droppedKind = kind;\n\t\t\tClearActive();",
+  "new": "\t\t\tRM_CommandKind droppedKind = kind;",
+  "bars": [
+   "inv_standing_area_or_queue",
+   "given_up",
+   "inv_interrupted_dropped"
+  ],
+  "what": "a break leaves the command to resume (a command that survives a break)"
+ },
+ {
+  "id": "PF_ORDER_SECOND_DRAG_QUEUES",
+  "file": "src/RimMandrake/UtilityCreatures/Source/Kernel/RM_OrderKernel.cs",
+  "old": "\t\t\tremainingCells.Clear();\n\t\t\tvar seen = new HashSet<RM_CellPos>();",
+  "new": "\t\t\tvar seen = new HashSet<RM_CellPos>();",
+  "bars": [
+   "inv_standing_area_or_queue"
+  ],
+  "what": "a second drag adds to the first command's cells (a queue)"
+ },
+ {
+  "id": "PF_ORDER_LOAD_DROPS_CELLS",
+  "file": "src/RimMandrake/UtilityCreatures/Source/Kernel/RM_OrderKernel.cs",
+  "old": "\t\t\t\t\t\trec.remainingCells.Add(new RM_CellPos(x, z));",
+  "new": "",
+  "bars": [
+   "given_up",
+   "whole_utility"
+  ],
+  "what": "a save and load drops the command (reload interrupts)"
+ },
+ {
+  "id": "PF_ORDER_NOT_TRAINED_ACCEPTED",
+  "file": "src/RimMandrake/UtilityCreatures/Source/Kernel/RM_OrderKernel.cs",
+  "old": "\t\t\tif (!pawn.HasLearnedSpeciesTrainable)\n",
+  "new": "\t\t\tif (false && !pawn.HasLearnedSpeciesTrainable)\n",
+  "bars": [
+   "refused_at_drag",
+   "trained_command"
+  ],
+  "what": "an untrained animal's drag is accepted"
+ },
+ {
+  "id": "PF_ORDER_ROLE_NONE_ACCEPTED",
+  "file": "src/RimMandrake/UtilityCreatures/Source/Kernel/RM_OrderKernel.cs",
+  "old": "\t\t\tif (pawn.Role == RM_UtilitySpeciesRole.None)\n",
+  "new": "\t\t\tif (false && pawn.Role == RM_UtilitySpeciesRole.None)\n",
+  "bars": [
+   "inv_droid_orders"
+  ],
+  "what": "a pawn of no utility role (a droid) has its drag accepted"
+ },
+ {
+  "id": "PF_GIZMO_ROLE_NONE_SHOWS",
+  "file": "src/RimMandrake/UtilityCreatures/Source/Kernel/RM_GizmoRuleKernel.cs",
+  "old": "\t\t\tif (input.Role == RM_UtilitySpeciesRole.None)\n",
+  "new": "\t\t\tif (false && input.Role == RM_UtilitySpeciesRole.None)\n",
+  "bars": [
+   "inv_droid_orders",
+   "trained_command"
+  ],
+  "what": "a pawn of no utility role (a droid) gets the command button"
+ },
+ {
+  "id": "PF_GIZMO_OBEDIENCE_ENOUGH",
+  "file": "src/RimMandrake/UtilityCreatures/Source/Kernel/RM_GizmoRuleKernel.cs",
+  "old": "\t\t\tif (!input.HasLearnedSpeciesTrainable)\n",
+  "new": "\t\t\tif (!input.HasLearnedSpeciesTrainable && !input.HasLearnedObedience)\n",
+  "bars": [
+   "trained_command",
+   "inv_training_directs"
+  ],
+  "what": "Obedience alone shows the button"
+ },
+ {
+  "id": "PF_DEFS_DIGGER_NEEDS_SHOVEL",
+  "file": "src/RimMandrake/UtilityCreatures/Defs/ThingDefs_Races/Races_UtilityCreatures.xml",
+  "old": "      <li Class=\"RimMandrake.FlowWorks.RM_DigsBareHanded\" />\n",
+  "new": "",
+  "bars": [
+   "inv_shovel_for_animals"
+  ],
+  "what": "the digger loses its bare-handed mark: FlowWorks' shovel rule then applies to it"
+ },
+ {
+  "id": "PF_CALLER_DIG_CHECKS_SHOVEL",
+  "file": "src/RimMandrake/UtilityCreatures/Source/RM_JobDrivers.cs",
+  "old": "\t\t\tyield return Toils_Goto.GotoCell(TargetIndex.A, PathEndMode.Touch);\n\n\t\t\tToil dig = ToilMaker.MakeToil(\"RM_DigPitAnimal_Dig\");",
+  "new": "\t\t\tthis.FailOn(() => !RimMandrake.FlowWorks.RM_Shovels.Ready(pawn));\n\t\t\tyield return Toils_Goto.GotoCell(TargetIndex.A, PathEndMode.Touch);\n\n\t\t\tToil dig = ToilMaker.MakeToil(\"RM_DigPitAnimal_Dig\");",
+  "bars": [
+   "inv_shovel_for_animals"
+  ],
+  "what": "the animal dig job fails without a shovel"
+ },
+ {
+  "id": "PF_CALLER_BREAK_NOT_DROPPED",
+  "file": "src/RimMandrake/UtilityCreatures/Source/UtilityCreaturesMod.cs",
+  "old": "\t\t\tcomp.NotifyInterrupted(reason);\n",
+  "new": "",
+  "bars": [
+   "given_up",
+   "inv_interrupted_dropped",
+   "inv_standing_area_or_queue"
+  ],
+  "what": "the StartJob patch never drops the command: the animal returns to it after eating"
+ },
+ {
+  "id": "PF_CALLER_OWN_JOB_IS_A_BREAK",
+  "file": "src/RimMandrake/UtilityCreatures/Source/RM_CompUtilityCreature.cs",
+  "old": "\t\t\tif (job?.def == null || job.count != 1)\n",
+  "new": "\t\t\tif (job?.def == null || job.count != 7)\n",
+  "bars": [
+   "clear_trees",
+   "dig_pit",
+   "given_up"
+  ],
+  "what": "the animal's own command job reads as a break: every command gives itself up at its first job"
+ },
+ {
+  "id": "PF_CALLER_GIVER_IGNORES_SWITCH",
+  "file": "src/RimMandrake/UtilityCreatures/Source/RM_JobGivers.cs",
+  "old": "\t\t\tif (!UtilityCreaturesSettings.commandsEnabled || pawn == null || !pawn.Spawned || pawn.Map == null)\n",
+  "new": "\t\t\tif (pawn == null || !pawn.Spawned || pawn.Map == null)\n",
+  "bars": [
+   "settings",
+   "inv_mod_settings"
+  ],
+  "what": "the command job giver runs with commands switched off"
+ },
+ {
+  "id": "PF_CALLER_LOAD_FORGETS_COMMAND",
+  "file": "src/RimMandrake/UtilityCreatures/Source/RM_CompUtilityCreature.cs",
+  "old": "\t\t\t\tcommandRecord = RM_CommandRecord.DeserializeState(serializedCommand);\n",
+  "new": "\t\t\t\tcommandRecord = new RM_CommandRecord();\n",
+  "bars": [
+   "given_up",
+   "whole_utility"
+  ],
+  "what": "a load forgets the command in progress"
+ },
+ {
+  "id": "PF_CALLER_OWN_PIT_IN_HOME",
+  "file": "src/RimMandrake/UtilityCreatures/Source/RM_CompUtilityCreature.cs",
+  "old": "\t\t\t\t\t\tInHomeArea = inHome,\n\t\t\t\t\t\tCanDigSoil = canDigSoil,",
+  "new": "\t\t\t\t\t\tInHomeArea = false,\n\t\t\t\t\t\tCanDigSoil = canDigSoil,",
+  "bars": [
+   "digger_nature",
+   "inv_digger_own_digging"
+  ],
+  "what": "the digger's own pits reach the home area"
+ },
+ {
+  "id": "PF_CALLER_NATURE_PEN_IGNORED",
+  "file": "src/RimMandrake/UtilityCreatures/Source/RM_CompUtilityCreature.cs",
+  "old": "\t\t\tparms.fenceBlocked = true;\n",
+  "new": "\t\t\tparms.fenceBlocked = false;\n",
+  "bars": [
+   "pen_holds",
+   "inv_pen_contains_habit"
+  ],
+  "what": "a penned animal's nature reaches past its fence"
+ }
+]

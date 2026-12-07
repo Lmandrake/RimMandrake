@@ -1,0 +1,23 @@
+[
+ {
+  "path": "src/RimMandrake/UtilityCreatures/Source/SelfTest/NatureKernelChecks.cs",
+  "why": "added: the refill raises a level only with a notch of credit (RefillRaisesLevel, six cases); no assertion removed or loosened",
+  "before": "9ed22fe6f3025a3f25c1c7f55720aa7dea719d01",
+  "after": "f202a0d4b8b8963019657d355108510b23639372",
+  "sha": "6d479bb4dc38c517b3a20aa79843ff4b3ab42def"
+ },
+ {
+  "path": "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_nature_kernel.py",
+  "why": "added: the refill job's wiring (asks RefillRaisesLevel before FillIn; no full notch for material that pays nothing); no check removed",
+  "before": "fe4dee640c2d5a0b689f5806edb334228ca33fc7",
+  "after": "9c0167f10fabaf70a0b8824b304c52409a0fcc3a",
+  "sha": "6d479bb4dc38c517b3a20aa79843ff4b3ab42def"
+ },
+ {
+  "path": "src/RimMandrake/UtilityCreatures/validation.py",
+  "why": "scene repair (never run): sc_command_yard and sc_whole_season save AND load mid-command and read the command after; sc_command_yard drags the rest of the given-up pit and reads its depth; whole_season asserts both orders finish; one bridge call per cell for the FlowWorks report and drive; no assertion removed or loosened",
+  "before": "713d9c74ffc5892874d5fa3f68345f090591daae",
+  "after": "eba671128bec647da7ca1c5d07e8243db25d2079",
+  "sha": "0c88b13d59a7186e932938f2bd87767208e13afd"
+ }
+]

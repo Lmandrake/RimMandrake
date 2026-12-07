@@ -1,0 +1,71 @@
+{
+ "faults": [
+  {
+   "id": "RIMMANDRAKE_FIX_UTILITYCREATURES_REFILL_CHUNK_HALF_LEVEL_FREE",
+   "class": "Problem",
+   "against": "mod",
+   "bar": "digger_nature",
+   "bars": [
+    "digger_nature",
+    "inv_digger_backfills"
+   ],
+   "criterion": "R_REFILL_A_LEVEL: a refill uses one heap of spoil within reach and raises one pit cell by one FlowWorks level, the same as a colonist's fill",
+   "evidence": [
+    "JobDriver_RM_RefillPitAnimal (RM_JobDrivers.cs) carried one unit of spoil, tipped it in as credit, then called FlowWorks' FillIn unconditionally: one stone chunk (RM_GroundClassMath.CreditOf(Chunk) = 1 of CreditPerNotch 2) raised a full level, and material paying 0 was paid a full notch",
+    "a colonist's fill (JobDriver_FillInCanal) with one chunk ends short of a notch with the order kept, and fills only when the pit holds 2 credit (owner 2026-10-25: 'it takes 1 gravel or 2 chunks to put it all back in again')",
+    "FindSpoilNearPitWithinPen accepts any stone chunk (RM_DigSpoil.FillKindOf), and chunks lie on most maps and come out of every pit cut through stone: ordinary operation reaches it",
+    "no builder test reads the refill job; the planted fault set had no row for it before the fix"
+   ],
+   "would_pass": "with FlowWorks' fill cost on, the digger's refill raises a level only when the pit holds a notch of credit (one gravel or crushed ice, or two chunks over two refills); with the cost off it fills as a colonist's free fill",
+   "smallest_fix": "RM_NatureKernel.RefillRaisesLevel(credit, CreditPerNotch, fillCostsSpoilEnabled), asked after the tip (short: end the job, the credit stays at the pit) and again before FillIn; drop the full-notch payment for material that pays nothing",
+   "verdict_on_criterion": "criterion sound; the caller fell short of it",
+   "status": "FIXED 9185afcd2a1fe9f159658bfe84e6b9dd9b1d2da0"
+  },
+  {
+   "id": "RIMMANDRAKE_POLISH_UTILITYCREATURES_PIT_REDRAG_SKIPS_DUG",
+   "class": "Polish",
+   "against": "mod",
+   "bar": "given_up",
+   "bars": [
+    "given_up",
+    "whole_utility"
+   ],
+   "criterion": "given_up: '... finishes the rest by dragging again'",
+   "evidence": [
+    "lane-1 row redrag_pit_after_give_up (FAIL as recorded, blind): a drag over the same footprint after a give-up is refused whole because a finished cell is 'already at colonist dig depth'; shrunk form: footprint [(0,0) 4/4, (1,0) 0/4]",
+    "the clearing skips felled trees on the same re-drag (row redrag_stand_after_give_up PASS)",
+    "a drag over only the undug cells is accepted and finishes the pit, and the refusal names its reason, so the bar's promise holds; R_FOOTPRINT_REFUSED_WHOLE read literally ('any cell that cannot be dug') supports the refusal, and the builder's footprint sweep asserts it",
+    "polish line in design/concepts/UtilityCreatures/version/polish.md"
+   ],
+   "would_pass": "a footprint cell already at the target depth is skipped and the drag is refused only when no cell is left",
+   "smallest_fix": "in RM_OrderValidator.ValidateDigPit, test CurrentDepth >= cap first and skip that cell; refuse with 'already dug' only when no cell remains; move the builder's badKind 1 case to assert the skip",
+   "verdict_on_criterion": "criterion sound; the ergonomics fall short, not the bar",
+   "status": "NOTED (Polish, not part of passing)"
+  },
+  {
+   "id": "RIMMANDRAKE_REPAIR_UTILITYCREATURES_SCENES_LOAD_WHAT_THEY_SAVE",
+   "class": "Problem",
+   "against": "scene",
+   "bar": "given_up",
+   "bars": [
+    "given_up",
+    "whole_utility",
+    "digger_nature",
+    "inv_digger_backfills"
+   ],
+   "criterion": "given_up: 'a save and a load does not interrupt it'; whole_utility: 'reloads mid-way and commands both again'; scenes.json sc_command_yard: 'the second drag finishes the pit'",
+   "evidence": [
+    "validation.py sc_command_yard and sc_whole_season called jawa/autosave_now and never loaded: no scene could show that a load keeps a command; the planted fault PF_CALLER_LOAD_FORGETS_COMMAND (the comp forgets its command on load) survives every offline suite and would have survived these scenes too",
+    "sc_command_yard stopped after the hunger give-up, never dragging the rest, though its scenes.json expectation is 'the second drag finishes the pit'",
+    "sc_whole_season saved after order 1 had finished (no command in progress) and never asserted that order 2 finished",
+    "jawa/flowworks_excavation_report and jawa/flowworks_excavation_drive take one cell (x, z) (JawaBenchFlowWorksTools.cs); the scenes passed cells=[...], so the depth reads returned no depth and sc_left_to_nature staged no pit for the digger's refill",
+    "the scenes have never run (test_table runs_today null)"
+   ],
+   "would_pass": "each scene saves and loads mid-command (rimworld/save_game + load_game_ready) and reads the same command after; sc_command_yard drags the rest of the given-up pit and reads it at the colonist depth; the FlowWorks reads and staged pits use one call per cell",
+   "smallest_fix": "landed at 0c88b13d59a7186e932938f2bd87767208e13afd (validation.py: _reload, _pit_report, _cell_depth, the per-cell drive)",
+   "verdict_on_criterion": "criteria sound; the scenes did not read them",
+   "status": "PENDING",
+   "unfixed": "the repair is written and landed at 0c88b13d59a7186e932938f2bd87767208e13afd, but a repaired scene counts only when seen FAIL on a plant and PASS on the build, and these scenes have never run on any game: showing them both ways is their first live run, the Stage 6 visit's sitting (deploy, the small list, taming and training staging), not a part of this offline stage. Until then the scene rows stay UNMEASURED; owner: the Stage 6 visit, item RIMMANDRAKE_SHOW_UTILITYCREATURES_SCENE_REPAIRS_BOTH_WAYS_LIVE (needs game-up)"
+  }
+ ]
+}
