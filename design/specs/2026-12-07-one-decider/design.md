@@ -49,8 +49,9 @@ Measured on 2026-12-07:
    is alerted to run that list.
 10. The roles that have no provider setting get one. The one launch door is folded into this build, on top of
     what the fleet page and Augur already read.
-11. Hooks for Codex and Gemini runs: the user rules after the Work Desktop's tests
-    (`~/dev/Dispatch/docs/research/2026-12-07-hooks-across-harnesses/FINDINGS.md`). Section 11 holds the slot.
+11. Hooks for Codex and Gemini runs: a `Stop` hook holds a job at its end while a filing refusal is open, on all
+    three harnesses, now. A guard before a tool call is added one guard at a time, only when a harm is seen.
+    Section 11 holds the design and the measurements.
 12. No known failure is routed to the Conductor when the right act is also known.
 
 ## 3. The words
@@ -308,14 +309,48 @@ When Burn Mode reads on for a pool, the decider places jobs from this list on th
 work. Operations gets one alarm when Burn Mode is on and the allowance at risk did not fall in two passes. The
 Conductor adds and removes entries.
 
-## 11. Hooks for Codex and Gemini runs (open: the user rules after the tests)
+## 11. Hooks for Codex and Gemini runs
 
-Options: (A) the prompt line and the list of unanswered refusals on the end record, landed 2026-12-07; (B) a
-`Stop` hook on Codex and `agy` that holds a run while a filing refusal is open; (C) B and the shared-tree guards
-before a tool call; (D) the git-level guards alone. The end record in 6.4 carries the unanswered refusals under
-every option, so no option changes the joints. A hook layer, if built, is one adapter for each harness in front
-of the existing guard scripts, installed at repo level, with a canary that plants a violation and must see it
-refused, because these hooks fail open.
+The measurements are in `~/dev/Dispatch/docs/research/2026-12-07-hooks-across-harnesses/FINDINGS.md` (Dispatch
+commit 7155d9e; 124 headless runs on Claude Code 2.1.332, Codex CLI 0.174.0 and `agy` 1.5.25). On every harness
+a JSON deny from a `PreToolUse` hook blocked the call 3 of 3 times, and a `Stop` hook that refused the end held
+the run 3 of 3 times, also with the skip-permissions flag on.
+
+### 11.1 The `Stop` hold (built now)
+
+- One hook script holds a job at its end while the job has a filing refusal that is not answered. The script
+  reads the same list of unanswered refusals that the end record of 6.4 carries. It answers with the reason and
+  the repair, so the run does the repair and ends again.
+- One adapter for each harness stands in front of that script and speaks the harness's own form: Claude Code as
+  today; Codex `{"decision":"block","reason":...}`; `agy` `{"decision":"continue","reason":...}`. The adapter
+  answers in JSON on stdout. It never answers by exit code alone, because `agy` ignores exit code 2.
+- The hold has a count of 3 blocks for one end, after which the run ends and the end record carries the refusals
+  as unanswered. Danger guarded: a model that answers DONE again without the repair (Codex did so in 2 of 6
+  measured holds) would loop without end.
+- Codex runs no hook that it has not trusted, and skips it without a word. The launcher installs the hook at
+  repo level and starts the job with the project trusted (`codex exec --trust`).
+- `claude --bare` skips hooks. No job launch uses it.
+
+### 11.2 The canary (built with the hold)
+
+All three harnesses fail open: a hook that crashes, prints bad JSON or runs past its timeout lets the act pass
+with no word to the model. So each job start plants one violation and must see it refused. A job whose canary is
+not refused does not start, the route is marked down (5), and the one alarm rings.
+
+### 11.3 A guard before a tool call (one guard at a time, on a seen harm)
+
+No shared-tree harm from a Codex or Gemini job is on record: they work in clones of their own. A guard is added
+when a harm is seen, with the harm written beside it (`CLAUDE.md` §No limit without the danger it guards). Each
+such guard respects these measured traps:
+- Codex's `PreToolUse` does not see input sent into a running shell (escaped 3 of 3). A Codex guard refuses the
+  opening of an interactive shell, not only the commands.
+- The `agy` payload carries the whole user prompt. A guard matches on `toolCall.args`, never on the raw payload.
+- A guard answers in JSON on every harness.
+
+### 11.4 Not measured
+
+Hooks on the subagents that each harness spawns; MCP and web tools; whether Augur's tap on the same event still
+records a session when a second hook is installed (slice 7 reads that tap, so slice 14 tests it first).
 
 ## 12. Roles and judges on any provider
 
@@ -377,6 +412,10 @@ the copy of the world against live readings.
 13. `decider.binds`, the launchers' refusal without a placement, the canary, the undo. Test: the simulated day;
     undo with a live claim.
 
+14. The `Stop` hold, its three adapters and the start canary (section 11). Test: for each harness's answer form,
+    a fixture job with an unanswered refusal is held and one with none ends; a hook that crashes fails the
+    canary and the job does not start; the Augur tap still writes its session record with the hold installed.
+
 What this page replaces in `design/specs/2026-12-01-work-router/design.md`, to be deleted there when slice 4 lands:
 §Work each provider can take (the allow-list); the provider rule in §One decision for each work step ("prefer
 Codex on jobs in its current lane"); "A Gemini run uses the Work Desktop"; §Build order for Codex. The scope limit
@@ -389,6 +428,6 @@ the pipeline still says what is ready and what passed.
 - Whether `agy` reports usage for a run; whether an `agy` job has a session id that Augur's record carries.
 - The join from an Augur Codex session to a job (the working folder may give it).
 - Whether a judge's calibration holds on another provider's model.
-- The hooks ruling (section 11).
+- Hooks on subagents, MCP tools and web tools (11.4).
 - How a Stage 6 live game role is placed on a provider other than Claude: the bridge tools are plain commands, so
   no reservation is assumed; the first trial is a real job.
