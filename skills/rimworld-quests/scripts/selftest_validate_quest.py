@@ -99,6 +99,41 @@ def main():
             bad += 1
             print("FAIL missing direct XML path: rc=%s out=%r" % (rc, out.strip()))
 
+        # The node index reads Assembly-CSharp.dll where each RimWorld build keeps it: 1.6 under
+        # RimWorldWin64_Data/Managed, 1.7 (Waylith) in the install root (Steam install, 1.7.5028, 2026-12-07).
+        # A 1.7 install must not leave node names unchecked, and an install that moves from 1.6 to 1.7 in place
+        # must not keep the 1.6 node list from the cache.
+        def fake_asm(path: Path, nodes):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b"\0".join(n.encode() for n in nodes) + b"\0")
+
+        node_def = ("<Defs><QuestScriptDef><defName>N</defName>"
+                    '<root Class="QuestNode_Sequence"><nodes><li Class="%s" /><li Class="QuestNode_End" />'
+                    "</nodes></root></QuestScriptDef></Defs>")
+        bogus = tmp / "bogus.xml"
+        bogus.write_text(node_def % "QuestNode_Bogusxyz")
+        game17 = tmp / "game17"
+        fake_asm(game17 / "Assembly-CSharp.dll", ["QuestNode_Sequence", "QuestNode_End"])
+        rc, out = run_cli([str(bogus)], game17)
+        total += 1
+        if rc != 1 or "[unknown-node]" not in out:
+            bad += 1
+            print("FAIL 1.7 layout (DLL in the install root) checks node names: rc=%s out=%r" % (rc, out.strip()))
+
+        moved = tmp / "moved_game"
+        fake_asm(moved / "RimWorldWin64_Data" / "Managed" / "Assembly-CSharp.dll", ["QuestNode_Sequence", "QuestNode_End"])
+        rc, out = run_cli([str(bogus)], moved)            # fills the cache with the 1.6 node list
+        newer = tmp / "newer.xml"
+        newer.write_text(node_def % "QuestNode_OnlyInNewBuild")
+        (moved / "RimWorldWin64_Data" / "Managed" / "Assembly-CSharp.dll").unlink()
+        fake_asm(moved / "Assembly-CSharp.dll", ["QuestNode_Sequence", "QuestNode_End", "QuestNode_OnlyInNewBuild"])
+        rc2, out2 = run_cli([str(newer)], moved)
+        total += 1
+        if rc != 1 or rc2 != 0 or "[unknown-node]" in out2:
+            bad += 1
+            print("FAIL an install moved 1.6 -> 1.7 in place re-reads its node list: rc=%s/%s out=%r"
+                  % (rc, rc2, out2.strip()))
+
     print("%s: %d cases, %d failed" % ("FAIL" if bad else "PASS", total, bad))
     return 1 if bad else 0
 

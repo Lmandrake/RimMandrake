@@ -279,11 +279,30 @@ def resolve_inheritance(el: ET.Element, parents: dict) -> ET.Element:
     return merged
 
 
+def find_assembly(game: Path) -> Path | None:
+    """Assembly-CSharp.dll of the install: 1.7 keeps it in the install root, 1.6 under
+    RimWorldWin64_Data/Managed (both measured on the Steam install, 2026-12-07)."""
+    for asm in (game / "Assembly-CSharp.dll",
+                game / "RimWorldWin64_Data" / "Managed" / "Assembly-CSharp.dll"):
+        if asm.is_file():
+            return asm
+    return None
+
+
+def assembly_stamp(game: Path) -> str:
+    """Path, size and mtime of the assembly, so that a cache from another build is not reused."""
+    asm = find_assembly(game)
+    if asm is None:
+        return ""
+    st = asm.stat()
+    return f"{asm}|{st.st_size}|{st.st_mtime_ns}"
+
+
 def build_corpus(game: Path) -> dict:
     """Index node type names and the shipped quest corpus."""
-    asm = game / "RimWorldWin64_Data" / "Managed" / "Assembly-CSharp.dll"
+    asm = find_assembly(game)
     nodes: list[str] = []
-    if asm.exists():
+    if asm is not None:
         out = subprocess.run(
             ["strings", "-n", "8", str(asm)], capture_output=True, text=True
         ).stdout
@@ -319,14 +338,14 @@ def build_corpus(game: Path) -> dict:
                     continue
 
     return {"nodes": nodes, "subscript_stores": stores, "parents": parents,
-            "incident_refs": sorted(set(refs)), "game": str(game)}
+            "incident_refs": sorted(set(refs)), "game": str(game), "asm": assembly_stamp(game)}
 
 
 def load_corpus(game: Path, refresh: bool) -> dict:
     if CACHE.exists() and not refresh:
         try:
             c = json.loads(CACHE.read_text())
-            if c.get("game") == str(game) and c.get("nodes"):
+            if c.get("game") == str(game) and c.get("nodes") and c.get("asm") == assembly_stamp(game):
                 return c
         except (json.JSONDecodeError, OSError):
             pass
