@@ -31,10 +31,12 @@ What this module holds (real code; offline tests drive it with a fake judge, fak
     python3 src/RimMandrake/rimflow/judge_beside.py show <Mod> [--json]
 """
 import argparse
+from collections import defaultdict
 import contextlib
 import datetime as dt
 import fcntl
 import hashlib
+import inspect
 import json
 import math
 import os
@@ -98,6 +100,12 @@ FORBIDDEN_MOD_PATHS = (
 )
 # Maximum consecutive retakes on our own fault (moved tick/scene, read outside room): ticket 2 takes again once.
 MAX_FAULT_RETAKES = 1
+# Limits on look packet size and refusing-judge context (RIMMANDRAKE_BOUND_JUDGE_LOOK_PACKET_AND_ESCAPE_AT_500K).
+# Danger & evidence: WreckedMachines blind look 2026-12-07T00:53Z listed 4,943 room files twice (834 KB, ~210k tokens
+# on turn 1, 6.4M weighted tokens), and resuming the same judge session once per refusal swelled context further.
+FOLD_FILES_LIMIT = 80
+PACKET_MAX_CHARS = 120_000
+FIXER_CONTEXT_ESCAPE_TOKENS = 500_000
 SEALED_REL = os.path.join("version", "judge_looks", "verdicts.jsonl")
 GENERIC_TARGETS = frozenset({"", "none", "n/a", "na", "any", "general", "all", "unknown", "unspecified"})
 NON_JUDGE_ACTORS = frozenset({"program", "fixer", "builder"})
@@ -564,10 +572,103 @@ def validate_request(req, computed_scope):
     return True
 
 
+def fold_room_files(files, max_entries=None, *, mod=None, existing_counts=None):
+    """Fold a large room file list into <= `max_entries` files and trailing-slash directories.
+    Keeps `scope_bars.json`, `evidence/*`, `*/version/test_table.json` and `*/version/bars.md` individual so live
+    captures and bar/table paths always stay explicit. Folds foreign folders before the judged mod's own folders
+    (and ancestors of the mod's folder last), deepest and largest first.
+    -> (entries, folded_counts) where folded_counts maps each folded 'dir/' to its total file count."""
+    limit = FOLD_FILES_LIMIT if max_entries is None else int(max_entries)
+    prev_counts = dict(existing_counts or {})
+    uniq = sorted(set(files or ()))
+    if len(uniq) <= limit and not prev_counts:
+        return uniq, {}
+    entries = {p: int(prev_counts.get(p, 1)) for p in uniq}
+    own_prefix = ("src/RimMandrake/%s/" % mod) if mod else None
+
+    def is_pinned(p):
+        return (p == "scope_bars.json" or p.startswith("evidence/")
+                or p.endswith("/version/test_table.json") or p.endswith("/version/bars.md"))
+
+    def parent_dir(p):
+        s = p.rstrip("/")
+        return (s.rsplit("/", 1)[0] + "/") if "/" in s else ""
+
+    def depth(d):
+        return d.rstrip("/").count("/") + 1
+
+    pinned_anc = set()
+    for p in entries:
+        if is_pinned(p):
+            cur = parent_dir(p)
+            while cur:
+                pinned_anc.add(cur)
+                cur = parent_dir(cur)
+
+    def tier(d):
+        if not own_prefix:
+            return 0
+        if own_prefix.startswith(d) and d != own_prefix:
+            return 2
+        if d.startswith(own_prefix):
+            return 1
+        return 0
+
+    while len(entries) > limit:
+        anc = defaultdict(list)
+        for p in entries:
+            if is_pinned(p):
+                continue
+            cur = parent_dir(p)
+            while cur:
+                if cur not in pinned_anc:
+                    anc[cur].append(p)
+                cur = parent_dir(cur)
+        cands = [(d, ps) for d, ps in anc.items() if len(ps) >= 2]
+        if not cands:
+            break
+        cands.sort(key=lambda item: (tier(item[0]), -depth(item[0]), -len(item[1]), item[0]))
+        best_dir, best_ps = cands[0]
+        total = sum(entries.pop(p) for p in best_ps)
+        entries[best_dir] = total
+
+    folded_counts = {p: c for p, c in sorted(entries.items()) if p.endswith("/")}
+    return sorted(entries), folded_counts
+
+
+def bound_packet(packet, *, max_chars=None, max_files=None, mod=None):
+    """Fold `packet['files']` when large and enforce the look packet size guard.
+    Raises CouldNotLook if the serialized packet still exceeds `max_chars`."""
+    cap = PACKET_MAX_CHARS if max_chars is None else int(max_chars)
+    file_limit = FOLD_FILES_LIMIT if max_files is None else int(max_files)
+    mod_name = mod or packet.get("mod")
+    raw_files = list(packet.get("files") or ())
+    folded_counts = dict(packet.get("files_folded") or {})
+    if len(raw_files) > file_limit:
+        entries, folded_counts = fold_room_files(raw_files, max_entries=file_limit, mod=mod_name,
+                                                 existing_counts=folded_counts)
+        packet["files"] = entries
+        if folded_counts:
+            packet["files_folded"] = folded_counts
+    size = len(json.dumps(packet, ensure_ascii=False))
+    if size > cap and len(packet.get("files") or ()) > 1:
+        entries, folded_counts = fold_room_files(packet["files"], max_entries=1, mod=mod_name,
+                                                 existing_counts=packet.get("files_folded"))
+        packet["files"] = entries
+        if folded_counts:
+            packet["files_folded"] = folded_counts
+        size = len(json.dumps(packet, ensure_ascii=False))
+    if size > cap:
+        largest = max(packet, key=lambda k: len(json.dumps(packet[k], ensure_ascii=False)))
+        raise CouldNotLook("look packet is %d characters, over the size guard of %d (largest field: %s)"
+                           % (size, cap, largest))
+    return packet
+
+
 def build_packet(req, computed_scope, role_file, bars, evidence, room_manifest, look_id):
     """Build the judge's packet strictly from fixed allowed inputs — ZERO words from the builder."""
     validate_request(req, computed_scope)
-    return {
+    pkt = {
         "look_id": look_id,
         "mod": req["mod"],
         "kind": req["kind"],
@@ -579,6 +680,7 @@ def build_packet(req, computed_scope, role_file, bars, evidence, room_manifest, 
         "room": room_manifest["room"],
         "files": list(room_manifest["files"]),
     }
+    return bound_packet(pkt, mod=req["mod"])
 
 
 # ------------------------------------------------------------------ clean environment, prepared sessions, blindness
@@ -1213,7 +1315,7 @@ def run_look(
                         copied, = copy_evidence_no_links([capture["path"]], evidence_roots, room)
                         capture["path"] = copied
                         manifest["files"].append(copied)
-            evidence_payload = live_ev if is_live else {"files": manifest["files"], "commit": commit}
+            evidence_payload = live_ev if is_live else {"commit": commit}
             packet = build_packet(req, computed_scope, role_file, bars, evidence_payload, manifest, look_id)
 
             # Decide fork vs cold start
@@ -1300,12 +1402,15 @@ def run_look(
                     raise Refused("malformed judge verdict after re-ask: %s" % "; ".join(errs[:4]))
                 res = res2
 
+            judge_ctx = session_context_tokens(res, transcript=res.get("transcript"))
             judge_session = {
                 "session_id": res.get("session_id") or ("sess-" + look_id),
                 "given_packet": True,
                 "verdict_returned": True,
                 "forked_from": fork_sid,
             }
+            if judge_ctx is not None:
+                judge_session["context_tokens"] = judge_ctx
 
             _book(spend_tokens + reask_spend, look_id, False)
             verdict_word = str(verdict_obj["verdict"]).upper()
@@ -1406,10 +1511,44 @@ def earlier_reading(readings, test_id):
     return reading if isinstance(reading, dict) else None
 
 
-def fixer_launch_spec(judge_session_id, room, fixer_clone, model="opus", base_env=None):
-    """Build the launch spec that continues the SAME judge session as the fixer, with a pool clone added as a second
-    working folder (`--add-dir`). Refuses if `fixer_clone` is absent or is inside `room`."""
-    if not judge_session_id:
+def session_context_tokens(session_or_res=None, *, transcript=None, session_id=None):
+    """-> context tokens read by the session's last main-thread turn (detached_helper.context_tokens), or None.
+    Prefers a readable transcript file, else an explicit integer `context_tokens` stamped on `session_or_res`."""
+    import detached_helper as DH
+
+    src = session_or_res if isinstance(session_or_res, dict) else {}
+    tp = transcript or src.get("transcript")
+    if isinstance(tp, str) and tp and os.path.isfile(tp):
+        ctx = DH.context_tokens(tp)
+        if isinstance(ctx, int) and not isinstance(ctx, bool):
+            return ctx
+    raw = src.get("context_tokens")
+    if isinstance(raw, int) and not isinstance(raw, bool):
+        return raw
+    sid = session_id or src.get("session_id")
+    if isinstance(sid, str) and sid:
+        found = DH.find_transcript(sid)
+        if found and os.path.isfile(found):
+            ctx = DH.context_tokens(found)
+            if isinstance(ctx, int) and not isinstance(ctx, bool):
+                return ctx
+    return None
+
+
+def needs_fresh_fixer(context_tokens, *, limit=None):
+    """-> True when a session's context reached or passed FIXER_CONTEXT_ESCAPE_TOKENS (500,000)."""
+    cap = FIXER_CONTEXT_ESCAPE_TOKENS if limit is None else int(limit)
+    return isinstance(context_tokens, int) and not isinstance(context_tokens, bool) and context_tokens >= cap
+
+
+def fixer_launch_spec(judge_session_id, room, fixer_clone, model="opus", base_env=None, *,
+                      context_tokens=None, fresh=False):
+    """Build the launch spec for the fixer step, with a pool clone added as a second working folder (`--add-dir`).
+    Normally resumes the refusing judge's session ONCE; switches to a fresh fixer session (no `--resume`) when
+    `fresh` is True or `context_tokens >= FIXER_CONTEXT_ESCAPE_TOKENS` (500,000).
+    Refuses if `fixer_clone` is absent or is inside `room`."""
+    use_fresh = bool(fresh) or needs_fresh_fixer(context_tokens)
+    if not use_fresh and not judge_session_id:
         raise Refused("fixer step requires the refusing judge's session id")
     if not fixer_clone:
         raise Refused("fixer step requires a pool clone path (a room has no remote and cannot publish)")
@@ -1417,16 +1556,37 @@ def fixer_launch_spec(judge_session_id, room, fixer_clone, model="opus", base_en
     real_clone = os.path.realpath(fixer_clone)
     if real_clone == real_room or real_clone.startswith(real_room + os.sep):
         raise Refused("fixer clone %s cannot be inside the judge room %s" % (fixer_clone, room))
+    if use_fresh:
+        fixer_sid = str(uuid.uuid4())
+        session_args = ["--session-id", fixer_sid]
+        title = JT.title_args("Fresh judge fixer", os.path.basename(os.path.normpath(room)))
+    else:
+        fixer_sid = judge_session_id
+        session_args = ["--resume", judge_session_id]
+        title = JT.title_args("Judge's fix", os.path.basename(os.path.normpath(room)))
     argv = [
         "claude", "-p",
         "--model", RL.launch_model(model, base_env),
-        "--resume", judge_session_id,
+        *session_args,
         "--add-dir", fixer_clone,
         "--disallowedTools", ",".join(FORBIDDEN_JUDGE_TOOLS),
         "--dangerously-skip-permissions",
         "--output-format", "json",
-    ] + EF.effort_args(model) + JT.title_args("Judge's fix", os.path.basename(os.path.normpath(room)))
-    return {"argv": argv, "env": clean_env(base_env, room, "fixer"), "cwd": room, "clone": fixer_clone, "mode": "fixer"}
+    ] + EF.effort_args(model) + title
+    spec = {
+        "argv": argv,
+        "env": clean_env(base_env, room, "fixer"),
+        "cwd": room,
+        "clone": fixer_clone,
+        "mode": "fresh_fixer" if use_fresh else "fixer",
+        "fresh": use_fresh,
+        "session_id": fixer_sid,
+    }
+    if use_fresh:
+        spec["escaped_from"] = judge_session_id
+        if context_tokens is not None:
+            spec["escaped_context_tokens"] = context_tokens
+    return spec
 
 
 def refuse_room_publish(publish_cwd, room):
@@ -1590,19 +1750,39 @@ def assert_only_judge_writes_pass(actor, verdict_word, writer=None):
 def detect_alternating_turns(history):
     """Detect stop 3: counted work refusals of a version alternate A -> B -> A between two distinct line items and
     the fixes between them changed at least one file in common.
-    history: [{"line_item": str, "fix_files": set/list of paths, "outcome"?: word}, ...] in round order.
-    -> (A, B, sorted_common_files) or None."""
+    history: [{"line_item": str, "fix_files": set/list of paths, "outcome"?: word, "round"?: int}, ...] in round order.
+    Consecutive entries with the same explicit `round` belong to one batch fix step and never count as alternating
+    turns within that round. -> (A, B, sorted_common_files) or None."""
     counted = [r for r in (history or ())
                if FC.read(r.get("outcome", FC.LK.MOD_FAILURE)).counts]
-    for r0, r1, r2 in zip(counted, counted[1:], counted[2:]):
-        a, b, a2 = r0.get("line_item"), r1.get("line_item"), r2.get("line_item")
-        if a and b and a != b and a2 == a:
-            f0 = set(r0.get("fix_files") or ())
-            f1 = set(r1.get("fix_files") or ())
-            common = sorted(f0 & f1)
-            if common:
-                return a, b, common
+    turns = []
+    for r in counted:
+        rnd = r.get("round")
+        li = r.get("line_item")
+        files = set(r.get("fix_files") or ())
+        if rnd is not None and turns and turns[-1]["round"] == rnd:
+            if li:
+                turns[-1]["items"].add(li)
+            turns[-1]["files"] |= files
+        else:
+            turns.append({"round": rnd, "items": {li} if li else set(), "files": files})
+    for t0, t1, t2 in zip(turns, turns[1:], turns[2:]):
+        common = sorted(t0["files"] & t1["files"])
+        if not common:
+            continue
+        for a in sorted(t0["items"] & t2["items"]):
+            for b in sorted(t1["items"]):
+                if b != a:
+                    return a, b, common
     return None
+
+
+def _accepts_kwarg(fn, name):
+    try:
+        params = inspect.signature(fn).parameters.values()
+    except (TypeError, ValueError):
+        return False
+    return any(p.kind == inspect.Parameter.VAR_KEYWORD or p.name == name for p in params)
 
 
 def _next_look_packet(mod, kind, published_sha, touched_items, role_file, bars, room_manifest, look_id):
@@ -1680,6 +1860,7 @@ def run_judge_loop(
     looks = []
     rounds = 0
     dead_readings = []
+    resumed_sessions = set()
 
     while active:
         scope_now = [li for li in active if li not in stopped and li not in passed]
@@ -1769,8 +1950,11 @@ def run_judge_loop(
             if c_id in scope_now:
                 passed.add(c_id)
 
-        # Process each concrete refusal
+        # Pre-check each concrete refusal (standing count, Stop 2, Stop 3), then batch surviving refusals into ONE
+        # fix step for the refusing judge (never repeatedly resuming the same judge session once per refusal).
         new_commit = commit
+        mod_batch = []          # [(li, fkey, ref)]
+        check_batch = []        # [(li, fkey, ref)]
         for ref in refusals:
             li = (ref.get("key") or {}).get("line_item") or ref.get("clause")
             if li in stopped:
@@ -1805,7 +1989,7 @@ def run_judge_loop(
                 continue
 
             # Stop 3: two line items take turns (A -> B -> A) and the fixes between them changed a file in common
-            alt = detect_alternating_turns(refusal_history + [{"line_item": li, "fix_files": set()}])
+            alt = detect_alternating_turns(refusal_history + [{"line_item": li, "fix_files": set(), "round": rounds}])
             if alt:
                 a_li, b_li, common = alt
                 msg = ("%s: line items %s and %s took turns (A->B->A) on shared file(s) %s"
@@ -1819,59 +2003,106 @@ def run_judge_loop(
 
             cver = str(ref.get("criterion_verdict") or "sound").lower()
             if cver in ("flawed", "unattainable"):
-                # Judge repairs the wrong check/scene it found, ignoring presented evidence, showing PASS & FAIL
-                if check_repair_fn is None:
-                    raise Refused("check_repair_fn required for criterion_verdict=%s" % cver)
-                rep = check_repair_fn(refusal=ref, judge_session=res.get("judge_session"))
-                verify_check_repair(rep)
-                if rep.get("commit"):
-                    new_commit = rep["commit"]
-                continue
+                check_batch.append((li, fkey, ref))
+            else:
+                mod_batch.append((li, fkey, ref))
 
-            # Sound criterion -> fault of the mod: continue same judge session as fixer in fixer_clone
+        mod_batch = [row for row in mod_batch if row[0] not in stopped]
+        check_batch = [row for row in check_batch if row[0] not in stopped]
+
+        js = res.get("judge_session") if isinstance(res.get("judge_session"), dict) else {}
+        jsid = js.get("session_id") or res.get("session_id") or ("sess-" + look_id)
+        jctx = session_context_tokens(js, transcript=res.get("transcript"), session_id=jsid)
+
+        def _take_fixer_launch(clone_path):
+            already = jsid in resumed_sessions
+            spec = fixer_launch_spec(jsid, room, clone_path, model=model, context_tokens=jctx, fresh=already)
+            if not spec["fresh"]:
+                resumed_sessions.add(jsid)
+            return spec
+
+        # Sound refusals -> ONE fix step for the refusing judge (or fresh fixer at >= 500k context)
+        if mod_batch:
             if mod_fixer_fn is None:
                 raise Refused("mod_fixer_fn required for sound refusal")
-            jsid = (res.get("judge_session") or {}).get("session_id") or res.get("session_id") or ("sess-" + look_id)
             clone = fixer_clone() if callable(fixer_clone) else fixer_clone
-            fspec = fixer_launch_spec(jsid, room, clone or os.path.join(root, "_fixer_clone"), model=model)
-            paths = item_files(li, new_commit) if callable(item_files) else item_files.get(li, ())
-            holds.hold(li, jsid, paths)
+            fspec = _take_fixer_launch(clone or os.path.join(root, "_fixer_clone"))
+            fixer_id = fspec["session_id"]
+            held_items = []
             try:
-                fix = mod_fixer_fn(refusal=ref, launch=fspec, judge_session_id=jsid, commit=new_commit)
+                for li, _fkey, _ref in mod_batch:
+                    if li not in held_items:
+                        paths = item_files(li, new_commit) if callable(item_files) else item_files.get(li, ())
+                        holds.hold(li, fixer_id, paths)
+                        held_items.append(li)
+                kwargs = {
+                    "refusal": mod_batch[0][2],
+                    "launch": fspec,
+                    "judge_session_id": fixer_id,
+                    "commit": new_commit,
+                }
+                if _accepts_kwarg(mod_fixer_fn, "refusals"):
+                    kwargs["refusals"] = [r for _, _, r in mod_batch]
+                fix = mod_fixer_fn(**kwargs)
                 verify_mod_fix(fix, room)
             finally:
-                holds.release(li)
+                for li in held_items:
+                    holds.release(li)
 
             new_commit = fix["commit"]
             changed = list(fix.get("changed_files") or ())
-            repaired_keys.setdefault(li, set()).add(fkey)
-            refusal_history.append({"line_item": li, "fix_files": set(changed)})
+            batch_lis = []
+            for li, fkey, _ref in mod_batch:
+                repaired_keys.setdefault(li, set()).add(fkey)
+                if li not in batch_lis:
+                    batch_lis.append(li)
+                    refusal_history.append({"line_item": li, "fix_files": set(changed), "round": rounds})
 
             # Stop 1: check earlier fix tests on new_commit
+            broke = False
             if earlier_fix_tests and earlier_tests_fn:
                 red_raw = earlier_tests_fn(new_commit, list(earlier_fix_tests))
                 red_earlier = red_raw if isinstance(red_raw, list) else []
-                broke = False
                 for et in red_earlier:
                     cls = class_red_test_fn(et, fix) if class_red_test_fn else {"class": "real_return"}
                     if (cls or {}).get("class") == "wrong_test":
                         # Earlier test is wrong for the new behaviour: repair check & show both outcomes; stop nothing!
                         verify_check_repair(cls)
                     else:
-                        other_li = et["line_item"]
+                        other_lis = [et["line_item"]] + [x for x in (et.get("line_items") or ()) if x != et["line_item"]]
                         msg = ("%s: fix for %s on %s broke earlier fix's test %s for %s (real return)"
-                               % (mod, li, new_commit[:12], et.get("test_id"), other_li))
-                        passed.discard(li)
-                        passed.discard(other_li)
-                        stopped[li] = msg
-                        stopped[other_li] = msg
+                               % (mod, ",".join(batch_lis), new_commit[:12], et.get("test_id"), ",".join(other_lis)))
+                        for s_li in batch_lis + other_lis:
+                            passed.discard(s_li)
+                            stopped[s_li] = msg
                         needs_conductor.append(msg)
                         broke = True
-                if broke:
-                    continue
 
-            if fix.get("test_id"):
-                earlier_fix_tests.append({"line_item": li, "test_id": fix["test_id"], "commit": new_commit})
+            if not broke:
+                tids = [t for t in (fix.get("test_ids") or ()) if isinstance(t, str) and t]
+                if isinstance(fix.get("test_id"), str) and fix["test_id"] and fix["test_id"] not in tids:
+                    tids.insert(0, fix["test_id"])
+                for tid in tids:
+                    earlier_fix_tests.append({
+                        "line_item": batch_lis[0], "line_items": list(batch_lis),
+                        "test_id": tid, "commit": new_commit,
+                    })
+
+        # Flawed/unattainable refusals -> ONE check-repair step (fresh if refusing judge already ran mod_batch or >= 500k)
+        if check_batch:
+            if check_repair_fn is None:
+                raise Refused("check_repair_fn required for criterion_verdict=%s"
+                              % str(check_batch[0][2].get("criterion_verdict") or "flawed").lower())
+            ckw = {"refusal": check_batch[0][2], "judge_session": res.get("judge_session")}
+            if _accepts_kwarg(check_repair_fn, "refusals"):
+                ckw["refusals"] = [r for _, _, r in check_batch]
+            if _accepts_kwarg(check_repair_fn, "launch"):
+                clone = fixer_clone() if callable(fixer_clone) else fixer_clone
+                ckw["launch"] = _take_fixer_launch(clone or os.path.join(root, "_fixer_clone"))
+            rep = check_repair_fn(**ckw)
+            verify_check_repair(rep)
+            if rep.get("commit"):
+                new_commit = rep["commit"]
 
         # Prepare scope for look n+1 on the published commit (including any builder changes landed beside the fix)
         prev_commit = commit
@@ -1919,6 +2150,8 @@ round_checks names, for each bar, the checks judged in this look (they run offli
 (the live scenes). Judge whether the checks of this look would go red on code that breaks the part of the bar that
 they decide. A live run is not owed in a blind_round look: its absence is never a refusal. A bar with no check judged
 in this look has nothing to challenge here: put it in passed, with the test table as its evidence.
+A path ending in "/" in files is a folded folder (files_folded gives its file count): use Glob/Read inside it, and cite
+specific files or that folder.
 """
 
 
@@ -2249,20 +2482,36 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
             packet["round_checks"] = round_checks(table, packet["scope"])
         if repaired:
             packet["evidence"]["repair_readings"] = repaired
-        prompt = "Judge packet\n" + json.dumps(packet, ensure_ascii=False)
-        if launch["mode"] == "cold":
-            prompt = JUDGE_INSTRUCTIONS + "\n" + prompt
-        if retry_errors:
-            prompt += "\nCorrect these contract errors in your answer: " + json.dumps(retry_errors)
+        bound_packet(packet, mod=mod)
+
+        def _render_prompt():
+            text = "Judge packet\n" + json.dumps(packet, ensure_ascii=False)
+            if launch["mode"] == "cold":
+                text = JUDGE_INSTRUCTIONS + "\n" + text
+            if retry_errors:
+                text += "\nCorrect these contract errors in your answer: " + json.dumps(retry_errors)
+            if cycle:
+                text += ("\nLane 1 is sealed. Use these independent rows in lane 2: " + json.dumps(lane_one) +
+                         "\nRerun the scoped offline deciders and plant faults to show the checks find them. Restore "
+                         "every planted change after reading it. A PASS also returns blind_receipt with "
+                         "reruns (list of test, command, rc, result (the word PASS or FAIL only)), faults (list of objects with id, class (Problem or "
+                         "Polish) and what; a PASS lists only Polish; [] when none), tests_edited (list), and "
+                         "planted_results (list of id, command, observed, caught, tree_clean_after). Report a refusal "
+                         "instead of editing the judged code. Work inside this room.")
+            return text
+
+        prompt = _render_prompt()
+        if len(prompt) > PACKET_MAX_CHARS and len(packet.get("files") or ()) > 1:
+            entries, folded_counts = fold_room_files(packet["files"], max_entries=1, mod=mod,
+                                                     existing_counts=packet.get("files_folded"))
+            packet["files"] = entries
+            if folded_counts:
+                packet["files_folded"] = folded_counts
+            prompt = _render_prompt()
+        if len(prompt) > PACKET_MAX_CHARS:
+            raise CouldNotLook("look prompt is %d characters, over the size guard of %d"
+                               % (len(prompt), PACKET_MAX_CHARS))
         argv = [*launch["argv"], "--tools", "Read,Glob,Grep,Bash,Write,Edit" if cycle else "Read,Glob,Grep"]
-        if cycle:
-            prompt += ("\nLane 1 is sealed. Use these independent rows in lane 2: " + json.dumps(lane_one) +
-                       "\nRerun the scoped offline deciders and plant faults to show the checks find them. Restore "
-                       "every planted change after reading it. A PASS also returns blind_receipt with "
-                       "reruns (list of test, command, rc, result (the word PASS or FAIL only)), faults (list of objects with id, class (Problem or "
-                       "Polish) and what; a PASS lists only Polish; [] when none), tests_edited (list), and "
-                       "planted_results (list of id, command, observed, caught, tree_clean_after). Report a refusal "
-                       "instead of editing the judged code. Work inside this room.")
         if "--resume" not in argv:
             argv[argv.index("--model") + 1] = RL.launch_model(model)
         result = _judge_process(argv, launch["cwd"], launch["env"], prompt, runner,
@@ -2294,11 +2543,15 @@ def read_lane_one(root, mod, commit, table, scope, bars, model, runner, store):
     with tempfile.TemporaryDirectory(prefix="lane-one-", dir=store) as room:
         manifest = build_room(root, commit, mod, "blind_round", room, scope, bars=bars, lane="lane1",
                               kernels=kernels, settings=settings)
+        lane_files, _ = fold_room_files(manifest["files"], mod=mod)
         prompt = ("Run the independent lane-1 tests against the locked bars using only the listed room. Write and "
                   "run small black-box probes of the kernels. Return a JSON object with lane1_rows, each with "
                   "id, bars, kind, verdict, cases, and detail (include the probe and its observed output). "
                   "Report uncovered game-only bars as kind not_kernel, verdict UNSETTLED.\n" +
-                  json.dumps(manifest["files"]))
+                  json.dumps(lane_files))
+        if len(prompt) > PACKET_MAX_CHARS:
+            raise CouldNotLook("lane-1 prompt is %d characters, over the size guard of %d"
+                               % (len(prompt), PACKET_MAX_CHARS))
         launch = judge_launch_spec(room, "blind_round", model=model)
         argv = [*launch["argv"], "--tools", "Read,Glob,Grep,Write,Edit,Bash"]
         reply = _judge_process(argv, room, launch["env"], prompt, runner, limit=time_budget.LAUNCH_S)
@@ -2504,9 +2757,13 @@ def run_card_remediation(root, mod, kind, commit, model, runner, inspect, *,
 
     def repair(refusal, launch, pin, mode, earlier=()):
         nonlocal last_commit
+        batch = refusal if isinstance(refusal, list) else [refusal]
         published_commit(launch["clone"], pin)
         stage = "blind_challenge" if kind == "blind_round" else "in_game"
-        env = dict(launch["env"], RM_JUDGE_FIXER=launch["argv"][launch["argv"].index("--resume") + 1],
+        fixer_id = launch.get("session_id") or (
+            launch["argv"][launch["argv"].index("--resume") + 1] if "--resume" in launch["argv"] else str(uuid.uuid4())
+        )
+        env = dict(launch["env"], RM_JUDGE_FIXER=fixer_id,
                    RM_CARDS_LOOK_STORE=look_store(), RM_CONTROL_DB=C.db_path(), RM_CONTROL_MOD=mod,
                    RM_CONTROL_STAGE=stage)
         for key in ("RM_ROLE_UNIT", "RM_DETACHED_UNIT"):
@@ -2525,27 +2782,35 @@ def run_card_remediation(root, mod, kind, commit, model, runner, inspect, *,
                 " Use the builder's existing driver lock on %s. Do not release it, focus the game, or take another "
                 "game. Deploy and load the published repair on this game, and restage scene %s before returning."
                 % (game, scene))
+        multi_note = (" Repair ALL %d sealed refusals below in this single fix step until you would say every one "
+                      "passes, then publish once for a new blind judge to confirm." % len(batch)
+                      if len(batch) > 1 else
+                      " Fix the fault until you would say it passes, then publish once for a new blind judge to confirm.")
+        fresh_note = ("You are a fresh fixer session taking over from the refusing judge's sealed refusal(s) in "
+                      "this room and clone. " if launch.get("fresh") else "")
         instruction = (
-            ("Repair the sound mod fault. The judged commit is %s. Write and run a regression test on the judged "
+            ("Repair the sound mod fault. The judged commit is %s.%s Write and run a regression test on the judged "
              "commit before editing the implementation, then run it green. Keep the test in the published fix. "
-             "Return red_on_judged, green_on_fix, test_id (the repo-relative test file), and test_command, red_rc, "
-             "and green_rc. If the fault is already gone at the test baseline because another commit repaired it, "
-             "do not stop: publish only the regression test, seen red on the judged commit and green on the "
-             "baseline, and also return already_repaired_by (the sha on origin/main that repaired it)."
-             % (latest.get("commit") or pin))
+             "Return red_on_judged, green_on_fix, test_id (the repo-relative test file; or test_ids for several), "
+             "and test_command, red_rc, and green_rc. If the fault is already gone at the test baseline because "
+             "another commit repaired it, do not stop: publish only the regression test, seen red on the judged commit "
+             "and green on the baseline, and also return already_repaired_by (the sha on origin/main that repaired it)."
+             % (latest.get("commit") or pin, multi_note))
             if mode == "mod_fault" else
-            "Repair the check or scene you found wrong. Leave the mod and locked criterion alone. Show a PASS "
-            "and a FAIL at relevant thresholds without fitting the test to this evidence. Return pass_at_threshold, "
-            "fail_at_threshold and evidence_in_hand_determined."
+            ("Repair the check or scene you found wrong.%s Leave the mod and locked criterion alone. Show a PASS "
+             "and a FAIL at relevant thresholds without fitting the test to this evidence. Return pass_at_threshold, "
+             "fail_at_threshold and evidence_in_hand_determined." % multi_note)
         )
+        ref_section = (("\nSealed refusals (%d)\n%s" % (len(batch), json.dumps(batch)))
+                       if len(batch) > 1 else ("\nSealed refusal\n%s" % json.dumps(batch[0])))
         prompt = (
-            "The program sealed your decision. Work in the added clone %s. Use %s as the test baseline. "
+            "%sThe program sealed your decision. Work in the added clone %s. Use %s as the test baseline. "
             "Follow CLAUDE.md there. %s%s Use ./publish from the clone for the changed files. "
             "Return a JSON object with commit (the PUBLISHED sha), published_from and the test readings. "
             "If you cannot finish, return stop_reason. Earlier fix tests: %s. Rerun every listed test on the new "
             "build. Return earlier_tests keyed by test_id, with class green, real_return, or wrong_test. If wrong, "
-            "repair the test and return the two fair threshold readings for it.\nSealed refusal\n%s"
-            % (launch["clone"], pin, instruction, game_instruction, json.dumps(list(earlier)), json.dumps(refusal))
+            "repair the test and return the two fair threshold readings for it.%s"
+            % (fresh_note, launch["clone"], pin, instruction, game_instruction, json.dumps(list(earlier)), ref_section)
         )
         argv = [*launch["argv"], "--tools", "Read,Glob,Grep,Bash,Write,Edit",
                 "--settings", C.claude_settings(clone=launch["clone"])]
@@ -2575,9 +2840,13 @@ def run_card_remediation(root, mod, kind, commit, model, runner, inspect, *,
         fix.update(commit=fixed, changed_files=fixed_files)
         if mode == "mod_fault":
             verify_mod_fix(fix, room)
-            test = fix.get("test_id")
-            if not isinstance(test, str) or _is_blind(git_show_bytes(root, fixed, _check_safe_rel(test))):
+            tids = [t for t in (fix.get("test_ids") or ()) if isinstance(t, str) and t]
+            if isinstance(fix.get("test_id"), str) and fix["test_id"] and fix["test_id"] not in tids:
+                tids.insert(0, fix["test_id"])
+            if not tids or any(_is_blind(git_show_bytes(root, fixed, _check_safe_rel(t))) for t in tids):
                 raise Refused("the repair did not publish its named regression test")
+            fix.setdefault("test_id", tids[0])
+            fix["test_ids"] = tids
             if (not fix.get("test_command") or type(fix.get("red_rc")) is not int or not fix["red_rc"]
                     or type(fix.get("green_rc")) is not int or fix["green_rc"] != 0):
                 raise Refused("the repair did not give its command and red/green exit codes")
@@ -2596,26 +2865,42 @@ def run_card_remediation(root, mod, kind, commit, model, runner, inspect, *,
                 raise Refused("already_repaired_by must name a commit on origin/main inside the published fix")
             fix["already_repaired_by"] = published_commit(root, by)
         last_commit = fixed
-        receipt_keys = ("test_id", "test_command", "red_rc", "green_rc", "pass_at_threshold", "fail_at_threshold",
-                        "already_repaired_by")
-        repairs.append({"kind": mode, "commit": fixed, "baseline": pin, "look_id": latest.get("look_id"),
-                        **{key: fix[key] for key in receipt_keys if key in fix}})
+        receipt_keys = ("test_id", "test_ids", "test_command", "red_rc", "green_rc", "pass_at_threshold",
+                        "fail_at_threshold", "already_repaired_by")
+        receipt = {"kind": mode, "commit": fixed, "baseline": pin, "look_id": latest.get("look_id"),
+                   "clauses": [r.get("clause") for r in batch if isinstance(r, dict) and r.get("clause")],
+                   "fresh_fixer": bool(launch.get("fresh")),
+                   **{key: fix[key] for key in receipt_keys if key in fix}}
+        if launch.get("fresh") and launch.get("escaped_context_tokens") is not None:
+            receipt["escaped_context_tokens"] = launch["escaped_context_tokens"]
+        repairs.append(receipt)
         return fix
 
-    def fix_mod(*, refusal, launch, commit, **_):
-        result = repair(refusal, launch, commit, "mod_fault", fix_tests)
-        fix_tests.append({"test_id": result["test_id"], "commit": result["commit"]})
+    def fix_mod(*, refusal, launch, commit, refusals=None, **_):
+        result = repair(refusals or [refusal], launch, commit, "mod_fault", fix_tests)
+        for tid in result.get("test_ids") or ([result["test_id"]] if result.get("test_id") else ()):
+            if not any(row["test_id"] == tid for row in fix_tests):
+                fix_tests.append({"test_id": tid, "commit": result["commit"]})
         return result
 
-    def repair_check(*, refusal, judge_session):
-        sid = judge_session["session_id"]
-        launch = fixer_launch_spec(sid, room, get_clone(), model=model)
-        item = refusal["clause"]
-        holds.hold(item, sid, files_for(item, last_commit))
+    def repair_check(*, refusal, judge_session, refusals=None, launch=None):
+        batch = list(refusals) if refusals else [refusal]
+        if launch is None:
+            sid = judge_session["session_id"]
+            ctx = session_context_tokens(judge_session, session_id=sid)
+            launch = fixer_launch_spec(sid, room, get_clone(), model=model, context_tokens=ctx)
+        fixer_id = launch["session_id"]
+        held_items = []
         try:
-            return repair(refusal, launch, last_commit, "check")
+            for ref in batch:
+                item = ref["clause"]
+                if item not in held_items:
+                    holds.hold(item, fixer_id, files_for(item, last_commit))
+                    held_items.append(item)
+            return repair(batch, launch, last_commit, "check")
         finally:
-            holds.release(item)
+            for item in held_items:
+                holds.release(item)
 
     def neutral(item, _, __):
         with tempfile.TemporaryDirectory(prefix="criterion-", dir=store) as folder:

@@ -1441,6 +1441,45 @@ def t_the_packet_holds_no_word_of_the_builder():
               "the-packet-holds-no-word-of-the-builder: free-text field refused by name (%r)" % err)
 
 
+def t_a_look_packet_folds_large_rooms_under_a_size_guard():
+    """WreckedMachines blind look (2026-12-07T00:53Z): 4,943 room files listed twice made an 834 KB packet.
+    Large rooms fold directory prefixes under FOLD_FILES_LIMIT (preserving pinned files and own mod files before
+    foreign folders), non-live evidence drops duplicate files, and any packet still over PACKET_MAX_CHARS raises
+    CouldNotLook."""
+    sha = "a" * 40
+    many = [
+        "scope_bars.json",
+        "design/concepts/%s/version/test_table.json" % MOD,
+        "evidence/shot.png",
+        "src/RimMandrake/%s/Kernel.cs" % MOD,
+    ] + ["src/RimStarWars/Armoury/Textures/t_%04d.png" % i for i in range(200)]
+    pkt = JB.build_packet({"mod": MOD, "kind": "blind_round", "sha": sha}, ["B1"], "judge.md",
+                          {"B1": "works"}, {"commit": sha}, {"room": _TMP, "files": many}, "L-FOLD")
+    folded_ok = (len(pkt["files"]) <= JB.FOLD_FILES_LIMIT
+                 and "scope_bars.json" in pkt["files"]
+                 and "evidence/shot.png" in pkt["files"]
+                 and "src/RimMandrake/%s/Kernel.cs" % MOD in pkt["files"]
+                 and sum(1 for f in pkt["files"] if not f.endswith("/")) + sum((pkt.get("files_folded") or {}).values()) == len(many))
+    too_big = False
+    try:
+        JB.build_packet({"mod": MOD, "kind": "blind_round", "sha": sha}, ["B1"], "judge.md",
+                        {"B1": "x" * (JB.PACKET_MAX_CHARS + 500)}, {"commit": sha},
+                        {"room": _TMP, "files": ["scope_bars.json"]}, "L-BIG")
+    except JB.CouldNotLook:
+        too_big = True
+    root, rsha, tt = _make_mod_repo()
+    seen_ev = []
+    JB.run_look(root, {"mod": MOD, "kind": "blind_round", "sha": rsha}, tempfile.mkdtemp(dir=_TMP), ["B1"],
+                "judge.md", {"B1": "works"},
+                lambda packet, **_: (seen_ev.append(packet["evidence"])
+                                     or {"verdict_obj": {"verdict": "PASS"}, "usage": {"input_tokens": 10, "output_tokens": 5}}),
+                test_table=tt)
+    no_dup = len(seen_ev) == 1 and "files" not in seen_ev[0]
+    return ok(folded_ok and too_big and no_dup,
+              "a-look-packet-folds-large-rooms-under-a-size-guard: folded=%s too_big=%s no_dup=%s"
+              % (folded_ok, too_big, no_dup))
+
+
 def t_the_program_takes_the_evidence_of_a_live_look():
     br = FakeBridge(build="buildB", tick=500)
     contract = {"captures": ["cap1", "cap2"], "state_reads": ["st1"]}
@@ -3062,6 +3101,66 @@ def t_the_judge_fixes_a_fault_of_the_mod_test_first():
               "red-before and green-after test (seen=%s; no_red_refused=%s)" % (fixer_seen[0][0], no_red_refused))
 
 
+def t_a_refusing_judge_gets_one_fix_step_per_round():
+    """Multiple refusals in one look are fixed in ONE step for the refusing judge (holding all refused bars' files),
+    then handed to a fresh blind judge; the same refusing judge session is never resumed a second time."""
+    room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
+    clone = tempfile.mkdtemp(prefix="clone_", dir=_TMP)
+    holds = JB.FileHold()
+    calls = []
+
+    def look_fn(packet, mode, commit, round_no, retry_concrete):
+        if round_no == 1:
+            return {"verdict": "REFUSE", "actor": "judge", "writer": "JUDGE.ONE1",
+                    "judge_session": {"session_id": "judge-one-1"},
+                    "refusals": [_loop_ref("B1", "c1"), _loop_ref("B2", "c2"), _loop_ref("B3", "c3")]}
+        return {"verdict": "PASS", "actor": "judge", "writer": "JUDGE.ONE2"}
+
+    def mod_fixer(refusal, launch, judge_session_id, commit, refusals=None):
+        calls.append((len(refusals or []), holds.held_by("a.cs")[0], holds.held_by("b.cs")[0], holds.held_by("c.cs")[0]))
+        return {"commit": "b" * 40, "published_from": clone, "changed_files": ["a.cs", "b.cs", "c.cs"],
+                "test_id": "t_all.py", "red_on_judged": True, "green_on_fix": True}
+
+    out = JB.run_judge_loop(_TMP, MOD, "blind_round", "a" * 40, ["B1", "B2", "B3"], room, "judge.md",
+                            {"B1": "1", "B2": "2", "B3": "3"}, look_fn, mod_fixer_fn=mod_fixer,
+                            file_holds=holds, line_item_files={"B1": ["a.cs"], "B2": ["b.cs"], "B3": ["c.cs"]},
+                            fixer_clone=clone)
+    return ok(calls == [(3, "B1", "B2", "B3")] and sorted(out["passed"]) == ["B1", "B2", "B3"]
+              and all(holds.held_by(f) == (None, None) for f in ("a.cs", "b.cs", "c.cs")),
+              "a-refusing-judge-gets-one-fix-step-per-round: calls=%s passed=%s" % (calls, out["passed"]))
+
+
+def t_a_session_at_500k_context_gets_a_fresh_fixer():
+    """At >= FIXER_CONTEXT_ESCAPE_TOKENS (500,000), fixer_launch_spec and run_judge_loop do not --resume the bloated
+    judge session; they launch a fresh fixer session with its own session_id."""
+    room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
+    clone = tempfile.mkdtemp(prefix="clone_", dir=_TMP)
+    under = JB.fixer_launch_spec("js-low", room, clone, context_tokens=499_999)
+    over = JB.fixer_launch_spec("js-high", room, clone, context_tokens=500_000)
+    seen = []
+
+    def look_fn(packet, mode, commit, round_no, retry_concrete):
+        if round_no == 1:
+            return {"verdict": "REFUSE", "actor": "judge", "writer": "JUDGE.HI1",
+                    "judge_session": {"session_id": "js-high", "context_tokens": 520_000},
+                    "refusals": [_loop_ref("B1", "big_case")]}
+        return {"verdict": "PASS", "actor": "judge", "writer": "JUDGE.HI2"}
+
+    def mod_fixer(refusal, launch, judge_session_id, commit, refusals=None):
+        seen.append((launch["fresh"], "--resume" in launch["argv"], judge_session_id, launch.get("escaped_from")))
+        return {"commit": "b" * 40, "published_from": clone, "changed_files": ["K.cs"],
+                "test_id": "t_hi.py", "red_on_judged": True, "green_on_fix": True}
+
+    out = JB.run_judge_loop(_TMP, MOD, "blind_round", "a" * 40, ["B1"], room, "judge.md",
+                            {"B1": "works"}, look_fn, mod_fixer_fn=mod_fixer, fixer_clone=clone)
+    return ok(not under["fresh"] and "--resume" in under["argv"]
+              and over["fresh"] and "--resume" not in over["argv"] and over["escaped_from"] == "js-high"
+              and len(seen) == 1 and seen[0][0] is True and seen[0][1] is False and seen[0][2] != "js-high"
+              and seen[0][3] == "js-high" and out["passed"] == ["B1"],
+              "a-session-at-500k-context-gets-a-fresh-fixer: under=%s over=%s seen=%s"
+              % (under["fresh"], over["fresh"], seen))
+
+
 def t_the_judge_repairs_the_check_it_finds_wrong():
     room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
     repaired = []
@@ -4316,6 +4415,7 @@ def main(argv=None):
              t_a_look_is_owed_only_for_the_delta,
              t_a_card_reads_a_look_for_each_owed_line_item,
              t_the_packet_holds_no_word_of_the_builder,
+             t_a_look_packet_folds_large_rooms_under_a_size_guard,
              t_the_program_takes_the_evidence_of_a_live_look,
              t_the_look_holds_the_games_lock, t_a_live_look_cites_its_evidence_not_the_mod_tree,
              t_a_look_whose_tick_or_scene_moved_is_taken_again,
@@ -4344,6 +4444,8 @@ def main(argv=None):
              t_a_pass_ends_the_loop,
              t_a_refusal_needs_its_concrete_case,
              t_the_judge_fixes_a_fault_of_the_mod_test_first,
+             t_a_refusing_judge_gets_one_fix_step_per_round,
+             t_a_session_at_500k_context_gets_a_fresh_fixer,
              t_the_judge_repairs_the_check_it_finds_wrong,
              t_the_fixer_publishes_from_a_clone_not_from_the_room,
              t_the_builder_does_not_publish_a_held_file,

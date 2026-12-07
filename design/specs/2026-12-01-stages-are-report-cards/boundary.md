@@ -321,6 +321,13 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
 - **the-packet-holds-no-word-of-the-builder.**
   The packet of a look is built from the allowed fields only; a request that carries free text is refused with the
   field named.
+- **a-look-packet-folds-large-rooms-under-a-size-guard.**
+  A non-live look packet does not duplicate `files` inside `evidence`. When a room holds more than `FOLD_FILES_LIMIT`
+  files (80), `build_packet` folds directory prefixes into trailing-slash folder entries (keeping `evidence/`,
+  `scope_bars.json`, `test_table.json` and `bars.md` individual, and folding foreign folders before the mod's own
+  folder) with counts in `files_folded`. If a look packet or prompt still passes `PACKET_MAX_CHARS` (120,000), the
+  look stops as COULD NOT LOOK before launching a model. (WreckedMachines blind look, 2026-12-07T00:53Z: 4,943 files
+  listed twice made an 834 KB packet.)
 - **the-program-takes-the-evidence-of-a-live-look.**
   At the start of a look at a live game the program takes each capture and state read that the scene's contract or
   the walk station names, each stamped with the loaded build and the game tick; a capture of the builder with
@@ -432,6 +439,16 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
 - **the-judge-fixes-a-fault-of-the-mod-test-first.**
   After a sealed REFUSE whose `criterion_verdict` is sound, the same judge session is continued as the fixer; its
   fix counts only with a test that was red on the judged commit and is green on the fix.
+- **a-refusing-judge-gets-one-fix-step-per-round.**
+  When a look refuses several bars in one round, the loop batches the round's actionable refusals into one fix step
+  for the refusing judge (holding every refused bar's files together) and then hands the published commit to a new
+  blind judge; a refusing judge session is never resumed a second time. (WreckedMachines blind look, 2026-12-07:
+  4 refusals in one look resumed the same judge session one refusal at a time.)
+- **a-session-at-500k-context-gets-a-fresh-fixer.**
+  Before resuming a refusing judge as fixer, the program reads the session's last main-thread turn context
+  (`detached_helper.context_tokens`). At or above `FIXER_CONTEXT_ESCAPE_TOKENS` (500,000), it does not pass
+  `--resume`; it launches a fresh fixer session in the same room and clone with the sealed refusals and its own
+  `RM_JUDGE_FIXER` identity.
 - **the-judge-repairs-the-check-it-finds-wrong.**
   The judge that finds a wrong check or scene repairs it. The presented evidence's result does not determine the
   repair. The judge shows a PASS and a FAIL at relevant thresholds.
@@ -577,6 +594,15 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
 - **No count of rounds ends the judge loop.** The stops read a circle (a fix breaks an earlier fix; the same key
   again; two line items take turns), the card's spend line and a real stop (`design.md` §5). The counts of his ruling
   of 2026-11-12 bring a read by the neutral fixer and an alarm, and end no loop.
+- **Folded look packet (`FOLD_FILES_LIMIT`, 80 entries) and packet/prompt size guard (`PACKET_MAX_CHARS`, 120,000
+  characters).** Danger: a room with thousands of shared files puts hundreds of kilobytes of file paths into turn 1
+  of every judge fork, bloating context from the first message. Evidence: WreckedMachines blind look on
+  2026-12-07T00:53Z listed 4,943 files twice (834 KB, ~210k tokens on turn 1, 6.4M weighted tokens). Folding reduces
+  that room to 55 entries (~3.8 KB); `PACKET_MAX_CHARS` stops any remaining runaway packet or prompt as COULD NOT LOOK.
+- **Emergency fresh-fixer escape (`FIXER_CONTEXT_ESCAPE_TOKENS`, 500,000 tokens of context).** Danger: resuming a
+  judge session whose context is already huge swells it further and burns cache reads on every turn. Evidence: the
+  user's ruling on `RIMMANDRAKE_BOUND_JUDGE_LOOK_PACKET_AND_ESCAPE_AT_500K` (2026-12-07). At 500,000 tokens, a fresh
+  fixer takes over instead of `--resume`.
 
 ## Offline simulation: yes
 
