@@ -1738,6 +1738,16 @@ def t_maturation_build_ticket_is_left_to_its_whole_job():
     assert "RM_NO_EFFECT" in hb_ids, "an ordinary marked ticket with no check is still handed back: %r" % (hb_ids,)
 
 
+def t_worker_restarts_itself_when_its_code_changes_and_no_slot_job_is_in_flight():
+    import importlib.util
+    repo_root = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+    path = os.path.join(repo_root, "infrastructure", "agents", "gemini_worker", "selftest_worker_restarts_on_new_code.py")
+    spec = importlib.util.spec_from_file_location("selftest_worker_restarts_on_new_code", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.t_worker_restarts_itself_when_its_code_changes_and_no_slot_job_is_in_flight()
+
+
 def main():
     tests = (
         t_marked_ticket_selector_picks_only_eligible_gemini_offline_work,
@@ -1791,6 +1801,7 @@ def main():
         t_whole_worker_stop_order_is_named_says_when_it_ends_and_resumes,
         t_pass_start_failure_writes_one_line_in_status_and_lands_it,
         t_maturation_build_ticket_is_left_to_its_whole_job,
+        t_worker_restarts_itself_when_its_code_changes_and_no_slot_job_is_in_flight,
     )
     bad = 0
     for fn in tests:

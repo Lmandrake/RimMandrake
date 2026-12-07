@@ -9,6 +9,7 @@
     "design/specs/2026-12-01-work-desktop-gemini-worker/boundary.md",
     "src/RimMandrake/rimflow/selftest_gemini_worker_control_copy.py",
     "src/RimMandrake/rimflow/selftest_gemini_worker_resume.py",
+    "infrastructure/agents/gemini_worker/selftest_worker_restarts_on_new_code.py",
     "src/RimMandrake/rimflow/control_copy.py",
     "src/RimMandrake/rimflow/control_snapshot.py"
   ],

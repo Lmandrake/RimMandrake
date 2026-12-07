@@ -105,6 +105,104 @@ def _ensure_pass_imports():
 
 _load_top_imports()
 
+WORKER_SELF_REL = "src/RimMandrake/rimflow/gemini_worker.py"
+_PASS_START_IMPORTS = ("control_settings", "mod_work", "list_dispatch", "maturation_nonmod")
+
+
+def _module_rel_path(mod, repo_root):
+    """Return repo-relative POSIX path for a loaded module inside `repo_root`, or None."""
+    mod_file = getattr(mod, "__file__", None)
+    if not mod_file or not isinstance(mod_file, str):
+        return None
+    try:
+        real_file = os.path.realpath(mod_file)
+    except OSError:
+        return None
+    if not real_file.endswith(".py"):
+        return None
+    prefix = repo_root + os.sep
+    if not real_file.startswith(prefix):
+        return None
+    rel = real_file[len(prefix):].replace(os.sep, "/")
+    if not rel.startswith("src/RimMandrake/"):
+        return None
+    if os.path.basename(rel).startswith("selftest_"):
+        return None
+    return rel
+
+
+def worker_code_paths(repo=REPO):
+    """Sorted repo-relative paths of the worker's own code files (self + loaded repo modules)."""
+    repo_root = os.path.realpath(REPO)
+    paths = {WORKER_SELF_REL}
+    for mod in list(sys.modules.values()):
+        rel = _module_rel_path(mod, repo_root)
+        if rel:
+            paths.add(rel)
+    for modname in [m for _a, m in _REQUIRED_TOP_IMPORTS] + list(_PASS_START_IMPORTS):
+        for sub in ("src/RimMandrake/rimflow", "src/RimMandrake/Utils"):
+            cand = "%s/%s.py" % (sub, modname)
+            if os.path.isfile(os.path.join(repo_root, cand)) or os.path.isfile(os.path.join(repo, cand)):
+                paths.add(cand)
+    return sorted(paths)
+
+
+def _file_sha256(path):
+    try:
+        with open(path, "rb") as f:
+            return hashlib.sha256(f.read()).hexdigest()
+    except FileNotFoundError:
+        return None
+
+
+def snapshot_worker_code(repo=REPO, rel_paths=None):
+    """Capture {rel_path: sha256_or_None} for the worker's own code files in `repo`."""
+    paths = sorted(set(rel_paths)) if rel_paths is not None else worker_code_paths(repo)
+    return {rel: _file_sha256(os.path.join(repo, rel)) for rel in paths}
+
+
+def changed_worker_code(repo, startup_snapshot):
+    """Return sorted repo-relative paths whose bytes differ from `startup_snapshot`."""
+    if not startup_snapshot:
+        return []
+    changed = []
+    for rel, before in sorted(startup_snapshot.items()):
+        try:
+            after = _file_sha256(os.path.join(repo, rel))
+        except OSError:
+            continue
+        if after != before:
+            changed.append(rel)
+    if changed and startup_snapshot.get(WORKER_SELF_REL) is not None:
+        if not os.path.isfile(os.path.join(repo, WORKER_SELF_REL)):
+            return []
+    return changed
+
+
+def default_reexec(argv=None, executable=None):
+    """Flush output and replace this process in place with the same command on the new code."""
+    try:
+        sys.stdout.flush()
+    except OSError:
+        pass
+    try:
+        sys.stderr.flush()
+    except OSError:
+        pass
+    exe = executable or sys.executable
+    args = list(argv if argv is not None else sys.argv)
+    if args and args[0] and not os.path.isabs(args[0]) and os.path.exists(args[0]):
+        args[0] = os.path.abspath(args[0])
+    os.execv(exe, [exe, *args])
+
+
+def _trigger_reexec(changed_files, exec_fn, printer):
+    printer("gemini-worker: code changed (%s); restarting on new code" % ", ".join(changed_files))
+    (exec_fn or default_reexec)()
+
+
+_IMPORT_CODE_SNAPSHOT = snapshot_worker_code(REPO)
+
 PAC_TZ = ZoneInfo("America/Los_Angeles")
 
 CLAIMS_REL = "infrastructure/state/gemini_worker/claims.jsonl"
@@ -3157,7 +3255,8 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
                  syncer=None, events_reader=None, publisher=None, session_runner=None,
                  fresh_reader=None, review_status_runner=None, effect_runner=None, reverter=None,
                  changed_files_reader=None, preland_hands_off_reader=None,
-                 resetter=None, printer=_flush_print, agy_bin=None, model_name=None, door_cmd=None):
+                 resetter=None, printer=_flush_print, agy_bin=None, model_name=None, door_cmd=None,
+                 startup_code=None, exec_fn=None):
     """Execute one pass of the Work Desktop Gemini worker loop."""
     machine = machine or socket.gethostname()
     state_dir = validate_state_dir(state_dir or agent_storage_root(repo=repo), repo=repo)
@@ -3188,6 +3287,12 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
         _write_where(state_dir, {"state": "sync_failed", "time": fmt_pacific(now), "ticket_in_hand": None, "why": msg})
         printer("gemini-worker: %s" % msg)
         return {"action": "sync_failed", "message": sync_out}
+
+    if startup_code is not None:
+        changed_code = changed_worker_code(repo, startup_code)
+        if changed_code:
+            _trigger_reexec(changed_code, exec_fn, printer)
+            return {"action": "restarted", "changed_files": changed_code}
 
     # 2b. Verify required imports before starting the pass; land one line in STATUS.md on ImportError.
     try:
@@ -3534,12 +3639,17 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
 
 
 def run_loop(repo=REPO, poll_minutes=5.0, max_passes=None, sleeper=time.sleep, slots=None,
-             door_cmd=None, **pass_kwargs):
+             door_cmd=None, startup_code=None, exec_fn=None, **pass_kwargs):
     """Perpetual loop for launchd: stops on signed-out agy; keeps DOOR follow open between passes."""
     passes = 0
     sleep_s = max(1.0, float(poll_minutes) * 60.0)
     slot_count = resolve_slots(slots=slots) if slots is not None else None
     state_dir = validate_state_dir(pass_kwargs.get("state_dir") or agent_storage_root(repo=repo), repo=repo)
+    if startup_code is None:
+        if os.path.abspath(repo) == os.path.abspath(REPO):
+            startup_code = dict(_IMPORT_CODE_SNAPSHOT)
+        else:
+            startup_code = snapshot_worker_code(repo)
     last_ping_ok_ts = None
     use_door_follow = (door_cmd is not None) or (sleeper is time.sleep)
     while max_passes is None or passes < max_passes:
@@ -3547,12 +3657,15 @@ def run_loop(repo=REPO, poll_minutes=5.0, max_passes=None, sleeper=time.sleep, s
         call_kw = dict(pass_kwargs)
         if door_cmd is not None:
             call_kw["door_cmd"] = door_cmd
+        call_kw["startup_code"] = startup_code
+        if exec_fn is not None:
+            call_kw["exec_fn"] = exec_fn
         if slot_count is not None:
             out = run_slots_pass(repo=repo, slots=slot_count, **call_kw)
         else:
             out = run_one_pass(repo=repo, **call_kw)
         action = out.get("action")
-        if action == "signed_out":
+        if action in ("signed_out", "restarted"):
             return 0
         if max_passes is not None and passes >= max_passes:
             return 0
@@ -3736,7 +3849,7 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                    fresh_reader=None, review_status_runner=None, effect_runner=None, reverter=None,
                    changed_files_reader=None, preland_hands_off_reader=None, resetter=None,
                    modset_reader=None, printer=_flush_print, agy_bin=None, model_name=None, door_cmd=None,
-                   report_room=False):
+                   report_room=False, startup_code=None, exec_fn=None):
     """Run up to `slots` marked tickets, whole jobs, or unmarked checked tickets concurrently."""
     slot_count = resolve_slots(slots=slots)
     machine = machine or socket.gethostname()
@@ -3756,7 +3869,23 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
         kept.append((journal.parent, pending))
 
     # 2. Sync coordinator repo
-    syn = syncer or (lambda: default_sync(repo))
+    reload_event = threading.Event()
+    reload_changed = []
+    reload_lock = threading.Lock()
+    raw_syn = syncer or (lambda: default_sync(repo))
+
+    def syn():
+        ok_s, out_s = raw_syn()
+        if ok_s and startup_code is not None:
+            diff = changed_worker_code(repo, startup_code)
+            if diff:
+                with reload_lock:
+                    for p in diff:
+                        if p not in reload_changed:
+                            reload_changed.append(p)
+                reload_event.set()
+        return ok_s, out_s
+
     ok_sync, sync_out = syn()
     now = now_fn()
     claims_path = os.path.join(repo, CLAIMS_REL)
@@ -3772,6 +3901,13 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
         _write_where(state_dir, {"state": "sync_failed", "time": fmt_pacific(now), "ticket_in_hand": None, "why": msg})
         printer("gemini-worker: %s" % msg)
         return {"action": "sync_failed", "message": sync_out}
+
+    if reload_event.is_set():
+        with reload_lock:
+            changed_code = list(reload_changed)
+        _trigger_reexec(changed_code, exec_fn, printer)
+        return {"action": "restarted", "changed_files": changed_code, "slots": slot_count,
+                "results": [], "errors": []}
 
     # 2b. Verify required imports before starting the pass; land one line in STATUS.md on ImportError.
     try:
@@ -4013,7 +4149,7 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
         last_failed_head = None
         with slot_cond:
             while True:
-                if os.path.exists(stop_path):
+                if os.path.exists(stop_path) or reload_event.is_set():
                     return None
                 with publish_lock:
                     ok_sync, sync_out = syn()
@@ -4022,6 +4158,9 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                         msg = "sync failed: %s" % (sync_out.splitlines()[0] if sync_out else "unknown error")
                         write_status(repo, now_fn(), ticket_in_hand=None, claims_records=read_claims(claims_path),
                                      waiting_for_conductor=[msg], slots=slot_status_snapshot())
+                        return None
+                    if reload_event.is_set():
+                        slot_cond.notify_all()
                         return None
                     if os.path.exists(stop_path):
                         return None
@@ -4118,6 +4257,9 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                             default_revert_files(repo, claim_paths)
                             rst()
                             ok_sync, sync_out = syn()
+                            if reload_event.is_set():
+                                slot_cond.notify_all()
+                                return None
                             head = worker_git(repo, "rev-parse", "HEAD").decode().strip()
                             if ok_sync and _publish_moved_reason(claim_out) and head != last_failed_head:
                                 last_failed_head = head
@@ -4661,6 +4803,16 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
         t.start()
     for t in threads:
         t.join()
+
+    if reload_event.is_set():
+        with reload_lock:
+            changed_code = list(reload_changed)
+        _trigger_reexec(changed_code, exec_fn, printer)
+        res_out = {"action": "restarted", "changed_files": changed_code, "slots": slot_count,
+                   "results": results, "errors": errors}
+        if handed_back_list:
+            res_out["handed_back"] = handed_back_list
+        return res_out
 
     res_out = {"action": "slots_done", "slots": slot_count, "results": results, "errors": errors}
     if handed_back_list:
