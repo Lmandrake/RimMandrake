@@ -13,7 +13,7 @@
   "Pyrelands"
  ],
  "all_switches": [],
- "last_act_at": 1796610734.3242204,
+ "last_act_at": 1796611182.551974,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000664",
@@ -30,6 +30,14 @@
    "date": "2026-12-06",
    "mod": "DirectSun",
    "said": "his order of 12:05 AM PST 2026-12-06: the DirectSun build moves to Gemini, so the tick starts no Claude builder on it. Undo: ./pipe on DirectSun"
+  },
+  "ExplosiveKnockback": {
+   "act": "ct_000750",
+   "at_pacific": "2026-12-06 06:39:42 PM PST",
+   "control": true,
+   "date": "2026-12-06",
+   "mod": "ExplosiveKnockback",
+   "said": "Conductor: no further Opus judge look on Explosive Knockback until the judge-loop repairs land (RIMMANDRAKE_BOUND_JUDGE_LOOK_PACKET_AND_ESCAPE_AT_500K, RIMMANDRAKE_FIX_LOOK_JUDGE_REFUSES_FOR_MISSING_INPUTS_AND_LATER_STAGE). Its four automatic looks each ended on an apparatus stop (a coverage contract that asks the judge to cite every input, exit 143, ENOMEM on the judge room, a flag in a check repair), not on the mod. Undo: ./pipe on ExplosiveKnockback"
   },
   "MachineLooks": {
    "act": "ct_000665",
@@ -125,10 +133,10 @@
    "store": true
   }
  },
- "rev": 749,
+ "rev": 750,
  "schema": 1,
- "sent_at": 1796611001.320343,
- "sent_at_utc": "2026-12-07T02:36:41Z",
+ "sent_at": 1796611901.4471812,
+ "sent_at_utc": "2026-12-07T02:51:41Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -711,6 +719,16 @@
    "scope": "mod:DirectSun",
    "until": null,
    "why": "his order of 12:05 AM PST 2026-12-06: the DirectSun build moves to Gemini, so the tick starts no Claude builder on it. Undo: ./pipe on DirectSun"
+  },
+  {
+   "act": "ct_000750",
+   "at_pacific": "2026-12-06 06:39:42 PM PST",
+   "date": "2026-12-07",
+   "layer": "control",
+   "said": null,
+   "scope": "mod:ExplosiveKnockback",
+   "until": null,
+   "why": "Conductor: no further Opus judge look on Explosive Knockback until the judge-loop repairs land (RIMMANDRAKE_BOUND_JUDGE_LOOK_PACKET_AND_ESCAPE_AT_500K, RIMMANDRAKE_FIX_LOOK_JUDGE_REFUSES_FOR_MISSING_INPUTS_AND_LATER_STAGE). Its four automatic looks each ended on an apparatus stop (a coverage contract that asks the judge to cite every input, exit 143, ENOMEM on the judge room, a flag in a check repair), not on the mod. Undo: ./pipe on ExplosiveKnockback"
   },
   {
    "act": "ct_000003",
