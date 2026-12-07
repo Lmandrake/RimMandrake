@@ -1,0 +1,2 @@
+FAIL design\concepts\FlowWorks\version\in_game\visit_1\evidence\tank_gauges_planted_gauge_off_20261207T034216.json AssertionError("rows not all PASS: [('TG_fill_matches_stock', 'FAIL'), ('TG_empty_partial_full_seen', 'PASS'), ('TG_no_new_error_line', 'PASS')]")
+[bridge split] 15.2 s wall: load 0.3 / ticks 0.1 / reads 1.2 / other 2.2 / outside calls 11.4 s

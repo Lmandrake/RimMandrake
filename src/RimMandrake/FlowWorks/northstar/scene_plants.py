@@ -31,12 +31,19 @@ Names (each check prints the plant it staged in its row detail):
                         red: the intake feeds nothing, the pool does not fall, the tank does not fill, no lift stop)
     psg_catch_drained   concept_scenes.py scene_pump_station_gain PSG_no_liquid_made: rig R's north catch is emptied by the
                         dev act halfway through the windows (the forbidden effect: liquid lost outside the claim)
+    film_off            scene_canal_film_crops: the canal film switched off (bar canal_film_crops_drink's red: no damp bank)
+    picker_off          scene_two_liquids_one_network: liquidPickerEnabled off (bar set_liquid_per_tank_and_outlet's red)
+    panel_no_monitor    scene_network_panel: the central monitor is never built (bar monitor_opens_network_panel's red)
+    gauge_off           scene_tank_gauges: tankGaugeEnabled off (bar tank_side_shows_fill_and_liquid's red: no gauge)
+    bodies_on_dry       scene_hidden_body_sign: the human and animal corpses lie on dry ground, not under tar (bar
+                        hidden_body_shows_still_sign's state known bad: no corpse under the opaque liquid)
 
 concept_scenes.py also takes `--plant <name>` (repeatable) to switch a name on for one run without editing this file.
 """
 PLANTS = frozenset()
 KNOWN = ("sluice_nolift", "pit_no_spikes", "slime_is_water", "dig_finds_nothing", "one_network_hose_laid",
-         "refill_rain_stops", "rain_moat_roofed", "intake_no_pump", "psg_catch_drained")
+         "refill_rain_stops", "rain_moat_roofed", "intake_no_pump", "psg_catch_drained",
+         "film_off", "picker_off", "panel_no_monitor", "gauge_off", "bodies_on_dry")
 
 
 def on(name):

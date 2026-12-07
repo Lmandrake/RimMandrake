@@ -1,0 +1,2 @@
+FAIL design\concepts\FlowWorks\version\in_game\visit_1\evidence\network_panel_planted_panel_no_monitor_20261207T034200.json AssertionError("rows not all PASS: [('NP_closed_without_monitor', 'PASS'), ('NP_opens_with_monitor_and_lists_ends', 'FAIL'), ('NP_no_new_error_line', 'PASS')]")
+[bridge split] 15.5 s wall: load 0.4 / ticks 0.3 / reads 1.1 / other 2.1 / outside calls 11.6 s

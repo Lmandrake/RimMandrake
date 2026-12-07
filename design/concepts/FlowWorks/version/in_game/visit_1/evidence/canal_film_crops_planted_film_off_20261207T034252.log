@@ -1,0 +1,2 @@
+FAIL design\concepts\FlowWorks\version\in_game\visit_1\evidence\canal_film_crops_planted_film_off_20261207T034252.json AssertionError("rows not all PASS: [('scene_canal_film_crops_staging', 'UNMEASURED')]")
+[bridge split] 15.5 s wall: load 0.3 / ticks 0.0 / reads 1.2 / other 2.1 / outside calls 11.8 s

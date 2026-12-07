@@ -1,0 +1,2 @@
+FAIL design\concepts\FlowWorks\version\in_game\visit_1\evidence\two_liquids_one_network_planted_picker_off_20261207T034142.json AssertionError("rows not all PASS: [('TLN_each_outlet_gets_own_liquid', 'FAIL'), ('TLN_empty_chosen_waits_not_fuel', 'FAIL'), ('TLN_no_new_error_line', 'PASS')]")
+[bridge split] 17.1 s wall: load 0.6 / ticks 0.1 / reads 1.6 / other 2.9 / outside calls 11.8 s

@@ -3288,6 +3288,9 @@ def _canal_film_crops(S):
             'canals not staged: filled %s, dry %s' % (c0, S.dl(dry)))
     require(all(p == 'Plant_Potato' for p in p0), 'the field was not planted: %s' % p0)
     require(l0.get('film') == 'True', 'the film switch did not take: %s' % l0)
+    import scene_plants as SP
+    if SP.on('film_off'):          # planted: the canal film switched off for the day the banks are read (no damp banks)
+        S.setting('canalFilmEnabled', False, SHEET_SET)
 
     S.ticks_fed(FILM_DAY)
     W = [_film_cell(S, c) for c in wet]
@@ -4145,8 +4148,10 @@ def _hidden_body_sign(S):
     S.dig(water_pit, 6)
     S.dig(water_pit, 0, water_m=2.0)
 
-    S.kill(S.pawn('Colonist', (ox + 3, oz + 3), 'player'))
-    S.kill(S.pawn('Muffalo', (ox + 4, oz + 3), 'none', xeno=False))
+    import scene_plants as SP
+    dz = 6 if SP.on('bodies_on_dry') else 0          # planted: the two tar corpses lie on dry ground north of the pit
+    S.kill(S.pawn('Colonist', (ox + 3, oz + 3 + dz), 'player'))
+    S.kill(S.pawn('Muffalo', (ox + 4, oz + 3 + dz), 'none', xeno=False))
     S.pawn('Colonist', (ox + 5, oz + 3), 'player')
     S.kill(S.pawn('Colonist', (ox + 12, oz + 3), 'player'))
     S.ticks(120)
@@ -4436,6 +4441,9 @@ def _tank_gauges(S):
     _set_tank(S, '%d,%d;RM_Liquid_FreshWater;80000' % (ox + 6, oz + 2))
     _set_tank(S, '%d,%d;RM_Liquid_FreshWater;160000' % (ox + 10, oz + 2))
     _set_tank(S, '%d,%d;RM_Liquid_Tar;80000' % (ox + 14, oz + 2))
+    import scene_plants as SP
+    if SP.on('gauge_off'):                           # planted: the tank gauge switched off (no fill drawn)
+        S.setting('tankGaugeEnabled', False, 'RimMandrake.FlowWorks.Machinery.RM_MachinerySettings')
     S.ticks(60)
     S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, width=18, height=6, fileName='tank_gauges')
 
@@ -4474,6 +4482,9 @@ def _two_liquids_one_network(S):
     S.call('jawa/build_batch', ops=';'.join(ops), faction='player', wipeExisting=False)
     _set_tank(S, '%d,%d;RM_Liquid_FreshWater;40000' % (ox + 2, oz + 2))
     _set_tank(S, '%d,%d;RM_Liquid_Chemfuel;80000' % (ox + 8, oz + 2))
+    import scene_plants as SP
+    if SP.on('picker_off'):                          # planted: the per-end liquid choice switched off
+        S.setting('liquidPickerEnabled', False, 'RimMandrake.FlowWorks.Machinery.RM_MachinerySettings')
     S.ticks(60)
     S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, width=15, height=6, fileName='two_liquids_one_network')
 
@@ -4505,7 +4516,9 @@ def _network_panel(S):
     S.ticks(30)
     before = S.sc(MON_CLS, 'ProofNetworkPanel', 'before')
 
-    S.call('jawa/build_batch', ops='RM_CentralMonitor:%d,%d' % (ox + 8, oz + 2), faction='player', wipeExisting=False)
+    import scene_plants as SP
+    if not SP.on('panel_no_monitor'):                # planted: the monitor is never built
+        S.call('jawa/build_batch', ops='RM_CentralMonitor:%d,%d' % (ox + 8, oz + 2), faction='player', wipeExisting=False)
     S.ticks(30)
     after = S.sc(MON_CLS, 'ProofNetworkPanel', 'after')
     S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, width=12, height=6, fileName='network_panel')

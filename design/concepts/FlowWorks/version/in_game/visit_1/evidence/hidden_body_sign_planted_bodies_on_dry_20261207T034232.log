@@ -1,0 +1,2 @@
+FAIL design\concepts\FlowWorks\version\in_game\visit_1\evidence\hidden_body_sign_planted_bodies_on_dry_20261207T034232.json AssertionError("rows not all PASS: [('HBS_corpses_get_still_sign', 'FAIL'), ('HBS_living_gets_living_sign', 'PASS'), ('HBS_clear_water_gets_no_sign', 'PASS'), ('HBS_no_new_error_line', 'PASS')]")
+[bridge split] 16.2 s wall: load 0.3 / ticks 0.2 / reads 1.1 / other 2.6 / outside calls 11.9 s
