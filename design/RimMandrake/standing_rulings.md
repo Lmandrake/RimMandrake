@@ -342,14 +342,6 @@ ablate expansions out of our list at this time."*
 - The `want` list may no longer narrow which *DLC* loads.
 
 Ledger: SEA_DIVE_MAPS_BUILD_1
-## Biome art never blocks
-
-- All biome art in game now is ACCEPTED as it is.
-- Open review sheets stay open for later.
-- No build, deploy, sprint gate or item waits on an art pick.
-- Art review is a secondary priority. Art work itself is not stopped. No order stands between FlowWorks and later art work; the art pipeline keeps running.
-
-Ledger: BIOME_SPRINT_PROVE_SCRUB_SETS_PACE, PIPELINE_RETHINK_OWNER_STOPPED_BURN
 ## Art runs on its own schedule
 
 - Art is its own class of work. The game work pause, the one-mod-at-a-time order and a hold on a mod allow its art
