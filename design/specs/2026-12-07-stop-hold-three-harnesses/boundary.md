@@ -87,6 +87,7 @@ scripts against isolated scratch directories and scratch repositories.
   answers DONE again without repairing the refusal would loop without end. Evidence: measured 2026-12-07 in
   `~/dev/Dispatch/docs/research/2026-12-07-hooks-across-harnesses/FINDINGS.md` (Codex answered DONE again without
   complying in 2 of 6 measured holds); design section 11.1 specifies 3 blocks.
-- **`CANARY_TIMEOUT_S = 10`.** Hang guard for executing the start canary's Stop hook subprocess. Danger guarded: a hung
-  hook would fail open under all three harnesses (measured 2026-12-07) or stall job pickup forever. Evidence: a healthy
-  Python Stop hook finishes in under 0.2 s; 10 s is >50x margin while still catching a hung hook promptly.
+- **`CANARY_TIMEOUT_S = time_budget.CALL_S` (1800 s).** Hang guard for executing the start canary's Stop hook subprocess
+  (overridable via `timeout_s=` for tests or harness-specific bounds). Danger guarded: a hung hook would fail open
+  under all three harnesses (measured 2026-12-07) or stall job pickup forever, while a tight timeout could falsely mark
+  a route down on a heavily loaded machine. Evidence: `time_budget.CLASSES["call"]`.
