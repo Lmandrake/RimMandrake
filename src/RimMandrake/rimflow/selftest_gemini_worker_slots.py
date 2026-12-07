@@ -654,6 +654,33 @@ def t_a_slot_whose_sync_fails_retries_and_a_sync_end_is_no_stalled_session():
     assert res["action"] == "slots_done" and not res["errors"], res
     assert [r["action"] for r in res["results"]] == ["landed"], res["results"]
     assert len(tries) == 3 and waits == [7, 7], (tries, waits)
+    upstream, coord, state = _make_git_fixture("slot_sync_exhausted")
+    sync_repo, publish_repo, _ = _make_git_sync_and_publish(upstream)
+    tries.clear()
+    waits.clear()
+    sessions = []
+
+    def failed_sync(repo_path):
+        tries.append(repo_path)
+        assert len(tries) <= 3, "slot sync retried after exhausting three attempts"
+        return False, "fixture sync failure"
+
+    res = GW.run_slots_pass(
+        repo=str(coord), state_dir=str(state), machine="WorkDesktop", slots=1, now_fn=lambda: NOW,
+        signin_check=lambda: (True, "ok"), syncer=lambda: sync_repo(coord), slot_syncer=failed_sync,
+        events_reader=lambda: [_ev_file("RM_EXHAUSTED")], slot_publisher=publish_repo,
+        session_runner=lambda *args, **kwargs: sessions.append(args) or {"rc": 0},
+        sync_retry_wait_s=7, sleep_fn=waits.append,
+    )
+    assert len(tries) == 3 and waits == [7, 7], (tries, waits)
+    assert not sessions, sessions
+    sync_repo(coord)
+    claims = [r for r in GW.read_claims(coord / GW.CLAIMS_REL) if r["ticket"] == "RM_EXHAUSTED"]
+    assert [r["event"] for r in claims] == ["take", "end"], (res, claims)
+    take, end = claims
+    assert end["claim_id"] == take["claim_id"] and end["outcome"] == "left", claims
+    assert "slot sync failed: fixture sync failure" in end["reason"], end
+
     # a sync that never works ends the take as "left"; two such ends in a row hand nothing back
     sync_end = {"event": "end", "ticket": "RM_T", "outcome": "left", "sha": None, "log_lines_delta": 0,
                 "reason": "slot could not finish: slot sync failed: git fetch: timed out after 300 seconds"}

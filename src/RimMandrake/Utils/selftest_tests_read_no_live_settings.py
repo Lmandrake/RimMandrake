@@ -76,12 +76,12 @@ def guard_problems(tmp):
         path.write_text("{}", encoding="utf-8")
     alias = root / "settings-alias"
     alias.symlink_to(live)
-    for target, program, red in (
-        (live, "open(sys.argv[1]).read()", True),
-        (alias, "Path(sys.argv[1]).read_text()", True),
-        (database, "sqlite3.connect(Path(sys.argv[1]).as_uri() + '?mode=ro', uri=True)", True),
-        (fixture, "Path(sys.argv[1]).read_text()", False),
-        (live, "try:\\n    open(sys.argv[1])\\nexcept RuntimeError:\\n    pass", True),
+    for target, program, red, catches in (
+        (live, "open(sys.argv[1]).read()", True, False),
+        (alias, "Path(sys.argv[1]).read_text()", True, False),
+        (database, "sqlite3.connect(Path(sys.argv[1]).as_uri() + '?mode=ro', uri=True)", True, False),
+        (fixture, "Path(sys.argv[1]).read_text()", False, False),
+        (live, "try:\\n    open(sys.argv[1])\\nexcept RuntimeError:\\n    pass", True, True),
     ):
         report = tmp / "reads"
         env = door_reads.hook_env(dict(os.environ, HOME=str(home)), root, settings_report=str(report))
@@ -89,6 +89,11 @@ def guard_problems(tmp):
         result = subprocess.run([sys.executable, "-c", program, str(target)], env=env, cwd=root,
                                 capture_output=True, text=True, timeout=TB.CALL_S)  # hang guard: a probe of one open; 30 s was cut on the Work Desktop, 3 publishes in a row
         if red:
+            refusal = f"RuntimeError: FAIL live settings read: {target.resolve()}"
+            if not catches and (result.returncode == 0 or refusal not in result.stderr):
+                yield f"the door did not refuse {target.name}: {result.stderr}"
+            if catches and result.returncode:
+                yield f"the probe could not catch the door refusal: {result.stderr}"
             if not report.is_file() or str(target.resolve()) not in report.read_text(encoding="utf-8"):
                 yield f"the door missed {target.name} in {program}: {result.stderr}"
         elif result.returncode or report.exists():

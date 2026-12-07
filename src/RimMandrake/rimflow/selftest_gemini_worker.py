@@ -1068,6 +1068,11 @@ def t_a_slot_clones_and_catches_up_from_the_coordinator_on_this_disk():
     S.t_a_slot_clones_and_catches_up_from_the_coordinator_on_this_disk()
 
 
+def t_a_slot_whose_sync_fails_retries_and_a_sync_end_is_no_stalled_session():
+    import selftest_gemini_worker_slots as S
+    S.t_a_slot_whose_sync_fails_retries_and_a_sync_end_is_no_stalled_session()
+
+
 def t_waiting_for_conductor_drops_a_publish_failure_whose_ticket_is_closed():
     import selftest_gemini_worker_slots as S
     S.t_waiting_for_conductor_drops_a_publish_failure_whose_ticket_is_closed()
@@ -1791,6 +1796,7 @@ def main():
         t_landed_fix_recovers_failed_end_record,
         t_slots_run_multiple_tickets_in_isolated_checkouts_within_cap,
         t_a_slot_clones_and_catches_up_from_the_coordinator_on_this_disk,
+        t_a_slot_whose_sync_fails_retries_and_a_sync_end_is_no_stalled_session,
         t_waiting_for_conductor_drops_a_publish_failure_whose_ticket_is_closed,
         t_an_unmarked_ticket_whose_whole_job_is_in_hand_is_not_taken_again,
         t_a_ticket_the_archmagi_lane_holds_is_not_taken,
