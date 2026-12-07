@@ -55,6 +55,10 @@ CODE_WORD = re.compile(r"\bRM_|\bjawa/|\bProof[A-Z]|\b[a-z]+_[a-z_]+\b|\bdefName
 
 # ------------------------------------------------------------------ the stage: stations carry a principle and a DO line
 class WalkStage(R.Stage):
+    def __init__(self, w, dry):
+        super(WalkStage, self).__init__(w, dry)
+        self.redo = []          # (kind, cell[, look]): a UI press that missed in its row, pressed again by redo_missed()
+
     def station(self, row, rect, text, lane=0, short=None, shows=None, do=""):
         n = len(self.stations) + 1
         self.stations.append(dict(n=n, row=row, lane=lane, rect=tuple(rect), text=text, short=short or text, shows=shows,
@@ -242,7 +246,8 @@ def row_gates(s, o):
                     import water_scenes_walk as m
                     got = str(m.gate_open(s.w, mid))
                     if "open=True" not in got:
-                        s.notes.append("open sluice at %s NOT read open: %s" % (mid, got[:120]))
+                        s.notes.append("open sluice at %s NOT read open: %s" % (mid, got[:600]))
+                        s.redo.append(("sluice", mid))
                 except Exception as ex:  # noqa: BLE001
                     s.notes.append("hold-open of the sluice at %s FAILED: %s" % (mid, ex))
             s.fill_m(cells[-1], 1.0)
@@ -433,10 +438,14 @@ def row_bigpit(s, o):
         s.basin(x, z, w, 1, lv)
     east = (ox + BIG_W + 1, oz)
     s.fill_m((east[0] + 5, east[1] + 5), DEEPEST_M - BIG_WATER_M)    # metres above the deepest floor (the 8 m inner pit): surface 3 m down
+    surface_m = BIG_WATER_M                                             # the east water stands this far below the ground
     for half, base in ((0, (ox, oz)), (1, east)):                       # colonists for scale on several floors
-        for (u, v), what in (((3, 17), "on the island, 1 m"), ((8, 19), "on the 4 m floor"), ((13, 25), "on the 6 m floor"),
-                             ((7, 29), "on the 2 m step")):
-            s.pawn((base[0] + u, base[1] + v), "%s half, %s" % ("west" if half == 0 else "east", what))
+        for (u, v), what, floor_m in (((3, 17), "on the island, 1 m", 1), ((8, 19), "on the 4 m floor", 4),
+                                      ((13, 25), "on the 6 m floor", 6), ((7, 29), "on the 2 m step", 2)):
+            # A colonist below the east surface stands in water: spawned now, the later rows' clock steps (bridge walk, tar
+            # fire, ladder climb) tire and drown him before the save (visit 1 of 0.2.0: the 6 m one died of RM_PitDrowning).
+            put = s.swimmer if half == 1 and floor_m > surface_m else s.pawn
+            put((base[0] + u, base[1] + v), "%s half, %s" % ("west" if half == 0 else "east", what))
     s.station("bigpit", (ox, oz - 3, 2 * BIG_W + 1, BIG_H + 3),
               "One very large pit split by a wall of ground: the west half dry, the east half with the same shapes holding water "
               "3 m below the ground. Along the north, a long run of steps from 0.5 m to 4 m; below it floors of 1, 2, 3 and 6 m "
@@ -517,7 +526,8 @@ def row_moat(s, o):
     hz = mz + 9
     ok, txt = s.proof(DP, "ProofOneDrag", "%d,%d;%d,%d;timber" % (mx - 1, hz, mx + 4, hz + 1))
     s.proof(DP, "ProofDevSet", "%d,%d;raise;instant" % (mx, hz))
-    s.pawn((mx + 2, mz + 4), "swims the moat")
+    s.swimmer((mx + 2, mz + 4), "swims the moat")   # after every clock step: spawned here she was saved downed, drowning
+
     s.station("moat", (ox, oz, 12, 26), "A 4 m moat with 2 m of water, a raised timber drawbridge across it, a colonist "
               "swimming, and at its south end a shut sluice gate into a dry 8 m drain pit.", short="the moat",
               shows="moat", do="Select the sluice gate at the south end, open it, and unpause: the moat drains and she stands.")
@@ -864,6 +874,38 @@ def geyser_problems(stations, geysers):
     return out
 
 
+def redo_missed(s, w):
+    """Press once more, after every row, each UI step that missed in its row (the open sluice's lift, a sprinkler net's pipe
+    look), so the save shows the station as signed. Visit 1 of 0.2.0 (ArchBig 2026-12-07): both missed in the whole staging
+    and landed every time when run alone; five causes were tested and refuted (camera, an open menu, the hidden HUD, god mode
+    off, an asynchronous click), so the miss and what the click saw stay in the log (MISSED IN ROW). A press that lands now
+    replaces its NOT note; one that misses again keeps it, and the walk exits 1."""
+    if not s.redo:
+        return
+    import water_scenes_walk as m
+    import objects_sheet as O
+    for item in list(s.redo):
+        kind, cell = item[0], item[1]
+        if kind == "sluice":
+            head = "open sluice at %s NOT read open" % (cell,)
+            got = str(m.gate_open(w, cell))
+            ok, now = "open=True" in got, got.split(" (sluice lifted")[0][:200]
+        else:
+            head = next((n for n in s.notes if n.startswith("pipe look for net") and ("asked %s," % item[2]) in n),
+                        "pipe look for net")
+            got = O.choose_look(w, cell, item[2], run=True)
+            ok, now = got == item[2], "reads %s%s" % (got, "" if got else " (%s)" % "; ".join(O.LOOK_WHY))
+        for i, n in enumerate(s.notes):
+            if n.startswith(head):
+                s.say("MISSED IN ROW: %s" % n)
+                if ok:
+                    s.notes[i] = "%s %s at %s: missed in its row (log: MISSED IN ROW), set after the rows: %s" % (
+                        kind, item[2] if kind == "look" else "lift", cell, now)
+                else:
+                    s.notes[i] = n + " | pressed again after the rows, still wrong: " + now
+                break
+
+
 def park_colonists(s, w):
     """The site's own colonists, drafted in a row at PARK: undrafted, they wandered into stations during the staging ticks
     (live 2026-11-25: two stood in the moat and bridge frames)."""
@@ -1031,6 +1073,7 @@ def main(argv=None):
         w.clear_site(rects[row])
         stage_row(s, row, o, fn)
     if not a.shots_only:
+        redo_missed(s, w)
         s.place_swimmers()          # R.Stage.swimmer defers them (the joint row's): after every tick of the staging
         renumber(s.stations, d.stations)
         if [st["n"] for st in s.stations] != [st["n"] for st in d.stations]:

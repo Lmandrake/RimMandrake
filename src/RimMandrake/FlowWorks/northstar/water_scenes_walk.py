@@ -1038,8 +1038,9 @@ def gate_open(w, cell):
         # "HELD OPEN [... open=False seals=True]" because this looked only for Hold open. Order the lift, then apply it now.
         lifted = _sluice_lift(w, cell)
         _, st = w.proof(GATES, "ProofLiquid", "current|%d,%d" % cell)
-        return "%s (sluice lifted: Gate toggle ordered lifted [%s] + god-mode Force open [%s])" % (
-            st, "pressed" if lifted[0] else "NOT PRESSED", "pressed" if lifted[1] else "NOT PRESSED")
+        return "%s (sluice lifted: Gate toggle ordered lifted [%s] + god-mode Force open [%s])%s" % (
+            st, "pressed" if lifted[0] else "NOT PRESSED", "pressed" if lifted[1] else "NOT PRESSED",
+            "; missed: " + " | ".join(LIFT_SEEN) if LIFT_SEEN else "")
     wk = _walk_in(w, cell)
     _, st = w.proof(GATES, "ProofLiquid", "current|%d,%d" % cell)
     return "%s (opening took %s ticks: Hold open on [button %s] + a colonist walked in and left [%s])" % (
@@ -1051,14 +1052,25 @@ def _sluice_lift(w, cell):
     lifted, so no colonist lowers it again; god-mode 'Force open' lifts it now."""
     w.call("rimworld/set_god_mode", enabled=True)
     out = []
+    del LIFT_SEEN[:]
     for want in (lambda l: l.startswith("Gate down"), lambda l: l == "Force open"):
         w.call("rimworld/clear_selection")
-        w.call("rimworld/click_cell", x=cell[0], z=cell[1])
+        ck = w.call("rimworld/click_cell", x=cell[0], z=cell[1]) or {}
         gz = (w.call("rimworld/list_selected_gizmos") or {}).get("gizmos") or []
         g = next((q for q in gz if want(q.get("label") or "")), None)
-        out.append(bool(g is not None and (w.call("rimworld/execute_gizmo", gizmoId=g.get("gizmoId") or g.get("id")) or {}).get("success")))
+        r = (w.call("rimworld/execute_gizmo", gizmoId=g.get("gizmoId") or g.get("id")) or {}) if g is not None else {}
+        out.append(bool(g is not None and r.get("success")))
+        if not out[-1]:
+            # Visit 1 of 0.2.0 (ArchBig 2026-12-07): both presses missed in the whole walk staging and landed every time alone
+            # (camera, open menu, hidden HUD, god mode off and an async click all tested and refuted). Say what was there.
+            sel = [o.get("label") for o in ((ck.get("selectionAfter") or {}).get("selectedObjects") or [])]
+            LIFT_SEEN.append("selected %s, gizmos %s, execute %s" % (sel, [q.get("label") for q in gz][:8],
+                                                                     str(r.get("message") or r.get("success"))[:80]))
     w.call("rimworld/clear_selection")
     return tuple(out)
+
+
+LIFT_SEEN = []      # what the last _sluice_lift saw at each press that missed (gate_open puts it in its line)
 
 
 def gate_shut(w, cell):

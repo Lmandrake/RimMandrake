@@ -648,6 +648,11 @@ def row_shallows(s, L):
         s.ticks(250)
     else:
         s.ticks(s.w.interval())
+        # The 0.2.0 canal film charges the dry bank squares from the strip in its first pulse (visit 1 of 0.2.0, ArchBig
+        # 2026-12-07: 0.2 m read 0.18 m after one pulse; with the banks wet, a strip set again to 0.2 m read 0.2 m after two
+        # more pulses, film on and film off alike). So set it to the signed metres once more and read it after the next pulse.
+        s.fill_m(strip[0], STRIP_M)
+        s.ticks(s.w.interval())
         got = []
         for c in strip:
             rd = s.w.readout(c)
@@ -687,7 +692,9 @@ def row_sprinklers(s, L):
             s.store((ox, oz))
             got = O.choose_look(s.w, (ox + 2, oz), look, run=True)
             if got != look:
-                s.notes.append("pipe look for net %d: asked %s, game reads %s" % (k, look, got))
+                s.notes.append("pipe look for net %d: asked %s, game reads %s (%s)" % (k, look, got, "; ".join(O.LOOK_WHY)))
+                if hasattr(s, "redo"):
+                    s.redo.append(("look", (ox + 2, oz), look))
         s.place("RM_SprinklerHead", (ox + 5, oz))
         cap.append(s.station("sprinklers", (ox, oz - 4, 6, 6), "sprinkler %s: head at %s (look read back in notes)" % (look, (ox + 5, oz)),
                              short=look))

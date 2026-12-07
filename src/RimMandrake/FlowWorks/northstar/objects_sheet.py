@@ -185,10 +185,15 @@ def current_look(w, cell):
     return cur[0] if cur else None
 
 
+LOOK_WHY = []       # why the last choose_look returned None (a walk note names it)
+
+
 def choose_look(w, cell, look, run=False):
-    """Pick `look` for the thing at `cell` (the whole connected run for a pipe) and read the look back."""
+    """Pick `look` for the thing at `cell` (the whole connected run for a pipe) and read the look back. None: LOOK_WHY says why."""
+    del LOOK_WHY[:]
     mid, opts = _style_menu(w, cell, "connected" if run else "item")
     if mid is None:
+        LOOK_WHY.append("no style menu: %s" % str(opts)[:160])
         return None
     # tanks/pipes read "<Look>: this tank" / "<Look>: whole connected run"; the reel's menu reads just "<Look>" (LIVE 2026-10-17)
     want = [o for o in opts if look_of(o.get("label")) == look]
@@ -202,10 +207,14 @@ def choose_look(w, cell, look, run=False):
         pick = want
     if not pick:
         w.B.call("rimworld/close_context_menu")
+        LOOK_WHY.append("no %s row among %s" % (look, [o.get("label") for o in opts][:6]))
         return None
-    w.B.call("rimworld/execute_context_menu_option", optionIndex=pick[0].get("index"))
+    ex = w.B.call("rimworld/execute_context_menu_option", optionIndex=pick[0].get("index")) or {}
     w.B.call("rimworld/clear_selection")
-    return current_look(w, cell)
+    got = current_look(w, cell)
+    if got is None:
+        LOOK_WHY.append("picked %r (execute %s), then no look read back" % (pick[0].get("label"), ex.get("success")))
+    return got
 
 
 def style_group(w, gid, kind_label, base, size_, row, out_dir):
