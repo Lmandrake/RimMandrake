@@ -1889,7 +1889,7 @@ class Item(object):
                  "this_deployment",
                  "created_at", "created_index", "closed_sha", "superseded_by",
                  "live", "live_broken", "live_repeats", "deaths", "live_from", "guard",
-                 "open_deaths", "settled_deaths", "ring_clear", "reading_settled",
+                 "open_deaths", "settled_deaths", "ring_clear", "ring_clear_note", "reading_settled",
                  "runs", "findings", "history", "caused_by", "spawned_by", "claim_ts",
                  "reconciles", "cited_shas",
                  "built_sha", "built_ref", "built_at", "built_by", "makers", "criteria", "outstanding",
@@ -1931,6 +1931,7 @@ class Item(object):
         self.open_deaths = 0            # deaths since the debt was last settled (a guard, a done): what a true-reading close takes back
         self.settled_deaths = 0         # the deaths a true-reading close left standing, each settled by then (`guard_owed`)
         self.ring_clear = False         # the sweep read the alarm clear (a RUNNER `kept`, or ops_watch's cleared note) since its newest ring
+        self.ring_clear_note = None     # (ts, text) of the newest RUNNER `ops_watch: cleared at` note since the newest ring
         self.reading_settled = False    # a true-reading close settled it: no fix exists to die, so a ring is no death (`_apply_live`)
         self.claim_ts = None            # ts of the claim that holds it (earliest wins)
         self.runs, self.findings, self.history = [], [], []
@@ -2561,6 +2562,7 @@ def _apply_live(ev, item, items=None):
         if item.state in ("dropped", "superseded"):
             raise TransitionError("%s is %s: a retired item holds no promise" % (item.id, item.state))
         item.ring_clear = False
+        item.ring_clear_note = None
         if not item.live_broken:
             item.live_repeats += 1
             if (str(ev["ts"]) < DEATHS_FROM or item.state in ("done", "built", "validated")) \
@@ -3059,6 +3061,7 @@ def _apply_item_verb(ev, index, item, seat, world):
                 item.cited_shas.append(sha)
         if seat == "RUNNER" and str(ev.get("text") or "").startswith(CLEARED_NOTE):
             item.ring_clear = True
+            item.ring_clear_note = (ev.get("ts"), str(ev.get("text") or "").strip())
         _fold_direct_note(item, ev)
         if str(ev.get("text") or "").lstrip().startswith("WINDOW ACT:"):     # owed.WINDOW_NOTE (boundary
             item.window_note = (ev.get("ts"), str(ev["text"]).strip())      # 2026-11-29-conductor-waits-taken-by-run)

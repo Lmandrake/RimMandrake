@@ -304,12 +304,11 @@ def t_the_lane_closes_a_true_alarm_once_ops_watch_clears():
     r = tick(st, t0 + 900)
     check(r["decision"] == "alarm_clear_wait" and closes == [None] and not needs,
           "a sweep's kept does not trigger a true-reading close (%s, %s)" % (r["decision"], closes))
-    evs.pop()
     evs.append(CLEARED)
     r = tick(st, t0 + 1200)
     check(r["decision"] == "closed_by_check" and closes[-1] == "true-reading" and not needs,
-          "after ops_watch's cleared note the lane closes it --ring-class true-reading (%s, %s, lines %d)"
-          % (r["decision"], closes, len(needs)))
+          "after ops_watch's cleared note (even after a sweep's kept) the lane closes it --ring-class true-reading "
+          "(%s, %s, lines %d)" % (r["decision"], closes, len(needs)))
     # Re-ring after true-reading close (2 h later): stale close_refused from the prior outage must not trigger stopped
     evs.extend([PASS3, TRUE, BROKEN])
     r = tick(st, t0 + 7200)

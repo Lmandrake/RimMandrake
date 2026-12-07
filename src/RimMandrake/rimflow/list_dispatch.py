@@ -3816,18 +3816,22 @@ ALARM_CLEAR_TELL_S = 3600
 
 
 def alarm_facts(x):
-    """-> {"alarm": True, "ring_clear": bool, "ring_n": int, "guard_owed": bool} for a ledger item an alarm rang
-    (a RUNNER `live` broken), else {}.
-    ring_clear: ops_watch's cleared note since the newest ring, while the outage stands (a sweep's `kept` ends the outage
-    and is the deadman's reading of a promise, not this alarm's clear: it does not count here)."""
+    """-> {"alarm": True, "ring_clear": bool, "ring_n": int, "guard_owed": bool, ["clear_note": str]} for a ledger item
+    an alarm rang (a RUNNER `live` broken), else {}.
+    ring_clear: ops_watch's own cleared note (`ops_watch: cleared at ...`) arrived since the newest ring, whether or not
+    the deadman sweep wrote `kept` in between (a sweep's `kept` alone is the deadman's reading of a promise, not this
+    alarm's clear, so it does not count here)."""
     n = getattr(x, "live_repeats", 0) or 0
     if not n:
         return {}
     import model as LM
+    note = getattr(x, "ring_clear_note", None)
+    clear_text = note[1] if isinstance(note, tuple) and len(note) == 2 and note[1] else None
     return {"alarm": True,
-            "ring_clear": bool(getattr(x, "ring_clear", False) and getattr(x, "live_broken", None)),
+            "ring_clear": bool(clear_text),
             "ring_n": n,
-            "guard_owed": bool(LM.guard_owed(x))}
+            "guard_owed": bool(LM.guard_owed(x)),
+            **({"clear_note": clear_text} if clear_text else {})}
 
 
 _SHADOW_LD_RULES = (
@@ -4112,8 +4116,12 @@ def execute(cfg, st, rows, launches, facts, now, fx=None):
             kw = {}
             if row.get("ring_class"):
                 kw["ring_class"] = row["ring_class"]
-                text = ("the alarm read real state truly: ops_watch read it clear since its newest ring, and its %s"
-                        % text)
+                clear_note = _one(it.get("clear_note"), 300)
+                if clear_note:
+                    text = "%s; the alarm read real state truly and its %s" % (clear_note, text)
+                else:
+                    text = ("the alarm read real state truly: ops_watch read it clear since its newest ring, and its %s"
+                            % text)
             rc, said = do_close(iid, text, "pipeline act (list_dispatch tick, %s): the item's outcome check holds" % UNIT,
                                 **kw)
             if rc in (0, WRITTEN_NOT_LANDED):

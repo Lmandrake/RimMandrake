@@ -1,11 +1,11 @@
-# BOUNDARY: a ring that was a true reading is no death of the fix, Design Version 0.3.0
+# BOUNDARY: a ring that was a true reading is no death of the fix, Design Version 0.4.0
 
 Code: `src/RimMandrake/rimflow/model.py` (`guard_owed`, `ring_unclear`, `_take_back_true_rings`, `as_true_reading`, the
-`ringClass` field of `close`, and the `ring_clear`, `open_deaths` and `settled_deaths` counts that `live`, `note`,
-`guard` and each way to done keep), `src/RimMandrake/rimflow/cli.py` (`close --ring-class`, `_true_reading_gate`),
-and the ticket lane's close of an alarm item: `src/RimMandrake/rimflow/list_dispatch.py` (`alarm_facts`,
-`ALARM_REFUSAL`, `ALARM_CLEAR_TELL_S`, the `alarm_clear_wait` branch of `_decide` and the ring class in `execute`)
-and `src/RimMandrake/rimflow/list_effect.py` (`close_item`'s `ring_class`).
+`ringClass` field of `close`, and the `ring_clear`, `ring_clear_note`, `open_deaths` and `settled_deaths` fields that
+`live`, `note`, `guard` and each way to done keep), `src/RimMandrake/rimflow/cli.py` (`close --ring-class`,
+`_true_reading_gate`), and the ticket lane's close of an alarm item: `src/RimMandrake/rimflow/list_dispatch.py`
+(`alarm_facts`, `ALARM_REFUSAL`, `ALARM_CLEAR_TELL_S`, the `alarm_clear_wait` branch of `_decide` and the ring class
+and clear-reading evidence in `execute`) and `src/RimMandrake/rimflow/list_effect.py` (`close_item`'s `ring_class`).
 Item: `RIMMANDRAKE_COUNT_TRUE_ALARM_RING_NOT_AS_DEAD_FIX`, written 2026-11-29. The close gate counted every ring of an
 alarm item as a death of the fix and asked for a class guard test. The 2026-11-29 ring of
 `OPS_SEAT_CLONE_DIRT_RESTORE_VTLF` read real state truly (Conductor work held uncommitted, landed da0b29ebe6): no
@@ -19,6 +19,12 @@ Version 0.3.0, item `RIMMANDRAKE_FIX_ALARM_CLOSE_WAITS_FOR_CLEAR_NOT_CONDUCTOR`,
 `OPS_INGAME_VISIT_DRIVE_DPOF` rang truly (Graffiti visit 2, 5 checks owed, no driver). At 22:15Z its check held, the
 ticket lane's close was refused for the guard (the fix died 3 times), and the lane raised NEEDS CONDUCTOR; ops_watch
 read it clear at 22:35Z and the Conductor closed it by hand `--ring-class true-reading`. The lane now does that close.
+Version 0.4.0, item `RIMMANDRAKE_RETRY_ALARM_ITEM_CLOSE_AFTER_ITS_ALARM_READS_CLEAR`, written 2026-12-07:
+`OPS_SCRATCH_DIRT_MEASURE_AT_END_YOGQ` and `OPS_SCRATCH_OUTSIDE_CAP_DRAIN_CLCI_TBVP` rang at 11:28Z, `rm-deadman` wrote
+`live --result kept` at 11:34Z (clearing `live_broken`), `list_dispatch` had its close refused at 11:35Z, and ops_watch
+noted both clear at 12:25Z; because `alarm_facts` gated `ring_clear` on `live_broken`, both reached the Conductor at
+12:45Z. `model.py` now keeps `ring_clear_note` separately from a sweep's `kept`, and `list_dispatch.py` closes with
+that clear reading in its evidence even after a sweep `kept`.
 Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_true_reading_ring.py`. The fold half folds
 events into a `model.World`; the cli half writes a temp ledger through the real cli.
 This page covers only the ring class; the rest of `model.py` and `cli.py` has its own pages.
@@ -70,10 +76,11 @@ This page covers only the ring class; the rest of `model.py` and `cli.py` has it
 - **the-lane-closes-a-true-alarm-once-ops-watch-clears.** The ticket lane (`list_dispatch.py`) reads an item that an
   alarm rang (`alarm_facts`: a RUNNER `live` broken) whose check holds and whose `rimflow close` was refused for the
   died-N guard or for no clear reading since the newest ring. Until ops_watch's cleared note comes after the newest
-  ring, the row reads `alarm_clear_wait`: no close, no close-fix run and no Needs Conductor line. Once the note is on
-  the item, the lane closes it `--ring-class true-reading` with its `--no-code` words as the evidence. When the alarm
-  has not read clear `ALARM_CLEAR_TELL_S` after the refused close, the row reads `stopped` and rings the Conductor
-  once, saying the alarm has not read clear. A true-reading close that the gate refused is not sent again unchanged;
-  any other refusal keeps the lane's close-fix route. A sweep's `kept` is not this clear reading.
+  ring, the row reads `alarm_clear_wait`: no close, no close-fix run and no Needs Conductor line. Once ops_watch's
+  cleared note is on the item (whether or not a sweep `kept` arrived between the ring and the clear note), the lane
+  closes it `--ring-class true-reading` carrying the clear reading in its `--no-code` evidence. When the alarm has not
+  read clear `ALARM_CLEAR_TELL_S` after the refused close, the row reads `stopped` and rings the Conductor once, saying
+  the alarm has not read clear. A true-reading close that the gate refused is not sent again unchanged; any other
+  refusal keeps the lane's close-fix route. A sweep's `kept` alone is not this clear reading.
 
 Later lists beside this page: `polish.md` (none yet) and `next_version.md` (none yet).

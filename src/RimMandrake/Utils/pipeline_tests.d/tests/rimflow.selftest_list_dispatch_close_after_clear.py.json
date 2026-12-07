@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_list_dispatch_close_after_clear.py",
+  "seconds": 5,
+  "inputs": [
+    "design/specs/2026-11-29-true-reading-ring/boundary.md",
+    "src/RimMandrake/rimflow/model.py",
+    "src/RimMandrake/rimflow/cli.py",
+    "src/RimMandrake/rimflow/list_dispatch.py",
+    "src/RimMandrake/rimflow/list_effect.py"
+  ],
+  "_why": "RIMMANDRAKE_RETRY_ALARM_ITEM_CLOSE_AFTER_ITS_ALARM_READS_CLEAR: on 2026-12-07 YOGQ and TBVP reached Conductor at 12:45Z although ops_watch cleared both at 12:24:53Z after rm-deadman wrote kept"
+}
