@@ -336,6 +336,147 @@ def scopes(homes):
     return [p for h in homes for p in (h["only"] or [h["folder"]])]
 
 
+def _under_build_dir(folder, path):
+    return any(path == folder + d or path.startswith(folder + d + "/") for d in ("/Source", "/Defs", "/Patches"))
+
+
+def build_pathspecs(homes):
+    """-> (build_paths, tests_out) git pathspecs for changes that can make build_state.md stale."""
+    build_paths = tuple(p for h in homes for p in (
+        [x for x in h["only"] if _under_build_dir(h["folder"], x)]
+        if h["only"] else [h["folder"] + "/Source", h["folder"] + "/Defs", h["folder"] + "/Patches"]))
+    tests_out = tuple(":(exclude)%s/Source/SelfTest" % h["folder"] for h in homes) if build_paths else ()
+    return build_paths, tests_out
+
+
+def build_code_changes(homes, paths):
+    """-> repo-relative paths in `paths` that touch `homes`'s production code (Source/ excluding Source/SelfTest/,
+    Defs/, or Patches/, narrowed by `only` when present)."""
+    build_paths, _ = build_pathspecs(homes)
+    if not build_paths:
+        return []
+    excl = tuple(h["folder"] + "/Source/SelfTest" for h in homes)
+    out = []
+    for raw in paths or ():
+        p = str(raw).replace("\\", "/").lstrip("./")
+        if any(p == e or p.startswith(e + "/") for e in excl):
+            continue
+        if any(p == bp or p.startswith(bp + "/") for bp in build_paths):
+            out.append(p)
+    return out
+
+
+def code_changes_at(root, mod, rev, paths):
+    """-> paths in `paths` that touch `mod`'s production build code at `rev` ([] when unreadable or no code home)."""
+    try:
+        tree = Tree(root, rev)
+    except Blind:
+        return []
+    try:
+        homes, problem = code_homes(mod, tree.text, lambda f: bool(tree.files(f)))
+        if problem or not homes:
+            return []
+        return build_code_changes(homes, paths)
+    except Blind:
+        return []
+    finally:
+        tree.close()
+
+
+def page_not_older_than_code(root, mod, rev):
+    """-> True when `build_state.md` exists at `rev` and is not older than the latest build-code change at `rev`."""
+    try:
+        tree = Tree(root, rev)
+    except Blind:
+        return False
+    try:
+        page_path = "design/concepts/%s/%s" % (mod, PAGE)
+        if not tree.exists(page_path):
+            return False
+        homes, problem = code_homes(mod, tree.text, lambda f: bool(tree.files(f)))
+        if problem or not homes:
+            return False
+        build_paths, tests_out = build_pathspecs(homes)
+        if not build_paths:
+            return True
+        src_ch = tree.last_change(*(build_paths + tests_out))
+        page_ch = tree.last_change(page_path)
+        return not (src_ch and page_ch and not tree.is_ancestor(src_ch, page_ch))
+    except Blind:
+        return False
+    finally:
+        tree.close()
+
+
+def _resolve_commit(tree, sha):
+    if not isinstance(sha, str) or not re.fullmatch(r"[0-9a-fA-F]{7,40}", sha):
+        return None
+    full = tree._git("rev-parse", "--verify", "--quiet", "%s^{commit}" % sha)
+    return full.strip().lower() if full else None
+
+
+def _sealed_judge_validation(tree, mod, page_ch, src_ch, pathspecs):
+    """-> the validating sealed PASS verdict dict when every build-code commit in `page_ch..src_ch` was made as a
+    `mod_fault` repair inside a judge loop and a new blind judge sealed a valid non-void PASS verdict covering
+    `src_ch` in `design/concepts/<Mod>/version/judge_looks/verdicts.jsonl` at `tree.sha`, else None."""
+    import judge_beside as JB
+    rel = "design/concepts/%s/%s" % (mod, JB.SEALED_REL.replace("\\", "/"))
+    raw = tree.text(rel)
+    if not raw:
+        return None
+    out = tree._git("rev-list", "%s..%s" % (page_ch, src_ch), "--", *pathspecs)
+    code_commits = [ln.strip().lower() for ln in (out or "").splitlines() if ln.strip()]
+    if not code_commits:
+        return None
+    records = []
+    for ln in raw.splitlines():
+        ln = ln.strip()
+        if not ln:
+            continue
+        try:
+            rec = json.loads(ln)
+        except ValueError:
+            continue
+        if isinstance(rec, dict):
+            records.append(rec)
+    repair_looks = {}
+    for rec in records:
+        if rec.get("kind") != "judge_loop" or rec.get("mod") not in (None, mod):
+            continue
+        for rp in rec.get("repairs") or ():
+            if not isinstance(rp, dict) or rp.get("kind") != "mod_fault":
+                continue
+            lid = rp.get("look_id")
+            if not isinstance(lid, str) or not lid:
+                continue
+            rsha = _resolve_commit(tree, rp.get("commit"))
+            if rsha:
+                repair_looks.setdefault(rsha, set()).add(lid)
+    if not all(c in repair_looks for c in code_commits):
+        return None
+    refusing_ids = set().union(*(repair_looks[c] for c in code_commits))
+    for rec in reversed(records):
+        if rec.get("void") or rec.get("verdict") != "PASS":
+            continue
+        if rec.get("mod") not in (None, mod):
+            continue
+        if rec.get("kind") not in ("blind_round", "live_game", "code_fix"):
+            continue
+        if not str(rec.get("writer") or "").startswith("JUDGE."):
+            continue
+        if str(rec.get("actor") or "judge").lower() != "judge":
+            continue
+        lid = rec.get("look_id")
+        if not isinstance(lid, str) or not lid or lid in refusing_ids:
+            continue
+        if not JB.valid_seal(rec):
+            continue
+        vsha = _resolve_commit(tree, rec.get("commit"))
+        if vsha and tree.is_ancestor(src_ch, vsha) and tree.is_ancestor(vsha, tree.sha):
+            return rec
+    return None
+
+
 def mod_folder(tree, mod):
     homes, _ = code_homes(mod, tree.text, lambda f: bool(tree.files(f)))
     return homes[0]["folder"] if homes else None
@@ -514,21 +655,23 @@ def _read(tree, mod):
     rows = parsed["rows"]
 
     # A census is stale after a change to code, definitions or game patches.
-    build_paths = tuple(p for h in homes for p in (
-        [x for x in h["only"] if x.startswith((h["folder"] + "/Source", h["folder"] + "/Defs", h["folder"] + "/Patches"))]
-        if h["only"] else [h["folder"] + "/Source", h["folder"] + "/Defs", h["folder"] + "/Patches"]))
     # A change only to the mod's offline test project (Source/SelfTest) changes no effect's built state: the census
     # stays fresh (six Ignition commits that only added offline cases stopped its blind look, 2026-12-07). A row that
     # names a test file that is gone is still a fault of the where check below.
-    tests_out = tuple(":(exclude)%s/Source/SelfTest" % h["folder"] for h in homes) if build_paths else ()
-    src_ch = tree.last_change(*(build_paths + tests_out))
+    build_paths, tests_out = build_pathspecs(homes)
+    src_ch = tree.last_change(*(build_paths + tests_out)) if build_paths else None
     page_ch = tree.last_change(page_path)
     if src_ch and page_ch and not tree.is_ancestor(src_ch, page_ch):
-        fault("%s (last changed in %s) is older than the change %s under %s (Source but its SelfTest, Defs or "
-              "Patches)" % (PAGE, page_ch[:10], src_ch[:10], ", ".join(h["folder"] for h in homes)),
-            "a run that did not write the code reads the change since the page (`git diff %s %s -- %s`) "
-            "against the rows, brings %s up to date and commits it" % (
-                page_ch[:10], src_ch[:10], " ".join(list(build_paths) + ["'%s'" % x for x in tests_out]), page_path))
+        val = _sealed_judge_validation(tree, mod, page_ch, src_ch, build_paths + tests_out)
+        if val:
+            notes.append("judge-loop validation: %s covers %s..%s (%s on %s)" % (
+                val["look_id"], page_ch[:10], src_ch[:10], val["kind"], str(val["commit"])[:10]))
+        else:
+            fault("%s (last changed in %s) is older than the change %s under %s (Source but its SelfTest, Defs or "
+                  "Patches)" % (PAGE, page_ch[:10], src_ch[:10], ", ".join(h["folder"] for h in homes)),
+                "a run that did not write the code reads the change since the page (`git diff %s %s -- %s`) "
+                "against the rows, brings %s up to date and commits it" % (
+                    page_ch[:10], src_ch[:10], " ".join(list(build_paths) + ["'%s'" % x for x in tests_out]), page_path))
 
     counts = {}
     for r in rows:

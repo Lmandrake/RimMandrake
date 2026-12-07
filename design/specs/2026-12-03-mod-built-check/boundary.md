@@ -1,7 +1,7 @@
 # BOUNDARY: a mod is built before its Offline build card completes, before a blind or live look, and before a live run (mod_built.py; report_cards.py `reread_met`, `read_states`, `live_gate`; maturation.py the Stage 3 exit clause `mod_built`; judge_beside.py `look`), Design Version 0.1.0
 
 Code: `src/RimMandrake/rimflow/mod_built.py` (new), `src/RimMandrake/rimflow/report_cards.py`,
-`src/RimMandrake/rimflow/maturation.py`, `src/RimMandrake/rimflow/judge_beside.py` (its `main` only),
+`src/RimMandrake/rimflow/maturation.py`, `src/RimMandrake/rimflow/judge_beside.py` (`main` and `run_card_remediation`),
 `src/RimMandrake/rimflow/maturation_dispatch.py` (`launch_card_look`), `src/RimMandrake/rimflow/roles/builder.md` (the
 block "The census beside the build"). Tests of the
 same names: `src/RimMandrake/rimflow/selftest_mod_built.py`. Item:
@@ -135,5 +135,13 @@ spaces; a state word in another case or with `_` or `-` for the space (`Built`, 
   path outside its folder is a fault that names the file. With no `code_home.json`, the folder is `src/<tier>/<Mod>`
   as before. `maturation.game_build` reads every home and is built only when each one is (item
   `RIMMANDRAKE_READ_MOD_CODE_HOME_DIRECTSUN_HAS_NO_FOLDER`).
+- **a-judge-loop-fix-keeps-the-page-fresh.** Inside `judge_beside.run_card_remediation`, the `mod_fault` fixer prompt
+  instructs the fixer to update `build_state.md` in the same commit when changing build code (`Source/` excluding
+  `Source/SelfTest/`, `Defs/`, or `Patches/`), and its check refuses a code-changing fix that omits or leaves
+  `build_state.md` older than the code (while allowing test-only fixes). In `mod_built.read`, when every build-code
+  commit after `build_state.md` is a recorded `mod_fault` repair of a judge loop and a new blind judge (distinct from
+  the refusing judge) sealed a valid non-void `PASS` verdict covering it in `version/judge_looks/verdicts.jsonl`, the
+  sealed validation counts as the independent read (BUILT with a note); a code change outside a judge loop still reads
+  NOT BUILT (item `RIMMANDRAKE_FIX_JUDGE_FIX_LEAVES_BUILD_STATE_STALE_REPAIR_RUN_EACH_TIME`).
 
 Later lists beside this page: `polish.md`.

@@ -543,6 +543,69 @@ def t_a_code_home_names_the_folders():
                 faults(bad), faults(astray), dflt)
 
 
+def t_a_judge_loop_fix_keeps_the_page_fresh():
+    """A judge-loop fix that changes code updates build_state.md in the same commit, and mod_built counts a new blind
+    judge's sealed PASS validation of judge-loop fix commit(s) as the independent read; a code change outside a judge
+    loop still reads NOT BUILT (item RIMMANDRAKE_FIX_JUDGE_FIX_LEAVES_BUILD_STATE_STALE_REPAIR_RUN_EACH_TIME)."""
+    import judge_beside as JB
+    R = repo()
+    git(R.root, "checkout", "-q", "--detach", R.built)
+    fire_v2 = FIRE_CS.replace("int fieldA;", "int fieldA = 2;")
+    dll_v2 = b"MZ fixture dll v2"
+    R.put({
+        SRC + "/Source/Game/Fire.cs": fire_v2,
+        SRC + "/Assemblies/FixMod.dll": dll_v2,
+        SRC + "/Assemblies/FixMod.dll.srchash": stamp(fire_v2, dll_v2),
+    })
+    fix_sha = R.commit("judge-loop fix without build_state")
+    unval = MB.read(R.root, MOD, fix_sha)
+    refuse = {"look_id": "LOOK-FixMod-blind_round-1-r1", "mod": MOD, "kind": "blind_round",
+              "verdict": "REFUSE", "commit": R.built, "void": False, "sealed": True,
+              "sealed_at": "2026-12-07T02:00:00Z", "writer": "JUDGE.LOOK-FixMod-blind_round-1-r1"}
+    refuse["seal_sha256"] = JB._seal_digest(refuse)
+    passed = {"look_id": "LOOK-FixMod-blind_round-1-r2", "mod": MOD, "kind": "blind_round",
+              "verdict": "PASS", "commit": fix_sha, "void": False, "sealed": True,
+              "sealed_at": "2026-12-07T02:05:00Z", "writer": "JUDGE.LOOK-FixMod-blind_round-1-r2"}
+    passed["seal_sha256"] = JB._seal_digest(passed)
+    loop_rec = {"kind": "judge_loop", "look_kind": "blind_round", "mod": MOD, "commit": fix_sha,
+                "cause": "validated", "looks": [refuse["look_id"], passed["look_id"]],
+                "repairs": [{"kind": "mod_fault", "commit": fix_sha, "baseline": R.built,
+                             "look_id": refuse["look_id"]}]}
+    verdicts_rel = CON + "/" + JB.SEALED_REL.replace("\\", "/")
+    R.put({verdicts_rel: "\n".join(json.dumps(x, sort_keys=True) for x in (refuse, passed, loop_rec)) + "\n"})
+    val_sha = R.commit("publish sealed validation")
+    val_read = MB.read(R.root, MOD, val_sha)
+    # Code change outside a judge loop after the validated fix still reads NOT BUILT
+    fire_v3 = FIRE_CS.replace("int fieldA;", "int fieldA = 3;")
+    dll_v3 = b"MZ fixture dll v3"
+    R.put({
+        SRC + "/Source/Game/Fire.cs": fire_v3,
+        SRC + "/Assemblies/FixMod.dll": dll_v3,
+        SRC + "/Assemblies/FixMod.dll.srchash": stamp(fire_v3, dll_v3),
+    })
+    outside_read = MB.read(R.root, MOD, R.commit("outside code change"))
+    # Same-judge PASS does not count as an independent validation
+    git(R.root, "checkout", "-q", "--detach", fix_sha)
+    same = dict(passed, look_id=refuse["look_id"], writer="JUDGE." + refuse["look_id"])
+    same["seal_sha256"] = JB._seal_digest(same)
+    R.put({verdicts_rel: "\n".join(json.dumps(x, sort_keys=True) for x in (refuse, same, loop_rec)) + "\n"})
+    same_read = MB.read(R.root, MOD, R.commit("same judge pass"))
+    git(R.root, "checkout", "-q", "--detach", R.built)
+    # Helper checks used by judge_beside.run_card_remediation
+    cc_prod = MB.code_changes_at(R.root, MOD, R.built, [SRC + "/Source/Game/Fire.cs", SRC + "/Source/SelfTest/T.cs"])
+    cc_test = MB.code_changes_at(R.root, MOD, R.built, [SRC + "/Source/SelfTest/T.cs"])
+    ok = (has(unval, "is older than the change")
+          and val_read["state"] == MB.BUILT
+          and any("judge-loop validation:" in n for n in val_read["notes"])
+          and has(outside_read, "is older than the change")
+          and has(same_read, "is older than the change")
+          and cc_prod == [SRC + "/Source/Game/Fire.cs"] and cc_test == []
+          and MB.page_not_older_than_code(R.root, MOD, R.built) is True
+          and MB.page_not_older_than_code(R.root, MOD, fix_sha) is False)
+    return ok, (faults(unval), val_read["state"], val_read["notes"], faults(outside_read), faults(same_read),
+                cc_prod, cc_test)
+
+
 def main():
     tests = (t_check_exits_by_state, t_a_page_is_owed, t_a_page_older_than_the_code_is_stale,
              t_a_change_to_the_offline_tests_leaves_the_page_fresh, t_a_not_built_row_is_red,
@@ -551,7 +614,7 @@ def main():
              t_the_runtime_surface_is_present, t_form_faults_are_repaired_with_a_note,
              t_the_offline_build_exit_reads_it, t_show_names_the_reading_on_the_offline_card,
              t_the_live_gate_refuses_an_unbuilt_mod, t_a_look_starts_only_on_a_built_mod,
-             t_a_code_home_names_the_folders)
+             t_a_code_home_names_the_folders, t_a_judge_loop_fix_keeps_the_page_fresh)
     failed = 0
     for t in tests:
         try:

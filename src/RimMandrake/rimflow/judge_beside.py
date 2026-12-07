@@ -2791,11 +2791,15 @@ def run_card_remediation(root, mod, kind, commit, model, runner, inspect, *,
         instruction = (
             ("Repair the sound mod fault. The judged commit is %s.%s Write and run a regression test on the judged "
              "commit before editing the implementation, then run it green. Keep the test in the published fix. "
+             "When your fix changes the mod's code (under Source/ other than Source/SelfTest/, Defs/, or Patches/) "
+             "and design/concepts/%s/version/build_state.md exists, update the build_state.md rows of the bars you "
+             "touched in the same commit (the new blind judge's sealed validation is the independent read of the "
+             "change). "
              "Return red_on_judged, green_on_fix, test_id (the repo-relative test file; or test_ids for several), "
              "and test_command, red_rc, and green_rc. If the fault is already gone at the test baseline because "
              "another commit repaired it, do not stop: publish only the regression test, seen red on the judged commit "
              "and green on the baseline, and also return already_repaired_by (the sha on origin/main that repaired it)."
-             % (latest.get("commit") or pin, multi_note))
+             % (latest.get("commit") or pin, multi_note, mod))
             if mode == "mod_fault" else
             ("Repair the check or scene you found wrong.%s Leave the mod and locked criterion alone. Show a PASS "
              "and a FAIL at relevant thresholds without fitting the test to this evidence. Return pass_at_threshold, "
@@ -2856,6 +2860,21 @@ def run_card_remediation(root, mod, kind, commit, model, runner, inspect, *,
                 if reading is None or reading.get("class") not in ("green", "real_return", "wrong_test"):
                     raise Refused("the repair did not rerun earlier test %s" % row["test_id"])
                 regressions[row["test_id"]] = reading
+            import mod_built as MB
+            page_rel = "design/concepts/%s/%s" % (mod, MB.PAGE)
+            if not _is_blind(git_show_bytes(root, pin, page_rel)):
+                code_changed = MB.code_changes_at(root, mod, fixed, fixed_files)
+                if code_changed:
+                    if page_rel not in fixed_files:
+                        raise Refused(
+                            "the mod fix changed code (%s) without updating %s in the same commit; path to pass: "
+                            "update the %s rows of the bars you touched and publish them with the fix"
+                            % (", ".join(code_changed[:3]), page_rel, MB.PAGE))
+                    if not MB.page_not_older_than_code(root, mod, fixed):
+                        raise Refused(
+                            "the mod fix left %s older than the code change in %s; path to pass: "
+                            "update %s in the same commit as (or after) the code change"
+                            % (page_rel, fixed[:10], page_rel))
         else:
             verify_check_repair(fix)
         if fix.get("already_repaired_by") is not None:     # the fix is only the test; name the commit that repaired
