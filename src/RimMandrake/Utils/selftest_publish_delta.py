@@ -280,6 +280,11 @@ def t_refresh_finishes_a_pass_on_one_tip():
     SL.t_refresh_finishes_a_pass_on_one_tip()
 
 
+def t_refresh_yields_to_a_waiting_tip_check():
+    import selftest_publish_small_lane as SL
+    SL.t_refresh_yields_to_a_waiting_tip_check()
+
+
 def t_refresh_reads_its_oldest_uncovered_landing():
     import selftest_publish_small_lane as SL
     SL.t_refresh_reads_its_oldest_uncovered_landing()
@@ -557,6 +562,7 @@ def mutants():
             [] if test == "stale.py" else records(store, test))),
         (t_a_background_row_leaves_the_door, patch.object(P, "BACKGROUND", "no-such-key")),
         (t_refresh_finishes_a_pass_on_one_tip, patch.object(RR, "_pass_tip", side_effect=lambda t, s, newest, l: newest)),
+        (t_refresh_yields_to_a_waiting_tip_check, patch.object(RR, "_tip_waits", return_value=None)),
         (t_refresh_reads_its_oldest_uncovered_landing, patch.object(RR, "_coverage", side_effect=lambda *a: None)),
         (t_a_bounded_refresh_runs_past_the_load_line, patch.object(RR, "bounded", return_value=False)),
         (t_refresh_skips_blind_tests_on_non_pipeline_changes, patch.object(P, "pipeline_scope", return_value=True)),
@@ -582,8 +588,8 @@ def main():
         t_publish_charges_its_own_delta, t_a_background_row_leaves_the_door, t_legacy_pipeline_selection_can_be_restored,
         t_refresh_resumes_each_tip_once, t_refresh_skips_blind_tests_on_non_pipeline_changes,
         t_publish_refuses_a_known_red_on_its_cause,
-        t_refresh_finishes_a_pass_on_one_tip, t_refresh_reads_its_oldest_uncovered_landing,
-        t_a_bounded_refresh_runs_past_the_load_line,
+        t_refresh_finishes_a_pass_on_one_tip, t_refresh_yields_to_a_waiting_tip_check,
+        t_refresh_reads_its_oldest_uncovered_landing, t_a_bounded_refresh_runs_past_the_load_line,
         t_refresh_red_is_not_a_failed_unit, t_refresh_runs_under_the_door_bypass,
     ):
         test()

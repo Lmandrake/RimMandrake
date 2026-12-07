@@ -612,6 +612,9 @@ def t_verifiers_do_not_overlap_on_shared_lock():
         reading, _ = run_tip(clone, [])
         ok(reading["stopped"] == "another verifier holds the lock" and not reading["ran"],
            "tip_check stops cleanly when verifier.lock is held: %s" % reading)
+        waits = os.path.join(ROOT, DRR.TIP_WAITS_REL)
+        ok(os.path.exists(waits), "a tip check refused the lock writes when it waited, for the refresh to yield: %s"
+           % waits)
         with mock.patch.object(P, "RM_ROOT", ROOT):
             r_ref, _ = quiet(DRR.refresh, clone, state_dir=os.path.join(ROOT, "door-reads-refresh"), fetch=False)
             ok(r_ref["stopped"] == "another verifier holds the lock" and not r_ref["ran"],
@@ -621,6 +624,8 @@ def t_verifiers_do_not_overlap_on_shared_lock():
             ok(rc == 0, "door_reads_refresh exits 0 when another verifier holds the lock: rc=%d" % rc)
     finally:
         os.close(fd)
+    run_tip(clone, [])
+    ok(not os.path.exists(waits), "a tip check that takes the lock clears its wait: %s" % waits)
 
 
 def t_verifier_caps_its_worker_pool():

@@ -39,6 +39,7 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import door_reads as DR          # noqa: E402
 import publish as P              # noqa: E402
+import test_budget as TB         # noqa: E402
 import treecheck_slots           # noqa: E402
 
 STATE = os.path.dirname(P.DOOR_REFRESH_STATE)
@@ -46,6 +47,13 @@ STATE = os.path.dirname(P.DOOR_REFRESH_STATE)
 # budget: read before each batch; 6 is the door's own pool (_run_tree_checks), so a batch is one pass of it
 BATCH = 6
 VERIFIER_LOCK = "verifier.lock"      # shared with tip_check.py under RM_ROOT: at most one verifier runs in rm-verifier.slice
+TIP_WAITS_REL = os.path.join("tip-check", "waits_for_verifier")    # touched by a tip check refused the lock
+YIELD_STOP = "the tip check waits for the verifier lock"
+# The refresh's turn of the lock while a tip check waits: the tip check's own budget, so each verifier holds the lock
+# for about one budget in turn. Danger: one refresh pass holds the lock while the tip check waits, and the pointer (the
+# code the tick and the dispatcher run) stands; 2026-12-07 04:33-05:00 PST one pass held it 1607 s while the tip check
+# was refused 10 times. Ends no work: the next run goes on on the same tip.
+REFRESH_TURN_S = TB.TIP_BUDGET_S
 # budget: danger=12 concurrent selftests (6 in tip_check + 6 in refresh, both bypassing check_slot via rm-verifier.slice)
 # budget: inside CPUQuota=400% / MemoryMax=8G throttled rm-verifier.slice 85.5% while overlapping (47.0% lifetime, 258,402 s
 # budget: throttled, 4.27M MemoryMax hits) and parked 8-14 throttled runnable tasks in /proc/loadavg, holding hand launches
@@ -111,6 +119,20 @@ def _load_stop(bounded_run=None):
     return ("the load is at or over its line: %s" % why) if over else ("the load could not be read: %s" % why)
 
 
+def _tip_waits(root, took):
+    """-> why this run yields the verifier lock now, or None. took: the wall time this run took the lock. A tip check
+    refused the lock touches TIP_WAITS_REL; a touch since `took`, once this run has had REFRESH_TURN_S, yields."""
+    path = os.path.join(root, TIP_WAITS_REL)
+    if not os.path.exists(path):        # no tip check has waited (only a tip check that holds this lock removes it)
+        return None
+    at = os.path.getmtime(path)
+    now = time.time()
+    if at < took or now - took < REFRESH_TURN_S:
+        return None
+    return "%s (%.0f s ago) and this run had its turn of %d s: it yields after its batch; the next run goes on on the " \
+        "same tip" % (YIELD_STOP, now - at, REFRESH_TURN_S)
+
+
 def _fetch(top):
     """git fetch, tried again only when a peer in the same clone won the ref update. -> the last result."""
     for n in range(1, FETCH_TRIES + 1):
@@ -167,6 +189,7 @@ def refresh(top, *, state_dir=None, alarm=None, fetch=True, batch=BATCH, say=pri
             reading["stopped"] = "another verifier holds the lock"
             say("door_reads_refresh: another verifier holds the lock; nothing done")
             return reading
+        took = time.time()
         state_path = os.path.join(state_dir, "state.json")
         state, _why = _read_json(state_path)
         state.setdefault("since", reading["at"])
@@ -177,7 +200,9 @@ def refresh(top, *, state_dir=None, alarm=None, fetch=True, batch=BATCH, say=pri
             if fetch and _fetch(top).returncode:      # the coverage reading reads origin/main as it is now
                 reading["could_not_look"] = "git fetch failed: the oldest uncovered landing is read on the last fetch"
         else:
-            _refresh_tree(top, reading, alarm, fetch, batch, say, state, state_path, bounded_run)
+            root = os.path.dirname(os.path.abspath(state_dir))
+            _refresh_tree(top, reading, alarm, fetch, batch, say, state, state_path, bounded_run,
+                          yield_check=lambda: _tip_waits(root, took))
         if reading["sha"] and not reading["stopped"] and not reading["could_not_look"]:
             state.update(sha=reading["sha"], at=reading["at"], finished=True,
                          last_pass={"sha": reading["sha"], "at": reading["at"]})
@@ -244,7 +269,7 @@ def _pass_tip(top, state, newest, legacy):
     return newest
 
 
-def _refresh_tree(top, reading, alarm, fetch, batch, say, state, state_path, bounded_run=None):
+def _refresh_tree(top, reading, alarm, fetch, batch, say, state, state_path, bounded_run=None, yield_check=None):
     if fetch:
         r = _fetch(top)
         if r.returncode:
@@ -306,7 +331,7 @@ def _refresh_tree(top, reading, alarm, fetch, batch, say, state, state_path, bou
             "origin/main up to %s (no earlier finished refresh)" % sha[:12]
         run_workers = min(batch, VERIFIER_MAX_WORKERS) if bounded_run else None
         for i in range(0, len(todo), batch):
-            stop = _load_stop(bounded_run)
+            stop = _load_stop(bounded_run) or (yield_check() if (yield_check and i) else None)
             if stop:
                 reading["stopped"] = stop
                 break
@@ -371,7 +396,8 @@ def main(argv=None):
     if reading["could_not_look"]:
         return 3
     if reading["stopped"] and reading["stopped"] not in ("another refresh holds the lock",
-                                                         "another verifier holds the lock"):
+                                                         "another verifier holds the lock") \
+            and not reading["stopped"].startswith(YIELD_STOP):
         return 4
     return 0
 

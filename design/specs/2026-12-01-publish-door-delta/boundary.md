@@ -66,6 +66,12 @@ selection replay measures which checks run and takes no reading of their wall ti
 - **refresh_finishes_a_pass_on_one_tip.** A pass is one tip's todo run to its end. A run stays on the tip of an unfinished
   pass while that tip is on origin/main, so churn on main cannot keep a pass from finishing. A finished pass moves the
   next run to the newest tip.
+- **refresh_yields_to_a_waiting_tip_check.** A tip check that finds the shared `verifier.lock` held touches
+  `<RM_ROOT>/tip-check/waits_for_verifier`, and clears it when it takes the lock. A refresh run that has held the lock for
+  its turn (`REFRESH_TURN_S`, the tip check's budget `TIP_BUDGET_S`) and sees a wait written since it took the lock stops
+  after the batch it ran, exits 0, and the next run goes on on the same tip. A wait from before the run took the lock,
+  or a run still inside its turn, does not stop it; each run does at least one batch. (Measured 2026-12-07 04:33 to
+  05:00 PST: one refresh pass held the lock 1607 s while the tip check was refused 10 times, and the pointer stood.)
 - **refresh_reads_its_oldest_uncovered_landing.** The reading names the last finished pass (`last_pass`) and the age of
   the oldest landing on origin/main that no finished pass covered (`oldest_uncovered_s`, `oldest_uncovered`): 0 when the
   last pass is at the tip; with no finished pass yet, the time since the first run. A run stopped at the load line
@@ -118,4 +124,7 @@ selection replay measures which checks run and takes no reading of their wall ti
   caused 85.5% CFS throttling, 4.27M `MemoryMax` hits, and 8–14 throttled tasks in `/proc/loadavg`
   (`design/specs/2026-12-06-archmagi-load/measurement.md`). Evidence: one verifier at a time with at most 3 concurrent
   checks fits the 4-core / 8 GiB slice without throttling or swap thrash.
+- **`REFRESH_TURN_S` = `TIP_BUDGET_S` (600 s)** (`door_reads_refresh.py`). Danger: one refresh pass holds the shared lock
+  while the tip check waits, so the pointer (the code the tick and the dispatcher run) stands. Evidence: 2026-12-07 04:33
+  to 05:00 PST, a 1607 s pass, the tip check refused 10 times. Ends no work: the refresh goes on at its next run.
 - **The refresh tree is one more kept tree** (`rm-treecheck-refresh`, 5.4 GB on Archmagi). Danger: disk, as above.

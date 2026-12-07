@@ -593,6 +593,59 @@ def t_footer_lands_pipeline_code_once():
     assert "Land pipeline code once in a run" in DH.FOOTER, "the run footer lacks the land-code-once line"
 
 
+def t_refresh_yields_to_a_waiting_tip_check():
+    """refresh_yields_to_a_waiting_tip_check: a tip check that found the verifier lock held writes when it waited
+    (tip-check/waits_for_verifier); a refresh that has had its turn (REFRESH_TURN_S) stops after the batch it ran and
+    gives the lock back, and the next run goes on on the same tip. A wait from before the run took the lock, or a run
+    still inside its turn, does not stop it. (2026-12-07 04:33-05:00 PST: one refresh pass held the lock 1607 s while
+    the tip check was refused 10 times, and the pointer stood.)"""
+    import door_reads_refresh as RR
+
+    with tempfile.TemporaryDirectory() as tmp:
+        _bare, seed, work = refresh_origin(tmp)
+        run_refresh(tmp, work)
+        fixtures.script(seed, "lib_a.py", "A = 2\n")
+        fixtures.script(seed, "lib_b.py", "B = 2\n")
+        fixtures.g("commit", "-q", "-am", "both stale", cwd=seed)
+        fixtures.g("push", "-q", "origin", "HEAD:main", cwd=seed)
+        waits = os.path.join(tmp, RR.TIP_WAITS_REL)
+        os.makedirs(os.path.dirname(waits), exist_ok=True)
+        with open(waits, "w") as f:
+            f.write("%f\n" % (time.time() - 3600))      # a wait from before this run: not this run's
+        with patch.object(RR, "REFRESH_TURN_S", 0):
+            old, _ = run_refresh(tmp, work, batch=1)
+        assert old["ran"] == ["t_a.py", "t_b.py"] and not old["stopped"], old
+        fixtures.script(seed, "lib_a.py", "A = 3\n")
+        fixtures.script(seed, "lib_b.py", "B = 3\n")
+        fixtures.g("commit", "-q", "-am", "both stale again", cwd=seed)
+        fixtures.g("push", "-q", "origin", "HEAD:main", cwd=seed)
+        real_run = RR._run
+
+        def run_then_wait(tree, checks, timeout_s, *a):
+            out = real_run(tree, checks, timeout_s, *a)
+            with open(waits, "w") as f:
+                f.write("%f\n" % time.time())
+            return out
+
+        with patch.object(RR, "_run", run_then_wait):
+            inside, _ = run_refresh(tmp, work, batch=1)        # the default turn: the run is inside it
+        assert inside["ran"] == ["t_a.py", "t_b.py"] and not inside["stopped"], inside
+        fixtures.script(seed, "lib_a.py", "A = 4\n")
+        fixtures.script(seed, "lib_b.py", "B = 4\n")
+        fixtures.g("commit", "-q", "-am", "both stale a third time", cwd=seed)
+        fixtures.g("push", "-q", "origin", "HEAD:main", cwd=seed)
+        pinned = fixtures.head_of(seed)
+        with patch.object(RR, "_run", run_then_wait), patch.object(RR, "REFRESH_TURN_S", 0):
+            part, _ = run_refresh(tmp, work, batch=1)
+        assert part["sha"] == pinned and part["ran"] == ["t_a.py"], part
+        assert "the tip check waits" in (part["stopped"] or ""), part
+        with patch.object(RR, "refresh", return_value=part), \
+                patch.object(sys.stdout, "reconfigure", lambda **kwargs: None, create=True):
+            assert RR.main(["run", "--top", "unused"]) == 0, "a yield is not a failed unit"
+        rest, _ = run_refresh(tmp, work, batch=1)
+        assert rest["sha"] == pinned and rest["ran"] == ["t_b.py"] and not rest["stopped"], rest
+
+
 TESTS = (t_small_publish_passes_held_slots, t_many_tests_take_the_wide_slot, t_one_tree_machine_keeps_the_wide_slot,
          t_independent_trees_never_shared, t_small_publishes_check_in_distinct_trees,
          t_extra_independent_trees_are_removed, t_door_keeps_a_timing_record,
@@ -600,7 +653,7 @@ TESTS = (t_small_publish_passes_held_slots, t_many_tests_take_the_wide_slot, t_o
          t_refresh_makes_stale_records_fresh, t_refresh_red_raises_the_alarm_with_its_range,
          t_refresh_red_is_not_a_failed_unit, t_refresh_runs_only_under_the_load_line, t_refresh_rechecks_load_between_batches,
          t_refresh_records_checkout_failure, t_refresh_takes_no_tree_check_slot, t_refresh_retries_a_lost_fetch_race,
-         t_refresh_runs_under_the_door_bypass, t_refresh_finishes_a_pass_on_one_tip,
+         t_refresh_runs_under_the_door_bypass, t_refresh_finishes_a_pass_on_one_tip, t_refresh_yields_to_a_waiting_tip_check,
          t_refresh_reads_its_oldest_uncovered_landing, t_a_bounded_refresh_runs_past_the_load_line,
          t_a_bounded_run_keeps_its_flag_from_its_tests, t_footer_lands_pipeline_code_once)
 

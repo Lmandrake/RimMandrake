@@ -186,8 +186,19 @@ def check(top, *, root=None, fetch=True, budget_s=None, say=print, alarm_fn=None
             fcntl.flock(vlock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             reading["stopped"] = "another verifier holds the lock"
-            say("tip_check: another verifier holds the lock; nothing done")
+            waits = os.path.join(root, DRR.TIP_WAITS_REL)     # the refresh yields to it after its turn
+            try:
+                with open(waits, "a"):
+                    pass
+                os.utime(waits)
+            except OSError as e:
+                reading["stopped"] += "; the wait could not be written (%s): the refresh will not yield" % e
+            say("tip_check: %s; nothing done" % reading["stopped"])
             return reading
+        try:
+            os.remove(os.path.join(root, DRR.TIP_WAITS_REL))
+        except FileNotFoundError:   # no wait was written: nothing to clear
+            pass
         state_path = os.path.join(state_dir, "state.json")
         state, _why = DRR._read_json(state_path)
         _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn)

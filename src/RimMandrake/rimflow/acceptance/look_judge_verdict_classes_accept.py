@@ -39,6 +39,7 @@ for _p in (RIMFLOW, UTILS):
 
 import judge_beside as JB          # noqa: E402
 import refusal_contract as RCON    # noqa: E402
+import time_budget                 # noqa: E402
 
 FAILS = []
 MOD = "VerdictClassMod"
@@ -51,7 +52,8 @@ def check(name, ok, got=""):
 
 
 def _git(cwd, *args):
-    p = subprocess.run(["git", "-C", cwd, *args], capture_output=True, text=True, check=True)
+    p = subprocess.run(["git", "-C", cwd, *args], capture_output=True, text=True, check=True,
+                       timeout=time_budget.CALL_S)
     return p.stdout.strip()
 
 
