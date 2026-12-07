@@ -201,6 +201,7 @@
   "close refused (other)",
   "writer switched to live",
   "writer held in shadow",
+  "writer held in shadow, repair filed",
   "writer back to shadow"
  ],
  "rows": [
@@ -216,6 +217,16 @@
    },
    "to": "Conductor",
    "act": "read the incident and the Operations run's notes: Operations could not act"
+  },
+  {
+   "id": "writer-held-repair-filed",
+   "match": {
+    "kind": [
+     "writer held in shadow, repair filed"
+    ]
+   },
+   "to": "nobody",
+   "act": "none: the record's ticket is the repair (design.md §7 rule 4); the list lane works it, and its check `handoff_record.py assess --writer <writer> --check` closes it once a repair restarts the writer's count"
   },
   {
    "id": "writer-faults",

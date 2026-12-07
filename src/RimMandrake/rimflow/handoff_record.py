@@ -8,6 +8,7 @@
     python3 src/RimMandrake/rimflow/handoff_record.py settle <key> --by <program> --act "<what it did>"
     python3 src/RimMandrake/rimflow/handoff_record.py census [--days N] [--check] [--retired]
     python3 src/RimMandrake/rimflow/handoff_record.py assess [--apply] [--json]   each writer: switch, hold or wait
+    python3 src/RimMandrake/rimflow/handoff_record.py assess --writer <writer> --check   0: not held (a repair's check)
     python3 src/RimMandrake/rimflow/handoff_record.py writer <writer> shadow|live --why "<why>"   switch one writer
     python3 src/RimMandrake/rimflow/handoff_record.py replay [--check] [--json]
 
@@ -570,6 +571,64 @@ def set_writer(writer, to_state, why, by, now=None, table=None, path=None, journ
     return cur != to_state, rec
 
 
+HOLD_KIND = "writer held in shadow"                       # the repair ticket could not be filed: to the Conductor
+HOLD_FILED_KIND = "writer held in shadow, repair filed"     # the repair ticket carries the work: the record to nobody
+REPAIR_STEM = "RIMMANDRAKE_REPAIR_HANDOFF_WRITER_HELD_%s"   # one repair ticket per writer; _2, _3 after a close
+REPAIR_CLOSED = ("done", "dropped", "superseded")
+
+
+def _rimflow(*args):
+    """One rimflow call from a program (RM_FILING_PROGRAM: filing_gate lets a program file). -> (ok, output)."""
+    import subprocess
+    env = dict(os.environ, RM_FILING_PROGRAM="handoff_record.assess")
+    for k in ("CLAUDE_SESSION_ID", "CLAUDE_CODE_SESSION_ID"):     # never a window's session
+        env.pop(k, None)
+    try:
+        r = subprocess.run([sys.executable, os.path.join(HERE, "cli.py")] + list(args), cwd=REPO, env=env,
+                           capture_output=True, text=True, errors="replace", stdin=subprocess.DEVNULL,
+                           timeout=600)  # hang guard: a rimflow write with --publish waits for the push lock
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return False, "%s: %s" % (type(e).__name__, e)
+    return r.returncode == 0, ((r.stdout or "") + (r.stderr or "")).strip()
+
+
+def file_repair(writer, why, rf=None):
+    """Start the repair of a held writer (design.md §7 rule 4): one Workshop ticket per writer, filed with the check
+    `assess --writer <writer> --check`, so the list lane works it and list_effect closes it once the writer is no longer
+    held. An open ticket of the writer gets a note instead; after a close, the next fault files <stem>_2, _3, ...
+    -> (item or None, what): what is `filed`, `noted`, or `could not file: <cause>`."""
+    if rf is None:
+        from test_process import under_test
+        if under_test() and not os.environ.get("RIMFLOW_LEDGER"):
+            return None, "could not file: a test files no ticket on the real ledger"
+        rf = _rimflow
+    base = REPAIR_STEM % re.sub(r"[^A-Z0-9]+", "_", writer.upper()).strip("_")
+    n = 1
+    while True:
+        iid = base if n == 1 else "%s_%d" % (base, n)
+        ok, out = rf("show", iid)
+        if not ok and "never been filed" in out:
+            ok, out = rf("file", iid, "--for", "BENCH", "--kind", "bug", "--needs", "offline", "--seat", "BENCH",
+                         "--title", _clip("Hand-off writer %s is held in shadow: %s" % (writer, why), 300),
+                         "--effect", "cmd:python3 src/RimMandrake/rimflow/handoff_record.py assess --writer %s --check"
+                         % writer,
+                         "--independent", "one writer's own fault; no other ticket orders it",
+                         "--why", "the daily hand-off writer assessment (no AI) held %s: %s. Repair the fault (its "
+                         "shadow call, its kind rules or a router row), then `handoff_record.py writer %s shadow --why "
+                         "\"repaired at <sha>\"` starts its count again" % (writer, _clip(why, 600), writer),
+                         "--publish")
+            return (iid, "filed") if ok else (None, "could not file: %s" % _clip(out, 300))
+        if not ok:
+            return None, "could not file: show %s: %s" % (iid, _clip(out, 300))
+        words = out.split()
+        if len(words) > 1 and words[1] in REPAIR_CLOSED:
+            n += 1
+            continue
+        ok, out = rf("note", iid, "--seat", "BENCH", "--text", _clip("held again: %s" % why, 900),
+                     "--why", "the daily hand-off writer assessment (no AI)", "--publish")
+        return (iid, "noted") if ok else (iid, "could not note: %s" % _clip(out, 300))
+
+
 def bridge_line(rec, path=None):
     """Write a record to the Conductor as one line of the Conductor log (until ticket 10 moves its readers)."""
     sys.path.insert(0, HERE)
@@ -925,11 +984,13 @@ def assess_one(v, rule, now, evidence):
     return ("switch", "silent %.1f days; %s" % (days, why)) if ok else ("hold", "silent %.1f days; %s" % (days, why))
 
 
-def assess(now=None, path=None, table=None, lines=None, apply=False, evidence=None, states_path=None, reading=None):
+def assess(now=None, path=None, table=None, lines=None, apply=False, evidence=None, states_path=None, reading=None,
+           repair=None):
     """The daily assessment of every writer (design.md §7, Design Version 0.1.1). -> list of rows {writer, state, since,
     events, verdict, why, acted}. With apply: each `switch` and `back` switches the writer (set_writer: the state file
-    and one record); each `hold` writes one record when its faults differ from the last hold's (so a second run with
-    nothing new writes nothing); the reading is written beside the journal."""
+    and one record); each `hold` files the writer's repair ticket (file_repair; `repair` stands in for it in a test) and
+    writes one record, when its faults differ from the last hold's (so a second run with nothing new writes nothing);
+    the reading is written beside the journal."""
     table = table or load_routes()
     now = now or utcnow()
     rule = table["switch_rule"]
@@ -951,10 +1012,13 @@ def assess(now=None, path=None, table=None, lines=None, apply=False, evidence=No
         elif apply and verdict == "hold":
             sig = why
             if read_writer_states(path=sp)["last"].get(w) != sig:
-                write({"writer": ASSESS_WRITER, "ticket": "none", "about": "run:%s/%s" % (ASSESS_WRITER, w),
-                       "kind": "writer held in shadow", "outcome": "failed", "reason": "fix-unknown",
-                       "evidence": ASSESS_WRITER, "next_act": "the writer's fault: %s" % _clip(why, 600)},
-                      path=path, table=table, now=now)
+                item, filed = (repair or file_repair)(w, why)
+                hr = {"writer": ASSESS_WRITER, "ticket": item or "none", "about": "run:%s/%s" % (ASSESS_WRITER, w),
+                      "kind": HOLD_FILED_KIND if item else HOLD_KIND, "outcome": "failed", "reason": "fix-unknown",
+                      "evidence": ASSESS_WRITER, "next_act": "%s; the writer's fault: %s" % (filed, _clip(why, 600))}
+                if item:
+                    hr["ticket_state"] = "open"
+                write(hr, path=path, table=table, now=now)
                 with _locked(sp):
                     d = read_writer_states(path=sp)
                     d["last"][w] = sig
@@ -1239,6 +1303,9 @@ def main(argv=None):
     a_.add_argument("--apply", action="store_true", help="switch the writers that meet the rule; write the records")
     a_.add_argument("--json", action="store_true")
     a_.add_argument("--journal")
+    a_.add_argument("--writer", help="one writer only (with --check: the check of its repair ticket)")
+    a_.add_argument("--check", action="store_true",
+                    help="exit 0 when no writer (or --writer) is held or put back; 1 when one is (dry run only)")
     wr = sub.add_parser("writer", help="switch one writer to shadow (its count starts again) or to live")
     wr.add_argument("name")
     wr.add_argument("state", choices=("shadow", "live"))
@@ -1295,7 +1362,18 @@ def main(argv=None):
             print("CENSUS %s%s" % ("HOLDS" if not bad else "FAILS: ", ", ".join(bad)))
             return 0 if not bad else 1
         if a.cmd == "assess":
-            rows = assess(path=a.journal, apply=a.apply)
+            if a.writer and a.writer not in load_routes()["writers"]:
+                raise Refused("writer %r is not a writer of the writer list of handoff_routes.json" % a.writer)
+            if a.check and a.apply:
+                raise Refused("--check reads, --apply writes: give one")
+            rows = [r for r in assess(path=a.journal, apply=a.apply) if not a.writer or r["writer"] == a.writer]
+            if a.check:
+                bad = [r for r in rows if r["verdict"] in ("hold", "back")]
+                for r in bad:
+                    print("%s %s: %s" % (r["writer"], r["verdict"].upper(), r["why"]))
+                print("ASSESS CHECK %s" % ("HOLDS: %s held" % (a.writer + " not" if a.writer else "no writer") if not bad
+                                           else "FAILS: %d writer(s) held" % len(bad)))
+                return 1 if bad else 0
             if a.json:
                 print(json.dumps(rows, indent=1))
             else:

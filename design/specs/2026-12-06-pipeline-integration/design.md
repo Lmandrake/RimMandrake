@@ -432,10 +432,15 @@ writers. One row, the hand-written ask, is not a program.
    - A writer with fewer events switches after **3 days** of shadow if none is unmatched. A writer with no event in 3
      days switches on the replay of §8 alone: the replay's checks hold and it routed none of the writer's measured lines
      to a gap.
-   - **One fault holds only that writer.** The assessment writes one record (`writer held in shadow`, to the Conductor
-     by the bridge) that names the fault, and writes it again only when the faults change. It holds no other writer.
-     The repair is in the writer's code or rules, or a router row; then `handoff_record.py writer <writer> shadow --why
-     "repaired at <sha>"` starts the writer's count again.
+   - **One fault holds only that writer.** It holds no other writer. The assessment that sees the fault starts the
+     repair: it files one repair ticket for the writer (`RIMMANDRAKE_REPAIR_HANDOFF_WRITER_HELD_<WRITER>`, then `_2`,
+     `_3` after a close; a held writer whose ticket is open gets a note), with the check `handoff_record.py assess
+     --writer <writer> --check`. The list lane works the ticket, and list_effect closes it when the writer is no longer
+     held. The assessment writes one record that names the fault and the ticket (`writer held in shadow, repair
+     filed`, to nobody: the ticket carries the work), and writes it again only when the faults change. When the ticket
+     cannot be filed, the record is `writer held in shadow`, to the Conductor by the bridge. The repair is in the
+     writer's code or rules, or a router row; then `handoff_record.py writer <writer> shadow --why "repaired at <sha>"`
+     starts the writer's count again, and the check holds.
    - The numbers are data: `switch_rule` in `handoff_routes.json`.
 
    **The switch is data, not a code commit.** The table's `writers` gives each writer its start state; each switch

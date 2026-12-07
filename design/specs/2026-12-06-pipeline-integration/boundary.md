@@ -104,6 +104,10 @@ Offline simulation: yes (`design.md` §8). The replay runs the real `write` and 
 - **a-writer-with-enough-events-switches-and-one-unmatched-holds-only-it.** `assess --apply` switches a shadow writer
   with `switch_rule.events` events and no fault, and holds a writer with a fault, writing one record that names it;
   no other writer is held.
+- **a-held-writer-starts-its-own-repair.** A hold files the writer's repair ticket (a note when its ticket is open;
+  the next number after a close) with the check `assess --writer <writer> --check`, which exits 1 while the writer is
+  held and 0 when it is not; the hold's record then names the ticket and routes to nobody. A hold whose ticket cannot be
+  filed routes its record to the Conductor. A test never files on the real ledger.
 - **a-rare-writer-and-a-silent-writer-switch-after-three-days.** After `rare_after_days` of shadow, a writer with at
   least one event and no fault switches; a writer with none switches only when the replay holds for it.
 - **a-live-writer-whose-record-fails-goes-back-to-shadow.** A live writer with an old line and no record, a record that

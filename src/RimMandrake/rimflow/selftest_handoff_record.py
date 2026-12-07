@@ -543,8 +543,18 @@ def t_the_census_counts_each_writer_from_its_own_start():
     assert v2["verdict"] == "none" and v2["events"] == 0, v2
 
 
-def _assess(p, now, lines, evidence=no_evidence, apply=True):
-    return {r["writer"]: r for r in H.assess(now=now, path=p, table=TABLE, lines=lines, apply=apply, evidence=evidence)}
+REPAIRS = []
+
+
+def fake_repair(writer, why):
+    """file_repair's stand-in: no ledger is touched; the call is recorded."""
+    REPAIRS.append(writer)
+    return H.REPAIR_STEM % writer.upper(), "filed"
+
+
+def _assess(p, now, lines, evidence=no_evidence, apply=True, repair=fake_repair):
+    return {r["writer"]: r for r in H.assess(now=now, path=p, table=TABLE, lines=lines, apply=apply, evidence=evidence,
+                                             repair=repair)}
 
 
 def t_a_writer_with_enough_events_switches_and_one_unmatched_holds_only_it():
@@ -573,7 +583,49 @@ def t_a_writer_with_enough_events_switches_and_one_unmatched_holds_only_it():
     recs = [r for r in H.state(H.read_events(p)).values() if r["writer"] == H.ASSESS_WRITER]
     kinds = sorted((r["about"], r["kind"], r["to"]) for r in recs)
     assert kinds == [("run:handoff_assess/list_dispatch", "writer switched to live", "nobody"),
-                     ("run:handoff_assess/pager", "writer held in shadow", "Conductor")], kinds
+                     ("run:handoff_assess/pager", "writer held in shadow, repair filed", "nobody")], kinds
+
+
+def t_a_held_writer_starts_its_own_repair():
+    # file_repair: a new writer files its ticket; an open one is noted; after a close the next number is filed
+    calls = []
+
+    def rf_of(ledger):
+        def rf(*a):
+            calls.append(a)
+            if a[0] == "show":
+                st = ledger.get(a[1])
+                return (True, "%s   %s  row -" % (a[1], st)) if st else (False, "%s has never been filed." % a[1])
+            if a[0] == "file":
+                ok = ledger.get("_file_ok", True)
+                return ok, "filed" if ok else "REFUSED: the ledger could not be written"
+            return True, "noted"
+        return rf
+    base = H.REPAIR_STEM % "PAGER"
+    assert H.file_repair("pager", "x", rf=rf_of({})) == (base, "filed"), calls
+    filed = [c for c in calls if c[0] == "file"][0]
+    assert "--effect" in filed and filed[filed.index("--effect") + 1].endswith("assess --writer pager --check"), filed
+    assert "--publish" in filed and "--independent" in filed, filed
+    assert H.file_repair("pager", "x", rf=rf_of({base: "open"})) == (base, "noted")
+    assert H.file_repair("pager", "x", rf=rf_of({base: "done", base + "_2": "dropped"})) == (base + "_3", "filed")
+    item, what = H.file_repair("pager", "x", rf=rf_of({"_file_ok": False}))
+    assert item is None and what.startswith("could not file"), (item, what)
+    # under test, the real rimflow is never called
+    item, what = H.file_repair("pager", "x")
+    assert item is None and "test" in what, (item, what)
+    # assess: a hold whose ticket could not be filed goes to the Conductor
+    p = jpath("assess_repair")
+    lines = [{"writer": "pager", "first": "PAGER: SENT critical:disk", "ts": S0 + dt.timedelta(hours=1)}]
+    rows = _assess(p, S0 + dt.timedelta(hours=2), lines, repair=lambda w_, y: (None, "could not file: no ledger"))
+    assert rows["pager"]["acted"] == "hold recorded", rows["pager"]
+    recs = [r for r in H.state(H.read_events(p)).values() if r["writer"] == H.ASSESS_WRITER]
+    assert [(r["kind"], r["to"], r["ticket"]) for r in recs] == [(H.HOLD_KIND, "Conductor", "none")], recs
+    # the repair ticket's check: 1 while the writer is held, 0 when it is not
+    held = [{"writer": "pager", "verdict": "hold", "why": "x"}, {"writer": "hand", "verdict": "wait", "why": "y"}]
+    with patch.object(H, "assess", lambda **k: held), contextlib.redirect_stdout(io.StringIO()):
+        assert H.main(["assess", "--writer", "pager", "--check"]) == 1
+        assert H.main(["assess", "--writer", "hand", "--check"]) == 0
+        assert H.main(["assess", "--writer", "pager", "--check", "--apply"]) == 2
 
 
 def t_a_rare_writer_and_a_silent_writer_switch_after_three_days():
@@ -698,6 +750,7 @@ def main():
             t_shadow_write_records_or_skips_safely,
             t_the_census_counts_each_writer_from_its_own_start,
             t_a_writer_with_enough_events_switches_and_one_unmatched_holds_only_it,
+            t_a_held_writer_starts_its_own_repair,
             t_a_rare_writer_and_a_silent_writer_switch_after_three_days,
             t_a_live_writer_whose_record_fails_goes_back_to_shadow,
             t_the_daily_assessment_run_twice_changes_nothing_the_second_time,
