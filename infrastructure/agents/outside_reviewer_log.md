@@ -3812,3 +3812,11 @@ Outcome: CLEAN
 - what: Read all three files whole against `handoff_record.py`. `boundary_check.py` covers 21 of 21 promises, `replay --check` holds, and all 8 handoff selftests pass. Found a Reason 2 test gap in `t_shadow_write_records_or_skips_safely`: ISO string `now`, silent live skip, and catching `Refused` or `CouldNotLook` were untested. Added those checks and removed one stale line from `polish.md` in `c9db03943a74`. Verified all 3 planted faults fail and real code passes (25/25). Marked all three files clean at `c9db03943a7`. `gemini_scan_census.py` reads `RESULT: 2 left of 2230 matched` (`hunt_open.py`, `run_peek.py` updated upstream).
 - landed: main c9db03943a74 (test, polish) + this log and clean records
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE hunt_open.py and run_peek.py (2 files)   Mon Dec  7 03:20:23 PST 2026
+- files: src/RimMandrake/rimflow/hunt_open.py, src/RimMandrake/rimflow/run_peek.py
+- result: CLEAN
+- what: Read both files whole against `2026-11-23-live-kinds-exit-reader/boundary.md` and `2026-11-25-run-peek/boundary.md`. `code_review_status.py check` reads CLEAN on both (27/27 and 11/11 promises covered). `selftest_live_kinds.py` passed (28 tests, 26/26 planted faults caught) and `selftest_run_peek.py` passed (`ALL PASS`). Verified both `handoff_record.shadow_write` calls match their Conductor log text and keep every page promise. Marked both files clean at `aa88958cba6`. `gemini_scan_census.py` reads `RESULT: 0 left of 2230 matched`.
+- landed: main (with this log entry and clean records)
+- machine: nothing
