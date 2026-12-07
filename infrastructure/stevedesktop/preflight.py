@@ -269,10 +269,10 @@ def check_audio_driver(read=read_driver):
 
 def read_display_timeout(win32=WIN32, runner=subprocess.run):
     """-> AC display sleep timeout (VIDEOIDLE) in seconds (0 = Never). Raises OSError/ValueError when unreadable."""
+    argv = [os.path.join(win32, "powercfg.exe"), "/query", "SCHEME_CURRENT", "SUB_VIDEO", "VIDEOIDLE"]
     # budget: danger=a hung powercfg.exe (WSL interop) holds the SteveDesktop worker's preflight, and so the lane;
-    # budget: measured 0.03-0.08 s on Archmagi and SteveDesktop (2026-12-07)
-    r = runner([os.path.join(win32, "powercfg.exe"), "/query", "SCHEME_CURRENT", "SUB_VIDEO", "VIDEOIDLE"],
-               stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=30)
+    # budget: evidence=measured 0.03-0.08 s on Archmagi and SteveDesktop (2026-12-07); longest=1s (one measured run)
+    r = runner(argv, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=30)
     if r.returncode != 0:
         raise ValueError("powercfg.exe exit %d: %r" % (r.returncode, (r.stdout + r.stderr)[-120:]))
     m = re.search(r"Current AC Power Setting Index:\s*0x([0-9a-fA-F]+)", r.stdout)
