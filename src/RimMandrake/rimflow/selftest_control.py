@@ -978,7 +978,8 @@ def t_hooks_in_run_clone():
         check(mine in s, "%s's run carries its own clone's hook" % name, s[:160])
     for name, mod in (("detached_helper", DH), ("role_launch", RL)):
         src = open(mod.__file__, encoding="utf-8").read()
-        call = src[src.index("C.launch_unit(launch_argv("):][:400]
+        # the call, not its first argument: detached_helper builds its argv first (dd91847180, stop hold canary)
+        call = src[src.index("C.launch_unit("):][:400]
         want = 'clone=%s.get("clone")' % ("rec" if name == "detached_helper" else "role")
         check(want in call, "%s passes its run's clone to launch_unit (%s)" % (name, want), call[:200])
     # the stop order's escalation timer: written by whoever ran `pipe stop` (a helper in a pool clone, often), fired
