@@ -1,6 +1,7 @@
 {
  "_doc": "Places could_not_look_lint.py found when it was born (2026-11-19, RIMMANDRAKE_SHARE_PROBE_RESULT_TYPE_NINE_FILES_ROLL_OWN), keyed file::function::shape with a count. A count is a list of places to read, not a count of bugs. Fixed places leave slack: could_not_look_lint.py --prune. `reasons` holds, per key, one line per place in source order, classed by reading it (RIMMANDRAKE_LAUNCH_LINT_READS_AFTER_HE_RULES_PAGE_STRICTNESS): RARE (only a rare failure reaches it; the component's boundary page lists it as not handled, owner by card 2026-11-19) or NOT A COLLAPSE (why). A third class, UNREAD (\"unread by owner's card 2026-11-19: only files that failed before are read\", RIMMANDRAKE_READ_ONLY_FILES_THAT_FAILED_PILOT_FOUND_ZERO), marks a place allowed without a reading: only the files where a could-not-look collapse was seen were read.",
  "places": {
+  "src/RimMandrake/rimflow/detached_helper.py::_kept_clone_record::except-returns-empty": 1,
   "src/RimMandrake/Utils/small_list.py::mod_needs.read::except-returns-empty": 1,
   "src/RimMandrake/rimflow/quiet_restart_replay.py::_his::except-returns-empty": 1,
   "src/RimMandrake/rimflow/quiet_restart_replay.py::_helpers::except-returns-empty": 1,
@@ -389,6 +390,9 @@
   "src/RimMandrake/Utils/waitalive.py::scene_sig::except-returns-empty": 1
  },
  "reasons": {
+  "src/RimMandrake/rimflow/detached_helper.py::_kept_clone_record::except-returns-empty": [
+   "NOT A COLLAPSE: the record is a shadow beside a run-end line that is always written (_shadow_run_end_line: \"no record: the line is always written\"); a read error of the hand-off records leaves the shadow out and the line stands as it was. Nothing is ended or judged by the answer."
+  ],
   "src/RimMandrake/Utils/small_list.py::mod_needs.read::except-returns-empty": ["NOT A COLLAPSE: only FileNotFoundError is caught, and None is the absent answer that mod_built.code_homes asks of its reader: no design/concepts/<Mod>/code_home.json is the ordinary case and selects the one folder src/<tier>/<Mod>. Every other read error raises CouldNotLook, and a mod with no folder at all raises CouldNotLook in mod_needs."],
   "src/RimMandrake/rimflow/quiet_restart_replay.py::_his::except-returns-empty": ["NOT A COLLAPSE: records() passes only lines that parsed, so a line that does not parse never reaches _his; False there would read a broken line as not his message, which is the only safe reading (design/specs/2026-12-05-conductor-finish/boundary_quiet_replay.md)."],
   "src/RimMandrake/rimflow/quiet_restart_replay.py::_helpers::except-returns-empty": ["NOT A COLLAPSE: None is the UNMEASURED answer for helpers, and decide() reads it so: no backstop restart while the helpers cannot be read (seat_restart._one, `hs is None`). The replay then shows no fire, never a false one (design/specs/2026-12-05-conductor-finish/boundary_quiet_replay.md)."],

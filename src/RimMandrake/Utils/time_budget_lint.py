@@ -195,9 +195,9 @@ class _Py(ast.NodeVisitor):
         string cut 3 working clone returns at 3,600 s and no lint asked it for a danger). Not read in a test."""
         m = PROPERTY.match(node.value) if isinstance(node.value, str) and not is_test(self.rel) else None
         if m:
+            unit = SPAN[m.group(3)] if m.group(3) else 1       # no suffix: seconds, as systemd reads a bare number
             self.out.append(Budget(self.rel, node.lineno, ".".join(self.stack) or "<module>", m.group(1),
-                                   float(m.group(2)) * SPAN.get(m.group(3) or "", 1), comment_tag(self.lines, node.lineno - 1),
-                                   "systemd-run property"))
+                                   float(m.group(2)) * unit, comment_tag(self.lines, node.lineno - 1), "systemd-run property"))
 
     def visit_Call(self, node):
         fn = ast.unparse(node.func)
