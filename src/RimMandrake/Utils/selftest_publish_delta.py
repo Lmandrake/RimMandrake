@@ -372,7 +372,9 @@ def t_a_background_row_leaves_the_door():
         assert picked == {"fg.py", "bg.py"}, picked
         with patch.object(P, "refresh_reds", return_value={"bg.py": "FAIL data/X.txt"}):
             picked = {c["test"] for c in P.selected_pipeline(tree, ["data/X.txt"], cfg, (base, None))}
-        assert picked == {"fg.py", "bg.py"}, picked
+            assert picked == {"fg.py", "bg.py"}, picked
+            picked = {c["test"] for c in P.selected_pipeline(tree, ["fg.py"], cfg, (base, None))}
+            assert "bg.py" not in picked, picked
         import shared_lists
         shared_lists.write_pipeline_tests(tree, cfg)
         row = f"{P.PIPELINE_TESTS}/tests/{shared_lists.row_name('bg.py')}"
