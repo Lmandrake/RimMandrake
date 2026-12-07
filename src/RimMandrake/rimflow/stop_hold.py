@@ -47,6 +47,7 @@ for _p in (str(HERE), str(REPO / "src" / "RimMandrake" / "Utils")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
+import fulltext  # noqa: E402
 import time_budget  # noqa: E402
 
 HARNESSES = ("claude", "codex", "agy")
@@ -620,7 +621,7 @@ def start_canary(harness, clone, *, host=None, state_dir=None, route_down_path=N
             return _fail("hook_crashed", "Stop hook %r could not start: %s" % (cmd, exc))
 
         if rc != 0:
-            detail = (raw_err or raw_out or "").strip()[:300]
+            detail = fulltext.fit((raw_err or raw_out or "").strip(), 300)
             return _fail("hook_crashed", "Stop hook %r exited %d: %s" % (cmd, rc, detail))
 
         stdout = (raw_out or "").strip()
@@ -630,10 +631,10 @@ def start_canary(harness, clone, *, host=None, state_dir=None, route_down_path=N
         try:
             parsed = json.loads(stdout)
         except ValueError as exc:
-            return _fail("bad_json", "Stop hook %r printed invalid JSON (%s): %r" % (cmd, exc, stdout[:200]))
+            return _fail("bad_json", "Stop hook %r printed invalid JSON (%s): %r" % (cmd, exc, fulltext.fit(stdout, 200)))
 
         if not isinstance(parsed, dict):
-            return _fail("bad_json", "Stop hook %r printed non-object JSON: %r" % (cmd, stdout[:200]))
+            return _fail("bad_json", "Stop hook %r printed non-object JSON: %r" % (cmd, fulltext.fit(stdout, 200)))
 
         got_decision = parsed.get("decision")
         reason = str(parsed.get("reason") or "")
