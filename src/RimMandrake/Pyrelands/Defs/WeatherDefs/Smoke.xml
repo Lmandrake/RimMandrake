@@ -12,18 +12,22 @@
     colour with curSky.colors.overlay), under a low brown-yellow sky. Its
     sound is ash fall's own wind (Ambient_Wind_Fog), reused.
 
-    WHAT IT DOES. Source/PyrelandsSmokeWeather.cs: a pawn that breathes and
-    stands under open sky while this weather is on gains RM_FE_SmokeChoke
-    (Defs/HediffDefs/RM_PyrelandsHediffs.xml: Breathing and Moving down).
-    Under any roof it gains none and the hediff wears off. The effect keys
-    on the map's weather, never on the biome, so a forced smoke on any map
-    chokes the same way.
+    WHAT IT DOES (since 0.3.0, bar one_ash_one_smoke_harm). Pyrelands has no
+    smoke harm of its own: the modExtension below declares the weather to
+    Ignition (RM_IgnitionWeatherSmoke), which emits smoke banks over the
+    unroofed map while it is on (Ignition Source/Game/Air.cs). A pawn that
+    breathes that smoke carries Ignition's one lung condition,
+    RM_SmokeInhalation, beside RM_EyeSting (Source/Game/Breathing.cs). A
+    closed roofed room keeps the banks out, and a gas mask cuts the dose.
+    The effect keys on the map's weather, never on the biome, so a forced
+    smoke on any map chokes the same way. RM_FE_SmokeChoke is retired.
 
     🔑 rainRate, snowRate and sandRate STAY 0.
       rainRate: anything above 0.01 puts out fires (Fire.cs:312 reads
         map.weatherManager.RainRate) and black rain must stay the only rain.
-      sandRate: any non-ash weather with sand would lay foreign sand on the
-        ash map (PyrelandsAshSand.GridFreeOfForeignSand).
+      sandRate: any weather with sand would fill vanilla's sand grid, a
+        second ash store beside Ignition's one ash (bar
+        one_ash_one_smoke_harm: the sand grid stays 0).
     maxGlow 0.75: the smoke dims the day, but stays above the 0.51 glow that
     crops need to grow and the 0.5 line under which a cell reads as dark.
     Favorability Bad: WeatherDecider holds Bad weather back for the first 8

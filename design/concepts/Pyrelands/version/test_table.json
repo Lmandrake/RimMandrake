@@ -2002,26 +2002,32 @@
    "tier": "pyrelands",
    "file": "src/RimMandrake/Pyrelands/validation.py",
    "entry": "smoke_weather_chokes",
-   "observes": "a quicktest Pyrelands map on the small list: the smoke weather forced; one colonist standing outdoors and one under a roof, both idle; after the hours the check names the outdoor colonist carries the smoke's hediff or thought with its label and reads lower breathing and moving, the roofed one carries none; a grass fire lit before the smoke is still burning; a capture of the sky; a judge shown it confirms smoke, not ash fall or rain; on the 0.1.0 build no smoke weather exists to force (the red-first reading)",
+   "observes": "a Pyrelands map on the joint list with Ignition: the smoke weather forced (declared to Ignition as weather smoke); colonist O standing outdoors, colonist M beside it in a sealed mask (Apparel_VacsuitHelmet), colonist R in a closed roofed room, all idle; O carries Ignition's lung condition RM_SmokeInhalation under its label with Breathing lowered, and never the retired RM_FE_SmokeChoke; at that read M's lung dose is at most half O's; R carries neither RM_SmokeInhalation nor RM_EyeSting and keeps its Breathing and Sight; a grass fire lit before the smoke is still burning an hour into full smoke; a capture of the sky; a judge shown it confirms smoke, not ash fall or rain; a build without the smoke weather or Ignition's lung condition FAILs the stage (the red-first reading)",
    "reads": [
     "src/RimMandrake/Pyrelands/validation.py",
+    "src/RimMandrake/Pyrelands/smoke_weather_live.py",
     "src/RimMandrake/Pyrelands/Defs/WeatherDefs/Smoke.xml",
     "src/RimMandrake/Pyrelands/Defs/BiomeDefs/Pyrelands.xml",
-    "src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs"
+    "src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs",
+    "src/RimMandrake/Pyrelands/Source/PyrelandsFireFront.cs",
+    "src/RimMandrake/Ignition/Source/Game/Air.cs",
+    "src/RimMandrake/Ignition/Source/Game/Breathing.cs",
+    "src/RimMandrake/Ignition/Source/Kernel/RM_GameRulesKernel.cs",
+    "src/RimMandrake/Ignition/Defs/HediffDefs/RM_Ignition_Hediffs.xml"
    ],
-   "why_game": "a weather's look and a pawn's capacities exist only in the running game",
+   "why_game": "a weather's look, Ignition's smoke banks over the map and a pawn's lung condition and capacities exist only in the running game",
    "why_full_list": null,
    "for_bar": "pyre_smoke_weather_chokes",
    "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains smoke_weather_chokes",
    "command_note": "small list (design/concepts/Pyrelands/version/small_list.json); entry ABSENT until Stage 3 writes it",
    "built_in_stage": "3",
    "contract": {
-    "claim": "the smoke weather reads as smoke, hampers a colonist out in it with a readable sign, spares one under a roof, and douses no fire",
-    "entry_point": "validation.py chain smoke_weather_chokes: a fresh quicktest Pyrelands map, the weather forced by the bridge",
-    "valid_opportunity": "the smoke stayed the weather for the whole read, both colonists stayed where they were placed, nothing else hurt them",
-    "success": "the outdoor colonist's sign and lowered capacities; none on the roofed one; the fire still burning; the judge reads smoke",
-    "forbidden_effects": "a fire put out by the smoke; harm with no readable sign; harm to the roofed colonist; a new error line in Player.log",
-    "end": "the hours the check names after the smoke was forced"
+    "claim": "the smoke weather reads as smoke, gives a colonist out in it Ignition's one lung condition with a readable sign, helps a masked colonist, spares one in a closed room, and douses no fire",
+    "entry_point": "validation.py chain smoke_weather_chokes (smoke_weather_live.py): a fresh Pyrelands map on the joint list with Ignition, the weather forced by the bridge",
+    "valid_opportunity": "the smoke stayed the weather for the whole read; each colonist stayed where it was placed over its watch (O and M until O's sign, R to the end) and nothing but the smoke hurt it; M's mask went on; the fire took and the strip still held grass at full smoke",
+    "success": "O's RM_SmokeInhalation under its label with Breathing lowered, never RM_FE_SmokeChoke; M's dose at most half O's; nothing on R; the fire still burning; the judge reads smoke",
+    "forbidden_effects": "a fire put out by the smoke; harm with no readable sign; harm to the colonist in the closed room; a new error line in Player.log",
+    "end": "four game hours after the smoke was forced"
    },
    "cheaper_why": "the offline acceptance test decides the defs; whether a colonist is hampered and the sky reads as smoke is only in the game; one short forced weather is the cheapest test",
    "test_kind": "A",
@@ -2036,7 +2042,7 @@
     ],
     "by": "testq_blocks.py"
    },
-   "changed_in_0_3_0": "0.3.0: runs on joint list with Ignition; verifies visible smoke banks, closed clean room shelter, open door ingress and gas mask protection."
+   "changed_in_0_3_0": "0.3.0: runs on the joint list with Ignition; the chain was rewritten to Ignition's harm (SELFTEST_FIX_PYRELANDS_SMOKE_WEATHER_LIVE_RIXS): RM_SmokeInhalation beside RM_EyeSting, the closed clean room shelter, the sealed mask, Ignition's wind fixture; visible smoke banks are the judge's look at the captures; an open doorway letting the banks in is decided by Ignition's sc_plumes (bank_reaches_doorway), not here."
   },
   "T_CONDITIONS_NOT_BIOME_OFFLINE": {
    "id": "T_CONDITIONS_NOT_BIOME_OFFLINE",
