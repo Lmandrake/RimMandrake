@@ -30,6 +30,19 @@ NIGHTLY_BUDGET_S = 3600
 # budget: danger=a dead tip check or runner sync lets landed work go unchecked; ends no work: past it the door gives back its full checks
 POINTER_FRESH_S = 3600
 WORKERS = 6           # the door's own pool (_run_tree_checks): an estimate of the fit, not a limit
+# The landing after the door's checks (fetch, replay, push) is kept out of the door's 120 s of checks, so the publish ends
+# inside its time from start to PUBLISHED (door_counts_from_the_publish_start). The reserve is the measured landing tail
+# of the last TAIL_SAMPLE publishes (90th percentile of `total_s - checks_end_s` in the door's timing record); with no
+# record yet, DOOR_TAIL_S.
+# budget: danger=a publish whose checks end at 120 s and whose landing then runs past the door's time; ends no work: a
+# reserve inside the budget; evidence=612 publishes of 2026-12-06 UTC that ran no check (commit, fetch, land, push):
+# median 23 s, 90th percentile 47 s; budget-on publishes ran a median 146 s total with 120 s of checks
+DOOR_TAIL_S = 30
+TAIL_SAMPLE = 50
+# budget: danger=the nightly passes its hour by the start and the landing outside its planned checks (3,637 s on
+# 2026-12-05 and 3,660 s on 2026-12-06, rm-selftests-nightly.service against 3,600 s); ends no work: a reserve inside
+# the hour, twice the worst measured overrun
+NIGHTLY_TAIL_S = 120
 
 SETTING_REL = os.path.join("test-budgets", "setting.json")
 NIGHTLY_RECORD_REL = os.path.join("test-budgets", "nightly_record.jsonl")
@@ -73,13 +86,36 @@ def write_setting(on, why, root=None):
 
 
 def budget_on(root=None, now=None):
-    """-> (on, why): the setting is on AND the pointer guards (budget_waits_for_the_pointer)."""
+    """-> (on, why): on whenever the one setting is on (door_keeps_its_budget_when_the_pointer_is_stale). `why` names
+    the setting and whether the pointer guards: a stale pointer is said, and the door still fits its time. A deferred
+    check waits for the tip check, which reads every range from the pointer, and the deadman promise on
+    rm-tip-check.timer (reading.json, max_age 2h) rings if the tip check dies."""
     on, why = setting(root)
     if not on:
         return False, why
     import verified_pointer as VP
     guards, gwhy = VP.guarding(root or rm_root(), now=now)
-    return guards, gwhy
+    return True, gwhy if guards else "the pointer does not guard (%s); the budget stays on" % gwhy
+
+
+def workers_now(cap_fn=None, n_fn=None):
+    """-> (n, why): the checks that may run at once on this machine now, for the fit: the door's pool (WORKERS), less
+    when the machine's check line allows fewer (treecheck_slots.checks_n, and the load cap treecheck_slots.load_cap that
+    gives as few as 1 at load). A fit on 6 workers where the line lets 1 run kept six times the checks that fit, and the
+    deadline then cut or deferred them (2026-12-06: 415 checks cut at the door's deadline, 6,422 s of check time lost;
+    the nightly's fit kept every test and 295 of 378 mod tests never started). Never raises."""
+    import treecheck_slots as TS
+    try:
+        n = min(WORKERS, (n_fn or TS.checks_n)())
+    except (OSError, ValueError) as e:
+        return 1, "the check line could not be read (%s): 1 at a time" % e
+    try:
+        cap, why = (cap_fn or TS.load_cap)()
+    except (OSError, ValueError, KeyError, IndexError, TypeError) as e:
+        return 1, "the load cap could not be read (%s): 1 at a time" % e
+    if isinstance(cap, int) and not isinstance(cap, bool):
+        return max(1, min(n, cap)), why
+    return max(1, n), why or "under the load line"
 
 
 # ---- the record ---------------------------------------------------------------------------------------------------
@@ -91,6 +127,13 @@ class Record:
     def __init__(self):
         self.runs, self.catches, self.seconds = {}, {}, {}
         self.skipped, self.sources = 0, {}
+        self.tails = []         # the door's landing tails, oldest first (door_counts_from_the_publish_start)
+
+    def tail_s(self):
+        """The landing reserve of the door: the 90th percentile (nearest rank) of the last TAIL_SAMPLE tails, else
+        DOOR_TAIL_S."""
+        last = sorted(self.tails[-TAIL_SAMPLE:])
+        return _percentile(last, 90) if last else float(DOOR_TAIL_S)
 
     def add_run(self, test, seconds, catch=0.0):
         self.runs[test] = self.runs.get(test, 0) + 1
@@ -148,6 +191,10 @@ def read_door(path, rec):
             rec.skipped += 1
             continue
         refused = str(doc.get("result") or "").startswith("REFUSED")
+        end, total = doc.get("checks_end_s"), doc.get("total_s")
+        if (str(doc.get("result") or "").startswith("PUBLISHED") and isinstance(end, (int, float))
+                and isinstance(total, (int, float)) and total >= end):
+            rec.tails.append(float(total) - float(end))
         first = {}
         for c in checks:                    # a test's first run in the publish is the candidate's (later: compare, rerun)
             if isinstance(c, dict) and isinstance(c.get("test"), str) and c["test"] not in first:
@@ -369,12 +416,27 @@ def read_left_out(root=None):
         return {}, "unreadable: %s" % e
 
 
-def nightly_plan(door_tests, mod_tests, rec, budget_s=NIGHTLY_BUDGET_S):
-    """-> (door_kept, mod_kept, door_left, mod_left): one order over both kinds, fit into the nightly's hour."""
-    kept, left = fit(list(door_tests) + list(mod_tests), rec, budget_s)
-    d, m = set(door_tests), set(mod_tests)
-    return ([t for t in kept if t in d], [t for t in kept if t in m and t not in d],
-            [t for t in left if t in d], [t for t in left if t in m and t not in d])
+def nightly_plan(door_tests, mod_tests, rec, budget_s=NIGHTLY_BUDGET_S, door_workers=WORKERS, mod_workers=WORKERS):
+    """-> (door_kept, mod_kept, door_left, mod_left): one order over both kinds, fit into the nightly's hour. The door
+    checks run first, on the machine's check line (door_workers, workers_now at the start), then the mod tests on the
+    runner's own pool (mod_workers): a test is kept while the door part's wall plus the mod part's wall, each placed on
+    its least-loaded worker by its median seconds, still fits `budget_s`."""
+    typical = rec.typical_s()
+    d, m = set(door_tests), set(mod_tests) - set(door_tests)
+    door_load, mod_load = [0.0] * max(1, door_workers), [0.0] * max(1, mod_workers)
+    kept, left = [], []
+    for t in order(list(dict.fromkeys(list(door_tests) + list(mod_tests))), rec):
+        s = rec.median_s(t, typical)
+        load = door_load if t in d else mod_load
+        i = min(range(len(load)), key=load.__getitem__)
+        load[i] += s
+        if max(door_load) + max(mod_load) <= budget_s:
+            kept.append(t)
+        else:
+            load[i] -= s
+            left.append(t)
+    return ([t for t in kept if t in d], [t for t in kept if t in m],
+            [t for t in left if t in d], [t for t in left if t in m])
 
 
 def main(argv=None):

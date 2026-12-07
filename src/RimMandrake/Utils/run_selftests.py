@@ -1045,6 +1045,7 @@ _OUTER = [None]   # False inside a nested runner (or a fixture): it must not ove
 # nightly_fits_one_hour (design/specs/2026-12-04-test-time-budgets/boundary.md): the plan of this nightly, set by
 # nightly_plan(): None (no budget: today's nightly), or {"deadline", "door", "mods", "results"}.
 _NIGHTLY = [None]
+_T0 = time.monotonic()      # this runner's start: the nightly's hour counts from here (nightly_fits_one_hour)
 
 
 def nightly_plan(root, args):
@@ -1071,11 +1072,19 @@ def nightly_plan(root, args):
         if (root / publish.TREE_CHECKS).is_file() else []
     mods = list(nightly_scope.tests_for(str(root))["tests"])
     rec = TB.record(str(root))
-    dk, mk, dl, ml = TB.nightly_plan(door, mods, rec)
+    # the hour counts from this runner's start, less the reserve for what runs after the checks (NIGHTLY_TAIL_S); the
+    # door checks fit on the machine's check line now (workers_now), the mod tests on this runner's pool
+    deadline = _T0 + TB.NIGHTLY_BUDGET_S - TB.NIGHTLY_TAIL_S
+    left_s = max(0.0, deadline - time.monotonic())
+    door_w, wwhy = TB.workers_now()
+    mod_w = getattr(args, "workers", None) or DEFAULT_WORKERS
+    dk, mk, dl, ml = TB.nightly_plan(door, mods, rec, budget_s=left_s, door_workers=door_w, mod_workers=mod_w)
     TB.write_left_out(dl, ml, "did not fit the nightly's %d s by the record rule" % TB.NIGHTLY_BUDGET_S)
-    print("nightly budget: %d s; runs %d of %d door checks and %d of %d mod tests; left out for the weekly remainder "
-          "pass: %d door, %d mod" % (TB.NIGHTLY_BUDGET_S, len(dk), len(door), len(mk), len(mods), len(dl), len(ml)))
-    return {"deadline": time.monotonic() + TB.NIGHTLY_BUDGET_S, "door": set(dk), "mods": set(mk), "results": {}}
+    print("nightly budget: %d s (%d s left for checks, %d s kept for the end); door checks on %d at once (%s), mod "
+          "tests on %d; runs %d of %d door checks and %d of %d mod tests; left out for the weekly remainder pass: %d "
+          "door, %d mod" % (TB.NIGHTLY_BUDGET_S, left_s, TB.NIGHTLY_TAIL_S, door_w, wwhy, mod_w, len(dk), len(door),
+                            len(mk), len(mods), len(dl), len(ml)))
+    return {"deadline": deadline, "door": set(dk), "mods": set(mk), "results": {}, "rec": rec}
 
 
 def nightly_publish_door(root):
@@ -1086,8 +1095,11 @@ def nightly_publish_door(root):
     plan = _NIGHTLY[0]
     if plan is None:
         return publish.nightly_door_checks(str(root))
+    rec = plan.get("rec")
+    typical = rec.typical_s() if rec is not None else None
     got = publish.nightly_door_checks(str(root), only=plan["door"], deadline=plan["deadline"],
-                                      results=plan["results"])
+                                      results=plan["results"],
+                                      estimate=(lambda t: rec.median_s(t, typical)) if rec is not None else None)
     late = set(plan["door"]) - set(plan["results"])
     if late and plan["deadline"] is not None:      # the hour ended before these started: the weekly pass takes them
         import test_budget as TB

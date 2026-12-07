@@ -132,7 +132,7 @@ def t_door_fits_its_budget():
 _REAL_FIT = TB.fit
 
 
-def _fit1(tests, rec, budget_s, first=()):
+def _fit1(tests, rec, budget_s, first=(), workers=1):
     return _REAL_FIT(tests, rec, budget_s, first, workers=1)
 
 
@@ -229,7 +229,7 @@ def t_a_red_at_the_door_still_refuses():
     ok(refused, "a red check inside the budget still refuses")
 
 
-def t_budget_waits_for_the_pointer():
+def t_door_keeps_its_budget_when_the_pointer_is_stale():
     fresh_root()
     ok(not VP.guarding(ROOT)[0], "no pointer: no guard")
     make_guarding(age=0)
@@ -248,10 +248,96 @@ def t_budget_waits_for_the_pointer():
     with mock.patch.object(P, "RM_ROOT", ROOT), mock.patch.object(P, "refresh_reds", return_value={}):
         b, _ = quiet(P.door_budget, TMP)
     ok(b is not None and b["deadline"] - time.monotonic() <= TB.DOOR_BUDGET_S, "door_budget gives the deadline")
+    # the owner, 2026-12-06: "Less tests within time > too many tests." A stale pointer keeps the budget; it is said
+    for stale in ("no pointer", "stale reading", "stale runner"):
+        fresh_root()
+        if stale != "no pointer":
+            make_guarding(age=0)
+            old = time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime(time.time() - TB.POINTER_FRESH_S - 100))
+            rel = VP.READING_REL if stale == "stale reading" else VP.RUNNERS_REL
+            VP._write_json(os.path.join(ROOT, rel), {"at": old} if stale == "stale reading" else
+                           {"/runner": {"synced_at": old, "ok": True, "pointer": "a" * 40}})
+        with mock.patch.object(P, "RM_ROOT", ROOT), mock.patch.object(P, "refresh_reds", return_value={}):
+            b, out = quiet(P.door_budget, TMP)
+        ok(b is not None and b["deadline"] - time.monotonic() <= TB.DOOR_BUDGET_S and "does not guard" in out,
+           "%s: the door keeps its budget and says the pointer does not guard: %r" % (stale, out))
+
+
+def t_door_counts_from_the_publish_start():
+    """door_counts_from_the_publish_start: the deadline is the publish's start + DOOR_BUDGET_S - the landing's tail."""
     fresh_root()
-    with mock.patch.object(P, "RM_ROOT", ROOT):
-        b, out = quiet(P.door_budget, TMP)
-    ok(b is None and "today's full checks" in out, "with no pointer the door runs today's full checks: %r" % out)
+    import door_timing as DT
+    drec = DT.begin(TMP)
+    drec["_t0"] = time.monotonic() - 50          # the publish started 50 s ago (commit, fetch, selection)
+    try:
+        with mock.patch.object(P, "RM_ROOT", ROOT), mock.patch.object(P, "refresh_reds", return_value={}), \
+                mock.patch.object(TB, "record", return_value=TB.Record()):
+            b, out = quiet(P.door_budget, TMP)
+    finally:
+        DT._STACK.remove(drec)
+    want = drec["_t0"] + TB.DOOR_BUDGET_S - TB.DOOR_TAIL_S
+    ok(b is not None and abs(b["deadline"] - want) < 1.0,
+       "the deadline counts from the publish's start, less the landing's reserve: %s vs %s (%r)"
+       % (b and round(b["deadline"] - drec["_t0"], 1), round(want - drec["_t0"], 1), out))
+    # the reserve is the measured tail: the 90th percentile of total_s - checks_end_s of landed publishes
+    log = os.path.join(TMP, "door_tail.jsonl")
+    with open(log, "w") as f:
+        for i in range(10):
+            f.write(json.dumps({"checks": [], "result": "PUBLISHED x", "checks_end_s": 50.0, "total_s": 50.0 + 10 + i})
+                    + "\n")
+        f.write(json.dumps({"checks": [], "result": "REFUSED: red", "checks_end_s": 1.0, "total_s": 900.0}) + "\n")
+    rec = TB.record(door_log=log, root=ROOT)
+    ok(rec.tail_s() == 18.0, "the landing reserve is the 90th percentile of the landed tails: %s" % rec.tail_s())
+    ok(TB.Record().tail_s() == TB.DOOR_TAIL_S, "with no record, the reserve is DOOR_TAIL_S")
+    src = open(os.path.join(HERE, "publish.py")).read()
+    ok("checks_end_s=" in src, "the publish records where its checks ended, so the tail is measured")
+
+
+def t_fit_uses_the_checks_free_now():
+    """door_fits_its_budget: the fit places checks on the number the machine's check line lets run now."""
+    ok(TB.workers_now(cap_fn=lambda: (1, "at the alarm line"), n_fn=lambda: 7)[0] == 1, "a load cap of 1: one worker")
+    ok(TB.workers_now(cap_fn=lambda: (3, "idle 66%"), n_fn=lambda: 7)[0] == 3, "a load cap of 3: three workers")
+    ok(TB.workers_now(cap_fn=lambda: (False, "under"), n_fn=lambda: 7)[0] == TB.WORKERS, "under the line: the pool")
+    ok(TB.workers_now(cap_fn=lambda: (False, "under"), n_fn=lambda: 2)[0] == 2, "the count bound under the pool")
+    ok(TB.workers_now(cap_fn=lambda: (None, "blind"), n_fn=lambda: 7)[0] == TB.WORKERS, "a blind load: the count bound")
+
+    def boom():
+        raise OSError("no /proc")
+    ok(TB.workers_now(cap_fn=boom, n_fn=lambda: 7)[0] == 1, "an unreadable load: one at a time")
+    rec = rec_of({"a.py": (5, 0, 50.0), "b.py": (5, 0, 50.0), "c.py": (5, 0, 50.0), "d.py": (5, 0, 50.0)})
+    rows = [{"test": t} for t in ("a.py", "b.py", "c.py", "d.py")]
+    ran = {}
+    budget = {"deadline": time.monotonic() + 110, "rec": rec, "red": set()}
+    with mock.patch.object(P, "_committed", return_value={"checks": rows}), \
+            mock.patch.object(P, "_tree_selected", return_value=rows), \
+            mock.patch.object(P, "_run_selected_tree", side_effect=lambda *a, **k: ran.update(tree=k["selected"])), \
+            mock.patch.object(P, "run_selected_pipeline", side_effect=lambda *a, **k: None), \
+            mock.patch.object(TB, "workers_now", return_value=(1, "at the alarm line")):
+        _, out = quiet(P._budgeted_checks, TMP, ["x"], (None, None), [], {}, budget, committed=True)
+    names = [c["test"] for c in ran.get("tree", [])]
+    ok(len(names) == 2, "one check at a time: 2 checks of 50 s fit 110 s, not 4: %s" % names)
+
+
+def t_a_budgeted_check_starts_only_if_it_can_finish():
+    fresh_root()
+    tree = os.path.join(TMP, "cannot_finish")
+    os.makedirs(tree, exist_ok=True)
+    mark = os.path.join(tree, "started")
+    c = check_script(tree, "long.py", "open(%r, 'w').close(); time.sleep(30)" % mark)
+    short = check_script(tree, "short.py", "print('ok')")
+    um = set()
+    t0 = time.monotonic()
+    try:
+        _, out = quiet(P._run_tree_checks, tree, {"checks": [c, short]}, unmeasured=um,
+                       deadline=time.monotonic() + 8, estimate=lambda t: 60.0 if t == "long.py" else 0.1)
+        refused = False
+    except P.Refuse:
+        refused = True
+    ok(not refused and "long.py" in um and not os.path.exists(mark),
+       "a check whose record does not fit the time left is deferred, not started: um=%s started=%s"
+       % (um, os.path.exists(mark)))
+    ok("short.py" not in um, "a check that fits still runs: %s" % um)
+    ok(time.monotonic() - t0 < 8, "nothing waits for the deadline (%.1f s)" % (time.monotonic() - t0))
 
 
 def t_guard_requires_current_runner_and_successful_reading():
@@ -353,7 +439,7 @@ def t_tip_check_moves_the_pointer_on_green():
     # If the first check is estimated to be too long, it still runs alone.
     fresh_root()
     VP.write(first, ROOT)
-    with mock.patch.object(TC.TB, "fit", side_effect=lambda todo, rec, s, first=(): ([], list(todo))):
+    with mock.patch.object(TC.TB, "fit", side_effect=lambda todo, rec, s, first=(), workers=1: ([], list(todo))):
         r1, _ = run_tip(clone, alarms)
     ok(r1["moved"] and r1["ran"] == ["check_a.py"], "nothing fits: one check still runs alone: %s" % r1["ran"])
 
@@ -386,7 +472,7 @@ def t_tip_check_retries_deadline_cut_alone():
     tip = land(clone, "still good", "check takes longer than its record")
     clock = types.SimpleNamespace(monotonic=lambda: clock.now, now=0.0)
 
-    def run_check(tree, checks, what, timeout_s, deadline):
+    def run_check(tree, checks, what, timeout_s, deadline, estimate=None):
         if deadline is not None:
             clock.now = deadline
             return {}, {"check_a.py"}, []
@@ -398,6 +484,46 @@ def t_tip_check_retries_deadline_cut_alone():
     ok(r1["unmeasured"] == ["check_a.py"] and not r1["moved"], "the underestimated check is cut at the deadline")
     ok(r2["green"] == ["check_a.py"] and VP.sha(ROOT) == tip,
        "the deadline-cut check next runs alone and can finish the pass: %s" % r2)
+
+
+def t_tip_check_fits_its_budget():
+    """tip_check_fits_its_budget: the fit uses the checks free now, and a red met past the deadline is confirmed alone
+    on the next run, not past the budget."""
+    fresh_root()
+    _, clone = tip_fixture()
+    first = git(clone, "rev-parse", "HEAD")
+    VP.write(first, ROOT)
+    land(clone, "bad", "a red past the deadline")
+    clock = types.SimpleNamespace(monotonic=lambda: clock.now, now=0.0)
+    calls = []
+
+    def run_check(tree, checks, what, timeout_s, deadline, estimate=None):
+        calls.append(deadline)
+        if deadline is not None:
+            if len(calls) == 1:                     # the pass: red, and the budget ends with it
+                clock.now = deadline
+                return {"check_a.py": "FAIL a is bad"}, set(), []
+            return {}, {"check_a.py"}, []           # the confirmation inside the budget: no time left, deferred
+        return {"check_a.py": "FAIL a is bad"}, set(), []
+
+    seen = {}
+    real_fit = TB.fit
+
+    def fit_spy(todo, rec, s, first=(), workers=TB.WORKERS):
+        seen["workers"] = workers
+        return real_fit(todo, rec, s, first, workers=workers)
+    alarms = []
+    with mock.patch.object(TC, "time", clock), mock.patch.object(TC, "_run", side_effect=run_check), \
+            mock.patch.object(TC.TB, "fit", side_effect=fit_spy), \
+            mock.patch.object(TC.TB, "workers_now", return_value=(2, "fixture")):
+        r1, out1 = run_tip(clone, alarms)
+        n1 = len(alarms)
+        r2, out2 = run_tip(clone, alarms)
+    ok(seen.get("workers") == 2, "the tip check fits on the checks free now: %s" % seen)
+    ok(n1 == 0 and not r1["moved"] and calls[1] is not None,
+       "a red met at the deadline is not confirmed past the budget: alarms=%d calls=%s" % (n1, calls))
+    ok(len(alarms) == 1 and r2["new_reds"] == ["check_a.py"],
+       "the next run confirms it alone and raises the alarm: %s %s" % (alarms, r2))
 
 
 def t_tip_check_clears_its_alarm_on_green():
@@ -798,6 +924,27 @@ def t_nightly_fits_one_hour():
        "a test the hour ended before joins the left-out list: %s" % doc)
 
 
+def t_nightly_fits_on_the_check_line():
+    """nightly_fits_one_hour: door checks fit on the check line's workers, mod tests on the runner's; the hour counts
+    from the runner's start, less NIGHTLY_TAIL_S."""
+    rec = rec_of({"d1.py": (3, 0, 1000.0), "d2.py": (3, 0, 1000.0), "d3.py": (3, 0, 1000.0), "d4.py": (3, 0, 1000.0)})
+    dk, mk, dl, ml = TB.nightly_plan(["d1.py", "d2.py", "d3.py", "d4.py"], [], rec, budget_s=3600,  # budget: fixture
+                                     door_workers=1, mod_workers=6)
+    ok(len(dk) == 3 and len(dl) == 1, "one door check at a time: 3 of 4 checks of 1000 s fit the hour: %s" % ((dk, dl),))
+    fresh_root()
+    import nightly_scope as NS
+    args = types.SimpleNamespace(remainder=False, workers=None)
+    with mock.patch.object(P, "nightly_door_list", return_value={}), \
+            mock.patch.object(NS, "tests_for", return_value={"tests": []}), \
+            mock.patch.object(TB, "record", return_value=TB.Record()), \
+            mock.patch.object(TB, "workers_now", return_value=(1, "fixture")), \
+            mock.patch.object(RS, "_T0", time.monotonic() - 1000):
+        plan, out = quiet(RS.nightly_plan, RS.REPO_ROOT, args)
+    ok(plan is not None and abs(plan["deadline"] - (time.monotonic() - 1000 + TB.NIGHTLY_BUDGET_S - TB.NIGHTLY_TAIL_S))
+       < 5, "the nightly's hour counts from the runner's start, less its end reserve: %s %r"
+       % (plan and round(plan["deadline"] - time.monotonic()), out[-300:]))
+
+
 def t_left_out_goes_to_the_weekly_pass():
     fresh_root()
     TB.write_left_out(["d1.py"], ["m1.py"], "selftest", ROOT)
@@ -996,7 +1143,10 @@ def t_maturation_page_shows_door_time():
 
 def main():
     tests = [t_door_fits_its_budget, t_door_skips_red_on_main, t_door_never_waits_for_a_slot,
-             t_door_cuts_a_check_at_the_budget, t_a_red_at_the_door_still_refuses, t_budget_waits_for_the_pointer,
+             t_door_cuts_a_check_at_the_budget, t_a_red_at_the_door_still_refuses,
+             t_door_keeps_its_budget_when_the_pointer_is_stale, t_door_counts_from_the_publish_start,
+             t_fit_uses_the_checks_free_now, t_a_budgeted_check_starts_only_if_it_can_finish, t_tip_check_fits_its_budget,
+             t_nightly_fits_on_the_check_line,
              t_guard_requires_current_runner_and_successful_reading, t_one_setting_restores_today, t_tip_check_moves_the_pointer_on_green, t_tip_check_red_holds_the_pointer, t_tip_check_runs_under_the_door_bypass, t_tip_check_clears_its_alarm_on_green,
              t_tip_check_accepts_green_solo_rerun,
              t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone, t_tip_check_starts_the_pointer, t_runner_clone_runs_verified_code, t_runner_clone_leaves_mod_code_at_head, t_runner_clone_parks_a_hand_path,

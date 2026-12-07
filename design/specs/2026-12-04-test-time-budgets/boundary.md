@@ -40,15 +40,25 @@ A check holds a place inside a budget by its record: real catches per second of 
   near the top, so a new check is not starved. A check with many green runs sinks.
 - **The order**: a check whose own file the change edits goes first. Then the rest by score, highest first.
 - **The fit**: checks are taken in order while the estimated wall time still fits the budget. The estimate places each
-  check on the least-loaded of the six workers of the door's pool (`_run_tree_checks`), by its median seconds. A check
-  with no record uses the median of all recorded checks. A check that does not fit is left out, and the fit goes on to
-  smaller checks.
+  check on the least-loaded of the workers that the machine's check line lets run now (`test_budget.workers_now`: the
+  door's pool of six, less when `treecheck_slots.checks_n` or the load cap `treecheck_slots.load_cap` allows fewer;
+  one when the load cannot be read), by its median seconds. A check with no record uses the median of all recorded
+  checks. A check that does not fit is left out, and the fit goes on to smaller checks.
 
 ## Promises
 
 - **door_fits_its_budget.** While the budget is on, the door runs only the selected checks that the fit keeps inside
-  `DOOR_BUDGET_S` of wall time. Every left-out check is printed and written to the door's timing record
-  (`deferred`). The tip check reads the same range after landing.
+  the time left before its deadline, on the workers free now (the fit). Every left-out check is printed and written to
+  the door's timing record (`deferred`). The tip check reads the same range after landing.
+- **door_counts_from_the_publish_start.** The door's deadline is the publish's start (the door's timing record, `_t0`)
+  plus `DOOR_BUDGET_S`, less the landing's reserve: the 90th percentile (nearest rank) of the landing tail of the last
+  `TAIL_SAMPLE` landed publishes (`total_s - checks_end_s`; the publish writes `checks_end_s` when its door checks end),
+  or `DOOR_TAIL_S` with no record. So a small publish ends inside `DOOR_BUDGET_S` from start to PUBLISHED, unless its
+  landing is slower than its record (a push race).
+- **a_budgeted_check_starts_only_if_it_can_finish.** Under a deadline (door, tip check, nightly door checks), a check
+  whose recorded median seconds no longer fit the time left is deferred before it starts, and again after it takes a
+  check slot. It reads as deferred (unmeasured), never refused. A check with no record uses the median of all recorded
+  checks.
 - **door_skips_red_on_main.** While the budget is on, a check that is red on main (a refresh red, or a red that the tip
   check recorded) does not run at the door. It runs on the tip check.
 - **door_never_waits_for_a_slot.** While the budget is on, a publish never takes the wide tree-check slot. A wait for an
@@ -58,12 +68,22 @@ A check holds a place inside a budget by its record: real catches per second of 
   reads UNMEASURED, not refused (as an ended check reads today), and the tip check runs it.
 - **a_red_at_the_door_still_refuses.** A check that ran inside the budget and is red after the change still refuses the
   publish, as today (the comparison on the base commit runs past the budget: a red is rare, 777 of 25,518 runs).
-- **budget_waits_for_the_pointer.** The budget is on only while the pointer guards: the tip check wrote a reading
-  within `POINTER_FRESH_S` and a marked runner clone synced to the pointer within `POINTER_FRESH_S`. Otherwise the door
-  runs today's full checks. So a dead tip check or a dead runner sync gives back today's door by itself.
+- **door_keeps_its_budget_when_the_pointer_is_stale.** The budget is on whenever the one setting is on. When the
+  pointer does not guard (no pointer, a tip check reading older than `POINTER_FRESH_S` or one that could not look, or no
+  runner clone synced to the pointer within `POINTER_FRESH_S`), the door says so in its budget line and still fits its
+  time. The owner, 2026-12-06: "Less tests within time > too many tests." Before this, the stale case ran the full door:
+  60 publishes of 2026-12-05/06 (UTC) with a median of 546 s and a worst of 3,576 s, every one for "no runner clone
+  synced to the pointer within 3600 s". A deferred check waits for the tip check, which reads every range from the
+  pointer; the deadman promise on `rm-tip-check.timer` (`reading.json`, max_age 2h) rings when the tip check dies.
 - **one_setting_restores_today.** `python3 src/RimMandrake/Utils/test_budget.py off` writes the one setting
   (`<RM_ROOT>/test-budgets/setting.json`, `{"on": false}`). Then the door, the tip check's pointer guard and the nightly
   behave as before this page. `on` and `show` do the rest. A setting that cannot be read reads as off.
+- **tip_check_fits_its_budget.** The tip check fits its pass on the workers free now (the fit), and starts no check
+  that cannot finish by its deadline (a_budgeted_check_starts_only_if_it_can_finish). A check red in the pass is run
+  again alone inside the deadline; when it does not fit what is left, it waits for the next run, which runs it alone
+  with no deadline (the `deadline_cut` retry). Only the alarm and the ticket of a new red run past the budget. Before
+  this, a pass of 326 checks took 719 s against 600 s (2026-12-06 19:03 PST): four checks cut at the deadline and two
+  reds confirmed past it.
 - **tip_check_moves_the_pointer_on_green.** The tip check selects, on the newest tip, the checks that the range
   from the pointer to that tip touches (the door's own selection). It runs them in record order inside
   `TIP_BUDGET_S`. When no check fits what is left of the budget, the first check runs alone past it, so a check
@@ -130,9 +150,15 @@ A check holds a place inside a budget by its record: real catches per second of 
   missing or unparsable pointer or reading copies nothing; an absent `state.json` or `record.jsonl` is skipped. A good
   copy writes `<RM_ROOT>/tip-check/pulled.json`. The sync of the runner clone runs after the copy, whether or not the copy
   worked. So a dead source or a dead unit lets the copy age, and the door of that machine gives back its full checks.
-- **nightly_fits_one_hour.** While the one setting is on (the nightly does not wait for the pointer), the nightly runs the checks that the fit keeps inside
-  `NIGHTLY_BUDGET_S`, door checks and mod tests in one order. A test not started when the hour ends is left out. The
-  left-out list is written to `<RM_ROOT>/test-budgets/nightly_left_out.json`.
+- **nightly_fits_one_hour.** While the one setting is on (the nightly does not wait for the pointer), the nightly runs
+  the checks that the fit keeps inside its hour, door checks and mod tests in one order. The hour counts from the
+  runner's start (`run_selftests._T0`) and keeps `NIGHTLY_TAIL_S` for what runs after the checks. The door checks fit on
+  the workers free now (`workers_now`), then the mod tests on the runner's own pool: a test is kept while the door
+  part's wall plus the mod part's wall fits. A door check that cannot finish does not start
+  (a_budgeted_check_starts_only_if_it_can_finish). A test not started when the hour ends is left out. The left-out list
+  is written to `<RM_ROOT>/test-budgets/nightly_left_out.json`. Before this, the fit on six workers kept all 448 door
+  checks and 378 mod tests on 2026-12-06 while the check line ran one at a time; 295 mod tests never started, and the
+  unit ran 3,660 s.
 - **left_out_goes_to_the_weekly_pass.** The weekly remainder pass (`run_selftests.py --nightly --remainder`, unit
   `rm-selftests-weekly`, Sunday 05:00) runs only the latest left-out list. No check is retired by this page: a
   retirement is a decision on one check, with its evidence.
@@ -157,17 +183,24 @@ A check holds a place inside a budget by its record: real catches per second of 
 - **NIGHTLY_BUDGET_S = 3600** (the owner's number). Danger: a nightly that never ends, and holds the machine into the
   working day. Evidence: the mod sweep alone took 3,902.9 s on 2026-11-30; the whole nightly took about 48 minutes on
   2026-12-04 (03:00 to 03:48 PST, `Transient/selftests_nightly.log` in the seat clone).
-- **POINTER_FRESH_S = 3600.** Danger: the tip check or the runner sync died, so landed work is never checked, or the
-  runners run code that no check passed for a long time; the door then gives back its full checks. Evidence: the tip
-  check normally has a 600 s budget and starts again 120 s after it ends. An hour allows several runs at that pace, but
-  fewer if a check runs alone past the budget. The tick syncs the runner clone at each applying tick (minutes).
+- **POINTER_FRESH_S = 3600.** Ends no work: it decides only whether the door's budget line says the pointer guards.
+  Evidence: the tip check normally has a 600 s budget and starts again 120 s after it ends. An hour allows several
+  runs at that pace, but fewer if a check runs alone past the budget. The tick syncs the runner clone at each applying
+  tick (minutes).
+- **DOOR_TAIL_S = 30, TAIL_SAMPLE = 50.** A reserve inside the door's time, not a limit: it ends no work. Danger: a
+  publish whose checks end at its deadline and whose landing then runs past the door's time. Evidence: 612 publishes of
+  2026-12-06 (UTC) that ran no check (commit, fetch, land, push): median 23 s, 90th percentile 47 s. The measured tail
+  replaces it as soon as landed publishes record `checks_end_s`.
+- **NIGHTLY_TAIL_S = 120.** A reserve inside the hour. Danger: the nightly passes its hour by its start and its end
+  (3,637 s on 2026-12-05 and 3,660 s on 2026-12-06, `rm-selftests-nightly.service`, against 3,600 s). Twice the worst
+  measured overrun.
 - **The tip check's tree is one more kept tree** (`rm-treecheck-tip`, about 5.4 GB on Archmagi, as the refresh's tree).
   Danger: disk, under the disk floor (`slot_allocator.ops.disk_brake_free_gb`).
 - **pointer_pull.SSH_S = 60** per read. Danger: a hung ssh (the source asleep, a half-open link) holds the unit, so the
   runner clone is not synced. Evidence: a read took 0.27 s to 0.33 s from SteveDesktop (four reads, 2026-12-04). It ends only that copy: the
   local copy ages, and the guard falls back by itself.
-- **The six workers of the fit** are the door's own pool (`_run_tree_checks`, `max_workers=6`). They are an estimate,
-  not a limit: the deadline is what ends work.
+- **The workers of the fit** are the door's own pool (`_run_tree_checks`, `max_workers=6`), less what the check line
+  allows now (`workers_now`). They are an estimate, not a limit: the deadline is what ends work.
 
 ## What this page does not survive
 
@@ -182,7 +215,10 @@ A check holds a place inside a budget by its record: real catches per second of 
 - A run of a fixture repo, or a door run inside a selftest (`RM_UNDER_SELFTEST`), never reads the machine's budget.
 - SteveDesktop has no tip check of its own. It reads Archmagi's through `rm-verified-pointer`
   (pointer_pull_copies_the_project_pointer), and its marked runner clone is `/home/mandrake/rm/dispatch`. While
-  Archmagi is down or unreachable for over `POINTER_FRESH_S`, SteveDesktop's door runs today's full checks.
+  Archmagi is down or unreachable, SteveDesktop's door keeps its budget, and its deferred checks wait for Archmagi's
+  tip check.
+- The fit reads the check line once, at its start. Other publishes that take check slots after it make the real
+  concurrency lower than the fit's; the deadline then defers or cuts the rest.
 
 ## Offline simulation: yes
 

@@ -1197,12 +1197,13 @@ def _tree_selected(top, changed, cfg, base, *, committed, bypass=True):
     return selected
 
 
-def _run_selected_tree(top, changed, cfg, base, *, committed, forms=None, selected=None, deadline=None):
+def _run_selected_tree(top, changed, cfg, base, *, committed, forms=None, selected=None, deadline=None,
+                       estimate=None):
     if selected is None:
         selected = _tree_selected(top, changed, cfg, base, committed=committed)
     if selected:
         _run_tree_checks(top, dict(cfg, checks=selected), base=base, committed=committed, changed=changed, forms=forms,
-                         deadline=deadline)
+                         deadline=deadline, estimate=estimate)
 
 
 def tree_checks(top, changed, gate=None, *, landing=None):
@@ -1403,9 +1404,11 @@ def _test_budget():
 
 
 def door_budget(top):
-    """-> None (today's full door), or the door's budget: {deadline, rec, red}. On only while the one setting is on and
-    the last-verified pointer guards (budget_waits_for_the_pointer; design/specs/2026-12-04-test-time-budgets/
-    boundary.md). Says which, in one line."""
+    """-> None (today's full door), or the door's budget: {deadline, rec, red, t0}. On while the one setting is on,
+    whether or not the last-verified pointer guards (door_keeps_its_budget_when_the_pointer_is_stale;
+    design/specs/2026-12-04-test-time-budgets/boundary.md). The deadline counts from the publish's start (the door's
+    timing record), less the landing's measured tail, so the publish ends inside DOOR_BUDGET_S from start to PUBLISHED
+    (door_counts_from_the_publish_start). Says which, in one line."""
     TB = _test_budget()
     try:
         on, why = TB.budget_on(RM_ROOT)
@@ -1415,12 +1418,18 @@ def door_budget(top):
         print("door budget: off, today's full checks (%s)" % why, flush=True)
         _door_timing().note(budget="off: " + why)
         return None
-    t0 = time.monotonic()
+    now = time.monotonic()
+    open_rec = _door_timing().current()
+    start = open_rec.get("_t0", now) if open_rec is not None else now
     red = set(refresh_reds()) | set(TB.tip_reds(RM_ROOT))
     rec = TB.record(top)
-    print("door budget: on, %d s of checks (%s)" % (TB.DOOR_BUDGET_S, why), flush=True)
+    tail = rec.tail_s()
+    deadline = start + TB.DOOR_BUDGET_S - tail
+    print("door budget: on, %d s from the publish's start to PUBLISHED: %d s left for checks (%d s gone, %d s kept for "
+          "the landing) (%s)" % (TB.DOOR_BUDGET_S, max(0, deadline - time.monotonic()), now - start, tail, why),
+          flush=True)
     _door_timing().note(budget="on: %d s" % TB.DOOR_BUDGET_S)
-    return {"deadline": t0 + TB.DOOR_BUDGET_S, "rec": rec, "red": red, "t0": t0}
+    return {"deadline": deadline, "rec": rec, "red": red, "t0": start}
 
 
 def _budgeted_checks(tree, changed, base, selected, pcfg, budget, *, committed, forms=None):
@@ -1433,23 +1442,30 @@ def _budgeted_checks(tree, changed, base, selected, pcfg, budget, *, committed, 
     red = [t for t in names if t in budget["red"]]
     rest = [t for t in names if t not in budget["red"]]
     left_s = max(0.0, budget["deadline"] - time.monotonic())
-    kept, left = TB.fit(rest, budget["rec"], left_s, first=[t for t in rest if t in set(changed or ())])
+    workers, wwhy = TB.workers_now()
+    kept, left = TB.fit(rest, budget["rec"], left_s, first=[t for t in rest if t in set(changed or ())],
+                        workers=workers)
     keep = set(kept)
+    typical = budget["rec"].typical_s()
+
+    def estimate(test):
+        return budget["rec"].median_s(test, typical)
     if red:
         print("door budget: %d check(s) red on main do not run at the door (the tip check runs them): %s"
               % (len(red), ", ".join(red)))
     if left:
-        print("door budget: %d check(s) do not fit the %d s left, DEFERRED to the tip check: %s"
-              % (len(left), left_s, ", ".join(left)))
+        print("door budget: %d check(s) do not fit the %d s left on %d at once (%s), DEFERRED to the tip check: %s"
+              % (len(left), left_s, workers, wwhy, ", ".join(left)))
     if red or left:
         _door_timing().note(deferred=sorted(red + left))
     print("door budget: %d of %d selected check(s) run now" % (len(kept), len(names)), flush=True)
     _run_selected_tree(tree, changed, cfg, base, committed=committed, forms=forms,
-                       selected=[c for c in tree_sel if c["test"] in keep], deadline=budget["deadline"])
+                       selected=[c for c in tree_sel if c["test"] in keep], deadline=budget["deadline"],
+                       estimate=estimate)
     pipe = [c for c in selected if c["test"] in keep]
     if pipe:
         run_selected_pipeline(tree, pipe, pcfg, base, committed=committed, forms=forms, changed=changed,
-                              deadline=budget["deadline"])
+                              deadline=budget["deadline"], estimate=estimate)
 
 
 def takes_wide_slot(n_selected, is_text):
@@ -1745,10 +1761,11 @@ def selected_pipeline(top, changed, cfg, base, rev="HEAD"):
     return selected
 
 
-def run_selected_pipeline(top, selected, cfg, base, *, committed, forms=None, changed=None, deadline=None):
+def run_selected_pipeline(top, selected, cfg, base, *, committed, forms=None, changed=None, deadline=None,
+                          estimate=None):
     return _run_tree_checks(top, {"checks": selected, "timeout_s": cfg.get("timeout_s", CHECK_CAP_S)},
                             what="pipeline check", base=base, committed=committed, forms=forms, changed=changed,
-                            deadline=deadline)
+                            deadline=deadline, estimate=estimate)
 
 
 def _run_pipeline_checks(top, changed, cfg, base=(None, "not asked"), committed=False):
@@ -2646,10 +2663,11 @@ def nightly_door_list(top):
     return checks
 
 
-def nightly_door_checks(top, only=None, deadline=None, results=None):
+def nightly_door_checks(top, only=None, deadline=None, results=None, estimate=None):
     """Run all configured door checks once on the clean main checkout. Return the alarm to file after the mod sweep.
     only: None, or the set of check names the nightly's budget keeps (nightly_fits_one_hour); deadline: the
-    time.monotonic() at which the nightly's hour ends. results: a dict that gets {test: (state, seconds)}."""
+    time.monotonic() at which the nightly's hour ends; estimate: None, or test -> its recorded seconds (a check that
+    cannot finish by the deadline does not start). results: a dict that gets {test: (state, seconds)}."""
     sha = out(top, "rev-parse", "HEAD")
     if not ref_exists(top, "refs/remotes/origin/main") or sha != out(top, "rev-parse", "refs/remotes/origin/main"):
         print("Nightly door needs a checkout of origin/main.", flush=True)
@@ -2666,7 +2684,7 @@ def nightly_door_checks(top, only=None, deadline=None, results=None):
     unmeasured = set()
     try:
         _run_tree_checks(top, {"checks": list(checks.values())}, what="nightly door check", nightly=True,
-                         deadline=deadline, unmeasured=unmeasured)
+                         deadline=deadline, unmeasured=unmeasured, estimate=estimate)
     except Refuse as error:
         reds = [t for t in (error.reds or ()) if t not in unmeasured]
         if reds:
@@ -2682,11 +2700,13 @@ def nightly_door_checks(top, only=None, deadline=None, results=None):
 
 
 def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, changed=None, *, forms=None,
-                     nightly=False, unmeasured=None, deadline=None):
+                     nightly=False, unmeasured=None, deadline=None, estimate=None):
     """Run a set of checks and distinguish comparable reds on the origin commit. deadline: None, or the time.monotonic()
     at which a test time budget ends (design/specs/2026-12-04-test-time-budgets/boundary.md): a check that has not
     started by then, or waits for a check slot past it, is deferred; one still running then is ended (UNMEASURED). The
-    comparison of a red on the base commit runs past it (a_red_at_the_door_still_refuses)."""
+    comparison of a red on the base commit runs past it (a_red_at_the_door_still_refuses). estimate: None, or test ->
+    its recorded seconds: with a deadline, a check whose recorded seconds no longer fit the time left is deferred at
+    its start, not started and then cut (a_budgeted_check_starts_only_if_it_can_finish)."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import progress_guard       # a hung check ends on no progress; a slow one on a loaded machine does not
     import treecheck_slots      # each check holds one of the machine's check slots while it runs, across all publishes
@@ -2711,6 +2731,15 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
 
     deferred = set()                    # the checks a deadline left for the tip check (never run late)
 
+    def cannot_finish(c, end):
+        if end is None or estimate is None:
+            return False
+        try:
+            s = estimate(c["test"])
+        except (KeyError, TypeError, ValueError):
+            return False
+        return s is not None and time.monotonic() + s > end
+
     def one(c, tree=top, budgeted=True):
         # RIMMANDRAKE_BOUND_PUBLISH_CHECKS_ACROSS_RUNS_LOAD_NEAR_FIFTY: the six at a time of each publish wait here for a
         # machine-wide check slot (treecheck_slots.checks_n()), so three publishes no longer run 18 checks at once
@@ -2719,9 +2748,15 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
         if end is not None and t_wait >= end:
             deferred.add(c["test"])
             return c, None, "deferred: the budget ended before it started", 0.0
+        if cannot_finish(c, end):
+            deferred.add(c["test"])
+            return c, None, "deferred: its recorded seconds do not fit the time left", 0.0
         try:
             with treecheck_slots.check_slot(check_gate, c["test"], say_once, deadline=end):
                 waited = time.monotonic() - t_wait
+                if cannot_finish(c, end):
+                    deferred.add(c["test"])
+                    return c, None, "deferred: its recorded seconds do not fit the time left", 0.0
                 got = _one(c, tree, end)
         except treecheck_slots.PastDeadline:
             deferred.add(c["test"])
@@ -3092,6 +3127,9 @@ def _publish(top, paths, msg, cwd=None, *, push_fence=None):
     try:
         polish_door_check(top)
         door_checks(top, changed, landing=landing, forms=forms, look=work_on_main_look(top, checked_head))
+        open_rec = _door_timing().current()     # the landing's tail, measured from here (door_counts_from_the_publish_start)
+        if open_rec is not None and "_t0" in open_rec:
+            _door_timing().note(checks_end_s=round(time.monotonic() - open_rec["_t0"], 2))
     except treecheck_slots.LeftTheLine as e:
         return _end_on_main(top, checked_head, e.args[0])
     except Refuse as e:

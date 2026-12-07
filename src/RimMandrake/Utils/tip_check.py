@@ -126,15 +126,16 @@ def clear(top, test, why, say=print):
     return None if r.returncode == 0 else "the clear of %s exited %d" % (item, r.returncode)
 
 
-def _run(tree, checks, what, timeout_s, deadline):
-    """-> (reds {test: output}, unmeasured set, timings [{test, s, rc}])."""
+def _run(tree, checks, what, timeout_s, deadline, estimate=None):
+    """-> (reds {test: output}, unmeasured set, timings [{test, s, rc}]). estimate: None, or test -> its recorded
+    seconds; with a deadline, a check that cannot finish by it does not start (it reads unmeasured)."""
     import door_timing as DT
     rec = DT.begin(tree)
     unmeasured = set()
     reds = {}
     try:
         P._run_tree_checks(tree, {"checks": checks, "timeout_s": timeout_s}, what=what, base=None, committed=True,
-                           unmeasured=unmeasured, deadline=deadline)
+                           unmeasured=unmeasured, deadline=deadline, estimate=estimate)
     except P.Refuse as e:
         if e.reds is None:
             raise
@@ -262,18 +263,22 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn)
             alone = True
         else:
             left_s = max(0.0, deadline - time.monotonic())
-            kept, left = TB.fit(todo, rec, left_s, first=first)
+            workers, wwhy = TB.workers_now()
+            say("tip_check: %d s left, fit on %d check(s) at once (%s)" % (left_s, workers, wwhy))
+            kept, left = TB.fit(todo, rec, left_s, first=first, workers=workers)
             alone = not kept and bool(todo)
             if alone:
                 kept, left = todo[:1], todo[1:]
         reading["left"] = len(left)
+        typical = rec.typical_s()
         timings, fails, unmeasured = [], {}, set()
         for what in ("tree check", "pipeline check"):
             part = [rows[t][1] for t in kept if rows[t][0] == what]
             if not part:
                 continue
             timeout_s = (cfg if what == "tree check" else pcfg).get("timeout_s", P.CHECK_CAP_S)
-            reds, um, tm = _run(tree, part, what, timeout_s, None if alone else deadline)
+            reds, um, tm = _run(tree, part, what, timeout_s, None if alone else deadline,
+                                None if alone else (lambda t: rec.median_s(t, typical)))
             fails.update(reds)
             unmeasured |= um
             timings += tm
@@ -296,10 +301,16 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn)
                     if not clear(top, t, "%s read green on the tip check at origin/main %s" % (t, tip[:12]), say):
                         state["alarmed"].pop(t, None)
                 continue
-            again, um, tm = _run(tree, [rows[t][1]], rows[t][0], P.CHECK_CAP_S, None)
+            # a red is confirmed alone inside the budget (tip_check_fits_its_budget); one that does not fit what is left
+            # waits for the next run, where it runs alone with no deadline (the deadline_cut retry)
+            again, um, tm = _run(tree, [rows[t][1]], rows[t][0], P.CHECK_CAP_S, None if alone else deadline,
+                                 None if alone else (lambda x: rec.median_s(x, typical)))
             timings += tm
             if t in um:
                 reading["unmeasured"].append(t)
+                if not alone:
+                    retry.add(t)
+                    state["deadline_cut"] = sorted(retry)
                 continue
             if t not in again:
                 done.add(t)

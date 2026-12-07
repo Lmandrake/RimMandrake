@@ -3,7 +3,8 @@
 its code.
 
 Page: design/specs/2026-12-04-test-time-budgets/boundary.md (runner_clone_runs_verified_code, runner_sync_is_one_command,
-budget_waits_for_the_pointer). Item RIMMANDRAKE_BUILD_TEST_TIME_BUDGETS_DOOR_120_SECONDS_NIGHTLY_ONE_HOUR.
+door_keeps_its_budget_when_the_pointer_is_stale: guarding() is reported; it no longer turns the door's budget off).
+Item RIMMANDRAKE_BUILD_TEST_TIME_BUDGETS_DOOR_120_SECONDS_NIGHTLY_ONE_HOUR.
 
 The owner's card of 2026-12-04, "How should pipeline code land?": Land first, pointer guards. A runner clone (the clone
 that the timers and the launchers run from) keeps the newest data (ledger, state, design) and the pointer's code.
@@ -109,13 +110,13 @@ def guarding(root=None, now=None):
     root = root or rm_root()
     p, why = read(root)
     if not p:
-        return False, "no last-verified pointer (%s): today's full door" % why
+        return False, "no last-verified pointer (%s)" % why
     reading, rwhy = _read_json(os.path.join(root, READING_REL))
     if reading.get("could_not_look"):
-        return False, "the tip check could not look (%s): today's full door" % reading["could_not_look"]
+        return False, "the tip check could not look (%s)" % reading["could_not_look"]
     age = _age_s(reading.get("at"), now)
     if age is None or age > TB.POINTER_FRESH_S:
-        return False, "the tip check's last reading is %s: today's full door" % (
+        return False, "the tip check's last reading is %s" % (
             "missing (%s)" % rwhy if age is None else "%d s old (over %d s)" % (age, TB.POINTER_FRESH_S))
     runners, _ = _read_json(os.path.join(root, RUNNERS_REL))
     fresh = []
@@ -125,7 +126,7 @@ def guarding(root=None, now=None):
             if sync_age is not None and sync_age <= TB.POINTER_FRESH_S:
                 fresh.append(runner)
     if not fresh:
-        return False, "no runner clone synced to the pointer within %d s: today's full door" % TB.POINTER_FRESH_S
+        return False, "no runner clone synced to the pointer within %d s" % TB.POINTER_FRESH_S
     return True, "the pointer %s guards (tip check read %d s ago; runner %s)" % (p["sha"][:12], age, fresh[0])
 
 
