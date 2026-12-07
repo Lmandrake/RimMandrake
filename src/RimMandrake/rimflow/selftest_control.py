@@ -71,6 +71,44 @@ def pipe(*args, env=None):
     return r.returncode, (r.stdout or "") + (r.stderr or ""), time.monotonic() - t0
 
 
+# A pipe call run through this launcher reports, on its last stderr line, the time its process spent waiting for a
+# CPU (the kernel's run_delay, /proc/self/schedstat field 2). `planted` seconds of sleep first stand in for a slow verb.
+_WRAP = ("import atexit, os, runpy, sys, time\n"
+         "tool, planted = sys.argv[1], float(sys.argv[2])\n"
+         "sys.argv = sys.argv[:1] + sys.argv[3:]; sys.argv[0] = tool; sys.path.insert(0, os.path.dirname(tool))\n"
+         "def _rep():\n"
+         "    try:\n"
+         "        d = int(open('/proc/self/schedstat').read().split()[1])\n"
+         "    except (OSError, ValueError, IndexError):\n"
+         "        d = -1\n"
+         "    sys.stderr.write('\\n%s%d\\n' % ('RUN_DELAY_NS=', d)); sys.stderr.flush()\n"
+         "atexit.register(_rep)\n"
+         "time.sleep(planted)\n"
+         "runpy.run_path(tool, run_name='__main__')\n")
+_RD = re.compile(r"\nRUN_DELAY_NS=(-?\d+)\n\Z")
+
+
+def pipe_own(*args, planted=0.0, env=None):
+    """-> (rc, output, seconds). The seconds are the call's own time: wall time less the time its process waited for a
+    CPU (run_delay). LIMIT: none here; the caller's 1 s and 2 s bars are over this number. Danger it guards: machine
+    load (measured 2026-12-06: load 16 to 20 read a 0.2 s verb at 3.2 to 3.7 s on wall time and held two publishes
+    for an hour each) must not turn a promise about `./pipe` red. A verb that sleeps, waits on git or a test door, or
+    burns CPU still reads slow: that time is not run_delay. When the kernel does not give run_delay, the seconds are the
+    wall time."""
+    t0 = time.monotonic()
+    r = subprocess.run([PY, "-c", _WRAP, TOOL, repr(float(planted))] + list(args), capture_output=True, text=True,
+                       timeout=60, env=dict(os.environ, **(env or {})))
+    wall = time.monotonic() - t0
+    err = r.stderr or ""
+    m = _RD.search(err)
+    delay = 0.0
+    if m:
+        err = err[:m.start()]
+        if int(m.group(1)) >= 0:
+            delay = int(m.group(1)) / 1e9
+    return r.returncode, (r.stdout or "") + err, max(0.0, wall - delay)
+
+
 def fresh():
     for x in os.listdir(TMP):
         if x.startswith("c.db"):
@@ -131,7 +169,7 @@ def t_verbs():
             ("off", ["off", "Graffiti", "--why", "test off"], 0),
             ("show", ["show"], 0),
             ("show-mod", ["show", "Graffiti"], 0),
-            ("why", ["why", "Graffiti"], 0),
+            ("why", ["why", "ProbeMod"], 0),
             ("log", ["log", "-n", "5"], 0),
             ("on", ["on", "Graffiti", "--why", "test on"], 0),
             ("off-all", ["off", "all", "--why", "test all"], 0),
@@ -143,11 +181,14 @@ def t_verbs():
             ("grant", ["grant", "Graffiti", "look", "+1", "--why", "t", "--owner-said", "give it one more"], 0)):
         ts = []
         for _ in range(5 if v in ("show", "why", "log") else 1):
-            rc, out, el = pipe(*args)
-            for _ in range(4):  # a busy-machine stall (load 40 measured): time it again, keep the fastest call
+            # `why` of a REAL mod reads that mod's in-game state from the real repo (a mod mid-visit costs ~70 git
+            # reads, 1 to 4 s): an input the test does not control. The timed `why` names a mod only the fixture knows.
+            kw = {"env": {"RM_CONTROL_MODS": os.environ["RM_CONTROL_MODS"] + ",ProbeMod"}} if v == "why" else {}
+            rc, out, el = pipe_own(*args, **kw)
+            for _ in range(4):  # a stall that run_delay does not show (disk, a lock): time it again, keep the fastest
                 if el < 1.0 or v == "grant":
                     break
-                el = min(el, pipe(*args)[2])
+                el = min(el, pipe_own(*args, **kw)[2])
             ts.append(el)
         times[v] = ts
         lines = [x for x in out.splitlines() if x.strip()]
@@ -164,6 +205,10 @@ def t_verbs():
     check(slow_verbs(dict({"slow": [1.5]}, **{"v%d" % i: [0.2] * 5 for i in range(8)}), 1.0) == ["slow"],
           "claim r2-9: one slow verb among fast ones fails the p95 check")
     check(allt[-1] < 2.0, "every pipe verb is under 2 s", allt[-1])
+    # machine load is not a slow verb, a slow verb is: a planted sleep of 1.1 s reads over 1 s on the same measure
+    _, _, own_slow = pipe_own("show", planted=1.1)
+    check(own_slow >= 1.0 and slow_verbs({"planted": [own_slow] * 5}, 1.0) == ["planted"],
+          "a planted verb that sleeps 1.1 s reads slow (RED) on the own-time measure", own_slow)
     rc, out, _ = pipe("off", "Grafiti", "--why", "typo")
     check(rc == 2 and "Graffiti" in out, "a wrong mod is refused (2) with the nearest name", (rc, out))
     rc, out, _ = pipe("off", "Graffiti")

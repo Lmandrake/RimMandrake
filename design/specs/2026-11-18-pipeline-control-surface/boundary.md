@@ -232,6 +232,17 @@ boundary page before pipeline code, Decision 4: a rare failure is listed here, n
   by `t_clones`.
 - **verbs-answer-in-a-second.** A `pipe` verb usually answers in under 1 second on this machine: "usually" is each
   verb's own 95th-percentile time over its calls in `t_verbs` (`p95_of`), not every call. Tested by `t_verbs`.
+  The time is the call's OWN time (`pipe_own`): wall time less the time its process waited for a CPU (the kernel's
+  `run_delay`, `/proc/self/schedstat`). The promise is about the speed of `pipe`, not the load of the machine: on
+  2026-12-06 load 16 to 20 read a 0.2 s verb at 3.2 to 3.7 s of wall time, the check was red on origin/main and held two
+  publishes for about an hour each. A verb that sleeps, waits on git, a clone or a test door, or burns CPU still reads
+  slow (that time is not `run_delay`): a planted sleep of 1.1 s reads RED in `t_verbs` on any load. If the kernel gives
+  no `run_delay`, the call's own time is its wall time.
+  The timed `why` names a mod that only the test's store knows (`ProbeMod`): `pipe why <real mod>` reads that mod's
+  in-game state from the real repo, and a mod mid-visit costs about 70 git reads (1 to 4 s, measured 2026-12-06 for
+  Graffiti), an input the test does not control. Readings, 2026-12-06, 28 CPU burners on top of load 17 to 43: old
+  wall-time check RED (p95 9.7 s, max 15 s); this check GREEN (worst p95 0.42 s, max 0.63 s); the same check RED with
+  a 1.1 s sleep planted in `control.main` (p95 1.17 to 1.24 s).
 - **queue-order-is-the-store's.** `pipe queue` sets the order the tick advances mods in, and every view of the
   queue reads it (`pipeline_control.py show` too: slice review 18). Tested by `t_queue`.
 - **counts-and-limits-are-adjustments.** `pipe set`, `add`, `reset` and `limit` write a change at a moment; a run
