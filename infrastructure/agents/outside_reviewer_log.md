@@ -3953,3 +3953,12 @@ Outcome: CLEAN
 - what: Read `selftest_publish_delta.py` whole against `2026-12-01-publish-door-delta/boundary.md`. `boundary_check.py` covers 25 of 25 promises. `selftest_publish_delta.py --mutants` passed all 28 tests and caught 14 of 14 planted faults, including the background-row refresh alarm check. Marked clean at `aba8b4ea245`. `gemini_scan_census.py` reads `RESULT: 0 left of 2237 matched`.
 - landed: main (with this log entry and clean record)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE close-handoff dispatch boundary and list rows (3 files)   Mon Dec  7 06:14:52 PST 2026
+- files: design/specs/2026-12-06-close-handoff/dispatch/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-06-close-handoff.dispatch.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_handoff_record_close_dispatch.py.json
+- result: CLEAN
+- what: Read all three files whole against `list_dispatch.py` and `selftest_handoff_record_close_dispatch.py`. `boundary_check.py` covers 6 of 6 promises. `selftest_handoff_record_close_dispatch.py` (6/6), `selftest_shared_lists.py`, and `tests_name_their_part.py check` (0 refused) all passed. All six declared inputs exist on disk. Marked all three files clean at `b18b2c80b6e`. `gemini_scan_census.py` reads `RESULT: 0 left of 2240 matched`.
+- landed: main (with this log entry and clean records)
+- machine: nothing
