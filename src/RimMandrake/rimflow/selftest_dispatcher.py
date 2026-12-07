@@ -3284,6 +3284,11 @@ def test_retired_seat_dead_since_raises_nothing():
 def test_review_e_incident_gates_and_torn_denied():
     """Review E #2/#3: a torn told.jsonl does not consume a refusal; an incident doorbell waits on the ring gate."""
     saved = {k: getattr(D.IN, k) for k in ("read_rows", "write_snapshot", "append", "step")}
+    import ops_escalate as OE
+    # incident_execute reads escalations.jsonl through ops_escalate; the live file made this test red whenever a real
+    # escalation row was pending (measured 2026-12-07: "no role 'Operations' in the schedule"), so it reads none here
+    esc = patch.object(OE, "read_rows", lambda: [])
+    esc.start()
     try:
         D.IN.write_snapshot = lambda snap: None
         D.IN.append = lambda rows: None
@@ -3324,30 +3329,44 @@ def test_review_e_incident_gates_and_torn_denied():
             check(asked == ["ring"] and inc and inc[0].get("ring_hold") == want,
                   "E3: incident_step asks the ring gate (go=%s): %r %r" % (go, asked, inc))
     finally:
+        esc.stop()
         for k, v in saved.items():
             setattr(D.IN, k, v)
 
 
+
+def test_only_rejects_helper():
+    result = subprocess.run([sys.executable, __file__, "--only", "fresh"],
+                            capture_output=True, text=True, timeout=30)
+    check(result.returncode != 0 and "no such test: fresh" in result.stderr,
+          "--only refuses a helper name (exit %s, stderr %r)" % (result.returncode, result.stderr))
+
+
+TESTS = (
+    test_conductor_log_guard_blocks_real_path, test_parse_peek, test_wake_and_owner, test_blind_pause_roles_caps, test_verify_retry, test_same_second_handoff,
+    test_no_handoff_rering_and_escalation, test_new_ticket_skips_the_backoff, test_alarm_delivery_and_lock, test_answered_ring_is_not_no_handoff, test_dead_recover,
+    test_never_adopt_or_resume_a_stranger, test_review_fixes, test_ts_skip_journalled_once, test_doorbell, test_end_to_end, test_dry_run, test_alarm_rate, test_review_s, test_publish_young_lock_is_traffic, test_seat_rule, test_ringed_next_withholds_nothing,
+    test_role_reading, test_role_gates, test_role_economy_and_alarms,
+    test_role_real_schedule_caps, test_schedule_keeps_no_unread_helper_keys, test_role_execute_and_dry, test_review_q,
+    test_review_r, test_account_pick_rule, test_account_pick_dispatch,
+    test_role_weekday_slots, test_role_pre_launch_max_s,
+    test_role_zero_daily_cap,
+    test_role_review_night_r3,
+    test_role_read_ledger, test_role_real_schedule_triggers, test_review_t,
+    test_account_hold_dispatch, test_review_u_notes,
+    test_review_u_lent_unmeasured, test_review_u_group4, test_review_v, test_review_w_alarm_rearm, test_slot_run_covers_open_alarms, test_review_x_alarm_flap,
+    test_golive_b1_busy_until_ended, test_golive_b2_blind_fixed_outcomes,
+    test_golive_b3_wave1_config, test_golive_trial_set_from_schedule, test_golive_m4_disabled_parent_holds,
+    test_golive_m5_malformed_obs, test_golive_m8_ring_withdraw_and_pause,
+    test_golive_m6_weekday_slot_keys, test_long_helper_alarm, test_unring_gives_back_a_backoff_and_bad_roles_are_skipped, test_golive_m7_dst_yesterday, test_review_night_n1,
+    test_schedule_names_no_retired_seat, test_retired_seat_dead_since_raises_nothing,
+    test_review_e_incident_gates_and_torn_denied, test_only_rejects_helper,
+)
+
+
 def main():
     strict_roles()
-    for t in (test_conductor_log_guard_blocks_real_path, test_parse_peek, test_wake_and_owner, test_blind_pause_roles_caps, test_verify_retry, test_same_second_handoff,
-              test_no_handoff_rering_and_escalation, test_new_ticket_skips_the_backoff, test_alarm_delivery_and_lock, test_answered_ring_is_not_no_handoff, test_dead_recover,
-              test_never_adopt_or_resume_a_stranger, test_review_fixes, test_ts_skip_journalled_once, test_doorbell, test_end_to_end, test_dry_run, test_alarm_rate, test_review_s, test_publish_young_lock_is_traffic, test_seat_rule, test_ringed_next_withholds_nothing,
-              test_role_reading, test_role_gates, test_role_economy_and_alarms,
-              test_role_real_schedule_caps, test_schedule_keeps_no_unread_helper_keys, test_role_execute_and_dry, test_review_q,
-              test_review_r, test_account_pick_rule, test_account_pick_dispatch,
-              test_role_weekday_slots, test_role_pre_launch_max_s,
-              test_role_zero_daily_cap,
-              test_role_review_night_r3,
-              test_role_read_ledger, test_role_real_schedule_triggers, test_review_t,
-              test_account_hold_dispatch, test_review_u_notes,
-              test_review_u_lent_unmeasured, test_review_u_group4, test_review_v, test_review_w_alarm_rearm, test_slot_run_covers_open_alarms, test_review_x_alarm_flap,
-              test_golive_b1_busy_until_ended, test_golive_b2_blind_fixed_outcomes,
-              test_golive_b3_wave1_config, test_golive_trial_set_from_schedule, test_golive_m4_disabled_parent_holds,
-              test_golive_m5_malformed_obs, test_golive_m8_ring_withdraw_and_pause,
-              test_golive_m6_weekday_slot_keys, test_long_helper_alarm, test_unring_gives_back_a_backoff_and_bad_roles_are_skipped, test_golive_m7_dst_yesterday, test_review_night_n1,
-              test_schedule_names_no_retired_seat, test_retired_seat_dead_since_raises_nothing,
-              test_review_e_incident_gates_and_torn_denied):
+    for t in TESTS:
         if ONLY and t.__name__ not in ONLY:
             continue
         try:
@@ -3369,7 +3388,7 @@ ONLY = set()
 if __name__ == "__main__":
     if "--only" in sys.argv:    # --only a,b: run just those tests (a blind checker runs a guard alone)
         ONLY = set(sys.argv[sys.argv.index("--only") + 1].split(","))
-        unknown = sorted(n for n in ONLY if not callable(globals().get(n)))
+        unknown = sorted(ONLY - {test.__name__ for test in TESTS})
         if unknown:                 # a misspelt name would otherwise run nothing and report 0 failures
             sys.exit("--only: no such test: %s" % ", ".join(unknown))
     sys.exit(main())
