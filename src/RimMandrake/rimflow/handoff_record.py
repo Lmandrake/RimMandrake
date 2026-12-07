@@ -744,7 +744,7 @@ def replay(path, since=None, until=None, M=None, table=None):
         if kind == "work bundle refused the ticket":     # the lane's copy of the bundle's own refusal: one writer each
             writer, kind = "work_bundle", "bundle refused or stopped"
         raw = {"writer": writer, "kind": kind, "outcome": OUTCOME_OF[ln["outcome"]],
-               "reason": reason_of(ln), "at": iso(t), "text": ln["first"][:600],
+               "reason": reason_of(ln), "at": iso(t), "text": ln["first"],
                "ticket": item or "none", "evidence": "conductor log %s" % iso(t)}
         if item:
             raw["ticket_state"] = state_at(led[item], t)
@@ -820,7 +820,7 @@ def replay_check(c):
 def _print_rec(r):
     print("%s  %-14s %-28s %-9s %-15s try %s, repeats %s  %s" % (
         r["key"], r["to"], (r["ticket"] if r["ticket"] != "none" else r.get("about") or "")[:28], r["outcome"],
-        r["reason"], r["try"], r["repeats"], (r.get("next_act") or "")[:120]))
+        r["reason"], r["try"], r["repeats"], (r.get("next_act") or "")[:120]))   # cut-ok: one display line; inbox --json prints the whole record
 
 
 def main(argv=None):
