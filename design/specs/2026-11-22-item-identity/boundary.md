@@ -51,3 +51,7 @@ it, three readers (`maturation_now.py`, `rimflow_metrics.py`, `fleet_mods.py`) e
   page.
 - **one-alias-table.** A short name that is not in a mod's own name (`HOSE`, `FW` for FlowWorks) is in `ALIASES` here
   and nowhere else among the readers.
+- **a-repeated-question-is-answered-once.** `named_mod` keeps its answer for the same words, the same mods (in that order)
+  and the same `words_too`, and `mod_tokens` keeps its token table for a folder; both give what the rule gives, and
+  `mod_tokens` hands out a copy. (One Dispatch tick asked `named_mod` 46,000 times and read 830,000 token tables,
+  2026-12-07, RIMMANDRAKE_CUT_IDLE_UPKEEP_CPU_TICKS_RECOMPUTE_UNCHANGED_FACTS.)

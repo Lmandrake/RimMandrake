@@ -4,6 +4,7 @@ Readers ask `item_mod`; none keeps a rule of its own. A run's launch record (`RM
 a reader that has the record reads the record first.
 """
 import re
+from functools import lru_cache
 
 # Short names that are not in the mod's own name. The only table of them.
 ALIASES = {"HOSE": "FlowWorks", "FW": "FlowWorks"}
@@ -12,6 +13,13 @@ ALIASES = {"HOSE": "FlowWorks", "FW": "FlowWorks"}
 def mod_tokens(folder, words_too=True):
     """-> {token: score}: the squashed name scores highest, then initials (3+ letters), 7+ letter words (only when
     words_too) and aliases."""
+    return dict(_tokens(folder, bool(words_too)))
+
+
+@lru_cache(maxsize=4096)
+def _tokens(folder, words_too):
+    """mod_tokens' answer, kept: a pure function of the folder name, read about 830,000 times by one Dispatch tick (item
+    RIMMANDRAKE_CUT_IDLE_UPKEEP_CPU_TICKS_RECOMPUTE_UNCHANGED_FACTS). Never given out: mod_tokens hands a copy."""
     words = re.findall(r"[A-Z][a-z0-9]*|[a-z0-9]+", folder)
     out = {folder.upper().replace("_", ""): 100 + len(folder)}
     ini = "".join(w[0] for w in words).upper()
@@ -28,10 +36,17 @@ def mod_tokens(folder, words_too=True):
 
 def named_mod(words, mods, words_too=True):
     """-> (named, mod): whether the words name any mod, and the one they name best (None on a tie)."""
+    return _named_mod(tuple(words), tuple(mods), bool(words_too))
+
+
+@lru_cache(maxsize=65536)
+def _named_mod(words, mods, words_too):
+    """named_mod's answer, kept for the same words and the same mods: the tick asks the same ticket id (or title) of the
+    same mod list over and over (46,000 asks of one tick, 2026-12-07)."""
     cands = {"".join(words[i:i + n]) for i in range(len(words)) for n in (1, 2, 3) if i + n <= len(words)}
     score = {}
     for f in mods:
-        s = max([v for k, v in mod_tokens(f, words_too).items() if k in cands] or [0])
+        s = max([v for k, v in _tokens(f, words_too).items() if k in cands] or [0])
         if s:
             score[f] = s
     if not score:

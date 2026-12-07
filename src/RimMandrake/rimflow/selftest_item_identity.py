@@ -300,11 +300,84 @@ def t_a_waiting_mod_names_what_it_waits_for():
     return bad
 
 
+def _plain_named_mod(II, words, mods, words_too=True):
+    """The rule as written before 2026-12-07 (no kept answer): the reference that the kept one must equal."""
+    import re
+    def tokens(folder):
+        ws = re.findall(r"[A-Z][a-z0-9]*|[a-z0-9]+", folder)
+        out = {folder.upper().replace("_", ""): 100 + len(folder)}
+        ini = "".join(w[0] for w in ws).upper()
+        if len(ini) >= 3:
+            out.setdefault(ini, len(ini))
+        for w in ws if words_too else ():
+            if len(w) >= 7:
+                out.setdefault(w.upper(), len(w))
+        for a, m in II.ALIASES.items():
+            if m == folder:
+                out.setdefault(a, len(a))
+        return out
+    cands = {"".join(words[i:i + n]) for i in range(len(words)) for n in (1, 2, 3) if i + n <= len(words)}
+    score = {}
+    for f in mods:
+        s = max([v for k, v in tokens(f).items() if k in cands] or [0])
+        if s:
+            score[f] = s
+    if not score:
+        return False, None
+    top = max(score.values())
+    win = [f for f, s in score.items() if s == top]
+    return True, (win[0] if len(win) == 1 else None)
+
+
+def t_a_repeated_question_is_answered_once():
+    """The page's promise of that name: named_mod keeps its answer for the same words and the same mods (46,000 asks of one
+    Dispatch tick, 2026-12-07) and gives what the rule gives: on the cases above, on every id and title of the ledger and
+    with the mods in another order; and mod_tokens hands out a copy, so a caller that edits it changes no later answer."""
+    II = _one()
+    bad = []
+    mods_sets = [MODS, list(reversed(MODS)), MODS[:3], [], ["Alpha", "AlphaBeta", "AlphaBetaGamma"]]
+    words_sets = [[w for w in str(i).upper().split("_") if w] for i, _, _ in CASES]
+    try:
+        import model
+        evs = model.read()
+        seen = {}
+        for e in evs:
+            iid = e.get("id") or e.get("name")
+            if iid and iid not in seen:
+                seen[iid] = str(e.get("title") or "")
+        for iid, title in list(seen.items())[:3000]:
+            words_sets.append([w for w in iid.upper().split("_") if w])
+            if title:
+                import re
+                words_sets.append(re.findall(r"[A-Z0-9]+", title.upper()))
+    except Exception as e:      # noqa: BLE001  the ledger is a bonus: the cases above still decide
+        print("note: the ledger was not read for this test (%s: %s)" % (type(e).__name__, e))
+    n = 0
+    for mods in mods_sets:
+        for words in words_sets:
+            for wt in (True, False):
+                n += 1
+                got = II.named_mod(words, mods, wt)
+                again = II.named_mod(list(words), tuple(mods), wt)
+                want = _plain_named_mod(II, words, mods, wt)
+                if got != want or again != want:
+                    bad.append("%s %s %s: kept %s, the rule %s" % (words, mods[:2], wt, got, want))
+                    if len(bad) > 3:
+                        return bad
+    tok = II.mod_tokens("GimmeSomeSlack")
+    tok["PLANTED"] = 1
+    if "PLANTED" in II.mod_tokens("GimmeSomeSlack") or II.named_mod(["PLANTED"], ["GimmeSomeSlack"]) != (False, None):
+        bad.append("mod_tokens handed out the kept dict: an edit to it changed a later answer")
+    if n < 100:
+        bad.append("only %d asks were compared" % n)
+    return bad
+
+
 def main():
     tests = (t_one_answer, t_id_before_title, t_a_tie_names_none, t_one_alias_table, t_a_run_is_on_its_recorded_stage,
              t_a_run_is_placed_by_its_record_or_its_id_never_its_title,
              t_a_badge_of_a_mod_with_no_live_run_names_the_next_step_and_who_takes_it,
-             t_a_waiting_mod_names_what_it_waits_for)
+             t_a_waiting_mod_names_what_it_waits_for, t_a_repeated_question_is_answered_once)
     fails = 0
     for t in tests:
         bad = t()
