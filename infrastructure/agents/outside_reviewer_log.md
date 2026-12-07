@@ -3820,3 +3820,11 @@ Outcome: CLEAN
 - what: Read both files whole against `2026-11-23-live-kinds-exit-reader/boundary.md` and `2026-11-25-run-peek/boundary.md`. `code_review_status.py check` reads CLEAN on both (27/27 and 11/11 promises covered). `selftest_live_kinds.py` passed (28 tests, 26/26 planted faults caught) and `selftest_run_peek.py` passed (`ALL PASS`). Verified both `handoff_record.shadow_write` calls match their Conductor log text and keep every page promise. Marked both files clean at `aa88958cba6`. `gemini_scan_census.py` reads `RESULT: 0 left of 2230 matched`.
 - landed: main (with this log entry and clean records)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE scene-run-identity boundary and builder.md (2 files)   Mon Dec  7 03:40:49 PST 2026
+- files: design/specs/2026-12-03-scene-run-identity/boundary.md, src/RimMandrake/rimflow/roles/builder.md
+- result: CLEAN
+- what: Read both files whole against `scene.py`, `selftest_scene_identity_ignores_ledger.py`, and covering role tests. `boundary_check.py` covers 8 of 8 promises on `scene-run-identity`, and `selftest_scene_identity_ignores_ledger.py` passed (9/9). `code_review_status.py check` reads CLEAN on `builder.md` across all three covering pages (62/62, 18/18, 10/10). `selftest_offline_model_rule.py`, `selftest_fresh_judge_beside_game.py`, and `selftest_effort_ladder.py` all passed. Added one polish note on `2026-12-03-scene-run-identity/polish.md` for `_pathspec_chunks` dropping exclusions across chunks in flagged `scene.py`. Marked both files clean at `77ed5fbdddd`. `gemini_scan_census.py` reads `RESULT: 0 left of 2230 matched`.
+- landed: main (with this log entry, clean records, and polish note)
+- machine: nothing
