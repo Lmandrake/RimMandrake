@@ -14,5 +14,5 @@ Environment=PYTHONUNBUFFERED=1
 ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/control_snapshot.py push
 Nice=10
 MemoryMax=128M
-# budget: danger=hung snapshot push blocks next timer tick; evidence=measured live ssh push 0.38 s on 2026-12-02 (longest ssh 2.05 s); ends no work: next 1-min tick pushes again
-TimeoutStartSec=45s
+# budget: danger=a push that hangs past the code's own send deadline holds the timer; evidence=longest measured ssh push 29.98 s on 2026-12-04 (SteveDesktop at load 20), so control_snapshot.py SEND_DEADLINE_S is 300 s; this outlives it (300 s + 3 s store read + margin) so a slow send ends as UNMEASURED in the code, not as a failed unit (45 s here killed 18 sends in 6 h on 2026-12-06); ends no work: next 1-min tick pushes again
+TimeoutStartSec=330s

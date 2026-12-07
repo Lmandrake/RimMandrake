@@ -7,6 +7,7 @@ import io
 import json
 import os
 from pathlib import Path
+import re
 import shlex
 import sqlite3
 import subprocess
@@ -1087,6 +1088,14 @@ def t_archmagi_sends_one_whole_copy(tmp):
                         now=t0, reading_path=reading)
         assert rec["verdict"] == "pushed" and rec["rev"] == payload["rev"], rec
         assert seen_cmds and seen_cmds[0][1] == SNAP.SEND_DEADLINE_S and SNAP.SEND_DEADLINE_S == 300
+        # The unit must outlive the code's own send deadline, or systemd kills a slow send first: the unit goes
+        # failed (timers.failed_units) and the send never records UNMEASURED. Seen 18 times in 6 h on 2026-12-06
+        # with TimeoutStartSec=45s under SEND_DEADLINE_S=300.
+        unit = (ROOT / "src/RimMandrake/Utils/systemd/rm-control-snapshot.service").read_text(encoding="utf-8")
+        m_unit = re.search(r"^TimeoutStartSec=(\d+)s?\s*$", unit, re.M)
+        assert m_unit and int(m_unit.group(1)) > SNAP.SEND_DEADLINE_S + S.READ_WAIT_S, (
+            f"rm-control-snapshot.service TimeoutStartSec={m_unit and m_unit.group(1)} must exceed "
+            f"SEND_DEADLINE_S={SNAP.SEND_DEADLINE_S} + READ_WAIT_S={S.READ_WAIT_S}")
         assert dest.is_file() and not [f for f in dest.parent.iterdir() if f.name.startswith(".snapshot.")]
         written = json.loads(dest.read_text(encoding="utf-8"))
         assert written == payload
