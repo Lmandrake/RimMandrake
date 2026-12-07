@@ -2917,9 +2917,9 @@ The project `CLAUDE.md` (41,213 characters on 2026-11-19) is loaded into every s
   - the rule in Simplified Technical English (no sentence over 20 words, active voice, one idea per sentence, the same
     word for the same thing);
   - a pointer to the file that holds its full text.
-- `CLAUDE.md` carries no provenance: no dates, no "by card", no quoted words of the user, no incident stories, no
-  measurements kept for history. The home of the rule holds those (this file, `biome_rulings.md`, `CLAUDE.history.md`, a
-  facts file).
+- No guiding document carries provenance: no dates, no "by card", no quoted words of the user, no ledger, item or
+  commit ids, no incident stories, no measurements kept for history. This holds for `CLAUDE.md`, this file and every
+  other guiding document. Git holds provenance: put it in the commit message.
 - Write no emphatic riddles and no emoji shouting. A warning keeps its force when it states what the wrong move costs.
 - **Superseded:** the 2026-09-23 spring-cleaning ruling for `CLAUDE.md`, "regroup, cut nothing". It no longer binds the
   root `CLAUDE.md`. One part of it still holds: evidence moves to a home and never vanishes (the Crystallize merge gate,
