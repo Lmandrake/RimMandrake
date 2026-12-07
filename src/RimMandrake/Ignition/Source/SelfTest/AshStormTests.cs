@@ -151,6 +151,39 @@ namespace RimMandrake.Ignition.SelfTest
                 }
                 Console.WriteLine($"  ash_storm/sweeping: {cleared} path cells swept clear and revealed");
             });
+            // Which supplies the storm buries (Game/HeatAshSky.cs BuryAt asks IsBurialCandidate for each thing on a cell that
+            // just reached burial depth). Judge look LOOK-Ignition-blind_round-1 (sealed refusal ash_storm): with the rule
+            // planted to bury nothing, this suite passed; selftest_ash_storm_burial_pinned.py plants four faults.
+            t.RunCase("ash_storm/buries_loose_supplies_only", () =>
+            {
+                var k = new RM_AshKernel(W, H); var d = new float[W * H];
+                Dictionary<int, int> buried = Storm(k, d, 1.0, Wind(RM_WindLevels.Gale, 0), 120, on);
+                int cells = 0;
+                foreach (int i in Path())
+                {
+                    TestRunner.AssertTrue(buried.ContainsKey(i), "the storm buries the open path");
+                    bool roofed = Roofed(i % W, i / W);
+                    TestRunner.AssertTrue(RM_AshKernel.IsBurialCandidate(true, true, true, false, false, roofed),
+                        $"a loose stack on the buried path at ({i % W},{i / W}) goes under the ash");
+                    cells++;
+                }
+                // (spawned, item, haulable, destroyOnDrop, reserved, roofed) -> buried?
+                var rows = new (bool, bool, bool, bool, bool, bool, bool, string)[]
+                {
+                    (true,  true,  true,  false, false, false, true,  "a loose stack in the open"),
+                    (true,  true,  true,  false, false, true,  false, "a stack under a roof"),
+                    (true,  true,  true,  false, true,  false, false, "a stack a pawn is carrying off"),
+                    (true,  true,  true,  true,  false, false, false, "a thing that vanishes when dropped"),
+                    (true,  false, false, false, false, false, false, "a pawn, plant or building"),
+                    (true,  false, true,  false, false, false, false, "a haulable thing that is not an item"),
+                    (true,  true,  false, false, false, false, false, "an item nobody can haul"),
+                    (false, true,  true,  false, false, false, false, "an unspawned thing"),
+                };
+                foreach (var r in rows)
+                    TestRunner.AssertEqual(r.Item7, RM_AshKernel.IsBurialCandidate(r.Item1, r.Item2, r.Item3, r.Item4, r.Item5, r.Item6),
+                        $"storm burial of {r.Item8}");
+                Console.WriteLine($"  ash_storm/buries_loose_supplies_only: {cells} buried path cells take their loose stacks; {rows.Length} kinds of thing checked");
+            });
             t.RunCase("ash_storm/off_falls_as_ordinary_ash", () =>
             {
                 var off = new RM_IgnitionSettingsData { AshStormEnabled = false };
