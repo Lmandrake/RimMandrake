@@ -147,7 +147,7 @@
   "T_LINT": {
    "stage": "2",
    "file": "src/RimMandrake/Utils/lint_explosiveknockback_defs.py",
-   "observes": "defs and patches against the C#: every RM_KnockbackExtension field and range, the damage-def patches, the flyer def, reset-to-defaults inside sliders, kernel Verse-free",
+   "observes": "defs and patches against the C#: every RM_KnockbackExtension field and range, the damage-def patches with their shipped forces pinned (Bomb 1.0, Flame 0.5, the harmless kinds 0) and the other-mods default pinned at 100 percent, the flyer def, reset-to-defaults inside sliders, kernel Verse-free",
    "reads": [
     "src/RimMandrake/ExplosiveKnockback/Patches/RM_Knockback_DamageDefs.xml",
     "src/RimMandrake/ExplosiveKnockback/Defs/ThingDefs/RM_PawnFlyer_Knockback.xml",
@@ -185,9 +185,10 @@
   "T_LINT_PLANTED": {
    "stage": "2",
    "file": "src/RimMandrake/Utils/selftest_explosiveknockback_lint.py",
-   "observes": "the lint goes red on 20 planted defects and stays clean on the real mod",
+   "observes": "the lint goes red on 22 planted defects (Bomb below full strength and the other-mods default below 100 percent among them) and stays clean on the real mod",
    "reads": [
     "src/RimMandrake/ExplosiveKnockback/Patches/RM_Knockback_DamageDefs.xml",
+    "src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackMod.cs",
     "src/RimMandrake/Utils/lint_explosiveknockback_defs.py"
    ],
    "id": "T_LINT_PLANTED",

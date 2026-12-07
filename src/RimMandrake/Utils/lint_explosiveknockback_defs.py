@@ -8,9 +8,11 @@
   ek-flyer    RM_PawnFlyer_Knockback: PawnFlyerBase parent, thingClass PawnFlyer (FlowWorks' pit-landing postfix is on the base class),
               flight duration and speed positive, progress curve rises monotonically from (0,0) to (1,1), stun range lo <= hi
   ek-reset    Reset-to-defaults writes exactly the declared default of every setting, and every default sits inside its slider
-  ek-pins     the non-push forces are pinned (sheet.md: "EMP, smoke, stun, extinguish and toxic gas at 0, fire at half"): this mod's
-              damage-def patch gives Flame 0.5 and EMP, Smoke, Extinguish, ToxGas 0, each exactly once (Stun is harmsHealth false,
-              so the unpatched default never reaches it)
+  ek-pins     the shipped forces are pinned (sheet.md: "Other mods' damaging explosions throw at 100 percent by default; EMP, smoke,
+              stun, extinguish and toxic gas at 0, fire at half"; bar every_harmful_blast_throws: bombs at full strength): this mod's
+              damage-def patch gives Bomb 1.0, Flame 0.5 and EMP, Smoke, Extinguish, ToxGas 0, each exactly once (Stun is harmsHealth
+              false, so the unpatched default never reaches it), and RM_KnockbackMod.cs declares unpatchedHarmfulPercent = 100f
+              (settings-scribed and ek-reset hold its Scribe default and Reset() to that declaration)
   ek-kernel   RM_KnockbackMath.cs is Verse-free (the offline tests compile it alone); the Harmony id equals the About packageId
 
     python3 src/RimMandrake/Utils/lint_explosiveknockback_defs.py [--quiet] [--mod-dir D]
@@ -30,8 +32,11 @@ EXT = "RimMandrake.ExplosiveKnockback.RM_KnockbackExtension"
 FIELDS = {"force", "maxThrowCells", "impactFactor", "creatureMassLimitOverride", "refDamage"}
 VANILLA_DAMAGE = {"Bomb", "Flame", "EMP", "Smoke", "Extinguish", "ToxGas", "Thump"}   # Core, Biotech (ToxGas) and Odyssey (Thump) damage defs this stack patches
 S = "RimMandrakeExplosiveKnockbackSettings"
-# ek-pins: DamageDef -> the force sheet.md pins (blind cycle 2, steward's decision 5)
-PINNED_FORCE = {"Flame": 0.5, "EMP": 0.0, "Smoke": 0.0, "Extinguish": 0.0, "ToxGas": 0.0}
+# ek-pins: DamageDef -> the force sheet.md pins (blind cycle 2, steward's decision 5); Bomb at full strength (bar
+# every_harmful_blast_throws; BombSuper inherits it from its Name="Bomb" parent)
+PINNED_FORCE = {"Bomb": 1.0, "Flame": 0.5, "EMP": 0.0, "Smoke": 0.0, "Extinguish": 0.0, "ToxGas": 0.0}
+# ek-pins: the percent another mod's untuned damaging explosion throws at by default (sheet.md: "at 100 percent by default")
+PINNED_UNPATCHED_PERCENT = 100.0
 
 
 def main(argv):
@@ -117,7 +122,15 @@ def main(argv):
         except ValueError:
             ok = False
         if not ok:
-            E("ek-pins", "DamageDef %s force is %s; sheet.md pins it at %s" % (dd, vals[0], want))
+            E("ek-pins", "DamageDef %s force is %s; the shipped force is pinned at %s" % (dd, vals[0], want))
+    m = re.search(r"public static float unpatchedHarmfulPercent\s*=\s*([^;]+);", rd("Source", "RM_KnockbackMod.cs"))
+    try:
+        unpatched = float(m.group(1).strip().rstrip("fF")) if m else None
+    except ValueError:
+        unpatched = None
+    if unpatched is None or abs(unpatched - PINNED_UNPATCHED_PERCENT) > 1e-9:
+        E("ek-pins", "unpatchedHarmfulPercent defaults to %s; sheet.md pins other mods' damaging explosions at %s percent"
+          % (m.group(1).strip() if m else "nothing (no float declaration in RM_KnockbackMod.cs)", PINNED_UNPATCHED_PERCENT))
 
     # ek-flyer
     root = ET.parse(os.path.join(mod, "Defs", "ThingDefs", "RM_PawnFlyer_Knockback.xml")).getroot()

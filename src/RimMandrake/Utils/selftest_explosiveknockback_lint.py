@@ -17,6 +17,13 @@ PLANTS = [
     ("negative force", P, "<force>1.0</force>", "<force>-1</force>", "ek-ext"),
     ("force far too large", P, "<force>1.0</force>", "<force>50</force>", "ek-ext"),
     ("patch targets a damage def nobody defines", P, 'DamageDef[defName="Smoke"]', 'DamageDef[defName="Smok"]', "ek-ext"),
+    # bar every_harmful_blast_throws: bombs throw at full strength, and another mod's damaging explosion throws by default
+    # (the first <force>1.0</force> in the patch is Bomb's)
+    ("Bomb force below full strength", P, "<force>1.0</force>", "<force>0.5</force>", "ek-pins: DamageDef Bomb"),
+    # the pin reads the declaration; settings-scribed and ek-reset hold the Scribe default and Reset() to it, so a default
+    # moved in all three places is caught here too
+    ("other mods' explosions default below 100 percent", M, "public static float unpatchedHarmfulPercent = 100f;",
+     "public static float unpatchedHarmfulPercent = 0f;", "ek-pins: unpatchedHarmfulPercent"),
     ("flyer thingClass changed", F, "<thingClass>PawnFlyer</thingClass>", "<thingClass>RimWorld.PawnFlyerX</thingClass>", "ek-flyer"),
     ("flyer parent changed", F, 'ParentName="PawnFlyerBase"', 'ParentName="PawnFlyerBasX"', "ek-flyer"),
     ("flyer speed zero", F, "<flightSpeed>12</flightSpeed>", "<flightSpeed>0</flightSpeed>", "ek-flyer"),
