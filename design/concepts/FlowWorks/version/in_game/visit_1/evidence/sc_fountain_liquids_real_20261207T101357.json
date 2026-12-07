@@ -1,0 +1,4900 @@
+{
+  "script": "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_REBUILD_FLOWWORKS_LIVE_PROOFS_TO_READ_THE_MAP.det\\src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py",
+  "started": 1796666616.840765,
+  "mode": "live",
+  "calls": [
+    {
+      "tool": "jawa/destroy_batch",
+      "args": {
+        "rects": "62,62,14,22",
+        "categories": "Building,Plant,Item,Filth"
+      },
+      "result": {
+        "success": true,
+        "message": "Destroyed 32 thing(s) across 308 cell(s).",
+        "cellsExamined": 308,
+        "outOfBounds": 0,
+        "destroyed": 32,
+        "pawnsSkipped": 0,
+        "undestroyableSkipped": 0,
+        "perCategory": {
+          "Plant": 29,
+          "Filth": 3
+        },
+        "samples": [
+          {
+            "x": 62,
+            "z": 78,
+            "def": "Plant_Grass",
+            "category": "Plant"
+          },
+          {
+            "x": 62,
+            "z": 80,
+            "def": "Plant_Bush",
+            "category": "Plant"
+          },
+          {
+            "x": 63,
+            "z": 62,
+            "def": "Filth_RubbleRock",
+            "category": "Filth"
+          },
+          {
+            "x": 63,
+            "z": 64,
+            "def": "Plant_Grass",
+            "category": "Plant"
+          },
+          {
+            "x": 63,
+            "z": 72,
+            "def": "Plant_Dandelion",
+            "category": "Plant"
+          },
+          {
+            "x": 63,
+            "z": 79,
+            "def": "Plant_SaguaroCactus",
+            "category": "Plant"
+          },
+          {
+            "x": 63,
+            "z": 81,
+            "def": "Plant_SaguaroCactus",
+            "category": "Plant"
+          },
+          {
+            "x": 64,
+            "z": 70,
+            "def": "Plant_Bush",
+            "category": "Plant"
+          }
+        ],
+        "readBack": {
+          "ok": true,
+          "tool": "jawa/destroy_batch",
+          "faults": [],
+          "frameOpen": 20698,
+          "frameReply": 20698,
+          "sameFrame": true,
+          "rows": 32,
+          "rowsWrong": 0,
+          "wrong": [],
+          "made": [
+            {
+              "op": "gone",
+              "id": "Plant_Grass7066",
+              "x": 62,
+              "z": 78,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Bush9863",
+              "x": 62,
+              "z": 80,
+              "got": {
+                "def": "Plant_Bush",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12566",
+              "x": 63,
+              "z": 62,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass6348",
+              "x": 63,
+              "z": 64,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Dandelion3407",
+              "x": 63,
+              "z": 72,
+              "got": {
+                "def": "Plant_Dandelion",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_SaguaroCactus7174",
+              "x": 63,
+              "z": 79,
+              "got": {
+                "def": "Plant_SaguaroCactus",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_SaguaroCactus6748",
+              "x": 63,
+              "z": 81,
+              "got": {
+                "def": "Plant_SaguaroCactus",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Bush5479",
+              "x": 64,
+              "z": 70,
+              "got": {
+                "def": "Plant_Bush",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass4096",
+              "x": 65,
+              "z": 67,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass4415",
+              "x": 65,
+              "z": 83,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_PincushionCactus8731",
+              "x": 66,
+              "z": 65,
+              "got": {
+                "def": "Plant_PincushionCactus",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass5366",
+              "x": 66,
+              "z": 67,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass4252",
+              "x": 66,
+              "z": 69,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass4448",
+              "x": 66,
+              "z": 71,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass9523",
+              "x": 66,
+              "z": 83,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass6482",
+              "x": 67,
+              "z": 63,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass5406",
+              "x": 67,
+              "z": 65,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass9123",
+              "x": 67,
+              "z": 66,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_PincushionCactus6768",
+              "x": 67,
+              "z": 80,
+              "got": {
+                "def": "Plant_PincushionCactus",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass4079",
+              "x": 68,
+              "z": 62,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Bush6886",
+              "x": 68,
+              "z": 69,
+              "got": {
+                "def": "Plant_Bush",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass9487",
+              "x": 69,
+              "z": 67,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass6729",
+              "x": 69,
+              "z": 68,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass4828",
+              "x": 69,
+              "z": 80,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass9486",
+              "x": 69,
+              "z": 82,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Dandelion3970",
+              "x": 70,
+              "z": 71,
+              "got": {
+                "def": "Plant_Dandelion",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Dandelion9286",
+              "x": 70,
+              "z": 81,
+              "got": {
+                "def": "Plant_Dandelion",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Dandelion7333",
+              "x": 71,
+              "z": 68,
+              "got": {
+                "def": "Plant_Dandelion",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass3283",
+              "x": 72,
+              "z": 67,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass5733",
+              "x": 72,
+              "z": 83,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12800",
+              "x": 75,
+              "z": 72,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12799",
+              "x": 75,
+              "z": 74,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            }
+          ],
+          "leftBlocking": 0,
+          "leftKept": 0,
+          "left": [],
+          "digest": "708c7123586e5122"
+        },
+        "ticksGame": 2,
+        "operation": {
+          "OperationId": "op_4bf46141ded64eb884582de06288a70c",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 14
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2
+        }
+      }
+    },
+    {
+      "tool": "jawa/set_terrain_batch",
+      "args": {
+        "ops": "Soil:62,62,14,22"
+      },
+      "result": {
+        "success": true,
+        "message": "Applied 1/1 op(s): 255 cell(s) changed, 53 already correct.",
+        "layer": "top",
+        "opsRequested": 1,
+        "opsApplied": 1,
+        "cellsRequested": 308,
+        "cellsChanged": 255,
+        "cellsAlreadyCorrect": 53,
+        "cellsOutOfBounds": 0,
+        "cellsFailedVerify": 0,
+        "refreshed": true,
+        "cellsRefreshed": 255,
+        "errors": [],
+        "samples": [
+          {
+            "x": 62,
+            "z": 62,
+            "before": "Soil",
+            "after": "Soil",
+            "applied": true
+          },
+          {
+            "x": 62,
+            "z": 63,
+            "before": "Soil",
+            "after": "Soil",
+            "applied": true
+          },
+          {
+            "x": 62,
+            "z": 64,
+            "before": "Gravel",
+            "after": "Soil",
+            "applied": true
+          },
+          {
+            "x": 62,
+            "z": 65,
+            "before": "Gravel",
+            "after": "Soil",
+            "applied": true
+          },
+          {
+            "x": 62,
+            "z": 66,
+            "before": "Gravel",
+            "after": "Soil",
+            "applied": true
+          },
+          {
+            "x": 62,
+            "z": 67,
+            "before": "Gravel",
+            "after": "Soil",
+            "applied": true
+          },
+          {
+            "x": 62,
+            "z": 68,
+            "before": "Gravel",
+            "after": "Soil",
+            "applied": true
+          },
+          {
+            "x": 62,
+            "z": 69,
+            "before": "Gravel",
+            "after": "Soil",
+            "applied": true
+          }
+        ],
+        "mapSize": {
+          "x": 250,
+          "z": 250
+        },
+        "readBack": {
+          "ok": true,
+          "tool": "jawa/set_terrain_batch",
+          "faults": [],
+          "frameOpen": 20700,
+          "frameReply": 20700,
+          "sameFrame": true,
+          "rows": 308,
+          "rowsWrong": 0,
+          "wrong": [],
+          "made": [
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 62,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 63,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 64,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 65,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 66,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 67,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 68,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 69,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 70,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 71,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 72,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 73,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 74,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 75,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 76,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 77,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 78,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 79,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 80,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 81,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 82,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 83,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 62,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 63,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 64,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 65,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 66,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 67,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 68,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 69,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 70,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 71,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 72,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 73,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 74,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 75,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 76,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 77,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 78,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 79,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 80,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 81,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 82,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 83,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 62,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 63,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 64,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 65,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 66,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 67,
+              "got": {
+                "terrain": "Soil"
+              }
+            }
+          ],
+          "leftBlocking": 0,
+          "leftKept": 0,
+          "left": [],
+          "digest": "6674f8e867aa3cb7"
+        },
+        "ticksGame": 2,
+        "operation": {
+          "OperationId": "op_9ebe3d703f14410a80c99d0effc8d038",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 15
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2
+        }
+      }
+    },
+    {
+      "tool": "jawa/set_roof_batch",
+      "args": {
+        "ops": "None:62,62,14,22"
+      },
+      "result": {
+        "success": true,
+        "message": "Roofed 0 cell(s) across 1 op(s).",
+        "opsRequested": 1,
+        "cellsChanged": 0,
+        "cellsFailedVerify": 0,
+        "cellsOutOfBounds": 0,
+        "perDef": {},
+        "errors": [],
+        "ticksGame": 2,
+        "operation": {
+          "OperationId": "op_66eb572192304127ae5261f2812f23a6",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 1
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2
+        }
+      }
+    },
+    {
+      "tool": "jawa/weather_set",
+      "args": {
+        "weather": "Clear",
+        "lockWeather": true
+      },
+      "result": {
+        "success": true,
+        "before": "Clear",
+        "after": "Clear",
+        "lockInForce": true,
+        "gamePaused": true,
+        "notes": [
+          "registered a PERMANENT GameCondition_ForceWeather - this is the only durable weather control"
+        ],
+        "ticksGame": 2,
+        "operation": {
+          "OperationId": "op_a4e9e623cce242978f550e065475c9b6",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 2
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2
+        }
+      }
+    },
+    {
+      "tool": "jawa/build_batch",
+      "args": {
+        "ops": "Battery:67,67,0;RM_LiquidTank:65,66;RM_LiquidPump:67,66;RM_Fountain_TieredBowl:70,66;RM_UniversalPipe:66,66;RM_UniversalPipe:67,66;RM_UniversalPipe:68,66;RM_UniversalPipe:69,66",
+        "faction": "player",
+        "wipeExisting": false
+      },
+      "result": {
+        "success": true,
+        "partial": false,
+        "placed": 8,
+        "survived": 8,
+        "lostToLaterOps": 0,
+        "failedCount": 0,
+        "failed": [],
+        "displacedCount": 0,
+        "displaced": [],
+        "placeWorkerWarningsCount": 0,
+        "placeWorkerWarnings": [],
+        "qualityIgnoredForDefs": [],
+        "message": "8 placed.",
+        "note": "Walls create NO roof - roof separately. Run jawa/map_commit after the batch.",
+        "things": [
+          {
+            "def": "Battery",
+            "x": 67,
+            "z": 67,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 100,
+            "maxHitPoints": 100,
+            "destroyed": false
+          },
+          {
+            "def": "RM_LiquidTank",
+            "x": 65,
+            "z": 66,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 220,
+            "maxHitPoints": 220,
+            "destroyed": false
+          },
+          {
+            "def": "RM_LiquidPump",
+            "x": 67,
+            "z": 66,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 120,
+            "maxHitPoints": 120,
+            "destroyed": false
+          },
+          {
+            "def": "RM_Fountain_TieredBowl",
+            "x": 70,
+            "z": 66,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 220,
+            "maxHitPoints": 220,
+            "destroyed": false
+          },
+          {
+            "def": "RM_UniversalPipe",
+            "x": 66,
+            "z": 66,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 100,
+            "maxHitPoints": 100,
+            "destroyed": false
+          },
+          {
+            "def": "RM_UniversalPipe",
+            "x": 67,
+            "z": 66,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 100,
+            "maxHitPoints": 100,
+            "destroyed": false
+          },
+          {
+            "def": "RM_UniversalPipe",
+            "x": 68,
+            "z": 66,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 100,
+            "maxHitPoints": 100,
+            "destroyed": false
+          },
+          {
+            "def": "RM_UniversalPipe",
+            "x": 69,
+            "z": 66,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 100,
+            "maxHitPoints": 100,
+            "destroyed": false
+          }
+        ],
+        "readBack": {
+          "ok": true,
+          "tool": "jawa/build_batch",
+          "faults": [],
+          "frameOpen": 20703,
+          "frameReply": 20703,
+          "sameFrame": true,
+          "rows": 8,
+          "rowsWrong": 0,
+          "wrong": [],
+          "made": [
+            {
+              "op": "thing",
+              "id": "Battery21169",
+              "x": 67,
+              "z": 67,
+              "got": {
+                "cell": "67,67",
+                "def": "Battery",
+                "faction": "PlayerColony",
+                "hp": "100",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_LiquidTank21170",
+              "x": 65,
+              "z": 66,
+              "got": {
+                "cell": "65,66",
+                "def": "RM_LiquidTank",
+                "faction": "PlayerColony",
+                "hp": "220",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_LiquidPump21171",
+              "x": 67,
+              "z": 66,
+              "got": {
+                "cell": "67,66",
+                "def": "RM_LiquidPump",
+                "faction": "PlayerColony",
+                "hp": "120",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_Fountain_TieredBowl21172",
+              "x": 70,
+              "z": 66,
+              "got": {
+                "cell": "70,66",
+                "def": "RM_Fountain_TieredBowl",
+                "faction": "PlayerColony",
+                "hp": "220",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_UniversalPipe21173",
+              "x": 66,
+              "z": 66,
+              "got": {
+                "cell": "66,66",
+                "def": "RM_UniversalPipe",
+                "faction": "PlayerColony",
+                "hp": "100",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_UniversalPipe21174",
+              "x": 67,
+              "z": 66,
+              "got": {
+                "cell": "67,66",
+                "def": "RM_UniversalPipe",
+                "faction": "PlayerColony",
+                "hp": "100",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_UniversalPipe21175",
+              "x": 68,
+              "z": 66,
+              "got": {
+                "cell": "68,66",
+                "def": "RM_UniversalPipe",
+                "faction": "PlayerColony",
+                "hp": "100",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_UniversalPipe21176",
+              "x": 69,
+              "z": 66,
+              "got": {
+                "cell": "69,66",
+                "def": "RM_UniversalPipe",
+                "faction": "PlayerColony",
+                "hp": "100",
+                "rot": "0",
+                "standing": "True"
+              }
+            }
+          ],
+          "leftBlocking": 0,
+          "leftKept": 0,
+          "left": [],
+          "digest": "c16c99fd68125e98"
+        },
+        "ticksGame": 2,
+        "operation": {
+          "OperationId": "op_0ff8200d0b8c48b89775c453aaaf8348",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 5
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2
+        }
+      }
+    },
+    {
+      "tool": "jawa/list_things",
+      "args": {
+        "defName": "Battery",
+        "rect": "67,67,1,1"
+      },
+      "result": {
+        "success": true,
+        "things": [
+          {
+            "id": "Battery21169",
+            "def": "Battery",
+            "label": "Battery",
+            "x": 67,
+            "z": 67,
+            "spawned": true,
+            "rot": 0,
+            "stackCount": 1,
+            "hitPoints": 100,
+            "maxHitPoints": 100,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals"
+          }
+        ],
+        "scanned": 15081,
+        "countReturned": 1,
+        "countMatched": 1,
+        "isCompleteList": true,
+        "truncated": 0,
+        "pawnsSkipped": 3,
+        "perDef": {
+          "Battery": 1
+        },
+        "ticksGame": 4,
+        "message": "1 of 1 matching thing(s) returned, 15081 examined.",
+        "operation": {
+          "OperationId": "op_37b332a0cc1641148ff2f8ca451ef6d4",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 12
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 4
+        }
+      }
+    },
+    {
+      "tool": "jawa/battery_set",
+      "args": {
+        "thing": "Battery21169",
+        "mode": "setPct",
+        "value": 1.0
+      },
+      "result": {
+        "success": true,
+        "thing": "Battery",
+        "mode": "setPct",
+        "storedEnergyBefore": 0.0,
+        "storedEnergyAfter": 600.0,
+        "storedEnergyMax": 600.0,
+        "storedEnergyPctAfter": 1.0,
+        "ticksGame": 4,
+        "operation": {
+          "OperationId": "op_1c00a392f3c94046a36f1d5916347e6b",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 4
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 4
+        }
+      }
+    },
+    {
+      "tool": "jawa/static_call",
+      "args": [
+        "RimMandrake.FlowWorks.RM_NorthstarProofs",
+        "ProofTank",
+        "65,66;Store;RM_Liquid_FreshWater;60000"
+      ],
+      "result": {
+        "success": true,
+        "method": "System.String ProofTank(System.String)",
+        "result": "TANK mode=Store effective=Store liquid=RM_Liquid_FreshWater units=60000",
+        "thingArgs": [],
+        "ticksGame": 4,
+        "operation": {
+          "OperationId": "op_c9508657897244ec9423bf5a484a5a91",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 4
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 4
+        }
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,66",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,66",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 4
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,66",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,66",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 14
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,66",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,66",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 24
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,66",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,66",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 34
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,66",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,66",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 44
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,66",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,66",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 54
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,66",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,66",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 64
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,66",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,66",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 74
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,66",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,66",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 84
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,66",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,66",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 94
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,66",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,66",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 104
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,66",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,66",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 114
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,66",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,66",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 124
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,66",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,66",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 134
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,66",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,66",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 144
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,66",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,66",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 154
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,66",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,66",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 164
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,66",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,66",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 174
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,66",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,66",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 184
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,66",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,66",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 194
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,66",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,66",
+        "powered": true,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 204
+      }
+    },
+    {
+      "tool": "jawa/build_batch",
+      "args": {
+        "ops": "Battery:67,73,0;RM_LiquidTank:65,72;RM_LiquidPump:67,72;RM_Fountain_TieredBowl:70,72;RM_UniversalPipe:66,72;RM_UniversalPipe:67,72;RM_UniversalPipe:68,72;RM_UniversalPipe:69,72",
+        "faction": "player",
+        "wipeExisting": false
+      },
+      "result": {
+        "success": true,
+        "partial": false,
+        "placed": 8,
+        "survived": 8,
+        "lostToLaterOps": 0,
+        "failedCount": 0,
+        "failed": [],
+        "displacedCount": 0,
+        "displaced": [],
+        "placeWorkerWarningsCount": 0,
+        "placeWorkerWarnings": [],
+        "qualityIgnoredForDefs": [],
+        "message": "8 placed.",
+        "note": "Walls create NO roof - roof separately. Run jawa/map_commit after the batch.",
+        "things": [
+          {
+            "def": "Battery",
+            "x": 67,
+            "z": 73,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 100,
+            "maxHitPoints": 100,
+            "destroyed": false
+          },
+          {
+            "def": "RM_LiquidTank",
+            "x": 65,
+            "z": 72,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 220,
+            "maxHitPoints": 220,
+            "destroyed": false
+          },
+          {
+            "def": "RM_LiquidPump",
+            "x": 67,
+            "z": 72,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 120,
+            "maxHitPoints": 120,
+            "destroyed": false
+          },
+          {
+            "def": "RM_Fountain_TieredBowl",
+            "x": 70,
+            "z": 72,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 220,
+            "maxHitPoints": 220,
+            "destroyed": false
+          },
+          {
+            "def": "RM_UniversalPipe",
+            "x": 66,
+            "z": 72,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 100,
+            "maxHitPoints": 100,
+            "destroyed": false
+          },
+          {
+            "def": "RM_UniversalPipe",
+            "x": 67,
+            "z": 72,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 100,
+            "maxHitPoints": 100,
+            "destroyed": false
+          },
+          {
+            "def": "RM_UniversalPipe",
+            "x": 68,
+            "z": 72,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 100,
+            "maxHitPoints": 100,
+            "destroyed": false
+          },
+          {
+            "def": "RM_UniversalPipe",
+            "x": 69,
+            "z": 72,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 100,
+            "maxHitPoints": 100,
+            "destroyed": false
+          }
+        ],
+        "readBack": {
+          "ok": true,
+          "tool": "jawa/build_batch",
+          "faults": [],
+          "frameOpen": 20935,
+          "frameReply": 20935,
+          "sameFrame": true,
+          "rows": 8,
+          "rowsWrong": 0,
+          "wrong": [],
+          "made": [
+            {
+              "op": "thing",
+              "id": "Battery21177",
+              "x": 67,
+              "z": 73,
+              "got": {
+                "cell": "67,73",
+                "def": "Battery",
+                "faction": "PlayerColony",
+                "hp": "100",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_LiquidTank21178",
+              "x": 65,
+              "z": 72,
+              "got": {
+                "cell": "65,72",
+                "def": "RM_LiquidTank",
+                "faction": "PlayerColony",
+                "hp": "220",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_LiquidPump21179",
+              "x": 67,
+              "z": 72,
+              "got": {
+                "cell": "67,72",
+                "def": "RM_LiquidPump",
+                "faction": "PlayerColony",
+                "hp": "120",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_Fountain_TieredBowl21180",
+              "x": 70,
+              "z": 72,
+              "got": {
+                "cell": "70,72",
+                "def": "RM_Fountain_TieredBowl",
+                "faction": "PlayerColony",
+                "hp": "220",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_UniversalPipe21181",
+              "x": 66,
+              "z": 72,
+              "got": {
+                "cell": "66,72",
+                "def": "RM_UniversalPipe",
+                "faction": "PlayerColony",
+                "hp": "100",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_UniversalPipe21182",
+              "x": 67,
+              "z": 72,
+              "got": {
+                "cell": "67,72",
+                "def": "RM_UniversalPipe",
+                "faction": "PlayerColony",
+                "hp": "100",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_UniversalPipe21183",
+              "x": 68,
+              "z": 72,
+              "got": {
+                "cell": "68,72",
+                "def": "RM_UniversalPipe",
+                "faction": "PlayerColony",
+                "hp": "100",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_UniversalPipe21184",
+              "x": 69,
+              "z": 72,
+              "got": {
+                "cell": "69,72",
+                "def": "RM_UniversalPipe",
+                "faction": "PlayerColony",
+                "hp": "100",
+                "rot": "0",
+                "standing": "True"
+              }
+            }
+          ],
+          "leftBlocking": 0,
+          "leftKept": 0,
+          "left": [],
+          "digest": "53fda83a9c7829c8"
+        },
+        "ticksGame": 204,
+        "operation": {
+          "OperationId": "op_58196aecae2945cb9d7baafd61bb3d67",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 7
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 204
+        }
+      }
+    },
+    {
+      "tool": "jawa/list_things",
+      "args": {
+        "defName": "Battery",
+        "rect": "67,73,1,1"
+      },
+      "result": {
+        "success": true,
+        "things": [
+          {
+            "id": "Battery21177",
+            "def": "Battery",
+            "label": "Battery",
+            "x": 67,
+            "z": 73,
+            "spawned": true,
+            "rot": 0,
+            "stackCount": 1,
+            "hitPoints": 100,
+            "maxHitPoints": 100,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals"
+          }
+        ],
+        "scanned": 15089,
+        "countReturned": 1,
+        "countMatched": 1,
+        "isCompleteList": true,
+        "truncated": 0,
+        "pawnsSkipped": 3,
+        "perDef": {
+          "Battery": 1
+        },
+        "ticksGame": 206,
+        "message": "1 of 1 matching thing(s) returned, 15089 examined.",
+        "operation": {
+          "OperationId": "op_290ddcae7246444781a68ca32253f291",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 13
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 206
+        }
+      }
+    },
+    {
+      "tool": "jawa/battery_set",
+      "args": {
+        "thing": "Battery21177",
+        "mode": "setPct",
+        "value": 1.0
+      },
+      "result": {
+        "success": true,
+        "thing": "Battery",
+        "mode": "setPct",
+        "storedEnergyBefore": 0.0,
+        "storedEnergyAfter": 600.0,
+        "storedEnergyMax": 600.0,
+        "storedEnergyPctAfter": 1.0,
+        "ticksGame": 206,
+        "operation": {
+          "OperationId": "op_ae76b6782c9e402b90b60c934c432dd6",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 5
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 206
+        }
+      }
+    },
+    {
+      "tool": "jawa/static_call",
+      "args": [
+        "RimMandrake.FlowWorks.RM_NorthstarProofs",
+        "ProofTank",
+        "65,72;Store;RM_Liquid_FreshWater;60000"
+      ],
+      "result": {
+        "success": true,
+        "method": "System.String ProofTank(System.String)",
+        "result": "TANK mode=Store effective=Store liquid=RM_Liquid_FreshWater units=60000",
+        "thingArgs": [],
+        "ticksGame": 206,
+        "operation": {
+          "OperationId": "op_d2856c0f3b8b4a81ac036184814a1cb5",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 3
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 206
+        }
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,72",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,72",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 206
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,72",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,72",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 216
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,72",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,72",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 226
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,72",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,72",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 236
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,72",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,72",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 246
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,72",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,72",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 256
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,72",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,72",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 266
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,72",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,72",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 276
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,72",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,72",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 286
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,72",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,72",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 296
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,72",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,72",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 306
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,72",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,72",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 316
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,72",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,72",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 326
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,72",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,72",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 336
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,72",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,72",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 346
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,72",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,72",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 356
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,72",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,72",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 366
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,72",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,72",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 376
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,72",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,72",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 386
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,72",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,72",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 396
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,72",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,72",
+        "powered": true,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 406
+      }
+    },
+    {
+      "tool": "jawa/build_batch",
+      "args": {
+        "ops": "Battery:67,79,0;RM_LiquidTank:65,78;RM_LiquidPump:67,78;RM_Fountain_TieredBowl:70,78;RM_UniversalPipe:66,78;RM_UniversalPipe:67,78;RM_UniversalPipe:68,78;RM_UniversalPipe:69,78",
+        "faction": "player",
+        "wipeExisting": false
+      },
+      "result": {
+        "success": true,
+        "partial": false,
+        "placed": 8,
+        "survived": 8,
+        "lostToLaterOps": 0,
+        "failedCount": 0,
+        "failed": [],
+        "displacedCount": 0,
+        "displaced": [],
+        "placeWorkerWarningsCount": 0,
+        "placeWorkerWarnings": [],
+        "qualityIgnoredForDefs": [],
+        "message": "8 placed.",
+        "note": "Walls create NO roof - roof separately. Run jawa/map_commit after the batch.",
+        "things": [
+          {
+            "def": "Battery",
+            "x": 67,
+            "z": 79,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 100,
+            "maxHitPoints": 100,
+            "destroyed": false
+          },
+          {
+            "def": "RM_LiquidTank",
+            "x": 65,
+            "z": 78,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 220,
+            "maxHitPoints": 220,
+            "destroyed": false
+          },
+          {
+            "def": "RM_LiquidPump",
+            "x": 67,
+            "z": 78,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 120,
+            "maxHitPoints": 120,
+            "destroyed": false
+          },
+          {
+            "def": "RM_Fountain_TieredBowl",
+            "x": 70,
+            "z": 78,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 220,
+            "maxHitPoints": 220,
+            "destroyed": false
+          },
+          {
+            "def": "RM_UniversalPipe",
+            "x": 66,
+            "z": 78,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 100,
+            "maxHitPoints": 100,
+            "destroyed": false
+          },
+          {
+            "def": "RM_UniversalPipe",
+            "x": 67,
+            "z": 78,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 100,
+            "maxHitPoints": 100,
+            "destroyed": false
+          },
+          {
+            "def": "RM_UniversalPipe",
+            "x": 68,
+            "z": 78,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 100,
+            "maxHitPoints": 100,
+            "destroyed": false
+          },
+          {
+            "def": "RM_UniversalPipe",
+            "x": 69,
+            "z": 78,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 100,
+            "maxHitPoints": 100,
+            "destroyed": false
+          }
+        ],
+        "readBack": {
+          "ok": true,
+          "tool": "jawa/build_batch",
+          "faults": [],
+          "frameOpen": 21158,
+          "frameReply": 21158,
+          "sameFrame": true,
+          "rows": 8,
+          "rowsWrong": 0,
+          "wrong": [],
+          "made": [
+            {
+              "op": "thing",
+              "id": "Battery21186",
+              "x": 67,
+              "z": 79,
+              "got": {
+                "cell": "67,79",
+                "def": "Battery",
+                "faction": "PlayerColony",
+                "hp": "100",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_LiquidTank21187",
+              "x": 65,
+              "z": 78,
+              "got": {
+                "cell": "65,78",
+                "def": "RM_LiquidTank",
+                "faction": "PlayerColony",
+                "hp": "220",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_LiquidPump21188",
+              "x": 67,
+              "z": 78,
+              "got": {
+                "cell": "67,78",
+                "def": "RM_LiquidPump",
+                "faction": "PlayerColony",
+                "hp": "120",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_Fountain_TieredBowl21189",
+              "x": 70,
+              "z": 78,
+              "got": {
+                "cell": "70,78",
+                "def": "RM_Fountain_TieredBowl",
+                "faction": "PlayerColony",
+                "hp": "220",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_UniversalPipe21190",
+              "x": 66,
+              "z": 78,
+              "got": {
+                "cell": "66,78",
+                "def": "RM_UniversalPipe",
+                "faction": "PlayerColony",
+                "hp": "100",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_UniversalPipe21191",
+              "x": 67,
+              "z": 78,
+              "got": {
+                "cell": "67,78",
+                "def": "RM_UniversalPipe",
+                "faction": "PlayerColony",
+                "hp": "100",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_UniversalPipe21192",
+              "x": 68,
+              "z": 78,
+              "got": {
+                "cell": "68,78",
+                "def": "RM_UniversalPipe",
+                "faction": "PlayerColony",
+                "hp": "100",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_UniversalPipe21193",
+              "x": 69,
+              "z": 78,
+              "got": {
+                "cell": "69,78",
+                "def": "RM_UniversalPipe",
+                "faction": "PlayerColony",
+                "hp": "100",
+                "rot": "0",
+                "standing": "True"
+              }
+            }
+          ],
+          "leftBlocking": 0,
+          "leftKept": 0,
+          "left": [],
+          "digest": "511bb1c47d94a654"
+        },
+        "ticksGame": 406,
+        "operation": {
+          "OperationId": "op_e5dc39a634344900a4fccc42ade49c94",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 8
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 406
+        }
+      }
+    },
+    {
+      "tool": "jawa/list_things",
+      "args": {
+        "defName": "Battery",
+        "rect": "67,79,1,1"
+      },
+      "result": {
+        "success": true,
+        "things": [
+          {
+            "id": "Battery21186",
+            "def": "Battery",
+            "label": "Battery",
+            "x": 67,
+            "z": 79,
+            "spawned": true,
+            "rot": 0,
+            "stackCount": 1,
+            "hitPoints": 100,
+            "maxHitPoints": 100,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals"
+          }
+        ],
+        "scanned": 15097,
+        "countReturned": 1,
+        "countMatched": 1,
+        "isCompleteList": true,
+        "truncated": 0,
+        "pawnsSkipped": 3,
+        "perDef": {
+          "Battery": 1
+        },
+        "ticksGame": 408,
+        "message": "1 of 1 matching thing(s) returned, 15097 examined.",
+        "operation": {
+          "OperationId": "op_2775d79ec8bf40008688350b8a95dd57",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 15
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 408
+        }
+      }
+    },
+    {
+      "tool": "jawa/battery_set",
+      "args": {
+        "thing": "Battery21186",
+        "mode": "setPct",
+        "value": 1.0
+      },
+      "result": {
+        "success": true,
+        "thing": "Battery",
+        "mode": "setPct",
+        "storedEnergyBefore": 0.0,
+        "storedEnergyAfter": 600.0,
+        "storedEnergyMax": 600.0,
+        "storedEnergyPctAfter": 1.0,
+        "ticksGame": 408,
+        "operation": {
+          "OperationId": "op_48006f525f2d4112a069efbc812913c6",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 5
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 408
+        }
+      }
+    },
+    {
+      "tool": "jawa/static_call",
+      "args": [
+        "RimMandrake.FlowWorks.RM_NorthstarProofs",
+        "ProofTank",
+        "65,78;Store;RM_Liquid_Chemfuel;60000"
+      ],
+      "result": {
+        "success": true,
+        "method": "System.String ProofTank(System.String)",
+        "result": "TANK mode=Store effective=Store liquid=RM_Liquid_Chemfuel units=60000",
+        "thingArgs": [],
+        "ticksGame": 408,
+        "operation": {
+          "OperationId": "op_e87b86f8d1354586ac7d1a5342060a3b",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 3
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 408
+        }
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,78",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,78",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 408
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,78",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,78",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 418
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,78",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,78",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 428
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,78",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,78",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 438
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,78",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,78",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 448
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,78",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,78",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 458
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,78",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,78",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 468
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,78",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,78",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 478
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,78",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,78",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 488
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,78",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,78",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 498
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,78",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,78",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 508
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,78",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,78",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 518
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,78",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,78",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 528
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,78",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,78",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 538
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,78",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,78",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 548
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,78",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,78",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 558
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,78",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,78",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 568
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,78",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,78",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 578
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,78",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,78",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 588
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,78",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,78",
+        "powered": false,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 598
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "pump:67,78",
+      "result": {
+        "success": true,
+        "cmd": "pump:67,78",
+        "powered": true,
+        "pourMode": false,
+        "lastMovedUnits": 0,
+        "lastMovedTick": -1,
+        "moved": 0,
+        "tick": 608
+      }
+    },
+    {
+      "tool": "jawa/static_call",
+      "args": [
+        "RimMandrake.FlowWorks.Machinery.Building_RM_Fountain",
+        "ProofFountainLiquids",
+        "70,78;choose=RM_Liquid_Chemfuel"
+      ],
+      "result": {
+        "success": true,
+        "method": "System.String ProofFountainLiquids(System.String)",
+        "result": "FOUNTAINLIQUIDS liquid=- kind=WaterArc mode=Dry supply=0 ambient=14.1 freezeC=0 ribbon=1 head=0",
+        "thingArgs": [],
+        "ticksGame": 608,
+        "operation": {
+          "OperationId": "op_1dde3cb337c44802b58776ef6b8faec1",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 7
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 608
+        }
+      }
+    },
+    {
+      "tool": "jawa/static_call",
+      "args": [
+        "RimMandrake.FlowWorks.RM_NorthstarProofs",
+        "ProofTank",
+        "65,66;Store;RM_Liquid_FreshWater;60000"
+      ],
+      "result": {
+        "success": true,
+        "method": "System.String ProofTank(System.String)",
+        "result": "TANK mode=Store effective=Store liquid=RM_Liquid_FreshWater units=60000",
+        "thingArgs": [],
+        "ticksGame": 908,
+        "operation": {
+          "OperationId": "op_46fa9cdea311461e8593e9b717cfd1f5",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 3
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 908
+        }
+      }
+    },
+    {
+      "tool": "jawa/static_call",
+      "args": [
+        "RimMandrake.FlowWorks.Machinery.Building_RM_Fountain",
+        "ProofFountainLiquids",
+        "70,66;choose=RM_Liquid_FreshWater"
+      ],
+      "result": {
+        "success": true,
+        "method": "System.String ProofFountainLiquids(System.String)",
+        "result": "FOUNTAINLIQUIDS liquid=RM_Liquid_FreshWater kind=WaterArc mode=AnimatedMotion supply=1 ambient=14.2 freezeC=0 ribbon=1 head=0.34",
+        "thingArgs": [],
+        "ticksGame": 908,
+        "operation": {
+          "OperationId": "op_ac6dcc7599484cfd9e3419c03eb16fae",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 4
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 908
+        }
+      }
+    },
+    {
+      "tool": "jawa/static_call",
+      "args": [
+        "RimMandrake.FlowWorks.Machinery.Building_RM_Fountain",
+        "ProofFountainLiquids",
+        "70,66"
+      ],
+      "result": {
+        "success": true,
+        "method": "System.String ProofFountainLiquids(System.String)",
+        "result": "FOUNTAINLIQUIDS liquid=RM_Liquid_FreshWater kind=WaterArc mode=AnimatedMotion supply=1 ambient=14.3 freezeC=0 ribbon=1 head=0.34",
+        "thingArgs": [],
+        "ticksGame": 1508,
+        "operation": {
+          "OperationId": "op_bfc370194f444e2984565713b1b0f9df",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 5
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 1508
+        }
+      }
+    },
+    {
+      "tool": "jawa/static_call",
+      "args": [
+        "RimMandrake.FlowWorks.RM_NorthstarProofs",
+        "ProofTank",
+        "65,66;Store;RM_Liquid_Chemfuel;60000"
+      ],
+      "result": {
+        "success": true,
+        "method": "System.String ProofTank(System.String)",
+        "result": "TANK mode=Store effective=Store liquid=RM_Liquid_Chemfuel units=60000",
+        "thingArgs": [],
+        "ticksGame": 1508,
+        "operation": {
+          "OperationId": "op_2fe54d74235641e296ecc664bed5a8ab",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 1
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 1508
+        }
+      }
+    },
+    {
+      "tool": "jawa/static_call",
+      "args": [
+        "RimMandrake.FlowWorks.Machinery.Building_RM_Fountain",
+        "ProofFountainLiquids",
+        "70,66;choose=RM_Liquid_Chemfuel"
+      ],
+      "result": {
+        "success": true,
+        "method": "System.String ProofFountainLiquids(System.String)",
+        "result": "FOUNTAINLIQUIDS liquid=RM_Liquid_FreshWater kind=WaterArc mode=AnimatedMotion supply=1 ambient=14.3 freezeC=0 ribbon=1 head=0.34",
+        "thingArgs": [],
+        "ticksGame": 1508,
+        "operation": {
+          "OperationId": "op_3dadf565c5194a7bae313879bda475bb",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 6
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 1508
+        }
+      }
+    },
+    {
+      "tool": "jawa/static_call",
+      "args": [
+        "RimMandrake.FlowWorks.Machinery.Building_RM_Fountain",
+        "ProofFountainLiquids",
+        "70,66"
+      ],
+      "result": {
+        "success": true,
+        "method": "System.String ProofFountainLiquids(System.String)",
+        "result": "FOUNTAINLIQUIDS liquid=RM_Liquid_Chemfuel kind=ChemfuelFineSpray mode=AnimatedMotion supply=1 ambient=14.6 freezeC=-40 ribbon=0.67 head=0.34",
+        "thingArgs": [],
+        "ticksGame": 2108,
+        "operation": {
+          "OperationId": "op_e91d8aa6a6654a5cb3c33dcee4e8844d",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 2
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2108
+        }
+      }
+    },
+    {
+      "tool": "jawa/static_call",
+      "args": [
+        "RimMandrake.FlowWorks.RM_NorthstarProofs",
+        "ProofTank",
+        "65,66;Store;RM_Liquid_SlimeGreen;60000"
+      ],
+      "result": {
+        "success": true,
+        "method": "System.String ProofTank(System.String)",
+        "result": "TANK mode=Store effective=Store liquid=RM_Liquid_SlimeGreen units=60000",
+        "thingArgs": [],
+        "ticksGame": 2108,
+        "operation": {
+          "OperationId": "op_5f4e52ff26e346808ff9cd9f49cd5f8a",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 6
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2108
+        }
+      }
+    },
+    {
+      "tool": "jawa/static_call",
+      "args": [
+        "RimMandrake.FlowWorks.Machinery.Building_RM_Fountain",
+        "ProofFountainLiquids",
+        "70,66;choose=RM_Liquid_SlimeGreen"
+      ],
+      "result": {
+        "success": true,
+        "method": "System.String ProofFountainLiquids(System.String)",
+        "result": "FOUNTAINLIQUIDS liquid=RM_Liquid_Chemfuel kind=ChemfuelFineSpray mode=AnimatedMotion supply=1 ambient=14.6 freezeC=-40 ribbon=0.67 head=0.34",
+        "thingArgs": [],
+        "ticksGame": 2108,
+        "operation": {
+          "OperationId": "op_16b0f31428744bebb3438bf6a002df6b",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 6
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2108
+        }
+      }
+    },
+    {
+      "tool": "jawa/static_call",
+      "args": [
+        "RimMandrake.FlowWorks.Machinery.Building_RM_Fountain",
+        "ProofFountainLiquids",
+        "70,66"
+      ],
+      "result": {
+        "success": true,
+        "method": "System.String ProofFountainLiquids(System.String)",
+        "result": "FOUNTAINLIQUIDS liquid=RM_Liquid_SlimeGreen kind=MucusClumpSplatter mode=AnimatedMotion supply=1 ambient=14.8 freezeC=-5 ribbon=1.25 head=0.34",
+        "thingArgs": [],
+        "ticksGame": 2708,
+        "operation": {
+          "OperationId": "op_ec9e5e7e92c34f38ae1ead9dac69a518",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 4
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2708
+        }
+      }
+    },
+    {
+      "tool": "jawa/static_call",
+      "args": [
+        "RimMandrake.FlowWorks.RM_NorthstarProofs",
+        "ProofTank",
+        "65,66;Store;RM_Liquid_Tar;60000"
+      ],
+      "result": {
+        "success": true,
+        "method": "System.String ProofTank(System.String)",
+        "result": "TANK mode=Store effective=Store liquid=RM_Liquid_Tar units=60000",
+        "thingArgs": [],
+        "ticksGame": 2708,
+        "operation": {
+          "OperationId": "op_745781f9f01240548362c817bf4131b4",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 16
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2708
+        }
+      }
+    },
+    {
+      "tool": "jawa/static_call",
+      "args": [
+        "RimMandrake.FlowWorks.Machinery.Building_RM_Fountain",
+        "ProofFountainLiquids",
+        "70,66;choose=RM_Liquid_Tar"
+      ],
+      "result": {
+        "success": true,
+        "method": "System.String ProofFountainLiquids(System.String)",
+        "result": "FOUNTAINLIQUIDS liquid=RM_Liquid_SlimeGreen kind=MucusClumpSplatter mode=AnimatedMotion supply=1 ambient=14.8 freezeC=-5 ribbon=1.25 head=0.34",
+        "thingArgs": [],
+        "ticksGame": 2708,
+        "operation": {
+          "OperationId": "op_81d03e9caaf7432fb4b52604e4dca914",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 3
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2708
+        }
+      }
+    },
+    {
+      "tool": "jawa/static_call",
+      "args": [
+        "RimMandrake.FlowWorks.Machinery.Building_RM_Fountain",
+        "ProofFountainLiquids",
+        "70,66"
+      ],
+      "result": {
+        "success": true,
+        "method": "System.String ProofFountainLiquids(System.String)",
+        "result": "FOUNTAINLIQUIDS liquid=RM_Liquid_Tar kind=TarOozeSputter mode=AnimatedMotion supply=1 ambient=15.1 freezeC=-15 ribbon=1.45 head=0.34",
+        "thingArgs": [],
+        "ticksGame": 3308,
+        "operation": {
+          "OperationId": "op_e4a5ef14b80b4b9784d35b126b13964c",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 7
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 3308
+        }
+      }
+    },
+    {
+      "tool": "jawa/static_call",
+      "args": [
+        "RimMandrake.FlowWorks.Machinery.Building_RM_Fountain",
+        "ProofFountainLiquids",
+        "70,72"
+      ],
+      "result": {
+        "success": true,
+        "method": "System.String ProofFountainLiquids(System.String)",
+        "result": "FOUNTAINLIQUIDS liquid=RM_Liquid_FreshWater kind=WaterArc mode=PaintedFallback supply=1 ambient=15.2 freezeC=0 ribbon=1 head=0.34",
+        "thingArgs": [],
+        "ticksGame": 3608,
+        "operation": {
+          "OperationId": "op_e8865acb20a34221900599793ac4fc79",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 1
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 3608
+        }
+      }
+    },
+    {
+      "tool": "jawa/static_call",
+      "args": [
+        "RimMandrake.FlowWorks.Machinery.Building_RM_Fountain",
+        "ProofFountainLiquids",
+        "70,72"
+      ],
+      "result": {
+        "success": true,
+        "method": "System.String ProofFountainLiquids(System.String)",
+        "result": "FOUNTAINLIQUIDS liquid=RM_Liquid_FreshWater kind=WaterArc mode=AnimatedMotion supply=1 ambient=15.2 freezeC=0 ribbon=1 head=0.34",
+        "thingArgs": [],
+        "ticksGame": 3668,
+        "operation": {
+          "OperationId": "op_efda3dc3b3654afcbe30a3259b2756a6",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 3
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 3668
+        }
+      }
+    },
+    {
+      "tool": "jawa/game_condition",
+      "args": {
+        "action": "start",
+        "condition": "ColdSnap",
+        "durationTicks": 26000
+      },
+      "result": {
+        "success": true,
+        "action": "start",
+        "scope": "map",
+        "notes": [
+          "registered ColdSnap for 26000 ticks"
+        ],
+        "endsNextTick": false,
+        "gamePaused": true,
+        "activeConditions": [
+          {
+            "def": "WeatherController",
+            "permanent": true,
+            "ticksLeft": -1
+          },
+          {
+            "def": "WeatherController",
+            "permanent": true,
+            "ticksLeft": -1
+          },
+          {
+            "def": "ColdSnap",
+            "permanent": false,
+            "ticksLeft": 26000
+          }
+        ],
+        "ticksGame": 3668,
+        "operation": {
+          "OperationId": "op_92fda0d3dedf44f49fd615c266b1a65f",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 4
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 3668
+        }
+      }
+    },
+    {
+      "tool": "jawa/game_condition",
+      "args": {
+        "action": "start",
+        "condition": "DeepFreeze",
+        "durationTicks": 26000
+      },
+      "result": {
+        "success": true,
+        "action": "start",
+        "scope": "map",
+        "notes": [
+          "registered DeepFreeze for 26000 ticks"
+        ],
+        "endsNextTick": false,
+        "gamePaused": true,
+        "activeConditions": [
+          {
+            "def": "WeatherController",
+            "permanent": true,
+            "ticksLeft": -1
+          },
+          {
+            "def": "WeatherController",
+            "permanent": true,
+            "ticksLeft": -1
+          },
+          {
+            "def": "ColdSnap",
+            "permanent": false,
+            "ticksLeft": 26000
+          },
+          {
+            "def": "DeepFreeze",
+            "permanent": false,
+            "ticksLeft": 26000
+          }
+        ],
+        "ticksGame": 3668,
+        "operation": {
+          "OperationId": "op_fbc94dc9c8d742e98406c55ce6ece82f",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 4
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 3668
+        }
+      }
+    },
+    {
+      "tool": "jawa/static_call",
+      "args": [
+        "RimMandrake.FlowWorks.Machinery.Building_RM_Fountain",
+        "ProofFountainLiquids",
+        "70,72"
+      ],
+      "result": {
+        "success": true,
+        "method": "System.String ProofFountainLiquids(System.String)",
+        "result": "FOUNTAINLIQUIDS liquid=RM_Liquid_FreshWater kind=WaterArc mode=AnimatedMotion supply=1 ambient=15.2 freezeC=0 ribbon=1 head=0.34",
+        "thingArgs": [],
+        "ticksGame": 3668,
+        "operation": {
+          "OperationId": "op_513af53e2b674dc0a89fcf67ea1cfbdf",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 5
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 3668
+        }
+      }
+    },
+    {
+      "tool": "jawa/list_pawns",
+      "args": {
+        "faction": "player"
+      },
+      "result": {
+        "success": true,
+        "message": "3 pawn(s).",
+        "pawns": [
+          {
+            "id": "Human475",
+            "name": "Rowan",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 71,
+            "z": 78,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human478",
+            "name": "Ellison",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 70,
+            "z": 76,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human483",
+            "name": "Shiki",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 83,
+            "z": 74,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          }
+        ],
+        "returned": 3,
+        "truncated": 0,
+        "totalOnMap": 3,
+        "ticksGame": 3668,
+        "operation": {
+          "OperationId": "op_b54e393960ba45a9935f9ac2beff137d",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 15
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 3668
+        }
+      }
+    },
+    {
+      "tool": "jawa/static_call",
+      "args": [
+        "RimMandrake.FlowWorks.Machinery.Building_RM_Fountain",
+        "ProofFountainLiquids",
+        "70,72"
+      ],
+      "result": {
+        "success": true,
+        "method": "System.String ProofFountainLiquids(System.String)",
+        "result": "FOUNTAINLIQUIDS liquid=RM_Liquid_FreshWater kind=WaterArc mode=AnimatedMotion supply=1 ambient=12.9 freezeC=0 ribbon=1 head=0.34",
+        "thingArgs": [],
+        "ticksGame": 4668,
+        "operation": {
+          "OperationId": "op_7f9a20698db74310a08ec466a4f34dd8",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 3
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 4668
+        }
+      }
+    },
+    {
+      "tool": "jawa/list_pawns",
+      "args": {
+        "faction": "player"
+      },
+      "result": {
+        "success": true,
+        "message": "3 pawn(s).",
+        "pawns": [
+          {
+            "id": "Human475",
+            "name": "Rowan",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 61,
+            "z": 73,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human478",
+            "name": "Ellison",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 71,
+            "z": 66,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human483",
+            "name": "Shiki",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 70,
+            "z": 63,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          }
+        ],
+        "returned": 3,
+        "truncated": 0,
+        "totalOnMap": 3,
+        "ticksGame": 4668,
+        "operation": {
+          "OperationId": "op_aab7ce2962b24b5997b9ec03b3ccde22",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 15
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 4668
+        }
+      }
+    },
+    {
+      "tool": "jawa/static_call",
+      "args": [
+        "RimMandrake.FlowWorks.Machinery.Building_RM_Fountain",
+        "ProofFountainLiquids",
+        "70,72"
+      ],
+      "result": {
+        "success": true,
+        "method": "System.String ProofFountainLiquids(System.String)",
+        "result": "FOUNTAINLIQUIDS liquid=RM_Liquid_FreshWater kind=WaterArc mode=AnimatedMotion supply=1 ambient=9.9 freezeC=0 ribbon=1 head=0.34",
+        "thingArgs": [],
+        "ticksGame": 5668,
+        "operation": {
+          "OperationId": "op_9cd3de5d11b44c83a5d67b04f5f40f9c",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 1
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 5668
+        }
+      }
+    },
+    {
+      "tool": "jawa/list_pawns",
+      "args": {
+        "faction": "player"
+      },
+      "result": {
+        "success": true,
+        "message": "3 pawn(s).",
+        "pawns": [
+          {
+            "id": "Human475",
+            "name": "Rowan",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 70,
+            "z": 71,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human478",
+            "name": "Ellison",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 70,
+            "z": 71,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human483",
+            "name": "Shiki",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 74,
+            "z": 68,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          }
+        ],
+        "returned": 3,
+        "truncated": 0,
+        "totalOnMap": 3,
+        "ticksGame": 5668,
+        "operation": {
+          "OperationId": "op_3ac09811d0274d2b96ca34d5d0a15b8d",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 14
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 5668
+        }
+      }
+    },
+    {
+      "tool": "jawa/static_call",
+      "args": [
+        "RimMandrake.FlowWorks.Machinery.Building_RM_Fountain",
+        "ProofFountainLiquids",
+        "70,72"
+      ],
+      "result": {
+        "success": true,
+        "method": "System.String ProofFountainLiquids(System.String)",
+        "result": "FOUNTAINLIQUIDS liquid=RM_Liquid_FreshWater kind=WaterArc mode=AnimatedMotion supply=1 ambient=7.3 freezeC=0 ribbon=1 head=0.34",
+        "thingArgs": [],
+        "ticksGame": 6668,
+        "operation": {
+          "OperationId": "op_e1606148d25a40e4b7a6acebe7dddd4f",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 5
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 6668
+        }
+      }
+    },
+    {
+      "tool": "jawa/list_pawns",
+      "args": {
+        "faction": "player"
+      },
+      "result": {
+        "success": true,
+        "message": "3 pawn(s).",
+        "pawns": [
+          {
+            "id": "Human475",
+            "name": "Rowan",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 68,
+            "z": 77,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human478",
+            "name": "Ellison",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 68,
+            "z": 74,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human483",
+            "name": "Shiki",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 67,
+            "z": 69,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          }
+        ],
+        "returned": 3,
+        "truncated": 0,
+        "totalOnMap": 3,
+        "ticksGame": 6668,
+        "operation": {
+          "OperationId": "op_e287f90942874dc5a97985f63289a0e8",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 14
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 6668
+        }
+      }
+    },
+    {
+      "tool": "jawa/static_call",
+      "args": [
+        "RimMandrake.FlowWorks.Machinery.Building_RM_Fountain",
+        "ProofFountainLiquids",
+        "70,72"
+      ],
+      "result": {
+        "success": true,
+        "method": "System.String ProofFountainLiquids(System.String)",
+        "result": "FOUNTAINLIQUIDS liquid=RM_Liquid_FreshWater kind=WaterArc mode=AnimatedMotion supply=1 ambient=4.7 freezeC=0 ribbon=1 head=0.34",
+        "thingArgs": [],
+        "ticksGame": 7668,
+        "operation": {
+          "OperationId": "op_d5da3a9051fe45b791bc688fb777feea",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 2
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 7668
+        }
+      }
+    },
+    {
+      "tool": "jawa/list_pawns",
+      "args": {
+        "faction": "player"
+      },
+      "result": {
+        "success": true,
+        "message": "3 pawn(s).",
+        "pawns": [
+          {
+            "id": "Human475",
+            "name": "Rowan",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 69,
+            "z": 76,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human478",
+            "name": "Ellison",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 70,
+            "z": 67,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human483",
+            "name": "Shiki",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 69,
+            "z": 73,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          }
+        ],
+        "returned": 3,
+        "truncated": 0,
+        "totalOnMap": 3,
+        "ticksGame": 7668,
+        "operation": {
+          "OperationId": "op_21b0d9b85a5a436e861dfeccb9d099e3",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 14
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 7668
+        }
+      }
+    },
+    {
+      "tool": "jawa/static_call",
+      "args": [
+        "RimMandrake.FlowWorks.Machinery.Building_RM_Fountain",
+        "ProofFountainLiquids",
+        "70,72"
+      ],
+      "result": {
+        "success": true,
+        "method": "System.String ProofFountainLiquids(System.String)",
+        "result": "FOUNTAINLIQUIDS liquid=RM_Liquid_FreshWater kind=WaterArc mode=AnimatedMotion supply=1 ambient=1.8 freezeC=0 ribbon=1 head=0.34",
+        "thingArgs": [],
+        "ticksGame": 8668,
+        "operation": {
+          "OperationId": "op_3b86566909804e0088c9f7f04efd701c",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 5
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 8668
+        }
+      }
+    },
+    {
+      "tool": "jawa/list_pawns",
+      "args": {
+        "faction": "player"
+      },
+      "result": {
+        "success": true,
+        "message": "3 pawn(s).",
+        "pawns": [
+          {
+            "id": "Human475",
+            "name": "Rowan",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 68,
+            "z": 75,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human478",
+            "name": "Ellison",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 69,
+            "z": 75,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human483",
+            "name": "Shiki",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 66,
+            "z": 70,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          }
+        ],
+        "returned": 3,
+        "truncated": 0,
+        "totalOnMap": 3,
+        "ticksGame": 8668,
+        "operation": {
+          "OperationId": "op_c359c7847b81484ba96ea459d0e04451",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 14
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 8668
+        }
+      }
+    },
+    {
+      "tool": "jawa/static_call",
+      "args": [
+        "RimMandrake.FlowWorks.Machinery.Building_RM_Fountain",
+        "ProofFountainLiquids",
+        "70,72"
+      ],
+      "result": {
+        "success": true,
+        "method": "System.String ProofFountainLiquids(System.String)",
+        "result": "FOUNTAINLIQUIDS liquid=RM_Liquid_FreshWater kind=WaterArc mode=FrozenIce supply=1 ambient=-0.7 freezeC=0 ribbon=1 head=0",
+        "thingArgs": [],
+        "ticksGame": 9668,
+        "operation": {
+          "OperationId": "op_1eff205bf2a04481aad26951be82903e",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 15
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 9668
+        }
+      }
+    },
+    {
+      "tool": "jawa/list_pawns",
+      "args": {
+        "faction": "player"
+      },
+      "result": {
+        "success": true,
+        "message": "3 pawn(s).",
+        "pawns": [
+          {
+            "id": "Human475",
+            "name": "Rowan",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 70,
+            "z": 71,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human478",
+            "name": "Ellison",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 70,
+            "z": 67,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          },
+          {
+            "id": "Human483",
+            "name": "Shiki",
+            "kind": "Colonist",
+            "kindDef": "Colonist",
+            "def": "Human",
+            "hasGenes": true,
+            "xenotype": "Baseliner",
+            "xenotypeLabel": "baseliner",
+            "uniqueXenotype": false,
+            "faction": "PlayerColony",
+            "factionName": "New Arrivals",
+            "isPlayer": true,
+            "hostile": false,
+            "factionHostile": false,
+            "x": 69,
+            "z": 71,
+            "spawned": true,
+            "dead": false,
+            "downed": false,
+            "stunned": false,
+            "stunTicksLeft": 0,
+            "fleshType": "Normal",
+            "isMechanoid": false,
+            "isFlesh": true,
+            "intelligence": "Humanlike",
+            "bodySize": 1.0
+          }
+        ],
+        "returned": 3,
+        "truncated": 0,
+        "totalOnMap": 3,
+        "ticksGame": 9668,
+        "operation": {
+          "OperationId": "op_0beeb11346db4fa0855b4bd475374103",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 14
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 9668
+        }
+      }
+    },
+    {
+      "tool": "jawa/static_call",
+      "args": [
+        "RimMandrake.FlowWorks.Machinery.Building_RM_Fountain",
+        "ProofFountainLiquids",
+        "70,72"
+      ],
+      "result": {
+        "success": true,
+        "method": "System.String ProofFountainLiquids(System.String)",
+        "result": "FOUNTAINLIQUIDS liquid=RM_Liquid_FreshWater kind=WaterArc mode=FrozenIce supply=1 ambient=-3.2 freezeC=0 ribbon=1 head=0",
+        "thingArgs": [],
+        "ticksGame": 10668,
+        "operation": {
+          "OperationId": "op_30f54214c93946dfbe727af95c389279",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 3
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 10668
+        }
+      }
+    },
+    {
+      "tool": "jawa/static_call",
+      "args": [
+        "RimMandrake.FlowWorks.Machinery.Building_RM_Fountain",
+        "ProofFountainLiquids",
+        "70,72"
+      ],
+      "result": {
+        "success": true,
+        "method": "System.String ProofFountainLiquids(System.String)",
+        "result": "FOUNTAINLIQUIDS liquid=RM_Liquid_FreshWater kind=WaterArc mode=FrozenIce supply=1 ambient=-4.8 freezeC=0 ribbon=1 head=0",
+        "thingArgs": [],
+        "ticksGame": 11268,
+        "operation": {
+          "OperationId": "op_2886f2865c1944bebe70bef22979e95d",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 5
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 11268
+        }
+      }
+    },
+    {
+      "tool": "jawa/static_call",
+      "args": [
+        "RimMandrake.FlowWorks.Machinery.Building_RM_Fountain",
+        "ProofFountainLiquids",
+        "70,78"
+      ],
+      "result": {
+        "success": true,
+        "method": "System.String ProofFountainLiquids(System.String)",
+        "result": "FOUNTAINLIQUIDS liquid=RM_Liquid_Chemfuel kind=ChemfuelFineSpray mode=AnimatedMotion supply=1 ambient=-4.8 freezeC=-40 ribbon=0.67 head=0.34",
+        "thingArgs": [],
+        "ticksGame": 11268,
+        "operation": {
+          "OperationId": "op_fd510ea91d3b48a1889ccd603e14efcf",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 6
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 11268
+        }
+      }
+    },
+    {
+      "tool": "jawa/game_condition",
+      "args": {
+        "action": "end",
+        "condition": "ColdSnap"
+      },
+      "result": {
+        "success": true,
+        "action": "end",
+        "scope": "map",
+        "notes": [
+          "Duration = TicksPassed - it expires next tick. GameCondition has no EndNow()."
+        ],
+        "endsNextTick": true,
+        "gamePaused": true,
+        "listCaveat": "Still listed below because Duration=TicksPassed expires on the NEXT TICK and the game is PAUSED.",
+        "activeConditions": [
+          {
+            "def": "WeatherController",
+            "permanent": true,
+            "ticksLeft": -1
+          },
+          {
+            "def": "WeatherController",
+            "permanent": true,
+            "ticksLeft": -1
+          },
+          {
+            "def": "ColdSnap",
+            "permanent": false,
+            "ticksLeft": 0
+          },
+          {
+            "def": "DeepFreeze",
+            "permanent": false,
+            "ticksLeft": 18400
+          }
+        ],
+        "ticksGame": 11268,
+        "operation": {
+          "OperationId": "op_5a19ada7e9ce4d76bc5e28d9537f61a0",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 6
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 11268
+        }
+      }
+    },
+    {
+      "tool": "jawa/game_condition",
+      "args": {
+        "action": "end",
+        "condition": "DeepFreeze"
+      },
+      "result": {
+        "success": true,
+        "action": "end",
+        "scope": "map",
+        "notes": [
+          "Duration = TicksPassed - it expires next tick. GameCondition has no EndNow()."
+        ],
+        "endsNextTick": true,
+        "gamePaused": true,
+        "listCaveat": "Still listed below because Duration=TicksPassed expires on the NEXT TICK and the game is PAUSED.",
+        "activeConditions": [
+          {
+            "def": "WeatherController",
+            "permanent": true,
+            "ticksLeft": -1
+          },
+          {
+            "def": "WeatherController",
+            "permanent": true,
+            "ticksLeft": -1
+          },
+          {
+            "def": "ColdSnap",
+            "permanent": false,
+            "ticksLeft": 0
+          },
+          {
+            "def": "DeepFreeze",
+            "permanent": false,
+            "ticksLeft": 0
+          }
+        ],
+        "ticksGame": 11268,
+        "operation": {
+          "OperationId": "op_1e5de11f5bb14d108e917af47239706d",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 6
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 11268
+        }
+      }
+    }
+  ],
+  "plants": [],
+  "site": {
+    "site": "calm",
+    "save": "RM_TestSite_calm_v3",
+    "utc": "2026-12-07T18:03:36Z",
+    "problems": [],
+    "load_s": 3.5,
+    "quietMap": {
+      "profile": "quiet_site",
+      "suite": "isolated",
+      "row": "test_site_saves_load_calm",
+      "topic": null,
+      "controls": [
+        {
+          "name": "threat_structures_cleared",
+          "what": "hostile threat structures vanished at setup (vitals classifier: turret, spawner, dormant, condition causer, non-humanlike faction); keep_defs spared",
+          "hides": "hive/infestation/mech-cluster interactions; insect-faction behaviour on the site",
+          "readBack": {
+            "removed": [],
+            "threatsAfter": 0,
+            "kept": 0,
+            "errors": []
+          }
+        },
+        {
+          "name": "hostiles_removed",
+          "what": "hostile pawns present at setup removed by Vanish (no death action, no corpse)",
+          "hides": "combat interactions with the mod's things",
+          "readBack": {
+            "acted": 0,
+            "residue": []
+          }
+        },
+        {
+          "name": "proximity_letters_sent",
+          "what": "every CompProximityLetter marked sent (the mapgen void monolith's 'Fallen monolith')",
+          "hides": "the Anomaly monolith discovery letter and any mod building's proximity letter",
+          "readBack": {
+            "letters": [
+              [
+                "VoidMonolith",
+                "Fallen monolith",
+                true
+              ]
+            ],
+            "unsentAfter": 0
+          }
+        },
+        {
+          "name": "modal_broker",
+          "what": "explicit window handlers only (MODAL_HANDLERS); an unknown force-pause window is CAPTURED and blocks the row, never closed blindly; the same window still open after its handler escalates",
+          "hides": "the handled dialog's other choices (VEF new-faction: 'Do nothing' means the faction is not spawned)",
+          "readBack": {
+            "handled": [
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 254,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:217:4:18",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 255,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:218:4:18",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 256,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:219:4:18",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 257,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:220:4:18",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 258,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:221:4:21",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 259,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:222:4:21",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 260,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:223:4:21",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 261,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:224:4:24",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 262,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:225:4:24",
+                "closed": true,
+                "error": null
+              }
+            ],
+            "unknown": []
+          }
+        }
+      ],
+      "notSuppressed": [
+        "active quests and their parts (never ended by default: ending a quest changes the world)",
+        "scenario parts (ScenPart_CreateIncident ticks outside the storyteller)",
+        "existing game conditions, map/world/game components and mod tickers",
+        "hives and other pawn-spawning structures, births, egg hatching, breeders",
+        "pending drop pods / shuttles / transporters, caravans and world pawns arriving",
+        "weather transitions, fires, existing hostile behaviour"
+      ],
+      "keepDefs": [],
+      "events": [],
+      "problems": [],
+      "verify": null,
+      "arrivals": [],
+      "note": "enableStoryteller is not saved with the game: re-apply after any load"
+    },
+    "sky": {
+      "weather": [
+        {
+          "after": "Clear",
+          "ok": true
+        },
+        {
+          "after": "Clear",
+          "ok": true
+        }
+      ],
+      "extinguished": 0,
+      "strayFires": 0,
+      "verified": true,
+      "error": null
+    },
+    "check": {
+      "site": "calm",
+      "utc": "2026-12-07T18:03:42Z",
+      "problems": [],
+      "map": {
+        "tile": 112579,
+        "mapId": 0,
+        "sizeX": 250,
+        "sizeZ": 250,
+        "mapBiome": "AridShrubland",
+        "outdoorTempNow": 13.9428425
+      },
+      "foggedCells": 0,
+      "triggers": 0,
+      "danger": [],
+      "ruins": 0,
+      "hostiles": [],
+      "threatStructures": [],
+      "fires": 0,
+      "weather": {
+        "current": "Clear",
+        "rainRate": 0.0
+      },
+      "colonists": [
+        [
+          "Human475",
+          false
+        ],
+        [
+          "Human478",
+          false
+        ],
+        [
+          "Human483",
+          false
+        ]
+      ],
+      "verified": true
+    },
+    "ready_s": 5.7,
+    "verified": true
+  },
+  "scene": "scene_fountain_liquids",
+  "rows": [
+    {
+      "id": "FLQ_distinct_liquid_motion",
+      "status": "PASS",
+      "kind": "MOD",
+      "detail": "{'reads': ['FOUNTAINLIQUIDS liquid=RM_Liquid_FreshWater kind=WaterArc mode=AnimatedMotion supply=1 ambient=14.3 freezeC=0 ribbon=1 head=0.34', 'FOUNTAINLIQUIDS liquid=RM_Liquid_Chemfuel kind=ChemfuelFineSpray mode=AnimatedMotion supply=1 ambient=14.6 freezeC=-40 ribbon=0.67 head=0.34', 'FOUNTAINLIQUIDS liquid=RM_Liquid_SlimeGreen kind=MucusClumpSplatter mode=AnimatedMotion supply=1 ambient=14.8 fr"
+    },
+    {
+      "id": "FLQ_freeze_and_painted_fallback",
+      "status": "PASS",
+      "kind": "MOD",
+      "detail": "{'off': 'FOUNTAINLIQUIDS liquid=RM_Liquid_FreshWater kind=WaterArc mode=PaintedFallback supply=1 ambient=15.2 freezeC=0 ribbon=1 head=0.34', 'on': 'FOUNTAINLIQUIDS liquid=RM_Liquid_FreshWater kind=WaterArc mode=AnimatedMotion supply=1 ambient=15.2 freezeC=0 ribbon=1 head=0.34', 'cold': ('FOUNTAINLIQUIDS liquid=RM_Liquid_FreshWater kind=WaterArc mode=FrozenIce supply=1 ambient=-4.8 freezeC=0 ribbon"
+    },
+    {
+      "id": "FLQ_no_new_error_line",
+      "status": "PASS",
+      "kind": "MOD",
+      "detail": "{'count': 0, 'lost': 0}"
+    }
+  ],
+  "camera": [
+    "camera on 69,73"
+  ],
+  "status": "PASS",
+  "finished": 1796666651.526735
+}

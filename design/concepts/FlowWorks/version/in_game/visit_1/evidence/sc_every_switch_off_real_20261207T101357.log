@@ -1,0 +1,3 @@
+PASS D:\ClaudeWork\scratch\fwproofs\switch_real.json 
+[bridge split] 36.8 s wall: load 0.3 / ticks 4.3 / reads 1.2 / other 12.3 / outside calls 18.8 s
+[bridge split] WARN 768 calls of jawa/mod_settings_field (10.3 s): batch them

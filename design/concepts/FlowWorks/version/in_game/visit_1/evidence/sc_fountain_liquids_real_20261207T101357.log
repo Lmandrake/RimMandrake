@@ -1,0 +1,5 @@
+PASS D:\ClaudeWork\scratch\fwproofs\fountain_real.json 
+[bridge split] 34.7 s wall: load 0.3 / ticks 14.5 / reads 1.3 / other 4.7 / outside calls 13.9 s
+[bridge split] WARN 126 calls of jawa/mod_settings_fields (0.9 s): batch them
+[bridge split] WARN 97 calls of rimbridge/list_logs (0.0 s): batch them
+[bridge split] WARN 79 calls of jawa/safe_advance (14.5 s): batch them

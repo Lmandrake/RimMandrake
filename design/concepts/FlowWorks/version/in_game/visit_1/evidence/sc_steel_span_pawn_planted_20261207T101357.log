@@ -1,0 +1,2 @@
+FAIL D:\ClaudeWork\scratch\fwproofs\steel_plant.json AssertionError("rows not all PASS: [('SSP_near_over_far_under', 'FAIL'), ('SSP_pawn_feet_planted', 'PASS'), ('SSP_cables_by_look', 'PASS'), ('SSP_no_new_error_line', 'PASS')]")
+[bridge split] 17.3 s wall: load 0.3 / ticks 0.7 / reads 1.2 / other 3.6 / outside calls 11.5 s

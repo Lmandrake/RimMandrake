@@ -1,0 +1,2 @@
+FAIL D:\ClaudeWork\scratch\fwproofs\switch_plant.json AssertionError("rows not all PASS: [('SWO_all_off_no_work', 'FAIL'), ('SWO_defaults_restored', 'PASS'), ('SWO_no_new_error_line', 'PASS')]")
+[bridge split] 19.1 s wall: load 0.3 / ticks 4.3 / reads 1.4 / other 2.0 / outside calls 11.1 s

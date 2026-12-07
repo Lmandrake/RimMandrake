@@ -1,0 +1,2655 @@
+{
+  "script": "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_REBUILD_FLOWWORKS_LIVE_PROOFS_TO_READ_THE_MAP.det\\src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py",
+  "started": 1796666499.8612077,
+  "mode": "live",
+  "calls": [
+    {
+      "tool": "jawa/destroy_batch",
+      "args": {
+        "rects": "62,62,38,16",
+        "categories": "Building,Plant,Item,Filth"
+      },
+      "result": {
+        "success": true,
+        "message": "Destroyed 138 thing(s) across 608 cell(s).",
+        "cellsExamined": 608,
+        "outOfBounds": 0,
+        "destroyed": 138,
+        "pawnsSkipped": 0,
+        "undestroyableSkipped": 0,
+        "perCategory": {
+          "Filth": 69,
+          "Plant": 45,
+          "Item": 24
+        },
+        "samples": [
+          {
+            "x": 63,
+            "z": 62,
+            "def": "Filth_RubbleRock",
+            "category": "Filth"
+          },
+          {
+            "x": 63,
+            "z": 64,
+            "def": "Plant_Grass",
+            "category": "Plant"
+          },
+          {
+            "x": 63,
+            "z": 72,
+            "def": "Plant_Dandelion",
+            "category": "Plant"
+          },
+          {
+            "x": 64,
+            "z": 70,
+            "def": "Plant_Bush",
+            "category": "Plant"
+          },
+          {
+            "x": 65,
+            "z": 67,
+            "def": "Plant_Grass",
+            "category": "Plant"
+          },
+          {
+            "x": 66,
+            "z": 65,
+            "def": "Plant_PincushionCactus",
+            "category": "Plant"
+          },
+          {
+            "x": 66,
+            "z": 67,
+            "def": "Plant_Grass",
+            "category": "Plant"
+          },
+          {
+            "x": 66,
+            "z": 69,
+            "def": "Plant_Grass",
+            "category": "Plant"
+          }
+        ],
+        "readBack": {
+          "ok": true,
+          "tool": "jawa/destroy_batch",
+          "faults": [],
+          "frameOpen": 14018,
+          "frameReply": 14018,
+          "sameFrame": true,
+          "rows": 138,
+          "rowsWrong": 0,
+          "wrong": [],
+          "made": [
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12566",
+              "x": 63,
+              "z": 62,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass6348",
+              "x": 63,
+              "z": 64,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Dandelion3407",
+              "x": 63,
+              "z": 72,
+              "got": {
+                "def": "Plant_Dandelion",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Bush5479",
+              "x": 64,
+              "z": 70,
+              "got": {
+                "def": "Plant_Bush",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass4096",
+              "x": 65,
+              "z": 67,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_PincushionCactus8731",
+              "x": 66,
+              "z": 65,
+              "got": {
+                "def": "Plant_PincushionCactus",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass5366",
+              "x": 66,
+              "z": 67,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass4252",
+              "x": 66,
+              "z": 69,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass4448",
+              "x": 66,
+              "z": 71,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass6482",
+              "x": 67,
+              "z": 63,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass5406",
+              "x": 67,
+              "z": 65,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass9123",
+              "x": 67,
+              "z": 66,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass4079",
+              "x": 68,
+              "z": 62,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Bush6886",
+              "x": 68,
+              "z": 69,
+              "got": {
+                "def": "Plant_Bush",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass9487",
+              "x": 69,
+              "z": 67,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass6729",
+              "x": 69,
+              "z": 68,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Dandelion3970",
+              "x": 70,
+              "z": 71,
+              "got": {
+                "def": "Plant_Dandelion",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Dandelion7333",
+              "x": 71,
+              "z": 68,
+              "got": {
+                "def": "Plant_Dandelion",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass3283",
+              "x": 72,
+              "z": 67,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12800",
+              "x": 75,
+              "z": 72,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12799",
+              "x": 75,
+              "z": 74,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12795",
+              "x": 76,
+              "z": 72,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "ChunkMarble19002",
+              "x": 76,
+              "z": 73,
+              "got": {
+                "def": "ChunkMarble",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12801",
+              "x": 76,
+              "z": 73,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12794",
+              "x": 76,
+              "z": 74,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12798",
+              "x": 77,
+              "z": 72,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "ChunkMarble19003",
+              "x": 77,
+              "z": 73,
+              "got": {
+                "def": "ChunkMarble",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12796",
+              "x": 77,
+              "z": 73,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12789",
+              "x": 77,
+              "z": 74,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12645",
+              "x": 78,
+              "z": 64,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12647",
+              "x": 78,
+              "z": 65,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "ChunkMarble19004",
+              "x": 78,
+              "z": 73,
+              "got": {
+                "def": "ChunkMarble",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12790",
+              "x": 78,
+              "z": 73,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12793",
+              "x": 78,
+              "z": 74,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "ChunkMarble18696",
+              "x": 79,
+              "z": 64,
+              "got": {
+                "def": "ChunkMarble",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12654",
+              "x": 79,
+              "z": 65,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12656",
+              "x": 79,
+              "z": 66,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12788",
+              "x": 79,
+              "z": 74,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "ChunkMarble18697",
+              "x": 80,
+              "z": 64,
+              "got": {
+                "def": "ChunkMarble",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12651",
+              "x": 80,
+              "z": 64,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "ChunkMarble18720",
+              "x": 80,
+              "z": 65,
+              "got": {
+                "def": "ChunkMarble",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "ChunkMarble18748",
+              "x": 80,
+              "z": 66,
+              "got": {
+                "def": "ChunkMarble",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12661",
+              "x": 80,
+              "z": 66,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "ChunkMarble18783",
+              "x": 80,
+              "z": 67,
+              "got": {
+                "def": "ChunkMarble",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12649",
+              "x": 81,
+              "z": 63,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12650",
+              "x": 81,
+              "z": 65,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12655",
+              "x": 81,
+              "z": 66,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12660",
+              "x": 81,
+              "z": 67,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12807",
+              "x": 82,
+              "z": 75,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12805",
+              "x": 82,
+              "z": 76,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            }
+          ],
+          "leftBlocking": 0,
+          "leftKept": 0,
+          "left": [],
+          "digest": "09792884a5f78052"
+        },
+        "ticksGame": 2,
+        "operation": {
+          "OperationId": "op_9df0817059884e3d85cd626013f7d334",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 19
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2
+        }
+      }
+    },
+    {
+      "tool": "jawa/set_terrain_batch",
+      "args": {
+        "ops": "Soil:62,62,38,16"
+      },
+      "result": {
+        "success": true,
+        "message": "Applied 1/1 op(s): 503 cell(s) changed, 105 already correct.",
+        "layer": "top",
+        "opsRequested": 1,
+        "opsApplied": 1,
+        "cellsRequested": 608,
+        "cellsChanged": 503,
+        "cellsAlreadyCorrect": 105,
+        "cellsOutOfBounds": 0,
+        "cellsFailedVerify": 0,
+        "refreshed": true,
+        "cellsRefreshed": 503,
+        "errors": [],
+        "samples": [
+          {
+            "x": 62,
+            "z": 62,
+            "before": "Soil",
+            "after": "Soil",
+            "applied": true
+          },
+          {
+            "x": 62,
+            "z": 63,
+            "before": "Soil",
+            "after": "Soil",
+            "applied": true
+          },
+          {
+            "x": 62,
+            "z": 64,
+            "before": "Gravel",
+            "after": "Soil",
+            "applied": true
+          },
+          {
+            "x": 62,
+            "z": 65,
+            "before": "Gravel",
+            "after": "Soil",
+            "applied": true
+          },
+          {
+            "x": 62,
+            "z": 66,
+            "before": "Gravel",
+            "after": "Soil",
+            "applied": true
+          },
+          {
+            "x": 62,
+            "z": 67,
+            "before": "Gravel",
+            "after": "Soil",
+            "applied": true
+          },
+          {
+            "x": 62,
+            "z": 68,
+            "before": "Gravel",
+            "after": "Soil",
+            "applied": true
+          },
+          {
+            "x": 62,
+            "z": 69,
+            "before": "Gravel",
+            "after": "Soil",
+            "applied": true
+          }
+        ],
+        "mapSize": {
+          "x": 250,
+          "z": 250
+        },
+        "readBack": {
+          "ok": true,
+          "tool": "jawa/set_terrain_batch",
+          "faults": [],
+          "frameOpen": 14020,
+          "frameReply": 14020,
+          "sameFrame": true,
+          "rows": 608,
+          "rowsWrong": 0,
+          "wrong": [],
+          "made": [
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 62,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 63,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 64,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 65,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 66,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 67,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 68,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 69,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 70,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 71,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 72,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 73,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 74,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 75,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 76,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 77,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 62,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 63,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 64,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 65,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 66,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 67,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 68,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 69,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 70,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 71,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 72,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 73,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 74,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 75,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 76,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 77,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 62,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 63,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 64,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 65,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 66,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 67,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 68,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 69,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 70,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 71,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 72,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 73,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 74,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 75,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 76,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 77,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 65,
+              "z": 62,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 65,
+              "z": 63,
+              "got": {
+                "terrain": "Soil"
+              }
+            }
+          ],
+          "leftBlocking": 0,
+          "leftKept": 0,
+          "left": [],
+          "digest": "9a44fef2f1b56bd5"
+        },
+        "ticksGame": 2,
+        "operation": {
+          "OperationId": "op_69568cd43d4242b0a7e2776caa29d08f",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 6
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2
+        }
+      }
+    },
+    {
+      "tool": "jawa/set_roof_batch",
+      "args": {
+        "ops": "None:62,62,38,16"
+      },
+      "result": {
+        "success": true,
+        "message": "Roofed 0 cell(s) across 1 op(s).",
+        "opsRequested": 1,
+        "cellsChanged": 0,
+        "cellsFailedVerify": 0,
+        "cellsOutOfBounds": 0,
+        "perDef": {},
+        "errors": [],
+        "ticksGame": 2,
+        "operation": {
+          "OperationId": "op_2fb9ccd23fe44f03a6573594ff6ab739",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 1
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2
+        }
+      }
+    },
+    {
+      "tool": "jawa/weather_set",
+      "args": {
+        "weather": "Clear",
+        "lockWeather": true
+      },
+      "result": {
+        "success": true,
+        "before": "Clear",
+        "after": "Clear",
+        "lockInForce": true,
+        "gamePaused": true,
+        "notes": [
+          "registered a PERMANENT GameCondition_ForceWeather - this is the only durable weather control"
+        ],
+        "ticksGame": 2,
+        "operation": {
+          "OperationId": "op_34a3719c0a864212a051d7ef97688a6d",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 5
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2
+        }
+      }
+    },
+    {
+      "tool": "jawa/build_batch",
+      "args": {
+        "ops": "RM_PumpingStation_Wrecked:68,68,0;RM_DetoxWorks_Wrecked:75,68,0;RM_DesalPlant_Wrecked:82,68,0;RM_DesalPlant_Wrecked:89,68,1;RM_DesalPlant_Wrecked:96,68,2;RM_DesalPlant_Wrecked:68,75,3;RM_TarRefinery_Wrecked:75,75,0;RM_TarRefinery_Wrecked:82,75,1;RM_TarRefinery_Wrecked:89,75,2;RM_TarRefinery_Wrecked:96,75,3",
+        "faction": "player",
+        "wipeExisting": true
+      },
+      "result": {
+        "success": true,
+        "partial": false,
+        "placed": 10,
+        "survived": 10,
+        "lostToLaterOps": 0,
+        "failedCount": 0,
+        "failed": [],
+        "displacedCount": 0,
+        "displaced": [],
+        "placeWorkerWarningsCount": 0,
+        "placeWorkerWarnings": [],
+        "qualityIgnoredForDefs": [],
+        "message": "10 placed.",
+        "note": "Walls create NO roof - roof separately. Run jawa/map_commit after the batch.",
+        "things": [
+          {
+            "def": "RM_PumpingStation_Wrecked",
+            "x": 68,
+            "z": 68,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 300,
+            "maxHitPoints": 300,
+            "destroyed": false
+          },
+          {
+            "def": "RM_DetoxWorks_Wrecked",
+            "x": 75,
+            "z": 68,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 300,
+            "maxHitPoints": 300,
+            "destroyed": false
+          },
+          {
+            "def": "RM_DesalPlant_Wrecked",
+            "x": 82,
+            "z": 68,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 300,
+            "maxHitPoints": 300,
+            "destroyed": false
+          },
+          {
+            "def": "RM_DesalPlant_Wrecked",
+            "x": 89,
+            "z": 68,
+            "rot": 1,
+            "faction": "PlayerColony",
+            "hitPoints": 300,
+            "maxHitPoints": 300,
+            "destroyed": false
+          },
+          {
+            "def": "RM_DesalPlant_Wrecked",
+            "x": 96,
+            "z": 68,
+            "rot": 2,
+            "faction": "PlayerColony",
+            "hitPoints": 300,
+            "maxHitPoints": 300,
+            "destroyed": false
+          },
+          {
+            "def": "RM_DesalPlant_Wrecked",
+            "x": 68,
+            "z": 75,
+            "rot": 3,
+            "faction": "PlayerColony",
+            "hitPoints": 300,
+            "maxHitPoints": 300,
+            "destroyed": false
+          },
+          {
+            "def": "RM_TarRefinery_Wrecked",
+            "x": 75,
+            "z": 75,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 300,
+            "maxHitPoints": 300,
+            "destroyed": false
+          },
+          {
+            "def": "RM_TarRefinery_Wrecked",
+            "x": 82,
+            "z": 75,
+            "rot": 1,
+            "faction": "PlayerColony",
+            "hitPoints": 300,
+            "maxHitPoints": 300,
+            "destroyed": false
+          }
+        ],
+        "readBack": {
+          "ok": true,
+          "tool": "jawa/build_batch",
+          "faults": [],
+          "frameOpen": 14023,
+          "frameReply": 14023,
+          "sameFrame": true,
+          "rows": 10,
+          "rowsWrong": 0,
+          "wrong": [],
+          "made": [
+            {
+              "op": "thing",
+              "id": "RM_PumpingStation_Wrecked21169",
+              "x": 68,
+              "z": 68,
+              "got": {
+                "cell": "68,68",
+                "def": "RM_PumpingStation_Wrecked",
+                "faction": "PlayerColony",
+                "hp": "300",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_DetoxWorks_Wrecked21170",
+              "x": 75,
+              "z": 68,
+              "got": {
+                "cell": "75,68",
+                "def": "RM_DetoxWorks_Wrecked",
+                "faction": "PlayerColony",
+                "hp": "300",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_DesalPlant_Wrecked21171",
+              "x": 82,
+              "z": 68,
+              "got": {
+                "cell": "82,68",
+                "def": "RM_DesalPlant_Wrecked",
+                "faction": "PlayerColony",
+                "hp": "300",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_DesalPlant_Wrecked21172",
+              "x": 89,
+              "z": 68,
+              "got": {
+                "cell": "89,68",
+                "def": "RM_DesalPlant_Wrecked",
+                "faction": "PlayerColony",
+                "hp": "300",
+                "rot": "1",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_DesalPlant_Wrecked21173",
+              "x": 96,
+              "z": 68,
+              "got": {
+                "cell": "96,68",
+                "def": "RM_DesalPlant_Wrecked",
+                "faction": "PlayerColony",
+                "hp": "300",
+                "rot": "2",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_DesalPlant_Wrecked21174",
+              "x": 68,
+              "z": 75,
+              "got": {
+                "cell": "68,75",
+                "def": "RM_DesalPlant_Wrecked",
+                "faction": "PlayerColony",
+                "hp": "300",
+                "rot": "3",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_TarRefinery_Wrecked21175",
+              "x": 75,
+              "z": 75,
+              "got": {
+                "cell": "75,75",
+                "def": "RM_TarRefinery_Wrecked",
+                "faction": "PlayerColony",
+                "hp": "300",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_TarRefinery_Wrecked21176",
+              "x": 82,
+              "z": 75,
+              "got": {
+                "cell": "82,75",
+                "def": "RM_TarRefinery_Wrecked",
+                "faction": "PlayerColony",
+                "hp": "300",
+                "rot": "1",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_TarRefinery_Wrecked21177",
+              "x": 89,
+              "z": 75,
+              "got": {
+                "cell": "89,75",
+                "def": "RM_TarRefinery_Wrecked",
+                "faction": "PlayerColony",
+                "hp": "300",
+                "rot": "2",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_TarRefinery_Wrecked21178",
+              "x": 96,
+              "z": 75,
+              "got": {
+                "cell": "96,75",
+                "def": "RM_TarRefinery_Wrecked",
+                "faction": "PlayerColony",
+                "hp": "300",
+                "rot": "3",
+                "standing": "True"
+              }
+            }
+          ],
+          "leftBlocking": 0,
+          "leftKept": 0,
+          "left": [],
+          "digest": "fb424c544f720b0b"
+        },
+        "ticksGame": 2,
+        "operation": {
+          "OperationId": "op_7d8697accd194315b886a28530f0ced3",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 6
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2
+        }
+      }
+    },
+    {
+      "tool": "jawa/static_call",
+      "args": [
+        "RimMandrake.FlowWorks.Machinery.GenStep_RM_LiquidWorksScatter",
+        "ProofWorksFootprint",
+        "map"
+      ],
+      "result": {
+        "success": true,
+        "method": "System.String ProofWorksFootprint(System.String)",
+        "result": "WORKS things=10|WORKT base=RM_PumpingStation grade=Wrecked x=68 z=68 rot=0 minX=67 minZ=67 w=3 h=3 specW=3 specH=3 rotatable=0 ports=68,70,0;70,68,1;68,66,2;66,68,3 label=wrecked pumping station desc=What is left of a pumping station: a manifold of big-bore pipe and a dead motor the size of a cart. It can be patched back to work where it stands: build a kludged pumping station over it.|WORKT base=RM_TarRefinery grade=Wrecked x=75 z=75 rot=0 minX=75 minZ=74 w=2 h=4 specW=2 specH=4 rotatable=1 ports=75,78,0;77,75,1;75,73,2;74,75,3 label=wrecked tar refinery desc=What is left of a tar-cracking refinery: a heated column that cracks tar into chemfuel. Split casings, seized valves, nothing running. It can be patched back to work where it stands: build a kludged tar refinery over it.|WORKT base=RM_TarRefinery grade=Wrecked x=82 z=75 rot=1 minX=81 minZ=74 w=4 h=2 specW=2 specH=4 rotatable=1 ports=82,76,0;85,75,1;82,73,2;80,75,3 label=wrecked tar refinery desc=What is left of a tar-cracking refinery: a heated column that cracks tar into chemfuel. Split casings, seized valves, nothing running. It can be patched back to work where it stands: build a kludged tar refinery over it.|WORKT base=RM_TarRefinery grade=Wrecked x=89 z=75 rot=2 minX=88 minZ=73 w=2 h=4 specW=2 specH=4 rotatable=1 ports=89,77,0;90,75,1;89,72,2;87,75,3 label=wrecked tar refinery desc=What is left of a tar-cracking refinery: a heated column that cracks tar into chemfuel. Split casings, seized valves, nothing running. It can be patched back to work where it stands: build a kludged tar refinery over it.|WORKT base=RM_TarRefinery grade=Wrecked x=96 z=75 rot=3 minX=94 minZ=75 w=4 h=2 specW=2 specH=4 rotatable=1 ports=96,77,0;98,75,1;96,74,2;93,75,3 label=wrecked tar refinery desc=What is left of a tar-cracking refinery: a heated column that cracks tar into chemfuel. Split casings, seized valves, nothing running. It can be patched back to work where it stands: build a kludged tar refinery over it.|WORKT base=RM_DesalPlant grade=Wrecked x=82 z=68 rot=0 minX=81 minZ=67 w=4 h=3 specW=4 specH=3 rotatable=1 ports=82,70,0;85,68,1;82,66,2;80,68,3 label=wrecked desal plant desc=What is left of a desalination plant: banks of membranes and a boiler train that turn sea water and brine into fresh water by the barrel. Split casings, seized valves, nothing running. It can be patched back to work where it stands: build a kludged desal plant over it.|WORKT base=RM_DesalPlant grade=Wrecked x=89 z=68 rot=1 minX=88 minZ=66 w=3 h=4 specW=4 specH=3 rotatable=1 ports=89,70,0;91,68,1;89,65,2;87,68,3 label=wrecked desal plant desc=What is left of a desalination plant: banks of membranes and a boiler train that turn sea water and brine into fresh water by the barrel. Split casings, seized valves, nothing running. It can be patched back to work where it stands: build a kludged desal plant over it.|WORKT base=RM_DesalPlant grade=Wrecked x=96 z=68 rot=2 minX=94 minZ=67 w=4 h=3 specW=4 specH=3 rotatable=1 ports=96,70,0;98,68,1;96,66,2;93,68,3 label=wrecked desal plant desc=What is left of a desalination plant: banks of membranes and a boiler train that turn sea water and brine into fresh water by the barrel. Split casings, seized valves, nothing running. It can be patched back to work where it stands: build a kludged desal plant over it.|WORKT base=RM_DesalPlant grade=Wrecked x=68 z=75 rot=3 minX=67 minZ=74 w=3 h=4 specW=4 specH=3 rotatable=1 ports=68,78,0;70,75,1;68,73,2;66,75,3 label=wrecked desal plant desc=What is left of a desalination plant: banks of membranes and a boiler train that turn sea water and brine into fresh water by the barrel. Split casings, seized valves, nothing running. It can be patched back to work where it stands: build a kludged desal plant over it.|WORKT base=RM_DetoxWorks grade=Wrecked x=75 z=68 rot=0 minX=74 minZ=67 w=3 h=3 specW=3 specH=3 rotatable=0 ports=75,70,0;77,68,1;75,66,2;73,68,3 label=wrecked detox works desc=What is left of a detox works: settling tanks, reagent dosers and filter beds that make poisoned and acid water drinkable. Split casings, seized valves, nothing running. It can be patched back to work where it stands: build a kludged detox works over it.",
+        "thingArgs": [],
+        "ticksGame": 32,
+        "operation": {
+          "OperationId": "op_b2d60c19446a4b2bb074d0d7e24d30a7",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 3
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 32
+        }
+      }
+    },
+    {
+      "tool": "jawa/build_batch",
+      "args": {
+        "ops": "RM_PumpingStation_Kludged:68,68,0;RM_DetoxWorks_Kludged:75,68,0;RM_DesalPlant_Kludged:82,68,0;RM_DesalPlant_Kludged:89,68,1;RM_DesalPlant_Kludged:96,68,2;RM_DesalPlant_Kludged:68,75,3;RM_TarRefinery_Kludged:75,75,0;RM_TarRefinery_Kludged:82,75,1;RM_TarRefinery_Kludged:89,75,2;RM_TarRefinery_Kludged:96,75,3",
+        "faction": "player",
+        "wipeExisting": true
+      },
+      "result": {
+        "success": true,
+        "partial": false,
+        "placed": 10,
+        "survived": 10,
+        "lostToLaterOps": 0,
+        "failedCount": 0,
+        "failed": [],
+        "displacedCount": 10,
+        "displaced": [
+          {
+            "op": "RM_PumpingStation_Kludged:68,68,0",
+            "destroyed": "RM_PumpingStation_Wrecked",
+            "x": 68,
+            "z": 68,
+            "placedByThisBatch": false,
+            "sameDefReplacedInPlace": false
+          },
+          {
+            "op": "RM_DetoxWorks_Kludged:75,68,0",
+            "destroyed": "RM_DetoxWorks_Wrecked",
+            "x": 75,
+            "z": 68,
+            "placedByThisBatch": false,
+            "sameDefReplacedInPlace": false
+          },
+          {
+            "op": "RM_DesalPlant_Kludged:82,68,0",
+            "destroyed": "RM_DesalPlant_Wrecked",
+            "x": 82,
+            "z": 68,
+            "placedByThisBatch": false,
+            "sameDefReplacedInPlace": false
+          },
+          {
+            "op": "RM_DesalPlant_Kludged:89,68,1",
+            "destroyed": "RM_DesalPlant_Wrecked",
+            "x": 89,
+            "z": 68,
+            "placedByThisBatch": false,
+            "sameDefReplacedInPlace": false
+          },
+          {
+            "op": "RM_DesalPlant_Kludged:96,68,2",
+            "destroyed": "RM_DesalPlant_Wrecked",
+            "x": 96,
+            "z": 68,
+            "placedByThisBatch": false,
+            "sameDefReplacedInPlace": false
+          },
+          {
+            "op": "RM_DesalPlant_Kludged:68,75,3",
+            "destroyed": "RM_DesalPlant_Wrecked",
+            "x": 68,
+            "z": 75,
+            "placedByThisBatch": false,
+            "sameDefReplacedInPlace": false
+          },
+          {
+            "op": "RM_TarRefinery_Kludged:75,75,0",
+            "destroyed": "RM_TarRefinery_Wrecked",
+            "x": 75,
+            "z": 75,
+            "placedByThisBatch": false,
+            "sameDefReplacedInPlace": false
+          },
+          {
+            "op": "RM_TarRefinery_Kludged:82,75,1",
+            "destroyed": "RM_TarRefinery_Wrecked",
+            "x": 82,
+            "z": 75,
+            "placedByThisBatch": false,
+            "sameDefReplacedInPlace": false
+          },
+          {
+            "op": "RM_TarRefinery_Kludged:89,75,2",
+            "destroyed": "RM_TarRefinery_Wrecked",
+            "x": 89,
+            "z": 75,
+            "placedByThisBatch": false,
+            "sameDefReplacedInPlace": false
+          },
+          {
+            "op": "RM_TarRefinery_Kludged:96,75,3",
+            "destroyed": "RM_TarRefinery_Wrecked",
+            "x": 96,
+            "z": 75,
+            "placedByThisBatch": false,
+            "sameDefReplacedInPlace": false
+          }
+        ],
+        "placeWorkerWarningsCount": 0,
+        "placeWorkerWarnings": [],
+        "qualityIgnoredForDefs": [],
+        "message": "10 placed; 10 pre-existing thing(s) were wiped. See displaced[].",
+        "note": "Walls create NO roof - roof separately. Run jawa/map_commit after the batch.",
+        "things": [
+          {
+            "def": "RM_PumpingStation_Kludged",
+            "x": 68,
+            "z": 68,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 400,
+            "maxHitPoints": 400,
+            "destroyed": false
+          },
+          {
+            "def": "RM_DetoxWorks_Kludged",
+            "x": 75,
+            "z": 68,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 400,
+            "maxHitPoints": 400,
+            "destroyed": false
+          },
+          {
+            "def": "RM_DesalPlant_Kludged",
+            "x": 82,
+            "z": 68,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 400,
+            "maxHitPoints": 400,
+            "destroyed": false
+          },
+          {
+            "def": "RM_DesalPlant_Kludged",
+            "x": 89,
+            "z": 68,
+            "rot": 1,
+            "faction": "PlayerColony",
+            "hitPoints": 400,
+            "maxHitPoints": 400,
+            "destroyed": false
+          },
+          {
+            "def": "RM_DesalPlant_Kludged",
+            "x": 96,
+            "z": 68,
+            "rot": 2,
+            "faction": "PlayerColony",
+            "hitPoints": 400,
+            "maxHitPoints": 400,
+            "destroyed": false
+          },
+          {
+            "def": "RM_DesalPlant_Kludged",
+            "x": 68,
+            "z": 75,
+            "rot": 3,
+            "faction": "PlayerColony",
+            "hitPoints": 400,
+            "maxHitPoints": 400,
+            "destroyed": false
+          },
+          {
+            "def": "RM_TarRefinery_Kludged",
+            "x": 75,
+            "z": 75,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 400,
+            "maxHitPoints": 400,
+            "destroyed": false
+          },
+          {
+            "def": "RM_TarRefinery_Kludged",
+            "x": 82,
+            "z": 75,
+            "rot": 1,
+            "faction": "PlayerColony",
+            "hitPoints": 400,
+            "maxHitPoints": 400,
+            "destroyed": false
+          }
+        ],
+        "readBack": {
+          "ok": true,
+          "tool": "jawa/build_batch",
+          "faults": [],
+          "frameOpen": 14036,
+          "frameReply": 14036,
+          "sameFrame": true,
+          "rows": 10,
+          "rowsWrong": 0,
+          "wrong": [],
+          "made": [
+            {
+              "op": "thing",
+              "id": "RM_PumpingStation_Kludged21179",
+              "x": 68,
+              "z": 68,
+              "got": {
+                "cell": "68,68",
+                "def": "RM_PumpingStation_Kludged",
+                "faction": "PlayerColony",
+                "hp": "400",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_DetoxWorks_Kludged21180",
+              "x": 75,
+              "z": 68,
+              "got": {
+                "cell": "75,68",
+                "def": "RM_DetoxWorks_Kludged",
+                "faction": "PlayerColony",
+                "hp": "400",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_DesalPlant_Kludged21181",
+              "x": 82,
+              "z": 68,
+              "got": {
+                "cell": "82,68",
+                "def": "RM_DesalPlant_Kludged",
+                "faction": "PlayerColony",
+                "hp": "400",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_DesalPlant_Kludged21182",
+              "x": 89,
+              "z": 68,
+              "got": {
+                "cell": "89,68",
+                "def": "RM_DesalPlant_Kludged",
+                "faction": "PlayerColony",
+                "hp": "400",
+                "rot": "1",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_DesalPlant_Kludged21183",
+              "x": 96,
+              "z": 68,
+              "got": {
+                "cell": "96,68",
+                "def": "RM_DesalPlant_Kludged",
+                "faction": "PlayerColony",
+                "hp": "400",
+                "rot": "2",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_DesalPlant_Kludged21184",
+              "x": 68,
+              "z": 75,
+              "got": {
+                "cell": "68,75",
+                "def": "RM_DesalPlant_Kludged",
+                "faction": "PlayerColony",
+                "hp": "400",
+                "rot": "3",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_TarRefinery_Kludged21185",
+              "x": 75,
+              "z": 75,
+              "got": {
+                "cell": "75,75",
+                "def": "RM_TarRefinery_Kludged",
+                "faction": "PlayerColony",
+                "hp": "400",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_TarRefinery_Kludged21186",
+              "x": 82,
+              "z": 75,
+              "got": {
+                "cell": "82,75",
+                "def": "RM_TarRefinery_Kludged",
+                "faction": "PlayerColony",
+                "hp": "400",
+                "rot": "1",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_TarRefinery_Kludged21187",
+              "x": 89,
+              "z": 75,
+              "got": {
+                "cell": "89,75",
+                "def": "RM_TarRefinery_Kludged",
+                "faction": "PlayerColony",
+                "hp": "400",
+                "rot": "2",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_TarRefinery_Kludged21188",
+              "x": 96,
+              "z": 75,
+              "got": {
+                "cell": "96,75",
+                "def": "RM_TarRefinery_Kludged",
+                "faction": "PlayerColony",
+                "hp": "400",
+                "rot": "3",
+                "standing": "True"
+              }
+            }
+          ],
+          "leftBlocking": 0,
+          "leftKept": 0,
+          "left": [],
+          "digest": "61f52310d9b47637"
+        },
+        "ticksGame": 32,
+        "operation": {
+          "OperationId": "op_300b742984294841a62b2ed487f64d0f",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 5
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 32
+        }
+      }
+    },
+    {
+      "tool": "jawa/static_call",
+      "args": [
+        "RimMandrake.FlowWorks.Machinery.GenStep_RM_LiquidWorksScatter",
+        "ProofWorksFootprint",
+        "map"
+      ],
+      "result": {
+        "success": true,
+        "method": "System.String ProofWorksFootprint(System.String)",
+        "result": "WORKS things=10|WORKT base=RM_PumpingStation grade=Kludged x=68 z=68 rot=0 minX=67 minZ=67 w=3 h=3 specW=3 specH=3 rotatable=0 ports=68,70,0;70,68,1;68,66,2;66,68,3 label=kludged pumping station desc=A pumping station patched back to work with mismatched plate and a borrowed motor. It lifts liquid from up to six cells away into every tank on its pipe or hose line, or pours a tank into a dug channel. Half its old rate.|WORKT base=RM_TarRefinery grade=Kludged x=89 z=75 rot=2 minX=88 minZ=73 w=2 h=4 specW=2 specH=4 rotatable=1 ports=89,77,0;90,75,1;89,72,2;87,75,3 label=kludged tar refinery desc=A tar-cracking refinery: a heated column that cracks tar into chemfuel. Patched back to work with mismatched plate and hope; it runs at half its old rate. Needs power, a tank of its input on its line, and another tank to take the product.|WORKT base=RM_TarRefinery grade=Kludged x=75 z=75 rot=0 minX=75 minZ=74 w=2 h=4 specW=2 specH=4 rotatable=1 ports=75,78,0;77,75,1;75,73,2;74,75,3 label=kludged tar refinery desc=A tar-cracking refinery: a heated column that cracks tar into chemfuel. Patched back to work with mismatched plate and hope; it runs at half its old rate. Needs power, a tank of its input on its line, and another tank to take the product.|WORKT base=RM_TarRefinery grade=Kludged x=82 z=75 rot=1 minX=81 minZ=74 w=4 h=2 specW=2 specH=4 rotatable=1 ports=82,76,0;85,75,1;82,73,2;80,75,3 label=kludged tar refinery desc=A tar-cracking refinery: a heated column that cracks tar into chemfuel. Patched back to work with mismatched plate and hope; it runs at half its old rate. Needs power, a tank of its input on its line, and another tank to take the product.|WORKT base=RM_TarRefinery grade=Kludged x=96 z=75 rot=3 minX=94 minZ=75 w=4 h=2 specW=2 specH=4 rotatable=1 ports=96,77,0;98,75,1;96,74,2;93,75,3 label=kludged tar refinery desc=A tar-cracking refinery: a heated column that cracks tar into chemfuel. Patched back to work with mismatched plate and hope; it runs at half its old rate. Needs power, a tank of its input on its line, and another tank to take the product.|WORKT base=RM_DesalPlant grade=Kludged x=82 z=68 rot=0 minX=81 minZ=67 w=4 h=3 specW=4 specH=3 rotatable=1 ports=82,70,0;85,68,1;82,66,2;80,68,3 label=kludged desal plant desc=A desalination plant: banks of membranes and a boiler train that turn sea water and brine into fresh water by the barrel. Patched back to work with mismatched plate and hope; it runs at half its old rate. Needs power, a tank of its input on its line, and another tank to take the product.|WORKT base=RM_DesalPlant grade=Kludged x=89 z=68 rot=1 minX=88 minZ=66 w=3 h=4 specW=4 specH=3 rotatable=1 ports=89,70,0;91,68,1;89,65,2;87,68,3 label=kludged desal plant desc=A desalination plant: banks of membranes and a boiler train that turn sea water and brine into fresh water by the barrel. Patched back to work with mismatched plate and hope; it runs at half its old rate. Needs power, a tank of its input on its line, and another tank to take the product.|WORKT base=RM_DesalPlant grade=Kludged x=96 z=68 rot=2 minX=94 minZ=67 w=4 h=3 specW=4 specH=3 rotatable=1 ports=96,70,0;98,68,1;96,66,2;93,68,3 label=kludged desal plant desc=A desalination plant: banks of membranes and a boiler train that turn sea water and brine into fresh water by the barrel. Patched back to work with mismatched plate and hope; it runs at half its old rate. Needs power, a tank of its input on its line, and another tank to take the product.|WORKT base=RM_DesalPlant grade=Kludged x=68 z=75 rot=3 minX=67 minZ=74 w=3 h=4 specW=4 specH=3 rotatable=1 ports=68,78,0;70,75,1;68,73,2;66,75,3 label=kludged desal plant desc=A desalination plant: banks of membranes and a boiler train that turn sea water and brine into fresh water by the barrel. Patched back to work with mismatched plate and hope; it runs at half its old rate. Needs power, a tank of its input on its line, and another tank to take the product.|WORKT base=RM_DetoxWorks grade=Kludged x=75 z=68 rot=0 minX=74 minZ=67 w=3 h=3 specW=3 specH=3 rotatable=0 ports=75,70,0;77,68,1;75,66,2;73,68,3 label=kludged detox works desc=A detox works: settling tanks, reagent dosers and filter beds that make poisoned and acid water drinkable. Patched back to work with mismatched plate and hope; it runs at half its old rate. Needs power, a tank of its input on its line, and another tank to take the product.",
+        "thingArgs": [],
+        "ticksGame": 62,
+        "operation": {
+          "OperationId": "op_5f2cd26096f9468f9821d04bc5e0600f",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 4
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 62
+        }
+      }
+    },
+    {
+      "tool": "jawa/build_batch",
+      "args": {
+        "ops": "RM_PumpingStation_Repaired:69,68,0;RM_DetoxWorks_Repaired:76,68,0;RM_DesalPlant_Repaired:83,68,0;RM_DesalPlant_Repaired:90,68,1;RM_DesalPlant_Repaired:97,68,2;RM_DesalPlant_Repaired:69,75,3;RM_TarRefinery_Repaired:76,75,0;RM_TarRefinery_Repaired:83,75,1;RM_TarRefinery_Repaired:90,75,2;RM_TarRefinery_Repaired:97,75,3",
+        "faction": "player",
+        "wipeExisting": true
+      },
+      "result": {
+        "success": true,
+        "partial": false,
+        "placed": 10,
+        "survived": 10,
+        "lostToLaterOps": 0,
+        "failedCount": 0,
+        "failed": [],
+        "displacedCount": 10,
+        "displaced": [
+          {
+            "op": "RM_PumpingStation_Repaired:69,68,0",
+            "destroyed": "RM_PumpingStation_Kludged",
+            "x": 68,
+            "z": 68,
+            "placedByThisBatch": false,
+            "sameDefReplacedInPlace": false
+          },
+          {
+            "op": "RM_DetoxWorks_Repaired:76,68,0",
+            "destroyed": "RM_DetoxWorks_Kludged",
+            "x": 75,
+            "z": 68,
+            "placedByThisBatch": false,
+            "sameDefReplacedInPlace": false
+          },
+          {
+            "op": "RM_DesalPlant_Repaired:83,68,0",
+            "destroyed": "RM_DesalPlant_Kludged",
+            "x": 82,
+            "z": 68,
+            "placedByThisBatch": false,
+            "sameDefReplacedInPlace": false
+          },
+          {
+            "op": "RM_DesalPlant_Repaired:90,68,1",
+            "destroyed": "RM_DesalPlant_Kludged",
+            "x": 89,
+            "z": 68,
+            "placedByThisBatch": false,
+            "sameDefReplacedInPlace": false
+          },
+          {
+            "op": "RM_DesalPlant_Repaired:97,68,2",
+            "destroyed": "RM_DesalPlant_Kludged",
+            "x": 96,
+            "z": 68,
+            "placedByThisBatch": false,
+            "sameDefReplacedInPlace": false
+          },
+          {
+            "op": "RM_DesalPlant_Repaired:69,75,3",
+            "destroyed": "RM_DesalPlant_Kludged",
+            "x": 68,
+            "z": 75,
+            "placedByThisBatch": false,
+            "sameDefReplacedInPlace": false
+          },
+          {
+            "op": "RM_TarRefinery_Repaired:76,75,0",
+            "destroyed": "RM_TarRefinery_Kludged",
+            "x": 75,
+            "z": 75,
+            "placedByThisBatch": false,
+            "sameDefReplacedInPlace": false
+          },
+          {
+            "op": "RM_TarRefinery_Repaired:83,75,1",
+            "destroyed": "RM_TarRefinery_Kludged",
+            "x": 82,
+            "z": 75,
+            "placedByThisBatch": false,
+            "sameDefReplacedInPlace": false
+          },
+          {
+            "op": "RM_TarRefinery_Repaired:90,75,2",
+            "destroyed": "RM_TarRefinery_Kludged",
+            "x": 89,
+            "z": 75,
+            "placedByThisBatch": false,
+            "sameDefReplacedInPlace": false
+          },
+          {
+            "op": "RM_TarRefinery_Repaired:97,75,3",
+            "destroyed": "RM_TarRefinery_Kludged",
+            "x": 96,
+            "z": 75,
+            "placedByThisBatch": false,
+            "sameDefReplacedInPlace": false
+          }
+        ],
+        "placeWorkerWarningsCount": 0,
+        "placeWorkerWarnings": [],
+        "qualityIgnoredForDefs": [],
+        "message": "10 placed; 10 pre-existing thing(s) were wiped. See displaced[].",
+        "note": "Walls create NO roof - roof separately. Run jawa/map_commit after the batch.",
+        "things": [
+          {
+            "def": "RM_PumpingStation_Repaired",
+            "x": 69,
+            "z": 68,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 400,
+            "maxHitPoints": 400,
+            "destroyed": false
+          },
+          {
+            "def": "RM_DetoxWorks_Repaired",
+            "x": 76,
+            "z": 68,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 400,
+            "maxHitPoints": 400,
+            "destroyed": false
+          },
+          {
+            "def": "RM_DesalPlant_Repaired",
+            "x": 83,
+            "z": 68,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 400,
+            "maxHitPoints": 400,
+            "destroyed": false
+          },
+          {
+            "def": "RM_DesalPlant_Repaired",
+            "x": 90,
+            "z": 68,
+            "rot": 1,
+            "faction": "PlayerColony",
+            "hitPoints": 400,
+            "maxHitPoints": 400,
+            "destroyed": false
+          },
+          {
+            "def": "RM_DesalPlant_Repaired",
+            "x": 97,
+            "z": 68,
+            "rot": 2,
+            "faction": "PlayerColony",
+            "hitPoints": 400,
+            "maxHitPoints": 400,
+            "destroyed": false
+          },
+          {
+            "def": "RM_DesalPlant_Repaired",
+            "x": 69,
+            "z": 75,
+            "rot": 3,
+            "faction": "PlayerColony",
+            "hitPoints": 400,
+            "maxHitPoints": 400,
+            "destroyed": false
+          },
+          {
+            "def": "RM_TarRefinery_Repaired",
+            "x": 76,
+            "z": 75,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 400,
+            "maxHitPoints": 400,
+            "destroyed": false
+          },
+          {
+            "def": "RM_TarRefinery_Repaired",
+            "x": 83,
+            "z": 75,
+            "rot": 1,
+            "faction": "PlayerColony",
+            "hitPoints": 400,
+            "maxHitPoints": 400,
+            "destroyed": false
+          }
+        ],
+        "readBack": {
+          "ok": true,
+          "tool": "jawa/build_batch",
+          "faults": [],
+          "frameOpen": 14047,
+          "frameReply": 14047,
+          "sameFrame": true,
+          "rows": 10,
+          "rowsWrong": 0,
+          "wrong": [],
+          "made": [
+            {
+              "op": "thing",
+              "id": "RM_PumpingStation_Repaired21189",
+              "x": 69,
+              "z": 68,
+              "got": {
+                "cell": "69,68",
+                "def": "RM_PumpingStation_Repaired",
+                "faction": "PlayerColony",
+                "hp": "400",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_DetoxWorks_Repaired21190",
+              "x": 76,
+              "z": 68,
+              "got": {
+                "cell": "76,68",
+                "def": "RM_DetoxWorks_Repaired",
+                "faction": "PlayerColony",
+                "hp": "400",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_DesalPlant_Repaired21191",
+              "x": 83,
+              "z": 68,
+              "got": {
+                "cell": "83,68",
+                "def": "RM_DesalPlant_Repaired",
+                "faction": "PlayerColony",
+                "hp": "400",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_DesalPlant_Repaired21192",
+              "x": 90,
+              "z": 68,
+              "got": {
+                "cell": "90,68",
+                "def": "RM_DesalPlant_Repaired",
+                "faction": "PlayerColony",
+                "hp": "400",
+                "rot": "1",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_DesalPlant_Repaired21193",
+              "x": 97,
+              "z": 68,
+              "got": {
+                "cell": "97,68",
+                "def": "RM_DesalPlant_Repaired",
+                "faction": "PlayerColony",
+                "hp": "400",
+                "rot": "2",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_DesalPlant_Repaired21194",
+              "x": 69,
+              "z": 75,
+              "got": {
+                "cell": "69,75",
+                "def": "RM_DesalPlant_Repaired",
+                "faction": "PlayerColony",
+                "hp": "400",
+                "rot": "3",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_TarRefinery_Repaired21195",
+              "x": 76,
+              "z": 75,
+              "got": {
+                "cell": "76,75",
+                "def": "RM_TarRefinery_Repaired",
+                "faction": "PlayerColony",
+                "hp": "400",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_TarRefinery_Repaired21196",
+              "x": 83,
+              "z": 75,
+              "got": {
+                "cell": "83,75",
+                "def": "RM_TarRefinery_Repaired",
+                "faction": "PlayerColony",
+                "hp": "400",
+                "rot": "1",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_TarRefinery_Repaired21197",
+              "x": 90,
+              "z": 75,
+              "got": {
+                "cell": "90,75",
+                "def": "RM_TarRefinery_Repaired",
+                "faction": "PlayerColony",
+                "hp": "400",
+                "rot": "2",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_TarRefinery_Repaired21198",
+              "x": 97,
+              "z": 75,
+              "got": {
+                "cell": "97,75",
+                "def": "RM_TarRefinery_Repaired",
+                "faction": "PlayerColony",
+                "hp": "400",
+                "rot": "3",
+                "standing": "True"
+              }
+            }
+          ],
+          "leftBlocking": 0,
+          "leftKept": 0,
+          "left": [],
+          "digest": "aec80a66d44cb987"
+        },
+        "ticksGame": 62,
+        "operation": {
+          "OperationId": "op_58d131a7b12c4a70b05668152d1537e3",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 7
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 62
+        }
+      }
+    },
+    {
+      "tool": "rimworld/screenshot_cell_rect",
+      "args": {
+        "x": 64,
+        "z": 64,
+        "width": 36,
+        "height": 14,
+        "fileName": "works_rebuild_turn"
+      },
+      "result": {
+        "success": true,
+        "path": "D:\\ClaudeWork\\rimmandrake\\instances\\b\\Screenshots\\works_rebuild_turn__cell_rect.png",
+        "sourcePath": "D:\\ClaudeWork\\rimmandrake\\instances\\b\\Screenshots\\works_rebuild_turn.png",
+        "fileName": "works_rebuild_turn__cell_rect",
+        "requestedFileName": "works_rebuild_turn",
+        "saveDataFolder": "D:\\ClaudeWork\\rimmandrake\\instances\\b",
+        "screenshotFolder": "D:\\ClaudeWork\\rimmandrake\\instances\\b\\Screenshots",
+        "sizeBytes": 2749345,
+        "capturedAtUtc": "2026-12-07T18:01:49.5962281Z",
+        "suppressMessage": true,
+        "clipped": true,
+        "clipTargetId": "cellRect",
+        "clipTargetKind": "cellRect",
+        "clipTargetLabel": "Cell rect (60, 60, 44, 22)",
+        "clipRect": {
+          "x": 788,
+          "y": 448,
+          "width": 1520,
+          "height": 761
+        },
+        "doNotResetCamera": false,
+        "cameraWasReset": true,
+        "requestedRect": {
+          "x": 64,
+          "z": 64,
+          "width": 36,
+          "height": 14,
+          "maxX": 99,
+          "maxZ": 77
+        },
+        "paddedRect": {
+          "x": 60,
+          "z": 60,
+          "width": 44,
+          "height": 22,
+          "maxX": 103,
+          "maxZ": 81
+        },
+        "paddingCells": 4,
+        "fullyVisible": true,
+        "rootSizeMode": "current",
+        "requiredRootSize": 11.778101,
+        "appliedRootSize": 24.0,
+        "cameraBefore": {
+          "success": true,
+          "map": "0",
+          "mapId": "Map_0",
+          "mapIndex": 0,
+          "rootSize": 24.0,
+          "zoomRootSize": 24.0,
+          "zoomRange": "Middle",
+          "sizeRange": {
+            "min": 0.5,
+            "max": 100.0
+          },
+          "cameraZoomExtensionEnabled": false,
+          "mapPosition": {
+            "x": 81,
+            "z": 70
+          },
+          "viewRect": {
+            "minX": 35,
+            "minZ": 45,
+            "maxX": 127,
+            "maxZ": 95,
+            "width": 93,
+            "height": 51
+          }
+        },
+        "cameraDuringCapture": {
+          "success": true,
+          "map": "0",
+          "mapId": "Map_0",
+          "mapIndex": 0,
+          "rootSize": 24.0,
+          "zoomRootSize": 24.0,
+          "zoomRange": "Middle",
+          "sizeRange": {
+            "min": 0.5,
+            "max": 100.0
+          },
+          "cameraZoomExtensionEnabled": false,
+          "mapPosition": {
+            "x": 82,
+            "z": 71
+          },
+          "viewRect": {
+            "minX": 36,
+            "minZ": 46,
+            "maxX": 127,
+            "maxZ": 95,
+            "width": 92,
+            "height": 50
+          }
+        },
+        "cameraRestored": {
+          "success": true,
+          "map": "0",
+          "mapId": "Map_0",
+          "mapIndex": 0,
+          "rootSize": 24.0,
+          "zoomRootSize": 24.0,
+          "zoomRange": "Middle",
+          "sizeRange": {
+            "min": 0.5,
+            "max": 100.0
+          },
+          "cameraZoomExtensionEnabled": false,
+          "mapPosition": {
+            "x": 81,
+            "z": 70
+          },
+          "viewRect": {
+            "minX": 35,
+            "minZ": 45,
+            "maxX": 126,
+            "maxZ": 94,
+            "width": 92,
+            "height": 50
+          }
+        },
+        "operation": {
+          "OperationId": "op_d311ee78c1dc4e00a90749c6f5e61b57",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 481
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 92
+        }
+      }
+    },
+    {
+      "tool": "jawa/static_call",
+      "args": [
+        "RimMandrake.FlowWorks.Machinery.GenStep_RM_LiquidWorksScatter",
+        "ProofWorksFootprint",
+        "map"
+      ],
+      "result": {
+        "success": true,
+        "method": "System.String ProofWorksFootprint(System.String)",
+        "result": "WORKS things=10|WORKT base=RM_PumpingStation grade=Repaired x=69 z=68 rot=0 minX=68 minZ=67 w=3 h=3 specW=3 specH=3 rotatable=0 ports=69,70,0;71,68,1;69,66,2;67,68,3 label=refurbished pumping station desc=A pumping station refurbished properly. It lifts liquid from up to six cells away into every tank on its pipe or hose line, or pours a tank into a dug channel, at its full industrial rate.|WORKT base=RM_TarRefinery grade=Repaired x=83 z=75 rot=1 minX=82 minZ=74 w=4 h=2 specW=2 specH=4 rotatable=1 ports=83,76,0;86,75,1;83,73,2;81,75,3 label=refurbished tar refinery desc=A tar-cracking refinery: a heated column that cracks tar into chemfuel. Refurbished properly; it runs at its full industrial rate. Needs power, a tank of its input on its line, and another tank to take the product.|WORKT base=RM_TarRefinery grade=Repaired x=90 z=75 rot=2 minX=89 minZ=73 w=2 h=4 specW=2 specH=4 rotatable=1 ports=90,77,0;91,75,1;90,72,2;88,75,3 label=refurbished tar refinery desc=A tar-cracking refinery: a heated column that cracks tar into chemfuel. Refurbished properly; it runs at its full industrial rate. Needs power, a tank of its input on its line, and another tank to take the product.|WORKT base=RM_TarRefinery grade=Repaired x=76 z=75 rot=0 minX=76 minZ=74 w=2 h=4 specW=2 specH=4 rotatable=1 ports=76,78,0;78,75,1;76,73,2;75,75,3 label=refurbished tar refinery desc=A tar-cracking refinery: a heated column that cracks tar into chemfuel. Refurbished properly; it runs at its full industrial rate. Needs power, a tank of its input on its line, and another tank to take the product.|WORKT base=RM_TarRefinery grade=Repaired x=97 z=75 rot=3 minX=95 minZ=75 w=4 h=2 specW=2 specH=4 rotatable=1 ports=97,77,0;99,75,1;97,74,2;94,75,3 label=refurbished tar refinery desc=A tar-cracking refinery: a heated column that cracks tar into chemfuel. Refurbished properly; it runs at its full industrial rate. Needs power, a tank of its input on its line, and another tank to take the product.|WORKT base=RM_DesalPlant grade=Repaired x=83 z=68 rot=0 minX=82 minZ=67 w=4 h=3 specW=4 specH=3 rotatable=1 ports=83,70,0;86,68,1;83,66,2;81,68,3 label=refurbished desal plant desc=A desalination plant: banks of membranes and a boiler train that turn sea water and brine into fresh water by the barrel. Refurbished properly; it runs at its full industrial rate. Needs power, a tank of its input on its line, and another tank to take the product.|WORKT base=RM_DesalPlant grade=Repaired x=90 z=68 rot=1 minX=89 minZ=66 w=3 h=4 specW=4 specH=3 rotatable=1 ports=90,70,0;92,68,1;90,65,2;88,68,3 label=refurbished desal plant desc=A desalination plant: banks of membranes and a boiler train that turn sea water and brine into fresh water by the barrel. Refurbished properly; it runs at its full industrial rate. Needs power, a tank of its input on its line, and another tank to take the product.|WORKT base=RM_DesalPlant grade=Repaired x=97 z=68 rot=2 minX=95 minZ=67 w=4 h=3 specW=4 specH=3 rotatable=1 ports=97,70,0;99,68,1;97,66,2;94,68,3 label=refurbished desal plant desc=A desalination plant: banks of membranes and a boiler train that turn sea water and brine into fresh water by the barrel. Refurbished properly; it runs at its full industrial rate. Needs power, a tank of its input on its line, and another tank to take the product.|WORKT base=RM_DesalPlant grade=Repaired x=69 z=75 rot=3 minX=68 minZ=74 w=3 h=4 specW=4 specH=3 rotatable=1 ports=69,78,0;71,75,1;69,73,2;67,75,3 label=refurbished desal plant desc=A desalination plant: banks of membranes and a boiler train that turn sea water and brine into fresh water by the barrel. Refurbished properly; it runs at its full industrial rate. Needs power, a tank of its input on its line, and another tank to take the product.|WORKT base=RM_DetoxWorks grade=Repaired x=76 z=68 rot=0 minX=75 minZ=67 w=3 h=3 specW=3 specH=3 rotatable=0 ports=76,70,0;78,68,1;76,66,2;74,68,3 label=refurbished detox works desc=A detox works: settling tanks, reagent dosers and filter beds that make poisoned and acid water drinkable. Refurbished properly; it runs at its full industrial rate. Needs power, a tank of its input on its line, and another tank to take the product.",
+        "thingArgs": [],
+        "ticksGame": 92,
+        "operation": {
+          "OperationId": "op_a260dc841ca44dfdb0b1f452b3f44706",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 5
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 92
+        }
+      }
+    }
+  ],
+  "plants": [
+    "works_rebuilt_elsewhere"
+  ],
+  "site": {
+    "site": "calm",
+    "save": "RM_TestSite_calm_v3",
+    "utc": "2026-12-07T18:01:39Z",
+    "problems": [],
+    "load_s": 3.1,
+    "quietMap": {
+      "profile": "quiet_site",
+      "suite": "isolated",
+      "row": "test_site_saves_load_calm",
+      "topic": null,
+      "controls": [
+        {
+          "name": "threat_structures_cleared",
+          "what": "hostile threat structures vanished at setup (vitals classifier: turret, spawner, dormant, condition causer, non-humanlike faction); keep_defs spared",
+          "hides": "hive/infestation/mech-cluster interactions; insect-faction behaviour on the site",
+          "readBack": {
+            "removed": [],
+            "threatsAfter": 0,
+            "kept": 0,
+            "errors": []
+          }
+        },
+        {
+          "name": "hostiles_removed",
+          "what": "hostile pawns present at setup removed by Vanish (no death action, no corpse)",
+          "hides": "combat interactions with the mod's things",
+          "readBack": {
+            "acted": 0,
+            "residue": []
+          }
+        },
+        {
+          "name": "proximity_letters_sent",
+          "what": "every CompProximityLetter marked sent (the mapgen void monolith's 'Fallen monolith')",
+          "hides": "the Anomaly monolith discovery letter and any mod building's proximity letter",
+          "readBack": {
+            "letters": [
+              [
+                "VoidMonolith",
+                "Fallen monolith",
+                true
+              ]
+            ],
+            "unsentAfter": 0
+          }
+        },
+        {
+          "name": "modal_broker",
+          "what": "explicit window handlers only (MODAL_HANDLERS); an unknown force-pause window is CAPTURED and blocks the row, never closed blindly; the same window still open after its handler escalates",
+          "hides": "the handled dialog's other choices (VEF new-faction: 'Do nothing' means the faction is not spawned)",
+          "readBack": {
+            "handled": [
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 191,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:163:4:18",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 192,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:164:4:18",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 193,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:165:4:18",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 194,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:166:4:18",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 195,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:167:4:21",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 196,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:168:4:21",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 197,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:169:4:21",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 198,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:170:4:24",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 199,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:171:4:24",
+                "closed": true,
+                "error": null
+              }
+            ],
+            "unknown": []
+          }
+        }
+      ],
+      "notSuppressed": [
+        "active quests and their parts (never ended by default: ending a quest changes the world)",
+        "scenario parts (ScenPart_CreateIncident ticks outside the storyteller)",
+        "existing game conditions, map/world/game components and mod tickers",
+        "hives and other pawn-spawning structures, births, egg hatching, breeders",
+        "pending drop pods / shuttles / transporters, caravans and world pawns arriving",
+        "weather transitions, fires, existing hostile behaviour"
+      ],
+      "keepDefs": [],
+      "events": [],
+      "problems": [],
+      "verify": null,
+      "arrivals": [],
+      "note": "enableStoryteller is not saved with the game: re-apply after any load"
+    },
+    "sky": {
+      "weather": [
+        {
+          "after": "Clear",
+          "ok": true
+        },
+        {
+          "after": "Clear",
+          "ok": true
+        }
+      ],
+      "extinguished": 0,
+      "strayFires": 0,
+      "verified": true,
+      "error": null
+    },
+    "check": {
+      "site": "calm",
+      "utc": "2026-12-07T18:01:44Z",
+      "problems": [],
+      "map": {
+        "tile": 112579,
+        "mapId": 0,
+        "sizeX": 250,
+        "sizeZ": 250,
+        "mapBiome": "AridShrubland",
+        "outdoorTempNow": 13.9428425
+      },
+      "foggedCells": 0,
+      "triggers": 0,
+      "danger": [],
+      "ruins": 0,
+      "hostiles": [],
+      "threatStructures": [],
+      "fires": 0,
+      "weather": {
+        "current": "Clear",
+        "rainRate": 0.0
+      },
+      "colonists": [
+        [
+          "Human475",
+          false
+        ],
+        [
+          "Human478",
+          false
+        ],
+        [
+          "Human483",
+          false
+        ]
+      ],
+      "verified": true
+    },
+    "ready_s": 5.3,
+    "verified": true
+  },
+  "scene": "scene_works_rebuild_turn",
+  "rows": [
+    {
+      "id": "WRT_footprints_approved",
+      "status": "FAIL",
+      "kind": "MOD",
+      "detail": "{'things': {'Wrecked': 10, 'Kludged': 10, 'Repaired': 10}, 'moved': [('RM_PumpingStation', 0, [(67.0, 67.0, 3.0, 3.0), (68.0, 67.0, 3.0, 3.0)]), ('RM_DetoxWorks', 0, [(74.0, 67.0, 3.0, 3.0), (75.0, 67.0, 3.0, 3.0)]), ('RM_DesalPlant', 0, [(81.0, 67.0, 4.0, 3.0), (82.0, 67.0, 4.0, 3.0)]), ('RM_DesalPlant', 1, [(88.0, 66.0, 3.0, 4.0), (89.0, 66.0, 3.0, 4.0)]), ('RM_DesalPlant', 2, [(94.0, 67.0, 4.0,"
+    },
+    {
+      "id": "WRT_labels_refurbished",
+      "status": "PASS",
+      "kind": "MOD",
+      "detail": "{'things': {'Wrecked': 10, 'Kludged': 10, 'Repaired': 10}, 'moved': [('RM_PumpingStation', 0, [(67.0, 67.0, 3.0, 3.0), (68.0, 67.0, 3.0, 3.0)]), ('RM_DetoxWorks', 0, [(74.0, 67.0, 3.0, 3.0), (75.0, 67.0, 3.0, 3.0)]), ('RM_DesalPlant', 0, [(81.0, 67.0, 4.0, 3.0), (82.0, 67.0, 4.0, 3.0)]), ('RM_DesalPlant', 1, [(88.0, 66.0, 3.0, 4.0), (89.0, 66.0, 3.0, 4.0)]), ('RM_DesalPlant', 2, [(94.0, 67.0, 4.0,"
+    },
+    {
+      "id": "WRT_ports_per_rotation",
+      "status": "PASS",
+      "kind": "MOD",
+      "detail": "{'things': {'Wrecked': 10, 'Kludged': 10, 'Repaired': 10}, 'moved': [('RM_PumpingStation', 0, [(67.0, 67.0, 3.0, 3.0), (68.0, 67.0, 3.0, 3.0)]), ('RM_DetoxWorks', 0, [(74.0, 67.0, 3.0, 3.0), (75.0, 67.0, 3.0, 3.0)]), ('RM_DesalPlant', 0, [(81.0, 67.0, 4.0, 3.0), (82.0, 67.0, 4.0, 3.0)]), ('RM_DesalPlant', 1, [(88.0, 66.0, 3.0, 4.0), (89.0, 66.0, 3.0, 4.0)]), ('RM_DesalPlant', 2, [(94.0, 67.0, 4.0,"
+    },
+    {
+      "id": "WRT_no_new_error_line",
+      "status": "PASS",
+      "kind": "MOD",
+      "detail": "{'count': 0, 'lost': 0}"
+    }
+  ],
+  "camera": [
+    "camera on 81,70"
+  ],
+  "status": "FAIL",
+  "error": "AssertionError(\"rows not all PASS: [('WRT_footprints_approved', 'FAIL'), ('WRT_labels_refurbished', 'PASS'), ('WRT_ports_per_rotation', 'PASS'), ('WRT_no_new_error_line', 'PASS')]\")",
+  "finished": 1796666514.6742067
+}
