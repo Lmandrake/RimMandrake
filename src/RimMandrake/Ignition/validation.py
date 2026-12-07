@@ -164,8 +164,8 @@ def static_checks() -> list[str]:
         name = (root.findtext("name") or "").strip()
         if pid != "mandrake.rm.ignition":
             findings.append(f"About.xml packageId={pid!r}, expected 'mandrake.rm.ignition'")
-        if name != "RimMandrake: Ignition":
-            findings.append(f"About.xml name={name!r}, expected 'RimMandrake: Ignition'")
+        if name != "Ignition: Fire & Air":
+            findings.append(f"About.xml name={name!r}, expected 'Ignition: Fire & Air'")
         versions = [el.text.strip() for el in root.findall("./supportedVersions/li") if el.text]
         if "1.6" not in versions:
             findings.append(f"About.xml supportedVersions missing '1.6' (found {versions})")

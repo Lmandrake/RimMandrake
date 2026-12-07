@@ -17,7 +17,7 @@ Behind the fire, some solace. A scorch-fruit pod appears only where flame has ju
 
 The creatures. The fire-hawk carries a live ember away to start a new burn. The giant furnace-beast warms the ground around it, banks heat in the burn and smoulders the bed it lies in. Ullai herds drift to wherever it burned a couple of days ago. The ashwallow goes to ground ahead of a fire front and curls into its dome when struck by heat. The emberscythe mantis, sytheclaw, barbslinger with its tail spikes, venomous flamefang and fire wasp round out the cast.
 
-Requires RimMandrake: Ignition, Harmony and all five RimWorld expansions. Placing the Pyrelands on newly generated worlds is an unsupported switch in Mod Settings, off by default. Every mechanic has its own switch in Mod Settings; fire spread, wind, ash, smoke, fire sense and the firefoam sprayer are controlled in Ignition's Mod Settings.
+Requires Ignition: Fire &amp; Air, Harmony and all five RimWorld expansions. Placing the Pyrelands on newly generated worlds is an unsupported switch in Mod Settings, off by default. Every mechanic has its own switch in Mod Settings; fire spread, wind, ash, smoke, fire sense and the firefoam sprayer are controlled in Ignition's Mod Settings.
 </description>
   <modDependencies>
     <li>
@@ -51,7 +51,7 @@ Requires RimMandrake: Ignition, Harmony and all five RimWorld expansions. Placin
     </li>
     <li>
       <packageId>mandrake.rm.ignition</packageId>
-      <displayName>RimMandrake: Ignition</displayName>
+      <displayName>Ignition: Fire &amp; Air</displayName>
       <downloadUrl>https://github.com/Lmandrake/RimMandrake</downloadUrl>
     </li>
   </modDependencies>
