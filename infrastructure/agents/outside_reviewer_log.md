@@ -4432,3 +4432,11 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced to `710143e010c`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2270 matched`: `src/RimMandrake/rimflow/selftest_run_peek.py`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing from 39 digest files under `infrastructure/agents/outside_review/rulings_digest/*.md`), and Kind 5 def audit (0 XML files changed under `src/` since `7e410d19be0`; all 136 mods under `src/` current). Proceeding to Kind 3 unread pipeline file `src/RimMandrake/rimflow/selftest_run_peek.py`.
 - landed: main (with this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+## SCAN_UNREAD_PIPELINE run-peek (1 file)   Mon Dec  7 15:05:37 PST 2026
+- files: src/RimMandrake/rimflow/selftest_run_peek.py
+- result: TEST GAP
+- what: Read `selftest_run_peek.py` whole against `design/specs/2026-11-25-run-peek/boundary.md` and `run_peek.py`. Found two Reason-2 test gaps. `t_one_run_never_stops_the_others` tested only a missing record, never a raising `peek_run`. `t_a_long_check_is_named` and `t_the_conductor_is_asked_once` never checked minutes in `show_text` or `ask_line`. Added both checks and verified all three planted faults fail (`show_text` seconds-as-minutes, `ask_line` seconds-as-minutes, removing `peek` try/except). Real code passed (`ALL PASS`, `boundary_check.py` 11 of 11). Landed the test fix as `9839fb3f4c68` and marked `selftest_run_peek.py` clean at `9839fb3f4c6`. `gemini_scan_census.py` reads `RESULT: 0 left of 2270 matched`.
+- landed: main 9839fb3f4c68 (test fix); clean record and this log entry on main
+- machine: nothing
