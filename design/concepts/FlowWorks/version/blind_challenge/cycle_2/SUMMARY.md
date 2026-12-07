@@ -44,30 +44,45 @@ Committed before any lane-2 input was opened. `python3 lane1/run_lane1.py` (rows
   "scald" as a verb in a label is not a biome; RM_StockMath.cs is a kernel dependency.
 
 ## Lane 2 reruns
-(pending)
+`lane2/rerun_offline.py` (recorded commands). Started with T_MOD_NAME_OFFLINE (the offline bar's decider) and
+T_DIG_TIME_ARITHMETIC (no command: specified, not built). Rows in `lane2/reruns.jsonl`: T_MOD_NAME_OFFLINE **PASS**,
+matching its record (2 cases, 380 s) [measured]; T_DIG_TIME_ARITHMETIC UNRUN, as recorded. No other
+rerun was started: the Conductor's pipe stop (act ct_000746) came first.
 
 ## Planted
-(pending)
+Not run: stopped (act ct_000746) before the planted-fault loop.
 
 ## Faults
-(pending)
+Three Problems, all `against: mod`, all PENDING (`lane2/faults.json`; mod ledger events in
+`ledger/JUDGE.judge-1796608921.jsonl`). Found by reading the callers of the kernels lane 1 passed:
+- `RIMMANDRAKE_CHARGE_FOUNTAIN_DRAW_TO_PUMP_RATE` (bigger_pump_serves_more, fountain_runs_and_returns): the fountain draws
+  1000 dL per working pump each cycle and charges no pump's rate ledger, so one small pump feeds any number of fountains.
+- `RIMMANDRAKE_ADD_OUTFLOW_HOSE_LIQUID_CHOICE` (set_liquid_per_tank_and_outlet, miss_of 1): the bar and the scope page name
+  the outflow hose, but no hose end carries a chosen liquid.
+- `RIMMANDRAKE_LIST_FOUNTAIN_ENDS_ON_NETWORK_PANEL` (monitor_opens_network_panel, miss_of 1): the panel lists no fountain
+  (or hose) end and cannot change a fountain's choice.
+Polish: none filed. INFO kept from lane 1: a second Mod Settings entry "FlowWorks: Water effects" (RiverSteamMod).
 
 ## Fixes
-(pending)
+None: stopped (act ct_000746) before any fix was started.
 
 ## Steward's decisions enacted
-(pending)
+The sealed decision (2026-12-06 5:53 PM PST): "No second blind round ... the only thing owed is the steward's one fresh
+read of the four mod fixes of this cycle". It gives this judge nothing to enact; it says this round should not have opened,
+and the Conductor's stop order of 6:21 PM PST (act ct_000746: "blind cycle 2, which my advance opened by mistake") agrees.
 
 ## Tests edited
-(pending)
+None (`tests_edited.json` is empty).
 
 ## Unsettled
-(pending)
+The 27 `not_kernel` lane-1 rows (Stage 6). The three Problems above, unfixed.
 
 ## Exit
-offline_bars: {mod_named_earth_and_water: red}
-problems_open: 0
+offline_bars: {mod_named_earth_and_water: green}
+problems_open: 3
 exit_met: false
 
 ## Owed
-(pending)
+Stopped by the Conductor (act ct_000746) because this round was opened by mistake. If the round is resumed: the reruns of
+the changed deciders, the planted faults, and the three fixes (red first). If the owner passes the round on his word, the
+three Problems still stand against the mod and should go to its next builder (they are real bar gaps, not test faults).

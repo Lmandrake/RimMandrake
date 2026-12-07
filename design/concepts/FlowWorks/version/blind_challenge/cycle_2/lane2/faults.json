@@ -1,0 +1,56 @@
+{
+ "faults": [
+  {
+   "id": "RIMMANDRAKE_CHARGE_FOUNTAIN_DRAW_TO_PUMP_RATE",
+   "class": "Problem",
+   "bar": "bigger_pump_serves_more",
+   "criterion": "A larger pump keeps more outlets running at once ... it keeps fed a set of outlets that a small pump cannot",
+   "evidence": [
+    "src/RimMandrake/FlowWorks/Source/Machinery/Building_RM_Fountain.cs TickRare: pumpOfferDl += 1000 per working pump; no RM_PumpLedger.TakeFlow for the fountain's draw",
+    "Building_LiquidPump.cs charges only its own draws/pours and sprinkler pulses to ledger"
+   ],
+   "would_pass": "one small pump (RateDl(1) = 10000 dL a cycle) cannot feed 11 fountains 1000 dL each in one cycle; a refurbished station can",
+   "smallest_fix": "with pumpRateEnabled, the fountain's offer per pump is min(1000, ledger.FlowRoom) and its draw is charged to those ledgers (a Verse-free kernel tested in FountainLoopChecks); rate off keeps 1000 per pump",
+   "verdict_on_criterion": "fails for fountains as outlets",
+   "status": "PENDING",
+   "against": "mod",
+   "miss_of": 0,
+   "unfixed": "stopped by the Conductor's pipe stop (act ct_000746) before the fix was started"
+  },
+  {
+   "id": "RIMMANDRAKE_ADD_OUTFLOW_HOSE_LIQUID_CHOICE",
+   "class": "Problem",
+   "bar": "set_liquid_per_tank_and_outlet",
+   "criterion": "picks the liquid at each fountain, sprinkler and outflow hose ... an outlet whose liquid is not on hand waits",
+   "evidence": [
+    "no chosenLiquid in Source/Hose/CompHoseReel.cs",
+    "RM_LiquidNet.DumpDrain, Building_LiquidPump.TryDraw (outflow) and PourToOutflow release the tank's or source's liquid with no per-end choice",
+    "scope_proposal_0.2.0.md: 'Pick the liquid at the fountain, sprinkler or outflow hose. A mismatched outlet waits.'"
+   ],
+   "would_pass": "an Outflow hose end set to water lets no chemfuel out; unset keeps 0.1.0 behaviour",
+   "smallest_fix": "CompHoseReel saved chosenLiquid + picker gizmo on an Outflow end; RM_LiquidPickerMath.OutflowAllows(pickerOn, chosen, liquid); the three outflow paths skip an end that does not allow the liquid",
+   "verdict_on_criterion": "fails: the outflow hose has no chooser",
+   "status": "PENDING",
+   "against": "mod",
+   "miss_of": 1,
+   "unfixed": "stopped by the Conductor's pipe stop (act ct_000746) before the fix was started"
+  },
+  {
+   "id": "RIMMANDRAKE_LIST_FOUNTAIN_ENDS_ON_NETWORK_PANEL",
+   "class": "Problem",
+   "bar": "monitor_opens_network_panel",
+   "criterion": "reads in one panel ... every end's chosen liquid, and can change an end's choice there",
+   "evidence": [
+    "RM_NetworkMonitor.BuildModelFor lists Tank, Sprinkler, Pump, Monitor only",
+    "RM_NetworkMonitor.ApplyChoiceById sets tanks and sprinklers only"
+   ],
+   "would_pass": "a fountain (and an outflow hose end) on a monitored network shows in the panel with its choice and can be changed there",
+   "smallest_fix": "add Fountain and Hose outflow endpoints in BuildModelFor; ApplyChoiceById sets Building_RM_Fountain.chosenLiquid and the reel's chosenLiquid",
+   "verdict_on_criterion": "fails for fountain ends",
+   "status": "PENDING",
+   "against": "mod",
+   "miss_of": 1,
+   "unfixed": "stopped by the Conductor's pipe stop (act ct_000746) before the fix was started"
+  }
+ ]
+}
