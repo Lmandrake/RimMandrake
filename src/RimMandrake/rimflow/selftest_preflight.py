@@ -327,6 +327,21 @@ def t_no_run_is_unmeasured():
         ok(not M.read_preflight_exit(root, MOD, "0.1.0")[0], "--no-run: the exit refuses")
     finally:
         shutil.rmtree(root, ignore_errors=True)
+    # 0 built offline tests under --no-run: nothing was skipped, so offline_green passes and agrees with read_preflight_exit
+    tt = table()
+    tt["tests"].pop("T_OK")
+    tt["bars"][1]["decides"] = ["sc_a"]
+    tt["bars"][1]["offline_green_today"] = False
+    root = fixture(tt)
+    try:
+        rc, pf = run(root, "--no-run")
+        c = [x for x in pf["checks"] if x["id"] == "offline_green"][0]
+        ok(rc == 0 and c["verdict"] == "pass" and pf["verdict"] == "pass"
+           and M.read_preflight_exit(root, MOD, "0.1.0")[0],
+           "--no-run with 0 built offline tests: offline_green passes and exit passes (rc %s, %s)" % (
+               rc, (pf or {}).get("verdict")))
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
 
 
 def t_an_interaction_removed_or_moved_scene_passes():

@@ -388,8 +388,8 @@ def preflight(root, mod, run_tests=True, runner=run_command):
     f, verdict = [], None
     built = [(tid, x) for tid, x in sorted(T.items()) if x.get("kind") == "offline" and not x.get("new")]
     if not run_tests:
-        verdict = "unmeasured"
         if built:
+            verdict = "unmeasured"
             f.append(("%d built offline tests" % len(built), "not run (--no-run)", "run the preflight with its tests", S2))
     else:
         for tid, x in built:
