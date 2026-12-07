@@ -1699,9 +1699,35 @@ def plan_restart(rec, facts, run, now, stop=None, stop_unread=None):
     return dict(base, act="restart", target=opened[0], why="%d member(s) still open (%s)" % (len(opened), ", ".join(opened)))
 
 
-def conductor_say(line, now=None):
+_SHADOW_ITEM_RX = re.compile(r"\b((?:[A-Z][A-Z0-9]*_){2,}[A-Z0-9]+)\b")
+
+
+def _shadow_bundle_line(line, now):
+    if re.search(r"ENDED: every member has an outcome", line):
+        return
+    import handoff_record as HR
+    if re.search(r"ALARM .*not restarted", line):
+        kind, outcome, reason = "bundle not restarted (alarm)", "failed", "launch-failed"
+    elif re.search(r"fresh reader", line):
+        kind, outcome, reason = "bundle fresh reader event", "info", "-"
+    elif re.search(r"REFUSED|refused|stopped|STOPPED", line):
+        kind, outcome, reason = "bundle refused or stopped", "refused", "fix-unknown"
+    else:
+        kind, outcome, reason = "other bundle line", "info", "-"
+    m_item = _SHADOW_ITEM_RX.search(line)
+    m_bid = re.search(r"work bundle (\S+)", line)
+    about = "run:%s" % (m_bid.group(1) if m_bid else "work_bundle")
+    HR.shadow_write({"writer": "work_bundle", "ticket": m_item.group(1) if m_item else "none",
+                     "about": about, "kind": kind, "outcome": outcome, "reason": reason,
+                     "evidence": about, "text": "WORK BUNDLE: " + line}, now=now)
+
+
+def conductor_say(line, now=None, *, emit_handoff=True):
     import detached_helper as DH
-    DH.conductor_line(line, now or time.time(), head="WORK BUNDLE")
+    t = time.time() if now is None else now
+    DH.conductor_line(line, t, head="WORK BUNDLE")
+    if emit_handoff:
+        _shadow_bundle_line(line, t)
 
 
 def refusal_line(bundle, member, outcome):
@@ -1715,7 +1741,7 @@ def deliver_refusals(bundle, now, say=None):
     if not any(o.get("reason") and o.get("refusal_run") and m not in (bundle.get("told") or ())
                for m, o in (bundle.get("outcomes") or {}).items()):
         return
-    say = say or (lambda line: conductor_say(line, now))
+    say = say or (lambda line: conductor_say(line, now, emit_handoff=False))
     with _lock():
         rec = store_read(bundle["id"]) or bundle
         told = set(rec.get("told") or [])
@@ -1745,6 +1771,7 @@ def deliver_refusals(bundle, now, say=None):
 def note_end(bid, q, unit, now, say=None):
     """Write what a run's end decided on the record: outcomes, the unit's count, the state; each refusal and a raise
     reach the Conductor log once."""
+    custom_say = say
     say = say or (lambda line: conductor_say(line, now))
     lk = _lock()
     try:
@@ -1783,7 +1810,7 @@ def note_end(bid, q, unit, now, say=None):
         lk.close()
     import game_names as GN
     if GN.machine() != "stevedesktop":
-        deliver_refusals(rec, now, say=say)
+        deliver_refusals(rec, now, say=custom_say)
     for line in lines:
         try:
             say(line)

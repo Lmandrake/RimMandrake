@@ -1212,7 +1212,8 @@ def clone_return_handoff(rec, now, steps, root, failure=None):
             H.write({"writer": "detached_helper", "kind": H.CLONE_KEEP_KIND, "reason": "clone-kept",
                      "outcome": "failed", "ticket": ticket if ticket_state else "none", "ticket_state": ticket_state,
                      "about": "clone:" + rec["clone"], "evidence": record_path(rec["unit"], root),
-                     "next_act": failure, "text": clone_return_text(rec, "KEPT", steps), "at": iso(now)})
+                     "next_act": failure, "text": "DETACHED RUN ENDED: " + clone_return_text(rec, "KEPT", steps),
+                     "at": iso(now)})
     except (OSError, H.Refused) as e:
         steps.append("handoff journal FAILED: %s" % e)
 
@@ -2956,6 +2957,38 @@ def conductor_log_path():
         return REAL_LOG
 
 
+_SHADOW_END_RULES = (
+    (r": killed: killed by pipe stop", "run ended: killed by a pipe stop", "failed", "killed-by-stop"),
+    (r": killed: exit-code", "run ended: killed, exit code", "failed", "killed-system"),
+    (r": killed: unknown", "run ended: killed, cause unknown, no result", "failed", "killed-system"),
+    (r": killed\b", "run ended: killed (other cause)", "failed", "killed-system"),
+    (r": timeout\b", "run ended: timeout", "failed", "killed-system"),
+    (r": exit-code/claude-error", "run ended: claude error", "failed", "killed-system"),
+    (r": exit-code", "run ended: exit code", "failed", "fix-unknown"),
+    (r": (?:account|limit|quota)", "run ended: account limit", "failed", "fix-unknown"),
+    (r"clone \S+ (?:not returned|kept|could not)", "clone not returned", "failed", "fix-unknown"),
+    (r"^[^:]*: unknown \(", "run ended: outcome unknown (no exit read)", "failed", "no-result"),
+)
+
+
+def _shadow_run_end_line(text, now):
+    if re.match(r"^\S+ on \S+(?: \([A-Z]+ seat\))?(?: on \w+)?: success\b", text):
+        return
+    if re.search(r"clone \S+ (?:returned|KEPT)", text):
+        return
+    import handoff_record as HR
+    kind, outcome, reason = "run ended: other", "info", "-"
+    for rx, k, oc, rs in _SHADOW_END_RULES:
+        if re.search(rx, text):
+            kind, outcome, reason = k, oc, rs
+            break
+    unit = text.split(None, 1)[0] if text.strip() else "detached_helper"
+    m_item = re.search(r"\bon ((?:[A-Z][A-Z0-9]*_){2,}[A-Z0-9]+)\b", text)
+    HR.shadow_write({"writer": "detached_helper", "ticket": m_item.group(1) if m_item else "none",
+                     "about": "run:" + unit, "kind": kind, "outcome": outcome, "reason": reason,
+                     "evidence": "run:" + unit, "text": "DETACHED RUN ENDED: " + text}, now=now)
+
+
 def conductor_line(text, now, path=None, head="DETACHED RUN ENDED"):
     """One line in the Conductor log. Same guard as dispatcher.conductor_log: a test process never writes the real log.
     head: the line's kind (stop_resume writes "STOP RESUME")."""
@@ -2968,6 +3001,8 @@ def conductor_line(text, now, path=None, head="DETACHED RUN ENDED"):
     conductor_log_guard.refuse_if_test(path)
     with open(path, "a", encoding="utf-8") as f:
         f.write("\n%s — %s: %s\n" % (iso(now), head, text))
+    if head == "DETACHED RUN ENDED":
+        _shadow_run_end_line(text, now)
     return path
 
 

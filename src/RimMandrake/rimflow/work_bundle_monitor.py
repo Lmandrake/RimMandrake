@@ -1487,7 +1487,12 @@ def _spend(V, report_tok):
 
 def _say(text, now):
     import detached_helper as DH
+    import handoff_record as HR
     DH.conductor_line(text, now, head="TEMPORARY WORK BUNDLE MONITOR")
+    HR.shadow_write({"writer": "work_bundle", "ticket": "none", "about": "run:work_bundle",
+                     "kind": "monitor report written", "outcome": "info", "reason": "-",
+                     "evidence": "work_bundle_monitor",
+                     "text": "TEMPORARY WORK BUNDLE MONITOR: " + text}, now=now)
 
 
 # ------------------------------------------------------------------------------------------------ readers -------

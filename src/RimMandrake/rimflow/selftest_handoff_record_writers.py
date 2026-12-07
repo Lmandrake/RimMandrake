@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""selftest_handoff_record_writers.py - verify §7 shadow writers match measure.py + census() with zero gaps.
+
+Design: design/specs/2026-12-06-pipeline-integration/design.md §7 and §9.
+Item: RIMMANDRAKE_MOVE_WRITERS_TO_HANDOFF_FORM_SINGLY.
+Every test writes only temporary Conductor logs and temporary hand-off journals (never live files).
+Exit 0 all pass; 1 a test failed (named).
+"""
+import datetime as dt
+import os
+import shutil
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+for _p in (HERE, os.path.join(REPO, "src", "RimMandrake", "Utils")):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+import handoff_record as HR  # noqa: E402
+
+os.environ["RM_UNDER_SELFTEST"] = "1"
+T0 = dt.datetime(2026, 12, 7, 10, 0, tzinfo=dt.timezone.utc)
+TS = T0.timestamp()
+FAILS = []
+TMP = tempfile.mkdtemp(prefix="selftest_handoff_writers_")
+
+
+def _env_ctx(tag):
+    """Prepare isolated temp log + temp handoff journal + temp dispatcher state for one writer test."""
+    d = os.path.join(TMP, tag)
+    os.makedirs(d, exist_ok=True)
+    log_p = os.path.join(d, "conductor_log.md")
+    j_p = os.path.join(d, "handoffs.jsonl")
+    open(log_p, "w", encoding="utf-8").close()
+    return d, log_p, j_p
+
+
+def _check_census(log_p, j_p, writer, expected_verdicts=("both", "cutover")):
+    """Parse `log_p` with measure.py (exact census pipeline) and verify every line of `writer` matched and no gap row."""
+    M = HR._measure()
+    orig_log = M.SRC["conductor_log"]
+    M.SRC["conductor_log"] = log_p
+    try:
+        lines = HR.conductor_lines(T0 - dt.timedelta(hours=1), T0 + dt.timedelta(hours=1), M=M)
+    finally:
+        M.SRC["conductor_log"] = orig_log
+    c = HR.census(days=7, path=j_p, now=T0 + dt.timedelta(minutes=5), lines=lines)
+    got = c[writer]
+    assert got["old"] > 0, "%s wrote 0 classified lines to %s (all lines: %r)" % (writer, log_p, lines)
+    assert got["matched"] == got["old"], "%s matched %d of %d old lines (%r)" % (writer, got["matched"], got["old"], got)
+    assert got["verdict"] in expected_verdicts, "%s verdict=%s, want one of %r (%r)" % (
+        writer, got["verdict"], expected_verdicts, got)
+    recs = [r for r in HR.state(HR.read_events(j_p)).values() if r.get("writer") == writer]
+    gaps = [(r["kind"], r["reason"]) for r in recs if r.get("route_row") == "gap"]
+    assert not gaps, "%s hit router table gap(s): %r" % (writer, gaps)
+    return got, recs
+
+
+def _with_env(env_updates, fn):
+    saved = {k: os.environ.get(k) for k in env_updates}
+    try:
+        for k, v in env_updates.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+        return fn()
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+
+def run(fn):
+    name = fn.__name__[2:]
+    try:
+        fn()
+        print("PASS %s" % name)
+    except Exception as e:  # noqa: BLE001
+        FAILS.append(name)
+        print("FAIL %s: %s: %s" % (name, type(e).__name__, e))
+
+
+def t_work_bundle_other_lines_shadow_and_match_census():
+    import work_bundle as WB
+    import work_bundle_monitor as WBM
+    d, log_p, j_p = _env_ctx("work_bundle")
+
+    def go():
+        WB.conductor_say("ALARM work bundle b-1 (rimflow) is not restarted: 3 failures", TS)
+        WB.conductor_say("work bundle b-2 (rimflow) STOPPED: operator stopped", TS)
+        WB.conductor_say("work bundle b-3 (rimflow) GATED: its restart never started (no slot)", TS)
+        WBM._say("report written for b-1", TS)
+
+    _with_env({"RM_CONDUCTOR_LOG": log_p, "RM_HANDOFF_JOURNAL": j_p, "RM_DISPATCHER_STATE": d}, go)
+    got, recs = _check_census(log_p, j_p, "work_bundle")
+    assert got["old"] == 4 and len(recs) == 4, (got, len(recs))
+
+
+def t_list_dispatch_lines_shadow_and_match_census():
+    import list_dispatch as LD
+    d, log_p, j_p = _env_ctx("list_dispatch")
+
+    def go():
+        LD.conductor_need("the Workshop lane holds 2 ready tickets while SteveDesktop is free", TS, path=log_p)
+        LD.conductor_need("RIMMANDRAKE_FAKE_ONE: Work runs r1, r2 ended and the check still fails", TS, path=log_p)
+        LD.conductor_need("RIMMANDRAKE_FAKE_TWO: close-fix run r3 ended and rimflow close still refuses (a guard)", TS,
+                          path=log_p)
+        LD.conductor_need("RIMMANDRAKE_FAKE_THREE: 2 launches in a row never started", TS, path=log_p)
+        row = {"item": "RIMMANDRAKE_FAKE_FOUR", "shape_failure": ("fix-unknown", "rm-shape-1"),
+               "need": {"outcome": "RIMMANDRAKE_FAKE_FOUR: Shape run rm-shape-1 ended and the item still has neither",
+                        "why_not_recovered": "ended unshaped", "smallest_act": "shape it"}}
+        LD._report_shape_failure(row, TS)
+        LD.conductor_need(LD._need_text(row["need"]), TS, path=log_p, emit_handoff=False)
+
+    _with_env({"RM_CONDUCTOR_LOG": log_p, "RM_HANDOFF_JOURNAL": j_p, "RM_DISPATCHER_STATE": d}, go)
+    got, recs = _check_census(log_p, j_p, "list_dispatch")
+    assert got["old"] == 5 and len(recs) == 5, (got, len(recs))
+
+
+def t_detached_helper_run_ends_and_clone_kept_match_census():
+    import detached_helper as DH
+    d, log_p, j_p = _env_ctx("detached_helper")
+
+    def go():
+        DH.conductor_line("rm-detached-1 on RIMMANDRAKE_FAKE_ONE (BENCH seat): killed: killed by pipe stop, 10 s, 0 weighted tokens. -. Output /tmp/o. READ: rimflow show RIMMANDRAKE_FAKE_ONE.", TS, path=log_p)
+        DH.conductor_line("rm-detached-2 on RIMMANDRAKE_FAKE_TWO (BENCH seat): timeout, 120 s, 0 weighted tokens. -. Output /tmp/o. READ: rimflow show RIMMANDRAKE_FAKE_TWO.", TS, path=log_p)
+        DH.conductor_line("rm-detached-3 on RIMMANDRAKE_FAKE_THREE on stevedesktop: unknown (- -), 10 s. -. Output /tmp/o. READ: rimflow show RIMMANDRAKE_FAKE_THREE.", TS, path=log_p)
+        rec = {"unit": "rm-detached-4", "item": "RIMMANDRAKE_FAKE_FOUR", "clone": "/tmp/clone-4"}
+        steps = ["kept: busy"]
+        DH.clone_return_handoff(rec, TS, steps, d, failure="busy")
+        DH.conductor_line(DH.clone_return_text(rec, "KEPT", steps), TS, path=log_p)
+
+    _with_env({"RM_CONDUCTOR_LOG": log_p, "RM_HANDOFF_JOURNAL": j_p, "RM_DISPATCHER_STATE": d}, go)
+    got, recs = _check_census(log_p, j_p, "detached_helper")
+    assert got["old"] == 4 and len(recs) == 4, (got, len(recs))
+
+
+def main():
+    for fn in (
+            t_work_bundle_other_lines_shadow_and_match_census,
+            t_list_dispatch_lines_shadow_and_match_census,
+            t_detached_helper_run_ends_and_clone_kept_match_census,
+    ):
+        run(fn)
+    shutil.rmtree(TMP, ignore_errors=True)
+    if FAILS:
+        print("FAILED: %s" % ", ".join(FAILS))
+        return 1
+    print("ALL PASS (%s)" % os.path.basename(__file__))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

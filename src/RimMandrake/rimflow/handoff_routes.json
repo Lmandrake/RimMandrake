@@ -523,6 +523,16 @@
    "act": "none"
   },
   {
+   "id": "lane-idle-alarm",
+   "match": {
+    "kind": [
+     "lane idle while a machine is free"
+    ]
+   },
+   "to": "Conductor",
+   "act": "inspect why the Workshop lane holds ready tickets while a machine is free"
+  },
+  {
    "id": "decisions",
    "match": {
     "kind": [
