@@ -4399,3 +4399,11 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced to `18080bfe9cf`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2270 matched`: `src/RimMandrake/rimflow/selftest_router_sim.py`), and Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing from 39 digest files). Proceeding to Kind 3 unread pipeline files, then checking Kind 5 def audits.
 - landed: main (with this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+## SCAN_UNREAD_PIPELINE router-simulator (1 file)   Mon Dec  7 14:32:14 PST 2026
+- files: src/RimMandrake/rimflow/selftest_router_sim.py
+- result: CLEAN
+- what: Read `selftest_router_sim.py` whole against `design/specs/2026-12-01-router-simulator/boundary.md`, `router_sim.py`, and `router_sim_cases.json`. `boundary_check.py` covered 8 of 8 promises, `code_review_status.py check src/RimMandrake/rimflow/router_sim.py` read CLEAN, and `selftest_router_sim.py` passed (`Ran 9 tests`, `OK`), including `t_simulation_isolates_live_host_state` verifying that `S.replay` on `gemini-sonnet-portfolio` does not read live `list_dispatch` state, Work Desktop room, Augur/Antigravity readings, Codex state, or `whole_jobs.read_room` even with `test_process.under_test` forced `False`. Marked `selftest_router_sim.py` clean at `56e194e6c22`. `gemini_scan_census.py` reads `RESULT: 0 left of 2270 matched`.
+- landed: main (with this log entry and clean record)
+- machine: nothing
