@@ -14342,3 +14342,4 @@
 {"seat":"RUNNER","event":"raise","id":"OPS_MATURATION_HAND_ACT_UNFOLDED_ZLWA","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-07T14:47:53Z","tsn":1796654873393426356}
 {"seat":"RUNNER","event":"live","id":"OPS_INGAME_VISIT_NO_PROGRESS_FYQL","result":"broken","detail":"Ops alarm INGAME_VISIT_STUCK: Pyrelands visit 1: 1 bridge check(s) owed and none run for 13.0 h -- maturation.ingame_visit_stuck_h = 12.97 h since a check of an","ts":"2026-12-07T14:48:04Z","tsn":1796654884644441901}
 {"seat":"RUNNER","event":"raise","id":"OPS_INGAME_VISIT_NO_PROGRESS_FYQL","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-07T14:48:17Z","tsn":1796654897578876720}
+{"seat":"RUNNER","event":"live","id":"OPS_MATURATION_HAND_ACT_UNFOLDED_ZLWA","result":"kept","detail":"sweep: running again","ts":"2026-12-07T14:48:44Z","tsn":1796654924580826733}
