@@ -92,10 +92,15 @@ def t_a_long_check_is_named():
     rec, proj, _, _, short = fixture()
     now, tmp = NOW, TMP
     row = RP.peek_run(rec, now, proj, repo=tmp)
-    check("a-long-check-is-named", row.get("long") == ["sc_barrage"] and row.get("progress") ==
+    shown = RP.show_text([row], now)
+    check("a-long-check-is-named", row.get("long") == ["sc_barrage"] and row.get("checks") == [["sc_barrage", 4140]]
+          and row.get("progress") ==
           "PROGRESS: theory: perf | experiment: sc_barrage again | reading: 3 fps | next: retry"
           and row.get("message") == "Retrying sc_barrage on ArchSmall."
-          and row.get("mod") == MOD and row.get("item") == "ITEM_u-long", json.dumps(row)[:400])
+          and row.get("mod") == MOD and row.get("item") == "ITEM_u-long"
+          and all(s in shown for s in ("u-long", "sc_barrage 69 min", "ITEM_u-long",
+                                       "PROGRESS: theory: perf", "Retrying sc_barrage on ArchSmall.")),
+          json.dumps(row)[:400] + " | " + shown[:300])
     r2 = RP.peek_run(short, T0 + 900, proj, repo=tmp)
     check("a-long-check-is-named: 15 min is not long", r2.get("long") == [] and r2["checks"][0][0] == "sc_spared",
           json.dumps(r2)[:300])
@@ -176,6 +181,23 @@ def t_one_run_never_stops_the_others():
     _, rows, by = _tick_rows()
     check("one-run-never-stops-the-others", str(by["u-gone"].get("blind", "")).startswith("could not look")
           and by["u-long"].get("long") == ["sc_barrage"], json.dumps(rows)[:400])
+    _, proj, root, _, _ = fixture()
+    orig = RP.peek_run
+
+    def flaky(rec, now, projects=None, repo=RP.REPO, mod=None):
+        if rec.get("unit") == "u-other":
+            raise RuntimeError("boom")
+        return orig(rec, now, projects, repo, mod)
+    RP.peek_run = flaky
+    try:
+        rows2 = RP.peek(NOW, root=root, projects=proj, repo=TMP, units={"u-other": MOD, "u-long": MOD})
+    finally:
+        RP.peek_run = orig
+    by2 = {r["unit"]: r for r in rows2}
+    check("one-run-never-stops-the-others: a raising look reads blind",
+          str(by2["u-other"].get("blind", "")).startswith("could not look")
+          and "RuntimeError" in str(by2["u-other"].get("blind", ""))
+          and by2["u-long"].get("long") == ["sc_barrage"], json.dumps(rows2)[:400])
 
 
 def t_the_conductor_is_asked_once():
@@ -189,7 +211,7 @@ def t_the_conductor_is_asked_once():
     line = logged[0] if logged else ""
     asks = all(w in line for w in ("sensible", "Defer", "re-examine", "cheaper test", "raise it with him"))
     check("the-conductor-is-asked-once", len(logged) == 1 and line.startswith(RP.HEAD + ": u-long") and asks
-          and "sc_barrage" in line and len(rd.get("needs_conductor") or []) == 1 and not rd2.get("needs_conductor")
+          and "69 min on check sc_barrage" in line and len(rd.get("needs_conductor") or []) == 1 and not rd2.get("needs_conductor")
           and rd2["peek"]["long"] == {"u-long": ["sc_barrage"]}, "%s | %s" % (logged, rd2.get("needs_conductor")))
     def peek_with_second_long(n, units):
         rows = fx["peek"](n, units)
