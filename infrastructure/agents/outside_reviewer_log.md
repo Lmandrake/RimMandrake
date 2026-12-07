@@ -3828,3 +3828,9 @@ Outcome: CLEAN
 - what: Read both files whole against `scene.py`, `selftest_scene_identity_ignores_ledger.py`, and covering role tests. `boundary_check.py` covers 8 of 8 promises on `scene-run-identity`, and `selftest_scene_identity_ignores_ledger.py` passed (9/9). `code_review_status.py check` reads CLEAN on `builder.md` across all three covering pages (62/62, 18/18, 10/10). `selftest_offline_model_rule.py`, `selftest_fresh_judge_beside_game.py`, and `selftest_effort_ladder.py` all passed. Added one polish note on `2026-12-03-scene-run-identity/polish.md` for `_pathspec_chunks` dropping exclusions across chunks in flagged `scene.py`. Marked both files clean at `77ed5fbdddd`. `gemini_scan_census.py` reads `RESULT: 0 left of 2230 matched`.
 - landed: main (with this log entry, clean records, and polish note)
 - machine: nothing
+
+
+## RIMMANDRAKE_RESTART_GEMINI_WORKER_ITSELF_WHEN_ITS_CODE_CHANGES   2026-12-07 03:43 PST
+- result: HANDED BACK
+- why: no outcome check on marked ticket
+- machine: MT-515497
