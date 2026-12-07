@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_handoff_record.py",
+  "seconds": 1.5,
+  "inputs": [
+    "src/RimMandrake/rimflow/handoff_record.py",
+    "src/RimMandrake/rimflow/handoff_routes.json",
+    "src/RimMandrake/rimflow/test_process.py",
+    "src/RimMandrake/rimflow/conductor_log_guard.py"
+  ],
+  "_why": "the promises of the hand-off record (boundary.md beside design/specs/2026-12-06-pipeline-integration/design.md)"
+}

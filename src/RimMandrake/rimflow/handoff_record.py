@@ -1,0 +1,935 @@
+#!/usr/bin/env python3
+"""handoff_record.py - the hand-off record: one small fixed form for each program's result, one journal, one router.
+
+    python3 src/RimMandrake/rimflow/handoff_record.py write --writer W --kind K --outcome O [--reason R] [--ticket ID |
+            --about A] [--next-act TEXT] [--evidence P] [--text TEXT] [--ticket-state S]
+    python3 src/RimMandrake/rimflow/handoff_record.py route --json '<record>'      route one record, write nothing
+    python3 src/RimMandrake/rimflow/handoff_record.py inbox <program> [--json]     the unsettled records to <program>
+    python3 src/RimMandrake/rimflow/handoff_record.py settle <key> --by <program> --act "<what it did>"
+    python3 src/RimMandrake/rimflow/handoff_record.py census [--days N] [--check] [--retired]
+    python3 src/RimMandrake/rimflow/handoff_record.py replay [--check] [--json]
+
+Design: design/specs/2026-12-06-pipeline-integration/design.md (the form §3, the router §4, the journal and its keys
+§4.1). Promises and their tests: boundary.md beside it; selftest_handoff_record.py. Item
+RIMMANDRAKE_BUILD_HANDOFF_FORM_ONE_WRITER_ONE_TABLE.
+
+The module is named handoff_record, not handoff: src/RimMandrake/Utils/handoff.py is the session handoff tool, and
+rimflow programs put Utils on sys.path, so a rimflow/handoff.py would shadow it (or be shadowed by it) at `import handoff`.
+
+The journal is append-only JSON lines, one event per line: `record` (a new record, its fields whole), `repeat` (the
+same unsettled case written again) and `settle` (the receiver acted, or nothing more is needed). The state of a record
+is the replay of its events. Every write and settle holds an exclusive lock on `<journal>.lock`, so the read that finds
+an unsettled twin and the append that follows are one step.
+
+Exit codes of the command line: 0 done (or, for --check, the check holds); 1 the check does not hold; 2 refused (the
+line names the field and its repair); 3 could not look (the journal, the ledger or the Conductor log could not be read).
+"""
+import argparse
+import contextlib
+import datetime as dt
+import fcntl
+import hashlib
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+ROUTES = os.path.join(HERE, "handoff_routes.json")
+LIVE_JOURNAL = "/mnt/d/ClaudeWork/rimmandrake/dispatcher/handoffs.jsonl"
+ENV_JOURNAL = "RM_HANDOFF_JOURNAL"
+
+CLOSED = ("done", "dropped", "superseded")
+OUTCOMES = ("done", "refused", "failed", "alarm", "info")
+NEEDS_REASON = ("refused", "failed")          # these outcomes name why the writer could not finish
+ABOUT_KINDS = ("incident", "run", "clone", "seat", "mod", "branch")
+FIELDS = ("writer", "ticket", "kind", "to", "next_act", "outcome", "reason", "about", "ticket_state", "try", "repeats",
+          "at", "evidence", "text")
+SPECIAL_RECEIVERS = ("Conductor", "owner", "nobody")
+RESOURCE_ABOUT = ("clone", "branch")         # a subject that outlives its ticket: a closed ticket does not silence it
+WRITER_ITSELF = "writer"                      # a route row whose receiver is the record's own writer
+
+
+class Refused(ValueError):
+    """A record that cannot be repaired: the message names the field and what it takes."""
+
+
+class CouldNotLook(OSError):
+    """A source (the journal, the routes table, the ledger, the Conductor log) could not be read."""
+
+
+class TestWroteLiveJournal(OSError):
+    """A test process tried to write the real journal."""
+
+
+# ---- time ------------------------------------------------------------------------------------------------------------
+
+def utcnow():
+    return dt.datetime.now(dt.timezone.utc)
+
+
+def iso(t):
+    return t.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def parse_iso(s):
+    try:
+        t = dt.datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+    return t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc)
+
+
+# ---- the table -------------------------------------------------------------------------------------------------------
+
+def load_routes(path=None):
+    try:
+        with open(path or ROUTES, encoding="utf-8") as f:
+            t = json.load(f)
+    except (OSError, ValueError) as e:
+        raise CouldNotLook("the routes table %s could not be read: %s" % (path or ROUTES, e))
+    for k in ("reasons", "kinds", "writers", "receivers", "rows", "inbox_limit_h"):
+        if k not in t:
+            raise CouldNotLook("the routes table %s has no %r" % (path or ROUTES, k))
+    return t
+
+
+def match(row, rec):
+    """True when every condition of the row's `match` holds for the record. An absent condition matches anything."""
+    m = row.get("match", {})
+    for f in ("outcome", "reason", "kind", "writer"):
+        if f in m and rec.get(f) not in m[f]:
+            return False
+    t = int(rec.get("try") or 1)
+    if "try_min" in m and t < m["try_min"]:
+        return False
+    if "try_max" in m and t > m["try_max"]:
+        return False
+    if "ticket" in m:
+        has = rec.get("ticket") not in (None, "", "none")
+        if m["ticket"] == "none" and has:
+            return False
+        if m["ticket"] == "any" and not has:
+            return False
+        if m["ticket"] == "open" and not (has and rec.get("ticket_state") == "open"):
+            return False
+    return True
+
+
+def row_of(table, row_id):
+    return next((r for r in table["rows"] if r["id"] == row_id), None)
+
+
+def route(rec, table=None):
+    """-> (to, act, row id) for a record. The record is not changed and nothing is written.
+
+    Before the table: a record about a closed ticket goes to `nobody` (row id `closed-ticket`), unless its subject is a
+    resource that outlives the ticket (`about` clone: or branch:, RESOURCE_ABOUT). Then the first row of the table that
+    matches gives the receiver and the start of the next act. A record that matches no row goes to the Conductor as a
+    gap in the table (row id `gap`)."""
+    table = table or load_routes()
+    if rec.get("ticket_state") in CLOSED and str(rec.get("about") or "").split(":", 1)[0] not in RESOURCE_ABOUT:
+        return "nobody", "none: the ticket is %s" % rec["ticket_state"], "closed-ticket"
+    for row in table["rows"]:
+        if match(row, rec):
+            to = rec.get("writer") if row["to"] == WRITER_ITSELF else row["to"]
+            return to, row["act"], row["id"]
+    return "Conductor", "a gap in the router table: add a row for kind %r, reason %r" % (rec.get("kind"),
+                                                                                      rec.get("reason")), "gap"
+
+
+# ---- the form: repair what a program can repair, refuse the rest by name -----------------------------------------------
+
+def ledger_state(iid):
+    """-> `open`, `done`, `dropped`, `superseded` or None (no such item) from the ledger of this checkout (or
+    RIMFLOW_LEDGER). Raises CouldNotLook when the ledger cannot be read."""
+    sys.path.insert(0, HERE)
+    try:
+        import model as LM
+        if os.environ.get("RIMFLOW_LEDGER"):
+            LM.EVENTS = os.environ["RIMFLOW_LEDGER"]
+        it = LM.replay(LM.read()).items.get(iid)
+    except Exception as e:                       # noqa: BLE001  any failure to read is a could-not-look, never "open"
+        raise CouldNotLook("the ledger could not be read for %s: %s" % (iid, e))
+    if it is None:
+        return None
+    return it.state if it.state in CLOSED else "open"
+
+
+def normalise(raw, table, now=None, state_of=ledger_state):
+    """-> (record, notes). Repairs a fault of form where a program can (each repair is one note); raises Refused, naming
+    the field and what it takes, where it cannot. The router's own fields (`to`, `try`, `repeats`) are never taken from
+    the writer."""
+    rec = {k: raw.get(k) for k in FIELDS}
+    notes = []
+    for k in ("writer", "kind", "outcome"):
+        if not str(rec.get(k) or "").strip():
+            raise Refused("%s is missing: give --%s (%s)" % (k, k.replace("_", "-"), {
+                "writer": "the program's file name without .py, from the writer list of handoff_routes.json",
+                "kind": "one name from the kind list of handoff_routes.json; a new kind comes with its router row",
+                "outcome": "one of " + ", ".join(OUTCOMES)}[k]))
+    if rec["writer"] not in table["writers"]:
+        raise Refused("writer %r is not in the writer list of handoff_routes.json: add it there with its first router "
+                      "row" % rec["writer"])
+    if rec["kind"] not in table["kinds"]:
+        raise Refused("kind %r is not in the kind list of handoff_routes.json: add it there with its router row"
+                      % rec["kind"])
+    if rec["outcome"] not in OUTCOMES:
+        raise Refused("outcome %r is not one of %s" % (rec["outcome"], ", ".join(OUTCOMES)))
+    reason = str(rec.get("reason") or "").strip()
+    if not reason or reason == "-":
+        if rec["outcome"] in NEEDS_REASON:
+            raise Refused("reason is missing: a %s record names why the writer could not finish: one of %s"
+                          % (rec["outcome"], ", ".join(sorted(table["reasons"]))))
+        reason = "-"
+    elif reason not in table["reasons"]:
+        raise Refused("reason %r is not in the reason list: one of %s" % (reason, ", ".join(sorted(table["reasons"]))))
+    rec["reason"] = reason
+    ticket = str(rec.get("ticket") or "").strip() or "none"
+    rec["ticket"] = ticket
+    about = str(rec.get("about") or "").strip()
+    if ticket == "none":
+        if not about:
+            raise Refused("ticket and about are both missing: give --ticket <ID>, or --about <%s>:<value>"
+                          % "|".join(ABOUT_KINDS))
+        rec["ticket_state"] = "none"
+    else:
+        if rec.get("ticket_state") not in ("open",) + CLOSED:
+            st = state_of(ticket)
+            if st is None:
+                raise Refused("ticket %s is not in the ledger: give the item's ID, or --ticket none with --about" % ticket)
+            notes.append("ticket_state read from the ledger: %s" % st)
+            rec["ticket_state"] = st
+    if about and about.split(":", 1)[0] not in ABOUT_KINDS:
+        raise Refused("about %r: the form is <%s>:<value>" % (about, "|".join(ABOUT_KINDS)))
+    rec["about"] = about or None
+    if not parse_iso(rec.get("at")):
+        if rec.get("at"):
+            notes.append("at %r was not an ISO time: replaced by the time of writing" % rec["at"])
+        rec["at"] = iso(now or utcnow())
+    rec["next_act"] = str(rec.get("next_act") or "").strip() or None
+    rec["evidence"] = str(rec.get("evidence") or "").strip() or None
+    for k in ("to", "try", "repeats"):
+        if raw.get(k) not in (None, ""):
+            notes.append("%s given by the writer was ignored: the router fills it" % k)
+    rec["to"], rec["try"], rec["repeats"] = None, None, 0
+    return rec, notes
+
+
+def subject(rec):
+    """The subject of a record: its ticket and its about together (two clones of one ticket are two subjects)."""
+    return "%s/%s" % (rec.get("ticket") or "none", rec.get("about") or "-")
+
+
+def case_of(rec):
+    """The case: what one record stands for while it is unsettled. One case, one record (design.md §4)."""
+    return "%s|%s|%s" % (subject(rec), rec["kind"], rec["reason"])
+
+
+def attempt_of(rec):
+    """The attempt a record reports: its run when the evidence names one (`run:<unit>`), else the record itself. Two
+    reports of one run are one attempt (design.md §4, `try`)."""
+    ev = str(rec.get("evidence") or "")
+    return ev if ev.startswith("run:") else None
+
+
+def try_of(rec, recs):
+    """-> `try` for a new record: 1 + the distinct attempts among the earlier records of the same subject and reason in
+    this work episode. An episode starts after the subject's last record that was written on a closed ticket or with
+    outcome done. A record whose run is already counted takes that attempt's try."""
+    sub, reason = subject(rec), rec["reason"]
+    mine = sorted((r for r in recs.values() if subject(r) == sub), key=lambda r: (r.get("at") or "", r.get("seq") or 0))
+    start = 0
+    for n, r in enumerate(mine):
+        if r.get("ticket_state") in CLOSED or r.get("outcome") == "done":
+            start = n + 1
+    seen = {}
+    for r in mine[start:]:
+        if r["reason"] != reason:
+            continue
+        a = attempt_of(r) or r["key"]
+        seen.setdefault(a, r.get("try") or len(seen) + 1)
+    a = attempt_of(rec)
+    if a and a in seen:
+        return seen[a]
+    return len(seen) + 1
+
+
+def key_of(rec, seq):
+    """A record's key: unique in the journal (its case, its try and its place in the journal), returned by write and
+    inbox; settle takes it, never a case."""
+    return hashlib.sha1(("%s#%d#%d" % (case_of(rec), rec["try"], seq)).encode("utf-8")).hexdigest()[:12]
+
+
+# ---- the journal -----------------------------------------------------------------------------------------------------
+
+def journal_path(path=None):
+    return path or os.environ.get(ENV_JOURNAL) or LIVE_JOURNAL
+
+
+def _guard(path):
+    sys.path.insert(0, HERE)
+    from test_process import under_test
+    if under_test() and os.path.realpath(path) == os.path.realpath(LIVE_JOURNAL):
+        raise TestWroteLiveJournal("a test process may not write the real hand-off journal: set %s to a temp path: %s"
+                                   % (ENV_JOURNAL, path))
+
+
+@contextlib.contextmanager
+def _locked(path):
+    os.makedirs(os.path.dirname(os.path.abspath(path)) or ".", exist_ok=True)
+    with open(path + ".lock", "a") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(lk, fcntl.LOCK_UN)
+
+
+def read_events(path=None):
+    """-> list of events. An absent journal is an empty one (no record was ever written). A line that does not parse
+    raises CouldNotLook: a reader never skips a record."""
+    p = journal_path(path)
+    if not os.path.exists(p):
+        return []
+    out = []
+    try:
+        with open(p, encoding="utf-8") as f:
+            for n, line in enumerate(f, 1):
+                if not line.strip():
+                    continue
+                try:
+                    out.append(json.loads(line))
+                except ValueError:
+                    raise CouldNotLook("the journal %s line %d does not parse" % (p, n))
+    except OSError as e:
+        raise CouldNotLook("the journal %s could not be read: %s" % (p, e))
+    return out
+
+
+def state(events):
+    """Replay the journal -> {key: record}. A record carries `repeats`, `settled` (None or {by, act, at})."""
+    recs = {}
+    for ev in events:
+        k = ev.get("key")
+        if ev.get("ev") == "record":
+            r = {f: ev.get(f) for f in FIELDS}
+            r.update(key=k, settled=None, repeats=0, route_row=ev.get("route_row"), seq=len(recs) + 1,
+                     texts=[ev["text"]] if ev.get("text") else [])
+            recs[k] = r
+        elif ev.get("ev") == "repeat" and k in recs:
+            r = recs[k]
+            r["repeats"] += 1
+            r["last_at"] = ev.get("at")
+            for f in ("evidence", "ticket_state"):          # the newest evidence and state stand
+                if ev.get(f):
+                    r[f] = ev[f]
+            if ev.get("act"):                                # the newest repair stands (a refusal that changed)
+                r["next_act"] = ev["act"]
+            if ev.get("text"):
+                r["texts"].append(ev["text"])
+        elif ev.get("ev") == "settle" and k in recs and not recs[k]["settled"]:
+            recs[k]["settled"] = {"by": ev.get("by"), "act": ev.get("act"), "at": ev.get("at")}
+    return recs
+
+
+def _append(path, ev):
+    with open(path, "a", encoding="utf-8") as f:
+        f.write(json.dumps(ev, sort_keys=True, ensure_ascii=False) + "\n")
+        f.flush()
+        os.fsync(f.fileno())
+
+
+def write(raw, path=None, table=None, now=None, state_of=ledger_state, conductor_log=None):
+    """Write one hand-off record. -> (record, what) where what is `new` or `repeat`.
+
+    The router fills `to`, `try` and `repeats`. A record whose case (subject, kind, reason) has an unsettled record
+    already adds one to that record's `repeats`, and its newest evidence and next act replace the old ones; no new
+    record is written (one record for each case). A new record to the Conductor from a live writer that wrote no old
+    line is also written to the Conductor log while the Conductor does not read the journal (the bridge)."""
+    table = table or load_routes()
+    rec, notes = normalise(raw, table, now=now, state_of=state_of)
+    p = journal_path(path)
+    _guard(p)
+    with _locked(p):
+        recs = state(read_events(p))
+        case = case_of(rec)
+        for r in recs.values():
+            if not r["settled"] and case_of(r) == case:
+                row = row_of(table, r.get("route_row") or "")
+                act = None
+                if rec["next_act"]:
+                    act = "%s: %s" % (row["act"], rec["next_act"]) if row else rec["next_act"]
+                ev = {"ev": "repeat", "key": r["key"], "at": rec["at"], "evidence": rec["evidence"], "act": act,
+                      "ticket_state": rec["ticket_state"], "text": rec.get("text")}
+                _append(p, ev)
+                r["repeats"] += 1
+                if act:
+                    r["next_act"] = act
+                if rec["evidence"]:
+                    r["evidence"] = rec["evidence"]
+                return r, "repeat"
+        rec["try"] = try_of(rec, recs)
+        to, act, row = route(rec, table)
+        rec["to"] = to
+        rec["next_act"] = act if not rec["next_act"] else "%s: %s" % (act, rec["next_act"])
+        rec["key"] = key_of(rec, len(recs) + 1)
+        ev = dict(rec, ev="record", route_row=row, notes=notes or None)
+        _append(p, ev)
+        rec.update(settled=None, route_row=row, seq=len(recs) + 1)
+    if to == "Conductor" and not rec.get("text") and live(table, rec["writer"]) and not table.get("conductor_reads_journal"):
+        bridge_line(rec, conductor_log)
+    return rec, "new"
+
+
+def live(table, writer):
+    return table["writers"].get(writer) == "live"
+
+
+def bridge_line(rec, path=None):
+    """Write a record to the Conductor as one line of the Conductor log (until ticket 10 moves its readers)."""
+    sys.path.insert(0, HERE)
+    import conductor_log_guard
+    path = path or os.environ.get("RM_CONDUCTOR_LOG") or conductor_log_guard.LIVE
+    conductor_log_guard.refuse_if_test(path)
+    with open(path, "a", encoding="utf-8") as f:
+        f.write("\n%s — NEEDS CONDUCTOR (handoff %s): %s %s: %s | %s | evidence %s\n" % (
+            rec["at"], rec["writer"], rec["ticket"] if rec["ticket"] != "none" else rec.get("about"), rec["kind"],
+            rec["reason"], rec.get("next_act"), rec.get("evidence") or "-"))
+    return path
+
+
+def settle(key, by, act, path=None, now=None):
+    """Mark a record settled. -> (record, what): `settled`, or `already` when it was settled before (nothing is written).
+    Raises Refused for a key that is not in the journal, or when `by` is not the record's receiver (a program settles
+    only its own inbox; the Conductor may settle any record)."""
+    if not str(act or "").strip():
+        raise Refused("act is missing: say what the receiver did (--act)")
+    p = journal_path(path)
+    _guard(p)
+    with _locked(p):
+        recs = state(read_events(p))
+        r = recs.get(key)
+        if r is None:
+            raise Refused("no record has key %s in %s" % (key, p))
+        if r["settled"]:
+            return r, "already"
+        if by not in (r["to"], "Conductor"):
+            raise Refused("record %s is in the inbox of %s, not %s: only its receiver (or the Conductor) settles it"
+                          % (key, r["to"], by))
+        ev = {"ev": "settle", "key": key, "by": by, "act": act, "at": iso(now or utcnow())}
+        _append(p, ev)
+        r["settled"] = {"by": by, "act": act, "at": ev["at"]}
+        return r, "settled"
+
+
+def limit_of(table, r):
+    """-> the inbox limit in hours for a record, or None when its row sets no limit (its act is a wait)."""
+    row = row_of(table, r.get("route_row") or "")
+    if row is not None and "limit_h" in row:
+        return row["limit_h"]
+    lim = table["inbox_limit_h"]
+    return lim.get(r["to"], lim["default"]) if isinstance(lim, dict) else lim
+
+
+def overdue(r, now, limit):
+    t = parse_iso(r.get("at"))
+    return bool(limit is not None and t and (now - t).total_seconds() / 3600.0 > limit)
+
+
+def inbox(program, path=None, now=None, table=None):
+    """-> the unsettled records whose receiver is `program`, oldest first. Only records of live writers are delivered:
+    a shadow writer's records are journal-only (design.md §7). A record past its inbox limit stays in its own inbox
+    (marked `overdue`), and the Conductor's inbox holds one entry for each receiver that has such records
+    ("the receiver did not act"), never one for each record."""
+    table = table or load_routes()
+    now = now or utcnow()
+    recs = sorted(state(read_events(path)).values(), key=lambda r: (r.get("at") or "", r.get("seq") or 0))
+    out, late = [], {}
+    for r in recs:
+        if r["settled"] or r["to"] == "nobody" or not live(table, r.get("writer")):
+            continue
+        lt = r["to"] not in SPECIAL_RECEIVERS and overdue(r, now, limit_of(table, r))
+        if r["to"] == program:
+            out.append(dict(r, overdue=lt))
+        if lt:
+            g = late.setdefault(r["to"], {"count": 0, "oldest_at": r["at"], "keys": []})
+            g["count"] += 1
+            g["keys"].append(r["key"])
+    if program == "Conductor":
+        for rcv, g in sorted(late.items()):
+            out.append({"key": "receiver-late:%s" % rcv, "to": "Conductor", "overdue": True, "receiver": rcv,
+                        "count": g["count"], "oldest_at": g["oldest_at"], "keys": g["keys"],
+                        "next_act": "the receiver %s did not act on %d record(s) past the inbox limit, the oldest "
+                                    "written %s: repair that program" % (rcv, g["count"], g["oldest_at"])})
+    return out
+
+
+# ---- the old Conductor log lines: which writer wrote each (census and replay) ------------------------------------------
+
+MEASURE = os.path.join(REPO, "design", "specs", "2026-12-06-pipeline-integration", "measure.py")
+
+
+def _measure():
+    """The measurement's own line rules (measure.py): the one classifier of the Conductor log's lines."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("handoff_measure", MEASURE)
+    m = importlib.util.module_from_spec(spec)
+    sys.path.insert(0, HERE)
+    try:
+        spec.loader.exec_module(m)
+    except OSError as e:
+        raise CouldNotLook("the measurement's rules %s could not be read: %s" % (MEASURE, e))
+    return m
+
+
+# component (measure.py) -> writer (the program whose result the line is). A component whose lines come from more than
+# one writer is split by the line's origin (the program whose output failed or asked).
+WRITER_OF_COMPONENT = {
+    "ticket lane (list_dispatch.py)": "list_dispatch",
+    "outcome checker (list_effect.py)": "list_effect",
+    "launcher (detached_helper.py)": "detached_helper",
+    "run end step (run_end_class.py)": "detached_helper",
+    "work bundle": "work_bundle",
+    "Gemini/Codex job runner (conductor jobs)": "whole_jobs",
+    "outside-review lander": "outside_review_lander",
+    "Work Desktop door": "work_desktop_door",
+    "publish watchdog": "publish_watchdog",
+    "ops_watch (ops_watch.py)": "ops_watch",
+    "account plan (account_plan.py)": "account_plan",
+    "pager (pager.py)": "pager",
+    "over-measure (overmeasure.py)": "overmeasure",
+    "hand-written ask (no program)": "hand",
+    "repairs-told (repairs_told)": "repairs_told",
+    "red dispatch (red_dispatch.py)": "red_dispatch",
+    "incident ladder (incident.py)": "incident",
+    "left-open continuation": "left_open_continue",
+}
+WRITER_OF_OPS_ORIGIN = {
+    "incident ladder (incident.py)": "incident",
+    "seat restart": "seat_restart",
+}
+NOT_WRITERS = ("Conductor window", "Conductor role (headless runs)")   # the Conductor's own acts, not results
+
+
+def writer_of(row):
+    """-> the writer of a classified log line (measure.classify_log row), or None for the Conductor's own lines."""
+    comp = row.get("component")
+    if comp in NOT_WRITERS:
+        return None
+    if comp == "Ops dispatcher tick (dispatcher.py)":
+        return WRITER_OF_OPS_ORIGIN.get(row.get("origin"), "dispatcher")
+    if comp == "Dispatch tick (maturation_dispatch.py)":
+        return "maturation_rescue" if row.get("kind") == "rescue proposed" else "maturation_dispatch"
+    return WRITER_OF_COMPONENT.get(comp)
+
+
+def conductor_lines(since, until, M=None):
+    """-> the classified lines of the Conductor log in [since, until) that went to the Conductor or the owner and are
+    not the Conductor's own acts, each with its writer. Raises CouldNotLook when the log cannot be read."""
+    M = M or _measure()
+    try:
+        rows = M.classify_log(M.log_entries(since, until))
+    except OSError as e:
+        raise CouldNotLook("the Conductor log could not be read: %s" % e)
+    out = []
+    for r in rows:
+        if r["receiver"] not in ("Conductor", "owner") or r["outcome"] == "act":
+            continue
+        w = writer_of(r)
+        if w:
+            out.append(dict(r, writer=w))
+    return out
+
+
+# ---- census: has each writer moved to the form? --------------------------------------------------------------------------
+
+def _norm(t):
+    return " ".join(str(t or "").split())
+
+
+def census(days=7, path=None, now=None, table=None, lines=None):
+    """-> {writer: {old, records, matched, old_not_conductor, verdict}} over the last `days` days.
+
+    An old line is matched when a record or a repeat of a record carries its text (`text`). verdict: `none` (no line,
+    no record); `old` (lines, no record); `partial` (some lines with no record); `both` (each old line has its record);
+    `cutover` (records, and old lines only beside records to the Conductor: design.md §7 step 3); `form` (records, no
+    old line). `lines` lets a test give the classified lines."""
+    table = table or load_routes()
+    now = now or utcnow()
+    since = now - dt.timedelta(days=days)
+    if lines is None:
+        lines = conductor_lines(since, now)
+    recs = [r for r in state(read_events(path)).values() if (parse_iso(r.get("at")) or now) >= since]
+    out = {}
+    for w in table["writers"]:
+        old = [ln for ln in lines if ln["writer"] == w]
+        mine = [r for r in recs if r.get("writer") == w]
+        to_of = {}
+        for r in mine:
+            for t in r.get("texts") or []:
+                to_of.setdefault(_norm(t), r["to"])
+        hits = [to_of.get(_norm(ln["first"])) for ln in old]
+        matched = sum(1 for h in hits if h)
+        not_cond = sum(1 for h in hits if h and h != "Conductor")
+        if not old and not mine:
+            verdict = "none"
+        elif old and not mine:
+            verdict = "old"
+        elif not old:
+            verdict = "form"
+        elif matched < len(old):
+            verdict = "partial"
+        elif not_cond == 0:
+            verdict = "cutover"
+        else:
+            verdict = "both"
+        out[w] = {"old": len(old), "records": len(mine), "matched": matched, "old_not_conductor": not_cond,
+                  "verdict": verdict}
+    return out
+
+
+# ---- replay: the measured two weeks through the real router (design.md §8) ------------------------------------------------
+
+OUTCOME_OF = {"success": "done", "failure": "failed", "refusal": "refused", "alarm": "alarm", "info": "info"}
+CLOSERS = ("close", "drop", "supersede")
+OPENERS = ("file", "raise", "claim", "start", "reclaim")
+SETTLERS = ("close", "drop", "supersede", "wait", "block", "shape", "effect")   # a ledger act that answers a record
+
+# The reason an old line stands for. The old lines carry no reason field, so the replay reads it from the line's kind,
+# and for the kinds whose real cause is in the text, from the text (first match wins). Only the replay uses this table:
+# a writer that has moved writes its reason itself.
+REASON_BY_TEXT = (
+    (r"launches? in a row never started|LAUNCH FAILED|never started", "launch-failed"),
+    (r"ended with no LEFT OPEN|ended and the check still fails|the check still fails", "fix-unknown"),
+    (r"game work pause|raid tests are paused|full-list only|full ~?\d+-mod list|parked|integration phase|"
+     r"(?:the )?owner holds|mod_owner_hold", "held"),
+    (r"next version|0\.2\.0 work|not FlowWorks 0\.1\.0 work|classed it next version", "next-version"),
+    (r"not about this unit", "other-unit"),
+    (r"needs a Mac|cannot be built or proven now|cannot be proven in this run|needs a live|lacks? (?:a |the )?tool",
+     "no-tool"),
+    (r"fix is unknown|is still unknown", "fix-unknown"),
+)
+REASON_BY_KIND = {
+    "bundle refused or stopped": "fix-unknown",
+    "work bundle refused the ticket": "fix-unknown",
+    "bundle not restarted (alarm)": "launch-failed",
+    "no outcome check and no route": "no-check",
+    "shape run ended, still no check and no route": "fix-unknown",
+    "run ended with no LEFT OPEN note, check fails": "fix-unknown",
+    "work runs ended, check still fails": "fix-unknown",
+    "launches in a row never started": "launch-failed",
+    "check holds, close refused: nothing to publish (already closed)": "close-refused",
+    "check holds, close refused: owed criterion": "close-refused",
+    "check holds, close refused: operational item needs a live line": "close-refused",
+    "check holds, close refused: other refusal": "close-refused",
+    "check holds, close refused (cause not on the line)": "close-refused",
+    "close-fix run ended, close still refused (guard)": "close-refused",
+    "close-fix run ended, close still refused (owed criterion)": "close-refused",
+    "close-fix run ended, close still refused (other)": "close-refused",
+    "run ended: killed by a pipe stop": "killed-by-stop",
+    "run ended: killed, exit code": "killed-system",
+    "run ended: killed, cause unknown, no result": "killed-system",
+    "run ended: killed (other cause)": "killed-system",
+    "run ended: timeout": "killed-system",
+    "run ended: claude error": "killed-system",
+    "run ended: exit code": "fix-unknown",
+    "run ended: outcome unknown (no exit read)": "no-result",
+    "clone kept, not returned": "clone-kept",
+    "continue limit reached": "fix-unknown",
+    "fix attempt ended, red item still ready": "fix-unknown",
+    "outside-review branch not landed": "independent",
+    "seat restart held: background command running": "files-held",
+    "seat restart held: helper alive": "files-held",
+    "seat restart held: quiet window": "files-held",
+    "seat restart held: other": "files-held",
+    "seat over the hard token line, no safe boundary": "files-held",
+    "job ended: void": "killed-system",
+    "job ended: stalled": "killed-system",
+    "job ended: failed": "fix-unknown",
+    "provider job failed, no fallback": "no-tool",
+    "night watch RED on main": "fix-unknown",
+    "a timer unit failed, no safe repair": "fix-unknown",
+    "scratch cleaner left dirt (end of run)": "fix-unknown",
+    "role run failed": "fix-unknown",
+    "role run void (system fault)": "killed-system",
+    "window ended, helpers or reports lost": "no-result",
+    "seat has no window": "launch-failed",
+    "ledger publish stuck": "fix-unknown",
+    "login dead": "owner-act",
+    "origin/main cannot be read": "no-tool",
+}
+
+
+def reason_of(row):
+    """-> the reason an old line stands for (replay only), or '-' for a done, info or alarm line with no failure."""
+    import re
+    if row["kind"].startswith("incident unacked"):
+        return "unacked"
+    if row["outcome"] in ("success", "info", "alarm"):
+        return "-"
+    if row["kind"] in ("bundle refused or stopped", "work bundle refused the ticket", "no outcome check and no route"):
+        for rx, reason in REASON_BY_TEXT:
+            if re.search(rx, row["first"]):
+                return reason
+    return REASON_BY_KIND.get(row["kind"], "fix-unknown")
+
+
+def about_of(ln):
+    """The subject of an old line that names no item (replay only): its incident, seat, mod or clone, else its writer."""
+    import re
+    if ln.get("incident"):
+        return "incident:%s" % ln["incident"]
+    for rx, kind in ((r"restart:(\w+):", "seat"), (r"^RESCUE PROPOSED: (\w+)", "mod"), (r"clone (\S+) (?:KEPT|kept)", "clone")):
+        m = re.search(rx, ln["first"])
+        if m:
+            return "%s:%s" % (kind, m.group(1))
+    return "run:%s" % ln["writer"]
+
+
+def _timelines(M, since, until):
+    """-> ({item: [(t, event, hand)]}, {incident: [(t, ev, hand, by)]}) from the whole ledger up to `until`."""
+    try:
+        led, _ = M.read_ledger(dt.datetime(2020, 1, 1, tzinfo=dt.timezone.utc), until)
+        inc = M.incident_timelines(since - dt.timedelta(days=30), until)
+    except OSError as e:
+        raise CouldNotLook("the ledger or the incident store could not be read: %s" % e)
+    return led, inc
+
+
+def state_at(tl, t):
+    """The ticket's state just before time t: `done`/`dropped`/`superseded` after a close/drop/supersede that no
+    later file, raise, claim, start or reclaim undid; else `open`."""
+    st = "open"
+    for x in tl:
+        if x[0] >= t:
+            break
+        if x[1] in CLOSERS:
+            st = {"close": "done", "drop": "dropped", "supersede": "superseded"}[x[1]]
+        elif x[1] in OPENERS:
+            st = "open"
+    return st
+
+
+def replay(path, since=None, until=None, M=None, table=None):
+    """Route every Conductor-bound line of the period through the real write() and route() into the journal at `path`
+    (a scratch file). A record is settled, before each later line, when the ledger (or the incident store) shows an act
+    on its ticket (or incident) after the record was written. -> list of (line, record, what)."""
+    M = M or _measure()
+    table = table or load_routes()
+    since = since or M.ts_of(M.SINCE + "T08:00:00Z")
+    until = until or M.ts_of(M.UNTIL)
+    lines = conductor_lines(since, until, M)
+    led, inc = _timelines(M, since, until)
+    open_recs = {}            # key -> (record, timeline)
+    last_at = {}              # item -> the time of its last line
+    out = []
+    for ln in lines:
+        t = ln["ts"]
+        for k, (r, tl) in list(open_recs.items()):
+            rt = parse_iso(r["at"])
+            hit = next((x for x in tl if rt < x[0] <= t and (x[1] in SETTLERS or x[1] in ("acked",) or x[2])), None)
+            if hit:
+                settle(k, "Conductor", "replay: the record shows %s at %s" % (hit[1], iso(hit[0])), path=path, now=hit[0])
+                del open_recs[k]
+        item = ln["item"] if ln["item"] in led else None
+        if item:                      # a close since the ticket's last record: rimflow close writes `done` (§5.3)
+            for x in led[item]:
+                if last_at.get(item, since) < x[0] <= t and x[1] == "close":
+                    write({"writer": "rimflow_close", "kind": "ticket closed", "outcome": "done", "ticket": item,
+                           "ticket_state": "done", "at": iso(x[0]), "evidence": "ledger close %s" % iso(x[0])},
+                          path=path, table=table, now=x[0], state_of=lambda i: None)
+            last_at[item] = t
+        writer, kind = ln["writer"], ln["kind"]
+        if kind == "work bundle refused the ticket":     # the lane's copy of the bundle's own refusal: one writer each
+            writer, kind = "work_bundle", "bundle refused or stopped"
+        raw = {"writer": writer, "kind": kind, "outcome": OUTCOME_OF[ln["outcome"]],
+               "reason": reason_of(ln), "at": iso(t), "text": ln["first"][:600],
+               "ticket": item or "none", "evidence": "conductor log %s" % iso(t)}
+        if item:
+            raw["ticket_state"] = state_at(led[item], t)
+        else:
+            raw["about"] = about_of(ln)
+        rec, what = write(raw, path=path, table=table, now=t, state_of=lambda i: None)
+        if what == "new" and not rec.get("settled"):
+            tl = led.get(item, []) if item else inc.get(ln["incident"], [])
+            open_recs[rec["key"]] = (rec, tl)
+        out.append((ln, rec, what))
+    return out
+
+
+# ---- the replay's checks (design.md §5, each "Replay:" line) -------------------------------------------------------------
+
+def replay_counts(rows):
+    """-> the counts that the replay checks of §5 read, plus the totals by receiver."""
+    by_to = {}
+    for ln, rec, what in rows:
+        if what == "new":
+            by_to[rec["to"]] = by_to.get(rec["to"], 0) + 1
+
+    def tickets(pred):
+        return {rec["ticket"] for ln, rec, what in rows if rec["ticket"] != "none" and pred(ln, rec)}
+
+    def to_cond(pred):
+        return {rec["ticket"] for ln, rec, what in rows
+                if what == "new" and rec["ticket"] != "none" and rec["to"] == "Conductor" and pred(ln, rec)}
+
+    def lines_to_cond(pred):
+        return sum(1 for ln, rec, what in rows if what == "new" and rec["to"] == "Conductor" and pred(ln, rec))
+
+    closed_told = lambda ln, rec: rec["ticket_state"] in CLOSED                                  # noqa: E731
+    bundle = lambda ln, rec: ln["kind"] in ("bundle refused or stopped", "work bundle refused the ticket")  # noqa
+    close_kinds = lambda ln, rec: ln["origin"] == "rimflow close"                               # noqa: E731
+    fix_failed = tickets(lambda ln, rec: ln["kind"].startswith("close-fix run ended"))
+    shape = lambda ln, rec: ln["kind"] in ("no outcome check and no route",                      # noqa: E731
+                                           "shape run ended, still no check and no route")
+    return {
+        "records_by_receiver": dict(sorted(by_to.items())),
+        "lines": len(rows),
+        "new_records": sum(1 for r in rows if r[2] == "new"),
+        "repeats": sum(1 for r in rows if r[2] == "repeat"),
+        "5.1 lines about a closed ticket": sum(1 for ln, rec, w in rows if closed_told(ln, rec)),
+        "5.1 of them to the Conductor": lines_to_cond(closed_told),
+        "5.2 bundle-refused tickets": len(tickets(bundle)),
+        "5.2 of them to the Conductor": len(to_cond(bundle)),
+        "5.3 close-refused tickets": len(tickets(close_kinds)),
+        "5.3 of them to the Conductor": sorted(to_cond(close_kinds)),
+        "5.3 tickets whose close-fix run failed": sorted(fix_failed),
+        "5.5 unshaped tickets": len(tickets(shape)),
+        "5.5 of them to the Conductor": sorted(to_cond(shape)),
+    }
+
+
+def replay_check(c):
+    """-> list of failed checks (empty when the §5 replay checks hold)."""
+    bad = []
+    if c["5.1 of them to the Conductor"]:
+        bad.append("5.1: %d records about a closed ticket went to the Conductor (want 0)" % c["5.1 of them to the Conductor"])
+    if c["5.2 of them to the Conductor"]:
+        bad.append("5.2: %d bundle-refused tickets went to the Conductor (want 0)" % c["5.2 of them to the Conductor"])
+    extra = set(c["5.3 of them to the Conductor"]) - set(c["5.3 tickets whose close-fix run failed"])
+    if extra:
+        bad.append("5.3: close-refused tickets went to the Conductor with no failed close-fix run: %s" % sorted(extra))
+    if c["5.5 of them to the Conductor"]:
+        bad.append("5.5: unshaped tickets went to the Conductor (want 0): %s" % c["5.5 of them to the Conductor"])
+    return bad
+
+
+# ---- the command line --------------------------------------------------------------------------------------------------
+
+def _print_rec(r):
+    print("%s  %-14s %-28s %-9s %-15s try %s, repeats %s  %s" % (
+        r["key"], r["to"], (r["ticket"] if r["ticket"] != "none" else r.get("about") or "")[:28], r["outcome"],
+        r["reason"], r["try"], r["repeats"], (r.get("next_act") or "")[:120]))
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    w = sub.add_parser("write", help="write one record (the router fills to, try, repeats)")
+    for f in ("writer", "kind", "outcome", "reason", "ticket", "about", "next-act", "evidence", "text", "ticket-state"):
+        w.add_argument("--" + f)
+    w.add_argument("--journal")
+    r = sub.add_parser("route", help="route one record given as JSON; write nothing")
+    r.add_argument("--json", required=True)
+    i = sub.add_parser("inbox", help="the unsettled records to one receiver")
+    i.add_argument("program")
+    i.add_argument("--json", action="store_true")
+    i.add_argument("--journal")
+    s = sub.add_parser("settle", help="settle one record")
+    s.add_argument("key")
+    s.add_argument("--by", required=True)
+    s.add_argument("--act", required=True)
+    s.add_argument("--journal")
+    c = sub.add_parser("census", help="has each writer moved to the form")
+    c.add_argument("--days", type=int, default=7)
+    c.add_argument("--check", action="store_true",
+                   help="exit 0 only when every writer reads form, cutover or none (ticket 9)")
+    c.add_argument("--retired", action="store_true", help="with --check: only form or none: no old line is left (ticket 10)")
+    c.add_argument("--journal")
+    p = sub.add_parser("replay", help="the measured two weeks through the real router (scratch journal)")
+    p.add_argument("--check", action="store_true", help="exit 0 only when the replay checks of design.md §5 hold")
+    p.add_argument("--json", action="store_true")
+    p.add_argument("--keep", help="write the scratch journal here and keep it")
+    a = ap.parse_args(argv)
+    try:
+        if a.cmd == "write":
+            raw = {k.replace("-", "_"): getattr(a, k.replace("-", "_")) for k in (
+                "writer", "kind", "outcome", "reason", "ticket", "about", "next-act", "evidence", "text", "ticket-state")}
+            rec, what = write(raw, path=a.journal)
+            print("%s %s -> %s (try %s, repeats %s): %s" % (what.upper(), rec["key"], rec["to"], rec["try"],
+                                                           rec["repeats"], rec.get("next_act")))
+            return 0
+        if a.cmd == "route":
+            table = load_routes()
+            rec, notes = normalise(json.loads(a.json), table)
+            rec["try"] = int(json.loads(a.json).get("try") or 1)
+            to, act, row = route(rec, table)
+            print(json.dumps({"to": to, "act": act, "row": row, "notes": notes}))
+            return 0
+        if a.cmd == "inbox":
+            recs = inbox(a.program, path=a.journal)
+            if a.json:
+                print(json.dumps(recs, indent=1, sort_keys=True))
+            else:
+                table = load_routes()
+                held = sum(1 for r in state(read_events(a.journal)).values()
+                           if r["to"] == a.program and not r["settled"] and not live(table, r.get("writer")))
+                print("%d unsettled record(s) to %s; %d more from shadow writers, not delivered (design.md §7)"
+                      % (len(recs), a.program, held))
+                for rr in recs:
+                    _print_rec(rr)
+            return 0
+        if a.cmd == "settle":
+            rec, what = settle(a.key, a.by, a.act, path=a.journal)
+            print("%s %s" % (what.upper(), a.key))
+            return 0
+        if a.cmd == "census":
+            res = census(days=a.days, path=a.journal)
+            for wr, v in sorted(res.items()):
+                print("%-22s %-8s old lines %4d, records %4d, matched %4d, old line kept on a record not to the "
+                      "Conductor %d" % (wr, v["verdict"], v["old"], v["records"], v["matched"], v["old_not_conductor"]))
+            if not a.check:
+                return 0
+            ok = ("form", "none") if a.retired else ("form", "cutover", "none")
+            bad = [wr for wr, v in res.items() if v["verdict"] not in ok]
+            print("CENSUS %s%s" % ("HOLDS" if not bad else "FAILS: ", ", ".join(sorted(set(bad)))))
+            return 0 if not bad else 1
+        if a.cmd == "replay":
+            import tempfile
+            d = None
+            if a.keep:
+                path = a.keep
+                if os.path.exists(path):
+                    os.remove(path)
+            else:
+                d = tempfile.mkdtemp(prefix="handoff_replay_")
+                path = os.path.join(d, "handoffs.jsonl")
+            try:
+                rows = replay(path)
+            finally:
+                if d:
+                    import shutil
+                    shutil.rmtree(d, ignore_errors=True)
+            cnt = replay_counts(rows)
+            if a.json:
+                print(json.dumps(cnt, indent=1))
+            else:
+                for k, v in cnt.items():
+                    print("%s: %s" % (k, v))
+            bad = replay_check(cnt)
+            if a.check:
+                print("REPLAY %s" % ("HOLDS" if not bad else "FAILS:\n  " + "\n  ".join(bad)))
+                return 0 if not bad else 1
+            return 0
+    except Refused as e:
+        print("REFUSED: %s" % e, file=sys.stderr)
+        return 2
+    except (CouldNotLook, TestWroteLiveJournal) as e:
+        print("COULD NOT LOOK: %s" % e, file=sys.stderr)
+        return 3
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

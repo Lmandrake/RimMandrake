@@ -1,0 +1,515 @@
+{
+ "_doc": "The router table of the hand-off record (design/specs/2026-12-06-pipeline-integration/design.md §4; code src/RimMandrake/rimflow/handoff_record.py). Rows: first match wins. A row's match: outcome, reason, kind, writer (lists), try_min, try_max, ticket ('any' = the record names a ticket, 'open' = names an open ticket, 'none' = names none). to: a receiver, or 'writer' for the record's own writer. limit_h: null = no inbox limit (the act is a wait). A record that matches no row goes to the Conductor as a gap. writers: each writer and its state; 'shadow' = it writes records beside its old log line and no receiver acts on them (design.md §7 steps 1-2); 'live' = its records are delivered and its old line is stopped. kinds: the kind names of measure.py's rules, and each kind added with its row.",
+ "inbox_limit_h": {
+  "default": 24
+ },
+ "_inbox_limit_doc": "Danger: a record stays forever in the inbox of a program that has stopped. Evidence: tickets waited 200 h and more at the median with no program reading them (measurement.md, the twenty kinds, rows 1, 2, 4, 5). 24 h until the receivers' longest tick or run is measured; then 10 times that. A record whose row sets limit_h null has no limit: its act is to wait (a pipe stop, a holder, the user).",
+ "conductor_reads_journal": false,
+ "_conductor_reads_journal_doc": "False until ticket 10 moves the Conductor's readers to the journal. While false, a record to the Conductor from a live writer that wrote no old line is also written as one line to the Conductor log (design.md §7, the bridge).",
+ "reasons": {
+  "fix-unknown": "the work was tried and the fix is still not known",
+  "no-tool": "the run did not have the tool, the machine, the game or the access",
+  "owner-act": "the next act is one of the user's five acts, or the user's hold",
+  "files-held": "another live run holds the files",
+  "independent": "a run that did not make the work must judge it",
+  "other-mod": "the work belongs to another mod",
+  "other-unit": "the work is not about the unit of the bundle that refused it (same mod, another unit)",
+  "next-version": "the work belongs to a later Design Version of its mod",
+  "held": "a standing hold or pause stops the work (the game work pause, the raid pause, the full-list phase, a mod hold)",
+  "already-closed": "the ticket was already closed when the writer wrote",
+  "no-check": "the ticket has no outcome check and no route",
+  "close-refused": "rimflow close refused although the outcome check holds; next_act holds the refusal's own repair",
+  "launch-failed": "the launch did not start",
+  "killed-by-stop": "the user's or the Conductor's pipe stop killed the run",
+  "killed-system": "the run was killed and the cause was not the work (failure_class.py class void_system)",
+  "no-result": "the run ended and no program could read its result",
+  "clone-kept": "the run's clone could not be returned to the pool",
+  "unacked": "an alarm was not answered within its time"
+ },
+ "writers": {
+  "work_bundle": "shadow",
+  "list_dispatch": "shadow",
+  "detached_helper": "shadow",
+  "run_end_class": "shadow",
+  "list_effect": "shadow",
+  "whole_jobs": "shadow",
+  "incident": "shadow",
+  "dispatcher": "shadow",
+  "seat_restart": "shadow",
+  "maturation_dispatch": "shadow",
+  "maturation_rescue": "shadow",
+  "outside_review_lander": "shadow",
+  "left_open_continue": "shadow",
+  "publish_watchdog": "shadow",
+  "ops_watch": "shadow",
+  "account_plan": "shadow",
+  "pager": "shadow",
+  "overmeasure": "shadow",
+  "red_dispatch": "shadow",
+  "work_desktop_door": "shadow",
+  "repairs_told": "shadow",
+  "hand": "shadow",
+  "rimflow_close": "shadow",
+  "Operations": "shadow"
+ },
+ "receivers": [
+  "list_dispatch",
+  "list_effect",
+  "work_router",
+  "run_end_class",
+  "detached_helper",
+  "seat_restart",
+  "Operations",
+  "Conductor",
+  "owner",
+  "nobody"
+ ],
+ "kinds": [
+  "lane idle while a machine is free",
+  "shape run ended, still no check and no route",
+  "no outcome check and no route",
+  "run ended with no LEFT OPEN note, check fails",
+  "work runs ended, check still fails",
+  "close-fix run ended, close still refused (guard)",
+  "close-fix run ended, close still refused (owed criterion)",
+  "close-fix run ended, close still refused (other)",
+  "launches in a row never started",
+  "work bundle refused the ticket",
+  "the lane's own gates held the ticket",
+  "check holds, close refused",
+  "check still fails (other cause)",
+  "check holds, close refused: owed criterion",
+  "check holds, close refused: operational item needs a live line",
+  "check holds, close refused: nothing to publish (already closed)",
+  "check holds, close refused: other refusal",
+  "check holds and item closed, still told",
+  "check holds, close refused (cause not on the line)",
+  "job ended: done",
+  "job ended: void",
+  "job ended: stalled",
+  "job ended: failed",
+  "job unit inactive, read its result",
+  "job ended: other state",
+  "no listed job active",
+  "night watch RED on main",
+  "provider job failed, no fallback",
+  "outside-review branch not landed",
+  "other",
+  "message: DONE of an order",
+  "message: hourly update or rollup",
+  "message: alert or finding",
+  "message: other",
+  "checks ran that no change touched",
+  "tell him a line",
+  "fix attempt ended, red item still ready",
+  "a timed wake the window set",
+  "incident unacked: maturation.paused",
+  "incident unacked: maturation (other)",
+  "incident unacked: disk.pool or seat dirt",
+  "incident unacked: scratch dirt",
+  "incident unacked: machine load over line",
+  "incident unacked: RimWorld version off",
+  "incident unacked: seat restart stuck",
+  "incident unacked: queues stalled or blind",
+  "incident unacked: red test on origin (unrouted)",
+  "incident unacked: red tree check at publish",
+  "incident unacked: SteveDesktop lane",
+  "incident unacked: testing red",
+  "incident unacked: long helper",
+  "incident unacked: refusals that nothing could pass",
+  "incident unacked: timers failed",
+  "incident unacked: roles",
+  "incident unacked: accounts",
+  "incident unacked: other cause",
+  "seat restart held: background command running",
+  "seat restart held: helper alive",
+  "seat restart held: quiet window",
+  "seat restart held: other",
+  "seat over the hard token line, no safe boundary",
+  "seat restart: other",
+  "role run failed",
+  "role run over budget",
+  "role over its expected day",
+  "role run void (system fault)",
+  "role waits on the owner",
+  "role: other",
+  "scratch cleaner left dirt (end of run)",
+  "scratch dirt at start of run",
+  "a timer unit failed, no safe repair",
+  "login deadline ahead",
+  "login dead",
+  "login back",
+  "Conductor helper ran long",
+  "window ended, helpers or reports lost",
+  "seat has no window",
+  "ledger publish stuck",
+  "other escalation",
+  "run ended: success",
+  "run ended: killed by a pipe stop",
+  "run ended: killed, exit code",
+  "run ended: killed, cause unknown, no result",
+  "run ended: killed (other cause)",
+  "run ended: timeout",
+  "run ended: claude error",
+  "run ended: exit code",
+  "run ended: account limit",
+  "clone returned, leftovers bundled",
+  "clone returned clean",
+  "clone kept, not returned",
+  "clone not returned",
+  "run ended: outcome unknown (no exit read)",
+  "run ended: other",
+  "continue limit reached",
+  "a left-open run relaunched",
+  "a stopped run resumed or parked",
+  "rescue proposed",
+  "a run long on one check",
+  "stage ceiling spent while a game sits free",
+  "hunt opened",
+  "bundle ended, every member has an outcome",
+  "bundle not restarted (alarm)",
+  "bundle fresh reader event",
+  "bundle refused or stopped",
+  "other bundle line",
+  "monitor report written",
+  "a check slot holder died",
+  "origin/main cannot be read",
+  "reading again",
+  "other watchdog line",
+  "account needs his ruling",
+  "switch, save order, warning or emergency",
+  "page sent",
+  "Ops alarm opened",
+  "Ops alarm worse",
+  "a stop that is his: card for the owner",
+  "incident healed (note)",
+  "an ask written by a window or a headless run",
+  "headless Conductor run note",
+  "goodbye or handoff",
+  "headless Conductor run report",
+  "the window's own note or report",
+  "incident read",
+  "ticket closed"
+ ],
+ "rows": [
+  {
+   "id": "operations-refused",
+   "match": {
+    "writer": [
+     "Operations"
+    ],
+    "outcome": [
+     "refused"
+    ]
+   },
+   "to": "Conductor",
+   "act": "read the incident and the Operations run's notes: Operations could not act"
+  },
+  {
+   "id": "done-open-ticket",
+   "match": {
+    "outcome": [
+     "done"
+    ],
+    "ticket": "open"
+   },
+   "to": "list_effect",
+   "act": "run the ticket's outcome check and close the ticket when it holds; a ticket with no check gets a no-check record"
+  },
+  {
+   "id": "words-for-the-conductor",
+   "match": {
+    "kind": [
+     "an ask written by a window or a headless run",
+     "tell him a line",
+     "message: DONE of an order",
+     "message: other",
+     "message: hourly update or rollup",
+     "message: alert or finding"
+    ]
+   },
+   "to": "Conductor",
+   "act": "read it: a message written for the Conductor"
+  },
+  {
+   "id": "words-for-the-user",
+   "match": {
+    "kind": [
+     "a stop that is his: card for the owner",
+     "account needs his ruling",
+     "role waits on the owner",
+     "login deadline ahead",
+     "login dead"
+    ]
+   },
+   "to": "owner",
+   "act": "show it on the user's review page; the Conductor reviews the page first",
+   "limit_h": null
+  },
+  {
+   "id": "done-or-info",
+   "match": {
+    "outcome": [
+     "done",
+     "info"
+    ]
+   },
+   "to": "nobody",
+   "act": "none (the journal keeps it)"
+  },
+  {
+   "id": "close-fix-failed",
+   "match": {
+    "kind": [
+     "close-fix run ended, close still refused (guard)",
+     "close-fix run ended, close still refused (owed criterion)",
+     "close-fix run ended, close still refused (other)"
+    ]
+   },
+   "to": "Conductor",
+   "act": "read the refusal and the close-fix run's notes; repair the gate or the ticket"
+  },
+  {
+   "id": "fix-unknown-pilot",
+   "match": {
+    "reason": [
+     "fix-unknown"
+    ],
+    "try_min": 3
+   },
+   "to": "list_dispatch",
+   "act": "rimflow pilot <ID> (the Test Pilot)"
+  },
+  {
+   "id": "fix-unknown-consult",
+   "match": {
+    "reason": [
+     "fix-unknown"
+    ],
+    "try_min": 2,
+    "try_max": 2
+   },
+   "to": "list_dispatch",
+   "act": "one consult run that reads the earlier runs' notes"
+  },
+  {
+   "id": "fix-unknown-first",
+   "match": {
+    "reason": [
+     "fix-unknown"
+    ]
+   },
+   "to": "list_dispatch",
+   "act": "one work run of its own on Opus; its brief holds the earlier run's notes"
+  },
+  {
+   "id": "elsewhere",
+   "match": {
+    "reason": [
+     "no-tool",
+     "launch-failed"
+    ]
+   },
+   "to": "work_router",
+   "act": "give the ticket another machine, provider or game"
+  },
+  {
+   "id": "files-held-ticket",
+   "match": {
+    "reason": [
+     "files-held"
+    ],
+    "ticket": "any"
+   },
+   "to": "list_dispatch",
+   "act": "launch again when the run that holds the files ends",
+   "limit_h": null
+  },
+  {
+   "id": "files-held-self",
+   "match": {
+    "reason": [
+     "files-held"
+    ]
+   },
+   "to": "writer",
+   "act": "wait until the other run ends, then try again; nobody is told",
+   "limit_h": null
+  },
+  {
+   "id": "owner-act-ticket",
+   "match": {
+    "reason": [
+     "owner-act"
+    ],
+    "ticket": "any"
+   },
+   "to": "list_dispatch",
+   "act": "a dated wait on the ticket that names the act; the ticket shows on the user's review page"
+  },
+  {
+   "id": "owner-act",
+   "match": {
+    "reason": [
+     "owner-act"
+    ]
+   },
+   "to": "owner",
+   "act": "show it on the user's review page; the Conductor reviews the page first",
+   "limit_h": null
+  },
+  {
+   "id": "held",
+   "match": {
+    "reason": [
+     "held"
+    ]
+   },
+   "to": "list_dispatch",
+   "act": "block the ticket on the hold that it names; it is offered again when the hold lifts; nobody is told"
+  },
+  {
+   "id": "next-version",
+   "match": {
+    "reason": [
+     "next-version"
+    ]
+   },
+   "to": "list_dispatch",
+   "act": "put the ticket on its mod's next-version list and block it until that version opens; nobody is told"
+  },
+  {
+   "id": "other-mod",
+   "match": {
+    "reason": [
+     "other-mod"
+    ]
+   },
+   "to": "list_dispatch",
+   "act": "move the ticket to the mod whose code changes (the one-home rule), then offer it again"
+  },
+  {
+   "id": "other-unit",
+   "match": {
+    "reason": [
+     "other-unit"
+    ]
+   },
+   "to": "list_dispatch",
+   "act": "offer the ticket on its own, outside the bundle that refused it"
+  },
+  {
+   "id": "independent",
+   "match": {
+    "reason": [
+     "independent"
+    ]
+   },
+   "to": "list_dispatch",
+   "act": "one run that did not make the work reads it"
+  },
+  {
+   "id": "no-check",
+   "match": {
+    "reason": [
+     "no-check"
+    ]
+   },
+   "to": "list_dispatch",
+   "act": "one work run that shapes the ticket (rimflow shape) and then does the work"
+  },
+  {
+   "id": "close-refused-first",
+   "match": {
+    "reason": [
+     "close-refused"
+    ]
+   },
+   "to": "list_dispatch",
+   "act": "one close-fix run whose brief is the refusal's own repair"
+  },
+  {
+   "id": "killed-by-stop",
+   "match": {
+    "reason": [
+     "killed-by-stop"
+    ]
+   },
+   "to": "list_dispatch",
+   "act": "void the run; launch again when pipe on lifts the stop",
+   "limit_h": null
+  },
+  {
+   "id": "killed-system",
+   "match": {
+    "reason": [
+     "killed-system"
+    ]
+   },
+   "to": "list_dispatch",
+   "act": "void the run (no try is spent); launch once again"
+  },
+  {
+   "id": "no-result",
+   "match": {
+    "reason": [
+     "no-result"
+    ]
+   },
+   "to": "run_end_class",
+   "act": "read the result again from every place a result can be (result, host_end.result)"
+  },
+  {
+   "id": "clone-kept-third",
+   "match": {
+    "reason": [
+     "clone-kept"
+    ],
+    "try_min": 3
+   },
+   "to": "Operations",
+   "act": "a fresh Operations run returns the clone or names what holds it"
+  },
+  {
+   "id": "clone-kept",
+   "match": {
+    "reason": [
+     "clone-kept"
+    ]
+   },
+   "to": "detached_helper",
+   "act": "return the clone again at the next sweep"
+  },
+  {
+   "id": "unacked",
+   "match": {
+    "reason": [
+     "unacked"
+    ]
+   },
+   "to": "Operations",
+   "act": "a fresh Operations run reads the incident and writes its plan"
+  },
+  {
+   "id": "already-closed",
+   "match": {
+    "reason": [
+     "already-closed"
+    ]
+   },
+   "to": "nobody",
+   "act": "none"
+  },
+  {
+   "id": "decisions",
+   "match": {
+    "kind": [
+     "a run long on one check",
+     "rescue proposed"
+    ]
+   },
+   "to": "Conductor",
+   "act": "a decision that no program makes today"
+  }
+ ]
+}
