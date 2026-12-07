@@ -3883,3 +3883,11 @@ Outcome: CLEAN
 - what: Read both boundary pages whole against `judge_beside.py` and `look_judge_calibration.py`. `boundary_check.py` covered 129 of 129 and 13 of 13 promises. `selftest_report_cards.py` (`PASS: 0 failed`) and `selftest_look_judge_calibration.py` (`PASS`) both passed. Marked both files clean at `29c8f6e416a`. `gemini_scan_census.py` reads `RESULT: 0 left of 2237 matched`.
 - landed: main (with this log entry and clean records)
 - machine: nothing
+
+
+## DEF_AUDIT Pyrelands   Mon Dec  7 04:42:03 PST 2026
+- files: 40 XML files under src/RimMandrake/Pyrelands/ (re-audited after `c0a68ef48a8`: edited `Defs/WeatherDefs/Smoke.xml`)
+- result: AUDIT 0
+- what: Re-audited all 40 Pyrelands XML files against `src/` and the 22-mod load set (2,935 def files) after `c0a68ef48a8`. Found 0 faults across all four checks and 0 could not look. `validate_patch.py` returned 0 errors on all 6 patch files and 32 def files. Verified `Smoke.xml` uses standalone `mandrake.rm.ignition` and `RimMandrake.Ignition.RM_IgnitionWeatherSmoke` exists in `Ignition/Source/Game/Air.cs`. Branch `outside-review/DEF_AUDIT_Pyrelands` already holds the matching audit (`read: 40 XML files; findings: 0; could not look: 0`).
+- landed: main (with this log entry); branch `outside-review/DEF_AUDIT_Pyrelands` unchanged
+- machine: nothing
