@@ -3580,3 +3580,12 @@ Outcome: CLEAN
 - what: Read `boundary.md` and `selftest_publish_delta.py` whole against `door_reads_refresh.py` and `publish.py`. `boundary.md` is clean (24/24 promises covered, all limits backed). Closed Reason-2 test gap in `t_refresh_skips_blind_tests_on_non_pipeline_changes`: `stale`, `none`, and `reds` were untested on non-pipeline commits. Verified 5 planted faults fail and real code passes (`--mutants` green). Cleared the already-addressed stale line in `polish.md`. Marked both files clean at `1a1a51995c2`; `gemini_scan_census.py` reads `RESULT: 2 left of 2197 matched`.
 - landed: main 1a1a51995c2 (test, polish) + this log and clean records
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE flyer-cutout-area and flier-body-equality (2 boundary pages)   Sun Dec  6 20:59:36 PST 2026
+- files: design/specs/2026-11-26-flyer-cutout-area/boundary.md, design/specs/2026-12-06-flier-body-equality/boundary.md
+- result: CLEAN
+- what: Read both boundary pages whole against `flyer_cutout.py`, `flyer_eye_checks.py`, `flier_body_stabilize.py`, and their selftests. Verified `boundary_check.py` covers 11 of 11 and 3 of 3 promises. Confirmed `selftest_flyer_cutout_area.py` and `selftest_flier_body_stabilize.py` both pass with 0 failures. Marked both pages clean at `c110442ded5`; `gemini_scan_census.py` reads `RESULT: 0 left of 2197 matched`.
+- landed: main (with this log entry and clean records)
+- machine: nothing
