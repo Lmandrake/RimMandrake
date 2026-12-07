@@ -95,6 +95,35 @@ the mods' small lists and each mod's stations; its own promises are on `design/s
   is deployed with `--compose biomes`, and the other mods of a joint walk ride `--with`; a standalone mod uses `--mod`.
 - **an-unknown-game-is-refused-by-name.** `--game` with a name that is no game: exit 1, the name in the line.
 
+### Station labels (the user, 2026-12-06: "You failed to title the stations and what is needed at each for testing purposes yet again. Permanently modify the human walk preparation script/save to include this from now on, and ensure they are updated with what is being tested now.")
+
+After the load and before the captures, the step `labels` places one floating label at each station through
+`jawa/review_label` with the tag `walk_station`, and writes the save's sign sidecar, so a later load of the save shows
+the labels with no new staging. The title is `STATION <n>: <NAME>` (a joint walk adds ` (<Mod>)`). The body has up to
+three parts: LOOK (the station's `look`), TEST NOW (the station's `test_now`: what changed since his last walk of the
+mod, at this station) and OPEN (one line for each deciding row that is not PASS, and each line of the station's `open`).
+
+- **each-station-gets-a-label.** Each station of walk_stage.json gets exactly one label, at the station, in the cells of
+  the map; the bridge phase clears the old `walk_station` labels first and reads back one label per station, else the
+  stage is NOT READY at step `labels`.
+- **a-label-holds-look-test-now-and-open.** The label body holds the station's LOOK, TEST NOW and OPEN parts, and the grid
+  key `grid_key.md` shows the same three parts for each station.
+- **an-open-line-comes-from-a-row-not-passed.** For each bar the station names, each row of test_table.json that decides
+  the bar gives one OPEN line when its result is FAIL, UNRUN (no run speaks for it), UNMEASURED or any other word that
+  is not PASS; a PASS row gives none. The result of an in-game row is its carried row (build_match.carried_rows), of an
+  offline row its `runs_today`. A table that cannot be read gives one OPEN line that says so, never silence.
+- **a-label-size-is-tiny-small-or-medium.** No op is sent with a size outside tiny, small and medium; a walk_stage.json
+  `label_size` outside them is a fault of form: medium is used and a note says so.
+- **a-station-with-no-test-now-still-gets-a-label.** A station with no `test_now` is a fault of form: its label is written
+  from its name (and its LOOK and OPEN), a `note:` line names it, and READY is not withheld.
+- **the-labels-go-in-the-save-sidecar.** After the labels are placed and the keeper (if any) is saved, the bridge phase
+  writes the sidecar of the save that READY names (`review_label save_sidecar`); a sidecar that does not hold every
+  station label is NOT READY at step `labels`.
+- **a-joint-walk-labels-each-mod.** A joint walk labels each station of each mod, with that mod's own OPEN lines.
+- **a-stale-test-now-is-named.** When a commit changed the mod's source folder after the commit that last wrote a
+  `test_now` line of walk_stage.json, the READY line says the TEST NOW text is stale and names those commits.
+- **the-ready-line-counts-the-labels.** READY names the count of labels placed.
+
 ## Live acceptance (`walk_stage.py accept`, recorded in walk_stage_accept.json)
 
 Rows: `planted_exits_nonzero`, `planted_names_the_mod`, `real_exits_0_ready`, `read_save_loaded` (a fresh bridge read,

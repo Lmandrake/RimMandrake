@@ -396,6 +396,205 @@ def t_a_rebuild_keeps_the_save_its_scene_wrote():
     check("a_later_load_step_in_a_joint_walk_is_refused", e is not None and "M" in e.why, str(e))
 
 
+# --- station labels (design/specs/2026-11-26-one-call-walk-stage/boundary.md, "Station labels") ----------------------
+LB_TT = {"tests": {"sc_a": {"kind": "live_minimal", "observes": "the wall holds its mark"},
+                   "sc_b": {"kind": "live_minimal", "observes": "the judge picks the scrawl"},
+                   "sc_c": {"kind": "live_minimal", "observes": "never run"},
+                   "T_OFF": {"kind": "offline", "observes": "the lint", "runs_today": {"result": "PASS"}},
+                   "LOOK_X": {"kind": "look", "observes": "the owner walks the mod"}},
+         "bars": [{"id": "bar_a", "decides": ["sc_a", "LOOK_X"], "offline_decides": ["T_OFF"]},
+                  {"id": "bar_b", "decides": ["sc_b"]},
+                  {"id": "bar_c", "decides": ["sc_c"]}]}
+LB_CARRIED = {"sc_a": {"verdict": "PASS"}, "sc_b": {"verdict": "FAIL"}}
+LB_CFG = {"save": "S", "stations": [
+    {"name": "Wall", "rect": [10, 10, 6, 4], "bars": ["bar_a"], "look": "the mark on the wall",
+     "test_now": "marks weather slowly"},
+    {"name": "Pair", "rect": [30, 10, 6, 4], "bars": ["bar_b", "bar_c"], "look": "scrawl beside tally",
+     "test_now": "the scrawl inspects uglier", "open": ["four marks are lost at play zoom"]},
+    {"name": "Ladder", "rect": [50, 10, 6, 4], "bars": ["bar_a"], "look": "one mark per craft"}]}
+
+
+def _lb_read(mod):
+    return LB_TT, LB_CARRIED, None
+
+
+def _fake_label_game(placed, sizes, sidecar, stop_at="jawa/clear_ui"):
+    """A game for _stage that goes through the stations, hostiles, pause, labels and save, and stops at stop_at. It keeps
+    the labels it is given in `placed` and the size of each op in `sizes`; save_sidecar records its save in `sidecar`."""
+    loaded = []
+
+    def call(tool, **kw):
+        if tool == stop_at:
+            raise _Stop()
+        if tool == "rimworld/load_game_ready":
+            loaded.append(kw.get("saveName"))
+            return {"success": True}
+        if tool == "jawa/companion_handshake":
+            return {"game": {"programState": "Playing", "save": loaded[-1] if loaded else None}}
+        if tool == "jawa/list_things":
+            return {"success": True, "countMatched": 2}
+        if tool == "jawa/list_pawns":
+            return {"pawns": []}
+        if tool == "rimworld/get_game_info":
+            return {"ticksGame": 100}
+        if tool == "jawa/map_info":
+            return {"sizeX": 60, "sizeZ": 60}
+        if tool == "jawa/review_label":
+            act = kw.get("action")
+            if act == "clear":
+                n = len([l for l in placed if l["tag"] == kw.get("tag")])
+                placed[:] = [l for l in placed if l["tag"] != kw.get("tag")]
+                return {"success": True, "installed": True, "removed": n, "count": len(placed)}
+            if act == "add":
+                refused, added = [], 0
+                for line in kw["ops"].split("\n"):
+                    f = line.split("|")
+                    sizes.append(f[5] if len(f) > 5 else "medium")
+                    if not (0 <= int(f[0]) < 60 and 0 <= int(f[1]) < 60) or (len(f) > 5 and f[5] not in ("tiny", "small", "medium")):
+                        refused.append(line)
+                        continue
+                    placed.append({"x": int(f[0]), "z": int(f[1]), "text": f[2], "sub": f[3],
+                                   "tag": f[6] if len(f) > 6 and f[6] else kw.get("tag")})
+                    added += 1
+                return {"success": not refused, "installed": True, "added": added, "refused": refused,
+                        "count": len(placed)}
+            if act == "list":
+                return {"success": True, "installed": True, "labels": list(placed), "count": len(placed)}
+            if act == "save_sidecar":
+                sidecar.append(kw.get("saveName"))
+                return {"success": True, "installed": True, "added": len(placed)}
+        return {"success": True}
+    return call
+
+
+def t_each_station_gets_a_label():
+    labels, notes = W.walk_labels([("M", LB_CFG)], read=_lb_read)
+    check("each_station_gets_a_label_offline", [(l["mod"], l["n"], l["name"]) for l in labels] ==
+          [("M", 1, "Wall"), ("M", 2, "Pair"), ("M", 3, "Ladder")], str(labels))
+    check("the_title_is_station_n_name", labels and labels[0]["title"] == "STATION 1: WALL", str(labels[:1]))
+    placed, sizes, side = [{"x": 1, "z": 1, "text": "old", "sub": "", "tag": W.LABEL_TAG}], [], []
+    job = {"do": "stage", "action": "load", "save": "S", "stations": LB_CFG["stations"], "mod": "M", "labels": labels}
+    res = _run_stage(job, _fake_label_game(placed, sizes, side))
+    mine = [l for l in placed if l["tag"] == W.LABEL_TAG]
+    check("each_station_gets_a_label_on_the_map", res.get("reached") == "hostiles" and res.get("labels") == 3
+          and sorted(l["text"] for l in mine) == sorted(l["title"] for l in labels)
+          and all(0 <= l["x"] < 60 and 0 <= l["z"] < 60 for l in mine), "res=%s placed=%s" % (res, placed))
+    edge = W.label_ops([dict(labels[0], x=80, z=-3)], 60, 60)
+    check("a_label_past_the_map_edge_is_moved_onto_the_map",
+          [tuple(map(int, o.split("|")[:2])) for o in edge] == [(59, 0)], str(edge))
+
+
+def t_a_label_holds_look_test_now_and_open():
+    labels, _ = W.walk_labels([("M", LB_CFG)], read=_lb_read)
+    sub = labels[1]["sub"].replace(W.SIGN_BREAK, " ")
+    check("a_label_holds_look_test_now_and_open",
+          "LOOK: scrawl beside tally" in sub and "TEST NOW: the scrawl inspects uglier" in sub and "OPEN:" in sub,
+          labels[1]["sub"])
+    md = W.grid_key_md(W.grid_key([("M", LB_CFG)]), "S", labels)
+    check("the_grid_key_shows_the_three_parts",
+          all(t in md for t in ("STATION 2: PAIR", "scrawl beside tally", "the scrawl inspects uglier",
+                                "four marks are lost at play zoom", "sc_b FAIL")), md)
+
+
+def t_an_open_line_comes_from_a_row_not_passed():
+    pair = LB_CFG["stations"][1]
+    lines = W.open_lines(pair, LB_TT, LB_CARRIED)
+    check("an_open_line_comes_from_a_fail_row", any(l.startswith("sc_b FAIL") for l in lines), str(lines))
+    check("an_unrun_row_gives_an_open_line", any(l.startswith("sc_c UNRUN") for l in lines), str(lines))
+    check("the_station_open_field_adds_lines", "four marks are lost at play zoom" in lines, str(lines))
+    wall = W.open_lines(LB_CFG["stations"][0], LB_TT, LB_CARRIED)
+    check("a_pass_row_and_the_walk_row_give_none", wall == [], str(wall))
+    um = W.open_lines(pair, LB_TT, dict(LB_CARRIED, sc_c={"verdict": "UNMEASURED"}))
+    check("an_unmeasured_row_gives_an_open_line", any(l.startswith("sc_c UNMEASURED") for l in um), str(um))
+    labels, notes = W.walk_labels([("M", LB_CFG)], read=lambda m: (None, {}, "no file at test_table.json"))
+    check("an_unread_table_says_so", all(any("UNMEASURED" in o and "test_table" in o for o in l["open"]) for l in labels),
+          str([l["open"] for l in labels]))
+
+
+def t_a_label_size_is_tiny_small_or_medium():
+    labels, notes = W.walk_labels([("M", dict(LB_CFG, label_size="huge"))], read=_lb_read)
+    check("a_bad_label_size_is_a_note", any("label_size" in n for n in notes) and
+          all(l["size"] in W.LABEL_SIZES for l in labels), "%s %s" % (notes, [l["size"] for l in labels]))
+    ops = W.label_ops([dict(l, size="large") for l in labels], 60, 60)
+    check("an_op_never_carries_another_size", ops and all(o.split("|")[5] in W.LABEL_SIZES for o in ops), str(ops))
+    placed, sizes, side = [], [], []
+    job = {"do": "stage", "action": "load", "save": "S", "stations": LB_CFG["stations"], "mod": "M",
+           "labels": [dict(l, size="huge") for l in labels]}
+    _run_stage(job, _fake_label_game(placed, sizes, side))
+    check("no_size_outside_the_three_is_sent", sizes and all(z in W.LABEL_SIZES for z in sizes), str(sizes))
+    small, _ = W.walk_labels([("M", dict(LB_CFG, label_size="small"))], read=_lb_read)
+    check("an_allowed_size_is_kept", all(l["size"] == "small" for l in small))
+
+
+def t_a_station_with_no_test_now_still_gets_a_label():
+    labels, notes = W.walk_labels([("M", LB_CFG)], read=_lb_read)
+    ladder = labels[2]
+    check("a_station_with_no_test_now_still_gets_a_label",
+          ladder["title"] == "STATION 3: LADDER" and "TEST NOW" not in ladder["sub"] and "LOOK: one mark" in
+          ladder["sub"].replace(W.SIGN_BREAK, " "), str(ladder))
+    check("a_station_with_no_test_now_is_a_note", len(notes) == 1 and "Ladder" in notes[0] and "test_now" in notes[0],
+          str(notes))
+
+
+def t_the_labels_go_in_the_save_sidecar():
+    labels, _ = W.walk_labels([("M", LB_CFG)], read=_lb_read)
+    placed, sizes, side = [], [], []
+    job = {"do": "stage", "action": "load", "save": "S", "stations": LB_CFG["stations"], "mod": "M", "labels": labels}
+    res = _run_stage(job, _fake_label_game(placed, sizes, side))
+    check("the_loaded_save_gets_its_sidecar", side == ["S"], "%s %s" % (side, res))
+    placed, sizes, side = [], [], []
+    job = dict(job, action="load_resave", resave="S_SMALL")
+    res = _run_stage(job, _fake_label_game(placed, sizes, side))
+    check("the_keeper_gets_its_sidecar", side == ["S_SMALL"], "%s %s" % (side, res))
+
+    def thin(tool, **kw):           # a sidecar that holds fewer labels than the map: NOT READY
+        r = base(tool, **kw)
+        return dict(r, added=0) if tool == "jawa/review_label" and kw.get("action") == "save_sidecar" else r
+    base = _fake_label_game([], [], [])
+    res = _run_stage(dict(job, action="load"), thin)
+    check("a_thin_sidecar_is_not_ready", res.get("ok") is False and res.get("step") == "labels", str(res))
+
+
+def t_a_joint_walk_labels_each_mod():
+    other = {"save": "T", "stations": [{"name": "Far", "rect": [100, 100, 4, 4], "bars": ["bar_x"], "look": "far",
+                                        "test_now": "x"}]}
+    tts = {"M": (LB_TT, LB_CARRIED, None),
+           "O": ({"tests": {"sc_x": {"kind": "live_minimal", "observes": "far thing"}},
+                  "bars": [{"id": "bar_x", "decides": ["sc_x"]}]}, {"sc_x": {"verdict": "FAIL"}}, None)}
+    labels, notes = W.walk_labels([("M", LB_CFG), ("O", other)], read=lambda m: tts[m], joint=True)
+    check("a_joint_walk_labels_each_mod", [(l["mod"], l["n"]) for l in labels] == [("M", 1), ("M", 2), ("M", 3), ("O", 1)]
+          and labels[3]["title"] == "STATION 1: FAR (O)" and any(o.startswith("sc_x FAIL") for o in labels[3]["open"])
+          and not any(o.startswith("sc_x") for l in labels[:3] for o in l["open"]), str(labels))
+
+
+def t_a_stale_test_now_is_named():
+    d = tempfile.mkdtemp()
+    try:
+        g = lambda *a: subprocess.run(["git", "-C", d] + list(a), capture_output=True, text=True, check=True).stdout
+        g("init", "-q")
+        g("config", "user.email", "t@t")
+        g("config", "user.name", "t")
+        cfgp = os.path.join(d, "design", "concepts", "M", "version", "walk_stage.json")
+        os.makedirs(os.path.dirname(cfgp))
+        os.makedirs(os.path.join(d, "src", "RimMandrake", "M"))
+        open(os.path.join(d, "src", "RimMandrake", "M", "a.cs"), "w").write("1")
+        json.dump(LB_CFG, open(cfgp, "w"), indent=1)
+        g("add", "-A")
+        g("commit", "-qm", "test_now written")
+        check("a_fresh_test_now_is_not_stale", W.test_now_stale(d, "M") is None, str(W.test_now_stale(d, "M")))
+        open(os.path.join(d, "src", "RimMandrake", "M", "a.cs"), "w").write("2")
+        g("commit", "-qam", "the mod moved")
+        moved = g("rev-parse", "--short", "HEAD").strip()
+        line = W.test_now_stale(d, "M") or ""
+        check("a_stale_test_now_is_named", "stale" in line and moved in line, line)
+    finally:
+        shutil.rmtree(d)
+
+
+def t_the_ready_line_counts_the_labels():
+    part = W.labels_part(9, ["note: x"], "TEST NOW is stale: M changed in abc1234")
+    check("the_ready_line_counts_the_labels", "labels 9 placed" in part and "abc1234" in part, part)
+
 
 def main():
     for t in (t_a_missing_mod_is_named, t_the_save_is_loaded_only_on_the_list, t_a_game_on_the_list_is_reused,
@@ -405,8 +604,15 @@ def main():
               t_no_step_names_a_model_door, t_the_acceptance_verdict_needs_every_row,
               t_an_unknown_game_is_refused_by_name, t_a_station_past_the_map_edge_is_clamped,
               t_a_composed_mod_deploys_through_its_compose, t_a_rebuild_runs_on_the_named_game,
-              t_an_empty_stage_is_not_ready, t_a_rebuild_keeps_the_save_its_scene_wrote):
-        t()
+              t_an_empty_stage_is_not_ready, t_a_rebuild_keeps_the_save_its_scene_wrote,
+              t_each_station_gets_a_label, t_a_label_holds_look_test_now_and_open,
+              t_an_open_line_comes_from_a_row_not_passed, t_a_label_size_is_tiny_small_or_medium,
+              t_a_station_with_no_test_now_still_gets_a_label, t_the_labels_go_in_the_save_sidecar,
+              t_a_joint_walk_labels_each_mod, t_a_stale_test_now_is_named, t_the_ready_line_counts_the_labels):
+        try:
+            t()
+        except Exception as e:  # noqa: BLE001 - a case that raises is a red case, and the others still run
+            check(t.__name__[2:], False, "raised %s: %s" % (type(e).__name__, e))
     print("selftest_walk_stage: %s (%d fail)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
     return 1 if FAILS else 0
 

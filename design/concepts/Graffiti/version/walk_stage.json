@@ -37,7 +37,11 @@
         "own_fun",
         "walk_lived_in"
       ],
-      "look": "A lived-in base (bedrooms, hall, workshop, corridor between them). Two colonists ran a painting spree for 5000 ticks before the save: their marks stand along the corridor and the rooms. Unpause and watch the colonists live with the walls: joy painting, idle tags, viewers' thoughts (Needs tab)."
+      "look": "A lived-in base (bedrooms, hall, workshop, corridor between them). Two colonists ran a painting spree for 5000 ticks before the save: their marks stand along the corridor and the rooms. Unpause and watch the colonists live with the walls: joy painting, idle tags, viewers' thoughts (Needs tab).",
+      "test_now": "marks weather slowly, not abruptly",
+      "open": [
+        "crimson smear under painted marks"
+      ]
     },
     {
       "name": "Social wall",
@@ -55,7 +59,8 @@
         "fights_reasons",
         "inv_social_layer"
       ],
-      "look": "The hall's back wall, painted by the player's orders: a mockery by GrfWkMock about GrfWkSubj (they feud), a tribute by GrfWkLove to GrfWkSubj (lovers), the faith's halo sigil and its drip-frame sigil by GrfWkFaith. Read each colonist's thoughts and opinions (Social tab, Log); the subject may confront the painter."
+      "look": "The hall's back wall, painted by the player's orders: a mockery by GrfWkMock about GrfWkSubj (they feud), a tribute by GrfWkLove to GrfWkSubj (lovers), the faith's halo sigil and its drip-frame sigil by GrfWkFaith. Read each colonist's thoughts and opinions (Social tab, Log); the subject may confront the painter.",
+      "test_now": "a mark that hurt its reader shows the hurt EACH time it is seen; the subject confronts the painter and the grudge stays"
     },
     {
       "name": "Outside wall",
@@ -70,7 +75,10 @@
         "visitors",
         "inv_visitors"
       ],
-      "look": "The colony's outer south wall: a warning glyph and an insult to a hostile faction, painted by GrfWkOut. Read the glyph and the insult at play zoom, outdoors."
+      "look": "The colony's outer south wall: a warning glyph and an insult to a hostile faction, painted by GrfWkOut. Read the glyph and the insult at play zoom, outdoors.",
+      "open": [
+        "the roofed twin of this wall is not built"
+      ]
     },
     {
       "name": "Gallery",
@@ -87,7 +95,11 @@
         "no_english",
         "not_dirt"
       ],
-      "look": "Every mark of the mod on rows of steel, granite and wood wall, with vanilla filth (dirt, trash, blood, rubble, vomit, slime) on the floor in front for comparison. Each should read as a deliberate punk mark: no signage, no English, never dirt."
+      "look": "Every mark of the mod on rows of steel, granite and wood wall, with vanilla filth (dirt, trash, blood, rubble, vomit, slime) on the floor in front for comparison. Each should read as a deliberate punk mark: no signage, no English, never dirt.",
+      "open": [
+        "four marks are lost at play zoom (redraw ticket)",
+        "vandal marks show a brown smudge"
+      ]
     },
     {
       "name": "Faces room",
@@ -155,7 +167,10 @@
         "not_dirt",
         "ugliness_visible"
       ],
-      "look": "The ugliest hands (awful scrawls) on one lit wall with vanilla dirt at the wall's foot: ugly paint should still read as paint, not dirt."
+      "look": "The ugliest hands (awful scrawls) on one lit wall with vanilla dirt at the wall's foot: ugly paint should still read as paint, not dirt.",
+      "open": [
+        "a weathered scrawl can inspect less ugly than a fresh tally"
+      ]
     }
   ]
 }

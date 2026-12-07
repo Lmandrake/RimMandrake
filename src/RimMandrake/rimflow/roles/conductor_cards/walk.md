@@ -13,12 +13,12 @@ several live games.
 - The walk is on the game whose Saves folder holds the walk savegame. Hold that game: `./pipe off game:ArchBig --why "the user's
   walk"` (or `game:ArchSmall`). Do not switch off `stage:in_game`. The hold stays when your bridge hold lapses. Every
   in-game run able to use the other game goes there.
-- A held game has no background launch guard (the walk's READY says so). The guard returns at `./pipe on
+- A held game has no background launch guard. The guard returns at `./pipe on
   game:<name>` or when the user's OWNER hold is released.
 - Give the user the grid key (`grid_key.md` in the capture folder) and the save path.
 - Stage each walk and each look with `python3 src/RimMandrake/Utils/walk_stage.py <Mod> --game <game>` (`--config <F>`
-  for another save). It writes the mod list, restarts the game, loads and pauses. Use no other loader: the game can
-  hold another run's mod list.
+  for another save). It writes the mod list, restarts the game, loads, pauses and labels each station: write each
+  `test_now` in `walk_stage.json` first. Use no other loader.
 - A green table says nothing of the picture. Before you say ready, a fresh judge reads each station with its effect
   running: `python3 src/RimMandrake/rimflow/judge_beside.py look <Mod> live_game --sha <sha> --game <game>`.
 

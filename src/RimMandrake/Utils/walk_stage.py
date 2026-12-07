@@ -26,10 +26,15 @@ The steps, each timed and printed as one `step` line:
             else, or with --rebuild, its `rebuild` steps run and the result is saved as a new keeper.
   hostiles  jawa/kill_hostiles (corpses too), then a read: 0 hostile pawns.
   pause     paused, and the tick does not move over 2 s.
+  labels    one jawa/review_label label per station, tag walk_station: STATION <n>: <NAME>, then LOOK (`look`), TEST NOW
+            (`test_now`) and OPEN (each deciding test-table row that is not PASS, and `open`); the save READY names gets
+            them in its sign sidecar. A station with no test_now is a `note:` line, never NOT READY; a stale test_now
+            (the mod's source changed after the commit that wrote it) is named on the READY line.
   capture   one picture per station of walk_stage.json, into the capture folder.
   exception the first exception of the session (jawa/first_exception, armed before the load) and of Player.log after a
             launch. One exception is not READY.
-The last line is `READY <Mod> on <game>: save <name> | list <n> mods (<tier>) | captures <folder> | ... | guard OFF ...` with
+The last line is `READY <Mod> on <game>: save <name> | list <n> mods (<tier>) | captures <folder> | grid key <file> |
+labels <n> placed[; <k> note(s) above][; <Mod> TEST NOW is stale: ...] | ... | guard OFF ...` with
 exit 0 (the launch guard is off for his look: launch_behind.pause; it resumes at `pipe on game:<name>` or his hold's release), or
 `NOT READY <Mod> on <game>: <step>: <why>` with exit 1 (a fault), 2 (could not look) or 75 (the game is held).
 
@@ -332,10 +337,16 @@ def grid_key(cfgs):
             for m, c in cfgs for i, s in enumerate(c["stations"], 1)]
 
 
-def grid_key_md(rows, save):
-    """-> the grid key of a walk save as a page he reads: which station of which mod is where on the map."""
+def grid_key_md(rows, save, labels=None):
+    """-> the grid key of a walk save as a page he reads: which station of which mod is where on the map, then the text
+    of each station's label (LOOK, TEST NOW, OPEN) when `labels` (walk_labels) are given."""
     L = ["# Grid key of %s" % save, "", "| mod | station | name | cells (x, z, w, h) |", "|---|---|---|---|"]
     L += ["| %s | %d | %s | %s |" % (r["mod"], r["n"], r["name"], ", ".join(map(str, r["rect"]))) for r in rows]
+    for lb in labels or []:
+        L += ["", "## %s (%s)" % (lb["title"], lb["mod"]), ""]
+        L += ["- LOOK: %s" % (lb.get("look") or "(no look text)"),
+              "- TEST NOW: %s" % (lb.get("test_now") or "(none written: see the note in the READY output)")]
+        L += ["- OPEN: %s" % o for o in lb.get("open") or []] or ["- OPEN: none"]
     return "\n".join(L) + "\n"
 
 
@@ -380,6 +391,177 @@ def joint_offer(stages):
     """{mod: stage} -> the mods at his_walk when two or more stand there, else []. Nothing waits on it."""
     at = sorted(m for m, s in stages.items() if s == "his_walk")
     return at if len(at) >= 2 else []
+
+
+# --- station labels (the user, 2026-12-06: "title the stations and what is needed at each for testing purposes";
+# design/specs/2026-11-26-one-call-walk-stage/boundary.md, "Station labels") ------------------------------------------
+LABEL_TAG = "walk_station"
+LABEL_SIZES = ("tiny", "small", "medium")       # what jawa/review_label draws; any other size is refused there
+LABEL_SIZE = "medium"
+LABEL_COLOUR = "#ffd27f"
+SIGN_BREAK = "\\n"          # the two characters backslash + n: one line break in a drawn sub (modcheck/reviewmap.py)
+SIGN_WIDTH = 60
+OPEN_ROW_CHARS = 100        # a row's `observes` is cut here on a label (the grid key holds the same cut text)
+
+
+def _wrap(text, width=SIGN_WIDTH):
+    out, cur = [], ""
+    for w in str(text).split():
+        if cur and len(cur) + 1 + len(w) > width:
+            out.append(cur)
+            cur = w
+        else:
+            cur = (cur + " " + w).strip()
+    return out + ([cur] if cur else [])
+
+
+def _one_line(text):
+    return " ".join(str(text or "").split())
+
+
+def row_status(tid, row, carried):
+    """-> the result word of one deciding row: an offline row's runs_today result, an in-game row's carried verdict;
+    UNRUN when no run speaks for it, UNMEASURED when the in-game rows could not be read (carried None)."""
+    if (row or {}).get("kind") == "offline":
+        v = ((row or {}).get("runs_today") or {}).get("result")
+    elif carried is None:
+        return "UNMEASURED"
+    else:
+        v = (carried.get(tid) or {}).get("verdict")
+    return str(v).upper() if v else "UNRUN"
+
+
+def open_lines(station, tt, carried):
+    """-> the station's OPEN lines: one for each test-table row that decides one of its `bars` and is not PASS (the
+    walk's own look row excepted: the walk is that look), then each line of its `open` field."""
+    bars = {b.get("id"): b for b in (tt or {}).get("bars") or [] if isinstance(b, dict)}
+    tests = (tt or {}).get("tests") or {}
+    seen, out = set(), []
+    for bid in station.get("bars") or []:
+        b = bars.get(bid) or {}
+        held = set(b.get("held") or [])
+        for tid in list(b.get("decides") or []) + list(b.get("offline_decides") or []):
+            row = tests.get(tid) or {}
+            if tid in seen or tid in held or row.get("kind") == "look":
+                continue
+            seen.add(tid)
+            st = row_status(tid, row, carried)
+            if st != "PASS":
+                obs = _one_line(row.get("observes"))
+                if len(obs) > OPEN_ROW_CHARS:
+                    obs = obs[:OPEN_ROW_CHARS - 3].rstrip() + "..."
+                out.append("%s %s%s" % (tid, st, (": " + obs) if obs else ""))
+    return out + [_one_line(x) for x in station.get("open") or [] if _one_line(x)]
+
+
+def read_rows(mod, root=REPO):
+    """-> (test_table, carried rows, None) or (table or None, carried or None, why it could not be read)."""
+    p = os.path.join(root, "design", "concepts", mod, "version", "test_table.json")
+    rel = os.path.relpath(p, root)
+    try:
+        with open(p, encoding="utf-8") as f:
+            tt = json.load(f)
+    except FileNotFoundError:
+        return None, None, "no %s" % rel
+    except (OSError, ValueError) as e:
+        return None, None, "%s cannot be read: %s" % (rel, e)
+    if not isinstance(tt, dict) or not isinstance(tt.get("tests"), dict) or not isinstance(tt.get("bars"), list):
+        return None, None, "%s holds no tests object and bars list" % rel
+    try:
+        import build_match as BM
+        return tt, BM.carried_rows(root, mod), None
+    except Exception as e:  # noqa: BLE001 - any failure to read the in-game rows is said on the label, never silence
+        return tt, None, "the in-game rows of %s cannot be read: %s: %s" % (mod, type(e).__name__, e)
+
+
+def walk_labels(cfgs, read=read_rows, joint=False):
+    """[(mod, walk_stage.json), ...] -> (labels, notes). One label per station: {mod, n, name, x, z, title, sub, size,
+    look, test_now, open}, at the middle of the station's north edge, 2 cells out. A note is a fault of form (no
+    test_now, a size that is not tiny/small/medium): the label is still made."""
+    labels, notes = [], []
+    for mod, cfg in cfgs:
+        size = cfg.get("label_size") or LABEL_SIZE
+        if size not in LABEL_SIZES:
+            notes.append("%s: label_size %r is not one of %s: %s is used" % (mod, size, "/".join(LABEL_SIZES), LABEL_SIZE))
+            size = LABEL_SIZE
+        tt, carried, why = read(mod)
+        for i, s in enumerate(cfg["stations"], 1):
+            n = s.get("number", i)
+            look, now = _one_line(s.get("look")), _one_line(s.get("test_now"))
+            opened = open_lines(s, tt, carried) if tt is not None else open_lines(
+                {"open": s.get("open")}, None, None)
+            if why:
+                opened = ["UNMEASURED: %s" % why] + opened
+            if not now:
+                notes.append("%s station %d %s has no test_now: its label is written from its name; write what "
+                             "changed since his last walk in walk_stage.json" % (mod, n, s["name"]))
+            lines = []
+            for head, body in [("LOOK", look), ("TEST NOW", now)] + [("OPEN", o) for o in opened]:
+                if body:
+                    lines += _wrap("%s: %s" % (head, body))
+            x, z, w, h = s["rect"]
+            labels.append({"mod": mod, "n": n, "name": s["name"], "x": x + w // 2, "z": z + h + 2,
+                           "title": "STATION %d: %s%s" % (n, s["name"].upper(), " (%s)" % mod if joint else ""),
+                           "sub": SIGN_BREAK.join(l.replace("|", "/") for l in lines), "size": size,
+                           "look": look, "test_now": now, "open": opened})
+    return labels, notes
+
+
+def label_ops(labels, sx, sz):
+    """-> one jawa/review_label op per label, 'x|z|title|sub|colour|size|tag', its cell moved onto the sx x sz map and
+    its size one of LABEL_SIZES (any other is sent as LABEL_SIZE: never a size the drawer refuses)."""
+    clean = lambda t: str(t).replace("|", "/").replace("\n", " ").replace("\r", " ")  # noqa: E731
+    out = []
+    for l in labels:
+        x, z = min(max(int(l["x"]), 0), sx - 1), min(max(int(l["z"]), 0), sz - 1)
+        size = l.get("size") if l.get("size") in LABEL_SIZES else LABEL_SIZE
+        out.append("%d|%d|%s|%s|%s|%s|%s" % (x, z, clean(l["title"]), clean(l.get("sub") or ""), LABEL_COLOUR, size,
+                                             LABEL_TAG))
+    return out
+
+
+def _git(root, *args):
+    r = subprocess.run(["git", "-C", root] + list(args), capture_output=True, text=True,
+                       timeout=120)  # budget: danger=a hung git holds the game's lock; measured need under 1 s
+    return r.returncode, r.stdout
+
+
+def test_now_stale(root, mod, path=None):
+    """-> None, or one line for READY: the commits that changed src/RimMandrake/<mod> after the commit that last wrote a
+    `test_now` line of the mod's walk_stage.json (its TEST NOW text may not say what is being tested now)."""
+    p = path or config_path(mod, root)
+    try:
+        with open(p, encoding="utf-8") as f:
+            cfg = json.load(f)
+    except (OSError, ValueError):
+        return None
+    if not any(isinstance(s, dict) and s.get("test_now") for s in cfg.get("stations") or []):
+        return None
+    rel = os.path.relpath(os.path.abspath(p), root)
+    src = os.path.join("src", "RimMandrake", mod)
+    if rel.startswith("..") or not os.path.isdir(os.path.join(root, src)):
+        return "%s TEST NOW staleness UNMEASURED: %s" % (mod, "its walk_stage.json is outside the repo" if
+                                                         rel.startswith("..") else "no source folder %s" % src)
+    try:
+        rc, wrote = _git(root, "log", "-1", "--format=%H", "-G", '"test_now"', "--", rel)
+        if rc != 0:
+            return "%s TEST NOW staleness UNMEASURED: git log of %s failed" % (mod, rel)
+        if not wrote.strip():
+            return "%s TEST NOW staleness UNMEASURED: no commit wrote its test_now yet" % mod
+        rc, after = _git(root, "log", "--format=%h", "%s..HEAD" % wrote.strip(), "--", src)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return "%s TEST NOW staleness UNMEASURED: %s" % (mod, e)
+    shas = after.split()
+    if rc != 0 or not shas:
+        return None if rc == 0 else "%s TEST NOW staleness UNMEASURED: git log of %s failed" % (mod, src)
+    return "%s TEST NOW is stale: %s changed after %s, in %s%s: write what is tested now in walk_stage.json" % (
+        mod, src, wrote.strip()[:10], ", ".join(shas[:8]), " (+%d more)" % (len(shas) - 8) if len(shas) > 8 else "")
+
+
+def labels_part(placed, notes, stale):
+    """-> the READY line's label part: the count placed, the count of notes, each stale TEST NOW line."""
+    part = "labels %d placed" % placed + ("; %d note(s) above" % len(notes) if notes else "")
+    return part + "".join("; " + x for x in ([stale] if isinstance(stale, str) else stale or []) if x)
 
 
 def summary(rows):
@@ -557,6 +739,7 @@ class Run:
             raise Stop("save", "%s cannot be loaded (%s) and walk_stage.json has no rebuild steps" % (cfg["save"], why))
         self.row("decide", "%s %s: %s" % (action, name or "", why))
         job = stage_job(cfg, action, name, self.mod, game=self.game)
+        job["labels"] = getattr(self, "labels", None) or []
         t0 = time.time()
         r = self.phase(job)
         self.phase_result = r
@@ -642,10 +825,10 @@ def stage_main(a):
         if mods:
             cfgs = [(m, load_config(m)) for m in mods]
             cfg = joint_config(cfgs, getattr(a, "save", None))
-            R.grid = grid_key(cfgs)
         else:
             cfg = load_config(a.mod, a.config)
-            R.grid = grid_key([(a.mod, cfg)])
+            cfgs = [(a.mod, cfg)]
+        R.grid = grid_key(cfgs)
         if os.environ.get(HELD_ENV) != "1":
             R.the_list()
             os.environ[LIST_ENV] = json.dumps({"want": R.want, "spec": R.spec, "rows": R.rows})
@@ -660,6 +843,8 @@ def stage_main(a):
         got = json.loads(os.environ[LIST_ENV])
         R.want, R.spec, R.rows = got["want"], got["spec"], got["rows"]
         R.row("lock", "held: %s" % game)
+        R.labels, R.notes = walk_labels(cfgs, joint=bool(mods))
+        R.stale = [test_now_stale(REPO, m, None if mods else a.config) for m, _c in cfgs]
         R.deploy()
         R.game_up()
         r = R.stage(cfg)
@@ -675,9 +860,12 @@ def stage_main(a):
     _write_record(out, R, ok=True, result=r)
     gk = os.path.join(out, "grid_key.md")
     with open(gk, "w", encoding="utf-8") as f:
-        f.write(grid_key_md(R.grid, r.get("save")))
-    print("READY %s on %s: save %s | list %d mods (%s) | captures %s | grid key %s | %.0f s | %s" % (
-        a.mod, game, r.get("save"), len(R.want), R.spec["tier"], _win(out), _win(gk), total, guard), flush=True)
+        f.write(grid_key_md(R.grid, r.get("save"), R.labels))
+    for note in R.notes:
+        print("note: %s" % note, flush=True)
+    print("READY %s on %s: save %s | list %d mods (%s) | captures %s | grid key %s | %s | %.0f s | %s" % (
+        a.mod, game, r.get("save"), len(R.want), R.spec["tier"], _win(out), _win(gk),
+        labels_part(r.get("labels") or 0, R.notes, R.stale), total, guard), flush=True)
     return EX_OK
 
 
@@ -804,11 +992,22 @@ def _stage(job, call, res, step):
             fail("pause", "ticksGame %s -> %s over 2 s" % (a, b), blind=a is None)
         res["tick"] = b
         step("pause", "paused at tick %s" % b)
+        labels = job.get("labels") or []
+        if labels:
+            _place_labels(labels, call, res, fail)
+            step("labels", "%d station labels placed (tag %s)" % (res["labels"], LABEL_TAG))
         if act == "load_resave" or act == "rebuild":
             keep = job["resave"] if act == "load_resave" else job["save_as"]
             name = _keeper(call, keep, fail) or name
             step("save", "saved %s" % name)
         res["save"] = name
+        if labels:                              # the save that READY names carries its labels: a later load shows them
+            sc = call("jawa/review_label", action="save_sidecar", saveName=name)
+            got = sc.get("added")
+            if sc.get("success") is False or not isinstance(got, int) or got < res["labels"]:
+                fail("labels", "the sign sidecar of %s holds %s label(s), not the %d station labels: %s" % (
+                    name, got, res["labels"], sc.get("message") or sc.get("error") or sc.get("sidecarError") or "no why"))
+            res["sidecar"] = got
         call("jawa/clear_ui")
         mi = call("jawa/map_info")
         sx, sz = mi.get("sizeX"), mi.get("sizeZ")
@@ -857,6 +1056,28 @@ def _stage(job, call, res, step):
 
 class _Done(Exception):
     pass
+
+
+def _place_labels(labels, call, res, fail):
+    """Clear this map's walk_station labels, add one per station (label_ops), read back one per station. -> res["labels"]."""
+    mi = call("jawa/map_info")
+    sx, sz = mi.get("sizeX"), mi.get("sizeZ")
+    if not (isinstance(sx, int) and isinstance(sz, int)):
+        fail("labels", "jawa/map_info gave no map size (%s, %s)" % (sx, sz), blind=True)
+    ops = label_ops(labels, sx, sz)
+    call("jawa/review_label", action="clear", tag=LABEL_TAG)
+    r = call("jawa/review_label", action="add", tag=LABEL_TAG, ops="\n".join(ops))
+    if r.get("installed") is False:
+        fail("labels", "the label drawer is not installed: %s" % r.get("installError"), blind=True)
+    if r.get("refused"):
+        fail("labels", "%d station label(s) refused: %s" % (len(r["refused"]), "; ".join(map(str, r["refused"][:3]))))
+    got = call("jawa/review_label", action="list").get("labels")
+    if not isinstance(got, list):
+        fail("labels", "jawa/review_label list gave no list", blind=True)
+    n = len([lb for lb in got if isinstance(lb, dict) and lb.get("tag") == LABEL_TAG])
+    if n != len(ops):
+        fail("labels", "%d station label(s) on the map for %d stations" % (n, len(ops)))
+    res["labels"] = n
 
 
 def _rebuild(job, call, step, fail):
