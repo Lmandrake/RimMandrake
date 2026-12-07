@@ -1,0 +1,14 @@
+{
+ "repair": {
+  "class": "HARNESS",
+  "commit": "271d320d4c6 653e3324391b",
+  "why": "the 0.2.0 scene's bridge calls were refused (undeclared or missing arguments, '' to a one-string proof, destroy_batch on pawns) so its first runs read UNMEASURED; repaired at 271d320d4c and run since; the planted reading is its FAIL half",
+  "planted": {
+   "plant": "picker_off (liquidPickerEnabled off)",
+   "command": "python.exe -u src/RimMandrake/FlowWorks/northstar/concept_scenes.py --scene scene_two_liquids_one_network --out <json> --plant picker_off",
+   "verdict": "FAIL",
+   "rc": 1,
+   "evidence": "design/concepts/FlowWorks/version/in_game/visit_1/evidence/two_liquids_one_network_planted_picker_off_20261207T034142.json"
+  }
+ }
+}

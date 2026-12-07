@@ -1,0 +1,14 @@
+{
+ "repair": {
+  "class": "HARNESS",
+  "commit": "271d320d4c6 653e3324391b",
+  "why": "the 0.2.0 scene's bridge calls were refused (undeclared or missing arguments, '' to a one-string proof, destroy_batch on pawns) so its first runs read UNMEASURED; repaired at 271d320d4c and run since; the planted reading is its FAIL half",
+  "planted": {
+   "plant": "bodies_on_dry (the tar corpses on dry ground)",
+   "command": "python.exe -u src/RimMandrake/FlowWorks/northstar/concept_scenes.py --scene scene_hidden_body_sign --out <json> --plant bodies_on_dry",
+   "verdict": "FAIL",
+   "rc": 1,
+   "evidence": "design/concepts/FlowWorks/version/in_game/visit_1/evidence/hidden_body_sign_planted_bodies_on_dry_20261207T034232.json"
+  }
+ }
+}

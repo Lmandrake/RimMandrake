@@ -1,0 +1,7 @@
+{
+ "verdict": "UNMEASURED",
+ "outcome": "APPARATUS FAULT",
+ "class": "HARNESS",
+ "unrepaired": "ProofPitDepthLook computes from RM_PitLookMath constants and reads no pit on the map; so no in-game plant can turn it red, and its PASS says nothing about the staged scene (visit 1 2026-12-07, after its call repair at 271d320d4c)",
+ "owner": "RIMMANDRAKE_REBUILD_FLOWWORKS_LIVE_PROOFS_TO_READ_THE_MAP"
+}
