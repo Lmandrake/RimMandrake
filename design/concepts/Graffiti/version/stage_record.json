@@ -2,10 +2,10 @@
   "schema": 1,
   "mod": "Graffiti",
   "version": "0.1.0",
-  "stage": "in_game",
-  "stage_label": "In-game acceptance (Stage 6)",
-  "since": "2026-12-06T12:46:42-08:00",
-  "since_from": "advance by BENCH",
+  "stage": "pre_human",
+  "stage_label": "Walk brief (Stage 7)",
+  "since": "2026-12-06T17:51:31-08:00",
+  "since_from": "advance by CONDUCTOR",
   "at_door": false,
   "seeded": {
     "at": "2026-11-15T11:39:31-08:00",
@@ -17,7 +17,7 @@
     "visit": 2,
     "total": 2
   },
-  "pre_human_arrivals": 0,
+  "pre_human_arrivals": 1,
   "spend": [],
   "moves": [
     {
@@ -127,6 +127,29 @@
         "by",
         "version",
         "hold"
+      ]
+    },
+    {
+      "from": "in_game",
+      "to": "pre_human",
+      "at": "2026-12-06T17:51:31-08:00",
+      "by": "CONDUCTOR",
+      "why": "His word 'Let graffiti continue.' of 2026-12-06 about 6:00 PM PST: his Gallery pass stands over the look's refusal of four marks; their redraw goes to the next version",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "steward_confirms": "Conductor read visit 2 (run rm-detached-bench-rimmandrake-fix-graffiti-insult-shows-no-1796593858): rows.jsonl holds 29 PASS and sc_gallery FAIL; the FAIL is the sealed look's refusal of reads_at_play_zoom for four marks, which his own Gallery look passed and his word of 6:00 PM PST lets stand",
+        "owner_said": "OWNER:1796608267751368104"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "steward_confirms",
+        "exit_met",
+        "build_match",
+        "unrun_run"
       ]
     }
   ],
