@@ -4059,3 +4059,12 @@ Outcome: CLEAN
 - what: Read both files whole against `model.py`, `cli.py`, `list_dispatch.py`, `list_effect.py`, `selftest_true_reading_ring.py`, and `selftest_list_dispatch_close_after_clear.py`. Every named symbol and all five declared inputs exist on disk. `boundary_check.py` covers 9 of 9 promises. `selftest_true_reading_ring.py`, `selftest_list_dispatch_close_after_clear.py`, `selftest_shared_lists.py`, and `tests_name_their_part.py check` (0 refused) all passed. Marked both files clean at `d81efb3f9ff`. `gemini_scan_census.py` reads `RESULT: 0 left of 2246 matched`.
 - landed: main (with this log entry and clean records)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE selftest_publish_delta.py (1 file)   Mon Dec  7 08:30:35 PST 2026
+- files: src/RimMandrake/Utils/selftest_publish_delta.py
+- result: CLEAN
+- what: Read `selftest_publish_delta.py` whole against `design/specs/2026-12-01-publish-door-delta/boundary.md`. `boundary_check.py` covers 25 of 25 promises. `selftest_publish_delta.py --mutants` passed all 28 tests and caught all 14 planted faults, including check-slot bypass and non-pipeline blind-test skipping. Marked clean at `f9389930363`. `gemini_scan_census.py` reads `RESULT: 0 left of 2246 matched`.
+- landed: main (with this log entry and clean record)
+- machine: nothing
