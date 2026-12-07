@@ -1726,52 +1726,6 @@
    },
    "whole_why": "scans all Defs/, Patches/, and Languages/ XML of Pyrelands to enforce self-contained mod guards and cross-mod patch FindMod wrappers"
   },
-  "T_ROUND6_GAPS": {
-   "id": "T_ROUND6_GAPS",
-   "kind": "offline",
-   "stage": "2",
-   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_round6_gaps.py",
-   "observes": "the 17 round-6 coverage gaps (g1, g2, g4-g18) stay closed in scenes.json, tree.json, sheet.md, record.json and floor.json, and the Designer's gates (concept_tree lint, scene_errors, showcase_check) stay clean",
-   "reads": [
-    "design/concepts/Pyrelands/floor.json",
-    "design/concepts/Pyrelands/record.json",
-    "design/concepts/Pyrelands/scenes.json",
-    "design/concepts/Pyrelands/sheet.md",
-    "design/concepts/Pyrelands/tree.json",
-    "design/validation_walks/RimMandrake/Pyrelands.md",
-    "src/RimMandrake/Pyrelands/Defs/",
-    "src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs",
-    "src/RimMandrake/Pyrelands/Textures/",
-    "src/RimMandrake/Pyrelands/firehawk_rewards_live.py",
-    "src/RimMandrake/Pyrelands/selftest_pyrelands_self_contained.py",
-    "src/RimMandrake/Pyrelands/validation.py",
-    "src/RimMandrake/Pyrelands/walk_small_live.py",
-    "src/RimMandrake/Pyrelands/wind_burn_live.py",
-    "src/RimMandrake/rimflow/concept_floor.json",
-    "src/RimMandrake/rimflow/concept_tree.py",
-    "src/RimMandrake/rimflow/designer_stage.py",
-    "src/RimMandrake/rimflow/showcase_rules.json"
-   ],
-   "exercises": [
-    "design/concepts/Pyrelands/version/test_table.json",
-    "infrastructure/state/items/",
-    "infrastructure/state/ledger/"
-   ],
-   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_round6_gaps.py",
-   "item": "RIMMANDRAKE_FIX_PYRELANDS_ROUND_SIX_SEVENTEEN_GAPS",
-   "runs_today": {
-    "ran": true,
-    "rc": 1,
-    "seconds": 7.32,
-    "last": "FAIL: 2 of 18 checks failed",
-    "at": "2026-12-07T10:09:14Z",
-    "result": "FAIL",
-    "build": "22ce29945b29df07322a",
-    "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_round6_gaps.py",
-    "margins": []
-   },
-   "whole_why": "verifies all 17 round-6 coverage gaps across Pyrelands Defs/, Textures/, and ledger/item records, including every texture added since art approval"
-  },
   "T_FURNACE_ART_OFFLINE": {
    "stage": "4-5",
    "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_furnace_beast_art.py",

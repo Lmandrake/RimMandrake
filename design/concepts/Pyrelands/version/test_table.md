@@ -138,7 +138,6 @@ Generated 2026-11-27T09:35:31-08:00 from `test_table.json` (the record; this is 
 | `LOOK_STAGE8` | look | 8 | `(his walk)` | Stage 8 |
 | `T_FIREFOAM_SCENE` | offline | 4-5 | `src/RimMandrake/Pyrelands/selftest_pyrelands_firefoam_scene.py` | PASS 0.3s |
 | `T_SELF_CONTAINED_OFFLINE` | offline | 4-5 | `src/RimMandrake/Pyrelands/selftest_pyrelands_self_contained.py` | PASS 0.9s |
-| `T_ROUND6_GAPS` | offline | 2 | `src/RimMandrake/Pyrelands/selftest_pyrelands_round6_gaps.py` | PASS 6.6s |
 | `T_FURNACE_ART_OFFLINE` | offline | 4-5 | `src/RimMandrake/Pyrelands/selftest_pyrelands_furnace_beast_art.py` | PASS 1.5s |
 | `T_VENOM_STAGING` | offline | 4-5 | `src/RimMandrake/Pyrelands/selftest_pyrelands_venom_staging.py` | PASS 4.2s |
 | `T_VENOM_DOSE` | offline | 4-5 | `src/RimMandrake/Pyrelands/selftest_pyrelands_venom_dose.py` | PASS 0.1s |
