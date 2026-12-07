@@ -89,7 +89,11 @@ def t_live_detached_run_does_not_ring():
 
 
 def t_every_other_unlanded_clone_rings():
-    for procs, what in (([], "no process"), ([("left", WINDOW)], "only a window's own process")):
+    for procs, what in (
+        ([], "no process"),
+        ([("left", WINDOW)], "only a window's own process"),
+        ([("left", "0::/user.slice/user@1000.service/app.slice/backup.service\n")], "only an unrelated service"),
+    ):
         _, alarms = tidy({"left": WORK}, procs)
         check(len(alarms) == 1 and "/left (" in alarms[0]["why"], "unlanded work with %s rings" % what, alarms)
     _, alarms = tidy({"builder": ["unreadable: git failed"]}, [("builder", DETACHED)])
