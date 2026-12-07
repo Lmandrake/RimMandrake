@@ -174,8 +174,26 @@ def return_clone(clone, job, item=None):
         return dict(saved, status="kept", reason=str(exc))
 
 
+def filing_refusals_left():
+    """-> one line per filing refusal that this job's run did not resolve (filing_gate.run_end_lines, the same lines a
+    Claude helper's run end carries), or [] for a job with no unit. A record that cannot be read gives one line, `could not
+    look`: never an empty list. Never raises: the return goes on."""
+    unit = (os.environ.get("RM_ROLE_UNIT") or "").strip()
+    if not unit:
+        return []
+    try:
+        import doorbell
+        import filing_gate
+        return filing_gate.run_end_lines(unit, doorbell.state_dir())
+    except Exception as e:  # noqa: BLE001
+        return ["filing refusals: could not look (%s: %s)" % (type(e).__name__, e)]
+
+
 def finish_job(job, clone, result, *, borrowed):
     job = Path(job).resolve()
+    left = filing_refusals_left()
+    if left:
+        result = dict(result, filing_refusals=left)
     # Make sure the job folder can receive the receipt before removing anything.
     with tempfile.TemporaryDirectory(dir=job) as tmp:
         receipt = Path(tmp, "done.json")

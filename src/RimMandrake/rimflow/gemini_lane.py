@@ -347,6 +347,13 @@ def agy_exe():
     return shutil.which("agy") or (local if os.path.exists(local) else "agy")
 
 
+# budget: danger=an agy session that never returns holds a lane slot and its clone for good; evidence=the worker's session
+# budget: hang guard gemini_worker.WHOLE_SESSION_HANG_S (24 h) is the one measured need of an agy whole session, and a Claude
+# budget: run has no wall limit. Until 2026-12-07 this call took codex_lane.GIT_TIMEOUT_S (3,600 s, a git call's limit) and
+# budget: voided a mod ticket's Gemini try at one hour.
+RUN_HANG_S = 24 * 60 * 60
+
+
 def run(clone, prompt, model, job, effect, *, runner=subprocess.run, check=None):
     """Run one named agy model (gemini-* or claude-*) and keep the provider answer separate from the checked outcome."""
     import codex_lane
@@ -359,7 +366,7 @@ def run(clone, prompt, model, job, effect, *, runner=subprocess.run, check=None)
     argv = [agy_exe(), "--print", prompt, "--model", model, "--dangerously-skip-permissions"]
     try:
         result = runner(argv, cwd=clone, stdin=subprocess.DEVNULL, capture_output=True, text=True,
-                        timeout=codex_lane.GIT_TIMEOUT_S)
+                        timeout=RUN_HANG_S)
     except (OSError, subprocess.SubprocessError) as exc:
         return dict(record, state="void", why=str(exc))
     answer = result.stdout or ""

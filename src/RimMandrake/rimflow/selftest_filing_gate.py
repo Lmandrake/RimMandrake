@@ -763,6 +763,126 @@ def t_the_judge_reads_the_transcript_and_answers():
         check("malformed %r: could not judge" % bad[:30], v["verdict"] == "could not judge" and v["why"], v)
 
 
+def codex_rows():
+    meta = {"timestamp": "2026-12-07T10:00:00.000Z", "type": "session_meta",
+            "payload": {"id": "01a23b16-3381-71f2-a456-4cd2312cd6ef", "cwd": "/x"}}
+    return [meta,
+            {"timestamp": "2026-12-07T10:00:01.000Z", "type": "response_item", "payload": {
+                "type": "message", "role": "assistant",
+                "content": [{"type": "output_text", "text": "I will look at the scene log."}]}},
+            {"timestamp": "2026-12-07T10:00:02.000Z", "type": "response_item", "payload": {
+                "type": "custom_tool_call", "name": "exec", "call_id": "c1",
+                "input": "text(await tools.exec_command({cmd:\"grep -c Scar Player.log\"}))\n"}},
+            {"timestamp": "2026-12-07T10:00:03.000Z", "type": "response_item", "payload": {
+                "type": "custom_tool_call_output", "call_id": "c1", "output": [
+                    {"type": "input_text", "text": "Script completed\nWall time 0.1 seconds\nOutput:\n"},
+                    {"type": "input_text", "text": "0"}]}},
+            {"timestamp": "2026-12-07T10:00:04.000Z", "type": "response_item", "payload": {
+                "type": "function_call", "name": "shell", "call_id": "c2", "arguments": "{\"cmd\": \"ls\"}"}},
+            {"timestamp": "2026-12-07T10:00:05.000Z", "type": "response_item", "payload": {
+                "type": "function_call_output", "call_id": "c2", "output": "LISTING-OF-THE-FOLDER"}},
+            {"timestamp": "2026-12-07T10:00:06.000Z", "type": "event_msg", "payload": {"type": "token_count"}},
+            {"timestamp": "2026-12-07T11:00:00.000Z", "type": "response_item", "payload": {
+                "type": "custom_tool_call", "name": "exec", "input": "tools.exec_command({cmd:\"echo AFTER-THE-FILING\"})"}}]
+
+
+def t_a_codex_run_is_read_as_a_claude_run_is():
+    import harness_transcript as HT
+    import set_down_judge as SJ
+    d = scratch("codex_read")
+    tp = transcript(os.path.join(d, "rollout.jsonl"), codex_rows())
+    dg, why = SJ.digest(tp, until="2026-12-07T10:30:00.000Z")
+    check("the digest holds a Codex run's command, output and words", dg and "$ grep -c Scar Player.log" in dg and
+          "\n  0" in dg and "I will look" in dg and "LISTING-OF-THE-FOLDER" in dg, (dg, why))
+    check("it stops at the filing and skips what is not an act", dg and "AFTER-THE-FILING" not in dg and
+          "token_count" not in dg, dg)
+    check("a Claude transcript is read as before", "grep -c Scar" in SJ.digest(
+        transcript(os.path.join(d, "c.jsonl"), tx_rows()), until="2026-11-25T10:30:00Z")[0])
+    # find: the thread id names the rollout; no id falls back to the folder; nothing found says what was looked for
+    home = os.path.join(d, "codexhome")
+    day = os.path.join(home, "sessions", "2026", "12", "07")
+    os.makedirs(day)
+    rp = transcript(os.path.join(day, "rollout-2026-12-07T10-00-00-01a23b16-3381-71f2-a456-4cd2312cd6ef.jsonl"),
+                    [dict(codex_rows()[0], payload={"id": "t", "cwd": os.path.realpath(os.getcwd())})])
+    kind, path, why = HT.find({"CODEX_THREAD_ID": "01a23b16-3381-71f2-a456-4cd2312cd6ef", "CODEX_HOME": home})
+    check("find: the thread id names the rollout", (kind, path) == ("codex", rp), (kind, path, why))
+    kind, path, why = HT.find({"CODEX_CI": "1", "CODEX_HOME": home})
+    check("find: no thread id falls back to this folder's newest recent rollout", (kind, path) == ("codex", rp),
+          (kind, path, why))
+    kind, path, why = HT.find({"CODEX_THREAD_ID": "01a23b16-0000-71f2-a456-4cd2312cd6ef",
+                               "CODEX_HOME": os.path.join(d, "none")})
+    check("find: a rollout that is not there says so by name", kind == "codex" and path is None and "01a23b16-0000" in why,
+          (kind, path, why))
+    kind, path, why = HT.find({})
+    check("find: a bare shell is no harness", kind is None and path is None and why, (kind, path, why))
+
+
+def t_the_judge_is_on_for_every_harness_run_and_off_for_a_bare_shell():
+    import set_down_judge as SJ
+    with patch("test_process.under_test", return_value=False):
+        for name, env in (("a Claude Code run", {"CLAUDECODE": "1"}), ("a Codex run", {"CODEX_THREAD_ID": "01a2-x"}),
+                          ("a pipeline run of an unmarked harness", {"RM_ROLE_UNIT": "rm-gemini-job-X"})):
+            on, why = SJ.wanted(env)
+            check("the judge is on for %s" % name, on and not why, (on, why))
+        on, why = SJ.wanted({})
+        check("the judge is off for a bare shell, and says so", not on and "off" in why, (on, why))
+        on, why = SJ.wanted({"CODEX_THREAD_ID": "01a2-x", "RM_SET_DOWN_JUDGE": "0"})
+        check("the switch turns it off for a Codex run", not on and "RM_SET_DOWN_JUDGE" in why, (on, why))
+        # the judge of a Codex run as the door calls it: its rollout is read, a fresh call is made, a verdict comes back
+        d = scratch("codex_door")
+        home = os.path.join(d, "h", "sessions", "2026", "12", "07")
+        os.makedirs(home)
+        transcript(os.path.join(home, "rollout-2026-12-07T10-00-00-01a23b16-3381-71f2-a456-4cd2312cd6ef.jsonl"),
+                   codex_rows())
+        env = {"CODEX_THREAD_ID": "01a23b16-3381-71f2-a456-4cd2312cd6ef", "CODEX_HOME": os.path.join(d, "h")}
+        ask, seen = fake_judge('{"verdict": "PASS", "requirement": "fix-unknown", "missing": "", "next_act": ""}')
+        path, why = SJ.transcript_of_this_run(env)
+        v = SJ.judge(SD, path, [], ask=ask)
+        check("a Codex run's set-down is judged on its own rollout", v["verdict"] == "PASS" and
+              "grep -c Scar Player.log" in seen["prompt"], (v, why))
+
+
+def t_a_run_of_a_harness_with_no_reader_is_not_judged_by_guess():
+    import set_down_judge as SJ
+    d = scratch("noreader")
+    env = {"RM_ROLE_UNIT": "rm-gemini-job-X", "CODEX_HOME": os.path.join(d, "none"),
+           "HOME": d}      # no Claude project folder, no Codex rollout: nothing to read
+    with patch("harness_transcript._find_claude", return_value=(None, "no recent transcript")):
+        path, why = SJ.transcript_of_this_run(env)
+    check("no transcript: none, and the cause is named", path is None and "harness mark" in why, (path, why))
+    v = SJ.judge(SD, path, [], ask=fake_judge("{}")[0])
+    check("the set-down then passes as could not judge, never as PASS", v["verdict"] == "could not judge", v)
+
+
+def t_a_whole_job_of_codex_or_gemini_ends_naming_its_unresolved_refusals():
+    """A Claude helper's run end names each refusal (detached_helper.finish); a Codex or Gemini whole job ends in
+    job_clone_return.finish_job, which named none: a refusal that run never answered was read by nobody."""
+    import json as J
+    import job_clone_return as JCR
+    st, d = scratch("job_end"), scratch("job_end_job")
+    unit = "rm-codex-job-abc123"
+    FG.record_refusal(unit, st, SD["id"], "t", "bug", "no experiment was run", door="file", now="2026-12-07T10:10:00Z")
+    with patch.dict(os.environ, {"RM_ROLE_UNIT": unit, "RM_DISPATCHER_STATE": st}):
+        JCR.finish_job(d, "/clone", {"state": "done"}, borrowed=True)
+    done = J.load(open(os.path.join(d, "done.json"), encoding="utf-8"))
+    check("the receipt names the refusal that was not resolved", any(SD["id"] in x for x in done.get("filing_refusals", [])),
+          done)
+    d2 = scratch("job_end_clean")
+    with patch.dict(os.environ, {"RM_ROLE_UNIT": "rm-codex-job-none", "RM_DISPATCHER_STATE": st}):
+        JCR.finish_job(d2, "/clone", {"state": "done"}, borrowed=True)
+    done2 = J.load(open(os.path.join(d2, "done.json"), encoding="utf-8"))
+    check("a job with no refusal writes none", not done2.get("filing_refusals"), done2)
+    d3, bad = scratch("job_end_bad"), scratch("job_end_badstate")
+    os.makedirs(os.path.dirname(FG.refusals_path(unit, bad)), exist_ok=True)
+    with open(FG.refusals_path(unit, bad), "w", encoding="utf-8") as f:
+        f.write("this is not json\n")
+    with patch.dict(os.environ, {"RM_ROLE_UNIT": unit, "RM_DISPATCHER_STATE": bad}):
+        JCR.finish_job(d3, "/clone", {"state": "done"}, borrowed=True)
+    done3 = J.load(open(os.path.join(d3, "done.json"), encoding="utf-8"))
+    check("a record that cannot be read says could not look, never nothing",
+          any("could not look" in x for x in done3.get("filing_refusals", [])), done3)
+
+
 def t_each_judgment_starts_fresh_with_the_earlier_refusals():
     import set_down_judge as SJ
     st = scratch("earlier")
@@ -986,6 +1106,10 @@ def main():
         t_the_judge_reads_the_transcript_and_answers,
         t_each_judgment_starts_fresh_with_the_earlier_refusals,
         t_a_judge_that_cannot_answer_passes_the_set_down_and_says_so,
+        t_a_codex_run_is_read_as_a_claude_run_is,
+        t_the_judge_is_on_for_every_harness_run_and_off_for_a_bare_shell,
+        t_a_run_of_a_harness_with_no_reader_is_not_judged_by_guess,
+        t_a_whole_job_of_codex_or_gemini_ends_naming_its_unresolved_refusals,
         t_the_judge_binds_only_when_calibrated,
         t_the_judge_is_told_no_spend,
         t_the_judge_call_is_one_bare_model_call,

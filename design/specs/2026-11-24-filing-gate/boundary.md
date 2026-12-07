@@ -31,12 +31,16 @@ there is of a promise here. The hook has its own selftest, `.claude/hooks/selfte
 - **the-mod-folders.** A function that says if a folder of that name is in `design/concepts/` or `src/RimMandrake/`.
 - **the-mod-of-the-run.** `RM_CONTROL_MOD` in the env of the filing unit's launch record (`detached_helper.py`; every
   maturation and Dispatch launch sets it), or `None` when the record cannot be read, has no such key, or says `none`.
-- **the-filing-transcript.** The transcript of the filing run: `CLAUDE_CODE_SESSION_ID` of the filing process, found by
-  `detached_helper.find_transcript`. Or that it cannot be found or read.
+- **the-filing-transcript.** The transcript of the filing run, found by `harness_transcript.find` from the filing
+  process's environment: a Claude Code run by `CLAUDE_CODE_SESSION_ID` (`detached_helper.find_transcript`; with no id,
+  the newest recent transcript of its folder), a Codex run by `CODEX_THREAD_ID` (its rollout under `~/.codex/sessions`;
+  with no id, the newest recent rollout of its folder), a run of unmarked harness by either folder search. Or that it
+  cannot be found or read. A harness with no reader (`agy`, the Gemini whole jobs) is named, not guessed.
 - **the-judge-door.** One bare `claude -p` call: no tools, no settings, no MCP, no session kept, an empty folder. The
   model is `RM_SET_DOWN_JUDGE_MODEL`, or else the alias `opus`, which the CLI resolves from the environment. The account
-  is the one the environment holds; the code names none. `RM_SET_DOWN_JUDGE=0`, a test process, or a process outside
-  Claude Code (no `CLAUDECODE`) turns the judge off: the set-down then reads `could not judge: off`.
+  is the one the environment holds; the code names none. `RM_SET_DOWN_JUDGE=0`, a test process, or a bare shell (no
+  `CLAUDECODE`, no `CODEX_THREAD_ID`, no `RM_ROLE_UNIT`) turns the judge off: the set-down then reads `could not judge: off`.
+  The judge's own model is Claude whatever harness filed.
 - **the-calibration.** The row `set_down_judge` of `infrastructure/state/judge_calibration.json`.
 - **a-sha.** For `--did-it`: what git says of it in the clone (`RIMFLOW_GIT_CWD`, or else the repository): it exists,
   it is on `origin/main`, and it changes a path that is not a ledger path. Or that git cannot be read.
@@ -100,6 +104,17 @@ there is of a promise here. The hook has its own selftest, `.claude/hooks/selfte
 - **a-judge-that-cannot-answer-passes-the-set-down-and-says-so.** No transcript or an unreadable one (then no model call
   is made), a model call that fails or times out, or a malformed answer: the set-down passes, and the event's
   `not_now.judge` says `could not judge` and the cause. A dead judge never stops filing.
+- **a-codex-run-is-read-as-a-claude-run-is.** The digest of a Codex rollout holds the run's commands (the `cmd` of each
+  `exec` cell, or a function call), the first of each output, and its words, cut at the filing time; a Claude
+  transcript reads as before. `find` names the rollout by thread id, else by folder, else says what it looked for.
+- **the-judge-is-on-for-every-harness-run-and-off-for-a-bare-shell.** `wanted` is on for a Claude Code run, a Codex run and
+  a pipeline run of unmarked harness; off for a bare shell and for `RM_SET_DOWN_JUDGE=0`.
+- **a-run-of-a-harness-with-no-reader-is-not-judged-by-guess.** When no transcript is found (an `agy` run), the set-down
+  reads `could not judge` with the cause, and passes; never PASS.
+- **a-whole-job-of-codex-or-gemini-ends-naming-its-unresolved-refusals.** `job_clone_return.finish_job` (the end of a Codex
+  or Gemini whole job) puts `filing_refusals` on the job's `done.json`: the lines of `filing_gate.run_end_lines` for the
+  job's unit (`RM_ROLE_UNIT`), `could not look` when the record cannot be read. The Stop hook that holds a Claude run
+  is not run by Codex or `agy`; this line is their only reader (the hook layer: census, for the user's decision).
 - **the-judge-binds-only-when-calibrated.** While the row `set_down_judge` is not CALIBRATED at its brief's hash, the
   judge is in shadow: its verdict goes on the event (`not_now.judge`, `binds: false`) and in
   `<state>/set_down_judge/<unit>.jsonl`, and it stops nothing. When CALIBRATED, a REFUSED verdict refuses at the door
@@ -190,6 +205,9 @@ there is of a promise here. The hook has its own selftest, `.claude/hooks/selfte
 - The calibration needs the filing runs' transcripts and the refusal records of their units, which live on the machine
   that ran them (Archmagi). Run it there (`refusal_contract.py calibrate --model set_down_judge`); on another machine every
   case reads `could not judge`, passes, and the row reads FAILED.
+- Repair of 2026-12-07 (item RIMMANDRAKE_MAKE_PIPELINE_JOINTS_WORK_FOR_ANY_PROVIDER, `harness_transcript.py`): the judge
+  reads a Codex rollout, and is on for any harness run. Untested against a live Codex filing (the shell's `CODEX_THREAD_ID`
+  is not measured here; the folder fallback covers its absence). The Gemini `agy` runs have no reader: still `could not judge`.
 - Cause of `could not judge`: of 52 on the ledger from 2026-11-30 to 2026-12-07, all read `off: not inside Claude Code
   (no CLAUDECODE)`. 33 are Codex and Gemini runs (no Claude transcript to read; the judge reads only a Claude Code
   transcript). 19 are detached Claude runs of 2026-11-30 and 2026-12-01, none since; one run was judged PASS and

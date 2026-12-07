@@ -27,6 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import filing_gate as FG  # noqa: E402
 import fulltext as FT  # noqa: E402
+import harness_transcript as HT  # noqa: E402  one reader for each harness behind one function
 
 FAMILY = "set_down_judge"
 BRIEF = os.path.join(HERE, "roles", "set_down_judge.md")
@@ -41,7 +42,6 @@ JUDGE_TIMEOUT_S = 900
 # the set-down then passes unjudged. 80,000 is a tenth of that window.
 DIGEST_MAX_CHARS = 80000
 HEAD_SHARE = 0.3            # of the digest: the start of the run (its brief, its first reads); the rest is the end
-CMD_CHARS, OUT_CHARS, SAY_CHARS = 400, 240, 300     # each entry's cut: a digest line is a pointer, not the output
 
 
 def judge_argv(env=None):
@@ -68,27 +68,7 @@ def ask_model(prompt, timeout=JUDGE_TIMEOUT_S, env=None):
 
 # ---- the transcript ------------------------------------------------------------------------------------------------
 
-def _text_of(content):
-    if isinstance(content, str):
-        return content
-    if isinstance(content, list):
-        return " ".join(str(c.get("text") or "") for c in content if isinstance(c, dict))
-    return ""
-
-
-def _one_line(text, n):
-    t = re.sub(r"\s+", " ", text or "").strip()
-    return t if len(t) <= n else t[:n] + "…"
-
-
-def _entry(c):
-    name, inp = c.get("name") or "?", c.get("input") or {}
-    if name == "Bash":
-        return "$ " + _one_line(str(inp.get("command") or ""), CMD_CHARS)
-    for k in ("file_path", "path", "pattern", "description", "query", "url"):
-        if inp.get(k):
-            return "%s %s" % (name, _one_line(str(inp[k]), CMD_CHARS))
-    return "%s %s" % (name, _one_line(json.dumps(inp)[:CMD_CHARS], CMD_CHARS))
+_one_line = HT.one_line
 
 
 def digest(path, until=None, max_chars=DIGEST_MAX_CHARS):
@@ -96,32 +76,8 @@ def digest(path, until=None, max_chars=DIGEST_MAX_CHARS):
     tool call, the first of its output (indented), and the run's own words (»). A sidechain is not the run's thread."""
     if not path:
         return None, "the transcript of the filing run could not be found"
-    entries = []
     try:
-        with open(path, encoding="utf-8", errors="replace") as f:
-            for line in f:
-                try:
-                    ev = json.loads(line)
-                except ValueError:
-                    continue
-                if not isinstance(ev, dict) or ev.get("isSidechain") or ev.get("type") not in ("assistant", "user"):
-                    continue
-                if until and str(ev.get("timestamp") or "") > until:
-                    break
-                content = (ev.get("message") or {}).get("content")
-                if not isinstance(content, list):
-                    continue
-                for c in content:
-                    if not isinstance(c, dict):
-                        continue
-                    if c.get("type") == "tool_use":
-                        entries.append(_entry(c))
-                    elif c.get("type") == "tool_result":
-                        out = _one_line(_text_of(c.get("content")), OUT_CHARS)
-                        if out:
-                            entries.append("  " + out)
-                    elif c.get("type") == "text" and ev.get("type") == "assistant":
-                        entries.append("» " + _one_line(c.get("text"), SAY_CHARS))
+        entries = HT.entries(path, until)
     except OSError as e:
         return None, "the transcript could not be read: %s: %s" % (type(e).__name__, e)
     if not entries:
@@ -147,17 +103,11 @@ def digest(path, until=None, max_chars=DIGEST_MAX_CHARS):
 
 
 def transcript_of_this_run(env=None):
-    """-> (the transcript path of the process that files, or None, why). CLAUDE_CODE_SESSION_ID of the filing process."""
+    """-> (the transcript path of the process that files, or None, why). The reader of its harness: Claude Code or Codex
+    (harness_transcript.find). A harness with no reader (agy) is named in `why`, never guessed."""
     env = os.environ if env is None else env
-    sid = (env.get("CLAUDE_CODE_SESSION_ID") or env.get("CLAUDE_SESSION_ID") or "").strip()
-    if not sid:
-        return None, "the filing process names no session (no CLAUDE_CODE_SESSION_ID)"
-    try:
-        import detached_helper as DH
-        p = DH.find_transcript(sid)
-    except Exception as e:  # noqa: BLE001 - could not look: the judge cannot read the run, and says so
-        return None, "the transcript of session %s could not be looked for: %s" % (sid, e)
-    return (p, "") if p else (None, "no transcript of session %s was found" % sid)
+    kind, path, why = HT.find(env)
+    return (path, "") if path else (None, why)
 
 
 def earlier_refusals(unit, state_dir, iid):
@@ -218,7 +168,8 @@ def judge(sd, transcript, earlier, ask=ask_model, until=None):
 
 
 def wanted(env=None):
-    """-> (on, why off). Off: RM_SET_DOWN_JUDGE=0, a test process (test_process.under_test), or no Claude Code."""
+    """-> (on, why off). Off: RM_SET_DOWN_JUDGE=0, a test process (test_process.under_test), or a bare shell: no harness
+    mark and no pipeline run mark. A Codex run and a run of unknown harness are judged like a Claude run."""
     env = os.environ if env is None else env
     if env.get(SWITCH_ENV, "1") == "0":
         return False, "off: %s=0" % SWITCH_ENV
@@ -228,8 +179,8 @@ def wanted(env=None):
             return False, "off: a test process spends no model call"
     except Exception:  # noqa: BLE001 - when it cannot be read, the judge stays off: a test must never spend
         return False, "off: test_process could not be read"
-    if not env.get("CLAUDECODE"):
-        return False, "off: not inside Claude Code (no CLAUDECODE)"
+    if HT.harness_of(env) is None:
+        return False, "off: not inside a harness run (no CLAUDECODE, CODEX_THREAD_ID or RM_ROLE_UNIT)"
     return True, ""
 
 

@@ -84,6 +84,28 @@ def t_a_fresh_read_returns_one_verified_record():
         assert result["outcome"] == "fails", result
 
 
+def t_a_gemini_session_is_not_cut_by_the_git_limit():
+    """2026-12-07: a Gemini try of a mod ticket was cut at 3,600 s and voided: gemini_lane.run passed codex_lane's
+    GIT_TIMEOUT_S (a git call's limit) as the agy session's. A Claude run has no wall limit; a Codex try has 7,200 s."""
+    from unittest.mock import patch
+
+    import codex_lane as CL
+    import test_process
+    seen = {}
+
+    def runner(argv, **kwargs):
+        seen.update(kwargs)
+        return CompletedProcess(argv, 0, "done", "")
+
+    with TemporaryDirectory() as work, patch.object(test_process, "under_test", return_value=False), \
+            patch.dict("os.environ", {test_process.DOOR_MARK: ""}), patch.object(GL, "listed_models") as listed:
+        listed.return_value = frozenset({GL.DEFAULT_MODEL})
+        GL.run(work, "p", GL.DEFAULT_MODEL, work, None, runner=runner)
+    check = seen.get("timeout")
+    assert check == GL.RUN_HANG_S and check > CL.GIT_TIMEOUT_S, (check, CL.GIT_TIMEOUT_S)
+    assert GL.RUN_HANG_S >= 24 * 60 * 60, GL.RUN_HANG_S      # the worker's own session hang guard (24 h)
+
+
 def t_one_gemini_account_has_unmeasured_allowance():
     account = GL.account()
     assert set(account["hosts"]) == {"Archmagi", "Work Desktop"}
@@ -1036,6 +1058,7 @@ def t_a_busy_worker_keeps_its_room_fresh_by_its_claims():
 def main():
     tests = (t_a_gemini_run_requires_a_gemini_model, t_live_model_list_controls_admission,
              t_a_fresh_read_returns_one_verified_record,
+             t_a_gemini_session_is_not_cut_by_the_git_limit,
              t_one_gemini_account_has_unmeasured_allowance,
              t_agy_claude_model_is_admitted_and_booked_to_its_own_pool,
              t_an_easy_ticket_goes_to_gemini_first_while_its_line_has_room,
