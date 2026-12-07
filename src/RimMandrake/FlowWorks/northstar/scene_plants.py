@@ -23,9 +23,20 @@ Names (each check prints the plant it staged in its row detail):
                         concept_scenes.py scene_one_network ONE_dropped_hose_moves_nothing: the hose stays laid where the
                         scene drops it (bar no_impossible_plumbing's red: liquid still moves through a hose that is not
                         connected)
+    refill_rain_stops   concept_scenes.py scene_source_refills SRC_refill_visible: the rain stops (Clear, locked) once the
+                        pond first reads water (bar source_pays_and_refills' red: the emptied pond never refills further)
+    rain_moat_roofed    concept_scenes.py scene_rain_fills_moat RFM_open_rises_heavy_and_black: the moat squares are roofed
+                        before the rain (bar rain_fills_open_moat_and_tank's red: the open moat does not rise in rain)
+    intake_no_pump      concept_scenes.py scene_pool_intake_lift: rig A is built with no pump (bar pool_intake_feeds_pump's
+                        red: the intake feeds nothing, the pool does not fall, the tank does not fill, no lift stop)
+    psg_catch_drained   concept_scenes.py scene_pump_station_gain PSG_no_liquid_made: rig R's north catch is emptied by the
+                        dev act halfway through the windows (the forbidden effect: liquid lost outside the claim)
+
+concept_scenes.py also takes `--plant <name>` (repeatable) to switch a name on for one run without editing this file.
 """
 PLANTS = frozenset()
-KNOWN = ("sluice_nolift", "pit_no_spikes", "slime_is_water", "dig_finds_nothing", "one_network_hose_laid")
+KNOWN = ("sluice_nolift", "pit_no_spikes", "slime_is_water", "dig_finds_nothing", "one_network_hose_laid",
+         "refill_rain_stops", "rain_moat_roofed", "intake_no_pump", "psg_catch_drained")
 
 
 def on(name):

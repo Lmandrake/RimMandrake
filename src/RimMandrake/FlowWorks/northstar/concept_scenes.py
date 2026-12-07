@@ -1004,11 +1004,18 @@ def _source_refills(S):
         if first is None or first > 0:
             break
     rain = _src_rain(S)
+    import scene_plants as SP
+    if SP.on('refill_rain_stops') and first:       # planted: the rain stops once the pond first reads water
+        S.call('jawa/weather_set', unlock=True)
+        S.call('jawa/weather_set', weather='Clear', lockWeather=True)
     rose, second = 0, first
+    # wait for the next RISE, not any change: the 0.2.0 canal film wets the banks from a wet dug square, so between two
+    # lumps of rain the pond reads a litre or two lower (visit 1 2026-12-07 on ArchBig: 1250 L then 1249 L 500 ticks later,
+    # and the old `!=` read that debit as the next read and FAILED). A fall is not the refill's progress, and it is no rise.
     while first and rose < SRC_RAIN_ONSET_MAX:
         S.ticks(SRC_RAIN_STEP); rose += SRC_RAIN_STEP
         second = _litres(S.sc(NSP, 'ProofReadout', probe))
-        if second is None or second != first:
+        if second is None or second > first:
             break
     S.call('jawa/weather_set', unlock=True)
     brim = _src_brim(hole, first_txt)
@@ -3357,10 +3364,10 @@ def _canal_film_crops(S):
 #   PSG_due_sprinkler_sprays_under_load  PASS: every R pulse whose need was known before it (the head's lastNeed > 0) sprayed
 #                                        whole (Spraying, lastUnits == lastNeed) in a window where R's ends were also fed;
 #                                        fewer than two such pulses is UNMEASURED.
-#   PSG_no_liquid_made                   PASS: per rig, what its catches, tank and head gained is no more than its pool's
-#                                        fall, the rest is within ambient loss (the controls' worst per-square fall times
-#                                        the rig's pool and catch squares) plus what its hoses hold, and its net's
-#                                        lostUnits did not grow.
+#   PSG_no_liquid_made                   PASS: per rig, what its catches, tank, head and two hoses gained (each hose's
+#                                        heldUnits read at the start and the end) is no more than its pool's fall, the
+#                                        rest is within ambient loss (the controls' worst per-square fall times the rig's
+#                                        pool and catch squares), and its net's lostUnits did not grow.
 #   PSG_no_new_error_line                PASS: no error or exception line since the scene began (UNMEASURED if the tap lost
 #                                        entries).
 # Every coordinate stays under 150 for a quicktest map (O = (60, 60): x <= 103, z <= 133).
@@ -3390,7 +3397,6 @@ def _psg_too_deep_text():
 
 
 def _pump_station_gain(S):
-    import math
     import validation_core as V
     tap = V.LogTap(S.B)
     ox, oz = O
@@ -3402,8 +3408,6 @@ def _pump_station_gain(S):
     S.setting('sprinklersEnabled', True, typ='RimMandrake.FlowWorks.Sprinklers.RM_SprinklerSettings')
     engine = S.B.call('jawa/mod_settings_field', typeName=SETTINGS, field='depthEngineEnabled', action='get').get('value')
     require(str(engine).lower() == 'true', 'the depth engine is off (it snaps at load): %s' % engine)
-    per_cell_l = S.B.call('jawa/mod_settings_field', typeName=REEL_HS, field='hoseLitresPerCell', action='get').get('value')
-    hold = S.B.call('jawa/mod_settings_field', typeName=REEL_HS, field='hoseHoldsLiquid', action='get').get('value')
     S.call('jawa/destroy_batch', rects='%d,%d,46,74' % (ox - 2, oz), categories='Building,Plant,Item,Filth')
     S.call('jawa/set_terrain_batch', ops='Soil:%d,%d,46,74' % (ox - 2, oz))
     S.call('jawa/set_roof_batch', ops='None:%d,%d,46,74' % (ox - 2, oz))
@@ -3482,11 +3486,13 @@ def _pump_station_gain(S):
                     '%s pool surface %s m below the brim, not in (%g, %g]' % (R['key'], below, PSG_SMALL_LIFT_M, PSG_STATION_LIFT_M))
         else:
             require(below is not None and below <= PSG_SMALL_LIFT_M, '%s pool surface %s m below the brim' % (R['key'], below))
-        R['hoseHoldBoundDl'] = 0
-        for h in S.hp('census').get('hoses') or []:
-            if any(V.reel_at(h.get('reel'), R['reel' + side]) for side in 'NE'):
-                if str(hold).lower() == 'true':     # ceil(cells x litres a cell x RM_Volume.UnitsPerLitre 10)
-                    R['hoseHoldBoundDl'] += math.ceil(int(h.get('pathLen') or 0) * float(per_cell_l or 0) * 10)
+        # the rig's two hoses, by id: what they HOLD is read (CompHoseReel.heldUnits) at the start and the end and counted
+        # with the gains. Visit 1 2026-12-07 on ArchBig: the ledger counted a path-length estimate (~500 dL a hose), but
+        # a pump level whose hoses are not yet full goes INTO them whole (RM_LiquidNet.FillRoutes: "a hose may hold up to
+        # one level over its capacity"), so each hose took 10,000 dL in the first windows and R and S read ~10,000 dL
+        # "lost past bound" that the hoses held.
+        R['hoses'] = [h.get('id') for h in S.hp('census').get('hoses') or []
+                      if any(V.reel_at(h.get('reel'), R['reel' + side]) for side in 'NE')]
         R['ids'] = {'pump': thing(R['def'], R['pump'])}
     S.shot('staged', (ox - 2, oz), 46, 74)
 
@@ -3506,13 +3512,22 @@ def _pump_station_gain(S):
     def ctrl_dl():
         return {k: sum(int(q.get('dl') or 0) for q in S.cells(c)) for k, c in ctrl.items()}
 
+    def held(R):
+        got = [_one_held(S, hid) for hid in R['hoses']]
+        return None if len(got) != 2 or None in got else sum(got)
+
     c0 = ctrl_dl()
+    held0 = {R['key']: held(R) for R in rigs}
     series = {R['key']: [read(R)] for R in rigs}
+    import scene_plants as SP
     for w in range(PSG_WINDOWS):
         S.ticks(PSG_CYCLE)
+        if w == PSG_WINDOWS // 2 and SP.on('psg_catch_drained'):     # planted: R's north catch emptied (liquid lost)
+            S.dig(rigs[0]['catchN'], 0, water_m=0)
         for R in rigs:
             series[R['key']].append(read(R))
     c1 = ctrl_dl()
+    held1 = {R['key']: held(R) for R in rigs}
     S.r['psg'] = {'series': series, 'controls': [c0, c1], 'belowBrimM': {R['key']: R['belowBrimM'] for R in rigs}}
     for R in rigs:
         S.shot('end_' + R['key'], (R['pump'][0] - 12, R['pump'][1] - 5), 32, 24)
@@ -3586,14 +3601,16 @@ def _pump_station_gain(S):
     for R in rigs:
         sr = series[R['key']]
         a, b = sr[0], sr[-1]
-        if None in (a['tank'], b['tank'], a['total'], b['total'], a['lost'], b['lost']):
+        h0, h1 = held0[R['key']], held1[R['key']]
+        if None in (a['tank'], b['tank'], a['total'], b['total'], a['lost'], b['lost'], h0, h1):
             ok = None
             continue
-        gains = (b['N'] - a['N']) + (b['E'] - a['E']) + (b['tank'] - a['tank']) + (b['total'] - a['total'])
+        gains = (b['N'] - a['N']) + (b['E'] - a['E']) + (b['tank'] - a['tank']) + (b['total'] - a['total']) + (h1 - h0)
         drop = a['pool'] - b['pool']
-        bound = max(per_sq, 0) * (len(R['pool']) + len(R['catchN']) + len(R['catchE'])) + R['hoseHoldBoundDl']
+        bound = max(per_sq, 0) * (len(R['pool']) + len(R['catchN']) + len(R['catchE']))
         made, lost = gains - drop, drop - gains
-        ledger[R['key']] = {'gains': gains, 'poolFall': drop, 'lostDl': lost, 'bound': int(bound), 'netLost': [a['lost'], b['lost']]}
+        ledger[R['key']] = {'gains': gains, 'poolFall': drop, 'lostDl': lost, 'bound': int(bound), 'netLost': [a['lost'], b['lost']],
+                            'hosesHeld': [h0, h1]}
         worst_made = made if worst_made is None else max(worst_made, made)
         worst_lost = lost - bound if worst_lost is None else max(worst_lost, lost - bound)
         if ok and (made > 0 or lost > bound or b['lost'] != a['lost']):
@@ -3895,7 +3912,15 @@ def _dig_controls(S):
 PIL_INTAKE_T = 'RimMandrake.FlowWorks.Machinery.RM_PoolIntake'
 PIL_MACH_SET = 'RimMandrake.FlowWorks.Machinery.RM_MachinerySettings'
 PIL_POOL_LEVELS = 20          # 10 m deep pool (deeper than small pump's 8 m lift)
-PIL_WATER_M = 3.0             # starts at 7 m below brim -> within 8 m lift, then drops past 8 m lift
+# Starts 7.5 m below the brim (within the 8 m lift) and drops past it. Visit 1 2026-12-07 on ArchBig staged 3.0 m (7 m
+# below): 4,000 ticks drew 152,736 dL and stood at -7.8 m, still drawing; the draw to -8.0 m needs 180,000 dL, past the
+# tank's 160,000 units, so the tank would fill first and the stop would never be the lift's. 2.5 m: 90,000 dL to the lift.
+PIL_WATER_M = 2.5
+PIL_CHUNK = 500               # ticks between reads of the pools, the tanks and the intake
+# The bound on waiting for the intake to stop. Danger: an intake that never stops drawing holds the bridge forever.
+# Measured need: visit 1 drew ~38 dL a tick (152,736 dL in 4,000 ticks), so the 90,000 dL to the lift take ~2,400 ticks;
+# ten times that and more. Past it the stop row reads FAIL (the intake kept drawing).
+PIL_DRAW_CHUNKS_MAX = 60
 
 
 def _pool_intake_lift(S):
@@ -3905,6 +3930,10 @@ def _pool_intake_lift(S):
     S.setting('poolIntakeEnabled', True, PIL_MACH_SET)
     S.setting('pumpRateEnabled', True)
     S.setting('liquidPumpEnabled', True)
+    # HELD for the run: the 0.2.0 canal film (bar canal_film_crops_drink) wets the banks from wet dug squares by design, so
+    # the pumpless control pool fell 2,736 dL in 4,000 ticks (visit 1 2026-12-07): its "draws nothing" is a pool that stands
+    # still, which only holds with the film off. Restored by the scene's end (S.setting records the prior value).
+    S.setting('canalFilmEnabled', False, SHEET_SET)
     S.call('jawa/destroy_batch', rects='%d,%d,28,22' % (ox - 2, oz - 2), categories='Building,Plant,Item,Filth')
     S.call('jawa/set_terrain_batch', ops='Soil:%d,%d,28,22' % (ox - 2, oz - 2))
     S.call('jawa/set_roof_batch', ops='None:%d,%d,28,22' % (ox - 2, oz - 2))
@@ -3927,9 +3956,11 @@ def _pool_intake_lift(S):
     S.dig(poolA + poolB, PIL_POOL_LEVELS)
     S.dig(poolA + poolB, 0, water_m=PIL_WATER_M)
 
+    import scene_plants as SP
     ops = ['RM_PoolIntake:%d,%d' % intakeA, 'RM_PoolIntake:%d,%d' % intakeB,
-           'RM_LiquidTank:%d,%d' % tankA, 'RM_LiquidTank:%d,%d' % tankB,
-           'RM_LiquidPump:%d,%d' % pumpA, 'Battery:%d,%d,0' % batA]
+           'RM_LiquidTank:%d,%d' % tankA, 'RM_LiquidTank:%d,%d' % tankB, 'Battery:%d,%d,0' % batA]
+    if not SP.on('intake_no_pump'):                  # planted: rig A has no pump
+        ops.append('RM_LiquidPump:%d,%d' % pumpA)
     ops += ['RM_UniversalPipe:%d,%d' % c for c in pipesA + pipesB]
     b = S.call('jawa/build_batch', ops=';'.join(ops), faction='player', wipeExisting=False)
     require(int(b.get('survived') or 0) >= len(ops), 'build_batch built less than asked: %s' % str(b)[:260])
@@ -3948,16 +3979,27 @@ def _pool_intake_lift(S):
         return sum(int(r['dl']) for r in rows)
 
     def tank_u(cell):
-        t = S.sc(NSP, 'ProofTank', '%d,%d;Read' % cell)
+        # ProofTank has no Read mode: a two-part arg sets the mode it names and reads back. Both tanks were set to Fill
+        # above, so ';Fill' reads them unchanged (visit 1 2026-12-07: ';Read' came back 'REFUSED: unknown mode Read' and
+        # both pool rows read UNMEASURED)
+        t = S.sc(NSP, 'ProofTank', '%d,%d;Fill' % cell)
         return None if not isinstance(t, str) or not t.startswith('TANK') else _num(t, 'units')
 
     pA0, pB0 = pool_sum(poolA), pool_sum(poolB)
     tA0, tB0 = tank_u(tankA), tank_u(tankB)
-    for _ in range(8):
-        S.ticks(500)
+    # each chunk read until the draw stops (the scene's claim): intake A reads drawing=False, then one chunk more in which
+    # tank A must not gain (the stop is real, not only reported); a draw that never stops reaches PIL_DRAW_CHUNKS_MAX
+    stA, chunks, series = None, 0, []
+    while chunks < PIL_DRAW_CHUNKS_MAX:
+        S.ticks(PIL_CHUNK); chunks += 1
+        stA = S.sc(PIL_INTAKE_T, 'ProofPoolIntake', '%d,%d' % intakeA)
+        series.append((chunks * PIL_CHUNK, pool_sum(poolA), tank_u(tankA)))
+        if not isinstance(stA, str) or 'drawing=True' not in stA:
+            break
     pA1, pB1 = pool_sum(poolA), pool_sum(poolB)
     tA1, tB1 = tank_u(tankA), tank_u(tankB)
-    stA = S.sc(PIL_INTAKE_T, 'ProofPoolIntake', '%d,%d' % intakeA)
+    S.ticks(PIL_CHUNK)
+    tA2 = tank_u(tankA)
     stB = S.sc(PIL_INTAKE_T, 'ProofPoolIntake', '%d,%d' % intakeB)
 
     blind_a = None in (pA0, pA1, tA0, tA1)
@@ -3966,9 +4008,12 @@ def _pool_intake_lift(S):
     blind_b = None in (pB0, pB1, tB0, tB1)
     S.row('PIL_control_without_pump_draws_nothing', not blind_b and pB1 == pB0 and tB1 == tB0,
           {'poolBefore': pB0, 'poolAfter': pB1, 'tankBefore': tB0, 'tankAfter': tB1}, unmeasured=blind_b)
-    blind_stA = not isinstance(stA, str) or not stA.startswith('INTAKE')
-    stopped_ok = (not blind_stA) and ('drawing=False' in stA) and ('lift' in stA.lower() or 'exposed' in stA.lower())
-    S.row('PIL_stops_past_lift_or_exposed_with_reason', stopped_ok, {'intakeA': stA}, unmeasured=blind_stA)
+    blind_stA = not isinstance(stA, str) or not stA.startswith('INTAKE') or tA1 is None or tA2 is None
+    stopped_ok = (not blind_stA) and ('drawing=False' in stA) and ('lift' in stA.lower() or 'exposed' in stA.lower()) \
+        and tA2 == tA1
+    S.row('PIL_stops_past_lift_or_exposed_with_reason', stopped_ok,
+          {'intakeA': stA, 'afterTicks': chunks * PIL_CHUNK, 'bound': PIL_DRAW_CHUNKS_MAX * PIL_CHUNK,
+           'tankAAtStopThenOneChunkLater': (tA1, tA2), 'series': series[-4:]}, unmeasured=blind_stA)
     blind_stB = not isinstance(stB, str) or not stB.startswith('INTAKE')
     ctrl_ok = (not blind_stB) and ('pump=False' in stB) and ('drawing=False' in stB)
     S.row('PIL_control_inspect_says_no_pump', ctrl_ok, {'intakeB': stB}, unmeasured=blind_stB)
@@ -4212,6 +4257,12 @@ def _works_rebuild_turn(S):
 RFM_PROOFS = 'RimMandrake.FlowWorks.Sheet.RM_SheetProofs'
 
 
+RFM_BLACK_RAIN = 'RM_FE_BlackRain'
+# Game time each rain falls. Danger guarded: none (a fixed span, no wait loop). Measured need: sc_source_refills read the
+# first notch 4,500 ticks into locked rain at SRC_RAIN_FILL (2026-11-25 and visit 12); 6,000 lands at least one notch.
+RFM_RAIN_TICKS = 6000
+
+
 def _rain_fills_moat(S):
     import validation_core as V
     tap = V.tap_start(S.B)
@@ -4231,23 +4282,40 @@ def _rain_fills_moat(S):
     S.call('jawa/set_roof_batch', ops='RoofConstructed:%d,%d,2,2' % (ox + 12, oz + 2))
     _set_tank(S, '%d,%d;RM_Liquid_Chemfuel;1000' % (ox + 16, oz + 2))
 
+    # The moat takes rain only from the engine's pulses in real weather (RM_MapComponent_Excavation.RainLevelsNow: rainRate x
+    # rainFillPerPulse notches a pulse); ProofRainCollect steps the TANKS' collection only. Visit 1 2026-12-07 on ArchBig gave
+    # the moat 60 ticks of rain and read moatDl=0 under both. Now each rain falls RFM_RAIN_TICKS of game time at the
+    # sc_source_refills rate (SRC_RAIN_FILL: the shipped 0.01 lands one notch in ~25,000 ticks of rain), and the moat's own
+    # squares are read after each. Black rain is the game's (RM_FE_BlackRain, Pyrelands in the biomes compose).
+    S.setting('rainFillPerPulse', SRC_RAIN_FILL)
+    import scene_plants as SP
+    if SP.on('rain_moat_roofed'):                    # planted: the moat squares roofed, so no rain reaches them
+        S.call('jawa/set_roof_batch', ops=';'.join('RoofConstructed:%d,%d,1,1' % c for c in moat))
+    m0 = S.dl(moat)
     S.call('jawa/weather_set', weather='Rain', lockWeather=True)
-    S.ticks(60)
+    S.ticks(RFM_RAIN_TICKS)
+    m_heavy = S.dl(moat)
     r_heavy = S.sc(RFM_PROOFS, 'ProofRainCollect', '6000;Rain')
-    r_black = S.sc(RFM_PROOFS, 'ProofRainCollect', '6000;RM_BlackRain')
+    S.call('jawa/weather_set', unlock=True)
+    S.call('jawa/weather_set', weather=RFM_BLACK_RAIN, lockWeather=True)
+    S.ticks(RFM_RAIN_TICKS)
+    m_black = S.dl(moat)
+    r_black = S.sc(RFM_PROOFS, 'ProofRainCollect', '6000;' + RFM_BLACK_RAIN)
+    S.call('jawa/weather_set', unlock=True)
     S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, width=20, height=6, fileName='rain_fills_moat')
 
     blind_h = not isinstance(r_heavy, str) or not r_heavy.startswith('RAINCOLLECT')
     blind_b = not isinstance(r_black, str) or not r_black.startswith('RAINCOLLECT')
-    blind = blind_h or blind_b
+    blind_m = None in m0 + m_heavy + m_black
+    blind = blind_h or blind_b or blind_m
     h_open = None if blind else _num(r_heavy, 'openTank')
     b_open = None if blind else _num(r_black, 'openTank')
     b_roof = None if blind else _num(r_black, 'roofedTank')
     b_fuel = None if blind else _num(r_black, 'fuelTank')
-    b_moat = None if blind else _num(r_black, 'moatDl')
+    moat_dl = None if blind else (sum(m0), sum(m_heavy), sum(m_black))
     S.row('RFM_open_rises_heavy_and_black',
-          not blind and (h_open or 0) > 0 and (b_open or 0) > (h_open or 0) and (b_moat or 0) > 0,
-          {'heavy': r_heavy, 'black': r_black}, unmeasured=blind)
+          not blind and (h_open or 0) > 0 and (b_open or 0) > (h_open or 0) and moat_dl[0] < moat_dl[1] < moat_dl[2],
+          {'heavy': r_heavy, 'black': r_black, 'moatDl': moat_dl, 'rainTicks': RFM_RAIN_TICKS}, unmeasured=blind)
     S.row('RFM_roofed_and_fuel_stay_dry',
           not blind and (b_roof or 0) == 0 and (b_fuel or 0) == 1000,
           {'heavy': r_heavy, 'black': r_black}, unmeasured=blind)
@@ -4801,6 +4869,10 @@ def _walk_switch(S):
     import re
     K = _walk_kit(S)
     S.setting('depthEngineLiveForTests', True)        # the off/on must reach the running engine, not the next load
+    # HELD for the run: the 0.2.0 canal film (bar canal_film_crops_drink) wets the banks from wet dug squares by design and
+    # debits the water it wets while the engine runs, so no digest of litres is equal across 600 ticks on (visit 1
+    # 2026-12-07 on ArchBig: 1895 L then 1864 L across off/on). The claim is the depth engine's switch, not the film.
+    S.setting('canalFilmEnabled', False, SHEET_SET)
     S.dig(K.pond, 4); S.fill(K.pond, 2.0, WATER)
     p0 = K.litres()
     S.dig(K.moat1, 4); S.pulse(40)
@@ -5394,12 +5466,16 @@ def main():
     ap.add_argument('--absolute', action='store_true')
     ap.add_argument('--abort', action='store_true')
     ap.add_argument('--scene', default='scene_hole_prison', choices=['scene_hole_prison'] + sorted(STAGE3_SCENES))
+    import scene_plants as SP
+    ap.add_argument('--plant', action='append', default=[], choices=SP.KNOWN,
+                    help='switch a scene_plants name on for this run (a planted reading; the row must read FAIL)')
     a = ap.parse_args()
+    SP.PLANTS = SP.PLANTS | frozenset(a.plant)
     import validation_core as V
     import test_site_saves as T
     from game_paths import SAVES
     B = V.Bridge()
-    res = {'script': __file__, 'started': time.time(), 'mode': 'live', 'calls': []}
+    res = {'script': __file__, 'started': time.time(), 'mode': 'live', 'calls': [], 'plants': sorted(SP.PLANTS)}
     name = ('WHITTLE_HolePrison_Begin_' if a.scene == 'scene_hole_prison' else 'FW_%s_Begin_' % a.scene) + time.strftime('%Y%m%dT%H%M%S')
     try:
         loaded = T.load_site(B.call, 'calm')

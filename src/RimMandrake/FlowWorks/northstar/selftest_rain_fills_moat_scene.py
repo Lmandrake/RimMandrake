@@ -18,12 +18,33 @@ class Fake:
     def __init__(self, fault=None):
         self.fault = fault
         self.seq = 70
+        self.weather, self.moat, self.roofed = None, 0, set()
 
     def ticks(self, n):
+        # the moat takes rain only from game time in rain (the engine's pulses), never from ProofRainCollect
+        black = self.weather == C.RFM_BLACK_RAIN
+        if self.weather in ('Rain', C.RFM_BLACK_RAIN) and self.fault != 'MOAT_DRY' \
+                and not (self.fault == 'NO_BLACK_RISE' and black):
+            self.moat += n
         return {'success': True}
 
     def call(self, tool, **kw):
-        if tool in ('jawa/destroy_batch', 'jawa/set_terrain_batch', 'jawa/set_roof_batch', 'jawa/weather_set',
+        if tool == 'jawa/weather_set':
+            if kw.get('weather'):
+                self.weather = kw['weather']
+            return {'success': True}
+        if tool == 'jawa/set_roof_batch':
+            for op in (kw.get('ops') or '').split(';'):
+                kind, rect = op.split(':')
+                x, z, w, h = (int(v) for v in rect.split(','))
+                cells = {(x + i, z + j) for i in range(w) for j in range(h)}
+                self.roofed = (self.roofed | cells) if kind != 'None' else (self.roofed - cells)
+            return {'success': True}
+        if tool == 'jawa/flowworks_excavation_rect':
+            x0, z0, w, h = int(kw['x']), int(kw['z']), int(kw['w']), int(kw['h'])
+            return {'success': True, 'rows': [{'x': x, 'z': z, 'dl': 0 if (x, z) in self.roofed else self.moat}
+                                              for x in range(x0, x0 + w) for z in range(z0, z0 + h)]}
+        if tool in ('jawa/destroy_batch', 'jawa/set_terrain_batch',
                     'jawa/flowworks_excavation_drive', 'jawa/build_batch', 'rimworld/screenshot_cell_rect', 'jawa/clear_ui'):
             return {'success': True}
         if tool == 'rimbridge/list_logs':
@@ -63,6 +84,7 @@ def main():
     ok = run()
     assert ok['status'] == 'PASS', ok
     for flt, rid in (('NO_BLACK_RISE', 'RFM_open_rises_heavy_and_black'),
+                     ('MOAT_DRY', 'RFM_open_rises_heavy_and_black'),
                      ('ROOF_LEAKS', 'RFM_roofed_and_fuel_stay_dry'),
                      ('FUEL_TAKES_RAIN', 'RFM_roofed_and_fuel_stay_dry'),
                      ('ERROR_LINE', 'RFM_no_new_error_line')):
@@ -72,7 +94,15 @@ def main():
     r = run('BLIND')
     rows = {x['id']: x['status'] for x in r['rows']}
     assert rows['RFM_open_rises_heavy_and_black'] == 'UNMEASURED', rows
-    print('selftest_rain_fills_moat_scene: PASS (6/6 cases: clean + 4 faults + 1 vacuous)')
+    import scene_plants as SP     # the live plant: the moat roofed before the rain reads FAIL here too
+    SP.PLANTS = frozenset({'rain_moat_roofed'})
+    try:
+        r = run()
+    finally:
+        SP.PLANTS = frozenset()
+    rows = {x['id']: x['status'] for x in r['rows']}
+    assert rows['RFM_open_rises_heavy_and_black'] == 'FAIL', rows
+    print('selftest_rain_fills_moat_scene: PASS (8/8 cases: clean + 5 faults + 1 vacuous + the roofed-moat plant)')
 
 
 if __name__ == '__main__':

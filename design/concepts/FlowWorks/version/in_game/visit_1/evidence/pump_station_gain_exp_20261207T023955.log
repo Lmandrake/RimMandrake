@@ -1,0 +1,6 @@
+PASS design\concepts\FlowWorks\version\in_game\visit_1\evidence\pump_station_gain_exp_20261207T023955.json 
+[bridge split] 56.6 s wall: load 0.3 / ticks 12.5 / reads 3.6 / other 11.4 / outside calls 28.9 s
+[bridge split] WARN 934 calls of jawa/mod_settings_fields (6.7 s): batch them
+[bridge split] WARN 174 calls of jawa/flowworks_excavation_drive (1.0 s): batch them
+[bridge split] WARN 115 calls of jawa/flowworks_excavation_rect (2.1 s): batch them
+[bridge split] WARN 57 calls of jawa/safe_advance (12.5 s): batch them

@@ -122,13 +122,18 @@ class Fake:
                 self.water[q] = frozen.get(q, max(0.0, h + self.dug[q]))
 
     def one_pulse(self):
-        if self.weather == 'Rain' and self.fault == 'stepped_rain':
+        if self.weather == 'Rain' and self.fault in ('stepped_rain', 'stepped_rain_film'):
             # live 2026-11-25 (bundle_shrink_20261125, sc_source_refills): the emptied pond read 0 L for 4,500 ticks of rain,
-            # then 1,250 L, and 1,250 L again 1,000 ticks later: rain lands in lumps more than 1,000 ticks apart
+            # then 1,250 L, and 1,250 L again 1,000 ticks later: rain lands in lumps more than 1,000 ticks apart.
+            # stepped_rain_film, live 2026-12-07 (visit 1, ArchBig): the 0.2.0 canal film takes a little from the wet pond
+            # between lumps (1,250 L, then 1,249 L 500 ticks later), and the next lump still comes
             self.rain_pulses = getattr(self, 'rain_pulses', 0) + 1
             if self.rain_pulses >= 18 and self.rain_pulses % 10 == 8:
                 for q in self.dug:
                     self.water[q] = min(self.dug[q], self.water.get(q, 0.0) + 1.25)
+            elif self.fault == 'stepped_rain_film' and self.rain_pulses > 18:
+                for q in self.dug:
+                    self.water[q] = max(0.0, self.water.get(q, 0.0) - 0.001)
         elif self.weather == 'Rain' and self.fault not in ('never_refills', 'no_rain'):
             self.rain_acc += float(self.settings.get('rainFillPerPulse') or 0.0)
             notches = 0
@@ -453,8 +458,8 @@ def split_scenes(C, sigs):
                              ('sink_refused', 'SRC_control_tap_zero', 'UNMEASURED')):
         r, o, _ = go('scene_source_draws', fault)
         check('(e) sc_source_draws, fault %s: %s reads %s' % (fault, rid, want), r.get(rid) == want and o['status'] != 'PASS', r)
-    for fault, want in ((None, 'PASS'), ('stepped_rain', 'PASS'), ('never_refills', 'FAIL'), ('instant_refill', 'FAIL'),
-                        ('no_rain', 'UNMEASURED'), ('refused_readout', 'UNMEASURED')):
+    for fault, want in ((None, 'PASS'), ('stepped_rain', 'PASS'), ('stepped_rain_film', 'PASS'), ('never_refills', 'FAIL'),
+                        ('instant_refill', 'FAIL'), ('no_rain', 'UNMEASURED'), ('refused_readout', 'UNMEASURED')):
         r, o, F = go('scene_source_refills', fault)
         check('(e) sc_source_refills, %s: SRC_refill_visible reads %s' % (fault or 'healthy', want),
               r == {'SRC_refill_visible': want} and (o['status'] == 'PASS') == (want == 'PASS') and F.weather == 'Clear', r)

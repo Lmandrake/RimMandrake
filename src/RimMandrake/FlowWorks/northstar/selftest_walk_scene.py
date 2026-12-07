@@ -16,13 +16,17 @@ import concept_scenes as C  # noqa: E402
 L_PER_DL = 200.0   # the readout's 1.00 m = 2,000 L at 10 dL a metre
 
 
+# the shipped values of the settings the walk scenes poke (canalFilmEnabled: sc_walk_switch holds the 0.2.0 canal film off,
+# visit 1 2026-12-07); every scene must hand each one back as it found it
+SHIPPED = {'depthEngineEnabled': True, 'depthEngineLiveForTests': False, 'canalFilmEnabled': True}
+
 class Fake:
     """A pond engine: dug cells hold water (dL); an active pulse levels each 4-connected dug component."""
 
     def __init__(self, fault=None):
         self.fault = fault
         self.g = {'dug': {}, 'water': {}, 'fluid': {}, 'pawns': {}}
-        self.settings = {'depthEngineEnabled': True, 'depthEngineLiveForTests': False}
+        self.settings = dict(SHIPPED)
         self.at_load = True
         self.journal, self.seq = [{'Sequence': 100, 'Level': 'Message', 'Message': 'loaded', 'RepeatCount': 1}], 100
         self.saves = {}
@@ -201,7 +205,7 @@ rows, out, F = run()
 check('every bar row is asked (pond pays again, no leftovers, log clean among them)', set(BAR) <= set(rows), sorted(rows))
 check('the healthy fake reads every row PASS and the scene PASS', out['status'] == 'PASS' and set(rows.values()) == {'PASS'}, rows)
 check('settings poked are restored (live switch off again, engine on)',
-      F.settings == {'depthEngineEnabled': True, 'depthEngineLiveForTests': False}, F.settings)
+      F.settings == SHIPPED, F.settings)
 
 # each fault: the row it must catch, and the verdict it must read (never PASS)
 CASES = (
@@ -260,7 +264,7 @@ for name, want_rows in SPLIT.items():
     check('%s asks exactly its own rows' % name, sorted(r) == sorted(want_rows), sorted(r))
     check('%s: the healthy fake reads every row PASS' % name, o['status'] == 'PASS' and set(r.values()) == {'PASS'}, r)
     check('%s restores the settings it poked' % name,
-          f.settings == {'depthEngineEnabled': True, 'depthEngineLiveForTests': False}, f.settings)
+          f.settings == SHIPPED, f.settings)
     covered |= set(want_rows)
 check('the three split scenes ask every sc_walk bar row between them', set(BAR) <= covered, sorted(set(BAR) - covered))
 for fault, rid, want in CASES:
