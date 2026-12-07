@@ -182,7 +182,7 @@ class World:
             x, z = (int(v) for v in cell.split(','))
             self.tanks[(x, z)] = [liquid, int(units)]
             return 'TANK mode=Store effective=Store liquid=%s units=%s' % (liquid, units)
-        if self.blind:
+        if self.blind and method != 'ProofBuild':
             return 'REFUSED: no map'
         return getattr(self, 'p_' + method, lambda a: 'REFUSED: no such proof')(arg)
 
@@ -301,6 +301,16 @@ SCENES = {
     'steel': ('scene_steel_span_pawn', 'SSP_'), 'switch': ('scene_every_switch_off', 'SWO_')}
 
 
+# Every scene must emit its proof rows even when its probes are blind.
+EXPECTED_ROWS = {
+    'pit': ('depth_monotonic', 'nested_equal_walls', 'uniform_edge_line', 'pawns_beside_and_trapped'),
+    'fountain': ('distinct_liquid_motion', 'freeze_and_painted_fallback'),
+    'works': ('footprints_approved', 'labels_refurbished', 'ports_per_rotation'),
+    'steel': ('near_over_far_under', 'pawn_feet_planted', 'cables_by_look'),
+    'switch': ('all_off_no_work', 'defaults_restored'),
+}
+
+
 def run(scene, fault=None, plant=None, blind=False):
     SP.PLANTS = frozenset([plant] if plant else [])
     try:
@@ -363,14 +373,17 @@ def main():
     source_guards()
     n = 0
     for key, (fn, prefix) in SCENES.items():
+        expected = {prefix + suffix for suffix in EXPECTED_ROWS[key] + ('no_new_error_line',)}
         good = run(key)
+        assert good.keys() == expected, (fn, 'good map row IDs', sorted(expected - good.keys()), sorted(good.keys() - expected))
         bad = {k: v for k, v in good.items() if v != 'PASS'}
-        assert not bad and any(k.startswith(prefix) for k in good), 'the good map must read PASS on every row of %s: %s' % (fn, good)
+        assert not bad, 'the good map must read PASS on every row of %s: %s' % (fn, good)
         n += 1
         rows = run(key, fault='ERROR_LINE')
         assert rows[prefix + 'no_new_error_line'] == 'FAIL', (fn, rows)
         blind = run(key, blind=True)
-        assert all(v == 'UNMEASURED' for k, v in blind.items() if not k.endswith('no_new_error_line')) and blind, (fn, 'a probe that reads nothing is UNMEASURED', blind)
+        assert blind.keys() == expected, (fn, 'blind map row IDs', sorted(expected - blind.keys()), sorted(blind.keys() - expected))
+        assert all(v == 'UNMEASURED' for k, v in blind.items() if k != prefix + 'no_new_error_line'), (fn, 'a probe that reads nothing is UNMEASURED', blind)
         n += 2
     for key, kind, name, row in RED:
         rows = run(key, fault=name) if kind == 'fault' else run(key, plant=name)
