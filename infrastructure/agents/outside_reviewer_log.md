@@ -3445,3 +3445,29 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced to `b7a2b3c6d30`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_FE8D1680E2_WITH_FRESH_EYES` (RC=0, 20 lines), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2197 matched`: 2033 read, 164 flagged, 0 left), Kind 4 `rulings.csv` (336 BARE rows / 335 unique, 0 missing from 39 files under `infrastructure/agents/outside_review/rulings_digest/*.md`), and Kind 5 def audit (0 XML files changed under `src/` since `0a3d99d3ee2`; all 136 mods under `src/` current). No review jobs left across job kinds 1 through 5.
 - landed: main (with this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+## RIMMANDRAKE_MEASURE_ARCHMAGI_LOAD_AND_REMOVE_LARGEST_CAUSE   2026-12-06 18:46 PST
+- result: HANDED BACK
+- why: no outcome check on marked ticket
+- machine: MT-515497
+
+## RIMMANDRAKE_FIX_JUDGE_FIX_LEAVES_BUILD_STATE_STALE_REPAIR_RUN_EACH_TIME   2026-12-06 18:46 PST
+- result: HANDED BACK
+- why: no outcome check on marked ticket
+- machine: MT-515497
+
+## RIMMANDRAKE_ROUTE_TICK_STEWARD_REPAIR_ROUTE_RUNS_TO_GEMINI   2026-12-06 18:46 PST
+- result: HANDED BACK
+- why: no outcome check on marked ticket
+- machine: MT-515497
+
+## RIMMANDRAKE_FIX_BLIND_EXIT_COUNTS_LATER_STAGE_PROBLEM_AS_OPEN   2026-12-06 18:46 PST
+- result: HANDED BACK
+- why: no outcome check on marked ticket
+- machine: MT-515497
+
+## RIMMANDRAKE_FIX_LOOK_JUDGE_REFUSES_FOR_MISSING_INPUTS_AND_LATER_STAGE   2026-12-06 18:46 PST
+- result: HANDED BACK
+- why: no outcome check on marked ticket
+- machine: MT-515497
