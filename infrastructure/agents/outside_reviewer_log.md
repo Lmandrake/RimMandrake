@@ -3520,3 +3520,11 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced to `1794e5dc847`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_FE8D1680E2_WITH_FRESH_EYES` (RC=0, 20 lines), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2197 matched`: `src/RimMandrake/Utils/selftest_test_budgets.py`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique, 0 missing from 39 digest files under `infrastructure/agents/outside_review/rulings_digest/*.md`), and Kind 5 def audit (0 XML files changed under `src/` since `0a3d99d3ee2`; all 136 mods under `src/` current). Proceeding to Kind 3 scan of `src/RimMandrake/Utils/selftest_test_budgets.py`.
 - landed: main (with this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+## SCAN_UNREAD_PIPELINE selftest_test_budgets.py (1 updated file)   Sun Dec  6 19:56:35 PST 2026
+- files: src/RimMandrake/Utils/selftest_test_budgets.py
+- result: TEST GAP
+- what: Read `selftest_test_budgets.py` whole against `design/specs/2026-12-04-test-time-budgets/boundary.md` (27/27 promises). Closed four Reason-2 test gaps: left-out print, `TAIL_SAMPLE` window, post-slot deferral and door estimate, and `RM_PUBLISH_MEASURE_PAST_BYPASS`. Verified all five planted faults fail cleanly and real code passes (`OK: 0 failure(s)`). Updated one stale assertion message and added one polish line in `design/specs/2026-12-04-test-time-budgets/polish.md`. Marked `selftest_test_budgets.py` clean at `4ae565ff1f12`. `gemini_scan_census.py` now reads `RESULT: 1 left of 2197 matched` (`selftest_publish_form_lint_keeps_commit.py` updated upstream).
+- landed: main 4ae565ff1f12 (tests, polish) + this log and clean record
+- machine: nothing
