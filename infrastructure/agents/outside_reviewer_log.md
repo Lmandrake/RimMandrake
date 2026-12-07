@@ -3980,3 +3980,20 @@ Outcome: CLEAN
 - what: Read `selftest_scene_conversion.py` whole against `2026-11-23-scene-library/boundary.md`. All 21 checks passed and 4 of 4 mutants were caught, including exact storeroom centre `(121, 125)`. Marked clean at `dadec0ddb64`. `gemini_scan_census.py` reads `RESULT: 0 left of 2245 matched`.
 - landed: main (with this log entry and clean record)
 - machine: nothing
+
+
+
+## DEF_AUDIT Pyrelands   Mon Dec  7 06:38:48 PST 2026
+- files: 40 XML files under src/RimMandrake/Pyrelands/ (re-audited at `2c279738f`: edited `About/About.xml`)
+- result: AUDIT 0
+- what: Re-audited all 40 Pyrelands XML files against `src/` and the 22-mod load set (2,935 def files). Found 0 faults across all four checks and 0 could not look. `validate_patch.py` returned 0 errors across all 40 files. Verified `About/About.xml` declares `mandrake.rm.ignition` in `modDependencies` and `loadAfter` with valid XML. Branch `outside-review/DEF_AUDIT_Pyrelands` already holds the matching audit (`read: 40 XML files; findings: 0; could not look: 0`).
+- landed: main (with this log entry); branch `outside-review/DEF_AUDIT_Pyrelands` unchanged
+- machine: nothing
+
+
+## DEF_AUDIT Ignition   Mon Dec  7 06:38:48 PST 2026
+- files: 15 XML files under src/RimMandrake/Ignition/ (re-audited at `2c279738f`: edited `About/About.xml`)
+- result: AUDIT 0
+- what: Re-audited all 15 Ignition XML files against `src/` and the 22-mod load set (2,935 def files). Found 0 faults across all four checks and 0 could not look. `validate_patch.py` returned 0 errors across all 15 files. Verified `About/About.xml` parses cleanly with no circular dependency on `mandrake.rm.biomes` or `mandrake.rm.pyrelands`. Branch `outside-review/DEF_AUDIT_Ignition` already holds the matching audit (`read: 15 XML files; findings: 0; could not look: 0`).
+- landed: main (with this log entry); branch `outside-review/DEF_AUDIT_Ignition` unchanged
+- machine: nothing
