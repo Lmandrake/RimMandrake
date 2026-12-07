@@ -231,6 +231,20 @@ check(c7 == 1 and not os.path.exists(wrapup._p("debts", ts7_old + ".json"))
       and os.path.isfile(wrapup._p("debts", ts7_new + ".json")),
       "S7 sweep pays the pre-start scene debt and keeps the post-start scene debt")
 
+# ArchSmall can also prove a restart from the previous log alone.
+reset()
+ts7_prev = put_debt("scene", old, game="b")
+os.makedirs(logs_b, exist_ok=True)
+prev_b = os.path.join(logs_b, "Player-prev.log")
+with open(prev_b, "w", encoding="utf-8"):
+    pass
+os.utime(prev_b, (later, later))
+check(standing_tokens(wrapup.World(), now) == [],
+      "S7 ArchSmall Logs/Player-prev.log alone stops the older scene debt standing")
+c7_prev, _ = wrapup.sweep(wrapup.World())
+check(c7_prev == 1 and not os.path.exists(wrapup._p("debts", ts7_prev + ".json")),
+      "S7 sweep pays the older ArchSmall scene debt using Logs/Player-prev.log alone")
+
 # Also check ArchBig Logs.a/Player-prev.log (1.7 log_route) is read without reading Logs/ junction
 a_base = os.path.join(TMP, "locallow_a")
 os.makedirs(os.path.join(a_base, "Logs.a"), exist_ok=True)
