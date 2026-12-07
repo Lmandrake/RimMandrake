@@ -3799,8 +3799,10 @@ def _older_parent(proc, n, btime, since, started):
                 head, tail = f.read().rsplit(b")", 1)
             comm = head.split(b"(", 1)[1]
             born = btime + int(tail.split()[19]) / float(os.sysconf("SC_CLK_TCK"))
-            if not comm or comm in (b"systemd", b"init") or born >= started:
-                return False            # launcher/adopter or uncertain ancestry (including PID reuse)
+            if not comm or comm in (b"systemd", b"init") or born > started:
+                return False            # launcher/adopter or uncertain ancestry (PID reuse: a parent born after it).
+                                        # An equal tick is a fork in the same clock tick, not reuse: a Tailscale
+                                        # SSH child born with its be-child blinded every scan (measured 2026-12-07)
             if born < since - SINCE_SLACK_S:
                 return True
             n, started = parent, born

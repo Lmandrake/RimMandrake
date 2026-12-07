@@ -2636,6 +2636,23 @@ def test_golive_b1_busy_until_ended():
         check(got == [10000001] and blind is None,
               "B1 young unrelated sibling leaves the marked process visible (%s, blind: %s)" % (got, blind))
         check(RL.procs_of("uX", proc=fp) is None, "B1 no run start: an unreadable sibling stays blind")
+        blind_environs.remove(sibling)
+        # measured 2026-12-07: a Tailscale SSH session opened after the run (tailscaled be-child, then its child,
+        # forked in the SAME clock tick) under the boot-time daemon blinded every scan; equal ticks are a fork, not
+        # PID reuse (RIMMANDRAKE_RULE_OUT_SAME_TICK_SSH_CHILD_IN_MARKER_SCAN)
+        proc(10000013, b"", start=105, parent=10000004, comm="tailscaled")
+        ssh_child = proc(10000014, b"", start=105, parent=10000013, comm="tailscaled")
+        same_tick_child = proc(10000015, b"", start=100, parent=10000001)
+        blind_environs.add(ssh_child)
+        got, blind = RL.scan_marked("uX", proc=fp, since=1100)
+        check(got == [10000001] and blind is None,
+              "B1 a same-tick child of a newer branch under an older daemon is ruled out (%s, blind: %s)" % (got, blind))
+        blind_environs.remove(ssh_child)
+        blind_environs.add(same_tick_child)
+        check(RL.procs_of("uX", proc=fp, since=1100) is None,
+              "B1 a same-tick child of the marked run stays blind")
+        blind_environs.remove(same_tick_child)
+        blind_environs.add(sibling)
         for unreadable in (child, orphan, service, missing_parent):
             blind_environs.add(unreadable)
             check(RL.procs_of("uX", proc=fp, since=1100) is None,
