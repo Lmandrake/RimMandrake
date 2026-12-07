@@ -240,18 +240,6 @@
       "src/RimMandrake/Pyrelands/Source/Kernel/RM_FurnaceKernel.cs::~",
       "src/RimMandrake/Pyrelands/Source/PyrelandsMechanicsGate.cs"
     ],
-    "sc_firefoam_sprayer": [
-      "src/RimMandrake/Pyrelands/Source/PyrelandsFoamPath.cs",
-      "src/RimMandrake/Pyrelands/Source/Kernel/RM_FoamPathKernel.cs",
-      "src/RimMandrake/Pyrelands/Source/PyrelandsFireSense.cs",
-      "src/RimMandrake/Pyrelands/Source/FireEcologyHook.cs::Plant_ScorchFruitPod",
-      "src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs::~",
-      "src/RimMandrake/Pyrelands/Source/PyrelandsTuning.cs::~",
-      "src/RimMandrake/Pyrelands/Source/Kernel/RM_FireEcoKernel.cs::~",
-      "src/RimMandrake/Pyrelands/Source/Kernel/RM_BurnKernel.cs::~",
-      "src/RimMandrake/Pyrelands/Source/Kernel/RM_FurnaceKernel.cs::~",
-      "src/RimMandrake/Pyrelands/Source/PyrelandsMechanicsGate.cs"
-    ],
     "sc_firehawk": [
       "src/RimMandrake/Pyrelands/Source/CompFireHawkSpread.cs",
       "src/RimMandrake/Pyrelands/Source/JobGiver_RUT_FireHawkCarryEmber.cs",
@@ -473,9 +461,6 @@
       "src/RimMandrake/Pyrelands/Source/GenStep_PyrelandsStandingWater.cs": "lays water at map generation; the scene paints its own ground",
       "src/RimMandrake/Pyrelands/Source/PyrelandsAshField.cs::RM_AshFieldExtension": "the fertility of watered ash; the scene reads where fire walks",
       "src/RimMandrake/Pyrelands/Source/PyrelandsWeatherOverlays.cs": "draws the weather; the scene reads where fire walks"
-    },
-    "sc_firefoam_sprayer": {
-      "src/RimMandrake/Pyrelands/Source/RM_FirefoamAimProof.cs": "the aim proof, which P_firefoam_aim alone calls"
     },
     "sc_furnace": {
       "src/RimMandrake/Pyrelands/Source/CompFurnaceBedIgnition.cs": "lights the bed of a sleeping beast; the scene reads its warmth and its charge",

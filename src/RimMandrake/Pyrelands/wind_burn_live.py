@@ -10,21 +10,25 @@ wind cannot show the wind is the cause). The scene burns at the shipped Fire pac
 with the other settings, read back, put back after) and reads each strip over the window in which the line walks what 0.1.0's
 walked in 10,000 ticks, about 8 cells: 10,000 x 100 / pace ticks, in 20 samples (window_ticks; Conductor ruling 2026-11-27
 4:36 AM PST, on the pyre020 fire_pace.md finding: the rows are read in distance walked, not ticks):
-  F  wind set east (SetWindForTest 90), wind on: over the window the burn has run further downwind than upwind.
-  R  the same with the wind REVERSED (SetWindForTest 270): the burn turns and runs west. F and R together tell a fire that
+  F  wind set east (PyrelandsFireFront.SetFrontWindForTest(0), compass 90), moving fire on: over the window the burn has
+     run further downwind than upwind.
+  R  the same with the wind REVERSED (PyrelandsFireFront.SetFrontWindForTest(180), compass 270): the burn turns and runs
+     west. F and R together tell a fire that
      follows the wind from a mod that blocks sideways spread, or walks one way, whatever the wind.
      In F and R, at each of the 20 samples, the fires at once stay within a line one fire-life deep across the strip's inner
      lanes (peak_limit: the burning depth, fire life over the carry interval, sets it, not a fixed multiple of the cells lit),
      no one lane (one row of the strip) holds more than that depth burning at once (lane_reading), and nothing burns in the
      outer three lanes each side (a fire that comes and goes between two samples is not seen).
-  B  wind off (windCarriesFireEnabled false), wind east: the burn reaches the outer lanes and runs both ways along the strip,
+  B  moving fire off (RM_IgnitionSettings.movingFireEnabled false), wind east: the burn reaches the outer lanes and runs
+     both ways along the strip,
      leaning less than either wind run (the control: the instrument sees vanilla's even spread, and has no east bias). The
      Fire pace does not touch vanilla's spread, so B is read over 0.1.0's own 10,000 ticks at every pace (run_window).
   C  black rain on a fourth strip under the wind: every fire out within 2,000 ticks (bar three_skies). Counts only when the
      line actually lit under the rain (an unlit line reads 0 fires from the first sample and used to pass: first live run,
      2026-11-16, RIMMANDRAKE_RUN_PYRELANDS_WEEK_SKY_FREE_NEVER_ONCE_SEEN).
-Before each line is lit it asserts the start: SetWindForTest returned the bearing asked, ProbeWind reads that bearing back
-with carries= matching the wind switch, the Fire pace reads back as the shipped default, and the strip holds no fire.
+Before each line is lit it asserts the start: SetFrontWindForTest took, Ignition's windBearingDeg reads that bearing back
+with carries= matching RM_IgnitionSettings.movingFireEnabled, Ignition's firePace reads back as the shipped default, and
+the strip holds no fire.
 Restore (RIMMANDRAKE_SAVE_RELOAD_AROUND_EVERY_TEST_SCENE): the scene runs inside modcheck/scene_snapshot.py, which saves a
 unique wind_burn_live_pre_<hex> before anything changes and reloads it after, also when the scene raises; the mod settings
 (not in a save) are put back by hand. The JSON's "snapshot" records the save name and the reload's verified.
@@ -43,9 +47,12 @@ from rimbridge_client import RimBridge, resolve_endpoint  # noqa: E402
 from scene_snapshot import scene_snapshot  # noqa: E402
 
 S = "RimMandrake.Pyrelands.RM_PyrelandsSettings"
-BURN = "RimMandrake.Pyrelands.MapComponent_BurnLine"
+IGN_S = "RimMandrake.Ignition.RM_IgnitionSettings"
+FRONT = "RimMandrake.Pyrelands.PyrelandsFireFront"
+IGN_COMP = "RM_IgnitionMapComponent"
 STRIP_W, STRIP_H = 61, 21
 _KERNEL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Source", "Kernel", "RM_BurnKernel.cs")
+_IGN_KERNEL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Ignition", "Source", "Kernel", "RM_MovingFireKernel.cs")
 
 
 def kernel_const(name, path=_KERNEL):
@@ -57,7 +64,17 @@ def kernel_const(name, path=_KERNEL):
     return int(m.group(1))
 
 
+def ignition_const(name, path=_IGN_KERNEL):
+    """A double const of Ignition's RM_MovingFireKernel, read from the C#."""
+    with open(path, encoding="utf-8") as fh:
+        m = re.search(r"const double %s = ([0-9.]+);" % name, fh.read())
+    if not m:
+        raise RuntimeError("RM_MovingFireKernel.%s not found in %s" % (name, path))
+    return float(m.group(1))
+
+
 PACE_MIN, PACE_DEFAULT, PACE_MAX = (kernel_const(n) for n in ("FirePacePercentMin", "FirePacePercentDefault", "FirePacePercentMax"))
+IGN_PACE_DEFAULT = ignition_const("DefaultFirePace")
 CARRY_TICKS_010 = kernel_const("WindCarryTicks")      # the least ticks before a fire is carried on, at 0.1.0's pace (PACE_MIN)
 # The window at 0.1.0's pace: the scene's own 10,000 ticks (a number of the check, sized to 0.1.0's walk), in which the line
 # walks about 8 cells (measured in the model at pace 100: 6 to 8 cells downwind over 80 runs). At pace p the line walks as far
@@ -93,9 +110,8 @@ def window_ticks(pace):
 
 
 def run_window(pace, wind_on):
-    """The ticks one strip is read for. With the wind on, window_ticks(pace). The wind-off control is vanilla's even spread,
-    which the Fire pace does not touch (the only reader of firePacePercent is the carry, FireEcologyHook.cs WindCarriedFire),
-    so it walks 0.1.0's distance in 0.1.0's window at every pace."""
+    """The ticks one strip is read for. With the wind on, window_ticks(pace). The moving-fire-off control is vanilla's even
+    spread, which Ignition's firePace does not touch, so it walks 0.1.0's distance in 0.1.0's window at every pace."""
     return window_ticks(pace) if wind_on else WINDOW_TICKS_010
 
 
@@ -112,7 +128,8 @@ def peak_limit(pace, strip_h=None):
 
 
 SET = {"burnLineEnabled": "True", "fireHawkSpreadEnabled": "False", "fireClockEnabled": "False", "burrowOnFireEnabled": "False",
-       "furnaceThermalEnabled": "False", "scorchFruitEnabled": "False", "firePacePercent": str(PACE_DEFAULT)}
+       "furnaceThermalEnabled": "False", "scorchFruitEnabled": "False"}
+IGN_SET = {"windEnabled": "True", "movingFireEnabled": "True", "firePace": str(IGN_PACE_DEFAULT)}
 W = "0,0,250,250"
 LINE = 30          # the lit column, mid-strip: 30 cells of grass each way
 HALF = 30
@@ -120,7 +137,7 @@ out = {}
 
 
 def parse_probe(p):
-    """ProbeWind's "wind=90.0;carries=True;carried=0;fires=0" -> (bearing or None, carries or None)."""
+    """Wind probe string "wind=90.0;carries=True..." -> (bearing or None, carries or None)."""
     kv = dict(part.split("=", 1) for part in str(p or "").split(";") if "=" in part)
     try:
         wind = float(kv["wind"])
@@ -207,14 +224,43 @@ def verdict_rows(f, r, b, c):
     ]
 
 
+def as_float(v):
+    try:
+        return float(str(v))
+    except (TypeError, ValueError):
+        return None
+
+
 def main():
     h, p, tk = resolve_endpoint()
     with RimBridge(h, p, tk) as rb:
-        prior = {f: rb.call("jawa/mod_settings_field", {"typeName": S, "action": "get", "field": f}).get("value")
-                 for f in list(SET) + ["windCarriesFireEnabled"]}
+        prior_pyre = {f: rb.call("jawa/mod_settings_field", {"typeName": S, "action": "get", "field": f}).get("value")
+                      for f in SET}
+        prior_ign = {f: rb.call("jawa/mod_settings_field", {"typeName": IGN_S, "action": "get", "field": f}).get("value")
+                     for f in IGN_SET}
 
         def setf(f, v):
             rb.call("jawa/mod_settings_field", {"typeName": S, "action": "set", "field": f, "value": str(v)})
+
+        def setf_ign(f, v):
+            rb.call("jawa/mod_settings_field", {"typeName": IGN_S, "action": "set", "field": f, "value": str(v)})
+
+        def set_wind(compass_deg):
+            if compass_deg < 0:
+                return rb.call("jawa/static_call", {"type": FRONT, "method": "SetFrontWindForTest", "args": "-1"}).get("result")
+            ign_deg = (90 - int(compass_deg)) % 360
+            res = rb.call("jawa/static_call", {"type": FRONT, "method": "SetFrontWindForTest", "args": str(ign_deg)}).get("result")
+            return int(compass_deg) if str(res).strip().lower() == "true" else -1
+
+        def read_wind_probe():
+            comp = rb.call("jawa/map_comp_read", {"comp": IGN_COMP, "members": "windBearingDeg"}) or {}
+            ign_deg = as_float(((comp.get("values") or {}).get("windBearingDeg")))
+            compass = (90.0 - ign_deg) % 360.0 if ign_deg is not None else None
+            carries = rb.call("jawa/mod_settings_field", {"typeName": IGN_S, "action": "get",
+                                                          "field": "movingFireEnabled"}).get("value")
+            if compass is None:
+                return None
+            return "wind=%.1f;carries=%s" % (compass, carries)
 
         def adv(n):
             while n > 0:
@@ -251,16 +297,19 @@ def main():
             """Light the mid-strip line and burn run_window(pace, wind_on) in SAMPLES samples. Downwind is east for 90, west
             for 270."""
             window = run_window(pace, wind_on)
-            setf("windCarriesFireEnabled", wind_on)
+            setf_ign("movingFireEnabled", wind_on)
             rect = strip(x, z)
             rb.call("jawa/map_fire", {"action": "extinguish", "rect": W})
-            probe = rb.call("jawa/static_call", {"type": BURN, "method": "ProbeWind"}).get("result")
+            set_wind(asked)
+            adv(30)
+            probe = read_wind_probe()
             before = fires(rect)
             lit = rb.call("jawa/map_fire", {"action": "start", "rect": "%d,%d,1,9" % (x + LINE, z + 6), "fireSize": 0.35}
                           ).get("firesStarted") or 0
             sign = 1 if asked == 90 else -1
             peak, down, up, wide, deep = 0, 0, 0, 0, 0
             for _ in range(SAMPLES):
+                set_wind(asked)
                 adv(window // SAMPLES)
                 peak = max(peak, fires(rect))
                 down = side(x, z, sign, down)
@@ -282,20 +331,24 @@ def main():
                 try:
                     for f, v in SET.items():
                         setf(f, v)
-                    # the pace the game holds, read back: it sets the window (never the asked number taken on trust)
-                    pace = as_int(rb.call("jawa/mod_settings_field", {"typeName": S, "action": "get",
-                                                                      "field": "firePacePercent"}).get("value"))
-                    if pace is None:
-                        raise RuntimeError("firePacePercent unreadable after the set")
+                    for f, v in IGN_SET.items():
+                        setf_ign(f, v)
+                    # Ignition's firePace read back: scaled onto the model pace scale (IGN_PACE_DEFAULT -> PACE_DEFAULT)
+                    ign_pace = as_float(rb.call("jawa/mod_settings_field", {"typeName": IGN_S, "action": "get",
+                                                                            "field": "firePace"}).get("value"))
+                    if ign_pace is None:
+                        raise RuntimeError("firePace unreadable after the set")
+                    pace = int(round(PACE_DEFAULT * ign_pace / IGN_PACE_DEFAULT))
                     rb.call("jawa/weather_set", {"weather": "Clear", "lockWeather": True})
-                    east = rb.call("jawa/static_call", {"type": BURN, "method": "SetWindForTest", "args": "90"}).get("result")
+                    east = set_wind(90)
                     f = run(60, 30, True, 90, east, "F_wind_east")
-                    west = rb.call("jawa/static_call", {"type": BURN, "method": "SetWindForTest", "args": "270"}).get("result")
+                    west = set_wind(270)
                     r = run(60, 80, True, 270, west, "R_wind_west")
-                    east = rb.call("jawa/static_call", {"type": BURN, "method": "SetWindForTest", "args": "90"}).get("result")
+                    east = set_wind(90)
                     b = run(60, 130, False, 90, east, "B_wind_off_control")
                     # black rain on a walking line
-                    setf("windCarriesFireEnabled", True)
+                    setf_ign("movingFireEnabled", True)
+                    set_wind(90)
                     rect = strip(60, 180)
                     rb.call("jawa/map_fire", {"action": "extinguish", "rect": W})
                     rb.call("jawa/weather_set", {"weather": "RM_FE_BlackRain", "lockWeather": True})
@@ -305,6 +358,7 @@ def main():
                                     ).get("firesStarted") or 0
                     ser = [fires(rect)]                                   # tick 0: what the rain is given to put out
                     for _ in range(8):
+                        set_wind(90)
                         adv(250)
                         ser.append(fires(rect))
                     out["C_black_rain"] = {"fires_before": c_before, "lit": c_lit, "fires_at_0_then_every_250": ser}
@@ -315,12 +369,21 @@ def main():
                         print("%-4s %s: %s" % ("ok" if ok else "FAIL", n, v))
                     print("%s (%d of %d rows)" % (out["verdict"], sum(1 for _, ok, _ in rows if ok), len(rows)))
                 finally:
+                    try:
+                        set_wind(-1)
+                    except Exception:  # noqa: BLE001 - fixture expires by itself within 6000 ticks
+                        pass
                     bad = []
-                    for f, v in prior.items():           # every field, even after one write fails
+                    for f, v in prior_pyre.items():           # every field, even after one write fails
                         try:
                             setf(f, v)
                         except Exception as ex:  # noqa: BLE001 - recorded; the scene's own error keeps propagating
                             bad.append("%s: %r" % (f, ex))
+                    for f, v in prior_ign.items():
+                        try:
+                            setf_ign(f, v)
+                        except Exception as ex:  # noqa: BLE001 - recorded; the scene's own error keeps propagating
+                            bad.append("%s.%s: %r" % (IGN_S, f, ex))
                     out["settings_restore_errors"] = bad
         finally:
             if snap is not None:

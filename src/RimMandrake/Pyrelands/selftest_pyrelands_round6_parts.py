@@ -55,9 +55,9 @@ SCENES = (
      ("ProbeOpeningFront", "R6_FRONT_HOURS", "_ten_hour(", "ppc=", "burn_line_walking", "rimworld/save_game",
       "front_walks(", "burnLineEnabled", "_r6_guard(",
       # RIMMANDRAKE_MEASURE_PYRE_BURNED_SHARE_FLOOD_ALSO_MOVES: the burned share of open plantable ground at each day end
-      # over R6_SHARE_DAYS, and the same start save reloaded with windCarriesFireEnabled off as the flood control
+      # over R6_SHARE_DAYS, and the same start save reloaded with RM_IgnitionSettings.movingFireEnabled off as the flood control
       "CountBurnedOutside", "open_ground_outside(", "R6_SHARE_DAYS", "R6_SHARE_SAVE", "_load_site_save(",
-      "windCarriesFireEnabled", "burned_share_verdict(")),
+      "_set_ignition(", "movingFireEnabled", "burned_share_verdict(")),
     ("sc_burn_compounds", "fresh_burn_bonus", False,
      ("_r6_guard(", "_r6_incidents(", "RM_FE_BlackRain", "freshBurnBonusEnabled", "R6_COMPOUND_DAYS", "_probe(",
       "RoofConstructed")),
@@ -177,7 +177,8 @@ class _FakeGame(object):
     def __init__(self, V, on_curve, off_curve, cut_hour=None):
         self.V, self.on_curve, self.off_curve, self.cut_hour = V, on_curve, off_curve, cut_hour
         self.tick, self.t0, self.saves = 1000, None, {}
-        self.settings = {"burnLineEnabled": True, "windCarriesFireEnabled": True}
+        self.settings = {"burnLineEnabled": True}
+        self.ign_settings = {"movingFireEnabled": True}
         self.share_reads, self.wind_at_reads, self.loads = [], [], []
         self.cells = dict(((x, z), "RM_FE_Ground_DeepAsh") for x in range(100) for z in range(100))
         self.ground = V.open_ground_outside(self.cells, {"RM_FE_Ground_DeepAsh": 0.7}, V.FIRE_PADS, V.R6_SHARE_PAD_RADIUS)
@@ -186,7 +187,7 @@ class _FakeGame(object):
         if self.t0 is None:
             return 0.01
         d = min((self.tick - self.t0) // self.DAY, len(self.on_curve) - 1)
-        return (self.on_curve if self.settings["windCarriesFireEnabled"] else self.off_curve)[d]
+        return (self.on_curve if self.ign_settings["movingFireEnabled"] else self.off_curve)[d]
 
     def call(self, tool, **kw):
         if tool == "rimworld/save_game":
@@ -200,7 +201,7 @@ class _FakeGame(object):
             return {"success": True}
         if tool == "jawa/static_call" and kw.get("method") == "CountBurnedOutside":
             self.share_reads.append(self.tick - (self.t0 or self.tick))
-            self.wind_at_reads.append(self.settings["windCarriesFireEnabled"])
+            self.wind_at_reads.append(self.ign_settings["movingFireEnabled"])
             return {"success": True, "result": str(int(round(self.share() * self.ground)))}
         if tool == "jawa/get_terrain_batch":
             return {"success": True, "ops": "RM_FE_Ground_DeepAsh:0,0,100,100"}
@@ -265,7 +266,11 @@ def run_fake_burn_line(V, game, real_fires=False):
     def set_(t, values):
         game.settings.update(values)
 
+    def set_ign_(t, values):
+        game.ign_settings.update(values)
+
     stubs = {"_comp": comp, "_independent": lambda t: None, "_on_site": lambda t: None, "_wait": wait, "_set": set_,
+             "_set_ignition": set_ign_,
              "_ten_static": lambda t, ty, m, args=None: "done=True;lit=4;litTick=%d" % game.tick,
              "_ten_hour": lambda t: (game.tick / 2500.0) % 24,
              "_r6_guard": lambda t: {}, "_r6_guard_changes": lambda a, b: [], "_r6_fires": fires,
@@ -299,9 +304,9 @@ def chain_checks():
                     res.get("burn_line_burned_share") == "PASS"))
         out.append(("chain: each arm is read at the start's clock + 1..%d days" % V.R6_SHARE_DAYS,
                     g.share_reads == [0] + [d * day for d in range(1, V.R6_SHARE_DAYS + 1)] * 2))
-        out.append(("chain: the wind-off arm is the start save reloaded, wind off at its reads, wind back on after",
+        out.append(("chain: the wind-off arm is the start save reloaded, movingFireEnabled off at its reads, back on after",
                     g.loads == [V.R6_SHARE_SAVE] and g.wind_at_reads == [True] * (V.R6_SHARE_DAYS + 1) + [False] * V.R6_SHARE_DAYS
-                    and g.settings["windCarriesFireEnabled"] is True))
+                    and g.ign_settings["movingFireEnabled"] is True and "windCarriesFireEnabled" not in g.settings))
         out.append(("chain: the note prints worst, limit and cases read",
                     bool(note) and abs((note.get("worstOn") or 0) - max(line)) < 1.0 / g.ground and note.get("limit") == V.R6_SHARE_MOST
                     and note.get("casesRead") == 2 * V.R6_SHARE_DAYS + 2))

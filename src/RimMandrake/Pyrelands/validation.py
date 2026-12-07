@@ -65,6 +65,7 @@ suite.toggles = ["ashDustingEnabled", "scorchFruitEnabled",
                  "sandShovelEnabled", "sandShovelYieldMultiplier"]
 
 SETTINGS = "RimMandrake.Pyrelands.RM_PyrelandsSettings"
+IGNITION_SETTINGS = "RimMandrake.Ignition.RM_IgnitionSettings"
 SOIL = "RM_FE_Ground_Soil"
 FIREBREAK = "Concrete"
 TEST_SIZE = 24
@@ -1182,7 +1183,8 @@ def _need(t, pid, need):
     return None
 
 
-_PRIOR = {}   # setting field -> the value it held before this script first touched it (this run)
+_PRIOR = {}   # RM_PyrelandsSettings field -> the value it held before this script first touched it (this run)
+_PRIOR_IGNITION = {}   # RM_IgnitionSettings field -> the value it held before this script first touched it (this run)
 
 
 def _set(t, values):
@@ -1199,6 +1201,20 @@ def _set(t, values):
     t.set_setting(SETTINGS, values)
 
 
+def _set_ignition(t, values):
+    """Flip RM_IgnitionSettings fields, remembering each field's PRIOR value the first time it is touched so
+    _restore can put it back (never assume the prior value was True)."""
+    if _live(t):
+        for f in values:
+            if f not in _PRIOR_IGNITION:
+                r = t.session.call("jawa/mod_settings_field", typeName=IGNITION_SETTINGS, action="get", field=f)
+                if not (r or {}).get("success") or (r or {}).get("value") is None:
+                    raise ExpectationFailed("cannot read the prior value of %s.%s, so it could not be restored: %r"
+                                            % (IGNITION_SETTINGS, f, r))
+                _PRIOR_IGNITION[f] = r["value"]
+    t.set_setting(IGNITION_SETTINGS, values)
+
+
 def _isolate(t):
     """Switch the plan 2.3a isolation set OFF; the caller restores via _restore."""
     _set(t, dict((f, False) for f in ISOLATION_OFF))
@@ -1208,16 +1224,17 @@ def _restore(t):
     """Put every setting this script flipped back to its prior value. Returns the fields that did not
     restore, as [(field, reply)]. Talks to the session directly, so it still runs after upstream_failed."""
     bad = []
-    for f, v in list(_PRIOR.items()):
-        try:
-            r = t.session.call("jawa/mod_settings_field", typeName=SETTINGS, action="set", field=f, value=str(v))
-            if (r or {}).get("success"):
-                del _PRIOR[f]
-                continue
-            bad.append((f, r))
-        except Exception as e:   # noqa: BLE001 - keep restoring the rest
-            bad.append((f, repr(e)))
-    # _PRIOR keeps the failed fields: clearing it would make the leaked value the next "prior"
+    for type_name, prior in ((SETTINGS, _PRIOR), (IGNITION_SETTINGS, _PRIOR_IGNITION)):
+        for f, v in list(prior.items()):
+            try:
+                r = t.session.call("jawa/mod_settings_field", typeName=type_name, action="set", field=f, value=str(v))
+                if (r or {}).get("success"):
+                    del prior[f]
+                    continue
+                bad.append((f, r))
+            except Exception as e:   # noqa: BLE001 - keep restoring the rest
+                bad.append((f, repr(e)))
+    # _PRIOR / _PRIOR_IGNITION keep the failed fields: clearing them would make the leaked value the next "prior"
     return bad
 
 
@@ -4906,8 +4923,8 @@ TEN_HAWK_OFFSET = 100          # > 0.9 * 54 = 48.6 and <= SightRange 180: the se
                                # at 60 the spawned hawk's first GotoWander walked 58 -> 54 cells toward the plot inside one
                                # job, so its next think was already in carry reach and the seek never had a decision to take
 TEN_GATE = "RimMandrake.Pyrelands.PyrelandsMechanicsGate"
-TEN_SAFE_CLEAR = 3             # PyrelandsFireSense.SafeClear (a walking pawn)
-TEN_STEP_JOB = "RM_PyreStepAwayFromFire"
+TEN_SAFE_CLEAR = 3             # RM_FireSenseKernel.SafeClear (Ignition FireSense.cs; a walking pawn)
+TEN_STEP_JOB = "RM_IgnitionStepAwayFromFire"
 TEN_SEEK_JOB = "RM_FireHawkSeekBurn"
 PLANT_FARHAWK_NO_SEEK_ENV = "PYRE_PLANT_FARHAWK_NO_SEEK"   # planted state: fireHawkSpreadEnabled off for the seek row
 TEN_NATIVE = ("HerdMigration", "ManhunterPack")
@@ -5166,11 +5183,12 @@ def _ten_jobs(t, pid, polls, step):
 @suite.chain("fire_sense")
 @_teardown(fire=True, weather=True)
 def fire_sense(t):
-    """Scene sc_fire_sense (round-5 g2). P, beside a test-lit Fire with Firefighter off, takes RM_PyreStepAwayFromFire and
-    ends at least SafeClear (3) cells from the fire; H, urgently hungry (UrgentlyHungry: Food 0.08) with Firefighter on
-    and a home-area fire 15 cells off, eats (Ingest) before it beats fire (BeatFire). Control: PyrelandsMechanicsGate
-    off (pyrelandsEnabled False) and P beside a fire takes no step-away; the Baroque Biomes roster toggle off (a biome switch)
-    leaves the gate on and P still steps away (0.2.0, bar mechanics_switch_plain_no_biome)."""
+    """Scene sc_fire_sense (round-5 g2; restated for Pyrelands 0.3.0 / Ignition 0.2.0 handoff). P, beside a test-lit Fire
+    with Firefighter off, takes Ignition's RM_IgnitionStepAwayFromFire and ends at least SafeClear (3) cells from the fire;
+    H, urgently hungry (UrgentlyHungry: Food 0.08) with Firefighter on and a home-area fire 15 cells off, eats (Ingest)
+    before it beats fire (BeatFire). Control: Ignition's RM_IgnitionSettings.fireSenseEnabled off and P beside a fire takes
+    no step-away; the Baroque Biomes roster toggle off (a biome switch) leaves PyrelandsMechanicsGate on and P still steps
+    away (0.2.0, bar mechanics_switch_plain_no_biome)."""
     _pad(t, TEN_PAD_SENSE)
     t.clear_area(size=TEST_SIZE)
     x, z = t.anchor
@@ -5204,18 +5222,21 @@ def fire_sense(t):
     with _unfed(t), _comp(t, "fire_sense_hungry_eats_first"):
         planted = os.environ.get(PLANT_EAT_FIRST_ENV) == "1"
         if planted:
-            _note(t, "PLANTED FAULT", "%s=1: pyrelandsEnabled off for this row, so the core order stands (fire before food)" % PLANT_EAT_FIRST_ENV)
-            _set(t, {"pyrelandsEnabled": False})
-        h = _spawn_colonist(t, x - 8, z + 6)
-        t.bridge_call("jawa/set_work_priority", pawnId=h, workType="Firefighter", priority=1)
-        t.bridge_call("jawa/paint_area", area="home", ops=_rs(_rect(t)), value=True)
-        t.bridge_call("jawa/spawn_batch", ops="MealSimple:%d,%d,1" % (x + 2, z + 6))
-        t.bridge_call("jawa/pawn_need", pawn=h, action="need", need="Food", level=0.08)   # UrgentlyHungry
-        _ten_lit_plot(t, (x + 6, z + 5, 2, 2))
-        food = _need(t, h, "Food")
-        seq = _ten_jobs(t, h, 50, 60)
-        if planted:
-            _set(t, {"pyrelandsEnabled": True})
+            _note(t, "PLANTED FAULT", "%s=1: Ignition mealBeforeFireDutyEnabled off for this row, so the core order stands (fire before food)" % PLANT_EAT_FIRST_ENV)
+            _set_ignition(t, {"mealBeforeFireDutyEnabled": False})
+        try:
+            h = _spawn_colonist(t, x - 8, z + 6)
+            t.bridge_call("jawa/set_work_priority", pawnId=h, workType="Firefighter", priority=1)
+            t.bridge_call("jawa/paint_area", area="home", ops=_rs(_rect(t)), value=True)
+            t.bridge_call("jawa/spawn_batch", ops="MealSimple:%d,%d,1" % (x + 2, z + 6))
+            t.bridge_call("jawa/pawn_need", pawn=h, action="need", need="Food", level=0.08)   # UrgentlyHungry
+            _ten_lit_plot(t, (x + 6, z + 5, 2, 2))
+            food = _need(t, h, "Food")
+            seq = _ten_jobs(t, h, 50, 60)
+        finally:
+            if planted:
+                _set_ignition(t, {"mealBeforeFireDutyEnabled": True})
+            _extinguish(t)
         if _live(t):
             _note(t, "H urgently hungry, a fire on the home area: Food at the start, jobs in order", [food, seq])
             if food is None or food > 0.12:
@@ -5224,23 +5245,27 @@ def fire_sense(t):
                 _fail("urgently hungry H never ate (no Ingest) with a fire burning: %r" % seq)
             if "BeatFire" in seq and seq.index("BeatFire") < seq.index("Ingest"):
                 _fail("H beat fire (BeatFire) before eating (Ingest) while urgently hungry: %r" % seq)
-        _extinguish(t)
     _independent(t)
     with _comp(t, "fire_sense_gate_off_control"):
-        _set(t, {"pyrelandsEnabled": False})
-        on = _ten_gate_on(t)
-        q = _spawn_colonist(t, x + 2, z - 8)
-        t.bridge_call("jawa/set_work_priority", pawnId=q, workType="Firefighter", priority=0)
-        _ten_lit_plot(t, (x - 1, z - 9, 3, 3))
-        seq = _ten_jobs(t, q, 20, 30)
-        _extinguish(t)
-        _set(t, {"pyrelandsEnabled": True})
+        # Pyrelands 0.3.0 handed fire sense to Ignition: RM_IgnitionSettings.fireSenseEnabled is the switch that stops
+        # RM_IgnitionStepAwayFromFire (PyrelandsMechanicsGate no longer gates Ignition's fire sense).
+        _set_ignition(t, {"fireSenseEnabled": False})
+        try:
+            r_fs = t.bridge_call("jawa/mod_settings_field", typeName=IGNITION_SETTINGS, action="get", field="fireSenseEnabled")
+            fs_on = (str((r_fs or {}).get("value", "")).strip().lower() == "true") if _live(t) and (r_fs or {}).get("value") is not None else None
+            q = _spawn_colonist(t, x + 2, z - 8)
+            t.bridge_call("jawa/set_work_priority", pawnId=q, workType="Firefighter", priority=0)
+            _ten_lit_plot(t, (x - 1, z - 9, 3, 3))
+            seq = _ten_jobs(t, q, 20, 30)
+            _extinguish(t)
+        finally:
+            _set_ignition(t, {"fireSenseEnabled": True})
         if _live(t):
-            _note(t, "gate off: PyrelandsMechanicsGate.On and the jobs beside the fire", {"on": on, "jobs": seq})
-            if on is not False:
-                _fail("pyrelandsEnabled False left PyrelandsMechanicsGate.get_On %r" % on)
+            _note(t, "Ignition fireSenseEnabled off: readback and jobs beside the fire", {"fireSenseEnabled": fs_on, "jobs": seq})
+            if fs_on is not False:
+                _fail("RM_IgnitionSettings.fireSenseEnabled False read back %r" % fs_on)
             if TEN_STEP_JOB in seq:
-                _fail("with the gate off P still took %s: %r" % (TEN_STEP_JOB, seq))
+                _fail("with RM_IgnitionSettings.fireSenseEnabled off P still took %s: %r" % (TEN_STEP_JOB, seq))
     _independent(t)
     with _comp(t, "fire_sense_roster_toggle_off"):
         # HARNESS (Pyrelands 0.2.0 visit 1, 2026-11-29): 0.2.0's bar mechanics_switch_plain_no_biome (474c9d6807) took the
@@ -5249,9 +5274,10 @@ def fire_sense(t):
         coupled = os.environ.get(PLANT_ROSTER_GATES_ENV) == "1"
         _ten_roster_set(t, False)
         if coupled:
-            _note(t, "PLANTED FAULT", "%s=1: pyrelandsEnabled off with the roster toggle, as 0.1.0's gate did"
+            _note(t, "PLANTED FAULT", "%s=1: pyrelandsEnabled and Ignition fireSenseEnabled off with the roster toggle, as 0.1.0's gate did"
                   % PLANT_ROSTER_GATES_ENV)
             _set(t, {"pyrelandsEnabled": False})
+            _set_ignition(t, {"fireSenseEnabled": False})
         try:
             roster, on = _ten_roster_on(t), _ten_gate_on(t)
             q = _spawn_colonist(t, x + 6, z - 8)
@@ -5262,6 +5288,7 @@ def fire_sense(t):
         finally:
             _ten_roster_set(t, True)
             if coupled:
+                _set_ignition(t, {"fireSenseEnabled": True})
                 _set(t, {"pyrelandsEnabled": True})
         if _live(t):
             _note(t, "roster toggle off: RM_BiomesSettings.Enabled, PyrelandsMechanicsGate.On and the jobs beside the fire",
@@ -6287,7 +6314,7 @@ def open_ground_outside(cells, fert, pads, radius):
 
 def burned_share_verdict(on, off, most=R6_SHARE_MOST):
     """Pure. on, off: the burned share of open plantable ground at the start and at each day end (day 0..N), wind carrying
-    fire and the same start save with windCarriesFireEnabled off (vanilla's even spread). -> (True/False/None, why).
+    fire and the same start save with Ignition's RM_IgnitionSettings.movingFireEnabled off (vanilla's even spread). -> (True/False/None, why).
     False: the wind-on map is most of the way burned at any day end (a flood), or its trail never grew. None: unread, or
     the wind-off control never reached most of the map, so this seed cannot show the read telling a line from a flood.
     The limit is the leaf's own word ("never most of the map"), held against a control that must cross it."""
@@ -6368,8 +6395,8 @@ def _r6_burn_line(t, share=True):
     recorded; R6_FRONT_HOURS hourly captures at play zoom of the front's box, each capture's clock hour asserted; one save while the
     front walks (burn_line_walking, kept for his review); front_walks decides; the guard read again at the end.
     The flood read (burn_line_burned_share): the burned share of open plantable ground at the start and at each day end
-    over R6_SHARE_DAYS, a whole-map capture with each; then the start save (R6_SHARE_SAVE) reloaded with
-    windCarriesFireEnabled off, the same days read the same way; burned_share_verdict decides (a moving centre and a
+    over R6_SHARE_DAYS, a whole-map capture with each; then the start save (R6_SHARE_SAVE) reloaded with Ignition's
+    RM_IgnitionSettings.movingFireEnabled off, the same days read the same way; burned_share_verdict decides (a moving centre and a
     front-cropped capture cannot tell a line from a flood: a flood also burns and moves).
     Control: the same day with burnLineEnabled off and the map extinguished lights no free-standing Fire."""
     _independent(t)
@@ -6454,11 +6481,11 @@ def _r6_burn_line(t, share=True):
         on = [st.get("share0")] + on_rest
         _load_site_save(t, R6_SHARE_SAVE)
         _on_site(t)
-        _set(t, {"windCarriesFireEnabled": False})
+        _set_ignition(t, {"movingFireEnabled": False})
         try:
             off_rest, off_shots = _r6_share_days(t, ground, "off", _r6_tick(t))
         finally:
-            _set(t, {"windCarriesFireEnabled": True})
+            _set_ignition(t, {"movingFireEnabled": True})
         off = [st.get("share0")] + off_rest
         if _live(t):
             ok, why = burned_share_verdict(on, off)

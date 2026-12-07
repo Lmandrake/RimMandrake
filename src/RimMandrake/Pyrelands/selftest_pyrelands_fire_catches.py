@@ -168,16 +168,18 @@ def burn_read(fires, burned, open_=1000):
 
 
 SP = (12, 100)
-PMIN = FP.kconst("FirePacePercentMin")   # the 0.1.0 carry clock (Conductor's ruling 2026-11-27 5:28 AM PST), from the C#
-BASE = {"head": 49.0, "pace": PMIN, "spark": SP}   # a same-session pace-100 reading
-HEAD_ROW = "the day-end head beats the same-session pace-%d head" % PMIN
+PMIN = W.ignition_const("MinFirePace")   # Ignition's slow baseline pace (RM_MovingFireKernel.cs)
+SIM_PMIN = FP.kconst("FirePacePercentMin")
+SIM_PDEF = FP.kconst("FirePacePercentDefault")
+BASE = {"head": 49.0, "pace": PMIN, "spark": SP}   # a same-session baseline reading
+HEAD_ROW = "the day-end head beats the same-session pace-%s head" % PMIN
 good = [(1, burn_read([(12, 100, -1), (13, 100, 2)], [SP])),
         (5, burn_read([(30, z, 9) for z in range(95, 108)], [(x, 100) for x in range(12, 30)])),
         (24, burn_read([(90, z, 9) for z in range(90, 110)], [(x, 100) for x in range(12, 90)]))]
 rows = W.verdict(good, SP, 90, BASE, judge=True)
 check("verdict: a good day holds every row", all(x["ok"] is True for x in rows) and len(rows) == 7, rows)
 check("verdict rows carry worst, limit and cases", all(set(x) == {"check", "ok", "worst", "limit", "cases"} for x in rows))
-check("verdict: the head row compares against the same-session pace-%d baseline" % PMIN, HEAD_ROW in [x["check"] for x in rows],
+check("verdict: the head row compares against the same-session pace-%s baseline" % PMIN, HEAD_ROW in [x["check"] for x in rows],
       [x["check"] for x in rows])
 fh = [x for x in rows if x["check"].startswith("a front")][0]
 check("verdict: the front's hour is the first with FlankWidth across", fh["worst"] == 5, fh)
@@ -207,9 +209,9 @@ rows = W.verdict(good, SP, 90, None, judge=None)
 check("verdict: no baseline and no judge leave those two rows None, none False", [x["check"] for x in rows
       if x["ok"] is None] == [HEAD_ROW, "a blind judge reads a walking line"]
       and not [x for x in rows if x["ok"] is False], rows)
-check("verdict: the owed baseline names its pass", "pace-%d pass" % PMIN in [x for x in rows if x["ok"] is None][0]["limit"],
+check("verdict: the owed baseline names its pass", "pace-%s pass" % PMIN in [x for x in rows if x["ok"] is None][0]["limit"],
       [x for x in rows if x["ok"] is None][0])
-# the baseline is the bar's only when it was read at FirePacePercentMin on the same spark: a reading at another pace (the
+# the baseline is the bar's only when it was read at MinFirePace on the same spark: a reading at another pace (the
 # shipped one: a baseline that equals what it is compared with) or off another spark is no baseline, never a pass or a fail
 worst_off = []
 for label, base in (("at the shipped pace", dict(BASE, pace=W.PACE_DEFAULT, head=10.0)), ("with no pace read", dict(BASE, pace=None,
@@ -220,7 +222,7 @@ for label, base in (("at the shipped pace", dict(BASE, pace=W.PACE_DEFAULT, head
     worst_off.append((label, hr[0]["ok"] if hr else "absent"))
     check("verdict: a baseline %s leaves the head row None (no verdict), every other row holds" % label,
           hr and hr[0]["ok"] is None and all(x["ok"] is True for x in rows if x["check"] not in (HEAD_ROW,)), (label, hr))
-print("[fcr-self] baselines off the bar's (pace %d, same spark): head row %r limit None cases %d" % (PMIN, worst_off,
+print("[fcr-self] baselines off the bar's (pace %s, same spark): head row %r limit None cases %d" % (PMIN, worst_off,
                                                                                                     len(worst_off)))
 rows = W.verdict(good, SP, 90, BASE, judge=False)
 check("verdict: a judge who reads no walking line breaks only that row", only_false(rows, "a blind judge reads a walking line"))
@@ -238,18 +240,18 @@ check("error_lines keeps errors and exceptions only", W.error_lines([{"type": "E
 # ---- 2. numbers against their sources
 check("FLANK_WIDTH is RM_BurnKernel.FlankWidth", W.FLANK_WIDTH == FP.kconst("FlankWidth"), (W.FLANK_WIDTH, FP.kconst("FlankWidth")))
 check("HEAL_REACH is RM_BurnKernel.HealReach", W.HEAL_REACH == FP.kconst("HealReach"), (W.HEAL_REACH, FP.kconst("HealReach")))
-check("PACE_DEFAULT is RM_BurnKernel.FirePacePercentDefault", W.PACE_DEFAULT == FP.kconst("FirePacePercentDefault"),
-      (W.PACE_DEFAULT, FP.kconst("FirePacePercentDefault")))
-check("PACE_MIN is RM_BurnKernel.FirePacePercentMin", getattr(W, "PACE_MIN", None) == FP.kconst("FirePacePercentMin"),
-      (getattr(W, "PACE_MIN", None), FP.kconst("FirePacePercentMin")))
+check("PACE_DEFAULT is RM_MovingFireKernel.DefaultFirePace", W.PACE_DEFAULT == W.ignition_const("DefaultFirePace"),
+      (W.PACE_DEFAULT, W.ignition_const("DefaultFirePace")))
+check("PACE_MIN is RM_MovingFireKernel.MinFirePace", getattr(W, "PACE_MIN", None) == W.ignition_const("MinFirePace"),
+      (getattr(W, "PACE_MIN", None), W.ignition_const("MinFirePace")))
 # read from the C#, never a copied number: the module's reader follows a planted kernel file
-_k = os.path.join(tempfile.mkdtemp(prefix="fcr_kernel_"), "RM_BurnKernel.cs")
+_k = os.path.join(tempfile.mkdtemp(prefix="fcr_kernel_"), "RM_MovingFireKernel.cs")
 with open(_k, "w", encoding="utf-8") as _f:
-    _f.write("public const int FirePacePercentMin = 137;\npublic const int FirePacePercentDefault = 211;\n")
-_kc = getattr(W, "kernel_const", None)
-check("the baseline pace is read from RM_BurnKernel.cs (a planted kernel's 137 is read as 137)",
-      callable(_kc) and _kc("FirePacePercentMin", _k) == 137 and _kc("FirePacePercentDefault", _k) == 211,
-      _kc and _kc("FirePacePercentMin", _k))
+    _f.write("public const double MinFirePace = 0.37;\npublic const double DefaultFirePace = 1.25;\n")
+_ic = getattr(W, "ignition_const", None)
+check("the baseline pace is read from RM_MovingFireKernel.cs (a planted kernel's 0.37 is read as 0.37)",
+      callable(_ic) and _ic("MinFirePace", _k) == 0.37 and _ic("DefaultFirePace", _k) == 1.25,
+      _ic and _ic("MinFirePace", _k))
 check("CARRY_REACH is RM_BurnKernel.WindCarryReach", W.CARRY_REACH == FP.kconst("WindCarryReach"),
       (W.CARRY_REACH, FP.kconst("WindCarryReach")))
 slow = (FP.kconst("WindCarryTicks") + FP.kconst("WindCarryExtraTicks")) * 100 / float(FP.kconst("FirePacePercentMin"))
@@ -344,33 +346,41 @@ check("every model burn cell lies a chain of carry steps from the spark (unreach
 class Game(object):
     """A 250 x 250 synthetic map burned by pyre_burn_sim at `pace`, east wind; the probe's replies read its arrays."""
 
-    def __init__(self, pace=200, seed=1, cover=0.97):
+    def __init__(self, pace=W.PACE_DEFAULT, seed=1, cover=0.97):
         self.seed, self.cover, self.pace0, self.cuts = seed, cover, pace, []
         self.loads = []          # at each load of the registered site: how many sparks were lit before it
-        self.lit_paces = []      # the Fire pace setting at each spark (None: the tag's build has no such setting)
-        self.ignore_pace = False  # planted: the build carries at FirePacePercentMin whatever the setting says
+        self.lit_paces = []      # Ignition's firePace setting at each spark (None: take mode leaves firePace unset)
+        self.ignore_pace = False  # planted: the build carries at slow baseline pace whatever the setting says
         self.plant, self.plantable = M.synthetic_map(250, seed, cover=cover)
         self.sim = self.new_sim(pace)
         self.weather, self.log, self.dud, self.pawn_rows, self.flood_at, self.stray_at, self.rain_at = \
             "Clear", [], False, False, None, None, None
-        self.stray, self.shots, self.lit, self.settings = [], [], [], {}
+        self.stray, self.shots, self.lit, self.settings, self.ign_settings = [], [], [], {}, {}
+        self.wind_calls = []     # (type, args) of SetFrontWindForTest calls
         self.unread_at = None   # the hour from which the probe's Burn answers unreadably (a read cut short)
         self.put_out = []       # cells of the site's own burn that the stage's extinguish blackens at the spark's tick
         self.plant_reads, self.plants_cut = [], False   # jawa/list_things group=Plant: the rects read; an incomplete read
         self.upwind_at = self.ungov_at = None   # planted: a carried fire upwind of the spark; the spark cell burning uncarried
         self.extra = []                         # (x, z, carriedAt) fires those plant
 
+    def _sim_pace(self, pace):
+        return SIM_PMIN if (self.ignore_pace or pace is None or float(pace) <= PMIN + 1e-3) else SIM_PDEF
+
     def new_sim(self, pace):
         return M.Sim(self.plant, self.plantable, self.seed, weather=False, clock=False, keepalive=False, wind=90.0,
-                     carried=True, fire_pace=PMIN if self.ignore_pace else pace)
+                     carried=True, fire_pace=self._sim_pace(pace))
 
     def pace(self):
-        return self.settings.get("firePacePercent", self.pace0)
+        return self.ign_settings.get("firePace", self.pace0)
 
     def set(self, values):
-        """Mod settings are the game's, not the map's: they stay over a reload. The carry clock reads the pace."""
+        """Mod settings are the game's, not the map's: they stay over a reload."""
         self.settings.update(values)
-        if "firePacePercent" in values and len(self.lit) == (self.loads[-1] if self.loads else 0):   # no spark on this map yet
+
+    def set_ignition(self, values):
+        """Ignition mod settings stay over a reload; firePace sets the carry clock."""
+        self.ign_settings.update(values)
+        if "firePace" in values and len(self.lit) == (self.loads[-1] if self.loads else 0):   # no spark on this map yet
             self.sim = self.new_sim(self.pace())
 
     def reload(self):
@@ -479,14 +489,16 @@ def run(game, env=None, reading=None):
                 full = len(th) <= int(p.get("limit") or 0) and not game.plants_cut
                 return {"success": True, "things": th[:int(p.get("limit") or 0)], "countMatched": len(th),
                         "isCompleteList": full}
-            elif tool == "jawa/static_call" and p.get("method") == "SetWindForTest":
-                return {"success": True, "result": int(p["args"])}
+            elif tool == "jawa/static_call" and p.get("method") == "SetFrontWindForTest":
+                game.wind_calls.append((p.get("type"), str(p.get("args"))))
+                return {"success": True, "result": "True"}
             elif tool == "jawa/mod_settings_field" and p.get("action") == "get":
-                return {"success": True, "value": game.settings.get(p.get("field"))}
+                bag = game.ign_settings if p.get("typeName") == V.IGNITION_SETTINGS else game.settings
+                return {"success": True, "value": bag.get(p.get("field"))}
             elif tool == "jawa/map_fire" and p.get("action") == "start":
                 x, z, w, h = (int(v) for v in p["rect"].split(","))
                 game.lit.append((x, z, p.get("fireSize")))
-                game.lit_paces.append(game.settings.get("firePacePercent"))
+                game.lit_paces.append(game.ign_settings.get("firePace"))
                 if not game.dud:
                     game.sim.start(z, x, p["fireSize"])
             return {"success": True}
@@ -515,7 +527,9 @@ def run(game, env=None, reading=None):
         _note=lambda t, n, v: out["notes"].append((n, v)), _wait=lambda t, n: game.advance(n),
         _extinguish=lambda t: [game.sim.burn.__setitem__((z, x), game.tick) for x, z in game.put_out], _ash=lambda t, r=None: {"weather": game.weather}, _map_size=lambda t: (250, 250),
         _plants=plants, _rs=V._rs, _log_mark=lambda t: "m", _log_since=lambda t, m: game.log,
-        _set=lambda t, v: game.set(v), SETTINGS=V.SETTINGS, _unmeasured=stop("UNMEASURED"), _fail=stop("FAIL"))
+        _set=lambda t, v: game.set(v), _set_ignition=lambda t, v: game.set_ignition(v),
+        _session_call=lambda t, tool, **kw: t.bridge_call(tool, **kw),
+        SETTINGS=V.SETTINGS, IGNITION_SETTINGS=V.IGNITION_SETTINGS, _unmeasured=stop("UNMEASURED"), _fail=stop("FAIL"))
     W.register(types.SimpleNamespace(chain=lambda n: (lambda fn: chains.setdefault(n, fn))), ns)
     keep = dict((k, os.environ.get(k)) for k in (W.TAKE_ENV, W.OUT_ENV))
     keep_reading = W.READING_010
@@ -540,13 +554,14 @@ def run(game, env=None, reading=None):
 
 COMPS = ("fire_catches_stage", "fire_catches_burn", "fire_catches_verdict", "fire_catches_no_error_line")
 reading = os.path.join(tempfile.mkdtemp(prefix="fcr_010_"), "fire_catches_010_reading.json")
-g0 = Game(pace=100)
+g0 = Game(pace=PMIN)
 y0 = run(g0, env={W.TAKE_ENV: "1"}, reading=reading)
 r010 = W.load_reading(reading)
-check("take mode on the model at 0.1.0's pace: writes the reading, sets no Fire pace, judges nothing",
-      r010 and r010.get("head") and "firePacePercent" not in g0.settings and all(y0["verdicts"].get(c) == "PASS" for c in COMPS),
-      (r010, g0.settings, y0["verdicts"], y0["why"]))
-g1 = Game(pace=100)
+check("take mode on the model at slow baseline pace: writes the reading, sets no firePace, judges nothing",
+      r010 and r010.get("head") and "firePace" not in g0.ign_settings and g0.settings == W.HOLD_OFF
+      and all(y0["verdicts"].get(c) == "PASS" for c in COMPS),
+      (r010, g0.settings, g0.ign_settings, y0["verdicts"], y0["why"]))
+g1 = Game(pace=PMIN)
 g1.put_out = [(183, 180), (183, 181)]   # live 2026-11-27, the 0.1.0 take: the site's standing burn, put out at the stage
 r1 = os.path.join(tempfile.mkdtemp(prefix="fcr_put_"), "r.json")
 y1 = run(g1, env={W.TAKE_ENV: "1"}, reading=r1)
@@ -554,7 +569,7 @@ print("[fcr-self] the site's burn put out at the spark's tick: head %s against %
       % ((W.load_reading(r1) or {}).get("head"), (r010 or {}).get("head")))
 check("planted the site's own burn put out at the spark's tick, 171 cells downwind: the 0.1.0 head is the spark's alone",
       (W.load_reading(r1) or {}).get("head") == (r010 or {}).get("head"), (W.load_reading(r1), r010, y1["why"]))
-g = Game(pace=200)
+g = Game(pace=W.PACE_DEFAULT)
 x = run(g, reading=reading)
 rows = dict((rw["check"], rw) for rw in (x["manifest"] or {}).get("rows", []))
 print("[fcr-self] model chain: 0.1.0 head %s, shipped head %s, front at hour %s, share worst %s limit %s, uncarried %s, "
@@ -567,10 +582,15 @@ check("the chain on the model at the shipped pace: stage, burn and log PASS", al
 check("... the verdict owed only the judge (UNMEASURED, never FAIL)", x["verdicts"].get("fire_catches_verdict") == "UNMEASURED"
       and "judge" in x["why"].get("fire_catches_verdict", "") and "0.1.0" not in x["why"].get("fire_catches_verdict", ""),
       x["why"])
-check("... every mechanical row holds, the head beats the same-session pace-100 head", rows and all(rw["ok"] is True for k, rw in rows.items()
+check("... every mechanical row holds, the head beats the same-session baseline head", rows and all(rw["ok"] is True for k, rw in rows.items()
       if k != "a blind judge reads a walking line"), rows)
-check("... the Fire pace set is the shipped default and wind carries on", g.settings == dict(W.HOLD_OFF, windCarriesFireEnabled=True,
-      firePacePercent=W.PACE_DEFAULT), g.settings)
+check("... Pyrelands settings hold only HOLD_OFF; Ignition settings hold windEnabled, movingFireEnabled and shipped firePace",
+      g.settings == W.HOLD_OFF
+      and g.ign_settings == {"windEnabled": True, "movingFireEnabled": True, "firePace": W.PACE_DEFAULT},
+      (g.settings, g.ign_settings))
+check("... Ignition wind fixture is held east (0), renewed hourly and cleared (-1) on teardown",
+      g.wind_calls and g.wind_calls[0] == (W.FRONT, str(W.IGN_BEARING)) and g.wind_calls[-1] == (W.FRONT, "-1")
+      and len(g.wind_calls) > 4, (len(g.wind_calls), g.wind_calls[:2], g.wind_calls[-2:]))
 check("... the biome's other fire sources held off, the burn line on (one spark; live 2026-11-27 read foreign fires)",
       all(g.settings.get(k) is False for k in ("fireClockEnabled", "fireHawkSpreadEnabled", "scorchFruitEnabled"))
       and g.settings.get("burnLineEnabled") is True and all(g0.settings.get(k) == v for k, v in W.HOLD_OFF.items()),
@@ -585,15 +605,15 @@ check("... one spark a pass, one cell, at SPARK_SIZE, the same cell both passes"
       and g.lit == [(W.SPARK_X, g.lit[0][1], W.SPARK_SIZE)] * 2, g.lit)
 check("... captures named by hour, each at or under SHOT_PX", g.shots and all(max(s[1][2], s[1][3]) * s[2] <= W.SHOT_PX
       for s in g.shots) and [s[0] for s in g.shots][0] == "fcr_h01", g.shots)
-# the baseline (Conductor's ruling 2026-11-27 5:28 AM PST): the same chain run reads the head at FirePacePercentMin (the
-# 0.1.0 carry clock) on a fresh load of the same site, in the same session, then at the shipped pace; the verdict compares
-# those two; the stored 0.1.0 reading is only the cross-check of pace 100 against the 0.1.0 build
+# the baseline (Conductor's ruling 2026-11-27 5:28 AM PST; restated onto Ignition's MinFirePace): the same chain run reads
+# the head at MinFirePace on a fresh load of the same site, in the same session, then at the shipped pace; the verdict
+# compares those two; the stored 0.1.0 reading is only the cross-check
 man = x["manifest"] or {}
 base = man.get("baseline") or {}
 print("[fcr-self] model chain: baseline (pace %s) head %s, shipped head %s, margin %s limit > 0 cases 1; loads %r, paces at "
       "the sparks %r" % (base.get("pace"), base.get("head"), man.get("head"), None if base.get("head") is None or
                          man.get("head") is None else round(man["head"] - base["head"], 1), g.loads, g.lit_paces))
-check("... the chain lit the pace-%d spark first, then the shipped one (the setting at each spark)" % PMIN,
+check("... the chain lit the pace-%s spark first, then the shipped one (the setting at each spark)" % PMIN,
       g.lit_paces == [PMIN, W.PACE_DEFAULT], g.lit_paces)
 check("... a fresh load of the site before each pass, the second after the baseline's spark (one session, no stop)",
       g.loads == [0, 1], g.loads)
@@ -601,10 +621,10 @@ check("... the baseline component PASS, its reading the game's pace read back, t
       x["verdicts"].get("fire_catches_baseline") == "PASS" and base.get("pace") == PMIN and base.get("head")
       and tuple(base.get("spark") or ()) == tuple(man.get("spark") or ()), (x["verdicts"], x["why"], base))
 cc = man.get("cross_check") or {}
-check("... the cross-check records the pace-%d head, the stored 0.1.0 head and their difference" % PMIN,
+check("... the cross-check records the pace-%s head, the stored 0.1.0 head and their difference" % PMIN,
       cc.get("measured") is True and cc.get("pace_min_head") == base.get("head") and cc.get("head_010") == (r010 or {}).get("head")
       and cc.get("diff") == round(base["head"] - r010["head"], 1), cc)
-x2 = run(Game(pace=200), reading=None)
+x2 = run(Game(pace=W.PACE_DEFAULT), reading=None)
 cc2 = (x2["manifest"] or {}).get("cross_check") or {}
 check("no stored 0.1.0 reading: the verdict still owed only the judge, the cross-check says not measured",
       x2["verdicts"].get("fire_catches_verdict") == "UNMEASURED" and "judge" in x2["why"].get("fire_catches_verdict", "")
@@ -612,17 +632,17 @@ check("no stored 0.1.0 reading: the verdict still owed only the judge, the cross
       and "not measured" in str(cc2.get("why")), (x2["why"], cc2))
 high = os.path.join(tempfile.mkdtemp(prefix="fcr_high_"), "r.json")
 W.write_json(high, {"head": 999.0, "spark": [W.SPARK_X, 125], "tag": "planted"})
-x3 = run(Game(pace=200), reading=high)
+x3 = run(Game(pace=W.PACE_DEFAULT), reading=high)
 check("a stored 0.1.0 head of 999 decides nothing: the head row holds on the same-session baseline",
       x3["verdicts"].get("fire_catches_verdict") == "UNMEASURED" and "judge" in x3["why"].get("fire_catches_verdict", ""),
       x3["why"])
 low = os.path.join(tempfile.mkdtemp(prefix="fcr_low_"), "r.json")
 W.write_json(low, {"head": 1.0, "spark": [W.SPARK_X, 125], "tag": "planted"})
-gi = Game(pace=200)
+gi = Game(pace=W.PACE_DEFAULT)
 gi.ignore_pace = True
 x4 = run(gi, reading=low)
 r4 = [rw for rw in (x4["manifest"] or {}).get("rows", []) if rw["ok"] is False]
-print("[fcr-self] planted a build that carries at pace %d whatever the setting: head %s vs baseline %s, rows NOT %r cases 1" % (
+print("[fcr-self] planted a build that carries at pace %s whatever the setting: head %s vs baseline %s, rows NOT %r cases 1" % (
     PMIN, (x4["manifest"] or {}).get("head"), ((x4["manifest"] or {}).get("baseline") or {}).get("head"),
     [rw["check"] for rw in r4]))
 check("planted a build that ignores the Fire pace (a stored 0.1.0 head of 1.0 beside it): the verdict FAILs on the head row",
@@ -635,23 +655,23 @@ for label, setup, comp, want in (
          "FAIL"),
         ("a pawn in every corridor", lambda gm: setattr(gm, "pawn_rows", True), "fire_catches_stage", "UNMEASURED"),
         ("the weather turned at hour 5", lambda gm: setattr(gm, "rain_at", 5), "fire_catches_verdict", "UNMEASURED")):
-    gm = Game(pace=200)
+    gm = Game(pace=W.PACE_DEFAULT)
     setup(gm)
     y = run(gm, reading=reading)
     check("planted %s: the %s is %s" % (label, comp, want), y["verdicts"].get(comp) == want, (y["verdicts"], y["why"]))
-gm = Game(pace=200)
+gm = Game(pace=W.PACE_DEFAULT)
 gm.unread_at = 3
 y = run(gm, reading=reading)
 check("planted a burn cut short at hour 3: the verdict is UNMEASURED (no verdict on a partial burn)",
       y["verdicts"].get("fire_catches_burn") == "UNMEASURED" and y["verdicts"].get("fire_catches_verdict") == "UNMEASURED"
       and "before its end" in y["why"].get("fire_catches_verdict", ""), (y["verdicts"], y["why"]))
 cut = os.path.join(tempfile.mkdtemp(prefix="fcr_cut_"), "r.json")
-gm = Game(pace=100)
+gm = Game(pace=PMIN)
 gm.unread_at = 3
 y = run(gm, env={W.TAKE_ENV: "1"}, reading=cut)
 check("planted a take cut short at hour 3: no 0.1.0 reading is written (live 2026-11-27 wrote head 224 from hour 1)",
       not os.path.exists(cut) and y["verdicts"].get("fire_catches_verdict") == "UNMEASURED", (y["verdicts"], y["why"]))
-gm = Game(pace=200, cover=0.40)
+gm = Game(pace=W.PACE_DEFAULT, cover=0.40)
 y = run(gm, reading=reading)
 check("thin grass on every row: the stage grows the corridor and the opportunity is valid", y["manifest"] and
       y["manifest"]["planted"] and y["manifest"]["valid"], (y["manifest"] or {}).get("why"))
@@ -659,25 +679,25 @@ for label, setup, name in (("a carried fire upwind of the spark", lambda gm: set
                             "fire on a cell no carry reached"),
                            ("the spark cell burning uncarried from hour 3", lambda gm: setattr(gm, "ungov_at", 3),
                             "a fire the wind does not carry")):
-    gm = Game(pace=200)
+    gm = Game(pace=W.PACE_DEFAULT)
     setup(gm)
     y = run(gm, reading=reading)
     rows = (y["manifest"] or {}).get("rows") or []
     check("planted %s: the verdict FAILs on that row alone" % label, y["verdicts"].get("fire_catches_verdict") == "FAIL"
           and [rw["check"] for rw in rows if rw["ok"] is False] == [name], ([(rw["check"], rw["ok"]) for rw in rows], y["why"]))
-gm = Game(pace=200)
+gm = Game(pace=W.PACE_DEFAULT)
 gm.cut(W.SPARK_X + 40, W.SPARK_X + 42)
 y = run(gm, reading=reading)
 check("planted a firebreak across every row (bare, unplantable, 2 cells): the stage is UNMEASURED, a firebreak, no burn",
       y["verdicts"].get("fire_catches_stage") == "UNMEASURED" and "firebreak" in y["why"].get("fire_catches_stage", "")
       and not gm.lit, (y["verdicts"], y["why"], gm.lit))
-gm = Game(pace=200)
+gm = Game(pace=W.PACE_DEFAULT)
 gm.cut(W.SPARK_X + 40, W.SPARK_X + 42, plantable=True)
 y = run(gm, reading=reading)
 check("planted a bare plantable band across every row: the stage grows it over and the opportunity is valid", y["manifest"]
       and y["manifest"]["planted"] and y["manifest"]["valid"] and y["manifest"]["walk"] == W.DAY_REACH,
       (y["verdicts"], y["why"], (y["manifest"] or {}).get("walk")))
-gm = Game(pace=200)
+gm = Game(pace=W.PACE_DEFAULT)
 gm.plants_cut = True
 y = run(gm, reading=reading)
 check("planted an incomplete plant read: the stage is UNMEASURED and lights nothing", y["verdicts"].get("fire_catches_stage")

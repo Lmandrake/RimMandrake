@@ -113,7 +113,7 @@ check(verdict(f=run_reading(90, True, 10, 0, 0, lane_depth=DEEP), r=run_reading(
       "a lane exactly %d deep (rows_deep at pace %d) passes the lane row" % (DEEP, W.PACE_DEFAULT))
 PLANTED = [
     ("the wind never set: ProbeWind reads the map's own 213", dict(f=run_reading(90, True, 10, 0, 0, probe_wind=213)), START),
-    ("SetWindForTest found no component (-1)", dict(r=run_reading(270, True, 10, 0, 0, wind_set=-1)), START),
+    ("SetFrontWindForTest found no component (-1)", dict(r=run_reading(270, True, 10, 0, 0, wind_set=-1)), START),
     ("carries=False with the wind switch on", dict(f=run_reading(90, True, 10, 0, 0, probe_carries=False)), START),
     ("carries=True with the wind switch off", dict(b=run_reading(90, False, 13, 13, 93, probe_carries=True)), START),
     ("a probe that answers nothing", dict(f=dict(GOOD_F, probe=None)), START),
@@ -175,9 +175,10 @@ check(bool(want) and int(want.group(1)) == got,
 print("-- 2. the numbers the rows rest on, from their sources")
 KP = dict((n, kconst(n)) for n in ("FirePacePercentMin", "FirePacePercentDefault", "FirePacePercentMax", "WindCarryTicks"))
 check((W.PACE_MIN, W.PACE_DEFAULT, W.PACE_MAX, W.CARRY_TICKS_010) == (KP["FirePacePercentMin"], KP["FirePacePercentDefault"],
-      KP["FirePacePercentMax"], KP["WindCarryTicks"]) and W.SET.get("firePacePercent") == str(KP["FirePacePercentDefault"]),
-      "the scene burns at the shipped Fire pace: SET firePacePercent %s, RM_BurnKernel Min/Default/Max %d/%d/%d, carry %d ticks"
-      % (W.SET.get("firePacePercent"), KP["FirePacePercentMin"], KP["FirePacePercentDefault"], KP["FirePacePercentMax"],
+      KP["FirePacePercentMax"], KP["WindCarryTicks"]) and W.IGN_SET.get("firePace") == str(W.IGN_PACE_DEFAULT)
+      and "firePacePercent" not in W.SET and "windCarriesFireEnabled" not in W.SET,
+      "the scene burns at the shipped Fire pace: IGN_SET firePace %s (default %s), RM_BurnKernel Min/Default/Max %d/%d/%d, carry %d ticks"
+      % (W.IGN_SET.get("firePace"), W.IGN_PACE_DEFAULT, KP["FirePacePercentMin"], KP["FirePacePercentDefault"], KP["FirePacePercentMax"],
          KP["WindCarryTicks"]))
 DEF = open(os.path.join(HERE, "Defs", "ThingDefs_Plants", "EmberGrass.xml"), encoding="utf-8").read()
 hp = re.search(r"<MaxHitPoints>(\d+)</MaxHitPoints>", DEF)

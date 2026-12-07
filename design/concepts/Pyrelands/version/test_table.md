@@ -32,7 +32,6 @@ Generated 2026-11-27T09:35:31-08:00 from `test_table.json` (the record; this is 
 | `no_ordinary_rain` | tree | 6 | T_DEFS_OFFLINE, sc_no_rain | - | all |
 | `ash_fertility_probe` | tree | 4-5 | T_ASH_PROBE_OFFLINE | T_FUZZ, sc_burn_compounds | all |
 | `walk_season_on_the_pyre` | tree | 6 | sc_reload_keeps_the_burn, sc_fire_sense | T_WALK_SMALL, T_FUZZ, sc_burn_line_walks, sc_scorchfruit, sc_burn_compounds, sc_ash_watered, sc_furnace, LOOK_STAGE8, T_SCENARIO_FIRE_DUTY, T_SCENARIO_FIRE_NO_FLEE | all |
-| `firefoam_sprayer_reaches_the_fruit` | tree | 6 | sc_firefoam_sprayer | T_FIREFOAM_SCENE, P_firefoam_aim | all |
 | `sand_shovel_yields_glass_sand` | tree | 6 | sc_sand_shovel | T_DEFS_OFFLINE | all |
 | `fire_rite_hook_silent_alone` | tree | 6 | sc_rite_hook_alone | - | all |
 | `biome_text_says_engineered` | tree | 4-5 | T_DEFS_OFFLINE | - | all |
@@ -51,7 +50,6 @@ Generated 2026-11-27T09:35:31-08:00 from `test_table.json` (the record; this is 
 | `inv_ullai_herd_giant` | record | 6 | sc_ullai | T_CUT_STAYS_CUT, T_ULLAI_HERD_MIGRATES | all |
 | `inv_weather` | record | 6 | sc_three_skies, sc_no_rain, T_DEFS_OFFLINE | P_ashfall_weather_accumulation, P_ashfall_drifts, P_blackrain | all |
 | `inv_firebreak_firefoam` | record | 4-5 | T_CUT_STAYS_CUT | - | all |
-| `inv_firefoam_sprayer` | record | 6 | sc_firefoam_sprayer | T_FIREFOAM_SCENE, P_firefoam_aim | all |
 | `inv_sand_shovel` | record | 6 | sc_sand_shovel | T_DEFS_OFFLINE | all |
 | `inv_lightning_breaker` | record | 4-5 | T_CUT_STAYS_CUT | - | all |
 | `inv_fire_rite_hook` | record | 6 | sc_rite_hook_alone | - | all |
@@ -112,7 +110,6 @@ Generated 2026-11-27T09:35:31-08:00 from `test_table.json` (the record; this is 
 | `sc_no_rain` | live_minimal | 6 | `src/RimMandrake/Pyrelands/validation.py` :: no_ordinary_rain | live: this run is offline only; entry exists in validation.py |
 | `sc_reload_keeps_the_burn` | live_minimal | 6 | `src/RimMandrake/Pyrelands/walk_small_live.py` :: reload_keeps_the_burn | live: this run is offline only; entry exists in walk_small_live.py |
 | `sc_fire_sense` | live_minimal | 6 | `src/RimMandrake/Pyrelands/validation.py` :: fire_sense | live: this run is offline only; entry exists in validation.py |
-| `sc_firefoam_sprayer` | live_minimal | 6 | `src/RimMandrake/Pyrelands/validation.py` :: firefoam_sprayer | live: this run is offline only; entry exists in validation.py |
 | `sc_sand_shovel` | live_minimal | 6 | `src/RimMandrake/Pyrelands/validation.py` :: sand_shovel | live: this run is offline only; entry exists in validation.py |
 | `sc_rite_hook_alone` | live_minimal | 6 | `src/RimMandrake/Pyrelands/validation.py` :: rite_hook_alone | live: this run is offline only; entry exists in validation.py |
 | `sc_heat_dome` | live_minimal | 6 | `src/RimMandrake/Pyrelands/validation.py` :: heat_dome | live: this run is offline only; entry exists in validation.py |
@@ -131,12 +128,10 @@ Generated 2026-11-27T09:35:31-08:00 from `test_table.json` (the record; this is 
 | `P_ashfall_weather_accumulation` | live_minimal | 6 | `src/RimMandrake/Pyrelands/validation.py` :: ashfall_weather_accumulation | live: this run is offline only; entry exists in validation.py |
 | `P_ashfall_drifts` | live_minimal | 6 | `src/RimMandrake/Pyrelands/validation.py` :: ashfall_drifts | live: this run is offline only; entry exists in validation.py |
 | `P_blackrain` | live_minimal | 6 | `src/RimMandrake/Pyrelands/validation.py` :: blackrain | live: this run is offline only; entry exists in validation.py |
-| `P_firefoam_aim` | live_minimal | 6 | `src/RimMandrake/Pyrelands/firefoam_aim_live_proof.py` | live: this run is offline only; entry exists in firefoam_aim_live_proof.py |
 | `firehawk_first_sighting_letter` | live_minimal | 6 | `src/RimMandrake/Pyrelands/firehawk_rewards_live.py` :: firehawk_first_sighting_letter | live: this run is offline only; entry exists in firehawk_rewards_live.py |
 | `firehawk_crestfeather_yield` | live_minimal | 6 | `src/RimMandrake/Pyrelands/firehawk_rewards_live.py` :: firehawk_crestfeather_yield | live: this run is offline only; entry exists in firehawk_rewards_live.py |
 | `RECORD_ART_SHEET` | record | 2 | `infrastructure/state/ledger/events/` | PASS 0.1s |
 | `LOOK_STAGE8` | look | 8 | `(his walk)` | Stage 8 |
-| `T_FIREFOAM_SCENE` | offline | 4-5 | `src/RimMandrake/Pyrelands/selftest_pyrelands_firefoam_scene.py` | PASS 0.3s |
 | `T_SELF_CONTAINED_OFFLINE` | offline | 4-5 | `src/RimMandrake/Pyrelands/selftest_pyrelands_self_contained.py` | PASS 0.9s |
 | `T_FURNACE_ART_OFFLINE` | offline | 4-5 | `src/RimMandrake/Pyrelands/selftest_pyrelands_furnace_beast_art.py` | PASS 1.5s |
 | `T_VENOM_STAGING` | offline | 4-5 | `src/RimMandrake/Pyrelands/selftest_pyrelands_venom_staging.py` | PASS 4.2s |
