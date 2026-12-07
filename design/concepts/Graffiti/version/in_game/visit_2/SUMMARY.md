@@ -26,3 +26,19 @@ One pass of 28 chains, each on its own fresh quicktest map (14:38 to 15:27 PST),
 ## Not seen by any check
 
 - On the walk save's gallery, at about 38 px per cell, a crimson smear sat under each lower-row mark; on the staged gallery at 64 px no smear shows. The staged marks have no painter (no craft); the walk save's were painted by hands. Not traced.
+
+## Exit
+```
+ingame_rows: {sc_spree_wall: pass, sc_spree_variety: pass, sc_wall_closeup: pass, sc_gallery: fail, sc_beauty_pair: pass, sc_art_skill: pass, sc_own_fun: pass, sc_mockery: pass, sc_tribute_memorial: pass, sc_answer_wall: pass, sc_scrub_protection: pass, sc_sigil: pass, sc_player_orders: pass, sc_hostile_thought: pass, sc_raid_retaken: pass, sc_going_over: pass, sc_visitors: pass, sc_temperament: pass, sc_settings: pass, sc_wall_loss: pass, sc_weathered_raid_mark: pass, H1_IDEO_RELOAD: pass, sc_fight_giver: pass, sc_reread_clock: pass, sc_mood_returns_to_zero: pass, sc_exit_tag_held_pawn: pass, sc_pressure_points_read: pass, sc_visit_orders: pass, sc_marks_survive_reload: pass, sc_breach_pick_read: pass}
+strange_open: 0
+savegame: /mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GRAFFITI_0.1.0_WALK_REBUILT_20261206_104002.rws
+exit_met: false
+```
+
+Written by the Conductor on 2026-12-06 5:45 PM PST from `rows.jsonl` (the last row of each of the 30 checks): the
+visit's run ended without this block. 29 checks PASS. sc_gallery FAIL: the sealed look refused reads_at_play_zoom for
+four marks (warn_2, paste_flyer_0, paste_flyer_1, guilty_0); their redraw is
+RIMMANDRAKE_REDRAW_GRAFFITI_FOUR_MARKS_LOST_AT_PLAY_ZOOM. The owner passed reads_at_play_zoom at the Gallery by his own
+look at about 1:00 PM PST the same day, before this look; whether his pass stands over the look's refusal of the four
+marks is his call. The crimson smear under "Not seen by any check" is not traced; it is not counted as strange_open
+because no check read it.
