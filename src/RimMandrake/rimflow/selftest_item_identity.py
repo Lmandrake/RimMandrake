@@ -214,7 +214,7 @@ def t_a_waiting_mod_names_what_it_waits_for():
             bad.append("%s: still says its step (%r / %r)" % (dec, short, long_))
         if dec not in getattr(mn, "TICK_WAIT", {}):
             bad.append("%s: no row in maturation_now.TICK_WAIT (add what a mod in this decision waits for)" % dec)
-        if short in ("waiting", "", "waits: " + dec.replace("_", " ")) and dec not in getattr(mn, "TICK_WAIT", {}):
+        if short.strip() in ("", "waiting"):
             bad.append("%s: badge %r does not name the thing" % (dec, short))
     # the three of 2026-12-07, with the facts the page reads
     m, long_, short = chain("slots_full", {"Ign": {"decision": "live", "why": "x", "live": ["rm-x"]},
