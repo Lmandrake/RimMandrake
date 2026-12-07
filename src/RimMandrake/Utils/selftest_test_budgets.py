@@ -597,24 +597,28 @@ def t_tip_check_clears_its_alarm_on_green():
 
 def t_verifiers_do_not_overlap_on_shared_lock():
     """verifiers_do_not_overlap: tip_check and door_reads_refresh share one verifier.lock under RM_ROOT, so they
-    never run at the same time in rm-verifier.slice, and a stopped run exits 0."""
+    never run at the same time in rm-verifier.slice. A tip check that finds it held waits for it (bounded, then exits 0);
+    a refresh that finds it held exits 0. A holder that gives way (door_reads_refresh.give_way) hands it to the waiting
+    tip check, which runs its pass, and gets it back after. (2026-12-07 04:33-06:51 PST: the tip check was refused 41
+    times in 3 hours while refresh passes held the lock, and the pointer stood.)"""
     import fcntl
+    import threading
     import door_reads_refresh as DRR
     fresh_root()
     _, clone = tip_fixture()
     first = git(clone, "rev-parse", "HEAD")
     VP.write(first, ROOT)
-    land(clone, "good again", "waiting for verifier lock")
+    tip = land(clone, "good again", "waiting for verifier lock")
     vlock = os.path.join(ROOT, "verifier.lock")
     fd = os.open(vlock, os.O_CREAT | os.O_RDWR, 0o644)
     try:
         fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        reading, _ = run_tip(clone, [])
-        ok(reading["stopped"] == "another verifier holds the lock" and not reading["ran"],
-           "tip_check stops cleanly when verifier.lock is held: %s" % reading)
-        waits = os.path.join(ROOT, DRR.TIP_WAITS_REL)
-        ok(os.path.exists(waits), "a tip check refused the lock writes when it waited, for the refresh to yield: %s"
-           % waits)
+        with mock.patch.object(DRR, "TIP_WAIT_S", 1):
+            reading, _ = run_tip(clone, [])
+        ok(reading["stopped"] == "another verifier holds the lock" and not reading["ran"]
+           and reading.get("waited_s", 0) >= 0.9,
+           "a tip check waits its bound for a held verifier.lock, then stops cleanly: %s" % reading)
+        ok(not DRR.tip_waiting(ROOT), "a tip check that stopped waiting no longer reads as waiting")
         with mock.patch.object(P, "RM_ROOT", ROOT):
             r_ref, _ = quiet(DRR.refresh, clone, state_dir=os.path.join(ROOT, "door-reads-refresh"), fetch=False)
             ok(r_ref["stopped"] == "another verifier holds the lock" and not r_ref["ran"],
@@ -622,10 +626,35 @@ def t_verifiers_do_not_overlap_on_shared_lock():
             with mock.patch.object(DRR, "refresh", return_value=r_ref):
                 rc = DRR.main(["run", "--top", clone])
             ok(rc == 0, "door_reads_refresh exits 0 when another verifier holds the lock: rc=%d" % rc)
+        given = {}
+
+        def holder_gives_way():
+            end = time.monotonic() + 30
+            while not DRR.tip_waiting(ROOT) and time.monotonic() < end:
+                time.sleep(0.02)
+            if DRR.tip_waiting(ROOT):
+                given["s"] = DRR.give_way(fd, ROOT)     # back when the tip check is done
+
+        th = threading.Thread(target=holder_gives_way, daemon=True)
+        th.start()
+        with mock.patch.object(DRR, "TIP_WAIT_S", 30):
+            reading, _ = run_tip(clone, [])
+        th.join(30)
+        ok(not reading["stopped"] and reading["moved"] and reading["pointer"] == tip,
+           "a waiting tip check gets the lock from a holder that gives way, and moves the pointer: %s" % reading)
+        ok("s" in given, "the holder that gave way has the lock back after the tip check: %s" % given)
+        probe = os.open(vlock, os.O_RDWR)
+        try:
+            fcntl.flock(probe, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            ok(False, "the holder that gave way holds verifier.lock again")
+        except BlockingIOError:
+            pass
+        finally:
+            os.close(probe)
     finally:
         os.close(fd)
-    run_tip(clone, [])
-    ok(not os.path.exists(waits), "a tip check that takes the lock clears its wait: %s" % waits)
+    reading, _ = run_tip(clone, [])
+    ok(not reading["stopped"], "a tip check takes a free verifier.lock at once: %s" % reading)
 
 
 def t_verifier_caps_its_worker_pool():

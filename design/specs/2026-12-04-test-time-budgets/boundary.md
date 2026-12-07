@@ -109,8 +109,10 @@ A check holds a place inside a budget by its record: real catches per second of 
 - **tip_check_starts_the_pointer.** With no pointer yet, the first finished pass sets it to its tip, and every red of
   that pass is recorded as red on main (no baseline exists to call it new).
 - **verifiers_do_not_overlap_on_shared_lock.** `tip_check.py` and `door_reads_refresh.py` both take `<RM_ROOT>/verifier.lock`
-  (non-blocking) before running checks, so at most one verifier runs in `rm-verifier.slice` at a time. When held, the
-  other exits 0 cleanly with `stopped: "another verifier holds the lock"`.
+  before running checks, so at most one verifier runs in `rm-verifier.slice` at a time. A refresh that finds it held
+  exits 0 with `stopped: "another verifier holds the lock"`. A tip check that finds it held waits for it, up to
+  `door_reads_refresh.TIP_WAIT_S`; the refresh gives it the lock before its next batch (`give_way`). A tip check whose
+  wait ends unanswered exits 0 with the same `stopped`. The budget `TIP_BUDGET_S` starts when the tip check holds the lock.
 - **verifier_caps_its_worker_pool.** `publish._run_tree_checks` accepts `max_workers`, and `tip_check.py` caps both its
   fit and its check pool at `min(workers_now(), VERIFIER_MAX_WORKERS)` (3), so a verifier in `rm-verifier.slice`
   (`CPUQuota=400%`) does not spawn 6+6=12 concurrent checks and CFS-throttle `/proc/loadavg`.
@@ -212,6 +214,10 @@ A check holds a place inside a budget by its record: real catches per second of 
 
 ## Limits
 
+- **`door_reads_refresh.TIP_WAIT_S` = `TIP_BUDGET_S` (600 s)**, the longest a tip check waits for a held `verifier.lock`.
+  Danger: a refresh batch that hangs keeps the waiting tip check and its unit up until the unit's timeout kills it and
+  the unit reads failed. Ends no work: the tip check exits 0, and its next run waits again. Evidence: a refresh batch
+  takes 61 s on average (1588 s for 26 batches, 2026-12-07 05:52 to 06:19 PST); 10 times that.
 - **DOOR_BUDGET_S = 120** (the owner's number, 2026-12-04). Danger: a publish that waits. Evidence: the wide publishes of
   2026-12-04 took a median of 616 s and up to 2,008 s; the median slot wait was 94 s and the worst 1,683 s; 309 of 385
   checks never went red in 17,534 runs and used 54 hours (analysis.md §2, §3).

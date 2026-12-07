@@ -15,7 +15,9 @@ A pass is one tip: its checks are the door's own selection of the range pointer.
 A run takes what fits the budget; a pass that the budget cuts goes on at the next run on the same tip, while that tip is
 on origin/main. A check red on the tip is run again alone; red again, it is a red of main. A red that was not red on main
 before (tip check state `reds_on_main`, or the refresh's reds) is NEW: the pointer stays, and the alarm, the ticket and
-the revert offer follow. A red already red on main does not hold the pointer. With no pointer yet, the first finished
+the revert offer follow. A red already red on main does not hold the pointer.
+It shares one verifier lock with the door read refresh (rm-verifier.slice); finding it held, it waits up to
+door_reads_refresh.TIP_WAIT_S, and the refresh gives it the lock after its batch (door_reads_refresh.give_way). With no pointer yet, the first finished
 pass sets it, and its reds are recorded as red on main.
 Reading: <RM_ROOT>/tip-check/reading.json; record: <RM_ROOT>/tip-check/record.jsonl; state: <RM_ROOT>/tip-check/state.json.
 Exit: 0 a run that looked (green, cut by the budget, or red with its alarm recorded); 1 a new red whose alarm could not
@@ -168,7 +170,6 @@ def check(top, *, root=None, fetch=True, budget_s=None, say=print, alarm_fn=None
     alarm_fn = alarm_fn or alarm
     budget_s = TB.TIP_BUDGET_S if budget_s is None else budget_s
     t0 = time.monotonic()
-    deadline = t0 + budget_s
     reading = {"at": _now(), "tip": None, "pointer": VP.sha(root), "newest": None, "selected": 0, "ran": [],
                "green": [], "red_on_main": [], "new_reds": [], "unmeasured": [], "left": 0, "moved": False,
                "could_not_look": None, "stopped": None, "revert": {}, "unrecorded": []}
@@ -185,20 +186,15 @@ def check(top, *, root=None, fetch=True, budget_s=None, say=print, alarm_fn=None
         try:
             fcntl.flock(vlock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
-            reading["stopped"] = "another verifier holds the lock"
-            waits = os.path.join(root, DRR.TIP_WAITS_REL)     # the refresh yields to it after its turn
-            try:
-                with open(waits, "a"):
-                    pass
-                os.utime(waits)
-            except OSError as e:
-                reading["stopped"] += "; the wait could not be written (%s): the refresh will not yield" % e
-            say("tip_check: %s; nothing done" % reading["stopped"])
-            return reading
-        try:
-            os.remove(os.path.join(root, DRR.TIP_WAITS_REL))
-        except FileNotFoundError:   # no wait was written: nothing to clear
-            pass
+            say("tip_check: another verifier holds the lock; waiting for the refresh to give it away after its batch")
+            took, waited = DRR.wait_for_verifier(vlock, root)
+            reading["waited_s"] = round(waited, 1)
+            if not took:
+                reading["stopped"] = "another verifier holds the lock"
+                say("tip_check: %s after %.0f s of waiting; nothing done" % (reading["stopped"], waited))
+                return reading
+            say("tip_check: took the verifier lock after %.0f s of waiting" % waited)
+        deadline = time.monotonic() + budget_s     # the budget is the run's own: the wait for the lock is not in it
         state_path = os.path.join(state_dir, "state.json")
         state, _why = DRR._read_json(state_path)
         _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn)

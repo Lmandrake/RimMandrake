@@ -594,11 +594,10 @@ def t_footer_lands_pipeline_code_once():
 
 
 def t_refresh_yields_to_a_waiting_tip_check():
-    """refresh_yields_to_a_waiting_tip_check: a tip check that found the verifier lock held writes when it waited
-    (tip-check/waits_for_verifier); a refresh that has had its turn (REFRESH_TURN_S) stops after the batch it ran and
-    gives the lock back, and the next run goes on on the same tip. A wait from before the run took the lock, or a run
-    still inside its turn, does not stop it. (2026-12-07 04:33-05:00 PST: one refresh pass held the lock 1607 s while
-    the tip check was refused 10 times, and the pointer stood.)"""
+    """refresh_yields_to_a_waiting_tip_check: a tip check that starts while a refresh holds the shared verifier lock waits
+    for it; before its next batch the refresh gives it the lock, takes the lock back when the tip check is done, and
+    finishes its pass in the same run. The tip check waits one batch, not a pass. (2026-12-07 04:33-06:51 PST: refresh
+    passes held the lock 1258-1607 s each while the tip check was refused 41 times in 3 hours, and the pointer stood.)"""
     import door_reads_refresh as RR
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -608,43 +607,44 @@ def t_refresh_yields_to_a_waiting_tip_check():
         fixtures.script(seed, "lib_b.py", "B = 2\n")
         fixtures.g("commit", "-q", "-am", "both stale", cwd=seed)
         fixtures.g("push", "-q", "origin", "HEAD:main", cwd=seed)
-        waits = os.path.join(tmp, RR.TIP_WAITS_REL)
-        os.makedirs(os.path.dirname(waits), exist_ok=True)
-        with open(waits, "w") as f:
-            f.write("%f\n" % (time.time() - 3600))      # a wait from before this run: not this run's
-        with patch.object(RR, "REFRESH_TURN_S", 0):
-            old, _ = run_refresh(tmp, work, batch=1)
-        assert old["ran"] == ["t_a.py", "t_b.py"] and not old["stopped"], old
-        fixtures.script(seed, "lib_a.py", "A = 3\n")
-        fixtures.script(seed, "lib_b.py", "B = 3\n")
-        fixtures.g("commit", "-q", "-am", "both stale again", cwd=seed)
-        fixtures.g("push", "-q", "origin", "HEAD:main", cwd=seed)
+        pinned = fixtures.head_of(seed)
+        events, tip = [], {}
         real_run = RR._run
 
-        def run_then_wait(tree, checks, timeout_s, *a):
+        def a_tip_check():
+            """What tip_check.check does when it finds the lock held: wait for it, run, let it go."""
+            vlock = os.open(os.path.join(tmp, RR.VERIFIER_LOCK), os.O_CREAT | os.O_RDWR, 0o644)
+            try:
+                took, _waited = RR.wait_for_verifier(vlock, tmp, wait_s=20, poll_s=0.05)
+                tip["took"] = took
+                if took:
+                    events.append("tip check runs")
+                    time.sleep(0.3)
+                    events.append("tip check done")
+            except Exception as e:      # an older refresh has no way to wait: the tip check gets nothing
+                tip["took"], tip["error"] = False, repr(e)
+            finally:
+                os.close(vlock)
+
+        def run_and_start_a_tip_check(tree, checks, timeout_s, *a):
+            events.append("batch " + checks[0]["test"])
             out = real_run(tree, checks, timeout_s, *a)
-            with open(waits, "w") as f:
-                f.write("%f\n" % time.time())
+            if "thread" not in tip:
+                tip["thread"] = threading.Thread(target=a_tip_check, daemon=True)
+                tip["thread"].start()
+                end = time.monotonic() + 20
+                while not getattr(RR, "tip_waiting", lambda r: False)(tmp) and "took" not in tip and time.monotonic() < end:
+                    time.sleep(0.02)    # the tip check is waiting before the refresh's next batch
             return out
 
-        with patch.object(RR, "_run", run_then_wait):
-            inside, _ = run_refresh(tmp, work, batch=1)        # the default turn: the run is inside it
-        assert inside["ran"] == ["t_a.py", "t_b.py"] and not inside["stopped"], inside
-        fixtures.script(seed, "lib_a.py", "A = 4\n")
-        fixtures.script(seed, "lib_b.py", "B = 4\n")
-        fixtures.g("commit", "-q", "-am", "both stale a third time", cwd=seed)
-        fixtures.g("push", "-q", "origin", "HEAD:main", cwd=seed)
-        pinned = fixtures.head_of(seed)
-        with patch.object(RR, "_run", run_then_wait), patch.object(RR, "REFRESH_TURN_S", 0):
-            part, _ = run_refresh(tmp, work, batch=1)
-        assert part["sha"] == pinned and part["ran"] == ["t_a.py"], part
-        assert "the tip check waits" in (part["stopped"] or ""), part
-        with patch.object(RR, "refresh", return_value=part), \
-                patch.object(sys.stdout, "reconfigure", lambda **kwargs: None, create=True):
-            assert RR.main(["run", "--top", "unused"]) == 0, "a yield is not a failed unit"
-        rest, _ = run_refresh(tmp, work, batch=1)
-        assert rest["sha"] == pinned and rest["ran"] == ["t_b.py"] and not rest["stopped"], rest
-
+        with patch.object(RR, "_run", run_and_start_a_tip_check):
+            reading, _ = run_refresh(tmp, work, batch=1)
+        tip["thread"].join(30)
+        assert tip.get("took"), "the waiting tip check got nothing while the refresh ran: %s, events %s" % (tip, events)
+        assert events == ["batch t_a.py", "tip check runs", "tip check done", "batch t_b.py"], events
+        assert reading["sha"] == pinned and reading["ran"] == ["t_a.py", "t_b.py"] and not reading["stopped"], reading
+        assert reading["gave_way"] == 1, reading
+        assert not RR.tip_waiting(tmp), "no tip check waits once it is done"
 
 TESTS = (t_small_publish_passes_held_slots, t_many_tests_take_the_wide_slot, t_one_tree_machine_keeps_the_wide_slot,
          t_independent_trees_never_shared, t_small_publishes_check_in_distinct_trees,

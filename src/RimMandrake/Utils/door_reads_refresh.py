@@ -11,7 +11,9 @@ PUBLISH_LEGACY_PIPELINE_SELECTION=1 the refresh skips blind records as before.
 It takes no tree-check slot. It starts a batch of BATCH tests only while the machine's load is under its line
 (treecheck_slots.load_over: machine_load_per_core in list_dispatch.json); over the line, or with the load unreadable,
 it stops and says why, and the next run goes on. With RM_REFRESH_BOUNDED=1 (the unit runs it in rm-door-reads-refresh.slice,
-whose CPUQuota and MemoryMax bound it) the load line does not stop it.
+whose CPUQuota and MemoryMax bound it) the load line does not stop it. It shares rm-verifier.slice's one verifier lock
+with the tip check; before each batch, when a tip check waits for that lock, the run gives it the lock and goes on when
+the tip check is done (give_way), so the pointer never waits more than one batch for a refresh.
 
 A pass is one tip's todo run to its end. A run stays on the tip of an unfinished pass while that tip is still on
 origin/main, so churn on main cannot keep a pass from finishing; a finished pass moves the next run to the newest tip.
@@ -47,13 +49,14 @@ STATE = os.path.dirname(P.DOOR_REFRESH_STATE)
 # budget: read before each batch; 6 is the door's own pool (_run_tree_checks), so a batch is one pass of it
 BATCH = 6
 VERIFIER_LOCK = "verifier.lock"      # shared with tip_check.py under RM_ROOT: at most one verifier runs in rm-verifier.slice
-TIP_WAITS_REL = os.path.join("tip-check", "waits_for_verifier")    # touched by a tip check refused the lock
-YIELD_STOP = "the tip check waits for the verifier lock"
-# The refresh's turn of the lock while a tip check waits: the tip check's own budget, so each verifier holds the lock
-# for about one budget in turn. Danger: one refresh pass holds the lock while the tip check waits, and the pointer (the
-# code the tick and the dispatcher run) stands; 2026-12-07 04:33-05:00 PST one pass held it 1607 s while the tip check
-# was refused 10 times. Ends no work: the next run goes on on the same tip.
-REFRESH_TURN_S = TB.TIP_BUDGET_S
+# Held (LOCK_EX) by a tip check while it waits for the verifier lock. Between its batches the refresh reads it; while a tip
+# check holds it the refresh gives the verifier lock away, waits for the tip check to end, takes the lock back and goes
+# on in the same run (give_way). A kernel lock, so a tip check that dies stops waiting with it: no stale file.
+TIP_WAIT_LOCK_REL = os.path.join("tip-check", "wait.lock")
+# budget: danger=a refresh batch that hangs keeps a waiting tip check, and its unit, up until the unit's own timeout kills
+# budget: it and the unit reads failed; ends no work: the tip check exits 0 and its next run waits again. longest=one
+# budget: refresh batch and its setup, 61 s a batch on average (1588 s for 26 batches, 2026-12-07 05:52-06:19 PST); 10x that
+TIP_WAIT_S = TB.TIP_BUDGET_S
 # budget: danger=12 concurrent selftests (6 in tip_check + 6 in refresh, both bypassing check_slot via rm-verifier.slice)
 # budget: inside CPUQuota=400% / MemoryMax=8G throttled rm-verifier.slice 85.5% while overlapping (47.0% lifetime, 258,402 s
 # budget: throttled, 4.27M MemoryMax hits) and parked 8-14 throttled runnable tasks in /proc/loadavg, holding hand launches
@@ -119,18 +122,56 @@ def _load_stop(bounded_run=None):
     return ("the load is at or over its line: %s" % why) if over else ("the load could not be read: %s" % why)
 
 
-def _tip_waits(root, took):
-    """-> why this run yields the verifier lock now, or None. took: the wall time this run took the lock. A tip check
-    refused the lock touches TIP_WAITS_REL; a touch since `took`, once this run has had REFRESH_TURN_S, yields."""
-    path = os.path.join(root, TIP_WAITS_REL)
-    if not os.path.exists(path):        # no tip check has waited (only a tip check that holds this lock removes it)
-        return None
-    at = os.path.getmtime(path)
-    now = time.time()
-    if at < took or now - took < REFRESH_TURN_S:
-        return None
-    return "%s (%.0f s ago) and this run had its turn of %d s: it yields after its batch; the next run goes on on the " \
-        "same tip" % (YIELD_STOP, now - at, REFRESH_TURN_S)
+def tip_waiting(root):
+    """-> True while a tip check waits for the verifier lock (it holds TIP_WAIT_LOCK_REL)."""
+    try:
+        fd = os.open(os.path.join(root, TIP_WAIT_LOCK_REL), os.O_RDONLY)
+    except FileNotFoundError:           # no tip check has ever waited on this root
+        return False
+    try:
+        fcntl.flock(fd, fcntl.LOCK_SH | fcntl.LOCK_NB)
+        return False
+    except BlockingIOError:
+        return True
+    finally:
+        os.close(fd)                    # closing drops the shared lock taken to look
+
+
+def give_way(vlock, root):
+    """Give the held verifier lock `vlock` (an fd) to the waiting tip check and take it back when the tip check is done.
+    -> the seconds given. The tip check lets TIP_WAIT_LOCK_REL go once it holds the verifier lock (or gives up its wait),
+    so the refresh cannot take the lock back before the tip check has it."""
+    t = time.monotonic()
+    fcntl.flock(vlock, fcntl.LOCK_UN)
+    fd = os.open(os.path.join(root, TIP_WAIT_LOCK_REL), os.O_CREAT | os.O_RDWR, 0o644)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_SH)      # returns when the tip check holds the verifier lock or stopped waiting
+    finally:
+        os.close(fd)
+    fcntl.flock(vlock, fcntl.LOCK_EX)       # returns when the tip check is done
+    return time.monotonic() - t
+
+
+def wait_for_verifier(vlock, root, wait_s=None, poll_s=0.5):
+    """The tip check's side: hold TIP_WAIT_LOCK_REL and take the verifier lock `vlock` (an fd) when the refresh gives it
+    away after its batch. -> (took, seconds waited). wait_s: None is TIP_WAIT_S."""
+    wait_s = TIP_WAIT_S if wait_s is None else wait_s
+    t = time.monotonic()
+    path = os.path.join(root, TIP_WAIT_LOCK_REL)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    fd = os.open(path, os.O_CREAT | os.O_RDWR, 0o644)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)      # one tip check at a time (tip.lock); a refresh only looks, for an instant
+        while True:
+            try:
+                fcntl.flock(vlock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                return True, time.monotonic() - t
+            except BlockingIOError:
+                if time.monotonic() - t >= wait_s:
+                    return False, time.monotonic() - t
+                time.sleep(poll_s)          # a pause, not a limit: the refresh gives the lock away at its next batch
+    finally:
+        os.close(fd)
 
 
 def _fetch(top):
@@ -171,7 +212,7 @@ def refresh(top, *, state_dir=None, alarm=None, fetch=True, batch=BATCH, say=pri
     reading = {"at": _now(), "sha": None, "prev_sha": None, "tests": 0, "fresh_before": 0, "stale_before": 0,
                "none_before": 0, "blind": 0, "ran": [], "made_fresh": 0, "red": [], "flaky": [], "stopped": None,
                "unmeasured": [], "unrecorded": [], "could_not_look": None, "bounded": bounded_run, "newest": None, "last_pass": None,
-               "oldest_uncovered_s": None, "oldest_uncovered": None}
+               "oldest_uncovered_s": None, "oldest_uncovered": None, "gave_way": 0, "gave_way_s": 0.0}
     lock = os.open(os.path.join(state_dir, "refresh.lock"), os.O_CREAT | os.O_RDWR, 0o644)
     vlock = None
     try:
@@ -189,7 +230,6 @@ def refresh(top, *, state_dir=None, alarm=None, fetch=True, batch=BATCH, say=pri
             reading["stopped"] = "another verifier holds the lock"
             say("door_reads_refresh: another verifier holds the lock; nothing done")
             return reading
-        took = time.time()
         state_path = os.path.join(state_dir, "state.json")
         state, _why = _read_json(state_path)
         state.setdefault("since", reading["at"])
@@ -201,8 +241,14 @@ def refresh(top, *, state_dir=None, alarm=None, fetch=True, batch=BATCH, say=pri
                 reading["could_not_look"] = "git fetch failed: the oldest uncovered landing is read on the last fetch"
         else:
             root = os.path.dirname(os.path.abspath(state_dir))
-            _refresh_tree(top, reading, alarm, fetch, batch, say, state, state_path, bounded_run,
-                          yield_check=lambda: _tip_waits(root, took))
+
+            def gives_way():
+                if not tip_waiting(root):
+                    return
+                say("door_reads_refresh: a tip check waits: the verifier lock goes to it, and this run goes on after it")
+                reading["gave_way"] += 1
+                reading["gave_way_s"] = round(reading["gave_way_s"] + give_way(vlock, root), 1)
+            _refresh_tree(top, reading, alarm, fetch, batch, say, state, state_path, bounded_run, between=gives_way)
         if reading["sha"] and not reading["stopped"] and not reading["could_not_look"]:
             state.update(sha=reading["sha"], at=reading["at"], finished=True,
                          last_pass={"sha": reading["sha"], "at": reading["at"]})
@@ -211,10 +257,11 @@ def refresh(top, *, state_dir=None, alarm=None, fetch=True, batch=BATCH, say=pri
         reading["seconds"] = round(time.monotonic() - t0, 1)
         _write_json(os.path.join(state_dir, "reading.json"), reading)
         say("door_reads_refresh: %d tests at origin/main %s: %d fresh, %d stale, %d with no record, %d blind before; "
-            "ran %d, made %d fresh, %d red, %d flaky; oldest uncovered %s%s in %.0f s"
+            "ran %d, made %d fresh, %d red, %d flaky; gave the lock to a tip check %d time(s), %.0f s; oldest uncovered %s%s in %.0f s"
             % (reading["tests"], (reading["sha"] or "?")[:12], reading["fresh_before"], reading["stale_before"]
                - reading["none_before"], reading["none_before"], reading["blind"], len(reading["ran"]),
-               reading["made_fresh"], len(reading["red"]), len(reading["flaky"]),
+               reading["made_fresh"], len(reading["red"]), len(reading["flaky"]), reading["gave_way"],
+               reading["gave_way_s"],
                "%s s (%s)" % (reading["oldest_uncovered_s"], reading["oldest_uncovered"]),
                "; STOPPED: %s" % reading["stopped"] if reading["stopped"] else
                "; COULD NOT LOOK: %s" % reading["could_not_look"] if reading["could_not_look"] else "",
@@ -269,7 +316,7 @@ def _pass_tip(top, state, newest, legacy):
     return newest
 
 
-def _refresh_tree(top, reading, alarm, fetch, batch, say, state, state_path, bounded_run=None, yield_check=None):
+def _refresh_tree(top, reading, alarm, fetch, batch, say, state, state_path, bounded_run=None, between=None):
     if fetch:
         r = _fetch(top)
         if r.returncode:
@@ -331,7 +378,9 @@ def _refresh_tree(top, reading, alarm, fetch, batch, say, state, state_path, bou
             "origin/main up to %s (no earlier finished refresh)" % sha[:12]
         run_workers = min(batch, VERIFIER_MAX_WORKERS) if bounded_run else None
         for i in range(0, len(todo), batch):
-            stop = _load_stop(bounded_run) or (yield_check() if (yield_check and i) else None)
+            if between:
+                between()           # a waiting tip check takes the verifier lock between two batches
+            stop = _load_stop(bounded_run)
             if stop:
                 reading["stopped"] = stop
                 break
@@ -396,8 +445,7 @@ def main(argv=None):
     if reading["could_not_look"]:
         return 3
     if reading["stopped"] and reading["stopped"] not in ("another refresh holds the lock",
-                                                         "another verifier holds the lock") \
-            and not reading["stopped"].startswith(YIELD_STOP):
+                                                         "another verifier holds the lock"):
         return 4
     return 0
 
