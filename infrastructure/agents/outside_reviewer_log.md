@@ -3891,3 +3891,14 @@ Outcome: CLEAN
 - what: Re-audited all 40 Pyrelands XML files against `src/` and the 22-mod load set (2,935 def files) after `c0a68ef48a8`. Found 0 faults across all four checks and 0 could not look. `validate_patch.py` returned 0 errors on all 6 patch files and 32 def files. Verified `Smoke.xml` uses standalone `mandrake.rm.ignition` and `RimMandrake.Ignition.RM_IgnitionWeatherSmoke` exists in `Ignition/Source/Game/Air.cs`. Branch `outside-review/DEF_AUDIT_Pyrelands` already holds the matching audit (`read: 40 XML files; findings: 0; could not look: 0`).
 - landed: main (with this log entry); branch `outside-review/DEF_AUDIT_Pyrelands` unchanged
 - machine: nothing
+
+
+## RIMMANDRAKE_RETRY_ALARM_ITEM_CLOSE_AFTER_ITS_ALARM_READS_CLEAR   2026-12-07 04:56 PST
+- result: HANDED BACK
+- why: no outcome check on marked ticket
+- machine: MT-515497
+
+## whole_job:RIMMANDRAKE_READ_OUTSIDE_REVIEW_CODE_946327C6392F-d70d760c298f4261960d34174f77fe9a   2026-12-07 04:56 PST
+- result: HANDED BACK
+- why: faction work is refused on Work Desktop
+- machine: MT-515497
