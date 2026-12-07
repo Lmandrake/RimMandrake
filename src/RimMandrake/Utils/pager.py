@@ -375,12 +375,12 @@ def validate(cls_name, cause, reading, why, item=None, goal=None, who=None, clas
             cls_name, ", ".join(sorted(classes)))
     if who not in c["senders"]:
         return None, "class %s may be sent only by %s, not by %s" % (cls_name, " or ".join(c["senders"]), who)
-    if not CAUSE_RE.match(str(cause or "")):
+    if not CAUSE_RE.fullmatch(str(cause or "")):
         return None, "--cause must be a reading's key, lower case [a-z0-9_.:-], at most 80 (got %r)" % (cause,)
-    if not READING_RE.match(str(reading or "")):
+    if not READING_RE.fullmatch(str(reading or "")):
         return None, ("--reading must be 1 to 200 of letters, digits, spaces and _.,:;=<>%+()#- (no path, address, "
                       "URL, quote or newline: the text goes to Pushover's servers)")
-    if item is not None and not ITEM_RE.match(item):
+    if item is not None and not ITEM_RE.fullmatch(item):
         return None, "--item must be an item id (A-Z 0-9 _), got %r" % (item,)
     if len(_words(why)) < WHY_MIN_WORDS:
         return None, "--why must state the reading and why it is critical (at least %d words)" % WHY_MIN_WORDS
@@ -392,7 +392,7 @@ def validate(cls_name, cause, reading, why, item=None, goal=None, who=None, clas
         if goal not in titles:
             return None, "--goal must be the title of a goal in the top block of CONDUCTOR_GOALS.md (%s)" % (
                 "; ".join(titles) or "the top block lists none")
-        if not READING_RE.match(goal):
+        if not READING_RE.fullmatch(goal):
             return None, "the goal title holds characters a page may not carry"
     elif goal is not None:
         return None, "--goal belongs to GOAL_SHOCK only"

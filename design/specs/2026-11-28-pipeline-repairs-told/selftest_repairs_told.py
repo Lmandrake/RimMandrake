@@ -4,9 +4,14 @@
     python3 design/specs/2026-11-28-pipeline-repairs-told/selftest_repairs_told.py        exit 0 all pass, 1 a failure
 """
 import datetime as dt
+import fcntl
+import json
 import os
+from pathlib import Path
 import sys
+import tempfile
 import types
+from unittest.mock import patch
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import repairs_told as R  # noqa: E402
@@ -139,6 +144,51 @@ def t_second_waits_for_the_first_and_a_day_with_a_bundle():
     check("second_waits_for_the_first_and_a_day_with_a_bundle",
           (rc0, rc1, rc2, rc3) == (1, 1, 1, 0) and len(lines) == 1 and "2026-11-29" in lines[0]
           and "median 5" in lines[0])
+
+
+def t_state_update_excludes_overlapping_checks():
+    model = types.SimpleNamespace(read=lambda: [], replay=lambda _: types.SimpleNamespace(items={}))
+    bundles = types.SimpleNamespace(all_bundles=lambda: {})
+    figures = types.SimpleNamespace(bundle_size=None, _bundle_end=None)
+    with tempfile.TemporaryDirectory() as directory:
+        path = Path(directory) / "state.json"
+        reading_path = Path(directory) / "reading.json"
+        reading_path.write_text("{}")
+        locked_at = []
+
+        def probe(stage):
+            with open(str(path) + ".lock", "a") as competing_check:
+                try:
+                    fcntl.flock(competing_check, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except BlockingIOError:
+                    locked_at.append(stage)
+
+        read_json = R._read_json
+        replace = os.replace
+
+        def read(p):
+            if p == str(path):
+                probe("read")
+            return read_json(p)
+
+        def save(source, target):
+            probe("replace")
+            return replace(source, target)
+
+        def decide(part, items, events, reading, bundles, now, state, raise_line, **kwargs):
+            state[part] = {"held_at": NOW}
+            return 0, "fixture recorded"
+
+        with patch.dict(sys.modules, model=model, work_bundle=bundles, maturation_nonmod=figures), \
+                patch.object(R, "state_path", return_value=str(path)), \
+                patch.object(R, "reading_path", return_value=str(reading_path)), \
+                patch.object(R, "_read_json", side_effect=read), \
+                patch.object(R, "decide", side_effect=decide), \
+                patch.object(R.os, "replace", side_effect=save):
+            rc = [R.main(["repairs_told.py", part]) for part in ("first", "second")]
+        check("state_update_excludes_overlapping_checks",
+              rc == [0, 0] and locked_at == ["read", "replace"] * 2
+              and set(json.loads(path.read_text())) == {"first", "second"})
 
 
 def main():

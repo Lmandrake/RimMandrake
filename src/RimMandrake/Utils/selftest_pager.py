@@ -181,7 +181,7 @@ def t_closed_class_list():
 def t_fixed_template_text():
     fresh()
     f = Fake()
-    for r in ("see /mnt/d/ClaudeWork/x", "mail lukas@example.com", "two\nlines", 'quote "x"', "C:\\Users", "",
+    for r in ("see /mnt/d/ClaudeWork/x", "mail lukas@example.com", "two\nlines", "disk temperature = 95\n", 'quote "x"', "C:\\Users", "",
               "x" * 201, "https://evil.example/a"):
         out, _ = hw(f, reading=r)
         check(out == P.REFUSED, "a reading that could carry a path, address, URL or newline is refused: %r" % r[:30])

@@ -18,6 +18,7 @@ Exit 0 holds, 1 fails, 2 could not look. The lane runs this on Archmagi (the dis
 bundle store and the Conductor log are. Another host without the reading runs the same script there over Tailscale SSH.
 """
 import datetime as _dt
+import fcntl
 import json
 import os
 import subprocess
@@ -272,19 +273,22 @@ def main(argv):
             bundles = None
     import maturation_nonmod as MNM
     sp = state_path()
-    try:
-        state = _read_json(sp)
-    except OSError:
-        state = {}
-    except ValueError as e:
-        print("UNMEASURED: this check's state %s cannot be read: %s" % (sp, e))
-        return 2
-    rc, line = decide(part, items, events, reading, bundles, time.time(), state, raise_line,
-                      bundle_size=MNM.bundle_size, bundle_end=MNM._bundle_end)
     os.makedirs(os.path.dirname(sp), exist_ok=True)
-    with open(sp + ".tmp", "w", encoding="utf-8") as f:
-        json.dump(state, f, indent=1)
-    os.replace(sp + ".tmp", sp)
+    # Both checks share this state. Lock a separate file so replacement keeps the lock valid.
+    with open(sp + ".lock", "a", encoding="utf-8") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        try:
+            state = _read_json(sp)
+        except OSError:
+            state = {}
+        except ValueError as e:
+            print("UNMEASURED: this check's state %s cannot be read: %s" % (sp, e))
+            return 2
+        rc, line = decide(part, items, events, reading, bundles, time.time(), state, raise_line,
+                          bundle_size=MNM.bundle_size, bundle_end=MNM._bundle_end)
+        with open(sp + ".tmp", "w", encoding="utf-8") as f:
+            json.dump(state, f, indent=1)
+        os.replace(sp + ".tmp", sp)
     print(line)
     return rc
 

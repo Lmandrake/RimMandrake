@@ -279,6 +279,8 @@ def t_small_table1_writers_shadow_and_match_census():
                            ("red_dispatch", 1), ("repairs_told", 1), ("work_desktop_door", 4)):
         got, recs = _check_census(log_p, j_p, w_name)
         assert got["old"] == want_n and len(recs) == want_n, (w_name, got, len(recs))
+        if w_name == "repairs_told":
+            assert recs[0]["to"] == "Conductor", recs[0]
 
 
 def t_zero_router_gaps_across_all_measure_rules():
