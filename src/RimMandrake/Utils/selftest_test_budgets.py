@@ -1182,6 +1182,20 @@ def t_nightly_ends_a_running_mod_test_at_the_deadline():
            "the nightly ends a running mod test at its deadline: %s" % (result[1:],))
 
 
+def t_nightly_does_not_start_a_test_the_hour_cannot_hold():
+    """2026-12-06 nightly: selftest_flowworks_stock (median ~1000 s) started with 59 s of the hour left and was cut:
+    UNMEASURED, a red alarm for a test that nothing was wrong with. A test whose median is longer than what the hour
+    has left is deferred to the weekly remainder pass instead of started; a test with no record still starts."""
+    rec = rec_of({"src/RimMandrake/Utils/m_long.py": (3, 0, 1000.0), "src/RimMandrake/Utils/m_short.py": (3, 0, 5.0)})
+    long_t, short_t, new_t = (RS.REPO_ROOT / ("src/RimMandrake/Utils/%s.py" % n) for n in ("m_long", "m_short", "m_new"))
+    with mock.patch.object(RS, "_NIGHTLY", [{"deadline": time.monotonic() + 59, "rec": rec}]):
+        ok(RS._hour_too_short(long_t), "a 1000 s test with 59 s of the hour left is not started")
+        ok(not RS._hour_too_short(short_t), "a 5 s test with 59 s of the hour left is started")
+        ok(not RS._hour_too_short(new_t), "a test with no record is started (its length is not known)")
+    with mock.patch.object(RS, "_NIGHTLY", [None]):
+        ok(not RS._hour_too_short(long_t), "outside a nightly nothing is held back")
+
+
 def t_nightly_fits_one_hour():
     rec = rec_of({"d_fast.py": (3, 0, 10.0), "m_huge.py": (3, 0, 4000.0), "m_mid.py": (3, 1, 1000.0)})
     dk, mk, dl, ml = TB.nightly_plan(["d_fast.py"], ["m_huge.py", "m_mid.py"], rec, budget_s=3600)  # budget: fixture
@@ -1436,6 +1450,7 @@ def main():
              t_runner_sync_refusal_records_not_ok,
              t_a_runner_read_never_sees_head_bytes_during_sync,
              t_runner_sync_reports_overlay_write_failure, t_nightly_ends_a_running_mod_test_at_the_deadline,
+             t_nightly_does_not_start_a_test_the_hour_cannot_hold,
              t_nightly_fits_one_hour, t_left_out_goes_to_the_weekly_pass, t_weekly_service_reports_failure,
              t_weekly_reds_route_to_build_cop,
              t_record_skips_malformed_tip_line, t_nightly_catch_requires_previous_night_pass, t_record_counts_catches_not_noise,

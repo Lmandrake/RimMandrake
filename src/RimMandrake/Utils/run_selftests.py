@@ -1120,6 +1120,17 @@ def _nightly_left(queue):
           file=sys.stderr, flush=True)
 
 
+def _hour_too_short(path):
+    """True when the nightly's hour has less left than this test's median run. Starting it would only end it at the
+    hour (UNMEASURED, and a red alarm for a test that nothing was wrong with: selftest_flowworks_stock, 2026-12-06,
+    started with 59 s left). It is deferred to the weekly remainder pass instead. A test with no record starts."""
+    plan = _NIGHTLY[0]
+    if not plan or plan.get("deadline") is None or plan.get("rec") is None:
+        return False
+    median = plan["rec"].median_s(_rel(path))
+    return median is not None and plan["deadline"] - time.monotonic() < median
+
+
 def nightly_publish_alarm(root, reading, env):
     import publish
     if reading is not None:
@@ -1494,6 +1505,10 @@ def _suite(args) -> int:
             inflight, lane = set(), {}
             while queue or inflight:
                 end = (_NIGHTLY[0] or {}).get("deadline")
+                short = [t for t in queue if _hour_too_short(t)]
+                if short:
+                    _defer(short)
+                    queue = [t for t in queue if t not in short]
                 while queue and len(inflight) < workers:
                     if end is not None and time.monotonic() >= end:
                         _defer(queue)
@@ -1522,12 +1537,18 @@ def _suite(args) -> int:
             if end is not None and time.monotonic() >= end:     # the nightly's hour ended
                 _defer(pooled[i:])
                 break
+            if _hour_too_short(t):
+                _defer([t])
+                continue
             _progress(run_one(t))
     for i, t in enumerate(isolated):
         end = (_NIGHTLY[0] or {}).get("deadline")
         if end is not None and time.monotonic() >= end:         # the nightly's hour ended
             _defer(isolated[i:])
             break
+        if _hour_too_short(t):
+            _defer([t])
+            continue
         _progress(run_one(t, cap_for(t, peaks, True) if _HARNESS else 0, estimate(t, peaks)))
     wall_elapsed = time.monotonic() - wall_start
 
