@@ -2233,6 +2233,29 @@ def merge(out, paths):
     return 0
 
 
+# budget: danger=a colonist job that never ends holds the game; a wire job is span cells * 35 ticks / construction speed
+# budget: (AerialMath.WireWorkTicks: 10 cells at speed 0.5 = 700 ticks) plus the walk; 120 chunks of 30 ticks ends early on done
+WJ_WAIT_CHUNKS = 120
+
+
+def _wj_stage_workers(B, near, park):
+    """Blind cycle 1 (judge-1796606538), staging of sc_wire_jobs_live: one colonist walks to NEAR and is undrafted (it takes
+    every wire job: the nearest free colonist); the others walk to PARK drafted and stay, off the wire line. Live on Steve2
+    2026-12-06 the colonists started ~30 cells away, the link job outran the 1200-tick wait, and a bystander still at the
+    pole was knocked out by the live wires part 3 drops (the clock governor stopped the run). -> {worker, near, park} or
+    None when no colonist stood up."""
+    cols = [p["id"] for p in B.call("jawa/pawn_census").get("pawns") or [] if p.get("isColonist") and not p.get("downed")]
+    if not cols:
+        return None
+    out = {"worker": cols[0]}
+    if len(cols) > 1:
+        out["park"] = B.call("jawa/order_pawn", pawnId=",".join(cols[1:]), x=park[0], z=park[1], draft=True, waitTicks=1500,
+                             timeoutSeconds=120, unpause=True, stopOnArrival=True).get("waitEnded")
+    out["near"] = B.call("jawa/order_pawn", pawnId=cols[0], x=near[0], z=near[1], draft=True, undraftAfter=True,
+                         waitTicks=1500, timeoutSeconds=120, unpause=True, stopOnArrival=True).get("waitEnded")
+    return out
+
+
 def WJ1_link_unlink_retract_jobs(B, rows):
     """0.4.0 sc_wire_jobs_live (bars link_is_colonist_job, unlink_is_colonist_job, retract_broken_wires_job). Kind A.
     Small list, bridge held. (1) Hand-link between two poles creates a Planned wire carrying no power until a colonist
@@ -2261,6 +2284,11 @@ def WJ1_link_unlink_retract_jobs(B, rows):
         V.row(rows, "WJ1_staged", "UNMEASURED", "SITE", {"anchors": sorted(ab), "want": [p1, p2, p3]})
         return
     id1, id2, id3 = ab[p1]["id"], ab[p2]["id"], ab[p3]["id"]
+    near, park = (AX0 + 2, AZ0), (AX0 + 30, AZ0 - 6)        # 4 cells south of p1; 9+ cells from every wire of the scene
+    staged = _wj_stage_workers(B, near, park)
+    if not staged:
+        V.row(rows, "WJ1_staged", "UNMEASURED", "SITE", {"why": "no colonist stands up"})
+        return
     # 1. Planned link carries no power until a colonist finishes stringing it
     hl = B.ap("handlink:%d,%d" % (id1, id2))
     B.ticks(4)
@@ -2275,7 +2303,7 @@ def WJ1_link_unlink_retract_jobs(B, rows):
     wj = B.ap("wirejob:%d" % id1)
     done_link = False
     if wj.get("success"):
-        for _ in range(40):
+        for _ in range(WJ_WAIT_CHUNKS):
             B.ticks(30)
             st = B.ap("wirestate:%d" % id1)
             if st.get("up", 0) >= 1 and st.get("planned", 0) == 0:
@@ -2313,7 +2341,7 @@ def WJ1_link_unlink_retract_jobs(B, rows):
     wj_u = B.ap("wirejob:%d" % id1)
     done_unlink = False
     if wj_u.get("success"):
-        for _ in range(40):
+        for _ in range(WJ_WAIT_CHUNKS):
             B.ticks(30)
             st = B.ap("wirestate:%d" % id1)
             if st.get("up", 0) == 0 and st.get("unlinking", 0) == 0:
@@ -2329,6 +2357,7 @@ def WJ1_link_unlink_retract_jobs(B, rows):
     # Blind cycle 1 (judge-1796606538): the bar's far pole "out of reach" stands with its half of the cut wire lying at it;
     # retracting at p1 must clear that half too ("none of them is left on the ground"). A cut span p1-p3, then a span limit
     # under p1-p3's length, puts p3 out of reach while it stands.
+    _wj_stage_workers(B, near, park)                       # the worker off the line before live wires fall
     B.ap("link:%d,%d" % (id1, id2))
     B.ap("kill:%d" % id2)
     B.ticks(6)
@@ -2343,7 +2372,7 @@ def WJ1_link_unlink_retract_jobs(B, rows):
     rj = B.ap("retractjob:%d" % id1)
     done_retract = False
     if rj.get("success"):
-        for _ in range(40):
+        for _ in range(WJ_WAIT_CHUNKS):
             B.ticks(30)
             rst = B.ap("retractstate:%d" % id1)
             if rst.get("fallen", 1) == 0 and rst.get("cut", 1) == 0:
