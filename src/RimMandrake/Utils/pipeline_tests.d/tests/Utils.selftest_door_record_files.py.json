@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_door_record_files.py",
+  "seconds": 3
+}

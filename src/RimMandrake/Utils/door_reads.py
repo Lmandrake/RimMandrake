@@ -424,8 +424,37 @@ def relation(store, test, changed, blobs, listed=None):
     return _intersection(doc, changed, names_changed)
 
 
-def observed_input(store, test, changed, names_changed):
-    """Return the reason a recorded read intersects this delta, including reads in stale and blind records."""
+# Record files: lines that the pipeline's own programs append all day (ledger shards, the control store's snapshot and
+# acts, code review records) and the conversation records. A check's run opens them when it starts a `rimflow` child that
+# reads the checkout's whole ledger while the check asserts on fixtures of its own. Measured 2026-12-07: the 17
+# record-only commits db420133d8..94e761d455 selected 118 checks, 80 of them on one shard (RUNNER.jsonl), and a differential run
+# of the 99 record-reading pipeline tests on the records of the base and of the tip gave the same verdict for all 99. So an
+# observed read of a record file selects a check only when the check's row declares it in `inputs` (pipeline_delta reads
+# the row first). Danger: a check that truly reads live records and goes red from a record line without declaring them.
+# Where it stands: the record's own lint (ledger_lint, a tree check whose inputs name the ledger) reads each line.
+RECORD_GLOBS = (
+    "infrastructure/state/ledger/events/*.jsonl",
+    "infrastructure/state/ledger/events.jsonl",
+    "infrastructure/state/control/snapshot.json",
+    "infrastructure/state/control/acts.jsonl",
+    "infrastructure/state/code_review/*.jsonl",
+    "infrastructure/state/gemini_worker/*.jsonl",
+    "conversations/*",
+)
+
+
+def is_record(path):
+    """True when `path` is a record file (RECORD_GLOBS): observed reads of it never select a check by themselves."""
+    return any(fnmatch.fnmatchcase(path, g) for g in RECORD_GLOBS)
+
+
+def observed_input(store, test, changed, names_changed, records=False):
+    """Return the reason a recorded read intersects this delta, including reads in stale and blind records. A record
+    file in the delta is not an observed input unless records=True (the reading before 2026-12-07, kept for the equality
+    test of selftest_door_record_files.py)."""
+    if not records:
+        changed = {p for p in changed if not is_record(p)}
+        names_changed = {p for p in names_changed if not is_record(p)}
     for doc, _why in _documents(store, test):
         if doc is not None:
             answer, why = _intersection(doc, changed, names_changed)

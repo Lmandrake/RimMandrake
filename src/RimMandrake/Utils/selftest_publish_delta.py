@@ -140,6 +140,18 @@ def t_unrelated_existing_red_warns_once():
             assert error and "first reading was red" in error, (error, log)
 
 
+def t_a_record_only_commit_selects_no_incidental_reader():
+    """The promise of the page's §record files; its cases live in selftest_door_record_files.py (also a row of its own)."""
+    import selftest_door_record_files as records
+
+    records.t_a_record_only_commit_selects_no_incidental_reader()
+    records.t_a_check_that_declares_a_record_keeps_it()
+    records.t_a_record_beside_code_selects_by_the_code()
+    records.t_a_new_record_file_selects_no_lister()
+    records.t_a_change_with_no_record_selects_as_before()
+    records.t_a_record_never_changes_what_a_non_record_selects()
+
+
 def t_directory_open_does_not_read_descendants():
     from selftest_door_reads import repo, write, commit, hooked
 
@@ -706,7 +718,8 @@ def main():
         t_tree_checks_follow_their_inputs, t_historical_catches_keep_their_check,
         t_retired_name_paths_select_their_guard, t_test_declaration_guard_selected,
         t_test_declaration_selftest_selects_ticket_scope_inputs,
-        t_unrelated_existing_red_warns_once, t_directory_open_does_not_read_descendants,
+        t_unrelated_existing_red_warns_once, t_a_record_only_commit_selects_no_incidental_reader,
+        t_directory_open_does_not_read_descendants,
         t_no_pipeline_checks_need_no_wide_slot, t_wide_publish_waits_for_a_tree_check_slot,
         t_a_fixture_red_stays_off_the_alarm_ledger, t_small_publish_passes_held_slots,
         t_independent_trees_never_shared, t_door_keeps_a_timing_record, t_refresh_keeps_records_fresh,
