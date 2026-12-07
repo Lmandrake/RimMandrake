@@ -1,6 +1,6 @@
 # Off-tone mods: deep dive before the cut
 
-Owner order (card C19, click "Study first", 2026-10-10): before cutting the off-tone mods, find out what each
+The user order (card C19, click "Study first", 2026-10-10): before cutting the off-tone mods, find out what each
 gives and what depends on it. Offline study (no bridge, no game). FOUNDRY, 2026-10-10. Proposed ticket names
 pass `rimflow namecheck`; none is filed. Torment Master (`vlvop.tormentmaster.expansion`) is not installed and
 leaves the list with no study.
@@ -223,7 +223,7 @@ Until the trim lands, the two letters are unreachable on the recorded planet, bu
 rock-troll incidents are not biome-gated and can fire now (surprise 5).
 **Verdict: cut-at-biome-sitting** (Cherry Picker trim; the mod stays for its other creatures).
 Tickets: `TROLL_LINE_CULL_BY_CHERRY_PICKER`, `VAN_BEASTS_PRUNE_TROLL_PATCH_ROWS`, `UTTAQAR_REDRAW_OFF_DONOR_TEXTURE`.
-Add `TROLL_LETTERS_SILENCE_UNTIL_CULL` if the owner wants the rock-troll incidents stopped before the sitting (they
+Add `TROLL_LETTERS_SILENCE_UNTIL_CULL` if the user wants the rock-troll incidents stopped before the sitting (they
 are reachable now), or if a live check finds a bearded-troll biome on the planet.
 
 **Absorb.** The petrification hediff is already ported. Still owed, already noted in the uttaqar header: the

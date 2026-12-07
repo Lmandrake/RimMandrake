@@ -1,8 +1,8 @@
 # ALMOST_OUT mode: Codex/GPT consultation log
 
-Owner, 2026-10-24: *"start using CODEX consultations more aggressively on heavy items that will burn lots of tokens, if possible. Keep track of these attempts to see if it's actually helping."*
+The user, 2026-10-24: *"start using CODEX consultations more aggressively on heavy items that will burn lots of tokens, if possible. Keep track of these attempts to see if it's actually helping."*
 
-ALMOST_OUT is the owner's low-token mode, defined on 2026-10-24. In that mode, heavy reasoning went to Codex (GPT) first.
+ALMOST_OUT is the user's low-token mode, defined on 2026-10-24. In that mode, heavy reasoning went to Codex (GPT) first.
 
 - The log has one row per attempt.
 - **Saved Claude work** = yes / partial / no. The test is whether Claude had to redo the reasoning itself.

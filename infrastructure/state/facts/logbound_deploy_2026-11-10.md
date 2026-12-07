@@ -14,7 +14,7 @@ Item: `LOG_BOUND_DECIDE_COLD_LOAD_ALWAYS_GUILTY`; implementation: `ce04ffdae346f
 
 ## Close remains unproven
 
-The actual close with `--sha ce04ffdae346f2f6f9c825a7c162233fa4b3b4a0 --live "role=Operations max_age=2d"` refused without changing the item: Operations last launched 2026-11-06T23:51:01Z, before the fix. Operations is OFF by the owner's choice and was left OFF.
+The actual close with `--sha ce04ffdae346f2f6f9c825a7c162233fa4b3b4a0 --live "role=Operations max_age=2d"` refused without changing the item: Operations last launched 2026-11-06T23:51:01Z, before the fix. Operations is OFF by the user's choice and was left OFF.
 
 The alternate recurring collector also cannot prove the close: `rm-metronome.timer` and `rm-ops-watch.timer` are disabled/inactive. `live_line.check("unit=rm-ops-watch.timer reading=/mnt/d/ClaudeWork/rimmandrake/ops_watch/status.json max_age=15m", not_before=<implementation commit time>)` refused because the owning metronome is disabled. `status.json` mtime is 2026-11-07T02:23:24Z; its TPS health observation is 02:09:36Z and still names `log.errors_lower_bound`. This predates the LOAD/PLAY split and is not current proof. A one-off reading or `once:` promise would not establish the recurring operational behavior.
 

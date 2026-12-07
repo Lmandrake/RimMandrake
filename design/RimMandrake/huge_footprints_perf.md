@@ -1,7 +1,7 @@
 # HugeFootprints performance: current scheduler and retained measurements
 
-Owner ruling `ROT_GIANTS_DENSITY_JUDGE_TWELVE_PCT_BLOCKED`: the dense forest is intended and acceptable; handle its
-cost in code. Do not thin the roster or biome plant density. Owner answer 4 in
+The user ruling `ROT_GIANTS_DENSITY_JUDGE_TWELVE_PCT_BLOCKED`: the dense forest is intended and acceptable; handle its
+cost in code. Do not thin the roster or biome plant density. The user answer 4 in
 `hugethings_codex_2026-11-09/ANSWERS_OWNER.md` (2026-11-11) permits growing trunks to seal doors and disconnect rooms.
 The previous connectivity/root-access requirements and algorithms implementing them are deleted.
 
@@ -26,7 +26,7 @@ only its claims, and a shared cell remains solid until its last claimant is remo
 
 ### 1.3 Refresh and load
 
-Registration queues the owner. Growth/harvest/signature changes and settings generations trigger a sliced refresh;
+Registration queues the user. Growth/harvest/signature changes and settings generations trigger a sliced refresh;
 geometry, old claims, removals and additions resume across ticks. Reconcile indexes all physical blockers, drops
 duplicates and unclaimed cells, rebuilds claims from spawned plants and attempts pending placement. Runtime death
 queues bounded cleanup instead of walking and relabeling the whole map synchronously.

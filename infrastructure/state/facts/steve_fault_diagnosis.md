@@ -26,7 +26,7 @@ Terms in this file:
 - **What was turned off:** the ASUS Sonic Studio kernel audio driver `AVoluteSS3Vad` (PnP "Sonic Studio Virtual Mixer").
   The driver's registry `Start` is 4 (Disabled). The original value was 3. Nothing was uninstalled. No audio default was
   changed.
-- **Why:** the fault needs this driver (the sections below). The owner said on 2026-11-21 that SteveDesktop is otherwise
+- **Why:** the fault needs this driver (the sections below). The user said on 2026-11-21 that SteveDesktop is otherwise
   unused. So its sound is unused.
 - **The test boot was CLEAN** (19:52:06Z). The driver was off. The other nine vendor drivers were loaded. The lane's own
   `rw_game.sh up` started the game.
@@ -61,7 +61,7 @@ Terms in this file:
     2 UNMEASURED).
   - Source: `src/RimMandrake/Utils/steve_cpu_retest/regprobe.c`. RED/GREEN readings:
     `infrastructure/state/facts/stevedesktop_cpu_fault_2026-11-19/regprobe_red_green/README.md`.
-- **The register probe is the one tracker** (owner, 2026-11-23: *"We should only have whatever the most modern tracker
+- **The register probe is the one tracker** (the user, 2026-11-23: *"We should only have whatever the most modern tracker
   installed to monitor the situation, that's IT."*).
   - The monitor (`rm-steve-fault.timer`) makes the fault windows from the probe's cycles.
   - The watch (`watch2.ps1`), its heat sampler, the CPU soak and the CPU retest are retired: their tasks are gone from

@@ -74,7 +74,7 @@ tanks". Danger is qualitative, never an arms race. Static killboxes are forbidde
   - A per-def disable list in Mod Settings.
   - All of this is INFERRED from method names and strings.
 - **(b) Needed?** Two narrow parts of it are needed. The blanket rule is not.
-  1. **Battlefield capture.** Owner, 2026-08-31, `design/Jawa/trap_renaissance_spec.md` §2b, typed:
+  1. **Battlefield capture.** The user, 2026-08-31, `design/Jawa/trap_renaissance_spec.md` §2b, typed:
      *"We can steal their traps rather than setting them off... maybe also their sandbags,
      anti-tank traps, fences, etc. Yes to turrets"*, ruled **REDEPLOY, DEGRADED** by card.
      - The spec names this "the light minify — steal the unstealable, bounded".
@@ -120,7 +120,7 @@ tanks". Danger is qualitative, never an arms race. Static killboxes are forbidde
     `minifiedDef` explicitly (177 hits across 76 files, for example WreckedMachines' mobile
     machines and `RUT_ShieldGenerator`).
 
-- **(e) Owner, 2026-10-10 (retirement wave 1 card, typed): minifiability is a Salvage question.**
+- **(e) The user, 2026-10-10 (retirement wave 1 card, typed): minifiability is a Salvage question.**
   *"once we get rid of minify, there may be MANY items in the game we want to make minifiable
   ourselves as part of the Salvage action... we will have to see (see the Hauler droid as part of
   scavenging... or maybe we handle it totally differently without minification)"*
@@ -168,7 +168,7 @@ tanks". Danger is qualitative, never an arms race. Static killboxes are forbidde
   - The Armoury `About.xml` `loadAfter` (line 124).
   - ResearchRetag `About.xml` (line 48), and `RUT_ResearchTabAssign.xml` (around line 3370, a
     Conditional on `DedicatedDefenceSystems`).
-  - They should be pruned, not left (owner 2026-09-09: inaccurate material is deleted).
+  - They should be pruned, not left (the user 2026-09-09: inaccurate material is deleted).
 
 ### 1.5 Shield Generators (`neronix17.shieldgenerators`, 2540563802, no licence found)
 - **(a) What it does.** Every def is `MayRequire` Royalty; it needs VEF and Tabula Rasa. Three
@@ -305,7 +305,7 @@ tanks". Danger is qualitative, never an arms race. Static killboxes are forbidde
 | Pull items from storage onto belts (Belt Extractors) | **no**: hauling is a cost | — | — | — | — |
 | Pipe ammo into turrets (Turret Pipeline) | **no**: removes rearm cost; second flow engine | vanilla `RearmTurrets`/`CompRefuelable` stays as is | — | 0 | none |
 | Manual turret rearming as a hauling job | **yes** | **vanilla**: keep every turret of ours on `CompRefuelable` with a real item | Armoury doctrine check only | 0 | a future turret def without ammo silently deletes the cost (lint, §5 step 6) |
-| Uninstall enemy turrets, sandbags, barricades, fences and traps; reinstall **degraded** (MinifyEverything, ruled feature) | **yes** (owner 2026-08-31) | The lift pass of `salvage_lift_policy_2026-11-01.md` sets `minifiedDef`+`thingCategories` by category. C#: one comp that marks a building *captured* when it is uninstalled while not built by us, and on reinstall knocks it down a WreckedMachines grade (HP fraction + quality step) | `mandrake.rm.wreckedmachines` (the grade ladder already exists: WRECKED/KLUDGED/REFURBISHED) | M | enemy buildings need claiming first (`Designator_Uninstall` refuses non-player faction unless `alwaysUninstallable`), which matches "unseen/pacified map"; minified multi-cell turret graphics |
+| Uninstall enemy turrets, sandbags, barricades, fences and traps; reinstall **degraded** (MinifyEverything, ruled feature) | **yes** (the user 2026-08-31) | The lift pass of `salvage_lift_policy_2026-11-01.md` sets `minifiedDef`+`thingCategories` by category. C#: one comp that marks a building *captured* when it is uninstalled while not built by us, and on reinstall knocks it down a WreckedMachines grade (HP fraction + quality step) | `mandrake.rm.wreckedmachines` (the grade ladder already exists: WRECKED/KLUDGED/REFURBISHED) | M | enemy buildings need claiming first (`Designator_Uninstall` refuses non-player faction unless `alwaysUninstallable`), which matches "unseen/pacified map"; minified multi-cell turret graphics |
 | Move a short list of ship/camp fixtures (MinifyEverything) | **yes**, narrow | The `SHIP_FIXTURE` category of the lift pass: Cooler, HydroponicsBasin, CommsConsole, HiTechResearchBench, FabricationBench, ChemfuelPoweredGenerator, WoodFiredGenerator, MoisturePump, Odyssey ChemfuelTank. Per-def Mod Settings toggle. Plus an audit of our own `src/` buildings that should move | `mandrake.rm.patches` (game-generic) | S | Cooler is a wall-slot building (`canPlaceOverWall`); minifying it must not leave a hole in a hull. Test install over a wall |
 | Minify walls, doors, conduits, vents, large generators (MinifyEverything) | **no**: hull moves with the ship; leaving big kit behind is the loop | — | — | — | — |
 | Lights and benches off when nobody is there (LightsOut) | **yes**: fuel is life | small comp `RM_CompIdlePowerDown`: rare-tick room check (no awake humanlike in the room, after a delay) → implements `IThingGlower.ShouldBeLitNow` = false (vanilla `CompGlower` honours it) + `CompGlower.UpdateLit`, and sets `CompPowerTrader.PowerOutput` to standby (the vanilla `GrowthVat` idiom). Added by patch to vanilla lamps and our fixtures by **explicit def list, never name match**; a Keep-On gizmo | game-generic. Recommended: a new tiny RM mod or `mandrake.rm.luminouspigment`'s sibling; it must link `_Shared/LightLedger` so it coexists with the compositor | S–M | double-writer with Atmospheric: resolve by making the comp *only* a LightLedger modifier owner (`cap:idle` = 0) if the compositor is live; `PowerOn` must stay true or flick logic breaks |
@@ -314,7 +314,7 @@ tanks". Danger is qualitative, never an arms race. Static killboxes are forbidde
 | Drop-pod blocking, radius-40 domes, plasma cooling (Shield Generators) | **no**: deletes Empire pressure; second flow engine | — | — | — | — |
 | Portable 1×1 shield (Astroglide) | **no**: Royalty broadshield packs and wearable shields exist | — | — | — | — |
 | Ammo-free beam turrets (Dedicated Turrets) | **no**: arms race; no reload cost; licence ARR | — | — | — | — |
-| Non-lethal disable/ion turret (Dedicated's Zapper/Sludger idea) | **optional** | XML turret on vanilla `Building_TurretGun` firing our existing ion projectile/damage (`src/RimStarWars/JawaIonWeapons/Defs/DamageDefs_JawaIon.xml`, `HediffDefs_JawaIonStun.xml`), `CompRefuelable` on an ion cell item, single target, no chain | `mandrake.rsw.jawaionweapons` | S | art; balance against turret doctrine; owner must want a player turret at all |
+| Non-lethal disable/ion turret (Dedicated's Zapper/Sludger idea) | **optional** | XML turret on vanilla `Building_TurretGun` firing our existing ion projectile/damage (`src/RimStarWars/JawaIonWeapons/Defs/DamageDefs_JawaIon.xml`, `HediffDefs_JawaIonStun.xml`), `CompRefuelable` on an ion cell item, single target, no chain | `mandrake.rsw.jawaionweapons` | S | art; balance against turret doctrine; the user must want a player turret at all |
 | Wall-hung look for small fixtures (HMC) | **optional** | vanilla `Placeworker_AttachedToWall` on our own lamp/fixture defs | per owning mod | S | none: still uses the floor cell |
 | On-wall-cell facilities, wall cabins, wall coolers, replicators, free chemfuel/food (WallStuff, kyzy) | **no**: free goods, zero-footprint, heat physics | — | — | — | — |
 | Pull mortar shells out of containers (kyzy) | **no**: manning and hauling stay costs | — | — | — | — |
@@ -359,10 +359,10 @@ tanks". Danger is qualitative, never an arms race. Static killboxes are forbidde
 4. **`IDLE_LIGHTS_BUILD_POWERDOWN`** (S–M): the comp, wired through LightLedger; ships with its
    first validation script per the debug-process rule.
 5. **`BATTLEFIELD_CAPTURE_BUILD_REDEPLOY`** (M): the category minify plus the captured→degraded
-   comp in WreckedMachines. This is the largest piece and the only one with owner-ruled gameplay.
+   comp in WreckedMachines. This is the largest piece and the only one with user-ruled gameplay.
 6. **Turret ammo lint** (fold into 5): a selftest asserting every player-buildable turret in our
    tiers carries `CompRefuelable` with a real fuel item.
-7. **`ION_TURRET_BUILD_STUNNER`** (S, optional): only after the owner says yes to a player turret.
+7. **`ION_TURRET_BUILD_STUNNER`** (S, optional): only after the user says yes to a player turret.
 
 ## 6. Tickets (names pass `rimflow namecheck`; the three lift items are filed, see `salvage_lift_policy_2026-11-01.md`)
 
@@ -373,7 +373,7 @@ tanks". Danger is qualitative, never an arms race. Static killboxes are forbidde
 | `SHIP_FIXTURES_WIDEN_MINIFY` | filed | the `SHIP_FIXTURE` category + settings; audit our own `src/` buildables against the rules |
 | `IDLE_LIGHTS_BUILD_POWERDOWN` | FOUNDRY | `RM_CompIdlePowerDown` per §2; explicit def list; LightLedger link |
 | `BATTLEFIELD_CAPTURE_BUILD_REDEPLOY` | filed | trap_renaissance §2b: claim→uninstall path, degraded reinstall via the WreckedMachines grade; its category list is the shared one |
-| `ION_TURRET_BUILD_STUNNER` | BENCH (owner question first) | optional single-target ion turret in JawaIonWeapons |
+| `ION_TURRET_BUILD_STUNNER` | BENCH (the user's question first) | optional single-target ion turret in JawaIonWeapons |
 
 ## 7. GPT review disposition
 

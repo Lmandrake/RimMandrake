@@ -2,7 +2,7 @@
 
 Measured 2026-10-14 from 27 shipped buildings (Core, Odyssey, Vanilla Expanded, other mods) and 4 wall atlases.
 Full table, method and contact sheet: `design/RimMandrake/building_camera_perspective_2026-10-14.md`.
-Why it exists: the owner rejected two tall tanks drawn as side elevations — *"They should be from the same
+Why it exists: the user rejected two tall tanks drawn as side elevations — *"They should be from the same
 perspective used to look at machines and the wall."*
 
 ## The numbers to draw to
