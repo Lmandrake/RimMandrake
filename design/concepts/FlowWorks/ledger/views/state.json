@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "aec41b507f0d6a44a901368e89db31d9fe17d7bc206af9b23b6d7cc3ad0725da",
+  "body_sha256": "49396cbf2934e4812dbfe3b0c2e5b835c555dca0f658ea2dffcc9ffc28f2b47e",
   "reducer": 1,
   "shards": {
    "BACKFILL": 905362,
@@ -53,7 +53,7 @@
    "HOLDER.run-1795915597": 1023,
    "HOLDER.run-1795916658": 11214,
    "HOLDER.run-1795954221": 3372,
-   "HOLDER.run-1796630038": 1278,
+   "HOLDER.run-1796630038": 3353,
    "JUDGE.judge-1794833810": 53964,
    "JUDGE.judge-1794849236": 35843,
    "JUDGE.judge-1795134433": 11686,
@@ -1457,10 +1457,10 @@
   },
   "checkpoint": {
    "by": "HOLDER.run-1796630038",
-   "done": "visit 1 flowworks_list pass on ArchBig (FlowWorks 2ad111233c, game 1.7.5028): 14 PASS, 7 FAIL, 13 UNMEASURED harness, 2 apparatus; landed 9dc1016d42; bridge held, no scene staged",
-   "next": "Class the non-PASS rows, repair the 0.2.0 scene harness faults as one batch, then diagnose the 7 FAILs (visit_1/SUMMARY.md Progress)",
-   "ruled_out": "canal film UNMEASURED is not the mod: ProofSheetLedger was called with no argument",
-   "ts": "2026-12-07T08:37:03Z"
+   "done": "visit 1 seg 2: MOD fix 895dafde23 (swim CopyFrom); harness repairs; pass 2 on ArchBig at 271d320d4c: 47 PASS, 7 FAIL, 1 UNMEASURED (b27d0c317f)",
+   "next": "diagnose the 7 FAILs and sc_moat_walkers; plant-read the 13 repaired scenes; other tiers; walk save; exit block",
+   "ruled_out": "LIVE_SLUICE: canal film debit, not the mod (6.0 m film off); 0.2.0 UNMEASURED: refused calls",
+   "ts": "2026-12-07T10:04:54Z"
   },
   "decisions": {
    "finding:CANAL_FRONT_FIX_WRONG_END_WETS_FIRST": {
@@ -1912,7 +1912,7 @@
     "ts": "2026-11-16T07:16:23Z"
    }
   },
-  "events": 2160,
+  "events": 2166,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -8158,7 +8158,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-07T08:37:03Z",
+   "last": "2026-12-07T10:06:31Z",
    "lease": "run-1796630038",
    "released": false,
    "token": 73

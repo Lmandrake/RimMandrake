@@ -1,0 +1,100 @@
+{
+ "script": "live_sluice_panel_seal.py",
+ "started": "2026-12-07T02:13:05",
+ "plant": null,
+ "rows": [
+  {
+   "id": "SLUICE_gate_square_holds_its_body_level",
+   "status": "PASS",
+   "detail": {
+    "levels": {
+     "south": [
+      1.0,
+      1.0
+     ],
+     "gate": 1.0,
+     "north": [
+      1.5,
+      1.5
+     ],
+     "depth": [
+      4,
+      4,
+      4,
+      4,
+      4
+     ]
+    },
+    "joined": "south",
+    "water": {
+     "total": 6.0,
+     "want": 6.0,
+     "tol": 0.01,
+     "kept": true
+    },
+    "want": "the gate square > 0 and level with one side; the other side 1.5 m; no water lost or made"
+   }
+  },
+  {
+   "id": "SLUICE_gate_square_drains_with_its_side",
+   "status": "PASS",
+   "detail": {
+    "levels": {
+     "south": [
+      0.33335,
+      0.33335
+     ],
+     "gate": 0.3333,
+     "north": [
+      1.5,
+      1.5
+     ],
+     "depth": [
+      4,
+      4,
+      4,
+      4,
+      4
+     ]
+    },
+    "gateBefore": 1.0,
+    "want": "the gate square falls level with its drained side; the other 1.5 m"
+   }
+  },
+  {
+   "id": "SLUICE_lifted_levels_all_five",
+   "status": "PASS",
+   "detail": {
+    "levels": {
+     "south": [
+      0.8,
+      0.8
+     ],
+     "gate": 0.8,
+     "north": [
+      0.8,
+      0.8
+     ],
+     "depth": [
+      4,
+      4,
+      4,
+      4,
+      4
+     ]
+    },
+    "gate": "DOOR RM_Sluice lifted=True open=True",
+    "water": {
+     "total": 4.0,
+     "want": 4.0,
+     "tol": 0.01,
+     "kept": true
+    }
+   }
+  }
+ ],
+ "held": [
+  "canal film (canalFilmEnabled off; prior True)"
+ ],
+ "exit": 0
+}

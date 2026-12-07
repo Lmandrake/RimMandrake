@@ -1,0 +1,1090 @@
+{
+  "script": "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_ONE_RUN_TWO.det\\src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py",
+  "started": 1796638216.7696714,
+  "mode": "live",
+  "calls": [
+    {
+      "tool": "jawa/destroy_batch",
+      "args": {
+        "rects": "62,62,14,10",
+        "categories": "Building,Plant,Item,Filth"
+      },
+      "result": {
+        "success": true,
+        "message": "Destroyed 18 thing(s) across 140 cell(s).",
+        "cellsExamined": 140,
+        "outOfBounds": 0,
+        "destroyed": 18,
+        "pawnsSkipped": 0,
+        "undestroyableSkipped": 0,
+        "perCategory": {
+          "Filth": 1,
+          "Plant": 17
+        },
+        "samples": [
+          {
+            "x": 63,
+            "z": 62,
+            "def": "Filth_RubbleRock",
+            "category": "Filth"
+          },
+          {
+            "x": 63,
+            "z": 64,
+            "def": "Plant_Grass",
+            "category": "Plant"
+          },
+          {
+            "x": 64,
+            "z": 70,
+            "def": "Plant_Bush",
+            "category": "Plant"
+          },
+          {
+            "x": 65,
+            "z": 67,
+            "def": "Plant_Grass",
+            "category": "Plant"
+          },
+          {
+            "x": 66,
+            "z": 65,
+            "def": "Plant_PincushionCactus",
+            "category": "Plant"
+          },
+          {
+            "x": 66,
+            "z": 67,
+            "def": "Plant_Grass",
+            "category": "Plant"
+          },
+          {
+            "x": 66,
+            "z": 69,
+            "def": "Plant_Grass",
+            "category": "Plant"
+          },
+          {
+            "x": 66,
+            "z": 71,
+            "def": "Plant_Grass",
+            "category": "Plant"
+          }
+        ],
+        "readBack": {
+          "ok": true,
+          "tool": "jawa/destroy_batch",
+          "faults": [],
+          "frameOpen": 230113,
+          "frameReply": 230113,
+          "sameFrame": true,
+          "rows": 18,
+          "rowsWrong": 0,
+          "wrong": [],
+          "made": [
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12566",
+              "x": 63,
+              "z": 62,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass6348",
+              "x": 63,
+              "z": 64,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Bush5479",
+              "x": 64,
+              "z": 70,
+              "got": {
+                "def": "Plant_Bush",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass4096",
+              "x": 65,
+              "z": 67,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_PincushionCactus8731",
+              "x": 66,
+              "z": 65,
+              "got": {
+                "def": "Plant_PincushionCactus",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass5366",
+              "x": 66,
+              "z": 67,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass4252",
+              "x": 66,
+              "z": 69,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass4448",
+              "x": 66,
+              "z": 71,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass6482",
+              "x": 67,
+              "z": 63,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass5406",
+              "x": 67,
+              "z": 65,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass9123",
+              "x": 67,
+              "z": 66,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass4079",
+              "x": 68,
+              "z": 62,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Bush6886",
+              "x": 68,
+              "z": 69,
+              "got": {
+                "def": "Plant_Bush",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass9487",
+              "x": 69,
+              "z": 67,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass6729",
+              "x": 69,
+              "z": 68,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Dandelion3970",
+              "x": 70,
+              "z": 71,
+              "got": {
+                "def": "Plant_Dandelion",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Dandelion7333",
+              "x": 71,
+              "z": 68,
+              "got": {
+                "def": "Plant_Dandelion",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass3283",
+              "x": 72,
+              "z": 67,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            }
+          ],
+          "leftBlocking": 0,
+          "leftKept": 0,
+          "left": [],
+          "digest": "d2078dbd8580fe25"
+        },
+        "ticksGame": 2,
+        "operation": {
+          "OperationId": "op_8c9d0b7628cc41df9d2016cead0dc753",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 17
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2
+        }
+      }
+    },
+    {
+      "tool": "jawa/set_terrain_batch",
+      "args": {
+        "ops": "Sand:64,64,6,6;Soil:70,64,6,6"
+      },
+      "result": {
+        "success": true,
+        "message": "Applied 2/2 op(s): 64 cell(s) changed, 8 already correct.",
+        "layer": "top",
+        "opsRequested": 2,
+        "opsApplied": 2,
+        "cellsRequested": 72,
+        "cellsChanged": 64,
+        "cellsAlreadyCorrect": 8,
+        "cellsOutOfBounds": 0,
+        "cellsFailedVerify": 0,
+        "refreshed": true,
+        "cellsRefreshed": 64,
+        "errors": [],
+        "samples": [
+          {
+            "x": 64,
+            "z": 64,
+            "before": "Gravel",
+            "after": "Sand",
+            "applied": true
+          },
+          {
+            "x": 64,
+            "z": 65,
+            "before": "Gravel",
+            "after": "Sand",
+            "applied": true
+          },
+          {
+            "x": 64,
+            "z": 66,
+            "before": "Gravel",
+            "after": "Sand",
+            "applied": true
+          },
+          {
+            "x": 64,
+            "z": 67,
+            "before": "Gravel",
+            "after": "Sand",
+            "applied": true
+          },
+          {
+            "x": 64,
+            "z": 68,
+            "before": "Gravel",
+            "after": "Sand",
+            "applied": true
+          },
+          {
+            "x": 64,
+            "z": 69,
+            "before": "Gravel",
+            "after": "Sand",
+            "applied": true
+          },
+          {
+            "x": 65,
+            "z": 64,
+            "before": "Gravel",
+            "after": "Sand",
+            "applied": true
+          },
+          {
+            "x": 65,
+            "z": 65,
+            "before": "Gravel",
+            "after": "Sand",
+            "applied": true
+          }
+        ],
+        "mapSize": {
+          "x": 250,
+          "z": 250
+        },
+        "readBack": {
+          "ok": true,
+          "tool": "jawa/set_terrain_batch",
+          "faults": [],
+          "frameOpen": 230114,
+          "frameReply": 230114,
+          "sameFrame": true,
+          "rows": 72,
+          "rowsWrong": 0,
+          "wrong": [],
+          "made": [
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 64,
+              "got": {
+                "terrain": "Sand"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 65,
+              "got": {
+                "terrain": "Sand"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 66,
+              "got": {
+                "terrain": "Sand"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 67,
+              "got": {
+                "terrain": "Sand"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 68,
+              "got": {
+                "terrain": "Sand"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 69,
+              "got": {
+                "terrain": "Sand"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 65,
+              "z": 64,
+              "got": {
+                "terrain": "Sand"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 65,
+              "z": 65,
+              "got": {
+                "terrain": "Sand"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 65,
+              "z": 66,
+              "got": {
+                "terrain": "Sand"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 65,
+              "z": 67,
+              "got": {
+                "terrain": "Sand"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 65,
+              "z": 68,
+              "got": {
+                "terrain": "Sand"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 65,
+              "z": 69,
+              "got": {
+                "terrain": "Sand"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 66,
+              "z": 64,
+              "got": {
+                "terrain": "Sand"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 66,
+              "z": 65,
+              "got": {
+                "terrain": "Sand"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 66,
+              "z": 66,
+              "got": {
+                "terrain": "Sand"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 66,
+              "z": 67,
+              "got": {
+                "terrain": "Sand"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 66,
+              "z": 68,
+              "got": {
+                "terrain": "Sand"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 66,
+              "z": 69,
+              "got": {
+                "terrain": "Sand"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 67,
+              "z": 64,
+              "got": {
+                "terrain": "Sand"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 67,
+              "z": 65,
+              "got": {
+                "terrain": "Sand"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 67,
+              "z": 66,
+              "got": {
+                "terrain": "Sand"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 67,
+              "z": 67,
+              "got": {
+                "terrain": "Sand"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 67,
+              "z": 68,
+              "got": {
+                "terrain": "Sand"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 67,
+              "z": 69,
+              "got": {
+                "terrain": "Sand"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 68,
+              "z": 64,
+              "got": {
+                "terrain": "Sand"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 68,
+              "z": 65,
+              "got": {
+                "terrain": "Sand"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 68,
+              "z": 66,
+              "got": {
+                "terrain": "Sand"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 68,
+              "z": 67,
+              "got": {
+                "terrain": "Sand"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 68,
+              "z": 68,
+              "got": {
+                "terrain": "Sand"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 68,
+              "z": 69,
+              "got": {
+                "terrain": "Sand"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 69,
+              "z": 64,
+              "got": {
+                "terrain": "Sand"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 69,
+              "z": 65,
+              "got": {
+                "terrain": "Sand"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 69,
+              "z": 66,
+              "got": {
+                "terrain": "Sand"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 69,
+              "z": 67,
+              "got": {
+                "terrain": "Sand"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 69,
+              "z": 68,
+              "got": {
+                "terrain": "Sand"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 69,
+              "z": 69,
+              "got": {
+                "terrain": "Sand"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 70,
+              "z": 64,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 70,
+              "z": 65,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 70,
+              "z": 66,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 70,
+              "z": 67,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 70,
+              "z": 68,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 70,
+              "z": 69,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 71,
+              "z": 64,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 71,
+              "z": 65,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 71,
+              "z": 66,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 71,
+              "z": 67,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 71,
+              "z": 68,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 71,
+              "z": 69,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 72,
+              "z": 64,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 72,
+              "z": 65,
+              "got": {
+                "terrain": "Soil"
+              }
+            }
+          ],
+          "leftBlocking": 0,
+          "leftKept": 0,
+          "left": [],
+          "digest": "bf5139471faf353d"
+        },
+        "ticksGame": 2,
+        "operation": {
+          "OperationId": "op_ab99958dc6804ac49c1d80d55d9e6109",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 5
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2
+        }
+      }
+    },
+    {
+      "tool": "jawa/set_terrain_batch",
+      "args": {
+        "ops": "RM_Swale:66,66,2,2"
+      },
+      "result": {
+        "success": true,
+        "message": "Applied 1/1 op(s): 4 cell(s) changed, 0 already correct.",
+        "layer": "top",
+        "opsRequested": 1,
+        "opsApplied": 1,
+        "cellsRequested": 4,
+        "cellsChanged": 4,
+        "cellsAlreadyCorrect": 0,
+        "cellsOutOfBounds": 0,
+        "cellsFailedVerify": 0,
+        "refreshed": true,
+        "cellsRefreshed": 4,
+        "errors": [],
+        "samples": [
+          {
+            "x": 66,
+            "z": 66,
+            "before": "Sand",
+            "after": "RM_Swale",
+            "applied": true
+          },
+          {
+            "x": 66,
+            "z": 67,
+            "before": "Sand",
+            "after": "RM_Swale",
+            "applied": true
+          },
+          {
+            "x": 67,
+            "z": 66,
+            "before": "Sand",
+            "after": "RM_Swale",
+            "applied": true
+          },
+          {
+            "x": 67,
+            "z": 67,
+            "before": "Sand",
+            "after": "RM_Swale",
+            "applied": true
+          }
+        ],
+        "mapSize": {
+          "x": 250,
+          "z": 250
+        },
+        "readBack": {
+          "ok": true,
+          "tool": "jawa/set_terrain_batch",
+          "faults": [],
+          "frameOpen": 230115,
+          "frameReply": 230115,
+          "sameFrame": true,
+          "rows": 4,
+          "rowsWrong": 0,
+          "wrong": [],
+          "made": [
+            {
+              "op": "terrain",
+              "x": 66,
+              "z": 66,
+              "got": {
+                "terrain": "RM_Swale"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 66,
+              "z": 67,
+              "got": {
+                "terrain": "RM_Swale"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 67,
+              "z": 66,
+              "got": {
+                "terrain": "RM_Swale"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 67,
+              "z": 67,
+              "got": {
+                "terrain": "RM_Swale"
+              }
+            }
+          ],
+          "leftBlocking": 0,
+          "leftKept": 0,
+          "left": [],
+          "digest": "84d5af81715717a3"
+        },
+        "ticksGame": 2,
+        "operation": {
+          "OperationId": "op_af07179fb71c488aa1a7e1a43fba390b",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 5
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2
+        }
+      }
+    },
+    {
+      "tool": "jawa/set_roof_batch",
+      "args": {
+        "ops": "None:62,62,14,10"
+      },
+      "result": {
+        "success": true,
+        "message": "Roofed 0 cell(s) across 1 op(s).",
+        "opsRequested": 1,
+        "cellsChanged": 0,
+        "cellsFailedVerify": 0,
+        "cellsOutOfBounds": 0,
+        "perDef": {},
+        "errors": [],
+        "ticksGame": 2,
+        "operation": {
+          "OperationId": "op_ad716ed662384617bf6639c95d07d57f",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 7
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2
+        }
+      }
+    },
+    {
+      "tool": "jawa/weather_set",
+      "args": {
+        "weather": "Rain",
+        "lockWeather": true
+      },
+      "result": {
+        "success": true,
+        "before": "Clear",
+        "after": "Rain",
+        "lockInForce": true,
+        "gamePaused": true,
+        "notes": [
+          "registered a PERMANENT GameCondition_ForceWeather - this is the only durable weather control"
+        ],
+        "ticksGame": 2,
+        "operation": {
+          "OperationId": "op_3e3f50a9c3c247428d06d9d53c053009",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 8
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2
+        }
+      }
+    },
+    {
+      "tool": "jawa/static_call",
+      "args": [
+        "RimMandrake.FlowWorks.Sheet.RM_SheetProofs",
+        "ProofSheetSpill",
+        "66,66;2000;Flood"
+      ],
+      "result": {
+        "success": true,
+        "method": "System.String ProofSheetSpill(System.String)",
+        "result": "SPILL offered=2000 accepted=0",
+        "thingArgs": [],
+        "ticksGame": 2,
+        "operation": {
+          "OperationId": "op_f75efdb9ca3443c89e872e31146bc13b",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 5
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2
+        }
+      }
+    }
+  ],
+  "site": {
+    "site": "calm",
+    "save": "RM_TestSite_calm_v3",
+    "utc": "2026-12-07T10:10:16Z",
+    "problems": [],
+    "load_s": 3.3,
+    "quietMap": {
+      "profile": "quiet_site",
+      "row": "test_site_saves_load_calm",
+      "error": "UNCLEAN: modal VEF.Factions.Dialog_NewFactionSpawning: handler failed: no UI target labelled 'Do nothing' in Dialog_NewFactionSpawning"
+    },
+    "sky": {
+      "weather": [
+        {
+          "after": "Clear",
+          "ok": true
+        },
+        {
+          "after": "Clear",
+          "ok": true
+        }
+      ],
+      "extinguished": 0,
+      "strayFires": 0,
+      "verified": true,
+      "error": null
+    },
+    "check": {
+      "site": "calm",
+      "utc": "2026-12-07T10:10:22Z",
+      "problems": [],
+      "map": {
+        "tile": 112579,
+        "mapId": 0,
+        "sizeX": 250,
+        "sizeZ": 250,
+        "mapBiome": "AridShrubland",
+        "outdoorTempNow": 13.9428425
+      },
+      "foggedCells": 0,
+      "triggers": 0,
+      "danger": [],
+      "ruins": 0,
+      "hostiles": [],
+      "threatStructures": [],
+      "fires": 0,
+      "weather": {
+        "current": "Clear",
+        "rainRate": 0.0
+      },
+      "colonists": [
+        [
+          "Human475",
+          false
+        ],
+        [
+          "Human478",
+          false
+        ],
+        [
+          "Human483",
+          false
+        ]
+      ],
+      "verified": true
+    },
+    "ready_s": 6.3,
+    "verified": true
+  },
+  "scene": "scene_swale_soaks",
+  "rows": [
+    {
+      "id": "scene_swale_soaks_staging",
+      "status": "UNMEASURED",
+      "kind": "HARNESS",
+      "detail": "AssertionError('water not spilled at (66, 66): SPILL offered=2000 accepted=0')"
+    }
+  ],
+  "status": "FAIL",
+  "error": "AssertionError(\"rows not all PASS: [('scene_swale_soaks_staging', 'UNMEASURED')]\")",
+  "finished": 1796638231.6642284
+}

@@ -1,16 +1,16 @@
 {
  "LIVE_SLUICE_LIFT_DRAINS_THE_FULL_SIDE": {
-  "at": "2026-11-28T22:58:22Z",
+  "at": "2026-12-07T10:13:42Z",
   "command": "python.exe src/RimMandrake/FlowWorks/northstar/live_sluice_panel_seal.py D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sluice_lift_$(date +%Y%m%dT%H%M%S).json",
   "file": "src/RimMandrake/FlowWorks/northstar/live_sluice_panel_seal.py",
   "last": "SLUICE_lifted_levels_all_five                FAIL       {\"levels\": {\"south\": [0.33335, 0.33335], \"gate\": 0.3333, \"north\": [1.5, 1.5], \"depth\": [4, 4, 4, 4, 4]}, \"gate\": \"PLANT nolift: gate left lowered\", \"water\": {\"total\": 4.0, \"want\": 4.0, \"tol\": 0.01, \"kept\": true}}",
-  "patch": "--- a/src/RimMandrake/FlowWorks/northstar/scene_plants.py\n+++ b/src/RimMandrake/FlowWorks/northstar/scene_plants.py\n@@ -18,7 +18,7 @@\n     slime_is_water      extensions.py slime_slip slime_crossing_is_slow: the slime corridor holds water (bar\n                         slime_holds_the_crossing's red: \"a pawn walks straight through the slime canal at water speed\")\n \"\"\"\n-PLANTS = frozenset()\n+PLANTS = frozenset({\"sluice_nolift\"})\n KNOWN = (\"sluice_nolift\", \"pit_no_spikes\", \"slime_is_water\")\n \n \n",
+  "patch": "diff --git a/src/RimMandrake/FlowWorks/northstar/scene_plants.py b/src/RimMandrake/FlowWorks/northstar/scene_plants.py\nindex 3b4803a1d06..5b37575e42a 100644\n--- a/src/RimMandrake/FlowWorks/northstar/scene_plants.py\n+++ b/src/RimMandrake/FlowWorks/northstar/scene_plants.py\n@@ -24,7 +24,7 @@ Names (each check prints the plant it staged in its row detail):\n                         scene drops it (bar no_impossible_plumbing's red: liquid still moves through a hose that is not\n                         connected)\n \"\"\"\n-PLANTS = frozenset()\n+PLANTS = frozenset({\"sluice_nolift\"})\n KNOWN = (\"sluice_nolift\", \"pit_no_spikes\", \"slime_is_water\", \"dig_finds_nothing\", \"one_network_hose_laid\")\n \n \n",
   "patch_files": [
    "src/RimMandrake/FlowWorks/northstar/scene_plants.py"
   ],
-  "patch_sha": "f4e848cbb552a436",
+  "patch_sha": "3b9f1ad6f1033036",
   "rc": 1,
-  "test_blob": "2a9338328ee23de184f5f6487ae1b84bb6c61c8e"
+  "test_blob": "8d8ad7861117aa2aba185302c0fcd4f3c1639f2e"
  },
  "PY_FLOWWORKS_KERNEL_ORACLE": {
   "at": "2026-11-28T20:47:44Z",
