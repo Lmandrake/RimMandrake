@@ -45,7 +45,7 @@ ln -s /mnt/d/Luke/dev/<name> .claude/skills/<name>         # one that lives OUTS
 The active files of a skill are all its files except its history file. If its repo uses a record folder instead, the
 files in that folder are not active files.
 The active files hold the lessons, in plain words. Each lesson stays as strong as it was given. Four things leave the
-active files: narration, incident stories, dates and repeated copies. Owner, 2026-11-07: *"move evidence into pointer
+active files: narration, incident stories, dates and repeated copies. The user, 2026-11-07: *"move evidence into pointer
 history files while keeping the lessons themselves in the active files. Provenance is for git."* One convention applies
 everywhere:
 
@@ -106,7 +106,7 @@ everywhere:
 | `rimworld-load-round` | How to spend a RimWorld cold load — and how to stop needing one |
 | `rimworld-modding` | Author, patch, validate and debug RimWorld mods — XML PatchOperations, custom Defs, C#/Harmony assemblies, def inheritance that… |
 | `rimworld-quests` | Design, author, validate and debug RimWorld quests |
-| `rimworld-review-sheets` | Use before building, serving, refreshing, enacting or retiring any RimMandrake review sheet, and before showing the owner ANY… |
+| `rimworld-review-sheets` | Use before building, serving, refreshing, enacting or retiring any RimMandrake review sheet, and before showing the user ANY… |
 | `rimworld-savegame` | Reading, grepping and editing a RimWorld `.rws` savegame — plain XML plus base64/raw-DEFLATE map grids of 2-byte def shortHashes |
 | `rimworld-scenario-building` | Authoring a RimWorld scenario and the game-creation settings around it — ScenarioDefs, .rsc scenario files, ScenParts, Custom… |
 | `rimworld-scene-composition` | Make a scattered/scenic site (a ruin, a bone field, a wreck, a camp) read as ONE authored place at a glance instead of a props… |
@@ -121,7 +121,7 @@ everywhere:
 
 ## Not registered (read by path)
 
-Owner, 2026-11-19: *"most of the time I invoke things quite manually in my text when I want a skill (hence they don't need to be registered... it knows where to look already)"*.
+The user, 2026-11-19: *"most of the time I invoke things quite manually in my text when I want a skill (hence they don't need to be registered... it knows where to look already)"*.
 
 - When we made this table, nobody had invoked these skills in 30 days. So this project does not load their
   descriptions into every session. Each skill folder stays.
@@ -137,7 +137,7 @@ Owner, 2026-11-19: *"most of the time I invoke things quite manually in my text 
 | `gravship-layout` | `D:\Luke\dev\RimMandrake\skills\gravship-layout\SKILL.md` | writing, saving, loading or inspecting a gravship layout (ShipLayoutDefV2) as XML | `ln -s ../../skills/gravship-layout .claude/skills/gravship-layout` |
 | `reading-rimworld-graphics` | `D:\Luke\dev\RimMandrake\skills\reading-rimworld-graphics\SKILL.md` | finding or extracting a RimWorld texture on disk or in an AssetBundle | `ln -s ../../skills/reading-rimworld-graphics .claude/skills/reading-rimworld-graphics` |
 | `review-sheets` | `D:\Luke\dev\MandrakeWorkflows\skills\review-sheets\SKILL.md` | building an HTML sheet where a human keeps, cuts or ranks many items (this row is about the project link only: a machine-wide link in `~/.claude/skills/` loads this description in every session) | `ln -s /mnt/d/Luke/dev/MandrakeWorkflows/skills/review-sheets .claude/skills/review-sheets` |
-| `rimworld-art-evaluation` | `D:\Luke\dev\RimMandrake\skills\rimworld-art-evaluation\SKILL.md` | judging game art or a regen before it reaches the owner | `ln -s ../../skills/rimworld-art-evaluation .claude/skills/rimworld-art-evaluation` |
+| `rimworld-art-evaluation` | `D:\Luke\dev\RimMandrake\skills\rimworld-art-evaluation\SKILL.md` | judging game art or a regen before it reaches the user | `ln -s ../../skills/rimworld-art-evaluation .claude/skills/rimworld-art-evaluation` |
 | `rimworld-canon-references` | `D:\Luke\dev\RimMandrake\skills\rimworld-canon-references\SKILL.md` | grading Star Wars creature, species or droid work against the canon library | `ln -s ../../skills/rimworld-canon-references .claude/skills/rimworld-canon-references` |
 | `rimworld-content-moderation` | `D:\Luke\dev\RimMandrake\skills\rimworld-content-moderation\SKILL.md` | deciding which content from a large mod stack stays in the campaign | `ln -s ../../skills/rimworld-content-moderation .claude/skills/rimworld-content-moderation` |
 | `rimworld-crew-and-nemesis-events` | `D:\Luke\dev\RimMandrake\skills\rimworld-crew-and-nemesis-events\SKILL.md` | designing events about who joins, is taken or returns to a fixed crew | `ln -s ../../skills/rimworld-crew-and-nemesis-events .claude/skills/rimworld-crew-and-nemesis-events` |

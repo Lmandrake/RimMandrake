@@ -6,7 +6,7 @@
    oasis's heart is true shallow-water pool terrain: fishable, stockable,
    drinkable, and the truce/retribution radius applies. The machine makes the
    biome's heart, composing with the Stocked Pool kit.
-2. **Acquisition REVISED — owner, typed, verbatim:** *"They are sold but very
+2. **Acquisition REVISED — the user, typed, verbatim:** *"They are sold but very
    expensive. Same tech as moisture farming itself. You can start a colony
    with some of those. And priced accordingly."* ⇒ NOT quest-only relics:
    trader stock at a very high price, tech-tier aligned with moisture farming
@@ -24,7 +24,7 @@ option 3 ("The Machines That Weep") — the four-state restorable-vane draft in
 `design/concepts/WeepingStones/rewrite_choices.md` (old Weeping Stones page weeping stones shine options of 2026-09-24; deleted 2026-11-28) is
 SUPERSEDED by this; it is mined here only for register and flavor.
 
-> Owner ruling (typed, 2026-09-24, binding): "machines that create oases slowly when
+> the user's ruling (typed, 2026-09-24, binding): "machines that create oases slowly when
 > placed near shaded terrain near rocks. Placement is key. We should guide it with
 > green red area selections. Like placing water based generators. I know there was a
 > mod that used to grow terraforming slowly so we could base it on that. Makes
@@ -89,7 +89,7 @@ One ThingDef, three states, one comp.
   doesn't. Its only "fuel" is placement: cold shaded stone. No power net, no
   refueling job, no breakdown comp. (A machine this rare that also demands a
   power grid stops being a treasure and becomes a workshop appliance. If the
-  owner wants a running cost, the right knob is slower rings, not wattage.)
+  the user wants a running cost, the right knob is slower rings, not wattage.)
 - **Growth model — ring-by-ring terrain ladder**, driven by the comp on rare
   ticks (no MapComponent needed; progress is scribed on the comp and dies with
   the thing):
@@ -117,7 +117,7 @@ One ThingDef, three states, one comp.
 
 ## 3. Placement — the whole game
 
-The owner's sentence is the design: *near shaded terrain near rocks, guided with
+The user's sentence is the design: *near shaded terrain near rocks, guided with
 green/red area selections, like placing water-based generators.*
 
 - **Validity inputs.** Shade comes from
@@ -136,7 +136,7 @@ green/red area selections, like placing water-based generators.*
 - **Refuse vs degrade — BOTH, split at a floor, and here is why.** Pure
   refuse-to-place (watermill style) makes placement a lock-and-key puzzle with
   one answer; pure degradation lets a player plop it in open sand and get a sad
-  trickle, which betrays "placement is key." The split keeps the owner's verb:
+  trickle, which betrays "placement is key." The split keeps the user's verb:
   red means *no* (the machine will not wake in open nothing — that fiction
   belongs to the seep oases, §2b, whose engine is underground and is not this
   machine), green means *yes, and how green matters*.
@@ -171,7 +171,7 @@ Reported as found, not guessed:
   `AA_Terramorph`, a *creature* in Alpha Animals (`sarg.alphaanimals`) — not a
   terraforming mod. The shine-options doc's parenthetical "Base identified:
   Terramorph" traced to this and is a misidentification.
-- **The slow-terraforming mod the owner remembers is on disk as *Fertile Fields
+- **The slow-terraforming mod the user remembers is on disk as *Fertile Fields
   1.6*** (Rainbeau Flambe / Jamaican Castle, `jamaicancastle.RF.fertilefields`,
   `/mnt/c/Program Files (x86)/Steam/steamapps/workshop/content/294100/3225843229/`)
   — the only slow-terrain-conversion mod among the four `terraform` hits in all

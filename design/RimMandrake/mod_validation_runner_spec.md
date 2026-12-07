@@ -2,7 +2,7 @@
 
 # modcheck — scripted mod-functionality validation (pre-playtest)
 
-Owner-designed sitting 2026-09-12 (BENCH). Every ruling below is his; the card
+Owner-designed sitting 2026-09-12 (BENCH). Every ruling below is the user's; the card
 answers are recorded on this date. This is the test BEFORE the playtest: hit each
 basic functionality component of a mod once, automatically, and record it. It is
 not exhaustive and it is not the playtest.
@@ -13,7 +13,7 @@ not exhaustive and it is not the playtest.
   per mod against the shared modcheck bridge library. Driving is deterministic
   Python at bridge speed (~16 ms/call MEASURED, `bridge_latency_bench.py`); the
   LLM never drives step-by-step — it judges the captured evidence afterward.
-- **Build-up and tear-down are absolute** (owner, 2026-09-12): at lightning
+- **Build-up and tear-down are absolute** (the user, 2026-09-12): at lightning
   speed, clean build-up and tear-down control spurious interactions — pawns
   left to themselves do strange, unpredictable things. Create the state you
   wish to test thoroughly; destroy it completely when the chain ends.
@@ -32,8 +32,8 @@ not exhaustive and it is not the playtest.
   sheet per run.
 - **Failure**: auto-file a rimflow finding (screenshot attached) and CONTINUE the
   run to collect every failure.
-- **Retrofit**: retired by his card 2026-11-14 ("Retire it for the pipeline"). No
-  every-mod validation-script wave runs, and no sheet format waits for his ratification. The
+- **Retrofit**: retired by the user's card 2026-11-14 ("Retire it for the pipeline"). No
+  every-mod validation-script wave runs, and no sheet format waits for the user's ratification. The
   Maturation Pipeline (`design/specs/2026-11-13-maturation-pipeline.md`), where each bar names
   its check, replaces it.
 
@@ -48,14 +48,14 @@ improvising mid-run, the script itself must express walk-until, poll-until and
 conditional read-backs, and YAML asked to do that becomes a bad programming
 language. Runtime speed was measured identical either way.)*
 
-**A script captures the ENTIRE setup** (owner, 2026-09-12): it starts from a
+**A script captures the ENTIRE setup** (the user, 2026-09-12): it starts from a
 cleared test area and spawns everything it needs — never "show someone can fall
 in the pit" against whatever the map happens to hold, but "clear all map
 contents; spawn a person; cause them to walk over the pit; demonstrate they
 fall in". A component whose preconditions came from outside the script is a
 lint error.
 
-**Components may CHAIN** (owner, 2026-09-12): components grouped in a chain
+**Components may CHAIN** (the user, 2026-09-12): components grouped in a chain
 share one setup and run sequentially, each continuing from the previous
 component's end state — no per-component stand-up/tear-down. (Measured
 2026-09-12: per-call latency is ~16 ms, so the saving is in setup work and
@@ -118,12 +118,12 @@ def oversize_pass(t):
   write that HAS an independent read-back channel pays it, enforced at runtime
   — the ~40 silent-success bridge calls are the reason this system exists. A
   write with NO such channel is not refused but lands in evidence marked
-  **UNVERIFIED** (owner ruling 2026-09-12): a component containing one can
+  **UNVERIFIED** (the user's ruling 2026-09-12): a component containing one can
   only report **PASS(UNVERIFIED n)**, never a clean PASS.
 
 ## 1b. Build-up and tear-down are the test (owner, 2026-09-12)
 
-Owner, verbatim: *"if we really do have python using the bridge at lightning
+The user, verbatim: *"if we really do have python using the bridge at lightning
 speed clean build up and tear down is absolutely crucial to control spurious
 interactions. Pawns left to themselves do all sorts of strange unpredictable
 things. We must create the state we wish to test thoroughly."*
@@ -161,7 +161,7 @@ MEASURED at 593 mods, `bridge_latency_bench.py`, 2026-09-12); it captures an
 evidence bundle — raw read-backs + screenshots per component — and one model
 pass at the end judges outcomes against each component's stated expectation.
 
-**Two run modes** (owner addendum, 2026-09-12):
+**Two run modes** (the user addendum, 2026-09-12):
 
 - **Smoke mode** (the default): a full checkout of a mod simply to re-smoke-test
   it after a change. Checkpoints are NO-OPS; the run is as fast as the bridge
@@ -180,7 +180,7 @@ Per session: capture current ModsConfig (the existing `modlist_swap.py`
 discipline), swap to MINIMAL + the mods under test, restart to a quicktest map
 (~90 s), take the bridge lock (`rimflow bridge take`), run each mod's components
 in order, release, restore the FULL list. Multiple mods batch into one swap
-session. FOUNDRY owns runs; never during an owner session; one bridge driver.
+session. FOUNDRY owns runs; never during the user session; one bridge driver.
 
 Per component: execute steps; read back after every write; screenshot at the
 declared moment (bridge screenshot; `system_screenshot.py` is the fallback when
@@ -206,7 +206,7 @@ content hash of the mod's files at run time.
 - `modcheck declare <mod> minor --why "<one line>"` (a ledger note) re-greens it
   at the new hash. Anything not declared minor is major.
 - **A minor declaration is only valid for a trivial change without gameplay
-  effect** (owner, 2026-09-12): text/description strings, or a very slight
+  effect** (the user, 2026-09-12): text/description strings, or a very slight
   parameter adjustment. The declare command prints the mod's diff `--stat` at
   declare time and records it with the note, so the claim is checkable against
   what actually changed — a C#, patch, or def-structure change declared minor
@@ -220,6 +220,6 @@ content hash of the mod's files at run time.
 2. `MOD_VALIDATION_PIT_PILOT_1` — the pit mod end-to-end: validation.py written from
    its settings toggles + beyond-toggle components (falls-in, climb-out vs not,
    and the rest of its defined functionality), run green (ran GREEN 3/3
-   live 2026-09-12; the format ratification it was to end in was retired by his card 2026-11-14).
-3. `MOD_VALIDATION_RETROFIT_1` — retired by his card 2026-11-14 ("Retire it for the
+   live 2026-09-12; the format ratification it was to end in was retired by the user's card 2026-11-14).
+3. `MOD_VALIDATION_RETROFIT_1` — retired by the user's card 2026-11-14 ("Retire it for the
    pipeline"), superseded by `RIMMANDRAKE_DESIGN_MATURATION_PIPELINE_WHOLE_MOD_IS_THE_UNIT`.

@@ -1,6 +1,6 @@
 # Watcher creatures — the full pitch (WATCHER_CREATURES_MOD_1)
 
-Status: the shape is RULED (owner, question cards 2026-10-08); no question is open. The kit carries
+Status: the shape is RULED (the user, question cards 2026-10-08); no question is open. The kit carries
 the full optional cue set (§1.3), the death rules and the alarm ripple (§1.6).
 No roster is edited by this item: each member is admitted or cut at its own biome's sitting.
 
@@ -11,11 +11,11 @@ answer, and a per-biome member list in which every member names **one medium**. 
 together two earlier docs, which stay as provenance:
 
 - `design/RimMandrake/watchers_mod_pitch_2026-09-30.md`: the first pitch (29 rows). Its Q1–Q3
-  were ruled 2026-09-30 and its Q9 was answered by the owner typing.
+  were ruled 2026-09-30 and its Q9 was answered by the user typing.
 - `design/RimMandrake/watcher_creatures_kit_design_2026-10-02.md`: the kit design and the piinnok.
   Its Q1–Q4 were ruled 2026-10-03.
 
-**The owner's 2026-10-08 rulings (question card, typed):**
+**The user's 2026-10-08 rulings (question card, typed):**
 
 - **Scope:** *"All biomes. It's a new fixture."* Every shipping biome gets a watcher, the Rust
   Cathedral included (its member is a machine, §3.2 and §5).
@@ -25,7 +25,7 @@ together two earlier docs, which stay as provenance:
 - **Cues:** *"Full set."* The optional non-body flinch cues are built once on the extension, per
   member, each behind its own Mod Settings toggle (§1.3).
 
-**The owner's second 2026-10-08 card (typed):**
+**The user's second 2026-10-08 card (typed):**
 
 - **Rust Cathedral:** *"Making a watcher here that looked like a little stalk that rose up like a
   camera and just watched and rotated to watch, then always pulled away when approached would be
@@ -35,7 +35,7 @@ together two earlier docs, which stay as provenance:
 - **Contagion:** *"Of course it can get another creature. Just make one."* The Contagion's member
   is a new creature, the Unblinking (§3.2). The sheet's ban 3 does not bar it.
 
-**The owner's death card, 2026-10-08 (typed):** *"Watchers can't be flushed. They just won't. Many
+**The user's death card, 2026-10-08 (typed):** *"Watchers can't be flushed. They just won't. Many
 damage types will take them out like fire explosions acid l, mostly aoe. Should take almost no
 damage to destroy them. Remains are of highly dubious value and kind of sad. But they could easily
 become Star Wars cuisine ingredients."* And, by the same card, **the alarm ripple: yes, bounded** (a
@@ -46,7 +46,7 @@ cannot loop, its own Mod Settings toggle). Built: §1.6.
 
 1. **The kit is built** (`src/RimMandrake/Watchers`; first build `0d480998d`). It has not been run
    in game. A member's medium is a **list of `TerrainDef`s** (`RM_WatcherExtension.mediumTerrains`).
-2. **The one-home law** (owner, 2026-09-21) rules out a shared Shiro in the Miasma. Shiro is canon,
+2. **The one-home law** (the user, 2026-09-21) rules out a shared Shiro in the Miasma. Shiro is canon,
    lives in two of our biomes, and needs no kit at all (§3, note S).
 3. **Four biomes ship under different names:** Arid Shrubland → `RM_LeaningScrub`,
    Desert → `RM_LongShade`, Poison Forest → `RM_Cauldron`, Scarlands → `RM_Warscar`. Propane
@@ -171,7 +171,7 @@ and a little sad. The piinnok's is the **clouded piinnok lens** (RawBad animal
 product, 0.03 nutrition, rots in 2 days). The piinnok's remains carry its biosilica: `remainsCarries` spawns 3 `RM_Biosilica` (PROVISIONAL, `MayRequire` `mandrake.rm.biomes`) beside the remains, because the corpse is gone and cannot be butchered. Star Wars cuisine use of remains belongs to the RSW tier later and is not built.
 
 **Orphan and duplicate signs:** a sign checks itself every rare tick and removes itself unless its
-owner is alive, spawned, in a watch job, and that job holds this very sign
+the user is alive, spawned, in a watch job, and that job holds this very sign
 (`RM_WatcherKernel.SignValid`). That repairs a sign left by a load, a death, or a doubled spawn.
 
 **The alarm ripple** (`RM_WatcherAlarm`, decisions `RM_WatcherKernel.AlarmPick` / `AlarmLive` /
@@ -207,7 +207,7 @@ needs new C#, and nothing in vanilla or our source does it.** I re-read this on 
   For a watcher that is a trap rather than a feature (§1.4).
 - A creature **cannot** look different on sand vs gravel vs ice without new C# (a custom render
   node + worker).
-- ⇒ **The owner's binding of one medium per creature is the right call.** Every member below names
+- ⇒ **The user's binding of one medium per creature is the right call.** Every member below names
   exactly one terrain and ships one peek pose and one moving pose. **No per-terrain art is owed
   for any member.**
 
@@ -252,7 +252,7 @@ roster. Each member is added at its biome's own sitting.
 | Abyss | **skeyr** | NEW | `RM_EtchHollow` | light | a fog-crevice sitter whose pale throat-pouch is all that shows; it ducks from carried light | `RM_EtchHollow` is the Abyss's own terrain (the Etchcap grows only there). Existing alternative: **`RM_Durrgak`**, "works the black glass … with a patient, shy care". But it is a mobile sorter, and a watcher would lose that behaviour. |
 | Cauldron (poison forest) | **ulvoss** | NEW | `RM_CauldronSoil` | gas (tox) | a vent-crust sitter peering from chemical-vent holes, its vent hole drawn into its peek art | chem-resistant hide |
 | Blue Desert | **kuvvel** | NEW | `Ice` | buried (`RM_MurrekBuried`) | a drift-sitter with one eyestalk above the ice-sand | Goes under for a buried murrek nearby: the murrek hides with its own hediff, which the sand-swim geophone cannot see, so this is the `buried` cue. |
-| Contagion | **Unblinking** | NEW | `GU_AlienSandFine` (donor terrain, `MayRequire`) | light | an eye the goo budded and never finished: a lidded globe on a stub of red tissue in the wet sand, which sinks into the goo when light comes | The owner lifted ban 3 for it (2026-10-08). The light cue keeps it inside ban 2 (no UV-immune native): it goes under before a Burn, as the ocular jellies sink. On death it leaves a dried tissue remnant that is not food (ban 4). |
+| Contagion | **Unblinking** | NEW | `GU_AlienSandFine` (donor terrain, `MayRequire`) | light | an eye the goo budded and never finished: a lidded globe on a stub of red tissue in the wet sand, which sinks into the goo when light comes | The user lifted ban 3 for it (2026-10-08). The light cue keeps it inside ban 2 (no UV-immune native): it goes under before a Burn, as the ocular jellies sink. On death it leaves a dried tissue remnant that is not food (ban 4). |
 | Cracked Lands (`RM_FloodedCanyon`) | **tarruq** `RM_Tarruq` | E | `Soil` (the clay pan) | — | "goes silent and climbs when the cracks begin to fill", the biome's second warning | "Crack" is not a terrain, so the clay is the binding. The kit adds the visible half of its hush. **Survival outranks the watch:** at its sitting it owes a gate that ends the watch job and refuses a new one while `RM_MapComponent_CanyonFlood.TarruqSilenced` holds, so a watch never pins it on a filling crack. Today only the silence is built (`RM_TarruqHushPatch`); the climb is not. |
 | Fever Wood | **phennu** | NEW | `SoilRich` | — | a soft six-eyed thing; only the eye-ring shows | Lives on the root floor; the knot-hole it peeks from is drawn into its peek art. |
 | Forge | **zhaskel** | NEW | `CooledLava` | — | an ember-dark plated sitter in cooled-crust fissures | never in lava (ban 1). `CooledLava` is in the biome's own def. |
@@ -286,7 +286,7 @@ roster. Each member is added at its biome's own sitting.
   (probes: `korrum` 62 files; `dewback` 10 results).
 - **8 members carry an optional cue** (§1.3): ennuk, skeyr, ulvoss, kuvvel, Unblinking, pralq,
   ttekku, hveshk. The piinnok carries the geophone.
-- **3 existing alternatives** for the owner to weigh at their sittings: the durrgak, the grellik
+- **3 existing alternatives** for the user to weigh at their sittings: the durrgak, the grellik
   and the ivvol.
 - Not counted:
   - The Fall Line: a region with no roster.
@@ -305,7 +305,7 @@ not a member. Three reasons:
 ### 3.3 Wave plan
 
 Members go in **biome by biome at each sitting**, never as a sweep. That follows the first
-pitch's Q10(a), and it is how the owner wants rosters handled. Each sitting admits or cuts its
+pitch's Q10(a), and it is how the user wants rosters handled. Each sitting admits or cuts its
 row, re-checks its bans, sets its cue numbers, and names the sign family:
 
 - **dimple:** sand
@@ -332,7 +332,7 @@ and the Verse-free `RM_WatcherStalkKernel` (fuzz family `stalk`). Art is vanilla
 
 ### 5.1 What the owner asked
 
-Owner, 2026-10-08, typed on a question card: *"Making a watcher here that looked like a little
+The user, 2026-10-08, typed on a question card: *"Making a watcher here that looked like a little
 stalk that rose up like a camera and just watched and rotated to watch, then always pulled away
 when approached would be hilarious and very Star Wars. How possible is it to make an animation
 like that of an extending camera stalk, retracting stalk, and player tracking behavior?"*
@@ -343,7 +343,7 @@ cycle** (§1.1). (1) and (2) are new rendering work.
 
 **Short answer: possible in RimWorld 1.6 without new art tricks. The extend and retract use the
 engine's own keyframe animation system. The head turns in eight 45-degree steps, eased toward its
-target, using a small amount of code. Owner ruling 2026-10-08: eight span, named literally "Watcher",
+target, using a small amount of code. The user's ruling 2026-10-08: eight span, named literally "Watcher",
 Rust Cathedral only, very shy.**
 
 ### 5.2 What the engine can do (RimSage, decompiled 1.6, read 2026-10-08)
@@ -377,11 +377,11 @@ Rust Cathedral only, very shy.**
 
 | piece | path | what it lends |
 |---|---|---|
-| The whole kit: watch, flinch, hide, sign, death, alarm ripple, medium lock, cues | `src/RimMandrake/Watchers` | the behaviour. The owner's "always pulled away when approached" is the kit's flinch, unchanged |
+| The whole kit: watch, flinch, hide, sign, death, alarm ripple, medium lock, cues | `src/RimMandrake/Watchers` | the behaviour. The user's "always pulled away when approached" is the kit's flinch, unchanged |
 | A custom animal body worker that picks a graphic state per draw | `src/RimMandrake/TheForge/Source/RM_PawnRenderNodeWorker_DormantBody.cs` + `TheForge/Defs/PawnRenderTreeDefs/RM_DormantAnimalBody.xml` | the pattern for choosing a head picture by look direction (the eight-step pan), and a working custom `PawnRenderTreeDef` in our tree |
 | A Harmony postfix that swaps an animal into its alternate graphic slot | `src/RimMandrake/CreatureBehaviors/Source/RM_SandBuriedGraphic.cs` | not needed here; listed so nobody rebuilds it |
 | The living bolt: a mechanoid-fleshed wild creature with its **own whole think tree** | `src/RimMandrake/RustCathedral/Defs/ThingDefs_Races/RM_LivingBolt.xml`, `RustCathedral/Defs/ThinkTreeDefs/RM_ThinkTree_LivingBolt.xml` | the def shape for a machine creature. **Important:** a mechanoid-fleshed race is never an Animal, so the kit's `Animal_PreWander` splice never reaches it. The Watcher needs its own small tree listing `RM_JobGiver_Watch` and `RM_JobGiver_WanderInMedium`, as the bolt has its own. No kit C# changes for that |
-| The bolts' attitude freeze | `RM_ThinkNode_ConditionalAttitudeBand` (same tree) | optional: the Watchers could freeze with the bolts when the place's mood drops. Data only. Not proposed unless the owner wants it |
+| The bolts' attitude freeze | `RM_ThinkNode_ConditionalAttitudeBand` (same tree) | optional: the Watchers could freeze with the bolts when the place's mood drops. Data only. Not proposed unless the user wants it |
 | The piinnok's tracking | `RM_JobDriver_Watch.cs` l.152–154 | four-step `FaceCell`. The Watcher does not use it; its head is driven by the tracked angle (5.6) |
 
 **First in this repo:** a keyframe `AnimationDef` (`Watchers/Defs/AnimationDefs/RM_Watcher_Animations.xml`) and a render
@@ -428,7 +428,7 @@ Rise and retract: a keyframe `AnimationDef` (*rise*, held with `LoopMode.Clamp`;
 with `LoopMode.End`), with the stalk's pivot at its foot. Two Mod Settings toggles (stalk
 animation; smooth tracking); the plain still pose is the all-off state.
 
-**Head turn: eight-step pan** (owner ruling 2026-10-08, "Eight span is good"). A head picture per
+**Head turn: eight-step pan** (the user's ruling 2026-10-08, "Eight span is good"). A head picture per
 45 degrees, picked from a tracked angle. The angle eases toward its target a few degrees per tick,
 with the turret's idle sweep when nobody is near. New code: the retract-before-hide change, an
 `AnimationDef` hook on `RM_WatcherExtension`, a head worker (the Forge `DormantBody` pattern) and a
@@ -456,7 +456,7 @@ Rust Cathedral's own sitting, like every member.
 
 ### 5.7 Shyness (owed design parameter; numbers PROVISIONAL)
 
-Owner, 2026-10-08, typed: *"it should be very shy when approached."* The Watcher is the shyest
+The user, 2026-10-08, typed: *"it should be very shy when approached."* The Watcher is the shyest
 member of the kit: it notices from far off, drops fast, and stays down a long time.
 
 | parameter | direction | provisional value |

@@ -4,12 +4,12 @@
 
 status: **DESIGN, nothing built.** Design pass 2026-10-04 (FOUNDRY), item `MESSYCONDUIT_STYLE_PER_BUILD_DESIGN_1`.
 
-Owner brief, 2026-10-04 (typed): *"I'm starting to feel that the configuration setting approach for artstyle is getting
+The user brief, 2026-10-04 (typed): *"I'm starting to feel that the configuration setting approach for artstyle is getting
 in the way. I think we should just build different art renderings of these buildings as options when you build them. A
 single build menu should allow the player to select between these four art styles for the poles, hose reels, hoses, and
 cables somehow. We need to think carefully how the user would select the art style for a particular conduit run.
 Obviously a single connected run of conduit no matter how large would be a single art style. Please do a design pass
-now on how we can get this done."* He also asked for a hose reel that looks different when its hose is laid out, with
+now on how we can get this done."* The user also asked for a hose reel that looks different when its hose is laid out, with
 the hose running into the reel.
 
 The four styles are **Scrapper** (rough, hacked-together, crude), **Industrial** (thick black cable, tough steel),
@@ -116,7 +116,7 @@ so every pole on every map always looks the same.
 > part of it.
 
 This is "a single connected run of conduit no matter how large", with the overhead line counted in because the
-owner's styles describe the poles and the hanging cable together with the ground cable. It is *not* the vanilla power
+the user's styles describe the poles and the hanging cable together with the ground cable. It is *not* the vanilla power
 net. A power net runs through batteries and machines, and two runs joined only through a battery are two runs.
 
 ### 2.3 How a style is recorded, and the rules (recommended set)
@@ -128,7 +128,7 @@ the conduit grid is the truth and the run is worked out from it.
 |---|---|
 | A new conduit cell, pole or bracket with no neighbouring run | It takes the style picked on the build button |
 | A new piece touching **one** run | It adopts that run's style, whatever the button says. The placement cursor shows "joins Industrial run", so nothing is a surprise |
-| A new piece bridging **two runs of different styles** | Owner question 2. Recommended: the older run's style wins, and the other run is repainted to match, with a message naming both styles |
+| A new piece bridging **two runs of different styles** | The user question 2. Recommended: the older run's style wins, and the other run is repainted to match, with a message naming both styles |
 | A run split by deconstruction, a fire or an explosion | Each half keeps the style it already has. Every cell carries the style, so nothing needs to be decided |
 | Restyling a run that already exists | A free "Restyle" gizmo on any selected conduit, switch, pole, bracket or floor lamp. Since 0.1.1 it asks first how far to reach (this item, all connected, all on map), then which look (section 2.5). It changes art only, never cost or function |
 | An overhead span | It draws in its run's style. Since 0.1.1 a pole can be restyled alone (section 2.5), so the two ends of a span can differ: the span then draws the look of the end whose run has more conduit cells, a tie going to the older end (`ConduitStyles.SpanLook`) |
@@ -145,14 +145,14 @@ with itself. Repainting writes the style field on every member of the run, then 
 
 ### 2.5 Three reaches and mixed-look runs (Design Version 0.1.1)
 
-The owner, at his walk of 2026-11-22: *"I think we may want a single option (perhaps a right click menu on the style
+The user, at the user's walk of 2026-11-22: *"I think we may want a single option (perhaps a right click menu on the style
 button) that select between "this item" vs "all connected" vs "all on map.""* By card (2026-11-22, "All three, now")
-he accepted that "this item" ends the rule that a run always settles to one look.
+the user accepted that "this item" ends the rule that a run always settles to one look.
 
 **The button.** The "Restyle" gizmo opens a float menu of three reaches. Each reach names how many pieces it will
 repaint. Picking a reach opens the menu of looks (on a run member: the four looks and the Modern colour choices; on a
 floor lamp: the four looks and "Match its cable run"). RimWorld's float menu has no sub-menus, and a right-click mode
-on the gizmo would be state the player cannot see, which is the kind of surprise he met. So the reach is asked every
+on the gizmo would be state the player cannot see, which is the kind of surprise the user met. So the reach is asked every
 time, first, with its piece count beside it.
 
 | Reach | On a run member | On a floor lamp |
@@ -249,7 +249,7 @@ already draws a stand-in from another style.
 
 **Owed: about 41 PNGs.** That is 3 live ends, 1 dark strip, 6 switch frames, 3 clamps, 7 reels (3 stored and 4
 laid), 6 hose strands and 15 hose pieces. Per-style overhead span wires are optional, because the fallbacks are the
-cables the owner described. Before queuing any of it, search the artpipe state (`artpipe_state.py find`) for finished
+cables the user described. Before queuing any of it, search the artpipe state (`artpipe_state.py find`) for finished
 art.
 
 **The laid-out reel.** Draw it as two layers. The base graphic is the reel's empty drum with its hose inlet, which is

@@ -1,7 +1,7 @@
 # The TPS record — TPS is measured all the time
 
 Items: `BRIDGE_TPS_REGULAR_REPORT_1` (first build), `BRIDGE_TPS_CAPTURE_FIXES_1` (rebuild after the Opus
-and GPT reviews). Owner, 2026-10-10: he regularly sees very slow (and fast) TPS, and agents asked to
+and GPT reviews). The user, 2026-10-10: the user regularly sees very slow (and fast) TPS, and agents asked to
 investigate later say they cannot reproduce it. So TPS is a standing measurement, not an investigation,
 and the record must answer **"was it slow at 3 pm yesterday, and why"**.
 
@@ -20,7 +20,7 @@ python3 src/RimMandrake/Utils/tps_record.py --session 3f2a --at ...             
 python3 src/RimMandrake/Utils/tps_record.py                                        # verdict over the last 5 min
 ```
 
-Times you type are read in `--tz` (default `America/Los_Angeles`, his zone; `TPS_TZ` overrides) unless
+Times you type are read in `--tz` (default `America/Los_Angeles`, the user's zone; `TPS_TZ` overrides) unless
 they carry a zone; the record is UTC and the timeline prints local time. It runs from WSL and reads the
 files directly, so it needs no bridge and works with the game down.
 
@@ -194,7 +194,7 @@ configurations on the full list (sampler off / sampler without attribution / ful
 
 ⚠️ **"Why" is a lead, not a verdict.** A stage's time is elapsed residence in that scope: CPU, scheduler
 deprivation, GC suspension and blocking I/O all count. The reading table's "simulation-bound" /
-"frame-bound" lines are hypotheses to check, and `session_<id>.json`'s `patchChains` (owner, kind,
+"frame-bound" lines are hypotheses to check, and `session_<id>.json`'s `patchChains` (the user, kind,
 priority and patch method on each measured target) are candidate evidence, not a culprit list.
 ⛔ Per-method, per-pawn and per-mod instrumentation stays out of the always-on path (ruled SKIP).
 

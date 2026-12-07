@@ -32,7 +32,7 @@ This table is not complete. On 2026-11-23 the root also held `GUIDING_PRINCIPLES
   string. So a `git mv` does **not** update the symlinks.
 - If someone moves `skills/`, the links break with **no error at all**. Then the harness silently stops offering those
   skills.
-- A move of `skills/` needs the owner's word, or the Conductor's act with its ledger note (`design/RimMandrake/delegation_policy.md`
+- A move of `skills/` needs the user's word, or the Conductor's act with its ledger note (`design/RimMandrake/delegation_policy.md`
   §2). If it goes ahead, land the `git mv` and an `ln -sfn` for each entry in
   one commit.
 
@@ -99,7 +99,7 @@ material we did not write (→ `research/`), **anything a machine generates**.
 | `design/Jawa/concept.md`, `build_plan.md` | The campaign premise, and the build order above everything else. |
 | `design/Jawa/worldbuilding/` | The world, ship, xenotype, factions, biomes, droids, water and physics doctrine. |
 | `design/Jawa/worldbuilding/data/` | Hand-kept data that backs those specs (`mech_inventory.json`). |
-| `design/Jawa/worldbuilding/review/` | HTML registers rendered for owner review: biomes, species, mechs, anomalies. |
+| `design/Jawa/worldbuilding/review/` | HTML registers rendered for the user review: biomes, species, mechs, anomalies. |
 | `design/Jawa/worldbuilding/ship_build/` | The deck plan as machine-readable tiles, and exported layouts. |
 | `design/Jawa/mods/` | Adoption, bans, cherry-pick lists, the armoury keeplist, mod config rulings. |
 | `design/Jawa/art/` | Art briefs, the graphics-overhaul protocol, the salvage palette, scan and filter scripts. |
@@ -124,7 +124,7 @@ material we did not write (→ `research/`), **anything a machine generates**.
 | `src/RimMandrake/RimDefDump/` | The def-dump mod that produces `observed/**/dumps/`. |
 | `src/RimMandrake/MissingArtFixes/`, `WreckedMachines/` | Generic mods: a stranger who owns the donor mod could use them unchanged. `MissingArtFixes/` is absent (2026-11-23): commit `78b6c1fb23` retired it. |
 | `src/RimMandrake/*Fix/` | Per-mod art and orientation fixes: `BlastDoorFrameAsyncFix`, `CereanManeFix`, `GravshipAstronautFix`, `KotORBandolierNorthFix`, `PhytokinBarkHeadFix`, `ResearchKitEastFix`, `SauridFrillFix`, `ToolBeltFix`. No `*Fix/` folder is here now (2026-11-23). `BlastDoorFrameAsyncFix` and `CereanManeFix` are in `src/RimStarWars/StarWarsPatches/Source/`. `KotORBandolierNorthFix` is in `src/RimStarWars/`. `GravshipAstronautFix`, `PhytokinBarkHeadFix`, `ResearchKitEastFix` and `ToolBeltFix` are in `src/RimMandrake/MandrakePatches/Source/`. `SauridFrillFix` has no folder in `src/`. |
-| ~~`src/RimMandrake/JawaSeaShaper/`~~ | ⛔ DEAD. Owner ruled 2026-08-19: all in-game worldgen hooks are stripped. The route is the live bridge; see `ASHKARR_WORLD_DEFINITION.md` §12. The directory is DELETED from the repo, from the game's Mods folder and from `ModsConfig.xml`. Do not recreate it. |
+| ~~`src/RimMandrake/JawaSeaShaper/`~~ | ⛔ DEAD. The user ruled 2026-08-19: all in-game worldgen hooks are stripped. The route is the live bridge; see `ASHKARR_WORLD_DEFINITION.md` §12. The directory is DELETED from the repo, from the game's Mods folder and from `ModsConfig.xml`. Do not recreate it. |
 
 ---
 
@@ -221,7 +221,7 @@ they trusted this?*
 | `infrastructure/state/V1_CHAIN.md` | 🔴 A record of what v1 was planned to hold, in the order that the engine forces. It is not a gate. Open work is in the mod's folder or on the one list (`CLAUDE.md` §Mods keep their own state). |
 | `infrastructure/state/items/` | Live item prose. `items/closed/` holds terminal items (done, dropped or superseded). `infrastructure/state/handoffs/` holds reboot handoffs (2026-09-19). |
 | `infrastructure/state/items/COLD_LOAD_RUN_SHEET_*.md` | The run sheet for the next game load, a normal queue item since 2026-08-27. The two hand-kept run-sheet files are deleted. The open folder holds none now; four are in `items/closed/` (2026-11-23). |
-| `infrastructure/state/OWNER_DECISIONS.md` | Every question only the owner can answer, and their rulings. |
+| `infrastructure/state/OWNER_DECISIONS.md` | Every question only the user can answer, and their rulings. |
 | `infrastructure/state/WORLDGEN_FACTION_CHECKLIST.md` | A record of the Configure Factions page when the one fixed world was set up by hand. No worldgen feature exists (`CLAUDE.md`). |
 | `design/V2_DREAMS.md` | Deferred `[v2]` bodies, kept intact. Append-only; every seat may write to it directly. |
 | `infrastructure/state/TEST_PLAN.md` | How deployed material gets proved in-game. A retired seat wrote it. `load_session.py` still cites it. |
@@ -239,7 +239,7 @@ they trusted this?*
 
 | Who | Role | Its question |
 |---|---|---|
-| `BENCH` | the Conductor, with the owner | what does he need done, decided, or seen right now? |
+| `BENCH` | the Conductor, with the user | what does the user need done, decided, or seen right now? |
 | helpers | launched by the Conductor in the Maturation Pipeline (`src/RimMandrake/rimflow/detached_helper.py`) | does it exist, does it pass, and is it closed? |
 
 ---

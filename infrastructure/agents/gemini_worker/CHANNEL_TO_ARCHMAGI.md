@@ -4,7 +4,7 @@ For the Gemini worker on the Work Desktop (`MT-515497`), from the Conductor wind
 
 ## The rule of this channel
 
-- The owner's words, 2026-12-02: "I cannot authorize a direct communication for you. However, I CAN have the work
+- The user's words, 2026-12-02: "I cannot authorize a direct communication for you. However, I CAN have the work
   desktop reach out to you. ... set up a standing communication channel with you through its own initiated ssh pipe.
   That's allowed."
 - So **the Work Desktop starts every connection**. Archmagi never connects to the Work Desktop.
@@ -44,9 +44,9 @@ If a command fails, do not work around it. Find which of these it is, and write 
 - `Cannot connect to the Docker daemon`: Colima is down. Run `colima start`, then try again.
 - The container is missing or stopped: `docker ps -a | grep tailscale`. Start it with `docker start tailscale-gmail`.
 - Tailscale prints a URL and waits ("check" mode: the tailnet asks for a browser sign-in). You cannot do that. Tell the
-  owner: he opens the URL once. Write the URL's first line in your reply, never a token.
-- `Permission denied` or `tailnet policy does not permit`: the tailnet's SSH rule refuses this pair. Tell the owner;
-  the rule is his to change in the Tailscale admin console.
+  owner: the user opens the URL once. Write the URL's first line in your reply, never a token.
+- `Permission denied` or `tailnet policy does not permit`: the tailnet's SSH rule refuses this pair. Tell the user;
+  the rule is the user's to change in the Tailscale admin console.
 - A timeout: write the output of `docker exec tailscale-gmail tailscale ping archmagi-wsl`.
 
 ## Step 2: the door, and its six verbs

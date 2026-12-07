@@ -1,6 +1,6 @@
 # Mod deep dive: industry and salvage (VFE Factory, Better Cremation, Bones)
 
-On 2026-10-10 the owner rejected card C13 in `design/RimMandrake/mod_audit/OWNER_CARDS.md`. He typed: *"These are far too sophisticated of questions to resolve like this. We would need deep dives per mod."*
+On 2026-10-10 the user rejected card C13 in `design/RimMandrake/mod_audit/OWNER_CARDS.md`. The user typed: *"These are far too sophisticated of questions to resolve like this. We would need deep dives per mod."*
 This document is that deep dive for the three C13 mods. It was done offline: no bridge, no game, no game-code edits and no mod-list changes. It follows the scenario in `mod_audit/SCENARIO_BRIEF.md`:
 - a small crew on a cramped ship
 - scarcity
@@ -107,7 +107,7 @@ Our source references VFE Factory defNames in 23 files (123 token hits, includin
   - the `FactoryFloor` terrain affordance (`terrainAffordanceNeeded` on all four tiers).
   - **Processes per tier.** Kludged runs `VFEFactory_SmeltMetalFromSlag/MechSlag/SmeltWeapon`. Refurbished and Repaired add `VFEFactory_SmeltApparel` and `VFEFactory_SmeltMetalFromChunk`, which is the rock-to-steel process.
   - **Patches.**
-    - `Patches/WreckedMachines_HideDonorSmelter.xml` (1 op) strips `designationCategory` from `VFEFactory_AutomatedSmelter` (owner ruling 2026-09-16).
+    - `Patches/WreckedMachines_HideDonorSmelter.xml` (1 op) strips `designationCategory` from `VFEFactory_AutomatedSmelter` (the user's ruling 2026-09-16).
     - `Patches/WreckedMachines_AlloyForgeGates.xml` (2 ops) re-gates the alloy forge on `RM_WM_AlloyForgeRestoration` and adds `RM_WM_PlasteelAlloying` to `VFEFactory_AlloyPlasteel`.
     - `Source/WreckedMachinesMod.cs` looks up the donor smelter, the category, the alloy forge, `VFE_ComplexFactories` and `VFEFactory_AlloyPlasteel` by name, with silent-fail lookups.
 - **`mandrake.rsw.armoury`**:
@@ -116,7 +116,7 @@ Our source references VFE Factory defNames in 23 files (123 token hits, includin
   - `Source/AlloyForge/RSW_AlloyOres.cs` and `RSW_AlloyForgeDurasteel.cs` look up the same defs.
 - **`mandrake.rut.researchretag`**: Conditional-guarded retags. `VFE_BasicFactories` becomes Spacer, `VFE_ComplexFactories` becomes Ultra, plus tab assignment (`Patches/RUT_ResearchRetag.xml`, `RUT_ResearchTabAssign.xml`).
 - **Tools**: `src/RimMandrake/Utils/rimbench/shipbuild.py` maps the ship build sheet's 18 machine names plus hopper, heatsink and booster onto VFE Factory defNames (lines 265–286).
-- **Third-party dependents on the live list**: `groovytaco.beltextractors` and `reel.turretpipeline`. Owner ruling C10 cuts both.
+- **Third-party dependents on the live list**: `groovytaco.beltextractors` and `reel.turretpipeline`. The user's ruling C10 cuts both.
 
 **Finding 1.** WreckedMachines, our restoration ladder, is built from VFE Factory's own parts (category, room role, hopper, facilities, processes, floor affordance), not just next to it. So absorption is a re-basing job, not a delete. §1.6 sizes it.
 
@@ -132,7 +132,7 @@ Our source references VFE Factory defNames in 23 files (123 token hits, includin
 - **They are aboard the ship (MEASURED).** The ship export `design/Jawa/worldbuilding/ship_build/exported/Gravship_v2_ring_2026-09-12.xml` holds exactly these 20: 14 hoppers, 2 heatsinks, 1 booster, the smelter, the machining bay and the granulator. Their positions (x 134–206, z 103–170) also fall around the `GravEngine` at (171,136).
 - **The medicine granulator is a Complex-tier machine** (`VFE_ComplexFactories`), and that research is at 0. So the founding ship already hands over gated automation.
 - **No `RM_WM_*` building is placed.** Research progress is 0 for `VFE_BasicFactories`, `VFE_ComplexFactories` and `RM_WM_AutomatedSmelterRestoration`. The VFE Factory items appear only in filters and price history.
-- **Finding 2 (an unmigrated pre-ruling leftover).** The ship was exported on 2026-09-12. The owner's 2026-09-16 ruling *"remove the VFE factory, not the manual one"* was then carried out only by hiding the donor smelter from the Architect. The donor smelter is still **placed aboard the ship**, in the one artifact that survives the world remake (gravship, map and founders). It does not go through our wrecked → kludged → refurbished ladder at all. The patch header only anticipated instances that the donor spawns through quests or map generation. Nobody has ruled on this one.
+- **Finding 2 (an unmigrated pre-ruling leftover).** The ship was exported on 2026-09-12. The user's 2026-09-16 ruling *"remove the VFE factory, not the manual one"* was then carried out only by hiding the donor smelter from the Architect. The donor smelter is still **placed aboard the ship**, in the one artifact that survives the world remake (gravship, map and founders). It does not go through our wrecked → kludged → refurbished ladder at all. The patch header only anticipated instances that the donor spawns through quests or map generation. Nobody has ruled on this one.
 - **If VFE Factory were removed today:**
   - 20 placed things would name an unloaded ThingDef. The precedent is `lumi.doorsexpanded` with placed things, which killed the load on 2026-09-09 (`memory/donor-retirement-mod-check-not-save-check.md`).
   - WreckedMachines would lose its hard dependency, and its tiers' cross-references would fail.
@@ -376,9 +376,9 @@ No path pays twice for one item, so rewards do not literally double. But the yie
 **Recommendation:**
 1. **Do B now.**
 2. **Fix Finding 4 regardless.** Gate every `BoneAmount` write on the mod or on its port.
-3. **Then let the owner choose C or D.** The deep dive leans to **C**: bone as a Woody stuff on a treeless world fits the scenario better than C13's default "drop".
+3. **Then let the user choose C or D.** The deep dive leans to **C**: bone as a Woody stuff on a treeless world fits the scenario better than C13's default "drop".
 
-**Ruled C by owner card; built 2026-11-03 (BONES_LEAN_PORT_BUILD_TREELESS_WORLD).** `src/RimMandrake/Bones` is an engine entry of
+**Ruled C by the user's card; built 2026-11-03 (BONES_LEAN_PORT_BUILD_TREELESS_WORLD).** `src/RimMandrake/Bones` is an engine entry of
 Baroque Biomes (`mandrake.rm.biomes`): `RM_Bones` (moved from Miasma, now a Woody stuff), `RM_BoneAmount` (default 50,
 `StatPart_BodySize`; every Doctrine yield patch now writes it under a FindMod on Baroque Biomes), a `Pawn.ButcherProducts`
 postfix (meat > 1, never from an insectoid or non-flesh body, Mod Settings toggle and multiplier) and `RM_BoneFloor`. No
@@ -392,20 +392,20 @@ load stuffed bone. `sihv.rombonesPort` is retired (`infrastructure/state/facts/r
 
 | mod | recommendation | biggest risk |
 |---|---|---|
-| VFE Factory | **Keep as the engine. Restoration gates every machine; cut the free-resource processes; absorb later** (B → C). | Removal today breaks WreckedMachines and leaves 20 placed machines aboard the ship. The donor smelter the owner ruled out is still placed aboard. |
+| VFE Factory | **Keep as the engine. Restoration gates every machine; cut the free-resource processes; absorb later** (B → C). | Removal today breaks WreckedMachines and leaves 20 placed machines aboard the ship. The donor smelter the user ruled out is still placed aboard. |
 | Better Cremation | **Retire now. Fold it into one salvage-yield rule** (B, optionally C). | Low. There are three different apparel-salvage rules today, not double rewards. |
 | Bones | **Cut the fuel and plasteel recipes now; fix the BoneAmount guards; then port lean to `RM_` or drop** (B → C/D). | Bone is a hidden chemfuel source and a steel-to-plasteel upgrader today. Removal brings up to 374 red cross-reference errors plus about 408 save errors; that load stability is unproven. |
 
 Tickets (names passed `rimflow namecheck`; **not filed**):
 
 - `VFEF_PROCESSES_CULL_FREE_RESOURCES`: remove `VFEFactory_DigForMetals`, the `DigFor*Chunk` set, `SmeltMetalFromChunk` (including from our Refurbished and Repaired tiers), `CreateObsidian` and `AlloyBronze`, and gate `AlloyGravlite` behind the gravtech research. Feed the result into `canon_metal_fabrication_2026-10-09.md`.
-- `SHIP_DONOR_SMELTER_JUDGE_AGAINST_RULING`: needs the owner. Should the placed `VFEFactory_AutomatedSmelter` aboard The Utinni become an `RM_WM_AutomatedSmelter_*` tier, and which one?
+- `SHIP_DONOR_SMELTER_JUDGE_AGAINST_RULING`: needs the user. Should the placed `VFEFactory_AutomatedSmelter` aboard The Utinni become an `RM_WM_AutomatedSmelter_*` tier, and which one?
 - `SHIP_FACTORY_REDESIGN_AS_WRECKED_LADDER`: hide every VFE Factory buildable. The ship carries a smelter, a machining bay and a medicine granulator; those three are migrations. The alloy forge and biofuel refinery would be new ladders, not migrations. Follow the smelter precedent. No conveyors.
 - `WRECKEDMACHINES_UNTANGLE_FROM_VFEF_CATEGORY`: give WreckedMachines its own Architect category, room role, hopper and facility defs, and the substructure `FactoryFloor` affordance, so VFE Factory becomes swappable.
 - `VFEF_REMOVAL_PROVE_ON_SAVE_COPY`: the end-state gate. Migrate the 20 placed things in a save copy and in the ship layout, untick, and load clean before retiring.
 - `BONE_RECIPES_CULL_FUEL_AND_PLASTEEL`: cut `Make_ChemfuelFromBone` and `MakeBonePlasteel`, and judge `MakeBonePlastic`.
 - `MEGAFAUNA_YIELD_HARDEN_BONEAMOUNT_GUARD`: make `gen_megafauna_yield.py` emit `BoneAmount` writes only under a Bones (or port) FindMod. Add `MayRequire` in `RUT_Race_GreentideAnt.xml`. Re-run the generator.
-- `BONE_ECONOMY_DECIDE_PORT_OR_DROP`: needs the owner. Port lean to `RM_` (desert building stock) or drop.
+- `BONE_ECONOMY_DECIDE_PORT_OR_DROP`: needs the user. Port lean to `RM_` (desert building stock) or drop.
 - `BONES_MOD_RETIRE_WITH_UNHOOK`: after the decision, port or unhook, prove the load on a save copy, then untick.
 - `ANCIENT_BONECHINA_WALLS_MIGRATE_TO_OUR_STONE`: decide the stuff for the 204 ancient walls and doors, or accept the default-stuff fallback until the remake.
 

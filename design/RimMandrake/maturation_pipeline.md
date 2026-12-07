@@ -23,7 +23,7 @@ They stay off. The pipeline does not start them.
 ## 2. Words used here
 
 - **Mod**: one RimMandrake mod, for example Explosive Knockback.
-- **Design Version**: the numbered design a mod is being built towards, `MAJOR.MINOR.PATCH`, for example 0.1.0 (owner
+- **Design Version**: the numbered design a mod is being built towards, `MAJOR.MINOR.PATCH`, for example 0.1.0 (the user
   ruling 2026-11-13, `design/RimMandrake/standing_rulings.md`, "Mod Design Versions use Semantic Versioning").
 - **Bar**: one plain sentence that must be true for a version to pass: an acceptance criterion.
 - **Check**: the code that decides a bar. A bar may have several checks; each is a **decider**.
@@ -41,7 +41,7 @@ They stay off. The pipeline does not start them.
 - **Cycle**: one blind judge's run on a mod at the blind challenge.
 - **Visit**: one stay at a stage; a mod sent back and returning makes a new visit.
 - **Problem**: a defect, or something a player would reject as strange or disappointing. It must be fixed in this version.
-- **Polish**: an improvement the version passes without. It goes to the mod's Polish list; the Conductor decides each move and tells him after.
+- **Polish**: an improvement the version passes without. It goes to the mod's Polish list; the Conductor decides each move and tells the user after.
 - **Convergent** change: brings the mod closer to its written vision. **Divergent** change: extends or shifts the vision;
   it goes to the next Design Version.
 - **Refusal record**: a refusal in the shape `refusal_contract.py check` accepts: what was observed, what would pass,
@@ -60,7 +60,7 @@ Forward moves go one stage at a time. Backward moves go only along these roads (
 | in_game | offline_build, blind_challenge |
 | his_walk | offline_build, blind_challenge, in_game |
 
-`pre_human` has no road back (his ruling of 2026-11-17, item `RIMMANDRAKE_FOLD_STAGE_SEVEN_INTO_WALK_BRIEF_NO_VETO`:
+`pre_human` has no road back (the user's ruling of 2026-11-17, item `RIMMANDRAKE_FOLD_STAGE_SEVEN_INTO_WALK_BRIEF_NO_VETO`:
 Stage 7 judges nothing).
 
 A fourth blind cycle in one visit is refused without `--conductor-decision` (`CYCLE_LIMIT` = 3).
@@ -74,9 +74,9 @@ record's version is not the version in `version/VERSION.json`.
 | 2 | Preflight (`preflight`) | a Python script, no model | by hand | `version/preflight.json` exists for this version; if it is not a pass, `--steward-confirms` |
 | 3 | Offline build (`offline_build`) | builder agents | Dispatch, automatically | every bar in `version/test_table.json` has `every_decider_runnable_today` true, and the table is for this version |
 | 4+5 | Blind challenge, tests first (`blind_challenge`) | one blind judge per cycle | Dispatch (one cycle per visit) or by hand | `--steward-confirms` (any non-empty text) |
-| 6 | In-game acceptance (`in_game`) | one live-game driver | Dispatch, one run per owed visit (`ingame_enabled` true since 2026-11-15) | `--steward-confirms` (any non-empty text), and the build match: every check's last row made on the build he walks (`build_match.py`) |
+| 6 | In-game acceptance (`in_game`) | one live-game driver | Dispatch, one run per owed visit (`ingame_enabled` true since 2026-11-15) | `--steward-confirms` (any non-empty text), and the build match: every check's last row made on the build the user walks (`build_match.py`) |
 | 7 | Walk brief (`pre_human`) | one fresh reader, no veto (`roles/walk_brief.md`) | Dispatch's steward line | `version/walk_brief/arrival_<N>.md` written, its four headings filled, its `written_by` a unit that made no move and no in-game row of this version |
-| 8 | His walk (`his_walk`) | Mandrake | him | `--owner-said` |
+| 8 | The user's walk (`his_walk`) | Mandrake | the user | `--owner-said` |
 
 Model tiers for every role are in `infrastructure/agents/Agent_Policy.md`; this doc does not restate them.
 
@@ -99,10 +99,10 @@ All in `src/RimMandrake/rimflow/maturation.py`:
 
 ### Intake
 
-- **Input**: an idea for a mod. Today one mod waits here: Pyrelands Mechanics (the Deep Desert Tribes), which by his card
+- **Input**: an idea for a mod. Today one mod waits here: Pyrelands Mechanics (the Deep Desert Tribes), which by the user's card
   of 2026-11-13 starts only after the Pyrelands biome passes.
 - **Gate**: `advance --to designer` is refused (`intake_closed`) while no mod's record has reached `his_walk`. After
-  that it needs `--owner-said`: how waiting mods enter is his question again at that point.
+  that it needs `--owner-said`: how waiting mods enter is the user's question again at that point.
 
 ### Stage 1: Designer
 
@@ -111,23 +111,23 @@ All in `src/RimMandrake/rimflow/maturation.py`:
   Its schedule row in `dispatcher_schedule.json` is `enabled: false`, so it never runs on a timer. Each run is capped at
   `run_budget_usd` 8.
 - **Inner steps**, held by `src/RimMandrake/rimflow/designer_stage.py` in `design/concepts/<Mod>/stage.json`:
-  0 Read, 1 Argue the idea, 2 Argue the edge, 3 Write, 4 Exam, 5 Lock. Only steps 1 and 2 send him questions. Each run
+  0 Read, 1 Argue the idea, 2 Argue the edge, 3 Write, 4 Exam, 5 Lock. Only steps 1 and 2 send the user questions. Each run
   writes `result.json`; only `designer_stage.py close` reads it and advances. A run's whole task has a weighted-token
   budget, `DEFAULT_CAP` 4,000,000 (advisory).
 - **What each inner step must show before it is accepted** (`designer_stage.result_errors`):
   - Step 0: an inventory in `record.json` accounting for every built thing the program finds, and three ways the mod
-    could fail him.
-  - Step 1: a root (the core of the design) his words approve.
-  - Step 2: every owner word that reopened the concept is cited; no question to him still unanswered; no core
+    could fail the user.
+  - Step 1: a root (the core of the design) the user's words approve.
+  - Step 2: every the user's word that reopened the concept is cited; no question to the user still unanswered; no core
     contradiction unresolved. Silence never advances.
   - Step 3: `concept_tree.py lint` passes on `sheet.md`, `tree.json` and `floor.json`; `scenes.json` meets the scene
     contract; the showcase set covers every capability.
-  - Step 4, the Cold Reader exam (`exam.json`): at least 10 frozen scenarios, each distinct and sourced on a leaf or his
+  - Step 4, the Cold Reader exam (`exam.json`): at least 10 frozen scenarios, each distinct and sourced on a leaf or the user's
     OWNER event, some written by a named fresh Challenger, scored at least 90% right, by two named
     fresh Readers who are not the tree's author, examiner, challenger or a Designer run; zero "accepts where the core
     rejects"; and a control Reader, given the copy the program made with one core leaf removed (`designer_stage.py
     exam-control`, checked to hold the tree's other leaves and name the removed one nowhere), must miss a scenario
-    sourced on that leaf. Mandrake may waive the exam in his
+    sourced on that leaf. Mandrake may waive the exam in the user's
     words (`exam_waived`).
   - Step 5, Lock: `concept_tree.py gate` passes: lint, the root VALIDATED at its hash, and a valid coverage signature.
 - **The coverage judge** (`src/RimMandrake/rimflow/coverage_judge.py`): before every Designer run at step 5, the role
@@ -145,9 +145,9 @@ All in `src/RimMandrake/rimflow/maturation.py`:
   (it spends). `calibrate --no-run` is a read-only status; it flags signatures made under an unproven brief, never
   voiding them.
 - **Artifacts**: the concept folder (section 7) and, at the lock, the version folder: `vision.md`, `bars.md`,
-  `VERSION.json` (state, version, who locked it, when, his words, token spend), `polish.md`, `next_version/`.
+  `VERSION.json` (state, version, who locked it, when, the user's words, token spend), `polish.md`, `next_version/`.
 - **Gate to leave**: `VERSION.json` state starts with `locked` and its version is the record's. `VERSION.json` is
-  written by hand on his word. The program does not check that `stage.json` reached step 5 or that the coverage gate
+  written by hand on the user's word. The program does not check that `stage.json` reached step 5 or that the coverage gate
   passes (Pyrelands is locked while its `stage.json` reads blocked at step 5; see section 9).
 
 ### Stage 2: Preflight
@@ -164,19 +164,19 @@ All in `src/RimMandrake/rimflow/maturation.py`:
 - **Who**: capped Opus builders, launched automatically by Dispatch (section 8) through `maturation.py launch`.
 - **Input**: the brief `maturation.py brief <Mod>` writes from the mod's own files: the refused exit tests, the bars not
   runnable and which decider does not run, the in-game checks still UNRUN, the journal's "Waiting on" and "Next" lines,
-  and the Conductor's decisions from `version/steward_decisions.md` when he has written one (a blank one is a standing
+  and the Conductor's decisions from `version/steward_decisions.md` when the user has written one (a blank one is a standing
   default, never a refusal).
 - **Artifact**: code, defs, tests, and the test table `version/test_table.json` (with `test_table.md`): per bar, its
   deciders, the stage each proves at, and whether each runs today. The table is written by a per-mod throwaway script
   (`make_test_table.py`), not a common program.
 - **Gate**: every bar's `every_decider_runnable_today` is true and the table is for this version. A bar partly decided by
-  his Stage 8 look needs `--steward-confirms` that its other checks run.
+  the user's Stage 8 look needs `--steward-confirms` that its other checks run.
 - **Shown, not enforced**: whether every offline check passes, and the builder's list of what it could not test.
 - **Refusal**: Dispatch launches the next builder only if the count of refused bars fell (section 8).
 
 ### Stages 4 and 5: Blind challenge, tests first
 
-One stage, by his card of 2026-11-13 ("One stage, tests first").
+One stage, by the user's card of 2026-11-13 ("One stage, tests first").
 
 - **Who**: one blind judge per cycle (Opus; `JUDGE_MODELS` allows opus or fable). Dispatch launches at most three cycles per visit
   (`blind_auto_cycles_per_visit` 3 since 2026-11-15, cap `blind_cap_tokens`, now 50,000,000 weighted tokens), each under an item named
@@ -210,17 +210,17 @@ One stage, by his card of 2026-11-13 ("One stage, tests first").
   `maturation.py launch`, which refuses a held bridge); the Conductor set it true on 2026-11-15 about 13:30 UTC after
   Pyrelands visit 1 (cap 20 -> 30 to match the hand launches; that visit spent about USD 18). From then on Dispatch
   launches at most `ingame_auto_runs_per_visit` (1) run per owed visit. A flyer's flight is never tested live
-  without him.
+  without the user.
 - **SteveDesktop**: its test queue runs modcheck chains: the `testq` block of a stage-6 `test_table.json` entry names a
-  check's chain. `src/RimMandrake/Utils/testq/pipeline_admit.py` refuses a mod on his hold, and every mod job while the
-  host work switch (`src/RimMandrake/rimflow/host_work_switch.py`, his order of 2026-11-24) puts SteveDesktop on
+  check's chain. `src/RimMandrake/Utils/testq/pipeline_admit.py` refuses a mod on the user's hold, and every mod job while the
+  host work switch (`src/RimMandrake/rimflow/host_work_switch.py`, the user's order of 2026-11-24) puts SteveDesktop on
   pipeline work only; testq's `fill.stop` stops the visit feed. The tick line and the driver's brief name whichever
   stands (`maturation.steve_mod_off`).
 - **Artifact**: `version/in_game/visit_<N>/`: `rows.jsonl`, `strange.jsonl`, a savegame, `SUMMARY.md` with an Exit
   block (`ingame_rows`, `strange_open`, `savegame`, `exit_met`).
 - **What `next` reads** (`maturation.read_ingame_exit`): each stage-6 check of the table has a PASS row with
   `site_checked` true, a game (`archmagi` or `stevedesktop`) and a `mod_sha`; every strange thing explained or filed; the
-  savegame file exists; and the **build match** (his ruling of 2026-11-17): `src/RimMandrake/rimflow/build_match.py`
+  savegame file exists; and the **build match** (the user's ruling of 2026-11-17): `src/RimMandrake/rimflow/build_match.py`
   compares each check's last row (its `mod_hash`, `game_build` and `active_mods`, from `build_match.py identity --mod
   <Mod> --tier <T>` or `--full`) with the build he walks (the deployed folder hash, `Version.txt` and the labelled walk
   savegame's mod list, read on Archmagi). A row on another build does not count: the exit names it "re-run it".
@@ -229,36 +229,36 @@ One stage, by his card of 2026-11-13 ("One stage, tests first").
 
 ### Stage 7: Walk brief (the pre-human check)
 
-His ruling of 2026-11-17: Stage 7 judges nothing; one fresh read writes his walk brief and has no veto (a finding goes
+The user's ruling of 2026-11-17: Stage 7 judges nothing; one fresh read writes the user's walk brief and has no veto (a finding goes
 into the brief or onto a ticket). Role: `src/RimMandrake/rimflow/roles/walk_brief.md`. Dispatch's steward line names
 the job. `advance --to his_walk` checks only the brief (`maturation.read_walk_brief`):
 `version/walk_brief/arrival_<N>.md` (N = `pre_human_arrivals`), its four headings filled (what to open; what changed
-since his last look; known, not fixed: you need not report these; what I noticed first), and a `written_by` unit that
+since the user's last look; known, not fixed: you need not report these; what I noticed first), and a `written_by` unit that
 made no stage move and no in-game row of this version (`maturation.evidence_writers`). No `--steward-confirms`, no
 road back. Arrivals are still counted. No mod has reached it.
 
 ### Stage 8: His walk
 
-`advance --to passed` needs `--owner-said` (his words). The pass record (date, commit, bars, evidence, cost, cycles) is
+`advance --to passed` needs `--owner-said` (the user's words). The pass record (date, commit, bars, evidence, cost, cycles) is
 not built; it is to be written by hand the first time.
 
 ## 5. Acts only Mandrake performs
 
-- **Lock** a Design Version: his word, written into `VERSION.json` (`locked_by`, `owner_words`).
+- **Lock** a Design Version: the user's word, written into `VERSION.json` (`locked_by`, `owner_words`).
 - **Certify coverage** past a judge: `concept_tree.py certify <dir> --owner-event OWNER:<tsn>`. The certificate
   (`signed_by: owner`) holds only while: the event exists in `infrastructure/state/ledger/events/OWNER.jsonl`, carries
-  his words (`ownerSaid`) or a card (`byCard`), is on the concept's own ledger item (`stage.json` `item`), and is newer
+  the user's words (`ownerSaid`) or a card (`byCard`), is on the concept's own ledger item (`stage.json` `item`), and is newer
   than the judge verdict on file; that verdict is unchanged; `coverage_fixes.json` is unchanged; and the tree and sheet
-  hashes are the ones he certified. Any later edit to the tree or sheet, including one his own card asks for, voids it.
+  hashes are the ones the user certified. Any later edit to the tree or sheet, including one the user's own card asks for, voids it.
 - **Change a locked bar**: the lock rule (spec §4 Stage 1, agreed 2026-11-14): a wrong check whose bar keeps its meaning
-  is fixed and re-pinned by the steward; a bar may be added on a discovery; a bar made easier or deleted is his call; a
-  bar deferred is the Conductor's call, told to him after (a trial he may withdraw); a change to what the mod is goes to
-  the next version. A change he makes by card to a locked tree is re-pinned with `designer_stage.py repin <dir> --source
+  is fixed and re-pinned by the steward; a bar may be added on a discovery; a bar made easier or deleted is the user's call; a
+  bar deferred is the Conductor's call, told to the user after (a trial the user may withdraw); a change to what the mod is goes to
+  the next version. A change the user makes by card to a locked tree is re-pinned with `designer_stage.py repin <dir> --source
   OWNER:<tsn> --why ...`.
-- **Divergent or Convergent, and Polish moves, are not his to wait on**: the Conductor decides each when the ticket is
-  filed as active, and he reads it in his daily digest (card 2026-11-23, `standing_rulings.md` §Mod Design Versions).
-- **Pass** a version at his walk.
-- **Lift a park**: a Designer loop parked for him (`park_summary.md`) lifts only on his own word on the item.
+- **Divergent or Convergent, and Polish moves, are not the user's to wait on**: the Conductor decides each when the ticket is
+  filed as active, and the user reads it in the user's daily digest (card 2026-11-23, `standing_rulings.md` §Mod Design Versions).
+- **Pass** a version at the user's walk.
+- **Lift a park**: a Designer loop parked for the user (`park_summary.md`) lifts only on the user's own word on the item.
 
 ## 6. How the Design Version moves
 
@@ -276,18 +276,18 @@ not built; it is to be written by hand the first time.
 | file | what it is | written by |
 |---|---|---|
 | `stage.json` | the Designer's inner step, status, budget and charges, the open run, accepted results, coverage rounds | `designer_stage.py` only |
-| `record.json` | the working record: scope, decisions, questions to him, inventory, contradictions, failure modes, root; every entry source-linked | the Designer |
+| `record.json` | the working record: scope, decisions, questions to the user, inventory, contradictions, failure modes, root; every entry source-linked | the Designer |
 | `log.md` | the verbatim record of the argument; never injected into a run | the Designer |
 | `sheet.md` | the plain-words design sheet | the Designer |
 | `tree.json` | the design tree (leaves, root reference, coverage stamp); format `design/RimMandrake/concept_tree_schema.md` | `concept_tree.py write`, `sign`, `certify` |
 | `scenes.json` | the proof-scene contract | the Designer |
-| `floor.json` | per floor line (`concept_floor.json`): applicable, not applicable with evidence, or disabled by him | the Designer |
+| `floor.json` | per floor line (`concept_floor.json`): applicable, not applicable with evidence, or disabled by the user | the Designer |
 | `exam.json` | the Cold Reader exam, frozen against the tree and sheet hashes | the examiner |
 | `coverage_verdict.json` | the coverage judge's last verdict | `coverage_judge.py` |
 | `coverage_fixes.json` | claims that judge gaps were fixed | the Designer |
 | `result.json`, `result.<run>.json` | what a run says it did | the run; read by `designer_stage.py close` |
-| `turn_NN.md` | a turn that waits on his answer | the Designer |
-| `park_summary.md` | why a loop was parked for him | `designer_stage.py park` |
+| `turn_NN.md` | a turn that waits on the user's answer | the Designer |
+| `park_summary.md` | why a loop was parked for the user | `designer_stage.py park` |
 | `journal.md` | the steward's journal: "Stage now" and "Waiting on" lines on top, dated history, `### Conductor interventions` | `maturation.py advance` and the Conductor |
 
 A Conductor intervention line has this form, and the program reads it:
@@ -298,7 +298,7 @@ A `hold` blocks every advance until a later `release`.
 
 | file | what it is |
 |---|---|
-| `VERSION.json` | version, state (`locked`), who locked it and when, his words, bars met of total, tokens spent and how measured |
+| `VERSION.json` | version, state (`locked`), who locked it and when, the user's words, bars met of total, tokens spent and how measured |
 | `vision.md`, `bars.md` | the version's vision and its bars |
 | `polish.md`, `next_version/` | the Polish list; the next version's file |
 | `stage_record.json` | the stage record: stage, since, moves (from, to, when, by, why, what was confirmed), cycles, pre-human arrivals, spend rows |
@@ -315,16 +315,16 @@ A `hold` blocks every advance until a later `release`.
 - **Dispatch**: `src/RimMandrake/rimflow/maturation_dispatch.py tick --apply`, on `rm-maturation-dispatch.timer` every
   60 s, from the dispatch clone. Settings: `src/RimMandrake/rimflow/maturation_dispatch.json`. No model, no tokens.
   The advancing list: `advancing` in that file (Explosive Knockback, FlowWorks, Gimme Some Slack, Pyrelands, Graffiti,
-  Contagion). A mod on his hold (`mod_owner_hold.json`) gets nothing.
+  Contagion). A mod on the user's hold (`mod_owner_hold.json`) gets nothing.
   - At the offline build it launches one capped builder (Opus, `cap_tokens`, now 37,500,000 weighted tokens) when the mod has build work owed and
     nothing live on it. After a run ends, the next starts only if the count of refused bars fell. It stops on a mod, with
     one "Needs Conductor" line, when the count did not fall, when the mod's weighted tokens at the stage pass
-    `stage_ceiling_tokens` (now 250,000,000; USD 100 by his card of 2026-11-15; figures moved to weighted tokens
+    `stage_ceiling_tokens` (now 250,000,000; USD 100 by the user's card of 2026-11-15; figures moved to weighted tokens
     2026-11-26 at 250,000 per list dollar, `RIMMANDRAKE_KEEP_STAGE_CEILING_IN_TOKENS_NOT_LIST_DOLLARS`), or when a launch failed; it never retries the same refusals.
     `maturation_dispatch.py clear <Mod> --why "..."` is the Conductor's lift. A ceiling pause at any of the three
     automatic stages names its own lift, `maturation_dispatch.py release <Mod> --stage <stage> --read-tokens <spend>
     --tokens <tokens> --why "..."`: one more launch on that mod at that stage, then it pauses at the next ceiling. The
-    Conductor releases without asking, told after (owner, by card 2026-11-15); `releases` lists each with its spend,
+    Conductor releases without asking, told after (the user, by card 2026-11-15); `releases` lists each with its spend,
     and each reaches the daily digest as a `ceiling release` line (mod, stage, who; the page is token-blind).
   - At the blind challenge: one judge per owed cycle (section 4). At in-game acceptance: one driver per owed visit (section 4), on since
     2026-11-15 about 13:30 UTC.
@@ -356,18 +356,18 @@ A `hold` blocks every advance until a later `release`.
 | Status page | `Utils/maturation_now.py` | `Utils/selftest_maturation_now.py` |
 | Designer inner steps, exam, coverage judge, owner certificate, repin | `designer_stage.py`, `concept_tree.py`, `coverage_judge.py` | `selftest_designer_*.py`, `selftest_concept_*.py`, `selftest_coverage_*.py` |
 | Refusal records, judge calibration registry, neutral fixer | `refusal_contract.py` | `selftest_refusal_contract.py`, `selftest_judge_calibration.py` |
-| Program-checked exits of the blind challenge and in-game acceptance: `advance` refuses a forward move whose exit reading is not met; a steward's word alone moves nothing; his newer OWNER event is the only override (clause `exit_met`) | `maturation.py` (`exit_met_clause`) | `selftest_maturation.py` |
+| Program-checked exits of the blind challenge and in-game acceptance: `advance` refuses a forward move whose exit reading is not met; a steward's word alone moves nothing; the user's newer OWNER event is the only override (clause `exit_met`) | `maturation.py` (`exit_met_clause`) | `selftest_maturation.py` |
 | Report cards, one builder run across cards, program card completion (`autocard`), stops reaching a live run (hold, `pipe off`, stage ceiling, cut after 2 acts), system-kill split (credits only act in flight), hourly and segment progress readings | `report_cards.py`, `maturation_dispatch.py`, `maturation_autonomy.py`, `control.py` | `selftest_report_cards.py` |
 | Judge beside the run & judge loop: listed room (no history, no links), Read-only prepared sessions & blindness check, fork spend from `usage`, program-taken live evidence & game lock, refusal-contract + fault keys, calibration gate, sealed verdicts, no second fresh-reader ticket, mod fixer & fair check repair, file hold, circle stops & standing 3rd-refusal neutral-fixer alarm | `judge_beside.py`, `fresh_reader.py`, `fast_add.py` | `selftest_report_cards.py` |
 | In-unit context reload & warm wait: fresh segment inside the same unit, clone and game lock on `state saved, restart me`, zero trial cost, standing rows kept, game state in `session.checkpoint`, reconcile-first segment packet (`stage again from the save`), stale causes marked `found on an older build`, full context not a stop, 50-minute foreground wait wake (`still waiting`) | `report_cards.py`, `modledger.py`, `roles/builder.md` | `selftest_report_cards.py` |
 | Spend booked on the card, slots & game release: card marks checked against recorded acts, every launch booked on its card, pre-mark segment tokens on last/first-open card, card-level ceiling stop + NEEDS CONDUCTOR naming the card, our-fault voided looks counted and stopped at two, looks ride on live builder slot under machine load line (tick looks without live run take mod slot), non-game card mark releases held game | `report_cards.py`, `judge_beside.py`, `machine_line.py` | `selftest_report_cards.py` |
-| Over-measure for looks, his walk pass & reloaded segments: untouched passed line items in look scopes (including his walk pass of the last version) and checks re-run only for a new session after reload file fixed over-measure tickets | `overmeasure.py` | `selftest_overmeasure.py`, `selftest_report_cards.py` |
+| Over-measure for looks, the user's walk pass & reloaded segments: untouched passed line items in look scopes (including the user's walk pass of the last version) and checks re-run only for a new session after reload file fixed over-measure tickets | `overmeasure.py` | `selftest_overmeasure.py`, `selftest_report_cards.py` |
 
 ### Designed but not built
 
 - **A common preflight** that tags each refusal as build work or a spec fault (plan slice 3). Each mod has a throwaway
   script, and the steward's word stands in for the tag.
-- **A common test-table maker**: each mod has its own, and they disagree on whether his Stage 8 look counts as a check.
+- **A common test-table maker**: each mod has its own, and they disagree on whether the user's Stage 8 look counts as a check.
 - **`advance` refusals counted by `refusal_contract.submit`** (plan slice 2), so a stage refused again and again raises
   an alarm. (The status page reads the stage record since 84993ce73e.)
 - **The identity fields in the live drivers**: the in-game brief tells the runner to merge `build_match.py identity`
@@ -379,7 +379,7 @@ A `hold` blocks every advance until a later `release`.
 
 ### Where the spec and the code disagree
 
-1. **A new blind judge after a fix.** His words (spec §4 Stages 4 and 5, Road back): fix it right there, "then send it
+1. **A new blind judge after a fix.** The user's words (spec §4 Stages 4 and 5, Road back): fix it right there, "then send it
    back to just before Stage 4 again for a new blind judgement pass". Since 10e1fafbf9 a cycle whose Problems were FIXED reads
    "a new blind judge is owed", not met, and since 2026-11-18 `advance` refuses to leave on it (clause `exit_met`).
    Pyrelands (cycle 1) and FlowWorks (cycle 1) went to in-game acceptance on 2026-11-15 after a neutral fixer's
@@ -387,7 +387,7 @@ A `hold` blocks every advance until a later `release`.
 2. Resolved 2026-11-18: the blind and in-game exits are program-checked (the Built table, `exit_met`).
 3. **Blindness**: the spec says the judge "is not told" what earlier judges found and works "from the bars alone"
    first. The code's brief tells it which files are closed; nothing enforces it.
-4. **Designer exit**: the spec's exit is his word to lock; the code checks only `VERSION.json`, so a mod can be locked
+4. **Designer exit**: the spec's exit is the user's word to lock; the code checks only `VERSION.json`, so a mod can be locked
    while the Designer's own lock gate refuses (Pyrelands: `VERSION.json` locked, `stage.json` blocked at step 5, coverage
    judge `not_covered` with 14 gaps written 2026-11-15T06:07Z, after the lock).
 5. **Spend tracked per stage** (spec: "tokens" tracked on the mod at Stages 3 to 5): no spend row at the blind challenge
@@ -404,19 +404,19 @@ Found by the skeptical review of 2026-11-15 and confirmed by reading the code (c
    UNSETTLED lane-1 rows as not passing; the in-game reader refuses an earlier non-PASS row, a bare `site_checked`, a
    non-hash `mod_sha`, rows on two builds (a3b3dead86), thin strange-thing entries and a file that is not a save. Read
    again on 2026-11-15, Explosive Knockback cycle 2, FlowWorks cycle 1 and Pyrelands cycle 1 read not met.
-8. Resolved 2026-11-18: a steward's word no longer moves a mod past an unmet blind or in-game exit (`exit_met`). His
-   walk to passed needs `OWNER:<tsn>`, his event on the OWNER shard that does not refuse the pass; the Designer gate
+8. Resolved 2026-11-18: a steward's word no longer moves a mod past an unmet blind or in-game exit (`exit_met`). The user's
+   walk to passed needs `OWNER:<tsn>`, the user's event on the OWNER shard that does not refuse the pass; the Designer gate
    needs state `locked` by `owner`; `--by` must name a seat (d5d5339d3b).
 9. **The offline-build gate reads the builder's own flags.** Where the lock's bars are recorded
    (`version/locked_bars.json`, `maturation.py lock-bars`; the four locked mods since this change), a test table that
-   drops or invents a bar fails the offline build's exit; a bar changes there only on his `OWNER:<tsn>` card. Dispatch's progress is a refused bar resolved by id
+   drops or invents a bar fails the offline build's exit; a bar changes there only on the user's `OWNER:<tsn>` card. Dispatch's progress is a refused bar resolved by id
    since e85a351a54: a rename or a flag flipped with its checks unchanged is a stop, and a stop lifts only when the
    refused set shrinks.
 10. **Dispatch's ceiling** reserves the run's cap since 780db1ef3e (spent plus cap must fit), at the offline build, the
     blind challenge and in-game acceptance; an unreadable occupancy launches nothing.
 11. Resolved 2026-11-18 (RIMMANDRAKE_BIND_CERTIFICATE_TO_WHAT_HE_SAW): a new owner certificate binds the gap ids and
-    gap text he passed past, its event cannot be replayed onto an edited tree or sheet, and an edit made under a later
-    card of his is carried by `concept_tree.py carry <dir> --card OWNER:<tsn>` (its carry note cites the card;
+    gap text the user passed past, its event cannot be replayed onto an edited tree or sheet, and an edit made under a later
+    card of the user's is carried by `concept_tree.py carry <dir> --card OWNER:<tsn>` (its carry note cites the card;
     RIMMANDRAKE_CARRY_OWNER_CERTIFICATE_THROUGH_HIS_OWN_CARD_EDIT). A stamp written before this carries no gap ids and
     is read on run, verdict and count as it was written (Explosive Knockback's, OWNER:1794836946186553250).
 12. **Calibration cut one way** until `RIMMANDRAKE_EARN_CALIBRATION_BOTH_WAYS`: `covered` signed under an UNTESTED brief,
@@ -440,12 +440,12 @@ This section goes stale. The live page is `D:\ClaudeWork\rimmandrake\conductor\M
 | FlowWorks | 0.1.0 locked | in-game acceptance, 2026-11-15 03:42 | visit 1 owed, 31 stage-6 checks | 1 |
 | Pyrelands | 0.1.0 locked | in-game acceptance, 2026-11-15 01:47 | visit 1 recorded, exit not met (`sc_ruins`, `sc_ullai` unmeasured) | 1 |
 | Gimme Some Slack | 0.1.0 locked | blind challenge, 2026-11-14 21:28 | cycle 1 exit not met: 1 Problem not fixed, 6 lane-1 FAIL rows | 1 |
-| Graffiti | none | no stage record (Designer step 5, waiting on him; coverage judge `not_covered`, 2 gaps) | "seed its record" | 0 |
+| Graffiti | none | no stage record (Designer step 5, waiting on the user; coverage judge `not_covered`, 2 gaps) | "seed its record" | 0 |
 | Pyrelands Mechanics | none | intake | refused `intake_closed` | 0 |
 
 Coverage at the lock, from `coverage_verdict.json` and `concept_tree.py gate`: Gimme Some Slack signed by the judge
-(`covered`, 2026-11-15); Explosive Knockback passed on his certificate past a `not_covered` with 6 gaps, and his card of
-2026-11-15 rewording a locked bar voided that certificate until he certifies the new tree
+(`covered`, 2026-11-15); Explosive Knockback passed on the user's certificate past a `not_covered` with 6 gaps, and the user's card of
+2026-11-15 rewording a locked bar voided that certificate until the user certifies the new tree
 (`RIMMANDRAKE_RECERTIFY_KNOCKBACK_TREE_AFTER_HIS_OWN_REWORDING`); FlowWorks signed under the retired Arbiter; Pyrelands
 unsigned.
 
@@ -461,20 +461,20 @@ From the skeptical review of 2026-11-15 (three GPT consults at xhigh; answers an
 was found false. Nothing here is decided and no code or bar was changed by the review. Each is a ledger item filed for
 the Conductor, with its acceptance test in the item.
 
-**Convergent** means it makes the code do what the spec or his words already say; the Conductor can build it.
-**Divergent** means it changes what he decided, or picks among choices the spec leaves open; it needs his word.
+**Convergent** means it makes the code do what the spec or the user's words already say; the Conductor can build it.
+**Divergent** means it changes what the user decided, or picks among choices the spec leaves open; it needs the user's word.
 Effort: S is under half a day, M a day or two, L several days.
 
 | item | change | evidence (section 9) | feasibility | build | test | kind |
 |---|---|---|---|---|---|---|
-| `RIMMANDRAKE_SEND_FIXES_TO_NEW_BLIND_JUDGE` | a FIXED Problem sends the mod back to a new blind judge, not out of the stage; the cycle counter counts judge runs | 1, 14 | easy | S | S | Convergent (his words) |
+| `RIMMANDRAKE_SEND_FIXES_TO_NEW_BLIND_JUDGE` | a FIXED Problem sends the mod back to a new blind judge, not out of the stage; the cycle counter counts judge runs | 1, 14 | easy | S | S | Convergent (the user's words) |
 | `RIMMANDRAKE_CLOSE_EXIT_READER_LOOPHOLES` | fixes need commands, a planted fault must be caught, UNSETTLED refuses, the first FAIL for a test stands, the savegame must be the run's, `filed` must name an item | 7 | easy | M | M (fixtures rewritten) | Convergent |
-| `RIMMANDRAKE_BIND_ADVANCE_TO_EXIT_READINGS` | `advance` refuses a forward move whose exit reading is not met, with an override carrying his word | 2, 8 | easy once 7 lands | S | S | Divergent: the exits are PROPOSAL in the spec |
-| `RIMMANDRAKE_REQUIRE_OWNER_EVENT_TO_PASS` | his walk to passed, and the Designer lock, need an owner ledger event, not a string or a prefix | 8 | easy | S | S | Convergent |
+| `RIMMANDRAKE_BIND_ADVANCE_TO_EXIT_READINGS` | `advance` refuses a forward move whose exit reading is not met, with an override carrying the user's word | 2, 8 | easy once 7 lands | S | S | Divergent: the exits are PROPOSAL in the spec |
+| `RIMMANDRAKE_REQUIRE_OWNER_EVENT_TO_PASS` | the user's walk to passed, and the Designer lock, need an owner ledger event, not a string or a prefix | 8 | easy | S | S | Convergent |
 | `RIMMANDRAKE_DERIVE_CHECKS_FROM_LOCKED_BARS` | the test table is compared with the locked bars; "progress" is measured from the checks, not the builder's flags; renames do not lift a stop | 9 | moderate | L | M | Convergent |
 | `RIMMANDRAKE_RESERVE_CAP_BEFORE_LAUNCH` | launch only if spent plus the run's cap fits the ceiling; blind and in-game spend recorded; unknown occupancy fails closed | 5, 10 | easy | S | S | Convergent |
 | `RIMMANDRAKE_BIND_STAGE_EVIDENCE_TO_ONE_BUILD` | the pass record (the build match at in-game acceptance and the walk brief are built by `RIMMANDRAKE_FOLD_STAGE_SEVEN_INTO_WALK_BRIEF_NO_VETO`) | 9, 7 | moderate | M | M | Convergent |
-| `RIMMANDRAKE_BIND_CERTIFICATE_TO_WHAT_HE_SAW` | the certificate names the gaps he saw and the tree hash, and his event must post-date the tree edit | 11 | easy | M | S | Divergent: which words carry a certificate |
+| `RIMMANDRAKE_BIND_CERTIFICATE_TO_WHAT_HE_SAW` | the certificate names the gaps the user saw and the tree hash, and the user's event must post-date the tree edit | 11 | easy | M | S | Divergent: which words carry a certificate |
 | `RIMMANDRAKE_HASH_EVERY_COVERAGE_INPUT` | the coverage judge's freshness covers every input it reads; a non-zero runner exit refuses; caps hold after a release | 12 | easy | S | S | Convergent |
 | `RIMMANDRAKE_EARN_CALIBRATION_BOTH_WAYS` | a brief signs in either direction only when calibrated; `calibrate` checks its cases ran and has a read-only status; advisory refusals do not raise repair; fix the registry's FlowWorks text | 12 | moderate | M | M | Divergent: spec open question 7 |
 | `RIMMANDRAKE_CHECK_PASSED_CONTRACT_EVIDENCE` | passed rows get the same evidence checks as refusals; `given` and `sha` are compared, not asserted; all-pass verdicts stored | 13 | easy | S | S | Convergent |
@@ -483,5 +483,5 @@ Effort: S is under half a day, M a day or two, L several days.
 
 Order that pays first: the new-blind-judge rule and the reader loopholes (they decide whether a mod that reached
 in-game acceptance on 2026-11-15 should have), then the ceiling reservation (money), then binding `advance` to the
-readings once he rules on the exits. Routing Stage 6 checks to SteveDesktop is already filed as
+readings once the user rules on the exits. Routing Stage 6 checks to SteveDesktop is already filed as
 `RIMMANDRAKE_AUTHOR_TESTQ_BLOCKS_STEVE_SITS_IDLE_BY_RULE`.

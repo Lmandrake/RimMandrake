@@ -27,13 +27,13 @@ verified CLI facts, read `~/dev/MandrakeWorkflows/skills/generating-images/refer
 
 ## 🔴 HOW BIG SHOULD THE TEXTURE BE? 128 px PER CELL OF OCCUPANCY
 
-**Owner's ruling, 2026-08-23:** *"2048x2048 be used for a 16x16 creature… 128 pixels per
+**The user's ruling, 2026-08-23:** *"2048x2048 be used for a 16x16 creature… 128 pixels per
 cell occupancy for modern, high quality art."*
 
     texture edge (px)  =  drawSize (cells)  x  128        then round UP to a power of two, floor 256, ceiling 1024
 
 The code for this rule is `common.canvas_for_cells` in `src/RimMandrake/Utils/artpipe/`. The art judge's
-`policy.canvas_rule` gives the same numbers. The floor of 256 is the owner's prefer-higher tiebreak
+`policy.canvas_rule` gives the same numbers. The floor of 256 is the user's prefer-higher tiebreak
 (`ART_PAINTERLY_RESTORATION_1`, 2026-09-14). The same ruling allows high resolution "as long as the user will actually
 see the resolution".
 
@@ -42,7 +42,7 @@ see the resolution".
 - A row with no `drawsize` field and no measured def reads as 1.0 cell, so the rule gives 256. Put the real `drawsize`
   on the row.
 
-**THE CEILING IS THE GENERATOR, NOT THE RULE — owner, 2026-09-02: "Accept, amend the contract."** The target is
+**THE CEILING IS THE GENERATOR, NOT THE RULE — the user, 2026-09-02: "Accept, amend the contract."** The target is
 128 px/cell. You cannot reach the target once `drawSize × 128` exceeds what the image model actually renders.
 
 - The model returns about **1.5 megapixels natively**. So a canvas beyond ~1024–1280 px is an upscale. The file is
@@ -57,7 +57,7 @@ see the resolution".
 - This exception covers the LARGE end only. Below the ceiling, 128 px/cell still binds. Nothing here licenses a
   1.0-cell animal under the 256 floor.
 
-**ZOOM-ONLY ART SCALES TO ITS ZOOM — owner, 2026-10-18:** *"That resolution limit should
+**ZOOM-ONLY ART SCALES TO ITS ZOOM — the user, 2026-10-18:** *"That resolution limit should
 always change if something can only be seen at certain zoom levels. Scale things
 rationally."*
 
@@ -217,7 +217,7 @@ python skills/generating-rimworld-sprites/scripts/validate_sprite.py \
 The validator grades each finding:
 
 - **REJECT** blocks.
-- **WARN** asks for a look. You or a naive judge looks, before any human (owner, 2026-10-22: nothing reaches him
+- **WARN** asks for a look. You or a naive judge looks, before any human (the user, 2026-10-22: nothing reaches the user
   unread).
 - `--strict` promotes warnings to blocks.
 
@@ -314,14 +314,14 @@ The sheet has two rows. The large row shows craft. The row at true sprite size s
 rows sit over a checkerboard, so transparency is visible and does not read as black. **The validator says shippable;
 only this says good.**
 
-🔴 **"Good" is judged by Opus-tier review, not the owner (owner's ruling, 2026-09-01).**
+🔴 **"Good" is judged by Opus-tier review, not the user (the user's ruling, 2026-09-01).**
 
 - A MACHINE proves art presence in game, against a screenshot or atlas. Presence faults are magenta, an invisible
   Graphic_Multi and a wrong texPath.
 - Opus evaluation grades art quality and style coherence.
-- The owner sees art only inside a staged review environment, and only for the calls that genuinely need him
+- The user sees art only inside a staged review environment, and only for the calls that genuinely need the user
   (`infrastructure/VALIDATION_LADDER.md`).
-- First, an agent or naive judge looks at every picture and drops the broken ones. Only then does he see the rest
+- First, an agent or naive judge looks at every picture and drops the broken ones. Only then does the user see the rest
   (`standing_rulings.md` §Nothing reaches the owner unread, 2026-10-22).
 
 ## Art direction that survives downscaling
@@ -346,13 +346,13 @@ Phrase all three positively in the prompt: "every fitting terminates flush again
 out". See `~/dev/MandrakeWorkflows/skills/generating-images/references/prompting.md`.
 
 - **Size a creature from its `drawSize`** (§HOW BIG SHOULD THE TEXTURE BE), never from a fixed edge. The 2026-09-13
-  finding that 512 shows no more than 256 was measured at vanilla zoom only. The owner is not convinced that it holds at
+  finding that 512 shows no more than 256 was measured at vanilla zoom only. The user is not convinced that it holds at
   the zoom levels of the current mod stack, so sizes err generous.
 - **Look at legibility with `art_zoom_sim.py`.** Downscale the candidate to on-screen tiers beside a same-tier vanilla
   control (vanilla small creatures ship at 128 px), and LOOK. At 32 px/cell two features carry a sprite: a few bold
   shapes, and a body value clearly apart from the ground. Fine surface detail turns to mud. Judge legibility by eye.
   Never refuse a sprite on a legibility number (`design/RimMandrake/art_judge_brief.md`, section B. Style).
-- 🔴 **No outlines (owner card, 2026-10-04; `art_judge_brief.md`, rule No outlines).** Value and colour contrast carry the silhouette.
+- 🔴 **No outlines (the user's card, 2026-10-04; `art_judge_brief.md`, rule No outlines).** Value and colour contrast carry the silhouette.
   A sprite without an outline is correct. A heavy drawn keyline is STYLE_OFF. `fill_queue.py` strips the retired
   black-outline clause from a row, and refuses a row that still says "black outline" or "keyline". That rule of the
   brief lists the exceptions by creature.
@@ -408,7 +408,7 @@ grade's other facings in one edit of one sheet.
     donor.
   - For a restyle, file **reference-less**: prompt + library images for inspiration only (BENCH 2026-09-13). Reskin-validate
     then does not run. Other checks can still fail the render, for example a wrong
-    canvas, a flat placeholder shape, or a picture that the owner banned.
+    canvas, a flat placeholder shape, or a picture that the user banned.
   - No legibility gate runs. The gate is off by default since 2026-09-14 (`ART_PAINTERLY_RESTORATION_1`). The daemon then
     records `skipped`, which is not a pass. So LOOK at the render (§5. Look at it).
 - **A brief can cite reference art that does not exist.** "Match `X`'s art" is checked only when the job's `reference`
@@ -419,14 +419,14 @@ grade's other facings in one edit of one sheet.
   instead.
   - The evidence: an enact redo for "make it alien / fails the Terran check" attached the rejected render as
     `canon_reference`. The generator redrew the rejected creature. The canon check flagged it twice (ulvassk, 2026-10-10).
-- **The canon check is an ADVISOR, never a gate** (owner, 2026-10-15, by card; `canon_check.py`). The check attaches its
+- **The canon check is an ADVISOR, never a gate** (the user, 2026-10-15, by card; `canon_check.py`). The check attaches its
   verdict to the picture. The check never fails a job, never blocks one and never files a retry. FAIL predicted 0 of 64
-  owner rejections. So never redraw on its score alone.
+  the user rejections. So never redraw on its score alone.
   - A job with a canon entry (`design/RimStarWars/canon_references/<slug>/description.md`) is graded on the `## Must show`
-    lines of the entry. The owner note is then context only.
-  - A job with no canon entry but with an owner note is graded on each sentence of the note. The note is the `owner_note`
+    lines of the entry. The user note is then context only.
+  - A job with no canon entry but with the user note is graded on each sentence of the note. The note is the `owner_note`
     field. When the field is empty, the note is the tail of the prompt. The tail starts at the first sentence that names
-    the owner, a rejection or a ruling.
+    the user, a rejection or a ruling.
   - The check grades a workflow clause ("generate AFTER the source is settled") as a visual requirement, and flags it.
     Mark such a clause with the job's `canon_na` + `canon_na_reason`. Do not retry the render.
   - A note with only provenance ("decision taken by question card …") has only n/a lines. The verdict is then
@@ -472,7 +472,7 @@ Full validation plan (PROVE/EXPECT/LIES, how sprite checks lie, worked example):
 
 ## What he has shown that he likes
 
-What the owner has shown that he likes is in `design/RimMandrake/art_style_memory.md`. That file is a reference, not a constraint.
+What the user has shown that the user likes is in `design/RimMandrake/art_style_memory.md`. That file is a reference, not a constraint.
 
 ## Reference
 

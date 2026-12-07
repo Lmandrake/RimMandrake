@@ -4,7 +4,7 @@ Written 2026-09-17 on the **Mac laptop**, offline, against the working tree at
 `f873119d9` (plus 28 uncommitted walk edits from a repair sweep another window was
 running while this was measured — where that matters it is said explicitly).
 
-**Owner's ask, verbatim:** *"launch a thorough assessment of the current process to see
+**The user's ask, verbatim:** *"launch a thorough assessment of the current process to see
 if we can pull out more of what LLM's are doing in the whole rimflow, northstar, and all
 other aspects of this rimworld build system into deterministic Python code to make it
 more robust. This is a critical maturation of our system and will speed us up a LOT."*
@@ -203,7 +203,7 @@ refuses correct work gets disabled.
 - **Whether the assertion is the RIGHT assertion.** `walklint` proves
   `mandrake.rm.flowworks` exists; it cannot know that step 1 should also be watching for
   a terrain-load error, or that the step tests something the mod no longer does. That is
-  the judgement the FlowWorks walk-through with the owner produced (three rulings that
+  the judgement the FlowWorks walk-through with the user produced (three rulings that
   *deleted* lines), and it stays a bench sitting.
 - **Whether a walk is complete.** A walk can name only real identifiers and still prove
   nothing.
@@ -235,7 +235,7 @@ refuses correct work gets disabled.
 ### Who catches a wrong answer
 
 Per `Agent_Policy.md`'s table: **a selftest, before anyone reads it → row 1 → Sonnet is
-safe to build it (no Haiku: owner 2026-10-31).** The checker's own correctness sits on row 1 too, because
+safe to build it (no Haiku: the user 2026-10-31).** The checker's own correctness sits on row 1 too, because
 `selftest_walklint.py` asserts against fixtures with known-bad and known-good walks.
 The `walklint-ok` escapes are row 2 — the next agent reading the file re-derives the
 reason. **The one row-3 decision is scoping** (which id classes are in scope at all),
@@ -280,7 +280,7 @@ Pure Python, no game, no bridge, ~0.5 s.
 
 Exit 1 on any failure. Print, for every finding, the **remedy verb** —
 `rimflow capability retire <name> --owner-said …`, `git mv <walk>`, or "this walk's mod
-was absorbed into `<X>`; merge or delete it (owner's call)".
+was absorbed into `<X>`; merge or delete it (the user's call)".
 
 **Two structural fixes that belong with it, both small:**
 
@@ -301,12 +301,12 @@ commit hook — same reason as C1.
 - **Which walk should OWN a shared mod folder.** When 7 walks point at `SWBestiary`, the
   right answer is a design decision: merge the six into `SWBestiary.md`, keep them as
   per-feature walks with a new `feature:` key, or delete them. The item file for today's
-  repair says exactly this — *"the three ownership decisions are his and are not
+  repair says exactly this — *"the three ownership decisions are the user's and are not
   delegated."* `doctor` must **report and stop**, never repoint.
 - **Whether an absorbed mod's walk still describes real behaviour.** Absorption can
   preserve or destroy a feature; only reading the code says which.
 - **Whether a capability rung is honest.** 13 of 58 rows carry evidence
-  `"owner-ruled promotion 2026-09-08 (UNCERTAIN tier accepted…)"` — his call, recorded,
+  `"owner-ruled promotion 2026-09-08 (UNCERTAIN tier accepted…)"` — the user's call, recorded,
   not derivable.
 
 ### Cost and risk
@@ -319,13 +319,13 @@ dangerous mode is again an empty read** — if `modcheck_status.json` fails to l
 ### Who catches a wrong answer
 
 Row 1 (a selftest) for the assertions. **Row 3 for the ownership calls it surfaces** —
-they become owner cards, which is why `doctor` reports and never repairs.
+they become the user's cards, which is why `doctor` reports and never repairs.
 
 ---
 
 ## 5. C3 — Bar-scoped north-star hash — 🔴 DECLINED BY THE OWNER, 2026-09-17
 
-⛔ **Do not build this.** Put to him as a card the day this assessment landed; his answer,
+⛔ **Do not build this.** Put to the user as a card the day this assessment landed; the user's answer,
 verbatim: *"Change no code — you just re-validate when prose is corrected."*
 `NORTHSTAR_HASH_SCOPE_1` is **dropped — declined, not deferred.**
 
@@ -336,7 +336,7 @@ what that remedy COSTS, not an argument for changing the cut. The build plan tha
 (canonical-form surgery, a `rehash` verb, the migration) is deleted — git holds it at
 `d11280cda`.
 
-🔑 One consequence he ruled on separately, and KEPT: the spec's **§6a per-axis cut** survives.
+🔑 One consequence the user ruled on separately, and KEPT: the spec's **§6a per-axis cut** survives.
 It is a different, narrower change that costs no re-validation, and without it no read line can
 be added to an already-validated walk. See `design/RimMandrake/north_star_validation_spec.md`
 §6a — that is where this rule now lives.
@@ -361,7 +361,7 @@ canonical bytes `northstar._canonical()` actually hashes:
 | `AtmosphericBase.md` | DRAFT | 15,643 | 88 / 194 | 53 % |
 | `Oracle.md` | DRAFT | 8,860 | 74 / 129 | 40 % |
 
-So **roughly half of every one of the owner's validations is bytes that carry no bar**,
+So **roughly half of every one of the user's validations is bytes that carry no bar**,
 and correcting any of them silently reverts VALIDATED → DRAFT, at which point
 `bar_for()` returns `[]`, `visual_floor` finds nothing uncovered, and **the mod quietly
 stops being refused.** The failure is silent in the worst direction: it makes a gate
@@ -379,7 +379,7 @@ already fired live once (Graffiti, 2026-09-16). **Documentation hygiene and vali
 in direct conflict, and the conflict is a choice about which bytes get hashed.**
 
 *(The build plan that followed this measurement — canonical-form surgery, a `rehash`
-verb, the migration — is deleted per the owner's 2026-09-17 ruling above; git holds it
+verb, the migration — is deleted per the user's 2026-09-17 ruling above; git holds it
 at `d11280cda`. Do not resurrect it without a fresh ruling.)*
 
 ---
@@ -441,7 +441,7 @@ as a threshold on the counts themselves.
   are the live examples. The script reports the count and **must not bucket them** —
   "1 PNG, owner call" is the honest cell.
 - **Whether a mod's visual surface is its EXPERIENCE.** `MandrakePatches` ships 10 PNGs
-  across 6 walks' worth of one-texture fixes; whether that owes a north star is his call.
+  across 6 walks' worth of one-texture fixes; whether that owes a north star is the user's call.
 - **Everything the bar itself says.** Untouched.
 - **Whether a `shows=` claim is honest** — that a component really does photograph the
   thing it claims. That is what the judge is for, and the judge is not in scope.
@@ -473,7 +473,7 @@ ZERO lines and still exits 0"*).
 **Fix, ~15 lines:** `validate` refuses when `must_show` is empty, naming the expected
 line format and pointing at a VALIDATED walk to copy. Print the counts
 (`13 must-show + 3 cannot-show`) **before** the `--owner-said` gate as well as after, so
-a zero is visible in the dry run he reads. Add the case to `selftest_northstar.py`.
+a zero is visible in the dry run the user reads. Add the case to `selftest_northstar.py`.
 
 **Cannot capture:** whether a non-empty checklist is a *good* checklist. Nothing here
 touches that.
@@ -563,10 +563,10 @@ and ORPHANED as **separate** numbers so they can never merge again.
 *Also worth a decision, not a change:* `find_untracked` scans only `src/` for
 `.py|.cs|.xml`, so `.claude/hooks/*.py` (23 files, one of which gates every commit) and
 `skills/**/*.py` are outside the census entirely — **CONFIRMED** from
-`UNTRACKED_SCAN_DIR = "src"`. Whether they should be in scope is his call.
+`UNTRACKED_SCAN_DIR = "src"`. Whether they should be in scope is the user's call.
 
 **C8 — the canon census, ended.** **CONFIRMED, 0.03 s:** 137 entry dirs (23 `droid_*`);
-**24** carry `**RULED**`; `gizka` carries a ruling in free-form prose (a dated owner
+**24** carry `**RULED**`; `gizka` carries a ruling in free-form prose (a dated the user
 quote with no marker) → **25**, exactly CLAUDE.md's corrected figure; **111** carry the
 `(empty — owner has not reviewed…)` boilerplate in **seven** different wordings
 (re-MEASURED 2026-09-18 — this said four, and four is wrong: they differ by
@@ -576,7 +576,7 @@ ruling section is genuinely blank. So: a `canon census` verb that prints
 `ruled / unruled / non-conforming`, plus a lint that a `## ruling` body must be either
 the boilerplate empty marker or a `**RULED**` block. **That converts the number two
 subagents once disagreed about (2 vs 25) into a derived one.** Residue: whether an entry
-*needs* a ruling — his, per `AGENT_BRIEF.md` ("he rules only on ambiguity, deliberate
+*needs* a ruling — the user's, per `AGENT_BRIEF.md` ("the user rules only on ambiguity, deliberate
 departures and contested regens"). Do not add a "needs ruling" heuristic.
 
 **C9 — a red checker is a disbelieved checker.** `selftest_documented_commands.py` fails
@@ -595,14 +595,14 @@ line. **`UNMEASURED` is not `FAILED`, and printing them identically is the same 
 
 This list is as important as the ranked one. Each of these looks convertible and is not.
 
-1. **Whether art looks right.** His standing rule is *"iterate by LOOKING"*; realism is
+1. **Whether art looks right.** The user's standing rule is *"iterate by LOOKING"*; realism is
    not scoreable. The repo already holds the counterexample:
    `Gizka_north.png` scores **0.845** mirror-symmetry and passes the 0.80 floor in
    `art_checks.facing_symmetry` while being an unmistakable right-facing side profile —
    *"use this case as the counterexample whenever someone argues a numeric gate makes
    visual judgement unnecessary"* (LESSONS_INBOX, 2026-09-15). ⛔ Do not add a numeric
    art gate.
-2. **Sound.** He ruled today that sound is validated by playtesting, never by a script.
+2. **Sound.** The user ruled today that sound is validated by playtesting, never by a script.
    Spec §12 already records `must hear` as *"ruled, and deliberately not a gate"*. Leave
    it.
 3. **`judge.py`.** It is already correctly shaped: one narrow factual question per bar,
@@ -613,14 +613,14 @@ This list is as important as the ranked one. Each of these looks convertible and
    until the evidence artifact is a frame sequence, because `shots[-1]` under a
    single-image prompt cannot settle a claim about motion (10 of AtmosphericBase's 23
    bars were that shape).
-4. **Distilling `### must show` lines from his vision prose.** This is Fable work by
+4. **Distilling `### must show` lines from the user's vision prose.** This is Fable work by
    design (`NORTH_STAR_WALK_AUTHORING_1`), and today's FlowWorks sitting is the proof:
-   reading the checklist to him line by line produced three rulings that **deleted** art
+   reading the checklist to the user line by line produced three rulings that **deleted** art
    and collapsed two art systems into one. No script produces that.
 5. **Auto-repointing a stale `subject:` path.** Tempting — 25 of 26 were repointed by a
    sweep this morning — and it is exactly where the automation should have stopped. The
    repoint is what **created** the 9-way collisions in §1: 7 walks now legitimately
-   claim `SWBestiary`. `doctor` must report; the merge-or-delete call is his.
+   claim `SWBestiary`. `doctor` must report; the merge-or-delete call is the user's.
 6. **Stale-drop rulings.** The Charter's *"one grep/probe — if it doesn't prove the item
    live, drop"* is a judgement with real cost when wrong, and `Agent_Policy.md` already
    puts it on row 3. A script can surface *candidates* (no event in N days, no citing
@@ -629,13 +629,13 @@ This list is as important as the ranked one. Each of these looks convertible and
 7. **Deriving capability rungs from disk.** `content=authored` is a claim that art is
    *authored*, not that PNGs exist; **10 of 58** rows already carry a folder survey as
    their evidence, and turning that into the rung itself would launder a file count into
-   a maturity claim. 13 more rows are explicit owner promotions on UNCERTAIN evidence.
+   a maturity claim. 13 more rows are explicit the user promotions on UNCERTAIN evidence.
    The right conversion is C2's *existence* check, not the rung.
 8. **`block_canon_contradiction.py` / `check_canon.py`.** Already the pattern we want,
    already blocking, already with a reasoned escape hatch. It should be *copied*, not
    re-solved.
 9. **Making any of these a blocking `PreToolUse` commit hook.** `queue_lint.py`'s
-   docstring records the owner's 2026-08-15 ruling — *"a hook that refuses a commit
+   docstring records the user's 2026-08-15 ruling — *"a hook that refuses a commit
    costs more than the miscount it prevents, and a seat that hits it mid-flow will work
    around it"* — and the compound-command trap (a `PreToolUse` refusal kills the file
    write chained ahead of it) makes it actively dangerous for checkers whose findings are
@@ -654,7 +654,7 @@ Each of these was run in this session, on this laptop, offline, in the times sho
 | 5 unknown `RM_/RSW_/RUT_` ids | index `<defName>`, `Name="…"` from `src/**/*.xml` + `class\|struct\|enum\|interface` and `RM_*\|RSW_*\|RUT_*` from `src/**/*.cs` (6,372 symbols, 0.68 s), diff against backticked walk tokens |
 | 24 unresolvable walk names; 9 shared subjects over 30 walks | `os.path.isdir("src/<tier>/<basename>")`; group walks by `subject:` |
 | `FluidCanals GREEN`, `FlowWorks NEVER RUN`, `Pits GREEN` vs `STALE` | `modcheck/cli.py status`, then `status Pits` / `status FluidCanals` / `status FlowWorks` |
-| 3 dead capability rows; 10 folder-survey rows; 13 owner-promotion rows | `RIMFLOW_SEAT=BENCH rimflow capability list`, resolve each name against `src/` |
+| 3 dead capability rows; 10 folder-survey rows; 13 user-promotion rows | `RIMFLOW_SEAT=BENCH rimflow capability list`, resolve each name against `src/` |
 | 47–57 % prose under the hash | `northstar._section_lines` → `_canonical`, classify each canonical line as bar-line-or-continuation vs not |
 | 44 bars bind, 0 covered; zero `shows=` in the repo | `northstar.parse` per walk × regex `shows\s*=` over all 17 `validation.py` |
 | 40/38 PNG split; 3,426 PNGs in the top four; 27 walks with PNGs and no `[S]` | walk each subject folder counting `*.png`; regex `^\s*\d+\.\s*\[([LDBS])\]` — 0.38 s total |
@@ -679,7 +679,7 @@ replaces, on today's evidence alone, is a bench sitting plus a full agent run pl
   shipped; `WALK_FEATURE_KEY_1` (closed `07d349bc5`) taught `doctor` the `feature:` key,
   which collapsed the ORPHAN_WALK and SUBJECT_COLLISION findings that made up most of it.
   🔑 That drop is the fix landing, not findings being swept under a rug.
-- **C3 bar-scoped north-star hash** — 🔴 **DECLINED by the owner** 2026-09-17, see §5.
+- **C3 bar-scoped north-star hash** — 🔴 **DECLINED by the user** 2026-09-17, see §5.
 - **C5 `validate` refuses a zero-bar section** — shipped 2026-09-17.
 - **C7 the phantom backlog** — shipped 2026-09-18 (`4de31d6f5`). `prune --apply` dropped 97;
   `list` now prints a TALLY counting ORPHANED apart from DIRTY, sharing ONE predicate with
@@ -740,7 +740,7 @@ replaces, on today's evidence alone, is a bench sitting plus a full agent run pl
 ### 🔴 The walk findings do NOT need a decision sheet — and the "orphan walks" are not rot
 
 A 43-row decision sheet was built for these findings on 2026-09-18 and **deleted the same
-day**, on the owner's instinct (*"this doesnt feel like a sheet I should be asked"*) which
+day**, on the user's instinct (*"this doesnt feel like a sheet I should be asked"*) which
 re-measurement confirmed. What the findings actually are, MEASURED with a subject parser
 that reads the walk's own `subject:` line:
 
@@ -752,7 +752,7 @@ that reads the walk's own `subject:` line:
 | absorbed, with an absorber proven on disk | 1 |
 | **genuinely orphaned** | **0** |
 
-So there is nothing here for him to adjudicate row by row: 31 of 33 are mechanical fixes
+So there is nothing here for the user to adjudicate row by row: 31 of 33 are mechanical fixes
 decidable from disk. ⛔ Do not rebuild that sheet.
 
 🔑 **`ORPHAN_WALK` and `SUBJECT_COLLISION` are the same phenomenon, and neither is decay.**
@@ -762,7 +762,7 @@ sharing a live mod's subject** — roughly a third of the corpus, deliberate, an
 document someone wrote. The 24 ORPHAN_WALKs and 10 SUBJECT_COLLISIONs are that convention
 being rejected by an assertion that does not model it. The open question is therefore a
 design one — adopt the convention with a `feature:` key, or collapse 34 walks into 10 — and
-it is the owner's, still unruled.
+it is the user's, still unruled.
 
 ⚠️ One trap paid for here: a walk's subject `packageId` is **backticked in 28 walks, bare in
 34, absent in 16**. The sheet generator's backtick-only regex read `None` for 50 of 78 and
@@ -784,12 +784,12 @@ for three different reasons:
    success. It is also the cheapest thing here and its evidence base is 100 % measured.
 2. **C2 stops the class from recurring and needs no new concepts** — it only asserts
    that five registries agree about a name, using facts the ledger already holds. It also
-   surfaces the three ownership cards the owner has to rule on before any more north-star
+   surfaces the three ownership cards the user has to rule on before any more north-star
    authoring is worth doing.
 3. **C3 removes the only place in this system where correct documentation and a valid
    approval are in direct conflict.** Half of every validation is prose today, a walk is
    knowingly carrying false sentences to protect a hash, and it has already fired once.
-   It goes third only because it is the one candidate that needs his word first — the
+   It goes third only because it is the one candidate that needs the user's word first — the
    id-plus-prose boundary in §5 is a card, not a decision for the builder.
 
 C4 and C5 are an hour each and should ride along with C2 and C3 respectively. C7 is one

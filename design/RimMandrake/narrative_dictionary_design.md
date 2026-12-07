@@ -1,11 +1,11 @@
 <!-- status: approved-design, pilot not built -->
 # Narrative Dictionary — design spec
 
-**Status: design approved by the owner at the bench, 2026-09-15. Nothing built.**
+**Status: design approved by the user at the bench, 2026-09-15. Nothing built.**
 Pilot is filed as `NARRATIVE_DICTIONARY_PILOT_1`.
 
 **Tags**, following `beautiful_tilemap.md`'s convention:
-`CONCEPT` = the owner's idea as given · `VERIFIED` = measured against files in this
+`CONCEPT` = the user's idea as given · `VERIFIED` = measured against files in this
 repo, on the machine and date named · `SOURCED` = grounded in a fetched source, cited ·
 `ANALYSIS` = added reasoning, decided in this session.
 
@@ -13,12 +13,12 @@ repo, on the machine and date named · `SOURCED` = grounded in a fetched source,
 
 ## 1. The concept — `CONCEPT`
 
-Owner, 2026-09-14, verbatim: *"Run through every object in the game for its LOOKS…
+The user, 2026-09-14, verbatim: *"Run through every object in the game for its LOOKS…
 and decide from a NARRATIVE point of view why you might use it. Compile a 'narrative
 dictionary' for the Rimworld agentic system to use to construct tile-based maps with
 meaning."*
 
-His two worked examples, which turn out to sit on established vocabulary (§4):
+The user's two worked examples, which turn out to sit on established vocabulary (§4):
 
 > Stencilled text on the ground looks governmental, authoritarian, industrial,
 > old/worn, powerful, organized, but it also can be used to make SPACES, DIRECTION,
@@ -31,7 +31,7 @@ concrete dressed tiles.
 
 ## 2. What was decided in this session — `ANALYSIS`
 
-Five rulings, each the owner's choice among presented options.
+Five rulings, each the user's choice among presented options.
 
 | # | Decision | Consequence |
 |---|---|---|
@@ -44,13 +44,13 @@ Five rulings, each the owner's choice among presented options.
 ### 2a. Why there is no role layer — `ANALYSIS`
 
 An abstract role vocabulary (`CONTAINER_LARGE`, `MARK_FLOOR`) was proposed and the
-owner rejected it: *"This is the piece that goes from gamecontentdesign to the actual
+the user rejected it: *"This is the piece that goes from gamecontentdesign to the actual
 tilemap, so I'd need to be convinced we need yet another intermediate representation
 with the roles specified."*
 
-He was right, and the arguments for it did not hold:
+The user was right, and the arguments for it did not hold:
 
-- **Promotion to a generic repo was YAGNI** — he had already ruled "build here,
+- **Promotion to a generic repo was YAGNI** — the user had already ruled "build here,
   promote later."
 - **The gap ledger does not need roles.** A gap is "this claim has no adequate
   candidate, or all candidates fail legibility" — computable directly over defNames.
@@ -117,7 +117,7 @@ each). File numbers below cite that folder.
 | **State / time** | *in situ · disturbance · killed object · midden · assemblage · fill*; patina: *acquired vs applied · verdigris · distressing · repatination* | archaeology (014), patina (015) |
 | **Legibility / salience** | measured footprint, contrast, silhouette; *perceivable / hidden / false* | Gaver, Norman (005, 006) |
 | **Stewardship** | is anyone maintaining this | broken windows (024) |
-| **Abundance** | how resourced this place is | owner's ruling, §4c |
+| **Abundance** | how resourced this place is | the user's ruling, §4c |
 | **Emergent use** | designed-for vs worn-in by behaviour | desire paths (023) |
 
 ### 4a. Connotation has no principled structure, and that is the finding — `SOURCED`
@@ -151,7 +151,7 @@ responsible (024). Mapping "squalid" onto a scavenger clan and "orderly" onto an
 Empire would import a real-world prejudice structure into a dictionary that then
 generates at scale.
 
-The owner ruled the two axes independent: **poverty never implies neglect.** Jawa
+The user ruled the two axes independent: **poverty never implies neglect.** Jawa
 spaces read as intensely maintained but materially poor — nothing wasted, everything
 repaired, salvage sorted. Imperial ruins read as resourced and abandoned. This makes
 the clan's competence visible instead of its poverty.
@@ -194,7 +194,7 @@ VIGNETTE  "interrupted departure"
 
 ### 5a. Traceability is a required field — owner's ruling — `CONCEPT`
 
-Owner, 2026-09-15: *"This should protect against 'I put a bunch of stone blocks on the
+The user, 2026-09-15: *"This should protect against 'I put a bunch of stone blocks on the
 floor because that represents the broken doorway' (no it doesn't, there's no
 traceability between the deconstructed door blocks and the violence of its death in
 the image)."*
@@ -227,7 +227,7 @@ Rubble Landscape, Forbidding Blocks (010).
 ## 6. The generation algorithm comes from the streamer study — `VERIFIED`
 
 `research/RimMandrake/samuel_streamer_study/02_TECHNIQUE_ANALYSIS.md` Part 2, studied
-from a human world-builder, independently states the algorithm the owner chose as
+from a human world-builder, independently states the algorithm the user chose as
 "mood as a filter":
 
 > **Trick 1: One-sentence premise, then subtract everything that contradicts it.**
@@ -256,11 +256,11 @@ or impact spall. Across the live 628-mod set (def dump, 2026-09-26) a thin vanil
 base does exist. `Filth_BlastMark` is a 3x3 floor explosion, `Filth_BloodSmear` is a crawl
 trail, `Filth_DriedBlood` is aged blood, and Ash, MachineBits, RubbleBuilding and
 ScatteredDocuments are there too. But nothing marks a wall, nothing has a heading, and
-only blood has an aged form. The owner proposed the event-trace props library before
+only blood has an aged form. The user proposed the event-trace props library before
 this was counted, and it remains the largest hole in the object universe for narrative
 purposes. Inventory and scope:
 `design/RimMandrake/narrative_dictionary_pilot/GAPS.md` §3–4. Terrain is our one real strength, which
-suits the owner's stated interest in ground coloration.
+suits the user's stated interest in ground coloration.
 
 ## 7. The pilot and its test — `ANALYSIS`
 
@@ -279,7 +279,7 @@ category** — i.e. what `structure_procedural_spec.md` does today.
 Each is composited to an image with PIL at play zoom, order shuffled, condition
 hidden, **filenames and defNames withheld from the reviewer** (otherwise the blinding
 is theatre). The reviewer is naive — no brief — and is asked the general question the
-owner specified:
+the user specified:
 
 > *"Describe this room."* and *"What does it appear happened here in the past to
 > explain this room?"*
@@ -297,15 +297,15 @@ dictionary is decoration, and that is a real possible outcome.
    would never see, inflating the score.
 
 ⇒ **Validate the proxy once.** One pair of dressings built in the real game on the
-owner's machine, screenshotted, read by him. If his read agrees with the offline
+the user's machine, screenshotted, read by the user. If the user's read agrees with the offline
 verdict, the proxy is trusted for iteration. If not, the offline loop is measuring
-something else and we learn that at batch 1. Owner's sequencing: the naive-reviewer
+something else and we learn that at batch 1. The user's sequencing: the naive-reviewer
 gate comes first — *"If it passes that, THEN it's worth showing the human for
 refinement."*
 
 ### 7b. Metric-driven iteration, and its two regimes — owner's ruling — `CONCEPT`
 
-The owner raised iterative local-model optimisation against the score as an
+The user raised iterative local-model optimisation against the score as an
 experiment, and ruled on how much caution it deserves. Verbatim: *"YES, eventually,
 it becomes a micro-increment metric optimizer. But at first that metric gets rid of a
 sea of junk and provides excellent goal-based guidance to get you most of the way.
@@ -317,11 +317,11 @@ normal and acceptable."*
 | regime | what the metric does | posture |
 |---|---|---|
 | **Coarse** | culls a sea of junk; strong goal-based guidance; gets most of the way | optimise freely — this is the regime the loop is built for |
-| **Refinement noise** | many decisions each weakly affecting the gradient; metric increase decouples from real improvement | bring in a held-out reviewer and the owner's eyes |
+| **Refinement noise** | many decisions each weakly affecting the gradient; metric increase decouples from real improvement | bring in a held-out reviewer and the user's eyes |
 
 ⇒ **Build the loop and run it.** The refinement-noise regime is an expected later
 stage, not a precondition, and the transition is **detected rather than assumed** —
-his criterion: watch for *measurable positive influence* diverging from *metric
+the user's criterion: watch for *measurable positive influence* diverging from *metric
 increase*. Something to notice together, not a reason for up-front ceremony.
 
 (Unchanged and unrelated: never fabricate a verifier's output, never edit a grader to
@@ -332,7 +332,7 @@ pass. Those are honesty rules, not calibration.)
 | Caution | Rail |
 |---|---|
 | Overwarning and clutter dilute signal; signage clustering exists to prevent overload (002, 011) | A density **ceiling per claim**. Note `structure_procedural_spec.md` sets a clutter *floor* — both are needed. |
-| Decorated ≠ lived-in (032, 039). Lived-in is asymmetry, accumulated imperfection, wear following use; decorated is symmetry, matched sets, pristine curation | Independently confirms the owner's own R3 (furniture must break grid regularity by wall-hugging and jitter), reached by rejecting 21 templates. |
+| Decorated ≠ lived-in (032, 039). Lived-in is asymmetry, accumulated imperfection, wear following use; decorated is symmetry, matched sets, pristine curation | Independently confirms the user's own R3 (furniture must break grid regularity by wall-hugging and jitter), reached by rejecting 21 templates. |
 | Symbols do not transfer across cultures (038) | Jawa and Imperial conventions must be taught in-fiction, redundantly, on first appearance — never borrowed and assumed legible. |
 | False and hidden affordances waste the budget (005) | Legibility is checked on every claim-bearing placement, not only on landmarks. |
 
@@ -353,7 +353,7 @@ here.** Two of its structures are adopted directly because they are right:
 `beautiful_tilemap.md` §2a marks as `VERIFIED` a 44-map hand-authored `.rws` corpus at
 `research/RimMandrake/hand_authored_maps/`, decoded 44 of 44. **On this macOS laptop
 that corpus holds 0 `.rws` files** — the path is gitignored (`.gitignore:57`, "~470MB")
-and only `README.md` stubs are present. The measurement was taken on the owner's
+and only `README.md` stubs are present. The measurement was taken on the user's
 Windows box and remains true there. It is simply not an asset the offline pilot can
 use.
 

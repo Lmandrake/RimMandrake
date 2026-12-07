@@ -8,7 +8,7 @@ the terminal repaint paints from. The terminal repaint is the single paint of th
 - `src/RimMandrake/Utils/paint_inputs_build.py` reads the last column of the table (`PAINT` / `NO PAINT`). Keep each row
   starting `` | `defName` | ``.
 
-🔴 **A biome of ours on 0 tiles is not a defect** (owner, 2026-09-20: *"Don't worry about worldmap painting. Once
+🔴 **A biome of ours on 0 tiles is not a defect** (the user, 2026-09-20: *"Don't worry about worldmap painting. Once
 we have all the biomes in mods we will do the painting once and for all."*). A tile count here gates no build work.
 
 **Where we are.**
@@ -44,7 +44,7 @@ we have all the biomes in mods we will do the painting once and for all."*). A t
 | defName | label | source folder / deployed package | tiles on the dev start (census 2026-11-01) | notes | paint verdict |
 |---|---|---|---|---|---|
 | `RM_Stillsand` | the Stillsand | `src/RimMandrake/Stillsand` / `mandrake.rm.biomes` | 3,969 | carries the home tile 17011 and its neighbours | PAINT |
-| `RUT_Umbra` | Auroral Umbra | `src/RimUtinni/UtinniPatches` / `mandrake.rut.patches` | 2,531 | stays `RUT_` (owner 2026-10-19, `13_owner_rulings_2026-10-19.md` row 18); its last donor ref, `PoisonShrub`, is ported by `DONOR_BIOME_MODS_RETIRE_ZERO_TILES_LEFT` | PAINT |
+| `RUT_Umbra` | Auroral Umbra | `src/RimUtinni/UtinniPatches` / `mandrake.rut.patches` | 2,531 | stays `RUT_` (the user 2026-10-19, `13_owner_rulings_2026-10-19.md` row 18); its last donor ref, `PoisonShrub`, is ported by `DONOR_BIOME_MODS_RETIRE_ZERO_TILES_LEFT` | PAINT |
 | `RM_LongShade` | the Long Shade | `src/RimMandrake/LongShade` / `mandrake.rm.biomes` | 2,390 |  | PAINT |
 | `RM_TheRot` | the Rot | `src/RimMandrake/TheRot` / `mandrake.rm.biomes` | 2,204 |  | PAINT |
 | `RM_Wastes` | the Wastes | `src/RimMandrake/Wastes` / `mandrake.rm.biomes` | 1,853 (as `RM_Wasteland`) | R3 tiles sit on the old hash of `RM_Wasteland` (18404, unresolved in today's dump); the re-stamp moves them onto `RM_Wastes` (`BIOME_DEFNAME_MIGRATION_WAVE_1`). `generatesNaturally=false`; stamping ignores the flag | PAINT |
@@ -56,7 +56,7 @@ we have all the biomes in mods we will do the painting once and for all."*). A t
 | `RM_TwilightSea` | the Twilight Sea | `src/RimMandrake/TerminalBiomes` / `mandrake.rm.biomes` | 607 |  | PAINT |
 | `RM_Cauldron` | the Cauldron | `src/RimMandrake/Cauldron` / `mandrake.rm.biomes` | 546 |  | PAINT |
 | `RM_GreySea` | the Grey Sea | `src/RimMandrake/TerminalBiomes` / `mandrake.rm.biomes` | 472 |  | PAINT |
-| `RM_TheScald` | the Scald | `src/RimMandrake/TerminalBiomes` / `mandrake.rm.biomes` | 312 | no placement edit: tiles stay at arc ~35 (owner card 2026-10-22, `SCALD_PLACEMENT_DECIDE_ARC_OR_THERMOMETER`); only its temperature is stamped (`world/scald_temperature.csv`) | PAINT |
+| `RM_TheScald` | the Scald | `src/RimMandrake/TerminalBiomes` / `mandrake.rm.biomes` | 312 | no placement edit: tiles stay at arc ~35 (the user card 2026-10-22, `SCALD_PLACEMENT_DECIDE_ARC_OR_THERMOMETER`); only its temperature is stamped (`world/scald_temperature.csv`) | PAINT |
 | `RM_RustCathedral` | the Rust Cathedral | `src/RimMandrake/RustCathedral` / `mandrake.rm.biomes` | 236 |  | PAINT |
 | `RM_Greentide` | the Greentide | `src/RimMandrake/Greentide` / `mandrake.rm.biomes` | 235 |  | PAINT |
 | `RM_WeepingStones` | the Weeping Stones | `src/RimMandrake/WeepingStones` / `mandrake.rm.biomes` | 223 | `generatesNaturally=false`; stamping ignores the flag | PAINT |
@@ -100,14 +100,14 @@ Counted from the table, 2026-11-01. The table then had a row for each twin. The 
   - Until the re-stamp lands, those 3,359 tiles (1,853 + 1,506) decode as unknown hashes on today's list.
 - **No biome placement edits are ruled.** The Scald stays put (card 2026-10-22). The Warscar pilgrim camps and the six
   geological landmarks are world objects, not biome edits.
-- **The twins are deleted** (`BIOME_TWINS_RETIRE_TWENTY_FIVE_FROZEN`, owner card 2026-11-06).
+- **The twins are deleted** (`BIOME_TWINS_RETIRE_TWENTY_FIVE_FROZEN`, the user's card 2026-11-06).
   `CANONICAL_ASHKARR_START_2026-09-12.rws` stays on disk as a record only. Nobody expects that save to load correctly
   any more.
 
 ## Roster hole-filling policy — owner, 2026-09-22
 
 The one-animal-one-biome law (`BIOME_SPECIFIC_FAUNA_LAW_1`, dropped) once withdrew species from rosters and left holes.
-Evictions are stopped (`CLAUDE.md` §Biomes, rosters and seas). The other half of his law says that holes are filled with **new** creatures. He scoped when that happens:
+Evictions are stopped (`CLAUDE.md` §Biomes, rosters and seas). The other half of the user's law says that holes are filled with **new** creatures. The user scoped when that happens:
 
 > *"We will fill rosters as per-biome work continues. Only fill the mostly finished biomes as
 > needed: deep desert, desert, rot, pyrelands, lantern deeps. Others we will work

@@ -1,6 +1,6 @@
 # Yayo's Combat 3 — the full engine analysis
 
-Owner order, typed 2026-10-10: *"We need a DEEP analysis of what Yayo does spelled out beyond its renormalization.
+The user order, typed 2026-10-10: *"We need a DEEP analysis of what Yayo does spelled out beyond its renormalization.
 animations. differing scaling logic / algorithms. Everything. Not to be done lightly. I very much doubt it's just
 some normalization."* Offline: no bridge, no game, no mod list changed. Supersedes the depth of
 `design/RimMandrake/mod_deepdive_yayo.md` (§11 lists what that one missed). Card: `design/RimMandrake/mod_audit/OWNER_CARDS.md` C14.
@@ -50,7 +50,7 @@ different armour engines depending on which def they are.
 
 **Recommendation: remove it and port the ideas** (hand/foot coverage and skill-weighted accuracy now, as XML/small
 code; armour wear as a designed `StatPart`, against the Armoury contract), and rule on Stronger Quality Scaling at
-the same time (§10). If the owner wants to keep feeling Yayo's armour first, pin its engine off (option B, S) to stop
+the same time (§10). If the user wants to keep feeling Yayo's armour first, pin its engine off (option B, S) to stop
 the collateral damage today.
 
 ## 1. Identity, source, licence, what was decompiled
@@ -592,7 +592,7 @@ from the code path; not observed).
 
 ## 9. Gameplay delivered vs what the scenario wants
 
-The scenario's pillars as the owner put them for this order: small crew, scarcity, qualitative danger, gear that
+The scenario's pillars as the user put them for this order: small crew, scarcity, qualitative danger, gear that
 matters. Judgement (INFERRED) on each live piece:
 
 | piece (live) | what it delivers in play | small crew | scarcity | qualitative danger | gear that matters | keep the *idea*? |
@@ -601,7 +601,7 @@ matters. Judgement (INFERRED) on each live piece:
 | quality cliff (F2 × SQS) | masterwork/legendary armour ≈ immunity to rifles | − | − (once owned, nothing threatens it) | −− | + (too much) | no |
 | tech-tier AP rule | primitive weapons, animals, tribal and mech melee bounce off advanced apparel | + for the player | − | −− (desert megafauna and tribal raids stop mattering to an armoured crew) | + | only if symmetric |
 | natural armour scales with health | wounded animals and mechs soften; healthy ones are tanks | ~ | ~ | + (big creatures feel big until hurt) | ~ | maybe |
-| mech ×1.3 sharp + points | fewer, tougher mechs | + | ~ | + | ~ | owner's call, as plain XML |
+| mech ×1.3 sharp + points | fewer, tougher mechs | + | ~ | + | ~ | the user's call, as plain XML |
 | skill-weighted accuracy | a trained shooter is clearly better; skill matters twice | ++ (each colonist's skill counts) | ~ | ~ | ~ | **yes**, cleanly |
 | ×3 bullet speed | shots resolve sooner; grenades land fast | ~ | ~ | ~ | ~ | taste |
 | hand/foot coverage | gloves and boots stop being the unarmoured hole; a glove and a jacket can be worn together | + | ~ | ~ | + | **yes** |
@@ -654,12 +654,12 @@ are what actually moves on removal (3.1-A "CLEAN VANILLA" column against "LIVE",
 
 **Recommendation.** **C (remove, port C1 + C2 now; C3 as a designed feature, with the Armoury contract written
 against it), plus the SQS ruling in the same sitting.** Not A: it keeps two engine replacements that change where blows land
-(§3.8) and silence other mods' code (§8.4), and its armour engine makes our own Armoury design false. If the owner wants to keep feel-testing Yayo's before deciding, **B** is a one-file S change that stops
+(§3.8) and silence other mods' code (§8.4), and its armour engine makes our own Armoury design false. If the user wants to keep feel-testing Yayo's before deciding, **B** is a one-file S change that stops
 the collateral today while keeping coverage. The fair case for keeping A: Yayo's armour feels decisive and gives a
 strip-then-kill rhythm that vanilla lacks; C3 is how we get that rhythm without the cliff and without the
 replacements.
 
-Tickets (proposed names; **not filed**): `YAYO_COMBAT_DECIDE_KEEP_OR_PORT` (owner card, options A-D + C pieces +
+Tickets (proposed names; **not filed**): `YAYO_COMBAT_DECIDE_KEEP_OR_PORT` (the user's card, options A-D + C pieces +
 SQS), `COMBAT_CORE_BUILD_OWN_PORT` (C1/C2, then C3/C4/C5/C6 as ruled), `ARMOUR_WEAR_STATPART_DESIGN` (C3 against the
 Armoury contract), `WEAPON_REGISTER_RECONCILE_YAYO_CALIBRATION` (on removal), `YAYO_SETTINGS_ENFORCE_PINNED_FILE`
 (for A or B), `YAYO_TPS_MEASURE_HOOK_COST` (optional).
