@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""selftest_crystallize_instruments.py - the two Crystallize criterion instruments read what they claim to read.
+"""selftest_crystallize_instruments.py - the Crystallize criterion instruments read what they claim to read.
 
     python3 src/RimMandrake/Utils/selftest_crystallize_instruments.py
 
 lesson_dup_rate.py: a planted twin is counted, a distinct lesson is not, dashed and plain dates agree, an empty folder
 is could-not-look (exit 2). refused_spawn_slot_holds.py: a slots_full with a reserved- slot within 180 s of a type
-refusal is one event; one past 180 s is none; no records is could-not-look (exit 2).
+refusal is one event; one past 180 s is none; no records is could-not-look (exit 2). section_pointers.py: a pointer
+to a renamed heading and one to a missing file are counted, three live pointers are not; no file is could-not-look.
 """
 import json, os, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -47,5 +48,20 @@ rc, out = run("refused_spawn_slot_holds.py", "2026-11-27", "2026-11-27", "--root
 check("a slots_full 60 s after a type refusal is one event; one 300 s after is none", rc == 0 and "2 unbounded-type refusals, 1 slots_full" in out, out)
 rc, out = run("refused_spawn_slot_holds.py", "2026-12-20", "2026-12-21", "--root", os.path.join(t, "projects"))
 check("a window with no records is could-not-look, exit 2", rc == 2 and "COULD NOT LOOK" in out, (rc, out))
+sp = os.path.join(t, "tree"); os.makedirs(os.path.join(sp, "roles")); os.makedirs(os.path.join(sp, "design"))
+open(os.path.join(sp, "CLAUDE.md"), "w").write("# Top\n\n### The Conductor speaks with the user's authority\n\n## 2. Numbers\n")
+open(os.path.join(sp, "design", "rules.md"), "w").write("## 🔴 Owner hold\n")
+open(os.path.join(sp, "roles", "a.md"), "w").write(
+    "Read `CLAUDE.md` §The Conductor speaks with the user's authority.\n"     # resolves
+    "See `design/rules.md` §Owner hold for the text.\n"                         # resolves past the emoji
+    "And §2 of CLAUDE.md.\n"                                                     # numbered, resolves
+    "Old: `CLAUDE.md` §The Conductor speaks with the owner's authority.\n"      # the renamed heading: dead
+    "Gone: `design/gone.md` §Anything.\n")                                      # file not found: dead
+rc, out = run("section_pointers.py", "--root", sp, "--list", "roles")
+check("two dead § pointers are counted and three live ones are not",
+      rc == 0 and "5 § pointers, 2 name no heading" in out and "owner's authority" in out and "gone.md" in out, out)
+os.makedirs(os.path.join(t, "nothing"))
+rc, out = run("section_pointers.py", "--root", os.path.join(t, "nothing"))
+check("no instruction file is could-not-look, exit 2", rc == 2 and "COULD NOT LOOK" in out, (rc, out))
 print("\n%s: %d failed" % ("GREEN" if not FAILS else "RED", len(FAILS)))
 sys.exit(1 if FAILS else 0)
