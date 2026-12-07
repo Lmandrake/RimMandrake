@@ -44,6 +44,20 @@ namespace RimMandrake.FlowWorks
 		/// Store (an unasked bottle pour goes only into a Fill tank), so this stages one tank: arg "x,z;Mode" or
 		/// "x,z;Mode;LiquidDef;units" (Mode = Store|Fill|Empty|Dump; contents replaced, units 0 empties it). Writes the tank's
 		/// mode and stock only. "TANK mode=M effective=M liquid=D units=n", or "REFUSED: ...".</summary>
+		/// <summary>The pump among the cell's things. GetFirstBuilding returned whatever building came first, so a pipe laid
+		/// under the pump hid it ("no RM_LiquidPump", FlowWorks 0.2.0 visit 1, sc_pump_station_gain).</summary>
+		private static Building_LiquidPump PumpAt(Map map, IntVec3 c)
+		{
+			foreach (Thing th in c.GetThingList(map))
+			{
+				if (th is Building_LiquidPump p)
+				{
+					return p;
+				}
+			}
+			return null;
+		}
+
 		public static string ProofTank(string arg)
 		{
 			Map map = Find.CurrentMap;
@@ -783,7 +797,7 @@ namespace RimMandrake.FlowWorks
 			{
 				return "REFUSED: arg must be x,z[;pour|draw]";
 			}
-			Building_LiquidPump pump = c.GetFirstBuilding(map) as Building_LiquidPump;
+			Building_LiquidPump pump = PumpAt(map, c);
 			if (pump == null)
 			{
 				return "REFUSED: no RM_LiquidPump at " + c;
@@ -1060,7 +1074,7 @@ namespace RimMandrake.FlowWorks
 			{
 				return "REFUSED: arg must be x,z on the current map";
 			}
-			Building_LiquidPump pump = c.GetFirstBuilding(map) as Building_LiquidPump;
+			Building_LiquidPump pump = PumpAt(map, c);
 			if (pump == null)
 			{
 				return "REFUSED: no RM_LiquidPump at " + c;

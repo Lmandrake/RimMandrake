@@ -466,11 +466,25 @@ class _Stage:
     def dl(self, cells):
         return [q.get('dl') for q in self.cells(cells)]
 
-    def pawn(self, kind, at, faction):
-        r = self.call('jawa/spawn_pawn', kindDef=kind, x=at[0], z=at[1], faction=faction, count=1, xenotype='Baseliner')
+    def pawn(self, kind, at, faction, xeno=True):
+        kw = {'xenotype': 'Baseliner'} if xeno else {}             # an animal has no xenotype
+        r = self.call('jawa/spawn_pawn', kindDef=kind, x=at[0], z=at[1], faction=faction, count=1, **kw)
         ids = [p['id'] for p in r.get('pawns', [])]
         require(len(ids) == 1, 'spawn failed: %s' % r)
         return ids[0]
+
+    def kill(self, pid):
+        """A corpse where the pawn stood: spawn_pawn takes no kill flag; pawn_force_incapacitate kills by id."""
+        self.call('jawa/pawn_force_incapacitate', pawn=pid, action='kill')
+        return pid
+
+    def clear(self, rect, categories):
+        """destroy_batch on rect (it never removes pawns), then every living pawn in rect vanishes by id."""
+        x, z, w, h = (int(v) for v in rect.split(','))
+        for p in self.call('jawa/list_pawns', rect=rect, limit=500).get('pawns') or []:
+            if p.get('id') and not p.get('dead'):
+                self.call('jawa/pawn_force_incapacitate', pawn=p['id'], action='vanish')
+        return self.call('jawa/destroy_batch', rects=rect, categories=categories)
 
     def walk(self, pid, at, wait=1500):
         return self.call('jawa/order_pawn', pawnId=pid, x=at[0], z=at[1], waitTicks=wait, draft=True)
@@ -3203,13 +3217,25 @@ FILM_FLOOD_DL = 2000                 # 10 cm per pen square: past SheetUpDl (3 c
 FILM_X = 3                           # the read column: 3 squares in from the canal's west end, 4 clear of the pen wall
 
 
+def _set_tank(S, arg):
+    """'x,z;LiquidDef;units' into the tank at x,z (Store mode) through ProofTank, the one tank writer; units past the
+    tank's capacity are clamped to it (the capacity is read from ProofTank's refusal)."""
+    cell, liquid, units = arg.split(';')
+    txt = S.sc(NSP, 'ProofTank', '%s;Store;%s;%s' % (cell, liquid, units))
+    if txt.startswith('REFUSED: bad liquid/units') and '(capacity ' in txt:
+        cap = txt.rsplit('(capacity ', 1)[1].rstrip(')')
+        txt = S.sc(NSP, 'ProofTank', '%s;Store;%s;%s' % (cell, liquid, cap))
+    require(txt.startswith('TANK'), 'tank at %s not set: %s' % (cell, txt))
+    return txt
+
+
 def _film_cell(S, c):
     txt = S.sc(SHEET, 'ProofFilmCell', '%d,%d' % c)
     return txt, kv(txt) if txt.startswith('FILMCELL') else {}
 
 
 def _film_ledger(S):
-    txt = S.sc(SHEET, 'ProofSheetLedger')
+    txt = S.sc(SHEET, 'ProofSheetLedger', 'probe')
     d = kv(txt)
     return d, txt
 
@@ -3959,7 +3985,7 @@ def _pour_spreads(S):
 
     pw = S.sc(PS_SHEET_PROOFS, 'ProofSheetPour', '%d,%d;RM_Fluid_Water;1600' % water_origin)
     pt = S.sc(PS_SHEET_PROOFS, 'ProofSheetPour', '%d,%d;RM_Fluid_Tar;1600' % tar_origin)
-    S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, w=20, h=11, outputPath='pour_spreads_t0.png')
+    S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, width=20, height=11, fileName='pour_spreads_t0')
 
     def rect_read(cx, cz):
         r = S.sc(PS_SHEET_PROOFS, 'ProofSheetRect', '%d;%d;7;7' % (cx - 3, cz - 3))
@@ -3971,7 +3997,7 @@ def _pour_spreads(S):
     t_wet0, t_max0 = rect_read(*tar_origin)
     for _ in range(4):
         S.ticks(250)
-    S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, w=20, h=11, outputPath='pour_spreads_t4.png')
+    S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, width=20, height=11, fileName='pour_spreads_t4')
     w_wet4, w_max4 = rect_read(*water_origin)
     t_wet4, t_max4 = rect_read(*tar_origin)
     insp = S.sc(PS_SHEET_PROOFS, 'ProofSheetInspect', '%d,%d' % (water_origin[0] + 1, water_origin[1]))
@@ -4021,7 +4047,7 @@ def _wet_sluice_face(S):
     require(int(b.get('survived') or 0) >= 2, 'build_batch built less than 2 sluices: %s' % str(b)[:200])
     S.dig(wet_ns + wet_ew, 0, water_m=1.5)
     S.ticks(250)
-    S.call('rimworld/screenshot_cell_rect', x=ox + 2, z=oz + 1, w=16, h=13, outputPath='wet_sluice_face.png')
+    S.call('rimworld/screenshot_cell_rect', x=ox + 2, z=oz + 1, width=16, height=13, fileName='wet_sluice_face')
 
     r_ns = S.sc(WSF_WALLS, 'ProofSluiceWetFace', '%d,%d' % gate_ns)
     r_ew = S.sc(WSF_WALLS, 'ProofSluiceWetFace', '%d,%d' % gate_ew)
@@ -4044,7 +4070,7 @@ def _hidden_body_sign(S):
     import validation_core as V
     tap = V.tap_start(S.B)
     ox, oz = O[0] + 4, O[1] + 4
-    S.call('jawa/destroy_batch', rects='%d,%d,22,12' % (ox - 2, oz - 2), categories='Building,Plant,Item,Filth,Pawn')
+    S.clear('%d,%d,22,12' % (ox - 2, oz - 2), 'Building,Plant,Item,Filth')
     S.call('jawa/set_terrain_batch', ops='Soil:%d,%d,22,12' % (ox - 2, oz - 2))
     S.call('jawa/set_roof_batch', ops='None:%d,%d,22,12' % (ox - 2, oz - 2))
     S.call('jawa/weather_set', weather='Clear', lockWeather=True)
@@ -4056,14 +4082,14 @@ def _hidden_body_sign(S):
     S.dig(water_pit, 6)
     S.dig(water_pit, 0, water_m=2.0)
 
-    S.call('jawa/spawn_pawn', kind='Colonist', x=ox + 3, z=oz + 3, faction='player', kill=True)
-    S.call('jawa/spawn_pawn', kind='Muffalo', x=ox + 4, z=oz + 3, kill=True)
-    S.call('jawa/spawn_pawn', kind='Colonist', x=ox + 5, z=oz + 3, faction='player')
-    S.call('jawa/spawn_pawn', kind='Colonist', x=ox + 12, z=oz + 3, faction='player', kill=True)
+    S.kill(S.pawn('Colonist', (ox + 3, oz + 3), 'player'))
+    S.kill(S.pawn('Muffalo', (ox + 4, oz + 3), 'none', xeno=False))
+    S.pawn('Colonist', (ox + 5, oz + 3), 'player')
+    S.kill(S.pawn('Colonist', (ox + 12, oz + 3), 'player'))
     S.ticks(120)
-    S.call('rimworld/screenshot_cell_rect', x=ox + 1, z=oz + 1, w=16, h=6, outputPath='hidden_body_sign.png')
+    S.call('rimworld/screenshot_cell_rect', x=ox + 1, z=oz + 1, width=16, height=6, fileName='hidden_body_sign')
 
-    r = S.sc(HBS_SUBMERGE, 'ProofHiddenBodySigns', '')
+    r = S.sc(HBS_SUBMERGE, 'ProofHiddenBodySigns', 'probe')
     blind = not isinstance(r, str) or not r.startswith('BODYSIGNS')
     h_still = None if blind else _num(r, 'humanStill')
     a_still = None if blind else _num(r, 'animalStill')
@@ -4087,7 +4113,7 @@ def _steel_span_pawn(S):
     import validation_core as V
     tap = V.tap_start(S.B)
     ox, oz = O[0] + 4, O[1] + 4
-    S.call('jawa/destroy_batch', rects='%d,%d,18,10' % (ox - 2, oz - 2), categories='Building,Plant,Item,Filth,Pawn')
+    S.clear('%d,%d,18,10' % (ox - 2, oz - 2), 'Building,Plant,Item,Filth')
     S.call('jawa/set_terrain_batch', ops='Soil:%d,%d,18,10' % (ox - 2, oz - 2))
     S.call('jawa/set_roof_batch', ops='None:%d,%d,18,10' % (ox - 2, oz - 2))
     S.call('jawa/weather_set', weather='Clear', lockWeather=True)
@@ -4100,11 +4126,11 @@ def _steel_span_pawn(S):
         ops.append('RM_SuspensionDeck_Steel:%d,%d' % (ox + x, oz + 3))
         ops.append('RM_SuspensionRailing:%d,%d' % (ox + x, oz + 3))
     S.call('jawa/build_batch', ops=';'.join(ops), faction='player', wipeExisting=False)
-    S.call('jawa/spawn_pawn', kind='Colonist', x=ox + 5, z=oz + 3, faction='player')
+    S.pawn('Colonist', (ox + 5, oz + 3), 'player')
     S.ticks(60)
-    S.call('rimworld/screenshot_cell_rect', x=ox + 1, z=oz + 1, w=11, h=5, outputPath='steel_span_pawn.png')
+    S.call('rimworld/screenshot_cell_rect', x=ox + 1, z=oz + 1, width=11, height=5, fileName='steel_span_pawn')
 
-    r = S.sc(SSP_PATCH, 'ProofSteelSpanPawn', '')
+    r = S.sc(SSP_PATCH, 'ProofSteelSpanPawn', 'probe')
     blind = not isinstance(r, str) or not r.startswith('STEELSPAN')
     near_over = None if blind else _num(r, 'nearOverPawn')
     far_under = None if blind else _num(r, 'farUnderPawn')
@@ -4151,9 +4177,9 @@ def _works_rebuild_turn(S):
     ops_r = [f'{base}_Repaired:{x},{z}' for base, x, z, _ in spots]
     S.call('jawa/build_batch', ops=';'.join(ops_r), faction='player', wipeExisting=True)
     S.ticks(60)
-    S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, w=26, h=8, outputPath='works_rebuild_turn.png')
+    S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, width=26, height=8, fileName='works_rebuild_turn')
 
-    r = S.sc(WRT_SCATTER, 'ProofWorksFootprint', '')
+    r = S.sc(WRT_SCATTER, 'ProofWorksFootprint', 'probe')
     blind = not isinstance(r, str) or not r.startswith('WORKS')
     defs_ok = None if blind else _num(r, 'defsOk')
     defs_tot = None if blind else _num(r, 'defsTotal')
@@ -4189,14 +4215,13 @@ def _rain_fills_moat(S):
     ]
     S.call('jawa/build_batch', ops=';'.join(ops), faction='player', wipeExisting=False)
     S.call('jawa/set_roof_batch', ops='RoofConstructed:%d,%d,2,2' % (ox + 12, oz + 2))
-    S.call('jawa/static_call', type='RimMandrake.FlowWorks.LiquidTypes.FlowWorksTankDebug',
-           method='ProofSetTank', arg='%d,%d;RM_Liquid_Chemfuel;1000' % (ox + 16, oz + 2))
+    _set_tank(S, '%d,%d;RM_Liquid_Chemfuel;1000' % (ox + 16, oz + 2))
 
     S.call('jawa/weather_set', weather='Rain', lockWeather=True)
     S.ticks(60)
     r_heavy = S.sc(RFM_PROOFS, 'ProofRainCollect', '6000;Rain')
     r_black = S.sc(RFM_PROOFS, 'ProofRainCollect', '6000;RM_BlackRain')
-    S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, w=20, h=6, outputPath='rain_fills_moat.png')
+    S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, width=20, height=6, fileName='rain_fills_moat')
 
     blind_h = not isinstance(r_heavy, str) or not r_heavy.startswith('RAINCOLLECT')
     blind_b = not isinstance(r_black, str) or not r_black.startswith('RAINCOLLECT')
@@ -4231,9 +4256,9 @@ def _swale_soaks(S):
     S.call('jawa/set_roof_batch', ops='None:%d,%d,14,10' % (ox - 2, oz - 2))
     S.call('jawa/weather_set', weather='Rain', lockWeather=True)
     S.ticks(60)
-    S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, w=12, h=6, outputPath='swale_soaks.png')
+    S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, width=12, height=6, fileName='swale_soaks')
 
-    r = S.sc(SWS_RULES, 'ProofSwaleSoak', '')
+    r = S.sc(SWS_RULES, 'ProofSwaleSoak', 'probe')
     blind = not isinstance(r, str) or not r.startswith('SWALE')
     has_terr = None if blind else _num(r, 'hasTerr')
     has_thing = None if blind else _num(r, 'hasThing')
@@ -4257,7 +4282,7 @@ def _pit_depth_look(S):
     import validation_core as V
     tap = V.tap_start(S.B)
     ox, oz = O[0] + 4, O[1] + 4
-    S.call('jawa/destroy_batch', rects='%d,%d,26,12' % (ox - 2, oz - 2), categories='Building,Plant,Item,Filth,Pawn')
+    S.clear('%d,%d,26,12' % (ox - 2, oz - 2), 'Building,Plant,Item,Filth')
     S.call('jawa/set_terrain_batch', ops='Soil:%d,%d,26,12' % (ox - 2, oz - 2))
     S.call('jawa/set_roof_batch', ops='None:%d,%d,26,12' % (ox - 2, oz - 2))
     S.call('jawa/weather_set', weather='Clear', lockWeather=True)
@@ -4273,12 +4298,12 @@ def _pit_depth_look(S):
     S.dig(p2, 0, water_m=1.0)
     S.dig(nested_outer, 4)
     S.dig(nested_inner, 4)
-    S.call('jawa/spawn_pawn', kind='Colonist', x=ox + 4, z=oz + 3, faction='player')
-    S.call('jawa/spawn_pawn', kind='Colonist', x=ox + 12, z=oz + 3, faction='player')
+    S.pawn('Colonist', (ox + 4, oz + 3), 'player')
+    S.pawn('Colonist', (ox + 12, oz + 3), 'player')
     S.ticks(60)
-    S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, w=24, h=8, outputPath='pit_depth_look.png')
+    S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, width=24, height=8, fileName='pit_depth_look')
 
-    r = S.sc(PDL_WALLS, 'ProofPitDepthLook', '')
+    r = S.sc(PDL_WALLS, 'ProofPitDepthLook', 'probe')
     blind = not isinstance(r, str) or not r.startswith('PITLOOK')
     mono = None if blind else _num(r, 'mono')
     nested = None if blind else _num(r, 'nestedEqual')
@@ -4311,16 +4336,13 @@ def _tank_gauges(S):
         'RM_LiquidTank:%d,%d' % (ox + 14, oz + 2),  # partial tar
     ]
     S.call('jawa/build_batch', ops=';'.join(ops), faction='player', wipeExisting=False)
-    S.call('jawa/static_call', type='RimMandrake.FlowWorks.LiquidTypes.FlowWorksTankDebug',
-           method='ProofSetTank', arg='%d,%d;RM_Liquid_FreshWater;80000' % (ox + 6, oz + 2))
-    S.call('jawa/static_call', type='RimMandrake.FlowWorks.LiquidTypes.FlowWorksTankDebug',
-           method='ProofSetTank', arg='%d,%d;RM_Liquid_FreshWater;160000' % (ox + 10, oz + 2))
-    S.call('jawa/static_call', type='RimMandrake.FlowWorks.LiquidTypes.FlowWorksTankDebug',
-           method='ProofSetTank', arg='%d,%d;RM_Liquid_Tar;80000' % (ox + 14, oz + 2))
+    _set_tank(S, '%d,%d;RM_Liquid_FreshWater;80000' % (ox + 6, oz + 2))
+    _set_tank(S, '%d,%d;RM_Liquid_FreshWater;160000' % (ox + 10, oz + 2))
+    _set_tank(S, '%d,%d;RM_Liquid_Tar;80000' % (ox + 14, oz + 2))
     S.ticks(60)
-    S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, w=18, h=6, outputPath='tank_gauges.png')
+    S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, width=18, height=6, fileName='tank_gauges')
 
-    r = S.sc(TG_TANK, 'ProofTankGauges', '')
+    r = S.sc(TG_TANK, 'ProofTankGauges', 'probe')
     blind = not isinstance(r, str) or not r.startswith('TANKGAUGES')
     tot = None if blind else _num(r, 'total')
     matched = None if blind else _num(r, 'matched')
@@ -4353,14 +4375,12 @@ def _two_liquids_one_network(S):
         ops.append('RM_UniversalPipe:%d,%d' % (x, oz + 2))
     ops.append('RM_SprinklerHead:%d,%d' % (ox + 11, oz + 2))
     S.call('jawa/build_batch', ops=';'.join(ops), faction='player', wipeExisting=False)
-    S.call('jawa/static_call', type='RimMandrake.FlowWorks.LiquidTypes.FlowWorksTankDebug',
-           method='ProofSetTank', arg='%d,%d;RM_Liquid_FreshWater;40000' % (ox + 2, oz + 2))
-    S.call('jawa/static_call', type='RimMandrake.FlowWorks.LiquidTypes.FlowWorksTankDebug',
-           method='ProofSetTank', arg='%d,%d;RM_Liquid_Chemfuel;80000' % (ox + 8, oz + 2))
+    _set_tank(S, '%d,%d;RM_Liquid_FreshWater;40000' % (ox + 2, oz + 2))
+    _set_tank(S, '%d,%d;RM_Liquid_Chemfuel;80000' % (ox + 8, oz + 2))
     S.ticks(60)
-    S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, w=15, h=6, outputPath='two_liquids_one_network.png')
+    S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, width=15, height=6, fileName='two_liquids_one_network')
 
-    r = S.sc(MON_CLS, 'ProofTwoLiquids', '')
+    r = S.sc(MON_CLS, 'ProofTwoLiquids', 'probe')
     blind = not isinstance(r, str) or not r.startswith('TWOLIQUIDS')
     wait_ok = None if blind else _num(r, 'waitWhenEmpty')
     water_ok = not blind and 'waterPick=RM_Liquid_FreshWater' in r
@@ -4384,15 +4404,14 @@ def _network_panel(S):
 
     ops = ['RM_LiquidTank:%d,%d' % (ox + 2, oz + 2)] + ['RM_UniversalPipe:%d,%d' % (x, oz + 2) for x in range(ox + 2, ox + 9)]
     S.call('jawa/build_batch', ops=';'.join(ops), faction='player', wipeExisting=False)
-    S.call('jawa/static_call', type='RimMandrake.FlowWorks.LiquidTypes.FlowWorksTankDebug',
-           method='ProofSetTank', arg='%d,%d;RM_Liquid_FreshWater;40000' % (ox + 2, oz + 2))
+    _set_tank(S, '%d,%d;RM_Liquid_FreshWater;40000' % (ox + 2, oz + 2))
     S.ticks(30)
     before = S.sc(MON_CLS, 'ProofNetworkPanel', 'before')
 
     S.call('jawa/build_batch', ops='RM_CentralMonitor:%d,%d' % (ox + 8, oz + 2), faction='player', wipeExisting=False)
     S.ticks(30)
     after = S.sc(MON_CLS, 'ProofNetworkPanel', 'after')
-    S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, w=12, h=6, outputPath='network_panel.png')
+    S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, width=12, height=6, fileName='network_panel')
 
     b_blind = not isinstance(before, str) or not before.startswith('NETPANEL')
     a_blind = not isinstance(after, str) or not after.startswith('NETPANEL')
@@ -4499,9 +4518,9 @@ def _fountain_liquids(S):
            'RM_Fountain_SpoutPillar:%d,%d' % (ox + 6, oz + 2)] + ['RM_UniversalPipe:%d,%d' % (x, oz + 2) for x in range(ox + 2, ox + 7)]
     S.call('jawa/build_batch', ops=';'.join(ops), faction='player', wipeExisting=False)
     S.ticks(60)
-    S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, w=10, h=6, outputPath='fountain_liquids.png')
+    S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, width=10, height=6, fileName='fountain_liquids')
 
-    r = S.sc(FNT_CLS, 'ProofFountainLiquids', '')
+    r = S.sc(FNT_CLS, 'ProofFountainLiquids', 'probe')
     blind = not isinstance(r, str) or not r.startswith('FOUNTAINLIQUIDS')
     distinct = None if blind else _num(r, 'distinct')
     frozen = None if blind else _num(r, 'frozenOk')
@@ -4519,7 +4538,7 @@ def _every_switch_off(S):
     import validation_core as V
     tap = V.tap_start(S.B)
     S.ticks(60)
-    r = S.sc(CONV_CLS, 'ProofEverySwitchOff', '')
+    r = S.sc(CONV_CLS, 'ProofEverySwitchOff', 'probe')
     blind = not isinstance(r, str) or not r.startswith('SWITCHOFF')
     flipped = None if blind else _num(r, 'flippedOff')
     vfe_off = None if blind else _num(r, 'vfeOffOk')
@@ -4543,7 +4562,7 @@ def _raid_finds_its_way(S):
     import validation_core as V
     tap = V.tap_start(S.B)
     S.ticks(600)
-    r = S.sc(RAID_CLS, 'ProofRaidChoices', '')
+    r = S.sc(RAID_CLS, 'ProofRaidChoices', 'probe')
     blind = not isinstance(r, str) or not r.startswith('RAIDCHOICES')
     raiders = None if blind else _num(r, 'raiders')
     swim = None if blind else _num(r, 'swim')
