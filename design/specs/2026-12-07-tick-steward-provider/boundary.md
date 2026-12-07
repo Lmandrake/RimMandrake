@@ -48,8 +48,9 @@ Anything else is outside.
 
 - **steward-setting-gemini-plans-and-sends-whole-job-no-claude.** With `mod_pipeline.steward_provider` set to
   `"gemini"` (or `"codex"`), a fixture tick that owes a steward run plans a whole job (`apply=False`: `would_launch`,
-  `whole_job=True`, `provider="gemini"`, `launch["model"]=="gemini"`, zero Claude launches) and on `apply=True` files
-  the steward item with that provider, sends one whole job with `build_mod=mod` carrying the steward brief, and starts
+  `whole_job=True`, zero Claude launches), with both `provider` and `launch["model"]` equal to the configured
+  provider. On `apply=True` it files the steward item with that provider, sends one whole job to the same provider
+  with `build_mod=mod` carrying the steward brief, and starts
   no Claude run (including when Claude's account gate is held or draining). With it unset (`null` or unmigrated) or
   `"claude"`, today's Claude Opus steward plan and launch run with zero whole-job sends.
 - **route-back-and-open-set-fix-go-to-gemini.** Under `mod_pipeline.steward_provider = "gemini"`, both Stage 6

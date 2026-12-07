@@ -7,6 +7,7 @@ Item: RIMMANDRAKE_ROUTE_TICK_STEWARD_REPAIR_ROUTE_RUNS_TO_GEMINI
 """
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -237,11 +238,10 @@ def make_harness(root, sd, clog, *, mods=("FlowWorks",), use_real_repair=False):
     return base, world, fx, run_tick
 
 
-def t_steward_setting_gemini_plans_and_sends_whole_job_no_claude():
+def t_steward_setting_gemini_plans_and_sends_whole_job_no_claude(provider):
     root, db, sd, clog, saved = make_env()
     try:
-        # 1. With setting on ("gemini"): dry-run plans Gemini whole job, apply sends Gemini whole job, 0 Claude launches
-        S.set_values({"mod_pipeline.steward_provider": "gemini"}, "test gemini steward provider", p=db)
+        S.set_values({"mod_pipeline.steward_provider": provider}, "test steward provider", p=db)
         base, world, fx, run_tick = make_harness(root, sd, clog)
         world["account"] = (False, "Claude account held for test")
         world["drain"] = "Claude account draining for test"
@@ -250,26 +250,35 @@ def t_steward_setting_gemini_plans_and_sends_whole_job_no_claude():
             "observed": {"confirm_something": "needs steward"}, "refused_ids": [], "refused": 0,
         }
 
-        rd_dry = run_tick(apply=False)
-        row_dry = rd_dry["mods"]["FlowWorks"]
+        with patch.object(MD, "reading", wraps=MD.reading) as reading:
+            run_tick(apply=False)
+        row_dry = next(row for row in reading.call_args.args[1] if row["mod"] == "FlowWorks")
+        page = Path(REPO, "design/specs/2026-12-07-tick-steward-provider/boundary.md").read_text()
+        promise = page.split("**steward-setting-gemini-plans-and-sends-whole-job-no-claude.**", 1)[1]
+        promise = promise.split("\n- **", 1)[0]
+        for field, value in re.findall(r'(provider|launch\["model"\])\s*={1,2}\s*"([a-z]+)"', promise):
+            planned = row_dry.get("provider") if field == "provider" else row_dry["launch"]["model"]
+            ok(planned == value, f"{provider} plan {field}={planned!r} agrees with boundary {value!r}")
+
         ok(row_dry["decision"] == "would_launch"
-           and (row_dry.get("launch") or {}).get("model") == "gemini"
+           and row_dry.get("whole_job") is True and row_dry.get("provider") == provider
+           and (row_dry.get("launch") or {}).get("model") == provider
            and "whole job" in str((row_dry.get("launch") or {}).get("kind", "")).lower()
            and len(world["brief_launches"]) == 0 and len(world["whole_sends"]) == 0,
-           "dry-run with steward_provider=gemini plans a Gemini whole job and no Claude launch (got %r)" % (row_dry,))
+           f"dry-run with {provider} plans a whole job and no Claude launch (got {row_dry.get('launch')!r})")
 
         rd = run_tick(apply=True)
         row = rd["mods"]["FlowWorks"]
         ok(row["decision"] == "launched" and len(world["whole_sends"]) == 1
-           and world["whole_sends"][0]["provider"] == "gemini"
+           and world["whole_sends"][0]["provider"] == provider
            and world["whole_sends"][0]["build_mod"] == "FlowWorks"
            and len(world["brief_launches"]) == 0 and len(world["claude_launches"]) == 0,
-           "apply with steward_provider=gemini sends 1 Gemini whole job with build_mod and 0 Claude launches "
+           f"apply with {provider} sends one whole job with build_mod and zero Claude launches "
            "(dec=%r sends=%d brief=%d)" % (row["decision"], len(world["whole_sends"]), len(world["brief_launches"])))
-        ok(len(world["filed"]) == 1 and world["filed"][0]["provider"] == "gemini",
-           "steward item is filed ordered to gemini (got %r)" % (world["filed"],))
+        ok(len(world["filed"]) == 1 and world["filed"][0]["provider"] == provider,
+           f"steward item is filed ordered to {provider} (got {world['filed']!r})")
         ok("# Maturation steward run: FlowWorks" in world["whole_sends"][0]["brief"],
-           "Gemini steward whole job carries the steward brief")
+           f"{provider} steward whole job carries the steward brief")
 
         # 2. With setting off (unset / null or explicit claude): today's Claude Opus steward plan and launch
         S.set_values({"mod_pipeline.steward_provider": None}, "unset steward provider", p=db)
@@ -785,7 +794,8 @@ def t_per_mod_map_and_visibility_name_steward_provider():
 
 
 def main():
-    t_steward_setting_gemini_plans_and_sends_whole_job_no_claude()
+    for provider in ("gemini", "codex"):
+        t_steward_setting_gemini_plans_and_sends_whole_job_no_claude(provider)
     t_route_back_and_open_set_fix_go_to_gemini()
     t_offline_fixer_goes_to_gemini_live_and_pilot_stay_claude()
     t_offline_holder_goes_to_gemini_resuming_or_live_holder_stays_claude()
