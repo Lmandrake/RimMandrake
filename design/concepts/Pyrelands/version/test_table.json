@@ -177,11 +177,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 87.76,
+    "seconds": 93.55,
     "last": "Pyrelands lint planted-defect selftest: 30/30 ok",
-    "at": "2026-12-07T13:10:12Z",
+    "at": "2026-12-07T15:51:19Z",
     "result": "PASS",
-    "build": "2e5feeff8df501f4ae02",
+    "build": "097127b7244825ebcedf",
     "command": "python3 src/RimMandrake/Utils/selftest_pyrelands_lint.py",
     "margins": []
    },
@@ -295,11 +295,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 5.91,
+    "seconds": 5.21,
     "last": "PASS: 0 failure(s)",
-    "at": "2026-12-07T15:41:51Z",
+    "at": "2026-12-07T15:51:24Z",
     "result": "PASS",
-    "build": "3c35ce45bdff354070ce",
+    "build": "871b500ed09adf70c547",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_site.py",
     "margins": []
    }
@@ -464,11 +464,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 7.96,
+    "seconds": 7.83,
     "last": "PASS: every Pyrelands setting scribed, shipped as ruled, read and gated; 49 of 49 mutants red, the clean copy green",
-    "at": "2026-12-07T01:26:01Z",
+    "at": "2026-12-07T15:51:32Z",
     "result": "PASS",
-    "build": "e856399a99ebe59a0105",
+    "build": "bd0833b5666e31f723b6",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_settings_sweep.py",
     "margins": []
    },
@@ -1738,11 +1738,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.51,
+    "seconds": 1.66,
     "last": "PASS",
-    "at": "2026-12-07T15:41:53Z",
+    "at": "2026-12-07T15:51:33Z",
     "result": "PASS",
-    "build": "5ccb9162bfdb755e6f6d",
+    "build": "b624ed89d5e3d71f8c4d",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_furnace_beast_art.py",
     "margins": []
    }
@@ -1985,11 +1985,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.07,
+    "seconds": 0.06,
     "last": "PASS 6/6",
-    "at": "2026-12-07T13:12:26Z",
+    "at": "2026-12-07T15:51:34Z",
     "result": "PASS",
-    "build": "62b5dbea79e2cb989333",
+    "build": "c317ca7c408d283c3a13",
     "command": "python3 src/RimMandrake/rimflow/acceptance/pyre_smoke_weather_accept.py",
     "margins": []
    },
@@ -2062,9 +2062,9 @@
     "rc": 0,
     "seconds": 0.27,
     "last": "PASS: every mechanic gate reads its conditions, not the biome; each has its own default-on switch; biome data reads the biome's traits; 17 of 17 mutants red, the clean copy green",
-    "at": "2026-12-07T01:30:08Z",
+    "at": "2026-12-07T15:51:34Z",
     "result": "PASS",
-    "build": "2431f483e51adf9effcf",
+    "build": "92da8d69e81853489ce7",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_conditions_not_biome.py",
     "margins": []
    },
@@ -2212,9 +2212,9 @@
     "rc": 0,
     "seconds": 0.02,
     "last": "selftest_pyrelands_preinit_endjob: 52 file(s), PASS",
-    "at": "2026-12-07T01:30:08Z",
+    "at": "2026-12-07T15:51:34Z",
     "result": "PASS",
-    "build": "03a6b133f08b035187c8",
+    "build": "56f440d5572af4280c3c",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_preinit_endjob.py",
     "margins": []
    }
