@@ -186,13 +186,15 @@ def t_a_failed_repair_advises(a, b):
 def t_nightly_checks_all(a, b):
     retired = "selftest_retired_word_gone.py"
     behaviour = "selftest_some_behaviour.py"
+    pipeline = "selftest_pipeline_only.py"
     door(a, (retired, "bad.txt", "rename it", True),
          (behaviour, "bad.txt", "fix the behaviour", False))
     SP.write(a, "bad.txt", "bad\n")
     marker = Path(a, "calls")
     Path(a, retired).write_text(Path(a, retired).read_text().replace(
         "if os.path.exists", "open(%r, 'a').write('retired ran\\n')\nif os.path.exists" % str(marker)))
-    sha = P.commit(a, ["bad.txt", retired], "plant two failures")
+    SP.write(a, pipeline, FAILS_IF % "bad.txt")
+    sha = P.commit(a, ["bad.txt", retired, pipeline], "plant three failures")
     SP.sh(a, "push", "-q", "origin", "HEAD:main")
     def mod_summary(_args):
         assert not alarm.called, "the alarm write must wait until the main tests finish"
@@ -204,12 +206,13 @@ def t_nightly_checks_all(a, b):
             patch.object(RS, "suite_lock", side_effect=contextlib.nullcontext), \
             patch.object(RS, "_suite", side_effect=mod_summary), \
             patch.dict(os.environ, {"RM_SELFTEST_NESTED": "", "RM_SELFTEST_SKIP_DISK_GUARD": "1"}), \
-            patch.object(P, "pipeline_cfg", return_value={"tests": [{"test": retired}]}), \
+            patch.object(P, "pipeline_cfg", return_value={"tests": [{"test": retired}, {"test": pipeline}]}), \
             patch.object(P, "nightly_red_alarm") as alarm, \
             patch.object(TB, "workers_now", return_value=(6, "fixture: no live load read")):
         code, log = SP.quiet(RS.main, ["--nightly"])
     assert code == 1 and alarm.call_count == 1, (code, log, alarm.call_args_list)
-    assert alarm.call_args.args[1:3] == (sha, [retired, behaviour]), alarm.call_args
+    tested_sha, reds = alarm.call_args.args[1:3]
+    assert tested_sha == sha and sorted(reds) == sorted([retired, behaviour, pipeline]), (tested_sha, reds)
     assert log.splitlines()[-1].startswith("RESULT: RED (nightly publish door red"), log
 
 

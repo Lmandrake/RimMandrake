@@ -62,6 +62,19 @@ def t_historical_catches_keep_their_check():
             assert case["test"] in {Path(c["test"]).name for c in selected}, case
 
 
+def t_retired_name_paths_select_their_guard():
+    cfg = json.loads((ROOT / P.TREE_CHECKS).read_text())
+    guard = "src/RimMandrake/rimflow/selftest_retired_word_gone.py"
+    for path, expected in (
+        ("infrastructure/systemd/rm-relentless.service", True),
+        ("infrastructure/systemd/rm-ReLeNtLeSs.png", True),
+        ("infrastructure/bundles/rm-relentless.service", False),
+        ("src/fixture/archive/testdata/rm-relentless.service", False),
+    ):
+        picked = P.tree_selection(str(ROOT), [path], cfg, modes={path})
+        assert any(row["test"] == guard for row in picked) == expected, (path, picked)
+
+
 def t_test_declaration_guard_selected():
     cfg = json.loads((ROOT / P.TREE_CHECKS).read_text())
     changed = ["design/concepts/Fixture/version/test_table.json"]
@@ -634,6 +647,17 @@ def t_a_form_red_the_commit_caused_is_handed_back():
         assert fixtures.head_of(work) != head_before, "a form-fault refusal must keep the commit on HEAD"
         assert fixtures.head_of(bare, "main") == up_before, "a commit adding a new form red must not land"
 
+        # A second finding in the same file is new even though that path already has a form red.
+        fixtures.g("reset", "-q", "--hard", up_before, cwd=work)
+        fixtures.script(work, "src/old.py", "BAD_FORM = 1\nBAD_FORM = 2\n")
+        error, log = fixtures.publish_call(work, ["src/old.py"])
+        assert error and "a fault of form" in error and "new in this change:" in error, (error, log)
+        new = error.split("new in this change:", 1)[1]
+        assert "NEW src/old.py:2 planted form fault" in new and "NEW src/old.py:1" not in new, error
+        assert P.out(work, "show", "HEAD:src/old.py").splitlines() == ["BAD_FORM = 1", "BAD_FORM = 2"]
+        assert fixtures.head_of(bare, "main") == up_before
+
+
 
 def mutants():
     import door_reads_refresh as RR
@@ -680,7 +704,8 @@ def mutants():
 def main():
     for test in (
         t_tree_checks_follow_their_inputs, t_historical_catches_keep_their_check,
-        t_test_declaration_guard_selected, t_test_declaration_selftest_selects_ticket_scope_inputs,
+        t_retired_name_paths_select_their_guard, t_test_declaration_guard_selected,
+        t_test_declaration_selftest_selects_ticket_scope_inputs,
         t_unrelated_existing_red_warns_once, t_directory_open_does_not_read_descendants,
         t_no_pipeline_checks_need_no_wide_slot, t_wide_publish_waits_for_a_tree_check_slot,
         t_a_fixture_red_stays_off_the_alarm_ledger, t_small_publish_passes_held_slots,
