@@ -337,7 +337,7 @@ def closes_ticket(rec):
 def state(events):
     """Replay the journal -> {key: record}. A record carries `repeats`, `settled` (None or {by, act, at})."""
     recs = {}
-    close_refusals = {}
+    answered_by_close = {}
     for ev in events:
         k = ev.get("key")
         if ev.get("ev") == "record":
@@ -346,11 +346,13 @@ def state(events):
                      texts=[ev["text"]] if ev.get("text") else [])
             recs[k] = r
             if closes_ticket(r):
-                for refusal in close_refusals.pop(r["ticket"], []):
-                    if not refusal["settled"]:
-                        refusal["settled"] = {"by": "rimflow_close", "act": "ticket closed", "at": r["at"]}
-            elif r["writer"] == "rimflow_close" and r["outcome"] == "refused" and r["to"] == "list_dispatch":
-                close_refusals.setdefault(r["ticket"], []).append(r)
+                for pending in answered_by_close.pop(r["ticket"], []):
+                    if not pending["settled"]:
+                        pending["settled"] = {"by": "rimflow_close", "act": "ticket closed", "at": r["at"]}
+            elif r["to"] == "list_dispatch" and (
+                    (r["writer"] == "rimflow_close" and r["outcome"] == "refused")
+                    or (r["writer"] == "rimflow_file" and r["reason"] == "no-check")):
+                answered_by_close.setdefault(r["ticket"], []).append(r)
         elif ev.get("ev") == "repeat" and k in recs:
             _apply_repeat(recs[k], ev)
         elif ev.get("ev") == "settle" and k in recs and not recs[k]["settled"]:

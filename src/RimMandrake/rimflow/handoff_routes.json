@@ -48,6 +48,7 @@
   "red_dispatch": "shadow",
   "work_desktop_door": "shadow",
   "repairs_told": "shadow",
+  "rimflow_file": "live",
   "hand": "shadow",
   "rimflow_close": "live",
   "Operations": "shadow"

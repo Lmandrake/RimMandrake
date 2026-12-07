@@ -2132,6 +2132,22 @@ def cmd_file(args, seat):
         _say_shadow(pf, "file", args.id)
 
 
+def _file_shape_handoff(ev):
+    import handoff_record as HR
+    import list_shape as LS
+
+    if os.environ.get("RIMFLOW_LEDGER") and not os.environ.get(HR.ENV_JOURNAL):
+        return  # a redirected ledger needs its own journal
+    if LS.filer_owns(ev) or not LS.needs_shape_run(ev):
+        return
+    try:
+        HR.write({"writer": "rimflow_file", "ticket": ev["id"], "ticket_state": "open",
+                  "kind": "no outcome check and no route", "outcome": "refused", "reason": "no-check"})
+    except (OSError, HR.Refused) as e:
+        print("file %s: could not write the Shape hand-off: %s. The filing stands and the lane can read it from the ledger."
+              % (ev["id"], e), file=sys.stderr)
+
+
 def _file(args, seat, w, pf, evs=()):
     fg = _filing_door("file", args.id, args.title, args.kind, args)   # before any write (filing_gate.py)
     if args.id in w.items:
@@ -2183,6 +2199,7 @@ def _file(args, seat, w, pf, evs=()):
         _emit({"seat": seat, "event": "note", "id": args.id, "text": order_signals.note_text(suspect)}, w, quiet=True)
         print(order_signals.note_text(suspect))
     _filed_through_door(args.id, fg)
+    _file_shape_handoff(ev)
     print("%s filed for %s, state proposed%s." % (args.id, args.for_, "".join(
         ", blocked on %s" % ", ".join([o["on"]] + (o.get("also_on") or [])) if o["event"] == "block" else
         ", waiting until %s" % o["until"] for o in order)))

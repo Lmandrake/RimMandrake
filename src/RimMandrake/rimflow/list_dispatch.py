@@ -882,12 +882,14 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             if decision == "blind":
                 row["could_not_look"] = why     # held on a reading that could not be made (blind_hold counts it)
 
-        def stop(why, smallest, row=row, it=it, s=s, iid=iid, att=att):
+        def stop(why, smallest, *, reason=None, unit=None):
             put("stopped", why)
             fp = [len(att), it.get("events")]
             if s.get("told") != fp:
                 row["need"] = _need(iid, it, why, smallest)
                 row["told_fp"] = fp
+                if shape and reason:
+                    row["shape_failure"] = (reason, unit)
 
         kind = it.get("kind_bundle")
         kind_intake = bool(kind and not it.get("effect"))
@@ -1189,13 +1191,15 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                 stop("%d Work runs (%s) ended and the check still fails; %d is the most" % (
                     len(work), ", ".join(str(a.get("unit")) for a in work), max_runs),
                     "read the runs' notes on %s, then do the rest by hand, put a wait on it, drop it, or "
-                    "`list_dispatch.py clear %s --why ...` for one more run" % (iid, iid))
+                    "`list_dispatch.py clear %s --why ...` for one more run" % (iid, iid),
+                    reason="fix-unknown", unit=last.get("unit"))
                 continue
             if last is done[-1] and not last.get("next") and not look and not run.get("bundle_resume"):
                 stop("run %s ended with no LEFT OPEN: note (no next act of its own) and no wait, and the check still "
                      "fails or is missing" % last.get("unit"),
                      "read run %s's note on %s, then do the rest by hand, put a wait on it, drop it, or "
-                     "`list_dispatch.py clear %s --why ...` for one more run" % (last.get("unit"), iid, iid))
+                     "`list_dispatch.py clear %s --why ...` for one more run" % (last.get("unit"), iid, iid),
+                     reason="fix-unknown", unit=last.get("unit"))
                 continue
         tail = 0
         for a in reversed(att):
@@ -1214,10 +1218,13 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                 if s.get("told_never") != fp:
                     row["need"] = _need(iid, it, why, "clear the cause the launch names")
                     row["told_key"], row["told_fp"] = "told_never", fp
+                    if shape:
+                        row["shape_failure"] = ("launch-failed", att[-1].get("unit"))
                 continue
         elif tail >= max_never:
             stop("%d launches in a row never started; the last: %s" % (tail, _one(att[-1].get("failed"), 200)),
-                 "clear the cause the launch names, then `list_dispatch.py clear %s --why ...`" % iid)
+                 "clear the cause the launch names, then `list_dispatch.py clear %s --why ...`" % iid,
+                 reason="launch-failed", unit=att[-1].get("unit"))
             continue
         game = None
         # a judge on captures, or a live check that no game could feed, takes a free game (CLAUDE.md, The bridge is
@@ -2721,6 +2728,16 @@ def kind_facts(item, owner_at, shape_at=None):
 
 
 
+def filing_handoffs(items):
+    """Read filing records once their ticket is visible in this tick's ledger."""
+    import handoff_record as HR
+
+    if os.environ.get("RIMFLOW_LEDGER") and not os.environ.get(HR.ENV_JOURNAL):
+        return {}
+    return {r["ticket"]: r for r in HR.inbox(FAMILY)
+            if r["writer"] == "rimflow_file" and r["reason"] == "no-check" and r["ticket"] in items}
+
+
 def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
     import list_effect as LE
     now = time.time() if now is None else now
@@ -2732,6 +2749,12 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
         return {"items": None, "runs": {}, "other_live": 0}
     import model as LM
     open_ = {i: x for i, x in w.items.items() if x.state not in CLOSED}
+    intake_handoffs = {}
+    try:
+        intake_handoffs = filing_handoffs(w.items)
+    except OSError as e:
+        print("list_dispatch: could not read the Shape hand-offs: %s" % e, file=sys.stderr)
+    intake_answers = {iid: "ticket is %s" % w.items[iid].state for iid in intake_handoffs if iid not in open_}
     waited_on = set()
     for x in open_.values():
         for b in (x.blocked_on,) + tuple(x.blocked_also or ()):
@@ -2791,6 +2814,8 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
         wact = bool(cwait and OW.window_act(x))
         cdue = LM.epoch(x.wait_until) if cwait and not wact else None
         tdue = cdue is not None and cdue <= now
+        if iid in intake_handoffs and (not LS.needs_shape_run(sf) or LS.filer_owns(sf) or mw.get("mod")):
+            intake_answers[iid] = "the ledger now gives the ticket a check, route or holder"
         if (not kf["kind_bundle"] and getattr(x, "provider", None) != "codex" and
                 not listed(x.effect, acc, sdue, sf["route"], lane_cause, ww,
                            take=tdue or LS._direct_mark(x, x.kind) == "open")):     # an open direct line gets a row
@@ -2808,6 +2833,8 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
              # a recorded split qualifies a ticket for a second look when its wait passes
              "second_look": bool(sf["named"] or sf["shape_at"] or (sf["filed"] and cfg.get("shape_from")
                                                  and sf["filed"] >= LS._epoch(cfg["shape_from"])))})
+        if iid in intake_handoffs:
+            d["shape_why"] = "filing hand-off %s: %s" % (intake_handoffs[iid]["key"], swhy)
         if ww:
             d["walk_wait"] = ww
         d.update(alarm_facts(x))    # an alarm's ring and its clear reading: the lane closes a true ring itself (decide)
@@ -2998,6 +3025,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
         for name, host in hosts.items():
             host["codex"] = codex_room(name, host.get("pool_more"))
     return {"items": ordered, "runs": runs, "other_live": 0, "paused": paused, "systems": systems,
+            "intake_handoffs": intake_handoffs, "intake_answers": intake_answers,
             "pause": pause_reading(ordered), "game_pause": game_pause_reading(ordered),
             "bundles_live": bundles_live, "join": join, "onboard": onboard, "old": old,
             "pool": _pool(), "live_lane": live, "load": load.value if load.ok else None, "recent": recent,
@@ -3509,6 +3537,42 @@ def _need_text(n):
     return "%s | not recovered: %s | smallest act: %s" % (n["outcome"], n["why_not_recovered"], n["smallest_act"])
 
 
+def _report_shape_failure(row, now):
+    import handoff_record as HR
+
+    reason, unit = row["shape_failure"]
+    kind = ("shape run ended, still no check and no route" if reason == "fix-unknown"
+            else "no outcome check and no route")
+    need = row["need"]
+    try:
+        HR.write({"writer": FAMILY, "ticket": row["item"], "ticket_state": "open", "kind": kind,
+                  "outcome": "failed" if reason == "fix-unknown" else "refused", "reason": reason,
+                  "evidence": "run:%s" % unit if unit else need["why_not_recovered"], "text": _need_text(need)},
+                 now=dt.datetime.fromtimestamp(now, dt.timezone.utc))
+    except (OSError, HR.Refused) as e:
+        row["handoff_failed"] = str(e)
+        print("list_dispatch: could not write the Shape failure for %s: %s" % (row["item"], e), file=sys.stderr)
+
+
+def _settle_filing_handoffs(facts, rows, now):
+    import handoff_record as HR
+
+    records = facts.get("intake_handoffs") or {}
+    if not records:
+        return
+    answers = dict(facts.get("intake_answers") or {})
+    for row in rows:
+        decision = row["decision"]
+        if decision in ("launched", "gemini_sent", "gemini_live", "codex_sent", "codex_live",
+                        "live", "claimed", "adopted", "closed_by_check", "waits_on", "waiting", "routed"):
+            answers[row["item"]] = "%s: %s" % (decision, row.get("unit") or row["why"])
+    for iid in answers.keys() & records.keys():
+        try:
+            HR.settle(records[iid]["key"], FAMILY, answers[iid], now=dt.datetime.fromtimestamp(now, dt.timezone.utc))
+        except (OSError, HR.Refused) as e:
+            print("list_dispatch: could not settle the Shape hand-off for %s: %s" % (iid, e), file=sys.stderr)
+
+
 def _bundle_waits(rows, facts, now=None):
     """The applied tick's step: each local live bundle's record takes the tickets that wait on it (work_bundle.waiting_of,
     note_waiting), so its next restart takes them (a-live-bundle-takes-its-homes-new-tickets-at-restart). A record that
@@ -3537,6 +3601,8 @@ def execute(cfg, st, rows, launches, facts, now, fx=None):
         it = items.get(iid) or {}
         s = sti.setdefault(iid, {}) if not iid.startswith("-") else {}
         if row.get("need"):
+            if row.get("shape_failure"):
+                _report_shape_failure(row, now)
             try:
                 do_need(_need_text(row["need"]), now)
                 s[row.pop("told_key", "told")] = row.pop("told_fp")
@@ -3813,6 +3879,8 @@ def tick(cfg, apply, fx=None, now=None, only=None):
                         for r in rows}}
         if apply:
             _write(os.path.join(d, "state.json"), st)
+            if not only:
+                _settle_filing_handoffs(facts, rows, now)
             _write(os.path.join(d, "reading.json"), run_now_reading(
                 _read(os.path.join(d, "reading.json"), None), rd, only, set(facts.get("lane_items") or ()))
                 if only else rd)

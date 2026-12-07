@@ -53,7 +53,8 @@ def scratch_close():
         for field in ("EVENTS", "ITEMS", "CLOSED"):
             stack.enter_context(patch.object(cli.model, field, getattr(cli.model, field)))
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-            rc = cli.main(["file", ITEM, "--for", "BUILD", "--title", "Close fixture", "--needs", "offline"])
+            rc = cli.main(["file", ITEM, "--for", "BUILD", "--title", "Close fixture",
+                           "--needs", "offline", "--effect", "cmd:false"])
         assert rc == 0
         yield fixture
 

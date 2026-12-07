@@ -1,0 +1,13 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_handoff_record_shape.py",
+  "seconds": 5,
+  "inputs": [
+    "src/RimMandrake/rimflow/cli.py",
+    "src/RimMandrake/rimflow/list_dispatch.py",
+    "src/RimMandrake/rimflow/handoff_record.py",
+    "src/RimMandrake/rimflow/handoff_routes.json",
+    "src/RimMandrake/rimflow/list_shape.py",
+    "design/specs/2026-12-07-filing-shape-handoff/boundary.md"
+  ],
+  "_why": "the filing and dispatch promises of the Shape hand-off"
+}

@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-07-filing-shape-handoff/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_handoff_record_shape.py"
+}
