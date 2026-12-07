@@ -57,7 +57,7 @@ class DispatchFixture:
         self.launched.append({"item": iid, "model": model, "cap": cap, "brief": brief, "unit": unit})
         return 0, "", unit
 
-    def tick(self, facts, now=NOW, apply=True):
+    def tick(self, facts, now=NOW, apply=True, pause_reason=None):
         fx = {
             "facts": lambda st: facts,
             "account": lambda: (True, ""),
@@ -68,9 +68,11 @@ class DispatchFixture:
             "bundle_waits": lambda *a: None,
             "claude_for_mod_builds": lambda: False,
         }
-        with patch.object(LD, "claude_pause_reason", return_value=None), \
-                patch("codex_lane.step", side_effect=lambda c, s, f, n, x, ap, ac: (f, [])):
-            return LD.tick(dict(CFG), apply=apply, fx=fx, now=now)
+        cfg = dict(CFG)
+        if pause_reason is not None:
+            cfg["claude_pause"] = {"on": True, "reason": pause_reason}
+        with patch("codex_lane.step", side_effect=lambda c, s, f, n, x, ap, ac: (f, [])):
+            return LD.tick(cfg, apply=apply, fx=fx, now=now)
 
     def inbox(self, program="list_dispatch", now=None):
         at = dt.datetime.fromtimestamp(now, dt.timezone.utc) if now is not None else None
@@ -142,6 +144,12 @@ def t_a_close_refusal_waits_while_closing_run_holds_ticket():
             assert rd["items"][ITEM]["decision"] == expected, (label, rd["items"][ITEM])
             assert not fx.launched, (label, fx.launched)
             assert len(fx.inbox()) == 1, (label, fx.inbox())
+
+        facts = {"items": {ITEM: _item_facts()},
+                 "runs": {ITEM: {"live": [], "ended": ["u-closing"]}}, "other_live": 0}
+        rd = fx.tick(facts, now=NOW, pause_reason="fixture lane pause")
+        assert not fx.launched, rd["items"][ITEM]
+        assert len(fx.inbox()) == 1, fx.inbox()
 
         # Unseen prior lane closing run also holds cold close-fix and keeps the inbox record.
         st_path = fx.lane_dir / "state.json"
