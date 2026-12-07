@@ -4407,3 +4407,11 @@ Outcome: CLEAN
 - what: Read `selftest_router_sim.py` whole against `design/specs/2026-12-01-router-simulator/boundary.md`, `router_sim.py`, and `router_sim_cases.json`. `boundary_check.py` covered 8 of 8 promises, `code_review_status.py check src/RimMandrake/rimflow/router_sim.py` read CLEAN, and `selftest_router_sim.py` passed (`Ran 9 tests`, `OK`), including `t_simulation_isolates_live_host_state` verifying that `S.replay` on `gemini-sonnet-portfolio` does not read live `list_dispatch` state, Work Desktop room, Augur/Antigravity readings, Codex state, or `whole_jobs.read_room` even with `test_process.under_test` forced `False`. Marked `selftest_router_sim.py` clean at `56e194e6c22`. `gemini_scan_census.py` reads `RESULT: 0 left of 2270 matched`.
 - landed: main (with this log entry and clean record)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE router-simulator (1 file)   Mon Dec  7 14:34:02 PST 2026
+- files: src/RimMandrake/rimflow/selftest_router_sim.py
+- result: CLEAN
+- what: Read `selftest_router_sim.py` whole at `190163b52cb` (after `ff6a665ac37` replaced `FunctionTestCase` with `RouterSimCase(unittest.TestCase)` so `subTest` labels show on failure) against `design/specs/2026-12-01-router-simulator/boundary.md`, `router_sim.py`, and `polish.md`. `boundary_check.py` covered 8 of 8 promises and `selftest_router_sim.py` passed (`Ran 9 tests`, `OK`). Marked `selftest_router_sim.py` clean at `190163b52cb`. `gemini_scan_census.py` reads `RESULT: 0 left of 2270 matched`.
+- landed: main (with this log entry and clean record)
+- machine: nothing
