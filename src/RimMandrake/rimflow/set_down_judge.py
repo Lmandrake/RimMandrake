@@ -22,6 +22,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -186,14 +187,14 @@ def wanted(env=None):
 
 def door_judge(sd, earlier, env=None):
     """The judge as the door calls it: this process's transcript, a fresh call. Never raises."""
+    filing_time = datetime.now(timezone.utc).isoformat()
     on, why = wanted(env)
     if not on:
         return {"verdict": "could not judge", "why": why}
     path, twhy = transcript_of_this_run(env)
-    v = judge(sd, path, earlier)
-    if twhy:
-        v.setdefault("why", twhy)
-    return v
+    if not path:
+        return {"verdict": "could not judge", "why": twhy, "transcript": twhy}
+    return judge(sd, path, earlier, until=filing_time)
 
 
 def binding():

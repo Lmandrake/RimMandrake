@@ -12,6 +12,8 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from datetime import datetime, timedelta, timezone
+from functools import partial
 from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -757,6 +759,20 @@ def t_the_judge_reads_the_transcript_and_answers():
           "grep -c Scar" in seen["prompt"], seen)
     ask, _ = fake_judge('{"verdict": "PASS", "requirement": "fix-unknown", "missing": "", "next_act": ""}')
     check("PASS", SJ.judge(SD, tp, [], ask=ask)["verdict"] == "PASS")
+    rows = codex_rows()
+    now = datetime.now(timezone.utc)
+    for row in rows:
+        delta = 60 if row is rows[-1] else -60
+        row["timestamp"] = (now + timedelta(seconds=delta)).isoformat().replace("+00:00", "Z")
+    door_tp = transcript(os.path.join(TMP, "judge", "door.jsonl"), rows)
+    ask, seen = fake_judge('{"verdict": "PASS"}')
+    with patch.object(SJ, "wanted", return_value=(True, "")), \
+            patch.object(SJ, "transcript_of_this_run", return_value=(door_tp, "")), \
+            patch.object(SJ, "judge", side_effect=partial(SJ.judge, ask=ask)):
+        v = SJ.door_judge(SD, [])
+    prompt = seen.get("prompt", "")
+    check("the filing door includes earlier acts and cuts later acts",
+          v["verdict"] == "PASS" and "grep -c Scar" in prompt and "AFTER-THE-FILING" not in prompt, v)
     for bad in ('{"verdict": "REFUSED", "missing": "", "next_act": ""}', "I think it is fine", '{"verdict": "MAYBE"}'):
         ask, _ = fake_judge(bad)
         v = SJ.judge(SD, tp, [], ask=ask)
@@ -821,7 +837,8 @@ def t_the_judge_is_on_for_every_harness_run_and_off_for_a_bare_shell():
     import set_down_judge as SJ
     with patch("test_process.under_test", return_value=False):
         for name, env in (("a Claude Code run", {"CLAUDECODE": "1"}), ("a Codex run", {"CODEX_THREAD_ID": "01a2-x"}),
-                          ("a pipeline run of an unmarked harness", {"RM_ROLE_UNIT": "rm-gemini-job-X"})):
+                          ("a pipeline run of an unmarked harness", {"RM_ROLE_UNIT": UNIT}),
+                          ("a Gemini whole job", {"RM_ROLE_UNIT": "rm-gemini-job-X"})):
             on, why = SJ.wanted(env)
             check("the judge is on for %s" % name, on and not why, (on, why))
         on, why = SJ.wanted({})
@@ -845,13 +862,13 @@ def t_the_judge_is_on_for_every_harness_run_and_off_for_a_bare_shell():
 def t_a_run_of_a_harness_with_no_reader_is_not_judged_by_guess():
     import set_down_judge as SJ
     d = scratch("noreader")
-    env = {"RM_ROLE_UNIT": "rm-gemini-job-X", "CODEX_HOME": os.path.join(d, "none"),
-           "HOME": d}      # no Claude project folder, no Codex rollout: nothing to read
-    with patch("harness_transcript._find_claude", return_value=(None, "no recent transcript")):
+    tp = transcript(os.path.join(d, "rollout.jsonl"), codex_rows())
+    env = {"RM_ROLE_UNIT": "rm-gemini-job-X"}
+    with patch("harness_transcript._find_claude", return_value=(None, "no recent transcript")), \
+            patch("harness_transcript._find_codex", return_value=(tp, "")):
         path, why = SJ.transcript_of_this_run(env)
-    check("no transcript: none, and the cause is named", path is None and "harness mark" in why, (path, why))
-    v = SJ.judge(SD, path, [], ask=fake_judge("{}")[0])
-    check("the set-down then passes as could not judge, never as PASS", v["verdict"] == "could not judge", v)
+    check("Gemini names its unsupported harness even with a recent rollout in the folder",
+          path is None and "agy" in why, (path, why))
 
 
 def t_a_whole_job_of_codex_or_gemini_ends_naming_its_unresolved_refusals():
@@ -905,6 +922,13 @@ def t_a_judge_that_cannot_answer_passes_the_set_down_and_says_so():
     v = SJ.judge(SD, None, [], ask=ask)
     check("no transcript: could not judge, with the cause, and no call", v["verdict"] == "could not judge" and
           "transcript" in v["why"], v)
+    cause = "no Codex rollout of the filing thread was found"
+    with patch.object(SJ, "wanted", return_value=(True, "")), \
+            patch.object(SJ, "transcript_of_this_run", return_value=(None, cause)), \
+            patch.object(SJ, "build_prompt") as prompt:
+        v = SJ.door_judge(SD, [])
+    check("the filing door preserves the transcript lookup cause",
+          v["verdict"] == "could not judge" and v["why"] == cause and not prompt.called, v)
     tp = transcript(os.path.join(scratch("cnj"), "t.jsonl"), tx_rows())
     v = SJ.judge(SD, tp, [], ask=ask)
     check("a failed call: could not judge, the cause kept", v["verdict"] == "could not judge" and "no account" in v["why"], v)

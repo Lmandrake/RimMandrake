@@ -11,8 +11,9 @@ import glob
 import json
 import os
 import re
+from datetime import datetime, timezone
 
-CLAUDE, CODEX, UNKNOWN = "claude", "codex", "unknown"
+CLAUDE, CODEX, AGY, UNKNOWN = "claude", "codex", "agy", "unknown"
 CMD_CHARS, OUT_CHARS, SAY_CHARS = 400, 240, 300     # each entry's cut: a digest line is a pointer, not the output
 SESSION_RE = re.compile(r"^[0-9A-Za-z][0-9A-Za-z-]{7,63}$")
 CODEX_WINDOW_S = 6 * 3600       # the cwd fallback takes only a rollout written in this window
@@ -29,9 +30,10 @@ RUN_MARKS = ("RM_ROLE_UNIT", "RM_DETACHED_UNIT")    # a run of the pipeline, har
 
 
 def harness_of(env):
-    """-> "claude", "codex", "unknown" or None: the harness that runs this process, from its environment. Claude Code
-    wins when both marks are set (a Codex run does not start Claude Code). "unknown": a pipeline run that carries no
-    harness mark (19 detached Claude runs of 2026-11-30 lost CLAUDECODE; an `agy` run never had it). None: a bare shell."""
+    """Identify the harness from the job unit or environment. Claude Code wins over Codex when both marks are set.
+    "unknown" means a pipeline run with no harness mark. None means a bare shell."""
+    if (env.get("RM_ROLE_UNIT") or "").startswith("rm-gemini-job-"):
+        return AGY
     if any(env.get(k) for k in CLAUDE_MARKS):
         return CLAUDE
     if any(env.get(k) for k in CODEX_MARKS):
@@ -51,6 +53,8 @@ def find(env):
     kind = harness_of(env)
     if kind is None:
         return None, None, "no harness is named in the environment (no CLAUDECODE, no CODEX_THREAD_ID)"
+    if kind == AGY:
+        return kind, None, "agy (Gemini whole jobs) has no transcript reader"
     try:
         if kind == UNKNOWN:      # no mark names the harness: the newest recent transcript of this folder, either kind
             for finder in (_find_claude, _find_codex):
@@ -148,12 +152,28 @@ def _lines(path):
                 yield ev
 
 
+def _iso_time(stamp):
+    when = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+    return when if when.tzinfo else when.replace(tzinfo=timezone.utc)
+
+
+def _after_filing(ev, cutoff):
+    stamp = ev.get("timestamp")
+    if cutoff is None or not isinstance(stamp, str):
+        return False
+    try:
+        return _iso_time(stamp) > cutoff
+    except ValueError:
+        return False
+
+
 def _claude_entries(path, until):
+    cutoff = _iso_time(until) if until else None
     out = []
     for ev in _lines(path):
         if ev.get("isSidechain") or ev.get("type") not in ("assistant", "user"):
             continue
-        if until and str(ev.get("timestamp") or "") > until:
+        if _after_filing(ev, cutoff):
             break
         content = (ev.get("message") or {}).get("content")
         if not isinstance(content, list):
@@ -201,9 +221,10 @@ def _codex_output(p):
 
 
 def _codex_entries(path, until):
+    cutoff = _iso_time(until) if until else None
     out = []
     for ev in _lines(path):
-        if until and str(ev.get("timestamp") or "") > until:
+        if _after_filing(ev, cutoff):
             break
         if ev.get("type") != "response_item":
             continue
