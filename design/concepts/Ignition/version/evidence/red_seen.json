@@ -13,17 +13,17 @@
   "test_blob": "d4b0d3363becb21dfaf335e7bdb792bb6a4ca838"
  },
  "T_BLAST_SHOW_SMOKE_OFFLINE": {
-  "at": "2026-12-06T11:40:46Z",
+  "at": "2026-12-07T05:55:26Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only blast_show",
   "file": "src/RimMandrake/Ignition/Source/SelfTest/BlastShowTests.cs",
   "last": "IGNITION_KERNELS (blast_show): FAIL (5/6 passed, 1 failed)",
-  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_BlastKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_BlastKernel.cs\n@@ -293,7 +293,7 @@\n                     Alpha = Range(0.75, 0.95),\n                     Seconds = seconds * Range(0.75, 1.0),\n                     RotationDeg = Range(0, 360),\n-                    RotationRateDeg = 0.0,          // it never spins (his words, Explosive Knockback 0.2.0)\n+                    RotationRateDeg = 3.0,          // it never spins (his words, Explosive Knockback 0.2.0)\n                 });\n             }\n             return puffs;\n",
+  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_BlastKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_BlastKernel.cs\n@@ -253,7 +253,7 @@\n         public const int PuffLayerOrdinal = 28, FlightLayerOrdinal = 30;\n         /// <summary>The most opaque the painted blast smoke may get: half its contrast still shows a thing flying through it.\n         /// RM_SmokePaint.MaxAlphaOf(Blast) holds it.</summary>\n-        public const double FlightSightAlpha = 0.5;\n+        public const double FlightSightAlpha = 0.95;\n \n         public static int PuffCount(double radius) =>\n             radius <= 0 ? 0 : Math.Max(MinPuffs, Math.Min(MaxPuffs, (int)Math.Round(3.0 * Math.Sqrt(radius))));\n",
   "patch_files": [
    "src/RimMandrake/Ignition/Source/Kernel/RM_BlastKernel.cs"
   ],
-  "patch_sha": "2a5e311083bf5598",
+  "patch_sha": "f70fa7ee24a4ebe1",
   "rc": 1,
-  "test_blob": "c7a5a298694654760e47fb46c7c2bc757b8aa373"
+  "test_blob": "852a1e9d0db6325b09c2cbdc90bc3760d7ec1b89"
  },
  "T_FIRE_SENSE_OFFLINE": {
   "at": "2026-12-06T12:04:55Z",

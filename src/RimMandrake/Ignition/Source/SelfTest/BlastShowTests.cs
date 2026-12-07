@@ -15,6 +15,14 @@ namespace RimMandrake.Ignition.SelfTest
         private static readonly double[] Radii = { 1.0, 1.9, 3.9, 6.0, 9.0, 12.0 };
         private static readonly double[] Winds = { 0.0, 0.5, 1.0, 2.0 };
 
+        // The bar's two outer limits are the test's own, never the kernel constants it judges (judge look
+        // LOOK-Ignition-blind_round-1: with FlightSightAlpha = 0.95, or BaseSeconds 1200 and MaxSeconds 4000, the suite
+        // passed because its limit moved with the fault; selftest_blast_show_pinned_limits.py plants both).
+        /// <summary>The most opaque painted blast smoke may get: half its contrast still shows a thing flying through it.</summary>
+        private const double FlightSightLimit = 0.5;
+        /// <summary>"Gone in a while": every puff of the largest blast is gone within a minute.</summary>
+        private const double LongestPuffSeconds = 60.0;
+
         /// <summary>Unit wind (vx, vz) of the eight compass directions the wind blows toward.</summary>
         private static IEnumerable<(double, double)> Directions()
         {
@@ -118,7 +126,7 @@ namespace RimMandrake.Ignition.SelfTest
                             TestRunner.AssertTrue(p.Seconds > 0, "every puff shows");
                             longest = Math.Max(longest, p.Seconds);
                         }
-                TestRunner.AssertTrue(longest <= RM_BlastSmokeShow.MaxSeconds, $"the puffs are gone in under a minute (longest {longest:F1} s, limit {RM_BlastSmokeShow.MaxSeconds} s)");
+                TestRunner.AssertTrue(longest <= LongestPuffSeconds, $"the puffs are gone in under a minute (longest {longest:F1} s, limit {LongestPuffSeconds} s)");
                 TestRunner.AssertTrue(RM_BlastSmokeShow.Seconds(12) > RM_BlastSmokeShow.Seconds(1.9), "a bigger blast's smoke stays longer");
                 TestRunner.AssertTrue(RM_BlastAftermathKernel.LingerSteps * IgnitionMath.AirStepTicks <= 60 * 60, "the scorched centre stops smoking within a game minute");
             });
@@ -135,9 +143,9 @@ namespace RimMandrake.Ignition.SelfTest
                     double shown = RM_BlastAftermathKernel.SmokeMass(r) + RM_BlastAftermathKernel.LingerMass(r) * RM_BlastAftermathKernel.LingerSteps;
                     worst = Math.Max(worst, RM_SmokePaint.Opacity(shown, blast));
                 }
-                TestRunner.AssertTrue(worst <= RM_BlastSmokeShow.FlightSightAlpha,
-                    $"the thickest blast smoke leaves a thing in flight readable (worst opacity {worst:F2}, limit {RM_BlastSmokeShow.FlightSightAlpha})");
-                Console.WriteLine($"  blast_show/does_not_hide_what_flies: worst cell opacity {worst:F2} (limit {RM_BlastSmokeShow.FlightSightAlpha})");
+                TestRunner.AssertTrue(worst <= FlightSightLimit,
+                    $"the thickest blast smoke leaves a thing in flight readable (worst opacity {worst:F2}, limit {FlightSightLimit})");
+                Console.WriteLine($"  blast_show/does_not_hide_what_flies: worst cell opacity {worst:F2} (limit {FlightSightLimit})");
             });
             t.RunCase("blast_show/same_blast_same_show", () =>
             {
