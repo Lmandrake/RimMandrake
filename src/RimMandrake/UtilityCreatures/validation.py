@@ -50,6 +50,42 @@ def _static_call(bridge, method, arg=""):
     return _call(bridge, "jawa/static_call", type=PROOF_TYPE, method=method, arg=arg)
 
 
+RELOAD_SAVE = "RM_UtilityCreatures_reload"
+
+
+def _reload(bridge, name=RELOAD_SAVE):
+    """Save the running game under `name` and load it back (rimworld/save_game, rimworld/load_game_ready, as
+    Graffiti/validation.py::_reload). An autosave alone never loads, so it cannot show that a load keeps a command
+    (bar given_up: "a save and a load does not interrupt it"; blind cycle 1). A map that does not come back fails."""
+    import time
+    _call(bridge, "rimworld/save_game", saveName=name)
+    time.sleep(3.0)
+    _call(bridge, "rimworld/load_game_ready", saveName=name)
+    # 300 s is a hang guard (a load of the small list takes seconds), never a speed bar.
+    for _ in range(300):
+        try:
+            mi = _call(bridge, "jawa/map_info")
+        except Exception:  # noqa: BLE001 - the bridge answers nothing while the load runs
+            mi = None
+        if isinstance(mi, dict) and mi.get("success") is not False and mi.get("sizeX"):
+            return
+        time.sleep(1.0)
+    raise AssertionError("save %r did not load back to a map within 300 s" % name)
+
+
+def _pit_report(bridge, cells):
+    """jawa/flowworks_excavation_report reads ONE cell (x, z); a cells= list is not a parameter of it. -> {(x, z): report}."""
+    return {(c["x"], c["z"]): _call(bridge, "jawa/flowworks_excavation_report", x=c["x"], z=c["z"]) for c in cells}
+
+
+def _cell_depth(rep, cell):
+    """The FlowWorks depth D of `cell` in a _pit_report; a failed read raises (never a silent 0)."""
+    r = rep.get((cell["x"], cell["z"]))
+    if not isinstance(r, dict) or r.get("success") is not True or "depth" not in r:
+        raise AssertionError(f"could not read the FlowWorks depth of {cell}: {r}")
+    return int(r["depth"])
+
+
 def _parse_kv_line(text):
     out = {}
     for tok in str(text or "").split():
@@ -227,7 +263,7 @@ def sc_command_yard(bridge):
     notes["command_ticks"] = ticks_elapsed
 
     # Verify FlowWorks pit depth reached colonist cap on both cells (including home area cell).
-    pit_rep = _call(bridge, "jawa/flowworks_excavation_report", cells=[{"x": cx + 4, "z": cz}, {"x": cx + 5, "z": cz}])
+    pit_rep = {"%d,%d" % k: v for k, v in _pit_report(bridge, [{"x": cx + 4, "z": cz}, {"x": cx + 5, "z": cz}]).items()}
     notes["pit_report"] = pit_rep
 
     # Changed FlowWorks dig-depth setting control (d_ordered_pit_depth; restored in finally).
@@ -244,7 +280,7 @@ def sc_command_yard(bridge):
             sd_d = _parse_kv_line(_result_text(_static_call(bridge, "ProofPawnState", str(d_id))))
             if sd_d.get("activeCmd") == "False":
                 break
-        notes["changed_depth_report"] = _call(bridge, "jawa/flowworks_excavation_report", cells=[{"x": cx + 8, "z": cz}])
+        notes["changed_depth_report"] = {"%d,%d" % k: v for k, v in _pit_report(bridge, [{"x": cx + 8, "z": cz}]).items()}
     finally:
         _call(bridge, "jawa/mod_settings_field", type=fw_type, field="maxDigDepth", value=prior_val)
 
@@ -254,12 +290,18 @@ def sc_command_yard(bridge):
     if fell2.get("accepted") != "True":
         raise AssertionError(f"mid-save clearing drag refused: {fell2}")
     _call(bridge, "jawa/safe_advance", ticks=100)
-    _call(bridge, "jawa/autosave_now")
+    before = _parse_kv_line(_result_text(_static_call(bridge, "ProofPawnState", str(f_id))))
+    _reload(bridge)
+    after = _parse_kv_line(_result_text(_static_call(bridge, "ProofPawnState", str(f_id))))
+    if before.get("activeCmd") != "True" or after.get("activeCmd") != "True" or after.get("remCells") != before.get("remCells"):
+        raise AssertionError(f"given_up: a save and load interrupted the clearing: before {before}, after {after}")
     for _ in range(20):
         _call(bridge, "jawa/safe_advance", ticks=500)
         sf2 = _parse_kv_line(_result_text(_static_call(bridge, "ProofPawnState", str(f_id))))
         if sf2.get("activeCmd") == "False":
             break
+    if sf2.get("activeCmd") != "False" or sf2.get("giveUp") not in ("None", "Completed"):
+        raise AssertionError(f"given_up: the loaded clearing did not run to its end with no new drag: {sf2}")
 
     # 5. Interruption / give-up: start a second pit, drop digger's food need low mid-job, verify give-up text & no return.
     dig2 = _parse_kv_line(_result_text(_static_call(bridge, "ProofTriggerDrag", f"{d_id},{cx+6},{cz+2},{cx+7},{cz+2}")))
@@ -271,6 +313,31 @@ def sc_command_yard(bridge):
     sd_after = _parse_kv_line(_result_text(_static_call(bridge, "ProofPawnState", str(d_id))))
     if sd_after.get("activeCmd") != "False" or sd_after.get("giveUp") not in ("Hunger", "OtherJob"):
         raise AssertionError(f"given_up expected drop on hunger, got {sd_after}")
+    # The player finishes the rest by dragging again (given_up): feed the digger, drag the cells it did not finish, and
+    # read both cells at the colonist depth. A finished cell refuses a drag (R_FOOTPRINT_REFUSED_WHOLE as built), so the
+    # drag covers the cells still under the depth.
+    _call(bridge, "jawa/pawn_need", pawnId=d_id, need="Food", level=1.0)
+    pit2 = [{"x": cx + 6, "z": cz + 2}, {"x": cx + 7, "z": cz + 2}]
+    rep = _pit_report(bridge, pit2)
+    notes["given_up_pit_before_redrag"] = {"%d,%d" % k: v for k, v in rep.items()}
+    depth_cap = int(_call(bridge, "jawa/mod_settings_field", type="RimMandrake.FlowWorks.RimMandrakeFlowWorksSettings",
+                          field="maxDigDepth").get("value", 4))
+    todo = [c for c in pit2 if _cell_depth(rep, c) < depth_cap]
+    if not todo:
+        raise AssertionError(f"given_up: the hungry digger finished the pit before it gave up, so no rest is left: {rep}")
+    xs, zs = [c["x"] for c in todo], [c["z"] for c in todo]
+    again = _parse_kv_line(_result_text(_static_call(bridge, "ProofTriggerDrag", f"{d_id},{min(xs)},{min(zs)},{max(xs)},{max(zs)}")))
+    if again.get("accepted") != "True":
+        raise AssertionError(f"given_up: the drag over the rest was refused: {again}")
+    for _ in range(30):
+        _call(bridge, "jawa/safe_advance", ticks=500)
+        sd_re = _parse_kv_line(_result_text(_static_call(bridge, "ProofPawnState", str(d_id))))
+        if sd_re.get("activeCmd") == "False":
+            break
+    rep2 = _pit_report(bridge, pit2)
+    notes["given_up_pit_after_redrag"] = {"%d,%d" % k: v for k, v in rep2.items()}
+    if any(_cell_depth(rep2, c) < depth_cap for c in pit2):
+        raise AssertionError(f"given_up: the second drag did not finish the pit to the colonist depth {depth_cap}: {rep2}")
 
     _check_log_clean(bridge, "sc_command_yard")
     return {"scene": "sc_command_yard", "passed": True, "notes": notes}
@@ -301,7 +368,12 @@ def sc_left_to_nature(bridge):
         {"defName": "Granite", "x": cx + 4, "z": cz - 1},
         {"defName": "RM_Gravel", "x": cx + 2, "z": cz + 3, "stackCount": 5},
     ])
-    _call(bridge, "jawa/flowworks_excavation_drive", cells=[{"x": cx + 2, "z": cz + 2, "depth": 3}, {"x": cx - 14, "z": cz - 14, "depth": 3}])
+    # jawa/flowworks_excavation_drive digs ONE cell (x, z, deepenLevels); a cells= list is not a parameter of it, and
+    # with one no pit was made for the refill (blind cycle 1).
+    for pc in ({"x": cx + 2, "z": cz + 2}, {"x": cx - 14, "z": cz - 14}):
+        drv = _call(bridge, "jawa/flowworks_excavation_drive", x=pc["x"], z=pc["z"], deepenLevels=3)
+        if isinstance(drv, dict) and drv.get("success") is False:
+            raise AssertionError(f"sc_left_to_nature: the staged pit at {pc} was not dug: {drv}")
 
     # Trees of two known kinds near loose feller + sand patch beside them + wild-ground pen with a third tree kind.
     trees = (
@@ -440,14 +512,24 @@ def sc_whole_season(bridge):
         if sd.get("activeCmd") == "False" and sf.get("activeCmd") == "False":
             break
 
-    # Save snapshot checkpoint (autosave_now verifies Scribe ExposeData cleanly without error).
-    _call(bridge, "jawa/autosave_now")
+    if sd.get("activeCmd") != "False" or sf.get("activeCmd") != "False":
+        raise AssertionError(f"whole_utility order 1 did not finish: digger {sd} / feller {sf}")
 
-    # Order 2 (reversed): pit first, then clearing.
+    # Order 2 (reversed): pit first, then clearing; the game is saved and loaded mid-pit (whole_utility: "reloads
+    # mid-way and commands both again"; an autosave alone never loads).
     r3 = _parse_kv_line(_result_text(_static_call(bridge, "ProofTriggerDrag", f"{d_id},{cx+4},{cz+6},{cx+5},{cz+6}")))
+    if r3.get("accepted") != "True":
+        raise AssertionError(f"whole_utility order 2 pit refused: {r3}")
+    _call(bridge, "jawa/safe_advance", ticks=250)
+    mid = _parse_kv_line(_result_text(_static_call(bridge, "ProofPawnState", str(d_id))))
+    _reload(bridge)
+    mid2 = _parse_kv_line(_result_text(_static_call(bridge, "ProofPawnState", str(d_id))))
+    if mid.get("activeCmd") == "True" and (mid2.get("activeCmd") != "True" or mid2.get("remCells") != mid.get("remCells")):
+        raise AssertionError(f"whole_utility: the load interrupted the pit: before {mid}, after {mid2}")
+    notes["reload_mid_pit"] = {"before": mid, "after": mid2}
     r4 = _parse_kv_line(_result_text(_static_call(bridge, "ProofTriggerDrag", f"{f_id},{cx-8},{cz+8},{cx-6},{cz+8}")))
-    if r3.get("accepted") != "True" or r4.get("accepted") != "True":
-        raise AssertionError(f"whole_utility order 2 refused: {r3} / {r4}")
+    if r4.get("accepted") != "True":
+        raise AssertionError(f"whole_utility order 2 clearing refused: {r4}")
 
     for _ in range(30):
         _call(bridge, "jawa/safe_advance", ticks=1000)
@@ -455,6 +537,8 @@ def sc_whole_season(bridge):
         sf = _parse_kv_line(_result_text(_static_call(bridge, "ProofPawnState", str(f_id))))
         if sd.get("activeCmd") == "False" and sf.get("activeCmd") == "False":
             break
+    if sd.get("activeCmd") != "False" or sf.get("activeCmd") != "False":
+        raise AssertionError(f"whole_utility order 2 did not finish after the load: digger {sd} / feller {sf}")
 
     notes["final_digger"] = sd
     notes["final_feller"] = sf
