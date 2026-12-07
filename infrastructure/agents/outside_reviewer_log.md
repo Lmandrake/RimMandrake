@@ -3962,3 +3962,12 @@ Outcome: CLEAN
 - what: Read all three files whole against `list_dispatch.py` and `selftest_handoff_record_close_dispatch.py`. `boundary_check.py` covers 6 of 6 promises. `selftest_handoff_record_close_dispatch.py` (6/6), `selftest_shared_lists.py`, and `tests_name_their_part.py check` (0 refused) all passed. All six declared inputs exist on disk. Marked all three files clean at `b18b2c80b6e`. `gemini_scan_census.py` reads `RESULT: 0 left of 2240 matched`.
 - landed: main (with this log entry and clean records)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE test-camera, scene-library, report-cards, gemini-worker, fast_add (12 files)   Mon Dec  7 06:22:34 PST 2026
+- files: src/RimMandrake/Utils/test_camera.py, src/RimMandrake/Utils/selftest_scene_conversion.py, design/specs/2026-12-07-test-camera/boundary.md, design/specs/2026-11-23-scene-library/boundary.md, design/specs/2026-12-01-stages-are-report-cards/boundary.md, design/specs/2026-12-01-work-desktop-gemini-worker/boundary.md, src/RimMandrake/rimflow/roles/fast_add.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-07-test-camera.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/pipeline_files/Utils.test_camera.py.json, src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_scene_conversion.py.json, src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_test_camera.py.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_gemini_worker.py.json
+- result: CLEAN
+- what: Read all twelve files whole against their pages and tests. `code_review_status.py check` reads CLEAN on `test_camera.py` (4/4) and `fast_add.md` (18/18). `boundary_check.py` covers 4/4, 130/130, and 45/45 promises. `selftest_test_camera.py` (4/4), `selftest_scene_conversion.py` (21/21, 4/4 mutants), `selftest_report_cards.py`, `selftest_gemini_worker.py` (52/52), `selftest_fast_add.py`, and `tests_name_their_part.py check` (0 refused) all passed. All declared inputs exist. Marked all twelve files clean at `df2365dadf5`. `gemini_scan_census.py` reads `RESULT: 0 left of 2245 matched`.
+- landed: main (with this log entry and clean records)
+- machine: nothing
