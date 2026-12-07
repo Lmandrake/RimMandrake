@@ -25,3 +25,4 @@
   `fix-unknown-pilot` row (try 3 or more decides). A live-only defect still goes to the Test Pilot by `rimflow pilot`.
 - record: a torn or corrupt journal line, and two writes in the same instant, are rare failures: the journal reads a
   bad line as COULD NOT LOOK, and every write holds the journal lock (boundary.md, DOES NOT SURVIVE).
+- `src/RimMandrake/rimflow/handoff_record.py` `write`: a second `rimflow_close` (`ticket closed`, `done`, `to="nobody"`) on a reopened item repeats onto the first unsettled `nobody` record instead of writing a new record at the newer timestamp, so `try_of` does not reset `try` to 1 after the second close/reopen (339 items in the ledger have >= 2 closes, e.g. `OPS_TIMER_REPAIR_PRXC_XKGA`). risk: Episode 3's first failure routes as `try=3` (`fix-unknown-pilot`) instead of `try=1`. (Not touched here: `handoff_record.py` is already FLAGGED by `BENCH`.)
