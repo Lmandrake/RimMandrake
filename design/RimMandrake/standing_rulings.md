@@ -2625,40 +2625,7 @@ there. `design/V2_DREAMS.md` took any idea, but no page showed it.
 Ledger: RIMMANDRAKE_STUDY_ONE_PLACE_FOR_OWED_WORK_HE_ASSUMED_IT_EXISTED, RIMMANDRAKE_CENSUS_WHERE_OPEN_THINGS_LIVE_SEVEN_LISTS_STILL_DROP, RIMMANDRAKE_PLAN_ONE_LIST_FOR_NON_MOD_WORK_WORKED_BY_THE_PIPELINE, UTILITY_CREATURES_DESIGN_DIG_THIS_PIT_BOY, RIMMANDRAKE_BUILD_IDEAS_LIST_AT_INTAKE_TWO_IDEAS_SAT_UNPLACED
 ## The nightly checks finished mods only
 
-The evidence was `D:\ClaudeWork\rimmandrake\conductor\nightly_reds_report_20261115.md` §5.
-
-The user then asked *"Keep nightly tests for Pipeline elements perhaps though?"* The Conductor gave this answer, and the
-user may overrule it. The pipeline's machinery is the most fluid code there is. So `./publish` checks the machinery
-instead.
-
-- **The nightly set** is the tests of mods with a passed Design Version.
-  - A mod has one when `design/concepts/<Mod>/version/stage_record.json` reads `passed`, or when a kept older record
-    does.
-  - The tests are `src/<tier>/<Mod>/**/selftest*.py` and `src/RimMandrake/Utils/selftest_<mod>_*.py`.
-  - The mod set holds tests of finished versions. The same nightly run has a separate sweep of the whole publish door.
-  - When no mod has passed, the run says "nothing finished yet" and is green.
-  - `python3 src/RimMandrake/Utils/nightly_scope.py show` prints the set.
-- **The nightly runs now.** The user chose the hold until a mod passed. The first mod passed, and the hold lifted itself.
-  - Measured 2026-11-23: `nightly_scope.py show` reads 41 tests from 1 finished mod, and `timers_held.json` is empty.
-  - So a missing nightly is a fault.
-  - A hold comes back only by `timers_guard.py hold --until finished-mod`. That command records a stop and the ruling
-    behind it.
-- **How the nightly runs:**
-  - The nightly runs on a clean clone of origin/main (`/home/mandrake/rm/nightly`), with `~/.local/bin` on PATH.
-  - A red mod test starts no fixer until the test runs red again on current origin/main. `RerunGate` in
-    `src/RimMandrake/Utils/ops_watch.py` files the mod-test item only then. `red_dispatch` launches a fixer only on a filed item.
-- **The pipeline tests run at the door and at night.**
-  - A publish runs the pipeline tests whose inputs it touches. A wrong result refuses. A form finding repairs itself
-    when the door can repair it safely. Otherwise the door prints one line and continues.
-  - The lists are `src/RimMandrake/Utils/pipeline_tests.d/` and `src/RimMandrake/Utils/publish_tree_checks.json`.
-    Pipeline tests listed under `live_excluded` stay outside this door set.
-  - The nightly runs the whole door set on main. One red door sweep files one offline alarm with the checked commit.
-- **What stays:**
-  - the publish tree checks (13 on the day of the ruling, 22 on 2026-11-24, in
-    `src/RimMandrake/Utils/publish_tree_checks.json`);
-  - agents run the tests for what they changed before a commit;
-  - every item is built with its tests;
-  - no test is deleted.
+Full text: `src/RimMandrake/rimflow/roles/operations.md` §The nightly checks finished mods only.
 
 Ledger: RIMMANDRAKE_PAUSE_NIGHTLY_SWEEP_WRONG_PHASE_UNTIL_MOD_FINISHED
 ## Spend in weighted tokens; the live game is never held for his look while he is away

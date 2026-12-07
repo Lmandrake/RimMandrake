@@ -313,7 +313,7 @@ expensive it requires immediate action for sure. But not starving it or failing 
     (`telemetry/store.py _get`: urlopen to 127.0.0.1, then the curl.exe fallback), not the build.
   - Candidate fixes: go straight to curl.exe when the local VM is unreachable, or use a short urlopen connect timeout.
 - **The nightly runs on finished mods, and a missing nightly is a fault** (measured 2026-11-23; `nightly_scope.py show`;
-  standing_rulings.md §The nightly checks finished mods only). A build-cop group is the red nightly tests of one root
+  §The nightly checks finished mods only, below). A build-cop group is the red nightly tests of one root
   cause, which `ops_watch` files as one item.
 - **A held red is cured only by the instrument's own reading.**
   - `ops_watch.red_groups` reruns only NEW nightly-red groups (RerunGate: one rerun at origin/main before a new group is
@@ -335,6 +335,42 @@ expensive it requires immediate action for sure. But not starving it or failing 
   - Read the holes, not only the max.
 - **Before building on an OPS/NIGHTLY alarm item, check `git log` for siblings with the same stem.**
   - The fix is possibly on main already. Then the item needs only proof.
+
+## The nightly checks finished mods only
+
+The pipeline's machinery is the most fluid code there is, so `./publish` checks the machinery instead (the Conductor's
+answer to the user's question *"Keep nightly tests for Pipeline elements perhaps though?"*; the user may overrule it). Evidence:
+`D:\ClaudeWork\rimmandrake\conductor\nightly_reds_report_20261115.md` §5.
+
+- **The nightly set** is the tests of mods with a passed Design Version.
+  - A mod has one when `design/concepts/<Mod>/version/stage_record.json` reads `passed`, or when a kept older record
+    does.
+  - The tests are `src/<tier>/<Mod>/**/selftest*.py` and `src/RimMandrake/Utils/selftest_<mod>_*.py`.
+  - The mod set holds tests of finished versions. The same nightly run has a separate sweep of the whole publish door.
+  - When no mod has passed, the run says "nothing finished yet" and is green.
+  - `python3 src/RimMandrake/Utils/nightly_scope.py show` prints the set.
+- **The nightly runs now.** The user chose the hold until a mod passed. The first mod passed, and the hold lifted itself.
+  - Measured 2026-11-23: `nightly_scope.py show` reads 41 tests from 1 finished mod, and `timers_held.json` is empty.
+  - So a missing nightly is a fault.
+  - A hold comes back only by `timers_guard.py hold --until finished-mod`. That command records a stop and the ruling
+    behind it.
+- **How the nightly runs:**
+  - The nightly runs on a clean clone of origin/main (`/home/mandrake/rm/nightly`), with `~/.local/bin` on PATH.
+  - A red mod test starts no fixer until the test runs red again on current origin/main. `RerunGate` in
+    `src/RimMandrake/Utils/ops_watch.py` files the mod-test item only then. `red_dispatch` launches a fixer only on a
+    filed item.
+- **The pipeline tests run at the door and at night.**
+  - A publish runs the pipeline tests whose inputs it touches. A wrong result refuses. A form finding repairs itself
+    when the door can repair it safely. Otherwise the door prints one line and continues.
+  - The lists are `src/RimMandrake/Utils/pipeline_tests.d/` and `src/RimMandrake/Utils/publish_tree_checks.json`.
+    Pipeline tests listed under `live_excluded` stay outside this door set.
+  - The nightly runs the whole door set on main. One red door sweep files one offline alarm with the checked commit.
+- **What stays:**
+  - the publish tree checks (13 on the day of the ruling, 22 on 2026-11-24, in
+    `src/RimMandrake/Utils/publish_tree_checks.json`);
+  - agents run the tests for what they changed before a commit;
+  - every item is built with its tests;
+  - no test is deleted.
 
 ## The economy pass (daily)
 
