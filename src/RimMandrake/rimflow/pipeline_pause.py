@@ -18,6 +18,30 @@ Absent means nothing is paused. A file that cannot be read or has the wrong shap
 that cannot be proved lifted is never read as running (the owner's four answers: an unreadable store is "could not
 look", never "empty"). An entry whose `until` has passed is inactive at once (so a forecast with a moving clock sees it
 end); the next applying tick moves it to history as "resumed by itself" and says so (expire).
+
+The rule in full (moved here from design/RimMandrake/standing_rulings.md §The pipeline's pause switch and its "up next"
+forecast):
+- One switch, no file editing. Three forms set the same switch in the one control store (CLAUDE.md §One control store
+  and `pipe`). The switch binds the moment it commits:
+  `python3 src/RimMandrake/rimflow/maturation_dispatch.py pause [<Mod>] --why "..." [--until <time>|--until-release]
+  [--stop-live]`, and `resume [<Mod>] --why "..."`; `rimflow pipeline pause|resume`; `./pipe off|on all|<Mod>`.
+- `pause.json` is retired. The code still reads the file, so an old entry would still hold.
+- What it stops: every `systemd-run` launch in `src/RimMandrake` that starts pipeline work (`control.launch_unit`).
+  The census of the launch sites is `control.call_sites`. Two lists in `control.py`, `NOT_PIPELINE` and `BOOKKEEPING`,
+  name the sites that are not pipeline work, each with its reason. A live run finishes, unless someone stops it with
+  `./pipe stop` (three modes, §One control store and `pipe`) or with `--stop-live`. `--stop-live` stops the run and
+  records the stop in the control store. A stopped run spends no trial (§Stops that the work did not cause).
+- A planned stop has the class `planned`. A planned stop is on no idle, paused or stalled reading, so it raises no
+  alarm. `enabled: false` reads the same. `status` and the maturation page lead with PIPELINE PAUSED, its why, who
+  paused it, and until when. When `--until` has passed, the pipeline resumes by itself and says so. A pause store that
+  cannot be read reads PAUSED, never running.
+- Up next: `maturation_dispatch.py next [--within 30m]` (`rimflow pipeline next`) runs the tick's own decision code dry
+  on a moving clock. The forecast prints what WILL start, when, on which model and by which rule; what is blocked, and
+  by what; and "nothing will start", in those words, when nothing will. The end of a live run cannot be forecast. A
+  chain of Designer runs (each end starts the next) cannot be forecast. Both read UNMEASURED.
+- The Conductor's journal hold (a line of kind hold for the stage in the mod's journal, with no later line of kind
+  release for that stage) stays a launch block in the tick. The hold binds once its commit is in the dispatch clone,
+  where the tick runs.
 """
 import contextlib
 import datetime as dt

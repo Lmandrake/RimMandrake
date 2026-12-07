@@ -2694,34 +2694,7 @@ Ledger: RIMMANDRAKE_ENACT_TOKENS_NOT_DOLLARS_NO_LIVE_HOLD, RIMMANDRAKE_WEIGH_TOK
 Ledger: RIMMANDRAKE_HIDE_SPEND_FROM_BUILDERS_CAP_NAGGED_EVERY_TURN, RIMMANDRAKE_BUILD_ACCOUNT_END_WARN_SAVE_PAUSE_SWITCH_SIZED_BY_BURN
 ## The pipeline's pause switch and its "up next" forecast
 
-- **One switch, no file editing.** Three forms set the same switch in the one control store (§One control store and
-  `pipe`). The switch binds the moment it commits:
-  - `python3 src/RimMandrake/rimflow/maturation_dispatch.py pause [<Mod>] --why "..." [--until <time>|--until-release]
-    [--stop-live]`, and `resume [<Mod>] --why "..."`;
-  - `rimflow pipeline pause|resume`;
-  - `./pipe off|on all|<Mod>`.
-- `pause.json` is retired. The code still reads the file, so an old entry would still hold.
-- **What it stops:** every `systemd-run` launch in `src/RimMandrake` that starts pipeline work (`control.launch_unit`).
-  - The census of the launch sites is `control.call_sites`. Two lists in `control.py`, `NOT_PIPELINE` and `BOOKKEEPING`,
-    name the sites that are not pipeline work, each with its reason.
-  - A live run finishes, unless someone stops it with `./pipe stop` (three modes, §One control store and `pipe`) or with
-    `--stop-live`. `--stop-live` stops the run and records the stop in the control store.
-  - A stopped run spends no trial (§Stops that the work did not cause).
-- **A planned stop** has the class `planned`. A planned stop is on no idle, paused or stalled reading, so it raises no
-  alarm. `enabled: false` reads the same.
-  - `status` and the maturation page lead with PIPELINE PAUSED, its why, who paused it, and until when.
-  - When `--until` has passed, the pipeline resumes by itself and says so.
-  - A pause store that cannot be read reads PAUSED, never running.
-- **Up next:** `maturation_dispatch.py next [--within 30m]` (`rimflow pipeline next`) runs the tick's own decision
-  code dry on a moving clock. The forecast prints:
-  - what WILL start, when, on which model and by which rule;
-  - what is blocked, and by what;
-  - "nothing will start", in those words, when nothing will.
-  - The end of a live run cannot be forecast. A chain of Designer runs (each end starts the next) cannot be forecast.
-    Both read UNMEASURED.
-- **The Conductor's journal hold** (a line of kind hold for the stage in the mod's journal, with no later line of kind
-  release for that stage) stays a launch block in the tick. The hold binds once its commit is in the dispatch clone,
-  where the tick runs.
+Full text: `src/RimMandrake/rimflow/pipeline_pause.py` §The rule in full.
 
 Ledger: RIMMANDRAKE_ADD_PAUSE_ALL_AND_UP_NEXT_HOLD_LEAKED
 ## One control store and `pipe`
