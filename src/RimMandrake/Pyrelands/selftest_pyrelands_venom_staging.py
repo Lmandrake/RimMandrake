@@ -40,6 +40,14 @@ nothing; immunity never lowers the venom. Planted scene fault: PYRE_PLANT_VENOM_
 the untended patient) reads FAIL, never UNMEASURED. Left out: the live pathing, real armour and part coverage, real bleed rates and
 blood regrowth, the doctor's walk and medicine (Stage 6 runs the scene; its command is in unrun.jsonl).
 
+The wait-out's cause of death and the tend clock (RIMMANDRAKE_REPAIR_PYRE_VENOM_SCENE_MISREADS_DEATH_AND_TEND, visit 1
+share runs on ArchBig, 2026-11-29). A wild RM_Flamefang of the site (Game(wild=...)) bites the wait-out's subject once more
+and bleeds it out (2.0 BloodLoss a day): standing on the map at the row's start it must be cleared before it bites, and one
+that walks in mid-day reads the row UNMEASURED with the cause named, never a venom FAIL (case wait_out_death_cause, with
+the pure reads of a corpse row). A biter that never bites is named with its job each poll (`jawa/site_state`: AttackMelee
+for a manhunter here). The doctor's tend acts when its TendPatient job ends, `tend_delay` ticks after the order, and
+`jawa/read_paths` reads the venom's HediffComp_TendDuration.tendTicksLeft; a tend at 2600 and at 5200 ticks reads PASS.
+
   python3 <this file> [--validation PATH] [--schemas PATH] [--defs PATH]   exit 0 = every check PASS, 1 = any FAIL
 """
 import argparse
@@ -114,6 +122,7 @@ class Pawn(object):
         self.next_attack = None
         self.next_melee = None
         self.food, self.flee = 0.8, None    # vanilla SetInitialLevel; flee = (dx, dz) cell to walk to, or None
+        self.wild_bleed = 0.0                # BloodLoss a day from a wild flamefang's bite (Game(wild=...))
 
     def sev(self, d):
         return sum(h["severity"] for h in self.hediffs if h["def"] == d)
@@ -121,7 +130,7 @@ class Pawn(object):
 
 class Game(object):
     def __init__(self, weapons=("melee",), phase=0, seed=1, bleed=0.0, biter_hp=20.0, doses=(1.0,), venom=True,
-                 tend=True, immune_falls=True, hunger=1.0, born_with=(), bite=True):
+                 tend=True, immune_falls=True, hunger=1.0, born_with=(), bite=True, wild=None, tend_delay=400):
         self.weapons, self.phase, self.rng, self.bleed, self.biter_hp = weapons, phase, random.Random(seed), bleed, biter_hp
         self.hunger, self.starved, self.last_food, self.low = hunger, [], 0, 1.0
         self.venom, self.tend, self.immune_falls, self.doses = venom, tend, immune_falls, doses
@@ -129,6 +138,13 @@ class Game(object):
         self.tick, self.pawns, self.n, self.ncol, self.deaths, self.bites = 0, {}, 0, 0, [], {}
         self.next_health, self.last_health = HOUR, 0
         self.gaps, self.peak, self.read = [], 0.0, []   # the scene's own reads, for the margins
+        # A wild RM_Flamefang of the site (no faction, not manhunting) that bites the wait-out's subject once, `delay` ticks
+        # into the venom_wait_out row: ("present", delay) stands on the map from the row's start, ("wanders", delay)
+        # walks in at the bite. Its bite bleeds 2.0 BloodLoss a day (visit 1 share run 2, ArchBig: a second bite bled the
+        # subject out inside a day, its venom 0.649 below lethalSeverity 1.0).
+        self.wild, self.wild_id, self.wild_bit, self.cur_row, self.row_start = wild, None, None, None, 0
+        self.tend_delay, self.tend_job, self.whys = tend_delay, None, {}
+        self.last_colonist = None
 
     # ------------------------------------------------------------ the world
     def spawn(self, kind, faction, x, z):
@@ -138,6 +154,7 @@ class Game(object):
             p.weapon = self.weapons[self.ncol % len(self.weapons)]
             p.hediffs.extend(dict(h) for h in self.born_with)
             self.ncol += 1
+            self.last_colonist = p.id
         else:
             p.hp = self.biter_hp if kind == "RM_Flamefang" else 15.0
             p.next_attack = self.tick + self.phase
@@ -263,23 +280,60 @@ class Game(object):
                 elif h["severity"] >= VD["lethal"]:
                     self.die(p, VENOM)
             open_bites = len([h for h in p.hediffs if h["def"] == "Bite" and not h["tended"]])
-            if open_bites and self.bleed:
+            if (open_bites and self.bleed) or p.wild_bleed:
                 bl = [h for h in p.hediffs if h["def"] == "BloodLoss"]
                 if not bl:
                     bl = [{"def": "BloodLoss", "severity": 0.0, "part": None, "tended": False}]
                     p.hediffs.append(bl[0])
-                bl[0]["severity"] += self.bleed * open_bites * dt
+                bl[0]["severity"] = min(1.0, bl[0]["severity"] + (self.bleed * open_bites + p.wild_bleed) * dt)
                 if bl[0]["severity"] >= 1.0 and p.alive:
                     self.die(p, "BloodLoss")
+
+    def enter_row(self, name):
+        self.cur_row, self.row_start = name, self.tick
+        if self.wild and name == "venom_wait_out" and self.wild[0] == "present":
+            self.wild_id = self.spawn("RM_Flamefang", None, 60, 60).id
+
+    def next_event(self):
+        ev = []
+        if self.tend_job and self.tend_job[2] > self.tick:
+            ev.append(self.tend_job[2])
+        if self.wild and self.cur_row == "venom_wait_out" and self.wild_bit is None and self.row_start + self.wild[1] > self.tick:
+            ev.append(self.row_start + self.wild[1])
+        return min(ev) if ev else None
+
+    def events(self):
+        if self.tend_job and self.tick >= self.tend_job[2] and not self.tend_job[3]:
+            self.health_step()          # the hours before the tend ran untended
+            target = self.pawns[self.tend_job[1]]
+            target.tended_until, target.tend_q = self.tick + 12 * HOUR, 0.7
+            for h in target.hediffs:
+                h["tended"] = True
+            self.tend_job = self.tend_job[:3] + (True,)
+        if self.wild and self.cur_row == "venom_wait_out" and self.wild_bit is None and \
+                self.tick >= self.row_start + self.wild[1]:
+            if self.wild[0] == "wanders":
+                self.wild_id = self.spawn("RM_Flamefang", None, 60, 60).id
+            w, v = self.pawns.get(self.wild_id), self.pawns.get(self.last_colonist)
+            self.wild_bit = False
+            if w is not None and w.alive and v is not None and v.alive:
+                self.health_step()
+                v.hediffs.append({"def": "Bite", "severity": 10.0, "part": "Torso", "tended": False})
+                self.add_venom(v, vd.dose(VD))
+                v.wild_bleed = 2.0
+                self.bites[v.id] = self.bites.get(v.id, 0) + 1
+                self.wild_bit = True
 
     def advance(self, n):
         end = self.tick + n
         while self.tick < end:
+            self.events()
             if self.biters():
                 self.tick += 1
                 self.combat_tick()
             else:
-                self.tick = min(end, self.next_health)
+                nxt = self.next_event()
+                self.tick = min(end, self.next_health, nxt if nxt is not None else end)
                 for c in self.colonists():        # a flight in progress ends at its cell (no biter left to flee)
                     if c.flee and not c.drafted:
                         c.x, c.z = c.flee
@@ -287,12 +341,13 @@ class Game(object):
             if self.tick >= self.next_health:
                 self.next_health += HOUR
                 self.health_step()
+        self.events()
         self.health_step()      # the partial hour: a later bite starts its venom later
 
     # ------------------------------------------------------------ the bridge
     def row(self, p, health):
-        r = {"id": p.id, "kind": p.kind, "dead": False, "downed": False, "x": p.x, "z": p.z,
-             "isPlayer": p.faction == "player"}
+        r = {"id": p.id, "kind": p.kind, "def": p.kind if p.kind != "Colonist" else "Human", "dead": not p.alive,
+             "downed": False, "x": p.x, "z": p.z, "isPlayer": p.faction == "player"}
         if health:
             r["health"] = {"hediffs": [{"def": h["def"], "severity": h["severity"], "part": h["part"]}
                                        for h in p.hediffs]}
@@ -305,7 +360,15 @@ class Game(object):
             return {"success": True, "pawns": [{"id": p.id}]}
         if tool == "jawa/list_pawns":
             return {"success": True, "pawns": [self.row(p, kw.get("includeHealth")) for p in self.pawns.values()
-                                               if p.alive and (kw.get("faction") != "player" or p.faction == "player")]}
+                                               if (p.alive or kw.get("includeCorpses"))
+                                               and (kw.get("faction") != "player" or p.faction == "player")]}
+        if tool == "jawa/get_defs":
+            if kw.get("defs") == "HediffDef/%s" % VENOM:
+                return {"success": True, "defs": [{"defName": VENOM, "fields": {"lethalSeverity": VD["lethal"]}}]}
+            return {"success": True, "defs": []}
+        if tool == "jawa/read_paths":
+            return {"success": True, "values": [self.read_path(r_.get("of"), r_.get("path"))
+                                                for r_ in json.loads(kw.get("reads") or "[]")]}
         p = self.pawns.get(kw.get("pawnId") or kw.get("pawn") or kw.get("thingId") or kw.get("targetAId"))
         if tool == "jawa/pawn_need":
             if kw.get("action") == "list":
@@ -340,19 +403,35 @@ class Game(object):
                     return {"success": True}
             return {"success": False}
         if tool == "jawa/ordered_job":
-            target = self.pawns[kw["targetAId"]]
-            target.tended_until, target.tend_q = self.tick + 12 * HOUR, 0.7
-            for h in target.hediffs:
-                h["tended"] = True
-            # the doctor's TendPatient job runs a few hundred ticks (walk and tend), as the live game reads it through
-            # jawa/site_state (Pyrelands visit 4: the row starts its hourly series once that job has ended)
-            self.tend_job = (kw.get("pawnId"), self.tick + 400)
+            # the doctor's TendPatient job runs `tend_delay` ticks (walk and tend), as the live game reads it through
+            # jawa/site_state, and the tend acts when the job ends (JobDriver_TendPatient's last toil). Visit 1 share run 2
+            # (ArchBig): the job still ran 2520 ticks after the order
+            self.tend_job = (kw.get("pawnId"), kw["targetAId"], self.tick + self.tend_delay, False)
             return {"success": True}
         if tool == "jawa/site_state":
-            doc, end = getattr(self, "tend_job", (None, -1))
+            doc, _tg, end, _done = self.tend_job or (None, None, -1, True)
             return {"success": True, "pawns": [{"id": q.id, "job": "TendPatient" if (q.id == doc and self.tick < end)
-                                                else None} for q in self.pawns.values() if q.alive]}
+                                                else ("AttackMelee" if q.manhunter else None)}
+                                               for q in self.pawns.values() if q.alive]}
         return {"success": True}
+
+    def read_path(self, of, path):
+        """jawa/read_paths on a pawn's hediff list: health.hediffSet.hediffs[i].def and
+        ...hediffs[i].comp<HediffComp_TendDuration>.tendTicksLeft / tendQuality (the live tool's state and v)."""
+        import re
+        p = self.pawns.get((of or "")[len("thing:"):])
+        if p is None or not p.alive:
+            return {"of": of, "path": path, "state": "gone"}
+        m = re.match(r"health\.hediffSet\.hediffs\[(\d+)\]\.(def|comp<HediffComp_TendDuration>\.(tendTicksLeft|tendQuality))$",
+                     path or "")
+        if not m or int(m.group(1)) >= len(p.hediffs):
+            return {"of": of, "path": path, "state": "error"}
+        h = p.hediffs[int(m.group(1))]
+        if m.group(2) == "def":
+            return {"of": of, "path": path, "state": "ok", "v": h["def"]}
+        tended = h["def"] == VENOM and p.tended_until > self.tick
+        v = (p.tended_until - self.tick if tended else -1) if m.group(3) == "tendTicksLeft" else (p.tend_q if tended else 0.0)
+        return {"of": of, "path": path, "state": "ok", "v": v}
 
 
 def run_scene(V, game):
@@ -384,16 +463,20 @@ def run_scene(V, game):
     def comp(t, name, **kw):
         if hasattr(game, "not_subjects_at"):   # what the real _comp leaves out of the row's damage reading
             game.not_subjects_at[name] = list(V._GEN.get("not_subjects") or [])
+        if hasattr(game, "enter_row"):
+            game.enter_row(name)
         pre = V._vitals(t)                       # the real _comp's row-start top-up
         if pre is not None and name not in V.NEEDS_ROWS:
             V._top_up(t, pre)
         try:
             yield t
             res[name] = "PASS"
-        except V._Unmeasured:
+        except V._Unmeasured as e:
             res[name] = "UNMEASURED"
-        except V.ExpectationFailed:
+            game.whys[name] = str(e)
+        except V.ExpectationFailed as e:
             res[name] = "FAIL"
+            game.whys[name] = str(e)
         t.upstream_failed = False
 
     def wait(t, n, fast=None, stop_on=None):
@@ -627,6 +710,79 @@ def main():
         got = run_scene(V, Game(**dict(old, born_with=(born,))))
         check("a colonist spawned with %s, bitten: the first rows read PASS (%s)"
               % (what, dict((r, got.get(r)) for r in FIRST)), all(got.get(r) == "PASS" for r in FIRST), got)
+    # HARNESS (RIMMANDRAKE_REPAIR_PYRE_VENOM_SCENE_MISREADS_DEATH_AND_TEND; visit 1 share run 2, 2026-11-29, ArchBig): the
+    # wait-out read every death of its subject as a venom death. The corpse held BloodLoss 1.0, a fresh flamefang Bite and
+    # RM_FlamefangVenom 0.649 below its lethalSeverity 1.0: a second bite bled it out, and the row FAILed the mod.
+    # case wait_out_death_cause: a death is the venom's only at or above lethalSeverity; else UNMEASURED, the cause named.
+    wc = getattr(V, "wait_out_death_cause", None)
+    check("wait_out_death_cause exists", wc is not None)
+    if wc is not None:
+        def corpse(*hs):
+            return {"id": "Human1", "dead": True,
+                    "health": {"hediffs": [{"def": d, "severity": v, "part": pt} for d, v, pt in hs]}}
+        for what, row, lethal, want, names in (
+                ("venom 0.649 below lethal 1.0, BloodLoss 1.0 and a fresh Bite (run 2)",
+                 corpse((VENOM, 0.649, None), ("BloodLoss", 1.0, None), ("Bite", 10.0, "RightArm")), 1.0, "UNMEASURED",
+                 "BloodLoss"),
+                ("venom at lethal 1.0", corpse((VENOM, 1.0, None)), 1.0, "FAIL", VENOM),
+                ("venom above lethal", corpse((VENOM, 1.02, None), ("BloodLoss", 0.3, None)), 1.0, "FAIL", VENOM),
+                ("no venom on the corpse", corpse(("BloodLoss", 1.0, None)), 1.0, "UNMEASURED", "BloodLoss"),
+                ("lethalSeverity unread", corpse((VENOM, 1.0, None)), None, "UNMEASURED", "lethalSeverity"),
+                ("no corpse row", None, 1.0, "UNMEASURED", "")):
+            verdict, why = wc(row, lethal)
+            check("wait_out_death_cause: %s -> %s, naming %r" % (what, want, names),
+                  verdict == want and names in why, "%s: %s" % (verdict, why))
+    # the scene over it: a wild flamefang of the site on the map at the row's start would bite the subject a second time
+    # (run 2); the row clears the kind and reads PASS with no second bite
+    old = dict((k, v[0]) for k, v in GRID.items())
+    V._GEN.clear()
+    g = Game(**dict(old, wild=("present", 2000)))
+    got = run_scene(V, g)
+    check("wait_out_death_cause: a wild flamefang on the map at the wait-out's start is cleared before it bites: "
+          "venom_wait_out PASS, no second bite (%s; second bite %r; deaths %r)" % (got.get("venom_wait_out"), g.wild_bit,
+                                                                                   g.deaths),
+          got.get("venom_wait_out") == "PASS" and not g.wild_bit and not g.deaths, g.whys.get("venom_wait_out"))
+    # one that walks in after the day's clear and bleeds the subject out: never a FAIL of the venom, UNMEASURED with its cause
+    V._GEN.clear()
+    g = Game(**dict(old, wild=("wanders", 30000)))
+    got = run_scene(V, g)
+    why = g.whys.get("venom_wait_out") or ""
+    check("wait_out_death_cause: a wild flamefang that walks in mid-day and bleeds the subject out reads venom_wait_out "
+          "UNMEASURED naming BloodLoss, never FAIL (%s: %s)" % (got.get("venom_wait_out"), why[:160]),
+          g.wild_bit and got.get("venom_wait_out") == "UNMEASURED" and "BloodLoss" in why, g.deaths)
+    # the wait-out biter that never bites in its window is named: its job each poll (run 1: RM_Flamefang82800 alive 6030
+    # ticks beside the drafted subject, never bit, and the row said only 'never envenomed')
+    V._GEN.clear()
+    g = Game(**dict(old, bite=False))
+    got = run_scene(V, g)
+    why = g.whys.get("venom_wait_out") or ""
+    check("a wait-out biter that never bites is named with its job each poll: venom_wait_out UNMEASURED naming "
+          "AttackMelee (%s: %s)" % (got.get("venom_wait_out"), why[:200]),
+          got.get("venom_wait_out") == "UNMEASURED" and "AttackMelee" in why, why)
+    # HARNESS (same run 2): the tended series started when the doctor's job poll hit its one-hour cap (tendEndedAfterTicks
+    # 2520) while the job still ran, so read 0 came before the tend, and hour 1 read the tended patient untended (0.0149
+    # against 0.0140). The series starts at the tended state of the treated patient's venom. This game updates severity
+    # continuously, so a tend that lands late inside hour 1 still lowers that hour's rise a little; live, 200-tick severity
+    # steps hid it (0.0149 against 0.0140). The cases that tell the two clocks apart here: a tend that lands after the
+    # old cap's hour 1 (5200 ticks), and one just past the cap (2600).
+    for delay in (2600, 5200):
+        for case in (dict(old, tend_delay=delay), dict(old, tend_delay=delay, seed=3, doses=(0.5, 0.8, 1.0))):
+            V._GEN.clear()
+            g = Game(**case)
+            got = run_scene(V, g)
+            check("a tend that acts %d ticks after the order: venom_tended_vs_untended PASS (%s: %s)"
+                  % (delay, got.get("venom_tended_vs_untended"), (g.whys.get("venom_tended_vs_untended") or "")[:200]),
+                  got.get("venom_tended_vs_untended") == "PASS", got)
+    os.environ[env] = "1"
+    try:
+        V._GEN.clear()
+        g = Game(**dict(old, tend_delay=5200))
+        got = run_scene(V, g)
+    finally:
+        os.environ.pop(env, None)
+    check("planted: %s=1 with a tend 5200 ticks late -> venom_tended_vs_untended FAIL, never UNMEASURED (%s)"
+          % (env, got.get("venom_tended_vs_untended")), got.get("venom_tended_vs_untended") == "FAIL",
+          g.whys.get("venom_tended_vs_untended"))
     bad = RESULTS.count(False)
     print("%s: %d of %d checks failed" % (NAME, bad, len(RESULTS)))
     return 1 if bad else 0

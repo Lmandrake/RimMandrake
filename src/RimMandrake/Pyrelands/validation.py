@@ -3902,6 +3902,11 @@ def _beside(row, x, z):
 # (RM_FlamefangVenomBite severityPerDamageDealt 0.02 x power 10) unequally on the two patients of one comparison.
 BITE_POLL_TICKS = 90
 
+# LIMIT (hang guard): the venom_tended_vs_untended row waits for the treated patient's venom to read tended. Danger: a
+# doctor that never tends would hold the chain and its game for ever. Longest measured: visit 1 share run 2 (2026-11-29,
+# ArchBig), the tend landed between 2520 and 5020 ticks after the order; ten times 5020.
+TEND_WAIT_MAX = 50200
+
 
 def _hediff_defs(row):
     return [h.get("def") for h in (((row or {}).get("health") or {}).get("hediffs") or []) if isinstance(h, dict)]
@@ -3937,6 +3942,100 @@ def _bite_wounds(before, row):
     return out
 
 
+def _poll_jobs(jobs, bid, job):
+    """Pure. Run-length list of a biter's job each poll: [[biter id, job, polls], ...]; a poll with no live biter is skipped."""
+    if bid is None:
+        return jobs
+    if jobs and jobs[-1][0] == bid and jobs[-1][1] == job:
+        jobs[-1][2] += 1
+    else:
+        jobs.append([bid, job, 1])
+    return jobs
+
+
+def _biter_story():
+    """One line on the last _bite_until: its biters, whether a bite landed, in how many ticks, and each biter's job each
+    poll (a biter that never bit is named with what it did)."""
+    b = _GEN.get("last_bite") or {}
+    return "biter(s) %r, landed %r after %r ticks, job each poll [biter, job, polls] %r" % (
+        b.get("spawned"), b.get("landed"), b.get("ticks"), b.get("jobs"))
+
+
+def _clear_kind(t, kind):
+    """Remove every living pawn of `kind` that is not the player's from the map -> the ids removed. jawa/kill_hostiles
+    kills only pawns hostile to the player, so a wild one is first set ManhunterPermanent (no tick passes between).
+    HARNESS (Pyrelands visit 1 share run 2, 2026-11-29, ArchBig): a wild flamefang of the site bit the wait-out's subject
+    a second time and the bite bled it out by day 2. A survivor read back is UNMEASURED."""
+    r = t.bridge_call("jawa/list_pawns", limit=500)
+    if not _live(t):   # the declaration probe
+        t.bridge_call("jawa/pawn_mental", pawn="", action="start", state="ManhunterPermanent")
+        t.bridge_call("jawa/kill_hostiles", pawnDef=kind, destroyCorpses=True)
+        return []
+
+    def of_kind(rows):
+        return [p.get("id") for p in rows if kind in (p.get("kind"), p.get("def")) and not p.get("isPlayer")
+                and not p.get("dead")]
+    wild = of_kind(_ok(r, "list_pawns").get("pawns") or [])
+    if not wild:
+        return []
+    for pid in wild:
+        t.bridge_call("jawa/pawn_mental", pawn=pid, action="start", state="ManhunterPermanent")
+    k = t.bridge_call("jawa/kill_hostiles", pawnDef=kind, destroyCorpses=True)
+    left = of_kind(_ok(t.bridge_call("jawa/list_pawns", limit=500), "list_pawns").get("pawns") or [])
+    if left:
+        _unmeasured(t, "the %s %r on the map survived jawa/kill_hostiles: %r" % (kind, left, k))
+    return wild
+
+
+def _venom_tend(t, pid):
+    """-> ((tendTicksLeft, tendQuality), None) of `pid`'s VENOM hediff, read through jawa/read_paths
+    (HediffComp_TendDuration.tendTicksLeft > 0 is HediffComp_TendDuration.IsTended), or (None, why) when unread.
+    The hediff's index is its place in list_pawns' hediff list (the same hediffSet.hediffs order); the def is read in
+    the same call, so a list that moved between the two calls reads (None, why), never another hediff's state."""
+    row = _pawn_row(t, pid, health=True)
+    if not _live(t):   # the declaration probe
+        t.bridge_call("jawa/read_paths", reads="[]")
+        return None, "offline"
+    hs = ((row or {}).get("health") or {}).get("hediffs") or []
+    idx = [i for i, h in enumerate(hs) if isinstance(h, dict) and h.get("def") == VENOM]
+    if not idx:
+        return None, "no %s on %s" % (VENOM, pid)
+    base = "health.hediffSet.hediffs[%d]" % idx[0]
+    r = t.bridge_call("jawa/read_paths", reads=json.dumps([
+        {"of": "thing:%s" % pid, "path": base + ".def"},
+        {"of": "thing:%s" % pid, "path": base + ".comp<HediffComp_TendDuration>.tendTicksLeft"},
+        {"of": "thing:%s" % pid, "path": base + ".comp<HediffComp_TendDuration>.tendQuality"}]))
+    vals = (r or {}).get("values") or []
+    if len(vals) != 3 or any(v.get("state") != "ok" for v in vals):
+        return None, "read_paths: %s" % str(r)[:300]
+    if vals[0].get("v") != VENOM:
+        return None, "hediff %d of %s reads %r, not %s" % (idx[0], pid, vals[0].get("v"), VENOM)
+    return (vals[1].get("v"), vals[2].get("v")), None
+
+
+def wait_out_death_cause(row, lethal):
+    """The wait-out subject's corpse row (list_pawns, includeHealth, includeCorpses) and VENOM's lethalSeverity ->
+    ("FAIL", why) when the venom stood at or above lethalSeverity (the venom killed), else ("UNMEASURED", why) with the
+    corpse's hediffs named: the venom did not kill, so the row cannot say whether it would have. Pure.
+    HARNESS (Pyrelands visit 1 share run 2, 2026-11-29, ArchBig): the corpse held BloodLoss 1.0, a fresh flamefang Bite and
+    RM_FlamefangVenom 0.649 < lethalSeverity 1.0, and the row FAILed 'died of RM_FlamefangVenom'
+    (selftest_pyrelands_venom_staging.py, case wait_out_death_cause)."""
+    if not row:
+        return "UNMEASURED", "the subject's corpse was not found: its cause of death is unread"
+    hs = [h for h in ((row.get("health") or {}).get("hediffs") or []) if isinstance(h, dict)]
+    named = ", ".join("%s %s%s" % (h.get("def"), round(h["severity"], 3) if isinstance(h.get("severity"), (int, float))
+                                   else h.get("severity"), " (%s)" % h["part"] if h.get("part") else "")
+                      for h in sorted(hs, key=lambda h: -(h.get("severity") or 0) if isinstance(h.get("severity"), (int, float))
+                                      else 0))
+    v = hediff_severity(row, VENOM)
+    if not isinstance(lethal, (int, float)):
+        return "UNMEASURED", "%s lethalSeverity unread (%r); the corpse holds: %s" % (VENOM, lethal, named or "no hediff")
+    if v is not None and v >= lethal:
+        return "FAIL", "%s %.3f at or above its lethalSeverity %.3g; the corpse holds: %s" % (VENOM, v, lethal, named)
+    return "UNMEASURED", "not the venom: %s %s below its lethalSeverity %.3g; the corpse holds: %s" % (
+        VENOM, "absent" if v is None else "%.3f" % v, lethal, named or "no hediff")
+
+
 def _bite_until(t, victim, biter_kind, x, z, hediff=None, max_ticks=6000, clear_wounds=False):
     """Spawn `biter_kind` beside `victim`, manhunter, and run ticks until the victim carries `hediff` (or a new injury
     on a body part, `_bite_wounds`, when hediff is None). -> the victim row read at the bite (before any wound is cleared), or None.
@@ -3956,12 +4055,13 @@ def _bite_until(t, victim, biter_kind, x, z, hediff=None, max_ticks=6000, clear_
         t.bridge_call("jawa/set_draft", pawnId=victim, drafted=True, fireAtWill=False)
         bid = _spawn_wild(t, biter_kind, x + 1, z)
         t.bridge_call("jawa/pawn_mental", pawn=bid, action="start", state="ManhunterPermanent")
+        _job_of(t, bid)
         t.bridge_call("jawa/kill_hostiles", pawnDef=biter_kind, destroyCorpses=True)
         return None
     _ok(t.bridge_call("jawa/set_draft", pawnId=victim, drafted=True, fireAtWill=False), "set_draft(%s)" % victim)
     row = _pawn_row(t, victim, health=True)
     before = _hediff_defs(row)
-    biters, bid, landed, ran = [], None, False, 0
+    biters, bid, landed, ran, jobs = [], None, False, 0, []
     while ran < max_ticks:
         if bid is None:
             # beside the victim where it STANDS (visit 4: an undrafted patient had fled from the last row's biter, and its
@@ -3978,6 +4078,9 @@ def _bite_until(t, victim, biter_kind, x, z, hediff=None, max_ticks=6000, clear_
                 _unmeasured(t, "pawn_mental refused ManhunterPermanent on the %s %s: %r" % (biter_kind, bid, m))
         _venom_wait(t, BITE_POLL_TICKS)
         ran += BITE_POLL_TICKS
+        # HARNESS (Pyrelands visit 1 share run 1, 2026-11-29, ArchBig): the wait-out's RM_Flamefang82800 stood 6030 ticks
+        # beside the drafted subject and never bit, and nothing said what it did: its job each poll is kept (_biter_story)
+        jobs = _poll_jobs(jobs, bid, _job_of(t, bid) if bid else None)
         rows = dict((p.get("id"), p) for p in (_ok(t.bridge_call("jawa/list_pawns", limit=500, includeHealth=True),
                                                     "list_pawns").get("pawns") or []))
         row = rows.get(victim)
@@ -3990,8 +4093,9 @@ def _bite_until(t, victim, biter_kind, x, z, hediff=None, max_ticks=6000, clear_
     k = t.bridge_call("jawa/kill_hostiles", pawnDef=biter_kind, destroyCorpses=True)
     left = [p.get("id") for p in (_ok(t.bridge_call("jawa/list_pawns", limit=500), "list_pawns").get("pawns") or [])
             if p.get("id") in biters and not p.get("dead")]
+    _GEN["last_bite"] = {"victim": victim, "spawned": biters, "landed": landed, "ticks": ran, "jobs": jobs}
     _note(t, "biters of %s" % victim, {"spawned": biters, "landed": landed, "ticks": ran, "killed": (k or {}).get("killed"),
-                                       "left": left})
+                                       "left": left, "jobsEachPoll": jobs})
     if left:
         _unmeasured(t, "the %s biter(s) %r survived jawa/kill_hostiles: %r" % (biter_kind, left, k))
     if clear_wounds and landed:
@@ -4025,7 +4129,8 @@ def flamefang_venom(t):
         if _live(t):
             _note(t, "colonist health after the flamefang", (row or {}).get("health"))
             if not (_bite_wounds(born, row) or _has_hediff(row, VENOM)):
-                _unmeasured(t, "the RM_Flamefang never bit in 6000 ticks (no injury at all), so the venom could not be asked")
+                _unmeasured(t, "the RM_Flamefang never bit in 6000 ticks (no injury at all), so the venom could not be asked; "
+                               "%s" % _biter_story())
             if not _has_hediff(row, VENOM):
                 _fail("no %s after 6000 ticks beside a manhunting RM_Flamefang" % VENOM)
     with _comp(t, "venom_rises_untreated"):
@@ -5600,7 +5705,7 @@ def _ten_flamefang_venom(t):
             pts[k] = pid = _spawn_colonist(t, x + 10, pz)
             row = _bite_until(t, pid, "RM_Flamefang", x + 10, pz, hediff=VENOM, clear_wounds=True)
             if _live(t) and not _has_hediff(row, VENOM):
-                _unmeasured(t, "the %s patient was never envenomed: %r" % (k, (row or {}).get("health")))
+                _unmeasured(t, "the %s patient was never envenomed: %r; %s" % (k, (row or {}).get("health"), _biter_story()))
         doc = _spawn_colonist(t, x + 12, z)
         # SITE (Pyrelands 0.2.0 visit 1, 2026-11-29, ArchSmall): a fresh colonist's Medicine skill is random and the tend
         # has no medicine, so its quality can roll near zero: the tended patient then rose at the untended rate in every
@@ -5612,20 +5717,29 @@ def _ten_flamefang_venom(t):
         if wrong:
             _note(t, "PLANTED FAULT", "%s=1: the doctor tends the untended patient, as if the tend did nothing for the "
                   "tended one" % PLANT_VENOM_TEND_WRONG_ENV)
-        r = t.bridge_call("jawa/ordered_job", pawnId=doc, jobDef="TendPatient",
-                          targetAId=pts["untended" if wrong else "tended"])
+        treated = pts["untended" if wrong else "tended"]
+        r = t.bridge_call("jawa/ordered_job", pawnId=doc, jobDef="TendPatient", targetAId=treated)
+        if _live(t) and not (r or {}).get("success"):
+            _unmeasured(t, "the TendPatient order was refused: %r" % r)
         # HARNESS (Pyrelands visit 4, 2026-11-21): the doctor walks over and tends inside the first hour, so that hour's rise
         # was mostly untended (0.0152 = 13 untended updates) and the row failed it, though the bar compares 'every hour from
-        # the tend onwards'. The hourly series starts once the doctor's TendPatient job has run and ended.
-        tend_seen, tend_wait = False, 0
-        while _live(t) and tend_wait < TEN_HOUR:
-            j = _job_of(t, doc)
-            if j == "TendPatient":
-                tend_seen = True
-            elif tend_seen:
+        # the tend onwards'. HARNESS (visit 1 share run 2, 2026-11-29, ArchBig): the series then started when the doctor's
+        # job ENDED, polled under a one-hour cap; the cap ran out at 2520 ticks with the job still running, read 0 came
+        # before the tend, and hour 1 read the tended patient untended (0.0149 against 0.0140). The series now starts at
+        # the tended state of the treated patient's venom (_venom_tend), whoever the doctor is and however long it walks.
+        tended_after, tend_q, tend_why, tend_wait = None, None, None, 0
+        if not _live(t):
+            _venom_tend(t, treated)   # the declaration probe's read; live, the loop reads
+        while _live(t) and tend_wait <= TEND_WAIT_MAX:
+            st, tend_why = _venom_tend(t, treated)
+            if st and isinstance(st[0], (int, float)) and st[0] > 0:
+                tended_after, tend_q = tend_wait, st[1]
                 break
             _venom_wait(t, 30)
             tend_wait += 30
+        if _live(t) and tended_after is None:
+            _unmeasured(t, "the treated patient's %s never read tended in %d ticks after the TendPatient order (polled "
+                           "every 30; last read: %s), so 'from the tend onwards' has no start" % (VENOM, tend_wait, tend_why))
         series = {"tended": [], "untended": []}
         for _ in range(VENOM_HOURS + 1):
             for k, pid in pts.items():
@@ -5633,12 +5747,8 @@ def _ten_flamefang_venom(t):
             _venom_wait(t, TEN_HOUR)
         if _live(t):
             _note(t, "venom severity each hour, tended vs untended", {"order": r, "series": series,
-                                                                         "tendSeen": tend_seen, "tendEndedAfterTicks": tend_wait})
-            if not (r or {}).get("success"):
-                _unmeasured(t, "the TendPatient order was refused: %r" % r)
-            if not tend_seen:
-                _unmeasured(t, "the doctor's TendPatient job was never seen in the hour after the order (polled every 30 "
-                               "ticks), so 'from the tend onwards' has no start: %r" % r)
+                                                                         "tendedAfterTicks": tended_after,
+                                                                         "tendQuality": tend_q})
             if any(v is None for k in series for v in series[k]):
                 _unmeasured(t, "venom severity unread: %r" % series)
             ok, why = tended_rises_less(series["tended"], series["untended"])
@@ -5656,31 +5766,52 @@ def _ten_flamefang_venom(t):
     with _comp(t, "venom_wait_out"):
         if _live(t):
             _note(t, "earlier venom patients on the map, not this row's subjects", retired)
+        lethal = (_get_defs(t, "HediffDef/%s" % VENOM, "lethalSeverity").get(VENOM) or {}).get("lethalSeverity")
+        # HARNESS (visit 1 share run 2, 2026-11-29, ArchBig): a wild flamefang of the site bit the subject a second time and
+        # bled it out by day 2. The kind is cleared before the bite and at each day's start, and new wounds are watched.
+        cleared = {"before": _clear_kind(t, "RM_Flamefang")}
         cid = _spawn_colonist(t, x + 10, z + 8)
         row = _bite_until(t, cid, "RM_Flamefang", x + 10, z + 8, hediff=VENOM, clear_wounds=True)
+        if _live(t) and not _has_hediff(row, VENOM):
+            _unmeasured(t, "the wait-out colonist was never envenomed: %s" % _biter_story())
         # the subject's own death by the venom is this row's answer (a FAIL), not damage to the test
         _GEN["measured_death"] = cid
-        days, died = [], None
+        days, died, sub, base, wounds = [], None, None, None, {}
         for day in range(10):
             sub = _subject_row(t, cid)
             if _live(t) and (sub is None or sub.get("dead")):
                 died = day
                 break
+            if base is None:
+                base = _hediff_defs(sub)     # day 0, after the bite's wounds were cleared
+            elif _bite_wounds(base, sub):
+                wounds[day] = _bite_wounds(base, sub)
             s = hediff_severity(sub, VENOM)
             days.append(s)
             if _live(t) and s is None:
                 break
+            got = _clear_kind(t, "RM_Flamefang")
+            if got:
+                cleared[day] = got
             # ten days on the site: every pawn, the drafted subject included, is fed each FEED_EVERY ticks (visit 3: a
             # bystander starved; visit 4: the subject itself, fed only once a day, reached Starving inside day 2)
             _venom_wait(t, TEN_DAY, stop_on=WAIT_OUT_STOP_ON)
         if _live(t):
-            _note(t, "untended venom severity each day until it goes (immunity unread)", {"days": days, "diedOnDay": died})
-            if not _has_hediff(row, VENOM):
-                _unmeasured(t, "the wait-out colonist was never envenomed")
+            _note(t, "untended venom severity each day until it goes (immunity unread)",
+                  {"days": days, "diedOnDay": died, "newWoundsByDay": wounds, "flamefangsCleared": cleared,
+                   "lethalSeverity": lethal})
             if died is not None:
-                _fail("the untended colonist died of %s by day %d (severity each day %r): the venom killed before "
-                      "immunity completed" % (VENOM, died, days))
+                verdict, why = wait_out_death_cause(sub, lethal)
+                if verdict == "FAIL":
+                    _fail("the untended colonist died of %s by day %d (severity each day %r): the venom killed before "
+                          "immunity completed: %s" % (VENOM, died, days, why))
+                _unmeasured(t, "the untended colonist died by day %d, %s (severity each day %r; new wounds by day %r)"
+                            % (died, why, days, wounds))
             if days[-1] is not None:
+                second = dict((d, w) for d, w in wounds.items() if "Bite" in w)
+                if second:
+                    _unmeasured(t, "the venom was still present after 10 days (%r), but the subject took a second bite "
+                                   "(new wounds by day %r): a second dose, not the first, may hold it" % (days, second))
                 _fail("the venom was still present after 10 days: %r" % days)
 
 
