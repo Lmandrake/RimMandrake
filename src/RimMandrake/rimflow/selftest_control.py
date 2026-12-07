@@ -3509,6 +3509,99 @@ def t_gates_on_stevedesktop_read_archmagis_copy():
     check("HELD BY OWNER" in b, "on Archmagi (no copy) the store's own hold binds", b)
 
 
+def t_on_copy_host_and_import_probe():
+    """on_copy preserves checkouts without control_snapshot, skips importing control_snapshot on non-Steve hosts,
+    and surfaces unreadable host probes, broken control_snapshot imports, or an explicit RM_CONTROL_SNAPSHOT when
+    control_snapshot is unavailable (RIMMANDRAKE_FIX_CONTROL_SNAPSHOT_HOST_PROBE_LINT)."""
+    import builtins
+    fresh()
+    C.hold_owner("Graffiti", "Stop that Graffiti work.", date="2026-11-18", p=DB)
+    real_import = builtins.__import__
+
+    def run_env(**updates):
+        env = dict(os.environ)
+        env.pop("RM_HOST", None)
+        env.pop("RM_CONTROL_SNAPSHOT", None)
+        for k, v in updates.items():
+            if v is None:
+                env.pop(k, None)
+            else:
+                env[k] = v
+        return patch.dict(os.environ, env, clear=True)
+
+    with contextlib.closing(C.read(DB)) as conn:
+        # 1. Blank hostname when RM_HOST and RM_CONTROL_SNAPSHOT are unset -> Unreadable
+        for bad_host in ("", "   "):
+            with run_env(), patch.object(C.socket, "gethostname", return_value=bad_host):
+                try:
+                    got = C.on_copy(conn)
+                    check(False, "blank hostname %r raises Unreadable" % (bad_host,), got)
+                except C.Unreadable as e:
+                    check("host" in str(e).lower(), "blank hostname %r names host in Unreadable" % (bad_host,), str(e))
+
+        # 2. OSError from gethostname -> Unreadable keeping cause
+        with run_env(), patch.object(C.socket, "gethostname", side_effect=OSError("no hostname")):
+            try:
+                got = C.on_copy(conn)
+                check(False, "OSError from gethostname raises Unreadable", got)
+            except C.Unreadable as e:
+                check("no hostname" in str(e), "OSError from gethostname keeps its cause in Unreadable", str(e))
+
+        # 3. Non-Steve RM_HOST returns False without calling gethostname or importing control_snapshot
+        def fail_import(name, *args, **kwargs):
+            if name == "control_snapshot":
+                raise AssertionError("control_snapshot should not be imported on archmagi")
+            return real_import(name, *args, **kwargs)
+
+        with run_env(RM_HOST="archmagi"), \
+                patch.object(C.socket, "gethostname", side_effect=AssertionError("should not probe hostname")), \
+                patch.object(builtins, "__import__", side_effect=fail_import):
+            check(C.on_copy(conn) is False, "RM_HOST=archmagi skips hostname probe and control_snapshot import")
+
+        # 4. Checkout without control_snapshot (RM_CONTROL_SNAPSHOT unset) reads its own store
+        with run_env(RM_HOST="stevedesktop"), patch.dict(sys.modules, {"control_snapshot": None}):
+            check(C.on_copy(conn) is False, "checkout without control_snapshot returns False when RM_CONTROL_SNAPSHOT unset")
+            b = C.blocked(spec("g-nocopy", family="detached", mod="Graffiti")) or ""
+            check("HELD BY OWNER" in b, "checkout without control_snapshot still reads its own store's hold", b)
+
+        # 5. Explicit RM_CONTROL_SNAPSHOT when control_snapshot is absent -> Unreadable
+        with run_env(RM_CONTROL_SNAPSHOT=os.path.join(TMP, "snap.json")), \
+                patch.dict(sys.modules, {"control_snapshot": None}):
+            try:
+                got = C.on_copy(conn)
+                check(False, "explicit RM_CONTROL_SNAPSHOT without control_snapshot raises Unreadable", got)
+            except C.Unreadable as e:
+                check("control_snapshot" in str(e),
+                      "explicit RM_CONTROL_SNAPSHOT without control_snapshot names control_snapshot", str(e))
+
+        # 6. Transitive ModuleNotFoundError inside control_snapshot import -> Unreadable
+        def broken_dep_import(name, *args, **kwargs):
+            if name == "control_snapshot":
+                raise ModuleNotFoundError("No module named 'control_settings'", name="control_settings")
+            return real_import(name, *args, **kwargs)
+
+        with run_env(RM_HOST="stevedesktop"), patch.object(builtins, "__import__", side_effect=broken_dep_import):
+            try:
+                got = C.on_copy(conn)
+                check(False, "transitive ModuleNotFoundError inside control_snapshot raises Unreadable", got)
+            except C.Unreadable as e:
+                check("control_settings" in str(e),
+                      "transitive ModuleNotFoundError keeps missing dependency name in Unreadable", str(e))
+
+        # 7. Non-missing ImportError (e.g. broken symbol) inside control_snapshot -> Unreadable
+        def broken_sym_import(name, *args, **kwargs):
+            if name == "control_snapshot":
+                raise ImportError("cannot import name 'bad' from 'control_snapshot'", name="control_snapshot")
+            return real_import(name, *args, **kwargs)
+
+        with run_env(RM_HOST="stevedesktop"), patch.object(builtins, "__import__", side_effect=broken_sym_import):
+            try:
+                got = C.on_copy(conn)
+                check(False, "ImportError inside control_snapshot raises Unreadable", got)
+            except C.Unreadable as e:
+                check("cannot import name" in str(e), "ImportError keeps its cause in Unreadable", str(e))
+
+
 def main():
     # its probe units have fixed names in the one user systemd: runs on one machine (sibling clones' ./publish) take
     # turns, or one run's unit is "already loaded" for the other (RIMMANDRAKE_SERIALIZE_CONTROL_SELFTEST_SIBLINGS_SHARE_UNIT_NAMES)
@@ -3540,7 +3633,7 @@ def main():
               t_a_conductor_launch_passes_all_off_by_its_own_act,
               t_an_ordered_fix_passes_its_mod_off_by_its_own_act,
               t_a_refusal_names_the_ordered_fix_path, t_show_on_stevedesktop_reads_archmagis_copy,
-              t_gates_on_stevedesktop_read_archmagis_copy):
+              t_gates_on_stevedesktop_read_archmagis_copy, t_on_copy_host_and_import_probe):
         if only and t.__name__ not in only:
             continue
         print("== %s" % t.__name__)

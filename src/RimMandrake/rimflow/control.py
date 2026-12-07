@@ -606,19 +606,38 @@ LOCAL_SCOPES = ("item:", "unit:")
 
 def on_copy(c):
     """-> True when `c` is this machine's own store and the switches and settings here are Archmagi's copy's
-    (SteveDesktop: control_snapshot.use_snapshot). A checkout without control_snapshot reads its own store.
+    (SteveDesktop: control_snapshot.use_snapshot). A checkout without control_snapshot reads its own store unless
+    RM_CONTROL_SNAPSHOT explicitly requests a snapshot copy; an unreadable host probe or broken control_snapshot
+    import raises Unreadable.
     The first test is a cheap superset of use_snapshot (its RM_CONTROL_SNAPSHOT, or a host that control_snapshot.
     is_stevedesktop could call SteveDesktop), so a query elsewhere never imports control_snapshot: that import (control_settings,
     tempfile, hashlib and their imports) took game_lock's query from about 850 to 20642 line events against its limit of
     10000 (selftest_game_lock, 2026-12-06)."""
-    host = (os.environ.get("RM_HOST") or socket.gethostname() or "").strip().lower()
-    if not os.environ.get("RM_CONTROL_SNAPSHOT") and "steve" not in host:
-        return False
+    snap_env = os.environ.get("RM_CONTROL_SNAPSHOT")
+    if not snap_env:
+        raw_host = os.environ.get("RM_HOST")
+        if raw_host is None:
+            try:
+                raw_host = socket.gethostname()
+            except OSError as e:
+                raise Unreadable("could not determine host for control snapshot: %s" % e) from e
+            if not isinstance(raw_host, str) or not raw_host.strip():
+                raise Unreadable("could not determine host for control snapshot: blank hostname")
+        if "steve" not in raw_host.strip().lower():
+            return False
+    snap = None
     try:
-        import control_snapshot as SNAP
-    except ImportError:
+        import control_snapshot as snap
+    except ModuleNotFoundError as e:
+        if e.name != "control_snapshot":
+            raise Unreadable("control_snapshot import failed: %s" % e) from e
+    except ImportError as e:
+        raise Unreadable("control_snapshot import failed: %s" % e) from e
+    if snap is None:
+        if snap_env:
+            raise Unreadable("RM_CONTROL_SNAPSHOT is set but control_snapshot module is unavailable")
         return False
-    if not SNAP.use_snapshot():
+    if not snap.use_snapshot():
         return False
     f = next((r[2] for r in c.execute("PRAGMA database_list").fetchall() if r[1] == "main"), None)
     return bool(f) and os.path.realpath(f) == os.path.realpath(db_path())
