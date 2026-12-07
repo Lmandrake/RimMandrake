@@ -5,13 +5,16 @@ Page: design/specs/2026-12-06-pipeline-integration/boundary.md. Item RIMMANDRAKE
 Every test writes only a temporary journal and a temporary Conductor log; the real table handoff_routes.json is read,
 and a copy of it is changed where a test needs a live writer. Exit 0 all pass; 1 a test failed (named).
 """
+import contextlib
 import copy
+import io
 import datetime as dt
 import json
 import os
 import shutil
 import sys
 import tempfile
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -106,6 +109,26 @@ def t_a_closed_ticket_routes_to_nobody():
     r, _ = w(p, ticket="T_CLOSED_CLONE", ticket_state="done", kind="clone kept, not returned", reason="clone-kept",
              about="clone:/clones/T-17")
     assert r["to"] == "detached_helper", "a kept clone of a closed ticket was silenced (%s)" % r["to"]
+
+
+def t_a_branch_of_a_closed_ticket_keeps_its_route():
+    r, _ = w(jpath("closed_branch"), writer="outside_review_lander", ticket_state="done",
+             kind="outside-review branch not landed", outcome="refused", reason="independent",
+             about="branch:outside-review/X")
+    assert r["to"] == "list_dispatch", "a branch of a closed ticket was silenced"
+
+
+def t_a_repeat_on_a_closed_ticket_leaves_the_receiver_inbox():
+    p = jpath("closed_repeat")
+    t = live_table("list_dispatch")
+    first, _ = w(p, table=t)
+    assert len(H.inbox("list_dispatch", path=p, now=T0, table=t)) == 1
+    repeat, what = w(p, 1, table=t, ticket_state="done", evidence="run:closed")
+    assert what == "repeat" and repeat["key"] == first["key"] and repeat["repeats"] == 1
+    stored = H.state(H.read_events(p))[first["key"]]
+    assert stored["to"] == "nobody" and stored["route_row"] == "closed-ticket", stored
+    assert repeat["to"] == stored["to"] and repeat["ticket_state"] == stored["ticket_state"]
+    assert H.inbox("list_dispatch", path=p, now=T0, table=t) == []
 
 
 def t_a_repeat_of_an_unsettled_record_adds_to_repeats():
@@ -324,6 +347,18 @@ def t_a_late_record_gives_one_conductor_entry_per_receiver():
     assert H.inbox("Conductor", path=p, now=T0, table=t) == [], "a record before its limit reached the Conductor"
 
 
+def t_the_text_inbox_prints_the_overdue_receiver_summary():
+    p = jpath("late_text")
+    t = live_table("list_dispatch")
+    w(p, table=t)
+    later = T0 + dt.timedelta(hours=t["inbox_limit_h"]["default"] + 1)
+    output = io.StringIO()
+    with patch.object(H, "load_routes", return_value=t), patch.object(H, "utcnow", return_value=later):
+        with contextlib.redirect_stdout(output):
+            assert H.main(["inbox", "Conductor", "--journal", p]) == 0
+    assert "list_dispatch did not act on 1 record(s)" in output.getvalue(), output.getvalue()
+
+
 def t_the_bridge_writes_a_conductor_line():
     p, log = jpath("bridge"), os.path.join(TMP, "conductor.md")
     t = live_table("rimflow_close")
@@ -407,6 +442,8 @@ def main():
     for fn in (
             t_a_missing_field_is_repaired_or_refused_by_name,
             t_a_closed_ticket_routes_to_nobody,
+            t_a_branch_of_a_closed_ticket_keeps_its_route,
+            t_a_repeat_on_a_closed_ticket_leaves_the_receiver_inbox,
             t_a_repeat_of_an_unsettled_record_adds_to_repeats,
             t_two_subjects_are_two_cases,
             t_a_record_after_a_settled_one_gets_the_next_try,
@@ -420,6 +457,7 @@ def main():
             t_each_example_of_section_3_routes_as_written,
             t_a_shadow_writer_delivers_nothing,
             t_a_late_record_gives_one_conductor_entry_per_receiver,
+            t_the_text_inbox_prints_the_overdue_receiver_summary,
             t_the_bridge_writes_a_conductor_line,
             t_a_test_never_writes_the_live_journal,
             t_a_line_that_does_not_parse_is_could_not_look,

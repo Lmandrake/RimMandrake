@@ -120,6 +120,11 @@ def row_of(table, row_id):
     return next((r for r in table["rows"] if r["id"] == row_id), None)
 
 
+def closed_ticket(rec):
+    return (rec.get("ticket_state") in CLOSED
+            and str(rec.get("about") or "").split(":", 1)[0] not in RESOURCE_ABOUT)
+
+
 def route(rec, table=None):
     """-> (to, act, row id) for a record. The record is not changed and nothing is written.
 
@@ -128,7 +133,7 @@ def route(rec, table=None):
     matches gives the receiver and the start of the next act. A record that matches no row goes to the Conductor as a
     gap in the table (row id `gap`)."""
     table = table or load_routes()
-    if rec.get("ticket_state") in CLOSED and str(rec.get("about") or "").split(":", 1)[0] not in RESOURCE_ABOUT:
+    if closed_ticket(rec):
         return "nobody", "none: the ticket is %s" % rec["ticket_state"], "closed-ticket"
     for row in table["rows"]:
         if match(row, rec):
@@ -307,6 +312,18 @@ def read_events(path=None):
     return out
 
 
+def _apply_repeat(r, ev):
+    r["repeats"] += 1
+    r["last_at"] = ev.get("at")
+    for f in ("evidence", "ticket_state", "to", "route_row"):
+        if ev.get(f):
+            r[f] = ev[f]
+    if ev.get("act"):
+        r["next_act"] = ev["act"]
+    if ev.get("text"):
+        r["texts"].append(ev["text"])
+
+
 def state(events):
     """Replay the journal -> {key: record}. A record carries `repeats`, `settled` (None or {by, act, at})."""
     recs = {}
@@ -318,16 +335,7 @@ def state(events):
                      texts=[ev["text"]] if ev.get("text") else [])
             recs[k] = r
         elif ev.get("ev") == "repeat" and k in recs:
-            r = recs[k]
-            r["repeats"] += 1
-            r["last_at"] = ev.get("at")
-            for f in ("evidence", "ticket_state"):          # the newest evidence and state stand
-                if ev.get(f):
-                    r[f] = ev[f]
-            if ev.get("act"):                                # the newest repair stands (a refusal that changed)
-                r["next_act"] = ev["act"]
-            if ev.get("text"):
-                r["texts"].append(ev["text"])
+            _apply_repeat(recs[k], ev)
         elif ev.get("ev") == "settle" and k in recs and not recs[k]["settled"]:
             recs[k]["settled"] = {"by": ev.get("by"), "act": ev.get("act"), "at": ev.get("at")}
     return recs
@@ -357,17 +365,16 @@ def write(raw, path=None, table=None, now=None, state_of=ledger_state, conductor
         for r in recs.values():
             if not r["settled"] and case_of(r) == case:
                 row = row_of(table, r.get("route_row") or "")
-                act = None
-                if rec["next_act"]:
-                    act = "%s: %s" % (row["act"], rec["next_act"]) if row else rec["next_act"]
-                ev = {"ev": "repeat", "key": r["key"], "at": rec["at"], "evidence": rec["evidence"], "act": act,
+                act = row["act"] if row else None
+                ev = {"ev": "repeat", "key": r["key"], "at": rec["at"], "evidence": rec["evidence"],
                       "ticket_state": rec["ticket_state"], "text": rec.get("text")}
+                if closed_ticket(rec) or r.get("route_row") == "closed-ticket":
+                    to, act, row_id = route(dict(r, ticket_state=rec["ticket_state"]), table)
+                    ev.update(to=to, route_row=row_id, act=act)
+                if rec["next_act"]:
+                    ev["act"] = "%s: %s" % (act, rec["next_act"]) if act else rec["next_act"]
                 _append(p, ev)
-                r["repeats"] += 1
-                if act:
-                    r["next_act"] = act
-                if rec["evidence"]:
-                    r["evidence"] = rec["evidence"]
+                _apply_repeat(r, ev)
                 return r, "repeat"
         rec["try"] = try_of(rec, recs)
         to, act, row = route(rec, table)
@@ -818,6 +825,9 @@ def replay_check(c):
 # ---- the command line --------------------------------------------------------------------------------------------------
 
 def _print_rec(r):
+    if "receiver" in r:
+        print("%s  %s" % (r["key"], r["next_act"]))
+        return
     print("%s  %-14s %-28s %-9s %-15s try %s, repeats %s  %s" % (
         r["key"], r["to"], (r["ticket"] if r["ticket"] != "none" else r.get("about") or "")[:28], r["outcome"],
         r["reason"], r["try"], r["repeats"], (r.get("next_act") or "")[:120]))   # cut-ok: one display line; inbox --json prints the whole record
