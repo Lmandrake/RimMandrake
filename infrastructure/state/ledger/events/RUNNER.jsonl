@@ -14283,3 +14283,4 @@
 {"seat":"RUNNER","event":"note","id":"SELFTEST_FIX_SWALE_SOAKS_SCENE_SHMD","text":"ops_watch: new at 2026-12-07T12:22:26Z: src/RimMandrake/FlowWorks/northstar/selftest_swale_soaks_scene.py (due 2026-12-10T11:00:00Z)","ts":"2026-12-07T12:23:33Z","tsn":1796646213988241346}
 {"seat":"RUNNER","event":"note","id":"OPS_SCRATCH_DIRT_MEASURE_AT_END_YOGQ","text":"ops_watch: cleared at 2026-12-07T12:24:53Z (disk.scratch_dirty_end now 0)","ts":"2026-12-07T12:25:04Z","tsn":1796646304982238351}
 {"seat":"RUNNER","event":"note","id":"OPS_SCRATCH_OUTSIDE_CAP_DRAIN_CLCI_TBVP","text":"ops_watch: cleared at 2026-12-07T12:24:53Z (disk.scratch_outside_distressed now 0)","ts":"2026-12-07T12:25:14Z","tsn":1796646314350014830}
+{"seat":"RUNNER","event":"live","id":"OPS_INGAME_VISIT_NO_PROGRESS_FYQL","result":"kept","detail":"sweep: running again","ts":"2026-12-07T12:33:26Z","tsn":1796646806074527907}
