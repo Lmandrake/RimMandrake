@@ -1029,7 +1029,7 @@ def blind_main():
               "launch": lambda mod, cap, item, **kw: M.launch_mod(root, mod, RL.weighted_to_list_usd(cap), item, model="opus", seat="BENCH",
                                                                   **kw),
               # the zero-token certificate rerun at the cycle gate, never a real systemd-run from a selftest
-              "look_cal": lambda fams, key: (1, "selftest: no real look calibration", None),
+              "look_cal": lambda fams, key, code=None: (1, "selftest: no real look calibration", None),
               "cert_rerun": lambda mod, key: (reruns.append((mod, key)) or 0, "STARTED rm-cert-rerun-t%d" % len(reruns),
                                               "rm-cert-rerun-t%d" % len(reruns))}
 

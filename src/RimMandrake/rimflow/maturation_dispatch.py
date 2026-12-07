@@ -2885,6 +2885,12 @@ def launch_card_look(root, mod, model, cycle, cap, now, runner=None):
 # calibrates the brief in its own unit, before any card look, and launches no card look under a brief that is not
 # CALIBRATED. One book for the machine (the brief is one for every mod): sdir()/look_cal/book.json {key, unit, at,
 # tries, families}; the unit writes result.json.
+# The brief is read at the code the tick runs (RIMMANDRAKE_REPAIR_LOOK_CALIBRATION_HASH_THE_TICK_DOES_NOT_READ, Ignition
+# 2026-12-07): ~/rm/dispatch runs the verified pointer's code under a newer HEAD (verified_pointer.py), and the card look
+# runs judge_beside.py from there, so the tick's key is the pointer's brief. The unit calibrated its pool clone at
+# origin/main instead (rows at c05ba83a731dbf82 against key b347538ad3b5669e) twice, and Ignition stopped on spent tries.
+# The tick now hands the unit its running commit; the unit lays that commit's code, checks the key before it spends,
+# and a unit at another hash names itself and costs no try.
 
 LOOK_CAL_FAMILIES = ("blind_round", "code_fix")     # the card look and its judge loop's validation looks
 LOOK_CAL_TRIES = 2      # calibration units on one brief that gave no CALIBRATED row before the tick stops and says why
@@ -2900,18 +2906,28 @@ def look_cal_dir():
     return d
 
 
+def look_cal_key(rows, root, families=LOOK_CAL_FAMILIES):
+    """-> the key of the look judges' brief: "family:hash,..." of each family's brief files read in root."""
+    import refusal_contract as RCON
+    return ",".join("%s:%s" % (fam, RCON.brief_hash((rows.get(fam) or {}).get("brief") or [], root))
+                    for fam in families)
+
+
 def look_cal_facts(root):
     """-> what decide_blind reads of the look judges' calibration: {"status": {family: status}, "key": the briefs' hash
-    in root, "book": the last launch, "result": its unit's result, "live": True/False/None (could not look), "landed":
-    rerun_landed of the result's publish}; {"error": why} when the registry could not be read."""
+    in root, "code": the commit whose code root runs (running_code; None when unread), "book": the last launch,
+    "result": its unit's result, "live": True/False/None (could not look), "landed": rerun_landed of the result's
+    publish}; {"error": why} when the registry could not be read."""
     try:
         import refusal_contract as RCON
         reg = RCON.load_calibration()["families"]
         status = {fam: RCON.status(fam) for fam in LOOK_CAL_FAMILIES}
-        key = ",".join("%s:%s" % (fam, RCON.brief_hash((reg.get(fam) or {}).get("brief") or [],
-                                                        RCON.calibration_root())) for fam in LOOK_CAL_FAMILIES)
+        key = look_cal_key(reg, RCON.calibration_root())
     except Exception as e:      # noqa: BLE001  could not look: the row says why and no look launches on it
         return {"error": "%s: %s" % (type(e).__name__, e)}
+    code = None
+    if any(st != "CALIBRATED" for st in status.values()):     # only a launch reads it: one git call, then
+        code, _why = code_commit(running_code(root))
     d = look_cal_dir()
     book, res = _read(os.path.join(d, "book.json"), None), _read(os.path.join(d, "result.json"), None)
     book = book if isinstance(book, dict) else None
@@ -2919,7 +2935,7 @@ def look_cal_facts(root):
     live = False
     if book and book.get("unit") and not (res and res.get("unit") == book["unit"]):
         live = unit_active(book["unit"])
-    return {"status": status, "key": key, "book": book, "result": res, "live": live,
+    return {"status": status, "key": key, "code": code, "book": book, "result": res, "live": live,
             "landed": rerun_landed(root, res) if res else None}
 
 
@@ -2946,6 +2962,11 @@ def look_cal_said(lc):
         return ("blind", "the calibration unit %s could not be read; no card look launches on a blind reading"
                 % book.get("unit"), None)
     ended = mine and res.get("unit") == book.get("unit")
+    if ended and res.get("key_mismatch"):
+        why = ("the calibration unit %s would have calibrated another brief than the tick reads (%s); a fault of the "
+               "unit, not of the brief: it spent nothing and counts no try" % (book.get("unit"), res["key_mismatch"]))
+        return ("stopped", why, "%s; a fixer repairs look_cal_worker in maturation_dispatch.py (it lays the tick's "
+                "running code in its clone before it hashes the brief), and the tick calibrates again" % why)
     got = res.get("status") if ended and isinstance(res.get("status"), dict) else {}
     failed = [fam for fam in todo if got.get(fam) == "FAILED"]
     if failed:
@@ -2968,16 +2989,17 @@ def look_cal_said(lc):
             "so no look is spent under a brief whose refusal could start nothing" % said, None)
 
 
-def look_cal_unit(families, key, runner=None, now=None):
+def look_cal_unit(families, key, runner=None, now=None, code=None):
     """Start `maturation_dispatch.py look-cal` as its own transient user unit (bounded by LOOK_CAL_MAX_S; the tick never
-    waits on it). -> (rc, text, unit). runner None: control's own, whose test-process guard refuses a real start from a
-    test (a selftest of 2026-12-06 that passed subprocess.run here started a real unit)."""
+    waits on it). -> (rc, text, unit). code: the commit whose code the tick runs (the unit calibrates the brief there).
+    runner None: control's own, whose test-process guard refuses a real start from a test (a selftest of 2026-12-06
+    that passed subprocess.run here started a real unit)."""
     unit = "rm-look-cal-%d" % int(now or time.time())
     log = os.path.join(look_cal_dir(), "look_cal.log")
     argv = ["--user", "--quiet", "--collect", "-p", "RuntimeMaxSec=%d" % LOOK_CAL_MAX_S,
             "-p", "StandardOutput=append:" + log, "-p", "StandardError=append:" + log, "--working-directory", REPO,
             "--setenv", "PATH=" + os.environ.get("PATH", "/usr/bin:/bin"), "--setenv", "RM_MATURATION_DISPATCH_DIR=" + sdir(),
-            "--", sys.executable, os.path.abspath(__file__), "look-cal", ",".join(families), "--key", key, "--unit", unit]
+            "--", sys.executable, os.path.abspath(__file__), "look-cal", ",".join(families), "--key", key, "--unit", unit] + (["--code", code] if code else [])
     import control as C     # the one admission point (control.py)
     try:
         r = C.launch_unit(argv, {"family": "look_cal", "unit": unit, "stage": "blind_challenge"}, runner=runner,
@@ -3004,7 +3026,8 @@ def look_cal_launch(row, now, fx):
                    "tick); the card look launches on a later tick" % prior["unit"])
         return True
     try:
-        rc, text, unit = (fx.get("look_cal") or look_cal_unit)(row["look_cal_families"], key)
+        rc, text, unit = (fx.get("look_cal") or look_cal_unit)(row["look_cal_families"], key,
+                                                               code=row.get("look_cal_code"))
     except Exception as e:      # noqa: BLE001  a start that raised is a start that failed
         rc, text, unit = 1, "%s: %s" % (type(e).__name__, e), None
     unit = unit if rc == 0 else None
@@ -3015,6 +3038,8 @@ def look_cal_launch(row, now, fx):
     # failure) spends none (CLAUDE.md §Stops that the work did not cause)
     res = _read(os.path.join(look_cal_dir(), "result.json"), None)
     ended = not prior.get("unit") or (isinstance(res, dict) and res.get("unit") == prior.get("unit"))
+    if ended and prior.get("unit") and res.get("key_mismatch"):     # the unit's own fault: no try of the brief
+        ended = False
     tries = (int(prior.get("tries") or 0) + (1 if ended else 0)) if prior.get("key") == key else 1
     _write(path, {"key": key, "unit": unit, "at": now, "families": list(row["look_cal_families"]),
                   "failed": None if unit else str(text), "tries": max(tries, 1)})
@@ -3027,17 +3052,51 @@ def look_cal_launch(row, now, fx):
     return False
 
 
-def look_cal_worker(families, key, unit, runner=subprocess.run, take=None, now=time.time):
-    """The unit's body: in its own pool clone (synced to origin/main), `refusal_contract.py calibrate --model
-    <families>` (a paid run of the planted cases), publish the registry rows it changed by path, and write the result
-    the tick reads: {unit, key, status: {family: status}, published, error}."""
-    res = {"unit": unit, "key": key, "families": list(families), "at": now(), "status": None, "published": None,
-           "error": None}
+def _look_cal_lay(clone, code, runner, kw):
+    """Lay `code`'s bytes of every code file (verified_pointer.is_code) that differs from the clone's HEAD and that
+    `code` holds, as the verified-pointer overlay lays them in the tick's clone. -> the paths laid."""
+    import verified_pointer as VP
+    d = runner(["git", "diff", "--name-only", "-z", "--no-renames", "HEAD", code], cwd=clone, timeout=300, **kw)  # budget: class=call
+    if d.returncode:
+        raise RuntimeError("git diff HEAD %s exit %d: %s" % (code, d.returncode, d.stderr))
+    paths = [p for p in (d.stdout or "").split("\0") if p and VP.is_code(p)]
+    if not paths:
+        return []
+    t = runner(["git", "ls-tree", "-r", "-z", "--name-only", code, "--", *paths], cwd=clone, timeout=300, **kw)  # budget: class=call
+    if t.returncode:
+        raise RuntimeError("git ls-tree %s exit %d: %s" % (code, t.returncode, t.stderr))
+    held = [p for p in (t.stdout or "").split("\0") if p]
+    if held:
+        c = runner(["git", "checkout", code, "--", *held], cwd=clone, timeout=300, **kw)  # budget: class=call
+        if c.returncode:
+            raise RuntimeError("git checkout %s exit %d: %s" % (code, c.returncode, c.stderr))
+    return held
+
+
+def look_cal_worker(families, key, unit, runner=subprocess.run, take=None, now=time.time, code=None):
+    """The unit's body: in its own pool clone (synced to origin/main), with the code of `code` (the commit the tick
+    runs) laid over it, check that the brief there hashes to `key` before anything spends; then `refusal_contract.py
+    calibrate --model <families>` (a paid run of the planted cases), put the clone back, publish only the families' rows
+    by path, and write the result the tick reads: {unit, key, calibrated_key, status: {family: status}, published,
+    error, key_mismatch}. A brief at another hash than `key` is the unit's own fault (key_mismatch): nothing runs."""
+    import refusal_contract as RCON
+    res = {"unit": unit, "key": key, "code": code, "families": list(families), "at": now(), "status": None,
+           "published": None, "error": None}
     reg = "infrastructure/state/judge_calibration"
     kw = {"capture_output": True, "text": True, "stdin": subprocess.DEVNULL}
+    clone, laid = None, []
     try:
         clone, _said = (take or DH.take_clone)("RIMMANDRAKE_CALIBRATE_LOOK_JUDGE_BRIEFS")
         res["clone"] = clone
+        if code:
+            laid = _look_cal_lay(clone, code, runner, kw)
+            res["laid"] = len(laid)
+        here = look_cal_key(RCON.load_calibration(os.path.join(clone, reg))["families"], clone)
+        res["calibrated_key"] = here
+        if here != key:
+            res["key_mismatch"] = "the tick asked for %s; unit %s read %s in %s at code %s" % (
+                key, unit, here, clone, code or "HEAD (none given)")
+            raise RuntimeError(res["key_mismatch"])
         r = runner([sys.executable, os.path.join("src", "RimMandrake", "rimflow", "refusal_contract.py"), "calibrate",
                     "--model", ",".join(families)], cwd=clone, timeout=LOOK_CAL_MAX_S, **kw)
         res["out"] = (r.stdout or "") + (r.stderr or "")     # whole: a status table of one line per family
@@ -3049,15 +3108,25 @@ def look_cal_worker(families, key, unit, runner=subprocess.run, take=None, now=t
                 status[fam] = (json.load(fh) or {}).get("status") or "UNTESTED"
         res["status"] = status
         g = runner(["git", "status", "--porcelain", "--", reg], cwd=clone, timeout=120, **kw)  # budget: class=call
-        rels = [ln[3:].strip() for ln in (g.stdout or "").splitlines() if ln[3:].strip().endswith(".json")]
         if g.returncode:
             raise RuntimeError("git status exit %d: %s" % (g.returncode, g.stderr))
+        changed = [ln[3:].strip() for ln in (g.stdout or "").splitlines() if ln[3:].strip().endswith(".json")]
+        mine = {"%s/%s.json" % (reg, fam) for fam in families}
+        rels = [p for p in changed if p in mine]
+        # another family's row that the laid code re-hashed is not this unit's to publish: it goes back
+        laid += [p for p in changed if p not in mine]
+        if laid:
+            b = runner(["git", "checkout", "HEAD", "--", *laid], cwd=clone, timeout=300, **kw)  # budget: class=call
+            if b.returncode:
+                raise RuntimeError("git checkout HEAD exit %d: %s" % (b.returncode, b.stderr))
+            laid = []
         if rels:
             msg = ("maturation: the look judges' brief calibrated before a card look (%s: %s; dispatch unit %s)"
                    % (key, ", ".join("%s %s" % kv for kv in sorted(status.items())), unit))
             p = runner(["./publish", "-m", msg, "-m", "The tick calibrates the look judges' brief in its own unit "
-                        "before it launches a card look (RIMMANDRAKE_FIX_BLIND_LOOK_REFUSED_EVERY_BAR_ON_PACKET_FAULTS)."]
-                       + rels, cwd=clone, timeout=21600, **kw)  # budget: class=publish
+                        "before it launches a card look (RIMMANDRAKE_FIX_BLIND_LOOK_REFUSED_EVERY_BAR_ON_PACKET_FAULTS), "
+                        "at the code the tick runs (%s)." % (code or "HEAD")] + rels,
+                       cwd=clone, timeout=21600, **kw)  # budget: class=publish
             out = (p.stdout or "") + (p.stderr or "")
             m = re.search(r"PUBLISHED ([0-9a-f]{7,40})", out)
             if not m:
@@ -3067,6 +3136,13 @@ def look_cal_worker(families, key, unit, runner=subprocess.run, take=None, now=t
             res["note"] = "the rows did not change"
     except Exception as e:      # noqa: BLE001  the result says what failed; the tick reads it
         res["error"] = "%s: %s" % (type(e).__name__, e)
+    finally:
+        if clone and laid:      # the pool clone goes back as it came: the laid code never outlives the unit
+            try:
+                runner(["git", "checkout", "HEAD", "--", *laid], cwd=clone, timeout=300, **kw)  # budget: class=call
+            except Exception as e:      # noqa: BLE001  said in the result; the next ./sync of the clone reads it
+                res["error"] = (res["error"] or "") + "; the laid code could not go back: %s: %s" % (
+                    type(e).__name__, e)
     res["end"] = now()
     _write(os.path.join(look_cal_dir(), "result.json"), res)
     return res
@@ -3985,7 +4061,8 @@ def decide_blind(cfg, s, f, row, put, now, account, live_total, releases=None, f
         if decision != "look_cal":
             put(decision, why, need)
             return False
-        row.update(look_cal_key=f["look_cal"]["key"], look_cal_families=list(LOOK_CAL_FAMILIES))
+        row.update(look_cal_key=f["look_cal"]["key"], look_cal_families=list(LOOK_CAL_FAMILIES),
+                   look_cal_code=f["look_cal"].get("code"))
         put("launch", why)
         return True
     row.update(cap=cap, visit_id=vid)
@@ -7761,6 +7838,7 @@ def main(argv=None):
     lc.add_argument("families")
     lc.add_argument("--key", required=True)
     lc.add_argument("--unit", required=True)
+    lc.add_argument("--code", help="the commit whose code the tick runs: the brief is calibrated there")
     cr = sub.add_parser("cert-rerun", help="the certificate rerun unit's body: certificate MOD --run in a pool clone, "
                                            "publish the table, write the result the tick reads (zero tokens)")
     cr.add_argument("mod")
@@ -7832,7 +7910,7 @@ def main(argv=None):
         print(json.dumps(fc, indent=1, default=str) if o.json else "\n".join(forecast_lines(fc)))
         return 0
     if o.cmd == "look-cal":
-        res = look_cal_worker([f for f in o.families.split(",") if f], o.key, o.unit)
+        res = look_cal_worker([f for f in o.families.split(",") if f], o.key, o.unit, code=o.code)
         print(json.dumps(res, indent=1))
         return 1 if res.get("error") else 0
     if o.cmd == "cert-rerun":

@@ -210,6 +210,14 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   in its own pool clone, publishes the registry rows it changed by path, and writes the result that the tick reads
   (the status of each family, the published commit, the error). A calibrate that fails publishes nothing and says
   why. A FAILED row is published as read: the registry holds the truth.
+- **the-calibration-unit-calibrates-the-brief-the-tick-reads.**
+  The tick hands the unit the commit whose code it runs (`running_code`: the verified pointer in `~/rm/dispatch`).
+  The unit lays that commit's code files over its pool clone, and checks that the brief there hashes to the tick's key
+  before anything spends. It calibrates, puts the clone back, and publishes only the rows of the families that it was
+  asked for. A unit that would calibrate another hash names itself (`key_mismatch`), spends nothing, and the tick
+  counts no try for it: the tick stops and names `look_cal_worker` as the fault. Why: Ignition stopped on
+  2026-12-07 after two CALIBRATED publishes at origin/main's hash `c05ba83a731dbf82`, while the tick read the pointer's
+  hash `b347538ad3b5669e`.
 - **a-failed-line-item-opens-its-cards.**
   A line item that goes red after its card completed makes each card whose exit reads it read open again; no stage
   record moves back and no run ends for it.

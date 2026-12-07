@@ -514,7 +514,7 @@ def t_no_card_look_starts_under_an_uncalibrated_brief():
         looks, cals = [], []
         if execute and MOD in launches:
             fx = {"judge_unit_runner": lambda *a, **k: looks.append(a), "known": lambda: {"X"},
-                  "look_cal": lambda fams, k: (cals.append((list(fams), k)) or (0, "STARTED rm-look-cal-1",
+                  "look_cal": lambda fams, k, code=None: (cals.append((list(fams), k)) or (0, "STARTED rm-look-cal-1",
                                                                                  "rm-look-cal-1"))}
             with patch.object(MD, "launch_card_look", lambda *a, **k: (looks.append(a) or (0, "STARTED", "rm-card"))):
                 MD.execute(_TMP, cfg(), st, rows, launches, NOW, fx)
@@ -608,16 +608,17 @@ def t_the_calibration_unit_publishes_its_rows():
     fams = list(MD.LOOK_CAL_FAMILIES)
     c1 = clone_with_rows()
     run1, calls1 = runner_for(c1)
-    good = MD.look_cal_worker(fams, "k", "rm-look-cal-9", runner=run1, take=lambda item: (c1, "made"))
+    k = MD.look_cal_key(RCON.load_calibration(os.path.join(c1, reg))["families"], c1)     # the brief the tick reads
+    good = MD.look_cal_worker(fams, k, "rm-look-cal-9", runner=run1, take=lambda item: (c1, "made"))
     with open(os.path.join(MD.look_cal_dir(), "result.json")) as fh:
         written = json.load(fh)
     pub = [a for a in calls1 if a[0] == "./publish"]
     c2 = clone_with_rows()
     run2, calls2 = runner_for(c2, calibrate_rc=1)
-    bad = MD.look_cal_worker(fams, "k", "rm-look-cal-10", runner=run2, take=lambda item: (c2, "made"))
+    bad = MD.look_cal_worker(fams, k, "rm-look-cal-10", runner=run2, take=lambda item: (c2, "made"))
     c3 = clone_with_rows()
     run3, _calls3 = runner_for(c3, verdict="FAILED")
-    failed = MD.look_cal_worker(fams, "k", "rm-look-cal-11", runner=run3, take=lambda item: (c3, "made"))
+    failed = MD.look_cal_worker(fams, k, "rm-look-cal-11", runner=run3, take=lambda item: (c3, "made"))
     return ok(good["published"] == "abcdef1234" and good["status"] == {f: "CALIBRATED" for f in fams}
               and not good["error"] and written["unit"] == "rm-look-cal-9"
               and pub and all("%s/%s.json" % (reg, f) in pub[0] for f in fams)
@@ -628,6 +629,115 @@ def t_the_calibration_unit_publishes_its_rows():
               "the-calibration-unit-publishes-its-rows: calibrate --model in a pool clone, the changed rows published "
               "by path, the result written; a failed calibrate publishes nothing and says why; a FAILED row is "
               "published as read (%s; %s; %s)" % (good, bad, failed))
+
+
+def t_the_calibration_unit_calibrates_the_brief_the_tick_reads():
+    """Ignition 2026-12-07 6:05 AM PST: stopped at blind_challenge, "calibrated 2 times and gave no CALIBRATED row". The
+    tick runs in ~/rm/dispatch under the verified-pointer overlay, so it (and the card look it launches) reads
+    judge_beside.py at the pointer's bytes (key b347538ad3b5669e), while the unit calibrated its pool clone at
+    origin/main (rows at c05ba83a731dbf82): two CALIBRATED publishes the tick could never read. The unit now lays the
+    code of the commit the tick runs, checks its brief hash against the key before it spends, calibrates, puts the clone
+    back and publishes only the asked families' rows; a unit that would calibrate another hash names itself, spends
+    nothing, and the tick counts no try for it."""
+    reg = "infrastructure/state/judge_calibration"
+    brief = "src/RimMandrake/rimflow/judge_beside.py"
+    fams = list(MD.LOOK_CAL_FAMILIES)
+    c = tempfile.mkdtemp(prefix="look_cal_code_", dir=_TMP)
+
+    def git(*a):
+        return subprocess.run(["git", "-C", c, *a], capture_output=True, text=True, check=True).stdout.strip()
+
+    git("init", "-q", "-b", "main")
+    git("config", "user.email", "selftest@example.invalid")
+    git("config", "user.name", "selftest")
+    os.makedirs(os.path.join(c, reg))
+    os.makedirs(os.path.dirname(os.path.join(c, brief)))
+    with open(os.path.join(c, brief), "w") as fh:
+        fh.write("POINTER = 1\n")
+    for fam in fams + ["other_family"]:
+        with open(os.path.join(c, reg, fam + ".json"), "w") as fh:
+            json.dump({"brief": [brief], "status": "UNTESTED"}, fh)
+    git("add", "-A")
+    git("commit", "-q", "-m", "pointer")
+    pointer = git("rev-parse", "HEAD")
+    rows = RCON.load_calibration(os.path.join(c, reg))["families"]
+    key = MD.look_cal_key(rows, c)
+    with open(os.path.join(c, brief), "w") as fh:
+        fh.write("MAIN = 2\n")
+    git("commit", "-q", "-am", "main moves the brief")
+    main_key = MD.look_cal_key(rows, c)
+
+    def runner_for():
+        calls, seen = [], []
+
+        def run(argv, cwd=None, **kw):
+            calls.append(list(argv))
+            if "calibrate" in argv:
+                with open(os.path.join(c, brief)) as fh:
+                    seen.append(fh.read())
+                for fam in argv[argv.index("--model") + 1].split(",") + ["other_family"]:
+                    row = dict(rows[fam], status="CALIBRATED" if fam in fams else "UNTESTED",
+                               hash=RCON.brief_hash([brief], c))
+                    with open(os.path.join(c, reg, fam + ".json"), "w") as fh:
+                        json.dump(row, fh)
+                return subprocess.CompletedProcess(argv, 0, "blind_round CALIBRATED\n", "")
+            if argv[0] == "./publish":
+                return subprocess.CompletedProcess(argv, 0, "PUBLISHED abcdef1234\n", "")
+            return subprocess.run(argv, cwd=cwd, **kw)
+        return run, calls, seen
+
+    run1, calls1, seen1 = runner_for()
+    good = MD.look_cal_worker(fams, key, "rm-look-cal-21", runner=run1, take=lambda item: (c, "made"), code=pointer)
+    pub = [a for a in calls1 if a[0] == "./publish"]
+    with open(os.path.join(c, brief)) as fh:
+        after = fh.read()
+    left = git("status", "--porcelain", "--", brief, "%s/other_family.json" % reg)
+    git("checkout", "-q", "HEAD", "--", reg)
+    run2, calls2, _seen2 = runner_for()
+    wrong = MD.look_cal_worker(fams, key, "rm-look-cal-22", runner=run2, take=lambda item: (c, "made"))
+    with open(os.path.join(c, brief)) as fh:
+        after_wrong = fh.read()
+
+    def lc(**kw):
+        return dict({"status": {f: "UNTESTED" for f in fams}, "key": key, "book": None, "result": None, "live": False,
+                     "landed": None}, **kw)
+    said = MD.look_cal_said(lc(book={"key": key, "unit": "rm-look-cal-22", "tries": 1}, result=wrong))
+    book_path = os.path.join(MD.look_cal_dir(), "book.json")
+    with open(book_path, "w") as fh:
+        json.dump({"key": key, "unit": "rm-look-cal-22", "at": NOW - 600, "tries": 1}, fh)
+    with open(os.path.join(MD.look_cal_dir(), "result.json"), "w") as fh:
+        json.dump(wrong, fh)
+    sent = []
+    MD.look_cal_launch({"mod": MOD, "look_cal_key": key, "look_cal_families": fams, "look_cal_code": pointer}, NOW,
+                       {"look_cal": lambda f, k, code=None: (sent.append((k, code)) or (0, "STARTED u", "rm-look-cal-23"))})
+    with open(book_path) as fh:
+        booked = json.load(fh)
+    os.remove(book_path)
+    rows_d, launches = MD.decide(cfg(), {"mods": {MOD: {}}}, {MOD: blind_facts(live_units=[], look_cal=lc(code=pointer))},
+                                 NOW)
+    checks = [
+        ("the brief's two hashes differ (the fixture is the fault)", key != main_key),
+        ("the unit calibrated the bytes of the commit the tick runs", seen1 == ["POINTER = 1\n"]
+         and not good.get("error") and good.get("status") == {f: "CALIBRATED" for f in fams}),
+        ("the unit's result names the key it calibrated", good.get("calibrated_key") == key),
+        ("the clone is put back after the calibration", after == "MAIN = 2\n" and not left),
+        ("only the asked families' rows are published", pub and all("%s/%s.json" % (reg, f) in pub[0] for f in fams)
+         and "%s/other_family.json" % reg not in pub[0]),
+        ("a unit at another hash spends nothing and names itself", not [a for a in calls2 if "calibrate" in a]
+         and wrong.get("key_mismatch") and "rm-look-cal-22" in (wrong.get("error") or "")
+         and after_wrong == "MAIN = 2\n" and not wrong.get("published")),
+        ("the tick stops on it as the unit's fault, not the brief's", said and said[0] == "stopped"
+         and "rm-look-cal-22" in said[1] and "look_cal_worker" in (said[2] or "")),
+        ("the tick counts no try for it", booked.get("tries") == 1),
+        ("the tick hands the unit the commit it runs", sent == [(key, pointer)]
+         and rows_d[0].get("look_cal_code") == pointer and MOD in launches),
+    ]
+    bad = [name for name, good_ in checks if not good_]
+    return ok(not bad, "the-calibration-unit-calibrates-the-brief-the-tick-reads: the unit lays the tick's running "
+              "code, checks the key before it spends, publishes only its families' rows; a unit at another hash names "
+              "itself and costs no try (failed: %s; good=%s; wrong=%s; said=%s; booked=%s; sent=%s)"
+              % (bad, {k: good.get(k) for k in ("error", "status", "calibrated_key")}, wrong.get("error"), said,
+                 booked, sent))
 
 
 def t_a_failed_line_item_opens_its_cards():
@@ -4465,7 +4575,7 @@ def main(argv=None):
              t_launchers_wait_for_the_report_card_switch,
              t_a_blind_round_owes_only_the_round_scope,
              t_no_card_look_starts_under_an_uncalibrated_brief,
-             t_the_calibration_unit_publishes_its_rows,
+             t_the_calibration_unit_publishes_its_rows, t_the_calibration_unit_calibrates_the_brief_the_tick_reads,
              t_a_report_card_stop_spends_no_red_trial,
              t_a_bad_seal_does_not_hide_an_earlier_pass,
              t_live_wait_uses_only_actionable_orders,
