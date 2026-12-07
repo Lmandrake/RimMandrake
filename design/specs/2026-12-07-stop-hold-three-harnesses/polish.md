@@ -1,0 +1,1 @@
+- src/RimMandrake/rimflow/stop_hold.py: `ensure_repo_hooks` returns `created: True` if a hook config exists with non-Stop hooks only, so `cleanup_repo_hooks` unlinks it; track `existed` or restore prior bytes.
