@@ -248,9 +248,11 @@ def check(d):
     if not re.search(r"public\s+static\s+bool\s+NativeFirePlants\(\s*BiomeDef\s+biome\s*\)\s*=>\s*Of\(\s*biome\s*\)\?\."
                      r"nativeFirePlants\s*\?\?\s*false\s*;", gate):
         errs.append("spawn: NativeFirePlants(BiomeDef) does not read the biome's own trait (Of(biome)?.nativeFirePlants ?? false)")
-    kern = "".join(v for k, v in cs.items() if k.startswith("Kernel/"))
-    if not re.search(r"static\s+bool\s+NativePlantSpawn\(\s*bool\s+\w+\s*,\s*bool\s+\w+\s*\)", kern):
-        errs.append("spawn: the kernel has no NativePlantSpawn(bool, bool)")
+    kern = cs.get("Kernel/RM_FireEcoKernel.cs", "")
+    # A conjunction gives true only for (true, true) in the kernel's four-case truth table.
+    if not re.search(r"\bstatic\s+bool\s+NativePlantSpawn\(\s*bool\s+(\w+)\s*,\s*bool\s+(\w+)\s*\)"
+                     r"\s*=>\s*(?:\1\s*&&\s*\2|\2\s*&&\s*\1)\s*;", kern):
+        errs.append("spawn: NativePlantSpawn must require both the spawn switch and the biome trait")
     patch = re.sub(r"<!--.*?-->", "", d["xml"].get(TRAITS_PATCH, ""), flags=re.S)
     if 'defName="RM_Pyrelands"' not in patch or not re.search(r"<nativeFirePlants>\s*true\s*</nativeFirePlants>", patch):
         errs.append("spawn: %s does not set nativeFirePlants true on RM_Pyrelands" % TRAITS_PATCH)
@@ -322,6 +324,8 @@ def mutate(d, kind, f, old, new):
 NATIVE_ROLL = "usable && RM_PyrelandsBiomeTraits.NativeFirePlants(map.Biome)"
 LAY_GATE = "if (!RM_FireEcoKernel.NativePlantSpawn(true, RM_PyrelandsBiomeTraits.NativeFirePlants(map.Biome))) return;"
 MUTANTS = [
+    ("the kernel allows native spawns whenever enabled", "cs", "Kernel/RM_FireEcoKernel.cs",
+     "=> spawnOn && biomeIsHome;", "=> spawnOn;"),
     ("vanilla wild plants grow scorch-fruit in TemperateForest", "xml", "Patches/ZZ_foreign_wild_plants.xml", "",
      '<Patch><Operation Class="PatchOperationAdd"><xpath>Defs/BiomeDef[defName="TemperateForest"]/wildPlants</xpath>'
      '<value><RM_FE_Plant_ScorchFruit>1</RM_FE_Plant_ScorchFruit></value></Operation></Patch>'),
