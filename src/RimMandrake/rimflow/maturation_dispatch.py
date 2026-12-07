@@ -7375,9 +7375,10 @@ def _stat_sig(path):
 
 def _git_head(root):
     """-> (sha, None) | (None, why). One cheap rev-parse HEAD; failure disables idle skip."""
+    import time_budget as TB
     try:
-        r = subprocess.run(["git", "-C", root, "rev-parse", "HEAD"], capture_output=True, text=True, timeout=10,
-                           stdin=subprocess.DEVNULL)
+        r = subprocess.run(["git", "-C", root, "rev-parse", "HEAD"], capture_output=True, text=True,
+                           timeout=TB.CALL_S, stdin=subprocess.DEVNULL)
     except (OSError, subprocess.SubprocessError) as e:
         return None, "git rev-parse: %s: %s" % (type(e).__name__, e)
     if r.returncode != 0 or not (r.stdout or "").strip():
@@ -7407,10 +7408,11 @@ def _live_mod_units(fx):
     if fx and "live_mod_units" in fx:
         got = fx["live_mod_units"]() if callable(fx["live_mod_units"]) else fx["live_mod_units"]
         return (sorted(str(x) for x in got), None) if isinstance(got, (list, tuple, set)) else (None, "invalid fixture")
+    import time_budget as TB
     try:
         r = subprocess.run(["systemctl", "--user", "list-units", "--state=active,activating", "--no-legend",
                             "--no-pager", "rm-detached-*", "rm-role-designer-*"],
-                           capture_output=True, text=True, timeout=10, stdin=subprocess.DEVNULL)
+                           capture_output=True, text=True, timeout=TB.CALL_S, stdin=subprocess.DEVNULL)
     except (OSError, subprocess.SubprocessError) as e:
         return None, "systemctl list-units: %s: %s" % (type(e).__name__, e)
     if r.returncode != 0:
@@ -7589,9 +7591,10 @@ def trigger_page(fx=None):
     unit = os.environ.get("RM_MATURATION_PAGE_UNIT", "rm-maturation-page.service")
     if not unit:
         return None
+    import time_budget as TB
     try:
         r = subprocess.run(["systemctl", "--user", "start", "--no-block", unit],
-                           capture_output=True, text=True, timeout=5, stdin=subprocess.DEVNULL)
+                           capture_output=True, text=True, timeout=TB.CALL_S, stdin=subprocess.DEVNULL)
         return "page build started" if r.returncode == 0 else "page build NOT started (rc=%d)" % r.returncode
     except (OSError, subprocess.SubprocessError) as e:
         return "page build NOT started (%s: %s)" % (type(e).__name__, e)

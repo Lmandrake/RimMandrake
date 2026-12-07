@@ -24,7 +24,12 @@ import re
 import subprocess
 import sys
 
-REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+import time_budget  # noqa: E402
+
+REPO = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
 DEFAULT = ["CLAUDE.md", "src/RimMandrake/rimflow/roles", "skills"]
 FALLBACK = ["CLAUDE.md", "design/RimMandrake/standing_rulings.md"]
 PATH_BEFORE = re.compile(r"`?((?:~/|/)?[\w./\-]+\.md)`?\s*$")
@@ -54,7 +59,8 @@ class Tree:
             if os.path.isfile(p):
                 text = open(p, encoding="utf-8", errors="replace").read()
         elif self.rev:
-            r = subprocess.run(["git", "-C", REPO, "show", "%s:%s" % (self.rev, rel)], capture_output=True, text=True)
+            r = subprocess.run(["git", "-C", REPO, "show", "%s:%s" % (self.rev, rel)],
+                               capture_output=True, text=True, timeout=time_budget.CALL_S)
             text = r.stdout if r.returncode == 0 else None
         else:
             p = os.path.join(REPO, rel)
@@ -66,7 +72,8 @@ class Tree:
     def tracked(self):
         if not hasattr(self, "_tracked"):
             args = ["ls-tree", "-r", "--name-only", self.rev] if self.rev else ["ls-files"]
-            r = subprocess.run(["git", "-C", REPO] + args, capture_output=True, text=True)
+            r = subprocess.run(["git", "-C", REPO] + args, capture_output=True, text=True,
+                               timeout=time_budget.CALL_S)
             self._tracked = [x for x in r.stdout.splitlines() if x.endswith(".md")]
         return self._tracked
 
@@ -75,7 +82,7 @@ class Tree:
         for p in paths:
             if self.rev:
                 r = subprocess.run(["git", "-C", REPO, "ls-tree", "-r", "--name-only", self.rev, "--", p],
-                                   capture_output=True, text=True)
+                                   capture_output=True, text=True, timeout=time_budget.CALL_S)
                 out += [x for x in r.stdout.splitlines() if x.endswith(".md")]
             elif os.path.isdir(os.path.join(REPO, p)):
                 for d, _, fs in os.walk(os.path.join(REPO, p)):
