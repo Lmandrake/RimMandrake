@@ -13,7 +13,7 @@
   "Pyrelands"
  ],
  "all_switches": [],
- "last_act_at": 1796639702.8106735,
+ "last_act_at": 1796653984.8411868,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000664",
@@ -31,14 +31,6 @@
    "mod": "DirectSun",
    "said": "his order of 12:05 AM PST 2026-12-06: the DirectSun build moves to Gemini, so the tick starts no Claude builder on it. Undo: ./pipe on DirectSun"
   },
-  "ExplosiveKnockback": {
-   "act": "ct_000750",
-   "at_pacific": "2026-12-06 06:39:42 PM PST",
-   "control": true,
-   "date": "2026-12-06",
-   "mod": "ExplosiveKnockback",
-   "said": "Conductor: no further Opus judge look on Explosive Knockback until the judge-loop repairs land (RIMMANDRAKE_BOUND_JUDGE_LOOK_PACKET_AND_ESCAPE_AT_500K, RIMMANDRAKE_FIX_LOOK_JUDGE_REFUSES_FOR_MISSING_INPUTS_AND_LATER_STAGE). Its four automatic looks each ended on an apparatus stop (a coverage contract that asks the judge to cite every input, exit 143, ENOMEM on the judge room, a flag in a check repair), not on the mod. Undo: ./pipe on ExplosiveKnockback"
-  },
   "MachineLooks": {
    "act": "ct_000665",
    "at_pacific": "2026-12-05 06:50:46 PM PST",
@@ -55,14 +47,6 @@
    "date": "2026-11-18",
    "mod": "PyrelandsMechanics",
    "said": "owner 4:25 PM asked to slow the work and 4:38 PM made pipeline repairs top priority: repair lanes may start, mod runs and biome design reads stay off"
-  },
-  "WreckedMachines": {
-   "act": "ct_000742",
-   "at_pacific": "2026-12-06 05:47:30 PM PST",
-   "control": true,
-   "date": "2026-12-06",
-   "mod": "WreckedMachines",
-   "said": "Conductor: no judge look on WreckedMachines until RIMMANDRAKE_BOUND_JUDGE_LOOK_PACKET_AND_ESCAPE_AT_500K lands; its look packet is 1.27 million characters (719k tokens of Opus context per turn). Undo: ./pipe on WreckedMachines"
   }
  },
  "owner_holds": {
@@ -133,10 +117,10 @@
    "store": true
   }
  },
- "rev": 769,
+ "rev": 775,
  "schema": 1,
- "sent_at": 1796639805.4394987,
- "sent_at_utc": "2026-12-07T10:36:45Z",
+ "sent_at": 1796654208.7927334,
+ "sent_at_utc": "2026-12-07T14:36:48Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -353,7 +337,7 @@
   "mod_pipeline.ingame_cap_tokens": 75000000,
   "mod_pipeline.ingame_enabled": true,
   "mod_pipeline.ingame_share": true,
-  "mod_pipeline.max_live": 2,
+  "mod_pipeline.max_live": 4,
   "mod_pipeline.settle_s": 180,
   "mod_pipeline.stage_ceiling_tokens": 250000000,
   "mod_pipeline.stage_hosts": true,
@@ -731,16 +715,6 @@
    "why": "his order of 12:05 AM PST 2026-12-06: the DirectSun build moves to Gemini, so the tick starts no Claude builder on it. Undo: ./pipe on DirectSun"
   },
   {
-   "act": "ct_000750",
-   "at_pacific": "2026-12-06 06:39:42 PM PST",
-   "date": "2026-12-07",
-   "layer": "control",
-   "said": null,
-   "scope": "mod:ExplosiveKnockback",
-   "until": null,
-   "why": "Conductor: no further Opus judge look on Explosive Knockback until the judge-loop repairs land (RIMMANDRAKE_BOUND_JUDGE_LOOK_PACKET_AND_ESCAPE_AT_500K, RIMMANDRAKE_FIX_LOOK_JUDGE_REFUSES_FOR_MISSING_INPUTS_AND_LATER_STAGE). Its four automatic looks each ended on an apparatus stop (a coverage contract that asks the judge to cite every input, exit 143, ENOMEM on the judge room, a flag in a check repair), not on the mod. Undo: ./pipe on ExplosiveKnockback"
-  },
-  {
    "act": "ct_000003",
    "at_pacific": "2026-11-18 11:56:47 AM PST",
    "date": "2026-11-16",
@@ -809,16 +783,6 @@
    "scope": "mod:Stillsand",
    "until": null,
    "why": "his hold (mod_owner_hold.json): And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think."
-  },
-  {
-   "act": "ct_000742",
-   "at_pacific": "2026-12-06 05:47:30 PM PST",
-   "date": "2026-12-07",
-   "layer": "control",
-   "said": null,
-   "scope": "mod:WreckedMachines",
-   "until": null,
-   "why": "Conductor: no judge look on WreckedMachines until RIMMANDRAKE_BOUND_JUDGE_LOOK_PACKET_AND_ESCAPE_AT_500K lands; its look packet is 1.27 million characters (719k tokens of Opus context per turn). Undo: ./pipe on WreckedMachines"
   },
   {
    "act": "ct_000730",
