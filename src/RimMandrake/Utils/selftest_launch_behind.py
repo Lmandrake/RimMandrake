@@ -894,8 +894,12 @@ def _sink_topmost_faults(cs):
     sink = m_sink.group(1)
     if "gi > 0 ? z[gi - 1] : IntPtr.Zero" in sink:
         bad.append("Sink uses raw z[gi - 1] without skipping WS_EX_TOPMOST windows")
-    if "LiftAnchor(" not in sink:
-        bad.append("Sink does not choose its insert-after anchor through LiftAnchor")
+    if not re.search(r"\bIntPtr\s+after\s*=\s*LiftAnchor\s*\(\s*z\s*,\s*gi\s*\)\s*;", sink):
+        bad.append("Sink does not initialize its insert-after anchor with LiftAnchor(z, gi)")
+    moves = re.findall(r"\bSetWindowPos\s*\(\s*w\s*,\s*([^;]+)", sink)
+    lifts = [move for move in moves if not re.match(r"new\s+IntPtr\s*\(\s*-2\s*\)\s*,", move)]
+    if not lifts or any(not re.match(r"after\s*,", move) for move in lifts):
+        bad.append("Sink must pass after as hWndInsertAfter when lifting a window")
     if "IsTopmost(w)" not in sink:
         bad.append("Sink does not skip or guard IsTopmost(w)")
     if "new IntPtr(-2)" not in sink:
@@ -913,13 +917,20 @@ def _sink_topmost_faults(cs):
 def t_lifting_his_windows_never_sets_topmost():
     """RIMMANDRAKE_HUNT_WHAT_PINNED_HIS_TERMINAL_ALWAYS_ON_TOP: Sink must never pass a WS_EX_TOPMOST window as
     hWndInsertAfter to SetWindowPos (which promotes non-topmost windows into the topmost band). Planted parent line
-    must turn the check red."""
+    and a bypass at the lift call must turn the check red."""
     bad = _sink_topmost_faults(launch_behind.CS)
     check("sink_never_sets_topmost", not bad, "; ".join(bad) or "Sink filters WS_EX_TOPMOST via LiftAnchor + IsTopmost + HWND_NOTOPMOST")
     planted = launch_behind.CS.replace("IntPtr after = LiftAnchor(z, gi);", "IntPtr after = gi > 0 ? z[gi - 1] : IntPtr.Zero;", 1)
     red = _sink_topmost_faults(planted) if planted != launch_behind.CS else []
     check("sink_topmost_planted_red", planted != launch_behind.CS and bool(red),
           "; ".join(red) if red else "the plant did not apply")
+
+    lift = "SetWindowPos(w, after,"
+    bypass = launch_behind.CS.replace(lift, "SetWindowPos(w, (gi > 0 ? z[gi-1] : IntPtr.Zero),", 1)
+    red = _sink_topmost_faults(bypass) if bypass != launch_behind.CS else []
+    check("sink_topmost_anchor_bypass_planted_red", bypass != launch_behind.CS and bool(red),
+          "; ".join(red) if red else ("the lift bypass went undetected" if bypass != launch_behind.CS
+                                     else "the plant did not apply"))
 
 
 def _launch_hold_bad(guarded_name="guarded", start_guard_name="start_guard", switch_name="switch", acquire_name="acquire"):
