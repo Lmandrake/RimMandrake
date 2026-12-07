@@ -3859,3 +3859,11 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `5cd72c78c65` -> `b874fa0797c`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_FE8D1680E2_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 3 left of 2234 matched`: `design/specs/2026-12-07-later-stage-exit-deferral/boundary.md`, `src/RimMandrake/Utils/boundary_pages.d/2026-12-07-later-stage-exit-deferral.boundary.md.json`, `src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_later_stage_exit.py.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique, 0 missing from 39 digest files under `infrastructure/agents/outside_review/rulings_digest/*.md`), and Kind 5 def audit (0 XML files changed under `src/` since `e7a2b7c715d`; all 136 mods under `src/` current). Proceeding to Kind 3 unread pipeline files.
 - landed: main (with this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+## SCAN_UNREAD_PIPELINE later-stage-exit-deferral boundary and list entries (3 files)   Mon Dec  7 04:25:51 PST 2026
+- files: design/specs/2026-12-07-later-stage-exit-deferral/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-07-later-stage-exit-deferral.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_later_stage_exit.py.json
+- result: CLEAN
+- what: Read all three files whole against `maturation.py` and `selftest_later_stage_exit.py`. `boundary_check.py` covers 7 of 7 promises. `selftest_later_stage_exit.py`, `selftest_shared_lists.py`, and `tests_name_their_part.py check` (0 refused) all passed. Marked all three files clean at `8a6996f2bcf`. `gemini_scan_census.py` reads `RESULT: 7 left of 2237 matched` (new files landed upstream).
+- landed: main (with this log entry and clean records)
+- machine: nothing
