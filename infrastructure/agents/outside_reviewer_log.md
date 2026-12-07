@@ -4077,3 +4077,12 @@ Outcome: CLEAN
 - what: Read all five files whole against `publish.py`. `boundary_check.py` covers 5 of 5 promises on `door-form` and 26 of 26 on `publish-door-delta`. `selftest_publish_form_lint_keeps_commit.py` passed 11 of 11. `selftest_publish_delta.py --mutants` passed all 29 tests and caught all 15 planted faults. All 34 `publish_tree_checks.json` tests exist, and `tests_name_their_part.py check` refused 0. Marked all five files clean at `997812f96a5`. `gemini_scan_census.py` reads `RESULT: 0 left of 2246 matched`.
 - landed: main (with this log entry and clean records)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE selftest_publish_delta.py and selftest_publish_form_lint_keeps_commit.py (2 files)   Mon Dec  7 08:42:28 PST 2026
+- files: src/RimMandrake/Utils/selftest_publish_delta.py, src/RimMandrake/Utils/selftest_publish_form_lint_keeps_commit.py
+- result: CLEAN
+- what: Read both updated selftests whole against `door-form/boundary.md` and `publish-door-delta/boundary.md`. `boundary_check.py` covers 5 of 5 and 26 of 26 promises. `selftest_publish_form_lint_keeps_commit.py` passed 11 of 11, including the pipeline-only nightly check. `selftest_publish_delta.py --mutants` passed all 30 tests and caught all 15 planted faults, including retired-name path selection and same-file second-finding hand-back. Marked both files clean at `6b98b5d442d`. `gemini_scan_census.py` reads `RESULT: 0 left of 2246 matched`.
+- landed: main (with this log entry and clean records)
+- machine: nothing
