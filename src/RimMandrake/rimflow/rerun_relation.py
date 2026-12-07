@@ -2435,7 +2435,7 @@ def _disk_slot(rel, tests, last_rows, old_tests, compare_mod_lists, new, runner)
         if h is None:
             return None
         homes = json.dumps([code_homes(rel.mod, rel.root), code_homes(rel.mod, None)], sort_keys=True, default=repr)
-        src = hashlib.sha256()
+        src = hashlib.sha256(("%d.%d.%d" % sys.version_info[:3]).encode() + b"\0")     # the parser of C# and Python is part of the code
         for n in DISK_CODE:
             with open(os.path.join(HERE, n), "rb") as f:
                 src.update(f.read() + b"\0")
