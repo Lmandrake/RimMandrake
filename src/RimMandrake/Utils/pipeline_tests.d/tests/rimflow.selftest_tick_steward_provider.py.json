@@ -1,0 +1,15 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_tick_steward_provider.py",
+  "seconds": 70,
+  "inputs": [
+    "src/RimMandrake/rimflow/maturation_dispatch.py",
+    "src/RimMandrake/rimflow/maturation_autonomy.py",
+    "src/RimMandrake/rimflow/form_fault.py",
+    "src/RimMandrake/rimflow/control_settings.py",
+    "src/RimMandrake/rimflow/control.py",
+    "src/RimMandrake/Utils/maturation_now.py",
+    "src/RimMandrake/rimflow/selftest_tick_steward_provider.py",
+    "design/specs/2026-12-07-tick-steward-provider/boundary.md"
+  ],
+  "_why": "Maturation tick mod_pipeline.steward_provider whole-job routing for stewards, route-backs, form/fault repairs, offline fixers and holders"
+}

@@ -1416,6 +1416,23 @@ def _page_build_provider():
         return UNM, "UNMEASURED (%s: %s)" % (type(exc).__name__, exc)
 
 
+def _page_steward_provider():
+    """-> (raw_value_or_UNM, display_word): steward/repair/fix provider from the control store (mod_pipeline.steward_provider)."""
+    try:
+        sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "rimflow"))
+        import maturation_dispatch as MD  # noqa: E402
+        ans = MD.read_steward_provider()
+        if not ans.ok:
+            return UNM, "UNMEASURED (%s)" % ans.cause
+        raw = ans.value if ans.kind == "value" else None
+        if isinstance(raw, dict):
+            summary = ", ".join("%s=%s" % kv for kv in sorted(raw.items()))
+            return raw, summary or MD.steward_provider({"steward_provider": raw})
+        return raw, MD.steward_provider({"steward_provider": raw})
+    except Exception as exc:  # noqa: BLE001 - unreadable provider is named, never crashes the page
+        return UNM, "UNMEASURED (%s: %s)" % (type(exc).__name__, exc)
+
+
 def _gather(root, live):
     names = designer_names()
     croot = os.path.join(root, "design", "concepts")
@@ -1434,6 +1451,7 @@ def _gather(root, live):
                                              "errors": ["live reads off (--no-live)"]}
     now = time_now()
     bp_raw, bp_word = _page_build_provider()
+    sp_raw, sp_word = _page_steward_provider()
     whole_all, whole_errs = [], {}
     if live:
         try:
@@ -1478,6 +1496,11 @@ def _gather(root, live):
         else:
             import maturation_dispatch as MD  # noqa: E402
             m["build_provider"] = MD.build_provider({"build_provider": bp_raw}, m["name"])
+        if sp_raw == UNM:
+            m["steward_provider"] = UNM
+        else:
+            import maturation_dispatch as MD  # noqa: E402
+            m["steward_provider"] = MD.steward_provider({"steward_provider": sp_raw}, m["name"])
     order = {c: i for i, c in enumerate(COLUMNS)}
     mods.sort(key=lambda m: (m["held"], -order.get(m["column"], -1), m["label"].lower()))
     other = []
@@ -1513,6 +1536,7 @@ def _gather(root, live):
     return {"mods": mods, "others": other, "held": held, "needs": needs, "now": now, "nonmod": nonmod,
             "restricted": restricted,
             "build_provider": bp_word,
+            "steward_provider": sp_word,
             "door_time": door_time(root),
             "bundles": bundle_page(now), "monitor": monitor_page(),
             "offs": offs_page(lf.get("_items")) if live else None,
@@ -1906,6 +1930,8 @@ def card(m):
     rows.append(row("Helper now", runs))
     if m.get("build_provider"):
         rows.append(row("Build provider", val(m["build_provider"])))
+    if m.get("steward_provider"):
+        rows.append(row("Steward provider", val(m["steward_provider"])))
     lm = val(m["last_move"]) if m["last_move"] == UNM else "%s <span style='color:%s'>%s</span>" % (
         esc(m["last_move"]), DIM, esc(clip(m["last_move_what"], 160)))
     rows.append(row("Last movement", lm))
@@ -2195,6 +2221,8 @@ def pipeline_line(d):
     out.append("%d of %d mods advance; %d held or off" % (len(d["mods"]) - len(off), len(d["mods"]), len(off)))
     if d.get("build_provider"):
         out.append("Stage 3 build provider: %s" % d["build_provider"])
+    if d.get("steward_provider"):
+        out.append("Steward/repair provider: %s" % d["steward_provider"])
     return " · ".join(out)
 
 

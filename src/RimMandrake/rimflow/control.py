@@ -3569,6 +3569,40 @@ def dispatch_build_provider_gap(dispatch_root=None):
             % (root, " (%s)" % ptr if ptr else ""))
 
 
+def dispatch_steward_provider_gap(dispatch_root=None):
+    """-> warning string when the live dispatch tree's working-tree `maturation_dispatch.py` predates
+    `mod_pipeline.steward_provider`, else None. Returns None when the dispatch tree does not exist."""
+    root = dispatch_root or DISPATCH_ROOT
+    md_path = os.path.join(root, "src", "RimMandrake", "rimflow", "maturation_dispatch.py")
+    if not os.path.isfile(md_path):
+        return None
+    try:
+        with open(md_path, encoding="utf-8", errors="replace") as fh:
+            text = fh.read()
+    except OSError as e:
+        return "NOT ACTIVE ON LIVE TICK (could not read %s: %s)" % (md_path, e)
+    if "STEWARD_PROVIDER_SETTING" in text:
+        return None
+    ptr = _overlay_pointer(root)
+    return ("NOT ACTIVE ON LIVE TICK YET: %s runs code%s without mod_pipeline.steward_provider; verified_pointer.py show"
+            % (root, " (%s)" % ptr if ptr else ""))
+
+
+def steward_provider_text(mod, p=None):
+    """-> ' | steward provider: <provider>' for `./pipe why <Mod>` (mod_pipeline.steward_provider)."""
+    sys.path.insert(0, HERE) if HERE not in sys.path else None
+    import maturation_dispatch as MD
+    ans = MD.read_steward_provider(p=p)
+    if not ans.ok:
+        return " | steward provider: UNMEASURED (%s)" % ans.cause
+    raw = ans.value if ans.kind == "value" else None
+    prov = MD.steward_provider({"steward_provider": raw}, mod)
+    gap = dispatch_steward_provider_gap() if prov != "claude" and is_live(p) else None
+    if gap:
+        return " | steward provider: %s (%s)" % (prov, gap)
+    return " | steward provider: %s" % prov
+
+
 def build_provider_text(mod, p=None):
     """-> ' | build provider: <provider>' for `./pipe why <Mod>` (mod_pipeline.build_provider). When a non-Claude
     provider is configured on the live store and the live dispatch clone's overlaid code predates build_provider, says
@@ -3611,7 +3645,8 @@ def why(mod, p=None, now=None):
     drivers = game_lines(short=True)
     games += " | drivers now: %s" % "; ".join(drivers) if drivers else ""
     # the whole why, never cut: a cut hid which game a wait was for (RIMMANDRAKE_DEFINE_BOTH_GAMES_EVERYWHERE_WAITING_SAID_AGAIN)
-    return "%s: %s | %s%s%s%s" % (m, head, r["tick"]["line"], build_provider_text(m, p=p), games, to_run_text(mod))
+    return "%s: %s | %s%s%s%s%s" % (m, head, r["tick"]["line"], build_provider_text(m, p=p),
+                                    steward_provider_text(m, p=p), games, to_run_text(mod))
 
 
 def to_run_text(mod, root=None):

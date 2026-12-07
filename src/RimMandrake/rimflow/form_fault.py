@@ -146,9 +146,42 @@ def _killed(rec):
     return fc if fc.classed and not fc.counts else None
 
 
-def sync_repairs(st, record, now, live=None):
+_WHOLE_PREFIXES = ("rm-gemini-job-", "rm-codex-job-", "whole-job:")
+_WHOLE_VOID_OUTCOMES = ("void", "killed", "stalled", "hang guard")
+
+
+def is_whole_repair(r):
+    """-> True when repair record `r` tracks a routed whole-job run (Gemini/Codex) rather than a detached Claude run."""
+    return isinstance(r, dict) and (bool(r.get("whole_job"))
+                                    or str(r.get("unit") or "").startswith(_WHOLE_PREFIXES))
+
+
+def _whole_repair_entry(r, whole_state):
+    """-> the matching whole-job state dict (state, unit, outcome, never_started, why) for repair record `r`, or None."""
+    if not isinstance(whole_state, dict) or whole_state.get("unread"):
+        return None
+    unit = str(r.get("unit") or "")
+    item = r.get("item") or (unit[len("whole-job:"):] if unit.startswith("whole-job:") else None)
+    items = whole_state.get("items") or {}
+    if item and isinstance(items.get(item), dict):
+        return items[item]
+    for rec in items.values():
+        if isinstance(rec, dict) and unit and rec.get("unit") == unit:
+            return rec
+    for row in whole_state.get("fleet") or []:
+        if not isinstance(row, dict):
+            continue
+        if (item and row.get("item") == item) or (unit and row.get("unit") == unit):
+            st = "sent" if row.get("status") == "running" else "whole_returned" if row.get("status") == "finished" else None
+            if st:
+                return {"state": st, "unit": row.get("unit"), "outcome": row.get("outcome"), "why": row.get("why")}
+    return None
+
+
+def sync_repairs(st, record, now, live=None, whole_state=None):
     """Mark each running repair (form and fault) whose run has ended `done`, or `void` when it was killed from outside; a fault repair that ended resets the mod's
     fault count (auto_cleared, read by run_void.faults: the tick's own reset, never a hand `clear`).
+    Whole-job repairs (Gemini/Codex) are read from `whole_state` instead of detached_helper records.
     -> [(mod, kind, unit)] ended this call."""
     out = []
     for mod, s in ((st or {}).get("mods") or {}).items():
@@ -157,6 +190,40 @@ def sync_repairs(st, record, now, live=None):
         for kind in ("form_repairs", "fault_repairs"):
             for r in s.get(kind) or []:
                 if not (isinstance(r, dict) and r.get("state") == "running" and r.get("unit")):
+                    continue
+                if is_whole_repair(r):
+                    entry = _whole_repair_entry(r, whole_state)
+                    if not entry:
+                        continue
+                    estate = entry.get("state")
+                    if estate == "queued":
+                        continue
+                    if estate == "sent":
+                        if entry.get("unit"):
+                            r["unit"] = entry["unit"]
+                        continue
+                    if estate != "whole_returned":
+                        continue
+                    ended_unit = entry.get("unit") or r.get("unit")
+                    outcome = str(entry.get("outcome") or "").strip().lower()
+                    if entry.get("never_started") and kind == "form_repairs":
+                        r.update(state="owed", unit=None)
+                        out.append((mod, kind, ended_unit))
+                        continue
+                    if entry.get("never_started") or outcome in _WHOLE_VOID_OUTCOMES:
+                        r.update(state="void", ended_at=now,
+                                 void="%s (%s)" % (outcome or "void", entry.get("why") or "whole job did not finish"))
+                        out.append((mod, kind, ended_unit))
+                        continue
+                    r.update(state="done", ended_at=now)
+                    if entry.get("unit"):
+                        r["unit"] = entry["unit"]
+                    if kind == "form_repairs":      # its fix acts once the tick's code holds it (landing)
+                        r["landing"] = True
+                    out.append((mod, kind, ended_unit))
+                    if kind == "fault_repairs":
+                        s.setdefault("auto_cleared", []).append(
+                            {"at": now, "why": "the tick's repair run %s on the fault loop ended" % ended_unit})
                     continue
                 rec = record(r["unit"])
                 e = _ended(rec, live)

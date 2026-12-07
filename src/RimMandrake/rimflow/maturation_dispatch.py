@@ -230,6 +230,7 @@ def load_cfg(path=None):
 
 
 BUILD_PROVIDER_SETTING = "mod_pipeline.build_provider"
+STEWARD_PROVIDER_SETTING = "mod_pipeline.steward_provider"
 BUILD_PROVIDERS = ("claude", "gemini", "codex")
 DEFAULT_BUILD_PROVIDER = "claude"
 WHOLE_JOB_FAIL_OUTCOMES = ("error", "hang guard", "stalled", "killed", "void")
@@ -240,24 +241,32 @@ WHOLE_JOB_MAX_FAILS = 2
 PROVIDER_STOP_HEAD = "NEEDS CONDUCTOR (build provider)"
 
 
-def read_build_provider(p=None):
-    """-> probe_result.Answer of mod_pipeline.build_provider from the control store.
+def _read_provider_setting(name, p=None):
+    """-> probe_result.Answer of control store provider setting `name`.
     SettingMissing (before migration) is PR.empty(); an unreadable store is PR.could_not_look(cause)."""
     import control_settings as S
     import probe_result as PR
     try:
-        return PR.value(S.setting(BUILD_PROVIDER_SETTING, p=p))
+        return PR.value(S.setting(name, p=p))
     except Exception as exc:  # noqa: BLE001 - SettingMissing is unset; unreadable is COULD NOT LOOK
         if type(exc).__name__ == "SettingMissing":
             return PR.empty()
         return PR.could_not_look("%s: %s" % (type(exc).__name__, exc))
 
 
-def build_provider(cfg, mod=None):
-    """-> 'claude', 'gemini', or 'codex': the Stage 3 offline-build provider for `mod` from `cfg`
-    (key 'build_provider', populated from control store setting mod_pipeline.build_provider). Unset or None is
-    'claude'. Accepts either a single provider word or a {mod/default: provider} map."""
-    raw = (cfg or {}).get("build_provider")
+def read_build_provider(p=None):
+    """-> probe_result.Answer of mod_pipeline.build_provider from the control store.
+    SettingMissing (before migration) is PR.empty(); an unreadable store is PR.could_not_look(cause)."""
+    return _read_provider_setting(BUILD_PROVIDER_SETTING, p=p)
+
+
+def read_steward_provider(p=None):
+    """-> probe_result.Answer of mod_pipeline.steward_provider from the control store.
+    SettingMissing (before migration) is PR.empty(); an unreadable store is PR.could_not_look(cause)."""
+    return _read_provider_setting(STEWARD_PROVIDER_SETTING, p=p)
+
+
+def _resolve_provider(raw, mod=None, label="build_provider"):
     if isinstance(raw, dict):
         mod_key = os.path.basename(os.path.normpath(str(mod))) if mod else None
         if mod and mod in raw:
@@ -270,7 +279,22 @@ def build_provider(cfg, mod=None):
         return DEFAULT_BUILD_PROVIDER
     if isinstance(raw, str) and raw.strip().lower() in BUILD_PROVIDERS:
         return raw.strip().lower()
-    raise ValueError("unknown build_provider %r (expected one of %s or null)" % (raw, ", ".join(BUILD_PROVIDERS)))
+    raise ValueError("unknown %s %r (expected one of %s or null)" % (label, raw, ", ".join(BUILD_PROVIDERS)))
+
+
+def build_provider(cfg, mod=None):
+    """-> 'claude', 'gemini', or 'codex': the Stage 3 offline-build provider for `mod` from `cfg`
+    (key 'build_provider', populated from control store setting mod_pipeline.build_provider). Unset or None is
+    'claude'. Accepts either a single provider word or a {mod/default: provider} map."""
+    return _resolve_provider((cfg or {}).get("build_provider"), mod=mod, label="build_provider")
+
+
+def steward_provider(cfg, mod=None):
+    """-> 'claude', 'gemini', or 'codex': the provider for steward, route-back, form-repair, fault-repair,
+    offline fixer, and non-resuming offline holder runs for `mod` from `cfg` (key 'steward_provider', populated
+    from control store setting mod_pipeline.steward_provider). Unset or None is 'claude'. Accepts either a single
+    provider word or a {mod/default: provider} map."""
+    return _resolve_provider((cfg or {}).get("steward_provider"), mod=mod, label="steward_provider")
 
 
 def _is_missing_provider(reading, why_text=None):
@@ -315,13 +339,33 @@ def _whole_item_mod(iid, rec, mods):
     return II.item_mod(str(iid or ""), mods)
 
 
+def _tracked_whole_entries(s):
+    """-> list of tracked whole-job book dicts on mod state `s` across builds, stewards, fixers, holders and repairs."""
+    out = []
+    if not isinstance(s, dict):
+        return out
+    for k in ("whole_job", "whole_job_retry"):
+        if isinstance(s.get(k), dict):
+            out.append(s[k])
+    for book in ("steward", "fixers"):
+        for e in (s.get(book) or {}).values():
+            if isinstance(e, dict) and e.get("whole_job"):
+                out.append(e)
+    for book in ("holder_road_back", "form_repairs", "fault_repairs"):
+        for e in s.get(book) or []:
+            if isinstance(e, dict) and (e.get("whole_job") or FF.is_whole_repair(e)):
+                out.append(e)
+    return out
+
+
 def overlay_whole_jobs(cfg, st, facts, fx=None):
     """-> facts (copied) enriched with whole-job live/queued/ended runs for advancing mods."""
     fx = fx or {}
     adv = list(cfg.get("advancing") or [])
     needs_read = ("whole_state" in fx or not fx
                   or any(build_provider(cfg, m) != DEFAULT_BUILD_PROVIDER
-                         or ((st.get("mods") or {}).get(m) or {}).get("whole_job")
+                         or steward_provider(cfg, m) != DEFAULT_BUILD_PROVIDER
+                         or _tracked_whole_entries((st.get("mods") or {}).get(m))
                          for m in adv))
     if not needs_read:
         return facts
@@ -333,8 +377,8 @@ def overlay_whole_jobs(cfg, st, facts, fx=None):
         if not isinstance(f, dict) or not isinstance(f.get("live_units"), list):
             continue
         s = (st.get("mods") or {}).get(mod) or {}
-        tracked_items = {x.get("item") for x in (s.get("whole_job"), s.get("whole_job_retry"))
-                         if isinstance(x, dict) and x.get("item")}
+        tracked_entries = _tracked_whole_entries(s)
+        tracked_items = {x.get("item") for x in tracked_entries if x.get("item")}
         live = list(f["live_units"])
         last_end = f.get("last_end")
         whole_live, whole_queued, by_item = [], [], {}
@@ -391,6 +435,14 @@ def overlay_whole_jobs(cfg, st, facts, fx=None):
                     last_end = ended
                 by_item.setdefault(iid, {"item": iid, "state": "whole_returned", "unit": unit,
                                          "provider": prov, "host": row.get("host") or "Archmagi", "ended": ended})
+        # When a previously queued whole job (unit=None or whole-job:<item>) is picked up, record its real unit
+        # on its tracked steward/fixer/holder/repair entry so autonomy_book and decide recognize it immediately.
+        for te in tracked_entries:
+            ti = te.get("item")
+            got = by_item.get(ti) if ti else None
+            if (isinstance(got, dict) and got.get("unit") and not str(got["unit"]).startswith("whole-job:")
+                    and (not te.get("unit") or str(te.get("unit")).startswith("whole-job:"))):
+                te["unit"] = got["unit"]
         extra = {"live_units": live, "last_end": last_end, "whole_live": whole_live,
                  "whole_queued": whole_queued, "whole_by_item": by_item}
         if ws["unread"]:
@@ -1025,19 +1077,31 @@ def account_gate(sched_path=None, dstate=None):
 
 # ---- the decision ---------------------------------------------------------------------------------------------------
 
-def autonomy_book(s, unit):
-    """-> the steward, fixers or holder_road_back book that launched `unit` for this mod, else None.
+def autonomy_book(s, unit, item=None):
+    """-> the steward, fixers or holder_road_back book that launched `unit` (or `item`) for this mod, else None.
     RIMMANDRAKE_EXEMPT_STEWARD_RUNS_FROM_BUILDER_PROGRESS_STOP: Graffiti's preflight steward moved it into the offline
     build while still live, and its end was judged as a builder's ("stopped, 33 -> 33")."""
-    if not unit:
+    if not unit and not item:
         return None
     for book in ("steward", "fixers"):
         for e in (s.get(book) or {}).values():
-            if isinstance(e, dict) and e.get("unit") == unit:
+            if isinstance(e, dict) and ((unit and e.get("unit") == unit) or (item and e.get("item") == item)):
                 return book
-    if any(e.get("unit") == unit for e in s.get("holder_road_back") or []):
+    if any(isinstance(e, dict) and ((unit and e.get("unit") == unit) or (item and e.get("item") == item))
+           for e in s.get("holder_road_back") or []):
         return "holder_road_back"
     return None
+
+
+def _is_repair_run(s, unit, item=None):
+    """-> True when `unit` or `item` is a form-repair or fault-loop repair run booked on mod state `s`."""
+    if not unit and not item:
+        return False
+    for book in ("form_repairs", "fault_repairs"):
+        for e in (s or {}).get(book) or []:
+            if isinstance(e, dict) and ((unit and e.get("unit") == unit) or (item and e.get("item") == item)):
+                return True
+    return False
 
 
 def tick_builder(s, unit):
@@ -1877,10 +1941,12 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
 
         try:
             prov = build_provider(base, mod)
+            sprov = steward_provider(base, mod)
         except ValueError as e:
             put("provider_unknown", str(e), str(e))
             continue
         row["build_provider"] = prov
+        row["steward_provider"] = sprov
         try:    # the mod's own settings: a pinned mod's builders on its model, their caps scaled (mod_model.for_mod)
             cfg = MM.for_mod(base, mod)
         except KeyError as e:       # role_launch.UnknownModel: a pin it cannot price launches nothing, said by name
@@ -1934,15 +2000,17 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
         if live:
             w = s.get("watch")
             wl = whole_live_by_unit.get(live[0])
+            wl_item = wl.get("item") if wl else None
+            is_non_builder = bool(autonomy_book(s, live[0], wl_item) or _is_repair_run(s, live[0], wl_item))
             if not w or w.get("unit") not in live:
-                if wl:
+                if wl and not is_non_builder:
                     s["watch"] = {"unit": live[0], "refused": n, "ids": ids, "at": now, "fp": f.get("bar_fp"),
                                   "ours": True, "whole_job": True, "provider": wl.get("provider") or prov,
                                   "item": wl.get("item"), "attempt": wl.get("attempt")}
                 else:
                     s["watch"] = {"unit": live[0], "refused": n, "ids": ids, "at": now, "fp": f.get("bar_fp"),
                                   "ours": any(x.get("unit") == live[0] for x in s.get("launches") or [])}
-            if wl:
+            if wl and not is_non_builder:
                 prev_wj = s.get("whole_job") if isinstance(s.get("whole_job"), dict) else {}
                 fails_prev = prev_wj.get("fails", 0) if prev_wj.get("item") == wl.get("item") else 0
                 s["whole_job"] = {"item": wl.get("item"), "provider": wl.get("provider") or prov,
@@ -2004,7 +2072,7 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
         w = s.pop("watch", None)
         if w:       # a run ended since the last tick: did the refused count fall?
             was = w.get("refused")
-            if w.get("whole_job"):
+            if w.get("whole_job") and not autonomy_book(s, w.get("unit"), w.get("item")) and not _is_repair_run(s, w.get("unit"), w.get("item")):
                 wj_item = w.get("item")
                 wj_prov = w.get("provider") or prov
                 wj_rec = (f.get("whole_by_item") or {}).get(wj_item) or {}
@@ -3757,6 +3825,15 @@ def decide_blind(cfg, s, f, row, put, now, account, live_total, releases=None, f
         # a stage is a report card: the builder run goes on across the cards, and the card that owes a look gets its
         # judge beside it from today's launcher (RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
         row["beside"] = builders
+    whole_queued = f.get("whole_queued") or []
+    if whole_queued:
+        q = whole_queued[0]
+        qprov = q.get("provider") or steward_provider(cfg, mod)
+        qwhy = q.get("why") or "waiting for pickup"
+        put("whole_job_queued", "%s whole job for %s is queued for room (%s); not falling back to Claude" % (
+            qprov, q.get("item"), qwhy))
+        row["waits_on"] = "the queued %s whole job %s (room: %s)" % (qprov, q.get("item"), qwhy)
+        return False
     le, settle = f.get("last_end"), float(cfg.get("settle_s", 180))
     if f.get("owed") != "exit met" and isinstance(le, (int, float)) and 0 <= now - le < settle:
         put("settling", "a run ended %d s ago; blind cycle %s is read %d s after the end, not before" % (now - le, n, settle))
@@ -4273,6 +4350,15 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
         return decide_share(cfg, s, f, row, put, now, account, live_total, drivers, bridge, releases, games_of, live)
     if ro:
         row["read_only_beside"] = sorted(ro)
+    whole_queued = f.get("whole_queued") or []
+    if whole_queued:
+        q = whole_queued[0]
+        qprov = q.get("provider") or steward_provider(cfg, mod)
+        qwhy = q.get("why") or "waiting for pickup"
+        put("whole_job_queued", "%s whole job for %s is queued for room (%s); not falling back to Claude" % (
+            qprov, q.get("item"), qwhy))
+        row["waits_on"] = "the queued %s whole job %s (room: %s)" % (qprov, q.get("item"), qwhy)
+        return False
     gd = game_deploy_running(s)
     if gd:      # its game copy is half written: no exit is read from it, and nothing launches
         row["waits_on"] = "%s (zero-token deploy of its game copy)" % gd["unit"]
@@ -5494,6 +5580,8 @@ def road_back_holder(root, cfg, st, mod, stage, opened, item, cap, now, fx, game
         bundle, bcause = None, "work bundle UNMEASURED (%s: %s)" % (type(e).__name__, e)
     plan = modledger.resume_plan(root, mod)     # the holder's recorded session is resumed, not restarted
     rkw = {"session": plan["session_id"]} if plan.get("action") == "resume" and plan.get("session_id") else {}
+    sprov = steward_provider(cfg, mod)
+    use_whole = (sprov != DEFAULT_BUILD_PROVIDER and not live and not rkw.get("session"))
     try:
         led = ledger_open(root, mod, "fixer", AUT.fixer_brief(item, mod, cap, live=live) + (
             "\nReconcile first: %s.\n" % plan["why"] if plan.get("reconcile") else "") + (
@@ -5505,12 +5593,33 @@ def road_back_holder(root, cfg, st, mod, stage, opened, item, cap, now, fx, game
             "\n" + M.game_brief(game) if game else "") + (
             "Not yours: %s, each worked by its own live run; work none of them here.\n" % ", ".join(
                 "%s (%s)" % kv for kv in sorted(busy.items())) if busy else "") + bnote), stage=stage, now=now, fx=fx,
-            session=rkw.get("session"), reconcile=plan.get("reconcile"))
-        hmodel = MM.for_mod(cfg, mod).get("steward_model", "opus")
-        rc, text, unit = (fx.get("launch_brief") or AUT.launch_brief)(
-            item, MM.with_fanout(led["brief"], hmodel), hmodel, cap, cfg.get("seat", "BENCH"),
-            env=dict(led["env"], **control_env(mod, stage), **({"RM_GAME_INSTANCE": game} if game else {}),
-                     **({WB.ENV: bundle["id"]} if bundle else {})), **rkw)
+            session=rkw.get("session"), reconcile=plan.get("reconcile"),
+            **({"remote": True} if use_whole else {}))
+        if use_whole:
+            if "whole_send" in fx:
+                do_send = fx["whole_send"]
+            else:
+                import whole_jobs as WJ
+                do_send = WJ.send
+            try:
+                res = send_mod_build(do_send, item, sprov, AUT.card_brief(item, led["brief"]), mod)
+            except Exception as exc:  # noqa: BLE001 - treat send error as refusal, never fall back to Claude
+                res = {"item": item, "decision": "refused", "why": "%s: %s" % (type(exc).__name__, exc)}
+            if isinstance(res, dict) and res.get("decision") == "queued":
+                rc = 0
+                unit = res.get("unit") or ("whole-job:" + item)
+                text = "%s whole job: %s" % (sprov, res.get("why") or "queued")
+            else:
+                rc = 1
+                unit = None
+                text = "%s whole-job send refused (%s); not falling back to Claude" % (
+                    sprov, (res.get("why") if isinstance(res, dict) else None) or "send refused")
+        else:
+            hmodel = MM.for_mod(cfg, mod).get("steward_model", "opus")
+            rc, text, unit = (fx.get("launch_brief") or AUT.launch_brief)(
+                item, MM.with_fanout(led["brief"], hmodel), hmodel, cap, cfg.get("seat", "BENCH"),
+                env=dict(led["env"], **control_env(mod, stage), **({"RM_GAME_INSTANCE": game} if game else {}),
+                         **({WB.ENV: bundle["id"]} if bundle else {})), **rkw)
     except BaseException as e:      # a raise leaves no `launching` bundle record: that state blocks the mod
         if bundle:
             WB.holder_launched(bundle["id"], None, now, "the holder launch raised %s: %s" % (type(e).__name__, e))
@@ -5528,7 +5637,9 @@ def road_back_holder(root, cfg, st, mod, stage, opened, item, cap, now, fx, game
         return rc, text, unit, item
     st.setdefault("mods", {}).setdefault(mod, {}).setdefault("holder_road_back", []).append(
         dict({"at": now, "ids": sorted(ids), "item": item, "unit": unit, "stage": stage,
-              "tried": None if unit else tried_unit(text)}, **({} if unit else {"failed": str(text)})))
+              "tried": None if unit else tried_unit(text)},
+             **({"whole_job": True, "provider": sprov} if use_whole else {}),
+             **({} if unit else {"failed": str(text)})))
     return rc, text, unit, item
 
 
@@ -5630,7 +5741,21 @@ def pilot_holders(root, cfg, st, facts, rows, launches, now, fx=None):
             put("holder_spent", spent, "PAUSED, %s; the pipeline gives one holder run per set of open road-back items "
                 "(pilot-launch %s --why ... starts another by hand)" % (spent, mod))
             continue
-        if not account[0]:
+        sprov = steward_provider(cfg, mod)
+        is_live_holder = game_set or (M.game_takeable(row.get("stage")) and AUT.live_only(items))
+        hplan = modledger.resume_plan(root, mod) if sprov != DEFAULT_BUILD_PROVIDER and not is_live_holder else {}
+        is_resuming = bool(hplan.get("action") == "resume" and hplan.get("session_id"))
+        use_whole_holder = (sprov != DEFAULT_BUILD_PROVIDER and not is_live_holder and not is_resuming)
+        if use_whole_holder:
+            avail_h, details_h = check_provider_hosts(cfg, mod, sprov, fx)
+            if not avail_h:
+                stop_why = ("steward provider %s has no room and no sign-in on any permitted host (%s); "
+                            "not falling back to Claude" % (sprov, details_h or "no permitted host signed in"))
+                row["provider_stop"] = {"mod": mod, "provider": sprov,
+                                        "key": "nosignin|holder|%s|%s" % (mod, sprov), "why": stop_why}
+                put("provider_unavailable", stop_why, stop_why)
+                continue
+        elif not account[0]:
             put("account_hold", account[1])
             continue
         if no_slot(cfg, planned, put):
@@ -5650,14 +5775,21 @@ def pilot_holders(root, cfg, st, facts, rows, launches, now, fx=None):
                 row["waits_on"] = _GN.name_text("a free game: %s" % "; ".join(whys))
                 continue
             row.pop("need", None)       # the PAUSED hold of fixer_spent is lifted: the run goes to a game
-        row.update(holder_items=items, cap=MM.for_mod(cfg, mod).get("cap_tokens"),
-                   **({"holder_game": game} if game else {}))
-        put("launch", "%s and its ledger is ready: one holder run on all %d open items (%s)%s, nothing live on it (%s)"
-            % ("its exit is refused by its road back alone (road_back_items)" if hold else
-               "its road back opened (the holder goes first, before any per-item fixer)" if first else
-               "its road-back fixers are spent" if not game else
-               "every open road-back item needs a game and its offline Problems are spent", len(ids), ", ".join(ids),
-               " on %s%s" % (_GN.show(game), " (%s)" % "; ".join(whys) if whys else "") if game else "", account[1]))
+        if use_whole_holder:
+            row.update(holder_items=items, cap=0, whole_job=True, provider=sprov)
+            put("launch", "%s and its ledger is ready: one %s whole-job holder run on all %d open items (%s)"
+                % ("its exit is refused by its road back alone (road_back_items)" if hold else
+                   "its road back opened (the holder goes first, before any per-item fixer)" if first else
+                   "its road-back fixers are spent", sprov, len(ids), ", ".join(ids)))
+        else:
+            row.update(holder_items=items, cap=MM.for_mod(cfg, mod).get("cap_tokens"),
+                       **({"holder_game": game} if game else {}))
+            put("launch", "%s and its ledger is ready: one holder run on all %d open items (%s)%s, nothing live on it (%s)"
+                % ("its exit is refused by its road back alone (road_back_items)" if hold else
+                   "its road back opened (the holder goes first, before any per-item fixer)" if first else
+                   "its road-back fixers are spent" if not game else
+                   "every open road-back item needs a game and its offline Problems are spent", len(ids), ", ".join(ids),
+                   " on %s%s" % (_GN.show(game), " (%s)" % "; ".join(whys) if whys else "") if game else "", account[1]))
         launches = [m for m in launches if m != mod] + [mod]
     return rows, launches
 
@@ -5746,9 +5878,11 @@ def end_ledger_runs(root, st, facts, now, fx=None):
                 continue
             rec = rec_of(r["unit"]) or {}
             done = {x.get("unit") for x in (facts.get(mod) or {}).get("ended_runs") or []}
-            if rec.get("status") != "finished" and r["unit"] not in done:
+            wj_rec = ((facts.get(mod) or {}).get("whole_by_item") or {}).get(r.get("item"))
+            wj_ended = isinstance(wj_rec, dict) and wj_rec.get("state") == "whole_returned"
+            if rec.get("status") != "finished" and r["unit"] not in done and not wj_ended:
                 continue
-            status = rec.get("result") or rec.get("status") or "ended"
+            status = ((wj_rec.get("outcome") or "ended") if wj_ended else None) or rec.get("result") or rec.get("status") or "ended"
             judge = str(r.get("writer") or "").startswith("JUDGE.")
             try:
                 flags = end_judge_run(root, mod, r["run"], status) if judge else modledger.end_run(
@@ -6331,6 +6465,7 @@ def reading(cfg, rows, now):
     over = [r["mod"] for r in owed if (r.get("idle_min") or 0) > cfg.get("idle_alarm_min", 60)]
     return {"schema": 1, "at": now, "at_pac": pac(now), "enabled": bool(cfg.get("enabled")),
             "build_provider": cfg.get("build_provider"),
+            "steward_provider": cfg.get("steward_provider"),
             "idle_owed_max_min": mx, "idle_owed_mods": over, "idle_alarm_min": cfg.get("idle_alarm_min", 60),
             "launched": [{"mod": r["mod"], "unit": r.get("unit"), "item": r.get("item"),
                           **({"provider": r["provider"]} if r.get("provider") else {})} for r in rows
@@ -6338,7 +6473,8 @@ def reading(cfg, rows, now):
             "needs_conductor": [r["need"] for r in rows if r.get("need")],
             "mods": {r["mod"]: {k: r.get(k) for k in ("decision", "why", "stage", "owed", "refused", "live",
                                                        "idle_min", "stage_tokens", "stage_live", "cycle", "visit", "exit", "klass",
-                                                       "stop_lifted", "batch", "launch", "pipeline_paused", "build_provider")}
+                                                       "stop_lifted", "batch", "launch", "pipeline_paused", "build_provider",
+                                                       "steward_provider")}
                      for r in rows}}
 
 
@@ -6559,25 +6695,57 @@ VOID_REPAIR_WAIT_S = 3600   # after a killed repair run (danger and evidence: as
 FAULT_REPAIRS_MOST = 2      # boundary page LIMITS: two repair runs that did not hold mean the fix is unknown
 
 
-def repair_launch(root, cfg, mod, records, kind="form", item=None):
-    """The tick's repair run: file one item for it (fit_name), publish, and launch form_fault.repair_brief on it through
-    detached_helper (opus, fix_cap_tokens). -> (ok, text, unit). A launcher that repaired the input in place returns
-    (True, how, None): the repair is done at once and the mod goes on in the same tick."""
+def repair_launch(root, cfg, mod, records, kind="form", item=None, fx=None):
+    """The tick's repair run: file one item for it (fit_name), publish, and launch form_fault.repair_brief on it.
+    Under `mod_pipeline.steward_provider` = gemini|codex, sends a whole job (`whole_jobs.send`, build_mod=mod) and
+    never falls back to Claude; when unset or claude, launches through detached_helper (opus, fix_cap_tokens).
+    -> (ok, text, unit). A launcher that repaired the input in place returns (True, how, None): the repair is done at
+    once and the mod goes on in the same tick."""
+    fx = fx or {}
+    prov = steward_provider(cfg, mod)
+    if prov != DEFAULT_BUILD_PROVIDER:
+        avail, details = check_provider_hosts(cfg, mod, prov, fx)
+        if not avail:
+            return False, ("repair provider %s has no room and no sign-in on any permitted host (%s); "
+                           "not falling back to Claude" % (prov, details or "no permitted host signed in")), None
+    do_file = fx.get("file", file_and_publish)
+    do_publish = fx.get("publish", publish_filed)
+    known = fx["known"]() if "known" in fx else known_items()
     what = FF.what_of(records[0].get("text") or records[0].get("cause") or "", 120)
     if item:        # a try that filed its item and then failed: the same item again, published, never a new one
-        ok, text = publish_filed(item)
+        ok, text = do_publish(item)
         text = "retry of %s, filed earlier; %s" % (item, text)
     else:
         item = fit_name(["RIMMANDRAKE", "REPAIR", "@" + mod, "FORM" if kind == "form" else "FAULT",
-                         "REFUSAL" if kind == "form" else "LOOP", "?AT", "?THE", "?GATE"], known_items())
+                         "REFUSAL" if kind == "form" else "LOOP", "?AT", "?THE", "?GATE"], known)
         if not item:
             return False, "no free item name", None
-        ok, text = file_and_publish(item, "Repair %s's %s refusal where it was found: %s" % (
-            mod, "form" if kind == "form" else "fault-loop", what), "the tick's repair run (form_fault): %s" % what)
+        fkw = {"provider": prov} if prov != DEFAULT_BUILD_PROVIDER and _takes(do_file, "provider") else {}
+        ok, text = do_file(item, "Repair %s's %s refusal where it was found: %s" % (
+            mod, "form" if kind == "form" else "fault-loop", what),
+            "the tick's repair run (form_fault): %s" % what, **fkw)
     if not ok:
         return False, text, None
+    brief = FF.repair_brief(mod, records, kind)
+    if prov != DEFAULT_BUILD_PROVIDER:
+        if "whole_send" in fx:
+            do_send = fx["whole_send"]
+        else:
+            import whole_jobs as WJ
+            do_send = WJ.send
+        try:
+            res = send_mod_build(do_send, item, prov, brief, mod)
+        except Exception as exc:  # noqa: BLE001 - treat send error as refusal, never fall back to Claude
+            res = {"item": item, "decision": "refused", "why": "%s: %s" % (type(exc).__name__, exc)}
+        if isinstance(res, dict) and res.get("decision") == "queued":
+            # Keep a non-None sentinel unit when queued for room so form_repair_step never mistakes it for route-1 done.
+            unit = res.get("unit") or ("whole-job:" + item)
+            return True, "%s; %s" % (text, res.get("why") or "queued"), unit
+        rwhy = (res.get("why") if isinstance(res, dict) else None) or "whole-job send refused"
+        return False, "%s; %s whole-job send refused (%s); not falling back to Claude" % (text, prov, rwhy), None
     cap = cfg.get("fix_cap_tokens") or 2_500_000
-    rc, out, unit = AUT.launch_brief(item, FF.repair_brief(mod, records, kind), "opus", cap)
+    do_brief = fx.get("launch_brief", AUT.launch_brief)
+    rc, out, unit = do_brief(item, brief, "opus", cap)
     return bool(rc == 0 and unit), "%s; %s" % (text, (out or "").splitlines()[0] if out else rc), unit
 
 
@@ -6595,7 +6763,14 @@ def repair_sync(st, now, fx=None):
     """At the tick's start, before the fault loop reads its count: each running repair run (form and fault-loop) whose
     run ended is marked done (form_fault.sync_repairs); an ended fault-loop repair resets the count."""
     fx = fx or {}
-    return FF.sync_repairs(st, fx.get("record") or DH.read_record, now, live=fx.get("live", DH.live_status))
+    has_whole = any(
+        isinstance(r, dict) and r.get("state") == "running" and FF.is_whole_repair(r)
+        for s in ((st or {}).get("mods") or {}).values() if isinstance(s, dict)
+        for kind in ("form_repairs", "fault_repairs") for r in s.get(kind) or []
+    )
+    ws = _whole_job_state(fx) if has_whole else None
+    return FF.sync_repairs(st, fx.get("record") or DH.read_record, now, live=fx.get("live", DH.live_status),
+                           whole_state=ws)
 
 
 def form_repair_step(root, cfg, st, rows, launches, now, apply, fx=None, landing=None):
@@ -6631,24 +6806,43 @@ def form_repair_step(root, cfg, st, rows, launches, now, apply, fx=None, landing
                                         **({"item": filed} if filed and _takes(do, "item") else {}))
                 except Exception as e:      # noqa: BLE001  the repair launcher failing is that row's line, never a crash
                     ok, text, unit = False, "%s: %s" % (type(e).__name__, e), None
-                m = re.search(r"\bfiled (RIMMANDRAKE_[A-Z0-9_]+)", str(text)) if not ok else None
+                m = re.search(r"\b(?:filed|retry of) (RIMMANDRAKE_[A-Z0-9_]+)", str(text))
+                rep_item = (m.group(1) if m else
+                            (unit[len("whole-job:"):] if isinstance(unit, str) and unit.startswith("whole-job:") else filed))
+                sprov = steward_provider(cfg, r["mod"])
+                is_wj = bool(unit and (str(unit).startswith(("rm-gemini-job-", "rm-codex-job-", "whole-job:"))
+                                       or sprov != DEFAULT_BUILD_PROVIDER))
                 for x in owed:
-                    if m:
-                        x["item"] = m.group(1)
+                    if rep_item:
+                        x["item"] = rep_item
                     if ok and not unit:     # the launcher repaired it in place (route 1): done, the mod goes on now
                         x.update(state="done", started_at=now, ended_at=now, how=text)
                     elif ok:
                         x.update(state="running", unit=unit, started_at=now)
+                        if is_wj:
+                            x.update(whole_job=True, provider=sprov)
                     elif FF.fault_class(text) == "wait":     # a cause that ends by itself: no try spent
                         x.update(launch_failed=text)
                     else:
                         x.update(launch_failed=text, repair_tries=int(x.get("repair_tries") or 0) + 1)
+                if not ok and _is_missing_provider(None, text):
+                    r["provider_stop"] = {"mod": r["mod"], "provider": sprov, "item": rep_item,
+                                          "key": "nosignin|repair|%s|%s" % (r["mod"], sprov), "why": text}
         rep = FF.open_repair(s)
         if not rep:
             continue
-        how = ("repair run %s" % rep["unit"]) if rep.get("unit") else (
-            "the repair launch was refused: %s" % FF.what_of(rep.get("launch_failed")) if rep.get("launch_failed")
-            else "a repair run starts" if apply and do else "would start a repair run")
+        sprov = steward_provider(cfg, r["mod"])
+        if rep.get("unit"):
+            how = ("%s whole-job repair %s" % (rep.get("provider") or sprov, rep["unit"])
+                   if FF.is_whole_repair(rep) else "repair run %s" % rep["unit"])
+        elif rep.get("launch_failed"):
+            how = "the repair launch was refused: %s" % FF.what_of(rep.get("launch_failed"))
+        elif sprov != DEFAULT_BUILD_PROVIDER:
+            r["repair_provider"] = sprov
+            r["repair_whole_job"] = True
+            how = "a %s whole-job repair run starts" % sprov if apply and do else "would start a %s whole-job repair run" % sprov
+        else:
+            how = "a repair run starts" if apply and do else "would start a repair run"
         line = "repairing: %s (%s)" % (rep["what"], how)
         r["repairing"] = line
         if r["mod"] in launches:
@@ -6688,7 +6882,13 @@ def fault_repair_step(root, cfg, st, rows, now, apply, fx=None):
                 dead.get("unit"), dead.get("void"), ((dead.get("ended_at") or 0) + VOID_REPAIR_WAIT_S - now) / 60)
             continue
         if not (apply and do):
-            r["why"] += "; would start a repair run"
+            sprov = steward_provider(cfg, r["mod"])
+            if sprov != DEFAULT_BUILD_PROVIDER:
+                r["repair_provider"] = sprov
+                r["repair_whole_job"] = True
+                r["why"] += "; would start a %s whole-job repair run" % sprov
+            else:
+                r["why"] += "; would start a repair run"
             continue
         t0 = max([hand] + [x.get("at") or 0 for x in s.get("auto_cleared") or [] if isinstance(x, dict)])
         causes = [{"where": "%s %s" % (f.get("book"), f.get("unit") or f.get("key") or ""), "text": f.get("cause")}
@@ -6697,15 +6897,30 @@ def fault_repair_step(root, cfg, st, rows, now, apply, fx=None):
             ok, text, unit = do(root, cfg, r["mod"], causes or [{"text": r.get("why")}], kind="fault")
         except Exception as e:      # noqa: BLE001
             ok, text, unit = False, "%s: %s" % (type(e).__name__, e), None
+        sprov = steward_provider(cfg, r["mod"])
         if ok and not unit:     # repaired in place: the count resets now
             s.setdefault("fault_repairs", []).append({"at": now, "unit": None, "state": "done", "n": RV.faults(s),
                                                       "ended_at": now, "how": text})
             s.setdefault("auto_cleared", []).append({"at": now, "why": "the tick's repair on the fault loop: %s" % text})
             r["why"] += "; repaired in place: %s" % text
         elif ok:
-            s.setdefault("fault_repairs", []).append({"at": now, "unit": unit, "state": "running", "n": RV.faults(s)})
-            r["why"] += "; repairing: the tick started repair run %s on it" % unit
+            m = re.search(r"\b(?:filed|retry of) (RIMMANDRAKE_[A-Z0-9_]+)", str(text))
+            rep_item = (m.group(1) if m else
+                        (unit[len("whole-job:"):] if isinstance(unit, str) and unit.startswith("whole-job:") else None))
+            is_wj = bool(str(unit).startswith(("rm-gemini-job-", "rm-codex-job-", "whole-job:"))
+                         or sprov != DEFAULT_BUILD_PROVIDER)
+            frec = {"at": now, "unit": unit, "state": "running", "n": RV.faults(s)}
+            if rep_item:
+                frec["item"] = rep_item
+            if is_wj:
+                frec.update(whole_job=True, provider=sprov)
+            s.setdefault("fault_repairs", []).append(frec)
+            r["why"] += "; repairing: the tick started %s %s on it" % (
+                "%s whole-job repair" % sprov if is_wj else "repair run", unit)
         else:
+            if _is_missing_provider(None, text):
+                r["provider_stop"] = {"mod": r["mod"], "provider": sprov,
+                                      "key": "nosignin|fault_repair|%s|%s" % (r["mod"], sprov), "why": text}
             r["why"] += "; the repair run did not start (%s): the next tick tries again" % FF.what_of(text)
     return rows
 
@@ -6997,6 +7212,19 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
             for m in cfg.get("advancing") or []:
                 holds.setdefault(OH.key(m), {"mod": OH.key(m), "date": "", "said": "build_provider: %s" % bp_ans.cause,
                                              "unreadable": True})
+    # `mod_pipeline.steward_provider`: read fresh from the control store unless cfg or fx supplies it; an unreadable
+    # store holds every advancing mod rather than falling back to Claude.
+    if "steward_provider" in fx:
+        sp_val = fx["steward_provider"]() if callable(fx["steward_provider"]) else fx["steward_provider"]
+        cfg = dict(cfg, steward_provider=sp_val)
+    elif "steward_provider" not in cfg:
+        sp_ans = read_steward_provider()
+        if sp_ans.ok:
+            cfg = dict(cfg, steward_provider=sp_ans.value if sp_ans.kind == "value" else None)
+        else:
+            for m in cfg.get("advancing") or []:
+                holds.setdefault(OH.key(m), {"mod": OH.key(m), "date": "", "said": "steward_provider: %s" % sp_ans.cause,
+                                             "unreadable": True})
     facts = overlay_whole_jobs(cfg, st, facts, fx)
     held_out = [m for m in cfg.get("advancing") or [] if OH.key(m) in holds]
     cfg = dict(cfg, advancing=[m for m in cfg.get("advancing") or [] if OH.key(m) not in holds])
@@ -7222,10 +7450,20 @@ def _launch_kind(cfg, r, root=None):
         return {"kind": r["aut"], "model": "none (an act: one landing, no run)", "cap_tokens": 0,
                 "rule": "maturation_autonomy %s" % r["aut"]}
     if r.get("aut"):
+        if r.get("whole_job"):
+            p = r.get("provider") or "gemini"
+            return {"kind": "%s (%s whole job)" % (r["aut"], p), "model": p, "cap_tokens": 0,
+                    "rule": "maturation_autonomy %s%s (mod_pipeline.steward_provider)" % (
+                        r["aut"], " on %s" % r["fix_item"] if r.get("fix_item") else "")}
         return {"kind": r["aut"], "model": cfg.get("steward_model", "opus"),
                 "cap_tokens": cfg.get("fix_cap_tokens" if r["aut"] == "fixer" else "steward_cap_tokens"),
                 "rule": "maturation_autonomy %s%s" % (r["aut"], " on %s" % r["fix_item"] if r.get("fix_item") else "")}
     if r.get("holder_items"):
+        if r.get("whole_job"):
+            p = r.get("provider") or "gemini"
+            return {"kind": "holder (%s whole job)" % p, "model": p, "cap_tokens": 0,
+                    "rule": "pilot_holders on %s (mod_pipeline.steward_provider)" % ", ".join(
+                        str(x.get("id") if isinstance(x, dict) else x) for x in r["holder_items"])}
         return {"kind": "holder", "model": cfg.get("steward_model", "opus"), "cap_tokens": r.get("cap") or cfg.get("cap_tokens"),
                 "rule": "pilot_holders on %s" % ", ".join(
                     str(x.get("id") if isinstance(x, dict) else x) for x in r["holder_items"])}

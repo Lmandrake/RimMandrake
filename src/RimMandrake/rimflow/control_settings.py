@@ -38,6 +38,7 @@ STEPS = {
     "gemini-first": 2,
     "claude-for-mod-builds": 2,
     "mod-build-provider": 2,
+    "mod-steward-provider": 2,
 }
 SCOPE = "settings"
 # budget: danger=a locked store holds a launch decision or a settings read; its reach leaves no record; no record of its run
@@ -604,6 +605,12 @@ DECLARATIONS = registry((
                 "Owner order 12:05 AM PST 2026-12-06 moved the majority of work to Gemini after four hand Stage 3 sends "
                 "(DirectSun, FlowWorks, Ignition, Explosive Knockback).",
                 "mod-build-provider", _MOD_PIPE, ("build_provider",)),
+    Declaration("mod_pipeline.steward_provider", ValueType("enum", choices=_BUILD_PROVIDERS, nullable=True), 2,
+                "Maturation tick steward, route-back, form-repair and offline fix runs keep launching Opus and draining "
+                "Claude accounts unless routed to Gemini or Codex as whole jobs.",
+                "Measured 2026-12-06 3:13-6:04 PM PST: 8 of 14 Opus runs started by the tick had no Gemini path "
+                "(RIMMANDRAKE_ROUTE_TICK_STEWARD_REPAIR_ROUTE_RUNS_TO_GEMINI).",
+                "mod-steward-provider", _MOD_PIPE, ("steward_provider",)),
     Declaration("red_dispatch.max_live", ValueType("int", bounds=(0, 12)), 2,
                 "Too many concurrent nightly red-fix runs crowd out primary pipeline slots and load.",
                 "Capped at 2 live detached runs on red-fix items at once.",
@@ -1641,6 +1648,9 @@ _OPTIONAL_SOURCE_DEFAULTS = {
     # Stage 3 build provider (RIMMANDRAKE_BUILD_TICK_SENDS_MOD_BUILDS_TO_GEMINI_BY_ONE_SETTING): ships unset (null =
     # today's Claude launch); the Conductor sets it with `./pipe set mod_pipeline.build_provider gemini --why "..."`.
     (_MOD_PIPE, ("build_provider",)): None,
+    # Steward, route-back, form-repair and offline fix provider (RIMMANDRAKE_ROUTE_TICK_STEWARD_REPAIR_ROUTE_RUNS_TO_GEMINI):
+    # ships unset (null = today's Claude launch); `./pipe set mod_pipeline.steward_provider gemini --why "..."` routes them.
+    (_MOD_PIPE, ("steward_provider",)): None,
 }
 
 

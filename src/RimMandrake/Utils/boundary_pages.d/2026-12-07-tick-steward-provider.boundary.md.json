@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-07-tick-steward-provider/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_tick_steward_provider.py"
+}

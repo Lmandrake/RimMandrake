@@ -1034,15 +1034,23 @@ def resolve(root, cfg, st, facts, rows, launches, now, fx=None):
                            "release design/concepts/%s --why ...` (one more look, on his word)" % (mod, cs.get("at"), mod))
             launches = [m for m in launches if m != mod]
             _stop_tickets(fx, row, s, dst, now, root=root, ver=ver, cfg=cfg)
-        elif dec in LAUNCH and s.get("road_back") and row.get("stage") in ROAD_BACK_STAGES and \
-                _road_back(s, row, open_items, now, moved=True, endings=endings, cfg=cfg, ver=ver,
-                           version_bugs=vbugs, paused_items=lambda ids: M.paused_scene_items(root, row["mod"], ids),
-                           runs_of=fx.get("ticket_runs", ticket_runs),
-                           cannot_start=fx.get("cannot_start") or cannot_start_reader(now),
-                           from_game=fx.get("from_game") or (lambda m: M.came_from_stage6(M.load(root, m)))):
-            # RIMMANDRAKE_RUN_ROAD_BACK_FIXERS_SAME_STAGE_SKIPPED_THEM: the road back's items get their fixers before
-            # the next cycle or visit launches (a blind_challenge -> blind_challenge road back launched at once)
-            launches = [m for m in launches if m != mod]
+        elif (dec in LAUNCH or (dec == "account_hold" and MD.steward_provider(cfg, mod) != MD.DEFAULT_BUILD_PROVIDER)) \
+                and s.get("road_back") and row.get("stage") in ROAD_BACK_STAGES:
+            saved_row = dict(row) if dec == "account_hold" else None
+            if _road_back(s, row, open_items, now, moved=(dec in LAUNCH), endings=endings, cfg=cfg, ver=ver,
+                          version_bugs=vbugs, paused_items=lambda ids: M.paused_scene_items(root, row["mod"], ids),
+                          runs_of=fx.get("ticket_runs", ticket_runs),
+                          cannot_start=fx.get("cannot_start") or cannot_start_reader(now),
+                          from_game=fx.get("from_game") or (lambda m: M.came_from_stage6(M.load(root, m)))):
+                if saved_row is not None and row.get("aut") == "fixer" and fixer_needs_game(root, row, fx):
+                    # A live-game fixer still needs Claude, so Claude's account_hold stands.
+                    row.clear()
+                    row.update(saved_row)
+                else:
+                    # RIMMANDRAKE_RUN_ROAD_BACK_FIXERS_SAME_STAGE_SKIPPED_THEM: the road back's items get their fixers
+                    # before the next cycle or visit launches (and an offline Gemini fixer/holder runs past Claude's
+                    # account_hold).
+                    launches = [m for m in launches if m != mod]
         elif dec in WAIT or dec in LAUNCH or dec in HOLDS:
             pass
         elif (st.get("seed_refused") or {}).get(mod):
@@ -1099,7 +1107,7 @@ def resolve(root, cfg, st, facts, rows, launches, now, fx=None):
         if row.get("aut"):
             launches = [m for m in launches if m != mod]
             ok, why = _gate(cfg, s, row, None if base is None else base + len([m for m in launches if m not in acts]), ver,
-                            live=f.get("live_units"))
+                            live=f.get("live_units"), f=f, root=root, fx=fx)
             if ok:
                 launches = launches + [mod]
             else:
@@ -1108,6 +1116,8 @@ def resolve(root, cfg, st, facts, rows, launches, now, fx=None):
                         row["aut"], row.get("fix_item") or row.get("steward_kind"))
                 elif why[0] == "live":
                     row["waits_on"] = why[1]
+                elif why[0] == "provider_unavailable":
+                    row["need"] = "%s: %s" % (mod, why[1])
                 row.update(decision=why[0], aut=None, why=why[1] + (
                     "; it was for: %s" % str(row["steward_why"]) if row.get("steward_why") else ""))
     return rows, launches
@@ -2313,22 +2323,83 @@ def is_run(entry):
     return not (isinstance(entry, dict) and not entry.get("unit") and entry.get("landed"))
 
 
-def _gate(cfg, s, row, live_total, ver, live=None):
+def fixer_needs_game(root, row, fx=None):
+    """-> True when a fixer row holds a live game (a Test Pilot sitting, or any item whose ledger `needs` is in
+    M.LIVE_NEEDS). Such runs stay on Claude and never route to a Gemini/Codex whole job."""
+    if row.get("pilot"):
+        return True
+    grp = [i for i in row.get("fix_items") or [] if i] or ([row["fix_item"]] if row.get("fix_item") else [])
+    if not grp:
+        return False
+    if fx and "item_needs" in fx:
+        needs = fx["item_needs"](grp) or {}
+    elif root:
+        needs = M.ledger_needs(root, grp)
+    else:
+        needs = {}
+    return any(needs.get(i) in M.LIVE_NEEDS for i in grp)
+
+
+def _gate(cfg, s, row, live_total, ver, live=None, f=None, root=None, fx=None):
     """-> (go, (decision, why)) for a steward or fixer launch: once per key, the version's count, the cap, the slots.
     A run of this key whose unit is still among the mod's live units (`live`) is waited on, never read spent
     (RIMMANDRAKE_SEE_LIVE_STEWARD_BEFORE_CALLING_IT_SPENT: a preflight steward read PAUSED 24 min into its run)."""
+    import maturation_dispatch as MD
     if row.get("aut") == "fixer":
         key, done = row.get("fix_key") or row["fix_item"], s.setdefault("fixers", {})
     else:
         key, done = row["steward_key"], s.setdefault("steward", {})
+    sprov = MD.steward_provider(cfg, row["mod"])
+    use_whole = (sprov != MD.DEFAULT_BUILD_PROVIDER
+                 and (row.get("aut") == "steward"
+                      or (row.get("aut") == "fixer" and not fixer_needs_game(root, row, fx))))
+    prior_whole = isinstance(done.get(key), dict) and bool(done[key].get("whole_job"))
+    if isinstance(f, dict) and f.get("whole_job_unread") and (use_whole or prior_whole):
+        return False, ("blind", "the whole-job records could not be read (%s); nothing launches on a blind reading"
+                       % f["whole_job_unread"])
     if key in done:
         x = done[key]
         if isinstance(x, dict) and x.get("unit") and isinstance(live, list) and x["unit"] in live:
             return False, ("live", "%s is live on it (the automatic %s run on this state)" % (x["unit"], row["aut"]))
+        never_started_wj = False
+        if isinstance(x, dict) and x.get("whole_job") and isinstance(f, dict):
+            x_item = x.get("item")
+            wl = next((e for e in f.get("whole_live") or []
+                       if isinstance(e, dict) and ((x_item and e.get("item") == x_item)
+                                                   or (x.get("unit") and e.get("unit") == x.get("unit")))), None)
+            if wl:
+                if wl.get("unit"):
+                    x["unit"] = wl["unit"]
+                return False, ("live", "%s (%s whole job) is live on it (the automatic %s run on this state)" % (
+                    x.get("unit") or wl.get("unit") or x_item, wl.get("provider") or x.get("provider") or sprov,
+                    row["aut"]))
+            wq = next((e for e in f.get("whole_queued") or []
+                       if isinstance(e, dict) and x_item and e.get("item") == x_item), None)
+            if wq:
+                qprov = wq.get("provider") or x.get("provider") or sprov
+                qwhy = wq.get("why") or "waiting for pickup"
+                avail_q, details_q = MD.check_provider_hosts(cfg, row["mod"], qprov, fx)
+                if not avail_q:
+                    stop_why = ("steward provider %s has no room and no sign-in on any permitted host (%s); "
+                                "not falling back to Claude" % (qprov, details_q or qwhy))
+                    row["provider_stop"] = {"mod": row["mod"], "provider": qprov, "item": x_item,
+                                            "key": "nosignin|%s|%s|%s" % (row["aut"], row["mod"], qprov),
+                                            "why": stop_why}
+                    return False, ("provider_unavailable", stop_why)
+                row["waits_on"] = "the queued %s whole job %s (room: %s)" % (qprov, x_item, qwhy)
+                return False, ("whole_job_queued", "%s whole job for %s is queued for room (%s); not falling back "
+                               "to Claude" % (qprov, x_item, qwhy))
+            wj_rec = (f.get("whole_by_item") or {}).get(x_item) if x_item else None
+            if isinstance(wj_rec, dict) and wj_rec.get("state") == "whole_returned":
+                w_out = str(wj_rec.get("outcome") or "").strip().lower()
+                if wj_rec.get("never_started") or w_out in ("void", "killed"):
+                    never_started_wj = True
         tries = int(x.get("tries") or 1)
         # a launch that failed on a defect is tried again once the pipeline's code changed since (the fix may have
         # landed); before this the Conductor cleared it by hand (maturation_dispatch.code_changed)
-        if not _retriable(x, cfg, row["mod"]):
+        if never_started_wj:
+            row["retry_of"] = dict(x, tries=int(x.get("tries") or 0), never_started=True)
+        elif not _retriable(x, cfg, row["mod"]):
             what = ("failed to launch %d times on a transient fault, the last: %s" % (tries, x["failed"])
                     if x.get("failed") and transient(x["failed"]) else "failed to launch: %s" % x["failed"]
                     if x.get("failed") else "ended and the state has not moved")
@@ -2336,7 +2407,8 @@ def _gate(cfg, s, row, live_total, ver, live=None):
                            "the automatic %s run on this state (%s) %s; un-pause: `maturation_dispatch.py clear %s "
                            "--why ...` after reading it" % (row["aut"], x.get("unit") or x.get("item"), what,
                                                              row["mod"]))
-        row["retry_of"] = dict(x, tries=tries)
+        else:
+            row["retry_of"] = dict(x, tries=tries)
     if not cfg.get("steward_enabled", True):
         return False, ("steward_off", "steward_enabled is off in maturation_dispatch.json")
     n = len([k for k, x in done.items() if k != key and is_run(x)
@@ -2352,6 +2424,24 @@ def _gate(cfg, s, row, live_total, ver, live=None):
         # stewards are counted at this version; fixers over every version of the mod (the count above)
         return False, ("steward_spent", "%d automatic %s runs on %s %s, the most is %d" % (
             n, row["aut"], row["mod"], "at this version" if row["aut"] == "steward" else "over every version", most))
+    if use_whole:
+        avail, details = MD.check_provider_hosts(cfg, row["mod"], sprov, fx)
+        if not avail:
+            stop_why = ("steward provider %s has no room and no sign-in on any permitted host (%s); "
+                        "not falling back to Claude" % (sprov, details or "no permitted host signed in"))
+            row["provider_stop"] = {"mod": row["mod"], "provider": sprov,
+                                    "key": "nosignin|%s|%s|%s" % (row["aut"], row["mod"], sprov), "why": stop_why}
+            return False, ("provider_unavailable", stop_why)
+        if live_total is None:
+            return False, ("slots_unknown", "the live runs of an advancing mod cannot be read; the %s run waits on a "
+                           "readable occupancy" % row["aut"])
+        if live_total >= int(cfg.get("max_live", 2)):
+            return False, ("slots_full", "%d live runs on advancing mods, the most is %s; the %s run (%s) waits for a slot" % (
+                live_total, cfg.get("max_live", 2), row["aut"], row.get("steward_kind") or row.get("fix_item")))
+        row["cap"] = 0
+        row["whole_job"] = True
+        row["provider"] = sprov
+        return True, None
     import mod_model as MM
     try:        # a pinned mod's steward and fixer caps are scaled to its builders' model (mod_model.for_mod)
         cap = MM.for_mod(cfg, row["mod"]).get("fix_cap_tokens" if row["aut"] == "fixer" else "steward_cap_tokens")
@@ -2976,7 +3066,120 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
             row.update(decision="launch_failed", why="%s: %s" % (type(e).__name__, e))
 
 
+def _execute_whole_one(root, cfg, st, row, now, do_file, known, do_publish=None, fx=None):
+    """Send a steward or offline fixer run as a Gemini/Codex whole job (`mod_pipeline.steward_provider`), never
+    falling back to Claude."""
+    import maturation_dispatch as MD
+    fx = fx or {}
+    mod, s = row["mod"], st["mods"][row["mod"]]
+    prov = row.get("provider") or MD.steward_provider(cfg, mod)
+    retry = row.get("retry_of") or {}
+    tries = int(retry.get("tries") or 0) + (0 if retry.get("never_started") else 1)
+    filed = False
+    if row["aut"] == "fixer":
+        item, ok, text = row["fix_item"], True, "road-back item filed by the steward"
+        brief = fixer_brief(item, mod, 0, row.get("fix_for"), live=False, walk_result=row.get("walk_result"),
+                            group=row.get("walk_group") or row.get("fix_items"))
+        book, key = s.setdefault("fixers", {}), row.get("fix_key") or item
+    else:
+        key, book = row["steward_key"], s.setdefault("steward", {})
+        if retry.get("item") and retry.get("never_started"):
+            item, ok, text = retry["item"], True, "retrying %s on %s after hand-back" % (retry["item"], prov)
+            row["filed_item"] = item
+            filed = True
+        elif retry.get("item") and retry.get("filed", str(retry.get("failed") or "").startswith("filed ")):
+            item = retry["item"]
+            row["filed_item"] = item
+            ok, text = (do_publish or MD.publish_filed)(item)
+            text = "retry %d of %s, filed earlier; %s" % (tries, item, text)
+            filed = True
+        else:
+            item = item_name(row, known)
+            title = "%s: maturation steward run, %s at %s (launched by the Dispatch step)" % (
+                mod, row.get("steward_kind"), row.get("stage"))
+            why = "delegated: maturation_autonomy.py; %s; measured %s" % (str(row.get("why")), MD.pac(now))
+            spec = advance_checks(row)
+            fkw = {}
+            if spec:
+                fkw["spec"] = spec
+            if MD._takes(do_file, "provider"):
+                fkw["provider"] = prov
+            ok, text = (do_file(item, title, why, **fkw) if item else (False, "no free item name"))
+            filed = ok
+        if filed:
+            row["filed_item"] = item
+        brief = (steward_brief(root, mod, row).replace("%(item)s", str(item)).replace("%(cap)s", "0") if ok else "")
+    led = None
+    if ok:
+        brief = card_brief(item, brief)
+        if MD.pilot_ledger(root, mod):
+            led = MD.ledger_open(root, mod, row["aut"], brief, stage=row.get("stage"), now=now, remote=True, fx=fx)
+            brief = led["brief"]
+    res = None
+    if ok:
+        if "whole_send" in fx:
+            do_send = fx["whole_send"]
+        else:
+            import whole_jobs as WJ
+            do_send = WJ.send
+        try:
+            res = MD.send_mod_build(do_send, item, prov, brief, mod)
+        except Exception as exc:  # noqa: BLE001 - treat send error as refusal, never fall back to Claude
+            res = {"item": item, "decision": "refused", "why": "%s: %s" % (type(exc).__name__, exc)}
+    sent_ok = ok and isinstance(res, dict) and res.get("decision") == "queued"
+    unit = res.get("unit") if sent_ok else None
+    if led:
+        try:
+            led_unit = (unit or ("whole-job:" + str(item))) if sent_ok else None
+            text = "%s; %s" % (text, MD.ledger_after(root, st, mod, led, led_unit, item, now, fx=fx))
+        except Exception as e:  # noqa: BLE001
+            text = "%s; ledger step after the launch FAILED (%s: %s)" % (text, type(e).__name__, e)
+    if sent_ok:
+        entry = {"item": item, "unit": unit, "at": now, "cap_tokens": 0, "failed": None,
+                 "tries": max(1, tries), "filed": filed, "tried": None, "provider": prov, "whole_job": True,
+                 "host": res.get("host"), "attempt": res.get("attempt")}
+        book[key] = entry
+        if row["aut"] == "fixer":
+            for i in row.get("fix_items") or []:
+                if i and i != key:
+                    book[i] = dict(entry)
+        if row["aut"] == "steward" and row.get("steward_kind") in ("exit_not_met", "exit_met", "builder_stalled"):
+            s["road_back"] = open_road_back(root, row, item, now)
+        row.update(decision="launched", unit=unit, item=item, provider=prov,
+                   why="%s; %s" % (text, res.get("why") or "queued"))
+        known.add(item) if isinstance(known, set) else None
+        return
+    rwhy = (res.get("why") if isinstance(res, dict) else None) or text or "whole-job send refused"
+    full = "%s; %s" % (text, rwhy) if rwhy != text else text
+    if MD._is_missing_provider(res, rwhy):
+        stop_why = ("steward provider %s has no room and no sign-in on any permitted host (%s); "
+                    "not falling back to Claude" % (prov, rwhy))
+        row["provider_stop"] = {"mod": mod, "provider": prov, "item": item,
+                                "key": "nosignin|%s|%s|%s" % (row["aut"], mod, prov), "why": stop_why}
+        row.update(decision="provider_unavailable", why=stop_why, need="%s: %s" % (mod, stop_why))
+        return
+    entry = {"item": item, "unit": None, "at": now, "cap_tokens": 0, "failed": full, "tries": max(1, tries),
+             "filed": filed, "tried": None, "provider": prov, "whole_job": True}
+    if cfg.get("_code"):
+        entry["code"] = cfg["_code"]
+    book[key] = entry
+    if row["aut"] == "fixer":
+        for i in row.get("fix_items") or []:
+            if i and i != key:
+                book[i] = dict(entry)
+    if transient(full) and tries_left(cfg, row["mod"], max(1, tries)):
+        row.update(decision="launch_retry", why="the %s %s whole-job send hit a transient fault (try %d of %d), the "
+                   "next tick tries it again: %s" % (row["aut"], prov, max(1, tries), tries_most(cfg, row["mod"]), rwhy))
+    else:
+        stop_why = "%s whole-job send on %s refused (%s); not falling back to Claude" % (prov, item, rwhy)
+        row["provider_stop"] = {"mod": mod, "provider": prov, "item": item,
+                                "key": "refused|%s|%s|%s" % (row["aut"], mod, item), "why": stop_why}
+        row.update(decision="launch_failed", why=stop_why, need="%s: %s" % (mod, stop_why))
+
+
 def _execute_one(root, cfg, st, row, now, do_file, do_launch, known, do_publish=None, fx=None):
+    if row.get("whole_job"):
+        return _execute_whole_one(root, cfg, st, row, now, do_file, known, do_publish, fx=fx)
     import maturation_dispatch as MD
     mod, s = row["mod"], st["mods"][row["mod"]]
     live = False
