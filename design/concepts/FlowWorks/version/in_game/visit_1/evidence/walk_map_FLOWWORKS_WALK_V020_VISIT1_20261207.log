@@ -1034,7 +1034,7 @@ ROW bars_trench: waist-deep (1 m) and chest-deep (1.5 m) colonist, a shooter 8 s
   colonist at (38, 101) (waist-deep)
   colonist at (46, 101) (shooter)
   station 51 (bars_trench) (36, 100, 11, 3): waist-deep
-  proof RM_TrenchCover.ProofTrenchCover(Human21384;Human21387)
+  proof RM_TrenchCover.ProofTrenchCover(Human21397;Human21400)
   dig (48, 100) depth 3
   dig (48, 101) depth 3
   dig (48, 102) depth 3
@@ -1047,7 +1047,7 @@ ROW bars_trench: waist-deep (1 m) and chest-deep (1.5 m) colonist, a shooter 8 s
   colonist at (50, 101) (chest-deep)
   colonist at (58, 101) (shooter)
   station 52 (bars_trench) (48, 100, 11, 3): chest-deep
-  proof RM_TrenchCover.ProofTrenchCover(Human21391;Human21394)
+  proof RM_TrenchCover.ProofTrenchCover(Human21404;Human21407)
 CLEAR bridges (11, 137, 36, 14)
 ROW bridges: four kinds, railings on and off
   dig (15, 144) depth 8
@@ -1558,13 +1558,13 @@ ROW ladder weight: a ladder, an armored and a loaded colonist beside it, one in 
   dig (84, 94) depth 6
   place RM_LadderSteel at (83, 94) rot=0(North)
   Colonist at (76, 92) (plain clothes and a flak vest, on the pit floor) wearing Apparel_BasicShirt, Apparel_Pants, Apparel_FlakVest holding Gun_ChargeRifle
-  Human21672 weighs 69.35 kg (its Mass stat: body, gear and inventory); carrying capacity 71
+  Human21672 weighs 69.35 kg (its Mass stat: body, gear and inventory); carrying capacity 74
   Colonist at (78, 96) (full flak armor and a helmet, on the ground) wearing Apparel_BasicShirt, Apparel_FlakPants, Apparel_FlakJacket, Apparel_SimpleHelmet holding Gun_ChargeRifle
-  Human21681 weighs 77.85 kg (its Mass stat: body, gear and inventory); carrying capacity 74
+  Human21680 weighs 77.85 kg (its Mass stat: body, gear and inventory); carrying capacity 75
   Colonist at (76, 96) (armor and two chunks in the pack, on the ground) wearing Apparel_BasicShirt, Apparel_FlakPants, Apparel_FlakJacket, Apparel_SimpleHelmet holding Gun_ChargeRifle carrying 1 ChunkGranite, 1 ChunkGranite with an ArchotechArm
-  Human21689 weighs 124.25 kg (its Mass stat: body, gear and inventory); carrying capacity 92
+  Human21688 weighs 124.25 kg (its Mass stat: body, gear and inventory); carrying capacity 83
   Colonist at (83, 96) (armor and two chunks in the pack, at the steel ladder) wearing Apparel_BasicShirt, Apparel_FlakPants, Apparel_FlakJacket, Apparel_SimpleHelmet holding Gun_ChargeRifle carrying 1 ChunkGranite, 1 ChunkGranite with an ArchotechArm
-  Human21699 weighs 124.25 kg (its Mass stat: body, gear and inventory); carrying capacity 94
+  Human21698 weighs 124.25 kg (its Mass stat: body, gear and inventory); carrying capacity 87
   station 85 (ladder_weight) (76, 92, 9, 5): ladder vs weight
   colonist at (40, 37) (east half, on the 4 m floor)
   colonist at (45, 43) (east half, on the 6 m floor)
@@ -1579,8 +1579,8 @@ NOTE: 0.2 m strip (93, 19) readout {'kind': 'water', 'hole_m': 0.5, 'water_m': 0
 NOTE: 0.2 m strip (94, 19) readout {'kind': 'water', 'hole_m': 0.5, 'water_m': 0.2, 'litres': 400, 'dl': 4000, 'text': 'Hole 0.5 m · Water 0.20 m (400 L)'}
 NOTE: 0.2 m strip (95, 19) readout {'kind': 'water', 'hole_m': 0.5, 'water_m': 0.2, 'litres': 400, 'dl': 4000, 'text': 'Hole 0.5 m · Water 0.20 m (400 L)'}
 NOTE: 0.2 m strip (96, 19) readout {'kind': 'water', 'hole_m': 0.5, 'water_m': 0.2, 'litres': 400, 'dl': 4000, 'text': 'Hole 0.5 m · Water 0.20 m (400 L)'}
-NOTE: trench cover waist-deep: TRENCH trench=0.441 vanilla=0.000 combined=0.441 hit=0.110 hitNoTrench=0.196 cage=False target=38,101 shooter=46,101 size=1.000
-NOTE: trench cover chest-deep: TRENCH trench=0.662 vanilla=0.000 combined=0.662 hit=0.111 hitNoTrench=0.328 cage=False target=50,101 shooter=58,101 size=1.000
+NOTE: trench cover waist-deep: TRENCH trench=0.441 vanilla=0.000 combined=0.441 hit=0.144 hitNoTrench=0.258 cage=False target=38,101 shooter=46,101 size=1.000
+NOTE: trench cover chest-deep: TRENCH trench=0.662 vanilla=0.000 combined=0.662 hit=0.126 hitNoTrench=0.373 cage=False target=50,101 shooter=58,101 size=1.000
 SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_01_very_large_pit_many_shapes_part_1.png
 SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_01_very_large_pit_many_shapes_part_2.png
 SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_02_dry_0_5_m_hole.png
@@ -1668,20 +1668,20 @@ SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_
 SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_84_light_tar_under_a_steel_bridge.png
 SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_85_ladder_vs_weight.png
 WALK MAP FLOWWORKS_WALK_V020_VISIT1_20261207: 85 stations, 7 notes, 0 that say a thing was not done
-[bridge split] 250.3 s wall: load 0.3 / ticks 8.7 / reads 12.8 / other 17.8 / outside calls 210.7 s
-[bridge split] WARN 808 calls of jawa/flowworks_excavation_drive (6.0 s): batch them
-[bridge split] WARN 469 calls of jawa/static_call (3.4 s): batch them
+[bridge split] 250.5 s wall: load 0.4 / ticks 9.2 / reads 12.7 / other 17.6 / outside calls 210.5 s
+[bridge split] WARN 808 calls of jawa/flowworks_excavation_drive (5.3 s): batch them
+[bridge split] WARN 469 calls of jawa/static_call (3.2 s): batch them
 [bridge split] WARN 454 calls of jawa/list_things (7.3 s): batch them
-[bridge split] WARN 123 calls of jawa/build_batch (1.0 s): batch them
-[bridge split] WARN 96 calls of jawa/mod_settings_fields (0.8 s): batch them
+[bridge split] WARN 123 calls of jawa/build_batch (0.8 s): batch them
+[bridge split] WARN 96 calls of jawa/mod_settings_fields (0.9 s): batch them
 [bridge split] WARN 88 calls of jawa/clear_ui (0.9 s): batch them
 [bridge split] WARN 87 calls of rimworld/jump_camera_to_cell (0.6 s): batch them
-[bridge split] WARN 87 calls of rimworld/set_camera_zoom (0.6 s): batch them
-[bridge split] WARN 87 calls of rimworld/get_camera_state (1.6 s): batch them
+[bridge split] WARN 87 calls of rimworld/set_camera_zoom (0.8 s): batch them
+[bridge split] WARN 87 calls of rimworld/get_camera_state (1.4 s): batch them
 [bridge split] WARN 86 calls of jawa/take_screenshot (0.6 s): batch them
 [bridge split] WARN 82 calls of jawa/get_defs (1.1 s): batch them
 [bridge split] WARN 72 calls of jawa/get_roof_batch (1.1 s): batch them
-[bridge split] WARN 58 calls of jawa/destroy_batch (0.7 s): batch them
+[bridge split] WARN 58 calls of jawa/destroy_batch (0.8 s): batch them
 save_guard: 518 keepers hashed and backed up in /mnt/d/ClaudeWork/rimmandrake/scratch/save_keepers
 save_guard: command exit 0; changed files: FLOWWORKS_WALK_V020_VISIT1_20261207.rws
 save_guard: VERIFIED - no keeper changed, FLOWWORKS_WALK_V020_VISIT1_20261207.rws is new and well-formed

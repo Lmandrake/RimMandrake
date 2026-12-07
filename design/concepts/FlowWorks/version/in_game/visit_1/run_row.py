@@ -149,6 +149,21 @@ def main(argv):
     if "--extra" in head:   # fields this run adds to the row (repair, mod_fix, held, classed): a JSON file
         with open(head[head.index("--extra") + 1], encoding="utf-8") as f:
             row.update(json.load(f))
+    if os.environ.get("RUN_ROW_CARRY") == "1" and verdict == "PASS":
+        # The re-run of the pass on the tier's new load order (e7a2b7c715d, 01:59 PST, moved Ignition before Baroque Biomes):
+        # a repaired check's planted reading and repair commit stand for the same unchanged check, so its record is carried
+        # to the new counted row, naming the row it came from.
+        prev = None
+        with open(os.path.join(HERE, "rows.jsonl"), encoding="utf-8") as f:
+            for ln in f:
+                if ln.strip():
+                    r = json.loads(ln)
+                    if r.get("test") == tid and ("repair" in r or "mod_fix" in r):
+                        prev = r
+        for k in ("repair", "mod_fix"):
+            if prev and k in prev and k not in row:
+                row[k] = dict(prev[k], carried_from=prev.get("at"),
+                              carried_why="the same check run again unchanged on flowworks_list's new load order")
     rowfile = out_json[:-5] + ".row.json"
     with open(rowfile, "w", encoding="utf-8") as f:
         json.dump(row, f)
