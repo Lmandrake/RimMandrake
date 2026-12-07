@@ -1,0 +1,33 @@
+{
+  "judge_model": "gpt-6.1-sol",
+  "brief": "design/RimMandrake/art_judge_brief.md@b3b99b07d32",
+  "subject": "RM_Soorrak (Flying flip-book, east facing)",
+  "item": "SOORRAK_REPAIR_EAST_TIP_SHEARS_NEAR_LEGS",
+  "verdicts": [
+    {
+      "picture": "4d50ccb042d848e98fb20143539a82668c68008173fe2cb00f70ec66f1332bce",
+      "facing": "east",
+      "frame": 3,
+      "verdict": "KEEP",
+      "notes": "Full-resolution inspection: the lowest wing tip is continuous with a broad membrane and tapers cleanly; no detached-looking terminal stub, broken edge-on specks, or visible flank tear. The head and eye remain registered while both visible wing silhouettes change across frames, consistent with C4, C5 and C5a and the owner's static-body instruction. Body surfaces hidden beneath the wings cannot be inspected directly; the supplied body-identity checks support registration. B: painterly anatomy, no heavy drawn keyline, sibling palette and proportions retained, and clear shapes against sand at play zoom. D: supplied scale panels support legibility and size; the native 1280 canvas exceeds 720 without down-resolution, with contained silhouette and transparent surroundings. E: supplied provenance identifies original kept-static source art; no protected flying keep is displaced. A: no canon entry applies."
+    },
+    {
+      "picture": "08995c92611c0497c3a993397ccb71a9d20deed229046580d81fd98ae17e1c8d",
+      "facing": "east",
+      "frame": "2/4",
+      "verdict": "KEEP",
+      "notes": "Full-resolution inspection: the intermediate wing pose has continuous membranes, intact scalloped trailing edges and clean pointed tips. No visible speck breakup, detached fragment, or body pixels carried away with a wing. Head and eye registration agree with frames 1 and 3; both visible wings change pose, satisfying the observable C4/C5/C5a checks and the owner's static-body instruction. Hidden anatomy cannot be inspected through the membranes; supplied body-identity checks support it. B: painterly finish, natural edge shading, sibling style and palette, and readable play-scale shapes. D: generous native 1280 canvas, supplied true-scale/play-scale evidence, contained silhouette and transparent surroundings pass. E: original-source provenance and owner notes are satisfied; no protected flying keep is displaced. A: no canon entry applies."
+    },
+    {
+      "picture": "ec389e58d4720633cdf5dd93c22da3e307c5eef4be41b08cddf61d591db03905",
+      "facing": "east",
+      "frame": 1,
+      "verdict": "KEEP",
+      "notes": "Full-resolution inspection: the highest upper-wing pose and more extended lower-wing silhouette retain continuous membranes and connected, tapered tips. No visible detached stub, edge-on specks, or missing exposed body art. The head and eye hold position across the set while both visible wings move, consistent with C4/C5/C5a and the owner's instruction. Anatomy occluded by wings cannot be inspected directly; supplied body-identity checks support registration. B: painterly anatomy, no heavy keyline, matching sibling palette and proportions, and clear light-wing/dark-body shapes at play zoom. D: supplied scale panels, native 1280 canvas without down-resolution, internal margins and transparent surroundings pass. E: original kept-static derivation satisfies provenance and owner notes; no protected flying keep is displaced. A: no canon entry applies."
+    }
+  ],
+  "comparison_with_live": "Candidate frame 3 (4d50ccb042d8) resolves the visible live-frame-3 (1275c4d9661f) tip defect: the live lowest tip narrows into a stretched sliver with a short dark terminal stub, while the candidate maintains a continuous membrane taper ending in a clean point. The adjacent trailing-edge scallops are also continuous. The exposed flank, legs, head, palette and species identity remain consistent. At 32 px/cell the repaired tip reads as part of the wing. The supplied native-resolution provenance resolves the previous D2 canvas-size refusal.",
+  "proposals": [],
+  "judge_receipt": "consult-20261206-210840-493944-53f656",
+  "candidate_config": "src/RimMandrake/Utils/art/flyer_cutout_sets/candidates/Soorrak.json"
+}

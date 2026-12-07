@@ -2,7 +2,7 @@
  "set": "Soorrak",
  "folder": "src/RimMandrake/Stillsand/Textures/Things/Pawn/Animal/RM_Soorrak",
  "prefix": "RM_Soorrak_Flying_",
- "note": "FLYER_TIER_TWO_REBUILD_KEPT_NEW_WINGS. Masters are his kept 1024 px static RM_Soorrak_<facing>.png halved to 512 and padded 64 px to 640 (seed dir, build --src), made opaque at alpha >= 250 (resampled body). 4 frames, ping-pong. East: the wing beats one way (down over the body), so no unpainted edge is ever revealed.",
+ "note": "SOORRAK_REPAIR_EAST_TIP_SHEARS_NEAR_LEGS: east re-baked directly from the owner's kept 1024 px static RM_Soorrak_east.png padded 128 px each side to 1280x1280 (no down-resolution, >= 720 px D2 target, exact 1.25x flyingAnimationDrawSize framing), with falloff_exclude below the neck/shoulder protect zone (y >= 630) so the legs, tail stub and lower body stay byte-identical in the plate without entering the falloff distance map and shearing the lowest wing tip into a hook; underside wing polygon refined along the painted lower wing rim; east poses 0/5/10/5 deg at falloff 240. FLYER_TIER_TWO_REBUILD_KEPT_NEW_WINGS. Masters are his kept 1024 px static RM_Soorrak_<facing>.png halved to 512 and padded 64 px to 640 (seed dir, build --src), made opaque at alpha >= 250 (resampled body). 4 frames, ping-pong. East: the wing beats one way (down over the body), so no unpainted edge is ever revealed.",
  "facings": {
   "north": {
    "order": "under",
@@ -368,36 +368,36 @@
    "protect": [
     [
      [
-      436,
-      164
+      872,
+      328
      ],
      [
-      576,
-      164
+      1152,
+      328
      ],
      [
-      576,
-      314
+      1152,
+      628
      ],
      [
-      450,
-      314
+      900,
+      628
      ],
      [
-      448,
-      308
+      896,
+      616
      ],
      [
-      444,
-      280
+      888,
+      560
      ],
      [
-      439,
-      240
+      878,
+      480
      ],
      [
-      437,
-      200
+      874,
+      400
      ]
     ]
    ],
@@ -405,61 +405,101 @@
     {
      "poly": [
       [
-       64,
-       64
+       128,
+       128
       ],
       [
-       454,
-       64
+       908,
+       128
       ],
       [
-       436,
-       164
+       872,
+       328
       ],
       [
-       437,
-       200
+       874,
+       400
       ],
       [
-       439,
-       240
+       878,
+       480
       ],
       [
-       444,
-       280
+       888,
+       560
+      ],
+      [
+       892,
+       600
+      ],
+      [
+       880,
+       608
+      ],
+      [
+       848,
+       638
+      ],
+      [
+       816,
+       666
+      ],
+      [
+       784,
+       692
+      ],
+      [
+       752,
+       716
+      ],
+      [
+       720,
+       736
+      ],
+      [
+       688,
+       750
+      ],
+      [
+       640,
+       772
+      ],
+      [
+       592,
+       794
+      ],
+      [
+       544,
+       816
+      ],
+      [
+       496,
+       838
       ],
       [
        448,
-       308
+       860
       ],
       [
-       398,
-       332
+       400,
+       880
       ],
       [
-       300,
-       387
+       384,
+       892
       ],
       [
-       214,
-       430
+       384,
+       1152
       ],
       [
-       194,
-       464
-      ],
-      [
-       194,
-       576
-      ],
-      [
-       64,
-       576
+       128,
+       1152
       ]
      ],
      "hinge": [
-      426,
-      254
+      852,
+      508
      ],
      "sign": 1,
      "poses": [
@@ -468,22 +508,48 @@
        1.0
       ],
       [
-       7,
+       5,
        1.0
       ],
       [
-       14,
+       10,
        1.0
       ],
       [
-       7,
+       5,
        1.0
       ]
      ]
     }
    ],
-   "falloff": 120,
-   "master": 1
+   "falloff": 240,
+   "master": 1,
+   "source": {
+    "path": "src/RimMandrake/Stillsand/Textures/Things/Pawn/Animal/RM_Soorrak/RM_Soorrak_east.png",
+    "rev": null,
+    "pad": 128,
+    "opaque_from": 250
+   },
+   "falloff_exclude": [
+    [
+     [
+      0,
+      630
+     ],
+     [
+      1280,
+      630
+     ],
+     [
+      1280,
+      1280
+     ],
+     [
+      0,
+      1280
+     ]
+    ]
+   ]
   }
  }
 }
