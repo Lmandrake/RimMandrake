@@ -1,10 +1,10 @@
 {
  "_view": {
-  "body_sha256": "e92353c3cdb799d94aa040129a7d0196dad15989f0a7417cbf28e4b5349ee291",
+  "body_sha256": "cb0284598469a7a1580c4985f6cbde201a86c7909f365d3745ea04a480e1d218",
   "reducer": 1,
   "shards": {
    "BACKFILL": 905362,
-   "DISPATCH": 111179,
+   "DISPATCH": 111825,
    "HOLDER.run-1794816885": 928,
    "HOLDER.run-1794848129": 1121,
    "HOLDER.run-1794861652": 2822,
@@ -1912,7 +1912,7 @@
     "ts": "2026-11-16T07:16:23Z"
    }
   },
-  "events": 2188,
+  "events": 2190,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -8158,10 +8158,10 @@
    }
   },
   "lease": {
-   "last": "2026-12-07T16:43:34Z",
-   "lease": "run-1796630038",
+   "last": "2026-12-07T16:55:53Z",
+   "lease": "run-1796662380",
    "released": false,
-   "token": 73
+   "token": 74
   },
   "notes": [
    {
