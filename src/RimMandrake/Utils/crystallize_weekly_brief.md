@@ -22,6 +22,9 @@ The jobs, in this order:
    lines that a later ruling or measurement made false. Fix each false line on sight, with what disproves it. Land
    only what the skill's table lands without asking. Put each other change on his sheet in the report, as before and
    after. A role or skill that the evidence does not touch gets no edit: list it as "no evidence since the last pass".
+   Run `python3 src/RimMandrake/Utils/section_pointers.py --list` first. Each line is a `§` pointer that names no
+   heading. Read each line before you act: the count is a heuristic. Repoint each dead pointer to the heading that
+   holds its text now, and write the count before and after in the report.
 3. The lessons inbox and the handoffs. Merge the lessons as `references/other-inputs.md` of the skill says. Cull
    handoffs only through the handoff tool, after their citations are repointed and their lessons filed.
 4. One file pass. Run the skill's `scripts/due.py --scope` on this repo and take the first file that it lists. Do the
@@ -54,13 +57,14 @@ Never a `git worktree`: worktrees are off in this repo (`design/RimMandrake/GIT_
 `.claude/hooks/block_worktrees.py` refuses `git worktree add`, so the skill's worktree step reads as this clone here.
 Say in the report which runs edited the file during the pass.
 
-Known faults of the skill (`~/dev/Lodestar/docs/crystallize/2026-11-27-audit/crystallize-evaluation.md`):
+Known faults of the skill (Lodestar deleted `docs/crystallize/` in `01739915`; read the evaluation with
+`git -C ~/dev/Lodestar show 01739915^:docs/crystallize/2026-11-27-audit/crystallize-evaluation.md`):
 - Never write an answer that he did not give. A sheet row that the Conductor decides is the Conductor's act, recorded
   as such; it is never "his answer: yes". When `ledger.py settle --landing` exits 1 only on rows that nobody asked
   him, report the exit and those rows; do not fill in answers to make it pass.
 - When `ledger.py plant` cannot plant in a small file, the inspector is unproved: say UNMEASURED for that check.
-- The briefs of the run that worked on the global file are `PREP-BRIEF.md`, `REVIEW-BRIEF.md`, `LAND-BRIEF.md` and
-  `INSPECT-BRIEF.md` in `~/dev/Lodestar/docs/crystallize/`. Read them before job 4.
+- The briefs of a ledger pass are the PREP, REVIEW, LAND and INSPECT sections of the skill's `references/briefs.md`.
+  Read them before job 4.
 - The user-level rules keep a short loaded core in `~/dev/Lodestar/claude/global/` and their full text in
   `~/dev/Lodestar/claude/rules/<name>.md`. A line here that only restates a user-level rule is a repeat: put the
   repeat on his sheet as a pointer to the rule doc's path, and keep only what is particular to RimMandrake.

@@ -432,7 +432,7 @@ gradient. That's too easy. This is a creative project."*
 **The effort and model ladder** (the user, by card 2026-11-25, "Effort up, then model up"; page
 `design/specs/2026-11-25-effort-ladder/boundary.md`). A Work Bundle, a Rescue and a Test Pilot never start under high
 effort. A Fable builder run on other work starts at low, invokes the skill `effort-high` for a hard part and
-`effort-low` after it (the user, 2026-12-03; `src/RimMandrake/rimflow/roles/conductor.md` §Effort).
+`effort-low` after it (the user, 2026-12-03; `infrastructure/agents/CONDUCTOR.md` §Effort).
 - A run that ends stuck at high is resumed in the same session at xhigh. Then you hold your whole context: go straight
   to the method above, and write a progress record of your theories and readings before you end.
 - A run that ends stuck at xhigh is started fresh on the next model at high, from that record: Sonnet to Opus, Opus to
