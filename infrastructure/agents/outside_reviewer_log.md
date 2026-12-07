@@ -4367,3 +4367,19 @@ Outcome: CLEAN
 - what: Read all four files whole against their pages and code. `selftest_owner_one_view.py` passed (`ALL PASS (22)`), covering 21 of 21 promises in `owner-one-view/boundary.md`. `rm-maturation-page.service` and `.timer` match `tick-page-own-unit/boundary.md` and the 15 min fallback cadence. `selftest_tick_page_own_unit.py` passed (`0 of 9 checks failed`, 3 of 3 promises). Marked all four files clean at `e0c039db027`.
 - landed: main (with this log entry and clean records)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE one-decider, check-runner (8 files)   Mon Dec  7 14:19:45 PST 2026
+- files: src/RimMandrake/rimflow/decider_check_runner.py, design/specs/2026-12-07-one-decider/boundary.md, design/specs/2026-12-07-one-decider/check-runner/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-07-one-decider.boundary.md.json, src/RimMandrake/Utils/boundary_pages.d/2026-12-07-one-decider.check-runner.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/pipeline_files/rimflow.decider_check_runner.py.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_decider_check_runner.py.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_decider_contracts.py.json
+- result: PROBLEM
+- what: Read all eight files whole against `decider_contracts.py`, `selftest_decider_contracts.py`, and `selftest_decider_check_runner.py`. Found a Reason-1 defect in `decider_check_runner.py` (`missing-contract-triggers-first-read-not-recursion`). Calling `decider_check_runner.py classify` (`classify_pre_work`) on a first-read contract (`is_first_read=True`) with top-level fields present and an unresolved outcome returned `NEEDS_FIRST_READ` and `offer_first_read`. Added a regression check in `selftest_decider_check_runner.py`, saw it fail, and routed unresolved first-read outcomes to `UNRESOLVED_INTENT` (`route_to_acceptance_owner`) in `ca2b05419282`. Verified `selftest_decider_check_runner.py` (`ALL PASS`, 12 of 12), `selftest_decider_contracts.py` (`0 failed`, 13 of 13, 5 mutants), `selftest_shared_lists.py`, and `tests_name_their_part.py check` (0 refused) all pass. Flagged `decider_check_runner.py` and marked the remaining seven files and `selftest_decider_check_runner.py` clean at `ca2b0541928`.
+- landed: main ca2b05419282 (fix and test) + this log, clean records, and flag
+- machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE codebase-now, builder, judge calibration, mod_owner_hold (5 files)   Mon Dec  7 14:20:22 PST 2026
+- files: design/specs/2026-11-19-codebase-now/boundary.md, src/RimMandrake/rimflow/roles/builder.md, infrastructure/state/judge_calibration/art_judge_brief.json, infrastructure/state/judge_calibration/rm_judge_stop.json, src/RimMandrake/rimflow/mod_owner_hold.py
+- result: CLEAN (4 files); SKIPPED (mod_owner_hold.py already flagged upstream)
+- what: Read all five files whole against their pages and tests. `selftest_codebase_now.py` passed (16 of 16, 15 of 15 promises). `selftest_offline_model_rule.py` and `selftest_fresh_judge_beside_game.py` both passed on `builder.md`. `art_judge_brief.json` (17 of 17) and `rm_judge_stop.json` (5 of 5) are both CALIBRATED, and `selftest_calibration_rows_current.py` and `selftest_judge_authority.py` passed. `mod_owner_hold.py` was flagged upstream (`2026-12-07T22:12:16Z`) before mark-clean, so it was skipped. Marked the other four files clean at `ca2b0541928`. `gemini_scan_census.py` reads `RESULT: 15 left of 2278 matched`.
+- landed: main (with this log entry, clean records, and Batch 2 flag)
+- machine: nothing
