@@ -521,7 +521,8 @@ def codex_ordered(text):
     for line in (text or "").splitlines():
         line = re.sub(r"[*`_]", "", line)
         if re.search(r"^\s*(?:[-#]+\s*)?(?:owner(?:'s)?\s+)?(?:order|provider)\s*:\s*(?:Codex\b|" + direct + ")",
-                     line, re.I) or re.search(r"^\s*(?:[-#]+\s*)?(?:" + direct + r")|^\s*Codex[- ]only\b", line, re.I):
+                     line, re.I) or re.search(r"^\s*(?:[-#]+\s*)?(?:please\s+)?(?:" + direct + r")|^\s*Codex[- ]only\b",
+                                              line, re.I):
             return True
     return False
 

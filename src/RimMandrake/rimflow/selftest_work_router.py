@@ -188,6 +188,8 @@ def t_codex_orders_never_fall_back_to_claude():
     check.assertTrue(R.codex_ordered("Order: Run this in Codex."))
     check.assertTrue(R.codex_ordered("**Owner's order:** Codex only."))
     check.assertFalse(R.codex_ordered("This Claude run reviews work written by Codex."))
+    check.assertTrue(R.codex_ordered("Please use Codex only for this ticket."))
+    check.assertFalse(R.codex_ordered("Please do not use Codex for this ticket."))
     ordered = {"item": "ORDERED", "codex_only": True}
     row, = R.plan(snapshot(stale=True, offers=[ordered]))
     check.assertIsNone(row["provider"])
