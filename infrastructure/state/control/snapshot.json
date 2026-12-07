@@ -12,19 +12,8 @@
   "GimmeSomeSlack",
   "Pyrelands"
  ],
- "all_switches": [
-  {
-   "act": "ct_000798",
-   "at_pacific": "2026-12-07 12:56:25 PM PST",
-   "date": "2026-12-07",
-   "layer": "control",
-   "said": "No, I'd like it closed sooner so we can get to work on much more than waiting for just these items. This is wasting our time. I don't want to throw away their work, but NO, no more items!",
-   "scope": "all",
-   "until": null,
-   "why": "No new start of any kind until after the Archmagi reboot of 2026-12-07; live runs finish. Undo after the reboot: ./pipe on all"
-  }
- ],
- "last_act_at": 1796678324.1638618,
+ "all_switches": [],
+ "last_act_at": 1796679577.5757258,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000664",
@@ -192,10 +181,10 @@
    "store": true
   }
  },
- "rev": 803,
+ "rev": 804,
  "schema": 1,
- "sent_at": 1796678513.9268208,
- "sent_at_utc": "2026-12-07T21:21:53Z",
+ "sent_at": 1796679691.9323034,
+ "sent_at_utc": "2026-12-07T21:41:31Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -682,16 +671,6 @@
   "ticket_lane.codex_lane.max_live_reviews": 6,
   "ticket_lane.codex_lane.max_voids_per_item": 2,
   "ticket_lane.enabled": true,
-  "ticket_lane.game_work_pause.advancing_mods": [
-   "Ignition",
-   "Graffiti",
-   "FlowWorks",
-   "WreckedMachines",
-   "DirectSun",
-   "ColdStorage",
-   "MachineLooks",
-   "UtilityCreatures"
-  ],
   "ticket_lane.game_work_pause.on": true,
   "ticket_lane.game_work_pause.reason": "His order of 9:40 AM PST 2026-12-07: pause game content dev again fully once current items finish naturally; the pipeline is repaired first. Ends on his word.",
   "ticket_lane.game_work_pause.since": "2026-12-07T09:40:31-08:00",
@@ -739,16 +718,6 @@
  },
  "source_host": "Archmagi",
  "switches": [
-  {
-   "act": "ct_000798",
-   "at_pacific": "2026-12-07 12:56:25 PM PST",
-   "date": "2026-12-07",
-   "layer": "control",
-   "said": "No, I'd like it closed sooner so we can get to work on much more than waiting for just these items. This is wasting our time. I don't want to throw away their work, but NO, no more items!",
-   "scope": "all",
-   "until": null,
-   "why": "No new start of any kind until after the Archmagi reboot of 2026-12-07; live runs finish. Undo after the reboot: ./pipe on all"
-  },
   {
    "act": "ct_000769",
    "at_pacific": "2026-12-07 02:35:02 AM PST",
