@@ -28,10 +28,13 @@ RIMMANDRAKE_LAUNCH_GAME_BEHIND_HIS_WINDOWS_IT_STEALS_FOCUS. Offline, no Windows.
                        Start-Process start and a dropped front reason go red.
   the_guard_is_off_while_held_and_back_at_the_release, a_guard_started_on_a_held_game_starts_off,
   the_hold_readings_never_turn_unknown_into_an_answer, the_hold_hooks_fire_at_the_release,
-  a_walk_is_not_ready_while_the_guard_is_on:
+  a_walk_is_not_ready_while_the_guard_is_on,
+  lifting_his_windows_never_sets_topmost, a_launch_under_a_hold_leaves_every_guard_off:
                        the hold protocol (a hold file beside each guard log, the C# CheckHold, pause and resume, the
-                       hooks in control.switch / driver_lock.release, and walk_stage.guard_off), each with planted
-                       faults both ways: a guard left on during a hold, a guard not resumed after the release.
+                       hooks in control.switch / driver_lock.release and acquire, and walk_stage.guard_off), plus that
+                       Sink never passes a WS_EX_TOPMOST window as hWndInsertAfter (which pinned CONDUCTOR topmost on
+                       2026-12-06) and that launching under a hold starts no guard for a held game, starts paused when
+                       any local game is held, and pauses every live guard, each with planted faults.
 Each check above is part of a promise test of the same name on design/specs/2026-11-27-launch-behind/boundary.md.
 Exit 0 all pass, 1 a check failed.
 """
@@ -744,13 +747,14 @@ def _hooks_bad(switch_name="switch", release_name="release"):
         if not ok:
             bad.append("%s: %s" % (label, got))
 
-    real_resume, real_sw, real_gr = L.resume, control._switch, control._guard_resume
+    real_resume, real_pause, real_sw, real_gr = L.resume, L.pause, control._switch, control._guard_resume
     real_gol = game_lock.game_of_lock
     sw, rel = getattr(control, switch_name), getattr(driver_lock, release_name)
     tmp = tempfile.mkdtemp(prefix="lb_dl_")
     lock = os.path.join(tmp, "driver.lock")
     try:
         L.resume = lambda g, **k: calls.append(g) or {"resumed": True, "line": "guard ON again for %s" % g}
+        L.pause = lambda g, **k: {"off": True, "unknown": False, "line": "guard OFF for %s" % g}
         control._switch = lambda *a, **k: {"act": None, "replayed": False, "had": True, "still": [], "cancelled": []}
         # control.switch: `pipe on game:b` on the real store (p None) resumes; every other switch does not
         for label, args, kw, want in (
@@ -794,7 +798,7 @@ def _hooks_bad(switch_name="switch", release_name="release"):
         r = rel(lock, "OWNER", me)
         case("driver_lock: a failing guard does not fail the release", r["ok"] and "COULD NOT RESUME" in str(r.get("guard")), r)
     finally:
-        L.resume, control._switch, control._guard_resume = real_resume, real_sw, real_gr
+        L.resume, L.pause, control._switch, control._guard_resume = real_resume, real_pause, real_sw, real_gr
         game_lock.game_of_lock = real_gol
         shutil.rmtree(tmp, ignore_errors=True)
     return n, bad
@@ -875,6 +879,247 @@ def t_a_walk_is_not_ready_while_the_guard_is_on():
         check("walk_planted_red:" + name, bool(red[1]), "%d of %d cases broken: %s" % (len(red[1]), red[0], "; ".join(red[1][:2])))
 
 
+def _sink_topmost_faults(cs):
+    """-> [why] where RmWin.Sink could promote a non-topmost window to WS_EX_TOPMOST (2026-12-06: passing a topmost
+    window such as Shell_TrayWnd from ZOrder() as hWndInsertAfter in SetWindowPos pinned his CONDUCTOR terminal
+    always-on-top)."""
+    bad = []
+    if not re.search(r"GetWindowLong\s*\(\s*IntPtr\s+\w+\s*,\s*int\s+\w+\s*\)", cs):
+        bad.append("no GetWindowLong import to read WS_EX_TOPMOST")
+    if not re.search(r"IsTopmost\s*\(\s*IntPtr\s+\w+\s*\)", cs) or "-20" not in cs or ("0x00000008" not in cs and "0x8" not in cs):
+        bad.append("no IsTopmost(IntPtr) reading GWL_EXSTYLE (-20) & WS_EX_TOPMOST (0x8)")
+    m_sink = re.search(r"static\s+void\s+Sink\s*\([^{]+\{(.*?)\n  \}", cs, re.S)
+    if not m_sink:
+        return bad + ["Sink() not found in CS"]
+    sink = m_sink.group(1)
+    if "gi > 0 ? z[gi - 1] : IntPtr.Zero" in sink:
+        bad.append("Sink uses raw z[gi - 1] without skipping WS_EX_TOPMOST windows")
+    if "LiftAnchor(" not in sink:
+        bad.append("Sink does not choose its insert-after anchor through LiftAnchor")
+    if "IsTopmost(w)" not in sink:
+        bad.append("Sink does not skip or guard IsTopmost(w)")
+    if "new IntPtr(-2)" not in sink:
+        bad.append("Sink has no HWND_NOTOPMOST (-2) guard if a lifted window became topmost")
+    m_la = re.search(r"static\s+IntPtr\s+LiftAnchor\s*\([^{]+\{(.*?)\n  \}", cs, re.S)
+    if not m_la:
+        bad.append("LiftAnchor() helper not found in CS")
+    else:
+        la = m_la.group(1)
+        if "!IsTopmost(" not in la or "IntPtr.Zero" not in la:
+            bad.append("LiftAnchor does not skip topmost windows and fall back to HWND_TOP (IntPtr.Zero)")
+    return bad
+
+
+def t_lifting_his_windows_never_sets_topmost():
+    """RIMMANDRAKE_HUNT_WHAT_PINNED_HIS_TERMINAL_ALWAYS_ON_TOP: Sink must never pass a WS_EX_TOPMOST window as
+    hWndInsertAfter to SetWindowPos (which promotes non-topmost windows into the topmost band). Planted parent line
+    must turn the check red."""
+    bad = _sink_topmost_faults(launch_behind.CS)
+    check("sink_never_sets_topmost", not bad, "; ".join(bad) or "Sink filters WS_EX_TOPMOST via LiftAnchor + IsTopmost + HWND_NOTOPMOST")
+    planted = launch_behind.CS.replace("IntPtr after = LiftAnchor(z, gi);", "IntPtr after = gi > 0 ? z[gi - 1] : IntPtr.Zero;", 1)
+    red = _sink_topmost_faults(planted) if planted != launch_behind.CS else []
+    check("sink_topmost_planted_red", planted != launch_behind.CS and bool(red),
+          "; ".join(red) if red else "the plant did not apply")
+
+
+def _launch_hold_bad(guarded_name="guarded", start_guard_name="start_guard", switch_name="switch", acquire_name="acquire"):
+    """-> (cases read, [readings that break the promise]): launching under a look hold (a held game itself, or the
+    other local game while one is held), plus pipe off / OWNER acquire pausing live guards immediately."""
+    import shutil
+    rim = os.path.join(HERE, "..", "rimflow")
+    if rim not in sys.path:
+        sys.path.insert(0, rim)
+    import control
+    import driver_lock
+    import game_lock
+    L = launch_behind
+    G = getattr(L, guarded_name)
+    SG = getattr(L, start_guard_name)
+    SW = getattr(control, switch_name)
+    ACQ = getattr(driver_lock, acquire_name)
+    bad, n = [], 0
+
+    def case(label, ok, got):
+        nonlocal n
+        n += 1
+        if not ok:
+            bad.append("%s: %s" % (label, got))
+
+    # Case 1: launching a HELD game (`b` held) starts NO new guard AND pauses an already-running live guard
+    w = _World(n=1)
+    seams = ("_storage", "win_path", "_exe", "_spawn_hidden", "start_guard", "pause", "hold_state_of", "_letter", "_local_games")
+    saved = {k: getattr(L, k) for k in seams if hasattr(L, k)}
+    os.environ.pop(L.FRONT_ENV, None)
+    spawned = []
+    fired = []
+    try:
+        L._storage = lambda: w.d
+        L.win_path = lambda p: p
+        L._exe = lambda name: name
+        L._letter = lambda g: str(g).lower()[-1]
+        L._local_games = lambda game=None: ["a", "b"]
+        L.hold_state_of = lambda g, **k: "held" if str(g).lower().endswith("b") else "free"
+        L.start_guard = lambda *a, **k: spawned.append((a, k)) or (True, "guard pid 9999")
+        real_pause = saved["pause"]
+        L.pause = lambda g, **k: real_pause(g, **w.kw())
+        res, note = G(lambda: fired.append("b") or "launched", "L", game="b")
+        case("held game launch starts no new guard and pauses live guard",
+             res == "launched" and fired == ["b"] and not spawned and w.guards[0]["paused"]
+             and w.held(w.guards[0]["stem"]) and "guard OFF" in note,
+             {"spawned": spawned, "live_paused": w.guards[0]["paused"], "note": note})
+    except Exception as e:      # noqa: BLE001
+        case("held game launch starts no new guard and pauses live guard", False, "raised %s: %s" % (type(e).__name__, e))
+    finally:
+        for k, v in saved.items():
+            setattr(L, k, v)
+        w.done()
+
+    # Case 2: launching the OTHER game (`a` free while `b` is held) starts the new guard PAUSED with `b` in its hold
+    # file AND pauses any already-running live guard (2026-12-06: ArchBig launched at 09:48 and 09:57 while ArchSmall
+    # was held under pipe off game:ArchSmall, and both unpaused guards sank ArchSmall).
+    w = _World(n=1)
+    saved = {k: getattr(L, k) for k in seams if hasattr(L, k)}
+    seen = {}
+    try:
+        L._storage = lambda: w.d
+        L.win_path = lambda p: p
+        L._exe = lambda name: name
+        L._letter = lambda g: str(g).lower()[-1]
+        L._local_games = lambda game=None: ["a", "b"]
+        real_pause = saved["pause"]
+        L.pause = lambda g, **k: real_pause(g, **w.kw())
+
+        def spawn_b_held(argv):
+            hold_p = argv[-2]
+            seen["hold_exists"] = os.path.exists(hold_p)
+            seen["hold_games"] = L._read_hold(hold_p) if os.path.exists(hold_p) else None
+            open(argv[-1], "w").close()
+            return 4243
+
+        L._spawn_hidden = spawn_b_held
+        hs = lambda g: "held" if str(g).lower().endswith("b") else "free"
+        ok, note = SG("L", sleep=lambda s: None, clock=lambda: 0.0, game="a", hold_state=hs)
+        case("other game launch while b is held starts paused and pauses live guards",
+             ok and seen.get("hold_exists") is True and seen.get("hold_games") == {"b"}
+             and w.guards[0]["paused"] and "guard OFF" in note and "ArchSmall" in note,
+             {"ok": ok, "seen": seen, "live_paused": w.guards[0]["paused"], "note": note})
+    except Exception as e:      # noqa: BLE001
+        case("other game launch while b is held starts paused and pauses live guards", False, "raised %s: %s" % (type(e).__name__, e))
+    finally:
+        for k, v in saved.items():
+            setattr(L, k, v)
+        w.done()
+
+    # Case 3: unknown hold on launched game is NEVER read as held (starts guard ON and says COULD NOT LOOK)
+    w = _World(n=0)
+    saved = {k: getattr(L, k) for k in seams if hasattr(L, k)}
+    seen = {}
+    try:
+        L._storage = lambda: w.d
+        L.win_path = lambda p: p
+        L._exe = lambda name: name
+        L._letter = lambda g: str(g).lower()[-1]
+        L._local_games = lambda game=None: ["a", "b"]
+        L.hold_state_of = lambda g, **k: "unknown"
+
+        def spawn_u(argv):
+            seen["hold_exists"] = os.path.exists(argv[-2])
+            open(argv[-1], "w").close()
+            return 4244
+
+        L._spawn_hidden = spawn_u
+        L.start_guard = lambda log, **k: SG(log, sleep=lambda s: None, clock=lambda: 0.0, **k)
+        res, note = G(lambda: "launched", "L", game="b")
+        case("unknown hold starts guard ON and says COULD NOT LOOK",
+             res == "launched" and seen.get("hold_exists") is False and "COULD NOT LOOK" in note,
+             {"seen": seen, "note": note})
+    except Exception as e:      # noqa: BLE001
+        case("unknown hold starts guard ON and says COULD NOT LOOK", False, "raised %s: %s" % (type(e).__name__, e))
+    finally:
+        for k, v in saved.items():
+            setattr(L, k, v)
+        w.done()
+
+    # Case 4: `pipe off game:b` and `OWNER` bridge lock acquire pause live guards immediately
+    pcalls = []
+    real_pause, real_resume, real_sw = L.pause, L.resume, control._switch
+    real_gol = game_lock.game_of_lock
+    tmp = tempfile.mkdtemp(prefix="lb_pause_hooks_")
+    lock = os.path.join(tmp, "driver.lock")
+    try:
+        L.pause = lambda g, **k: pcalls.append(g) or {"off": True, "unknown": False, "line": "guard OFF for %s" % g}
+        L.resume = lambda g, **k: {"resumed": True, "line": "guard ON again for %s" % g}
+        control._switch = lambda *a, **k: {"act": None, "replayed": False, "had": True, "still": [], "cancelled": []}
+        for label, args, kw, want in (
+                ("pipe off game:b", ("game:b", True, "his look"), {}, ["b"]),
+                ("pipe on game:b does not pause", ("game:b", False, "done"), {}, []),
+                ("pipe off a mod does not pause", ("mod:X", True, "why"), {}, []),
+                ("pipe off game:b on test store does not pause", ("game:b", True, "why"), {"p": "/nonexistent/test.db"}, [])):
+            del pcalls[:]
+            r = SW(*args, **kw)
+            case("control pause: " + label, pcalls == want and (not want or "OFF" in str((r or {}).get("guard"))), (pcalls, r))
+        L.pause = lambda g, **k: 1 / 0
+        r = SW("game:b", True, "his look")
+        case("control pause: failing guard does not fail pipe off", isinstance(r, dict) and "COULD NOT PAUSE" in str(r.get("guard")), r)
+
+        L.pause = lambda g, **k: pcalls.append(g) or {"off": True, "unknown": False, "line": "guard OFF for %s" % g}
+        game_lock.game_of_lock = lambda path: "b" if path == lock else None
+        me = driver_lock.my_identity()
+        for seat, want in (("OWNER", ["b"]), ("BENCH", [])):
+            del pcalls[:]
+            r = ACQ(lock, seat, "his look", me)
+            if r.get("ok"):
+                driver_lock.release(lock, seat, me)
+            case("driver_lock acquire: %s seat" % seat, r.get("ok") and pcalls == want
+                 and (not want or "OFF" in str(r.get("guard"))), (pcalls, r))
+        L.pause = lambda g, **k: 1 / 0
+        r = ACQ(lock, "OWNER", "his look", me)
+        if r.get("ok"):
+            driver_lock.release(lock, "OWNER", me)
+        case("driver_lock acquire: failing guard does not fail acquire", r.get("ok") and "COULD NOT PAUSE" in str(r.get("guard")), r)
+    except Exception as e:      # noqa: BLE001
+        case("pause hooks on pipe off and OWNER acquire", False, "raised %s: %s" % (type(e).__name__, e))
+    finally:
+        L.pause, L.resume, control._switch = real_pause, real_resume, real_sw
+        game_lock.game_of_lock = real_gol
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    return n, bad
+
+
+def t_a_launch_under_a_hold_leaves_every_guard_off():
+    """RIMMANDRAKE_HUNT_WHAT_PINNED_HIS_TERMINAL_ALWAYS_ON_TOP: a launch of a held game starts no guard and pauses
+    already-running live guards; a launch of the other game while one is held starts paused and pauses live guards;
+    `pipe off game:<g>` and an OWNER lock acquire pause live guards immediately. Planted faults must turn red."""
+    rim = os.path.join(HERE, "..", "rimflow")
+    if rim not in sys.path:
+        sys.path.insert(0, rim)
+    import control
+    import driver_lock
+    n, bad = _launch_hold_bad()
+    check("launch_under_hold_leaves_guards_off", not bad,
+          "%d of %d cases broken%s" % (len(bad), n, "".join("; " + b for b in bad)))
+    plants = (
+        (launch_behind, "guarded", "_lh_starts_guard_when_held", 'if game and _hold_state(game, hold_state) == "held":', "if False:"),
+        (launch_behind, "guarded", "_lh_no_pause_existing", "p = pause(game)", 'p = {"off": True, "unknown": False, "line": "skipped"}'),
+        (launch_behind, "start_guard", "_lh_only_launched_game", "_held_games(game, hold_state)", "([_letter(game)] if (hold_state or hold_state_of)(game) == 'held' else [], [])"),
+        (control, "switch", "_lh_no_pipe_off_pause", "elif off and scope.startswith", "elif False and scope.startswith"),
+        (driver_lock, "acquire", "_lh_no_owner_acq_pause", 'if res.get("ok") and seat == "OWNER":', "if False:"),
+    )
+    for mod, fn, name, old, new in plants:
+        try:
+            _exec_planted(mod, name, fn, old, new)
+            kw = {fn + "_name": name}
+            red = _launch_hold_bad(**kw)
+        except AssertionError as e:
+            red = (0, [])
+            print("  (plant %s not planted: %s)" % (name, e))
+        finally:
+            mod.__dict__.pop(name, None)
+        check("launch_hold_planted_red:" + name, bool(red[1]), "%d of %d cases broken: %s" % (
+            len(red[1]), red[0], "; ".join(b.split(":")[0] for b in red[1][:3])))
+
+
 def main():
     t_the_guard_watches_a_one_seven_game()
     t_every_start_goes_through_guarded()
@@ -889,6 +1134,8 @@ def main():
     t_a_guard_started_on_a_held_game_starts_off()
     t_the_hold_hooks_fire_at_the_release()
     t_a_walk_is_not_ready_while_the_guard_is_on()
+    t_lifting_his_windows_never_sets_topmost()
+    t_a_launch_under_a_hold_leaves_every_guard_off()
     print("selftest_launch_behind: %s" % ("ALL PASS" if not FAILS else "FAILED: " + ", ".join(FAILS)))
     return 1 if FAILS else 0
 

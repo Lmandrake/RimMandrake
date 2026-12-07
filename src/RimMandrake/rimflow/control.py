@@ -940,6 +940,8 @@ def switch(scope, off, why, layer="control", until=None, said=None, owner_said=N
             SNAP.notify_act(p)
         if not off and scope.startswith("game:") and p is None and not res.get("changed_since_read"):
             res["guard"] = _guard_resume(scope[5:])
+        elif off and scope.startswith("game:") and p is None and not res.get("changed_since_read"):
+            res["guard"] = _guard_pause(scope[5:])
         return res
     finally:
         if scope == "all":      # the containment permit follows the all-switch from every caller, not only `pipe`
@@ -958,6 +960,19 @@ def _guard_resume(game):
         return launch_behind.resume(game)["line"]
     except Exception as e:      # noqa: BLE001
         return "guard: COULD NOT RESUME (%s: %s)" % (type(e).__name__, e)
+
+
+def _guard_pause(game):
+    """`pipe off game:<g>` held a game for his look: pause every live launch guard at once (walk.md: a held game has no
+    background launch guard). Best effort, never raises: a pipe act never fails on the guard. -> the line to show."""
+    try:
+        utils = os.path.join(HERE, "..", "Utils")
+        if utils not in sys.path:
+            sys.path.insert(0, utils)
+        import launch_behind
+        return launch_behind.pause(game)["line"]
+    except Exception as e:      # noqa: BLE001
+        return "guard: COULD NOT PAUSE (%s: %s)" % (type(e).__name__, e)
 
 
 def _switch(scope, off, why, layer, until, said, owner_said, per_ruling, idem, p, now, date, extra, expect_act):
@@ -3686,7 +3701,7 @@ def cmd_switch(o, off):
     r = switch(scope, off, o.why, owner_said=o.owner_said, per_ruling=o.per_ruling, idem=o.idem, extra=extra)
     if r["replayed"]:
         return ["%s: already applied as %s (idempotency key %s): nothing changed" % (shown, r["act"]["id"], o.idem)]
-    glines = [r["guard"]] if r.get("guard") else []      # the launch guard's own line (game scopes, `pipe on`)
+    glines = [r["guard"]] if r.get("guard") else []      # the launch guard's own line (game scopes, `pipe on`/`off`)
     if not off and not r["had"]:
         if r["still"]:
             return ["%s: no `pipe off` switch to lift; still %s" % (shown, r["still"][0][:160])] + glines  # cut-ok: terminal display

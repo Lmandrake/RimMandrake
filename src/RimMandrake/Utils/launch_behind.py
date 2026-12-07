@@ -105,6 +105,7 @@ public static class RmWin {
   [DllImport("user32.dll")] static extern bool UnhookWinEvent(IntPtr h);
   [DllImport("user32.dll")] static extern IntPtr GetAncestor(IntPtr h, uint flags);
   [DllImport("user32.dll")] static extern bool IsHungAppWindow(IntPtr h);
+  [DllImport("user32.dll")] static extern int GetWindowLong(IntPtr h, int idx);
   [DllImport("user32.dll")] static extern int GetMessage(out MSG m, IntPtr h, uint a, uint b);
   [DllImport("user32.dll")] static extern bool PostThreadMessage(uint tid, uint msg, IntPtr w, IntPtr l);
   [DllImport("user32.dll")] static extern bool PeekMessage(out MSG m, IntPtr h, uint a, uint b, uint r);
@@ -149,6 +150,7 @@ public static class RmWin {
   public static string Cls(IntPtr h) { StringBuilder s = new StringBuilder(128); GetClassName(h, s, 128); return s.ToString(); }
   public static uint Pid(IntPtr h) { uint p; GetWindowThreadProcessId(h, out p); return p; }
   public static bool Cloaked(IntPtr h) { int v = 0; try { DwmGetWindowAttribute(h, 14, out v, 4); } catch { } return v != 0; }
+  public static bool IsTopmost(IntPtr h) { return (GetWindowLong(h, -20) & 0x00000008) != 0; }
 
   // A window that a person can see: visible, not minimised, not cloaked, titled, not the desktop.
   public static bool OnScreen(IntPtr h) {
@@ -315,6 +317,17 @@ public static class RmWin {
   }
   static uint _dummy;
 
+  // A non-topmost anchor above `game`, or HWND_TOP (IntPtr.Zero) when every window above it is WS_EX_TOPMOST.
+  // Passing a topmost window (e.g. Shell_TrayWnd or a hidden system/overlay window) as hWndInsertAfter in SetWindowPos
+  // promotes a non-topmost window into the topmost band (sets WS_EX_TOPMOST), which pinned his CONDUCTOR terminal
+  // always-on-top (measured 2026-12-06/07).
+  static IntPtr LiftAnchor(List<IntPtr> z, int gi) {
+    for (int k = gi - 1; k >= 0; k--) {
+      if (!IsTopmost(z[k])) return z[k];
+    }
+    return IntPtr.Zero;    // HWND_TOP: top of the non-topmost band for a non-topmost window
+  }
+
   // Puts a new game window below his windows. The game's own move (HWND_BOTTOM) is asynchronous and waits for the
   // game's thread, which is busy for about 0.65 s after its first window shows (MEASURED 2026-11-27). So each of his
   // windows that sits below the game, top first, is also lifted to just above it: his windows answer at once, and
@@ -324,12 +337,15 @@ public static class RmWin {
     List<IntPtr> z = ZOrder();
     int gi = z.IndexOf(game);
     if (gi < 0) return;
-    IntPtr after = gi > 0 ? z[gi - 1] : IntPtr.Zero;   // HWND_TOP when the game is the top window
+    IntPtr after = LiftAnchor(z, gi);
     int lifted = 0;
     for (int j = gi + 1; j < z.Count; j++) {
       IntPtr w = z[j];
-      if (!startOn.Contains(w.ToInt64()) || !OnScreen(w) || IsHungAppWindow(w)) continue;
-      SetWindowPos(w, after, 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010); after = w; lifted++;
+      if (!startOn.Contains(w.ToInt64()) || !OnScreen(w) || IsHungAppWindow(w) || IsTopmost(w)) continue;
+      SetWindowPos(w, after, 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010);
+      if (IsTopmost(w)) SetWindowPos(w, new IntPtr(-2), 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010);
+      after = IsTopmost(w) ? IntPtr.Zero : w;
+      lifted++;
     }
     G("bottom", "\"how\":\"" + how + "\",\"lifted\":" + lifted + ",\"win\":" + Win(game));
   }
@@ -576,11 +592,46 @@ def start_script(exe, cwd, args, env_set=(), env_remove=(), front=None, show=Non
                show, " + ' ' + ".join(words), q(cwd)))
 
 
+def _local_games(game=None):
+    """-> ordered unique letters of every game on this machine (a guard watches all of them), plus `game` if given."""
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rimflow")
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    import game_names
+    mach = game_names.machine()
+    out = [l for _n, _k, m, l in game_names.GAMES if m == mach]
+    if game:
+        try:
+            g = _letter(game)
+            if g not in out:
+                out.append(g)
+        except Exception:       # noqa: BLE001
+            out.append(str(game))
+    return out
+
+
+def _hold_state(game, hold_state=None):
+    return (hold_state or hold_state_of)(game)
+
+
+def _held_games(game=None, hold_state=None):
+    """-> (held_letters, unknown_letters) across all local games on this machine. Because a guard watches every game's
+    windows (RimWorldWin64, RimWorld, steam, steamwebhelper), a hold on ANY local game must keep every guard off."""
+    held, unknown = [], []
+    for g in _local_games(game):
+        hs = _hold_state(g, hold_state)
+        if hs == "held":
+            held.append(g)
+        elif hs != "free":
+            unknown.append(g)
+    return held, unknown
+
+
 def start_guard(player_log, sleep=time.sleep, clock=time.time, game=None, hold_state=None):
     """Start the guard and wait for its READY -> (ok, text). Never raises: a launch never fails on its guard.
-    A guard that starts on a game that is already held for him (hold_state(game) == "held") starts paused: its hold
-    file is made before it, so it never pushes his window back. A hold that cannot be read leaves the guard ON and
-    says so (never read as "not held, so on" quietly, and never as "held, so off")."""
+    A guard watches every game on this machine, so when any local game is held for him (hold_state == "held"), its hold
+    file is made before it (so it starts paused) and any already-running live guards are paused for those games. A hold
+    that cannot be read leaves the guard ON (unless another local game is held) and says COULD NOT LOOK."""
     try:
         d = scripts()
         stamp = time.strftime("%Y%m%dT%H%M%S") + "_%d" % os.getpid()
@@ -589,12 +640,15 @@ def start_guard(player_log, sleep=time.sleep, clock=time.time, game=None, hold_s
         hold = os.path.join(d, "guard_%s.hold" % stamp)
         held_note = ""
         if game:
-            hs = (hold_state or hold_state_of)(game)
-            if hs == "held":
-                _write_hold(hold, {_letter(game)})
-                held_note = "; guard OFF: %s is held for him, it resumes at the release" % _show(game)
-            elif hs != "free":
-                held_note = "; COULD NOT LOOK at the hold on %s: the guard is ON" % _show(game)
+            held, unknown = _held_games(game, hold_state)
+            if held:
+                for hg in held:
+                    pause(hg, d=d)
+                _write_hold(hold, set(held))
+                held_note = "; guard OFF: %s is held for him, it resumes at the release" % ", ".join(_show(g) for g in held)
+            if unknown:
+                held_note += "; COULD NOT LOOK at the hold on %s: the guard is %s" % (
+                    ", ".join(_show(g) for g in unknown), "OFF for %s" % ", ".join(_show(g) for g in held) if held else "ON")
         pid = _spawn_hidden(ps_argv("guard", win_path(log), win_path(player_log) if player_log else "", DONE_MARKER,
                                     GRACE_S, NO_GAME_S, BOUND_S, ",".join(WATCH), win_path(hold), win_path(ready)))
         if pid is None:
@@ -861,15 +915,20 @@ def front_reason(front=None):
     return (front or os.environ.get(FRONT_ENV, "") or "").strip()
 
 
-def guarded(fire, player_log=None, front=None, game=None):
+def guarded(fire, player_log=None, front=None, game=None, hold_state=None):
     """THE shared function: every start of a game calls this with the start as `fire` -> (fire()'s result, note).
 
     With no front reason, the guard is up before fire() runs, so the game's first window already meets it. With
-    front="<reason>" (or RM_LAUNCH_FRONT), no guard starts and the note names the reason."""
+    front="<reason>" (or RM_LAUNCH_FRONT), no guard starts and the note names the reason. When `game` itself is held
+    for his look (`pipe off game:<g>` or his OWNER hold), no new guard starts and every already-running live guard is
+    paused for `game` (walk.md: a held game has no background launch guard)."""
     why = front_reason(front)
     if why:
         return fire(), "in front on purpose: %s" % why
-    ok, note = start_guard(player_log, game=game)
+    if game and _hold_state(game, hold_state) == "held":
+        p = pause(game)
+        return fire(), "guard OFF: %s is held for him (%s)" % (_show(game), p["line"])
+    ok, note = start_guard(player_log, game=game, hold_state=hold_state)
     return fire(), ("behind his windows, %s" % note) if ok else note
 
 

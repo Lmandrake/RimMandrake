@@ -2,8 +2,8 @@
 
 Code: `src/RimMandrake/Utils/launch_behind.py` (all of it); `src/RimMandrake/Utils/game_instance.py` (`fire_a`,
 `_fire_a`, `_launch_a`, `launch`, `_launch_named`, and `--front` in `main`); `src/RimMandrake/Utils/walk_stage.py` (`guard_off` and the READY line);
-`src/RimMandrake/rimflow/control.py` (`_guard_resume`, and the guard line of `switch`);
-`src/RimMandrake/rimflow/driver_lock.py` (`_owner_released`, and `release`); `src/RimMandrake/rimflow/game_lock.py`
+`src/RimMandrake/rimflow/control.py` (`_guard_resume`, `_guard_pause`, and the guard lines of `switch`);
+`src/RimMandrake/rimflow/driver_lock.py` (`_owner_acquired`, `_owner_released`, `acquire`, and `release`); `src/RimMandrake/rimflow/game_lock.py`
 (`game_of_lock`).
 Item: `RIMMANDRAKE_LAUNCH_GAME_BEHIND_HIS_WINDOWS_IT_STEALS_FOCUS`, written 2026-11-27. The owner, that night: "When you
 launch Rimworld for testing, can you launch it not as the most foreground window? It's very distracting to have it steal
@@ -79,14 +79,22 @@ promise on planted faults and fails unless each fault turns it red. The live beh
   hold) its guard is paused: it undoes no steal and sinks no new window, and it logs one `pause` line as the
   acknowledgement. At `pipe on game:<name>` or the release of his OWNER hold, when the game still runs and no other hold
   keeps it, the guard resumes and logs a `resume` line. A guard that has ended or is gone is not resumed.
-- **a-guard-started-on-a-held-game-starts-off.** `start_guard` and `guarded` with a held game write the hold file before
-  the spawn, so the guard starts paused and does not push his window back; the note says so.
+- **a-guard-started-on-a-held-game-starts-off.** `start_guard` checks all local games on this machine (a guard watches
+  every game's windows), writes the hold file before the spawn when any local game is held, and pauses any
+  already-running live guards, so the guard starts paused and does not push his window back; the note says so.
 - **the-hold-readings-never-turn-unknown-into-an-answer.** A hold, a guard or a process that could not be read is
   `unknown`, never `free`, `paused` or `gone`: no resume, no READY, and the note says `COULD NOT LOOK`.
 - **the-hold-hooks-fire-at-the-release.** `control.switch` on `pipe on game:<name>` and `driver_lock.release` of an OWNER
   lock call the resume, print its line, and break no release when the resume fails.
 - **a-walk-is-not-ready-while-the-guard-is-on.** `walk_stage` pauses or ends the guard of its game before READY; READY
   names the guard's state, and a guard that is `running`, `pausing` or `unknown` makes the walk NOT READY (a Stop).
+- **lifting-his-windows-never-sets-topmost.** `RmWin.Sink` skips `WS_EX_TOPMOST` windows when choosing `hWndInsertAfter`
+  (`LiftAnchor`, falling back to `HWND_TOP`), skips already-topmost windows when lifting, and clears accidental topmost
+  with `HWND_NOTOPMOST`, so lifting his windows never pins his terminal or any other window always-on-top.
+- **a-launch-under-a-hold-leaves-every-guard-off.** `guarded` for a game that is held for his look starts no new guard
+  and pauses every already-running live guard; launching the other local game while one is held starts its guard paused
+  and pauses live guards; `pipe off game:<name>` (`control.switch`) and an OWNER lock acquire (`driver_lock.acquire`)
+  pause live guards immediately without failing the act when a guard errors.
 
 ## LIVE (tested by `focus_probe.py run --game <game>`, not by the selftest)
 

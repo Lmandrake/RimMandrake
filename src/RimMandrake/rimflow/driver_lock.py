@@ -468,7 +468,12 @@ def acquire(path, seat, purpose, identity, force=None, spare_owner=False, owner_
             return verdict
         try:
             with _fence(path):
-                return _acquire(path, seat, purpose, identity, force, spare_owner, owner_heartbeat, judge)
+                res = _acquire(path, seat, purpose, identity, force, spare_owner, owner_heartbeat, judge)
+            if res.get("ok") and seat == "OWNER":
+                gline = _owner_acquired(path)
+                if gline is not None:
+                    res["guard"] = gline
+            return res
         except _Moved:
             continue
         except FenceBusy as e:
@@ -603,6 +608,24 @@ def release(path, seat, identity, force=None, spare_owner=False, owner_heartbeat
     if res.get("ok") and cur is not None and cur.get("seat") == "OWNER":
         res["guard"] = _owner_released(path)
     return res
+
+
+def _owner_acquired(path):
+    """His OWNER hold on a game is taken: pause every live launch guard for that game (walk.md: a held game has no
+    background launch guard). Best effort and never raises: an acquire never fails on the guard. -> the line to show,
+    or None when the lock is no game's."""
+    try:
+        import game_lock
+        g = game_lock.game_of_lock(path)
+        if g is None:
+            return None
+        utils = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils")
+        if utils not in sys.path:
+            sys.path.insert(0, utils)
+        import launch_behind
+        return launch_behind.pause(g)["line"]
+    except Exception as e:      # noqa: BLE001
+        return "guard: COULD NOT PAUSE (%s: %s)" % (type(e).__name__, e)
 
 
 def _owner_released(path):
