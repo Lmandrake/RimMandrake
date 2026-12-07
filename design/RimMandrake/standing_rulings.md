@@ -1511,14 +1511,7 @@ Ledger: RIMMANDRAKE_MOVE_ALL_CODEX_WORK_TO_WSL_ONE_DISPATCH_DOOR_ONE_LOGIN
 Ledger: RIMMANDRAKE_FEED_CODEX_GROUPED_TICKETS_HE_SAID_LAUNCH_IT, RIMMANDRAKE_DESIGN_ACCOUNT_PLAN_ONE_FILE_COMMANDED_IN_ONE_LINE
 ## Codex agents run with full machine access
 
-*"Please grant that authority to all agents immediately."* The user gave this order when Codex ran on Windows and Codex's
-sandbox could not reach WSL.
-
-- Every agent environment now carries `CODEX_SANDBOX=danger-full-access`
-  (`~/.config/environment.d/50-codex-sandbox.conf`, `~/.zshenv`, `~/.profile`; the runner is
-  `src/RimMandrake/Utils/agent_runner.py`).
-- That setting changes nothing else. Claude stays the default runner. The existing checks still validate results. The
-  quota gate (`quota_gate` in that runner) still holds, and so does the rule against a fall back to Claude.
+Full text: `src/RimMandrake/rimflow/roles/runner_options.md` §Runner selection.
 ## The test is built with the item; the live tests come last
 
 - The run that builds an item also writes its two tests:

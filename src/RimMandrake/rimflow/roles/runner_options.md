@@ -8,7 +8,10 @@ Set `RIMMANDRAKE_ROOT` to this clone and `WORKFLOWS_ROOT` to MandrakeWorkflows. 
 - The effort comes from `codex_effort` or `CODEX_EFFORT` (default high).
 - `codex_sandbox` / `CODEX_SANDBOX` defaults to workspace-write in code. On Archmagi every agent gets
   `CODEX_SANDBOX=danger-full-access` from the environment (the user, 2026-11-09: *"Please grant that authority to all agents immediately."*).
-  The setting is in `~/.config/environment.d/50-codex-sandbox.conf`, `~/.zshenv` and `~/.profile`.
+  The setting is in `~/.config/environment.d/50-codex-sandbox.conf`, `~/.zshenv` and `~/.profile`; the runner is
+  `src/RimMandrake/Utils/agent_runner.py`. The user gave the order when Codex ran on Windows and Codex's sandbox could
+  not reach WSL. The setting changes nothing else: Claude stays the default runner, the existing checks still validate
+  results, and the quota gate (`quota_gate` in that runner) and the rule against a fall back to Claude still hold.
 - The run goes through the one Codex door (Dispatch `door_agent.py`, loaded by `agent_runner.py`), on the one sign-in.
 - The weekly `ops_watch.c_codex` meter must report MEASURED usage and a MEASURED reset. If the meter cannot be read, or reports >90% used,
   the launch is refused.
