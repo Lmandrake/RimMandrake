@@ -262,22 +262,33 @@ def test_occupancy_excludes_all_non_claude_and_preserves_fail_closed():
        "unreadable live_units still returns None (fails closed)")
 
 
-def test_whole_job_launches_ignore_and_do_not_consume_claude_max_live():
-    """Gemini/Codex whole-job launches are not blocked by Claude max_live and do not steal a Claude slot."""
+def test_whole_job_launches_ignore_full_claude_max_live():
+    """A full Claude cap blocks the Claude build and admits either whole-job provider."""
+    for provider in ("gemini", "codex"):
+        root, db, sd, clog, saved = make_env()
+        try:
+            cfg, world, fx = make_harness(root, max_live=1)
+            cfg["build_provider"] = {"Pyrelands": provider, "default": "claude"}
+            world["live"]["FlowWorks"] = ["rm-detached-bench-flowworks-1"]
+            rd = MD.tick(root, cfg, True, fx=fx, now=CLOCK)
+            decision = rd["mods"]["Pyrelands"]["decision"]
+            sends = [(send["build_mod"], send["provider"]) for send in world["whole_sends"]]
+            ok(decision == "launched" and sends == [("Pyrelands", provider)],
+               "full Claude max_live=1 admits Pyrelands' %s build (%s, sends=%r)"
+               % (provider, decision, sends))
+            decision = rd["mods"]["ExplosiveKnockback"]["decision"]
+            ok(decision == "slots_full",
+               "with %s configured for Pyrelands, ExplosiveKnockback's Claude build still waits (%s)"
+               % (provider, decision))
+        finally:
+            cleanup_env(root, saved)
+
+
+def test_whole_job_launches_do_not_consume_claude_max_live():
+    """Whole jobs leave the Claude slot free and still respect the one-run fence."""
     root, db, sd, clog, saved = make_env()
     try:
-        # Case A: max_live=1 filled by FlowWorks' Claude run; Pyrelands with build_provider=gemini still launches.
-        cfg, world, fx = make_harness(root, mods=("FlowWorks", "Pyrelands", "ExplosiveKnockback"), max_live=1)
-        cfg["build_provider"] = {"Pyrelands": "gemini", "default": "claude"}
-        world["live"]["FlowWorks"] = ["rm-detached-bench-flowworks-1"]
-        rd = MD.tick(root, cfg, True, fx=fx, now=CLOCK)
-        ok(rd["mods"]["Pyrelands"]["decision"] == "launched" and len(world["whole_sends"]) == 1,
-           "full Claude max_live=1 does not block Pyrelands' Gemini Stage 3 build (%s)"
-           % rd["mods"]["Pyrelands"]["decision"])
-        ok(rd["mods"]["ExplosiveKnockback"]["decision"] == "slots_full",
-           "ExplosiveKnockback's Claude build still waits as slots_full at max_live=1 (%s)"
-           % rd["mods"]["ExplosiveKnockback"]["decision"])
-
+        cfg, world, fx = make_harness(root, max_live=1)
         # Case B: max_live=1, 0 live Claude runs; FlowWorks launches Gemini build AND Pyrelands launches Claude build
         # in the SAME tick without FlowWorks' Gemini launch taking Pyrelands' Claude slot.
         cfg2, world2, fx2 = make_harness(root, mods=("FlowWorks", "Pyrelands"), max_live=1)
@@ -367,7 +378,8 @@ def test_slots_line_and_mod_next_busy_count_only_claude():
 def main():
     test_incident_flowworks_visit_plus_codex_lane()
     test_occupancy_excludes_all_non_claude_and_preserves_fail_closed()
-    test_whole_job_launches_ignore_and_do_not_consume_claude_max_live()
+    test_whole_job_launches_ignore_full_claude_max_live()
+    test_whole_job_launches_do_not_consume_claude_max_live()
     test_slots_line_and_mod_next_busy_count_only_claude()
     if FAILS:
         print("\n%d FAILED: %s" % (len(FAILS), "; ".join(FAILS)))
