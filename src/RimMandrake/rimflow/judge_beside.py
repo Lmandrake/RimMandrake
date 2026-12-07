@@ -1646,12 +1646,17 @@ def run_judge_loop(
     prior_bar_refusals=None,
     max_dead_forks=8,
     model="opus",
+    check_ids=(),
 ):
     """Run the judge loop for a version's scope (no count of rounds ends it!).
     Stops on a line item ONLY at:
     - first PASS (done!),
     - stop 1: a fix turns red an earlier fix's test and the fixer classes it a real return (stops BOTH line items),
-    - stop 2: the same fault key (line_item, target_id, fault_class) comes back after a fix claimed to repair it,
+    - stop 2: the same fault key (line_item, target_id, fault_class) comes back after a fix claimed to repair it.
+      In a blind_round look, a key whose target_id is a check id of the test table (`check_ids`) names the check under
+      challenge, not an input: two different holes in one check make the same key, so stop 2 does not read it, and a
+      real return of a repaired hole is read by stop 1 (the earlier fix's test is run again). Ignition 2026-12-07,
+      look rm-card-look-ignition-1-37c47ab3730f: three bars stopped as "returned" on new holes while their fixes held.
     - stop 3: refusals alternate A -> B -> A and the fixes between them changed a file in common (stops BOTH),
     - a finding with no concrete case after one re-ask (recorded as polish; no fix, no new look).
     Standing count of 2026-11-12: at the 3rd refusal of one bar in one version (counted across PASS), the bar's
@@ -1791,7 +1796,8 @@ def run_judge_loop(
                     continue
 
             # Stop 2: the exact same fault key came back after an earlier fix claimed to repair it
-            if fkey in repaired_keys.get(li, set()):
+            names_a_check = kind == "blind_round" and fkey[1] in check_ids
+            if not names_a_check and fkey in repaired_keys.get(li, set()):
                 msg = "%s: fault key %s returned on %s after an earlier fix claimed to repair it" % (mod, fkey, li)
                 passed.discard(li)
                 stopped[li] = msg
@@ -2662,6 +2668,7 @@ def run_card_remediation(root, mod, kind, commit, model, runner, inspect, *,
                 class_red_test_fn=lambda row, _: regressions[row["test_id"]],
                 touched_since_fn=touched, file_holds=holds, line_item_files=files_for,
                 prep_rec=prep, fixer_clone=get_clone, model=model, prior_bar_refusals=prior,
+                check_ids=set(tt_at.get("tests") or ()),
             )
         cause = ("circle" if loop["needs_conductor"] else "loop_reading") if loop["stopped"] else "validated"
         details = {key: loop[key] for key in ("stopped", "needs_conductor", "alarms", "neutral_reads")}

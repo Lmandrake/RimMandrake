@@ -452,6 +452,11 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   When a look refuses with the key (line item, input or scene id, class of the observed result) that an earlier fix
   of the same line item claimed to repair, the loop stops on that line item with one NEEDS CONDUCTOR line; two
   refusals with the same words and different keys stop nothing.
+- **a-check-id-key-is-not-the-same-fault-again.**
+  In a blind_round look, a refusal whose key names a check of the test table (not an input or a scene) names only
+  the check under challenge. Two such refusals of one line item name two holes, so the second stops nothing and the
+  loop repairs it. A real return of a repaired hole goes red on the earlier fix's test (the stop on a broken earlier
+  fix). In a live look, the same key still stops.
 - **two-line-items-that-take-turns-stop-both.**
   When the refusals of a version go A, B, A between two line items and the fixes between them changed a file in
   common, the loop stops on both with one NEEDS CONDUCTOR line; the same record with no file in common stops

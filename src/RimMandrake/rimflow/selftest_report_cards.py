@@ -3213,6 +3213,41 @@ def t_the_same_key_again_stops_its_line_item():
               "(out1_stopped=%s; out2_passed=%s)" % (sorted(out1["stopped"]), out2["passed"]))
 
 
+def t_a_check_id_key_is_not_the_same_fault_again():
+    """Ignition's blind round of 2026-12-07 (look rm-card-look-ignition-1-37c47ab3730f): each judge keyed a refusal by
+    the check it challenged (target_id T_..._OFFLINE, class missing). A second, different hole in the same check made
+    the same key, and stop 2 called it a returned fault on three bars whose first fixes held."""
+    room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
+    clone = tempfile.mkdtemp(prefix="clone_", dir=_TMP)
+
+    def run_with(kind, check_ids):
+        commits = iter(["b" * 40, "c" * 40, "d" * 40])
+
+        def mod_fixer(refusal, launch, judge_session_id, commit):
+            return {"commit": next(commits), "published_from": clone, "changed_files": ["Tests.cs"],
+                    "test_id": "selftest_hole_%s.py" % commit[:1], "red_on_judged": True, "green_on_fix": True}
+
+        def look(packet, mode, commit, round_no, retry_concrete):
+            if round_no <= 2:
+                return {"verdict": "REFUSE", "actor": "judge", "writer": "JUDGE.L%d" % round_no,
+                        "refusals": [_loop_ref("B1", "T_B1_OFFLINE", "missing",
+                                               observed="planted fault HOLE_%d left the check green" % round_no)]}
+            return {"verdict": "PASS", "actor": "judge", "writer": "JUDGE.L3"}
+
+        return JB.run_judge_loop(_TMP, MOD, kind, "a" * 40, ["B1"], room, "roles/code_review.md",
+                                 {"B1": "works"}, look, mod_fixer_fn=mod_fixer, fixer_clone=clone,
+                                 check_ids=check_ids)
+
+    blind = run_with("blind_round", {"T_B1_OFFLINE", "sc_b1"})
+    live = run_with("live_game", {"T_B1_OFFLINE", "sc_b1"})
+    return ok(not blind["stopped"] and blind["passed"] == ["B1"] and not blind["needs_conductor"]
+              and "B1" in live["stopped"] and len(live["needs_conductor"]) == 1,
+              "a-check-id-key-is-not-the-same-fault-again: in a blind round, two refusals keyed by the challenged "
+              "check (two different holes) stop nothing and the next look passes; the same keys in a live look still "
+              "stop (blind_stopped=%s blind_passed=%s; live_stopped=%s)"
+              % (sorted(blind["stopped"]), blind["passed"], sorted(live["stopped"])))
+
+
 def t_two_line_items_that_take_turns_stop_both():
     room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
     clone = tempfile.mkdtemp(prefix="clone_", dir=_TMP)
@@ -4263,6 +4298,7 @@ def main(argv=None):
              t_a_fix_that_breaks_an_earlier_fix_stops_both_line_items,
              t_a_test_classed_wrong_stops_no_line_item,
              t_the_same_key_again_stops_its_line_item,
+             t_a_check_id_key_is_not_the_same_fault_again,
              t_two_line_items_that_take_turns_stop_both,
              t_three_faults_on_one_bar_do_not_stop_the_loop,
              t_the_third_refusal_of_a_bar_brings_the_neutral_fixer_and_the_alarm,
