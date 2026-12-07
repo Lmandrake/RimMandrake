@@ -364,13 +364,21 @@ def wait_fields(r):
     """-> {"waits_on", "next", "who", "act", "tick"} of one mod_next.next_for answer. who: "the owner", "the
     Conductor", "a run" or None, from the tick's class or the block, never from the words; act: the smallest act that
     clears the wait, when the tick named one (RIMMANDRAKE_REWORD_CHART_PAUSE_NAMES_WHO_ACTS_NOT_HOLDING_FOR_USER).
-    tick: {"decision", "busy"} when the wait is the tick's own row (a hold, a switch or a pause of the stores has its
-    own words and the tick's decision says nothing of it), else None (RIMMANDRAKE_NAME_WHAT_EACH_WAITING_MOD_WAITS_FOR_ON_PAGE)."""
+    tick: {"decision", "busy", ...} when the wait or launch is the tick's own row (a hold, a switch or a pause of the
+    stores has its own words and the tick's decision says nothing of it), else None
+    (RIMMANDRAKE_NAME_WHAT_EACH_WAITING_MOD_WAITS_FOR_ON_PAGE; RIMMANDRAKE_RESTORE_FLOWWORKS_AND_IGNITION_CARDS_ON_MATURATION_PAGE)."""
     mr = r["may_run"]
     wait = ("nothing: it may run (%s)" % mr["why"] if mr["result"] == "yes" else "%s: %s" % (mr["result"], mr["why"]))
     t = r.get("tick") or {}
-    tk = ({"decision": t["decision"], "busy": list(t.get("busy") or [])}
-          if t.get("decision") and mr["why"] == t.get("why") and mr["result"] != "yes" else None)
+    if t.get("decision") and mr["why"] == t.get("why"):
+        tk = {"decision": t["decision"], "busy": list(t.get("busy") or [])}
+        for k in ("launch_kind", "unit", "stage"):
+            if t.get(k):
+                tk[k] = t[k]
+    elif t.get("unlisted") and mr["why"] == t.get("why"):
+        tk = {"decision": "unlisted", "busy": []}
+    else:
+        tk = None
     return {"waits_on": wait, "next": r["next"], "who": mr.get("who"), "act": mr.get("act"), "tick": tk}
 
 
@@ -895,16 +903,75 @@ TICK_WAIT = {
     "not_advancing": ("not advancing", "its turn: it is not on the advancing list (the one-mod rule)"),
     "control_off": ("switched off", "its switch, which is off"),
     "owner_hold": ("your hold", "your hold"),
+    "launch": ("tick: starts a run", "the tick starting a run"),
+    "launched": ("tick: started a run", "a run that the tick just started"),
+    "would_launch": ("tick: would launch", "the next tick to launch a run (dry reading)"),
+    "unlisted": ("waits: a hand step", "a hand step: not on the Dispatch tick's list"),
 }
+
+# What the Dispatch tick is doing when its decision is launch, launched or would_launch (maturation_dispatch._launch_kind
+# writes row["launch"]["kind"]): (short badge, plain words). A launch kind not listed here still names itself.
+TICK_LAUNCH = {
+    "certificate rerun": ("tick: cert rerun", "the tick rerunning its offline certificate"),
+    "game copy deploy": ("tick: game deploy", "the tick deploying the mod to a game"),
+    "builder": ("tick: starts builder", "the tick starting a builder run"),
+    "builder on red deciders": ("tick: red-test fix", "the tick starting a builder on red deciders"),
+    "blind_judge": ("tick: blind judge", "the tick starting a blind judge"),
+    "live_driver": ("tick: live driver", "the tick starting an in-game driver"),
+    "steward": ("tick: starts steward", "the tick starting a steward run"),
+    "fixer": ("tick: starts fixer", "the tick starting a fixer run"),
+    "holder": ("tick: starts holder", "the tick starting a holder run"),
+    "pilot": ("tick: starts pilot", "the tick starting a Test Pilot run"),
+    "autolock": ("tick: locks 0.1.0", "the tick locking version 0.1.0"),
+    "autorepin": ("tick: re-pins", "the tick re-pinning the version"),
+    "autounblock": ("tick: lifts block", "the tick lifting a cleared Designer block"),
+    "autogameonly": ("tick: game-only exit", "the tick taking the game-only exit to Stage 6"),
+    "autovisit": ("tick: opens visit", "the tick sending the mod back to Stage 6"),
+    "autodeploy": ("tick: walk deploy", "the tick deploying the walk build"),
+    "autocard": ("tick: closes card", "the tick completing its report card"),
+    "autoexit": ("tick: reads exit", "the tick reading its stage exit"),
+    "autopreflight": ("tick: preflight", "the tick running preflight"),
+    "run": ("tick: starts a run", "the tick starting a run"),
+}
+_STAGE_LAUNCH = {"offline_build": "builder", "blind_challenge": "blind_judge", "in_game": "live_driver"}
+
+
+def _launch_wait(t, w=""):
+    """-> (badge, thing in words) for a launch/launched/would_launch tick row, naming what the tick is doing."""
+    lk = t.get("launch_kind")
+    if lk:
+        base = re.sub(r"\s*\([^)]*whole job\)\s*$", "", str(lk)).strip()
+        if base in TICK_LAUNCH:
+            return TICK_LAUNCH[base]
+        clean = base.replace("_", " ")
+        return "tick: " + clean, "the tick starting %s" % clean
+    unit = str(t.get("unit") or "")
+    low = str(w or "").lower()
+    if unit.startswith("rm-cert-rerun-") or ("certificate" in low and ("--run" in low or "cert-rerun" in low or "stale stamps" in low)):
+        return TICK_LAUNCH["certificate rerun"]
+    if unit.startswith("rm-game-deploy-") or ("game copy" in low and "deploy" in low):
+        return TICK_LAUNCH["game copy deploy"]
+    if unit.startswith("rm-card-look-") or "blind cycle" in low:
+        return TICK_LAUNCH["blind_judge"]
+    if "in-game visit" in low:
+        return TICK_LAUNCH["live_driver"]
+    if t.get("stage") in _STAGE_LAUNCH:
+        return TICK_LAUNCH[_STAGE_LAUNCH[t["stage"]]]
+    return None
 
 
 def tick_wait(m):
-    """-> (badge, thing in words) of a wait that is the tick's own row, from its decision (TICK_WAIT); a decision that the
-    table lacks still names itself. None when the wait is not the tick's row or the tick's decision was not read."""
+    """-> (badge, thing in words) of a wait or launch that is the tick's own row, from its decision (TICK_WAIT /
+    TICK_LAUNCH); a decision or launch kind that the tables lack still names itself. None when the wait is not the
+    tick's row or the tick's decision was not read."""
     t = m.get("tick")
     d = t.get("decision") if isinstance(t, dict) else None
     if not d:
         return None
+    if d in ("launch", "launched", "would_launch"):
+        lw = _launch_wait(t, m.get("waits_on") or "")
+        if lw:
+            return lw
     badge, thing = TICK_WAIT.get(d) or ("waits: " + d.replace("_", " "), "the tick's step %r" % d)
     if d == "slots_full" and t.get("busy"):
         thing += " (busy: %s)" % ", ".join(t["busy"])
@@ -936,7 +1003,7 @@ def wait_reason(m):
     tw = tick_wait(m)       # what the tick's own decision says it waits for (a hold or switch of the stores has no row)
     short = ("your hold" if w.startswith("your hold") else "switched off" if w.startswith("switched off")
              else tw[0] if tw
-             else "waits: owner" if re.search(r"(?i)owner|his answer|card", w) else "waits: tick" if re.search(r"(?i)tick", w)
+             else "waits: owner" if re.search(r"(?i)owner|his answer|card", w)
              else "could not look")
     # who acts comes from the tick's class, not from the words: a pause whose words say "card" is not his
     # (RIMMANDRAKE_REWORD_CHART_PAUSE_NAMES_WHO_ACTS_NOT_HOLDING_FOR_USER); the words decide only where nobody is named
@@ -950,7 +1017,7 @@ def wait_reason(m):
     if short == "could not look":       # no decision and no words name it: say so, with what was not read
         return "waiting", "could not look: the tick's decision for this wait was not read (%s)" % clip(w, 100), short
     if tw and who not in ("the owner", "the Conductor"):      # a Conductor or owner act keeps its own leading words
-        w = "%s; %s" % (tw[1], w)
+        w = "%s; %s" % (tw[1], x.group(1) if x else w)
     return "waiting", "waiting: " + clip(w, 150), short
 
 

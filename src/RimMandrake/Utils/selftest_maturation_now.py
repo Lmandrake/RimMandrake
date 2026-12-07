@@ -28,6 +28,7 @@ that moved between the runs earns one retry. Its fixture regression advances the
 
 import datetime as dt
 import glob
+import html
 import json
 import os
 import re
@@ -131,8 +132,9 @@ def p2_every_versioned_mod(d, page):
 
 def card_of(page, label):
     """The one line of the page that holds this mod's card."""
+    want = 'data-mod="%s"' % html.escape(str(label), quote=True)
     for line in page.splitlines():
-        if 'data-mod="%s"' % label in line:
+        if want in line:
             return line
     return ""
 
@@ -1348,6 +1350,69 @@ def t_phone_renders_fixed_strike_emoji():
 
 
 
+def p22_tick_launch_badges_and_escaped_cards():
+    """RIMMANDRAKE_RESTORE_FLOWWORKS_AND_IGNITION_CARDS_ON_MATURATION_PAGE: a mod whose display name holds '&' has its
+    card HTML-escaped and found by card_of; a tick launch (such as Ignition's certificate rerun) names what the tick is
+    doing and never falls back to the vague badge 'waits: tick'."""
+    import time
+    M = MN()
+    # 1) HTML-escaped display names (FlowWorks: Earth & Water, Ignition: Fire & Air)
+    sample = {"name": "AmpMod", "label": "Amp & Co", "version": "0.1.0", "state": "locked", "scope": "",
+              "versionless": False, "owner_lock": False, "column": "3", "at_door": False, "held": False,
+              "status": "waiting", "status_what": "waiting: test", "waits_on": "waiting: test", "next": "NEXT: x",
+              "stage_text": "Stage 3", "stage_from": "stage record", "designer_step": 5, "designer_step_name": "Lock",
+              "designer_status": "locked", "designer_why": "", "bars_total": 1, "bars_met": 0, "judge_rounds": 0,
+              "tokens": 0, "estimates": 0, "held_statements": 0, "runs": [], "last_move": M.UNM, "last_move_what": "",
+              "disagree": [], "his": [], "questions": "", "table": None, "boxes": {}, "records": [], "unread": [],
+              "files": [], "level": 0}
+    rendered = M.card(sample)
+    check("22 card() HTML-escapes '&' in data-mod", 'data-mod="Amp &amp; Co"' in rendered, rendered[:160])
+    check("22 card_of finds a card whose display name contains '&'",
+          card_of(rendered, "Amp & Co") == rendered and card_of(rendered, "Other & Co") == "",
+          repr(card_of(rendered, "Amp & Co")[:120]))
+    # 2) 'waits: tick' is gone: tick launches name what the tick is doing
+    sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "rimflow"))
+    import mod_next as MNX
+    now = time.time()
+
+    def launch_view(row):
+        reading = {"at": now - 30, "at_pac": "8:00 AM PST", "mods": {"Ignition": row}}
+        srcx = {"holds": lambda: {}, "blocked": lambda spec: None, "pause": lambda n: {},
+                "reading": lambda: (reading, "/fx/reading.json", None), "stage": lambda root, mod: "blind_challenge",
+                "gate": lambda root, mod: {}}
+        r = MNX.next_for("/fx", "Ignition", now=now, gate=False, src=srcx)
+        m = {"name": "Ignition", "column": "4+5", "held": False, "runs": []}
+        m.update(M.wait_fields(r))
+        m["status"], m["status_what"] = M.badge_of(m)
+        return M.status_word(m, short=True), M.status_word(m)
+
+    s_cert, l_cert = launch_view({
+        "decision": "launched", "klass": "launch", "unit": "rm-cert-rerun-ignition-1796659000",
+        "why": "STARTED rm-cert-rerun-ignition-1796659000: certificate Ignition --run, zero tokens",
+        "launch": {"kind": "certificate rerun", "model": "none (zero tokens)", "cap_tokens": 0, "rule": "cert_rerun_decide"},
+    })
+    check("22 launched certificate rerun names cert rerun, never 'waits: tick'",
+          s_cert != "waits: tick" and "cert rerun" in s_cert and "certificate" in l_cert.lower(),
+          "short %r long %r" % (s_cert, l_cert))
+    s_bld, l_bld = launch_view({
+        "decision": "launched", "klass": "launch", "why": "STARTED rm-b1",
+        "launch": {"kind": "builder (gemini whole job)", "model": "gemini", "cap_tokens": 0, "rule": "decide"},
+    })
+    check("22 launched builder names builder, never 'waits: tick'",
+          s_bld != "waits: tick" and "builder" in s_bld and "builder" in l_bld.lower(),
+          "short %r long %r" % (s_bld, l_bld))
+    s_card, _ = launch_view({
+        "decision": "launched", "klass": "launch", "why": "the program completed Ignition's card",
+        "launch": {"kind": "autocard", "model": "none", "cap_tokens": 0, "rule": "maturation_autonomy autocard"},
+    })
+    check("22 launched autocard names what the tick is doing, never 'waits: tick'",
+          s_card != "waits: tick" and "card" in s_card, "short %r" % s_card)
+    m_bare = {"name": "FooMod", "column": "3", "held": False, "runs": [], "waits_on": "waiting: the tick is busy"}
+    m_bare["status"], m_bare["status_what"] = M.badge_of(m_bare)
+    check("22 no tick decision with 'tick' in prose reads could not look, never 'waits: tick'",
+          M.status_word(m_bare, short=True) == "could not look", repr(M.status_word(m_bare, short=True)))
+
+
 def main():
     if not os.path.exists(PROG):
         check("maturation_now.py exists", False, PROG)
@@ -1385,6 +1450,7 @@ def main():
     t_level_count_from_version_passes_folder()
     t_badges_appear_before_mod_names_not_in_prose()
     t_phone_renders_fixed_strike_emoji()
+    p22_tick_launch_badges_and_escaped_cards()
     print("FAILED: %d (%s)" % (len(FAILS), ", ".join(FAILS)) if FAILS else "ALL PASS")
     return 1 if FAILS else 0
 

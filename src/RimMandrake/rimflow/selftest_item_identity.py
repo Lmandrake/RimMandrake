@@ -207,15 +207,75 @@ def t_a_waiting_mod_names_what_it_waits_for():
         return m, mn.status_word(m), mn.status_word(m, short=True)
 
     for dec in decisions:
-        if dec in ("launch", "launched", "would_launch", "owner_hold", "owner", "rested"):
-            continue        # a launch is "the tick launches it"; a hold, an owner step and a rest have their own words
+        if dec in ("owner_hold", "owner", "rested"):
+            continue        # a hold, an owner step and a rest have their own words
         m, long_, short = chain(dec)
         if "its step" in short or "its step" in long_:
             bad.append("%s: still says its step (%r / %r)" % (dec, short, long_))
+        if short == "waits: tick":
+            bad.append("%s: vague badge 'waits: tick' (%r)" % (dec, long_))
         if dec not in getattr(mn, "TICK_WAIT", {}):
             bad.append("%s: no row in maturation_now.TICK_WAIT (add what a mod in this decision waits for)" % dec)
         if short.strip() in ("", "waiting"):
             bad.append("%s: badge %r does not name the thing" % (dec, short))
+    # RIMMANDRAKE_RESTORE_FLOWWORKS_AND_IGNITION_CARDS_ON_MATURATION_PAGE: a tick launch names what the tick is doing
+    # (Ignition read 'waits: tick' while its certificate rerun ran, 2026-12-07 7:59 AM PST), never 'waits: tick'
+    launch_cases = [
+        ("certificate rerun", "cert rerun", "certificate"),
+        ("game copy deploy", "game deploy", "deploy"),
+        ("builder", "builder", "builder"),
+        ("builder (gemini whole job)", "builder", "builder"),
+        ("builder on red deciders", "red-test fix", "red deciders"),
+        ("blind_judge", "blind judge", "blind judge"),
+        ("live_driver", "live driver", "driver"),
+        ("steward", "steward", "steward"),
+        ("fixer", "fixer", "fixer"),
+        ("holder", "holder", "holder"),
+        ("pilot", "pilot", "Pilot"),
+        ("run", "starts a run", "run"),
+    ] + [(act, "", "") for act in aut.ACTS]
+    for kind, want_short, want_long in launch_cases:
+        m, long_, short = chain("launched", None, {
+            "klass": "launch",
+            "launch": {"kind": kind, "model": "none", "cap_tokens": 0, "rule": "fx"},
+            "why": "STARTED rm-fx-1: %s" % kind,
+        })
+        if short == "waits: tick" or short.strip() in ("", "waiting", "could not look"):
+            bad.append("launch kind %r: vague badge %r (%r)" % (kind, short, long_))
+        if want_short and want_short not in short:
+            bad.append("launch kind %r: short %r lacks %r" % (kind, short, want_short))
+        if want_long and want_long not in long_:
+            bad.append("launch kind %r: long %r lacks %r" % (kind, long_, want_long))
+    # an older launched cert-rerun reading with no launch dict still names the certificate rerun from its unit/why
+    m, long_, short = chain("launched", None, {
+        "klass": "launch", "unit": "rm-cert-rerun-ignition-1796659000",
+        "why": "STARTED rm-cert-rerun-ignition-1796659000: certificate Ignition --run, zero tokens",
+    })
+    if "cert rerun" not in short or short == "waits: tick":
+        bad.append("launched cert rerun without launch dict: %r / %r" % (short, long_))
+    # an unknown launch kind names itself rather than falling back to 'waits: tick'
+    m, long_, short = chain("launched", None, {
+        "klass": "launch", "launch": {"kind": "brand_new_act"}, "why": "STARTED x",
+    })
+    if "brand new act" not in short or short == "waits: tick":
+        bad.append("unknown launch kind: %r / %r" % (short, long_))
+    # a mod absent from the Dispatch tick's list is a hand step, never 'waits: tick'
+    reading = {"at": now - 30, "at_pac": "8:00 AM PST", "mods": {}}
+    src_un = {"holds": lambda: {}, "blocked": lambda spec: None, "pause": lambda n: {},
+              "reading": lambda: (reading, "/fx/reading.json", None), "stage": lambda root, mod: "offline_build",
+              "gate": lambda root, mod: {}}
+    r_un = mnx.next_for("/fx", "FooMod", now=now, gate=False, src=src_un)
+    m_un = {"name": "FooMod", "column": "3", "held": False, "runs": []}
+    m_un.update(mn.wait_fields(r_un))
+    m_un["status"], m_un["status_what"] = mn.badge_of(m_un)
+    s_un = mn.status_word(m_un, short=True)
+    if s_un == "waits: tick" or "hand step" not in s_un:
+        bad.append("unlisted mod: %r" % s_un)
+    # prose mentioning 'tick' with no tick decision reads could not look, never 'waits: tick'
+    m_tk = {"name": "FooMod", "column": "3", "held": False, "runs": [], "waits_on": "waiting: the tick is busy"}
+    m_tk["status"], m_tk["status_what"] = mn.badge_of(m_tk)
+    if mn.status_word(m_tk, short=True) != "could not look":
+        bad.append("prose with 'tick' and no decision: %r" % mn.status_word(m_tk, short=True))
     # the three of 2026-12-07, with the facts the page reads
     m, long_, short = chain("slots_full", {"Ign": {"decision": "live", "why": "x", "live": ["rm-x"]},
                                            "Flow": {"decision": "live", "why": "y", "live": ["rm-y"]}})

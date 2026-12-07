@@ -38,14 +38,16 @@ it, three readers (`maturation_now.py`, `rimflow_metrics.py`, `fleet_mods.py`) e
   the bare word "waiting" and never empty (RIMMANDRAKE_NAME_WHAT_A_WAITING_MOD_WAITS_FOR_PASSED_READ_STUCK). Tested by
   `t_a_badge_of_a_mod_with_no_live_run_names_the_next_step_and_who_takes_it` in `selftest_item_identity.py`, and by case 20
   (`p20_a_badge_of_a_mod_with_no_live_run_names_the_next_step_and_who_takes_it`) of `selftest_maturation_now.py`.
-- **a-waiting-mod-names-what-it-waits-for.** The badge of a waiting mod never reads "waits: its step". For a wait that is the
-  Dispatch tick's own row, `maturation_now.wait_reason` takes the thing from the row's decision (`TICK_WAIT`, one table: a
-  free run slot, a free game, the Conductor's read of a stop, the account plan, and so on) and from facts the page already
-  reads (the tick's why, the mods whose rows name a live run, `mod_next.tick_of` field `busy`). A full-slots wait names the busy
-  mods in its long words. A decision that the table lacks still names itself; a wait whose decision was not read reads
-  "could not look" and shows the words it could not class. The page's colours and layout do not change
-  (RIMMANDRAKE_NAME_WHAT_EACH_WAITING_MOD_WAITS_FOR_ON_PAGE). Tested by `t_a_waiting_mod_names_what_it_waits_for` in
-  `selftest_item_identity.py`, which runs every decision that `maturation_dispatch.py` and `maturation_autonomy.WAIT` can
-  write through `mod_next.next_for` and the page.
+- **a-waiting-mod-names-what-it-waits-for.** The badge of a waiting mod never reads "waits: its step" or "waits: tick". For a
+  wait or launch that is the Dispatch tick's own row, `maturation_now.wait_reason` takes the thing from the row's decision
+  (`TICK_WAIT`, one table: a free run slot, a free game, the Conductor's read of a stop, the account plan, and so on) and, for
+  a launch row (`launch`, `launched`, `would_launch`), from what the tick is launching (`TICK_LAUNCH`, read from the row's
+  `launch.kind` through `mod_next.tick_of`, e.g. certificate rerun, builder, game deploy, report card). A full-slots wait names
+  the busy mods in its long words. A decision or launch kind that the tables lack still names itself; a wait whose decision was
+  not read reads "could not look" and shows the words it could not class. The page's colours and layout do not change
+  (RIMMANDRAKE_NAME_WHAT_EACH_WAITING_MOD_WAITS_FOR_ON_PAGE; RIMMANDRAKE_RESTORE_FLOWWORKS_AND_IGNITION_CARDS_ON_MATURATION_PAGE).
+  Tested by `t_a_waiting_mod_names_what_it_waits_for` in `selftest_item_identity.py`, which runs every decision that
+  `maturation_dispatch.py` and `maturation_autonomy.WAIT` can write, plus every launch kind, through `mod_next.next_for` and the
+  page.
 - **one-alias-table.** A short name that is not in a mod's own name (`HOSE`, `FW` for FlowWorks) is in `ALIASES` here
   and nowhere else among the readers.

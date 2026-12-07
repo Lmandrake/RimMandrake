@@ -128,9 +128,12 @@ def tick_of(mod, rd, path, why, now):
         nc = set(r.get("non_claude_live") or ())
         return any(not (str(u).startswith(_nc_prefixes) or u in nc) for u in lv)
     busy = sorted(m for m, r in tick_rows(rd).items() if _has_claude_live(r))
+    launch = row.get("launch")
+    launch_kind = launch.get("kind") if isinstance(launch, dict) else (launch if isinstance(launch, str) else None)
     return {"line": "dispatch tick (%s): %s (%s)%s: %s%s" % (at, dec, k, since, w, waits), "decision": dec, "klass": k,
             "why": w, "for_min": row.get("for_min"), "at_pac": at, "age_s": age, "stale": False,
-            "status": row.get("status"), "act": row.get("act"), "busy": busy}
+            "status": row.get("status"), "act": row.get("act"), "busy": busy,
+            "launch_kind": launch_kind, "unit": row.get("unit"), "stage": row.get("stage")}
 
 
 # ---- the readers, live or fixtures ------------------------------------------------------------------------------------
