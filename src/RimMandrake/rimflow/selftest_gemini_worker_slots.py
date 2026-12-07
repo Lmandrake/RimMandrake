@@ -621,6 +621,52 @@ def t_a_ticket_the_archmagi_lane_holds_is_not_taken():
     assert ran == ["RM_FREE"], ran
 
 
+def t_a_slot_whose_sync_fails_retries_and_a_sync_end_is_no_stalled_session():
+    """RIMMANDRAKE_FIX_GEMINI_WORKER_TAKES_ENDING_WITHOUT_LANDED_WORK: 47 of 75 takes since 2026-12-02 ended `left`
+    with "slot sync failed" (24 on 2026-12-07): the ticket was claimed, the slot's `git fetch` was cut, and the take was
+    gone with no work done. Each such end counted as a stalled session (no sha, no log line), so two in a row handed
+    the ticket back as stuck. A slot retries its sync; a take that never reached its session is no stalled session."""
+    upstream, coord, state = _make_git_fixture("slot_sync_retry")
+    sync_repo, publish_repo, _ = _make_git_sync_and_publish(upstream)
+    tries = []
+
+    def flaky_sync(repo_path):
+        tries.append(1)
+        if len(tries) <= 2:
+            return False, "git fetch: Command '['git', 'fetch']' timed out after 300 seconds"
+        return sync_repo(repo_path)
+
+    def fake_session(prompt, model, cwd, session_dir, timeout=None):
+        (Path(cwd) / "docs").mkdir(parents=True, exist_ok=True)
+        (Path(cwd) / "docs" / "RM_RETRY.txt").write_text("DONE_RM_RETRY\n", encoding="utf-8")
+        return {"rc": 0, "answer": "done"}
+
+    waits = []
+    res = GW.run_slots_pass(
+        repo=str(coord), state_dir=str(state), machine="WorkDesktop", slots=1, now_fn=lambda: NOW,
+        signin_check=lambda: (True, "ok"), syncer=lambda: sync_repo(coord), slot_syncer=flaky_sync,
+        events_reader=lambda: [_ev_file("RM_RETRY", effect="path-has:docs/RM_RETRY.txt::DONE_RM_RETRY")],
+        slot_publisher=publish_repo, session_runner=fake_session,
+        fresh_reader=lambda r, ch, bp, tf, mn, sd: {"verdict": "CLEAN", "reads": 1, "records": []},
+        review_status_runner=lambda act, rel: (True, "OK"),
+        sync_retry_wait_s=7, sleep_fn=waits.append,
+    )
+    assert res["action"] == "slots_done" and not res["errors"], res
+    assert [r["action"] for r in res["results"]] == ["landed"], res["results"]
+    assert len(tries) == 3 and waits == [7, 7], (tries, waits)
+    # a sync that never works ends the take as "left"; two such ends in a row hand nothing back
+    sync_end = {"event": "end", "ticket": "RM_T", "outcome": "left", "sha": None, "log_lines_delta": 0,
+                "reason": "slot could not finish: slot sync failed: git fetch: timed out after 300 seconds"}
+    stuck = {"event": "end", "ticket": "RM_T", "outcome": "left", "sha": None, "log_lines_delta": 0,
+             "reason": "outcome check fails (session rc 0): nothing"}
+    assert GW.replay_claims([sync_end, dict(sync_end)])["stalled_streak"].get("RM_T", 0) == 0
+    assert GW.replay_claims([stuck, dict(sync_end), dict(stuck)])["stalled_streak"]["RM_T"] == 2, "a sync end keeps the count"
+    assert GW.replay_claims([stuck, dict(stuck)])["stalled_streak"]["RM_T"] == 2
+    # a whole job whose slot never synced is a void attempt, never a failed try of the job
+    assert GW.whole_job_receipt_state_for_end(sync_end["reason"]) == "void"
+    assert GW.whole_job_receipt_state_for_end("slot could not finish: session crashed") == "error"
+
+
 def main():
     tests = (
         t_slots_run_multiple_tickets_in_isolated_checkouts_within_cap,
@@ -633,6 +679,7 @@ def main():
         t_waiting_for_conductor_drops_a_publish_failure_whose_ticket_is_closed,
         t_an_unmarked_ticket_whose_whole_job_is_in_hand_is_not_taken_again,
         t_a_ticket_the_archmagi_lane_holds_is_not_taken,
+        t_a_slot_whose_sync_fails_retries_and_a_sync_end_is_no_stalled_session,
     )
     bad = 0
     for fn in tests:

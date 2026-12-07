@@ -225,6 +225,14 @@ LEDGER_PREFIX = "infrastructure/state/ledger/"
 
 IDLE_POLL_S = 300  # 5 minutes between idle passes (not a failure limit; see boundary.md §LIMITS)
 STALL_STREAK_COUNT = 2
+# A slot's sync is tried this many times, with this wait between tries, before a take ends unworked. Danger guarded: a
+# cut `git fetch` over the Work Desktop's link (47 of 75 takes ended on it, 2026-12-02 to 2026-12-07) lost the take;
+# each retry starts after the coordinator's newer objects are primed, so it carries less than the cut one. The wait is
+# no speed bar: it only spaces the tries.
+SLOT_SYNC_TRIES = 3
+SLOT_SYNC_RETRY_PAUSE = 60  # seconds between tries; spaces them, ends no work
+# A take that ended before its session started: the end's reason starts so. It is no stalled session (see replay_claims).
+SYNC_END_PREFIX = "slot could not finish: slot sync failed"
 # Concurrent worker slots (guards memory exhaustion: 128 GiB RAM on MT-515497, Archmagi worst-case 8 GiB/session,
 # Work Desktop measured 284 MiB cold / 1.25 GiB active -> 4 slots <= 32 GiB worst case; see boundary.md §LIMITS).
 DEFAULT_SLOTS = 4
@@ -1562,6 +1570,8 @@ def replay_claims(records):
                 stalled[tid] = 0
                 publish_failed[tid] = rec
             elif outcome == "left":
+                if str(rec.get("reason") or "").startswith(SYNC_END_PREFIX):
+                    continue    # no session ran: a sync that failed says nothing of the ticket
                 no_commit = not rec.get("sha")
                 no_log = int(rec.get("log_lines_delta") or 0) <= 0
                 if no_commit and no_log:
@@ -1882,6 +1892,11 @@ def select_marked_tickets(events, claims_records, hands_off_globs=(), held_mods=
         if it.id.startswith(MATURATION_BUILD_PREFIX):
             skipped.append((it, "a Maturation Pipeline build ticket: the tick sends it as a whole job"))
             continue
+        if not (getattr(it, "effect", None) or "").strip():
+            # The router orders such a ticket to Gemini as a whole job that writes its check first (codex_lane.py
+            # gemini_order_fit). A hand-back here only cost one landing commit each: 27 tickets, 2026-12-02 to 12-07.
+            skipped.append((it, "no outcome check: the router sends it as a whole job that writes its check first"))
+            continue
         if it.id in cstate["publish_failed"]:
             skipped.append((it, "finished fix is waiting for the Conductor after a publish failure"))
             continue
@@ -2199,6 +2214,12 @@ def write_whole_job_receipt(repo, job_name, state, started_at=None, ended_at=Non
         json.dump(payload, f, indent=2, sort_keys=True)
         f.write("\n")
     return rel
+
+
+def whole_job_receipt_state_for_end(reason):
+    """The receipt state of a whole job whose slot ended with `reason`. The router reads "error" as a failed try of the
+    job (whole_jobs.py: "job ended: failed"). A sync that failed before the session started is no failed try: "void"."""
+    return "void" if str(reason or "").startswith(SYNC_END_PREFIX) else "error"
 
 
 def whole_job_refusal_reason(job_name, item_id, prompt_text, held_mods=(), hands_off_globs=(),
@@ -3849,7 +3870,8 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                    fresh_reader=None, review_status_runner=None, effect_runner=None, reverter=None,
                    changed_files_reader=None, preland_hands_off_reader=None, resetter=None,
                    modset_reader=None, printer=_flush_print, agy_bin=None, model_name=None, door_cmd=None,
-                   report_room=False, startup_code=None, exec_fn=None):
+                   report_room=False, startup_code=None, exec_fn=None,
+                   sync_retry_wait_s=SLOT_SYNC_RETRY_PAUSE, sleep_fn=time.sleep):
     """Run up to `slots` marked tickets, whole jobs, or unmarked checked tickets concurrently."""
     slot_count = resolve_slots(slots=slots)
     machine = machine or socket.gethostname()
@@ -4311,11 +4333,18 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
             w_kind, w_key, w_obj, claim_id, _c_sha, started_at = got
             outcome = {"slot": slot_id, "ticket": w_key, "action": "left"}
             try:
-                ok_pr, pr_out = prime_slot_from_coordinator(repo, slot_repo)
-                if not ok_pr:
-                    printer("gemini-worker: %s could not take the coordinator's objects (%s); its own sync runs"
-                            % (slot_id, pr_out.splitlines()[0] if pr_out else "no output"))
-                ok_ss, ss_out = slot_syn(slot_repo)
+                for try_no in range(1, SLOT_SYNC_TRIES + 1):
+                    ok_pr, pr_out = prime_slot_from_coordinator(repo, slot_repo)
+                    if not ok_pr:
+                        printer("gemini-worker: %s could not take the coordinator's objects (%s); its own sync runs"
+                                % (slot_id, pr_out.splitlines()[0] if pr_out else "no output"))
+                    ok_ss, ss_out = slot_syn(slot_repo)
+                    if ok_ss:
+                        break
+                    printer("gemini-worker: %s sync try %d of %d failed: %s"
+                            % (slot_id, try_no, SLOT_SYNC_TRIES, " ".join(str(ss_out).split())[-300:]))
+                    if try_no < SLOT_SYNC_TRIES:
+                        sleep_fn(sync_retry_wait_s)
                 if not ok_ss:
                     raise RuntimeError("slot sync failed: %s" % ss_out)
 
@@ -4787,7 +4816,8 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                                  waiting_for_conductor=[w_key + ": " + reason], slots=snap)
                     paths = [CLAIMS_REL, STATUS_REL]
                     if w_kind == "whole_job":
-                        paths.append(write_whole_job_receipt(repo, w_obj["name"], "error", started_at=started_at,
+                        paths.append(write_whole_job_receipt(repo, w_obj["name"], whole_job_receipt_state_for_end(reason),
+                                                             started_at=started_at,
                                                              ended_at=end_now, why=reason))
                     return paths
 

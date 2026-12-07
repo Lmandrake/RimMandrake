@@ -12,6 +12,7 @@ import sys
 import tempfile
 
 import door_reads
+import time_budget as TB
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "src/RimMandrake/rimflow"))
@@ -86,7 +87,7 @@ def guard_problems(tmp):
         env = door_reads.hook_env(dict(os.environ, HOME=str(home)), root, settings_report=str(report))
         program = "import sys, sqlite3\nfrom pathlib import Path\n" + program.replace("\\n", "\n")
         result = subprocess.run([sys.executable, "-c", program, str(target)], env=env, cwd=root,
-                                capture_output=True, text=True, timeout=30)  # hang guard: the planted Python probe only opens one path
+                                capture_output=True, text=True, timeout=TB.CALL_S)  # hang guard: a probe of one open; 30 s was cut on the Work Desktop, 3 publishes in a row
         if red:
             if not report.is_file() or str(target.resolve()) not in report.read_text(encoding="utf-8"):
                 yield f"the door missed {target.name} in {program}: {result.stderr}"
@@ -99,9 +100,31 @@ def guard_problems(tmp):
     env = door_reads.hook_env(dict(os.environ, HOME=str(home)), root, settings_report=str(report))
     probe = "import sys; print([m for m in ('settings_source', 'test_process') if m in sys.modules], [p for p in sys.path if p.endswith('rimflow')])"
     result = subprocess.run([sys.executable, "-c", probe], env=env, cwd=root, capture_output=True, text=True,
-                            timeout=30)  # hang guard: the probe only prints
+                            timeout=TB.CALL_S)  # hang guard: the probe only prints
     if result.stdout.strip() != "[] []":
         yield f"the door hook left its own settings module or path in the test process: {result.stdout.strip()} {result.stderr}"
+
+
+def probe_guard_problems():
+    """RIMMANDRAKE_FIX_GEMINI_WORKER_TAKES_ENDING_WITHOUT_LANDED_WORK: the Work Desktop's publish cut this test's first
+    probe at 30 s three times on 2026-12-07 (a Python start on a machine under four model sessions; 0.03 to 0.14 s on
+    Archmagi), and each cut ended a finished job as publish_failed. A hang guard is at least FACTOR times the longest
+    run seen: no probe may carry a deadline under FACTOR times that 30 s."""
+    seen = []
+    real = subprocess.run
+
+    def spy(*args, **kwargs):
+        seen.append(kwargs.get("timeout"))
+        return real(*args, **kwargs)
+
+    subprocess.run = spy
+    try:
+        with tempfile.TemporaryDirectory(prefix="selftest_settings_reads_") as td:
+            list(guard_problems(Path(td)))
+    finally:
+        subprocess.run = real
+    floor = TB.FACTOR * 30
+    return [f"a probe carries a {t} s deadline, under {floor} s" for t in seen if t is None or t < floor]
 
 
 def main():
@@ -126,6 +149,7 @@ def main():
             problems.append(f"could not read settings fixture {relative}: {exc}")
     with tempfile.TemporaryDirectory(prefix="selftest_settings_reads_") as td:
         problems.extend(guard_problems(Path(td)))
+    problems.extend(probe_guard_problems())
     for directory in ("src", "infrastructure", "design"):
         if not (ROOT / directory).is_dir():
             continue

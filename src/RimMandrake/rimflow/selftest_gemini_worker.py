@@ -127,7 +127,11 @@ def t_marked_ticket_selector_picks_only_eligible_gemini_offline_work():
     eligible_ids = [it.id for it in res["eligible"]]
     assert eligible_ids == ["RM_OK_FIRST", "RM_REMARKED"], "unexpected eligible: %r" % (eligible_ids,)
     hb_ids = [it.id for it, _why in res["hand_backs"]]
-    assert "RM_NEEDS_LIVE" in hb_ids and "RM_NO_EFFECT" in hb_ids, "expected hand-backs: %r" % (hb_ids,)
+    assert "RM_NEEDS_LIVE" in hb_ids, "expected hand-back: %r" % (hb_ids,)
+    # RIMMANDRAKE_FIX_GEMINI_WORKER_TAKES_ENDING_WITHOUT_LANDED_WORK: a marked ticket with no check is no hand-back
+    # (27 of them, one commit each, 2026-12-02 to 2026-12-07); the router sends it as a whole job that writes the check
+    assert "RM_NO_EFFECT" not in hb_ids, "a no-check ticket was handed back: %r" % (hb_ids,)
+    assert any(it.id == "RM_NO_EFFECT" and "whole job" in why for it, why in res["skipped"]), res["skipped"]
     assert "RM_WRONG_PROV" not in hb_ids and "RM_UNMARKED" not in hb_ids, "unmarked/other provider handed back: %r" % (hb_ids,)
 
     # Re-admission after a `needs` event updating a previously handed-back ticket to offline
@@ -850,7 +854,7 @@ def t_status_file_reports_pass_and_lands_only_on_results():
     assert not published, "no-op pass landed STATUS.md: %r" % (published,)
 
     # Hand-back pass DOES land STATUS.md alongside claims + log
-    events = [_ev_file("RM_NEEDS_CHECK", effect=None)]
+    events = [_ev_file("RM_NEEDS_CHECK", needs="bridge")]
     out2 = GW.run_one_pass(
         repo=repo,
         state_dir=os.path.join(TMP, "state_noop"),
@@ -1236,7 +1240,7 @@ def t_handed_back_marked_ticket_not_reclaimed_and_pass_continues_to_workable_mar
     # RM_HB_NO_CHECK has ts 5s ahead of local now_pass (simulates cross-host clock skew).
     events = [
         W._ev_file("RM_HB_NO_CHECK", title="Missing check marked ticket", provider="gemini",
-                   effect=None, ts=GW.iso_utc(now_pass + 5)),
+                   needs="bridge", ts=GW.iso_utc(now_pass + 5)),
         W._ev_file("RM_HB_CTRL", title="Edit control store directly", provider="gemini",
                    effect="path-has:docs/ctrl.txt::NO", ts=GW.iso_utc(now_pass - 60)),
         W._ev_file("RM_MARKED_GOOD", title="Land docs/good_marked.txt", provider="gemini",
@@ -1308,7 +1312,9 @@ def t_handed_back_marked_ticket_not_reclaimed_and_pass_continues_to_workable_mar
     claims2 = GW.read_claims(str(coord / GW.CLAIMS_REL))
     assert len(claims2) == len(claims1), (claims1, claims2)
 
-    # Pass 3: once RM_HB_NO_CHECK gets a newer effect event, it IS re-admitted and landed.
+    # Pass 3: once RM_HB_NO_CHECK gets a newer `needs` event (and its check), it IS re-admitted and landed.
+    events.append({"event": "needs", "id": "RM_HB_NO_CHECK", "seat": "DECIDE", "to": "offline",
+                   "ts": GW.iso_utc(now_pass + 59)})
     events.append({
         "event": "effect",
         "id": "RM_HB_NO_CHECK",
@@ -1359,9 +1365,9 @@ def t_hand_back_pass_continues_to_unmarked_checked_ticket_from_offer():
 
     events = [
         W._ev_file("RM_BAD_MARKED_1", title="First unshaped marked ticket", provider="gemini",
-                   effect=None, ts=GW.iso_utc(now_pass - 120)),
+                   needs="bridge", ts=GW.iso_utc(now_pass - 120)),
         W._ev_file("RM_BAD_MARKED_2", title="Second unshaped marked ticket", provider="gemini",
-                   effect=None, ts=GW.iso_utc(now_pass - 100)),
+                   needs="bridge", ts=GW.iso_utc(now_pass - 100)),
         W._ev_file("RM_OFFER_UNMARKED", title="Offline pipeline cleanup docs/offer_ok.txt", provider=None,
                    effect="path-has:docs/offer_ok.txt::OFFER_DONE", ts=GW.iso_utc(now_pass - 300)),
     ]
@@ -1430,7 +1436,7 @@ def t_hand_back_pass_continues_to_unmarked_checked_ticket_from_offer():
     # Also verify run_one_pass continues past hand-backs to claim and land an eligible marked ticket.
     one_repo = _make_fake_repo("one_pass_hb_continue")
     one_events = [
-        _ev_file("RM_ONE_BAD", effect=None),
+        _ev_file("RM_ONE_BAD", needs="bridge"),
         _ev_file("RM_ONE_GOOD", title="One pass good ticket", effect="cmd:true"),
     ]
     one_pub = []
@@ -1504,7 +1510,7 @@ def t_hand_back_pass_continues_to_unmarked_checked_ticket_from_offer():
         signin_check=lambda: (True, "ok"),
         syncer=lambda: sync_repo(coord3),
         slot_syncer=sync_repo,
-        events_reader=lambda: [W._ev_file("RM_FAIL_PUB", provider="gemini", effect=None, ts=GW.iso_utc(now_pass - 60))],
+        events_reader=lambda: [W._ev_file("RM_FAIL_PUB", provider="gemini", needs="bridge", ts=GW.iso_utc(now_pass - 60))],
         slot_publisher=lambda r, m, p: (False, "simulated publish failure", None),
         modset_reader=lambda: {"FlowWorks"},
     )
@@ -1520,7 +1526,7 @@ def t_hand_back_publish_refusal_clears_unpushed_commit():
     for pass_name in ("one", "slots"):
         upstream, coord, state = W._make_git_fixture("hb_refused_" + pass_name)
         head = W._git(coord, "rev-parse", "HEAD").strip()
-        events = [W._ev_file("RM_REFUSED_PUBLISH", provider="gemini", effect=None)]
+        events = [W._ev_file("RM_REFUSED_PUBLISH", provider="gemini", needs="bridge")]
 
         def refuse_after_commit(repo, message, paths):
             W._git(repo, "add", "--", *paths)
@@ -1738,7 +1744,23 @@ def t_maturation_build_ticket_is_left_to_its_whole_job():
     assert build_id not in hb_ids, "the Stage 3 build ticket was handed back: %r" % (res["hand_backs"],)
     assert build_id not in [it.id for it in res["eligible"]], res["eligible"]
     assert any(it.id == build_id and "whole job" in why for it, why in res["skipped"]), res["skipped"]
-    assert "RM_NO_EFFECT" in hb_ids, "an ordinary marked ticket with no check is still handed back: %r" % (hb_ids,)
+    assert "RM_NO_EFFECT" not in hb_ids, "a marked ticket with no check is left to its whole job: %r" % (hb_ids,)
+    assert any(it.id == "RM_NO_EFFECT" and "whole job" in why for it, why in res["skipped"]), res["skipped"]
+
+
+def t_a_marked_ticket_with_no_check_is_left_to_its_whole_job():
+    """RIMMANDRAKE_FIX_GEMINI_WORKER_TAKES_ENDING_WITHOUT_LANDED_WORK: 27 marked tickets with no outcome check were
+    handed back, one landing commit each (claims.jsonl, 2026-12-02 to 2026-12-07; 24 of the 27 ends carry no take).
+    The marked pass leaves such a ticket: no claim, no hand-back. A check that arrives makes it eligible."""
+    GW = _gw()
+    events = [_ev_file("RM_NO_CHECK_YET", effect=None, ts=GW.iso_utc(NOW - 100))]
+    res = GW.select_marked_tickets(events, [], now=NOW)
+    assert not res["hand_backs"] and not res["eligible"], res
+    assert [it.id for it, _w in res["skipped"]] == ["RM_NO_CHECK_YET"], res["skipped"]
+    events.append({"event": "effect", "id": "RM_NO_CHECK_YET", "seat": "OWNER", "check": "cmd:true",
+                   "ts": GW.iso_utc(NOW - 30)})
+    res = GW.select_marked_tickets(events, [], now=NOW)
+    assert [it.id for it in res["eligible"]] == ["RM_NO_CHECK_YET"], res
 
 
 def t_worker_restarts_itself_when_its_code_changes_and_no_slot_job_is_in_flight():
@@ -1804,6 +1826,7 @@ def main():
         t_whole_worker_stop_order_is_named_says_when_it_ends_and_resumes,
         t_pass_start_failure_writes_one_line_in_status_and_lands_it,
         t_maturation_build_ticket_is_left_to_its_whole_job,
+        t_a_marked_ticket_with_no_check_is_left_to_its_whole_job,
         t_worker_restarts_itself_when_its_code_changes_and_no_slot_job_is_in_flight,
     )
     bad = 0

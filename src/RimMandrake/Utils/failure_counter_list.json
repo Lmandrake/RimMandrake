@@ -320,6 +320,14 @@
   "src/RimMandrake/rimflow/judge_beside.py::fold_room_files::len(entries) > limit": {
    "n": 1,
    "why": "the count of file entries in a look packet, folded into directories until it fits the packet's size limit; it counts files, not bad outcomes, and spends no outcome of the work"
+  },
+  "src/RimMandrake/rimflow/gemini_worker.py::slot_worker::for try_no in range(1, SLOT_SYNC_TRIES + 1)": {
+   "n": 1,
+   "why": "tries of one machine call (the slot's git sync); a take that ends on them ran no session and spends no stalled-session count (replay_claims, SYNC_END_PREFIX)"
+  },
+  "src/RimMandrake/rimflow/gemini_worker.py::slot_worker::try_no < SLOT_SYNC_TRIES": {
+   "n": 1,
+   "why": "tries of one machine call (the slot's git sync); a take that ends on them ran no session and spends no stalled-session count (replay_claims, SYNC_END_PREFIX)"
   }
  }
 }
