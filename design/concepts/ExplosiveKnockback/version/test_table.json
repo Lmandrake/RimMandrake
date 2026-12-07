@@ -180,11 +180,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 5.72,
+    "seconds": 2.84,
     "last": "explosiveknockback data: 15 RM_KnockbackExtension li checked (6 here, 9 in KineticArms)",
-    "at": "2026-12-06T22:18:23Z",
+    "at": "2026-12-07T06:35:46Z",
     "result": "PASS",
-    "build": "2f18d69b1cde5e359dc0",
+    "build": "fb65d745a4108f439bbd",
     "command": "python3 src/RimMandrake/Utils/lint_explosiveknockback_defs.py",
     "margins": []
    }
@@ -204,11 +204,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 54.05,
-    "last": "ExplosiveKnockback lint planted-defect selftest: 20/20 ok",
-    "at": "2026-11-25T06:33:28Z",
+    "seconds": 51.04,
+    "last": "ExplosiveKnockback lint planted-defect selftest: 22/22 ok",
+    "at": "2026-12-07T06:36:37Z",
     "result": "PASS",
-    "build": "4b5497a5f2957c5d12bc",
+    "build": "bf831158a0991d33bcee",
     "command": "python3 src/RimMandrake/Utils/selftest_explosiveknockback_lint.py",
     "margins": []
    }
