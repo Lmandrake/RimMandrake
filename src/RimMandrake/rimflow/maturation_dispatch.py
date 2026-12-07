@@ -454,6 +454,10 @@ def post_provider_stops(st, rows, now, rd, fx=None):
             continue
         text = "%s: %s" % (ps["mod"], ps.get("why") or r.get("why") or "build provider stopped")
         DH.conductor_line(text, now, path=(fx or {}).get("conductor_log"), head=PROVIDER_STOP_HEAD)
+        import handoff_record as HR
+        HR.shadow_write({"writer": "whole_jobs", "ticket": "none", "about": "mod:" + ps["mod"],
+                         "kind": "provider job failed, no fallback", "outcome": "failed", "reason": "no-tool",
+                         "evidence": "mod:" + ps["mod"], "text": "%s: %s" % (PROVIDER_STOP_HEAD, text)}, now=now)
         posted[ps["key"]] = {"at": now, "provider": ps.get("provider")}
     if out:
         rd["provider_stops"] = out
@@ -1803,6 +1807,10 @@ def raise_ceilings(st, rows, now, rd, fx=None):
                                            _GN.show(cr["game"]), len(ch), ", ".join(ch[:8]) + (", ..." if len(ch) > 8
                                                                                            else ""), cr["release"]))
         DH.conductor_line(text, now, path=(fx or {}).get("conductor_log"), head=RAISE_HEAD)
+        import handoff_record as HR
+        HR.shadow_write({"writer": "maturation_dispatch", "ticket": "none", "about": "mod:" + cr["mod"],
+                         "kind": "stage ceiling spent while a game sits free", "outcome": "alarm", "reason": "-",
+                         "evidence": "mod:" + cr["mod"], "text": "%s: %s" % (RAISE_HEAD, text)}, now=now)
         raised[cr["key"]] = {"at": now, "game": cr["game"]}
     rd["ceiling_raise"] = out
     return out

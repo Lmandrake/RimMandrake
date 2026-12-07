@@ -280,6 +280,11 @@ def observe(now, rd, fx=None, tick_dir=None, facts=None):
                 said = "conductor log failed: %s" % e
             if said == "logged":
                 seen.add(key)
+                import handoff_record as HR
+                HR.shadow_write({"writer": "maturation_dispatch", "ticket": row.get("item") or "none",
+                                 "about": "run:" + (row.get("unit") or "run_peek"),
+                                 "kind": "a run long on one check", "outcome": "alarm", "reason": "-",
+                                 "evidence": "run:" + (row.get("unit") or "run_peek"), "text": line}, now=now)
             rd.setdefault("needs_conductor", []).append(line)
             told.append({"unit": row["unit"], "check": check, "min": secs // 60, "log": said})
     _write(sp, sorted(seen))

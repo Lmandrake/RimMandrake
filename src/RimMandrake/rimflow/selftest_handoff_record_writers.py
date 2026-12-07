@@ -21,10 +21,18 @@ for _p in (HERE, os.path.join(REPO, "src", "RimMandrake", "Utils")):
 import handoff_record as HR  # noqa: E402
 
 os.environ["RM_UNDER_SELFTEST"] = "1"
-T0 = dt.datetime(2026, 12, 7, 10, 0, tzinfo=dt.timezone.utc)
+T0 = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
 TS = T0.timestamp()
 FAILS = []
 TMP = tempfile.mkdtemp(prefix="selftest_handoff_writers_")
+_MEASURE = None
+
+
+def _get_measure():
+    global _MEASURE
+    if _MEASURE is None:
+        _MEASURE = HR._measure()
+    return _MEASURE
 
 
 def _env_ctx(tag):
@@ -39,7 +47,7 @@ def _env_ctx(tag):
 
 def _check_census(log_p, j_p, writer, expected_verdicts=("both", "cutover")):
     """Parse `log_p` with measure.py (exact census pipeline) and verify every line of `writer` matched and no gap row."""
-    M = HR._measure()
+    M = _get_measure()
     orig_log = M.SRC["conductor_log"]
     M.SRC["conductor_log"] = log_p
     try:
@@ -168,12 +176,55 @@ def t_dispatcher_and_seat_restart_shadow_and_match_census():
     assert got_d["old"] == 5 and len(recs_d) == 5, (got_d, len(recs_d))
 
 
+def t_maturation_dispatch_rescue_and_build_provider_shadow_and_match_census():
+    import hunt_open as HO
+    import maturation_autonomy as MA
+    import maturation_dispatch as MD
+    import maturation_rescue as MR
+    import run_peek as RP
+    d, log_p, j_p = _env_ctx("maturation")
+
+    def go():
+        st = {}
+        MD.raise_ceilings(
+            st,
+            [{"ceiling_raise": {"key": "k1", "mod": "Pyrelands", "stage": "in_game_acceptance",
+                                "spent": 1000, "ceiling": 1000, "game": "ArchBig", "checks": ["c1"],
+                                "release": "release cmd"}}],
+            TS, {}, fx={"conductor_log": log_p})
+        MR.write_log("RESCUE PROPOSED: %s Pyrelands — C1 test x1 (bar_a); evidence /tmp/e\n" % HR.iso(T0),
+                     fx={"conductor_log": log_p})
+        MD.post_provider_stops(
+            st,
+            [{"provider_stop": {"key": "p1", "mod": "Pyrelands", "provider": "gemini",
+                                "why": "build provider gemini has no room"}}],
+            TS, {}, fx={"conductor_log": log_p})
+        HO.main(["RIMMANDRAKE_FAKE_HUNT", "--what", "flicker", "--why-it-matters", "visual",
+                 "--next-step", "capture", "--cost", "10 min"])
+        RP.observe(TS, {}, fx={"seen": os.path.join(d, "peek_seen.json"),
+                               "peek": lambda now, units: [{"unit": "rm-detached-peek",
+                                                            "item": "RIMMANDRAKE_FAKE_PEEK", "seat": "BENCH",
+                                                            "long": ["T_CHECK"], "checks": [("T_CHECK", 3900)],
+                                                            "progress": None, "message": None}]})
+        MA.post_cards([{"mod": "Pyrelands", "klass": "owner", "card": "Approve walk?"}], st, TS)
+
+    _with_env({"RM_CONDUCTOR_LOG": log_p, "RM_HANDOFF_JOURNAL": j_p, "RM_DISPATCHER_STATE": d,
+               "RM_HUNT_OPEN_NO_NOTE": "1"}, go)
+    got_mr, recs_mr = _check_census(log_p, j_p, "maturation_rescue")
+    assert got_mr["old"] == 1 and len(recs_mr) == 1, (got_mr, len(recs_mr))
+    got_wj, recs_wj = _check_census(log_p, j_p, "whole_jobs")
+    assert got_wj["old"] == 1 and len(recs_wj) == 1, (got_wj, len(recs_wj))
+    got_md, recs_md = _check_census(log_p, j_p, "maturation_dispatch")
+    assert got_md["old"] == 4 and len(recs_md) == 4, (got_md, len(recs_md))
+
+
 def main():
     for fn in (
             t_work_bundle_other_lines_shadow_and_match_census,
             t_list_dispatch_lines_shadow_and_match_census,
             t_detached_helper_run_ends_and_clone_kept_match_census,
             t_dispatcher_and_seat_restart_shadow_and_match_census,
+            t_maturation_dispatch_rescue_and_build_provider_shadow_and_match_census,
     ):
         run(fn)
     shutil.rmtree(TMP, ignore_errors=True)

@@ -602,6 +602,13 @@ def write_log(line, fx=None):
         conductor_log_guard.refuse_if_test(p)
         with open(p, "a", encoding="utf-8") as f:
             f.write("\n" + line)
+        import handoff_record as HR
+        m = re.match(r"^RESCUE PROPOSED: (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ) (\S+) (.*)", line.strip())
+        if m:
+            HR.shadow_write({"writer": "maturation_rescue", "ticket": "none", "about": "mod:" + m.group(2),
+                             "kind": "rescue proposed", "outcome": "alarm", "reason": "-",
+                             "evidence": "mod:" + m.group(2),
+                             "text": "RESCUE PROPOSED: %s %s" % (m.group(2), m.group(3))}, now=m.group(1))
         return "logged"
     except (OSError, ValueError, KeyError, TypeError) as e:
         return "conductor log failed: %s" % e

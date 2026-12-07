@@ -558,6 +558,27 @@
    "act": "read the Ops dispatcher escalation and act on its RAISE FIRST line"
   },
   {
+   "id": "maturation-alarms",
+   "match": {
+    "kind": [
+     "stage ceiling spent while a game sits free",
+     "hunt opened"
+    ]
+   },
+   "to": "Conductor",
+   "act": "read the Maturation Pipeline alarm and decide whether to release the ceiling or inspect the hunt"
+  },
+  {
+   "id": "whole-jobs-alarm",
+   "match": {
+    "kind": [
+     "no listed job active"
+    ]
+   },
+   "to": "Conductor",
+   "act": "check why no listed provider job is active"
+  },
+  {
    "id": "decisions",
    "match": {
     "kind": [

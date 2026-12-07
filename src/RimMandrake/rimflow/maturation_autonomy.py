@@ -3115,6 +3115,11 @@ def post_cards(rows, st, now, fx=None):
             else:
                 with open(conductor_log(), "a", encoding="utf-8") as f:
                     f.write(text)
+            import handoff_record as HR
+            HR.shadow_write({"writer": "maturation_dispatch", "ticket": "none", "about": "mod:" + row["mod"],
+                             "kind": "a stop that is his: card for the owner", "outcome": "info", "reason": "-",
+                             "evidence": "mod:" + row["mod"],
+                             "text": "Maturation Pipeline: a stop that is his (%s)" % row["mod"]}, now=now)
             posted[key] = now
             out.append(row["mod"])
         except OSError as e:
