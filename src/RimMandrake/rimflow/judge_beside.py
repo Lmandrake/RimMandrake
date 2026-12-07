@@ -1396,6 +1396,16 @@ def fault_key_tuple(refusal):
     )
 
 
+def earlier_reading(readings, test_id):
+    """The repair's reading of one earlier test, as {"class": ...}, or None when it gave none. A bare class word
+    ("green") is the same reading: a fault of form is repaired here, it does not stop the look (WreckedMachines blind
+    round, 2026-12-07T01:09Z: the fixer wrote {"<test>": "green"} and the look ended STOPPED)."""
+    reading = readings.get(test_id) if isinstance(readings, dict) else None
+    if isinstance(reading, str):
+        reading = {"class": reading.strip()}
+    return reading if isinstance(reading, dict) else None
+
+
 def fixer_launch_spec(judge_session_id, room, fixer_clone, model="opus", base_env=None):
     """Build the launch spec that continues the SAME judge session as the fixer, with a pool clone added as a second
     working folder (`--add-dir`). Refuses if `fixer_clone` is absent or is inside `room`."""
@@ -2467,8 +2477,8 @@ def run_card_remediation(root, mod, kind, commit, model, runner, inspect, *,
                 raise Refused("the repair did not give its command and red/green exit codes")
             readings = fix.get("earlier_tests") or {}
             for row in earlier:
-                reading = readings.get(row["test_id"]) if isinstance(readings, dict) else None
-                if not isinstance(reading, dict) or reading.get("class") not in ("green", "real_return", "wrong_test"):
+                reading = earlier_reading(readings, row["test_id"])
+                if reading is None or reading.get("class") not in ("green", "real_return", "wrong_test"):
                     raise Refused("the repair did not rerun earlier test %s" % row["test_id"])
                 regressions[row["test_id"]] = reading
         else:

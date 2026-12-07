@@ -235,6 +235,12 @@ def simulate(case, kind="live_game"):
 
 def main():
     import selftest_maturation as SM
+    # a bare class word for an earlier test is the same reading as {"class": ...}; no reading and a wrong shape are none
+    assert JB.earlier_reading({"t.py": "green"}, "t.py") == {"class": "green"}, "a bare class word is a reading"
+    assert JB.earlier_reading({"t.py": {"class": "real_return"}}, "t.py") == {"class": "real_return"}
+    assert JB.earlier_reading({"t.py": "green"}, "other.py") is None and JB.earlier_reading(["t.py"], "t.py") is None
+    assert JB.earlier_reading({"t.py": 0}, "t.py") is None
+    print("PASS earlier_reading")
     SM.stub_built()     # the look's fixture stands for a built mod; the mod-built door's cases: selftest_mod_built.py
     try:
         for case, kind in [("pass", "live_game"), ("circle", "live_game"), ("form", "live_game"),
