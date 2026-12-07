@@ -21,7 +21,7 @@
   also: FlowWorks, TerminalBiomes
 
 - design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md:405 (2026-09-07, process) "do not rule the coverage gap blind."
-  HOME design/RimMandrake/biome_rulings.md §🔴 The painted worldmap answers "which biomes exist": owner, 2026-10-28, ruled more than once
+  HOME design/RimMandrake/biome_rulings.md §The painted worldmap answers "which biomes exist"
   also: Stillsand
 
 - design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md:416 (2026-09-07, creature) "The blizzarisk is from the donor, not our canon."
@@ -37,7 +37,7 @@
   also: Stillsand, TerminalBiomes
 
 - design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md:632 (2026-09-07, biome) "**Ruled:** the per-tile neighbour analysis wins over the cluster-spec table in `FUNGALFOREST_RAID_MERGE_1.md`. The 16 **South…"
-  HOME design/RimMandrake/biome_rulings.md §🔴 The painted worldmap answers "which biomes exist": owner, 2026-10-28, ruled more than once
+  HOME design/RimMandrake/biome_rulings.md §The painted worldmap answers "which biomes exist"
   also: BlueDesert, Abyss, Wastes, TheRot
 
 - design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md:704 (2026-09-07, process) "**Ruled: session order is prove-then-work.** Before any bulk edit, read"
@@ -221,7 +221,7 @@
   also: none
 
 - design/RimMandrake/world_remake_2026-10-19/13_owner_rulings_2026-10-19.md:16 (2026-10-19, biome) "Give me ideas that would motivate something new for rocks right now."
-  HOME design/RimMandrake/biome_rulings.md §Each biome names its stones — owner, by card 2026-10-19
+  HOME design/RimMandrake/biome_rulings.md §Each biome names its stones
   also: FlowWorks
 
 - design/RimMandrake/world_remake_2026-10-19/13_owner_rulings_2026-10-19.md:17 (2026-10-19, process) "New feature ideas default to v2 | "Decide per idea at filing""
@@ -305,7 +305,7 @@
   also: UtilityCreatures
 
 - design/Jawa/worldbuilding/biomes/README_BIOME_GRAMMAR.md:120 (2026-09-05, creature) "Iconic Star Wars status protects completely."
-  HOME design/RimMandrake/biome_rulings.md §🔑 "Star Wars style" naming is NOT Star Wars IP — owner, 2026-09-22 (Q11a)
+  HOME design/RimMandrake/biome_rulings.md §"Star Wars style" naming is NOT Star Wars IP
   also: none
 
 - design/Jawa/worldbuilding/biomes/assailant_weapon_remnants.md:60 (2026-09-06, creature) "3. **The Horror content goes into dungeons** — hives, dens, burrows, the sinkhole into the cave network, the molting…"

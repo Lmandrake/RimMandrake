@@ -5,7 +5,7 @@
   also: Pyrelands, TheSump
 
 - design/Jawa/reconciled_lore/02_world.md:90 (2026-08-13, water) "1. **Thirst is DIFFERENTIAL**: Jawa and desert-natives need much less; offworld xenotypes normal; aquatics/heavy-bodied…"
-  HOME design/RimMandrake/biome_rulings.md §Natives drink their own environmental water — owner, 2026-11-01
+  HOME design/RimMandrake/biome_rulings.md §Natives drink their own environmental water
   also: none
 
 - design/Jawa/reconciled_lore/02_world.md:97 (2026-08-13, water) "3. **Most desert water is saline or contaminated**; purification is expensive v2 tech *for the player* — the Deepwater…"
