@@ -17,7 +17,7 @@ Range of situations tested:
        returned litCell only on Lit, and never sends a letter on Disabled/WaitingNoUpwindFuel.
   2. One-store census + kernel fixture (`one_ash_one_smoke_harm`):
      - Census over Pyrelands About/, Defs/, Patches/, Source/ (comments stripped):
-       * About.xml requires mandrake.rm.ignition (modDependencies + loadAfter);
+       * About.xml requires mandrake.rm.ignition (modDependencies + loadAfter, with no reverse order);
        * NO second loose-ash store (no `class PyrelandsAsh`, no PyrelandsAshSand.cs / PyrelandsAshCover.cs /
          PyrelandsAshDust.cs, no RM_AshDustExtension, no sandRate > 0 on AshFall or Cinderfall);
        * NO second lung condition (no `<defName>RM_FE_SmokeChoke</defName>`, no MapComponent_RM_SmokeWeather);
@@ -240,6 +240,11 @@ def check_census(mod: Path) -> list[str]:
             faults.append("About/About.xml modDependencies missing mandrake.rm.ignition")
         if "mandrake.rm.ignition" not in after:
             faults.append("About/About.xml loadAfter missing mandrake.rm.ignition")
+
+        for tag in ("loadBefore", "forceLoadBefore"):
+            before = {(el.text or "").strip().lower() for el in aroot.findall(f"{tag}/li")}
+            if "mandrake.rm.ignition" in before:
+                faults.append(f"About/About.xml {tag} contradicts the Ignition loadAfter requirement")
 
     # 2. Removed files must be absent
     removed_files = [

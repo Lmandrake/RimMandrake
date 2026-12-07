@@ -49,6 +49,7 @@ IGNITION_0.1.0_WALK_LABELLED). Report: a big grass fire reads as an orange glow 
 from __future__ import annotations
 
 import argparse
+from fnmatch import fnmatchcase
 import json
 import os
 import re
@@ -139,6 +140,18 @@ def _camel(pascal: str) -> str:
     return pascal[0].lower() + pascal[1:] if pascal else pascal
 
 
+def _compile_include_matches(path: list[str], pattern: list[str]) -> bool:
+    for index, segment in enumerate(pattern):
+        if segment == "**":
+            return any(
+                _compile_include_matches(path[depth:], pattern[index + 1:])
+                for depth in range(index, len(path) + 1)
+            )
+        if index >= len(path) or not fnmatchcase(path[index], segment):
+            return False
+    return len(path) == len(pattern)
+
+
 def static_checks() -> list[str]:
     findings: list[str] = []
 
@@ -222,10 +235,10 @@ def static_checks() -> list[str]:
             if rel.startswith(("SelfTest/", "obj/", "bin/")):
                 continue
             prod_cs.append(rel)
-        import fnmatch
-        patterns = [p.replace("**/", "*") for p in included if "*" in p]   # a wildcard Include covers its folder
+        patterns = [p.split("/") for p in included if "*" in p or "?" in p]
         for rel in prod_cs:
-            if rel not in included and not any(fnmatch.fnmatch(rel, p) for p in patterns):
+            parts = rel.split("/")
+            if rel not in included and not any(_compile_include_matches(parts, p) for p in patterns):
                 findings.append(f"RimMandrake_Ignition.csproj missing <Compile Include=\"{rel}\" />")
 
     # 5. Settings parity between RM_IgnitionSettingsData.cs and RM_IgnitionSettings.cs

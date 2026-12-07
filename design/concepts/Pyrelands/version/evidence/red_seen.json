@@ -52,17 +52,17 @@
   "test_blob": "3edda7da214c160278d10f9cc0349a875413d09e"
  },
  "T_BURN_UPWIND_FIXTURE_OFFLINE": {
-  "at": "2026-12-06T17:05:29Z",
+  "at": "2026-12-07T10:04:15Z",
   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_ignition_handoff.py --only upwind",
   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_ignition_handoff.py",
   "last": "PYRELANDS_IGNITION_HANDOFF: FAIL (1 fault(s), worst=PyrelandsFireFront.cs does not call RM_IgnitionIncomingFire.TryStart)",
-  "patch": "--- a/src/RimMandrake/Pyrelands/Source/PyrelandsFireFront.cs\n+++ b/src/RimMandrake/Pyrelands/Source/PyrelandsFireFront.cs\n@@ -300,7 +300,8 @@\n         private bool TryStartFront(out IntVec3 litCell, out IncomingFireStatus status)\n         {\n             List<IntVec3> candidates = CollectUpwindEdgeCandidates();\n-            if (RM_IgnitionIncomingFire.TryStart(map, candidates, map.Center, \"pyrelands_burn\", \"PyrelandsClock\",\n+            if (// PLANTED FAULT\n+            status = IncomingFireStatus.Disabled; litCell = IntVec3.Invalid; return false; // RM_IgnitionIncomingFire.TryStart(map, candidates, map.Center, \"pyrelands_burn\", \"PyrelandsClock\",\n                     out litCell, out status) && status == IncomingFireStatus.Lit && litCell.IsValid)\n             {\n                 lastOrigin = litCell;\n",
+  "patch": "--- a/src/RimMandrake/Pyrelands/Source/PyrelandsFireFront.cs\n+++ b/src/RimMandrake/Pyrelands/Source/PyrelandsFireFront.cs\n@@ -343,7 +343,7 @@\n         private bool TryStartFront(out IntVec3 litCell, out IncomingFireStatus status)\n         {\n             List<IntVec3> candidates = CollectUpwindEdgeCandidates();\n-            if (RM_IgnitionIncomingFire.TryStart(map, candidates, map.Center, \"pyrelands_burn\", \"PyrelandsClock\",\n+            if (RM_IgnitionIncomingFire.DisabledPlant(map, candidates, map.Center, \"pyrelands_burn\", \"PyrelandsClock\",\n                     out litCell, out status) && status == IncomingFireStatus.Lit && litCell.IsValid)\n             {\n                 lastOrigin = litCell;\n",
   "patch_files": [
    "src/RimMandrake/Pyrelands/Source/PyrelandsFireFront.cs"
   ],
-  "patch_sha": "ed415b34e4dd19e4",
+  "patch_sha": "11ce68dd4576f571",
   "rc": 1,
-  "test_blob": "52e77f359608b952f27ccbba23703ff5a8fa1ab3"
+  "test_blob": "ee6577f90f666cf74f81eea21c7afcf8625fe968"
  },
  "T_CONDITIONS_NOT_BIOME_OFFLINE": {
   "at": "2026-12-06T23:34:55Z",
@@ -210,17 +210,17 @@
   "test_blob": "c42de89c7d72ef7e68d403f4a08783b11a923da6"
  },
  "T_PYRELANDS_ONE_STORE_CENSUS_OFFLINE": {
-  "at": "2026-12-06T17:06:17Z",
+  "at": "2026-12-07T10:04:13Z",
   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_ignition_handoff.py --only census",
   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_ignition_handoff.py",
-  "last": "PYRELANDS_IGNITION_HANDOFF: FAIL (1 fault(s), worst=RM_FE_Weather_AshFall still sets sandRate=0.5 (must be 0: Ignition owns loose ash))",
-  "patch": "--- a/src/RimMandrake/Pyrelands/Defs/WeatherDefs/AshFall.xml\n+++ b/src/RimMandrake/Pyrelands/Defs/WeatherDefs/AshFall.xml\n@@ -52,7 +52,7 @@\n     <moveSpeedMultiplier>0.95</moveSpeedMultiplier>\n     <rainRate>0</rainRate>\n     <snowRate>0</snowRate>\n-    <sandRate>0</sandRate>\n+    <sandRate>0.5</sandRate>\n     <modExtensions>\n       <li Class=\"RimMandrake.Ignition.RM_IgnitionWeatherAsh\" MayRequire=\"mandrake.rm.ignition\">\n         <amount>1.0</amount>\n",
+  "last": "PYRELANDS_IGNITION_HANDOFF: FAIL (1 fault(s), worst=About/About.xml loadBefore contradicts the Ignition loadAfter requirement)",
+  "patch": "--- a/src/RimMandrake/Pyrelands/About/About.xml\n+++ b/src/RimMandrake/Pyrelands/About/About.xml\n@@ -64,4 +64,5 @@\n     <li>ludeon.rimworld.odyssey</li>\n     <li>ludeon.rimworld.biotech</li>\n   </loadAfter>\n+  <loadBefore><li>mandrake.rm.ignition</li></loadBefore>\n </ModMetaData>\n",
   "patch_files": [
-   "src/RimMandrake/Pyrelands/Defs/WeatherDefs/AshFall.xml"
+   "src/RimMandrake/Pyrelands/About/About.xml"
   ],
-  "patch_sha": "6cbb57f09f51a0dc",
+  "patch_sha": "ea33d27adb16a28b",
   "rc": 1,
-  "test_blob": "52e77f359608b952f27ccbba23703ff5a8fa1ab3"
+  "test_blob": "ee6577f90f666cf74f81eea21c7afcf8625fe968"
  },
  "T_ROOF_WITHER_OFFLINE": {
   "at": "2026-11-27T09:15:13Z",
