@@ -3791,6 +3791,8 @@ def decide_blind(cfg, s, f, row, put, now, account, live_total, releases=None, f
         retry, retry_kind = last, "stopped"     # the card look ended on a real stop: a fresh look, on HEAD
     elif last and loop_passed(f, end):
         retry, retry_kind = last, "stopped"     # its judge loop repaired and a validation look passed: a fresh look, on HEAD
+    elif last and look_answered(last, end):
+        retry, retry_kind = last, "stopped"     # a clear answered this look's end: a fresh look, on HEAD
     resume = retry_kind == "killed"     # a killed judge's half-written cycle is resumed, not unfinished
     if owed == "no exit block" and not resume:
         put("cycle_unfinished", "nothing is live and %s has no exit block" % summ,
@@ -3877,9 +3879,15 @@ def decide_blind(cfg, s, f, row, put, now, account, live_total, releases=None, f
     if retry:
         row["retry_of"] = dict(retry)
         row["retry_kind"] = retry_kind
-    again = (", try %d of %d after look %s ended on a real stop (%s)" % (
-        len(retry.get("stopped_before") or []) + 2, AUT.tries_most(cfg, mod), retry.get("unit"),
-        str((end or {}).get("why") or "-")) if retry_kind == "stopped" else retried(cfg, retry, mod))
+    if retry_kind == "stopped" and look_answered(retry, end):
+        again = ", a fresh look after look %s ended %s and a clear answered it" % (
+            retry.get("unit"), (end or {}).get("cause") or "-")
+    elif retry_kind == "stopped":
+        again = ", try %d of %d after look %s ended on a real stop (%s)" % (
+            len(retry.get("stopped_before") or []) + 2, AUT.tries_most(cfg, mod), retry.get("unit"),
+            str((end or {}).get("why") or "-"))
+    else:
+        again = retried(cfg, retry, mod)
     put("launch", "blind cycle %s owed, nothing live or recorded on it, the visit's first automatic cycle%s (%s)" % (
         n, again, account[1]))
     return True
@@ -3982,6 +3990,17 @@ def look_retriable(cfg, x, end, mod=None):
     the card's spend line are the loop's own stops: never retried (look_stop_said)."""
     return bool(end and end.get("cause") == "real_stop" and not x.get("failed")
                 and AUT.tries_left(cfg, mod, len(x.get("stopped_before") or []) + 1))
+
+
+def look_answered(x, end):
+    """-> True when `clear` answered this card look's end: the entry carries the clear's time (cleared_at) and the
+    look's judge_loop record is at or before it. The stop of a card look is derived on every tick from its book entry
+    and that record, so a clear that kept the entry left the stop standing (Ignition 2026-12-07: cleared 12:17 AM
+    PST, stopped again on the same circle record at 12:21 AM PST). An end recorded after the clear, or one whose
+    time cannot be read, is not answered."""
+    at = x.get("cleared_at") if isinstance(x, dict) else None
+    t = _ts((end or {}).get("at"))
+    return (bool(end) and isinstance(at, (int, float)) and not isinstance(at, bool) and t is not None and t <= at)
 
 
 def look_stop_said(cfg, n, x, end, mod):
@@ -7838,6 +7857,17 @@ def _clear(o):
             s[book] = [x for x in s[book] if not any(x is g for g in gone)]
             released[book] = gone
             ended += [x["unit"] for x in gone if x.get("unit")]
+    # a card look (program_look) has no detached record, so it is never released above; its stop is derived on each
+    # tick from the entry and its judge_loop record. Stamp the clear on it: an end at or before this time is answered
+    # and gets a fresh look on HEAD (look_answered); an end after it stops again.
+    stamped = []
+    for x in s.get("blind_auto") or []:
+        if isinstance(x, dict) and x.get("program_look") and x.get("unit"):
+            x["cleared_at"] = time.time()
+            stamped.append(x["unit"])
+    if stamped:
+        released["answered_looks"] = stamped
+        was = was or {"why": "a stop of card look(s) %s recorded up to now is answered" % ", ".join(stamped)}
     if ended and not was:
         was = {"why": "the automatic run(s) %s ended and wrote no record" % ", ".join(ended)}
     s.setdefault("cleared", []).append({"at": time.time(), "why": o.why, "was": was, "released": released})
@@ -7849,6 +7879,9 @@ def _clear(o):
               len(released.get("fixers") or {}),
               len(released.get("blind_auto") or []) + len(released.get("ingame_auto") or [])
               + len(released.get("ingame_share") or [])))
+    if released.get("answered_looks"):
+        print("ANSWERED card look(s) %s: an end recorded up to now gets a fresh look on HEAD; a later end stops again"
+              % ", ".join(released["answered_looks"]))
     print(HAND_NOTE % ("clear-%s-%d" % (o.mod, s["cleared"][-1]["at"])))
     return 0
 

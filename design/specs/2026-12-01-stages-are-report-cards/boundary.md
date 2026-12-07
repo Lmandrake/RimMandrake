@@ -191,6 +191,10 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   the loop (a REFUSE from a brief that is not CALIBRATED) is read by its sealed look row, and its stop names the
   Conductor's one more look; the tick calibrates the brief itself before that look. Only a look that left no record
   reads "wrote no record". A card look's relaunch is never a session resume.
+- **a-clear-answers-the-stopped-look-it-read.**
+  `maturation_dispatch.py clear <Mod>` stamps the time of the clear on each card look in the mod's book. A stop that
+  the tick derives from a card look's judge_loop record at or before that time is answered: the next tick starts a
+  fresh look on HEAD, and the relaunch carries the stopped look. A record after the clear stops again, as before.
 - **no-card-look-starts-under-an-uncalibrated-brief.**
   Before the tick launches a card look, it reads the calibration of the look judges' brief (`blind_round` and
   `code_fix`, `LOOK_CAL_FAMILIES`). When one is not CALIBRATED, the tick starts one calibration unit

@@ -445,6 +445,58 @@ def t_a_stopped_look_is_read_by_its_cause():
                        (("none", none), ("real", real), ("spent", spent), ("circle", circle), ("spend", spend))]))
 
 
+def t_a_clear_answers_the_stopped_look_it_read():
+    """Ignition 2026-12-07: `maturation_dispatch.py clear Ignition` at 12:17 AM PST lifted only an old stored stop. The
+    circle stop of look rm-card-look-ignition-1-37c47ab3730f is derived on each tick from its blind_auto entry and its
+    judge_loop record, and clear kept that entry (a card look has no detached record), so the tick read the same stop
+    again at 12:21 AM PST. A clear now answers each ended card look: its end at or before the clear gets a fresh look
+    on HEAD; an end recorded after the clear still stops."""
+    import contextlib
+    import io
+    unit = "rm-card-look-testmod-1-cccccccccccc"
+    end_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(NOW - 3600))
+    circle = {"kind": "judge_loop", "look_kind": "blind_round", "mod": MOD, "cause": "circle", "at": end_at,
+              "unit": unit, "commit": "b" * 40, "looks": ["LOOK-1"], "repairs": [],
+              "needs_conductor": ["fault key returned"]}
+    x = {"cycle": 1, "visit_id": "0.3.0#1", "at": NOW - 7200, "program_look": True, "unit": unit,
+         "cap_tokens": 1_000_000}
+
+    def tick(state, events):
+        rows, launches = MD.decide(cfg(), state, {MOD: blind_facts(live_units=[], look_ends=events)}, NOW)
+        return rows[0], list(launches)
+
+    before = tick({"mods": {MOD: {"blind_auto": [dict(x)]}}}, [circle])
+    sd = tempfile.mkdtemp(prefix="clear_answers_", dir=_TMP)
+    was = os.environ.get("RM_MATURATION_DISPATCH_DIR")
+    try:
+        os.environ["RM_MATURATION_DISPATCH_DIR"] = sd
+        with open(os.path.join(sd, "state.json"), "w") as fh:
+            json.dump({"mods": {MOD: {"blind_auto": [dict(x)]}}}, fh)
+        with patch.object(MD.DH, "read_record", return_value=None), patch.object(MD.time, "time", return_value=NOW), \
+                contextlib.redirect_stdout(io.StringIO()):
+            rc = MD.main(["clear", MOD, "--why", "selftest: the circle was answered"])
+        with open(os.path.join(sd, "state.json")) as fh:
+            cleared = json.load(fh)
+    finally:
+        if was is None:
+            os.environ.pop("RM_MATURATION_DISPATCH_DIR", None)
+        else:
+            os.environ["RM_MATURATION_DISPATCH_DIR"] = was
+    after = tick(cleared, [circle])
+    later = dict(circle, at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(NOW - 60)))
+    entry = cleared["mods"][MOD]["blind_auto"][-1]
+    new_end = tick({"mods": {MOD: {"blind_auto": [dict(entry, cleared_at=NOW - 1800)]}}}, [later])
+    return ok(before[0]["decision"] == "stopped" and rc == 0
+              and after[0]["decision"] == "launch" and MOD in after[1]
+              and after[0].get("retry_kind") == "stopped" and (after[0].get("retry_of") or {}).get("unit") == unit
+              and entry.get("cleared_at") == NOW and new_end[0]["decision"] == "stopped" and not new_end[1],
+              "a-clear-answers-the-stopped-look-it-read: a circle stops; after `clear` the next tick launches a fresh "
+              "look on HEAD for the look whose end the clear answered; an end recorded after the clear stops again "
+              "(before=%s; rc=%s; after=%s %s; new_end=%s)" % (
+                  before[0]["decision"], rc, after[0]["decision"], (after[0].get("why") or "")[:120],
+                  new_end[0]["decision"]))
+
+
 def t_no_card_look_starts_under_an_uncalibrated_brief():
     """ExplosiveKnockback 0.3.0, 2026-12-06: the tick launched a card look (about 1.5 M tokens) under a blind_round
     brief that read UNTESTED; its REFUSE could start nothing, and the tick paused for a hand calibration. The tick now
@@ -4238,6 +4290,7 @@ def main(argv=None):
              t_whole_version_build_launch_gets_all_owed_bars,
              t_a_judge_owed_and_not_asked_is_started,
              t_a_stopped_look_is_read_by_its_cause,
+             t_a_clear_answers_the_stopped_look_it_read,
              t_a_failed_line_item_opens_its_cards,
              t_the_walk_brief_waits_for_the_other_cards,
              t_an_earlier_card_met_again_completes_in_a_later_stage,
