@@ -120,3 +120,4 @@
 {"claim_id": null, "event": "end", "machine": "MT-515497", "outcome": "handed_back", "reason": "no outcome check on marked ticket", "sha": null, "ticket": "RIMMANDRAKE_FIT_PUBLISH_DOOR_TO_BUDGET_WHEN_POINTER_STALE", "ticket_event_ts": "2026-12-07T01:08:45Z", "time": "2026-12-07T01:48:48Z"}
 {"claim_id": null, "event": "end", "machine": "MT-515497", "outcome": "handed_back", "reason": "no outcome check on marked ticket", "sha": null, "ticket": "RIMMANDRAKE_BOUND_JUDGE_LOOK_PACKET_AND_ESCAPE_AT_500K", "ticket_event_ts": "2026-12-07T01:46:48Z", "time": "2026-12-07T02:01:30Z"}
 {"claim_id": "gw-296124fa2906", "event": "take", "machine": "MT-515497", "ticket": "RIMMANDRAKE_PLANT_WEEKLY_NEED_20261213_WATCHED_FROM_OUTSIDE", "time": "2026-12-07T02:05:11Z"}
+{"claim_id": "gw-8f9fb0a335df", "event": "take", "machine": "MT-515497", "ticket": "RIMMANDRAKE_READ_FOLLOW_THROUGH_SAMPLE_20261206_FRESH_EYES", "time": "2026-12-07T02:08:46Z"}
