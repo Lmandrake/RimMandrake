@@ -2279,6 +2279,50 @@ def t_a_screen_scene_is_pictured_by_the_games_screen_capture():
               "missing screen picture stops the look: asked %s, copied %s, plain %s, no file %s" % (tools, body, plain_asked, blank))
 
 
+def t_a_screen_scene_with_ppc_is_shot_at_that_measured_zoom():
+    """A screen scene whose contract names `ppc` is shot by the play-zoom path (modcheck/play_zoom.py): a probe at the
+    current zoom learns px per cell, then each rect is shot with the rootSize that gives `ppc`, measured on the reply, and
+    copied into the room. Seen live 2026-12-06 (ArchBig, sc_gallery on the walk save): the plain screen capture of a 28-cell
+    rect came out at about 38 px per cell, and the judge refused reads_at_play_zoom, no_english and not_dirt because the
+    bars are read at 64 px. A shot that misses the zoom twice stops the look as COULD NOT LOOK. Red before: the screen
+    scene was shot once at the current zoom with no rootSize."""
+    folder = tempfile.mkdtemp(dir=_TMP)
+    shots = tempfile.mkdtemp(dir=_TMP)
+    asked = []
+
+    class Bridge:
+        def __init__(self, k=64.0 * 24, honest=True):
+            self.k, self.honest = k, honest
+
+        def call(self, tool, args):
+            asked.append((tool, dict(args)))
+            if tool != "rimworld/screenshot_cell_rect":
+                return {"success": True}
+            root = float(args.get("rootSize") or 24)
+            ppc = self.k / root if self.honest else 19.7
+            w, h = args["width"], args["height"]
+            p = os.path.join(shots, "%s__cell_rect.png" % args.get("fileName", "x"))
+            with open(p, "wb") as f:
+                f.write(("ppc %.1f" % ppc).encode())
+            return {"success": True, "path": p, "appliedRootSize": root, "clipRect": {"width": w * ppc, "height": h * ppc},
+                    "paddedRect": {"width": w, "height": h}}
+
+    contract = {"bars": ["B1"], "captures": {"page": [10, 10, 6, 4]}, "capture_with": "screen", "ppc": 64}
+    got = JB.LiveEvidence(_TMP, MOD, "b", contract, folder, Bridge(), "fixture").take_capture("page")
+    roots = [a.get("rootSize") for t, a in asked if t == "rimworld/screenshot_cell_rect"]
+    body = open(got["path"], "rb").read() if os.path.isfile(got.get("path", "")) else b""
+    del asked[:]
+    try:
+        JB.LiveEvidence(_TMP, MOD, "b", contract, folder, Bridge(honest=False), "fixture").take_capture("page")
+        off = "taken"
+    except JB.CouldNotLook:
+        off = "could not look"
+    return ok(roots[:1] == [None] and roots[1:] == [24.0] and body == b"ppc 64.0" and os.path.dirname(got["path"]) == folder
+              and off == "could not look",
+              "a screen scene with ppc is probed, then shot at the rootSize that gives ppc, and a zoom it cannot reach stops "
+              "the look: rootSizes %s, copied %r, wrong zoom %s" % (roots, body, off))
+
+
 def t_live_look_fingerprint_ignores_the_call_envelope():
     """The bridge stamps every reply with its own operation id and duration. A paused game read twice has one
     fingerprint; a thing that changed gives another. Seen live 2026-12-04: two looks on a paused game were voided as
@@ -4143,6 +4187,7 @@ def main(argv=None):
              t_live_look_reads_every_thing_of_a_crowded_station,
              t_live_look_fingerprint_ignores_the_call_envelope,
              t_a_screen_scene_is_pictured_by_the_games_screen_capture,
+             t_a_screen_scene_with_ppc_is_shot_at_that_measured_zoom,
              t_live_look_refuses_stale_xml_and_accepts_the_loaded_commit,
              t_the_deployed_payload_of_a_homed_mod_is_read_home_by_home,
              t_live_builder_reloads_under_one_unit,

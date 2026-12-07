@@ -2813,7 +2813,20 @@ class LiveEvidence:
             # The game's own screen capture of the rect, copied into the room: jawa/artboard_capture drew one of five Graffiti
             # wall rows where this capture of the same rect at the same tick drew all (ArchBig, 2026-12-06,
             # RIMMANDRAKE_REPAIR_ARTBOARD_CAPTURE_DRAWS_ONE_GRAFFITI_ROW; its cause not found in one pass of captures).
-            shot = self.call("rimworld/screenshot_cell_rect", x=x, z=z, width=w, height=h, paddingCells=0)
+            if self.contract.get("ppc"):
+                # A bar read at play zoom is judged at that zoom, measured on the picture (modcheck/play_zoom.py): the plain screen
+                # capture of a 28-cell rect came out at about 38 px per cell, and the judge refused three gallery bars for it
+                # (ArchBig, 2026-12-06). A rect taller or wider than the screen at that zoom is shot in parts and stitched.
+                modcheck = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Utils", "modcheck")
+                if modcheck not in sys.path:
+                    sys.path.insert(0, modcheck)
+                import play_zoom
+                if getattr(self, "_zoom", None) is None:
+                    self._zoom = play_zoom.Calibration()
+                shot = {"success": True, "path": play_zoom.shoot(self, self._zoom, (x, z, w, h), 0, int(self.contract["ppc"]), stem,
+                                                                  CouldNotLook)}
+            else:
+                shot = self.call("rimworld/screenshot_cell_rect", x=x, z=z, width=w, height=h, paddingCells=0)
             made = game_path_here(str(shot.get("croppedPath") or shot.get("path") or ""))
             if not shot.get("success") or not made or not os.path.isfile(made):
                 raise CouldNotLook("the program could not take a fresh screen capture of %s" % name)

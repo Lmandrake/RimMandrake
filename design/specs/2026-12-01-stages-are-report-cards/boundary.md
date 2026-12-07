@@ -327,6 +327,11 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   (`rimworld/screenshot_cell_rect`), copied into the judge's room; any other scene keeps the off-screen artboard
   (`jawa/artboard_capture`); a screen capture that writes no file stops the look as COULD NOT LOOK. (The case: the
   artboard drew one of five Graffiti wall rows, and a judge refused marks it could not see.)
+- **a-screen-scene-with-ppc-is-shot-at-that-measured-zoom.**
+  A screen scene whose contract also names `ppc` is shot at that many pixels per cell, measured on each picture
+  (`modcheck/play_zoom.py`: a probe at the current zoom, then the zoom that gives `ppc`; a rect larger than the screen
+  is shot in parts and stitched); a zoom it cannot reach stops the look as COULD NOT LOOK. (The case: a 28-cell gallery
+  rect came out at about 38 px per cell, and a judge refused three bars that are read at 64.)
 - **the-look-holds-the-game's-lock.**
   From the start of a look at a live game to its seal, the game's driver lock names the look; after the seal it
   names the builder run again.
