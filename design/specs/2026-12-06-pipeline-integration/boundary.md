@@ -46,6 +46,7 @@ Offline simulation: yes (`design.md` §8). The replay runs the real `write` and 
 - written (`record`) → repeated (`repeat`, any number of times, while unsettled) → settled (`settle`, once).
 - written → late (past its limit, unsettled): it stays in its own inbox, and the Conductor's inbox holds one entry for
   its receiver. A late record is settled like any other.
+- A `ticket closed` result settles earlier pending close refusals for the same ticket (close hand-off boundary).
 - A settled record never changes again. A later write of the same case is a new record with a new key.
 
 ## PROMISES (each one is owed a test of the same name)

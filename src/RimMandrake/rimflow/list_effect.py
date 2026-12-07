@@ -469,6 +469,15 @@ def _close_cause(text):
     return next(((cause, brief, repair) for cause, rx, brief, repair in CLOSE_CAUSES if rx.search(body)), None)
 
 
+def close_repair(iid, said):
+    """Return the known refusal cause and its repair for this item, or None."""
+    match = _close_cause(_refusal_text(said))
+    if match:
+        cause, _, repair = match
+        return cause, repair.format(item=iid)
+    return None
+
+
 def _refusal_head(why):
     """-> the <cause> inside 'close refused (<cause>): ...' (allowing nested parens such as '(--sha)'), else None."""
     s = str(why or "")
@@ -489,14 +498,13 @@ def same_run_refusal(iid, said):
     """-> form_fault.refusal(...) ('REFUSED (form): ...\\nREPAIR: ...') returning a repairable close refusal with its
     concrete path to pass directly to the closing run so the same run repairs and runs `cli.py close` again (CLAUDE.md
     §A fault of form is repaired where it is found). -> None for an unknown cause or empty input. Never raises."""
-    text = _refusal_text(said)
-    match = _close_cause(text)
+    item = str(iid or "").strip() or "<ID>"
+    match = close_repair(item, said)
     if not match:
         return None
-    cause, _, repair = match
-    item = str(iid or "").strip() or "<ID>"
+    cause, repair = match
     import form_fault as FF
-    return FF.refusal("%s: %s: %s" % (item, cause, text), repair.format(item=item))
+    return FF.refusal("%s: %s: %s" % (item, cause, _refusal_text(said)), repair)
 
 
 def lane_takes(it):

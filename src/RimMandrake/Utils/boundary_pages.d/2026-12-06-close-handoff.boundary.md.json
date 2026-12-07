@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-06-close-handoff/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_handoff_record_close.py"
+}

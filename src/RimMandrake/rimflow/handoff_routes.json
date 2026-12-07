@@ -49,7 +49,7 @@
   "work_desktop_door": "shadow",
   "repairs_told": "shadow",
   "hand": "shadow",
-  "rimflow_close": "shadow",
+  "rimflow_close": "live",
   "Operations": "shadow"
  },
  "receivers": [
@@ -189,7 +189,14 @@
   "headless Conductor run report",
   "the window's own note or report",
   "incident read",
-  "ticket closed"
+  "ticket closed",
+  "close refused (a card's picked option names work the close does not account for)",
+  "close refused (an operational item needs its live line)",
+  "close refused (unbuilt parts named without a remainder ticket)",
+  "close refused (the close commit (--sha) is missing, unpublished or wrong)",
+  "close refused (a guard)",
+  "close refused (an owed criterion)",
+  "close refused (other)"
  ],
  "rows": [
   {
@@ -417,6 +424,20 @@
    },
    "to": "list_dispatch",
    "act": "one work run that shapes the ticket (rimflow shape) and then does the work"
+  },
+  {
+   "id": "close-refused-no-ticket",
+   "match": {
+    "writer": [
+     "rimflow_close"
+    ],
+    "reason": [
+     "close-refused"
+    ],
+    "ticket": "none"
+   },
+   "to": "nobody",
+   "act": "the closer must name an existing ticket"
   },
   {
    "id": "close-refused-first",

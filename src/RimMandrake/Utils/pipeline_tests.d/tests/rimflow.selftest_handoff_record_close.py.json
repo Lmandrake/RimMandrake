@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_handoff_record_close.py",
+  "seconds": 3,
+  "inputs": [
+    "src/RimMandrake/rimflow/cli.py",
+    "src/RimMandrake/rimflow/model.py",
+    "src/RimMandrake/rimflow/list_effect.py",
+    "src/RimMandrake/rimflow/handoff_record.py",
+    "src/RimMandrake/rimflow/handoff_routes.json"
+  ],
+  "_why": "Close writes the refusal repair and the successful close into the hand-off journal."
+}

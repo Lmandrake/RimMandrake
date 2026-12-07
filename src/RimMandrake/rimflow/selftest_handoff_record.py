@@ -366,8 +366,9 @@ def t_the_bridge_writes_a_conductor_line():
                 outcome="refused"), path=p, table=t, now=T0, state_of=no_ledger, conductor_log=log)
     txt = open(log).read()
     assert "NEEDS CONDUCTOR (handoff rimflow_close)" in txt and "T_ONE_TWO" in txt, "no bridge line: %r" % txt
+    t["writers"]["rimflow_close"] = "shadow"
     H.write(rec(writer="rimflow_close", ticket="T_SHADOWED", kind="close-fix run ended, close still refused (guard)",
-                reason="close-refused", outcome="refused"), path=p, table=TABLE, now=T0, state_of=no_ledger,
+                reason="close-refused", outcome="refused"), path=p, table=t, now=T0, state_of=no_ledger,
             conductor_log=log)
     assert "T_SHADOWED" not in open(log).read(), "a shadow writer's record was bridged"
 

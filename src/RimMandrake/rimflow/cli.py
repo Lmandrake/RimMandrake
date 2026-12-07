@@ -3108,7 +3108,7 @@ def _live_gate(verb, args, it, sha):
 
 
 def _check_close_live(args, it, evs, seat):
-    """The shared Workshop Pipeline close gate. Return (line, None), or (None, the CLI result that leaves it open)."""
+    """Return (live line, pending exit code, refusal). A missing reading leaves the refusal empty."""
     import fcntl
     import list_effect as LE
     import live_line
@@ -3117,12 +3117,12 @@ def _check_close_live(args, it, evs, seat):
     got = LE.live_changes(it.id, root)
     if not got.ok:
         print("close: could not look at %s's published changes: %s" % (it.id, got.cause))
-        return None, LE.LIVE_BLIND
+        return None, LE.LIVE_BLIND, None
     changes = got.value
     line = args.live or it.live
     declared = next((body for name, body in read_prose(it.id) if name.lower() == "live" and body), None) if not line else None
     if not changes and not declared:
-        return _live_gate("close", args, it, None), None
+        return _live_gate("close", args, it, None), None, None
 
     line = line or declared
     candidates = [line] if line else []
@@ -3136,7 +3136,7 @@ def _check_close_live(args, it, evs, seat):
         unit = LE._git(root, "show", sha + ":" + path)
         if not unit.ok:
             print("close: could not look at %s's %s: %s" % (it.id, path, unit.cause))
-            return None, LE.LIVE_BLIND
+            return None, LE.LIVE_BLIND, None
         candidates.extend(m.strip() for m in re.findall(r"^#\s*Live:[ \t]*(.+)$", unit.value, re.M))
     if not candidates and latest and all(status != "D" for _, status in latest.values()):
         inferred = _infer_live([(path, sha) for path, (sha, _) in latest.items()])
@@ -3147,7 +3147,7 @@ def _check_close_live(args, it, evs, seat):
     for line in candidates:
         why = live_line.check_where_run(line, not_before=since)
         if not why:
-            return line, None
+            return line, None, None
 
     where = changes[0][0] if changes else "the item's promise"
     repair = line or "<live line that holds>"
@@ -3166,7 +3166,7 @@ def _check_close_live(args, it, evs, seat):
             if not noted(model.read()):
                 _emit({"seat": seat, "event": "note", "id": it.id, "text": note}, quiet=True)
     print(LE.LIVE_WAIT_PREFIX + note)
-    return None, 0      # publish the note, if written. The close caller reads the pending line above.
+    return None, 0, note      # publish the note, if written. The close caller reads the pending line above.
 
 
 def cmd_live(args, seat):
@@ -3475,8 +3475,46 @@ def _file_remainder(args, seat, w, parts):
     return ev["id"]
 
 
+def _write_close_handoff(record):
+    from rimflow import handoff_record as handoff
+
+    path = os.environ.get(handoff.ENV_JOURNAL)
+    if not path and os.path.realpath(model.EVENTS) != os.path.join(model.REAL_LEDGER, "events.jsonl"):
+        path = os.path.join(os.path.dirname(model.EVENTS), "handoffs.jsonl")
+    try:
+        handoff.write(dict(record, writer="rimflow_close"), path=path)
+    except (OSError, handoff.Refused) as exc:
+        print("close: could not record the hand-off: %s" % exc, file=sys.stderr)
+
+
+def _close_refused(iid, it, said, repair=None):
+    from rimflow import list_effect
+
+    state = getattr(it, "state", None)
+    record = {"outcome": "refused", "reason": "close-refused", "evidence": said}
+    if state is None:
+        record["about"] = "run:rimflow-close:" + iid
+    else:
+        record.update(ticket=iid, ticket_state=state if state in model.TERMINAL else "open")
+    match = list_effect.close_repair(iid, said)
+    cause, default_repair = match or ("other", "follow the path to pass in the refusal: " + said)
+    record.update(kind="close refused (%s)" % cause, next_act=repair or default_repair)
+    _write_close_handoff(record)
+
+
 def cmd_close(args, seat):
     evs, w = load()
+    _LAST_DIE.clear()
+    try:
+        return _close(args, seat, evs, w)
+    except SystemExit:
+        if _LAST_DIE:
+            said = _LAST_DIE[-1]
+            _close_refused(args.id, _replay_now().items.get(args.id), said)
+        raise
+
+
+def _close(args, seat, evs, w):
     _card_owed_or_die(args, evs)
     no_code = (args.no_code or "").strip()
     evidence = (getattr(args, "evidence", None) or "").strip()
@@ -3543,8 +3581,10 @@ def cmd_close(args, seat):
     try:
         if no_code and it is not None and it.open and os.environ.get("RM_ROLE_UNIT") in (
                 "rm-list-dispatch.service", "rm-list-effect.service"):
-            line, pending = _check_close_live(args, it, evs, seat)
+            line, pending, refusal = _check_close_live(args, it, evs, seat)
             if pending is not None:
+                if refusal:
+                    _close_refused(args.id, it, refusal, repair=refusal)
                 return pending
         else:
             line = _live_gate("close", args, it, None if no_code else sha)
@@ -3583,6 +3623,8 @@ def cmd_close(args, seat):
               % (args.id, str(sha)[:12], ("; remainder " + ev["remainder"]) if ev.get("remainder") else ""))
     else:
         _emit(ev, w, quiet=True)
+    _write_close_handoff({"kind": "ticket closed", "outcome": "done", "ticket": args.id, "ticket_state": "done",
+                          "evidence": "sha:" + sha})
     if holder and holder != seat:
         print("%s closed at %s — ruled by %s (%s's item)%s"
               % (args.id, sha, seat, holder,

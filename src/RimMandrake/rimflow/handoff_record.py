@@ -324,9 +324,14 @@ def _apply_repeat(r, ev):
         r["texts"].append(ev["text"])
 
 
+def closes_ticket(rec):
+    return rec["writer"] == "rimflow_close" and rec["kind"] == "ticket closed" and rec["outcome"] == "done"
+
+
 def state(events):
     """Replay the journal -> {key: record}. A record carries `repeats`, `settled` (None or {by, act, at})."""
     recs = {}
+    close_refusals = {}
     for ev in events:
         k = ev.get("key")
         if ev.get("ev") == "record":
@@ -334,6 +339,12 @@ def state(events):
             r.update(key=k, settled=None, repeats=0, route_row=ev.get("route_row"), seq=len(recs) + 1,
                      texts=[ev["text"]] if ev.get("text") else [])
             recs[k] = r
+            if closes_ticket(r):
+                for refusal in close_refusals.pop(r["ticket"], []):
+                    if not refusal["settled"]:
+                        refusal["settled"] = {"by": "rimflow_close", "act": "ticket closed", "at": r["at"]}
+            elif r["writer"] == "rimflow_close" and r["outcome"] == "refused" and r["to"] == "list_dispatch":
+                close_refusals.setdefault(r["ticket"], []).append(r)
         elif ev.get("ev") == "repeat" and k in recs:
             _apply_repeat(recs[k], ev)
         elif ev.get("ev") == "settle" and k in recs and not recs[k]["settled"]:
@@ -362,7 +373,8 @@ def write(raw, path=None, table=None, now=None, state_of=ledger_state, conductor
     with _locked(p):
         recs = state(read_events(p))
         case = case_of(rec)
-        for r in recs.values():
+        # Every successful close ends an episode, including another close after a regression reopened the item.
+        for r in (() if closes_ticket(rec) else recs.values()):
             if not r["settled"] and case_of(r) == case:
                 row = row_of(table, r.get("route_row") or "")
                 act = row["act"] if row else None
