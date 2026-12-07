@@ -893,6 +893,25 @@ def unlanded(g: Git) -> list[dict]:
     return [r for r in _local_commits(g, head, up) if not r["how"]]
 
 
+def _check_protected(g: Git, head: str, target: str, protected, *, changing: set[str] | None = None) -> None:
+    """Refuse a branch move that collides with held runner-overlay code: a file/directory layout change across any
+    protected path, or a staged edit to a protected path that differs from both head and target."""
+    if not protected:
+        return
+    if changing is None:
+        changing = set(g.lines("diff", "--name-only", "-z", "--no-renames", head, target))
+    parents = {str(parent) for path in changing for parent in Path(path).parents}
+    overlap = sorted(path for path in protected if path in parents or any(
+        str(parent) in changing for parent in Path(path).parents))
+    if overlap:
+        raise Refused(f"the move changes the file/directory layout of held code: {', '.join(overlap[:8])}")
+    staged = set(g.lines("diff", "--cached", "--name-only", "-z", "--no-renames", head)) & set(protected)
+    if staged:
+        staged.intersection_update(g.lines("diff", "--cached", "--name-only", "-z", "--no-renames", target))
+    if staged:
+        raise Refused(f"staged edits to held code: {', '.join(sorted(staged)[:8])}")
+
+
 def plan(g: Git, superseded: tuple = (), *, protected=()) -> dict:
     gd = Path(g.run("rev-parse", "--absolute-git-dir").strip())
     for marker in ("rebase-merge", "rebase-apply", "MERGE_HEAD", "CHERRY_PICK_HEAD", "REVERT_HEAD"):
@@ -926,17 +945,7 @@ def plan(g: Git, superseded: tuple = (), *, protected=()) -> dict:
     p["keep"] = [path for path in untracked_upstream(g, head, up) if path not in protected]
     # 3. dirty tracked paths that the move would rewrite
     changing = set(g.lines("diff", "--name-only", "-z", "--no-renames", head, up))
-    if protected:
-        parents = {str(parent) for path in changing for parent in Path(path).parents}
-        overlap = sorted(path for path in protected if path in parents or any(
-            str(parent) in changing for parent in Path(path).parents))
-        if overlap:
-            raise Refused(f"the move changes the file/directory layout of held code: {', '.join(overlap[:8])}")
-        staged = set(g.lines("diff", "--cached", "--name-only", "-z", "--no-renames", head)) & set(protected)
-        if staged:
-            staged.intersection_update(g.lines("diff", "--cached", "--name-only", "-z", "--no-renames", up))
-        if staged:
-            raise Refused(f"staged edits to held code: {', '.join(sorted(staged)[:8])}")
+    _check_protected(g, head, up, protected, changing=changing)
     changing -= set(p["keep"]) | set(protected)
     dirty = set(g.lines("diff", "--name-only", "-z", "--no-renames", "HEAD")) & changing
     if dirty:

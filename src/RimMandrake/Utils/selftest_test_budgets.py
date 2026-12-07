@@ -915,6 +915,111 @@ def t_runner_clone_parks_a_hand_path():
     ok(read(os.path.join(runner, "src/RimMandrake/Utils/b.py")) == "hand\n", "a dry run parks nothing: %s" % out[-300:])
 
 
+def t_runner_publish_keeps_verified_code():
+    """RIMMANDRAKE_FIND_WRITER_OF_NO_COMMIT_BYTES_IN_DISPATCH_RUNNER: publish.py's branch moves (rebase,
+    _carry_landed_repair, _end_on_main) must hold rm-seat-sync.lock and protect the runner clone's verified overlay.
+    Without this, rebase() ran seat_sync.reset_merging with protected=(), 3-way merging a later upstream hunk onto the
+    pointer's overlaid bytes (creating bytes of no commit in /home/mandrake/rm/dispatch, 8 times on 2026-12-06) and
+    overwriting newly-changed code paths with unverified HEAD bytes."""
+    import threading
+    import seat_sync
+    fresh_root()
+    _, work, runner, _ = runner_fixture()
+    git(runner, "config", VP.MARK_KEY, "true")
+
+    def land_work(files, msg):
+        for rel, text in files.items():
+            write(os.path.join(work, rel), text)
+        git(work, "add", "-A"), git(work, "commit", "-qm", msg), git(work, "push", "-q", "origin", "main")
+        return git(work, "rev-parse", "HEAD")
+
+    base_lines = "".join(f"line {i}\n" for i in range(1, 13))
+    tool_rel = "src/RimMandrake/Utils/tool.py"
+    fresh_rel = "src/RimMandrake/Utils/fresh.py"
+    data_rel = "infrastructure/state/data.txt"
+    pointer = land_work({tool_rel: base_lines, fresh_rel: "fresh v1\n", data_rel: "d1\n"}, "pointer base")
+    VP.write(pointer, ROOT)
+    rc, out = quiet(seat_sync.main, ["--repo", runner])
+    ok(rc == 0, "initial runner sync to pointer passes: %s" % out[-300:])
+
+    # Commit 1 changes top of tool.py; runner syncs past it so tool.py is overlaid at pointer bytes.
+    c1_lines = base_lines.replace("line 2\n", "commit1 2\n")
+    land_work({tool_rel: c1_lines}, "hunk 1 on tool.py")
+    rc, out = quiet(seat_sync.main, ["--repo", runner])
+    ok(rc == 0 and read(os.path.join(runner, tool_rel)) == base_lines,
+       "runner overlays tool.py at pointer bytes after commit 1: %s" % out[-300:])
+
+    # Commit 2 changes bottom of tool.py (non-overlapping hunk) and fresh.py (first change since pointer).
+    c2_lines = c1_lines.replace("line 11\n", "commit2 11\n")
+    land_work({tool_rel: c2_lines, fresh_rel: "fresh v2\n"}, "hunk 2 on tool.py and fresh.py")
+
+    # Runner commits local data (as ingest.py / dispatcher.py do) and calls publish.rebase(runner).
+    write(os.path.join(runner, data_rel), "runner local 1\n")
+    git(runner, "add", "--", data_rel)
+    git(runner, "commit", "-qm", "ledger: local runner note 1", "--", data_rel)
+    _, reb_out = quiet(P.rebase, runner)
+    ok(read(os.path.join(runner, tool_rel)) == base_lines,
+       "publish.rebase keeps overlaid tool.py at pointer bytes (no 3-way merged no-commit bytes): %r %s"
+       % (read(os.path.join(runner, tool_rel)), reb_out[-300:]))
+    ok(read(os.path.join(runner, fresh_rel)) == "fresh v1\n",
+       "publish.rebase keeps newly-changed fresh.py at pointer bytes (never unverified HEAD): %r"
+       % (read(os.path.join(runner, fresh_rel)),))
+    ok(fresh_rel in VP.laid_paths(runner) and tool_rel in VP.laid_paths(runner),
+       "both code paths are recorded in the runner overlay after rebase: %s" % sorted(VP.laid_paths(runner)))
+    ok(read(os.path.join(runner, data_rel)) == "runner local 1\n", "local data commit stays in place")
+    git(runner, "push", "-q", "origin", "main")
+    rc, sync_out = quiet(seat_sync.main, ["--repo", runner])
+    ok(rc == 0 and _parked(runner, tool_rel) == [] and "changed by a hand" not in sync_out,
+       "next runner sync sees no hand bytes and parks nothing: %s" % sync_out[-300:])
+
+    # _carry_landed_repair and _end_on_main over another non-overlapping upstream hunk keep pointer bytes too.
+    git(work, "pull", "-q", "--ff-only", "origin", "main")
+    c3_lines = c2_lines.replace("line 6\n", "commit3 6\n")
+    c3 = land_work({tool_rel: c3_lines}, "hunk 3 on tool.py")
+    git(runner, "fetch", "-q", "origin")
+    unrepaired = git(runner, "rev-parse", "HEAD")
+    err, _ = quiet(P._carry_landed_repair, runner, unrepaired, c3)
+    ok(err is None and git(runner, "rev-parse", "HEAD") == c3 and read(os.path.join(runner, tool_rel)) == base_lines,
+       "_carry_landed_repair keeps tool.py at pointer bytes: err=%r content=%r"
+       % (err, read(os.path.join(runner, tool_rel))))
+
+    c4_lines = c3_lines.replace("line 9\n", "commit4 9\n")
+    c4 = land_work({tool_rel: c4_lines}, "hunk 4 on tool.py")
+    git(runner, "fetch", "-q", "origin")
+    head4 = git(runner, "rev-parse", "HEAD")
+    found = P.OnMain(c4, "origin/main", "already on main")
+    _, eom_out = quiet(P._end_on_main, runner, head4, found)
+    ok(git(runner, "rev-parse", "HEAD") == c4 and read(os.path.join(runner, tool_rel)) == base_lines,
+       "_end_on_main keeps tool.py at pointer bytes: %r %s" % (read(os.path.join(runner, tool_rel)), eom_out[-300:]))
+
+    # publish.rebase serializes on rm-seat-sync.lock so it cannot race a live seat_sync.
+    land_work({data_rel: "d5\n"}, "data 5")
+    write(os.path.join(runner, "infrastructure/state/other.txt"), "o1\n")
+    git(runner, "add", "--", "infrastructure/state/other.txt")
+    git(runner, "commit", "-qm", "local other", "--", "infrastructure/state/other.txt")
+    lk_path = seat_sync.sync_lock_path(seat_sync.Git(runner))
+    lk_fd = os.open(lk_path, os.O_CREAT | os.O_RDWR, 0o644)
+    import fcntl
+    fcntl.flock(lk_fd, fcntl.LOCK_EX)
+    done = []
+    released_at = []
+
+    def run_rebase():
+        quiet(P.rebase, runner)
+        done.append(time.monotonic())
+
+    t = threading.Thread(target=run_rebase)
+    t.start()
+    time.sleep(0.25)
+    ok(not done, "publish.rebase waits while rm-seat-sync.lock is held")
+    released_at.append(time.monotonic())
+    os.close(lk_fd)
+    t.join(timeout=30)
+    ok(bool(done) and done[0] >= released_at[0],
+       "publish.rebase finishes only after rm-seat-sync.lock is released: %s vs %s" % (done, released_at))
+    ok(read(os.path.join(runner, tool_rel)) == base_lines, "tool.py still holds pointer bytes after serialized rebase")
+
+
 def t_runner_clone_holds_rules_with_their_code():
     fresh_root()
     origin, work, runner, _ = runner_fixture()
@@ -1318,7 +1423,7 @@ def main():
              t_verifiers_do_not_overlap_on_shared_lock, t_verifier_caps_its_worker_pool,
              t_tip_check_carries_green_checks_while_red_holds_pointer,
              t_tip_check_accepts_green_solo_rerun,
-             t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone, t_tip_check_starts_the_pointer, t_runner_clone_runs_verified_code, t_runner_clone_leaves_mod_code_at_head, t_runner_clone_parks_a_hand_path,
+             t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone, t_tip_check_starts_the_pointer, t_runner_clone_runs_verified_code, t_runner_clone_leaves_mod_code_at_head, t_runner_clone_parks_a_hand_path, t_runner_publish_keeps_verified_code,
              t_runner_clone_holds_rules_with_their_code, t_runner_sync_is_one_command,
              t_runner_sync_refusal_records_not_ok,
              t_a_runner_read_never_sees_head_bytes_during_sync,

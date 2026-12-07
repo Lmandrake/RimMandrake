@@ -429,6 +429,51 @@ def ref_exists(top, ref):
     return run(top, "rev-parse", "-q", "--verify", ref, check=False).returncode == 0
 
 
+def _move_branch(top, head, target, *, moved_msg=None):
+    """Move `top`'s branch from `head` to `target` under the clone's sync lock (rm-seat-sync.lock), keeping a runner
+    clone's verified overlay intact across the move (RIMMANDRAKE_FIND_WRITER_OF_NO_COMMIT_BYTES_IN_DISPATCH_RUNNER)."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    import seat_sync
+    g = seat_sync.Git(top)
+    with open(seat_sync.sync_lock_path(g), "a") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        now = out(top, "rev-parse", "HEAD")
+        if now != head:
+            if moved_msg is not None:
+                msg = moved_msg % now[:12] if "%s" in moved_msg else moved_msg
+            else:
+                msg = "HEAD moved from %s to %s" % (head[:12], now[:12])
+            raise Refuse(msg)
+        import verified_pointer as VP
+        try:
+            is_runner = VP.is_runner(top)
+        except (OSError, RuntimeError, subprocess.SubprocessError) as e:
+            raise seat_sync.Refused(str(e)) from e
+        if not is_runner:
+            return seat_sync.reset_merging(g, head, target)
+
+        def _say(s):
+            print(s, file=sys.stderr)
+
+        try:
+            VP.park_hand_paths(top, head, target, say=_say)
+            overlay = VP.plan_overlay(g, head, target)
+        except (OSError, RuntimeError, subprocess.SubprocessError) as e:
+            raise seat_sync.Refused(str(e)) from e
+        if out(top, "rev-parse", "HEAD") != head:
+            raise seat_sync.Refused("HEAD moved while reading the runner overlay. Re-run.")
+        seat_sync._check_protected(g, head, target, overlay.protected)
+        note = seat_sync.reset_merging(g, head, target, protected=overlay.protected)
+        try:
+            overlay.apply(say=_say)
+        except (OSError, RuntimeError, subprocess.SubprocessError) as e:
+            raise Refuse("the branch moved to %s, but updating the runner overlay failed: %s"
+                         % (target[:12], e)) from e
+        return note
+
+
 def rebase(top):
     """Replay the local commits onto origin/main WITHOUT touching the working tree's dirty files.
 
@@ -454,13 +499,12 @@ def rebase(top):
     # 2026-10-18); it keeps them on disk and otherwise behaves exactly like `git reset --keep`.
     if before_reset:
         before_reset()
-    now = out(top, "rev-parse", "HEAD")
-    if now != head:
-        raise Refuse("HEAD moved from %s to %s while the replay ran (a commit landed in this clone from outside "
-                     "this publish). Not resetting: that would discard it. Nothing was lost; re-run ./publish."
-                     % (head[:12], now[:12]))
     try:
-        note = seat_sync.reset_merging(seat_sync.Git(top), head, tip)
+        note = _move_branch(
+            top, head, tip,
+            moved_msg="HEAD moved from %s to %%s while the replay ran (a commit landed in this clone from outside "
+                      "this publish). Not resetting: that would discard it. Nothing was lost; re-run ./publish."
+                      % head[:12])
     except seat_sync.DirtyConflict as e:
         msg = ("origin/main changed a file with uncommitted edits, and they really overlap, so this clone's branch was "
                "not moved. Your commit is intact on HEAD and the edit was not touched. Commit or move that edit, then "
@@ -796,9 +840,8 @@ def warn_stranded(stranded):
 def _carry_landed_repair(top, unrepaired, landed):
     import seat_sync
     try:
-        if out(top, "rev-parse", "HEAD") != unrepaired:
-            return "HEAD moved during the publish repair. The repair is on origin."
-        seat_sync.reset_merging(seat_sync.Git(top), unrepaired, landed)
+        _move_branch(top, unrepaired, landed,
+                     moved_msg="HEAD moved during the publish repair. The repair is on origin.")
     except (Refuse, seat_sync.Refused, OSError, subprocess.SubprocessError) as error:
         return str(error)
     return None
@@ -3221,12 +3264,11 @@ def _end_on_main(top, head, found):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import seat_sync
     try:
-        if out(top, "rev-parse", "HEAD") != head:
-            raise seat_sync.Refused("HEAD moved from %s while this publish waited" % head[:12])
-        note = seat_sync.reset_merging(seat_sync.Git(top), head, up)
+        note = _move_branch(top, head, up,
+                            moved_msg="HEAD moved from %s while this publish waited" % head[:12])
         if note:
             print("moved the branch: %s" % note)
-    except (seat_sync.Refused, seat_sync.DirtyConflict) as e:
+    except (Refuse, seat_sync.Refused, seat_sync.DirtyConflict) as e:
         print("the branch was not moved to %s (%s); nothing is lost: the work is on %s, and ./sync levels this clone"
               % (up[:12], e, found.label))
     # found.sha is the newest commit to its paths, which may be a later writer's: name the commit that carried the work

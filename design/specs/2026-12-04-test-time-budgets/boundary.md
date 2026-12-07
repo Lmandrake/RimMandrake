@@ -137,6 +137,14 @@ A check holds a place inside a budget by its record: real catches per second of 
   (RIMMANDRAKE_REPAIR_RUNNER_HAND_PATH_FROZE_TICK).
   `ops_clocks.py check` does not count a path that holds the
   overlay's bytes as a local edit of the deploy (`verified_pointer.laid_paths`); a hand edit still counts.
+- **runner_publish_keeps_verified_code.** Every branch move in `publish.py` (`rebase`, `_carry_landed_repair`,
+  `_end_on_main`) takes the clone's sync lock (`rm-seat-sync.lock`) and, in a runner clone, parks any hand code paths,
+  plans the verified overlay, passes `overlay.protected` to `seat_sync.reset_merging`, and applies the overlay record
+  after the move. So a ledger publish in the dispatch clone (via `testq/ingest.py` -> `publish.rebase`) never 3-way
+  merges a later upstream hunk onto overlaid pointer bytes (creating code bytes of no commit), never overwrites a
+  newly-changed code path with unverified HEAD bytes, and never races a concurrent `seat_sync.py`. Incident: 8
+  `rm-dirty-parked-hand` events in `/home/mandrake/rm/dispatch` on 2026-12-06
+  (RIMMANDRAKE_FIND_WRITER_OF_NO_COMMIT_BYTES_IN_DISPATCH_RUNNER).
 - **runner_clone_holds_rules_with_their_code.** A rules file named in `verified_pointer.RULES_OF` (today
   `ops_watch_rules.json`, read by `ops_watch.py`) takes the pointer's bytes while its code is held back, so old code
   never reads new rules. A change of the rules alone stays the newest. Such a file holds no pause and no hold.
