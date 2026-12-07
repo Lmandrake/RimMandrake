@@ -40,6 +40,20 @@ The tick (maturation_dispatch._tick, applied) calls observe(): new evidence on a
 owner (mod_owner_hold.json), not under a live rescue and not older than a rescue's end becomes ONE proposal: one row in
 <dispatch state dir>/rescue_proposals.jsonl (append only), one `RESCUE PROPOSED:` line in the Conductor log carrying
 RAISE FIRST, and a Needs Conductor line in the reading. The same evidence (its key) is proposed once, ever.
+
+The rule (moved here from design/RimMandrake/standing_rulings.md §The pipeline proposes a Fable Rescue; it never
+launches one): the program writes one `RESCUE PROPOSED:` line per new piece of evidence to the Conductor log, marked
+RAISE FIRST, and never launches a rescue; the Conductor launches or declines. It proposes nothing for a mod that the
+user holds, nor for a mod under a rescue or just out of one. It reports a criterion that it cannot read as UNMEASURED.
+The criteria are read from records: a check that flips pass/fail across builds; a tuning number that changed twice in
+opposite directions; the same bar refused two cycles running; the stage spend ceiling reached without a green
+certificate (`maturation.py certificate`). A bar whose every in-game decider ran on a site that switched off or locked
+the bar's mechanic (the `held` list of its row in `design/concepts/<Mod>/version/in_game/visit_<n>/rows.jsonl`, for
+example the weather locked to Clear for a "no ordinary rain" bar) is not a rescue: such a decider is a wrong scene,
+repaired at Stage 6, with a Test Pilot sitting if the repaired scene still fails (`maturation.WRONG_CHECK_RULE`; C5
+above, retired on `design/specs/2026-11-25-test-pilot-vs-fable-rescue/comparison.md`). The thresholds are one settings
+block (SETTINGS below); tune them only from the stats (`rescue_proposals.jsonl` in the Dispatch state dir; `status`).
+This supersedes "No stall detector" in `RIMMANDRAKE_ENACT_INVENTION_WHEN_BARS_CONFLICT_GRADIENT_TOO_EASY`.
 """
 import argparse
 import datetime as dt

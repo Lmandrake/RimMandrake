@@ -1452,29 +1452,7 @@ Full text: `design/specs/2026-11-17-judge-flaws-not-polish/6_proposed_ruling_pla
 Ledger: RIMMANDRAKE_RETHINK_JUDGE_STRICTNESS_BARS_LOOSE_PROOFS_ORNATE
 ## The pipeline proposes a Fable Rescue; it never launches one
 
-The Conductor had written criteria for when a mod is going round the same ground. (Both rescues of 2026-11-16, Gimme Some
-Slack and Pyrelands, were launched by hand.) The user had those criteria filed as the next step of the work order, with its tests.
-
-- The Dispatch tick runs `src/RimMandrake/rimflow/maturation_rescue.py`. That program reads four criteria from records:
-  - a check that flips pass/fail across builds;
-  - a tuning number that changed twice in opposite directions;
-  - the same bar refused two cycles running;
-  - the stage spend ceiling reached without a green certificate (`maturation.py certificate`).
-- A bar whose every in-game decider ran on a site that switched off or locked the bar's mechanic (the `held` list of its
-  row in `design/concepts/<Mod>/version/in_game/visit_<n>/rows.jsonl`, for example the weather locked to Clear for a
-  "no ordinary rain" bar) is not a rescue. Such a decider is a wrong scene, repaired at Stage 6, with a Test Pilot
-  sitting if the repaired scene still fails (`maturation.WRONG_CHECK_RULE`). The Conductor retired this criterion (C5)
-  on 2026-11-25, on `design/specs/2026-11-25-test-pilot-vs-fable-rescue/comparison.md`.
-- The program writes one `RESCUE PROPOSED:` line per new piece of evidence to the Conductor log, marked RAISE FIRST.
-  The program never launches a rescue.
-- The program proposes nothing for a mod that the user holds. The program proposes nothing for a mod under a rescue or
-  just out of one. The program reports a
-  criterion that it cannot read as UNMEASURED.
-- The thresholds are one settings block. Tune them only from the stats (`rescue_proposals.jsonl` in the Dispatch state
-  dir; `maturation_rescue.py status`).
-- This supersedes "No stall detector" in `RIMMANDRAKE_ENACT_INVENTION_WHEN_BARS_CONFLICT_GRADIENT_TOO_EASY`.
-
-Item: `RIMMANDRAKE_PROPOSE_RESCUE_WHEN_MOD_CIRCLES_BOTH_HAND_LAUNCHED`.
+Full text: `src/RimMandrake/rimflow/maturation_rescue.py` §The rule.
 
 Ledger: RIMMANDRAKE_PROPOSE_RESCUE_WHEN_MOD_CIRCLES_BOTH_HAND_LAUNCHED
 ## A stuck builder changes the situation: resolve, invent or propose a relaxation
