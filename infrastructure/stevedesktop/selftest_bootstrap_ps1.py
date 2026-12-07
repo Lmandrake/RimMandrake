@@ -27,11 +27,20 @@ def main():
     # monitor sleep (monitor-timeout-ac 0) so unattended runs never hit get_ui_layout / screenshot timeouts.
     bs_text = "\n".join(SRC)
     auto_text = (Path(__file__).parent / "kit" / "automation.ps1").read_text(encoding="utf-8")
-    if not re.search(r"'monitor-timeout-ac',\s*'0'", bs_text):
-        bad.append("bootstrap.ps1 does not set monitor-timeout-ac to 0")
-        print("  FAIL:", bad[-1])
-    if not re.search(r"powercfg\s+/change\s+monitor-timeout-ac\s+0\b", auto_text):
-        bad.append("kit/automation.ps1 does not set monitor-timeout-ac to 0")
+    commands = (
+        ("bootstrap.ps1", bs_text,
+         r"^[ \t]*(?:\$\w+ = )?Invoke-Native 'powercfg\.exe' @\('/change', 'monitor-timeout-ac', '0'\)"),
+        ("kit/automation.ps1", auto_text,
+         r"^[ \t]*powercfg /change monitor-timeout-ac 0\b"),
+    )
+    for path, text, command in commands:
+        match = re.search(command, text, re.MULTILINE)
+        if not match:
+            bad.append(f"{path} does not set monitor-timeout-ac to 0")
+        elif not re.match(r"[^\n]*\n[ \t]*if \(\$LASTEXITCODE -ne 0\) \{ throw ", text[match.end():]):
+            bad.append(f"{path} does not fail immediately when setting monitor-timeout-ac fails")
+        else:
+            continue
         print("  FAIL:", bad[-1])
     return 1 if bad else 0
 

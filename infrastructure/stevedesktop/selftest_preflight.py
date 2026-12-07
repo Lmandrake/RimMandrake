@@ -311,7 +311,15 @@ PCFG_0 = Out(0, "Power Scheme GUID: 381b4222 (Balanced)\n  Subgroup GUID: 7516b9
                 "    Current DC Power Setting Index: 0x0000012c\n")
 PCFG_1800 = Out(0, PCFG_0.stdout.replace("0x00000000", "0x00000708"))
 check(P.read_display_timeout(runner=lambda argv, **kw: PCFG_0) == 0, "read_display_timeout: AC 0x0 -> 0 s")
-check(P.read_display_timeout(runner=lambda argv, **kw: PCFG_1800) == 1800, "read_display_timeout: AC 0x708 -> 1800 s")
+
+
+def display_runner(argv, **kwargs):
+    check(argv[1:] == ["/query", "SCHEME_CURRENT", "SUB_VIDEO", "VIDEOIDLE"],
+          "read_display_timeout: queries VIDEOIDLE in the active scheme")
+    return PCFG_1800
+
+
+check(P.read_display_timeout(runner=display_runner) == 1800, "read_display_timeout: AC 0x708 -> 1800 s")
 for bad, what in ((Out(1, "", "denied"), "powercfg exit 1"), (Out(0, "no index here"), "powercfg missing AC index")):
     try:
         P.read_display_timeout(runner=lambda argv, _b=bad, **kw: _b)

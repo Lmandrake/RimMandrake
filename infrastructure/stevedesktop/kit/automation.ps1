@@ -16,5 +16,8 @@ Set-Reg "$hu\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" S
 # 4. Windows Update never swaps the GPU driver under a run
 Set-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate' ExcludeWUDriversInQualityUpdate 1
 # 5. never sleep, never hibernate, never turn off display on AC (Waylith stops OnGUI/rendering on DisplayOff)
-powercfg /change standby-timeout-ac 0; powercfg /change hibernate-timeout-ac 0; powercfg /change monitor-timeout-ac 0; powercfg /hibernate off
+powercfg /change standby-timeout-ac 0; powercfg /change hibernate-timeout-ac 0
+powercfg /change monitor-timeout-ac 0
+if ($LASTEXITCODE -ne 0) { throw "powercfg monitor-timeout-ac failed (exit $LASTEXITCODE)" }
+powercfg /hibernate off
 "power: standby/hibernate/display-off AC = never"

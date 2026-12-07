@@ -315,7 +315,8 @@ function Set-PowerPolicy {
     Invoke-Native 'powercfg.exe' @('/change', 'hibernate-timeout-ac', '0') | Out-Null
     # RimWorld 1.7 (Waylith) stops OnGUI/rendering on GUID_CONSOLE_DISPLAY_STATE=0 (DisplayOff -> _occluded);
     # keep the display awake on AC so unattended testq runs never hit get_ui_layout / screenshot timeouts (HARNESS_REPAIR_CAUSE_4C678AD7_2).
-    Invoke-Native 'powercfg.exe' @('/change', 'monitor-timeout-ac', '0') | Out-Null
+    $displayOutput = Invoke-Native 'powercfg.exe' @('/change', 'monitor-timeout-ac', '0')
+    if ($LASTEXITCODE -ne 0) { throw "powercfg monitor-timeout-ac failed (exit ${LASTEXITCODE}): $displayOutput" }
     # Also disables Fast Startup, which breaks Wake-on-LAN from power-off on many boards.
     Invoke-Native 'powercfg.exe' @('/hibernate', 'off') | Out-Null
     # Unattended-sleep timeout (hidden setting) to 0 as well.
