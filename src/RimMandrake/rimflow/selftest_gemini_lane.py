@@ -997,9 +997,13 @@ def t_one_gemini_ticket_runs_on_one_machine():
     assert [p["item"] for p in t.packets] == ["Q"], (t.packets, rd["items"].get("P"))
     d, why = _decision(rd, "P")
     assert d == "gemini_waits" and "Work Desktop worker" in why, (d, why)
-    t = _Tick(desktop_takes={"E"})        # an easy ticket under Gemini first, too
-    rd = _tick({"E": _item()}, t, apply=True)
-    assert t.packets == [] or all(p["provider"] != "gemini" for p in t.packets), t.packets
+    # An easy ticket is already taken even when Gemini's leave line would send it to Codex.
+    for advice in (G_OK, G_LINE):
+        t = _Tick(gemini=advice, desktop_takes={"E"})
+        rd = _tick({"E": _item()}, t, apply=True)
+        assert not (t.claude or t.codex or t.remote), (t.claude, t.codex, t.remote)
+        d, why = _decision(rd, "E")
+        assert d == "gemini_waits" and "Work Desktop worker" in why, (d, why)
     # what the worker reads: the tickets of the lane's Gemini jobs on Archmagi, never a Work Desktop job's
     doc = CL.gemini_holds_doc(lane={"items": {
         "A": {"state": "sent", "kind": "gemini"}, "B": {"state": "sent", "kind": "gemini-review"},

@@ -936,10 +936,13 @@ def t_a_whole_job_of_codex_or_gemini_ends_naming_its_unresolved_refusals():
     st, d = scratch("job_end"), scratch("job_end_job")
     unit = "rm-codex-job-abc123"
     FG.record_refusal(unit, st, SD["id"], "t", "bug", "no experiment was run", door="file", now="2026-12-07T10:10:00Z")
+    FG.record_refusal(unit, st, "RIMMANDRAKE_SECOND_WORK_LEFT_HERE", "second task", "task", "no evidence",
+                      door="file", now="2026-12-07T10:11:00Z")
     with patch.dict(os.environ, {"RM_ROLE_UNIT": unit, "RM_DISPATCHER_STATE": st}):
         JCR.finish_job(d, "/clone", {"state": "done"}, borrowed=True)
     done = J.load(open(os.path.join(d, "done.json"), encoding="utf-8"))
-    check("the receipt names the refusal that was not resolved", any(SD["id"] in x for x in done.get("filing_refusals", [])),
+    expected = FG.run_end_lines(unit, st)
+    check("the receipt names both unresolved refusals", len(expected) == 2 and done.get("filing_refusals") == expected,
           done)
     d2 = scratch("job_end_clean")
     with patch.dict(os.environ, {"RM_ROLE_UNIT": "rm-codex-job-none", "RM_DISPATCHER_STATE": st}):
