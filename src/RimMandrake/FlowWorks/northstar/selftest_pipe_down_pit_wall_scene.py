@@ -35,7 +35,7 @@ OP = re.compile(r'^(\w+):(-?\d+),(-?\d+)(?:,(\d+))?$')
 class Fake:
     def __init__(self, fault=None):
         self.fault = fault
-        self.b = {}
+        self.pipes = set()
         self.dug = {}
         self.dl = {}
         self.tanks = {}
@@ -67,11 +67,16 @@ class Fake:
         self.bad('unmodelled probe_of %s %s' % (typ, cmd))
         return {}
 
+    def connected(self, start, end):
+        # Both staged runs are straight, with pipe between the tank footprints.
+        x, z = start
+        return end[1] == z and all((px, z) in self.pipes for px in range(x + 2, end[0]))
+
     def ticks(self, n):
         if n >= C.PSG_CYCLE:
             cycles = n // C.PSG_CYCLE
             for key, p in self.pumps.items():
-                if not p['powered'] or p['pour']:
+                if not p['powered'] or p['pour'] or not self.connected(p['tank1'], p['tank2']):
                     continue
                 if self.fault == 'SURFACE_BREAKS' and key == 'A' and self.cut_done['A']:
                     continue
@@ -125,6 +130,8 @@ class Fake:
                 if not m or m.group(1) not in SIZE:
                     return self.bad('build_batch op %r' % op)
                 d, x, z = m.group(1), int(m.group(2)), int(m.group(3))
+                if d in ('RM_UniversalPipe', 'RM_BuriedPipe'):
+                    self.pipes.add((x, z))
                 if d == 'RM_BuriedPipe':
                     self.buried.add((x, z))
                 if d == 'RM_LiquidTank':
@@ -178,7 +185,7 @@ class Fake:
                 key = 'A' if z1 == C.O[1] + 8 else 'B'
                 if self.fault == 'BLIND_NET' and self.cut_done[key]:
                     return {'success': True, 'result': 'REFUSED: no map'}
-                same = True
+                same = self.connected((x1, z1), tuple(map(int, b.split(','))))
                 if self.fault == 'SURFACE_BREAKS' and key == 'A' and self.cut_done['A']:
                     same = False
                 if self.fault == 'BURIED_BREAKS' and key == 'B' and self.cut_done['B']:

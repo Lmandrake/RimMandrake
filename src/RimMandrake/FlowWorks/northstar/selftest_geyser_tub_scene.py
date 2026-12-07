@@ -208,6 +208,11 @@ def main():
     check(not f.contract, 'every staging call keeps its tool contract %s' % f.contract[:3])
     check(set(rows) == set(ROWS) and all(v == 'PASS' for v in rows.values()),
           'healthy pool: every row PASS, %d of %d read (%s)' % (sum(v == 'PASS' for v in rows.values()), len(ROWS), rows))
+    reads = [c['args'][1:] for c in f.res['calls'] if c['tool'] == 'jawa/static_call'
+             and c['args'][1] in ('ProofPitLabel', 'ProofFillRect')]
+    check(len(reads) >= 3 and [method for method, _ in reads[:3]] ==
+          ['ProofPitLabel', 'ProofFillRect', 'ProofPitLabel'] and reads[0][1] == reads[2][1],
+          'the same floor square is labelled before and after filling (got %s)' % reads)
     check(not f.g['depth'] and not f.g['soak'], 'the scene reloads its begin snapshot: nothing dug or soaking after it')
     for plant, rid in sorted(PLANTS.items()):
         got, d, _ = run(fault=plant)

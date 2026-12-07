@@ -34,6 +34,7 @@ class Fake:
         self.dug = {}
         self.dig_cell = None
         self.dig_ticks = 0
+        self.mining = 0
         self.shots = []
         self.seq = 50
         self.contract = []
@@ -45,13 +46,14 @@ class Fake:
     def ticks(self, n):
         if self.dig_cell is not None:
             self.dig_ticks += n
-            if self.fault != 'DIG_STALLS' and self.dig_ticks >= 7500:
+            cut_ticks = 7500 if self.mining >= 8 else 75000
+            if self.fault != 'DIG_STALLS' and self.dig_ticks >= cut_ticks:
                 self.dug[self.dig_cell] = 1
         return {'success': True}
 
     def call(self, tool, **kw):
         if tool in ('jawa/destroy_batch', 'jawa/set_roof_batch', 'jawa/weather_set', 'jawa/clear_ui',
-                    'jawa/spawn_batch', 'jawa/set_work_priority', 'jawa/set_pawn_skill',
+                    'jawa/spawn_batch', 'jawa/set_work_priority',
                     'jawa/list_pawns', 'jawa/pawn_need'):
             return {'success': True}
         if tool == 'jawa/set_terrain_batch':
@@ -62,6 +64,11 @@ class Fake:
                     for x in range(x0, x0 + w):
                         for z in range(z0, z0 + h):
                             self.sand.add((x, z))
+            return {'success': True}
+        if tool == 'jawa/set_pawn_skill':
+            if kw.get('pawn') != 'Colonist1' or kw.get('skill') != 'Mining':
+                return self.bad('unexpected skill setup %r' % kw)
+            self.mining = kw['level']
             return {'success': True}
         if tool == 'jawa/spawn_pawn':
             return {'success': True, 'pawns': [{'id': 'Colonist1'}]}

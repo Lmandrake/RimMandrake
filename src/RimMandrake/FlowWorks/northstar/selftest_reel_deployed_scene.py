@@ -141,6 +141,8 @@ class Fake:
             hidden = not (self.fault == 'MODERN_FEED_SHOWS' and look == 'Modern') and \
                 self.settings[(HS, 'reelFeedHidesUnderArt')] == 'True'
             rows.append(dict(base, kind='feed_under_reel', ok=hidden, gap=0.0 if hidden else 0.69))
+            if self.fault == 'SHARED_NOZZLE' and look == 'Modern':
+                rows.append(dict(base, kind='feed_nozzle_shared', ok=False))
             if r['laid']:
                 d = self.drawn(corner)
                 rows.append(dict(base, kind='pose', ok=True if d else None))
@@ -210,7 +212,7 @@ ROWS = tuple('RD_%s_%s' % (look, w) for look in LOOKS
     ('RD_no_liquid_made_or_lost', 'RD_no_new_error_line')
 PLANTS = {'MODERN_FEED_SHOWS': 'RD_Modern_feed_hidden_under_base', 'NOZZLE_OFF': 'RD_Industrial_hose_leaves_at_nozzle',
           'STORED': 'RD_Scrapper_deployed_to_outlet', 'TANK_FILLS': 'RD_no_liquid_made_or_lost',
-          'ERROR_LINE': 'RD_no_new_error_line'}
+          'SHARED_NOZZLE': 'RD_Modern_feed_hidden_under_base', 'ERROR_LINE': 'RD_no_new_error_line'}
 VACUOUS = {'NO_JOINTS': [r for r in ROWS if r.startswith('RD_') and not r.endswith('deployed_to_outlet')
                          and 'no_' not in r],
            'NOT_FRAMED': [r for r in ROWS if r.endswith('hose_leaves_at_nozzle')],

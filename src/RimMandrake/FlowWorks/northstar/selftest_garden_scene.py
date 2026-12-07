@@ -465,8 +465,8 @@ def main():
           'a yard read that cannot see a planted 4 cm mound: the yard row is UNMEASURED, not PASS (got %s)'
           % got['rows'].get('GARDEN_walled_yard_lies_level'))
     got, _ = run('BATTERY_DEAD')
-    check(not any(v == 'PASS' for v in got['rows'].values()),
-          'a battery the staging cannot charge: no row PASSes (got %s)' % (got.get('error') or got['rows']))
+    check(not got.get('error') and got['rows'] == {'scene_garden_staging': 'UNMEASURED'},
+          'an unchargeable battery gives one UNMEASURED staging row (got %s)' % (got.get('error') or got['rows']))
     got, _ = run('night')
     check(got['rows'].get('GARDEN_still_within_its_def_rate') == 'UNMEASURED', 'no sun: the still row is UNMEASURED, not PASS')
     hungry = Fake()

@@ -245,10 +245,12 @@ def main():
     for plant, rid in sorted(PLANTS.items()):
         got, _ = run(plant)
         check(got['rows'].get(rid) == 'FAIL', 'planted %s turns %s FAIL (got %s)' % (plant, rid, got['rows'].get(rid)))
-    for world in ('no_census', 'no_power'):
+    vacuous = {'no_census': {rid: 'UNMEASURED' for rid in ROWS},
+               'no_power': {'scene_hose_look_staging': 'UNMEASURED'}}
+    for world, expected in vacuous.items():
         got, _ = run(world)
-        check(got['rows'] and not any(v == 'PASS' for v in got['rows'].values()),
-              '%s: no row PASSes on a vacuous read %s' % (world, got.get('error') or got['rows']))
+        check(got['rows'] == expected,
+              '%s: vacuous reads are UNMEASURED (got %s)' % (world, got.get('error') or got['rows']))
     print('selftest_hose_look_scene: %s' % ('ok' if not FAILS else 'FAIL (%d)' % len(FAILS)))
     return 1 if FAILS else 0
 

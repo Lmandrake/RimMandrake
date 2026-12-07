@@ -137,6 +137,12 @@ class Fake:
             pid = 'Human%d' % self.npawn
             self.pawns[pid] = c
             return {'success': True, 'pawns': [{'id': pid}]}
+        if tool == 'jawa/pawn_force_incapacitate':
+            pid = kw.get('pawn')
+            if kw.get('action') != 'vanish' or pid not in self.pawns:
+                return self.bad('unexpected pawn reset %r' % kw)
+            del self.pawns[pid]
+            return {'success': True}
         if tool == 'jawa/order_pawn':
             pid, to = kw['pawnId'], (kw['x'], kw['z'])
             at = self.pawns.get(pid)
@@ -286,7 +292,9 @@ def main():
                 unshot.append(name)
     check(not unshot, 'each bridge captured whole lowered and raised: %d shots, uncovered %s' % (len(f.shots), unshot))
     for plant, rid in sorted(PLANTS.items()):
-        got, _ = run(plant)
+        got, planted = run(plant)
+        if plant == "CROSS":
+            check(not planted.contract, "CROSS stages both crossings from their banks: %s" % planted.contract)
         others = [k for k, v in got['rows'].items() if k != rid and v != DEPENDS.get(plant, {}).get(k, 'PASS')]
         check(got['rows'].get(rid) == 'FAIL' and not others,
               'planted %s turns %s FAIL (got %s), every other row PASS or its dependent UNMEASURED (not: %s %s)'

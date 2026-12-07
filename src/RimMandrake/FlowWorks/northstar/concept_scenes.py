@@ -3199,8 +3199,12 @@ def _drawbridge_shores(S):
     for P in G['plots']:
         S.shot('raised_' + P['name'].lower(), (X - 3, P['z'] - 3), DS_L + 8, 6)
     at_up = _ds_cross(S, G, pids)
+    # Give the lowered control a fresh start on the near bank, even if the raised leaf let a pawn across.
+    for pid in pids:
+        S.call('jawa/pawn_force_incapacitate', pawn=pid, action='vanish')
+    control_pids = [S.pawn('Colonist', P['from'], 'player') for P in G['plots']]
     down = _ds_set_all(S, G, 'lower')
-    at_down = _ds_cross(S, G, pids)
+    at_down = _ds_cross(S, G, control_pids)
     floor1, wet1 = _ds_floor(S, G), S.dl(G['trench'])
 
     crossed = [a is not None and a[0] >= X + DS_L + 1 for a in at_down]
