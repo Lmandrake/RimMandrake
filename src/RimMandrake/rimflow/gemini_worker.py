@@ -2266,15 +2266,14 @@ def select_quiet_scan_files(repo, quiet_files, claims_records, hands_off_globs=(
         if ckey in state["publish_failed"] or ckey in stopped_set:
             skipped.append((rel, "waiting or stopped"))
             continue
-        if state["stalled_streak"].get(ckey, 0) >= STALL_STREAK_COUNT:
-            skipped.append((rel, "stalled %d times" % state["stalled_streak"][ckey]))
-            continue
         ended = state["ended_by_ticket"].get(ckey) or []
         if any(r.get("outcome") in ("landed", "noted") and r.get("file_sha256") == sha for r in ended):
             skipped.append((rel, "already ended at current bytes"))
             continue
-        eligible.append({"path": rel, "claim_key": ckey, "sha256": sha})
-    return {"eligible": eligible, "skipped": skipped}
+        left_tries = sum(1 for r in ended if r.get("outcome") == "left")
+        eligible.append((left_tries, len(eligible), {"path": rel, "claim_key": ckey, "sha256": sha}))
+    eligible.sort(key=lambda row: (row[0], row[1]))
+    return {"eligible": [row[2] for row in eligible], "skipped": skipped}
 
 
 def build_quiet_scan_prompt(rel_path, boundary_pages=(), test_files=(), hands_off_globs=(), conductor_messages=()):
