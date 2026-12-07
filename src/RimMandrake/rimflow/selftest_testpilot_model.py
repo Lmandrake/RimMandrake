@@ -104,7 +104,7 @@ def t_agent_file_holds_the_same_steps():
 def t_policy_records_the_exception_once():
     with open(POLICY, encoding="utf-8") as f:
         p = f.read()
-    assert "Test Pilot should also run as Fable 5.2 when it's called." in p, "Agent_Policy.md must quote the order"
+    assert "`rm-testpilot` runs on Fable 5.2" in p, "Agent_Policy.md must state that rm-testpilot runs on Fable 5.2"
     assert "| `rm-testpilot` |" in p and "fable (the exception in the Fable row)" in p, "the helper table row"
 
 
