@@ -21,7 +21,7 @@ changing it.
    (`expectation`)? The two are independent: our own fired raid is `confirmedIndirectAction` + `expected`.
 5. **State facts and uncertainty separately.** Identity, current aggression, letter association, generation
    evidence and delivery evidence are five different claims. Say **"origin unknown"** where nothing recorded it.
-6. **Validity before continuing.** In a validation/north-star run the owner's rule applies (question card
+6. **Validity before continuing.** In a validation/north-star run the user's rule applies (question card
    2026-10-10): an unexpected visitor is **recorded and removed** and the run carries on as **CLEAN** with a note;
    only **evidence** that it attacked, targeted or hunted a colonist or test subject makes it **DISRUPTED** (a
    redo); a failed observation makes it **INDETERMINATE**. `modcheck/watch.py` does this itself.

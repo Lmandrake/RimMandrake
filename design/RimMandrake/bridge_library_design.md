@@ -1,6 +1,6 @@
 # rimdrive — the reusable Python bridge library (design)
 
-Commissioned by the owner 2026-09-12 (BENCH sitting, same day as the modcheck
+Commissioned by the user 2026-09-12 (BENCH sitting, same day as the modcheck
 re-ruling): a library that "enables both rapid construction of test scripting
 as well as supports injection of new content … a wise place to build up
 sophisticated game interactions without needing DLL recompile." Design only;
@@ -46,7 +46,7 @@ unknown-parameter guard, retired-tool guard. Stays dependency-free stdlib.
 - connect via `resolve_endpoint()`; **runtime tool census at connect** (§6.3);
   game-focus preflight (`game_focus.preflight()` — the runInBackground trap);
   optional `settle` gate for a fresh load (the ~40 s drivability window,
-  owner-measured 2026-08-14, from `load_session.py`).
+  measured by the user 2026-08-14, from `load_session.py`).
 - **reconnect with post-condition polling**: a timeout poisons the socket by
   design (skill §1); the session drops it, reopens, and re-asserts the CALLER'S
   stated post-condition — it never blind-retries a call whose idempotence is
@@ -154,7 +154,7 @@ no build. This is where "sophisticated game interactions" accumulate.
 
 **The hard limit, stated plainly: a NEW Def cannot be injected.** A new
 ThingDef/PawnKind/etc. is XML, deployed to the game dir, loaded at startup.
-`jawa/hot_reload_defs` is RETIRED (owner 2026-09-03 — it hung a 589-mod game
+`jawa/hot_reload_defs` is RETIRED (the user 2026-09-03 — it hung a 589-mod game
 and broke all pawn generation while every health flag read green). The
 sanctioned path is deploy + restart on the minimal list (22 s, MEASURED
 2026-09-07 era; the rimworld-load-round skill). Likewise a new C# tool needs
@@ -219,11 +219,11 @@ The fresh-process pattern is not the problem (78 ms MEASURED); the ad-hoc raw
 
 ## 6. Risks and open questions
 
-1. **Name and location — RULED (owner, 2026-09-12):**
+1. **Name and location — RULED (the user, 2026-09-12):**
    `src/RimMandrake/Utils/rimdrive/` (dev tooling — tier-naming exempt), with
    `modcheck` as a separate consumer package per its spec. rimbench becomes
    rimdrive's first consumer; its `core.py` empties by extraction.
-2. **World-authoring tools — RULED with the rollout (owner, 2026-09-12):**
+2. **World-authoring tools — RULED with the rollout (the user, 2026-09-12):**
    the world FAMILY of verbs (commit-paired writes, paginated reads) moves in
    — it is generic discipline; the Ash'karr authoring scripts stay siblings,
    campaign artifacts that CONSUME the library.
@@ -239,7 +239,7 @@ The fresh-process pattern is not the problem (78 ms MEASURED); the ad-hoc raw
    already asserts batching budgets — keep that discipline); a live selftest
    chain on the minimal-list quicktest (spawn → verify → sweep → pause-verify,
    ~a minute end to end); and the modcheck pit pilot as the integration proof.
-5. **Unverifiable writes — RULED (owner, 2026-09-12):** the §L2 rule stands —
+5. **Unverifiable writes — RULED (the user, 2026-09-12):** the §L2 rule stands —
    explicit `UNVERIFIED` in evidence, no silent True; a component containing
    one reports PASS(UNVERIFIED n), never clean PASS. The modcheck spec's
    read-back bullet was amended to match the same day.
@@ -250,7 +250,7 @@ The fresh-process pattern is not the problem (78 ms MEASURED); the ad-hoc raw
 
 ## 7. Rollout
 
-Approved and filed by the owner 2026-09-12: RIMDRIVE_LIBRARY_BUILD_1 —
+Approved and filed by the user 2026-09-12: RIMDRIVE_LIBRARY_BUILD_1 —
 L1/L2 extraction + hardening with selftests; then MOD_VALIDATION_RUNNER_1
 consumes it (its item already describes the extraction); L3 families land
 verb-by-verb as consumers need them, each with its FakeSession test; L4b kits

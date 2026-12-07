@@ -1,7 +1,7 @@
 # Telemetry traps (measured)
 
 - **Visible windows.** Launching Grafana with `DETACHED_PROCESS` gave each `gpx_*` plugin child its own visible
-  console; the owner saw a burst of windows (2026-10-11: *"STOP THE GRAFANA WINDOWS"*). `supervise.py` launches
+  console; the user saw a burst of windows (2026-10-11: *"STOP THE GRAFANA WINDOWS"*). `supervise.py` launches
   with `CREATE_NO_WINDOW` + `SW_HIDE` (children inherit the hidden console) and Grafana loads two plugins only
   (`disable_plugins`, `preinstall_disabled` in `grafana/custom.ini.template`). `selftest_telemetry.py --live`
   checks no telemetry process owns a window. Never open a browser to check Grafana: ask `/api/health`.

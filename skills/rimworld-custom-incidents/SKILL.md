@@ -10,7 +10,7 @@ and the traps.
 
 The lessons come from eight event mods:
 
-- active on the owner's full mod list of 2026-11-20: Tribute Demand and Space Worms;
+- active on the user's full mod list of 2026-11-20: Tribute Demand and Space Worms;
 - not on that list: Raid Protection Fee, Faction Raid Cooldown, Storyteller Enhanced, More Faction Interaction, Better
   Infestations and Large Faction Bases.
 

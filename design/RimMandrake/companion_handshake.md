@@ -13,7 +13,7 @@ Steve2) load a companion at or after f3c90ff50c (handshake read 2026-11-24).
 
 ## 1. The profile: CAMPAIGN guards a canonical world save, and nothing else
 
-Nobody plays during development (owner, 2026-11-23; `standing_rulings.md` §Nobody plays during development). The only
+Nobody plays during development (the user, 2026-11-23; `standing_rulings.md` §Nobody plays during development). The only
 protected saves are the canonical world saves.
 
 - The bridge stays **fully usable in the CAMPAIGN profile** for authoring. CAMPAIGN is NOT read-only.
@@ -57,7 +57,7 @@ slowdown it explains. The real verdict needs the C0-C5 restart protocol
 - A refused call returns `{success:false, refused:true, error:"REFUSED in the CAMPAIGN profile: <tool> is <family> (...)"}`
   and the tool does not run.
 - A tool that is not listed stays available. The unit test (`UnitsSafety.cs`) checks three things against the
-  real source census: every listed name exists, the owner's must-stay authoring tools are allowed, and the
+  real source census: every listed name exists, the user's must-stay authoring tools are allowed, and the
   must-be-off tools are refused.
 - `jawa/awareness action=arm` in campaign installs nothing that writes: disk rows were cut 2026-11-25, and the
   `GeneratePawn` hook stays off.
@@ -147,7 +147,7 @@ renews it (a killed runner), and also on a load, a new game, or the main menu. `
 Other persistent switches, from the 2026-10-10 audit. These are **not** auto-released and remain owed:
 `JawaBenchLogAutoOpenSuppress.Suppressed` (on by default, by design) and `JawaBenchArgGuard.Strict` (opt-in).
 
-## 5. Live acceptance owed (one bridge session, after the owner releases the deploy)
+## 5. Live acceptance owed (one bridge session, after the user releases the deploy)
 
 1. Handshake with no profile file and a loaded save: `effectiveProfile:"campaign"`, `gate.status:"complete"`, and `installMs`
    recorded (the cost of patching about 400 methods on Mono is UNMEASURED). `jawa/spawn_pawn` must run and

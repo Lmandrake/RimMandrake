@@ -5,7 +5,7 @@ description: Make a scattered/scenic site (a ruin, a bone field, a wreck, a camp
 
 # Scene composition — reading as a place, not a props bag
 
-**Owner's founding complaint, 2026-09-06.** He looked at this project's own first attempt.
+**The user's founding complaint, 2026-09-06.** The user looked at this project's own first attempt.
 *"The waste camp barely reads as anything more than some items on the ground, not inspiring at all. Boneyard is
 incoherent due to two skulls present."*
 
@@ -124,7 +124,7 @@ inside a good average.
 This gate is the builder's own bar. The rubric has no family in `infrastructure/state/judge_calibration/`. So a low
 score does not by itself send work back through the pipeline. Only a calibrated brief does that (root
 `CLAUDE.md`, "A refusal carries its path to pass"). The builder still repairs a score below 3 before the scene ships.
-A judge look before the owner sees the scene uses `design/RimMandrake/scene_look_judge_brief.md`.
+A judge look before the user sees the scene uses `design/RimMandrake/scene_look_judge_brief.md`.
 
 ## 5. The critical-reviewer pass — how to run it
 

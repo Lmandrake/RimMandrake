@@ -119,7 +119,7 @@ it per tile.
 
 ## 5b. 🔴 `clearFirst:true` CLEARS BOTH KINDS. It destroyed 40 river edges.
 
-**Measured 2026-08-25, on the owner's live planet, and he saw it before the instruments did.**
+**Measured 2026-08-25, on the user's live planet, and the user saw it before the instruments did.**
 
 ```
 world_links_clear  kind=road ...        # kind-scoped. safe.

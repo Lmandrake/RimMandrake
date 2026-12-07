@@ -25,7 +25,7 @@ genuinely ambiguous changes solo: a mod that patches broadly, or two changes tha
 touch the same system. Say out loud which bucket each pending change is in before
 proposing a batch.
 
-🔴 **A new C# assembly USED to be on that solo list, and the owner waived it — see
+🔴 **A new C# assembly USED to be on that solo list, and the user waived it — see
 `rimworld-load-round/SKILL.md` §3, which is the live rule.** Three assemblies batch,
 on one mandatory condition: **write the three expected-failure signatures down
 BEFORE launching**, in `infrastructure/state/EXPECTED_FAILURES_next_load.md`. A
@@ -67,7 +67,7 @@ accumulate in a list, and each load clears the list and refills the evidence.
   why this is retired rather than merely gated. A capability that passes cleanly on
   19 mods and silently destroys pawn generation on 589 cannot be trusted by the
   seat that has to decide which situation it is in.
-* Independent corroboration is **weak, and that changes nothing** — the owner
+* Independent corroboration is **weak, and that changes nothing** — the user
   retired it on our own measurement. What the web has: community unease about
   patch/load-order fidelity across a reload, third-party mods existing to replace
   the built-in button, and a Steam thread titled *"Don't push that botton called

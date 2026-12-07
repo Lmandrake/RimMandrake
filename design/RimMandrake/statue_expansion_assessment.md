@@ -137,7 +137,7 @@ ships `Graphic_Single` (not even vanilla's own 3-variant `Graphic_Random`) point
 RM_FlameStatuary.png`, and the item's own build-status note says outright: "real (hand-authored,
 reviewed) art is still owed." Two more facts worth carrying into any follow-up: the flame is
 currently a single ambient glow with no particles (§4 above), and it is not fuel-gated at all
-(§5 above) — so what the owner saw and judged "awful" is a one-texture placeholder standing in
+(§5 above) — so what the user saw and judged "awful" is a one-texture placeholder standing in
 for a mechanic that isn't finished either.
 
 ## 7. Proposed build order
@@ -168,4 +168,4 @@ emergence points + refuelable) rather than re-deriving it. Two additive layers, 
 
 Prerequisite worth flagging, not blocking: the live `RUT_Sumpgas` byproduct-spawn failure (§5)
 should get a root-cause pass before either layer leans on Sumpgas as a *renewable* fuel source in
-front of the owner.
+front of the user.

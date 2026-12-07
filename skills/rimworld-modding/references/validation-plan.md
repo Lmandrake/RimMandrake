@@ -14,7 +14,7 @@ If you cannot answer it, verify it yourself now and close the item.
 | does it LOOK right to a human eye | **live** |
 
 ⛔ Never ask for a live run to be thorough, to be safe, or because the artifact matters.
-✅ The owner may delete any live check. Record in one line what became unverified; do not argue.
+✅ The user may delete any live check. Record in one line what became unverified; do not argue.
 
 ## What a live check owes
 

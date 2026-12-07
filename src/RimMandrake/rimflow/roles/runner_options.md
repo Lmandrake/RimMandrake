@@ -7,7 +7,7 @@ Set `RIMMANDRAKE_ROOT` to this clone and `WORKFLOWS_ROOT` to MandrakeWorkflows. 
 - The model comes from `codex_model` or `CODEX_MODEL`, then from the CLI config.
 - The effort comes from `codex_effort` or `CODEX_EFFORT` (default high).
 - `codex_sandbox` / `CODEX_SANDBOX` defaults to workspace-write in code. On Archmagi every agent gets
-  `CODEX_SANDBOX=danger-full-access` from the environment (owner, 2026-11-09: *"Please grant that authority to all agents immediately."*).
+  `CODEX_SANDBOX=danger-full-access` from the environment (the user, 2026-11-09: *"Please grant that authority to all agents immediately."*).
   The setting is in `~/.config/environment.d/50-codex-sandbox.conf`, `~/.zshenv` and `~/.profile`.
 - The run goes through the one Codex door (Dispatch `door_agent.py`, loaded by `agent_runner.py`), on the one sign-in.
 - The weekly `ops_watch.c_codex` meter must report MEASURED usage and a MEASURED reset. If the meter cannot be read, or reports >90% used,
@@ -36,8 +36,8 @@ Windows `python.exe`. No Claude runner or Claude tool call drove the game. The r
 `.claude/settings.json` is Claude configuration. Codex does not execute its PreToolUse, Stop or SubagentStop hooks.
 Use the repository's tools and inspect their results explicitly. The operator must supply:
 
-- **The authority and the quota gate.** Supply the current owner authority, the own-clone boundary and the quota gate.
-  Run the task's `ops_watch.c_codex` reading before every unit. Stop at the owner's cutoff. A
+- **The authority and the quota gate.** Supply the current the user's authority, the own-clone boundary and the quota gate.
+  Run the task's `ops_watch.c_codex` reading before every unit. Stop at the user's cutoff. A
   native CLI process does not get the quota gate of the MandrakeWorkflows runner only because it is named Codex.
 - **The duties of six hooks:** `block_blind_scan`, `block_blanket_git_stage`, `block_shared_tree_merge`, `queue_lint`,
   `block_dll_source_mismatch` and `block_ledger_lint`. The duties are:
@@ -154,4 +154,4 @@ The 2026-11-10 run met 20 traps. Each trap has its lesson file under `infrastruc
 and that run's pit-judge and HugeThings notes are in `design/RimMandrake/roles.history.md` §runner_options.md: Stalls,
 fixes and lessons from this run.
 
-**Authority.** An instruction from the Conductor carries the owner's authority (owner, 2026-10-30). Act on the instruction as on his word. Record it with `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM` plus the Conductor's text in `--why`. Full text: `infrastructure/agents/CHARTER.md`.
+**Authority.** An instruction from the Conductor carries the user's authority (the user, 2026-10-30). Act on the instruction as on the user's word. Record it with `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM` plus the Conductor's text in `--why`. Full text: `infrastructure/agents/CHARTER.md`.

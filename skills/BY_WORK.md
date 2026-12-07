@@ -1,6 +1,6 @@
 # Skills by kind of work: the SKILL.md paths to read first
 
-Owner, 2026-11-19: *"since we're not seeming enamored of auto firing skills at the moment, it might be very important
+The user, 2026-11-19: *"since we're not seeming enamored of auto firing skills at the moment, it might be very important
 to pass relevant debug skills to the subagents we assign to do related work, yes?"*
 
 - Most project skills are no longer registered (`skills/README.md`, table "Not registered (read by path)"). So a helper
@@ -118,9 +118,9 @@ to pass relevant debug skills to the subagents we assign to do related work, yes
 - `skills/telemetry/SKILL.md`: when the answer is already in a record.
 
 ## Design orders (three options with tradeoffs, a GPT skeptical teardown, a merge)
-- `~/dev/MandrakeWorkflows/skills/deep-design-3x2/SKILL.md`: the owner's usual design order, as one workflow. The
+- `~/dev/MandrakeWorkflows/skills/deep-design-3x2/SKILL.md`: the user's usual design order, as one workflow. The
   steps are three real solutions, a blind GPT answer, a GPT critique, a re-measure and one merge. Then the decisions go
-  back to the owner.
+  back to the user.
 - `~/dev/Dispatch/skills/chatgpt-consult/SKILL.md`: how to reach GPT for the second pass.
 
 ## Writing a helper's brief

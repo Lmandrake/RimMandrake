@@ -10,7 +10,7 @@ registry is discarded. Read order: live here, live remote (ssh), vault here (tok
 ESTIMATE, UNMEASURED.
 
 Per account: the rules are steps of the account plan (`./acct plan` prints each step: use, leave line, window, life).
-- The lent account belongs to someone else. Its step carries his leave line and his window after a reset; outside the
+- The lent account belongs to someone else. Its step carries the user's leave line and the user's window after a reset; outside the
   window no step uses it, so the plan never switches to it and leaves it when its live runs end. The meter cannot tell
-  his use from ours, so all use counts against us.
+  the user's use from ours, so all use counts against us.
 `slot_allocator.py plan --account A --draw PCT` checks a draw against the lent rule of `slot_rules.json`.
