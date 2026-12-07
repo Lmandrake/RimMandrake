@@ -76,5 +76,7 @@ pass (the bar of a moved scene is the next version's and holds nothing), and the
   lists those items. Such an item whose fixer has not run gets its one run first.
 - **paused-scene-item-holds-when-not-paused.** The same item holds as `fixer_spent` when the pause is off (a moved
   scene's item does not), when its scene carries no `stages_raid`, or when a failed row of any other scene cites it. An unreadable table or rows file holds too.
+  At Stage 6 an item only the live game shows (`needs` in `M.LIVE_NEEDS`) holds so once a live run has carried it
+  (`design/specs/2026-11-20-tick-game-only-exit/boundary.md`, a-spent-live-set-at-stage6-goes-with-the-visit-to-a-free-game).
 - **unreadable-visit-record-is-said.** When the visit's `rows.jsonl` cannot be read, the road back opens on the
   steward item and records `cited_unread` naming `rows.jsonl`; it never records an empty cited list.

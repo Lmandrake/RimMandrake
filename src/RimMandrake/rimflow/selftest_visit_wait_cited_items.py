@@ -248,8 +248,11 @@ def raid_wait(rows, fixed, paused=True, tag=True):
         sw = os.path.join(root, "raid_pause.json")
         with open(sw, "w", encoding="utf-8") as fh:
             json.dump({"paused": paused, "why": "t", "allow": [], "chains": {}}, fh)
+        # RAID_ITEM needs the bridge: at Stage 6 a spent item only the live game shows holds once a live run carried it
+        # (design/specs/2026-11-20-tick-game-only-exit, a-spent-live-set-at-stage6-goes-with-the-visit-to-a-free-game)
         s = {"road_back": opened(root), "ingame_auto": [{"item": DRIVER, "at": 50}],
-             "fixers": {i: {"item": i, "unit": "u-" + i} for i in fixed}}
+             "fixers": {i: {"item": i, "unit": "u-" + i} for i in fixed},
+             "game_item_runs": [{"ids": list(fixed), "unit": "u-live", "at": 150}]}
         row = {"mod": MOD, "stage": "in_game", "visit": 5, "decision": "launch"}
         open_items = lambda ids, **kw: M.ledger_items_caused_by(root, ids, **kw)    # noqa: E731
         return A._road_back(s, row, open_items, 200, moved=True,

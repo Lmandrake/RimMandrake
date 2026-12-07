@@ -1,14 +1,20 @@
-# BOUNDARY: the tick takes the game-only exit itself, after the version's offline Problems (maturation_autonomy.py _road_back, version_bugs, gameonly_and_land, execute; maturation_dispatch.py pilot_holders), Design Version 0.1.0
+# BOUNDARY: the tick takes the game-only exit itself, after the version's offline Problems (maturation_autonomy.py _road_back, version_bugs, gameonly_and_land, execute; maturation_dispatch.py pilot_holders; Stage 6 game items), Design Version 0.2.0
 
 Code: `src/RimMandrake/rimflow/maturation_autonomy.py` (`_road_back`, `version_bugs`, `read_version_bugs`,
 `gameonly_key`, `gameonly_and_land`, the `autogameonly` act in `resolve` and `execute`, `fixer_brief` for
-`fix_for="version"`) and `src/RimMandrake/rimflow/maturation_dispatch.py` (`pilot_holders`, `road_back_holder` with a `game`, `NO_SLOT_AUT`). **This page
-covers only what the tick does at an offline stage when every open road-back item needs a game.** Item
+`fix_for="version"`) and `src/RimMandrake/rimflow/maturation_dispatch.py` (`pilot_holders`, `road_back_holder` with a `game`, `NO_SLOT_AUT`), and,
+from version 0.2.0, the Stage 6 end of `_road_back` with `game_items_run` in `maturation_autonomy.py`, and in
+`maturation_dispatch.py` the in-game launch's `game_items` in `execute` (its `game_item_runs` booking),
+`launch_stage` and `game_items_text`. **This page covers only what the tick does when every open road-back item
+needs a game: at an offline stage, and at Stage 6 once their fixer runs are spent.** Item
 `RIMMANDRAKE_UNPARK_FLOWWORKS_STUCK_AT_OFFLINE_STAGE_EIGHT_HOURS`. Measured 2026-11-20: FlowWorks sat at Stage 3
 (offline_build) for 515 minutes with 10 open road-back items, all `game-up` or `bridge`. The tick read `game_only` and only
 printed `maturation.py advance FlowWorks --to in_game --game-only ...` for a hand, though a read-only evaluate of that
 move passed every clause. The blind-exit reader (`design/specs/2026-11-19-maturation-game-only-blind-exit/boundary.md`)
-is a separate page. Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_tick_game_only_exit.py`.
+is a separate page. Version 0.2.0, item `RIMMANDRAKE_BUILD_TICK_STARTS_LIVE_RUN_WHEN_FIXER_SPENT_NEEDS_GAME`,
+written 2026-12-06: the tick paused Graffiti at Stage 6 (`fixer_spent`, 21:29Z) on one road-back item that
+only the running game shows, whose one offline fixer run could not see it, while ArchBig and ArchSmall were
+free; visit 2 sat 45 min with 5 checks owed until the Conductor launched a run by hand. Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_tick_game_only_exit.py`.
 
 ## ACCEPTS (the only inputs these parts are built for)
 
@@ -75,5 +81,15 @@ is a separate page. Each promise has a test of its name in `src/RimMandrake/rimf
 - **the-offline-holder-run-drives-its-named-game.** `road_back_holder` with a `game` at an offline stage starts the run
   on that game: the live brief, the game's own section (`game_instance.brief`) and `RM_GAME_INSTANCE` for that game, and
   its launch line names the game. It does not refuse the game-only items.
+- **a-spent-live-set-at-stage6-goes-with-the-visit-to-a-free-game.** At Stage 6 (`M.game_takeable`), when every
+  open road-back item that holds the mod has `needs` in `M.LIVE_NEEDS` and has had its one fixer run, and no live
+  run since the road back opened has carried them all (`game_item_runs`), the road back does not pause the mod:
+  `_road_back` returns False with `row["game_items"]`, and the stage's own decision stands. That decision is the
+  owed visit's driver from `decide_ingame`, on the first free game by `pick_game`, under every hold, switch, stage
+  ceiling and spend stop it reads. `execute` passes the items to the launch, books the run in `game_item_runs`, and
+  `launch_stage` opens the driver's brief with the items (`game_items_text`). When no game is free, the row stays
+  `bridge_held`, a wait whose why names each game and its reason, with no Needs Conductor line. Once a run that
+  carried them has ended with them still open, the row reads `fixer_spent`, the pause, as before. A run that
+  carries them and is live keeps the row `live`.
 
 Later lists beside this page: `polish.md` (two lines); `next_version.md` (none yet).

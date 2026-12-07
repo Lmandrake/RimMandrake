@@ -345,6 +345,102 @@ def t_the_offline_holder_run_drives_its_named_game():
             and "The bridge and the game" in txt and "Not yours" not in txt), (rc, text, txt[-900:])
 
 
+def t_a_spent_live_set_at_stage6_goes_with_the_visit_to_a_free_game():
+    """RIMMANDRAKE_BUILD_TICK_STARTS_LIVE_RUN_WHEN_FIXER_SPENT_NEEDS_GAME: on 2026-12-06 the tick paused Graffiti at Stage 6
+    (fixer_spent at 21:29Z) because RIMMANDRAKE_REPAIR_ARTBOARD_CAPTURE_DRAWS_ONE_GRAFFITI_ROW had its one fixer run and
+    stayed open with needs game-up, while ArchBig and ArchSmall were free; visit 2 sat 45 min with 5 checks owed until the
+    Conductor launched a run by hand. The real tick (decide, the autonomy layer, execute) runs here on the in-game
+    fixture of selftest_maturation (Pyrelands, visit 1 owed), a non-pilot as Graffiti was, with a stand-in bridge per
+    game (the game lock) and a fake launcher: both games free -> one launch on a free game that carries the item;
+    both games held -> a wait that names each game; after that run ended with the item still open -> the pause."""
+    import control
+    import selftest_maturation as SM
+    import selftest_maturation_dispatch as SD
+    keys = ("RM_CONTROL_DB", "RM_RUN_VOIDS_FILE", "MATURATION_DETACHED_HELPER", "FAKE_DH_LOG", "MATURATION_CLOCK",
+            "MATURATION_BRIEF_DIR", "RM_MATURATION_DISPATCH_DIR", "MATURATION_BRIDGE_IDLE", "RM_CONDUCTOR_LOG")
+    was = {k: os.environ.get(k) for k in keys}
+    base = tempfile.mkdtemp(prefix="stage6_spent_", dir=TMP)
+    os.environ.update(RM_CONTROL_DB=os.path.join(base, "control.db"), RM_RUN_VOIDS_FILE=os.path.join(base, "voids.json"))
+    control.init(os.environ["RM_CONTROL_DB"])
+    was.update(SM.isolate(base))
+    try:
+        mod, item = "Pyrelands", "RIMMANDRAKE_REPAIR_X_CAPTURE_DRAWS_ONE_ROW"
+        root = os.path.join(base, "tree")
+        SM.copy_ingame(root)
+        fake = os.path.join(root, "fake_dh.py")
+        with open(fake, "w") as f:
+            f.write(SD.FAKE_DH)
+        sd = os.path.join(root, "state")
+        os.makedirs(sd)
+        os.environ.update(MATURATION_DETACHED_HELPER=fake, FAKE_DH_LOG=os.path.join(root, "fake_dh.log"),
+                          MATURATION_CLOCK=str(SM.INGAME_CLOCK), MATURATION_BRIEF_DIR=os.path.join(root, "briefs"),
+                          RM_MATURATION_DISPATCH_DIR=sd, MATURATION_BRIDGE_IDLE=os.path.join(root, "no_idle.py"),
+                          RM_CONDUCTOR_LOG=os.path.join(root, "clog"))
+        t0 = SM.INGAME_CLOCK
+
+        def seed():     # the road back of visit 1, its one item fixer-run once and still open (Graffiti's state)
+            with open(os.path.join(sd, "state.json"), "w") as f:
+                json.dump({"mods": {mod: {"road_back": {"caused_by": ROUTE, "at": t0 - 7200, "from": "in_game",
+                                                        "had_items": True},
+                                          "fixers": {item: {"item": item, "unit": "u-fixer", "at": t0 - 3600, "cap": 10,
+                                                            "failed": None, "tries": 1, "filed": False}}}}}, f)
+        world = {"games": {"a": (True, "free (stand-in)"), "b": (True, "free (stand-in)")}, "live": []}
+        launched = []
+        cfg = dict(SD.load_cfg(), advancing=[mod], ingame_enabled=True, game_instances=["a", "b"],
+                   ingame_cap_tokens=30 * SD.T, max_live=4)
+
+        def facts():
+            f = M.build_facts(root, mod)
+            f["live_units"], f["last_end"], f["stage_runs"], f["run_tokens"] = list(world["live"]), None, {}, {}
+            return {mod: MD.add_ingame(root, mod, MD.add_blind(root, mod, f, []), [])}
+        fx = {"autonomy": True, "convergence": SD.no_convergence, "repair_launch": SD.REPAIRED_IN_PLACE,
+              "account": lambda: (True, "test account"), "known": lambda: set(),
+              "bridge": lambda p, game="a": world["games"][game],
+              "cert_rerun": lambda m, key: (1, "selftest: no certificate rerun", None),
+              "file": lambda it, title, why, **kw: (True, "filed %s" % it), "releases": lambda: ([], 0),
+              "conductor_log": os.path.join(root, "clog"),
+              "launch": lambda *a, **k: launched.append((a, k)) or (0, "DETACHED u-visit", "u-visit"),
+              "open_items": lambda ids, **kw: [{"id": item, "needs": "game-up"}], "live_endings": lambda ids: {},
+              "ticket_runs": lambda i: [], "designer_state": lambda m: {}, "version_locked": lambda m: True,
+              "version_evidence": lambda m: None, "from_game": lambda m: True, "cannot_start": lambda i: None,
+              "walk_owed": lambda *a, **k: False, "facts": facts}
+
+        def tick(at):
+            return MD.tick(root, cfg, True, fx=fx, now=t0 + at, page=False)["mods"][mod]
+        seed()
+        r1 = tick(0)
+        first = list(launched)
+        game = (first[0][1].get("game") if first else None)
+        ok_launch = (r1.get("decision") == "launched" and len(first) == 1 and game in ("a", "b")
+                     and item in (first[0][1].get("game_items") or []) and not r1.get("need"))
+        r2 = tick(600)      # the carrying run ended (nothing live) and the item is still open: the pause, no 2nd launch
+        ok_spent = r2.get("decision") == "fixer_spent" and len(launched) == 1
+        seed()
+        shutil.rmtree(os.path.join(root, "briefs"), ignore_errors=True)
+        world["games"] = {"a": (False, "held by rm-other-run (stand-in)"), "b": (False, "his OWNER hold (stand-in)")}
+        launched[:] = []
+        r3 = tick(1200)
+        text = "%s | %s" % (r3.get("why"), r3.get("waits_on"))
+        ok_wait = (r3.get("decision") == "bridge_held" and not launched and not r3.get("need")
+                   and _GN.show("a") + ":" in text and _GN.show("b") + ":" in text and "the live game" not in text)
+        seen = []      # the stage launch puts the items into the driver's brief (a non-pilot's preface)
+        MD.launch_stage(root, cfg, {"mods": {}}, mod, 1000, "RIMMANDRAKE_DRIVE_X_VISIT", t0, fx,
+                        launch=lambda *a, **k: seen.append(k) or (0, "DETACHED u", "u"), game_items=[item], game="a")
+        ok_brief = bool(seen) and item in str(seen[0].get("preface")) and "LEFT OPEN:" in str(seen[0].get("preface")) \
+            and "game_items" not in seen[0]
+        return ok_launch and ok_spent and ok_wait and ok_brief, {"brief": ok_brief,
+                                                    "free": (r1.get("decision"), r1.get("why"), r1.get("need"),
+                                                             [k for _a, k in first]),
+                                                    "after": (r2.get("decision"), r2.get("why")),
+                                                    "held": (r3.get("decision"), text, r3.get("need"))}
+    finally:
+        for k, v in was.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+
 def main():
     tests = [t_game_only_road_back_takes_the_exit, t_a_record_not_sent_from_stage6_takes_no_exit,
              t_resolve_keeps_the_build_after_a_stale_road_back, t_version_bug_goes_before_the_exit,
@@ -353,7 +449,8 @@ def main():
              t_unlanded_act_puts_files_back,
              t_refused_act_raises_and_writes_nothing, t_execute_books_the_act_once,
              t_pilot_holder_waits_for_the_version_problem_fixer, t_a_spent_game_only_set_goes_to_a_free_game,
-             t_no_free_game_names_each_game, t_the_offline_holder_run_drives_its_named_game]
+             t_no_free_game_names_each_game, t_the_offline_holder_run_drives_its_named_game,
+             t_a_spent_live_set_at_stage6_goes_with_the_visit_to_a_free_game]
     fails = []
     try:
         for fn in tests:

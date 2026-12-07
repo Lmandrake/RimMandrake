@@ -1382,6 +1382,15 @@ def off_mod(x, mod):
     return h
 
 
+def game_items_run(s, ids, rb):
+    """-> the newest live run booked on this road back (s["game_item_runs"], written when execute launched the visit's
+    driver with row["game_items"]) that carried every one of `ids`, else None: the live game had its one try at them."""
+    t0 = rb.get("at") if isinstance(rb.get("at"), (int, float)) else 0
+    runs = [g for g in s.get("game_item_runs") or [] if isinstance(g, dict) and g.get("unit")
+            and (g.get("at") or 0) >= t0 and set(ids) <= set(g.get("ids") or [])]
+    return runs[-1] if runs else None
+
+
 def road_back_open(s, rb, open_items, mod=None):
     """-> open_items over the road back's caused_by ids (_road_back_ids), and the items its visit's failed lines cite
     (rb["cited"]) as well; open_items is called without `named` when nothing is cited (the readers the selftests fake).
@@ -1638,6 +1647,22 @@ def _road_back(s, row, open_items, now=None, moved=False, endings=None, cfg=None
         rest = [x for x in items if x not in his and x["id"] not in shut]
         if not rest:
             return False
+        if M.game_takeable(row.get("stage")) and all((x or {}).get("needs") in M.LIVE_NEEDS for x in rest):
+            # at Stage 6 every spent item is a fault only the live game shows: its offline fixer could not see it. The
+            # stage's own decision (the owed visit's driver, on a free game by pick_game, under every hold, ceiling and
+            # spend stop of decide_ingame) carries them, once (RIMMANDRAKE_BUILD_TICK_STARTS_LIVE_RUN_WHEN_FIXER_SPENT_
+            # NEEDS_GAME: Graffiti paused fixer_spent at 21:29Z on 2026-12-06 with ArchBig and ArchSmall free)
+            gids = [x["id"] for x in rest]
+            ran = game_items_run(s, gids, rb)
+            if not ran or row.get("decision") == "live":
+                row["game_items"] = gids
+                row["why"] = "%s; it carries the open road-back item(s) %s, each a fault only the live game shows, " \
+                             "whose one fixer run is spent%s" % (row.get("why"), ", ".join(gids), (
+                                 " (%s carries them)" % ran["unit"]) if ran else "")
+                return False
+            row.update(decision="fixer_spent", why="every open road-back item (%s) needs the live game, had its one "
+                       "fixer run and its one live run (%s), and is still open" % (", ".join(gids), ran["unit"]))
+            return True
         row.update(decision="fixer_spent", why="every open road-back item (%s) has had its one fixer run and "
                    "is still open" % ", ".join(x["id"] for x in rest))
         return True

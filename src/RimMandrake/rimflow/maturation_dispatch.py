@@ -5203,6 +5203,17 @@ def ledger_after(root, st, mod, led, unit, item, now, fx=None):
     return "ledger run %s (packet %d tokens)" % (led["run"], modledger.tokens(led["packet"]))
 
 
+def game_items_text(ids):
+    """-> the brief's block for the spent road-back items an in-game driver carries (AUT._road_back's game_items), or ""."""
+    if not ids:
+        return ""
+    return ("\n## Road-back items only the live game shows\n\nThis run holds the game for the owed visit. These open "
+            "road-back items each had their one offline fixer run, which could not see the fault: %s. Work them on "
+            "this game first: deploy, read the fault, fix it test first, and close each with its test; write a note "
+            "starting LEFT OPEN: on each one that stays open. Then run the visit's owed checks on the build you "
+            "leave.\n" % ", ".join(ids))
+
+
 def launch_stage(root, cfg, st, mod, cap, item, now=None, fx=None, launch=None, *, cards=False, **kw):
     """The Dispatch step's stage launch. A pilot mod's run starts from its ledger (plan step 5): modledger.launch grants
     the holder lease and records run.start at the stage the mod stands at, the brief opens with the packet, then the
@@ -5219,10 +5230,13 @@ def launch_stage(root, cfg, st, mod, cap, item, now=None, fx=None, launch=None, 
     model = (cfg.get("ingame_model", "opus") if stage == "in_game" else MM.judge_model(cfg)
              if stage == "blind_challenge" else cfg.get("model", "opus"))
     jr = kw.pop("judge_resume", None)       # a voided judge's own session (decide_void_resume)
+    gi = game_items_text(kw.pop("game_items", None))
     if jr and jr.get("session"):
         kw["session"] = jr["session"]
     if kw.get("share") or not pilot_ledger(root, mod):
         # a share run is never the mod's holder: the visit's driver holds the ledger lease (decide_share)
+        if gi:
+            kw["preface"] = (kw.get("preface") or "") + gi
         return launch(root, mod, RL.weighted_to_list_usd(cap), item, seat=cfg.get("seat", "BENCH"), model=model,
                       **(dict(kw, env=env) if env else kw))
     now = now or time.time()
@@ -5240,7 +5254,7 @@ def launch_stage(root, cfg, st, mod, cap, item, now=None, fx=None, launch=None, 
         return 2, "REFUSED: %s's ledger launch failed: %s: %s" % (mod, type(e).__name__, e), None
     game = kw.pop("game", None)
     rc, text, unit = launch(root, mod, RL.weighted_to_list_usd(cap), item, seat=cfg.get("seat", "BENCH"), model=model,
-                            preface=led["brief"],
+                            preface=led["brief"] + gi,
                             env=dict({**env, **led["env"]}, **({"RM_GAME_INSTANCE": game} if game else {})), **kw)
     unit = unit if rc == 0 else None
     return rc, "%s; %s" % (text, ledger_after(root, st, mod, led, unit, item, now, fx)), unit
@@ -5843,6 +5857,7 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
                 lambda it: do_file(it, title, why, needs="game-up"), do_publish,
                 lambda it: launch_holder(mod, s, row, row["cap"], it, **dict(
                     resume_kw(row), game=row.get("game", "a"),
+                    **({"game_items": list(row["game_items"])} if row.get("game_items") else {}),
                     **({"continue_on_cap": INGAME_CONTINUE_ON_CAP} if _takes(do_launch, "continue_on_cap") else {}),
                     **({"repaired": row["game_repaired"]} if row.get("game_repaired") else {}))))
             if row.get("game_repaired") and not entry.get("wait"):
@@ -5851,6 +5866,8 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
                 row.update(decision="launched", unit=unit, item=item, why=text)
                 known.add(item) if isinstance(known, set) else None
                 done.append(row)
+                if row.get("game_items"):   # the live game's one try at the spent road-back items (AUT.game_items_run)
+                    s.setdefault("game_item_runs", []).append({"ids": list(row["game_items"]), "unit": unit, "at": now})
             elif entry.get("wait"):
                 row.update(decision="launch_wait", why="the in-game launch waits on a cause that ends by itself (no "
                            "fault, no try spent); the next tick tries it again: %s" % text)

@@ -2845,9 +2845,14 @@ def test_pilot_main():
 
         from_game = True
 
-        def state(fixers=None):
-            return {"mods": {"M": {"road_back": {"caused_by": "ROUTE_X", "from": "in_game"},
-                                   "fixers": dict(fixers or {})}}}
+        def state(fixers=None, carried=True):
+            # FIX_ME needs the game: at Stage 6 a spent item only the live game shows pauses the mod once a live run
+            # carried it (design/specs/2026-11-20-tick-game-only-exit, a-spent-live-set-at-stage6-goes-with-the-visit-
+            # to-a-free-game); before that the owed visit's driver carries it
+            return {"mods": {"M": dict({"road_back": {"caused_by": "ROUTE_X", "from": "in_game"},
+                                        "fixers": dict(fixers or {})},
+                                       **({"game_item_runs": [{"ids": ["FIX_ME"], "unit": "u-live", "at": CLOCK - 3600}]}
+                                          if carried else {}))}}
 
         r, la = res(state(), {"FIX_ME": {"sat": 0, "ends": ends(n - 1)}})
         ok(r.get("aut") == "fixer" and not r.get("pilot") and r.get("fix_item") == "FIX_ME" and la == ["M"],
@@ -2856,6 +2861,10 @@ def test_pilot_main():
         r, la = res(state(spent), {"FIX_ME": {"sat": 0, "ends": ends(n - 1)}})
         ok(r.get("decision") == "fixer_spent" and la == [],
            "%d ending(s) and its fixer spent: fixer_spent as before (read %s)" % (n - 1, r.get("decision")))
+        r, la = res(state(spent, carried=False), {"FIX_ME": {"sat": 0, "ends": ends(n - 1)}})
+        ok(r.get("decision") == "launch" and r.get("game_items") == ["FIX_ME"] and la == ["M"],
+           "%d ending(s), its fixer spent, no live run carried it: the owed visit carries it (read %s)" % (
+               n - 1, r.get("decision")))
         st = state(spent)
         r, la = res(st, {"FIX_ME": {"sat": 0, "ends": ends(n)}})
         key = r.get("fix_key")
