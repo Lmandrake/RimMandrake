@@ -3625,3 +3625,13 @@ Outcome: CLEAN
 - what: Read all three files against `maturation_dispatch.py` and `selftest_builder_stalled_steward_key.py`. Verified `boundary_check.py` covers 21 of 21 promises (`selftest_repair_at_refusal.py`: 0 failed). Verified `selftest_builder_stalled_steward_key.py` (`all PASS`) and `selftest_shared_lists.py` (`ALL PASS`). All three files are clean; `selftest_repair_at_refusal.py` temp-dir cleanup is already on `polish.md`. Marked all three clean at `ca2b47a6129`; `gemini_scan_census.py` reads `RESULT: 0 left of 2198 matched`.
 - landed: main (with this log entry and clean records)
 - machine: nothing
+
+
+
+
+## PREFLIGHT   Sun Dec  6 21:50:11 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced to `23d9e7e2c70`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_FE8D1680E2_WITH_FRESH_EYES` (RC=0, 20 lines), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2198 matched`: 2032 read, 166 flagged, 0 left), Kind 4 `rulings.csv` (336 BARE rows / 335 unique, 0 missing from 39 digest files under `infrastructure/agents/outside_review/rulings_digest/*.md`), and Kind 5 def audit (2 XML files changed under `src/` since `0a3d99d3ee2` in `25f7615be5c`: `src/RimMandrake/TheRot/Defs/ThingDefs_Plants/RM_RotSporeKit_Flora.xml` and `src/RimUtinni/UtinniPatches/Patches/RotDecayHarvest_LivingProduce.xml`). Proceeding to Kind 5 def audits for `TheRot` and `UtinniPatches`.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
