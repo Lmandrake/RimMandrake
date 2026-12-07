@@ -40,7 +40,7 @@ Workshop's ready rows, which apply the same rule. Tested by
 - **daily_allowance_keeps_the_weekly_pool.** Today and tomorrow use the plan's leave lines across Pacific midnight, schedule changes and resets. A reset needs a new sample.
 - **codex_orders_never_fall_back_to_claude.** An explicit Codex order is a Codex route or a wait.
 - **structured_provider_orders_bind_shadow.** The assigned provider binds offer projection and shadow placement. A closed gate keeps the ticket on its assigned provider.
-- **shadow_routes_use_ready_work_and_reported_room.** Proven test work gives Codex first call, read-only work can use signed-in Gemini, and other work uses the permitted live Claude account on a host with room. A measured exhausted 5-hour window also closes that route until its reset.
+- **shadow_routes_use_ready_work_and_reported_room.** Proven test work gives Codex first call, unordered offline Sonnet-class or read-only work can use signed-in Gemini, and other work uses the permitted live Claude account on a host with room. A measured exhausted 5-hour window also closes that route until its reset.
 - **dec1_morning_shows_why_codex_is_idle.** With last-known room, a stale Codex meter and no ready ticket, the page says both why the lane is idle and what measurement is owed.
 - **routes_use_recorded_evidence_and_weighted_spend.** Live runs and today's ends use recorded destinations and reasons. Unattributed spend remains unattributed and spend uses weighted tokens.
 - **commands_only_read_and_render.** Snapshot, plan and page have no claim, refresh, launch, switch or control write. Only the caller's redirection writes the Markdown file.
@@ -54,6 +54,7 @@ Workshop's ready rows, which apply the same rule. Tested by
 - **replay_counts_reset_room_only_with_evidence.** A measured reset and eligible wait yields the points the plan allowed before reset. Missing evidence leaves the count UNMEASURED.
 - **dec1_evening_replay_keeps_source_evidence.** Preserve the observed evening send records and their gaps. Replay the measured pickup loads against the same machine brake used by the worker.
 - **agy_pools_stay_separate_in_router_room_and_runs.** The router projects and renders the `agy` (gemini) and `agy claude+gpt` pools separately from Augur's Antigravity snapshot, checks room on each model's own pool without conflating them, and books `claude-` runs on the `agy` lane to `agy claude+gpt`.
+- **unordered_sonnet_offline_tickets_route_to_gemini.** An unordered, offline ticket whose offer model is unset or Sonnet class (including checkless tickets as check-first whole jobs) routes to Gemini when Gemini has room, and falls back to Claude when Gemini has no room. Offers naming Opus or Fable, a blind judge role, an art job, a reserved job, or non-offline work stay off Gemini.
 
 
 ## Replay

@@ -25,6 +25,7 @@ import fresh_reader as FR
 import list_dispatch as LD
 import list_home as LH
 import list_pipeline as LP
+import list_shape as LS
 import mod_work as MW
 import model
 import new_machinery_review as NMR
@@ -564,16 +565,51 @@ def offer_rows(items, status, state, cfg, now, errors):
                      needs=it.needs, home=(it.home or {}).get("home"), group=(it.home or {}).get("group"))
         kind = CL.kind_of(facts)
         test_proven, _ = CL.eligible(facts, rx, now)
-        rows.append(dict(item=iid, codex_only=order, provider_order=getattr(it, "provider", None),
-                         has_check=bool(it.effect), home=(it.home or {}).get("home"),
-                         picture=CL.picture_product(dict(title=it.title)), test_proven=test_proven,
-                         codex_kind=kind, needs=it.needs,
-                         read_only=read_only or FR.is_reader(it) or NMR.is_review(it), host_no=view.get("host_no") or {}))
+        route_info = LS.first_route((getattr(it, "shape", None) or {}).get("parts"))
+        blind_judge = bool(view.get("judge") or view.get("decision") == "judge"
+                           or (route_info or {}).get("who") == "judge")
+        offer = dict(item=iid, codex_only=order, provider_order=getattr(it, "provider", None),
+                     model=view.get("model"), blind_judge=blind_judge, art=CL.graphics(facts),
+                     has_check=bool(it.effect), home=(it.home or {}).get("home"),
+                     picture=CL.picture_product(dict(title=it.title)), test_proven=test_proven,
+                     codex_kind=kind, needs=it.needs,
+                     read_only=read_only or FR.is_reader(it) or NMR.is_review(it), host_no=view.get("host_no") or {})
+        if view.get("reserved"):
+            offer["reserved"] = view["reserved"]
+        rows.append(offer)
     if unread_orders:
         errors["Ticket orders"] = f"{CNL}: {len(unread_orders)} unread, including {next(iter(unread_orders.values()))}"
     if offered["blind"]:
         errors["Ticket homes"] = f"{CNL}: {len(offered['blind'])} unread, including {next(iter(offered['blind'].values()))}"
     return rows
+
+
+BLIND_JUDGE_ROLES = frozenset(("judge", "blind_judge", "art_judge", "coverage_judge", "examiner", "challenger"))
+
+
+def _is_blind_judge(offer):
+    if offer.get("blind_judge") or offer.get("judge"):
+        return True
+    role = str(offer.get("role") or "").strip().lower().replace("-", "_")
+    return role in BLIND_JUDGE_ROLES
+
+
+def _is_art_job(offer):
+    return bool(offer.get("picture") or offer.get("art") or offer.get("graphics")
+                or str(offer.get("home") or "").startswith("game:art"))
+
+
+def _is_reserved(offer):
+    return bool(offer.get("reserved") or offer.get("reservation"))
+
+
+def _sonnet_class_or_unset(model_name):
+    if not model_name or not str(model_name).strip():
+        return True
+    low = str(model_name).strip().lower()
+    if "opus" in low or "fable" in low:
+        return False
+    return "sonnet" in low or low.startswith("gemini-")
 
 
 def plan(snapshot):
@@ -611,7 +647,7 @@ def plan(snapshot):
 
                 needs = offer.get("needs") or "offline"
                 offer_model = offer.get("model")
-                agy_claude = is_claude_model(offer_model) and usable_model(offer_model)
+                agy_claude = ordered == "gemini" and is_claude_model(offer_model) and usable_model(offer_model)
                 agy_pool = pool_of(offer_model) if agy_claude else POOL
                 agy_pool_row = accounts.get(agy_pool) or {}
                 pool_closed = None
@@ -620,8 +656,12 @@ def plan(snapshot):
                     pool_closed = f"{agy_pool} has 0% weekly allowance left"
                 elif (closed := (agy_pool_row.get("session") or {}).get("closed_until")) is not None:
                     pool_closed = AP.short_window_reason(agy_pool, closed)
-                agy_eligible = (ordered == "gemini" or (ordered is None and offer.get("read_only"))) and (
-                    offline or (needs == "bridge" and agy_claude))
+                unordered_agy = (ordered is None and offline
+                                 and _sonnet_class_or_unset(offer_model)
+                                 and not _is_blind_judge(offer)
+                                 and not _is_art_job(offer)
+                                 and not _is_reserved(offer))
+                agy_eligible = (ordered == "gemini" and (offline or (needs == "bridge" and agy_claude))) or unordered_agy
                 gemini_waits = []
                 for name, host in machines.items():
                     if not agy_eligible:
@@ -641,8 +681,14 @@ def plan(snapshot):
                     if not reason and host.get("gemini_account"):
                         route.update(machine=name, provider="Gemini",
                                      account=agy_pool if agy_claude else host["gemini_account"])
-                        why = ("ordered to Gemini and this machine has room" if ordered == "gemini" else
-                               "read-only work and this machine has Gemini sign-in evidence")
+                        if ordered == "gemini":
+                            why = "ordered to Gemini and this machine has room"
+                        elif offer.get("read_only"):
+                            why = "read-only work and this machine has Gemini sign-in evidence"
+                        elif offer.get("has_check") is False:
+                            why = "unordered Sonnet-class offline work (check-first whole job) and this machine has Gemini room"
+                        else:
+                            why = "unordered Sonnet-class offline work and this machine has Gemini room"
                         break
                     gemini_waits.append(f"{name}: {reason or 'Gemini sign-in evidence is missing'}")
                 if route["provider"] is None:

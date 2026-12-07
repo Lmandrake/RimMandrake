@@ -231,7 +231,7 @@ def t_structured_provider_orders_bind_shadow():
 # Red first with the empty shadow planner, which dropped all four ready offers.
 def t_shadow_routes_use_ready_work_and_reported_room():
     offers = [{"item": "TEST", "test_proven": True}, {"item": "READ", "read_only": True},
-              {"item": "WRITE"}, {"item": "GAME", "needs": "game-up"}]
+              {"item": "WRITE", "model": "opus"}, {"item": "GAME", "needs": "game-up"}]
     s = snapshot(offers=offers)
     s["machines"]["Archmagi"]["free_slots"] = 0
     rows = R.plan(s)
@@ -620,6 +620,72 @@ def t_shadow_sends_gemini_overflow_to_the_work_desktop():
         check.assertNotEqual(rows[iid]["machine"], gemini_lane.WORK_DESKTOP, rows[iid])
 
 
+def t_unordered_sonnet_offline_tickets_route_to_gemini():
+    """RIMMANDRAKE_OPEN_GEMINI_TO_EVERY_SONNET_LEVEL_TICKET_NOT_READ_ONLY: an unordered, not read-only, offline
+    Sonnet-class (or unset-model) ticket routes to Gemini when Gemini has room, including checkless tickets as
+    check-first whole jobs; offers naming Opus/Fable, blind judge roles, art jobs, reserved jobs and non-offline
+    work do not."""
+    offers = [
+        {"item": "SONNET", "model": "sonnet", "read_only": False, "needs": "offline", "has_check": True},
+        {"item": "UNSET", "read_only": False, "needs": "offline", "has_check": False},
+        {"item": "SONNET_ID", "model": "claude-sonnet-5-5-high", "read_only": False, "needs": "offline"},
+        {"item": "OPUS", "model": "opus", "read_only": False, "needs": "offline"},
+        {"item": "FABLE", "model": "claude-fable-5-2", "read_only": False, "needs": "offline"},
+        {"item": "JUDGE", "model": "sonnet", "blind_judge": True, "read_only": False, "needs": "offline"},
+        {"item": "JUDGE_ROLE", "role": "blind_judge", "read_only": False, "needs": "offline"},
+        {"item": "ART_PIC", "picture": True, "read_only": False, "needs": "offline"},
+        {"item": "ART_HOME", "home": "game:art-canon", "read_only": False, "needs": "offline"},
+        {"item": "RESERVED", "reserved": "codex", "read_only": False, "needs": "offline"},
+        {"item": "BRIDGE", "model": "sonnet", "read_only": False, "needs": "bridge"},
+    ]
+    s = snapshot(offers=offers)
+    s["accounts"]["agy"] = dict(meter(71.0), provider="Gemini", stale=False, periods=[], session={})
+    rows = {r["item"]: r for r in R.plan(s)}
+    check.assertEqual((rows["SONNET"]["provider"], rows["SONNET"]["machine"], rows["SONNET"]["account"]),
+                      ("Gemini", R.ARCH, "agy"))
+    check.assertEqual((rows["UNSET"]["provider"], rows["UNSET"]["machine"], rows["UNSET"]["account"]),
+                      ("Gemini", R.ARCH, "agy"))
+    check.assertIn("check-first", rows["UNSET"]["why"])
+    check.assertEqual((rows["SONNET_ID"]["provider"], rows["SONNET_ID"]["machine"], rows["SONNET_ID"]["account"]),
+                      ("Gemini", R.ARCH, "agy"))
+    for iid in ("OPUS", "FABLE", "JUDGE", "JUDGE_ROLE", "ART_HOME", "RESERVED", "BRIDGE"):
+        check.assertEqual(rows[iid]["provider"], "Claude", (iid, rows[iid]))
+    check.assertIsNone(rows["ART_PIC"]["provider"], rows["ART_PIC"])
+
+    # When Gemini's pool is exhausted, unordered Sonnet-class work falls back to Claude.
+    s["accounts"]["agy"] = dict(meter(0.0), provider="Gemini", stale=False, periods=[], session={})
+    s["offers"] = [offers[0]]
+    row, = R.plan(s)
+    check.assertEqual(row["provider"], "Claude", row)
+
+    # offer_rows propagates model, blind_judge and art from Workshop status and ledger items.
+    items = {}
+    for iid, title, home, group, shape in (
+        ("W_SONNET", "Fix parser", "pipeline:test", None, None),
+        ("W_OPUS", "Design parser", "pipeline:test", None, None),
+        ("W_JUDGE", "Judge change", "pipeline:test", None,
+         {"parts": [{"name": "p1", "route": {"who": "judge", "ask": "judge it", "resumes": "close"}}]}),
+        ("W_ART", "Wire sprite facing", "game:ship", "art", None),
+    ):
+        it = R.model.Item(iid, 0)
+        it.title = title
+        it.home = {"home": home, **({"group": group} if group else {})}
+        it.shape = shape
+        items[iid] = it
+    lane = {"items": {
+        "W_SONNET": {"decision": "launch", "model": "sonnet"},
+        "W_OPUS": {"decision": "launch", "model": "opus"},
+        "W_JUDGE": {"decision": "judge", "stage": "ready"},
+        "W_ART": {"decision": "launch", "model": "sonnet"},
+    }}
+    with patch.object(R.MW, "mods", return_value=set()), patch.object(R.order_signals, "prose_text", return_value=""):
+        projected = R.offer_rows(items, lane, {}, R.LD.load_cfg(), NOW, {})
+    s2 = snapshot(offers=projected)
+    s2["accounts"]["agy"] = dict(meter(71.0), provider="Gemini", stale=False, periods=[], session={})
+    check.assertEqual({r["item"]: r["provider"] for r in R.plan(s2)},
+                      {"W_SONNET": "Gemini", "W_OPUS": "Claude", "W_JUDGE": "Claude", "W_ART": "Claude"})
+
+
 def main():
     tests = (
         t_stale_readings_are_labeled,
@@ -645,6 +711,7 @@ def main():
         t_dec1_evening_replay_keeps_source_evidence,
         t_agy_pools_stay_separate_in_router_room_and_runs,
         t_shadow_sends_gemini_overflow_to_the_work_desktop,
+        t_unordered_sonnet_offline_tickets_route_to_gemini,
     )
     for test in tests:
         test()

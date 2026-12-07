@@ -68,7 +68,8 @@ class Simulation:
         self.policy = AP.first_plan()
         self.cfg = LD.load_cfg()
         self.hosts = {
-            ARCH: Machine("system", 14, slots=self.cfg["max_live"], gemini=True, codex=True),
+            # Gemini starts off by default so Dec 1 Claude/Codex scenarios test those pools unless a case turns Gemini on.
+            ARCH: Machine("system", 14, slots=self.cfg["max_live"], gemini=False, codex=True),
             STEVE: Machine("system", 18, slots=self.cfg["hosts"][STEVE]["max_live"]),
         }
         self.games = {"ArchBig": ARCH, "ArchSmall": ARCH, "Steve1": STEVE, "Steve2": STEVE}
@@ -226,7 +227,9 @@ class Simulation:
             it.home, it.needs = {"home": view["home"]}, view["needs"]
             it.effect = "cmd:selftest_case.py" if view["kind"] == "test" else None
             items[iid] = it
-            candidates[iid] = {"decision": "launch", "host_no": view["host_no"]}
+            candidates[iid] = {"decision": "judge" if view.get("blind_judge") else "launch",
+                               "stage": "ready", "model": view.get("model"),
+                               "host_no": view["host_no"]}
 
         def prose(iid, _module):
             return "Work: read-only" if self.hosts[host].views[iid]["kind"] == "read" else ""
@@ -236,7 +239,8 @@ class Simulation:
                 patch.object(R.MW, "reading", side_effect=R.MW.of):
             projected = R.offer_rows(items, {"items": candidates}, {}, self.cfg, self.now, errors)
         by_item = {row["item"]: row for row in projected}
-        offers = [dict(by_item[iid], picture=self.tickets[iid]["kind"] == "graphical")
+        offers = [dict(by_item[iid], picture=self.tickets[iid]["kind"] == "graphical",
+                       **{k: self.tickets[iid][k] for k in ("role", "reserved") if self.tickets[iid].get(k) is not None})
                   for iid in candidates if iid in by_item]
         cx = Counter(a.provider for a in self.attempts.values() if a.state in LIVE)
         return dict(schema=1, at=self.now, accounts=accounts, machines=machines, offers=offers, waits=waits,
@@ -248,10 +252,12 @@ class Simulation:
                     })
 
     def file(self, item, kind="plain", provider=None, title="Ready work", needs="offline",
-             home="pipeline:simulator", depends=None, until=None, priority=0, hosts=None, host_no=None, pilot=False):
+             home="pipeline:simulator", depends=None, until=None, priority=0, hosts=None, host_no=None, pilot=False,
+             model=None, blind_judge=False, role=None, reserved=None):
         self.tickets[item] = dict(kind=kind, title=title, provider=provider, needs=needs, home=home,
                                   depends=depends, until=None if until is None else self.epoch + until,
-                                  priority=priority, filed=self.now, done=False, host_no=host_no or {}, pilot=pilot)
+                                  priority=priority, filed=self.now, done=False, host_no=host_no or {}, pilot=pilot,
+                                  model=model, blind_judge=blind_judge, role=role, reserved=reserved)
         for name in hosts if hosts is not None else self.hosts:
             self.sync(name, item)
 

@@ -680,6 +680,7 @@
     "events": [
       [0, "file", {"item": "a", "provider": "gemini", "kind": "read", "pilot": true}],
       [0, "file", {"item": "b", "provider": "gemini", "kind": "read", "pilot": true}],
+      [0, "host", {"host": "Archmagi", "gemini": true}],
       [0, "host", {"host": "SteveDesktop", "gemini": true}],
       [0, "pickup", {"item": "a", "host": "Archmagi", "provider": "Gemini"}],
       [1, "pickup", {"item": "b", "host": "SteveDesktop", "provider": "Gemini"}],
@@ -851,6 +852,30 @@
      [1, "pickup", "Codex slot", "b"],
      [3, "plan", "Codex", "b"],
      [3, "pickup", "running", "b"]
+    ]
+  },
+  {
+    "id": "gemini-sonnet-portfolio",
+    "source": "RIMMANDRAKE_OPEN_GEMINI_TO_EVERY_SONNET_LEVEL_TICKET_NOT_READ_ONLY (2026-12-07)",
+    "events": [
+      [0, "host", {"host": "Archmagi", "gemini": true}],
+      [0, "file", {"item": "sonnet-work", "model": "sonnet"}],
+      [0, "file", {"item": "unset-work"}],
+      [0, "file", {"item": "opus-work", "model": "opus"}],
+      [0, "file", {"item": "fable-work", "model": "claude-fable-5-2"}],
+      [0, "file", {"item": "judge-work", "blind_judge": true}],
+      [0, "file", {"item": "art-work", "kind": "graphical"}],
+      [0, "file", {"item": "reserved-work", "reserved": "codex"}],
+      [0, "plan", {}]
+    ],
+    "expect": [
+      [0, "plan", "Gemini", "sonnet-work"],
+      [0, "plan", "Gemini", "unset-work"],
+      [0, "plan", "Claude", "opus-work"],
+      [0, "plan", "Claude", "fable-work"],
+      [0, "plan", "Claude", "judge-work"],
+      [0, "plan", "wait", "art-work"],
+      [0, "plan", "Claude", "reserved-work"]
     ]
   }
 ]
