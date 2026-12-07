@@ -1,7 +1,7 @@
 {
   "mod": "Graffiti",
   "version": "0.1.0",
-  "why": "Committed scene contracts for judge_beside.live_look (bars from test_table.json). sc_gallery is judged on a fresh 250 x 250 quicktest map staged by src/RimMandrake/Graffiti/stage_gallery_look.py: every shipped mark def face-on, one copy per texture of its folder (variants covered by thing id, read back), on ten lit wall rows of steel, granite and wood, a Filth_Dirt beside each copy and a row of vanilla filth in front; five pages, each shot by the game's own screen capture at a measured 64 px per cell (capture_with screen, ppc 64). Visit 2 on ArchBig, 2026-12-06: the look on the walk save's gallery (one copy per def, about 38 px per cell) was refused for missing evidence on reads_at_play_zoom, no_english and not_dirt, and jawa/artboard_capture drew only the top wall row of a gallery (RIMMANDRAKE_REPAIR_ARTBOARD_CAPTURE_DRAWS_ONE_GRAFFITI_ROW). sc_spree_variety is judged on the map that its own chain leaves (dn_spree_corridor.spree_variety on a fresh 250 x 250 quicktest): the scene anchor is the map centre (125, 125) (modcheck runner._default_anchor), so its six lanes are validation._lanes' rects (x0, wall_z - 3, 14, 7) and the recolour control row is one LANE_DZ above the last lane (one def's first texture in six pigments, which the judge must call recolours of one).",
+  "why": "Committed scene contracts for judge_beside.live_look (bars from test_table.json). sc_gallery is judged on a fresh 250 x 250 quicktest map staged by src/RimMandrake/Graffiti/stage_gallery_look.py: every shipped mark def face-on, one copy per texture of its folder (variants covered by thing id, read back), on ten lit wall rows of steel, granite and wood, a Filth_Dirt beside each copy and a row of vanilla filth in front; five pages, each shot by the game's own screen capture at a measured 64 px per cell (capture_with screen, ppc 64). Visit 2 on ArchBig, 2026-12-06: the look on the walk save's gallery (one copy per def, about 38 px per cell) was refused for missing evidence on reads_at_play_zoom, no_english and not_dirt, and jawa/artboard_capture drew only the top wall row of a gallery (RIMMANDRAKE_REPAIR_ARTBOARD_CAPTURE_DRAWS_ONE_GRAFFITI_ROW). sc_spree_variety is judged on the map that its own chain leaves (dn_spree_corridor.spree_variety on a fresh 250 x 250 quicktest): the scene anchor is the map centre (125, 125) (modcheck runner._default_anchor), so its six lanes are validation._lanes' rects (x0, wall_z - 3, 14, 7) and the recolour control row is one LANE_DZ above the last lane (one def's first texture in six pigments, which the judge must call recolours of one). sc_spree_variety is pictured the same way (capture_with screen, ppc 64): visit 2's look got a bare recolour row from jawa/artboard_capture while six Stencil_Gear marks stood on it (LOOK-Graffiti-live_game-1-c65f95).",
   "scenes": {
     "sc_gallery": {
       "bars": [
@@ -103,6 +103,8 @@
           7
         ]
       },
+      "capture_with": "screen",
+      "ppc": 64,
       "state_reads": [
         "map",
         "lane_1",
