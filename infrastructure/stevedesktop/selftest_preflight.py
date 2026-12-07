@@ -13,6 +13,8 @@ import os
 import subprocess
 import sys
 import tempfile
+from types import SimpleNamespace
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RUNNER = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -260,6 +262,7 @@ def fake_game(version_text=None, rb_versions=None, rb_vdirs=(), folder="37279497
 rb_stale = fake_game("1.7.5028 rev893", rb_versions=("1.6",), rb_vdirs=("1.6",))
 rb_fresh = fake_game("1.7.5028 rev893", rb_versions=("1.6", "1.7"), rb_vdirs=("1.6", "1.7"))
 rb_missing_vdir = fake_game("1.7.5028 rev893", rb_versions=("1.6", "1.7"), rb_vdirs=("1.6",))
+rb_empty_versions = fake_game("1.7.5028 rev893", rb_versions=(), rb_vdirs=("1.7",))
 rb_named = fake_game("1.7.5028 rev893", rb_versions=("1.6",), rb_vdirs=("1.6",), folder="RimBridgeServer")
 rb_workshop = fake_game("1.7.5028 rev893", rb_versions=None)
 rb_nover = fake_game(None, rb_versions=("1.6",), rb_vdirs=("1.6",))
@@ -272,6 +275,9 @@ check(P.check_rimbridge_version(RUNNER, game_dir=rb_fresh) == (None, None),
 r = P.check_rimbridge_version(RUNNER, game_dir=rb_missing_vdir)
 check(r[0] and "1.7" in r[0] and "sync_test_mods.py" in r[0],
       "rimbridge_version: 1.7 declared without 1.7/ folder when 1.6/ exists -> refused")
+r = P.check_rimbridge_version(RUNNER, game_dir=rb_empty_versions)
+check(r[0] and "missing RimWorld 1.7" in r[0],
+      "rimbridge_version: explicitly empty supportedVersions is refused even with a matching directory")
 r = P.check_rimbridge_version(RUNNER, game_dir=rb_named)
 check(r[0] and "brrainz.rimbridgeserver" in r[0],
       "rimbridge_version: located by packageId even when folder name is not 3727949765")
@@ -286,6 +292,13 @@ res = P.check(nojob, RUNNER, clone=noclone, env={"TESTQ_PREFLIGHT_RIMBRIDGE_VERS
               audio_read=lambda: (4, "STOPPED"), game_dir=rb_stale)
 check(not [x for x in res["refused"] if x[0] == "rimbridge_version"],
       "TESTQ_PREFLIGHT_RIMBRIDGE_VERSION=0: the RimBridgeServer check does not run")
+
+rb_default = fake_game("1.6.4633", rb_versions=("1.6",), rb_vdirs=("1.6",))
+with patch.dict(sys.modules, {"game_paths": SimpleNamespace(GAME_DIR=rb_default)}):
+    res = P.check(nojob, RUNNER, clone=noclone, env={"TESTQ_MODS_DIR": os.path.join(rb_stale, "Mods")},
+                  audio_read=lambda: (4, "STOPPED"))
+check(any(n == "rimbridge_version" for n, _ in res["refused"]),
+      "check(): TESTQ_MODS_DIR selects the stale 1.7 install over the compatible default install")
 
 # worker: a refusal is a finished REFUSED/PREFLIGHT attempt, nothing spawned
 check("PREFLIGHT" in S.CAUSES, "schema CAUSES has PREFLIGHT")

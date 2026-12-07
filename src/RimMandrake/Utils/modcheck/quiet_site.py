@@ -154,14 +154,15 @@ class QuietSite(object):
         for c in self.controls:
             if c not in CONTROLS:
                 raise ValueError("unknown control %r" % c)
+        if protect_support and "support_guard" not in self.controls:
+            self.controls.append("support_guard")
         if suite == "integration" and self.controls:
             raise ValueError("the integration suite takes no controls (owner 2026-10-13: two suites)")
-        if protect_support:
+        if "support_guard" in self.controls:
             if self.topic in GUARD_REFUSED_TOPICS:
                 raise ValueError("support_guard refused: this row's topic is %r (owner 2026-10-13 by card)" % self.topic)
             if not self.topic:
                 raise ValueError("support_guard needs a declared row topic (it is refused for health/needs/damage/death)")
-            self.controls.append("support_guard")
         self.support_ids = list(support_ids or [])
         self.sleep = time.sleep
         self.min_colonists = min_colonists

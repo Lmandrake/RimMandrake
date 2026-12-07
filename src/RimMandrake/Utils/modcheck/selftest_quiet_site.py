@@ -196,8 +196,10 @@ def main():
     st.wins = ["VEF.Factions.Dialog_NewFactionSpawning"]
     st.stuck = True
     sq.modals()
+    clicks = [c for c in st.calls if c[0] == "rimworld/click_ui_target"]
     check("a window that ignores its handler escalates after ONE click",
-          sq.problems and "still open after its handler" in sq.problems[0], str(sq.problems))
+          len(clicks) == 1 and sq.problems and "still open after its handler" in sq.problems[0],
+          "%d clicks, %s" % (len(clicks), sq.problems))
     w.wins = ["Dialog_SomethingUnknown"]
     qs.problems = []
     m = qs.modals()
@@ -225,6 +227,11 @@ def main():
         check("guard refused for topic health", False)
     except ValueError:
         check("guard refused for topic health", True)
+    try:
+        Q.QuietSite(world(), controls=["support_guard"], topic="health")
+        check("explicit support_guard refused for topic health", False)
+    except ValueError:
+        check("explicit support_guard refused for topic health", True)
     w = world()
     qs = Q.QuietSite(w, suite="isolated", protect_support=True, topic="liquids", support_ids=["Col1"])
     qs.apply()

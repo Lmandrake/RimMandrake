@@ -317,7 +317,7 @@ def check_rimbridge_version(runner, game_dir=None, env=None):
         if pid != "brrainz.rimbridgeserver":
             continue
         mod_ver = "unknown"
-        sv = []
+        sv = None
         for child in root:
             tag = child.tag.lower()
             if tag == "modversion" and (child.text or "").strip():
@@ -329,13 +329,13 @@ def check_rimbridge_version(runner, game_dir=None, env=None):
                            if re.fullmatch(r"\d+\.\d+", e) and os.path.isdir(os.path.join(mod_dir, e)))
         except OSError:
             vdirs = []
-        if not sv and not vdirs:
+        if sv is None and not vdirs:
             return None, "cannot read supportedVersions from %s" % about
-        if (sv and mm not in sv) or (vdirs and mm not in vdirs):
+        if (sv is not None and mm not in sv) or (vdirs and mm not in vdirs):
             return ("local brrainz.rimbridgeserver (%s, v%s) supports %s (dirs %s), missing RimWorld %s (%s): "
                     "sync from Archmagi with sync_test_mods.py --only brrainz.rimbridgeserver "
                     "--also-mods /mnt/d/ClaudeWork/rimmandrake/instances/b/game/Mods --apply"
-                    % (name, mod_ver, ",".join(sv) or "none", ",".join(vdirs) or "none", mm, raw_ver)), None
+                    % (name, mod_ver, ",".join(sv or ()) or "none", ",".join(vdirs) or "none", mm, raw_ver)), None
         return None, None
     return None, "no local brrainz.rimbridgeserver in %s" % mods_dir
 
