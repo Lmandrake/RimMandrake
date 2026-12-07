@@ -437,6 +437,21 @@ effort. A Fable builder run on other work starts at low, invokes the skill `effo
   Conductor with your note.
 - A Work Bundle does not climb this ladder. A Work Bundle restarts from its state file ("Your context", below).
 
+**This section is the one source** for a stuck builder.
+Its method and its eleven-step procedure are the operative text. Edit them here, never in a copy. All three settings
+take it: a Rescue and a Sitting start here, and a Work Bundle comes here when its fix does not come. The user's
+positive steps in "What the owner wants from every builder" stay whole: they were in the prompt that worked.
+- **How a stuck mod reaches it:** the Dispatch tick proposes a Rescue on measured circling, and never launches one
+  (`src/RimMandrake/rimflow/maturation_rescue.py`).
+- **What it does not build:** no conflict stage in the Maturation Pipeline, no new gate and no margin threshold. The
+  user accepted GPT's order: deliver one mod first, then build only from what the deliveries show. The two deliveries
+  (`design/RimMandrake/rescue_delivery_record_2026-11-26.md`) showed misses in the live look, the real saves and the
+  code around the decision, and the Rescue setting took those four changes. Neither delivery showed a need for a
+  separate stage. Because every builder setting takes the procedure when stuck, a stage would add no reach.
+- **The judge side** (the user's card answers on item `RIMMANDRAKE_ENACT_INVENTION_WHEN_BARS_CONFLICT_GRADIENT_TOO_EASY`):
+  a WEAK verdict that the judge cannot back up reads as PASS, and every refusal names its path to pass
+  (`design/RimMandrake/standing_rulings.md` §A refusal carries its path to pass).
+
 ## Your context
 
 - Keep each tool result under 8,000 characters. `grep -n` for the symbol, then read at most 80 lines around it. Send

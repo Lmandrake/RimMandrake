@@ -1457,35 +1457,7 @@ Full text: `src/RimMandrake/rimflow/maturation_rescue.py` §The rule.
 Ledger: RIMMANDRAKE_PROPOSE_RESCUE_WHEN_MOD_CIRCLES_BOTH_HAND_LAUNCHED
 ## A stuck builder changes the situation: resolve, invent or propose a relaxation
 
-- **What it says:**
-  - A builder is stuck when a real attempt did not bring the fix, a check swaps between pass and fail, a constant
-    moves back and forth, or the same requirement is refused cycle after cycle. More effort on the same path is then
-    not allowed. The builder changes the path.
-  - The builder first proves the conflict offline: it finds every check that reads the same thing, builds the
-    instrument, proves that any copy agrees with the game, and maps where the requirements hold.
-  - Where the requirements do not hold, the builder tries the user's three moves and shows what each move does to the
-    map: resolve two things into one, invent the smallest thing that closes the hole, or propose a relaxation.
-  - Only the user relaxes a bar. A proposed relaxation names its cost and what a player would notice without it, with
-    pictures both ways.
-  - The builder keeps an account for each candidate: player benefit, regression risk and added complexity. The account
-    says which candidate lost and why.
-  - The builder shows the user early: the rescue sheet goes out when the map and the candidates exist, and the work
-    goes on.
-- **One source:** "When you are stuck" in `src/RimMandrake/rimflow/roles/builder.md`, the one builder role. Its method
-  and its eleven-step procedure are the operative text. Edit them there, never in a copy. All three settings take it: a
-  Rescue and a Sitting start there, and a Work Bundle goes there when its fix does not come. The user's positive
-  steps in "What the owner wants from every builder" stay whole: they were in the prompt that worked.
-- **How a stuck mod reaches it:** the Dispatch tick proposes a Rescue on measured circling, and never launches one
-  (the ruling above).
-- **What it does not build:** no conflict stage in the Maturation Pipeline, no new gate and no margin threshold. The
-  user accepted GPT's order: deliver one mod first, then build only from what the deliveries show. The two deliveries
-  (`design/RimMandrake/rescue_delivery_record_2026-11-26.md`) showed misses in the live look, the real saves and the
-  code around the decision, and the Rescue setting took those four changes. Neither delivery showed a need for a
-  separate stage. Because every builder setting takes the procedure when stuck, a stage would add no reach.
-- **The judge side** (the user's card answers on this item): a WEAK verdict that the judge cannot
-  back up reads as PASS, and every refusal names its path to pass (§A refusal carries its path to pass).
-
-Item: `RIMMANDRAKE_ENACT_INVENTION_WHEN_BARS_CONFLICT_GRADIENT_TOO_EASY`.
+Full text: `src/RimMandrake/rimflow/roles/builder.md` §When you are stuck.
 
 Ledger: RIMMANDRAKE_ENACT_INVENTION_WHEN_BARS_CONFLICT_GRADIENT_TOO_EASY
 ## Every mod builder builds the offline model from the first build
