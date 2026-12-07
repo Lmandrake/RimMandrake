@@ -79,6 +79,16 @@ check("a 0 dL shut gate with the wet side's sheet to its panel: DRAINED and SLUI
       and len(v["SLUICE_SHEET_ON_WET_HALF"][1]["gates"]) == 4)
 v = world(extra=lambda r, w: [w.__setitem__(W.GATES[8], False), r.__setitem__(W.GATES[8], copy.deepcopy(gate_full))])
 check("can-fail: a 0 dL gate drawing the sheet over its whole square -> SLUICE FAIL", v["SLUICE_SHEET_ON_WET_HALF"][0] == "FAIL")
+
+
+def remove_gate_sheet(reads, wet):
+    gate = W.GATES[8]
+    wet[gate] = False
+    reads[gate] = census(draw(W.WALLS, 2440, shader="Custom/Terrain fade"))
+
+
+v = world(extra=remove_gate_sheet)
+check("can-fail: a 0 dL shut gate missing its wet-side sheet -> SLUICE FAIL", v["SLUICE_SHEET_ON_WET_HALF"][0] == "FAIL")
 v = world(extra=lambda r, w: [w.__setitem__(W.GATES[10], False), r.__setitem__((50, 117), copy.deepcopy(gate_half))])
 check("can-fail: a drained floor beside a 0 dL gate drawing half a sheet -> DRAINED FAIL", v["DRAINED_SQUARE_DRAWS_DRY"][0] == "FAIL")
 v = world(extra=lambda r, w: r.__setitem__(W.WET[0], {"success": False}))

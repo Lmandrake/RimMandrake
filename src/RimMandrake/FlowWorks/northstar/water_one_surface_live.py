@@ -10,7 +10,7 @@ and decides by count, not by eye:
   NO_SECOND_WATER_LAYER      no dug square draws SectionLayer_RMDeepWaterTint or SectionLayer_RMWetWallBand.
   DRAINED_SQUARE_DRAWS_DRY   a dug square holding no liquid draws no sheet, and where vanilla's terrain layer fades a liquid
                              over it, the walls layer prints the square's floor opaque over the whole square.
-  SLUICE_SHEET_ON_WET_HALF   a shut sluice square with one drained side carries its sheet on at most 0.6 of the square.
+  SLUICE_SHEET_ON_WET_HALF   a shut sluice square with one drained side carries its sheet on more than 0 and at most 0.6 of the square.
 
 Kind A (deterministic): one valid run decides. A square the census cannot read is UNMEASURED, never PASS.
 Run on the walk save (FLOWWORKS_OWNER_REVIEW_VISIT13_SMALL_20261125_0957 or a copy), on the game you hold:
@@ -95,9 +95,9 @@ def verdicts(reads, wet_of):
         if g not in reads or wet_of.get(g) is None or g in blind or not (True in sides and False in sides):
             continue
         area = sum(sheet_colours(reads[g])[0].values())
-        half.append((st, round(area, 4)))
-    badh = [h for h in half if h[1] > 0.6]
-    out["SLUICE_SHEET_ON_WET_HALF"] = ("UNMEASURED" if not half else ("FAIL" if badh else "PASS"), {"gates": half})
+        half.append((st, area))
+    badh = [h for h in half if not 0 < h[1] <= 0.6]
+    out["SLUICE_SHEET_ON_WET_HALF"] = ("UNMEASURED" if not half else ("FAIL" if badh else "PASS"), {"gates": [(st, round(area, 4)) for st, area in half]})
     return out
 
 
