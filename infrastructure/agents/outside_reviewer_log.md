@@ -3292,3 +3292,20 @@ Outcome: CLEAN
 - what: Audited all 12 GimmeSomeSlack XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 0 could not look. `validate_patch.py` reported 0 errors on all 2 patches and 9 def files. Verified every XPath, C# class, ParentName, vanilla def reference, and all 388 tracked textures. Updated `infrastructure/agents/outside_review/def_audit/GimmeSomeSlack.md` on `outside-review/DEF_AUDIT_GimmeSomeSlack` (`d991e00a363`).
 - landed: branch outside-review/DEF_AUDIT_GimmeSomeSlack (d991e00a363); log on main
 - machine: nothing
+
+
+
+## DEF_AUDIT UtinniPatches   Sun Dec  6 16:02:30 PST 2026
+- files: 309 XML files under src/RimUtinni/UtinniPatches/ (re-audited after `0a3d99d3ee2`: edited `Patches/WildAnimals_Greentide.xml`)
+- result: AUDIT 2
+- what: Re-audited all 309 UtinniPatches XML files against `src/` and RimWorld `Data/`. Verified `WildAnimals_Greentide.xml` (`validate_patch.py`: 0 errors, 0 warnings); `RSW_PekoPeko_Indigo` resolves in `RSW_PekoPeko.xml`. Found 0 parse errors, 0 `animal-density` faults, and 0 `mayrequire-top-level` faults. The 2 prior findings (`RotDecayHarvest_LivingProduce.xml` and `ClimbingGear_JawaFactions.xml`) and 35 third-party could not look entries remain unchanged. Branch `outside-review/DEF_AUDIT_UtinniPatches` (`5795df6d59e`) already holds the matching audit (`read: 309 XML files; findings: 2; could not look: 35`).
+- landed: main (with this log entry); branch `outside-review/DEF_AUDIT_UtinniPatches` (`5795df6d59e`) unchanged
+- machine: nothing
+
+
+## DEF_AUDIT SWBestiary   Sun Dec  6 16:02:30 PST 2026
+- files: 244 XML files under src/RimStarWars/SWBestiary/ (re-audited after `0a3d99d3ee2`: edited `RSW_Convor.xml`, `RSW_Neebray.xml`, `RSW_PekoPeko.xml`)
+- result: AUDIT 0
+- what: Re-audited all 244 SWBestiary XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks (`validate_patch.py`: 9 patch files, 0 errors; 0 parse errors; 0 undeclared defNames). Verified `RSW_PekoPeko_Indigo`, flight draw sizes, and all 121 tracked textures across the three edited race files. Only the third-party `DA_LeviathanCrab` target in `Waterline_Lane1.xml` remains could not look. Branch `outside-review/DEF_AUDIT_SWBestiary` (`3fe408456c4`) already holds the matching audit (`read: 244 XML files; findings: 0; could not look: 1`). Rechecked kinds 1 through 5 at `12ae6330742`: `RESULT: 0 left of 2197 matched`; no review jobs remain.
+- landed: main (with this log entry); branch `outside-review/DEF_AUDIT_SWBestiary` (`3fe408456c4`) unchanged
+- machine: nothing
