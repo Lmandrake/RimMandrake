@@ -44,6 +44,7 @@ namespace JawaBench.BridgeTools
             { "jawa/rand_trace", new[] { "read" } },
             { "jawa/mod_settings_fields", new[] { "read" } },
             { "jawa/drawn_positions", new[] { "keep" } }, { "jawa/telemetry_mark", new[] { "mark" } },
+            { "jawa/render_state", new[] { "read" } },
             // list, admit and digest read; prove reads the digest (the dirtying is the caller's act); reset changes the mod's state
             { "jawa/mod_hooks", new[] { "list", "admit", "digest", "prove" } },
             // state reads the gates' summary; arm and release change what the game lets through

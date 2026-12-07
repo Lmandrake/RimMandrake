@@ -77,6 +77,34 @@ namespace JawaBench.BridgeTools
 
                 string requested = string.IsNullOrWhiteSpace(fileName) ? null : fileName.Trim();
 
+                // RIMMANDRAKE_TRACE_ARCHBIG_STOPS_DRAWING_FRAMES_BRIDGE_STILL_ANSWERS:
+                // On Waylith (1.7), EngineApplication.RunFrame() returns early before CaptureFrame /
+                // FrameEnqueued (ScreenCapture.WritePendingScreenshots) whenever Window.ShouldPresent is
+                // false (minimized, DisplayOff, SessionLocked, cloaked). Refuse loudly instead of
+                // returning success=true for a file that will never be written.
+                var rs = JawaBenchRenderGuard.ReadState();
+                if (rs.Waylith && rs.ShouldPresent == false)
+                {
+                    return Fail(
+                        "Waylith window is not presenting (ShouldPresent=false; isOccluded=" + rs.IsOccluded +
+                        ", displayOff=" + rs.DisplayOff + ", sessionLocked=" + rs.SessionLocked +
+                        ", windowState=" + (rs.WindowState ?? "unknown") +
+                        ", surface=" + rs.SurfaceWidth + "x" + rs.SurfaceHeight +
+                        "): ScreenCapture.WritePendingScreenshots() will not run while ShouldPresent is false.",
+                        new
+                        {
+                            waylith = rs.Waylith,
+                            shouldPresent = rs.ShouldPresent,
+                            isOccluded = rs.IsOccluded,
+                            displayOff = rs.DisplayOff,
+                            sessionLocked = rs.SessionLocked,
+                            windowState = rs.WindowState,
+                            surfaceWidth = rs.SurfaceWidth,
+                            surfaceHeight = rs.SurfaceHeight,
+                            renderGuard = rs.GuardObject()
+                        });
+                }
+
                 try { ScreenshotTaker.TakeNonSteamShot(requested); }
                 catch (Exception e) { return Fail("TakeNonSteamShot threw " + e.GetType().Name + ": " + e.Message); }
 

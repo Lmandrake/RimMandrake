@@ -54,6 +54,7 @@ Column meanings:
 | `JawaBenchFlowWorksPlaytest.cs` | 1 | armed | off | main only (Root_Play.Update) | PlaytestRootPostfix[c] | static audit |
 | `JawaBenchLogAutoOpenSuppress.cs` | 1 | startup | on | any (Interlocked counter) | Prefix[c] | static audit |
 | `JawaBenchShotSettleTools.cs` | 1 | startup | on | accepted: no state of its own, Interlocked counters | TweenPrefix[c] | live `prove_drawn_positions.py` |
+| `JawaBenchRenderGuard.cs` | 1 | startup | on | accepted: Interlocked counters, main/window thread | OcclusionPrefix[c] | live `prove_render_guard.py` |
 | `JawaBenchArgGuard.cs` | 1 | startup | on | bridge binder thread | Prefix[gate] | static audit (wraps bridge tool binding, not a game method) |
 | `JawaBenchCompanionSafety.cs` | 2 | startup | on | bridge tool threads | GateTask[gate] GateObject[gate] | static audit (wraps bridge tools, not game methods) |
 | `JawaBenchCalm.cs` | 4 | lazy | off | main only (game tick and main-thread tools) | GatePre[c] QueuePre[c] SpawnPost[c,ro] FramePre[c] | `LiveToolsSelfTest/Program.cs` (gate, breach), live `prove_three_tools.py`; FramePre and SpawnPost also drive the calm profile (`JawaBenchCalmProfile.Frame`, `.Spawned`: no site of its own), `selftest_calm_profile.py`, live `prove_calm_profile.py` |

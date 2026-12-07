@@ -1,0 +1,44 @@
+{
+  "baselineClickLabels": [
+    "Elise"
+  ],
+  "cell": [
+    106,
+    138
+  ],
+  "companionSrc": "9243e7adb45226653a7f13769c6f3f15a3e894848f32c47a46f8700c302385c1",
+  "host": "ARCHMAGI",
+  "off": {
+    "clickLabels": [],
+    "clickSelectedCount": 0,
+    "displayOff": true,
+    "guardInstalled": true,
+    "guardOn": false,
+    "isOccluded": true,
+    "screenshotBytes": 0,
+    "screenshotExists": false,
+    "shouldPresent": false,
+    "takeScreenshotMessage": "Waylith window is not presenting (ShouldPresent=false; isOccluded=True, displayOff=True, sessionLocked=False, windowState=None, surface=3032x1842): ScreenCapture.WritePendingScreenshots() will not run while ShouldPresent is false.",
+    "takeScreenshotSuccess": false,
+    "waylith": true
+  },
+  "on": {
+    "clickLabels": [
+      "Elise"
+    ],
+    "clickSelectedCount": 1,
+    "displayOff": false,
+    "guardInstalled": true,
+    "guardOn": true,
+    "isOccluded": false,
+    "recoveredFromOccluded": true,
+    "screenshotBytes": 13865342,
+    "screenshotExists": true,
+    "shouldPresent": true,
+    "suppressedDelta": 1,
+    "takeScreenshotPath": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Screenshots\\prove_render_guard_on_1796665387.png",
+    "takeScreenshotSuccess": true,
+    "waylith": true
+  },
+  "utc": "2026-12-07T17:43:07Z"
+}

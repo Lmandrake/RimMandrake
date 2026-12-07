@@ -143,6 +143,15 @@ namespace JawaBench.BridgeTools
                     catch { }
                 }
 
+                // RIMMANDRAKE_TRACE_ARCHBIG_STOPS_DRAWING_FRAMES_BRIDGE_STILL_ANSWERS: idempotent backstop
+                // for the Waylith 1.7 display-off render guard (startup install is JawaBenchTpsTools()).
+                try { JawaBenchRenderGuard.Install(); }
+                catch (Exception rge)
+                {
+                    try { Log.Warning("[JawaBench] render guard install threw: " + rge.Message); }
+                    catch { }
+                }
+
                 // WORLD_NULLTEX_FLOOD_HUNT_STACKLESS_SO_FAR: the null GUI.DrawTexture stack recorder,
                 // armed from first contact so a load that follows is caught (JawaBenchNullTextureProbe.cs).
                 try { JawaBenchNullTextureProbe.Install(); }

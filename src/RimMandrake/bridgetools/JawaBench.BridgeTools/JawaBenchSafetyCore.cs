@@ -125,7 +125,7 @@ namespace JawaBench.BridgeTools
             ["jawa/mod_hooks"] = FTestOnly,           // BRIDGE v2.0 mod hooks (RIMMANDRAKE_BUILD_MOD_TRACE_AND_RESET_HOOKS_BY_REFLECTION): calls a mod's reset hook
             ["jawa/scene_gate"] = FTestOnly, ["jawa/tap_fixture"] = FTestOnly,   // the tap certificate fixtures (RIMMANDRAKE_BUILD_TAP_CERTIFICATE_CANARY_RUNS_OFF_STAGE): arm a gate, unpatch our hook, fire, explode
             ["jawa/rand_trace"] = FTestOnly, ["jawa/job_trace"] = FTestOnly, ["jawa/mod_settings_fields"] = FTestOnly,
-            ["jawa/alloc_probe"] = FTestOnly, ["jawa/log_autoopen_suppress"] = FTestOnly,
+            ["jawa/alloc_probe"] = FTestOnly, ["jawa/log_autoopen_suppress"] = FTestOnly, ["jawa/render_state"] = FTestOnly,
             ["jawa/safe_advance"] = FTestOnly,        // a harness stepper (TELEMETRY_COLONY_VITALS_BUILD_SPEC_SAID_SO); jawa/vitals reads stay available
             ["jawa/type_visibility"] = FHeavyDiagnostic, ["jawa/startup_types"] = FHeavyDiagnostic, ["jawa/forecast_incidents"] = FHeavyDiagnostic,
             ["jawa/world_cache_audit"] = FHeavyDiagnostic, ["jawa/tile_cache_audit"] = FHeavyDiagnostic, ["jawa/texture_audit"] = FHeavyDiagnostic,
@@ -163,6 +163,7 @@ namespace JawaBench.BridgeTools
                 case "jawa/mod_settings_fields": return operation == "read";
                 case "jawa/alloc_probe": return operation != "calibrate";
                 case "jawa/log_autoopen_suppress": return operation != "testerror";
+                case "jawa/render_state": return operation == "" || operation == "read";
             }
             return tool != null && !CampaignDenied.ContainsKey(tool);
         }

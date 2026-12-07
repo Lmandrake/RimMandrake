@@ -2668,6 +2668,13 @@
     "rect"
    ]
   },
+  "jawa/render_state": {
+   "parameters": [
+    "action"
+   ],
+   "required": [],
+   "source": "csharp"
+  },
   "jawa/research_availability": {
    "parameters": [
     "project"
