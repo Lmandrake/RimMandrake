@@ -147,6 +147,11 @@ road-back fixer's briefs (item RIMMANDRAKE_TEACH_OFFLINE_MODEL_FIRST_BUILD; self
   line in your last note.
 <!-- offline-model: end -->
 
+Every mod builder builds the offline model from the first build. The block above is the one source: edit the block,
+never a copy. Every builder run reads it in place; `maturation.OFFLINE_MODEL` reads it into the
+offline builder's brief (`brief_text`, from a mod's first build) and into the road-back fixer's brief
+(`maturation_autonomy.fixer_brief`). No spend, cap or budget goes in it; the bars, stages and judges are as before.
+
 ## The census beside the build
 
 Three acts wait until `python3 src/RimMandrake/rimflow/mod_built.py check <Mod>` reads BUILT (the user, 2026-12-03: "there

@@ -1462,24 +1462,7 @@ Full text: `src/RimMandrake/rimflow/roles/builder.md` §When you are stuck.
 Ledger: RIMMANDRAKE_ENACT_INVENTION_WHEN_BARS_CONFLICT_GRADIENT_TOO_EASY
 ## Every mod builder builds the offline model from the first build
 
-- **What it says:**
-  - Keep a mod's decision logic Verse-free: no Verse types, so the logic does not depend on the game. Then an offline
-    test runs the shipped decision.
-  - Before any fix or tuning, build a generator of the situations that the mod can be in. The bars' own checks read that
-    generator.
-  - Declare the range: what it varies, how many cases, what it leaves out. Never write "every case".
-  - A mod with no decision logic says so in one line.
-  - This extends the user's "Hunt parameter regimes and regions, not examples" from the rescue to every builder.
-- **One source:** the `offline-model` block in `src/RimMandrake/rimflow/roles/builder.md`, the one builder role. Edit
-  the block, never a copy. Its readers:
-  - every builder run reads the block in place;
-  - `maturation.OFFLINE_MODEL` reads the block into the offline builder's brief (`brief_text`, from a mod's first
-    build);
-  - `maturation.OFFLINE_MODEL` also reads the block into the road-back fixer's brief
-    (`maturation_autonomy.fixer_brief`).
-- **What it does not change:** no spend, cap or budget goes in it. The bars, stages and judges are as before.
-
-Item: `RIMMANDRAKE_TEACH_OFFLINE_MODEL_FIRST_BUILD`; selftest `selftest_offline_model_rule.py`.
+Full text: `src/RimMandrake/rimflow/roles/builder.md` §The work, the block "The offline model".
 
 Ledger: RIMMANDRAKE_TEACH_OFFLINE_MODEL_FIRST_BUILD
 ## Broken tests are expected; an inability to measure is reported up, never read as broken work
