@@ -1,5 +1,29 @@
-{"tests_edited": [
- {"path": "src/RimMandrake/GimmeSomeSlack/validation_aerial.py", "test": "sc_wire_jobs_live", "entry": "WJ1_link_unlink_retract_jobs",
-  "why": "the scene staged only a destroyed partner; the bar's far pole out of reach, standing with its half of the cut wire, was never staged, so 'none of them is left on the ground' at the far pole was read by nothing (planted PF_G_RETRACT_LEAVES_FAR_HALF survived every decider). Added: a cut span p1-p3 with p3 out of reach (span limit 8), row WJ1_retract_clears_far_pole_half after the retract, and its control (a state known bad: the wire cut again leaves a half at p3; the read must call it not clear). Nothing removed or loosened.",
-  "sha256_before": "009980dc6b558c64", "sha256_after": "108f281c1b9de729"}
-]}
+{
+ "tests_edited": [
+  {
+   "path": "src/RimMandrake/GimmeSomeSlack/validation_aerial.py",
+   "test": "sc_wire_jobs_live",
+   "entry": "WJ1_link_unlink_retract_jobs",
+   "why": "the scene staged only a destroyed partner; the bar's far pole out of reach, standing with its half of the cut wire, was never staged, so 'none of them is left on the ground' at the far pole was read by nothing (planted PF_G_RETRACT_LEAVES_FAR_HALF survived every decider). Added: a cut span p1-p3 with p3 out of reach (span limit 8), row WJ1_retract_clears_far_pole_half after the retract, and its control (a state known bad: the wire cut again leaves a half at p3; the read must call it not clear). Nothing removed or loosened.",
+   "sha256_before": "009980dc6b558c64",
+   "sha256_after": "108f281c1b9de729"
+  },
+  {
+   "path": "src/RimMandrake/GimmeSomeSlack/validation_aerial.py",
+   "test": "sc_wire_jobs_live",
+   "entry": "WJ1_link_unlink_retract_jobs",
+   "why": "staging, found by the scene's first live run (Steve2 2026-12-06, lane2/live/wj_first_run_*): the colonists started ~30 cells off, the 10-cell link job (WireWorkTicks: cells*35/speed) outran the 40x30-tick wait, so link and unlink rows read FAIL on a job still in progress, and part 3's live wires fell on the colonist still at the pole (knocked out; the clock governor stopped the run). Added _wj_stage_workers: one worker walks beside p1 undrafted, the others park drafted 9+ cells off every wire, again before part 3; the three job waits are 120x30 ticks (a hang guard; each ends on done). No read, row or threshold changed.",
+   "sha256_before": "108f281c1b9de729",
+   "sha256_after": "cbfa3ea38f84f700"
+  },
+  {
+   "path": "src/RimMandrake/GimmeSomeSlack/validation_aerial.py",
+   "test": "sc_wire_jobs_live",
+   "entry": "WJ1_link_unlink_retract_jobs",
+   "why": "polish of the far-pole read: on a link-instant plant p3 also held a broken wire of its own (from p2), and the row read any fallen wire at p3; it now reads only p3's half of the cut p1-p3 wire (census cutPartner == p1, its Cut link to p1). Seen PASS on release and on the link plant, FAIL on the retract plant.",
+   "sha256_before": "cbfa3ea38f84f700",
+   "sha256_after": "991945bfe3d33218",
+   "fix_sha": "7f4fe98be3c014b33dbc00c51f7894bf99313bf2"
+  }
+ ]
+}

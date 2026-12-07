@@ -1,0 +1,52 @@
+{
+ "faults": [
+  {
+   "id": "RIMMANDRAKE_STOP_CUT_WIRE_UNLINK_REPOWERING_ITS_NETS",
+   "class": "Polish",
+   "bar": "unlink_is_colonist_job",
+   "criterion": "an unlink order keeps the wire carrying power until a colonist takes it down; a cut wire carries none",
+   "evidence": [
+    "L1_WIREJOB_UNLINK_CREATES_NO_POWER (design/concepts/GimmeSomeSlack/version/blind_challenge/cycle_1/lane1/lane1_rows.jsonl): AerialMath.OrderUnlink(Cut, jobs on) returns Unlinking, read as carrying power",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs Unlink orders OrderUnlink only when la.state == Up: no caller reaches the Cut case",
+    "planted PF_G_CUT_SPAN_UNLINK_ORDERED (that guard loosened) survives every decider (lane2/planted_results.jsonl)"
+   ],
+   "would_pass": "OrderUnlink(Cut) removes at once, as with jobs off",
+   "smallest_fix": "AerialMath.cs OrderUnlink: Cut -> (true, null)",
+   "verdict_on_criterion": "met on the shipped build: the caller's guard holds; the kernel alone would break it",
+   "status": "NOTED_FOR_CONDUCTOR",
+   "against": "mod"
+  },
+  {
+   "id": "RIMMANDRAKE_STAGE_GSS_RETRACT_SCENE_FAR_POLE_NEVER_STOOD",
+   "class": "Problem",
+   "bar": "retract_broken_wires_job",
+   "criterion": "a pole whose far pole is out of reach shows Safely retract wires; the colonist clears every broken wire, none left on the ground",
+   "evidence": [
+    "src/RimMandrake/GimmeSomeSlack/validation_aerial.py WJ1 part 3 (before 950fbea055) staged only a destroyed partner; no far pole standing out of reach",
+    "planted PF_G_RETRACT_LEAVES_FAR_HALF (RetractJob leaves the far pole's half) survived every offline decider and the scene by reading (lane2/planted_results.jsonl)"
+   ],
+   "would_pass": "the scene stages a cut span to a standing far pole out of reach and reads that pole's half gone after the retract",
+   "smallest_fix": "validation_aerial.py WJ1: cut span p1-p3, span limit under its length, row WJ1_retract_clears_far_pole_half with a known-bad control",
+   "verdict_on_criterion": "undecided before the repair; decided after (green on release, red on the plant)",
+   "status": "FIXED 7f4fe98be3c014b33dbc00c51f7894bf99313bf2",
+   "against": "check",
+   "check": "sc_wire_jobs_live"
+  },
+  {
+   "id": "RIMMANDRAKE_STAGE_GSS_WIRE_JOB_SCENE_WORKER_TOO_FAR",
+   "class": "Problem",
+   "bar": "link_is_colonist_job, unlink_is_colonist_job, retract_broken_wires_job",
+   "criterion": "link, unlink and retract are colonist jobs that take time and finish",
+   "evidence": [
+    "first live run of the scene, Steve2 2026-12-06 (lane2/live/wj_first_run_rows.txt, wj_first_run_governor_stop.err.txt): link job not done in 40x30 ticks (colonists ~30 cells off; WireWorkTicks = cells*35/speed), so the link and unlink rows read FAIL on a job in progress; part 3's live wires knocked out the colonist still at p1 and the clock governor stopped the run",
+    "live probe after the stop: the retractor was Human405; the knocked-out colonist Human408 was not retracting (zapstats lastMessage)"
+   ],
+   "would_pass": "one worker stands beside p1 and the others stand off the wire line; each job wait outlasts walk plus work",
+   "smallest_fix": "validation_aerial.py: _wj_stage_workers before parts 1 and 3; job waits WJ_WAIT_CHUNKS = 120 x 30 ticks (a hang guard)",
+   "verdict_on_criterion": "the scene could not decide its three bars; after the repair it decides them (green 9/9 on release, the job rows red on the plant)",
+   "status": "FIXED 7f4fe98be3c014b33dbc00c51f7894bf99313bf2",
+   "against": "scene",
+   "check": "sc_wire_jobs_live"
+  }
+ ]
+}

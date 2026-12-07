@@ -1,0 +1,22 @@
+[bridge split] 11.3 s wall: load 5.3 / ticks 0.0 / reads 0.2 / other 0.0 / outside calls 5.8 s
+[bridge split] 0.4 s wall: load 0.0 / ticks 0.0 / reads 0.1 / other 0.1 / outside calls 0.2 s
+GOVERNOR_STOP {"utc": "2026-12-07T02:20:17Z", "message": "safe_advance stopped after 30 of 30 tick(s): downed: downed (health 0.95); hediffs Burn/Neck 3.88, RM_FallenWireShock 0.96", "state": "stopped", "executed": 30, "requested": 30, "stopBy": {"seq": 2, "kind": "downed", "severity": "damage", "tick": 1261, "map": 0, "subjectId": 408, "subject": "Matt", "critical": false, "declared": false, "detail": "downed (health 0.95); hediffs Burn/Neck 3.88, RM_FallenWireShock 0.96"}, "refused": null, "abortWhy": null, "triggers": [{"seq": 2, "kind": "downed", "severity": "damage", "tick": 1261, "map": 0, "subjectId": 408, "subject": "Matt", "critical": false, "declared": false, "detail": "downed (health 0.95); hediffs Burn/Neck 3.88, RM_FallenWireShock 0.96"}, {"seq": 3, "kind": "hurt", "severity": "damage", "tick": 1261, "map": 0, "subjectId": 408, "subject": "Matt", "critical": false, "declared": false, "detail": "health 1 -> 0.95; newest hediff Burn/Neck age 30"}], "argv": ["src/RimMandrake/GimmeSomeSlack/validation_aerial.py", "--wire-jobs", "--out", "D:\\ClaudeWork\\rimmandrake\\scratch\\gimmesomeslack_blind_c1_wj_green\\run_00.json"]}
+Traceback (most recent call last):
+  File "\\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_JUDGE_GIMMESOMESLACK_BLIND_CYCLE_ONE_TESTS_RUN_THREE.det\src\RimMandrake\GimmeSomeSlack\validation_aerial.py", line 2684, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "\\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_JUDGE_GIMMESOMESLACK_BLIND_CYCLE_ONE_TESTS_RUN_THREE.det\src\RimMandrake\GimmeSomeSlack\validation_aerial.py", line 2646, in main
+    WJ1_link_unlink_retract_jobs(A(), rows)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "\\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_JUDGE_GIMMESOMESLACK_BLIND_CYCLE_ONE_TESTS_RUN_THREE.det\src\RimMandrake\GimmeSomeSlack\validation_aerial.py", line 2347, in WJ1_link_unlink_retract_jobs
+    B.ticks(30)
+    ~~~~~~~^^^^
+  File "\\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_JUDGE_GIMMESOMESLACK_BLIND_CYCLE_ONE_TESTS_RUN_THREE.det\src\RimMandrake\Utils\validation_core.py", line 282, in ticks
+    ex = (cg.advance_chunk(self, req) if self.stop_on == "default"
+          ~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "\\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_JUDGE_GIMMESOMESLACK_BLIND_CYCLE_ONE_TESTS_RUN_THREE.det\src\RimMandrake\Utils\modcheck\clockgate.py", line 388, in advance_chunk
+    raise GovernorStop(r)
+clockgate.GovernorStop: safe_advance stopped after 30 of 30 tick(s): downed: downed (health 0.95); hediffs Burn/Neck 3.88, RM_FallenWireShock 0.96
+[bridge split] 19.2 s wall: load 0.0 / ticks 8.5 / reads 0.1 / other 7.0 / outside calls 3.5 s
+[bridge split] WARN 146 calls of jawa/mod_settings_fields (6.2 s): batch them
+[bridge split] WARN 51 calls of jawa/safe_advance (8.5 s): batch them

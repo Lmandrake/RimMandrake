@@ -1,0 +1,6 @@
+WJ1_planned_no_power         PASS      {'handlink': {'success': True, 'cmd': 'handlink:10699,10700', 'verdict': 'Ok', 's
+WJ1_link_job_completes       FAIL      {'wirejob': {'success': True, 'cmd': 'wirejob:10699', 'designated': True, 'up': 0
+WJ1_planned_cancel           PASS      {'handlink': {'success': True, 'cmd': 'handlink:10700,10701', 'verdict': 'Ok', 's
+WJ1_unlink_keeps_power       FAIL      {'handunlink': {'success': True, 'cmd': 'handunlink:10699,10700', 'done': True, '
+WJ1_unlink_cancel            FAIL      {'cancel': {'success': True, 'cmd': 'cancelorder:10699,10700', 'done': False, 'st
+WJ1_unlink_job_completes     FAIL      {'wirejob': {'success': False, 'cmd': 'wirejob:10699', 'error': 'no free colonist
