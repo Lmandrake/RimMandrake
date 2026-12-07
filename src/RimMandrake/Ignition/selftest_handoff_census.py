@@ -10,6 +10,8 @@ doubled_effects.md (and the two removals of the 0.2.0 scope) it checks:
   - Ignition's producer is there (its marker is in the named Ignition file);
   - no second producer is left: the other mod's marker is in NONE of that mod's files (a producer that moved to another
     file of the same mod still counts; a producer counts as gone only when its marker is absent from the whole mod);
+  - no second producer under a new name: the tenant's code uses none of the effect's producer APIs (PRODUCER_APIS), and
+    Ignition's own producer is made in one place (OWN_ONCE; selftest_handoff_census_any_name.py plants one of each);
   - each tenant's declaration to Ignition is there (the contract a tenant declares against, CLAUDE.md "A need that crosses
     two mods has one contract and one home").
 Every open row names the version that closes it (contracts.md, the 0.2.0 scope card): Explosive Knockback 0.3.0,
@@ -62,6 +64,52 @@ EFFECTS = [
        "Ignition 0.2.0 (this pass: Environmental Hazards removes its decorative smoke column)")]),
 ]
 
+# A second producer under ANY name (judge look LOOK-Ignition-blind_round-1, sealed refusal each_effect_once on 37c47ab373:
+# Explosive Knockback throwing vanilla smoke on every blast, a second Pyrelands smoke-lung hediff under a new defName and
+# Ignition showing one blast's smoke twice all read PASS, because a producer was known only by its old identifier).
+# effect -> [(tenant mod, kind, pattern(s))]: the game APIs that make that effect, looked for in the tenant's code with the
+# comments removed. kind "cs": a regex in a .cs file; "cs_all": every regex of the tuple in the same .cs file (a smoke throw
+# that reads fires is a column over a fire, a smoke throw alone is not); "def": a regex in one <HediffDef>/<FleckDef>/
+# <ThingDef> block of a .xml file.
+PRODUCER_APIS = {
+    "blast smoke": [
+        ("ExplosiveKnockback", "cs", r"FleckMaker\.ThrowSmoke|FleckDefOf\.Smoke\b|FleckDefOf\.SmokeGlow\b|ThingDefOf\.Mote_Smoke\b"),
+        ("ExplosiveKnockback", "def", r"(?i)<defName>[^<]*smoke[^<]*</defName>"),
+    ],
+    "blast soot on walls, doors, furniture and floors": [
+        ("ExplosiveKnockback", "cs", r"\.ChangePaint\(|\bSetTerrainColor\("),
+    ],
+    "blast soot on pawns": [
+        ("ExplosiveKnockback", "def", r"(?i)<HediffDef\b[\s\S]*<(defName|label)>[^<]*(soot|blacken|smudge|charred)"),
+    ],
+    "ash on burned ground": [
+        ("Pyrelands", "cs", r"ThingDefOf\.Filth_Ash\b|\"Filth_Ash\""),
+    ],
+    "lung condition from smoke": [
+        ("Pyrelands", "def", r"(?i)<HediffDef\b[\s\S]*<(defName|label)>[^<]*(smoke|lung|inhal|chok|breath)"),
+    ],
+    "order to light a fire": [
+        ("MandrakePatches", "cs", r"\bFloatMenuOptionProvider\b|\bTryStartFireIn\(|JobDefOf\.Ignite\b|\bTryIgnite\("),
+    ],
+    "smoke column over a large fire": [
+        ("EnvironmentalHazards", "cs_all", (r"FleckMaker\.ThrowSmoke|FleckDefOf\.Smoke\b|ThingDefOf\.Mote_Smoke\b",
+                                            r"ThingDefOf\.Fire\b|\bfireWatcher\b|\bFireWatcher\b|typeof\(Fire\)|\bis Fire\b|<Fire>")),
+    ],
+}
+
+# (tenant mod, file under that mod) -> why its use of a producer API is not a second producer
+PRODUCER_API_ALLOWED = {
+    ("Pyrelands", "Source/PyrelandsIgnitionBridge.cs"):
+        "DepositAsh writes into Ignition's one ash store and adds vanilla ash only where the cell has none",
+}
+
+# Ignition's own producer is made in one place: its marker appears exactly once in Ignition's code (one blast's smoke shown
+# twice is a doubled effect too). The column's marker is a field name, read in many places, so it has no count.
+OWN_ONCE = {"blast smoke", "blast soot on walls, doors, furniture and floors", "blast soot on pawns", "ash on burned ground",
+            "lung condition from smoke", "order to light a fire"}
+
+DEF_BLOCK = re.compile(r"<(HediffDef|FleckDef|ThingDef)\b[\s\S]*?</\1>")
+
 # (tenant mod, file under that mod, marker, what it declares, closes in)
 DECLARATIONS = [
     ("Pyrelands", "Defs/WeatherDefs/AshFall.xml", "RimMandrake.Ignition.RM_IgnitionWeatherAsh",
@@ -102,6 +150,56 @@ def _holders(mod_dir: Path, marker: str) -> list[str]:
     return hits
 
 
+def _api_holders(mods: Path, effect: str) -> dict[str, list[str]]:
+    """-> {tenant mod: [file (the API it uses), ...]} for the producer APIs of `effect` (PRODUCER_APIS)."""
+    found: dict[str, list[str]] = {}
+    for mod, kind, pattern in PRODUCER_APIS.get(effect, []):
+        mod_dir = mods / mod
+        if not mod_dir.is_dir():
+            continue
+        for f in _files(mod_dir):
+            rel = str(f.relative_to(mod_dir)).replace(os.sep, "/")
+            if (mod, rel) in PRODUCER_API_ALLOWED:
+                continue
+            want = ".xml" if kind == "def" else ".cs"
+            if f.suffix != want:
+                continue
+            try:
+                code = _code(f.read_text(encoding="utf-8", errors="replace"), f.suffix)
+            except OSError:
+                continue
+            hit = None
+            if kind == "cs":
+                m = re.search(pattern, code)
+                hit = m.group(0) if m else None
+            elif kind == "cs_all":
+                ms = [re.search(p, code) for p in pattern]
+                hit = " + ".join(m.group(0) for m in ms) if all(ms) else None
+            elif kind == "def":
+                for block in DEF_BLOCK.finditer(code):
+                    m = re.search(pattern, block.group(0))
+                    if m:
+                        name = re.search(r"<defName>([^<]*)</defName>", block.group(0))
+                        hit = name.group(1) if name else m.group(0)
+                        break
+            if hit:
+                found.setdefault(mod, []).append("%s (%s)" % (rel, hit))
+    return found
+
+
+def _own_count(ign: Path, marker: str) -> int:
+    """How many times Ignition's code (comments removed, its own tests skipped) holds `marker`."""
+    n = 0
+    for f in _files(ign):
+        if f.name.startswith("selftest_") or f.suffix not in SCAN_SUFFIXES:
+            continue
+        try:
+            n += _code(f.read_text(encoding="utf-8", errors="replace"), f.suffix).count(marker)
+        except OSError:
+            continue
+    return n
+
+
 def census(mods: Path = MODS) -> tuple[int, list[str]]:
     lines: list[str] = []
     bad = 0
@@ -115,6 +213,12 @@ def census(mods: Path = MODS) -> tuple[int, list[str]]:
         own = f.is_file() and marker in _code(f.read_text(encoding="utf-8", errors="replace"), f.suffix)
         seconds = [(m, closes, _holders(mods / m, mk)) for m, mk, closes in others]
         doubled = [(m, closes, h) for m, closes, h in seconds if h]
+        closes_of = {m: closes for m, _, closes in others}
+        for m, h in sorted(_api_holders(mods, effect).items()):
+            doubled.append((m, closes_of.get(m, "no version (a new producer)"), h))
+        n_own = _own_count(ign, marker) if (own and effect in OWN_ONCE) else 1
+        if n_own > 1:
+            doubled.append(("Ignition", "this Ignition version", ["%s holds %r %d times" % (rel, marker, n_own)]))
         if own and not doubled:
             lines.append("ONE      %s: Ignition (%s)" % (effect, rel))
             continue

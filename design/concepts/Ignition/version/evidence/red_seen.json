@@ -65,17 +65,17 @@
   "test_blob": "b436f41c1493cded175b029cdde892032f60f527"
  },
  "T_HANDOFF_CENSUS_OFFLINE": {
-  "at": "2026-12-06T19:09:39Z",
+  "at": "2026-12-07T06:04:53Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_handoff_census.py",
   "file": "src/RimMandrake/Ignition/selftest_handoff_census.py",
   "last": "HANDOFF_CENSUS: FAIL (7 of 8 rows hold; 7 effects, 1 declarations)",
-  "patch": "diff --git a/src/RimMandrake/Ignition/Defs/HediffDefs/RM_Ignition_Soot.xml b/src/RimMandrake/Ignition/Defs/HediffDefs/RM_Ignition_Soot.xml\nindex 39aa6685a2..912110fb13 100644\n--- a/src/RimMandrake/Ignition/Defs/HediffDefs/RM_Ignition_Soot.xml\n+++ b/src/RimMandrake/Ignition/Defs/HediffDefs/RM_Ignition_Soot.xml\n@@ -7,7 +7,7 @@\n      hediff carries, as Anomaly's shambler wounds do. SelfTest/SootTests.cs (soot/pawn_soot_harms_nobody) reads this file. -->\n <Defs>\n   <HediffDef>\n-    <defName>RM_IgnitionSoot</defName>\n+    <defName>RM_IgnitionSootGone</defName>\n     <label>sooted</label>\n     <description>Black soot from a blast, smeared over skin, fur and clothes. It does no harm; it wears off in a day or so and washes off in rain or water.</description>\n     <hediffClass>HediffWithComps</hediffClass>\n",
+  "patch": "--- a/src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackShow.cs\n+++ b/src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackShow.cs\n@@ -131,6 +131,7 @@\n             }\n             Vector3 pos = e.Position.ToVector3Shifted();\n             bool current = map == Find.CurrentMap;\n+            for (int i = 0; i < 6; i++) FleckMaker.ThrowSmoke(pos, map, 2.5f);\n \n             if (p.replayWaterSplash)\n             {\n",
   "patch_files": [
-   "src/RimMandrake/Ignition/Defs/HediffDefs/RM_Ignition_Soot.xml"
+   "src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackShow.cs"
   ],
-  "patch_sha": "b221080ce2f505b0",
+  "patch_sha": "e3f9dd8177591786",
   "rc": 1,
-  "test_blob": "e65538ac20cf7cc83880d20779f1ff5d0cee6cfc"
+  "test_blob": "556f47233be6babd8f8502eb92f3b1668246f76b"
  },
  "T_INCOMING_FIRE_UPWIND_OFFLINE": {
   "at": "2026-12-07T01:39:24Z",
