@@ -3804,3 +3804,11 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `6e8ef6b63` -> `56f399923`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_FE8D1680E2_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2230 matched`: `design/specs/2026-12-06-pipeline-integration/boundary.md`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique, 0 missing from 39 digest files under `infrastructure/agents/outside_review/rulings_digest/*.md`), and Kind 5 def audit (0 XML files changed under `src/` since `e7a2b7c715d`; all 136 mods under `src/` current). Proceeding to Kind 3 unread pipeline file `design/specs/2026-12-06-pipeline-integration/boundary.md`.
 - landed: main (with this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+## SCAN_UNREAD_PIPELINE pipeline-integration boundary, routes, and selftest (3 files)   Mon Dec  7 03:14:51 PST 2026
+- files: design/specs/2026-12-06-pipeline-integration/boundary.md, src/RimMandrake/rimflow/handoff_routes.json, src/RimMandrake/rimflow/selftest_handoff_record.py
+- result: TEST GAP
+- what: Read all three files whole against `handoff_record.py`. `boundary_check.py` covers 21 of 21 promises, `replay --check` holds, and all 8 handoff selftests pass. Found a Reason 2 test gap in `t_shadow_write_records_or_skips_safely`: ISO string `now`, silent live skip, and catching `Refused` or `CouldNotLook` were untested. Added those checks and removed one stale line from `polish.md` in `c9db03943a74`. Verified all 3 planted faults fail and real code passes (25/25). Marked all three files clean at `c9db03943a7`. `gemini_scan_census.py` reads `RESULT: 2 left of 2230 matched` (`hunt_open.py`, `run_peek.py` updated upstream).
+- landed: main c9db03943a74 (test, polish) + this log and clean records
+- machine: nothing
