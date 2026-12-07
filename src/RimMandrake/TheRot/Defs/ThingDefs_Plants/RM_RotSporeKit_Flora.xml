@@ -987,6 +987,9 @@
         <li MayRequire="Ludeon.RimWorld.Ideology">Fungus</li>
       </mergeCompatibilityTags>
     </ingredient>
+    <modExtensions>
+      <li Class="RimMandrake.EnvironmentalHazards.RM_LivingProduceExtension" MayRequire="mandrake.rm.environmentalhazards" />
+    </modExtensions>
   </ThingDef>
 
   <!-- ============== Brightbell (donor label "shinebell") ============== -->
@@ -1396,6 +1399,9 @@
         <li MayRequire="Ludeon.RimWorld.Ideology">Fungus</li>
       </mergeCompatibilityTags>
     </ingredient>
+    <modExtensions>
+      <li Class="RimMandrake.EnvironmentalHazards.RM_LivingProduceExtension" MayRequire="mandrake.rm.environmentalhazards" />
+    </modExtensions>
   </ThingDef>
 
   <!-- ============== Blastpod (-> chemfuel, WILD-ONLY per owner ruling 2026-09-06) ============== -->
