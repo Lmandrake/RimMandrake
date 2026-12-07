@@ -676,7 +676,7 @@ def main():
     saved = {k: getattr(V, k) for k in ("_heat_guarded", "_heat_guard", "_on_site", "_live")}
     sys.modules["clockgate"] = fake_cg
     V._heat_guarded, V._on_site, V._live = (lambda t: True), (lambda t: None), (lambda t: True)
-    V._heat_guard = lambda t, why: (guards.append(why), V._GEN.__setitem__("heat_ticks", 0))
+    V._heat_guard = lambda t, why: (guards.append(sum(adv)), V._GEN.__setitem__("heat_ticks", 0))
     try:
         V._GEN["heat_ticks"] = 0
 
@@ -692,8 +692,10 @@ def main():
         else:
             sys.modules["clockgate"] = saved_cg
     check("a guarded 60000-tick bite wait advances all 60000 ticks (%d)" % sum(adv), sum(adv) == 60000, adv[:6])
-    check("a guarded 60000-tick bite wait passes a heat guard at least every 6000 ticks (%d guards)" % len(guards),
-          len(guards) >= 9, guards[:3])
+    exposure_points = [0] + guards + [sum(adv)]
+    longest_exposure = max(end - start for start, end in zip(exposure_points, exposure_points[1:]))
+    check("a guarded 60000-tick bite wait leaves at most 6000 ticks between guards (longest %d)"
+          % longest_exposure, longest_exposure <= 6000, guards)
     # MOD-SIDE HARNESS (fresh read, 2026-11-28): with no hediff named, _bite_until took ANY hediff on the victim as the
     # bite. A colonist spawned with a hediff of its own (an old scar, a bad back) or one that took Heatstroke on the hot
     # site latched at the first poll, before any bite: the plain-bite control read PASS ("no venom") with no bite at all,
