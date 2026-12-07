@@ -3920,3 +3920,9 @@ Outcome: CLEAN
 - what: Read both files whole against `form_fault.py` and `maturation_dispatch.py`. `boundary_check.py` covers 21 of 21 promises. `code_review_status.py check` reads CLEAN on `form_fault.py`. `selftest_repair_at_refusal.py` passed (`0 failed`) and `selftest_builder_stalled_steward_key.py` passed (`all PASS`). Marked both files clean at `3acffa11fba`. `gemini_scan_census.py` reads `RESULT: 0 left of 2237 matched`.
 - landed: main (with this log entry and clean records)
 - machine: nothing
+
+
+## whole_job:RIMMANDRAKE_PAY_SCENE_DEBT_WHEN_ITS_GAME_RELOADS-2f9ebab2233a449190a23d0157283bbf   2026-12-07 05:24 PST
+- result: HANDED BACK
+- why: asks for a live game
+- machine: MT-515497
