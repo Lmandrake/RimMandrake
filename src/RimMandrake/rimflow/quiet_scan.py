@@ -350,17 +350,14 @@ def pause_facts(files):
 
 def work_desktop_room(root, now):
     """-> why the Work Desktop Gemini worker can read quiet files now, or None when it is not ready or agy is at its line."""
-    try:
-        import gemini_lane as GL
-        room = GL.desktop_room(root, now)
-        if room.get("why"):
-            return None
-        adv = GL.advice(now)
-        if adv.get("state") == "LINE":
-            return None
-        return "Work Desktop Gemini worker has room (%s)" % (adv.get("why") or "ready")
-    except Exception:  # noqa: BLE001 - unreadable room falls through to local gate
+    import gemini_lane as GL
+    room = GL.desktop_room(root, now)
+    if room.get("why"):
         return None
+    adv = GL.advice(now)
+    if adv.get("state") == "LINE":
+        return None
+    return "Work Desktop Gemini worker has room (%s)" % (adv.get("why") or "ready")
 
 
 def door_files_doc(root=REPO, cfg=None, now=None, limit=50):

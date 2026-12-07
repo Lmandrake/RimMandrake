@@ -591,21 +591,28 @@ def door_gemini_holds(door_cmd=None):
     return set(holds)
 
 
+def door_quiet_files_reading(door_cmd=None, limit=50):
+    """Read Archmagi's quiet-scan candidate list (`DOOR quiet-files`) as a probe_result Answer."""
+    import probe_result as PR
+    try:
+        data = json.loads(_run_door(["quiet-files", str(int(limit))], door_cmd=door_cmd))
+    except (DoorError, ValueError) as exc:
+        return PR.could_not_look(str(exc))
+    if not isinstance(data, dict) or data.get("schema") != 1:
+        return PR.could_not_look("quiet-files returned invalid schema")
+    if not data.get("enabled") or data.get("paused"):
+        return PR.value([])
+    files = data.get("files")
+    if not isinstance(files, list) or not all(isinstance(p, str) for p in files):
+        return PR.could_not_look("quiet-files returned invalid files list")
+    return PR.value(list(files))
+
+
 def door_quiet_files(door_cmd=None, limit=50):
     """-> ordered list of quiet-scan candidate paths from Archmagi (`DOOR quiet-files`), [] when disabled/paused,
     or None when the door could not be read."""
-    try:
-        data = json.loads(_run_door(["quiet-files", str(int(limit))], door_cmd=door_cmd))
-    except (DoorError, ValueError):
-        return None
-    if not isinstance(data, dict) or data.get("schema") != 1:
-        return None
-    if not data.get("enabled") or data.get("paused"):
-        return []
-    files = data.get("files")
-    if not isinstance(files, list) or not all(isinstance(p, str) for p in files):
-        return None
-    return list(files)
+    ans = door_quiet_files_reading(door_cmd=door_cmd, limit=limit)
+    return ans.value if ans.ok else None
 
 
 def door_ping(door_cmd=None):
