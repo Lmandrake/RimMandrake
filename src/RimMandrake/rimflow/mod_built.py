@@ -174,7 +174,7 @@ class Tree:
         if self._chk:
             try:
                 self._chk.stdin.close()
-                self._chk.wait(timeout=10)
+                self._chk.wait(timeout=time_budget.CALL_S)
             except Exception:      # noqa: BLE001  a reader that will not close changes no reading
                 pass
             self._chk = None
