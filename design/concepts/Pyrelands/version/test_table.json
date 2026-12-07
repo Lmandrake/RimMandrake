@@ -1762,9 +1762,9 @@
    "runs_today": {
     "ran": true,
     "rc": 1,
-    "seconds": 3.43,
+    "seconds": 7.32,
     "last": "FAIL: 2 of 18 checks failed",
-    "at": "2026-12-07T10:04:01Z",
+    "at": "2026-12-07T10:09:14Z",
     "result": "FAIL",
     "build": "22ce29945b29df07322a",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_round6_gaps.py",
@@ -1784,11 +1784,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.54,
+    "seconds": 1.67,
     "last": "PASS",
-    "at": "2026-12-07T10:04:03Z",
+    "at": "2026-12-07T10:09:16Z",
     "result": "PASS",
-    "build": "8dd909243a7fddd56a6e",
+    "build": "c9e0cedea272c96804a0",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_furnace_beast_art.py",
     "margins": []
    }
@@ -2277,11 +2277,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.63,
+    "seconds": 1.88,
     "last": "PYRELANDS_IGNITION_HANDOFF: PASS (mode=upwind, 0 faults)",
-    "at": "2026-12-07T01:30:10Z",
+    "at": "2026-12-07T10:09:18Z",
     "result": "PASS",
-    "build": "4e09790db0b938ab7727",
+    "build": "f9c6ca80275989279fb5",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_ignition_handoff.py --only upwind",
     "margins": []
    }
@@ -2338,11 +2338,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.67,
+    "seconds": 1.83,
     "last": "PYRELANDS_IGNITION_HANDOFF: PASS (mode=census, 0 faults)",
-    "at": "2026-12-07T10:04:04Z",
+    "at": "2026-12-07T10:09:20Z",
     "result": "PASS",
-    "build": "8909134e811c842d35e2",
+    "build": "eac31ec82f3d462ac4d5",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_ignition_handoff.py --only census",
     "margins": []
    }
