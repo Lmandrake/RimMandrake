@@ -12,7 +12,7 @@
    "planted (art_walk_look_calibration.py) drake_north_shows_its_back: the decay drake's installed facings (Miasma, 5a2a082175): the north picture shows its back and tail"
   ]
  },
- "hash": "94cf3e6073be8602",
+ "hash": "082d865d9ac104a4",
  "last_run": {
   "at": "2026-12-06T03:42:33Z",
   "cases": "2 planted case(s) ran and came out as planted",
@@ -82,7 +82,7 @@
    "id": "drake_north_shows_its_back"
   }
  ],
- "reset_at": "2026-12-07T10:27:05Z",
+ "reset_at": "2026-12-07T13:08:44Z",
  "status": "UNTESTED",
  "timeout_s": 10800,
  "was": "UNTESTED"

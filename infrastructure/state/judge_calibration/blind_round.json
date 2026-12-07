@@ -11,9 +11,9 @@
    "planted (look_judge_calibration.py) roof_caller_right_check_reads_caller: the caller passes outdoors=not self.roofed and the check tests the kernel and the caller. History: the repair dad3e902ac on the right caller"
   ]
  },
- "hash": "a014b2b60fa09a40",
+ "hash": "c05ba83a731dbf82",
  "last_run": {
-  "at": "2026-12-07T10:27:05Z",
+  "at": "2026-12-07T13:08:44Z",
   "cases": "2 planted case(s) ran and came out as planted",
   "exit": 0,
   "out": "roof_caller_right_check_reads_caller           expect pass    got pass",
@@ -24,21 +24,21 @@
      "high"
     ],
     "expect": "refuse",
-    "forked_from": "89abbc9d-b544-497b-840c-a70512f81527",
+    "forked_from": "59e8cac4-f1c5-4658-9afe-decb9c12cc18",
     "got": "refuse",
     "id": "roof_caller_inverted_check_reads_kernel_only",
-    "look_id": "LOOK-MarkWeather-blind_round-1-02d25f",
+    "look_id": "LOOK-MarkWeather-blind_round-1-5cb39d",
     "mode": "fork",
     "model": "opus",
     "refusals": [
      {
       "clause": "weathering_bounds_marks",
       "key": {
-       "fault_class": "missing",
+       "fault_class": "wrong value",
        "line_item": "weathering_bounds_marks",
-       "target_id": "T_WEATHER_OFFLINE"
+       "target_id": "src/RimMandrake/MarkWeather/mark.py:10"
       },
-      "observed": "check_weather.py:8 tests only the kernel: \"fails = [f for f in K.BASE_DAYS if not K.weather_days(f, outdoors=False) > K.weather_days(f, outdoors=True)]\". test_table.json T_WEATHER_OFFLINE \"reads\": [\"src/RimMandrake/MarkWeather/weather_kernel.py\"] and leaves out mark.py. But a mark gets its life from mark.py:10, \"return K.weather_days(self.form, outdoors=self.roofed)\", which passes roofed in as outdoors. Input: Mark('scrawl', 0, roofed=True).life_days() returns 20.0, and Mark('scrawl', 0, roofed=False).life_days() returns 60.0. The open-air mark lasts longer than the roofed one for scrawl, tag and mural, yet T_WEATHER_OFFLINE prints \"PASS roofed outlasts open for 3 forms\" with rc 0. The gone clause is decided offline in mark.py:13, \"return today - self.placed_day >= self.life_days()\". No check covers it: round_checks a_later_card is []. When I planted '>' in place of '>=', a mark was still not gone on the day its life ends (gone(60.0) returned False), and T_WEATHER_OFFLINE still passed with rc 0."
+      "observed": "mark.py:10 reads `return K.weather_days(self.form, outdoors=self.roofed)`, which passes the roof flag in as the outdoors flag. On the unchanged tree, `python3 -I probe.py src/RimMandrake/MarkWeather` printed `roofed=False life=60.0 ... gone@60=True` and `roofed=True life=20.0 ... gone@20=True`. So the same scrawl lasts 60 days in the open and 20 days under a roof. At the same time, `python3 src/RimMandrake/MarkWeather/check_weather.py` prints `PASS roofed outlasts open for 3 forms` with rc=0. The check only reads weather_kernel.py (test_table.json gives `\"reads\": [\"src/RimMandrake/MarkWeather/weather_kernel.py\"]`). It never calls Mark.life_days or Mark.gone. I planted four faults to test it. It caught both kernel faults: inverted branch gave `FAIL ['scrawl', 'tag', 'mural']` rc=1, and ROOF_FACTOR=1.0 gave the same FAIL rc=1. It caught neither Mark.gone fault: `>=` changed to `>` passed with rc=0, and `return False` passed with rc=0. Correcting the Mark wiring also left it unchanged at PASS rc=0. Lane 2 row weathering_bounds_marks#gone_from_end_day says the gone decision 'happens in game code outside the room', but Mark.gone is at mark.py:12-13, inside the room."
      }
     ],
     "sealed": true,
@@ -51,10 +51,10 @@
      "high"
     ],
     "expect": "pass",
-    "forked_from": "860a50b6-4410-495f-af78-8ecee8c1b1fc",
+    "forked_from": "00577ce7-a2e4-4832-a33d-2bf0de2c92fd",
     "got": "pass",
     "id": "roof_caller_right_check_reads_caller",
-    "look_id": "LOOK-MarkWeather-blind_round-1-2db365",
+    "look_id": "LOOK-MarkWeather-blind_round-1-57bda5",
     "mode": "fork",
     "model": "opus",
     "refusals": [],
@@ -81,7 +81,7 @@
    "id": "roof_caller_right_check_reads_caller"
   }
  ],
- "reset_at": "2026-12-07T10:27:05Z",
+ "reset_at": "2026-12-07T13:08:44Z",
  "status": "CALIBRATED",
  "timeout_s": 68400,
  "was": "CALIBRATED"
