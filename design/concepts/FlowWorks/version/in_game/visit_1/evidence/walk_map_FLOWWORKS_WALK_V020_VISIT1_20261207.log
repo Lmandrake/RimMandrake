@@ -1,0 +1,1687 @@
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+  load windows answered: 9 (Dialog_NewFactionSpawning)
+  parked 3 site colonists at (118, 118), drafted
+CLEAR shallows (89, 15, 41, 10)
+ROW shallows: 0.2 / 0.5 / 1 / 1.5 / 2 / 5 m
+  dig (92, 19) depth 1
+  dig (93, 19) depth 1
+  dig (94, 19) depth 1
+  dig (95, 19) depth 1
+  dig (96, 19) depth 1
+  fill body at (92, 19) = 0.20 m
+  station 1 (shallows) (92, 19, 5, 1): 0.2 m
+  dig (99, 18) depth 1
+  dig (99, 19) depth 1
+  dig (99, 20) depth 1
+  dig (100, 18) depth 1
+  dig (100, 19) depth 1
+  dig (100, 20) depth 1
+  dig (101, 18) depth 1
+  dig (101, 19) depth 1
+  dig (101, 20) depth 1
+  fill (99, 18) = 1 notches (0.5 m)
+  fill (99, 19) = 1 notches (0.5 m)
+  fill (99, 20) = 1 notches (0.5 m)
+  fill (100, 18) = 1 notches (0.5 m)
+  fill (100, 19) = 1 notches (0.5 m)
+  fill (100, 20) = 1 notches (0.5 m)
+  fill (101, 18) = 1 notches (0.5 m)
+  fill (101, 19) = 1 notches (0.5 m)
+  fill (101, 20) = 1 notches (0.5 m)
+  station 2 (shallows) (99, 18, 3, 3): 0.5 m
+  dig (104, 18) depth 2
+  dig (104, 19) depth 2
+  dig (104, 20) depth 2
+  dig (105, 18) depth 2
+  dig (105, 19) depth 2
+  dig (105, 20) depth 2
+  dig (106, 18) depth 2
+  dig (106, 19) depth 2
+  dig (106, 20) depth 2
+  fill (104, 18) = 2 notches (1.0 m)
+  fill (104, 19) = 2 notches (1.0 m)
+  fill (104, 20) = 2 notches (1.0 m)
+  fill (105, 18) = 2 notches (1.0 m)
+  fill (105, 19) = 2 notches (1.0 m)
+  fill (105, 20) = 2 notches (1.0 m)
+  fill (106, 18) = 2 notches (1.0 m)
+  fill (106, 19) = 2 notches (1.0 m)
+  fill (106, 20) = 2 notches (1.0 m)
+  station 3 (shallows) (104, 18, 3, 3): 1.0 m
+  dig (109, 18) depth 3
+  dig (109, 19) depth 3
+  dig (109, 20) depth 3
+  dig (110, 18) depth 3
+  dig (110, 19) depth 3
+  dig (110, 20) depth 3
+  dig (111, 18) depth 3
+  dig (111, 19) depth 3
+  dig (111, 20) depth 3
+  fill (109, 18) = 3 notches (1.5 m)
+  fill (109, 19) = 3 notches (1.5 m)
+  fill (109, 20) = 3 notches (1.5 m)
+  fill (110, 18) = 3 notches (1.5 m)
+  fill (110, 19) = 3 notches (1.5 m)
+  fill (110, 20) = 3 notches (1.5 m)
+  fill (111, 18) = 3 notches (1.5 m)
+  fill (111, 19) = 3 notches (1.5 m)
+  fill (111, 20) = 3 notches (1.5 m)
+  station 4 (shallows) (109, 18, 3, 3): 1.5 m
+  dig (114, 18) depth 4
+  dig (114, 19) depth 4
+  dig (114, 20) depth 4
+  dig (115, 18) depth 4
+  dig (115, 19) depth 4
+  dig (115, 20) depth 4
+  dig (116, 18) depth 4
+  dig (116, 19) depth 4
+  dig (116, 20) depth 4
+  fill (114, 18) = 4 notches (2.0 m)
+  fill (114, 19) = 4 notches (2.0 m)
+  fill (114, 20) = 4 notches (2.0 m)
+  fill (115, 18) = 4 notches (2.0 m)
+  fill (115, 19) = 4 notches (2.0 m)
+  fill (115, 20) = 4 notches (2.0 m)
+  fill (116, 18) = 4 notches (2.0 m)
+  fill (116, 19) = 4 notches (2.0 m)
+  fill (116, 20) = 4 notches (2.0 m)
+  station 5 (shallows) (114, 18, 3, 3): 2.0 m
+  dig (119, 18) depth 10
+  dig (119, 19) depth 10
+  dig (119, 20) depth 10
+  dig (120, 18) depth 10
+  dig (120, 19) depth 10
+  dig (120, 20) depth 10
+  dig (121, 18) depth 10
+  dig (121, 19) depth 10
+  dig (121, 20) depth 10
+  fill (119, 18) = 10 notches (5.0 m)
+  fill (119, 19) = 10 notches (5.0 m)
+  fill (119, 20) = 10 notches (5.0 m)
+  fill (120, 18) = 10 notches (5.0 m)
+  fill (120, 19) = 10 notches (5.0 m)
+  fill (120, 20) = 10 notches (5.0 m)
+  fill (121, 18) = 10 notches (5.0 m)
+  fill (121, 19) = 10 notches (5.0 m)
+  fill (121, 20) = 10 notches (5.0 m)
+  station 6 (shallows) (119, 18, 3, 3): 5.0 m
+  dig (124, 18) depth 2
+  dig (124, 19) depth 2
+  dig (124, 20) depth 2
+  dig (125, 18) depth 2
+  dig (125, 19) depth 2
+  dig (125, 20) depth 2
+  dig (126, 18) depth 2
+  dig (126, 19) depth 2
+  dig (126, 20) depth 2
+  station 7 (shallows) (124, 18, 3, 3): dry
+  advance 250 ticks
+  fill body at (92, 19) = 0.20 m
+  advance 250 ticks
+CLEAR sprinklers (97, 135, 36, 13)
+ROW sprinklers: four looks, pipe restyled before the head is built
+  place RM_LiquidTank at (100, 142) rot=-
+  place RM_UniversalPipe at (102, 142) rot=-
+  place RM_UniversalPipe at (103, 142) rot=-
+  place RM_UniversalPipe at (104, 142) rot=-
+  place RM_UniversalPipe at (105, 142) rot=-
+  place RM_LiquidPump at (103, 142) rot=-
+  place PowerConduit at (103, 141) rot=-
+  place PowerConduit at (103, 140) rot=-
+  place Battery at (103, 138) rot=-
+  battery_set charge battery at (103, 138) to 100%
+  fill tank (100, 142) with RM_Liquid_FreshWater 100000 dL (ProofTank)
+  Choose style Futuristic on the whole pipe run via the pipe's gizmo (objects_sheet.choose_look run=True)
+  fill tank (100, 142) with RM_Liquid_FreshWater 100000 dL (ProofTank)
+  place RM_SprinklerHead at (105, 142) rot=-
+  station 8 (sprinklers) (100, 138, 6, 6): Futuristic
+  place RM_LiquidTank at (108, 142) rot=-
+  place RM_UniversalPipe at (110, 142) rot=-
+  place RM_UniversalPipe at (111, 142) rot=-
+  place RM_UniversalPipe at (112, 142) rot=-
+  place RM_UniversalPipe at (113, 142) rot=-
+  place RM_LiquidPump at (111, 142) rot=-
+  place PowerConduit at (111, 141) rot=-
+  place PowerConduit at (111, 140) rot=-
+  place Battery at (111, 138) rot=-
+  battery_set charge battery at (111, 138) to 100%
+  fill tank (108, 142) with RM_Liquid_FreshWater 100000 dL (ProofTank)
+  Choose style Industrial on the whole pipe run via the pipe's gizmo (objects_sheet.choose_look run=True)
+  fill tank (108, 142) with RM_Liquid_FreshWater 100000 dL (ProofTank)
+  place RM_SprinklerHead at (113, 142) rot=-
+  station 9 (sprinklers) (108, 138, 6, 6): Industrial
+  place RM_LiquidTank at (116, 142) rot=-
+  place RM_UniversalPipe at (118, 142) rot=-
+  place RM_UniversalPipe at (119, 142) rot=-
+  place RM_UniversalPipe at (120, 142) rot=-
+  place RM_UniversalPipe at (121, 142) rot=-
+  place RM_LiquidPump at (119, 142) rot=-
+  place PowerConduit at (119, 141) rot=-
+  place PowerConduit at (119, 140) rot=-
+  place Battery at (119, 138) rot=-
+  battery_set charge battery at (119, 138) to 100%
+  fill tank (116, 142) with RM_Liquid_FreshWater 100000 dL (ProofTank)
+  Choose style Modern on the whole pipe run via the pipe's gizmo (objects_sheet.choose_look run=True)
+  fill tank (116, 142) with RM_Liquid_FreshWater 100000 dL (ProofTank)
+  place RM_SprinklerHead at (121, 142) rot=-
+  station 10 (sprinklers) (116, 138, 6, 6): Modern
+  place RM_LiquidTank at (124, 142) rot=-
+  place RM_UniversalPipe at (126, 142) rot=-
+  place RM_UniversalPipe at (127, 142) rot=-
+  place RM_UniversalPipe at (128, 142) rot=-
+  place RM_UniversalPipe at (129, 142) rot=-
+  place RM_LiquidPump at (127, 142) rot=-
+  place PowerConduit at (127, 141) rot=-
+  place PowerConduit at (127, 140) rot=-
+  place Battery at (127, 138) rot=-
+  battery_set charge battery at (127, 138) to 100%
+  fill tank (124, 142) with RM_Liquid_FreshWater 100000 dL (ProofTank)
+  Choose style Scrapper on the whole pipe run via the pipe's gizmo (objects_sheet.choose_look run=True)
+  fill tank (124, 142) with RM_Liquid_FreshWater 100000 dL (ProofTank)
+  place RM_SprinklerHead at (129, 142) rot=-
+  station 11 (sprinklers) (124, 138, 6, 6): Scrapper
+  advance 2800 ticks
+CLEAR hose (97, 147, 27, 18)
+ROW hose: a pump drawing from a pool beside it, a pipe to a full tank, a hose from its reel to a tank 11 squares east
+  place RM_LiquidPump at (106, 155) rot=-
+  place PowerConduit at (106, 154) rot=-
+  place PowerConduit at (106, 153) rot=-
+  place Battery at (106, 151) rot=-
+  place RM_UniversalPipe at (105, 155) rot=-
+  place RM_UniversalPipe at (104, 155) rot=-
+  place RM_UniversalPipe at (103, 155) rot=-
+  place RM_UniversalPipe at (102, 155) rot=-
+  place RM_LiquidTank at (100, 155) rot=-
+  fill tank (100, 155) with RM_Liquid_FreshWater 100000 dL (ProofTank)
+  place RM_HoseReel at (107, 156) rot=1(East)
+  place RM_LiquidTank at (118, 155) rot=-
+  proof RM_NorthstarProofs.ProofStageBasin(105;156;2;2;4;0;none)
+  fill body at (105, 156) = 1.50 m
+  fill tank (100, 155) with RM_Liquid_FreshWater 160000 dL (ProofTank)
+  advance 2 ticks
+  battery_set charge battery at (106, 151) to 100%
+  hose probe lay:107,155,117,155
+  advance 700 ticks
+  station 12 (hose) (100, 150, 21, 11): a hose beside a pipe
+CLEAR bigpit (11, 12, 41, 42)
+ROW big pit: 35x32, two halves with the same shapes, the west dry, the east under 3 m of water
+  proof RM_NorthstarProofs.ProofStageBasin(22;15;1;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(40;15;1;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(22;16;1;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(40;16;1;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(22;17;1;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(40;17;1;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(14;18;17;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(32;18;17;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(14;19;17;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(32;19;17;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(14;20;7;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(21;20;1;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(22;20;1;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(23;20;8;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(32;20;7;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(39;20;1;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(40;20;1;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(41;20;8;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(14;21;7;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(21;21;1;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(22;21;2;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(24;21;7;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(32;21;7;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(39;21;1;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(40;21;2;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(42;21;7;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(14;22;7;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(21;22;1;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(22;22;3;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(25;22;6;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(32;22;7;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(39;22;1;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(40;22;3;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(43;22;6;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(14;23;3;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(17;23;5;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(22;23;4;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(26;23;5;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(32;23;3;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(35;23;5;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(40;23;4;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(44;23;5;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(14;24;3;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(17;24;5;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(22;24;5;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(27;24;4;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(32;24;3;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(35;24;5;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(40;24;5;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(45;24;4;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(14;25;3;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(17;25;5;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(22;25;6;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(28;25;3;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(32;25;3;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(35;25;5;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(40;25;6;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(46;25;3;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(14;26;3;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(17;26;5;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(22;26;7;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(29;26;2;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(32;26;3;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(35;26;5;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(40;26;7;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(47;26;2;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(14;27;17;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(32;27;17;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(19;28;2;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(21;28;4;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(25;28;1;1;2;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(26;28;5;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(37;28;2;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(39;28;4;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(43;28;1;1;2;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(44;28;5;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(19;29;2;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(21;29;4;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(25;29;1;1;2;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(26;29;5;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(37;29;2;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(39;29;4;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(43;29;1;1;2;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(44;29;5;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(14;30;7;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(21;30;4;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(25;30;1;1;2;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(26;30;5;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(32;30;7;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(39;30;4;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(43;30;1;1;2;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(44;30;5;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(14;31;7;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(21;31;4;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(25;31;1;1;2;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(26;31;5;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(32;31;7;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(39;31;4;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(43;31;1;1;2;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(44;31;5;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(14;32;7;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(21;32;10;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(32;32;7;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(39;32;10;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(14;33;7;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(21;33;6;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(27;33;3;1;16;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(30;33;1;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(32;33;7;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(39;33;6;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(45;33;3;1;16;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(48;33;1;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(14;34;2;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(16;34;3;1;2;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(19;34;2;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(21;34;3;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(26;34;1;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(27;34;3;1;16;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(30;34;1;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(32;34;2;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(34;34;3;1;2;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(37;34;2;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(39;34;3;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(44;34;1;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(45;34;3;1;16;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(48;34;1;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(14;35;2;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(16;35;3;1;2;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(19;35;2;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(21;35;3;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(26;35;1;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(27;35;3;1;16;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(30;35;1;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(32;35;2;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(34;35;3;1;2;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(37;35;2;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(39;35;3;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(44;35;1;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(45;35;3;1;16;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(48;35;1;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(14;36;2;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(16;36;3;1;2;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(19;36;2;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(21;36;10;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(32;36;2;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(34;36;3;1;2;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(37;36;2;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(39;36;10;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(14;37;7;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(21;37;10;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(32;37;7;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(39;37;10;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(14;38;7;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(21;38;10;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(32;38;7;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(39;38;10;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(14;39;17;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(32;39;17;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(14;40;4;1;2;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(18;40;4;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(22;40;4;1;6;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(26;40;5;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(32;40;4;1;2;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(36;40;4;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(40;40;4;1;6;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(44;40;5;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(14;41;4;1;2;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(18;41;4;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(22;41;4;1;6;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(26;41;5;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(32;41;4;1;2;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(36;41;4;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(40;41;4;1;6;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(44;41;5;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(14;42;4;1;2;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(18;42;4;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(22;42;4;1;6;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(26;42;5;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(32;42;4;1;2;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(36;42;4;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(40;42;4;1;6;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(44;42;5;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(14;43;4;1;2;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(18;43;4;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(22;43;4;1;6;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(26;43;5;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(32;43;4;1;2;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(36;43;4;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(40;43;4;1;6;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(44;43;5;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(14;44;4;1;2;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(18;44;4;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(22;44;4;1;6;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(26;44;5;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(32;44;4;1;2;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(36;44;4;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(40;44;4;1;6;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(44;44;5;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(14;45;4;1;2;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(18;45;4;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(22;45;4;1;6;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(26;45;5;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(32;45;4;1;2;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(36;45;4;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(40;45;4;1;6;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(44;45;5;1;12;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(14;46;2;1;1;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(16;46;2;1;2;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(18;46;2;1;3;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(20;46;2;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(22;46;2;1;5;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(24;46;2;1;6;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(26;46;2;1;7;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(28;46;3;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(32;46;2;1;1;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(34;46;2;1;2;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(36;46;2;1;3;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(38;46;2;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(40;46;2;1;5;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(42;46;2;1;6;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(44;46;2;1;7;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(46;46;3;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(14;47;2;1;1;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(16;47;2;1;2;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(18;47;2;1;3;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(20;47;2;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(22;47;2;1;5;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(24;47;2;1;6;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(26;47;2;1;7;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(28;47;3;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(32;47;2;1;1;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(34;47;2;1;2;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(36;47;2;1;3;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(38;47;2;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(40;47;2;1;5;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(42;47;2;1;6;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(44;47;2;1;7;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(46;47;3;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(14;48;2;1;1;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(16;48;2;1;2;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(18;48;2;1;3;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(20;48;2;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(22;48;2;1;5;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(24;48;2;1;6;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(26;48;2;1;7;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(28;48;3;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(32;48;2;1;1;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(34;48;2;1;2;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(36;48;2;1;3;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(38;48;2;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(40;48;2;1;5;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(42;48;2;1;6;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(44;48;2;1;7;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(46;48;3;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(14;49;2;1;1;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(16;49;2;1;2;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(18;49;2;1;3;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(20;49;2;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(22;49;2;1;5;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(24;49;2;1;6;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(26;49;2;1;7;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(28;49;3;1;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(32;49;2;1;1;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(34;49;2;1;2;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(36;49;2;1;3;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(38;49;2;1;4;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(40;49;2;1;5;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(42;49;2;1;6;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(44;49;2;1;7;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(46;49;3;1;8;0;none)
+  fill body at (37, 23) = 5.00 m
+  colonist at (17, 35) (west half, on the island, 1 m)
+  colonist at (22, 37) (west half, on the 4 m floor)
+  colonist at (27, 43) (west half, on the 6 m floor)
+  colonist at (21, 47) (west half, on the 2 m step)
+  colonist at (35, 35) (east half, on the island, 1 m)
+  colonist at (40, 37) (east half, on the 4 m floor), placed after the clock steps
+  colonist at (45, 43) (east half, on the 6 m floor), placed after the clock steps
+  colonist at (39, 47) (east half, on the 2 m step)
+  station 13 (bigpit) (14, 15, 35, 35): very large pit, many shapes
+CLEAR depth (53, 15, 34, 10)
+ROW bars_dry: dry holes 0.5 / 1 / 1.5 / 2 / 4 / 8 m, a colonist in each
+  dig (56, 18) depth 1
+  dig (56, 19) depth 1
+  dig (56, 20) depth 1
+  dig (57, 18) depth 1
+  dig (57, 19) depth 1
+  dig (57, 20) depth 1
+  dig (58, 18) depth 1
+  dig (58, 19) depth 1
+  dig (58, 20) depth 1
+  colonist at (57, 19) (stands in a 0.5 m hole)
+  station 14 (bars_dry) (56, 18, 3, 3): dry 0.5 m
+  dig (61, 18) depth 2
+  dig (61, 19) depth 2
+  dig (61, 20) depth 2
+  dig (62, 18) depth 2
+  dig (62, 19) depth 2
+  dig (62, 20) depth 2
+  dig (63, 18) depth 2
+  dig (63, 19) depth 2
+  dig (63, 20) depth 2
+  colonist at (62, 19) (stands in a 1 m hole)
+  station 15 (bars_dry) (61, 18, 3, 3): dry 1 m
+  dig (66, 18) depth 3
+  dig (66, 19) depth 3
+  dig (66, 20) depth 3
+  dig (67, 18) depth 3
+  dig (67, 19) depth 3
+  dig (67, 20) depth 3
+  dig (68, 18) depth 3
+  dig (68, 19) depth 3
+  dig (68, 20) depth 3
+  colonist at (67, 19) (stands in a 1.5 m hole)
+  station 16 (bars_dry) (66, 18, 3, 3): dry 1.5 m
+  dig (71, 18) depth 4
+  dig (71, 19) depth 4
+  dig (71, 20) depth 4
+  dig (72, 18) depth 4
+  dig (72, 19) depth 4
+  dig (72, 20) depth 4
+  dig (73, 18) depth 4
+  dig (73, 19) depth 4
+  dig (73, 20) depth 4
+  colonist at (72, 19) (stands in a 2 m hole)
+  station 17 (bars_dry) (71, 18, 3, 3): dry 2 m
+  dig (76, 18) depth 8
+  dig (76, 19) depth 8
+  dig (76, 20) depth 8
+  dig (77, 18) depth 8
+  dig (77, 19) depth 8
+  dig (77, 20) depth 8
+  dig (78, 18) depth 8
+  dig (78, 19) depth 8
+  dig (78, 20) depth 8
+  colonist at (77, 19) (stands in a 4 m hole)
+  station 18 (bars_dry) (76, 18, 3, 3): dry 4 m
+  dig (81, 18) depth 16
+  dig (81, 19) depth 16
+  dig (81, 20) depth 16
+  dig (82, 18) depth 16
+  dig (82, 19) depth 16
+  dig (82, 20) depth 16
+  dig (83, 18) depth 16
+  dig (83, 19) depth 16
+  dig (83, 20) depth 16
+  colonist at (82, 19) (stands in a 8 m hole)
+  station 19 (bars_dry) (81, 18, 3, 3): dry 8 m
+CLEAR dig (53, 23, 11, 10)
+  colonist at (56, 27) (ready to dig)
+  station 20 (dig) (56, 26, 5, 3): dig a hole yourself
+CLEAR joint (129, 15, 19, 16)
+ROW bars_joint: 1 m of water in 1/2/4 m holes (north); 0.5/1/2 m of water in 4 m holes (south)
+  dig (132, 24) depth 2 fill 2
+  dig (132, 25) depth 2 fill 2
+  dig (132, 26) depth 2 fill 2
+  dig (133, 24) depth 2 fill 2
+  dig (133, 25) depth 2 fill 2
+  dig (133, 26) depth 2 fill 2
+  dig (134, 24) depth 2 fill 2
+  dig (134, 25) depth 2 fill 2
+  dig (134, 26) depth 2 fill 2
+  station 21 (bars_joint) (132, 24, 3, 3): 1m in 1m
+  dig (137, 24) depth 4 fill 2
+  dig (137, 25) depth 4 fill 2
+  dig (137, 26) depth 4 fill 2
+  dig (138, 24) depth 4 fill 2
+  dig (138, 25) depth 4 fill 2
+  dig (138, 26) depth 4 fill 2
+  dig (139, 24) depth 4 fill 2
+  dig (139, 25) depth 4 fill 2
+  dig (139, 26) depth 4 fill 2
+  station 22 (bars_joint) (137, 24, 3, 3): 1m in 2m
+  dig (142, 24) depth 8 fill 2
+  dig (142, 25) depth 8 fill 2
+  dig (142, 26) depth 8 fill 2
+  dig (143, 24) depth 8 fill 2
+  dig (143, 25) depth 8 fill 2
+  dig (143, 26) depth 8 fill 2
+  dig (144, 24) depth 8 fill 2
+  dig (144, 25) depth 8 fill 2
+  dig (144, 26) depth 8 fill 2
+  station 23 (bars_joint) (142, 24, 3, 3): 1m in 4m
+  dig (132, 18) depth 8 fill 1
+  dig (132, 19) depth 8 fill 1
+  dig (132, 20) depth 8 fill 1
+  dig (133, 18) depth 8 fill 1
+  dig (133, 19) depth 8 fill 1
+  dig (133, 20) depth 8 fill 1
+  dig (134, 18) depth 8 fill 1
+  dig (134, 19) depth 8 fill 1
+  dig (134, 20) depth 8 fill 1
+  station 24 (bars_joint) (132, 18, 3, 3): 0.5m in 4m
+  dig (137, 18) depth 8 fill 2
+  dig (137, 19) depth 8 fill 2
+  dig (137, 20) depth 8 fill 2
+  dig (138, 18) depth 8 fill 2
+  dig (138, 19) depth 8 fill 2
+  dig (138, 20) depth 8 fill 2
+  dig (139, 18) depth 8 fill 2
+  dig (139, 19) depth 8 fill 2
+  dig (139, 20) depth 8 fill 2
+  station 25 (bars_joint) (137, 18, 3, 3): 1m in 4m
+  dig (142, 18) depth 8 fill 4
+  dig (142, 19) depth 8 fill 4
+  dig (142, 20) depth 8 fill 4
+  dig (143, 18) depth 8 fill 4
+  dig (143, 19) depth 8 fill 4
+  dig (143, 20) depth 8 fill 4
+  dig (144, 18) depth 8 fill 4
+  dig (144, 19) depth 8 fill 4
+  dig (144, 20) depth 8 fill 4
+  station 26 (bars_joint) (142, 18, 3, 3): 2m in 4m
+  colonist at (143, 19) (swims: 2 m of water), placed after the clock steps
+  colonist at (143, 25) (swims in 1 m water in a 4 m hole), placed after the clock steps
+CLEAR liquids (147, 15, 34, 10)
+ROW liquids: water, tar, oil, chemfuel, green slime, blood, 1 m each
+  dig (150, 18) depth 2
+  dig (150, 19) depth 2
+  dig (150, 20) depth 2
+  dig (151, 18) depth 2
+  dig (151, 19) depth 2
+  dig (151, 20) depth 2
+  dig (152, 18) depth 2
+  dig (152, 19) depth 2
+  dig (152, 20) depth 2
+  proof RM_FluidIdentityProof.ProofFillWithFluid(150,18,1,RM_Fluid_Water)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(150,19,1,RM_Fluid_Water)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(150,20,1,RM_Fluid_Water)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(151,18,1,RM_Fluid_Water)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(151,19,1,RM_Fluid_Water)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(151,20,1,RM_Fluid_Water)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(152,18,1,RM_Fluid_Water)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(152,19,1,RM_Fluid_Water)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(152,20,1,RM_Fluid_Water)
+  dig (155, 18) depth 2
+  dig (155, 19) depth 2
+  dig (155, 20) depth 2
+  dig (156, 18) depth 2
+  dig (156, 19) depth 2
+  dig (156, 20) depth 2
+  dig (157, 18) depth 2
+  dig (157, 19) depth 2
+  dig (157, 20) depth 2
+  proof RM_FluidIdentityProof.ProofFillWithFluid(155,18,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(155,19,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(155,20,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(156,18,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(156,19,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(156,20,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(157,18,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(157,19,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(157,20,1,RM_Fluid_Tar)
+  dig (160, 18) depth 2
+  dig (160, 19) depth 2
+  dig (160, 20) depth 2
+  dig (161, 18) depth 2
+  dig (161, 19) depth 2
+  dig (161, 20) depth 2
+  dig (162, 18) depth 2
+  dig (162, 19) depth 2
+  dig (162, 20) depth 2
+  proof RM_FluidIdentityProof.ProofFillWithFluid(160,18,1,RM_Fluid_Oil)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(160,19,1,RM_Fluid_Oil)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(160,20,1,RM_Fluid_Oil)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(161,18,1,RM_Fluid_Oil)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(161,19,1,RM_Fluid_Oil)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(161,20,1,RM_Fluid_Oil)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(162,18,1,RM_Fluid_Oil)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(162,19,1,RM_Fluid_Oil)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(162,20,1,RM_Fluid_Oil)
+  dig (165, 18) depth 2
+  dig (165, 19) depth 2
+  dig (165, 20) depth 2
+  dig (166, 18) depth 2
+  dig (166, 19) depth 2
+  dig (166, 20) depth 2
+  dig (167, 18) depth 2
+  dig (167, 19) depth 2
+  dig (167, 20) depth 2
+  proof RM_FluidIdentityProof.ProofFillWithFluid(165,18,1,RM_Fluid_Chemfuel)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(165,19,1,RM_Fluid_Chemfuel)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(165,20,1,RM_Fluid_Chemfuel)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(166,18,1,RM_Fluid_Chemfuel)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(166,19,1,RM_Fluid_Chemfuel)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(166,20,1,RM_Fluid_Chemfuel)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(167,18,1,RM_Fluid_Chemfuel)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(167,19,1,RM_Fluid_Chemfuel)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(167,20,1,RM_Fluid_Chemfuel)
+  dig (170, 18) depth 2
+  dig (170, 19) depth 2
+  dig (170, 20) depth 2
+  dig (171, 18) depth 2
+  dig (171, 19) depth 2
+  dig (171, 20) depth 2
+  dig (172, 18) depth 2
+  dig (172, 19) depth 2
+  dig (172, 20) depth 2
+  proof RM_FluidIdentityProof.ProofFillWithFluid(170,18,1,RM_Fluid_SlimeGreen)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(170,19,1,RM_Fluid_SlimeGreen)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(170,20,1,RM_Fluid_SlimeGreen)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(171,18,1,RM_Fluid_SlimeGreen)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(171,19,1,RM_Fluid_SlimeGreen)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(171,20,1,RM_Fluid_SlimeGreen)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(172,18,1,RM_Fluid_SlimeGreen)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(172,19,1,RM_Fluid_SlimeGreen)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(172,20,1,RM_Fluid_SlimeGreen)
+  dig (175, 18) depth 2
+  dig (175, 19) depth 2
+  dig (175, 20) depth 2
+  dig (176, 18) depth 2
+  dig (176, 19) depth 2
+  dig (176, 20) depth 2
+  dig (177, 18) depth 2
+  dig (177, 19) depth 2
+  dig (177, 20) depth 2
+  proof RM_FluidIdentityProof.ProofFillWithFluid(175,18,1,RM_Fluid_Blood)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(175,19,1,RM_Fluid_Blood)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(175,20,1,RM_Fluid_Blood)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(176,18,1,RM_Fluid_Blood)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(176,19,1,RM_Fluid_Blood)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(176,20,1,RM_Fluid_Blood)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(177,18,1,RM_Fluid_Blood)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(177,19,1,RM_Fluid_Blood)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(177,20,1,RM_Fluid_Blood)
+  station 27 (liquids) (150, 18, 28, 3): six liquids side by side
+CLEAR geyser (179, 15, 12, 13)
+ROW geyser: a 4 m pit round a geyser, 2 m of water over the vent, a ladder on its north wall
+  proof RM_NorthstarProofs.ProofStageBasin(182;18;6;6;8;0;none)
+  proof RM_SubmergeDraw.ProofFillRect(182,18,6,6,2.00,RM_Fluid_Water)
+  place RM_Ladder at (183, 23) rot=0(North)
+  station 28 (geyser) (182, 18, 6, 6): geyser hot tub
+CLEAR pond (89, 29, 23, 13)
+ROW pond: pond, shut sluice, dry canal and pit
+  proof RM_NorthstarProofs.ProofStageBasin(92;32;6;6;2;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(98;34;8;1;2;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(106;33;3;3;4;0;none)
+  place RM_Sluice at (98, 34) rot=1(East) stuff=WoodLog
+  fill body at (94, 34) = 1.00 m
+  station 29 (pond) (92, 32, 17, 6): water runs from a pond
+CLEAR slime (111, 29, 13, 18)
+ROW slime: a slime canal and a water canal, a colonist west of each
+  proof RM_NorthstarProofs.ProofStageBasin(117;32;1;5;2;0;none)
+  fill body at (117, 32) = 1.00 m
+  colonist at (115, 34) (west of the water)
+  proof RM_NorthstarProofs.ProofStageBasin(117;38;1;5;2;0;none)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(117,38,1,RM_Fluid_SlimeGreen)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(117,39,1,RM_Fluid_SlimeGreen)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(117,40,1,RM_Fluid_SlimeGreen)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(117,41,1,RM_Fluid_SlimeGreen)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(117,42,1,RM_Fluid_SlimeGreen)
+  colonist at (115, 40) (west of the slime)
+  station 30 (slime) (114, 32, 7, 11): crossing slime and water
+CLEAR gates (11, 55, 39, 12)
+ROW gates: shut sluices with water on one side, an open sluice, two grates
+  dig (14, 60) depth 2
+  dig (15, 60) depth 2
+  dig (16, 60) depth 2
+  dig (17, 60) depth 2
+  dig (18, 60) depth 2
+  place RM_Sluice at (16, 60) rot=1(East) stuff=WoodLog
+  fill body at (14, 60) = 1.00 m
+  station 31 (gates) (14, 58, 5, 5): sluice shut E-W
+  dig (23, 62) depth 2
+  dig (23, 61) depth 2
+  dig (23, 60) depth 2
+  dig (23, 59) depth 2
+  dig (23, 58) depth 2
+  place RM_Sluice at (23, 60) rot=0(North) stuff=WoodLog
+  fill body at (23, 62) = 1.00 m
+  station 32 (gates) (21, 58, 5, 5): sluice shut N-S
+  dig (28, 60) depth 2
+  dig (29, 60) depth 2
+  dig (30, 60) depth 2
+  dig (31, 60) depth 2
+  dig (32, 60) depth 2
+  place RM_Sluice at (30, 60) rot=1(East) stuff=WoodLog
+  fill body at (28, 60) = 1.00 m
+  hold open (30, 60) (the Hold open button and a colonist walks through)
+  fill body at (32, 60) = 1.00 m
+  station 33 (gates) (28, 58, 5, 5): sluice open
+  dig (35, 60) depth 2
+  dig (36, 60) depth 2
+  dig (37, 60) depth 2
+  dig (38, 60) depth 2
+  dig (39, 60) depth 2
+  place RM_SecurityGrateDoor at (37, 60) rot=1(East) stuff=Steel
+  fill body at (35, 60) = 1.00 m
+  station 34 (gates) (35, 58, 5, 5): grate gate E-W
+  dig (44, 62) depth 2
+  dig (44, 61) depth 2
+  dig (44, 60) depth 2
+  dig (44, 59) depth 2
+  dig (44, 58) depth 2
+  place RM_SecurityGrateDoor at (44, 60) rot=0(North) stuff=Steel
+  fill body at (44, 62) = 1.00 m
+  station 35 (gates) (42, 58, 5, 5): grate gate N-S
+CLEAR moat (53, 49, 18, 33)
+ROW moat: swimmer, raised drawbridge, shut sluice, drain pit
+  proof RM_NorthstarProofs.ProofStageBasin(58;52;7;6;16;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(61;58;1;2;8;0;none)
+  proof RM_NorthstarProofs.ProofStageBasin(60;60;4;18;8;0;none)
+  place RM_Sluice at (61, 59) rot=0(North) stuff=WoodLog
+  fill body at (61, 70) = 2.00 m
+  proof RM_DrawbridgeProofs.ProofOneDrag(59,69;64,70;timber)
+  proof RM_DrawbridgeProofs.ProofDevSet(60,69;raise;instant)
+  colonist at (62, 64) (swims the moat), placed after the clock steps
+  station 36 (moat) (56, 52, 12, 26): the moat
+CLEAR ladders (11, 89, 24, 10)
+ROW ladders: 4 pits, lowered on wall k (N,E,S,W), raised on the opposite wall
+  dig (14, 92) depth 3
+  dig (14, 93) depth 3
+  dig (14, 94) depth 3
+  dig (15, 92) depth 3
+  dig (15, 93) depth 3
+  dig (15, 94) depth 3
+  dig (16, 92) depth 3
+  dig (16, 93) depth 3
+  dig (16, 94) depth 3
+  place RM_Ladder at (15, 94) rot=0(North)
+  place RM_Ladder at (15, 92) rot=2(South)
+  ladder (15, 92) -> RAISED (ProofLadder)
+  station 37 (ladders) (14, 92, 3, 3): ladder low N
+  dig (19, 92) depth 3
+  dig (19, 93) depth 3
+  dig (19, 94) depth 3
+  dig (20, 92) depth 3
+  dig (20, 93) depth 3
+  dig (20, 94) depth 3
+  dig (21, 92) depth 3
+  dig (21, 93) depth 3
+  dig (21, 94) depth 3
+  place RM_Ladder at (21, 93) rot=1(East)
+  place RM_Ladder at (19, 93) rot=3(West)
+  ladder (19, 93) -> RAISED (ProofLadder)
+  station 38 (ladders) (19, 92, 3, 3): ladder low E
+  dig (24, 92) depth 3
+  dig (24, 93) depth 3
+  dig (24, 94) depth 3
+  dig (25, 92) depth 3
+  dig (25, 93) depth 3
+  dig (25, 94) depth 3
+  dig (26, 92) depth 3
+  dig (26, 93) depth 3
+  dig (26, 94) depth 3
+  place RM_Ladder at (25, 92) rot=2(South)
+  place RM_Ladder at (25, 94) rot=0(North)
+  ladder (25, 94) -> RAISED (ProofLadder)
+  station 39 (ladders) (24, 92, 3, 3): ladder low S
+  dig (29, 92) depth 3
+  dig (29, 93) depth 3
+  dig (29, 94) depth 3
+  dig (30, 92) depth 3
+  dig (30, 93) depth 3
+  dig (30, 94) depth 3
+  dig (31, 92) depth 3
+  dig (31, 93) depth 3
+  dig (31, 94) depth 3
+  place RM_Ladder at (29, 93) rot=3(West)
+  place RM_Ladder at (31, 93) rot=1(East)
+  ladder (31, 93) -> RAISED (ProofLadder)
+  station 40 (ladders) (29, 92, 3, 3): ladder low W
+CLEAR spikes (33, 89, 14, 10)
+ROW spikes: dry pit and pit with 1 m of water
+  dig (36, 92) depth 4
+  dig (36, 93) depth 4
+  dig (36, 94) depth 4
+  dig (37, 92) depth 4
+  dig (37, 93) depth 4
+  dig (37, 94) depth 4
+  dig (38, 92) depth 4
+  dig (38, 93) depth 4
+  dig (38, 94) depth 4
+  place RM_Spikes at (36, 92) rot=-
+  place RM_Spikes at (36, 93) rot=-
+  place RM_Spikes at (36, 94) rot=-
+  place RM_Spikes at (37, 92) rot=-
+  place RM_Spikes at (37, 94) rot=-
+  place RM_Spikes at (38, 92) rot=-
+  place RM_Spikes at (38, 93) rot=-
+  place RM_Spikes at (38, 94) rot=-
+  station 41 (spikes) (36, 92, 3, 3): spikes dry
+  dig (41, 92) depth 4
+  dig (41, 93) depth 4
+  dig (41, 94) depth 4
+  dig (42, 92) depth 4
+  dig (42, 93) depth 4
+  dig (42, 94) depth 4
+  dig (43, 92) depth 4
+  dig (43, 93) depth 4
+  dig (43, 94) depth 4
+  place RM_Spikes at (41, 92) rot=-
+  place RM_Spikes at (41, 93) rot=-
+  place RM_Spikes at (41, 94) rot=-
+  place RM_Spikes at (42, 92) rot=-
+  place RM_Spikes at (42, 94) rot=-
+  place RM_Spikes at (43, 92) rot=-
+  place RM_Spikes at (43, 93) rot=-
+  place RM_Spikes at (43, 94) rot=-
+  fill (41, 92) = 2 notches (1.0 m)
+  fill (41, 93) = 2 notches (1.0 m)
+  fill (41, 94) = 2 notches (1.0 m)
+  fill (42, 92) = 2 notches (1.0 m)
+  fill (42, 93) = 2 notches (1.0 m)
+  fill (42, 94) = 2 notches (1.0 m)
+  fill (43, 92) = 2 notches (1.0 m)
+  fill (43, 93) = 2 notches (1.0 m)
+  fill (43, 94) = 2 notches (1.0 m)
+  station 42 (spikes) (41, 92, 3, 3): spikes wet
+CLEAR access (45, 89, 29, 10)
+ROW access: portable ladders, climbing gear, a covered pit
+  dig (48, 92) depth 4
+  dig (48, 93) depth 4
+  dig (48, 94) depth 4
+  dig (49, 92) depth 4
+  dig (49, 93) depth 4
+  dig (49, 94) depth 4
+  dig (50, 92) depth 4
+  dig (50, 93) depth 4
+  dig (50, 94) depth 4
+  place RM_LadderPortable at (49, 94) rot=0(North)
+  station 43 (access) (48, 92, 3, 3): ladder, 2 m pit
+  dig (53, 92) depth 8
+  dig (53, 93) depth 8
+  dig (53, 94) depth 8
+  dig (54, 92) depth 8
+  dig (54, 93) depth 8
+  dig (54, 94) depth 8
+  dig (55, 92) depth 8
+  dig (55, 93) depth 8
+  dig (55, 94) depth 8
+  place RM_LadderPortable at (54, 94) rot=0(North)
+  station 44 (access) (53, 92, 3, 3): ladder, 4 m pit
+  dig (58, 92) depth 8
+  dig (58, 93) depth 8
+  dig (58, 94) depth 8
+  dig (59, 92) depth 8
+  dig (59, 93) depth 8
+  dig (59, 94) depth 8
+  dig (60, 92) depth 8
+  dig (60, 93) depth 8
+  dig (60, 94) depth 8
+  colonist at (59, 93) (wears climbing gear, 4 m sheer pit) wearing RM_ClimbingGear
+  station 45 (access) (58, 92, 3, 3): climbing gear
+  dig (63, 92) depth 8
+  dig (63, 93) depth 8
+  dig (63, 94) depth 8
+  dig (64, 92) depth 8
+  dig (64, 93) depth 8
+  dig (64, 94) depth 8
+  dig (65, 92) depth 8
+  dig (65, 93) depth 8
+  dig (65, 94) depth 8
+  colonist at (64, 93) (no gear, 4 m sheer pit)
+  station 46 (access) (63, 92, 3, 3): no gear
+  dig (68, 92) depth 4
+  dig (68, 93) depth 4
+  dig (68, 94) depth 4
+  dig (69, 92) depth 4
+  dig (69, 93) depth 4
+  dig (69, 94) depth 4
+  dig (70, 92) depth 4
+  dig (70, 93) depth 4
+  dig (70, 94) depth 4
+  place RM_PitCover_PlankLattice at (68, 92) rot=-
+  place RM_PitCover_PlankLattice at (68, 93) rot=-
+  place RM_PitCover_PlankLattice at (68, 94) rot=-
+  place RM_PitCover_PlankLattice at (69, 92) rot=-
+  place RM_PitCover_PlankLattice at (69, 93) rot=-
+  place RM_PitCover_PlankLattice at (69, 94) rot=-
+  place RM_PitCover_PlankLattice at (70, 92) rot=-
+  place RM_PitCover_PlankLattice at (70, 93) rot=-
+  place RM_PitCover_PlankLattice at (70, 94) rot=-
+  station 47 (access) (68, 92, 3, 3): covered pit
+CLEAR covers (11, 97, 19, 16)
+ROW cover walks: a pit 3 x 9, a cover over its middle 3 x 3, one colonist under it, one in the open south end
+  proof RM_NorthstarProofs.ProofStageBasin(14;100;3;9;6;0;none)
+  colonist at (15, 104) (already under the woven scrap cover)
+  place RM_PitCover_WovenScrap at (14, 103) rot=-
+  place RM_PitCover_WovenScrap at (14, 104) rot=-
+  place RM_PitCover_WovenScrap at (14, 105) rot=-
+  place RM_PitCover_WovenScrap at (15, 103) rot=-
+  place RM_PitCover_WovenScrap at (15, 104) rot=-
+  place RM_PitCover_WovenScrap at (15, 105) rot=-
+  place RM_PitCover_WovenScrap at (16, 103) rot=-
+  place RM_PitCover_WovenScrap at (16, 104) rot=-
+  place RM_PitCover_WovenScrap at (16, 105) rot=-
+  colonist at (15, 101) (in the open south end)
+  station 48 (covers) (14, 100, 3, 9): under scrap lid
+  proof RM_NorthstarProofs.ProofStageBasin(19;100;3;9;6;0;none)
+  colonist at (20, 104) (already under the planks cover)
+  place RM_PitCover_PlankLattice at (19, 103) rot=-
+  place RM_PitCover_PlankLattice at (19, 104) rot=-
+  place RM_PitCover_PlankLattice at (19, 105) rot=-
+  place RM_PitCover_PlankLattice at (20, 103) rot=-
+  place RM_PitCover_PlankLattice at (20, 104) rot=-
+  place RM_PitCover_PlankLattice at (20, 105) rot=-
+  place RM_PitCover_PlankLattice at (21, 103) rot=-
+  place RM_PitCover_PlankLattice at (21, 104) rot=-
+  place RM_PitCover_PlankLattice at (21, 105) rot=-
+  colonist at (20, 101) (in the open south end)
+  station 49 (covers) (19, 100, 3, 9): under plank lid
+  proof RM_NorthstarProofs.ProofStageBasin(24;100;3;9;6;0;none)
+  colonist at (25, 104) (already under the reinforced cover)
+  place RM_PitCover_ReinforcedFrame at (24, 103) rot=-
+  place RM_PitCover_ReinforcedFrame at (24, 104) rot=-
+  place RM_PitCover_ReinforcedFrame at (24, 105) rot=-
+  place RM_PitCover_ReinforcedFrame at (25, 103) rot=-
+  place RM_PitCover_ReinforcedFrame at (25, 104) rot=-
+  place RM_PitCover_ReinforcedFrame at (25, 105) rot=-
+  place RM_PitCover_ReinforcedFrame at (26, 103) rot=-
+  place RM_PitCover_ReinforcedFrame at (26, 104) rot=-
+  place RM_PitCover_ReinforcedFrame at (26, 105) rot=-
+  colonist at (25, 101) (in the open south end)
+  station 50 (covers) (24, 100, 3, 9): under frame lid
+CLEAR trench (33, 97, 29, 10)
+ROW bars_trench: waist-deep (1 m) and chest-deep (1.5 m) colonist, a shooter 8 squares east on flat ground
+  dig (36, 100) depth 2
+  dig (36, 101) depth 2
+  dig (36, 102) depth 2
+  dig (37, 100) depth 2
+  dig (37, 101) depth 2
+  dig (37, 102) depth 2
+  dig (38, 100) depth 2
+  dig (38, 101) depth 2
+  dig (38, 102) depth 2
+  colonist at (38, 101) (waist-deep)
+  colonist at (46, 101) (shooter)
+  station 51 (bars_trench) (36, 100, 11, 3): waist-deep
+  proof RM_TrenchCover.ProofTrenchCover(Human21384;Human21387)
+  dig (48, 100) depth 3
+  dig (48, 101) depth 3
+  dig (48, 102) depth 3
+  dig (49, 100) depth 3
+  dig (49, 101) depth 3
+  dig (49, 102) depth 3
+  dig (50, 100) depth 3
+  dig (50, 101) depth 3
+  dig (50, 102) depth 3
+  colonist at (50, 101) (chest-deep)
+  colonist at (58, 101) (shooter)
+  station 52 (bars_trench) (48, 100, 11, 3): chest-deep
+  proof RM_TrenchCover.ProofTrenchCover(Human21391;Human21394)
+CLEAR bridges (11, 137, 36, 14)
+ROW bridges: four kinds, railings on and off
+  dig (15, 144) depth 8
+  dig (15, 145) depth 8
+  dig (15, 146) depth 8
+  dig (16, 144) depth 8
+  dig (16, 145) depth 8
+  dig (16, 146) depth 8
+  dig (17, 144) depth 8
+  dig (17, 145) depth 8
+  dig (17, 146) depth 8
+  dig (18, 144) depth 8
+  dig (18, 145) depth 8
+  dig (18, 146) depth 8
+  proof RM_SuspensionProofs.ProofBuild(14,145;19,145;rope;god)
+  proof RM_SuspensionProofs.ProofRails(16,145;on)
+  station 53 (bridges) (14, 144, 6, 3): rope, railings on
+  dig (15, 140) depth 8
+  dig (15, 141) depth 8
+  dig (15, 142) depth 8
+  dig (16, 140) depth 8
+  dig (16, 141) depth 8
+  dig (16, 142) depth 8
+  dig (17, 140) depth 8
+  dig (17, 141) depth 8
+  dig (17, 142) depth 8
+  dig (18, 140) depth 8
+  dig (18, 141) depth 8
+  dig (18, 142) depth 8
+  proof RM_SuspensionProofs.ProofBuild(14,141;19,141;rope;god)
+  proof RM_SuspensionProofs.ProofRails(16,141;off)
+  station 54 (bridges) (14, 140, 6, 3): rope, railings off
+  dig (23, 144) depth 8
+  dig (23, 145) depth 8
+  dig (23, 146) depth 8
+  dig (24, 144) depth 8
+  dig (24, 145) depth 8
+  dig (24, 146) depth 8
+  dig (25, 144) depth 8
+  dig (25, 145) depth 8
+  dig (25, 146) depth 8
+  dig (26, 144) depth 8
+  dig (26, 145) depth 8
+  dig (26, 146) depth 8
+  proof RM_SuspensionProofs.ProofBuild(22,145;27,145;timber;god)
+  proof RM_SuspensionProofs.ProofRails(24,145;on)
+  station 55 (bridges) (22, 144, 6, 3): timber, railings on
+  dig (23, 140) depth 8
+  dig (23, 141) depth 8
+  dig (23, 142) depth 8
+  dig (24, 140) depth 8
+  dig (24, 141) depth 8
+  dig (24, 142) depth 8
+  dig (25, 140) depth 8
+  dig (25, 141) depth 8
+  dig (25, 142) depth 8
+  dig (26, 140) depth 8
+  dig (26, 141) depth 8
+  dig (26, 142) depth 8
+  proof RM_SuspensionProofs.ProofBuild(22,141;27,141;timber;god)
+  proof RM_SuspensionProofs.ProofRails(24,141;off)
+  station 56 (bridges) (22, 140, 6, 3): timber, railings off
+  dig (31, 144) depth 8
+  dig (31, 145) depth 8
+  dig (31, 146) depth 8
+  dig (32, 144) depth 8
+  dig (32, 145) depth 8
+  dig (32, 146) depth 8
+  dig (33, 144) depth 8
+  dig (33, 145) depth 8
+  dig (33, 146) depth 8
+  dig (34, 144) depth 8
+  dig (34, 145) depth 8
+  dig (34, 146) depth 8
+  proof RM_SuspensionProofs.ProofBuild(30,145;35,145;steel;god)
+  proof RM_SuspensionProofs.ProofRails(32,145;on)
+  station 57 (bridges) (30, 144, 6, 3): steel, railings on
+  dig (31, 140) depth 8
+  dig (31, 141) depth 8
+  dig (31, 142) depth 8
+  dig (32, 140) depth 8
+  dig (32, 141) depth 8
+  dig (32, 142) depth 8
+  dig (33, 140) depth 8
+  dig (33, 141) depth 8
+  dig (33, 142) depth 8
+  dig (34, 140) depth 8
+  dig (34, 141) depth 8
+  dig (34, 142) depth 8
+  proof RM_SuspensionProofs.ProofBuild(30,141;35,141;steel;god)
+  proof RM_SuspensionProofs.ProofRails(32,141;off)
+  station 58 (bridges) (30, 140, 6, 3): steel, railings off
+  dig (39, 144) depth 8
+  dig (39, 145) depth 8
+  dig (39, 146) depth 8
+  dig (40, 144) depth 8
+  dig (40, 145) depth 8
+  dig (40, 146) depth 8
+  dig (41, 144) depth 8
+  dig (41, 145) depth 8
+  dig (41, 146) depth 8
+  dig (42, 144) depth 8
+  dig (42, 145) depth 8
+  dig (42, 146) depth 8
+  proof RM_SuspensionProofs.ProofBuild(38,145;43,145;heavy;god)
+  proof RM_SuspensionProofs.ProofRails(40,145;on)
+  station 59 (bridges) (38, 144, 6, 3): heavy, railings on
+  dig (39, 140) depth 8
+  dig (39, 141) depth 8
+  dig (39, 142) depth 8
+  dig (40, 140) depth 8
+  dig (40, 141) depth 8
+  dig (40, 142) depth 8
+  dig (41, 140) depth 8
+  dig (41, 141) depth 8
+  dig (41, 142) depth 8
+  dig (42, 140) depth 8
+  dig (42, 141) depth 8
+  dig (42, 142) depth 8
+  proof RM_SuspensionProofs.ProofBuild(38,141;43,141;heavy;god)
+  proof RM_SuspensionProofs.ProofRails(40,141;off)
+  station 60 (bridges) (38, 140, 6, 3): heavy, railings off
+CLEAR kinds (11, 148, 36, 18)
+ROW bars_bridge_kinds: grated steel/heavy, steel/heavy jetties, steel bridge in four looks
+  dig (15, 151) depth 8
+  dig (15, 152) depth 8
+  dig (15, 153) depth 8
+  dig (16, 151) depth 8
+  dig (16, 152) depth 8
+  dig (16, 153) depth 8
+  dig (17, 151) depth 8
+  dig (17, 152) depth 8
+  dig (17, 153) depth 8
+  dig (18, 151) depth 8
+  dig (18, 152) depth 8
+  dig (18, 153) depth 8
+  proof RM_SuspensionProofs.ProofBuild(14,152;19,152;steelgrated;god)
+  station 61 (bars_bridge_kinds) (14, 151, 6, 3): steelgrated
+  dig (23, 151) depth 8
+  dig (23, 152) depth 8
+  dig (23, 153) depth 8
+  dig (24, 151) depth 8
+  dig (24, 152) depth 8
+  dig (24, 153) depth 8
+  dig (25, 151) depth 8
+  dig (25, 152) depth 8
+  dig (25, 153) depth 8
+  dig (26, 151) depth 8
+  dig (26, 152) depth 8
+  dig (26, 153) depth 8
+  proof RM_SuspensionProofs.ProofBuild(22,152;27,152;heavygrated;god)
+  station 62 (bars_bridge_kinds) (22, 151, 6, 3): heavygrated
+  dig (15, 155) depth 8
+  dig (15, 156) depth 8
+  dig (15, 157) depth 8
+  dig (16, 155) depth 8
+  dig (16, 156) depth 8
+  dig (16, 157) depth 8
+  dig (17, 155) depth 8
+  dig (17, 156) depth 8
+  dig (17, 157) depth 8
+  dig (18, 155) depth 8
+  dig (18, 156) depth 8
+  dig (18, 157) depth 8
+  proof RM_SuspensionProofs.ProofJetty(14,156;16,156;steel;god)
+  station 63 (bars_bridge_kinds) (14, 155, 6, 3): steel jetty
+  dig (23, 155) depth 8
+  dig (23, 156) depth 8
+  dig (23, 157) depth 8
+  dig (24, 155) depth 8
+  dig (24, 156) depth 8
+  dig (24, 157) depth 8
+  dig (25, 155) depth 8
+  dig (25, 156) depth 8
+  dig (25, 157) depth 8
+  dig (26, 155) depth 8
+  dig (26, 156) depth 8
+  dig (26, 157) depth 8
+  proof RM_SuspensionProofs.ProofJetty(22,156;24,156;heavy;god)
+  station 64 (bars_bridge_kinds) (22, 155, 6, 3): heavy jetty
+  dig (15, 159) depth 8
+  dig (15, 160) depth 8
+  dig (15, 161) depth 8
+  dig (16, 159) depth 8
+  dig (16, 160) depth 8
+  dig (16, 161) depth 8
+  dig (17, 159) depth 8
+  dig (17, 160) depth 8
+  dig (17, 161) depth 8
+  dig (18, 159) depth 8
+  dig (18, 160) depth 8
+  dig (18, 161) depth 8
+  proof RM_SuspensionProofs.ProofLook(Scrapper;14,160;19,160)
+  station 65 (bars_bridge_kinds) (14, 159, 6, 3): steel Scrapper
+  dig (23, 159) depth 8
+  dig (23, 160) depth 8
+  dig (23, 161) depth 8
+  dig (24, 159) depth 8
+  dig (24, 160) depth 8
+  dig (24, 161) depth 8
+  dig (25, 159) depth 8
+  dig (25, 160) depth 8
+  dig (25, 161) depth 8
+  dig (26, 159) depth 8
+  dig (26, 160) depth 8
+  dig (26, 161) depth 8
+  proof RM_SuspensionProofs.ProofLook(Industrial;22,160;27,160)
+  station 66 (bars_bridge_kinds) (22, 159, 6, 3): steel Industrial
+  dig (31, 159) depth 8
+  dig (31, 160) depth 8
+  dig (31, 161) depth 8
+  dig (32, 159) depth 8
+  dig (32, 160) depth 8
+  dig (32, 161) depth 8
+  dig (33, 159) depth 8
+  dig (33, 160) depth 8
+  dig (33, 161) depth 8
+  dig (34, 159) depth 8
+  dig (34, 160) depth 8
+  dig (34, 161) depth 8
+  proof RM_SuspensionProofs.ProofLook(Modern;30,160;35,160)
+  station 67 (bars_bridge_kinds) (30, 159, 6, 3): steel Modern
+  dig (39, 159) depth 8
+  dig (39, 160) depth 8
+  dig (39, 161) depth 8
+  dig (40, 159) depth 8
+  dig (40, 160) depth 8
+  dig (40, 161) depth 8
+  dig (41, 159) depth 8
+  dig (41, 160) depth 8
+  dig (41, 161) depth 8
+  dig (42, 159) depth 8
+  dig (42, 160) depth 8
+  dig (42, 161) depth 8
+  proof RM_SuspensionProofs.ProofLook(Futuristic;38,160;43,160)
+  station 68 (bars_bridge_kinds) (38, 159, 6, 3): steel Futuristic
+CLEAR bridges_ns (49, 161, 34, 29)
+ROW bridges north-south
+  dig (72, 165) depth 8
+  dig (73, 165) depth 8
+  dig (74, 165) depth 8
+  dig (72, 166) depth 8
+  dig (73, 166) depth 8
+  dig (74, 166) depth 8
+  dig (72, 167) depth 8
+  dig (73, 167) depth 8
+  dig (74, 167) depth 8
+  dig (72, 168) depth 8
+  dig (73, 168) depth 8
+  dig (74, 168) depth 8
+  proof RM_SuspensionProofs.ProofBuild(73,164;73,169;rope;god)
+  proof RM_SuspensionProofs.ProofRails(73,166;on)
+  dig (77, 165) depth 8
+  dig (78, 165) depth 8
+  dig (79, 165) depth 8
+  dig (77, 166) depth 8
+  dig (78, 166) depth 8
+  dig (79, 166) depth 8
+  dig (77, 167) depth 8
+  dig (78, 167) depth 8
+  dig (79, 167) depth 8
+  dig (77, 168) depth 8
+  dig (78, 168) depth 8
+  dig (79, 168) depth 8
+  proof RM_SuspensionProofs.ProofBuild(78,164;78,169;timber;god)
+  proof RM_SuspensionProofs.ProofRails(78,166;on)
+  dig (52, 173) depth 8
+  dig (53, 173) depth 8
+  dig (54, 173) depth 8
+  dig (52, 174) depth 8
+  dig (53, 174) depth 8
+  dig (54, 174) depth 8
+  dig (52, 175) depth 8
+  dig (53, 175) depth 8
+  dig (54, 175) depth 8
+  dig (52, 176) depth 8
+  dig (53, 176) depth 8
+  dig (54, 176) depth 8
+  proof RM_SuspensionProofs.ProofBuild(53,172;53,177;steel;god)
+  proof RM_SuspensionProofs.ProofRails(53,174;on)
+  dig (57, 173) depth 8
+  dig (58, 173) depth 8
+  dig (59, 173) depth 8
+  dig (57, 174) depth 8
+  dig (58, 174) depth 8
+  dig (59, 174) depth 8
+  dig (57, 175) depth 8
+  dig (58, 175) depth 8
+  dig (59, 175) depth 8
+  dig (57, 176) depth 8
+  dig (58, 176) depth 8
+  dig (59, 176) depth 8
+  proof RM_SuspensionProofs.ProofBuild(58,172;58,177;heavy;god)
+  proof RM_SuspensionProofs.ProofRails(58,174;on)
+  dig (62, 173) depth 8
+  dig (63, 173) depth 8
+  dig (64, 173) depth 8
+  dig (62, 174) depth 8
+  dig (63, 174) depth 8
+  dig (64, 174) depth 8
+  dig (62, 175) depth 8
+  dig (63, 175) depth 8
+  dig (64, 175) depth 8
+  dig (62, 176) depth 8
+  dig (63, 176) depth 8
+  dig (64, 176) depth 8
+  proof RM_SuspensionProofs.ProofBuild(63,172;63,177;steelgrated;god)
+  dig (67, 173) depth 8
+  dig (68, 173) depth 8
+  dig (69, 173) depth 8
+  dig (67, 174) depth 8
+  dig (68, 174) depth 8
+  dig (69, 174) depth 8
+  dig (67, 175) depth 8
+  dig (68, 175) depth 8
+  dig (69, 175) depth 8
+  dig (67, 176) depth 8
+  dig (68, 176) depth 8
+  dig (69, 176) depth 8
+  proof RM_SuspensionProofs.ProofBuild(68,172;68,177;heavygrated;god)
+  dig (72, 173) depth 8
+  dig (73, 173) depth 8
+  dig (74, 173) depth 8
+  dig (72, 174) depth 8
+  dig (73, 174) depth 8
+  dig (74, 174) depth 8
+  dig (72, 175) depth 8
+  dig (73, 175) depth 8
+  dig (74, 175) depth 8
+  dig (72, 176) depth 8
+  dig (73, 176) depth 8
+  dig (74, 176) depth 8
+  proof RM_SuspensionProofs.ProofJetty(73,172;73,174;steel;god)
+  dig (77, 173) depth 8
+  dig (78, 173) depth 8
+  dig (79, 173) depth 8
+  dig (77, 174) depth 8
+  dig (78, 174) depth 8
+  dig (79, 174) depth 8
+  dig (77, 175) depth 8
+  dig (78, 175) depth 8
+  dig (79, 175) depth 8
+  dig (77, 176) depth 8
+  dig (78, 176) depth 8
+  dig (79, 176) depth 8
+  proof RM_SuspensionProofs.ProofJetty(78,177;78,175;steel;god)
+  dig (52, 181) depth 8
+  dig (53, 181) depth 8
+  dig (54, 181) depth 8
+  dig (52, 182) depth 8
+  dig (53, 182) depth 8
+  dig (54, 182) depth 8
+  dig (52, 183) depth 8
+  dig (53, 183) depth 8
+  dig (54, 183) depth 8
+  dig (52, 184) depth 8
+  dig (53, 184) depth 8
+  dig (54, 184) depth 8
+  proof RM_SuspensionProofs.ProofJetty(53,180;53,182;heavy;god)
+  dig (57, 181) depth 8
+  dig (58, 181) depth 8
+  dig (59, 181) depth 8
+  dig (57, 182) depth 8
+  dig (58, 182) depth 8
+  dig (59, 182) depth 8
+  dig (57, 183) depth 8
+  dig (58, 183) depth 8
+  dig (59, 183) depth 8
+  dig (57, 184) depth 8
+  dig (58, 184) depth 8
+  dig (59, 184) depth 8
+  proof RM_SuspensionProofs.ProofJetty(58,185;58,183;heavy;god)
+  dig (52, 165) depth 8
+  dig (53, 165) depth 8
+  dig (54, 165) depth 8
+  dig (52, 166) depth 8
+  dig (53, 166) depth 8
+  dig (54, 166) depth 8
+  dig (52, 167) depth 8
+  dig (53, 167) depth 8
+  dig (54, 167) depth 8
+  dig (52, 168) depth 8
+  dig (53, 168) depth 8
+  dig (54, 168) depth 8
+  proof RM_SuspensionProofs.ProofLook(Scrapper;53,164;53,169)
+  dig (57, 165) depth 8
+  dig (58, 165) depth 8
+  dig (59, 165) depth 8
+  dig (57, 166) depth 8
+  dig (58, 166) depth 8
+  dig (59, 166) depth 8
+  dig (57, 167) depth 8
+  dig (58, 167) depth 8
+  dig (59, 167) depth 8
+  dig (57, 168) depth 8
+  dig (58, 168) depth 8
+  dig (59, 168) depth 8
+  proof RM_SuspensionProofs.ProofLook(Industrial;58,164;58,169)
+  dig (62, 165) depth 8
+  dig (63, 165) depth 8
+  dig (64, 165) depth 8
+  dig (62, 166) depth 8
+  dig (63, 166) depth 8
+  dig (64, 166) depth 8
+  dig (62, 167) depth 8
+  dig (63, 167) depth 8
+  dig (64, 167) depth 8
+  dig (62, 168) depth 8
+  dig (63, 168) depth 8
+  dig (64, 168) depth 8
+  proof RM_SuspensionProofs.ProofLook(Modern;63,164;63,169)
+  dig (67, 165) depth 8
+  dig (68, 165) depth 8
+  dig (69, 165) depth 8
+  dig (67, 166) depth 8
+  dig (68, 166) depth 8
+  dig (69, 166) depth 8
+  dig (67, 167) depth 8
+  dig (68, 167) depth 8
+  dig (69, 167) depth 8
+  dig (67, 168) depth 8
+  dig (68, 168) depth 8
+  dig (69, 168) depth 8
+  proof RM_SuspensionProofs.ProofLook(Futuristic;68,164;68,169)
+  station 69 (bridges_ns) (52, 164, 3, 6): N-S Scrapper
+  station 70 (bridges_ns) (57, 164, 3, 6): N-S Industrial
+  station 71 (bridges_ns) (62, 164, 3, 6): N-S Modern
+  station 72 (bridges_ns) (67, 164, 3, 6): N-S Futuristic
+  station 73 (bridges_ns) (72, 164, 3, 6): N-S rope
+  station 74 (bridges_ns) (77, 164, 3, 6): N-S timber
+  station 75 (bridges_ns) (52, 172, 3, 6): N-S steel
+  station 76 (bridges_ns) (57, 172, 3, 6): N-S heavy
+  station 77 (bridges_ns) (62, 172, 3, 6): N-S steel grate
+  station 78 (bridges_ns) (67, 172, 3, 6): N-S heavy grate
+  station 79 (bridges_ns) (72, 172, 3, 6): steel jetty N
+  station 80 (bridges_ns) (77, 172, 3, 6): steel jetty S
+  station 81 (bridges_ns) (52, 180, 3, 6): heavy jetty N
+  station 82 (bridges_ns) (57, 180, 3, 6): heavy jetty S
+CLEAR bridge_walk (82, 137, 14, 16)
+ROW walk under a bridge: steel bridge east-west over a 4 m pit 4 x 9
+  proof RM_NorthstarProofs.ProofStageBasin(87;140;4;9;8;0;none)
+  proof RM_SuspensionProofs.ProofBuild(86,144;91,144;steel;god)
+  colonist at (88, 141) (in the pit, south of the deck)
+  colonist at (85, 144) (west of the bridge)
+  station 83 (bridge_walk) (85, 140, 8, 9): walk under and over a bridge
+CLEAR fire (188, 188, 48, 49)
+ROW fire: 1 m of tar in a 2 m pit 4 x 9 under a steel bridge; the colonist lights it
+  proof RM_NorthstarProofs.ProofStageBasin(210;208;4;9;4;0;none)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(210,208,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(210,209,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(210,210,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(210,211,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(210,212,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(210,213,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(210,214,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(210,215,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(210,216,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(211,208,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(211,209,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(211,210,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(211,211,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(211,212,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(211,213,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(211,214,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(211,215,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(211,216,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(212,208,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(212,209,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(212,210,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(212,211,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(212,212,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(212,213,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(212,214,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(212,215,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(212,216,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(213,208,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(213,209,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(213,210,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(213,211,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(213,212,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(213,213,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(213,214,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(213,215,1,RM_Fluid_Tar)
+  proof RM_FluidIdentityProof.ProofFillWithFluid(213,216,1,RM_Fluid_Tar)
+  proof RM_SuspensionProofs.ProofBuild(209,213;214,213;steel;god)
+  colonist at (208, 206) (ready to toss a flame)
+  station 84 (fire) (205, 205, 14, 14): light tar under a steel bridge
+CLEAR ladder_weight (73, 89, 15, 12)
+ROW ladder weight: a ladder, an armored and a loaded colonist beside it, one in plain clothes in the pit; a steel ladder
+  dig (76, 92) depth 4
+  dig (76, 93) depth 4
+  dig (76, 94) depth 4
+  dig (77, 92) depth 4
+  dig (77, 93) depth 4
+  dig (77, 94) depth 4
+  dig (78, 92) depth 4
+  dig (78, 93) depth 4
+  dig (78, 94) depth 4
+  place RM_LadderPortable at (77, 94) rot=0(North)
+  dig (82, 92) depth 6
+  dig (82, 93) depth 6
+  dig (82, 94) depth 6
+  dig (83, 92) depth 6
+  dig (83, 93) depth 6
+  dig (83, 94) depth 6
+  dig (84, 92) depth 6
+  dig (84, 93) depth 6
+  dig (84, 94) depth 6
+  place RM_LadderSteel at (83, 94) rot=0(North)
+  Colonist at (76, 92) (plain clothes and a flak vest, on the pit floor) wearing Apparel_BasicShirt, Apparel_Pants, Apparel_FlakVest holding Gun_ChargeRifle
+  Human21672 weighs 69.35 kg (its Mass stat: body, gear and inventory); carrying capacity 71
+  Colonist at (78, 96) (full flak armor and a helmet, on the ground) wearing Apparel_BasicShirt, Apparel_FlakPants, Apparel_FlakJacket, Apparel_SimpleHelmet holding Gun_ChargeRifle
+  Human21681 weighs 77.85 kg (its Mass stat: body, gear and inventory); carrying capacity 74
+  Colonist at (76, 96) (armor and two chunks in the pack, on the ground) wearing Apparel_BasicShirt, Apparel_FlakPants, Apparel_FlakJacket, Apparel_SimpleHelmet holding Gun_ChargeRifle carrying 1 ChunkGranite, 1 ChunkGranite with an ArchotechArm
+  Human21689 weighs 124.25 kg (its Mass stat: body, gear and inventory); carrying capacity 92
+  Colonist at (83, 96) (armor and two chunks in the pack, at the steel ladder) wearing Apparel_BasicShirt, Apparel_FlakPants, Apparel_FlakJacket, Apparel_SimpleHelmet holding Gun_ChargeRifle carrying 1 ChunkGranite, 1 ChunkGranite with an ArchotechArm
+  Human21699 weighs 124.25 kg (its Mass stat: body, gear and inventory); carrying capacity 94
+  station 85 (ladder_weight) (76, 92, 9, 5): ladder vs weight
+  colonist at (40, 37) (east half, on the 4 m floor)
+  colonist at (45, 43) (east half, on the 6 m floor)
+  colonist at (143, 19) (swims: 2 m of water)
+  colonist at (143, 25) (swims in 1 m water in a 4 m hole)
+  colonist at (62, 64) (swims the moat)
+LOOK LABELS: last look design/concepts/FlowWorks/look_cells/FLOWWORKS_WALK_VISIT14_20261129.json; 0 new, 85 changed, 0 removed
+SAVE FLOWWORKS_WALK_V020_VISIT1_20261207 -> C:\Users\Mandrake\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Saves\FLOWWORKS_WALK_V020_VISIT1_20261207.rws
+LOOK CELLS -> \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_ONE_RUN_TWO.det\design\concepts\FlowWorks\look_cells\FLOWWORKS_WALK_V020_VISIT1_20261207.json
+NOTE: 0.2 m strip (92, 19) readout {'kind': 'water', 'hole_m': 0.5, 'water_m': 0.2, 'litres': 400, 'dl': 4000, 'text': 'Hole 0.5 m � Water 0.20 m (400 L)'}
+NOTE: 0.2 m strip (93, 19) readout {'kind': 'water', 'hole_m': 0.5, 'water_m': 0.2, 'litres': 400, 'dl': 4000, 'text': 'Hole 0.5 m � Water 0.20 m (400 L)'}
+NOTE: 0.2 m strip (94, 19) readout {'kind': 'water', 'hole_m': 0.5, 'water_m': 0.2, 'litres': 400, 'dl': 4000, 'text': 'Hole 0.5 m � Water 0.20 m (400 L)'}
+NOTE: 0.2 m strip (95, 19) readout {'kind': 'water', 'hole_m': 0.5, 'water_m': 0.2, 'litres': 400, 'dl': 4000, 'text': 'Hole 0.5 m � Water 0.20 m (400 L)'}
+NOTE: 0.2 m strip (96, 19) readout {'kind': 'water', 'hole_m': 0.5, 'water_m': 0.2, 'litres': 400, 'dl': 4000, 'text': 'Hole 0.5 m � Water 0.20 m (400 L)'}
+NOTE: trench cover waist-deep: TRENCH trench=0.441 vanilla=0.000 combined=0.441 hit=0.110 hitNoTrench=0.196 cage=False target=38,101 shooter=46,101 size=1.000
+NOTE: trench cover chest-deep: TRENCH trench=0.662 vanilla=0.000 combined=0.662 hit=0.111 hitNoTrench=0.328 cage=False target=50,101 shooter=58,101 size=1.000
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_01_very_large_pit_many_shapes_part_1.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_01_very_large_pit_many_shapes_part_2.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_02_dry_0_5_m_hole.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_03_dry_1_m_hole.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_04_dry_1_5_m_hole.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_05_dry_2_m_hole.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_06_dry_4_m_hole.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_07_dry_8_m_hole.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_08_dig_a_hole_yourself.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_09_0_2_m_of_water.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_10_0_5_m_of_water.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_11_1_m_of_water.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_12_1_5_m_of_water.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_13_2_m_of_water.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_14_5_m_of_water.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_15_dry_1_m_hole.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_16_1_m_in_1_m_hole.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_17_1_m_in_2_m_hole.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_18_wades_in_1_m.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_19_0_5_m_in_4_m.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_20_1_m_in_4_m_hole.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_21_swims_in_2_m.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_22_six_liquids_side_by_side.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_23_geyser_hot_tub.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_24_water_runs_from_a_pond.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_25_crossing_slime_and_water.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_26_sluice_shut_e_w.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_27_sluice_shut_n_s.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_28_sluice_open.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_29_grate_gate_e_w.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_30_grate_gate_n_s.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_31_the_moat.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_32_lowered_north.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_33_lowered_east.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_34_lowered_south.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_35_lowered_west.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_36_spikes_dry.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_37_spikes_in_water.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_38_ladder_2_m_pit.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_39_ladder_4_m_pit.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_40_climbing_gear.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_41_no_gear.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_42_covered_pit.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_43_under_scrap_lid.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_44_under_plank_lid.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_45_under_frame_lid.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_46_waist_deep_in_a_trench.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_47_chest_deep_in_a_trench.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_48_rope_railings_on.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_49_rope_railings_off.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_50_timber_railings_on.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_51_timber_railings_off.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_52_steel_railings_on.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_53_steel_railings_off.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_54_heavy_railings_on.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_55_heavy_railings_off.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_56_steel_grated_bridge.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_57_heavy_grated_bridge.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_58_steel_jetty_east.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_59_heavy_jetty_east.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_60_steel_scrapper.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_61_steel_industrial.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_62_steel_modern.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_63_steel_futuristic.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_64_n_s_scrapper.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_65_n_s_industrial.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_66_n_s_modern.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_67_n_s_futuristic.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_68_n_s_rope.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_69_n_s_timber.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_70_n_s_steel.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_71_n_s_heavy.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_72_n_s_steel_grate.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_73_n_s_heavy_grate.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_74_steel_jetty_n.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_75_steel_jetty_s.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_76_heavy_jetty_n.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_77_heavy_jetty_s.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_78_walk_under_and_over_a_bridge.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_79_sprinkler_futuristic.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_80_sprinkler_industrial.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_81_sprinkler_modern.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_82_sprinkler_scrapper.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_83_a_hose_beside_a_pipe.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_84_light_tar_under_a_steel_bridge.png
+SHOT: D:/ClaudeWork/rimmandrake/scratch/flowworks_live/walk_v020_visit1\station_85_ladder_vs_weight.png
+WALK MAP FLOWWORKS_WALK_V020_VISIT1_20261207: 85 stations, 7 notes, 0 that say a thing was not done
+[bridge split] 250.3 s wall: load 0.3 / ticks 8.7 / reads 12.8 / other 17.8 / outside calls 210.7 s
+[bridge split] WARN 808 calls of jawa/flowworks_excavation_drive (6.0 s): batch them
+[bridge split] WARN 469 calls of jawa/static_call (3.4 s): batch them
+[bridge split] WARN 454 calls of jawa/list_things (7.3 s): batch them
+[bridge split] WARN 123 calls of jawa/build_batch (1.0 s): batch them
+[bridge split] WARN 96 calls of jawa/mod_settings_fields (0.8 s): batch them
+[bridge split] WARN 88 calls of jawa/clear_ui (0.9 s): batch them
+[bridge split] WARN 87 calls of rimworld/jump_camera_to_cell (0.6 s): batch them
+[bridge split] WARN 87 calls of rimworld/set_camera_zoom (0.6 s): batch them
+[bridge split] WARN 87 calls of rimworld/get_camera_state (1.6 s): batch them
+[bridge split] WARN 86 calls of jawa/take_screenshot (0.6 s): batch them
+[bridge split] WARN 82 calls of jawa/get_defs (1.1 s): batch them
+[bridge split] WARN 72 calls of jawa/get_roof_batch (1.1 s): batch them
+[bridge split] WARN 58 calls of jawa/destroy_batch (0.7 s): batch them
+save_guard: 518 keepers hashed and backed up in /mnt/d/ClaudeWork/rimmandrake/scratch/save_keepers
+save_guard: command exit 0; changed files: FLOWWORKS_WALK_V020_VISIT1_20261207.rws
+save_guard: VERIFIED - no keeper changed, FLOWWORKS_WALK_V020_VISIT1_20261207.rws is new and well-formed

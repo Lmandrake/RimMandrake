@@ -55,10 +55,6 @@ CODE_WORD = re.compile(r"\bRM_|\bjawa/|\bProof[A-Z]|\b[a-z]+_[a-z_]+\b|\bdefName
 
 # ------------------------------------------------------------------ the stage: stations carry a principle and a DO line
 class WalkStage(R.Stage):
-    def __init__(self, w, dry):
-        super(WalkStage, self).__init__(w, dry)
-        self.redo = []          # (kind, cell[, look]): a UI press that missed in its row, pressed again by redo_missed()
-
     def station(self, row, rect, text, lane=0, short=None, shows=None, do=""):
         n = len(self.stations) + 1
         self.stations.append(dict(n=n, row=row, lane=lane, rect=tuple(rect), text=text, short=short or text, shows=shows,
@@ -247,7 +243,6 @@ def row_gates(s, o):
                     got = str(m.gate_open(s.w, mid))
                     if "open=True" not in got:
                         s.notes.append("open sluice at %s NOT read open: %s" % (mid, got[:600]))
-                        s.redo.append(("sluice", mid))
                 except Exception as ex:  # noqa: BLE001
                     s.notes.append("hold-open of the sluice at %s FAILED: %s" % (mid, ex))
             s.fill_m(cells[-1], 1.0)
@@ -874,36 +869,22 @@ def geyser_problems(stations, geysers):
     return out
 
 
-def redo_missed(s, w):
-    """Press once more, after every row, each UI step that missed in its row (the open sluice's lift, a sprinkler net's pipe
-    look), so the save shows the station as signed. Visit 1 of 0.2.0 (ArchBig 2026-12-07): both missed in the whole staging
-    and landed every time when run alone; five causes were tested and refuted (camera, an open menu, the hidden HUD, god mode
-    off, an asynchronous click), so the miss and what the click saw stay in the log (MISSED IN ROW). A press that lands now
-    replaces its NOT note; one that misses again keeps it, and the walk exits 1."""
-    if not s.redo:
-        return
-    import water_scenes_walk as m
-    import objects_sheet as O
-    for item in list(s.redo):
-        kind, cell = item[0], item[1]
-        if kind == "sluice":
-            head = "open sluice at %s NOT read open" % (cell,)
-            got = str(m.gate_open(w, cell))
-            ok, now = "open=True" in got, got.split(" (sluice lifted")[0][:200]
-        else:
-            head = next((n for n in s.notes if n.startswith("pipe look for net") and ("asked %s," % item[2]) in n),
-                        "pipe look for net")
-            got = O.choose_look(w, cell, item[2], run=True)
-            ok, now = got == item[2], "reads %s%s" % (got, "" if got else " (%s)" % "; ".join(O.LOOK_WHY))
-        for i, n in enumerate(s.notes):
-            if n.startswith(head):
-                s.say("MISSED IN ROW: %s" % n)
-                if ok:
-                    s.notes[i] = "%s %s at %s: missed in its row (log: MISSED IN ROW), set after the rows: %s" % (
-                        kind, item[2] if kind == "look" else "lift", cell, now)
-                else:
-                    s.notes[i] = n + " | pressed again after the rows, still wrong: " + now
-                break
+def settle_load(s, w):
+    """Answer the windows a loaded save opens before any staging. A save made before a mod's factions existed (the calm site:
+    11 mods, staged on the 22-mod flowworks_list) opens VEF's Dialog_NewFactionSpawning, one per missing faction, the next as
+    the last is answered, and while one is open no map click selects anything: visit 1 of 0.2.0 (ArchBig 2026-12-07) staged
+    three walk saves whose open sluice and four pipe looks never took ("selected []"), and one clear_ui closes only the first.
+    quiet_site's modal broker gives each its one approved answer ("Do nothing": the site's world stays as it is)."""
+    md = os.path.join(HERE, "..", "..", "Utils", "modcheck")
+    if md not in sys.path:
+        sys.path.append(md)
+    import quiet_site
+    qs = quiet_site.QuietSite(w, controls=["modal_broker"])
+    got = qs.modals() or {}
+    for p in qs.problems:
+        s.notes.append("load window NOT answered: %s" % p)
+    s.say("  load windows answered: %d (%s)" % (len(got.get("handled") or []), ", ".join(sorted({
+        str(h.get("type", "")).rsplit(".", 1)[-1] for h in got.get("handled") or []})) or "none"))
 
 
 def park_colonists(s, w):
@@ -1026,6 +1007,7 @@ def main(argv=None):
         if not lc.ok:
             print("COULD NOT LOOK: the save %s did not load: %s" % (a.load, lc.reason))
             return 5
+        settle_load(s, w)
         w.call("jawa/clear_ui", all=True)
     if a.fresh_map and not a.mock:
         w.call("rimworld/go_to_main_menu")
@@ -1035,6 +1017,7 @@ def main(argv=None):
         if not lc.ok:
             print("COULD NOT LOOK: no fresh map: %s" % lc.reason)
             return 5
+        settle_load(s, w)
         w.call("jawa/clear_ui", all=True)
     msize = C.map_size(w)
     if tuple(msize) != MAP and not a.mock:
@@ -1073,7 +1056,6 @@ def main(argv=None):
         w.clear_site(rects[row])
         stage_row(s, row, o, fn)
     if not a.shots_only:
-        redo_missed(s, w)
         s.place_swimmers()          # R.Stage.swimmer defers them (the joint row's): after every tick of the staging
         renumber(s.stations, d.stations)
         if [st["n"] for st in s.stations] != [st["n"] for st in d.stations]:

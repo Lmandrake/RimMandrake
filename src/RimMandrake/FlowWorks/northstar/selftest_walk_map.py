@@ -117,33 +117,38 @@ for _want in ("swims the moat", "east half, on the 4 m floor", "east half, on th
           _want in _deferred, sorted(_deferred))
 check("the dry west half's colonists still stand from the start", not any(l.startswith("west half") for l in _deferred),
       sorted(_deferred))
-# redo_missed: a UI press that missed in its row is pressed once more after the rows; landed, its NOT note goes; missed
-# again, the note stays and the walk exits 1 (visit 1 of 0.2.0: the open sluice and four pipe looks missed in the staging).
-import objects_sheet as _O  # noqa: E402
-import water_scenes_walk as _M  # noqa: E402
+# settle_load: a save made before a mod's factions existed (the calm site, 11 mods, on the 22-mod list) opens VEF's
+# Dialog_NewFactionSpawning, one per missing faction, and while one is open no map click selects anything: visit 1 of 0.2.0
+# (ArchBig 2026-12-07) staged three walk saves whose open sluice and four pipe looks never took. Each is answered "Do nothing".
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "..", "Utils", "modcheck"))
+import quiet_site as _QS  # noqa: E402
 
 
-def _redo(gate_state, look_got):
+def _settle(problems, handled):
+    seen, real = [], _QS.QuietSite
+
+    class _Fake(object):
+        def __init__(self, session, controls=None, **kw):
+            seen.append(tuple(controls or ()))
+            self.problems = list(problems)
+
+        def modals(self):
+            return {"handled": handled, "unknown": []}
+    _QS.QuietSite = _Fake
     st = W.WalkStage(None, True)
-    st.notes = ["open sluice at (30, 60) NOT read open: DOOR RM_Sluice open=False (sluice lifted: [NOT PRESSED])",
-                "pipe look for net 0: asked Futuristic, game reads None ()", "a note about something else"]
-    st.redo = [("sluice", (30, 60)), ("look", (102, 142), "Futuristic")]
-    g0, c0 = _M.gate_open, _O.choose_look
-    _M.gate_open = lambda w, c: "DOOR RM_Sluice open=%s seals=False (sluice lifted: Gate toggle ordered lifted [pressed])" % gate_state
-    _O.choose_look = lambda w, c, look, run=False: look_got
     try:
         with contextlib.redirect_stdout(io.StringIO()):
-            W.redo_missed(st, None)
+            W.settle_load(st, None)
     finally:
-        _M.gate_open, _O.choose_look = g0, c0
-    return st.notes
+        _QS.QuietSite = real
+    return seen, st.notes
 
 
-_ok = _redo("True", "Futuristic")
-check("a missed press that lands after the rows leaves no NOT note", not any("NOT " in n for n in _ok) and len(_ok) == 3, _ok)
-_bad = _redo("False", None)
-check("can-fail: a press that misses again keeps its NOT note", sum("NOT " in n or "game reads None" in n for n in _bad) == 2
-      and all("still wrong" in n for n in _bad[:2]), _bad)
+_seen, _notes = _settle([], [{"type": "VEF.Factions.Dialog_NewFactionSpawning", "handler": "click Do nothing"}] * 3)
+check("a loaded site's faction dialogs are answered through the modal broker", _seen == [("modal_broker",)] and not _notes,
+      (_seen, _notes))
+_seen, _notes = _settle(["modal VEF.Factions.Dialog_NewFactionSpawning (window 7) still open after its handler ran"], [])
+check("can-fail: a load window left open is a NOT note (the walk exits 1)", any("NOT " in n for n in _notes), _notes)
 md = W.stations_md(d.stations, "X.rws")
 check("stations.md lists every station", all("| %d | " % st["n"] in md for st in d.stations))
 

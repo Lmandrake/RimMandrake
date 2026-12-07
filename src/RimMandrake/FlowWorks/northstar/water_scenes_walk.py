@@ -1061,8 +1061,8 @@ def _sluice_lift(w, cell):
         r = (w.call("rimworld/execute_gizmo", gizmoId=g.get("gizmoId") or g.get("id")) or {}) if g is not None else {}
         out.append(bool(g is not None and r.get("success")))
         if not out[-1]:
-            # Visit 1 of 0.2.0 (ArchBig 2026-12-07): both presses missed in the whole walk staging and landed every time alone
-            # (camera, open menu, hidden HUD, god mode off and an async click all tested and refuted). Say what was there.
+            # Say what the click selected: in visit 1 of 0.2.0 (ArchBig 2026-12-07) it was nothing, because a load window
+            # (VEF's Dialog_NewFactionSpawning) stayed open over the map (walk_map.settle_load answers those now).
             sel = [o.get("label") for o in ((ck.get("selectionAfter") or {}).get("selectedObjects") or [])]
             LIFT_SEEN.append("selected %s, gizmos %s, execute %s" % (sel, [q.get("label") for q in gz][:8],
                                                                      str(r.get("message") or r.get("success"))[:80]))
