@@ -1028,7 +1028,7 @@ def conductor_decides(text, env=None):
         ok, why = conductor_acts.conductor_window(env)
     except Exception as e:  # noqa: BLE001 - could not look: never the window
         return False, "the Conductor window check could not look (%s: %s)" % (type(e).__name__, e)
-    return (True, "the Conductor window decided: %s" % str(text).strip()[:200]) if ok else (
+    return (True, "the Conductor window decided: %s" % str(text).strip()) if ok else (
         False, "refused, not the Conductor window (%s)" % why)
 
 
