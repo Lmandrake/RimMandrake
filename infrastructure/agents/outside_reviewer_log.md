@@ -4122,3 +4122,12 @@ Outcome: CLEAN
 - what: Reason 3 (wrong test wiring) in `src/RimMandrake/rimflow/selftest_gemini_worker.py`. On main, `boundary_check.py` failed 46/48 and `code_review_status.py check src/RimMandrake/rimflow/gemini_worker.py` read DIRTY. Two promises on `work-desktop-gemini-worker/boundary.md` lacked wrappers in `selftest_gemini_worker.py`: `a_slot_whose_sync_fails_retries_and_a_sync_end_is_no_stalled_session` and `publish_probe_hang_guard_is_ten_times_the_longest_seen_start`. Wired both delegating tests in `80b2aacd8b50`. Verified `boundary_check.py` passes 48/48 and whole-tree, `selftest_gemini_worker.py` passes 55/55, and `gemini_worker.py` reads CLEAN. Also verified `mod-build-provider/boundary.md` (11/11, `selftest_mod_build_provider.py` PASS), `failure_counter_list.json` (86 counters OK), and `selftest_mod_live_cap_claude_only.py` (PASS, 5 inputs valid). Flagged `selftest_gemini_worker.py` and marked all four unread files clean at `80b2aacd8b5`. `gemini_scan_census.py` reads `RESULT: 3 left of 2247 matched`.
 - landed: main 80b2aacd8b50 (test fix) + this log, clean records, and flag
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE filing-gate selftest, boundary, and set_down_judge calibration (3 files)   Mon Dec  7 09:35:38 PST 2026
+- files: src/RimMandrake/rimflow/selftest_filing_gate.py, design/specs/2026-11-24-filing-gate/boundary.md, infrastructure/state/judge_calibration/set_down_judge.json
+- result: CLEAN
+- what: Read all three files whole against `set_down_calibration.py` and `set_down_cases.json`. `boundary_check.py` covers 46 of 46 promises. `selftest_filing_gate.py`, `selftest_calibration_rows_current.py`, and `selftest_refusal_contract.py` all passed. `code_review_status.py check src/RimMandrake/rimflow/set_down_calibration.py` reads CLEAN. `refusal_contract.py calibrate --no-run` reads `CALIBRATED` for `set_down_judge` (2 of 26 disagreed, within tolerate 3). Marked all three files clean at `bd0107a4c88`. `gemini_scan_census.py` reads `RESULT: 0 left of 2247 matched`.
+- landed: main (with this log entry and clean records)
+- machine: nothing
