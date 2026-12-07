@@ -8,7 +8,7 @@ description: Run a mod's north-star suites live without the harness eating the s
 A north-star suite proves the lines of the `## north star` section of a mod against the running game. The suite is
 `src/Rim*/<Mod>/validation.py`. `src/RimMandrake/Utils/modcheck/runner.py` runs the suite. The usual trouble of a live
 pass is not the mod. In the live pass of 2026-10-01, a clean run of all suites took **8% of 210 minutes**. The rest went
-to harness defects, a dirty world and a tick rate that collapsed (§6). The owner's answer, 2026-10-01:
+to harness defects, a dirty world and a tick rate that collapsed (§6). The user's answer, 2026-10-01:
 
 > *"We need to establish testing worlds and make them as static and boring as possible. We're being
 > eaten alive by random events, naming dialogs, the lot. Every time we encounter these things, let's
@@ -18,7 +18,7 @@ Two rules follow. An interference is anything that is not the test and disturbs 
 
 - **Every interference you meet is fixed in the tooling, with a selftest, the first time.** Never click past an
   interference for one run.
-- **Every threat that appears during a test is logged and gets a test-environment item** (owner, 2026-10-13, by card).
+- **Every threat that appears during a test is logged and gets a test-environment item** (the user, 2026-10-13, by card).
   The job of the item is to stop that threat next time.
 
 For related work, read the neighbour skill:
@@ -79,7 +79,7 @@ The code already handles these traps. Do not find them again:
 - When no unsettled candidate is left, `setup()` uses the current map again, if that map is on a candidate tile. `setup()` then keeps
   the oldest three colonists, destroys the other player pawns and calls `reset`.
 
-**Saved — `saved_base.py` + `live_queue/bland_base.py`.** The owner's target: *"name the colony once and SAVE; load the
+**Saved — `saved_base.py` + `live_queue/bland_base.py`.** The user's target: *"name the colony once and SAVE; load the
 save per suite"*.
 
 - `bland_base` builds the world once. Then `bland_base` calls `induce_and_finish_naming`, so no naming dialog can come
@@ -121,11 +121,11 @@ a chain. Python enforces the envelope. No code asks a model when to stop.
 - Then the policy applies. `abort` raises `SurpriseAbort`. The component is **UNMEASURED with the evidence named — never
   FAIL against the mod**. `record` is for diagnostics only. The visitor rule below is the exception to the abort.
 - **When the world cannot be made bland, every component of the chain is recorded UNMEASURED.**
-- **Visitor rule** (owner card 2026-10-10). The visitor detectors are `contract.VISITOR_DETECTORS`.
+- **Visitor rule** (the user's card 2026-10-10). The visitor detectors are `contract.VISITOR_DETECTORS`.
   - No evidence that a visitor disrupted a colonist or a subject: the visitor is recorded, then removed by id. The run
     stays clean.
   - Evidence of disruption: the chain aborts.
-- **Disturbance verdicts** (owner card 2026-10-13): *"if telemetry detected an anomaly that was corrected
+- **Disturbance verdicts** (the user's card 2026-10-13): *"if telemetry detected an anomaly that was corrected
   and there is no evidence of damage to the test, it can PASS still. If there's any sign of damage to the
   test itself … test is restarted."* Damage to the test is a restart, never a FAIL.
   - Class the spoiled run. The class is ENVIRONMENT FAULT only when the record shows that something outside the tested behaviour
@@ -237,7 +237,7 @@ around it.
 |---|---|---|
 | `modal_open` aborts every chain after a colony is founded | `Dialog_NamePlayerFactionAndSettlement` / `Dialog_NamePlayerSettlement` force a pause. They come back every ~1000 ticks until the colony is named. Closing one never sticks | `jawa/name_colony` at setup (`bland_world.close_naming_dialogs`, `saved_base.induce_and_finish_naming`); `modal_open` ignores `Dialog_NamePlayer*` |
 | a suite and every later one die on `unexpected response id` | a heavy step outlives the client timeout. Its late reply lands on the same socket | `rimbridge_client.py` drops the late replies of timed-out requests. ⚠️ Still: **no side-connection probes while a runner drives**. One driver means one connection |
-| UNMEASURED "could not bring RimWorld forward" | the owner's browser was in front; `AttachThreadInput` was refused | Turn on Options > Run in background. `game_focus.preflight` checks that preference. `game_focus.focus_game` refuses to take the focus unless `RM_FOCUS_OPT_IN` is set. With the opt-in, it has an Alt-tap + AppActivate fallback. Never fullscreen the game or take the focus |
+| UNMEASURED "could not bring RimWorld forward" | the user's browser was in front; `AttachThreadInput` was refused | Turn on Options > Run in background. `game_focus.preflight` checks that preference. `game_focus.focus_game` refuses to take the focus unless `RM_FOCUS_OPT_IN` is set. With the opt-in, it has an Alt-tap + AppActivate fallback. Never fullscreen the game or take the focus |
 | tick rate collapses 416 → 50 ticks/s | each `setup()` generated a new map and kept the old ones (the focus is also suspect) | one map: load the saved base, or relaunch (36–38 s) between full runs. Compare TPS only between equal map counts (`src/RimMandrake/Utils/sim/csuite_tps.py --compare` refuses unlike scenes) |
 | `colonist_injured_unexpectedly` Malnutrition on long chains | a bland map has no food | Watch calls `feed_colonists` each chunk (summary `fed`). Support colonists may be protected only in tests that are not about health, needs, damage or death |
 | a leftover bite, corpse or dead colonist poisons the next job | residue of the previous hazard job | `reset()` reads back; `restore_colonists` retries by def |
@@ -303,16 +303,16 @@ say that a fix is done.
   hash covers the whole `## north star` section. So a trim of stale status prose also returns it to DRAFT. The example
   is in `references/history.md`.
 - A reworded line counts as a loosening for the delegated route (`modcheck validate --delegated` refuses it). Such a line
-  needs a re-validation on the owner's words, his card, or the Conductor's `--per-ruling`.
+  needs a re-validation on the user's words, the user's card, or the Conductor's `--per-ruling`.
 - To measure, use `northstar.validated_baseline` + `northstar.loosenings`.
 
 ## A new north-star bar stays DRAFT
 
-A new north-star bar stays DRAFT until `modcheck/cli.py validate` records a validation. For `--owner-said` and `--by-card`, he must hear or
+A new north-star bar stays DRAFT until `modcheck/cli.py validate` records a validation. For `--owner-said` and `--by-card`, the user must hear or
 read the lines first. `validate` with no flag prints the lines and writes nothing. One of these routes records it:
 
-- `--owner-said`: his words.
-- `--by-card`: a decision that he took by card.
+- `--owner-said`: the user's words.
+- `--by-card`: a decision that the user took by card.
 - `--per-ruling` with `--why`: the Conductor's act.
 - `--delegated --judge-verdict <json>`: an agent's route, for new bars only. The tool refuses it when the section loosens
   its last validated version (`design/RimMandrake/delegation_policy.md` §1). The verdict file must be under

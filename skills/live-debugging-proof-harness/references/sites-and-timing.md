@@ -134,7 +134,7 @@ An install precheck that judged a taut route with no nozzle lead-out
 colonist carried the hose out to nothing. An offline selftest that modelled the reel
 as 1×1 with no outlet stayed green while 7 live rows went red. Where the real
 operation's trial run is cheap, gate on that trial run. When a ruling changes the real
-geometry, re-check every live scene built before it. For example, the owner refused a
+geometry, re-check every live scene built before it. For example, the user refused a
 straight lead-out on 2026-10-06 rather than lay it without one. See
 `deciding-and-superseding`, "A stale belief hides…".
 - **RimWorld 1.6 `PathFinder.FindPathNow(start, target, pawn)` passes NO path-grid customizer.** FlowWorks' swim and pit offset grids ride only the pather's own request (`RM_Patch_PathFollower_PitRoute` on `GenerateNewPathRequest`). A proof that compares `CanReach` with A* must call the TraverseParms overload with `RM_SwimPathing.Combine(pit, swim)`, or it reads a non-swimmer crossing deep water as found.
@@ -164,7 +164,7 @@ or changes what a save holds. They prove that a player's existing save survives.
    of these: the load completes (17–28 s), no "Cleaning up invalid job state", no
    unresolved class, and the colonist is **still on the job 60 ticks after load**
    (the old driver class aliased onto the new mod).
-6. **Keep the fixtures** in Saves until the owner says delete. They are the regression
+6. **Keep the fixtures** in Saves until the user says delete. They are the regression
    test for the next port.
 - **A save made on a smaller mod list does not load clean on a superset.** `<compressedThingMapDeflate>` holds list-bound ThingDef shortHashes: on the full list one fixture lost 1704 chunks (a mod removing `saveCompressible` makes a missing stackCount read 0) and 34 uranium cells (a hash taken by another def). Expand a fixture with `src/RimMandrake/Utils/modcheck/save_uncompress.py`; a compressible new occupant of a hash would spawn the wrong thing with no log line.
 - **Split a save/load divergence by saving once and continuing three times: live (A), after one load (B), after a second load (C).** B==C with A!=B proves the live run holds state the save drops (or the load re-derives differently); B!=C proves post-load nondeterminism. A row that judges 'kept while frozen' from map-wide ledger deltas is contaminated by other rows' water; scope it to the rect.

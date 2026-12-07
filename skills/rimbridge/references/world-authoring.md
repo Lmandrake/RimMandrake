@@ -45,7 +45,7 @@ so a mismatch names the field rather than a count.
 
 ## `world_lint` — judge against vanilla, not against zero
 
-The owner's sanity pass, run in-engine. **Calibrate before trusting a clean sheet.** Vanilla
+The user's sanity pass, run in-engine. **Calibrate before trusting a clean sheet.** Vanilla
 baseline on an untouched world:
 
 | check | vanilla |
@@ -59,7 +59,7 @@ baseline on an untouched world:
 🔑 That last row is the useful one: **vanilla rivers all reach the sea**, so an orphaned
 trunk on a hand-made planet is anomalous against the engine's own generator.
 
-🔑 The river rule is **conditional** by the owner's ruling — only HIGH-accumulation trunks
+🔑 The river rule is **conditional** by the user's ruling — only HIGH-accumulation trunks
 must reach a sea; low-accumulation rivers may die in playas and salt pans. `world_lint`
 floods river components and judges each by its largest def.
 

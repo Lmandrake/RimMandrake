@@ -26,10 +26,10 @@ resolution. Then return exactly this JSON object (no prose, no code fence):
 - If you answer a checklist item `fail`, also write a finding. Its `code` is the reason code that the item names after
   "fails as".
 - `overall` has one of three values:
-  - `good` = the owner would keep the picture, perhaps with a polish note (size, more variants, a little more realism).
-  - `really_bad` = the owner would redo the picture. Reasons: wrong surface on a facing, wrong animal, defining feature
+  - `good` = the user would keep the picture, perhaps with a polish note (size, more variants, a little more realism).
+  - `really_bad` = the user would redo the picture. Reasons: wrong surface on a facing, wrong animal, defining feature
     missing, reads as an Earth animal, baked backdrop, donor (art borrowed from another mod or from vanilla).
   - `weak` = you cannot tell which.
 - Polish wishes are findings with a polish code, or go in `proposals`. Polish wishes do not stop `good`.
-- `confidence` is the chance that the owner, looking at the picture, would name the same problem. `confidence` does not
+- `confidence` is the chance that the user, looking at the picture, would name the same problem. `confidence` does not
   say how bad the problem is.

@@ -52,10 +52,10 @@ example:
 
 - a testq lane (proofs that run with no LLM);
 - a Test Pilot;
-- an owner live look;
+- the user live look;
 - an Opus evaluation (L3 is level 3 of the validation ladder, `infrastructure/VALIDATION_LADDER.md`).
 
-A refused claim is your answer. Exit 75 is held, 3 is his hold, 2 is could not look.
+A refused claim is your answer. Exit 75 is held, 3 is the user's hold, 2 is could not look.
 
 ```
 python3 src/RimMandrake/rimflow/game_lock.py claim ArchBig --for "<what for>"   (or rimflow bridge take)
@@ -65,7 +65,7 @@ python3 src/RimMandrake/rimflow/game_lock.py release ArchBig
 
 🔴 **There are several games, and each has its own bridge, lock and holder.**
 
-- **ArchBig** is Steam's install on Archmagi. He looks at staged work on ArchBig or ArchSmall. Its bridge port is 5174. Its
+- **ArchBig** is Steam's install on Archmagi. The user looks at staged work on ArchBig or ArchSmall. Its bridge port is 5174. Its
   lock is `archmagi`, the default.
 - **ArchSmall** is its own install on Archmagi (`D:\ClaudeWork\rimmandrake\instances\b\game`). Its bridge port is 5175.
   Its lock is `archmagi.b`.
@@ -82,7 +82,7 @@ python3 src/RimMandrake/rimflow/game_lock.py release ArchBig
 Four rules for a driver:
 
 - 🔴 **A holder is a PROCESS.** A live holder holds the game, with or without events. The game is free at once when that
-  process ends. The 45-minute rule covers only his OWNER hold (root `CLAUDE.md` §The bridge is passed through one file).
+  process ends. The 45-minute rule covers only the user's OWNER hold (root `CLAUDE.md` §The bridge is passed through one file).
   Before you restart a game whose hold looks stale, cross-check `rimworld/get_game_info` and `Player.log`'s mtime.
 - ⚠️ **`Player.log`'s mtime can read hours stale against a just-recorded `bridge take`.** Before you trust the content
   of the log as this session, `stat` the log and check `tasklist.exe`.
@@ -224,8 +224,8 @@ Full evidence in `references/capability-matrix.md`.
 | make a **slave** | ⚠️ **spawn into ANOTHER faction first**, then imprison, then `Actions\T: Enslave`. You cannot enslave a pawn already in your faction — the call returns `success: true` and does nothing |
 | build anything | `apply_architect_designator` — rectangles, `dryRun` first |
 | clear ground | `jawa/destroy_batch`, or paint a terrain the plant cannot grow on (§5) |
-| advance time | `jawa/safe_advance`, via `B.ticks(n)` (`validation_core._BridgeBase.ticks` → `clockgate.advance_chunk`): many ticks per frame. Raw `step_game_ticks` is one tick per frame; keep it for frame-sensitive steps (flyer landing) and legacy callers. Never an advance-read-repeat loop, and never `play_for` / unpaused play inside a proof (`skills/live-debugging-proof-harness/references/lightspeed-authoring.md` §3; `B.until`/`B.watch` PLANNED). ⚠️ Advance more than 30,000 ticks only when the colony is safe (owner, 2026-11-23; `design/RimMandrake/debug_process.md` § "A long clock advance"); `jawa/time_set_ticks` simulates nothing but ages every absolute-tick timer; ⚠️ it is REFUSED on a map with a spawned colonist unless you pass `timeException=true` (+ `why="…"`), or set the clock before the colonists exist — both in `references/silent-failures.md` |
-| reload edited XML defs, no restart | ⛔ **NOTHING — `jawa/hot_reload_defs` is RETIRED** (owner, 2026-09-03: unstable). It hung a 589-mod game 5 min and left it unable to generate any pawn while reporting healthy. Restart on the minimal list instead (22 s, measured on the 13-mod list of 2026-08-19). Canonical entry `skills/rimworld-modding/SKILL.md` §2 |
+| advance time | `jawa/safe_advance`, via `B.ticks(n)` (`validation_core._BridgeBase.ticks` → `clockgate.advance_chunk`): many ticks per frame. Raw `step_game_ticks` is one tick per frame; keep it for frame-sensitive steps (flyer landing) and legacy callers. Never an advance-read-repeat loop, and never `play_for` / unpaused play inside a proof (`skills/live-debugging-proof-harness/references/lightspeed-authoring.md` §3; `B.until`/`B.watch` PLANNED). ⚠️ Advance more than 30,000 ticks only when the colony is safe (the user, 2026-11-23; `design/RimMandrake/debug_process.md` § "A long clock advance"); `jawa/time_set_ticks` simulates nothing but ages every absolute-tick timer; ⚠️ it is REFUSED on a map with a spawned colonist unless you pass `timeException=true` (+ `why="…"`), or set the clock before the colonists exist — both in `references/silent-failures.md` |
+| reload edited XML defs, no restart | ⛔ **NOTHING — `jawa/hot_reload_defs` is RETIRED** (the user, 2026-09-03: unstable). It hung a 589-mod game 5 min and left it unable to generate any pawn while reporting healthy. Restart on the minimal list instead (22 s, measured on the 13-mod list of 2026-08-19). Canonical entry `skills/rimworld-modding/SKILL.md` §2 |
 | batch-read resolved defs | `jawa/get_defs` — `DefType/defName;…` pairs + reflective `fields`, dozens per call; ⚠️ scalar fields only, unless `deep=true` |
 | see it | `take_screenshot` → absolute path you can read back |
 
@@ -405,7 +405,7 @@ Go to `references/map-authoring.md` too in each of these cases:
 | `src/RimMandrake/Utils/logwait.py` | wait on a literal `Player.log` string; only text after the call counts, no scan override |
 | `src/RimMandrake/Utils/modcheck/reviewmap.py` | review maps: `save_keeper` (before/after Saves stat), `sweep_pawns` (clear hostiles), signs |
 
-⚠️ **Do not restore the owner's mod list.** Leave ModsConfig on the tier that serves your work (root `CLAUDE.md` §Facts
+⚠️ **Do not restore the user's mod list.** Leave ModsConfig on the tier that serves your work (root `CLAUDE.md` §Facts
 you cannot guess). If you do run `modset_builder.py --restore`, know three things:
 
 * `--restore` puts back the list from before the first `--apply` of the swap, verified by md5. `--restore` refuses a running
@@ -493,7 +493,7 @@ enough reason to add a generic tool. Examples: a capture or an act on each tick,
 an event between two ticks. The agent that hits the wall builds the tool, test first, or files a ticket for the tool.
 
 **Tests, scene steps and verdicts stay in Python.** Ask of each new tool: could a scene of another mod call this tool
-unchanged? Yes: an instrument, so add it. No: a test, a scene or a check of one mod, so keep it in Python. The owner's
+unchanged? Yes: an instrument, so add it. No: a test, a scene or a check of one mod, so keep it in Python. The user's
 words: `design/RimMandrake/standing_rulings.md` §What Python cannot reach goes into the bridge's C#.
 
 ⇒ **Use the `rimbridge-companion` skill.** That skill has the tool pattern, the build guards, and the

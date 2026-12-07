@@ -17,17 +17,17 @@ The evidence, the dates and the old text that was wrong are in `references/histo
 - **Machine checks come first:** art presence, def resolution, log errors. A human never hunts magenta (the colour of
   missing art).
 - **Opus evaluation** comes next. Opus judges art quality and theme, beyond the grade of the model that built the work.
-- **The owner comes last, and ONLY for** gameplay, fun, overall thematic coherence and UI.
+- **The user comes last, and ONLY for** gameplay, fun, overall thematic coherence and UI.
 
-If an agent can review a thing, the agent reviews it. A cut decision is the owner's, or the Conductor's as a recorded
+If an agent can review a thing, the agent reviews it. A cut decision is the user's, or the Conductor's as a recorded
 act (`design/RimMandrake/delegation_policy.md` §2). No helper makes a cut decision.
 
-**When the owner reviews OUR OWN builds, stage a REVIEW ENVIRONMENT, not a grid.** A review environment is related
+**When the user reviews OUR OWN builds, stage a REVIEW ENVIRONMENT, not a grid.** A review environment is related
 content, composed in context on a throwaway map. Examples:
 
 - the animals inside a mock-up of their biome, as a whole ecosystem;
 - two dwellings in two faction styles, with the resident race and its equipment;
-- beside these, the biome's tile augmentor. "Tile augmentor" is the owner's word for a tile mutator, a world-tile feature
+- beside these, the biome's tile augmentor. "Tile augmentor" is the user's word for a tile mutator, a world-tile feature
   that changes map generation.
 
 Grids are acceptable, but a grid does not show the interactions that need study. Contact sheets (next section) stay the
@@ -117,7 +117,7 @@ the patches are loaded. The dump is captured after Cherry Picker. The proof is i
   `PsycasterPathDef`.
 - 🔑 **An unfiltered census, count or contact sheet silently includes cut content.** From mod XML, that is every cut. From
   the dump, that is every cut of the first row. The
-  owner once reviewed an animal sheet that still showed 1,162 of his cuts.
+  the user once reviewed an animal sheet that still showed 1,162 of the user's cuts.
 - **Filter any roster against the kill list before you show it to anyone.** `src/RimMandrake/Utils/cherrypicker.py` is the
   one reader of the kill list. Both sheet tools filter through it by default. Print `provenance()`, the line that says
   how many rows you suppressed.
@@ -333,7 +333,7 @@ the kinds. No tool finds the emptied tags from the dump. The count of emptied ta
 not a measurement (see the paragraph on cut weapons in this section). An empty tag is harmless to a kind that has another tag. An empty tag is fatal only to a kind with no surviving alternative.
 Single-tag kinds are the ones that break.
 
-🔴 **Read the tags out of the def dump, and gate it on the mod list.** Owner's ruling, 2026-08-19: a dump regenerated
+🔴 **Read the tags out of the def dump, and gate it on the mod list.** The user's ruling, 2026-08-19: a dump regenerated
 under the full list is *"much more accurate than scanning the XML defs, provided that its version matches the current
 modlist."* The reason: the dump is **post-inheritance, post-PatchOperation and post-dedup**, and a raw XML scan is none of
 those. A kind can inherit `weaponTags` from an abstract parent, or get them from another mod's patch. The dump shows such

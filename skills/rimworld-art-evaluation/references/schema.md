@@ -19,7 +19,7 @@ Modules: creature `walker | pack | swimmer | amphibious | flyer | catch`; plant 
 special`; machine `machine | part | hose | coupler | reel | tank | pump | wall_mounted` (wall_mounted needs
 `wall_context`; the ladder and reel misses of 2026-10-23 are criteria ledger CL-004/CL-005). Departures/earth_body_named/body_plan
 come from `infrastructure/state/art_eval/briefs/<def>.json` when the spec has none (`runner.py brief`).
-⛔ `owner_notes` are his notes from OTHER sittings or standing ones — never the verdict the subject is being
+⛔ `owner_notes` are the user's notes from OTHER sittings or standing ones — never the verdict the subject is being
 scored against.
 
 ## Card (`card.json` in the card directory)

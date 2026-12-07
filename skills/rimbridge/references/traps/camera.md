@@ -23,7 +23,7 @@ Part of the trap catalogue indexed in [../traps.md](../traps.md); its first law 
 - **PNG file size is the corroborator.** Flat colour compresses tiny: the red frame was **0.49 MB** against **2.4–3.7 MB** for clean frames of the same scene. Check `ls -la` on the screenshot before believing your eyes.
 - Bracket it: shoot at a legal zoom 30 s either side.
 **Recurs when:** any wide-area capture, because the temptation is to zoom out past the floor to fit a big structure in frame. Use `rimworld/screenshot_cell_rect` instead.
-🔴 **This nearly cost two false verdicts in one session** — a retired seat almost condemned eight working art mods, and another seat diagnosed a corrupted texture atlas and told the owner to restart, wrongly blaming a peer's file prune. **The zoom artifact is more convincing than the real failure it imitates.**
+🔴 **This nearly cost two false verdicts in one session** — a retired seat almost condemned eight working art mods, and another seat diagnosed a corrupted texture atlas and told the user to restart, wrongly blaming a peer's file prune. **The zoom artifact is more convincing than the real failure it imitates.**
 
 ## `take_screenshot` names files by the SECOND, so a burst silently collapses to one file
 **Symptom:** four shots taken inside one second; four calls returned `success` with four paths; one file on disk. Three captures gone, no error.

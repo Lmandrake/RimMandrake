@@ -1,7 +1,7 @@
 # Severity policy — what blocks, decided by policy, never by model mood
 
 The pilot ([history.md](history.md), 47 Weeping Stones subjects) showed the failure this file
-exists for: **Opus named the owner's defect on 15 of 16 REDO rows but filed 7 of them as minor follow-ups and
+exists for: **Opus named the user's defect on 15 of 16 REDO rows but filed 7 of them as minor follow-ups and
 kept the picture.** Perception was fine; severity was not. So a reviewer reports *what it saw* as reason codes,
 and this table decides whether each code blocks. The model's own severity guess is recorded beside it (so a
 disagreement is visible) but never used.
@@ -11,21 +11,21 @@ Rules of the table:
 - **blocking** = identity and contract: wrong surface on a facing, the subject's defining feature missing, reads
   as a familiar Earth animal when it is invented, donor/placeholder art, baked backdrop, a catch that is not a dead
   specimen of its living animal, a pipe bore in the wrong plane. Any blocking finding stops an auto-accept.
-- **polish** = improvements the owner has kept pictures with: scale tweaks (often a `drawSize` def fix, not new
+- **polish** = improvements the user has kept pictures with: scale tweaks (often a `drawSize` def fix, not new
   art), legibility at 32 px (advisory, brief B2), a stray harness on one facing (Tirbak), raised grounded wings
   (Dactillion), an overhead view on a wall-clinger (Sillik), "wants more variants". Recorded, never a regen on
   its own.
 - `polish_when` lists card facts that demote a blocking code for that subject only. Each demotion is the
-  owner's observed tolerance, cited. A matching `polish_unless` fact keeps the code blocking.
+  the user's observed tolerance, cited. A matching `polish_unless` fact keeps the code blocking.
 - **gross** codes (`X_*`) are blocking and also make the Opus band `really_bad` at any confidence.
 - `X_INPUT` is not a severity: an incomplete card never reaches a model (decision `HOLD_INPUT`).
 
-- `polish_when_kept_facing_shares` demotes one finding, not the code: on a card with `kept_facings` (the owner-kept
+- `polish_when_kept_facing_shares` demotes one finding, not the code: on a card with `kept_facings` (the user-kept
   installed facings of a view-only redraw), a finding whose `where` says a kept facing shows the fault too is polish
   and carries `inherited_from`. A finding on the new views only, an empty `where`, or a `where` with a negation
   ("east is fine", "except east") or "new"/"only" stays blocking (`policy.inherited_from`).
 
-The owner accepted diagonal front and rear views on 2026-12-02 for an animal that does not lend itself to a head-on
+The user accepted diagonal front and rear views on 2026-12-02 for an animal that does not lend itself to a head-on
 view: "If the animal doesn't lend itself to look at head-on, turning it a little diagonal helps." Such an animal has a
 long body that a head-on view shrinks to its cross-section: a fish, an eel, a serpent, a long low walker (Vhakk is a
 walker). Keep the required front or rear readable when the body turns diagonally. A tilted side view, reversed facing,
@@ -106,5 +106,5 @@ A new code, or a code moved between columns, is a **criteria change**: add a row
   }
 }
 ```
-Replay before tuning a threshold. Loosening F_SIZE_JUMP (height_spread<=.45 -> polish) or a DEPARTURE_MISSING confidence floor (.5) looked like the cure for over-blocking, but replaying recorded Opus/GPT replies against 88 owner-labelled pictures raised POS ACCEPT only 3->7 of 40 at the cost of ACCEPTing 3 of 26 pictures he purged. Spread and finding confidence overlap between wanted and rejected art (DEPARTURE_MISSING sits at .85-.95 on wanted live art): the blocker is what the judge believes, not where the line sits, so fix by prompt or head-to-head, not threshold. Data: `D:\ClaudeWork\rimmandrake\pipeline_tuning\sizejump_floor_replay_2026-10-24.json`.
+Replay before tuning a threshold. Loosening F_SIZE_JUMP (height_spread<=.45 -> polish) or a DEPARTURE_MISSING confidence floor (.5) looked like the cure for over-blocking, but replaying recorded Opus/GPT replies against 88 user-labelled pictures raised POS ACCEPT only 3->7 of 40 at the cost of ACCEPTing 3 of 26 pictures he purged. Spread and finding confidence overlap between wanted and rejected art (DEPARTURE_MISSING sits at .85-.95 on wanted live art): the blocker is what the judge believes, not where the line sits, so fix by prompt or head-to-head, not threshold. Data: `D:\ClaudeWork\rimmandrake\pipeline_tuning\sizejump_floor_replay_2026-10-24.json`.
 The F_TOPDOWN `polish_when body_plan:wall_clinger` row demotes a dorsal north to polish, so GPT's targeted second look is never asked about it. The demotion keys on the body plan, not on whether the creature is drawn ON a wall: a free-hanging canopy climber (RM_CanopySwinger, card says wall_clinger) was ACCEPTED although Opus wrote 'a dorsal layout ... like a lizard photographed from above' for north, the exact defect in the 2026-09-15 north/south ruling. Open: narrow the demotion to creatures drawn on a vertical surface, or pass demoted F_TOPDOWN findings to GPT as concerns.

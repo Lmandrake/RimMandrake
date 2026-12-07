@@ -5,7 +5,7 @@ Part of the trap catalogue indexed in [../traps.md](../traps.md); its first law 
 ## An armed architect designator swallows every later click, and nothing on the bridge disarms it
 **Symptom:** after `select_architect_designator` + `click_cell`, all subsequent `click_cell` calls return `success: true` and select nothing — `list_selected_gizmos` returns `[]` forever, so no inspect panel can be read and no gizmo can be fired. Screenshots show the designator's "Shapes" palette still open with its refusal message pinned top-left.
 **Cause:** the designator stays armed and consumes map clicks as designation attempts rather than selections. It is a *mode*, not a one-shot.
-**Fix — none found from the bridge.** All of these were tried and all reported success while changing nothing: `press_cancel` ("Dispatched semantic 'cancel'… UI state did not change"), `right_click_cell` on empty ground, `clear_selection`, `close_context_menu`, `close_main_tab` ("No RimWorld main tab is currently open"), and `select_architect_designator` with a null id (errors). `get_designator_state` returned nothing useful. The owner clicking once in game clears it.
+**Fix — none found from the bridge.** All of these were tried and all reported success while changing nothing: `press_cancel` ("Dispatched semantic 'cancel'… UI state did not change"), `right_click_cell` on empty ground, `clear_selection`, `close_context_menu`, `close_main_tab` ("No RimWorld main tab is currently open"), and `select_architect_designator` with a null id (errors). `get_designator_state` returned nothing useful. The user clicking once in game clears it.
 **Recurs when:** any use of `select_architect_designator`. ⚠️ **Treat arming a designator as a one-way door for the rest of your bridge session** — do every selection-based read you need FIRST, then designate last. Worth a companion tool that calls `Find.DesignatorManager.Deselect()` directly.
 
 ## A jammed UI does NOT block the companion route
@@ -15,7 +15,7 @@ Part of the trap catalogue indexed in [../traps.md](../traps.md); its first law 
 **Recurs when:** any session that has touched `select_architect_designator`.
 
 ## 🔴 `search_debug_actions` walks the whole tree and FROZE the game — twice
-**Symptom:** two `rimworld/search_debug_actions` calls each hung past a 120 s client timeout; the owner reported *"game appears frozen"*, then *"game is back"*. The answers eventually arrived and were worthless — six matches for "goodwill", all one `QuestPart` test entry.
+**Symptom:** two `rimworld/search_debug_actions` calls each hung past a 120 s client timeout; the user reported *"game appears frozen"*, then *"game is back"*. The answers eventually arrived and were worthless — six matches for "goodwill", all one `QuestPart` test entry.
 **Cause:** it *"searches the full RimWorld debug-action tree globally by path, label, category and source metadata"* — with ~575 mods that tree is enormous, and `limit` caps the RESULT, not the WALK. This is the same enumeration livelock `SKILL.md` §4 forbids, arriving through a tool whose name sounds like a cheap lookup.
 **Fix:** do not use it to answer *"does a debug action for X exist"*. Decide that from the engine instead — `ilprobe` on the type that would own the action — or accept the gap and build a companion tool. If it must be run, expect a stall and never fire a second one while the first is outstanding.
 **Recurs when:** any global search tool on this bridge. ⚠️ **Generalises: `limit` bounds the answer, not the work.** A parameter that looks like a cost control is often only a truncation control, and the difference is invisible until the game stops rendering. Cost a real freeze 2026-08-14, on a seat that had this trap in its own file.
@@ -97,9 +97,9 @@ process is alive rather than assuming a crash. The §4 warning that enumerating 
 "destroyed a 568-mod game" is the same failure at a larger scale.
 
 ## 🔑 A Dialog_NodeTree can absorb ALL input while ignoring its OWN buttons
-BENCH, 2026-08-29, live with the owner. A faction comms offer (Dialog_NodeTree) sat
+BENCH, 2026-08-29, live with the user. A faction comms offer (Dialog_NodeTree) sat
 focused with `anyWindowAbsorbingAllInput: true` but `currentWindowGetsInput: false` —
-so every map click died AND the owner's real mouse clicks on the dialog's own
+so every map click died AND the user's real mouse clicks on the dialog's own
 Accept/Reject were ignored. The debug log drawn on top was a red herring; closing it
 changed nothing. The route out, no restart: `rimworld/get_ui_state` (shows those two
 flags and the window stack), `rimworld/get_ui_layout` (every button with a `targetId`

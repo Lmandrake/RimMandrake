@@ -82,7 +82,7 @@ What goes in, and what does not: `references/traps.md`.
 
 ### A def that is not listed on its consumer's own list is loaded, valid, and never called
 > 📎 **Historical example — we do not ship this any more.** The mod that produced this
-> lesson (`JawaSeaShaper`, an in-game worldgen step) was deleted on 2026-08-19: the owner
+> lesson (`JawaSeaShaper`, an in-game worldgen step) was deleted on 2026-08-19: the user
 > ruled that nothing aimed at RimWorld's in-game worldgen survives, and Ash'karr's map now
 > arrives through the live bridge. **Do not read anything below as a live instruction to
 > author or register a worldgen step.** The registration trap itself is generic and is the
@@ -153,7 +153,7 @@ What goes in, and what does not: `references/traps.md`.
 1. **`ParentName` resolves a `Name=` attribute, never a defName**, and `Name=` is global across all mods. Leave a copied abstract with the donor's `Name` and it collides while the donor is present and disappears with it. A concrete def can carry BOTH `defName` and `Name=`, so a rename pass keyed only on `defName` misses it.
 2. **A def can be reached only through an inherited one.** A closure that walks defs, then resolves abstracts in a second pass, will mark the abstract's references seen without expanding them — and the defs THOSE reach never enter the set. One queue, defs and abstracts together, or the set is quietly short.
 3. **A grep for the donor's prefix only works if the rename STRIPS it.** `guy762_X` -> `RimMandrake_guy762_X` keeps the substring and the grep can never come back clean.
-**Fix:** build the check the validator cannot: take the def dump, drop every def whose only owner is a departing packageId, and assert no reference in the new mod lands in that set. Do the same for texture paths against the files actually copied. Both must be zero.
+**Fix:** build the check the validator cannot: take the def dump, drop every def whose only the user is a departing packageId, and assert no reference in the new mod lands in that set. Do the same for texture paths against the files actually copied. Both must be zero.
 **Recurs when:** any "own it outright so the donor can be removed" job — xenotype packs, retexture rescues, fork-a-mod. ⚠️ Also check `Class=` on modExtensions: a cosmetic extension can be compiled into the departing mod's own assembly (`EyeOffsetSouth.dll` ships inside Star Wars Xenotypes), and that is a C# dependency no XML grep will show you.
 
 ---
@@ -175,7 +175,7 @@ What goes in, and what does not: `references/traps.md`.
 
 ### 🔴 A regex over RimWorld XML must allow for ATTRIBUTES and SELF-CLOSING tags
 
-Four wrong conclusions in one session, all the same bug, all reported to the owner as
+Four wrong conclusions in one session, all the same bug, all reported to the user as
 findings before they were caught:
 
 * `<pawnGroupMakers>` did not match `<pawnGroupMakers Inherit="False">`, so a faction that

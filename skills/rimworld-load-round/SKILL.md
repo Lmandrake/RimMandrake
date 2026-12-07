@@ -1,11 +1,11 @@
 ---
 name: rimworld-load-round
-description: How to spend a RimWorld cold load — and how to stop needing one. A 13-mod minimal list loads in 22 SECONDS against ~15 minutes on the owner's full list, making a full edit-build-deploy-test cycle about a minute; modlist_swap.py does the swap and restore. Covers what that minimal list cannot prove. Arriving already confident instead of "restart and see", writing the Player.log strings that will decide each item before launching, batching by ambiguity, what ModsConfig.xml is and is not authoritative about, src/RimMandrake/Utils/refresh.py and whether a load is needed at all, the shutdown window where companion DLLs deploy, the doctrine delta at launch, and harvesting the whole log. Use before calling or queueing a restart, when the game is about to close or has just launched, after any mod-list change, and whenever you are tempted to say "restart and see".
+description: How to spend a RimWorld cold load — and how to stop needing one. A 13-mod minimal list loads in 22 SECONDS against ~15 minutes on the user's full list, making a full edit-build-deploy-test cycle about a minute; modlist_swap.py does the swap and restore. Covers what that minimal list cannot prove. Arriving already confident instead of "restart and see", writing the Player.log strings that will decide each item before launching, batching by ambiguity, what ModsConfig.xml is and is not authoritative about, src/RimMandrake/Utils/refresh.py and whether a load is needed at all, the shutdown window where companion DLLs deploy, the doctrine delta at launch, and harvesting the whole log. Use before calling or queueing a restart, when the game is about to close or has just launched, after any mod-list change, and whenever you are tempted to say "restart and see".
 ---
 
 # The load round
 
-A cold load of the owner's full list costs about 15 to 25 minutes as measured (§0). Plan for **15 to 30 minutes**. Full-list testing is retired
+A cold load of the user's full list costs about 15 to 25 minutes as measured (§0). Plan for **15 to 30 minutes**. Full-list testing is retired
 until the integration phase (`design/RimMandrake/standing_rulings.md` §Mod development runs on small lists).
 So never spend a load on one question. Never spend a load to learn a thing that you can read off disk.
 
@@ -13,12 +13,12 @@ So never spend a load on one question. Never spend a load to learn a thing that 
 
 **There are several games; pick the one whose load is cheapest for the work.**
 
-- ArchBig is Steam's install on Archmagi. The owner looks at staged work on ArchBig or ArchSmall.
+- ArchBig is Steam's install on Archmagi. The user looks at staged work on ArchBig or ArchSmall.
 - ArchSmall is its own install on Archmagi. ArchSmall has its own `ModsConfig.xml`, `Mods` and Saves.
 - `RM_GAME_INSTANCE=b` points `game_paths`, `modlist_swap.py` and the deploy at ArchSmall.
 - `python3 src/RimMandrake/Utils/game_instance.py launch ArchSmall --wait` starts ArchSmall.
 - A tier list on ArchSmall loads beside a running ArchBig. A tier is a named small mod list of `modset_builder.py`.
-- His full list on ArchSmall beside ArchBig does not fit in Archmagi's memory.
+- The user's full list on ArchSmall beside ArchBig does not fit in Archmagi's memory.
 - No check needs ArchBig rather than another game: full-list testing is retired until the integration phase
   (`design/RimMandrake/standing_rulings.md` §Mod development runs on small lists). Work that finds ArchBig busy goes to ArchSmall.
 
@@ -37,12 +37,12 @@ So never spend a load on one question. Never spend a load to learn a thing that 
   `[RimBridge] STARTUP_TIMING phase=bridge-start.total elapsedMs=12364`.
 - A quicktest world on top costs **5 s**.
 - ⇒ **The whole edit → build → deploy → launch → test cycle is about ONE MINUTE.**
-- The rules below about a scarce load still apply to the owner's full list. For *tool and mechanism* work, a load is not
+- The rules below about a scarce load still apply to the user's full list. For *tool and mechanism* work, a load is not
   scarce.
 - Do not spend a full-list load to prove a thing that a 22-second load can prove.
 - The full list held 576 mods on 2026-08-20. Read `ModsConfig.FULL.LATEST.xml` for the size, never a number in a doc.
 
-⛔ **An XML-only change is proven by a MINIMAL-LIST RESTART, not by hot-reload (owner's ruling 2026-09-03).**
+⛔ **An XML-only change is proven by a MINIMAL-LIST RESTART, not by hot-reload (the user's ruling 2026-09-03).**
 
 - Deploy. Restart on the minimal list (22 s). Read the def back with `jawa/get_defs`.
 - **`jawa/hot_reload_defs` is retired as unstable.** The call hung a 589-mod game for 5 minutes. After that, the game
@@ -66,7 +66,7 @@ python3 src/RimMandrake/Utils/modlist_swap.py --minimal   # or --restore (separa
 ```
 
 - `modlist_swap.py` only plans by default. With `--apply`, it archives the live file before each write.
-- `modlist_swap.py --restore` writes FULL.LATEST. The owner's real list is frozen at
+- `modlist_swap.py --restore` writes FULL.LATEST. The user's real list is frozen at
   `infrastructure/state/modlists/ModsConfig.FULL.LATEST.xml`.
 - After a `modset_builder.py --tier X --apply` swap, `modset_builder.py --restore` puts back the before-copy of that swap.
   The tool verifies that copy by md5, and refuses if there is none. `modset_builder.py --restore-full` writes FULL.LATEST.
@@ -133,9 +133,9 @@ of your config write.**
 
 ### Which list to test on (owner rulings)
 
-- **Small mod lists are the way to test until one final verification pass on the whole list** (owner, 2026-11-02): *"small mod lists should always be the way to test until a final verification pass on the whole huge mod list."*
-- **Mod development runs on small lists** (owner, 2026-11-24): full-list testing is retired until the integration phase, at about v0.3.0 of every mod. Each mod's small list is `design/concepts/<Mod>/version/small_list.json`. See `design/RimMandrake/standing_rulings.md` §Mod development runs on small lists.
-- **Huge Things belongs on the testing mod lists** (owner, 2026-10-16): *"We also need to include the huge things mod in our testing mods too. We have so many huge things, we want to make sure we're always compatible with them."*
+- **Small mod lists are the way to test until one final verification pass on the whole list** (the user, 2026-11-02): *"small mod lists should always be the way to test until a final verification pass on the whole huge mod list."*
+- **Mod development runs on small lists** (the user, 2026-11-24): full-list testing is retired until the integration phase, at about v0.3.0 of every mod. Each mod's small list is `design/concepts/<Mod>/version/small_list.json`. See `design/RimMandrake/standing_rulings.md` §Mod development runs on small lists.
+- **Huge Things belongs on the testing mod lists** (the user, 2026-10-16): *"We also need to include the huge things mod in our testing mods too. We have so many huge things, we want to make sure we're always compatible with them."*
 
 ### ⚠️ What the minimal list CANNOT do
 
@@ -146,13 +146,13 @@ of your config write.**
   dependency-complete tier (`modset_builder.py --tier`).
   - Measured: a 21,872-row import validated at 81.6% on the minimal list. **Every** mismatch was one of 8 biome defs that
     the 13-mod list lacks. The tool had no defect.
-* 🔴 **While the minimal list is installed, the live `ModsConfig.xml` is NOT evidence about the owner's full list.** Read
+* 🔴 **While the minimal list is installed, the live `ModsConfig.xml` is NOT evidence about the user's full list.** Read
   `ModsConfig.FULL.LATEST.xml` instead. A research thread read the live file and reported Gravship Exporter inactive. The
   mod was active in the real list of 578.
-* **No restore step** (owner, 2026-10-24): *"Never worry about my mod list restoration! … Until I start
+* **No restore step** (the user, 2026-10-24): *"Never worry about my mod list restoration! … Until I start
   playing (months from now likely) you never need to "restore" mods to anything."* Leave the list on
   the tier that serves the work. The warning of `--status` while the minimal list is live is only information.
-* **The minimal list is a file, not a number, and it grows; the owner's full list drifts too.**
+* **The minimal list is a file, not a number, and it grows; the user's full list drifts too.**
   - `modlist_swap.MINIMAL` is the path `infrastructure/state/modlists/ModsConfig.MINIMAL.xml`. Count its `activeMods` with a
     parser, never from this page.
   - The file held 13 mods at the 22 s load of §0, and 27 on 2026-11-07. `modset_builder` tiers add 1-18 over it. The
@@ -216,7 +216,7 @@ blame. Isolate each change that can.
 
 Twenty config changes in one load is fine. Two assemblies in one load is a bisection that you pay for later.
 
-🔴 **The owner's three-assembly waiver STANDS — "batch it" — on one mandatory condition: write the three expected-failure
+🔴 **The user's three-assembly waiver STANDS — "batch it" — on one mandatory condition: write the three expected-failure
 signatures down BEFORE launching.**
 
 - A signature is the log text that shows which assembly failed, and how.
@@ -259,7 +259,7 @@ stat -c %y "$CFG"          # was it rewritten at all?
 **Never assert "your removal didn't land" while the game is up.** First ask if the game runs, or compare the mtime of
 `Player.log` with the mtime of `ModsConfig.xml`. Then say what each timestamp implies.
 
-🔴 **No config file waits for anything. Owner's ruling, 2026-08-15:** *"You NEVER
+🔴 **No config file waits for anything. The user's ruling, 2026-08-15:** *"You NEVER
 have to ask if RimSort is open. It does not autosave, and I will never save without
 asking. Nobody blocks on RimSort or game close for config files of any kind."*
 
@@ -267,7 +267,7 @@ asking. Nobody blocks on RimSort or game close for config files of any kind."*
   ask, never hold an item for a window.**
 - Two guards of `modset_builder.py` still stand. The tool refuses `--apply`, `--restore` and `--restore-full` while its game
   runs. Then stop that game (§10), or use ArchSmall (`RM_GAME_INSTANCE=b`). The tool also refuses a seat that does not hold
-  the bridge of that game. Then take that bridge. Do not ask the owner. `modlist_swap.py` has neither guard.
+  the bridge of that game. Then take that bridge. Do not ask the user. `modlist_swap.py` has neither guard.
 - The down-window (§6) exists only for **assemblies**. The OS locks an assembly while the game runs. That lock is a file
   lock, not a policy.
 - Two hazards remain. An in-game list change writes over your edit. And after you edit the file, the view in RimSort is
@@ -312,13 +312,13 @@ echo all > "/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Lu
 
 ## 5a. ⏳ Delete throw-away saves WHILE THE GAME RUNS — expires when the campaign starts
 
-**Owner's ruling, 2026-08-14.** A deletion of savegames with the game DOWN does not stick. Steam Cloud reconciles at the
+**The user's ruling, 2026-08-14.** A deletion of savegames with the game DOWN does not stick. Steam Cloud reconciles at the
 next launch and restores the saves. Measured: 26 `.rws`, 701 MB, came back with their **original mtimes**.
 
 > **The window where a deletion survives is while the game is RUNNING.**
 
 - This rule covers throw-away debugging worlds only. The rule never covers a canonical save
-  (`infrastructure/state/CANONICAL_SAVE.md`) or a save that holds options for his review (root `CLAUDE.md`).
+  (`infrastructure/state/CANONICAL_SAVE.md`) or a save that holds options for the user's review (root `CLAUDE.md`).
 - When you throw a debugging world away, delete the saves **and** the screenshots **after the game is live**, not after the
   game exits.
 - **Do not disable Steam Cloud.** A disabled Steam Cloud is no longer the fix, and nobody asked for it.
@@ -404,7 +404,7 @@ python.exe src/RimMandrake/Utils/harvest_log.py --show crossref  # read the actu
 - **Read the spam, do not just notice the cap.**
 
 ⚠️ **The mod count of a crash log comes from its own `Initializing new game with mods:` line, never from the list that you
-BELIEVE was active.** A "full-list mapgen crash" was in fact a 19-mod tier. The wrong premise reached the owner as a
+BELIEVE was active.** A "full-list mapgen crash" was in fact a 19-mod tier. The wrong premise reached the user as a
 question (2026-09-21).
 
 **Whoever needs the restart calls it, harvests the log, and writes up for everyone**, not only its own concerns.

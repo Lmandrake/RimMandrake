@@ -34,14 +34,14 @@ So the "promotion" and "memory" halves exist. Missing: eligibility, return, lett
    `PawnGroupKindDefOf.Combat` of the matching faction, the wrapper yields the vanilla pawns, then
    removes the chosen pawn from world pawns **once** and yields the same object. (Siege-mechanoid
    strategies spawn via `SpawnThreats` and never reach this; irrelevant to human factions.) Do not raise points; the
-   named pawn is the escalation. One owner of this postfix in our whole mod set.
-4. **Counter-play instead of stats**: before he arrives, choose one equipment or role change from
+   named pawn is the escalation. One the user of this postfix in our whole mod set.
+4. **Counter-play instead of stats**: before the user arrives, choose one equipment or role change from
    a scan of the colony (turrets → an EMP item; walls → a breach tool; the colonist who wounded
-   him → a grudge target via `attackTargets` or a duty). Keep a list; one change per return.
+   the user → a grudge target via `attackTargets` or a duty). Keep a list; one change per return.
 5. **The letter**: append a paragraph to the raid letter (Rimesis patches the RaidEnemy letter
-   label/text; a cheaper route is a second letter in the same tick) naming him and reading back
-   his last encounter: who, with what, which part.
-6. **Death**: on his death, `deathCount++`; return chance first 1.0, second 0.95, then minus a
+   label/text; a cheaper route is a second letter in the same tick) naming the user and reading back
+   the user's last encounter: who, with what, which part.
+6. **Death**: on the user's death, `deathCount++`; return chance first 1.0, second 0.95, then minus a
    small decay per death to a floor (Rimesis: 0.02 per death, floor 0.25) — or simply "a second
    return, then final" for our scale. A final death gets its own letter and stays in the roster
    as history (dead entries are already kept by OldFriends).

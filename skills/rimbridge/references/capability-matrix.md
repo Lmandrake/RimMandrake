@@ -117,7 +117,7 @@ was `rows.Count > 0`. Fixed 2026-08-13; the response now carries `spawnedCount`
 and `failedCount`, and `success` counts only pawns that really landed.
 
 🔴 **`jawa/fire_incident` remains a different class from everything else here.**
-Proven only through `dryRun`. Firing one for real is a deliberate act; the owner
+Proven only through `dryRun`. Firing one for real is a deliberate act; the user
 ruled on 2026-08-12 that the tool ships, and it stays behind the `--gm`
 compile-time flag so that is reversible in one shutdown window.
 

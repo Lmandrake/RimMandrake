@@ -66,7 +66,7 @@ What goes in, and what does not: `references/traps.md`.
 ---
 
 ### Judge the sprite the game draws, not the file or the review sheet
-**Symptom:** the owner reviewed a reskinned sled team and said the creature "appears to have its nose cut off". Every offline check passed — canvas right, alpha real, bbox inside the footprint, subject ending at x=489 of 512 with 22 px of margin.
+**Symptom:** the user reviewed a reskinned sled team and said the creature "appears to have its nose cut off". Every offline check passed — canvas right, alpha real, bbox inside the footprint, subject ending at x=489 of 512 with 22 px of margin.
 **Cause:** the sprite renders at ~104 px wide and the downsample turned a soft muzzle curve into a hard vertical wall. (Authoring rule and the fix: `skills/generating-rimworld-sprites/SKILL.md`, "Art direction that survives downscaling".)
 **Fix:** put a true-in-game-size strip on every review sheet, and make the review image the **rendered** one — the same sled looked white in review and grey in play, because the def tints it and the sheet showed the raw PNG.
 **Recurs when:** grading art by an ink-coverage-style metric — those measure presence, never correctness. The facing that measured *weakest* on fill was the anatomically correct one, and acting on the metric would have destroyed the reference the real fix depended on.
@@ -75,7 +75,7 @@ What goes in, and what does not: `references/traps.md`.
 **Symptom:** two newly-authored art-fix mods, `GravshipAstronautFix` and `SauridFrillFix`, were deployed, enabled, correctly ordered after their donors, threw nothing — and did nothing. Their textures never rendered. Nothing on screen differed, because the art that DID render was byte-identical.
 **Cause:** `Jawa_Patches` shipped the **same three texture paths**, and it loads **last** (index 581 against their 561–562) because it is the campaign patch mod. Loose file versus loose file is decided by load order alone — **last wins** — so the patch mod's older copies shadowed both new mods completely. `md5sum` on all three pairs matched exactly, so no visual, no log line, and no file audit could reveal it.
 🔴 **The danger is deferred, not present.** While the bytes agree the shadowing costs nothing. **The moment anyone improves the fix mod's art, the improvement silently does not appear** — and the investigation starts at the fix mod, which is correct, deployed and enabled. The cause is a file in a different mod that nobody is looking at.
-**Fix:** delete the duplicate from whichever mod is not the owner — here `Jawa_Patches`, via `deploy_custom_mods.py --apply --prune`, which lists them as `-` lines and removes them. **Verify the pair with `md5sum` before deleting**: identical bytes prove it is a duplicate rather than a deliberate override.
+**Fix:** delete the duplicate from whichever mod is not the user — here `Jawa_Patches`, via `deploy_custom_mods.py --apply --prune`, which lists them as `-` lines and removes them. **Verify the pair with `md5sum` before deleting**: identical bytes prove it is a duplicate rather than a deliberate override.
 **Detect it:** sweep every *authored* mod's `Textures/` for repeated relative paths across mods. A path appearing in two of our own mods is either an intended override — which must then be the LATER one — or this bug.
 **Recurs when:** the collision is **between two of your own artefacts** rather than with a third party's — a mod that is correct, deployed, enabled and ordered can still be inert.
 
