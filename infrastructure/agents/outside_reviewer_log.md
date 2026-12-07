@@ -3616,3 +3616,12 @@ Outcome: CLEAN
 - what: Read all four role files against their boundary pages and selftests. `list_shape.md` and `quiet_scan.md` are clean (`selftest_list_shape`, `selftest_workshop_intake`, `selftest_quiet_scan` all pass). Found two Reason-3 Problems where tests read red on real code after user-phrasing edits. `selftest_fast_add.py:37` pinned literal `"owner's words"` while `roles/fast_add.md:14` reads `## the user's words, {SAID_AT}`, failing `selftest_fast_add.py` on main (`FAIL 1`) and leaving `roles/fast_add.md` `DIRTY`. `selftest_testpilot_model.py:97` pinned `TR.POSITIVE_STEPS` with `"The owner's positive steps:"` while `roles/builder.md:60` keeps the verbatim steps under `"The user's positive steps:"`, failing on main (`7/8 passed`). Fixed both tests in `0f8abc124f30` (both pass; planted faults caught; `code_review_status.py check` reads `CLEAN` on `roles/fast_add.md`). Added minor polish notes on `2026-11-28-fast-add-lane/polish.md` and `2026-11-24-work-bundles/polish.md`. Flagged `selftest_fast_add.py` and `selftest_testpilot_model.py`, and marked all four role files clean. `gemini_scan_census.py` now reads `RESULT: 3 left of 2198 matched` (new upstream files).
 - landed: main 0f8abc124f30 (tests, polish) + this log, clean records, and flags
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE repair-at-the-refusal and builder_stalled_steward_key (3 files)   Sun Dec  6 21:41:20 PST 2026
+- files: src/RimMandrake/rimflow/selftest_repair_at_refusal.py, design/specs/2026-11-21-repair-at-the-refusal/boundary.md, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_builder_stalled_steward_key.py.json
+- result: CLEAN
+- what: Read all three files against `maturation_dispatch.py` and `selftest_builder_stalled_steward_key.py`. Verified `boundary_check.py` covers 21 of 21 promises (`selftest_repair_at_refusal.py`: 0 failed). Verified `selftest_builder_stalled_steward_key.py` (`all PASS`) and `selftest_shared_lists.py` (`ALL PASS`). All three files are clean; `selftest_repair_at_refusal.py` temp-dir cleanup is already on `polish.md`. Marked all three clean at `ca2b47a6129`; `gemini_scan_census.py` reads `RESULT: 0 left of 2198 matched`.
+- landed: main (with this log entry and clean records)
+- machine: nothing
