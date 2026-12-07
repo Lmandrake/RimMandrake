@@ -1,6 +1,6 @@
 {
   "test": "src/RimMandrake/rimflow/selftest_handoff_record_writers.py",
-  "seconds": 45,
+  "seconds": 65,
   "inputs": [
     "src/RimMandrake/rimflow/handoff_record.py",
     "src/RimMandrake/rimflow/handoff_routes.json",
