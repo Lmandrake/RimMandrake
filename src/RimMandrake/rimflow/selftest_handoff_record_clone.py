@@ -54,7 +54,11 @@ def t_three_failed_returns_route_one_record_to_operations():
                 assert handoff["about"] == f"clone:{clone}" and handoff["ticket_state"] == "done", handoff
                 assert failure in handoff["texts"][-1]
 
-            assert len(handoff["texts"]) == 3 and not H.inbox("detached_helper", table=table)
+            texts = handoff["texts"]
+            assert len(texts) == 3, texts
+            for attempt, message in enumerate(texts, 1):
+                assert f"fixture eviction failure {attempt}" in message, texts
+            assert not H.inbox("detached_helper", table=table)
 
             def evict(item, path, before):
                 shutil.rmtree(path)
