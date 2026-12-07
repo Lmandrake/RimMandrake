@@ -309,26 +309,20 @@ namespace RimMandrake.Ignition.SelfTest
             });
             // The corner byte is cheap and exact. The air step marks every smoky section each AirStepTicks (Air.cs), and a
             // section rebuild asks TarCutVertexByte 2312 times (17 x 17 quads x 4 corners x 2 layers); a 129-byte scan per
-            // ask cost 0.585 ms a full-tar section on this harness (the reread of 810e1317fb5, 2026-12-05). (a) The byte is
-            // the nearest-share byte as the plain scan finds it, ties to the lower byte: read at every byte's share, the
-            // midpoints between them (the ties), a hair either side of each, and a 1e-5 grid over -0.1..1.2.
-            // (b) Cost: the least time over 20 rounds of one full-tar section's 2312 asks; limit 0.104 ms (a tenth of a
-            // 60 fps frame, 16.7 ms, shared by a 16-section plume that one air step rebuilds in the same frame).
+            // ask cost 0.466 ms a full-tar section on Archmagi (4.5x the 0.104 ms per-section share of a 16-section plume in
+            // a tenth of a 60 fps frame, reread of 810e1317fb5, 2026-12-05). (a) The byte is the nearest-share byte as the
+            // plain scan finds it, ties to the lower byte: read at every byte's share, the midpoints between them (the ties),
+            // a hair either side of each, and a 1e-5 grid over -0.1..1.2.
+            // (b) Cost: TarCutVertexByte against the plain 129-byte scan (ScanVertexByte) timed in the same run over one
+            // full-tar section's 2312 corner shares (precomputed so machine-varying Sqrt cost in TarCutCornerShare does not
+            // skew the ratio); least of 30 interleaved rounds each. Danger: a return to the 129-byte scan (ratio ~1.00).
+            // Evidence: an absolute 0.104 ms wall-time limit read red on correct code on SteveDesktop (0.126..0.133 ms vs
+            // 0.044 ms on Archmagi, RIMMANDRAKE_TIME_IGNITION_TAR_CORNER_BYTE_RED_ON_STEVEDESKTOP), while binary search vs
+            // plain scan reads ~0.02..0.03 on both machines (0.93..1.02 on a planted 129-byte scan); limit 0.25 (at least
+            // 4x faster than the scan, matching the original 0.104 / 0.466 = 0.223 budget without tying the check to one CPU).
             t.RunCase("tar_mask/the_corner_byte_is_exact_and_cheap", () =>
             {
                 byte closed = RM_SmokePaint.TarCutClosedByte;
-                Func<double, byte> scan = share =>
-                {
-                    int best = closed;
-                    if (!(share > 0)) return (byte)best;
-                    double bestGap = Math.Abs(RM_SmokePaint.TarCutByteShare(best) - share);
-                    for (int b = closed + 1; b <= 255; b++)
-                    {
-                        double g = Math.Abs(RM_SmokePaint.TarCutByteShare(b) - share);
-                        if (g < bestGap) { bestGap = g; best = b; }
-                    }
-                    return (byte)best;
-                };
                 var shares = new System.Collections.Generic.List<double> { 0.0, -0.5, double.NaN, 1.0, 2.0 };
                 for (int b = closed; b <= 255; b++)
                 {
@@ -340,29 +334,78 @@ namespace RimMandrake.Ignition.SelfTest
                 int wrong = 0; string firstWrong = "";
                 foreach (double s in shares)
                 {
-                    byte got = RM_SmokePaint.TarCutVertexByte(s), want = scan(s);
+                    byte got = RM_SmokePaint.TarCutVertexByte(s), want = ScanVertexByte(s);
                     if (got != want) { if (wrong++ == 0) firstWrong = $"share {s:R}: byte {got}, the scan's {want}"; }
                 }
-                const int W = 19; const double barMs = 16.7 / 10 / 16;
+                const int W = 19, Rounds = 30; const double barRatio = 0.25;
                 var op = new double[W * W]; var rng = new Random(20261205);
                 for (int c = 0; c < op.Length; c++) op[c] = 0.05 + 0.87 * rng.NextDouble();
-                double least = double.MaxValue; long sum = 0;
-                for (int round = 0; round < 20; round++)
+                var sectionShares = new double[2 * 17 * 17 * 4];
+                int si = 0;
+                for (int j = 0; j < 2; j++)
+                    for (int z = 0; z < 17; z++)
+                        for (int x = 0; x < 17; x++)
+                            for (int k = 0; k < 4; k++)
+                                sectionShares[si++] = RM_SmokePaint.TarCutCornerShare(op, W, x + 1 + (k >= 2 ? 1 : 0), z + 1 + (k == 1 || k == 2 ? 1 : 0));
+                long sumGot = 0, sumScan = 0;
+                for (int warm = 0; warm < 2; warm++)
                 {
-                    var sw = System.Diagnostics.Stopwatch.StartNew();
-                    for (int j = 0; j < 2; j++)
-                        for (int z = 0; z < 17; z++)
-                            for (int x = 0; x < 17; x++)
-                                for (int k = 0; k < 4; k++)
-                                    sum += RM_SmokePaint.TarCutVertexByte(RM_SmokePaint.TarCutCornerShare(op, W, x + 1 + (k >= 2 ? 1 : 0), z + 1 + (k == 1 || k == 2 ? 1 : 0)));
-                    sw.Stop();
-                    least = Math.Min(least, sw.Elapsed.TotalMilliseconds);
+                    for (int i = 0; i < sectionShares.Length; i++) sumGot += RM_SmokePaint.TarCutVertexByte(sectionShares[i]);
+                    for (int i = 0; i < sectionShares.Length; i++) sumScan += ScanVertexByte(sectionShares[i]);
                 }
+                double leastGot = double.MaxValue, leastScan = double.MaxValue;
+                for (int round = 0; round < Rounds; round++)
+                {
+                    if ((round & 1) == 0)
+                    {
+                        var sw = System.Diagnostics.Stopwatch.StartNew();
+                        for (int i = 0; i < sectionShares.Length; i++) sumGot += RM_SmokePaint.TarCutVertexByte(sectionShares[i]);
+                        sw.Stop();
+                        leastGot = Math.Min(leastGot, sw.Elapsed.TotalMilliseconds);
+
+                        sw.Restart();
+                        for (int i = 0; i < sectionShares.Length; i++) sumScan += ScanVertexByte(sectionShares[i]);
+                        sw.Stop();
+                        leastScan = Math.Min(leastScan, sw.Elapsed.TotalMilliseconds);
+                    }
+                    else
+                    {
+                        var sw = System.Diagnostics.Stopwatch.StartNew();
+                        for (int i = 0; i < sectionShares.Length; i++) sumScan += ScanVertexByte(sectionShares[i]);
+                        sw.Stop();
+                        leastScan = Math.Min(leastScan, sw.Elapsed.TotalMilliseconds);
+
+                        sw.Restart();
+                        for (int i = 0; i < sectionShares.Length; i++) sumGot += RM_SmokePaint.TarCutVertexByte(sectionShares[i]);
+                        sw.Stop();
+                        leastGot = Math.Min(leastGot, sw.Elapsed.TotalMilliseconds);
+                    }
+                }
+                double ratio = leastScan > 0.0 ? leastGot / leastScan : double.PositiveInfinity;
                 Console.WriteLine($"  tar corner byte: {wrong} of {shares.Count} shares off the scan's byte (limit 0){(wrong > 0 ? "; first " + firstWrong : "")}; " +
-                                  $"a full-tar section's 2312 asks {least:F3} ms at the least of 20 rounds (limit {barMs:F3} ms; check {sum})");
+                                  $"a full-tar section's 2312 asks {leastGot:F3} ms vs plain scan {leastScan:F3} ms (ratio {ratio:F3}, limit {barRatio:F2}, least of {Rounds} rounds; check {sumGot})");
                 TestRunner.AssertTrue(wrong == 0, $"TarCutVertexByte misses the nearest-share byte on {wrong} shares: {firstWrong}");
-                TestRunner.AssertTrue(least <= barMs, $"a section's tar corner bytes cost {least:F3} ms, over {barMs:F3} ms");
+                TestRunner.AssertTrue(sumGot == sumScan, $"timed sums diverged: {sumGot} vs scan {sumScan}");
+                TestRunner.AssertTrue(leastScan > 0.0, "plain 129-byte scan elapsed time read 0 ms");
+                TestRunner.AssertTrue(ratio <= barRatio, $"a section's tar corner bytes cost {leastGot:F3} ms vs plain scan {leastScan:F3} ms (ratio {ratio:F3}, over {barRatio:F2})");
             });
+        }
+
+        /// <summary>The plain 129-byte scan of TarCutByteShare (ties to the lower byte): both the exactness oracle and
+        /// the same-run cost baseline for TarCutVertexByte. AggressiveOptimization skips Tier-0 JIT so the baseline
+        /// compiles at Tier-1 like TarCutVertexByte (which earlier cases already promoted).</summary>
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveOptimization)]
+        private static byte ScanVertexByte(double share)
+        {
+            int best = RM_SmokePaint.TarCutClosedByte;
+            if (!(share > 0)) return (byte)best;
+            double bestGap = Math.Abs(RM_SmokePaint.TarCutByteShare(best) - share);
+            for (int b = best + 1; b <= 255; b++)
+            {
+                double g = Math.Abs(RM_SmokePaint.TarCutByteShare(b) - share);
+                if (g < bestGap) { bestGap = g; best = b; }
+            }
+            return (byte)best;
         }
 
         /// <summary>The grey flow's shown opacity (SmokeFlowTests' reading) at a point, for the motion comparison.</summary>
