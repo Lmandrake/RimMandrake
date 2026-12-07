@@ -12,6 +12,22 @@ a real FAIL stands whatever else broke. ingest records no verify for it and file
 the filler holds its chains while that item is open. A row owed a live check, or a map without the feature, is a
 real GAP and so a verdict: nothing a rerun at the same code can change. A reader row with no result from its driver
 ("no <driver> result at the current mod hash") is the harness's: the driver, not the code, decides whether it reads.
+
+The rule in full (moved here from design/RimMandrake/standing_rulings.md §Retest only after a code change):
+- An item is tested once per code version. A harness-invalid run is repaired, never counted.
+- Two kinds of run repeat on one code version (CLAUDE.md §Live tests have three kinds): the budgeted runs of a kind B
+  scene, and the steps of a kind C hunt.
+- A code version is `gate.code_version`. A code version holds four things: the chain's runtime hash; the runtime hash
+  of every mod composed with the chain; the chain's code slice; the chain's declared inputs.
+- The harness and a driver's result files are not in a code version.
+- Every kind of verdict counts, GAP included. A row that is owed a live check stays owed, however often the row runs.
+- A chain that the harness stopped gets no verify at all. One `HARNESS_REPAIR_CAUSE_<HEX>` item per distinct cause holds
+  that chain until the repair closes.
+- A chain is a named group of checks in a mod's `validation.py`. A chain can change its verdict with no code change.
+  That chain is reported, not repeated. Each run of the chain is classed by outcome (§Live tests have three kinds,
+  section 2).
+- `testq.py submit --retest-why REASON` is the human override. A `--rows` job asks no permission.
+- Code: this module and `gaps.settled`.
 """
 import hashlib
 import os

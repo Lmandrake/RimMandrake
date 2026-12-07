@@ -1259,24 +1259,7 @@ Full text: `src/RimMandrake/rimflow/roles/builder.md` §The Test Pilot is a perm
 Ledger: TESTPILOT_DESIGN_PROOF_BEFORE_RELOAD, CAUSEWAY_DIAGNOSE_WAITS_AT_THE_LIP
 ## Retest only after a code change
 
-- An item is tested once per code version. A harness-invalid run is repaired, never counted.
-- Two kinds of run repeat on one code version (§Live tests have three kinds):
-  - the budgeted runs of a kind B scene;
-  - the steps of a kind C hunt.
-- A code version is `gate.code_version`. A code version holds four things:
-  - the chain's runtime hash;
-  - the runtime hash of every mod composed with the chain;
-  - the chain's code slice;
-  - the chain's declared inputs.
-- The harness and a driver's result files are not in a code version.
-- Every kind of verdict counts, GAP included. A row that is owed a live check stays owed, however often the row runs.
-- A chain that the harness stopped gets no verify at all. One `HARNESS_REPAIR_CAUSE_<HEX>` item per distinct cause holds
-  that chain until the repair closes.
-- A chain is a named group of checks in a mod's `validation.py`. A chain can change its verdict with no code change.
-  That chain is reported, not repeated. Each run of the chain is classed by outcome (§Live tests have three kinds,
-  section 2).
-- `testq.py submit --retest-why REASON` is the human override. A `--rows` job asks no permission.
-- Code: `src/RimMandrake/Utils/testq/retest.py`, `gaps.settled`.
+Full text: `src/RimMandrake/Utils/testq/retest.py` §The rule in full.
 
 Ledger: V3_ROLES_BUILD_EIGHT_CHAIRS_ONE_TABLE
 ## No limit without the danger it guards; parallel work is the default
