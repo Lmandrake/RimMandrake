@@ -1,13 +1,13 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":454521,"DISPATCH":29565,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"HOLDER.run-1796569030":830,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037} body_sha256=baf60902688f3b9a7681722f43c4fd6646d0f4eaa1a6ca30a03bdbcddbee60b0 -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":454521,"DISPATCH":29917,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"HOLDER.run-1796569030":830,"HOLDER.run-1796605750":849,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037} body_sha256=3dc6a93800736c03e0105781f1d350b21242bb91da6d48382c1082f31c5b0a21 -->
 # GimmeSomeSlack — mod ledger packet
-version 0.4.0 · stage offline_build · 728 events in 9 shards · reducer 1
-holder lease run-1796605750, token 13, last active 2026-12-07T01:11:31Z
+version 0.4.0 · stage blind_challenge · 730 events in 10 shards · reducer 1
+holder lease run-1796605750, token 13, last active 2026-12-07T01:14:46Z
 holder session 69e2d3c1-dc7a-4288-9ef0-14a206149f0b, context 471340 of ceiling 400000 — ROTATE DUE
 
-## Last checkpoint (HOLDER.run-1796569030, 2026-12-06T15:21:09Z)
-- done: Triage: the 12-01 rename stop (shock_reach_setting, shock_switch_plain) was a pipeline defect. Both bars were built 12-01 (2 -> 0); the lift ran only on the build branch, and 0.4.0 bars were no subset. Fixed at 438dd18029, test first; fresh read PASS.
-- next: Let the next Dispatch tick lift the stop and launch a builder batch on the 13 not-runnable 0.4.0 bars
-- ruled out: Stopped early, wrong kind of work, too big: the shock-switch builder resolved both of its bars; no builder was ever launched on the 13 new 0.4.0 bars
+## Last checkpoint (HOLDER.run-1796605750, 2026-12-07T01:14:46Z)
+- done: Steward hand step walk_bars_confirmed read and confirmed for walk_scavenger_base (decider sc_save_reload_wire_down: entry, scene entry and proof plot exist; offline selftest_gss_small_scenes 86/86; only LOOK_STAGE8 waits). Advanced 0.4.0 offline_build -> blind_challenge.
+- next: Let the Dispatch tick launch the 0.4.0 blind round (Stages 4 and 5) on the new and changed bars
+- ruled out: No other refusal at offline_build: every_bar_has_a_check_that_runs and judge_certificate passed; the walk bar owes no scene parts and no MISSING TOOL stop
 
 ## Open findings (83)
 (claimed fixes, awaiting a judge, on one line each with the oldest 39 open findings, named without their 'finding:': `modledger.py show --mod GimmeSomeSlack finding:<NAME>`)
@@ -319,6 +319,6 @@ spend recorded: USD 147.58, 73397505 tokens
 - open findings in brief: the oldest 39 on one line, their fix and accept by `modledger.py show --mod GimmeSomeSlack <subject>`
 - his answers and the bars' texts in brief (cut at 100 and 60 chars)
 - traps and refuted causes in brief (texts cut at 60 and 80 chars); traps on closed findings counted, not listed
-- the full history: 728 events (views/history.md; never read whole)
+- the full history: 730 events (views/history.md; never read whole)
 
-cursor: t=2026-12-07T01:11:39Z.1796605899805615549 (modledger.py since --mod GimmeSomeSlack t=2026-12-07T01:11:39Z.1796605899805615549 prints what changed after this packet)
+cursor: t=2026-12-07T01:14:46Z.1796606086389540070 (modledger.py since --mod GimmeSomeSlack t=2026-12-07T01:14:46Z.1796606086389540070 prints what changed after this packet)

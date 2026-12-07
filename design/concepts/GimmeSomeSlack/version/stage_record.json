@@ -2,10 +2,10 @@
   "schema": 1,
   "mod": "GimmeSomeSlack",
   "version": "0.4.0",
-  "stage": "offline_build",
-  "stage_label": "Offline build (Stage 3)",
-  "since": "2026-12-06T05:11:18-08:00",
-  "since_from": "advance by RUNNER",
+  "stage": "blind_challenge",
+  "stage_label": "Blind challenge, tests first (Stages 4 and 5)",
+  "since": "2026-12-06T17:14:39-08:00",
+  "since_from": "advance by BENCH",
   "at_door": false,
   "seeded": {
     "at": "2026-12-06T00:12:38-08:00",
@@ -14,8 +14,8 @@
     "previous": "version/stage_record_0.3.0.json"
   },
   "cycles": {
-    "visit": 0,
-    "total": 0
+    "visit": 1,
+    "total": 1
   },
   "pre_human_arrivals": 0,
   "spend": [],
@@ -49,6 +49,31 @@
         "version",
         "hold",
         "preflight_record"
+      ]
+    },
+    {
+      "from": "offline_build",
+      "to": "blind_challenge",
+      "at": "2026-12-06T17:14:39-08:00",
+      "by": "BENCH",
+      "why": "steward run RIMMANDRAKE_CONFIRM_GIMMESOMESLACK_OFFLINE_BUILD_HAND_RUN_TWO: the only refusal left was the hand step walk_bars_confirmed; read and holds",
+      "unit": "rm-detached-bench-rimmandrake-confirm-gimmesomeslack-offli-1796605942",
+      "item": "RIMMANDRAKE_CONFIRM_GIMMESOMESLACK_OFFLINE_BUILD_HAND_RUN_TWO",
+      "confirmed": {
+        "steward_confirms": "walk_scavenger_base: test_table.json decides it by sc_save_reload_wire_down and LOOK_STAGE8. sc_save_reload_wire_down (live_minimal, stage 6, tier gimmesomeslack): entry validation.py::scene_save_reload_wire_down exists (entry_exists true), scenes.json holds its entry (kind acceptance, control case, owed item RIMMANDRAKE_DECIDE_SLACK_WALK_BAR_CODE_PLAYS_NO_WEEK closed at b7ec75bf4f), proof_all.py imports save_wire_down and plays its plot on the one save and load, no MISSING TOOL raise, no owed scene parts (every_bar_has_a_check_that_runs passes with the bar in its scan); UNRUN today only because this run is offline, command named. Its offline selftest northstar/selftest_gss_small_scenes.py ran rc 0, 86/86 passed. LOOK_STAGE8 is his stage-8 walk. Verdict: the scene entry exists and only the look waits."
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "every_bar_has_a_check_that_runs",
+        "walk_bars_confirmed",
+        "game_side_build",
+        "mod_built",
+        "table_version",
+        "one_round",
+        "judge_certificate"
       ]
     }
   ]

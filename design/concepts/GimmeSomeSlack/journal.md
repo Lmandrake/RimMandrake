@@ -13,12 +13,12 @@ mods read alike.
 - **Design Version 0.1.0, locked** on his word 2026-11-13 ~3:40 PM PST (`version/VERSION.json`); the lock record pins the text
   at that word, `bf33322d77` (re-pinned 2026-11-14, steward's decision). Code: `src/RimMandrake/GimmeSomeSlack/` (C#, 62
   sources; C# SelfTest 4515 checks; `validation.py`; `northstar/proof_all.py`, the one dense live proof).
-- **Stage now:** Stage 3, offline build, since 2026-12-06 5:11 AM PST (`version/stage_record.json`).
+- **Stage now:** Stages 4 and 5, the blind challenge (tests first), since 2026-12-06 5:14 PM PST (`version/stage_record.json`).
 - **Bars:** 48 (23 inventory rows of `record.json` + 26 leaves of `tree.json`; `shock_reach_setting` is both, so 49 rows
   name 48 ids; `cords_draw_under_things` added by his card 2026-11-14). The test-and-stage table is
   `version/test_table.json` (read view `version/test_table.md`), made by the throwaway `version/make_test_table.py`. Of 48
   bars: 48 have a deciding test runnable today (counts as of now: "Waiting on").
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 5:11 AM PST).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 5:14 PM PST).
 - **Open questions for him:** "Questions for him", the last part of this top section.
 
 ### The vision (his root paragraph, `record.json` root, OWNER:1793895896496551063)
@@ -739,3 +739,13 @@ row 2; Stage 3 about $10.3 and 50 minutes (12:15 to 13:05 PST). No helpers, no g
 
 - Built the remaining 6 bars of 0.4.0 plus Ignition spark conversion and touched-file polish: safely retract broken wires colonist job (`RetractJob.cs`, `Defs/Aerial/RM_AerialWireJobs.xml`, `AerialMath.PlanRetract`/`RetractExempt`, `CompAerialAnchor.cs`, `RM_FallenWireShock.OnOwnRetract`, `Alert_WireDown.cs`), shock floor building/looks/power-draw/contacts/path-cost (`ShockFloorRule.cs`, `Defs/Aerial/RM_ShockFloor.xml`, `PlaceWorker_ShockFloor`, `ConduitStyles.cs`, `ConduitStylePicker.cs`, `RM_FallenWireShock.cs`, `RM_MapComponent_Aerial.cs`, `RM_LiveWirePathCost.cs`), shared body-aware zap rule & player messages (`ZapRule.cs`, `RM_FallenWireShock.cs`, `FloorEndShock.cs`), Ignition Wind sway & IgnitionLaw spark route (`IgnitionBridge.cs`, `AerialMath.CrossSpanWind`/`SwayFrameWithWindVector`/`RouteLiveWireIgnition`, `RM_MapComponent_Aerial.cs`), RimWorld 1.7 `UvRun` ribbon cuts, turned gravship stump rotation, batched auto-link chaining, Modern colour live frays (`CordMaterials.cs`), and live scene entries `SF1_shock_floor_live_and_dead`, `ZB1_zap_bodies_and_messages`, `IW1_wires_lean_with_ignition_wind`, plus retract in `WJ1_link_unlink_retract_jobs` (`validation_aerial.py`) and 0.4.0 settings rows in `human_review.py`.
 - Offline tests & certificate: `T_RETRACT_JOB_OFFLINE`, `T_SHOCK_FLOOR_OFFLINE`, `T_ZAP_RULE_OFFLINE`, `T_IGNITION_WIND_SWAY_OFFLINE`, and `T_IGNITION_SPARK_ROUTE_OFFLINE` added in `AerialSelfTest.cs` (365/365 aerial checks, 6155/6155 full SelfTest); recorded `red-seen` proofs for all 5 new tests and every stale decider (`T_CORE`, `T_LINE_RESTYLE_OFFLINE`, `T_SWITCH_LIGHT_OFFLINE`, `T_SWITCH_EXIT_STRAIGHT_OFFLINE`, `T_CORD_ENTERS_HOLE_OFFLINE`, `T_CORD_ENTRY_CENSUS`, `T_STUB_JOINS`, `T_FALLEN_CURVE_OFFLINE`, `T_LAUNCH_WARNING_OFFLINE`, `T_REJOIN_CLEARS_CUT_OFFLINE`); `maturation.py certificate GimmeSomeSlack --run` passed `OK` (54/54 bars certified). Bars not runnable reduced from 6 to 0 (walk_scavenger_base is Stage 8).
+
+### 2026-12-06 5:14 PM PST, stage change: Offline build (Stage 3) to Blind challenge, tests first (Stages 4 and 5) (by BENCH)
+
+- Why: steward run RIMMANDRAKE_CONFIRM_GIMMESOMESLACK_OFFLINE_BUILD_HAND_RUN_TWO: the only refusal left was the hand step walk_bars_confirmed; read and holds
+- Checks passed: order, by, version, hold, every_bar_has_a_check_that_runs, walk_bars_confirmed, game_side_build, mod_built, table_version, one_round, judge_certificate.
+- Steward confirms: walk_scavenger_base: test_table.json decides it by sc_save_reload_wire_down and LOOK_STAGE8. sc_save_reload_wire_down (live_minimal, stage 6, tier gimmesomeslack): entry validation.py::scene_save_reload_wire_down exists (entry_exists true), scenes.json holds its entry (kind acceptance, control case, owed item RIMMANDRAKE_DECIDE_SLACK_WALK_BAR_CODE_PLAYS_NO_WEEK closed at b7ec75bf4f), proof_all.py imports save_wire_down and plays its plot on the one save and load, no MISSING TOOL raise, no owed scene parts (every_bar_has_a_check_that_runs passes with the bar in its scan); UNRUN today only because this run is offline, command named. Its offline selftest northstar/selftest_gss_small_scenes.py ran rc 0, 86/86 passed. LOOK_STAGE8 is his stage-8 walk. Verdict: the scene entry exists and only the look waits.
+- Blind cycle 1 of this visit (1 in all).
+- Was, "Stage now": - **Stage now:** Stage 3, offline build, since 2026-12-06 5:11 AM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 5:11 AM PST).
+- Record: `version/stage_record.json`.
