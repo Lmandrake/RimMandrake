@@ -1,0 +1,1495 @@
+{
+  "script": "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_ONE_RUN_TWO.det\\src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py",
+  "started": 1796631015.9307125,
+  "mode": "live",
+  "calls": [
+    {
+      "tool": "jawa/destroy_batch",
+      "args": {
+        "rects": "62,62,18,10",
+        "categories": "Building,Plant,Item,Filth"
+      },
+      "result": {
+        "success": true,
+        "message": "Destroyed 23 thing(s) across 180 cell(s).",
+        "cellsExamined": 180,
+        "outOfBounds": 0,
+        "destroyed": 23,
+        "pawnsSkipped": 0,
+        "undestroyableSkipped": 0,
+        "perCategory": {
+          "Filth": 5,
+          "Plant": 17,
+          "Item": 1
+        },
+        "samples": [
+          {
+            "x": 63,
+            "z": 62,
+            "def": "Filth_RubbleRock",
+            "category": "Filth"
+          },
+          {
+            "x": 63,
+            "z": 64,
+            "def": "Plant_Grass",
+            "category": "Plant"
+          },
+          {
+            "x": 64,
+            "z": 70,
+            "def": "Plant_Bush",
+            "category": "Plant"
+          },
+          {
+            "x": 65,
+            "z": 67,
+            "def": "Plant_Grass",
+            "category": "Plant"
+          },
+          {
+            "x": 66,
+            "z": 65,
+            "def": "Plant_PincushionCactus",
+            "category": "Plant"
+          },
+          {
+            "x": 66,
+            "z": 67,
+            "def": "Plant_Grass",
+            "category": "Plant"
+          },
+          {
+            "x": 66,
+            "z": 69,
+            "def": "Plant_Grass",
+            "category": "Plant"
+          },
+          {
+            "x": 66,
+            "z": 71,
+            "def": "Plant_Grass",
+            "category": "Plant"
+          }
+        ],
+        "readBack": {
+          "ok": true,
+          "tool": "jawa/destroy_batch",
+          "faults": [],
+          "frameOpen": 27250,
+          "frameReply": 27250,
+          "sameFrame": true,
+          "rows": 23,
+          "rowsWrong": 0,
+          "wrong": [],
+          "made": [
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12566",
+              "x": 63,
+              "z": 62,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass6348",
+              "x": 63,
+              "z": 64,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Bush5479",
+              "x": 64,
+              "z": 70,
+              "got": {
+                "def": "Plant_Bush",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass4096",
+              "x": 65,
+              "z": 67,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_PincushionCactus8731",
+              "x": 66,
+              "z": 65,
+              "got": {
+                "def": "Plant_PincushionCactus",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass5366",
+              "x": 66,
+              "z": 67,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass4252",
+              "x": 66,
+              "z": 69,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass4448",
+              "x": 66,
+              "z": 71,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass6482",
+              "x": 67,
+              "z": 63,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass5406",
+              "x": 67,
+              "z": 65,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass9123",
+              "x": 67,
+              "z": 66,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass4079",
+              "x": 68,
+              "z": 62,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Bush6886",
+              "x": 68,
+              "z": 69,
+              "got": {
+                "def": "Plant_Bush",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass9487",
+              "x": 69,
+              "z": 67,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass6729",
+              "x": 69,
+              "z": 68,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Dandelion3970",
+              "x": 70,
+              "z": 71,
+              "got": {
+                "def": "Plant_Dandelion",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Dandelion7333",
+              "x": 71,
+              "z": 68,
+              "got": {
+                "def": "Plant_Dandelion",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass3283",
+              "x": 72,
+              "z": 67,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12645",
+              "x": 78,
+              "z": 64,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12647",
+              "x": 78,
+              "z": 65,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "ChunkMarble18696",
+              "x": 79,
+              "z": 64,
+              "got": {
+                "def": "ChunkMarble",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12654",
+              "x": 79,
+              "z": 65,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12656",
+              "x": 79,
+              "z": 66,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            }
+          ],
+          "leftBlocking": 0,
+          "leftKept": 0,
+          "left": [],
+          "digest": "c51b2b233a5330f4"
+        },
+        "ticksGame": 2,
+        "operation": {
+          "OperationId": "op_81d07d1de12e480e820ae928b0a634ec",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 12
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2
+        }
+      }
+    },
+    {
+      "tool": "jawa/set_terrain_batch",
+      "args": {
+        "ops": "Soil:62,62,18,10"
+      },
+      "result": {
+        "success": true,
+        "message": "Applied 1/1 op(s): 149 cell(s) changed, 31 already correct.",
+        "layer": "top",
+        "opsRequested": 1,
+        "opsApplied": 1,
+        "cellsRequested": 180,
+        "cellsChanged": 149,
+        "cellsAlreadyCorrect": 31,
+        "cellsOutOfBounds": 0,
+        "cellsFailedVerify": 0,
+        "refreshed": true,
+        "cellsRefreshed": 149,
+        "errors": [],
+        "samples": [
+          {
+            "x": 62,
+            "z": 62,
+            "before": "Soil",
+            "after": "Soil",
+            "applied": true
+          },
+          {
+            "x": 62,
+            "z": 63,
+            "before": "Soil",
+            "after": "Soil",
+            "applied": true
+          },
+          {
+            "x": 62,
+            "z": 64,
+            "before": "Gravel",
+            "after": "Soil",
+            "applied": true
+          },
+          {
+            "x": 62,
+            "z": 65,
+            "before": "Gravel",
+            "after": "Soil",
+            "applied": true
+          },
+          {
+            "x": 62,
+            "z": 66,
+            "before": "Gravel",
+            "after": "Soil",
+            "applied": true
+          },
+          {
+            "x": 62,
+            "z": 67,
+            "before": "Gravel",
+            "after": "Soil",
+            "applied": true
+          },
+          {
+            "x": 62,
+            "z": 68,
+            "before": "Gravel",
+            "after": "Soil",
+            "applied": true
+          },
+          {
+            "x": 62,
+            "z": 69,
+            "before": "Gravel",
+            "after": "Soil",
+            "applied": true
+          }
+        ],
+        "mapSize": {
+          "x": 250,
+          "z": 250
+        },
+        "readBack": {
+          "ok": true,
+          "tool": "jawa/set_terrain_batch",
+          "faults": [],
+          "frameOpen": 27252,
+          "frameReply": 27252,
+          "sameFrame": true,
+          "rows": 180,
+          "rowsWrong": 0,
+          "wrong": [],
+          "made": [
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 62,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 63,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 64,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 65,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 66,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 67,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 68,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 69,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 70,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 62,
+              "z": 71,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 62,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 63,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 64,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 65,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 66,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 67,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 68,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 69,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 70,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 63,
+              "z": 71,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 62,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 63,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 64,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 65,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 66,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 67,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 68,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 69,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 70,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 64,
+              "z": 71,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 65,
+              "z": 62,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 65,
+              "z": 63,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 65,
+              "z": 64,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 65,
+              "z": 65,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 65,
+              "z": 66,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 65,
+              "z": 67,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 65,
+              "z": 68,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 65,
+              "z": 69,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 65,
+              "z": 70,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 65,
+              "z": 71,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 66,
+              "z": 62,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 66,
+              "z": 63,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 66,
+              "z": 64,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 66,
+              "z": 65,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 66,
+              "z": 66,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 66,
+              "z": 67,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 66,
+              "z": 68,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 66,
+              "z": 69,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 66,
+              "z": 70,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 66,
+              "z": 71,
+              "got": {
+                "terrain": "Soil"
+              }
+            }
+          ],
+          "leftBlocking": 0,
+          "leftKept": 0,
+          "left": [],
+          "digest": "2a2b2f339c75e327"
+        },
+        "ticksGame": 2,
+        "operation": {
+          "OperationId": "op_59cd6d43ea9b4990ba90c9141a6ac417",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 16
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2
+        }
+      }
+    },
+    {
+      "tool": "jawa/set_roof_batch",
+      "args": {
+        "ops": "None:62,62,18,10"
+      },
+      "result": {
+        "success": true,
+        "message": "Roofed 0 cell(s) across 1 op(s).",
+        "opsRequested": 1,
+        "cellsChanged": 0,
+        "cellsFailedVerify": 0,
+        "cellsOutOfBounds": 0,
+        "perDef": {},
+        "errors": [],
+        "ticksGame": 2,
+        "operation": {
+          "OperationId": "op_f08c00e4835d4c838d46af992e6d29f2",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 1
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2
+        }
+      }
+    },
+    {
+      "tool": "jawa/weather_set",
+      "args": {
+        "weather": "Clear",
+        "lockWeather": true
+      },
+      "result": {
+        "success": true,
+        "before": "Clear",
+        "after": "Clear",
+        "lockInForce": true,
+        "gamePaused": true,
+        "notes": [
+          "registered a PERMANENT GameCondition_ForceWeather - this is the only durable weather control"
+        ],
+        "ticksGame": 2,
+        "operation": {
+          "OperationId": "op_1d0989a5a82c4ccd8811ae8039b65e6e",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 4
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2
+        }
+      }
+    },
+    {
+      "tool": "jawa/build_batch",
+      "args": {
+        "ops": "RM_LiquidTank:66,66;RM_LiquidTank:72,66;RM_UniversalPipe:66,66;RM_UniversalPipe:67,66;RM_UniversalPipe:68,66;RM_UniversalPipe:69,66;RM_UniversalPipe:70,66;RM_UniversalPipe:71,66;RM_UniversalPipe:72,66;RM_UniversalPipe:73,66;RM_UniversalPipe:74,66;RM_UniversalPipe:75,66;RM_SprinklerHead:75,66",
+        "faction": "player",
+        "wipeExisting": false
+      },
+      "result": {
+        "success": true,
+        "partial": false,
+        "placed": 13,
+        "survived": 13,
+        "lostToLaterOps": 0,
+        "failedCount": 0,
+        "failed": [],
+        "displacedCount": 0,
+        "displaced": [],
+        "placeWorkerWarningsCount": 0,
+        "placeWorkerWarnings": [],
+        "qualityIgnoredForDefs": [],
+        "message": "13 placed.",
+        "note": "Walls create NO roof - roof separately. Run jawa/map_commit after the batch.",
+        "things": [
+          {
+            "def": "RM_LiquidTank",
+            "x": 66,
+            "z": 66,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 220,
+            "maxHitPoints": 220,
+            "destroyed": false
+          },
+          {
+            "def": "RM_LiquidTank",
+            "x": 72,
+            "z": 66,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 220,
+            "maxHitPoints": 220,
+            "destroyed": false
+          },
+          {
+            "def": "RM_UniversalPipe",
+            "x": 66,
+            "z": 66,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 100,
+            "maxHitPoints": 100,
+            "destroyed": false
+          },
+          {
+            "def": "RM_UniversalPipe",
+            "x": 67,
+            "z": 66,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 100,
+            "maxHitPoints": 100,
+            "destroyed": false
+          },
+          {
+            "def": "RM_UniversalPipe",
+            "x": 68,
+            "z": 66,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 100,
+            "maxHitPoints": 100,
+            "destroyed": false
+          },
+          {
+            "def": "RM_UniversalPipe",
+            "x": 69,
+            "z": 66,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 100,
+            "maxHitPoints": 100,
+            "destroyed": false
+          },
+          {
+            "def": "RM_UniversalPipe",
+            "x": 70,
+            "z": 66,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 100,
+            "maxHitPoints": 100,
+            "destroyed": false
+          },
+          {
+            "def": "RM_UniversalPipe",
+            "x": 71,
+            "z": 66,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 100,
+            "maxHitPoints": 100,
+            "destroyed": false
+          }
+        ],
+        "readBack": {
+          "ok": true,
+          "tool": "jawa/build_batch",
+          "faults": [],
+          "frameOpen": 27255,
+          "frameReply": 27255,
+          "sameFrame": true,
+          "rows": 13,
+          "rowsWrong": 0,
+          "wrong": [],
+          "made": [
+            {
+              "op": "thing",
+              "id": "RM_LiquidTank21169",
+              "x": 66,
+              "z": 66,
+              "got": {
+                "cell": "66,66",
+                "def": "RM_LiquidTank",
+                "faction": "PlayerColony",
+                "hp": "220",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_LiquidTank21170",
+              "x": 72,
+              "z": 66,
+              "got": {
+                "cell": "72,66",
+                "def": "RM_LiquidTank",
+                "faction": "PlayerColony",
+                "hp": "220",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_UniversalPipe21171",
+              "x": 66,
+              "z": 66,
+              "got": {
+                "cell": "66,66",
+                "def": "RM_UniversalPipe",
+                "faction": "PlayerColony",
+                "hp": "100",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_UniversalPipe21172",
+              "x": 67,
+              "z": 66,
+              "got": {
+                "cell": "67,66",
+                "def": "RM_UniversalPipe",
+                "faction": "PlayerColony",
+                "hp": "100",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_UniversalPipe21173",
+              "x": 68,
+              "z": 66,
+              "got": {
+                "cell": "68,66",
+                "def": "RM_UniversalPipe",
+                "faction": "PlayerColony",
+                "hp": "100",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_UniversalPipe21174",
+              "x": 69,
+              "z": 66,
+              "got": {
+                "cell": "69,66",
+                "def": "RM_UniversalPipe",
+                "faction": "PlayerColony",
+                "hp": "100",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_UniversalPipe21175",
+              "x": 70,
+              "z": 66,
+              "got": {
+                "cell": "70,66",
+                "def": "RM_UniversalPipe",
+                "faction": "PlayerColony",
+                "hp": "100",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_UniversalPipe21176",
+              "x": 71,
+              "z": 66,
+              "got": {
+                "cell": "71,66",
+                "def": "RM_UniversalPipe",
+                "faction": "PlayerColony",
+                "hp": "100",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_UniversalPipe21177",
+              "x": 72,
+              "z": 66,
+              "got": {
+                "cell": "72,66",
+                "def": "RM_UniversalPipe",
+                "faction": "PlayerColony",
+                "hp": "100",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_UniversalPipe21178",
+              "x": 73,
+              "z": 66,
+              "got": {
+                "cell": "73,66",
+                "def": "RM_UniversalPipe",
+                "faction": "PlayerColony",
+                "hp": "100",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_UniversalPipe21179",
+              "x": 74,
+              "z": 66,
+              "got": {
+                "cell": "74,66",
+                "def": "RM_UniversalPipe",
+                "faction": "PlayerColony",
+                "hp": "100",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_UniversalPipe21180",
+              "x": 75,
+              "z": 66,
+              "got": {
+                "cell": "75,66",
+                "def": "RM_UniversalPipe",
+                "faction": "PlayerColony",
+                "hp": "100",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_SprinklerHead21181",
+              "x": 75,
+              "z": 66,
+              "got": {
+                "cell": "75,66",
+                "def": "RM_SprinklerHead",
+                "faction": "PlayerColony",
+                "hp": "60",
+                "rot": "0",
+                "standing": "True"
+              }
+            }
+          ],
+          "leftBlocking": 0,
+          "leftKept": 0,
+          "left": [],
+          "digest": "82f938ae08e237a5"
+        },
+        "ticksGame": 2,
+        "operation": {
+          "OperationId": "op_df5097386e494b53a2d8bdfec8071b8b",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 8
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2
+        }
+      }
+    },
+    {
+      "tool": "jawa/static_call",
+      "args": {
+        "type": "RimMandrake.FlowWorks.LiquidTypes.FlowWorksTankDebug",
+        "method": "ProofSetTank",
+        "arg": "66,66;RM_Liquid_FreshWater;40000"
+      },
+      "result": {
+        "success": false,
+        "message": "REFUSED (this companion refuses undeclared arguments): JawaBenchTerrainTools.StaticCall was given argument(s) it does not declare: arg. Accepted: ctx, cancellationToken, type, method, args",
+        "exception": "System.ArgumentException: REFUSED (this companion refuses undeclared arguments): JawaBenchTerrainTools.StaticCall was given argument(s) it does not declare: arg. Accepted: ctx, cancellationToken, type, method, args\r\n[Ref E9CA1AF8]\n   at JawaBench.BridgeTools.JawaBenchArgGuard.Prefix(MethodInfo method, IReadOnlyDictionary`2 arguments) in JawaBench.BridgeTools.dll:token 0x6003bb9+0x362\r\n   at RimBridgeServer.AnnotatedExtensionCapabilityProvider.BindArguments(MethodInfo method, IDictionary`2 arguments, IRimBridgeContext sdkContext, CancellationToken cancellationToken) in RimBridgeServer.dll:token 0x6000fa5+0x0\r\n   at RimBridgeServer.AnnotatedExtensionCapabilityProvider.InvokeMethodAsync(ToolClass toolClass, MethodInfo method, IDictionary`2 arguments, IRimBridgeContext sdkContext, CancellationToken cancellationToken) in RimBridgeServer.dll:token 0x6000f9c+0x0\r\n   at RimBridgeServer.RimBridgeAsyncScheduler.<>c__DisplayClass5_0.<<RunAsync>b__1>d.MoveNext() in RimBridgeServer.dll:token 0x6001f0c+0xce\r\n--- End of stack trace from previous location ---\r\n   at RimBridgeServer.Core.OperationRunner.RunAsync(Func`2 func, OperationExecutionOptions options, CancellationToken cancellationToken) in RimBridgeServer.Core.dll:token 0x600024f+0x302\n    - PREFIX mandrake.jawabench.argguard: RimBridgeServer.AnnotatedExtensionCapabilityProvider.BindArguments <- Void JawaBench.BridgeTools.JawaBenchArgGuard:Prefix(MethodInfo method, IReadOnlyDictionary`2 arguments)",
+        "operation": {
+          "OperationId": "op_1fa545157d514ed4b14ac556c3d3265c",
+          "Status": "Failed",
+          "Success": false,
+          "DurationMs": 2,
+          "Warnings": [
+            {
+              "Code": "arguments.unknown",
+              "Message": "Ignored unknown argument(s) arg. Valid parameters: type, method, args."
+            }
+          ],
+          "Error": {
+            "Code": "capability.failed",
+            "Message": "REFUSED (this companion refuses undeclared arguments): JawaBenchTerrainTools.StaticCall was given argument(s) it does not declare: arg. Accepted: ctx, cancellationToken, type, method, args",
+            "ExceptionType": "System.ArgumentException",
+            "Details": "System.ArgumentException: REFUSED (this companion refuses undeclared arguments): JawaBenchTerrainTools.StaticCall was given argument(s) it does not declare: arg. Accepted: ctx, cancellationToken, type, method, args\r\n[Ref E9CA1AF8]\n   at JawaBench.BridgeTools.JawaBenchArgGuard.Prefix(MethodInfo method, IReadOnlyDictionary`2 arguments) in JawaBench.BridgeTools.dll:token 0x6003bb9+0x362\r\n   at RimBridgeServer.AnnotatedExtensionCapabilityProvider.BindArguments(MethodInfo method, IDictionary`2 arguments, IRimBridgeContext sdkContext, CancellationToken cancellationToken) in RimBridgeServer.dll:token 0x6000fa5+0x0\r\n   at RimBridgeServer.AnnotatedExtensionCapabilityProvider.InvokeMethodAsync(ToolClass toolClass, MethodInfo method, IDictionary`2 arguments, IRimBridgeContext sdkContext, CancellationToken cancellationToken) in RimBridgeServer.dll:token 0x6000f9c+0x0\r\n   at RimBridgeServer.RimBridgeAsyncScheduler.<>c__DisplayClass5_0.<<RunAsync>b__1>d.MoveNext() in RimBridgeServer.dll:token 0x6001f0c+0xce\r\n--- End of stack trace from previous location ---\r\n   at RimBridgeServer.Core.OperationRunner.RunAsync(Func`2 func, OperationExecutionOptions options, CancellationToken cancellationToken) in RimBridgeServer.Core.dll:token 0x600024f+0x302\n    - PREFIX mandrake.jawabench.argguard: RimBridgeServer.AnnotatedExtensionCapabilityProvider.BindArguments <- Void JawaBench.BridgeTools.JawaBenchArgGuard:Prefix(MethodInfo method, IReadOnlyDictionary`2 arguments)"
+          }
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2
+        }
+      }
+    }
+  ],
+  "site": {
+    "site": "calm",
+    "save": "RM_TestSite_calm_v3",
+    "utc": "2026-12-07T08:10:15Z",
+    "problems": [],
+    "load_s": 3.3,
+    "quietMap": {
+      "profile": "quiet_site",
+      "suite": "isolated",
+      "row": "test_site_saves_load_calm",
+      "topic": null,
+      "controls": [
+        {
+          "name": "threat_structures_cleared",
+          "what": "hostile threat structures vanished at setup (vitals classifier: turret, spawner, dormant, condition causer, non-humanlike faction); keep_defs spared",
+          "hides": "hive/infestation/mech-cluster interactions; insect-faction behaviour on the site",
+          "readBack": {
+            "removed": [],
+            "threatsAfter": 0,
+            "kept": 0,
+            "errors": []
+          }
+        },
+        {
+          "name": "hostiles_removed",
+          "what": "hostile pawns present at setup removed by Vanish (no death action, no corpse)",
+          "hides": "combat interactions with the mod's things",
+          "readBack": {
+            "acted": 0,
+            "residue": []
+          }
+        },
+        {
+          "name": "proximity_letters_sent",
+          "what": "every CompProximityLetter marked sent (the mapgen void monolith's 'Fallen monolith')",
+          "hides": "the Anomaly monolith discovery letter and any mod building's proximity letter",
+          "readBack": {
+            "letters": [
+              [
+                "VoidMonolith",
+                "Fallen monolith",
+                true
+              ]
+            ],
+            "unsentAfter": 0
+          }
+        },
+        {
+          "name": "modal_broker",
+          "what": "explicit window handlers only (MODAL_HANDLERS); an unknown force-pause window is CAPTURED and blocks the row, never closed blindly; the same window still open after its handler escalates",
+          "hides": "the handled dialog's other choices (VEF new-faction: 'Do nothing' means the faction is not spawned)",
+          "readBack": {
+            "handled": [
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 192,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:163:4:18",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 193,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:164:4:18",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 194,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:165:4:18",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 195,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:166:4:18",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 196,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:167:4:21",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 197,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:168:4:21",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 198,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:169:4:21",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 199,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:170:4:24",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 200,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:171:4:24",
+                "closed": true,
+                "error": null
+              }
+            ],
+            "unknown": []
+          }
+        }
+      ],
+      "notSuppressed": [
+        "active quests and their parts (never ended by default: ending a quest changes the world)",
+        "scenario parts (ScenPart_CreateIncident ticks outside the storyteller)",
+        "existing game conditions, map/world/game components and mod tickers",
+        "hives and other pawn-spawning structures, births, egg hatching, breeders",
+        "pending drop pods / shuttles / transporters, caravans and world pawns arriving",
+        "weather transitions, fires, existing hostile behaviour"
+      ],
+      "keepDefs": [],
+      "events": [],
+      "problems": [],
+      "verify": null,
+      "arrivals": [],
+      "note": "enableStoryteller is not saved with the game: re-apply after any load"
+    },
+    "sky": {
+      "weather": [
+        {
+          "after": "Clear",
+          "ok": true
+        },
+        {
+          "after": "Clear",
+          "ok": true
+        }
+      ],
+      "extinguished": 0,
+      "strayFires": 0,
+      "verified": true,
+      "error": null
+    },
+    "check": {
+      "site": "calm",
+      "utc": "2026-12-07T08:10:21Z",
+      "problems": [],
+      "map": {
+        "tile": 112579,
+        "mapId": 0,
+        "sizeX": 250,
+        "sizeZ": 250,
+        "mapBiome": "AridShrubland",
+        "outdoorTempNow": 13.9428425
+      },
+      "foggedCells": 0,
+      "triggers": 0,
+      "danger": [],
+      "ruins": 0,
+      "hostiles": [],
+      "threatStructures": [],
+      "fires": 0,
+      "weather": {
+        "current": "Clear",
+        "rainRate": 0.0
+      },
+      "colonists": [
+        [
+          "Human475",
+          false
+        ],
+        [
+          "Human478",
+          false
+        ],
+        [
+          "Human483",
+          false
+        ]
+      ],
+      "verified": true
+    },
+    "ready_s": 5.5,
+    "verified": true
+  },
+  "scene": "scene_two_liquids_one_network",
+  "rows": [
+    {
+      "id": "scene_two_liquids_one_network_staging",
+      "status": "UNMEASURED",
+      "kind": "HARNESS",
+      "detail": "AssertionError(\"jawa/static_call refused: {'success': False, 'message': 'REFUSED (this companion refuses undeclared arguments): JawaBenchTerrainTools.StaticCall was given argument(s) it does not declare: arg. Accepted: ctx, cancellationToken, type, method, args', 'exception': 'System.ArgumentException: REFUSED (this companion refuses undeclared arguments): JawaBenchTerrainTools.StaticCall was give"
+    }
+  ],
+  "status": "FAIL",
+  "error": "AssertionError(\"rows not all PASS: [('scene_two_liquids_one_network_staging', 'UNMEASURED')]\")",
+  "finished": 1796631030.0860054
+}

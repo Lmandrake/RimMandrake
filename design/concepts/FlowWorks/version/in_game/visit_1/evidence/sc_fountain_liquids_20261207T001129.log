@@ -1,0 +1,2 @@
+FAIL \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_ONE_RUN_TWO.det\design\concepts\FlowWorks\version\in_game\visit_1\evidence\sc_fountain_liquids_20261207T001129.json AssertionError("rows not all PASS: [('FLQ_distinct_liquid_motion', 'UNMEASURED'), ('FLQ_freeze_and_painted_fallback', 'UNMEASURED'), ('FLQ_no_new_error_line', 'PASS')]")
+[bridge split] 14.1 s wall: load 0.3 / ticks 0.1 / reads 1.5 / other 2.1 / outside calls 10.0 s

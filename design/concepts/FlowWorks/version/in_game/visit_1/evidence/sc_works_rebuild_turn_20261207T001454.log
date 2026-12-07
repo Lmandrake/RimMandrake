@@ -1,0 +1,2 @@
+FAIL \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_ONE_RUN_TWO.det\design\concepts\FlowWorks\version\in_game\visit_1\evidence\sc_works_rebuild_turn_20261207T001454.json AssertionError("rows not all PASS: [('WRT_footprints_approved', 'UNMEASURED'), ('WRT_labels_refurbished', 'UNMEASURED'), ('WRT_ports_per_rotation', 'UNMEASURED'), ('WRT_no_new_error_line', 'PASS')]")
+[bridge split] 15.0 s wall: load 0.3 / ticks 0.1 / reads 1.2 / other 2.0 / outside calls 11.3 s

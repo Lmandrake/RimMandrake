@@ -1,0 +1,2 @@
+FAIL \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_ONE_RUN_TWO.det\design\concepts\FlowWorks\version\in_game\visit_1\evidence\sc_wet_sluice_face_20261207T001337.json AssertionError("rows not all PASS: [('WSF_face_on_sluice_reaches_panel', 'PASS'), ('WSF_side_view_sluice_reaches_panel', 'PASS'), ('WSF_no_new_error_line', 'FAIL')]")
+[bridge split] 15.3 s wall: load 0.3 / ticks 0.2 / reads 1.1 / other 2.1 / outside calls 11.5 s

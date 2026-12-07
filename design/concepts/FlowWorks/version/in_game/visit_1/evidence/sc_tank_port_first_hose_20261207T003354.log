@@ -1,0 +1,11 @@
+ACCEPT src/RimMandrake/FlowWorks/northstar/scene_tank_port_first_hose.py at fe2007bf9236
+ACCEPT src/RimMandrake/FlowWorks/northstar/scene_tank_port_first_hose.py: FAULT NO_GAME: the bridge did not answer (python.exe, not WSL python, reaches it): cannot reach the bridge from WSL, and no amount of retrying will fix it.
+  RimBridge binds Windows loopback; WSL2 is NAT-mode, so 127.0.0.1:5174 has no route from here.
+  This says NOTHING about whether RimWorld is running.
+  Re-run under Windows Python:  python.exe src/RimMandrake/FlowWorks/northstar/scene_tank_port_first_hose.py accept src/RimMandrake/FlowWorks/northstar/scene_tank_port_first_hose.py --game ArchBig | done: nothing
+lock      done        drives under a take that was there: drives under the take of ArchBig: HELD by BENCH since 23:58 PST (35 min), for: FlowWorks in-game acceptance visit 1 [holder process pid 1471018 alive] (this process tree)
+identify  refused     nothing changed
+load      not reached nothing changed
+settle    not reached nothing changed
+calm      not reached nothing changed
+arm       not reached nothing changed. For a kept run, use scene.py judge.
