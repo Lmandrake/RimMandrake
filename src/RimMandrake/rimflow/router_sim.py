@@ -447,8 +447,11 @@ class Simulation:
         self.starts += 1
         self.record("pickup", a.state, item)
 
-    def reconciliation(self, item, started):
+    def reconciliation(self, item, started, attempt):
         a = self.attempts[item]
+        if a.id != attempt:
+            self.record("reconciliation", "old receipt", item)
+            return
         if a.state not in {"sending", "unknown"}:
             return
         if a.unseen_end is not None:

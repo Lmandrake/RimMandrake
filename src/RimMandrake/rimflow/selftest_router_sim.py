@@ -55,6 +55,22 @@ def t_event_arrival_and_pickup_are_distinct():
     check.assertEqual(sim.starts, 1)
 
 
+    pickup = {"item": "a", "host": S.ARCH, "provider": "Claude", "lose_ack": True}
+    no_start = {"item": "a", "attempt": 1, "started": False}
+    sim = S.replay([
+        [0, "file", {"item": "a"}],
+        [1, "pickup", pickup],
+        [2, "reconciliation", no_start],
+        [3, "pickup", pickup],
+        [4, "reconciliation", no_start],
+        [5, "pickup", pickup],
+    ])
+    check.assertEqual(sim.starts, 2, sim.trace)
+    check.assertEqual(sim.attempts["a"].id, 2)
+    check.assertEqual(sim.attempts["a"].state, "unknown")
+    check.assertIn([5, "pickup", "claimed", "a"], sim.trace)
+
+
 def t_quota_truth_and_observations_are_distinct():
     sim = S.replay([
         [0, "meter", {"pool": "codex", "weekly": 8, "reset": 5}],

@@ -570,7 +570,7 @@
       [0, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude"}],
       [1, "stop", {"item": "a", "lost_reply": true}],
       [2, "plan", {"item": "a"}],
-      [3, "reconciliation", {"item": "a", "started": true}]
+      [3, "reconciliation", {"item": "a", "started": true, "attempt": 1}]
     ],
     "expect": [
       [1, "stop", "COULD NOT LOOK", "a"],
