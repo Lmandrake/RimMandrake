@@ -1,3 +1,0 @@
-A Python module that another folder loads by file path (importlib spec_from_file_location) must put its own folder on sys.path before its first sibling import. A selftest that runs beside the module has the folder on sys.path already, so only a clean interpreter (python3 -I, cwd /) that loads it by path sees the fault. 907198bc0d moved a settings_source import above the sys.path line in host_work_switch.py and mod_owner_hold.py; every testq fill crashed for about 90 min and the steward read it as IDLE_EMPTY.
-item: STEVE_LANE_UNSTICK_IDLE_UNOWNED_IDLEEMPTY_JZIADU
-home: src/RimMandrake/rimflow/selftest_host_work_switch.py

@@ -1,3 +1,0 @@
-A plain 'modcheck run <Mod>' composes MINIMAL plus the mod (29 mods on SteveDesktop, 2026-12-05), not the mod's small list, and restores the before-list after: a Graffiti live pass ran on that list and its rows were void. For a pass on the small list: stop the game, 'modset_builder.py --tier <small_list tier> --apply' (instance a also wants --not-my-bridge under game_lock.py run), launch, then run modcheck with MODCHECK_KEEP_MODLIST=1 listed in WSLENV with no /u flag (/u only flows Windows to WSL; runner.keep_modlist refuses the dropped variable by name). Check the load with jawa/running_mods, not ModsConfig.
-item: RIMMANDRAKE_LIFT_GRAFFITI_HOLD_AND_START_ITS_BUNDLE_WHEN_PREP_LANDS
-home: skills/rimworld-load-round/SKILL.md

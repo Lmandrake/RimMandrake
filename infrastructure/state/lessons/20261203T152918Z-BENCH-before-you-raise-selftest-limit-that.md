@@ -1,3 +1,5 @@
 Before you raise a selftest limit that a change crosses, read the boundary page of the code under test: the limit can be a promise of that page (selftest_game_lock's 850 query line events is the one-game-lock page's cap). Re-basing it breaks the promise; reduce the work instead (the fresh reader did so at d985951031 by trimming game_lock.py's query work to 832).
+
+Corrected 2026-12-07 (crystallize 2026W50): the example is out of date; the general act (read the boundary page before you raise a selftest limit) stands. 60b345100d4 (2026-12-03 10:14 AM PST) changed the one-game-lock page's cap to 10,000 executed line events per query (design/specs/2026-11-21-one-game-lock/boundary.md line 121) and set selftest_game_lock's limit from that danger, not from a high-water mark: the 850 limit (mark plus 10%) had refused two publishes of ordinary control.py changes. Do not trim game_lock query work to get under 850.
 item: RIMMANDRAKE_LAND_SCAN_FIX_BRANCHES_MAC_ONLY_REDS_STOPPED
 home: skills/clone-landing-commits/SKILL.md
