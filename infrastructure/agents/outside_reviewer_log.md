@@ -3429,3 +3429,11 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced to `2ca25cca47c`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_FE8D1680E2_WITH_FRESH_EYES` (RC=0, 20 lines), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2197 matched`: 2033 read, 164 flagged, 0 left), Kind 4 `rulings.csv` (336 BARE rows / 335 unique, 0 missing from 39 files under `infrastructure/agents/outside_review/rulings_digest/*.md`), and Kind 5 def audit (0 XML files changed under `src/` since `0a3d99d3ee2`; all 136 mods under `src/` current). No review jobs left across job kinds 1 through 5.
 - landed: main (with this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+## SCAN_UNREAD_PIPELINE level-idle-designer-clone boundary.md (1 updated file)   Sun Dec  6 18:25:44 PST 2026
+- files: design/specs/2026-11-29-level-idle-designer-clone/boundary.md
+- result: CLEAN
+- what: Read updated `design/specs/2026-11-29-level-idle-designer-clone/boundary.md` whole against `src/RimMandrake/rimflow/role_launch.py` (`concepts_behind`, `level_idle_clone`, `role_switched_off`, `chain_ask`, `chain_sweep`, `decide_roles`), `src/RimMandrake/rimflow/control.py` (`switches`, `_live`), and `src/RimMandrake/rimflow/selftest_designer_chain.py` (whole). Verified `boundary_check.py` covers 2 of 2 promises (`idle-clone-levelled`, `cap-quiet-while-role-off`) and `selftest_designer_chain.py` passes (all checks green, isolated control store). Marked clean; `gemini_scan_census.py` reads `RESULT: 0 left of 2197 matched`.
+- landed: main (with this log entry and clean record)
+- machine: nothing
