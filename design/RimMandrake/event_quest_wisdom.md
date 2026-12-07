@@ -1,6 +1,6 @@
 # Event and quest wisdom: what the crew/event mods teach before they retire
 
-_Written 2026-10-10 by the FOUNDRY seat (since retired) on the owner's typed order: retire the mods that add crew and events,
+_Written 2026-10-10 by the FOUNDRY seat (since retired) on the user's typed order: retire the mods that add crew and events,
 "but study them so we can make our own custom quests like this easily ... Study them deeply and make
 skills about it." Offline pass: mod XML read from the installed folders, every DLL decompiled with
 `ilspycmd` (1.6 assemblies), vanilla engine claims checked against decompiled 1.6 through RimSage and
@@ -536,7 +536,7 @@ Engine checks (RimSage loaded): VERIFIED the target: vanilla `Defs/Core/MapGener
 ### 2.12 Tribute Demand (`geojak.tributedemand`) — the KEEP we already chose for extortion
 
 Studied as the counterpoint to Raid Protection Fee, because the plot-mechanisms wave picked it
-(`design/Jawa/proposals/plot_mechanisms_wave.md` line 307) and the owner named it.
+(`design/Jawa/proposals/plot_mechanisms_wave.md` line 307) and the user named it.
 
 - **Situation.** A hostile faction's warband is at the edge and demands goods, animals, or a person.
   Give, and they leave; refuse, and the same warband attacks.
@@ -677,7 +677,7 @@ branch, generating the pawns only when they are about to spawn (`skills/rimworld
   refusing, BI's unscaled 150-bug horde.
 - **Small fixed crew, 3-8** [§1; card C07 answered 2026-10-10]. Every joiner path carries the population gate
   (§1, trap 8); recruitment, slave stock and the Stranded recruit branch become *settings* whose
-  default the owner sets. Losing a founder (TD demand, kidnap) is a campaign beat with a rescue
+  default the user sets. Losing a founder (TD demand, kidnap) is a campaign beat with a rescue
   path, not an accident of a 0.15 weight.
 - **Scarcity** [§1, §4 test 3]. Payment is in what is scarce here (water, fuel, ship parts, a
   crew member's time on a journey), not silver; MFI's silver-for-service dialogs are the
@@ -723,7 +723,7 @@ register; canon names go through the Utinni tier. Nothing here is filed work; it
 
 | # | idea | the situation | mechanism sketch | cost | from |
 |---|---|---|---|---|---|
-| 1 | **The collector** | A Hutt-ledger envoy and his guards stand at the ship's ramp: hand over fuel cells, water or a named part, or they take it. | Our `IncidentWorker` in the Tribute Demand shape (pattern 1): pre-generate the guards, demand list drawn from scarce goods (never a part whose loss blocks launch, or the ship-or-nothing travel soft-locks), held in a `ChoiceLetter` subclass with a timeout; Refuse generates and spawns the guards then, with `attackTargets` = fuel storage. | M | TD, RPF |
+| 1 | **The collector** | A Hutt-ledger envoy and the user's guards stand at the ship's ramp: hand over fuel cells, water or a named part, or they take it. | Our `IncidentWorker` in the Tribute Demand shape (pattern 1): pre-generate the guards, demand list drawn from scarce goods (never a part whose loss blocks launch, or the ship-or-nothing travel soft-locks), held in a `ChoiceLetter` subclass with a timeout; Refuse generates and spawns the guards then, with `attackTargets` = fuel storage. | M | TD, RPF |
 | 2 | **The one who got away** | The raider who fled with your water returns a season later, named, scarred, and carrying the answer to your turret. | OldFriends roster + eligibility timer + `GeneratePawns` postfix yielding the same Pawn + history paragraph in the raid letter; counter chosen from a scan of colony defences. | L | Rimesis |
 | 3 | **Pod down, someone aboard** | RM_Stranded as shipped, with the recruit branch behind the crew-size setting and `rootIncreasesPopulation` set honestly. | XML edit to `Quest_Stranded.xml` (card C07 is answered 2026-10-10; §5 holds the setting). | S | Stranded |
 | 4 | **The passenger** | A castaway the Empire is hunting asks for passage. Hide them until the ship lifts, or sell them to the patrol. | Stranded shape: lodger + shown timer ending at the next launch signal; Empire goodwill priced on each branch; a `QuestNode` raid if the patrol finds them. | S-M | Stranded, TD |
@@ -732,17 +732,17 @@ register; canon names go through the Utinni tier. Nothing here is filed work; it
 | 7 | **They come for their own** | A prisoner you hold three days brings a rescue party whose only target is the cell. | Our component watches prisoners by faction; enqueue a raid with `attackTargets` = the cell door and `canTimeoutOrFlee` true once the prisoner is out. (Already sketched as plot_mechanisms_wave rule 4.) | M | Rimesis, MFI |
 | 8 | **Kin aboard the sandcrawler** | A trader caravan carries a founder's cousin. Ask them to join, with the chance shown. | Visitor arrives via `TraderCaravanArrival`; a narrow float-menu verb with a validator returning reasons; `DoRecruit`; gated by the crew-size setting. | M | We Are United |
 | 9 | **The grudge ledger** | Kill a clan's raiders on our land and that clan stays away longer; it shows on the faction row. | One Scribed per-faction counter, lazily registered, fed by kills *on our map by us*; postfix on `IncidentWorker_RaidEnemy.FactionCanBeGroupSource`; capped and displayed. Replaces FRC with the fixes. | S-M | FRC |
-| 10 | **Squatting too long** | The ship has sat on one tile for 30 days: tracks lead to it, scouts circle, then a nest wakes under the landing gear. | Days-at-tile counter in a component crosses thresholds → queued incidents of rising kind (scouts → a telegraphed nest tunnel → a burrow assault converting existing pawns). Escalation by state, not points. **Needs an owner exception to the planet-wide infestation ban** (an insect-hive effect under a new def is exactly the bypass trap 7 condemns, unless carved out on purpose). | M | BI |
+| 10 | **Squatting too long** | The ship has sat on one tile for 30 days: tracks lead to it, scouts circle, then a nest wakes under the landing gear. | Days-at-tile counter in a component crosses thresholds → queued incidents of rising kind (scouts → a telegraphed nest tunnel → a burrow assault converting existing pawns). Escalation by state, not points. **Needs an user exception to the planet-wide infestation ban** (an insect-hive effect under a new def is exactly the bypass trap 7 condemns, unless carved out on purpose). | M | BI |
 | 11 | **Nest in the hold** | Scratching in the cargo bay: a burrow opens inside the ship. | BI telegraph pattern: a ticking placeholder Thing with a letter, then a small hive whose group assaults if the hive is destroyed. Same ban caveat as 10. | M | BI |
 | 12 | **Cleared nest, grateful neighbours** | An authored burrow site near a settlement; clear it and the settlement pays in water and goodwill. | Authored `Site` with a completion comp (BI `ExterminateBugsComp` shape) paying goodwill; no random site creation. | M | BI, MFI |
 | 13 | **The shrine keeper** | A healer at a desert shrine will fix one crew member's worst condition, for a journey there. | MFI shaman shape on an **authored, dormant site on a fixed tile, activated for N days** (nothing created at a random tile — the frozen-planet ruling): `TimeoutComp` and a caravan arrival action applying the effect to the sickest pawn; paid in the journey, not silver. | M | MFI |
 | 14 | **The market comes once a season** | A scrap fair opens two days' travel away on a calendar. | MFI expo shape: a calendar component with Scribed `occuringTick`, `BaseChanceThisGame` 0, activating an authored dormant site for N days; skill contests with item rewards. | M | MFI |
-| 15 | **Retaliation for a razed camp** | Burn a rival scavenger camp and their next raid is led by someone who was there, aiming for the ship. | Retaliation record on settlement defeat; next raid from that faction "armed": a named leader (OldFriends if one exists, else generated and recorded) and `attackTargets` = the ship; no points multiplier. Razing an authored settlement changes the frozen planet for good: owner decision. | M | Rimesis |
+| 15 | **Retaliation for a razed camp** | Burn a rival scavenger camp and their next raid is led by someone who was there, aiming for the ship. | Retaliation record on settlement defeat; next raid from that faction "armed": a named leader (OldFriends if one exists, else generated and recorded) and `attackTargets` = the ship; no points multiplier. Razing an authored settlement changes the frozen planet for good: the user's decision. | M | Rimesis |
 | 16 | **Decide or it decides** | A demand letter whose deadline re-opens the letter instead of expiring silently. | MFI timed `ChoiceLetter` with forced re-prompt, used as the shell for 1 and 4; implement as a `ChoiceLetter` whose `Removed()` applies the default. | S-M | MFI |
 | 17 | **Staged garrison** | Authored enemy outposts whose quiet half wakes only when the loud half breaks. | Two lords with different `Trigger_PawnHarmed`/`Trigger_FractionPawnsLost` thresholds on our authored sites, appended after vanilla map gen, never replacing it. | M | LFB |
 | 18 | **The slaver's barge** | One specific Hutt trader kind sells people; buying is possible and has a cost in reputation and in what the crew thinks. | Our own `StockGenerator` subclass on one `TraderKindDef`, keeping `respectPopulationIntent` and the ideology check; a thought or goodwill hit on purchase. | S | More Slaves |
 | 19 | **A founder taken** | A demand that names a crew member; paying hands them over, and a rescue quest opens at once. | Demand list (idea 1) with an explicit person option; `faction.kidnapped.Kidnap`; pass a named envoy as the kidnapper (OldFriends skips a null kidnapper); a `QuestScriptDef` rescue at the faction's authored site. | L | TD, OldFriends |
-| 20 | **Moods of the desert** | Long calm seasons, then storms of trouble, under Randy. | Patch a second `StorytellerCompProperties_RandomMain` (or an `OnOffCycle`) into Randy with its own weights; owner decision because it changes vanilla Randy. | S | STE |
+| 20 | **Moods of the desert** | Long calm seasons, then storms of trouble, under Randy. | Patch a second `StorytellerCompProperties_RandomMain` (or an `OnOffCycle`) into Randy with its own weights; the user's decision because it changes vanilla Randy. | S | STE |
 | 21 | **Heat is a threat** | Heat waves, dust storms and short circuits ride the threat budget, not the misc dice. | STE's category reassignment patches, reproduced in our own patch with our desert events. Card C09 (answered 2026-10-10) dropped STE; nobody has ordered our own patch. Vanilla heat only (the one-kind-of-heat ruling): no new heat hediff. | S | STE |
 | 22 | **Storm cover** | Raiders come only under a dust storm, out of the murk, for the water stores. | `CanFireNowSub` reads the map's current weather against a tag list (field name UNVERIFIED); `attackTargets` = water storage; flee when the storm ends. Same points, worse moment. | M | gate-by-world-fact, parms levers |
 | 23 | **Part thieves** | A small band goes straight for the engine cradle, grabs one part and runs. | `canSteal` + `attackTargets` = gravship part Things, small points; if they escape OldFriends records thief and part, and idea 2 can bring it back as loot. | S-M | parms levers, Rimesis memory |
@@ -759,7 +759,7 @@ register; canon names go through the Utinni tier. Nothing here is filed work; it
 
 Ideas 22-33 were proposed by the 2026-10-10 independent review (§7).
 
-**Cheapest first wave (all S/S-M):** 3, 9, 16, 18, 21, 23, 31, 32 (and 20 if the owner rules Randy may carry an
+**Cheapest first wave (all S/S-M):** 3, 9, 16, 18, 21, 23, 31, 32 (and 20 if the user rules Randy may carry an
 extra comp). **Highest payoff per day:** 1 (the collector), 5 (something in the salvage), 25 and 33: each turns
 a raid, a pod or a visit into a decision with one worker and one `ChoiceLetter`.
 

@@ -19,7 +19,7 @@ beside the result.
   2026-10-02; `rimflow queue` renders a view before it prints the view.
 - 🔴 **A creature census must read DESCRIPTIONS, never defNames.** Our naming convention uses invented exotic words. So
   a name match for `RM_OssuaryShrimp` finds nothing, while the creature ships as `RM_Fessk`. Measured 2026-09-26: two
-  of the three "unbuilt" anchors of the Grey Deep were fully built. The wrong answer went to the owner before anyone
+  of the three "unbuilt" anchors of the Grey Deep were fully built. The wrong answer went to the user before anyone
   read the descriptions.
 - 🔴 **`jawa/get_defs` takes `defs` as a STRING `"DefType/DefName"`.** A list raises
   `System.InvalidCastException: Object must implement IConvertible` and returns `success: false`. Also, a check that
@@ -43,7 +43,7 @@ beside the result.
   `[ "$X" = "PRESENT" ]` fails, and a clean result records as a failure. Pipe the value through `tr -d '\r\n'`.
 - ⚠️ **`grep -c` prints `0` AND exits 1 on no match**, so `$(grep -c … || echo 0)` emits **two** lines. Every count
   then becomes `"0\n0"`. Take `| head -1`.
-- ⚠️ **A `grep -F` spot-check for a quoted phrase fails on LINE WRAPPING.** One check tested that a doc kept an owner's
+- ⚠️ **A `grep -F` spot-check for a quoted phrase fails on LINE WRAPPING.** One check tested that a doc kept an user's
   sentence word for word. The check reported two of eight phrases missing. Both phrases were present, wrapped across
   lines. Search for a distinctive short fragment, not a clause.
 - ⚠️ **`rimbridge_client.py` cannot reach the bridge from WSL at all** — RimBridge binds Windows loopback, and WSL2 is
@@ -61,12 +61,12 @@ beside the result.
   wrong-path claim wearing a number. The artpipe queue is `<state>/pending/`. The state dir is
   `D:\ClaudeWork\rimmandrake\artpipe`, outside git since 2026-10-02. `artpipe_state.py where` prints the state dir and
   its counts. The queue held **182** jobs when a count of `artpipe/queue/` reported 0, and that figure went to the
-  owner. Before you repeat any count of zero, prove the path: `ls <dir>/*.json` errors loudly in bash and
+  user. Before you repeat any count of zero, prove the path: `ls <dir>/*.json` errors loudly in bash and
   in zsh when the path is wrong (Python's `glob.glob` does not). Also, **the artpipe
   daemon does not run on the Mac**. So work queued on the Mac generates nothing until Archmagi (the Windows
   desktop) runs it.
 - 🔴 **In zsh, `for x in $NAMES` does NOT word-split** — it loops **ONCE** on the whole string. The shell differs: the
-  agent's Bash tool on Archmagi ran bash on 2026-11-23, where the loop does split; his login shell is zsh. An
+  agent's Bash tool on Archmagi ran bash on 2026-11-23, where the loop does split; the user's login shell is zsh. An
   artpipe art-existence check over 18 plant names ran exactly one query, on a nonsense 18-word string. The check
   reported a confident **"0 of 18"** and had checked nothing (2026-09-23). The real answer was also zero, so the bug
   nearly survived. Write multi-subject sweeps in **python**, never as a shell loop over a variable. **Give every such
@@ -88,7 +88,7 @@ beside the result.
   path, **unreachable from the Mac**. So a laptop claim about the LIVE list is UNMEASURABLE, and the claim must say so
   (2026-09-17).
 - 🔴 **"Is there a mod that does X?" is NOT answered by matching packageIds, and NOT by the ACTIVE list.** Measured
-  2026-09-26; the answer was wrong twice to the owner's face. The owner said that a mod existed that dives a gravship into the
+  2026-09-26; the answer was wrong twice to the user's face. The user said that a mod existed that dives a gravship into the
   ocean. A keyword sweep over active packageIds returned "none", and that was reported as fact. The mod is
   **`GravTide`**, packageId `gravtide.mod`, which contains no diving substring. The mod is **installed but not
   active**, with 665 C# source files and ~140 Docs files. GravTide had already solved the entire problem. So **scan every
@@ -96,8 +96,8 @@ beside the result.
   `…/workshop/content/294100` (1,434 files; the sweep takes seconds). A packageId is an author's slug, not a
   description of behaviour. An inactive mod is still installed evidence. The zsh entry above and the donor-name-scan entry
   below state the same rule: give the sweep a **sanity probe**. "53 mods mention gravship" is what proved that the sweep could
-  see. When the owner says that a thing exists and your instrument says that it does not, **suspect the instrument**,
-  not him.
+  see. When the user says that a thing exists and your instrument says that it does not, **suspect the instrument**,
+  not the user.
 - 🔴 **An existence test is not an identity test, and a fixed line number is not a field.**
   `[ -e src/RimMandrake/Pits ]` passes while that folder holds only `__pycache__`. The mod merged into FlowWorks at
   `cade628c1`, yet its checklist is **VALIDATED with 12 binding bars** against nothing. Test `$dir/About/About.xml`. In
@@ -184,7 +184,7 @@ beside the result.
 - 🔴 **A measurement is wrong until a second agent re-checks it.** Confident numbers (a critic's "unreliable", a
   mutation run's "the tester is too harsh" where 13 of 17 "wrong" rejects were real bugs) reversed under an
   independent check three times in one session. Every trial number goes through a different agent before anyone acts
-  on it or relays it to the owner; the owner's rule is "a different agent tests what was built".
+  on it or relays it to the user; the user's rule is "a different agent tests what was built".
 - 🔴 **A "nothing wrong" over a list must be checked for "the list was empty because the lister failed".** Three cases:
   - `except OSError: return default`, meant for "file missing", also swallows IsADirectory/permission errors. Catch
     `FileNotFoundError` only.
@@ -409,21 +409,21 @@ beside the result.
 - **Fit and calibration targets must come from the same instrument and window as the comparison.** The
   rimflow_v3_sim backtest (since renamed `sim/process_sim.py`) missed for two reasons:
   - (1) Ticket counts are not a constant unit of work in v2. Over three consecutive weeks, helpers/close was 5.2, 3.3,
-    1.5, and owner msgs->items was 4%/34%/62%. So ticket-count cells missed by ~3x, while work cells (helpers, ITE,
+    1.5, and the user's msgs->items was 4%/34%/62%. So ticket-count cells missed by ~3x, while work cells (helpers, ITE,
     vfail) passed.
   - (2) The targets came from a 7 d window ending 10-27T06:25Z. But `v3_vs_v2` measures the tag week to 10-26T14:00Z
     (file events 1545 vs 1281, close 806 vs 647). So the fit expected 17-20% more closes than its reference.
-- **Completion measures go blind to the owner's strongest evidence unless they read it in its own shape.**
+- **Completion measures go blind to the user's strongest evidence unless they read it in its own shape.**
   `mod_completion.py` run 1 scored GimmeSomeSlack 29% working / 3% art, for four reasons:
-  - (a) A whole-mod owner verdict ("all looks great! Verified.") names no def, so per-def matching credited nothing.
+  - (a) A whole-mod the user's verdict ("all looks great! Verified.") names no def, so per-def matching credited nothing.
   - (b) GSS draws cords from C# texture literals, so 80 of 120 slots looked unused.
   - (c) Review-sheet picks live only in `*.decisions.json` sidecars, never in the protected set of the art ledger.
   - (d) Close-sha and title-mention attribution pulled in bridge-tool, Pyrelands and TESTENV_ harness items as GSS
     bugs.
 
-  The fix: credit whole-mod owner walks to every name present at the walk sha. Read Source literals and
+  The fix: credit whole-mod the user's walks to every name present at the walk sha. Read Source literals and
   human-timestamped sidecar slot rulings. Require that the close commit touches only the one mod, and that the title
-  key is in the subject position. Exclude TESTENV_. GSS has only 6 explicit owner accepts; the rest is 'seen in a
+  key is in the subject position. Exclude TESTENV_. GSS has only 6 explicit the user's accepts; the rest is 'seen in a
   walk'.
 - **Unread is not empty, and a stale report is not a fresh pass.** A reader that returns a count returns None when it
   could not read (check the exit code and output shape). The caller then prints UNMEASURED and fails. Before you
@@ -437,7 +437,7 @@ beside the result.
   def dump (`retired_donor_refs.py`). Match its abstracts only as `ParentName`, never by prefix.
 - **'Fix within 72h of a previous fix on the same file' saturates on hot files and measures nothing:** a
   daily-changing file scored 31 of 32 fixes, another 19 of 22. Use fix commits per commit, and hand-classify a sample.
-  The fix-subject regex also over-counts: 6 of 25 sampled 'fix' commits were art picks, owner reverts or hardening.
+  The fix-subject regex also over-counts: 6 of 25 sampled 'fix' commits were art picks, the user's reverts or hardening.
 - **A live row that asserts another mod's def FAILs when the suite's list does not load that mod.** The verdict reads
   as a mod defect, but it is a list fact (findings fold 2026-11-06..13):
   - CreatureBehaviors asked for `RSW_Ollopom` (SWBestiary's).
@@ -469,9 +469,9 @@ beside the result.
   status" of any doc, check the code and the ledger. Also check whether an open item asks for work that is already
   done.
 - 🔴 **A gate cited by NAME outlives the item it names — check the item's state.** `NAMING_SCHEME_EXECUTION_1` closed
-  **2026-08-31** at `54a8e28d` on the owner's word. Yet 16 days later, ~20 live docs still said "do not rename ahead of
+  **2026-08-31** at `54a8e28d` on the user's word. Yet 16 days later, ~20 live docs still said "do not rename ahead of
   it". For that reason FlowWorks (named by ruling 20) kept shipping as `fluidcanals` for those 16 days. FlowWorks is
-  now `mandrake.rm.flowworks` (RE-VERIFIED 2026-09-19 against `About.xml` and the live Mods folder). Owner: *"That
+  now `mandrake.rm.flowworks` (RE-VERIFIED 2026-09-19 against `About.xml` and the live Mods folder). The user: *"That
   file may be VERY old… do not accept stale info."* Sweep: `STALE_RENAME_GATE_SWEEP_1`.
 - 🔴 **memwatch's `oom_kill ... in rm-harness.slice` does not mean the slice ran out.** cgroup counters are
   hierarchical, and the scope of a short test is gone before the next sample. The kernel's `oom_memcg=` names the

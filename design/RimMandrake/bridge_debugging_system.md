@@ -4,7 +4,7 @@
 
 Status: DRAFT for GPT deep review — 2026-10-10, FOUNDRY (offline pass; no bridge taken, no game touched). Complete: sections 0–7.
 Companion doc: `design/RimMandrake/bridge_system.md` (architecture and control, written by a sibling pass). This doc
-is the **debugging, observability, testing and process** half. Owner order, 2026-10-10: *"document the ENTIRE
+is the **debugging, observability, testing and process** half. The user order, 2026-10-10: *"document the ENTIRE
 bridge system and intention... all of it. Debugging, control, everything."* Aim: **predict problems now instead of
 slowly iterating on debugging live.**
 
@@ -28,7 +28,7 @@ known offline; everything learned live must leave a rerunnable check behind; and
 
 ## 1. Debugging philosophy and process
 
-### 1.1 The rules (MEASURED: `design/RimMandrake/debug_process.md`, OFFICIAL, owner rulings 2026-10-01)
+### 1.1 The rules (MEASURED: `design/RimMandrake/debug_process.md`, OFFICIAL, the user rulings 2026-10-01)
 
 1. **Every mod has a functional script** (`src/<tier>/<Mod>/validation.py`, a modcheck `Suite`), and bugs are
    debugged by rerunning it and watching it get further. Script and code evolve together.
@@ -53,7 +53,7 @@ known offline; everything learned live must leave a rerunnable check behind; and
 | 4 fix | MOD / SITE / HARNESS; a new assembly always goes alone | winbuild, deploy |
 | 5 rerun | until green; read the whole result; never weaken a predicate to pass | |
 | 6 commit | commit names class + check id | |
-| 7–8 | GPT; two GPT rounds without new evidence → owner | `gpt_consult.py` / codex.exe |
+| 7–8 | GPT; two GPT rounds without new evidence → the user | `gpt_consult.py` / codex.exe |
 
 Observed (MEASURED, `debug_process.md` §8, 2026-10-01): **most early findings were HARNESS, not MOD** — of one
 day's findings, 5 were harness (`draft=` vs `drafted=`; a ~10 s `step_game_ticks` give-up; a no-op `waitTicks` on a
@@ -92,11 +92,11 @@ lord → created by a storyteller raid" or "no event rows → no arrivals occurr
 
 ### 1.5 Who owns what (MEASURED: `design/RimMandrake/rimflow_validation_levels_addendum_2026-10-07.md`, `src/RimMandrake/rimflow/model.py:215`)
 
-- Functional scripts: **written and approved by agents**; green → the mod passes, no owner step
+- Functional scripts: **written and approved by agents**; green → the mod passes, no the user's step
   (`debug_process.md` §6).
-- Owner's hash-bound `## north star` bars: **only his** `modcheck validate --owner-said` binds them; correcting
+- The user's hash-bound `## north star` bars: **only the user's** `modcheck validate --owner-said` binds them; correcting
   prose in that section reverts it to DRAFT and must be re-validated the same sitting (CLAUDE.md).
-- **FOUNDRY owns acceptance L0 → GREEN-FULL and L3; BENCH owns only L4** (owner 2026-10-06, typed: *"Foundry is
+- **FOUNDRY owns acceptance L0 → GREEN-FULL and L3; BENCH owns only L4** (the user 2026-10-06, typed: *"Foundry is
   supposed to own automated processes. Bench is about human interaction, design work, and emergency response."*;
   `rimflow/priority.py:291` `ACCEPTANCE_SEAT = {"L4": "BENCH"}`).
 - **Whoever proves it closes it**; the evidence is a red→green pair and a commit.
@@ -107,7 +107,7 @@ lord → created by a storyteller raid" or "no event rows → no arrivals occurr
 
 - Never "restart and see"; **write the Player.log decision strings before launching**; batch by ambiguity.
 - Prefer the minimal list (13–14 mods, ~22 s) via `modlist_swap.py`/`modset_builder.py`; every tier includes all
-  five DLCs (owner 2026-09-19) and the camera-zoom mod `ray1203.simplecamerasetting` (owner 2026-10-04,
+  five DLCs (the user 2026-09-19) and the camera-zoom mod `ray1203.simplecamerasetting` (the user 2026-10-04,
   `modset_builder.resolve_tier`).
 - Launch via Steam, never the bare exe (memory `launch-rimworld-via-steam-not-bare-exe.md`: intermittent Harmony
   breakage).
@@ -194,7 +194,7 @@ Maturity scale: **built** (code exists, selftests offline) → **deployed** (in 
 - **focus** — RimWorld does not render unfocused (MEASURED in `game_focus.py` docstring: 0.5 % of a core in
   background); `ping` still answers in 0.5 ms while main-thread calls time out at 30 s. **The real fix is the
   `runInBackground` preference**; `focus_heal.py` escalates (minimise blocker → minimise/restore game) and raises
-  `FocusLost` → exit 3. Memory note `dont-fullscreen-or-focus-the-game.md` (owner: never steal focus for
+  `FocusLost` → exit 3. Memory note `dont-fullscreen-or-focus-the-game.md` (the user: never steal focus for
   screenshots) is in tension with this — see §6.
 - **Runbook:** `design/RimMandrake/live_test_hang_runbook.md`, 8 symptom→cause→remedy rows.
 - **Maturity:** built + used live since 2026-10-03; selftests `selftest_belt_watchdog.py`.
@@ -240,7 +240,7 @@ Most live work of the last four days is invisible to the observatory.
   collapse); paused shot can be the previous frame; a modal freezes and corrupts the frame; zoom below the engine
   floor renders flat red; a stale mesh cannot be photographed. `surprise.py` verifies a PNG is real and stable and
   hash-compares with the previous shot.
-- **Owner rulings that bound it:** never live-hunt flyer flight on camera (said 3×); visuals reviewed in game, not
+- **The user rulings that bound it:** never live-hunt flyer flight on camera (said 3×); visuals reviewed in game, not
   browser sheets (2026-10-05); screenshot and read your own graphics before human review.
 
 ### 2.9 Coverage matrix — symptom × instrument × time-to-diagnosis
@@ -284,7 +284,7 @@ Time-to-diagnosis (TTD) "today" is an estimate from the incidents in §4 and the
 | **saved bland base** (`modcheck/saved_base.py`) | build once, name the colony (naming dialogs re-raise every 1000 ticks until named: `Faction.FactionTick`, `TicksGame % 1000 == 200`), save `BLAND_NORTHSTAR_BASE`, `world_reset()` = load it | removes dirty-world drift between suites | built; save step proves a NEW file appeared and no keeper changed size |
 | **quiet world** (`helpers.quiet_world`, `jawa/wild_spawner_block`) | read-back profile: incidents off, wild spawner blocked | event control | Python built; companion half not deployed |
 | **static boring test worlds** (memory `static-boring-test-worlds-upgrade-northstar-on-every-interference.md`) | one saved, pre-named bland world per suite; every interference is fixed in tooling | | principle; partially realised by saved_base |
-| **review maps / keeper saves** | owner-facing (`northstar_human_review.md`) | L4 only | per review |
+| **review maps / keeper saves** | the user's facing (`northstar_human_review.md`) | L4 only | per review |
 
 ### 3.2 Mod lists
 
@@ -303,7 +303,7 @@ Time-to-diagnosis (TTD) "today" is an estimate from the incidents in §4 and the
 | `modcheck/live_queue/run_next.py` (+ `jobs.py`, `common.py`) | one job per process (rimdrive allows one Session per process); exit 0/1/2/3 | `Transient/modcheck/live_queue_results.jsonl` (MEASURED 89 rows: 71 MEASURED, 18 UNMEASURED; last 2026-10-06) |
 | `live_queue/situational_rerun.py` | every registered suite, one session, `--situational --policy abort`; FAILs if a suite raised, FlowWorks refused, a BudgetExceeded, a chain without a bland map, or a surprise without evidence on disk | `<Mod>_summary.json` |
 | `live_queue/preflight.py` | Playing map, required tools in live census, companion answers + damage recorder installed, suite mods in live `activeMods` (parsed) | job row |
-| `northstar_driver` (`cli.py`, `preflight.py`, `bars.py`, `judge_cli.py`) | owner bars; preflight refuses on any non-PASS required check; fixes (pause/god mode) only with read-back | `Transient/northstar/*.json` (MEASURED 7 files) |
+| `northstar_driver` (`cli.py`, `preflight.py`, `bars.py`, `judge_cli.py`) | the user's bars; preflight refuses on any non-PASS required check; fixes (pause/god mode) only with read-back | `Transient/northstar/*.json` (MEASURED 7 files) |
 | `modcheck/runner.py` (`modcheck run`) | swap → quicktest → suites → restore | `modcheck_status.json` |
 | `src/RimMandrake/Utils/scenes/` (`l1_*`, `l2_*` 2026-10-10) and ad-hoc `Transient/*.py` | the actual bulk of recent live work | **no standard record** (see §2.6 finding) |
 | `bridgetools/prove_*.py` (≈30) | per-feature live proofs | stdout |
@@ -317,7 +317,7 @@ Time-to-diagnosis (TTD) "today" is an estimate from the incidents in §4 and the
 - Every chunk → full snapshot + detector sweep; the first SURPRISE/FATAL captures evidence **before action**
   (verified pause, atomic sidecar JSON, one screenshot, PNG verified) then policy: `abort` (UNMEASURED with
   evidence) or `record`.
-- **Owner visitor rule (card, 2026-10-10):** a visitor with no evidence of disruption is recorded and removed and the
+- **The user visitor rule (card, 2026-10-10):** a visitor with no evidence of disruption is recorded and removed and the
   run stays **CLEAN** with a note; evidence it attacked/targeted/hunted a protected pawn → **DISRUPTED** (redo);
   a failed observation → **INDETERMINATE**. Visible evidence: damage_log instigator→victim, pawn_census
   enemyTarget/meleeThreat/prey/job targetA. **Not visible:** food/bed competition, path blocking, scaring, psychic
@@ -357,13 +357,13 @@ Settings toggle covered), `required_checks.py --check` (manifest drift), `mod_st
 | GREEN-MIN | every north-star bar PASS on the minimal list (UNMEASURED ≠ green) | bridge | minutes per mod |
 | GREEN-FULL | same on the full canonical list, all DLCs | bridge + full list | ~15–25 min cold load |
 | L3 | Opus evaluation of art/style/theme | bridge | one evaluator pass |
-| L4 | human: fun, coherence, UI | owner | owner time |
+| L4 | human: fun, coherence, UI | the user | the user's time |
 
 `model.cheapest_level` / `needs_for_levels` pick the cheapest outstanding level (selftest_built.py:167–171). An item
 is `built` when every L0 criterion passes; `implemented` must be run after building (memory
 `rimflow-redesign-built-validated-leases-2026-10-07.md`).
 
-North-star ladder per mod (`debug_process.md` §6a): DRAFT → VALIDATED (owner word, hash-bound) → WIRED (`shows=`
+North-star ladder per mod (`debug_process.md` §6a): DRAFT → VALIDATED (the user's word, hash-bound) → WIRED (`shows=`
 claims every line; `modcheck floor`) → GREEN minimal → GREEN full → SHIPPED (deploy == repo with `.srchash`,
 Mod Settings, art, review CLEAN). MEASURED 2026-10-03: 3 of 110 `validation.py` carry `shows=`.
 
@@ -455,15 +455,15 @@ false hang) · **MODAL** (dialog/focus/UI state blocks input) · **ZOMBIE** (gam
 | 32 | 2026-09-1x | MODLIST | ModsConfig fell back to 6 mods mid-load | a sibling DLL (CreatureBehaviors) 6 h stale → TypeLoadException → "Resetting mods config" | unstated | deploy dependencies explicitly; `launch_gate` | T:handoff_harvest_20260918 |
 | 33 | 2026-09-1x | CONTENT | every map-add crashed for the rest of the session | an abstract Alert subclass became a reflection leaf in the `AlertsReadout` ctor | unstated | sealed inert subclass | T:handoff_harvest_20260918 |
 | 34 | 2026-09-1x | PROCESS | three backgrounded subagents died at 600 s of silence leaving nothing on disk; recurred 2026-09-23 | stream watchdog | whole runs | skeleton-file-first brief | T:handoff_harvest_20260918; CLAUDE.md |
-| 35 | 2026-09-20 | SAVE | the canonical save refused to load (14 divergences after scrubbing 5) | the save's recorded 630-mod list diverged from the live list | unstated | partial scrub on the owner's word | I:CANONICAL_SAVE_MODLIST_DIVERGENCE_1 |
+| 35 | 2026-09-20 | SAVE | the canonical save refused to load (14 divergences after scrubbing 5) | the save's recorded 630-mod list diverged from the live list | unstated | partial scrub on the user's word | I:CANONICAL_SAVE_MODLIST_DIVERGENCE_1 |
 | 36 | 2026-09-2x | MODLIST | a session looked healthy but none of our defs loaded | a biome mod without its dependencies NRE'd `ThingDefGenerator_Corpses.CalculateMarketValue` → "Resetting mods config" | unstated | content fix | I:BAROQUE_CORPSE_MARKETVALUE_CRASH_1 |
 | 37 | 2026-09-2x | MODLIST | a full-list load aborted and reset to Core-only; game non-responsive ~2 h before the log was read | a third unrelated root cause (`RecipeDefGenerator`) behind two real defects | ~2 h | `73c920d7a` | I:BLUEDESERT_ORPHAN_LOAD_CRASH_1 |
 | 38 | 2026-09-2x | ENV | RimWorld crashed twice in one session (full 595 list) | ntdll fault near `world_tile_map_generate`; no managed exception | unstated | **MISSING** (no minidump: `spike.minidump` owed) | I:BRIDGE_NTDLL_CRASH_TILEGEN_1 |
 | 39 | 2026-09-24/25 | HANG | a Player.log watcher matched the PREVIOUS session's `Bridge token:` (0 s false ready) | log not yet truncated by the new process | unstated | `launch_and_wait.sh` waits for truncation; **MISSING** in other wait loops (UNVERIFIED) | L:20260925T150224Z-BENCH…; L:20260924T183825Z-FOUNDRY… |
 | 40 | 2026-09-24 | PROCESS | a subagent spawned children per checklist item; killing the parent left children driving the live game 10–20+ min | unprompted sub-spawning | 10–20+ min | brief rule forbids Agent/Task | L:20260924T021505Z-FOUNDRY… |
 | 41 | 2026-09-25 | CONTENT | campaign save loaded with 0 pawns; all pawn creation broken | three creature defs with invalid diet values crashed GeneticRim; `validate_patch` passed | unstated | **MISSING** (only a load proves it) | L:skills/rimworld-debug-testing/SKILL.md |
-| 42 | 2026-09-25 | SILENT | `jawa/set_current_map` failed silently; a later `set_time_speed` ran the owner's real Map_3 ~10 min; 0 colonists + GameEnded | auto-culled map; a failed call does not stop later calls | ~10 min game time | rule re-check `map_info.mapId`; **MISSING** as a guard | L:20260925T230954Z-FOUNDRY-jawa-set-current-map… |
-| 43 | 2026-09-25 | PROCESS | flyer flight hunted by screenshot: ~35 min, ~25 shots, nothing | screenshots cannot catch mid-flight | ~35 min | owner ruling (said 3×): state read of `Pawn_FlightTracker` only | L:20260925T041445Z…; CLAUDE.md |
+| 42 | 2026-09-25 | SILENT | `jawa/set_current_map` failed silently; a later `set_time_speed` ran the user's real Map_3 ~10 min; 0 colonists + GameEnded | auto-culled map; a failed call does not stop later calls | ~10 min game time | rule re-check `map_info.mapId`; **MISSING** as a guard | L:20260925T230954Z-FOUNDRY-jawa-set-current-map… |
+| 43 | 2026-09-25 | PROCESS | flyer flight hunted by screenshot: ~35 min, ~25 shots, nothing | screenshots cannot catch mid-flight | ~35 min | the user's ruling (said 3×): state read of `Pawn_FlightTracker` only | L:20260925T041445Z…; CLAUDE.md |
 | 44 | 2026-09-25 | LIE | a subagent with 90+ bridge calls showed "idle 58 min" | ledger idle counts rimflow events, not bridge calls | unstated | `bridge_sessions.jsonl` (2026-10-04) | L:20260925T143203Z-FOUNDRY-…bridge-lock |
 | 45 | 2026-09-25 | INVALID | a real raid within seconds of unpausing a scratch map | `world_tile_map_generate` defaulted to a Settlement parent → resident faction base | unstated | check `world_tile_get` first; bland recipe | L:20260925T194434Z-FOUNDRY… |
 | 46 | 2026-09-25 | STALE | `deploy_custom_mods --apply` (full sweep) exit 0 but `CreatureBehaviors.dll` still drifted | not isolated | unstated | `CREATUREBEHAVIORS_DLL_DEPLOY_DRIFT_1` (cause open) — **MISSING** | L:20260925T222002Z-FOUNDRY… |
@@ -474,7 +474,7 @@ false hang) · **MODAL** (dialog/focus/UI state blocks input) · **ZOMBIE** (gam
 | 51 | 2026-09-27 | STALE | a live verify read old code as a clean pass | stale deployed DLL: its startup self-test line was simply absent | unstated | rule "confirm the self-test line is present" | L:20260927T043135Z-FOUNDRY-stale-deployed-dll… |
 | 52 | 2026-09-28 | STALE | `load_game_ready` refused the save; sat broken 2 days | deployed `About.xml` packageId drifted from ModsConfig (half-executed tier migration); the deploy tool compares repo vs deployed only | 2 days | `12f180372` (one case); **MISSING** generally | L:20260928T032040Z-FOUNDRY… |
 | 53 | 2026-09-28 | CONTENT | 15 FeverWood plants present, deployed, active, unresolvable | `<purpose>None</purpose>` invalid enum discards the whole ThingDef | unstated | grep rule; **MISSING** a lint | L:20260928T042821Z-FOUNDRY… |
-| 54 | 2026-09-29 | MODLIST | the owner's "game is loading" relay was a subagent quicktest; ModsConfig left on a stray 13-mod tier; recurred 2026-10-07 (11-mod KineticArms tier after bridge release) | tier swaps are not restored on release | one wasted restart | parse `activeMods` vs FULL.LATEST; **MISSING** restore-on-release | L:20260929T164805Z-FOUNDRY-cross-session…; L:20261007T211316Z-BENCH… |
+| 54 | 2026-09-29 | MODLIST | the user's "game is loading" relay was a subagent quicktest; ModsConfig left on a stray 13-mod tier; recurred 2026-10-07 (11-mod KineticArms tier after bridge release) | tier swaps are not restored on release | one wasted restart | parse `activeMods` vs FULL.LATEST; **MISSING** restore-on-release | L:20260929T164805Z-FOUNDRY-cross-session…; L:20261007T211316Z-BENCH… |
 | 55 | 2026-09-29 | HANG | `Player.log.WARDEN_MOTHER_hang_2026-09-29` captured | not analysed (the scan hook blocked a blind scan) | unstated | **MISSING** analysis | T:Player.log.WARDEN_MOTHER_hang_2026-09-29 |
 | 56 | 2026-10-01 | INVALID | hours of a live pass lost to naming dialogs, random events, focus theft, dirty maps; "burned 3h+ on harness" | non-static test worlds | 3 h+ | `bland_world.py`, detectors, `saved_base.py` | M:static-boring-test-worlds…; T:foundry_map_awareness_design_20261010 E6 |
 | 57 | 2026-10-01 | STALE | ~64 `Could not find type named RimMandrake.*`; quicktest died in `GenerateStartingPolicies` | a deploy from a stale checkout shipped old DLLs | 30 min (08:36→09:06 on 10-03 for the same class) | `launch_gate.py` | `modcheck/launch_gate.py` docstring; observatory §1.2 |
@@ -492,14 +492,14 @@ false hang) · **MODAL** (dialog/focus/UI state blocks input) · **ZOMBIE** (gam
 | 69 | 2026-10-04 | LIE | a modal sweep marked every verdict "unknown" | `window_list_close` `success:false` "No open window" is the CLEAN answer; python.exe cannot run git on `\\wsl.localhost` so run identity was unknown | unstated | lesson; run identity now from the mirror's `MIRROR_HEAD` | L:20261004T064814Z-FOUNDRY-modal-sweep… |
 | 70 | 2026-10-04 | INVALID | "stopped" matrix runs kept driving the game; three concurrent drivers corrupted results | `Stop-Process` CommandLine match silently matched nothing for UNC-launched python.exe | unstated | kill by PID, count afterwards | L:20261004T220351Z-FOUNDRY-powershell… |
 | 71 | 2026-10-04 | HANG | `launch_and_wait.sh` gave up at ~5 min; the full 638-mod cold load took ~13 min | timeout too short | unstated | wait for a truncation-checked `Bridge token` | L:20261004T220351Z-FOUNDRY-launch-wait… |
-| 72 | 2026-10-04 | MODAL | the owner objected to the game being fullscreened/focused for review screenshots | agent used ShowWindow + `game_focus.py` | owner attention | rule; **MISSING** a guard; conflicts with `focus_heal` | M:dont-fullscreen-or-focus-the-game |
-| 73 | 2026-10-05 | INVALID | mechanoids wandering a hand-walked review map | no hostile sweep | owner review spoiled | `sweep_hostiles` in `human_review.py` | M:kill-hostiles-on-review-maps; E2 |
+| 72 | 2026-10-04 | MODAL | the user objected to the game being fullscreened/focused for review screenshots | agent used ShowWindow + `game_focus.py` | the user's attention | rule; **MISSING** a guard; conflicts with `focus_heal` | M:dont-fullscreen-or-focus-the-game |
+| 73 | 2026-10-05 | INVALID | mechanoids wandering a hand-walked review map | no hostile sweep | the user's review spoiled | `sweep_hostiles` in `human_review.py` | M:kill-hostiles-on-review-maps; E2 |
 | 74 | 2026-10-05 | INVALID | a proof run went STALE; SL4 UNMEASURED | any mod-folder change stales the proof; a fresh map with < 2 free colonists | unstated | finish edits before proof | L:20261005T155316Z… |
 | 75 | 2026-10-05 | STALE | an art redo rendered without canon guidance all day | `artpiped` loads its code once; ran 2026-10-03 code all of 10-04 | one day | compare process start vs commit | L:20261005T034233Z-BENCH… |
-| 76 | 2026-10-06 | MODAL | an OS screenshot captured the owner's terminals | `system_screenshot.py` grabs the top window | unstated | use `rimworld/take_screenshot` for game frames | L:20261006T162331Z… |
+| 76 | 2026-10-06 | MODAL | an OS screenshot captured the user's terminals | `system_screenshot.py` grabs the top window | unstated | use `rimworld/take_screenshot` for game frames | L:20261006T162331Z… |
 | 77 | 2026-10-07 | STALE | a mutation test looked like no effect | the staged build reused a stale DLL within ~1 s | unstated | sleep, touch, confirm `.srchash` | L:infrastructure/state/facts/tool_traps.md |
 | 78 | 2026-10-07 | HANG | another window took the bridge after 45 idle min and killed a helper's live session | the lease goes stale at 45 min of ledger silence, not bridge silence | unstated | rule: an event per 45 min | L:infrastructure/agents/Agent_Policy.md |
-| 79 | 2026-10-08 | HANG | a helper declared the game hung (Player.log silent 17+ min); the owner found it responsive; same misread in BENCH's handoff | log mtime is not liveness | unstated | `./game` bridge round-trip; `BRIDGE_STALL_DIAGNOSTIC_1`; TPS heartbeat `mainBeatUtc` | L:20261009T024339Z-BENCH…; handoffs/BENCH_REBOOT_HANDOFF_202610090437 |
+| 79 | 2026-10-08 | HANG | a helper declared the game hung (Player.log silent 17+ min); the user found it responsive; same misread in BENCH's handoff | log mtime is not liveness | unstated | `./game` bridge round-trip; `BRIDGE_STALL_DIAGNOSTIC_1`; TPS heartbeat `mainBeatUtc` | L:20261009T024339Z-BENCH…; handoffs/BENCH_REBOOT_HANDOFF_202610090437 |
 | 80 | 2026-10-08 | MODLIST | the weepingstones tier was BROKEN | missing `mandrake.rut.rotsporekit`; its owner folded into `mandrake.rm.biomes` | unstated | use `acc_green_min` | T:belt_bridge_sweep_20261008 |
 | 81 | 2026-10-08 | SAVE | `rimworld/save_game` wrote the CURRENT slot rather than `saveName` (again; once it wrote 0 bytes) | bridge tool | unstated | `saved_base.save_base` proves a new file | T:belt_bridge_sweep_20261008; T:handoff_harvest_20260918 |
 | 82 | 2026-10-09 | CONTENT | a native Burst-job crash with no managed exception, Stillsand 100×100, 4 of 4 | `RM_MapComponent_ShadeGrid` freed a sun-cost array one rebuild early | unstated | `RM_DeferredDisposal` (60 ticks) | L:20261009T100707Z-FOUNDRY-native-burst… |
@@ -585,7 +585,7 @@ P = probability it bites within ~2 weeks (judgement, 0–1); C = expected cost w
 | 10 | **A visitor run is CLEAN while disrupted invisibly** (food, bed, path blocking, psychic effects — stated blind spots of `contract.py`), producing a false PASS on mood/need/job criteria | INVALID | 0.3 | 60 | 18 | Per-component declaration `sensitive_to_visitors=True` for need/mood/job criteria → any visitor makes those components INDETERMINATE rather than CLEAN; offline lint lists components touching needs/mood without the flag |
 | 11 | **Native crash with no managed trace** (Burst #82, ntdll #38) recurs with nothing to diagnose | ENV/CONTENT | 0.3 | 60 | 18 | `spike.minidump` (owed): Windows Error Reporting LocalDumps registry key for `RimWorldWin64.exe` is a one-time, offline-installable setting; verify headroom on C: |
 | 12 | **Subagent deaths and background deadlocks recur** (≥ 5 dates, §4 #21, #34) | PROCESS | 0.7 | 30 | 21 | A `PreToolUse` hook in subagent context refusing `run_in_background` on Bash, and a brief linter refusing a bridge-driving brief without "skeleton first" + "watchdog every 5 min" |
-| 13 | **First real `modcheck run` after the swap-path fix** leaves the owner's list on MINIMAL or crashes (never re-exercised live, `runner.py` docstring) | MODLIST | 0.5 | 40 | 20 | Offline rehearsal on a copy of `ModsConfig.xml` in a temp dir (swap → simulated crash → `finally` restore → parse-compare); make `modlist_swap` accept a target path for the test |
+| 13 | **First real `modcheck run` after the swap-path fix** leaves the user's list on MINIMAL or crashes (never re-exercised live, `runner.py` docstring) | MODLIST | 0.5 | 40 | 20 | Offline rehearsal on a copy of `ModsConfig.xml` in a temp dir (swap → simulated crash → `finally` restore → parse-compare); make `modlist_swap` accept a target path for the test |
 | 14 | **RimBridgeServer or a workshop mod updates overnight** (Steam auto-update): extension discovery changes (the TPS record's autostart depends on `TryCreateInstance` of an instance tool), or the mod set changes and runs become incomparable | STALE/MODLIST | 0.3 | 60 | 18 | Record server version + `modOrderDigest` per run (already in the TPS `session` row) and diff it against the last green run in preflight; refuse "comparable" when they differ |
 | 15 | **Load-time hang hidden by the 25-minute grace**: the watchdog suppresses Not Responding for the first 25 min and the TPS recorder does not exist yet | HANG (#16, #71) | 0.4 | 40 | 16 | (the health observer was cut 2026-11-25, so no early-load witness is owed); set `LOAD_BUDGET_S` from measured load times per tier, not a constant |
 | 16 | **Verse.Log cap reached sooner** because our own lines (`[JawaBench]` markers, init lines, scene/awareness diagnostics) plus 550 mods' noise count toward 10,000 | LIE (#63) | 0.5 | 30 | 15 | Count our own Player.log lines per hour offline from the archived logs in `JawaBench\tps\logs`; budget them; `runner.py` resets per chain but ad-hoc scripts do not |
@@ -593,12 +593,12 @@ P = probability it bites within ~2 weeks (judgement, 0–1); C = expected cost w
 | 18 | **Workshop-mod drift breaks a full-list load** (reset to Core) between two cold loads | MODLIST | 0.5 | 30 | 15 | Snapshot workshop `About.xml` versions + mtimes at each green load; preflight lists changed mods before the next cold load is spent |
 | 19 | **Lint gives false confidence or gets ignored**: 26 tools missing from the snapshot (P-d) produce UNKNOWN_TOOL on legitimate calls | HARNESS | 0.8 | 15 | 12 | Regenerate `tool_schemas.json` from the C# `[Tool(` declarations offline (as measured here) plus the RimBridgeServer list; a selftest fails when declared ⊄ snapshot |
 | 20 | **`search_debug_actions` / `execute_debug_action` re-enter a suite** (runbook row 8) | HANG (#60) | 0.3 | 30 | 9 | Add a BANNED list to `lint_calls.py` (none today, MEASURED grep) |
-| 21 | **Two game processes at once** (owner's + agent's, or a zombie) confuse pid matching, the bridge port and retention | ZOMBIE | 0.3 | 30 | 9 | Preflight counts `RimWorldWin64` processes and refuses > 1 |
+| 21 | **Two game processes at once** (the user's + agent's, or a zombie) confuse pid matching, the bridge port and retention | ZOMBIE | 0.3 | 30 | 9 | Preflight counts `RimWorldWin64` processes and refuses > 1 |
 | 22 | **Daylight-saving end (Sunday 2026-11-01, America/Los_Angeles)**: `tps_record.py --at "01:30"` is ambiguous; `bridge_utilization.py` reads python.exe's *naive local* stamps | LIE | 0.9 | 10 | 9 | A selftest with a 01:30 fold; make every writer stamp UTC with offset |
 | 23 | **Lease taken from a live helper** because the lease measures ledger events, not bridge activity (#78) | HANG | 0.3 | 30 | 9 | `rimflow bridge who` consults `bridge_sessions.jsonl` (activity in the last 10 min) before declaring a hold stale |
 | 24 | **Wild-spawner block or quiet-world settings leak** into the next run (patched on first block, until release) | INVALID | 0.3 | 30 | 9 | `Watch.__exit__` asserts release with a read-back; preflight and `belt_watchdog` report "quiet world ARMED" as a WARN |
 | 25 | **`save_game` writes the wrong slot** from a script that does not use `saved_base.save_base` (#81) | SAVE | 0.4 | 20 | 8 | Route all saves through one wrapper; lint flags direct `rimworld/save_game` calls |
-| 26 | **`runInBackground` reverts per launch** (set in memory via `static_call`) and focus starvation returns; meanwhile `focus_heal` minimising the owner's windows breaks the owner's ruling (#72) | MODAL | 0.5 | 15 | 8 | Preflight reads `Prefs.RunInBackground` live and refuses if false; offline check of `Prefs.xml` after a clean exit |
+| 26 | **`runInBackground` reverts per launch** (set in memory via `static_call`) and focus starvation returns; meanwhile `focus_heal` minimising the user's windows breaks the user's ruling (#72) | MODAL | 0.5 | 15 | 8 | Preflight reads `Prefs.RunInBackground` live and refuses if false; offline check of `Prefs.xml` after a clean exit |
 | 27 | **False hang still triggers a kill** (healthy idle menu, quiet log) — the TPS heartbeat now distinguishes, but agents still read log mtime | HANG (#16, #79) | 0.4 | 20 | 8 | `belt_watchdog` verdict text cites `mainBeatUtc` age first; the runbook's first line says "log mtime is not liveness" |
 | 28 | **Retention evicts evidence before it is asked for**: 256 MB caps with awareness rows armed, or several heavy days | LIE | 0.2 | 30 | 6 | Measure bytes/day from the existing 4.9 MB record; alert when projected eviction age < 7 days |
 | 29 | **Provenance epoch reset on every `saved_base.world_reset`** (a load = new epoch) makes every baseline pawn "origin unknown"; readers treat unknown as absent | LIE | 0.6 | 10 | 6 | The scene report prints the epoch start tick next to every "unknown"; contract treats baseline-unknown as expected, not INDETERMINATE |
@@ -664,10 +664,10 @@ A3 (prediction 8), B2.
 | G7 | **Binding design rests on Transient files with a 14-day shelf life** | `map_awareness.md`, `game_health_record.md`, `tps_record.md` cite `Transient/foundry_*_20261010.md` (they say they restate what binds) | keep the restating discipline; add a check that no committed design doc links a Transient path as its only source |
 | G8 | **Harness defects dominate early findings, and the harness has no own regression suite run live** | `debug_process.md` §8; `abort_proof.py` exists but the abort path "never fired live" until built | a nightly offline `--mock` run of every suite plus `abort_proof` on the first live session of each day |
 | G9 | **"Prior pass now fails" is a STOP rule without an instrument** | P-i | build the diff over the required-checks report (proven verdicts by check id, last vs now) |
-| G10 | **Focus doctrine conflicts with an owner ruling** | `focus_heal.py` minimises the blocking window; owner 2026-10-04: never fullscreen/steal focus | `runInBackground` as a preflight requirement (B5) makes focus irrelevant; demote `focus_heal` to a last resort that asks first |
+| G10 | **Focus doctrine conflicts with an the user's ruling** | `focus_heal.py` minimises the blocking window; the user 2026-10-04: never fullscreen/steal focus | `runInBackground` as a preflight requirement (B5) makes focus irrelevant; demote `focus_heal` to a last resort that asks first |
 | G11 | **Liveness is still judged from Player.log by habit** | #16, #79 (two false hangs, one killed process) | the watchdog prints `mainBeatUtc` age as the first liveness fact; the runbook leads with it |
 | G12 | **Escalation to GPT has no recorded trigger usage** | `debug_process.md` §5 triggers exist; no count of consults per incident found (UNVERIFIED) | the GPT wrapper logs each consult with the item id, so "stuck time before GPT" becomes measurable |
-| G13 | **Owner-facing results are not tied to the deploy that produced them** | observatory §2.4: "today no record carries a deploy fingerprint", so every check is at best *pending deploy proof* | finish `run_identity` on every runner (prediction 5/34) — it is the one missing instrument the report itself names |
+| G13 | **The user-facing results are not tied to the deploy that produced them** | observatory §2.4: "today no record carries a deploy fingerprint", so every check is at best *pending deploy proof* | finish `run_identity` on every runner (prediction 5/34) — it is the one missing instrument the report itself names |
 
 ---
 
@@ -676,7 +676,7 @@ A3 (prediction 8), B2.
 1. Is a **single pre-flight** (§5.3) the right shape, or should its checks live inside each runner's existing
    preflight (`live_queue/preflight.py`, `northstar_driver/preflight.py`) to avoid a third preflight?
 2. Should **`ModsConfig.xml` writes and game launch/kill** require the bridge lease (G3)? What breaks if they do
-   (the owner's own launches, Steam)?
+   (the user's own launches, Steam)?
 3. Where should per-call telemetry live: `rimbridge_client.py` (every script) or `rimdrive.Session` (structured
    runs only)? What is the right unit of a "run" for an ad-hoc script?
 4. Is the **visitor rule's CLEAN-with-note** acceptable for need/mood/job criteria, or should those components be
@@ -689,7 +689,7 @@ A3 (prediction 8), B2.
    (e.g. GPU/driver, Windows Update reboots, antivirus file locks on `LocalLow`)?
 8. Is an **allow-list modal detector** (prediction 17) safe, given mods add harmless windows (minimaps, overlays) that
    would then refuse runs?
-9. Should **minidumps** (Windows LocalDumps) be enabled for `RimWorldWin64.exe` given disk cost and the owner's
+9. Should **minidumps** (Windows LocalDumps) be enabled for `RimWorldWin64.exe` given disk cost and the user's
    machine, and who reads them (no symbol server for Unity Mono)?
 10. The history shows **prose rules fail to stop recurrences** (G2). Which of the recurring classes in §4.2 can be
     turned into hooks without blocking legitimate work, and which genuinely need judgement?
@@ -698,7 +698,7 @@ A3 (prediction 8), B2.
     GREEN at all?
 12. RNG seeds are not pinned anywhere in the harness (§3.8, UNVERIFIED). Is seeding worth doing for RimWorld (Rand
     state is global and touched by every mod), or is "spawn many" the only honest approach?
-13. What should **time-to-diagnosis** be measured from — first symptom seen by an agent, first owner report, or first
+13. What should **time-to-diagnosis** be measured from — first symptom seen by an agent, first the user's report, or first
     recorded evidence — and is it worth a field on every item?
 14. Is it right that the **TPS and health recorders never change the watchdog's verdict** ("slow is not hung"), or
     should a SUSTAINED LOW during a suite taint tick-dependent checks?

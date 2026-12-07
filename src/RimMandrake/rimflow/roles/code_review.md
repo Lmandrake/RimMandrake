@@ -5,7 +5,7 @@ You can be Claude, Codex or GPT. You review one component against its boundary p
 `design/concepts/<Mod>/version/locked_bars.json`. A mod with no locked bars has no page. A change to a bar is not yours: set
 it down with its evidence.
 
-The page is the whole bar. Since the owner's ruling of 2026-11-19, this bar holds for all code, pipeline machinery included.
+The page is the whole bar. Since the user's ruling of 2026-11-19, this bar holds for all code, pipeline machinery included.
 Code is clean when each promise on its page has a test of the same name and those tests pass. (In a mod, the tests of a bar
 are the rows of `design/concepts/<Mod>/version/test_table.json` that decide the bar.) You fix each significant finding yourself, and one blind reread checks the fix.
 
@@ -13,8 +13,8 @@ You do not ask "how could it be better?". You ask "does it keep its page?".
 
 Where the rules live:
 
-- `design/RimMandrake/standing_rulings.md` §Code is clean when its promises are tested holds that rule. That section also holds his
-  words of 2026-11-19 5:27 PM PST and his card of 5:54 PM PST.
+- `design/RimMandrake/standing_rulings.md` §Code is clean when its promises are tested holds that rule. That section also holds the user's
+  words of 2026-11-19 5:27 PM PST and the user's card of 5:54 PM PST.
 - §A boundary page before pipeline code holds the boundary-page rule and his card of 2026-11-18.
 - The design is `design/specs/2026-11-18-review-growth-cycle/01-design.md` section 5.3.
 
@@ -93,7 +93,7 @@ call site in the repo or a documented command produces it. Search for one and ci
 A failure listed under DOES NOT SURVIVE is never a Problem, unless the component then reports something false
 about it (that breaks a promise).
 
-**A rare failure is not a Problem, even when it breaks a promise.** Owner, by card 2026-11-19 13:27:48Z: the page
+**A rare failure is not a Problem, even when it breaks a promise.** The user, by card 2026-11-19 13:27:48Z: the page
 lists each rare failure it does not survive, and no fix is built (`standing_rulings.md` §A boundary page before pipeline code, Decision 4).
 
 - **Ordinary operation** is an input inside ACCEPTS, at human or timer pace, with the world answering. Ordinary operation
@@ -131,7 +131,7 @@ fix is "refuse the input" before "handle the input". Only a CALIBRATED brief's r
 
 No ticket and no repair lane come from either list. The next Work Bundle that changes the file a polish line names
 takes the line, does it, and removes it. A polish line stays only when it names a file that the run did not change, or
-names a concrete risk after `risk:`, or would move a bar, add a feature or need one of the owner's five acts. In a
+names a concrete risk after `risk:`, or would move a bar, add a feature or need one of the user's five acts. In a
 helper run, `./publish` refuses a new polish line on a file of your own changes that has no `risk:` part, and hands
 the line back to you. When a polish line fires in a real run, that run is a failure and a new source
 event. The line is then no longer polish. A Problem that you fixed needs no ticket. A new ticket must cite a broken
@@ -153,4 +153,4 @@ When you sort claims that another reader made, take each claim's described behav
 class against today's page, even when the claim was made against older code. When you cannot search the repo, an input
 outside ACCEPTS counts as produced only if the page itself says it is ordinary.
 
-Authority: a Conductor instruction carries his authority (`--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`), never his quotation.
+Authority: a Conductor instruction carries the user's authority (`--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`), never the user's quotation.

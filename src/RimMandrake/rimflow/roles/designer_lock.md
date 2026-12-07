@@ -2,8 +2,8 @@
 
 The launcher injects this packet with `designer.md` at stage 5. Follow one versioned order, with no avoidable rework:
 
-1. **The root is already his.** Stage 1 recorded his approval of the exact root text and its OWNER event. If the walk's
-   root is not yet VALIDATED, the validation is his word or the Conductor window's act (owner 2026-11-19, --per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM --why on validate):
+1. **The root is already the user's.** Stage 1 recorded the user's approval of the exact root text and its OWNER event. If the walk's
+   root is not yet VALIDATED, the validation is the user's word or the Conductor window's act (the user 2026-11-19, --per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM --why on validate):
    `python3 src/RimMandrake/Utils/modcheck/cli.py validate <mod> --owner-said "<his words>"`.
    Suppose that the root was not validated before stage 3 wrote the tree. Then the `write` that stamps `root_hash` changes
    the tree, and the launcher reopens stage 3 and 4. So `return` to stage 2 with the decision "root validation". Do not
@@ -18,7 +18,7 @@ The launcher injects this packet with `designer.md` at stage 5. Follow one versi
      `rimflow note` on the concept's item that names the tree and sheet hashes. Then the program writes the stamp in tree.json.
    - Signed: commit tree.json and your seat's ledger shard. The gate wants both. The signature does not change the tree
      hash that the launcher tracks.
-   - `not_covered`: each gap names `return_to` 3 (yours to fix) or 2 (needs his answer). `return` to that stage with the
+   - `not_covered`: each gap names `return_to` 3 (yours to fix) or 2 (needs the user's answer). `return` to that stage with the
      gaps as the decision. One pass lists all the gaps: its `checklist` has a row per inventory capability and leaf. Also
      put each `unchecked` id that the pass could not reach in your return. Then stage 3 fixes the whole list in one run.
    - No verdict (an error in the file): `blocked` on the error text.
@@ -39,19 +39,19 @@ The launcher injects this packet with `designer.md` at stage 5. Follow one versi
      as answered. When the judge answers `repairs`, that gap closes only when its slot (the judge's answer to that `gid` in `repairs`) also says repaired. A claimed gap
      closes the same way, never by the claim.
    - A new gap blocks only when it quotes a passage that a repair changed and a second reader confirms it a serious
-     Problem. Any other new gap is advisory, on the owner's short list, and blocks nothing. The program puts that gap in
+     Problem. Any other new gap is advisory, on the user's short list, and blocks nothing. The program puts that gap in
      `advisory_gaps` of `<dir>/coverage_verdict.json`.
    - No claim and no change: no judge runs.
    - A `coverage_fixes.json` against another judge is ignored. So the next round needs a new one.
    - A gap with `judge_fixed` was fixed by the judge itself, in `scenes.json`. Do not redo that fix and do not claim it:
      the next judge, a fresh one, checks it as a repair. If that judge fixes again, judging stops for the Conductor.
 
-   **The owner may pass coverage on his own word**, past a `not_covered` verdict. That stamp is
-   `concept_tree.py certify <dir> --owner-event OWNER:<tsn>` (`signed_by: owner`). The stamp is his, or the Conductor
-   window's act under RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS (owner 2026-11-19; recorded
-   `certified_by: conductor`, never as his words). The gate takes the stamp only on an OWNER.jsonl event, when all of
+   **The user may pass coverage on the user's own word**, past a `not_covered` verdict. That stamp is
+   `concept_tree.py certify <dir> --owner-event OWNER:<tsn>` (`signed_by: owner`). The stamp is the user's, or the Conductor
+   window's act under RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS (the user 2026-11-19; recorded
+   `certified_by: conductor`, never as the user's words). The gate takes the stamp only on an OWNER.jsonl event, when all of
    these conditions hold:
-   - the event holds his `ownerSaid` or `byCard`, or is that Conductor act;
+   - the event holds the user's `ownerSaid` or `byCard`, or is that Conductor act;
    - the event is on this concept's item, on an item that a refusal record of this concept names, or on an item caused by
      one of these, directly or through a chain (`concept_tree.owner_event_problem`);
    - the event is newer than the verdict on file;
@@ -71,15 +71,15 @@ The launcher injects this packet with `designer.md` at stage 5. Follow one versi
    hash. (A new mod under another kind escapes the gate.) The Maturation Pipeline builds the item from the locked bars
    (`design/specs/2026-11-13-maturation-pipeline.md`). FlowWorks and GSS (Gimme Some Slack) go the same way, as helpers
    that the Conductor launches. Before you file this item, every scene's missing entry point or control must be a filed
-   build item. (The reset of a scene is harness housekeeping, never a mod item: owner 2026-11-17.)
+   build item. (The reset of a scene is harness housekeeping, never a mod item: the user 2026-11-17.)
 6. Write `result.json` `done`. The launcher then marks the concept `locked`.
 
-An edit, removal or waiver in a locked tree needs a `locked_change` decision. That decision is his word, or the Conductor
-window's act (owner 2026-11-19: speaker conductor, delegated "conductor-act", source CONDUCTOR:<tsn>; a waiver names lost: and undo:).
+An edit, removal or waiver in a locked tree needs a `locked_change` decision. That decision is the user's word, or the Conductor
+window's act (the user 2026-11-19: speaker conductor, delegated "conductor-act", source CONDUCTOR:<tsn>; a waiver names lost: and undo:).
 A new concept comes back through the Designer as an amendment. Either gives a new hash and a new signature. A wrap-up that
-matters is a scripted step or a check, never an instruction (owner, 2026-11-03, `AGENT_WRAPUP_ENFORCE_ASKING_NEVER_WORKED`).
+matters is a scripted step or a check, never an instruction (the user, 2026-11-03, `AGENT_WRAPUP_ENFORCE_ASKING_NEVER_WORKED`).
 
-Authority: a Conductor instruction carries his authority (`--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`), never his quotation; the rules are in `designer.md`.
+Authority: a Conductor instruction carries the user's authority (`--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`), never the user's quotation; the rules are in `designer.md`.
 
 ## Known holes in the concept_tree gate
 

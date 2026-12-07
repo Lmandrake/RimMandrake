@@ -1,17 +1,17 @@
 # Brief: a fast add on {MOD} {VERSION}: {IDEA}
 
-You are a detached worker of the Conductor. The Conductor speaks with the owner's authority
+You are a detached worker of the Conductor. The Conductor speaks with the user's authority
 (`CLAUDE.md` §The Conductor speaks with the owner's authority). Your item is `{ID}`. Claim the item first. Read it with
 `python3 src/RimMandrake/rimflow/cli.py show {ID}`.
 
 Your item is a fast add (`design/RimMandrake/standing_rulings.md` §A fast add takes one small idea of his to the game).
-A fast add takes one small idea of his to a tested change in {MOD}. The change adds one bar on the locked current
-version and one station on his walk. {MOD} stays at its stage ({STAGE}). The idea does not pass through the Designer, the blind
+A fast add takes one small idea of the user's to a tested change in {MOD}. The change adds one bar on the locked current
+version and one station on the user's walk. {MOD} stays at its stage ({STAGE}). The idea does not pass through the Designer, the blind
 challenge cycles or the coverage judge. The lane's record of this fast add is
 `infrastructure/state/fast_adds/{ID}.json`; `python3 src/RimMandrake/rimflow/fast_add.py status {ID}` reads its five
 parts.
 
-## The owner's words, {SAID_AT}
+## the user's words, {SAID_AT}
 
 {SAID_BLOCK}
 
@@ -50,7 +50,7 @@ parts.
    that stages the same place, or add one scenario row with its bar, its PASS and FAIL readings and its check id, and
    land the page. Add the scene's row to the test table first (step 7). Then run the live test on a free game, once;
    do not change the mod inside the run. Read `python3 src/RimMandrake/rimflow/game_lock.py query all` first. Never take
-   a game that his OWNER hold or `./pipe off game:<name>` guards. Deploy {MOD}'s small list
+   a game that the user's OWNER hold or `./pipe off game:<name>` guards. Deploy {MOD}'s small list
    (`{SMALL_LIST}`). The scene must PASS on the build and FAIL on a planted fault (the switch off) in the same sitting.
    Record the run with `python3 src/RimMandrake/rimflow/maturation.py live-row {MOD} --item {ID} --row <file>`. If no
    game can take the test before you end, record the row UNRUN with its command (`maturation.py unrun {MOD} --item
@@ -68,7 +68,7 @@ parts.
      `"fast_add": "{ID}"` on each row. Put `cheaper_why` on the live row. Make the bar's row name its deciding rows.
      Each row's `reads` and `exercises` name the files it reads, a C# file by its parts (`F.cs::Type,member`), never a
      whole folder or `*` (`design/specs/2026-12-04-tests-name-their-part/boundary.md`).
-   - Add one station for his walk at the END of {MOD}'s walk map, so that no station number moves. Use the tool that
+   - Add one station for the user's walk at the END of {MOD}'s walk map, so that no station number moves. Use the tool that
      already builds that walk map (find it from `design/concepts/{MOD}/version/walk_brief/` and the review map source
      under `src/RimMandrake/{MOD}/`). The station shows the thing to try and a sign that says what to try. Put the
      text `{ID}` in the station's source (a comment or its label key), so that `fast_add.py status` can find it.
@@ -89,7 +89,7 @@ into a second mod. Then stop the fast add:
 
 `python3 src/RimMandrake/rimflow/fast_add.py stop {ID} --why "<what you found, with the file or bar>" --publish`
 
-The stop writes the reason on the ticket. The stop also puts the idea, with his words, on
+The stop writes the reason on the ticket. The stop also puts the idea, with the user's words, on
 `design/concepts/{MOD}/version/next_version/README.md`. The Designer takes the idea from there by the ordinary route. Land what you built only if it is complete and tested; else leave it
 in your clone and name it in your note. A count of lines or files never decides the size.
 
@@ -129,7 +129,7 @@ Two writers on one mod are expected. You do not wait for a live run on {MOD}, an
 - Wait for the fresh reader of your fix beside this run. Run
   `python3 src/RimMandrake/rimflow/fresh_reader.py read --fix <sha> <path>...`.
 - Ledger provenance: `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM` for your own acts, with the sentence of
-  this brief that orders the act in `--why`. His words go in `--owner-said`, word for word as quoted above.
+  this brief that orders the act in `--why`. The user's words go in `--owner-said`, word for word as quoted above.
 - Skills, by path: `skills/rimworld-modding/SKILL.md`, `skills/rimworld-deploy/SKILL.md`, `skills/rimbridge/SKILL.md`,
   `skills/live-debugging-proof-harness/SKILL.md`, `skills/using-rimflow/SKILL.md`,
   `skills/clone-landing-commits/SKILL.md`.
@@ -145,7 +145,7 @@ Two writers on one mod are expected. You do not wait for a live run on {MOD}, an
   bar, the test rows, the live row or UNRUN, and the station number on the walk map.
 - Stopped as not small: the stop above, then close the item as dropped with the reason that the stop wrote.
 - Not done after a real attempt: write what is left on the item, in a note whose text starts `LEFT OPEN:` (the end of
-  this brief). Put a dated wait (the wait line at the end of this brief) only for one of these: one of his five acts,
+  this brief). Put a dated wait (the wait line at the end of this brief) only for one of these: one of the user's five acts,
   a looser bar, a hold to lift or a date. A choice between known fixes is yours.
 - Your last message is a short report in plain words: what the player now sees, what changes it and what does not, the
   test readings (red before, green after; the live row or UNRUN), where the bar, the test rows and the walk station

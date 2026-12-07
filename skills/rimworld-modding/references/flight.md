@@ -12,7 +12,7 @@ flight, not a walking animal with wings drawn on. Applies to new defs and to any
 def already open for another reason — the rule is "when we can", so the trigger is
 touching it, not a sweep.
 
-## 🔴🔴 NEVER live-test a flyer's flight without the owner present — said THREE times, 2026-09-25
+## 🔴🔴 NEVER live-test a flyer's flight without the user present — said THREE times, 2026-09-25
 
 Verbatim, third repetition, same day: *"For the third time, do not do live testing
 of flyers without a human present. It doesn't work."* Also said the same day: *"Don't
@@ -27,13 +27,13 @@ rediscovering this — stop reaching for a live-bridge flight test at all.**
   nothing — inconclusive, not proof either way, and not a productive use of bridge
   time regardless of sampling density (worked example, now superseded:
   `FIREHAWK_FLIGHT_BEHAVIOR_1`).
-- ✅ **Verify flight via a deterministic STATE read instead** (the tool exists: `jawa/pawn_flight`, in `JawaBenchFlightTools.cs`, reads `Pawn_FlightTracker` state; it was committed before the failed FireHawk hunt that asked for one), never a screenshot/visual. That hunt was one pawn and a position proxy: it is not evidence that state reads or recording cannot work, and the ruling stands on the owner's eye finding the faults.
+- ✅ **Verify flight via a deterministic STATE read instead** (the tool exists: `jawa/pawn_flight`, in `JawaBenchFlightTools.cs`, reads `Pawn_FlightTracker` state; it was committed before the failed FireHawk hunt that asked for one), never a screenshot/visual. That hunt was one pawn and a position proxy: it is not evidence that state reads or recording cannot work, and the ruling stands on the user's eye finding the faults.
   hunt: a debug `[Tool]` (see `rimbridge-companion` skill) that reads
   `Pawn_FlightTracker`'s current state on a pawn directly. That is buildable and
   provable offline/asynchronously; a live *visual* sighting of the animation is the
-  one thing that needs the owner actually watching.
+  one thing that needs the user actually watching.
 - **How to apply:** if a flyer's live behavior needs eyes on it, that is a
-  `rimworld-live-review`-style session done WITH the owner present, or it waits —
+  `rimworld-live-review`-style session done WITH the user present, or it waits —
   it is never a solo agent bridge pass. Don't file a "live verify" bar on a flyer
   item that can only be closed by an unattended screenshot/observation hunt; close it
   via the state-read instead, or leave the visual bar for a joint session.
@@ -68,7 +68,7 @@ correct behaviour, plainer look. Never block flight waiting on frames.
 🔴 **REVERSED 2026-09-19 — do not build a `PawnRenderNodeProperties_Spastic`
 wing-layer render tree for this.** `FIREHAWK_FLIGHT_BEHAVIOR_1` did exactly
 that (a custom `BodyDef` wing part + a Spastic node jiggling one wing texture)
-and the owner's own live test found it broken: standing still sideways with no
+and the user's own live test found it broken: standing still sideways with no
 visible flap, and north missing one wing entirely with the other misaligned.
 Root cause is architectural, not a bug to patch — Spastic drives a small idle
 wiggle on ONE static texture per node; it was never a per-facing, per-frame
@@ -107,11 +107,11 @@ Chicken/Duck/Goose the retrofit references. Verify: loop correctness,
 all-facing correctness, landing restores the grounded graphic, save/load
 safety.
 
-The frame faults the owner's eye names (a wing baked into the plate, squash noise, flesh
+The frame faults the user's eye names (a wing baked into the plate, squash noise, flesh
 ripping away, level eyes, the double-held last frame) and the checks for them are in
 `rimworld-sprite-facings`, "Cut-out flip-books" and "Checking a flip-book".
 
 ## Engine facts for flyers (computed from the 1.6 decompile)
-- **The life-stage trap (`AnimationDefGenerator_Flying.InitializeNeededDefs`):** with the size as a multiplier and `flyingAnimationInheritColors` false, every life stage's flight frames take `lifeStages.First()` (the baby) drawSize; with InheritColors true the animation is cached by `bodyGraphicData.color`, so a stage with an earlier stage's colour takes that stage's size. Adults then fly smaller than they walk (RM_Skinflap 2026-11-27: 0.8 cell walking, 0.5 flying; the owner saw it). A female graphic shares the male colour cache unless a female frame prefix is set, so give each femaleGraphicData its stage's colour too. Fix: InheritColors true and one colour per stage (1/255 apart), or an absolute size; `src/RimMandrake/Utils/art/flyer_stage_colours.py <PawnKindDef>...` makes the edit. Check: `src/RimMandrake/Utils/art/flyer_size_census.py`; live: `src/RimMandrake/Utils/art/live_flyer_flight_sizes.py`. Live read: `jawa/get_defs` on the PawnKindDef's `lifeStages` with deep=true names each stage's generated AnimationDef; `GraphicStateDef/<anim>_0` `defaultGraphicData.drawSize` is the engine's flight size.
+- **The life-stage trap (`AnimationDefGenerator_Flying.InitializeNeededDefs`):** with the size as a multiplier and `flyingAnimationInheritColors` false, every life stage's flight frames take `lifeStages.First()` (the baby) drawSize; with InheritColors true the animation is cached by `bodyGraphicData.color`, so a stage with an earlier stage's colour takes that stage's size. Adults then fly smaller than they walk (RM_Skinflap 2026-11-27: 0.8 cell walking, 0.5 flying; the user saw it). A female graphic shares the male colour cache unless a female frame prefix is set, so give each femaleGraphicData its stage's colour too. Fix: InheritColors true and one colour per stage (1/255 apart), or an absolute size; `src/RimMandrake/Utils/art/flyer_stage_colours.py <PawnKindDef>...` makes the edit. Check: `src/RimMandrake/Utils/art/flyer_size_census.py`; live: `src/RimMandrake/Utils/art/live_flyer_flight_sizes.py`. Live read: `jawa/get_defs` on the PawnKindDef's `lifeStages` with deep=true names each stage's generated AnimationDef; `GraphicStateDef/<anim>_0` `defaultGraphicData.drawSize` is the engine's flight size.
 - **`AlternateGraphic` (Verse/AlternateGraphic.cs) has no flying field**: it carries graphicData plus dessicated/swimming/rotting/stationary variants, and the flip-book prefix exists only on `PawnKindDef` (`flyingAnimationFramePathPrefix` / `...Female`, read by `AnimationDefGenerator_Flying`). A kind with alternateGraphics (RM_Murrelith: 6 coats, chance 0.857) gets ONE flight look for every coat unless C# swaps it.
 - **Computed from the decompile, not seen running: `Pawn_FlightTracker.ForceLand` starts Landing at lerpTick 25, where LandingCurve is 0.4, from Flying factor 1; with `Pawn_DrawTracker`'s 0.6-cell offset that is a 0.36-cell drop in one tick on any forced landing, for every flyer.** `AnimationDefGenerator_Flying` sets `durationTicks` to (frames+1)*ticksPerFrame, so the last pose appears to hold double. A 'no jump at landing' bar or an offline playback must baseline vanilla Chicken rather than assume smoothness.

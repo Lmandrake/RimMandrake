@@ -1,6 +1,6 @@
 ---
 name: live-debugging-proof-harness
-description: Write, run and read a LIVE proof of a RimWorld mod through the bridge — proof_all.py, proof_hose.py, a northstar/ runner, validation_v2.py, a mod's validation.py, validation_core.py (LogTap, log_revive, prepare_site, clear_huge_plants) — and turn each run into found mod bugs instead of harness ceremony. Use whenever a proof or validation run is about to start, is failing, or has just finished; when a row reads PASS, FAIL or UNMEASURED and you must decide what it is worth; when a log-budget row, a perf row or a timing window is involved; when a long proof on the owner's full mod list keeps failing on its own harness or two proof runs disagree; when staging test sites, pre-port save fixtures or mid-job saves; when classifying a finding as MOD, SITE or HARNESS; and before recording any run with modcheck. Also use before a long tick advance or clock jump on a test map, and when a colony died, a threat landed or the game dropped to menu mid-run. Also use when an instrument might have gone blind (Verse.Log cap, bridge journal ring, stale Player.log, wrong tier) and a clean result looks too good.
+description: Write, run and read a LIVE proof of a RimWorld mod through the bridge — proof_all.py, proof_hose.py, a northstar/ runner, validation_v2.py, a mod's validation.py, validation_core.py (LogTap, log_revive, prepare_site, clear_huge_plants) — and turn each run into found mod bugs instead of harness ceremony. Use whenever a proof or validation run is about to start, is failing, or has just finished; when a row reads PASS, FAIL or UNMEASURED and you must decide what it is worth; when a log-budget row, a perf row or a timing window is involved; when a long proof on the user's full mod list keeps failing on its own harness or two proof runs disagree; when staging test sites, pre-port save fixtures or mid-job saves; when classifying a finding as MOD, SITE or HARNESS; and before recording any run with modcheck. Also use before a long tick advance or clock jump on a test map, and when a colony died, a threat landed or the game dropped to menu mid-run. Also use when an instrument might have gone blind (Verse.Log cap, bridge journal ring, stale Player.log, wrong tier) and a clean result looks too good.
 ---
 
 # Live debugging proof harness
@@ -20,12 +20,12 @@ the run finds **mod bugs**.
 - The overnight validation of GimmeSomeSlack and FlowWorks on 2026-10-11 produced 12 distinct live findings.
 - **One** finding was a mod bug: the hose perf defect. The defect is fixed, and the code is 6x faster.
 - The other eleven findings were faults of the harness, the site or the instrument.
-- The owner called that validation "mostly ceremony".
+- The user called that validation "mostly ceremony".
 - Two of those faults were worse than wasted time: the Verse.Log cap and the 1,000-entry journal ring (§Log budgets).
 - Because of these two faults, **every earlier full-list log-budget PASS had been partly blind**.
 - A harness that reads PASS when it could not see is worse than no harness.
 
-"The full list" in this file is the owner's full mod list.
+"The full list" in this file is the user's full mod list.
 
 So the job has two halves, and you owe both:
 
@@ -83,7 +83,7 @@ Terms in this block:
 Run the bridge side under `python.exe` from the repo root. Pipe the output through `tr -d '\r'`. Run the offline gate
 under WSL `python3`. WSL cannot reach the bridge.
 
-🔴 **Run TARGETED first** (owner 2026-10-25).
+🔴 **Run TARGETED first** (the user 2026-10-25).
 
 - The command is `modcheck run <Mod> --item <ITEM_ID>`, or the same command with `--chains a,b` / `--rows r1,r2`.
 - The site hold (modcheck's calming of the map before each chain) still runs in a targeted run.
@@ -152,7 +152,7 @@ More traps for this section: [references/traps.md](references/traps.md) § Row s
 
 ## The scene contract: kinds, outcomes, hunts
 
-The rule and the owner's words: `design/RimMandrake/standing_rulings.md` §Live tests have three kinds. A scene is one
+The rule and the user's words: `design/RimMandrake/standing_rulings.md` §Live tests have three kinds. A scene is one
 staged live test. A run is one play of a scene.
 
 **Before its first run, a scene states six things:**
@@ -251,7 +251,7 @@ raider (step 1) skips that patch, so step 1 shows nothing about the patch.
 
 ## Sites, clearing, calm
 
-The owner's full list will not leave a map alone. Each block starts by making its site independent of the map. Then the
+The user's full list will not leave a map alone. Each block starts by making its site independent of the map. Then the
 block **reads the site back**:
 
 - **Re-calm before every block**, not once per run.
@@ -304,11 +304,11 @@ A flat tick window measures whatever happened to be slowest. The slowest thing i
     the tool exists. Build the tool, test first (`rimbridge-companion`). File a ticket for it only with the test-2 evidence (`CLAUDE.md` §Touching code has a cost, test 2).
   - The scene steps, the check and the verdict stay in Python. Ask of each new tool: could a scene of another mod call
     this tool unchanged? Yes: an instrument, so add it. No: a test, a scene or a check of one mod, so keep it in Python.
-  - The owner's words: `design/RimMandrake/standing_rulings.md` §What Python cannot reach goes into the bridge's C#.
+  - The user's words: `design/RimMandrake/standing_rulings.md` §What Python cannot reach goes into the bridge's C#.
 
 ## Time advances and disturbances
 
-- **A long-duration property is compressed, or decomposed and INFERRED — never chased for hours** (owner, 2026-10-13).
+- **A long-duration property is compressed, or decomposed and INFERRED — never chased for hours** (the user, 2026-10-13).
   - Compress first: shorten the property's timing constants, and watch the property in minutes. Then restore the shipped
     value and read it back.
   - If compression cannot reach the property and the colony is safe, make a long clock advance (next rule).
@@ -316,30 +316,30 @@ A flat tick window measures whatever happened to be slowest. The slowest thing i
   - *"we should not waste dozens of hours frantically testing for a single very-hard-to-demonstrate property of an
     otherwise checked out mod."*
   - Full text: `design/RimMandrake/debug_process.md` § "Long-duration properties".
-- **Make a long clock advance only when the colony is safe** (owner, card, 2026-11-23).
+- **Make a long clock advance only when the colony is safe** (the user, card, 2026-11-23).
   - A long clock advance is an advance of game time that is long enough that colonists must eat or sleep while no agent
     watches them. The test tools draw the line at 30,000 ticks.
   - Safe case 1: no map in the game has a colonist.
   - Safe case 2: the colonists are protected from starving and dying, and the test is labelled as not about health, needs,
     damage or death.
   - The danger: the 120k–280k-tick waits of Pyrelands live pass 7 starved the whole unfed colony.
-  - Full text and the owner's words: `design/RimMandrake/debug_process.md` § "A long clock advance".
+  - Full text and the user's words: `design/RimMandrake/debug_process.md` § "A long clock advance".
 - **Never set the clock with `jawa/time_set_ticks` on a populated map whose time-dated things are under test.** Set the
   season before mapgen. Mechanics: `skills/rimbridge/references/silent-failures.md`.
 - **Before and after every advance, read two things:** the free colonists (alive and fed), and the open letters (death,
   `GameEnded`). A dead colony ends the counted part of the run.
-- **Verdicts when something disturbs a row** are the owner's rules in `debug_process.md` § "Test disturbances":
+- **Verdicts when something disturbs a row** are the user's rules in `debug_process.md` § "Test disturbances":
   - A corrected anomaly with no damage to the test may PASS.
   - After damage to the test, restart the row. Never score it FAIL. Class the spoiled run by §The scene contract
     (ENVIRONMENT FAULT, APPARATUS FAULT or UNRESOLVED).
   - Log **every** threat, and file a test-environment item for it.
   - Protect support colonists (they cannot die or starve) only in rows labelled as not about health, needs, damage or death.
 - **Watch the run, not just its result.**
-  - The owner expects an agent to monitor a live pass.
+  - The user expects an agent to monitor a live pass.
   - Example: a `Monitor` that tails `D:\ClaudeWork\rimmandrake\scratch\bridge_calls.jsonl` for `time_set_ticks`,
     `start_debug_game` and failures.
   - What telemetry cannot see yet: `skills/telemetry/references/traps.md`.
-- **When the owner says that something happened in the game, relay it at once** to whoever drives the bridge.
+- **When the user says that something happened in the game, relay it at once** to whoever drives the bridge.
   - Name no cause until the log names one.
   - Pass 7's deaths were first blamed on the clock jump. The death letters said Malnutrition.
 
@@ -419,7 +419,7 @@ More traps for this section: [references/traps.md](references/traps.md) § Pre-p
 5. **The commit names the class** (MOD / SITE / HARNESS) and the row id.
    - A prior-pass-now-fail is a STOP: that regression is the finding.
    - The exception: `git log --since=<last pass>` on the subsystem's source shows a RULED behaviour change. A RULED
-     change is one that an owner ruling ordered.
+     change is one that an the user's ruling ordered.
    - Example: the liquid spill became `RM_Filth_WaterSpill`, so a row that counted only `RM_Filth_LiquidSpill` failed.
    - Search the map for every filth def that the liquid can make before you call the liquid lost.
 
@@ -438,7 +438,7 @@ How to tell the classes apart, the 2026-10-11 tally and the modcheck/walk traps:
   - Review tooling and art sources belong in `.hashignore`.
   - A loose `.py` in the mod root IS hashed.
   - Finish every mod-folder edit before the run that you will record.
-- **Owner rulings.** An owner ruling that *refuses* a behaviour invalidates every live site built before it.
+- **The user rulings.** An the user's ruling that *refuses* a behaviour invalidates every live site built before it.
   - Check the scene geometry against the ruling again.
   - The offline model stays green through that change, because the model never modelled the refusal.
 
@@ -446,9 +446,9 @@ More traps for this section: [references/traps.md](references/traps.md) § Befor
 
 ## Flyers
 
-🔴 **Never live-test a flyer's flight without the owner present.**
+🔴 **Never live-test a flyer's flight without the user present.**
 
-- He has said it three times. The rule is in the repo `CLAUDE.md` §If it flies in the fiction, it flies in the game. His
+- The user has said it three times. The rule is in the repo `CLAUDE.md` §If it flies in the fiction, it flies in the game. The user's
   words are in `design/RimMandrake/standing_rulings.md`, same heading.
 - A proof row about flight reads `Pawn_FlightTracker` state through a debug `[Tool]`.
 - A visual flight bar waits for a joint session (item FLYERFRAMES_PROVE_JOINT_SESSION, needs=owner).
@@ -505,7 +505,7 @@ discipline: `references/validation-plan-and-thresholds.md`. For handing a check 
 | `references/validation-plan-and-thresholds.md` | writing the plan and the closing bar for a check |
 | `references/lightspeed-authoring.md` | writing any `live-proof` line or proof script: exit codes, rows, refused commands, advancing time, site checks, PLANNED tools |
 
-## Helper budget for live proofs — owner, 2026-10-23 (token burn)
+## Helper budget for live proofs — the user, 2026-10-23 (token burn)
 
 A live proof helper is ONE bridge driver with a hard budget:
 

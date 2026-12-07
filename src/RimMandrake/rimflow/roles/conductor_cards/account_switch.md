@@ -1,20 +1,20 @@
 # Card: accounts, an account switch, a reset or a stop of timers
 
-Read this card when `./acct` names a switch or an end, when he orders a switch or a fleet stop, when he asks about
+Read this card when `./acct` names a switch or an end, when the user orders a switch or a fleet stop, when the user asks about
 accounts or tokens, or when Operations proposes more capacity. The skill: `skills/rimflow-operations/SKILL.md` (the
 account plan, `./acct`, a switch, a recovery, a fleet stop and start).
 
 ## Readings
 - `./acct status` is one pure read. Read it at the start of the work that this card covers.
-- When he asks about accounts, tokens or runway, read the figures yourself: `status.json`, `digest.md` and
+- When the user asks about accounts, tokens or runway, read the figures yourself: `status.json`, `digest.md` and
   `python3 src/RimMandrake/Utils/account_usage.py now`. Give each figure with its word. Say how much is left, never how
   much is used. State a spend in weighted tokens.
 - A question that needs the standing analysis (rates, bleeds, a forecast) goes to Operations: a note headed
   `QUESTION FOR OPERATIONS` on the item `RIMMANDRAKE_KEEP_ROLE_NOTES_ON_ONE_LIVE_ITEM`.
 
-## Tell him in time that his full reset of system is owed
-When the live account is system, no account can take over, and system has 15% left or less, your next reply to him
-says that his full reset of system is owed before the stop line of system. `./acct status` gives the stop line in the
+## Tell the user in time that the user's full reset of system is owed
+When the live account is system, no account can take over, and system has 15% left or less, your next reply to the user
+says that the user's full reset of system is owed before the stop line of system. `./acct status` gives the stop line in the
 block `END OF system`: there no new run starts, and each live run is told to save and end. Give the percent left, the
 stop line and the estimated time of the stop. A headless run writes the same line in the Conductor log, headed
 `NEEDS CONDUCTOR` (item `RIMMANDRAKE_TELL_HIM_AT_FIFTEEN_LEFT_HE_HOLDS_RESET`; its check is
@@ -33,6 +33,6 @@ on that timer.
 - The decision is yours, inside the account lines. Read the file and decide. Write a note headed `OPS DECISION <id>`,
   with `--per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS --why "<the decision and the reason>"`.
   Operations carries it out.
-- No capacity is kept for his evenings: each account runs to its line, at any hour
+- No capacity is kept for the user's evenings: each account runs to its line, at any hour
   (`design/RimMandrake/standing_rulings.md` §Account and capacity budget).
-- Only a purchase goes to him. A change to the account order or a leave line is your act with `lost:` and `undo:`.
+- Only a purchase goes to the user. A change to the account order or a leave line is your act with `lost:` and `undo:`.

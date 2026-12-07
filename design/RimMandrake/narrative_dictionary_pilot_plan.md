@@ -27,7 +27,7 @@
 
 ## Decisions taken so this plan has no placeholders
 
-The spec's §12 left four open. The owner said "yes for implementation," so they are decided here and flagged for override:
+The spec's §12 left four open. The user said "yes for implementation," so they are decided here and flagged for override:
 
 | Question | Decided | Why |
 |---|---|---|
@@ -455,7 +455,7 @@ Expected: FAIL — no module named `sheets`
 
 🔑 A field records WHERE its value came from. VISION means an agent looked at
 the sprite; DEF_TEXT means it was read off the def; MEASURED means a script
-computed it; OWNER means he said so. A value with no provenance is a guess
+computed it; OWNER means the user said so. A value with no provenance is a guess
 wearing a fact's clothes, and validate() refuses it.
 
 ⚠️ objects.jsonl is a FUNCTION OF THE LIVE MOD SET, not an archive. Regenerate
@@ -1146,7 +1146,7 @@ Expected: FAIL — no module named `query`
 The algorithm is PREMISE-THEN-SUBTRACT, taken from a study of a human world
 builder (research/RimMandrake/samuel_streamer_study/02_TECHNIQUE_ANALYSIS.md
 Part 2, "One-sentence premise, then subtract everything that contradicts it").
-It is also the owner's "mood as a filter", reached independently.
+It is also the user's "mood as a filter", reached independently.
 
 🔑 A subtraction is RECORDED, never silent. And a claim with no candidate is
 reported UNMET rather than satisfied by the nearest available object - that
@@ -1414,19 +1414,19 @@ EVENT_TRACE_PROPS_LIBRARY_1.
 Closes: NARRATIVE_DICTIONARY_PILOT_1"
 ```
 
-- [ ] **Step 8: Close the ledger item and hand the proxy question to the owner**
+- [ ] **Step 8: Close the ledger item and hand the proxy question to the user**
 
 ```bash
 python3 src/RimMandrake/rimflow/cli.py close NARRATIVE_DICTIONARY_PILOT_1 --seat BENCH --sha "$(git rev-parse --short HEAD)"
 ```
 
-Then tell the owner, in one line each: the verdict, the disagreement rate of the automated matcher, and that **the proxy still needs validating once against the real renderer on his machine** — one pair of dressings built in-game, screenshotted, read by him. Until that happens the offline verdict is provisional, however it came out.
+Then tell the user, in one line each: the verdict, the disagreement rate of the automated matcher, and that **the proxy still needs validating once against the real renderer on the user's machine** — one pair of dressings built in-game, screenshotted, read by the user. Until that happens the offline verdict is provisional, however it came out.
 
 ---
 
 ## Self-Review
 
-**Spec coverage.** §2 rulings 1-5 → Tasks 6/7 (claim-primary, mood filter), the whole plan's task shape (vertical slice), Task 5 (vision + def text with provenance), Tasks 1/9 (blind test, pre-registered bar), Tasks 3/7 (defNames, no roles). §3 pipeline position → Task 7 output shape is a dressing plan, not tiles. §4 axes → Task 5 `VOCABULARY.md` fixes every closed vocabulary; §4a's ad-hoc finding → connotation is the one open list. §4c stewardship ⊥ abundance → both are separate axes in `sheets.Sheet` and both are checked in `query._contradicts`. §4d → `metrics` docstring names hidden/false affordances. §5a traceability → `vignettes.validate`. §5b registers → `vignettes.validate`. §6 premise-then-subtract → `query.dress`. §6a inventory → Task 3 Step 5 subset choice and Task 9 Step 6's expectation. §7 pilot → Tasks 8/9. §7a proxy layers → Task 9 Step 8 hands the renderer validation to the owner. §7b regimes → **not implemented, correctly**: the optimisation loop is a later experiment, not batch 1. §8 guard rails → the density ceiling is **not yet implemented**; noted as a gap below. §10 non-goals → no task places tiles or scores rooms. §11 deliverables → all seven produced.
+**Spec coverage.** §2 rulings 1-5 → Tasks 6/7 (claim-primary, mood filter), the whole plan's task shape (vertical slice), Task 5 (vision + def text with provenance), Tasks 1/9 (blind test, pre-registered bar), Tasks 3/7 (defNames, no roles). §3 pipeline position → Task 7 output shape is a dressing plan, not tiles. §4 axes → Task 5 `VOCABULARY.md` fixes every closed vocabulary; §4a's ad-hoc finding → connotation is the one open list. §4c stewardship ⊥ abundance → both are separate axes in `sheets.Sheet` and both are checked in `query._contradicts`. §4d → `metrics` docstring names hidden/false affordances. §5a traceability → `vignettes.validate`. §5b registers → `vignettes.validate`. §6 premise-then-subtract → `query.dress`. §6a inventory → Task 3 Step 5 subset choice and Task 9 Step 6's expectation. §7 pilot → Tasks 8/9. §7a proxy layers → Task 9 Step 8 hands the renderer validation to the user. §7b regimes → **not implemented, correctly**: the optimisation loop is a later experiment, not batch 1. §8 guard rails → the density ceiling is **not yet implemented**; noted as a gap below. §10 non-goals → no task places tiles or scores rooms. §11 deliverables → all seven produced.
 
 **One real gap found and left deliberately:** spec §8's *density ceiling per claim* has no task. Batch 1 places ~6 objects in a 13×9 room, so clutter cannot arise at this scale, and inventing a ceiling before seeing a crowded room would be a guess. **Add it in batch 2, from a measured over-crowded case.** Recorded here rather than silently dropped.
 
