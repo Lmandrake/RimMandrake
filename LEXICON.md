@@ -43,6 +43,20 @@ This file is the project tier. It narrows or extends the fleet's `~/dev/Lodestar
 | **Walk** | The user's own sitting in the game that passes or refuses a mod; only the user does it. |
 | **Hold** | The user's stop on a mod: nothing launches on it until the user or the Conductor lifts it. |
 
+## How the programs hand work on
+
+These words come from the locked hand-off design, `design/specs/2026-12-06-pipeline-integration/design.md` §2.
+
+| Term | Means |
+|---|---|
+| **Hand-off record** | One fixed line that a program writes when it finishes, refuses or sees something: who wrote it, which ticket, what kind of result, who receives it, and the next act. **Collision:** the fleet's **Handoff** is a session handing over to the next session; a hand-off record is one program's result handed to another program. |
+| **Writer** | The program that writes a hand-off record. |
+| **Receiver** | The program, the Conductor or the user that must act on a hand-off record next. |
+| **Router** | The one table that names the receiver of each kind of hand-off record (`src/RimMandrake/rimflow/handoff_routes.json`), and the one function that reads it. A record that the table has no row for goes to the Conductor as a gap in the table. |
+| **Inbox** | The hand-off records of one receiver that nobody has settled yet. |
+| **Settled** | Said of a hand-off record: its receiver did the next act, or the record needs nothing more. A settled record leaves every inbox. **Collision:** the fleet uses "settled" inside its meaning of **Quiescent** (nothing changed recently); here the word is only for hand-off records. |
+| **Hand-off journal** | The one file that holds every hand-off record and every act on one (`D:\ClaudeWork\rimmandrake\dispatcher\handoffs.jsonl`). Not the Ops tick's own `journal.jsonl` beside it. |
+
 ## Mods, layers and machines
 
 | Name | Is |
