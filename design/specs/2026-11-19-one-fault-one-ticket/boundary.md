@@ -69,3 +69,9 @@ LIVE_RESTORE_* tickets in 30 minutes. One timer stopped under 45 fixes reopened 
   start that cannot be read or is dated in the future excuses nothing. Why: on 2026-12-04 Archmagi booted at 04:30 AM
   PST, and the 04:48 sweep read `rm-clone-return.timer` (OnBootSec=25min) as "has no last firing" and reopened
   RIMMANDRAKE_SWEEP_DEAD_RUN_CLONES_FINISH_NEVER_RAN, 8 min before the timer's first firing.
+- **windows-and-wsl-paths-group-into-one-outage.** `shared_hosts` and `cause_key` normalize Windows drive paths
+  (`D:\a\b`, `d:/a/b`) in broken reasons to their WSL mount form (`/mnt/d/a/b`, via `live_line.local_path`) before
+  grouping, while leaving different files and URL schemes distinct. Why: on 2026-12-06T07:18-07:19Z,
+  `rm-maturation-dispatch.timer`'s `reading.json` went 2800 s stale; 22 promises written with `/mnt/d/...` grouped into
+  `LIVE_RESTORE_RM_MATURATION_DISPATCH`, while `RIMMANDRAKE_AUTOMATE_MATURATION_HAND_STEPS_MODS_SAT_WAITING` used
+  `D:\...` for the same file and reopened alone as a separate death.

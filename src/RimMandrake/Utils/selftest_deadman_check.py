@@ -426,6 +426,45 @@ def t_cause_ids_are_item_names():
     check(not model.mint_problems(cid, set()), "%s parses as an item name: %s" % (cid, model.mint_problems(cid, set())))
 
 
+def t_windows_and_wsl_paths_group_into_one_outage():
+    """2026-12-06T07:18-07:19Z: rm-maturation-dispatch.timer's reading.json went 2800 s stale. 22 promises using
+    /mnt/d/... grouped into LIVE_RESTORE_RM_MATURATION_DISPATCH, while RIMMANDRAKE_AUTOMATE_MATURATION_HAND_STEPS_MODS_SAT_WAITING
+    used D:\\... for the same file and reopened alone as a separate death. Windows drive paths and their WSL mount
+    paths refer to the same file and must group into one outage."""
+    wsl_line = "unit=rm-maturation-dispatch.timer reading=/mnt/d/ClaudeWork/rimmandrake/dispatcher/maturation/reading.json max_age=10m"
+    win_line = r"unit=rm-maturation-dispatch.timer reading=D:\ClaudeWork\rimmandrake\dispatcher\maturation\reading.json max_age=30m"
+    other_line = r"unit=rm-maturation-dispatch.timer reading=D:\ClaudeWork\rimmandrake\dispatcher\maturation\other.json max_age=30m"
+    reasons = {
+        wsl_line: "reading /mnt/d/ClaudeWork/rimmandrake/dispatcher/maturation/reading.json is 2800 s old (max 600)",
+        win_line: r"reading D:\ClaudeWork\rimmandrake\dispatcher\maturation\reading.json is 2801 s old (max 1800)",
+        other_line: r"reading D:\ClaudeWork\rimmandrake\dispatcher\maturation\other.json is 2801 s old (max 1800)",
+    }
+    todo = filed([], {"A_WSL_FIX": It(live=wsl_line), "B_WIN_FIX": It(live=win_line)}, chk=lambda l: reasons[l])
+    got = [(t["item"], bool(t.get("spawn"))) for t in todo]
+    check(got == [("LIVE_RESTORE_RM_MATURATION_DISPATCH", True)],
+          "windows-and-wsl-paths-group-into-one-outage: same file in D:\\ and /mnt/d files one host only: %s" % got)
+    check(todo and "A_WSL_FIX" in todo[0]["detail"] and "B_WIN_FIX" in todo[0]["detail"],
+          "windows-and-wsl-paths-group-into-one-outage: host detail names both members: %s"
+          % (todo[0]["detail"] if todo else None))
+    k_wsl = DM.cause_key("unit=rm-one.timer reading=/mnt/d/ClaudeWork/shared.json max_age=10m",
+                         "reading /mnt/d/ClaudeWork/shared.json is 900 s old (max 600)")
+    k_win = DM.cause_key(r"unit=rm-two.timer reading=D:\ClaudeWork\shared.json max_age=30m",
+                         r"reading D:\ClaudeWork\shared.json is 1900 s old (max 1800)")
+    k_fwd = DM.cause_key("unit=rm-three.timer reading=d:/ClaudeWork/shared.json max_age=30m",
+                         "reading d:/ClaudeWork/shared.json is 1901 s old (max 1800)")
+    check(k_wsl == k_win == k_fwd,
+          "windows-and-wsl-paths-group-into-one-outage: cause_key matches WSL, D:\\ and d:/: %r vs %r vs %r"
+          % (k_wsl, k_win, k_fwd))
+    diff = filed([], {"A_WSL_FIX": It(live=wsl_line), "C_OTHER_FIX": It(live=other_line)}, chk=lambda l: reasons[l])
+    check(sorted(t["item"] for t in diff) == ["A_WSL_FIX", "C_OTHER_FIX"],
+          "windows-and-wsl-paths-group-into-one-outage: different files stay separate tickets: %s"
+          % [t["item"] for t in diff])
+    k_url = DM.cause_key("unit=rm-one.timer max_age=10m", "fetch http://host/p failed 500")
+    k_mnt = DM.cause_key("unit=rm-two.timer max_age=10m", "fetch /mnt/p/host/p failed 500")
+    check(k_url != k_mnt,
+          "windows-and-wsl-paths-group-into-one-outage: URL scheme is not rewritten as a drive path: %r" % k_url)
+
+
 def no_todoist():
     """Owner, 2026-11-19: Todoist is retired as an alert route. With RM_TODOIST_ALARM_POSTS unset the real pusher's
     sweep attempts no HTTP call to Todoist, the sweep still reports, and the report says the phone route is off."""
@@ -702,7 +741,7 @@ def main():
               t_a_lone_fault_keeps_its_own_ticket, t_members_file_no_ticket_of_their_own,
               t_the_cause_ticket_is_put_back_when_the_cause_clears, t_a_retired_cause_ticket_gets_a_successor,
               t_cause_ids_are_item_names, t_no_filing_lands_on_a_retired_item, t_a_stale_reading_is_no_restart_wait,
-              t_a_timer_awaiting_its_first_firing_after_boot_waits,
+              t_a_timer_awaiting_its_first_firing_after_boot_waits, t_windows_and_wsl_paths_group_into_one_outage,
               t_remote_stevedesktop_deployment_is_read_from_runner,
               t_reopen_needs_two_failures_on_the_same_deployed_fix, t_pending_members_do_not_clear_a_shared_outage):
         try:

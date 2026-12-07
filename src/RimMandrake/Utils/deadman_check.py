@@ -234,18 +234,30 @@ def item_id(line):
     return "LIVE_RESTORE_" + re.sub(r"\W+", "_", name).upper()
 
 
+_WIN_PATH_RX = re.compile(r"""(?<![A-Za-z0-9_.-])([A-Za-z]):(?:\\|/(?!/))([^\s)'"]*)""")
+
+
+def _norm_reason(why):
+    """Canonicalize a broken reason for outage grouping: Windows drive paths (D:\\a\\b or d:/a/b) read as their WSL
+    mount (/mnt/d/a/b, via live_line.local_path) and digits are masked, so one stale file written both ways groups into
+    one outage (2026-12-06T07:19Z: RIMMANDRAKE_AUTOMATE_MATURATION_HAND_STEPS_MODS_SAT_WAITING reopened alone beside
+    LIVE_RESTORE_RM_MATURATION_DISPATCH). Pure."""
+    import live_line
+    return re.sub(r"\d+", "#", _WIN_PATH_RX.sub(lambda m: live_line.local_path(m.group(0)), why))
+
+
 def shared_hosts(rows):
     """-> {item: host}: the broken rows of one pass ({"item", "line", "why"}) that are ONE outage. Two or more items
-    broken on the same subject (unit=/hook=/role=) with the same reason, digits aside, map to that subject's fixed host
-    `item_id(line)`; the host never maps to itself. A kept row (no why), a row with no promise line, and a subject that
-    names nothing share nothing (RIMMANDRAKE_CHARGE_SHARED_OUTAGE_ONCE_FORTY_FIVE_DEATHS: one stop of one shared timer
-    was read as 45 deaths). Pure."""
+    broken on the same subject (unit=/hook=/role=) with the same reason, digits and Windows/WSL path form aside, map to
+    that subject's fixed host `item_id(line)`; the host never maps to itself. A kept row (no why), a row with no promise
+    line, and a subject that names nothing share nothing (RIMMANDRAKE_CHARGE_SHARED_OUTAGE_ONCE_FORTY_FIVE_DEATHS: one
+    stop of one shared timer was read as 45 deaths). Pure."""
     groups = {}
     for r in rows:
         line, why = r.get("line"), r.get("why")
         if not line or not why or not isinstance(why, str) or not subject(line):
             continue
-        groups.setdefault((subject(line), re.sub(r"\d+", "#", why)), []).append(r)
+        groups.setdefault((subject(line), _norm_reason(why)), []).append(r)
     out = {}
     for rs in groups.values():
         if len({r["item"] for r in rs}) < 2:
@@ -270,7 +282,7 @@ def cause_key(line, why):
     if not subj or not why or not isinstance(why, str):
         return None
     kind, name = subj.split("=", 1)
-    return "%s|%s" % (kind, re.sub(r"\d+", "#", why.replace(name, "<%s>" % kind)))
+    return "%s|%s" % (kind, _norm_reason(why.replace(name, "<%s>" % kind)))
 
 
 def cause_id(key, items=None):
