@@ -8,6 +8,7 @@ concurrent tell. Uses a portable Python fcntl.flock shim when the host lacks uti
 import json
 import os
 import shutil
+import signal
 import stat
 import subprocess
 import sys
@@ -143,6 +144,39 @@ def t_verbs_and_bounds(tmp):
     bad_db.write_text("not sqlite", encoding="utf-8")
     r = run_door(["snapshot"], base_env(root, log, bad_db, shim))
     check(r.returncode == 2, "snapshot on corrupt control DB exits 2", r.returncode)
+
+
+def t_hear_compares_large_cursor_without_wrapping(tmp):
+    root = tmp / "door_large_cursor"
+    out = root / "from_conductor"
+    out.mkdir(parents=True)
+    (out / "1.md").write_text("old message\n", encoding="utf-8")
+    env = base_env(root, tmp / "large_cursor.log", tmp / "missing.db")
+
+    r = run_door(["hear", "18446744073709551616"], env)
+    check(r.returncode == 0 and r.stdout == b"LAST 1\n",
+          "hear leaves old messages below a large decimal cursor", (r.returncode, r.stdout, r.stderr))
+
+
+def t_unreadable_message_does_not_advance_cursor(tmp):
+    root = tmp / "door_unreadable_message"
+    # A directory at the message path makes cat fail even when the test runs as root.
+    (root / "from_conductor" / "1.md").mkdir(parents=True)
+    env = base_env(root, tmp / "unreadable_message.log", tmp / "missing.db")
+
+    r = run_door(["hear", "0"], env)
+    check(r.returncode == 2 and b"LAST " not in r.stdout and b"COULD NOT LOOK" in r.stderr,
+          "hear exits 2 without LAST when a message cannot be read", (r.returncode, r.stdout, r.stderr))
+    # End a regressed follow promptly if it continues into its polling sleep.
+    r = subprocess.Popen(["bash", str(DOOR), "follow", "0"], stdout=subprocess.PIPE,
+                         stderr=subprocess.PIPE, env=env, start_new_session=True)
+    try:
+        stdout, stderr = r.communicate(timeout=2)
+    except subprocess.TimeoutExpired:
+        os.killpg(r.pid, signal.SIGKILL)
+        stdout, stderr = r.communicate()
+    check(r.returncode == 2 and b"=== END 1 ===" not in stdout and b"COULD NOT LOOK" in stderr,
+          "follow exits 2 when a message cannot be read", (r.returncode, stdout, stderr))
 
 
 def t_gemini_holds_lists_the_lanes_archmagi_jobs(tmp):
@@ -301,6 +335,8 @@ def main():
     tmp = Path(tempfile.mkdtemp(prefix="selftest_work_desktop_door_"))
     try:
         t_verbs_and_bounds(tmp)
+        t_hear_compares_large_cursor_without_wrapping(tmp)
+        t_unreadable_message_does_not_advance_cursor(tmp)
         t_lock_failures_refuse_and_clean_up(tmp)
         t_hear_last_never_skips_concurrent_message(tmp)
         t_leading_zero_message_number_no_octal_crash(tmp)

@@ -54,13 +54,21 @@ store() {  # store stdin as the next message of folder $1; print its number
   fi
 }
 
+number_gt() {  # Compare decimal numbers without Bash's fixed-width arithmetic.
+  local LC_ALL=C a b
+  a=${1#"${1%%[!0]*}"}
+  b=${2#"${2%%[!0]*}"}
+  [[ ${#a} -gt ${#b} || ( ${#a} -eq ${#b} && "$a" > "$b" ) ]]
+}
+
 show_from() {  # print every message of $OUT numbered above $1 (and at most $2 when given)
   local since="$1" upto="${2:-}" n
   for n in $(ls "$OUT" 2>/dev/null | sed -n 's/^\([0-9][0-9]*\)\.md$/\1/p' | sort -n); do
-    [ "$((10#$n))" -gt "$((10#$since))" ] || continue
-    if [ -n "$upto" ] && [ "$((10#$n))" -gt "$((10#$upto))" ]; then continue; fi
+    number_gt "$n" "$since" || continue
+    if [ -n "$upto" ] && number_gt "$n" "$upto"; then continue; fi
     printf '=== MESSAGE %s FROM THE CONDUCTOR (written %s) ===\n' "$n" "$(date -r "$OUT/$n.md" '+%Y-%m-%d %H:%M:%S %Z')"
-    cat "$OUT/$n.md"; printf '\n=== END %s ===\n' "$n"
+    cat "$OUT/$n.md" || { echo "COULD NOT LOOK: cannot read $OUT/$n.md" >&2; return 2; }
+    printf '\n=== END %s ===\n' "$n"
   done
 }
 
@@ -82,13 +90,17 @@ case "${1:-}" in
   hear)
     since=$(number "${2:-0}") || exit 64
     upto=$(last "$OUT")
-    show_from "$since" "$upto"; echo "LAST $upto"
+    show_from "$since" "$upto" || exit $?
+    echo "LAST $upto"
     ;;
   follow)
     since=$(number "${2:-0}") || exit 64
     while true; do
       now=$(last "$OUT")
-      if [ "$((10#$now))" -gt "$((10#$since))" ]; then show_from "$since" "$now"; since="$now"; fi
+      if number_gt "$now" "$since"; then
+        show_from "$since" "$now" || exit $?
+        since="$now"
+      fi
       sleep 5
     done
     ;;
