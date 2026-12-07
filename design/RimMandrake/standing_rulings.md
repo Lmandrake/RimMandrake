@@ -3263,9 +3263,6 @@ Ledger: ZOOM_MOD_ENFORCE_NOT_JUST_ONE_DOOR
 - `--per-ruling <item-id|event>` is a standing ruling, cited by reference. The ruling stands until the user changes it.
 - `--why "…"` is your own words.
 - No transcript proof runs. Nothing checks a quote except its shape.
-## Never send him to a computer you can reach yourself
-
-The rule is a user-level rule. Here, reach the other machine over Tailscale.
 ## A fast add takes one small idea of his to the game
 
 The lane: `src/RimMandrake/rimflow/fast_add.py`, its worker template
