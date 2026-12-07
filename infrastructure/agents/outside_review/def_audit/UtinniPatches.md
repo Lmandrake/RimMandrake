@@ -1,8 +1,8 @@
 # Def audit: UtinniPatches
 
-Re-audited all 309 XML files under `src/RimUtinni/UtinniPatches/` after `60ab38e4b40` (deleted `Defs/ThingDefs_Races/RUT_FleetFlier.xml`, updated `FaunaNorm_Law3_Damage.xml` and `FaunaNorm_Law5_Tolerance.xml`; 0 lingering `RUT_FleetFlier` XML references) and `a497093f073` (`FlowWorks_SubsurfaceLiquid_Ashkarr.xml` and `ManyWaters_RiverSteam_Ashkarr.xml` updated to `FlowWorks: Earth & Water`; `validate_patch.py` 0 errors).
+Re-audited all 308 XML files under `src/RimUtinni/UtinniPatches/` after `25f7615be5c` (deleted dead `Patches/RotDecayHarvest_LivingProduce.xml`; `validate_patch.py` 0 errors across 163 patch files).
 
-- xpath-matches-nothing src/RimUtinni/UtinniPatches/Patches/RotDecayHarvest_LivingProduce.xml:31 `PatchOperationFindMod/mods/li="RimUtinni: Rot Spore Kit"` and `/Defs/ThingDef[defName="RUT_Glimmerslime"]` (L37, L45), `/Defs/ThingDef[defName="RUT_RawDulcis"]` (L55, L63) : `RotSporeKit` was absorbed into `src/RimMandrake/TheRot` (shipped in `RimMandrake: Baroque Biomes`) and its crops were renamed to `RM_Glimmerslime` and `RM_RawDulcis` (`src/RimMandrake/TheRot/Defs/ThingDefs_Plants/RM_RotSporeKit_Flora.xml:965,1374`); neither `biomes_compose.folded_names()` nor any active mod matches `"RimUtinni: Rot Spore Kit"`, and the `RUT_*` defNames no longer exist, so zero ThingDefs in the game carry `RM_LivingProduceExtension` and `RM_MapComponent_LivingProduce` never runs.
+No findings across `animal-density`, `mayrequire-top-level`, `xpath-matches-nothing`, and `undeclared-defname`.
 
 other:
 - findmod-uses-packageid src/RimUtinni/UtinniPatches/Patches/ClimbingGear_JawaFactions.xml:19 `PatchOperationFindMod/mods/li="mandrake.rm.flowworks"` : `PatchOperationFindMod` checks `About.xml` `<name>` (`FlowWorks: Earth & Water`), never `<packageId>`, so the guard always fails silently and none of the five factions (`RUT_Jawa_WildsteamClan`, `RUT_Jawa_Junkers`, `RUT_Jawa_IndigenousTribes`, `Pirate`, `TribeCivil`) receive the 0.35 `RimMandrake.FlowWorks.RM_ClimbingGearChance` extension.
@@ -44,4 +44,4 @@ could not look:
 - xpath-matches-nothing src/RimUtinni/UtinniPatches/Patches/VQEQuestText_AreForsaken.xml : Third-party targets (`VQE_AncientLabComplex`, `Vanilla Quests Expanded - Ancients`) are outside `src/` and RimWorld `Data/`.
 - xpath-matches-nothing src/RimUtinni/UtinniPatches/Patches/VanillaBeastExcision_RouteStrikes.xml : Third-party targets (`VEE_Megafauna`, `VEE_DomesticatedEscapees`) are outside `src/` and RimWorld `Data/`.
 
-read: 309 XML files; findings: 2; could not look: 35
+read: 308 XML files; findings: 1; could not look: 35
