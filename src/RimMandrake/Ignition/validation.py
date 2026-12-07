@@ -165,10 +165,21 @@ def static_checks() -> list[str]:
             "ludeon.rimworld.anomaly",
             "ludeon.rimworld.odyssey",
             "brrainz.harmony",
-            "mandrake.rm.biomes",  # Moving Dunes is composed into Baroque Biomes; its own id never loads
         ):
             if req_dep not in deps:
                 findings.append(f"About.xml missing required dependency {req_dep}")
+        # Pyrelands (composed into mandrake.rm.biomes) hard-depends on and loads after mandrake.rm.ignition;
+        # Ignition finds Moving Dunes at runtime via reflection (RM_DunesAdapter) and must not create a cycle.
+        if "mandrake.rm.biomes" in deps:
+            findings.append("About.xml modDependencies must not name mandrake.rm.biomes (cycle with Pyrelands)")
+        after = {
+            el.text.strip().lower()
+            for tag in ("loadAfter", "forceLoadAfter")
+            for el in root.findall(f"./{tag}/li")
+            if el.text
+        }
+        if "mandrake.rm.biomes" in after:
+            findings.append("About.xml loadAfter must not name mandrake.rm.biomes (cycle with Pyrelands)")
 
     # 2. Scenes parity with design/concepts/Ignition/scenes.json
     if not SCENES_JSON.is_file():

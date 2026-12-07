@@ -15,7 +15,7 @@ Every major effect has an on/off toggle in Mod Settings (all default on); switch
 
 Removing Ignition from a running save: switch every Ignition effect off in Mod Settings, let the fires burn out and the smoke and ash clear, deconstruct Ignition's windsocks, vanes, fans and smoke holes, then save and remove the mod. Supplies buried under ash stay safe: Moving Dunes opens an ash cache by itself once Ignition is gone, and drops its contents where they lay.
 
-Requires Harmony, all five RimWorld expansions and Baroque Biomes (for Moving Dunes).</description>
+Requires Harmony and all five RimWorld expansions. Load alongside Baroque Biomes (Moving Dunes) for supply burial under deep ash.</description>
   <modDependencies>
     <li>
       <packageId>Ludeon.RimWorld</packageId>
@@ -46,10 +46,6 @@ Requires Harmony, all five RimWorld expansions and Baroque Biomes (for Moving Du
       <displayName>Harmony</displayName>
       <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077</steamWorkshopUrl>
     </li>
-    <li>
-      <packageId>mandrake.rm.biomes</packageId>
-      <displayName>RimMandrake: Baroque Biomes</displayName>
-    </li>
   </modDependencies>
   <loadAfter>
     <li>Ludeon.RimWorld</li>
@@ -59,6 +55,5 @@ Requires Harmony, all five RimWorld expansions and Baroque Biomes (for Moving Du
     <li>Ludeon.RimWorld.Anomaly</li>
     <li>Ludeon.RimWorld.Odyssey</li>
     <li>brrainz.harmony</li>
-    <li>mandrake.rm.biomes</li>
   </loadAfter>
 </ModMetaData>
