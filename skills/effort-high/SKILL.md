@@ -9,7 +9,8 @@ effort: high
 Your effort is high from now to the end of this turn. Do the hard part now.
 
 - When the hard part is done and you go on with routine work in this same turn, invoke `effort-low`.
-- The next turn starts at your session's own level again (low for Fable 5.2).
+- The next turn starts at your session's own level again: low for a Fable 5.2 helper, medium for the Conductor
+  window (`WINDOWS` in `src/RimMandrake/rimflow/effort.py`).
 - A hard problem: a fault whose cause you do not know after a first look; a design choice with real cost either way;
   a fix to a check or a gate that many runs read; a report whose figures you must reconcile across sources.
 - Routine work: a status reading, a launch from a written brief, a ledger note, a file move, a known one-line fix.

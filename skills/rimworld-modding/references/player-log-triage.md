@@ -2,7 +2,7 @@
 
 Open this whenever you are actually reading a log.
 
-`%USERPROFILE%\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Player.log`
+`%USERPROFILE%\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Logs.a\Player.log` (ArchBig on 1.7; `Logs\Player.log` where no `Logs.a` folder exists; 1.6 wrote `Player.log` in the `RimWorld by Ludeon Studios` folder itself). `game_paths.PLAYER_LOG` resolves the path.
 
 🔴 **Do not reach for `grep` first — run `harvest_log.py`.** The blind-scan hook refuses
 a scanner on `Player.log`, and it earns the refusal: one error spans 30 lines, so a

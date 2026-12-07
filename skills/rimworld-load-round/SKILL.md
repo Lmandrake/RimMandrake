@@ -455,12 +455,12 @@ rule binds a relaunch, and a restart that a driver starts for a def or content c
   also needs a `steam_appid.txt` in the game folder. The tool refuses a launch that lacks what it needs.
 - If the game is up already, `launch` says "already running" and exits 0. That exit does not prove a fresh load. Stop the game
   first.
-- **Never start `RimWorldWin64.exe` by hand**, although that route looks more direct and more reliable. The one direct start
+- **Never start `RimWorld.exe` by hand**, although that route looks more direct and more reliable. The one direct start
   with a private folder is in the traps file below.
 - Stop a game with `python3 src/RimMandrake/Utils/game_instance.py stop`. The tool stops by process id, and refuses while
   another holder has the bridge. Name the game:
   `--instance ArchBig` or `--instance ArchSmall`. Add `--force` if the game stays up.
-  `Stop-Process -Force` on `RimWorldWin64` stops every game on the machine.
+  `Stop-Process -Force` on `RimWorld` stops every game on the machine.
 
 **What was measured (2026-08-30):**
 

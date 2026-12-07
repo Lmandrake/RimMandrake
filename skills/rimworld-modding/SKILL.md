@@ -71,8 +71,8 @@ Pick the source by the QUESTION, not by habit:
   - If the file is empty or holds another word, for example `1`, you get an animals-only capture with no `defs/`. That wastes the dump. Write `all`.
 - **For C# that `rimsage` misses, read the decompiled tree of the build you work on** (§1c): 1.7.5028 and 1.6.4871 under `D:\ClaudeWork\build\rimworld-source\`; the older 1.6 tree is `D:\ClaudeWork\rimmandrake\decomp\rw16` (the `.cs` files are in its `all` folder).
   - Before you trust a tree, compare the md5 of its `Assembly-CSharp.dll` with the installed file of the game you work on.
-  - To decompile one type in seconds: `ilspycmd.exe -t <FullTypeName> <RimWorld>\RimWorldWin64_Data\Managed\Assembly-CSharp.dll > out.cs`.
-  - `ilspycmd` (v8.2) is `C:\Users\<user>\.dotnet\tools\ilspycmd.exe`. From WSL, the path is `/mnt/c/Users/<user>/.dotnet/tools/ilspycmd.exe`.
+  - To decompile one type in seconds: `~/.dotnet/tools/ilspycmd -t <FullTypeName> <dll> > out.cs`. The `<dll>` is `<RimWorld>/Assembly-CSharp.dll` on a 1.7 install and `<RimWorld>/RimWorldWin64_Data/Managed/Assembly-CSharp.dll` on a 1.6 install.
+  - The Windows `ilspycmd.exe` (v8.2) is `C:\Users\<user>\.dotnet\tools\ilspycmd.exe`. From WSL, the path is `/mnt/c/Users/<user>/.dotnet/tools/ilspycmd.exe`. It reads only the 1.6 assembly.
   - A static helper can be in `Verse` and not in `Verse.Sound`. Write the output under `D:\ClaudeWork`.
 - The study of `rimsage`: `research\RimMandrake\reference\rimsage_rimcp_source_index_mcp.md`. The provenance of the decompile: `research\RimMandrake\reference\rimworld_decompiled_source.md`.
 
@@ -347,7 +347,7 @@ Enable a compatibility patch LAST in load order, after the mods that it patches.
 
 ## 7. Debugging from Player.log
 
-`%USERPROFILE%\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Player.log`
+`%USERPROFILE%\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Logs.a\Player.log` (ArchBig on 1.7; `Logs\Player.log` where no `Logs.a` folder exists; 1.6 wrote `Player.log` in the `RimWorld by Ludeon Studios` folder itself). `game_paths.PLAYER_LOG` resolves the path.
 
 Do not `grep` this log first. Run `python3 src/RimMandrake/Utils/harvest_log.py --log <path>`. Triage by **consequence, not by position in the file**. The ladder, worst first:
 
@@ -403,7 +403,7 @@ The code is the standard `Mod` + `ModSettings`:
 - `winbuild.py` stages the mod on the Windows drive, builds with Windows dotnet, and copies the DLL and its `.srchash` back as a pair. Commit that pair together. The Windows `dotnet.exe` cannot build from a `\\wsl.localhost` path, so do not call `dotnet.exe` on a clone directly.
 - There is no Visual Studio, NuGet CLI or .NET Framework targeting pack, and none is needed. The SDK is user-local at `C:\Users\Mandrake\.dotnet\dotnet.exe` (no admin, not on PATH). `C:\Program Files\dotnet` is runtime-only and does not build.
 - `net472` targeting comes from the `Microsoft.NETFramework.ReferenceAssemblies` NuGet package.
-- Reference the DLLs of the game in `RimWorldWin64_Data\Managed` with `<Private>false</Private>`, so that the build copies nothing into the mod folder.
+- Reference the DLLs of the game through `$(RimWorldManaged)` with `<Private>false</Private>`, so that the build copies nothing into the mod folder. `src/Directory.Build.props` sets `RimWorldManaged` to the `RimWorldWin64_Data\Managed` folder of an install of `RimWorldReferenceVersion` (1.6). The Steam game runs 1.7 and has no `RimWorldWin64_Data` folder.
 - Copy `src/RimMandrake/RimDefDump/Source/RimDefDump.csproj` as the working reference.
 
 ---

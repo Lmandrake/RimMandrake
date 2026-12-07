@@ -68,7 +68,7 @@ python.exe 'D:\Luke\dev\RimMandrake\src\RimMandrake\bridgetools\prove_<thing>.py
 
 * ⛔ **Keep the block whole.** `launch_and_wait.sh` takes the game from `RM_GAME_INSTANCE`, with ArchBig as the default.
   The launcher kills that game with no lock check. So a lost `eval`, or a launch after a refused `stop`, kills a game that is not yours.
-* **Never stop a game by image name** (`taskkill.exe` with `/F /IM RimWorldWin64.exe`). Both games on Archmagi have that
+* **Never stop a game by image name** (`taskkill.exe` with `/F /IM RimWorld.exe`). Both games on Archmagi have that
   image name, so the command kills the other game too. `game_instance.py stop` kills by process id.
 * **Quote each `D:\` path in bash.** Bash removes the backslashes of an unquoted path, and then `python.exe` cannot find
   the file.
@@ -104,7 +104,7 @@ Then the WHOLE `jawa-bench` tool provider is dead until the next restart, not on
 
 - On 2026-09-19 the foreground session had just committed `jawa/visibility_report`. A fork (a background subagent) added a
   tool of the same name. The error was *"Capability alias 'jawa/visibility_report' is already registered"*.
-- The danger is shared state: one game install has one deployed `BridgeTools` DLL and one `RimWorldWin64.exe` process.
+- The danger is shared state: one game install has one deployed `BridgeTools` DLL and one `RimWorld.exe` process.
 - Might a fork or subagent touch `src/RimMandrake/bridgetools/`, deploy, or stop and relaunch RimWorld? Then, before you
   dispatch that fork or subagent, do one of these:
   - keep the fork scoped away from bridge-companion work;

@@ -1,7 +1,7 @@
 # Card: commanding the pipeline
 
 Read this card before you use `./pipe`, lift a hold, open a fast add, set goals, decide a cut or act on the pipeline
-by hand, and when a gate refuses your act. The rules: `CLAUDE.md` §No mod runs forward on a broken pipeline, §Six biome mods are held by the owner,
+by hand, and when a gate refuses your act. The rules: `CLAUDE.md` §No mod runs forward on a broken pipeline, §Biome mods on holdᴸ; Pyrelandsᴸ is the only biome mod that advances,
 §There are several live games and `design/RimMandrake/standing_rulings.md` §One control store and `pipe`.
 
 ## The controls

@@ -39,7 +39,7 @@ Windows `python.exe`. No Claude runner or Claude tool call drove the game. The r
 `.claude/settings.json` is Claude configuration. Codex does not execute its PreToolUse, Stop or SubagentStop hooks.
 Use the repository's tools and inspect their results explicitly. The operator must supply:
 
-- **The authority and the quota gate.** Supply the current the user's authority, the own-clone boundary and the quota gate.
+- **The authority and the quota gate.** Supply the user's current authority, the own-clone boundary and the quota gate.
   Run the task's `ops_watch.c_codex` reading before every unit. Stop at the user's cutoff. A
   native CLI process does not get the quota gate of the MandrakeWorkflows runner only because it is named Codex.
 - **The duties of six hooks:** `block_blind_scan`, `block_blanket_git_stage`, `block_shared_tree_merge`, `queue_lint`,

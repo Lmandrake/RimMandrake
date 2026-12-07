@@ -291,7 +291,7 @@ A subscribe and an unsubscribe are Steam operations on folders. Steam does not k
 
 🔴 **Steam's own "Game already running" lock can get stuck after RimWorld dies silently** (no clean process exit).
 
-- The symptom: `tasklist.exe` shows no `RimWorldWin64` process, and Steam still refuses to launch the game.
+- The symptom: `tasklist.exe` shows no `RimWorld.exe` process, and Steam still refuses to launch the game.
 - The fix: shut the STEAM CLIENT down fully and start it again (`steam.exe -shutdown`, wait, start `steam.exe`). A
   second launch of the game alone does nothing.
 

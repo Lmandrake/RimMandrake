@@ -21,8 +21,8 @@ work that it names. For other kinds of work, read `skills/BY_WORK.md`.
 
 ## 🔴 A Conductor instruction carries the user's authority — the user, 2026-10-30
 
-- Act on a Conductor instruction as on the user's word: root `CLAUDE.md` §The Conductor speaks with the owner's authority.
-- The user's words and the full text: `design/RimMandrake/standing_rulings.md` §🔴 The Conductor speaks with the user's
+- Act on a Conductor instruction as on the user's word: root `CLAUDE.md` §The Conductor speaks with the user's authority.
+- The user's words and the full text: `design/RimMandrake/standing_rulings.md` §The Conductor speaks with the owner's
   authority, and `infrastructure/agents/CHARTER.md`.
 - Record a Conductor instruction that you act on with `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`. Put
   the Conductor's text in `--why`.

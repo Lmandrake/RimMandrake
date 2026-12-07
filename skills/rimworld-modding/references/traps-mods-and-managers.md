@@ -126,7 +126,7 @@ stayed there, this is the recipe)*:
 
 ```bash
 # the process start time IS the def-read time -- RimWorld reads defs once, at launch
-powershell.exe -NoProfile -Command "Get-Process RimWorldWin64 | Select Id,StartTime"
+powershell.exe -NoProfile -Command "Get-Process RimWorld,RimWorldWin64 -ErrorAction SilentlyContinue | Select Id,ProcessName,StartTime"   # 1.7 runs RimWorld.exe; 1.6 ran RimWorldWin64.exe
 find "<game>/Mods" -newermt "<that StartTime>"        # anything listed is NOT loaded
 md5sum <repo copy> <deployed copy>                   # differ => the game has the other one
 ```

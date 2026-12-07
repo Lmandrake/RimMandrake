@@ -32,7 +32,7 @@ that it names. For other kinds of work, see `skills/BY_WORK.md`.
   decides if the headless run is launched. This file never decides it.
 - How the restart works in code: `src/RimMandrake/rimflow/roles/conductor_restart.md`.
 - The model ladder: `infrastructure/agents/Agent_Policy.md`.
-- Authority: `CLAUDE.md` §The Conductor speaks with the owner's authority. A worker logs an act on a Conductor
+- Authority: `CLAUDE.md` §The Conductor speaks with the user's authority. A worker logs an act on a Conductor
   instruction with `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`, with the Conductor's text in `--why`.
 - The workshop rules of the old seat file (SEAT_BENCH_RENAME_WORD_OUTLIVED_ITS_WORKSHOP) are in the cards. The seat key
   of the window is still BENCH, a read alias: type CONDUCTOR wherever a seat is asked for.

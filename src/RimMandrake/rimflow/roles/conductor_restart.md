@@ -151,5 +151,5 @@ These still hold the restart, as before: a live helper, the bridge or driver loc
 Background commands hold every restart of this window but a goodbye (`seat_restart.conductor_holds`). A dirty file that is not a ledger file holds the restart only when it stops the shard's publish.
 Selftest: `selftest_seat_restart_held.py`.
 
-**Authority:** `CLAUDE.md` §The Conductor speaks with the owner's authority. Record an act on a Conductor
+**Authority:** `CLAUDE.md` §The Conductor speaks with the user's authority. Record an act on a Conductor
 instruction `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`, plus the Conductor's text in `--why`.

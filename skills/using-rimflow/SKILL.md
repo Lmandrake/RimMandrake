@@ -36,7 +36,7 @@ rimflow is one master queue. rimflow makes the queue from an append-only ledger.
 
 ```
 rimflow file <ID> --for FOR --title TITLE [--kind K] [--row N]
-             [--target-field v1|v2] [--needs offline|deploy|game-up|bridge|harvest|the user]
+             [--target-field v1|v2] [--needs offline|deploy|game-up|bridge|harvest|owner]
              [--spec PATH] [--caused-by ID] [--replaces ID]
              [--not-now "<class>: <evidence>"] [--did-it SHA] [--not-worth-it "<why>"]
              [--effect CHECK] [--holds-why WHY]
@@ -100,7 +100,7 @@ The incidents behind these rules: [references/history.md](references/history.md)
   `ls -t infrastructure/state/items/` is enough. The newest item outranks an older note.
 - 🔴 **`rimflow unblock` refuses another seat's in-flight item, and names the right move itself.** Correct the false
   prose in the item file of that seat. Commit by explicit path. Use `note` to nudge that seat. Do not force the state.
-  (Two cases are not refused: BENCH on an item that OWNER owns, and an act with the user flag.)
+  (Two cases are not refused: BENCH on an item that OWNER owns, and an act with an owner flag.)
 - ⚠️ **A gate citing an item by name should be treated as suspect the moment that item's own state changes, not just
   after weeks.** A gate here is prose that says "blocked by", "waits on", "until" or the like about an item.
   `rimflow lint --citations` reports such prose as STALE_GATE when the named item is closed, dropped or superseded. The sweep found prose that called an item "still open/blocked"
@@ -243,7 +243,7 @@ More traps for this section: [references/traps.md](references/traps.md) § Prove
 
 ## Seat identity
 
-- `RIMFLOW_SEAT` beats `--seat`. rimflow refuses a write when nothing names the seat (the user flag names OWNER). rimflow
+- `RIMFLOW_SEAT` beats `--seat`. rimflow refuses a write when nothing names the seat (an owner flag names OWNER). rimflow
   also refuses a seat that it does not know.
 - On the Mac laptop, neither rimflow nor `handoff.py` can derive the seat. That machine has no seat profile.
   `CLAUDE_CODE_SESSION_ID` is unset there, so `set_agent_window.sh` does only the window half. So pass an **explicit
@@ -323,7 +323,7 @@ A projection is a view that a program makes from the ledger, for example `rimflo
   decay sweep is any pass that checks if open items are already done or stale. Such a sweep checks each item again in a
   fresh origin clone (`git fetch` and compare, or `scratch_clone.py`), never in the view of a stale seat clone.
 - 🔴 **Never re-derive item state from raw events by hand — fold through `model.replay(events, observe=cb)`.** A reader
-  that knew only the `needs` verb missed `implemented` and `file --needs owner`. So the old RimPulse board hid 29 the user
+  that knew only the `needs` verb missed `implemented` and `file --needs owner`. So the old RimPulse board hid 29 owner
   items, and listed one item 9.5 h after it moved (2026-10-11).
 - `model.replay` calls `observe(ev, world, ok)` after every folded event. So `observe` tells you which event moved a
   field, and you do not write the verbs again.

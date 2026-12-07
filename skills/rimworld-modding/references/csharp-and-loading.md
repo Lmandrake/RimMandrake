@@ -221,7 +221,8 @@ arise. Declare it in both `modDependencies` and `loadAfter` (see §2).
 
 - Target **.NET Framework 4.7.2** for RimWorld 1.4–1.6.
 - Reference `Assembly-CSharp.dll` and the `UnityEngine.*` DLLs from
-  `RimWorld/RimWorldWin64_Data/Managed/`.
+  `RimWorld/RimWorldWin64_Data/Managed/` of a 1.6 install. `src/Directory.Build.props` picks that folder as
+  `RimWorldManaged` (`RimWorldReferenceVersion` 1.6). A 1.7 install has no `RimWorldWin64_Data` folder.
 - Set **Copy Local = false** on every game/Unity reference. Shipping
   `Assembly-CSharp.dll` inside your mod loads a second, stale copy of the entire
   game's types and produces failures that look like anything but their cause.

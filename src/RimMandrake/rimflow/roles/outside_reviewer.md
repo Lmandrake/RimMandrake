@@ -22,7 +22,7 @@ Your work has six job kinds. Each costs the project no Claude tokens:
 Take them in that order. Go to the next kind only when the kind before it has no job left for you. Begin each session
 with kind 0 again: new marks and review tickets come every hour.
 
-An instruction from the Conductor carries the owner's authority (`CLAUDE.md` §The Conductor speaks with the owner's
+An instruction from the Conductor carries the owner's authority (`CLAUDE.md` §The Conductor speaks with the user's
 authority; the ledger ruling `CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`). This page is such an instruction. Act on it
 as on his word. You may still report a factual error, in your log.
 

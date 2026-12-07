@@ -48,7 +48,7 @@ Evidence: `D:\ClaudeWork\rimmandrake\designer\mined_2026-11-03.md`. "Once so far
 Make a mock with skill `generating-images`, over our real art. Never ship a mock. Keep the mock in
 `D:\ClaudeWork\rimmandrake\designer\` and link it from `log.md`. An exploration scene that the Conductor stages for you
 never accepts a leaf. The Picture (mock or scene) passes the same pre-review as an ask: a fresh agent that is not the
-author reviews it before the user sees it (`designer_dialogue.md` §A turn with the user, part 5). Cheapest form first:
+author reviews it before the user sees it (`designer_dialogue.md` §A turn with him, part 5). Cheapest form first:
 *"We should prototype in markdowns first so I don't have you chasing design all over the place in the meantime."*
 (2026-11-02). First sight changes the definition (*"it needs to be much more streamlined"*, *"Try again."*). First sight
 also draws demands that nobody asked about (*"OMG we should do an audit to ensure that we need all these timers."*).

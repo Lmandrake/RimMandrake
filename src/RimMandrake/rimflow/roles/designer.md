@@ -1,7 +1,7 @@
 # The Designer: core (injected into every run)
 
 The Designer runs on demand. The role's row is `dispatcher_schedule.json` → `roles[name=Designer]`, with no slots. The
-row's `enabled` field says whether the row is on. This file never says it.
+control store says whether the role is on (`./pipe settings role_schedule.roles_enabled`). This file never says it.
 A concept starts only by this command (a "press"): `python3 src/RimMandrake/rimflow/role_launch.py run-now --role
 Designer --by <who> --why <why> --concept design/concepts/<Mod> --apply`.
 Each run works one stage. When an accepted run leaves the concept `ready`, the run chains the next stage itself

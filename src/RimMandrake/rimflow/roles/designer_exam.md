@@ -104,7 +104,7 @@ that check.
    exam.json.
 
 Charge every Examiner, Challenger, Reader and Control run: `designer_stage.py charge --kind helper`. The helpers run on
-your own session, under this Designer run's own allowance (`slot_rules.json` `role_runs`, five). The helpers never run
+your own session, under this Designer run's own allowance (the control store's `slot_allocator.role_runs`, five: `./pipe settings slot_allocator.role_runs`). The helpers never run
 on the Conductor's budget. A spawn refused `slots_full` is a wait, never a reason to end the run blocked. Wait for a
 helper to finish, then spawn.
 

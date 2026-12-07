@@ -1,7 +1,7 @@
 # Brief: a fast add on {MOD} {VERSION}: {IDEA}
 
 You are a detached worker of the Conductor. The Conductor speaks with the user's authority
-(`CLAUDE.md` §The Conductor speaks with the owner's authority). Your item is `{ID}`. Claim the item first. Read it with
+(`CLAUDE.md` §The Conductor speaks with the user's authority). Your item is `{ID}`. Claim the item first. Read it with
 `python3 src/RimMandrake/rimflow/cli.py show {ID}`.
 
 Your item is a fast add (`design/RimMandrake/standing_rulings.md` §A fast add takes one small idea of his to the game).
@@ -122,7 +122,7 @@ Two writers on one mod are expected. You do not wait for a live run on {MOD}, an
 ## Rules that bind this job
 
 - `CLAUDE.md` §Every mod ships superb Mod Settings; §A passing bar is an experience, never a tuning number; §A live
-  test declares its kind; §The test is built with the item, offline and live; §Each mod has its own Design Version.
+  test declares its kind; §The test is built with the item; the live tests come last; §Each mod has its own Design Version.
 - `CLAUDE.md` §Touching code has a cost: a fault that you meet on the way, you fix in this run, test first, when its
   fix is known. Do the polish of the files that you change, in a commit of its own with a subject that starts `polish:`.
 - Never put the game in fullscreen or in focus. Never live-test a flyer's flight.

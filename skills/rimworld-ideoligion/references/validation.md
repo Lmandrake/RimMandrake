@@ -287,7 +287,8 @@ the only ideo debug-action label recoverable from the assembly is
 
 Harvest per `skills/rimworld-modding/references/player-log-triage.md` and
 `vendor/wisdom/benign_log_errors.md` §0. Log path:
-`/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Player.log`
+`/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs.a/Player.log`
+(ArchBig on 1.7; `Logs/Player.log` where no `Logs.a` folder exists; `game_paths.PLAYER_LOG` resolves it)
 
 Run `python3 src/RimMandrake/Utils/harvest_log.py --log <path>` first — the blind-scan
 hook refuses a scanner on `Player.log`, and a `grep -c` there counts LINES, not errors.

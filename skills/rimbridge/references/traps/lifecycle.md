@@ -6,7 +6,7 @@ Part of the trap catalogue indexed in [../traps.md](../traps.md); its first law 
 **Symptom:** `resolve_endpoint()` returns `127.0.0.1:5174` with **no token** and the first call dies with `AttributeError: 'NoneType' object has no attribute 'sendall'` — character-for-character the WSL-cannot-reach-the-bridge rule in `SKILL.md` §1, so you switch to `python.exe`, get the identical failure, and go hunting a networking problem that does not exist.
 **Cause:** when you are already under `python.exe`, RimBridgeServer has not started yet. A cold load on this stack is 23–30 minutes and the bridge comes up late; `resolve_endpoint()` scrapes host/port/token out of `Player.log`, so before the startup line there is nothing to scrape. **An empty token is the tell** — a running bridge always has one.
 **Fix:** settle it from the log before blaming the transport — `stat -c '%y %s' "$LOG"` (mtime ~now and small = still loading), `grep -ci rimbridge "$LOG"` (0 = server not started), `tail -3 "$LOG"` (def-loading lines = still in defs). A log being written **now** with no `rimbridge` line is a game mid-load; a **stale** log with no line is a game that is down.
-**Recurs when:** two causes wearing one symptom — the symptom cannot be the diagnosis, so reach for the discriminator rather than the more familiar cause. `RimWorldWin64.exe` existing is not the service being ready.
+**Recurs when:** two causes wearing one symptom — the symptom cannot be the diagnosis, so reach for the discriminator rather than the more familiar cause. `RimWorld.exe` existing is not the service being ready.
 
 ## 🔴 `Player.log` PERSISTS between runs — the readiness grep matches the LAST session
 
