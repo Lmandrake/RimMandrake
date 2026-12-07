@@ -24,7 +24,8 @@ generator (`design/concepts/DirectSun/version/make_test_table.py`). This program
 - **a-locked-version.** `version/VERSION.json` and `version/locked_bars.json` of the mod's concept folder.
 - **the-common-table.** `version/test_table.json` in the form all eight earlier tables share: `tests` (an object keyed
   by test id, or a list of objects with `id`), each with `kind`, `stage`, `file`, `reads`, and as needed `entry`,
-  `command`, `new`, `item`, `why_game`, `cheaper_why`, `whole_why`; `bars`, a list with `id`, `decides`, `supports`.
+  `command`, `new`, `item`, `why_game`, `cheaper_why`, `whole_why`; `bars`, a list with `id`, `decides`, `supports`, and
+  the true/false flags `every_decider_runnable_today`, `offline_green_today`, `any_test_runnable_today`.
 - **the-concept-beside-it.** `scenes.json`, `record.json` and `version/bars.md` when they exist; a missing one skips its
   check, and the check says so.
 - **the-ledger.** The item ids of `infrastructure/state/ledger/events.jsonl` (the frozen history) and
@@ -50,6 +51,11 @@ generator (`design/concepts/DirectSun/version/make_test_table.py`). This program
   table does not define, a stage that is none of 2, 3, 4-5, 6, 8, a built test whose file or read is not real, a live
   test with no reason for the game, a scene that decides no bar, and an item that is not in the ledger are each a
   refusal with route `Stage 2`, and the exit refuses.
+- **a-table-missing-runnable-flags-routes-to-stage-two.** A table whose bar lacks a true/false
+  `every_decider_runnable_today`, `offline_green_today` or `any_test_runnable_today`, carries a non-boolean value for
+  one, or is refused by `maturation._table_runnable` is a `runnable_flags` refusal with route `Stage 2`, and the exit
+  refuses; boolean `false` flags pass. (DirectSun's first table lacked these flags on 2026-12-05: `preflight.py` passed
+  it while `maturation._table_runnable` refused it and blocked the builder for 30 min.)
 - **a-support-only-scene-routes-to-stage-two.** An acceptance scene that only supports a bar (and decides none) is a
   refusal with route `Stage 2`, and the exit refuses.
 - **an-interaction-removed-or-moved-scene-passes.** An `interaction` scene, a scene whose removal from the test table

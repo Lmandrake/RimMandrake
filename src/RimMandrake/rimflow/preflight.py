@@ -28,6 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
+import maturation as M                   # noqa: E402  (_table_runnable: the real reader of a test table)
 import model                           # noqa: E402  (ledger_files: frozen events.jsonl plus events/*.jsonl shards)
 import rerun_relation as RR            # noqa: E402  (_clean: a declared path as the relation reads it)
 import tests_name_their_part as TN     # noqa: E402  (whole_kind, suite_command: the whole-unit rule)
@@ -37,6 +38,7 @@ import time_budget                     # noqa: E402  (CALL_S: the shared hang gu
 PROGRAM = "src/RimMandrake/rimflow/preflight.py"
 STAGES = {"2": 0, "3": 1, "4-5": 2, "6": 3, "8": 4}
 S1, S2, S3 = "Stage 1", "Stage 2", "Stage 3"
+RUNNABLE_FLAGS = ("every_decider_runnable_today", "offline_green_today", "any_test_runnable_today")
 # Hang guard, not a speed bar: a hung test would hold the preflight run forever. Longest measured run 52 s
 # (selftest_direct_sun.py, 2026-12-05); 3600 s is more than 10 times it (boundary.md LIMITS).
 HANG_GUARD_S = 3600
@@ -183,7 +185,35 @@ def preflight(root, mod, run_tests=True, runner=run_command):
         f.append(("bar %s" % b, "in test_table.json, not locked", "drop it, or lock it in the design", S2))
     for b in sorted({x for x in have if have.count(x) > 1}):
         f.append(("bar %s" % b, "twice in test_table.json", "keep one row", S2))
+    bars_complete_ok = not f
     check("bars_complete", "the table holds exactly the locked bars", f, "%d bars, %d locked" % (len(have), len(ids)))
+
+    # runnable_flags (maturation._table_runnable and maturation_now read these true/false flags on each bar)
+    f, notes = [], None
+    if table_absent:
+        notes = "no test_table.json: skipped"
+    else:
+        raw_bars = tt.get("bars")
+        if not isinstance(raw_bars, list):
+            f.append(("version/test_table.json", "bars is not a list",
+                      "write bars as a list of bar objects with true/false %s" % ", ".join(RUNNABLE_FLAGS), S2))
+        else:
+            if len(B) != len(raw_bars):
+                f.append(("version/test_table.json", "bars contains a non-object entry",
+                          "keep only bar objects in test_table.json bars", S2))
+            for b in B:
+                missing = [k for k in RUNNABLE_FLAGS if not isinstance(b.get(k), bool)]
+                if missing:
+                    f.append(("bar %s" % b.get("id"), "lacks true/false %s" % ", ".join(missing),
+                              "write true/false %s on each bar (read by maturation._table_runnable and maturation_now)"
+                              % ", ".join(RUNNABLE_FLAGS), S2))
+        if not f and bars_complete_ok:
+            bad, why = M._table_runnable(tt, vjson, ids)
+            if bad is None:
+                f.append(("version/test_table.json", "maturation._table_runnable refuses the table: %s" % why,
+                          "repair test_table.json so maturation._table_runnable accepts it", S2))
+    check("runnable_flags", "every bar carries true/false runnable-today flags and maturation._table_runnable reads it",
+          f, "%d bars checked" % len(B), notes=notes)
 
     # bars_decided
     f = []

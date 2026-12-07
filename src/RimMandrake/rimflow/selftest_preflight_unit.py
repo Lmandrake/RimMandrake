@@ -95,7 +95,9 @@ def _make_next_version_root(mod="PF"):
                 "command": "python3 src/RimMandrake/%s/selftest_ok.py" % mod,
             }
         },
-        "bars": [{"id": "bar_one", "decides": ["T_ONE"], "proves_at": "3"}],
+        "bars": [{"id": "bar_one", "decides": ["T_ONE"], "proves_at": "3",
+                  "every_decider_runnable_today": True, "offline_green_today": True,
+                  "any_test_runnable_today": True}],
     })
     res = M.next_version(root, mod, "BENCH", "open 0.2.0 in selftest")
     assert res.get("ok"), "next_version failed in setup: %r" % (res,)

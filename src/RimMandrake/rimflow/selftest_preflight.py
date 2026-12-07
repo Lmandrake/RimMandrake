@@ -51,8 +51,10 @@ def table():
                      "reads": ["src/Mod/live.py", "src/Mod/A.cs"], "why_game": "a live pawn", "item": "ITEM_A"},
             "LOOK": {"id": "LOOK", "kind": "look", "stage": "8", "file": None, "reads": []},
         },
-        "bars": [{"id": "b1", "decides": ["sc_a"], "supports": ["LOOK"]},
-                 {"id": "b2", "decides": ["T_OK"], "supports": []}],
+        "bars": [{"id": "b1", "decides": ["sc_a"], "supports": ["LOOK"],
+                  "every_decider_runnable_today": True, "offline_green_today": False, "any_test_runnable_today": True},
+                 {"id": "b2", "decides": ["T_OK"], "supports": [],
+                  "every_decider_runnable_today": True, "offline_green_today": True, "any_test_runnable_today": True}],
     }
 
 
@@ -110,6 +112,8 @@ def t_a_sound_table_passes():
             rc, (pf or {}).get("refusals")))
         ok(os.path.isfile(os.path.join(root, OFFLINE_MARKER)), "a sound table: built offline command ran")
         ok(M.read_preflight_exit(root, MOD, "0.1.0")[0], "a sound table: maturation.read_preflight_exit passes")
+        ok(M._table_runnable(table(), None, ["b1", "b2"])[0] is not None,
+           "a sound table: maturation._table_runnable accepts the table")
     finally:
         shutil.rmtree(root, ignore_errors=True)
 
@@ -123,7 +127,10 @@ def t_work_owed_to_the_build_routes_to_stage_three():
     tt["tests"]["sc_b"] = {"id": "sc_b", "kind": "live_minimal", "stage": "6", "file": "src/Mod/live.py",
                            "entry": "scene_b", "reads": ["src/Mod/live.py"], "why_game": "a live map"}
     tt["bars"][1]["decides"] += ["T_NEW", "T_RED"]
+    tt["bars"][1]["every_decider_runnable_today"] = False
+    tt["bars"][1]["offline_green_today"] = False
     tt["bars"][0]["decides"] += ["sc_b"]
+    tt["bars"][0]["every_decider_runnable_today"] = False
     root = fixture(tt)
     try:
         rc, pf = run(root)
@@ -140,7 +147,9 @@ def t_work_owed_to_the_build_routes_to_stage_three():
 def t_a_table_fault_routes_to_stage_two():
     plants = []
     t = table(); t["bars"].pop(); plants.append(("bars_complete", "b2", t))
-    t = table(); t["bars"].append({"id": "b9", "decides": ["T_OK"]}); plants.append(("bars_complete", "b9", t))
+    t = table(); t["bars"].append({"id": "b9", "decides": ["T_OK"], "every_decider_runnable_today": True,
+                                   "offline_green_today": True, "any_test_runnable_today": True})
+    plants.append(("bars_complete", "b9", t))
     t = table(); t["bars"][0]["decides"] = []; t["bars"][0]["supports"] = ["sc_a"]
     plants.append(("bars_decided", "b1", t))
     t = table(); t["bars"][0]["supports"].append("T_NOPE"); plants.append(("bars_decided", "T_NOPE", t))
@@ -163,6 +172,57 @@ def t_a_table_fault_routes_to_stage_two():
                    check, words, rc, [(r["check"], r["route"]) for r in (pf or {}).get("refusals", [])]))
         finally:
             shutil.rmtree(root, ignore_errors=True)
+
+
+def t_a_table_missing_runnable_flags_routes_to_stage_two():
+    # DirectSun's first table lacked every_decider_runnable_today and its companions on 2026-12-05: preflight passed it
+    # while maturation._table_runnable refused it and blocked Stage 3 for 30 min.
+    plants = []
+    # 1. missing every_decider_runnable_today (the exact DirectSun failure)
+    t = table(); t["bars"][0].pop("every_decider_runnable_today")
+    plants.append(("b1 every_decider_runnable_today", t, True))
+    # 2. missing companion flags read by maturation_now
+    t = table(); t["bars"][1].pop("offline_green_today")
+    plants.append(("b2 offline_green_today", t, False))
+    t = table(); t["bars"][0].pop("any_test_runnable_today")
+    plants.append(("b1 any_test_runnable_today", t, False))
+    # 3. non-boolean values (string, None, int 1)
+    for bad_val, label in (("true", "str"), (None, "None"), (1, "int")):
+        t = table(); t["bars"][0]["every_decider_runnable_today"] = bad_val
+        plants.append(("b1 every_decider_runnable_today", t, True))
+    # 4. non-object entry in bars list, or bars not a list (both refused by maturation._table_runnable)
+    t = table(); t["bars"].append("not-a-bar")
+    plants.append(("version/test_table.json", t, True))
+    t = table(); t["bars"] = {}
+    plants.append(("version/test_table.json", t, True))
+    for words, tt, reader_refuses in plants:
+        root = fixture(tt)
+        try:
+            rc, pf = run(root)
+            if reader_refuses:
+                ok(M._table_runnable(tt, None, ["b1", "b2"])[0] is None,
+                   "planted %s: maturation._table_runnable refuses it" % words)
+            needle = words.split()[-1]
+            ok(has(pf, "runnable_flags", "Stage 2", needle) and rc == 1
+               and not M.read_preflight_exit(root, MOD, "0.1.0")[0],
+               "planted %s: runnable_flags Stage 2 refusal, exit 1, exit refuses (rc %s, %s)" % (
+                   words, rc, [(r["check"], r["route"], r["line"]) for r in (pf or {}).get("refusals", [])]))
+        finally:
+            shutil.rmtree(root, ignore_errors=True)
+    # Valid boolean False flags pass runnable_flags and maturation._table_runnable accepts the table
+    t = table()
+    for b in t["bars"]:
+        b["every_decider_runnable_today"] = False
+        b["offline_green_today"] = False
+        b["any_test_runnable_today"] = False
+    root = fixture(t)
+    try:
+        rc, pf = run(root)
+        ok(rc == 0 and pf and pf["verdict"] == "pass" and M._table_runnable(t, None, ["b1", "b2"])[0] is not None,
+           "boolean False runnable flags pass preflight and maturation._table_runnable (rc %s, %s)" % (
+               rc, (pf or {}).get("refusals")))
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
 
 
 def t_a_support_only_scene_routes_to_stage_two():
@@ -320,7 +380,8 @@ def t_a_legacy_ledger_item_passes():
 
 def main():
     for c in (t_a_sound_table_passes, t_work_owed_to_the_build_routes_to_stage_three,
-              t_a_table_fault_routes_to_stage_two, t_a_support_only_scene_routes_to_stage_two,
+              t_a_table_fault_routes_to_stage_two, t_a_table_missing_runnable_flags_routes_to_stage_two,
+              t_a_support_only_scene_routes_to_stage_two,
               t_an_interaction_removed_or_moved_scene_passes,
               t_a_whole_unit_declaration_is_refused,
               t_a_design_fault_routes_to_stage_one, t_a_legacy_ledger_item_passes,
