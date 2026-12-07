@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "49396cbf2934e4812dbfe3b0c2e5b835c555dca0f658ea2dffcc9ffc28f2b47e",
+  "body_sha256": "a6389c2d45a6ec8f490d0bcb456f200f3f917f85c2e6881f011e4ae4f060db2a",
   "reducer": 1,
   "shards": {
    "BACKFILL": 905362,
@@ -53,7 +53,7 @@
    "HOLDER.run-1795915597": 1023,
    "HOLDER.run-1795916658": 11214,
    "HOLDER.run-1795954221": 3372,
-   "HOLDER.run-1796630038": 3353,
+   "HOLDER.run-1796630038": 5645,
    "JUDGE.judge-1794833810": 53964,
    "JUDGE.judge-1794849236": 35843,
    "JUDGE.judge-1795134433": 11686,
@@ -1457,10 +1457,10 @@
   },
   "checkpoint": {
    "by": "HOLDER.run-1796630038",
-   "done": "visit 1 seg 2: MOD fix 895dafde23 (swim CopyFrom); harness repairs; pass 2 on ArchBig at 271d320d4c: 47 PASS, 7 FAIL, 1 UNMEASURED (b27d0c317f)",
-   "next": "diagnose the 7 FAILs and sc_moat_walkers; plant-read the 13 repaired scenes; other tiers; walk save; exit block",
-   "ruled_out": "LIVE_SLUICE: canal film debit, not the mod (6.0 m film off); 0.2.0 UNMEASURED: refused calls",
-   "ts": "2026-12-07T10:04:54Z"
+   "done": "visit 1 cont. 2: 6 scenes repaired+planted PASS; moat_walkers PASS; scene.py accept fix e790d1b462 so ladder and tank-port PASS; 5 scenes planted PASS (653e332439); 5 no-map proofs unrepaired, owner RIMMANDRAKE_REBUILD_FLOWWORKS_LIVE_PROOFS_TO_READ_THE_MAP",
+   "next": "Stage the 0.2.0 walk save on flowworks_list, then WATER_ONE_SURFACE_LIVE, the other-tier checks and the exit block",
+   "ruled_out": "walk_switch loss is the film; moat_walkers not the swim grid; PSG loss is hose hold; accept failures were the 32,767-char line",
+   "ts": "2026-12-07T11:58:31Z"
   },
   "decisions": {
    "finding:CANAL_FRONT_FIX_WRONG_END_WETS_FIRST": {
@@ -1912,7 +1912,7 @@
     "ts": "2026-11-16T07:16:23Z"
    }
   },
-  "events": 2166,
+  "events": 2172,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -8158,7 +8158,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-07T10:06:31Z",
+   "last": "2026-12-07T11:58:31Z",
    "lease": "run-1796630038",
    "released": false,
    "token": 73
