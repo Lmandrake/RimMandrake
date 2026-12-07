@@ -119,7 +119,13 @@ def t_a_pending_live_promise_records_its_repair():
         assert rc == 0 and list_effect.LIVE_WAIT_PREFIX in said, said
         record, = fixture.records()
         assert (record["outcome"], record["ticket_state"]) == ("refused", "open"), record
-        assert "To pass once it holds, run `rimflow close" in record["next_act"], record
+        retry = next(line.removeprefix(list_effect.LIVE_WAIT_PREFIX) for line in said.splitlines()
+                     if line.startswith(list_effect.LIVE_WAIT_PREFIX))
+        instruction = "To pass once it holds, run "
+        _, marker, command = retry.partition(instruction)
+        assert marker and command and record["next_act"].endswith(marker + command), record
+        item = cli.model.replay(cli.model.read()).items[ITEM]
+        assert item.open, item.state
 
 
 def t_a_close_after_reopening_starts_a_new_episode():
