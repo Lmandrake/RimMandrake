@@ -106,6 +106,16 @@ def t_only_the_deaths_since_the_debt_was_settled_are_taken_back():
     check(it.state == "done" and model.deaths(it) == 1 and not model.guard_owed(it),
           "after a death closed by word, a true-reading ring closes and owes nothing")
 
+    # A rebuild reaches built but cannot settle the first new death while the guard is owed.
+    rebuild = {"event": "implemented", "id": ID, "sha": "abcdef3"}
+    rings = (*DIED, GUARD, PASS2, RECLOSE, BROKEN, KEPT, rebuild, BROKEN)
+    it = item(*rings)
+    check(model.deaths(it) == 3 and it.open_deaths == 2,
+          "two distinct outages leave two unsettled deaths after the guarded death")
+    it = item(*rings, CLEARED, PASS3, TRUE)
+    check(it.state == "done" and model.deaths(it) == 1 and not model.guard_owed(it),
+          "a true-reading close takes back both unsettled deaths and keeps the guarded death")
+
 
 def t_a_condition_alarm_closed_by_its_reading_reopens_and_closes_on_its_reading():
     # OPS_MACHINE_LOAD_SHED_OVER_LINE_TVCL, 2026-11-30: closed true-reading at 08:05Z, rang again at 08:27Z, read clear;

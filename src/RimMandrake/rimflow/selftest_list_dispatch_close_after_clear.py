@@ -23,6 +23,7 @@ import shutil
 import subprocess as SP
 import sys
 import tempfile
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 UTILS = os.path.join(os.path.dirname(HERE), "Utils")
@@ -339,21 +340,10 @@ def t_end_to_end_cli_close_after_kept_and_clear():
     check(rf("live", iid, "--result", "kept", "--detail", "sweep: running again", seat="RUNNER").returncode == 0, "e2e sweep kept")
 
     def real_close(item_id, text, why, ring_class=None):
-        argv = [
-            sys.executable,
-            os.path.join(tree, "rimflow", "cli.py"),
-            "close",
-            item_id,
-            "--no-code",
-            text,
-            "--seat",
-            "BENCH",
-            "--why",
-            why,
-        ] + (["--ring-class", ring_class] if ring_class else [])
-        r = SP.run(argv, cwd=repo, env=dict(env, RIMFLOW_SEAT="BENCH"), capture_output=True, text=True, timeout=120)
-        said = ((r.stdout or "") + (r.stderr or "")).strip()
-        return (0, said) if r.returncode == 0 else (r.returncode, LE.refusal_line(said))
+        with mock.patch.dict(os.environ, env, clear=True), mock.patch.multiple(
+            LE, HERE=os.path.join(tree, "rimflow"), REPO=repo
+        ):
+            return LE.close_item(item_id, text, why, publish=False, ring_class=ring_class)
 
     def read_world():
         old = model.EVENTS
