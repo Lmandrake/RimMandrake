@@ -78,8 +78,13 @@ def t_a_check_that_declares_a_record_keeps_it():
 def t_a_record_beside_code_selects_by_the_code():
     with tempfile.TemporaryDirectory() as tmp:
         tests = fixture(tmp)
+        keep(tmp, "code_gitreader.py", ['C {"cwd": null, "argv": ["git", "grep", "x", "HEAD", "--", "src/RimMandrake/rimflow"]}'])
+        tests.append({"test": "code_gitreader.py"})
+        got = selected(tmp, tests, [CODE], listed=set())
+        assert "code_gitreader.py" in got, got
         got = selected(tmp, tests, [RUNNER, CODE])
-        assert set(got) == {"reader.py", "lister.py", "declared.py"} and CODE in got["reader.py"], got
+        assert set(got) == {"reader.py", "lister.py", "declared.py", "code_gitreader.py"}, got
+        assert CODE in got["reader.py"], got
         got = selected(tmp, tests, [CONV, DOC], listed=set())
         assert set(got) == {"doc.py"}, got
 

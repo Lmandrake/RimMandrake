@@ -65,7 +65,8 @@ selection replay measures which checks run and takes no reading of their wall ti
   check slot, why each selected pipeline test was selected, and its result. A record that cannot be written prints
   one WARNING line and never stops the publish.
 - **refresh_keeps_records_fresh.** The timed refresh (`rm-door-reads-refresh.timer`) runs, on a full checkout of
-  origin/main, each pipeline test with a stale, missing or blind record and keeps a fresh
+  origin/main, each pipeline test with a stale, missing or blind record, subject to
+  `refresh_skips_blind_tests_on_non_pipeline_changes` for blind records. It keeps a fresh
   record of each green run, so the next wide publish leaves out the tests whose fresh record reads no changed path.
   The refresh takes no tree-check
   slot. Run by hand, it starts a batch of tests only while the machine's load is under its line (`machine_load_per_core` in

@@ -580,6 +580,11 @@ def t_footer_lands_pipeline_code_once():
 
 
 def t_a_form_red_the_commit_caused_is_handed_back():
+    form_red_handback({"form": True})
+    form_red_handback({"form_diagnostic": r"^NEW src/"}, clean_origin_only=True)
+
+
+def form_red_handback(form_fields, *, clean_origin_only=False):
     form_lint = (
         "from pathlib import Path\n"
         "import sys\n"
@@ -606,7 +611,7 @@ def t_a_form_red_the_commit_caused_is_handed_back():
         (Path(seed) / P.TREE_CHECKS).write_text(json.dumps({
             "timeout_s": 30,
             "skip_when_only": [],
-            "checks": [{"test": "form_lint.py", "form": True, "fix": "fix the form fault", "inputs": ["src/*.py"]}],
+            "checks": [{"test": "form_lint.py", "fix": "fix the form fault", "inputs": ["src/*.py"], **form_fields}],
         }))
         fixtures.script(seed, "form_lint.py", form_lint)
         fixtures.script(seed, "src/clean.py", "OK = 1\n")
@@ -626,6 +631,9 @@ def t_a_form_red_the_commit_caused_is_handed_back():
         assert "fix the form fault" in error and "a fault of form" in error, (error, log)
         assert fixtures.head_of(work) != before, "a form-fault refusal must keep the commit on HEAD"
         assert fixtures.head_of(bare, "main") == up, "a commit with a new form red must not land"
+
+        if clean_origin_only:
+            return
 
         # Repairing in the same run and publishing the repaired path lands cleanly.
         fixtures.script(work, "src/bad.py", "GOOD = 1\n")
