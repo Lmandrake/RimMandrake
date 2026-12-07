@@ -707,6 +707,9 @@ def run(root: Path, *args, extra=None, state=None, timeout=240):
     tmp = root.parent / f"{root.name}.tmp"
     tmp.mkdir(parents=True, exist_ok=True)
     env["TMPDIR"] = str(tmp)
+    # the --nightly fit reads the check line's load (test_budget.workers_now); the fixture's runner brings its own
+    # reading, the load gate off, so it never reads the live load (rimflow/test_process.refuse_live_read under the door)
+    env["RM_PUBLISH_LOAD_GATE"] = "0"
     env.update(extra or {})
     p = subprocess.run([sys.executable, str(RUNNER), *args], cwd=root, env=env, capture_output=True, text=True,
                        timeout=timeout)

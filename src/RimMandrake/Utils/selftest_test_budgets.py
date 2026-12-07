@@ -36,6 +36,10 @@ import run_selftests as RS       # noqa: E402
 
 ROOT = os.environ["PUBLISH_RM_ROOT"]
 FAILS = []
+# the fit reads the machine's check line and load (workers_now): a test brings its own reading, never the live load
+# (rimflow/test_process.refuse_live_read under the door). Each case that needs another count patches it.
+_REAL_WORKERS_NOW = TB.workers_now
+TB.workers_now = lambda *a, **k: (TB.WORKERS, "fixture: the door's pool")
 
 
 def ok(cond, what):
@@ -295,15 +299,16 @@ def t_door_counts_from_the_publish_start():
 
 def t_fit_uses_the_checks_free_now():
     """door_fits_its_budget: the fit places checks on the number the machine's check line lets run now."""
-    ok(TB.workers_now(cap_fn=lambda: (1, "at the alarm line"), n_fn=lambda: 7)[0] == 1, "a load cap of 1: one worker")
-    ok(TB.workers_now(cap_fn=lambda: (3, "idle 66%"), n_fn=lambda: 7)[0] == 3, "a load cap of 3: three workers")
-    ok(TB.workers_now(cap_fn=lambda: (False, "under"), n_fn=lambda: 7)[0] == TB.WORKERS, "under the line: the pool")
-    ok(TB.workers_now(cap_fn=lambda: (False, "under"), n_fn=lambda: 2)[0] == 2, "the count bound under the pool")
-    ok(TB.workers_now(cap_fn=lambda: (None, "blind"), n_fn=lambda: 7)[0] == TB.WORKERS, "a blind load: the count bound")
+    W = _REAL_WORKERS_NOW
+    ok(W(cap_fn=lambda: (1, "at the alarm line"), n_fn=lambda: 7)[0] == 1, "a load cap of 1: one worker")
+    ok(W(cap_fn=lambda: (3, "idle 66%"), n_fn=lambda: 7)[0] == 3, "a load cap of 3: three workers")
+    ok(W(cap_fn=lambda: (False, "under"), n_fn=lambda: 7)[0] == TB.WORKERS, "under the line: the pool")
+    ok(W(cap_fn=lambda: (False, "under"), n_fn=lambda: 2)[0] == 2, "the count bound under the pool")
+    ok(W(cap_fn=lambda: (None, "blind"), n_fn=lambda: 7)[0] == TB.WORKERS, "a blind load: the count bound")
 
     def boom():
         raise OSError("no /proc")
-    ok(TB.workers_now(cap_fn=boom, n_fn=lambda: 7)[0] == 1, "an unreadable load: one at a time")
+    ok(W(cap_fn=boom, n_fn=lambda: 7)[0] == 1, "an unreadable load: one at a time")
     rec = rec_of({"a.py": (5, 0, 50.0), "b.py": (5, 0, 50.0), "c.py": (5, 0, 50.0), "d.py": (5, 0, 50.0)})
     rows = [{"test": t} for t in ("a.py", "b.py", "c.py", "d.py")]
     ran = {}

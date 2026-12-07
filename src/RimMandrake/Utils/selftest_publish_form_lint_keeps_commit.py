@@ -10,6 +10,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import publish as P  # noqa: E402
+import test_budget as TB  # noqa: E402
 import selftest_publish as SP  # noqa: E402  (its import points the push lock at a temp root)
 import run_selftests as RS  # noqa: E402
 
@@ -148,7 +149,8 @@ def t_nightly_checks_all(a, b):
             patch.object(RS, "_suite", side_effect=mod_summary), \
             patch.dict(os.environ, {"RM_SELFTEST_NESTED": "", "RM_SELFTEST_SKIP_DISK_GUARD": "1"}), \
             patch.object(P, "pipeline_cfg", return_value={"tests": [{"test": retired}]}), \
-            patch.object(P, "nightly_red_alarm") as alarm:
+            patch.object(P, "nightly_red_alarm") as alarm, \
+            patch.object(TB, "workers_now", return_value=(6, "fixture: no live load read")):
         code, log = SP.quiet(RS.main, ["--nightly"])
     assert code == 1 and alarm.call_count == 1, (code, log, alarm.call_args_list)
     assert alarm.call_args.args[1:3] == (sha, [retired, behaviour]), alarm.call_args
