@@ -257,6 +257,27 @@ def t_a_body_edit_in_transparent_wing_source_is_changed(B=None):
           eq["verdict"] == "CHANGED 1 px" and eq["changed_px"] == 1, str(eq)[:200])
 
 
+def t_a_body_notch_outside_the_near_wing_is_changed():
+    import tempfile
+    from PIL import Image
+
+    master = np.zeros((N, N, 4), np.uint8)
+    master[60:80, 60:80] = (150, 100, 50, 255)
+    master[60:70, 15:25] = (230, 200, 40, 255)
+    fc = {"protect": [[[60, 60], [79, 60], [79, 79], [60, 79]]], "falloff": 0,
+          "wings": [{"poly": [[14, 59], [25, 59], [25, 70], [14, 70]], "hinge": [24, 64],
+                     "order": "over", "poses": [[0, 1.0], [0, 1.0]]}]}
+    edited = master.copy()
+    edited[70, 60:70, 3] = 0
+    with tempfile.TemporaryDirectory() as td:
+        paths = [Path(td) / f"F_{i + 1}_east.png" for i in range(2)]
+        for path, frame in zip(paths, (master, edited)):
+            Image.fromarray(frame, "RGBA").save(path)
+        eq = S.exported_body_equality(paths, fc, 0)
+    check("EXPORTED body: a notch through the rim erases 9 solid interior pixels",
+          eq["verdict"] == "CHANGED 9 px", str(eq))
+
+
 def t_a_near_wing_with_falloff_exclude_is_excused(B=None):
     """When a facing excludes lower body parts from the falloff distance map (`falloff_exclude`), a near ("over") wing
     swings further over those excluded body parts. `_wing_envelopes` must apply the same `falloff_exclude` so the body
@@ -376,6 +397,7 @@ def main() -> int:
     t_a_near_wing_source_is_excused(B)
     t_a_body_edit_beside_a_near_wing_is_changed(B)
     t_a_body_edit_in_transparent_wing_source_is_changed(B)
+    t_a_body_notch_outside_the_near_wing_is_changed()
     t_a_near_wing_with_falloff_exclude_is_excused(B)
     near_wing_cases(B)
     # Owner's line test: eye line and shoulder line must stay put on a static body and must SEE a bob and a turn.

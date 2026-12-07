@@ -471,16 +471,11 @@ def exported_body_equality(paths: list[Path], fc: dict, ref_idx: int) -> dict:
     region = plate & (amin == 255)
     if not region.any():                                    # nothing solid to compare: IDENTICAL would be vacuous
         return {"verdict": "UNMEASURED", "why": "no plate pixel is opaque in every frame", "region_px": 0}
-    # ...but an ERASED body pixel also drops out of "opaque in every frame". A blob of such pixels (opaque in the
-    # master, not in some frame) whose 1 px ring is all solid body is interior, not rim: it counts as changed.
-    cand = plate & (ref[..., 3] == 255) & (amin < 255)
-    holes = np.zeros_like(cand)
-    nlab, lab = cv2.connectedComponents(cand.astype(np.uint8), connectivity=8)
-    for i in range(1, nlab):
-        blob = lab == i
-        ring = cv2.dilate(blob.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool) & ~blob
-        if ring.any() and region[ring].all():
-            holes |= blob
+    # Check alpha loss against the master's solid interior. A notch can touch the rim and still erase
+    # interior pixels, so classify each pixel by its master neighbours.
+    master_solid = plate & (ref[..., 3] == 255)
+    interior = cv2.erode(master_solid.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
+    holes = interior & (amin < 255)
     try:
         env = _wing_envelopes(fc, ref.shape[:2], len(frames), ref)
     except SystemExit as exc:                               # pose count does not match the frame count
