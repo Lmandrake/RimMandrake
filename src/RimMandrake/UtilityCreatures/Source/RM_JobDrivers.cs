@@ -371,12 +371,15 @@ namespace RimMandrake.UtilityCreatures
 				}
 				int n = carried.stackCount;
 				int gained = n * RM_GroundClassMath.CreditOf(RM_DigSpoil.FillKindOf(carried.def));
-				if (gained <= 0)
-				{
-					gained = RM_GroundClassMath.CreditPerNotch;
-				}
 				credit.AddCredit(TargetLocA, gained);
 				carried.Destroy();
+				// R_REFILL_A_LEVEL: a level only when the pit is paid for, as a colonist's fill. One stone chunk pays half a
+				// level: its credit stays at the pit, and a later refill with a second chunk raises the level.
+				if (!RM_NatureKernel.RefillRaisesLevel(credit.CreditAt(TargetLocA), RM_GroundClassMath.CreditPerNotch,
+					RimMandrakeFlowWorksSettings.fillCostsSpoilEnabled))
+				{
+					EndJobWith(JobCondition.Succeeded);
+				}
 			};
 			tip.defaultCompleteMode = ToilCompleteMode.Instant;
 			yield return tip;
@@ -419,6 +422,11 @@ namespace RimMandrake.UtilityCreatures
 				RM_MapComponent_Excavation ex = Map.GetComponent<RM_MapComponent_Excavation>();
 				RM_MapComponent_FillCredit credit = Map.GetComponent<RM_MapComponent_FillCredit>();
 				if (ex == null || !ex.CanFillIn(c))
+				{
+					return;
+				}
+				if (!RM_NatureKernel.RefillRaisesLevel(credit != null ? credit.CreditAt(c) : 0, RM_GroundClassMath.CreditPerNotch,
+					RimMandrakeFlowWorksSettings.fillCostsSpoilEnabled))
 				{
 					return;
 				}

@@ -335,6 +335,16 @@ namespace RimMandrake.UtilityCreatures
 			};
 		}
 
+		/// <summary>
+		/// R_REFILL_A_LEVEL: whether the digger's refill raises the pit a level now, as a colonist's fill would. With FlowWorks'
+		/// fill cost on, a level needs a notch of credit at the pit (one gravel or crushed ice pays it; one stone chunk pays half,
+		/// and the level waits for a second chunk). With the cost off, a fill is free.
+		/// </summary>
+		public static bool RefillRaisesLevel(int creditAtPit, int creditPerNotch, bool fillCostsSpoil)
+		{
+			return !fillCostsSpoil || creditAtPit >= Math.Max(1, creditPerNotch);
+		}
+
 		public static string FormatSignText(RM_NatureActKind act, string animalLabel)
 		{
 			string who = string.IsNullOrWhiteSpace(animalLabel) ? "Utility creature" : animalLabel;
