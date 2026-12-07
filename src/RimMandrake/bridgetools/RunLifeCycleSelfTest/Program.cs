@@ -300,9 +300,10 @@ namespace JawaBench.BridgeTools
                 Eq(L.Refuse("jawa/map_info", L.DeclaredRead(tools["jawa/map_info"]), null, r.Id, false, r.Lock), null, "a tool declared READ ONLY");
                 Eq(L.Refuse("jawa/safe_advance", false, "Status", r.Id, false, r.Lock), null, "a status");
                 Eq(L.Refuse("jawa/scene_slice", false, "cancel", r.Id, false, r.Lock), null, "a cancel");
+                Eq(L.Refuse("jawa/render_state", false, null, r.Id, false, r.Lock), null, "render state defaults to read");
                 Eq(L.Refuse("jawa/run_until", false, "status", r.Id, false, r.Lock), null, "the driver's poll");
                 w.Play(10);
-                Eq(w.One("close").GetProperty("lockReads").GetInt64(), (long)L.Reads.Count + 3, "reads on the close (a poll of the run is not a read)");
+                Eq(w.One("close").GetProperty("lockReads").GetInt64(), (long)L.Reads.Count + 4, "reads on the close (a poll of the run is not a read)");
                 Eq(w.One("close").GetProperty("breaches").EnumerateObject().Count(), 0, "breaches");
             });
             Check("a_cancelled_run_leaves_the_game_paused", () =>

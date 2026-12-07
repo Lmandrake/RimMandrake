@@ -4,6 +4,7 @@ import contextlib
 import io
 import json
 import os
+import re
 from pathlib import Path
 import tempfile
 from types import SimpleNamespace
@@ -231,6 +232,9 @@ def t_menu(d):
 def t_no_map(d):
     write(d, dict(HB, scene="no_map"))
     read(d, "no_map", "a responsive game world has no current map")
+    src = re.sub(r"//[^\n]*", "", writing_site("JawaBenchTpsSampler.cs"))
+    assert re.search(r'WD\.SetScene\([^;]+playing\s*\?\s*\(game\.CurrentMap\s*==\s*null\s*\?\s*"no_map"\s*:\s*"map"\)', src), (
+        "the sampler does not publish no_map for a playing world without a map")
 
 
 def t_process_gone(d):

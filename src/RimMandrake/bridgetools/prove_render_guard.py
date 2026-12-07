@@ -28,7 +28,7 @@ Two live arms on one quicktest map:
     isOccluded=True, displayOff=True, take_screenshot refused (success=False, no file written),
     and click_cell selecting 0 objects.
   - `on` (guard on -> simulate_display_off): GREEN proof. Must show recovery from display-off,
-    suppressedDelta >= 1, shouldPresent=True, isOccluded=False, displayOff=False,
+    suppressedDelta >= 1, shouldPresent=True, isOccluded=False, displayOff=True,
     take_screenshot succeeding and writing a PNG > MIN_PNG_BYTES, and click_cell selecting >= 1.
 
 Exit 0 = PASS / MET, 1 = FAIL / NOT MET, 2 = UNMEASURED (live run only).
@@ -39,6 +39,7 @@ import os
 import re
 import sys
 import time
+import uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "Utils"))
@@ -102,7 +103,7 @@ def judge_off_arm(arm):
     if arm["takeScreenshotSuccess"] is not False:
         return False, "jawa/take_screenshot returned success=True while ShouldPresent=False (silent lie)"
     if arm["screenshotExists"] is not False:
-        return None, "red control unexpectedly wrote a screenshot file while ShouldPresent=False"
+        return False, "red control unexpectedly wrote a screenshot file while ShouldPresent=False"
     if arm["clickSelectedCount"] != 0:
         return None, "red control click_cell still selected %s object(s) while ShouldPresent=False" % arm["clickSelectedCount"]
     return True, "occluded as expected (shouldPresent=False, take_screenshot refused, click_cell selected 0)"
@@ -127,7 +128,9 @@ def judge_on_arm(arm):
         return False, "turning guard on did not clear pre-existing DisplayOff occlusion"
     if arm["suppressedDelta"] < 1:
         return False, "suppressedDelta=%s (expected >= 1 after DisplayOff)" % arm["suppressedDelta"]
-    if arm["shouldPresent"] is not True or arm["isOccluded"] is not False or arm["displayOff"] is not False:
+    if arm["displayOff"] is not True:
+        return False, "simulated display power state was lost with the guard on"
+    if arm["shouldPresent"] is not True or arm["isOccluded"] is not False:
         return False, "window stayed occluded with guard on (shouldPresent=%s isOccluded=%s displayOff=%s)" % (
             arm["shouldPresent"], arm["isOccluded"], arm["displayOff"])
     if arm["takeScreenshotSuccess"] is not True:
@@ -156,6 +159,77 @@ def judge(reading):
     return True, detail
 
 
+def _selfcheck_red_screenshot():
+    """A refused capture can still be queued and written during recovery."""
+    from contextlib import redirect_stdout
+    from io import StringIO
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+    from types import SimpleNamespace
+    from unittest.mock import patch
+
+    def run(folder, write_refused_capture):
+        presenting = True
+        guard_on = True
+        display_off = False
+        suppressed = 0
+        refused_file = None
+
+        def call(tool, **args):
+            nonlocal presenting, guard_on, display_off, suppressed, refused_file
+            if tool == "jawa/pawn_get":
+                return {"pawns": [dict(faction="PlayerColony", kindDef="Colonist", x=2, z=3)]}
+            if tool == "jawa/render_state":
+                action = args["action"]
+                if action in ("on", "off"):
+                    guard_on = action == "on"
+                if action == "simulate_display_off" and guard_on:
+                    suppressed += 1
+                if action == "simulate_display_off":
+                    display_off = True
+                elif action == "clear_display_off":
+                    display_off = False
+                presenting = guard_on or not display_off
+                return dict(waylith=True, shouldPresent=presenting, isOccluded=not presenting,
+                            displayOff=display_off, guard=dict(installed=True, on=guard_on, suppressed=suppressed))
+            if tool == "rimworld/click_cell":
+                return {"selectionAfter": {"selectedObjects": [{"label": "Colonist"}] if presenting else []}}
+            if tool == "jawa/take_screenshot":
+                path = folder / (args["fileName"] + ".png")
+                if not presenting:
+                    refused_file = path
+                    return {"success": False}
+                if write_refused_capture:
+                    refused_file.write_bytes(b"red")
+                path.write_bytes(b"g" * MIN_PNG_BYTES)
+                return dict(success=True, folder=str(folder), filePath=str(path))
+            return {}
+
+        modules = {
+            "companion_identity": SimpleNamespace(srchash_worktree=lambda _: "fake"),
+            "prove_scene_tick_wiring": SimpleNamespace(connect=lambda: None, call=call),
+            "await_lifecycle": SimpleNamespace(await_lifecycle=lambda *a, **kw: True),
+        }
+        out = StringIO()
+        with patch.dict(sys.modules, modules), patch.object(time, "sleep"), redirect_stdout(out):
+            rc = _run_live()
+        return rc, out.getvalue()
+
+    with TemporaryDirectory() as folder:
+        good = Path(folder) / "good"
+        bad = Path(folder) / "bad"
+        good.mkdir()
+        bad.mkdir()
+        clean_rc, clean = run(good, False)
+        fault_rc, fault = run(bad, True)
+    if clean_rc == 0 and fault_rc == 1 and "unexpectedly wrote a screenshot file" in fault:
+        print("ok   red capture stays absent after presentation resumes")
+        return True
+    print("FAIL a queued red capture got exit %d (clean exit %d)" % (fault_rc, clean_rc))
+    print(clean + fault)
+    return False
+
+
 def selfcheck():
     def made(**kw):
         r = {
@@ -168,7 +242,7 @@ def selfcheck():
             "on": {
                 "waylith": True, "guardInstalled": True, "guardOn": True,
                 "recoveredFromOccluded": True, "suppressedDelta": 1,
-                "shouldPresent": True, "isOccluded": False, "displayOff": False,
+                "shouldPresent": True, "isOccluded": False, "displayOff": True,
                 "takeScreenshotSuccess": True, "screenshotExists": True,
                 "screenshotBytes": 240000, "clickSelectedCount": 1,
             },
@@ -185,7 +259,7 @@ def selfcheck():
     cases = [
         ("good reading", made(), True),
         ("fault: still occluded with guard on", made(onArm={"shouldPresent": False, "isOccluded": True}), False),
-        ("fault: displayOff not cleared with guard on", made(onArm={"displayOff": True}), False),
+        ("fault: display power state lost with guard on", made(onArm={"displayOff": False}), False),
         ("fault: suppressedDelta zero", made(onArm={"suppressedDelta": 0}), False),
         ("fault: recovery from pre-existing occlusion failed", made(onArm={"recoveredFromOccluded": False}), False),
         ("fault: screenshot missing with guard on", made(onArm={"screenshotExists": False, "screenshotBytes": 0}), False),
@@ -207,7 +281,8 @@ def selfcheck():
     miss = hook_in_source()
     print("%s source check%s" % ("FAIL" if miss else "ok  ", ": " + miss if miss else ""))
     print("prove_render_guard selfcheck: %d of %d judge cases" % (len(cases) - bad, len(cases)))
-    return 1 if bad or miss else 0
+    live_probe_ok = _selfcheck_red_screenshot()
+    return 1 if bad or miss or not live_probe_ok else 0
 
 
 def judge_evidence(path):
@@ -288,15 +363,14 @@ def _run_live():
         "cell": [cx, cz],
         "baselineClickLabels": base_labels,
     }
-    stamp = int(time.time())
+    stamp = uuid.uuid4().hex
     try:
         # ---- Arm 1: RED control (guard OFF, simulate DisplayOff=true) ----
         W.call("jawa/render_state", action="off")
         st_off = W.call("jawa/render_state", action="simulate_display_off") or {}
         time.sleep(0.5)
-        shot_off_name = "prove_render_guard_off_%d" % stamp
+        shot_off_name = "prove_render_guard_off_" + stamp
         shot_off = W.call("jawa/take_screenshot", fileName=shot_off_name) or {}
-        off_exists, off_bytes = _wait_for_file(shot_off.get("filePath"), timeout_s=2.5)
         off_sel, off_labels = _probe_click(W, cx, cz)
         g_off = st_off.get("guard") or {}
         reading["off"] = {
@@ -308,8 +382,6 @@ def _run_live():
             "displayOff": st_off.get("displayOff"),
             "takeScreenshotSuccess": shot_off.get("success"),
             "takeScreenshotMessage": shot_off.get("message"),
-            "screenshotExists": off_exists,
-            "screenshotBytes": off_bytes,
             "clickSelectedCount": off_sel,
             "clickLabels": off_labels,
         }
@@ -317,13 +389,24 @@ def _run_live():
         # ---- Arm 2: GREEN fix (turn guard ON while occluded -> verify recovery, then simulate DisplayOff again) ----
         st_rec = W.call("jawa/render_state", action="on") or {}
         recovered = (st_rec.get("shouldPresent") is True and st_rec.get("isOccluded") is False
-                     and st_rec.get("displayOff") is False)
+                     and st_rec.get("displayOff") is True)
         sup_before = int((st_rec.get("guard") or {}).get("suppressed") or 0)
         st_on = W.call("jawa/render_state", action="simulate_display_off") or {}
         time.sleep(0.5)
-        shot_on_name = "prove_render_guard_on_%d" % stamp
+        shot_on_name = "prove_render_guard_on_" + stamp
         shot_on = W.call("jawa/take_screenshot", fileName=shot_on_name) or {}
         on_exists, on_bytes = _wait_for_file(shot_on.get("filePath"), timeout_s=6.0)
+        # A refused call need not return filePath. A queued red capture can be written
+        # as soon as presentation resumes, so check its known name after the green write.
+        folder = shot_on.get("folder")
+        if folder and on_exists:
+            off_path = os.path.join(folder, shot_off_name + ".png")
+            try:
+                off_bytes = os.stat(off_path).st_size
+            except FileNotFoundError:
+                reading["off"].update(screenshotExists=False, screenshotBytes=0)
+            else:
+                reading["off"].update(screenshotExists=True, screenshotBytes=off_bytes)
         on_sel, on_labels = _probe_click(W, cx, cz)
         g_on = st_on.get("guard") or {}
         sup_after = int(g_on.get("suppressed") or 0)

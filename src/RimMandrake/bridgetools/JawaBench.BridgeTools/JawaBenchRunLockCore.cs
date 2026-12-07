@@ -81,6 +81,7 @@ namespace JawaBench.BridgeTools
         {
             if (tool == null) return false;
             if (OwnCheck.Contains(tool) || Reads.Contains(tool)) return true;
+            if (tool == "jawa/render_state" && action == null) action = "read";
             string[] acts;
             if (ReadActions.TryGetValue(tool, out acts)) return Array.IndexOf(acts, (action ?? "").Trim().ToLowerInvariant()) >= 0;
             return declaredRead && tool != NeverARead;

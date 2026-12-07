@@ -17,14 +17,15 @@
 // FIX:
 //   Prefix Waylith.Windowing.Backends.Win32.Win32Window.UpdateOcclusion() via reflection (zero
 //   compile-time Waylith reference; clean no-op on 1.6 or non-Win32). When On is true and
-//   `_platform.DisplayOff` is true, clear DisplayOff to false before UpdateOcclusion() evaluates
+//   `_platform.DisplayOff` is true, mask DisplayOff while UpdateOcclusion() evaluates
 //   ReportOcclusion(IsIconic || SessionLocked || DisplayOff || IsCloakedByShell).
+//   The finalizer restores the real display state so turning the guard off can reapply occlusion.
 //   Minimized windows (IsIconic -> 0x0 swapchain), session locks, and shell cloaks stay occluded.
 //   On Install(), trigger UpdateOcclusion() on the live window so a process launched while the
-//   monitor is already powered off clears its initial DisplayOff occlusion immediately.
+//   monitor is already powered off lifts its initial DisplayOff occlusion immediately.
 //
 // THREAD AFFINITY: Install() runs at bridge registration on the main thread; OcclusionPrefix runs
-// on the window/main thread and touches only Interlocked counters and `_platform.DisplayOff`.
+// on the window/main thread with its finalizer, and touches only Interlocked counters and `_platform.DisplayOff`.
 // All tool calls run inside ctx.MainThread.InvokeAsync.
 
 using System;
@@ -126,10 +127,12 @@ namespace JawaBench.BridgeTools
                     new Harmony("mandrake.jawabench.renderguard").Patch(
                         _updateOcclusionMethod,
                         prefix: new HarmonyMethod(typeof(JawaBenchRenderGuard).GetMethod(
-                            nameof(OcclusionPrefix), BindingFlags.Static | BindingFlags.NonPublic)));
+                            nameof(OcclusionPrefix), BindingFlags.Static | BindingFlags.NonPublic)),
+                        finalizer: new HarmonyMethod(typeof(JawaBenchRenderGuard).GetMethod(
+                            nameof(OcclusionFinalizer), BindingFlags.Static | BindingFlags.NonPublic)));
                     Installed = true;
                     // If the game launched while the monitor was already powered off, RegisterPowerSettingNotification
-                    // already delivered DisplayOff=true before bridge registration. Re-evaluate now so our prefix clears it.
+                    // already delivered DisplayOff=true before bridge registration. Re-evaluate now with the guard in place.
                     RefreshOcclusion(out _);
                 }
                 catch (Exception e)
@@ -185,8 +188,9 @@ namespace JawaBench.BridgeTools
             }
         }
 
-        private static void OcclusionPrefix(object __instance)
+        private static void OcclusionPrefix(object __instance, out object __state)
         {
+            __state = null;
             try
             {
                 if (!On || __instance == null || _platformField == null || _displayOffGet == null) return;
@@ -194,8 +198,8 @@ namespace JawaBench.BridgeTools
                 if (plat == null) return;
                 if ((bool)_displayOffGet.Invoke(plat, null))
                 {
-                    if (_displayOffSet != null) _displayOffSet.Invoke(plat, new object[] { false });
-                    else _displayOffField?.SetValue(plat, false);
+                    __state = plat;
+                    WriteDisplayOff(plat, false);
                     Interlocked.Increment(ref Suppressed);
                 }
             }
@@ -203,6 +207,19 @@ namespace JawaBench.BridgeTools
             {
                 Interlocked.Increment(ref Faults);
             }
+        }
+
+        private static void OcclusionFinalizer(object __state)
+        {
+            if (__state == null) return;
+            try { WriteDisplayOff(__state, true); }
+            catch { Interlocked.Increment(ref Faults); }
+        }
+
+        private static void WriteDisplayOff(object platform, bool value)
+        {
+            if (_displayOffSet != null) _displayOffSet.Invoke(platform, new object[] { value });
+            else _displayOffField.SetValue(platform, value);
         }
 
         private static void LiveObjects(out object app, out object win, out object plat)
@@ -252,9 +269,9 @@ namespace JawaBench.BridgeTools
                     error = "no live Waylith Win32Window/Win32Platform";
                     return false;
                 }
-                if (_displayOffSet != null) _displayOffSet.Invoke(plat, new object[] { value });
-                else if (_displayOffField != null) _displayOffField.SetValue(plat, value);
-                else { error = "Win32Platform.DisplayOff setter not found"; return false; }
+                if (_displayOffSet == null && _displayOffField == null)
+                { error = "Win32Platform.DisplayOff setter not found"; return false; }
+                WriteDisplayOff(plat, value);
 
                 _updateOcclusionMethod.Invoke(win, null);
                 return true;
@@ -338,15 +355,11 @@ namespace JawaBench.BridgeTools
 
                 JawaBenchRenderGuard.Install();
 
-                if (act == "on")
+                if (act == "on" || act == "off")
                 {
-                    JawaBenchRenderGuard.On = true;
+                    JawaBenchRenderGuard.On = act == "on";
                     if (JawaBenchRenderGuard.Installed)
                         JawaBenchRenderGuard.RefreshOcclusion(out _);
-                }
-                else if (act == "off")
-                {
-                    JawaBenchRenderGuard.On = false;
                 }
                 else if (act == "simulate_display_off")
                 {
