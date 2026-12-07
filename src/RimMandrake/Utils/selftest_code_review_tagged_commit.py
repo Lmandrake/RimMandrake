@@ -263,6 +263,23 @@ def t_env_tag_marks_and_commits():
     eq([rec["path"] for rec in committed], ["env_a.py"], "env-tag commit picked only env_a.py")
     lint_rev(repo, sha, base)
 
+    # Exercise the other write verbs after the mark-clean-only commit.
+    flag_shard = os.path.join(repo, "infrastructure/state/code_review/flags/BENCH.jsonl")
+    target = os.path.join(repo, "env_a.py")
+    for verb, reason_opt, record_shard in (
+        ("reopen", "--reason", shard),
+        ("flag", "--why", flag_shard),
+        ("unflag", "--why", flag_shard),
+    ):
+        offset = os.path.getsize(record_shard) if os.path.exists(record_shard) else 0
+        r = crs(repo, verb, target, reason_opt, "env tag test", env_extra={"CODE_REVIEW_TAG": "from-env"})
+        eq(r.returncode, 0, "%s with CODE_REVIEW_TAG: %s%s" % (verb, r.stdout, r.stderr))
+        with open(record_shard, "rb") as f:
+            f.seek(offset)
+            appended = [json.loads(line) for line in f]
+        eq([(rec["path"], rec.get("tag")) for rec in appended], [("env_a.py", "from-env")],
+           "%s stamped the env tag on its new record" % verb)
+
 
 def t_flags_and_reopen_commit_by_tag():
     repo, base = make_repo("flags_reopen", ("base.py", "clean_a.py", "flag_a.py", "flag_b.py", "clean_b.py"))
@@ -306,15 +323,25 @@ def t_refuses_missing_empty_or_torn_commit():
     repo, base = make_repo("refusals", ("base.py", "x.py"))
     # Blank --tag on write verbs refused without writing
     shard = os.path.join(repo, "infrastructure/state/code_review/BENCH.jsonl")
-    before = open(shard, "rb").read()
+    flag_shard = os.path.join(repo, "infrastructure/state/code_review/flags/BENCH.jsonl")
+    seed = crs(repo, "flag", os.path.join(repo, "base.py"), "--why", "seed for blank unflag")
+    eq(seed.returncode, 0, "seed flag: %s%s" % (seed.stdout, seed.stderr))
+    with open(shard, "rb") as f:
+        before = f.read()
+    with open(flag_shard, "rb") as f:
+        flags_before = f.read()
     for cmd in (
         ("mark-clean", os.path.join(repo, "x.py"), "--tag", "   "),
         ("reopen", os.path.join(repo, "base.py"), "--reason", "r", "--tag", ""),
         ("flag", os.path.join(repo, "x.py"), "--why", "w", "--tag", "  "),
+        ("unflag", os.path.join(repo, "base.py"), "--why", "w", "--tag", "  "),
     ):
         r = crs(repo, *cmd)
         eq(r.returncode, 2, "blank --tag refused on %s: %s%s" % (cmd[0], r.stdout, r.stderr))
-    eq(open(shard, "rb").read(), before, "blank --tag wrote nothing")
+        with open(shard, "rb") as f:
+            eq(f.read(), before, "blank --tag on %s left the review shard unchanged" % cmd[0])
+        with open(flag_shard, "rb") as f:
+            eq(f.read(), flags_before, "blank --tag on %s left the flag shard unchanged" % cmd[0])
 
     # Missing tag on commit -> exit 2, no commit
     r = crs(repo, "commit", "-m", "no tag")
