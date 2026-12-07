@@ -81,12 +81,16 @@ def t_each_close_refusal_names_its_repair():
         assert all(rc != 0 for rc, _ in readings), readings
         records = fixture.records()
         assert len(records) == len(causes), records
-        for record, (_, said), (_, _, _, repair) in zip(records, readings, list_effect.CLOSE_CAUSES):
+        for record, (_, said), (cause, _, _, repair) in zip(records, readings, list_effect.CLOSE_CAUSES):
             assert record["writer"] == "rimflow_close", record
             assert record["ticket"] == ITEM, record
             assert record["outcome"] == "refused" and record["reason"] == "close-refused", record
             assert record["evidence"] == said.strip(), record
-            assert repair.format(item=ITEM) in record["next_act"], record
+            expected = repair.format(item=ITEM)
+            if cause == "an operational item needs its live line":
+                expected = f"rimflow close {ITEM} --no-code '<evidence>' --live invalid-fixture-line"
+                assert expected in said, said
+            assert expected in record["next_act"], record
             assert record["route_row"] == "close-refused-first", record
         assert len(fixture.inbox()) == len(causes)
         assert not fixture.conductor_log.exists()

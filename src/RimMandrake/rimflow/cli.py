@@ -3106,17 +3106,20 @@ def _live_gate(verb, args, it, sha):
     if not line and sha:
         line = _infer_live([(path, sha) for path in touched])
     sha_flag = "--sha %s" % shlex.quote(sha) if sha else "--no-code '<evidence>'"
+    retry = "rimflow %s %s %s --live %s" % (verb, args.id, sha_flag, shlex.quote(line) if line else "<line>")
     if not line:
+        args.close_retry = "Say what must stay alive, then retry with `%s`." % retry
         die("%s: %s needs a live line: %s.\n\nSay what must stay alive, and rimflow checks it now:\n"
             "    --live \"unit=rm-foo.timer reading=<path> max_age=6h\"\n    --live \"hook=block_foo.py\"\n"
-            "    --live \"once: <why this is a real one-off>\"\nThis run can retry with `rimflow %s %s %s --live <line>`."
+            "    --live \"once: <why this is a real one-off>\"\nThis run can retry with `%s`."
             "\nNothing changed: the item is as it was."
             % (verb, args.id, ("%s touches %s" % (sha, touched[0])) if touched else "it is an Operations alarm",
-               verb, args.id, sha_flag))
+               retry))
     why = live_line.check_where_run(line, not_before=_sha_time(sha) if sha else 0)
     if why:
-        die("%s: %s: the live line does not hold: %s\nWhen it holds, this run retries with `rimflow %s %s %s --live %s`."
-            "\nNothing changed." % (verb, args.id, why, verb, args.id, sha_flag, shlex.quote(line)))
+        args.close_retry = "When it holds, retry with `%s`." % retry
+        die("%s: %s: the live line does not hold: %s\nWhen it holds, this run retries with `%s`."
+            "\nNothing changed." % (verb, args.id, why, retry))
     if paths is not None and not line.startswith("once:") \
             and all(p.startswith("infrastructure/state/ledger/") for p in paths):
         die("%s: %s changes only the ledger, so it cannot be what keeps %r alive. Name the commit that did the "
@@ -3527,7 +3530,7 @@ def cmd_close(args, seat):
     except SystemExit:
         if _LAST_DIE:
             said = _LAST_DIE[-1]
-            _close_refused(args.id, _replay_now().items.get(args.id), said)
+            _close_refused(args.id, _replay_now().items.get(args.id), said, repair=getattr(args, "close_retry", None))
         raise
 
 
