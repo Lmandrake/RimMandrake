@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "25632d190bf990c198ed9db229a1994ced9be850f863bbef7819d5939a363ccb",
+  "body_sha256": "f05980f2199388034f129bd235576c1f658e19005c7f5a93e6973063ddadf436",
   "reducer": 1,
   "shards": {
    "BACKFILL": 905362,
@@ -53,6 +53,7 @@
    "HOLDER.run-1795915597": 1023,
    "HOLDER.run-1795916658": 11214,
    "HOLDER.run-1795954221": 3372,
+   "HOLDER.run-1796630038": 1278,
    "JUDGE.judge-1794833810": 53964,
    "JUDGE.judge-1794849236": 35843,
    "JUDGE.judge-1795134433": 11686,
@@ -1455,11 +1456,11 @@
    }
   },
   "checkpoint": {
-   "by": "HOLDER.run-1795954221",
-   "done": "visit 14 fix reviews: 1d19197cd4, cffdcdf2a8, 0d9afb2923 sound; 049e36e37c fixed at fa179cafc1 (Window read a stale sluice Rotation); two rows carry their mod_fix (c4bb568a81); exit lines name every reason (f5735eb259); moved to in_game visit 15",
-   "next": "In visit 15, run again the 35 checks the walk-build match names on fa179cafc1, restage the walk save, and have one fresh reader validate fa179cafc1",
-   "ruled_out": "the exit never waited only on two review lines: sc_sluice and WATER_ONE_SURFACE_LIVE stood all along, hidden by the why[:3] cut",
-   "ts": "2026-11-29T15:03:52Z"
+   "by": "HOLDER.run-1796630038",
+   "done": "visit 1 flowworks_list pass on ArchBig (FlowWorks 2ad111233c, game 1.7.5028): 14 PASS, 7 FAIL, 13 UNMEASURED harness, 2 apparatus; landed 9dc1016d42; bridge held, no scene staged",
+   "next": "Class the non-PASS rows, repair the 0.2.0 scene harness faults as one batch, then diagnose the 7 FAILs (visit_1/SUMMARY.md Progress)",
+   "ruled_out": "canal film UNMEASURED is not the mod: ProofSheetLedger was called with no argument",
+   "ts": "2026-12-07T08:37:03Z"
   },
   "decisions": {
    "finding:CANAL_FRONT_FIX_WRONG_END_WETS_FIRST": {
@@ -1911,7 +1912,7 @@
     "ts": "2026-11-16T07:16:23Z"
    }
   },
-  "events": 2155,
+  "events": 2158,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -8157,7 +8158,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-07T07:55:45Z",
+   "last": "2026-12-07T08:37:03Z",
    "lease": "run-1796630038",
    "released": false,
    "token": 73
@@ -8290,6 +8291,7 @@
    "HOLDER.run-1795915597",
    "HOLDER.run-1795916658",
    "HOLDER.run-1795954221",
+   "HOLDER.run-1796630038",
    "JUDGE.judge-1794833810",
    "JUDGE.judge-1794849236",
    "JUDGE.judge-1795134433",
