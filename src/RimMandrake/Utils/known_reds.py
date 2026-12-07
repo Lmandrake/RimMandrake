@@ -34,7 +34,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 DAY = 86400.0
 MAX_NIGHT_AGE_H = 30        # the timer fires every 24 h: past this the newest night is not last night
+MAX_WEEKLY_AGE_H = 192      # weekly timer fires every 7 d (168 h): 8 d keeps reds live until next Sunday + 24 h margin
 SECTION = re.compile(r"^=== (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ) nightly\s*$")
+WEEKLY_SECTION = re.compile(r"^=== (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ) weekly remainder\s*$")
 SUMMARY = re.compile(r"^(FAIL|CRASH) \((\d+)/(\d+)\)[^:]*: (.*)$")
 
 
@@ -48,6 +50,10 @@ def list_path():
 
 def log_path():
     return data_clone() / "Transient" / "selftests_nightly.log"
+
+
+def weekly_log_path():
+    return data_clone() / "Transient" / "selftests_weekly.log"
 
 
 def policy():
@@ -70,16 +76,16 @@ def summary_tests(body):
     return [t.strip() for t in re.sub(r"\[[^\]]*\]", "", body).split(",") if t.strip()]
 
 
-def nights(text):
-    """The log -> complete nights, oldest first: {at, t, reds, total}. A section with no RESULT line (a sweep in progress
-    or one that died) or a summary whose names do not match its own count is not a night anybody can read."""
+def _passes(text, section_re):
+    """A sweep log -> complete passes, oldest first: {at, t, reds, total}. A section with no RESULT line (a sweep in
+    progress or one that died) or a summary whose names do not match its own count is not a pass anybody can read."""
     out, cur = [], None
 
     def close():
         if cur and cur["result"] and not cur["torn"]:
             out.append({k: cur[k] for k in ("at", "t", "reds", "total")})
     for ln in text.splitlines():
-        m = SECTION.match(ln)
+        m = section_re.match(ln)
         if m:
             close()
             cur = {"at": m.group(1), "t": epoch(m.group(1)), "reds": set(), "total": None, "result": False, "torn": False}
@@ -94,6 +100,16 @@ def nights(text):
                 cur["result"] = True
     close()
     return out
+
+
+def nights(text):
+    """The nightly log -> complete nights, oldest first: {at, t, reds, total}."""
+    return _passes(text, SECTION)
+
+
+def weekly_passes(text):
+    """The weekly remainder log -> complete passes, oldest first: {at, t, reds, total}."""
+    return _passes(text, WEEKLY_SECTION)
 
 
 def streak(ns, test):
@@ -136,13 +152,15 @@ def deleted_tests(tests, root=None):
     return {t for t in tests if not (root / t).exists()}
 
 
-def judge(entries, ns, open_ids, now, problems=(), gone=()):
+def judge(entries, ns, open_ids, now, problems=(), gone=(), extra_reds=()):
     """Pure. -> {night, reds, listed, unlisted, expired, itemless, cured, deleted, news, said}. news is what alarms: every
     red the list does not cover, then every entry past its age, each with its reason. An entry with no open item covers
-    nothing. gone: the night's reds whose test file is deleted since; they are no red at all (deleted lists them)."""
+    nothing. gone: reds whose test file is deleted since; they are no red at all (deleted lists them). extra_reds: active
+    reds from another pass (such as a fresh weekly remainder)."""
     last = ns[-1]
-    gone = set(gone) & set(last["reds"])
-    reds = set(last["reds"]) - gone
+    raw_reds = set(last["reds"]) | set(extra_reds)
+    gone = set(gone) & raw_reds
+    reds = raw_reds - gone
     by = {e["test"]: e for e in entries}
     itemless = sorted(e["test"] for e in entries if e["item"] not in open_ids)
     expired = sorted(e["test"] for e in entries if epoch(e["expires"]) <= now)
@@ -180,6 +198,30 @@ GENERIC_MIN = 16           # a normalised line shorter than this ("AssertionErro
 
 def last_path():
     return data_clone() / "Transient" / "selftests_nightly.last"
+
+
+def weekly_last_path():
+    return data_clone() / "Transient" / "selftests_weekly.last"
+
+
+def latest_details():
+    """-> {test path: (status, [detail lines])} merged across nightly and weekly .last files (newer mtime wins per test),
+    or None when neither can be read."""
+    files = []
+    for p in (last_path(), weekly_last_path()):
+        try:
+            st = p.stat()
+            text = p.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        files.append((st.st_mtime, details(text)))
+    if not files:
+        return None
+    files.sort(key=lambda pair: pair[0])
+    out = {}
+    for _, det in files:
+        out.update(det)
+    return out
 
 
 def details(text):
@@ -256,30 +298,49 @@ def groups(tests, det):
     return sorted(by.values(), key=lambda g: (-len(g["tests"]), g["key"]))
 
 
-def deadlines(ns, tests, hours):
-    """-> {test: (first red night of its current streak, due epoch)}."""
+def deadlines(ns, tests, hours, extra_passes=None):
+    """-> {test: (first red pass of its current streak, due epoch)}. With extra_passes (e.g. fresh weekly passes), a test
+    red in both takes the earlier streak start and a test red only in extra_passes takes its streak start there."""
     out = {}
     for t in tests:
+        starts = []
         n = streak(ns, t)
         if n:
-            start = ns[-n]
-            out[t] = (start["at"], start["t"] + hours * 3600)
-        else:
-            out[t] = (ns[-1]["at"], ns[-1]["t"] + hours * 3600)
+            starts.append(ns[-n])
+        if extra_passes:
+            en = streak(extra_passes, t)
+            if en:
+                starts.append(extra_passes[-en])
+        start = min(starts, key=lambda p: p["t"]) if starts else ns[-1]
+        out[t] = (start["at"], start["t"] + hours * 3600)
     return out
 
 
-def cop(v, ns, det, now, hours):
-    """Pure. The build cop's verdict on a judged night: {groups: [{key, sig, tests, due, said}], overdue: [...],
-    overdue_said}. det None (the night's detail unreadable) groups every red alone; ops_watch then files no group at all
-    and waits for a readable night, so a guess never files an item."""
+def cop(v, ns, det, now, hours, extra_passes=None):
+    """Pure. The build cop's verdict on a judged night (plus optional fresh weekly passes): {groups: [{key, sig, tests,
+    due, said}], overdue: [...], overdue_said}. det None (the output unreadable) groups every red alone; ops_watch then
+    files no group at all and waits for a readable pass, so a guess never files an item."""
     reds = uncovered(v)
-    dl = deadlines(ns, reds, hours)
+    dl = deadlines(ns, reds, hours, extra_passes=extra_passes)
     gs = groups(reds, det or {})
+    last_n = ns[-1]
+    last_e = extra_passes[-1] if extra_passes else None
     for g in gs:
         due = min(dl[t][1] for t in g["tests"])
         g["first_red"] = min(dl[t][0] for t in g["tests"])
         g["due"] = stamp(due)
+        if last_e is not None:
+            in_n = [t for t in g["tests"] if t in last_n["reds"]]
+            in_e = [t for t in g["tests"] if t in last_e["reds"]]
+            if in_e and not in_n:
+                g["seen_at"] = last_e["at"]
+                g["source"] = "weekly"
+            elif in_e and in_n:
+                g["seen_at"] = last_e["at"] if last_e["t"] > last_n["t"] else last_n["at"]
+                g["source"] = "nightly"
+            else:
+                g["seen_at"] = last_n["at"]
+                g["source"] = "nightly"
         g["said"] = "%d red since %s, due %s: %s (%s)" % (len(g["tests"]), g["first_red"][:10], g["due"][:16], g["sig"],
                                                         ", ".join(Path(t).name for t in g["tests"][:4])
                                                         + (" +%d" % (len(g["tests"]) - 4) if len(g["tests"]) > 4 else ""))
@@ -289,10 +350,10 @@ def cop(v, ns, det, now, hours):
     return {"groups": gs, "overdue": over, "overdue_said": said}
 
 
-def read_details(night):
-    """The full output of `night`, or None: it is that night's only if it is whole (holds its RESULT line) and was
-    written after the night began (a sweep in progress has rewritten it)."""
-    p = last_path()
+def read_details(night, path=None):
+    """The full output of `night`, or None: it is that pass's only if it is whole (holds its RESULT line) and was
+    written after the pass began (a sweep in progress has rewritten it)."""
+    p = Path(path) if path is not None else last_path()
     try:
         if p.stat().st_mtime < night["t"]:
             return None
@@ -300,6 +361,19 @@ def read_details(night):
     except OSError:
         return None
     return details(text) if re.search(r"^RESULT:", text, re.M) else None
+
+
+def read_weekly(now):
+    """Complete weekly remainder passes when the newest is at most MAX_WEEKLY_AGE_H old; else ([], why)."""
+    wp = weekly_log_path()
+    if not wp.exists():
+        return [], None
+    ws = weekly_passes(wp.read_text(encoding="utf-8", errors="replace"))
+    if not ws:
+        return [], "%s holds no complete weekly pass" % wp
+    if now - ws[-1]["t"] > MAX_WEEKLY_AGE_H * 3600:
+        return [], "the newest complete weekly pass is %s, over %d h old" % (ws[-1]["at"], MAX_WEEKLY_AGE_H)
+    return ws, None
 
 
 def red_deadline_h():
@@ -315,8 +389,9 @@ def new_items_per_pass():
 
 
 def measure(open_ids, now, with_cop=False):
-    """The verdict of the live inputs, or raises / returns {"why": ...} when they cannot be read. with_cop adds the
-    build cop's verdict under "cop" (cop.detail_read False: the night's detail is unreadable, its groups are a guess)."""
+    """The verdict of the live inputs (nightly plus any fresh weekly remainder pass within MAX_WEEKLY_AGE_H), or raises
+    / returns {"why": ...} when the nightly inputs cannot be read. with_cop adds the build cop's verdict under "cop"
+    (cop.detail_read False: a required .last detail file is unreadable, its groups are a guess)."""
     p = log_path()
     if not p.exists():
         return {"why": "%s not found" % p}
@@ -328,11 +403,40 @@ def measure(open_ids, now, with_cop=False):
     if open_ids is None:
         return {"why": "the ledger was not readable, so which items are open is unknown"}
     entries, bad = read_list()
-    v = judge(entries, ns, open_ids, now, bad, gone=deleted_tests(ns[-1]["reds"]))
+    ndet = read_details(ns[-1])
+    ws, weekly_why = read_weekly(now)
+    weekly_reds = set()
+    if ws:
+        w = ws[-1]
+        superseded = ({t for t in w["reds"] if (ndet.get(t) or (None,))[0] == "PASS"}
+                      if (ns[-1]["t"] > w["t"] and ndet is not None) else set())
+        weekly_reds = set(w["reds"]) - superseded
+    all_raw = set(ns[-1]["reds"]) | weekly_reds
+    v = judge(entries, ns, open_ids, now, bad, gone=deleted_tests(all_raw), extra_reds=weekly_reds)
+    if ws:
+        v["weekly"] = ws[-1]["at"]
+    elif weekly_why:
+        v["weekly_why"] = weekly_why
     if with_cop:
-        det = read_details(ns[-1])
-        c = cop(v, ns, det, now, red_deadline_h())
-        c["detail_read"] = det is not None
+        active_unparked = set(uncovered(v))
+        need_weekly_det = bool(ws and (active_unparked & weekly_reds) - set(ns[-1]["reds"]))
+        wdet = read_details(ws[-1], weekly_last_path()) if (ws and (active_unparked & weekly_reds)) else None
+        det_ok = ndet is not None and (not need_weekly_det or wdet is not None)
+        merged_det = None
+        if det_ok:
+            merged_det = dict(ndet)
+            if wdet is not None:
+                w = ws[-1]
+                if w["t"] > ns[-1]["t"]:
+                    for t in weekly_reds:
+                        if t in wdet:
+                            merged_det[t] = wdet[t]
+                else:
+                    for t in weekly_reds:
+                        if t not in merged_det and t in wdet:
+                            merged_det[t] = wdet[t]
+        c = cop(v, ns, merged_det, now, red_deadline_h(), extra_passes=ws if ws else None)
+        c["detail_read"] = det_ok
         v["cop"] = c
     return v
 

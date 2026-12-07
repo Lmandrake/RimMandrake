@@ -309,6 +309,12 @@ check("7 with a finished mod the sweep runs run_selftests --nightly IN the clean
       rc == 0 and seen.get("cwd") == CL and seen["argv"][1:] == [os.path.join(CL, "src", "RimMandrake", "Utils",
                                                                                "run_selftests.py"), "--nightly"]
       and seen["env"]["PATH"].split(os.pathsep)[0] == os.path.expanduser("~/.local/bin"), seen)
+seen_rem = {}
+rc_rem = NS.run(A, clone=CL, origin=O, out=buf, remainder=True,
+                runner=lambda argv, **kw: (seen_rem.update(argv=argv, **kw), subprocess.CompletedProcess(argv, 0))[1])
+check("7 remainder=True runs run_selftests --nightly --remainder IN the clean clone even when tests_for is empty",
+      rc_rem == 0 and seen_rem.get("cwd") == CL and seen_rem["argv"][1:] == [
+          os.path.join(CL, "src", "RimMandrake", "Utils", "run_selftests.py"), "--nightly", "--remainder"], seen_rem)
 
 print("RESULT: %s (%d fail)" % ("GREEN" if not FAILS else "RED", len(FAILS)))
 sys.exit(1 if FAILS else 0)

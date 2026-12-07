@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_weekly_reds.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/Utils/known_reds.py",
+    "src/RimMandrake/Utils/ops_watch.py",
+    "src/RimMandrake/Utils/nightly_scope.py",
+    "src/RimMandrake/rimflow/red_dispatch.py",
+    "src/RimMandrake/Utils/systemd/rm-selftests-weekly.service"
+  ],
+  "_why": "weekly remainder reds route to build cop, clean clone, and exit 0 (RIMMANDRAKE_ROUTE_WEEKLY_REMAINDER_REDS_TO_BUILD_COP)"
+}

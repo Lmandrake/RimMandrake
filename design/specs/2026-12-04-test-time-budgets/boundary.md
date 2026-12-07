@@ -10,7 +10,10 @@ Code: `src/RimMandrake/Utils/test_budget.py` (the record, the fit, the setting),
 (the last-verified pointer and the runner clone), `src/RimMandrake/Utils/pointer_pull.py` (another machine's copy of the
 pointer), `src/RimMandrake/Utils/tip_check.py` (the tip check), the budget parts
 of `src/RimMandrake/Utils/publish.py` (`door_checks`, `_run_tree_checks`, `_take_lane`), `src/RimMandrake/Utils/treecheck_slots.py`
-(`Gate.take` deadline), `src/RimMandrake/Utils/run_selftests.py` (the nightly), `src/RimMandrake/Utils/seat_sync.py` (the
+(`Gate.take` deadline), `src/RimMandrake/Utils/run_selftests.py` (the nightly), `src/RimMandrake/Utils/nightly_scope.py`
+(`run --remainder`), `src/RimMandrake/Utils/known_reds.py` (the weekly remainder route), the weekly parts of
+`src/RimMandrake/Utils/ops_watch.py` (`nightly_news`, `red_groups`, `RerunGate`), `src/RimMandrake/rimflow/red_dispatch.py`
+(`night_details`), `src/RimMandrake/Utils/seat_sync.py` (the
 runner clone's sync), and the units `rm-tip-check.{service,timer}`, `rm-selftests-weekly.{service,timer}` and, on SteveDesktop,
 `stevedesktop/rm-verified-pointer.{service,timer}`.
 Tests: `src/RimMandrake/Utils/selftest_test_budgets.py`.
@@ -177,9 +180,25 @@ A check holds a place inside a budget by its record: real catches per second of 
   is written to `<RM_ROOT>/test-budgets/nightly_left_out.json`. Before this, the fit on six workers kept all 448 door
   checks and 378 mod tests on 2026-12-06 while the check line ran one at a time; 295 mod tests never started, and the
   unit ran 3,660 s.
-- **left_out_goes_to_the_weekly_pass.** The weekly remainder pass (`run_selftests.py --nightly --remainder`, unit
-  `rm-selftests-weekly`, Sunday 05:00) runs only the latest left-out list. No check is retired by this page: a
-  retirement is a decision on one check, with its evidence.
+- **left_out_goes_to_the_weekly_pass.** The weekly remainder pass (`nightly_scope.py run --remainder` ->
+  `run_selftests.py --nightly --remainder`, unit `rm-selftests-weekly`, Sunday 05:00) runs only the latest left-out list
+  on the same clean origin/main clone the nightly uses (`/home/mandrake/rm/nightly`), with no budget, logging to BENCH's
+  `Transient/selftests_weekly.{log,last}`. The unit logs the runner's exit code and exits 0 like `rm-selftests-nightly`,
+  so a red test pass is test news routed to the build cop, not a failed systemd unit. No check is retired by this page:
+  a retirement is a decision on one check, with its evidence.
+- **weekly_reds_route_to_build_cop.** `known_reds.measure` reads complete weekly remainder passes from
+  `Transient/selftests_weekly.log` (section header `=== <UTC> weekly remainder`) whenever the newest complete pass is at
+  most `MAX_WEEKLY_AGE_H` old. An absent or stale weekly log contributes no reds and never blinds the nightly. A weekly
+  red whose test file was deleted from the clone, or whose test passed in a newer nightly (`selftests_nightly.last`), is
+  cured and owes no group. Remaining unparked weekly reds merge into the build cop (`testing.red_<x>`, item, and
+  `selftest.red_fix_deadline_h` deadline from the first red pass of their streak) using error lines from
+  `Transient/selftests_weekly.last`; if an unparked weekly-only red's `.last` is unread (missing, older than the pass,
+  or lacking `RESULT:`), `detail_read` is `False` so alarms hold. Each weekly group carries its pass timestamp as
+  `seen_at` (`night` on its ops_watch point), so `stale_for_close` compares against the weekly pass rather than a later
+  nightly, and `RerunGate` preserves weekly `green`/`gone` proofs across the week's nightly transitions (invalidating on
+  the next weekly pass) and excludes proven-green tests from `testing.nightly_reds_overdue`. `red_dispatch.night_details`
+  merges `Transient/selftests_weekly.last` behind `Transient/selftests_nightly.last` (newer mtime wins per test), so
+  fixer briefs for weekly reds carry their failure lines.
 - **maturation_page_shows_door_time.** The page `maturation_now.py` writes (MATURATION_NOW.md and .html) carries one line,
   `test_budget.door_time_line`: the count, median, 90th percentile (nearest rank) and worst `total_s` of the publishes whose
   `budget` starts `on` in the door's timing record (`door_log_path`), with `DOOR_BUDGET_S` beside them, and the `seconds` of
@@ -212,6 +231,11 @@ A check holds a place inside a budget by its record: real catches per second of 
 - **NIGHTLY_TAIL_S = 120.** A reserve inside the hour. Danger: the nightly passes its hour by its start and its end
   (3,637 s on 2026-12-05 and 3,660 s on 2026-12-06, `rm-selftests-nightly.service`, against 3,600 s). Twice the worst
   measured overrun.
+- **MAX_WEEKLY_AGE_H = 192** (`known_reds.py`, 8 days: 7 days between Sunday `rm-selftests-weekly` runs plus 24 h margin,
+  beside `MAX_NIGHT_AGE_H = 30`). Danger: too short drops weekly reds before the next Sunday pass; unbounded lets a
+  stopped weekly timer hold stale reds forever. Evidence: `rm-selftests-weekly.timer` fires every 168 h (Sun 05:00 PST,
+  169 h across fall-back DST) and its first run took 2,323.8 s on 2026-12-06 with 7 of 295 failing
+  (RIMMANDRAKE_ROUTE_WEEKLY_REMAINDER_REDS_TO_BUILD_COP).
 - **The tip check's tree is one more kept tree** (`rm-treecheck-tip`, about 5.4 GB on Archmagi, as the refresh's tree).
   Danger: disk, under the disk floor (`slot_allocator.ops.disk_brake_free_gb`).
 - **pointer_pull.SSH_S = 60** per read. Danger: a hung ssh (the source asleep, a half-open link) holds the unit, so the

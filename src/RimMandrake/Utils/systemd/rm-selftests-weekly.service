@@ -1,14 +1,18 @@
 # The weekly remainder pass (page design/specs/2026-12-04-test-time-budgets/boundary.md,
 # left_out_goes_to_the_weekly_pass): the door checks and mod tests that the last nightly left out of its hour
-# (<RM_ROOT>/test-budgets/nightly_left_out.json), run once, on the same clean clone the nightly uses, with no budget.
+# (<RM_ROOT>/test-budgets/nightly_left_out.json), run once on the clean clone of origin/main (/home/mandrake/rm/nightly,
+# via nightly_scope.py run --remainder) with no budget; summary lands in BENCH's Transient/, where known_reds and the
+# build cop read it.
 # The owner, 2026-12-04: "there should be a limit to the nightly testing too. No checks that don't earn their keep. So
 # that one should max at 1 hour." What does not fit the hour runs here, not every night.
+# The exit line is run_selftests' own code; the unit itself exits 0 like rm-selftests-nightly, so a red test pass is
+# test news routed to the build cop, not a failed systemd unit.
 # Install:  python3 src/RimMandrake/Utils/ops_clocks.py install rm-selftests-weekly --apply --enable
 [Unit]
-Description=RimMandrake weekly remainder pass of the nightly (run_selftests.py --nightly --remainder)
+Description=RimMandrake weekly remainder pass of the nightly (clean clone; logs in BENCH)
 
 [Service]
 Type=oneshot
 WorkingDirectory=/home/mandrake/rm/bench
 Nice=15
-ExecStart=/bin/sh -c 'mkdir -p Transient && LOG=Transient/selftests_weekly.log; printf "\n=== %%s weekly remainder\n" "$(date -u +%%Y-%%m-%%dT%%H:%%M:%%SZ)" >>"$LOG"; python3 src/RimMandrake/Utils/run_selftests.py --nightly --remainder >Transient/selftests_weekly.last 2>&1; rc=$?; tail -40 Transient/selftests_weekly.last >>"$LOG"; printf "exit %%s\n" "$rc" >>"$LOG"; exit "$rc";'
+ExecStart=/bin/sh -c 'mkdir -p Transient && LOG=Transient/selftests_weekly.log; printf "\n=== %%s weekly remainder\n" "$(date -u +%%Y-%%m-%%dT%%H:%%M:%%SZ)" >>"$LOG"; python3 src/RimMandrake/Utils/nightly_scope.py run --remainder >Transient/selftests_weekly.last 2>&1; rc=$?; tail -40 Transient/selftests_weekly.last >>"$LOG"; printf "exit %%s\n" "$rc" >>"$LOG";'

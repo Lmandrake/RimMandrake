@@ -1226,7 +1226,8 @@ def t_left_out_goes_to_the_weekly_pass():
     ok(plan and plan["door"] == {"d1.py"} and plan["mods"] == {"m1.py"} and plan["deadline"] is None,
        "the weekly pass runs only the left-out list, with no budget: %s" % plan)
     unit = read(os.path.join(HERE, "systemd", "rm-selftests-weekly.service"))
-    ok("--nightly --remainder" in unit, "the weekly unit runs the remainder pass")
+    ok("nightly_scope.py run --remainder" in unit,
+       "the weekly unit runs the remainder pass on the clean clone via nightly_scope.py run --remainder")
 
 
 def t_weekly_service_reports_failure():
@@ -1238,8 +1239,14 @@ def t_weekly_service_reports_failure():
         result = subprocess.run(command, cwd=work, env=dict(os.environ, PATH=work + os.pathsep + os.environ["PATH"]),
                                 capture_output=True, text=True)
         log = read(os.path.join(work, "Transient", "selftests_weekly.log"))
-    ok("exit 1" in log and result.returncode == 1,
-       "the weekly wrapper logs and returns the failed run's status: %s" % result.returncode)
+    ok("exit 1" in log and result.returncode == 0,
+       "the weekly wrapper logs the failed run's status and exits 0 like the nightly: %s" % result.returncode)
+
+
+def t_weekly_reds_route_to_build_cop():
+    result = subprocess.run([sys.executable, os.path.join(HERE, "selftest_weekly_reds.py")],
+                            capture_output=True, text=True, timeout=60, stdin=subprocess.DEVNULL)
+    ok(result.returncode == 0, "selftest_weekly_reds failed:\n%s\n%s" % (result.stdout[-800:], result.stderr[-400:]))
 
 
 def t_record_skips_malformed_tip_line():
@@ -1429,6 +1436,7 @@ def main():
              t_a_runner_read_never_sees_head_bytes_during_sync,
              t_runner_sync_reports_overlay_write_failure, t_nightly_ends_a_running_mod_test_at_the_deadline,
              t_nightly_fits_one_hour, t_left_out_goes_to_the_weekly_pass, t_weekly_service_reports_failure,
+             t_weekly_reds_route_to_build_cop,
              t_record_skips_malformed_tip_line, t_nightly_catch_requires_previous_night_pass, t_record_counts_catches_not_noise,
              t_pointer_pull_copies_the_project_pointer, t_maturation_page_shows_door_time]
     names = set(sys.argv[1:])           # optional: run only the named tests (a mutation pass names one)

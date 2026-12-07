@@ -1589,16 +1589,20 @@ def nightly_news(now, ctx):
     # news is the list's own faults (entries past their age, bad entries): a red no entry parks is a build-cop group
     lnews = [n for n in v["news"] if not n.startswith("red, not listed: ")]
     unparked = known_reds.uncovered(v)
+    # a compose pass (the metronome's sense beat, 15 s) never reruns: it reads the verdicts `rerun-reds` paid for, and
+    # a group not rerun yet reads "later" (held, files nothing), as a pass out of budget does
+    proven_green = set()
+    rg = red_groups(c, v["night"], budget=0 if ctx.get("no_reruns") else None, ctx=ctx, proven_green=proven_green)
+    overdue = [o for o in c["overdue"] if o.split(" ", 1)[0] not in proven_green]
+    overdue_said = "; ".join(overdue[:3]) + (" and %d more" % (len(overdue) - 3) if len(overdue) > 3 else "")
     out = {keys[0]: M(len(lnews), "known-red list entries past their age, and bad entries", night=v["night"],
                       said="; ".join(lnews[:3]), news=lnews[:30], reds=len(v["reds"])),
            keys[1]: M(len(v["listed"]), "nightly reds on the known-red list", night=v["night"], cured=v["cured"][:30]),
            keys[2]: M(len(unparked), "nightly reds no known-red entry parks", night=v["night"], groups=len(c["groups"]),
                       detail_read=c["detail_read"], deleted=v.get("deleted", [])[:30]),
-           keys[3]: M(len(c["overdue"]), "nightly reds red past their fix deadline, owned or not", night=v["night"],
-                      said=c["overdue_said"], news=c["overdue"][:30])}
-    # a compose pass (the metronome's sense beat, 15 s) never reruns: it reads the verdicts `rerun-reds` paid for, and
-    # a group not rerun yet reads "later" (held, files nothing), as a pass out of budget does
-    out.update(red_groups(c, v["night"], budget=0 if ctx.get("no_reruns") else None, ctx=ctx))
+           keys[3]: M(len(overdue), "nightly reds red past their fix deadline, owned or not", night=v["night"],
+                      said=overdue_said, news=overdue[:30])}
+    out.update(rg)
     return out
 
 
@@ -1775,12 +1779,22 @@ class RerunGate:
         self.end = clock() + budget
         self.verify_held = verify_held
         st = read_json(rerun_path()) if rerun_path().exists() else {}
-        self.st = st if isinstance(st, dict) and st.get("night") == night else {"night": night, "groups": {}}
+        if isinstance(st, dict) and st.get("night") == night:
+            self.st = st
+        else:
+            # Weekly remainder reds span the week across nightly transitions: preserve their proofs until their
+            # seen_at advances (next Sunday) or the group clears (pruned in red_groups).
+            kept = {k: v for k, v in _obj(st.get("groups") if isinstance(st, dict) else None).items()
+                    if isinstance(v, dict) and v.get("source") == "weekly"}
+            self.st = {"night": night, "groups": kept}
         self.dirty = False
 
     def verdict(self, g, fix=None):
         hit = self.st["groups"].get(g["key"])
-        if hit and (not fix or hit.get("fix") == fix) and sorted(hit.get("tests", [])) == sorted(g["tests"]):
+        g_seen = g.get("seen_at") or self.night
+        if (hit and (not fix or hit.get("fix") == fix)
+                and sorted(hit.get("tests", [])) == sorted(g["tests"])
+                and (hit.get("seen_at") or self.st.get("night")) == g_seen):
             return hit["verdict"]
         if fix:
             if not self.verify_held:
@@ -1796,11 +1810,24 @@ class RerunGate:
             v, said, sha = self.run(list(g["tests"]), int(left), **kwargs)
         except Exception as e:  # noqa: BLE001  a broken rerun files the group as before
             v, said, sha = "unmeasured", "%s: %s" % (type(e).__name__, str(e)), None
-        self.st["groups"][g["key"]] = {"verdict": v, "said": said, "sha": sha, "tests": list(g["tests"]),
-                                       "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **kwargs}
+        rec = {"verdict": v, "said": said, "sha": sha, "tests": list(g["tests"]),
+               "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **kwargs}
+        if g.get("seen_at"):
+            rec["seen_at"] = g["seen_at"]
+        if g.get("source"):
+            rec["source"] = g["source"]
+        self.st["groups"][g["key"]] = rec
         self.dirty = True
         self.save()     # each verdict as it lands: a pass killed at its deadline keeps the reruns it paid for
         return v
+
+    def prune_weekly(self, live_keys):
+        """Drop preserved weekly rerun entries whose group is no longer active."""
+        drop = [k for k, e in self.st["groups"].items()
+                if isinstance(e, dict) and e.get("source") == "weekly" and k not in live_keys]
+        for k in drop:
+            self.st["groups"].pop(k, None)
+            self.dirty = True
 
     def green(self):
         """Groups that filed nothing because origin/main has no red to fix: green on the rerun, or every test gone."""
@@ -1823,7 +1850,7 @@ def rerun_budget_s():
 RERUN_REDS = rerun_at_main
 
 
-def red_groups(c, night, state=None, rerun="default", budget=None, ctx=None):
+def red_groups(c, night, state=None, rerun="default", budget=None, ctx=None, proven_green=None):
     """BUILD COP (known_reds.py): one testing.red_<id> reading per root-cause group of the night's unparked reds, for
     the wildcard alarm NIGHTLY_COP_FIX (one raised item per group). An absent key holds its alarm, so a group gone from
     a READ night reads 0 and clears; an unread night (the sweep is rewriting its output) emits no group and holds all.
@@ -1850,17 +1877,26 @@ def red_groups(c, night, state=None, rerun="default", budget=None, ctx=None):
         if g["key"] not in held:
             if fresh >= cap:
                 continue
-            if gate is not None and gate.verdict(g) in ("green", "gone", "later"):
-                continue
+            if gate is not None:
+                gv = gate.verdict(g)
+                if gv in ("green", "gone"):
+                    if proven_green is not None:
+                        proven_green.update(g["tests"])
+                    continue
+                if gv == "later":
+                    continue
             fresh += 1
-        out[g["key"]] = M(len(g["tests"]), "nightly reds with one first error line, no entry parking them", night=night,
+        g_night = g.get("seen_at") or night
+        extra = {"source": g["source"]} if g.get("source") else {}
+        out[g["key"]] = M(len(g["tests"]), "nightly reds with one first error line, no entry parking them", night=g_night,
                           subject=red_subject(g["tests"]), said=g["said"], news=["%s (due %s)" % (t, g["due"]) for t in g["tests"][:30]], due=g["due"],
                           titled={"%s (due %s)" % (t, g["due"]): Path(t).name for t in g["tests"][:30]},
-                          tests=list(g["tests"]))
+                          tests=list(g["tests"]), **extra)
     live = {g["key"] for g in c["groups"]}
     for k in sorted(held.keys() - live):
         out[k] = M(0, "nightly reds with one first error line, no entry parking them", night=night, said="green or parked")
     if gate is not None:
+        gate.prune_weekly(live)
         for g in c["groups"]:
             k = g["key"]
             row = _obj(held.get(k))
@@ -1868,7 +1904,9 @@ def red_groups(c, night, state=None, rerun="default", budget=None, ctx=None):
             fix = ctx.get("closed_fixes", {}).get(item) if isinstance(item, str) else None
             if fix and stale_for_close(out[k], ctx["closes"].get(item)) and gate.verdict(g, fix) == "green":
                 sha = gate.st["groups"][k]["sha"]
-                out[k] = M(0, out[k]["unit"], night=night, said="all group tests green at %s" % sha)
+                if proven_green is not None:
+                    proven_green.update(g["tests"])
+                out[k] = M(0, out[k]["unit"], night=g.get("seen_at") or night, said="all group tests green at %s" % sha)
         gate.save()
         gr = gate.green()
         out["testing.nightly_reds_rerun_green"] = M(

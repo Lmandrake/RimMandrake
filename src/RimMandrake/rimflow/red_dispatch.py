@@ -268,12 +268,10 @@ def role_works(registry, ids, now):
 
 
 def night_details():
-    """-> {test path: (status, [detail lines])} from the night's full output, or None when it cannot be read."""
+    """-> {test path: (status, [detail lines])} merged across nightly and weekly .last outputs (newer mtime wins per
+    test), or None when neither can be read."""
     import known_reds as KR
-    try:
-        return KR.details(KR.last_path().read_text(encoding="utf-8", errors="replace"))
-    except OSError:
-        return None
+    return KR.latest_details()
 
 
 def concept_mods(root=REPO):

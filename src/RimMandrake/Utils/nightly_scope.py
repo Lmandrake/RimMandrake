@@ -125,9 +125,9 @@ def refresh_clone(clone, origin):
     return None
 
 
-def run(root=REPO, clone=None, origin=None, runner=subprocess.run, out=sys.stdout):
-    """The nightly sweep. -> exit code."""
-    if not tests_for(root)["tests"]:
+def run(root=REPO, clone=None, origin=None, runner=subprocess.run, out=sys.stdout, remainder=False):
+    """The nightly sweep (or --remainder, the weekly remainder pass). -> exit code."""
+    if not remainder and not tests_for(root)["tests"]:
         print(nothing_line(), file=out, flush=True)
         return 0
     clone = clone or os.environ.get("RM_NIGHTLY_CLONE", DEFAULT_CLONE)
@@ -140,8 +140,10 @@ def run(root=REPO, clone=None, origin=None, runner=subprocess.run, out=sys.stdou
         return 1
     env = dict(os.environ)
     env["PATH"] = os.path.expanduser("~/.local/bin") + os.pathsep + env.get("PATH", "")
-    r = runner([sys.executable, os.path.join(clone, "src", "RimMandrake", "Utils", "run_selftests.py"), "--nightly"],
-               cwd=clone, env=env, stdin=subprocess.DEVNULL)
+    argv = [sys.executable, os.path.join(clone, "src", "RimMandrake", "Utils", "run_selftests.py"), "--nightly"]
+    if remainder:
+        argv.append("--remainder")
+    r = runner(argv, cwd=clone, env=env, stdin=subprocess.DEVNULL)
     return r.returncode
 
 
@@ -159,12 +161,14 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("show")
     s.add_argument("--json", action="store_true")
-    sub.add_parser("run")
+    rn = sub.add_parser("run")
+    rn.add_argument("--remainder", action="store_true",
+                    help="weekly remainder pass: run_selftests.py --nightly --remainder on the clean clone")
     h = sub.add_parser("hold")
     h.add_argument("--apply", action="store_true")
     a = ap.parse_args(argv)
     if a.cmd == "run":
-        return run()
+        return run(remainder=a.remainder)
     if a.cmd == "hold":
         return hold(a.apply)
     t = tests_for()
