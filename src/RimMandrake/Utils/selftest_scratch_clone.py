@@ -465,6 +465,33 @@ def main() -> int:
               f"a ref reaching no asked commit is skipped, one reaching one is not: {cherries} of {n_whole}")
         check(sc.clone_unpushed(h1) == [], "and the clone still reads covered")
         sh("git", "-C", str(h1), "tag", "-d", "landed-tag", "mine-tag")
+        # 2d. an archive tag (the belt's kept copy of a dirty tree) costs no `git cherry`: one cost ~25 s, a clone with 112 of
+        # them ~40 min a pass; the disk family's sense pass was killed at its 1300 s limit twice on 2026-12-07 and disk,
+        # scratch and the sense families read blind for over an hour. The pool alarm still counts an archived commit that
+        # origin does not hold, and a content check still covers one origin holds.
+        (h1 / "arch.txt").write_text("archived dirty tree\n")
+        sh("git", "-C", str(h1), "add", "arch.txt")
+        sh("git", "-C", str(h1), "commit", "-q", "-m", "archived dirty")
+        sh("git", "-C", str(h1), "tag", "archive/dirty/t0", "HEAD")
+        sh("git", "-C", str(h1), "reset", "-q", "--hard", "HEAD~1")
+        arch_cherries = []
+
+        def counting_arch(argv, *a, **k):
+            if argv[:2] == ["git", "cherry"]:
+                arch_cherries.append(argv[-1])
+            return real_run(argv, *a, **k)
+        sc.subprocess.run = counting_arch
+        try:
+            unp_arch = sc.clone_unpushed(h1)
+        finally:
+            sc.subprocess.run = real_run
+        check(unp_arch == ["commits"] and not [r for r in arch_cherries if "archive/" in r],
+              f"an archived commit origin lacks still counts, and costs no cherry: {unp_arch} {arch_cherries}")
+        local(work, "arch.txt", "archived dirty tree\n", "arch, landed by another hand")
+        sh("git", "-C", str(work), "push", "-q", str(BASE / "mirror.git"), "HEAD:refs/remotes/origin/main")
+        sh("git", "-C", str(h1), "fetch", "-q", str(BASE / "mirror.git"), "+refs/remotes/origin/main:refs/remotes/origin/main")
+        check(sc.clone_unpushed(h1) == [], "an archived commit whose content origin holds reads covered")
+        sh("git", "-C", str(h1), "tag", "-d", "archive/dirty/t0")
         # 3. mixed real + ledger whose patch id differs (origin's ledger grew around it): covered by content, line by line
         led = "infrastructure/state/ledger/events/H.jsonl"
         sh("git", "-C", str(h1), "fetch", "-q", str(BASE / "mirror.git"), "+refs/remotes/origin/main:refs/remotes/origin/main")

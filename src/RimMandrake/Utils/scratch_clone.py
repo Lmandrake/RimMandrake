@@ -52,6 +52,7 @@ What a clone checks out (SCRATCH_CLONES_SHRINK_SPARSE_NOT_FULL; measured 2026-10
 from __future__ import annotations
 
 import argparse
+import fnmatch
 import fcntl
 import glob
 import hashlib
@@ -647,6 +648,9 @@ def commit_is_state(c: Path, sha: str) -> bool:
     return bool(files) and all(f.startswith(POOL_NOISE + POOL_STATE) for f in files)
 
 
+ARCHIVE_TAGS = "refs/tags/archive/*"
+
+
 def cherry_on_origin(c: Path, want: set[str] | None = None) -> set[str]:
     """Local commits whose patch origin/main already holds under another hash (`git cherry` marks them '-'). A merge is
     never listed, so it stays at risk. No readable origin/main: nothing is covered. `want` (the commits the caller asks
@@ -655,6 +659,13 @@ def cherry_on_origin(c: Path, want: set[str] | None = None) -> set[str]:
     tick (RELENTLESS_TICK_MEASURE_OUTLASTS_ITS_NAP)."""
     out = set()
     for ref in git("for-each-ref", "--format=%(refname)", "refs/heads", "refs/tags", cwd=c, timeout=60).split():
+        if fnmatch.fnmatchcase(ref, ARCHIVE_TAGS):
+            # No `git cherry` against an archive tag (refs/tags/archive/*: the belt's kept copy of a dirty tree): it cost ~25 s
+            # a tag (~40 min for a clone with 112), and the disk family's sense pass was killed at its 1300 s limit twice on
+            # 2026-12-07 (disk, scratch and sense families blind for over an hour). The pool alarm still counts such a
+            # commit: commits_at_risk asks commit_content_on_origin of it, which is cheap and stops at the first one at risk.
+            # A commit a branch also holds is still asked through that branch.
+            continue
         if want is not None and not want & set(git("rev-list", ref, "--not", "--remotes", cwd=c, check=False, timeout=120).split()):
             continue
         r = subprocess.run(["git", "cherry", "refs/remotes/origin/main", ref], cwd=c, capture_output=True, text=True, timeout=300)
