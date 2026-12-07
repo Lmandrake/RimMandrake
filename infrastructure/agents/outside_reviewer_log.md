@@ -3971,3 +3971,12 @@ Outcome: CLEAN
 - what: Read all twelve files whole against their pages and tests. `code_review_status.py check` reads CLEAN on `test_camera.py` (4/4) and `fast_add.md` (18/18). `boundary_check.py` covers 4/4, 130/130, and 45/45 promises. `selftest_test_camera.py` (4/4), `selftest_scene_conversion.py` (21/21, 4/4 mutants), `selftest_report_cards.py`, `selftest_gemini_worker.py` (52/52), `selftest_fast_add.py`, and `tests_name_their_part.py check` (0 refused) all passed. All declared inputs exist. Marked all twelve files clean at `df2365dadf5`. `gemini_scan_census.py` reads `RESULT: 0 left of 2245 matched`.
 - landed: main (with this log entry and clean records)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE selftest_scene_conversion.py (1 file)   Mon Dec  7 06:26:17 PST 2026
+- files: src/RimMandrake/Utils/selftest_scene_conversion.py
+- result: CLEAN
+- what: Read `selftest_scene_conversion.py` whole against `2026-11-23-scene-library/boundary.md`. All 21 checks passed and 4 of 4 mutants were caught, including exact storeroom centre `(121, 125)`. Marked clean at `dadec0ddb64`. `gemini_scan_census.py` reads `RESULT: 0 left of 2245 matched`.
+- landed: main (with this log entry and clean record)
+- machine: nothing
