@@ -14262,3 +14262,4 @@
 {"seat":"RUNNER","event":"raise","id":"OPS_INGAME_VISIT_NO_PROGRESS_FYQL","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-07T12:00:27Z","tsn":1796644827293448353}
 {"seat":"RUNNER","event":"note","id":"OPS_INGAME_VISIT_DRIVE_DPOF","text":"ops_watch: cleared at 2026-12-07T11:59:53Z (maturation.ingame_visit_owed_no_driver_min now 0.0)","ts":"2026-12-07T12:00:36Z","tsn":1796644836730349717}
 {"seat":"RUNNER","event":"live","id":"OPS_INGAME_VISIT_NO_PROGRESS_FYQL","result":"kept","detail":"sweep: running again","ts":"2026-12-07T12:03:23Z","tsn":1796645003077010822}
+{"seat":"RUNNER","event":"note","id":"RIMMANDRAKE_FIX_TIP_CHECK_RED_DAF43402","text":"ops_watch: cleared at 2026-12-07T12:08:30+00:00: src/RimMandrake/Utils/selftest_proof_restore_check.py read green on the tip check at origin/main 653e3324391b","ts":"2026-12-07T12:08:34Z","tsn":1796645314849658590}
