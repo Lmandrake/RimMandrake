@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_decider_contracts.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/rimflow/decider_contracts.py",
+    "design/specs/2026-12-07-one-decider/boundary.md"
+  ],
+  "_why": "One-decider slice 1 versioned identities and contracts (RIMMANDRAKE_BUILD_DECIDER_CONTRACTS_VERSIONED_IDENTITIES)"
+}

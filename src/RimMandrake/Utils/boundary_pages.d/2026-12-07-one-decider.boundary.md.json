@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-07-one-decider/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_decider_contracts.py"
+}
