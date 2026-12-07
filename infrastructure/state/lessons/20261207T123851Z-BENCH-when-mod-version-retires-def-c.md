@@ -1,0 +1,3 @@
+When a mod version retires a def, a C# type or a bridge test method (e.g. Pyrelands 0.3.0 retired RM_FE_SmokeChoke, MapComponent_RM_SmokeWeather and MapComponent_BurnLine.SetWindForTest), grep every live chain and selftest of that mod for the retired names before the offline build card closes. The 0.3.0 offline certificate passed while smoke_weather_live.py still tested the retired hediff; the nightly found it as a CRASH a day later, and the live chain would have spent a Stage 6 game visit on a hediff that no longer exists.
+item: SELFTEST_FIX_PYRELANDS_SMOKE_WEATHER_LIVE_RIXS
+home: design/RimMandrake/standing_rulings.md §The test is built with the item
