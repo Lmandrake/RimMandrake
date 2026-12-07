@@ -4131,3 +4131,12 @@ Outcome: CLEAN
 - what: Read all three files whole against `set_down_calibration.py` and `set_down_cases.json`. `boundary_check.py` covers 46 of 46 promises. `selftest_filing_gate.py`, `selftest_calibration_rows_current.py`, and `selftest_refusal_contract.py` all passed. `code_review_status.py check src/RimMandrake/rimflow/set_down_calibration.py` reads CLEAN. `refusal_contract.py calibrate --no-run` reads `CALIBRATED` for `set_down_judge` (2 of 26 disagreed, within tolerate 3). Marked all three files clean at `bd0107a4c88`. `gemini_scan_census.py` reads `RESULT: 0 left of 2247 matched`.
 - landed: main (with this log entry and clean records)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE selftest_filing_gate.py (1 file)   Mon Dec  7 09:39:02 PST 2026
+- files: src/RimMandrake/rimflow/selftest_filing_gate.py
+- result: CLEAN
+- what: Read updated `selftest_filing_gate.py` whole against `design/specs/2026-11-24-filing-gate/boundary.md`. `boundary_check.py` covers 46 of 46 promises. `selftest_filing_gate.py` passed all checks (`ALL PASS`), including `set_down_calibration.program_of` on `Armoury` and `SJ.binding()` brief-hash matching and stale-hash shadow fallback. Marked clean at `4954dee17c3`. `gemini_scan_census.py` reads `RESULT: 0 left of 2247 matched`.
+- landed: main (with this log entry and clean record)
+- machine: nothing
