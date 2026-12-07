@@ -2898,26 +2898,7 @@ Ledger: RIMMANDRAKE_DESIGN_REVIEW_TREADMILL_FIX_COUNT_WAS_FLAT, RIMMANDRAKE_FIX_
 Ledger: RIMMANDRAKE_HOLD_SIX_BIOME_MODS_ONLY_PYRELANDS_STAYS, RIMMANDRAKE_DECIDE_HOLD_FILE_MIRRORS_STORE_HIS_CALL, RIMMANDRAKE_ALLOW_DESIGN_TEXT_ON_HELD_MODS_THEY_RETURN
 ## Resetting a test scene is harness housekeeping, never a mod deliverable
 
-- **The decision:** to reset or clean up after a test scene is the job of the harness (the code that runs the scene).
-  The harness saves the game before the scene, and reloads that save after.
-  - A reset is never a mod deliverable, and never a build item for the mod. A reset is never a coverage gap, a Problem
-    or a Polish finding.
-  - No judge (coverage, blind Judge, scene look) refuses, fails or files anything for how a scene is reset.
-- **Why:** reset is the same for every scene and every mod, so it belongs once in the harness. A judgement of it per mod
-  spends rewrite, exam and judge rounds on work that no player ever sees.
-- **What it does not change:**
-  - A scene still writes a `restore` line, and the runner still records recovery (`designer_stage.py scene-begin` /
-    `scene-end`). So an interrupted run is still put back before the next one.
-  - The asserted start and the control are still judged.
-  - A mod effect that persists in a real game (a scar that never fades, terrain that a mod corrupts) is still a mod
-    finding, because such an effect is play and not test reset.
-- **Built:** `src/RimMandrake/Utils/modcheck/scene_snapshot.py` saves before and reloads after a scene. The scene
-  library (`src/RimMandrake/Utils/scene_runner.py`), `LiveSite` in `showcase_common.py` and `wind_burn_live.py` use
-  it. The item `RIMMANDRAKE_SAVE_RELOAD_AROUND_EVERY_TEST_SCENE` is closed. Mod settings are not in a save, so a scene
-  still puts back the settings that it changed.
-- Some older live runners do not use it yet. The run that next changes such a runner adds it, where a scene needs a reset.
-
-The proposed Pyrelands polish entry `RIMMANDRAKE_RESTORE_PYRE_WIND_SCENE_GROUND` (put the scene's ground back after the wind-burn scene) is not an item.
+Full text: `src/RimMandrake/rimflow/roles/designer_scene_contract.md` §Each acceptance or interaction scene, the bullet "Reset is housekeeping".
 
 Ledger: RIMMANDRAKE_SAVE_RELOAD_AROUND_EVERY_TEST_SCENE
 ## Todoist is for to-do lists only, never an alert route

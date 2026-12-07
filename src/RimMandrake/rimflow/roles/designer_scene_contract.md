@@ -40,10 +40,23 @@ of this in `tree.json`.
   state and closes the entry (`scene-end`). An `owner_review` scene is held instead (`scene-hold --until "<when>"`).
   After an interrupted run, the open entry stays. The launcher then refuses every further run on the concept until
   the entry is restored or held.
-- **Reset is housekeeping** (the user, 2026-11-17; `design/RimMandrake/standing_rulings.md` §Resetting a test scene). To
-  reset or clean up a scene is the harness's job (save before, reload after). A reset is never a mod deliverable or a build
-  item for the mod. A reset is never a coverage gap, and never a Problem or Polish finding. Write the `restore` line.
-  Nobody judges that line.
+- **Reset is housekeeping** (the user, 2026-11-17). To reset or clean up a scene is the harness's job (save before,
+  reload after). A reset is never a mod deliverable or a build item for the mod. A reset is never a coverage gap, and
+  never a Problem or Polish finding. Write the `restore` line. Nobody judges that line.
+  - No judge (coverage, blind Judge, scene look) refuses, fails or files anything for how a scene is reset. Why: reset
+    is the same for every scene and every mod, so it belongs once in the harness. A judgement of it per mod spends
+    rewrite, exam and judge rounds on work that no player ever sees.
+  - What stays: a scene still writes a `restore` line, and the runner still records recovery (`designer_stage.py
+    scene-begin` / `scene-end`), so an interrupted run is still put back before the next one. The asserted start and
+    the control are still judged. A mod effect that persists in a real game (a scar that never fades, terrain that a mod
+    corrupts) is still a mod finding, because such an effect is play and not test reset.
+  - Built: `src/RimMandrake/Utils/modcheck/scene_snapshot.py` saves before and reloads after a scene. The scene library
+    (`src/RimMandrake/Utils/scene_runner.py`), `LiveSite` in `showcase_common.py` and `wind_burn_live.py` use it. The
+    item `RIMMANDRAKE_SAVE_RELOAD_AROUND_EVERY_TEST_SCENE` is closed. Mod settings are not in a save, so a scene still
+    puts back the settings that it changed. Some older live runners do not use it yet. The run that next changes such a
+    runner adds it, where a scene needs a reset.
+  - The proposed Pyrelands polish entry `RIMMANDRAKE_RESTORE_PYRE_WIND_SCENE_GROUND` (put the scene's ground back after
+    the wind-burn scene) is not an item.
 - If the mod's script lacks a part (a start assertion, a control), the stage 0 audit lists the part. Stage 3 files the
   build item. You write no code.
 - Each live-only bar (`live_only: true`), and each experience or walk leaf of an old tree off the offline tier,
