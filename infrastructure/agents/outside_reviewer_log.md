@@ -3765,3 +3765,11 @@ Outcome: CLEAN
 - result: HANDED BACK
 - why: no outcome check on marked ticket
 - machine: MT-515497
+
+
+## RIMMANDRAKE_READ_CLASSIFIED_BUNDLE_REFUSAL_ROUTING   Mon Dec  7 02:42:11 PST 2026
+- files: src/RimMandrake/rimflow/selftest_handoff_record_bundle.py (other 6 files already FLAGGED)
+- result: PROBLEM
+- what: Six of seven brief files were already FLAGGED (`holds` RC=0). Read `selftest_handoff_record_bundle.py` whole against `bundle-refusals/boundary.md` (6 of 6 promises covered). Found a Reason 3 Problem: `scenario()` omitted `RM_HOST="archmagi"`, `RM_CONDUCTOR_LOG`, and `RM_UNDER_SELFTEST="1"`. An ordinary `./publish` or `run_selftests.py` run on SteveDesktop sets `game_names.machine()` to `"stevedesktop"`. There `work_bundle.note_end` skips `deliver_refusals`, failing 5 of 6 tests with `AssertionError: expected a bundle refusal in the journal, got {}`. Fixed host/env isolation and tightened the consult model check in `6d7120c59ce8`; all 6 tests now pass on both SteveDesktop and Archmagi. Flagged `selftest_handoff_record_bundle.py`; `new_machinery_review.py holds` exited 0 on all seven files.
+- landed: main 6d7120c59ce8 (test fix) + this log and flag
+- machine: nothing
