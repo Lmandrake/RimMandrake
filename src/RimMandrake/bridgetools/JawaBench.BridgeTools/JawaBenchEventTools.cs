@@ -1365,7 +1365,6 @@ namespace JawaBench.BridgeTools
                 if (b == null) return Fail(e2);
                 if (a == b) return Fail("A pawn cannot marry itself.");
                 var map = a.Map ?? b.Map;
-                if (map == null) return Fail("Neither pawn is on a map.");
 
                 var notes = new List<string>();
                 bool married = false, started = false;
@@ -1418,7 +1417,7 @@ namespace JawaBench.BridgeTools
                     success = true, ceremony, married, ceremonyStarted = started, notes,
                     relations = a.relations.DirectRelations
                         .Select(r => new { def = r.def.defName, with = r.otherPawn != null ? r.otherPawn.LabelShort : null }).ToList(),
-                    lords = map.lordManager.lords.Count,
+                    lords = map?.lordManager.lords.Count,
                     ticksGame = TicksGameSafe(),
                 };
             });

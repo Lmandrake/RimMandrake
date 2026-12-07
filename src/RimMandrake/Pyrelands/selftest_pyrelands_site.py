@@ -116,6 +116,7 @@ class FakeGame(object):
         self.saves_dir = saves_dir
         self.calls = []
         self.site = None
+        self.settings_at_mapgen = None
         self.named = False        # unnamed colony: ticks raise the naming dialog and hop to map 1 (live 2026-10-11)
         self.saved_named = None
         self.queue_clears = 0
@@ -321,6 +322,7 @@ class FakeGame(object):
         if tool == "jawa/colony_found":
             return {"success": True, "tile": p.get("tile")}
         if tool == "jawa/world_tile_map_generate":
+            self.settings_at_mapgen = self.settings.copy()
             if "mapgen_fail" in f:
                 return {"success": True, "wasAlreadyGenerated": False, "mapSize": {"x": 250, "z": 250},
                         "mapFinalize": {"failedSteps": ["GenStep_Animals"]}, "mapId": 9}
@@ -815,8 +817,9 @@ def test_site_build():
                  and i < tset and str(tile) in json.dumps(c[1])]
         check("temperature written before anything reads the site tile", not reads, reads)
         gen = [i for i, c in enumerate(g.calls) if c[0] == "jawa/world_tile_map_generate"][0]
-        off_before_gen = [c for c in g.calls[:gen] if c[0] == "jawa/mod_settings_field" and c[1]["action"] == "set"]
-        check("all 7 fire/migration toggles OFF before mapgen", len(off_before_gen) == len(S.ISOLATION_OFF))
+        still_on = {f: (g.settings_at_mapgen or {}).get(f) for f in S.ISOLATION_OFF
+                    if P._norm_val((g.settings_at_mapgen or {}).get(f)) is not False}
+        check("all fire/migration toggles OFF at mapgen", not still_on, still_on)
         clr = [i for i, c in enumerate(g.calls) if c[0] == "jawa/world_mutators_set" and c[1]["action"] == "clear"]
         check("mutators cleared before mapgen", clr and clr[0] < gen)
         check("census ran at the gen tick (before time moved)", censused == [rec["tickAtGen"]], (censused, rec["tickAtGen"]))

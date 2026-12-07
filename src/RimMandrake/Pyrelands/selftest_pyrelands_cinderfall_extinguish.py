@@ -24,6 +24,11 @@ import contextlib
 import importlib.util
 import os
 import re
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+from xml.sax.saxutils import quoteattr
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
@@ -65,6 +70,36 @@ def test_map_fire_extinguish_clears_ignition():
           "RM_IgnitionMapComponent" in text and "fireEdge" in text and "embers" in text
           and ("ExtinguishIgnition" in body or "ClearIgnition" in body or "RM_IgnitionMapComponent" in body),
           "MapFire does not clear RM_IgnitionMapComponent.fireEdge and airborne embers")
+
+
+def test_map_fire_clears_live_kernel_state(text=None):
+    """Execute MapFire against real front and ember kernels in a minimal offline host."""
+    text = Path(EVENT_TOOLS).read_text(encoding="utf-8") if text is None else text
+    methods = re.search(r"private static string ExtinguishIgnitionFrontInRect\b.*?(?=\n\s*\[Tool\()", text, re.S)
+    entry = re.search(r"public static async Task<object> MapFire\b.*?(?=\n\s*\[Tool\()", text, re.S)
+    check("MapFire and its Ignition helper found for the behavior check", methods and entry)
+    if not methods or not entry:
+        return
+    dotnet = shutil.which("dotnet") or os.path.expanduser("~/.dotnet/dotnet")
+    ignition = Path(ROOT) / "src/RimMandrake/Ignition/Source"
+    fixture = Path(__file__).resolve().with_name("Source") / "SelfTest/BridgeExtinguishFixture.cs.txt"
+    with tempfile.TemporaryDirectory(prefix="bridge_extinguish_") as tmp:
+        project = Path(tmp) / "Fixture.csproj"
+        project.write_text(
+            '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType>'
+            '<TargetFramework>net8.0</TargetFramework><RollForward>Major</RollForward></PropertyGroup><ItemGroup>'
+            + "".join("<Compile Include=%s />" % quoteattr(str(p))
+                      for p in (ignition / "Kernel/*.cs", ignition / "SelfTest/FakeWorld.cs", fixture))
+            + "</ItemGroup></Project>", encoding="utf-8")
+        (Path(tmp) / "Bridge.cs").write_text(
+            "using System; using System.Collections; using System.Collections.Generic; using System.Linq; "
+            "using System.Reflection; using System.Threading; using System.Threading.Tasks; "
+            "static partial class Bridge {\n" + methods.group() + "\n" + entry.group() + "\n}", encoding="utf-8")
+        result = subprocess.run([dotnet, "run", "--project", str(project)], cwd=tmp, text=True,
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=120)
+    check("MapFire removes the in-rect front and ember through the landing tick",
+          result.returncode == 0 and "PASS: in-rect front and ember cleared through landing" in result.stdout,
+          result.stdout)
 
 
 class _FakeComp:
@@ -350,6 +385,7 @@ def test_negative_control_detector_intact():
 
 def main():
     test_map_fire_extinguish_clears_ignition()
+    test_map_fire_clears_live_kernel_state()
     test_sky_windows_allows_truncated_sample_and_keeps_strict_default()
     test_sky_extinguishes_before_settle_and_sky_windows_finally()
     test_ten_cinderfall_clears_before_noon_and_guards_missing_save()

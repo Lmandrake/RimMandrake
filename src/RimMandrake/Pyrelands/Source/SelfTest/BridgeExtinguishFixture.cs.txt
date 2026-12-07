@@ -1,0 +1,100 @@
+// Offline host for the bridge's MapFire entry point with real Ignition kernels.
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using System.Threading;
+using System.Threading.Tasks;
+using RimMandrake.Ignition;
+using RimMandrake.Ignition.SelfTest;
+
+namespace RimMandrake.Ignition
+{
+    sealed class RM_IgnitionMapComponent
+    {
+        internal readonly RM_FireEdgeKernel fireEdge = new RM_FireEdgeKernel();
+        internal readonly RM_EmberKernel embers = new RM_EmberKernel();
+        public static RM_IgnitionMapComponent Of(Map map) => map.Ignition;
+    }
+}
+
+sealed class Map
+{
+    public readonly RM_IgnitionMapComponent Ignition = new RM_IgnitionMapComponent();
+    public Map thingGrid => this;
+    public readonly (int x, int z) Size = (20, 20);
+    // Model the reported failure: no Verse Fire remains, but Ignition still has state.
+    public List<object> ThingsListAtFast(IntVec3 cell) => new List<object>();
+}
+
+record struct IntVec3(int x, int y, int z);
+sealed class CellRect : List<IntVec3>
+{
+    public int Width => Count;
+    public int Height => Count;
+}
+
+sealed class ToolParameterAttribute : Attribute { public string Description { get; set; } }
+sealed class IRimBridgeContext
+{
+    public IRimBridgeContext MainThread => this;
+    public Task<object> InvokeAsync(Func<object> action) => Task.FromResult(action());
+}
+
+static class GenTypes { public static Type GetTypeInAnyAssembly(string name) => typeof(Map).Assembly.GetType(name); }
+static class Mathf { public static float Clamp(float value, float min, float max) => Math.Clamp(value, min, max); }
+static class FireUtility { public static bool TryStartFireIn(IntVec3 cell, Map map, float size, object instigator) => throw new InvalidOperationException(); }
+static class DamageDefOf { public static readonly object Extinguish = new object(); }
+record DamageInfo(object Def, float Amount);
+sealed class Fire
+{
+    public bool Destroyed => false;
+    public void TakeDamage(DamageInfo damage) => throw new InvalidOperationException();
+    public void Destroy() => throw new InvalidOperationException();
+}
+
+static partial class Bridge
+{
+    private static readonly Map map = new Map();
+    private static Map MapOrNull(out string error) { error = null; return map; }
+    private static object Fail(string error) => throw new InvalidOperationException(error);
+    private static int TicksGameSafe() => 0;
+
+    private static bool TryRect(string rect, Map map, out CellRect cells, out string error)
+    {
+        error = null;
+        cells = new CellRect { new IntVec3(8, 0, 11) };
+        return rect == "8,11,1,1";
+    }
+
+    public static async Task Main()
+    {
+        var world = new FakeMap(size: 20);
+        var source = new Cell2(8, 11);
+        var outside = new Cell2(11, 8);
+        var wind = new WindSample(0, 0);
+        var front = map.Ignition.fireEdge;
+        var embers = map.Ignition.embers;
+        int landing = 2 * IgnitionMath.StepTicks;
+        if (!front.Light(world, source, 0, wind) || !front.Light(world, outside, 0, wind))
+            throw new InvalidOperationException("Could not seed both front cells");
+        embers.AddFlight(new EmberFlight { Serial = 1, Source = source, Heat = 2, LandsTick = landing, Roll = 0 });
+        embers.AddFlight(new EmberFlight { Serial = 2, Source = outside, Heat = 2, LandsTick = landing, Roll = 0 });
+
+        dynamic result = await MapFire(new IRimBridgeContext(), CancellationToken.None, "extinguish", "8,11,1,1");
+        bool cleared = result.success && result.ignitionFrontExtinguished == 1 && result.ignitionEmbersCleared == 1
+            && !front.Fires.ContainsKey(source) && front.Fires.ContainsKey(outside)
+            && !embers.Flights.ContainsKey(1) && embers.Flights.ContainsKey(2);
+
+        var landed = new List<long>();
+        for (int tick = IgnitionMath.StepTicks; tick <= landing; tick += IgnitionMath.StepTicks)
+        {
+            front.Step(world, tick, wind);
+            embers.Step(world, front, tick, wind, wind, onLanding: hit => landed.Add(hit.Flight.Serial));
+        }
+        if (!cleared || front.Fires.ContainsKey(source) || !landed.SequenceEqual(new long[] { 2 }))
+            throw new InvalidOperationException("MapFire failed to clear only the in-rect front and ember through landing");
+        Console.WriteLine("PASS: in-rect front and ember cleared through landing");
+    }
+}
