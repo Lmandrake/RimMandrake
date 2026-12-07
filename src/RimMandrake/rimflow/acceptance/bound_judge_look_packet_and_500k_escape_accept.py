@@ -368,7 +368,7 @@ def test_500k_escape_and_production_remediation(tmp):
     # 3b & 3c. Production run_card_remediation: multi-refusal one-step + 500k escape vs under-500k resume
     for label, ctx_read, expect_fresh in (
         ("under_500k_multi_refusal", 120_000, False),
-        ("over_500k_escape", 500_000, True),
+        ("at_500k_escape", 498_300, True),  # Other usage fields add 1,700 tokens.
     ):
         sub = os.path.join(tmp, label)
         os.makedirs(sub)
