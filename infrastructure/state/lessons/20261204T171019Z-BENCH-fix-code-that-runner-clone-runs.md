@@ -11,5 +11,7 @@ The overlay also makes 'git diff HEAD' in ~/rm/dispatch show dozens of files as 
 A runner clone file that verified_pointer lists under hand is never replaced by later syncs. On 2026-12-05 the pre-1cf518bfbd seat_sync merged an incoming commit's delta into a held runner file (codebase_now.py), which gave bytes of no commit, and the overlay then kept them as a hand edit. Read verified_pointer.py show (runners: hand) after a runner runs stale code; repair by writing the pointer's bytes (git show <pointer>:<path>) after a backup.
 
 The tick's own form-repair loop fell into this: a repair run's end let the mod act on the pointer's older code, so the refused act was resent and cost a second repair (Graffiti, 2026-12-05). The tick now reads its running commit (maturation_dispatch.running_code) and waits for it to hold the repair's tip; its code stamp cfg["_code"] is that commit's tree, not HEAD's.
+
+A hand 'git checkout HEAD -- <file>' in /home/mandrake/rm/dispatch to 'cure' an overlaid older blob is put back by the next sync within a minute and parked as a hand (rm-dirty-parked-hand-*): never restore there by hand. Measured 2026-12-07 02:06Z.
 item: OPS_TESTQ_UNSTICK_ECPK_LZZW
 home: skills/using-rimflow/references/traps.md
