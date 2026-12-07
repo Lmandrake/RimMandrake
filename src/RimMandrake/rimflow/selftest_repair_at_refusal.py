@@ -443,7 +443,18 @@ def t_the_repair_tip_is_a_commit_origin_holds():
         _git(d, "commit", "-q", "-am", "ledger: DISPATCHER notes (0)")
         local = _git(d, "rev-parse", "HEAD")
         none_yet = MD.repair_landing(d, repair)({})
-        _git(d, "update-ref", "refs/remotes/origin/main", repair)
+        origin = os.path.join(d, "origin.git")
+        _git(d, "init", "-q", "--bare", origin)
+        _git(d, "push", "-q", origin, repair + ":refs/heads/main")
+        _git(d, "remote", "add", "origin", origin)
+        # The last sync saw a; origin has moved on, and the tick is still running a.
+        _git(d, "update-ref", "refs/remotes/origin/main", a)
+        pending = {}
+        behind = MD.repair_landing(d, a)(pending)
+        tracked = _git(d, "rev-parse", "refs/remotes/origin/main")
+        check(behind[0] is False and pending.get("tip") == repair and tracked == repair,
+              "the-repair-tip-is-a-commit-origin-holds: first read fetches the published repair and waits "
+              "(landing %s, tip %s, tracking ref %s)" % (behind, pending.get("tip"), tracked))
         rec = {}
         got = MD.repair_landing(d, repair)(rec)
         # a record written by the old code: its tip is the local commit
