@@ -2,7 +2,11 @@
 """When did the owner last DELIBERATELY interact with the system? -> the clock on his OWNER bridge hold.
 
 🔴 OWNER, by question card 2026-10-30 ("Should agents ever be allowed to take your hold?"), typed: "45 minutes after
-my last interaction, or I deliberately release it". So an OWNER hold is takeable only once 45 min have passed since
+my last interaction, or I deliberately release it". 🔴 OWNER 2026-12-07 set the window to 20 min:
+"I already answered that 20-minutes should be the new norm everywhere for AFK, everywhere."
+and, by an earlier card:
+"Up to 20 mins no response means away again. But the assumption should be stated: "No response for 20 mins, assuming AFK" For all things. Remove the rest."
+So an OWNER hold is takeable only once 20 min have passed since
 the latest of his interactions; otherwise every take refuses, `--force` included, naming his last interaction time.
 
 What counts as an interaction (the Conductor's reading of "interaction", BRIDGE_DECIDE_STALE_OWNER_HOLD):
@@ -45,7 +49,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if os.path.dirname(HERE) not in sys.path:               # `from rimflow import ...`: the SAME module objects cli.py
     sys.path.insert(0, os.path.dirname(HERE))           # uses, so its rebinding of model.EVENTS is seen here
 
-WINDOW_S = 45 * 60          # his "45 minutes"; cli.py asserts this equals model.BRIDGE_STALE_SECONDS
+WINDOW_S = 20 * 60          # AFK is 20 min everywhere (owner 2026-12-07); equals model.BRIDGE_STALE_SECONDS
 
 
 def iso(t):

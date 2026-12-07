@@ -391,7 +391,7 @@ def away_units():
         check("away: RIMFLOW_MODE=afk is away", DS.owner_away()[0] is True, DS.owner_away())
         os.environ.pop("RIMFLOW_MODE")
         cli._owner_verdict = lambda holds, evs=None: (True, "his last deliberate interaction was 50 min ago")
-        check("away: no sitting (45+ min since his last deliberate interaction)",
+        check("away: no sitting (20+ min since his last deliberate interaction)",
               DS.owner_away()[0] is True and "no sitting" in DS.owner_away()[1], DS.owner_away())
         cli._owner_verdict = lambda holds, evs=None: (False, "his last interaction is UNMEASURED: no source read")
         check("away: an unmeasured presence parks (the safe side)", DS.owner_away()[0] is True, DS.owner_away())

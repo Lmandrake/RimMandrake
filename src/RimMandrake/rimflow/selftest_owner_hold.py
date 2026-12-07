@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""His OWNER bridge hold is takeable only 45 min after his last interaction (owner, by question card 2026-10-30,
+"""His OWNER bridge hold is takeable only 20 min after his last interaction (owner 2026-12-07; before, by question card 2026-10-30,
 "Should agents ever be allowed to take your hold?", typed: "45 minutes after my last interaction, or I deliberately
 release it"). BRIDGE_DECIDE_STALE_OWNER_HOLD; also BRIDGE_FIX_RECHECK_LIVENESS_UNDER_LOCK.
 
@@ -52,26 +52,29 @@ def test_pure():
     why, ref = td("OWNER", "BENCH", 60, True, None, owner=(False, "his last interaction was X"))
     check(ref and "his last interaction was X" in ref, "--force, owner active -> refused naming his last act (%s)"
           % (ref or why))
-    why, ref = td("OWNER", "BENCH", 99_999, False, None, owner=(True, "quiet 45+ min"))
+    why, ref = td("OWNER", "BENCH", 99_999, False, None, owner=(True, "quiet 20+ min"))
     check(not ref and why and "OWNER" in why, "quiet verdict -> plain take allowed, why names the OWNER (%s)"
           % (ref or why))
     check(td("FOUNDRY", "BENCH", 46 * 60, False, None)[1] is None, "control: a stale seat hold is still takeable")
     g = cli._delegated_gate
     check("OWNER" in (g("OWNER", "BENCH", 99_999, "deploy", False)[1] or ""), "delegated, no verdict -> refused")
-    ev, ref = g("OWNER", "BENCH", 99_999, "deploy", False, owner=(True, "quiet 45+ min"))
+    ev, ref = g("OWNER", "BENCH", 99_999, "deploy", False, owner=(True, "quiet 20+ min"))
     check(ev and not ref and ev["why"].startswith("delegated:"), "delegated, quiet verdict -> allowed (%s)" % (ev or ref))
     check(g("OWNER", "BENCH", 99_999, "fly the flyer", False, owner=(True, "q"))[1], "quiet OWNER hold, flight -> refused")
     now = 2_000_000_000
     ok, txt = OI.verdict({"chat prompt": now - 600, "OWNER ledger event": now - 7200}, [], now=now)
-    check(not ok and OI.iso(now - 600) in txt and "chat prompt" in txt and OI.iso(now - 600 + 2700) in txt,
+    check(not ok and OI.iso(now - 600) in txt and "chat prompt" in txt and OI.iso(now - 600 + OI.WINDOW_S) in txt,
           "verdict: a prompt 10 min ago refuses, naming its time, source and when it frees (%s)" % txt)
     ok, txt = OI.verdict({"chat prompt": now - 3000, "hold since": now - 7200, "./bridge": None}, [], now=now)
     check(ok, "verdict: last act 50 min ago -> takeable (%s)" % txt)
+    ok, txt = OI.verdict({"chat prompt": now - 1500}, [], now=now)
+    ok2, _ = OI.verdict({"chat prompt": now - 1140}, [], now=now)
+    check(ok and not ok2, "verdict: 25 min quiet -> takeable, 19 min -> refused (AFK 20 min, owner 2026-12-07) (%s)" % txt)
     ok, txt = OI.verdict({"chat prompt": now - 7200}, ["transcript x unreadable"], now=now)
     check(not ok and "UNMEASURED" in txt, "verdict: an unmeasured source refuses even when the rest is old (%s)" % txt)
     ok, txt = OI.verdict({}, [], now=now)
     check(ok, "verdict: nothing recorded and nothing unmeasured -> takeable (%s)" % txt)
-    check(OI.WINDOW_S == model.BRIDGE_STALE_SECONDS == 45 * 60, "the window is his 45 min")
+    check(OI.WINDOW_S == model.BRIDGE_STALE_SECONDS == 20 * 60, "the window is his 20 min (AFK, owner 2026-12-07)")
 
 
 def _human(age_s, text="hello"):
@@ -747,7 +750,7 @@ def test_driver_lock_owner_hold():
                   "unreadable lock, chat 2 min ago: --force refused (rc=%s %s)" % (rc, out[:120]))
         finally:
             w.close()
-        # quiet 45+ min: takeable, by the rule's own exit, and the event names his hold
+        # quiet 45+ min (past the 20-min window and the lock heartbeat): takeable, by the rule's own exit, and the event names his hold
         for args in (("--for", "x"), ("--force", "--for", "x")):
             w = world(live, 3000, chat_age=3000)
             try:

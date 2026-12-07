@@ -937,7 +937,7 @@ def _presence(inp, rules):
         return "BENCH", f"he wrote in a window {w:.0f} min ago"
     near = [x for x in (w, c) if x is not None]
     if not near or min(near) > pr["afk_min"]:
-        return "AFK", "no window message or card for 60 min"
+        return "AFK", "No response for %d mins, assuming AFK" % pr["afk_min"]
     return "PHONE", (f"last window message {w:.0f} min ago" if w is not None else "no window message") + \
         (f", last card {c:.0f} min ago" if c is not None else "")
 

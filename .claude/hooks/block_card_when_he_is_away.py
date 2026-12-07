@@ -14,10 +14,14 @@ When that act is older than AWAY_S, or there is none in this window, or the tran
 held back (exit 2) and the window gets the repair text: act on the obvious answer and log it delegated, or put the
 question in the reply text and end the turn. Only this one card is held back: the hook stops no other work.
 
-LIMIT. AWAY_S 300 s. Danger: a card that opens while he is away holds the window for hours (2026-12-05: 7.5 h).
+LIMIT. AWAY_S 1200 s, the owner's AFK line. Owner 2026-12-07:
+"I already answered that 20-minutes should be the new norm everywhere for AFK, everywhere."
+Earlier card:
+"Up to 20 mins no response means away again. But the assumption should be stated: "No response for 20 mins, assuming AFK" For all things. Remove the rest."
+Danger: a card that opens while he is away holds the window for hours (2026-12-05: 7.5 h).
 MEASURED 2026-12-05 over 166 answered Conductor cards of 2026-11-14 to 2026-12-05: of the 24 that opened 5 minutes or
 more after his last act, 7 waited over 30 minutes for his answer; of the 142 that opened sooner, 7. A held-back card
-costs one question written as text. Page: design/specs/2026-12-05-conductor-finish/boundary_card_away.md.
+costs one question written as text. The line was 300 s until 2026-12-07. Page: design/specs/2026-12-05-conductor-finish/boundary_card_away.md.
 
     python3 .claude/hooks/selftest_block_card_when_he_is_away.py
 """
@@ -30,7 +34,7 @@ RIMFLOW = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "
 sys.path.append(RIMFLOW)  # appended: shadows nothing
 
 SEAT = "BENCH"
-AWAY_S = 300
+AWAY_S = 1200
 
 
 def is_conductor_window(env):
@@ -133,8 +137,8 @@ def verdict(payload, env, now):
     age = now - t
     if age <= AWAY_S:
         return None
-    return message("his last typed message or card answer was at %s, %d min ago (the line is %d min)"
-                   % (pst(t), int(age // 60), AWAY_S // 60))
+    return message("No response for %d mins, assuming AFK: his last typed message or card answer was at %s, "
+                   "%d min ago" % (AWAY_S // 60, pst(t), int(age // 60)))
 
 
 def main():

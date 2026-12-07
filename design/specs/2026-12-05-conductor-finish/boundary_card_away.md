@@ -17,13 +17,14 @@ which keep their promises in `selftest_seat_restart.py`. Tests: `.claude/hooks/s
 
 - **his-presence-without-a-message.** He can sit at the desk and read without typing. The hook sees only a typed
   message or a card answer. Then the question goes into the reply text, which he can still answer by typing.
-- **a-card-that-opens-just-before-he-leaves.** A card that opens 4 minutes after his message, as he leaves, still
+- **a-card-that-opens-just-before-he-leaves.** A card that opens 19 minutes after his message, as he leaves, still
   waits for him. The line is a measured trade, not a proof of presence.
 
 ## PROMISES (each one is owed a check of the same name)
 
 - **card-stopped-when-he-is-away.** In the Conductor window, a card that opens more than `AWAY_S` after his last act is
-  held back (exit 2), and the repair text names the time of his last act and its age.
+  held back (exit 2), and the repair text says "No response for 20 mins, assuming AFK" and names the time of his
+  last act and its age.
 - **refusal-names-both-ways-on.** The repair text names the two ways on: act on the obvious answer and log it
   delegated, or put the question in the reply text and end the turn.
 - **card-passes-when-he-is-here.** A card 30 seconds after his typed message passes, silent.
@@ -40,11 +41,11 @@ which keep their promises in `selftest_seat_restart.py`. Tests: `.claude/hooks/s
 - **real-card-of-2026-12-05-is-stopped.** The real records of 2026-12-05 (the fixture) hold back the 2:27 AM card,
   72 minutes after his card answer.
 - **real-transcript-passes-30s-after-his-answer.** The same records pass a card 30 seconds after his answer.
-- **line-is-five-minutes.** A card at 4 minutes passes; a card at 6 minutes is held back.
+- **line-is-twenty-minutes.** A card at 19 minutes passes; a card at 21 minutes is held back.
 
 ## LIMITS
 
-- `AWAY_S` 300 s. Danger: a card that opens while he is away holds the whole window for hours (2026-12-05: 7.5 h, no
+- `AWAY_S` 1200 s, the owner's AFK line (2026-12-07: "I already answered that 20-minutes should be the new norm everywhere for AFK, everywhere."). It was 300 s until then. Danger: a card that opens while he is away holds the whole window for hours (2026-12-05: 7.5 h, no
   machine event or restart taken). MEASURED 2026-12-05 over 166 answered Conductor cards of 2026-11-14 to 2026-12-05:
   of the 24 cards that opened 5 minutes or more after his last act, 7 waited over 30 minutes for his answer; of the
   142 that opened sooner, 7 did. A held-back card costs one question written as text. It ends no work.
@@ -52,5 +53,5 @@ which keep their promises in `selftest_seat_restart.py`. Tests: `.claude/hooks/s
 
 ## LIFE CYCLES
 
-- **a card:** the window calls `AskUserQuestion` → the hook reads the transcript → he acted within 5 min: the card
+- **a card:** the window calls `AskUserQuestion` → the hook reads the transcript → he acted within 20 min: the card
   opens; else exit 2 → the window acts on the obvious answer, or writes the question as text and ends its turn.

@@ -18,7 +18,7 @@ deploy and rw_game.sh - so a window and a script can never both drive one game.
 
   * 🔴 His OWNER hold lives in this lock too, as `seat: OWNER`, so it binds the clone whose ledger has not seen it:
     neither a take nor --force passes a held OWNER lock (owner, by card 2026-10-30: "45 minutes after my last interaction, or I
-    deliberately release it"). This machine cannot measure his interactions, so only a caller that has can pass:
+    deliberately release it"; 20 min since owner 2026-12-07). This machine cannot measure his interactions, so only a caller that has can pass:
     `rimflow bridge take --host` runs his rule and hands its verdict over as --owner-cleared. A lock with its process
     gone and its heartbeat 45 min old is free here as any other; `rimflow bridge take` still runs his rule on it first
     (HOST_OWNER_HOLD_ENFORCE_ACROSS_CLONES).

@@ -25,7 +25,7 @@ A goodbye or HANDOFF READY outranks all three. A fresh window starts on auto.
 The backstop restarts the window in three cases:
 - quiet: over 250k tokens, turn ended 10 min ago, the user's last message answered, no helper alive (a machine notice
   only delays it);
-- over 110k tokens, idle 30 min, no message from the user for 4 h, no helper alive;
+- over 110k tokens, idle 30 min, no message from the user for 20 min (assumed AFK), no helper alive;
 - over 400k tokens, at the next ended turn, even in the middle of a conversation.
 A background command of the window holds every restart but a goodbye. The Conductor log watcher does not: it ends
 with the window.

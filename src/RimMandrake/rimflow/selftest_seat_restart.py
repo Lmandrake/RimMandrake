@@ -1664,9 +1664,9 @@ def test_g5_live_schedule_has_the_conductor_entry():
           % {k: c.get(k) for k in ("kind", "session_name", "model", "clone")})
     check(isinstance(c.get("goodbye_quiet_s"), (int, float)) and 0 <= c["goodbye_quiet_s"] < 600,
           "G5 BENCH goodbye fires within minutes (%s; shipped 0 = instantly; grace_s never times a goodbye)" % c.get("goodbye_quiet_s"))
-    check(c.get("backstop") is not True or ((c.get("backstop_human_idle_s") or 0) >= 7200
+    check(c.get("backstop") is not True or ((c.get("backstop_human_idle_s") or 0) >= 1200
                                             and (c.get("backstop_idle_s") or 0) >= 1800),
-          "G5 a BENCH backstop waits >= 2 h without a human message and >= 30 min idle (%s / %s)"
+          "G5 a BENCH backstop waits >= 20 min (AFK, owner 2026-12-07) without a human message and >= 30 min idle (%s / %s)"
           % (c.get("backstop_human_idle_s"), c.get("backstop_idle_s")))
     nh = (live.get("no_handoff") or {}).get("conductor_log") or D.no_handoff_rule(live).get("conductor_log")
     check(c.get("seat_log") == nh, "G5 the close-out note goes to the Conductor log (%s vs %s)" % (c.get("seat_log"), nh))
@@ -2399,8 +2399,8 @@ def test_conductor_backstop_foundry_limits():
     nums = [k for k, v in CONDUCTOR_LIMITS.items() if not isinstance(v, bool)]
     bad = {k: b.get(k) for k in nums if not isinstance(b.get(k), (int, float)) or isinstance(b.get(k), bool) or b.get(k) < 0}
     check(not bad and b.get("backstop") is True and b.get("backstop_busy") is True
-          and b["backstop_ctx_tokens"] < b["backstop_hard_tokens"] and b["backstop_human_idle_s"] >= 7200,
-          "CB live: BENCH has every limit he matched, soft under hard, human idle >= 2 h (%s)" % bad)
+          and b["backstop_ctx_tokens"] < b["backstop_hard_tokens"] and b["backstop_human_idle_s"] >= 1200,
+          "CB live: BENCH has every limit he matched, soft under hard, human idle >= 20 min (%s)" % bad)
     check("mid-conversation" in b.get("_why_backstop", ""), "CB live: the schedule states the hard line outruns human idle")
     sch = _conductor_like_foundry()
     recent = (T0 - 600, {}, 10, 100)

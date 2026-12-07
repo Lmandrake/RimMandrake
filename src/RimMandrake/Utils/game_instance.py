@@ -612,8 +612,8 @@ def bridge_host_args(name):
 def bridge_refusal(name, purpose=None, timeout=120, new_run=False, seat=None, despite=None):
     """None when this seat may stop game `name`, else why not and what would pass. RIMMANDRAKE_GUARD_GAME_STOP_BY_BRIDGE_HOLD
     (GPT review p2.F2: stop used to taskkill with no bridge check). The verdict is rimflow's own, not a second copy:
-    `rimflow bridge idle` (the delegated gate) passes a bridge that is free, ours, or stale by the 45-min rule, and his
-    OWNER hold only 45 min after his last interaction (an UNMEASURED reading of him refuses); it reads the game's
+    `rimflow bridge idle` (the delegated gate) passes a bridge that is free, ours, or stale by the 20-min rule, and his
+    OWNER hold only 20 min after his last interaction (an UNMEASURED reading of him refuses); it reads the game's
     driver lock, the one record (game_lock.py). Only its exit 0 with a TAKEABLE line passes: no answer is no permission. seat: the
     caller's seat, passed as `--seat` (the systemd tick names none in its env, and a seatless `rimflow` refuses: "I
     cannot tell which seat I am", RIMMANDRAKE_REPAIR_GIMMESOMESLACK_FORM_REFUSAL_AT_THE_RUN_FIVE); an env seat still
@@ -641,7 +641,7 @@ def bridge_refusal(name, purpose=None, timeout=120, new_run=False, seat=None, de
         text = "UNMEASURED: `rimflow bridge idle` gave no verdict (exit %s): %s" % (rc, text or "no output")
     return ("the bridge does not let this seat stop %s: %s\n  what passes: hold it yourself, then stop again  "
             "rimflow bridge take%s --for \"%s\"  (another seat's live hold needs --force; his OWNER hold is takeable "
-            "only 45 min after his last interaction, --force included)"
+            "only 20 min after his last interaction, --force included)"
             % (_n(name), text, " --host " + _n(host[1]) if host else "" if name == DEFAULT else " --host %s" % _n(name),
                purpose))
 

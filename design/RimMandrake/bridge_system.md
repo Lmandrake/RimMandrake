@@ -83,14 +83,14 @@ functional script and is debugged through it*. The bridge is what those scripts 
    finished (DOC `skills/rimbridge/SKILL.md:97-105`, measured 2026-08-15). The bigger
    cost is that you cannot tell whose action changed the world.
 2. **The lease errs toward ALLOWING, never mutual lockout** (the user 2026-09-02, CLAUDE.md).
-   A hold whose seat has written no ledger event for 45 minutes is simply taken.
+   A hold whose seat has written no ledger event for 20 minutes is simply taken (AFK is 20 min, the user 2026-12-07).
    `--force` always works and is recorded.
 3. **The user overrides both seats** (`./bridge`).
 4. **Holding the bridge is blanket authorization** (the user 2026-09-19): start Steam, launch,
    cold-load, kill and relaunch, all without asking.
 5. **A reboot is the seat's to call** (the user 2026-09-02). It is gated only on the bridge
    being free or yours, and on the ~15–25 min cost. With the game up, a seat may take the free bridge,
-   deploy and restart when the bridge is free, ours or stale (45 min), the user's OWNER hold only 45 min after the user's last interaction (the user's card 2026-10-30), never for flyer
+   deploy and restart when the bridge is free, ours or stale (20 min), the user's OWNER hold only 20 min after the user's last interaction (the user 2026-12-07), never for flyer
    flight, each act in the user's digest (class `bridge idle`). The user's presence at the machine is not an event
    (the user 2026-10-30): nothing waits on the user's input clock.
 6. **`success: true` is not evidence.** Write → read back the raw field → look
@@ -479,7 +479,7 @@ MEASURED from `src/RimMandrake/rimflow/cli.py:2111-2370` and `model.py`.
    (`model.py:971`), or its last stamp is unreadable: allowed, recorded "X went quiet for N min".
 4. Otherwise refused.
 5. Before writing, the holder is re-derived from a fresh ledger load. The shared lock is checked
-   (refuse if another seat holds it and `touched` is < 45 min old). The event is appended.
+   (refuse if another seat holds it and `touched` is < 20 min old). The event is appended.
    The mirror is re-rendered from a fresh replay. If the replay says someone else won,
    "they took it in the same instant" is printed, and the **later event wins**.
    The code says outright this is **not atomic** (`cli.py:2288-2295`).

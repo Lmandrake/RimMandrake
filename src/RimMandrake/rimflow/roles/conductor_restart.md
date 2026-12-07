@@ -27,7 +27,7 @@ The goodbye restart below is ON (`seat_restart.seats.BENCH._why_enabled`).
   about 9:17 AM PST 2026-12-04, "Soft restart at a quiet moment"). Keys `backstop_quiet_tokens` and
   `backstop_quiet_idle_s` in the Conductor's entry of `dispatcher_schedule.json`; page
   `design/specs/2026-12-04-conductor-review/boundary_quiet_restart.md`.
-- Over 110k, idle 30 min, no message from the user for 4 h, no helper alive: the backstop restarts the window.
+- Over 110k, idle 30 min, no message from the user for 20 min (no response for 20 mins, assuming AFK), no helper alive: the backstop restarts the window.
 - Over 400k: the backstop restarts the window at the next ended turn plus 20 s of quiet, **even mid-conversation**. The
   reason: this limit copies the hard limit of the retired FOUNDRY seat. That hard limit did not wait for the user. The user's typing
   cancels the restart, and the next tick re-arms it.

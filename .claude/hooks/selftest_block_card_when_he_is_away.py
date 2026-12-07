@@ -98,12 +98,12 @@ def hook(pay, env_extra=None, now=None, drop=("RM_ROLE_UNIT",)):
 
 
 def t_card_stopped_when_he_is_away():
-    rc, err = hook(payload(transcript("away.jsonl", [typed(NOW - 600), ring(NOW - 20)])))
-    check("card-stopped-when-he-is-away", rc == 2 and "10 min" in err and "reply text" in err, "rc=%s %s" % (rc, err))
+    rc, err = hook(payload(transcript("away.jsonl", [typed(NOW - 1500), ring(NOW - 20)])))
+    check("card-stopped-when-he-is-away", rc == 2 and "25 min" in err and "No response for 20 mins, assuming AFK" in err and "reply text" in err, "rc=%s %s" % (rc, err))
 
 
 def t_refusal_names_both_ways_on():
-    rc, err = hook(payload(transcript("away_b.jsonl", [typed(NOW - 600)])))
+    rc, err = hook(payload(transcript("away_b.jsonl", [typed(NOW - 1500)])))
     check("refusal-names-both-ways-on", rc == 2 and "delegated" in err and "end the turn" in err, err)
 
 
@@ -121,7 +121,7 @@ def t_other_tool_answers_are_not_his_act():
     result = card_answer(NOW - 40)
     result["toolUseResult"] = {"answers": {"status": "ready"}}
     result["message"]["content"][0]["content"] = '{"answers":{"status":"ready"}}'
-    p = transcript("other_tool.jsonl", [typed(NOW - 720), tool_call(NOW - 50, "mcp__example__get_status"), result])
+    p = transcript("other_tool.jsonl", [typed(NOW - 1500), tool_call(NOW - 50, "mcp__example__get_status"), result])
     rc, _ = hook(payload(p))
     check("other-tool-answers-are-not-his-act", rc == 2, "rc=%s" % rc)
 
@@ -137,9 +137,9 @@ def t_queued_message_counts_as_his_act():
 
 
 def t_machine_input_is_not_his():
-    rc, _ = hook(payload(transcript("machine.jsonl", [typed(NOW - 900), ring(NOW - 10)])))
+    rc, _ = hook(payload(transcript("machine.jsonl", [typed(NOW - 1500), ring(NOW - 10)])))
     sdk = typed(NOW - 10, text="Continue the queued work.", source="sdk")
-    rc_sdk, _ = hook(payload(transcript("sdk.jsonl", [typed(NOW - 900), sdk])))
+    rc_sdk, _ = hook(payload(transcript("sdk.jsonl", [typed(NOW - 1500), sdk])))
     check("machine-input-is-not-his", rc == 2 and rc_sdk == 2, "notification rc=%s sdk rc=%s" % (rc, rc_sdk))
 
 
@@ -196,10 +196,10 @@ def t_real_transcript_passes_30s_after_his_answer():
     check("real-transcript-passes-30s-after-his-answer", rc == 0, "rc=%s %s" % (rc, err))
 
 
-def t_line_is_five_minutes():
-    rc, _ = hook(payload(transcript("edge4.jsonl", [typed(NOW - 240)])))
-    rc2, _ = hook(payload(transcript("edge6.jsonl", [typed(NOW - 360)])))
-    check("line-is-five-minutes", rc == 0 and rc2 == 2, "rc4=%s rc6=%s" % (rc, rc2))
+def t_line_is_twenty_minutes():
+    rc, _ = hook(payload(transcript("edge19.jsonl", [typed(NOW - 1140)])))
+    rc2, _ = hook(payload(transcript("edge21.jsonl", [typed(NOW - 1260)])))
+    check("line-is-twenty-minutes", rc == 0 and rc2 == 2, "rc19=%s rc21=%s" % (rc, rc2))
 
 
 def main():
@@ -209,7 +209,7 @@ def main():
                t_machine_input_is_not_his, t_no_message_of_his_is_away, t_unreadable_transcript_says_could_not_look,
                t_malformed_line_is_skipped, t_only_the_conductor_window, t_other_tools_and_bad_input_pass,
                t_real_card_of_2026_12_05_is_stopped, t_real_transcript_passes_30s_after_his_answer,
-               t_line_is_five_minutes):
+               t_line_is_twenty_minutes):
         try:
             fn()
         except Exception as e:  # noqa: BLE001 - a crash is a failure with its cause
