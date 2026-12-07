@@ -1,5 +1,5 @@
 <!-- status: RULED, LIVE — DROID_ORACLE_VOICE_DESIGN_1. Fable pass 2026-09-08; rewritten
-     2026-09-25/26 to the owner's rulings (ledger notes on the item): Narrator, third person
+     2026-09-25/26 to the user's rulings (ledger notes on the item): Narrator, third person
      (typed, reversing the same evening's card); droid calls share the gods' budget (card);
      late letters accepted for now (typed); all eight chassis register rows ruled as fixed
      per-family personas, Battle rewritten to eager/over-prepares/short-tempered (typed
@@ -34,13 +34,13 @@ packet, Oracle or not.
 
 Delivery is a **letter** (`Find.LetterStack`), exactly the Ohm consumer's
 shape: prescribed label, generated-or-fallback body. A letter that arrives
-after the moment is accepted — owner, 2026-09-25: *"yes they can come larter
+after the moment is accepted — the user, 2026-09-25: *"yes they can come larter
 for now"* (§2.6 gives the worst-case window). Not a speech bubble — the bubble
 lane (`llm_voice_preauthoring.md` PART B / RimTalk) is parked and uninventoried.
 
 ## 1. Who speaks — ruled: the Narrator, third person
 
-Owner, typed, 2026-09-25 (reversing the same evening's card): *"Letters should
+The user, typed, 2026-09-25 (reversing the same evening's card): *"Letters should
 come from the Narrator. They will speak of the droid in third person."*
 
 - Every letter in this doc is the **Narrator's** (`canon.yml narrator`, ruled
@@ -53,7 +53,7 @@ come from the Narrator. They will speak of the droid in third person."*
   reported manner; it is never a licence for a first-person letter.
 - **Ohm is a separate consumer and stays one.** Ohm already has a droid hook
   (`Patch_DroidOnline` → `SetFaction(player)`, gods bucket) and the Unbolting
-  liberation rite is his/Oomo's (`NINEFOLD_MISSING_EVENT_HOOKS_1`,
+  liberation rite is the user's/Oomo's (`NINEFOLD_MISSING_EVENT_HOOKS_1`,
   `DROID_UNIFIED_FRAMEWORK_DESIGN.md` §3.2 v1.5). If a bolt removal also earns
   an Ohm letter, that is a second call under the same budget carrying the
   `Ohm` block — never blended into the droid letter. One call, one block, one
@@ -99,7 +99,7 @@ quoted line** inside the Narrator's letter. Seven families exist as
 This is where §3.4's "mouse-droid/gonk logistics comedy" and "astromech machine
 familiarity" land.
 
-**All eight rows are RULED** (owner, 2026-09-26). Each family holds ONE fixed
+**All eight rows are RULED** (the user, 2026-09-26). Each family holds ONE fixed
 cadence — its characteristic personality shines through every letter, and that
 is what makes a chassis recognisable by voice. These are the **default
 personas**; varying a register per individual droid would need the LLM portion
@@ -155,7 +155,7 @@ prescribed line, same as every other rung of §2.6's ladder.
 ### 2.6 Transport consequences — what the built `OracleClient` does to a consumer
 
 `OracleClient.cs` is real now (ef628781; invocation verified against both the
-owner's Windows binary and this checkout). It is not "prompt in, text out"; it
+the user's Windows binary and this checkout). It is not "prompt in, text out"; it
 has a shape, and each part of that shape lands on the consumers:
 
 **Two channels, not one.** The client runs
@@ -188,7 +188,7 @@ may ever read it; the exit code and the lint are the whole verdict. Second, the
 retry means the worst-case wall time is **2 × `timeoutSeconds`** (default 60 s,
 floor 5 s), and a Node cold start is seconds even when it succeeds. **No consumer
 blocks on the reply**: the recipe or incident completes on its own tick, the
-letter arrives when it arrives, up to ~2 min later. Ruled acceptable — owner,
+letter arrives when it arrives, up to ~2 min later. Ruled acceptable — the user,
 2026-09-25: late letters are accepted for now — and it is the reason §0 rules
 out speech bubbles.
 
@@ -242,13 +242,13 @@ who did it.
 > answer slowly, and it is not afraid yet, because it has not learned what to
 > fear. Write the moment as the Narrator sees it — what the droid does first,
 > the first question a machine with no past would ask. Never give it a memory,
-> a former owner, a former name or a former side. Never say what was erased or
+> a former the user, a former name or a former side. Never say what was erased or
 > name who erased it.
 
 **Slots:** shared (§2.4) with `traits` = the NEW roll; `billDoerName` is NOT
 handed over (no surgeon is named); `quirk` (B10, else empty); `tier`.
 
-**Prescribed fallbacks (ship NOW — owner card 2026-09-25; `{name}` = the droid's label):**
+**Prescribed fallbacks (ship NOW — the user's card 2026-09-25; `{name}` = the droid's label):**
 1. *"The short ones have cut the memory out of it. {name} is checking its hands as though they arrived a moment ago — which, in every way that matters, they did."*
 2. *"{name} woke to a room, a wall, and something standing over it that it has no word for yet. It has decided to memorise the wall first."*
 3. *"Designation {name}. Location: unconfirmed. Previous task: none it can name. It is not afraid. Nobody has taught it that yet."*
@@ -297,7 +297,7 @@ resentment comp gates on Humanlike, so every letter has a real band.
 the letter may name them); `daysBolted` as a word ("a few days" / "a season" /
 "too long"), derived from severity ÷ 0.05 and saturating at "too long".
 
-**Prescribed fallbacks (ship NOW — owner card 2026-09-25; by band):**
+**Prescribed fallbacks (ship NOW — the user's card 2026-09-25; by band):**
 - low — *"The bolt is off. {name} thanked {remover} — briefly, formally — and asked that the matter not be discussed again. It may even mean to let it go."*
 - mid — *"{name} has its voice back, courtesy of {remover}. It has not decided what it thinks of any of you. Until today, it was not permitted to think it."*
 - high — *"{name} said nothing for too long, because it could not. Its first words back were quiet, and they were a warning. The other droids have always known."*
@@ -353,7 +353,7 @@ EMPTY (it knows no one).
 
 **Validation contract (`TryValidateWildOffer`, after §2.3; cap 420 chars):** reject on
 - any live faction label (Empire, Hutt, Enclaves, Homestead, Junkers, Trade Moot, or the player's) — it is factionless and the letter may not claim or blame one by name;
-- a former owner named: any capitalised token preceded within 2 words by `master`, `owner`, `captain` (it remembers no name); `allowedNames` is empty so §2.3 covers colonists;
+- a former the user named: any capitalised token preceded within 2 words by `master`, `owner`, `captain` (it remembers no name); `allowedNames` is empty so §2.3 covers colonists;
 - goods promises: `silver`, `steel`, `plasteel`, `components`, `credits`, `treasure`, `cache`, `wealth`;
 - a competence claim outside `workCanDo`: any work-type label from the full list that is NOT in the slot — concrete, since work labels are a closed vocabulary;
 - sanity claims: `fully functional`, `undamaged`, `it is fine`; threat register: `will kill`, `destroy you`.
@@ -409,12 +409,12 @@ opinion colonist — handed over, so the letter may name them); `rebootCount`;
 
 ## 7. What is deliberately not here
 
-- **No first-person droid letter.** The Narrator speaks, third person (owner,
+- **No first-person droid letter.** The Narrator speaks, third person (the user,
   2026-09-25). A droid speaking in its own voice through the Oracle — the
   protocol-droid interpreter, ruled v2 in its own right
   (`llm_driven_mods_deep_design.md` §2) — is a separate future consumer with
   its own ruling, not a variant of these four.
-- **No programmable-tier letter, ever.** Owner card, 2026-09-25: programmable
+- **No programmable-tier letter, ever.** The user's card, 2026-09-25: programmable
   droids never fire these consumers. Dead, not deferred.
 - **No god blended in.** If a bolt removal also earns an Ohm letter, that is a
   second call under the shared budget carrying the `Ohm` block — never blended
@@ -430,6 +430,6 @@ opinion colonist — handed over, so the letter may name them); `rebootCount`;
 
 1. Generalise the component (§2.6): `RequestLetter(...)` beside `RequestOhmLetter`, the scribed pending list, the one-in-flight cap. Droid calls charge the **gods' bucket** (§2.5) — no new bucket, no new number. The transport itself is built and needs nothing.
 2. `DroidLaw` + `TryValidateDroid` + the four `TryValidate*` as pure C# with an offline selftest (the Ohm pattern: canned pass/reject strings per consumer, explicit N/N).
-3. Consumers W and B against their built hooks; their prescribed lines **ship now** (owner card, 2026-09-25), `enabled` off by default. Prove each rung of the §2.6 ladder once through the `claudeCliPath` stub seam (item file, `## verify`).
+3. Consumers W and B against their built hooks; their prescribed lines **ship now** (the user's card, 2026-09-25), `enabled` off by default. Prove each rung of the §2.6 ladder once through the `claudeCliPath` stub seam (item file, `## verify`).
 4. O rides E4; R rides E2 (+B4a for parts provenance). Each fires its prescribed letter from day one of that packet, Oracle or not.
-5. **No outstanding owner questions.** All eight register rows were ruled 2026-09-26 (§2.2); the design is closed and the build has everything it needs.
+5. **No outstanding the user questions.** All eight register rows were ruled 2026-09-26 (§2.2); the design is closed and the build has everything it needs.

@@ -1,6 +1,6 @@
 # Exposure gear matrix — design spec
 
-Item: `SEA_DIVE_MAPS_BUILD_1` (§8.8 Q3, "the dive suit across seas"). Owner ruling, typed
+Item: `SEA_DIVE_MAPS_BUILD_1` (§8.8 Q3, "the dive suit across seas"). The user's ruling, typed
 2026-09-25 16:47, verbatim:
 
 > *"There's vac/liquid (no air), extreme heat/cold (temp threat). Those are the two axes. Space
@@ -21,13 +21,13 @@ now the **heat column** of this matrix, unchanged in its numbers.
 
 | exists | where | what it gives the matrix |
 |---|---|---|
-| `Apparel_Vacsuit` + `Apparel_VacsuitHelmet` (Odyssey) | RimSage def read | body `VacuumResistance 0.32`, helmet `0.69` (sum 1.01 = sealed); `ArmorRating_Heat 0.66`; body `Insulation_Cold 90`, `Insulation_Heat 15`; `MoveSpeed −1.25`; Spacer, `OrbitalTech` — **the deluxe set the owner means by "space suits are well known"** |
+| `Apparel_Vacsuit` + `Apparel_VacsuitHelmet` (Odyssey) | RimSage def read | body `VacuumResistance 0.32`, helmet `0.69` (sum 1.01 = sealed); `ArmorRating_Heat 0.66`; body `Insulation_Cold 90`, `Insulation_Heat 15`; `MoveSpeed −1.25`; Spacer, `OrbitalTech` — **the deluxe set the user means by "space suits are well known"** |
 | `VacuumResistance` StatDef + `VacuumResistance_Partial/Total` genes | Odyssey | the vacuum hook; exists only with Odyssey ⇒ every reference is `MayRequire="Ludeon.RimWorld.Odyssey"` |
 | `Apparel_GasMask` (Biotech) | RimSage | `ToxicEnvironmentResistance 0.8`, Industrial, 20 steel + 20 chemfuel — the **shape** of a cheap head-worn filter; not a no-air answer (it filters, it does not supply) |
 | `Apparel_Parka`, `Apparel_Tuque` (Core) | RimSage | stuffed cold gear: the cheap cold cell needs **no new def**, only a local material |
 | `HediffCompProperties_EnvironmentalExposure.protectionStat` | Core; used by `RM_SheenProtection` (TheRot) | the apparel-stat slowdown for any exposure clock — the liquid hook is one more StatDef on this shape |
 | `RM_Apparel_ScaldWrap`, `RM_Apparel_BoilSuit`, `RM_Apparel_RindCoat` | `scald_steam_and_hazards_spec.md` §5/§5a — shipped; Scald protection is vanilla `ArmorRating_Heat` (`SCALD_FOLD_INTO_HEAT_1`) | the heat column, with numbers already ruled |
-| Royal Rind (`RM_RoyalRind` stuff) | `greatbole_harvest_spec.md` §3b — ruled, unbuilt | *"immune to heat and cold to extreme levels"* (owner) ⇒ the one material that fills **both** temperature cells at the moderate tier; its vacuum use is ruled Odyssey-gated |
+| Royal Rind (`RM_RoyalRind` stuff) | `greatbole_harvest_spec.md` §3b — ruled, unbuilt | *"immune to heat and cold to extreme levels"* (the user) ⇒ the one material that fills **both** temperature cells at the moderate tier; its vacuum use is ruled Odyssey-gated |
 | KotOR flight suits (`guy762_FlightArmor`: `ArmorRating_Heat 0.65`, `Insulation_Cold 20`; `guy762_RebelPilot_suitbox`: `Insulation_Cold 100`) | `src/RimStarWars/Armoury/.../Absorbed_KotorCore_Apparel_SWGenericFlightSuits.xml` | Star Wars **skins** for moderate cells, patch layer only (§4b) |
 | No breath stat, no drowning, no pressure in 1.6 | `sea_dive_maps_spec.md` §4 (MEASURED) | "no air" in liquid is expressed as an exposure clock, never a lung |
 
@@ -55,7 +55,7 @@ is Spacer and reaches space. Numbers are INVENTED except where marked MEASURED/r
 | tier | A — liquid | A — vacuum | B — heat | B — cold |
 |---|---|---|---|---|
 | **cheap** (Neolithic, tailoring bench, local materials) | **`RM_Apparel_AirBladder`** (new): a chitin-framed bladder worn on the back (Shell, Torso); `RM_DiveProtection 0.35` (clock ≈1.5× slower); 8 `RM_ScaldWalkerChitin` + 2 `RM_ShullaBladder` (new butcher product of the shulla) | **none, by design** — there is no cheap vacuum answer; "space suits are well known" means vacuum *starts* at deluxe | **`RM_Apparel_ScaldWrap`** (`ArmorRating_Heat 0.45`, folded from the ruled 0.30 / scald 0.45) | **`Apparel_Parka` / `Apparel_Tuque` in a local cold leather** (vanilla defs; the local material carries `StuffPower_Insulation_Cold` ≈ 2× plain leather, the megasloth-wool shape) |
-| **moderate** (Industrial research, or the rind fight) | **`RM_Apparel_Rebreather`** (new, Overhead, `FullHead`, Industrial via `RM_ScaldWorking`): `RM_DiveProtection 0.45`; **`RM_Apparel_BoilSuit`** body adds `RM_DiveProtection 0.30` — worn together 0.75 (≈4× slower) | **partial** — boil-suit + rebreather are sealed, so with Odyssey a patch gives them `VacuumResistance 0.25 + 0.30` (a sealed suit is a sealed suit, §9 ruling 4 of the Scald spec); enough for a minute on a hull, never a walk | **`RM_Apparel_BoilSuit`** (`ArmorRating_Heat 0.85`, folded from the ruled 0.55 / scald 0.85) · **`RM_Apparel_RindCoat`** (`ArmorRating_Heat 1.54`: alone on the Scald clock's 8% floor at every quality, near-immune — owner by card 2026-11-06 — + extreme insulation) | **`RM_Apparel_RindCoat`** (ruled: extreme cold insulation — the same coat, both ends of axis B) |
+| **moderate** (Industrial research, or the rind fight) | **`RM_Apparel_Rebreather`** (new, Overhead, `FullHead`, Industrial via `RM_ScaldWorking`): `RM_DiveProtection 0.45`; **`RM_Apparel_BoilSuit`** body adds `RM_DiveProtection 0.30` — worn together 0.75 (≈4× slower) | **partial** — boil-suit + rebreather are sealed, so with Odyssey a patch gives them `VacuumResistance 0.25 + 0.30` (a sealed suit is a sealed suit, §9 ruling 4 of the Scald spec); enough for a minute on a hull, never a walk | **`RM_Apparel_BoilSuit`** (`ArmorRating_Heat 0.85`, folded from the ruled 0.55 / scald 0.85) · **`RM_Apparel_RindCoat`** (`ArmorRating_Heat 1.54`: alone on the Scald clock's 8% floor at every quality, near-immune — the user by card 2026-11-06 — + extreme insulation) | **`RM_Apparel_RindCoat`** (ruled: extreme cold insulation — the same coat, both ends of axis B) |
 | **deluxe** ("all the way to space") | **the sealed set**: Odyssey `Apparel_Vacsuit` + `Apparel_VacsuitHelmet`, patched with `RM_DiveProtection 0.40 + 0.55` (sum 0.95 → clamped, floor 8%) | **the same set** — MEASURED `VacuumResistance 0.32 + 0.69` | **the same set** — MEASURED `ArmorRating_Heat 0.66`; patch `Insulation_Heat +40` (the vanilla 15 is a spacer's, not a diver's) — that heat armor is also the Scald steam clock's protection, so no Scald patch | **the same set** — MEASURED `Insulation_Cold 90` |
 
 Reading across a row: cheap gear answers **one** cell each and is local; moderate gear answers
@@ -83,7 +83,7 @@ at 8% (Scald spec Ban 3, Grey ban 1 spirit).
 
 ## 4. "Locals make their own" — per-biome recipes and materials
 
-The owner's phrase means the cheap and moderate cells are **made from what the biome yields**,
+The user's phrase means the cheap and moderate cells are **made from what the biome yields**,
 by the people who live beside the threat, at the tailoring bench or the machining table — not
 bought. Each threatening biome contributes one material and the garments it makes:
 
@@ -97,7 +97,7 @@ bought. Each threatening biome contributes one material and the garments it make
 
 So a Scald colony builds the liquid column and the heat column from its own sea; a Greentide
 colony builds the moderate temperature cells from one fight; a nightside colony builds cold from
-its own hunt; and only the deluxe set is imported technology. That is the ladder the owner asked
+its own hunt; and only the deluxe set is imported technology. That is the ladder the user asked
 for: *vary them along the axis*, tier by tier, biome by biome.
 
 ### 4a. The Scald ladder, re-expressed on the matrix

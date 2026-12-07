@@ -1,6 +1,6 @@
 # The Bazaar — the scavenger trade window
 
-**Status: RULED (owner, 2026-09-13, bench sitting — same day as the liquids
+**Status: RULED (the user, 2026-09-13, bench sitting — same day as the liquids
 framework, which this integrates with).** Name canonized by the owner: **The
 Bazaar**. Identity per `design/NAMING_SCHEME_PLAN.md`: packageId
 `mandrake.rm.bazaar` · display `RimMandrake: The Bazaar` · namespace
@@ -52,7 +52,7 @@ Replacement: **one Harmony prefix on `WindowStack.Add`** — if the window
 SUBCLASS so any mod holding a `Dialog_Trade` reference still type-checks. This
 catches all eight sites plus modded callers without touching them. VERIFY at
 quicktest: MultipleTraders' picker and Trader Ships' trade action both end in
-vanilla `Dialog_Trade`. **Gift mode (owner-ruled): The Bazaar with haggling
+vanilla `Dialog_Trade`. **Gift mode (user-ruled): The Bazaar with haggling
 greyed** — one window everywhere; gifts show grid + intel, no duel.
 
 **Session plumbing.** Vanilla `TradeSession`/`TradeDeal`/`Tradeable` stay intact
@@ -122,7 +122,7 @@ bar), badge strip, banter strip, broker rows.
   ThingDef)`, called from exactly two places: the guarded `GetPriceFor` postfix
   and intel/broker rendering. Vanilla wealth, raid points, caravan valuations:
   untouched.
-- **Tag-absent worlds (public release, owner-ruled): procedural locality** —
+- **Tag-absent worlds (public release, user-ruled): procedural locality** —
   seed buckets from a stable hash of (faction, biome, tile ID); mild believable
   locality, zero authored data. Campaign always uses authored tags. Settings
   also offer flat ×1.0 (engine dormant).
@@ -142,13 +142,13 @@ Bands use the negotiator's Social skill (vanilla has no trade skill;
 | L4 Scarcity | Social 9+ | "only source of X in 30 days" | trader-visit log |
 | S1 Stolen-goods inkling | Social-scaled, no module | "this may be stolen" hint, confidence ∝ how distinct the item is (art, quality, named/unique, rare def) — generic bulk gives nothing | RimProperty ownership records |
 | D1 Trader read | droid module `RM_HagglerModule` | personality tag, patience meter AS NUMBERS, crit-odds hint | deterministic personality (§5) |
-| D2 Registry | droid module `RM_ManifestDecoder` | goods-origin flavor; definite stolen/lost flag + which owner notices; fall-salvage provenance reads as unowned (safe) | RimProperty lost-and-stolen registry |
+| D2 Registry | droid module `RM_ManifestDecoder` | goods-origin flavor; definite stolen/lost flag + which the user notices; fall-salvage provenance reads as unowned (safe) | RimProperty lost-and-stolen registry |
 | D3 Transponder scan | droid module `RM_TransponderScanner` | reads the transponders goods radiate: stolen/lost flags on a trader's stock before a word is exchanged, and on a settlement's stock at arrival | live transponder emissions; RimProperty |
 | D4 Market analysis | droid module `RM_PriceAlmanac` | full history graphs; lowers every Social gate above by 2 | engine, all stores |
 
 **The deep layers are protocol-droid MODULES — droid parts, found, then
 fitted through Droidworks' surgery route (`Recipe_InstallDroidPart`), never
-carried items** (owner, 2026-09-20: *"This is why you bother with a flaked
+carried items** (the user, 2026-09-20: *"This is why you bother with a flaked
 combat droid like C-3PO and gives him a reason to exist."*). All four fit on one
 droid, installed as you find them; no slot limit. Campaign placement is
 RimUtinni data.
@@ -164,30 +164,30 @@ RimUtinni data.
   second. Live protocol droids: `RSW_DW_Race_OuterRim_ProtocolDroid`,
   `RSW_DW_Race_guy762_DroidRace_GE3PD`.
 - **The droid's shipped ±6% trade advantage stays** (`PerSideAdvantage`,
-  symmetric — a trader's droid works against you, both-or-neither cancels; owner
+  symmetric — a trader's droid works against you, both-or-neither cancels; the user
   2026-09-06: *"dangerous not to"*). Modules ADD the intel unlocks on top of it.
 - **Why the droid is the reader**: protocol droids "speak" the language of trade
   droids — how Star Wars handles databases and data formats.
 - `RM_PriceAlmanac` is a market-data-analysis module; `RM_ManifestDecoder` is a
   registry of known lost and stolen goods; `RM_TransponderScanner` (working name, not
-  the owner's — he named no def) is a distinct second scanner (transponders,
+  the user's — the user named no def) is a distinct second scanner (transponders,
   not records). Without `RM_HagglerModule` the
   meter is hidden — you haggle *blind*, which is the point.
 
-**Stolen goods — RULED IN, integrated with RimProperty** (owner, 2026-09-20:
+**Stolen goods — RULED IN, integrated with RimProperty** (the user, 2026-09-20:
 *"The stolen goods angle is brilliant and now must be included as integration
 with the property mod."*). Stolen goods are cheaper to buy; buying them *"may
-gain the wrath of the owner or even raids."* S1 gives the ungated inkling; D2
+gain the wrath of the user or even raids."* S1 gives the ungated inkling; D2
 and D3 give certainty. The player did not fall from space — the fall's wrecks
 are someone else's, and knowing a thing is fall-salvage is what makes it safe to
-buy. Owner: *"worth its own awesome design pass to expand"* — that pass is owed
+buy. The user: *"worth its own awesome design pass to expand"* — that pass is owed
 and carried by `BAZAAR_STOLEN_GOODS_PROPERTY_1`; this doc records the rulings,
 not the mechanics. Lead, not a commitment here: injected wreckage in the fall
 zone can seed quests about lost cargo of interest.
 
 ## 5. The haggle duel — WHOLE-DEAL (owner-ruled)
 
-**Owner, 2026-09-13: haggling is over the whole deal, not per item** — "haggling
+**The user, 2026-09-13: haggling is over the whole deal, not per item** — "haggling
 for the whole deal seems really like the only important thing. Otherwise it's
 monotonous to do it on each item." So: assemble the basket in the grid, then the
 duel happens at the deal stage — confirm-time IS the dramatic moment.
@@ -247,7 +247,7 @@ ship FIRST and are the permanent fallback).
   the NEXT exchange; one outstanding call per session; budget N per session
   (default 5) under the Oracle global budget/kill-switch. CLI missing → detect
   once, disable for the save session, pools carry everything, no log spam.
-- **Launch posture (owner-ruled): DORMANT until `ORACLE_EXPERIMENT_SPIKE_1`'s
+- **Launch posture (user-ruled): DORMANT until `ORACLE_EXPERIMENT_SPIKE_1`'s
   live proof lands** — the authored pools are the day-one experience; the LLM
   consumer flips on afterward.
 
@@ -262,8 +262,8 @@ crit spoils on/off · banter (hard off switch; auto-off without CLI) · broker t
 ## 8. Displacement & compat
 
 **Deactivate when The Bazaar lands** (a mod-list change scheduled with the
-owner, rimworld-start-prep discipline — and only AFTER absorbing what each
-does well, per the owner): Trade UI Revised and Vanilla Trading Expanded.
+the user, rimworld-start-prep discipline — and only AFTER absorbing what each
+does well, per the user): Trade UI Revised and Vanilla Trading Expanded.
 (Utility Columns was wrongly listed here at first — it is a BUILDING mod,
 structural roof-bearing columns, despite its `nephlite.orbitaltradecolumn`
 packageId; it stays untouched.) **VTE unwind**: it substitutes MarketValue globally
@@ -274,7 +274,7 @@ logs missing-component Scribe warnings — **rehearse on a save copy first**
 assembly before judging the save safe). TradeHelper stays inactive (wishlist
 absorbed).
 
-**The tier crossing — owner-ruled 2026-09-20: generic concept, Star Wars
+**The tier crossing — user-ruled 2026-09-20: generic concept, Star Wars
 body.** The D-layers are not "protocol droid" features at the RimMandrake tier.
 The Bazaar owns the ABSTRACT role — *a machine that can negotiate for you*,
 carrying module slots and a liveness test — and ships it as a def other mods
@@ -346,7 +346,7 @@ remote trade (communicators ubiquitous) · "functional" = the shipped
 add on top · all modules on one droid, no slot limit · almanac REPLACED by a
 market-data-analysis module, same function (pre-collapse book fiction dead) ·
 stolen goods RULED IN with RimProperty: ungated Social inkling ∝ item
-distinctiveness, stolen = cheaper, owner wrath up to raids, decoder = registry of
+distinctiveness, stolen = cheaper, the user wrath up to raids, decoder = registry of
 lost/stolen goods, a distinct second scanner reads transponders on traders and
 settlements, fall-salvage reads as safe · *"The player didn't fall from space"* ·
 stolen-goods design pass owed → `BAZAAR_STOLEN_GOODS_PROPERTY_1` · lead only:

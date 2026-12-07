@@ -18,8 +18,8 @@ In short:
   - Design Versions;
   - refusals that carry a path to pass;
   - explicit delegation boundaries.
-- The project is **Lukas Mandrake's passion project and his laboratory**. There he tries new ideas for agents,
-  factories, orchestration strategies and workflows. The ideas that survive inform his research elsewhere.
+- The project is **Lukas Mandrake's passion project and the user's laboratory**. There the user tries new ideas for agents,
+  factories, orchestration strategies and workflows. The ideas that survive inform the user's research elsewhere.
 - The domain is the experimental design, not a hobby that needed tooling.
   - A colony sim is **low-consequence**. An agent given real autonomy cannot hurt anyone here.
   - A colony sim is **deeply, intuitively understandable at every step**. A human can look at a screen and know
@@ -73,7 +73,7 @@ The project is a RimWorld 1.6 campaign, run as an agent-built, agent-moderated g
 ### Login/token
 
 - An in-game LLM call runs `claude -p "<prompt>"`. The call authenticates via the normal Claude Code / `claude.ai`
-  login, **never a hosted API key** (owner ruling, 2026-09-05).
+  login, **never a hosted API key** (the user's ruling, 2026-09-05).
 - `rimflow/login_watch.py` (in `src/RimMandrake/`) watches the health of that login but holds no credential.
   `infrastructure/agents/` holds no credential either.
 - `mcp__rimsage__*` (RimSage) is a Windows-only MCP tool for def and About.xml lookups, used from the Windows side.

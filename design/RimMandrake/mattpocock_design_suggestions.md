@@ -12,10 +12,10 @@ from this file is `D:\Luke\dev\RimMandrake\design\RimMandrake\2026-11-07-pocock-
 Pocock's set is a small, honest, well-documented kit for one problem: agents speed up code entropy, so a human should own
 the shape of the code (where the seams go, what each interface promises) and let agents fill in behind it. Most of the
 *process* we already have in stronger, measured forms (question cards, Deep-Design-3x2, mutate-your-checker, the Designer,
-functional scripts). What we do **not** have is his **vocabulary for code shape** (deep module, seam, the deletion test,
+functional scripts). What we do **not** have is the user's **vocabulary for code shape** (deep module, seam, the deletion test,
 "one adapter is a hypothetical seam") and **any place where code seams are agreed before code is written**: today our
 agreed things are experience-level bars (north stars), never module interfaces. That gap is the only thing here worth a
-trial, and it is exactly what his talk asks him to take on. Install nothing; lift four ideas (listed at the end) into our
+trial, and it is exactly what the user's talk asks the user to take on. Install nothing; lift four ideas (listed at the end) into our
 own briefs, and test them on real work first.
 
 ## The talk he watched
@@ -25,7 +25,7 @@ Broke: Why Software Fundamentals Matter More Than Ever"*), AI Engineer, about 18
 (id `v4F1gFy-hqg`; page https://ai.engineer/talks/v4F1gFy-hqg-software-fundamentals-for-ai-coding). Its chapters, per
 the AI Engineer page: shared understanding, verbose AI, feedback and TDD, "brain strain". It pushes back on "specs to code,
 code is cheap". The companion article, *"How to make codebases AI agents love"*
-(https://www.aihero.dev/how-to-make-codebases-ai-agents-love), states the split he is weighing as a **grey box**: you
+(https://www.aihero.dev/how-to-make-codebases-ai-agents-love), states the split the user is weighing as a **grey box**: you
 design and control the interface, the agent owns the implementation, and tests lock the module's behaviour at its
 interface. **Caveat: I read search summaries of both, not a transcript or the article itself** (this run had no page
 fetcher). The repo's README sections #1 to #4 restate the same argument and are the primary text used below.
@@ -47,7 +47,7 @@ ends when the frontier is empty and the user confirms shared understanding. `gri
 grilling" and is user-invoked only.
 
 **Keep:** *the frontier round.* Ask every independent question at once, never one that depends on an answer not yet
-given. It is a batching rule with a reason, and it cuts rounds, not questions (his docs: "thirteen questions in about
+given. It is a batching rule with a reason, and it cuts rounds, not questions (the user's docs: "thirteen questions in about
 three rounds").
 
 **Rating:** novelty 2, complexity 1, insight 3.
@@ -56,11 +56,11 @@ three rounds").
 time), the Designer's dialectic stage 1 (`D:\Luke\dev\RimMandrake\src\RimMandrake\rimflow\roles\designer_dialogue.md`),
 and the rule that facts are found, never asked (global CLAUDE.md, "run it yourself").
 
-**Conflicts.** "Interview relentlessly" collides with *"Nearly everything including art"* (owner, 2026-10-22,
-`D:\Luke\dev\RimMandrake\design\RimMandrake\delegation_policy.md` §1): grilling him on a §1 class (technical, scope, design detail) is a leak, not a courtesy.
-His own explainer names the worst failure mode as **passivity**, "agreed, agreed, agreed for forty questions", which
+**Conflicts.** "Interview relentlessly" collides with *"Nearly everything including art"* (the user, 2026-10-22,
+`D:\Luke\dev\RimMandrake\design\RimMandrake\delegation_policy.md` §1): grilling the user on a §1 class (technical, scope, design detail) is a leak, not a courtesy.
+The user's own explainer names the worst failure mode as **passivity**, "agreed, agreed, agreed for forty questions", which
 produces a plan the agent wrote and the human nodded at; at our scale that is the default outcome. And it is text-only:
-it has no way to show him something, which is how he specifies.
+it has no way to show the user something, which is how the user specifies.
 
 **Verdict: adapt.** Teach `question-card` sessions the frontier rule (independent cards in one batch; dependent cards
 wait). Do not install.
@@ -78,14 +78,14 @@ instead of a sentence. And *the three-part ADR test*, which is a good filter for
 
 **Rating:** novelty 3, complexity 3, insight 4.
 
-**We already have:** ADRs in substance: owner rulings with dates in `D:\Luke\dev\RimMandrake\design\RimMandrake\standing_rulings.md`, `D:\Luke\dev\RimMandrake\design\RimMandrake\biome_rulings.md` and the
-ledger's `--owner-said` / `--by-card` events, which are stronger than ADRs because they carry his words. Glossary entries
+**We already have:** ADRs in substance: the user's rulings with dates in `D:\Luke\dev\RimMandrake\design\RimMandrake\standing_rulings.md`, `D:\Luke\dev\RimMandrake\design\RimMandrake\biome_rulings.md` and the
+ledger's `--owner-said` / `--by-card` events, which are stronger than ADRs because they carry the user's words. Glossary entries
 exist but are scattered: `design/RimMandrake/biome_rulings.md`'s "Say which greatbole you mean" is a textbook `_Avoid_` entry
 (`RM_Greatbole` vs `RUT_GreatboleHeartwood` vs `RUT_GreatboleCore`), and `D:\Luke\dev\RimMandrake\design\NAMING_SCHEME_PLAN.md` fixes prefixes.
 No `GLOSSARY.md` exists anywhere in the repo (checked with `git ls-files`).
 
 **Conflicts.** Assumes one `GLOSSARY.md` at the root plus `docs/adr/NNNN-*.md`; we keep neither and the numbering is
-banned here (*"EVERY ITEM IS NAMED, NOT NUMBERED"*, owner 2026-08-20). A new doc kind also needs an owner, or it decays
+banned here (*"EVERY ITEM IS NAMED, NOT NUMBERED"*, the user 2026-08-20). A new doc kind also needs the user, or it decays
 like any dump. The explainer itself reports the open complaint that answers land "into the conversation only" and no
 record links a resolved answer to a spec, ticket and test.
 
@@ -113,8 +113,8 @@ independent source of truth to assert against, and without one you get a tautolo
 measures), `grader-validation`, selftests with mutants, and the 2026-08-26 ruling that the builder writes its own
 verification (accepted for speed).
 
-**Conflicts.** "Confirm seams with the user" is a §1 technical call under `D:\Luke\dev\RimMandrake\design\RimMandrake\delegation_policy.md`; it becomes his only if
-he takes the more-involved option. Red-first per slice fits pure logic and geometry (our offline Python sweeps) and does
+**Conflicts.** "Confirm seams with the user" is a §1 technical call under `D:\Luke\dev\RimMandrake\design\RimMandrake\delegation_policy.md`; it becomes the user's only if
+the user takes the more-involved option. Red-first per slice fits pure logic and geometry (our offline Python sweeps) and does
 not fit live-game behaviour, where the red is a proof run on a shared game. The skill's own explainer warns against
 browser/e2e tests first: our analogue is a live proof first, and it is equally slow.
 
@@ -178,7 +178,7 @@ CDNs**, which its own docs say breaks silently offline or behind an SRI hook; ou
 assumes `GLOSSARY.md` and ADRs. The grilling loop after the report is its most complained-about part ("borderline
 unusable"), and at our size (rimflow alone is 394 code files, 164k lines) a whole-repo survey is a context bomb.
 
-**Verdict: adapt** as a one-module survey on a measured hot spot, report in `Transient/`, no grilling unless he picks a
+**Verdict: adapt** as a one-module survey on a measured hot spot, report in `Transient/`, no grilling unless the user picks a
 card. This is a trial candidate.
 
 ### `prototype`
@@ -194,7 +194,7 @@ build the thing, look, answer in one line.
 
 **Rating:** novelty 2, complexity 2, insight 4.
 
-**We already have:** "show before you ask" (`D:\Luke\dev\RimMandrake\src\RimMandrake\rimflow\roles\designer_dialogue.md`, Drawing requirements out of him), review sheets,
+**We already have:** "show before you ask" (`D:\Luke\dev\RimMandrake\src\RimMandrake\rimflow\roles\designer_dialogue.md`, Drawing requirements out of the user), review sheets,
 savegames for options, Artisan's contrast sheets ("got a decision in one look", `D:\Luke\dev\MandrakeWorkflows\skills\artisan\references\learned.md`), and
 the geometry-offline-in-Python-first rule, which is the same "pure module first" idea.
 
@@ -254,7 +254,7 @@ a test yet.
 
 **Conflicts.** The Iron Law contradicts the builder-writes-its-own-verification ruling (2026-08-26) and the
 offline geometry sweep (a sweep is a measurement, not a red test), and "delete it, start over" is the review ceremony that
-*"use it, break it, grow"* (owner, 2026-11-02) rules out. The repo also holds 72 script files; none was run.
+*"use it, break it, grow"* (the user, 2026-11-02) rules out. The repo also holds 72 script files; none was run.
 
 **Verdict: skip the skill; lift Name the Break** into the builder and Codex review briefs.
 
@@ -282,7 +282,7 @@ here, banned here (numbering), or contradicts a placement rule (`Transient/`).
 
 1. **The deletion test, and one adapter = hypothetical seam** (codebase-design). For the builder and Codex review briefs.
 2. **Tautological / implementation-coupled tests by name, plus Name the Break** (tdd, obra). For the builder and Codex review briefs.
-3. **Seams agreed before code, for the few modules that matter** (tdd). The only place his added involvement would buy
+3. **Seams agreed before code, for the few modules that matter** (tdd). The only place the user's added involvement would buy
    something we lack. A trial, not a rule.
 4. **Hot spots first** (improve-codebase-architecture). Decide where to look from `git log`, not from taste.
 
@@ -303,7 +303,7 @@ a labelled section of the Codex review brief.
 | `wayfinder`, `to-tickets`, `implement` | skip | rimflow and the Designer do this |
 | Pocock `code-review` | adapt | Fowler smell baseline into the Codex brief |
 | RobMitt `grill-me` | skip | question-card is a superset |
-| obra `test-driven-development` | skip, lift one idea | Name the Break; the Iron Law fights two of his rulings |
+| obra `test-driven-development` | skip, lift one idea | Name the Break; the Iron Law fights two of the user's rulings |
 | listings and guides | skip | they lag the repo; read `docs/` instead |
 
 ## What the design pass that followed found
@@ -315,4 +315,4 @@ a labelled section of the Codex review brief.
   pile up), copies of harness helpers no prompt told them were shared, and proof rows deleted without a record.
 - The top trial is free: mutate the callers of the project's pure kernel gates (38 truth-table tests in 21 mods restate
   one-line gates) and see whether caller mistakes escape.
-- Owning interfaces himself: not yet; if he wants it, one module, about 20 minutes a week for four weeks.
+- Owning interfaces the user: not yet; if the user wants it, one module, about 20 minutes a week for four weeks.

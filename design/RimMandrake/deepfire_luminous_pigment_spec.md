@@ -48,7 +48,7 @@ What the player gets, in one line each (rulings, `DEEPFIRE_PIGMENT_MOD_1`):
   prestige family (the vermilion) is master chefs only, never a lottery.
 - Everything above is a Mod Settings toggle or number (§7).
 
-**What is NOT in it:** curing (dropped — owner, typed: *"Curing sounds good but I'm not sure how to
+**What is NOT in it:** curing (dropped — the user, typed: *"Curing sounds good but I'm not sure how to
 achieve that since it can be used on so many item types, so best to drop it."*); hue-cycling or
 shifting-colour light (disliked — it clashes with the ship's god-mood lighting language,
 `ship_distinctive_features.md` §9); specular shine (impossible in the engine,
@@ -70,7 +70,7 @@ of this mod.
 Today the Scald mod carries the placeholders. Both move here; the Scald keeps only its biome-side
 use of them.
 
-**The mat is named crowncarpet everywhere** (owner, typed, 2026-09-25 16:16: *"Crowncarpet"*). The
+**The mat is named crowncarpet everywhere** (the user, typed, 2026-09-25 16:16: *"Crowncarpet"*). The
 name *welcome blanket* is retired from every def, label, description, letter and doc — the
 renames are listed below and in §2.2, and the design docs that still carry the old name
 (`sea_dive_maps_spec.md`, `design/Jawa/worldbuilding/biomes/the_scald.md`,
@@ -108,7 +108,7 @@ in the Scald"*; Scald floor sitting 2026-09-25 15:19, `SEA_DIVE_MAPS_BUILD_1`: t
 - **The Scald's shore margin:** the biome's `wildPlants` row carries the density; the
   `RUT_ScaldMarginMat` terrain tag does the placement — unchanged mechanism, moved authority.
 - **The Scald's floor (the dive map, `sea_dive_maps_spec.md`):** crowncarpet is **produced by the
-  bottom-walkers** — `RM_Vuuul`, *the Mighty Vu'uul* (owner-named 2026-09-25). Each walker carries
+  bottom-walkers** — `RM_Vuuul`, *the Mighty Vu'uul* (named by the user, 2026-09-25). Each walker carries
   a `RM_CompMatLayer` (defined here, tagged onto the `RM_Vuuul`
   PawnKind by the Scald's own patch under `MayRequire="mandrake.rm.luminouspigment"`): every
   `matLayIntervalTicks` (default 2500) while the walker is moving, it spawns one `RM_Crowncarpet`
@@ -138,7 +138,7 @@ in the Scald"*; Scald floor sitting 2026-09-25 15:19, `SEA_DIVE_MAPS_BUILD_1`: t
 ### 2.3 The Deepfire press
 
 `RM_DeepfirePress` — *deepfire press*. Look: **a press and an alchemical setup welded together**
-(owner, typed) — a screw press on one half, retorts and a coil on the other, both on one iron bed.
+(the user, typed) — a screw press on one half, retorts and a coil on the other, both on one iron bed.
 `WorkTableBase`-derived (`Building_WorkTable`), size **3×1**, `rotatable`, `Graphic_Multi`,
 `altitudeLayer Building`, `passability PassThroughOnly`, flammability 0.4, `MaxHitPoints 200`,
 `WorkToBuild 3000`, cost **steel 90 + component 3 + wood 30** (an early-industrial bench; it is
@@ -179,13 +179,13 @@ Crafting XP, `skillRequirements` none:
 → **2 × `RM_Deepfire`**. Two per plant is the rate every number in §3 and §7 is tuned against
 (`pressYield` setting). The recipe ignores ingredient quality; product has no quality.
 
-**Campaign (Utinni) variant — patch in `src/RimUtinni/UtinniPatches`, not this mod.** Owner,
+**Campaign (Utinni) variant — patch in `src/RimUtinni/UtinniPatches`, not this mod.** The user,
 typed, 2026-09-25 15:42: *"PoisonForest all the way. It's called Stillfluid, a sort of universal
 preservative and fixative. Comes from the Thornwillow, a succulent-like tuberous growth that's
 brightly colored, unattractive, and vaguely threatening-looking (very toxic)."*
 
 - **`RUT_Stillfluid`** — *stillfluid*, the fixative. A **universal** preservative and fixative
-  (his words), so it is a Poison Forest good in its own right, not a Deepfire-only reagent:
+  (the user's words), so it is a Poison Forest good in its own right, not a Deepfire-only reagent:
   Deepfire is its first consumer, and other recipes (taxidermy, preserved food, a mounted head)
   may take it later. Item def, ~ `Neutroamine`'s stats, exotic-trader stock; **defined by the
   Poison Forest mod**, not here.
@@ -378,7 +378,7 @@ is Scribed so removal-and-reapply cannot farm it.
   (a 1×1 chair gets the flat once, a 2×2 table twice, capped — "scaled by size", card 1) and
   `baseBeauty` is the stat before our part. Defaults **flat 3, pct 25 %**, both settings. A
   wall (beauty 0) gets +3; a Good-quality steel bed (beauty ~6 with quality) gets +3 + 1.5.
-- **Floors — all three** (owner, typed, 16:16: *"All three"*): glow (§3.6), a **per-tile beauty
+- **Floors — all three** (the user, typed, 16:16: *"All three"*): glow (§3.6), a **per-tile beauty
   bonus**, and a **room bonus per 10 coated tiles**.
   - *Per tile*: floor beauty is `TerrainDef.statBases` read by `BeautyUtility.CellBeauty`, so a
     per-cell value needs a postfix there: `+= floorBeautyPerCell` (default **0.5**) for any cell
@@ -418,7 +418,7 @@ chose **sumptuary reactions** — nobles/high-status pawns pleased wearing/ownin
 wearers draw titled pawns' disapproval — and the 15:42 card confirmed **reactions only**. **No
 such engine exists yet** (MEASURED 2026-09-25:
 `sumptuary`/`tyrian` match nothing under `src/`, `design/` or the live items — the "purple engine"
-is the owner's name for the mechanism in `real_world_lacquer.md` §Tyrian purple, and Deepfire is
+is the user's name for the mechanism in `real_world_lacquer.md` §Tyrian purple, and Deepfire is
 its first user). So this mod ships the engine as a **reusable, generic** piece in its own
 namespace, and a future Tyrian-purple-like good hooks it with one `DefModExtension`.
 
@@ -559,12 +559,12 @@ the family's own, fixed.
 
 | # | family | hediff | what glows | tier I | tier II | tier III | lean |
 |---|---|---|---|---|---|---|---|
-| 1 | **Skin-glow** (owner: body part glows) | `RM_Glow_Skin` | one limb / torso patch, pale cyan; r 1.0 / 1.5 / 2.5 | Beauty +1; light r 1.0 | Beauty +2; glowing-target rule (§3.4) applies at night | Beauty +3; r 2.5; SocialImpact +10 % (people stare) | **gift** with a combat cost |
-| 2 | **Eye-glow** (owner: eyes glow, blindness) | `RM_Glow_Eyes` | the eyes, gold; r 0.5 / 0.8 / 1.2 | Sight −10 %; night-work: no penalty from darkness for this pawn (`StatPart_Glow` exemption — UNMEASURED hook, else Sight only) | Sight −35 % | **blind** (Sight 0 %); the eyes are two coals, r 1.2 | **curse** with one gift |
-| 3 | **Cranial glow** (owner: euphoria, major sleep disruption) | `RM_Glow_Cranial` | the skull, dim violet through the scalp; r 0.6 at III only | mood +4; RestFallRate ×1.15 | mood +8; RestFallRate ×1.4; Rest can't exceed 80 % | mood +12 (permanent euphoria); RestFallRate ×1.8; random *"lit dreams"* wake-ups (rest halts at 60 %) | mixed, tilted **gift** for a night-shift colony |
-| 4 | **Neural glow** (owner: tremors, speed-up, sleep disruption) | `RM_Glow_Neural` | none visible until III (faint tracery, white) | MoveSpeed +0.1; Manipulation −4 % | MoveSpeed +0.25; Manipulation −10 %; RestFallRate ×1.25 | MoveSpeed +0.4; Manipulation −20 % (tremor); RestFallRate ×1.5; ShootingAccuracy −5 % | **mixed** |
-| 5 | **Mouth-glow** (owner: ugliness, haggling buff) | `RM_Glow_Mouth` | the mouth, teeth and tongue, orange; r 0.5 / 0.7 / 1.0 | Beauty −1; NegotiationAbility +10 % | Beauty −2; NegotiationAbility +25 %; TradePriceImprovement +5 % | Beauty −3 (a lantern jaw); NegotiationAbility +40 %; TradePriceImprovement +10 %; SocialImpact +15 % | **gift** for a trader, curse for anyone else |
-| 6 | **Body-products glow** (owner: ugliness, negative mood) | `RM_Glow_Products` | the pawn's filth: vomit, blood filth, and toilets (Dubs) glow — `RM_Glow` variants of the filth defs spawned in place of the vanilla ones (postfix `FilthMaker.TryMakeFilth` when the source pawn has the hediff) | Beauty −1; mood −2 (*"my leavings glow"*) | Beauty −2; mood −5; blood filth glows r 1.0 (a wounded pawn leaves a trail) | Beauty −3; mood −8; the pawn's *corpse* glows | pure **curse** — the joke family, kept because the owner named it |
+| 1 | **Skin-glow** (the user: body part glows) | `RM_Glow_Skin` | one limb / torso patch, pale cyan; r 1.0 / 1.5 / 2.5 | Beauty +1; light r 1.0 | Beauty +2; glowing-target rule (§3.4) applies at night | Beauty +3; r 2.5; SocialImpact +10 % (people stare) | **gift** with a combat cost |
+| 2 | **Eye-glow** (the user: eyes glow, blindness) | `RM_Glow_Eyes` | the eyes, gold; r 0.5 / 0.8 / 1.2 | Sight −10 %; night-work: no penalty from darkness for this pawn (`StatPart_Glow` exemption — UNMEASURED hook, else Sight only) | Sight −35 % | **blind** (Sight 0 %); the eyes are two coals, r 1.2 | **curse** with one gift |
+| 3 | **Cranial glow** (the user: euphoria, major sleep disruption) | `RM_Glow_Cranial` | the skull, dim violet through the scalp; r 0.6 at III only | mood +4; RestFallRate ×1.15 | mood +8; RestFallRate ×1.4; Rest can't exceed 80 % | mood +12 (permanent euphoria); RestFallRate ×1.8; random *"lit dreams"* wake-ups (rest halts at 60 %) | mixed, tilted **gift** for a night-shift colony |
+| 4 | **Neural glow** (the user: tremors, speed-up, sleep disruption) | `RM_Glow_Neural` | none visible until III (faint tracery, white) | MoveSpeed +0.1; Manipulation −4 % | MoveSpeed +0.25; Manipulation −10 %; RestFallRate ×1.25 | MoveSpeed +0.4; Manipulation −20 % (tremor); RestFallRate ×1.5; ShootingAccuracy −5 % | **mixed** |
+| 5 | **Mouth-glow** (the user: ugliness, haggling buff) | `RM_Glow_Mouth` | the mouth, teeth and tongue, orange; r 0.5 / 0.7 / 1.0 | Beauty −1; NegotiationAbility +10 % | Beauty −2; NegotiationAbility +25 %; TradePriceImprovement +5 % | Beauty −3 (a lantern jaw); NegotiationAbility +40 %; TradePriceImprovement +10 %; SocialImpact +15 % | **gift** for a trader, curse for anyone else |
+| 6 | **Body-products glow** (the user: ugliness, negative mood) | `RM_Glow_Products` | the pawn's filth: vomit, blood filth, and toilets (Dubs) glow — `RM_Glow` variants of the filth defs spawned in place of the vanilla ones (postfix `FilthMaker.TryMakeFilth` when the source pawn has the hediff) | Beauty −1; mood −2 (*"my leavings glow"*) | Beauty −2; mood −5; blood filth glows r 1.0 (a wounded pawn leaves a trail) | Beauty −3; mood −8; the pawn's *corpse* glows | pure **curse** — the joke family, kept because the user named it |
 | 7 | **Blood-glow** | `RM_Glow_Blood` | open wounds and bleeding, red; r 0.8 at any bleeding wound | MedicalTendQuality received +10 % (the surgeon sees everything) | +20 %; BleedRate ×1.15 | +30 %; BleedRate ×1.4; bleeding pawn lights r 1.5 | mixed, **gift** at I, dangerous at III |
 | 8 | **Marrow-glow** | `RM_Glow_Marrow` | none visible; the bones are alight | ImmunityGainSpeed +10 %; HungerRate ×1.1 | +25 %; HungerRate ×1.25 | +45 % (shrugs off plague); HungerRate ×1.5; ComfyTemperatureMin +5 °C (runs hot) | **gift** paid in food |
 | 9 | **Hair-glow** | `RM_Glow_Hair` | hair/fur, colour = hair colour; r 0.8 / 1.2 / 1.8 | Beauty +1 | Beauty +2; glowing-target rule applies | Beauty +2; r 1.8; the hair is a beacon: glowing-target factor ×1.5 instead of ×1.25 | cosmetic **gift**, combat curse |
@@ -574,14 +574,14 @@ the family's own, fixed.
 | 13 | **Lung-glow** (ember breath) | `RM_Glow_Lungs` | breath flecks in cold air, amber (a `CompFleckEmitterLongTerm` on the hediff's comp, `Fleck_RadialSparks` scaled down, `engine_feasibility.md` §3) | Talking +10 % | Talking +20 %; Breathing −8 % | Talking +30 %; Breathing −20 %; ToxicResistance +20 % (the fire cooks the air) | **mixed** |
 | 14 | **Whole-body glow** (the vermilion) | `RM_Glow_Whole` | everything, the pawn's skin colour; r 1.5 / 2.5 / 3.5 | Beauty +3; glowing-target rule; mood +2 | Beauty +5; r 2.5; SocialImpact +15 %; RestFallRate ×1.2 | Beauty +8; r 3.5 (a walking lamp); factor ×1.5; RestFallRate ×1.4; **cannot be hidden** — Ishko −Medium on reaching III | the **prestige** family; **master chefs only** (card, 16:01): its steered recipe needs Cooking 14 and it is **never rolled at random** — weight 0 in the plain dish and excluded from every steered miss |
 
-Fourteen families. Owner examples are 1–6 verbatim; 7–14 extend them along the same axes
+Fourteen families. The user examples are 1–6 verbatim; 7–14 extend them along the same axes
 (where it glows → what it costs → what it buys). Every stat in the table is a `HediffStage`
 field or a `StatOffset`/`StatFactor` on the stage; the two flagged UNMEASURED cells (eye-glow's
 darkness exemption, gut-glow III's diet) have XML-only fallbacks.
 
 ### 6.4 Random-roll weights and normalisation
 
-The unsteered dish rolls with weights: families 1–6 (the owner's) **12 each**, 7–13 **6
+The unsteered dish rolls with weights: families 1–6 (the user's) **12 each**, 7–13 **6
 each**, 14 **0** (the vermilion is steered-only — card, 16:01; the slider for it is fixed at 0
 and not shown). A steered miss re-rolls with the intended family and the vermilion excluded.
 Normalisation is
@@ -723,8 +723,8 @@ Checked first (rule of 2026-09-20): `infrastructure/artpipe/done/`, `_artsrc/`,
 render, and fresh variants** — two more jar variants (one pearl-white with a rainbow sheen, since
 the pigment supplies glow rather than colour; one single glowing jar) and two more mat variants
 generated with `rutwelcomeblanket_v1` as a style note (⚠️ never as `reference=`, that triggers
-reskin-validate). The owner picks the jar and the mat set there; whatever he keeps is wired,
-whatever he cuts is not regenerated. `Graphic_Random` on the plant wants 2–3 kept variants.
+reskin-validate). The user picks the jar and the mat set there; whatever the user keeps is wired,
+whatever the user cuts is not regenerated. `Graphic_Random` on the plant wants 2–3 kept variants.
 
 Owed (queue via `fill_queue.py` under `DEEPFIRE_PIGMENT_MOD_1`; the sheet's variants first, the
 rest with it; sizes per `art-downscale-legibility` memory — 256 for 1×1, 512 for larger
@@ -752,7 +752,7 @@ one line above plus the `generating-rimworld-sprites` skill.
 
 Ordered so every step ships something provable and the riskiest engine bet is first. Each proof
 is a quicktest (`rimworld-debug-testing`) on the minimal list + this mod (+ the named soft
-dependency where the step needs it); ALL five expansions stay on (owner ruling 2026-09-19).
+dependency where the step needs it); ALL five expansions stay on (the user's ruling 2026-09-19).
 Nothing here needs a cold load until step 12.
 
 | # | build | proof |

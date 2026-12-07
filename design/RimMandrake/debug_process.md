@@ -1,6 +1,6 @@
 # How we debug — debug through the script, leave the harness behind
 
-status: **OFFICIAL**, owner rulings 2026-10-01 · binds the Conductor and every helper and subagent
+status: **OFFICIAL**, the user's rulings 2026-10-01 · binds the Conductor and every helper and subagent
 
 ## 0. The rule
 
@@ -14,9 +14,9 @@ status: **OFFICIAL**, owner rulings 2026-10-01 · binds the Conductor and every 
    - guards for the theories that proved false but are worth knowing.
 
    Nothing that found a bug lives only in `Transient/` or in a conversation.
-5. Stuck → GPT, **early**, for hypotheses to test, never for a verdict. Still stuck → the owner.
+5. Stuck → GPT, **early**, for hypotheses to test, never for a verdict. Still stuck → the user.
 
-The owner, 2026-10-01, typed: *"Initial debugging will always be debugging new code as
+The user, 2026-10-01, typed: *"Initial debugging will always be debugging new code as
 well as new validation scripts. And that's good. They evolve together."* And on poking:
 *"It's more a sense of writing the final acceptance from a poking session. Capture what
 you learned in terms of tests to detect this from now on. Including other theories that
@@ -24,7 +24,7 @@ proved false but would be informative to know."*
 
 ## 1. Keep the bridge busy
 
-Owner, 2026-10-01, typed: *"Multitasking to keep the bridge active is a good
+The user, 2026-10-01, typed: *"Multitasking to keep the bridge active is a good
 idea. That's what we want to maximize. Live bridge usage. In fact that's a great metric to track."*
 The bridge holder always has a next script to run:
 
@@ -40,7 +40,7 @@ The tracked metric is bridge utilization (active driving and ticking time over h
 
 **Use the existing machinery and build no parallel system.** A first script is a modcheck `Suite` in
 `src/<tier>/<Mod>/validation.py`. Its chains run on a live site. `northstar_driver` runs the same suite fast
-(`USE_SUITE = True` in a `northstar_plan.py`). A `@bar` in a plan is for the owner's validated bars only. Functional
+(`USE_SUITE = True` in a `northstar_plan.py`). A `@bar` in a plan is for the user's validated bars only. Functional
 checks belong in the suite.
 
 1. **Intended-function bars.** Write one line for each thing that the mod is for. Put the lines in the mod's walk
@@ -99,7 +99,7 @@ member's lines.
 **How passing is recorded.** `modcheck.status.record_run` is the only record. `record_run` writes `modcheck_status.json` under a
 lock. The record is hash-bound: any edit to the mod makes the record STALE (the `code_review_status.py` discipline).
 **The functional script passed** = `GREEN` (no hashed north star), or `DRAFT-CHECKLIST` / `PENDING-OWNER-REVIEW`
-(passed; only the owner's layer is incomplete). **Not passing** = `RED`, `REFUSED`, `NEVER RUN`.
+(passed; only the user's layer is incomplete). **Not passing** = `RED`, `REFUSED`, `NEVER RUN`.
 
 ## 3. The debugging ladder
 
@@ -109,7 +109,7 @@ Walk the ladder in order. Stop at the first rung that settles the bug.
   - **LOAD** (startup NRE, ConfigError, ModsConfig reset) → `Player.log`'s **first** exception.
   - **STATIC** (field, xpath, patch matching nothing, duplicate comp) → source, def dump, `validate_patch.py`, RimSage.
   - **BEHAVIOUR** → the mod's script.
-  - **VISUAL** → screenshot plus judge, or the owner.
+  - **VISUAL** → screenshot plus judge, or the user.
   - **HARNESS** (bridge tool, driver, site, result shape) → the driver's selftest and the schema lint.
 - **Rung 1: source first.** Write down what source cannot tell you. If source settles the bug, fix it there.
 - **Rung 2: run the script**, the relevant chains. Act on the outcome:
@@ -131,9 +131,9 @@ Walk the ladder in order. Stop at the first rung that settles the bug.
   was wrong.
 - **Rung 6: commit the check.** The commit names the class (MOD / SITE / HARNESS) and the check id.
 - **Rung 7: stuck → GPT** (§5).
-- **Rung 8:** two GPT rounds, no new evidence → the owner.
+- **Rung 8:** two GPT rounds, no new evidence → the user.
 
-**At the bench** (decision taken by question card): interactive work with the owner is the point there, and the
+**At the bench** (decision taken by question card): interactive work with the user is the point there, and the
 script does not lead. **Every bench session leaves a test behind whenever a machine can check the lesson.** Write the
 test in that sitting, or file it as a named item before the session ends.
 
@@ -151,14 +151,14 @@ three kinds). Offline tests can hold many "once wrong" checks, because offline r
 |---|---|---|
 | engine load errors | `Player.log`, **first** exception (not the loudest); `rimworld-load-round` | a preflight log gate if it can recur |
 | def / patch bugs | offline: source, def dump, `validate_patch.py`, RimSage | a state check only if it was visible only live |
-| visual quality, tuning by feel | screenshot + judge / owner; `rimworld-live-review` | a framing check on captured frames |
+| visual quality, tuning by feel | screenshot + judge / the user; `rimworld-live-review` | a framing check on captured frames |
 | flyers in flight | `Pawn_FlightTracker` state read **only**; never unattended live flight (ruled 3×) | the state read, as a check |
 | cold load, mod list, save migration | `rimworld-start-prep`, `rimworld-load-round`, `rimworld-savegame` | a tier fingerprint in preflight |
 | world, map, art authoring | iterate by LOOKING | nothing |
 | performance | none yet; no Boolean check, which would mislead | the sampling method, once one exists |
 | a result that is random by design, or a fault that shows only sometimes | a kind B scene or a kind C hunt (`standing_rulings.md` §Live tests have three kinds) | a forced scene, kind A where possible; after the fix, an offline check |
 
-**Short ambient visuals are not verified live with the owner watching** (owner, 2026-09-25, verbatim):
+**Short ambient visuals are not verified live with the user watching** (the user, 2026-09-25, verbatim):
 *"stop this live testing. It's wasting time. These tests should be first handled my northstar-type validations and screenshots and such."*
 A ripple, a puff or a flight animation first gets a north-star-style validation or an offline/screenshot check. A live
 session that a human watches is the escalation, only when those checks genuinely cannot answer the question. A
@@ -195,24 +195,24 @@ verdict, and no answer is never a success.
 
 🔑 **GPT's answer is a hypothesis, never a verdict.** Test each material claim with the strongest instrument that
 fits: a script check, source, the log, or a mod-set bisection. Nothing that GPT says closes an item or reaches the
-owner as a finding until someone has tested it.
+the user as a finding until someone has tested it.
 
 **Retention** (decision taken by question card). The prompt and the answer stay in `Transient/` for the 14-day shelf.
 Commit only the survivors, into the script, the walk and the commit: confirmed tests, and false theories worth knowing.
 
 ## 6. Who approves scripts, and the owner's bars
 
-Owner, typed: *"Agents absolutely can build and approve validation scripts and declare
+The user, typed: *"Agents absolutely can build and approve validation scripts and declare
 passing. I will periodically release adversarial agents and even gpt reviews to criticize
 them or grow them."*
 
-- **Functional scripts are agents' work, approved by agents.** A script runs green → the mod passes. No owner step.
-- **The owner's validated north-star bars are a separate layer and are untouched.** These bars are the hash-bound
+- **Functional scripts are agents' work, approved by agents.** A script runs green → the mod passes. No the user step.
+- **The user's validated north-star bars are a separate layer and are untouched.** These bars are the hash-bound
   `## north star` sections in walks with `state: VALIDATED`. `modcheck floor --all` re-derives which sections those
   are. CLAUDE.md's hash rule stands: a functional script never edits a hashed section. An agent may still draft
-  north-star lines (DRAFT). Three routes bind them: his `modcheck validate --owner-said`; `--delegated --judge-verdict`, for new bars only
+  north-star lines (DRAFT). Three routes bind them: the user's `modcheck validate --owner-said`; `--delegated --judge-verdict`, for new bars only
   (`delegation_policy.md` §1); and `--per-ruling`, as the Conductor's act (`delegation_policy.md` §2).
-- **Periodic adversarial review.** The owner releases adversarial agents and GPT reviews against the scripts, on his
+- **Periodic adversarial review.** The user releases adversarial agents and GPT reviews against the scripts, on the user's
   clock (`NORTHSTAR_ADVERSARIAL_REVIEW_1`). A weakened, proxy or never-red check that they find is a script defect.
   Fix it and record it like any bug. Record each round in `design/RimMandrake/northstar_adversarial_rounds/`
   (findings, false leads, what changed). `src/RimMandrake/Utils/modcheck/selftest_northstar_adversarial_round.py`
@@ -220,13 +220,13 @@ them or grow them."*
 
 ### 6a. The north-star ladder (`NORTHSTAR_PHASE_LADDER_1`)
 
-A mod with owner bars climbs these rungs in order. Each rung of each mod is one ledger item, named
+A mod with the user bars climbs these rungs in order. Each rung of each mod is one ledger item, named
 `<MOD>_NORTHSTAR_<RUNG>_1`. The trial plans in `design/RimMandrake/northstar_trials/` list their items.
 
 | rung | reached when | evidence that closes it |
 |---|---|---|
 | DRAFT | the walk has a `## north star` section, `state: DRAFT` | the commit |
-| VALIDATED | the owner's word, `modcheck/cli.py validate <Mod> --owner-said "…"` (hash-bound; if you correct the prose, re-validate in the same sitting) | the ledger event |
+| VALIDATED | the user's word, `modcheck/cli.py validate <Mod> --owner-said "…"` (hash-bound; if you correct the prose, re-validate in the same sitting) | the ledger event |
 | WIRED | every must-show / cannot-show line is claimed by a component's `shows=` in `validation.py`; `modcheck floor <Mod>` reports no uncovered or orphan id | the `floor` output |
 | GREEN minimal | `northstar_driver` on the minimal list + the mod: preflight OK, every expected bar PASS (UNMEASURED is not green) | results JSON under `Transient/northstar/` |
 | GREEN full | the same on the full canonical list, all five DLCs | results JSON |
@@ -238,7 +238,7 @@ Pyrelands). Re-measure: the number moves.
 
 ### 6b. Basic checkout vs extended concerns (owner, 2026-10-04)
 
-Owner, typed: *"there are the 'basic checkout' requirements for a mod to be functional, and then there are the
+The user, typed: *"there are the 'basic checkout' requirements for a mod to be functional, and then there are the
 'extended' aspects such as mod-mod compatibility, ensuring non compatible mods have been declared, game removal
 consequences, and other such 'extended concerns' that are not part of typical Utinni play. These are NOT checked in a
 typical checkout process but can be requested."*
@@ -258,18 +258,18 @@ typical checkout process but can be requested."*
   checkout.
 - **They run only on request.** A script runs them only behind an explicit flag (for example
   `validation.py --removal-check NAME`). The walk names that flag on the item. The walk's flags are the whole
-  interface. There is no modcheck verb for extended concerns (owner, 2026-11-12: delete that design).
+  interface. There is no modcheck verb for extended concerns (the user, 2026-11-12: delete that design).
 - Write each item in `## extended` as `- E<n>. <what> -> <flag or UNBUILT>; <state>`.
 
 ### 6c. The human review map
 
 The human review map is a third layer, next to the script and the bars. The map shows a staged scene, with labels. The
-owner can look at it and play with it. The map records no verdict. Its saved form, the first-look savegame, is built to
+the user can look at it and play with it. The map records no verdict. Its saved form, the first-look savegame, is built to
 the one standard: `design/RimMandrake/northstar_human_review.md`.
 
 ## 7. Briefing a bridge-driving subagent
 
-The standing form of this brief is the Test Pilot (owner 2026-10-31). `rimflow pilot <ID>` prints the brief for an
+The standing form of this brief is the Test Pilot (the user 2026-10-31). `rimflow pilot <ID>` prints the brief for an
 `rm-testpilot` agent. An item reaches a Test Pilot in two cases: 3 non-pass runs in a
 row, or a need for live observation. The route is in `src/RimMandrake/rimflow/testpilot_route.py`. The brief of the Test Pilot names deploys and list changes.
 The Test Pilot may do them on its host, and it backs the list up and restores it. Everything below still binds the
@@ -313,7 +313,7 @@ This file adopts GPT's adversarial review of the draft on these points (prompt a
 - the bench owes a test;
 - GPT asked early, tested by the strongest instrument, conclusions only committed.
 
-Superseded by the owner:
+Superseded by the user:
 
 - the 20-minute exploration window (now no clock);
 - never-owner-approved non-bar checks (now agent-approved functional scripts);
@@ -343,7 +343,7 @@ Superseded by the owner:
 - **Every threat that appears during a test is logged AND gets a test-environment item.** The job of the item is to
   stop that interference next time.
 - **A long clock advance** is allowed only when the colony is safe (§A long clock advance below).
-- **Staging is put back by a script step, never by an agent remembering** (owner, 2026-11-03; item
+- **Staging is put back by a script step, never by an agent remembering** (the user, 2026-11-03; item
   `AGENT_WRAPUP_ENFORCE_ASKING_NEVER_WORKED`). A teardown step in the script restores whatever a scene forces (event
   chances, spawns, cleared plants, drafted pawns). A run that ends early still runs the teardown step.
 - **Support colonists** may be protected (can't die, can't starve) **only in tests labelled as not about health,
@@ -356,7 +356,7 @@ Basis: pass 7 (Pyrelands live pass 7, 2026-10-13: a test colony starved during l
 
 ## Owner-look scenes come from the proof scripts
 
-The mod's own proof script stages each scene that the owner will watch (its site prep, its control case). Do not stage
+The mod's own proof script stages each scene that the user will watch (its site prep, its control case). Do not stage
 the scene by hand. If the script lacks the scene, add the scene to the script first. Label a hand-staged look as
 hand-staged, and name each cheat. (Evidence, Conductor 2026-11-03: the scripts `climb_proof.py` and `extensions.py`
 encode the dry plot and the held-without-ladder control. Hand staging gave a flooded pit and a ladder in a climbable
@@ -384,7 +384,7 @@ pit.)
 - **A live test may make a long clock advance only when the colony is safe.** The colony is safe in two cases:
   1. No map in the game has a colonist. (Game time passes on every map.)
   2. The colonists are protected from starving and dying, and the test is labelled as not about health, needs, damage
-     or death. His card of 2026-10-13 02:02Z sets this label rule: *"Should the colonists that support a test be
+     or death. The user's card of 2026-10-13 02:02Z sets this label rule: *"Should the colonists that support a test be
      protected from harm? → Protected colonists, labelled per test"* (§Test disturbances, "Support colonists").
 - **Before and after each advance, the test reads** the free colonists (alive and fed) and the open letters.
 - **When no safe test can show a slow property, prove the parts of the property** and record the whole as INFERRED
@@ -396,12 +396,12 @@ pit.)
 - In code: `src/RimMandrake/Utils/modcheck/governor.py` (`RowGovernor.advance`, `RowContract(protected=True)`).
   `protected=True` protects nobody by itself. The script of the test feeds and protects the colonists.
 
-His words, oldest first:
+The user's words, oldest first:
 
 - 2026-10-13 02:02Z, typed: *"long runs are possible but risky: they require more time, more monitoring, and fewer assumptions to succeed. Avoid them when possible unless it's a clear win for time efficiency compared to an alternative."*
 - 2026-10-13 04:34Z, typed, about one planned run: *"Do not do this long run now. Go back to building and testing things you can directly measure. No more long runs."* The transcript goes on: *"No more long runs, ok?"*
 - 2026-11-23 (ledger 17:57Z), typed, about the rule line "Start no long runs": *"I have no idea what "start no long runs" means."*
-- 2026-11-23 9:55 AM PST (ledger 17:57Z), card: he picked **"Allowed when the colony is safe"**. The text of that option: "Why: the harm was a starved colony, not the length. Buys: slow things (crops, seasons, a long burn) can be proved live on a map with no colonists, or with colonists who cannot starve, in tests not about needs or health. Costs: more staging per test; a protected colony can hide a real needs bug. Recommended: it guards the danger that happened."
+- 2026-11-23 9:55 AM PST (ledger 17:57Z), card: the user picked **"Allowed when the colony is safe"**. The text of that option: "Why: the harm was a starved colony, not the length. Buys: slow things (crops, seasons, a long burn) can be proved live on a map with no colonists, or with colonists who cannot starve, in tests not about needs or health. Costs: more staging per test; a protected colony can hide a real needs bug. Recommended: it guards the danger that happened."
 
 ## Every owner-found defect is stored for the ladder — owner, 2026-11-12
 
@@ -411,8 +411,8 @@ them properly where and how they belong."* (2026-11-12 ~9:35 PM PST.) This rule 
 - the 2026-10-24 rule that a defect gets its own wired selftest;
 - the 2026-11-12 ~9:20 PM "closes only with a named check" text.
 
-Append each defect that he reports in a look to `design/RimMandrake/validation_holding/`. Wire nothing from there into
+Append each defect that the user reports in a look to `design/RimMandrake/validation_holding/`. Wire nothing from there into
 a ladder stage, gate, nightly list or close check until its mod reaches preflight (Stage 2). There each held statement
-goes into the mod's test table (owner by card 2026-11-14: "Per mod, as it advances."). Rule:
+goes into the mod's test table (the user by card 2026-11-14: "Per mod, as it advances."). Rule:
 `design/RimMandrake/validation_map_and_rules.md` Rule 12. A live session that debugs such a defect also ends with its
 check in the mod's own functional script (§0.4). The script is not a ladder stage, gate, nightly list or close check.

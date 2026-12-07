@@ -1,4 +1,4 @@
-<!-- status: spec — LLM_INGAME_WIRING_1, BENCH 2026-08-31, green-lit by the owner, verbatim:
+<!-- status: spec — LLM_INGAME_WIRING_1, BENCH 2026-08-31, green-lit by the user, verbatim:
      "actually wiring an llm into the game as was always the intent so that small calls out could
      make the gods really come alive with more than prescribed dialog, create truly interesting
      raids, and provide real in game content specialization on an infrequent cadence (event
@@ -6,11 +6,11 @@
      (gods, raids, flavor) are campaign layers. Consumes: nine_voices_cast_bible.md (the cast
      law), sarlacc_spec.md §5 (a future consumer).
 
-     SUPERSEDED IN PART, owner 2026-09-05 (see CLAUDE.md "In-game LLM access is
+     SUPERSEDED IN PART, the user 2026-09-05 (see CLAUDE.md "In-game LLM access is
      the Claude Code CLI, never a hosted API key"): §1's transport (async HTTP
      to an OpenAI-compatible endpoint, base URL / model / API key config)
      is replaced by shelling out to `claude -p "<prompt>"` (Claude Code
-     non-interactive mode, authenticates via the owner's claude.ai login, no
+     non-interactive mode, authenticates via the user's claude.ai login, no
      API key). The two laws below, the threading/timeout/kill-switch shape,
      and every consumer-facing contract are UNCHANGED — only §1's transport
      layer changed. That rewrite is BUILT (ORACLE_CLIENT_CLAUDE_CODE_REWRITE_1,
@@ -30,18 +30,18 @@
    prescribed-text fallback first; the Oracle only ever UPGRADES an event
    that already works. No endpoint, timeout, garbage output, or kill-switch
    flip can leave a hole. (This is also the v1 boundary: felt-not-heard
-   stands until the owner says otherwise — the wiring can ship dormant.)
+   stands until the user says otherwise — the wiring can ship dormant.)
 
 ## 1. Architecture — `RimMandrake.Oracle` (companion module)
 
-⛔ **SUPERSEDED, owner 2026-09-05**: `OracleClient` is no longer an HTTP client.
+⛔ **SUPERSEDED, the user 2026-09-05**: `OracleClient` is no longer an HTTP client.
 It shells out to `claude -p` (Claude Code CLI, non-interactive, authenticates via
-the owner's claude.ai login) via `System.Diagnostics.Process` and reads stdout —
+the user's claude.ai login) via `System.Diagnostics.Process` and reads stdout —
 no base URL, no model string, no API key, no local Ollama. The diagram below is
 otherwise unchanged; only the `OracleClient` box's transport differs from what it
 says.
 
-**The invocation, verified 2026-09-08 against both the owner's Windows binary and
+**The invocation, verified 2026-09-08 against both the user's Windows binary and
 this checkout's, not assumed** — `claude -p --output-format text --system-prompt
 "<persona block>" --disallowed-tools <list>`, with the CONTEXT written to the
 child's stdin (never as a trailing argument, which the variadic tool list would
@@ -67,15 +67,15 @@ game event ──► OracleRequest (consumer id, context slots, fallback text)
   every consumer is letter-shaped, never a blocking dialog.
 - **Cadence and budget:** event-triggered only — no polling, no ambient
   chatter. A hard budget (calls per in-game day, per consumer) in settings;
-  exceeding it silently falls back. Infrequency is the owner's stated design,
+  exceeding it silently falls back. Infrequency is the user's stated design,
   not a limitation.
 - **Config surface (superseded):** ~~base URL, model, API key (blank = local),
   per-consumer enable flags, the budget, and a global kill-switch. Defaults to
   local Ollama; any OpenAI-compatible endpoint works.~~ No base URL, model or
   API key field exists now — `claude -p` needs none of them. Per-consumer
   enable flags, the budget and the kill-switch are unchanged. New requirement:
-  the Claude Code CLI must be installed and logged in on the owner's machine
-  — a fact about his environment, not a Mod Settings field.
+  the Claude Code CLI must be installed and logged in on the user's machine
+  — a fact about the user's environment, not a Mod Settings field.
 - **Memory:** a bounded `GameComponent` store saved in the save file —
   per-god rolling memory lines, named antagonists, delivered-fragment
   history. Hard caps (N lines each); the LLM sees only its own consumer's
@@ -101,7 +101,7 @@ every field (faction exists and is hostile, points within storyteller band,
 arrival mode legal for the map) — any miss ships the standard raid with
 standard text. What makes it interesting is composition CHOICE plus narrative
 continuity: a named raid-captain who survived last time comes back, because
-his name is in the store. The engine executes only vanilla-shaped raids; the
+the user's name is in the store. The engine executes only vanilla-shaped raids; the
 LLM only picks and narrates.
 
 ### 2c. Content specialization (infrequent, event-triggered)
@@ -131,7 +131,7 @@ filled, lengths capped, no def names accepted from the model.
   subscribed — a third precedent, uninventoried; check it only if the bubble
   lane (Part B) is ever revived.
 - ⇒ **Adopt-vs-build verdict: BUILD.** Both candidate frameworks are
-  unlicensed; the owner's single-owned-mod instinct holds; and our authority
+  unlicensed; the user's single-owned-mod instinct holds; and our authority
   model (§0) is stricter than either mod's — a thin client we own is smaller
   than the compatibility surface of adopting theirs.
 
@@ -154,16 +154,16 @@ filled, lengths capped, no def names accepted from the model.
 1. ✅ **Host: CLOUD API KEY** — quality is the point; key lives in mod
    settings; the endpoint stays OpenAI-compatible-configurable so local
    remains a fallback posture, never the design target.
-   ⛔ **SUPERSEDED, owner 2026-09-05**: no API key, no endpoint config at all.
-   Host is now the Claude Code CLI (`claude -p`) on the owner's own machine,
-   authenticated via his claude.ai login. "Quality is the point" still holds
+   ⛔ **SUPERSEDED, the user 2026-09-05**: no API key, no endpoint config at all.
+   Host is now the Claude Code CLI (`claude -p`) on the user's own machine,
+   authenticated via the user's claude.ai login. "Quality is the point" still holds
    — this ships a real hosted model, just reached by subprocess instead of a
    key-bearing HTTP call. See CLAUDE.md's "In-game LLM access is the Claude
    Code CLI, never a hosted API key".
-2. ✅ **Sequencing, owner verbatim:** *"Let's experiment first with just the
+2. ✅ **Sequencing, the user verbatim:** *"Let's experiment first with just the
    oracle concept to test out llm work."* ⇒ Neither dormant-ship nor
    consumer-live is decided yet — an **experiment spike comes first**
    (`ORACLE_EXPERIMENT_SPIKE_1`): the thin client + ONE god-letter consumer
    end-to-end against the cloud key on the minimal list, mock-endpoint gate
-   first per §4. The v1 posture is ruled after he sees it work.
+   first per §4. The v1 posture is ruled after the user sees it work.
 3. ✅ **Budgets as proposed**: gods 3 / raids 1 / flavor 2 per in-game day.

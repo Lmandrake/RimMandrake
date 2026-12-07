@@ -7,19 +7,19 @@ ambient channels of a colony or a gravship — **light** and **sound** — and a
 behalf of other mods. It ships schemes of its own to show what it can do, but its reason to
 exist is that something else drives it.
 
-Named by the owner, 2026-09-16, after he expanded the scope from lights alone: *"Include the
+Named by the user, 2026-09-16, after the user expanded the scope from lights alone: *"Include the
 hooks for different background sound effects (hum, ambient noise) as part of this."* The
 working name through the design sitting was DynamicLighting.
 
-status: DRAFT — designed in one bench sitting with the owner, 2026-09-16. Nothing is built.
+status: DRAFT — designed in one bench sitting with the user, 2026-09-16. Nothing is built.
 
 ---
 
 ## §0 What this document is, and what it cannot tell you
 
-Every design decision below is the owner's, made in a sitting on 2026-09-16, and §9 records
-his words. Where a line says *ruled*, he ruled it; where it says *derived*, it follows from a
-ruling and he has not seen it stated this way.
+Every design decision below is the user's, made in a sitting on 2026-09-16, and §9 records
+the user's words. Where a line says *ruled*, the user ruled it; where it says *derived*, it follows from a
+ruling and the user has not seen it stated this way.
 
 🔴 **The sitting happened on the Mac laptop, which can measure nothing about the game.** No
 RimWorld install, no def dump, no decompiler, and RimSage has never connected there. So this
@@ -37,7 +37,7 @@ of them is a redesign rather than a tweak.
 ### The nature of the thing
 
 **L1 — The ship has no self.** The channels carry the *gods'* moods, never the ship's. Nine
-tenants fight over wiring; the Utinni feels nothing. *(canon.yml `narrator`, owner
+tenants fight over wiring; the Utinni feels nothing. *(canon.yml `narrator`, the user
 2026-08-30: no integrating self, no ego, no self-description, no moods-of-the-ship. The
 Oracle's own register blocks already enforce the same line in text.)*
 
@@ -79,7 +79,7 @@ it out.")*
 
 **L9 — No power, no channels — but the gods do not go away.** A power blackout is silence
 from the light and sound emitters, not a scheme. The gods themselves remain visible through
-it, because their holograms need no power (L16). *(ruled; narrowed by the owner's hologram
+it, because their holograms need no power (L16). *(ruled; narrowed by the user's hologram
 ruling 2026-09-17 — the original law said only "a blackout is silence", which read as the
 gods being absent from their own ship whenever the lights failed)*
 
@@ -136,7 +136,7 @@ hands its glow to the framework, unless a scenario has already decided for that 
 "an opt-in clickable button on anything glowing that allows the mod to take over its glow.
 That's only if the scenario allows it, otherwise the scenario decides for itself.")*
 
-**In scope**, on the owner's own list for the Utinni: wall lights, lighting furniture, floor
+**In scope**, on the user's own list for the Utinni: wall lights, lighting furniture, floor
 lighting — "the obvious ones". **Never**: glowing animals, worn equipment, plants, holograms.
 That exclusion is load-bearing twice over — it keeps the framework out of things whose glow
 means something else, and it is what leaves reference light alive during an L8 blackout.
@@ -163,7 +163,7 @@ Groups may overlap; the compositor resolves which claim owns a contested emitter
 
 ### 2.3 Scheme
 
-The authored look, and exactly the four axes the owner named: *"There are color(s),
+The authored look, and exactly the four axes the user named: *"There are color(s),
 movements/patterns, brightness levels, speed of movement... a rich tapestry to paint with for
 meaning."*
 
@@ -196,7 +196,7 @@ darkness.
 
 ### 2.5 Rank is loudness, and the framework does not compute it
 
-`canon.yml` `in_front` (owner, 2026-08-30) already rules that engagement makes a god **louder**
+`canon.yml` `in_front` (the user, 2026-08-30) already rules that engagement makes a god **louder**
 and the loudest holds "the ship's actuator priority — lights, doors, subsystem behavior —
 which is scheduler allocation on the Cradle's substrate, no magic". `src/RimMandrake/Ninefold`
 already turns deeds into per-god satiation.
@@ -267,7 +267,7 @@ the event in prose (L14).
 
 The definition is deliberately narrow — awake, on the map, in a room containing an affected
 emitter — and everything else counts as unwitnessed, because that is the honest direction to
-be wrong in. This exists because the owner ruled that the player learns the vocabulary by
+be wrong in. This exists because the user ruled that the player learns the vocabulary by
 **discovery, with the gods eventually telling them**: a letter saying *"you saw my current run
 green and did nothing"* is a lie if nobody was there, and one such lie costs more than the
 line was worth.
@@ -319,7 +319,7 @@ independent proofs that the darkness was chosen — and the framework should nev
 one of them.
 
 **Accepted overlap, ruled deliberately.** `src/RimUtinni/RustCathedralHum` already drives
-layered hum Sustainers off an irritation band (`RM_MapComponent_BiomeAttitude`), and the owner
+layered hum Sustainers off an irritation band (`RM_MapComponent_BiomeAttitude`), and the user
 ruled 2026-09-16 to **leave that mod entirely alone**: AtmosphericBase builds its own sound
 path. Both may therefore play at once aboard a ship in that biome. ⛔ Do not "fix" this by
 refactoring the hum mod; the mitigation is a Mod Settings control in *this* mod that lets a
@@ -344,18 +344,18 @@ both a colour family and a characteristic way of moving, so identity survives lo
 a dim scene still reads as motion, and a colourblind player still reads hue.
 
 **The Narrator is not a god.** He has no mood (canon: no ego, no self-description), which is
-precisely why his signature is the absence of a palette: a sudden rise to bright white, held
-while he speaks, then a slow dim back to whatever was running. *(the owner's own image,
+precisely why the user's signature is the absence of a palette: a sudden rise to bright white, held
+while the user speaks, then a slow dim back to whatever was running. *(the user's own image,
 2026-09-16)*
 
 ⚠️ **In v1 the Narrator is pre-authored letter prose, not the LLM** (canon.yml `narrator`). So
-his gesture must be triggerable by an authored letter, not only by an Oracle call.
+the user's gesture must be triggerable by an authored letter, not only by an Oracle call.
 
 **Landing is a RESET** — "a moment of RESET and contemplation of how/what was left and where
 they are now" (ruled). Nothing carries across, which matches canon's reckoning of the front at
 each landing. No persistence machinery is owed.
 
-The nine signatures, the omen looks and the Narrator's exact gesture parameters are **an owner
+The nine signatures, the omen looks and the Narrator's exact gesture parameters are **the user
 sitting**, not agent work. Candidate schemes to react to are drafted in
 `design/RimMandrake/atmospheric_base_scheme_catalog.md`.
 
@@ -363,8 +363,8 @@ sitting**, not agent work. Candidate schemes to react to are drafted in
 
 ## §5 Mod Settings
 
-Per the standing rule that every mod ships a real settings screen (owner, 2026-09-12), and
-because the owner's framing is that *the settings exist to show off what it can do*:
+Per the standing rule that every mod ships a real settings screen (the user, 2026-09-12), and
+because the user's framing is that *the settings exist to show off what it can do*:
 
 - On/off per channel — light, sound.
 - The default scheme, **on** at install with something restrained (ruled). ⚠️ Because
@@ -401,10 +401,10 @@ to accommodate without being built for.
 
 ## §7 Why this is one mod and not two
 
-The owner ruled both channels ship **together from the start**, against the option of light
+The user ruled both channels ship **together from the start**, against the option of light
 first. The reason it is defensible: a claim, a rank, a group, a territory boundary and a
 witness are identical for both channels, and a compositor proven on one channel would have
-been re-opened by the second. The cost he accepted is that nothing is visible until both work.
+been re-opened by the second. The cost the user accepted is that nothing is visible until both work.
 
 ---
 
@@ -429,7 +429,7 @@ Phase 0 of the build programme is these eight, and nothing else.
 
 ## §9 The rulings, verbatim
 
-All owner, 2026-09-16, in one bench sitting, unless dated otherwise.
+All the user, 2026-09-16, in one bench sitting, unless dated otherwise.
 
 **The origin.** The mod was born from a different decision: a checklist line requiring an omen
 to read as a warning was cut, and the burden moved to the lights.
@@ -459,7 +459,7 @@ one power-saver. Filed as `REACTIVE_SHIP_LIGHTING_1`.
 
 > *"There are color(s), movements/patterns, brightness levels, speed of movement... a rich
 > tapestry to paint with for meaning. The narrator, I was imagining now, might suddenly bring up
-> the brightness of the lights to a bright white... he speaks... and then slowly dim back to
+> the brightness of the lights to a bright white... the user speaks... and then slowly dim back to
 > whatever was going on."*
 
 **Two gods at once.**
@@ -484,7 +484,7 @@ one power-saver. Filed as `REACTIVE_SHIP_LIGHTING_1`.
 > *"You're right. Include the hooks for different background sound effects (hum, ambient noise)
 > as part of this, and now it should be called DynamicAmbients (maybe suggest a better name?)"*
 
-Named **AtmosphericBase** by him a round later, from a card of four candidates.
+Named **AtmosphericBase** by the user a round later, from a card of four candidates.
 
 **Landing.**
 
@@ -507,7 +507,7 @@ disagree · brightness is fully real and the gods can hurt you · the scheme pic
 beds, stings and acoustic territory · leave `RustCathedralHum` alone · the camera is the
 listener · both channels ship together.
 
-**Superseded within the sitting**, recorded so nobody rebuilds it: he first ruled that the mod
+**Superseded within the sitting**, recorded so nobody rebuilds it: the user first ruled that the mod
 would **ship its own alarm fixtures** (a strobe, a wall beacon, a floor strip) alongside marking.
 The take-over-button ruling replaced that outright — there is no new hardware, and the flasher
 role moved to the scheme (L7).
@@ -544,7 +544,7 @@ irregular by requirement; and the sound axis is real but never a gate.
 
 A hook census was run over the repo after the sitting
 (`design/RimMandrake/atmospheric_base_hook_ecosystem.md`). It contradicted this document in five
-places. **Four are now settled — C1, C3 and C4 by the owner's rulings of 2026-09-17, C2 by
+places. **Four are now settled — C1, C3 and C4 by the user's rulings of 2026-09-17, C2 by
 measurement — and the laws above have been changed accordingly.** Only C5 is still owed a
 Desktop check.
 
@@ -608,7 +608,7 @@ framework can do.
 like blackouts. Fix that right now! It becomes absolutely witnessed and referencable once
 resolved. And the gods will also be holograms that work by themselves, without power."*
 
-He gave more than the narrow fix. **Fixed in the laws above, same day:**
+The user gave more than the narrow fix. **Fixed in the laws above, same day:**
 
 - §2.7 now tests **presence in an affected group**, not illumination.
 - A blackout is witnessed **absolutely**, and is referable **once resolved** — the gods speak
@@ -628,17 +628,17 @@ are the gods. The framework must never drive a god's own body.
 ### ✅ C4 — SETTLED: canon is the fiction, L6 is the rendering
 
 `canon.yml` `in_front` says the silent eight express through flickers in their palettes. L6 caps
-the tremor at three, on his ruling that more than that reads as mud.
+the tremor at three, on the user's ruling that more than that reads as mud.
 
 **Both stand, because they describe different things.** Canon states the fiction: all eight silent
 gods are present and pressing on the channel at all times. L6 states the rendering: at most three
 are legible at once, and the framework picks which. Neither is wrong and neither needs amending.
 
-⛔ **Do not "fix" either one to match the other.** Raising L6's cap to eight makes mud, which he
+⛔ **Do not "fix" either one to match the other.** Raising L6's cap to eight makes mud, which the user
 ruled out; cutting canon to three makes the pantheon smaller than it is. This paragraph exists
 because the mismatch looks like a bug to anyone reading only one of the two files.
 
-*(Put to him 2026-09-17 with the fiction/rendering reading stated; he did not contest it. If he
+*(Put to the user 2026-09-17 with the fiction/rendering reading stated; the user did not contest it. If the user
 ever wants it the other way, this is the line to replace.)*
 
 ### ⚠️ C5 — the sound half collides with four systems, not one, and beds may not be able to fade
@@ -663,7 +663,7 @@ UNMEASURED from the Mac. That belongs in Phase 0 on the Desktop.
 
 Nothing blocks the build programme, but these are unruled:
 
-1. **The nine god signatures** — hue and motion per god, plus the omen looks. An owner sitting
+1. **The nine god signatures** — hue and motion per god, plus the omen looks. the user sitting
    against the pantheon canon; candidates exist in the scheme catalog.
 2. **The Narrator's exact gesture parameters** — how fast the rise, how long the hold, how slow
    the return.

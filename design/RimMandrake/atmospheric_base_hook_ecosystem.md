@@ -167,7 +167,7 @@ Ranked strictly by **does the living-Utinni dream fail without this hook**.
 |---|---|---|---|---|
 | 1 | **`RimMandrake/Ninefold`** | 🔴 dream dies | loudness → rank; nine moods; first-contact gestures | **large** — new read API + change event + landing reckoning |
 | 2 | **the Utinni emitter + signature pack** (NEW, RUT) | 🔴 dream dies | group registration (Shrine/Rooms/internal/external); the nine schemes; the omen looks | **large** — new mod, and the ship has almost no fixtures (§4.2) |
-| 3 | **a Narrator channel** (NEW, or a letter convention in AtmosphericBase) | 🔴 dream dies | the white rise / hold / slow dim, at rank ∞ | **medium** — trigger has no owner today (§1.4) |
+| 3 | **a Narrator channel** (NEW, or a letter convention in AtmosphericBase) | 🔴 dream dies | the white rise / hold / slow dim, at rank ∞ | **medium** — trigger has no the user today (§1.4) |
 | 4 | **`RimMandrake/Aftermath` + `RimUtinni/AftermathRites`** | 🟠 hollow | omen gestures on `chronicle.rule.queued`; per-god omen palettes | **small** — subscribe to a spine that already exists |
 | 5 | **landing RESET** — copy `Visibility`'s arrival patch | 🟠 hollow | the reset itself | **small** — two `harmony.Patch` calls, pattern proven |
 | 6 | **`RimUtinni/Rites`** | 🟡 poorer | a gesture per rite tier; "The Gods Speak Back" is the payoff beat | **small** — research-completed signal |
@@ -232,8 +232,8 @@ flip on the wrong events. The Mod Settings sliders (`eventMagnitudeMultiplier`,
 This does not exist, and it is the hook the design doc's §6 table lists as "the Utinni scenario
 layer". It owns three things the framework refuses to own:
 
-- **Group registration**: Shrine, Rooms, internal, external (owner-ruled).
-- **The nine god signatures** — hue *and* motion per god. Design §10 item 1: an owner sitting.
+- **Group registration**: Shrine, Rooms, internal, external (user-ruled).
+- **The nine god signatures** — hue *and* motion per god. Design §10 item 1: a user sitting.
 - **The omen looks** — per-god, matched to the eight `RM_AftermathRule_*` defs.
 
 🔴 **The measured problem: there is no canvas.** The newest exported ship layout,
@@ -250,7 +250,7 @@ tapestry.** The take-over-button ruling ("it will take over nearly any wall ligh
 furniture, floor lighting") assumes fixtures the player built; on the shipped Utinni there are
 almost none, and the campaign ships the ship as a savegame, so the player does not build it.
 
-Two consequences, both owed to the owner rather than decidable here:
+Two consequences, both owed to the user rather than decidable here:
 1. Either the ship build places 40–100+ light fixtures as a deliberate act, or the Utinni's
    ambient light channel is a handful of lamps and the tapestry is a claim the game cannot cash.
 2. `AncientLamp`'s glow settability is `UNMEASURED — owed a Desktop check`. Only one
@@ -260,12 +260,12 @@ Two consequences, both owed to the owner rather than decidable here:
    header says **do not deploy it** while the source pack `guy762.MM.KotORCore` stays active, so
    we do not even ship it today.
 
-**Hook cost: large** — a new RUT-tier mod, plus a ship-build pass, plus an owner sitting.
+**Hook cost: large** — a new RUT-tier mod, plus a ship-build pass, plus a user sitting.
 
 ### 4.3 A Narrator channel — NEW (or a convention) 🔴
 
 See §1.4. The gesture is the owner's own image and is the most legible thing the whole framework
-will ever do — a rise to bright white, held while he speaks, then a slow dim back. L11 reserves
+will ever do — a rise to bright white, held while the user speaks, then a slow dim back. L11 reserves
 white for it and L12 ranks it above a live raid alarm.
 
 **What it pushes:** exactly one gesture kind, at rank ∞, with a duration bound to how long the
@@ -276,7 +276,7 @@ pauses the game. That is design §8 question 1 and it is the one `UNMEASURED` it
 law outright. If no per-frame hook survives a pause, the Narrator's signature freezes at the
 exact moment it exists for.
 
-**Hook cost: medium** — the trigger has no owner. Recommend AtmosphericBase itself ship the
+**Hook cost: medium** — the trigger has no the user. Recommend AtmosphericBase itself ship the
 letter-side convention (a `LetterDef` marking, or a def-declared signal per §2.8) so no new mod
 is needed and Oracle becomes optional.
 
@@ -288,7 +288,7 @@ matches a closed battle, **sends a telegraph letter now**, and queues its payloa
 `delayDaysMin..Max` later. Measured spread across the eight rules: **0 to 12 days** (the
 Rooted Receipt is `0..0`; the Reckoning is `5..12`).
 
-That delay window **is** the omen lead time — and it is why this hook is load-bearing. The owner
+That delay window **is** the omen lead time — and it is why this hook is load-bearing. The user
 cut the omen-warning line from a checklist and moved the burden onto the lights
 (`REACTIVE_SHIP_LIGHTING_1`, `infrastructure/state/queue/BENCH.md:425`). So the lights are now
 the *only* thing making an omen distinct.
@@ -372,7 +372,7 @@ sustainers at the worst band is the survival tell: *"when the hum drops, stop mo
 
 **This is a fully working second implementation of AtmosphericBase's bed layer** — band → layered
 sustainer count, with hysteresis, with a mod-settings decay multiplier, with a bridge tool
-(`JawaBenchCathedralAttitudeTools.cs`). The owner ruled 2026-09-16 to leave it alone.
+(`JawaBenchCathedralAttitudeTools.cs`). The user ruled 2026-09-16 to leave it alone.
 
 **The accepted overlap, stated plainly:** aboard a ship in that biome, both systems drive
 looping sustainers at once, with no shared mixer and no mutual awareness. Two independent
@@ -420,7 +420,7 @@ real seams (raider fleeing, captain leaving, prisoner escaping/released, caravan
 honest stub. **No LLM, no letter rewrite, no defs, no raid pipeline changes** — its own About
 says the redesign layer proper is explicitly out.
 
-**The boundary, from the owner's own words (L2):** *"the gods that would scream and attract
+**The boundary, from the user's own words (L2):** *"the gods that would scream and attract
 attention WILL affect raids directly independent of these lights (don't act through the lights,
 act directly on the world)."*
 
@@ -521,7 +521,7 @@ driving. Whichever writes last wins, and the loser's state is invisible. This is
 theoretical conflict: it is two mods writing the same field on the same tick, and it can make
 L8 unprovable (a scheme's chosen black becomes indistinguishable from `lightsout` doing its job).
 **Owed:** a Desktop check of whether it patches `CompGlower`/`CompPowerTrader`, and a decision —
-detect and refuse to take over a fixture it manages, or ask the owner to retire it.
+detect and refuse to take over a fixture it manages, or ask the user to retire it.
 
 `wemd.realisticdarknesslight` matters for the opposite reason: it changes what darkness *looks*
 like, which is the medium L8 is written against.

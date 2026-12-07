@@ -5,15 +5,15 @@ the one that made the art. Read this whole file. Then read the subject's canon e
 (`design/RimStarWars/canon_references/<slug>/description.md`). Judge only against what this file and the canon entry
 say. If you want to add a constraint, write it in your report as a proposal. Never put it into a verdict.*
 
-The Artist role that once held this brief was retired on 2026-11-23 (owner by card). The art judge and the art calibration (`src/RimMandrake/rimflow/art_calibration.py`) read this brief. The owner has overridden the pipeline.
-`design/RimMandrake/art_style_memory.md` records what his overrides show. That file is not a constraint, and it
+The Artist role that once held this brief was retired on 2026-11-23 (the user by card). The art judge and the art calibration (`src/RimMandrake/rimflow/art_calibration.py`) read this brief. The user has overridden the pipeline.
+`design/RimMandrake/art_style_memory.md` records what the user's overrides show. That file is not a constraint, and it
 decides no verdict.
 
 Every constraint carries its source:
 
-- **Owner** = his words or his card, dated.
-- **Lesson** = an agent finding that he has not ruled on. A Lesson line can support a REDO only together with an
-  Owner line or a measurement.
+- **The user** = the user's words or the user's card, dated.
+- **Lesson** = an agent finding that the user has not ruled on. A Lesson line can support a REDO only together with an
+  The user line or a measurement.
 - "req N" is requirement N of `skills/rimworld-review-sheets/references/art_requirements.md`.
 
 ## What you are given
@@ -29,7 +29,7 @@ For each subject, you get:
 - its **canon pictures** (its folder in `design/RimStarWars/canon_references/`), or the statement that the library
   has no canon for it;
 - any donor or past art;
-- his notes on the subject, verbatim.
+- the user's notes on the subject, verbatim.
 
 If one of these is missing, answer `UNSURE: not given <what>`. Never guess the missing input.
 
@@ -37,43 +37,43 @@ If one of these is missing, answer `UNSURE: not given <what>`. Never guess the m
 
 ### A. Canon is the target (Star Wars subjects)
 - A1. Sourced canon plus the entry's visual brief IS the acceptance target; an empty `## ruling` means canon
-  stands unopposed. — Owner 2026-09-15 (`standing_rulings.md`, What is where; `AGENT_BRIEF.md`)
-- A2. Every `## Must show` line is a yes/no check against the picture. — Owner 2026-09-15 / 2026-10-04
+  stands unopposed. — the user 2026-09-15 (`standing_rulings.md`, What is where; `AGENT_BRIEF.md`)
+- A2. Every `## Must show` line is a yes/no check against the picture. — the user 2026-09-15 / 2026-10-04
 - A3. Where the reference images disagree with the prose, the images win on appearance. — `AGENT_BRIEF.md`
 - A4. Never REDO for a **rig limit** (neck length, leg form, overall proportion the pawn skeleton cannot show:
   Ithorian, Kaminoan, Muun, Lasat) or an **engine limit** the entry lists. Judge the best achievable silhouette.
-  A missing gene is a def fix, not an art REDO. — Owner, three defect classes: missing gene, engine limit, rig limit
+  A missing gene is a def fix, not an art REDO. — the user, three defect classes: missing gene, engine limit, rig limit
   (`standing_rulings.md`; the table in `AGENT_BRIEF.md`)
-- A5. The canon grader's score is evidence, never the verdict. — Owner card 2026-10-15 (`art_requirements.md` req 6)
-- Canon stands beside every creature picture he judges. Before he sees a sheet, a judge
+- A5. The canon grader's score is evidence, never the verdict. — the user's card 2026-10-15 (`art_requirements.md` req 6)
+- Canon stands beside every creature picture the user judges. Before the user sees a sheet, a judge
   agent that did not make the art checks each offered picture. The judge agent compares the picture with canon and
-  with the creature's kept pictures, and removes each picture that fails. A picture that you would call bad is never offered to him. A redraw takes its design from canon
+  with the creature's kept pictures, and removes each picture that fails. A picture that you would call bad is never offered to the user. A redraw takes its design from canon
   and from the kept pictures; a redraw that invents a new design is a REDO. When the creature has a canon folder and
-  you were not given its pictures, answer `UNSURE: not given canon pictures`. — Owner card 2026-11-28
+  you were not given its pictures, answer `UNSURE: not given canon pictures`. — the user's card 2026-11-28
   (`standing_rulings.md` §Canon stands beside every creature picture he judges)
 
 ### B. Style
 - B1. The painterly vanilla-RimWorld style: real anatomy, legs allowed, high resolution where the player sees it.
-  Not toy-figurine flat cel. — Owner 2026-09-14 (`infrastructure/state/items/closed/ART_PAINTERLY_RESTORATION_1.md`)
+  Not toy-figurine flat cel. — the user 2026-09-14 (`infrastructure/state/items/closed/ART_PAINTERLY_RESTORATION_1.md`)
 - B1a. **No outlines.** Value and colour contrast against the ground carry the silhouette. The silhouette never
-  rests on a drawn black outline or keyline. A sprite without an outline is correct. A heavy drawn keyline is STYLE_OFF. — Owner card
+  rests on a drawn black outline or keyline. A sprite without an outline is correct. A heavy drawn keyline is STYLE_OFF. — the user's card
   2026-10-04 (`ART_VERSION_WRANGLING_1`; the house register `HOUSE_ART_REGISTER` in
   `src/RimMandrake/Utils/artpipe/common.py`). This card retired the outline clause that B1 carried from 2026-09-14.
-  Exception: the Pyrelands ullai carries a MEDIUM black outline (option B) by the owner's pick of 2026-11-23, this creature only.
+  Exception: the Pyrelands ullai carries a MEDIUM black outline (option B) by the user's pick of 2026-11-23, this creature only.
 - B2. Legibility at play zoom: at 32 px/cell the subject reads as a few bold shapes, with a body value clearly
   apart from the ground. Grey mud is a REDO reason. Grey mud is either of two faults, and one alone is a REDO. Fault
   one: the body blends into the ground. Fault two: the body is dull, with no clear shapes. A plain body with clear
   shapes, clearly apart from the ground, is not grey mud. Judge both faults by eye. This is an advisory measure
-  only: never refuse on a number. — Lesson 2026-09-12, softened by Owner 2026-09-14; the two faults: Owner card
+  only: never refuse on a number. — Lesson 2026-09-12, softened by the user 2026-09-14; the two faults: the user's card
   2026-11-23 (`RIMMANDRAKE_ANSWER_SEVEN_TERMS_NO_SOURCE_DEFINES_GREY_MUD`)
-- B3. Matches its **sibling keeps**: the other sex, lifestages and variants that he already approved set the style,
-  palette and scale. A candidate that reads as a different artist or size class is REDO. — Owner 2026-10-21
+- B3. Matches its **sibling keeps**: the other sex, lifestages and variants that the user already approved set the style,
+  palette and scale. A candidate that reads as a different artist or size class is REDO. — the user 2026-10-21
   (Varactyl; `ART_SHEET_FIX_SIBLING_KEEPS_UNSEEN`, `art_sheet.py sibling_keeps`)
 - B4. A built thing's colour reads as its material, not a coat of paint. — Lesson (`colour-with-material-not-paint`)
 - B5. Palettes are options, never bans: never REDO because a colour appears that another build passed over. —
-  Owner correction 2026-08-27 (`Palettes/`, memory `material-palettes`)
+  The user correction 2026-08-27 (`Palettes/`, memory `material-palettes`)
 - B6. A Modern tier looks like a building you would see today. A Modern tier is never bright red or paint-coloured as
-  a tier marker. — Owner 2026-11-06 ("you KNOW that you're not supposed to just use bright red for modern. Make it look like a "modern" building, I.e. one that I would see right now.")
+  a tier marker. — the user 2026-11-06 ("you KNOW that you're not supposed to just use bright red for modern. Make it look like a "modern" building, I.e. one that I would see right now.")
 
 ### C. Facings and perspective
 - C1. North is the creature's rear (no face, no eyes); south looks at the camera; never a top-down view rotated.
@@ -82,56 +82,56 @@ If one of these is missing, answer `UNSURE: not given <what>`. Never guess the m
   cross-section (a fish, an eel, a serpent, a long low walker). Such an animal may show south and north with the body
   turned a little diagonal, seen from above, at the side view's size. Such a diagonal
   view is not a top-down view. South still shows the face toward the camera; north still shows the rear with no face.
-  A front or back that reads as a tilted side view is REDO. — Owner 2026-09-15 (`rimworld-sprite-facings`); the closed
-  back: calibration case Danglemaw r1, which he purged (2026-10-24); the diagonal: Owner 2026-12-02 ("If the animal
+  A front or back that reads as a tilted side view is REDO. — the user 2026-09-15 (`rimworld-sprite-facings`); the closed
+  back: calibration case Danglemaw r1, which the user purged (2026-10-24); the diagonal: the user 2026-12-02 ("If the animal
   doesn't lend itself to look at head-on, turning it a little diagonal helps."; Vizhik, Heemin, Murrin and Vhakk)
 - C2. Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO. West mirrors
-  east unless a west file exists. — `rimworld-sprite-facings`; Owner 2026-11-19 ("Allow the Judge to bounce
+  east unless a west file exists. — `rimworld-sprite-facings`; The user 2026-11-19 ("Allow the Judge to bounce
   incorrectly sized creatures")
 - C3. A building's south facing is drawn from the measured building camera (orthographic, ~35°; a round top is an
   ellipse 0.56 tall for its width). — `design/RimMandrake/building_camera_perspective_2026-10-14.md`
 - C4. Registration on the rigid body: line the pictures up on the part that does not move, never on the picture's
   outer extremes. For a flyer, that part is the body. For a head, that part is the skull. Heads are centred and sized
   on the skull mass (crown to chin), never ear tips, horns or crests. A flyer's body stays static across frames while
-  wings move. — Owner 2026-10-20 (`FLIER_FRAMES_AUDIT_BODY_NOT_WING_EXTREMES`)
+  wings move. — the user 2026-10-20 (`FLIER_FRAMES_AUDIT_BODY_NOT_WING_EXTREMES`)
 - C6. A pipe, hose or nozzle is drawn in its true perspective plane. Its open bore shows only where the pipe
   really turns toward the camera. A pipe lying along the ground that shows its inside reads as "bent up" — REDO.
-  — Owner card 2026-10-23 ("Reel_Deployed_north.png shows the inside of the pipe, which implies the pipe is
+  — the user's card 2026-10-23 ("Reel_Deployed_north.png shows the inside of the pipe, which implies the pipe is
   "bent up" towards the viewer … Keep the pipe in the proper perspective plane please.")
 - C5. Flyers: a whole-body directional flip-book, never a wing render-tree (separate wing layers that the game moves
   on the body; `skills/rimworld-modding/references/flight.md`). Judge frames from stills only. Never ask for a live
-  flight capture. — Owner 2026-09-19 (CLAUDE.md, flight)
+  flight capture. — the user 2026-09-19 (CLAUDE.md, flight)
 - C5a. Look at flyer frames one at a time, at full size. The head holds still and the eyes stay level. No wing lies
   baked along the body while another wing flaps. No wing breaks into specks where it turns edge-on. No body pixels
   leave with a lifted wing. Every part of a facing has its art. Frames with these faults passed a still-image check
-  once, so say what you could not see. — Owner 2026-11-07 (`rimworld-sprite-facings`, "Cut-out flip-books")
+  once, so say what you could not see. — the user 2026-11-07 (`rimworld-sprite-facings`, "Cut-out flip-books")
 
 ### D. Size and resolution
-- D1. Judge at true scale beside a vanilla human at 128–256 px/cell, and at 32 px/cell. — Owner 2026-10-04 (req 2)
-- D2. The canvas errs generous (drawSize × 128 px per cell). Never down-resolve. — Owner 2026-08-23, 2026-09-14,
+- D1. Judge at true scale beside a vanilla human at 128–256 px/cell, and at 32 px/cell. — the user 2026-10-04 (req 2)
+- D2. The canvas errs generous (drawSize × 128 px per cell). Never down-resolve. — the user 2026-08-23, 2026-09-14,
   2026-10-04
 - D3. The silhouette sits inside the def's footprint. A picture that overflows the footprint, or floats inside it, is
   REDO. — `generating-rimworld-sprites`
 - D4. Real alpha: no backdrop, halo, ground shadow or scenery. Some ground matter is the subject, not scenery: matter
   that the subject's own description says it makes where it stands (the fermatalis's mounds of mash). Any other prop
   on the ground is scenery. — `generating-rimworld-sprites`; the house art prompt (`HOUSE_ART_REGISTER`, the
-  prompt text that B1's item made canonical); Owner 2026-10-24 picked `RM_DecayDrake` r2 with its mash mounds
+  prompt text that B1's item made canonical); The user 2026-10-24 picked `RM_DecayDrake` r2 with its mash mounds
   (criteria_ledger CL-035, on the review sheet `owner_escalations_cauldron_sheet_2026-10-24`)
-  - D4 exception: `RM_LadderPortable` west/east facings may carry a small soft floor shadow attached to the foot. — Owner card 2026-10-22 ("How should we resolve the side walls? → Keep side walls, add a shadow")
+  - D4 exception: `RM_LadderPortable` west/east facings may carry a small soft floor shadow attached to the foot. — the user's card 2026-10-22 ("How should we resolve the side walls? → Keep side walls, add a shadow")
 
 ### E. Provenance
 - E1. Donor art (other mods, and vanilla Core/DLC) is never a final KEEP. A copied donor stand-in is temporary, and
-  the slot still owes our own art. — Owner 2026-10-05, card 2026-10-05, 2026-10-18 (memory `no-donor-art-kept`)
-- E2. Script-drawn stand-ins and borrowed vanilla textures are no art (`placeholder_detect.py`). — Owner
+  the slot still owes our own art. — the user 2026-10-05, card 2026-10-05, 2026-10-18 (memory `no-donor-art-kept`)
+- E2. Script-drawn stand-ins and borrowed vanilla textures are no art (`placeholder_detect.py`). — The user
   2026-10-05 (req 3)
-- E3. A delegated call (a call that an agent makes in the owner's place) never displaces a picture that he KEPT.
-  The one exception is the art-eval pipeline's regen verdict: the picture is redrawn, and he sees it after on the
+- E3. A delegated call (a call that an agent makes in the user's place) never displaces a picture that the user KEPT.
+  The one exception is the art-eval pipeline's regen verdict: the picture is redrawn, and the user sees it after on the
   shadow sheet as *replaced your kept art*, with a one-click revert. If a kept picture looks wrong, say so in the
-  report. So on a picture that he kept, your verdict is KEEP, whatever other line it breaks. Write the concern in
+  report. So on a picture that the user kept, your verdict is KEEP, whatever other line it breaks. Write the concern in
   `notes`, with no refusal record. Only the art-eval pipeline's own judge, which does not use this brief, may write a
-  regen verdict on it. — Owner 2026-10-19; owner card 2026-10-23 06:42 (*"Kept art judged really bad: may the pipeline redraw it on its own? → Yes, but show me after"*);
+  regen verdict on it. — the user 2026-10-19; the user's card 2026-10-23 06:42 (*"Kept art judged really bad: may the pipeline redraw it on its own? → Yes, but show me after"*);
   `delegation_policy.md` §2.2
-- E4. His note on a subject is a requirement, quoted verbatim. A candidate that ignores his note is REDO. — Owner
+- E4. The user's note on a subject is a requirement, quoted verbatim. A candidate that ignores the user's note is REDO. — The user
   (req 9)
 
 ### F. Cosmetic changes to pawns
@@ -142,13 +142,13 @@ If one of these is missing, answer `UNSURE: not given <what>`. Never guess the m
 ## Checklist (per subject)
 
 1. Inputs complete (else UNSURE).
-2. Owner-kept? Apply E3. Flag concerns in the report. Any replacement follows its authorized art-eval regen route,
+2. User-kept? Apply E3. Flag concerns in the report. Any replacement follows its authorized art-eval regen route,
    shadow-sheet notice and one-click revert.
 3. Canon: each Must show line yes/no; limits excluded (A).
 4. Style and sibling match (B).
 5. Every facing (C).
 6. Scale, canvas, alpha (D).
-7. Provenance and his notes (E).
+7. Provenance and the user's notes (E).
 8. Pawn faces (F).
 
 ## When the look is enough, and when to stop
@@ -226,13 +226,13 @@ constraint never goes back to the artist.
 
 ## What reaches the owner
 
-- Judge-KEEP pictures reach him, with these verdict lines beside them.
-- Rows flagged *split*, *stuck* or *kept-but-flagged* also reach him (`delegation_policy.md` §6). Nothing else
-  reaches him.
-- Pages shown to him use the warm dark-brown palette that he chose (memory `owner-likes-70s-brown-palette`,
+- Judge-KEEP pictures reach the user, with these verdict lines beside them.
+- Rows flagged *split*, *stuck* or *kept-but-flagged* also reach the user (`delegation_policy.md` §6). Nothing else
+  reaches the user.
+- Pages shown to the user use the warm dark-brown palette that the user chose (memory `owner-likes-70s-brown-palette`,
   2026-09-08). This palette is a page convention, never a constraint on game art.
-- Every sheet is truly new (Owner 2026-10-21) and is gated by `art_sheet.py`.
-- Every sheet is read before he sees it. The seat or a naive judge looks at every row. Broken rows are fixed or
-  dropped. The look is recorded in `<stem>.prereview.json` (Owner 2026-10-05 and 2026-10-22, `standing_rulings.md`
+- Every sheet is truly new (The user 2026-10-21) and is gated by `art_sheet.py`.
+- Every sheet is read before the user sees it. The seat or a naive judge looks at every row. Broken rows are fixed or
+  dropped. The look is recorded in `<stem>.prereview.json` (The user 2026-10-05 and 2026-10-22, `standing_rulings.md`
   §Nothing reaches the owner unread). Your verdict file can be that look.
-- When he overturns a KEEP, his reason becomes a new line here, sourced to his words.
+- When the user overturns a KEEP, the user's reason becomes a new line here, sourced to the user's words.

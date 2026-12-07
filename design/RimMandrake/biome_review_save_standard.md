@@ -10,16 +10,16 @@ standard applies.
 Changelog:
 - **1.2 (2026-11-26):** the general rules moved to the one standard (the calm world, the control rule, the sign
   format). This profile keeps the biome deltas. No rule changed.
-- **1.1 (2026-10-15):** owner ruled all five open questions (§11). Pen size is four facings, or up to eight specimens
+- **1.1 (2026-10-15):** the user ruled all five open questions (§11). Pen size is four facings, or up to eight specimens
   when the def has variants (§5, PW9). Layout is free per biome, so the fixed row order and shared row letters are gone
   (§3, §4). Pre-walk art defects go to one pick sheet (PW8, unchanged). Action is a DO line on the sign. The save is
   paused-only and signs warn what unpausing breaks.
 - 1 (2026-10-15): first version.
 
-**Owner, 2026-10-15 ~20:10 PDT:** *"Let's define a standard savegame for the biomes like this, so we can start improving
+**The user, 2026-10-15 ~20:10 PDT:** *"Let's define a standard savegame for the biomes like this, so we can start improving
 the specification, ok?"* "Like this" means the Pyrelands review save `RM_pyre_review_20261015`, built by
 `src/RimMandrake/Pyrelands/human_review.py` (`review/COVERAGE.md`, `review/KEYSHEET.md`), plus the corrections from
-his walk that night. Earlier, the same day: *"Not just a "hey look it's the Pyrelands" but a nice, orderly
+the user's walk that night. Earlier, the same day: *"Not just a "hey look it's the Pyrelands" but a nice, orderly
 station-by-station demonstration of the mechanics to test, the art to examine, etc. That showed more hidden bugs than
 anything."*
 
@@ -35,15 +35,15 @@ Related: the one standard `design/RimMandrake/northstar_human_review.md`; the re
 
 ## 1. Purpose
 
-- **One paused map per biome that he walks with the UI on.** Each station shows one key look or state. Its sign says what
-  to LOOK at, what to DO, and what to DECIDE. He walks it at the biome's S2 sitting to accept or reject the visual bars
+- **One paused map per biome that the user walks with the UI on.** Each station shows one key look or state. Its sign says what
+  to LOOK at, what to DO, and what to DECIDE. The user walks it at the biome's S2 sitting to accept or reject the visual bars
   (kickoff packet §1, O2).
 - **It is a review environment, not a test.** It has no verdicts and no pass bars, and it records no result. The north-star
   matrix owns the combinations. The save owns the looks that only a human can judge.
-- **It comes last on the ladder** (owner, 2026-09-01: *"don't use humans where a screenshot will do"*). Everything
-  mechanical has passed the machine gates (§8) and an agent screenshot pass before he loads it. Nothing he finds on the
+- **It comes last on the ladder** (the user, 2026-09-01: *"don't use humans where a screenshot will do"*). Everything
+  mechanical has passed the machine gates (§8) and an agent screenshot pass before the user loads it. Nothing the user finds on the
   walk should be a missing texture, a stale file or an orphan station.
-- **It is a deliverable.** *"Options he must LOOK at ship as a savegame."* The keeper save is kept until he says delete.
+- **It is a deliverable.** *"Options he must LOOK at ship as a savegame."* The keeper save is kept until the user says delete.
 
 ## 2. The map
 
@@ -75,7 +75,7 @@ never silently dropped.
 | **N0** | Natural window | A rectangle of the fixture's own ground that the builder never touches: natural cover, density and ponds as mapgen made them. |
 | **G** | Weather switch board | Every WeatherDef the biome adds, and every vanilla weather its table keeps. The builder's `--weather <def>` switch is named on the sign. Visual effects without a weather (glows, gas clouds, overlays) get a B station each. |
 | **S, W, V, L, R** | Boards | S Mod Settings · W world map (the biome's world texture and any world objects) · V events and incidents (what fires and how to trigger it) · L clocks (map timers the calm world stops, and how they restart) · R set-pieces (ruins or structures that mapgen places, found on the site and pointed at). A board is a sign with no build. |
-| **F** (area) | Free area | Open biome ground stocked with the biome's buildables and materials, for him to try things. It sits away from the gallery and any hazard. |
+| **F** (area) | Free area | Open biome ground stocked with the biome's buildables and materials, for the user to try things. It sits away from the gallery and any hazard. |
 
 **North-star index.** Every line under `### must show` in the biome's walk file
 (`design/validation_walks/RimMandrake/<Biome>.md`) maps to at least one station or board, or to a stated reason it is not a
@@ -86,16 +86,16 @@ hand-written. A line with no mapping fails gate PW2. The same table exists for t
 **No orphan stations.** A station shows only content that is wired into play: content a roster, patch, recipe, research,
 GenStep, incident or setting can actually put into a player's game. Content that is built but not wired, or wired but not
 built, gets a COVERAGE row with `none: not wired (<item ID>)` and no station. (The lesson came from fulgurite: a station was
-staged for content that never reached play, and he excised it, 5d8609cc8b.)
+staged for content that never reached play, and the user excised it, 5d8609cc8b.)
 
 ## 4. Layout and grid key
 
-- **Free layout per biome** (owner, 2026-10-15, by card: *Free layout per biome*). Each biome's map is laid out for that
+- **Free layout per biome** (the user, 2026-10-15, by card: *Free layout per biome*). Each biome's map is laid out for that
   biome. There is no fixed row order and no shared row letters. The kind letters in §3 name what a station shows, not
   where it sits. Stations are numbered 1..n continuously in walking order, boards are grouped where the biome's layout
   wants them, and the free area sits clear of the gallery.
 - **Per-map grid key.** Every map carries its own grid key (which block of the map holds which stations, with numbers),
-  printed at the top of the key sheet and pinned as a sign at the map's start, so he learns each map from its key.
+  printed at the top of the key sheet and pinned as a sign at the map's start, so the user learns each map from its key.
 - **Pitch.** Each station has a fixed footprint (12x12 in v1). There are at least 4 empty cells between stations, and
   the title and sign book sit in that gap. Each station is visible as a whole at one zoom level.
 - **Hazard separation.** A station that stages a hazard (fire, gas, acid, explosion) sits at least
@@ -112,7 +112,7 @@ staged for content that never reached play, and he excised it, 5d8609cc8b.)
 
 ## 5. Pen rules
 
-Owner, 2026-10-15: *"You should put many creatures in each pen so they will have different facings to study."*
+The user, 2026-10-15: *"You should put many creatures in each pen so they will have different facings to study."*
 
 - **One species per pen.** The pen is walled and roofed with a door and floored with the biome's common ground. Flyers
   always get a roofed pen and are shown STANDING (*"do not do live testing of flyers without a human present"*).
@@ -125,7 +125,7 @@ Owner, 2026-10-15: *"You should put many creatures in each pen so they will have
   because a mirror defect is visible only there. The builder reads the rotations back after the spawn (gate PL2). If
   the bridge cannot set a pawn's rotation, that is a companion tool owed (`rimbridge-companion`), not a pen with one facing.
   UNMEASURED: whether today's spawn call accepts a rotation.
-- **Count** (owner, 2026-10-15, typed): *"all four facings unless there are variants... then n up to eight."* A species
+- **Count** (the user, 2026-10-15, typed): *"all four facings unless there are variants... then n up to eight."* A species
   with no variants stands as 4 specimens, one per facing. A species with variants gets n specimens, where n is what its
   variants need, up to eight. The matrix above is trimmed to that: all four facings of the main graphic, and variants
   (life stage, sex, alternate) added up to n. A variant that does not fit under eight goes to its sign's DO line.
@@ -141,13 +141,13 @@ Owner, 2026-10-15: *"You should put many creatures in each pen so they will have
   row), and its sign names the ONE thing it changes ("CONTROL: NO BEAST — same room, same chill, no furnace-beast").
   Pyrelands: both furnace-beast rooms are chilled to 10 C, because the heat pusher only works below 24 C and the
   outdoors is about 50 C. A per-station `climate` op sets this, and the verify reads it.
-- **Paused-only** (owner, 2026-10-15, by card Q5), and a staged state is named for its age, by the standard. A biome's
+- **Paused-only** (the user, 2026-10-15, by card Q5), and a staged state is named for its age, by the standard. A biome's
   staged state uses the mechanic's own route (a real fire, a real weather), never a written end state, unless a sign
   says so.
 
 ## 7. Sign format
 
-Owner, 2026-10-15: *"I need text signs added to the savegame to tell me what to DO at each station."*
+The user, 2026-10-15: *"I need text signs added to the savegame to tell me what to DO at each station."*
 
 The sign is the standard's (§Labels, signs and the key sheet): a book in the save as the sign of record, floating labels
 in a sidecar, and the key sheet, with the same text rules. The biome delta: the book is a vanilla Novel, and its info
@@ -155,7 +155,7 @@ card ends "Key sheet: station n". The sign fits in 5 lines of the sign width.
 
 ## 8. Pre-walk gates (machine-checkable)
 
-All of these run before he is told the save exists. Offline gates run in `--plan`. Live gates run in `--build` and at
+All of these run before the user is told the save exists. Offline gates run in `--plan`. Live gates run in `--build` and at
 `--save`. Each writes a row to `review/AUDIT.md` and to the build state JSON, and the key sheet's "This build" block
 prints any row that is not PASS. A gate that cannot see answers UNMEASURED, and UNMEASURED blocks the walk the same way
 FAIL does.
@@ -173,7 +173,7 @@ FAIL does.
 | PW7 | graphics audit | Every picture the GAME will load for every station's subjects resolves, read from the DEPLOYED Mods folders in the live load order (later mods win). This covers all facings, life stages, sexes, `alternateGraphics`, plant growth stages and random variants, leafless drawings, rotted-corpse drawings, projectiles, and every texPath inside a modExtension or comp (the gap `texture_gap_lint` cannot see). Result: 0 missing, plus a contact sheet `Transient/<biome>_review_audit_<date>/sheet.png` at true scale beside a vanilla human. |
 | PW8 | defects disposed | Every PW7 defect is FIXED AND DEPLOYED (counted under PW6), or it is a row on ONE pick sheet (`art_sheet.py`, served gated) with an id, and its station's sign names the open pick. There is no third state. |
 | PW9 | pen matrix | Every pen's planned specimens cover the def's matrix (§5), with 4 to 8 specimens and all 4 rotations each. |
-| PW10 | facing scale | `python3 src/RimMandrake/Utils/art/facing_scale_lint.py lint <every station creature def> --repo` reports no FLAG: each creature's south and north are drawn at the same size as its east (ground-camera art: S/E and N/E height within the creature's BODY-PLAN band, vanilla's observed envelope +2% re-centred on 1; top-down art: the same plan band on vanilla's depth model; calibration 2026-10-16: vanilla flags 4.7% leave-one-out, `facing_body_plan.py` assigns the plan from the BodyDef). A FLAG is fixed (`fix` rescales about the feet through `art install`) or becomes a PW8 pick row. Owner, 2026-10-15: "Some of the beasts have art in one facing that is larger than the others." |
+| PW10 | facing scale | `python3 src/RimMandrake/Utils/art/facing_scale_lint.py lint <every station creature def> --repo` reports no FLAG: each creature's south and north are drawn at the same size as its east (ground-camera art: S/E and N/E height within the creature's BODY-PLAN band, vanilla's observed envelope +2% re-centred on 1; top-down art: the same plan band on vanilla's depth model; calibration 2026-10-16: vanilla flags 4.7% leave-one-out, `facing_body_plan.py` assigns the plan from the BodyDef). A FLAG is fixed (`fix` rescales about the feet through `art install`) or becomes a PW8 pick row. The user, 2026-10-15: "Some of the beasts have art in one facing that is larger than the others." |
 
 **Live (`--build`, `--save`):**
 
@@ -245,12 +245,12 @@ its letters until it migrates to the generic builder.
 
 ## 11. Owner rulings on the open questions (RULED 2026-10-15)
 
-All five were put to him and answered; the ledger notes are on `BIOME_SPRINT_PROVE_SCRUB_SETS_PACE`.
+All five were put to the user and answered; the ledger notes are on `BIOME_SPRINT_PROVE_SCRUB_SETS_PACE`.
 
 - **Q1 pens (typed):** *"all four facings unless there are variants... then n up to eight."* Applied in §5 and PW9.
 - **Q2 layout (card):** *Free layout per biome.* Each biome's map is laid out for that biome, with a per-map grid key.
   Applied in §3 and §4.
-- **Q3 defects (card):** *One pick sheet before the walk.* Applied in PW8: his picks are settled first, then the save
+- **Q3 defects (card):** *One pick sheet before the walk.* Applied in PW8: the user's picks are settled first, then the save
   shows only the chosen art.
 - **Q4 action (card):** *A DO line on the sign.* Fights, bites, venom and burrows are not staged. The pen's DO line says
   how to provoke them (for example "draft a god-mode colonist and let it bite"). Applied in §5 and §7.

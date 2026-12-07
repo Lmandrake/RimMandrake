@@ -19,7 +19,7 @@ Each entry states what IS true. When a line turns false, delete the line at once
 - A biome depends on a mechanic, showcases the mechanic, or holds the mechanic's materials or sources.
 - Vanilla and third-party biomes follow the same rule.
 - Test a mechanic where it matters: in game, on its home biome.
-- His words and card answers: `design/RimMandrake/standing_rulings.md` §Biome mechanics work by their conditions.
+- The user's words and card answers: `design/RimMandrake/standing_rulings.md` §Biome mechanics work by their conditions.
 - What each existing mod converts at its next version: `design/specs/2026-11-21-guiding-principles/conversion_list.md`.
 
 ## 🔴 A BIOME WITH ZERO TILES IS NOT A DEFECT — owner, 2026-09-20, said repeatedly
@@ -48,13 +48,13 @@ ruling merged the biome mods into ONE player-facing `RimMandrake.Biomes` mod, wi
 
 - On 2026-09-19, an agent "discovered" that the Pyrelands had all its content on `RM_FE_Pyrelands`, with 0 tiles.
 - An agent "discovered" the same thing AGAIN on 2026-09-20. That second time produced a whole filed item
-  (`PYRELANDS_WRONG_BIOME_DEF_1`, closed) and a false report to the owner.
+  (`PYRELANDS_WRONG_BIOME_DEF_1`, closed) and a false report to the user.
 - **If you are about to report that one of our biomes is on zero tiles, you have rediscovered this ruling. Stop.**
 
 ## 🔴 And the instrument that keeps producing it: the tiles CSV is a RECORD, not the planet
 
 `world/ASHKARR_WORLDMAP_tiles.csv` is **exported from the savegame**. The last export was on 2026-09-12. The file's own
-freeze stamp (`ASHKARR_WORLDMAP_tiles.csv.frozen.json`, owner ruling 2026-09-07) says so:
+freeze stamp (`ASHKARR_WORLDMAP_tiles.csv.frozen.json`, the user's ruling 2026-09-07) says so:
 
 > *"It is a RECORD of the planet, not a rival to it. To change the world, change the
 > WORLD and re-export — never edit this file and import it back."* … *"Any future
@@ -87,9 +87,9 @@ freeze stamp (`ASHKARR_WORLDMAP_tiles.csv.frozen.json`, owner ruling 2026-09-07)
 - **RM_Cauldron's design is `design/concepts/Cauldron/design.md`.** Its old sheet was deleted on 2026-11-28; what the rewrite
   kept and lost is in `design/concepts/Cauldron/rewrite_choices.md`. Its key in `_freeze_matrix.csv` is
   `poison_forest`. The Cauldron is the toxic pools in the terminator band.
-- Never ask him about a biome's existence, home or sheet before you read those files.
+- Never ask the user about a biome's existence, home or sheet before you read those files.
 
-He had to rule again, for two reasons:
+The user had to rule again, for two reasons:
 
 - `biome_mod_architecture.md` §7 Q1 still said "Umbra is NOT a biome" after 10-19.
 - This file carried no Umbra, painted-map or Cauldron entry.
@@ -99,7 +99,7 @@ Then the 2026-10-28 audit read the 09-12 record instead of the painted map. The 
 
 ## Design process and biome/roster rulings
 
-- **Ask GPT for five different ideas when you design or enhance a biome.** Owner ruling 2026-10-01 (ledger,
+- **Ask GPT for five different ideas when you design or enhance a biome.** The user's ruling 2026-10-01 (ledger,
   `BEDAZZLE_TOP_SHAPE_PROGRAM_1`), verbatim: *"always ask gpt for skillful enhancement that is different than the other
   biomes. We’re looking for unique contributions not just pattern replication across everywhere. Maybe ask it for five
   ideas each time to get diversity and insist they are different than each other and from other biomes. Ask it to do
@@ -112,7 +112,7 @@ Then the 2026-10-28 audit read the 09-12 record instead of the painted map. The 
     like RimWorld and the content of other mods.
   - Cite the consult output in the design record.
 - **Before designing anything, read the source and the roster — this project keeps having already built it.**
-  - MEASURED 2026-09-23, in one session. The owner proposed a "special oil to seal part of the greatbole so it cannot
+  - MEASURED 2026-09-23, in one session. The user proposed a "special oil to seal part of the greatbole so it cannot
     regrow". It ships as `RM_ToxinSealant` (item + terrain). `RM_MapComponent_LivingRegrowth` **already gates
     regrowth on that terrain**.
   - The grubs are the greatbole grubs (`RM_GreatboleGrub`). The grubs' two behaviours are `RM_EatCleanableExtension`
@@ -135,9 +135,9 @@ Then the 2026-10-28 audit read the 09-12 record instead of the painted map. The 
   - `RUT_GreatboleCore` is a **1×1 bookkeeping marker**. Its `drawSize (7,7)` renders a retinted vanilla
     `DeepDrillPowered` across the middle of the wood. That render is a real visible defect in shipped content
     (`GREATBOLE_BARK_EDGE_ART_1`).
-  - A confusion of these three defs produced two false statements to the owner in one session, in opposite
+  - A confusion of these three defs produced two false statements to the user in one session, in opposite
     directions.
-- **An animal belongs to ONE biome unless there is an IN-GAME reason.** Owner ruling 2026-09-21, verbatim:
+- **An animal belongs to ONE biome unless there is an IN-GAME reason.** The user's ruling 2026-09-21, verbatim:
   *"Animals sound be biome-specific unless there is an in-game reason
   (e.g. flyers that migrate, young versions that grow in the miasma then migrigate to the sea
   later, etc.) So stonebacks hould have one home. We have plenty of creatures left to fill
@@ -146,13 +146,13 @@ Then the 2026-10-28 audit read the 09-12 record instead of the painted map. The 
   - MEASURED 2026-09-22: **55** species are in the rosters of more than one of our biomes.
   - The figure is not 52. An instrument published the figure 52 twice, on two different membership sets. That
     instrument cannot read a patched-in roster. See the twin trap in `infrastructure/state/facts/instrument_traps.md`.
-- **The carve-out is NARROW, and habitat is not part of it.** Owner, 2026-09-22: *"you are not
+- **The carve-out is NARROW, and habitat is not part of it.** The user, 2026-09-22: *"you are not
   understanding. I meant pick one arid home."*
-  - When he names several biomes for a creature, those biomes are the CANDIDATE set, not an assignment.
+  - When the user names several biomes for a creature, those biomes are the CANDIDATE set, not an assignment.
   - "they're both arid / both nightside / both sea" is **not** an in-game reason.
-  - Only his two mechanism cases are in-game reasons: a flier that migrates, or a life stage that moves.
-  - He widened the flier case: *from a wetter region into a hot one to lay eggs*.
-- **EVICTIONS ARE STOPPED, AND THIS IS NOT A RULE SYSTEM.** Owner, 2026-09-22: *"Let's stop
+  - Only the user's two mechanism cases are in-game reasons: a flier that migrates, or a life stage that moves.
+  - The user widened the flier case: *from a wetter region into a hot one to lay eggs*.
+- **EVICTIONS ARE STOPPED, AND THIS IS NOT A RULE SYSTEM.** The user, 2026-09-22: *"Let's stop
   evictions right now, because I think it's much better to carefully handle biome by biome rather
   than sweeping changes between unfinished biomes and nearly finished biomes."*
   - **No pass edits a roster to enforce this law.**
@@ -162,19 +162,19 @@ Then the 2026-10-28 audit read the 09-12 record instead of the painted map. The 
     `29ccede91`. Both rosters keep the screecher. Both say why, and both say do not "fix" it.
 - **The failure this ruling ends, because it cost a whole session:**
   - An agent escalated the question "which biome does this creature live in" into a tie-break algorithm.
-  - Three owner cards each *added a clause* to that algorithm: a canon fork, a provenance override, a scope
+  - Three of the user's cards each *added a clause* to that algorithm: a canon fork, a provenance override, a scope
     exception.
   - Then the algorithm deleted a species out of the Greentide roster. That roster had been frozen and cast **the
     same day**.
-  - His diagnosis: *"I
+  - The user's diagnosis: *"I
     don't think we should be having rules here. This is a human review process issue."* and *"Just
     don't apply these broad sweeping rules to overturn human requests."*
-  - **If consecutive questions to him each add a clause to a procedure, and do not resolve a concrete case,
+  - **If consecutive questions to the user each add a clause to a procedure, and do not resolve a concrete case,
     STOP.** That work is review work, and review sheets are the existing machinery.
   - **Do not re-derive the algorithm from the rulings recorded in `BIOME_SPECIFIC_FAUNA_LAW_1`.** That item is now
     input to per-biome sittings, not a work queue.
   - A rule derived in-session never overturns a placement that a human already approved.
-- **A sea biome describes BOTH its floor and its catch.** Owner ruling 2026-09-21:
+- **A sea biome describes BOTH its floor and its catch.** The user's ruling 2026-09-21:
   *"The biomes should be describing the sea floors (what you encounter as an animal there) as
   well as what you can FISH out of the oceans on the shore. There should be defs made for each
   fish as something swimming around the floor area as well as something you can pull out as a
@@ -183,19 +183,19 @@ Then the 2026-10-28 audit read the 09-12 record instead of the painted map. The 
     `<fishTypes>`.
   - **Only fish-sized creatures owe a catch** (decision taken by question card 2026-10-06). Giants and predators
     (RM_GrippingTerror, RSW_SandoAquaMonster) stay floor-only.
-- **THE SHIP IS THE ONLY WAY DOWN AND THE ONLY WAY BACK — owner, 2026-09-26, verbatim:
+- **THE SHIP IS THE ONLY WAY DOWN AND THE ONLY WAY BACK — the user, 2026-09-26, verbatim:
   *"You can't 'dive' as an individual pawn nor return as one. It's ship or nothing."***
   - The gravship carries the player onto the sea floor. The gravship carries them off it.
   - The old `RM_DiveEligible` shore-terrain mechanism is **RETIRED AND DELETED FROM THE CODE**. In that mechanism, a
     player right-clicked a tagged shallow cell, and a colonist swam down. `RM_FloatMenuOptionProvider_Dive` and both
     JobDrivers are gone from the code too.
-  - **The ship FLIES to the sea floor: it is its own planet layer, `RM_SeabedLayer`** (`2db33bf23`). Owner,
+  - **The ship FLIES to the sea floor: it is its own planet layer, `RM_SeabedLayer`** (`2db33bf23`). The user,
     2026-10-01: *"the sea hatch
     might have been something from a previous build. Now the ship just flies to a new planetary
     layer called sea floor."*
   - `RM_SeaDiveHatch` is a leftover, not the mechanism. Its removal is `SEA_DIVE_HATCH_REMOVE_1`. The def still
     exists.
-- **Every fishable is ALSO a living creature on the floor, in EVERY sea.** Owner,
+- **Every fishable is ALSO a living creature on the floor, in EVERY sea.** The user,
   2026-09-26: *"All the fishables should also be alive and moving around in the depths
   (this is true for ALL seas)."*
   - A catch item with no living counterpart that swims the floor map is incomplete work, not a finished species.
@@ -220,7 +220,7 @@ Then the 2026-10-28 audit read the 09-12 record instead of the painted map. The 
   - The Propane Lake (now `RM_TheChill`, 0.08) got its fix at `3fa505fbb`.
   - The 0 of the `RM_SeabedFloor_*` biomes is by design. `RM_SeabedFloorLife` copies each sea's cast onto its floor
     at startup.
-- **A review sheet's `cut` applies to THAT SHEET'S BIOME only, never to the planet.** Owner ruling 2026-09-21.
+- **A review sheet's `cut` applies to THAT SHEET'S BIOME only, never to the planet.** The user's ruling 2026-09-21.
   - The Lantern Deeps sheet cut `RSW_AaroxisDendoria`, `RSW_PodWorm` and `RSW_MossBeetle`.
   - All three legitimately remain admitted elsewhere: the first two in the Miasma, the third in the Arid Shrubland at
     0.3.
@@ -248,17 +248,17 @@ The rules that follow:
   - The free mod must look *the same* as the campaign one, with canon content added on top. Canon content never
     substitutes for an impoverished base.
   - "Rich enough to stand alone" is a requirement on every `RM_` roster.
-- **BENCH got this exactly backwards for an hour of his session.**
+- **BENCH got this exactly backwards for an hour of the user's session.**
   - BENCH read *"bizarre Starwars names"* as canon IP. BENCH then routed a whole **invented** tree roster into the
     Star Wars layer.
   - Do not repeat that error.
 - **The bigger lesson, and it recurred within 24 hours of the same failure in another domain:**
-  - He then removed canon from the roster altogether (*"we're making our own"*). That removal made **four** queued
+  - The user then removed canon from the roster altogether (*"we're making our own"*). That removal made **four** queued
     questions **moot rather than deferred**.
   - **When a tier or provenance question starts to make sub-questions, first ask whether we need the CATEGORY at
     all.** Only then adjudicate inside the category.
   - To adjudicate first, and then see the category deleted, has the same shape as the tie-break algorithm for
-    multi-homing. He stopped that algorithm (`BIOME_SPECIFIC_FAUNA_LAW_1`).
+    multi-homing. The user stopped that algorithm (`BIOME_SPECIFIC_FAUNA_LAW_1`).
 - **A canon claim whose evidence is a donor mod's defName is not sourced at all.**
   - A roster row read *"Canon. Felucian glowspore is canon Felucia flora; the donor row `Plant_FelucianGlowspore_Wild` is
     the wild form"*. That claim is circular, and false: `glowspore` returns **zero** Wookieepedia hits.
@@ -287,8 +287,8 @@ entity that's placed quite intentionally (TBD)."*
 - A biome's sun is its tile's position. A biome's hot air is its temperature.
 - Full text: `standing_rulings.md` §Direct Sun.
 
-**Hot water is physics, not a Scald exception** (his card of 2026-11-21): *"the harm comes from the water's heat,
-not the map. Any water that hot, on any map, harms the same way; the Scald is simply where it is common."* His card of
+**Hot water is physics, not a Scald exception** (the user's card of 2026-11-21): *"the harm comes from the water's heat,
+not the map. Any water that hot, on any map, harms the same way; the Scald is simply where it is common."* The user's card of
 2026-11-20 says how it harms: *"yes keep the clock, AND it should be even worse in the Scald water itself (hot water is
 not the same as hot air"*.
 
@@ -327,7 +327,7 @@ whatever docs need it: hydrocarbon-based life is inedible to us, it would be lik
 
 ## Each biome makes its own map — owner, by card 2026-10-10
 
-He picked "one map-maker per biome (fully hand-built map logic each)" over a shared landform kit with per-biome
+The user picked "one map-maker per biome (fully hand-built map logic each)" over a shared landform kit with per-biome
 weights (ledger note on `BIOME_MAP_GENERATORS_DESIGN_1`, 2026-10-10).
 
 - The design of a biome's map shape is part of that biome's own design, in `design/concepts/<Mod>/`. The Designer
@@ -354,7 +354,7 @@ own stones". Card 2: new stones are wanted, basalt first, for the volcanic biome
 - No basalt rock exists now (it left with Minerals). The Forge has a basalt terrain, `RM_BasaltShingle`, which is not a
   rock. The first volcanic biome that takes its stones builds the basalt rock, its chunk and its blocks, with art
   installed through `art install` (CLAUDE.md §Art).
-- A new stone's blocks build differently from vanilla blocks (his card, row 15). Its stuffProps numbers are in
+- A new stone's blocks build differently from vanilla blocks (the user's card, row 15). Its stuffProps numbers are in
   `design/RimMandrake/world_remake_2026-10-19/stone_buildstats_table.json` (basalt, pumice or tuff, salt rock,
   obsidian). Set the stone's `defName` there when you build the block, and run
   `python3 src/RimMandrake/Utils/stone_buildstats.py check`.
@@ -362,13 +362,13 @@ own stones". Card 2: new stones are wanted, basalt first, for the volcanic biome
 
 ## Five biome answers by card — owner, 2026-11-19, 11:20 to 11:24 PM PST
 
-He answered five cards together.
+The user answered five cards together.
 
-- The card store held no copy. So this file reads the cards and his picks from the Conductor window's session,
+- The card store held no copy. So this file reads the cards and the user's picks from the Conductor window's session,
   `66b3b472-803f-4aa2-a899-c6cd70eb7752`. The tool results are 2026-11-20T07:20:37Z and 07:24:01Z.
 - The ledger event is OWNER tsn `1795159482276691000` on item `RIMMANDRAKE_ENACT_FIVE_BIOME_ANSWERS_INTO_26_DESIGNS`.
   That event stamps card 1 only. Its "10:17 PM PST" is one hour early against those timestamps.
-- He typed no words of his own on any of the five cards.
+- The user typed no words of the user's own on any of the five cards.
 - The 26 biome designs carry these answers in their `Answered on 2026-11-19` sections.
 
 ### 1. Cover from orbit: one step each, and steps add up
@@ -379,7 +379,7 @@ team. The game has five levels of how hidden a crew is; one level more makes eac
 floor are 'VERY concealed. But nowhere pauses it indefinitely.' Two things are open: what ordinary full darkness is
 worth on the side where the sun never rises, and whether two kinds of cover add up. I then apply one reading to every
 case: cover is what is on the tile at that moment. ... Which cover scale do you want?"*
-He picked **"One step each, they add up"**: *"Why: each place earns what it has. Full dark is one step, like fog;
+The user picked **"One step each, they add up"**: *"Why: each place earns what it has. Full dark is one step, like fog;
 canopy, steam, fog and rock walls one step each, added. Buys: where you land is a real choice everywhere. Costs: the
 plain night side is only a little safer than day; a stop there runs about six weeks. Recommended: it keeps your 'no
 biome a free hideout'."*
@@ -399,7 +399,7 @@ signature' for the first version: terrain, plants, animals, weather, and exactly
 2026-11-18 you asked that every design be seen through the Jawa ship on the run, as 'the overriding priority'. The
 rewrites then brought many 'did you see that?' moments back into first versions; the Leaning Scrub keeps nearly all
 thirteen. Seven designs ask the same thing. How much goes into each biome's first version?"*
-He picked **"One signature a stop surely sees"**: *"Why: it keeps both rulings. Land and life, the ship's three
+The user picked **"One signature a stop surely sees"**: *"Why: it keeps both rulings. Land and life, the ship's three
 shared systems (cover, hull wear, fuel), and one signature a normal stop must see; the rest goes to 0.2.0. Buys: the
 smallest build that can pass. Costs: several of your own picks wait a version and some designs need a re-cut.
 Recommended: it keeps your 11-17 hard edge."*
@@ -409,7 +409,7 @@ Recommended: it keeps your 11-17 hard edge."*
 - Everything else goes to 0.2.0, with its text kept.
 - The rewrites of 2026-11-18 moved some moments into 0.1.0. Such a moment goes back to 0.2.0. The exception is a
   moment that is part of the signature or one of the three shared systems.
-- Picks of his that are not the signature also wait for 0.2.0. The card named that cost.
+- Picks of the user's that are not the signature also wait for 0.2.0. The card named that cost.
 
 ### 3. Rich fuel: three of the strongest, and the Chill stays replete
 
@@ -419,7 +419,7 @@ to trade constantly'. Nine of the 26 designs now claim a richer source: the Abys
 Greentide, Lantern Deeps, Sump, Wastes and Webwork. Two more name a candidate. Only one richer recipe is built: the
 Abyss's tholin. The Chill's frozen beach stays the one place full of fuel. How many richer fuel sources do you
 want?"*
-He picked **"Three or four strongest"**: *"Why: trade stays the main route. The pick is the Abyss (built), the Fever
+The user picked **"Three or four strongest"**: *"Why: trade stays the main route. The pick is the Abyss (built), the Fever
 Wood (your fuel card named its seep-oil) and the Sump (your story card calls it the fuel route). Buys: fewer builds,
 and trade matters. Costs: six designs lose a draw and need another reason to visit. Recommended: 'a few' and 'buy
 it' are your words."*
@@ -430,9 +430,9 @@ it' are your words."*
 - The Blue Desert, the Cauldron, the Greentide, the Lantern Deeps, the Wastes and the Webwork lost their richer
   claim.
 - The Forge and the Leaning Scrub named candidates. They stay on the slow route.
-- He did not pick "Decide at 0.2.0", which moved every richer source but the tholin to 0.2.0. So each of the three
+- The user did not pick "Decide at 0.2.0", which moved every richer source but the tholin to 0.2.0. So each of the three
   richer sources is its biome's fuel in 0.1.0.
-- A biome that lost a draw still needs a reason to visit (his note of 2026-11-18). The table is
+- A biome that lost a draw still needs a reason to visit (the user's note of 2026-11-18). The table is
   `design/RimMandrake/biome_reason_to_visit_2026-11-19.md`.
 
 ### 4. Ship ideas turned down before the ship lens stay turned down
@@ -443,15 +443,15 @@ no to about six in typed words, for example 'No, we dont need a downwind lee aro
 passed over with no words. Then you put hull wear into the first version and said to keep old version decisions 'a
 LITTLE open'. One precedent: you passed over the Greentide's hull rasp on 2026-10-02, then said yes to it by name on
 2026-11-18. What should happen to the ship ideas you turned down before the ship lens?"*
-He picked **"They stay turned down"**, not the recommended option: *"Why: a decision is a decision. Buys: no work
+The user picked **"They stay turned down"**, not the recommended option: *"Why: a decision is a decision. Buys: no work
 now, and you can bring any one back by name. Costs: a good idea stays down unless you happen to remember it."*
 
-- Every ship idea that he refused or passed over before 2026-11-18 stays out of every version. There is no review
+- Every ship idea that the user refused or passed over before 2026-11-18 stays out of every version. There is no review
   sheet and no second look.
-- He can bring any one back by name. Nobody else revives one.
+- The user can bring any one back by name. Nobody else revives one.
 - The recount of 2026-11-19 is the list of what stays down:
-  `design/RimMandrake/biome_declined_ship_ideas_recount_2026-11-19.md`. The recount has 11 refused in his typed
-  words, 1 replaced in his words, and 29 passed over silently.
+  `design/RimMandrake/biome_declined_ship_ideas_recount_2026-11-19.md`. The recount has 11 refused in the user's typed
+  words, 1 replaced in the user's words, and 29 passed over silently.
 
 ### 5. Overheating: a crew member walks to shade alone
 
@@ -461,7 +461,7 @@ nothing is built. The Long Shade design uses a starting rule: before heatstroke 
 the nearest shade, recovers, and goes back to work; people under the player's direct control are left alone. The
 same rule would apply on every day-side biome. Type more if you want the full talk. ... What does a crew member do
 alone when the sun starts to hurt them?"*
-He picked **"They walk to shade alone"**: *"Why: nobody dies of sun without a sign. Buys: the player sees the danger
+The user picked **"They walk to shade alone"**: *"Why: nobody dies of sun without a sign. Buys: the player sees the danger
 as a crew that runs for shade. Costs: work stops on hot days, and the new behaviour needs a test on every day-side
 map. Recommended: it is the smallest rule that stops silent deaths, and one rule serves every day-side biome."*
 
@@ -471,12 +471,12 @@ map. Recommended: it is the smallest rule that stops silent deaths, and one rule
 - The rule is one shared rule for every day-side biome. The build makes the rule once, with the one sun
   (`standing_rulings.md` §Direct Sun).
 - The rule is not built. Its test runs on every day-side map.
-- He typed nothing more. So nobody has held the fuller discussion of 2026-11-10. The rule stands until he opens
+- The user typed nothing more. So nobody has held the fuller discussion of 2026-11-10. The rule stands until the user opens
   that discussion.
 
 ## Seven signature picks by card — owner, 2026-11-20, about 5:45 to 6:00 AM PST
 
-He answered two cards on the item `RIMMANDRAKE_PICK_SEVEN_BIOME_SIGNATURES_LISTED_NOT_GUESSED`.
+The user answered two cards on the item `RIMMANDRAKE_PICK_SEVEN_BIOME_SIGNATURES_LISTED_NOT_GUESSED`.
 
 - The card store: `python3 src/RimMandrake/rimflow/card_capture.py show RIMMANDRAKE_PICK_SEVEN_BIOME_SIGNATURES_LISTED_NOT_GUESSED`.
 - The ledger: OWNER notes of 2026-11-20T13:54:57Z and 14:02:58Z to 14:03:23Z.
@@ -485,37 +485,37 @@ He answered two cards on the item `RIMMANDRAKE_PICK_SEVEN_BIOME_SIGNATURES_LISTE
 - The design folder of each biome, `design/concepts/<Biome>/`, defines each design name below. Examples: the
   Settling, the vhorrin.
 
-His picks:
+The user's picks:
 
 - **Gelatinous Slime: the contact film** (against the recommendation).
   - The gene journey and resistance by gene are in 0.2.0.
-  - The card named the cost: the Slime had no unique take-away in 0.1.0. His card of 2026-11-22 then gave the Slime
+  - The card named the cost: the Slime had no unique take-away in 0.1.0. The user's card of 2026-11-22 then gave the Slime
     two draws (§Six biome answers).
-- **The Sump: the tar's burden.** The dig is in 0.2.0. So the "hides all" half of his line waits.
+- **The Sump: the tar's burden.** The dig is in 0.2.0. So the "hides all" half of the user's line waits.
 - **The Warscar: the mark.** The Settling and the shells that its film finds are in 0.2.0.
 - **The Weeping Stones: the truce at the water.** The pen and the netting of live stock are in 0.2.0. The ones that
   are not fish and the vhorrin are in 0.2.0 too.
-- **The four seas: each its own signature, and the river shared by all four.** He took neither offered option and
+- **The four seas: each its own signature, and the river shared by all four.** The user took neither offered option and
   typed: *"Actually having underocean rivers should be commonplace in all the oceans, so this isn't even special for Twilight. EACH of them should get an actual special. Perhaps the Twilight should be the falling shards of the ocean's colorful cover"*.
-  - This answer replaces his approval of 2026-11-17: one signature, the Twilight's river, for the four-sea mod.
+  - This answer replaces the user's approval of 2026-11-17: one signature, the Twilight's river, for the four-sea mod.
   - The Grey Sea's signature is *the sea keeps what it is given*. The Chill's is *the garden answers warmth*.
   - The Scald's signature is **the herd** (picked on the second card). The vent cycle stays as plain land behaviour.
-  - His "Perhaps" for the Twilight was an invitation, not a ruling. His write-in of 2026-11-22 chose the Twilight's
+  - The user's "Perhaps" for the Twilight was an invitation, not a ruling. The user's write-in of 2026-11-22 chose the Twilight's
     signature.
-  - His card of 2026-11-22 put the river in the other three seas at 0.2.0 (§Six biome answers).
+  - The user's card of 2026-11-22 put the river in the other three seas at 0.2.0 (§Six biome answers).
 - **The Contagion: yes, inside the bubble too.** A raised particulate screen keeps the Bloom off crew inside its
   bubble.
   - The built dose reads only what is overhead. So the build owes a change to a built default. The dose must also
     ask if the pawn is inside the screen's bubble (`design/concepts/Contagion/design.md`).
   - No build ticket is filed while the mod is held.
-- **The Scald's steam clock: keep.** His words: *"yes keep the clock, AND it should be even worse in the Scald water
+- **The Scald's steam clock: keep.** The user's words: *"yes keep the clock, AND it should be even worse in the Scald water
   itself (hot water is not the same as hot air"*.
-  - On 2026-11-21 he ruled that hot water is physics on any map. Hot water is not a Scald exception (§No
+  - On 2026-11-21 the user ruled that hot water is physics on any map. Hot water is not a Scald exception (§No
     biome-specific sun or heat).
 
 ## Six biome answers by card — owner, 2026-11-22, about 2:16 to 2:24 AM PST
 
-He answered the questions page `D:\ClaudeWork\rimmandrake\conductor\biome_open_after_picks_20261120.md` on cards, on
+The user answered the questions page `D:\ClaudeWork\rimmandrake\conductor\biome_open_after_picks_20261120.md` on cards, on
 the item `RIMMANDRAKE_PICK_SEVEN_BIOME_SIGNATURES_LISTED_NOT_GUESSED`.
 
 - The card store: `python3 src/RimMandrake/rimflow/card_capture.py show RIMMANDRAKE_PICK_SEVEN_BIOME_SIGNATURES_LISTED_NOT_GUESSED`.
@@ -523,20 +523,20 @@ the item `RIMMANDRAKE_PICK_SEVEN_BIOME_SIGNATURES_LISTED_NOT_GUESSED`.
 - The enact item is `RIMMANDRAKE_ENACT_SIX_BIOME_ANSWERS_SLIME_GETS_BOTH_DRAWS`.
 - Each design carries its answer in its `Answered on 2026-11-22` section.
 
-His picks:
+The user's picks:
 
 - **The Twilight Sea's signature: the light-wells, with glowing colourful shafts of light under the panes.**
-  - He took none of the three candidates and typed: *"The light well but in the places away from the light well
+  - The user took none of the three candidates and typed: *"The light well but in the places away from the light well
     there are regions of colored ambiance from the colored panes above. It the bare spots are so much brighter!
     That."*
-  - He answered later the same night, about 3:05 AM PST: *"the dark between the wells can be pitch, that's fine. But there should still be beautiful glowing colorful shafts of light portrayed somehow that don't quite reach the floor, just an artistic portrayal somehow"*
+  - The user answered later the same night, about 3:05 AM PST: *"the dark between the wells can be pitch, that's fine. But there should still be beautiful glowing colorful shafts of light portrayed somehow that don't quite reach the floor, just an artistic portrayal somehow"*
   - The bare spots (the wells) are bright. The floor between the wells can be pitch dark.
   - The colour of the panes shows as colourful shafts of light that glow. The shafts hang under the panes and do not quite
     reach the floor.
   - The shafts are an artistic portrayal: they light nothing on the floor and change no darkness.
   - The art of the shafts is owed. The way to draw the shafts is open.
   - The falling panes stay the Twilight's hull wear, not its signature.
-  - The wells move in 0.1.0: a well closes and another opens elsewhere. His ruling of 2026-11-22: *"Yes light well
+  - The wells move in 0.1.0: a well closes and another opens elsewhere. The user's ruling of 2026-11-22: *"Yes light well
     first version."*
 - **Rivers: "Twilight now, others 0.2.0".** The Twilight keeps its built river in 0.1.0. The Grey Sea, the Chill and
   the Scald get the river at 0.2.0.
@@ -547,5 +547,5 @@ His picks:
 - **The Rot's cover from orbit: "It counts: three steps".** The three steps are canopy, fog and dark.
   - The sun's angle measures the dark. The glow of the forest floor does not cancel the dark.
 - **The Gelatinous Slime's 0.1.0 draw: both.** The options were raw slime as the antitoxin and the slime pit.
-  - He typed: *"Both. We can afford both."*
+  - The user typed: *"Both. We can afford both."*
   - Both are in 0.1.0. The slime pit moves up from 0.2.0.

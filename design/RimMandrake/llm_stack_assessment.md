@@ -16,7 +16,7 @@ and one of my earlier recommendations was wrong.**
 **RimTalk – Quests (3642675329) does NOT generate quests.** I called it an unbounded reward faucet and
 recommended against it. Its own description, read from disk: *"It doesn't modify the original quest info;
 instead, it appends rich, emotional narratives to the existing descriptions."* It supplies **motive** for
-mechanical requests — *why* does this traveller need 2 medicine, what has he been through. It adds no
+mechanical requests — *why* does this traveller need 2 medicine, what has the user been through. It adds no
 rewards, no quest generation, no defs. **Pillar-safe. Recommendation reversed: adopt.**
 
 ---

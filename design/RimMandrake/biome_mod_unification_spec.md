@@ -11,7 +11,7 @@ Item: `infrastructure/state/items/BIOME_MOD_UNIFICATION_1.md`. Spec written 2026
 
 `BAROQUE_BIOMES_WAVE1_JOIN_1` → `WAVE2_FOLD_1` → `WAVE3_RETARGET_1`, all closed,
 FOUNDRY. **All 29 entries (§8's final roster) live inside `mandrake.rm.biomes` on
-the owner's live list** — nothing left to fold. Live list 631 → 614 mods (one
+the user's live list** — nothing left to fold. Live list 631 → 614 mods (one
 ADD in wave 1, 17 packageIds retired in wave 2's single swap). Three clean cold
 loads (Bridge token present, zero recovery/abort each time).
 
@@ -30,7 +30,7 @@ current-state prose) except where a stale defName reference was itself wrong
   per-mechanic gate is `RM_BiomesMod.cs`'s own documented "DEFERRED (spec §5 arm
   2)" — wired biome by biome, not by this item).
 - **Fixed on the way, not pre-planned here:** `RUT_StrandedDeformation` defName
-  clash between Miasma and the campaign patch layer (owner ruled via question
+  clash between Miasma and the campaign patch layer (the user ruled via question
   card: kept Miasma's version); one dead orphaned def
   (`TerminalBiomes/Defs/ThingSetMakerDefs/RUT_RareGreyCatches.xml`, superseded
   by `RM_GreySeaRareCatch.xml` months ago and never deleted); ~270
@@ -126,13 +126,13 @@ as evidence only.
 | EnvironmentalHazards | mandrake.rm.environmentalhazards | yes | Kit consumed by 9+ biome mods (XML workers) and 3 biome DLLs at compile time — but also by ShipVermin-adjacent content. Fold IN, or stay a hard-required framework? §3 + card Q3 |
 | CreatureBehaviors | mandrake.rm.creaturebehaviors | yes | Same shape: consumed by 10 biome mods' XML + FeverWood/EH DLLs, but ALSO by ShipVermin (OUT) and HostileFlora. Card Q3 |
 | LanternDeeps | mandrake.rm.lanterndeeps | yes — `mandrake.rm.lanterndeeps` is active on the live file (2026-09-27); `mandrake.rut.lanterndeeps` is not | An underground biome layer (worldbuilding/biomes/) implemented as dungeon injection, and DivingInteraction's XML names its classes. Biome or dungeon framework? Card Q4 |
-| ExplosiveGrowth | mandrake.rm.explosivegrowth (retired: composed in mandrake.rm.biomes since 2026-10-16) | yes | Soaked-plant growth mechanic — generic RM engine used by wet biomes. Card Q4 OUT, reversed by the owner 2026-10-16: IN, as an engine entry (`EXPLOSIVE_GROWTH_MERGE_COMES_HOME`) |
+| ExplosiveGrowth | mandrake.rm.explosivegrowth (retired: composed in mandrake.rm.biomes since 2026-10-16) | yes | Soaked-plant growth mechanic — generic RM engine used by wet biomes. Card Q4 OUT, reversed by the user 2026-10-16: IN, as an engine entry (`EXPLOSIVE_GROWTH_MERGE_COMES_HOME`) |
 | HostileFlora | mandrake.rm.hostileflora | no | Mobile hostile plants (XML-only, rides CreatureBehaviors); cast spans biomes. Card Q4 |
 | MovingDunes | mandrake.rm.movingdunes | yes | Moving sand — desert-biome kit in spirit, but works on any sandy map. Card Q4 |
 | OasisMaker | mandrake.rm.oasismaker | no | Oasis-building machines — desert gameplay content, not a biome def. Card Q4 |
 | LuminousPigment | mandrake.rm.luminouspigment | yes | Deepfire pigment economy — content mod with biome-sourced material. Card Q4 |
 | Pyrinth | mandrake.rm.pyrinth | no | Absorbed ore/furniture family — content, arguably a biome's kit. Card Q4 |
-| WeatherSuite | — | — | (listed OUT above on measured zero references; if the owner wants nightside/dayside weather inside the one mod, say so at the card — otherwise OUT stands) |
+| WeatherSuite | — | — | (listed OUT above on measured zero references; if the user wants nightside/dayside weather inside the one mod, say so at the card — otherwise OUT stands) |
 
 Also noted: `mandrake.rm.pits` is still on the active snapshot although the Pits mod
 merged into FlowWorks at `cade628c1` and its folder holds no About.xml — a live
@@ -316,7 +316,7 @@ sweep, written as python because zsh loops don't word-split — do not shell-loo
 
 One new small assembly at the mod root: `RM_BiomesMod : Mod` +
 `RM_BiomesSettings : ModSettings`. It owns the single settings category
-("RimMandrake: Biomes") — the AlphaBiomes shape the owner named.
+("RimMandrake: Biomes") — the AlphaBiomes shape the user named.
 
 - **The master screen** is a scrollable list, one row per biome: checkbox toggle +
   biome name + one-line blurb + a `[settings…]` button where that biome has its own
@@ -355,7 +355,7 @@ One new small assembly at the mod root: `RM_BiomesMod : Mod` +
 
 ## 6. Migration order
 
-Waves, each independently load-provable, ordered so the owner's live list is touched
+Waves, each independently load-provable, ordered so the user's live list is touched
 exactly once and last:
 
 - **Wave 0 — compose + shell, off the live list.** Build the compose target, the
@@ -393,7 +393,7 @@ are NOT biome mods (FlowWorks/Graffiti OUT; Pits already merged into FlowWorks) 
 are untouched. The only IN-set checklist is **Pyrelands (DRAFT, 10 lines)**. Under
 compose (§2) the dev folder survives, so its key stays valid and nothing needs
 `rename-key`; the checklist's must-shows are eventually re-pointed at the unified
-mod's deployment when Pyrelands validates. If the owner instead rules physical
+mod's deployment when Pyrelands validates. If the user instead rules physical
 merge, `modcheck rename-key` (the `b110a7a2d` verbs) must run for Pyrelands in the
 same sitting or it strands ORPHANED like Pits did. No re-validation is owed either
 way — nothing VALIDATED is being folded.
@@ -425,9 +425,9 @@ Verified against their sources, not re-derived:
    FREE player's ordinary new-world generation; it builds nothing that produces
    alternative Ash'karrs and ships no worldgen capability for the campaign, whose
    players receive the frozen savegame.
-6. **Every mod ships superb Mod Settings** (owner, 2026-09-12) — §5 is that law
+6. **Every mod ships superb Mod Settings** (the user, 2026-09-12) — §5 is that law
    applied; biome-kit mechanics stay enableable without their biome.
-7. **All test lists carry all five DLC** (owner, 2026-09-19); design assumes every
+7. **All test lists carry all five DLC** (the user, 2026-09-19); design assumes every
    DLC present (2026-09-25/26). No DLC-less proving round exists for any wave.
 8. **A correction to the item:** `BIOME_MOD_UNIFICATION_1` says the double-authored
    liquid terrain "resolves by unification, one def survives." Measured (§4): the
@@ -441,13 +441,13 @@ Decisions the evidence settles are stated above as spec and are NOT re-asked her
 (zero-collision findings, toggle semantics, wave mechanics, modcheck handling).
 
 🔴 **ALL EIGHT RULED 2026-09-27** (decisions taken by question card; Q1's name is the
-owner's own typed coinage): **Q1** the mod is **"RimMandrake: Baroque Biomes"**
+the user's own typed coinage): **Q1** the mod is **"RimMandrake: Baroque Biomes"**
 (packageId `mandrake.rm.biomes`) · **Q2** two Workshop pages in principle (biomes vs
 campaign; nothing executes until a release is real) · **Q3** CreatureBehaviors AND
 EnvironmentalHazards fold **IN** (overrides the recommendation — ShipVermin and
 HostileFlora become hard-dependents of Baroque Biomes) · **Q4** LanternDeeps IN,
 MovingDunes IN; HostileFlora, OasisMaker, LuminousPigment, Pyrinth OUT; **ExplosiveGrowth
-IN** (owner, typed 2026-10-16, reversing this card: *"Yes, Explosive Plant Growth should move into Baroque
+IN** (the user, typed 2026-10-16, reversing this card: *"Yes, Explosive Plant Growth should move into Baroque
 Biomes."*; item `EXPLOSIVE_GROWTH_MERGE_COMES_HOME`) · **Q5** per-biome DLLs · **Q6** compose at deploy time from per-biome dev
 folders · **Q7** FlowWorks owns generic liquid terrain — TerminalBiomes retargets
 now, nothing deleted until the world-remake window · **Q8** waves, the live list
