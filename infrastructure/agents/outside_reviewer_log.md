@@ -3842,3 +3842,12 @@ Outcome: CLEAN
 - what: Read all seven files whole against their pages and tests. `code_review_status.py check` reads CLEAN on `pipeline_pause.py` (46/46) and `builder.md` (62/62, 18/18, 10/10). `boundary_check.py` covers 127 of 127 promises on `2026-12-01-stages-are-report-cards/boundary.md`. `selftest_pipeline_pause.py`, `selftest_report_cards.py`, `selftest_live_kinds.py` (28 tests, 26/26 mutants), `selftest_run_peek.py`, `selftest_handoff_record.py`, `selftest_handoff_record_writers.py`, `selftest_offline_model_rule.py`, `selftest_fresh_judge_beside_game.py`, `selftest_shared_lists.py`, and `tests_name_their_part.py check` (0 refused) all passed. All 22 inputs in `rimflow.selftest_handoff_record_writers.py.json` exist. Marked all seven files clean at `dee5b42014c`. `gemini_scan_census.py` reads `RESULT: 0 left of 2231 matched`.
 - landed: main (with this log entry and clean records)
 - machine: nothing
+
+
+
+## PREFLIGHT   Mon Dec  7 04:08:15 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `8edb00d36` -> `dee8787db`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_FE8D1680E2_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2231 matched`: 2062 read, 169 flagged, 0 left), Kind 4 `rulings.csv` (336 BARE rows / 335 unique, 0 missing from 39 digest files under `infrastructure/agents/outside_review/rulings_digest/*.md`), and Kind 5 def audit (0 XML files changed under `src/` since `e7a2b7c715d`; all 136 mods under `src/` current). No review job remains across job kinds 1 through 5.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
