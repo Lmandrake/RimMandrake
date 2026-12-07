@@ -142,6 +142,36 @@ def t_an_edit_of_the_judges_words_queues_a_calibration_and_keeps_the_status():
         check("a new wording starts its own tries", len(go.calls) == W.TRIES + 1, go.calls)
 
 
+    with Reg(brief=("j.md",)) as F:
+        go = F.launcher()
+        F.put("j.md", "words A\n")
+        key_a = W.key_of("fam")
+
+        def live_first(unit):
+            return unit == "unit-1"
+
+        W.tick(NOW, launcher=go, alive=live_first, result=go.done)
+        F.put("j.md", "words B\n")
+        W.tick(NOW + 60, launcher=go, alive=live_first, result=go.done)
+        F.put("j.md", "words A\n")
+        W.tick(NOW + 120, launcher=go, alive=live_first, result=go.done)
+        check("returning to a brief with a live unit does not start a duplicate",
+              go.calls.count(("fam", key_a)) == 1, go.calls)
+
+    with Reg(brief=("j.md",)) as F:
+        go = F.launcher()
+        F.put("j.md", "words A\n")
+        key_a = W.key_of("fam")
+        for now in (NOW, NOW + W.RETRY_S):
+            W.tick(now, launcher=go, alive=lambda u: False, result=go.done)
+        F.put("j.md", "words B\n")
+        W.tick(NOW + 2 * W.RETRY_S, launcher=go, alive=lambda u: False, result=go.done)
+        F.put("j.md", "words A\n")
+        W.tick(NOW + 3 * W.RETRY_S, launcher=go, alive=lambda u: False, result=go.done)
+        check("returning to a brief with spent tries does not start another unit",
+              go.calls.count(("fam", key_a)) == W.TRIES, go.calls)
+
+
 def t_a_failed_run_removes_the_status():
     with Reg(brief=("j.md",)) as F:
         F.put("j.md", "changed words\n")
@@ -192,6 +222,19 @@ def t_a_run_with_no_verdict_removes_nothing():
         RC.calibrate(model=("fam",))
         check("a planted case that came out the other way is still FAILED when the check also exits non-zero",
               F.row()["status"] == "FAILED", F.row())
+
+
+    with Reg(brief=("j.md",)) as F:
+        F.put("chk.py", verdict_script(got_bad="pass"))
+        RC.calibrate(model=("fam",))
+        was = F.row()
+        F.put("j.md", "changed words after FAILED\n")
+        F.put("chk.py", "raise SystemExit(4)\n")
+        RC.calibrate(model=("fam",))
+        row = F.row()
+        check("a transport fault after FAILED keeps the failed status and earned hash and records the attempt",
+              was["status"] == row["status"] == "FAILED" and row["hash"] == was["hash"]
+              and "exited 4" in str(row.get("last_attempt")), row)
 
 
 def t_calibrate_never_resets_a_row():

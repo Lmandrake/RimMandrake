@@ -9,7 +9,8 @@ The tick calls `tick()` once a pass. For each model family on the registry:
   - a family reads FAILED, or UNTESTED for more than ALARM_AFTER_S, or stale with no run finished for more than
     ALARM_AFTER_S: ring the one alarm (`refusal_contract.alarm`, id REFUSAL_NOTHING_COULD_EVER_PASS, subject
     `calibration:<family>`); a family that reads CALIBRATED at its current brief closes its row.
-The book is <RM_REFUSAL_DIR>/calibration_watch.json: {family: {key, tries, at, unit, since, why}}.
+The book is <RM_REFUSAL_DIR>/calibration_watch.json. Each family keeps its alarm state, active brief hash,
+and the launch history for each brief hash.
 
     python3 src/RimMandrake/rimflow/judge_calibration_watch.py status    one line per family; writes nothing
 """
@@ -87,31 +88,44 @@ def tick(now=None, launcher=None, alive=None, result=None):
         fam = r["family"]
         if r["free"]:
             continue       # a free family's status is made where it is read; only the alarm reads it
-        b = book.get(fam) if isinstance(book.get(fam), dict) else {}
+        family_book = book.get(fam) if isinstance(book.get(fam), dict) else {}
+        if "briefs" not in family_book:
+            # Carry forward the last launch from the old single-hash book.
+            old_key = family_book.pop("key", None)
+            old_run = {field: family_book.pop(field) for field in ("tries", "at", "unit", "refunded") if field in family_book}
+            old_run.setdefault("tries", 0)
+            family_book["briefs"] = {old_key: old_run} if old_key is not None else {}
+            family_book["active_key"] = old_key if old_run.get("unit") else None
+        book[fam] = family_book
+
+        # One unit per family owns the family's result file. Settle its result
+        # before a unit for another brief can overwrite it.
+        active = family_book["briefs"].get(family_book.get("active_key"), {})
+        unit = active.get("unit")
+        live = bool(unit) and alive(unit) is not False
+        if unit and not live:
+            if active.pop("refunded", None) != unit:
+                got = result(fam)
+                if not (isinstance(got, dict) and got.get("unit") == unit and not got.get("key_mismatch")):
+                    active["tries"] = max(0, active["tries"] - 1)
+            active.pop("unit")
+            family_book["active_key"] = None
+
         ok = r["status"] == "CALIBRATED" and not r["stale"]
         if ok:
-            if b:
-                book.pop(fam, None)
+            family_book.pop("state", None)
+            family_book.pop("since", None)
             if RC.clear("calibration:%s" % fam, "reads CALIBRATED at its current brief", now=now, by="judge_calibration_watch"):
                 res["cleared"].append(fam)
             continue
         state = "FAILED" if r["status"] == "FAILED" and not r["stale"] else (
             "UNTESTED" if r["status"] == "UNTESTED" else "STALE")
-        if b.get("state") != state:
-            b = {"state": state, "since": now, "key": b.get("key"), "tries": b.get("tries", 0) if b.get("key") == r["key"] else 0,
-                 "at": b.get("at"), "unit": b.get("unit")}
-        if b.get("key") != r["key"]:
-            b.update(key=r["key"], tries=0, at=None, unit=None)       # new words: their own tries
-        # a unit of this key that has ended without moving the status leaves tries and `at` as they were
-        live = bool(b.get("unit")) and alive(b["unit"]) is not False
-        if b.get("unit") and not live and b.get("refunded") != b["unit"]:
-            got = result(fam)
-            if not (isinstance(got, dict) and got.get("unit") == b["unit"] and not got.get("key_mismatch")):
-                b["tries"] = max(0, int(b.get("tries") or 0) - 1)      # killed before its result, or the unit's own fault
-                b["refunded"] = b["unit"]
+        if family_book.get("state") != state:
+            family_book.update(state=state, since=now)
+        b = family_book["briefs"].setdefault(r["key"], {"tries": 0})
         if state != "FAILED":       # the same words that FAILED would fail the same way: no run
             if live:
-                res["waiting"][fam] = "unit %s is calibrating it" % b["unit"]
+                res["waiting"][fam] = "unit %s is calibrating it" % unit
             elif b["tries"] >= TRIES:
                 res["waiting"][fam] = "%d units ran at this brief and gave no verdict" % b["tries"]
             elif b.get("at") and now - b["at"] < RETRY_S:
@@ -123,10 +137,11 @@ def tick(now=None, launcher=None, alive=None, result=None):
                     rc, text, unit = 1, "%s: %s" % (type(e).__name__, e), None
                 if rc == 0 and unit:
                     b.update(tries=b["tries"] + 1, at=now, unit=unit)
+                    family_book["active_key"] = r["key"]
                     res["launched"].append(fam)
                 else:
                     res["waiting"][fam] = "no unit started: %s" % text
-        age = now - float(b.get("since") or now)
+        age = now - float(family_book.get("since") or now)
         why = None
         if state == "FAILED":
             why = "FAILED its calibration at its current words (%s): its refusals bind nobody until the words or the cases are repaired" % (
@@ -138,7 +153,6 @@ def tick(now=None, launcher=None, alive=None, result=None):
         if why:
             RC.alarm("calibration:%s" % fam, "%s %s" % (fam, why), now=now, family=fam)
             res["rang"].append(fam)
-        book[fam] = b
     RC._write(book_path(), book)
     return res
 
@@ -157,9 +171,10 @@ def main(argv=None):
     book = _book()
     for r in readings():
         b = book.get(r["family"]) or {}
+        run = b.get("briefs", {}).get(r["key"]) if "briefs" in b else b
         print("%-26s %-10s %s%s" % (r["family"], r["status"], "free (generated where read)" if r["free"] else (
             "stale: a calibration is due" if r["stale"] else "at its brief"),
-            "; tries %s, unit %s" % (b.get("tries"), b.get("unit")) if b else ""))
+            "; tries %s, unit %s" % (run.get("tries"), run.get("unit")) if run else ""))
     return 0
 
 
