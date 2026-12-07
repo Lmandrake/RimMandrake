@@ -3528,3 +3528,11 @@ Outcome: CLEAN
 - what: Read `selftest_test_budgets.py` whole against `design/specs/2026-12-04-test-time-budgets/boundary.md` (27/27 promises). Closed four Reason-2 test gaps: left-out print, `TAIL_SAMPLE` window, post-slot deferral and door estimate, and `RM_PUBLISH_MEASURE_PAST_BYPASS`. Verified all five planted faults fail cleanly and real code passes (`OK: 0 failure(s)`). Updated one stale assertion message and added one polish line in `design/specs/2026-12-04-test-time-budgets/polish.md`. Marked `selftest_test_budgets.py` clean at `4ae565ff1f12`. `gemini_scan_census.py` now reads `RESULT: 1 left of 2197 matched` (`selftest_publish_form_lint_keeps_commit.py` updated upstream).
 - landed: main 4ae565ff1f12 (tests, polish) + this log and clean record
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE selftest_publish_form_lint_keeps_commit.py (1 updated file)   Sun Dec  6 19:58:18 PST 2026
+- files: src/RimMandrake/Utils/selftest_publish_form_lint_keeps_commit.py
+- result: CLEAN
+- what: Read `selftest_publish_form_lint_keeps_commit.py` whole against `design/specs/2026-12-01-door-form/boundary.md`. Verified `boundary_check.py` covers 5 of 5 promises. Confirmed all 11 tests pass under `OUTSIDE_REVIEWER`, `AGENT_SEAT=BENCH`, and `RM_ROLE_UNIT` (`11/11 passed`). Marked clean at `038924655d55`; `gemini_scan_census.py` reads `RESULT: 0 left of 2197 matched`.
+- landed: main (with this log entry and clean record)
+- machine: nothing
