@@ -48,7 +48,12 @@ def suite_facts(mod, root):
     d = os.path.join(root, "src", "RimMandrake", mod)
     if not os.path.isdir(d):
         d = runner.find_mod_dir(mod)
-    suite = runner.load_validation(d)
+    try:
+        suite = runner.load_validation(d)
+    except RuntimeError as e:
+        if "defines no module-level `suite`" not in str(e):
+            raise
+        return [], {}       # a validation.py with no modcheck suite (UtilityCreatures): its checks go by their own scripts
     chains = [n for n, _ in suite.chains]
     rel = os.path.relpath(d, root)
     scripts = {}

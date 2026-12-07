@@ -552,7 +552,13 @@
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
    },
-   "scenario": "dn_spree_corridor"
+   "scenario": "dn_spree_corridor",
+   "testq": {
+    "chains": [
+     "spree_wall"
+    ],
+    "by": "testq_blocks.py"
+   }
   },
   "sc_spree_variety": {
    "id": "sc_spree_variety",
@@ -601,7 +607,13 @@
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
    },
-   "scenario": "dn_spree_corridor"
+   "scenario": "dn_spree_corridor",
+   "testq": {
+    "chains": [
+     "spree_variety"
+    ],
+    "by": "testq_blocks.py"
+   }
   },
   "sc_wall_closeup": {
    "id": "sc_wall_closeup",
@@ -651,7 +663,13 @@
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
    },
-   "scenario": "dn_spree_corridor"
+   "scenario": "dn_spree_corridor",
+   "testq": {
+    "chains": [
+     "wall_closeup"
+    ],
+    "by": "testq_blocks.py"
+   }
   },
   "sc_gallery": {
    "id": "sc_gallery",
@@ -689,7 +707,13 @@
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
    },
-   "scenario": "dn_gallery_and_devout"
+   "scenario": "dn_gallery_and_devout",
+   "testq": {
+    "chains": [
+     "gallery"
+    ],
+    "by": "testq_blocks.py"
+   }
   },
   "sc_beauty_pair": {
    "id": "sc_beauty_pair",
@@ -727,7 +751,13 @@
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
    },
-   "scenario": "dn_gallery_and_devout"
+   "scenario": "dn_gallery_and_devout",
+   "testq": {
+    "chains": [
+     "beauty_pair"
+    ],
+    "by": "testq_blocks.py"
+   }
   },
   "sc_art_skill": {
    "id": "sc_art_skill",
@@ -778,7 +808,13 @@
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
    },
-   "scenario": "dn_gallery_and_devout"
+   "scenario": "dn_gallery_and_devout",
+   "testq": {
+    "chains": [
+     "scene_art_skill"
+    ],
+    "by": "testq_blocks.py"
+   }
   },
   "sc_own_fun": {
    "id": "sc_own_fun",
@@ -827,7 +863,13 @@
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
    },
-   "scenario": "dn_spree_corridor"
+   "scenario": "dn_spree_corridor",
+   "testq": {
+    "chains": [
+     "scene_own_fun"
+    ],
+    "by": "testq_blocks.py"
+   }
   },
   "sc_mockery": {
    "id": "sc_mockery",
@@ -880,7 +922,13 @@
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
    },
-   "scenario": "dn_social_wall"
+   "scenario": "dn_social_wall",
+   "testq": {
+    "chains": [
+     "scene_mockery"
+    ],
+    "by": "testq_blocks.py"
+   }
   },
   "sc_tribute_memorial": {
    "id": "sc_tribute_memorial",
@@ -930,7 +978,13 @@
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
    },
-   "scenario": "dn_social_wall"
+   "scenario": "dn_social_wall",
+   "testq": {
+    "chains": [
+     "scene_tribute_memorial"
+    ],
+    "by": "testq_blocks.py"
+   }
   },
   "sc_answer_wall": {
    "id": "sc_answer_wall",
@@ -986,7 +1040,13 @@
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
    },
-   "scenario": "dn_social_wall"
+   "scenario": "dn_social_wall",
+   "testq": {
+    "chains": [
+     "scene_answer_wall"
+    ],
+    "by": "testq_blocks.py"
+   }
   },
   "sc_scrub_protection": {
    "id": "sc_scrub_protection",
@@ -1026,7 +1086,13 @@
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
    },
-   "scenario": "dn_gallery_and_devout"
+   "scenario": "dn_gallery_and_devout",
+   "testq": {
+    "chains": [
+     "sc_scrub_protection"
+    ],
+    "by": "testq_blocks.py"
+   }
   },
   "sc_sigil": {
    "id": "sc_sigil",
@@ -1065,7 +1131,13 @@
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
    },
-   "scenario": "dn_gallery_and_devout"
+   "scenario": "dn_gallery_and_devout",
+   "testq": {
+    "chains": [
+     "sc_sigil"
+    ],
+    "by": "testq_blocks.py"
+   }
   },
   "sc_player_orders": {
    "id": "sc_player_orders",
@@ -1109,7 +1181,13 @@
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
    },
-   "scenario": "dn_spree_corridor"
+   "scenario": "dn_spree_corridor",
+   "testq": {
+    "chains": [
+     "sc_player_orders"
+    ],
+    "by": "testq_blocks.py"
+   }
   },
   "sc_hostile_thought": {
    "id": "sc_hostile_thought",
@@ -1148,7 +1226,13 @@
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
    },
-   "scenario": "dn_after_the_raid"
+   "scenario": "dn_after_the_raid",
+   "testq": {
+    "chains": [
+     "sc_hostile_thought"
+    ],
+    "by": "testq_blocks.py"
+   }
   },
   "sc_raid_retaken": {
    "id": "sc_raid_retaken",
@@ -1201,7 +1285,13 @@
    },
    "cheaper_why": "its marks are raid exit marks; a placed-mark probe would decide it cheaper, and does not exist",
    "open_bar_owner": "RIMMANDRAKE_CONVERT_THREE_SCENES_SHOW_IF_TEN_NAMES_HELP",
-   "scenario": "dn_after_the_raid"
+   "scenario": "dn_after_the_raid",
+   "testq": {
+    "chains": [
+     "scene_raid_retaken"
+    ],
+    "by": "testq_blocks.py"
+   }
   },
   "sc_going_over": {
    "id": "sc_going_over",
@@ -1239,7 +1329,13 @@
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
    },
-   "scenario": "dn_after_the_raid"
+   "scenario": "dn_after_the_raid",
+   "testq": {
+    "chains": [
+     "sc_going_over"
+    ],
+    "by": "testq_blocks.py"
+   }
   },
   "sc_visitors": {
    "id": "sc_visitors",
@@ -1287,7 +1383,13 @@
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
    },
-   "scenario": "dn_after_the_raid"
+   "scenario": "dn_after_the_raid",
+   "testq": {
+    "chains": [
+     "scene_visitors"
+    ],
+    "by": "testq_blocks.py"
+   }
   },
   "sc_temperament": {
    "id": "sc_temperament",
@@ -1339,7 +1441,13 @@
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
    },
-   "scenario": "dn_social_wall"
+   "scenario": "dn_social_wall",
+   "testq": {
+    "chains": [
+     "scene_temperament"
+    ],
+    "by": "testq_blocks.py"
+   }
   },
   "sc_settings": {
    "id": "sc_settings",
@@ -1393,7 +1501,13 @@
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
    },
-   "scenario": "dn_reload_settings"
+   "scenario": "dn_reload_settings",
+   "testq": {
+    "chains": [
+     "scene_settings_each_switch"
+    ],
+    "by": "testq_blocks.py"
+   }
   },
   "sc_wall_loss": {
    "id": "sc_wall_loss",
@@ -1438,7 +1552,13 @@
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
    },
-   "scenario": "dn_gallery_and_devout"
+   "scenario": "dn_gallery_and_devout",
+   "testq": {
+    "chains": [
+     "scene_wall_loss"
+    ],
+    "by": "testq_blocks.py"
+   }
   },
   "sc_weathered_raid_mark": {
    "id": "sc_weathered_raid_mark",
@@ -1487,7 +1607,13 @@
    },
    "cheaper_why": "its marks are raid exit marks; a placed-mark probe would decide it cheaper, and does not exist",
    "open_bar_owner": "RIMMANDRAKE_CONVERT_THREE_SCENES_SHOW_IF_TEN_NAMES_HELP",
-   "scenario": "dn_after_the_raid"
+   "scenario": "dn_after_the_raid",
+   "testq": {
+    "chains": [
+     "scene_weathered_raid_mark"
+    ],
+    "by": "testq_blocks.py"
+   }
   },
   "H1_IDEO_RELOAD": {
    "id": "H1_IDEO_RELOAD",
@@ -1532,7 +1658,13 @@
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
    },
-   "scenario": "dn_reload_settings"
+   "scenario": "dn_reload_settings",
+   "testq": {
+    "chains": [
+     "scene_ideo_removed_save_reload"
+    ],
+    "by": "testq_blocks.py"
+   }
   },
   "LOOK_STAGE8": {
    "id": "LOOK_STAGE8",
@@ -1604,6 +1736,12 @@
     "ran": false,
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
+   },
+   "testq": {
+    "chains": [
+     "scene_fight_giver"
+    ],
+    "by": "testq_blocks.py"
    }
   },
   "sc_reread_clock": {
@@ -1653,6 +1791,12 @@
     "ran": false,
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
+   },
+   "testq": {
+    "chains": [
+     "scene_reread_clock"
+    ],
+    "by": "testq_blocks.py"
    }
   },
   "sc_mood_returns_to_zero": {
@@ -1705,6 +1849,12 @@
     "ran": false,
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
+   },
+   "testq": {
+    "chains": [
+     "scene_mood_returns_to_zero"
+    ],
+    "by": "testq_blocks.py"
    }
   },
   "sc_exit_tag_held_pawn": {
@@ -1748,6 +1898,12 @@
     "ran": false,
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
+   },
+   "testq": {
+    "chains": [
+     "scene_exit_tag_held_pawn"
+    ],
+    "by": "testq_blocks.py"
    }
   },
   "sc_pressure_points_read": {
@@ -1793,6 +1949,12 @@
     "ran": false,
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
+   },
+   "testq": {
+    "chains": [
+     "scene_pressure_points_read"
+    ],
+    "by": "testq_blocks.py"
    }
   },
   "sc_visit_orders": {
@@ -1852,6 +2014,12 @@
     "ran": false,
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
+   },
+   "testq": {
+    "chains": [
+     "scene_visit_orders"
+    ],
+    "by": "testq_blocks.py"
    }
   },
   "sc_marks_survive_reload": {
@@ -1911,6 +2079,12 @@
     "ran": false,
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
+   },
+   "testq": {
+    "chains": [
+     "scene_marks_survive_reload"
+    ],
+    "by": "testq_blocks.py"
    }
   },
   "sc_breach_pick_read": {
@@ -1958,6 +2132,12 @@
     "ran": false,
     "entry_exists": true,
     "why": "Stage 6 game test; Stage 2 checks only that its entry exists"
+   },
+   "testq": {
+    "chains": [
+     "scene_breach_pick_read"
+    ],
+    "by": "testq_blocks.py"
    }
   },
   "sc_message_counts": {

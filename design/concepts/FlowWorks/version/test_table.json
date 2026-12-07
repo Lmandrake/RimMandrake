@@ -3358,14 +3358,14 @@
     "entry_exists": true,
     "why": "UNRUN: written Stage 3 2026-11-14, import- and lint-checked and smoke-run on a fake bridge; never the game"
    },
+   "cheaper_why": "the offline repro LevelExactChecks Exact_long_canal_off_a_small_pond and the twin level_water.py rest on the 1x1 pond + 20x20 canal shape, but the live kernel 464e69c624 cycles on it (measured 2026-11-28, pondsweep_new.json): only the game reads the live exchange; the four plots share one map and one load",
    "testq": {
     "check": {
      "tier": "flowworks",
      "build": "release"
     },
     "by": "testq_blocks.py"
-   },
-   "cheaper_why": "the offline repro LevelExactChecks Exact_long_canal_off_a_small_pond and the twin level_water.py rest on the 1x1 pond + 20x20 canal shape, but the live kernel 464e69c624 cycles on it (measured 2026-11-28, pondsweep_new.json): only the game reads the live exchange; the four plots share one map and one load"
+   }
   },
   "sc_source_draws": {
    "id": "sc_source_draws",
@@ -5866,6 +5866,13 @@
     "ran": false,
     "entry_exists": true,
     "why": "UNRUN: written in Stage 3 (0.2.0, 2026-12-05) with its offline fake-bridge selftest; never the game in this run"
+   },
+   "testq": {
+    "check": {
+     "tier": "flowworks",
+     "build": "release"
+    },
+    "by": "testq_blocks.py"
    }
   },
   "sc_pool_intake_lift": {
@@ -5900,6 +5907,13 @@
     "ran": false,
     "entry_exists": true,
     "why": "UNRUN: written in Stage 3 (0.2.0, 2026-12-05) with its offline fake-bridge selftest; never the game in this run"
+   },
+   "testq": {
+    "check": {
+     "tier": "flowworks",
+     "build": "release"
+    },
+    "by": "testq_blocks.py"
    }
   },
   "sc_pump_station_gain": {
@@ -5934,6 +5948,13 @@
     "ran": false,
     "entry_exists": true,
     "why": "UNRUN: written in Stage 3 (0.2.0, 2026-12-05) with its offline fake-bridge selftest; never the game in this run"
+   },
+   "testq": {
+    "check": {
+     "tier": "flowworks",
+     "build": "release"
+    },
+    "by": "testq_blocks.py"
    }
   },
   "sc_two_liquids_one_network": {
@@ -5967,6 +5988,13 @@
     "ran": false,
     "entry_exists": true,
     "why": "UNRUN: written in Stage 3 (0.2.0, 2026-12-05) with its offline fake-bridge selftest; never the game in this run"
+   },
+   "testq": {
+    "check": {
+     "tier": "flowworks",
+     "build": "release"
+    },
+    "by": "testq_blocks.py"
    }
   },
   "sc_network_panel": {
@@ -6000,6 +6028,13 @@
     "ran": false,
     "entry_exists": true,
     "why": "UNRUN: written in Stage 3 (0.2.0, 2026-12-05) with its offline fake-bridge selftest; never the game in this run"
+   },
+   "testq": {
+    "check": {
+     "tier": "flowworks",
+     "build": "release"
+    },
+    "by": "testq_blocks.py"
    }
   },
   "sc_tank_gauges": {
@@ -6033,6 +6068,13 @@
     "ran": false,
     "entry_exists": true,
     "why": "UNRUN: written in Stage 3 (0.2.0, 2026-12-05) with its offline fake-bridge selftest; never the game in this run"
+   },
+   "testq": {
+    "check": {
+     "tier": "flowworks",
+     "build": "release"
+    },
+    "by": "testq_blocks.py"
    }
   },
   "sc_fountain_loop": {
@@ -6067,6 +6109,13 @@
     "ran": false,
     "entry_exists": true,
     "why": "UNRUN: written in Stage 3 (0.2.0, 2026-12-05) with its offline fake-bridge selftest; never the game in this run"
+   },
+   "testq": {
+    "check": {
+     "tier": "flowworks",
+     "build": "release"
+    },
+    "by": "testq_blocks.py"
    }
   },
   "sc_fountain_liquids": {
@@ -6100,6 +6149,13 @@
     "ran": false,
     "entry_exists": true,
     "why": "UNRUN: written in Stage 3 (0.2.0, 2026-12-05) with its offline fake-bridge selftest; never the game in this run"
+   },
+   "testq": {
+    "check": {
+     "tier": "flowworks",
+     "build": "release"
+    },
+    "by": "testq_blocks.py"
    }
   },
   "sc_canal_film_crops": {
@@ -6134,6 +6190,13 @@
     "ran": false,
     "entry_exists": true,
     "why": "UNRUN: written in Stage 3 (0.2.0, 2026-12-05) with its offline fake-bridge selftest; never the game in this run"
+   },
+   "testq": {
+    "check": {
+     "tier": "flowworks",
+     "build": "release"
+    },
+    "by": "testq_blocks.py"
    }
   },
   "sc_pour_spreads": {
@@ -6168,6 +6231,13 @@
     "ran": false,
     "entry_exists": true,
     "why": "UNRUN: written in Stage 3 (0.2.0, 2026-12-05) with its offline fake-bridge selftest; never the game in this run"
+   },
+   "testq": {
+    "check": {
+     "tier": "flowworks",
+     "build": "release"
+    },
+    "by": "testq_blocks.py"
    }
   },
   "sc_swale_soaks": {
@@ -6202,6 +6272,13 @@
     "ran": false,
     "entry_exists": true,
     "why": "UNRUN: written in Stage 3 (0.2.0, 2026-12-05) with its offline fake-bridge selftest; never the game in this run"
+   },
+   "testq": {
+    "check": {
+     "tier": "flowworks",
+     "build": "release"
+    },
+    "by": "testq_blocks.py"
    }
   },
   "sc_rain_fills_moat": {
@@ -6235,6 +6312,13 @@
     "ran": false,
     "entry_exists": true,
     "why": "UNRUN: written in Stage 3 (0.2.0, 2026-12-05) with its offline fake-bridge selftest; never the game in this run"
+   },
+   "testq": {
+    "check": {
+     "tier": "flowworks",
+     "build": "release"
+    },
+    "by": "testq_blocks.py"
    }
   },
   "sc_dig_controls": {
@@ -6270,6 +6354,13 @@
     "ran": false,
     "entry_exists": true,
     "why": "UNRUN: written in Stage 3 (0.2.0, 2026-12-05) with its offline fake-bridge selftest; never the game in this run"
+   },
+   "testq": {
+    "check": {
+     "tier": "flowworks",
+     "build": "release"
+    },
+    "by": "testq_blocks.py"
    }
   },
   "sc_pit_depth_look": {
@@ -6304,6 +6395,13 @@
     "ran": false,
     "entry_exists": true,
     "why": "UNRUN: written in Stage 3 (0.2.0, 2026-12-05) with its offline fake-bridge selftest; never the game in this run"
+   },
+   "testq": {
+    "check": {
+     "tier": "flowworks",
+     "build": "release"
+    },
+    "by": "testq_blocks.py"
    }
   },
   "sc_wet_sluice_face": {
@@ -6337,6 +6435,13 @@
     "ran": false,
     "entry_exists": true,
     "why": "UNRUN: written in Stage 3 (0.2.0, 2026-12-05) with its offline fake-bridge selftest; never the game in this run"
+   },
+   "testq": {
+    "check": {
+     "tier": "flowworks",
+     "build": "release"
+    },
+    "by": "testq_blocks.py"
    }
   },
   "sc_hidden_body_sign": {
@@ -6370,6 +6475,13 @@
     "ran": false,
     "entry_exists": true,
     "why": "UNRUN: written in Stage 3 (0.2.0, 2026-12-05) with its offline fake-bridge selftest; never the game in this run"
+   },
+   "testq": {
+    "check": {
+     "tier": "flowworks",
+     "build": "release"
+    },
+    "by": "testq_blocks.py"
    }
   },
   "sc_drawbridge_shores": {
@@ -6403,6 +6515,13 @@
     "ran": false,
     "entry_exists": true,
     "why": "UNRUN: written in Stage 3 (0.2.0, 2026-12-05) with its offline fake-bridge selftest; never the game in this run"
+   },
+   "testq": {
+    "check": {
+     "tier": "flowworks",
+     "build": "release"
+    },
+    "by": "testq_blocks.py"
    }
   },
   "sc_steel_span_pawn": {
@@ -6436,6 +6555,13 @@
     "ran": false,
     "entry_exists": true,
     "why": "UNRUN: written in Stage 3 (0.2.0, 2026-12-05) with its offline fake-bridge selftest; never the game in this run"
+   },
+   "testq": {
+    "check": {
+     "tier": "flowworks",
+     "build": "release"
+    },
+    "by": "testq_blocks.py"
    }
   },
   "sc_reel_deployed": {
@@ -6469,6 +6595,13 @@
     "ran": false,
     "entry_exists": true,
     "why": "UNRUN: written in Stage 3 (0.2.0, 2026-12-05) with its offline fake-bridge selftest; never the game in this run"
+   },
+   "testq": {
+    "check": {
+     "tier": "flowworks",
+     "build": "release"
+    },
+    "by": "testq_blocks.py"
    }
   },
   "sc_works_rebuild_turn": {
@@ -6502,6 +6635,13 @@
     "ran": false,
     "entry_exists": true,
     "why": "UNRUN: written in Stage 3 (0.2.0, 2026-12-05) with its offline fake-bridge selftest; never the game in this run"
+   },
+   "testq": {
+    "check": {
+     "tier": "flowworks",
+     "build": "release"
+    },
+    "by": "testq_blocks.py"
    }
   },
   "sc_every_switch_off": {
@@ -6536,6 +6676,13 @@
     "ran": false,
     "entry_exists": true,
     "why": "UNRUN: written in Stage 3 (0.2.0, 2026-12-05) with its offline fake-bridge selftest; never the game in this run"
+   },
+   "testq": {
+    "check": {
+     "tier": "flowworks",
+     "build": "release"
+    },
+    "by": "testq_blocks.py"
    }
   },
   "sc_raid_finds_its_way": {

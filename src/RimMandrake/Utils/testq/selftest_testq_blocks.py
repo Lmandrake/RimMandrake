@@ -82,6 +82,16 @@ def run_checks():
 
     for mod, stage, asc in (("Ready", "in_game", False), ("Ascii", "in_game", True), ("Blind", "blind_challenge", False)):
         concept(mod, stage, asc)
+    # a past-blind mod with a validation.py that defines no modcheck `suite` (UtilityCreatures, 2026-12-06) has no chain
+    # and no live driver: its checks go by their own scripts, and the derivation must not crash on it
+    nd = os.path.join(ROOT, "src", "RimMandrake", "NoSuite")
+    os.makedirs(nd, exist_ok=True)
+    open(os.path.join(nd, "validation.py"), "w").write("x = 1\n")
+    sys.path.insert(0, os.path.join(REAL_ROOT, "src", "RimMandrake", "Utils", "modcheck"))   # the fixture root has no runner
+    try:
+        check(B.suite_facts("NoSuite", ROOT) == ([], {}), "a mod whose validation.py defines no suite has no chains and no drivers")
+    except RuntimeError as e:
+        check(False, "a mod whose validation.py defines no suite has no chains and no drivers (%s)" % e)
     B.suite_facts = lambda mod, root: (CHAINS, SCRIPTS)
     out = io.StringIO()
     with contextlib.redirect_stdout(out):
