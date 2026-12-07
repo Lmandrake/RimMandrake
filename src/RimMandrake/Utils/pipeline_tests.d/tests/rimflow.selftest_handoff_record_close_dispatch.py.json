@@ -1,0 +1,13 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_handoff_record_close_dispatch.py",
+  "seconds": 5,
+  "inputs": [
+    "src/RimMandrake/rimflow/list_dispatch.py",
+    "src/RimMandrake/rimflow/list_effect.py",
+    "src/RimMandrake/rimflow/cli.py",
+    "src/RimMandrake/rimflow/handoff_record.py",
+    "src/RimMandrake/rimflow/handoff_routes.json",
+    "design/specs/2026-12-06-close-handoff/dispatch/boundary.md"
+  ],
+  "_why": "Close-refused hand-off consumption and per-cause close-fix dispatch in list_dispatch."
+}

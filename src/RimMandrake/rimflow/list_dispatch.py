@@ -908,6 +908,142 @@ def bundle_recovery(pending, attempts, run, ticket):
     return dict(follow, route_row=route_row, next_act=act + "\n" + prior["next_act"])
 
 
+CLOSE_HANDOFF_PREFIX = "one close-fix run whose brief is the refusal's own repair:"
+
+
+def close_inbox(now):
+    """Read delivered close-refused hand-offs for the ticket lane.
+    -> (newest_by_ticket, all_by_ticket) for unsettled close-refused-first records.
+    Each record carries `close_episode`, the count of earlier closed/done records for its ticket in the journal,
+    so a reopen after a close starts a fresh close-fix episode for every cause."""
+    import handoff_record as HR
+    from test_process import under_test
+
+    if (under_test() or os.environ.get("RIMFLOW_LEDGER")) and not os.environ.get(HR.ENV_JOURNAL):
+        return {}, {}
+    table = HR.load_routes()
+    at = HR.dt.datetime.fromtimestamp(now, HR.dt.timezone.utc)
+    all_state = HR.state(HR.read_events())
+    closed_seqs = {}
+    for rec in all_state.values():
+        t = rec.get("ticket")
+        if t and t != "none" and (HR.closes_ticket(rec) or rec.get("ticket_state") in HR.CLOSED):
+            closed_seqs.setdefault(t, []).append(rec.get("seq") or 0)
+    records = HR.inbox(FAMILY, now=at, table=table)
+    newest, all_recs = {}, {}
+    for r in sorted(records, key=lambda r: r["seq"], reverse=True):
+        if (r["reason"] == "close-refused" and r.get("route_row") == "close-refused-first"
+                and r.get("ticket") not in (None, "", "none")):
+            iid = r["ticket"]
+            ep = sum(1 for seq in closed_seqs.get(iid, ()) if seq < (r.get("seq") or 0))
+            enriched = dict(r, close_episode=ep)
+            newest.setdefault(iid, enriched)
+            all_recs.setdefault(iid, []).append(enriched)
+    return newest, all_recs
+
+
+def safe_close_inbox(now):
+    try:
+        return close_inbox(now)
+    except (OSError, ValueError, RuntimeError) as err:
+        print("list_dispatch: could not read the close-refused inbox: %s" % err, file=sys.stderr)
+        return {}, {}
+
+
+def _close_handoff_cause(rec, iid):
+    """-> (cause, why, repair): canonical cause, refusal evidence, and repair instruction from a close-refused hand-off."""
+    import list_effect as LE
+
+    kind = str(rec.get("kind") or "")
+    evidence = str(rec.get("evidence") or "").strip()
+    next_act = str(rec.get("next_act") or "").strip()
+    repair = next_act[len(CLOSE_HANDOFF_PREFIX):].strip() if next_act.startswith(CLOSE_HANDOFF_PREFIX) else next_act
+    cause = None
+    if kind.startswith("close refused (") and kind.endswith(")"):
+        cause = kind[len("close refused ("):-1]
+    if not cause or cause == "other":
+        matched = LE.close_repair(iid, evidence)
+        if matched:
+            cause = matched[0]
+            if not repair:
+                repair = matched[1]
+    cause = cause or "other"
+    why = evidence or repair or kind
+    if not repair:
+        matched = LE.close_repair(iid, why)
+        repair = matched[1] if matched else ("follow the path to pass in the refusal: " + why)
+    return cause, why, repair
+
+
+def _close_fix_failed_kind(cause):
+    if cause == "a guard":
+        return "close-fix run ended, close still refused (guard)"
+    if cause == "an owed criterion":
+        return "close-fix run ended, close still refused (owed criterion)"
+    return "close-fix run ended, close still refused (other)"
+
+
+def _prior_close_fixes(done, cause, episode=0):
+    """-> spent close_fix attempts for `cause` in `episode`. Legacy attempts with no recorded cause or episode match
+    only episode 0."""
+    out = []
+    for a in done:
+        if a.get("kind") != "close_fix":
+            continue
+        a_ep = a.get("close_episode")
+        if a_ep is None:
+            if episode != 0:
+                continue
+        elif a_ep != episode:
+            continue
+        if a.get("close_cause") in (None, cause):
+            out.append(a)
+    return out
+
+
+def close_handoff_brief_text(iid, it, row):
+    """Brief for a close-fix run launched from a close-refused hand-off (design.md §5.3).
+    For a guard refusal on a non-alarm item, states only the `rimflow guard` act."""
+    rec = row["close_handoff"]
+    cause = row.get("close_cause") or "other"
+    evidence = _one(row.get("close_fix") or rec.get("evidence") or "", 4000)
+    repair = row.get("close_handoff_repair") or rec.get("next_act") or ""
+    if cause == "a guard":
+        alarm_note = (
+            "\nAlarm alternative: if every ring since the debt was settled read real state truly (landed work cleared "
+            "it, no tool at fault) and ops_watch's `cleared at` note or the sweep's `kept` is recorded since the "
+            "newest ring, close with `python3 src/RimMandrake/rimflow/cli.py close %s --ring-class true-reading "
+            "--evidence \"<clear reading and landed work>\" --publish` instead.\n" % iid
+        ) if it.get("alarm") else ""
+        return (
+            "Close-fix run for {item} (hand-off {key}, cause: {cause}).\n"
+            "Title: {title}\n\n"
+            "The closing run has ended and `rimflow close` refused:\n"
+            "  {evidence}\n\n"
+            "Your ONE act:\n"
+            "  {repair}\n"
+            "{alarm_note}\n"
+            "Do only this guard test and close. Do not redo the ticket's work. If `cli.py close` refuses again during "
+            "this run, repair what its path to pass names in this same run and run `cli.py close` again.\n"
+        ).format(item=iid, key=rec.get("key") or "-", cause=cause, title=it.get("title") or "-",
+                 evidence=evidence, repair=repair, alarm_note=alarm_note)
+    status = ("The outcome check holds now (%s).\n" % it["effect"]) if (
+        it.get("verdict") == "holds" and it.get("effect")) else ""
+    return (
+        "Close-fix run for {item} (hand-off {key}, cause: {cause}).\n"
+        "Title: {title}\n"
+        "{status}\n"
+        "The closing run has ended and `rimflow close` refused:\n"
+        "  {evidence}\n\n"
+        "Required repair:\n"
+        "  {repair}\n\n"
+        "Do only the repair that this refusal names, then run `python3 src/RimMandrake/rimflow/cli.py close {item} ...` "
+        "again. If `cli.py close` refuses again during this run, repair what its path to pass names in this same run "
+        "and close again.\n"
+    ).format(item=iid, key=rec.get("key") or "-", cause=cause, title=it.get("title") or "-",
+             status=status, evidence=evidence, repair=repair)
+
+
 def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
     """-> (rows, launches): one pass of decide. hold: {system: why} of the systems whose rows wait for a larger bundle."""
     import codex_lane as CL
@@ -945,6 +1081,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         handoff = (facts.get("bundle_handoffs") or {}).get(iid)
         recovery = bundle_recovery(handoff, att, run, it)
         solo = recovery is not None
+        close_handoff = (facts.get("close_handoffs") or {}).get(iid)
         row = {"item": iid}
         rows.append(row)
 
@@ -1048,7 +1185,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             else:
                 put("blocked", "%s; the item is blocked: %s" % (lwhy, it.get("blocked_reason") or "no reason given"))
                 continue
-        if not it.get("effect") and not offer and not take:
+        if not it.get("effect") and not offer and not take and not close_handoff:
             acc = it.get("accept")
             if run.get("bundle"):
                 put("in_bundle", "its live work bundle %s owns intake" % run["bundle"])
@@ -1087,55 +1224,73 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                     % (it.get("shape_why") or "not named"))
             if not shape and not judge:
                 continue
-        if it.get("route") and it["route"].get("who") == "judge":
+        if it.get("route") and it["route"].get("who") == "judge" and not close_handoff:
             judge = True
-        elif it.get("route") and not take:     # an open routed part holds the item: its answer re-shapes it (list_shape.py)
+        elif it.get("route") and not take and not close_handoff:     # an open routed part holds the item: its answer re-shapes it (list_shape.py)
             r = it["route"]
             put("routed", "a part is routed to %s: %s; resumes on: %s" % (r.get("who"), r.get("ask"), r.get("resumes")))
             continue
         verdict = it.get("verdict")
         close_fix = None    # cold close-fix fallback ONLY after the closing run has already ended (boundary
-        if not shape and not judge and verdict == "holds":  # 2026-12-01-close-repaired-in-run)
+        close_cause = None
+        close_handoff_rec = None
+        close_handoff_repair = None
+        close_episode = 0
+        if not shape and not judge and (verdict == "holds" or (close_handoff and not it.get("effect"))):  # 2026-12-01-close-repaired-in-run)
             import form_fault as FF
             import list_effect as LE
             ref = s.get("close_refused") or {}
             hold_kind, hold_why = closing_run_hold(it, run, done, runs_blind, claimed=claimed, recent=facts.get("recent"))
-            if ref and hold_kind in ("live", "in_bundle"):
-                repair_msg = LE.same_run_refusal(iid, ref.get("why"))
+            ch_cause = ch_why = ch_repair = None
+            if close_handoff:
+                ch_cause, ch_why, ch_repair = _close_handoff_cause(close_handoff, iid)
+            active_why = ch_why if close_handoff else ref.get("why")
+            if (close_handoff or ref) and hold_kind in ("live", "in_bundle"):
+                repair_msg = LE.same_run_refusal(iid, active_why)
                 if repair_msg:
                     row["close_repair"] = repair_msg
                     put(hold_kind, "the check holds and %s, so the refusal returns to that run to repair and "
                         "close again in the same run: %s" % (hold_why, _one(FF.repair_of(repair_msg) or repair_msg, 260)))
                 else:
                     put(hold_kind, "the check holds and %s, so that run owns the close that `rimflow close` "
-                        "refused: %s" % (hold_why, _one(ref.get("why"), 200)))
+                        "refused: %s" % (hold_why, _one(active_why, 200)))
                 continue
-            same_ring = (ref.get("ring_n") == it.get("ring_n") if ref.get("ring_n") is not None
-                         else ref.get("fp") == [it.get("effect"), it.get("events")])
-            if (ref and it.get("alarm") and it.get("guard_owed", True) and same_ring
+            same_ring = (True if close_handoff else
+                         (ref.get("ring_n") == it.get("ring_n") if ref.get("ring_n") is not None
+                          else ref.get("fp") == [it.get("effect"), it.get("events")]))
+            if ((close_handoff or ref) and it.get("alarm") and it.get("guard_owed", True) and same_ring
                     and hold_kind not in ("blind", "unseen")
-                    and ALARM_REFUSAL.search(str(ref.get("why") or ""))):
+                    and ALARM_REFUSAL.search(str(active_why or ""))):
                 tried = ref.get("ring_class") and ref.get("fp") == [it.get("effect"), it.get("events")]
                 if it.get("ring_clear") and not tried:
                     row["ring_class"] = "true-reading"
                     put("close", "the check holds and ops_watch read the alarm clear since its newest ring: the ring "
                         "read real state truly, so the lane closes it --ring-class true-reading (the plain close was "
-                        "refused: %s)" % _one(ref.get("why"), 160))
+                        "refused: %s)" % _one(active_why, 160))
                     continue
                 if not tried:
-                    since = ref.get("at") if isinstance(ref.get("at"), (int, float)) else now
+                    since = None
+                    if close_handoff:
+                        import handoff_record as HR
+                        parsed_at = HR.parse_iso(close_handoff.get("at"))
+                        since = parsed_at.timestamp() if parsed_at else None
+                    if since is None:
+                        since = ref.get("at") if isinstance(ref.get("at"), (int, float)) else now
                     if now - since < ALARM_CLEAR_TELL_S:
                         put("alarm_clear_wait", "the check holds and `rimflow close` refused (%s); the alarm has not "
                             "read clear since its newest ring, so the lane waits for ops_watch's cleared note and then "
                             "closes it --ring-class true-reading (waited %d of %d min)"
-                            % (_one(ref.get("why"), 160), (now - since) // 60, ALARM_CLEAR_TELL_S // 60))
+                            % (_one(active_why, 160), (now - since) // 60, ALARM_CLEAR_TELL_S // 60))
                         continue
                     stop("the check holds but the alarm has not read clear in %d min since `rimflow close` refused "
-                         "(%s): the check and the alarm disagree" % ((now - since) // 60, _one(ref.get("why"), 300)),
+                         "(%s): the check and the alarm disagree" % ((now - since) // 60, _one(active_why, 300)),
                          "read ops_watch's reading of the alarm and the item's check: if the alarm is wrong, repair it "
                          "(a guard shown failing, then close); if the check is wrong, give the item a right check")
+                    if close_handoff:
+                        row["settle_close"] = (iid, "alarm did not clear within %d min; escalated to Conductor"
+                                               % (ALARM_CLEAR_TELL_S // 60))
                     continue
-            if ref.get("fp") != [it.get("effect"), it.get("events")]:
+            if not close_handoff and ref.get("fp") != [it.get("effect"), it.get("events")]:
                 # a run that still works the item closes it, or this tick does after that run ends (item
                 # RIMMANDRAKE_HOLD_EFFECT_CLOSE_WHILE_RUN_LIVE_TWO_MISFIRES: two closes under a live run on 2026-12-01)
                 if hold_kind in ("live", "in_bundle"):
@@ -1153,19 +1308,43 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             if hold_kind == "unseen":
                 put("unseen", "%s; no cold close-fix run until it ends" % hold_why)
                 continue
-            cause = LE.run_can_repair(ref.get("why"))
-            fixes = [a for a in done if a.get("kind") == "close_fix"]
-            if not cause:
-                put("close_refused", "the check holds but `rimflow close` refused: %s" % _one(ref.get("why"), 200))
-                continue
-            if fixes:
-                last = fixes[-1]
-                stop("close-fix run %s ended and `rimflow close` still refuses (%s): %s" % (
-                    last.get("unit"), cause, _one(ref.get("why"), 400)),
-                    "read run %s's notes on %s, then do the repair that the refusal names by hand, drop it, or "
-                    "`list_dispatch.py clear %s --why ...` for one more run" % (last.get("unit"), iid, iid))
-                continue
-            close_fix = ref.get("why")
+            if close_handoff:
+                cause = ch_cause
+                episode = int(close_handoff.get("close_episode") or 0)
+                fixes = _prior_close_fixes(done, cause, episode=episode)
+                if fixes:
+                    last = fixes[-1]
+                    stop("close-fix run %s ended and `rimflow close` still refuses (%s): %s" % (
+                        last.get("unit"), cause, _one(ch_why, 400)),
+                        "read run %s's notes on %s, then do the repair that the refusal names by hand, drop it, or "
+                        "`list_dispatch.py clear %s --why ...` for one more run" % (last.get("unit"), iid, iid))
+                    if row.get("need"):
+                        row["close_fix_failure"] = (cause, last.get("unit"), ch_why)
+                    row["settle_close"] = (iid, "escalated to Conductor after close-fix run %s still failed (%s)"
+                                           % (last.get("unit"), cause))
+                    continue
+                close_fix = ch_why
+                close_cause = cause
+                close_handoff_rec = close_handoff
+                close_handoff_repair = ch_repair
+                close_episode = episode
+            else:
+                cause = LE.run_can_repair(ref.get("why"))
+                fixes = _prior_close_fixes(done, cause, episode=0)
+                if not cause:
+                    put("close_refused", "the check holds but `rimflow close` refused: %s" % _one(ref.get("why"), 200))
+                    continue
+                if fixes:
+                    last = fixes[-1]
+                    stop("close-fix run %s ended and `rimflow close` still refuses (%s): %s" % (
+                        last.get("unit"), cause, _one(ref.get("why"), 400)),
+                        "read run %s's notes on %s, then do the repair that the refusal names by hand, drop it, or "
+                        "`list_dispatch.py clear %s --why ...` for one more run" % (last.get("unit"), iid, iid))
+                    if row.get("need"):
+                        row["close_fix_failure"] = (cause, last.get("unit"), ref.get("why"))
+                    continue
+                close_fix = ref.get("why")
+                close_cause = cause
         if not shape and not judge and not offer and not take and verdict != "fails" and not close_fix:
             if run.get("bundle") or run.get("live"):    # a live run on it holds nothing back: say so, not blind
                 put("in_bundle" if run.get("bundle") else "live", "its check is unmeasured (%s), but %s works it"
@@ -1258,7 +1437,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                 put("unseen", "run %s is neither live nor seen ended in the run records; no second launch" % last.get("unit"))
                 continue
         refused = run.get("bundle_refused")
-        if refused and work and not solo:     # the old path while the work bundle shadows its refusals
+        if refused and work and not solo and not close_fix:     # the old path while the work bundle shadows its refusals
             if refused.get("classified"):
                 put("stopped", "work bundle %s recorded its refusal: %s" % (
                     refused["id"], _one(refused["why"], 300)))
@@ -1526,7 +1705,10 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                 row["repair_check"] = repair    # brief_text: repair the check first; work_bundle.group: its own run
             if close_fix:
                 repair_msg = LE.same_run_refusal(iid, close_fix)
-                row.update(kind="close_fix", close_fix=close_fix)  # brief_text: the refusal; group: its own run
+                row.update(kind="close_fix", close_fix=close_fix, close_cause=close_cause,
+                           close_episode=close_episode)  # brief_text: the refusal; group: its own run
+                if close_handoff_rec:
+                    row.update(close_handoff=close_handoff_rec, close_handoff_repair=close_handoff_repair)
                 if repair_msg:
                     row["close_repair"] = repair_msg
             put("launch", "Work run %d%s%s: %s (%s); %s" % (
@@ -2856,6 +3038,15 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
         print("list_dispatch: could not read the Shape hand-offs: %s" % e, file=sys.stderr)
     intake_answers = {iid: "ticket is %s" % w.items[iid].state for iid in intake_handoffs if iid not in open_}
     handoffs = safe_bundle_inbox(now)
+    close_handoffs, close_handoffs_all = safe_close_inbox(now)
+    closed_handoffs = {r["key"]: (r["to"], "ticket is " + w.items[i].state) for i, r in handoffs.items()
+                       if i in w.items and w.items[i].state in CLOSED}
+    for i, recs in list(close_handoffs_all.items()):
+        if i in w.items and w.items[i].state in CLOSED:
+            for r in recs:
+                closed_handoffs[r["key"]] = (r["to"], "ticket is " + w.items[i].state)
+            close_handoffs.pop(i, None)
+            close_handoffs_all.pop(i, None)
     recovering = {i for i, s in ((st or {}).get("items") or {}).items()
                   if (s.get("attempts") or [{}])[-1].get("bundle_handoff")}
     for record in handoffs.values():
@@ -2929,7 +3120,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
         tdue = cdue is not None and cdue <= now
         if iid in intake_handoffs and (not LS.needs_shape_run(sf) or LS.filer_owns(sf) or mw.get("mod")):
             intake_answers[iid] = "the ledger now gives the ticket a check, route or holder"
-        if (iid not in handoffs and iid not in recovering and not kf["kind_bundle"]
+        if (iid not in handoffs and iid not in close_handoffs and iid not in recovering and not kf["kind_bundle"]
                 and getattr(x, "provider", None) != "codex" and
                 not listed(x.effect, acc, sdue, sf["route"], lane_cause, ww,
                            take=tdue or LS._direct_mark(x, x.kind) == "open")):     # an open direct line gets a row
@@ -2957,7 +3148,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
         d["window_claim"] = bool(getattr(x, "window_claim", False))
         if x.state == "doing" and LM.lease_status(x, now) == "live":
             d["claimed"] = "doing under %s, whose lease is live to %s" % (x.owner, (x.lease or {}).get("expires"))
-        if x.effect:     # a run that holds an open item (doing, built, validated) holds its close (list_effect.run_hold)
+        if x.effect or iid in close_handoffs:     # a run that holds an open item (doing, built, validated) holds its close (list_effect.run_hold)
             try:
                 if ended is None:
                     ended = WB_.ended_runs(LM.read())
@@ -3100,7 +3291,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
         else:
             mwd = d.get("mod_work") or {}
             if (not paused and not cnl and not d.get("off") and not mwd.get("mod") and not mwd.get("unreadable")
-                    and (iid in take_due or d.get("lane_cause") is not None)):
+                    and (iid in take_due or d.get("lane_cause") is not None or iid in close_handoffs)):
                 extra_gates.append(iid)
     # each check once, in parallel under a bound, a kept result where its reads are unchanged: the list_effect timer
     # reads the same kept results (check_once.py)
@@ -3119,7 +3310,8 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
             d["verdict"], d["out"] = ran.get(d["effect"]) or ("unmeasured", "the check was not run")
             sti_i = ((st or {}).get("items") or {}).get(iid) or {}
             may_close_fix = (d["verdict"] == "holds"
-                             and (sti_i.get("close_refused") or {}).get("fp") == [d.get("effect"), d.get("events")])
+                             and ((sti_i.get("close_refused") or {}).get("fp") == [d.get("effect"), d.get("events")]
+                                  or iid in close_handoffs))
             may_repair = (d["verdict"] == "unmeasured" and isinstance(rp, int) and not isinstance(rp, bool)
                           and rp > 0 and int(sti_i.get("blind_n") or 0) + 1 >= rp)
             if (d["verdict"] != "fails" and not waits_for_game(d) and not d.get("judge")
@@ -3144,8 +3336,8 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
     return {"items": ordered, "runs": runs, "other_live": 0, "paused": paused, "systems": systems,
             "intake_handoffs": intake_handoffs, "intake_answers": intake_answers,
             "bundle_handoffs": handoffs,
-            "closed_handoffs": {r["key"]: (r["to"], "ticket is " + w.items[i].state) for i, r in handoffs.items()
-                                if i in w.items and w.items[i].state in CLOSED},
+            "close_handoffs": close_handoffs, "close_handoffs_all": close_handoffs_all,
+            "closed_handoffs": closed_handoffs,
             "pause": pause_reading(ordered), "game_pause": game_pause_reading(ordered),
             "bundles_live": bundles_live, "join": join, "onboard": onboard, "old": old,
             "pool": _pool(), "live_lane": live, "load": load.value if load.ok else None, "recent": recent,
@@ -3710,6 +3902,64 @@ def _report_shape_failure(row, now):
         print("list_dispatch: could not write the Shape failure for %s: %s" % (row["item"], e), file=sys.stderr)
 
 
+def _report_close_fix_failure(row, now):
+    import handoff_record as HR
+    from test_process import under_test
+
+    if (under_test() or os.environ.get("RIMFLOW_LEDGER")) and not os.environ.get(HR.ENV_JOURNAL):
+        return
+    cause, unit, refusal = row["close_fix_failure"]
+    kind = _close_fix_failed_kind(cause)
+    need = row["need"]
+    try:
+        HR.write({"writer": FAMILY, "ticket": row["item"], "ticket_state": "open", "kind": kind,
+                  "outcome": "refused", "reason": "close-refused",
+                  "evidence": "run:%s" % unit if unit else refusal,
+                  "next_act": "read run %s's notes on %s and the refusal (%s)"
+                              % (unit or "?", row["item"], _one(refusal, 400)),
+                  "text": "NEEDS CONDUCTOR (list_dispatch): " + _need_text(need)},
+                 now=dt.datetime.fromtimestamp(now, dt.timezone.utc))
+    except (OSError, HR.Refused) as e:
+        row["handoff_failed"] = str(e)
+        print("list_dispatch: could not write the close-fix failure for %s: %s" % (row["item"], e), file=sys.stderr)
+
+
+def _collect_close_settlements(facts, rows, settled):
+    pending = facts.get("close_handoffs") or {}
+    if not pending:
+        return
+    all_recs = facts.get("close_handoffs_all") or {i: [r] for i, r in pending.items()}
+    items = facts.get("items") or {}
+
+    def mark(iid, act):
+        newest = pending.get(iid)
+        if not newest:
+            return
+        for r in all_recs.get(iid, (newest,)):
+            if r["key"] == newest["key"]:
+                settled[r["key"]] = (r["to"], act)
+            else:
+                settled[r["key"]] = (r["to"], "superseded by newer close refusal %s (%s)" % (newest["key"], act))
+
+    for row in rows:
+        iid = row["item"]
+        if iid not in pending or row.get("need_failed") or row.get("handoff_failed"):
+            continue
+        if row.get("settle_close"):
+            mark(*row["settle_close"])
+            continue
+        dec = row["decision"]
+        if dec == "closed_by_check":
+            mark(iid, "closed by check")
+        elif dec == "closed":
+            mark(iid, "ticket is closed")
+        elif dec in ("mod_work", "walk_wait", "owed"):
+            mark(iid, "%s: %s" % (dec, _one(row["why"], 200)))
+        elif (items.get(iid) or {}).get("verdict") == "fails" and dec in (
+                "launched", "bundled", "gemini_sent", "codex_sent", "stopped"):
+            mark(iid, "check fails; %s: %s" % (dec, row.get("unit") or _one(row["why"], 160)))
+
+
 def _settle_filing_handoffs(facts, rows, now):
     import handoff_record as HR
 
@@ -3837,8 +4087,10 @@ def execute(cfg, st, rows, launches, facts, now, fx=None):
         if row.get("need"):
             if row.get("shape_failure"):
                 _report_shape_failure(row, now)
+            if row.get("close_fix_failure"):
+                _report_close_fix_failure(row, now)
             try:
-                if row.get("shape_failure") and do_need is conductor_need:
+                if (row.get("shape_failure") or row.get("close_fix_failure")) and do_need is conductor_need:
                     do_need(_need_text(row["need"]), now, emit_handoff=False)
                 else:
                     do_need(_need_text(row["need"]), now)
@@ -3889,6 +4141,8 @@ def execute(cfg, st, rows, launches, facts, now, fx=None):
         agent_env = {}
         if row.get("handoff"):
             brief, agent_env = bundle_run_brief(iid, it, row)
+        elif row.get("close_handoff"):
+            brief = close_handoff_brief_text(iid, it, row)
         elif row.get("kind") == "lane_cause":
             brief = lane_cause_brief_text(iid, it, row)
         elif row.get("kind") == "take":
@@ -3923,17 +4177,24 @@ def execute(cfg, st, rows, launches, facts, now, fx=None):
             continue
         ok = rc == 0 and bool(unit)
         s.pop("told", None)
-        s.setdefault("attempts", []).append({"at": now, "unit": unit, "model": row["model"], "cap": row["cap"],
-                                             **({"host": row["host"]} if row.get("host") else {}),
-                                             "kind": row.get("kind") or "work",
-                                             "failed": None if ok else "never started: " + (_one(text, 400) or "rc %s" % rc)})
+        attempt = {"at": now, "unit": unit, "model": row["model"], "cap": row["cap"],
+                   **({"host": row["host"]} if row.get("host") else {}),
+                   "kind": row.get("kind") or "work",
+                   **({"close_cause": row["close_cause"]} if row.get("close_cause") else {}),
+                   **({"close_episode": row["close_episode"]} if "close_episode" in row else {}),
+                   "failed": None if ok else "never started: " + (_one(text, 400) or "rc %s" % rc)}
+        s.setdefault("attempts", []).append(attempt)
         if ok:
             row.update(decision="launched", unit=unit)
             if row.get("handoff"):
                 rec = row["handoff"]
-                s["attempts"][-1]["bundle_handoff"] = rec
+                attempt["bundle_handoff"] = rec
                 if rec.get("from_inbox", True):
                     row["settle_bundle"] = rec["key"], (rec["to"], "%s started as %s" % (row["kind"], unit))
+            if row.get("close_handoff"):
+                rec = row["close_handoff"]
+                attempt["close_handoff_key"] = rec["key"]
+                row["settle_close"] = (iid, "close_fix started as %s (%s)" % (unit, row.get("close_cause") or rec["kind"]))
         else:
             row.update(decision="launch_failed", why=_one(text, 300) or "rc %s" % rc)
 
@@ -4030,7 +4291,12 @@ def tick(cfg, apply, fx=None, now=None, only=None):
         facts = fx["facts"](st) if "facts" in fx else gather(st, now, load_lag_s=cfg.get("load_lag_s"), keep=apply)
         if "bundle_handoffs" not in facts:
             facts = dict(facts, bundle_handoffs=safe_bundle_inbox(now))
+        if "close_handoffs" not in facts:
+            ch_newest, ch_all = safe_close_inbox(now)
+            facts = dict(facts, close_handoffs=ch_newest, close_handoffs_all=ch_all)
         pending = dict(facts["bundle_handoffs"])
+        pending_close = dict(facts["close_handoffs"])
+        close_all = dict(facts.get("close_handoffs_all") or {i: [r] for i, r in pending_close.items()})
         settled = dict(facts.get("closed_handoffs") or {})
         attempts = {i: s.get("attempts") or [] for i, s in (st.get("items") or {}).items()}
         for iid, record in list(pending.items()):
@@ -4039,7 +4305,14 @@ def tick(cfg, apply, fx=None, now=None, only=None):
                     settled[record["key"]] = record["to"], "run %s already started" % attempt["unit"]
                     del pending[iid]
                     break
-        facts = dict(facts, bundle_handoffs=pending)
+        for iid, record in list(pending_close.items()):
+            for attempt in attempts.get(iid, ()):
+                if attempt.get("close_handoff_key") == record["key"] and attempt.get("unit"):
+                    for r in close_all.get(iid, (record,)):
+                        settled[r["key"]] = r["to"], "close_fix run %s already started" % attempt["unit"]
+                    del pending_close[iid]
+                    break
+        facts = dict(facts, bundle_handoffs=pending, close_handoffs=pending_close, close_handoffs_all=close_all)
         account = fx["account"]() if "account" in fx else account_gate()
         gone = []
         if only and facts.get("items") is not None:     # the Conductor's run-now: these items, every gate
@@ -4061,6 +4334,7 @@ def tick(cfg, apply, fx=None, now=None, only=None):
                     and (codex_items.get(i) or {}).get("state") not in ("queued", "sent", "built", "landing")
                     and (i in pending or bundle_recovery(None, attempts.get(i, ()),
                                                          (facts.get("runs") or {}).get(i) or {}, items[i]))}
+        reserved |= {i for i in pending_close if i in items and items[i].get("verdict") != "fails"}
         facts = dict(facts, bundle_recovery_items=reserved)
         if reserved and isinstance(facts.get("join"), dict):
             facts = dict(facts, join={i: system for i, system in facts["join"].items() if i not in reserved})
@@ -4152,11 +4426,13 @@ def tick(cfg, apply, fx=None, now=None, only=None):
                 _settle_filing_handoffs(facts, rows, now)
             import handoff_record as HR
             settled.update(r["settle_bundle"] for r in rows if r.get("settle_bundle"))
+            _collect_close_settlements(facts, rows, settled)
+            settle_at = dt.datetime.fromtimestamp(now, dt.timezone.utc)
             for key, (receiver, act) in settled.items():
                 try:
-                    HR.settle(key, receiver, act)
+                    HR.settle(key, receiver, act, now=settle_at)
                 except (OSError, ValueError) as err:
-                    print("list_dispatch: could not settle bundle hand-off %s: %s" % (key, err), file=sys.stderr)
+                    print("list_dispatch: could not settle hand-off %s: %s" % (key, err), file=sys.stderr)
             _write(os.path.join(d, "reading.json"), run_now_reading(
                 _read(os.path.join(d, "reading.json"), None), rd, only, set(facts.get("lane_items") or ()))
                 if only else rd)
