@@ -14302,3 +14302,4 @@
 {"seat":"RUNNER","event":"live","id":"OPS_INGAME_VISIT_NO_PROGRESS_FYQL","result":"kept","detail":"sweep: running again","ts":"2026-12-07T13:03:24Z","tsn":1796648604524957630}
 {"seat":"RUNNER","event":"live","id":"OPS_INGAME_VISIT_NO_PROGRESS_FYQL","result":"broken","detail":"Ops alarm INGAME_VISIT_STUCK: Pyrelands visit 1: 1 bridge check(s) owed and none run for 11.3 h -- maturation.ingame_visit_stuck_h = 11.29 h since a check of an","ts":"2026-12-07T13:06:59Z","tsn":1796648819131526176}
 {"seat":"RUNNER","event":"raise","id":"OPS_INGAME_VISIT_NO_PROGRESS_FYQL","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-07T13:07:14Z","tsn":1796648834133582701}
+{"seat":"RUNNER","event":"note","id":"HARNESS_REPAIR_CAUSE_4C678AD7","text":"seen again in testq J20261207T124924Z-631a5c.a1 (job J20261207T124924Z-631a5c): modcheck exit 1; {'UNMEASURED': 1}","ts":"2026-12-07T13:11:52Z","tsn":1796649112250755501}
