@@ -1,14 +1,19 @@
 # One decider: the work bundle, the machine, the model and the account for every start
 
-Design Version 0.2.0 of the decider. Written by the Conductor from the design talk with the user of 2026-12-07
+Design Version 0.3.0 of the decider. Written by the Conductor from the design talk with the user of 2026-12-07
 (ledger item `RIMMANDRAKE_DESIGN_WITH_THE_USER_THEN_COMMISSION_ONE_DECIDER`, which holds the user's words). Order of work
 that the user set: the Conductor writes this page; Codex gives it a deep review; Gemini builds it in slices, each
 with its test.
 
-Version 0.2.0 (2026-12-07) merges Codex's deep review, kept beside this page as `codex_review.md`. Sections 3 to 9
-and 12 to 16 are Codex's replacement text, read and accepted by the Conductor, with the changes that this page
-names in place. Sections 1, 2, 10 and 11 are the Conductor's. The review's findings 1 to 7 give the reason for
-each replacement.
+Version 0.3.0 (2026-12-07): the Conductor rewrote sections 3 to 9 in a thin form, on the user's order. The page
+of version 0.2.0 took Codex's deep review whole; its first two slices built 4,936 lines that nothing called. The
+thin form keeps what answers a failure that happened here (section 1 and
+`design/specs/2026-12-01-work-router/tripped_us.md`). It drops the job generations, the grants, the receipts, the
+fencing keys, the seven-state life cycle and the assignment probabilities. `codex_review.md`, beside this page,
+keeps Codex's full text as fix recipes for a failure that we meet later.
+
+Sections 12 to 16 still hold the text of version 0.2.0 and are not yet rewritten. Where they disagree with
+sections 3 to 9, sections 3 to 9 are right. No slice is filed from section 15 until it is rewritten.
 
 This page builds on `design/specs/2026-12-01-work-router/design.md` (the work router). The router's claim store,
 route journal and allowance reading stay. Section 15 lists the parts of that design that this page replaces.
@@ -59,475 +64,239 @@ Measured on 2026-12-07:
     Section 11 holds the design and the measurements.
 12. No known failure is routed to the Conductor when the right act is also known.
 
-## 3. The words and the ownership rule
+## 3. The words and who owns what
 
-- **Job**: one pipeline obligation, identified by project, item, step and a
-  pipeline-issued generation. A source revision change alone does not create a
-  second obligation.
-- **Offer**: a versioned description of a ready obligation and its acceptance
-  contract.
-- **Attempt**: one authorized start. Every start, including a resumed or
-  escalated start, has a unique attempt key.
-- **Placement**: an attempt's exact bundle members, machine, harness, model,
-  effort, account pools and launch grant.
-- **Claim**: durable ownership of the job and its declared exclusive resources.
-  A bundle takes all member claims atomically. Sequential steps transfer
-  ownership; they do not independently take overlapping claims.
-- **Route down**: a scoped exclusion with a cause, recovery probe and alarm.
-  Its scope may be a machine, provider on a machine, credential, pool or
-  capability.
-- **Unresolved execution**: a start may have happened or may still be running.
-  Silence, an expired lease or a missing acknowledgement does not prove otherwise.
+- **Job**: one piece of work that a pipeline says is ready: a ticket, a stage step of a mod, a judge's look, or a
+  hand launch of the Conductor. A job keeps the id that it already has (the ledger item id, or the mod and its
+  stage). The decider makes no second identity for it.
+- **Start**: one launch of a run for a job. Its id is the name of its systemd unit.
+- **Route**: a machine, a harness (Claude Code, Codex or `agy`), a model, an effort and an account.
+- **Claim**: the router's present claim: one owner for a job. The claim is held until the end of the run is known.
+- **Route down**: a mark on one route, with its cause and the probe that reopens it.
+- **Unknown**: a run that started and whose end nobody can read.
 
-The router's claim store and route journal remain authoritative. There is one
-enforced apply writer. A replacement writer fences the previous writer before
-issuing grants.
+A job is in one of five states: waiting, claimed, running, ended, unknown. Each waiting job shows its reason and
+the event that ends the wait.
 
-The normal lifecycle is:
+Who owns what:
 
-offered -> prepared -> start_authorized -> running -> result_held
--> landing_or_handoff -> done
+- The pipelines say what is ready, what passed and what is closed.
+- The decider chooses the route of each start. When a start fails for a reason of the system, the decider gets the
+  job started again.
+- The account plan (`./acct`) owns the lines, the switches and the stop of a live run.
+- The control store (`./pipe`) owns the holds and the stops.
 
-There are also explicit waiting, execution_unknown and cancelled states.
-Every nonterminal state records an owner, the last evidence, and the next
-observation or action. A durable wait remains the decider's responsibility even
-when the pipeline supplies the event that will reopen it.
+The decider gets no new authority over the game, a publication, an account or a review.
 
-Claim, attempt and pending send are committed together. A crash replays the same
-attempt key. The launcher durably deduplicates that key before executing.
-Cancellation and pickup compete against the same durable launch record.
+Four promises of the present router stay, each with its present test carried over:
 
-A claim is released only after terminal disposition, proof of no start, or a
-durably accepted ownership transfer. Release and creation of any required retry
-are one transaction. Unknown execution retains its claim and recovery ownership.
+- One job has one live start.
+- A claim is released only when the end of its run is known.
+- The machine that starts a job reads the holds and stops again at that moment.
+- A machine that cannot read the control store starts nothing.
 
-Each mutation door, including landing and supported external tools, verifies the
-current attempt's authority. If an external action cannot be fenced or reconciled,
-the job is not placed again while the old execution is unknown.
+## 4. How low a job may start
 
-The pipeline continues to own readiness, dependencies, passage and closure.
-The decider owns placement and recovery of placement. This change gives the
-decider no new game, publication, account or review authority.
+### 4.1 Two fields on the job
 
-## 4. The evidence and effects that set the floor
+The floor of a job comes from two fields: its **level** (how well a program can check the result) and its
+**reach** (how far an uncaught error goes). The person or run that files the job writes them. When they are
+absent, the decider reads them from the job by the rules below. The decider never holds a job back because a
+field is absent.
 
-### 4.1 What classification can establish
+### 4.2 Level
 
-Classification is a deterministic reading of a structured, versioned acceptance
-contract supplied by an authorized pipeline or first read. It does not prove that
-a test expresses all of the user's intent.
+| Level | What checks the result |
+|---|---|
+| 1 | A test that was seen red before the work |
+| 2 | A build, a validator or a regression test that passes |
+| 3 | A calibrated judge with its reference |
+| 4 | A reader with a rubric and no calibration |
+| 5 | A person, or the game in play |
 
-The contract names:
-- the required outcomes and their check commands or verdict schemas;
-- the source, reference and check revisions;
-- the expected pre-work reading, where applicable;
-- the check environment and the distinction between FAIL and COULD_NOT_LOOK;
-- the evidence supporting coverage of significant failure consequences;
-- any required independent reader or human acceptance;
-- the authorized effects and mutation permissions.
-
-A maker may propose a repair to a wrong check in the same sitting. The repair is
-validated under the pipeline's check-change rule before that check can establish
-success. Removing or weakening a check cannot itself establish success.
-
-### 4.2 Verification levels
-
-| Level | Declared evidence | Required machine reading |
-|---|---|---|
-| 1 | A reproducible failing acceptance check for a stated behaviour | The pinned check produces the expected assertion failure before work, not an environment or invocation failure |
-| 2 | A validator, build, schema or regression check that constrains the result without proving the full intent | The check runs successfully against the specified input and environment |
-| 3 | An independent calibrated judge and reference | An applicable current calibration exists for the exact judge configuration |
-| 4 | An independent reader with an explicit rubric but no applicable calibration | The reader can inspect the artifact and return the required verdict |
-| 5 | Person/world acceptance, or an explicit absence of sufficient verification | The acceptance owner or missing-evidence reason is recorded |
-
-An unavailable check is COULD_NOT_LOOK. It does not become a semantic failure or
-automatically turn into level 5. The decider first uses the named repair or refresh
-path. If the offer lacks a usable acceptance contract, it creates one deduplicated
-first-read job and retains the original obligation in waiting.
-
-First reads use a fixed contract: produce the required offer fields with source
-evidence, or return an explicit unresolved field. They cannot recursively create
-another identical first read. Unresolved intent goes to its acceptance owner;
-recoverable access or invocation faults follow their recovery rule.
-
-Where a job has several required outcomes, the floor covers every outcome and
-every significant consequence not covered by those checks. A strong check on one
-outcome does not cancel weak verification of another.
+- A job with no check goes at level 2. Its run writes the check first (`rimflow shape`) and then does the work, as
+  the Workshop Pipeline does today.
+- A check that cannot run (a missing fixture, a service that is down) reads "could not look". It is a fault of
+  the system and is repaired. It is not a red test and it is not level 5.
+- A builder does not pass by the removal or the weakening of its own check. A change to a deciding check follows
+  the present rule (`maturation.py red-seen`, shown red on a planted fault).
 
 ### 4.3 Reach
 
-Reach describes authorized effects and containment, not a tool's name.
+| Reach | Meaning | Read from the job when absent |
+|---|---|---|
+| clone | The work stays in a job clone until a landing door takes it | `needs offline`, and no pipeline file |
+| main | The work changes a gate, a judge, a limit or other pipeline machinery | a path that `pipeline_files` matches |
+| outside | The work changes a game, an account, a machine or an installed file | `needs bridge`, `deploy` or `game-up` |
 
-| Reach | Meaning |
-|---|---|
-| clone | Effects remain in a disposable job clone or artifact store until the required independent landing gate accepts them |
-| main | The work can change shared inputs, a gate, judge, limit, calibration or control policy |
-| outside | The work can mutate a game, account, machine, installed artifact, message destination or another non-git resource |
+A run that only reads an account or a game has the reach clone.
 
-Read-only account or game inspection does not acquire outside reach merely from
-using the same command family as a mutating operation. Mutating permissions are
-declared and enforced. A job that can change a gate, judge or limit has main reach
-even when the edit begins in a clone.
+### 4.4 The floor table
 
-### 4.4 Initial floor policy
-
-This is an initial policy, not a measured claim about model quality.
+The table is a first guess. The results of section 8 correct it.
 
 | Level | clone | main | outside |
 |---|---|---|---|
-| 1 | rung 1 | rung 1 with an independent reader | rung 2 with an applicable effect gate |
-| 2 | rung 1 | rung 1 with an independent reader | rung 2 with an applicable effect gate |
-| 3 | rung 1 | rung 2 | rung 2 with an applicable effect gate |
-| 4 | rung 2 | rung 2 | rung 3 with an applicable effect gate |
-| 5 | rung 2 | rung 3 | rung 3 with the named acceptance owner and applicable effect gate |
+| 1 or 2 | rung 1 | rung 1 | rung 2 |
+| 3 | rung 1 | rung 2 | rung 2 |
+| 4 | rung 2 | rung 2 | rung 3 |
+| 5 | rung 2 | rung 3 | rung 3 |
 
-A higher rung is not a substitute for a missing permission, independent gate,
-rollback, or reconciliation mechanism. An outside action without the required
-effect gate waits for that gate.
-
-The floor is the maximum of the table's minimum and all applicable safety,
-independence and reservation requirements. A bundle uses the maximum member floor,
-the union of effects and tools, and the intersection of permitted placements.
-
-The control store holds the dated floor policy and its evidence. `effort.py`
-holds the versioned catalog of exact model identities, supported efforts,
-starting efforts, rungs and finite escalation successors. No other file restates
-that catalog.
-
-Rungs at the start (a guess; the results record corrects it; the ruling stays in the fleet ladder file,
-`~/dev/Lodestar/claude/rules/subagents.md`): rung 1 holds Sonnet, the Gemini model that `agy` runs by default and
-the Codex model at its default effort; rung 2 holds Opus and the top Gemini and Codex models at high effort;
-rung 3 holds Fable 5.2. A reserved job whose provider has no model on the rung that its floor names (art, which
-only Codex makes, at rung 3) takes that provider's top model at its top effort; the feasible ladder of section 7
-ends there.
-
-Harness, model provider and quota pool are separate identities. This matters
-where `agy` carries models from several providers.
-
-A blind boundary requires a separate authorized run that did not make the work,
-the required withholding of prior findings, and the role's independence rule.
-Changing provider does not waive those requirements.
+- Rung 1 holds Sonnet, the default Gemini model of `agy` and the Codex model at its default effort. Rung 2 holds
+  Opus and the top Gemini and Codex models at high effort. Rung 3 holds Fable 5.2.
+- `effort.py` holds the one list of models, their efforts and their rungs. The control store holds the floor
+  table with its date. No other file states either.
+- The present doors keep their own refusals: the fresh reader of a code fix, `art install`, the game lock and
+  `./acct`. The floor adds nothing to them and removes nothing.
+- A reserved job (art, which only Codex makes; a job that listens to audio, which only Gemini does) takes the top
+  model of its provider when that provider has no model on the rung of the floor.
+- A bundle takes the highest floor of its members. Jobs with different reservations are not put in one bundle.
+- A blind boundary stays: the judge or reader is a run that did not make the work, on any provider.
 
 ## 5. Job kinds and work routes
 
-Kinds remain learning tags and do not confer provider eligibility.
+A kind is a tag for learning. A kind does not decide a provider.
 
-Building: code fix with a failing test; new code build; mod content build; art
-making.
-Thinking: system design; game design text; system debugging at pipeline level;
-data analysis and interpretation.
-Judging: fresh code read; gate verdict; visual inspection; audio inspection.
-Driving: live game driving.
+- Building: a code fix with a failing test; a new code build; a mod content build; art.
+- Thinking: system design; game design text; system debugging at pipeline level; data analysis and interpretation.
+- Judging: a fresh code read; a gate verdict; a look at a picture; a listen to audio.
+- Driving: a live game.
 
-Unknown kind does not stop a job. It is recorded as unknown.
-
-The first read records Tweak, fast add, ticket or full pipeline from the work's
-actual requirements. The landing doors retain their own refusals. A run finding
-that the work exceeds its route proposes a route change on the same obligation.
-The pipeline accepts that change and the decider rechecks its floor, permissions
-and placement before work crosses the new boundary. No new ticket is required
-merely to change route.
+An unknown kind is recorded as unknown and stops nothing. A run that finds its work is larger than its work
+route (Tweak, fast add, ticket, full pipeline) changes the route on the same job. It files no new ticket for the
+change.
 
 ## 6. The joints
 
-### 6.1 Pipeline to decider: the offer
+Each joint names what passes across it. Each table row is a failure that happened here, with its act. A failure
+that never happened here has no row. `codex_review.md` holds the recipes for those.
 
-An offer carries:
+### 6.1 A pipeline asks for a start
 
-- stable job identity and generation; offer, item, source and dependency revisions;
-- step, priority, ready time, kind and work route;
-- required outcomes and the versioned acceptance contract;
-- verification level with its evidence, reach and permitted effects;
-- files, artifacts, mod and required tools;
-- exclusive resources, machine/game/session pins and independence provenance;
-- any explicit provider order and its authority;
-- proposed bundle members, each with its own complete offer.
+The lane gives the decider the job id, its step, its priority, its level and reach, its needs (offline, bridge,
+game), its mod, its pins (a machine, a game, a session) and its provider order, if it has one.
 
-The decider validates the offer before taking a claim.
-
-| Case | Action |
+| Case | Act |
 |---|---|
-| Filing or dependency state is unpublished | Refuse without a claim; name the publication required |
-| Outcome already holds on the current required revision | Durably hand the evidence to pipeline closure; start no builder |
-| Level-1 pre-check is green but the full outcome does not hold | Reclassify or repair the offer; do not infer completion from one test |
-| Check cannot run | Record COULD_NOT_LOOK and execute its named recovery; retain the obligation |
-| Check contract is missing | Offer one first read and retain the original obligation |
-| Hold, block, pipe-off or claim exists | Keep a visible wait with its current authority and next event |
-| Dependency is terminal but still listed as blocking | Ask the pipeline to resolve that dependency against its current state |
-| Bundle member is unavailable or incompatible | Re-form a valid bundle; retain every excluded member as an individual offer |
-| Provider order is unknown or malformed | Record a configuration fault and the named repair; never substitute a provider |
-| Ordered provider has no open route | Wait for that provider with the route cause and recovery event visible |
+| The outcome check of the job already holds | Close the job. Start no builder |
+| The job has a hold, a block or a `pipe off` | Show the wait with its reason |
+| The job waits on a ticket that is finished | Ask the pipeline to clear that block |
+| The provider order names no known provider | Print the valid names. The filer corrects the order. Never pick another provider |
+| The ordered provider is down | The job waits for that provider. Show the cause |
 
-### 6.2 Decider to launcher: placement and pickup
+### 6.2 The decider chooses and starts
 
-A placement names the attempt key, job generation, exact member set, machine,
-harness, model, effort, all binding pools, clone rule, brief and artifact references,
-acceptance contract, offer/control/account revisions, and the choice and exclusion
-reasons. It carries an authenticated single-use grant.
+1. List the routes that are open for the job: its reservation, its floor, its pins, the load line of the machine
+   and the gate of the account.
+2. Put first the route whose allowance expires soonest (Burn Mode, then the nearest reset). After that, use the
+   configured order. Do not compare the percent left of two different accounts.
+3. A provider with no history on this kind of job is on the list like any other.
+4. Write the claim and one line in the route journal. Then launch.
+5. A job with no open route waits. The decider goes on to the next job.
 
-For offers in pipeline priority order, then ready time and stable identity:
+At the launch, the machine reads again the holds, the outcome check and the account gate. After a restart of the
+decider, a claim with no launch is launched again.
 
-1. Enumerate exact supported machine/harness/model/effort/pool candidates.
-2. Apply reservations, verification dependencies, floor, capabilities, machine
-   brakes, account gates, independence and resource pins.
-3. Rank eligible candidates by measured allowance at risk: Burn Mode and reset
-   first. Use comparable measured usable capacity only where available. Do not
-   compare raw percentages across unrelated pools. Break ties by the configured
-   stable order.
-4. Form only compatible bundles. An unknown provider/kind combination starts with
-   one member. A configured bundle ceiling needs dated evidence; the largest
-   historical success alone does not establish it. Check each member separately.
-5. Atomically claim the members and resources and persist the attempt and pending
-   send. Continue considering other offers when one offer has no eligible route.
-
-At pickup, the authoritative service rechecks readiness, outcome, source,
-dependencies, control, room, login and every account gate. It serializes grant
-consumption against control changes.
-
-A hold ordered before grant consumption prevents the start. A hold ordered after
-consumption follows the explicit live-run stop policy. This ordering is recorded;
-a disconnected worker's stale copy cannot authorize pickup.
-
-The launcher durably records consumption before execution. Repeated delivery of
-the attempt key returns its existing status. Lost acknowledgement causes lookup
-and reconciliation, never a new attempt.
-
-| Case | Action |
+| Case | Act |
 |---|---|
-| Program missing | Prove no start; immediately exclude provider/machine, invalidate its unconsumed grants, re-offer unpinned work, and open one route incident |
-| Credential missing or revoked | Exclude the affected credential/pool route; try another permitted route after no-start proof |
-| Machine brake or account gate closes | No start; release unused admission resources and re-offer |
-| Model/effort name is invalid | Apply a versioned deterministic alias repair if one exists, then revalidate all gates; otherwise block that configuration |
-| Identical form refusal repeats | Do not resend unchanged input; retain a repair obligation |
-| Authority cannot be read | No new start on that machine; try another eligible machine |
-| Start status is uncertain | Retain the claim in execution_unknown and reconcile |
+| The program of the harness is absent | Mark the route down at the first failure. Ring one alarm. Jobs with no provider order go to another route; ordered jobs wait |
+| The sign-in of an account is absent | Mark the routes of that account down |
+| The load line or the account gate is closed | No start. The job goes back to waiting |
+| The model name is unknown | Print the valid names. Skip that route until `effort.py` is corrected |
+| The same refusal comes twice | Do not send the same input a third time. The refusal names its repair |
 
-### 6.3 Launcher to the world: run record and supervision
+### 6.3 The run record and the sign of life
 
-All harnesses use one durable record shape:
+One record shape for the three harnesses, written before the launch: the job id, the unit, the machine, the
+harness, the model, the effort, the account, the clone, the brief, the start time, the session id (when the
+harness gives one), the path of the transcript or the Augur record, the state, and the last sign of life with its
+source.
 
-job identity and generation; attempt and fencing key; placement/grant revisions;
-bundle members; machine; harness and exact model/effort; account pools; unit and
-supervisor identity; clone and brief; start authorization and observed start times;
-provider session ID where available; Augur and transcript references; progress
-reference; state; last observation and its source.
+Each harness has three acts: start, look up by unit, stop.
 
-The record exists before execution. Provider session IDs enrich it; they are not
-its primary identity.
+- The sign of life of a Codex or `agy` run comes from Augur. Where Augur has no record, it comes from the process
+  of the unit.
+- A run that gives no sign is **unknown**. Its claim stays and one alarm rings. Silence alone never kills a run
+  and never starts a second one.
+- A job has no limit on its whole run time. A limit on one command keeps its named danger.
 
-Each adapter implements start-by-key, lookup-by-key, cancellation, terminal/no-start
-proof, receipt replay, and a supervised heartbeat. Where no provider session ID
-exists, the adapter writes and exposes a progress record. A missing fallback writer
-is an adapter fault, not proof of agent silence.
+### 6.4 The end of a run
 
-The liveness policy distinguishes stale telemetry, a live process without observed
-progress, and a confirmed dead process. Recovery thresholds are configured with
-their evidence. Asking for a sign requires a supported delivery and response path.
-No retry follows a stop until its disposition is confirmed or the old attempt is
-effectively fenced.
+One end record: the job id, the unit, the result (a commit, or a clone that holds the work), the reading of the
+outcome check (pass, fail, could not look), the filing refusals with no answer, the usage and the class of the
+cause.
 
-Jobs have no whole-run wall-clock cutoff. Individual command timeouts and external
-spend stops retain their explicit danger, evidence and disposition. A timeout that
-cuts healthy work is repaired before the identical launch is retried. Publish lints
-supplement runtime configuration checks.
-
-Unknown run usage remains UNMEASURED. It does not erase measured pool usage.
-The account plan owns live-run spend stops and account transitions.
-
-### 6.4 Run to decider: results, landing and handoff
-
-A result carries job identity/generation, attempt/fencing key, receipt ID, sender,
-base and result revisions, artifact reference and digest, check-contract revision,
-verdict and evidence, unanswered filing refusals, progress, usage and cause class.
-
-Receipt application is idempotent. The end step verifies provenance, permitted
-paths and the current acceptance contract. It runs checks independently of the
-maker's assertion. COULD_NOT_LOOK is not FAIL. An unanswered required filing refusal
-prevents a successful handoff.
-
-| Reading/state | Action |
+| Case | Act |
 |---|---|
-| Current authorized result landed; full outcome holds | Durably transfer to pipeline closure and record its acceptance |
-| Work complete in clone | Enter result_held and create a durable lander obligation; retain ownership until accepted transfer |
-| Work check fails at completed handoff | Record a work failure and apply section 7 |
-| Required reader or human verdict is pending | Retain an acceptance wait with its owner and next event |
-| Filing handoff refused | Repair the named form/contract fault, or escalate a completed work failure; distinguish the two |
-| Filing handoff accepted | Atomically record the successor identity and durable offer before releasing the parent |
-| Confirmed system failure or no start | Preserve actual spend; create a retry only after disposition proof and the cause's recovery rule |
-| End record missing | Reconcile supervisor, exit status and artifacts; uncertain execution remains execution_unknown |
-| Old-attempt result | Retain as history/artifact; it has no current landing or external-mutation authority |
-| Main moved | Recheck current need and contract, then offer the required rebase/repair through the decider |
+| The work landed and the check holds | Close the job |
+| The work is in a clone | Put it on the list that the lander reads. The claim stays until it lands |
+| The check fails | Section 7 |
+| The run set the work down (`LEFT OPEN`) | The job goes back to waiting with its note, its owner and its next step |
+| The system killed the run | Void it. The spend stays counted. Start again after the repair of the cause |
+| No end record | The run is unknown |
+| Main moved | `./publish` rebases, as today |
 
-Landing atomically verifies current attempt authority and current obligation before
-accepting the result. Concurrent main movement uses the normal compare-and-update
-landing rule and reruns required checks. A stale artifact may be adopted only by an
-explicit current-attempt transfer with fresh validation.
+### 6.5 The accounts
 
-A wrong check is a check-contract fault. Its repair may occur in the same sitting,
-but independently validated contract revision is required before it can prove
-success. It is not evidence for model escalation.
+The decider reads the account plan: what is left, the line, the reset, the age of the reading, Burn Mode and the
+live sign-in. Two machines on one account are one total.
 
-### 6.5 Accounts to decider
+- A stale reading asks for a new one, also when no job is ready.
+- At the line, no new start. The account plan handles the live runs.
+- Work that waits for a change of a line or of a sign-in goes on the demand line. The Conductor decides.
 
-Each account fact names pool identity, all binding windows, effective line and plan
-revision, reset/window identity, sample source/time, freshness status, live login,
-Burn Mode and pending/running exposure. One shared pool has one admission total.
+### 6.6 The control store
 
-Stale, missing and pre-reset readings request the existing refresh independently
-of ready work. A failed refresh remains a visible recovery obligation. Unknown
-room does not authorize automated admission except under an explicit existing
-permission recorded with the placement.
+The decider reads the holds, the stops, the reservations, the floor table and the route-down marks. A
+reservation names its job, its provider, its evidence and its date. A refusal prints the reservation.
 
-Pending reservations are counted once and are not double-counted against usage
-already included in a meter. Where estimates are unvalidated, use the existing
-concurrency/admission safeguards and show exposure as UNMEASURED.
+### 6.7 Alarms and the Conductor
 
-Crossing a line closes new admissions. The account plan owns checkpoint, stop,
-drain and login actions for live runs. A later plan revision does not silently
-cancel a previously requested stop disposition. Replacements and continuations
-re-enter current admission gates.
-
-Waiting work that requires changing a login or line produces the demand handoff.
-The decider does not make that policy change.
-
-### 6.6 Control store to decider
-
-Control facts include holds, pauses, stops, dependencies, reservations, floor and
-model catalogs, bundle ceilings, route incidents and their revisions.
-
-The authoritative pickup ordering in 6.2 decides whether a start preceded a control
-change. Remote copies are advisory until that ordering is confirmed.
-
-Reservations name authority, evidence, effective scope, date and enforcing guard.
-Runtime refusal includes the reservation ID. An undocumented provider refusal
-creates a guard defect and a repair obligation. A static lint checks declared
-policy guards; it is not the runtime enforcement mechanism and does not forbid
-provider branches inside harness adapters.
-
-### 6.7 Recovery, alarms and the Conductor
-
-Every nonterminal obligation has an owner and next action. A recovery action runs
-only under its named authority and only when its input or evidence changes.
-
-Route incidents have stable IDs, occurrence counts, last evidence and recovery
-state. Deterministic capability failures close the route immediately. Transient
-faults use cause-specific retry/backoff policy. A successful readiness probe opens
-admission; it does not pretend that unresolved old attempts have ended.
-
-Unresolved execution, stalled handoffs and failed recovery actions receive visible
-incidents before the daily review. Their alarm thresholds and recipients are
-configured and evidenced; they are not whole-run kill limits.
-
-The Conductor receives only decisions requiring judgement or authority:
-account-plan changes, review decisions, genuinely exhausted feasible ladders,
-unresolved acceptance intent, and recovery cases without a known authorized act.
-
-Each handoff uses `handoff_record.py` with a durable ID, recipient, acknowledgement,
-outcome at risk, evidence, smallest act and closure condition. A known refresh,
-reconciliation, rebase or configuration repair is owned by its recovery path.
+- A route that is down rings one alarm for the route, not one for each job.
+- An unknown run rings one alarm.
+- One daily count reads the jobs with no owner and the jobs with two owners (built on `no_home.py`). It changes
+  nothing.
+- The Conductor gets only these: a change of the account plan, a review decision, a job that tried every step of
+  section 7, and a failure with no known act.
 
 ## 7. Effort and escalation
 
-The catalog gives each eligible configuration a starting effort and finite ordered
-successors. The decider computes the feasible ladder after reservations,
-independence and calibration requirements.
+Each model starts at the effort that `effort.py` names.
 
-A work escalation is triggered by a completed failed handoff:
-- an independently observed failed outcome check;
-- a substantive filing refusal after required form repairs;
-- a confirmed repeated unsuccessful repair or oscillation;
-- an accepted significant reader finding that remains after the normal repair
-  opportunity.
+A job climbs one step when a run ended and one of these is true: the outcome check failed; a filing refusal
+about the work itself has no answer; a significant finding of a reader is still there after its repair.
 
-Expected red tests during construction, repeated diagnostic observations and
-duplicate receipts are not new triggers.
+These are not reasons to climb: a red test during the work, a fault of the system, a wrong check.
 
-The cursor and consumed trigger IDs are durable. A configuration already exhausted
-for this obligation is not revisited merely because a new session was created.
+The steps, in order:
 
-The preferred successor order is:
-1. higher supported effort on the same model;
-2. an untried eligible provider/model at the same rung, fresh;
-3. an eligible higher-rung configuration, fresh.
+1. A higher effort on the same model.
+2. Another provider on the same rung, as a fresh run.
+3. A model on the next rung, as a fresh run.
 
-Resume is permitted only while session, host, account and independence rules hold.
-Each new start receives an attempt key and passes the decider.
+The job keeps the list of the routes that it tried. No route is tried twice. When no step is left, the Conductor
+gets one handoff with the list. A blind judge does not climb: a refusal by the judge is about the maker's work.
 
-A temporarily closed gate produces a wait with its next event. An unsupported or
-reservation-incompatible successor is skipped. If the feasible ladder is exhausted,
-send one handoff with all attempted configurations and evidence. Do not wait forever
-for an impossible rung.
+## 8. Records and the daily review
 
-A blind judge does not change its verdict configuration through this ladder.
-An invalid judge execution is retried or replaced only by an applicable calibrated
-configuration. A valid rejecting verdict concerns the maker's obligation. Missing
-calibration creates a calibration dependency.
+Each start writes one line in the route journal: the job, its kind, level and reach, the route and why it was
+chosen, the start and the end, the outcome, the cause, the usage (UNMEASURED when unknown) and its step of
+section 7. A job that three providers tried has three lines.
 
-System and check-contract faults do not raise model effort. They follow their
-cause-specific repair and changed-evidence rules. Repeated system retries remain
-visible and cannot become an unlimited invisible loop.
+The daily card of the Conductor shows counts by kind, level and provider: started, landed at the first start,
+landed after a climb, failed, killed by the system, still waiting, and routes that were down.
 
-Escalation may remain exempt from the pipeline's counted stage trials, but every
-attempt and cost is recorded. The finite escalation cursor is a separate limit.
-
-## 8. Assignment records, results and daily review
-
-The decider writes append-only assignment and lifecycle events, not only terminal
-job rows. A materialized job summary joins them.
-
-Each assignment records:
-- job/generation, attempt, members and all offer/source/check/reference revisions;
-- kind, level, reach, work route, component and pre-assignment size characteristics;
-- floor, starting rung, independence and verification dependencies;
-- eligible configurations, exclusions and selection reason;
-- policy/catalog revisions and assignment probability where defined;
-- predictor output, version and uncertainty if the advisory predictor supplied one.
-
-Each attempt records exact harness/model/effort, machine and pools; start/end
-evidence; outcome and cause; trigger/cursor; measured cost; usage source and unit;
-and time waiting for execution, landing or acceptance.
-
-Intermediate failed providers retain their own outcomes and costs. Pending,
-execution-unknown and acceptance-pending jobs remain visible. Unknown usage is
-not zero. Weighted tokens are reported only with a valid price/unit mapping.
-
-After landing, append reader findings and later attributed defects. A same-line
-edit within 14 days is a follow-up signal, not automatically a failure label.
-Record observation windows and incomplete follow-up.
-
-The daily Conductor card reports:
-- cohort counts by kind, level, reach and initial placement context;
-- per-attempt and per-job outcomes, with initial and rescue providers separated;
-- pending/censored jobs, work failures, system failures, landing waits and costs;
-- route incidents, aged reservations and repeated causes;
-- comparable-assignment coverage and known selection bias.
-
-Cells under 20 completed observations show counts and no rate. Twenty observations
-do not establish comparability. Where assignments differ or have no overlap,
-provider superiority is unknown. The card may describe conditional observations;
-it does not turn them into a causal ranking.
-
-Paired trials remain deferred to the expiring-allowance list. Their assignment and
-pair identity will use the same records when authorized.
-
-A Conductor decision to reserve work, change a rung or change a bundle ceiling
-records the evidence, scope and date in the control store. Changes to the fleet
-ladder file quote those observations and their limits.
+- A cell with fewer than 20 ended jobs shows counts and no rate.
+- Where two providers got different work, the card says that the better provider is unknown.
+- A Conductor decision (a reservation, a rung, a size of bundle) goes in the control store with its evidence and
+  date. A change of the fleet ladder file quotes that evidence.
+- Paired trials stay on the list of section 10.
 
 ## 9. The demand line
 
-Each applied pass publishes all retained waits, not only the first failed gate:
-job identity, owner, age, blocked candidates, current evidence, next event/action,
-and any exclusive provider order or reservation. The first decisive gate may be
-the display summary; it is not the complete recovery state.
-
-Account demand reports allowance at risk by pool and window with its measurement
-basis. Unknown values stay unknown. The account plan reads the demand line and
-changes nothing automatically. A policy change remains the Conductor's act.
-
-A job reopening after a meter, control, dependency or route event is reconsidered
-without requiring a new filing. Missing expected events are owned recovery
-incidents.
+Each pass of the decider prints the waiting jobs: the reason, the age and the event that ends the wait. The pass
+also prints, for each account, the allowance that expires unused at the present rate. The account plan reads the
+demand line and changes nothing by itself.
 
 ## 10. Useful work for allowance that is about to expire
 
@@ -689,6 +458,8 @@ programs, sign-in, adapters, transport and return paths. Neither establishes
 comparative provider quality.
 
 ## 15. Build slices
+
+This list is of version 0.2.0. Do not file a slice from it (see the note at the top of the page).
 
 Each slice is a separate job with an acceptance test observed failing before the
 implementation. A fixture test must assert a wrong effect is prevented or a required

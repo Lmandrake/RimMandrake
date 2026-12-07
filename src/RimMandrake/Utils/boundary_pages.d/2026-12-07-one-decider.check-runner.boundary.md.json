@@ -1,4 +1,0 @@
-{
-  "page": "design/specs/2026-12-07-one-decider/check-runner/boundary.md",
-  "tests": "src/RimMandrake/rimflow/selftest_decider_check_runner.py"
-}

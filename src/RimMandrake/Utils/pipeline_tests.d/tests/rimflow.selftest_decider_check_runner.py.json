@@ -1,9 +1,0 @@
-{
-  "test": "src/RimMandrake/rimflow/selftest_decider_check_runner.py",
-  "seconds": 5,
-  "inputs": [
-    "src/RimMandrake/rimflow/decider_check_runner.py",
-    "design/specs/2026-12-07-one-decider/check-runner/boundary.md"
-  ],
-  "_why": "one-decider slice 5 acceptance-check runner and evidence classes (RIMMANDRAKE_BUILD_DECIDER_CHECK_RUNNER_EVIDENCE_CLASSES)"
-}
