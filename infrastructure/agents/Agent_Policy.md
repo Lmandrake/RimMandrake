@@ -88,7 +88,7 @@
 
 - **The `maxTurns` of a definition is a hang guard, never a size for the work.** A subagent that loops has no spend watchdog, and `autoCompactWindow` holds the cost of each turn. `rm-builder` reads 2500. Raise the `maxTurns` of another definition only after its limit ends real work (`CLAUDE.md` §No limit without the danger it guards).
 - **Unattended runs: the spawn hook holds the limit** (`.claude/hooks/block_agent_over_slots.py`). The numbers are in `src/RimMandrake/Utils/slot_rules.json`.
-- **The Conductor window has no helper limit only for work started within 20 min of the user's last typed message.** After that, the limit is two helpers. A helper that runs over an hour raises an alarm. Detached runs are not counted (`src/RimMandrake/rimflow/roles/conductor.md` §Session mode).
+- **The Conductor window's helper limit and the alarm on a long helper are settings of the control store** (`slot_allocator.conductor_window.*`, `role_schedule.long_helper.*`; `./pipe settings`). Detached runs are not counted (`src/RimMandrake/rimflow/roles/conductor.md` §Session mode).
 - To measure helper use, run `python3 src/RimMandrake/Utils/token_census.py --since <UTC>`.
 - **Worktrees are OFF:** never pass `isolation: "worktree"`.
 - A writing helper edits in the window's own clone. The window commits the helper's paths with `./publish`.

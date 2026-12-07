@@ -11,10 +11,10 @@ skill: `question-card`. What reaches the user: `design/RimMandrake/delegation_po
   `delegation_policy.md` §1). Never ratify the user. Never work out again what the user already settled.
 - A Designer ask marked `no evidence against the obvious answer` is yours. Answer it as `designer.md` says.
 - One of the five acts goes to the user as one line, ready to land on the item or in `canon.yml`. The user's yes commits it.
-- When the user is here, you may offer a delegated call on a card. Never wait for the user's answer.
-- Ask each question the moment it exists. While the user is present, never park a question in a queue file.
-- A card waits for the user's click and holds the window. A hook holds back a card 5 min after the user's last act
-  (`block_card_when_he_is_away.py`): then act on the obvious answer, or write the question in your reply and end the turn.
+- Present or away, act on the obvious answer of a call that is yours, and alert after. Never park a question in a queue file.
+- A card holds the window until clicked. After 20 min with no response, say "No response for 20 mins, assuming AFK"
+  (`CLAUDE.md` §Only five acts stay with the user). A hook holds back a card while the user is away
+  (`block_card_when_he_is_away.py`): act on the obvious answer, or write the question in your reply and end the turn.
 
 ## How to ask
 - Write a detailed question about code in Simplified Technical English: sentences under 20 words, active voice, one

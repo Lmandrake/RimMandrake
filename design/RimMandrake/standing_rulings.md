@@ -35,7 +35,7 @@ else.
 - A Conductor instruction still carries the user's authority to them (§The Conductor speaks with the owner's authority). So a
   helper acts on what the Conductor decided, never on its own decision.
 - The acts open to the Conductor include the acts that the census recommended to keep for the user:
-  - the user's OWNER bridge hold inside 45 minutes;
+  - the user's OWNER bridge hold inside 20 minutes;
   - the account order and the leave line of the shared account;
   - deleting or overwriting work that is not ours.
 - **Recorded as the Conductor's act, never as the user's words:** `--per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS
@@ -49,7 +49,7 @@ else.
   `lost: <…>`. The second is how to undo the act, as `undo: <…>`.
   - Each of the two has at least three words. The gate refuses an empty or one-word why.
   - The four acts:
-    - cutting the user's OWNER bridge hold inside 45 minutes;
+    - cutting the user's OWNER bridge hold inside 20 minutes;
     - changing the account order or the leave line of the shared account;
     - deleting or overwriting work that is not ours;
     - loosening or removing a bar.
@@ -344,7 +344,7 @@ ablate expansions out of our list at this time."*
 Ledger: SEA_DIVE_MAPS_BUILD_1
 ## Art runs on its own schedule
 
-- Art is its own class of work. The game work pause, the one-mod-at-a-time order and a hold on a mod allow its art
+- Art is its own class of work. The game work pause, which mods advance, and a hold on a mod allow its art
   pipeline runs, art judging and installation through `art install`. A held mod's art install can change the def lines
   that name or size the new texture.
 - Nothing else moves on a held mod. Builds, tests, live runs and stage advances stay held.
@@ -420,8 +420,8 @@ it."*
 - The GB line is a disk floor, not a pool size.
   - `scratch_clone.py` refuses a new clone when the free space is under the disk floor.
   - Here the free space is the free space on `/`, less the largest clone in the pool.
-  - The disk floor is `ops.disk_brake_free_gb` in `src/RimMandrake/Utils/slot_rules.json`.
-  - That value is the `DISK_LOW` line: one worst day of scratch growth. The number lives in that file only.
+  - The disk floor is `slot_allocator.ops.disk_brake_free_gb` in the control store (`./pipe settings`).
+  - That value is the `DISK_LOW` line: one worst day of scratch growth. The number lives in the control store only.
   - No fixed pool size in GB applies. A fixed size had refused a launch at 83.55 GB with 433 GB free on `/`.
   - Danger, evidence and promises: `design/specs/2026-11-22-clone-pool-disk-floor/boundary.md`.
 - `scratch_clone.py` reuses an idle pushed clone first.
@@ -929,10 +929,10 @@ creatures, or gear on a pawn.
 - **One map, all options**. Lay the options out on a grid with enough
   pitch that nothing overlaps. Write an item file that gives the **grid key**: which
   option is at which cell.
-- **Saves stay until the user says delete** while the user may still judge them. The next review does not
+- **Saves stay until their look is done.** The next review does not
   overwrite them. A save that nothing reads any more is a leftover. Archive it, delete it, and list it in the user's
   digest (`delegation_policy.md` §5).
-- 🔴 **Back up the Saves folder's keepers first and stat it afterwards.**
+- 🔴 **Stat the Saves folder after a save.**
   `rimworld/save_game` has silently written the CURRENT slot instead of `saveName`.
   Confirm that a NEW file appeared and that no existing file changed size. Never trust the
   path that the call hands back.
@@ -982,7 +982,7 @@ The rule has three parts:
   folder there, the canon row of the sheet says "no canon in the library". The row is never left out.
 - **Before the user sees a sheet, a judge agent that did not make the art checks each offered picture. The judge
   agent compares the picture with canon and with the creature's kept pictures, and removes each picture that fails.**
-  A picture that the judge agent would call bad is never offered to the user. The judge agent's comparison is the look of
+  A picture that the judge agent would call bad is never offered to the user, except a picture still REDO after three rounds or split by two UNSUREs, which reaches the user flagged (`delegation_policy.md` §6). The judge agent's comparison is the look of
   §Nothing reaches the owner unread, made against canon.
 - **A redraw of a creature takes its design from canon and from the creature's kept pictures. A redraw does not invent
   a new design.** Give the generator the canon pictures and the kept pictures as references. Where canon varies, take
@@ -1069,8 +1069,7 @@ Ledger: RIMMANDRAKE_ENACT_FOUR_CARD_ANSWERS_ON_HIS_TWO_WAY_RULINGS, RIMMANDRAKE_
   ArchSmall.
 - The canonical world saves (`infrastructure/state/CANONICAL_SAVE.md`) are the only protected saves. The reason is that
   to paint the world again is slow. A test may remove things on any other save.
-- Each other save is disposable. A save that waits for the user's review stays until the user rules
-  (§Options he must LOOK at ship as a savegame). That rule keeps the look, not a save of the user's.
+- Each other save is disposable.
 - A broken game is stopped at once, on any game, also while the user's hold stands. The stop is reported.
 - The user's OWNER hold and `./pipe off game:ArchBig` guard a look at staged work. Both still bind. The game is never put in
   fullscreen or in focus, and the user controls the clock in a sitting.
@@ -1203,7 +1202,7 @@ it to get something done! IT's an unused resource otherwise... the worst case."*
 - Measured 2026-11-20: neither `cli.py bridge take --idle-ok` nor `./game --idle-ok` reads a role key. A BENCH take
   under the role units of a driver, a blind judge and a coverage judge succeeded.
 
-**The user's OWNER hold is takeable 45 minutes after the user's last interaction**, or when the user deliberately
+**The user's OWNER hold is takeable 20 minutes after the user's last interaction**, or when the user deliberately
 releases it.
 
 - An interaction is one of the user's deliberate acts only:
@@ -1213,7 +1212,7 @@ releases it.
   - a question card that the user answers in a seat window;
   - the hold's own events.
 - The user's keyboard, mouse and presence are never an interaction.
-- Until the 45 minutes end, every take refuses, `--force` included. The refusal names the user's last interaction. An
+- Until the 20 minutes end, every take refuses, `--force` included. The refusal names the user's last interaction. An
   unmeasured signal also refuses.
 - The one exception is the Conductor's mindful cut (§Only five acts stay his). The command, from the
   Conductor window: `rimflow bridge take|release --per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS --why
@@ -1293,7 +1292,9 @@ Crystallize pass of 2026 week 47) adopted the rule below as its one change (dele
 - **Each limit names two things where it is set.**
   The place is the comment beside the number, the component's boundary page under LIMITS, or the brief. The two things:
   - the **danger** that the limit guards: what goes wrong without the limit;
-  - the **evidence** that the danger happens: an incident, measurement, record or lesson, with its date or path.
+  - the **evidence** that the danger happens: an incident, measurement, record or lesson, with its date or path, or a
+    concrete case in normal use. One occurrence is enough to keep a limit; a new limit needs evidence that it makes
+    things better on average.
 - **A limit that cannot name both is removed, not tuned.** A bigger number is not a fix.
 - The danger can be real while nothing measured supports the LEVEL. Then the level is the defect, and the launcher
   picks the bound for the job that it launches. Example: the default spend cap of $15 of `detached_helper.py`, removed
@@ -1310,10 +1311,10 @@ Crystallize pass of 2026 week 47) adopted the rule below as its one change (dele
   (`src/RimMandrake/rimflow/roles/conductor_cards/brief.md`).
 
 **What this does not lift.** The user's own rulings already name their danger by the user's word. Those rulings change only by the user's
-act, or by the Conductor's mindful act in their own sections. The rulings are:
+act, or by the Conductor's act with evidence (§Only five acts stay his). The rulings are:
 - the user's holds:
-  - the six biome mods held on 2026-11-16;
-  - the user's OWNER bridge hold's 45 minutes;
+  - the user's mod holds;
+  - the user's OWNER bridge hold's 20 minutes;
   - the user's stops, each until the user lifts it (the stop of pipeline reviews on 2026-11-18 ended by the user's card:
     §A boundary page before pipeline code);
 - the hard per-run spend stop that the user ordered (*"Don't let any burn go to 90M this time ok?"*, §No launched
@@ -1391,8 +1392,7 @@ we're biased towards building our own solutions rather than building off of exis
 open source projects, etc. We should more aggressively leverage existing work that's already proven whenever
 possible."*
 
-- Work one issue at a time to a look (a look at the fix in the game). Work against the version's promise, not against
-  frozen thresholds.
+- Work against the version's promise, not against frozen thresholds.
 - Before you build a mechanism, look for a vanilla, DLC or proven open-source mechanism to stand on.
 - §The judge refuses flaws, not polish is the pipeline's form of the first half of this ruling.
 
@@ -1483,12 +1483,12 @@ is rigorous checking is self denial."*
   app's next start raises the Windows consent dialog.
 
 Ledger: RIMMANDRAKE_MOVE_ALL_CODEX_WORK_TO_WSL_ONE_DISPATCH_DOOR_ONE_LOGIN
-## Codex leave line: 25% of the week is his
+## Codex leave line
 
-- Our work stops sending new Codex jobs when 25% of the Codex week is left. The 25% is for the user's own use.
+- Our work stops sending new Codex jobs at Codex's leave line in the account plan (`./acct plan`; the door asks `./acct
+  can-use codex`). The share above the line is for the user's own use.
 - Before a Codex reset, the allowance that would be lost at the reset is used in full. The user gave this order for the reset
   of 2026-11-24.
-- The line stands until the user gives another figure. Every brief that sends work to Codex states it.
 
 ### On the day of an account's reset, that account drains
 
@@ -1530,13 +1530,15 @@ game-side code.
   3. **The live plan.** One page for each mod version, `design/concepts/<Mod>/version/live_plan.md`, is landed. It
      holds a matrix of the locked bars against the scenarios, the smallest set of scenarios that decides every locked
      bar, and, for each scenario, the readings that mean PASS and the readings that mean FAIL, written before the run.
-  4. **The live pass.** One run of every scenario of the plan, with no change to the mod inside the pass.
+  4. **The live pass.** One run of every scenario of the plan, as one batch. A judge beside the game may fix the mod
+     inside the pass, in the same game (§A fresh judge beside the live game).
 - A scenario is dense. It stages one place where many bars act at the same time, and it decides each of those bars.
   Scenarios may overlap. A scenario whose bars other scenarios all decide is not in the plan, because the plan is the
   smallest set. The Designer and the Stage 3 builder do not write one live scene for each bar.
-- During a pass, each non-pass is classed (mod wrong, check wrong, scene wrong) and recorded. The mod is not changed
-  inside the pass. The duty to fix in the sitting (§Touching code has a cost) stays with the run that finds the fault:
-  the fixes come after the pass, as one batch, in the same run. After the pass, all the repairs are made offline, as one batch. The next pass runs only the
+- During a pass, each non-pass is classed (mod wrong, check wrong, scene wrong) and recorded. A judge beside the game
+  may fix the mod in the same game, test first (§A fresh judge beside the live game). The duty to fix in the sitting
+  (§Touching code has a cost) stays with the run that finds the fault: the fixes that the pass did not make come after
+  the pass, as one batch, in the same run, offline. The next pass runs only the
   scenarios whose inputs the repairs changed (§After a change, only the checks that the change touches run again).
 - The run that builds an item still writes its offline test and its live scenario (the ruling of 2026-11-13 above).
   It does not run the live scenario beside its change.
@@ -2036,10 +2038,10 @@ The user's card answers and later rulings:
     `design/concepts/PyrelandsMechanics`. The Tribes mod gets its own Design Version 0.1.0.
   - The Tribes mod sleeps until faction work starts (next bullet). Until then, the Tribes mod stays out of test mod
     lists. The design is kept as written.
-- **No faction work starts until the user's word; the Deep Desert Tribes mod sleeps until then** (item
+- **No faction work starts until the user's word or the Conductor's act; the Deep Desert Tribes mod sleeps until then** (item
   `RIMMANDRAKE_CARRY_HIS_WORD_TRIBES_SLEEP_UNTIL_FACTION_WORK`, the user's answer on the "Tribes mod" question of the
   Pyrelands 0.2.0 scope card).
-  - No faction work starts until the user says that faction work starts. No date lifts this; only the user's word does.
+  - No faction work starts until the user, or the Conductor with evidence, says that faction work starts. No date lifts this.
   - The Deep Desert Tribes mod (`PyrelandsMechanics`) is held by the user: `mod_owner_hold.py` holds it with the user's words of
     that day (§Owner hold). The hold of 2026-11-26 is a different and longer stop than the `pipe off` of 2026-11-18
     (act ct_000028, "pipeline repairs first"). When the pipeline is repaired, `pipe on PyrelandsMechanics` does not
@@ -2057,7 +2059,7 @@ The user's card answers and later rulings:
     goodwill rules, its rites, its visitors, its place in the campaign. Three kinds of work are not faction work: the
     deletion of a dead faction def or tombstone; a fix of a failure that happened in a mod that advances today; a
     design text. When a ticket cannot be classed, it is not parked; the Conductor classes it.
-- **The user reviews the scope of a mod's next Design Version before it opens** (item
+- **The scope of a mod's next Design Version is reviewed before it opens** (item
   `RIMMANDRAKE_OPEN_PYRELANDS_NEXT_VERSION_HE_ASKED_FASTER_FIRE`). The user said it of Pyrelands 0.2.0. The Conductor reads it as every mod, and told the user so (item
   `RIMMANDRAKE_CARRY_HIS_WORD_NEXT_VERSION_SCOPE_IS_HIS_REVIEW`).
   - The failure that it answers: on 2026-11-26 a Designer run started to open Pyrelands 0.2.0 and drafted its bars
@@ -2066,8 +2068,9 @@ The user's card answers and later rulings:
   - The Designer writes a scope proposal page, `design/concepts/<Mod>/version/next_version/scope_proposal_<version>.md`.
     The page opens nothing and locks nothing. Each block says what the player would see, the size, and a
     recommendation.
-  - The Conductor reads the page and brings it to the user.
-  - The version opens, and its bars lock, only on the user's answer. Record the user's answer with `--owner-said` or `--by-card`.
+  - The Conductor reads the page and decides on its evidence, then alerts the user.
+  - The version opens, and its bars lock, on the Conductor's act or the user's answer. Record it with `--per-ruling
+    RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS`, `--owner-said` or `--by-card`.
     Then write `"scope_answer": "OWNER:<tsn>"` (that event) into the mod's `version/VERSION.json`.
   - `maturation.py next-version` refuses a next version (a MAJOR.MINOR.PATCH above the record's) when `scope_answer`
     does not name an OWNER event that carries the user's words (`ownerSaid` or `byCard`), or an OWNER event that
@@ -2075,8 +2078,6 @@ The user's card answers and later rulings:
     `--per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS`, its why tagged `delegated: conductor act:`). The
     refusal names the page, the missing answer and who brings it (the Conductor). Test:
     `selftest_maturation_record.py` `t_next_version_waits_for_his_scope_answer`.
-  - The review is the user's hold by the user's own word on the opening of a next Design Version. The review is not a sixth act: the
-    five acts stay five (§Only five acts stay his).
   - Two things do not change. The pipeline still locks a new mod at 0.1.0 without asking the user (next bullet). The
     Conductor still decides at filing whether a change goes to the current version, the next version or the Polish
     list ("The Conductor decides both", above). That call files a change; it opens no version.
@@ -2118,8 +2119,7 @@ The rule, for every agent:
   act because of such a limit. Take the action, or ask the user first with the old decision's date and text.
 - In any "it cannot be done" claim, tag such a limit "old decision (date)". Challenge the old decision before you
   challenge our own newer rules.
-- The rule does not change the user's rulings made for the pipeline or after it. Examples: the user's 2026-11-16 hold on six biome
-  mods, no flyer flight test, the machine-safety brakes.
+- The rule does not change the user's rulings made for the pipeline or after it. Examples: the user's mod holds, no flyer flight test, the machine-safety brakes.
 - A limit that the user confirms again becomes a new decision with that day's date.
 
 Ledger: RIMMANDRAKE_DROP_STEVEDESKTOP_PIPELINE_ONLY_LIMIT
@@ -2286,13 +2286,13 @@ Item `RIMMANDRAKE_STOP_GATES_DEMANDING_OWNER_WORDS_HE_ALREADY_SPOKE`. Census of 
   hook or tool refuses the act for a missing quote, card text or card answer. None refuses the act for lack of a
   provenance flag of a particular kind.
   The act goes through and is recorded. A missing piece of provenance becomes a recorded note or a self-repair.
-- `--owner-said` records the user's words as the user typed them. A quote that ends in "?" is recorded; a bare "yes" is recorded
+- `--owner-said` records the user's words; you may fix typos and join the user's own sentences. A quote that ends in "?" is recorded; a bare "yes" is recorded
   (add `--why` to name what the user agreed to).
 - What each gate now does instead of refusing, with its test: that page (`selftest_owner_words_not_refused.py`). The
   gates themselves: that census.
 - **What stays:**
   - the user's five acts (§Only five acts stay his);
-  - the user's OWNER bridge hold and its 45 minutes after the user's last deliberate interaction;
+  - the user's OWNER bridge hold and its 20 minutes after the user's last deliberate interaction;
   - the user's mod holds for helpers;
   - `./pipe` stops.
 - No helper, tick or other seat gains the user's authority or the Conductor's. Nobody writes
@@ -2465,10 +2465,7 @@ The rule, for every agent and program that can move a mod:
   - The list says for each component whether someone looked at it. "Could not look" is never counted as clean: a
     component not looked at keeps the list from reading READY.
 - **"Fixed" is measured by that list: it reads READY for that mod** (no BLOCKS row open, no component unlooked). Then
-  the mod runs under the usual rules: the user's holds, the user's newest word on how many mods run at once, the stage ceiling.
-- The user's one-mod-at-a-time words of 2026-11-17 and 2026-11-19 are replaced: two mods (2026-11-20), then three, while the
-  pipeline shows no sign of breaking (2026-11-20 4:12 PM PST, item `RIMMANDRAKE_BURN_STEVEN_FULLY_NEXT_NOT_LUKAS`; three
-  again on 2026-11-23).
+  the mod runs under the usual rules: the user's holds, which mods advance (the control store, `./pipe settings`), the stage ceiling.
 - No agent asks the user whether to run a mod before its list reads READY. The answer is already the user's, and it is no.
 - These continue: pipeline repair (the BLOCKS tickets first, each under §The pipeline fixes its own defects), design
   text, investigations, read-only checks and readiness lists. The tick keeps running.
@@ -2509,8 +2506,9 @@ Ledger: RIMMANDRAKE_ENACT_NO_MOD_RUNS_ON_BROKEN_PIPELINE_RULING, RIMMANDRAKE_PRO
   pipeline starts nothing on it.
 - A step that needs a hand while we learn is allowed. The moment we know how the pipeline can do the step, we build
   that. Until then the content moves on both lines at the same time.
-- A rule, guard or process changes only on evidence that the change makes things better on average. One mistake is not
-  that evidence, on either line. Do not add a guard because of one mistake.
+- A rule, guard or process is added or changed only on evidence that the change makes things better on average. One
+  mistake is not that evidence, on either line. Do not add a guard because of one mistake. Keeping an existing guard
+  needs only one occurrence of its danger, or a concrete case in normal use (§No limit without the danger it guards).
 - Each direct fix says in its commit what the pipeline did not find. A program counts them for each mod.
 - The user's five acts, the user's holds and the account lines bind the direct line as before. So do the machine-safety brakes:
   the load line of a machine, the disk floor and the spend stop of a run. A helper
@@ -2616,8 +2614,9 @@ there. `design/V2_DREAMS.md` took any idea, but no page showed it.
 - **The page shows it.** MATURATION_NOW shows, at its intake, the count of concepts that wait and each plain name. A
   store that the page cannot read shows `UNMEASURED` with its cause, never 0.
 - **The weekly card.** The daily tick of `rm-crystallize.timer` writes `PRE-DESIGN CONCEPTS: card due` and the due
-  concepts to the Conductor log once per ISO week. The Conductor reads each due concept and offers the user one question card:
-  one option per concept to flesh out with the Conductor, and one option that lets them all sleep. After the user's answer, the
+  concepts to the Conductor log once per ISO week. The Conductor reads each due concept and, only while the user is present,
+  offers the user one question card: one option per concept to flesh out with the Conductor, and one option that lets them
+  all sleep. The card never waits; with no answer, the concepts sleep. After the user's answer, the
   Conductor runs `pre_design_concepts.py offered` for each concept on the card (`src/RimMandrake/rimflow/roles/conductor_cards/design_talk.md`).
 - **A ticket that only holds such an idea ends** when the store takes it (`rimflow close <ID> --no-code`, naming the
   concept's file). A second run scans the old tickets for such ideas
@@ -2852,13 +2851,9 @@ repair drew new claims [measured, `design/specs/2026-11-18-review-growth-cycle/0
   commit. A review finding on pipeline machinery quotes a page entry, or it sits on a later list.
 
 Ledger: RIMMANDRAKE_DESIGN_REVIEW_TREADMILL_FIX_COUNT_WAS_FLAT, RIMMANDRAKE_FIX_OPEN_CODEX_FINDINGS_ONE_AGENT_KEEPS_CONTEXT, RIMMANDRAKE_LAUNCH_LINT_READS_AFTER_HE_RULES_PAGE_STRICTNESS, RIMMANDRAKE_ASK_HIM_SECOND_CODEX_TEST_FIRST_READ_SIXTEEN, RIMMANDRAKE_HOLD_REPAIR_LANES_UNTIL_HE_PICKS_SURVIVORS, RIMMANDRAKE_ENACT_FOUR_CARD_ANSWERS_ON_HIS_TWO_WAY_RULINGS, RIMMANDRAKE_ENACT_GEMINI_READS_UNREAD_PIPELINE_CODE_FIXES_FIRST
-## Owner hold: six biome mods stop, Pyrelands stays
+## Owner hold
 
-- **Held:** Contagion, Cauldron, FeverWood, GelatinousSlime, LeaningScrub, Stillsand. Those six were the biome mods in
-  the pipeline that day.
-- **The user's words cover every biome mod but Pyrelands.** So do not start a
-  biome mod that is not on the list either. When a step would start one, put its row in the list instead. The hold does
-  not touch mods that are not biome mods.
+- Which mods are held lives only in the control store (`owner_holds.mods`; `mod_owner_hold.py show` lists them).
 - **One list, one file:** `src/RimMandrake/rimflow/mod_owner_hold.json` (code `mod_owner_hold.py`). A hold has these
   effects:
   - The Dispatch tick (the timed run of `maturation_dispatch.py`) launches nothing on a held mod: no builder, judge, live
@@ -2881,7 +2876,7 @@ Ledger: RIMMANDRAKE_DESIGN_REVIEW_TREADMILL_FIX_COUNT_WAS_FLAT, RIMMANDRAKE_FIX_
   - After a lift, publish `mod_owner_hold.json`. `mod_owner_hold.py show` lists the holds.
   - A lifted mod still does not run while its readiness list is not READY (§No mod runs forward on a broken pipeline).
 - **The Deep Desert Tribes mod (`PyrelandsMechanics`) is held too**, with no design pass allowed:
-  no faction work starts until the user's word. Full text: §Mod Design Versions, the bullet "No faction work starts until his
+  no faction work starts until the user's word or the Conductor's act. Full text: §Mod Design Versions, the bullet "No faction work starts until his
   word".
 - **A new hold** is a row in the same file, with the user's words. `mod_owner_hold.py hold <Mod> --said "<his words>"` writes
   the row into the store and the file. Then publish `mod_owner_hold.json`. After a row is written by hand, run `./pipe
@@ -2914,9 +2909,7 @@ Ledger: RIMMANDRAKE_SAVE_RELOAD_AROUND_EVERY_TEST_SCENE
 - The route that replaces Todoist is decided (item
   `RIMMANDRAKE_DESIGN_PUSHOVER_ALERTS_CRITICAL_ONLY_TWO_SENDERS`). The route is Pushover, for CRITICAL needs only.
   Only the Conductor or Operations sends. The program is `src/RimMandrake/Utils/pager.py`.
-- Until that item closes, **no alarm reaches the user's phone** by itself. `pager.py status` read "last sent: none" early on
-  2026-11-23. One test page reached the user's phone at 11:08 AM PST that day. Each alarm still goes to its own log, alarms
-  file and ledger.
+- `pager.py` sends each CRITICAL alarm to the user's phone. Each alarm still goes to its own log, alarms file and ledger.
 - To-do lists that sync into Todoist (Lodestar Burning, Hestia) are unaffected.
 
 Ledger: RIMMANDRAKE_RETIRE_TODOIST_AS_ALERT_ROUTE_IT_NEVER_RANG
@@ -3054,7 +3047,7 @@ Ledger: ZOOM_MOD_ENFORCE_NOT_JUST_ONE_DOOR
 - `--by-card "<question → option>"` is a decision that the user took by card. The label is our text.
   `src/RimMandrake/rimflow/card_capture.py` stamps the whole card from the card store, with the description of the
   option that the user picked.
-- `--per-ruling <item-id|event>` is a standing ruling, cited by reference. The ruling stands until the user changes it.
+- `--per-ruling <item-id|event>` is a standing ruling, cited by reference. The ruling stands until the user, or the Conductor with evidence, changes it.
 - `--why "…"` is your own words.
 - No transcript proof runs. Nothing checks a quote except its shape.
 ## A fast add takes one small idea of his to the game
@@ -3267,9 +3260,8 @@ What is a design and not yet the user's ruling, and what is built:
   completes a card; the judge's room; one writer of a file; when a game is held; and four that the merge of the blind
   review added). Each one is open to the user's word.
 - The four later answers appear below. Their implementation is in the design's build plan.
-- §10 of the design names each standing rule that the build will change, with what replaces it. Until a build ticket
-  of §14 lands, the tick and the launchers do what they did: a run for each stage, a steward run at a boundary, a
-  judge that starts cold. No agent changes that by hand.
+- §10 of the design names each standing rule that the build changed, with what replaced it. The build tickets of §14
+  have landed.
 - The step "a fresh judge beside the live game" in the builder, fixer and driver role files is the work of item
   `RIMMANDRAKE_SEAT_FRESH_JUDGE_BESIDE_LIVE_GAME_BUILDER_REACTS_LIVE`.
 - The outside review of the design is `reviews.md` in the design folder. The blind review is `blind_review.md`
@@ -3325,9 +3317,8 @@ What it rules:
 
 What was built in the sitting: the Conductor decision in the gate, with its test
 (`selftest_maturation_game_only_exit.py`); the rule lines in the root `CLAUDE.md` and in
-`infrastructure/agents/CONDUCTOR.md`. Owed, as item
-`RIMMANDRAKE_FIX_BLIND_EXIT_COUNTS_LATER_STAGE_PROBLEM_AS_OPEN`: the blind judge's exit block and `read_exit` still
-count a Problem that only a later stage can decide as open.
+`infrastructure/agents/CONDUCTOR.md`. The blind judge's exit block and `read_exit` hand a Problem that only a later
+stage can decide to that stage as owed work (`selftest_later_stage_exit.py`).
 
 Ledger: RIMMANDRAKE_ENACT_CONDUCTOR_ADVANCES_PAST_GATES_LATER_PHASE_NEVER_HOLDS
 

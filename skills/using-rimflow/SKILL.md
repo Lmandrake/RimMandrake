@@ -220,14 +220,14 @@ nothing lands in `ownerSaid` by mistake:
 |---|---|---|---|
 | `--owner-said "…"` | `ownerSaid` | yes | **the user's words.** You may fix typos and join two of the user's own sentences, if the meaning is unchanged. Never your words. |
 | `--by-card ["question → picked option"]` | `byCard` | yes | a decision that the user took by a click on a question-card option. The label is OUR text, so it never goes in `--owner-said`. Words that the user TYPED into the card's notes/Other may go there. A bare `--by-card` takes the card that the user answered last. |
-| `--per-ruling <item-id\|event>` | `perRuling` | yes | a standing ruling of the user's, cited by its item id or ledger event (e.g. `OWNER.jsonl:<tsn>`). You do not quote the ruling again. **A ruling stands until the user changes it.** rimflow refuses a value with spaces (that is a quote, not a reference). rimflow also refuses a reference that names no item and no ledger event. |
+| `--per-ruling <item-id\|event>` | `perRuling` | yes | a standing ruling of the user's, cited by its item id or ledger event (e.g. `OWNER.jsonl:<tsn>`). You do not quote the ruling again. **A ruling stands until the user, or the Conductor with evidence, changes it.** rimflow refuses a value with spaces (that is a quote, not a reference). rimflow also refuses a reference that names no item and no ledger event. |
 | `--why "…"` | `why` | **no** | your own reason in your own words (a restart that you decided, an investigation note). It grants nothing. You may combine it with any other flag in this table. |
 
 - **A delegated decision** (`design/RimMandrake/delegation_policy.md`, the user 2026-10-22) is `--why "delegated: <class>"`.
   The decision is ours, not the user's. ⛔ Never pass `--per-ruling` with the delegation item to make the call read as OWNER.
   The ruling authorises the class, not the call.
 - rimflow checks only the **shape** of the quote. rimflow refuses an empty quote. rimflow records a question or a bare assent
-  ("yes") as the user typed it. For a bare assent with no `--why`, rimflow prints a note that asks for one (the user 2026-11-20).
+  ("yes") as given. For a bare assent with no `--why`, rimflow prints a note that asks for one (the user 2026-11-20).
 - `note --owner-said` stamps the WHOLE event as OWNER-authored. For your own text, use a bare `note` (plus `--why` if
   useful).
 - To carry a new ruling of the user's at once, with no model, use `python3 src/RimMandrake/rimflow/ruling_fast.py <ITEM> --said
@@ -352,8 +352,8 @@ There are several games. Each game has its own lock, and one holder at a time:
 - A holder is a process. When the process ends, the game is free at once. A live holder holds. `--force` cuts a live
   holder, and is recorded. (A SteveDesktop game that you take from another machine is different: run `take` again within
   45 min to keep it.)
-- 🔴 **The user's OWNER hold is the exception** (the user, by card 2026-10-30: *"45 minutes after my last interaction, or I deliberately release it"*).
-  - No take, `--force` or release by a seat works until 45 min after the user's last deliberate interaction.
+- 🔴 **The user's OWNER hold is the exception:** 20 minutes after the user's last interaction, or when the user deliberately releases it.
+  - No take, `--force` or release by a seat works until 20 min after the user's last deliberate interaction.
   - The user's deliberate interactions are: an OWNER ledger event that the user's own hands wrote; `./bridge`; `./game`; the user's chat prompt
     to any seat; the user's answer to a question card. The take of the user's hold starts the clock too. An
     event that an agent relays for the user does not count.

@@ -22,7 +22,7 @@ command. Put the user's words in single quotes. Write each `'` in the user's wor
    `status queue [SEAT] [--owed|--all]`, `status helpers`. The output starts with `READ AT <time>`. Give that time in
    your answer. Quote the lines that answer the user; do not interpret beyond them. Never answer from memory or from an
    earlier turn's reading. If the question needs judgment, it is not simple: do item 2.
-2. **The user's words to the Conductor.** `door --said '<his words>'`. Pass the user's whole message, exactly as the user typed it. Then
+2. **The user's words to the Conductor.** `door --said '<his words>'`. Pass the user's whole message; you may fix typos and join the user's own sentences. Then
    tell the user in one line that the Conductor sees it at its next ended turn or wake.
 3. **An urgent stop of the user's.** Only these, each with the user's words in `--said`:
    - `stop pipe-off <Mod|target> --said '…'`

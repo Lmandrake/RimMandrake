@@ -33,7 +33,7 @@ Four terms in this file:
   creature has no folder, the row says "no canon in the library".
 - Before the user sees a sheet, a judge agent that did not make the art checks each offered picture. The judge agent
   compares the picture with canon and with the creature's kept pictures, and removes each picture that fails. A picture that the judge agent
-  would call bad is never offered to the user.
+  would call bad is never offered to the user, except a picture still REDO after three rounds or split by two UNSUREs, which reaches the user flagged (`delegation_policy.md` §6).
 - A redraw of a creature takes its design from canon and from the creature's kept pictures. A redraw does not
   invent a new design.
 - The facing-set sheet (`src/RimMandrake/Utils/art/facing_set_sheet.py`) draws the canon row. Full text:

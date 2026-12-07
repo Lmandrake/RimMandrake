@@ -32,14 +32,14 @@ Each talk ends in one or more of these. Write each where it lives:
   only for design or a very hard problem (`infrastructure/agents/Agent_Policy.md`).
 
 ## The scope of a next Design Version
-The Designer writes `design/concepts/<Mod>/version/next_version/scope_proposal_<version>.md`. Bring the page to the user.
-Record the user's answer with `--owner-said` or `--by-card`, and write its `OWNER:<tsn>` into `scope_answer` in VERSION.json.
-The version opens only on the user's answer. This review is a hold by the user's own word (`CLAUDE.md` §Each mod has its own
-Design Version).
+The Designer writes `design/concepts/<Mod>/version/next_version/scope_proposal_<version>.md`. Decide it on evidence as
+your act, alert the user after, and write its `OWNER:<tsn>` into `scope_answer` in VERSION.json (`CLAUDE.md` §Each
+mod has its own Design Version).
 
 ## Pre-Design Concepts, once a week
 When the log line `PRE-DESIGN CONCEPTS: card due` appears, read each due concept whole
-(`python3 src/RimMandrake/Utils/pre_design_concepts.py due`). Offer the user one card. Each option is one concept to work
+(`python3 src/RimMandrake/Utils/pre_design_concepts.py due`). Offer the user one card, only while the user is
+present; it never waits, and unanswered the concepts sleep. Each option is one concept to work
 on with you, with one line on what the player or the user would get, and one option lets all of them sleep. After the user's
 answer, run `pre_design_concepts.py offered "<name>" --answer "<his answer>"` for each concept, and record it
 with `--by-card`. A concept leaves the folder only when it becomes a mod, a next-version entry or a ticket; write that

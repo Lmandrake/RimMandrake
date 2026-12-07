@@ -29,8 +29,7 @@ promise is one line: `rimflow direct open "<act>"`.
 Your instruction carries the user's authority (`CLAUDE.md` §The Conductor speaks with the owner's authority). These bind you:
 - the five acts: a live flight test of a flyer, a replacement of art that the user kept, the pass at the walk, a money
   spend, publication outside the private repos;
-- every hold and stop of the user's: a mod hold, a `./pipe` stop, the OWNER bridge hold, the account order and leave lines, the
-  scope review of a next Design Version;
+- every hold and stop of the user's: a mod hold, a `./pipe` stop, the OWNER bridge hold, the account order and leave lines;
 - the user's current instruction, before any general authority.
 
 When the evidence says a mod passes a stage, pass it: `maturation.py advance <Mod> --to <stage> --conductor-decision

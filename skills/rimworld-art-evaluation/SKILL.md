@@ -116,7 +116,7 @@ More traps for this section: [references/traps.md](references/traps.md) § Run i
   the kept pictures. Before the user sees a sheet, a judge agent that did not make the art checks each offered
   picture. The judge agent compares the picture with canon and with the kept pictures, and removes each picture that
   fails. A picture that the judge agent
-  would call bad is never offered to the user.
+  would call bad is never offered to the user, except a picture still REDO after three rounds or split by two UNSUREs, which reaches the user flagged (`delegation_policy.md` §6).
 - A sheet that asks the user to judge the art of a creature shows the canon pictures beside our pictures
   (`rimworld-review-sheets` Rule 0). Full text: `design/RimMandrake/standing_rulings.md` §Canon stands beside every
   creature picture the user judges.

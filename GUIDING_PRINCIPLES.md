@@ -17,7 +17,7 @@
 - For the full ruling, read `design/RimMandrake/standing_rulings.md` §Biome mechanics work by their conditions.
 - Many mechanics act in one biome only, because only that biome has their conditions. This is a default, not a prohibition. Do not write the rule as forbidding a biome-specific mechanic.
 - We build each mechanic to work anywhere its conditions are right. A mechanic never acts because the biome type is X. Where a condition it needs is missing (freezing cold, no light), the mechanic will likely fail.
-- **Native plants.** A plant spawns by itself only in its own biome. A player may plant it, or move it to another biome, where the conditions there are right.
+- **Native plants.** A plant spawns by itself only in its own biome. A player may plant it, or move it to another biome, where the conditions there are right. No feature is built for planting or moving it.
 - **The stated exception.** A mechanic that is a heavy load even where it is not active may be left unloaded outside its parent biome. This is an exception, not the rule. Write it in the mod's design with its reason.
 - **Honours it.** The Rot's living floor covering (fungus mats) heats rooms and keeps life alive in the cold through food consumption. It works anywhere, but it is native to the Rot and must be tended and carried elsewhere. Food and tending limit it. A Direct Sunᴸ limit on it is a planned change.
 - If the Rot sat near the Scald, the Direct overhead sun would overheat characters and burn out the fungus mats, and the plants would likely die of the ambient heat. All the mechanics stay on, with a very different outcome.

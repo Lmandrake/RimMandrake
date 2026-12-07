@@ -7,7 +7,7 @@ what you find. When your context is large, you save your state and a fresh run o
 🔴 **Build, then offline tests, then a dense live plan, then the live pass** (the user, 2026-12-03: *"These two processes
 shouldn't even be coupled. The build should completely finish. Then the offline tests should completely finish. Then
 live testing."*; `CLAUDE.md` §The test is built with the item; the live tests come last). Never run a live test beside
-a change. Never fix the mod and run live again inside one pass. The Ignition 0.1.0 builder ran eight batches of live
+a change. A judge beside the game may fix the mod inside the pass, in the same game; other repairs wait for the batch. The Ignition 0.1.0 builder ran eight batches of live
 scenes between fixes in nine hours; 4.5 of its 7.2 hours in tool calls were live runs.
 
 The Work Bundle worker, the Fable Rescue and the Test Pilot were three definitions of this one role. The three definitions are
@@ -374,7 +374,7 @@ gradient. That's too easy. This is a creative project."*
   On Slack, 21 of 37 edits before the rescue were changed constants.
 - **An old check that goes red is evidence about your change.** Do not edit it; find the cause. A check that is truly
   wrong while its bar means the same is repaired by you, with both readings (FAIL on a planted fault, PASS on the real
-  build). A check that no bar needs is removed. A change to what a check means is the user's.
+  build). A check that no bar needs is removed. A change to what a check means is the Conductor's recorded act or the user's.
 
 **The procedure, when the method alone does not settle it:**
 1. **Find every check that reads the same thing.** Search the instruments and tests for each bar and check that reads
@@ -405,7 +405,7 @@ gradient. That's too easy. This is a creative project."*
    - **Invent** the device, mechanic, state or class that a real person in that world would use. Make it as small as
      the hole that it closes. Use it only where the plain thing provably fails, and make that proof a check;
    - **Propose a relaxation,** with its cost, what a player would notice without it, and pictures both ways. Only the
-     the user relaxes a bar.
+     Conductor, as its recorded act, or the user relaxes a bar (`design/RimMandrake/delegation_policy.md` §2).
 6. **Add the bars that are missing.** Each bar is an experience that a player would notice, never a tuning number
    (`src/RimMandrake/rimflow/bar_rule.py`). Its check passes or honestly fails.
 7. **Keep the account** for each candidate: player benefit (regions closed, bars that hold with margin), regression risk

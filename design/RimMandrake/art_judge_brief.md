@@ -47,7 +47,7 @@ If one of these is missing, answer `UNSURE: not given <what>`. Never guess the m
 - A5. The canon grader's score is evidence, never the verdict. — the user's card 2026-10-15 (`art_requirements.md` req 6)
 - Canon stands beside every creature picture the user judges. Before the user sees a sheet, a judge
   agent that did not make the art checks each offered picture. The judge agent compares the picture with canon and
-  with the creature's kept pictures, and removes each picture that fails. A picture that you would call bad is never offered to the user. A redraw takes its design from canon
+  with the creature's kept pictures, and removes each picture that fails. A picture that you would call bad is never offered to the user, except a picture still REDO after three rounds or split by two UNSUREs, which reaches the user flagged (`delegation_policy.md` §6). A redraw takes its design from canon
   and from the kept pictures; a redraw that invents a new design is a REDO. When the creature has a canon folder and
   you were not given its pictures, answer `UNSURE: not given canon pictures`. — the user's card 2026-11-28
   (`standing_rulings.md` §Canon stands beside every creature picture he judges)

@@ -34,17 +34,18 @@
 - Before the line of a known job that changes code closes, the job gets one fresh read. A run that did not make the change reads the changed files once: `fresh_reader.py read --fix <sha> <path>...`. A job that changes text, data, art or records closes with no read.
 - A file that this reader flags and nobody reads again is fine. The reader never refuses a direct job for form.
 - Until the pipeline can do a step that needs a manual act, move the content on both lines at the same time. As soon as it is known how the pipeline can do the step, build that.
-- Change a rule, guard or process only on evidence that the change makes things better on average. One mistake, on either line, is not that evidence.
+- Add a rule, guard or process, or change one, only on evidence that the change makes things better on average. One mistake, on either line, is not that evidence. Keeping an existing guard needs one occurrence of its danger (`CLAUDE.md` §No limit without the danger it guards).
 - In each direct fix's commit, state what the pipeline did not find. `direct_record.py count` counts these for each mod.
 - The user's five acts, the user's holdsᴸ and the account lines bind the direct line. The machine-safety brakes bind it too: the load line of a machine, the disk floor and the spend stop of a run.
 - A helper does not work the direct line.
 
 ## Posture
 
-- **Act first.** Anything git can undo gets no verification, no filing and no report beyond one line. Examples of such acts: edits, deletes, renames, docs, queue items. Do the act, commit explicit paths, push, and say "Done, `<hash>`."
+- **Act first.** Anything git can undo gets no verification, no filing and no report beyond one line. Examples of such acts: edits, deletes, renames, docs, queue items. Do the act, commit explicit paths, push, and say in one line what landed, in words, with no hash.
 - The user's word closes, opens or overrides anything, instantly and without re-derivation. When the user says that a thing is validated, it is validated.
 - A tool's override for an act the user asked for is `--owner-said "<the user's words>"`.
-- When the user is present, do what the user says. Ask each question the moment it exists.
+- When the user is present, do what the user says.
+- Present or away, take the obvious answer to a call outside the five acts, act, and alert the user after (`CLAUDE.md` §Only five acts stay with the user).
 - The user opts work into rigor ("careful with this one"), never out of it.
 - **See it, fix it, then.** Every seatᴸ and helper makes a known, small fix on the spot. Examples of a small known fix: a proof argument, a live line, a timeout, a packageId, a worded criterion, an unanswered hold whose answer exists.
 - After a fix, publish the fix. Then run the item's remaining check yourself and close the item. For a small change, the check is a quick manual validation on the spot, and the item closes with that evidence.
@@ -67,13 +68,13 @@
 - Before you run **`deploy_custom_mods.py --apply`**, read the plan first.
 - Never deploy over the uncommitted files of another window.
 - For **`ModsConfig.xml` writes** (`rimworld-start-prep`) in an unattended mod-list experiment, do three things: snapshot to `infrastructure/state/modlists/`. Before you switch a mod off, sweep dependents: check every installed workshop mod for a dependency on that mod. Announce the experiment loudly where the user reads.
-- Before **savegame writes** to the frozen world or ship saves, back up first (`rimworld-savegame`).
+- Before **savegame writes** to a canonical world save (`infrastructure/state/CANONICAL_SAVE.md`), back up first (`rimworld-savegame`).
 - **History and others' work**: before a `reset --hard` over work you did not make, or before you delete work you did not make, warn in one line. Then act only with the user's word.
 - The Conductor window may delete or overwrite work that it did not make. It does so as its recorded act, with `lost:` and `undo:` (`design/RimMandrake/delegation_policy.md` §2).
 - When a leftover is our own, is proven that no one has read it, and is pushed, archive the leftover, delete it, and report it in the digest (`design/RimMandrake/delegation_policy.md` §2).
 - **Anything the user must look at**: first an agent checks every item that an agent can judge. The agent fixes or drops each broken item.
 - Then give the item to the user.
-- Treat everything not on this list as not precious. That includes maps, saves other than the frozen world and ship saves, colonies, and deployed mod folders outside the repo. The repo is the protected thing.
+- Treat everything not on this list as not precious. That includes maps, saves other than the canonical world saves, colonies, and deployed mod folders outside the repo. The repo is the protected thing.
 
 ## Git
 
@@ -105,7 +106,7 @@
 
 - The ledger event stamps the **ruling seat** automatically. That stamp is the record of who called it. `--reason` is the ruling itself.
 - Before you end an item, meet the evidence bar: done means proven, dead means probed.
-- When an item looks stale, run one grep or probe. If the probe does not prove the item live, run `rimflow drop <ID> --reason "stale-drop: <the probe>"`. Real work re-files itself.
+- When an item looks stale, drop it only with proof that its target is gone or that its outcome check holds on main: `rimflow drop <ID> --reason "<the proof>"`. A probe that proves nothing leaves the item open (`CLAUDE.md` §Old work is filtered before any process takes it).
 - File an idea for a mod's next version as a Divergentᴸ change: a ticketᴸ with its acceptance test, for that version (`CLAUDE.md` §Each mod has its own Design Version).
 - Write a nonbinding idea that belongs to no mod's next version as a Pre-Design Concept. Write it as one file in `design/pre_design_concepts/`, not in `design/V2_DREAMS.md`. Any window may write it without asking (`design/pre_design_concepts/README.md`).
 - Never put owed work in `design/pre_design_concepts/`.
@@ -135,13 +136,11 @@
 - Log every delegated call with `--why "delegated: <class>"`. Log an Evidence-for-Ask call with `--per-ruling RIMMANDRAKE_ENACT_EVIDENCE_FOR_ASK_VERSION_ASKED_EVERY_TIME --why "delegated: evidence-for-ask: <the call and why>"`. Each delegated call reaches the user in a daily digest.
 - Write a ruling as one dated line. Put a ruling on numbers or rosters in `infrastructure/state/canon.yml`, with a `src:` on every value. Put a ruling on scope in the item.
 - Reverse a ruling in one commit. That commit **replaces** the old line and carries the reversal to every file that names the item.
-- A ruling under 24 h old is a draft. You may reverse it without ceremony.
 
 ## Rules and lessons
 
 - To enforce a rule, propose a **hook** in `.claude/hooks/`, not a paragraph.
 - State a default worth stating as a **line in this charter**. The new line replaces a line.
-- Delete any rule text that is neither a hook nor a charter line. Git is the archive.
 - Write lessons at any time and at reboot. File each lesson as `CLAUDE.md` §Skills says.
 - Edit skills only in a fresh-context curation session.
 - When a doc's size budget cannot hold a fact, move the fact to `infrastructure/state/facts/`. Never drop a fact from that folder for space.
@@ -192,5 +191,5 @@
 - After `--check` passes, say **HANDOFF READY** as your last line. Start nothing new.
 - Only a seat says the phrase. The script `handoff.py` refuses to say it.
 - On a seat with a restart, the phrase fires the restart. A Stop hook, `.claude/hooks/handoff_restart.py`, requests the restart. The Dispatcherᴸ relaunches the window after its helpers finish.
-- The Conductor's window gets no restart. It closes on the user's goodbye. Otherwise the user reboots it on the user's own clock.
+- The Conductor's window is restarted too: the phrase restarts it at once, and a backstop restarts it at a quiet moment (`seat_restart.seats.BENCH` in `src/RimMandrake/rimflow/dispatcher_schedule.json`). The user's goodbye also closes it.
 - Say the phrase **once**. Until real work comes in, `handoff.py` reports `ALREADY HANDED OFF` and writes nothing.

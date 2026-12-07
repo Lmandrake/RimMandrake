@@ -26,7 +26,7 @@ file was condensed for the two-window fleet of that time (BENCH · FOUNDRY). FOU
    - CLAUDE.md's "The bridge is passed through one file" is canonical for each lock. That rule errs toward ALLOWING,
      not toward mutual lockout.
    - A holder is a process. When the process ends, the game is free at once. A live holder holds.
-   - `take --force` cuts a live holder and is recorded. `--force` does not cut the user's OWNER hold before 45 minutes after the user's
+   - `take --force` cuts a live holder and is recorded. `--force` does not cut the user's OWNER hold before 20 minutes after the user's
      last deliberate interaction.
    - `python3 src/RimMandrake/rimflow/game_lock.py query all` is the one-glance answer for every game.
    - `./bridge conductor|free` is the user's override.

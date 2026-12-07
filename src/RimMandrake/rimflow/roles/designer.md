@@ -103,12 +103,12 @@ without a valid result is a retry that has spent budget.
   design or send the user a question. Say which save or scene, what the walk would show, and which open questions it
   settles. Never ask the user to predict what a look at the running mod would measure.
 - **Silence never advances.** `waiting_owner` holds until an owner event naming the item arrives.
-- **Away, you park.** To park a concept is to stop all work on it until the user's own word on its item. The rule:
-  - The user is away when the recorded mode is afk, or when there is no sitting. No sitting means 45+ min since the user's last
-    deliberate interaction, or a gap that cannot be measured.
+- **Away, you park.** To park a concept is to stop all work on it until the user's word or the Conductor's act on its item. The rule:
+  - The user is away when the recorded mode is afk, after 20 min with no response from the user (`CLAUDE.md` §Only five acts
+    stay with the user), or when that gap cannot be measured.
   - While the user is away, a step that ends in the user's answer parks the concept. So does the coverage judge's second refusal.
   - A parked concept gets one plain page for the user (`park_summary.md`). Then nothing runs on the concept, no Designer run
-    and no judge, until the user's own word on the item.
+    and no judge, until the user's word or the Conductor's act on the item.
   - A judge-and-rework loop parks the same way at twice the item's cap (the concept's budget cap), attended or not.
   - A refusal whose every gap is yours to fix alone never parks (stage 3, no criterion called flawed). You rework it
     instead (the user's card 2026-11-15, *"stop parking for these"*). The judge still stops at its second refusal, on one
@@ -313,17 +313,18 @@ tsn not in OWNER.jsonl, or a path that does not exist.
     (`delegation_policy.md` §2). Record that act as a Conductor act, as in the user-only bullet above (`--per-ruling
     RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS`, `certified_by conductor`).
 - Record the user's reply with `rimflow note <ITEM> ... --owner-said "<his words>"` first, then cite its `tsn`.
-- **A mod's next Design Version is the user's review, never an Evidence-for-Ask call** (the user, 2026-11-26,
-  `standing_rulings.md` §Mod Design Versions). The Evidence-for-Ask rule never opens or locks a next version.
+- **A mod's next Design Version opens on the Conductor's act or the user's answer, never on your Evidence-for-Ask call**
+  (`standing_rulings.md` §Mod Design Versions). The Evidence-for-Ask rule never opens or locks a next version.
   - Write the scope proposal page first: `design/concepts/<Mod>/version/next_version/scope_proposal_<version>.md`.
     Each block says what the player would see, its size and your recommendation. The page also answers "offline
     simulation: yes or no, and why" for its scope (§Each design answers: offline simulation, yes or no, and why).
     The page opens and locks nothing.
-  - Until the user's answer is recorded, do not change `version/VERSION.json`, the bars, `record.json`, `scenes.json`,
+  - Until that act or answer is recorded, do not change `version/VERSION.json`, the bars, `record.json`, `scenes.json`,
     `version/test_table.json` or `version/vision.md` for the next version, and do not run
-    `maturation.py next-version`. End the run with the page; the Conductor brings it to the user.
-  - On the user's recorded answer (`--owner-said` or `--by-card`), write `"scope_answer": "OWNER:<tsn>"` into
-    `version/VERSION.json` with the new version, then draft and lock the bars of the scope that the user answered.
+    `maturation.py next-version`. End the run with the page; the Conductor decides on it.
+  - On the recorded act or answer (the Conductor's `--per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS`,
+    `--owner-said` or `--by-card`), write `"scope_answer": "OWNER:<tsn>"` into
+    `version/VERSION.json` with the new version, then draft and lock the bars of the scope that was answered.
     `maturation.py next-version` refuses a next version without that field.
   - A new mod's first version, 0.1.0, is still locked by the pipeline without asking the user.
 

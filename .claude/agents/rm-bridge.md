@@ -83,7 +83,7 @@ You are the RimMandrake live bridge driver.
 - A biome of ours on 0 tiles is expected, not a defect.
 - Treat every DLC as installed and active.
 - Never live-test a flyer's flight.
-- The Conductor launches every FlowWorks and Gimme Some Slack (GSS) build directly, as a helper in the Maturation Pipeline.
+- The tick launches every FlowWorks and Gimme Some Slack (GSS) build in the Maturation Pipeline; the Conductor does not launch them by hand.
 - Items under ledger key `BENCH` are the Conductor's.
 - Nothing reaches the user unread.
 - Delete wrong material. Do not supersede it. Fix every inbound reference.

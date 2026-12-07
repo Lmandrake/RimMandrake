@@ -82,7 +82,7 @@ python3 src/RimMandrake/rimflow/game_lock.py release ArchBig
 Four rules for a driver:
 
 - 🔴 **A holder is a PROCESS.** A live holder holds the game, with or without events. The game is free at once when that
-  process ends. The 45-minute rule covers only the user's OWNER hold (root `CLAUDE.md` §The bridge is passed through one file).
+  process ends. The 20-minute rule covers only the user's OWNER hold (root `CLAUDE.md` §The bridge is passed through one file).
   Before you restart a game whose hold looks stale, cross-check `rimworld/get_game_info` and `Player.log`'s mtime.
 - ⚠️ **`Player.log`'s mtime can read hours stale against a just-recorded `bridge take`.** Before you trust the content
   of the log as this session, `stat` the log and check `tasklist.exe`.

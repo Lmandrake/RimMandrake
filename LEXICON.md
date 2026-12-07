@@ -32,13 +32,13 @@ This file is the project tier. It narrows or extends the fleet's `~/dev/Lodestar
 | **Live** | In the running game. |
 | **Offline** | Needing no running game. |
 | **Deployed** | Copied into the game's own mod folder; until then the game cannot see the change. |
-| **Minimal mod list** | The handful of mods that loads in seconds; a pass on it proves nothing about the user's real game. |
-| **Full mod list** | The user's real game's mod list; slow to load, and the only place a final pass counts. |
+| **Minimal mod list** | The handful of mods that loads in seconds. |
+| **Full mod list** | Every mod we test with at once; slow to load. No test uses it before the integration phase (`CLAUDE.md` §Mod development runs on small lists). |
 | **Lightspeed** | The test lane with no AI in it: scripts stage, run and decide every verdict. |
 | **North star** | A mod's written list of what the player must see in the game, set down before the build and tested after. |
 | **UNMEASURED** | The proof could not ask the question; never a soft pass. |
 | **Blocked** | Cannot move until a named other thing is finished or fixed. |
-| **Ruling** | A decision of the user's that stands until the user reverses it. |
+| **Ruling** | A decision of the user's that stands until the user, or the Conductor with evidence, reverses it. |
 | **Bar** | A key capability a mod promises the player, judged as an experience; never a tuning number. |
 | **Walk** | The user's own sitting in the game that passes or refuses a mod; only the user does it. |
 | **Hold** | The user's stop on a mod: nothing launches on it until the user or the Conductor lifts it. |
@@ -87,7 +87,7 @@ These words are for the files that agents read, not for talk with Mandrake. Each
 | **The user's five acts** | A live flight test of a flyer, a replacement of art that the user kept, the pass at the user's walk, a money spend, publication outside the private repos (`CLAUDE.md` §Only five acts stay his). |
 | **Tick** | One timed run of the pipeline: `maturation_dispatch.py tick`. In a game sentence, a tick is the game's own time step. |
 | **Clone pool** | The reused helper clones under `/home/mandrake/rm/runs/clones` (`src/RimMandrake/Utils/scratch_clone.py`). |
-| **Disk floor** | The free space below which no new clone is made: `ops.disk_brake_free_gb` in `src/RimMandrake/Utils/slot_rules.json`. |
+| **Disk floor** | The free space below which no new clone is made: `slot_allocator.ops.disk_brake_free_gb` in the control store (`./pipe settings`). |
 | **Leave line** | The percent left on an account at which work moves to the next account (the `leave` of that account's step in the account plan; `./acct plan` prints it, `./acct line <account> <percent>` sets it). |
 | **Companion** | The JawaBench DLL that adds tools to the bridge (`skills/rimbridge-companion/SKILL.md`). |
 | **Calibrated brief** | A judge brief whose planted cases ran on its present text and came out as planted (`infrastructure/state/judge_calibration/`, one file per family). |
