@@ -83,9 +83,9 @@
     "offline_build": {
       "card": "offline_build",
       "by": "program",
-      "commit": "4c197119aed10b76068d0522218986be5dc87ad3",
-      "at": "2026-12-06T19:13:43Z",
-      "why": "every exit test passes, read beside the live builder run rm-detached-bench-rimmandrake-triage-ignition-builder-reso-1796583788, which goes on",
+      "commit": "f2a8d49654c763e4e6ac9ea6e614ce38d84eb982",
+      "at": "2026-12-07T13:23:32Z",
+      "why": "its exit reads met on the mod now",
       "version": "0.2.0"
     }
   }
