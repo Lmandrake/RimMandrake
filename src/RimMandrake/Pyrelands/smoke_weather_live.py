@@ -377,9 +377,9 @@ def judge_mask(reads, start, spec):
 
 
 def judge_roofed(start, reads):
-    """Pure. R's start row and every read -> verdict rows: never the smoke's sign, Breathing and Sight kept."""
+    """Pure. R's start row and every read -> verdict rows: no smoke hediffs, Breathing and Sight kept."""
     ver = []
-    for d in SMOKE_SIGNS:
+    for d in SMOKE_SIGNS + (RETIRED,):
         had = [(r["tick"], (sign_of(r["R"], d) or {}).get("severity")) for r in reads if sign_of(r["R"], d)]
         _row(ver, "R never carries %s" % d, bool(reads) and not had, had[:1] or 0, "== 0 reads with it", len(reads))
     c0 = caps_of(start)

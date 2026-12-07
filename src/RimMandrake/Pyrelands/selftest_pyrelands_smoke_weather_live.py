@@ -319,6 +319,8 @@ class Game(object):
             if st and self.fault != "no_cap_drop":
                 for k, v in st["caps"].items():
                     caps[k] = caps.get(k, 1.0) + v
+        if self.fault == "roofed_retired" and p["id"] == "R" and self.weather == S.SMOKE:
+            hs.append({"def": S.RETIRED, "label": "smoke in the lungs", "severity": 0.1})
         if p["eye"] >= 0.01:
             hs.append({"def": S.EYE, "label": "stinging eyes", "severity": p["eye"]})
             caps["Sight"] -= 0.5 * min(1.0, p["eye"])
@@ -522,6 +524,7 @@ check("clean game with no judge: the sky is UNMEASURED (owed), every other compo
 FAULTS = {"no_hediff": ("smoke_chokes_outdoors", "FAIL"), "no_cap_drop": ("smoke_chokes_outdoors", "FAIL"),
           "retired": ("smoke_chokes_outdoors", "FAIL"), "mask_useless": ("smoke_mask_helps", "FAIL"),
           "wear_refused": ("smoke_mask_helps", "UNMEASURED"),
+          "roofed_retired": ("smoke_spares_roofed", "FAIL"),
           "roofed_hediff": ("smoke_spares_roofed", "FAIL"), "fire_out": ("smoke_puts_out_no_fire", "FAIL"),
           "rain": ("smoke_puts_out_no_fire", "FAIL"), "not_smoke": ("smoke_weather_stage", "FAIL"),
           "burned_out": ("smoke_puts_out_no_fire", "UNMEASURED"), "no_wind": ("smoke_weather_stage", "UNMEASURED"),
