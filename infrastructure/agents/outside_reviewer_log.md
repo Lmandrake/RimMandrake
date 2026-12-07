@@ -3743,3 +3743,11 @@ Outcome: CLEAN
 - what: Read all 10 files whole against `work_desktop_door.sh`, `handoff_record.py`, `gemini_worker.py`, `codex_lane.py`, and their selftests. `boundary_check.py` covered 44/44 on `work-desktop-gemini-worker`, 26/26 on `work-router-gemini`, 20/20 on `pipeline-integration`, and 7/7 on `work-desktop-door`. `selftest_gemini_worker.py` (51/51), `selftest_gemini_lane.py` (28/28), `selftest_handoff_record.py` (24/24), `selftest_work_desktop_door.py` (0 failures), and `selftest_shared_lists.py` all passed. Noted an untouched-file risk on `pipeline-integration/polish.md` for a second close repeating onto an unsettled `nobody` record in flagged `handoff_record.py`. Marked all 10 files clean at `d3d852982fd`. `gemini_scan_census.py` reads `RESULT: 0 left of 2208 matched`.
 - landed: main (with this log entry, clean records, and polish note)
 - machine: nothing
+
+
+## PREFLIGHT   Mon Dec  7 02:07:52 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `ff8a6bdc3` -> `bd0242af3`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open at `ff8a6bdc3`), Kind 2 open new-machinery review list (RC=0, 0 open at `ff8a6bdc3`), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_FE8D1680E2_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2208 matched`: 2041 read, 167 flagged, 0 left), Kind 4 `rulings.csv` (336 BARE rows / 335 unique, 0 missing from 39 digest files under `infrastructure/agents/outside_review/rulings_digest/*.md`), and Kind 5 def audit (1 XML commit `e7a2b7c715d` since `25f7615be5c`, touching `src/RimMandrake/Pyrelands/About/About.xml` and `src/RimMandrake/Ignition/About/About.xml`). Rechecking Kinds 1-3 at `bd0242af3` before starting Kind 5 re-audits for Pyrelands and Ignition.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
