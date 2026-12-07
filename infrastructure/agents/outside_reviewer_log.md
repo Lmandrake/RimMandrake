@@ -3911,3 +3911,12 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `10aef67dc` -> `e4fc1d184`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_FE8D1680E2_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 2 left of 2237 matched`: `src/RimMandrake/rimflow/selftest_repair_at_refusal.py`, `design/specs/2026-11-21-repair-at-the-refusal/boundary.md`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique, 0 missing from 39 digest files under `infrastructure/agents/outside_review/rulings_digest/*.md`), and Kind 5 def audit (0 XML files changed under `src/` since `c0a68ef48a8`, already audited for Pyrelands; checking remaining mods after Kind 3). Proceeding to Kind 3 unread pipeline files.
 - landed: main (with this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+## SCAN_UNREAD_PIPELINE repair-at-the-refusal boundary and selftest (2 files)   Mon Dec  7 05:21:33 PST 2026
+- files: src/RimMandrake/rimflow/selftest_repair_at_refusal.py, design/specs/2026-11-21-repair-at-the-refusal/boundary.md
+- result: CLEAN
+- what: Read both files whole against `form_fault.py` and `maturation_dispatch.py`. `boundary_check.py` covers 21 of 21 promises. `code_review_status.py check` reads CLEAN on `form_fault.py`. `selftest_repair_at_refusal.py` passed (`0 failed`) and `selftest_builder_stalled_steward_key.py` passed (`all PASS`). Marked both files clean at `3acffa11fba`. `gemini_scan_census.py` reads `RESULT: 0 left of 2237 matched`.
+- landed: main (with this log entry and clean records)
+- machine: nothing
