@@ -4359,3 +4359,11 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, in sync at `f317904da4d`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on sample `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 17 left of 2267 matched`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique, 0 missing from 39 digest files), and Kind 5 def audit (0 XML files changed under `src/` since `7e410d19be0`; all 136 mods under `src/` current). Proceeding to Kind 3 unread pipeline files.
 - landed: main (with this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+## SCAN_UNREAD_PIPELINE owner-one-view, rm-maturation-page (4 files)   Mon Dec  7 14:14:58 PST 2026
+- files: src/RimMandrake/Utils/selftest_owner_one_view.py, design/specs/2026-11-23-owner-one-view/boundary.md, src/RimMandrake/Utils/systemd/rm-maturation-page.service, src/RimMandrake/Utils/systemd/rm-maturation-page.timer
+- result: CLEAN
+- what: Read all four files whole against their pages and code. `selftest_owner_one_view.py` passed (`ALL PASS (22)`), covering 21 of 21 promises in `owner-one-view/boundary.md`. `rm-maturation-page.service` and `.timer` match `tick-page-own-unit/boundary.md` and the 15 min fallback cadence. `selftest_tick_page_own_unit.py` passed (`0 of 9 checks failed`, 3 of 3 promises). Marked all four files clean at `e0c039db027`.
+- landed: main (with this log entry and clean records)
+- machine: nothing
