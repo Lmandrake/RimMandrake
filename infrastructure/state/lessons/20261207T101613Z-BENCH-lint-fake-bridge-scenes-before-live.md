@@ -1,0 +1,2 @@
+Before a live pass of scenes proved only on fake bridges, run northstar/selftest_bridge_args.py and Utils/northstar_driver/lint_calls.py on the scene file: FlowWorks 0.2.0 visit 1 spent 13 live runs reading UNMEASURED on calls the real bridge refuses (screenshot w/h, spawn_pawn kind/kill, static_call arg=, a proof method that did not exist, '' to one-string proofs), and the selftest was already red for them on origin.
+item: RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_ONE_RUN_TWO
