@@ -3589,3 +3589,12 @@ Outcome: CLEAN
 - what: Read both boundary pages whole against `flyer_cutout.py`, `flyer_eye_checks.py`, `flier_body_stabilize.py`, and their selftests. Verified `boundary_check.py` covers 11 of 11 and 3 of 3 promises. Confirmed `selftest_flyer_cutout_area.py` and `selftest_flier_body_stabilize.py` both pass with 0 failures. Marked both pages clean at `c110442ded5`; `gemini_scan_census.py` reads `RESULT: 0 left of 2197 matched`.
 - landed: main (with this log entry and clean records)
 - machine: nothing
+
+
+
+## PREFLIGHT   Sun Dec  6 21:05:22 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced to `0cdeb64966d`, re-synced to `37c47ab3730`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_FE8D1680E2_WITH_FRESH_EYES` (RC=0, 20 lines), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2197 matched`: 2032 read, 165 flagged, 0 left), Kind 4 `rulings.csv` (336 BARE rows / 335 unique, 0 missing from 39 digest files under `infrastructure/agents/outside_review/rulings_digest/*.md`), and Kind 5 def audit (0 XML files changed under `src/` since `0a3d99d3ee2`; all 136 mods under `src/` current). No review jobs left across job kinds 1 through 5.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
