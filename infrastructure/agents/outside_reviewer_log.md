@@ -3692,3 +3692,12 @@ Outcome: CLEAN
 - what: Read `boundary.md` whole against its code, calibration JSONs, and selftests. `boundary_check.py` covers 123 of 123 promises, `selftest_report_cards.py` passes (0 failed), and `selftest_live_judge_remediation.py` passes (12 of 12). Verified all cited paths and constants (`LOOK_CAL_FAMILIES`, `LOOK_CAL_TRIES`, `LOOK_CAL_MAX_S`, `REPAIR_LAUNCH_MOST`, `holder_context_ceiling_tokens`). Added one minor nit on `polish.md` for the stale intro line on ticket 7 PLANNED marks. Marked clean at `89d76a79711`; `gemini_scan_census.py` reads `RESULT: 0 left of 2198 matched`.
 - landed: main (with this log entry, clean record, and polish.md)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE stages-are-report-cards boundary.md updated bytes (1 file)   Mon Dec  7 00:53:29 PST 2026
+- files: design/specs/2026-12-01-stages-are-report-cards/boundary.md
+- result: CLEAN
+- what: Read updated `boundary.md` whole at `2983ac7b399` against `maturation_dispatch.py` and `selftest_report_cards.py`. Verified new promise `a-clear-answers-the-stopped-look-it-read` matches `look_answered`, `clear`, and its selftest. `boundary_check.py` covers 124 of 124 promises and `selftest_report_cards.py` passes (0 failed). Marked clean at `2983ac7b399`; `gemini_scan_census.py` reads `RESULT: 0 left of 2198 matched`.
+- landed: main (with this log entry and clean record)
+- machine: nothing
