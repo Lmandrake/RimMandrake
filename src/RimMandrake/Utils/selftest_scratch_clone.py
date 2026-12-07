@@ -123,6 +123,14 @@ def t_github_main_past_a_lagging_mirror_is_landed(work: Path, scr: Path, plant) 
     sh("git", "-C", str(scr / "lagnot"), "update-ref", "refs/remotes/origin/main", "HEAD")
     check("1 commit(s) on no remote" in sc.clone_unlanded(scr / "lagnot")[0],
           f"the clone's own tracking ref at its tip still proves nothing: {sc.clone_unlanded(scr / 'lagnot')}")
+    # Main advances mid-process, but only a new process may ask GitHub for the new tip.
+    lagnot = scr / "lagnot"
+    sh("git", "-C", str(lagnot), "fetch", "-q", str(gh), "refs/heads/main")
+    subprocess.run(["git", "-C", str(lagnot), "rebase", "-q", "--keep-empty", "--onto", github_tip, mirror_tip],
+                   check=True, env=lag_env)
+    sh("git", "-C", str(lagnot), "push", "-q", str(gh), "HEAD:refs/heads/main")
+    holds, _ = sc.clone_unlanded(lagnot)
+    check("1 commit(s) on no remote" in holds, f"a push past the cached GitHub tip stays held in this process: {holds}")
     check(sh("git", "-C", str(BASE / "mirror.git"), "rev-parse", "refs/remotes/origin/main") == mirror_tip,
           "asking GitHub moves no ref of the mirror (mirror.py owns its sync)")
     check(fetch_head.is_file() and fetch_head.read_bytes() == previous_fetch,
