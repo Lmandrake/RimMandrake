@@ -4050,3 +4050,12 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `237ba4e77` -> `f7d90bab897`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_FE8D1680E2_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 2 left of 2246 matched`: `design/specs/2026-11-29-true-reading-ring/boundary.md`, `src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_list_dispatch_close_after_clear.py.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique, 0 missing from 39 digest files under `infrastructure/agents/outside_review/rulings_digest/*.md`), and Kind 5 def audit (0 XML files changed under `src/` since `7e410d19be0`; all 136 mods under `src/` current). Proceeding to Kind 3 unread pipeline files.
 - landed: main (with this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+## SCAN_UNREAD_PIPELINE true-reading-ring boundary and list row (2 files)   Mon Dec  7 08:24:15 PST 2026
+- files: design/specs/2026-11-29-true-reading-ring/boundary.md, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_list_dispatch_close_after_clear.py.json
+- result: CLEAN
+- what: Read both files whole against `model.py`, `cli.py`, `list_dispatch.py`, `list_effect.py`, `selftest_true_reading_ring.py`, and `selftest_list_dispatch_close_after_clear.py`. Every named symbol and all five declared inputs exist on disk. `boundary_check.py` covers 9 of 9 promises. `selftest_true_reading_ring.py`, `selftest_list_dispatch_close_after_clear.py`, `selftest_shared_lists.py`, and `tests_name_their_part.py check` (0 refused) all passed. Marked both files clean at `d81efb3f9ff`. `gemini_scan_census.py` reads `RESULT: 0 left of 2246 matched`.
+- landed: main (with this log entry and clean records)
+- machine: nothing
