@@ -460,9 +460,11 @@ def _apply_verdict_to_prior(prior, rec):
                 prior[cid] = dict({"verdict": "PASS", "commit": commit, "mod_sha": commit,
                                    "look_id": rec.get("look_id")}, **extra)
     else:
+        passed_ids = set()
         for li in (rec.get("passed") or ()):
             cid = _passed_item_id(li)
             if cid:
+                passed_ids.add(cid)
                 prior[cid] = dict({"verdict": "PASS", "commit": commit, "mod_sha": commit,
                                    "look_id": rec.get("look_id")}, **extra)
         for ref in (rec.get("refusals") or ()):
@@ -471,6 +473,19 @@ def _apply_verdict_to_prior(prior, rec):
                 li = key.get("line_item") or ref.get("line_item") or ref.get("clause")
                 if li:
                     prior.pop(str(li), None)
+        for bucket in ("could_not_look", "bar_flawed"):
+            for ent in (rec.get(bucket) or ()):
+                cid = _passed_item_id(ent)
+                if cid:
+                    prior.pop(cid, None)
+        for li in (rec.get("open_exit_items") or ()):
+            if li:
+                prior.pop(str(li), None)
+        if verdict in ("COULD NOT LOOK", "BAR FLAWED"):
+            for li in (rec.get("scope") or ()):
+                cid = _passed_item_id(li)
+                if cid and cid not in passed_ids:
+                    prior.pop(cid, None)
 
 
 def _look_item_tests(tt, item):

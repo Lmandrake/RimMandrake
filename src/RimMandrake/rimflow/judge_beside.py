@@ -134,6 +134,24 @@ class LoopStop(Refused):
         self.cause = cause
 
 
+class OpenBlindExit(Refused):
+    """A blind cycle look reached its seal with the blind stage exit still open.
+    Subclasses Refused so standalone callers (calibration, direct verify_cycle_evidence) still see Refused
+    starting with 'blind stage exit is open:', while run_cycle / run_look can hand the unmet items back to the
+    same judge loop instead of stopping as real_stop."""
+
+    def __init__(self, message, *, exit_read=None, unmet_lane1=(), unmet_reruns=(),
+                 open_problems=(), lane_one=(), receipt=None):
+        super().__init__(message)
+        self.exit_read = exit_read or {}
+        self.why = list((exit_read or {}).get("why") or ())
+        self.unmet_lane1 = list(unmet_lane1)
+        self.unmet_reruns = list(unmet_reruns)
+        self.open_problems = list(open_problems)
+        self.lane_one = list(lane_one)
+        self.receipt = receipt
+
+
 def iso(t=None):
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() if t is None else t))
 
@@ -1629,6 +1647,7 @@ def run_look(
     on_sealed=None,
     on_exchange=None,
     pass_evidence=None,
+    open_exit_refuses=False,
     now=None,
     card=None,
     spend_ledger=None,
@@ -1924,7 +1943,32 @@ def run_look(
                 record["loaded_build"] = deployed_build
                 record["mod_list_hash"] = mod_list_hash
             if verdict_word in ("PASS", "POLISH") and pass_evidence:
-                record.update(pass_evidence(verdict_obj))
+                try:
+                    record.update(pass_evidence(verdict_obj))
+                except OpenBlindExit as exc:
+                    if not open_exit_refuses:
+                        raise
+                    refusals, unmet_items = open_exit_refusals(
+                        mod, record["scope"], bars, test_table, exc,
+                    )
+                    unmet_set = set(unmet_items)
+                    record["verdict"] = "REFUSE"
+                    record["refusals"] = refusals
+                    record["passed"] = [
+                        p for p in (record.get("passed") or ())
+                        if (p.get("clause") if isinstance(p, dict) else str(p)) not in unmet_set
+                    ]
+                    record["later_stage"] = [
+                        e for e in (record.get("later_stage") or ())
+                        if (e.get("clause") if isinstance(e, dict) else str(e)) not in unmet_set
+                    ]
+                    record["starts_fix"] = calibrated
+                    record["holds_card"] = calibrated
+                    record["open_exit"] = True
+                    record["open_exit_why"] = list(exc.why)
+                    record["open_exit_items"] = list(unmet_items)
+                    record["unmet_lane1"] = list(exc.unmet_lane1)
+                    starts_fix = calibrated
 
             # SEAL BEFORE ANY EXCHANGE AND BEFORE RELEASING LOCK BACK TO BUILDER
             sealed = seal_verdict(root, mod, record, mod_ledger_seal=on_sealed)
@@ -2311,6 +2355,7 @@ def run_judge_loop(
     item_files = line_item_files or {}
     bar_refusals = dict(prior_bar_refusals or {})
     repaired_keys = {}          # line_item -> set of fault_key_tuple already claimed repaired
+    open_exit_reran = set()     # {(line_item, commit)} already settled by a no-edit rerun on that commit
     earlier_fix_tests = []      # [{"line_item", "test_id", "commit"}]
     refusal_history = []        # [{"line_item", "fix_files"}]
     stopped = {}                # line_item -> why
@@ -2515,9 +2560,15 @@ def run_judge_loop(
                     continue
 
             # Stop 2: the exact same fault key came back after an earlier fix claimed to repair it
-            names_a_check = kind == "blind_round" and fkey[1] in check_ids
-            if not names_a_check and fkey in repaired_keys.get(li, set()):
-                msg = "%s: fault key %s returned on %s after an earlier fix claimed to repair it" % (mod, fkey, li)
+            # (or an open-exit refusal came back on the same bar and commit after a no-edit rerun)
+            is_open_exit = bool(ref.get("open_exit")) or fkey[2].startswith("open_blind_exit")
+            names_a_check = kind == "blind_round" and fkey[1] in check_ids and not is_open_exit
+            if (not names_a_check and fkey in repaired_keys.get(li, set())) or (
+                    is_open_exit and (li, commit) in open_exit_reran):
+                msg = (("%s: open blind exit returned on %s at %s after rerun settlement" % (mod, li, commit[:12]))
+                       if (is_open_exit and (li, commit) in open_exit_reran)
+                       else ("%s: fault key %s returned on %s after an earlier fix claimed to repair it"
+                             % (mod, fkey, li)))
                 passed.discard(li)
                 stopped[li] = msg
                 needs_conductor.append(msg)
@@ -2579,23 +2630,29 @@ def run_judge_loop(
                 if _accepts_kwarg(mod_fixer_fn, "refusals"):
                     kwargs["refusals"] = [r for _, _, r in mod_batch]
                 fix = mod_fixer_fn(**kwargs)
-                verify_mod_fix(fix, room)
+                all_open_exit = all(bool(r.get("open_exit")) for _, _, r in mod_batch)
+                is_rerun = all_open_exit and isinstance(fix, dict) and fix.get("rerun") is True
+                if not is_rerun:
+                    verify_mod_fix(fix, room)
             finally:
                 for li in held_items:
                     holds.release(li)
 
-            new_commit = fix["commit"]
-            changed = list(fix.get("changed_files") or ())
+            new_commit = fix.get("commit") or new_commit
+            changed = [] if is_rerun else list(fix.get("changed_files") or ())
             batch_lis = []
             for li, fkey, _ref in mod_batch:
                 repaired_keys.setdefault(li, set()).add(fkey)
+                if is_rerun:
+                    open_exit_reran.add((li, new_commit))
                 if li not in batch_lis:
                     batch_lis.append(li)
-                    refusal_history.append({"line_item": li, "fix_files": set(changed), "round": rounds})
+                    if not is_rerun:
+                        refusal_history.append({"line_item": li, "fix_files": set(changed), "round": rounds})
 
             # Stop 1: check earlier fix tests on new_commit
             broke = False
-            if earlier_fix_tests and earlier_tests_fn:
+            if not is_rerun and earlier_fix_tests and earlier_tests_fn:
                 red_raw = earlier_tests_fn(new_commit, list(earlier_fix_tests))
                 red_earlier = red_raw if isinstance(red_raw, list) else []
                 for et in red_earlier:
@@ -2613,7 +2670,7 @@ def run_judge_loop(
                         needs_conductor.append(msg)
                         broke = True
 
-            if not broke:
+            if not is_rerun and not broke:
                 tids = [t for t in (fix.get("test_ids") or ()) if isinstance(t, str) and t]
                 if isinstance(fix.get("test_id"), str) and fix["test_id"] and fix["test_id"] not in tids:
                     tids.insert(0, fix["test_id"])
@@ -2836,6 +2893,70 @@ def prior_blind_passed_bars(root, mod, commit, table=None):
     return passed
 
 
+def _prior_later_stage_bars(root, mod, commit, table=None):
+    """-> set of bar ids handed to `later_stage` by an earlier valid sealed non-void `blind_round` look of the
+    current version whose read paths, bar sources, and test_table entry are untouched between that look and `commit`."""
+    import maturation as M
+    import report_cards as RC
+
+    if not commit:
+        return set()
+    prefix = "design/concepts/%s/" % mod
+    if table is None:
+        try:
+            table = _commit_json(root, commit, prefix + "version/test_table.json")
+        except (CouldNotLook, Refused):
+            return set()
+    version = (table or {}).get("version")
+    table_bars = {bar["id"]: bar for bar in (table or {}).get("bars", []) if isinstance(bar, dict) and bar.get("id")}
+    later = {}
+    for rec in read_sealed_verdicts(root, mod):
+        if rec.get("void") or rec.get("kind") != "blind_round" or not valid_seal(rec):
+            continue
+        if version and rec.get("version") and rec.get("version") != version:
+            continue
+        sha = rec.get("commit")
+        vword = normalize_verdict_word(rec.get("verdict"))
+        lrows = rec.get("later_stage") or ()
+        if lrows:
+            for ent in lrows:
+                cid = ent.get("clause") if isinstance(ent, dict) else str(ent)
+                if cid:
+                    later[cid] = sha
+        elif vword == "LATER STAGE":
+            for cid in (rec.get("scope") or ()):
+                if cid:
+                    later[str(cid)] = sha
+        for ent in (rec.get("passed") or ()):
+            cid = ent.get("clause") if isinstance(ent, dict) else str(ent)
+            if cid:
+                later.pop(cid, None)
+        for ref in (rec.get("refusals") or ()):
+            if isinstance(ref, dict):
+                key = ref.get("key") if isinstance(ref.get("key"), dict) else {}
+                cid = key.get("line_item") or ref.get("line_item") or ref.get("clause")
+                if cid:
+                    later.pop(str(cid), None)
+        for bucket in ("could_not_look", "bar_flawed"):
+            for ent in (rec.get(bucket) or ()):
+                cid = ent.get("clause") if isinstance(ent, dict) else str(ent)
+                if cid:
+                    later.pop(cid, None)
+        for cid in (rec.get("open_exit_items") or ()):
+            if cid:
+                later.pop(str(cid), None)
+    settled = set()
+    for item, p_sha in later.items():
+        if item not in table_bars or not p_sha:
+            continue
+        paths = _scope_read_paths(table, [item]) + [prefix + source for source in M._sources(table_bars[item])]
+        if not paths:
+            paths = [prefix + "version/test_table.json"]
+        if RC.git_touched(root, paths)(p_sha, commit) is False:
+            settled.add(item)
+    return settled
+
+
 def _bar_words(root, mod, commit, tt, items):
     import maturation as M
 
@@ -3036,7 +3157,8 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
     lane_one = []
     if cycle:
         lane_one = read_lane_one(root, mod, commit, table, scope, bars, model, runner, store)
-        if scope == full_scope:
+        omitted = set(full_scope) - set(scope)
+        if not omitted or omitted <= _prior_later_stage_bars(root, mod, commit, table):
             options["pass_evidence"] = lambda result: verify_cycle_evidence(root, mod, cycle, commit, table, lane_one,
                                                                            result.get("blind_receipt"))
 
@@ -3125,6 +3247,171 @@ def read_lane_one(root, mod, commit, table, scope, bars, model, runner, store):
         return rows
 
 
+def _open_exit_breakdown(table, scope, lane_one, receipt, exit_read):
+    """Extract structured unmet lane-1 rows, unmet decider reruns, and open faults from an open blind exit."""
+    import maturation as M
+
+    faults = (receipt or {}).get("faults") or ()
+    fail_rows = [
+        r for r in (lane_one or ())
+        if isinstance(r, dict)
+        and (str(r.get("verdict", "")).upper() not in M.LANE1_OK or "_bad" in r)
+        and not M._lane1_deferred(r, table)
+    ]
+    fail_ids = [r.get("id", "?") for r in fail_rows]
+    polish_owned = M._polish_rows(faults, sorted(set(fail_ids)))
+    unmet_lane1 = [r for r in fail_rows if r.get("id", "?") not in polish_owned]
+
+    reruns = {}
+    for r in (receipt or {}).get("reruns") or ():
+        if not isinstance(r, dict):
+            continue
+        t = r.get("test") or r.get("id")
+        if t:
+            v = str(r.get("result", "")).upper()
+            if v == "PASS" and not str(r.get("command") or r.get("cmd") or "").strip():
+                v = "PASS with no command"
+            elif v == "PASS" and not (r.get("rc") == 0 and not isinstance(r.get("rc"), bool)):
+                v = "PASS with rc %s" % r.get("rc", "unrecorded")
+            reruns[t] = v
+    prior_used = set(((exit_read or {}).get("checks") or {}).get("prior_look_passed_bars") or ())
+    unmet_reruns = []
+    for b, deciders in M.scoped_offline_bars(table, scope):
+        if b in prior_used:
+            continue
+        for t in deciders:
+            if reruns.get(t) != "PASS":
+                unmet_reruns.append({"bar": b, "test": t, "got": reruns.get(t) or "no row"})
+
+    open_problems = []
+    for x in faults:
+        if not isinstance(x, dict):
+            open_problems.append({"id": "unclassed_fault", "fault": x, "why": "unclassed fault"})
+        elif not re.match(r"(Problem|Polish)", M.fault_class(x)):
+            open_problems.append({"id": str(x.get("id") or "unclassed_fault"), "fault": x, "why": "unclassed fault"})
+        elif M.fault_class(x).startswith("Problem"):
+            open_problems.append({"id": str(x.get("id") or "open_problem"), "fault": x, "why": "Problem in PASS receipt"})
+
+    return unmet_lane1, unmet_reruns, open_problems
+
+
+def open_exit_refusals(mod, scope, bars, table, exc):
+    """Turn an OpenBlindExit into concrete loop refusals and ordered unique unmet bar ids so the judge loop
+    settles them (rerun or test-first repair, then fresh validation) instead of stopping as real_stop."""
+    import maturation as M
+    import refusal_contract as RCON
+
+    scope_list = list(scope or ())
+    scope_set = set(scope_list)
+    table_rel = "design/concepts/%s/version/test_table.json" % mod
+    offline_in_scope = [
+        b for b, _ in M.scoped_offline_bars(table, {"in": scope_list}) if b in scope_set
+    ] if isinstance(table, dict) else []
+    fallback_bar = offline_in_scope[0] if offline_in_scope else (scope_list[0] if scope_list else "blind_exit")
+
+    def _ev_paths(bar_id):
+        paths = [table_rel]
+        if isinstance(table, dict):
+            for p in _scope_read_paths(table, [bar_id]):
+                if p not in paths:
+                    paths.append(p)
+        return paths
+
+    def _safe_target(raw, prefix):
+        t = str(raw or "").strip()
+        if not t or t.lower() in GENERIC_TARGETS:
+            t = "%s_%s" % (prefix, t or "item")
+        return t
+
+    refusals = []
+    seen = set()
+
+    def _add(bar_id, target_id, fault_class, observed, would_pass, fix_what, kind_tag, extra=None):
+        fk = (bar_id, target_id, fault_class)
+        if fk in seen:
+            return
+        seen.add(fk)
+        bar_text = (bars or {}).get(bar_id) or bar_id
+        entry = {
+            "clause": bar_id,
+            "criterion_hash": RCON.criterion_hash(bar_text),
+            "evidence": _ev_paths(bar_id),
+            "observed": observed,
+            "would_pass": would_pass,
+            "criterion_verdict": "sound",
+            "criterion_why": "The bar is locked and the blind stage exit must read met before the cycle can seal.",
+            "smallest_fix": {"what": fix_what, "attainable": "yes", "cost": "edit"},
+            "key": {"line_item": bar_id, "target_id": target_id, "fault_class": fault_class},
+            "open_exit": True,
+            "open_exit_kind": kind_tag,
+        }
+        if extra:
+            entry.update(extra)
+        refusals.append(entry)
+
+    for row in getattr(exc, "unmet_lane1", ()) or ():
+        row_id = _safe_target(row.get("id"), "lane1")
+        row_kind = str(row.get("kind") or "unknown")
+        row_verdict = str(row.get("verdict") or "UNSETTLED")
+        row_detail = str(row.get("detail") or "").strip()
+        row_bars = M._split_bars(row.get("bars"))
+        targets = [b for b in row_bars if b in scope_set] or [fallback_bar]
+        for b in targets:
+            obs = "Blind stage exit is open on lane-1 row %s (kind=%s, verdict=%s, bars=%s): %s" % (
+                row_id, row_kind, row_verdict, ",".join(row_bars) or b, row_detail or "unmet lane-1 row")
+            _add(
+                b, row_id, "open_blind_exit", obs,
+                "Lane-1 row %s settles PASS on a fresh blind look so the blind stage exit reads met." % row_id,
+                "Settle unmet lane-1 row %s (%s): repair the mod or check test-first, or rerun if no edit is needed."
+                % (row_id, row_verdict),
+                "lane1_row", {"lane1_row": row},
+            )
+
+    for item in getattr(exc, "unmet_reruns", ()) or ():
+        b = item.get("bar") if item.get("bar") in scope_set else fallback_bar
+        tid = _safe_target(item.get("test"), "rerun")
+        got = str(item.get("got") or "no row")
+        obs = "Blind stage exit is open: decider %s of offline bar %s reads %s on this cycle's rerun." % (tid, b, got)
+        _add(
+            b, tid, "open_blind_exit_rerun", obs,
+            "Decider %s reruns with command and rc 0 PASS in the blind receipt." % tid,
+            "Repair decider %s test-first if failing, or rerun a fresh blind look so the receipt records its PASS." % tid,
+            "rerun",
+        )
+
+    for item in getattr(exc, "open_problems", ()) or ():
+        f = item.get("fault") if isinstance(item.get("fault"), dict) else {}
+        fid = _safe_target(item.get("id"), "fault")
+        fbars = [b for b in M._split_bars(f.get("bars") or f.get("bar")) if b in scope_set] or [fallback_bar]
+        fwhat = str(f.get("what") or item.get("why") or "open fault in blind receipt")
+        for b in fbars:
+            obs = "Blind stage exit is open on receipt fault %s (%s): %s" % (fid, item.get("why"), fwhat)
+            _add(
+                b, fid, "open_blind_exit_fault", obs,
+                "Fault %s is resolved and no open Problem remains in the blind receipt." % fid,
+                "Resolve fault %s test-first, or rerun with a clean blind receipt." % fid,
+                "fault",
+            )
+
+    if not refusals:
+        why_list = list(getattr(exc, "why", ()) or ())
+        why_text = "; ".join(why_list) or str(exc)
+        tid = "planted_results" if any("planted_results" in w for w in why_list) else "blind_cycle_exit"
+        _add(
+            fallback_bar, tid, "open_blind_exit",
+            "Blind stage exit is open at cycle seal: %s" % why_text,
+            "The blind stage exit reads met on a fresh blind look with clean caught planted results.",
+            "Repair the missing or weak check test-first, or rerun a fresh blind look to produce a met cycle receipt.",
+            "exit",
+        )
+
+    unmet_items = []
+    for ref in refusals:
+        if ref["clause"] not in unmet_items:
+            unmet_items.append(ref["clause"])
+    return refusals, unmet_items
+
+
 def verify_cycle_evidence(root, mod, cycle, commit, table, lane_one, receipt):
     """Read the established blind-stage exit against the judge's evidence before a cycle PASS can seal."""
     import maturation as M
@@ -3154,7 +3441,16 @@ def verify_cycle_evidence(root, mod, cycle, commit, table, lane_one, receipt):
             _write_room_file(tmp, rel + "/" + path, value)
         exit_read = M.read_exit(tmp, mod, cycle, tt=table, scope=scope, verdict_root=root)
         if exit_read["state"] != "met":
-            raise Refused("blind stage exit is open: %s" % "; ".join(exit_read["why"]))
+            unmet_lane1, unmet_reruns, open_problems = _open_exit_breakdown(table, scope, lane_one, receipt, exit_read)
+            raise OpenBlindExit(
+                "blind stage exit is open: %s" % "; ".join(exit_read["why"]),
+                exit_read=exit_read,
+                unmet_lane1=unmet_lane1,
+                unmet_reruns=unmet_reruns,
+                open_problems=open_problems,
+                lane_one=lane_one,
+                receipt=receipt,
+            )
         os.rename(os.path.join(tmp, rel), dest)
     return {"cycle": cycle, "version": table.get("version"), "cycle_evidence": rel, "judged_commit": commit}
 
@@ -3346,6 +3642,14 @@ def run_card_remediation(root, mod, kind, commit, model, runner, inspect, *,
                       " Fix the fault until you would say it passes, then publish once for a new blind judge to confirm.")
         fresh_note = ("You are a fresh fixer session taking over from the refusing judge's sealed refusal(s) in "
                       "this room and clone. " if launch.get("fresh") else "")
+        all_open_exit = bool(batch) and all(isinstance(r, dict) and r.get("open_exit") for r in batch)
+        open_exit_note = (
+            (" These refusals came from an open blind stage exit at the cycle seal (unmet lane-1 rows, reruns, or "
+             "exit checks). If the mod or its check has a real gap, repair it test first and publish as above. If no "
+             "code or test edit is needed and a fresh blind look should simply rerun to settle the open exit, make no "
+             "edits and return {\"rerun\": true, \"commit\": \"%s\", \"why\": \"<what was verified>\"}." % pin)
+            if (mode == "mod_fault" and all_open_exit) else ""
+        )
         instruction = (
             ("Repair the sound mod fault. The judged commit is %s.%s Write and run a regression test on the judged "
              "commit before editing the implementation, then run it green. Keep the test in the published fix. "
@@ -3356,8 +3660,8 @@ def run_card_remediation(root, mod, kind, commit, model, runner, inspect, *,
              "Return red_on_judged, green_on_fix, test_id (the repo-relative test file; or test_ids for several), "
              "and test_command, red_rc, and green_rc. If the fault is already gone at the test baseline because "
              "another commit repaired it, do not stop: publish only the regression test, seen red on the judged commit "
-             "and green on the baseline, and also return already_repaired_by (the sha on origin/main that repaired it)."
-             % (latest.get("commit") or pin, multi_note, mod))
+             "and green on the baseline, and also return already_repaired_by (the sha on origin/main that repaired it).%s"
+             % (latest.get("commit") or pin, multi_note, mod, open_exit_note))
             if mode == "mod_fault" else
             ("Repair the check or scene you found wrong.%s Leave the mod and locked criterion alone. Show a PASS "
              "and a FAIL at relevant thresholds without fitting the test to this evidence. Return pass_at_threshold, "
@@ -3378,6 +3682,19 @@ def run_card_remediation(root, mod, kind, commit, model, runner, inspect, *,
                 "--settings", C.claude_settings(clone=launch["clone"])]
         result = _judge_process(argv, launch["cwd"], env, prompt, runner, limit=time_budget.LAUNCH_S)
         fix = _json_answer(result)
+        if mode == "mod_fault" and all_open_exit and isinstance(fix, dict) and fix.get("rerun") is True:
+            if fix.get("commit") and published_commit(launch["clone"], fix["commit"]) != pin:
+                raise Refused("an open-exit rerun cannot advance the commit without test-first proof")
+            fix.pop("test_id", None)
+            fix.pop("test_ids", None)
+            fix.update(commit=pin, changed_files=[], rerun=True)
+            receipt = {"kind": "open_exit_rerun", "commit": pin, "baseline": pin, "look_id": latest.get("look_id"),
+                       "clauses": [r.get("clause") for r in batch if isinstance(r, dict) and r.get("clause")],
+                       "why": str(fix.get("why") or ""), "fresh_fixer": bool(launch.get("fresh"))}
+            if launch.get("fresh") and launch.get("escaped_context_tokens") is not None:
+                receipt["escaped_context_tokens"] = launch["escaped_context_tokens"]
+            repairs.append(receipt)
+            return fix
         if not isinstance(fix, dict) or not fix.get("commit"):
             raise CouldNotLook(str(fix.get("stop_reason") or "the repair gave no published commit")
                                if isinstance(fix, dict) else "the repair gave no readable result")
@@ -3560,7 +3877,7 @@ def run_cycle(root, mod, commit, model, cycle, cap, runner, *, take=None, publis
 
     def inspect(pin, prep, room, scope):
         return look(clone, mod, "blind_round", pin, model, bounded, prep=prep, cycle=cycle, room=room,
-                    look_options={"applicable": scope})
+                    look_options={"applicable": scope, "open_exit_refuses": True})
 
     try:
         rec = M.blind_facts(clone, mod)
