@@ -502,7 +502,56 @@ def t_every_staging_verb_refuses_a_cut_def():
     s.close()
 
 
-CHECKS = [t_every_staging_verb_refuses_a_cut_def, t_a_job_to_a_cell_alone_reaches_the_game_as_its_first_target, t_moat_imports_only_scene, t_storeroom_imports_only_scene, t_wall_lamps_imports_only_scene,
+JUMP = "rimworld/jump_camera_to_cell"
+
+
+def _jumps(W):
+    return [(i, (a["x"], a["z"])) for i, (t, a) in enumerate(W.game.log) if t == JUMP]
+
+
+def _first(W, tool, **match):
+    return next((i for i, (t, a) in enumerate(W.game.log) if t == tool and all(a.get(k) == v for k, v in match.items())), None)
+
+
+def t_the_camera_goes_to_the_staged_site():
+    """the-camera-goes-to-the-staged-site (owner 2026-12-07: "point the camera where the tests are"). s.stage jumps the camera
+    to the centre of its station, or of every cell it staged, after the staging and before the clock runs; a capture that
+    leaves the camera elsewhere puts it back on the site; a jump that fails or raises changes no verdict and writes no
+    could-not-look line."""
+    W = lamp_world()
+    W.game.capture_restores = False                 # the capture leaves the camera on its rectangle
+    folder, _text = play(SCENES["wall_lamps"], W)
+    jumps, built, ran = _jumps(W), _first(W, "jawa/build_batch"), _first(W, "jawa/run_until", action="start")
+    must(jumps and jumps[0][1] == (75, 66), "s.stage did not put the camera on the station (60, 60, 30, 12): %s" % jumps)
+    must(built is not None and ran is not None and built < jumps[0][0] < ran,
+         "the jump is not after the staging and before the run: build %s, jump %s, run %s" % (built, jumps[0][0], ran))
+    must(W.game.camera == (75, 66), "after the capture the camera is on %s, not on the site" % (W.game.camera,))
+    want = judged(folder).outcome
+    must(want == "SUCCESS", "the lamps with the camera: %s" % want)
+    W = storeroom_world()                           # no station: the box around the cells that take= read back
+    play(SCENES["storeroom"], W)
+    jumps, ran = _jumps(W), _first(W, "jawa/run_until", action="start")
+    must(len(jumps) == 1 and 110 <= jumps[0][1][0] <= 130 and 110 <= jumps[0][1][1] <= 130 and jumps[0][0] < ran,
+         "the storeroom's cast was not where the camera went before the run: %s (run %s)" % (jumps, ran))
+    for how in ("fails", "raises"):
+        W = lamp_world()
+        if how == "fails":
+            W.game.fail[JUMP] = "no camera driver"  # the bridge refuses the call (CallFailed)
+        else:
+            W.game.fail[JUMP] = "boom"
+            W.game.lose.add(JUMP + ":")             # the reply never comes (ReplyLost)
+            W.game.fail.pop(JUMP)
+        folder, _text = play(SCENES["wall_lamps"], W)
+        got = judged(folder).outcome
+        must(got == want, "a jump that %s changed the verdict: %s, want %s" % (how, got, want))
+        with open(os.path.join(folder, "receipts.jsonl"), encoding="utf-8") as f:
+            rows = [json.loads(line) for line in f]
+        blind = [x for r in rows for x in r.get("could_not_look") or [] if "camera not pointed" in x or JUMP in x]
+        noted = [x for r in rows for x in r.get("did") or [] if x.startswith("camera not pointed")]
+        must(not blind and noted, "a jump that %s: could-not-look %s, notes %s" % (how, blind, noted))
+
+
+CHECKS = [t_the_camera_goes_to_the_staged_site, t_every_staging_verb_refuses_a_cut_def, t_a_job_to_a_cell_alone_reaches_the_game_as_its_first_target, t_moat_imports_only_scene, t_storeroom_imports_only_scene, t_wall_lamps_imports_only_scene,
           t_moat_plays_to_its_end, t_storeroom_plays_to_its_end, t_wall_lamps_plays_to_its_end,
           t_contract_refuses_success_with_no_exposure, t_contract_refuses_kind_b_with_no_budget,
           t_contract_refuses_a_tap_that_is_not_built, t_contract_makes_no_bridge_call_and_is_checked_before_the_load,
@@ -619,7 +668,7 @@ def main(argv):
     finally:
         shutil.rmtree(TMP, ignore_errors=True)
     print("scene conversion: %d of %d checks passed" % (good, len(CHECKS)))
-    return 0 if good == len(CHECKS) == 20 else 1
+    return 0 if good == len(CHECKS) == 21 else 1
 
 
 if __name__ == "__main__":

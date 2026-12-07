@@ -9,6 +9,7 @@
     "src/RimMandrake/ExplosiveKnockback/proof/scene_storeroom_pit.py",
     "src/RimMandrake/GimmeSomeSlack/northstar/scene_wall_lamp_looks.py",
     "design/specs/2026-11-23-bridge-v2/12_conversion_readings.md",
-    "design/specs/2026-11-23-scene-library/boundary.md"
+    "design/specs/2026-11-23-scene-library/boundary.md",
+    "src/RimMandrake/Utils/test_camera.py"
   ]
 }

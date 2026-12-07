@@ -67,6 +67,8 @@ class FakeGame(object):
         self.serial_id, self.acts_done, self.bound, self.pictures = 20000, {}, {}, {}
         self.map_size = (250, 250)
         self.load_windows, self.windows = [], []    # the windows that a save load opens; the windows open now
+        self.camera = None              # the cell rimworld/jump_camera_to_cell put the camera on (None: the save's own place)
+        self.capture_restores = True    # planted False: a capture that leaves the camera on its rectangle (cameraRestored false)
 
     # ---- the tools
     def call(self, tool, a):
@@ -112,6 +114,7 @@ class FakeGame(object):
             if not a.get("saveName") and self.status["programState"] != "Entry":     # measured on ArchSmall 2026-11-23, after 280 s
                 return {"success": False, "message": "Timed out waiting for RimWorld entry scene readiness."}
             self.loads.append(a.get("saveName") or "fresh")
+            self.camera = None              # a load puts the camera on the save's own place
             self.status = rec("status_playing")
             if a.get("saveName"):           # VEF opens them a few frames after the load returns (live on ArchBig 2026-11-25)
                 self.windows_soon = [dict(w) for w in self.load_windows]
@@ -158,8 +161,13 @@ class FakeGame(object):
             return self._stage(tool, a)
         if tool == "jawa/artboard_capture":
             self.pictures[a["path"]] = self.pictures.get(a["path"], 0) + 1
+            if not self.capture_restores:
+                self.camera = (a["x"] + a["w"] // 2, a["z"] + a["h"] // 2)
             return {"success": True, "path": a["path"], "fileSizeBytes": 4096, "frame": [a["w"] * a["ppc"], a["h"] * a["ppc"]],
-                    "foggedCells": 0, "cameraRestored": True}
+                    "foggedCells": 0, "cameraRestored": self.capture_restores}
+        if tool == "rimworld/jump_camera_to_cell":
+            self.camera = (a["x"], a["z"])
+            return {"success": True, "message": "Camera jumped to (%d, %d)." % (a["x"], a["z"])}
         if tool == "jawa/new_allowed_area":
             return {"success": True, "label": a.get("label")}
         if tool == "jawa/paint_area":

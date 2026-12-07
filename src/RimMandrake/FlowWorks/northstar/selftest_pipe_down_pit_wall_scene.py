@@ -199,6 +199,8 @@ class Fake:
                     seen = True
                 return {'success': True, 'result': 'BURIED present=%s dug=%d bury=2 seen=%s on=True' % (present, d, seen)}
             return self.bad('unmodelled static_call %s.%s(%s)' % (typ, meth, args))
+        if tool == 'rimworld/jump_camera_to_cell':     # concept_scenes._Stage puts the camera on the site (test_camera.py)
+            return {'success': True}
         return self.bad('unmodelled tool %s' % tool)
 
 

@@ -115,6 +115,8 @@ class Fake:
             head = 'ORDER' if verb == 'order' else 'PREVIEW'
             return {'success': True, 'result': '%s accepted=%d refused=%d designated=%d notches=%d work=%d hours=1.0 firstRefusal=%s desRefusal=%s' % (
                 head, len(acc), len(ref), des, notches, work, ref_txt, des_ref)}
+        if tool == 'rimworld/jump_camera_to_cell':     # concept_scenes._Stage puts the camera on the site (test_camera.py)
+            return {'success': True}
         return self.bad('unmodelled tool %s %r' % (tool, kw))
 
 

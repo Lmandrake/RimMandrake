@@ -186,6 +186,12 @@ mod does only through its own UI path (it goes through `s.raw`, and the run is E
   `sc_breathing` became one sealed room). The companion's read-back wants no faction back for `none`, so `s.stage` reads it:
   a thing asked unowned that comes back owned is `STAGING_FAULT`. On both station forms (`t_a_thing_may_be_staged_unowned`, in
   `src/RimMandrake/Utils/selftest_scene_library.py`).
+- **the-camera-goes-to-the-staged-site.** After the staging and before any clock, `s.stage` puts the game camera on the
+  centre of its station, or of the box around every cell it staged, in one call (`test_camera.point`,
+  `design/specs/2026-12-07-test-camera/boundary.md`; owner 2026-12-07: "point the camera where the tests are"). A capture
+  that does not say it put the camera back puts it on that site again. A jump that fails or raises is one line of the
+  receipt's `did`, never a could-not-look line, and changes no verdict (`t_the_camera_goes_to_the_staged_site`). Not
+  survived: a scene that stages nothing (no site), and the zoom, which is left as the save had it.
 
 
 ## STATIONS (`s.stage(station=dict(...))`)

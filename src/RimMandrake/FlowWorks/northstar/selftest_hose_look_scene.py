@@ -180,6 +180,8 @@ class Fake:
                     return {'success': True, 'result': 'REFUSED: no RM_LiquidPump at %s' % (cell,)}
                 return {'success': True, 'result': 'PUMP running=%s moved=0 pour=False tank=none' % self.running()}
             return self.bad('unmodelled static %s.%s' % (kw.get('type'), kw.get('method')))
+        if tool == 'rimworld/jump_camera_to_cell':     # concept_scenes._Stage puts the camera on the site (test_camera.py)
+            return {'success': True}
         return self.bad('unmodelled tool %s' % tool)
 
     def probe_of(self, typ, cmd, wait_s=20.0, poll_s=0.3, answer=False):

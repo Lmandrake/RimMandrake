@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_test_camera.py",
+  "seconds": 0.4,
+  "inputs": [
+    "src/RimMandrake/Utils/test_camera.py",
+    "design/specs/2026-12-07-test-camera/boundary.md",
+    "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
+    "src/RimMandrake/Utils/validation_core.py",
+    "src/RimMandrake/Utils/modcheck/runner.py"
+  ]
+}

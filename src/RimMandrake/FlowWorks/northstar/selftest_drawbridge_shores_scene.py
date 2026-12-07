@@ -163,6 +163,8 @@ class Fake:
             if self.fault == 'ERROR_LINE' and self.bridges and kw.get('afterSequence') is not None:
                 logs.append({'Sequence': self.seq + 1, 'Level': 'Error', 'Message': 'Exception drawing drawbridge shore'})
             return {'success': True, 'logs': [x for x in logs if x['Sequence'] > (kw.get('afterSequence') or -1)]}
+        if tool == 'rimworld/jump_camera_to_cell':     # concept_scenes._Stage puts the camera on the site (test_camera.py)
+            return {'success': True}
         return self.bad('unmodelled tool %s' % tool)
 
     # ---- RM_DrawbridgeProofs, in its own grammar

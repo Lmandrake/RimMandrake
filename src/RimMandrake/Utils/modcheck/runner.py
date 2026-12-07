@@ -1317,6 +1317,11 @@ def run_suite(suite, session, debug=False, anchor=None, mod=None,
                 watch.__enter__()
             t = TestContext(session, anchor=anchor, debug=debug,
                             on_finding=findings.append, watch=watch)
+            if name not in getattr(suite, "offline_chains", ()):
+                # the camera on the anchor the chain builds around, after the site hold and before its clock (owner
+                # 2026-12-07: "point the camera where the tests are"); a courtesy that changes no verdict (test_camera.py)
+                import test_camera  # noqa: E402
+                t._record(test_camera.point(session.call, anchor)[1], None)
             if validity and name not in getattr(suite, "offline_chains", ()):
                 # the checks read the game: an offline chain's FAIL (XML, the C# SelfTest) is never voided by it
                 import validity as _V  # noqa: E402

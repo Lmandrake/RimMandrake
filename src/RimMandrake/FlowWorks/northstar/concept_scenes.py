@@ -22,6 +22,7 @@ ROOT = HERE.parents[3]
 for p in (ROOT / 'src/RimMandrake/Utils', ROOT / 'src/RimMandrake/Utils/modcheck'):
     sys.path.insert(0, str(p))
 import clockgate as CG
+import test_camera
 
 PROOF = 'RimMandrake.FlowWorks.RM_PitPrisonProof'
 ROOMS = 'RimMandrake.FlowWorks.RM_PitRooms'
@@ -404,6 +405,9 @@ class _Stage:
         self.B, self.r, self.prior = B, receipt, {}
         receipt.update({'scene': name, 'rows': [], 'calls': receipt.get('calls', [])})
         self.reload = None
+        # the camera on the cells this scene stages, before each clock (owner 2026-12-07: "point the camera where the tests
+        # are"); a courtesy, its notes go to receipt['camera'] and never to a row (test_camera.py)
+        self.aim = test_camera.Aim()
         self.save_mid = self.load_mid = None   # a second, mid-way save (scene_walk_moat_season); main passes them
 
     def again(self):
@@ -416,6 +420,7 @@ class _Stage:
     def call(self, tool, **kw):
         r = self.B.call(tool, **kw)
         self.r['calls'].append({'tool': tool, 'args': kw, 'result': r})
+        self.aim.seen(tool, kw)
         if isinstance(r, dict):
             require(tool in self.SOFT or r.get('success') is not False, '%s refused: %s' % (tool, r))
         return r
@@ -442,8 +447,24 @@ class _Stage:
             self.B.call('jawa/mod_settings_field', typeName=typ, field=name, action='set', value=str(v))
 
     def ticks(self, n):
+        note = self.aim.before_clock(self.B.call)
+        if note:
+            self.r.setdefault('camera', []).append(note)
         # governed chunks (jawa/safe_advance, many ticks a frame); step_game_ticks ran one tick a frame (Stage 6 visit 1)
         self.B.ticks(n)
+
+    def after_load(self, load):
+        """`load` (a snapshot or a mid-way save reload), then the camera is aimed again at the next clock: a load puts it
+        back on the save's own place."""
+        if load is None:
+            return None
+
+        def loaded(*a, **kw):
+            try:
+                return load(*a, **kw)
+            finally:
+                self.aim.loaded()
+        return loaded
 
     def ticks_fed(self, n, chunk=2500):
         """n ticks in chunks, every colonist's Food topped up between them: the calm site's colonists starve inside one
@@ -520,7 +541,7 @@ def _run(name, body):
     """Every scene: snapshot, body(stage), restore (settings, then the snapshot reload) even on an assertion."""
     def scene(B, snapshot, reload_snapshot, receipt, save_mid=None, load_mid=None):
         S = _Stage(B, receipt, name)
-        S.reload, S.save_mid, S.load_mid = reload_snapshot, save_mid, load_mid
+        S.reload, S.save_mid, S.load_mid = S.after_load(reload_snapshot), save_mid, S.after_load(load_mid)
         snapshot()
         try:
             body(S)
@@ -800,6 +821,7 @@ def _src_lake_site(S):
         return _src_lake(S)
     import test_site_saves as T
     loaded = T.load_site(S.B.call, 'river')
+    S.aim.loaded()
     S.r['lake_site'] = {k: loaded.get(k) for k in ('site', 'save', 'verified', 'problems')}
     if not loaded.get('verified'):
         return S.row('SRC_lake_reads_endless', False, 'the river site did not load verified (it is built on the fw_gss_sitting '

@@ -321,6 +321,8 @@ class Fake:
             return {'success': True, 'info': {'seed': WORLD_SEED}}
         if tool == 'jawa/map_info':
             return {'success': True, 'mapId': MAP_ID, 'sizeX': MAP_W, 'sizeZ': MAP_W}
+        if tool == 'rimworld/jump_camera_to_cell':     # concept_scenes._Stage puts the camera on the site (test_camera.py)
+            return {'success': True}
         return self.bad('unmodelled tool %s' % tool)
 
     def yard(self):

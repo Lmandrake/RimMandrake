@@ -13,6 +13,7 @@ import uuid
 
 import conds
 import scene_cond as cond
+import test_camera
 from scene_core import NOT_APPLICABLE, CallFailed, Fault, Receipt, Refused, ReplyLost, Value
 
 READ_PATHS, ACT_BATCH, CAPTURE = "jawa/read_paths", "jawa/act_batch", "jawa/artboard_capture"
@@ -600,6 +601,13 @@ def stage(s, cast=None, things=None, terrain=None, station=None):
     if bad:
         raise Fault("STAGING_FAULT", done=did + ["made: %s" % out], detail="; ".join(bad))
     _bind(s, rec, [a for _w, a, _m, _c, _d in plan if _w != "terrain"])
+    # the camera on the staged site, before any clock runs, so that a glance at the game shows the test (owner 2026-12-07):
+    # the station when there is one, else the box around every cell staged. A courtesy: a failed jump is one line of `did`
+    site = [tuple(station)] if station else [tuple(c) for _w, _a, _m, cs, _d in plan if _w == "terrain" for c in cs] + [
+        m.cell for v in out.values() for m in (v if isinstance(v, list) else [v]) if m.cell is not None]
+    if site:
+        s._site = site
+        did.append(test_camera.point(s._call, site)[1])
     out.receipt = s._finish(rec, did=did)
     return out
 
@@ -1014,6 +1022,8 @@ def shot(s, rect, name, zoom=64):
         rec.could_not_look.append("%s cells of the rectangle are fogged" % r["foggedCells"])
     if r.get("cameraRestored") is False:
         rec.could_not_look.append("the capture says the camera was not put back")
+    if r.get("cameraRestored") is not True and s._site:     # the camera back on the staged site, not where the capture left it
+        rec.did.append(test_camera.point(s._call, s._site)[1])
     s._shots.add(name)
     st = s._status()
     out = Shot(path, st.get("tick", tick), (r.get("frame") or [None, None]), True)

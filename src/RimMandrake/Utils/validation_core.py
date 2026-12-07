@@ -31,6 +31,7 @@ if not os.path.isabs(SAVES) and not re.match(r"^[A-Za-z]:[\\/]", SAVES):
 if os.path.join(UTILS, "modcheck") not in sys.path:
     sys.path.insert(0, os.path.join(UTILS, "modcheck"))
 import preconditions as _PC  # noqa: E402
+import test_camera as _TC  # noqa: E402  (game_paths above is imported from HERE too)
 
 # PRECONDITIONS (PROOF_VERDICTS_REPAIR_SAME_BUG_EVERY_ROUND): inside `with scope(name):` every refused / non-taking bridge
 # reply, every dead probe read and every failed require() withholds the PASS/FAIL of each row emitted later in that scope
@@ -1487,6 +1488,11 @@ def prepare_site(B, rect, rows, rid):
         # preconditions, so they are not recorded in PRE
         with PRE.quiet():
             ok = _prepare_site_swept(B, rect, rows, rid)
+            # the camera on the prepared site, so that a glance at the game shows the test (owner 2026-12-07); a courtesy
+            # (test_camera.point never raises): a failed jump is one note and changes no row
+            aimed, note = _TC.point(B.call, rect)
+            if not aimed:
+                SITE_NOTES.append({"id": "%s_camera" % rid, "detail": note})
     finally:
         SITE_PHASE[0] = "measure"
     # a caller that carries on over an unprepared site still cannot score a row on it

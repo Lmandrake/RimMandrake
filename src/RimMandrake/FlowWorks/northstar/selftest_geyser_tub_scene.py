@@ -148,6 +148,8 @@ class Fake:
             return {'success': True, 'pawns': [{'id': kw.get('pawn'), 'hediffs': hs}]}
         if tool == 'jawa/pawn_need':
             return {'success': True, 'needs': [{'need': 'Mood', 'level': 0.5}, {'need': 'Food', 'level': 0.4}]}
+        if tool == 'rimworld/jump_camera_to_cell':     # concept_scenes._Stage puts the camera on the site (test_camera.py)
+            return {'success': True}
         return self.bad('unmodelled tool %s' % tool)
 
     def static(self, typ, method, arg):
