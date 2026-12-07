@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "3535e8f13296e96bfb73ec89f86773bb460731d1e59d1179e75b929c127ec072",
+  "body_sha256": "d5141c2528813e8fd00e25463e3c02d7eb54b8771dd5c8c3fa1307d4db3acd80",
   "reducer": 1,
   "shards": {
    "BACKFILL": 905362,
@@ -58,6 +58,7 @@
    "JUDGE.judge-1795134433": 11686,
    "JUDGE.judge-1795794888": 4312,
    "JUDGE.judge-1796584913": 49662,
+   "JUDGE.judge-1796608921": 3079,
    "STEWARD": 2597
   }
  },
@@ -1910,7 +1911,7 @@
     "ts": "2026-11-16T07:16:23Z"
    }
   },
-  "events": 2150,
+  "events": 2153,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -5823,6 +5824,22 @@
     "ts": "2026-11-19T23:57:59Z",
     "version": "0.1.0"
    },
+   "finding:RIMMANDRAKE_ADD_OUTFLOW_HOSE_LIQUID_CHOICE": {
+    "accept": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only LiquidPicker* : rc 0 with an OutflowAllows case",
+    "bars": [
+     "set_liquid_per_tank_and_outlet"
+    ],
+    "by": "JUDGE.judge-1796608921",
+    "claim": null,
+    "class": "problem",
+    "code_sha": null,
+    "proposed_fix": "CompHoseReel: a saved chosenLiquid with a picker on an Outflow end; RM_LiquidPickerMath.OutflowAllows; the outflow paths skip an end that does not allow the liquid (it waits)",
+    "status": "open",
+    "tags": [],
+    "text": "set_liquid_per_tank_and_outlet names the outflow hose, but CompHoseReel has no chosen liquid, and the outflow paths (DumpDrain, the pump's outflow draw and pour) release whatever liquid the tank or source holds.",
+    "ts": "2026-12-07T02:19:53Z",
+    "version": "0.2.0"
+   },
    "finding:RIMMANDRAKE_ANCHOR_CROP_DROWN_DELAY_IN_DAYS_NOT_PULSES": {
     "accept": "would_pass: the delay in days survives a pulse-slider change.",
     "bars": [
@@ -5908,6 +5925,23 @@
     "text": "GSS lays one cord on the surface of FlowWorks' RM_Fill_Water_Superdeep instead of diving. SnapshotBlock.Of buries only Impassable water, and Superdeep inherits WaterShallow (Standable, WaterproofConduitable).",
     "ts": "2026-11-19T23:57:59Z",
     "version": "0.1.0"
+   },
+   "finding:RIMMANDRAKE_CHARGE_FOUNTAIN_DRAW_TO_PUMP_RATE": {
+    "accept": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only FountainLoop* : rc 0 with a case that one small pump cannot feed 11 fountains 1000 dL each",
+    "bars": [
+     "bigger_pump_serves_more",
+     "fountain_runs_and_returns"
+    ],
+    "by": "JUDGE.judge-1796608921",
+    "claim": null,
+    "class": "problem",
+    "code_sha": null,
+    "proposed_fix": "Building_RM_Fountain.cs: with pumpRateEnabled, offer per pump min(1000, FlowRoom) through a Verse-free kernel and charge the drawn dL to the pumps' ledgers; rate off keeps 1000 per pump",
+    "status": "open",
+    "tags": [],
+    "text": "The fountain draws 1000 dL per working pump each cycle without charging any pump's rate ledger: one small pump keeps any number of fountains at full jet, and a refurbished station gives a fountain no more than a small pump.",
+    "ts": "2026-12-07T02:19:53Z",
+    "version": "0.2.0"
    },
    "finding:RIMMANDRAKE_CHECK_SHOOTING_RULE_OFF_PICKS_FARTHER_PIT_FOE": {
     "accept": "Live: live-proof A1 of RIMMANDRAKE_PROVE_FLOWWORKS_TOGGLES_DENSE reads shooting_rule_off and shooting_rule_on_pit_only PASS, or the row is rewritten and a mutant fails it. Offline: none.",
@@ -6362,6 +6396,22 @@
     "text": "selftest_extensions is red: 17 registry switches (14 geyser, pitEdgeStraddleRefused, pitFloorCarriesGround, pitSubmergeCut) are on neither the toggle floor nor TOGGLES_NOT_ON_FLOOR.",
     "ts": "2026-11-16T11:42:21Z",
     "version": "0.1.0"
+   },
+   "finding:RIMMANDRAKE_LIST_FOUNTAIN_ENDS_ON_NETWORK_PANEL": {
+    "accept": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only LiquidPicker* : rc 0 with a case that every end kind with a chooser is listed and editable",
+    "bars": [
+     "monitor_opens_network_panel"
+    ],
+    "by": "JUDGE.judge-1796608921",
+    "claim": null,
+    "class": "problem",
+    "code_sha": null,
+    "proposed_fix": "RM_NetworkMonitor: list Fountain and Hose outflow ends with their choice; ApplyChoiceById sets the fountain's and the reel's chosenLiquid",
+    "status": "open",
+    "tags": [],
+    "text": "monitor_opens_network_panel: the panel model lists tanks, sprinklers, pumps and the monitor only; fountains and outflow hose ends are not listed, and ApplyChoiceById changes only tanks and sprinklers.",
+    "ts": "2026-12-07T02:19:53Z",
+    "version": "0.2.0"
    },
    "finding:RIMMANDRAKE_LIST_TOSS_FLAME_TOGGLE_MOCK_RED_ON_LANDING": {
     "accept": "python3 src/RimMandrake/FlowWorks/northstar/selftest_extensions.py exits 0 with no '- clean mock run not green'; watched it fail at 6120bb02aa.",
@@ -8245,6 +8295,7 @@
    "JUDGE.judge-1795134433",
    "JUDGE.judge-1795794888",
    "JUDGE.judge-1796584913",
+   "JUDGE.judge-1796608921",
    "STEWARD"
   ],
   "spend_tokens": 45401435,
