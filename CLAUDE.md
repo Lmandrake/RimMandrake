@@ -120,7 +120,7 @@ These rules apply in every session, whatever the work.
 - Any seat may add a concept, with no ticket and no ask. Write all that is known. Never shorten a concept.
 - Do not treat a concept as owed work. Nothing starts from `design/pre_design_concepts/`. No sweep, filter or judge ages a concept. Only the user drops a concept.
 - Put a capability for a mod that exists on that mod's next-version list, not in `design/pre_design_concepts/`.
-- When the user picks a concept, the concept leaves the store. Write in its file where it went (a `Went to` line); the file stays in `design/pre_design_concepts/` as the record.
+- When the user picks a concept, it is no longer a concept. Write in its file where it went (a `Went to` line). The file stays in `design/pre_design_concepts/` as the record.
 - Once a week, the Conductor offers the user one card of due concepts (`pre_design_concepts.py due`).
 - Full text: `design/RimMandrake/standing_rulings.md` §Mods keep their own state. Plan: `design/specs/2026-11-22-coordination-every-agent-must-use/plan.md`.
 
