@@ -24,7 +24,7 @@
    "why": "No new start of any kind until after the Archmagi reboot of 2026-12-07; live runs finish. Undo after the reboot: ./pipe on all"
   }
  ],
- "last_act_at": 1796677124.6266665,
+ "last_act_at": 1796678324.1638618,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000664",
@@ -192,10 +192,10 @@
    "store": true
   }
  },
- "rev": 801,
+ "rev": 803,
  "schema": 1,
- "sent_at": 1796677613.5051227,
- "sent_at_utc": "2026-12-07T21:06:53Z",
+ "sent_at": 1796678513.9268208,
+ "sent_at_utc": "2026-12-07T21:21:53Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
