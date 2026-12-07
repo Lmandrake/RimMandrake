@@ -320,6 +320,8 @@
   "src/RimMandrake/rimflow/rerun_relation.py::scope::or-empty": 1,
   "src/RimMandrake/rimflow/rerun_relation.py::Relation._table_at::except-returns-empty": 1,
   "src/RimMandrake/rimflow/rerun_relation.py::Relation.undeclared::or-empty": 1,
+  "src/RimMandrake/rimflow/mod_built.py::code_changes_at::except-returns-empty": 2,
+  "src/RimMandrake/rimflow/mod_built.py::page_not_older_than_code::except-returns-empty": 2,
   "src/RimMandrake/rimflow/rerun_relation.py::code_homes.read::except-returns-empty": 1,
   "src/RimMandrake/rimflow/rerun_relation.py::Relation._mod_py::or-empty": 1,
   "src/RimMandrake/rimflow/rerun_relation.py::Relation._cs_own::or-empty": 1,
@@ -1338,6 +1340,14 @@
   ],
   "src/RimMandrake/rimflow/rerun_relation.py::Relation._table_at::except-returns-empty": [
    "NOT A COLLAPSE: returns None, which touches() reads as unreadable (the check runs)"
+  ],
+  "src/RimMandrake/rimflow/mod_built.py::code_changes_at::except-returns-empty": [
+   "NOT A COLLAPSE: [] is no changed build file: a revision or a code home that cannot be read names no path as build code, so the page check that asks reads the page as owed or stale on its own reading (mod_built boundary page)",
+   "NOT A COLLAPSE: the same, for a read that fails after the tree is open"
+  ],
+  "src/RimMandrake/rimflow/mod_built.py::page_not_older_than_code::except-returns-empty": [
+   "NOT A COLLAPSE: False is not fresh: the page is then read as stale or owed, so the check asks for it again (mod_built boundary page, a-page-older-than-the-code-is-stale)",
+   "NOT A COLLAPSE: the same, for a read that fails after the tree is open"
   ],
   "src/RimMandrake/rimflow/rerun_relation.py::code_homes.read::except-returns-empty": [
    "NOT A COLLAPSE: None is a file that cannot be read, which reads as no code_home.json: the mod's folder is then src/RimMandrake/<Mod> (the Stage 3 check refuses an unusable file by name)"
