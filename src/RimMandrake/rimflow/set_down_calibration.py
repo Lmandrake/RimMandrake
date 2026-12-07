@@ -76,9 +76,9 @@ def judge_case(c):
 def program_of(c):
     """-> "pass" or "refuse": the program half of the gate (filing_gate.decide) on the case, read as the door reads it."""
     own = FG.own_mod_read(FG.own_mod_of(c["unit"]))[0] if c.get("unit") else None
+    _, mod_exists, _ = FG.facts(REPO)
     d = FG.decide(c.get("kind") or "task", c.get("unit") or "u", False, "", "%s: %s" % (c["class"], c["evidence"]),
-                  None, lambda m: any(os.path.isdir(os.path.join(REPO, x, m)) for x in ("design/concepts", "src/RimMandrake")),
-                  own_mod=own)
+                  None, mod_exists, own_mod=own)
     return "pass" if d.ok else "refuse"
 
 

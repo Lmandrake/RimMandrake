@@ -12,6 +12,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
@@ -110,6 +111,12 @@ def t_other_mod_names_a_mod_folder():
     check("a RimStarWars mod folder exists for the door", mod_exists("Armoury"))
     check("a RimMandrake mod folder still exists for the door", mod_exists("FlowWorks"))
     check("a word that is no folder does not", not mod_exists("NoSuchModAnywhere"))
+    import set_down_calibration as SC
+    case = {"unit": UNIT, "kind": "bug", "class": "other-mod", "evidence": "Armoury, the pit cover scene"}
+    with patch.object(FG, "own_mod_of", return_value=FG.own_mod_of(
+            UNIT, read_record=lambda _: {"env": {"RM_CONTROL_MOD": "ExplosiveKnockback"}})):
+        got = SC.program_of(case)
+    check("calibration passes an other-mod set-down that names Armoury", got == "pass", got)
     d = gate(not_now="other-mod: NoSuchMod, its walk scene needs work")
     check("an unknown mod is refused", not d.ok and "mod" in d.text, d)
 
@@ -814,8 +821,19 @@ def t_the_judge_binds_only_when_calibrated():
                   dd.record["judge"]["verdict"] == "REFUSED" and dd.record["judge"]["binds"] is False, dd)
         check("%s: the verdict is logged" % name, len(rows) == 1 and rows[0]["verdict"] == "REFUSED", rows)
     import set_down_judge as SJ
-    check("the binding reads the calibration row's status", SJ.FAMILY == "set_down_judge" and
-          SJ.binding.__code__.co_names.count("status") >= 1)
+    root = scratch("binding_hash")
+    brief = os.path.join(root, "brief.md")
+    registry = os.path.join(root, "calibration.json")
+    with open(brief, "w", encoding="utf-8") as f:
+        f.write("Original brief.\n")
+    row = {"status": "CALIBRATED", "brief": ["brief.md"], "hash": RC.brief_hash(["brief.md"], root)}
+    with open(registry, "w", encoding="utf-8") as f:
+        json.dump({"families": {"set_down_judge": row}}, f)
+    with patch.dict(os.environ, RM_JUDGE_CALIBRATION=registry, RM_CALIBRATION_ROOT=root):
+        check("a CALIBRATED row with a matching brief hash binds", SJ.binding())
+        with open(brief, "a", encoding="utf-8") as f:
+            f.write("Changed brief.\n")
+        check("a CALIBRATED row with a stale brief hash stays in shadow", not SJ.binding())
     planted = [{"id": "c%d" % i, "expect": "pass" if i % 2 else "refuse"} for i in range(10)]
     res = {"cases": [dict(c, got=c["expect"]) for c in planted]}
     check("tolerate 0: every case as planted is CALIBRATED", RC.judge_cases(planted, res)[0] == "CALIBRATED")
