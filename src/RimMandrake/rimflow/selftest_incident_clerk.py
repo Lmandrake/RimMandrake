@@ -88,6 +88,10 @@ def t_a_trigger_line_is_parsed_or_refused():
     check(p, [c[0] for c in cl] == ["metric", "after", "metric"] and cl[0][1:] == ("accounts.system.runway", "<", 10.0)
           and cl[1][1] == IN._epoch("2027-01-15T19:30:00Z") and cl[2][1:] == ("m.x", ">=", 2.5),
           "two metric clauses and a UTC time parse", cl)
+    # a tip-check metric is named by a file path ("tip:red:src/.../selftest_x.py"); the parser refused the "/"
+    path = IN.parse_trigger("tip:red:src/RimMandrake/rimflow/selftest_x.py > 0")
+    check(p, path[0][1:] == ("tip:red:src/RimMandrake/rimflow/selftest_x.py", ">", 0.0),
+          "a metric named by a file path parses", path)
     # a time in the right shape that is no time (hour 24, 30 February) is refused too: kept, it read as an epoch of None
     # and every tick's step raised TypeError, so the whole incident ledger stopped
     for bad in ("", " ; ", "m.x ~ 3", "m.x > lots", "after tomorrow", "after 2027-01-15T19:30", "m.x > 3; nonsense",

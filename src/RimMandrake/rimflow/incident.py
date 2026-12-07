@@ -412,7 +412,7 @@ def program_answer(rt, point):
 
 TRIGGER_OPS = {"<": lambda a, b: a < b, "<=": lambda a, b: a <= b, ">": lambda a, b: a > b, ">=": lambda a, b: a >= b,
                "==": lambda a, b: a == b, "!=": lambda a, b: a != b}
-TRIGGER_METRIC = re.compile(r"^([A-Za-z0-9_.:\-]+)\s*(<=|>=|==|!=|<|>)\s*(-?\d+(?:\.\d+)?)$")
+TRIGGER_METRIC = re.compile(r"^([A-Za-z0-9_.:/\-]+)\s*(<=|>=|==|!=|<|>)\s*(-?\d+(?:\.\d+)?)$")
 TRIGGER_AFTER = re.compile(r"^after\s+(\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d)?)Z$", re.I)
 CLERK_NEWS_EVS = ("reopened", "escalated")      # a rung change: the only state move a held trigger line does not answer
 
