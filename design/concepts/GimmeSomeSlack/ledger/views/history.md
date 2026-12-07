@@ -1,5 +1,5 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":454521,"DISPATCH":30994,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"HOLDER.run-1796569030":830,"HOLDER.run-1796605750":849,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037} body_sha256=1aa4314a3862fd6ad77eef2a5452ede014f1c64ef3dc912fca9574ad10a3e923 -->
-# GimmeSomeSlack — mod ledger history (733 events, merged across shards)
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":454521,"DISPATCH":30994,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"HOLDER.run-1796569030":830,"HOLDER.run-1796605750":849,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037,"JUDGE.judge-1796606538":1115} body_sha256=020acd812f262a8654058ff67559431941a85c21d82521c574e497dae8415dd0 -->
+# GimmeSomeSlack — mod ledger history (734 events, merged across shards)
 
 - 2026-11-16T07:11:06Z BACKFILL#1 spend spend v0.1.0: 
 - 2026-11-16T07:11:06Z BACKFILL#2 stage.accepted stage v0.1.0: offline_build -> blind_challenge: Stage 3 exit: every bar has a check that runs; the one walk bar proves at Stage 8
@@ -734,3 +734,4 @@
 - 2026-12-07T01:20:58Z DISPATCH#86 run.end run v0.4.0: 
 - 2026-12-07T01:20:58Z DISPATCH#87 session.id session v0.4.0: 
 - 2026-12-07T01:23:38Z DISPATCH#88 run.start run v0.4.0: 
+- 2026-12-07T01:35:45Z JUDGE.judge-1796606538#1 finding.open finding:RIMMANDRAKE_STOP_CUT_WIRE_UNLINK_REPOWERING_ITS_NETS v0.4.0: AerialMath.OrderUnlink(Cut, wireWorkIsJob=true) returns Unlinking, which SpanCarriesPower and SpanIsPhysicallyUp read true: a cut wire ordered down would bridge its nets and hang strung until a colonist works it. Lane 2 reads whether a caller reaches it.

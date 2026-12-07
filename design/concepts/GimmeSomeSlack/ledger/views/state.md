@@ -1,6 +1,6 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":454521,"DISPATCH":30994,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"HOLDER.run-1796569030":830,"HOLDER.run-1796605750":849,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037} body_sha256=0f0d2a5574f4a52032e87a2dfa0fdcd514cc723605577844358a9f58d69365c2 -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":454521,"DISPATCH":30994,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"HOLDER.run-1796569030":830,"HOLDER.run-1796605750":849,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037,"JUDGE.judge-1796606538":1115} body_sha256=1d5688c60d4e0997ad1d7f6b4d07da6a8105864203ebf47afea49d957c944213 -->
 # GimmeSomeSlack — mod ledger packet
-version 0.4.0 · stage blind_challenge · 733 events in 10 shards · reducer 1
+version 0.4.0 · stage blind_challenge · 734 events in 11 shards · reducer 1
 holder lease run-1796605750, token 13, last active 2026-12-07T01:14:46Z
 holder session 8ed49e13-c381-4e21-a6b8-98ba8010cd3b, context 130358 of ceiling 400000
 
@@ -9,8 +9,8 @@ holder session 8ed49e13-c381-4e21-a6b8-98ba8010cd3b, context 130358 of ceiling 4
 - next: Let the Dispatch tick launch the 0.4.0 blind round (Stages 4 and 5) on the new and changed bars
 - ruled out: No other refusal at offline_build: every_bar_has_a_check_that_runs and judge_certificate passed; the walk bar owes no scene parts and no MISSING TOOL stop
 
-## Open findings (83)
-(claimed fixes, awaiting a judge, on one line each with the oldest 39 open findings, named without their 'finding:': `modledger.py show --mod GimmeSomeSlack finding:<NAME>`)
+## Open findings (84)
+(claimed fixes, awaiting a judge, on one line each with the oldest 40 open findings, named without their 'finding:': `modledger.py show --mod GimmeSomeSlack finding:<NAME>`)
 - RIMMANDRAKE_GUARD_GSS_RESTRING_TICKS_NAN_SPEED_GOES_NEGATIVE [open, polish · bars restring_cut_span]: Polish: AerialMath.RestringTicks(NaN) returns int.MinValue…
 - RIMMANDRAKE_CLEAR_GSS_FALLEN_WIRE_WALL_CLIP_BETWEEN_SAMPLES [open, polish · bars cords_meet_walls_at_face]: Polish: 23 of 2917 random fallen-wire lays put a ground poi…
 - RIMMANDRAKE_WIDEN_GSS_HOSE_SCAN_ONE_TEST_TWO_BARS on 6d2aeb9c3f
@@ -94,6 +94,7 @@ holder session 8ed49e13-c381-4e21-a6b8-98ba8010cd3b, context 130358 of ceiling 4
 - GSS_CORD_SILENCE_PHANTOM_SPARK [open, problem · bars connectivity_truth]: At a pump fed by an adjacent conduit (vanilla adjacency, th…
 - RIMMANDRAKE_REWORD_GSS_NO_PIPE_BAR_POLES_ON_PURPOSE [open, polish · bars no_hose_in_gss, pipe_pole_switch]: Bar no_hose_in_gss says 'No hose, reel or pipe is drawn by…
 - RIMMANDRAKE_CORRECT_GSS_DRIPLOOPS_COMMENT_SAYS_ON_SHIPS_OFF on 8c13ce03905
+- RIMMANDRAKE_STOP_CUT_WIRE_UNLINK_REPOWERING_ITS_NETS [open, problem · bars unlink_is_colonist_job]: AerialMath.OrderUnlink(Cut, wireWorkIsJob=true) returns Unl…
 
 ## Traps (113) — what a reader would otherwise get wrong (each cut to 60 chars; `modledger.py show --mod GimmeSomeSlack <subject>` for the whole)
 - trap:47-not-48 (VERSION.json): 47, not 48. `VERSION.json` says "47 = 22 + 26"; the sum is…
@@ -316,9 +317,9 @@ spend recorded: USD 147.58, 73397505 tokens
 - closed findings: 63, oldest first (`modledger.py show --mod GimmeSomeSlack <subject>`)
 - tests: 30, oldest first (`modledger.py show --mod GimmeSomeSlack <subject>`)
 - claimed fixes in brief: 44 on one line (name and sha), their claim, test and fix by `show`
-- open findings in brief: the oldest 39 on one line, their fix and accept by `modledger.py show --mod GimmeSomeSlack <subject>`
+- open findings in brief: the oldest 40 on one line, their fix and accept by `modledger.py show --mod GimmeSomeSlack <subject>`
 - his answers and the bars' texts in brief (cut at 100 and 60 chars)
 - traps and refuted causes in brief (texts cut at 60 and 80 chars); traps on closed findings counted, not listed
-- the full history: 733 events (views/history.md; never read whole)
+- the full history: 734 events (views/history.md; never read whole)
 
-cursor: t=2026-12-07T01:23:38Z.1796606618417728365 (modledger.py since --mod GimmeSomeSlack t=2026-12-07T01:23:38Z.1796606618417728365 prints what changed after this packet)
+cursor: t=2026-12-07T01:35:45Z.1796607345056224814 (modledger.py since --mod GimmeSomeSlack t=2026-12-07T01:35:45Z.1796607345056224814 prints what changed after this packet)

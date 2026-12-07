@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "89b2f669c7a5a56f9a47982b99181ef25a7b81afeaabefa2bcb83a8c8608d2bf",
+  "body_sha256": "2827b23b5b20e8a5631df82757852804ef769435b4aef9cf1d171fd57f960fb2",
   "reducer": 1,
   "shards": {
    "BACKFILL": 454521,
@@ -12,7 +12,8 @@
    "HOLDER.run-1796569030": 830,
    "HOLDER.run-1796605750": 849,
    "JUDGE.judge-1794822790": 13753,
-   "JUDGE.judge-1794822890": 2037
+   "JUDGE.judge-1794822890": 2037,
+   "JUDGE.judge-1796606538": 1115
   }
  },
  "state": {
@@ -1212,7 +1213,7 @@
     "ts": "2026-11-19T23:47:37Z"
    }
   },
-  "events": 733,
+  "events": 734,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -3300,6 +3301,22 @@
     "ts": "2026-11-16T11:37:53Z",
     "version": "0.1.0"
    },
+   "finding:RIMMANDRAKE_STOP_CUT_WIRE_UNLINK_REPOWERING_ITS_NETS": {
+    "accept": "python3 design/concepts/GimmeSomeSlack/version/blind_challenge/cycle_1/lane1/run_lane1.py: row L1_WIREJOB_UNLINK_CREATES_NO_POWER PASS",
+    "bars": [
+     "unlink_is_colonist_job"
+    ],
+    "by": "JUDGE.judge-1796606538",
+    "claim": null,
+    "class": "problem",
+    "code_sha": null,
+    "proposed_fix": "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs OrderUnlink: a Cut span never becomes Unlinking (remove at once, as with wire jobs off), so no unlink order creates power or a strung wire",
+    "status": "open",
+    "tags": [],
+    "text": "AerialMath.OrderUnlink(Cut, wireWorkIsJob=true) returns Unlinking, which SpanCarriesPower and SpanIsPhysicallyUp read true: a cut wire ordered down would bridge its nets and hang strung until a colonist works it. Lane 2 reads whether a caller reaches it.",
+    "ts": "2026-12-07T01:35:45Z",
+    "version": "0.4.0"
+   },
    "finding:RIMMANDRAKE_STRAY_GSS_CORDS_A_CELL_OFF_THEIR_LINE": {
     "accept": "python3 design/concepts/GimmeSomeSlack/version/blind_challenge/cycle_1/lane1/run_lane1.py: row L1_CORD_EXCURSION reads PASS. Watched fail 2026-11-15 on 67ddc758e5: lowest 0.56.",
     "bars": [
@@ -3695,7 +3712,8 @@
    "HOLDER.run-1796569030",
    "HOLDER.run-1796605750",
    "JUDGE.judge-1794822790",
-   "JUDGE.judge-1794822890"
+   "JUDGE.judge-1794822890",
+   "JUDGE.judge-1796606538"
   ],
   "spend_tokens": 73397505,
   "spend_usd": 147.584,
