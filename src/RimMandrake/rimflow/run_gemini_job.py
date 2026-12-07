@@ -40,7 +40,7 @@ def read(path):
         return f.read()
 
 
-def run(job):
+def run(job, *, canary=None):
     job = os.path.abspath(job)
     iid = read(os.path.join(job, "item.txt")).strip()
     modelf = os.path.join(job, "model.txt")
@@ -58,12 +58,25 @@ def run(job):
             raise ValueError("run_gemini_job: cwd.txt names a missing directory")
         clone = CL.make_clone(iid, {}, fetch=True)
     result = {"state": "runner failed", "model": model, "account": pool}
+    hook_token = None
     try:
         with open(clonef, "w", encoding="utf-8") as f:
             f.write(clone + "\n")
-        rnd, state = run_rounds(job, clone, model)
-        result = {"rounds": rnd, "state": state, "model": model, "account": pool, "ok": state.startswith("done")}
+        import stop_hold
+        hook_token = stop_hold.ensure_repo_hooks(clone, "agy")
+        canary_res = (canary or (lambda c: stop_hold.start_canary("agy", c)))(clone)
+        if not canary_res.get("ok"):
+            why = str(canary_res.get("why") or "start canary failed")
+            rnd, state = 0, "canary failed: " + why
+            result = {"rounds": rnd, "state": state, "model": model, "account": pool,
+                      "ok": False, "canary": canary_res}
+        else:
+            rnd, state = run_rounds(job, clone, model)
+            result = {"rounds": rnd, "state": state, "model": model, "account": pool, "ok": state.startswith("done")}
     finally:
+        if hook_token is not None:
+            import stop_hold
+            stop_hold.cleanup_repo_hooks(hook_token)
         finish_job(job, clone, result, borrowed=fixed is not None)
     print("ENDED", state, clone)
     return result

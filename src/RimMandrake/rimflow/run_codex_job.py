@@ -39,24 +39,36 @@ CODEX orchestrate itself."). Your working folder is {clone}. Read CLAUDE.md of t
 """
 
 
-def run(job):
+def run(job, *, canary=None):
     job = os.path.abspath(job)
     with open(os.path.join(job, "item.txt"), encoding="utf-8") as f:
         iid = f.read().strip()
     fixed = working_directory(job)
     clone = fixed or CL.make_clone(iid, {}, fetch=True)
     result = {"state": "runner failed"}
+    hook_token = None
     try:
         with open(os.path.join(job, "clone.txt"), "w", encoding="utf-8") as f:
             f.write(clone + "\n")
-        rules = RULES_WHOLE if os.path.exists(os.path.join(job, "whole.txt")) else RULES
-        with open(os.path.join(job, "prompt.md"), encoding="utf-8") as f:
-            prompt = (f.read() + rules).replace("{clone}", clone).replace("{job}", job)
-        sb = CL.job_sandbox(job)
-        r = CL.run_codex(clone, prompt, os.path.join(job, "result.json"), os.path.join(job, "events.jsonl"),
-                         os.path.join(job, "spend.json"), sandbox=sb, timeout=WHOLE_JOB_HANG_S)
-        result = {"run": repr(r), "ok": not r.get("is_error")}
+        import stop_hold
+        hook_token = stop_hold.ensure_repo_hooks(clone, "codex")
+        canary_res = (canary or (lambda c: stop_hold.start_canary("codex", c)))(clone)
+        if not canary_res.get("ok"):
+            why = str(canary_res.get("why") or "start canary failed")
+            result = {"run": "canary failed: " + why, "state": "canary failed: " + why,
+                      "ok": False, "canary": canary_res}
+        else:
+            rules = RULES_WHOLE if os.path.exists(os.path.join(job, "whole.txt")) else RULES
+            with open(os.path.join(job, "prompt.md"), encoding="utf-8") as f:
+                prompt = (f.read() + rules).replace("{clone}", clone).replace("{job}", job)
+            sb = CL.job_sandbox(job)
+            r = CL.run_codex(clone, prompt, os.path.join(job, "result.json"), os.path.join(job, "events.jsonl"),
+                             os.path.join(job, "spend.json"), sandbox=sb, timeout=WHOLE_JOB_HANG_S)
+            result = {"run": repr(r), "ok": not r.get("is_error")}
     finally:
+        if hook_token is not None:
+            import stop_hold
+            stop_hold.cleanup_repo_hooks(hook_token)
         finish_job(job, clone, result, borrowed=fixed is not None)
     print("DONE", clone, fulltext.clip(result["run"], 600, os.path.join(job, "done.json")))
     return result

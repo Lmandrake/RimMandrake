@@ -1,0 +1,663 @@
+#!/usr/bin/env python3
+"""Selftest for stop_hold.py (slice 33: RIMMANDRAKE_BUILD_STOP_HOLD_THREE_HARNESSES_START_CANARY).
+
+Page: design/specs/2026-12-07-stop-hold-three-harnesses/boundary.md.
+Each promise on that page has a `t_` test of the same name here. Offline: runs the real Stop hold subprocess,
+start canary, repo hook installer, launchers with fake providers, and real Augur tap scripts against isolated
+temporary directories.
+"""
+import contextlib
+import io
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+from types import SimpleNamespace
+from unittest.mock import patch
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[2]
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(REPO / "src" / "RimMandrake" / "Utils"))
+
+import filing_gate as FG  # noqa: E402
+import job_clone_return as JCR  # noqa: E402
+import model  # noqa: E402
+import refusal_contract as RC  # noqa: E402
+import time_budget  # noqa: E402
+import stop_hold as SH  # noqa: E402
+
+AUGUR_BIN = Path.home() / "dev" / "MandrakeWorkflows" / "augur" / "bin"
+CODEX_TAP = AUGUR_BIN / "codex_hook_tap.sh"
+AGY_TAP = AUGUR_BIN / "agy_status_tap.sh"
+
+FAILS = []
+
+
+def check(what, ok, got=None):
+    print("  %s  %s" % ("PASS" if ok else "FAIL", what) + ("" if ok else "  got: %r" % (got,)))
+    if not ok:
+        FAILS.append(what)
+
+
+def _clean_env(extra):
+    env = {k: v for k, v in os.environ.items()
+           if not k.startswith(("RM_ROLE_UNIT", "RM_STOP_BLOCKS", "RM_DISPATCHER_STATE",
+                                "RIMFLOW_LEDGER", "RM_REFUSAL_DIR", "RM_STOP_HOLD_ROUTE_DOWN",
+                                "AUGUR_CODEX_STATUS_DIR", "AUGUR_AGY_STATUS_DIR"))}
+    env.update(extra)
+    return env
+
+
+def _run_hook(harness, env, script=None):
+    cmd = [sys.executable, str(script or (HERE / "stop_hold.py"))]
+    if script is None:
+        cmd += ["--harness", harness]
+    p = subprocess.run(cmd, input="{}", capture_output=True, text=True, env=_clean_env(env),
+                       timeout=time_budget.CALL_S)
+    parsed = None
+    if p.stdout.strip():
+        try:
+            parsed = json.loads(p.stdout)
+        except ValueError:
+            parsed = {"_unparsed": p.stdout}
+    return p.returncode, parsed, p.stdout, p.stderr
+
+
+def _refuse(state, unit, iid, title="unfinished work item"):
+    return FG.at_door(
+        "file", iid, title, "bug", unit=unit, owner=False, program="",
+        not_now=None, did_it=None, not_worth_it=None, state_dir=state,
+        facts_fn=lambda: ([], lambda m: False),
+        look_sha=lambda sha: {"looked": False, "why": "test"},
+    )
+
+
+def _init_git_repo(path):
+    subprocess.run(["git", "init", "-q", "-b", "main"], cwd=path, check=True, timeout=time_budget.CALL_S)
+    subprocess.run(["git", "config", "user.name", "Stop Hold Test"], cwd=path, check=True, timeout=time_budget.CALL_S)
+    subprocess.run(["git", "config", "user.email", "test@example.invalid"], cwd=path, check=True,
+                   timeout=time_budget.CALL_S)
+    (path / "tracked.txt").write_text("hello\n", encoding="utf-8")
+    subprocess.run(["git", "add", "tracked.txt"], cwd=path, check=True, timeout=time_budget.CALL_S)
+    subprocess.run(["git", "commit", "-q", "-m", "init"], cwd=path, check=True, timeout=time_budget.CALL_S)
+
+
+def _make_job_fixture(base):
+    pool = base / "scratch"
+    clone = pool / "BENCH" / f"cx-stop-hold-test-{base.name}"
+    clone.parent.mkdir(parents=True)
+    remote = base / "remote.git"
+    subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(remote)], check=True, timeout=time_budget.CALL_S)
+    subprocess.run(["git", "clone", "-q", str(remote), str(clone)], check=True, timeout=time_budget.CALL_S)
+    subprocess.run(["git", "config", "user.name", "Stop Hold Test"], cwd=clone, check=True, timeout=time_budget.CALL_S)
+    subprocess.run(["git", "config", "user.email", "test@example.invalid"], cwd=clone, check=True,
+                   timeout=time_budget.CALL_S)
+    (clone / "tracked").write_text("landed\n", encoding="utf-8")
+    subprocess.run(["git", "add", "tracked"], cwd=clone, check=True, timeout=time_budget.CALL_S)
+    subprocess.run(["git", "commit", "-q", "-m", "landed"], cwd=clone, check=True, timeout=time_budget.CALL_S)
+    subprocess.run(["git", "push", "-q", "origin", "main"], cwd=clone, check=True, timeout=time_budget.CALL_S)
+    job = base / "jobs" / "example"
+    job.mkdir(parents=True)
+    (job / "item.txt").write_text("RIMMANDRAKE_CANARY_TEST_ITEM\n", encoding="utf-8")
+    (job / "prompt.md").write_text("Do work in {clone}.\n", encoding="utf-8")
+    (job / "DONE.md").touch()
+    bin_dir = base / "bin"
+    bin_dir.mkdir()
+    systemctl = bin_dir / "systemctl"
+    systemctl.write_text('#!/bin/sh\nprintf ""\n', encoding="utf-8")
+    systemctl.chmod(0o755)
+    return pool, clone, job, bin_dir
+
+
+def t_each_harness_holds_on_unanswered_refusal_and_allows_clean_end():
+    expected_hold = {"claude": "block", "codex": "block", "agy": "continue"}
+    expected_allow = {"claude": None, "codex": {}, "agy": {"decision": "stop"}}
+
+    with tempfile.TemporaryDirectory() as tmp:
+        state = os.path.join(tmp, "state")
+        blocks = os.path.join(tmp, "blocks")
+        ledger = os.path.join(tmp, "events.jsonl")
+        Path(ledger).write_text("", encoding="utf-8")
+
+        for harness in SH.HARNESSES:
+            unit = f"rm-stop-hold-test-{harness}-1"
+            env = {
+                "RM_ROLE_UNIT": unit,
+                "RM_DISPATCHER_STATE": state,
+                "RM_STOP_BLOCKS_DIR": blocks,
+                "RIMFLOW_LEDGER": ledger,
+            }
+            # Clean unit (no refusals): allowed to end in harness's own form
+            rc, parsed, raw, err = _run_hook(harness, env)
+            check(f"{harness}: no refusal allows end (exit 0)", rc == 0 and parsed == expected_allow[harness],
+                  (rc, parsed, raw, err))
+
+            # Unanswered refusal: held with exit 0 + JSON on stdout
+            iid = f"RIMMANDRAKE_STOP_HOLD_{harness.upper()}_OPEN"
+            _refuse(state, unit, iid, title="open refusal title")
+            rc, parsed, raw, err = _run_hook(harness, env)
+            reason = (parsed or {}).get("reason", "") if isinstance(parsed, dict) else ""
+            check(f"{harness}: open refusal held with exit 0 and JSON decision={expected_hold[harness]}",
+                  rc == 0 and isinstance(parsed, dict) and parsed.get("decision") == expected_hold[harness],
+                  (rc, parsed, err))
+            check(f"{harness}: reason names id, title and three ways",
+                  f"{iid}: open refusal title" in reason
+                  and all(flag in reason for flag in ("--did-it", "--not-now", "--not-worth-it")),
+                  reason)
+
+            # Empty RM_ROLE_UNIT (window): allowed even when another unit has open refusals
+            win_env = dict(env)
+            win_env.pop("RM_ROLE_UNIT")
+            rc, parsed, raw, err = _run_hook(harness, win_env)
+            check(f"{harness}: empty RM_ROLE_UNIT allows end", rc == 0 and parsed == expected_allow[harness],
+                  (rc, parsed, err))
+
+            # Resolved refusal: allowed to end
+            FG.at_door(
+                "file", iid, "t", "bug", unit=unit, owner=False, program="",
+                not_now=None, did_it=None, not_worth_it="cosmetic typo in a log nobody reads",
+                state_dir=state, facts_fn=lambda: ([], lambda m: False),
+                look_sha=lambda sha: {"looked": False, "why": "test"},
+            )
+            rc, parsed, raw, err = _run_hook(harness, env)
+            check(f"{harness}: resolved refusal allows end", rc == 0 and parsed == expected_allow[harness],
+                  (rc, parsed, err))
+
+        # Unknown harness raises ValueError
+        raised = False
+        try:
+            SH.adapt_answer("unknown-harness", True, "why")
+        except ValueError:
+            raised = True
+        check("unknown harness raises ValueError", raised)
+
+
+def t_hold_allows_end_after_three_blocks_with_refusals_on_end_record():
+    expected_hold = {"claude": "block", "codex": "block", "agy": "continue"}
+    expected_allow = {"claude": None, "codex": {}, "agy": {"decision": "stop"}}
+
+    with tempfile.TemporaryDirectory() as tmp:
+        base = Path(tmp)
+        state = str(base / "state")
+        blocks = str(base / "blocks")
+        ledger = str(base / "events.jsonl")
+        Path(ledger).write_text("", encoding="utf-8")
+
+        for harness in SH.HARNESSES:
+            unit = f"rm-stop-hold-3blocks-{harness}"
+            iid = f"RIMMANDRAKE_THREE_BLOCKS_{harness.upper()}"
+            _refuse(state, unit, iid, title="still open after 3 blocks")
+            env = {
+                "RM_ROLE_UNIT": unit,
+                "RM_DISPATCHER_STATE": state,
+                "RM_STOP_BLOCKS_DIR": blocks,
+                "RIMFLOW_LEDGER": ledger,
+            }
+            for step in (1, 2, 3):
+                rc, parsed, _, err = _run_hook(harness, env)
+                reason = (parsed or {}).get("reason", "") if isinstance(parsed, dict) else ""
+                check(f"{harness}: stop {step} of 3 blocks",
+                      rc == 0 and isinstance(parsed, dict) and parsed.get("decision") == expected_hold[harness]
+                      and f"stop {step} of 3" in reason,
+                      (rc, parsed, err))
+            # 4th stop lets the run end
+            rc, parsed, _, err = _run_hook(harness, env)
+            check(f"{harness}: 4th stop lets run end and logs to stderr",
+                  rc == 0 and parsed == expected_allow[harness] and "letting the run end" in err and iid in err,
+                  (rc, parsed, err))
+
+            # End record still carries the unanswered refusal
+            if harness in ("codex", "agy"):
+                job = base / f"job_{harness}"
+                job.mkdir()
+                with patch.dict(os.environ, {"RM_ROLE_UNIT": unit, "RM_DISPATCHER_STATE": state}):
+                    JCR.finish_job(str(job), str(base), {"ok": True}, borrowed=True)
+                done = json.loads((job / "done.json").read_text(encoding="utf-8"))
+                lines = done.get("filing_refusals") or []
+                check(f"{harness}: done.json carries unanswered refusal after 3 blocks",
+                      any(iid in ln and "REFUSED FILING NOT RESOLVED" in ln for ln in lines), done)
+            else:
+                lines = FG.run_end_lines(unit, state)
+                check("claude: run_end_lines carries unanswered refusal after 3 blocks",
+                      any(iid in ln and "REFUSED FILING NOT RESOLVED" in ln for ln in lines), lines)
+
+
+def t_crashing_bad_json_or_timeout_hook_fails_canary_and_blocks_start():
+    import detached_helper as DH
+    import gemini_lane as GL
+    import run_codex_job as RCJ
+    import run_gemini_job as RGJ
+
+    with tempfile.TemporaryDirectory() as tmp:
+        base = Path(tmp)
+        state = base / "state"
+        refusal_dir = base / "refusal_contract"
+        route_book = base / "routes_down.json"
+        env_patch = {
+            "RM_DISPATCHER_STATE": str(state),
+            "RM_REFUSAL_DIR": str(refusal_dir),
+            "RM_STOP_HOLD_ROUTE_DOWN": str(route_book),
+        }
+
+        with patch.dict(os.environ, env_patch):
+            # 1. Healthy installed hooks pass canary for all three harnesses without polluting real state
+            for harness in SH.HARNESSES:
+                ws = base / f"healthy_{harness}"
+                ws.mkdir()
+                _init_git_repo(ws)
+                if harness == "claude":
+                    (ws / ".claude").mkdir()
+                    shutil.copy2(REPO / ".claude" / "settings.json", ws / ".claude" / "settings.json")
+                    hooks_dir = ws / ".claude" / "hooks"
+                    hooks_dir.mkdir()
+                    shutil.copy2(REPO / ".claude" / "hooks" / "filing_refusal_before_stop.py",
+                                 hooks_dir / "filing_refusal_before_stop.py")
+                    # Symlink src so the copied hook imports repo's stop_hold.py
+                    os.symlink(str(REPO / "src"), str(ws / "src"))
+                else:
+                    SH.install_hooks(ws, harness, script=HERE / "stop_hold.py")
+                res = SH.start_canary(harness, ws, host="TestHost", state_dir=str(state),
+                                      route_down_path=route_book)
+                check(f"{harness}: healthy hook passes start canary", res["ok"] is True, res)
+                check(f"{harness}: passing canary leaves no refusal files in real state",
+                      not (state / "filing_refusals").exists(), list(state.rglob("*")) if state.exists() else [])
+
+            # 2. Failure modes: crash (exit 1), bad JSON, allow/wrong decision, timeout, missing config
+            bad_cases = [
+                ("crash", "import sys; sys.stderr.write('boom\\n'); sys.exit(1)", "hook_crashed"),
+                ("bad_json", "print('{not json')", "bad_json"),
+                ("wrong_decision", "import json; print(json.dumps({'decision': 'allow', 'reason': 'nope'}))", "not_refused"),
+                ("timeout", "import time; time.sleep(5)", "timeout"),
+            ]
+            for harness in SH.HARNESSES:
+                for label, code, want_cause in bad_cases:
+                    ws = base / f"bad_{harness}_{label}"
+                    ws.mkdir()
+                    bad_script = ws / "bad_hook.py"
+                    bad_script.write_text(f"#!/usr/bin/env python3\n{code}\n", encoding="utf-8")
+                    cmd = f"{sys.executable} {bad_script}"
+                    if harness == "claude":
+                        (ws / ".claude").mkdir()
+                        (ws / ".claude" / "settings.json").write_text(json.dumps({
+                            "hooks": {"Stop": [{"hooks": [{"type": "command", "command": cmd}]}]}
+                        }), encoding="utf-8")
+                    elif harness == "codex":
+                        (ws / ".codex").mkdir()
+                        (ws / ".codex" / "hooks.json").write_text(json.dumps({
+                            "hooks": {"Stop": [{"hooks": [{"type": "command", "command": cmd}]}]}
+                        }), encoding="utf-8")
+                    else:
+                        (ws / ".agents").mkdir()
+                        (ws / ".agents" / "hooks.json").write_text(json.dumps({
+                            "stop_hold": {"Stop": [{"type": "command", "command": cmd}]}
+                        }), encoding="utf-8")
+                    res = SH.start_canary(
+                        harness, ws, host="TestHost", state_dir=str(state),
+                        route_down_path=route_book, timeout_s=0.4 if label == "timeout" else 5.0,
+                    )
+                    check(f"{harness}: {label} fails canary ({want_cause})",
+                          res["ok"] is False and res.get("cause") == want_cause, res)
+                    down = SH.read_routes_down(route_book)
+                    key = f"TestHost:{harness}"
+                    check(f"{harness}: {label} marks route down",
+                          key in down and down[key]["status"] == "down", down)
+                    alarms = RC._read(RC.alarms_path())
+                    subj = f"stop_hold_canary:TestHost:{harness}"
+                    check(f"{harness}: {label} rings one alarm ({RC.ALARM_ID})",
+                          subj in alarms and alarms[subj]["open"] is True and alarms[subj]["id"] == RC.ALARM_ID,
+                          alarms.get(subj))
+
+                # Missing hook config fails canary
+                empty_ws = base / f"missing_{harness}"
+                empty_ws.mkdir()
+                res = SH.start_canary(harness, empty_ws, host="TestHost", state_dir=str(state),
+                                      route_down_path=route_book)
+                check(f"{harness}: missing hook config fails canary",
+                      res["ok"] is False and res.get("cause") == "missing_hook_config", res)
+
+                # Subsequent passing canary clears route-down and alarm
+                good_ws = base / f"recover_{harness}"
+                good_ws.mkdir()
+                if harness == "claude":
+                    (good_ws / ".claude").mkdir()
+                    (good_ws / ".claude" / "settings.json").write_text(json.dumps({
+                        "hooks": {"Stop": [{"hooks": [{
+                            "type": "command",
+                            "command": f"{sys.executable} {HERE / 'stop_hold.py'} --harness claude"
+                        }]}]}
+                    }), encoding="utf-8")
+                else:
+                    SH.install_hooks(good_ws, harness, script=HERE / "stop_hold.py")
+                res = SH.start_canary(harness, good_ws, host="TestHost", state_dir=str(state),
+                                      route_down_path=route_book)
+                check(f"{harness}: passing canary clears route-down and alarm",
+                      res["ok"] is True
+                      and SH.read_routes_down(route_book).get(f"TestHost:{harness}", {}).get("status") == "up"
+                      and RC._read(RC.alarms_path()).get(f"stop_hold_canary:TestHost:{harness}", {}).get("open") is False,
+                      (res, SH.read_routes_down(route_book), RC._read(RC.alarms_path())))
+
+            # 3. Launcher blocking: crashing hook prevents run_codex_job, run_gemini_job, gemini_lane, detached_helper from starting
+            crash_script = base / "launcher_crash.py"
+            crash_script.write_text("#!/usr/bin/env python3\nimport sys; sys.exit(1)\n", encoding="utf-8")
+
+            # 3a. run_codex_job
+            codex_base = base / "launcher_codex"
+            codex_base.mkdir()
+            pool, clone, job, bin_dir = _make_job_fixture(codex_base)
+            (clone / ".codex").mkdir()
+            (clone / ".codex" / "hooks.json").write_text(json.dumps({
+                "hooks": {"Stop": [{"hooks": [{"type": "command", "command": f"{sys.executable} {crash_script}"}]}]}
+            }), encoding="utf-8")
+            started = []
+            with patch.dict(os.environ, {"RM_SCRATCH_ROOT": str(pool), "RM_RUNS_ROOT": str(codex_base / "runs"),
+                                         "PATH": str(bin_dir) + os.pathsep + os.environ["PATH"]}), \
+                    patch.object(RCJ.CL, "make_clone", return_value=str(clone)), \
+                    patch.object(RCJ.CL, "run_codex", side_effect=lambda *a, **k: started.append("codex")), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                res = RCJ.run(str(job))
+            check("run_codex_job: crashing hook fails canary and does NOT start Codex",
+                  res["ok"] is False and not started and "canary" in str(res.get("state", "")).lower(), (res, started))
+
+            # 3b. run_gemini_job
+            gem_base = base / "launcher_gemini"
+            gem_base.mkdir()
+            pool, clone, job, bin_dir = _make_job_fixture(gem_base)
+            (clone / ".agents").mkdir()
+            (clone / ".agents" / "hooks.json").write_text(json.dumps({
+                "stop_hold": {"Stop": [{"type": "command", "command": f"{sys.executable} {crash_script}"}]}
+            }), encoding="utf-8")
+            started = []
+            with patch.dict(os.environ, {"RM_SCRATCH_ROOT": str(pool), "RM_RUNS_ROOT": str(gem_base / "runs"),
+                                         "PATH": str(bin_dir) + os.pathsep + os.environ["PATH"]}), \
+                    patch.object(RGJ.CL, "make_clone", return_value=str(clone)), \
+                    patch.object(RGJ, "AGY", sys.executable), \
+                    patch.object(RGJ, "run_rounds", side_effect=lambda *a, **k: started.append("agy")), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                res = RGJ.run(str(job))
+            check("run_gemini_job: crashing hook fails canary and does NOT start agy",
+                  res["ok"] is False and not started and "canary" in str(res.get("state", "")).lower(), (res, started))
+
+            # 3c. gemini_lane.run
+            gl_dir = base / "launcher_gl"
+            gl_dir.mkdir()
+            (gl_dir / ".agents").mkdir()
+            (gl_dir / ".agents" / "hooks.json").write_text(json.dumps({
+                "stop_hold": {"Stop": [{"type": "command", "command": f"{sys.executable} {crash_script}"}]}
+            }), encoding="utf-8")
+            started = []
+            res = GL.run(str(gl_dir), "prompt", GL.DEFAULT_MODEL, str(gl_dir), None,
+                         runner=lambda *a, **k: started.append("gl"),
+                         canary=lambda c: SH.start_canary("agy", c, host="TestHost", state_dir=str(state),
+                                                          route_down_path=route_book))
+            check("gemini_lane.run: crashing hook fails canary and does NOT start agy",
+                  res["state"] == "void" and not started and "canary" in res.get("why", "").lower(), (res, started))
+
+            # 3d. detached_helper.canary_gate
+            cl_dir = base / "launcher_claude"
+            cl_dir.mkdir()
+            (cl_dir / ".claude").mkdir()
+            (cl_dir / ".claude" / "settings.json").write_text(json.dumps({
+                "hooks": {"Stop": [{"hooks": [{"type": "command", "command": f"{sys.executable} {crash_script}"}]}]}
+            }), encoding="utf-8")
+            refusal = DH.stop_hold_canary_refusal(str(cl_dir))
+            check("detached_helper: crashing Claude hook fails canary gate before launch",
+                  bool(refusal) and "canary" in refusal.lower(), refusal)
+
+
+def t_augur_tap_still_writes_session_record_with_hold_installed():
+    with tempfile.TemporaryDirectory() as tmp:
+        base = Path(tmp)
+        state = str(base / "state")
+        blocks = str(base / "blocks")
+        ledger = str(base / "events.jsonl")
+        Path(ledger).write_text("", encoding="utf-8")
+
+        # 1. Codex: pre-existing Augur tap in .codex/hooks.json is preserved when install_hooks runs,
+        # and running every Stop hook handler writes Augur's session file AND returns our Stop block.
+        codex_ws = base / "codex_ws"
+        codex_ws.mkdir()
+        (codex_ws / ".codex").mkdir()
+        tap_cmd = f"{CODEX_TAP} Stop" if CODEX_TAP.is_file() else (
+            f"{sys.executable} -c \"import json,os,pathlib,sys; p=json.loads(sys.stdin.read()); "
+            f"d=pathlib.Path(os.environ['AUGUR_CODEX_STATUS_DIR'])/'sessions'; d.mkdir(parents=True,exist_ok=True); "
+            f"(d/(p['session_id']+'.json')).write_text(json.dumps({{'session_id':p['session_id'],'event':'Stop','state':'idle'}}))\""
+        )
+        (codex_ws / ".codex" / "hooks.json").write_text(json.dumps({
+            "hooks": {
+                "SessionStart": [{"hooks": [{"type": "command", "command": f"{CODEX_TAP} SessionStart"}]}],
+                "Stop": [{"hooks": [{"type": "command", "command": tap_cmd}]}],
+            }
+        }, indent=2), encoding="utf-8")
+        SH.install_hooks(codex_ws, "codex", script=HERE / "stop_hold.py")
+        cfg = json.loads((codex_ws / ".codex" / "hooks.json").read_text(encoding="utf-8"))
+        stop_cmds = [h["command"] for g in cfg["hooks"]["Stop"] for h in g.get("hooks", [])]
+        check("codex: install_hooks preserves Augur tap on SessionStart and Stop",
+              "SessionStart" in cfg["hooks"] and any(tap_cmd == c for c in stop_cmds)
+              and any("stop_hold.py" in c for c in stop_cmds), cfg)
+
+        # Execute all Stop handlers (as Codex does) with an open filing refusal
+        unit_c = "rm-codex-job-augur-tap-test"
+        _refuse(state, unit_c, "RIMMANDRAKE_AUGUR_CODEX_OPEN", title="codex refusal")
+        augur_codex_dir = base / "augur_codex"
+        sid = "01a2527d-0000-4000-8000-000000000001"
+        payload = json.dumps({"session_id": sid, "hook_event_name": "Stop", "cwd": str(codex_ws), "model": "gpt-6-luna"})
+        env_c = _clean_env({
+            "RM_ROLE_UNIT": unit_c,
+            "RM_DISPATCHER_STATE": state,
+            "RM_STOP_BLOCKS_DIR": blocks,
+            "RIMFLOW_LEDGER": ledger,
+            "AUGUR_CODEX_STATUS_DIR": str(augur_codex_dir),
+        })
+        answers = []
+        for cmd in stop_cmds:
+            p = subprocess.run(["/bin/sh", "-c", cmd], input=payload, cwd=codex_ws, env=env_c,
+                               capture_output=True, text=True, timeout=time_budget.CALL_S)
+            check(f"codex Stop handler exits 0 ({cmd[:40]})", p.returncode == 0, (p.returncode, p.stderr))
+            if p.stdout.strip():
+                answers.append(json.loads(p.stdout))
+        sess_file = augur_codex_dir / "sessions" / f"{sid}.json"
+        check("codex: Augur tap wrote session record with Stop hold installed", sess_file.is_file(), sess_file)
+        if sess_file.is_file():
+            rec = json.loads(sess_file.read_text(encoding="utf-8"))
+            check("codex: Augur session record has session_id, Stop event, idle state",
+                  rec.get("session_id") == sid and rec.get("event") == "Stop" and rec.get("state") == "idle", rec)
+        check("codex: Stop hold still returned JSON block beside Augur tap",
+              any(a.get("decision") == "block" and "RIMMANDRAKE_AUGUR_CODEX_OPEN" in a.get("reason", "")
+                  for a in answers), answers)
+
+        # 2. agy: pre-existing hook group in .agents/hooks.json is preserved, statusLine tap is untouched and still writes
+        agy_ws = base / "agy_ws"
+        agy_ws.mkdir()
+        (agy_ws / ".agents").mkdir()
+        (agy_ws / ".agents" / "hooks.json").write_text(json.dumps({
+            "existing_group": {"PreToolUse": [{"matcher": "*", "hooks": [{"type": "command", "command": "true"}]}]}
+        }, indent=2), encoding="utf-8")
+        SH.install_hooks(agy_ws, "agy", script=HERE / "stop_hold.py")
+        agy_cfg = json.loads((agy_ws / ".agents" / "hooks.json").read_text(encoding="utf-8"))
+        check("agy: install_hooks preserves existing groups and adds stop_hold",
+              "existing_group" in agy_cfg and "stop_hold" in agy_cfg
+              and any("stop_hold.py" in h.get("command", "") for h in agy_cfg["stop_hold"]["Stop"]), agy_cfg)
+
+        # Run Augur's real agy_status_tap.sh alongside the installed Stop hold
+        augur_agy_dir = base / "augur_agy"
+        cid = "11112222-3333-4444-5555-666677778888"
+        agy_status_payload = json.dumps({
+            "conversation_id": cid,
+            "cwd": str(agy_ws),
+            "model": {"id": "gemini-4-neon-high"},
+            "context_window": {"total_input_tokens": 1000, "context_window_size": 1000000, "remaining_percentage": 99},
+        })
+        env_a = _clean_env({
+            "RM_ROLE_UNIT": "rm-gemini-job-augur-tap-test",
+            "RM_DISPATCHER_STATE": state,
+            "RM_STOP_BLOCKS_DIR": blocks,
+            "RIMFLOW_LEDGER": ledger,
+            "AUGUR_AGY_STATUS_DIR": str(augur_agy_dir),
+            "AUGUR_AGY_STATUS_SILENT": "1",
+        })
+        if AGY_TAP.is_file():
+            p = subprocess.run([str(AGY_TAP)], input=agy_status_payload, cwd=agy_ws, env=env_a,
+                               capture_output=True, text=True, timeout=time_budget.CALL_S)
+            check("agy: Augur status tap exits 0", p.returncode == 0, (p.returncode, p.stderr))
+            agy_sess = augur_agy_dir / "sessions" / f"{cid}.json"
+            check("agy: Augur tap wrote session record and latest.json with Stop hold installed",
+                  agy_sess.is_file() and (augur_agy_dir / "latest.json").is_file(),
+                  (agy_sess.is_file(), (augur_agy_dir / "latest.json").is_file()))
+        else:
+            check("agy: Augur tap script present on host", False, str(AGY_TAP))
+
+        # Stop hold in .agents/hooks.json still holds open refusal for agy
+        _refuse(state, "rm-gemini-job-augur-tap-test", "RIMMANDRAKE_AUGUR_AGY_OPEN", title="agy refusal")
+        agy_cmd = agy_cfg["stop_hold"]["Stop"][0]["command"]
+        p = subprocess.run(["/bin/sh", "-c", agy_cmd], input="{}", cwd=agy_ws, env=env_a,
+                           capture_output=True, text=True, timeout=time_budget.CALL_S)
+        ans = json.loads(p.stdout) if p.stdout.strip() else {}
+        check("agy: Stop hold returns decision=continue beside Augur tap",
+              p.returncode == 0 and ans.get("decision") == "continue"
+              and "RIMMANDRAKE_AUGUR_AGY_OPEN" in ans.get("reason", ""), (p.returncode, ans, p.stderr))
+
+
+def t_repo_hooks_installed_codex_trust_flags_and_no_claude_bare():
+    import detached_helper as DH
+
+    # 1. Repo-level hook files exist and parse cleanly
+    for harness, rel in (("claude", ".claude/settings.json"),
+                         ("codex", ".codex/hooks.json"),
+                         ("agy", ".agents/hooks.json")):
+        path = REPO / rel
+        check(f"{harness}: repo hook config {rel} exists", path.is_file(), str(path))
+        cmds = SH.stop_hold_commands(REPO, harness)
+        check(f"{harness}: repo hook config registers Stop hold command", len(cmds) == 1, cmds)
+
+    # 2. Installing into a clean scratch clone and cleaning up leaves zero untracked dirt
+    with tempfile.TemporaryDirectory() as tmp:
+        ws = Path(tmp) / "clone"
+        ws.mkdir()
+        _init_git_repo(ws)
+        for harness in ("codex", "agy"):
+            token = SH.ensure_repo_hooks(ws, harness, script=HERE / "stop_hold.py")
+            check(f"{harness}: ensure_repo_hooks installs config in scratch clone",
+                  len(SH.stop_hold_commands(ws, harness)) == 1 and token["created"] is True, token)
+            SH.cleanup_repo_hooks(token)
+            status = subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=all"],
+                                             cwd=ws, text=True, timeout=time_budget.CALL_S)
+            check(f"{harness}: cleanup_repo_hooks leaves zero untracked dirt", status == "", status)
+
+    # 3. codex_trust_args reads supported flags without inventing unsupported ones
+    args_174 = SH.codex_trust_args(help_text="Options:\n  --trust\n  --dangerously-bypass-hook-trust\n")
+    check("codex 0.174 help -> --trust and --dangerously-bypass-hook-trust",
+          "--trust" in args_174 and "--dangerously-bypass-hook-trust" in args_174, args_174)
+    args_167 = SH.codex_trust_args(help_text="Options:\n  --dangerously-bypass-hook-trust\n")
+    check("codex 0.167 help -> --dangerously-bypass-hook-trust only (no unsupported --trust)",
+          args_167 == ["--dangerously-bypass-hook-trust"], args_167)
+    args_none = SH.codex_trust_args(help_text="Options:\n  --json\n")
+    check("codex help with neither flag -> []", args_none == [], args_none)
+
+    # 4. check_no_claude_bare refuses --bare; detached_helper.launch_argv never emits --bare
+    raised = False
+    try:
+        SH.check_no_claude_bare(["claude", "-p", "--bare", "hi"])
+    except ValueError:
+        raised = True
+    check("check_no_claude_bare refuses --bare", raised)
+    SH.check_no_claude_bare(["claude", "-p", "--dangerously-skip-permissions", "hi"])
+    check("check_no_claude_bare accepts normal claude argv", True)
+
+    with tempfile.TemporaryDirectory() as tmp:
+        rec = {
+            "unit": "rm-detached-bench-bare-check", "seat": "BENCH", "item": "RIMMANDRAKE_TEST",
+            "model": "sonnet", "clone": tmp, "out": tmp + "/out.json", "err": tmp + "/err.log",
+            "state": tmp, "budget_usd": 0, "max_s": None, "env": {},
+        }
+        argv = DH.launch_argv(rec, "hello", "/usr/bin/claude")
+        check("detached_helper.launch_argv never passes --bare", "--bare" not in argv, argv)
+
+
+def t_unreadable_refusals_or_unwritable_counter_never_loops():
+    expected_allow = {"claude": None, "codex": {}, "agy": {"decision": "stop"}}
+    expected_hold = {"claude": "block", "codex": "block", "agy": "continue"}
+
+    with tempfile.TemporaryDirectory() as tmp:
+        state = os.path.join(tmp, "state")
+        blocks = os.path.join(tmp, "blocks")
+        ledger = os.path.join(tmp, "events.jsonl")
+        Path(ledger).write_text("", encoding="utf-8")
+
+        # 1. Unreadable refusal record: could not look on stderr, allows end
+        for harness in SH.HARNESSES:
+            unit = f"rm-unreadable-{harness}"
+            p = FG.refusals_path(unit, state)
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            Path(p).write_text("{not valid json\n", encoding="utf-8")
+            rc, parsed, _, err = _run_hook(harness, {
+                "RM_ROLE_UNIT": unit, "RM_DISPATCHER_STATE": state,
+                "RM_STOP_BLOCKS_DIR": blocks, "RIMFLOW_LEDGER": ledger,
+            })
+            check(f"{harness}: unreadable refusal record allows end and prints could not look",
+                  rc == 0 and parsed == expected_allow[harness] and "could not look" in err, (rc, parsed, err))
+
+        # 2. Unwritable counter path: did not run on stderr, allows end
+        not_a_dir = os.path.join(tmp, "a_file")
+        Path(not_a_dir).write_text("x", encoding="utf-8")
+        for harness in SH.HARNESSES:
+            unit = f"rm-nocounter-{harness}"
+            _refuse(state, unit, f"RIMMANDRAKE_NOCOUNTER_{harness.upper()}")
+            rc, parsed, _, err = _run_hook(harness, {
+                "RM_ROLE_UNIT": unit, "RM_DISPATCHER_STATE": state,
+                "RM_STOP_BLOCKS_DIR": not_a_dir, "RIMFLOW_LEDGER": ledger,
+            })
+            check(f"{harness}: unwritable counter allows end and prints did not run",
+                  rc == 0 and parsed == expected_allow[harness] and "did not run" in err, (rc, parsed, err))
+
+        # 3. Unordered ticket set under one parent held on all three harnesses
+        unit_set = "rm-unordered-set-unit"
+        evs = [
+            {"seat": "BENCH", "event": "file", "id": "RIMMANDRAKE_PARENT_SET", "title": "parent", "kind": "task",
+             "for": "BENCH", "ts": "2026-12-07T10:00:00Z"},
+            {"seat": "BENCH", "event": "file", "id": "RIMMANDRAKE_CHILD_ONE", "title": "c1", "kind": "task",
+             "for": "BENCH", "caused_by": "RIMMANDRAKE_PARENT_SET", "role_unit": unit_set, "ts": "2026-12-07T10:01:00Z"},
+            {"seat": "BENCH", "event": "file", "id": "RIMMANDRAKE_CHILD_TWO", "title": "c2", "kind": "task",
+             "for": "BENCH", "caused_by": "RIMMANDRAKE_PARENT_SET", "role_unit": unit_set, "ts": "2026-12-07T10:02:00Z"},
+        ]
+        Path(ledger).write_text("\n".join(json.dumps(e) for e in evs) + "\n", encoding="utf-8")
+        for harness in SH.HARNESSES:
+            bdir = os.path.join(tmp, f"blocks_set_{harness}")
+            rc, parsed, _, err = _run_hook(harness, {
+                "RM_ROLE_UNIT": unit_set, "RM_DISPATCHER_STATE": state,
+                "RM_STOP_BLOCKS_DIR": bdir, "RIMFLOW_LEDGER": ledger,
+            })
+            reason = (parsed or {}).get("reason", "") if isinstance(parsed, dict) else ""
+            check(f"{harness}: unordered set under one parent is held",
+                  rc == 0 and isinstance(parsed, dict) and parsed.get("decision") == expected_hold[harness]
+                  and "RIMMANDRAKE_PARENT_SET" in reason and "A SET WITH NO ORDER" in reason,
+                  (rc, parsed, err))
+
+
+def main():
+    tests = (
+        t_each_harness_holds_on_unanswered_refusal_and_allows_clean_end,
+        t_hold_allows_end_after_three_blocks_with_refusals_on_end_record,
+        t_crashing_bad_json_or_timeout_hook_fails_canary_and_blocks_start,
+        t_augur_tap_still_writes_session_record_with_hold_installed,
+        t_repo_hooks_installed_codex_trust_flags_and_no_claude_bare,
+        t_unreadable_refusals_or_unwritable_counter_never_loops,
+    )
+    want = set(sys.argv[1:])
+    for fn in tests:
+        if want and fn.__name__ not in want:
+            continue
+        print(fn.__name__)
+        fn()
+    if FAILS:
+        print(f"FAILED ({len(FAILS)}): {', '.join(FAILS)}")
+        return 1
+    print("ALL PASS")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

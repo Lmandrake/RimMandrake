@@ -1,0 +1,10 @@
+{
+  "stop_hold": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 src/RimMandrake/rimflow/stop_hold.py --harness agy"
+      }
+    ]
+  }
+}

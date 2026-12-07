@@ -1,0 +1,17 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_stop_hold.py",
+  "seconds": 4,
+  "inputs": [
+    "design/specs/2026-12-07-stop-hold-three-harnesses/boundary.md",
+    "src/RimMandrake/rimflow/stop_hold.py",
+    ".claude/hooks/filing_refusal_before_stop.py",
+    ".claude/settings.json",
+    ".codex/hooks.json",
+    ".agents/hooks.json",
+    "src/RimMandrake/rimflow/run_codex_job.py",
+    "src/RimMandrake/rimflow/run_gemini_job.py",
+    "src/RimMandrake/rimflow/gemini_lane.py",
+    "src/RimMandrake/rimflow/detached_helper.py"
+  ],
+  "_why": "One-decider slice 33: Stop hold for Claude, Codex and Gemini with 3-block cap, start canary and Augur tap coexistence"
+}

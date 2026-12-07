@@ -2422,6 +2422,15 @@ def control_spec(rec, unit, item, model, seat):
     return spec
 
 
+def stop_hold_canary_refusal(clone):
+    """Run the Claude Stop hold start canary in `clone` (design section 11.2). -> refusal string on failure, else None."""
+    import stop_hold
+    res = stop_hold.start_canary("claude", clone)
+    if not res.get("ok"):
+        return "refused: Claude Stop hold start canary failed (%s): %s" % (res.get("cause"), res.get("why"))
+    return None
+
+
 def clone_can_start(clone):
     """True when a unit can start in `clone`: the directory holds the claude_bounded.sh the unit's argv runs."""
     return os.path.isfile(os.path.join(clone, "src", "RimMandrake", "Utils", "claude_bounded.sh"))
@@ -2541,9 +2550,19 @@ def _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, 
         shared_start_plan(rec, root)
         write_record(rec, root)
         import control as C     # the one admission point (control.py): a switch, his hold or a duplicate refuses here
+        import stop_hold as SH
+        argv = launch_argv(rec, msg, claude_bin())
+        SH.check_no_claude_bare(argv)
+        if runner is subprocess.run:
+            bad_canary = stop_hold_canary_refusal(clone)
+            if bad_canary:
+                rec["status"] = "refused"
+                rec["why"] = bad_canary
+                write_record(rec, root)
+                return 2, "REFUSED %s: %s" % (unit, bad_canary)
         cspec = control_spec(rec, unit, item, model, seat)
         try:
-            r = C.launch_unit(launch_argv(rec, msg, claude_bin()), cspec, runner=runner, clone=rec.get("clone"),
+            r = C.launch_unit(argv, cspec, runner=runner, clone=rec.get("clone"),
                               # budget: danger=a hung launch holds its caller; longest=1.3s (admission to start of 1057 runs,
                               # budget: control.db)
                               capture_output=True, text=True, timeout=60, stdin=subprocess.DEVNULL)

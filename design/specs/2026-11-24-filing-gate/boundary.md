@@ -224,8 +224,10 @@ there is of a promise here. The hook has its own selftest, `.claude/hooks/selfte
 - Evidence of 12 characters or more, and a why of 12 characters or more. Danger: a one-word reason ("busy") passes.
   Evidence that it happens: none yet; the shortest true evidence is a unit name or a tool name with a verb, which is
   longer.
-- The Stop hook blocks at most 2 times per unit (the same bound as `role_result_before_stop.py`). Danger: a run ends
-  with a refusal not resolved. Then the run-end text names it to the Conductor.
+- The Stop hook blocks at most 3 times per unit (`stop_hold.MAX_BLOCKS`, slice 33:
+  `design/specs/2026-12-07-stop-hold-three-harnesses/boundary.md`). Danger: a model that answers DONE without repairing
+  loops without end (Codex did so in 2 of 6 measured holds); after 3 blocks the run ends and the end record still names
+  each refusal.
 - `--did-it` accepts a sha when git cannot be read. Danger: an unchecked sha. The record says `could not look`.
 - A test that sets for its filing the same unit that its run has is read as a window. Danger: that test gets no gate.
   Evidence that it happens: none; the gate's own tests use units that no run has.

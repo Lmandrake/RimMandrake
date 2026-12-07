@@ -354,7 +354,7 @@ def agy_exe():
 RUN_HANG_S = 24 * 60 * 60
 
 
-def run(clone, prompt, model, job, effect, *, runner=subprocess.run, check=None):
+def run(clone, prompt, model, job, effect, *, runner=subprocess.run, check=None, canary=None):
     """Run one named agy model (gemini-* or claude-*) and keep the provider answer separate from the checked outcome."""
     import codex_lane
 
@@ -363,12 +363,26 @@ def run(clone, prompt, model, job, effect, *, runner=subprocess.run, check=None)
     if not usable_model(model):
         return dict(record, state="refused",
                     why="name a gemini- or claude- model listed by 'agy models', for example " + DEFAULT_MODEL)
-    argv = [agy_exe(), "--print", prompt, "--model", model, "--dangerously-skip-permissions"]
+    hook_token = None
+    run_canary = canary is not None or runner is subprocess.run
     try:
-        result = runner(argv, cwd=clone, stdin=subprocess.DEVNULL, capture_output=True, text=True,
-                        timeout=RUN_HANG_S)
-    except (OSError, subprocess.SubprocessError) as exc:
-        return dict(record, state="void", why=str(exc))
+        if run_canary:
+            import stop_hold
+            hook_token = stop_hold.ensure_repo_hooks(clone, "agy")
+            canary_res = (canary or (lambda c: stop_hold.start_canary("agy", c)))(clone)
+            if not canary_res.get("ok"):
+                why = str(canary_res.get("why") or "start canary failed")
+                return dict(record, state="void", why="canary failed: " + why, canary=canary_res)
+        argv = [agy_exe(), "--print", prompt, "--model", model, "--dangerously-skip-permissions"]
+        try:
+            result = runner(argv, cwd=clone, stdin=subprocess.DEVNULL, capture_output=True, text=True,
+                            timeout=RUN_HANG_S)
+        except (OSError, subprocess.SubprocessError) as exc:
+            return dict(record, state="void", why=str(exc))
+    finally:
+        if hook_token is not None:
+            import stop_hold
+            stop_hold.cleanup_repo_hooks(hook_token)
     answer = result.stdout or ""
     Path(job, "answer.md").write_text(answer, encoding="utf-8")
     if result.returncode:

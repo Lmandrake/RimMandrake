@@ -68,12 +68,15 @@ with tempfile.TemporaryDirectory() as tmp:
     check("RIMMANDRAKE_HOOK_TEST_ONE_LEFT: some work left here" in reason, "the block names the id and the title", reason)
     check(all(w in reason for w in ("--did-it", "--not-now", "--not-worth-it")), "the block names the three ways", reason)
 
-    # 4. a second block, then the run may end (MAX_BLOCKS = 2), and stderr says so
+    # 4. second and third blocks, then the run may end (MAX_BLOCKS = 3), and stderr says so
     rc, out, err = hook(env)
-    check(rc == 0 and out.get("decision") == "block" and "stop 2 of 2" in out.get("reason", ""), "the second stop: block 2 of 2",
+    check(rc == 0 and out.get("decision") == "block" and "stop 2 of 3" in out.get("reason", ""), "the second stop: block 2 of 3",
           (rc, out))
     rc, out, err = hook(env)
-    check(rc == 0 and out == {} and "letting the run end" in err, "the third stop: the run ends, stderr says so", (rc, out, err))
+    check(rc == 0 and out.get("decision") == "block" and "stop 3 of 3" in out.get("reason", ""), "the third stop: block 3 of 3",
+          (rc, out))
+    rc, out, err = hook(env)
+    check(rc == 0 and out == {} and "letting the run end" in err, "the fourth stop: the run ends, stderr says so", (rc, out, err))
 
     # 5. resolved (did): silent, with a fresh counter
     unit2 = "rm-detached-bench-hooktest-2"
