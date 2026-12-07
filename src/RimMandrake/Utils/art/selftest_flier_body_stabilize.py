@@ -257,6 +257,42 @@ def t_a_body_edit_in_transparent_wing_source_is_changed(B=None):
           eq["verdict"] == "CHANGED 1 px" and eq["changed_px"] == 1, str(eq)[:200])
 
 
+def t_a_near_wing_with_falloff_exclude_is_excused(B=None):
+    """When a facing excludes lower body parts from the falloff distance map (`falloff_exclude`), a near ("over") wing
+    swings further over those excluded body parts. `_wing_envelopes` must apply the same `falloff_exclude` so the body
+    under that wider sweep reads IDENTICAL, while an edit outside the sweep still reads CHANGED."""
+    import tempfile
+    from PIL import Image
+    B = body_layer() if B is None else B
+    master = frames(lambda k: B)[1].copy()
+    # Add a wing on the left that swings down-right over the lower body when the lower body is excluded from falloff
+    master[60:84, 16:68] = (230, 200, 40, 255)
+    fc_ex = {"protect": [[[68, 28], [94, 28], [94, 84], [68, 84]]],
+             "falloff": 60,
+             "falloff_exclude": [[[0, 84], [N, 84], [N, N], [0, N]]],
+             "order": "over",
+             "wings": [{"poly": [[10, 56], [68, 56], [68, 86], [10, 86]], "hinge": [68, 72], "sign": 1,
+                        "poses": [[0, 1.0], [20, 1.0], [40, 1.0], [20, 1.0]]}]}
+    # Directly simulate what compose_facing produces when falloff_exclude is honoured so this test fails before
+    # _wing_envelopes honours falloff_exclude even if tested independently
+    plate, wings = S.FC.split(master, fc_ex)
+    body_ex = (plate[..., 3] > 0) & ~(wings[0][..., 3] > 0) & ~S.FC.poly_mask((N, N), fc_ex["falloff_exclude"])
+    comp = [S.FC.over(plate, S.FC.bend(wings[0], body_ex, [68, 72], deg, 1.0, 1.0, 60)) for deg, _ in fc_ex["wings"][0]["poses"]]
+    with tempfile.TemporaryDirectory() as td:
+        paths = [Path(td) / f"F_{i + 1}_east.png" for i in range(4)]
+        for p, a in zip(paths, comp):
+            Image.fromarray(a, "RGBA").save(p)
+        eq = S.exported_body_equality(paths, fc_ex, 0)
+        check("EXPORTED body: near wing with falloff_exclude over excluded body is excused, not CHANGED",
+              eq["verdict"] == "IDENTICAL" and eq["excused_under_near_wing_px"] > 0, str(eq)[:200])
+        a = np.asarray(Image.open(paths[2]).convert("RGBA")).copy()
+        a[40:43, 79:82, :3] = 255 - a[40:43, 79:82, :3]
+        Image.fromarray(a, "RGBA").save(paths[2])
+        eq2 = S.exported_body_equality(paths, fc_ex, 0)
+        check("EXPORTED body: with falloff_exclude a body edit outside the sweep is still CHANGED 9 px",
+              eq2["changed_px"] == 9, str(eq2)[:200])
+
+
 def near_wing(k):
     """A side view's near wing: a textured blade drawn OVER the body, sweeping across its lower half."""
     a = np.zeros((N, N, 4), np.uint8)
@@ -340,6 +376,7 @@ def main() -> int:
     t_a_near_wing_source_is_excused(B)
     t_a_body_edit_beside_a_near_wing_is_changed(B)
     t_a_body_edit_in_transparent_wing_source_is_changed(B)
+    t_a_near_wing_with_falloff_exclude_is_excused(B)
     near_wing_cases(B)
     # Owner's line test: eye line and shoulder line must stay put on a static body and must SEE a bob and a turn.
     # the body annotation hugs the body here, as the real sets' do (BODY_POLY is loose and takes in wing pixels)

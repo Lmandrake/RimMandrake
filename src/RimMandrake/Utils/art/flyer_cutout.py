@@ -26,6 +26,8 @@ Config (JSON, one per flip-book set):
   scale shrinks/grows it about the hinge. order "under" draws the plate over the wings, "over" the wings over it;
   a wing may carry its own "order" (side views: far wing under, near wing over). A wing with "copy": true moves a
   copy of its pixels and leaves the master's wing in the plate (a folded wing hiding a body the static never painted).
+  A facing may set "falloff_exclude": [[[x, y], ...], ...] to keep those body parts static in the plate while leaving
+  them out of bend()'s falloff distance map (e.g. legs near a lower wing tip that would otherwise shear the tip).
   `poses` may instead be `"cycle": {"amp": A, "bias": B, "scale_amp": S}`: deg_k = B + A*cos(2*pi*k/N + phase), with
   phase 0 for even N (ping-pong: frame N copies frame 2) and pi/(2N) for odd N (every frame distinct).
 
@@ -309,10 +311,20 @@ def poses_of(wg: dict, n: int) -> list[list[float]]:
     return cycle_poses(n, c["amp"], c.get("bias", 0.0), c.get("scale_amp", 0.0))
 
 
+def falloff_body(plate: np.ndarray, wings: list[np.ndarray], fc: dict) -> np.ndarray:
+    """Body mask whose distance map drives bend() falloff (plate minus wing seam). With `"falloff_exclude"`
+    (polygons), pixels inside those polygons stay static in the plate but leave the distance map so nearby legs or
+    lower body parts do not drag a swinging wing tip into a sheared hook."""
+    body = (plate[..., 3] > 0) & ~np.logical_or.reduce([w_[..., 3] > 0 for w_ in wings])   # plate minus the seam band
+    if fc.get("falloff_exclude"):
+        body = body & ~poly_mask(plate.shape[:2], fc["falloff_exclude"])
+    return body
+
+
 def compose_facing(master: np.ndarray, fc: dict, n: int) -> tuple[list[np.ndarray], np.ndarray, list[np.ndarray]]:
     """Frames, the plate, and per frame the mask of pixels an OVER wing paints (where the plate may not show)."""
     plate, wings = split(master, fc)
-    body = (plate[..., 3] > 0) & ~np.logical_or.reduce([w_[..., 3] > 0 for w_ in wings])   # plate minus the seam band
+    body = falloff_body(plate, wings, fc)
     frames, covers = [], []
     for k in range(n):
         acc = np.zeros_like(master, dtype=np.uint8)

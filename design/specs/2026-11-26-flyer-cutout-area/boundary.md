@@ -1,6 +1,6 @@
 # BOUNDARY: area-sampled squash poses and a kept belly in the flyer cut-out bake, with their checks, Design Version 0.1.0
 
-Code: `src/RimMandrake/Utils/art/flyer_cutout.py` (`area_rows`, `bend`, `source_master`, `pale_body`, `split`, `compose_facing`, `build`)
+Code: `src/RimMandrake/Utils/art/flyer_cutout.py` (`area_rows`, `bend`, `source_master`, `pale_body`, `falloff_body`, `split`, `compose_facing`, `build`)
 and `src/RimMandrake/Utils/art/flyer_eye_checks.py` (`alias`, `ref_bend`, `installed_rows`, `belly`, the SQUASH row).
 Items: `RIMMASTER_AUDIT_CUTOUT_EASTS_THIRTEEN_SHARE_SQUASH_NOISE` and
 `RIMMASTER_FIX_PORG_WINGS_RIP_BELLY_ACCEPTED_FROM_STILLS`, written 2026-11-26 by work bundle
@@ -24,6 +24,8 @@ south wings. `keep_pale` keeps body-pale pixels in the plate.
   canvas, for a static that draws no wing (study 3.1 recipe 2; item `FLYER_TIER_ONE_REBUILD_REDO_ROWS_FIRST`).
   A wing may set `"copy": true` (added 2026-12-06,
   `FLYER_TIER_FOUR_REBUILD_UNRULED_AT_SITTING`, for Krizzak, whose static paints no abdomen under its folded wings).
+  A facing may set `"falloff_exclude": [[[x, y], ...], ...]` (added 2026-12-06, `SOORRAK_REPAIR_EAST_TIP_SHEARS_NEAR_LEGS`,
+  for body parts such as legs that stay static in the plate but must not enter the falloff distance map).
 
 ## DOES NOT SURVIVE (not promised)
 
@@ -41,6 +43,10 @@ south wings. `keep_pale` keeps body-pale pixels in the plate.
 - **a-copy-wing-leaves-the-plate-whole.** A wing with `"copy": true` moves a copy of its master pixels and leaves them
   in the plate, so the plate equals the master and a lifted copy opens no see-through hole; a later wing still cannot
   take the pixels it claimed. Without `copy` the wing leaves the plate as before.
+- **falloff-exclude-frees-the-wing-from-excluded-body-parts.** With `falloff_exclude`, pixels inside those polygons
+  stay static in the plate while `bend()` excludes them from its falloff distance map, so a wing tip near an excluded
+  leg swings to its full pose instead of shearing; `alias` honours the same distance map, and without `falloff_exclude`
+  the bake is unchanged.
 - **a-wing-layer-carrying-belly-is-red.** `belly` reads RED (exit 1) for a wing layer holding over `BELLY_MAX` body-pale
   pixels, GREEN with `keep_pale`, and UNMEASURED (exit 2) with no frames to read.
 

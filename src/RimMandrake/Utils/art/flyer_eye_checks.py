@@ -215,7 +215,7 @@ def alias_rows(config: dict, src: Path, only: str | None = None) -> tuple[list[t
             continue
         master = np.asarray(Image.open(paths[fc["master"] - 1]).convert("RGBA"))
         plate, wings = FC.split(master, fc)
-        body = (plate[..., 3] > 0) & ~np.logical_or.reduce([w_[..., 3] > 0 for w_ in wings])
+        body = FC.falloff_body(plate, wings, fc)
         n = len(paths)
         for wg, layer in zip(fc["wings"], wings):
             fo = int(wg.get("falloff", fc.get("falloff", round(FC.FALLOFF * master.shape[1]))))

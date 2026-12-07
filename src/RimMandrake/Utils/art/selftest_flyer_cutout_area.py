@@ -292,13 +292,65 @@ def t_a_copy_wing_leaves_the_plate_whole(t: Path) -> list[str]:
     return out
 
 
+def t_falloff_exclude_frees_the_wing_from_excluded_body_parts(t: Path) -> list[str]:
+    """`falloff_exclude` keeps excluded body parts (e.g. legs near a lower wing tip) static in the plate while
+    removing them from bend()'s falloff distance map, so the wing tip rotates freely instead of shearing into a hook.
+    Without `falloff_exclude`, the nearby leg drags the tip back (contrast case)."""
+    base = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
+    d = ImageDraw.Draw(base)
+    d.rectangle([60, 24, 96, 56], fill=(90, 90, 90, 255))          # upper body / neck anchor
+    d.rectangle([10, 40, 59, 54], fill=(220, 200, 140, 255))      # wing extending left
+    no_leg = np.array(base)
+    with_leg = no_leg.copy()
+    with_leg[62:110, 12:34] = (70, 55, 45, 255)                   # leg directly below the wing tip
+    fc_plain = {"master": 1, "order": "over", "falloff": 36,
+                "protect": [[[60, 24], [96, 24], [96, 56], [60, 56]]],
+                "wings": [{"poly": [[0, 20], [60, 20], [60, 58], [0, 58]], "hinge": [60, 47], "sign": 1,
+                           "poses": [[0, 1.0], [10, 1.0], [20, 1.0], [10, 1.0]]}]}
+    fc_ex = dict(fc_plain, falloff_exclude=[[[0, 58], [128, 58], [128, 128], [0, 128]]])
+    frames_plain, _, _ = FC.compose_facing(with_leg, fc_plain, 4)
+    frames_ex, plate_ex, covers_ex = FC.compose_facing(with_leg, fc_ex, 4)
+    frames_ref, _, _ = FC.compose_facing(no_leg, fc_plain, 4)
+    out = []
+    if FC.plate_identical(frames_ex, plate_ex, covers_ex) != 1.0:
+        out.append(f"falloff_exclude: plate not identical ({FC.plate_identical(frames_ex, plate_ex, covers_ex)})")
+    # Leg pixels outside the wing sweep (bottom of leg) stay identical to master in every frame
+    if not all(np.array_equal(fr[92:110, 12:34], with_leg[92:110, 12:34]) for fr in frames_ex):
+        out.append("falloff_exclude: excluded leg pixels did not stay static in the plate")
+    # Wing tip (x in 10..34) in frame 3: with falloff_exclude it must swing noticeably lower than plain,
+    # and match the leg-free reference on the wing colour pixels
+    wing_col = np.array([220, 200, 140])
+    def tip_mean_y(fr):
+        m = (fr[..., 3] > 128) & (np.abs(fr[..., :3].astype(int) - wing_col).max(-1) < 30)
+        ys, xs = np.nonzero(m)
+        sel = xs <= 34
+        return float(ys[sel].mean()) if sel.any() else float("nan")
+    y_plain, y_ex, y_ref = tip_mean_y(frames_plain[2]), tip_mean_y(frames_ex[2]), tip_mean_y(frames_ref[2])
+    if not (y_ex > y_plain + 3.0):
+        out.append(f"falloff_exclude did not free wing tip from leg: plain y={y_plain:.1f}, ex y={y_ex:.1f}, ref y={y_ref:.1f}")
+    if abs(y_ex - y_ref) > 0.25:
+        out.append(f"falloff_exclude tip differs from leg-free reference: ex y={y_ex:.2f}, ref y={y_ref:.2f}")
+    # Also verify flyer_eye_checks.alias honours falloff_exclude (no crash, GREEN when area=True)
+    src = t / "fex_src"
+    src.mkdir(exist_ok=True)
+    for k in range(1, 5):
+        Image.fromarray(with_leg, "RGBA").save(src / f"{PREFIX}{k}_east.png")
+    sq_wing = dict(fc_ex["wings"][0], poses=[[0, 1.0, 1.0], [10, 1.0, 0.3], [20, 1.0, 0.3], [10, 1.0, 1.0]])
+    rc, txt = tool(t, {"set": "Ex", "prefix": PREFIX, "facings": {"east": dict(fc_ex, area=True, wings=[sq_wing])}},
+                   "alias", "--src", str(src))
+    if rc != 0 or "ALIAS   Ex: GREEN" not in txt:
+        out.append(f"alias with falloff_exclude + area did not read GREEN (rc {rc}): {txt[-250:]}")
+    return out
+
+
 def main() -> int:
     fails = 0
     for test in (t_a_facing_without_area_bakes_as_before, t_a_squashed_pose_with_area_reads_every_row,
                  t_the_squash_row_honours_area, t_build_re_bakes_from_the_recorded_source,
                  t_the_baked_row_reads_the_shipped_frames, t_a_facing_it_cannot_read_is_unmeasured,
                  t_keep_pale_keeps_the_belly_in_the_plate, t_a_wing_layer_carrying_belly_is_red,
-                 t_a_wing_source_turns_the_whole_wing, t_a_copy_wing_leaves_the_plate_whole):
+                 t_a_wing_source_turns_the_whole_wing, t_a_copy_wing_leaves_the_plate_whole,
+                 t_falloff_exclude_frees_the_wing_from_excluded_body_parts):
         with tempfile.TemporaryDirectory() as d:
             errs = test(Path(d))
         print(("FAIL " if errs else "ok   ") + test.__name__ + "".join("\n     " + e for e in errs))

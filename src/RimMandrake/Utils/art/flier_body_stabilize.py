@@ -418,7 +418,7 @@ def measure_facing(frames: list[np.ndarray], mask: np.ndarray, named_parts: dict
 
 # ---------------------------------------------------------------------------------------------------------------
 # Gates independent of the localiser (GPT review 2026-10-21): exported-PNG body equality and wing motion.
-def _wing_envelopes(fc: dict, shape, n: int) -> list[np.ndarray]:
+def _wing_envelopes(fc: dict, shape, n: int, ref: np.ndarray | None = None) -> list[np.ndarray]:
     """Per frame, every pixel a NEAR ("over") wing may paint: its whole polygon (minus protect; with `wing_src`, the
     source layer's opaque pixels in the polygon, protect included) bent through that
     frame's configured pose the way flyer_cutout.compose_facing bends the wing, dilated 2 px for resampling. An
@@ -426,6 +426,10 @@ def _wing_envelopes(fc: dict, shape, n: int) -> list[np.ndarray]:
     prot = FC.poly_mask(shape, fc.get("protect"))
     wing_all = FC.poly_mask(shape, [w["poly"] for w in fc.get("wings", [])])
     body = prot | ~wing_all
+    if ref is not None:
+        body = body & (ref[..., 3] > 0)
+    if fc.get("falloff_exclude"):
+        body = body & ~FC.poly_mask(shape, fc["falloff_exclude"])
     default = fc.get("order", "under")
     out = [np.zeros(shape, bool) for _ in range(n)]
     for wg in fc.get("wings", []):
@@ -478,7 +482,7 @@ def exported_body_equality(paths: list[Path], fc: dict, ref_idx: int) -> dict:
         if ring.any() and region[ring].all():
             holes |= blob
     try:
-        env = _wing_envelopes(fc, ref.shape[:2], len(frames))
+        env = _wing_envelopes(fc, ref.shape[:2], len(frames), ref)
     except SystemExit as exc:                               # pose count does not match the frame count
         return {"verdict": "UNMEASURED", "why": str(exc)}
     changed, excused, per = 0, 0, []
@@ -995,7 +999,7 @@ def main(argv=None) -> int:
             worst_rc = max(worst_rc, 2)
             continue
         try:
-            occl = np.any(_wing_envelopes(fc, fr[0].shape[:2], len(fr)), 0)
+            occl = np.any(_wing_envelopes(fc, fr[0].shape[:2], len(fr), fr[0]), 0)
         except SystemExit:                                  # pose count does not match the frame count
             occl = None
         res = measure_facing(fr, mask, fc.get("parts"), coverage(fc, facing, mask), occl)

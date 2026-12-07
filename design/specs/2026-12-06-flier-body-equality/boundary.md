@@ -19,6 +19,7 @@ CHANGED (2026-12-06: 28439 px changed, 7577 not excused) on frames that are body
 
 - **a-cut-out-facing.** A facing of a `flyer_cutout_sets/<Set>.json` with `protect` and `wings`, each wing with a
   `poly`, `hinge` and poses; a wing or the facing may set `wing_src` (`{"path", "rev", "pad"}`, as `flyer_cutout`
+  reads it), and a facing may set `falloff_exclude` (polygons excluded from the falloff distance map, as `flyer_cutout`
   reads it). Its exported frames on one canvas size, at least 2.
 
 ## DOES NOT SURVIVE (not promised)
@@ -33,3 +34,6 @@ CHANGED (2026-12-06: 28439 px changed, 7577 not excused) on frames that are body
   a body-locked bake reads IDENTICAL.
 - **a-body-edit-beside-a-near-wing-is-changed.** The wider envelope hides nothing else: a body edit outside the near
   wing's sweep still reads CHANGED by its exact pixel count.
+- **a-near-wing-with-falloff-exclude-is-excused.** For a near wing whose facing sets `falloff_exclude`, `_wing_envelopes`
+  excludes those same polygons from its falloff distance map so the body under the wider wing sweep reads IDENTICAL,
+  while a body edit outside the sweep still reads CHANGED.
