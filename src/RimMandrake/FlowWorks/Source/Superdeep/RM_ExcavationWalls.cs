@@ -1177,30 +1177,55 @@ namespace RimMandrake.FlowWorks
 				+ " window=" + wx0.ToString("0.0", inv) + "," + wx1.ToString("0.0", inv) + "," + wz0.ToString("0.0", inv) + "," + wz1.ToString("0.0", inv);
 		}
 
-		/// <summary>Live proof readout for scene_pit_depth_look: verifies wall/shade/floor depth progression, equal-drop
-		/// nested walls, and uniform thin black edge line width.</summary>
+		/// <summary>Live proof readout for scene_pit_depth_look (FlowWorks 0.2.0 pit_depth_reads_beside_pawn): for each dug square named in
+		/// <paramref name="arg"/> ("x,z;x,z;...") the depth, the four neighbour levels and the liquid level the MAP holds there, and the wall
+		/// height, side widths, edge line, floor shade and visible floor the wall layer draws from them (the same PlanStep and
+		/// NormalizeNestedWalls calls as Build, on the same NeighbourLevel reads); and for each spawned pawn the depth of its own square and
+		/// the deepest square beside it. Readings only: the verdicts are the scene's, in Python.
+		/// -> "PITLOOK cells=N pawns=M|PITCELL x=.. z=.. d=.. n=.. s=.. w=.. e=.. lv=.. wall=.. left=.. right=.. edge=.. shade=.. floor=..|PITPAWN x=.. z=.. own=.. beside=.."</summary>
 		public static string ProofPitDepthLook(string arg)
 		{
 			Map map = Find.CurrentMap;
 			if (map == null) return "REFUSED: no map";
-			var g4 = new RM_PitReliefMath.StepPlan();
-			RM_PitLookMath.NormalizeNestedWalls(ref g4, 4, 0, 0, 0, 0, 0f);
-			var n4 = new RM_PitReliefMath.StepPlan();
-			RM_PitLookMath.NormalizeNestedWalls(ref n4, 8, 4, 4, 4, 4, 0f);
-			bool nestedEqual = System.Math.Abs(g4.T - n4.T) < 1e-6f && System.Math.Abs(g4.L - n4.L) < 1e-6f;
-			float h2 = RM_PitLookMath.WallHeightForDrop(2);
-			float h4 = RM_PitLookMath.WallHeightForDrop(4);
-			float h8 = RM_PitLookMath.WallHeightForDrop(8);
-			float sh2 = RM_PitLookMath.FloorShadeForDepth(2);
-			float sh4 = RM_PitLookMath.FloorShadeForDepth(4);
-			float sh8 = RM_PitLookMath.FloorShadeForDepth(8);
-			float fl2 = RM_PitLookMath.VisibleFloorFraction(2, 0, 0, 0);
-			float fl4 = RM_PitLookMath.VisibleFloorFraction(4, 0, 0, 0);
-			float fl8 = RM_PitLookMath.VisibleFloorFraction(8, 0, 0, 0);
-			bool mono = h2 < h4 && h4 < h8 && sh2 < sh4 && sh4 < sh8 && fl2 > fl4 && fl4 > fl8 && fl8 > 0.08f;
-			bool edgeEven = System.Math.Abs(RM_PitLookMath.EdgeLineWidth(4, 0) - RM_PitLookMath.EdgeLineWidth(8, 4)) < 1e-6f
-				&& RM_PitLookMath.EdgeLineWidth(0, 4) == 0f;
-			return $"PITLOOK mono={(mono ? 1 : 0)} nestedEqual={(nestedEqual ? 1 : 0)} edgeEven={(edgeEven ? 1 : 0)}";
+			RM_MapComponent_Excavation eng = RM_SuperdeepTrap.EngineOf(map);
+			if (eng == null) return "REFUSED: no excavation engine";
+			System.Globalization.CultureInfo inv = System.Globalization.CultureInfo.InvariantCulture;
+			var lines = new System.Collections.Generic.List<string>();
+			int cells = 0, pawns = 0;
+			foreach (string part in (arg ?? "").Split(new[] { ';' }, System.StringSplitOptions.RemoveEmptyEntries))
+			{
+				string[] xz = part.Split(',');
+				if (xz.Length != 2 || !int.TryParse(xz[0], out int x) || !int.TryParse(xz[1], out int z)) return "REFUSED: cell must be x,z: " + part;
+				var c = new IntVec3(x, 0, z);
+				if (!c.InBounds(map)) return "REFUSED: cell out of bounds: " + part;
+				int d = eng.HollowDepthAt(c);
+				int north = NeighbourLevel(map, eng, c + IntVec3.North, d);
+				int south = NeighbourLevel(map, eng, c + IntVec3.South, d);
+				int west = NeighbourLevel(map, eng, c + IntVec3.West, d);
+				int east = NeighbourLevel(map, eng, c + IntVec3.East, d);
+				float lv = RM_UnderLiquid.NoteLevel(RM_SubmergeDraw.NoteAt(eng, c));
+				var sp = RM_PitReliefMath.PlanStep(d, north, south, west, east,
+					NeighbourLevel(map, eng, c + IntVec3.North + IntVec3.West, d), NeighbourLevel(map, eng, c + IntVec3.North + IntVec3.East, d), lv);
+				RM_PitLookMath.NormalizeNestedWalls(ref sp, d, north, south, west, east, lv);
+				lines.Add("PITCELL x=" + x + " z=" + z + " d=" + d + " n=" + north + " s=" + south + " w=" + west + " e=" + east
+					+ " lv=" + lv.ToString("0.###", inv) + " wall=" + sp.T.ToString("0.0000", inv) + " left=" + sp.L.ToString("0.0000", inv)
+					+ " right=" + sp.R.ToString("0.0000", inv) + " edge=" + sp.Sl.ToString("0.0000", inv)
+					+ " shade=" + RM_PitLookMath.FloorShadeForDepth(d).ToString("0.0000", inv)
+					+ " floor=" + RM_PitLookMath.VisibleFloorFraction(d, north, west, east, lv).ToString("0.0000", inv));
+				cells++;
+			}
+			foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
+			{
+				int own = eng.HollowDepthAt(p.Position), beside = 0;
+				for (int i = 0; i < 8; i++)
+				{
+					IntVec3 n = p.Position + GenAdj.AdjacentCells[i];
+					if (n.InBounds(map)) beside = System.Math.Max(beside, eng.HollowDepthAt(n));
+				}
+				lines.Add("PITPAWN x=" + p.Position.x + " z=" + p.Position.z + " own=" + own + " beside=" + beside);
+				pawns++;
+			}
+			return "PITLOOK cells=" + cells + " pawns=" + pawns + (lines.Count > 0 ? "|" + string.Join("|", lines) : "");
 		}
 
 		/// <summary>The part of the square the sheet may cover: the whole square, or a shut sluice's wet half when the square across

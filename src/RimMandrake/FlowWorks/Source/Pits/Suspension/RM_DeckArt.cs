@@ -228,6 +228,13 @@ namespace RimMandrake.FlowWorks.Pits
 		}
 
 		/// <summary>The picked art of a bridge or jetty in its look, or null (no pick for this kind and look: draws as before).</summary>
+		/// <summary>The cable thickness a bridge's end posts draw with: the art's own thickness cut for the bridge's look
+		/// (steel_bridge_pawn_planted). Read by the live proof.</summary>
+		public static float DrawnCableThick(SuspensionBridgeRecord r, RM_DeckArtExtension x)
+		{
+			return RM_RailingLayerMath.CableThicknessForLook(RM_DrawbridgeArt.LookOf(r), x.cableThick);
+		}
+
 		public static RM_DeckArtExtension For(SuspensionBridgeRecord r, ThingStyleDef own = null)
 		{
 			if (r == null || r.raidPlank || r.IsDrawbridge)
@@ -362,7 +369,7 @@ namespace RimMandrake.FlowWorks.Pits
 			Material cable = Mat(x.cable);
 			bool cables = cable != null && DeckComplete(map, r);
 			// steel_bridge_pawn_planted (FlowWorks 0.2.0): per-look steel cable thickness (Scrapper & Industrial thinner, Futuristic finest, Modern as before).
-			float cableThick = RM_RailingLayerMath.CableThicknessForLook(RM_DrawbridgeArt.LookOf(r), x.cableThick);
+			float cableThick = DrawnCableThick(r, x);
 			float H = x.postHeight;
 			// shadows first (on the ground and the deck, under every pawn)
 			float shadowY = AltitudeLayer.Building.AltitudeFor() - Altitudes.AltInc;

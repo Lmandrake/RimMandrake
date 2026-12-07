@@ -490,6 +490,13 @@ namespace RimMandrake.FlowWorks.Pits
 	/// rail for RM_FallRails (blast throws stop at it, walked steps over its edge are refused). No cover (ruled).</summary>
 	public class Building_SuspensionRailing : Building
 	{
+		/// <summary>The draw altitude of this railing's piece on the edge facing <paramref name="edgeRot"/> (0 N, 1 E, 2 S, 3 W): what Print
+		/// draws it at, read by the live proof of steel_bridge_pawn_planted.</summary>
+		public float EdgeAltitude(int edgeRot)
+		{
+			return RM_RailingLayerMath.AltitudeForEdge(edgeRot, def.Altitude, AltitudeLayer.Pawn.AltitudeFor());
+		}
+
 		public override void Print(SectionLayer layer)
 		{
 			Map map = Map;
@@ -505,7 +512,6 @@ namespace RimMandrake.FlowWorks.Pits
 			SuspensionBridgeRecord rec = map.GetComponent<RM_MapComponent_SuspensionBridges>()?.RecordAt(Position);
 			Building_SuspensionDeck deck = Position.GetFirstThing<Building_SuspensionDeck>(map);
 			float deckWidth = RM_DeckArt.For(rec, deck?.StyleDef)?.deckWidth ?? 0.8f;
-			float pawnAlt = AltitudeLayer.Pawn.AltitudeFor();
 			Vector3 baseCenter = Position.ToVector3Shifted();
 			for (int i = 0; i < 4; i++)
 			{
@@ -518,7 +524,7 @@ namespace RimMandrake.FlowWorks.Pits
 				// steel_bridge_pawn_planted (FlowWorks 0.2.0): split near (south) and far railing layers so near draws over crossing pawns
 				// with its foot resting on the deck edge, and far draws behind crossing pawns.
 				Vector3 center = baseCenter;
-				center.y = RM_RailingLayerMath.AltitudeForEdge(i, def.Altitude, pawnAlt);
+				center.y = EdgeAltitude(i);
 				float footZ = RM_RailingLayerMath.RailingFootZ(baseCenter.z, deckWidth, i);
 				if (i == 0 || i == 2)
 				{

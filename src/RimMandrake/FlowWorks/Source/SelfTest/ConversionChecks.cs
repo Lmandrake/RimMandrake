@@ -119,8 +119,8 @@ namespace RimMandrake.FlowWorks.SelfTest
 				string proofPath = Path.Combine(SourceRoot, "RM_ConversionProof.cs");
 				Assert(File.Exists(proofPath), "RM_ConversionProof.cs must exist for sc_every_switch_off");
 				string proofSrc = File.ReadAllText(proofPath);
-				Assert(proofSrc.Contains("ProofEverySwitchOff(") && proofSrc.Contains("SetAllBools(") && proofSrc.Contains("ResetAll("),
-					"RM_ConversionProof.cs must expose ProofEverySwitchOff using SetAllBools and ResetAll");
+				Assert(proofSrc.Contains("ProofSwitchList(") && proofSrc.Contains("ProofSwitchWork(") && !proofSrc.Contains("SetAllBools("),
+					"RM_ConversionProof.cs must expose ProofSwitchList and ProofSwitchWork (readings of the map); the scene flips the switches");
 			});
 		}
 	}

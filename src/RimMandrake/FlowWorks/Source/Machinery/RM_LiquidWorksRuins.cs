@@ -250,39 +250,39 @@ namespace RimMandrake.FlowWorks.Machinery
 			}
 		}
 
-		/// <summary>Live proof readout for scene_works_rebuild_turn: verifies all 4 works have approved footprints across
-		/// Wrecked/Kludged/Refurbished, Refurbished labels (no Repaired), and valid ports across all 4 rotations.</summary>
+		/// <summary>Live proof readout for scene_works_rebuild_turn (FlowWorks 0.2.0 works_on_approved_footprints): every work the MAP holds
+		/// (a Thing of one of the four approved works, Wrecked, Kludged or Repaired): its spawn square and turn, the footprint it occupies
+		/// (its own OccupiedRect), the approved footprint for that work, its inspect name and description, and its four port squares read off
+		/// that footprint (RM_PumpPortMath, as the hose reads them) with the side each port square resolves back to. Readings only: the
+		/// verdicts are the scene's, in Python.
+		/// -> "WORKS things=N|WORKT base=.. grade=.. x=.. z=.. rot=.. minX=.. minZ=.. w=.. h=.. specW=.. specH=.. rotatable=.. ports=px,pz,side;.. label=.. desc=.."</summary>
 		public static string ProofWorksFootprint(string arg)
 		{
-			int defsOk = 0, defsTotal = 0, labelsOk = 0, portsOk = 0, portsTotal = 0;
+			Map map = Find.CurrentMap;
+			if (map == null) return "REFUSED: no map";
+			var lines = new List<string>();
 			foreach (var spec in RM_WorksFootprintMath.ApprovedSpecs)
 			{
-				foreach (string grade in new[] { "Wrecked", "Kludged", "Repaired" })
+				foreach (Thing t in map.listerThings.AllThings)
 				{
-					defsTotal++;
-					ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(spec.BaseName + "_" + grade);
-					if (td == null) continue;
-					if (td.size.x == spec.Width && td.size.z == spec.Height && td.rotatable == spec.Rotatable)
-					{
-						defsOk++;
-					}
-					bool labelGood = RM_WorksFootprintMath.NoRepairedInPlayerText(td.label)
-						&& RM_WorksFootprintMath.NoRepairedInPlayerText(td.description)
-						&& (grade != "Repaired" || (td.label != null && td.label.IndexOf("refurbished", System.StringComparison.OrdinalIgnoreCase) >= 0));
-					if (labelGood) labelsOk++;
-				}
-				for (int rot = 0; rot < 4; rot++)
-				{
-					RM_WorksFootprintMath.OccupiedMin(20, 20, spec.Width, spec.Height, rot, out int minX, out int minZ, out int w, out int h);
+					if (!(t is Building) || !t.Spawned || t.def == null || !t.def.defName.StartsWith(spec.BaseName + "_", System.StringComparison.Ordinal)) continue;
+					string grade = t.def.defName.Substring(spec.BaseName.Length + 1);
+					if (grade != "Wrecked" && grade != "Kludged" && grade != "Repaired") continue;
+					CellRect rc = t.OccupiedRect();
+					var ports = new List<string>();
 					for (int side = 0; side < 4; side++)
 					{
-						portsTotal++;
-						RM_PumpPortMath.PortCell(minX, minZ, w, h, 20, 20, side, out int px, out int pz);
-						if (RM_PumpPortMath.SideOfPort(minX, minZ, w, h, 20, 20, px, pz) == side) portsOk++;
+						RM_PumpPortMath.PortCell(rc.minX, rc.minZ, rc.Width, rc.Height, t.Position.x, t.Position.z, side, out int px, out int pz);
+						ports.Add(px + "," + pz + "," + RM_PumpPortMath.SideOfPort(rc.minX, rc.minZ, rc.Width, rc.Height, t.Position.x, t.Position.z, px, pz));
 					}
+					lines.Add("WORKT base=" + spec.BaseName + " grade=" + grade + " x=" + t.Position.x + " z=" + t.Position.z + " rot=" + t.Rotation.AsInt
+						+ " minX=" + rc.minX + " minZ=" + rc.minZ + " w=" + rc.Width + " h=" + rc.Height
+						+ " specW=" + spec.Width + " specH=" + spec.Height + " rotatable=" + (spec.Rotatable ? 1 : 0)
+						+ " ports=" + string.Join(";", ports)
+						+ " label=" + (t.LabelNoCount ?? "").Replace('|', '/') + " desc=" + (t.def.description ?? "").Replace('|', '/').Replace('\n', ' '));
 				}
 			}
-			return $"WORKS defsOk={defsOk} defsTotal={defsTotal} labelsOk={labelsOk} portsOk={portsOk} portsTotal={portsTotal}";
+			return "WORKS things=" + lines.Count + (lines.Count > 0 ? "|" + string.Join("|", lines) : "");
 		}
 	}
 }

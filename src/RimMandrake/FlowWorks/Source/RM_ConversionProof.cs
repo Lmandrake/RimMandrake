@@ -1,17 +1,17 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
+using RimMandrake.FlowWorks.LiquidTypes;
 using RimMandrake.FlowWorks.Machinery;
-using RimMandrake.FlowWorks.Sheet;
 using RimMandrake.FlowWorks.Sprinklers;
 using Verse;
 
 namespace RimMandrake.FlowWorks
 {
 	/// <summary>
-	/// Bridge proof helper for sc_every_switch_off (FlowWorks 0.2.0 feature_switches_plain_by_conditions):
-	/// toggles every FlowWorks bool switch off, verifies zero FlowWorks condition gates remain active,
-	/// and restores defaults via RM_SettingsReset.ResetAll so the scene leaves the game clean.
+	/// Bridge reads for sc_every_switch_off (FlowWorks 0.2.0 feature_switches_plain_by_conditions). Readings only: the scene flips each
+	/// switch through the bridge's own settings call, lets the staged map run, and decides in Python whether any FlowWorks work went on.
 	/// </summary>
 	public static class RM_ConversionProof
 	{
@@ -25,57 +25,59 @@ namespace RimMandrake.FlowWorks
 				if (t.Namespace == null || !t.Namespace.StartsWith("RimMandrake.FlowWorks", StringComparison.Ordinal)) continue;
 				list.Add(t);
 			}
-			return list;
+			return list.OrderBy(t => t.FullName, StringComparer.Ordinal).ToList();
 		}
 
-		/// <summary>
-		/// Toggles every FlowWorks bool setting off, checks that VFE water rule and major 0.2.0 gates read off,
-		/// then restores every snapshotted setting via RM_SettingsReset.ResetAll.
-		/// </summary>
-		public static string ProofEverySwitchOff(string arg)
+		/// <summary>The FlowWorks feature switches as the game holds them now: every public static bool field of a FlowWorks settings
+		/// class that is a major 0.2.0 switch or is named "...Enabled". -> "SWITCHES count=N|Full.Type.Name: field=1,field=0,..." one segment per class.</summary>
+		public static string ProofSwitchList(string arg)
 		{
-			List<Type> types = AllSettingsTypes();
-			var snapshots = new List<(Type t, Dictionary<string, object> snap)>(types.Count);
-			int flippedOff = 0;
-			int restored = 0;
-			bool vfeOffOk = false;
-			bool workRunsWhileOff = true;
-			bool restoredDefaultsOk = false;
-			try
+			var segments = new List<string>();
+			int count = 0;
+			foreach (Type t in AllSettingsTypes())
 			{
-				foreach (Type t in types)
+				var fields = new List<string>();
+				foreach (FieldInfo f in t.GetFields(BindingFlags.Public | BindingFlags.Static))
 				{
-					snapshots.Add((t, RM_SettingsReset.Snapshot(t)));
+					if (f.IsLiteral || f.IsInitOnly || f.FieldType != typeof(bool)) continue;
+					if (!f.Name.EndsWith("Enabled", StringComparison.Ordinal) && Array.IndexOf(RM_SwitchConversionMath.Major020Switches, f.Name) < 0) continue;
+					fields.Add(f.Name + "=" + ((bool)f.GetValue(null) ? 1 : 0));
+					count++;
 				}
-				foreach (Type t in types)
-				{
-					flippedOff += RM_SettingsReset.SetAllBools(t, false);
-				}
-				Map map = Find.CurrentMap;
-				vfeOffOk = !RM_SprinklerVFE.WaterRuleApplies(map);
-				bool anyMajorOn = RM_MachinerySettings.fountainEnabled
-					|| RM_MachinerySettings.liquidPickerEnabled
-					|| RM_MachinerySettings.tankGaugeEnabled
-					|| RM_SheetSettings.rainCollectionEnabled
-					|| RM_SprinklerSettings.sprinklersEnabled
-					|| RM_SprinklerSettings.vfeSprinklerAdapterEnabled
-					|| RimMandrakeFlowWorksSettings.swaleEnabled;
-				RM_SwitchConversionMath.AllOffLoadSafe(anyMajorOn, map != null, out workRunsWhileOff);
+				if (fields.Count > 0) segments.Add(t.FullName + ": " + string.Join(",", fields));
 			}
-			finally
+			return "SWITCHES count=" + count + (segments.Count > 0 ? "|" + string.Join("|", segments) : "");
+		}
+
+		/// <summary>The work the staged rig does, read off the map: "tx,tz;fx,fz" = the tank that feeds the fountain and the fountain.
+		/// -> "SWITCHWORK tankUnits=N tankLiquid=.. supply=.. mode=.. vfeRule=0|1". Work going on shows as the tank spent and the fountain fed.</summary>
+		public static string ProofSwitchWork(string arg)
+		{
+			Map map = Find.CurrentMap;
+			string[] cells = (arg ?? "").Split(';');
+			if (map == null || cells.Length != 2 || !Cell(cells[0], out IntVec3 tc) || !Cell(cells[1], out IntVec3 fc))
 			{
-				foreach ((Type t, Dictionary<string, object> snap) in snapshots)
-				{
-					restored += RM_SettingsReset.ResetAll(t, snap);
-				}
+				return "REFUSED: expected tx,tz;fx,fz on the current map";
 			}
-			restoredDefaultsOk = RM_MachinerySettings.fountainEnabled
-				&& RM_MachinerySettings.liquidPickerEnabled
-				&& RM_SheetSettings.rainCollectionEnabled
-				&& RM_SprinklerSettings.sprinklersEnabled
-				&& RM_SprinklerSettings.vfeSprinklerAdapterEnabled
-				&& RimMandrakeFlowWorksSettings.swaleEnabled;
-			return $"SWITCHOFF types={types.Count} flippedOff={flippedOff} vfeOffOk={(vfeOffOk ? 1 : 0)} workOffOk={(!workRunsWhileOff ? 1 : 0)} restored={restored} restoredOk={(restoredDefaultsOk ? 1 : 0)}";
+			Building_LiquidTank tank = tc.GetFirstThing<Building_LiquidTank>(map);
+			Building_RM_Fountain fountain = fc.GetFirstThing<Building_RM_Fountain>(map);
+			if (tank == null || fountain == null)
+			{
+				return "REFUSED: no " + (tank == null ? "tank" : "fountain") + " at the cell";
+			}
+			FountainRenderMode mode = fountain.DrawnMode(out _);
+			return "SWITCHWORK tankUnits=" + tank.storedUnits + " tankLiquid=" + (tank.storedLiquid?.defName ?? "-")
+				+ " supply=" + fountain.lastSupplyRatio.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture)
+				+ " mode=" + mode + " vfeRule=" + (RM_SprinklerVFE.WaterRuleApplies(map) ? 1 : 0);
+		}
+
+		private static bool Cell(string s, out IntVec3 c)
+		{
+			c = IntVec3.Invalid;
+			string[] xz = s.Split(',');
+			if (xz.Length != 2 || !int.TryParse(xz[0], out int x) || !int.TryParse(xz[1], out int z)) return false;
+			c = new IntVec3(x, 0, z);
+			return c.InBounds(Find.CurrentMap);
 		}
 	}
 }

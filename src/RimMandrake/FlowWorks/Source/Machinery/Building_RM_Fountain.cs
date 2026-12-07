@@ -194,14 +194,24 @@ namespace RimMandrake.FlowWorks.Machinery
 			return false;
 		}
 
+		/// <summary>The motion profile of the liquid this fountain jets now (water's when it jets none).</summary>
+		public RM_FountainLookMath.LiquidMotionProfile DrawnProfile => RM_FountainLookMath.ProfileForLiquid(activeLiquid?.defName);
+
+		/// <summary>The mode this fountain draws in now, from its own feed, its liquid's freezing point, the temperature at its square
+		/// and the motion switch: what DrawAt draws, read by the live proof of fountain_liquid_reads_by_motion.</summary>
+		public FountainRenderMode DrawnMode(out float ambientC)
+		{
+			ambientC = Map != null ? Position.GetTemperature(Map) : 20f;
+			return RM_FountainLookMath.ResolveRenderMode(
+				RM_MachinerySettings.fountainEnabled, RM_MachinerySettings.fountainMotionEnabled,
+				lastSupplyRatio, ambientC, DrawnProfile.FreezePointC);
+		}
+
 		protected override void DrawAt(Vector3 drawLoc, bool flip = false)
 		{
 			base.DrawAt(drawLoc, flip);
-			var profile = RM_FountainLookMath.ProfileForLiquid(activeLiquid?.defName);
-			float ambientC = Map != null ? Position.GetTemperature(Map) : 20f;
-			var mode = RM_FountainLookMath.ResolveRenderMode(
-				RM_MachinerySettings.fountainEnabled, RM_MachinerySettings.fountainMotionEnabled,
-				lastSupplyRatio, ambientC, profile.FreezePointC);
+			var profile = DrawnProfile;
+			var mode = DrawnMode(out float ambientC);
 			if (mode == FountainRenderMode.Dry) return;
 
 			float y = drawLoc.y + Altitudes.AltInc * 2f;
@@ -290,20 +300,34 @@ namespace RimMandrake.FlowWorks.Machinery
 			return $"FOUNTAINLOOP spawned={spawned} rises={(rises ? 1 : 0)} capped={(capped ? 1 : 0)} conserved={(conserved ? 1 : 0)} returned={st.ReturnTankDl}";
 		}
 
-		/// <summary>Live proof readout for scene_fountain_liquids.</summary>
+		/// <summary>Live proof readout for scene_fountain_liquids (FlowWorks 0.2.0 fountain_liquid_reads_by_motion): the staged fountain at
+		/// "x,z[;choose=LiquidDef]" as it draws now: the liquid it jets, that liquid's motion kind, the mode it draws in, its feed, the
+		/// temperature at its square and its freezing point. "choose" sets the fountain's liquid pick first (the gizmo's own field).
+		/// -> "FOUNTAINLIQUIDS liquid=.. kind=.. mode=.. supply=.. ambient=.. freezeC=.. ribbon=.. head=.."</summary>
 		public static string ProofFountainLiquids(string arg)
 		{
 			Map map = Find.CurrentMap;
-			if (map == null) return "REFUSED: no map";
-			var w = RM_FountainLookMath.ProfileForLiquid("RM_Liquid_FreshWater");
-			var f = RM_FountainLookMath.ProfileForLiquid("RM_Liquid_Chemfuel");
-			var m = RM_FountainLookMath.ProfileForLiquid("RM_Liquid_SlimeGreen");
-			var t = RM_FountainLookMath.ProfileForLiquid("RM_Liquid_Tar");
-			bool distinct = w.Kind != f.Kind && f.Kind != m.Kind && m.Kind != t.Kind && w.Kind != t.Kind;
-			bool frozenOk = RM_FountainLookMath.ResolveRenderMode(true, true, 1f, -2f, w.FreezePointC) == FountainRenderMode.FrozenIce
-				&& RM_FountainLookMath.ResolveRenderMode(true, true, 1f, -20f, f.FreezePointC) == FountainRenderMode.AnimatedMotion;
-			bool fallbackOk = RM_FountainLookMath.ResolveRenderMode(true, false, 1f, 20f, w.FreezePointC) == FountainRenderMode.PaintedFallback;
-			return $"FOUNTAINLIQUIDS distinct={(distinct ? 1 : 0)} frozenOk={(frozenOk ? 1 : 0)} fallbackOk={(fallbackOk ? 1 : 0)}";
+			string[] parts = (arg ?? "").Split(';');
+			string[] xz = parts[0].Split(',');
+			if (map == null || xz.Length != 2 || !int.TryParse(xz[0], out int x) || !int.TryParse(xz[1], out int z))
+				return "REFUSED: expected x,z[;choose=LiquidDef]";
+			var cell = new IntVec3(x, 0, z);
+			if (!cell.InBounds(map)) return "REFUSED: cell out of bounds";
+			foreach (Thing thing in cell.GetThingList(map))
+			{
+				if (!(thing is Building_RM_Fountain f) || !f.Spawned) continue;
+				for (int i = 1; i < parts.Length; i++)
+				{
+					if (!parts[i].StartsWith("choose=", StringComparison.Ordinal)) continue;
+					LiquidDef pick = DefDatabase<LiquidDef>.GetNamedSilentFail(parts[i].Substring(7));
+					if (pick == null) return "REFUSED: no liquid " + parts[i].Substring(7);
+					f.chosenLiquid = pick;
+				}
+				var profile = f.DrawnProfile;
+				FountainRenderMode mode = f.DrawnMode(out float ambient);
+				return FormattableString.Invariant($"FOUNTAINLIQUIDS liquid={f.activeLiquid?.defName ?? "-"} kind={profile.Kind} mode={mode} supply={f.lastSupplyRatio:0.###} ambient={ambient:0.#} freezeC={profile.FreezePointC:0.#} ribbon={profile.RibbonWidthScale:0.###} head={f.loopState.JetHeightCells:0.###}");
+			}
+			return "REFUSED: no fountain at cell";
 		}
 	}
 }

@@ -1183,24 +1183,52 @@ namespace RimMandrake.FlowWorks.Pits
 			__result.z += RM_RailingLayerMath.PawnDeckOffsetZ(deckWidth);
 		}
 
-		/// <summary>Live proof readout for scene_steel_span_pawn: checks near/far railing altitude vs pawn altitude,
-		/// pawn foot Z on the steel deck, and per-look cable thicknesses.</summary>
+		/// <summary>Live proof readout for scene_steel_span_pawn (FlowWorks 0.2.0 steel_bridge_pawn_planted) on the bridge at "x,z": the look
+		/// the bridge holds, the draw altitude of the near (south) and the far (north) railing piece of each railing the map holds on it,
+		/// the draw altitude and feet of each pawn on a steel or heavy deck of it against that deck's edges, and the cable thickness
+		/// its end posts draw with against the art's own. Readings only: the verdicts are the scene's, in Python.
+		/// -> "STEELSPAN look=.. railings=N nearAlt=.. farAlt=.. pawns=N pawnAlt=.. onSteel=N planted=N cable=.. cableBase=.."</summary>
 		public static string ProofSteelSpanPawn(string arg)
 		{
 			Map map = Find.CurrentMap;
-			if (map == null)
+			string[] xz = (arg ?? "").Split(',');
+			if (map == null || xz.Length != 2 || !int.TryParse(xz[0], out int x) || !int.TryParse(xz[1], out int z))
 			{
-				return "REFUSED: no map";
+				return "REFUSED: expected x,z of a bridge square";
 			}
-			float buildingAlt = AltitudeLayer.BuildingOnTop.AltitudeFor();
-			float pawnAlt = AltitudeLayer.Pawn.AltitudeFor();
-			float altNear = RM_RailingLayerMath.AltitudeForEdge(2, buildingAlt, pawnAlt);
-			float altFar = RM_RailingLayerMath.AltitudeForEdge(0, buildingAlt, pawnAlt);
-			float scrap = RM_RailingLayerMath.CableThicknessForLook("Scrapper", 0.114f);
-			float ind = RM_RailingLayerMath.CableThicknessForLook("Industrial", 0.1013f);
-			float mod = RM_RailingLayerMath.CableThicknessForLook("Modern", 0.036f);
-			float fut = RM_RailingLayerMath.CableThicknessForLook("Futuristic", 0.042f);
-			int onSteel = 0, planted = 0;
+			SuspensionBridgeRecord rec = RM_MapComponent_SuspensionBridges.Of(map)?.RecordAt(new IntVec3(x, 0, z));
+			if (rec == null)
+			{
+				return "REFUSED: no bridge at " + x + "," + z;
+			}
+			System.Globalization.CultureInfo inv = System.Globalization.CultureInfo.InvariantCulture;
+			int railings = 0, onSteel = 0, planted = 0, pawns = 0;
+			float nearAlt = float.NaN, farAlt = float.NaN, pawnAlt = float.NaN;
+			float cable = float.NaN, cableBase = float.NaN;
+			for (int lane = 0; lane < rec.width; lane++)
+			{
+				for (int i = 0; i < rec.length; i++)
+				{
+					IntVec3 c = rec.Cell(lane, i);
+					if (!c.InBounds(map)) continue;
+					foreach (Thing t in c.GetThingList(map))
+					{
+						if (t is Building_SuspensionRailing rail)
+						{
+							railings++;
+							nearAlt = rail.EdgeAltitude(2);
+							farAlt = rail.EdgeAltitude(0);
+						}
+					}
+				}
+			}
+			Building_SuspensionDeck first = rec.Cell(0, 1).InBounds(map) ? rec.Cell(0, 1).GetFirstThing<Building_SuspensionDeck>(map) : null;
+			RM_DeckArtExtension art = RM_DeckArt.For(rec, first?.StyleDef);
+			if (art != null)
+			{
+				cableBase = art.cableThick;
+				cable = RM_DeckArt.DrawnCableThick(rec, art);
+			}
 			foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
 			{
 				if (!RM_SuspensionUnderpass.OnDeck(p))
@@ -1208,11 +1236,13 @@ namespace RimMandrake.FlowWorks.Pits
 					continue;
 				}
 				Building_SuspensionDeck deck = RM_MapComponent_SuspensionBridges.DeckAt(map, p.Position);
-				if (deck == null || (deck.Tier != SuspensionTier.Steel && deck.Tier != SuspensionTier.Heavy))
+				if (deck == null || (deck.Tier != SuspensionTier.Steel && deck.Tier != SuspensionTier.Heavy) || RM_MapComponent_SuspensionBridges.Of(map)?.RecordAt(p.Position) != rec)
 				{
 					continue;
 				}
+				pawns++;
 				onSteel++;
+				pawnAlt = p.DrawPos.y;
 				float w = RM_DeckArt.For(deck.Record, deck.StyleDef)?.deckWidth ?? 0.8f;
 				float cz = p.Position.ToVector3Shifted().z;
 				float sFoot = RM_RailingLayerMath.RailingFootZ(cz, w, 2);
@@ -1223,7 +1253,9 @@ namespace RimMandrake.FlowWorks.Pits
 					planted++;
 				}
 			}
-			return $"STEELSPAN nearOverPawn={(altNear > pawnAlt ? 1 : 0)} farUnderPawn={(altFar < pawnAlt ? 1 : 0)} onSteel={onSteel} planted={planted} scrap={scrap:0.0000} ind={ind:0.0000} mod={mod:0.0000} fut={fut:0.0000}";
+			return "STEELSPAN look=" + (rec.look ?? "-") + " railings=" + railings + " nearAlt=" + nearAlt.ToString("0.0000", inv) + " farAlt=" + farAlt.ToString("0.0000", inv)
+				+ " pawns=" + pawns + " pawnAlt=" + pawnAlt.ToString("0.0000", inv) + " onSteel=" + onSteel + " planted=" + planted
+				+ " cable=" + cable.ToString("0.0000", inv) + " cableBase=" + cableBase.ToString("0.0000", inv);
 		}
 	}
 }

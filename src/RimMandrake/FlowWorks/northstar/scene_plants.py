@@ -35,6 +35,21 @@ Names (each check prints the plant it staged in its row detail):
     picker_off          scene_two_liquids_one_network: liquidPickerEnabled off (bar set_liquid_per_tank_and_outlet's red)
     panel_no_monitor    scene_network_panel: the central monitor is never built (bar monitor_opens_network_panel's red)
     gauge_off           scene_tank_gauges: tankGaugeEnabled off (bar tank_side_shows_fill_and_liquid's red: no gauge)
+    pit_depth_flat      concept_scenes.py scene_pit_depth_look: the three pits dug to one depth (bar pit_depth_reads_beside_pawn's red:
+                        a deeper pit does not read deeper from its walls, shade and floor)
+    fountain_one_liquid concept_scenes.py scene_fountain_liquids: the tank stays water whatever liquid the scene asks for (bar
+                        fountain_liquid_reads_by_motion's red: two liquids jet with the one motion)
+    fountain_motion_stays_on
+                        concept_scenes.py scene_fountain_liquids: the fountain's motion switch is left on where the scene turns it off
+                        (the same bar's red: no painted picture with motion off)
+    works_rebuilt_elsewhere
+                        concept_scenes.py scene_works_rebuild_turn: the final rebuild lands one square from its ruin (bar
+                        works_on_approved_footprints' red: the rebuild does not stand on its own cells)
+    steel_span_no_railing
+                        concept_scenes.py scene_steel_span_pawn: the span the pawn crosses is built with no railing (bar
+                        steel_bridge_pawn_planted's red: no near railing covers the pawn's legs)
+    switch_left_on      concept_scenes.py scene_every_switch_off: one major switch (fountainEnabled) is left on while the rest go off
+                        (bar feature_switches_plain_by_conditions' red: FlowWorks work still runs with the switches off)
     bodies_on_dry       scene_hidden_body_sign: the human and animal corpses lie on dry ground, not under tar (bar
                         hidden_body_shows_still_sign's state known bad: no corpse under the opaque liquid)
 
@@ -43,7 +58,9 @@ concept_scenes.py also takes `--plant <name>` (repeatable) to switch a name on f
 PLANTS = frozenset()
 KNOWN = ("sluice_nolift", "pit_no_spikes", "slime_is_water", "dig_finds_nothing", "one_network_hose_laid",
          "refill_rain_stops", "rain_moat_roofed", "intake_no_pump", "psg_catch_drained",
-         "film_off", "picker_off", "panel_no_monitor", "gauge_off", "bodies_on_dry")
+         "film_off", "picker_off", "panel_no_monitor", "gauge_off", "bodies_on_dry",
+         "pit_depth_flat", "fountain_one_liquid", "fountain_motion_stays_on", "works_rebuilt_elsewhere",
+         "steel_span_no_railing", "switch_left_on")
 
 
 def on(name):

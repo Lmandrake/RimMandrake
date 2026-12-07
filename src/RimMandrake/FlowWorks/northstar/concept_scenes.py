@@ -4199,14 +4199,44 @@ def _hidden_body_sign(S):
     S.row('HBS_no_new_error_line', not errs, {'count': len(errs), 'lost': tap.lost}, unmeasured=tap.lost > 0)
 
 
-# sc_steel_span_pawn (FlowWorks 0.2.0 bar steel_bridge_pawn_planted): a colonist crosses a steel suspension bridge across
-# a dug pit; screenshots across the four looks (Scrapper, Industrial, Modern, Futuristic), and ProofSteelSpanPawn verifies
-# near railing draws over pawn, far railing draws under pawn, pawn feet stay planted on the deck, and per-look cable widths hold.
+def _segs(txt, tag):
+    """The '|'-separated segments of a probe reading that start with `tag`, each as a dict of its key=value words (a value that
+    is a number is a float; label= and desc= take the rest of the segment, spaces included)."""
+    import re
+    out = []
+    for seg in str(txt).split('|'):
+        if not seg.startswith(tag + ' '):
+            continue
+        rest = ''
+        m = re.search(r' label=', seg)
+        if m:
+            seg, rest = seg[:m.start()], seg[m.start() + 1:]
+        d = {}
+        for w in seg.split()[1:]:
+            if '=' in w:
+                k, v = w.split('=', 1)
+                try:
+                    d[k] = float(v)
+                except ValueError:
+                    d[k] = v
+        m = re.match(r'label=(.*?) desc=(.*)$', rest)
+        if m:
+            d['label'], d['desc'] = m.group(1), m.group(2)
+        out.append(d)
+    return out
+
+
+# sc_steel_span_pawn (FlowWorks 0.2.0 bar steel_bridge_pawn_planted): a colonist stands on a steel suspension bridge across
+# a dug pit; the bridge is turned through the four looks (Scrapper, Industrial, Modern, Futuristic). Each look reads, off the
+# map, the draw altitude of the bridge's own near and far railing pieces, the pawn's own draw altitude and feet against the deck
+# edges, and the cable the bridge's end posts draw against the art's own. The verdicts below are the scene's.
 SSP_PATCH = 'RimMandrake.FlowWorks.Pits.RM_Patch_SteelBridgePawnPlanted'
+SSP_LOOKS = ('Scrapper', 'Industrial', 'Modern', 'Futuristic')
 
 
 def _steel_span_pawn(S):
     import validation_core as V
+    import scene_plants as SP
     tap = V.tap_start(S.B)
     ox, oz = O[0] + 4, O[1] + 4
     S.clear('%d,%d,18,10' % (ox - 2, oz - 2), 'Building,Plant,Item,Filth')
@@ -4220,71 +4250,128 @@ def _steel_span_pawn(S):
            'RM_SuspensionAnchor_Steel:%d,%d' % (ox + 9, oz + 3)]
     for x in range(3, 9):
         ops.append('RM_SuspensionDeck_Steel:%d,%d' % (ox + x, oz + 3))
-        ops.append('RM_SuspensionRailing:%d,%d' % (ox + x, oz + 3))
+        if not SP.on('steel_span_no_railing'):        # planted: the span the pawn crosses has no railing at all
+            ops.append('RM_SuspensionRailing:%d,%d' % (ox + x, oz + 3))
     S.call('jawa/build_batch', ops=';'.join(ops), faction='player', wipeExisting=False)
     S.pawn('Colonist', (ox + 5, oz + 3), 'player')
     S.ticks(60)
-    S.call('rimworld/screenshot_cell_rect', x=ox + 1, z=oz + 1, width=11, height=5, fileName='steel_span_pawn')
-
-    r = S.sc(SSP_PATCH, 'ProofSteelSpanPawn', 'probe')
-    blind = not isinstance(r, str) or not r.startswith('STEELSPAN')
-    near_over = None if blind else _num(r, 'nearOverPawn')
-    far_under = None if blind else _num(r, 'farUnderPawn')
-    on_steel = None if blind else _num(r, 'onSteel')
-    planted = None if blind else _num(r, 'planted')
-    scrap = None if blind else _num(r, 'scrap')
-    ind = None if blind else _num(r, 'ind')
-    mod = None if blind else _num(r, 'mod')
-    fut = None if blind else _num(r, 'fut')
-    S.row('SSP_near_over_far_under', not blind and near_over == 1 and far_under == 1, {'read': r}, unmeasured=blind)
-    S.row('SSP_pawn_feet_planted', not blind and (on_steel or 0) >= 1 and planted == on_steel,
-          {'read': r}, unmeasured=blind or not on_steel)
-    cables_ok = (not blind and None not in (scrap, ind, mod, fut)
-                 and scrap < 0.114 and ind < 0.1013 and abs(mod - 0.036) < 1e-4 and fut < mod < ind)
-    S.row('SSP_cables_by_look', cables_ok, {'read': r}, unmeasured=blind)
+    cell = '%d,%d' % (ox + 5, oz + 3)
+    reads = {}
+    for look in SSP_LOOKS:
+        got = S.sc(SPROOF, 'ProofBridgeLook', '%s;%s' % (cell, look))
+        S.ticks(30)
+        S.call('rimworld/screenshot_cell_rect', x=ox + 1, z=oz + 1, width=11, height=5, fileName='steel_span_pawn_' + look)
+        r = S.sc(SSP_PATCH, 'ProofSteelSpanPawn', cell)
+        segs = _segs(r, 'STEELSPAN') if r.startswith('STEELSPAN') else []
+        reads[look] = (segs[0] if segs else None, r, got)
+    blind = any(v[0] is None for v in reads.values())
+    d = {k: v[0] for k, v in reads.items()}
+    on_deck = not blind and all(d[k]['onSteel'] >= 1 for k in SSP_LOOKS)
+    railed = on_deck and all(d[k]['railings'] >= 1 for k in SSP_LOOKS)
+    layers = railed and all(d[k]['nearAlt'] > d[k]['pawnAlt'] and d[k]['farAlt'] < d[k]['pawnAlt'] for k in SSP_LOOKS)
+    detail = {k: v[1] for k, v in reads.items()}
+    S.row('SSP_near_over_far_under', layers, detail, unmeasured=blind or not on_deck)
+    S.row('SSP_pawn_feet_planted', on_deck and all(d[k]['planted'] == d[k]['onSteel'] for k in SSP_LOOKS), detail,
+          unmeasured=blind or not on_deck)
+    cables = None
+    if not blind:
+        c = {k: d[k]['cable'] for k in SSP_LOOKS}
+        cables = (c['Scrapper'] < d['Scrapper']['cableBase'] and c['Industrial'] < d['Industrial']['cableBase']
+                  and abs(c['Modern'] - d['Modern']['cableBase']) < 1e-4 and c['Futuristic'] < d['Futuristic']['cableBase']
+                  and c['Futuristic'] < c['Modern'] < c['Industrial'])
+    S.row('SSP_cables_by_look', bool(cables), detail, unmeasured=blind)
     errs = [e for e in tap.since() if str(e.get('Level', '')).lower() in ('error', 'exception')]
     S.row('SSP_no_new_error_line', not errs, {'count': len(errs), 'lost': tap.lost}, unmeasured=tap.lost > 0)
 
 
-# sc_works_rebuild_turn (FlowWorks 0.2.0 bar works_on_approved_footprints): each of the four works wrecked, rebuilt
-# on its own cells through Kludged and Refurbished, rotatable ones turned through all four facings, and ProofWorksFootprint
-# verifies approved sizes, ports per rotation, and Refurbished labels (never Repaired).
+# sc_works_rebuild_turn (FlowWorks 0.2.0 bar works_on_approved_footprints): each of the four works wrecked, then rebuilt on the
+# same square as Kludged and then Refurbished; the two rotatable works turned through all four facings. After each grade the
+# scene reads every work the map holds: the footprint it occupies, its inspect name, and its four port squares. The approved
+# footprints (the owner's: pumping station 3x3, tar refinery 2x4, desalination plant 4x3, detox works 3x3) are the scene's.
 WRT_SCATTER = 'RimMandrake.FlowWorks.Machinery.GenStep_RM_LiquidWorksScatter'
+WRT_APPROVED = {'RM_PumpingStation': (3, 3), 'RM_DetoxWorks': (3, 3), 'RM_DesalPlant': (4, 3), 'RM_TarRefinery': (2, 4)}
+WRT_TURNS = (('RM_PumpingStation', (0,)), ('RM_DetoxWorks', (0,)), ('RM_DesalPlant', (0, 1, 2, 3)), ('RM_TarRefinery', (0, 1, 2, 3)))
+WRT_GRADES = ('Wrecked', 'Kludged', 'Repaired')
+
+
+def _works_ports_ok(t):
+    """True when the work's four port squares each lie just outside its footprint, centred on the side they are named for."""
+    cells = [p.split(',') for p in str(t.get('ports', '')).split(';')]
+    if len(cells) != 4:
+        return False
+    x0, z0, x1, z1 = int(t['minX']), int(t['minZ']), int(t['minX'] + t['w'] - 1), int(t['minZ'] + t['h'] - 1)
+    for side, (px, pz, back) in enumerate((int(c[0]), int(c[1]), int(c[2])) for c in cells):
+        outside = {0: pz == z1 + 1 and x0 <= px <= x1, 1: px == x1 + 1 and z0 <= pz <= z1,
+                   2: pz == z0 - 1 and x0 <= px <= x1, 3: px == x0 - 1 and z0 <= pz <= z1}[side]
+        if not outside or back != side:
+            return False
+    return True
 
 
 def _works_rebuild_turn(S):
     import validation_core as V
+    import scene_plants as SP
     tap = V.tap_start(S.B)
     ox, oz = O[0] + 4, O[1] + 4
-    S.call('jawa/destroy_batch', rects='%d,%d,28,12' % (ox - 2, oz - 2), categories='Building,Plant,Item,Filth')
-    S.call('jawa/set_terrain_batch', ops='Soil:%d,%d,28,12' % (ox - 2, oz - 2))
-    S.call('jawa/set_roof_batch', ops='None:%d,%d,28,12' % (ox - 2, oz - 2))
+    S.call('jawa/destroy_batch', rects='%d,%d,38,16' % (ox - 2, oz - 2), categories='Building,Plant,Item,Filth')
+    S.call('jawa/set_terrain_batch', ops='Soil:%d,%d,38,16' % (ox - 2, oz - 2))
+    S.call('jawa/set_roof_batch', ops='None:%d,%d,38,16' % (ox - 2, oz - 2))
     S.call('jawa/weather_set', weather='Clear', lockWeather=True)
 
-    # Stage all four works in Wrecked -> Refurbished along one row with room for 3x3 / 4x3 / 2x4 footprints
-    spots = [
-        ('RM_PumpingStation', ox + 2, oz + 3, 0),
-        ('RM_DetoxWorks',     ox + 8, oz + 3, 0),
-        ('RM_DesalPlant',     ox + 15, oz + 3, 1),
-        ('RM_TarRefinery',    ox + 22, oz + 3, 2),
-    ]
-    ops_w = [f'{base}_Wrecked:{x},{z}' for base, x, z, _ in spots]
-    S.call('jawa/build_batch', ops=';'.join(ops_w), faction='player', wipeExisting=True)
-    ops_r = [f'{base}_Repaired:{x},{z}' for base, x, z, _ in spots]
-    S.call('jawa/build_batch', ops=';'.join(ops_r), faction='player', wipeExisting=True)
-    S.ticks(60)
-    S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, width=26, height=8, fileName='works_rebuild_turn')
-
-    r = S.sc(WRT_SCATTER, 'ProofWorksFootprint', 'probe')
-    blind = not isinstance(r, str) or not r.startswith('WORKS')
-    defs_ok = None if blind else _num(r, 'defsOk')
-    defs_tot = None if blind else _num(r, 'defsTotal')
-    labels_ok = None if blind else _num(r, 'labelsOk')
-    ports_ok = None if blind else _num(r, 'portsOk')
-    ports_tot = None if blind else _num(r, 'portsTotal')
-    S.row('WRT_footprints_approved', not blind and (defs_tot or 0) >= 12 and defs_ok == defs_tot, {'read': r}, unmeasured=blind)
-    S.row('WRT_labels_refurbished', not blind and (defs_tot or 0) >= 12 and labels_ok == defs_tot, {'read': r}, unmeasured=blind)
-    S.row('WRT_ports_per_rotation', not blind and (ports_tot or 0) >= 64 and ports_ok == ports_tot, {'read': r}, unmeasured=blind)
+    spots, i = [], 0
+    for base, turns in WRT_TURNS:
+        for rot in turns:
+            spots.append((base, rot, ox + 4 + 7 * (i % 5), oz + 4 + 7 * (i // 5)))
+            i += 1
+    reads = {}
+    for grade in WRT_GRADES:
+        # planted: the final rebuild lands one square east of its ruin (a rebuild that does not fit its own cells)
+        shift = 1 if SP.on('works_rebuilt_elsewhere') and grade == 'Repaired' else 0
+        ops = ['%s_%s:%d,%d,%d' % (base, grade, x + shift, z, rot) for base, rot, x, z in spots]
+        S.call('jawa/build_batch', ops=';'.join(ops), faction='player', wipeExisting=True)
+        S.ticks(30)
+        if grade == 'Repaired':
+            S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, width=36, height=14, fileName='works_rebuild_turn')
+        r = S.sc(WRT_SCATTER, 'ProofWorksFootprint', '')
+        reads[grade] = _segs(r, 'WORKT') if r.startswith('WORKS') else None
+    blind = any(v is None for v in reads.values())
+    by = {}
+    if not blind:
+        for grade, things in reads.items():
+            for t in things:
+                by.setdefault((t['base'], int(t['rot'])), {}).setdefault(grade, []).append(t)
+    complete = not blind and all(len(by.get((b, r), {}).get(g, [])) == 1 for b, r, _x, _z in spots for g in WRT_GRADES)
+    detail = {'things': {g: (len(v) if v is not None else None) for g, v in reads.items()}}
+    footprints = complete
+    labels = complete
+    ports = complete
+    nports = 0
+    if complete:
+        for base, rot, _x, _z in spots:
+            w0, h0 = WRT_APPROVED[base]
+            want = (h0, w0) if rot % 2 else (w0, h0)
+            seen = set()
+            for g in WRT_GRADES:
+                t = by[(base, rot)][g][0]
+                seen.add((t['minX'], t['minZ'], t['w'], t['h']))
+                if (int(t['w']), int(t['h'])) != want:
+                    footprints = False
+                    detail.setdefault('bad_size', []).append((base, rot, g, int(t['w']), int(t['h'])))
+                text = ('%s %s' % (t.get('label', ''), t.get('desc', ''))).lower()
+                if 'repaired' in text or (g == 'Repaired' and 'refurbished' not in str(t.get('label', '')).lower()):
+                    labels = False
+                    detail.setdefault('bad_label', []).append((base, rot, g, t.get('label')))
+                nports += 4
+                if not _works_ports_ok(t):
+                    ports = False
+                    detail.setdefault('bad_ports', []).append((base, rot, g, t.get('ports')))
+            if len(seen) != 1:                              # the rebuild stands on its own cells
+                footprints = False
+                detail.setdefault('moved', []).append((base, rot, sorted(seen)))
+    S.row('WRT_footprints_approved', footprints, detail, unmeasured=not complete)
+    S.row('WRT_labels_refurbished', labels, detail, unmeasured=not complete)
+    S.row('WRT_ports_per_rotation', ports and nports >= 4 * len(spots) * len(WRT_GRADES), dict(detail, ports=nports),
+          unmeasured=not complete)
     errs = [e for e in tap.since() if str(e.get('Level', '')).lower() in ('error', 'exception')]
     S.row('WRT_no_new_error_line', not errs, {'count': len(errs), 'lost': tap.lost}, unmeasured=tap.lost > 0)
 
@@ -4403,44 +4490,72 @@ def _swale_soaks(S):
     S.row('SWS_no_new_error_line', not errs, {'count': len(errs), 'lost': tap.lost}, unmeasured=tap.lost > 0)
 
 
-# sc_pit_depth_look (FlowWorks 0.2.0 bar pit_depth_reads_beside_pawn): pits of three depths (1 m, 2 m, 4 m) and a
-# nested pit-within-a-pit (2 m inside 2 m), a pawn beside each and one trapped, liquid in one; captures at play zoom.
+# sc_pit_depth_look (FlowWorks 0.2.0 bar pit_depth_reads_beside_pawn): pits of three depths (1 m, 2 m, 4 m), a nested pit-within-a-pit
+# (a 2 m pit cut 2 m deeper inside a 2 m pit), a pit holding 1 m of water, a pawn on the ground beside the first pit and one in the
+# deepest; captures at play zoom. The probe reads, for the rim squares named, the depth, the neighbour levels and the liquid the MAP
+# holds and the wall, edge, shade and floor the wall layer draws from them, plus where each pawn stands. The verdicts are the scene's.
 PDL_WALLS = 'RimMandrake.FlowWorks.SectionLayer_RMExcavationWalls'
+PDL_FLOOR_MIN = 0.08          # the visible floor a trapped pawn and liquid stay readable on (the bar: "its liquid and a trapped pawn stay readable")
 
 
 def _pit_depth_look(S):
     import validation_core as V
+    import scene_plants as SP
     tap = V.tap_start(S.B)
     ox, oz = O[0] + 4, O[1] + 4
-    S.clear('%d,%d,26,12' % (ox - 2, oz - 2), 'Building,Plant,Item,Filth')
-    S.call('jawa/set_terrain_batch', ops='Soil:%d,%d,26,12' % (ox - 2, oz - 2))
-    S.call('jawa/set_roof_batch', ops='None:%d,%d,26,12' % (ox - 2, oz - 2))
+    S.clear('%d,%d,32,12' % (ox - 2, oz - 2), 'Building,Plant,Item,Filth')
+    S.call('jawa/set_terrain_batch', ops='Soil:%d,%d,32,12' % (ox - 2, oz - 2))
+    S.call('jawa/set_roof_batch', ops='None:%d,%d,32,12' % (ox - 2, oz - 2))
     S.call('jawa/weather_set', weather='Clear', lockWeather=True)
 
-    p1 = [(ox + x, oz + z) for x in range(1, 4) for z in range(2, 5)]
-    p2 = [(ox + x, oz + z) for x in range(6, 9) for z in range(2, 5)]
-    p3 = [(ox + x, oz + z) for x in range(11, 14) for z in range(2, 5)]
-    nested_outer = [(ox + x, oz + z) for x in range(16, 22) for z in range(1, 7)]
-    nested_inner = [(ox + x, oz + z) for x in range(18, 20) for z in range(3, 5)]
-    S.dig(p1, 2)
-    S.dig(p2, 4)
-    S.dig(p3, 8)
-    S.dig(p2, 0, water_m=1.0)
-    S.dig(nested_outer, 4)
-    S.dig(nested_inner, 4)
+    def pit(x0, x1, z0=2, z1=4):
+        return [(ox + x, oz + z) for x in range(x0, x1) for z in range(z0, z1 + 1)]
+    flat = SP.on('pit_depth_flat')                    # planted: the three pits dug to one depth, so depth cannot read from the walls
+    S.dig(pit(1, 4), 4 if flat else 2)
+    S.dig(pit(6, 9), 4)
+    S.dig(pit(11, 14), 4 if flat else 8)
+    S.dig(pit(16, 22, 1, 6), 4)
+    S.dig(pit(18, 20, 3, 4), 4)
+    S.dig(pit(24, 27), 4)
+    S.dig(pit(24, 27), 0, water_m=1.0)
     S.pawn('Colonist', (ox + 4, oz + 3), 'player')
     S.pawn('Colonist', (ox + 12, oz + 3), 'player')
     S.ticks(60)
-    S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, width=24, height=8, fileName='pit_depth_look')
+    S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, width=28, height=8, fileName='pit_depth_look')
 
-    r = S.sc(PDL_WALLS, 'ProofPitDepthLook', 'probe')
+    # rim squares: N = the north rim (the face the camera sees), S = the south rim, M = a middle square of a pit
+    probe = {'p1N': (2, 4), 'p1S': (2, 2), 'p1M': (2, 3), 'p2N': (7, 4), 'p2S': (7, 2), 'p2M': (7, 3),
+             'p3N': (12, 4), 'p3S': (12, 2), 'p3M': (12, 3), 'inN': (18, 4), 'wetN': (25, 4), 'wetM': (25, 3)}
+    r = S.sc(PDL_WALLS, 'ProofPitDepthLook', ';'.join('%d,%d' % (ox + x, oz + z) for x, z in probe.values()))
     blind = not isinstance(r, str) or not r.startswith('PITLOOK')
-    mono = None if blind else _num(r, 'mono')
-    nested = None if blind else _num(r, 'nestedEqual')
-    edge = None if blind else _num(r, 'edgeEven')
-    S.row('PDL_depth_monotonic', not blind and mono == 1, {'read': r}, unmeasured=blind)
-    S.row('PDL_nested_equal_walls', not blind and nested == 1, {'read': r}, unmeasured=blind)
-    S.row('PDL_uniform_edge_line', not blind and edge == 1, {'read': r}, unmeasured=blind)
+    cells = {} if blind else {(int(c['x']) - ox, int(c['z']) - oz): c for c in _segs(r, 'PITCELL')}
+    pawns = [] if blind else _segs(r, 'PITPAWN')
+    got = {k: cells.get(v) for k, v in probe.items()}
+    dug = not blind and all(got[k] is not None and got[k]['d'] > 0 for k in probe)
+    detail = {'read': r[:300]}
+    mono = False
+    if dug:
+        a, b, c = got['p1N'], got['p2N'], got['p3N']
+        mono = (a['d'] < b['d'] < c['d'] and a['wall'] < b['wall'] < c['wall'] and a['shade'] < b['shade'] < c['shade']
+                and a['floor'] > b['floor'] > c['floor'] > PDL_FLOOR_MIN and got['wetN']['lv'] > 0
+                and got['wetN']['floor'] > PDL_FLOOR_MIN)
+    S.row('PDL_depth_monotonic', mono, detail, unmeasured=not dug)
+    nested = False
+    if dug:
+        a, b = got['p2N'], got['inN']
+        # the inner cut sits deeper in absolute terms but drops the same from its rim: equal drop, equal wall
+        nested = (b['d'] > a['d'] and b['d'] - b['n'] == a['d'] - a['n'] and abs(b['wall'] - a['wall']) < 1e-6)
+    S.row('PDL_nested_equal_walls', nested, detail, unmeasured=not dug or got['inN']['d'] - got['inN']['n'] != got['p2N']['d'] - got['p2N']['n'])
+    edge = False
+    if dug:
+        rims = [got[k] for k in ('p1S', 'p2S', 'p3S')]
+        mids = [got[k] for k in ('p1M', 'p2M', 'p3M', 'wetM')]
+        edge = (all(c['d'] > c['s'] for c in rims) and len({round(c['edge'], 6) for c in rims}) == 1 and rims[0]['edge'] > 0
+                and all(c['d'] == c['s'] and c['edge'] == 0 for c in mids))
+    S.row('PDL_uniform_edge_line', edge, detail, unmeasured=not dug)
+    beside = [p for p in pawns if p['own'] == 0 and p['beside'] > 0]
+    trapped = [p for p in pawns if p['own'] > 0]
+    S.row('PDL_pawns_beside_and_trapped', len(beside) >= 1 and len(trapped) >= 1, dict(detail, pawns=pawns[:4]), unmeasured=blind or not pawns)
     errs = [e for e in tap.since() if str(e.get('Level', '')).lower() in ('error', 'exception')]
     S.row('PDL_no_new_error_line', not errs, {'count': len(errs), 'lost': tap.lost}, unmeasured=tap.lost > 0)
 
@@ -4641,51 +4756,167 @@ def _fountain_loop(S):
     S.row('FL_no_new_error_line', not errs, {'count': len(errs), 'lost': tap.lost}, unmeasured=tap.lost > 0)
 
 
-# sc_fountain_liquids (FlowWorks 0.2.0 bar fountain_liquid_reads_by_motion): one fountain run across water, chemfuel,
-# mucus/slime, and tar, plus frozen and motion-off painted fallback; captures at play zoom beside state read.
+# sc_fountain_liquids (FlowWorks 0.2.0 bar fountain_liquid_reads_by_motion): the fountain staged on a pumped tank holding water,
+# chemfuel, slime and tar in turn, then with motion switched off, then in a cold snap (a second fountain on water and a third on
+# chemfuel, whose freezing points differ by 40 C). Each reading is the fountain as the MAP holds it: the liquid it jets, that liquid's
+# motion kind, the mode it draws in and the temperature at its square. The verdicts are the scene's.
+FLQ_LIQUIDS = (('RM_Liquid_FreshWater', 'WaterArc'), ('RM_Liquid_Chemfuel', 'ChemfuelFineSpray'),
+               ('RM_Liquid_SlimeGreen', 'MucusClumpSplatter'), ('RM_Liquid_Tar', 'TarOozeSputter'))
+FLQ_COLD = ('ColdSnap', 'DeepFreeze')        # sheet_overflow_proof COLD: measured 7.5 -> -2.4 C in 4,500 ticks (r5K, 2026-11-01)
+FLQ_COLD_TICKS = 6000
+
+
+def _fountain_rig(S, ox, z, liquid):
+    """tank | pump | pipe | fountain on row z, the pump's battery charged, the tank full of `liquid`; the fountain's cell."""
+    ops = ['Battery:%d,%d,0' % (ox + 3, z + 1), 'RM_LiquidTank:%d,%d' % (ox + 1, z), 'RM_LiquidPump:%d,%d' % (ox + 3, z),
+           'RM_Fountain_TieredBowl:%d,%d' % (ox + 6, z)] + ['RM_UniversalPipe:%d,%d' % (x, z) for x in range(ox + 2, ox + 6)]
+    S.call('jawa/build_batch', ops=';'.join(ops), faction='player', wipeExisting=False)
+    S.ticks(2)
+    batteries = S.call('jawa/list_things', defName='Battery', rect='%d,%d,1,1' % (ox + 3, z + 1)).get('things') or []
+    require(len(batteries) == 1 and batteries[0].get('id'), 'the fountain pump battery was not built')
+    charge = S.call('jawa/battery_set', thing=batteries[0]['id'], mode='setPct', value=1.0)
+    require((charge.get('storedEnergyPctAfter') or 0) >= 0.99, 'the fountain pump battery was not charged')
+    _set_tank(S, '%d,%d;%s;60000' % (ox + 1, z, liquid))
+    powered = _poll_ticks(S, lambda: S.hp('pump:%d,%d' % (ox + 3, z)).get('powered'), 400)
+    require(powered is not None, 'the fountain pump at z=%d did not power on' % z)
+    return (ox + 6, z)
+
+
+def _fountain_read(S, cell, choose=None):
+    r = S.sc(FNT_CLS, 'ProofFountainLiquids', '%d,%d%s' % (cell + ((';choose=' + choose) if choose else '',)))
+    segs = _segs(r, 'FOUNTAINLIQUIDS') if r.startswith('FOUNTAINLIQUIDS') else []
+    return (segs[0] if segs else None), r
+
+
 def _fountain_liquids(S):
     import validation_core as V
+    import scene_plants as SP
     tap = V.tap_start(S.B)
     ox, oz = O[0] + 4, O[1] + 4
-    S.call('jawa/destroy_batch', rects='%d,%d,14,10' % (ox - 2, oz - 2), categories='Building,Plant,Item,Filth')
-    S.call('jawa/set_terrain_batch', ops='Soil:%d,%d,14,10' % (ox - 2, oz - 2))
-    S.call('jawa/set_roof_batch', ops='None:%d,%d,14,10' % (ox - 2, oz - 2))
+    S.call('jawa/destroy_batch', rects='%d,%d,14,18' % (ox - 2, oz - 2), categories='Building,Plant,Item,Filth')
+    S.call('jawa/set_terrain_batch', ops='Soil:%d,%d,14,18' % (ox - 2, oz - 2))
+    S.call('jawa/set_roof_batch', ops='None:%d,%d,14,18' % (ox - 2, oz - 2))
     S.call('jawa/weather_set', weather='Clear', lockWeather=True)
+    water, chem = FLQ_LIQUIDS[0][0], FLQ_LIQUIDS[1][0]
+    f1 = _fountain_rig(S, ox, oz + 2, water)
+    f2 = _fountain_rig(S, ox, oz + 8, water)
+    f3 = _fountain_rig(S, ox, oz + 14, chem)
+    _fountain_read(S, f3, chem)                          # a fountain is never fed a fuel the player did not choose
+    S.ticks(300)
 
-    ops = ['RM_LiquidTank:%d,%d' % (ox + 1, oz + 2), 'RM_LiquidPump:%d,%d' % (ox + 4, oz + 2),
-           'RM_Fountain_SpoutPillar:%d,%d' % (ox + 6, oz + 2)] + ['RM_UniversalPipe:%d,%d' % (x, oz + 2) for x in range(ox + 2, ox + 7)]
-    S.call('jawa/build_batch', ops=';'.join(ops), faction='player', wipeExisting=False)
+    # 1. the four liquids through the one fountain
+    seq = []
+    one = SP.on('fountain_one_liquid')                  # planted: the tank stays water whatever the scene asks for
+    for liquid, kind in FLQ_LIQUIDS:
+        stock = water if one else liquid
+        _set_tank(S, '%d,%d;%s;60000' % (ox + 1, oz + 2, stock))
+        _fountain_read(S, f1, stock)
+        S.ticks(600)
+        d, raw = _fountain_read(S, f1)
+        seq.append((liquid, kind, d, raw))
+        S.shot('liquid_' + liquid.split('_')[-1], (ox, oz), 10, 6)
+    blind = any(d is None for _l, _k, d, _r in seq)
+    motion = not blind and all(d['liquid'] == liq and d['kind'] == kind and d['mode'] == 'AnimatedMotion' and d['supply'] > 0
+                               for liq, kind, d, _r in seq) and len({d['kind'] for _l, _k, d, _r in seq}) == 4
+    S.row('FLQ_distinct_liquid_motion', motion, {'reads': [r for _l, _k, _d, r in seq]}, unmeasured=blind)
+
+    # 2. motion switched off: the painted picture; back on: the motion
+    painted = None
+    if not SP.on('fountain_motion_stays_on'):           # planted: the switch is left on
+        S.setting('fountainMotionEnabled', False, MACH)
+    S.ticks(300)
+    off, off_raw = _fountain_read(S, f2)
+    S.setting('fountainMotionEnabled', True, MACH)
     S.ticks(60)
-    S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, width=10, height=6, fileName='fountain_liquids')
-
-    r = S.sc(FNT_CLS, 'ProofFountainLiquids', 'probe')
-    blind = not isinstance(r, str) or not r.startswith('FOUNTAINLIQUIDS')
-    distinct = None if blind else _num(r, 'distinct')
-    frozen = None if blind else _num(r, 'frozenOk')
-    fallback = None if blind else _num(r, 'fallbackOk')
-    S.row('FLQ_distinct_liquid_motion', not blind and distinct == 1, {'read': r}, unmeasured=blind)
-    S.row('FLQ_freeze_and_painted_fallback', not blind and frozen == 1 and fallback == 1, {'read': r}, unmeasured=blind)
+    on, on_raw = _fountain_read(S, f2)
+    # 3. cold: water freezes at 0 C, chemfuel at -40 C: at one temperature the one is ice and the other still runs
+    started = [_soft(S, 'jawa/game_condition', action='start', condition=n, durationTicks=FLQ_COLD_TICKS + 2000) for n in FLQ_COLD]
+    cold = None
+    try:
+        waited = _poll_ticks(S, lambda: (_fountain_read(S, f2)[0] or {}).get('ambient', 99) <= -1, FLQ_COLD_TICKS, step=500)
+        S.ticks(600)
+        w, w_raw = _fountain_read(S, f2)
+        c, c_raw = _fountain_read(S, f3)
+        cold = (waited, w, w_raw, c, c_raw)
+    finally:
+        for n in FLQ_COLD:
+            _soft(S, 'jawa/game_condition', action='end', condition=n)
+    ok_motion_off = off is not None and on is not None and off['mode'] == 'PaintedFallback' and on['mode'] == 'AnimatedMotion'
+    ok_cold = bool(cold and cold[0] is not None and cold[1] and cold[3] and cold[1]['mode'] == 'FrozenIce'
+                   and cold[3]['mode'] == 'AnimatedMotion' and cold[1]['ambient'] <= 0 and cold[3]['freezeC'] < cold[1]['ambient'])
+    S.row('FLQ_freeze_and_painted_fallback', ok_motion_off and ok_cold,
+          {'off': off_raw, 'on': on_raw, 'cold': (cold[2], cold[4]) if cold else None},
+          unmeasured=off is None or on is None or not cold or cold[1] is None or cold[3] is None or cold[0] is None)
     errs = [e for e in tap.since() if str(e.get('Level', '')).lower() in ('error', 'exception')]
     S.row('FLQ_no_new_error_line', not errs, {'count': len(errs), 'lost': tap.lost}, unmeasured=tap.lost > 0)
 
 
 CONV_CLS = 'RimMandrake.FlowWorks.RM_ConversionProof'
+SWO_TICKS = 600
+
+
+def _switch_segments(txt):
+    """'SWITCHES count=N|Full.Type: a=1,b=0|...' -> {(full type, field): 0|1}."""
+    out = {}
+    for seg in str(txt).split('|')[1:]:
+        typ, _, fields = seg.partition(': ')
+        for f in fields.split(','):
+            if '=' in f:
+                k, v = f.split('=', 1)
+                out[(typ, k)] = int(v)
+    return out
 
 
 def _every_switch_off(S):
     import validation_core as V
+    import scene_plants as SP
     tap = V.tap_start(S.B)
-    S.ticks(60)
-    r = S.sc(CONV_CLS, 'ProofEverySwitchOff', 'probe')
-    blind = not isinstance(r, str) or not r.startswith('SWITCHOFF')
-    flipped = None if blind else _num(r, 'flippedOff')
-    vfe_off = None if blind else _num(r, 'vfeOffOk')
-    work_off = None if blind else _num(r, 'workOffOk')
-    restored_ok = None if blind else _num(r, 'restoredOk')
-    S.ticks(60)
-    S.row('SWO_all_off_no_work', not blind and (flipped or 0) > 0 and vfe_off == 1 and work_off == 1,
-          {'read': r}, unmeasured=blind)
-    S.row('SWO_defaults_restored', not blind and restored_ok == 1, {'read': r}, unmeasured=blind)
+    ox, oz = O[0] + 4, O[1] + 4
+    S.call('jawa/destroy_batch', rects='%d,%d,12,8' % (ox - 2, oz - 2), categories='Building,Plant,Item,Filth')
+    S.call('jawa/set_terrain_batch', ops='Soil:%d,%d,12,8' % (ox - 2, oz - 2))
+    S.call('jawa/set_roof_batch', ops='None:%d,%d,12,8' % (ox - 2, oz - 2))
+    S.call('jawa/weather_set', weather='Clear', lockWeather=True)
+    fountain = _fountain_rig(S, ox, oz + 2, 'RM_Liquid_FreshWater')
+    tank = (ox + 1, oz + 2)
+    arg = '%d,%d;%d,%d' % (tank + fountain)
+    _fountain_read(S, fountain, 'RM_Liquid_FreshWater')
+
+    def work():
+        r = S.sc(CONV_CLS, 'ProofSwitchWork', arg)
+        return (_segs(r, 'SWITCHWORK')[0] if r.startswith('SWITCHWORK') else None), r
+
+    # control: with the switches as shipped the rig does work (the tank is spent into the fountain), or an off reading proves nothing
+    S.ticks(SWO_TICKS)
+    run0, raw0 = work()
+    S.ticks(SWO_TICKS)
+    run1, raw1 = work()
+    listing = S.sc(CONV_CLS, 'ProofSwitchList', '')
+    before = _switch_segments(listing) if listing.startswith('SWITCHES') else {}
+    flipped = 0
+    try:
+        for (typ, name), v in sorted(before.items()):
+            if SP.on('switch_left_on') and name == 'fountainEnabled':       # planted: one major switch is left on
+                continue
+            S.setting(name, False, typ)
+            flipped += 1
+        S.ticks(60)
+        off0, off_raw0 = work()
+        S.ticks(SWO_TICKS)
+        off1, off_raw1 = work()
+    finally:
+        S.restore_settings()
+    S.ticks(SWO_TICKS)
+    back, back_raw = work()
+    after = _switch_segments(S.sc(CONV_CLS, 'ProofSwitchList', ''))
+    controlled = run0 is not None and run1 is not None and run1['tankUnits'] < run0['tankUnits'] and run1['supply'] > 0
+    reads = None not in (off0, off1, back)
+    still = reads and (off1['tankUnits'] < off0['tankUnits'] or off1['supply'] > 0 or off1['vfeRule'] == 1)
+    S.row('SWO_all_off_no_work', controlled and reads and flipped > 0 and not still,
+          {'flipped': flipped, 'control': (raw0, raw1), 'off': (off_raw0, off_raw1)},
+          unmeasured=not controlled or not reads or flipped == 0)
+    resumed = reads and back['tankUnits'] < off1['tankUnits'] and back['supply'] > 0
+    S.row('SWO_defaults_restored', bool(before) and after == before and bool(resumed),
+          {'restored_same_as_shipped': after == before, 'back': back_raw}, unmeasured=not before or not reads)
     errs = [e for e in tap.since() if str(e.get('Level', '')).lower() in ('error', 'exception')]
     S.row('SWO_no_new_error_line', not errs, {'count': len(errs), 'lost': tap.lost}, unmeasured=tap.lost > 0)
 
