@@ -1390,11 +1390,33 @@ def _git_read(git, *args):
     return out.strip("\n")
 
 
+# The pathspec characters one git call of the comparison carries. Danger: Windows' CreateProcess refuses a command line
+# past 32,767 characters, and under python.exe git runs through wsl.exe with every path on that line. FlowWorks visit 1
+# (2026-12-07): two fixture scenes named 477 inputs, about 35,200 characters, and every accept read COULD NOT LOOK
+# (WinError 206). Half the limit leaves room for the rest of the command (wsl.exe, the clone's path, the git flags).
+ACCEPT_PATHSPEC_CHARS = 16000
+
+
+def _pathspec_chunks(paths, limit=ACCEPT_PATHSPEC_CHARS):
+    """paths in runs whose joined length stays under limit; no paths at all is one empty run (git's whole tree)."""
+    chunk, size = [], 0
+    for p in paths:
+        if chunk and size + len(p) + 1 > limit:
+            yield chunk
+            chunk, size = [], 0
+        chunk.append(p)
+        size += len(p) + 1
+    yield chunk
+
+
 def _accept_changes(git, commit, paths):
-    dirty = _git_read(git, "status", "--porcelain", "--no-renames", "--untracked-files=all", "--", *paths)
+    chunks = list(_pathspec_chunks(list(paths)))
+    dirty = "\n".join(x for x in (_git_read(git, "status", "--porcelain", "--no-renames", "--untracked-files=all", "--", *c)
+                                  for c in chunks) if x)
     if dirty:
         return dirty
-    return _git_read(git, "diff", "--no-ext-diff", "--no-renames", "--name-only", commit, "--", *paths)
+    return "\n".join(x for x in (_git_read(git, "diff", "--no-ext-diff", "--no-renames", "--name-only", commit, "--", *c)
+                                 for c in chunks) if x)
 
 
 def _require_same_inputs(git, commit, paths):

@@ -25,6 +25,10 @@ verdict or ledger line can carry bar credit. A run with changed inputs remains p
   the old hash counts for no bar. A clone with no origin/main ref is not checked.
 - **unchanged-inputs-credit-a-kept-run-at-completion.** A provisionally judged run with unchanged inputs can
   earn bar credit after the input comparison.
+- **large-input-sets-stay-under-the-command-line-limit.** The comparison runs git in pieces, so no single git
+  command line passes Windows' 32,767-character limit, and a changed path anywhere in a large input set is still
+  reported. FlowWorks visit 1 (2026-12-07): two fixture scenes named 477 inputs (about 35,200 characters), and under
+  `python.exe`, which runs git through `wsl.exe`, every accept read COULD NOT LOOK (WinError 206).
 
 The comparison checks the working tree and index against the starting commit. It covers the script, its local
 imports and companion files, the scene library and its tools, and the named mod's source and game payload. It reads

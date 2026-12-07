@@ -229,6 +229,40 @@ class SceneIdentity(unittest.TestCase):
         self.assertEqual(code, 0, output)
 
 
+class LargeInputSets(unittest.TestCase):
+    """The comparison of a large input set (FlowWorks visit 1, 2026-12-07: 477 paths, ~35,200 characters) under
+    Windows, where CreateProcess refuses a command line past 32,767 characters (WinError 206)."""
+
+    LIMIT = 32767
+
+    def test_large_input_sets_stay_under_the_command_line_limit(self):
+        paths = ["src/RimMandrake/FixtureMod/northstar/%s_%03d.py" % ("long_input_name_" * 3, i) for i in range(500)]
+        self.assertGreater(sum(len(p) + 1 for p in paths), self.LIMIT)
+        changed = paths[-1]
+        calls = []
+
+        def git(*args):
+            line = " ".join(["wsl.exe", "-d", "Ubuntu", "--exec", "git", "-C", "/home/x/clone"] + list(args))
+            calls.append(len(line))
+            if len(line) > self.LIMIT:
+                raise scene.Fault("COULD_NOT_LOOK", detail="git could not be run: [WinError 206] The filename or "
+                                  "extension is too long")
+            asked = args[args.index("--") + 1:]
+            if args[0] == "status":
+                return 0, " M %s\n" % changed if changed in asked else ""
+            return 0, ""
+
+        out = scene._accept_changes(git, "0" * 40, paths)
+        self.assertIn(changed, out)
+        self.assertTrue(calls and max(calls) <= self.LIMIT, calls)
+        clean = scene._accept_changes(git, "0" * 40, paths[:-1])
+        self.assertEqual(clean, "")
+
+
+def t_large_input_sets_stay_under_the_command_line_limit():
+    return LargeInputSets("test_large_input_sets_stay_under_the_command_line_limit")
+
+
 def t_unrelated_changes_keep_identity():
     return SceneIdentity("test_unrelated_changes_keep_identity")
 
@@ -267,6 +301,7 @@ def main():
         t_both_ways_stops_when_the_build_changes(),
         SceneIdentity("test_both_ways_refuses_a_comparison_after_second_arm_changes"),
         t_unpublished_start_is_refused(),
+        t_large_input_sets_stay_under_the_command_line_limit(),
     ])
     return int(not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful())
 
