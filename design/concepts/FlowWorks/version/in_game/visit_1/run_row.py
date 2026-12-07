@@ -79,6 +79,11 @@ def main(argv):
     with open(out_log, "w", encoding="utf-8") as f:
         f.write(text)
     verdict = {0: "PASS", 1: "FAIL"}.get(rc, "UNMEASURED")
+    # a scene-library check (`scene.py accept`) exits 0 on a scene that fails: its verdict is the printed Verdict line
+    scene_outcome = re.findall(r"^Verdict\(outcome='([A-Z ]+)'", text, re.M)
+    if "scene.py" in " ".join(cmd) and " accept " in " ".join(cmd):
+        verdict = {"SUCCESS": "PASS", "MOD FAILURE": "FAIL"}.get(scene_outcome[-1], "UNMEASURED") if scene_outcome \
+            else "UNMEASURED"
     # WSL interop never started python.exe (visit 14, sc_moat_walkers 19:49: the whole log was one
     # 'UtilAcceptVsock:273: accept4 failed 110' line and rc 1): the check never ran, so it is no FAIL.
     interop = rc != 0 and not os.path.exists(out_json) and re.search(r"UtilAcceptVsock|accept4 failed", text) \
@@ -127,6 +132,8 @@ def main(argv):
     row["site_controls"] = ["clear weather locked", "incidents held"]
     row["kind"] = "A"
     row["outcome"] = {"PASS": "SUCCESS", "FAIL": "UNRESOLVED"}.get(verdict, "COULD NOT LOOK")
+    if scene_outcome and "scene.py" in " ".join(cmd):
+        row["outcome"] = scene_outcome[-1]
     row["forbidden"] = []
     if interop:
         row["outcome"], row["forbidden"] = "ENVIRONMENT FAULT", []

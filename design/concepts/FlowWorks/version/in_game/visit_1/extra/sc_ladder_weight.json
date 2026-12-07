@@ -1,0 +1,16 @@
+{
+ "site_checked": true,
+ "site_evidence": "the scene library loads and checks its fixture save (scene.py accept: lock, identify, load, settle, calm, arm)",
+ "repair": {
+  "class": "HARNESS",
+  "commit": "e790d1b46228",
+  "why": "scene.py accept never reached the game: under python.exe it ran git through wsl.exe with the scene's 477 inputs on one command line (about 35,200 characters, past Windows' 32,767: WinError 206), and under WSL python the bridge is unreachable; fixed in scene.py (_accept_changes in runs under the limit) with its test first; the game process had to be fresh (the deviation record read tainted after the concept scenes' setting writes)",
+  "planted": {
+   "plant": "limit_low (the scene's own plant: the ladder weight limit set low, so every ladder breaks)",
+   "command": "python.exe -u src/RimMandrake/Utils/scene.py accept src/RimMandrake/FlowWorks/northstar/scene_ladder_weight.py --game ArchBig --plant limit_low",
+   "verdict": "FAIL",
+   "outcome": "MOD FAILURE",
+   "evidence": "design/concepts/FlowWorks/version/in_game/visit_1/evidence/sc_ladder_weight_planted_20261207T032844.log"
+  }
+ }
+}
