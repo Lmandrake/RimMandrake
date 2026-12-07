@@ -206,6 +206,94 @@ def t_blind_cycle_exit_accepts_untouched_prior_pass_and_refuses_touched():
             refused_touched = "T_A" in str(e)
         check("blind_cycle: exit refused when earlier-passed BAR_A was touched since its pass",
               refused_touched, refused_touched)
+
+        # Explicit FAIL row for prior-passed BAR_A at untouched c2 must NEVER be excused by prior_passed
+        receipt_fail_a = {
+            "reruns": [
+                {"test": "T_A", "command": "python3 a.py", "rc": 1, "result": "FAIL"},
+                {"test": "T_B", "command": "python3 b.py", "rc": 0, "result": "PASS"},
+            ],
+            "faults": [], "tests_edited": [],
+            "planted_results": [{"id": "pf_b", "caught": True, "tree_clean_after": True}],
+        }
+        refused_fail_a = False
+        got_fail_a = "accepted"
+        try:
+            JB.verify_cycle_evidence(root, MOD, 3, c2, tt, lane1, receipt_fail_a)
+        except JB.Refused as e:
+            refused_fail_a = "T_A" in str(e) and "FAIL" in str(e)
+            got_fail_a = str(e)
+        check("blind_cycle: explicit FAIL rerun row on prior-passed BAR_A is refused",
+              refused_fail_a, got_fail_a)
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+    # All offline bars passed earlier & untouched, follow-up cycle scopes only a live bar -> empty planted_results is met
+    root_mix, c1_mix, tt_mix = make_repo("0.1.0", live_bars=False)
+    try:
+        base = "design/concepts/%s/version/" % MOD
+        tt_mix["tests"]["T_B"]["kind"] = "live"
+        tt_mix["tests"]["T_B"]["stage"] = "6"
+        tt_mix["bars"][1]["proves_at"] = "6"
+        c1_mix = commit_file(root_mix, base + "test_table.json", json.dumps(tt_mix), "mix offline+live")
+        seal_row(root_mix, MOD, {
+            "look_id": "LOOK-MIX-1", "mod": MOD, "version": "0.1.0", "kind": "blind_round", "commit": c1_mix,
+            "scope": ["BAR_A", "BAR_B"], "verdict": "REFUSE",
+            "passed": [{"clause": "BAR_A", "evidence": ["src/RimMandrake/%s/a.cs" % MOD]}],
+            "refusals": [{"clause": "BAR_B", "key": {"line_item": "BAR_B", "target_id": "b.cs", "fault_class": "wrong"}}],
+        })
+        c2_mix = commit_file(root_mix, "src/RimMandrake/%s/b.cs" % MOD, "class B { int v = 2; }\n", "fix live b only")
+        lane1_mix = [{"id": "p_b", "bars": ["BAR_B"], "kind": "not_kernel", "verdict": "UNSETTLED",
+                      "cases": 1, "detail": "game-only"}]
+        receipt_live_only = {"reruns": [], "faults": [], "tests_edited": [], "planted_results": []}
+        err_mix = ""
+        try:
+            JB.verify_cycle_evidence(root_mix, MOD, 1, c2_mix, tt_mix, lane1_mix, receipt_live_only)
+        except Exception as e:  # noqa: BLE001
+            err_mix = "%s: %s" % (type(e).__name__, e)
+        ex_mix = M.read_exit(root_mix, MOD, 1, tt=tt_mix) if not err_mix else {"state": "err", "why": [err_mix]}
+        check("blind_cycle: exit met with empty planted_results when all offline bars are carried untouched",
+              not err_mix and ex_mix.get("state") == "met", (err_mix, ex_mix))
+    finally:
+        shutil.rmtree(root_mix, ignore_errors=True)
+
+
+def t_remediation_keeps_passed_bar_text_after_first_seal():
+    """After run_card_remediation seals Look 1 (which passed BAR_A and refused BAR_B), the bars map passed
+    into run_judge_loop must still hold BAR_A so a later neutral read on BAR_A never KeyErrors."""
+    from unittest.mock import patch
+
+    root, c1, _ = make_repo("0.1.0", live_bars=False)
+    try:
+        git(root, "update-ref", "refs/remotes/origin/main", c1)
+        captured_bars = {}
+
+        def fake_prepare(*_a, **_kw):
+            return {"session_id": "prep-1", "model": "opus", "transcript": "", "transcript_sha256": ""}
+
+        def fake_inspect(pin, _prep, _room, _scope):
+            return seal_row(root, MOD, {
+                "look_id": "LOOK-REM-1", "mod": MOD, "version": "0.1.0", "kind": "blind_round", "commit": pin,
+                "scope": ["BAR_A", "BAR_B"], "verdict": "REFUSE", "starts_fix": True,
+                "passed": [{"clause": "BAR_A", "evidence": ["src/RimMandrake/%s/a.cs" % MOD]}],
+                "refusals": [{"clause": "BAR_B", "key": {"line_item": "BAR_B", "target_id": "b.cs", "fault_class": "wrong"}}],
+            })
+
+        def fake_loop(_root, _mod, _kind, _commit, _scope, _room, _role, bars, _judge, **_kw):
+            captured_bars.update(bars)
+            return {"stopped": False, "needs_conductor": [], "alarms": [], "neutral_reads": []}
+
+        store = tempfile.mkdtemp(prefix="look_rem_store_")
+        try:
+            with patch.object(JB, "prepare", fake_prepare), \
+                 patch.object(JB, "run_judge_loop", fake_loop), \
+                 patch.dict(os.environ, {"RM_CARDS_LOOK_STORE": store}):
+                JB.run_card_remediation(root, MOD, "blind_round", c1, "opus", lambda *a, **k: None, fake_inspect,
+                                        fixer_clone=root)
+        finally:
+            shutil.rmtree(store, ignore_errors=True)
+        check("blind_round: remediation keeps first-look passed BAR_A in bars map",
+              "BAR_A" in captured_bars and "BAR_B" in captured_bars, sorted(captured_bars))
     finally:
         shutil.rmtree(root, ignore_errors=True)
 
@@ -290,6 +378,7 @@ def main():
     t_blind_round_skips_untouched_earlier_pass()
     t_live_game_skips_same_build_and_rescopes_new_build()
     t_blind_cycle_exit_accepts_untouched_prior_pass_and_refuses_touched()
+    t_remediation_keeps_passed_bar_text_after_first_seal()
     t_blind_round_cross_version_isolation()
     t_overmeasure_version_filter_and_dict_passed()
     print("%d FAILED: %s" % (len(FAILS), ", ".join(FAILS)) if FAILS else "ALL PASSED")

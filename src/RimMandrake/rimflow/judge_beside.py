@@ -2044,6 +2044,22 @@ def prior_blind_passed_bars(root, mod, commit, table=None):
     return passed
 
 
+def _bar_words(root, mod, commit, tt, items):
+    import maturation as M
+
+    prefix = "design/concepts/%s/" % mod
+    table_bars = {bar["id"]: bar for bar in (tt or {}).get("bars", []) if isinstance(bar, dict) and bar.get("id")}
+    bars = {}
+    for item in items:
+        bar = table_bars.get(item) or {}
+        words = bar.get("text")
+        for source in M._sources(bar):
+            doc = _commit_json(root, commit, prefix + _check_safe_rel(source))
+            words = M._node_words(doc, item) or words
+        bars[item] = words or item
+    return bars
+
+
 def look_inputs(root, mod, kind, commit, *, current_build=None, mod_list_hash=None):
     import maturation as M
     import report_cards as RC
@@ -2071,13 +2087,7 @@ def look_inputs(root, mod, kind, commit, *, current_build=None, mod_list_hash=No
     owed = compute_scope(items, round_scope=scope["in"], last_passes=last_passes, walk_passes=earlier,
                          touched=reads, kind=kind, current_build=current_build,
                          mod_list_hash=mod_list_hash)["owed"]
-    bars = {}
-    for item in owed:
-        words = table_bars[item].get("text")
-        for source in M._sources(table_bars[item]):
-            doc = _commit_json(root, commit, prefix + _check_safe_rel(source))
-            words = M._node_words(doc, item) or words
-        bars[item] = words or item
+    bars = _bar_words(root, mod, commit, tt, owed)
     return tt, owed, bars
 
 
@@ -2633,7 +2643,9 @@ def run_card_remediation(root, mod, kind, commit, model, runner, inspect, *,
             round_records.append(first)
             if first.get("verdict") != "REFUSE" or not first.get("starts_fix"):
                 return first
-            _, _, bars = look_inputs(root, mod, kind, commit)
+            tt_at = _commit_json(root, commit, "design/concepts/%s/version/test_table.json" % mod)
+            bars = _bar_words(root, mod, commit, tt_at,
+                              [b["id"] for b in tt_at.get("bars", []) if isinstance(b, dict) and b.get("id")])
             prior = {}
             for row in read_sealed_verdicts(root, mod):
                 if (row.get("look_id") != first["look_id"] and row.get("version") == first["version"]
