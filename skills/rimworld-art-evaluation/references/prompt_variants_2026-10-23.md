@@ -1,6 +1,6 @@
 # Prompt variants raced against owner verdicts — 2026-10-23
 
-Owner, 2026-10-23: *"Periodically evaluate your own art evaluation prompts to question if there are alternative
+The user, 2026-10-23: *"Periodically evaluate your own art evaluation prompts to question if there are alternative
 prompts to consider or even compare different ones in parallel to see which work well."*
 
 This file holds the comparison tables and the adoption decision for each round. The data is committed under
@@ -11,15 +11,15 @@ This file holds the comparison tables and the adoption decision for each round. 
 - **Tool:** `src/RimMandrake/Utils/art_eval/race.py`. A variant is an overlay directory holding only the changed
   `references/` files, each with its own version tag. race.py lays the overlay over a copy of the live references and
   runs the real pipeline (`runner.run`, `--test`) through `ART_EVAL_REFS`, sharded in parallel. Each picture is judged
-  on its own: a catch's `depends_on` is dropped, owner-kept routing is off, and the regen prompt-edit call is skipped.
+  on its own: a catch's `depends_on` is dropped, user-kept routing is off, and the regen prompt-edit call is skipped.
   `--family gpt` puts the first pass on GPT (`gpt_consult.py`, images attached) with the same prompt files.
-- **Rows:** owner verdicts only, never an agent's prefill.
+- **Rows:** the user's verdicts only, never an agent's prefill.
   - `regression_specs/pilot_rows.jsonl` (33): Weeping Stones sitting 2026-10-10 (pilot `answer_key.json`). ACCEPT is
-    his pick. NOT_ACCEPT is a REDO row's picture, a picture he purged, a catch he sent back ("Make it look like a dead
+    the user's pick. NOT_ACCEPT is a REDO row's picture, a picture the user purged, a catch the user sent back ("Make it look like a dead
     one of these"), or a donor catch. Reconcepts (Skarrin, Vhakk), caveat rows and the ambiguous ColossusToad are
     left out.
   - `regression_specs/holdout_rows.jsonl` (18): Leaning Scrub, picks_dessicated and tree sheets, 2026-10-18 to
-    2026-10-22. ACCEPT is his pick; NOT_ACCEPT is a retire or a redo note. The prompts were never tuned on these rows.
+    2026-10-22. ACCEPT is the user's pick; NOT_ACCEPT is a retire or a redo note. The prompts were never tuned on these rows.
 - **Score:** decision class ACCEPT against not-ACCEPT. A **false accept** (a bad picture let in) is the worst error
   and must not rise. A false reject costs one regen. Cost is the USD the Claude CLI reports, plus model seconds.
   GPT runs on a subscription, so it has no USD figure.
@@ -34,9 +34,9 @@ This file holds the comparison tables and the adoption decision for each round. 
 | variant | files changed | idea |
 |---|---|---|
 | incumbent | — | preamble@v1, opus_first_pass@v1, creature@v2, plant@v2 |
-| **V1cal** (calibrated) | preamble, opus_first_pass, creature, plant | A calibration section: what he keeps with a note, and what he redoes. `confidence` is the chance HE would name the problem, ≥0.8 only when it is visible at a glance and located. A wish goes to `proposals` when the departures are present. `overall good` means he would keep it, perhaps with a polish note. ALIEN fails only when a stranger names the Earth animal at first glance AND most departures are absent. A lean the description asks for is not ANCHOR. |
+| **V1cal** (calibrated) | preamble, opus_first_pass, creature, plant | A calibration section: what the user keeps with a note, and what the user redoes. `confidence` is the chance HE would name the problem, ≥0.8 only when it is visible at a glance and located. A wish goes to `proposals` when the departures are present. `overall good` means the user would keep it, perhaps with a polish note. ALIEN fails only when a stranger names the Earth animal at first glance AND most departures are absent. A lean the description asks for is not ANCHOR. |
 | V2ver (verify) | opus_first_pass, creature | The model lists 3–8 suspects a strict critic would raise, gives each a second look (real / not_real / unsure), and only the real and unsure ones become findings. Catch: four identity features of the living body are checked one by one. |
-| V3own (owner-eyes) | preamble, opus_first_pass | The model predicts `owner_would` (keep / keep_with_note / redo) and his note first, quoting his real notes from other sittings. `overall` follows that prediction. |
+| V3own (user-eyes) | preamble, opus_first_pass | The model predicts `owner_would` (keep / keep_with_note / redo) and the user's note first, quoting the user's real notes from other sittings. `overall` follows that prediction. |
 
 Two card defects were found and fixed for every variant before scoring:
 - RSW_ cards carried no canon → `cards.canon_for` (CL-008).
@@ -63,7 +63,7 @@ Races r1c and r1d re-ran the affected rows.
 | V3own | 23 / 0 / 12 | 9 / 0 / 7 | 24 | 8 |
 
 What the incumbent got wrong:
-- It never reached Opus GOOD on any of the 27 owner-kept pictures.
+- It never reached Opus GOOD on any of the 27 user-kept pictures.
 - Any blocking code at any confidence made the band WEAK. GPT then had to refute every concern, and on 13 of 17 it
   confirmed one instead.
 - All 13 kept creatures and 11 of 14 kept plants were sent to regen.

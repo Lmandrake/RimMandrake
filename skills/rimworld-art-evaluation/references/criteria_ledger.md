@@ -1,6 +1,6 @@
 # The criteria ledger — how a miss becomes a better check
 
-Owner, 2026-10-23: *"If Human live walk notices a problem, look back and improve evaluation criteria or process
+The user, 2026-10-23: *"If Human live walk notices a problem, look back and improve evaluation criteria or process
 that generated the issue."*
 
 `design/RimMandrake/art_style_memory.md` holds what these entries showed up to 2026-11-01. This procedure is how a
@@ -18,15 +18,15 @@ pattern there reaches the pipeline.
  "regression": "RM_Shadefern:B", "expect": "ACCEPT"}
 ```
 
-Sources: `owner_override` (his answer on a shadow sheet — `shadow.py ingest` writes these), `live_walk` (he saw it
-in game), `owner_key` (the pipeline disagrees with a verdict he already gave on an older sheet), `agent_review`
+Sources: `owner_override` (the user's answer on a shadow sheet — `shadow.py ingest` writes these), `live_walk` (the user saw it
+in game), `owner_key` (the pipeline disagrees with a verdict the user already gave on an older sheet), `agent_review`
 (a seat found it; never enough alone to change a blocking rule).
 
 ## The procedure (same day)
 
-1. `ledger.py add …` — the miss, in concrete words, with his words when he gave them.
+1. `ledger.py add …` — the miss, in concrete words, with the user's words when the user gave them.
 2. Find the cause. Exactly one of:
-   - **a missing constraint** → a new line in `design/RimMandrake/art_judge_brief.md` sourced to his words, and a
+   - **a missing constraint** → a new line in `design/RimMandrake/art_judge_brief.md` sourced to the user's words, and a
      code in `severity_policy.md`;
    - **a constraint no question asked** → a new checklist item in the template;
    - **wrong severity** → move the code or add a `polish_when` fact in `severity_policy.md`;
@@ -40,9 +40,9 @@ Criteria-ledger ids (CL-NNN) collide across seats (two clones minted the same id
 
 ## Restraint
 
-One owner verdict is one data point. When a fix would flip other subjects he ruled the other way (pilot §6: a blunt
+One the user's verdict is one data point. When a fix would flip other subjects the user ruled the other way (pilot §6: a blunt
 "Earth animal → REDO" also flips Burrak and Vobbal), leave the entry OPEN with what is known and wait for the
-second case, or ask him on the shadow sheet. Never tune a prompt until it agrees with one sitting's key —
+second case, or ask the user on the shadow sheet. Never tune a prompt until it agrees with one sitting's key —
 `evaluation-independence`.
 
 ## Entries so far

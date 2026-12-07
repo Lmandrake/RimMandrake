@@ -45,7 +45,7 @@ refuel primitive on the bridge; in god mode it is a **button on the thing's
 menu**). It also matters for `spawn_batch`, which places buildings **factionless**
 — a `GravEngine` then shows `Claim` disabled and offers no Launch gizmo.
 
-⚠️ **Turn it back off** (`{"enabled": false}`): left on, everything the owner
+⚠️ **Turn it back off** (`{"enabled": false}`): left on, everything the user
 builds next is free and instant, and they save a god-mode map without knowing.
 ⚠️ **A cell that already carries a designation refuses a second one**
 (`success: false`) — cancel first with the category's `…-cancel` designator.
@@ -131,7 +131,7 @@ RimWorld's own `Set terrain (rect)` and `Clear area (rect)` still return
 |---|---|
 | `jawa/set_pawn_rotation` | turn pawns to a named facing and **freeze them there** with `debugRotLocked`. A bare rotation write does not survive: the rotation tracker re-faces every pawn each tick from its job and drafted state. `dir='unlock'` releases. 🔴 **Always unlock when done** — `debugRotLocked` is written by `Thing.ExposeData`, so a pawn left locked stays locked across a save and load |
 | `jawa/set_pawn_style` | hair, hair colour, beard, face and body tattoo, head type, body type, fur, skin colour. Every field optional; all defNames resolve **before** anything is written, so a typo changes nothing. Calls `Notify_StyleItemChanged()`, which is what rebuilds the graphics — without it the change is correct in the save and stale on screen |
-| `jawa/set_pawn_xenotype` | convert spawned pawns to a XenotypeDef in place — what the vanilla dev "Set xenotype" action does, which is `pawn.genes?.SetXenotype(def)` and nothing else. ⚠️ It clears **xenogenes only**: an inheritable xenotype's genes land as endogenes and survive a later conversion, so pass `clearEndogenes` when converting a pawn that already has one. Jawa xenotypes on this stack, counted 2026-11-23: `RSW_MandrakeJawa` (38 genes, the owner's hand-built set plus three of his rulings, and the only active one) and `RSW_RimMandrakeJawa` (24, generator output), both from `mandrake.rsw.starwarsraces`. ⚠️ `BTD_Jawa`, `OuterRim_Jawa` and `guy762_xenotype_jawa` are ALL GONE — the donor mods were switched off. Both live ones are labelled "Jawa", so read the defName, never the label |
+| `jawa/set_pawn_xenotype` | convert spawned pawns to a XenotypeDef in place — what the vanilla dev "Set xenotype" action does, which is `pawn.genes?.SetXenotype(def)` and nothing else. ⚠️ It clears **xenogenes only**: an inheritable xenotype's genes land as endogenes and survive a later conversion, so pass `clearEndogenes` when converting a pawn that already has one. Jawa xenotypes on this stack, counted 2026-11-23: `RSW_MandrakeJawa` (38 genes, the user's hand-built set plus three of the user's rulings, and the only active one) and `RSW_RimMandrakeJawa` (24, generator output), both from `mandrake.rsw.starwarsraces`. ⚠️ `BTD_Jawa`, `OuterRim_Jawa` and `guy762_xenotype_jawa` are ALL GONE — the donor mods were switched off. Both live ones are labelled "Jawa", so read the defName, never the label |
 
 ⚠️ **All three refuse rather than pretend when the DLC is absent** — tattoos need
 Ideology and xenotypes need Biotech, and RimWorld's own setters *return silently*
@@ -148,7 +148,7 @@ photograph nothing.
 | `jawa/send_letter` | write to the notification pane, with an optional camera target. The only way to narrate into the game rather than into a chat window |
 
 ⚠️ **Everything else on this bridge changes only what the caller named. These two
-do not.** The owner ruled on 2026-08-12 that they ship, and they are gated behind
+do not.** The user ruled on 2026-08-12 that they ship, and they are gated behind
 a compile-time flag so the ruling is reversible in one shutdown window —
 `src/RimMandrake/bridgetools/build.py` **without** `--gm` compiles them out, and the build refuses
 to continue if the artifact disagrees with the flag. Never fire an incident on a

@@ -101,7 +101,7 @@ and their resumes missed the prompt cache (`design/specs/2026-11-20-context-kept
 **Why the switch waits for live runs.** The switch is local. `claude-account` renames a credential file. The rename
 spends no model tokens and uses no network. But the switch stops every Claude process on the machine. A killed run
 that is resumed on the next account loses its prompt cache. At 0%, every window and helper on that account errors, and
-the owner cannot talk to a seat. So no Claude account's line is under the plan's floor (`numbers.floor_pct`, which `./acct plan` prints).
+the user cannot talk to a seat. So no Claude account's line is under the plan's floor (`numbers.floor_pct`, which `./acct plan` prints).
 
 The timed pass always has rules. When the plan file is missing or refused, the pass runs on the last revision that
 `history.jsonl` accepted. With no history, the pass runs on the first plan in `account_plan.seed.json`. The pass log
@@ -172,7 +172,7 @@ More traps for this section: [references/traps.md](references/traps.md) § 5. St
 
 - Allocator override: `slot_allocator.py set --mode DARK` sets every seat to 0 helpers. `set --n N --hours H` sets a
   count, and `clear` ends the override.
-  - `set` needs `--owner-said` with his exact words, or a Conductor instruction (`--per-ruling
+  - `set` needs `--owner-said` with the user's exact words, or a Conductor instruction (`--per-ruling
     CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM` with `--why`).
   - `--n` without `--seat` sets only the Conductor's seat. So `--n 0` did not stop the retired FOUNDRY seat. DARK stops
     every seat.

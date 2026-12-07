@@ -14,14 +14,14 @@ A **quicktest** is a throwaway dev colony that the bridge starts. Old evidence a
 >   `ModsConfig.MINIMAL.xml` holds more mods now, and its load time is UNMEASURED (`rimworld-load-round` §0).
 > - On that list, `rimworld/start_debug_game_ready` makes a full quicktest world and map in **5 seconds**.
 > - The whole edit → build → deploy → launch → test cycle is about **one minute**.
-> - Each rule below that protects a load still holds for the owner's real full list (`ModsConfig.FULL.LATEST.xml`).
+> - Each rule below that protects a load still holds for the user's real full list (`ModsConfig.FULL.LATEST.xml`).
 > - For tool work and mechanism work, relaunch at once.
 >
 > ⚠️ **What a minimal-list quicktest still cannot prove:**
 >
 > - anything that depends on real tile IDs. Such a quicktest makes 119,904 tiles, not 21,872;
 > - anything that needs the content mods;
-> - anything about the owner's actual mod interactions.
+> - anything about the user's actual mod interactions.
 >
 > A minimal-list quicktest proves MECHANISM, not CONTENT.
 >
@@ -38,14 +38,14 @@ A **quicktest** is a throwaway dev colony that the bridge starts. Old evidence a
 
 The cost of each:
 
-- A cold load of the owner's FULL list costs **~15 minutes** (MEASURED 2026-09-07 on 599 mods). The other measured times
+- A cold load of the user's FULL list costs **~15 minutes** (MEASURED 2026-09-07 on 599 mods). The other measured times
   are in `rimworld-load-round` §0.
 - The 13-mod minimal list cost ~22 seconds.
 - A quicktest costs from seconds to ~90 s (§1), and belongs to nobody.
 - There are four games, each with its own bridge lock (root `CLAUDE.md` §There are several live games). A quicktest on a
   small mod list does not need ArchBig, Steam's install on Archmagi.
 
-> 🔴 **"Blocked on a map" is almost never real.** Owner's ruling, `infrastructure/agents/CHARTER.md` (maps, saves and
+> 🔴 **"Blocked on a map" is almost never real.** The user's ruling, `infrastructure/agents/CHARTER.md` (maps, saves and
 > colonies are "not precious"): **whoever holds the bridge may create and destroy dev colonies at will.** You need no
 > permission, no queue entry and no wait for worldgen.
 
@@ -89,7 +89,7 @@ rimworld/start_debug_game_ready
 - If the call timed out, you have no answer to read. Then `wait_ready` decides.
 - `src/RimMandrake/bridgetools/prove_quicktest_world.py` does the whole route and refuses to leave a real colony.
 
-🔴 **Do not quicktest on the owner's FULL mod list when a tier can answer.** On the full list, a quicktest failed on two
+🔴 **Do not quicktest on the user's FULL mod list when a tier can answer.** On the full list, a quicktest failed on two
 nights, in two ways:
 
 - On a full ~599-mod run, the process crashed outright. `Player.log` stopped in the middle of worldgen for 5+ minutes,
@@ -128,7 +128,7 @@ A quicktest is **reversible**. A quicktest is not free, and it is not invisible.
 
 - Each `start_debug_game_ready` is a full RimWorld **world** generation.
 - A loop of seven took `/proc/loadavg` to **22.58**. RAM was fine. The load was CPU and 9p-mount contention on the disk
-  that RimWorld streams assets from. The owner reported *"stuck on Generating Map…"*, then *"running badly"*. Nothing
+  that RimWorld streams assets from. The user reported *"stuck on Generating Map…"*, then *"running badly"*. Nothing
   was stuck.
 - **From the keyboard, an agent-driven worldgen and a hang are the same event.** There is no *"an agent is doing this"*
   indicator on RimWorld's loading screen.
@@ -139,10 +139,10 @@ A quicktest is **reversible**. A quicktest is not free, and it is not invisible.
   recovered campaign load this way (2026-09-09/10).
 - So "Just testing a quicktest" is not isolated from a live campaign in the same game. Use another game.
 
-**When work occupies the UI of a game on his machine, tell the OWNER before the work starts. Report when it ends.**
+**When work occupies the UI of a game on the user's machine, tell the OWNER before the work starts. Report when it ends.**
 
-- A message to peer seats does not count. The owner sees the screen and cannot identify the work.
-- The message does not gate the work. Do not wait for an answer. Do not wait for the owner to leave the keyboard
+- A message to peer seats does not count. The user sees the screen and cannot identify the work.
+- The message does not gate the work. Do not wait for an answer. Do not wait for the user to leave the keyboard
   (root `CLAUDE.md` §The bridge is passed through one file).
 - Run a loop on another game when a tier list can prove the work (root `CLAUDE.md` §There are several live games).
 - Read `/proc/loadavg` before and during the work. Over ~10 on this box, the load takes frames from a game.
@@ -181,7 +181,7 @@ More traps for this section: [references/traps.md](references/traps.md) § 2. Wh
 that, the next reader cannot tell what you established.
 
 Nobody plays a game during development. Only the canonical world saves are protected (root `CLAUDE.md` §Facts you cannot
-guess; `design/RimMandrake/standing_rulings.md` §Nobody plays during development). **Owner's standing ruling:**
+guess; `design/RimMandrake/standing_rulings.md` §Nobody plays during development). **The user's standing ruling:**
 
 > *"NO AGENT SHOULD TRY TO PRESERVE MAP CONTENTS OR CAMPAIGN INTEGRITY AT THIS
 > TIME OR ANY TIME IN THE FUTURE. YOU WILL BE INFORMED WHEN WE GET TO THAT
@@ -192,7 +192,7 @@ or ask permission.
 
 - Two limits stay. The first is the canonical world saves (`infrastructure/state/CANONICAL_SAVE.md`). Test on a loaded
   game. Write over a frozen one only as that page allows.
-- The second: his OWNER hold and `./pipe off game:ArchBig` guard his look at staged work on ArchBig. Both bind.
+- The second: the user's OWNER hold and `./pipe off game:ArchBig` guard the user's look at staged work on ArchBig. Both bind.
 
 ⚙️ **You must still say which map a result came from.** The report is evidence hygiene, not
 preservation, however disposable both maps are.
@@ -231,7 +231,7 @@ Two independent traps make "no errors" mean nothing. Both were measured here.
 **A negative needs a positive observation.** If the claim is *"X no longer appears"*, the absence of an error is not
 evidence. Go and see that X is gone.
 
-**A single spawned pawn is not a sample.** Owner's instruction, 2026-08-30:
+**A single spawned pawn is not a sample.** The user's instruction, 2026-08-30:
 *"Please always spawn MANY examples to test, because sometimes random humans
 pop up at the beginning of a new colony."*
 
@@ -252,11 +252,11 @@ pop up at the beginning of a new colony."*
 - `flightStartChanceOnJobStart` is typically ~0.1–0.15. A flier rolls that chance only when it starts a new job.
 - So one pawn that you watch for a few minutes can easily never take off. One solo watch of FireHawk's flight gave
   nothing in ~35 minutes (`FIREHAWK_FLIGHT_BEHAVIOR_1`, 2026-09-24).
-- Owner's fix, verbatim, 2026-09-25: *"the way to test flyers is to spawn like 20 of them to see if any start
+- The user's fix, verbatim, 2026-09-25: *"the way to test flyers is to spawn like 20 of them to see if any start
   flying, not just one."*
 - When the test is "does this thing fly", **spawn ~20** (`jawa/spawn_pawn` `count: 20`, faction `none`). The odds then
   do the work of a long watch.
-- The batch size applies whether the owner watches live or not. The batch does not license an *unattended* flight hunt.
+- The batch size applies whether the user watches live or not. The batch does not license an *unattended* flight hunt.
 - Root `CLAUDE.md` says "Never live-test a flyer's flight without the owner present", at any batch size. Verify flight
   with the state read `jawa/pawn_flight` (`skills/rimworld-modding/references/flight.md`).
 
@@ -298,7 +298,7 @@ A proof that runs unattended (a `live-proof` line, a testq/Lightspeed job) follo
 
 ## 4a. 🔴 LOOK AT IT. `take_screenshot` and then READ the image.
 
-**Owner's instruction, 2026-08-13, and it is the most under-used capability we have.** `take_screenshot` returns an
+**The user's instruction, 2026-08-13, and it is the most under-used capability we have.** `take_screenshot` returns an
 absolute path. **You can open that path and actually look at the picture.** Do not parse the picture. *Look* at it.
 
 **Most of our evidence is inference, and a screenshot is observation.** A xenotype name from `list_pawns` tells you
@@ -353,7 +353,7 @@ image file is the one piece of evidence that can be silently out of date. Nothin
 4. **When a result surprises you, look before you theorise.** Two rulings were wrong for an hour (2026-08-13) because
    they came from a file and not from a look.
 
-🔴 **CLEAR THE DEBUG LOG WINDOW BEFORE YOU SHOOT.** Owner's instruction, 2026-08-13. The log window of dev mode covers
+🔴 **CLEAR THE DEBUG LOG WINDOW BEFORE YOU SHOOT.** The user's instruction, 2026-08-13. The log window of dev mode covers
 most of the frame. So the screenshot documents *our own error console*, not the thing under test. **Close it, and clear
 it, then take the shot.** `jawa/clear_ui` closes the window. `rimworld/clear_log` empties the log and does not close the
 window (`rimworld-live-review` §5).
@@ -422,7 +422,7 @@ map's edge zones.**
 
 - If the mod under test is not loaded yet, a "pre-build quicktest gate" in a design can hide three acts: a
   deploy, a mod-list write and a restart.
-- In one case, the right move was to implement both branches behind one def field. A restart of the owner's live 599-mod
+- In one case, the right move was to implement both branches behind one def field. A restart of the user's live 599-mod
   session to settle a one-field decision was the wrong move.
 - Check that the subject is actually live before you call a check "just a quicktest" (2026-09-09).
 

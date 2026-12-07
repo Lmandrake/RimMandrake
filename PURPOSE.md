@@ -17,10 +17,10 @@ The repo has two intentions. The repo holds both intentions at the same time, on
    - This pipeline works where the spec itself is the hard part. Taste is the acceptance criterion. Someone must
      *look at* the result to judge whether it is "correct".
 
-This repo is Lukas Mandrake's passion project and his laboratory. Here he tries new ideas for agents, factories,
+This repo is Lukas Mandrake's passion project and the user's laboratory. Here the user tries new ideas for agents, factories,
 orchestration strategies, workflows, delegation boundaries, judging, refusal, memory and measurement. The ideas that
-survive here inform his research elsewhere. Work here is play in the serious sense: intellectual play, done on
-purpose. He chose this place because its failures are cheap.
+survive here inform the user's research elsewhere. Work here is play in the serious sense: intellectual play, done on
+purpose. The user chose this place because its failures are cheap.
 
 ## The declaration
 
@@ -29,7 +29,7 @@ purpose. He chose this place because its failures are cheap.
 > Rimworld ever seen. It is also an experiment in using agentic experimental factory pipelines
 > to expand creative projects, rather than merely requirements-driven software production. It is
 > where Lukas Mandrake tries new ideas for agents, factories, orchestration strategies,
-> workflows, and many other aspects that inform the rest of his research elsewhere. ... this is
+> workflows, and many other aspects that inform the rest of the user's research elsewhere. ... this is
 > not merely "a game." It is a passion project where Lukas Mandrake intellectually plays and
 > performs deep experimentation in an environment that is low-consequence as well as deeply,
 > intuitively understandable at every step such that agentic behavior becomes more
@@ -78,7 +78,7 @@ of study. Much of the machinery exists to make agent work legible and checkable,
 Here are the recurring experiments:
 
 - **Seats and roles instead of one assistant.** Named roles have different jobs, authorities and context:
-  - the Conductor: the window that the owner talks to, which decides and launches work;
+  - the Conductor: the window that the user talks to, which decides and launches work;
   - the Designer: argues a mod's design out before any code;
   - Operations: watches the health of the system;
   - Dispatch: the clock, with no AI in it;
@@ -100,8 +100,8 @@ Here are the recurring experiments:
   rejected, what would pass, and the smallest fix. A "No" without a path forward is itself a defect.
 - **Delegation boundaries, explicitly.**
   - Agents decide nearly everything, art included.
-  - A short list of acts stays with the owner.
-    - Every delegated call is logged as a delegation, not as his approval.
+  - A short list of acts stays with the user.
+    - Every delegated call is logged as a delegation, not as the user's approval.
   - One of the experiments is to find out where that line actually belongs.
 - **Instrument distrust.** We treat a measurement tool that returns a confident wrong number as the primary hazard.
   - We write down the known traps (`infrastructure/state/facts/instrument_traps.md`).
@@ -127,7 +127,7 @@ ticket (`design/specs/2026-11-13-maturation-pipeline.md`).
 - **Not a product, and not commercial.** The repo is a private passion project built on RimWorld (© Ludeon Studios),
   played with all its expansions.
 - **Not a worldgen toolkit.** Players never generate anything. We author one hand-made world, freeze it, and ship it as
-  a savegame. (Owner ruling; see `CLAUDE.md`.)
+  a savegame. (The user's ruling; see `CLAUDE.md`.)
 - **Not a demonstration that agents are trustworthy.** The repo is an attempt to find out *when* agents are
   trustworthy. The attempt runs in the one environment where being wrong is affordable and being wrong is
   visible.
@@ -141,7 +141,7 @@ ticket (`design/specs/2026-11-13-maturation-pipeline.md`).
 | the current pipeline design | `design/specs/2026-11-13-maturation-pipeline.md` |
 | what we intend to exist | `design/README.md` and `design/INDEX.md` |
 | what has been measured in a running game | `observed/` |
-| the owner's standing rulings | `design/RimMandrake/standing_rulings.md` |
+| the user's standing rulings | `design/RimMandrake/standing_rulings.md` |
 | how the live game is driven | `infrastructure/GAME_STATE_WORKFLOW.md` |
 | how debugging is done here | `design/RimMandrake/debug_process.md` |
 | the ledger | `rimflow` (`src/RimMandrake/rimflow/`) |

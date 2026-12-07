@@ -31,17 +31,17 @@ Helpers launched through the `rm-*` agent types carry their own bounds (autoComp
 ## Rules for the judging itself
 
 8. **Judge each picture once per (image hash, model, prompt/template version, card facts).** Cache the verdict; a re-run skips it. Re-judge only
-   when the prompt version changes or the owner overrides.
+   when the prompt version changes or the user overrides.
 9. **One subject per picture**, with a pool-count line on the card (a whole pool as one card let one bad variant sink
    the kept good one, then had to be redone).
 10. **Batch pictures into fewer judge calls** where the template allows (several same-class pictures per call, each
     returning its own verdict), and Sonnet pre-screens only to *skip obviously fine art*; "Opus scores first" is the
-    owner's rule and is not relaxed here without him.
+    the user's rule and is not relaxed here without the user.
 11. **Prompt comparison budget: incumbent + at most 2 variants, regression set <= 12 known verdicts, ONE round per
     order.** A second round happens only after the first adopted or rejected something and a new batch has landed.
     Adopt only on fewer false accepts, never on a rising agreement score alone.
 12. **Don't spend judge calls on art that is not in play:** check reachability and `artpipe_state.py find` before
-    judging; skip KEPT art unless a walk or the owner flagged it.
+    judging; skip KEPT art unless a walk or the user flagged it.
 
 ## Brief footer to paste into every art / proof helper
 

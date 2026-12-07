@@ -20,7 +20,7 @@ take` refuses because someone else holds it, that is your answer: take another f
 wait for the release when only that game can take the work.
 
 🔴 **A holder is a process** (`src/RimMandrake/rimflow/game_lock.py`). A live holder holds the game, with or without ledger
-events, and the game is free the moment that process ends. The 45-minute rule covers only the owner's OWNER hold. Before
+events, and the game is free the moment that process ends. The 45-minute rule covers only the user's OWNER hold. Before
 you restart or swap the mod list on a hold that looks stale, cross-check `rimworld/get_game_info` and `Player.log`'s own
 mtime against wall-clock: a session can be live behind an idle ledger (2026-09-08).
 
@@ -103,7 +103,7 @@ the game runs is discarded. `src/RimMandrake/Utils/game_focus.py` has a
 `preflight()`. An **all-null** `get_bridge_status` — `version` included, which
 cannot depend on game state — is this, not "no map is loaded".
 
-⏳ **The bridge answering is NOT the game being reactive.** Owner's measurement,
+⏳ **The bridge answering is NOT the game being reactive.** The user's measurement,
 2026-08-14: the game becomes drivable about **forty seconds** after the bridge
 first responds, and every readiness flag we have describes the earlier event.
 Read-only calls are fine inside that window; **hold mutations.**

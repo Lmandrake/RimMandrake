@@ -43,7 +43,7 @@ be closable on a quicktest — and the plan is what makes that visible.
 
 ## 🔴 Threshold discipline — an item with no closing bar is inspected forever
 
-**The scarce resources here are game loads and the owner's attention, not
+**The scarce resources here are game loads and the user's attention, not
 thoroughness.** A check with no stated bar does not fail; it recurs — looked at
 again next load, and the load after, because nobody can point at the sentence that
 closed it.

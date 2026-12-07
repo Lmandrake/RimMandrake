@@ -1,6 +1,6 @@
 # The validation ladder — how mass-built content gets checked
 
-The owner made these rulings on 2026-09-01. Each `##` heading below, down to the criteria, is
+The user made these rulings on 2026-09-01. Each `##` heading below, down to the criteria, is
 one tier of the ladder. The cheapest tier is first.
 
 - Check content in batches, never per item.
@@ -24,12 +24,12 @@ one tier of the ladder. The cheapest tier is first.
 
 - A script proves each live criterion. The item's `live-proof` line names that script
   (`infrastructure/state/live_proofs/<ID>.txt`).
-- There is no shared manifest format. The owner's pick of 2026-11-12 deleted the expectations-manifest runner.
+- There is no shared manifest format. The user's pick of 2026-11-12 deleted the expectations-manifest runner.
 - The canonical cycle is in `skills/rimworld-modding/SKILL.md` §2.
 - The default read of `jawa/get_defs` is scalar-only. Its deep-serialize upgrade is built (read in the code
   2026-11-23). With `deep=true`, the read also returns nested fields, to 3 levels.
 
-> ⛔ **The `jawa/hot_reload_defs` step is DEAD.** The owner retired the step on 2026-09-03
+> ⛔ **The `jawa/hot_reload_defs` step is DEAD.** The user retired the step on 2026-09-03
 > as unstable.
 >
 > - The step hung a 589-mod game for 5 minutes. After that, the game was unable to generate any pawn (`HairDef` was
@@ -52,7 +52,7 @@ one tier of the ladder. The cheapest tier is first.
 
 - This tier judges art quality, style coherence with the shipping game, and thematic concepts. The builder's grade (the model class that
   built the work) is not enough for these calls, but they still need no human.
-- **This is an AUTOMATED cycle with the bridge in the evaluator's own hands** (owner, 2026-09-01). An Opus agent does
+- **This is an AUTOMATED cycle with the bridge in the evaluator's own hands** (the user, 2026-09-01). An Opus agent does
   the cycle:
   1. The agent takes the bridge (`rimflow bridge take`/`release`, like anyone).
   2. The agent stages the scene on a throwaway map.
@@ -61,16 +61,16 @@ one tier of the ladder. The cheapest tier is first.
 - No human is in the loop. There are no hand-built inputs.
 - If a request for this tier also holds something mechanical, push that part back down to L2.
 - **L3 is also the default pre-human gate:** content reaches L4 only after an Opus pass.
-- The exception: **unless the owner is asking to help**. If he asks to help, he is never gated out. His offer of eyes
+- The exception: **unless the user is asking to help**. If the user asks to help, the user is never gated out. The user's offer of eyes
   beats the ladder.
 
 ## L4 — Human (the owner) — reserved, and staged as REVIEW ENVIRONMENTS
 
-Reserved for what absolutely needs him: **gameplay, fun, overall thematic
+Reserved for what absolutely needs the user: **gameplay, fun, overall thematic
 coherence, UI questions.**
 
-When he reviews, he gets a **review environment**, not a grid. A review environment holds related content, composed in
-context on a staged map. His words: "Make the animals be in a
+When the user reviews, the user gets a **review environment**, not a grid. A review environment holds related content, composed in
+context on a staged map. The user's words: "Make the animals be in a
 mock-up biome just like they should be, so the human can review the entire
 ecosystem all together. Put two little homes nearby, of two different faction
 styles, so they can be reviewed as well as the race that shows up within and
@@ -82,7 +82,7 @@ So a sitting of this tier is one staged scene for each content cluster.
 
 - The scene holds the biome, its ecosystem, the factions' dwellings, the resident race, the equipment and the
   tile mutators that are relevant to the biome. A tile mutator is the game's world-tile feature that changes how a
-  map on that tile generates (a river, a coast, a cave system, an ancient ruin). His "tile augmentor" means a tile
+  map on that tile generates (a river, a coast, a cave system, an ancient ruin). The user's "tile augmentor" means a tile
   mutator.
 - Build the scene through the bridge on a throwaway map.
 - A machine has already passed everything in the scene at L0–L3.
@@ -93,8 +93,8 @@ So a sitting of this tier is one staged scene for each content cluster.
 
 - A batch of builds validates through L2 in one bridge sitting, with zero restarts.
 - `jawa/get_defs` reads nested fields (stages etc.) after its upgrade.
-- ~~One measured `hot_reload_defs` trial on the full list, owner-blessed.~~
+- ~~One measured `hot_reload_defs` trial on the full list, user-blessed.~~
   - ⛔ **VOID — the trial ran 2026-09-03 and the capability was retired on its result.**
-  - The retirement is the owner's ruling (`skills/rimworld-modding/SKILL.md` §2).
+  - The retirement is the user's ruling (`skills/rimworld-modding/SKILL.md` §2).
   - Nothing is owed here.
-- First review environment staged and reviewed by the owner.
+- First review environment staged and reviewed by the user.

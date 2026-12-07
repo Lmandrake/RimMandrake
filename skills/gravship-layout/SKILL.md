@@ -281,7 +281,7 @@ Three rules came out of this work. Each was measured, and each was expensive:
 
 * **Cut the holes BEFORE you paint the floors.** A painted floor writes an `under` layer, and the foundation operations
   refuse a cell with that layer. The full order is in `skills/rimbridge/references/map-authoring.md`.
-* **Paint the hull; do not choose the hull material for its colour.** The owner disliked a hull whose material was chosen
+* **Paint the hull; do not choose the hull material for its colour.** The user disliked a hull whose material was chosen
   for its colour: *"I'm not super happy that my ship's walls are made of megabone."* (quoted in a commit of 2026-08-28.)
   - Paint with `repaint_hull.py`. `repaint_hull.py` has no budget per game session. The dev `T: Set Color` tool stops at
     roughly 380 invocations per GAME session. No reconnect clears that count.
@@ -352,7 +352,7 @@ predict a cap. The full numbers, the settings-dialog flow and the experiments of
 ## The FOUR GATES — why a printed gravship never flies (measured live 2026-08-15)
 
 A ship that this skill writes, and that somebody stamps onto a map through the bridge, is **geometrically perfect and
-completely inert.** The owner drove the fix by hand. Every line here is a before/after read from `jawa/inspect_string`.
+completely inert.** The user drove the fix by hand. Every line here is a before/after read from `jawa/inspect_string`.
 
 Result: `Gravship range: 0 -> 40`, all four thrusters GREEN, all nine extenders connected, engine capacity
 `4,680 -> 51,480`.

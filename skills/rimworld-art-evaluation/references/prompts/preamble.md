@@ -36,7 +36,7 @@ Parts of this prompt that the text below names:
 - The art has no outlines. Value and colour contrast against the ground carry the silhouette. The silhouette reads
   at standard zoom and never rests on a drawn black outline or keyline. A sprite without an outline is correct. A heavy
   drawn keyline is `STYLE_OFF`.
-- Exception: the Pyrelands ullai carries a MEDIUM black outline by the owner's pick of 2026-11-23, this creature only.
+- Exception: the Pyrelands ullai carries a MEDIUM black outline by the user's pick of 2026-11-23, this creature only.
 - Realistic beats stylised. Invented creatures and plants read as ALIEN, never as a recoloured Earth species.
 - Real alpha: no backdrop, halo, water, rock, ground patch or painted shadow under the subject. Two things are not
   faults:
@@ -46,11 +46,11 @@ Parts of this prompt that the text below names:
 
 ## Calibration — what the owner keeps and what he redoes
 
-The owner keeps pictures with flaws that he can put in a short note. Those flaws are polish. Examples: "make it 50%
+The user keeps pictures with flaws that the user can put in a short note. Those flaws are polish. Examples: "make it 50%
 larger", "two more variants, more realistic", a strap on one facing only, raised wings on a grounded flyer, a tree that
 is too small ("That's a beautiful tree but it's tiny!").
 
-The owner redoes a picture when its IDENTITY is wrong:
+The user redoes a picture when its IDENTITY is wrong:
 
 - a face on the rear view;
 - a structure that does not turn with the body;

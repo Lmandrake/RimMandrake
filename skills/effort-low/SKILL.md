@@ -6,7 +6,7 @@ effort: low
 
 # Effort low again, for routine work
 
-Your effort is low again from now to the end of this turn. The owner, 2026-12-03: Fable 5.2 works at low effort for
+Your effort is low again from now to the end of this turn. The user, 2026-12-03: Fable 5.2 works at low effort for
 routine work, raises its effort for a hard problem, and switches back to low after.
 
 - A headless run (`claude -p`) is one long turn: it stays at the raised level until it invokes this skill.

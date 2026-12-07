@@ -9,7 +9,7 @@ The crew starts as six fixed founders. The crew stays between 3 and 8 people. So
 an event about *that number* and about *names*.
 
 The lessons come from four mods: We Are United, More Slaves, Rimesis and Tribute Demand. Our own quest RM_Stranded is
-the fifth source. The owner retired We Are United, More Slaves and Rimesis. Tribute Demand stays.
+the fifth source. The user retired We Are United, More Slaves and Rimesis. Tribute Demand stays.
 
 - The study and its evidence: `design/RimMandrake/event_quest_wisdom.md` (§2.7 is Rimesis; §2.9-2.12 are the crew mods
   and our quest).
@@ -37,9 +37,9 @@ Population intent is the number by which the storyteller makes joiners rarer as 
 - **Quest rewards are a third path.** Vanilla reward generation can offer a pawn by population intent. Vanilla can do
   that even when the root of the quest does not set `rootIncreasesPopulation` (VERIFIED). A hard crew cap needs its own
   gate on this path. The best Harmony target for that gate is UNVERIFIED.
-- **Who may join.** The owner answered card C07 (crew growth) on 2026-10-10. He retired We Are United and More Slaves. He
+- **Who may join.** The user answered card C07 (crew growth) on 2026-10-10. The user retired We Are United and More Slaves. The user
   asked for our own custom quests that do the same, so a quest of ours may add a person. Our RM_Stranded stays on the mod list; no confirmation
-  of his about RM_Stranded is on record. Build the crew-growth gate, and each join path behind it, as a setting. Then a later
+  of the user's about RM_Stranded is on record. Build the crew-growth gate, and each join path behind it, as a setting. Then a later
   answer changes a setting and needs no rewrite.
 
 ## 2. Joining: make it an earned, readable verb
@@ -91,12 +91,12 @@ Rimesis is 248 files. About five fields and three hooks make the story.
 2. **Remember a few facts.** Keep the pawn reference, the faction, deathCount and returnCount, and
    eligibleReturnTick. Keep the last killer, the weapon and the lost part. Cap the events per record. Never evict the
    founding event.
-3. **Keep him alive off-map.**
-   - When he first leaves, call `PassToWorld(p, PawnDiscardDecideMode.KeepForever)`.
+3. **Keep the user alive off-map.**
+   - When the user first leaves, call `PassToWorld(p, PawnDiscardDecideMode.KeepForever)`.
    - If he is already a world pawn, call `Find.WorldPawns.ForcefullyKeptPawns.Add(p)`.
    - Both calls fill one set, and vanilla saves that set. `WorldPawnPinning.PinForever` in OldFriends does exactly this.
-   - **Spawning him clears the pin** (`WorldPawns.RemovePawn`). His next `ExitMap` passes him back in `Decide` mode. So
-     re-pin him on every exit.
+   - **Spawning the user clears the pin** (`WorldPawns.RemovePawn`). The user's next `ExitMap` passes the user back in `Decide` mode. So
+     re-pin the user on every exit.
    - When the roster forgets him, release him with `ForcefullyKeptPawns.Remove(p)`. Otherwise the world-pawn list grows
      forever.
 4. **Bring the same Pawn back.**
@@ -105,8 +105,8 @@ Rimesis is 248 files. About five fields and three hooks make the story.
    - Postfix `GeneratePawns` with `ref IEnumerable<Pawn> __result`. Wrap the result in our own iterator.
    - Set a flag around `IncidentWorker_Raid.TryGenerateRaidInfo` (prefix + finalizer). Inject only while the flag is on.
    - Inside the wrapper, remove him from world pawns once, because some callers enumerate twice.
-   - Yield the *same object*. Then his identity, scars and relations persist.
-   - Return him only if his faction is hostile, he is not captured, and his timer passed.
+   - Yield the *same object*. Then the user's identity, scars and relations persist.
+   - Return the user only if the user's faction is hostile, the user is not captured, and the user's timer passed.
    - Rotate by returnCount: the lowest count returns first. Return at most one or two per raid.
 5. **Grow qualitatively.** Pick a counter to what the colony actually has. Examples: EMP against turrets, a sapper
    against walls, a grudge against the colonist who shot him. Do not inflate skills or points. For the same reason,
