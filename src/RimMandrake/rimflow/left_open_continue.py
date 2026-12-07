@@ -932,16 +932,21 @@ def alarm(rec, p, now, log_path=None, root=None):
     rec = DH.read_record(rec["unit"], root) or rec
     if rec.get("continue_alarm"):
         return dict(p, act="none", why="alarm already raised")
+    msg = ("ALARM %s: %s on %s ended with work left and is NOT continued: %s. Look at the item "
+           "(rimflow show %s) and relaunch by hand or close it." % (
+               ALARM_ID, rec["unit"], rec["item"], p["why"], rec["item"]))
     try:
-        DH.conductor_line("ALARM %s: %s on %s ended with work left and is NOT continued: %s. Look at the item "
-                          "(rimflow show %s) and relaunch by hand or close it." % (
-                              ALARM_ID, rec["unit"], rec["item"], p["why"], rec["item"]), now, log_path, head=HEAD)
+        DH.conductor_line(msg, now, log_path, head=HEAD)
     except Exception as e:  # noqa: BLE001
         rec["continue_alarm_failed"] = {"at": now, "why": "%s: %s" % (type(e).__name__, e)}
         DH.write_record(rec, root)
         journal({"at": DH.iso(now), **{k: v for k, v in p.items() if k != "note"}, "act": "alarm_failed",
                  "log_failed": str(e)}, root)
         return dict(p, act="alarm_failed", log_failed="%s: %s" % (type(e).__name__, e))
+    import handoff_record as HR
+    HR.shadow_write({"writer": "left_open_continue", "ticket": rec["item"], "about": "run:" + rec["unit"],
+                     "kind": "continue limit reached", "outcome": "failed", "reason": "fix-unknown",
+                     "evidence": "run:" + rec["unit"], "text": "%s: %s" % (HEAD, msg)}, now=now)
     rec["continue_alarm"] = {"at": now, "why": p["why"]}
     rec.pop("continue_alarm_failed", None)
     DH.write_record(rec, root)

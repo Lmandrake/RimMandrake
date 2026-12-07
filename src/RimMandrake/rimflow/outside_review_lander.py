@@ -347,7 +347,20 @@ def _off():
 
 def _need(text, now):
     import list_effect as LE
-    return LE.conductor_need(text, now, source="outside_review_lander")
+    res = LE.conductor_need(text, now, source="outside_review_lander")
+    import re
+    import handoff_record as HR
+    m_br = re.search(r"outside-review branch (\S+)", text)
+    m_id = re.search(r"\b((?:[A-Z][A-Z0-9]*_){2,}[A-Z0-9]+)\b", text)
+    if "is not landed" in text:
+        kind, outcome, reason = "outside-review branch not landed", "refused", "independent"
+    else:
+        kind, outcome, reason = "other", "info", "-"
+    about = ("branch:" + m_br.group(1)) if m_br else "run:outside_review_lander"
+    HR.shadow_write({"writer": "outside_review_lander", "ticket": m_id.group(1) if m_id else "none",
+                     "about": about, "kind": kind, "outcome": outcome, "reason": reason,
+                     "evidence": about, "text": "NEEDS CONDUCTOR (outside_review_lander): " + text}, now=now)
+    return res
 
 
 SEAT = "BENCH"

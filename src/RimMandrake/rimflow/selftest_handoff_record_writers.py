@@ -218,6 +218,28 @@ def t_maturation_dispatch_rescue_and_build_provider_shadow_and_match_census():
     assert got_md["old"] == 4 and len(recs_md) == 4, (got_md, len(recs_md))
 
 
+def t_lander_left_open_and_publish_watchdog_shadow_and_match_census():
+    import left_open_continue as LOC
+    import outside_review_lander as ORL
+    import publish_watchdog as PW
+    d, log_p, j_p = _env_ctx("lander_loc_pw")
+
+    def go():
+        ORL._need("outside-review branch outside-review/FAKE_TICKET (tip abc1234) is not landed: src touched.", TS)
+        rec = {"unit": "rm-detached-loc", "item": "RIMMANDRAKE_FAKE_LOC"}
+        LOC.alarm(rec, {"why": "continue limit reached"}, TS, log_path=log_p, root=d)
+        PW.write_line("archmagi: origin/main cannot be read (network down)", TS, log_p)
+        PW.write_line("archmagi: stuck waiter poked", TS, log_p)
+
+    _with_env({"RM_CONDUCTOR_LOG": log_p, "RM_HANDOFF_JOURNAL": j_p, "RM_DISPATCHER_STATE": d}, go)
+    got_orl, recs_orl = _check_census(log_p, j_p, "outside_review_lander")
+    assert got_orl["old"] == 1 and len(recs_orl) == 1, (got_orl, len(recs_orl))
+    got_loc, recs_loc = _check_census(log_p, j_p, "left_open_continue")
+    assert got_loc["old"] == 1 and len(recs_loc) == 1, (got_loc, len(recs_loc))
+    got_pw, recs_pw = _check_census(log_p, j_p, "publish_watchdog")
+    assert got_pw["old"] == 2 and len(recs_pw) == 2, (got_pw, len(recs_pw))
+
+
 def main():
     for fn in (
             t_work_bundle_other_lines_shadow_and_match_census,
@@ -225,6 +247,7 @@ def main():
             t_detached_helper_run_ends_and_clone_kept_match_census,
             t_dispatcher_and_seat_restart_shadow_and_match_census,
             t_maturation_dispatch_rescue_and_build_provider_shadow_and_match_census,
+            t_lander_left_open_and_publish_watchdog_shadow_and_match_census,
     ):
         run(fn)
     shutil.rmtree(TMP, ignore_errors=True)

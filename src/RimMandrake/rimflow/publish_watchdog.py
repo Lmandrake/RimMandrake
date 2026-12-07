@@ -264,6 +264,7 @@ def conductor_log_path():
     p = os.environ.get("RM_CONDUCTOR_LOG")
     if p:
         return p
+    import re
     import detached_helper as D
     return D.conductor_log_path()
 
@@ -272,8 +273,19 @@ def write_line(text, now, log_path):
     """One line in the Conductor log, when this machine has one (its folder exists). -> the path, or None."""
     if not log_path or not os.path.isdir(os.path.dirname(log_path)):
         return None
+    import re
     import detached_helper as D
-    return D.conductor_line(text, now, log_path, head=HEAD)
+    res = D.conductor_line(text, now, log_path, head=HEAD)
+    if not re.search(r"died without|dead waiter|no longer holds|can be read again|reads again", text):
+        import handoff_record as HR
+        if "cannot be read" in text:
+            kind, outcome, reason = "origin/main cannot be read", "failed", "no-tool"
+        else:
+            kind, outcome, reason = "other watchdog line", "info", "-"
+        HR.shadow_write({"writer": "publish_watchdog", "ticket": "none", "about": "run:publish_watchdog",
+                         "kind": kind, "outcome": outcome, "reason": reason,
+                         "evidence": "publish_watchdog", "text": "%s: %s" % (HEAD, text)}, now=now)
+    return res
 
 
 class Ticker:
