@@ -13,7 +13,7 @@
   "Pyrelands"
  ],
  "all_switches": [],
- "last_act_at": 1796592843.4888866,
+ "last_act_at": 1796608050.0736737,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000664",
@@ -47,6 +47,14 @@
    "date": "2026-11-18",
    "mod": "PyrelandsMechanics",
    "said": "owner 4:25 PM asked to slow the work and 4:38 PM made pipeline repairs top priority: repair lanes may start, mod runs and biome design reads stay off"
+  },
+  "WreckedMachines": {
+   "act": "ct_000742",
+   "at_pacific": "2026-12-06 05:47:30 PM PST",
+   "control": true,
+   "date": "2026-12-06",
+   "mod": "WreckedMachines",
+   "said": "Conductor: no judge look on WreckedMachines until RIMMANDRAKE_BOUND_JUDGE_LOOK_PACKET_AND_ESCAPE_AT_500K lands; its look packet is 1.27 million characters (719k tokens of Opus context per turn). Undo: ./pipe on WreckedMachines"
   }
  },
  "owner_holds": {
@@ -117,10 +125,10 @@
    "store": true
   }
  },
- "rev": 739,
+ "rev": 742,
  "schema": 1,
- "sent_at": 1796592999.8939645,
- "sent_at_utc": "2026-12-06T21:36:39Z",
+ "sent_at": 1796608301.2583196,
+ "sent_at_utc": "2026-12-07T01:51:41Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -773,6 +781,16 @@
    "scope": "mod:Stillsand",
    "until": null,
    "why": "his hold (mod_owner_hold.json): And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think."
+  },
+  {
+   "act": "ct_000742",
+   "at_pacific": "2026-12-06 05:47:30 PM PST",
+   "date": "2026-12-07",
+   "layer": "control",
+   "said": null,
+   "scope": "mod:WreckedMachines",
+   "until": null,
+   "why": "Conductor: no judge look on WreckedMachines until RIMMANDRAKE_BOUND_JUDGE_LOOK_PACKET_AND_ESCAPE_AT_500K lands; its look packet is 1.27 million characters (719k tokens of Opus context per turn). Undo: ./pipe on WreckedMachines"
   },
   {
    "act": "ct_000730",
