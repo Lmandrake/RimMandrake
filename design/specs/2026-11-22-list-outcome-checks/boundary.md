@@ -81,7 +81,7 @@ Item: `RIMMANDRAKE_BUILD_LIST_OUTCOME_CHECKS_SEVEN_DONE_NEVER_CLOSED`, step 1 of
   writes `close` or the one note for an operational item that still owes a live promise. (A `close` itself files the remainder that the item's last note names as not built:
   `design/specs/2026-11-24-close-files-its-remainder/boundary.md`.)
 - **a-refused-close-is-not-sent-again-unchanged.** When `rimflow close` refuses, the beat records the refusal with the
-  item's event count, says it once on the Needs Conductor line (unless a run can repair it:
+  item's event count, says it once on the Needs Conductor line while the ticket is open (unless a run can repair it:
   a-refused-close-a-run-can-repair-rings-no-one), and sends no close for that item until the item or its check
   changes. A pending live line or an unreadable git read is checked again because either can recover between beats.
 - **a-refused-close-a-run-can-repair-rings-no-one.** A refusal whose cause `CLOSE_CAUSES` knows (`run_can_repair`:

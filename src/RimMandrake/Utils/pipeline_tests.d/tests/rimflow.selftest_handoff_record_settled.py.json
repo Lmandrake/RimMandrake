@@ -1,0 +1,14 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_handoff_record_settled.py",
+  "seconds": 4,
+  "inputs": [
+    "src/RimMandrake/rimflow/whole_jobs.py",
+    "src/RimMandrake/rimflow/list_effect.py",
+    "src/RimMandrake/rimflow/handoff_record.py",
+    "src/RimMandrake/rimflow/handoff_routes.json",
+    "src/RimMandrake/rimflow/model.py",
+    "src/RimMandrake/rimflow/conductor_log_guard.py",
+    "src/RimMandrake/rimflow/test_process.py"
+  ],
+  "_why": "The two hand-off writers read fresh ticket state and silence closed tickets."
+}

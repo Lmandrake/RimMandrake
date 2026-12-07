@@ -10,6 +10,7 @@ import tempfile
 from unittest.mock import patch
 
 import codex_lane as CL
+import handoff_record as HR
 import list_dispatch as LD
 import maturation_now as MN
 import maturation_nonmod as MNM
@@ -799,7 +800,7 @@ def t_a_work_desktop_hand_back_reads_never_started():
 
 
 def main():
-    for test in (t_whole_send_uses_measured_room_and_ticket_order, t_whole_job_disk_floor_reads_each_hosts_pool,
+    tests = (t_whole_send_uses_measured_room_and_ticket_order, t_whole_job_disk_floor_reads_each_hosts_pool,
                  t_an_uncertain_send_keeps_one_claim,
                  t_routed_unit_and_fleet_folder_have_the_ticket_title,
                  t_whole_jobs_appear_in_work_in_hand, t_incidental_mod_mentions_do_not_hold_whole_jobs,
@@ -813,9 +814,12 @@ def main():
                  t_a_clone_error_returns_a_job_location, t_work_desktop_transport_keeps_its_cause,
                  t_blind_lane_reading_names_the_cause_and_keeps_claims,
                  t_agy_claude_whole_job_takes_bridge_on_archmagi_only,
-                 t_a_mod_build_never_goes_to_the_work_desktop, t_a_work_desktop_hand_back_reads_never_started):
-        test()
-        print("PASS", test.__name__)
+                 t_a_mod_build_never_goes_to_the_work_desktop, t_a_work_desktop_hand_back_reads_never_started)
+    with tempfile.TemporaryDirectory() as journal_dir, patch.object(HR, "ledger_state", return_value="open"), \
+            patch.dict(os.environ, RM_HANDOFF_JOURNAL=str(Path(journal_dir, "handoffs.jsonl"))):
+        for test in tests:
+            test()
+            print("PASS", test.__name__)
 
 
 if __name__ == "__main__":

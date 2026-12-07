@@ -763,14 +763,14 @@ def main():
     os.makedirs(X["state"])
     keys = ("RIMFLOW_LEDGER", "RIMFLOW_ITEMS", "RIMFLOW_GITINDEX", "RIMFLOW_GIT_CWD", "RIMFLOW_PROBE", "RM_LIST_EFFECT_DIR",
             "RM_LIST_EFFECT_ROOT", "RM_CONTROL_DB", "RM_PIPELINE_PAUSE_FILE", "RM_DISPATCHER_STATE", "RM_ROLE_UNIT",
-            "RM_RUN_TMP_ROOT", "RM_WORK_BUNDLE_DIR")
+            "RM_RUN_TMP_ROOT", "RM_WORK_BUNDLE_DIR", "RM_HANDOFF_JOURNAL")
     saved = {k: os.environ.get(k) for k in keys}
     os.environ.update(RIMFLOW_LEDGER=os.path.join(top, "events.jsonl"), RIMFLOW_ITEMS=os.path.join(top, "items"),
                       RIMFLOW_GITINDEX="off", RIMFLOW_GIT_CWD=X["git"], RIMFLOW_PROBE="no-reading", RM_LIST_EFFECT_DIR=X["state"],
                       RM_LIST_EFFECT_ROOT=X["root"], RM_CONTROL_DB=os.path.join(top, "control.db"),
                       RM_PIPELINE_PAUSE_FILE=os.path.join(top, "pause.json"),
                       RM_DISPATCHER_STATE=os.path.join(top, "dstate"), RM_RUN_TMP_ROOT=os.path.join(top, "runs"),
-                      RM_WORK_BUNDLE_DIR=os.path.join(top, "bundles"))
+                      RM_WORK_BUNDLE_DIR=os.path.join(top, "bundles"), RM_HANDOFF_JOURNAL=os.path.join(top, "handoffs.jsonl"))
     os.environ.pop("RM_ROLE_UNIT", None)
     os.makedirs(os.environ["RIMFLOW_ITEMS"])
     try:

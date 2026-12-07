@@ -18,6 +18,7 @@ import time
 
 import codex_lane as CL
 from gemini_lane import WORK_DESKTOP
+import handoff_record as HR
 import list_dispatch as LD
 import probe_result as PR
 import run_host
@@ -28,6 +29,13 @@ TOOL = "src/RimMandrake/rimflow/whole_jobs.py"
 LEGACY = Path("/mnt/d/ClaudeWork/rimmandrake/scratch/codex_jobs")
 SHOWINGS = Path("/mnt/d/ClaudeWork/rimmandrake/showings")
 UNIT = re.compile(r"rm-(codex|gemini)-job-([A-Za-z0-9_.-]+)")
+END_HANDOFFS = {
+    "done": ("job ended: done", "done", "-"),
+    "void": ("job ended: void", "failed", "killed-system"),
+    "stalled": ("job ended: stalled", "failed", "killed-system"),
+    "error": ("job ended: failed", "failed", "fix-unknown"),
+    "failed": ("job ended: failed", "failed", "fix-unknown"),
+}
 
 
 def local_host():
@@ -439,19 +447,31 @@ def record_end(iid, rec, result, end, now, path=None):
     path = path or conductor_log_path()
     conductor_log_guard.refuse_if_test(path)
     tag = f"(slender job ended) [{unit}]"
+    text = (f"NEEDS CONDUCTOR {tag} {iid} on {host}: {status}. "
+            f"Result on {host}: {LD._one(location, 300)}.{copy_note}")
     with open(path, "a+", encoding="utf-8") as log:
         fcntl.flock(log, fcntl.LOCK_EX)
         log.seek(0)
         if not any(f" — NEEDS CONDUCTOR {tag} " in line for line in log):
-            log.write(f"\n{stamp(when)} — NEEDS CONDUCTOR {tag} {iid} on {host}: {status}. "
-                      f"Result on {host}: {LD._one(location, 300)}.{copy_note}\n")
-            log.flush()
-            os.fsync(log.fileno())
-            try:    # silent, beside the delivery (run_end_class.py); never raises
-                import run_end_class
-                run_end_class.note_end({"kind": "slender", "unit": unit, "item": iid, "status": status}, True)
-            except Exception:  # noqa: BLE001 - classing changes no delivery
-                pass
+            ticket_state = None
+            try:
+                ticket_state = HR.ledger_state(iid)
+                kind, outcome, reason = END_HANDOFFS.get(status, ("job ended: other state", "info", "-"))
+                HR.write({"writer": "whole_jobs", "ticket": iid if ticket_state else None,
+                          "ticket_state": ticket_state, "about": f"run:{unit}",
+                          "kind": kind, "outcome": outcome, "reason": reason,
+                          "evidence": f"run:{unit}", "text": text}, now=HR.parse_iso(stamp(now)))
+            except (OSError, HR.Refused) as exc:
+                print(f"whole_jobs: could not write the hand-off for {unit}: {exc}", file=sys.stderr)
+            if ticket_state not in HR.CLOSED:
+                log.write(f"\n{stamp(when)} — {text}\n")
+                log.flush()
+                os.fsync(log.fileno())
+                try:    # silent, beside the delivery (run_end_class.py); never raises
+                    import run_end_class
+                    run_end_class.note_end({"kind": "slender", "unit": unit, "item": iid, "status": status}, True)
+                except Exception:  # noqa: BLE001 - classing changes no delivery
+                    pass
     ended = dict(outcome=status, why=why, ended=when, result_path=location, outside_paths=artifacts)
     if (result or {}).get("never_started"):
         ended["never_started"] = True       # handed back before pickup: the Maturation tick spends no try on it

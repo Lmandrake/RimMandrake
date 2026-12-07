@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-06-pipeline-integration/settled-handoffs/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_handoff_record_settled.py"
+}

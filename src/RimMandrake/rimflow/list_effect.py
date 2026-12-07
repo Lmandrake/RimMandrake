@@ -30,7 +30,7 @@ Per open item that carries a check, one decision:
     closed_by_check the check holds: `rimflow close --no-code` with the check, head sha and output (seat BENCH,
                     role_unit rm-list-effect.service: the pipeline's act, never his or the Conductor's)
     close_refused   `rimflow close` refused: said once on the Needs Conductor line per refusal cause at one state of
-                    the item, never while a live run works the item; no second close until the item or its check
+                    the open item, never while a live run works it; no second close until the item or its check
                     changes (a program never sends the same refused input again unchanged)
     would_close     a dry beat
 Runs on rm-list-effect.timer from the dispatch clone. Reading: <RM_DISPATCHER_STATE>/list_effect/reading.json
@@ -54,6 +54,8 @@ REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 for _p in (HERE, os.path.join(REPO, "src", "RimMandrake", "Utils")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
+
+import handoff_record as HR  # noqa: E402
 
 ITEM = "RIMMANDRAKE_BUILD_LIST_OUTCOME_CHECKS_SEVEN_DONE_NEVER_CLOSED"
 UNIT = "rm-list-effect.service"
@@ -588,6 +590,25 @@ def run_hold(it, now, ended, units=(), bundle=None):
 HOLD_TAIL = "; the tick closes it after that run ends (or that run closes it)"
 
 
+def close_handoff(iid, row, now, evidence, ring=None):
+    """Record the result against the ledger after the close command has returned."""
+    ticket_state = None
+    try:
+        ticket_state = HR.ledger_state(iid)
+        record = {"writer": "list_effect", "ticket": iid, "ticket_state": ticket_state, "evidence": evidence}
+        if ring is None:
+            record.update(kind="check holds and item closed, still told", outcome="done")
+        else:
+            closed = ticket_state in HR.CLOSED
+            record.update(kind="check holds, close refused", outcome="refused",
+                          reason="already-closed" if closed else "close-refused",
+                          text=f"NEEDS CONDUCTOR (list_effect): {ring['text']}")
+        HR.write(record, now=dt.datetime.fromtimestamp(now, dt.timezone.utc))
+    except (OSError, HR.Refused) as exc:
+        row["handoff_failed"] = str(exc)
+    return ticket_state
+
+
 # One ring per refusal cause at one state of the item (its check, its state word): a run's note changes the item, so
 # the beat sends the close again, and the same refusal then rang again each beat. No ring while a live run works the
 # item: the run's own end line reaches the Conductor, and the ring waits for it. Why: item
@@ -615,6 +636,11 @@ def ring_once(iid, s, row, fx, do_need, now):
     if units:
         row["why"] = ("%s | no ring while run %s works the item: it rings once after that run ends, if this refusal "
                       "still stands" % (row.get("why"), ", ".join(units)))
+        return
+    ticket_state = close_handoff(iid, row, now, ring.get("evidence"), ring)
+    if ticket_state in HR.CLOSED:
+        row["why"] = "%s | no ring: the ticket is %s" % (row.get("why"), ticket_state)
+        s.pop("ring", None)
         return
     try:
         do_need(ring["text"], now)
@@ -752,6 +778,7 @@ def _tick(apply, publish, root, fx, now, d):
                             publish)
         row["evidence"] = epath
         if rc in (0, WRITTEN_NOT_LANDED):
+            close_handoff(iid, row, now, epath)
             put("closed_by_check", ("closed: %s" % _one(out, 200)) if rc == 0 else
                 ("closed; the event is written, not landed yet: %s" % _one(said, 200)))
             for k in ("refused", "ring", "rung"):
@@ -781,7 +808,7 @@ def _tick(apply, publish, root, fx, now, d):
                           "Conductor only if that run ends without it"
                           % (why, " (%s)" % repair_tail if repair_tail else ""))
             continue
-        s["ring"] = {"key": [eff, it.state, refusal_cause(why)],
+        s["ring"] = {"key": [eff, it.state, refusal_cause(why)], "evidence": epath,
                      "text": "%s: its outcome check holds (%s) but `rimflow close` refused: %s. The list_effect tick sends "
                              "no second close until the item or its check changes, and says this cause once." % (
                                  iid, eff, _one(why, 300))}
