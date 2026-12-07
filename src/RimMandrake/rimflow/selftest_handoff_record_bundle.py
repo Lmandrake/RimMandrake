@@ -58,7 +58,8 @@ def scenario(root, reason, detail, live=True):
         })
 
     env = {HR.ENV_JOURNAL: str(journal), "RM_LIST_DISPATCH_DIR": str(root / "lane"),
-           "RM_WORK_BUNDLE_DIR": str(root / "bundles")}
+           "RM_WORK_BUNDLE_DIR": str(root / "bundles"), "RM_HOST": "archmagi",
+           "RM_CONDUCTOR_LOG": str(root / "conductor.log"), "RM_UNDER_SELFTEST": "1"}
     with patch.dict(os.environ, env), patch.object(HR, "load_routes", return_value=table):
         WB.store_write(wb)
         outcome = WB.outcomes(wb, {ITEM: {"state": "proposed", "refusal_ts": NOW - 5,
@@ -92,6 +93,7 @@ def scenario(root, reason, detail, live=True):
             facts["runs"][ITEM]["ended"].append(first)
             tick(NOW + 4)
             assert len(launched) == 2, launched
+            assert launched[1][:2] == (ITEM, "opus"), launched[1]
             assert launched[1][3].get("RM_CLAUDE_AGENT") == "rm-consult", launched[1]
             assert first in launched[1][2] and UNIT in launched[1][2]
             tick(NOW + 5)
@@ -139,7 +141,8 @@ def t_a_remote_bundle_delivers_once(root):
     facts = {ITEM: {"state": "proposed", "refusal_ts": NOW - 5,
                     "refusal": "REFUSED BY BUNDLE: next-version: waits for 0.2.0"}}
     env = {HR.ENV_JOURNAL: str(root / "handoffs.jsonl"), "RM_WORK_BUNDLE_DIR": str(root / "steve"),
-           "RM_HOST": "stevedesktop"}
+           "RM_HOST": "stevedesktop", "RM_CONDUCTOR_LOG": str(root / "conductor.log"),
+           "RM_UNDER_SELFTEST": "1"}
     with patch.dict(os.environ, env), patch.object(HR, "load_routes", return_value=table):
         WB.store_write(bundle)
         plan = WB.plan_restart(bundle, facts, {"unit": UNIT}, NOW)
