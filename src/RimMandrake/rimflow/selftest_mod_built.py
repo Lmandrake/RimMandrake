@@ -219,6 +219,20 @@ def t_a_page_older_than_the_code_is_stale():
             and fresh["state"] == MB.BUILT and has(before, "is absent"), (faults(stale), faults(fresh), faults(before), patch["state"], faults(patch)))
 
 
+def t_a_change_to_the_offline_tests_leaves_the_page_fresh():
+    """A commit that changes only Source/SelfTest (the mod's offline test project) changes no effect's built state, so
+    the census stays fresh; a commit that also changes the mod's own code beside it is still stale. Measured 2026-12-07:
+    six Ignition commits that only added offline cases (58ef976856..8b7014ff88) stopped its blind look as a stale page."""
+    R = repo()
+    case = {SRC + "/Source/SelfTest/FixMod.SelfTest.csproj": CSPROJ,     # its own project, as each mod's is
+            SRC + "/Source/SelfTest/FireTests.cs": "// a new offline case\nclass FireTests {}\n"}
+    tests_only = R.plant(case, "a new offline case")
+    both = R.plant(dict(case, **{SRC + "/Patches/Fire.xml": FIRE_PATCH.replace("WoodLog", "Steel")}),
+                   "an offline case and a patch")
+    return (tests_only["state"] == MB.BUILT and has(both, "is older than the change %s" % both["rev"][:10]),
+            (tests_only["state"], faults(tests_only), faults(both)))
+
+
 def t_a_not_built_row_is_red():
     R = repo()
     nb = R.plant({CON + "/version/build_state.md": page(PAGE_ROWS + [("ash", "plan Ash", "ash buries", "not built",
@@ -519,7 +533,8 @@ def t_a_code_home_names_the_folders():
 
 
 def main():
-    tests = (t_check_exits_by_state, t_a_page_is_owed, t_a_page_older_than_the_code_is_stale, t_a_not_built_row_is_red,
+    tests = (t_check_exits_by_state, t_a_page_is_owed, t_a_page_older_than_the_code_is_stale,
+             t_a_change_to_the_offline_tests_leaves_the_page_fresh, t_a_not_built_row_is_red,
              t_every_locked_bar_has_a_row, t_every_contract_has_a_row, t_a_where_resolves, t_about_and_package_id,
              t_the_dll_matches_its_source, t_defs_parse, t_each_bar_has_a_runnable_test_row,
              t_the_runtime_surface_is_present, t_form_faults_are_repaired_with_a_note,

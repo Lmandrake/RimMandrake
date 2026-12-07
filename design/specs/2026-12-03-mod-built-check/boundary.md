@@ -94,7 +94,8 @@ spaces; a state word in another case or with `_` or `-` for the space (`Built`, 
   the columns `row id`, `state` and `where`.
 - **a-page-older-than-the-code-is-stale.** The reading is NOT BUILT when a commit that changes the mod's `Source/`,
   `Defs/` or `Patches/` is not an ancestor of (or equal to) the last commit that changed `build_state.md`; the fault names that
-  commit.
+  commit. A commit that changes only `Source/SelfTest/` (the mod's offline test project) changes no effect's built state
+  and leaves the census fresh (selftest `t_a_change_to_the_offline_tests_leaves_the_page_fresh`).
 - **a-not-built-row-is-red.** A row whose state is `not built` makes the reading NOT BUILT and names the row. A
   `partial` row with no named missing part, or a state the form does not know, is a fault.
 - **every-locked-bar-has-a-row.** A locked bar of `locked_bars.json` that no row covers is a fault, named.

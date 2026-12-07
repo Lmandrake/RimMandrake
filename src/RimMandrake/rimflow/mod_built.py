@@ -517,13 +517,18 @@ def _read(tree, mod):
     build_paths = tuple(p for h in homes for p in (
         [x for x in h["only"] if x.startswith((h["folder"] + "/Source", h["folder"] + "/Defs", h["folder"] + "/Patches"))]
         if h["only"] else [h["folder"] + "/Source", h["folder"] + "/Defs", h["folder"] + "/Patches"]))
-    src_ch = tree.last_change(*build_paths)
+    # A change only to the mod's offline test project (Source/SelfTest) changes no effect's built state: the census
+    # stays fresh (six Ignition commits that only added offline cases stopped its blind look, 2026-12-07). A row that
+    # names a test file that is gone is still a fault of the where check below.
+    tests_out = tuple(":(exclude)%s/Source/SelfTest" % h["folder"] for h in homes) if build_paths else ()
+    src_ch = tree.last_change(*(build_paths + tests_out))
     page_ch = tree.last_change(page_path)
     if src_ch and page_ch and not tree.is_ancestor(src_ch, page_ch):
-        fault("%s (last changed in %s) is older than the change %s under %s (Source, Defs or Patches)" % (
-            PAGE, page_ch[:10], src_ch[:10], ", ".join(h["folder"] for h in homes)),
+        fault("%s (last changed in %s) is older than the change %s under %s (Source but its SelfTest, Defs or "
+              "Patches)" % (PAGE, page_ch[:10], src_ch[:10], ", ".join(h["folder"] for h in homes)),
             "a run that did not write the code reads the change since the page (`git diff %s %s -- %s`) "
-            "against the rows, brings %s up to date and commits it" % (page_ch[:10], src_ch[:10], " ".join(build_paths), page_path))
+            "against the rows, brings %s up to date and commits it" % (
+                page_ch[:10], src_ch[:10], " ".join(list(build_paths) + ["'%s'" % x for x in tests_out]), page_path))
 
     counts = {}
     for r in rows:
