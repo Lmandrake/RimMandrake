@@ -3664,3 +3664,13 @@ Outcome: CLEAN
 - what: Read all 8 files whole against their code, boundary pages, and selftests. Verified `rm-control-snapshot.service` (`TimeoutStartSec=330s` with budget) and `selftest_control_settings.py` (31/31 promises passed). Verified `selftest_rerun_relation.py` and its boundary page (55/55 promises, 0/201 failed). Verified the four other boundary pages: `one-fault-one-ticket` (12/12), `one-call-walk-stage` (25/25), `restart-tidy-live-run` (2/2), and `preflight-one-program` (12/12). All selftests passed with 0 failures. Marked all 8 files clean at `ea156e2c34c`; `gemini_scan_census.py` reads `RESULT: 0 left of 2198 matched`.
 - landed: main (with this log entry and clean records)
 - machine: nothing
+
+
+
+
+## PREFLIGHT   Mon Dec  7 00:04:51 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `b0930b0f5` -> `45947f06af3`, re-synced to `334be98dde1`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_FE8D1680E2_WITH_FRESH_EYES` (RC=0, 21 lines), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2198 matched`: 2032 read, 166 flagged, 0 left), Kind 4 `rulings.csv` (336 BARE rows / 335 unique, 0 missing from 39 digest files under `infrastructure/agents/outside_review/rulings_digest/*.md`), and Kind 5 def audit (0 XML files changed under `src/` since `25f7615be5c`; all 136 mods under `src/` current). No review jobs left across job kinds 1 through 5.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
