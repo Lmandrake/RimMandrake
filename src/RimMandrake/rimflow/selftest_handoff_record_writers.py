@@ -12,6 +12,7 @@ import os
 import shutil
 import sys
 import tempfile
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -71,14 +72,17 @@ def _check_live(log_p, j_p, writer):
     firsts = {" ".join(ln["first"].split()) for ln in _lines(log_p) if ln["writer"] == writer}
     recs = [r for r in HR.state(HR.read_events(j_p)).values() if r.get("writer") == writer]
     assert recs, "%s wrote no record in the live pass" % writer
+    owed = set()
     for r in recs:
         for t in r["texts"]:
             nt = " ".join(t.split())
             present = nt in firsts or nt in log
             if r["to"] in HR.KEEPS_OLD_LINE:
+                owed.add(nt)
                 assert present, "%s: a record to %s lost its old line: %r" % (writer, r["to"], t)
             else:
                 assert not present, "%s: live, but wrote the old line of a record to %s: %r" % (writer, r["to"], t)
+    assert not firsts - owed, "%s wrote old lines without a matching record: %r" % (writer, sorted(firsts - owed))
     gaps = [(r["kind"], r["reason"]) for r in recs if r.get("route_row") == "gap"]
     assert not gaps, "%s hit router table gap(s): %r" % (writer, gaps)
     return {"old": len(recs), "matched": len(recs)}, recs
@@ -235,8 +239,17 @@ def t_maturation_dispatch_rescue_and_build_provider_shadow_and_match_census():
             [{"provider_stop": {"key": "p1", "mod": "Pyrelands", "provider": "gemini",
                                 "why": "build provider gemini has no room"}}],
             TS, {}, fx={"conductor_log": log_p})
-        HO.main(["RIMMANDRAKE_FAKE_HUNT", "--what", "flicker", "--why-it-matters", "visual",
-                 "--next-step", "capture", "--cost", "10 min"])
+        shadow_write = HR.shadow_write
+
+        def closed_ticket_handoff(record, **kwargs):
+            return shadow_write(record, state_of=lambda _: "done", **kwargs)
+
+        with patch.object(HR, "shadow_write", side_effect=closed_ticket_handoff):
+            assert HO.main(["RIMMANDRAKE_FAKE_HUNT", "--what", "flicker", "--why-it-matters", "visual",
+                            "--next-step", "capture", "--cost", "10 min"]) == 0
+        with open(log_p, encoding="utf-8") as f:
+            marker = "HUNT OPENED (RAISE FIRST): RIMMANDRAKE_FAKE_HUNT:"
+            assert f.read().count(marker) == 1, "opening a hunt on a closed ticket must alert the Conductor once"
         RP.observe(TS, {}, fx={"seen": os.path.join(d, "peek_seen.json"),
                                "peek": lambda now, units: [{"unit": "rm-detached-peek",
                                                             "item": "RIMMANDRAKE_FAKE_PEEK", "seat": "BENCH",

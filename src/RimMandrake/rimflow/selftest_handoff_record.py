@@ -380,8 +380,9 @@ def t_the_bridge_writes_a_conductor_line():
     t = live_table("rimflow_close")
     H.write(rec(writer="rimflow_close", kind="close-fix run ended, close still refused (guard)", reason="close-refused",
                 outcome="refused"), path=p, table=t, now=T0, state_of=no_ledger, conductor_log=log)
-    txt = open(log).read()
-    assert "NEEDS CONDUCTOR (handoff rimflow_close)" in txt and "T_ONE_TWO" in txt, "no bridge line: %r" % txt
+    with open(log, encoding="utf-8") as f:
+        lines = [line for line in f if "NEEDS CONDUCTOR (handoff rimflow_close): T_ONE_TWO " in line]
+    assert len(lines) == 1, "expected one bridge line, got %r" % lines
     t["writers"]["rimflow_close"] = "shadow"
     H.write(rec(writer="rimflow_close", ticket="T_SHADOWED", kind="close-fix run ended, close still refused (guard)",
                 reason="close-refused", outcome="refused"), path=p, table=t, now=T0, state_of=no_ledger,

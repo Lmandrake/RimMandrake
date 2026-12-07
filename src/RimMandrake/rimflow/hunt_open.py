@@ -39,7 +39,8 @@ def main(argv=None, runner=subprocess.run):
     import detached_helper as D
     import handoff_record as HR
     now = time.time()
-    rec, _ = HR.shadow_write({"writer": "maturation_dispatch", "ticket": a.item.strip(), "about": "run:hunt_open",
+    # The alarm reports the hunt opening. The item in its text can already be closed.
+    rec, _ = HR.shadow_write({"writer": "maturation_dispatch", "about": "run:hunt_open/" + a.item.strip(),
                               "kind": "hunt opened", "outcome": "alarm", "reason": "-", "evidence": "hunt_open",
                               "text": "HUNT OPENED (RAISE FIRST): %s: %s" % (a.item.strip(), text)}, now=now)
     try:
