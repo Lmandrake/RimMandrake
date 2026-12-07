@@ -295,11 +295,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 6.86,
+    "seconds": 5.91,
     "last": "PASS: 0 failure(s)",
-    "at": "2026-12-07T02:22:22Z",
+    "at": "2026-12-07T15:41:51Z",
     "result": "PASS",
-    "build": "bfcf1ac0b23843ee3c10",
+    "build": "3c35ce45bdff354070ce",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_site.py",
     "margins": []
    }
@@ -317,11 +317,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.19,
+    "seconds": 0.1,
     "last": "selftest_pyrelands_fruit_clear: PASS",
-    "at": "2026-12-07T02:22:22Z",
+    "at": "2026-12-07T15:41:52Z",
     "result": "PASS",
-    "build": "e7e593c43e263fcb8f44",
+    "build": "df4939728d1620a079fe",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_fruit_clear.py",
     "margins": []
    }
@@ -1689,11 +1689,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.34,
+    "seconds": 0.31,
     "last": "selftest_pyrelands_firefoam_scene: PASS  cases {'geometry': 1, 'verdicts': 36, 'staging': 396, 'timelines': 1352, 'challenges': 3}",
-    "at": "2026-12-07T02:22:22Z",
+    "at": "2026-12-07T15:41:52Z",
     "result": "PASS",
-    "build": "17e8d1aa4f089e975ab4",
+    "build": "90fc6ded01921bd604a1",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_firefoam_scene.py",
     "margins": []
    }
@@ -1738,11 +1738,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.35,
+    "seconds": 1.51,
     "last": "PASS",
-    "at": "2026-12-07T14:33:44Z",
+    "at": "2026-12-07T15:41:53Z",
     "result": "PASS",
-    "build": "e1e49a16d1a9cbb7c1fa",
+    "build": "5ccb9162bfdb755e6f6d",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_furnace_beast_art.py",
     "margins": []
    }
@@ -1765,11 +1765,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 6.71,
+    "seconds": 5.64,
     "last": "selftest_pyrelands_venom_staging: 0 of 70 checks failed",
-    "at": "2026-12-07T13:12:26Z",
+    "at": "2026-12-07T15:41:59Z",
     "result": "PASS",
-    "build": "bef737d3d645e8aa22df",
+    "build": "fb5efcd1ea17b9c38222",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_venom_staging.py",
     "margins": []
    },
@@ -1817,11 +1817,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.17,
+    "seconds": 0.14,
     "last": "selftest_pyrelands_walk_small: 0 of 61 checks failed",
-    "at": "2026-12-07T02:22:41Z",
+    "at": "2026-12-07T15:41:59Z",
     "result": "PASS",
-    "build": "786afc512486f4881555",
+    "build": "b70f1c11e4785354dad2",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_walk_small.py",
     "margins": []
    }
