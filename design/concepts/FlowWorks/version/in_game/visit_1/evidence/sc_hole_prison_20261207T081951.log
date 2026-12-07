@@ -1,0 +1,4 @@
+PASS \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_ONE_RUN_TWO.det\design\concepts\FlowWorks\version\in_game\visit_1\evidence\sc_hole_prison_20261207T081951.json 
+[bridge split] 47.9 s wall: load 0.6 / ticks 14.0 / reads 2.2 / other 5.6 / outside calls 25.5 s
+[bridge split] WARN 76 calls of jawa/window_list_close (0.5 s): batch them
+[bridge split] WARN 70 calls of jawa/static_call (0.6 s): batch them
