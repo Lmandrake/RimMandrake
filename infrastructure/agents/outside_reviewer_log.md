@@ -3935,3 +3935,12 @@ Outcome: CLEAN
 - what: Read all eight model-check rows whole against `2026-11-30-judge-calibration-folder/boundary.md`. `selftest_judge_calibration.py`, `selftest_calibration_rows_current.py`, `selftest_refusal_contract.py`, and `selftest_look_judge_calibration.py` all passed. `refusal_contract.py calibrate --no-run` exited 0 and matched every status. Marked all eight files clean at `6f6161e9830`. `gemini_scan_census.py` reads `RESULT: 3 left of 2237 matched` (new files landed upstream).
 - landed: main (with this log entry and clean records)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE publish-door-delta and raid_pause (3 files)   Mon Dec  7 05:41:26 PST 2026
+- files: src/RimMandrake/Utils/selftest_publish_delta.py, src/RimMandrake/rimflow/selftest_raid_pause.py, design/specs/2026-12-01-publish-door-delta/boundary.md
+- result: CLEAN
+- what: Read all three files whole against `door_reads_refresh.py` and `raid_pause.py`. `boundary_check.py` covers 25 of 25 and 15 of 15 promises. `selftest_publish_delta.py --mutants` passed all 28 tests and caught 14 of 14 planted faults. `selftest_raid_pause.py` passed 15 of 15 tests and caught 5 of 5 planted faults. Marked all three files clean at `519828a5604`. `gemini_scan_census.py` reads `RESULT: 0 left of 2237 matched`.
+- landed: main (with this log entry and clean records)
+- machine: nothing
