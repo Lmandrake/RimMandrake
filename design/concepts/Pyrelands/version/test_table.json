@@ -517,11 +517,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.97,
+    "seconds": 0.91,
     "last": "PASS: the three cut legs stay cut, 9 of 9 mutants red, the clean copy green",
-    "at": "2026-12-07T01:26:02Z",
+    "at": "2026-12-07T10:03:58Z",
     "result": "PASS",
-    "build": "00de3bf98d2d756eaa79",
+    "build": "edf9681f5e8d0ebbbe6d",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_cut_stays_cut.py",
     "margins": []
    },
@@ -1762,11 +1762,11 @@
    "runs_today": {
     "ran": true,
     "rc": 1,
-    "seconds": 8.42,
+    "seconds": 3.43,
     "last": "FAIL: 2 of 18 checks failed",
-    "at": "2026-12-07T02:22:31Z",
+    "at": "2026-12-07T10:04:01Z",
     "result": "FAIL",
-    "build": "31c80bc38990cc5fcc1e",
+    "build": "22ce29945b29df07322a",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_round6_gaps.py",
     "margins": []
    },
@@ -1784,11 +1784,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.82,
+    "seconds": 1.54,
     "last": "PASS",
-    "at": "2026-12-07T02:22:33Z",
+    "at": "2026-12-07T10:04:03Z",
     "result": "PASS",
-    "build": "6316e45a3b0bd200f84e",
+    "build": "8dd909243a7fddd56a6e",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_furnace_beast_art.py",
     "margins": []
    }
@@ -2338,11 +2338,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.63,
+    "seconds": 1.67,
     "last": "PYRELANDS_IGNITION_HANDOFF: PASS (mode=census, 0 faults)",
-    "at": "2026-12-07T01:30:11Z",
+    "at": "2026-12-07T10:04:04Z",
     "result": "PASS",
-    "build": "316eece5982ee8dacb05",
+    "build": "8909134e811c842d35e2",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_ignition_handoff.py --only census",
     "margins": []
    }
