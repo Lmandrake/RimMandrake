@@ -224,6 +224,12 @@ namespace RimMandrake.UtilityCreatures
 				{
 					return;
 				}
+				if (!IsCommand && Map.areaManager?.Home?[c] == true)
+				{
+					EndJobWith(JobCondition.Incompletable);
+					return;
+				}
+
 				// d_ordered_pit_depth: colonist dig depth from FlowWorks' live setting.
 				int colonistCap = RimMandrakeFlowWorksSettings.MaxDigDepth;
 				int before = ex.ExcavatedDepthAt(c);

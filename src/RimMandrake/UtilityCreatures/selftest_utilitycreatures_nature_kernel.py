@@ -5,6 +5,7 @@
     python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_nature_kernel.py
 """
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -35,8 +36,24 @@ def refill_wiring():
     return bad
 
 
+def pit_finish_wiring():
+    """The finish toil must honor home-area changes made after target selection."""
+    path = os.path.join(HERE, "Source", "RM_JobDrivers.cs")
+    with open(path, encoding="utf-8") as source:
+        code = source.read()
+    finish = code.partition('ToilMaker.MakeToil("RM_DigPitAnimal_Finish")')[2]
+    before_cut, cut, _ = finish.partition("ex.DeepenWithin(c, colonistCap)")
+    guard = (
+        r"if\s*\(!IsCommand\s*&&\s*Map\.areaManager\?\.Home\?\[c\]\s*==\s*true\)"
+        r"\s*\{\s*EndJobWith\(JobCondition\.Incompletable\);\s*return;\s*\}"
+    )
+    if not cut or not re.search(guard, before_cut):
+        return ["An autonomous pit can still deepen after its cell joins the home area during work"]
+    return []
+
+
 def main():
-    bad = refill_wiring()
+    bad = pit_finish_wiring() + refill_wiring()
     for line in bad:
         print("FAIL: " + line, file=sys.stderr)
     if bad:
