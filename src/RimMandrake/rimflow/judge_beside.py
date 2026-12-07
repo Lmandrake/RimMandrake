@@ -2287,7 +2287,7 @@ def _accepts_kwarg(fn, name):
     try:
         params = inspect.signature(fn).parameters.values()
     except (TypeError, ValueError):
-        return False
+        params = ()
     return any(p.kind == inspect.Parameter.VAR_KEYWORD or p.name == name for p in params)
 
 
@@ -2871,10 +2871,7 @@ def prior_blind_passed_bars(root, mod, commit, table=None):
         return set()
     prefix = "design/concepts/%s/" % mod
     if table is None:
-        try:
-            table = _commit_json(root, commit, prefix + "version/test_table.json")
-        except (CouldNotLook, Refused):
-            return set()
+        table = _commit_json(root, commit, prefix + "version/test_table.json")
     table_bars = {bar["id"]: bar for bar in (table or {}).get("bars", []) if isinstance(bar, dict) and bar.get("id")}
     last_passes = _prior_look_passes(root, mod, "blind_round", (table or {}).get("version"),
                                      exclude_cycle_pass_at=commit)
@@ -2903,10 +2900,7 @@ def _prior_later_stage_bars(root, mod, commit, table=None):
         return set()
     prefix = "design/concepts/%s/" % mod
     if table is None:
-        try:
-            table = _commit_json(root, commit, prefix + "version/test_table.json")
-        except (CouldNotLook, Refused):
-            return set()
+        table = _commit_json(root, commit, prefix + "version/test_table.json")
     version = (table or {}).get("version")
     table_bars = {bar["id"]: bar for bar in (table or {}).get("bars", []) if isinstance(bar, dict) and bar.get("id")}
     later = {}
