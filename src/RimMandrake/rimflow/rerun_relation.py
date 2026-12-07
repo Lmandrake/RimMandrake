@@ -56,6 +56,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -114,6 +115,12 @@ class Git:
         self._tree, self._blob_at, self._text = {}, {}, {}     # trees read; (sha, path) -> blob id; blob id -> text
         self._ahead_done, self._anc = set(), {}                # trees whose text files were read ahead; (a, b) -> bool
         self._want = {}                                         # commit -> files outside any tree read that a caller will ask for
+        self.reads = None       # a set of (commit, path) while a caller records what is read (the persisted answer's read set)
+
+    def note(self, sha, path):
+        """Record that the answer reads `path` (a file, or a folder: everything under it) at commit `sha`."""
+        if self.reads is not None and sha:
+            self.reads.add((sha, path))
 
     def _git(self, *args, stdin=None):
         kw = {} if stdin is None else {"input": stdin}
@@ -167,6 +174,7 @@ class Git:
         """{path: blob id} of every file under `prefix` at the commit, read once; None when git cannot say. After it, a
         file under `prefix` is read once per content (blob), however many commits hold the same content."""
         k = (sha, prefix)
+        self.note(sha, prefix)
         if k not in self._tree:
             store, sk = _shared("tree", self.root, self.run, sha, prefix)
             part = self._part_of_read_tree(sha, prefix)
@@ -205,11 +213,13 @@ class Git:
 
     def blob(self, sha, path):
         """The blob id of the file at the commit when a tree read holds it, else None (then the file is read by commit)."""
+        self.note(sha, path)
         return self._blob_at.get((sha, path))
 
     def show(self, sha, path):
         """The file's text at the commit, or None when the commit lacks it."""
         k = (sha, path)
+        self.note(sha, path)
         if k not in self._show:
             bid = self.blob(sha, path)
             if bid is not None and bid in self._text:       # the same content at another commit: no second read
@@ -408,6 +418,9 @@ class Git:
     def changed(self, old, new, paths):
         """Repo-relative paths that differ between the commits under `paths`, or None when git cannot say."""
         k = (old, new, tuple(paths))
+        for p in paths:
+            self.note(old, p)
+            self.note(new, p)
         if k not in self._diff:
             out = self._git("diff", "--name-only", "--no-renames", old, new, "--", *paths)
             self._diff[k] = sorted(x for x in out.decode().splitlines() if x) if out is not None else None
@@ -1620,6 +1633,8 @@ class Relation:
         and that stand at the same path at both commits; an added, removed or renamed one is not in it. A whole-mod check
         does not rerun for these alone (media-bytes-alone-touch-no-whole-mod-check). git unable to say: an empty set."""
         if old not in self._redrawn:
+            self.git.note(self.new, mod_root(self.mod, self.root))
+            self.git.note(old, mod_root(self.mod, self.root))
             out = self.git._git("diff", "--no-renames", "--name-only", "--diff-filter=M", old, self.new, "--",
                                 mod_root(self.mod, self.root))
             names = (out.decode("utf-8", "replace") if isinstance(out, bytes) else out or "").splitlines()
@@ -2375,18 +2390,157 @@ def relate(root, mod, tests, last_rows, new=None, runner=subprocess.run, old_tes
         key = None
     if key is not None and key in _SHARED:         # the forecast relates the same rows on each simulated tick
         return copy.deepcopy(_SHARED[key])
+    disk = _disk_slot(rel, tests, last_rows, old_tests, compare_mod_lists, new, runner)
+    if disk is not None:
+        got = _disk_get(rel, disk, last_rows)
+        if got is not None:
+            if key is not None:
+                _SHARED[key] = copy.deepcopy(got)
+            return got
+        rel.git.reads = set()
     out = _relate(rel, tests, last_rows)
+    if disk is not None:
+        _disk_put(rel, disk, out, last_rows)
+        rel.git.reads = None
     if key is not None:
         _SHARED[key] = copy.deepcopy(out)
     return out
 
 
-def _answer_key(rel, tests, last_rows, old_tests, compare_mod_lists):
-    """-> the shared store's key of one relate()'s answer, or None when it may not be shared: the answer follows the
-    commit now (a full id), the table, the rows' commits, the declarations file and the flags, and nothing else. A
-    6-tuple, so that dropping an old commit's reads (Git.drop) never drops an answer."""
+# ---- the answer kept between processes -----------------------------------------------------------------------------
+# A tick is a new process each minute, so the shared store above is empty at its start, and one relation of three mods cost
+# 55 s of a 143 s tick on 2026-12-07 with every mod held. The answer is a function of the table, the rows' commits, the
+# declarations, the mod's code homes, this code and the repository's contents at the commit now: of the contents, only
+# those the relation read (Git.reads). So an answer kept at commit A stands at commit B when no file that the relation read
+# differs between A and B. The file lives in the clone's own .git folder, one file per question, replaced whole.
+# budget: danger=a stale answer decides what reruns (it is worse than a slow one); evidence=the key names every input, and
+# budget: a read made where the recorder does not see it makes the answer unkept, never kept (selftest_rerun_relation)
+DISK_DIR = "rm_relate"
+DISK_KEEP_S = 3 * 86400         # danger: unbounded files; a question not asked for three days is gone
+DISK_CODE = ("rerun_relation.py", "declaration_check.py", "mod_built.py")     # the code whose reading the answer is
+
+
+def _disk_slot(rel, tests, last_rows, old_tests, compare_mod_lists, new, runner):
+    """-> (file path, key hash) when this answer may be kept between processes, else None: the real git runner, a clone
+    with its own .git folder, a commit named in full and a question that can be keyed."""
+    if runner is not subprocess.run or os.environ.get("RM_RELATE_DISK") == "0":
+        return None
     if not (isinstance(rel.new, str) and FULL_SHA.match(rel.new)):
         return None
+    gitdir = os.path.join(rel.root, ".git")
+    if not os.path.isdir(gitdir):
+        return None
+    try:
+        h = _inputs_hash(rel, tests, last_rows, old_tests, compare_mod_lists)
+        if h is None:
+            return None
+        homes = json.dumps([code_homes(rel.mod, rel.root), code_homes(rel.mod, None)], sort_keys=True, default=repr)
+        src = hashlib.sha256()
+        for n in DISK_CODE:
+            with open(os.path.join(HERE, n), "rb") as f:
+                src.update(f.read() + b"\0")
+    except (OSError, TypeError, ValueError):
+        return None
+    h = hashlib.sha256((h + homes + src.hexdigest()).encode()).hexdigest()
+    return os.path.join(gitdir, DISK_DIR, h + ".json"), h
+
+
+def _covered(path, changed):
+    """True when a changed file may alter a read of `path` (a file or a folder): equal, under it, or above it. Plain string
+    prefixes, so that a read is never missed for a boundary."""
+    q = path.rstrip("/")
+    return any(c == q or c.startswith(q) or q.startswith(c) for c in changed)
+
+
+def _disk_get(rel, slot, last_rows):
+    """-> the kept answer, moved to the commit now, when every input is the same; else None (a missing, unreadable or
+    older file reads as no answer)."""
+    path, h = slot
+    try:
+        with open(path, encoding="utf-8") as f:
+            e = json.load(f)
+        if e["key"] != h or not FULL_SHA.match(e["new"]):
+            return None
+        reads, named, anc, out = e["reads"], e["named"], e["anc"], e["answer"]
+        git = rel.git
+        # a name that is not a full commit id (a short id, a branch) names the same commit as when the answer was made
+        git.revs(list(named))
+        if any(git.rev(n) != v for n, v in named.items()):
+            return None
+        git.revs([r.get("mod_sha") for r in last_rows.values() if r and r.get("mod_sha")])
+        olds = {git.rev(r.get("mod_sha")) for r in last_rows.values() if r and r.get("mod_sha")}
+        if e["new"] != rel.new:
+            # a row made AT either commit is related by the shortcut `old == new`, which the other commit does not share
+            if e["new"] in olds or rel.new in olds:
+                return None
+            out_names = git._git("diff", "--name-only", "--no-renames", "-z", e["new"], rel.new)
+            if out_names is None:
+                return None
+            changed = [x for x in out_names.decode("utf-8", "replace").split("\0") if x]
+            if any(_covered(p, changed) for p in reads):
+                return None
+        # what each ancestry question said about the commit then must still be said of the commit now
+        asks = [((rel.new if a == e["new"] else a), (rel.new if b == e["new"] else b)) for a, b, _ in anc]
+        if asks:
+            got = git.is_ancestor(asks)
+            if any(got[pr] != v for pr, (_, _, v) in zip(asks, anc)):
+                return None
+        return _moved(out, e["new"], rel.new)
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def _moved(v, a, b):
+    """The answer with commit a (whole, and its 10-letter short form in a why) read as commit b."""
+    if isinstance(v, str):
+        return v.replace(a, b).replace(a[:10], b[:10]) if a != b else v
+    if isinstance(v, list):
+        return [_moved(x, a, b) for x in v]
+    if isinstance(v, dict):
+        return {k: _moved(x, a, b) for k, x in v.items()}
+    return v
+
+
+def _disk_put(rel, slot, out, last_rows):
+    """Keep the answer for the next process; a fault in the keeping never costs the answer."""
+    path, h = slot
+    try:
+        git = rel.git
+        reads = {p for s, p in git.reads or () if s == rel.new}
+        if any(not FULL_SHA.match(s) for s, _ in git.reads or ()):      # a read at a name, not a commit: not kept
+            return
+        if any(not in_repo(p) and p for p in reads) or any(c in p for p in reads for c in "*?[:\0"):
+            return
+        if any(v is None for n, v in git._rev.items() if n != "HEAD"):     # a commit this clone lacks may arrive: not kept
+            return
+        named = {n: v for n, v in git._rev.items() if not FULL_SHA.match(n) and n != "HEAD"}
+        anc = [[a, b, bool(v)] for (a, b), v in git._anc.items() if rel.new in (a, b) or not (
+            FULL_SHA.match(a) and FULL_SHA.match(b))]
+        e = {"key": h, "new": rel.new, "reads": sorted(reads), "named": named, "anc": anc, "answer": out}
+        text = json.dumps(e, sort_keys=True)
+        if json.loads(text)["answer"] != out:       # an answer that does not survive its file is not kept
+            return
+        d = os.path.dirname(path)
+        os.makedirs(d, exist_ok=True)
+        tmp = "%s.%d.tmp" % (path, os.getpid())
+        with open(tmp, "w", encoding="utf-8") as f:
+            f.write(text)
+        os.replace(tmp, path)
+        now = time.time()
+        for n in os.listdir(d):
+            q = os.path.join(d, n)
+            try:
+                if now - os.path.getmtime(q) > DISK_KEEP_S:
+                    os.remove(q)
+            except OSError:
+                pass
+    except (OSError, TypeError, ValueError):
+        pass
+
+
+def _inputs_hash(rel, tests, last_rows, old_tests, compare_mod_lists):
+    """-> the hash of what an answer follows besides the commit now (the table, the rows' commits, the declarations file
+    and the flags), or None when it may not be shared (a declarations file that cannot be read)."""
     p = os.path.join(rel.root, DECLARATIONS % rel.mod)
     try:
         with open(p, "rb") as f:
@@ -2397,7 +2551,18 @@ def _answer_key(rel, tests, last_rows, old_tests, compare_mod_lists):
         return None
     blob = json.dumps([tests, {t: (r or {}).get("mod_sha") if r else None for t, r in last_rows.items()}, old_tests,
                        bool(compare_mod_lists)], sort_keys=True, default=repr)
-    h = hashlib.sha256(blob.encode("utf-8") + b"\0" + (decl or b"<absent>")).hexdigest()
+    return hashlib.sha256(blob.encode("utf-8") + b"\0" + (decl or b"<absent>")).hexdigest()
+
+
+def _answer_key(rel, tests, last_rows, old_tests, compare_mod_lists):
+    """-> the shared store's key of one relate()'s answer, or None when it may not be shared: the answer follows the
+    commit now (a full id), the table, the rows' commits, the declarations file and the flags, and nothing else. A
+    6-tuple, so that dropping an old commit's reads (Git.drop) never drops an answer."""
+    if not (isinstance(rel.new, str) and FULL_SHA.match(rel.new)):
+        return None
+    h = _inputs_hash(rel, tests, last_rows, old_tests, compare_mod_lists)
+    if h is None:
+        return None
     if len(_SHARED) > SHARED_MAX:
         _SHARED.clear()
     return ("relate", rel.root, rel.git.run, rel.new, rel.mod, h)

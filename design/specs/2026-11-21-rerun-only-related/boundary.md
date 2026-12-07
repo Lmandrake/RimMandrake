@@ -306,6 +306,20 @@ Later lists beside this page: `polish.md`.
   `diff` for each commit pair, one `cat-file --batch-check` for every commit name, and one `rev-list` for every
   ancestry pair. A file a read tree does not list is absent and starts no `git show`. (Measured 2026-12-06: `./pipe why
   Pyrelands` in its in-game visit started 412 git processes, 244 of them `git show`, 70 `rev-parse` and 42 `merge-base`.)
+- **the-kept-answer-equals-the-fresh-answer.** `relate` keeps its answer in the clone's `.git/rm_relate/` (one file per
+  question, replaced whole), so that the next tick, a new process, reads it and relates nothing. The answer kept at commit A
+  stands at commit B when no file that the relation read (every `Git.tree`, `blob`, `show` and `changed` at the commit, as
+  recorded in `Git.reads`) differs between A and B (`git diff --name-only A B`), and the ancestry questions it asked still
+  read the same; it is then the answer that a fresh relation at B gives, with B as the commit now. A file read that the
+  recorder does not see makes the answer unkept, never kept. Measured 2026-12-07: with every mod held, three relations cost
+  55 s of a 143 s tick; the next tick on an unchanged state reads them in 0.1 s each.
+- **a-kept-answer-stands-only-for-the-same-question.** The question is the test table, the commit of each row, the
+  declarations file (`exercises.json`), the mod's code homes, the code of the relation (`rerun_relation.py`,
+  `declaration_check.py`, `mod_built.py`) and the flags. Another value of any is another question, computed. A row made
+  at the commit the answer was kept at (or at the commit now) is related by the shortcut `old == new`, which the other
+  commit does not share: the answer is computed again. A commit named by a short id or a branch must name the same commit.
+  A kept file that cannot be read is no answer. Nothing is kept for a runner that is not git, a clone with no `.git`
+  folder, or `RM_RELATE_DISK=0`. Files not asked for in three days are removed.
 - **batched-git-reads-equal-the-per-file-reads.** The batched reads (`Git.revs`, a tree read with its read-ahead, `Git.want`,
   `Git.is_ancestor`) answer what one `git rev-parse --verify`, `git show` and `git merge-base --is-ancestor` answer for each
   name, file and pair, including a missing file, a commit git does not know, an empty file and a file that is not UTF-8;

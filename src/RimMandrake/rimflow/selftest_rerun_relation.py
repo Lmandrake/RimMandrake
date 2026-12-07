@@ -18,6 +18,7 @@ import hashlib
 import io
 import json
 import os
+os.environ["RM_RELATE_DISK"] = "0"      # the answer kept between processes is off but where a test turns it on (_disk)
 import shutil
 import subprocess
 import sys
@@ -2455,6 +2456,17 @@ def _mutate(kind):
         RR.Git.blob = lambda self, sha, path: None
     elif kind == "store_kept":
         RR.forget = lambda: None
+    elif kind == "kept_reads_ignored":      # a kept answer stands whatever changed since
+        RR._covered = lambda path, changed: False
+    elif kind == "kept_key_ignores_rows":   # a kept answer stands for any rows
+        real = RR._inputs_hash
+        RR._inputs_hash = lambda rel, tests, last_rows, old_tests, cml: real(rel, tests, {}, old_tests, cml)
+    elif kind == "kept_head_shortcut_ignored":     # a kept answer ignores the old == new shortcut
+        real_get = RR._disk_get
+
+        def get(rel, slot, last_rows):
+            return real_get(rel, slot, {t: None for t in last_rows})
+        RR._disk_get = get
     else:
         raise SystemExit("unknown mutation %s" % kind)
 
@@ -2509,6 +2521,145 @@ def t_early_row_before_the_version_opened_is_the_earlier_versions():
     _across("early-row-before-the-version-opened-is-the-earlier-versions")
 
 
+class _disk:
+    """With the answer kept between processes turned on; `relate_kept` counts the relations it computed."""
+
+    def __enter__(self):
+        self.was = os.environ.get("RM_RELATE_DISK")
+        os.environ["RM_RELATE_DISK"] = "1"
+        return self
+
+    def __exit__(self, *a):
+        os.environ["RM_RELATE_DISK"] = self.was or "0"
+
+
+def _fresh_answer(tr, rows, tests):
+    """The answer with nothing kept: one relation, computed."""
+    RR.forget()
+    RR._HOMES.clear()       # the code homes are read once per process, as the next tick's process reads them
+    was = os.environ["RM_RELATE_DISK"]
+    os.environ["RM_RELATE_DISK"] = "0"
+    try:
+        return RR.relate(tr.root, MOD, tests, rows)
+    finally:
+        os.environ["RM_RELATE_DISK"] = was
+
+
+def _kept_answer(tr, rows, tests):
+    """-> (answer, computed): the answer as the next process would get it (the shared store empty), and whether it had to
+    be computed."""
+    RR.forget()
+    RR._HOMES.clear()
+    seen, real = [], RR._relate
+    RR._relate = lambda *a, **k: (seen.append(1), real(*a, **k))[1]
+    try:
+        return RR.relate(tr.root, MOD, tests, rows), bool(seen)
+    finally:
+        RR._relate = real
+
+
+def t_the_kept_answer_equals_the_fresh_answer():
+    """A relation is kept in the clone's .git folder, so that the next tick (a new process) reads it and relates nothing,
+    while no file the relation read has changed. Red before 2026-12-07: nothing was kept between processes, and a tick with
+    every mod held spent 55 s of 143 s on three relations that had not changed (item
+    RIMMANDRAKE_CUT_IDLE_UPKEEP_CPU_TICKS_RECOMPUTE_UNCHANGED_FACTS). The answer is the one a fresh relation gives, with the
+    commit now."""
+    name = "the-kept-answer-equals-the-fresh-answer"
+    tr = Tree()
+    try:
+        P = "src/RimMandrake/Planted"
+        tests = json.loads(tr.read("design/concepts/Planted/version/test_table.json"))["tests"]
+        rows = all_rows(tr.base)
+        tr.edit(P + "/Source/A.cs", "v = 0", "v = 1")
+        tr.commit("A.cs")
+        with _disk():
+            first, computed = _kept_answer(tr, rows, tests)
+            ok(name + ": the first relation is computed and kept", computed and first == _fresh_answer(tr, rows, tests))
+            again, computed = _kept_answer(tr, rows, tests)
+            ok(name + ": the same question at the same commit relates nothing", not computed and again == first)
+            tr.write("elsewhere/note.txt", "a file no check, no mod and no design folder holds\n")
+            head = tr.commit("a file outside what the relation reads")
+            moved, computed = _kept_answer(tr, rows, tests)
+            ok(name + ": a commit that changes nothing the relation read relates nothing",
+               not computed and moved == _fresh_answer(tr, rows, tests) and moved["new"] == head, (computed, moved["new"], head))
+            edits = [(P + "/Source/B.cs", "v = 0", "v = 1"), (P + "/Defs/B.xml", "<defName>B", "<defName>B2"),
+                     (P + "/Defs/Loose.xml", "<Defs/>", "<Defs><x/></Defs>"), (P + "/validation.py", "x + 1", "x + 2"),
+                     (P + "/walk.py", "return 1", "return 2"), ("design/concepts/Planted/scenes.json", '"what": "a"', '"what": "aa"'),
+                     (P + "/Assemblies/P.dll.srchash", "00 A.cs", "11 A.cs")]
+            for rel, old, new in edits:
+                _kept_answer(tr, rows, tests)           # an entry at the commit before the edit
+                tr.edit(rel, old, new)
+                tr.commit("edit " + rel)
+                got, computed = _kept_answer(tr, rows, tests)
+                ok(name + ": an edit of %s, which the relation read, is related again" % rel, computed, rel)
+                ok(name + ": and gives the fresh answer after the edit of %s" % rel, got == _fresh_answer(tr, rows, tests),
+                   (got["touched"], _fresh_answer(tr, rows, tests)["touched"]))
+    finally:
+        tr.close()
+
+
+def t_a_kept_answer_stands_only_for_the_same_question():
+    """The key names every input: the table, the rows' commits, the declarations, the code homes and the commit the row
+    stands on. Another value of any of them is another question."""
+    name = "a-kept-answer-stands-only-for-the-same-question"
+    tr = Tree()
+    try:
+        P = "src/RimMandrake/Planted"
+        tests = json.loads(tr.read("design/concepts/Planted/version/test_table.json"))["tests"]
+        tr.edit(P + "/Source/A.cs", "v = 0", "v = 1")
+        c1 = tr.commit("A.cs")
+        rows = all_rows(tr.base)
+        with _disk():
+            _kept_answer(tr, rows, tests)
+            other = all_rows(c1)
+            got, computed = _kept_answer(tr, other, tests)
+            ok(name + ": rows made on another commit are another question", computed and got == _fresh_answer(tr, other, tests))
+            _kept_answer(tr, rows, tests)
+            changed = deepcopy(tests)
+            changed["sc_a"]["reads"] = changed["sc_a"]["reads"] + [P + "/Source/B.cs"]
+            got, computed = _kept_answer(tr, rows, changed)
+            ok(name + ": another table is another question", computed and got == _fresh_answer(tr, rows, changed))
+            _kept_answer(tr, rows, tests)
+            tr.write("design/concepts/Planted/version/exercises.json", json.dumps({"checks": {"sc_c": [P + "/Source/A.cs"]}}))
+            got, computed = _kept_answer(tr, rows, tests)
+            ok(name + ": another declarations file is another question",
+               computed and got == _fresh_answer(tr, rows, tests))
+            _kept_answer(tr, rows, tests)
+            tr.write("design/concepts/%s/code_home.json" % MOD, json.dumps({"homes": [
+                {"folder": P, "only": [P + "/Source/A.cs"]}]}))
+            got, computed = _kept_answer(tr, rows, tests)
+            ok(name + ": other code homes are another question", computed and got == _fresh_answer(tr, rows, tests))
+            # a row made AT the commit the answer was kept at is related by the shortcut old == new, which no later commit shares
+            head = tr.commit("homes")
+            at_head = all_rows(head)
+            first, _ = _kept_answer(tr, at_head, tests)
+            tr.write("elsewhere/note.txt", "x\n")
+            tr.commit("unrelated")
+            got, computed = _kept_answer(tr, at_head, tests)
+            ok(name + ": a row made at the commit the answer was kept at is related again when the commit moves",
+               computed and got == _fresh_answer(tr, at_head, tests), (first["untouched"], got["untouched"]))
+            short = {t: {"mod_sha": tr.base[:10]} for t in tests}
+            _kept_answer(tr, short, tests)
+            tr.write("elsewhere/note2.txt", "y\n")
+            tr.commit("unrelated again")
+            got, computed = _kept_answer(tr, short, tests)
+            ok(name + ": a row named by a short commit id is kept and equal to the fresh answer",
+               not computed and got == _fresh_answer(tr, short, tests), computed)
+            RR.forget()
+            RR._HOMES.clear()
+            h = RR._disk_slot(RR.Relation(tr.root, MOD, tests), tests, rows, None, False, None, subprocess.run)
+            with open(h[0], "w") as f:
+                f.write("{not json")
+            got, computed = _kept_answer(tr, rows, tests)
+            ok(name + ": a kept file that cannot be read is no answer: the relation is computed",
+               computed and got == _fresh_answer(tr, rows, tests))
+            nogit = lambda *a, **k: subprocess.CompletedProcess(a, 1, b"", b"")    # noqa: E731
+            ok(name + ": nothing is kept for a runner that is not git", RR._disk_slot(
+                RR.Relation(tr.root, MOD, tests, runner=nogit), tests, rows, None, False, None, nogit) is None)
+    finally:
+        tr.close()
+
+
 def t_code_home_reads_the_named_folders():
     """A mod built inside another mod's folder (DirectSun in Creature Behaviors) names it in
     design/concepts/<Mod>/code_home.json; the relation reads that folder as the mod's, and `only` as the mod's own
@@ -2553,6 +2704,8 @@ def main():
     before = _ledger_digest()
     t_declared_paths_are_exercises_reads_and_file()
     t_code_home_reads_the_named_folders()
+    t_the_kept_answer_equals_the_fresh_answer()
+    t_a_kept_answer_stands_only_for_the_same_question()
     t_untouched_row_counts()
     t_touched_check_reruns()
     t_undeclared_change_reruns_nothing_and_is_listed()
