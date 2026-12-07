@@ -3360,3 +3360,11 @@ Outcome: CLEAN
 - what: Read all four files whole against `maturation_autonomy.py` (`game_items_run`, `_road_back`) and `maturation_dispatch.py` (`game_items_text`, `launch_stage`, `execute`). Verified `boundary_check.py` covers 16 of 16 and 11 of 11 promises. Confirmed `selftest_tick_game_only_exit.py` passes (17 tests) and `selftest_visit_wait_cited_items.py` passes. Marked all four files clean; `gemini_scan_census.py` reads `RESULT: 0 left of 2197 matched`.
 - landed: main (with this log entry and clean records)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE selftest_tick_game_only_exit.py (1 updated file)   Sun Dec  6 17:00:35 PST 2026
+- files: src/RimMandrake/rimflow/selftest_tick_game_only_exit.py
+- result: CLEAN
+- what: Read updated `selftest_tick_game_only_exit.py` whole against `design/specs/2026-11-20-tick-game-only-exit/boundary.md`. Verified `boundary_check.py` covers 16 of 16 promises and `selftest_tick_game_only_exit.py` passes (17 tests, including the live-run tick). Marked clean; `gemini_scan_census.py` reads `RESULT: 0 left of 2197 matched`.
+- landed: main (with this log entry and clean record)
+- machine: nothing
