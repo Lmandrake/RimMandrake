@@ -1092,7 +1092,16 @@ def t_archmagi_sends_one_whole_copy(tmp):
         # failed (timers.failed_units) and the send never records UNMEASURED. Seen 18 times in 6 h on 2026-12-06
         # with TimeoutStartSec=45s under SEND_DEADLINE_S=300.
         unit = (ROOT / "src/RimMandrake/Utils/systemd/rm-control-snapshot.service").read_text(encoding="utf-8")
-        m_unit = re.search(r"^TimeoutStartSec=(\d+)s?\s*$", unit, re.M)
+        # systemd uses the last assignment in [Service].
+        section = timeout_start = ""
+        for line in unit.splitlines():
+            line = line.strip()
+            if line.startswith("["):
+                section = line
+            key, _, value = line.partition("=")
+            if section == "[Service]" and key.strip() == "TimeoutStartSec":
+                timeout_start = value.strip()
+        m_unit = re.fullmatch(r"(\d+)s?", timeout_start)
         assert m_unit and int(m_unit.group(1)) > SNAP.SEND_DEADLINE_S + S.READ_WAIT_S, (
             f"rm-control-snapshot.service TimeoutStartSec={m_unit and m_unit.group(1)} must exceed "
             f"SEND_DEADLINE_S={SNAP.SEND_DEADLINE_S} + READ_WAIT_S={S.READ_WAIT_S}")
