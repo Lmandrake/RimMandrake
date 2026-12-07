@@ -234,18 +234,19 @@ def t_a_waiting_mod_names_what_it_waits_for():
         ("pilot", "pilot", "Pilot"),
         ("run", "starts a run", "run"),
     ] + [(act, "", "") for act in aut.ACTS]
-    for kind, want_short, want_long in launch_cases:
-        m, long_, short = chain("launched", None, {
-            "klass": "launch",
-            "launch": {"kind": kind, "model": "none", "cap_tokens": 0, "rule": "fx"},
-            "why": "STARTED rm-fx-1: %s" % kind,
-        })
-        if short == "waits: tick" or short.strip() in ("", "waiting", "could not look"):
-            bad.append("launch kind %r: vague badge %r (%r)" % (kind, short, long_))
-        if want_short and want_short not in short:
-            bad.append("launch kind %r: short %r lacks %r" % (kind, short, want_short))
-        if want_long and want_long not in long_:
-            bad.append("launch kind %r: long %r lacks %r" % (kind, long_, want_long))
+    for dec in ("launch", "launched", "would_launch"):
+        for kind, want_short, want_long in launch_cases:
+            m, long_, short = chain(dec, None, {
+                "klass": "launch",
+                "launch": {"kind": kind, "model": "none", "cap_tokens": 0, "rule": "fx"},
+                "why": "the tick chose a run",
+            })
+            if short == "waits: tick" or short.strip() in ("", "waiting", "could not look"):
+                bad.append("%s launch kind %r: vague badge %r (%r)" % (dec, kind, short, long_))
+            if want_short and want_short not in short:
+                bad.append("%s launch kind %r: short %r lacks %r" % (dec, kind, short, want_short))
+            if want_long and want_long not in long_:
+                bad.append("%s launch kind %r: long %r lacks %r" % (dec, kind, long_, want_long))
     # an older launched cert-rerun reading with no launch dict still names the certificate rerun from its unit/why
     m, long_, short = chain("launched", None, {
         "klass": "launch", "unit": "rm-cert-rerun-ignition-1796659000",
