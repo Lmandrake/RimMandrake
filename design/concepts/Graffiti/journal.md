@@ -11,14 +11,14 @@ it among the advancing mods; the Dispatch step never launches the Designer.
 
 ## The mod as it stands
 
-- **Stage now:** Stage 8, his live walk, since 2026-12-06 6:05 PM PST (`version/stage_record.json`).
+- **Stage now:** Version passed on his word, since 2026-12-06 11:45 PM PST (`version/stage_record.json`).
 - **Design Version:** none yet; it is cut at the Designer's Lock step, which Graffiti has not passed.
 - **Designer:** `stage.json` reads its Lock step, status waiting_owner, parked (second_refusal, 2026-11-15T09:32Z) on
   `park_summary.md`. Accepted: Read, Argue the idea, Argue the edge, Write, Exam (64 frozen scenarios, both Readers
   matched). The coverage judge (rm-coverage-judge-1794734941) holds 22 of 24 fixes; gaps g1 (after_the_raid shares
   inv_player_orders with the spree corridor) and g18 (a wall's far side takes paint, no live control) stay open. The
   Designer can fix both at its Write step without him.
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 6:05 PM PST).
+- **Waiting on:** his next scope decision
 - **Budget:** 6.94M weighted tokens of the 4M task cap spent (advisory outside a judge loop); the judge-and-rework loop
   since 2026-11-15T08:27Z has spent about 3.4M of its 8M ceiling (twice the cap).
 - **Next:** on his word, the Designer (`role_launch.py`) reopens; rework sends it to the Write step for g1 and g18.
@@ -158,4 +158,14 @@ item RIMMANDRAKE_REWORD_DESIGNER_BARS_PINNING_NUMBERS_NOT_HIS.
 - Card commit: 060bd716d350286f37759392745ed137237289ff
 - Was, "Stage now": - **Stage now:** Stage 7, the walk brief, since 2026-12-06 5:51 PM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 5:51 PM PST).
+- Record: `version/stage_record.json`.
+
+### 2026-12-06 11:45 PM PST, stage change: His live walk (Stage 8) to Version passed (Passed) (by CONDUCTOR)
+
+- Why: His pass of this version
+- Checks passed: .
+- Owner said: station 9: The ugly marks are still more lovely than the dirt and muck of the game, no concerns from me there. station 5: excellent, looks great. station 4: certify, the art does not look like dirt and reads acceptably, no English. Station 2: now makes sense, pass. station 3: pass. all remainders pass, art looks great. full pass!
+- Pass note: design/concepts/Graffiti/version/passes/0.1.0.json
+- Was, "Stage now": - **Stage now:** Stage 8, his live walk, since 2026-12-06 6:05 PM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 6:05 PM PST).
 - Record: `version/stage_record.json`.

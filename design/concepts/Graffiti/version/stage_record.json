@@ -2,10 +2,10 @@
   "schema": 1,
   "mod": "Graffiti",
   "version": "0.1.0",
-  "stage": "his_walk",
-  "stage_label": "His live walk (Stage 8)",
-  "since": "2026-12-06T18:05:55-08:00",
-  "since_from": "advance by RUNNER",
+  "stage": "passed",
+  "stage_label": "Version passed (Passed)",
+  "since": "2026-12-06T23:45:16-08:00",
+  "since_from": "advance by CONDUCTOR",
   "at_door": false,
   "seeded": {
     "at": "2026-11-15T11:39:31-08:00",
@@ -176,6 +176,20 @@
         "walk_stage",
         "walk_items_closed"
       ]
+    },
+    {
+      "from": "his_walk",
+      "to": "passed",
+      "at": "2026-12-06T23:45:16-08:00",
+      "by": "CONDUCTOR",
+      "why": "His pass of this version",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "owner_said": "station 9: The ugly marks are still more lovely than the dirt and muck of the game, no concerns from me there. station 5: excellent, looks great. station 4: certify, the art does not look like dirt and reads acceptably, no English. Station 2: now makes sense, pass. station 3: pass. all remainders pass, art looks great. full pass!",
+        "pass_note": "design/concepts/Graffiti/version/passes/0.1.0.json"
+      },
+      "checks_passed": []
     }
   ],
   "cards": {

@@ -1,0 +1,281 @@
+{
+  "mod": "Graffiti",
+  "version": "0.1.0",
+  "passed_on": "2026-12-06T23:45:16-08:00",
+  "commit": "020d9585aace7224cd2e4a5fb72b3dcc659a6dc6",
+  "owner_said": {
+    "event": null,
+    "tsn": "",
+    "words": "station 9: The ugly marks are still more lovely than the dirt and muck of the game, no concerns from me there. station 5: excellent, looks great. station 4: certify, the art does not look like dirt and reads acceptably, no English. Station 2: now makes sense, pass. station 3: pass. all remainders pass, art looks great. full pass!"
+  },
+  "bars": {
+    "locked": [
+      "inv_mark_on_wall",
+      "inv_mark_art_set",
+      "inv_beauty_and_craft",
+      "inv_ideo_sigils",
+      "inv_spree",
+      "inv_joy_and_idle_tag",
+      "inv_player_orders",
+      "inv_viewer_mood",
+      "inv_social_layer",
+      "inv_visitors",
+      "inv_raid_marks",
+      "inv_breach_bias",
+      "inv_scrub_protection",
+      "inv_temperament",
+      "inv_wall_loss",
+      "inv_settings",
+      "inv_standalone",
+      "inv_raider_future_marks",
+      "inv_weathering",
+      "mark_appears",
+      "reads_at_play_zoom",
+      "sits_on_wall",
+      "marks_various",
+      "ideo_sigil",
+      "punk_register",
+      "no_english",
+      "not_dirt",
+      "ugliness_visible",
+      "art_skill",
+      "own_fun",
+      "rereads_daily",
+      "mockery",
+      "tribute_memorial",
+      "answer_wall",
+      "scrub_protection",
+      "player_orders",
+      "raid_mark_troubles",
+      "going_over",
+      "raider_pressure",
+      "visitors",
+      "fights_reasons",
+      "temperament",
+      "stands_alone_settings",
+      "stories_not_tax",
+      "paint_dies_with_wall",
+      "weathering_bounds_marks",
+      "walk_lived_in"
+    ],
+    "read": null,
+    "record": "design/concepts/Graffiti/version/locked_bars.json"
+  },
+  "evidence": [
+    "design/concepts/Graffiti/version/stage_record.json",
+    "design/concepts/Graffiti/version/in_game/visit_2",
+    "design/concepts/Graffiti/version/walk_brief/arrival_1.md",
+    "design/concepts/Graffiti/version/test_table.json"
+  ],
+  "cost": {
+    "weighted_tokens": 34167813,
+    "tokens_other": {
+      "weighted_v1": 9421354
+    },
+    "entries": 21,
+    "tokens_unmeasured": 0,
+    "by_stage": {
+      "preflight+offline_build": {
+        "tokens": "UNMEASURED",
+        "tokens_other": {
+          "weighted_v1": 643521
+        },
+        "unit": "weighted_v2",
+        "usd": 5.211372199999999,
+        "wall_s": 1597,
+        "entries": 1,
+        "estimates": 0,
+        "unmeasured": 0
+      },
+      "offline_build": {
+        "tokens": 4656973,
+        "tokens_other": {
+          "weighted_v1": 500240
+        },
+        "unit": "weighted_v2",
+        "usd": 20.2088894,
+        "wall_s": 5585,
+        "entries": 3,
+        "estimates": 0,
+        "unmeasured": 0
+      },
+      "in_game": {
+        "tokens": 24655596,
+        "tokens_other": {
+          "weighted_v1": 6141730
+        },
+        "unit": "weighted_v2",
+        "usd": 115.8420354,
+        "wall_s": 57908,
+        "entries": 11,
+        "estimates": 0,
+        "unmeasured": 0
+      },
+      "offline_build+blind_challenge": {
+        "tokens": "UNMEASURED",
+        "tokens_other": {
+          "weighted_v1": 347939
+        },
+        "unit": "weighted_v2",
+        "usd": 1.0630396,
+        "wall_s": 500,
+        "entries": 1,
+        "estimates": 0,
+        "unmeasured": 0
+      },
+      "blind_challenge": {
+        "tokens": 3601058,
+        "tokens_other": {
+          "weighted_v1": 927633
+        },
+        "unit": "weighted_v2",
+        "usd": 17.1294006,
+        "wall_s": 5572,
+        "entries": 3,
+        "estimates": 0,
+        "unmeasured": 0
+      },
+      "offline_build+in_game": {
+        "tokens": "UNMEASURED",
+        "tokens_other": {
+          "weighted_v1": 860291
+        },
+        "unit": "weighted_v2",
+        "usd": 2.5244692000000004,
+        "wall_s": 1619,
+        "entries": 1,
+        "estimates": 0,
+        "unmeasured": 0
+      },
+      "preflight": {
+        "tokens": 1254186,
+        "tokens_other": {},
+        "unit": "weighted_v2",
+        "usd": 5.0167416,
+        "wall_s": 1570,
+        "entries": 1,
+        "estimates": 0,
+        "unmeasured": 0
+      }
+    },
+    "unit": "weighted_v2"
+  },
+  "cycles": {
+    "visit": 2,
+    "total": 2,
+    "pre_human_arrivals": 1
+  },
+  "build": {
+    "visit": 2,
+    "visit_record": "design/concepts/Graffiti/version/in_game/visit_2",
+    "savegame": "/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GRAFFITI_0.1.0_WALK_REBUILT_20261206_104002.rws",
+    "mod_sha": "6e72504015",
+    "mod_hash": "sha256:7d3255652a8f6d4fd43d238ce23978c0d65c3d7e8a39cf4ea01aa0d90bf43d77",
+    "game_build": "1.7.5028 rev893",
+    "active_mods": [
+      "brrainz.harmony",
+      "ludeon.rimworld",
+      "ludeon.rimworld.royalty",
+      "ludeon.rimworld.ideology",
+      "ludeon.rimworld.biotech",
+      "ludeon.rimworld.anomaly",
+      "ludeon.rimworld.odyssey",
+      "brrainz.rimbridgeserver",
+      "owlchemist.cherrypicker",
+      "ray1203.simplecamerasetting",
+      "void.charactereditor",
+      "mandrake.rm.graffiti"
+    ],
+    "game": "archmagi"
+  },
+  "unchecked": {
+    "checks": [
+      "H1_IDEO_RELOAD",
+      "T_FIGHT_GIVER_SITE",
+      "T_FUZZ",
+      "T_MSG_COUNTERS_RESET",
+      "T_PLAY_ZOOM",
+      "T_SETTINGS_SCREENS",
+      "T_SPREE_SURPRISE",
+      "T_STATIC_ARGS_BIND",
+      "T_STING_OFFLINE",
+      "T_UGLINESS_OFFLINE",
+      "T_V1_LIVE_VERDICTS",
+      "T_WEATHER_OFFLINE",
+      "sc_answer_wall",
+      "sc_art_skill",
+      "sc_beauty_pair",
+      "sc_breach_pick_read",
+      "sc_exit_tag_held_pawn",
+      "sc_fight_giver",
+      "sc_going_over",
+      "sc_hostile_thought",
+      "sc_marks_survive_reload",
+      "sc_mockery",
+      "sc_mood_returns_to_zero",
+      "sc_own_fun",
+      "sc_player_orders",
+      "sc_pressure_points_read",
+      "sc_raid_retaken",
+      "sc_reread_clock",
+      "sc_scrub_protection",
+      "sc_settings",
+      "sc_sigil",
+      "sc_spree_wall",
+      "sc_temperament",
+      "sc_tribute_memorial",
+      "sc_visit_orders",
+      "sc_visitors",
+      "sc_wall_closeup",
+      "sc_wall_loss",
+      "sc_weathered_raid_mark"
+    ],
+    "bars_without_certificate": [
+      "answer_wall",
+      "art_skill",
+      "fights_reasons",
+      "going_over",
+      "ideo_sigil",
+      "inv_beauty_and_craft",
+      "inv_breach_bias",
+      "inv_joy_and_idle_tag",
+      "inv_mark_art_set",
+      "inv_mark_on_wall",
+      "inv_player_orders",
+      "inv_raider_future_marks",
+      "inv_scrub_protection",
+      "inv_settings",
+      "inv_social_layer",
+      "inv_spree",
+      "inv_standalone",
+      "inv_temperament",
+      "inv_viewer_mood",
+      "inv_visitors",
+      "inv_wall_loss",
+      "inv_weathering",
+      "mark_appears",
+      "marks_various",
+      "mockery",
+      "no_english",
+      "not_dirt",
+      "own_fun",
+      "paint_dies_with_wall",
+      "player_orders",
+      "punk_register",
+      "raider_pressure",
+      "reads_at_play_zoom",
+      "rereads_daily",
+      "scrub_protection",
+      "sits_on_wall",
+      "stands_alone_settings",
+      "stories_not_tax",
+      "temperament",
+      "tribute_memorial",
+      "ugliness_visible",
+      "visitors",
+      "walk_lived_in",
+      "weathering_bounds_marks"
+    ],
+    "notes": []
+  }
+}
