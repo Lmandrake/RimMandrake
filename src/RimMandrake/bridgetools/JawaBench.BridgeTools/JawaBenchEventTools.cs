@@ -17,8 +17,10 @@
 //  * GameConditionDefOf-adjacent `Planetkiller` ENDS THE GAME. Hard-blocked.
 
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 using RimWorld;
@@ -833,6 +835,102 @@ namespace JawaBench.BridgeTools
             });
         }
 
+        /// <summary>When RimMandrake: Ignition is loaded, jawa/map_fire(action='extinguish') must also remove
+        /// the rect's burning cells from RM_IgnitionMapComponent.fireEdge and cancel airborne embers sourced in
+        /// the rect. Otherwise TickFire() treats a bare Fire.Destroy() as a flame that shrank naturally and
+        /// respawns every cell in fireEdge.Fires on the next FireStepTicks (or after save/reload), and airborne
+        /// embers launched before extinguish land and re-ignite the map (HARNESS_REPAIR_CAUSE_F6CADE57_3).</summary>
+        private static string ExtinguishIgnitionFrontInRect(Map map, CellRect r, out int frontCleared, out int embersCleared)
+        {
+            frontCleared = 0;
+            embersCleared = 0;
+            try
+            {
+                var compType = GenTypes.GetTypeInAnyAssembly("RimMandrake.Ignition.RM_IgnitionMapComponent");
+                if (compType == null) return null;
+                var ofMethod = compType.GetMethod("Of", BindingFlags.Public | BindingFlags.Static, null, new[] { typeof(Map) }, null);
+                var comp = ofMethod?.Invoke(null, new object[] { map });
+                if (comp == null) return null;
+
+                const BindingFlags anyInst = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+
+                var fireEdge = compType.GetField("fireEdge", anyInst)?.GetValue(comp);
+                if (fireEdge != null)
+                {
+                    var feType = fireEdge.GetType();
+                    var fires = feType.GetProperty("Fires", anyInst)?.GetValue(fireEdge, null) as IDictionary;
+                    var extMethod = feType.GetMethod("Extinguish", anyInst);
+                    if (fires != null && extMethod != null && fires.Count > 0)
+                    {
+                        var toClear = new List<object>();
+                        FieldInfo xField = null, yField = null;
+                        foreach (var key in fires.Keys)
+                        {
+                            if (key == null) continue;
+                            if (xField == null)
+                            {
+                                var kt = key.GetType();
+                                xField = kt.GetField("X", anyInst);
+                                yField = kt.GetField("Y", anyInst);
+                                if (xField == null || yField == null) break;
+                            }
+                            int x = (int)xField.GetValue(key);
+                            int z = (int)yField.GetValue(key);
+                            if (r.Contains(new IntVec3(x, 0, z))) toClear.Add(key);
+                        }
+                        foreach (var cell in toClear)
+                        {
+                            var removed = extMethod.Invoke(fireEdge, new[] { cell });
+                            if (removed is bool b && b) frontCleared++;
+                        }
+                    }
+                }
+
+                var embers = compType.GetField("embers", anyInst)?.GetValue(comp);
+                if (embers != null)
+                {
+                    var flights = embers.GetType().GetProperty("Flights", anyInst)?.GetValue(embers, null) as IDictionary;
+                    if (flights != null && flights.Count > 0)
+                    {
+                        var serials = new List<object>();
+                        FieldInfo srcField = null, xField = null, yField = null;
+                        foreach (DictionaryEntry de in flights)
+                        {
+                            var flight = de.Value;
+                            if (flight == null) continue;
+                            if (srcField == null)
+                            {
+                                srcField = flight.GetType().GetField("Source", anyInst);
+                                if (srcField == null) break;
+                            }
+                            var src = srcField.GetValue(flight);
+                            if (src == null) continue;
+                            if (xField == null)
+                            {
+                                var st = src.GetType();
+                                xField = st.GetField("X", anyInst);
+                                yField = st.GetField("Y", anyInst);
+                                if (xField == null || yField == null) break;
+                            }
+                            int x = (int)xField.GetValue(src);
+                            int z = (int)yField.GetValue(src);
+                            if (r.Contains(new IntVec3(x, 0, z))) serials.Add(de.Key);
+                        }
+                        foreach (var serial in serials)
+                        {
+                            flights.Remove(serial);
+                            embersCleared++;
+                        }
+                    }
+                }
+                return null;
+            }
+            catch (Exception e)
+            {
+                return e.GetType().Name + ": " + e.Message;
+            }
+        }
+
         [Tool(
             "jawa/map_fire",
             Description =
@@ -896,7 +994,15 @@ namespace JawaBench.BridgeTools
                             foreach (var t in map.thingGrid.ThingsListAtFast(c).ToList())
                             {
                                 var f = t as Fire;
-                                if (f != null && !f.Destroyed) { f.Destroy(); doused++; }
+                                if (f != null && !f.Destroyed)
+                                {
+                                    // Route through DamageDefOf.Extinguish so fire-front mods (e.g. Ignition's
+                                    // Patch_Extinguish_Apply -> NotePutOut) see a real extinguish rather than
+                                    // a flame that shrank away naturally.
+                                    f.TakeDamage(new DamageInfo(DamageDefOf.Extinguish, 99999f));
+                                    if (!f.Destroyed) f.Destroy();
+                                    doused++;
+                                }
                             }
                         }
                     }
@@ -908,12 +1014,26 @@ namespace JawaBench.BridgeTools
                     }
                 }
 
+                int ignitionFrontCleared = 0, ignitionEmbersCleared = 0;
+                if (ext)
+                {
+                    var ignErr = ExtinguishIgnitionFrontInRect(map, r, out ignitionFrontCleared, out ignitionEmbersCleared);
+                    if (ignErr != null)
+                    {
+                        failed++;
+                        if (cellErrors.Count < 50)
+                            cellErrors.Add(new { cell = (object)null, error = "Ignition extinguish failed: " + ignErr });
+                    }
+                }
+
                 return (object)new
                 {
                     // success = no cell failed (2026-09-09 hardening): a fully-failed batch
                     // (cellsFailed == cellsTried from real exceptions) was reporting true.
                     success = failed == 0, action, cellsTried = tried,
                     firesStarted = started, firesExtinguished = doused,
+                    ignitionFrontExtinguished = ignitionFrontCleared,
+                    ignitionEmbersCleared = ignitionEmbersCleared,
                     cellsFailed = failed,
                     errors = cellErrors,
                     errorsTruncated = failed > cellErrors.Count,

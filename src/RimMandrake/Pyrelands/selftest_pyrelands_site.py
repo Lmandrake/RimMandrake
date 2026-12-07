@@ -2002,7 +2002,7 @@ def test_lightning_row_counts_strikes_2026_11_21():
                        _comp=lambda t, *a, **k: __import__("contextlib").nullcontext(),
                        _note=lambda t, label, data: notes.append((label, data)),
                        _wait=lambda t, n, fast=None: game.wait(n), _count=lambda t, d, rect=None: game.count(),
-                       _things=lambda t, d, rect=None, limit=500: [{"def": "Fire", "x": 7, "z": 9}] * min(limit, game.count()))
+                       _things=lambda t, d, rect=None, limit=500, allow_truncated=False: [{"def": "Fire", "x": 7, "z": 9}] * min(limit, game.count()))
 
         def sky(t, w):
             game.sky, game.window = w, 0

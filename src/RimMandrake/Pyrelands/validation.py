@@ -808,7 +808,7 @@ def _clear_ash(t):
     return (r or {}).get("result") if _live(t) else None
 
 
-def _things(t, defName, rect=None, limit=500):
+def _things(t, defName, rect=None, limit=500, allow_truncated=False):
     kw = {"defName": defName, "limit": limit}
     if rect:
         kw["rect"] = rect
@@ -816,7 +816,7 @@ def _things(t, defName, rect=None, limit=500):
     if not _live(t):
         return []
     res = _ok(r, "list_things(%s)" % defName)
-    if res.get("isCompleteList") is False:
+    if not allow_truncated and res.get("isCompleteList") is False:
         _unmeasured(t, "list_things(%s) truncated (limit=%d, countMatched=%r)" % (defName, limit, res.get("countMatched")))
     return list(res.get("things") or [])
 
@@ -2224,8 +2224,9 @@ def _sky_def_leg(t, clause):
 
 
 def _sky(t, weather):
-    """Lock `weather`, let it blend in, put out whatever the switch left burning."""
+    """Lock `weather`, put out existing fires before blending, let it blend in, then put out whatever the switch left burning."""
     t.bridge_call("jawa/weather_set", weather=weather, lockWeather=True)
+    _extinguish(t)
     _wait(t, SKY_SETTLE_TICKS)
     _extinguish(t)
 
@@ -2260,18 +2261,21 @@ def _sky_windows(t):
     Each window's fires are put out, so the next window counts only new ones."""
     why = _strike_profile_start(t)
     cumulative, fires, rows = [], [], []
-    for _ in range(SKY_WINDOWS):
-        _wait(t, SKY_WINDOW_TICKS)
-        # a start that failed counts nothing: a status read then shows an earlier profile, or a zero that was never counted
-        cumulative.append(None if why else _strike_calls(t))
-        n = _count(t, "Fire")
-        fires.append(n)
-        if n:
-            if len(rows) < FIRE_ROWS_KEPT:
-                rows += [dict(r, window=len(fires)) if isinstance(r, dict) else {"row": r, "window": len(fires)}
-                         for r in _things(t, "Fire", limit=FIRE_ROWS_KEPT - len(rows))]
-            _extinguish(t)
-    t.bridge_call("jawa/health_profile", action="stop")
+    try:
+        for _ in range(SKY_WINDOWS):
+            _wait(t, SKY_WINDOW_TICKS)
+            # a start that failed counts nothing: a status read then shows an earlier profile, or a zero that was never counted
+            cumulative.append(None if why else _strike_calls(t))
+            n = _count(t, "Fire")
+            fires.append(n)
+            if n:
+                if len(rows) < FIRE_ROWS_KEPT:
+                    rows += [dict(r, window=len(fires)) if isinstance(r, dict) else {"row": r, "window": len(fires)}
+                             for r in _things(t, "Fire", limit=FIRE_ROWS_KEPT - len(rows), allow_truncated=True)]
+                _extinguish(t)
+    finally:
+        t.bridge_call("jawa/health_profile", action="stop")
+        _extinguish(t)
     return strike_deltas(cumulative), fires, rows, why
 
 
@@ -5433,10 +5437,19 @@ def _ten_walk_season(t):
 def _ten_cinderfall(t):
     """sc_three_skies: each sky (AshFall, Cinderfall, BlackRain, Rain) from a reload of skies_noon, the capture hour
     asserted 10h-14h, a screenshot each; then two equal LayAsh patches from reloads, Clear vs BlackRain, wash_verdict."""
+    _GEN["skies_noon_saved"] = False
     _independent(t)
     with _comp(t, "three_skies_from_noon"):
+        # Clear any prior lightning sky (cinderfall_lightning ends under locked Cinderfall) and extinguish
+        # before waiting up to 24h to noon (HARNESS_REPAIR_CAUSE_F6CADE57_3).
+        t.bridge_call("jawa/weather_set", weather="Clear", lockWeather=True)
+        _extinguish(t)
         _ten_noon_hour(t)
-        t.bridge_call("rimworld/save_game", saveName="skies_noon")
+        save_r = t.bridge_call("rimworld/save_game", saveName="skies_noon")
+        if _live(t):
+            if isinstance(save_r, dict) and save_r.get("success") is False:
+                _unmeasured(t, "rimworld/save_game skies_noon refused: %s" % str(save_r)[:200])
+            _GEN["skies_noon_saved"] = True
         hours = {}
         for w in (ASHFALL, CINDERFALL, BLACKRAIN, "Rain"):
             _load_site_save(t, "skies_noon")
@@ -5450,6 +5463,8 @@ def _ten_cinderfall(t):
         _note(t, "capture hours per sky", hours)
     _independent(t)
     with _comp(t, "blackrain_wash_vs_clear_patch"):
+        if _live(t) and not _GEN.get("skies_noon_saved"):
+            _unmeasured(t, "skies_noon was not saved by three_skies_from_noon; skipping reload to keep the live map")
         rect = _rs(_rect(t, size=12))
         got = {}
         for w in ("Clear", BLACKRAIN):
