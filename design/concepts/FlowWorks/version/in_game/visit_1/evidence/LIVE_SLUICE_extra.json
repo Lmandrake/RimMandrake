@@ -1,0 +1,5 @@
+{"held": ["canal film (canalFilmEnabled off for the run, restored after): not the sluice's claim; its bank debit is bar canal_film_crops_drink"],
+ "repair": {"class": "HARNESS", "commit": "f9573fb055a0dc31c8003d1164792da9c15081cf",
+   "why": "the five-square water sum predates the 0.2.0 canal film, which debits a canal by design: 5.737 of 6.0 m film on, 6.0 film off (one change)",
+   "planted": {"plant": "sluice_nolift (--plant nolift: the gate stays lowered in step c)", "command": "python.exe -u src/RimMandrake/FlowWorks/northstar/live_sluice_panel_seal.py <out> --plant nolift", "verdict": "FAIL", "rc": 1,
+     "evidence": "design/concepts/FlowWorks/version/in_game/visit_1/evidence/LIVE_SLUICE_planted_nolift_20261207.json"}}}

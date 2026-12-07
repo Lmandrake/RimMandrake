@@ -1,0 +1,2 @@
+PASS \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_ONE_RUN_TWO.det\design\concepts\FlowWorks\version\in_game\visit_1\evidence\sc_faucet_drink_20261207T013542.json 
+[bridge split] 16.5 s wall: load 0.3 / ticks 1.7 / reads 1.6 / other 1.7 / outside calls 11.2 s

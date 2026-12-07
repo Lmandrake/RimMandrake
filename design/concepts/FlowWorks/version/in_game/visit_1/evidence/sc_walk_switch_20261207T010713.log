@@ -1,0 +1,2 @@
+FAIL \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_ONE_RUN_TWO.det\design\concepts\FlowWorks\version\in_game\visit_1\evidence\sc_walk_switch_20261207T010713.json AssertionError("rows not all PASS: [('WALK_pond_pays', 'PASS'), ('WALK_toggle_off_on_digest_matches', 'FAIL'), ('WALK_switch_off_holds_water', 'PASS'), ('WALK_pond_pays_again', 'PASS'), ('WALK_no_leftovers', 'PASS'), ('WALK_log_clean', 'PASS')]")
+[bridge split] 18.5 s wall: load 0.3 / ticks 2.7 / reads 1.2 / other 2.1 / outside calls 12.2 s

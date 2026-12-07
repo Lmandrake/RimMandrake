@@ -1,0 +1,4760 @@
+{
+ "chains": [
+  {
+   "name": "pit_cover_fall",
+   "components": [
+    {
+     "name": "heavy_springs_woven_cover",
+     "toggle": "trapTriggerEnabled",
+     "beyond_toggle": false,
+     "verdict": "PASS",
+     "execution": "ran",
+     "detail": "",
+     "evidence": [
+      {
+       "call": "bridge_call jawa/static_call",
+       "result": {
+        "success": true,
+        "method": "System.String ProofPlacement(Verse.Map, Verse.IntVec3)",
+        "result": "ACCEPT depth 4 drop 4",
+        "thingArgs": [],
+        "ticksGame": 2,
+        "operation": {
+         "OperationId": "op_beba7a2bb96a40339566d6d59d0b8b4b",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 4
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 2
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/spawn_batch",
+       "result": {
+        "success": true,
+        "message": "Placed 1 thing(s) of 1 requested across 1 of 1 op(s).",
+        "opsRequested": 1,
+        "spawned": 1,
+        "failed": 0,
+        "thingsRequested": 1,
+        "thingsPlaced": 1,
+        "thingsShort": 0,
+        "stacksOverLimit": 0,
+        "cellsOutOfBounds": 0,
+        "perDef": {
+         "RM_Spikes": 1
+        },
+        "errors": [],
+        "ticksGame": 2,
+        "operation": {
+         "OperationId": "op_01f57e5439984df694323a2067a6317b",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 5
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 2
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/spawn_batch",
+       "result": {
+        "success": true,
+        "message": "Placed 9 thing(s) of 9 requested across 9 of 9 op(s).",
+        "opsRequested": 9,
+        "spawned": 9,
+        "failed": 0,
+        "thingsRequested": 9,
+        "thingsPlaced": 9,
+        "thingsShort": 0,
+        "stacksOverLimit": 0,
+        "cellsOutOfBounds": 0,
+        "perDef": {
+         "RM_PitCover_WovenScrap": 9
+        },
+        "errors": [],
+        "ticksGame": 2,
+        "operation": {
+         "OperationId": "op_f3c7ed13e87a45868021483331a6984b",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 5
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 2
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/list_things",
+       "result": {
+        "success": true,
+        "things": [
+         {
+          "id": "RM_Spikes21169",
+          "def": "RM_Spikes",
+          "label": "Pit spikes",
+          "x": 83,
+          "z": 160,
+          "spawned": true,
+          "rot": 0,
+          "stackCount": 1,
+          "hitPoints": 80,
+          "maxHitPoints": 80
+         }
+        ],
+        "scanned": 14840,
+        "countReturned": 1,
+        "countMatched": 1,
+        "isCompleteList": true,
+        "truncated": 0,
+        "pawnsSkipped": 3,
+        "perDef": {
+         "RM_Spikes": 1
+        },
+        "ticksGame": 2,
+        "message": "1 of 1 matching thing(s) returned, 14840 examined.",
+        "operation": {
+         "OperationId": "op_3f33952c05ab4991bd0c71ff4849514d",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 15
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 2
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/spawn_pawn",
+       "result": {
+        "success": true,
+        "message": "Spawned 1/1 Pirate in faction TribeRoughNeanderthal.",
+        "spawnedCount": 1,
+        "failedCount": 0,
+        "substitutedCount": 0,
+        "pawns": [
+         {
+          "ok": true,
+          "id": "Human21179",
+          "name": "Morg",
+          "kindRequested": "Pirate",
+          "kindActual": "Pirate",
+          "kindSubstituted": false,
+          "faction": "TribeRoughNeanderthal",
+          "hostile": true,
+          "x": 83,
+          "z": 160,
+          "spawned": true,
+          "xenotype": "Baseliner",
+          "xenotypeApplied": true
+         }
+        ],
+        "readBack": {
+         "ok": true,
+         "tool": "jawa/spawn_pawn",
+         "faults": [],
+         "frameOpen": 155008,
+         "frameReply": 155008,
+         "sameFrame": true,
+         "rows": 1,
+         "rowsWrong": 0,
+         "wrong": [],
+         "made": [
+          {
+           "op": "pawn",
+           "id": "Human21179",
+           "x": 83,
+           "z": 160,
+           "got": {
+            "cell": "83,160",
+            "faction": "TribeRoughNeanderthal",
+            "kind": "Pirate",
+            "spawned": "True",
+            "xenotype": "Baseliner"
+           }
+          }
+         ],
+         "leftBlocking": 0,
+         "leftKept": 0,
+         "left": [],
+         "digest": "ba1680a5a1f4a0e9"
+        },
+        "ticksGame": 2,
+        "operation": {
+         "OperationId": "op_73603a0f52714429a3e0ce520fe7b7b6",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 2
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 2
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/pawn_gear",
+       "result": {
+        "success": true,
+        "action": "clear",
+        "displaced": [],
+        "notes": [
+         "equipment destroyed",
+         "apparel destroyed",
+         "inventory destroyed"
+        ],
+        "readBack": {
+         "ok": true,
+         "tool": "jawa/pawn_gear",
+         "faults": [],
+         "frameOpen": 155011,
+         "frameReply": 155011,
+         "sameFrame": true,
+         "rows": 3,
+         "rowsWrong": 0,
+         "wrong": [],
+         "made": [
+          {
+           "op": "clear_equipment",
+           "id": "Human21179",
+           "x": 83,
+           "z": 160,
+           "got": {
+            "remaining": "0"
+           }
+          },
+          {
+           "op": "clear_apparel",
+           "id": "Human21179",
+           "x": 83,
+           "z": 160,
+           "got": {
+            "remaining": "0"
+           }
+          },
+          {
+           "op": "clear_inventory",
+           "id": "Human21179",
+           "x": 83,
+           "z": 160,
+           "got": {
+            "remaining": "0"
+           }
+          }
+         ],
+         "leftBlocking": 0,
+         "leftKept": 0,
+         "left": [],
+         "digest": "1a9b04e4164b037b"
+        },
+        "pawn": {
+         "thingId": "Human21179",
+         "thingIdNumber": 21179,
+         "name": "Nathan 'Morg' Cruzan",
+         "nameShort": "Morg",
+         "title": "digger",
+         "kindDef": "Pirate",
+         "faction": "TribeRoughNeanderthal",
+         "factionName": "Bookoulbah Union",
+         "gender": "Male",
+         "ageBiologicalYears": 25,
+         "ageChronologicalYears": 25,
+         "developmentalStage": "Adult",
+         "xenotype": "Baseliner",
+         "ideo": "Ilwaban Sect",
+         "childhood": "NathanCustomChildhood",
+         "adulthood": "NathanCustomAdulthood",
+         "headType": "Male_NarrowWide",
+         "bodyType": "Hulk",
+         "hair": "Locks",
+         "beard": "SideWhiskers",
+         "position": {
+          "x": 83,
+          "z": 160
+         },
+         "traits": [
+          {
+           "def": "Undergrounder",
+           "degree": 0,
+           "label": "Undergrounder",
+           "forced": false
+          },
+          {
+           "def": "QuickSleeper",
+           "degree": 0,
+           "label": "Quick sleeper",
+           "forced": false
+          }
+         ],
+         "skills": [
+          {
+           "skill": "Shooting",
+           "levelRaw": 0,
+           "levelEffective": 0,
+           "passion": "None",
+           "xpSinceLastLevel": 0.0,
+           "disabled": false
+          },
+          {
+           "skill": "Melee",
+           "levelRaw": 0,
+           "levelEffective": 0,
+           "passion": "None",
+           "xpSinceLastLevel": 0.0,
+           "disabled": false
+          },
+          {
+           "skill": "Construction",
+           "levelRaw": 8,
+           "levelEffective": 8,
+           "passion": "Minor",
+           "xpSinceLastLevel": 0.0,
+           "disabled": false
+          },
+          {
+           "skill": "Mining",
+           "levelRaw": 11,
+           "levelEffective": 11,
+           "passion": "Major",
+           "xpSinceLastLevel": 0.0,
+           "disabled": false
+          },
+          {
+           "skill": "Cooking",
+           "levelRaw": 1,
+           "levelEffective": 1,
+           "passion": "None",
+           "xpSinceLastLevel": 0.0,
+           "disabled": false
+          },
+          {
+           "skill": "Plants",
+           "levelRaw": 4,
+           "levelEffective": 4,
+           "passion": "Minor",
+           "xpSinceLastLevel": 0.0,
+           "disabled": false
+          },
+          {
+           "skill": "Animals",
+           "levelRaw": 2,
+           "levelEffective": 2,
+           "passion": "None",
+           "xpSinceLastLevel": 0.0,
+           "disabled": false
+          },
+          {
+           "skill": "Crafting",
+           "levelRaw": 3,
+           "levelEffective": 3,
+           "passion": "Minor",
+           "xpSinceLastLevel": 0.0,
+           "disabled": false
+          },
+          {
+           "skill": "Artistic",
+           "levelRaw": 2,
+           "levelEffective": 2,
+           "passion": "None",
+           "xpSinceLastLevel": 0.0,
+           "disabled": false
+          },
+          {
+           "skill": "Medicine",
+           "levelRaw": 3,
+           "levelEffective": 3,
+           "passion": "None",
+           "xpSinceLastLevel": 0.0,
+           "disabled": false
+          },
+          {
+           "skill": "Social",
+           "levelRaw": 3,
+           "levelEffective": 3,
+           "passion": "None",
+           "xpSinceLastLevel": 0.0,
+           "disabled": false
+          },
+          {
+           "skill": "Intellectual",
+           "levelRaw": 3,
+           "levelEffective": 3,
+           "passion": "None",
+           "xpSinceLastLevel": 0.0,
+           "disabled": false
+          }
+         ],
+         "apparel": [],
+         "equipment": [],
+         "hediffs": [
+          {
+           "def": "Stab",
+           "part": "Torso",
+           "severity": 2.0
+          }
+         ],
+         "needs": [
+          {
+           "need": "Mood",
+           "level": 0.5,
+           "pct": 0.5
+          },
+          {
+           "need": "Food",
+           "level": 0.8,
+           "pct": 0.8
+          },
+          {
+           "need": "Rest",
+           "level": 0.90776515,
+           "pct": 0.90776515
+          },
+          {
+           "need": "RM_Thirst",
+           "level": 0.8,
+           "pct": 0.8
+          }
+         ]
+        },
+        "ticksGame": 2,
+        "operation": {
+         "OperationId": "op_4c818b118c414552a7c1f1b4cbd7a727",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 5
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 2
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/pawn_get",
+       "result": {
+        "success": true,
+        "count": 1,
+        "pawns": [
+         {
+          "thingId": "Human21179",
+          "thingIdNumber": 21179,
+          "name": "Nathan 'Morg' Cruzan",
+          "nameShort": "Morg",
+          "title": "digger",
+          "kindDef": "Pirate",
+          "faction": "TribeRoughNeanderthal",
+          "factionName": "Bookoulbah Union",
+          "gender": "Male",
+          "ageBiologicalYears": 25,
+          "ageChronologicalYears": 25,
+          "developmentalStage": "Adult",
+          "xenotype": "Baseliner",
+          "ideo": "Ilwaban Sect",
+          "childhood": "NathanCustomChildhood",
+          "adulthood": "NathanCustomAdulthood",
+          "headType": "Male_NarrowWide",
+          "bodyType": "Hulk",
+          "hair": "Locks",
+          "beard": "SideWhiskers",
+          "position": {
+           "x": 83,
+           "z": 160
+          },
+          "traits": [
+           {
+            "def": "Undergrounder",
+            "degree": 0,
+            "label": "Undergrounder",
+            "forced": false
+           },
+           {
+            "def": "QuickSleeper",
+            "degree": 0,
+            "label": "Quick sleeper",
+            "forced": false
+           }
+          ],
+          "skills": [
+           {
+            "skill": "Shooting",
+            "levelRaw": 0,
+            "levelEffective": 0,
+            "passion": "None",
+            "xpSinceLastLevel": 0.0,
+            "disabled": false
+           },
+           {
+            "skill": "Melee",
+            "levelRaw": 0,
+            "levelEffective": 0,
+            "passion": "None",
+            "xpSinceLastLevel": 0.0,
+            "disabled": false
+           },
+           {
+            "skill": "Construction",
+            "levelRaw": 8,
+            "levelEffective": 8,
+            "passion": "Minor",
+            "xpSinceLastLevel": 0.0,
+            "disabled": false
+           },
+           {
+            "skill": "Mining",
+            "levelRaw": 11,
+            "levelEffective": 11,
+            "passion": "Major",
+            "xpSinceLastLevel": 0.0,
+            "disabled": false
+           },
+           {
+            "skill": "Cooking",
+            "levelRaw": 1,
+            "levelEffective": 1,
+            "passion": "None",
+            "xpSinceLastLevel": 0.0,
+            "disabled": false
+           },
+           {
+            "skill": "Plants",
+            "levelRaw": 4,
+            "levelEffective": 4,
+            "passion": "Minor",
+            "xpSinceLastLevel": 0.0,
+            "disabled": false
+           },
+           {
+            "skill": "Animals",
+            "levelRaw": 2,
+            "levelEffective": 2,
+            "passion": "None",
+            "xpSinceLastLevel": 0.0,
+            "disabled": false
+           },
+           {
+            "skill": "Crafting",
+            "levelRaw": 3,
+            "levelEffective": 3,
+            "passion": "Minor",
+            "xpSinceLastLevel": 0.0,
+            "disabled": false
+           },
+           {
+            "skill": "Artistic",
+            "levelRaw": 2,
+            "levelEffective": 2,
+            "passion": "None",
+            "xpSinceLastLevel": 0.0,
+            "disabled": false
+           },
+           {
+            "skill": "Medicine",
+            "levelRaw": 3,
+            "levelEffective": 3,
+            "passion": "None",
+            "xpSinceLastLevel": 0.0,
+            "disabled": false
+           },
+           {
+            "skill": "Social",
+            "levelRaw": 3,
+            "levelEffective": 3,
+            "passion": "None",
+            "xpSinceLastLevel": 0.0,
+            "disabled": false
+           },
+           {
+            "skill": "Intellectual",
+            "levelRaw": 3,
+            "levelEffective": 3,
+            "passion": "None",
+            "xpSinceLastLevel": 0.0,
+            "disabled": false
+           }
+          ],
+          "apparel": [],
+          "equipment": [],
+          "hediffs": [
+           {
+            "def": "Stab",
+            "part": "Torso",
+            "severity": 2.0
+           }
+          ],
+          "needs": [
+           {
+            "need": "Mood",
+            "level": 0.5,
+            "pct": 0.5
+           },
+           {
+            "need": "Food",
+            "level": 0.8,
+            "pct": 0.8
+           },
+           {
+            "need": "Rest",
+            "level": 0.90776515,
+            "pct": 0.90776515
+           },
+           {
+            "need": "RM_Thirst",
+            "level": 0.8,
+            "pct": 0.8
+           }
+          ]
+         }
+        ],
+        "ticksGame": 2,
+        "operation": {
+         "OperationId": "op_77e2931c94c546cb89f6a3145e5a9d27",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 15
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 2
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/pawn_get",
+       "result": {
+        "success": true,
+        "count": 1,
+        "pawns": [
+         {
+          "thingId": "Human21179",
+          "thingIdNumber": 21179,
+          "name": "Nathan 'Morg' Cruzan",
+          "nameShort": "Morg",
+          "title": "digger",
+          "kindDef": "Pirate",
+          "faction": "TribeRoughNeanderthal",
+          "factionName": "Bookoulbah Union",
+          "gender": "Male",
+          "ageBiologicalYears": 25,
+          "ageChronologicalYears": 25,
+          "developmentalStage": "Adult",
+          "xenotype": "Baseliner",
+          "ideo": "Ilwaban Sect",
+          "childhood": "NathanCustomChildhood",
+          "adulthood": "NathanCustomAdulthood",
+          "headType": "Male_NarrowWide",
+          "bodyType": "Hulk",
+          "hair": "Locks",
+          "beard": "SideWhiskers",
+          "position": {
+           "x": 83,
+           "z": 160
+          },
+          "traits": [
+           {
+            "def": "Undergrounder",
+            "degree": 0,
+            "label": "Undergrounder",
+            "forced": false
+           },
+           {
+            "def": "QuickSleeper",
+            "degree": 0,
+            "label": "Quick sleeper",
+            "forced": false
+           }
+          ],
+          "skills": [
+           {
+            "skill": "Shooting",
+            "levelRaw": 0,
+            "levelEffective": 0,
+            "passion": "None",
+            "xpSinceLastLevel": 0.0,
+            "disabled": false
+           },
+           {
+            "skill": "Melee",
+            "levelRaw": 0,
+            "levelEffective": 0,
+            "passion": "None",
+            "xpSinceLastLevel": 0.0,
+            "disabled": false
+           },
+           {
+            "skill": "Construction",
+            "levelRaw": 8,
+            "levelEffective": 8,
+            "passion": "Minor",
+            "xpSinceLastLevel": 0.0,
+            "disabled": false
+           },
+           {
+            "skill": "Mining",
+            "levelRaw": 11,
+            "levelEffective": 11,
+            "passion": "Major",
+            "xpSinceLastLevel": 0.0,
+            "disabled": false
+           },
+           {
+            "skill": "Cooking",
+            "levelRaw": 1,
+            "levelEffective": 1,
+            "passion": "None",
+            "xpSinceLastLevel": 0.0,
+            "disabled": false
+           },
+           {
+            "skill": "Plants",
+            "levelRaw": 4,
+            "levelEffective": 4,
+            "passion": "Minor",
+            "xpSinceLastLevel": 0.0,
+            "disabled": false
+           },
+           {
+            "skill": "Animals",
+            "levelRaw": 2,
+            "levelEffective": 2,
+            "passion": "None",
+            "xpSinceLastLevel": 0.0,
+            "disabled": false
+           },
+           {
+            "skill": "Crafting",
+            "levelRaw": 3,
+            "levelEffective": 3,
+            "passion": "Minor",
+            "xpSinceLastLevel": 0.0,
+            "disabled": false
+           },
+           {
+            "skill": "Artistic",
+            "levelRaw": 2,
+            "levelEffective": 2,
+            "passion": "None",
+            "xpSinceLastLevel": 0.0,
+            "disabled": false
+           },
+           {
+            "skill": "Medicine",
+            "levelRaw": 3,
+            "levelEffective": 3,
+            "passion": "None",
+            "xpSinceLastLevel": 0.0,
+            "disabled": false
+           },
+           {
+            "skill": "Social",
+            "levelRaw": 3,
+            "levelEffective": 3,
+            "passion": "None",
+            "xpSinceLastLevel": 0.0,
+            "disabled": false
+           },
+           {
+            "skill": "Intellectual",
+            "levelRaw": 3,
+            "levelEffective": 3,
+            "passion": "None",
+            "xpSinceLastLevel": 0.0,
+            "disabled": false
+           }
+          ],
+          "apparel": [],
+          "equipment": [],
+          "hediffs": [
+           {
+            "def": "Stab",
+            "part": "Torso",
+            "severity": 2.0
+           }
+          ],
+          "needs": [
+           {
+            "need": "Mood",
+            "level": 0.5,
+            "pct": 0.5
+           },
+           {
+            "need": "Food",
+            "level": 0.8,
+            "pct": 0.8
+           },
+           {
+            "need": "Rest",
+            "level": 0.90776515,
+            "pct": 0.90776515
+           },
+           {
+            "need": "RM_Thirst",
+            "level": 0.8,
+            "pct": 0.8
+           }
+          ]
+         }
+        ],
+        "ticksGame": 2,
+        "operation": {
+         "OperationId": "op_47b7c5fea09e4ab8baeb96d4545f21b7",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 15
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 2
+        }
+       }
+      },
+      {
+       "call": "wait_ticks(500) [watched] -> 500 tick(s)",
+       "result": {
+        "success": true,
+        "advanced": 500,
+        "requested": 500
+       }
+      },
+      {
+       "call": "bridge_call jawa/list_things",
+       "result": {
+        "success": true,
+        "things": [],
+        "scanned": 14843,
+        "countReturned": 0,
+        "countMatched": 0,
+        "isCompleteList": true,
+        "truncated": 0,
+        "pawnsSkipped": 4,
+        "perDef": {},
+        "ticksGame": 502,
+        "message": "NOTHING MATCHED. 14843 thing(s) were examined, so this is a filter result, not an empty map \u2014 check the defName spelling, the rect and the group before concluding the thing is absent.",
+        "operation": {
+         "OperationId": "op_4c5b46177b9d4bffa68ee0dc6fa4303e",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 15
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 502
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/flowworks_pit_report",
+       "result": {
+        "success": true,
+        "cell": {
+         "x": 83,
+         "z": 159
+        },
+        "mapId": 0,
+        "depthRaw": 4,
+        "waterDl": 0,
+        "isSuperdeep": true,
+        "pitWidth": 3,
+        "hasLadder": false,
+        "room": {
+         "id": 5185,
+         "role": "None",
+         "isPrisonCell": false,
+         "cellCount": 60768,
+         "touchesMapEdge": true
+        },
+        "pawns": [],
+        "legacyHolders": [],
+        "descentCount": 1,
+        "recentDescents": [
+         "Human21179@83,160 t=3 fall=4.8"
+        ],
+        "settings": {
+         "superdeepCaptureEnabled": true,
+         "ladderRequiredToExitEnabled": true,
+         "superdeepCapturesOwnFaction": false,
+         "pitWidthBodySizeMultiplier": 1.0
+        },
+        "ticksGame": 502,
+        "operation": {
+         "OperationId": "op_5bbb106190c7417093fb1fadb0bc1977",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 3
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 502
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/flowworks_pit_report",
+       "result": {
+        "success": true,
+        "cell": {
+         "x": 83,
+         "z": 160
+        },
+        "mapId": 0,
+        "depthRaw": 4,
+        "waterDl": 0,
+        "isSuperdeep": true,
+        "pitWidth": 3,
+        "hasLadder": false,
+        "room": {
+         "id": 5185,
+         "role": "None",
+         "isPrisonCell": false,
+         "cellCount": 60768,
+         "touchesMapEdge": true
+        },
+        "pawns": [],
+        "legacyHolders": [],
+        "descentCount": 1,
+        "recentDescents": [
+         "Human21179@83,160 t=3 fall=4.8"
+        ],
+        "settings": {
+         "superdeepCaptureEnabled": true,
+         "ladderRequiredToExitEnabled": true,
+         "superdeepCapturesOwnFaction": false,
+         "pitWidthBodySizeMultiplier": 1.0
+        },
+        "ticksGame": 502,
+        "operation": {
+         "OperationId": "op_bf25ad780b7e48939720154d8d412772",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 3
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 502
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/flowworks_pit_report",
+       "result": {
+        "success": true,
+        "cell": {
+         "x": 83,
+         "z": 161
+        },
+        "mapId": 0,
+        "depthRaw": 4,
+        "waterDl": 0,
+        "isSuperdeep": true,
+        "pitWidth": 3,
+        "hasLadder": false,
+        "room": {
+         "id": 5185,
+         "role": "None",
+         "isPrisonCell": false,
+         "cellCount": 60768,
+         "touchesMapEdge": true
+        },
+        "pawns": [],
+        "legacyHolders": [],
+        "descentCount": 1,
+        "recentDescents": [
+         "Human21179@83,160 t=3 fall=4.8"
+        ],
+        "settings": {
+         "superdeepCaptureEnabled": true,
+         "ladderRequiredToExitEnabled": true,
+         "superdeepCapturesOwnFaction": false,
+         "pitWidthBodySizeMultiplier": 1.0
+        },
+        "ticksGame": 502,
+        "operation": {
+         "OperationId": "op_2cf84a76530341c285f1520581f2372d",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 4
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 502
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/flowworks_pit_report",
+       "result": {
+        "success": true,
+        "cell": {
+         "x": 84,
+         "z": 159
+        },
+        "mapId": 0,
+        "depthRaw": 4,
+        "waterDl": 0,
+        "isSuperdeep": true,
+        "pitWidth": 3,
+        "hasLadder": false,
+        "room": {
+         "id": 5185,
+         "role": "None",
+         "isPrisonCell": false,
+         "cellCount": 60768,
+         "touchesMapEdge": true
+        },
+        "pawns": [
+         {
+          "id": "Human21179",
+          "def": "Human",
+          "spawned": true,
+          "dead": false,
+          "downed": false,
+          "faction": "Bookoulbah Union",
+          "bodySize": 1.0,
+          "requiredWidth": 1,
+          "captured": true,
+          "jumper": false,
+          "held": true,
+          "lipCells": 16,
+          "lipReachable": 0,
+          "canReachMapEdge": false
+         }
+        ],
+        "legacyHolders": [],
+        "descentCount": 1,
+        "recentDescents": [
+         "Human21179@83,160 t=3 fall=4.8"
+        ],
+        "settings": {
+         "superdeepCaptureEnabled": true,
+         "ladderRequiredToExitEnabled": true,
+         "superdeepCapturesOwnFaction": false,
+         "pitWidthBodySizeMultiplier": 1.0
+        },
+        "ticksGame": 502,
+        "operation": {
+         "OperationId": "op_c87cc043e4a34314a8e97fb2dbdc2048",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 13
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 502
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/pawn_get",
+       "result": {
+        "success": true,
+        "count": 1,
+        "pawns": [
+         {
+          "thingId": "Human21179",
+          "thingIdNumber": 21179,
+          "name": "Nathan 'Morg' Cruzan",
+          "nameShort": "Morg",
+          "title": "digger",
+          "kindDef": "Pirate",
+          "faction": "TribeRoughNeanderthal",
+          "factionName": "Bookoulbah Union",
+          "gender": "Male",
+          "ageBiologicalYears": 25,
+          "ageChronologicalYears": 25,
+          "developmentalStage": "Adult",
+          "xenotype": "Baseliner",
+          "ideo": "Ilwaban Sect",
+          "childhood": "NathanCustomChildhood",
+          "adulthood": "NathanCustomAdulthood",
+          "headType": "Male_NarrowWide",
+          "bodyType": "Hulk",
+          "hair": "Locks",
+          "beard": "SideWhiskers",
+          "position": {
+           "x": 84,
+           "z": 159
+          },
+          "traits": [
+           {
+            "def": "Undergrounder",
+            "degree": 0,
+            "label": "Undergrounder",
+            "forced": false
+           },
+           {
+            "def": "QuickSleeper",
+            "degree": 0,
+            "label": "Quick sleeper",
+            "forced": false
+           }
+          ],
+          "skills": [
+           {
+            "skill": "Shooting",
+            "levelRaw": 0,
+            "levelEffective": 0,
+            "passion": "None",
+            "xpSinceLastLevel": 0.0,
+            "disabled": false
+           },
+           {
+            "skill": "Melee",
+            "levelRaw": 0,
+            "levelEffective": 0,
+            "passion": "None",
+            "xpSinceLastLevel": 0.0,
+            "disabled": false
+           },
+           {
+            "skill": "Construction",
+            "levelRaw": 8,
+            "levelEffective": 8,
+            "passion": "Minor",
+            "xpSinceLastLevel": 0.0,
+            "disabled": false
+           },
+           {
+            "skill": "Mining",
+            "levelRaw": 11,
+            "levelEffective": 11,
+            "passion": "Major",
+            "xpSinceLastLevel": -0.4,
+            "disabled": false
+           },
+           {
+            "skill": "Cooking",
+            "levelRaw": 1,
+            "levelEffective": 1,
+            "passion": "None",
+            "xpSinceLastLevel": 0.0,
+            "disabled": false
+           },
+           {
+            "skill": "Plants",
+            "levelRaw": 4,
+            "levelEffective": 4,
+            "passion": "Minor",
+            "xpSinceLastLevel": 0.0,
+            "disabled": false
+           },
+           {
+            "skill": "Animals",
+            "levelRaw": 2,
+            "levelEffective": 2,
+            "passion": "None",
+            "xpSinceLastLevel": 0.0,
+            "disabled": false
+           },
+           {
+            "skill": "Crafting",
+            "levelRaw": 3,
+            "levelEffective": 3,
+            "passion": "Minor",
+            "xpSinceLastLevel": 0.0,
+            "disabled": false
+           },
+           {
+            "skill": "Artistic",
+            "levelRaw": 2,
+            "levelEffective": 2,
+            "passion": "None",
+            "xpSinceLastLevel": 0.0,
+            "disabled": false
+           },
+           {
+            "skill": "Medicine",
+            "levelRaw": 3,
+            "levelEffective": 3,
+            "passion": "None",
+            "xpSinceLastLevel": 0.0,
+            "disabled": false
+           },
+           {
+            "skill": "Social",
+            "levelRaw": 3,
+            "levelEffective": 3,
+            "passion": "None",
+            "xpSinceLastLevel": 0.0,
+            "disabled": false
+           },
+           {
+            "skill": "Intellectual",
+            "levelRaw": 3,
+            "levelEffective": 3,
+            "passion": "None",
+            "xpSinceLastLevel": 0.0,
+            "disabled": false
+           }
+          ],
+          "apparel": [],
+          "equipment": [],
+          "hediffs": [
+           {
+            "def": "Stab",
+            "part": "Torso",
+            "severity": 2.0
+           },
+           {
+            "def": "Bruise",
+            "part": "Head",
+            "severity": 4.7999983
+           },
+           {
+            "def": "Crack",
+            "part": "Spine",
+            "severity": 5.3333335
+           },
+           {
+            "def": "Stab",
+            "part": "Torso",
+            "severity": 10.0
+           },
+           {
+            "def": "Crack",
+            "part": "Tibia",
+            "severity": 5.3333335
+           },
+           {
+            "def": "Stab",
+            "part": "Leg",
+            "severity": 10.0
+           },
+           {
+            "def": "Stab",
+            "part": "Stomach",
+            "severity": 5.3333335
+           },
+           {
+            "def": "Stab",
+            "part": "Torso",
+            "severity": 10.0
+           },
+           {
+            "def": "BloodLoss",
+            "severity": 0.01696
+           }
+          ],
+          "needs": [
+           {
+            "need": "Mood",
+            "level": 0.48560002,
+            "pct": 0.48560002
+           },
+           {
+            "need": "Food",
+            "level": 0.788,
+            "pct": 0.788
+           },
+           {
+            "need": "Rest",
+            "level": 0.90064013,
+            "pct": 0.90064013
+           },
+           {
+            "need": "RM_Thirst",
+            "level": 0.7940001,
+            "pct": 0.7940001
+           }
+          ]
+         }
+        ],
+        "ticksGame": 502,
+        "operation": {
+         "OperationId": "op_3ce6a678b2ea4adfb5ecef19433e4ceb",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 15
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 502
+        }
+       }
+      }
+     ],
+     "screenshots": [],
+     "sequences": [],
+     "checkpoints": [],
+     "shows": [],
+     "surprises": null,
+     "freshness": "fresh",
+     "validity": null,
+     "suspected_cause": null,
+     "cause_confidence": null,
+     "lead": null
+    },
+    {
+     "name": "light_does_not_spring_reinforced",
+     "toggle": "trapTriggerEnabled",
+     "beyond_toggle": false,
+     "verdict": "PASS",
+     "execution": "ran",
+     "detail": "",
+     "evidence": [
+      {
+       "call": "bridge_call jawa/spawn_batch",
+       "result": {
+        "success": true,
+        "message": "Placed 9 thing(s) of 9 requested across 9 of 9 op(s).",
+        "opsRequested": 9,
+        "spawned": 9,
+        "failed": 0,
+        "thingsRequested": 9,
+        "thingsPlaced": 9,
+        "thingsShort": 0,
+        "stacksOverLimit": 0,
+        "cellsOutOfBounds": 0,
+        "perDef": {
+         "RM_PitCover_ReinforcedFrame": 9
+        },
+        "errors": [],
+        "ticksGame": 502,
+        "operation": {
+         "OperationId": "op_042ff31b0e394d288f18edcfcac89fb0",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 4
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 502
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/spawn_pawn",
+       "result": {
+        "success": true,
+        "message": "Spawned 1/1 Pirate in faction TribeRoughNeanderthal.",
+        "spawnedCount": 1,
+        "failedCount": 0,
+        "substitutedCount": 0,
+        "pawns": [
+         {
+          "ok": true,
+          "id": "Human21205",
+          "name": "Bargo",
+          "kindRequested": "Pirate",
+          "kindActual": "Pirate",
+          "kindSubstituted": false,
+          "faction": "TribeRoughNeanderthal",
+          "hostile": true,
+          "x": 93,
+          "z": 160,
+          "spawned": true,
+          "xenotype": "Baseliner",
+          "xenotypeApplied": true
+         }
+        ],
+        "readBack": {
+         "ok": true,
+         "tool": "jawa/spawn_pawn",
+         "faults": [],
+         "frameOpen": 155146,
+         "frameReply": 155146,
+         "sameFrame": true,
+         "rows": 1,
+         "rowsWrong": 0,
+         "wrong": [],
+         "made": [
+          {
+           "op": "pawn",
+           "id": "Human21205",
+           "x": 93,
+           "z": 160,
+           "got": {
+            "cell": "93,160",
+            "faction": "TribeRoughNeanderthal",
+            "kind": "Pirate",
+            "spawned": "True",
+            "xenotype": "Baseliner"
+           }
+          }
+         ],
+         "leftBlocking": 0,
+         "leftKept": 0,
+         "left": [],
+         "digest": "edd8e108e4b2df89"
+        },
+        "ticksGame": 502,
+        "operation": {
+         "OperationId": "op_d6a7ad0e8ce6484694849e92ed4de9ad",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 6
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 502
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/pen_pin",
+       "result": {
+        "success": true,
+        "selected": 1,
+        "pinned": 1,
+        "returnedHome": 0,
+        "homeRefused": [],
+        "skipped": [],
+        "pawns": [
+         {
+          "pawn": "Human21205",
+          "x": 93,
+          "z": 160,
+          "rotation": "North",
+          "job": "Wait"
+         }
+        ],
+        "ticksGame": 502,
+        "operation": {
+         "OperationId": "op_26245dae5ad04c089330ee5fc1347d24",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 8
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 502
+        }
+       }
+      },
+      {
+       "call": "wait_ticks(500) [watched] -> 500 tick(s)",
+       "result": {
+        "success": true,
+        "advanced": 500,
+        "requested": 500
+       }
+      },
+      {
+       "call": "bridge_call jawa/list_things",
+       "result": {
+        "success": true,
+        "things": [
+         {
+          "id": "RM_PitCover_ReinforcedFrame21196",
+          "def": "RM_PitCover_ReinforcedFrame",
+          "label": "Concealed pit (reinforced)",
+          "x": 92,
+          "z": 159,
+          "spawned": true,
+          "rot": 0,
+          "stackCount": 1,
+          "hitPoints": 160,
+          "maxHitPoints": 160
+         },
+         {
+          "id": "RM_PitCover_ReinforcedFrame21197",
+          "def": "RM_PitCover_ReinforcedFrame",
+          "label": "Concealed pit (reinforced)",
+          "x": 92,
+          "z": 160,
+          "spawned": true,
+          "rot": 0,
+          "stackCount": 1,
+          "hitPoints": 160,
+          "maxHitPoints": 160
+         },
+         {
+          "id": "RM_PitCover_ReinforcedFrame21198",
+          "def": "RM_PitCover_ReinforcedFrame",
+          "label": "Concealed pit (reinforced)",
+          "x": 92,
+          "z": 161,
+          "spawned": true,
+          "rot": 0,
+          "stackCount": 1,
+          "hitPoints": 160,
+          "maxHitPoints": 160
+         },
+         {
+          "id": "RM_PitCover_ReinforcedFrame21199",
+          "def": "RM_PitCover_ReinforcedFrame",
+          "label": "Concealed pit (reinforced)",
+          "x": 93,
+          "z": 159,
+          "spawned": true,
+          "rot": 0,
+          "stackCount": 1,
+          "hitPoints": 160,
+          "maxHitPoints": 160
+         },
+         {
+          "id": "RM_PitCover_ReinforcedFrame21200",
+          "def": "RM_PitCover_ReinforcedFrame",
+          "label": "Concealed pit (reinforced)",
+          "x": 93,
+          "z": 160,
+          "spawned": true,
+          "rot": 0,
+          "stackCount": 1,
+          "hitPoints": 160,
+          "maxHitPoints": 160
+         },
+         {
+          "id": "RM_PitCover_ReinforcedFrame21201",
+          "def": "RM_PitCover_ReinforcedFrame",
+          "label": "Concealed pit (reinforced)",
+          "x": 93,
+          "z": 161,
+          "spawned": true,
+          "rot": 0,
+          "stackCount": 1,
+          "hitPoints": 160,
+          "maxHitPoints": 160
+         },
+         {
+          "id": "RM_PitCover_ReinforcedFrame21202",
+          "def": "RM_PitCover_ReinforcedFrame",
+          "label": "Concealed pit (reinforced)",
+          "x": 94,
+          "z": 159,
+          "spawned": true,
+          "rot": 0,
+          "stackCount": 1,
+          "hitPoints": 160,
+          "maxHitPoints": 160
+         },
+         {
+          "id": "RM_PitCover_ReinforcedFrame21203",
+          "def": "RM_PitCover_ReinforcedFrame",
+          "label": "Concealed pit (reinforced)",
+          "x": 94,
+          "z": 160,
+          "spawned": true,
+          "rot": 0,
+          "stackCount": 1,
+          "hitPoints": 160,
+          "maxHitPoints": 160
+         },
+         {
+          "id": "RM_PitCover_ReinforcedFrame21204",
+          "def": "RM_PitCover_ReinforcedFrame",
+          "label": "Concealed pit (reinforced)",
+          "x": 94,
+          "z": 161,
+          "spawned": true,
+          "rot": 0,
+          "stackCount": 1,
+          "hitPoints": 160,
+          "maxHitPoints": 160
+         }
+        ],
+        "scanned": 14853,
+        "countReturned": 9,
+        "countMatched": 9,
+        "isCompleteList": true,
+        "truncated": 0,
+        "pawnsSkipped": 5,
+        "perDef": {
+         "RM_PitCover_ReinforcedFrame": 9
+        },
+        "ticksGame": 1002,
+        "message": "9 of 9 matching thing(s) returned, 14853 examined.",
+        "operation": {
+         "OperationId": "op_1d34339967f747bfaada9f4bc7dadb1d",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 15
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 1002
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/flowworks_pit_report",
+       "result": {
+        "success": true,
+        "cell": {
+         "x": 92,
+         "z": 159
+        },
+        "mapId": 0,
+        "depthRaw": 4,
+        "waterDl": 0,
+        "isSuperdeep": true,
+        "pitWidth": 3,
+        "hasLadder": false,
+        "room": {
+         "id": 5185,
+         "role": "None",
+         "isPrisonCell": false,
+         "cellCount": 60768,
+         "touchesMapEdge": true
+        },
+        "pawns": [],
+        "legacyHolders": [],
+        "descentCount": 1,
+        "recentDescents": [
+         "Human21179@83,160 t=3 fall=4.8"
+        ],
+        "settings": {
+         "superdeepCaptureEnabled": true,
+         "ladderRequiredToExitEnabled": true,
+         "superdeepCapturesOwnFaction": false,
+         "pitWidthBodySizeMultiplier": 1.0
+        },
+        "ticksGame": 1002,
+        "operation": {
+         "OperationId": "op_c7489080a53145fda42083ee5d0074a0",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 5
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 1002
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/flowworks_pit_report",
+       "result": {
+        "success": true,
+        "cell": {
+         "x": 92,
+         "z": 160
+        },
+        "mapId": 0,
+        "depthRaw": 4,
+        "waterDl": 0,
+        "isSuperdeep": true,
+        "pitWidth": 3,
+        "hasLadder": false,
+        "room": {
+         "id": 5185,
+         "role": "None",
+         "isPrisonCell": false,
+         "cellCount": 60768,
+         "touchesMapEdge": true
+        },
+        "pawns": [],
+        "legacyHolders": [],
+        "descentCount": 1,
+        "recentDescents": [
+         "Human21179@83,160 t=3 fall=4.8"
+        ],
+        "settings": {
+         "superdeepCaptureEnabled": true,
+         "ladderRequiredToExitEnabled": true,
+         "superdeepCapturesOwnFaction": false,
+         "pitWidthBodySizeMultiplier": 1.0
+        },
+        "ticksGame": 1002,
+        "operation": {
+         "OperationId": "op_6d103f0850634f54a8ee51ef280b185a",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 5
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 1002
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/flowworks_pit_report",
+       "result": {
+        "success": true,
+        "cell": {
+         "x": 92,
+         "z": 161
+        },
+        "mapId": 0,
+        "depthRaw": 4,
+        "waterDl": 0,
+        "isSuperdeep": true,
+        "pitWidth": 3,
+        "hasLadder": false,
+        "room": {
+         "id": 5185,
+         "role": "None",
+         "isPrisonCell": false,
+         "cellCount": 60768,
+         "touchesMapEdge": true
+        },
+        "pawns": [],
+        "legacyHolders": [],
+        "descentCount": 1,
+        "recentDescents": [
+         "Human21179@83,160 t=3 fall=4.8"
+        ],
+        "settings": {
+         "superdeepCaptureEnabled": true,
+         "ladderRequiredToExitEnabled": true,
+         "superdeepCapturesOwnFaction": false,
+         "pitWidthBodySizeMultiplier": 1.0
+        },
+        "ticksGame": 1002,
+        "operation": {
+         "OperationId": "op_1d9fc2c957f34ade801d591276f16ff5",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 2
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 1002
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/flowworks_pit_report",
+       "result": {
+        "success": true,
+        "cell": {
+         "x": 93,
+         "z": 159
+        },
+        "mapId": 0,
+        "depthRaw": 4,
+        "waterDl": 0,
+        "isSuperdeep": true,
+        "pitWidth": 3,
+        "hasLadder": false,
+        "room": {
+         "id": 5185,
+         "role": "None",
+         "isPrisonCell": false,
+         "cellCount": 60768,
+         "touchesMapEdge": true
+        },
+        "pawns": [],
+        "legacyHolders": [],
+        "descentCount": 1,
+        "recentDescents": [
+         "Human21179@83,160 t=3 fall=4.8"
+        ],
+        "settings": {
+         "superdeepCaptureEnabled": true,
+         "ladderRequiredToExitEnabled": true,
+         "superdeepCapturesOwnFaction": false,
+         "pitWidthBodySizeMultiplier": 1.0
+        },
+        "ticksGame": 1002,
+        "operation": {
+         "OperationId": "op_86ab634409d043c4803be07a32080221",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 0
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 1002
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/flowworks_pit_report",
+       "result": {
+        "success": true,
+        "cell": {
+         "x": 93,
+         "z": 160
+        },
+        "mapId": 0,
+        "depthRaw": 4,
+        "waterDl": 0,
+        "isSuperdeep": true,
+        "pitWidth": 3,
+        "hasLadder": false,
+        "room": {
+         "id": 5185,
+         "role": "None",
+         "isPrisonCell": false,
+         "cellCount": 60768,
+         "touchesMapEdge": true
+        },
+        "pawns": [
+         {
+          "id": "Human21205",
+          "def": "Human",
+          "spawned": true,
+          "dead": false,
+          "downed": false,
+          "faction": "Bookoulbah Union",
+          "bodySize": 1.0,
+          "requiredWidth": 1,
+          "captured": true,
+          "jumper": false,
+          "held": false,
+          "lipCells": 16,
+          "lipReachable": 16,
+          "canReachMapEdge": true
+         }
+        ],
+        "legacyHolders": [],
+        "descentCount": 1,
+        "recentDescents": [
+         "Human21179@83,160 t=3 fall=4.8"
+        ],
+        "settings": {
+         "superdeepCaptureEnabled": true,
+         "ladderRequiredToExitEnabled": true,
+         "superdeepCapturesOwnFaction": false,
+         "pitWidthBodySizeMultiplier": 1.0
+        },
+        "ticksGame": 1002,
+        "operation": {
+         "OperationId": "op_7743c7db0dc740e08c88afe6caa8d774",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 6
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 1002
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/list_pawns",
+       "result": {
+        "success": true,
+        "message": "5 pawn(s).",
+        "pawns": [
+         {
+          "id": "Human475",
+          "name": "Rowan",
+          "kind": "Colonist",
+          "kindDef": "Colonist",
+          "def": "Human",
+          "hasGenes": true,
+          "xenotype": "Baseliner",
+          "xenotypeLabel": "baseliner",
+          "uniqueXenotype": false,
+          "faction": "PlayerColony",
+          "factionName": "New Arrivals",
+          "isPlayer": true,
+          "hostile": false,
+          "factionHostile": false,
+          "x": 129,
+          "z": 115,
+          "spawned": true,
+          "dead": false,
+          "downed": false,
+          "stunned": false,
+          "stunTicksLeft": 0,
+          "fleshType": "Normal",
+          "isMechanoid": false,
+          "isFlesh": true,
+          "intelligence": "Humanlike",
+          "bodySize": 1.0
+         },
+         {
+          "id": "Human478",
+          "name": "Ellison",
+          "kind": "Colonist",
+          "kindDef": "Colonist",
+          "def": "Human",
+          "hasGenes": true,
+          "xenotype": "Baseliner",
+          "xenotypeLabel": "baseliner",
+          "uniqueXenotype": false,
+          "faction": "PlayerColony",
+          "factionName": "New Arrivals",
+          "isPlayer": true,
+          "hostile": false,
+          "factionHostile": false,
+          "x": 131,
+          "z": 119,
+          "spawned": true,
+          "dead": false,
+          "downed": false,
+          "stunned": false,
+          "stunTicksLeft": 0,
+          "fleshType": "Normal",
+          "isMechanoid": false,
+          "isFlesh": true,
+          "intelligence": "Humanlike",
+          "bodySize": 1.0
+         },
+         {
+          "id": "Human483",
+          "name": "Shiki",
+          "kind": "Colonist",
+          "kindDef": "Colonist",
+          "def": "Human",
+          "hasGenes": true,
+          "xenotype": "Baseliner",
+          "xenotypeLabel": "baseliner",
+          "uniqueXenotype": false,
+          "faction": "PlayerColony",
+          "factionName": "New Arrivals",
+          "isPlayer": true,
+          "hostile": false,
+          "factionHostile": false,
+          "x": 130,
+          "z": 113,
+          "spawned": true,
+          "dead": false,
+          "downed": false,
+          "stunned": false,
+          "stunTicksLeft": 0,
+          "fleshType": "Normal",
+          "isMechanoid": false,
+          "isFlesh": true,
+          "intelligence": "Humanlike",
+          "bodySize": 1.0
+         },
+         {
+          "id": "Human21179",
+          "name": "Morg",
+          "kind": "Pirate",
+          "kindDef": "Pirate",
+          "def": "Human",
+          "hasGenes": true,
+          "xenotype": "Baseliner",
+          "xenotypeLabel": "baseliner",
+          "uniqueXenotype": false,
+          "faction": "TribeRoughNeanderthal",
+          "factionName": "Bookoulbah Union",
+          "isPlayer": false,
+          "hostile": true,
+          "factionHostile": true,
+          "x": 84,
+          "z": 159,
+          "spawned": true,
+          "dead": false,
+          "downed": false,
+          "stunned": false,
+          "stunTicksLeft": 0,
+          "fleshType": "Normal",
+          "isMechanoid": false,
+          "isFlesh": true,
+          "intelligence": "Humanlike",
+          "bodySize": 1.0
+         },
+         {
+          "id": "Human21205",
+          "name": "Bargo",
+          "kind": "Pirate",
+          "kindDef": "Pirate",
+          "def": "Human",
+          "hasGenes": true,
+          "xenotype": "Baseliner",
+          "xenotypeLabel": "baseliner",
+          "uniqueXenotype": false,
+          "faction": "TribeRoughNeanderthal",
+          "factionName": "Bookoulbah Union",
+          "isPlayer": false,
+          "hostile": true,
+          "factionHostile": true,
+          "x": 93,
+          "z": 160,
+          "spawned": true,
+          "dead": false,
+          "downed": false,
+          "stunned": false,
+          "stunTicksLeft": 0,
+          "fleshType": "Normal",
+          "isMechanoid": false,
+          "isFlesh": true,
+          "intelligence": "Humanlike",
+          "bodySize": 1.0
+         }
+        ],
+        "returned": 5,
+        "truncated": 0,
+        "totalOnMap": 5,
+        "ticksGame": 1002,
+        "operation": {
+         "OperationId": "op_25c2b9c81f8c4070b6313a6ae30a098d",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 14
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 1002
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/pawn_force_incapacitate",
+       "result": {
+        "success": true,
+        "action": "vanish",
+        "downedBefore": false,
+        "deadBefore": false,
+        "destroyedAfter": true,
+        "ticksGame": 1002,
+        "operation": {
+         "OperationId": "op_1a4f7fba1a264a4fa26d266491277e3b",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 5
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 1002
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/spawn_pawn",
+       "result": {
+        "success": true,
+        "message": "Spawned 1/1 Colonist in faction PlayerColony.",
+        "spawnedCount": 1,
+        "failedCount": 0,
+        "substitutedCount": 0,
+        "pawns": [
+         {
+          "ok": true,
+          "id": "Human21212",
+          "name": "McCann",
+          "kindRequested": "Colonist",
+          "kindActual": "Colonist",
+          "kindSubstituted": false,
+          "faction": "PlayerColony",
+          "hostile": false,
+          "x": 92,
+          "z": 160,
+          "spawned": true,
+          "xenotype": "Baseliner",
+          "xenotypeApplied": true
+         }
+        ],
+        "readBack": {
+         "ok": true,
+         "tool": "jawa/spawn_pawn",
+         "faults": [],
+         "frameOpen": 155229,
+         "frameReply": 155229,
+         "sameFrame": true,
+         "rows": 1,
+         "rowsWrong": 0,
+         "wrong": [],
+         "made": [
+          {
+           "op": "pawn",
+           "id": "Human21212",
+           "x": 92,
+           "z": 160,
+           "got": {
+            "cell": "92,160",
+            "faction": "PlayerColony",
+            "kind": "Colonist",
+            "spawned": "True",
+            "xenotype": "Baseliner"
+           }
+          }
+         ],
+         "leftBlocking": 0,
+         "leftKept": 0,
+         "left": [],
+         "digest": "3d7a5b21d31c6d33"
+        },
+        "ticksGame": 1002,
+        "operation": {
+         "OperationId": "op_57a43d1ccdde47b4a3ec6fd844206a8e",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 5
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 1002
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/set_draft",
+       "result": {
+        "success": true,
+        "drafted": true,
+        "fireAtWill": true,
+        "wasDrafted": false,
+        "changed": true,
+        "operation": {
+         "OperationId": "op_1b8cbca5e24645d5b7e6f1a38aa2e476",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 5
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 1002
+        }
+       }
+      },
+      {
+       "call": "wait_ticks(500) [watched] -> 500 tick(s)",
+       "result": {
+        "success": true,
+        "advanced": 500,
+        "requested": 500
+       }
+      },
+      {
+       "call": "bridge_call jawa/list_things",
+       "result": {
+        "success": true,
+        "things": [
+         {
+          "id": "RM_PitCover_ReinforcedFrame21196",
+          "def": "RM_PitCover_ReinforcedFrame",
+          "label": "Concealed pit (reinforced)",
+          "x": 92,
+          "z": 159,
+          "spawned": true,
+          "rot": 0,
+          "stackCount": 1,
+          "hitPoints": 160,
+          "maxHitPoints": 160
+         },
+         {
+          "id": "RM_PitCover_ReinforcedFrame21197",
+          "def": "RM_PitCover_ReinforcedFrame",
+          "label": "Concealed pit (reinforced)",
+          "x": 92,
+          "z": 160,
+          "spawned": true,
+          "rot": 0,
+          "stackCount": 1,
+          "hitPoints": 160,
+          "maxHitPoints": 160
+         },
+         {
+          "id": "RM_PitCover_ReinforcedFrame21198",
+          "def": "RM_PitCover_ReinforcedFrame",
+          "label": "Concealed pit (reinforced)",
+          "x": 92,
+          "z": 161,
+          "spawned": true,
+          "rot": 0,
+          "stackCount": 1,
+          "hitPoints": 160,
+          "maxHitPoints": 160
+         },
+         {
+          "id": "RM_PitCover_ReinforcedFrame21199",
+          "def": "RM_PitCover_ReinforcedFrame",
+          "label": "Concealed pit (reinforced)",
+          "x": 93,
+          "z": 159,
+          "spawned": true,
+          "rot": 0,
+          "stackCount": 1,
+          "hitPoints": 160,
+          "maxHitPoints": 160
+         },
+         {
+          "id": "RM_PitCover_ReinforcedFrame21200",
+          "def": "RM_PitCover_ReinforcedFrame",
+          "label": "Concealed pit (reinforced)",
+          "x": 93,
+          "z": 160,
+          "spawned": true,
+          "rot": 0,
+          "stackCount": 1,
+          "hitPoints": 160,
+          "maxHitPoints": 160
+         },
+         {
+          "id": "RM_PitCover_ReinforcedFrame21201",
+          "def": "RM_PitCover_ReinforcedFrame",
+          "label": "Concealed pit (reinforced)",
+          "x": 93,
+          "z": 161,
+          "spawned": true,
+          "rot": 0,
+          "stackCount": 1,
+          "hitPoints": 160,
+          "maxHitPoints": 160
+         },
+         {
+          "id": "RM_PitCover_ReinforcedFrame21202",
+          "def": "RM_PitCover_ReinforcedFrame",
+          "label": "Concealed pit (reinforced)",
+          "x": 94,
+          "z": 159,
+          "spawned": true,
+          "rot": 0,
+          "stackCount": 1,
+          "hitPoints": 160,
+          "maxHitPoints": 160
+         },
+         {
+          "id": "RM_PitCover_ReinforcedFrame21203",
+          "def": "RM_PitCover_ReinforcedFrame",
+          "label": "Concealed pit (reinforced)",
+          "x": 94,
+          "z": 160,
+          "spawned": true,
+          "rot": 0,
+          "stackCount": 1,
+          "hitPoints": 160,
+          "maxHitPoints": 160
+         },
+         {
+          "id": "RM_PitCover_ReinforcedFrame21204",
+          "def": "RM_PitCover_ReinforcedFrame",
+          "label": "Concealed pit (reinforced)",
+          "x": 94,
+          "z": 161,
+          "spawned": true,
+          "rot": 0,
+          "stackCount": 1,
+          "hitPoints": 160,
+          "maxHitPoints": 160
+         }
+        ],
+        "scanned": 14855,
+        "countReturned": 9,
+        "countMatched": 9,
+        "isCompleteList": true,
+        "truncated": 0,
+        "pawnsSkipped": 5,
+        "perDef": {
+         "RM_PitCover_ReinforcedFrame": 9
+        },
+        "ticksGame": 1502,
+        "message": "9 of 9 matching thing(s) returned, 14855 examined.",
+        "operation": {
+         "OperationId": "op_60789267fbf34ce88a4dfeee6666791f",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 15
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 1502
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/flowworks_pit_report",
+       "result": {
+        "success": true,
+        "cell": {
+         "x": 92,
+         "z": 159
+        },
+        "mapId": 0,
+        "depthRaw": 4,
+        "waterDl": 0,
+        "isSuperdeep": true,
+        "pitWidth": 3,
+        "hasLadder": false,
+        "room": {
+         "id": 5185,
+         "role": "None",
+         "isPrisonCell": false,
+         "cellCount": 60768,
+         "touchesMapEdge": true
+        },
+        "pawns": [],
+        "legacyHolders": [],
+        "descentCount": 1,
+        "recentDescents": [
+         "Human21179@83,160 t=3 fall=4.8"
+        ],
+        "settings": {
+         "superdeepCaptureEnabled": true,
+         "ladderRequiredToExitEnabled": true,
+         "superdeepCapturesOwnFaction": false,
+         "pitWidthBodySizeMultiplier": 1.0
+        },
+        "ticksGame": 1502,
+        "operation": {
+         "OperationId": "op_c0409f78f20246a78948a1c014391111",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 5
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 1502
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/flowworks_pit_report",
+       "result": {
+        "success": true,
+        "cell": {
+         "x": 92,
+         "z": 160
+        },
+        "mapId": 0,
+        "depthRaw": 4,
+        "waterDl": 0,
+        "isSuperdeep": true,
+        "pitWidth": 3,
+        "hasLadder": false,
+        "room": {
+         "id": 5185,
+         "role": "None",
+         "isPrisonCell": false,
+         "cellCount": 60768,
+         "touchesMapEdge": true
+        },
+        "pawns": [
+         {
+          "id": "Human21212",
+          "def": "Human",
+          "spawned": true,
+          "dead": false,
+          "downed": false,
+          "faction": "New Arrivals",
+          "bodySize": 0.8,
+          "requiredWidth": 1,
+          "captured": false,
+          "jumper": false,
+          "held": false,
+          "lipCells": 16,
+          "lipReachable": 16,
+          "canReachMapEdge": true
+         }
+        ],
+        "legacyHolders": [],
+        "descentCount": 1,
+        "recentDescents": [
+         "Human21179@83,160 t=3 fall=4.8"
+        ],
+        "settings": {
+         "superdeepCaptureEnabled": true,
+         "ladderRequiredToExitEnabled": true,
+         "superdeepCapturesOwnFaction": false,
+         "pitWidthBodySizeMultiplier": 1.0
+        },
+        "ticksGame": 1502,
+        "operation": {
+         "OperationId": "op_eb265884f5a2474d875a6f29a03a5e7b",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 5
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 1502
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/list_pawns",
+       "result": {
+        "success": true,
+        "message": "5 pawn(s).",
+        "pawns": [
+         {
+          "id": "Human475",
+          "name": "Rowan",
+          "kind": "Colonist",
+          "kindDef": "Colonist",
+          "def": "Human",
+          "hasGenes": true,
+          "xenotype": "Baseliner",
+          "xenotypeLabel": "baseliner",
+          "uniqueXenotype": false,
+          "faction": "PlayerColony",
+          "factionName": "New Arrivals",
+          "isPlayer": true,
+          "hostile": false,
+          "factionHostile": false,
+          "x": 126,
+          "z": 111,
+          "spawned": true,
+          "dead": false,
+          "downed": false,
+          "stunned": false,
+          "stunTicksLeft": 0,
+          "fleshType": "Normal",
+          "isMechanoid": false,
+          "isFlesh": true,
+          "intelligence": "Humanlike",
+          "bodySize": 1.0
+         },
+         {
+          "id": "Human478",
+          "name": "Ellison",
+          "kind": "Colonist",
+          "kindDef": "Colonist",
+          "def": "Human",
+          "hasGenes": true,
+          "xenotype": "Baseliner",
+          "xenotypeLabel": "baseliner",
+          "uniqueXenotype": false,
+          "faction": "PlayerColony",
+          "factionName": "New Arrivals",
+          "isPlayer": true,
+          "hostile": false,
+          "factionHostile": false,
+          "x": 130,
+          "z": 122,
+          "spawned": true,
+          "dead": false,
+          "downed": false,
+          "stunned": false,
+          "stunTicksLeft": 0,
+          "fleshType": "Normal",
+          "isMechanoid": false,
+          "isFlesh": true,
+          "intelligence": "Humanlike",
+          "bodySize": 1.0
+         },
+         {
+          "id": "Human483",
+          "name": "Shiki",
+          "kind": "Colonist",
+          "kindDef": "Colonist",
+          "def": "Human",
+          "hasGenes": true,
+          "xenotype": "Baseliner",
+          "xenotypeLabel": "baseliner",
+          "uniqueXenotype": false,
+          "faction": "PlayerColony",
+          "factionName": "New Arrivals",
+          "isPlayer": true,
+          "hostile": false,
+          "factionHostile": false,
+          "x": 131,
+          "z": 110,
+          "spawned": true,
+          "dead": false,
+          "downed": false,
+          "stunned": false,
+          "stunTicksLeft": 0,
+          "fleshType": "Normal",
+          "isMechanoid": false,
+          "isFlesh": true,
+          "intelligence": "Humanlike",
+          "bodySize": 1.0
+         },
+         {
+          "id": "Human21179",
+          "name": "Morg",
+          "kind": "Pirate",
+          "kindDef": "Pirate",
+          "def": "Human",
+          "hasGenes": true,
+          "xenotype": "Baseliner",
+          "xenotypeLabel": "baseliner",
+          "uniqueXenotype": false,
+          "faction": "TribeRoughNeanderthal",
+          "factionName": "Bookoulbah Union",
+          "isPlayer": false,
+          "hostile": true,
+          "factionHostile": true,
+          "x": 85,
+          "z": 161,
+          "spawned": true,
+          "dead": false,
+          "downed": false,
+          "stunned": false,
+          "stunTicksLeft": 0,
+          "fleshType": "Normal",
+          "isMechanoid": false,
+          "isFlesh": true,
+          "intelligence": "Humanlike",
+          "bodySize": 1.0
+         },
+         {
+          "id": "Human21212",
+          "name": "McCann",
+          "kind": "Colonist",
+          "kindDef": "Colonist",
+          "def": "Human",
+          "hasGenes": true,
+          "xenotype": "Baseliner",
+          "xenotypeLabel": "baseliner",
+          "uniqueXenotype": false,
+          "faction": "PlayerColony",
+          "factionName": "New Arrivals",
+          "isPlayer": true,
+          "hostile": false,
+          "factionHostile": false,
+          "x": 92,
+          "z": 160,
+          "spawned": true,
+          "dead": false,
+          "downed": false,
+          "stunned": false,
+          "stunTicksLeft": 0,
+          "fleshType": "Normal",
+          "isMechanoid": false,
+          "isFlesh": true,
+          "intelligence": "Humanlike",
+          "bodySize": 1.0
+         }
+        ],
+        "returned": 5,
+        "truncated": 0,
+        "totalOnMap": 5,
+        "ticksGame": 1502,
+        "operation": {
+         "OperationId": "op_5c1c005259e84db392ea764a33ba21e5",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 15
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 1502
+        }
+       }
+      }
+     ],
+     "screenshots": [],
+     "sequences": [],
+     "checkpoints": [],
+     "shows": [],
+     "surprises": null,
+     "freshness": "fresh",
+     "validity": null,
+     "suspected_cause": null,
+     "cause_confidence": null,
+     "lead": null
+    }
+   ],
+   "situational": {
+    "bland": true,
+    "companion": true,
+    "bland_problems": [],
+    "bland_notes": [
+     "restore_colonists acted 11 time(s) incl. resurrections of colonists a previous chain lost: those deaths belong to THAT chain's evidence, not this one"
+    ],
+    "policy": "abort",
+    "chunk": 600,
+    "sweeps": 4,
+    "fed": 0,
+    "ticks_spent": 1500,
+    "surprises": [
+     {
+      "sidecar": "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_ONE_RUN_TWO.det\\Transient\\modcheck\\surprises\\20261207T014908\\FlowWorksExtensions__pit_cover_fall__visitor_raid_arrived__t502__001.json",
+      "png": "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_ONE_RUN_TWO.det\\Transient\\modcheck\\surprises\\20261207T014908\\FlowWorksExtensions__pit_cover_fall__visitor_raid_arrived__t502__001.png",
+      "notes": []
+     },
+     {
+      "sidecar": "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_ONE_RUN_TWO.det\\Transient\\modcheck\\surprises\\20261207T014908\\FlowWorksExtensions__pit_cover_fall__raid_arrived__t1502__002.json",
+      "png": "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_ONE_RUN_TWO.det\\Transient\\modcheck\\surprises\\20261207T014908\\FlowWorksExtensions__pit_cover_fall__raid_arrived__t1502__002.png",
+      "notes": []
+     }
+    ],
+    "hits_seen": [
+     {
+      "tick": 502,
+      "detector": "raid_arrived",
+      "severity": "SURPRISE",
+      "summary": "raid signal(s): No water here; hostiles seen"
+     },
+     {
+      "tick": 1002,
+      "detector": "raid_arrived",
+      "severity": "SURPRISE",
+      "summary": "raid signal(s): No water here; hostiles seen"
+     },
+     {
+      "tick": 1502,
+      "detector": "raid_arrived",
+      "severity": "SURPRISE",
+      "summary": "raid signal(s): No water here; hostiles seen"
+     },
+     {
+      "tick": 1502,
+      "detector": "raid_arrived",
+      "severity": "SURPRISE",
+      "summary": "raid signal(s): No water here; window passed, no hostiles seen"
+     }
+    ],
+    "close_problems": [],
+    "runValidity": {
+     "verdict": "CLEAN",
+     "note": "CLEAN with 0 visitor(s) recorded and removed, no evidence of disruption (origin unknown): ",
+     "visitors": [],
+     "letters": [
+      {
+       "detector": "raid_arrived",
+       "summary": "raid signal(s): No water here; hostiles seen",
+       "tick": 502
+      },
+      {
+       "detector": "raid_arrived",
+       "summary": "raid signal(s): No water here; hostiles seen",
+       "tick": 1002
+      },
+      {
+       "detector": "raid_arrived",
+       "summary": "raid signal(s): No water here; hostiles seen",
+       "tick": 1502
+      }
+     ],
+     "disruptions": [],
+     "observationFailures": [],
+     "abortedBy": null
+    },
+    "receipts": [
+     {
+      "actionId": "A1",
+      "tool": "jawa/spawn_pawn",
+      "requestedKind": "Pirate",
+      "returnedIds": [
+       "Human21179"
+      ],
+      "toolKinds": [
+       "Pirate"
+      ],
+      "readBackKinds": [
+       "Pirate"
+      ],
+      "missingOnReadBack": [],
+      "mismatch": false,
+      "toolSuccess": true
+     },
+     {
+      "actionId": "A2",
+      "tool": "jawa/spawn_pawn",
+      "requestedKind": "Pirate",
+      "returnedIds": [
+       "Human21205"
+      ],
+      "toolKinds": [
+       "Pirate"
+      ],
+      "readBackKinds": [
+       "Pirate"
+      ],
+      "missingOnReadBack": [],
+      "mismatch": false,
+      "toolSuccess": true
+     },
+     {
+      "actionId": "A3",
+      "tool": "jawa/spawn_pawn",
+      "requestedKind": "Colonist",
+      "returnedIds": [
+       "Human21212"
+      ],
+      "toolKinds": [
+       "Colonist"
+      ],
+      "readBackKinds": [
+       "Colonist"
+      ],
+      "missingOnReadBack": [],
+      "mismatch": false,
+      "toolSuccess": true
+     }
+    ],
+    "receiptProblems": [],
+    "baselineScene": "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_ONE_RUN_TWO.det\\Transient\\modcheck\\surprises\\20261207T014908\\FlowWorksExtensions_pit_cover_fall_scene_baseline.json"
+   },
+   "modal_check": {
+    "found_open": false,
+    "dialogs": {
+     "Dialog_NamePlayerFactionAndSettlement": 0,
+     "Dialog_ModSettings": 0,
+     "Dialog_NodeTree": 0
+    },
+    "errors": []
+   },
+   "site_hold": null,
+   "site_reload": null,
+   "setup_records": [
+    {
+     "call": "bridge_call jawa/map_info",
+     "result": {
+      "success": true,
+      "tile": 112579,
+      "tileValid": true,
+      "mapId": 0,
+      "sizeX": 250,
+      "sizeZ": 250,
+      "cellCount": 62500,
+      "tileInfo": {
+       "biome": "AridShrubland",
+       "hilliness": "Flat",
+       "hillinessInt": 1,
+       "elevation": 121.0,
+       "rainfall": 795.0,
+       "swampiness": 0.09019608,
+       "temperature": 26.5,
+       "pollution": 0.0,
+       "waterCovered": false,
+       "isSurfaceTile": true
+      },
+      "mapBiome": "AridShrubland",
+      "mapBiomeLabel": "arid shrubland",
+      "outdoorTempNow": 13.9428425,
+      "latitude": 15.711635,
+      "longitude": -8.651216,
+      "season": "Spring",
+      "mapParent": {
+       "defName": "Settlement",
+       "label": "Colony",
+       "faction": "PlayerColony",
+       "factionName": "New Arrivals"
+      },
+      "playerSettlementsOnThisTile": 1,
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_b714194e161c4d1f824e075dcd9f4012",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 3
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/static_call",
+     "result": {
+      "success": true,
+      "method": "System.String ProofResetRect(System.String)",
+      "result": "RESET cells=0 levels=0 rolled=0 released=0 bodies=0 swim=0 left=0",
+      "thingArgs": [],
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_6df4e48de33147c88db3d8e9af889dc2",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 6
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/set_roof_batch",
+     "result": {
+      "success": true,
+      "message": "Roofed 0 cell(s) across 1 op(s).",
+      "opsRequested": 1,
+      "cellsChanged": 0,
+      "cellsFailedVerify": 0,
+      "cellsOutOfBounds": 0,
+      "perDef": {},
+      "errors": [],
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_564ce07c0b544d9ca3cb157d85a98709",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 16
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/destroy_batch",
+     "result": {
+      "success": true,
+      "message": "Destroyed 275 thing(s) across 1200 cell(s).",
+      "cellsExamined": 1200,
+      "outOfBounds": 0,
+      "destroyed": 275,
+      "pawnsSkipped": 0,
+      "undestroyableSkipped": 0,
+      "perCategory": {
+       "Plant": 109,
+       "Filth": 125,
+       "Item": 41
+      },
+      "samples": [
+       {
+        "x": 69,
+        "z": 147,
+        "def": "Plant_Grass",
+        "category": "Plant"
+       },
+       {
+        "x": 69,
+        "z": 158,
+        "def": "Plant_Grass",
+        "category": "Plant"
+       },
+       {
+        "x": 69,
+        "z": 159,
+        "def": "Plant_SaguaroCactus",
+        "category": "Plant"
+       },
+       {
+        "x": 69,
+        "z": 167,
+        "def": "Filth_RubbleRock",
+        "category": "Filth"
+       },
+       {
+        "x": 69,
+        "z": 168,
+        "def": "ChunkLimestone",
+        "category": "Item"
+       },
+       {
+        "x": 69,
+        "z": 169,
+        "def": "ChunkLimestone",
+        "category": "Item"
+       },
+       {
+        "x": 69,
+        "z": 169,
+        "def": "Filth_RubbleRock",
+        "category": "Filth"
+       },
+       {
+        "x": 69,
+        "z": 170,
+        "def": "Filth_RubbleRock",
+        "category": "Filth"
+       }
+      ],
+      "readBack": {
+       "ok": true,
+       "tool": "jawa/destroy_batch",
+       "faults": [],
+       "frameOpen": 154945,
+       "frameReply": 154945,
+       "sameFrame": true,
+       "rows": 275,
+       "rowsWrong": 0,
+       "wrong": [],
+       "made": [
+        {
+         "op": "gone",
+         "id": "Plant_Grass5089",
+         "x": 69,
+         "z": 147,
+         "got": {
+          "def": "Plant_Grass",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Grass6835",
+         "x": 69,
+         "z": 158,
+         "got": {
+          "def": "Plant_Grass",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_SaguaroCactus5518",
+         "x": 69,
+         "z": 159,
+         "got": {
+          "def": "Plant_SaguaroCactus",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Filth_RubbleRock15530",
+         "x": 69,
+         "z": 167,
+         "got": {
+          "def": "Filth_RubbleRock",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "ChunkLimestone20214",
+         "x": 69,
+         "z": 168,
+         "got": {
+          "def": "ChunkLimestone",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "ChunkLimestone20224",
+         "x": 69,
+         "z": 169,
+         "got": {
+          "def": "ChunkLimestone",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Filth_RubbleRock15538",
+         "x": 69,
+         "z": 169,
+         "got": {
+          "def": "Filth_RubbleRock",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Filth_RubbleRock15536",
+         "x": 69,
+         "z": 170,
+         "got": {
+          "def": "Filth_RubbleRock",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Grass4768",
+         "x": 70,
+         "z": 153,
+         "got": {
+          "def": "Plant_Grass",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_PincushionCactus5476",
+         "x": 70,
+         "z": 157,
+         "got": {
+          "def": "Plant_PincushionCactus",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_PincushionCactus8606",
+         "x": 70,
+         "z": 158,
+         "got": {
+          "def": "Plant_PincushionCactus",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Filth_RubbleRock15555",
+         "x": 70,
+         "z": 167,
+         "got": {
+          "def": "Filth_RubbleRock",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "ChunkLimestone20215",
+         "x": 70,
+         "z": 168,
+         "got": {
+          "def": "ChunkLimestone",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Filth_RubbleRock15550",
+         "x": 70,
+         "z": 168,
+         "got": {
+          "def": "Filth_RubbleRock",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "ChunkLimestone20225",
+         "x": 70,
+         "z": 169,
+         "got": {
+          "def": "ChunkLimestone",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Filth_RubbleRock15545",
+         "x": 70,
+         "z": 169,
+         "got": {
+          "def": "Filth_RubbleRock",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Filth_RubbleRock15540",
+         "x": 70,
+         "z": 170,
+         "got": {
+          "def": "Filth_RubbleRock",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Grass5812",
+         "x": 71,
+         "z": 152,
+         "got": {
+          "def": "Plant_Grass",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Grass6241",
+         "x": 71,
+         "z": 155,
+         "got": {
+          "def": "Plant_Grass",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Bush5416",
+         "x": 71,
+         "z": 161,
+         "got": {
+          "def": "Plant_Bush",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_PincushionCactus5727",
+         "x": 71,
+         "z": 162,
+         "got": {
+          "def": "Plant_PincushionCactus",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_PincushionCactus5279",
+         "x": 71,
+         "z": 164,
+         "got": {
+          "def": "Plant_PincushionCactus",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Filth_RubbleRock15554",
+         "x": 71,
+         "z": 166,
+         "got": {
+          "def": "Filth_RubbleRock",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "ChunkLimestone20205",
+         "x": 71,
+         "z": 167,
+         "got": {
+          "def": "ChunkLimestone",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "ChunkLimestone20216",
+         "x": 71,
+         "z": 168,
+         "got": {
+          "def": "ChunkLimestone",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Filth_RubbleRock15552",
+         "x": 71,
+         "z": 168,
+         "got": {
+          "def": "Filth_RubbleRock",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Filth_RubbleRock15541",
+         "x": 71,
+         "z": 169,
+         "got": {
+          "def": "Filth_RubbleRock",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Filth_RubbleRock15544",
+         "x": 71,
+         "z": 170,
+         "got": {
+          "def": "Filth_RubbleRock",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Dandelion4578",
+         "x": 72,
+         "z": 146,
+         "got": {
+          "def": "Plant_Dandelion",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Grass4858",
+         "x": 72,
+         "z": 147,
+         "got": {
+          "def": "Plant_Grass",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Grass4790",
+         "x": 72,
+         "z": 151,
+         "got": {
+          "def": "Plant_Grass",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Dandelion4732",
+         "x": 72,
+         "z": 152,
+         "got": {
+          "def": "Plant_Dandelion",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Grass4302",
+         "x": 72,
+         "z": 155,
+         "got": {
+          "def": "Plant_Grass",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Filth_RubbleRock15556",
+         "x": 72,
+         "z": 166,
+         "got": {
+          "def": "Filth_RubbleRock",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Filth_RubbleRock15553",
+         "x": 72,
+         "z": 167,
+         "got": {
+          "def": "Filth_RubbleRock",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Filth_RubbleRock15548",
+         "x": 72,
+         "z": 168,
+         "got": {
+          "def": "Filth_RubbleRock",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Grass5104",
+         "x": 73,
+         "z": 165,
+         "got": {
+          "def": "Plant_Grass",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_PincushionCactus4919",
+         "x": 74,
+         "z": 157,
+         "got": {
+          "def": "Plant_PincushionCactus",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Bush5446",
+         "x": 74,
+         "z": 159,
+         "got": {
+          "def": "Plant_Bush",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Dandelion5973",
+         "x": 74,
+         "z": 161,
+         "got": {
+          "def": "Plant_Dandelion",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_PincushionCactus5755",
+         "x": 74,
+         "z": 165,
+         "got": {
+          "def": "Plant_PincushionCactus",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Grass4158",
+         "x": 74,
+         "z": 168,
+         "got": {
+          "def": "Plant_Grass",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Bush5771",
+         "x": 75,
+         "z": 149,
+         "got": {
+          "def": "Plant_Bush",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Grass3998",
+         "x": 75,
+         "z": 153,
+         "got": {
+          "def": "Plant_Grass",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Grass4454",
+         "x": 75,
+         "z": 157,
+         "got": {
+          "def": "Plant_Grass",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Bush4976",
+         "x": 75,
+         "z": 162,
+         "got": {
+          "def": "Plant_Bush",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Grass6454",
+         "x": 75,
+         "z": 166,
+         "got": {
+          "def": "Plant_Grass",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Bush6474",
+         "x": 75,
+         "z": 172,
+         "got": {
+          "def": "Plant_Bush",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Grass4159",
+         "x": 76,
+         "z": 156,
+         "got": {
+          "def": "Plant_Grass",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Grass6008",
+         "x": 77,
+         "z": 147,
+         "got": {
+          "def": "Plant_Grass",
+          "destroyed": "True"
+         }
+        }
+       ],
+       "leftBlocking": 0,
+       "leftKept": 0,
+       "left": [],
+       "digest": "c4f8d8e2607acf59"
+      },
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_b0a028925e4849148744fb4fb3d00b0a",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 28
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/set_terrain_batch",
+     "result": {
+      "success": true,
+      "message": "Applied 1/1 op(s): 915 cell(s) changed, 285 already correct.",
+      "layer": "top",
+      "opsRequested": 1,
+      "opsApplied": 1,
+      "cellsRequested": 1200,
+      "cellsChanged": 915,
+      "cellsAlreadyCorrect": 285,
+      "cellsOutOfBounds": 0,
+      "cellsFailedVerify": 0,
+      "refreshed": true,
+      "cellsRefreshed": 915,
+      "errors": [],
+      "samples": [
+       {
+        "x": 69,
+        "z": 146,
+        "before": "Gravel",
+        "after": "Soil",
+        "applied": true
+       },
+       {
+        "x": 69,
+        "z": 147,
+        "before": "Gravel",
+        "after": "Soil",
+        "applied": true
+       },
+       {
+        "x": 69,
+        "z": 148,
+        "before": "Gravel",
+        "after": "Soil",
+        "applied": true
+       },
+       {
+        "x": 69,
+        "z": 149,
+        "before": "Gravel",
+        "after": "Soil",
+        "applied": true
+       },
+       {
+        "x": 69,
+        "z": 150,
+        "before": "Gravel",
+        "after": "Soil",
+        "applied": true
+       },
+       {
+        "x": 69,
+        "z": 151,
+        "before": "Gravel",
+        "after": "Soil",
+        "applied": true
+       },
+       {
+        "x": 69,
+        "z": 152,
+        "before": "Gravel",
+        "after": "Soil",
+        "applied": true
+       },
+       {
+        "x": 69,
+        "z": 153,
+        "before": "Gravel",
+        "after": "Soil",
+        "applied": true
+       }
+      ],
+      "mapSize": {
+       "x": 250,
+       "z": 250
+      },
+      "readBack": {
+       "ok": true,
+       "tool": "jawa/set_terrain_batch",
+       "faults": [],
+       "frameOpen": 154949,
+       "frameReply": 154949,
+       "sameFrame": true,
+       "rows": 1200,
+       "rowsWrong": 0,
+       "wrong": [],
+       "made": [
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 146,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 147,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 148,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 149,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 150,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 151,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 152,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 153,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 154,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 155,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 156,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 157,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 158,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 159,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 160,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 161,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 162,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 163,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 164,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 165,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 166,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 167,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 168,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 169,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 170,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 171,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 172,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 173,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 174,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 175,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 146,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 147,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 148,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 149,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 150,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 151,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 152,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 153,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 154,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 155,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 156,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 157,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 158,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 159,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 160,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 161,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 162,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 163,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 164,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 165,
+         "got": {
+          "terrain": "Soil"
+         }
+        }
+       ],
+       "leftBlocking": 0,
+       "leftKept": 0,
+       "left": [],
+       "digest": "6f8008a70b221ad5"
+      },
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_e4c8af48b7d14e71aac473fc2d031d53",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 5
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/weather_set",
+     "result": {
+      "success": true,
+      "before": "Clear",
+      "after": "Clear",
+      "lockInForce": true,
+      "gamePaused": true,
+      "notes": [
+       "registered a PERMANENT GameCondition_ForceWeather - this is the only durable weather control"
+      ],
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_84be532667e04772b4d7e5e3e86f4444",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 0
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/clear_ui",
+     "result": {
+      "success": true,
+      "closed": [
+       "Dialog_DevPalette"
+      ],
+      "closedCount": 1,
+      "remaining": [
+       "ImmediateWindow",
+       "ImmediateWindow"
+      ],
+      "deselected": 0,
+      "hudHidden": true,
+      "hudWasHidden": false,
+      "hudLeaseSeconds": 20,
+      "message": "Closed 1 window(s), deselected 0 thing(s). Still open: ImmediateWindow, ImmediateWindow.",
+      "operation": {
+       "OperationId": "op_206bc11e0c8d4cd1b348484ea2524329",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 4
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/flowworks_excavation_drive",
+     "result": {
+      "success": true,
+      "cell": {
+       "x": 83,
+       "z": 159
+      },
+      "depth": 4,
+      "waterSet": false,
+      "waterM": 0.0,
+      "waterDl": 0,
+      "bodyCells": 0,
+      "bodyDl": 0,
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_7b249905afcc4a2fa33f6259e6b82731",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 4
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/flowworks_excavation_drive",
+     "result": {
+      "success": true,
+      "cell": {
+       "x": 83,
+       "z": 160
+      },
+      "depth": 4,
+      "waterSet": false,
+      "waterM": 0.0,
+      "waterDl": 0,
+      "bodyCells": 0,
+      "bodyDl": 0,
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_85693f770029425fad71c6c998fae207",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 10
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/flowworks_excavation_drive",
+     "result": {
+      "success": true,
+      "cell": {
+       "x": 83,
+       "z": 161
+      },
+      "depth": 4,
+      "waterSet": false,
+      "waterM": 0.0,
+      "waterDl": 0,
+      "bodyCells": 0,
+      "bodyDl": 0,
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_74d475968f3d4112a8f89879570f2bb4",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 5
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/flowworks_excavation_drive",
+     "result": {
+      "success": true,
+      "cell": {
+       "x": 84,
+       "z": 159
+      },
+      "depth": 4,
+      "waterSet": false,
+      "waterM": 0.0,
+      "waterDl": 0,
+      "bodyCells": 0,
+      "bodyDl": 0,
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_f07ff567d8294697a55349cb8282af3a",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 16
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/flowworks_excavation_drive",
+     "result": {
+      "success": true,
+      "cell": {
+       "x": 84,
+       "z": 160
+      },
+      "depth": 4,
+      "waterSet": false,
+      "waterM": 0.0,
+      "waterDl": 0,
+      "bodyCells": 0,
+      "bodyDl": 0,
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_8104e96859b74196b52d6c5e490187a4",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 2
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/flowworks_excavation_drive",
+     "result": {
+      "success": true,
+      "cell": {
+       "x": 84,
+       "z": 161
+      },
+      "depth": 4,
+      "waterSet": false,
+      "waterM": 0.0,
+      "waterDl": 0,
+      "bodyCells": 0,
+      "bodyDl": 0,
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_09ddb7b9743e4863b1d0b45776dfbd5f",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 4
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/flowworks_excavation_drive",
+     "result": {
+      "success": true,
+      "cell": {
+       "x": 85,
+       "z": 159
+      },
+      "depth": 4,
+      "waterSet": false,
+      "waterM": 0.0,
+      "waterDl": 0,
+      "bodyCells": 0,
+      "bodyDl": 0,
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_e7209e920ca648c59b1b509379abbcec",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 5
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/flowworks_excavation_drive",
+     "result": {
+      "success": true,
+      "cell": {
+       "x": 85,
+       "z": 160
+      },
+      "depth": 4,
+      "waterSet": false,
+      "waterM": 0.0,
+      "waterDl": 0,
+      "bodyCells": 0,
+      "bodyDl": 0,
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_0119ebb461004ee3be2e711c88c29614",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 3
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/flowworks_excavation_drive",
+     "result": {
+      "success": true,
+      "cell": {
+       "x": 85,
+       "z": 161
+      },
+      "depth": 4,
+      "waterSet": false,
+      "waterM": 0.0,
+      "waterDl": 0,
+      "bodyCells": 0,
+      "bodyDl": 0,
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_abad9844f8974e0d84405a2c7fded390",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 2
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/flowworks_excavation_drive",
+     "result": {
+      "success": true,
+      "cell": {
+       "x": 92,
+       "z": 159
+      },
+      "depth": 4,
+      "waterSet": false,
+      "waterM": 0.0,
+      "waterDl": 0,
+      "bodyCells": 0,
+      "bodyDl": 0,
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_4b3a2d66dbbf4921a559f77d44cd74fe",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 2
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/flowworks_excavation_drive",
+     "result": {
+      "success": true,
+      "cell": {
+       "x": 92,
+       "z": 160
+      },
+      "depth": 4,
+      "waterSet": false,
+      "waterM": 0.0,
+      "waterDl": 0,
+      "bodyCells": 0,
+      "bodyDl": 0,
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_134763d401124c6b95c9503005eea490",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 4
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/flowworks_excavation_drive",
+     "result": {
+      "success": true,
+      "cell": {
+       "x": 92,
+       "z": 161
+      },
+      "depth": 4,
+      "waterSet": false,
+      "waterM": 0.0,
+      "waterDl": 0,
+      "bodyCells": 0,
+      "bodyDl": 0,
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_6227e44c8ebb47c6aa78409080667ce6",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 5
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/flowworks_excavation_drive",
+     "result": {
+      "success": true,
+      "cell": {
+       "x": 93,
+       "z": 159
+      },
+      "depth": 4,
+      "waterSet": false,
+      "waterM": 0.0,
+      "waterDl": 0,
+      "bodyCells": 0,
+      "bodyDl": 0,
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_e83097ce8a4a4dd786e505e6f0960903",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 10
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/flowworks_excavation_drive",
+     "result": {
+      "success": true,
+      "cell": {
+       "x": 93,
+       "z": 160
+      },
+      "depth": 4,
+      "waterSet": false,
+      "waterM": 0.0,
+      "waterDl": 0,
+      "bodyCells": 0,
+      "bodyDl": 0,
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_f791a5d8e810429091d9c196006be45a",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 2
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/flowworks_excavation_drive",
+     "result": {
+      "success": true,
+      "cell": {
+       "x": 93,
+       "z": 161
+      },
+      "depth": 4,
+      "waterSet": false,
+      "waterM": 0.0,
+      "waterDl": 0,
+      "bodyCells": 0,
+      "bodyDl": 0,
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_a4a4caf8162e400d9f6a72e319cd9363",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 1
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/flowworks_excavation_drive",
+     "result": {
+      "success": true,
+      "cell": {
+       "x": 94,
+       "z": 159
+      },
+      "depth": 4,
+      "waterSet": false,
+      "waterM": 0.0,
+      "waterDl": 0,
+      "bodyCells": 0,
+      "bodyDl": 0,
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_d036165927cc442d81790201b51b8b66",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 15
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/flowworks_excavation_drive",
+     "result": {
+      "success": true,
+      "cell": {
+       "x": 94,
+       "z": 160
+      },
+      "depth": 4,
+      "waterSet": false,
+      "waterM": 0.0,
+      "waterDl": 0,
+      "bodyCells": 0,
+      "bodyDl": 0,
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_a1647b3325c348b5a22ecc35b85f4f75",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 6
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/flowworks_excavation_drive",
+     "result": {
+      "success": true,
+      "cell": {
+       "x": 94,
+       "z": 161
+      },
+      "depth": 4,
+      "waterSet": false,
+      "waterM": 0.0,
+      "waterDl": 0,
+      "bodyCells": 0,
+      "bodyDl": 0,
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_0ee30099d98b4105a8c0d5e66bcd5471",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 2
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "restore_touched_settings []",
+     "result": true
+    }
+   ],
+   "env_reset": {
+    "log_reset": "ok",
+    "weather": "ok",
+    "map_info": "ok",
+    "unroof": "ok",
+    "gas_ToxGas": "ok",
+    "gas_BlindSmoke": "ok",
+    "gas_RotStink": "ok",
+    "gas_DeadlifeDust": "ok",
+    "gas_things": "ok"
+   },
+   "phase_s": {
+    "hold": 2.491,
+    "body": 7.577,
+    "teardown": 0.541
+   }
+  }
+ ],
+ "all_green": true,
+ "findings": [],
+ "refused": "",
+ "walk": null,
+ "acceptance": {
+  "overall": "GREEN",
+  "rows": [
+   {
+    "row": "pit_cover_fall/heavy_springs_woven_cover",
+    "verdict": "PASS",
+    "class": "other",
+    "grade": "PASS",
+    "notes": [
+     "clean-with-note: visitor interference with needs/mood/jobs was not observed (0 visitor(s), 3 letter(s), 0 observation failure(s)); CLEAN with 0 visitor(s) recorded and removed, no evidence of disruption (origin unknown): "
+    ]
+   },
+   {
+    "row": "pit_cover_fall/light_does_not_spring_reinforced",
+    "verdict": "PASS",
+    "class": "other",
+    "grade": "PASS",
+    "notes": [
+     "clean-with-note: visitor interference with needs/mood/jobs was not observed (0 visitor(s), 3 letter(s), 0 observation failure(s)); CLEAN with 0 visitor(s) recorded and removed, no evidence of disruption (origin unknown): "
+    ]
+   }
+  ],
+  "spoils": [],
+  "counts": {
+   "PASS": 2,
+   "FAIL": 0,
+   "INDETERMINATE": 0,
+   "UNMEASURED": 0,
+   "NOT_RUN": 0
+  },
+  "classes": []
+ },
+ "reuse": {
+  "reused": [],
+  "reusable": []
+ },
+ "host": "Archmagi",
+ "offline_chains": [],
+ "fresh_green": true,
+ "invalid": [],
+ "leads": [],
+ "modal_check_final": {
+  "found_open": false,
+  "dialogs": {
+   "Dialog_NamePlayerFactionAndSettlement": 0,
+   "Dialog_ModSettings": 0,
+   "Dialog_NodeTree": 0
+  },
+  "errors": []
+ },
+ "run_validity": "CLEAN",
+ "anchor": [
+  113,
+  118
+ ],
+ "site_save": {
+  "site": "calm",
+  "save": "RM_TestSite_calm_v3",
+  "load_s": 2.5,
+  "ready_s": 4.8,
+  "verified": true
+ },
+ "wall_s": 31.3,
+ "chains_run": [
+  "pit_cover_fall"
+ ],
+ "chains_declared": [
+  "current",
+  "swept",
+  "taken_by_land",
+  "works",
+  "placer",
+  "placer_flood",
+  "plot_A_dug_channel",
+  "plot_B_fill_tiers",
+  "plot_C_limitless_canal",
+  "plot_C2_tar_and_fluids",
+  "plot_D_limited_pond",
+  "plot_E_fire",
+  "plot_F_slime",
+  "plot_H_depth_ladder",
+  "plot_G_pit",
+  "toggle_fill_in",
+  "toggle_fill_in_displacement",
+  "toggle_recession",
+  "toggle_refill",
+  "toggle_liquid_ignition",
+  "all_off_still_digs",
+  "toggle_canal_fire",
+  "toggle_liquid_corrosion",
+  "toggle_superdeep_capture",
+  "toggle_ladder_required",
+  "ladder_prison_door",
+  "pit_cover_fall",
+  "canal_spikes",
+  "flow_doors",
+  "toggle_superdeep_shooting",
+  "toggle_pit_exposure",
+  "toggle_pit_depth_draw",
+  "pit_fill_effects",
+  "toggle_pit_fill_effects",
+  "slime_slip",
+  "toggle_bottle_loop",
+  "toggle_bottle_dirty",
+  "toggle_tank_loop",
+  "toggle_liquid_drilling",
+  "toggle_typed_shores",
+  "toggle_trap_trigger",
+  "toggle_fall_damage",
+  "toggle_river_steam",
+  "fluid_identity_recorded",
+  "swale_enrichment",
+  "fire_explosion",
+  "fire_foam",
+  "fire_rain",
+  "fire_queue_origin",
+  "fuel_moat_chemfuel",
+  "fuel_moat_astrofuel",
+  "fuel_moat_propane",
+  "pit_prison_room",
+  "liquid_pump",
+  "bottle_revert",
+  "wall_faces",
+  "dig_finds",
+  "machinery_pipes",
+  "machinery_found_works",
+  "liquid_heat"
+ ],
+ "script": "extension_proof",
+ "mod": "FlowWorks",
+ "mode": "live",
+ "mod_hash": "62adb28dbafc6e23df37a7d2c2e20e64771c5a4c3e4e0ce291cb0e640b10b425",
+ "env": {
+  "running": [
+   "brrainz.harmony",
+   "ludeon.rimworld",
+   "ludeon.rimworld.royalty",
+   "ludeon.rimworld.ideology",
+   "ludeon.rimworld.biotech",
+   "ludeon.rimworld.anomaly",
+   "ludeon.rimworld.odyssey",
+   "brrainz.rimbridgeserver",
+   "dubwise.dubsbadhygiene.lite",
+   "owlchemist.cherrypicker",
+   "oskarpotocki.vanillafactionsexpanded.core",
+   "ray1203.simplecamerasetting",
+   "toastyman.moreritualseats",
+   "vanillaexpanded.vchemfuele",
+   "void.charactereditor",
+   "mandrake.rm.gimmesomeslack",
+   "mandrake.rm.flowworks",
+   "mandrake.rm.hugethings",
+   "mandrake.rm.luminouspigment",
+   "mandrake.rm.patches",
+   "mandrake.rm.biomes",
+   "mandrake.rm.ignition"
+  ],
+  "running_sha256": "2cc02d0733cda1d7da691ef3d72305127b50b6c9976278b186bbccb81c57f454",
+  "assembly_sha256": "38b95607d459fdabd8e5a9968ce61c12d716049ef1a56a24acbfac964d434a67",
+  "assembly_matches": 1
+ },
+ "aborted": null,
+ "site": "dry"
+}

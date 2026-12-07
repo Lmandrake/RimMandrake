@@ -1,0 +1,6 @@
+FAIL \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_ONE_RUN_TWO.det\design\concepts\FlowWorks\version\in_game\visit_1\evidence\sc_pump_station_gain_20261207T011024.json AssertionError("rows not all PASS: [('PSG_station_keeps_every_end_fed', 'PASS'), ('PSG_small_pump_cannot_keep_them', 'PASS'), ('PSG_station_draws_deep', 'PASS'), ('PSG_small_pump_refuses_deep', 'PASS'), ('PSG_due_sprinkler_sprays_under_load', 'PASS'), ('PSG_no_liquid_made', 'FAIL'), ('PSG_no_new_error_line', 'PASS')]")
+[bridge split] 61.4 s wall: load 0.3 / ticks 13.4 / reads 3.4 / other 12.2 / outside calls 32.2 s
+[bridge split] WARN 934 calls of jawa/mod_settings_fields (7.3 s): batch them
+[bridge split] WARN 174 calls of jawa/flowworks_excavation_drive (1.2 s): batch them
+[bridge split] WARN 115 calls of jawa/flowworks_excavation_rect (2.1 s): batch them
+[bridge split] WARN 57 calls of jawa/safe_advance (13.4 s): batch them

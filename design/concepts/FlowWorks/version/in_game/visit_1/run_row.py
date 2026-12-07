@@ -139,6 +139,9 @@ def main(argv):
         row["rows"] = [{k: x.get(k) for k in ("id", "status", "kind", "detail")} for x in sub if isinstance(x, dict)]
     if isinstance(res, dict) and res.get("error"):
         row["error"] = str(res["error"])[:600]
+    if "--extra" in head:   # fields this run adds to the row (repair, mod_fix, held, classed): a JSON file
+        with open(head[head.index("--extra") + 1], encoding="utf-8") as f:
+            row.update(json.load(f))
     rowfile = out_json[:-5] + ".row.json"
     with open(rowfile, "w", encoding="utf-8") as f:
         json.dump(row, f)

@@ -1,0 +1,8 @@
+site save calm: CLEAN load 3.2s ready 5.4s 
+slime_crossing_is_slow: slime 8696 ticks, water 1161 ticks over 3 crossings each, scaled to a 4.6 c/s walker (raw {'slime': 9058, 'water': 1161}, MoveSpeed {'slime': 4.416, 'water': 4.6}); difference 7535 (want >= 120, one slip's stun); ratio 7.49; slime census slips 48 climbSlips 1; ends {'slime': ['ticks', 'ticks', 'ticks'], 'water': ['arrived', 'arrived', 'arrived']}; plant slime_is_water False
+extensions: {'PASS': 4} in 230.8s -> \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_ONE_RUN_TWO.det\design\concepts\FlowWorks\version\in_game\visit_1\evidence\sc_slime_20261207T014358.json
+[modcheck] chain slime_slip START 09:44:21Z
+wrapup: could not amend debt 20261207T094421-6bfe1a25: [WinError 5] Access is denied: 'D:\\ClaudeWork\\rimmandrake\\wrapup\\debts\\20261207T094421-6bfe1a25.json.6956.tmp' -> 'D:\\ClaudeWork\\rimmandrake\\wrapup\\debts\\20261207T094421-6bfe1a25.json'
+[modcheck] chain slime_slip END 209s PASS=4 FAIL=0 UNMEASURED=0 NOT_RUN=0 hold=2.4s body=206.0s teardown=0.5s
+[bridge split] 230.9 s wall: load 0.0 / ticks 0.0 / reads 1.2 / other 204.5 / outside calls 25.1 s
+[bridge split] WARN 133 calls of jawa/time_clock (0.8 s): batch them

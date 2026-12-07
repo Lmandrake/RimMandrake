@@ -1,0 +1,40 @@
+{
+ "script": "live_sluice_panel_seal.py",
+ "started": "2026-12-07T01:54:13",
+ "plant": null,
+ "rows": [
+  {
+   "id": "SLUICE_gate_square_holds_its_body_level",
+   "status": "FAIL",
+   "detail": {
+    "levels": {
+     "south": [
+      0.953,
+      0.953
+     ],
+     "gate": 0.95295,
+     "north": [
+      1.4388,
+      1.4388
+     ],
+     "depth": [
+      4,
+      4,
+      4,
+      4,
+      4
+     ]
+    },
+    "joined": null,
+    "water": {
+     "total": 5.73655,
+     "want": 6.0,
+     "tol": 0.01,
+     "kept": false
+    },
+    "want": "the gate square > 0 and level with one side; the other side 1.5 m; no water lost or made"
+   }
+  }
+ ],
+ "exit": 1
+}

@@ -1,0 +1,3747 @@
+{
+  "script": "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_ONE_RUN_TWO.det\\src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py",
+  "started": 1796636392.21365,
+  "mode": "live",
+  "calls": [
+    {
+      "tool": "jawa/destroy_batch",
+      "args": {
+        "rects": "59,60,38,18",
+        "categories": "Building,Plant,Item,Filth"
+      },
+      "result": {
+        "success": true,
+        "message": "Destroyed 158 thing(s) across 684 cell(s).",
+        "cellsExamined": 684,
+        "outOfBounds": 0,
+        "destroyed": 158,
+        "pawnsSkipped": 0,
+        "undestroyableSkipped": 0,
+        "perCategory": {
+          "Plant": 50,
+          "Filth": 80,
+          "Item": 28
+        },
+        "samples": [
+          {
+            "x": 59,
+            "z": 60,
+            "def": "Plant_PincushionCactus",
+            "category": "Plant"
+          },
+          {
+            "x": 59,
+            "z": 62,
+            "def": "Plant_Grass",
+            "category": "Plant"
+          },
+          {
+            "x": 59,
+            "z": 72,
+            "def": "Plant_Bush",
+            "category": "Plant"
+          },
+          {
+            "x": 59,
+            "z": 73,
+            "def": "Plant_Grass",
+            "category": "Plant"
+          },
+          {
+            "x": 60,
+            "z": 71,
+            "def": "Plant_Bush",
+            "category": "Plant"
+          },
+          {
+            "x": 61,
+            "z": 60,
+            "def": "Filth_RubbleRock",
+            "category": "Filth"
+          },
+          {
+            "x": 61,
+            "z": 61,
+            "def": "Filth_RubbleRock",
+            "category": "Filth"
+          },
+          {
+            "x": 62,
+            "z": 61,
+            "def": "ChunkMarble",
+            "category": "Item"
+          }
+        ],
+        "readBack": {
+          "ok": true,
+          "tool": "jawa/destroy_batch",
+          "faults": [],
+          "frameOpen": 122363,
+          "frameReply": 122363,
+          "sameFrame": true,
+          "rows": 158,
+          "rowsWrong": 0,
+          "wrong": [],
+          "made": [
+            {
+              "op": "gone",
+              "id": "Plant_PincushionCactus5980",
+              "x": 59,
+              "z": 60,
+              "got": {
+                "def": "Plant_PincushionCactus",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass5568",
+              "x": 59,
+              "z": 62,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Bush5142",
+              "x": 59,
+              "z": 72,
+              "got": {
+                "def": "Plant_Bush",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass6660",
+              "x": 59,
+              "z": 73,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Bush5778",
+              "x": 60,
+              "z": 71,
+              "got": {
+                "def": "Plant_Bush",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12567",
+              "x": 61,
+              "z": 60,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12564",
+              "x": 61,
+              "z": 61,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "ChunkMarble18657",
+              "x": 62,
+              "z": 61,
+              "got": {
+                "def": "ChunkMarble",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass4749",
+              "x": 63,
+              "z": 60,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12565",
+              "x": 63,
+              "z": 60,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12566",
+              "x": 63,
+              "z": 62,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass6348",
+              "x": 63,
+              "z": 64,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Dandelion3407",
+              "x": 63,
+              "z": 72,
+              "got": {
+                "def": "Plant_Dandelion",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass8937",
+              "x": 64,
+              "z": 61,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Bush5479",
+              "x": 64,
+              "z": 70,
+              "got": {
+                "def": "Plant_Bush",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass4096",
+              "x": 65,
+              "z": 67,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_PincushionCactus8731",
+              "x": 66,
+              "z": 65,
+              "got": {
+                "def": "Plant_PincushionCactus",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass5366",
+              "x": 66,
+              "z": 67,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass4252",
+              "x": 66,
+              "z": 69,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass4448",
+              "x": 66,
+              "z": 71,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass6482",
+              "x": 67,
+              "z": 63,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass5406",
+              "x": 67,
+              "z": 65,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass9123",
+              "x": 67,
+              "z": 66,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass4079",
+              "x": 68,
+              "z": 62,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Bush6886",
+              "x": 68,
+              "z": 69,
+              "got": {
+                "def": "Plant_Bush",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass9487",
+              "x": 69,
+              "z": 67,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass6729",
+              "x": 69,
+              "z": 68,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Dandelion3970",
+              "x": 70,
+              "z": 71,
+              "got": {
+                "def": "Plant_Dandelion",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Dandelion7333",
+              "x": 71,
+              "z": 68,
+              "got": {
+                "def": "Plant_Dandelion",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Plant_Grass3283",
+              "x": 72,
+              "z": 67,
+              "got": {
+                "def": "Plant_Grass",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12800",
+              "x": 75,
+              "z": 72,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12799",
+              "x": 75,
+              "z": 74,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12795",
+              "x": 76,
+              "z": 72,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "ChunkMarble19002",
+              "x": 76,
+              "z": 73,
+              "got": {
+                "def": "ChunkMarble",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12801",
+              "x": 76,
+              "z": 73,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12794",
+              "x": 76,
+              "z": 74,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12798",
+              "x": 77,
+              "z": 72,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "ChunkMarble19003",
+              "x": 77,
+              "z": 73,
+              "got": {
+                "def": "ChunkMarble",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12796",
+              "x": 77,
+              "z": 73,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12789",
+              "x": 77,
+              "z": 74,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12645",
+              "x": 78,
+              "z": 64,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12647",
+              "x": 78,
+              "z": 65,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "ChunkMarble19004",
+              "x": 78,
+              "z": 73,
+              "got": {
+                "def": "ChunkMarble",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12790",
+              "x": 78,
+              "z": 73,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12793",
+              "x": 78,
+              "z": 74,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "ChunkMarble18696",
+              "x": 79,
+              "z": 64,
+              "got": {
+                "def": "ChunkMarble",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12654",
+              "x": 79,
+              "z": 65,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12656",
+              "x": 79,
+              "z": 66,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "Filth_RubbleRock12788",
+              "x": 79,
+              "z": 74,
+              "got": {
+                "def": "Filth_RubbleRock",
+                "destroyed": "True"
+              }
+            },
+            {
+              "op": "gone",
+              "id": "ChunkMarble18697",
+              "x": 80,
+              "z": 64,
+              "got": {
+                "def": "ChunkMarble",
+                "destroyed": "True"
+              }
+            }
+          ],
+          "leftBlocking": 0,
+          "leftKept": 0,
+          "left": [],
+          "digest": "87efa131f253395a"
+        },
+        "ticksGame": 2,
+        "operation": {
+          "OperationId": "op_4d00923cd86f408d898cf9cc15448801",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 25
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2
+        }
+      }
+    },
+    {
+      "tool": "jawa/set_terrain_batch",
+      "args": {
+        "ops": "Soil:59,60,38,18"
+      },
+      "result": {
+        "success": true,
+        "message": "Applied 1/1 op(s): 544 cell(s) changed, 140 already correct.",
+        "layer": "top",
+        "opsRequested": 1,
+        "opsApplied": 1,
+        "cellsRequested": 684,
+        "cellsChanged": 544,
+        "cellsAlreadyCorrect": 140,
+        "cellsOutOfBounds": 0,
+        "cellsFailedVerify": 0,
+        "refreshed": true,
+        "cellsRefreshed": 544,
+        "errors": [],
+        "samples": [
+          {
+            "x": 59,
+            "z": 60,
+            "before": "Gravel",
+            "after": "Soil",
+            "applied": true
+          },
+          {
+            "x": 59,
+            "z": 61,
+            "before": "Gravel",
+            "after": "Soil",
+            "applied": true
+          },
+          {
+            "x": 59,
+            "z": 62,
+            "before": "Gravel",
+            "after": "Soil",
+            "applied": true
+          },
+          {
+            "x": 59,
+            "z": 63,
+            "before": "Gravel",
+            "after": "Soil",
+            "applied": true
+          },
+          {
+            "x": 59,
+            "z": 64,
+            "before": "Limestone_Rough",
+            "after": "Soil",
+            "applied": true
+          },
+          {
+            "x": 59,
+            "z": 65,
+            "before": "Limestone_Rough",
+            "after": "Soil",
+            "applied": true
+          },
+          {
+            "x": 59,
+            "z": 66,
+            "before": "Limestone_Rough",
+            "after": "Soil",
+            "applied": true
+          },
+          {
+            "x": 59,
+            "z": 67,
+            "before": "Limestone_Rough",
+            "after": "Soil",
+            "applied": true
+          }
+        ],
+        "mapSize": {
+          "x": 250,
+          "z": 250
+        },
+        "readBack": {
+          "ok": true,
+          "tool": "jawa/set_terrain_batch",
+          "faults": [],
+          "frameOpen": 122366,
+          "frameReply": 122366,
+          "sameFrame": true,
+          "rows": 684,
+          "rowsWrong": 0,
+          "wrong": [],
+          "made": [
+            {
+              "op": "terrain",
+              "x": 59,
+              "z": 60,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 59,
+              "z": 61,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 59,
+              "z": 62,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 59,
+              "z": 63,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 59,
+              "z": 64,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 59,
+              "z": 65,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 59,
+              "z": 66,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 59,
+              "z": 67,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 59,
+              "z": 68,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 59,
+              "z": 69,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 59,
+              "z": 70,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 59,
+              "z": 71,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 59,
+              "z": 72,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 59,
+              "z": 73,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 59,
+              "z": 74,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 59,
+              "z": 75,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 59,
+              "z": 76,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 59,
+              "z": 77,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 60,
+              "z": 60,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 60,
+              "z": 61,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 60,
+              "z": 62,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 60,
+              "z": 63,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 60,
+              "z": 64,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 60,
+              "z": 65,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 60,
+              "z": 66,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 60,
+              "z": 67,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 60,
+              "z": 68,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 60,
+              "z": 69,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 60,
+              "z": 70,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 60,
+              "z": 71,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 60,
+              "z": 72,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 60,
+              "z": 73,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 60,
+              "z": 74,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 60,
+              "z": 75,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 60,
+              "z": 76,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 60,
+              "z": 77,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 61,
+              "z": 60,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 61,
+              "z": 61,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 61,
+              "z": 62,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 61,
+              "z": 63,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 61,
+              "z": 64,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 61,
+              "z": 65,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 61,
+              "z": 66,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 61,
+              "z": 67,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 61,
+              "z": 68,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 61,
+              "z": 69,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 61,
+              "z": 70,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 61,
+              "z": 71,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 61,
+              "z": 72,
+              "got": {
+                "terrain": "Soil"
+              }
+            },
+            {
+              "op": "terrain",
+              "x": 61,
+              "z": 73,
+              "got": {
+                "terrain": "Soil"
+              }
+            }
+          ],
+          "leftBlocking": 0,
+          "leftKept": 0,
+          "left": [],
+          "digest": "e1e1bb7487124e4b"
+        },
+        "ticksGame": 2,
+        "operation": {
+          "OperationId": "op_5be8cb80b62d4eb48602a1afe86aef20",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 16
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2
+        }
+      }
+    },
+    {
+      "tool": "jawa/set_roof_batch",
+      "args": {
+        "ops": "None:59,60,38,18"
+      },
+      "result": {
+        "success": true,
+        "message": "Roofed 0 cell(s) across 1 op(s).",
+        "opsRequested": 1,
+        "cellsChanged": 0,
+        "cellsFailedVerify": 0,
+        "cellsOutOfBounds": 0,
+        "perDef": {},
+        "errors": [],
+        "ticksGame": 2,
+        "operation": {
+          "OperationId": "op_2abb2f01c11f4f5cb74fa43b09374440",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 15
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2
+        }
+      }
+    },
+    {
+      "tool": "jawa/build_batch",
+      "args": {
+        "ops": "RM_UniversalPipe:60,61;RM_UniversalPipe:60,62;RM_UniversalPipe:60,63;RM_UniversalPipe:69,61;RM_UniversalPipe:69,62;RM_UniversalPipe:69,63;RM_UniversalPipe:78,61;RM_UniversalPipe:78,62;RM_UniversalPipe:78,63;RM_UniversalPipe:87,61;RM_UniversalPipe:87,62;RM_UniversalPipe:87,63;RM_LiquidTank:62,74;RM_LiquidTank:71,74;RM_LiquidTank:80,74;RM_LiquidTank:89,74",
+        "faction": "player",
+        "wipeExisting": false
+      },
+      "result": {
+        "success": true,
+        "partial": false,
+        "placed": 16,
+        "survived": 16,
+        "lostToLaterOps": 0,
+        "failedCount": 0,
+        "failed": [],
+        "displacedCount": 0,
+        "displaced": [],
+        "placeWorkerWarningsCount": 0,
+        "placeWorkerWarnings": [],
+        "qualityIgnoredForDefs": [],
+        "message": "16 placed.",
+        "note": "Walls create NO roof - roof separately. Run jawa/map_commit after the batch.",
+        "things": [
+          {
+            "def": "RM_UniversalPipe",
+            "x": 60,
+            "z": 61,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 100,
+            "maxHitPoints": 100,
+            "destroyed": false
+          },
+          {
+            "def": "RM_UniversalPipe",
+            "x": 60,
+            "z": 62,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 100,
+            "maxHitPoints": 100,
+            "destroyed": false
+          },
+          {
+            "def": "RM_UniversalPipe",
+            "x": 60,
+            "z": 63,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 100,
+            "maxHitPoints": 100,
+            "destroyed": false
+          },
+          {
+            "def": "RM_UniversalPipe",
+            "x": 69,
+            "z": 61,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 100,
+            "maxHitPoints": 100,
+            "destroyed": false
+          },
+          {
+            "def": "RM_UniversalPipe",
+            "x": 69,
+            "z": 62,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 100,
+            "maxHitPoints": 100,
+            "destroyed": false
+          },
+          {
+            "def": "RM_UniversalPipe",
+            "x": 69,
+            "z": 63,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 100,
+            "maxHitPoints": 100,
+            "destroyed": false
+          },
+          {
+            "def": "RM_UniversalPipe",
+            "x": 78,
+            "z": 61,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 100,
+            "maxHitPoints": 100,
+            "destroyed": false
+          },
+          {
+            "def": "RM_UniversalPipe",
+            "x": 78,
+            "z": 62,
+            "rot": 0,
+            "faction": "PlayerColony",
+            "hitPoints": 100,
+            "maxHitPoints": 100,
+            "destroyed": false
+          }
+        ],
+        "readBack": {
+          "ok": true,
+          "tool": "jawa/build_batch",
+          "faults": [],
+          "frameOpen": 122370,
+          "frameReply": 122370,
+          "sameFrame": true,
+          "rows": 16,
+          "rowsWrong": 0,
+          "wrong": [],
+          "made": [
+            {
+              "op": "thing",
+              "id": "RM_UniversalPipe21169",
+              "x": 60,
+              "z": 61,
+              "got": {
+                "cell": "60,61",
+                "def": "RM_UniversalPipe",
+                "faction": "PlayerColony",
+                "hp": "100",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_UniversalPipe21170",
+              "x": 60,
+              "z": 62,
+              "got": {
+                "cell": "60,62",
+                "def": "RM_UniversalPipe",
+                "faction": "PlayerColony",
+                "hp": "100",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_UniversalPipe21171",
+              "x": 60,
+              "z": 63,
+              "got": {
+                "cell": "60,63",
+                "def": "RM_UniversalPipe",
+                "faction": "PlayerColony",
+                "hp": "100",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_UniversalPipe21172",
+              "x": 69,
+              "z": 61,
+              "got": {
+                "cell": "69,61",
+                "def": "RM_UniversalPipe",
+                "faction": "PlayerColony",
+                "hp": "100",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_UniversalPipe21173",
+              "x": 69,
+              "z": 62,
+              "got": {
+                "cell": "69,62",
+                "def": "RM_UniversalPipe",
+                "faction": "PlayerColony",
+                "hp": "100",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_UniversalPipe21174",
+              "x": 69,
+              "z": 63,
+              "got": {
+                "cell": "69,63",
+                "def": "RM_UniversalPipe",
+                "faction": "PlayerColony",
+                "hp": "100",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_UniversalPipe21175",
+              "x": 78,
+              "z": 61,
+              "got": {
+                "cell": "78,61",
+                "def": "RM_UniversalPipe",
+                "faction": "PlayerColony",
+                "hp": "100",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_UniversalPipe21176",
+              "x": 78,
+              "z": 62,
+              "got": {
+                "cell": "78,62",
+                "def": "RM_UniversalPipe",
+                "faction": "PlayerColony",
+                "hp": "100",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_UniversalPipe21177",
+              "x": 78,
+              "z": 63,
+              "got": {
+                "cell": "78,63",
+                "def": "RM_UniversalPipe",
+                "faction": "PlayerColony",
+                "hp": "100",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_UniversalPipe21178",
+              "x": 87,
+              "z": 61,
+              "got": {
+                "cell": "87,61",
+                "def": "RM_UniversalPipe",
+                "faction": "PlayerColony",
+                "hp": "100",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_UniversalPipe21179",
+              "x": 87,
+              "z": 62,
+              "got": {
+                "cell": "87,62",
+                "def": "RM_UniversalPipe",
+                "faction": "PlayerColony",
+                "hp": "100",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_UniversalPipe21180",
+              "x": 87,
+              "z": 63,
+              "got": {
+                "cell": "87,63",
+                "def": "RM_UniversalPipe",
+                "faction": "PlayerColony",
+                "hp": "100",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_LiquidTank21181",
+              "x": 62,
+              "z": 74,
+              "got": {
+                "cell": "62,74",
+                "def": "RM_LiquidTank",
+                "faction": "PlayerColony",
+                "hp": "220",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_LiquidTank21182",
+              "x": 71,
+              "z": 74,
+              "got": {
+                "cell": "71,74",
+                "def": "RM_LiquidTank",
+                "faction": "PlayerColony",
+                "hp": "220",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_LiquidTank21183",
+              "x": 80,
+              "z": 74,
+              "got": {
+                "cell": "80,74",
+                "def": "RM_LiquidTank",
+                "faction": "PlayerColony",
+                "hp": "220",
+                "rot": "0",
+                "standing": "True"
+              }
+            },
+            {
+              "op": "thing",
+              "id": "RM_LiquidTank21184",
+              "x": 89,
+              "z": 74,
+              "got": {
+                "cell": "89,74",
+                "def": "RM_LiquidTank",
+                "faction": "PlayerColony",
+                "hp": "220",
+                "rot": "0",
+                "standing": "True"
+              }
+            }
+          ],
+          "leftBlocking": 0,
+          "leftKept": 0,
+          "left": [],
+          "digest": "665e2e4985efcb61"
+        },
+        "ticksGame": 2,
+        "operation": {
+          "OperationId": "op_46a27868a9ae426a802190de7c03f34d",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 6
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 2
+        }
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "place:RM_HoseReel:Scrapper:60,64:0:god",
+      "result": {
+        "success": true,
+        "cmd": "place:RM_HoseReel:Scrapper:60,64:0:god",
+        "godMode": true,
+        "designatorStyle": "RM_HoseReel_Scrapper",
+        "made": {
+          "id": 21185,
+          "def": "RM_HoseReel",
+          "x": 60,
+          "z": 64,
+          "rot": 0,
+          "rawStyle": "RM_HoseReel_Scrapper",
+          "style": "RM_HoseReel_Scrapper",
+          "look": "Scrapper",
+          "graphicPath": "RimMandrake/FlowWorks/Hose/Reel_PumpHookup",
+          "drawnTex": "Reel_PumpHookup_north",
+          "kind": "building"
+        }
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "place:RM_HoseReel:Industrial:69,64:0:god",
+      "result": {
+        "success": true,
+        "cmd": "place:RM_HoseReel:Industrial:69,64:0:god",
+        "godMode": true,
+        "designatorStyle": "RM_HoseReel_Industrial",
+        "made": {
+          "id": 21186,
+          "def": "RM_HoseReel",
+          "x": 69,
+          "z": 64,
+          "rot": 0,
+          "rawStyle": "RM_HoseReel_Industrial",
+          "style": "RM_HoseReel_Industrial",
+          "look": "Industrial",
+          "graphicPath": "RimMandrake/FlowWorks/Hose/Styles/Industrial/Reel_PumpHookup",
+          "drawnTex": "Reel_PumpHookup_north",
+          "kind": "building"
+        }
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "place:RM_HoseReel:Modern:78,64:0:god",
+      "result": {
+        "success": true,
+        "cmd": "place:RM_HoseReel:Modern:78,64:0:god",
+        "godMode": true,
+        "designatorStyle": "RM_HoseReel_Modern",
+        "made": {
+          "id": 21187,
+          "def": "RM_HoseReel",
+          "x": 78,
+          "z": 64,
+          "rot": 0,
+          "rawStyle": "RM_HoseReel_Modern",
+          "style": "RM_HoseReel_Modern",
+          "look": "Modern",
+          "graphicPath": "RimMandrake/FlowWorks/Hose/Styles/Modern/Reel_PumpHookup",
+          "drawnTex": "Reel_PumpHookup_north",
+          "kind": "building"
+        }
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "place:RM_HoseReel:Futuristic:87,64:0:god",
+      "result": {
+        "success": true,
+        "cmd": "place:RM_HoseReel:Futuristic:87,64:0:god",
+        "godMode": true,
+        "designatorStyle": "RM_HoseReel_Futuristic",
+        "made": {
+          "id": 21188,
+          "def": "RM_HoseReel",
+          "x": 87,
+          "z": 64,
+          "rot": 0,
+          "rawStyle": "RM_HoseReel_Futuristic",
+          "style": "RM_HoseReel_Futuristic",
+          "look": "Futuristic",
+          "graphicPath": "RimMandrake/FlowWorks/Hose/Styles/Futuristic/Reel_PumpHookup",
+          "drawnTex": "Reel_PumpHookup_north",
+          "kind": "building"
+        }
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "lay:60,64,61,74",
+      "result": {
+        "success": true,
+        "cmd": "lay:60,64,61,74",
+        "reason": null,
+        "layOk": true
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "lay:69,64,70,74",
+      "result": {
+        "success": true,
+        "cmd": "lay:69,64,70,74",
+        "reason": null,
+        "layOk": true
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "lay:78,64,79,74",
+      "result": {
+        "success": true,
+        "cmd": "lay:78,64,79,74",
+        "reason": null,
+        "layOk": true
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "lay:87,64,88,74",
+      "result": {
+        "success": true,
+        "cmd": "lay:87,64,88,74",
+        "reason": null,
+        "layOk": true
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "tank:62,74",
+      "result": {
+        "success": true,
+        "cmd": "tank:62,74",
+        "id": 21181,
+        "liquid": null,
+        "units": 0,
+        "capacity": 160000,
+        "tick": 4
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "tank:71,74",
+      "result": {
+        "success": true,
+        "cmd": "tank:71,74",
+        "id": 21182,
+        "liquid": null,
+        "units": 0,
+        "capacity": 160000,
+        "tick": 4
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "tank:80,74",
+      "result": {
+        "success": true,
+        "cmd": "tank:80,74",
+        "id": 21183,
+        "liquid": null,
+        "units": 0,
+        "capacity": 160000,
+        "tick": 4
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "tank:89,74",
+      "result": {
+        "success": true,
+        "cmd": "tank:89,74",
+        "id": 21184,
+        "liquid": null,
+        "units": 0,
+        "capacity": 160000,
+        "tick": 4
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "census",
+      "result": {
+        "success": true,
+        "cmd": "census",
+        "tick": 9,
+        "enabled": true,
+        "texturesInstalled": true,
+        "defaultLook": "Scrapper",
+        "styleArtMissing": [],
+        "wireVisibleWidth": 0.0625,
+        "minBendSetting": 1.2,
+        "transitionTicks": 30,
+        "releaseTicks": 500,
+        "minPlumpDwell": 600,
+        "relays": 60,
+        "worldBuilds": 5,
+        "liveCorridorChecks": 137,
+        "lastLayMs": 7,
+        "layQueue": {
+          "started": 0,
+          "taken": 0,
+          "behind": 0,
+          "deferred": 0,
+          "faulted": 0,
+          "dropped": 0,
+          "inFlight": 0,
+          "jobs": 0,
+          "maxMs": 0,
+          "async": true
+        },
+        "replanQueue": {
+          "started": 0,
+          "answered": 0,
+          "dropped": 0,
+          "rerun": 0,
+          "staleTaken": 0,
+          "deferred": 0,
+          "faulted": 0,
+          "inFlight": 0,
+          "jobs": 0,
+          "maxMs": 0,
+          "async": true,
+          "perTick": 4
+        },
+        "layerCache": {
+          "rebuilds": 8,
+          "pairsTested": 0,
+          "pairsReused": 0,
+          "geoms": 4,
+          "pairs": 0
+        },
+        "crossIndex": {
+          "strands": 4,
+          "rescans": 4,
+          "spanBuilds": 4,
+          "marked": 0,
+          "crossBuilds": 87
+        },
+        "mateEnds": {
+          "started": 0,
+          "taken": 0,
+          "deferred": 0,
+          "faulted": 0,
+          "inFlight": 0,
+          "slots": 0,
+          "lastDeferredMates": 0,
+          "deferredMatesTotal": 0,
+          "lastDeferredRebuilds": 0,
+          "lastDeferredCross": 0,
+          "drawStart": 0
+        },
+        "feedDraws": 4,
+        "feedPipeDraws": 4,
+        "relayCouplings": 0,
+        "fittingsOnTop": 0,
+        "queues": {
+          "hose": 2903
+        },
+        "reelEndsHidden": 0,
+        "retracts": 0,
+        "live": {
+          "carryDraws": 0,
+          "clipDraws": 0,
+          "ghostDraws": 0,
+          "ghosts": 0,
+          "portCouplings": 4,
+          "spigotCouplings": 0,
+          "pumpSockets": 0,
+          "prefixBuilds": 0,
+          "far": false,
+          "placed": 14,
+          "lifted": 0
+        },
+        "hoses": [
+          {
+            "id": 21185,
+            "kind": "Hose",
+            "reel": [
+              60,
+              64
+            ],
+            "far": [
+              61,
+              74
+            ],
+            "laid": true,
+            "layOk": true,
+            "layKeyed": true,
+            "layRunning": false,
+            "layReason": null,
+            "carry": "Laid",
+            "carrier": null,
+            "trail": {
+              "count": 0,
+              "pulled": 8.8247,
+              "last": null,
+              "planned": true
+            },
+            "pending": "None",
+            "pendingAt": null,
+            "wound": 0,
+            "endKind": "Port",
+            "freeEnd": {
+              "cell": [
+                61,
+                74
+              ],
+              "terrain": "Soil",
+              "water": "",
+              "port": "RM_LiquidTank",
+              "portFaction": "New Arrivals",
+              "describe": "coupled to liquid tank"
+            },
+            "draw": {
+              "mode": "lay",
+              "len": 11.5241,
+              "hand": null,
+              "reelArt": "deployed"
+            },
+            "end": "Open",
+            "state": "Flat",
+            "stateSince": 0,
+            "transitions": 0,
+            "blend": 0,
+            "eased": 0,
+            "wobbling": false,
+            "visibleWidth": 0.18,
+            "widthOverWire": 2.88,
+            "meshWidthFlat": 0.1953,
+            "meshWidthPlump": 0.1858,
+            "provider": "none",
+            "signal": false,
+            "flowUntil": null,
+            "tintLiquid": null,
+            "pendingLiquid": null,
+            "credits": 0,
+            "creditedUnits": 0,
+            "netLink": {
+              "a": "pipe@60,63",
+              "b": "RM_LiquidTank@62,74"
+            },
+            "debugFlowing": false,
+            "maxLength": 40,
+            "port": "RM_UniversalPipe",
+            "portKind": "Pipe",
+            "portSide": [
+              0,
+              -1
+            ],
+            "portContact": [
+              60,
+              63
+            ],
+            "footprint": [
+              60,
+              64,
+              2,
+              2
+            ],
+            "start": [
+              61.008,
+              65.689
+            ],
+            "nozzleTip": [
+              61.008,
+              65.689
+            ],
+            "portEnd": [
+              62,
+              75.021
+            ],
+            "onDrawnPort": false,
+            "relayTo": null,
+            "fedBy": [],
+            "endPoint": [
+              61.5,
+              74.5
+            ],
+            "retractReason": null,
+            "retractTick": -1,
+            "look": "Scrapper",
+            "rawStyle": "RM_HoseReel_Scrapper",
+            "style": "RM_HoseReel_Scrapper",
+            "reelState": "deployed",
+            "reelTex": "RimMandrake/FlowWorks/Hose/Reel_Deployed",
+            "hoseTex": {
+              "Binding": "RimMandrake/FlowWorks/Hose/Binding",
+              "Coupling_Bare": "RimMandrake/FlowWorks/Hose/Coupling_Bare",
+              "EndCap_Bare": "RimMandrake/FlowWorks/Hose/EndCap_Bare",
+              "Mouth": "RimMandrake/FlowWorks/Hose/Mouth",
+              "Nozzle_Bare": "RimMandrake/FlowWorks/Hose/Nozzle_Bare",
+              "Strand_Flat": "RimMandrake/FlowWorks/Hose/Strand_Flat",
+              "Strand_Plump": "RimMandrake/FlowWorks/Hose/Strand_Plump"
+            },
+            "history": [],
+            "pathLen": 9.9404,
+            "flatLen": 11.5241,
+            "plumpLen": 11.5241,
+            "poseLen": 11.5241,
+            "straight": 9.345,
+            "minBendFlat": 1.2782,
+            "minBendPlump": 1.2782,
+            "minBendPose": 1.2782,
+            "selfIntersects": false,
+            "couplings": 2,
+            "reelGraphic": "deployed",
+            "joints": 0,
+            "points": 51,
+            "fellBack": true,
+            "bbox": [
+              59.1199,
+              65.689,
+              61.5,
+              75.021
+            ],
+            "centreCells": [
+              [
+                61,
+                65
+              ],
+              [
+                61,
+                66
+              ],
+              [
+                61,
+                67
+              ],
+              [
+                61,
+                68
+              ],
+              [
+                60,
+                68
+              ],
+              [
+                60,
+                69
+              ],
+              [
+                60,
+                70
+              ],
+              [
+                60,
+                71
+              ],
+              [
+                60,
+                72
+              ],
+              [
+                60,
+                73
+              ],
+              [
+                60,
+                74
+              ],
+              [
+                61,
+                75
+              ]
+            ],
+            "poseCells": [
+              [
+                61,
+                65
+              ],
+              [
+                61,
+                66
+              ],
+              [
+                61,
+                67
+              ],
+              [
+                61,
+                68
+              ],
+              [
+                60,
+                68
+              ],
+              [
+                60,
+                69
+              ],
+              [
+                60,
+                70
+              ],
+              [
+                60,
+                71
+              ],
+              [
+                59,
+                71
+              ],
+              [
+                59,
+                72
+              ],
+              [
+                59,
+                73
+              ],
+              [
+                59,
+                74
+              ],
+              [
+                60,
+                74
+              ],
+              [
+                60,
+                75
+              ],
+              [
+                61,
+                75
+              ]
+            ],
+            "geometryHash": "166a1125a9d97cf6",
+            "relayEnd": null,
+            "unwalkablePoints": 0,
+            "wallCross": 0,
+            "wallCrossAt": null,
+            "unwalkableAt": []
+          },
+          {
+            "id": 21186,
+            "kind": "Hose",
+            "reel": [
+              69,
+              64
+            ],
+            "far": [
+              70,
+              74
+            ],
+            "laid": true,
+            "layOk": true,
+            "layKeyed": true,
+            "layRunning": false,
+            "layReason": null,
+            "carry": "Laid",
+            "carrier": null,
+            "trail": {
+              "count": 0,
+              "pulled": 8.8249,
+              "last": null,
+              "planned": true
+            },
+            "pending": "None",
+            "pendingAt": null,
+            "wound": 0,
+            "endKind": "Port",
+            "freeEnd": {
+              "cell": [
+                70,
+                74
+              ],
+              "terrain": "Soil",
+              "water": "",
+              "port": "RM_LiquidTank",
+              "portFaction": "New Arrivals",
+              "describe": "coupled to liquid tank"
+            },
+            "draw": {
+              "mode": "lay",
+              "len": 11.5229,
+              "hand": null,
+              "reelArt": "deployed"
+            },
+            "end": "Open",
+            "state": "Flat",
+            "stateSince": 0,
+            "transitions": 0,
+            "blend": 0,
+            "eased": 0,
+            "wobbling": false,
+            "visibleWidth": 0.18,
+            "widthOverWire": 2.88,
+            "meshWidthFlat": 0.1953,
+            "meshWidthPlump": 0.1858,
+            "provider": "none",
+            "signal": false,
+            "flowUntil": null,
+            "tintLiquid": null,
+            "pendingLiquid": null,
+            "credits": 0,
+            "creditedUnits": 0,
+            "netLink": {
+              "a": "pipe@69,63",
+              "b": "RM_LiquidTank@71,74"
+            },
+            "debugFlowing": false,
+            "maxLength": 40,
+            "port": "RM_UniversalPipe",
+            "portKind": "Pipe",
+            "portSide": [
+              0,
+              -1
+            ],
+            "portContact": [
+              69,
+              63
+            ],
+            "footprint": [
+              69,
+              64,
+              2,
+              2
+            ],
+            "start": [
+              70.004,
+              65.689
+            ],
+            "nozzleTip": [
+              70.004,
+              65.689
+            ],
+            "portEnd": [
+              71,
+              75.021
+            ],
+            "onDrawnPort": false,
+            "relayTo": null,
+            "fedBy": [],
+            "endPoint": [
+              70.5,
+              74.5
+            ],
+            "retractReason": null,
+            "retractTick": -1,
+            "look": "Industrial",
+            "rawStyle": "RM_HoseReel_Industrial",
+            "style": "RM_HoseReel_Industrial",
+            "reelState": "deployed",
+            "reelTex": "RimMandrake/FlowWorks/Hose/Styles/Industrial/Reel_Deployed",
+            "hoseTex": {
+              "Binding": "RimMandrake/FlowWorks/Hose/Styles/Industrial/Binding",
+              "Coupling_Bare": "RimMandrake/FlowWorks/Hose/Styles/Industrial/Coupling_Bare",
+              "EndCap_Bare": "RimMandrake/FlowWorks/Hose/Styles/Industrial/EndCap_Bare",
+              "Mouth": "RimMandrake/FlowWorks/Hose/Styles/Industrial/Mouth",
+              "Nozzle_Bare": "RimMandrake/FlowWorks/Hose/Styles/Industrial/Nozzle_Bare",
+              "Strand_Flat": "RimMandrake/FlowWorks/Hose/Styles/Industrial/Strand_Flat",
+              "Strand_Plump": "RimMandrake/FlowWorks/Hose/Styles/Industrial/Strand_Plump"
+            },
+            "history": [],
+            "pathLen": 9.9403,
+            "flatLen": 11.5229,
+            "plumpLen": 11.5229,
+            "poseLen": 11.5229,
+            "straight": 9.3452,
+            "minBendFlat": 1.2783,
+            "minBendPlump": 1.2783,
+            "minBendPose": 1.2783,
+            "selfIntersects": false,
+            "couplings": 2,
+            "reelGraphic": "deployed",
+            "joints": 0,
+            "points": 51,
+            "fellBack": false,
+            "bbox": [
+              68.1196,
+              65.689,
+              70.5,
+              75.021
+            ],
+            "centreCells": [
+              [
+                70,
+                65
+              ],
+              [
+                70,
+                66
+              ],
+              [
+                70,
+                67
+              ],
+              [
+                70,
+                68
+              ],
+              [
+                69,
+                68
+              ],
+              [
+                69,
+                69
+              ],
+              [
+                69,
+                70
+              ],
+              [
+                69,
+                71
+              ],
+              [
+                69,
+                72
+              ],
+              [
+                69,
+                73
+              ],
+              [
+                69,
+                74
+              ],
+              [
+                70,
+                75
+              ]
+            ],
+            "poseCells": [
+              [
+                70,
+                65
+              ],
+              [
+                70,
+                66
+              ],
+              [
+                70,
+                67
+              ],
+              [
+                70,
+                68
+              ],
+              [
+                69,
+                68
+              ],
+              [
+                69,
+                69
+              ],
+              [
+                69,
+                70
+              ],
+              [
+                69,
+                71
+              ],
+              [
+                68,
+                71
+              ],
+              [
+                68,
+                72
+              ],
+              [
+                68,
+                73
+              ],
+              [
+                68,
+                74
+              ],
+              [
+                69,
+                74
+              ],
+              [
+                69,
+                75
+              ],
+              [
+                70,
+                75
+              ]
+            ],
+            "geometryHash": "8559a89cea4da047",
+            "relayEnd": null,
+            "unwalkablePoints": 0,
+            "wallCross": 0,
+            "wallCrossAt": null,
+            "unwalkableAt": []
+          },
+          {
+            "id": 21187,
+            "kind": "Hose",
+            "reel": [
+              78,
+              64
+            ],
+            "far": [
+              79,
+              74
+            ],
+            "laid": true,
+            "layOk": true,
+            "layKeyed": true,
+            "layRunning": false,
+            "layReason": null,
+            "carry": "Laid",
+            "carrier": null,
+            "trail": {
+              "count": 0,
+              "pulled": 8.7581,
+              "last": null,
+              "planned": true
+            },
+            "pending": "None",
+            "pendingAt": null,
+            "wound": 0,
+            "endKind": "Port",
+            "freeEnd": {
+              "cell": [
+                79,
+                74
+              ],
+              "terrain": "Soil",
+              "water": "",
+              "port": "RM_LiquidTank",
+              "portFaction": "New Arrivals",
+              "describe": "coupled to liquid tank"
+            },
+            "draw": {
+              "mode": "lay",
+              "len": 11.4555,
+              "hand": null,
+              "reelArt": "deployed"
+            },
+            "end": "Open",
+            "state": "Flat",
+            "stateSince": 0,
+            "transitions": 0,
+            "blend": 0,
+            "eased": 0,
+            "wobbling": false,
+            "visibleWidth": 0.18,
+            "widthOverWire": 2.88,
+            "meshWidthFlat": 0.1953,
+            "meshWidthPlump": 0.1858,
+            "provider": "none",
+            "signal": false,
+            "flowUntil": null,
+            "tintLiquid": null,
+            "pendingLiquid": null,
+            "credits": 0,
+            "creditedUnits": 0,
+            "netLink": {
+              "a": "pipe@78,63",
+              "b": "RM_LiquidTank@80,74"
+            },
+            "debugFlowing": false,
+            "maxLength": 40,
+            "port": "RM_UniversalPipe",
+            "portKind": "Pipe",
+            "portSide": [
+              0,
+              -1
+            ],
+            "portContact": [
+              78,
+              63
+            ],
+            "footprint": [
+              78,
+              64,
+              2,
+              2
+            ],
+            "start": [
+              79.004,
+              65.756
+            ],
+            "nozzleTip": [
+              79.004,
+              65.756
+            ],
+            "portEnd": [
+              80,
+              75.021
+            ],
+            "onDrawnPort": false,
+            "relayTo": null,
+            "fedBy": [],
+            "endPoint": [
+              79.5,
+              74.5
+            ],
+            "retractReason": null,
+            "retractTick": -1,
+            "look": "Modern",
+            "rawStyle": "RM_HoseReel_Modern",
+            "style": "RM_HoseReel_Modern",
+            "reelState": "deployed",
+            "reelTex": "RimMandrake/FlowWorks/Hose/Styles/Modern/Reel_Deployed",
+            "hoseTex": {
+              "Binding": "RimMandrake/FlowWorks/Hose/Styles/Modern/Binding",
+              "Coupling_Bare": "RimMandrake/FlowWorks/Hose/Styles/Modern/Coupling_Bare",
+              "EndCap_Bare": "RimMandrake/FlowWorks/Hose/Styles/Modern/EndCap_Bare",
+              "Mouth": "RimMandrake/FlowWorks/Hose/Styles/Modern/Mouth",
+              "Nozzle_Bare": "RimMandrake/FlowWorks/Hose/Styles/Modern/Nozzle_Bare",
+              "Strand_Flat": "RimMandrake/FlowWorks/Hose/Styles/Modern/Strand_Flat",
+              "Strand_Plump": "RimMandrake/FlowWorks/Hose/Styles/Modern/Strand_Plump"
+            },
+            "history": [],
+            "pathLen": 9.8733,
+            "flatLen": 11.4555,
+            "plumpLen": 11.4555,
+            "poseLen": 11.4555,
+            "straight": 9.2783,
+            "minBendFlat": 1.2781,
+            "minBendPlump": 1.2781,
+            "minBendPose": 1.2781,
+            "selfIntersects": false,
+            "couplings": 2,
+            "reelGraphic": "deployed",
+            "joints": 0,
+            "points": 51,
+            "fellBack": false,
+            "bbox": [
+              77.123,
+              65.756,
+              79.5,
+              75.021
+            ],
+            "centreCells": [
+              [
+                79,
+                65
+              ],
+              [
+                79,
+                66
+              ],
+              [
+                79,
+                67
+              ],
+              [
+                79,
+                68
+              ],
+              [
+                78,
+                68
+              ],
+              [
+                78,
+                69
+              ],
+              [
+                78,
+                70
+              ],
+              [
+                78,
+                71
+              ],
+              [
+                78,
+                72
+              ],
+              [
+                78,
+                73
+              ],
+              [
+                78,
+                74
+              ],
+              [
+                79,
+                75
+              ]
+            ],
+            "poseCells": [
+              [
+                79,
+                65
+              ],
+              [
+                79,
+                66
+              ],
+              [
+                79,
+                67
+              ],
+              [
+                79,
+                68
+              ],
+              [
+                78,
+                68
+              ],
+              [
+                78,
+                69
+              ],
+              [
+                78,
+                70
+              ],
+              [
+                78,
+                71
+              ],
+              [
+                77,
+                71
+              ],
+              [
+                77,
+                72
+              ],
+              [
+                77,
+                73
+              ],
+              [
+                77,
+                74
+              ],
+              [
+                78,
+                74
+              ],
+              [
+                78,
+                75
+              ],
+              [
+                79,
+                75
+              ]
+            ],
+            "geometryHash": "aa27e20dca6839ec",
+            "relayEnd": null,
+            "unwalkablePoints": 0,
+            "wallCross": 0,
+            "wallCrossAt": null,
+            "unwalkableAt": []
+          },
+          {
+            "id": 21188,
+            "kind": "Hose",
+            "reel": [
+              87,
+              64
+            ],
+            "far": [
+              88,
+              74
+            ],
+            "laid": true,
+            "layOk": true,
+            "layKeyed": true,
+            "layRunning": false,
+            "layReason": null,
+            "carry": "Laid",
+            "carrier": null,
+            "trail": {
+              "count": 0,
+              "pulled": 8.8247,
+              "last": null,
+              "planned": true
+            },
+            "pending": "None",
+            "pendingAt": null,
+            "wound": 0,
+            "endKind": "Port",
+            "freeEnd": {
+              "cell": [
+                88,
+                74
+              ],
+              "terrain": "Soil",
+              "water": "",
+              "port": "RM_LiquidTank",
+              "portFaction": "New Arrivals",
+              "describe": "coupled to liquid tank"
+            },
+            "draw": {
+              "mode": "lay",
+              "len": 11.5241,
+              "hand": null,
+              "reelArt": "deployed"
+            },
+            "end": "Open",
+            "state": "Flat",
+            "stateSince": 0,
+            "transitions": 0,
+            "blend": 0,
+            "eased": 0,
+            "wobbling": false,
+            "visibleWidth": 0.18,
+            "widthOverWire": 2.88,
+            "meshWidthFlat": 0.1953,
+            "meshWidthPlump": 0.1858,
+            "provider": "none",
+            "signal": false,
+            "flowUntil": null,
+            "tintLiquid": null,
+            "pendingLiquid": null,
+            "credits": 0,
+            "creditedUnits": 0,
+            "netLink": {
+              "a": "pipe@87,63",
+              "b": "RM_LiquidTank@89,74"
+            },
+            "debugFlowing": false,
+            "maxLength": 40,
+            "port": "RM_UniversalPipe",
+            "portKind": "Pipe",
+            "portSide": [
+              0,
+              -1
+            ],
+            "portContact": [
+              87,
+              63
+            ],
+            "footprint": [
+              87,
+              64,
+              2,
+              2
+            ],
+            "start": [
+              88.008,
+              65.689
+            ],
+            "nozzleTip": [
+              88.008,
+              65.689
+            ],
+            "portEnd": [
+              89,
+              75.021
+            ],
+            "onDrawnPort": false,
+            "relayTo": null,
+            "fedBy": [],
+            "endPoint": [
+              88.5,
+              74.5
+            ],
+            "retractReason": null,
+            "retractTick": -1,
+            "look": "Futuristic",
+            "rawStyle": "RM_HoseReel_Futuristic",
+            "style": "RM_HoseReel_Futuristic",
+            "reelState": "deployed",
+            "reelTex": "RimMandrake/FlowWorks/Hose/Styles/Futuristic/Reel_Deployed",
+            "hoseTex": {
+              "Binding": "RimMandrake/FlowWorks/Hose/Styles/Futuristic/Binding",
+              "Coupling_Bare": "RimMandrake/FlowWorks/Hose/Styles/Futuristic/Coupling_Bare",
+              "EndCap_Bare": "RimMandrake/FlowWorks/Hose/Styles/Futuristic/EndCap_Bare",
+              "Mouth": "RimMandrake/FlowWorks/Hose/Styles/Futuristic/Mouth",
+              "Nozzle_Bare": "RimMandrake/FlowWorks/Hose/Styles/Futuristic/Nozzle_Bare",
+              "Strand_Flat": "RimMandrake/FlowWorks/Hose/Styles/Futuristic/Strand_Flat",
+              "Strand_Plump": "RimMandrake/FlowWorks/Hose/Styles/Futuristic/Strand_Plump"
+            },
+            "history": [],
+            "pathLen": 9.9404,
+            "flatLen": 11.5241,
+            "plumpLen": 11.5241,
+            "poseLen": 11.5241,
+            "straight": 9.345,
+            "minBendFlat": 1.2782,
+            "minBendPlump": 1.2782,
+            "minBendPose": 1.2782,
+            "selfIntersects": false,
+            "couplings": 2,
+            "reelGraphic": "deployed",
+            "joints": 0,
+            "points": 51,
+            "fellBack": false,
+            "bbox": [
+              86.1199,
+              65.689,
+              88.5,
+              75.021
+            ],
+            "centreCells": [
+              [
+                88,
+                65
+              ],
+              [
+                88,
+                66
+              ],
+              [
+                88,
+                67
+              ],
+              [
+                88,
+                68
+              ],
+              [
+                87,
+                68
+              ],
+              [
+                87,
+                69
+              ],
+              [
+                87,
+                70
+              ],
+              [
+                87,
+                71
+              ],
+              [
+                87,
+                72
+              ],
+              [
+                87,
+                73
+              ],
+              [
+                87,
+                74
+              ],
+              [
+                88,
+                75
+              ]
+            ],
+            "poseCells": [
+              [
+                88,
+                65
+              ],
+              [
+                88,
+                66
+              ],
+              [
+                88,
+                67
+              ],
+              [
+                88,
+                68
+              ],
+              [
+                87,
+                68
+              ],
+              [
+                87,
+                69
+              ],
+              [
+                87,
+                70
+              ],
+              [
+                87,
+                71
+              ],
+              [
+                86,
+                71
+              ],
+              [
+                86,
+                72
+              ],
+              [
+                86,
+                73
+              ],
+              [
+                86,
+                74
+              ],
+              [
+                87,
+                74
+              ],
+              [
+                87,
+                75
+              ],
+              [
+                88,
+                75
+              ]
+            ],
+            "geometryHash": "4940d094483fad2e",
+            "relayEnd": null,
+            "unwalkablePoints": 0,
+            "wallCross": 0,
+            "wallCrossAt": null,
+            "unwalkableAt": []
+          }
+        ]
+      }
+    },
+    {
+      "tool": "jawa/clear_ui",
+      "args": {
+        "all": true
+      },
+      "result": {
+        "success": true,
+        "closed": [
+          "ImmediateWindow",
+          "Dialog_DevPalette",
+          "ImmediateWindow",
+          "ImmediateWindow"
+        ],
+        "closedCount": 4,
+        "remaining": [],
+        "deselected": 0,
+        "hudHidden": true,
+        "hudWasHidden": false,
+        "hudLeaseSeconds": 20,
+        "message": "Closed 4 window(s), deselected 0 thing(s).",
+        "operation": {
+          "OperationId": "op_7b22a11b5a26494d9c616c94ff7aeb14",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 17
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 9
+        }
+      }
+    },
+    {
+      "tool": "rimworld/frame_cell_rect",
+      "args": {
+        "x": 59,
+        "z": 60,
+        "width": 38,
+        "height": 16,
+        "paddingCells": 1
+      },
+      "result": {
+        "success": true,
+        "requestedRect": {
+          "x": 59,
+          "z": 60,
+          "width": 38,
+          "height": 16,
+          "maxX": 96,
+          "maxZ": 75
+        },
+        "paddedRect": {
+          "x": 58,
+          "z": 59,
+          "width": 40,
+          "height": 18,
+          "maxX": 97,
+          "maxZ": 76
+        },
+        "paddingCells": 1,
+        "fullyVisible": true,
+        "rootSizeMode": "current",
+        "requiredRootSize": 12.1524,
+        "appliedRootSize": 24.0,
+        "preparedFrameCount": 122554,
+        "camera": {
+          "success": true,
+          "map": "0",
+          "mapId": "Map_0",
+          "mapIndex": 0,
+          "rootSize": 24.0,
+          "zoomRootSize": 24.0,
+          "zoomRange": "Middle",
+          "sizeRange": {
+            "min": 0.5,
+            "max": 100.0
+          },
+          "cameraZoomExtensionEnabled": false,
+          "mapPosition": {
+            "x": 78,
+            "z": 68
+          },
+          "viewRect": {
+            "minX": 37,
+            "minZ": 43,
+            "maxX": 118,
+            "maxZ": 92,
+            "width": 82,
+            "height": 50
+          }
+        },
+        "operation": {
+          "OperationId": "op_a67c50e1671944c59087c921fb858b74",
+          "Status": "Completed",
+          "Success": true,
+          "DurationMs": 85
+        },
+        "state": {
+          "programState": "Playing",
+          "hasCurrentGame": true,
+          "paused": true,
+          "timeSpeed": "Paused",
+          "tick": 9
+        }
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "joints",
+      "result": {
+        "success": true,
+        "cmd": "joints",
+        "tolerance": 0.05,
+        "total": 24,
+        "bad": 0,
+        "unmeasured": 0,
+        "reels": 4,
+        "joints": [
+          {
+            "reel": 21185,
+            "at": [
+              60,
+              64
+            ],
+            "rot": 0,
+            "look": "Scrapper",
+            "kind": "feed_port_end",
+            "ok": true,
+            "gap": 0.0,
+            "where": [
+              60.5,
+              63.5
+            ],
+            "note": "RM_UniversalPipe"
+          },
+          {
+            "reel": 21185,
+            "at": [
+              60,
+              64
+            ],
+            "rot": 0,
+            "look": "Scrapper",
+            "kind": "feed_under_reel",
+            "ok": true,
+            "gap": 0.0,
+            "where": [
+              60.688,
+              65.0
+            ],
+            "note": "link runs in under the reel until its picture hides it"
+          },
+          {
+            "reel": 21185,
+            "at": [
+              60,
+              64
+            ],
+            "rot": 0,
+            "look": "Scrapper",
+            "kind": "reel_end",
+            "ok": true,
+            "gap": 0.0,
+            "where": [
+              61.008,
+              66.133
+            ],
+            "note": "coupling face 0.070 from the tip (seat 0.07); strand starts 0.514 back, 0.000 off the axis"
+          },
+          {
+            "reel": 21185,
+            "at": [
+              60,
+              64
+            ],
+            "rot": 0,
+            "look": "Scrapper",
+            "kind": "collar_box",
+            "ok": true,
+            "gap": 0.0,
+            "where": [
+              61.008,
+              65.82
+            ],
+            "note": "reel_end: drawn collar box (size 0.438) vs the laid nozzle tip [61.008,65.689]"
+          },
+          {
+            "reel": 21185,
+            "at": [
+              60,
+              64
+            ],
+            "rot": 0,
+            "look": "Scrapper",
+            "kind": "free_port_end",
+            "ok": true,
+            "gap": 0.0,
+            "where": [
+              62.0,
+              75.021
+            ],
+            "note": "RM_LiquidTank port at [62.000,75.021]"
+          },
+          {
+            "reel": 21185,
+            "at": [
+              60,
+              64
+            ],
+            "rot": 0,
+            "look": "Scrapper",
+            "kind": "collar_box",
+            "ok": true,
+            "gap": 0.0,
+            "where": [
+              61.799,
+              75.021
+            ],
+            "note": "port_end: drawn collar box (size 0.438) vs RM_LiquidTank port [62.000,75.021]"
+          },
+          {
+            "reel": 21186,
+            "at": [
+              69,
+              64
+            ],
+            "rot": 0,
+            "look": "Industrial",
+            "kind": "feed_port_end",
+            "ok": true,
+            "gap": 0.0,
+            "where": [
+              69.5,
+              63.5
+            ],
+            "note": "RM_UniversalPipe"
+          },
+          {
+            "reel": 21186,
+            "at": [
+              69,
+              64
+            ],
+            "rot": 0,
+            "look": "Industrial",
+            "kind": "feed_under_reel",
+            "ok": true,
+            "gap": 0.0,
+            "where": [
+              69.688,
+              65.0
+            ],
+            "note": "link runs in under the reel until its picture hides it"
+          },
+          {
+            "reel": 21186,
+            "at": [
+              69,
+              64
+            ],
+            "rot": 0,
+            "look": "Industrial",
+            "kind": "reel_end",
+            "ok": true,
+            "gap": 0.0,
+            "where": [
+              70.004,
+              66.133
+            ],
+            "note": "coupling face 0.070 from the tip (seat 0.07); strand starts 0.514 back, 0.000 off the axis"
+          },
+          {
+            "reel": 21186,
+            "at": [
+              69,
+              64
+            ],
+            "rot": 0,
+            "look": "Industrial",
+            "kind": "collar_box",
+            "ok": true,
+            "gap": 0.0,
+            "where": [
+              70.004,
+              65.82
+            ],
+            "note": "reel_end: drawn collar box (size 0.438) vs the laid nozzle tip [70.004,65.689]"
+          },
+          {
+            "reel": 21186,
+            "at": [
+              69,
+              64
+            ],
+            "rot": 0,
+            "look": "Industrial",
+            "kind": "free_port_end",
+            "ok": true,
+            "gap": 0.0,
+            "where": [
+              71.0,
+              75.021
+            ],
+            "note": "RM_LiquidTank port at [71.000,75.021]"
+          },
+          {
+            "reel": 21186,
+            "at": [
+              69,
+              64
+            ],
+            "rot": 0,
+            "look": "Industrial",
+            "kind": "collar_box",
+            "ok": true,
+            "gap": 0.0,
+            "where": [
+              70.799,
+              75.021
+            ],
+            "note": "port_end: drawn collar box (size 0.438) vs RM_LiquidTank port [71.000,75.021]"
+          },
+          {
+            "reel": 21187,
+            "at": [
+              78,
+              64
+            ],
+            "rot": 0,
+            "look": "Modern",
+            "kind": "feed_port_end",
+            "ok": true,
+            "gap": 0.0,
+            "where": [
+              78.5,
+              63.5
+            ],
+            "note": "RM_UniversalPipe"
+          },
+          {
+            "reel": 21187,
+            "at": [
+              78,
+              64
+            ],
+            "rot": 0,
+            "look": "Modern",
+            "kind": "feed_under_reel",
+            "ok": true,
+            "gap": 0.0,
+            "where": [
+              78.656,
+              65.0
+            ],
+            "note": "link runs in under the reel until its picture hides it"
+          },
+          {
+            "reel": 21187,
+            "at": [
+              78,
+              64
+            ],
+            "rot": 0,
+            "look": "Modern",
+            "kind": "reel_end",
+            "ok": true,
+            "gap": 0.0,
+            "where": [
+              79.004,
+              66.2
+            ],
+            "note": "coupling face 0.070 from the tip (seat 0.07); strand starts 0.514 back, 0.000 off the axis"
+          },
+          {
+            "reel": 21187,
+            "at": [
+              78,
+              64
+            ],
+            "rot": 0,
+            "look": "Modern",
+            "kind": "collar_box",
+            "ok": true,
+            "gap": 0.0,
+            "where": [
+              79.004,
+              65.887
+            ],
+            "note": "reel_end: drawn collar box (size 0.438) vs the laid nozzle tip [79.004,65.756]"
+          },
+          {
+            "reel": 21187,
+            "at": [
+              78,
+              64
+            ],
+            "rot": 0,
+            "look": "Modern",
+            "kind": "free_port_end",
+            "ok": true,
+            "gap": 0.0,
+            "where": [
+              80.0,
+              75.021
+            ],
+            "note": "RM_LiquidTank port at [80.000,75.021]"
+          },
+          {
+            "reel": 21187,
+            "at": [
+              78,
+              64
+            ],
+            "rot": 0,
+            "look": "Modern",
+            "kind": "collar_box",
+            "ok": true,
+            "gap": 0.0,
+            "where": [
+              79.799,
+              75.021
+            ],
+            "note": "port_end: drawn collar box (size 0.438) vs RM_LiquidTank port [80.000,75.021]"
+          },
+          {
+            "reel": 21188,
+            "at": [
+              87,
+              64
+            ],
+            "rot": 0,
+            "look": "Futuristic",
+            "kind": "feed_port_end",
+            "ok": true,
+            "gap": 0.0,
+            "where": [
+              87.5,
+              63.5
+            ],
+            "note": "RM_UniversalPipe"
+          },
+          {
+            "reel": 21188,
+            "at": [
+              87,
+              64
+            ],
+            "rot": 0,
+            "look": "Futuristic",
+            "kind": "feed_under_reel",
+            "ok": true,
+            "gap": 0.0,
+            "where": [
+              87.688,
+              65.0
+            ],
+            "note": "link runs in under the reel until its picture hides it"
+          },
+          {
+            "reel": 21188,
+            "at": [
+              87,
+              64
+            ],
+            "rot": 0,
+            "look": "Futuristic",
+            "kind": "reel_end",
+            "ok": true,
+            "gap": 0.0,
+            "where": [
+              88.008,
+              66.133
+            ],
+            "note": "coupling face 0.070 from the tip (seat 0.07); strand starts 0.514 back, 0.000 off the axis"
+          },
+          {
+            "reel": 21188,
+            "at": [
+              87,
+              64
+            ],
+            "rot": 0,
+            "look": "Futuristic",
+            "kind": "collar_box",
+            "ok": true,
+            "gap": 0.0,
+            "where": [
+              88.008,
+              65.82
+            ],
+            "note": "reel_end: drawn collar box (size 0.438) vs the laid nozzle tip [88.008,65.689]"
+          },
+          {
+            "reel": 21188,
+            "at": [
+              87,
+              64
+            ],
+            "rot": 0,
+            "look": "Futuristic",
+            "kind": "free_port_end",
+            "ok": true,
+            "gap": 0.0,
+            "where": [
+              89.0,
+              75.021
+            ],
+            "note": "RM_LiquidTank port at [89.000,75.021]"
+          },
+          {
+            "reel": 21188,
+            "at": [
+              87,
+              64
+            ],
+            "rot": 0,
+            "look": "Futuristic",
+            "kind": "collar_box",
+            "ok": true,
+            "gap": 0.0,
+            "where": [
+              88.799,
+              75.021
+            ],
+            "note": "port_end: drawn collar box (size 0.438) vs RM_LiquidTank port [89.000,75.021]"
+          }
+        ],
+        "crossings": []
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "tank:62,74",
+      "result": {
+        "success": true,
+        "cmd": "tank:62,74",
+        "id": 21181,
+        "liquid": null,
+        "units": 0,
+        "capacity": 160000,
+        "tick": 9
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "tank:71,74",
+      "result": {
+        "success": true,
+        "cmd": "tank:71,74",
+        "id": 21182,
+        "liquid": null,
+        "units": 0,
+        "capacity": 160000,
+        "tick": 9
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "tank:80,74",
+      "result": {
+        "success": true,
+        "cmd": "tank:80,74",
+        "id": 21183,
+        "liquid": null,
+        "units": 0,
+        "capacity": 160000,
+        "tick": 9
+      }
+    },
+    {
+      "tool": "hose_probe",
+      "args": "tank:89,74",
+      "result": {
+        "success": true,
+        "cmd": "tank:89,74",
+        "id": 21184,
+        "liquid": null,
+        "units": 0,
+        "capacity": 160000,
+        "tick": 9
+      }
+    }
+  ],
+  "site": {
+    "site": "calm",
+    "save": "RM_TestSite_calm_v3",
+    "utc": "2026-12-07T09:39:52Z",
+    "problems": [],
+    "load_s": 2.7,
+    "quietMap": {
+      "profile": "quiet_site",
+      "suite": "isolated",
+      "row": "test_site_saves_load_calm",
+      "topic": null,
+      "controls": [
+        {
+          "name": "threat_structures_cleared",
+          "what": "hostile threat structures vanished at setup (vitals classifier: turret, spawner, dormant, condition causer, non-humanlike faction); keep_defs spared",
+          "hides": "hive/infestation/mech-cluster interactions; insect-faction behaviour on the site",
+          "readBack": {
+            "removed": [],
+            "threatsAfter": 0,
+            "kept": 0,
+            "errors": []
+          }
+        },
+        {
+          "name": "hostiles_removed",
+          "what": "hostile pawns present at setup removed by Vanish (no death action, no corpse)",
+          "hides": "combat interactions with the mod's things",
+          "readBack": {
+            "acted": 0,
+            "residue": []
+          }
+        },
+        {
+          "name": "proximity_letters_sent",
+          "what": "every CompProximityLetter marked sent (the mapgen void monolith's 'Fallen monolith')",
+          "hides": "the Anomaly monolith discovery letter and any mod building's proximity letter",
+          "readBack": {
+            "letters": [
+              [
+                "VoidMonolith",
+                "Fallen monolith",
+                true
+              ]
+            ],
+            "unsentAfter": 0
+          }
+        },
+        {
+          "name": "modal_broker",
+          "what": "explicit window handlers only (MODAL_HANDLERS); an unknown force-pause window is CAPTURED and blocks the row, never closed blindly; the same window still open after its handler escalates",
+          "hides": "the handled dialog's other choices (VEF new-faction: 'Do nothing' means the faction is not spawned)",
+          "readBack": {
+            "handled": [
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 948,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:811:4:18",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 949,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:812:4:18",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 950,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:813:4:18",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 951,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:814:4:18",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 952,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:815:4:21",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 953,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:816:4:21",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 954,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:817:4:21",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 955,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:818:4:24",
+                "closed": true,
+                "error": null
+              },
+              {
+                "type": "VEF.Factions.Dialog_NewFactionSpawning",
+                "window": 956,
+                "title": null,
+                "handler": "click Do nothing",
+                "target": "ui-element:819:4:24",
+                "closed": true,
+                "error": null
+              }
+            ],
+            "unknown": []
+          }
+        }
+      ],
+      "notSuppressed": [
+        "active quests and their parts (never ended by default: ending a quest changes the world)",
+        "scenario parts (ScenPart_CreateIncident ticks outside the storyteller)",
+        "existing game conditions, map/world/game components and mod tickers",
+        "hives and other pawn-spawning structures, births, egg hatching, breeders",
+        "pending drop pods / shuttles / transporters, caravans and world pawns arriving",
+        "weather transitions, fires, existing hostile behaviour"
+      ],
+      "keepDefs": [],
+      "events": [],
+      "problems": [],
+      "verify": null,
+      "arrivals": [],
+      "note": "enableStoryteller is not saved with the game: re-apply after any load"
+    },
+    "sky": {
+      "weather": [
+        {
+          "after": "Clear",
+          "ok": true
+        },
+        {
+          "after": "Clear",
+          "ok": true
+        }
+      ],
+      "extinguished": 0,
+      "strayFires": 0,
+      "verified": true,
+      "error": null
+    },
+    "check": {
+      "site": "calm",
+      "utc": "2026-12-07T09:39:56Z",
+      "problems": [],
+      "map": {
+        "tile": 112579,
+        "mapId": 0,
+        "sizeX": 250,
+        "sizeZ": 250,
+        "mapBiome": "AridShrubland",
+        "outdoorTempNow": 13.9428425
+      },
+      "foggedCells": 0,
+      "triggers": 0,
+      "danger": [],
+      "ruins": 0,
+      "hostiles": [],
+      "threatStructures": [],
+      "fires": 0,
+      "weather": {
+        "current": "Clear",
+        "rainRate": 0.0
+      },
+      "colonists": [
+        [
+          "Human475",
+          false
+        ],
+        [
+          "Human478",
+          false
+        ],
+        [
+          "Human483",
+          false
+        ]
+      ],
+      "verified": true
+    },
+    "ready_s": 4.9,
+    "verified": true
+  },
+  "scene": "scene_reel_deployed",
+  "rows": [
+    {
+      "id": "RD_Scrapper_deployed_to_outlet",
+      "status": "PASS",
+      "kind": "MOD",
+      "detail": "{'layOk': True, 'laid': True, 'censusLayOk': True, 'reelState': 'deployed', 'look': 'Scrapper', 'unsettled': None, 'end': (61, 74)}"
+    },
+    {
+      "id": "RD_Scrapper_pipe_is_the_port",
+      "status": "PASS",
+      "kind": "MOD",
+      "detail": "[{'reel': 21185, 'at': [60, 64], 'rot': 0, 'look': 'Scrapper', 'kind': 'feed_port_end', 'ok': True, 'gap': 0.0, 'where': [60.5, 63.5], 'note': 'RM_UniversalPipe'}]"
+    },
+    {
+      "id": "RD_Scrapper_feed_hidden_under_base",
+      "status": "PASS",
+      "kind": "MOD",
+      "detail": "[{'reel': 21185, 'at': [60, 64], 'rot': 0, 'look': 'Scrapper', 'kind': 'feed_under_reel', 'ok': True, 'gap': 0.0, 'where': [60.688, 65.0], 'note': 'link runs in under the reel until its picture hides it'}]"
+    },
+    {
+      "id": "RD_Scrapper_hose_leaves_at_nozzle",
+      "status": "PASS",
+      "kind": "MOD",
+      "detail": "[{'reel': 21185, 'at': [60, 64], 'rot': 0, 'look': 'Scrapper', 'kind': 'reel_end', 'ok': True, 'gap': 0.0, 'where': [61.008, 66.133], 'note': 'coupling face 0.070 from the tip (seat 0.07); strand starts 0.514 back, 0.000 off the axis'}]"
+    },
+    {
+      "id": "RD_Industrial_deployed_to_outlet",
+      "status": "PASS",
+      "kind": "MOD",
+      "detail": "{'layOk': True, 'laid': True, 'censusLayOk': True, 'reelState': 'deployed', 'look': 'Industrial', 'unsettled': None, 'end': (70, 74)}"
+    },
+    {
+      "id": "RD_Industrial_pipe_is_the_port",
+      "status": "PASS",
+      "kind": "MOD",
+      "detail": "[{'reel': 21186, 'at': [69, 64], 'rot': 0, 'look': 'Industrial', 'kind': 'feed_port_end', 'ok': True, 'gap': 0.0, 'where': [69.5, 63.5], 'note': 'RM_UniversalPipe'}]"
+    },
+    {
+      "id": "RD_Industrial_feed_hidden_under_base",
+      "status": "PASS",
+      "kind": "MOD",
+      "detail": "[{'reel': 21186, 'at': [69, 64], 'rot': 0, 'look': 'Industrial', 'kind': 'feed_under_reel', 'ok': True, 'gap': 0.0, 'where': [69.688, 65.0], 'note': 'link runs in under the reel until its picture hides it'}]"
+    },
+    {
+      "id": "RD_Industrial_hose_leaves_at_nozzle",
+      "status": "PASS",
+      "kind": "MOD",
+      "detail": "[{'reel': 21186, 'at': [69, 64], 'rot': 0, 'look': 'Industrial', 'kind': 'reel_end', 'ok': True, 'gap': 0.0, 'where': [70.004, 66.133], 'note': 'coupling face 0.070 from the tip (seat 0.07); strand starts 0.514 back, 0.000 off the axis'}]"
+    },
+    {
+      "id": "RD_Modern_deployed_to_outlet",
+      "status": "PASS",
+      "kind": "MOD",
+      "detail": "{'layOk': True, 'laid': True, 'censusLayOk': True, 'reelState': 'deployed', 'look': 'Modern', 'unsettled': None, 'end': (79, 74)}"
+    },
+    {
+      "id": "RD_Modern_pipe_is_the_port",
+      "status": "PASS",
+      "kind": "MOD",
+      "detail": "[{'reel': 21187, 'at': [78, 64], 'rot': 0, 'look': 'Modern', 'kind': 'feed_port_end', 'ok': True, 'gap': 0.0, 'where': [78.5, 63.5], 'note': 'RM_UniversalPipe'}]"
+    },
+    {
+      "id": "RD_Modern_feed_hidden_under_base",
+      "status": "PASS",
+      "kind": "MOD",
+      "detail": "[{'reel': 21187, 'at': [78, 64], 'rot': 0, 'look': 'Modern', 'kind': 'feed_under_reel', 'ok': True, 'gap': 0.0, 'where': [78.656, 65.0], 'note': 'link runs in under the reel until its picture hides it'}]"
+    },
+    {
+      "id": "RD_Modern_hose_leaves_at_nozzle",
+      "status": "PASS",
+      "kind": "MOD",
+      "detail": "[{'reel': 21187, 'at': [78, 64], 'rot': 0, 'look': 'Modern', 'kind': 'reel_end', 'ok': True, 'gap': 0.0, 'where': [79.004, 66.2], 'note': 'coupling face 0.070 from the tip (seat 0.07); strand starts 0.514 back, 0.000 off the axis'}]"
+    },
+    {
+      "id": "RD_Futuristic_deployed_to_outlet",
+      "status": "PASS",
+      "kind": "MOD",
+      "detail": "{'layOk': True, 'laid': True, 'censusLayOk': True, 'reelState': 'deployed', 'look': 'Futuristic', 'unsettled': None, 'end': (88, 74)}"
+    },
+    {
+      "id": "RD_Futuristic_pipe_is_the_port",
+      "status": "PASS",
+      "kind": "MOD",
+      "detail": "[{'reel': 21188, 'at': [87, 64], 'rot': 0, 'look': 'Futuristic', 'kind': 'feed_port_end', 'ok': True, 'gap': 0.0, 'where': [87.5, 63.5], 'note': 'RM_UniversalPipe'}]"
+    },
+    {
+      "id": "RD_Futuristic_feed_hidden_under_base",
+      "status": "PASS",
+      "kind": "MOD",
+      "detail": "[{'reel': 21188, 'at': [87, 64], 'rot': 0, 'look': 'Futuristic', 'kind': 'feed_under_reel', 'ok': True, 'gap': 0.0, 'where': [87.688, 65.0], 'note': 'link runs in under the reel until its picture hides it'}]"
+    },
+    {
+      "id": "RD_Futuristic_hose_leaves_at_nozzle",
+      "status": "PASS",
+      "kind": "MOD",
+      "detail": "[{'reel': 21188, 'at': [87, 64], 'rot': 0, 'look': 'Futuristic', 'kind': 'reel_end', 'ok': True, 'gap': 0.0, 'where': [88.008, 66.133], 'note': 'coupling face 0.070 from the tip (seat 0.07); strand starts 0.514 back, 0.000 off the axis'}]"
+    },
+    {
+      "id": "RD_no_liquid_made_or_lost",
+      "status": "PASS",
+      "kind": "MOD",
+      "detail": "{'tankUnitsBefore': [0, 0, 0, 0], 'tankUnitsAfter': [0, 0, 0, 0], 'want': 'every empty tank stays 0 (no pump, no source)'}"
+    },
+    {
+      "id": "RD_no_new_error_line",
+      "status": "PASS",
+      "kind": "MOD",
+      "detail": "{'errors': [], 'count': 0, 'lostEntries': 0}"
+    }
+  ],
+  "status": "PASS",
+  "finished": 1796636411.878636
+}

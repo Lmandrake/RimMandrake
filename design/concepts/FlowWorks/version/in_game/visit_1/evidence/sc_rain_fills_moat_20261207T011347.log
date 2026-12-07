@@ -1,0 +1,2 @@
+FAIL \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_ONE_RUN_TWO.det\design\concepts\FlowWorks\version\in_game\visit_1\evidence\sc_rain_fills_moat_20261207T011347.json AssertionError("rows not all PASS: [('RFM_open_rises_heavy_and_black', 'FAIL'), ('RFM_roofed_and_fuel_stay_dry', 'PASS'), ('RFM_no_new_error_line', 'PASS')]")
+[bridge split] 14.9 s wall: load 0.3 / ticks 0.1 / reads 1.1 / other 2.1 / outside calls 11.2 s

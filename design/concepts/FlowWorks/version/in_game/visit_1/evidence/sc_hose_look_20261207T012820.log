@@ -1,0 +1,5 @@
+PASS \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_ONE_RUN_TWO.det\design\concepts\FlowWorks\version\in_game\visit_1\evidence\sc_hose_look_20261207T012820.json 
+[bridge split] 51.2 s wall: load 0.4 / ticks 21.1 / reads 1.7 / other 6.2 / outside calls 21.8 s
+[bridge split] WARN 336 calls of jawa/mod_settings_fields (2.4 s): batch them
+[bridge split] WARN 159 calls of jawa/safe_advance (21.1 s): batch them
+[bridge split] WARN 57 calls of jawa/window_list_close (0.3 s): batch them

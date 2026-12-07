@@ -1,0 +1,6 @@
+site save calm: CLEAN load 3.2s ready 5.5s 
+extensions: {'PASS': 4} in 79.9s -> \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_ONE_RUN_TWO.det\design\concepts\FlowWorks\version\in_game\visit_1\evidence\sc_dig_and_read_20261207T014055.json
+[modcheck] chain plot_H_depth_ladder START 09:41:26Z
+[modcheck] chain plot_H_depth_ladder END 50s PASS=4 FAIL=0 UNMEASURED=0 NOT_RUN=0 hold=3.0s body=46.6s teardown=0.5s
+[bridge split] 80.1 s wall: load 0.0 / ticks 1.5 / reads 1.7 / other 38.8 / outside calls 38.1 s
+[bridge split] WARN 118 calls of jawa/time_clock (0.9 s): batch them

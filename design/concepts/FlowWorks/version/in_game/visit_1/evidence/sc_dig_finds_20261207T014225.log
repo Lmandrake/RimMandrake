@@ -1,0 +1,6 @@
+site save calm: CLEAN load 2.5s ready 4.7s 
+extensions: {'PASS': 3} in 35.4s -> \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_ONE_RUN_TWO.det\design\concepts\FlowWorks\version\in_game\visit_1\evidence\sc_dig_finds_20261207T014225.json
+[modcheck] chain dig_finds START 09:42:47Z
+[modcheck] chain dig_finds END 14s PASS=3 FAIL=0 UNMEASURED=0 NOT_RUN=0 hold=2.5s body=10.9s teardown=0.5s
+[bridge split] 35.5 s wall: load 0.0 / ticks 2.2 / reads 2.0 / other 4.3 / outside calls 27.0 s
+[bridge split] WARN 103 calls of jawa/time_clock (0.7 s): batch them

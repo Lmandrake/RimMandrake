@@ -1,0 +1,232 @@
+{
+ "script": "suspension_bridge_proof.py",
+ "started": "2026-12-07T01:52:45",
+ "rows": [
+  {
+   "id": "SB_drag_6_timber_builds",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "read": "BUILD ok=True anchors=2 decks=6 blueprints=0 records=1 reason=-"
+   }
+  },
+  {
+   "id": "SB_path_crosses_on_deck",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "read": "PATH found=True cells=10 decked=6",
+    "walls": true
+   }
+  },
+  {
+   "id": "SB_load_over_rating_whole_span_falls",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "empty": "SPAN tier=timber load=0.0 rating=600 state=Ok decks=6 railings=False deckNotches=0 span=1/1 line=Load 0 / 600 kg",
+    "before": "SPAN tier=timber load=623.3 rating=600 state=Over decks=6 railings=False deckNotches=0 span=1/1 line=Load 623 / 600 kg",
+    "inspect_line": "Load",
+    "after": "SPAN tier=timber load=0.0 rating=600 state=Ok decks=0 railings=False deckNotches=0 span=1/1 line=Load 0 / 600 kg",
+    "riders": 1,
+    "fell": 1,
+    "hurt": 1,
+    "healthSeen": true,
+    "cells": [
+     [
+      141,
+      140,
+      141,
+      140
+     ]
+    ],
+    "originZ": 140,
+    "ballast": true,
+    "afterSpans": [
+     "SPAN tier=timber load=0.0 rating=600 state=Ok decks=0 railings=False deckNotches=0 span=1/1 line=Load 0 / 600 kg",
+     "SPAN tier=timber load=0.0 rating=600 state=Ok decks=0 railings=False deckNotches=0 span=1/1 line=Load 0 / 600 kg"
+    ]
+   }
+  },
+  {
+   "id": "SB_drag_9_timber_refused",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "read": "BUILD ok=False anchors=0 decks=0 blueprints=0 records=0 reason=A timber suspension bridge spans at most 8 squares between supports (this span: 9). Fill a ground island back in (cheap) or build a tower on the hole floor (very expensive) to go further."
+   }
+  },
+  {
+   "id": "SB_rails_off_some_fall",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "read": "KNOCK trials=20 fell=4 railed=False edge=True",
+    "build": "BUILD ok=True anchors=2 decks=4 blueprints=0 records=1 reason=-"
+   }
+  },
+  {
+   "id": "SB_rails_on_nobody_falls",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "rails": "RAILS on=True railed=4",
+    "read": "KNOCK trials=20 fell=0 railed=True edge=True",
+    "build": "BUILD ok=True anchors=2 decks=4 blueprints=0 records=1 reason=-"
+   }
+  },
+  {
+   "id": "SB_anchor_lost_swings_from_that_end",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "read": "SWING 141,152@187 142,152@207 143,152@227 144,152@247",
+    "lane": [
+     [
+      141,
+      187
+     ],
+     [
+      142,
+      207
+     ],
+     [
+      143,
+      227
+     ],
+     [
+      144,
+      247
+     ]
+    ],
+    "build": "BUILD ok=True anchors=2 decks=4 blueprints=0 records=1 reason=-",
+    "destroy": {
+     "success": true,
+     "message": "Destroyed 1 thing(s) across 1 cell(s).",
+     "destroyed": 1
+    }
+   }
+  },
+  {
+   "id": "SB_vanilla_bridge_refused_over_dug",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "read": "VANILLA accepted=False reason=Use a suspension bridge over dug ground"
+   }
+  },
+  {
+   "id": "SB_settings_off_no_button_never_breaks",
+   "status": "UNMEASURED",
+   "class": "MOD",
+   "detail": {
+    "owed": true,
+    "why": "OWED: toggle suspensionBridgesBuildable / suspensionWeightCollapse via jawa/mod_settings_field on RimMandrake.FlowWorks.Pits.RM_SuspensionSettings and re-run LOAD; not scripted yet"
+   }
+  },
+  {
+   "id": "UND_floor_path_walks_under",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "read": "UNDERPATH found=True cells=8 decked=2 view=floor",
+    "reachAfter": {
+     "paused_polls": 0,
+     "ticks": 0
+    }
+   }
+  },
+  {
+   "id": "UND_both_arrive",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "a": [
+     148,
+     180
+    ],
+    "b": [
+     144,
+     182
+    ]
+   }
+  }
+ ],
+ "args": {
+  "out": "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_ONE_RUN_TWO.det\\design\\concepts\\FlowWorks\\version\\in_game\\visit_1\\evidence\\sc_hung_bridge_20261207T015245.json",
+  "origin": "140,140",
+  "fresh_map": false,
+  "river": "",
+  "lake": "",
+  "sea": "",
+  "only": "posts,under",
+  "mock": false
+ },
+ "mode": "live",
+ "mod": "FlowWorks",
+ "mod_hash": "62adb28dbafc6e23df37a7d2c2e20e64771c5a4c3e4e0ce291cb0e640b10b425",
+ "manifest": {
+  "schema": 1,
+  "script": "northstar/suspension_bridge_proof.py",
+  "runtime": "b5fe0db828f983822bc6ca3e3b581705df6c904a50c9b06f07ded711da337bc7",
+  "test": null,
+  "test_files": [],
+  "unresolved": [
+   "manifest: ValueError: path is on mount 'D:', start on mount '\\\\\\\\wsl.localhost\\\\Ubuntu'"
+  ]
+ },
+ "env": {
+  "running": [
+   "brrainz.harmony",
+   "ludeon.rimworld",
+   "ludeon.rimworld.royalty",
+   "ludeon.rimworld.ideology",
+   "ludeon.rimworld.biotech",
+   "ludeon.rimworld.anomaly",
+   "ludeon.rimworld.odyssey",
+   "brrainz.rimbridgeserver",
+   "dubwise.dubsbadhygiene.lite",
+   "owlchemist.cherrypicker",
+   "oskarpotocki.vanillafactionsexpanded.core",
+   "ray1203.simplecamerasetting",
+   "toastyman.moreritualseats",
+   "vanillaexpanded.vchemfuele",
+   "void.charactereditor",
+   "mandrake.rm.gimmesomeslack",
+   "mandrake.rm.flowworks",
+   "mandrake.rm.hugethings",
+   "mandrake.rm.luminouspigment",
+   "mandrake.rm.patches",
+   "mandrake.rm.biomes",
+   "mandrake.rm.ignition"
+  ],
+  "assembly_sha256": "38b95607d459fdabd8e5a9968ce61c12d716049ef1a56a24acbfac964d434a67"
+ },
+ "site_calm": {
+  "ok": true,
+  "storyteller": {
+   "enableStoryteller": false,
+   "enableRandomMentalStates": false,
+   "enableRandomDiseases": false,
+   "logRaidInfo": true,
+   "threatScale": 0.0,
+   "allowBigThreats": false
+  },
+  "wildSpawner": "blocked (read back)",
+  "removed": {
+   "removed": [],
+   "left": []
+  },
+  "threatStructures": {
+   "removed": [],
+   "threatsAfter": 0,
+   "error": null
+  },
+  "fed": [
+   "Human475",
+   "Human478",
+   "Human483"
+  ]
+ },
+ "finished": "2026-12-07T01:53:58"
+}
