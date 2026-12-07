@@ -296,8 +296,11 @@ def read_copy(path=None, *, now=None, max_age_s=STALE_COPY_S):
     rev = doc.get("rev")
     if type(rev) is not int or rev < 0 or type(sent_at) not in (int, float) or not math.isfinite(sent_at):
         raise S.SettingUnreadable(f"control snapshot missing rev or sent_at in {p}")
-    if not isinstance(doc.get("settings"), dict) or not isinstance(doc.get("owner_holds"), dict):
-        raise S.SettingUnreadable(f"control snapshot missing settings or owner_holds in {p}")
+    if not isinstance(doc.get("settings"), dict):
+        raise S.SettingUnreadable(f"control snapshot missing or invalid settings in {p}")
+    for field, holds in (("owner_holds", doc.get("owner_holds")), ("mod_switches", doc.get("mod_switches", {}))):
+        if not isinstance(holds, dict) or any(not isinstance(row, dict) for row in holds.values()):
+            raise S.SettingUnreadable(f"control snapshot missing or invalid {field} in {p}")
     ts = float(time.time() if now is None else now)
     age = ts - float(sent_at)
     if age > max_age_s:

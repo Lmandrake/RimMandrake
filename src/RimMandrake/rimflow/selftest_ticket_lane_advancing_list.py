@@ -134,6 +134,9 @@ def t_snapshot_mode_reads_single_advancing_list():
     with _store_env() as (tmp, db):
         S.set_values({"ticket_lane.game_work_pause.on": True}, "test pause on", p=db)
         S.set_values({"mod_pipeline.advancing": ["GimmeSomeSlack"]}, "test advancing", p=db)
+        C.queue_act("add", "Pyrelands", "add Pyrelands via queue", mods=["GimmeSomeSlack"], p=db)
+        C.queue_act("drop", "GimmeSomeSlack", "drop GimmeSomeSlack via queue",
+                    mods=["GimmeSomeSlack", "Pyrelands"], p=db)
         snap_file = tmp / "snapshot.json"
         now = time.time()
         payload = SNAP.build(p=db, now=now)
@@ -141,8 +144,8 @@ def t_snapshot_mode_reads_single_advancing_list():
         with patch.dict(os.environ, {"RM_CONTROL_SNAPSHOT": str(snap_file),
                                      "RM_CONTROL_DB": str(tmp / "nonexistent.db")}):
             gp = LD._game_pause_setting()
-            ok(gp.get("on") is True and gp.get("advancing_mods") == ["GimmeSomeSlack"],
-               "snapshot mode reads mod_pipeline.advancing without old key (got %r)" % (gp,))
+            ok(gp.get("on") is True and gp.get("advancing_mods") == ["Pyrelands"],
+               "snapshot mode reads the effective queue without the old key (got %r)" % (gp,))
             # Stale snapshot fails closed.
             SNAP.write_local(SNAP.build(p=db, now=now - SNAP.STALE_COPY_S - 30), snap_file)
             try:

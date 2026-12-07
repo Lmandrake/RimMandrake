@@ -1229,6 +1229,13 @@ def t_a_stale_copy_stops_new_work_on_stevedesktop(tmp):
             assert sw_stale and HWS.UNREADABLE in sw_stale and "stale" in sw_stale, sw_stale
             ok_stale, detail = SNAP.check_fresh()
             assert not ok_stale and "stale" in detail and "age" in detail, detail
+            # Valid JSON with malformed hold data must also stop.
+            malformed_payload = SNAP.build(p=db, now=now)
+            malformed_payload["mod_switches"] = [1]
+            SNAP.write_local(malformed_payload, snap_file)
+            refused(S.SettingUnreadable, SNAP.snapshot_holds, "mod_switches")
+            ok_malformed, detail = SNAP.check_fresh()
+            assert not ok_malformed and "mod_switches" in detail, detail
             # Corrupt and missing copies also stop.
             snap_file.write_text("{corrupt", encoding="utf-8")
             refused(S.SettingUnreadable, lambda: S.setting("ticket_lane.enabled"), "unreadable")
