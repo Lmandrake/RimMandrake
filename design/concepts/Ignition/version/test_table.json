@@ -1031,11 +1031,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.2,
+    "seconds": 0.18,
     "last": "HANDOFF_CENSUS: PASS (8 of 8 rows hold; 7 effects, 1 declarations)",
-    "at": "2026-12-07T12:49:10Z",
+    "at": "2026-12-07T14:34:38Z",
     "result": "PASS",
-    "build": "c4f30082bd36c6881ee7",
+    "build": "8991bd88033f0404a920",
     "command": "python3 src/RimMandrake/Ignition/selftest_handoff_census.py",
     "margins": []
    },
