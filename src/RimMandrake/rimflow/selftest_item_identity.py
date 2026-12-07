@@ -335,6 +335,23 @@ def t_a_repeated_question_is_answered_once():
     with the mods in another order; and mod_tokens hands out a copy, so a caller that edits it changes no later answer."""
     II = _one()
     bad = []
+    II._named_mod.cache_clear()
+    II._tokens.cache_clear()
+    II.named_mod(["HOSE"], ["FlowWorks"])
+    first = II._named_mod.cache_info()
+    II.named_mod(("HOSE",), ("FlowWorks",))
+    again = II._named_mod.cache_info()
+    if again.hits != first.hits + 1 or again.misses != first.misses:
+        bad.append("named_mod recomputed an equivalent question")
+
+    II._tokens.cache_clear()
+    II.mod_tokens("FlowWorks")
+    first = II._tokens.cache_info()
+    II.mod_tokens("FlowWorks")
+    again = II._tokens.cache_info()
+    if again.hits != first.hits + 1 or again.misses != first.misses:
+        bad.append("mod_tokens recomputed the same folder's token table")
+
     mods_sets = [MODS, list(reversed(MODS)), MODS[:3], [], ["Alpha", "AlphaBeta", "AlphaBetaGamma"]]
     words_sets = [[w for w in str(i).upper().split("_") if w] for i, _, _ in CASES]
     try:
