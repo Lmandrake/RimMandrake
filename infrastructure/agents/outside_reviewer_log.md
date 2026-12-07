@@ -3727,3 +3727,11 @@ Outcome: CLEAN
 - what: Read `Utils.selftest_weekly_reds.py.json` whole against the `shared-lists` and `tests-name-their-part` boundary pages and `selftest_weekly_reds.py`. All five narrow inputs exist, `row_name` matches, and `tests_name_their_part.py` refused 0 entries. Both `selftest_weekly_reds.py` (15/15, 0.12 s) and `selftest_shared_lists.py` passed. Marked clean at `9c39e9091d3`. `gemini_scan_census.py` reads `RESULT: 0 left of 2199 matched`.
 - landed: main (with this log entry and clean record)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE gemini-worker, work-router boundaries, and failure_counter_list (4 files)   Mon Dec  7 01:36:03 PST 2026
+- files: design/specs/2026-12-01-work-desktop-gemini-worker/boundary.md, design/specs/2026-12-01-work-router-gemini/boundary.md, design/specs/2026-12-01-work-router/boundary.md, src/RimMandrake/Utils/failure_counter_list.json
+- result: CLEAN
+- what: Read all four files whole against `gemini_worker.py`, `codex_lane.py`, `work_router.py`, and their selftests. `boundary_check.py` covered 42/42 on `work-desktop-gemini-worker`, 25/25 on `work-router-gemini`, and 21/21 on `work-router`. `selftest_gemini_worker.py` (49/49), `selftest_gemini_lane.py` (27/27), and `selftest_work_router.py` (21/21) all passed. `failure_counter_lint.py` read 83 listed counters OK and `selftest_failure_counter_lint.py` passed. Marked all four files clean at `ec154639117`. `gemini_scan_census.py` reads `RESULT: 0 left of 2199 matched`.
+- landed: main (with this log entry and clean records)
+- machine: nothing
