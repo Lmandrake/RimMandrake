@@ -48,10 +48,10 @@ def main():
           "a delegated decision that answers an ask needs that ask's evidence_against empty (designer_stage.ask_waits)")
     check(DS.EFA_WHY in para, "the delegated call's why starts %r (so it reaches his digest)" % DS.EFA_WHY)
     check("root approval is not a pick" in para, "root approval alone is still not a pick")
-    check(re.search(r"ask him at stage 2 only with concrete evidence against it", para) is not None,
+    check(re.search(r"ask (?:him|the user) at stage 2 only with concrete evidence against it", para) is not None,
           "an ask goes to him only with evidence against the obvious pick")
     # since the five-acts ruling (e2ea372ebf, 2026-11-19) first-touch certification is the Conductor window's act
-    check(re.search(r"first-touch certification is his or the Conductor window's act", para) is not None,
+    check(re.search(r"first-touch certification is (?:his|the user's) or the Conductor window's act", para) is not None,
           "first-touch certification is his or the Conductor window's act, never another agent's")
     check("If he has picked none, ask at stage 2" not in para,
           "no bare 'ask at stage 2' that would re-ask a settled delegated flagship")

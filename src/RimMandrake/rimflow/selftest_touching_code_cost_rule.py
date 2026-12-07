@@ -46,7 +46,7 @@ PRESENT = {
     "src/RimMandrake/rimflow/roles/conductor_cards/pipeline.md": ["NOT WORTH THE TOUCH"],
     "src/RimMandrake/rimflow/roles/designer.md": ["§Touching code has a cost; if you see it, do it. File a repair ticket only"
                                                   " when it passes test 1",
-                                                  "Only `his_words` is his alone"],
+                                                  "Only `his_words` is the user's alone"],
     "src/RimMandrake/Utils/findings_judge_prompt.md": ["`retire` with `--why \"not worth the touch: <why>\"`",
                                                        "Enough: each signature"],
     "design/RimMandrake/scene_look_judge_brief.md": ["## When the look is enough, and when to stop",

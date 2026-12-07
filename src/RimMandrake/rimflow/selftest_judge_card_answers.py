@@ -213,7 +213,7 @@ def text_cases():
           "UNSETTLED row states what remains undecided and the specific case, evidence or instrument that would settle "
           "it." in mat and "A row you cannot decide is UNSETTLED, with its reason." not in mat)
     art = src("design/RimMandrake/art_judge_brief.md")
-    check("point 27: checklist step 2 applies E3, GPT's words", "2. Owner-kept? Apply E3. Flag concerns in the report. "
+    check("point 27: checklist step 2 applies E3, GPT's words", "2. User-kept? Apply E3. Flag concerns in the report. "
           "Any replacement follows its authorized art-eval regen route, shadow-sheet notice and one-click revert." in art)
     check("point 27: the north-from-south example is a rear-view redraw",
           "Redraw north.png as a rear view of the same subject, preserving its proportions, palette and scale." in art
