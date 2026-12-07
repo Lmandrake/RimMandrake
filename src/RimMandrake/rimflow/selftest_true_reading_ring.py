@@ -219,6 +219,27 @@ def t_the_cli_close_takes_the_class_and_carries_its_evidence():
     check(r.returncode == 0, "the lane's close (no ring class) closes the condition alarm on its reading " + (r.stdout + r.stderr)[-1500:])
 
 
+    iid = "ITEM_FIX_INDIA"
+    check(rf("file", iid, "--for", "BENCH", "--title", "t").returncode == 0, "file " + iid)
+    r = rf("verify", iid, "--sha", first, "--level", "L0", "--result", "pass", "--config", "c", "--evidence", "e")
+    check(r.returncode == 0, "verify the fix before the no-code case " + r.stderr[-200:])
+    r = rf("close", iid, "--sha", first, "--live", "hook=wired_one.py")
+    check(r.returncode == 0, "close the fix before the no-code case " + r.stderr[-200:])
+    r = rf("live", iid, "--result", "broken", "--detail", "17 paths dirty", seat="RUNNER")
+    check(r.returncode == 0, "the no-code case alarm rings " + r.stderr[-200:])
+    r = rf("note", iid, "--text", "ops_watch: cleared at 2027-01-01T00:00:00Z (k now 0)", seat="RUNNER")
+    check(r.returncode == 0, "the no-code case alarm reads clear " + r.stderr[-200:])
+    check("OWES A GUARD" in rf("show", iid).stdout, "the cleared alarm still owes a guard before the classed close")
+    words = "k = 0: the reading cleared"
+    r = rf("close", iid, "--no-code", words, "--ring-class", "true-reading", "--why", "list_effect: the check holds")
+    check(r.returncode == 0, "a true-reading close accepts --no-code as its evidence " + (r.stdout + r.stderr)[-1500:])
+    events = model.read(path=model.shard_path("BENCH", path=led))
+    check(any(e.get("event") == "close" and e.get("id") == iid and e.get("ringClass") == "true-reading"
+              and e.get("noCode") == words for e in events), "the no-code close records its class and words")
+    show = rf("show", iid).stdout
+    check(show.split()[1:2] == ["done"] and "OWES A GUARD" not in show, "the no-code close is done and owes no guard")
+
+
 LANE_REFUSAL = ("close refused (a guard): close: %s has not earned its close at b4b0efa000: guard this fix died 1 time(s), "
                 "so it closes only with a class guard test shown failing on the instance: `rimflow guard %s --test "
                 "<selftest*.py> [--instance \"<args>\"]`" % (ID, ID))
