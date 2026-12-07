@@ -1,0 +1,3 @@
+A fix to src/RimMandrake/rimflow/gemini_worker.py reaches the Work Desktop only when its worker process restarts: run_loop loads the module once and never re-executes, so a published worker fix stays dormant on the Mac (measured 2026-12-07: every slot sync still failed on the old code after the slot fix landed). Put a fix that must act now on Archmagi's side of the channel (the lane, the door, gemini_lane readings), and name the restart in the report.
+item: RIMMANDRAKE_FIND_WHY_ROUTER_SENDS_WORK_DESKTOP_NOTHING
+home: skills/using-rimflow or infrastructure/agents/gemini_worker/CHANNEL_TO_ARCHMAGI.md
