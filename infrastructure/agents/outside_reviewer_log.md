@@ -4290,3 +4290,12 @@ Outcome: CLEAN
 - what: Read both files whole against `rerun_relation.py` and `declaration_check.py`. Found six Reason-2 test gaps on `a-kept-answer-stands-only-for-the-same-question` in `selftest_rerun_relation.py`. Added checks for `compare_mod_lists`, moving branch refs, `DISK_CODE` changes, 3-day file cleanup, `RM_RELATE_DISK=0`, and missing `.git` folders in `8b8e75336a11`. Verified all six fail on planted faults and pass on real code (`0 of 232 checks failed`, 57 of 57 promises). Marked both files clean at `8b8e75336a1`. `gemini_scan_census.py` reads `RESULT: 9 left of 2258 matched`.
 - landed: main 8b8e75336a11 (test) + this log and clean records
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE door-record-files, control-snapshot, advancing-list (9 files)   Mon Dec  7 12:47:51 PST 2026
+- files: src/RimMandrake/Utils/selftest_door_record_files.py, src/RimMandrake/Utils/selftest_publish_delta.py, src/RimMandrake/rimflow/control_snapshot.py, src/RimMandrake/rimflow/selftest_control_settings.py, design/specs/2026-11-23-list-dispatch/boundary.md, design/specs/2026-12-02-noon-holds-off/boundary.md, src/RimMandrake/Utils/pipeline_tests.d/pipeline_files/Utils.selftest_door_record_files.py.json, src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_door_record_files.py.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_ticket_lane_advancing_list.py.json
+- result: CLEAN
+- what: Read all nine files whole against their pages and code. `selftest_door_record_files.py` and `selftest_publish_delta.py` passed (`ALL PASS`, 27 of 27 promises). `selftest_control_settings.py` passed (31 of 31 promises), and `control_snapshot.py` reads CLEAN. `selftest_ticket_lane_advancing_list.py`, `selftest_one_mod_rule.py` (11 of 11), `selftest_shared_lists.py`, and `tests_name_their_part.py check` (0 refused) all passed. `list-dispatch/boundary.md` covers 74 of 74 promises. Marked all nine files clean at `b3b2a0927da`. `gemini_scan_census.py` reads `RESULT: 0 left of 2258 matched`.
+- landed: main (with this log entry and clean records)
+- machine: nothing
