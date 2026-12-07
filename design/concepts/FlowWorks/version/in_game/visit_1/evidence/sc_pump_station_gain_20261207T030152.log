@@ -1,0 +1,6 @@
+PASS \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_ONE_RUN_TWO.det\design\concepts\FlowWorks\version\in_game\visit_1\evidence\sc_pump_station_gain_20261207T030152.json 
+[bridge split] 76.4 s wall: load 0.3 / ticks 12.5 / reads 3.7 / other 13.0 / outside calls 46.9 s
+[bridge split] WARN 934 calls of jawa/mod_settings_fields (7.6 s): batch them
+[bridge split] WARN 174 calls of jawa/flowworks_excavation_drive (1.6 s): batch them
+[bridge split] WARN 115 calls of jawa/flowworks_excavation_rect (2.1 s): batch them
+[bridge split] WARN 57 calls of jawa/safe_advance (12.5 s): batch them

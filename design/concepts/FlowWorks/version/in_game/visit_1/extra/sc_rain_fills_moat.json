@@ -1,0 +1,19 @@
+{
+ "site_controls": [
+  "rain locked (Rain, then RM_FE_BlackRain)",
+  "incidents held",
+  "rainFillPerPulse 0.1 for the run (shipped 0.01), as sc_source_refills: a notch lands inside 6,000 ticks"
+ ],
+ "repair": {
+  "class": "HARNESS",
+  "commit": "de5165db87fc",
+  "why": "the moat takes rain only from engine pulses in real weather and the scene gave it 60 ticks (ProofRainCollect steps tanks only): moatDl 0; now 6,000 ticks of each rain and the moat's own squares read",
+  "planted": {
+   "plant": "rain_moat_roofed (scene_plants: the moat squares roofed before the rain)",
+   "command": "python.exe -u src/RimMandrake/FlowWorks/northstar/concept_scenes.py --scene scene_rain_fills_moat --out <json> --plant rain_moat_roofed",
+   "verdict": "FAIL",
+   "rc": 1,
+   "evidence": "design/concepts/FlowWorks/version/in_game/visit_1/evidence/rain_fills_moat_planted_rain_moat_roofed_20261207T024942.json"
+  }
+ }
+}

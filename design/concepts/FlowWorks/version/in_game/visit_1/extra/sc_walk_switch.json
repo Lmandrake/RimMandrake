@@ -1,0 +1,17 @@
+{
+ "held": [
+  "canal film (canalFilmEnabled off for the scene, restored after): not this check's claim; its bank debit is bar canal_film_crops_drink"
+ ],
+ "repair": {
+  "class": "HARNESS",
+  "commit": "de5165db87fc",
+  "why": "the litres digest predates the 0.2.0 canal film, which debits wet dug squares by design: 1895 then 1864 L film on, 1895 then 1895 film off (one change)",
+  "planted": {
+   "plant": "the film hold removed (a state known bad for WALK_toggle_off_on_digest_matches: 31 L leave the pond across the off/on window)",
+   "command": "python.exe -u src/RimMandrake/FlowWorks/northstar/concept_scenes.py --scene scene_walk_switch --out <json> (pass 2, before the hold)",
+   "verdict": "FAIL",
+   "rc": 1,
+   "evidence": "design/concepts/FlowWorks/version/in_game/visit_1/evidence/sc_walk_switch_20261207T010713.json"
+  }
+ }
+}

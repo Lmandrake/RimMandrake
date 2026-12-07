@@ -1,0 +1,14 @@
+{
+ "repair": {
+  "class": "HARNESS",
+  "commit": "de5165db87fc",
+  "why": "PSG_no_liquid_made counted a path-length estimate for the hoses (~500 dL each); a pump level goes whole into a hose that is not full (RM_LiquidNet.FillRoutes): R's hoses held 20,000 dL; each hose's heldUnits is now read and counted",
+  "planted": {
+   "plant": "psg_catch_drained (scene_plants: rig R's north catch emptied by the dev act halfway)",
+   "command": "python.exe -u src/RimMandrake/FlowWorks/northstar/concept_scenes.py --scene scene_pump_station_gain --out <json> --plant psg_catch_drained",
+   "verdict": "FAIL",
+   "rc": 1,
+   "evidence": "design/concepts/FlowWorks/version/in_game/visit_1/evidence/pump_station_gain_planted_psg_catch_drained_20261207T025106.json"
+  }
+ }
+}

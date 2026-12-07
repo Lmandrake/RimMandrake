@@ -1,0 +1,17 @@
+{
+ "held": [
+  "canal film (canalFilmEnabled off for the scene, restored after): not this check's claim; its bank debit is bar canal_film_crops_drink"
+ ],
+ "repair": {
+  "class": "HARNESS",
+  "commit": "de5165db87fc 25f1e5f26fc6",
+  "why": "ProofTank has no Read mode (both tank rows UNMEASURED); 8 chunks ended inside the lift (-7.8 of 8 m); the tank (160,000) was smaller than the draw to the lift (SITE part: 2.5 m of water now); the control pool fell by the film; the stop reason matched the state's own lift= field",
+  "planted": {
+   "plant": "intake_no_pump (scene_plants: rig A built with no pump)",
+   "command": "python.exe -u src/RimMandrake/FlowWorks/northstar/concept_scenes.py --scene scene_pool_intake_lift --out <json> --plant intake_no_pump",
+   "verdict": "FAIL",
+   "rc": 1,
+   "evidence": "design/concepts/FlowWorks/version/in_game/visit_1/evidence/pool_intake_lift_planted_intake_no_pump_20261207T025042.json"
+  }
+ }
+}

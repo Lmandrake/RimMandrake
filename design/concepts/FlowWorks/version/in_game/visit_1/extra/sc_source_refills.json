@@ -1,0 +1,14 @@
+{
+ "repair": {
+  "class": "HARNESS",
+  "commit": "de5165db87fc 25f1e5f26fc6",
+  "why": "the rise loop broke on any change and read the film's 1 L debit (1250 then 1249 L) as the next read; it now waits for a rise, and steps fed (the calm site starves inside the bound)",
+  "planted": {
+   "plant": "refill_rain_stops (scene_plants: the rain stops once the pond first reads water)",
+   "command": "python.exe -u src/RimMandrake/FlowWorks/northstar/concept_scenes.py --scene scene_source_refills --out <json> --plant refill_rain_stops",
+   "verdict": "FAIL",
+   "rc": 1,
+   "evidence": "design/concepts/FlowWorks/version/in_game/visit_1/evidence/source_refills_planted_refill_rain_stops_20261207T025544.json"
+  }
+ }
+}
