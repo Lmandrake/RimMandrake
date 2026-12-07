@@ -526,5 +526,17 @@ the owner hold. `selftest_art_passes_game_pause.py` checks these cases.
 - **an-open-direct-line-is-launched-once-by-one-worker.** An `open` direct line with no check gets one run with the
   short brief (the owner's card 2026-12-05, "I mark each line"). Once a run of it launched, or a run took it, it is
   never offered again; a launch that never started is no run, and the line is offered again.
+- **a-done-alarm-item-with-a-clear-reading-clears-its-lane-stop.** When an alarm item (`live_repeats > 0`) has ledger
+  state `done` and ops_watch's cleared note arrived since its newest ring (`alarm_facts.ring_clear`), the lane clears
+  its own stop in `state.json` (moving prior `attempts` under `cleared` marked `auto: True` so `chain_depth` keeps them
+  without creating a hand `chain_grant`, and clearing `close_refused` and `told*`), leaves no `stopped` row, launches
+  nothing, and emits no `NEEDS CONDUCTOR` line. A `done` alarm item without ops_watch's clear note (e.g. sweep `kept`
+  while the metric is still over its line) and non-alarm `done` items are not auto-cleared; a dry tick writes nothing.
+  While open, a `reading_settled` alarm item whose plain close hits a stale-guard refusal (`is not the test shown
+  failing`) waits in `alarm_clear_wait` and closes `--ring-class true-reading` once ops_watch clears, with no
+  `close_fix` run and no `NEEDS CONDUCTOR` line. Measured 2026-12-07 19:02Z–19:46Z on
+  `OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL` (`RIMMANDRAKE_CLEAR_LANE_STOP_WHEN_ALARM_RING_ENDS_WITH_NO_FIX`).
+  Test: `t_a_done_alarm_item_with_a_clear_reading_clears_its_lane_stop` and
+  `src/RimMandrake/rimflow/selftest_list_dispatch_alarm_stop_clear.py`.
 
 Later lists beside this page: `polish.md`.

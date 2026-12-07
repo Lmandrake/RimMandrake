@@ -294,14 +294,32 @@ def spent(attempts):
 
 
 def chain_grant(s, done):
-    """-> the item's newest `cleared` record when no spent run launched after it, else None. A clear by a hand grants one
-    lane run past the chain stop; the run spends it at launch (its attempt's `at` is the launch time). A launch that
-    never started, or a run that did not count (void), spends nothing (boundary a-clear-grants-one-run-past-the-chain-stop)."""
-    c = (s or {}).get("cleared") or []
-    last = c[-1] if c and isinstance(c[-1], dict) else None
+    """-> the item's newest hand `cleared` record when no spent run launched after it, else None. A clear by a hand
+    grants one lane run past the chain stop; the run spends it at launch (its attempt's `at` is the launch time). A
+    launch that never started, or a run that did not count (void), spends nothing (boundary
+    a-clear-grants-one-run-past-the-chain-stop). Auto-clears (`auto: True`) do not grant a chain bypass."""
+    c = [x for x in ((s or {}).get("cleared") or []) if isinstance(x, dict) and not x.get("auto")]
+    last = c[-1] if c else None
     if not last:
         return None
     return None if any((a.get("at") or 0) >= (last.get("at") or 0) for a in done) else last
+
+
+def _has_lane_stop(s):
+    """-> True when state entry `s` holds a lane stop, close refusal, or prior attempts that a clear lifts."""
+    return bool(s and (s.get("attempts") or s.get("close_refused")
+                       or s.get("told") or s.get("told_never") or s.get("told_lean")))
+
+
+def _clear_alarm_stop(s, now, why):
+    """Clear a done+clear alarm item's lane stop in place, keeping earlier attempts under `cleared` for chain_depth
+    (marked `auto: True` so an auto-clear is not a hand chain_grant)."""
+    att = s.get("attempts") or []
+    if att:
+        s["cleared"] = s.get("cleared", []) + [{"at": now, "why": why, "attempts": att, "auto": True}]
+    s["attempts"] = []
+    for k in ("close_refused", "told", "told_never", "told_lean"):
+        s.pop(k, None)
 
 
 def chain_taken(s):
@@ -1052,6 +1070,11 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         why = "the ledger could not be read; nothing launches"
         return [{"item": "-", "decision": "blind", "why": why, "could_not_look": why}], []
     sti = st.setdefault("items", {})
+    for iid_done, clear_note in ((facts or {}).get("alarm_clear_done") or {}).items():
+        s_done = sti.get(iid_done)
+        if _has_lane_stop(s_done):
+            _clear_alarm_stop(s_done, now, "alarm item is done and ops_watch read it clear: %s"
+                              % _one(clear_note, 200))
     runs_blind = "runs" in facts and facts["runs"] is None     # the run-record folder could not be listed
     runs = facts.get("runs") or {}
     live_total = own_live(facts)
@@ -1102,7 +1125,13 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         kind = it.get("kind_bundle")
         kind_intake = bool(kind and not it.get("effect"))
         if it.get("state") in CLOSED:
-            put("closed", "the item is %s" % it.get("state"))
+            if it.get("state") == "done" and it.get("alarm") and it.get("ring_clear") and _has_lane_stop(s):
+                s = sti.setdefault(iid, {})
+                _clear_alarm_stop(s, now, "alarm item is done and ops_watch read it clear: %s"
+                                  % _one(it.get("clear_note") or "ops_watch read the alarm clear", 200))
+                put("closed", "the item is done and its alarm read clear; lane stop cleared")
+            else:
+                put("closed", "the item is %s" % it.get("state"))
             continue
         if handoff and handoff["route_row"] in BUNDLE_PARK_ROUTES and not solo:
             if not cfg.get("enabled") or paused or it.get("off") or it.get("off_unreadable"):
@@ -1258,9 +1287,11 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             same_ring = (True if close_handoff else
                          (ref.get("ring_n") == it.get("ring_n") if ref.get("ring_n") is not None
                           else ref.get("fp") == [it.get("effect"), it.get("events")]))
-            if ((close_handoff or ref) and it.get("alarm") and it.get("guard_owed", True) and same_ring
-                    and hold_kind not in ("blind", "unseen")
-                    and ALARM_REFUSAL.search(str(active_why or ""))):
+            why_s = str(active_why or "")
+            alarm_wait_match = ((it.get("guard_owed", True) and ALARM_REFUSAL.search(why_s))
+                                or (it.get("reading_settled") and STALE_GUARD_REFUSAL.search(why_s)))
+            if ((close_handoff or ref) and it.get("alarm") and alarm_wait_match and same_ring
+                    and hold_kind not in ("blind", "unseen")):
                 tried = ref.get("ring_class") and ref.get("fp") == [it.get("effect"), it.get("events")]
                 if it.get("ring_clear") and not tried:
                     row["ring_class"] = "true-reading"
@@ -3032,6 +3063,15 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
         return {"items": None, "runs": {}, "other_live": 0}
     import model as LM
     open_ = {i: x for i, x in w.items.items() if x.state not in CLOSED}
+    alarm_clear_done = {}
+    for iid_st, s_st in ((st or {}).get("items") or {}).items():
+        if not _has_lane_stop(s_st) or iid_st not in w.items:
+            continue
+        x_st = w.items[iid_st]
+        if x_st.state == "done":
+            af_st = alarm_facts(x_st)
+            if af_st.get("alarm") and af_st.get("ring_clear"):
+                alarm_clear_done[iid_st] = af_st.get("clear_note") or "ops_watch read the alarm clear"
     intake_handoffs = {}
     try:
         intake_handoffs = filing_handoffs(w.items)
@@ -3339,6 +3379,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
             "bundle_handoffs": handoffs,
             "close_handoffs": close_handoffs, "close_handoffs_all": close_handoffs_all,
             "closed_handoffs": closed_handoffs,
+            "alarm_clear_done": alarm_clear_done,
             "pause": pause_reading(ordered), "game_pause": game_pause_reading(ordered),
             "bundles_live": bundles_live, "join": join, "onboard": onboard, "old": old,
             "pool": _pool(), "live_lane": live, "load": load.value if load.ok else None, "recent": recent,
@@ -3810,6 +3851,7 @@ def close(iid, text, why, publish=True, ring_class=None):
 # RIMMANDRAKE_FIX_ALARM_CLOSE_WAITS_FOR_CLEAR_NOT_CONDUCTOR; OPS_INGAME_VISIT_DRIVE_DPOF on 2026-12-06: refused at 22:15Z,
 # cleared at 22:35Z, closed by the Conductor's hand).
 ALARM_REFUSAL = re.compile(r"this fix died \d+ time|no clear reading of its alarm")
+STALE_GUARD_REFUSAL = re.compile(r"is not the test shown failing")
 # Not a limit that ends work: the wait after which an alarm that has not read clear while its check holds is told to the
 # Conductor once. The danger: the check and the alarm disagree, and only a reader can say which one is wrong. The ticket
 # names an hour; the one measured clear came 20 min after the refused close.
@@ -3817,8 +3859,8 @@ ALARM_CLEAR_TELL_S = 3600
 
 
 def alarm_facts(x):
-    """-> {"alarm": True, "ring_clear": bool, "ring_n": int, "guard_owed": bool, ["clear_note": str]} for a ledger item
-    an alarm rang (a RUNNER `live` broken), else {}.
+    """-> {"alarm": True, "ring_clear": bool, "ring_n": int, "guard_owed": bool, "reading_settled": bool,
+    ["clear_note": str]} for a ledger item an alarm rang (a RUNNER `live` broken), else {}.
     ring_clear: ops_watch's own cleared note (`ops_watch: cleared at ...`) arrived since the newest ring, whether or not
     the deadman sweep wrote `kept` in between (a sweep's `kept` alone is the deadman's reading of a promise, not this
     alarm's clear, so it does not count here)."""
@@ -3832,6 +3874,7 @@ def alarm_facts(x):
             "ring_clear": bool(clear_text),
             "ring_n": n,
             "guard_owed": bool(LM.guard_owed(x)),
+            "reading_settled": bool(getattr(x, "reading_settled", False)),
             **({"clear_note": clear_text} if clear_text else {})}
 
 
@@ -4335,7 +4378,11 @@ def tick(cfg, apply, fx=None, now=None, only=None):
         gone = []
         if only and facts.get("items") is not None:     # the Conductor's run-now: these items, every gate
             gone = [i for i in only if i not in facts["items"]]
-            facts = dict(facts, lane_items=facts["items"], items={i: facts["items"][i] for i in only if i in facts["items"]})
+            only_set = set(only)
+            facts = dict(facts, lane_items=facts["items"],
+                         items={i: facts["items"][i] for i in only if i in facts["items"]},
+                         alarm_clear_done={i: v for i, v in (facts.get("alarm_clear_done") or {}).items()
+                                           if i in only_set})
         # The Codex lane takes test-proven tickets and repairs Codex orders with unfinished checks.
         # A run-now (--only) is the Conductor's and goes to Claude.
         import codex_lane as CL
@@ -4779,6 +4826,7 @@ def main(argv=None):
         s = st.setdefault("items", {}).setdefault(o.item, {})
         s["cleared"] = s.get("cleared", []) + [{"at": time.time(), "why": o.why, "attempts": s.get("attempts") or []}]
         s.pop("told", None)
+        s.pop("close_refused", None)
         s["attempts"] = []
         _write(p, st)
     print("CLEARED %s: the next tick may launch one more run (earlier attempts kept under `cleared`)" % o.item)

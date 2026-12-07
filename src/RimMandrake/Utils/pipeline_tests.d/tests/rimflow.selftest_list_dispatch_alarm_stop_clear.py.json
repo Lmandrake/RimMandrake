@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_list_dispatch_alarm_stop_clear.py",
+  "seconds": 5,
+  "inputs": [
+    "src/RimMandrake/rimflow/list_dispatch.py",
+    "src/RimMandrake/rimflow/model.py",
+    "design/specs/2026-11-23-list-dispatch/boundary.md",
+    "design/specs/2026-11-29-true-reading-ring/boundary.md"
+  ],
+  "_why": "RIMMANDRAKE_CLEAR_LANE_STOP_WHEN_ALARM_RING_ENDS_WITH_NO_FIX: done+clear alarm item clears its lane stop and reading-settled stale-guard refusal waits instead of stopping"
+}

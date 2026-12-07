@@ -75,7 +75,8 @@ This page covers only the ring class; the rest of `model.py` and `cli.py` has it
   tool-fault` still names `rimflow guard`.
 - **the-lane-closes-a-true-alarm-once-ops-watch-clears.** The ticket lane (`list_dispatch.py`) reads an item that an
   alarm rang (`alarm_facts`: a RUNNER `live` broken) whose check holds and whose `rimflow close` was refused for the
-  died-N guard or for no clear reading since the newest ring. Until ops_watch's cleared note comes after the newest
+  died-N guard, for no clear reading since the newest ring, or (on a `reading_settled` alarm item) for a stale prior
+  guard (`is not the test shown failing`). Until ops_watch's cleared note comes after the newest
   ring, the row reads `alarm_clear_wait`: no close, no close-fix run and no Needs Conductor line. Once ops_watch's
   cleared note is on the item (whether or not a sweep `kept` arrived between the ring and the clear note), the lane
   closes it `--ring-class true-reading` carrying the clear reading in its `--no-code` evidence. When the alarm has not

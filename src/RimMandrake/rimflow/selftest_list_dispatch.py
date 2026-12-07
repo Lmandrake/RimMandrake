@@ -3263,6 +3263,45 @@ def t_an_advancing_mod_path_ticket_starts_at_the_load_line():
                 g[kid].get("mod_path"), g[other].get("mod_path")))
 
 
+def t_a_done_alarm_item_with_a_clear_reading_clears_its_lane_stop():
+    """RIMMANDRAKE_CLEAR_LANE_STOP_WHEN_ALARM_RING_ENDS_WITH_NO_FIX: a done alarm item with ops_watch's clear note
+    clears its own stop in state.json (no stop row, no close-fix run, no NEEDS CONDUCTOR line); without ops_watch's
+    clear note it does not clear early; a reading-settled open alarm with a stale-guard refusal waits instead of stopping."""
+    ld = LD()
+    st = {"items": {"A": {"attempts": [{"at": NOW - 86400, "unit": "u-old", "kind": "close_fix", "failed": None}],
+                          "close_refused": {"fp": ["cmd:x", 5], "why": "close refused (a guard): is not the test shown failing",
+                                            "at": NOW - 600, "ring_n": 2},
+                          "told": [1, 5]}}}
+    done_clear = it(state="done", verdict="holds", alarm=True, ring_clear=True, ring_n=2,
+                    guard_owed=False, reading_settled=True, clear_note="ops_watch: cleared at 2026-12-07T20:20:00Z (k now 0)")
+    rows, launches = ld.decide(dict(CFG), st, {"items": {"A": done_clear}, "runs": {}, "other_live": 0}, NOW)
+    s = st["items"]["A"]
+    chk(lambda: rows[0]["decision"] == "closed" and not rows[0].get("need") and not launches,
+        "done+clear alarm item reads closed with no need and no launch (%s)" % rows[0])
+    chk(lambda: s.get("attempts") == [] and "close_refused" not in s and "told" not in s
+        and len(s.get("cleared") or []) == 1 and s["cleared"][0].get("auto") is True,
+        "done+clear alarm item clears its lane stop and archives attempts under auto cleared (%s)" % s)
+    chk(lambda: ld.chain_depth("C", {"C": "A"}.get, st) == 1 and ld.chain_grant(s, []) is None,
+        "auto-clear preserves chain_depth without acting as a hand chain_grant")
+    st_unclear = {"items": {"A": {"attempts": [{"at": NOW - 86400, "unit": "u-old", "kind": "close_fix", "failed": None}],
+                                  "close_refused": {"fp": ["cmd:x", 5], "why": "guard", "at": NOW - 600, "ring_n": 2},
+                                  "told": [1, 5]}}}
+    done_unclear = dict(done_clear, ring_clear=False)
+    done_unclear.pop("clear_note", None)
+    ld.decide(dict(CFG), st_unclear, {"items": {"A": done_unclear}, "runs": {}, "other_live": 0}, NOW)
+    chk(lambda: len(st_unclear["items"]["A"].get("attempts") or []) == 1 and "close_refused" in st_unclear["items"]["A"],
+        "done alarm item without ops_watch clear note keeps its stop")
+    st_open = {"items": {"A": {"attempts": [{"at": NOW - 86400, "unit": "u-old", "kind": "close_fix", "failed": None}],
+                               "close_refused": {"fp": ["cmd:x", 5],
+                                                 "why": "close refused (a guard): selftest_x.py at abcdef1 is not the test shown failing",
+                                                 "at": NOW - 600, "ring_n": 2}}}}
+    open_rs = it(state="ready", verdict="holds", events=5, alarm=True, ring_clear=False, ring_n=2,
+                 guard_owed=False, reading_settled=True)
+    r_open, l_open = ld.decide(dict(CFG), st_open, {"items": {"A": open_rs}, "runs": {"A": {"ended": ["u-old"]}}, "other_live": 0}, NOW)
+    chk(lambda: r_open[0]["decision"] == "alarm_clear_wait" and not r_open[0].get("need") and not l_open,
+        "reading-settled open alarm with stale-guard refusal waits in alarm_clear_wait (%s)" % r_open[0])
+
+
 def main():
     import selftest_maturation as _SM      # the ledger and run records of its own: no live state, and no 2 s read
     _SM.own_world(tempfile.mkdtemp(prefix="list_dispatch_world_"))   # of them per tick (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
@@ -3341,7 +3380,8 @@ def main():
               t_the_tick_runs_the_dead_run_chore,
               t_a_launch_refused_by_a_live_run_reads_live_and_spends_nothing,
               t_a_launch_refused_for_disk_room_is_a_wait,
-              t_a_host_reads_its_clone_room_fresh_at_the_tick):
+              t_a_host_reads_its_clone_room_fresh_at_the_tick,
+              t_a_done_alarm_item_with_a_clear_reading_clears_its_lane_stop):
         try:
             t()
         except Exception as e:  # noqa: BLE001 - a promise whose test cannot run is a FAIL, never a crash
