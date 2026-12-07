@@ -1,6 +1,6 @@
 # Liquids Framework — one substance, many faces
 
-**Status: RULED (owner, 2026-09-13, bench session).** Core registry + client mods,
+**Status: RULED (the user, 2026-09-13, bench session).** Core registry + client mods,
 campaign-first. Supersedes and absorbs `design/Jawa/proposals/water_economy_deep_design.md`
 (deleted this change; its detox chain survives here as the `thirstQuality` ladder).
 Naming per `design/NAMING_SCHEME_PLAN.md` — core and clients are RimMandrake tier;
@@ -25,9 +25,9 @@ bodies, rain, canal flooding, and fluid-to-fluid transformation.
 1. **One substance, many faces** — a liquid is defined once; terrain, bottle, canal,
    pipe, weather, worldmap and recipes are optional *form slots* on that definition.
 2. **Pulsed spread only** — all map motion is event-shaped (flood, drip, spill,
-   seasonal) via the **FlowWorks** engine (named by his ruling of 2026-09-16;
+   seasonal) via the **FlowWorks** engine (named by the user's ruling of 2026-09-16;
    the rename is ordinary owed work under `FLOWWORKS_BUILD_PROGRAM_1`, no gate). No
-   per-tick fluid sim, ever. (Owner ruling.) 🔑 As of 2026-09-16 the engine's motion is a **sort plus an overflow** over the depth
+   per-tick fluid sim, ever. (The user ruling.) 🔑 As of 2026-09-16 the engine's motion is a **sort plus an overflow** over the depth
    grid — deepest cells fill first, a full cell overflows to neighbours with room — which is what
    keeps this pillar satisfiable at all.
 3. **TerrainDef stays the engine face** — the registry points *at* terrain suites
@@ -37,7 +37,7 @@ bodies, rain, canal flooding, and fluid-to-fluid transformation.
    the public wave may allow building industrial via a settings switch.)
 5. 🔴 **SUPERSEDED 2026-09-16 — "every client ships alone" no longer describes this family.** It
    read: *"the core is data + glue; each client mod is independently playable and degrades gracefully
-   when a sibling is absent."* His consolidation ruling makes the core, the roster, the engine and the
+   when a sibling is absent."* The user's consolidation ruling makes the core, the roster, the engine and the
    hardware **one mod**, so there are no siblings left to ship apart. What survives of the pillar, and
    still binds: **graceful degradation.** FlowWorks must work with any optional third party absent —
    Alpha Biomes, Dubs Bad Hygiene, VE PipeSystem, VGE — which for the absorbed ManyWaters rows means a
@@ -104,7 +104,7 @@ The frozen world's authored liquid bodies (boiling ocean, two brine seas, propan
 lake — `LIQUID_BIOMES_MAP_1`, done) are the floor of the roster: every authored body
 gets at least a minimal row, or ruling 5 cannot hold.
 
-**Dropped/cut**: purple slime (dropped, owner 2026-09-13). **v2+/deferred**: machine
+**Dropped/cut**: purple slime (dropped, the user 2026-09-13). **v2+/deferred**: machine
 oil and cooking oil as distinct rows (chemfuel + cuisine tags cover the fantasy),
 nuclear wastewater, ammonia/coolant/brackish/mineral waters (the LiquidTypes terrains
 stay shipped, no registry rows yet), lava (STUDY Lava Must Flow first),
@@ -125,7 +125,7 @@ that is already full, so it spills into any channel dug at its edge and needs no
 Spills are one-shot releases; viscosity maps to `ticksPerTile` bands (Heavy = slow oozing — the slime
 look). Detail: `design/RimMandrake/flowworks_mod_definition.md` §21.
 
-🔴 **Scarcity is STOCK, not rate — owner, 2026-09-16, a FULL REVERSAL of this
+🔴 **Scarcity is STOCK, not rate — the user, 2026-09-16, a FULL REVERSAL of this
 document's original line.** Every source carries a real volume and conservation of mass
 holds everywhere; "limitless" means only that a source's stock is large enough never to
 matter (a map-edge body). A source is debited by canal fill and by pumping, strains
@@ -135,7 +135,7 @@ a small body. ⚠️ **This does not weaken pillar 2**: the volume is debited at
 never simulated per tick. A stock model and "no per-tick fluid sim, ever" are
 compatible, and the reversal is not licence for a sim. `CompFluidReservoir` is a rate
 today and must gain volume accounting; the design is drafted in
-`design/RimMandrake/flowworks_mod_definition.md` (DRAFT — the owner has ruled the
+`design/RimMandrake/flowworks_mod_definition.md` (DRAFT — the user has ruled the
 reversal, not the mechanism).
 
 ⚠️ **Engine status — CORRECTED 2026-09-16 (this document was stale).** All three
@@ -181,20 +181,20 @@ stolen, heavy) pulses N units per interval from any cell whose terrain belongs t
 LiquidDef into `RM_ShipTank` → undeploy, fly away rich. Raid pressure = time on the
 ground while pumping. A "tanker ship" build is a first-class, highly viable player goal.
 
-**Universal tank interop** (owner ruling): the ecosystem's existing tank families are
+**Universal tank interop** (the user's ruling): the ecosystem's existing tank families are
 ADOPTED, never duplicated — VE PipeSystem (`PS_ChemfuelTank`, `PS_DeepchemTank`), VGE
 astrofuel, KotOR water/kolto, Rhydonium/Tibanna. We ship exactly ONE new storage
 building: the **universal cargo tank** — minifiable, holds any (LiquidDef, amount) —
 plus a **universal pump**, and per-net ADAPTERS so every supported pipe network can
 feed from and draw into our tank, and existing pumps can pump from it.
 
-**Liquid trade** (owner-ruled 2026-09-13: BOTH routes — "it's that important").
+**Liquid trade** (user-ruled 2026-09-13: BOTH routes — "it's that important").
 Nothing in vanilla or the mod list trades bulk liquid; this is new mechanism.
 Two routes, both v1:
 - **Barrels** — a real item family (~25 units, the bottle chain's big sibling:
   fill/empty bills at the tank, dirty barrels pile up like dirty bottles, barrels
   are loot). Trade stays 100% vanilla — every trader buys and sells barrels today,
-  zero patches. Owner: "barrels are also a thing to keep in the game. Very
+  zero patches. The user: "barrels are also a thing to keep in the game. Very
   scavenger."
 - **Bulk broker interface** — pump-to-sell AND pay-to-fill, both directions,
   price = row marketValue × amount, weighted by the settlement's world tag
@@ -227,12 +227,12 @@ auto-join the pantry.
 
 ## 5. Client-mod map
 
-🔴 **SUPERSEDED IN PART — owner, 2026-09-16: the many-clients shape is replaced by ONE mod,
-named `FlowWorks` by ruling 20 the same day** (he called it "Fluidity" in the consolidation
+🔴 **SUPERSEDED IN PART — the user, 2026-09-16: the many-clients shape is replaced by ONE mod,
+named `FlowWorks` by ruling 20 the same day** (the user called it "Fluidity" in the consolidation
 ruling below, earlier the same session; that name did not ship). *"I do want to absorb Many
 Waters and Canals together into a single Fluidity mod. All of
 it. Universal containers, flexible tubing, pumps, surface transient flow, canals, sources & sinks."*
-He answered this document's own cadence argument: *"I understand your argument about constant updates.
+The user answered this document's own cadence argument: *"I understand your argument about constant updates.
 I don't think that's actually going to happen. We're going to include a big set of options. Others can
 extend later via our framework."*
 
@@ -246,7 +246,7 @@ keeping: it is what stops the hardware writing stock bookkeeping directly.
 `WreckedMachines`' distillation also dissolve into FlowWorks, or stay as siblings extending it. (Liquid machinery —
 stills, found works, the distiller kit — was ruled FlowWorks' on 2026-10-05: *"Build the distillation and other
 associated machinery for liquids part of this mod."*) Until
-he rules, treat the rows below for those three as live. Design detail:
+the user rules, treat the rows below for those three as live. Design detail:
 `design/RimMandrake/flowworks_mod_definition.md` §16.
 
 | Mod | Becomes |
@@ -255,7 +255,7 @@ he rules, treat the rows below for those three as live. Design detail:
 | **FlowWorks** | the whole domain: occupancy engine, canals, sources, sinks, sluice gates, surface transient flow, roster, hardware. Named by ruling 20 (2026-09-16); the rename itself is `FLOWWORKS_BUILD_PROGRAM_1` Phase 1 work, not gated on anything |
 | ~~**ManyWaters**~~ | **absorbed into FlowWorks** — its coloured waters and slimes become FlowWorks' rows, with a tinted-vanilla fallback per row so no liquid vanishes without Alpha Biomes |
 | **GelatinousSlime** | slime-mechanics client: hediffs/genes stay; its terrains adopted — ⚠️ FlowWorks boundary unruled |
-| **WreckedMachines** | + Distillation module (three tiers, a patch consuming FlowWorks' converter kit); the found industrial works themselves are FlowWorks' (owner 2026-10-05: liquid machinery is FlowWorks) |
+| **WreckedMachines** | + Distillation module (three tiers, a patch consuming FlowWorks' converter kit); the found industrial works themselves are FlowWorks' (the user 2026-10-05: liquid machinery is FlowWorks) |
 | **UtinniPatches (RUT)** | Ash'karr worldTag authoring pass; campaign settings defaults |
 | ~~**NEW `RimMandrake: Liquid Logistics`**~~ | **never ships as a mod** — hoses, portable pumps, universal cargo tank, universal pump, per-net adapters and trade-from-tank are FlowWorks' |
 | **CrackedLands** | 🔴 was missing from this map entirely. Becomes the **flood-driver client**: keeps its biome and phase clock, depends on FlowWorks for motion (ruling 8, 2026-09-16) |
@@ -281,7 +281,7 @@ predator incidents; tank-mixing accidents (cross-connected tanks brew
 (see §4's corrected engine status; the defects this phase existed for were already
 fixed). What the engine actually owes in its place is **channel-constrained spread** and
 the **stock model** of the 2026-09-16 reversal. Their position in this order is the
-owner's call, not this correction's: both are drafted in
+the user's call, not this correction's: both are drafted in
 `flowworks_mod_definition.md` and neither is ruled. → ② registry skeleton adopting
 existing terrains (def-load test only) →
 ③ natural-source auto-prime + spills → ④ slime streams (Heavy FluidDefs, R/G/W/yellow

@@ -60,7 +60,7 @@ and points here. Entries state what IS: delete a line the moment it turns false,
     names the top `/proc` `write_bytes` writers.
 - **A remote one-time-bootsequence trial of a cloned disk is only safe if someone can reach the power button.** If the
   clone does not come back, nothing remote can recover the machine (SteveDesktop, 2026-11-01: offline 27+ min).
-  Before the reboot, arrange owner hands (or a smart plug).
+  Before the reboot, arrange the user's hands (or a smart plug).
 - **`verify_clone.py` on two NVMe drives is latency-bound, not CPU-bound.** One shard ran at ~55 MB/s per side, with
   CPU 13% and queue 0.6. 6 parallel shards by top folder reached 225 GB in ~65 min.
   - Budget hours for a whole-disk hash verify, or verify a sample.
@@ -138,15 +138,15 @@ By tool family: Git, publish and clones (3) · Ledger, rimflow, handoffs and les
 - **`codex.exe` with expired ChatGPT auth prints a plausible session header, then 401 refresh-token spam, and exits
   1.** Grade the answer body, not the header.
   - Re-login is the agent's act. `python3 ~/dev/Dispatch/providers/chatgpt/bin/gpt_door.py renew --side
-    linux|windows` opens the device page in the owner's Windows Chrome, which is already signed into ChatGPT. Finish
+    linux|windows` opens the device page in the user's Windows Chrome, which is already signed into ChatGPT. Finish
     the device page, then run `status --probe`.
-  - Only a password or a 2FA code is his (owner, 2026-11-22).
+  - Only a password or a 2FA code is the user's (the user, 2026-11-22).
   - Procedure: the chatgpt-consult skill, section Sign-in.
 - **`codex.exe exec` needs every input inlined into the prompt.**
   - From an ext4 (`\\wsl.localhost`) cwd, its sandbox helper fails (`orchestrator_helper_launch_failed`).
   - From a D: cwd, a read of a `\\wsl.localhost` path hangs. Even from D:, the sandbox is flaky.
   - Use `gpt_consult.py`. It inlines text files and stages the call on D:.
-  - `gpt_consult.py` defaults to `gpt-6.1-sol` at high effort (owner ruling). Art (`codex_image.py`) stays on gpt-5.5.
+  - `gpt_consult.py` defaults to `gpt-6.1-sol` at high effort (the user's ruling). Art (`codex_image.py`) stays on gpt-5.5.
   - To show GPT images, call `codex exec` with `-i <winpath>` per image, a `--` terminator, then `-` for a stdin
     prompt. `codex_image.py` uses that run pattern. A 3-image art review answered in 50 s.
 - **A `gpt_consult` that is too big or lets codex roam returns late, empty or silently truncated.**
@@ -312,7 +312,7 @@ By tool family: Git, publish and clones (3) · Ledger, rimflow, handoffs and les
   `python3 src/RimMandrake/Utils/winbuild.py <Mod> -- "/p:HarmonyDll=C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\2009463077\1.6\Assemblies\0Harmony.dll"`.
 - **`src/RimMandrake/Utils/show.sh` opens Explorer with the file selected; it does not open the file.** When the
   owner asks to see an image or a page, open it with `powershell.exe Start-Process '<native path>'`. After `show.sh`,
-  the owner saw only one of two images.
+  the user saw only one of two images.
 
 ### Units, timers, hooks and processes
 
@@ -338,7 +338,7 @@ By tool family: Git, publish and clones (3) · Ledger, rimflow, handoffs and les
     on a command named in the prompt matches itself and waits forever. `--setting-sources project` also drops the
     global `bash_guard` that would have refused that command.
 - **`safe_load` never complains about duplicate YAML keys. Hunt them with `yaml.compose` plus a duplicate-key walk.**
-  An insert in `canon.yml` replaced the `cradle_memory:` header line. That left the owner's ship-memory ruling as a
+  An insert in `canon.yml` replaced the `cradle_memory:` header line. That left the user's ship-memory ruling as a
   second ruled/src pair under `cathedral_voice`, and every YAML reader silently dropped one of the two.
 - **A polling loop that reads a growing file with `tail -c +$((START_SIZE+1))` must update `START_SIZE` after every
   read.** If the loop does not, each poll re-reads from the original offset and re-emits the same matched lines
@@ -452,7 +452,7 @@ By tool family: Git, publish and clones (3) · Ledger, rimflow, handoffs and les
   fair-check cost from one arm class.
 - **TLA+ liveness: an unfair environment loop can starve a fair obligation, and TLC then reports a spurious L1/L2
   violation.** L1 and L2 are two liveness properties of `Handoff.tla`, a model removed on 2026-11-05. L1: each candidate
-  is settled in the end. L2: each owner message is handled in the end. Fix with guards, not more fairness:
+  is settled in the end. L2: each message from the user is handled in the end. Fix with guards, not more fairness:
   - Begin requires the old inbox empty. That stops Begin/Cancel ping-pong.
   - Reload requires no pending C# fix. That stops the StopGame/Reload loop.
   - Yield fires for any context that still holds work, not only for drivers. (After Release then Cancel, a context

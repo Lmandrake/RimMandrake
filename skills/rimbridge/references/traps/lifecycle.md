@@ -87,7 +87,7 @@ sat on a "Loading world." long event that never completed: `get_game_info` answe
 `take_screenshot` still worked and is what identified it — every data-side readiness call
 lied or crashed.
 
-⇒ **Not recoverable from the bridge.** The owner has to restart. Treat a frozen `ticksGame`
+⇒ **Not recoverable from the bridge.** The user has to restart. Treat a frozen `ticksGame`
 plus a healthy ping as the signature, and screenshot before concluding anything else.
 
 ## `rimworld/save_game` DOES honour a filename — under `saveName`
@@ -133,7 +133,7 @@ further. **Clear dialogs with `jawa/window_list_close` before starting a map**, 
 ## 🔴 Closing the ESCAPE MENU resumes the game at its previous speed
 The paused state you read while `RimWorld.MainTabWindow_Menu` (the Esc menu) is open
 is the MENU's pause, not a real speed-0. `rimworld/close_window {"windowType":
-"MainTabWindow_Menu"}` closed it and the sim resumed at the owner's underlying speed
+"MainTabWindow_Menu"}` closed it and the sim resumed at the user's underlying speed
 instantly — ~1,300 ticks ran before it was caught (2026-09-03, gravship_scratch_b,
 18 freshly spawned wild predators on the map; no losses, by luck). `jawa/clear_ui`
 does NOT close this window (`closedCount: 0`, listed in `remaining`) — same family
@@ -185,7 +185,7 @@ A generated bridge map needs a player settlement (`jawa/colony_found`) or it is 
 A GL custom landform swapped into `Config\CustomLandforms-v1\` while the game runs is NOT picked up by `go_to_main_menu` + `start_debug_game_ready` (confirmed live twice); a full process kill plus Steam relaunch is required. A same-recipe tile re-roll via `go_to_main_menu` needs no restart.
 
 ## A failed `jawa/set_current_map` does not stop later calls
-A failed `jawa/set_current_map` does not stop later calls: they land on whatever map is current. Two failed `set_current_map(12)` calls (the map had auto-culled) sent `jump_camera`/`set_time_speed` to another map of that game and unpaused ~10 game-minutes. Re-check `jawa/map_info` mapId immediately before any `set_time_speed(>0)`; never trust an earlier `set_current_map` return. A success is no proof either: right after `rimworld/step_game_ticks`, `jawa/set_current_map` can reply success and not take. Read the map back with `jawa/map_info` before the next call. Separately the World-tab UI can stay on screen while `jump_camera_to_cell` reports the right mapId (`TryHideWorld` does not stick); only a screenshot shows what the owner sees.
+A failed `jawa/set_current_map` does not stop later calls: they land on whatever map is current. Two failed `set_current_map(12)` calls (the map had auto-culled) sent `jump_camera`/`set_time_speed` to another map of that game and unpaused ~10 game-minutes. Re-check `jawa/map_info` mapId immediately before any `set_time_speed(>0)`; never trust an earlier `set_current_map` return. A success is no proof either: right after `rimworld/step_game_ticks`, `jawa/set_current_map` can reply success and not take. Read the map back with `jawa/map_info` before the next call. Separately the World-tab UI can stay on screen while `jump_camera_to_cell` reports the right mapId (`TryHideWorld` does not stick); only a screenshot shows what the user sees.
 
 ## A "Playing" wait does not prove a map was regenerated or reloaded
 After `Actions\Regenerate Current Map` `programState` stays `Playing`, so a wait-for-Playing loop passes at once and censuses the OLD map; "map regenerated" is proven by `jawa/map_info` `mapId` changing, not by `mapBiome` (`Map.Biome` reads the tile live, so it shows the new biome straight after `world_tile_set`) nor `programState`. And `jawa/list_things` returns at most `limit` rows (default 200): count from `perDef`/`countMatched`, which cover every match.

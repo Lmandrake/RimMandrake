@@ -2,9 +2,9 @@
 
 Item: `ARTIST_BIOME_INSPIRATION_MOD_1`. Build item: `ARTIST_BIOME_INSPIRATION_BUILD_RESTLESS_MUSE`.
 
-The owner's idea (2026-09-29): artists above about skill 10 get an inspirational biome that boosts the art
+The user's idea (2026-09-29): artists above about skill 10 get an inspirational biome that boosts the art
 they make there. Perhaps a hated biome as well, or an unpredictable inspiration that moves once it is used.
-He called the moving one "more Jawa", because it keeps the caravan travelling.
+The user called the moving one "more Jawa", because it keeps the caravan travelling.
 
 The idea covers every biome, so it is a RimMandrake-tier mod:
 
@@ -70,7 +70,7 @@ salt flats now"), and the muse rerolls to a different biome. The biome just spen
 while (each spent biome carries its own expiry; see the judge's fix 5): no bonus if it rerolls there again, and a small "this place is used up for me" thought (−2)
 while the pawn is still on a map of that biome.
 
-- **For:** this is the owner's Jawa reading. The bonus is a destination, so it pulls the caravan along.
+- **For:** this is the user's Jawa reading. The bonus is a destination, so it pulls the caravan along.
   It is never permanently on or permanently off. It gives a story beat every time it is spent. The
   stale biome gives variant 2's character with no permanent penalty.
 - **Against:** more state per pawn (the biome, a stale biome, a stale timer). The reroll pool needs
@@ -92,7 +92,7 @@ while the pawn is still on a map of that biome.
 
 ## Recommended design
 
-**Who qualifies.** A colonist with Artistic ≥ `minSkill` (default **10**, the owner's "~10") and
+**Who qualifies.** A colonist with Artistic ≥ `minSkill` (default **10**, the user's "~10") and
 without Artistic incapability gets a muse the first time this is checked: on a periodic rare tick, or
 when they reach the skill. It is checked against the current skill level, so a pawn who drops below
 the minimum keeps the muse but cannot spend it until they climb back.
@@ -161,10 +161,10 @@ promised only inside our biomes). No worldgen.
 permanent hated biome is rejected; its character survives as the temporary stale biome.**
 
 This is a delegated design call (`delegation_policy.md` §2: a mod design is not on the reserved list;
-*"Agents decide nearly everything"*, owner 2026-10-22). It follows the owner's own lean (*"more Jawa"*).
+*"Agents decide nearly everything"*, the user 2026-10-22). It follows the user's own lean (*"more Jawa"*).
 It was judged by an independent model that did not write this doc (GPT via
 `src/RimMandrake/Utils/gpt_consult.py`; verdict below). It was logged on the ledger with
-`--why "delegated: mod design ruling"`, so it reaches him in the daily digest. He may overrule it.
+`--why "delegated: mod design ruling"`, so it reaches the user in the daily digest. The user may overrule it.
 
 ### Independent judge's verdict
 

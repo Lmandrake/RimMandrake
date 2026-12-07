@@ -12,7 +12,7 @@ Code judged two things on this card before any model was asked (`src/RimMandrake
 A card reaches you only when both passed or could not be measured; the card prints the numbers.
 
 - **Envelope** (module `head`): the skull mass is sized and seated to the vanilla head box, and horns, ears and
-  lekku stay inside their allowance and the canvas (`src/RimMandrake/Utils/art/head_envelope.json`). The owner's rule
+  lekku stay inside their allowance and the canvas (`src/RimMandrake/Utils/art/head_envelope.json`). The user's rule
   (`design/RimStarWars/head_envelope_2026-10-20.md`): *"when looking at head art you must center the head regardless
   of additional appendages such as horns, ears, or anything else. The bulk of the head must be searched for detectable
   chins (or bottom of skull mass) vs top of head ignoring these extensions."* Facing-to-facing size is part of it.
@@ -26,14 +26,14 @@ A card reaches you only when both passed or could not be measured; the card prin
 - **scale.png** (module `head`) — the head beside a vanilla human head at the size the engine draws it.
 - **head_reference.png** (module `attachment`) — the attachment drawn on the head it belongs to, every facing. The
   head in it is a reference, not a candidate.
-- **siblings.png** (when given) — the owner-kept other heads of the species (the other sex, the variants): the style
+- **siblings.png** (when given) — the user-kept other heads of the species (the other sex, the variants): the style
   and size target.
 
 ## How to look
 
 1. **Facings.** South = the face toward the camera. North = the back of the head: **no face, no eyes, no mouth**.
    East = a true side profile looking to the screen's right (the game mirrors it for west); a three-quarter view
-   or a profile looking left is `F_EAST_NOT_PROFILE`. None is an overhead view. The owner's rule for every pawn
+   or a profile looking left is `F_EAST_NOT_PROFILE`. None is an overhead view. The user's rule for every pawn
    picture (creature template, 2026-09-15): *"North facing is 'looking away from the player camera' (their butt).
    South facing is 'looking at the player camera'."*
 2. **The same head on every facing.** Every montral, lek, horn, ear and crest is present and turns with the head:
@@ -84,7 +84,7 @@ A card reaches you only when both passed or could not be measured; the card prin
     {"id": "STYLE",        "q": "Painterly and realistic in the vanilla head style, not cute, cel-shaded, photo or 3D?", "code": "STYLE_CARTOON"},
     {"id": "OURS",         "q": "Is it our own art, not a donor/vanilla stand-in or placeholder?", "code": "DONOR"},
     {"id": "ALPHA",        "q": "Clean cut-out: no backdrop, halo or shadow baked in?", "code": "ALPHA_HALO"},
-    {"id": "SIBLINGS",     "q": "Same artist, palette and size class as the owner-kept siblings?", "code": "SIBLING_MISMATCH", "when": "siblings"},
+    {"id": "SIBLINGS",     "q": "Same artist, palette and size class as the user-kept siblings?", "code": "SIBLING_MISMATCH", "when": "siblings"},
     {"id": "OWNER_NOTES",  "q": "Is every owner note on the card honoured?", "code": "OWNER_NOTE_IGNORED", "when": "owner_notes"},
     {"id": "SCALE",        "q": "Does its size beside the vanilla head fit the canon's size words?", "code": "SCALE_WRONG", "modules": ["head"]},
     {"id": "LEGIBLE",      "q": "At 32 px per cell does the species read (its montrals, lekku, horns or face shape)?", "code": "LEGIB_32"}

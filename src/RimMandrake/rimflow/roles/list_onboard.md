@@ -34,8 +34,8 @@ and items it names, `git log` of those files since its filing. Give each member 
 - duplicate: supersede it (`cli.py supersede <ID> --by <the live twin> --seat BENCH --publish`).
 - not worth the touch (test 1 of CLAUDE.md §Touching code has a cost): drop it with
   `--reason "not worth the touch: <why>"`.
-- needs the owner, the Conductor or a judge: write its route with `rimflow shape` (below, a part with a route), then go on.
-  A route is only for one of the owner's five acts, a choice between goals or a looser bar, or a taste call. Do not
+- needs the user, the Conductor or a judge: write its route with `rimflow shape` (below, a part with a route), then go on.
+  A route is only for one of the user's five acts, a choice between goals or a looser bar, or a taste call. Do not
   route a repair that our standing rules already allow: keep it.
 - keep: it goes to step B.
 Write one PROGRESS note on {lead} when step A ends: the count of each class, and the ids of the kept members.
@@ -64,5 +64,5 @@ run or a spend stop is never a reason.
 {fixer}
 
 {polish}
-Authority: a Conductor instruction carries his authority (`--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`), never
-his quotation. Do not start a helper or a subagent of your own, and do not run a command in the background.
+Authority: a Conductor instruction carries the user's authority (`--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`), never
+the user's quotation. Do not start a helper or a subagent of your own, and do not run a command in the background.

@@ -178,7 +178,7 @@ root, a correct `ParentName` that points into another mod of ours reads as "reso
 --mods-config infrastructure/state/modlists/ModsConfig.FULL.LATEST.xml
 ```
 
-- **`infrastructure/state/modlists/ModsConfig.FULL.LATEST.xml` is the owner's real list.** `modlist_swap.py --restore` writes
+- **`infrastructure/state/modlists/ModsConfig.FULL.LATEST.xml` is the user's real list.** `modlist_swap.py --restore` writes
   that file back to the live list. `modlist_swap.py --capture-full` updates that file. So the list is maintained.
 - `deployed/config/` is an ARCHIVE of dated snapshots. Its newest member is only as fresh as the last write. Never glob it
   for "the newest list": on 2026-08-22 that glob gave a ten-day-old stack.
@@ -227,7 +227,7 @@ game.
   same.
 - With no hold line at all, the plan can only say "the repo and the game differ". Both files end with "Drift found. Re-run
   with
-  `--apply`." If you act on that, you override an owner
+  `--apply`." If you act on that, you override an user
   ruling, and it looks like housekeeping.
 
 **A hold is PER-FILE, not per-mod.** A live mod can have two held files while the rest of it keeps deploying.
@@ -286,7 +286,7 @@ A DLL that a game has loaded **cannot be written while that game runs**. The fil
 - A reboot is yours to call: `infrastructure/GAME_STATE_WORKFLOW.md` § A REBOOT IS YOURS TO CALL. Before you close a game,
   its
   bridge must be free or yours. Take the bridge for the reboot, so that the other runs can read the reason.
-- Do not close a game while his OWNER hold or `./pipe off game:<name>` stands on it (a look at staged work, on
+- Do not close a game while the user's OWNER hold or `./pipe off game:<name>` stands on it (a look at staged work, on
   ArchBig or ArchSmall). Stop a broken
   game at once, and report it.
 - Deploy in the gap. Then run `preflight_bridge.py` before the launch, as that section says. Announce the restart in your
@@ -398,7 +398,7 @@ More traps for this section: [references/traps.md](references/traps.md) § 7b. �
   correct patch appears to do nothing.
 - **One mod at a time, verified before the next, unless the load is shared on purpose.**
   `skills/rimworld-load-round/SKILL.md` §3 says which changes can share a
-  load. A new assembly or a mod that patches broadly goes alone, except as the owner's
+  load. A new assembly or a mod that patches broadly goes alone, except as the user's
   three-assembly waiver there says.
 - Test on a dev-mode throwaway world. Read `Player.log` for the patch's own name before you trust the patch in the campaign
   save.

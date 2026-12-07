@@ -1,6 +1,6 @@
 # Yayo's Combat 3 — deep dive (what it gives beyond normalisation)
 
-Owner order, typed 2026-10-10: *"We need deeper analysis on yayo. What does it offer beyond the annoying
+The user order, typed 2026-10-10: *"We need deeper analysis on yayo. What does it offer beyond the annoying
 normalization. Deep dive required."* Offline analysis: no bridge, no game, no mod list changed. Audit card
 this answers: `design/RimMandrake/mod_audit/OWNER_CARDS.md` C14.
 
@@ -25,7 +25,7 @@ said as such.
 5. **Recommendation: remove it and port two small pieces** (hand and foot coverage, plus an optional
    skill-accuracy curve). The cost is one calibration constant, 4 projectile numbers that move 10 register rows
    (9 of them already cut), and one row removed. The armour-durability model is the only piece with real design
-   value. Whether to keep it is the owner's call (§8, §9).
+   value. Whether to keep it is the user's call (§8, §9).
 
 ## 1. Identity and source
 
@@ -97,7 +97,7 @@ These values are older-era numbers the mod still carries (the same file exists u
 are not a system. They retune three vanilla weapons toward Yayo's taste, and they are the only part of the mod
 our weapon register reads.
 
-The owner's phrase could also mean the **tech-level penetration rule** in F2 (Medieval-or-lower weapons lose
+The user's phrase could also mean the **tech-level penetration rule** in F2 (Medieval-or-lower weapons lose
 50-65% AP against Spacer apparel). That reading is INFERRED. Both readings are separable from the rest, so the
 options below treat them apart.
 
@@ -303,13 +303,13 @@ whenever F2/F4 are on):
 ## 9. Recommendation and tickets
 
 **Recommendation: D + C1, with C2 offered.** Remove Yayo's Combat 3, port hand and foot coverage into our own mod,
-and offer the skill-accuracy curve as an XML patch if the owner wants skill to bite harder. Leave armour durability
-(C4) as an explicit owner question, not a default.
+and offer the skill-accuracy curve as an XML patch if the user wants skill to bite harder. Leave armour durability
+(C4) as an explicit the user's question, not a default.
 - Most of what Yayo's does live was never chosen: the +43% melee bug, the mech buff, the craftable rocket, the
   regressions in two replaced engine methods, and a "normalisation" that nerfs one rifle.
 - What was chosen on paper, ammunition, is off.
 - Removal makes our own armour retune correct as written, and costs the register one constant and four numbers.
-- If the owner values the armour-durability feel, option C4 delivers it cleanly and on our ratings. Option A
+- If the user values the armour-durability feel, option C4 delivers it cleanly and on our ratings. Option A
   keeps it at the cost of re-deriving the Armoury contract and living with the regressions.
 - Rule on Stronger Quality Scaling in the same sitting (§6.1).
 
@@ -324,7 +324,7 @@ Tickets (names pass `rimflow namecheck`; **not filed**):
 
 | name | what | effort |
 |---|---|---|
-| `YAYO_COMBAT_DECIDE_KEEP_OR_PORT` | owner card: options A-D above, with C4 (armour durability) and SQS as sub-questions | — |
+| `YAYO_COMBAT_DECIDE_KEEP_OR_PORT` | the user's card: options A-D above, with C4 (armour durability) and SQS as sub-questions | — |
 | `COMBAT_CORE_BUILD_OWN_PORT` | build C1 (+C2/C3/C4 as ruled) in one of our mods, with Mod Settings; MIT notice kept | S (C1-C3), M (C4) |
 | `WEAPON_REGISTER_RECONCILE_YAYO_CALIBRATION` | on removal: move `ar_ap` to `CALIB_MATCH` 0.165, regenerate rows, retire the "deliberate divergence" prose | S |
 | `ARMOUR_RETUNE_RECONCILE_LIVE_ENGINE` | only if F2 stays: re-derive `gen_armour_patch.py`'s immunity, lightsaber-AP and 5-shot claims against Yayo's formula | M |

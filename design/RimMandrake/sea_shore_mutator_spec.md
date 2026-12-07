@@ -1,6 +1,6 @@
 # Sea shore tile mutator — design spec
 
-Item: `SEA_SHORE_TILE_MUTATOR_1`. Written 2026-09-25 by a design subagent; owner ruling that
+Item: `SEA_SHORE_TILE_MUTATOR_1`. Written 2026-09-25 by a design subagent; the user's ruling that
 started it, verbatim: *"It sounds like a tile mutator would be the true fix so long as no tile
 had two different kinds of sea touching it, correct? If so, that's our path."*
 
@@ -18,7 +18,7 @@ Every engine claim below is marked **MEASURED** (read from the decompiled 1.6 so
 
 🔴 **`SEA_SHORE_TILE_MUTATOR_1` (filed 2026-09-25) asks for a thing that was built on 2026-09-23.**
 `src/RimMandrake/SeaShores/` is `mandrake.rm.seashores`, commit `fb352d7c6`, recorded in
-`SEA_FLOOR_AND_CATCH_PASS_1` under *"(a)–(c) BUILT"*. It is exactly the owner's path: one
+`SEA_FLOOR_AND_CATCH_PASS_1` under *"(a)–(c) BUILT"*. It is exactly the user's path: one
 `TileMutatorDef` `RM_SeaCoast` whose worker subclasses vanilla `TileMutatorWorker_Coast` and lays the
 neighbouring SEA's water instead of the land biome's. This spec therefore does not design a second
 mutator; it (1) records the engine facts that justify the existing one, (2) states how it reaches
@@ -210,7 +210,7 @@ Consequences:
 
 ## 4. The two-seas rule: the check, and what happens if a tile fails it
 
-**Premise (owner):** no land tile touches two different sea kinds. **Measured on the record: it
+**Premise (the user):** no land tile touches two different sea kinds. **Measured on the record: it
 holds — 0 tiles.**
 
 Instrument, and what it is evidence for:
@@ -245,7 +245,7 @@ from the map. That is the "majority neighbour" rule the item names. The per-edge
 resolving terrain per cell by which sea's falloff it is inside) and is worth nothing while the
 count is 0.
 
-**Question for the owner (yes/no):** *If the final painting ever produces a land tile touching two
+**Question for the user (yes/no):** *If the final painting ever produces a land tile touching two
 different seas, is "the sea with more neighbouring tiles wins, the other sea does not appear on that
 map" acceptable — so the paint tooling simply REPORTS such tiles and we repaint one neighbour by
 hand rather than building a two-water shore?* — Yes ⇒ keep the shipped majority rule, add the
@@ -292,10 +292,10 @@ right place — a sea that should be scenery only says so on its own def.
    then has nothing to do on the shipped save, and its log line reads `healed 0`.
 5. **Re-dump adjacency after the remake** (`jawa/world_neighbors path=…`) and re-run the gate.
 
-Not in scope: a two-water shore (§4, only if the owner says No), the Propane crust-vs-liquid shore
+Not in scope: a two-water shore (§4, only if the user says No), the Propane crust-vs-liquid shore
 question (Propane Lake sitting), the floor/diving half (`sea_dive_maps_spec.md`).
 
-## 7. Open questions for the owner
+## 7. Open questions for the user
 
 1. §4 — the yes/no on the majority rule for a hypothetical two-sea tile (today: 0 such tiles).
 2. Does step 1 (enable + live-prove SeaShores) happen now, or ride the next cold load? It is the

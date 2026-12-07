@@ -6,7 +6,7 @@ A standing brainstorm: what to point GPT (Codex) at when its weekly allowance wi
 tight. General ideas first; each gets refined into a concrete runner or item later.
 
 Started 2026-11-09 8:40 PM PST. Measured then (from Codex's own session logs, `ops_watch.c_codex`): 50% of the
-weekly Codex quota used, reset in 26.1 h (Tue 2026-11-10 ~10:40 PM PST). Claude: nearly out. Owner, verbatim:
+weekly Codex quota used, reset in 26.1 h (Tue 2026-11-10 ~10:40 PM PST). Claude: nearly out. The user, verbatim:
 *"Please switch to as much of the work as possible done by GPT. We are nearly out."* and *"what can we use all that
 CODEX capacity for? Any build items we could have it knock out? Art reviews?"*
 
@@ -26,14 +26,14 @@ run **without** a Claude wrapper.
    ones: those with a named selftest, validator or compiler outcome.
 3. **Clear the code-review debt.** Every file is DIRTY until a full-file review says CLEAN. Run Codex reviews across
    the DIRTY set, starting with the most-used mods, and mark files clean on Codex receipts. Findings become items.
-   Pipeline machinery is not in this set (owner card, 2026-11-18): `standing_rulings.md` §A boundary page before
+   Pipeline machinery is not in this set (the user's card, 2026-11-18): `standing_rulings.md` §A boundary page before
    pipeline code.
 4. **Settle reconcile items.** The top of the Conductor's queue is RECONCILE items: commits already exist, and someone
    has to rule whether they complete the item. GPT can judge commit against item text and return the verdict line.
-5. **Art pre-review.** GPT reviews art sheets well (owner, 2026-10-23). Use it for art-eval second looks,
-   `prereview.json` for pending sheets, and facing/scale checks, so nothing reaches the owner unread.
-6. **Draft the designer first-touch passes.** About 60 items need the owner to sign off a mod's expanded spec. GPT
-   can draft the spec expansions and validation strategies, so his sittings are spent judging, not waiting.
+5. **Art pre-review.** GPT reviews art sheets well (the user, 2026-10-23). Use it for art-eval second looks,
+   `prereview.json` for pending sheets, and facing/scale checks, so nothing reaches the user unread.
+6. **Draft the designer first-touch passes.** About 60 items need the user to sign off a mod's expanded spec. GPT
+   can draft the spec expansions and validation strategies, so the user's sittings are spent judging, not waiting.
 7. **Audit the checkers.** Mutate selftests to prove they can fail (mutate-your-checker). Tonight two GSS fixes landed
    without that proof.
 8. **The log junk.** Work the fixes in `D:\ClaudeWork\rimmandrake\logspam\REPORT.md`
@@ -46,7 +46,7 @@ run **without** a Claude wrapper.
 
 ## Guard rails
 
-- No owner-only decisions (delegation_policy section 2) and no live game: Codex cannot drive the bridge.
+- No decisions that only the user may take (delegation_policy section 2) and no live game: Codex cannot drive the bridge.
 - A close needs a test that was shown failing without the fix. A "GPT reread it and found no defect" close is weak,
   and is marked so on the item (five such closes on 2026-11-09).
 - If Codex reports exhausted, stop; never move the work to Claude.
@@ -112,9 +112,9 @@ flags and URL it cites have not been checked.
    - **Run:** Take one document, extract factual claims and check them against code, executable help and authoritative rulings. Correct provably false text; add repeatable checks for mechanical claims.
    - **Accept:** Each correction cites a counterexample or authoritative source; applicable documentation checks pass. Skill edits happen only in the required fresh-context curation sessions.
    - **Cost:** 20–70k per document.
-   - **Guard:** Treating unimplemented design intent as false documentation, deleting owner rulings, or editing hash-bound north-star prose without the required revalidation path.
+   - **Guard:** Treating unimplemented design intent as false documentation, deleting the user's rulings, or editing hash-bound north-star prose without the required revalidation path.
 
-10. **Prepare first-touch Designer and owner sittings.**
+10. **Prepare first-touch Designer and user sittings.**
     - **Run:** For one `<FOLDER>_DESIGN_FIRST_TOUCH`, read the code/spec, expand requirements and validation strategies, and isolate unresolved decisions. Apply the same approach to Wednesday’s four named topics.
     - **Accept:** A fresh reviewer checks source references, requirement coverage and ruling compliance. Accept the **draft brief**, while leaving certification and reserved decisions open.
     - **Cost:** 50–150k per mod; 15–40k per narrow sitting brief.
@@ -160,12 +160,12 @@ flags and URL it cites have not been checked.
   - **Research with expiring assumptions:** Investigate one disputed engine behavior using inspected assemblies, official inputs or minimal reproducible experiments. Record version/fingerprint, evidence and uncertainty. Never re-freeze `official`.
   - **Art reference retrieval and reuse:** Find existing approved candidates, duplicate redraw requests and missing facings; produce constraint-specific briefs before spending generation capacity.
   - **Documentation archaeology:** Find contradictory instructions that would send a fresh agent toward retired FOUNDRY ownership, rename gates or alternative-world generation. Correct clear contradictions; route ambiguity without inventing a ruling.
-  - **Acceptance economics:** Measure quota, retries, judge rejection and owner reversals by job class. Optimize reliable completed work and removed blockers—not tokens consumed or ticket count.
+  - **Acceptance economics:** Measure quota, retries, judge rejection and reversals by the user by job class. Optimize reliable completed work and removed blockers—not tokens consumed or ticket count.
 
 - **Seed ideas to reject or narrow.**
   - **“Burn down the offline backlog” indiscriminately:** “Offline” is insufficient; require a trustworthy oracle, authority and first-touch eligibility. Do not treat the seed’s approximate counts as current measurements.
   - **Blanket CLEAN and RECONCILE sweeps:** They can manufacture confidence without reducing defects. Prioritize consequential files and require evidence appropriate to the claim.
   - **“Silencing patches” as a log-cleanup objective:** Repair invalid behavior first. Suppression is acceptable only for proven redundant diagnostics, with important errors still observable.
-  - **Automatic art approval from GPT receipts:** Useful second looks do not override the judge ladder, owner-kept protections, bans or installation guards.
+  - **Automatic art approval from GPT receipts:** Useful second looks do not override the judge ladder, user-kept protections, bans or installation guards.
   - **Broad doc/skill rewriting:** High churn can erase intent and authority. Prefer narrow corrections backed by executable evidence.
   - **Quota burning itself:** Start with the runner and checker proofs, then spend the remaining window on bounded fixes and evidence-backed reconciliations. Do not begin large speculative features merely because capacity expires.

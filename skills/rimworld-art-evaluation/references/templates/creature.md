@@ -15,28 +15,28 @@ panels a card must carry, and the checklist every reviewer answers item by item.
 - **parts_N.png** (flyers built as a cut-out flip-book) — the parts sheet: one row per facing; the first column is the
   plate (the body that stays on screen in every frame), each further column one wing layer alone.
 - **living_reference.png** (catch items) — the LIVING animal's facings. It is a reference, not a candidate.
-- **siblings.png** (when given) — the owner-kept other sex, lifestages or variants: the style and size target.
+- **siblings.png** (when given) — the user-kept other sex, lifestages or variants: the style and size target.
 
-## How to look (owner's past notes, the reason each check exists)
+## How to look (the user's past notes, the reason each check exists)
 
 1. **Facings.** South = the face toward the camera. North = the rear: back and tail, **no face, no eyes**.
-   East = a true side profile. None of them is an overhead view. — owner 2026-09-15: *"North facing is 'looking
+   East = a true side profile. None of them is an overhead view. — the user 2026-09-15: *"North facing is 'looking
    away from the player camera' (their butt). South facing is 'looking at the player camera'… We should NOT have
    'top down view rotated north or south.'"* Every structure (horns, fans, sails, tails) is present and turns
    with the body in every view — a crest or fan that is a front-facing wheel on south AND north but a lengthwise
    sail on east has not turned with the body: `F_INCONSISTENT`.
-2. **Same size on every facing** — owner 2026-10-22: *"it needs the treatment that makes the different facings the
+2. **Same size on every facing** — the user 2026-10-22: *"it needs the treatment that makes the different facings the
    same size."* The card prints the measured height spread; trust that number for what it measures.
 3. **Alien, not a recoloured Earth animal** (invented creatures). First name the Earth animal it most resembles,
    in one word, in `nearest_earth_animal`. Then check each line of the card's `departures` (the per-subject
    features that make it NOT that animal): each one present or absent. `ALIEN` fails only when a stranger would
    name the Earth animal at first glance AND most departures are absent; naming the nearest animal is not itself
    a failure. When the card says `earth_body_named: no`, the preamble's rule on departures that are bolted on (section
-   Calibration) decides first. — owner 2026-10-11: *"it looks like a
+   Calibration) decides first. — the user 2026-10-11: *"it looks like a
    terran hippo with ash on its back. Much more alien please."* A canon (RSW_) or vanilla subject is not
    invented; a def whose own text names its Earth body (a frog, an octopus) may look like it.
 4. **The defining feature** the description names (the fan, the comb, the sail) is visible and legible.
-5. **Realistic and painterly, not cute** — he rejected creatures as *"cartoonish"* (2026-09-15) and asked
+5. **Realistic and painterly, not cute** — the user rejected creatures as *"cartoonish"* (2026-09-15) and asked
    *"Make it as realistic as you can"* (2026-10-10). Glossy round eyes and a smiling face are cute.
 6. **Provenance**: a vanilla or other-mod animal is donor art, never a final keep.
 7. **Real alpha**: no water, rock, grass or shadow baked under the body, except the ground matter that the preamble's
@@ -46,16 +46,16 @@ panels a card must carry, and the checklist every reviewer answers item by item.
 ### Module: swimmer / amphibious
 Still a body sprite with south/east/north; a fish's south shows its face toward the camera, its north its tail end.
 A head-on view shrinks a fish or eel to its cross-section, so south and north may turn the body a little diagonal,
-seen from above, at the side view's size (SOUTH_FRONT; owner 2026-12-02). A swimming
+seen from above, at the side view's size (SOUTH_FRONT; the user 2026-12-02). A swimming
 lane (`swim_*`) reads as the body at the surface. A land reptile standing in for a fish is a placeholder.
 
 ### Module: flyer
-Grounded: wings folded and symmetric (raised wings are polish — the owner kept one). Flight frames: head, neck and
-body hold still across frames; only wings move — owner 2026-10-20: *"Their bodies should be kept static while the
+Grounded: wings folded and symmetric (raised wings are polish — the user kept one). Flight frames: head, neck and
+body hold still across frames; only wings move — the user 2026-10-20: *"Their bodies should be kept static while the
 wings flap."* Judge from stills only; never ask for a live capture.
 
-Look at the flight frames one at a time, at full size, never only as a strip (brief C5a, owner 2026-11-07). Frames with
-the faults below passed a still-image check, and he saw each one in motion:
+Look at the flight frames one at a time, at full size, never only as a strip (brief C5a, the user 2026-11-07). Frames with
+the faults below passed a still-image check, and the user saw each one in motion:
 - the head holds still and the eyes stay level from frame to frame;
 - no wing lies baked along the body while another wing flaps: the parts sheet's plate column must be a wingless body
   with its own natural outline, never a folded wing along the flank (FireHawk east: *"you see two wings: the moving
@@ -97,7 +97,7 @@ the catch waits for it whatever you say here.
     {"id": "STYLE",         "q": "Painterly and realistic, not cute, cel-shaded, photo or 3D?", "code": "STYLE_CARTOON"},
     {"id": "OURS",          "q": "Is it our own art, not a donor/vanilla stand-in or placeholder?", "code": "DONOR"},
     {"id": "ALPHA",         "q": "Clean cut-out: no backdrop, water, rock, ground or shadow baked in (except ground matter the Style law allows)?", "code": "ALPHA_HALO"},
-    {"id": "SIBLINGS",      "q": "Same artist, palette and size class as the owner-kept siblings?", "code": "SIBLING_MISMATCH", "when": "siblings"},
+    {"id": "SIBLINGS",      "q": "Same artist, palette and size class as the user-kept siblings?", "code": "SIBLING_MISMATCH", "when": "siblings"},
     {"id": "OWNER_NOTES",   "q": "Is every owner note on the card honoured?", "code": "OWNER_NOTE_IGNORED", "when": "owner_notes"},
     {"id": "SCALE",         "q": "Does its size beside the human fit the description?", "code": "SCALE_WRONG"},
     {"id": "LEGIBLE",       "q": "At 32 px per cell does it read as a few bold shapes apart from the ground?", "code": "LEGIB_32"},

@@ -46,7 +46,7 @@ less: a cut criterion shows only once the item is `implemented`, and no rimflow 
 | `$`, backticks, `eval`, `{a,b}`, a backslash line-continuation. The one exception is a whole-word `$(wslpath -w <literal path>)` | The command must be the literal text that runs, with no shell building it. A `$`-built command cannot be replayed or audited. |
 | `modlist_swap`, `modcheck run`, `deploy_custom_mods.py ... --apply`, `game UP/DOWN/...` | A proof is read-only. It must not load, restart, swap or mutate the game. |
 | Flyer words (fly, flight, wings, airborne, take off...), unless it is a vehicle | Flight is never live-tested unattended (CLAUDE.md). See §5. |
-| Reading `OWNER.jsonl` | A proof measures the game, not the owner's ledger. |
+| Reading `OWNER.jsonl` | A proof measures the game, not the user's ledger. |
 | A criterion cut at 160 chars (`model.CRITERION_TEXT_MAX`) with no prose holding the rest, or a re-tiered one | A truncated criterion is a different test. Keep each criterion ≤160 chars, or put the full text in the item prose. |
 | A `live-site` that is not `python.exe src/RimMandrake/Utils/live_site.py <plain args>` | `SITE_CMD`: there is one site builder, and only plain arguments are accepted. |
 
@@ -109,7 +109,7 @@ not a mod FAIL. Do not rely on that. Exit 2 yourself (§1).
 ## 5. Flyers are state reads only
 
 Read a flyer's defs, comps, job and position state. Never prove its flight live: flight
-needs the owner present (CLAUDE.md). Flyer-frame proofs are a joint session, item
+needs the user present (CLAUDE.md). Flyer-frame proofs are a joint session, item
 FLYERFRAMES_PROVE_JOINT_SESSION (needs=owner). The proof-line lint marks flyer words as refused (§2).
 
 ## 6. Prefer the minimal list
@@ -117,7 +117,7 @@ FLYERFRAMES_PROVE_JOINT_SESSION (needs=owner). The proof-line lint marks flyer w
 Declare the smallest tier that holds the mod (`live-tier: <tier>`, run on SteveDesktop
 through testq). Fall back to `live-mods:` only when no tier fits. The reason: an
 exact-tier job is what Lightspeed can batch, a 13-mod list loads in 22 s, and the
-owner's full list takes ~25 min (`rimworld-load-round`). The proof must not swap the
+the user's full list takes ~25 min (`rimworld-load-round`). The proof must not swap the
 list itself (§2).
 - **The `--minimal` modlist (26 mods) does NOT include `mandrake.rm.gimmesomeslack`:** `validation_aerial.py` on it fails `A_probe_channel` 'No loaded type RimMandrake.GimmeSomeSlack.Aerial...'. GSS live proofs need `modset_builder.py --tier gimmesomeslack` (10 mods); a brief saying 'minimal list' for GSS is wrong.
 
@@ -127,9 +127,9 @@ list itself (§2).
 unable to generate pawns (HOT_RELOAD_DEFS_BREAKS_PAWNGEN_1). Never count it in a time
 estimate, and never use it to skip a load. Restart on the minimal list instead.
 
-## 8. Owner-look scenes come from the proof script
+## 8. User-look scenes come from the proof script
 
-A scene the owner will look at is built by the mod's own proof script (`prepare_site`,
+A scene the user will look at is built by the mod's own proof script (`prepare_site`,
 the dry plot, the controls), never staged by hand. The reason: a hand-staged scene
 proves nothing that the proof reproduces. Pause, then read the state back before
 `take_screenshot`. For a capture after a tick advance, use `settled_shot`

@@ -2,7 +2,7 @@
 
 # Sea dive maps — design spec
 
-Item: `SEA_DIVE_MAPS_BUILD_1`. Owner ruling (question card, 2026-09-25): **Build dive maps** —
+Item: `SEA_DIVE_MAPS_BUILD_1`. The user ruling (question card, 2026-09-25): **Build dive maps** —
 diving opens a small underwater map where each sea's floor cast (the BiomeDef's `<wildAnimals>`)
 actually spawns, one per sea, shared machinery across the four terminal seas (`RM_TheScald`,
 `RM_GreySea`, `RM_TwilightSea`, `RM_PropaneLake`, all in `src/RimMandrake/TerminalBiomes`).
@@ -11,12 +11,12 @@ Status: RULED design, 2026-09-25 (§7), with the Scald floor worked in full (§7
 §8 design). Engine claims are labelled **MEASURED** (read in the
 1.6 decompiled source via RimSage this sitting, symbol cited) or **UNMEASURED**.
 
-> 🔴🔴 **Entry is by gravship only — owner ruling, 2026-09-26, verbatim:**
+> 🔴🔴 **Entry is by gravship only — the user's ruling, 2026-09-26, verbatim:**
 > *"Please update ALL diving discussions to require the ship to move the player onto the
 > sea floor and to leave again. You can't 'dive' as an individual pawn nor return as one.
 > It's ship or nothing."*
 >
-> **The gravship is the sole way down and the sole way back, and it FLIES there** (owner,
+> **The gravship is the sole way down and the sole way back, and it FLIES there** (the user,
 > 2026-10-01: *"the sea hatch might have been something from a previous build. Now the ship just
 > flies to a new planetary layer called sea floor."*). The floor is a tile of the
 > **`RM_SeabedLayer`** planet layer (`SEABED_PLANET_LAYER_1`, built: the layer, its mirroring and
@@ -299,7 +299,7 @@ listens for any `Fire` spawn or explosion on the Propane floor and, if the sourc
 electrical, transitions the map's held weather to `RM_PropaneBurn` (a reskinned firestorm-class
 weather with `HediffCompProperties_EnvironmentalExposure` damage rate ×10) for a fixed span, then
 back. No fiat ignition; a diver with a torch is the player's own fault. Whether this should also
-touch the surface lake map is an owner question (§7 Q3).
+touch the surface lake map is an the user's question (§7 Q3).
 
 **Leaving with things.** Vanilla portal load flow on the exit. A `ThingComp.CanEnterPortal`
 on `RM_SeaDiveExit` refuses a *tamed Propane native* going up (sheet ban 6, R-H10) — the one
@@ -357,21 +357,21 @@ All-off leaves the floors unreachable. No worldgen-affecting toggle exists here
    refusal.
 8. **Mod Settings pass** (can ride with 2 for the master gate; the rest land with their step).
 
-Steps 5–7 are independent of each other; each is one `rimworld-live-review` sitting with the owner
+Steps 5–7 are independent of each other; each is one `rimworld-live-review` sitting with the user
 looking at the floor before the next. Art owed per step is filed as it appears — check
 `infrastructure/artpipe/done/` first (CLAUDE.md rule).
 
-## 7. Rulings — owner, 2026-09-25 (decisions taken by question card)
+## 7. Rulings — the user, 2026-09-25 (decisions taken by question card)
 
 1. **Persistence:** a sea floor stays generated between dives.
-2. **Entry:** by gravship only (owner 2026-09-26); the ship flies to the `RM_SeabedLayer` floor
-   (owner 2026-10-01).
+2. **Entry:** by gravship only (the user 2026-09-26); the ship flies to the `RM_SeabedLayer` floor
+   (the user 2026-10-01).
 3. **Propane ignition:** contained to the dive map; the surface lake never burns from a dive.
 4. **Floor size:** 100×100.
 5. **Twilight Compact huts in v1** — not asked; the spec **assumes** empty lit dwellings as
    scenery (the inhabited town stays the sheet's v2). Raise at the Twilight sitting (§6 step 6).
 
-### 7a. The Scald floor — owner, 2026-09-25 (typed notes + card decisions, `SEA_DIVE_MAPS_BUILD_1`)
+### 7a. The Scald floor — the user, 2026-09-25 (typed notes + card decisions, `SEA_DIVE_MAPS_BUILD_1`)
 
 6. **Brine pools are the Grey Sea's**, not the Scald's (typed).
 7. **Centrepiece = the bottom-walkers** as real floor pawns (typed): huge, sea-urchin-like, very
@@ -400,11 +400,11 @@ looking at the floor before the next. Art owed per step is filed as it appears �
     droids ARE in — lying on the sea floor, NOT inside the ship** (typed: *"The dormant droids are a
     great idea, but it's just on the sea floor, NOT in the ship."*). **Other wreckage scattered
     around is a must** (typed).
-15. **Plasteel stays plasteel** — it is its own canon Star Wars material (owner typed 2026-10-09),
+15. **Plasteel stays plasteel** — it is its own canon Star Wars material (the user typed 2026-10-09),
     never equated with durasteel. Which canon metals exist and what each is for belongs to
     `CANON_MATERIALS_DESIGN_1` (`canon_materials_design_2026-10-09.md`), not this spec.
 
-#### 7b. The Scald floor, second sitting — owner, 2026-09-25 16:31–16:47 (`SEA_DIVE_MAPS_BUILD_1` notes)
+#### 7b. The Scald floor, second sitting — the user, 2026-09-25 16:31–16:47 (`SEA_DIVE_MAPS_BUILD_1` notes)
 
 16. **Names** (typed: *"bottom walkers: The Mighty Vu'uul. The glowing swirl: Ullium. The
     guardians: Askirath. The scalding swarm: Feen."*) — defNames in the `RM_` tier: `RM_Vuuul`
@@ -433,7 +433,7 @@ Everything in this spec is ruled. The gear matrix's own open questions live in
 ## 8. The Scald floor — the worked design
 
 Everything below is Scald-only. Rulings are §7a/§7b; engine claims carry the §2
-MEASURED/UNMEASURED labels; the four creature names are the owner's (§7b-16), other new def
+MEASURED/UNMEASURED labels; the four creature names are the user's (§7b-16), other new def
 names are **proposed** (invented words — free to live in the `RM_` tier by Q11a) and numbers
 are INVENTED until a live sitting tunes them. Tier line: the walker, its swirl, the guardians,
 the swarms, the chimneys, the nodules, the unbranded ancient machines and every mineral name
@@ -484,7 +484,7 @@ add "terrain is Plain" to its validator).
 ### 8.2 Cast
 
 Existing residents stay as §1/§3.3 lists them (saal, shulla, plus the Utinni-patched sando, faa,
-mee). New — names are the owner's (§7b-16), all `RM_` unless marked:
+mee). New — names are the user's (§7b-16), all `RM_` unless marked:
 
 | creature | proposed def | role | behaviour (mechanism) | tier | art |
 |---|---|---|---|---|---|
@@ -533,7 +533,7 @@ defs, so the free mod has no Workshop dependency), Star Wars gas seeps (declined
 off-theme). Brine crust is the Grey's.
 
 **Deepfire's Crowncarpet.** The mat is `RM_Crowncarpet` (Deepfire spec §2.1 — the def moves out
-of TerminalBiomes into LuminousPigment and the plant's common name is **Crowncarpet**, owner
+of TerminalBiomes into LuminousPigment and the plant's common name is **Crowncarpet**, the user
 card 16:16), harvesting `RM_CrowncarpetFresh` with its one-day clock. On the floor it grows
 **only where walkers have passed** (§8.2 `RM_CompMatLayer`) plus the shore margins the Deepfire
 spec already gives it; the Scald's `wildPlants` row for it is therefore **low** on the floor (the
@@ -625,7 +625,7 @@ no Canon-continuity page for either):
 - **Rakatan droid** (*Dawn of the Jedi*): a floating two-armed servant model of the Infinite
   Empire. Usable as a second, smaller variant if the sitting wants two silhouettes; not required.
 Neither is "somewhat modern" — both are the Rakata's own, older than the Republic, which is the
-plausibility the owner asked for. ⛔ No modern chassis (B1, astromech, protocol, KX, etc.) goes
+plausibility the user asked for. ⛔ No modern chassis (B1, astromech, protocol, KX, etc.) goes
 on this floor under any branding; the free machine is unbranded precisely so the era question
 never arises there.
 
@@ -709,7 +709,7 @@ Every step is XML-first and shippable alone; C# is named where it is unavoidable
 | S6 | **Wreckage and ancient machines everywhere.** Add `RM_ScaldFloorPlain` to the `RUT_ScaldWreck*` `terrainValidationAllowed` tag; scatter GenStep on the floor; `RM_AncientSeaMachine` + `RM_SeaFloorSalvage` research (§8.4), 2–4 per floor | none | quicktest: ≥6 wreck pieces and 2–4 machines on a fresh floor; deconstruct one of each — vanilla yield; study a machine — `RM_SeaFloorSalvage` progresses; no machine ever takes a hostile job over 5000 ticks |
 | S7 | **The Rakatan vessel (Utinni).** New mod folder, `RUT_RakatanWreckBelow` mutator, hull crust `RockBase` blob layout, `RUT_RakatanTurret`, `RUT_RakatanBattery`, `RUT_RakatanShieldEmitter`, `RUT_RakatanDecay` comp, `RUT_RakatanHullShard`, `RUT_RakatanArchive` (Book), `RUT_DormantRakatanDroid` + `RUT_RakatanSalvage` research hooked to WreckedMachines' study/repair; `RUT_RakatanWreckSite` world object spawned on first dive; debris fan; **paint-list entry** filed on `BIOME_PAINT_ONCE_AT_THE_END_1` | `RUT_RakatanDecay` (small), the mutator check in the feature GenStep (3 lines), the world-object spawn in `RM_MapComponent_DiveSites` (~10 lines) | quicktest with the mutator forced on the source tile (`jawa/world_*` set mutator, then dive): the world map shows **no** marker before the dive and `RUT_RakatanWreckSite` after it; the hull outline is there, mining a crust cell yields from the 60/30/10 table, the turret is minifiable and reinstalls on a gravship substructure cell and fires; battery `storedEnergyMax` and the emitter's radius read degraded; reading the archive and studying a droid each advance `RUT_RakatanSalvage`; **without** the mutator, 5 regenerations show no Rakatan def at all (the free floor stands alone) |
 | S8 | **Settings.** Add to §5's table: `Dive.Scald.Swarms`, `Dive.Scald.Guardians`, `Dive.Scald.SandoPassage`, `Dive.Scald.AncientMachines`, `Dive.Scald.Layers` (marine snow + shimmer, visual only), `noduleRegrowth`, `Dive.Scald.Zone3Burn` (number) — all default shipped | none | toggle each off in a quicktest and confirm the absence (no feen spawn; no askirath; incident refused; no machines; no overlay; no regrowth after a quadrum) |
-| S9 | **Art** (may run in parallel from S2 on): vu'uul ×3 facings, askirath ×3, feen ×1, ullium ×1, sando shadow ×2, chimney, 6 nodule/crystal items, Scaldpearl plant + item, 3 zone terrains, ancient machine, marine-snow + shimmer textures, Rakatan hull crust, turret, battery, shield emitter, archive, droid (guardian-droid silhouette — §8.4 canon check), hull shard | — | `fill_queue.py` only after the `done/` + `_artsrc/` search in each brief; `generating-rimworld-sprites` validator passes; then the live **bedazzle sitting** with the owner (`SCALD_REVIEW.rws` is staged for exactly this) |
+| S9 | **Art** (may run in parallel from S2 on): vu'uul ×3 facings, askirath ×3, feen ×1, ullium ×1, sando shadow ×2, chimney, 6 nodule/crystal items, Scaldpearl plant + item, 3 zone terrains, ancient machine, marine-snow + shimmer textures, Rakatan hull crust, turret, battery, shield emitter, archive, droid (guardian-droid silhouette — §8.4 canon check), hull shard | — | `fill_queue.py` only after the `done/` + `_artsrc/` search in each brief; `generating-rimworld-sprites` validator passes; then the live **bedazzle sitting** with the user (`SCALD_REVIEW.rws` is staged for exactly this) |
 
 The bedazzle sitting is the acceptance test for S1–S6 together; S7 has its own sitting because it
 is a Utinni mod with a research chain.

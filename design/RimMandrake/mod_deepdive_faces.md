@@ -1,15 +1,15 @@
 # Deep dive: the facial-animation mods, and what a takeover would take
 
-Owner ruling C16, 2026-10-10 (typed; `design/RimMandrake/mod_audit/OWNER_RULINGS.md`): *"Keep all the facial
+The user ruling C16, 2026-10-10 (typed; `design/RimMandrake/mod_audit/OWNER_RULINGS.md`): *"Keep all the facial
 stuff for now. The only reason we would get rid of it is if we take it over. And we might. In fact I would like
 you to deeply assess these facial mods and explore what would be required to reproduce them. Seriously. Do a deep
 background analysis on this. Look also if the GitHub codes are available to assist this."*
 
 **Nothing in this document removes, disables or reorders any mod.** C16 stands: every facial mod stays loaded
-until a takeover replaces it. Cosmetic changes are delegated (owner, 2026-10-22, `design/RimMandrake/delegation_policy.md`): every phase
+until a takeover replaces it. Cosmetic changes are delegated (the user, 2026-10-22, `design/RimMandrake/delegation_policy.md`): every phase
 below that changes what a pawn looks like is made once a judge agent returns KEEP against
 `design/RimMandrake/art_judge_brief.md`, whose §F carries the old reason — **they can break animated faces**. §8's
-questions are delegable unless they change a standing ruling of his (C16 included).
+questions are delegable unless they change a standing ruling of the user's (C16 included).
 
 Method (FOUNDRY, 2026-10-10, offline; no bridge, no game). Census = parse `About.xml` `<name>`+`<description>`
 of all 589 mods in `facts/universe.json` (sanity probe: the sweep found `nals.facialanimation` with a 687-char
@@ -94,7 +94,7 @@ head, eyeball, lid, brow, mouth, skin, animation controller). (`EmotionControlle
   FA-drawn pawn is invisible (our docs record this: `design/Jawa/art/graphics_overhaul_protocol.md:104`).
 - `PawnRenderNode.AddChildren` postfix reorders head children so FA nodes come first.
 - `PawnRenderTree.AddChild` prefix **vetoes Biotech gene render nodes** (headbone, ears, eyes, nose) per
-  settings — eyes are vetoed by default (`DrawEyesParts=false`; the owner's config sets it `True`).
+  settings — eyes are vetoed by default (`DrawEyesParts=false`; the user's config sets it `True`).
 - `PawnRenderer.ParallelGetPreRenderResults` prefix sets `disableCache=true` for **every pawn carrying
   `FacialAnimationControllerComp`** — i.e. every `Human`, including xenotypes FA is told not to draw (the check
   is `GetComp != null`, not `ShouldDrawPawn`). Engine side (RimSage, `PawnRenderer.ParallelGetPreRenderResults`):
@@ -265,7 +265,7 @@ replacement must be ours.
 
 ## 5. What we actually use
 
-From a census of `src/`, `design/`, live items and the owner's FA config (MEASURED unless marked):
+From a census of `src/`, `design/`, live items and the user's FA config (MEASURED unless marked):
 
 1. **Jawa (`RSW_MandrakeJawa`, gene-based, not HAR):** *no visible face* — hood, `RSW_Jawa_Head_Plain`, and
    **two steady, unblinking glowing eyes** (`Textures/RimMandrakeSW/Jawa/jawaeyes_glow.png`, drawSize 0.16,
@@ -334,13 +334,13 @@ shader and portrait animation are optional.
 4. **Save migration**: read and drop FA's `*_faceType`/`*_color` nodes; optionally map FA face types to ours.
 5. **Art pipeline**: face-part sheets at our head resolution (FA uses 512² for a 128-ish head; we would use
    per-part atlases or 256²), south+east facings, masks for tint, generated through the art ledger and judged
-   against canon entries. The owner reviews in game (saves, not browser sheets).
+   against canon entries. The user reviews in game (saves, not browser sheets).
 6. **Compatibility check** for the third-party mods that reference FA (§1). An unguarded def whose element names
    a missing type logs `Type … is not a Def type or could not be found` (RimSage, `DirectXmlLoader`), and an
    unguarded xpath patch on a vanished def fails with an error. But of the twelve, four are load-order only and
    three are guarded (`IfModActive` load folder, `MayRequire`, `findmod`); only the five xpath-patch mods are
    open (UNVERIFIED). A **stub assembly declaring FA's def types with no behaviour** is a fallback only if the
-   dry-run shows errors (licence: re-declaring type names is not copying code — INFERRED, owner/legal judgement).
+   dry-run shows errors (licence: re-declaring type names is not copying code — INFERRED, the user's or legal judgement).
 
 ### 6.4 Effort and phases
 
@@ -350,13 +350,13 @@ shader and portrait animation are optional.
 | **0b — measure** | §7 measurements: FA on/off TPS + memory on the cheap list; render-cache effect | S | no |
 | **1 — vendor? no** | Vendoring a pinned FA fork is **not legal** (redistribution ban). Instead: freeze the installed version in the modlist snapshot and record its hash | S | no |
 | **2 — build our engine** | `mandrake.rm.faces` from FAF (Apache) + GH (MIT) ideas: nodes, state machine, def extension, settings screen (C16 + "superb Mod Settings" rule) | M–L | no (inert until art) |
-| **3 — art** | human face-part set in our lawset; any xenotype faces we want | L (art volume, owner review) | **yes** |
-| **4 — cut over** | disable FA family in a test tier, run migration, compare screenshots; then owner decides removal | M | **yes** |
+| **3 — art** | human face-part set in our lawset; any xenotype faces we want | L (art volume, the user's review) | **yes** |
+| **4 — cut over** | disable FA family in a test tier, run migration, compare screenshots; then the user's decides removal | M | **yes** |
 | **5 — remove** | drop the 10 FA-family mods; keep LFS/lts.geg; stub FA def types if third-party mods still need them | S–M | yes |
 
 **Overall: L** — roughly 2–3 weeks of C# + testing for phases 0–2 and 4 (INFERRED; a guess, not costed from a
 task breakdown), plus an art campaign (phase 3) whose
-size is the owner's call (one human face set vs. per-xenotype sets). Phase 0 alone is **S** and is worth doing
+size is the user's call (one human face set vs. per-xenotype sets). Phase 0 alone is **S** and is worth doing
 whether or not the takeover happens.
 
 ### 6.5 Risks
@@ -367,7 +367,7 @@ whether or not the takeover happens.
 - **Third-party FA references** (12 mods, 5 not yet shown to be guarded): see §6.3(6).
 - **Harmony conflicts while both run**: two face systems on one pawn → double faces. Our engine must refuse
   to draw on any pawn FA is drawing (check `DrawFaceGraphicsComp.EnableDrawing` via reflection) until cutover.
-- **Visual regression for NPC humans**: players lose FA's expression variety; quality bar is the owner's.
+- **Visual regression for NPC humans**: players lose FA's expression variety; quality bar is the user's.
 - **Cosmetic breakage**: any head/eye change can break animated faces (standing rule) — every phase marked
   "yes" above needs an art-judge KEEP with a spawned-pawn face screenshot (brief §F).
 
@@ -385,7 +385,7 @@ All offline-prepared, run on the cheap mechanism list (`rimworld-load-round`), n
 4. **Removal dry-run**: copy the keeper save, load with FA family off, read the log for unresolved FA
    cross-references, def-type errors and failed patch operations from the twelve third-party mods.
 
-## 8. Owner decisions
+## 8. The user's decisions
 
 1. **Phase 0 now?** Re-key / ship the FA exclusion so Jawa and SW species stop getting FA faces. Cosmetic: it
    changes how those pawns look today (back to intended).

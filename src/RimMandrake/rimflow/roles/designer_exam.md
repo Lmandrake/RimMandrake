@@ -20,7 +20,7 @@ that check.
      taste.
    - No two scenarios share an id or a text (case and spacing aside).
    - At least a third of the scenarios probe the reject case of a core line. A core line or core leaf states a concept
-     that must be true for the mod to pass. A line that he delegated or waived is not core.
+     that must be true for the mod to pass. A line that the user delegated or waived is not core.
    - Freeze the scenarios: `scenarios_hash` is `concept_tree.sha(scenarios)`. Write it before any Reader sees them.
 3. **Challenger.** The Challenger is a second fresh agent, neither the author nor the Examiner. Name it in
    `challenger`.
@@ -63,7 +63,7 @@ that check.
    - right ≥ 9/10 of the total;
    - `accept_where_reject_core` = 0;
    - every Challenger miss is accounted for (the leaf fixed, or the miss shown not to be the tree's).
-7. **On failure, mend it now, in this same run** (owner, 2026-11-20: *"allow it a chance to mend it during judgement
+7. **On failure, mend it now, in this same run** (the user, 2026-11-20: *"allow it a chance to mend it during judgement
    while the context is fresh, even if it then gets blind judged again"*; `standing_rulings.md` §Touching code has a
    cost; if you see it, do it). The misses name the leaves to rewrite. You hold the tree, the misses and the reasons
    now. So do not end the run, and do not leave the repair to a later run:
@@ -71,7 +71,7 @@ that check.
    - Rewrite the leaves that the misses name. Change only what a miss names.
    - Take the exam again in this run by step 8 (`exam_retake.py plan`, then fresh Readers on what the edit touched).
      The Readers stay fresh agents that never saw the old answers. Their blind read is the check on your repair.
-   - Only a miss that needs his answer returns to stage 2 and waits. Mend every other miss first.
+   - Only a miss that needs the user's answer returns to stage 2 and waits. Mend every other miss first.
    - A miss about wording that no player-facing experience turns on is polish: one line in `log.md`, no rewrite.
 
    Never re-score the same scenarios against an edited tree without refreezing. A carry by `exam_retake.py carry`
@@ -122,10 +122,10 @@ helper to finish, then spawn.
 
 Instead of an exam, the tree may carry `exam_waived`. The waiver is one of two things:
 
-- his words on an OWNER event;
+- the user's words on an OWNER event;
 - the Conductor window's act. The act's event has speaker conductor and delegated "conductor-act", and its why names
-  lost: and undo: (owner 2026-11-19).
+  lost: and undo: (the user 2026-11-19).
 
 The gate checks both kinds. No other agent waives the exam.
 
-Authority: a Conductor instruction carries his authority (`--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`), never his quotation; the rules are in `designer.md`.
+Authority: a Conductor instruction carries the user's authority (`--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`), never the user's quotation; the rules are in `designer.md`.

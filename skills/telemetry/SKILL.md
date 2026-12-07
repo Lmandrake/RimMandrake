@@ -8,7 +8,7 @@ description: Query recorded history before re-measuring anything about the game,
 `TELEMETRY_BUILD_EVERY_TICK_ACCOUNTED` is the item that built telemetry. The code is in
 `src/RimMandrake/Utils/telemetry/`. The design is in [references/history.md](references/history.md).
 
-The owner picked these parts:
+The user picked these parts:
 
 - a hybrid of VictoriaMetrics, SQLite, Grafana and alerts. RimPulse, which showed the alerts, is retired.
 - the data on drive E:.
@@ -24,7 +24,7 @@ The owner picked these parts:
 3. **No automatic mod blame.** A slow window is a lead. Take the lead to `jawa/map_comp_timing`. A slow window is never
    a cause.
 
-**Minimal on purpose** (owner, 2026-10-11): *"this is a tool that we're making available as an Operational
+**Minimal on purpose** (the user, 2026-10-11): *"this is a tool that we're making available as an Operational
 convenience for access when needed and alarms to reveal problems that might not yet be realized, NOT an elaborate
 system to track everything ever known about telemetry as a function of everything else. Minimal is good, add
 functionality as needed by debugging."*
@@ -48,8 +48,8 @@ functionality as needed by debugging."*
 ## Two lessons on measures of our own process
 
 - **The friction census `events.jsonl` truncates AskUserQuestion input at 300 chars.** The friction census of 2026-10-26
-  counted the owner's messages and question cards. The cut loses the '(Recommended)' option and most
-  options. To measure how often he agrees with a recommendation, extract the cards again from the transcripts. The
+  counted the user's messages and question cards. The cut loses the '(Recommended)' option and most
+  options. To measure how often the user agrees with a recommendation, extract the cards again from the transcripts. The
   extractor is `orch_record/delegation/extract_cards.py`, in the folder that
   `python3 src/RimMandrake/Utils/rmpaths.py` prints (the RimMandrake folder of the agent storage root).
 - **A noise band built from week-to-week spread across a ramping period is trend, not noise.** The example is v2,
