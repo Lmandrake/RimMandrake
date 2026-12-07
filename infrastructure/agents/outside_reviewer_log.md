@@ -3997,3 +3997,12 @@ Outcome: CLEAN
 - what: Re-audited all 15 Ignition XML files against `src/` and the 22-mod load set (2,935 def files). Found 0 faults across all four checks and 0 could not look. `validate_patch.py` returned 0 errors across all 15 files. Verified `About/About.xml` parses cleanly with no circular dependency on `mandrake.rm.biomes` or `mandrake.rm.pyrelands`. Branch `outside-review/DEF_AUDIT_Ignition` already holds the matching audit (`read: 15 XML files; findings: 0; could not look: 0`).
 - landed: main (with this log entry); branch `outside-review/DEF_AUDIT_Ignition` unchanged
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE pipeline-integration boundary, routes, builder.md, and rm-close-check.service (5 files; hunt_open.py flagged upstream)   Mon Dec  7 07:09:10 PST 2026
+- files: design/specs/2026-12-06-pipeline-integration/boundary.md, src/RimMandrake/Utils/systemd/rm-close-check.service, src/RimMandrake/rimflow/roles/builder.md, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_handoff_record_writers.py.json, src/RimMandrake/rimflow/handoff_routes.json (hunt_open.py already FLAGGED upstream)
+- result: PROBLEM
+- what: Reason 3 (wrong page section) in `design/specs/2026-12-06-pipeline-integration/boundary.md`. Three promises tested in `selftest_handoff_record_writers.py` sat under `## PROMISES`, so `boundary_check.py` failed 27/30 and `code_review_status.py check src/RimMandrake/rimflow/handoff_record.py` read DIRTY on main. Moved those three promises into `## WRITER SWITCHES` in `915dc3c186c4`. Verified `boundary_check.py` exits 0 (27/27 and whole-tree), `handoff_record.py` reads CLEAN, and all handoff, live-kinds, builder, and close-check selftests pass. Flagged `boundary.md` and marked the other four files clean at `915dc3c186c`. `gemini_scan_census.py` reads `RESULT: 2 left of 2245 matched`.
+- landed: main 915dc3c186c4 (boundary fix) + this log, clean records, and flag
+- machine: nothing
