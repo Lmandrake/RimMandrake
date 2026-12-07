@@ -24,7 +24,7 @@ class Fake:
 
     def call(self, tool, **kw):
         if tool in ('jawa/destroy_batch', 'jawa/set_terrain_batch', 'jawa/set_roof_batch', 'jawa/weather_set',
-                    'jawa/flowworks_excavation_drive', 'jawa/build_batch', 'jawa/spawn_pawn',
+                    'jawa/flowworks_excavation_drive', 'jawa/build_batch',
                     'rimworld/screenshot_cell_rect', 'jawa/clear_ui'):
             return {'success': True}
         if tool == 'rimbridge/list_logs':
@@ -42,6 +42,14 @@ class Fake:
             if self.fault == 'FAT_CABLES':
                 return {'success': True, 'result': 'STEELSPAN nearOverPawn=1 farUnderPawn=1 onSteel=1 planted=1 scrap=0.1140 ind=0.1013 mod=0.0360 fut=0.0420'}
             return {'success': True, 'result': 'STEELSPAN nearOverPawn=1 farUnderPawn=1 onSteel=1 planted=1 scrap=0.0684 ind=0.0608 mod=0.0360 fut=0.0210'}
+        if tool == 'jawa/static_call' and kw.get('method') == 'ProofTank':   # the real tank writer (_set_tank)
+            cell, _, liquid, units = (kw.get('args') or '').split(';')
+            return {'success': True, 'result': 'TANK mode=Store effective=Store liquid=%s units=%s' % (liquid, units)}
+        if tool == 'jawa/spawn_pawn':                                         # the real answer carries the pawn ids
+            self.pids = getattr(self, 'pids', 0) + 1                        # its own count: seq numbers the log lines
+            return {'success': True, 'pawns': [{'id': 'Pawn_%d' % self.pids}]}
+        if tool == 'jawa/list_pawns':
+            return {'success': True, 'pawns': []}
         return {'success': True}
 
 

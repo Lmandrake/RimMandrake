@@ -31,8 +31,6 @@ class Fake:
             if self.fault == 'ERROR_LINE' and kw.get('afterSequence') is not None:
                 logs.append({'Sequence': self.seq + 1, 'Level': 'Error', 'Message': 'Exception in RM_NetworkMonitor'})
             return {'success': True, 'logs': [e for e in logs if e['Sequence'] > (kw.get('afterSequence') or -1)]}
-        if tool == 'jawa/static_call' and kw.get('method') == 'ProofSetTank':
-            return {'success': True, 'result': 'OK'}
         if tool == 'jawa/static_call' and kw.get('type') == C.MON_CLS and kw.get('method') == 'ProofTwoLiquids':
             if self.fault == 'BLIND':
                 return {'success': True, 'result': 'REFUSED: no map'}
@@ -41,6 +39,14 @@ class Fake:
             if self.fault == 'FALLBACK_FUEL':
                 return {'success': True, 'result': 'TWOLIQUIDS waterTanks=1 fuelTanks=1 waterPick=RM_Liquid_FreshWater fuelPick=RM_Liquid_Chemfuel waitWhenEmpty=0'}
             return {'success': True, 'result': 'TWOLIQUIDS waterTanks=1 fuelTanks=1 waterPick=RM_Liquid_FreshWater fuelPick=RM_Liquid_Chemfuel waitWhenEmpty=1'}
+        if tool == 'jawa/static_call' and kw.get('method') == 'ProofTank':   # the real tank writer (_set_tank)
+            cell, _, liquid, units = (kw.get('args') or '').split(';')
+            return {'success': True, 'result': 'TANK mode=Store effective=Store liquid=%s units=%s' % (liquid, units)}
+        if tool == 'jawa/spawn_pawn':                                         # the real answer carries the pawn ids
+            self.pids = getattr(self, 'pids', 0) + 1                        # its own count: seq numbers the log lines
+            return {'success': True, 'pawns': [{'id': 'Pawn_%d' % self.pids}]}
+        if tool == 'jawa/list_pawns':
+            return {'success': True, 'pawns': []}
         return {'success': True}
 
 

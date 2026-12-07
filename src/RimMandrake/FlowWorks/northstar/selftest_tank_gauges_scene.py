@@ -31,8 +31,6 @@ class Fake:
             if self.fault == 'ERROR_LINE' and kw.get('afterSequence') is not None:
                 logs.append({'Sequence': self.seq + 1, 'Level': 'Error', 'Message': 'Exception in Building_LiquidTank.DrawAt'})
             return {'success': True, 'logs': [e for e in logs if e['Sequence'] > (kw.get('afterSequence') or -1)]}
-        if tool == 'jawa/static_call' and kw.get('method') == 'ProofSetTank':
-            return {'success': True, 'result': 'OK'}
         if tool == 'jawa/static_call' and kw.get('type') == C.TG_TANK and kw.get('method') == 'ProofTankGauges':
             if self.fault == 'BLIND':
                 return {'success': True, 'result': 'REFUSED: no map'}
@@ -41,6 +39,14 @@ class Fake:
             if self.fault == 'NO_EMPTY':
                 return {'success': True, 'result': 'TANKGAUGES total=4 matched=4 empty=0 partial=2 full=2'}
             return {'success': True, 'result': 'TANKGAUGES total=4 matched=4 empty=1 partial=2 full=1'}
+        if tool == 'jawa/static_call' and kw.get('method') == 'ProofTank':   # the real tank writer (_set_tank)
+            cell, _, liquid, units = (kw.get('args') or '').split(';')
+            return {'success': True, 'result': 'TANK mode=Store effective=Store liquid=%s units=%s' % (liquid, units)}
+        if tool == 'jawa/spawn_pawn':                                         # the real answer carries the pawn ids
+            self.pids = getattr(self, 'pids', 0) + 1                        # its own count: seq numbers the log lines
+            return {'success': True, 'pawns': [{'id': 'Pawn_%d' % self.pids}]}
+        if tool == 'jawa/list_pawns':
+            return {'success': True, 'pawns': []}
         return {'success': True}
 
 
