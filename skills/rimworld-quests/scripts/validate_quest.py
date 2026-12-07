@@ -252,6 +252,7 @@ def _merge(parent: ET.Element, child: ET.Element) -> ET.Element:
     """RimWorld def inheritance: same-tag nodes merge recursively and <li> lists
     APPEND to the parent's, unless the child carries Inherit="False"."""
     out = copy.deepcopy(parent)
+    out.attrib.update(child.attrib)
     for c in child:
         if c.tag == "li":
             out.append(copy.deepcopy(c))

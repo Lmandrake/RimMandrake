@@ -120,6 +120,20 @@ def main():
             bad += 1
             print("FAIL 1.7 layout (DLL in the install root) checks node names: rc=%s out=%r" % (rc, out.strip()))
 
+        inherited = tmp / "inherited.xml"
+        inherited.write_text(
+            '<Defs><QuestScriptDef Name="Base" Abstract="True">'
+            '<root Class="QuestNode_Sequence"><nodes><li Class="QuestNode_End" /></nodes></root>'
+            '</QuestScriptDef><QuestScriptDef ParentName="Base"><defName>Child</defName>'
+            '<root Class="QuestNode_Bogusxyz"><nodes><li Class="QuestNode_End" /></nodes></root>'
+            '</QuestScriptDef></Defs>'
+        )
+        rc, out = run_cli([str(inherited)], game17)
+        total += 1
+        if rc != 1 or "Child  [unknown-node]" not in out or "QuestNode_Bogusxyz" not in out:
+            bad += 1
+            print("FAIL inherited root checks the child's Class: rc=%s out=%r" % (rc, out.strip()))
+
         moved = tmp / "moved_game"
         fake_asm(moved / "RimWorldWin64_Data" / "Managed" / "Assembly-CSharp.dll", ["QuestNode_Sequence", "QuestNode_End"])
         rc, out = run_cli([str(bogus)], moved)            # fills the cache with the 1.6 node list
@@ -132,6 +146,18 @@ def main():
         if rc != 1 or rc2 != 0 or "[unknown-node]" in out2:
             bad += 1
             print("FAIL an install moved 1.6 -> 1.7 in place re-reads its node list: rc=%s/%s out=%r"
+                  % (rc, rc2, out2.strip()))
+
+        updated = tmp / "updated_game"
+        dll = updated / "Assembly-CSharp.dll"
+        fake_asm(dll, ["QuestNode_Sequence", "QuestNode_End"])
+        rc, out = run_cli([str(newer)], updated)
+        fake_asm(dll, ["QuestNode_Sequence", "QuestNode_End", "QuestNode_OnlyInNewBuild"])
+        rc2, out2 = run_cli([str(newer)], updated)
+        total += 1
+        if rc != 1 or "[unknown-node]" not in out or rc2 != 0 or "[unknown-node]" in out2:
+            bad += 1
+            print("FAIL updating the DLL at the same path re-reads its node list: rc=%s/%s out=%r"
                   % (rc, rc2, out2.strip()))
 
     print("%s: %d cases, %d failed" % ("FAIL" if bad else "PASS", total, bad))
