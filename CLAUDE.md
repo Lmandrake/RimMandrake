@@ -387,9 +387,9 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 - On a held mod, builds, tests, live runs and stage advances stay held. A helper may write design text. Limit def edits to the texture name or size.
 - Full text: `design/RimMandrake/standing_rulings.md` §Owner hold.
 
-### No faction work starts until the user or the Conductor says so; the Deep Desert Tribes mod is held
+### No faction work starts until the user says so; the Deep Desert Tribes mod is held
 
-- Start faction work only on the user's word or the Conductor's act with evidence. No date starts it. Full text: `design/RimMandrake/standing_rulings.md` §Mod Design Versions, "No faction work starts until the user's word".
+- Only the user starts faction work. No date and no Conductor act starts it. Full text: `design/RimMandrake/standing_rulings.md` §Mod Design Versions, "No faction work starts until the user's word".
 - Do not run a design pass on the Deep Desert Tribes mod (`PyrelandsMechanics`).
 - Park each open faction-work ticket with `rimflow block <ID> --kind owner`. Name the user's word in the reason.
 - Count work as faction work if it builds or changes what a faction is or does: its defs, settlements, raids, trade, goodwill rules, rites, visitors and place in the campaign. Three kinds of work are not faction work: the deletion of a dead faction def, or of a placeholder def left for a removed faction; a fix of a failure in a mod that advances today; a design text.

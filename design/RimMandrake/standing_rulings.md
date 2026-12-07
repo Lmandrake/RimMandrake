@@ -2038,10 +2038,11 @@ The user's card answers and later rulings:
     `design/concepts/PyrelandsMechanics`. The Tribes mod gets its own Design Version 0.1.0.
   - The Tribes mod sleeps until faction work starts (next bullet). Until then, the Tribes mod stays out of test mod
     lists. The design is kept as written.
-- **No faction work starts until the user's word or the Conductor's act; the Deep Desert Tribes mod sleeps until then** (item
+- **No faction work starts until the user's word; the Deep Desert Tribes mod sleeps until then** (item
   `RIMMANDRAKE_CARRY_HIS_WORD_TRIBES_SLEEP_UNTIL_FACTION_WORK`, the user's answer on the "Tribes mod" question of the
   Pyrelands 0.2.0 scope card).
-  - No faction work starts until the user, or the Conductor with evidence, says that faction work starts. No date lifts this.
+  - Only the user starts faction work (the user, 2026-12-07: "User will be required to start faction work."). No date and
+    no Conductor act lifts this.
   - The Deep Desert Tribes mod (`PyrelandsMechanics`) is held by the user: `mod_owner_hold.py` holds it with the user's words of
     that day (§Owner hold). The hold of 2026-11-26 is a different and longer stop than the `pipe off` of 2026-11-18
     (act ct_000028, "pipeline repairs first"). When the pipeline is repaired, `pipe on PyrelandsMechanics` does not
@@ -2876,7 +2877,7 @@ Ledger: RIMMANDRAKE_DESIGN_REVIEW_TREADMILL_FIX_COUNT_WAS_FLAT, RIMMANDRAKE_FIX_
   - After a lift, publish `mod_owner_hold.json`. `mod_owner_hold.py show` lists the holds.
   - A lifted mod still does not run while its readiness list is not READY (§No mod runs forward on a broken pipeline).
 - **The Deep Desert Tribes mod (`PyrelandsMechanics`) is held too**, with no design pass allowed:
-  no faction work starts until the user's word or the Conductor's act. Full text: §Mod Design Versions, the bullet "No faction work starts until his
+  no faction work starts until the user's word. Full text: §Mod Design Versions, the bullet "No faction work starts until his
   word".
 - **A new hold** is a row in the same file, with the user's words. `mod_owner_hold.py hold <Mod> --said "<his words>"` writes
   the row into the store and the file. Then publish `mod_owner_hold.json`. After a row is written by hand, run `./pipe
