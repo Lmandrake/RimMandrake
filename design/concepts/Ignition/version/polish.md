@@ -28,3 +28,6 @@ record: live rows dropped after live pass 1 (2026-12-03) because no locked bar n
   steps for a broad fire's puffs, against a fixed 44 before) and widens faster with age, so the plume index holds about
   1.4 times the puffs over about 4 to 6 times the cells (offline model of a 324-cell grass fire, 2026-12-05). The live
   pass's tick-cost reading with a large fire decides whether the index needs a per-puff reach cut.
+- `src/RimMandrake/Ignition/Source/Kernel/RM_SootKernel.cs` (bar `blast_show_soot_on_pawns`, look LOOK-Ignition-blind_round-1-7542cf @ 47178a05cdce): The WashingRain summary says 'Rain at or above this rate washes', but Washes uses 'rainRate > WashingRain'; make the comment and the comparison agree.
+- `src/RimMandrake/Ignition/selftest_handoff_census.py` (bar `each_effect_once`, look LOOK-Ignition-blind_round-1-7542cf @ 47178a05cdce): The docstring still says the census 'is red until those versions land, by design', but it is now green (8 of 8 rows hold); update the docstring.
+- `src/RimMandrake/Ignition/selftest_ignition.py` (look LOOK-Ignition-blind_round-1-7542cf @ 47178a05cdce): _run_csharp_harness imports rmpaths even when WINBUILD_ROOT is set, so --only runs fail with ModuleNotFoundError wherever src/RimMandrake/Utils is absent; import it only when the default stage path is needed.
