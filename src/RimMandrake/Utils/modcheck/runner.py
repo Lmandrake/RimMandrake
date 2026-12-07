@@ -2004,18 +2004,23 @@ def run(mods, debug=False, dry_run=False, situational=False, policy="abort", tar
         if not dry_run and not keep:
             if stale_load and stale_keep_composed():
                 # STEVE_LANE_UNSTICK_BRAKED_UNOWNED_8EB8: the caller owns the game process and restarts it on the list
-                # composed here, so leave ModsConfig on it; FULL comes back at the end of the run that follows.
+                # composed here, so leave ModsConfig on it.
                 print("STALE_LOAD: %s: ModsConfig left on the composed list; restart the game on it and run again"
                       % ",".join(stale_load), flush=True)
+            elif stale_keep_composed():
+                # A caller that owns its game (the SteveDesktop worker) is never put back on FULL: the owner's ruling
+                # of 2026-10-24 has no restore step, and FULL.LATEST is the old 1.6 wide list, whose Workshop mods
+                # with no 1.7 rang disk.rimworld_version_off after every Steve job (incident disk-20261204153840).
+                pass
             else:
                 restore_full()
     return results
 
 
 def stale_keep_composed():
-    """MODCHECK_STALE_KEEP_COMPOSED=1 (set by the SteveDesktop testq worker, which owns its game): a run refused because
-    the running load is not the composed list (stale_load) does NOT restore FULL, so the caller can restart the game
-    on the composed list and run again. Without it the worker restarted onto FULL, the list every Steve job had been
+    """MODCHECK_STALE_KEEP_COMPOSED=1 (set by the SteveDesktop testq worker, which owns its game): run() never restores
+    FULL for this caller. A run refused because the running load is not the composed list (stale_load) leaves it, so
+    the caller can restart the game on the composed list and run again. Without it the worker restarted onto FULL, the list every Steve job had been
     loading before modcheck composed its own (J20261104T065335Z-9652fe, -0b08bb)."""
     return os.environ.get("MODCHECK_STALE_KEEP_COMPOSED") == "1"
 
