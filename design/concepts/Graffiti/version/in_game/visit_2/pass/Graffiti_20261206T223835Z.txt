@@ -1,0 +1,8 @@
+== spree_wall (sheet Transient/modcheck/Graffiti_20261206T223835Z.json)
+  site_ready_spree_wall                          PASS       
+  spree_runs                                     PASS       
+  spree_paints_marks                             PASS       
+  spree_variety                                  PASS       
+  wall_closeup                                   PASS       
+  compat_sacredgraffiti_marks                    UNMEASURED ExpectationFailed: UNMEASURED: mandrake.rm.sacredgraffiti not on the running list (member absent)
+  compat_graffitiimperial_marks                  UNMEASURED ExpectationFailed: UNMEASURED: mandrake.rsw.graffitiimperial not on the running list (member absent)

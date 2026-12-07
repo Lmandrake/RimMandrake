@@ -1,0 +1,2 @@
+== sc_scrub_protection (sheet Transient/modcheck/Graffiti_20261206T224756Z.json)
+  scrub_protection_kept_and_ordered              PASS       A6 PASS: CLEAN unforcedOwn False | unforcedDevotional False | unforcedControl True | forcedOwn True | forcedDevotional True | ordered True || DONE ownGone True | devotionalGone True | job Wait_Wander (after 2500 ticks)

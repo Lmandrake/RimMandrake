@@ -1,0 +1,9 @@
+== scene_temperament (sheet Transient/modcheck/Graffiti_20261206T225802Z.json)
+  site_ready_temperament                         PASS       good good, bad poor
+  viewers_pass_both_marks                        PASS       GrfNeat {'RM_Graffiti_FineArt': 0.5, 'RM_Graffiti_Mess': -3.0, 'RM_Graffiti_UglyMark': -1.0, 'RM_Graffiti_Amused': 0.85}; GrfPlain {'RM_Graffiti_FineArt': 1.0, 'RM_Graffiti_UglyMark': -1.0, 'RM_Graffiti_Amused': 0.85}; GrfPsycho {}; GrfSens {'RM_Graffiti_FineArt': 1.5, 'RM_Graffiti_UglyMark': -1.5, 'RM_Graffiti_Amused': 1.28}
+  control_ordinary_offsets_equal_defs            PASS       [('RM_Graffiti_FineArt', 1.0, 1.0), ('RM_Graffiti_UglyMark', -1.0, -1.0)]
+  psychopath_feels_nothing                       PASS       
+  sensitive_larger_both_ways                     PASS       [('RM_Graffiti_FineArt', 1.5, 1.5), ('RM_Graffiti_UglyMark', -1.5, -1.5)]
+  clean_freak_extra_debuff                       PASS       Mess -3.0; Ugly {'def': 'RM_Graffiti_UglyMark', 'label': 'Clumsy paint on the wall', 'moodOffset': -1.0, 'isSocial': False, 'stage': 0}
+  clean_freak_cleaning_break                     PASS       mood margin -0.05; scrubbed ['RM_Graffiti_CrossOut10556', 'RM_Graffiti_RudeLittleMan10554'] in 1000 ticks
+  cleaning_break_open_only_to_clean_freaks       FAIL       ExpectationFailed: the cleaning break's own gate (BreakCanOccur, RIMMANDRAKE_PROBE_GRAFFITI_CLEAN_BREAK_GATE_FORCE_SKIPS_IT): {'GrfNeat': 'False', 'GrfPlain': 'False', 'GrfSens': 'False'}; want only the clean freak (neat 2) open

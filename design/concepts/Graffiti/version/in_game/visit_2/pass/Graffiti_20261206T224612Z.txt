@@ -1,0 +1,6 @@
+== scene_tribute_memorial (sheet Transient/modcheck/Graffiti_20261206T224612Z.json)
+  site_ready_tribute_memorial                    PASS       mourns {'GrfMourn': 'GrfGone', 'GrfNoGrief': '-', 'GrfPartner': '-'}; GrfPartner and GrfLoved lovers=True opinion 35/35; rival opinion -61
+  run_until_memorial_and_tribute                 PASS       after 60000 ticks: memorial 6311 GrfMourn painted Memorial@(119, 0, 125) (good) about GrfGone; tribute 61370 GrfPartner painted Tribute@(132, 0, 125) (good) about GrfLoved (ordered: not chosen in the window)
+  memorial_eases_its_painters_grief              PASS       6311 GrfMourn painted Memorial@(119, 0, 125) (good) about GrfGone; GriefEased +3.4
+  tribute_warms_subject_and_rival_scoffs         PASS       GrfLoved Honored +4.0; GrfSpite Scoffs   opinion of GrfPartner -6.6 Paints tributes to someone I can't stand (age 2700)
+  control_no_dead_friend_no_memorial             PASS       3 forced picks by GrfNoGrief: ['RM_Graffiti_Tag_A', 'RM_Graffiti_Stencil_Gear', 'RM_Graffiti_Paste_Wanted']; none a memorial

@@ -1,0 +1,5 @@
+== scene_raid_retaken (sheet Transient/modcheck/Graffiti_20261206T225409Z.json)
+  site_ready_raid_retaken                        PASS       HELD spawned 4 | faction League of Hachreso | marksIn 0 | toil LordToil_AssaultColony; EXIT mid 0 | after 4 | eligible 4 | onWall 4 | exterior 4 | outsideOpen True | interiorClosed True | inside 0 | standing 4 | toil LordToil_AssaultColony->LordToil_ExitMap; 4 exit tag(s)
+  enemy_claim_falls_with_scrubs                  PASS       (marks, stage): [(4, 1), (3, 1), (2, 0), (1, 0)]; scrubbers ['Hammer', 'Marjot', 'Thunder']
+  control_one_mark_keeps_claim                   PASS       
+  enemy_claim_ends_with_last_mark                PASS       

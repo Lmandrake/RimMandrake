@@ -1,0 +1,2 @@
+== sc_player_orders (sheet Transient/modcheck/Graffiti_20261206T225112Z.json)
+  three_orders_painted_and_matched               PASS       A7 PASS: READ painted 3 | matched 3 | of 3 | pending 0 | adjacentRefused True | got RM_Graffiti_CrossOut,RM_Graffiti_FactionInsult,RM_Graffiti_Glyph_Loyalist | job Clean (after 1500 ticks; DESIGNATED 3 | accepted 3 | ordered 3 | marks RM_Graffiti_CrossOut,RM_Graffiti_FactionInsult,RM_Graffiti_Glyph_Loyalist)

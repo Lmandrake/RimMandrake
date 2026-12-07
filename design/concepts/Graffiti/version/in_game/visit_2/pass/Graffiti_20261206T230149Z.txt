@@ -1,0 +1,6 @@
+== scene_weathered_raid_mark (sheet Transient/modcheck/Graffiti_20261206T230149Z.json)
+  site_ready_weathered_raid_mark                 PASS       HELD spawned 1 | faction Wookoo'dul | marksIn 0 | toil LordToil_AssaultColony; EXIT mid 0 | after 1 | eligible 1 | onWall 1 | exterior 1 | outsideOpen True | interiorClosed True | inside 0 | standing 1 | toil LordToil_AssaultColony->LordToil_ExitMap; 1 exit tag(s); TWIN id RM_Graffiti_IdeoSigil_StencilBox25581 at (125, 0, 124) def RM_Graffiti_IdeoSigil_StencilBox roofed True faction Wookoo'dul sam
+  unroofed_mark_weathers_away_first              PASS       
+  control_roofed_twin_stands                     PASS       twin at the first age: (125, 0, 124) IdeoSigil_StencilBox craft normal beauty 0 by Lourarguago about - WEATHER1 variant 0 side 0 room beauty -1.00
+  roofed_twin_weathers_and_claim_ends            PASS       
+  raider_pressure_lifts_with_the_marks           PASS       A after weathering: {'standing': '0', 'factor': '1', 'pressured': 'False', 'returnIn': '-', 'returned': 'False', 'faction': "Wookoo'dul"}

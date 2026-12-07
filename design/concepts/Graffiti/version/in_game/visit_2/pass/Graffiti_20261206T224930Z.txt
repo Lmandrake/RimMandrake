@@ -1,0 +1,4 @@
+== sc_sigil (sheet Transient/modcheck/Graffiti_20261206T224930Z.json)
+  site_ready_sigil_no_red_error                  PASS       
+  sigil_ideo_frame_tint                          PASS       A3 PASS: SIGIL ideo True | frame halo_0 | iconIsIdeo True | tinted True | wallSide 0 | cell 118,124 | dripCell 124,124 | haloSignInHand True
+  meme_gate_decides_the_glyph                    PASS       MEMEGATE def RM_Graffiti_Glyph_MaleSupremacy meme MaleSupremacy without False with True ideo Sightless Bunker

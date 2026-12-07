@@ -1,0 +1,7 @@
+== scene_own_fun (sheet Transient/modcheck/Graffiti_20261206T231657Z.json)
+  site_ready_own_fun                             PASS       joy GrfFun=0.20 GrfIdle=0.90, urge ['1.32', '1.32']
+  own_fun_runs                                   PASS       seen on RM_PaintGraffitiJob (ticks, joy): {'GrfIdle': (500, 0.9), 'GrfFun': (5500, 0.16)} after 6500 ticks
+  joy_paint_job_runs_and_joy_rises               PASS       joy 0.16 -> 0.38; (81, 0, 111) Tag_A craft good beauty 3 by GrfFun about - FIT0.80 variant 0 side 0 room beauty outdoors
+  maker_thought_appears                          PASS       RM_Graffiti_LeftMyMark +1.0
+  idle_hand_tags_the_wall                        PASS       GrfIdle at joy 0.90: (125, 0, 99) Tag_B craft poor beauty -2 by GrfIdle about - FIT0.80 variant 2 side 0 room beauty outdoors
+  control_painting_off_no_paint                  PASS       15000 ticks off: jobs seen ['GoSwimming', 'GotoWander', 'Wait_MaintainPosture', 'Wait_Wander']

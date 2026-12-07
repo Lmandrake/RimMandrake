@@ -1,0 +1,4 @@
+== scene_marks_survive_reload (sheet Transient/modcheck/Graffiti_20261206T231214Z.json)
+  site_ready_marks_survive_reload                PASS       4 marks; Shabersh Fur {'standing': '3', 'factor': '1.5', 'pressured': 'True', 'returnIn': '-', 'returned': 'False', 'faction': 'Shabersh Fur'}
+  marks_and_record_equal_after_reload            PASS       4 marks equal; record {'standing': '3', 'factor': '1.5', 'pressured': 'True', 'returnIn': '-', 'returned': 'False', 'faction': 'Shabersh Fur'}
+  control_stripped_save_fails_reload_check       PASS       stripped: 4 of 4 marks missing, record {'standing': '0', 'factor': '1', 'pressured': 'False', 'returnIn': '-', 'returned': 'False', 'faction': 'Shabersh Fur'}

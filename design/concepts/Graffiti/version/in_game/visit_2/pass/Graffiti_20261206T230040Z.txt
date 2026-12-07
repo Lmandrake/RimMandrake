@@ -1,0 +1,5 @@
+== scene_wall_loss (sheet Transient/modcheck/Graffiti_20261206T230040Z.json)
+  site_ready_wall_loss                           PASS       marks {'deconstruct': 'RM_Graffiti_Stencil_Gear21813', 'destroy': 'RM_Graffiti_Stencil_Gear21814', 'neighbour': 'RM_Graffiti_Stencil_Gear21815'}
+  deconstructed_wall_takes_its_mark              PASS       wall (121, 126) deconstructed by +480 ticks; its mark went with it
+  destroyed_wall_takes_its_mark                  PASS       wall (125, 126) destroyed; its mark gone the same tick
+  control_untouched_neighbour_keeps_its_mark     PASS       neighbour mark RM_Graffiti_Stencil_Gear21815 stands under its wall (129, 126)

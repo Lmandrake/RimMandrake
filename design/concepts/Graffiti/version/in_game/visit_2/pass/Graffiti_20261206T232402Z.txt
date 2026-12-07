@@ -1,0 +1,12 @@
+== scene_answer_wall (sheet Transient/modcheck/Graffiti_20261206T232402Z.json)
+  site_ready_answer_wall                         PASS       
+  pick_scrub_staged                              PASS       tries (nick, pick): [('GrfAnsSc0', 'Scrub')]
+  scrub_job_completes                            PASS       2910 GrfAnsSc0 scrubbed away GrfAnsP's mark. @(101, 0, 105) after 500 ticks; because ('Mockery', (101, 105), 'GrfAnsP', 'GrfAnsSc0', 'Humiliated') -> 2046 GrfAnsSc0 means to Scrub against GrfAnsP
+  pick_deface_staged                             PASS       tries (nick, pick): [('GrfAnsDe0', 'Scrub'), ('GrfAnsDe1', 'Scrub'), ('GrfAnsDe2', 'Confront'), ('GrfAnsDe3', 'Scrub'), ('GrfAnsDe4', 'Deface')]
+  deface_job_completes                           PASS       14172 GrfAnsDe4 crossed out GrfAnsP's mark. @(109, 0, 115) after 3500 ticks; because ('Mockery', (109, 115), 'GrfAnsP', 'GrfAnsDe4', 'Humiliated') -> 10407 GrfAnsDe4 means to Deface against GrfAnsP
+  pick_reply_staged                              PASS       tries (nick, pick): [('GrfAnsRe0', 'Reply')]
+  reply_job_completes                            PASS       (102, 0, 125) Mockery craft good beauty 3 by GrfAnsRe0 about GrfAnsP LASTWORD variant 0 side 0 room beauty outdoors after 1500 ticks; because ('Mockery', (101, 125), 'GrfAnsP', 'GrfAnsRe0', 'Humiliated') -> 15600 GrfAnsRe0 means to Reply against GrfAnsP
+  pick_confront_staged                           PASS       tries (nick, pick): [('GrfAnsCo0', 'Confront')]
+  confront_job_completes                         PASS       20545 GrfAnsCo0 confronts GrfAnsP: fight chance 0.00 -> words after 1500 ticks; because ('Mockery', (101, 135), 'GrfAnsP', 'GrfAnsCo0', 'Humiliated') -> 18640 GrfAnsCo0 means to Confront against GrfAnsP
+  painted_out_ends_in_confrontation              PASS       59095 GrfAnsOut1 confronts GrfAnsSpree1: fight chance 0.00 -> words; rounds [('GrfAnsOut0', None), ('GrfAnsOut1', ('Confront', 'GrfAnsSpree1'))]
+  control_unoffending_mark_no_answer             PASS       (145, 0, 125) Tag_RollCall craft poor beauty -2 by GrfAnsTag about - variant 0 side 0 room beauty outdoors

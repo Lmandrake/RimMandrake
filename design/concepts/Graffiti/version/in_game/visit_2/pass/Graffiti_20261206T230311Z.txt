@@ -1,0 +1,10 @@
+== scene_reread_clock (sheet Transient/modcheck/Graffiti_20261206T230311Z.json)
+  site_ready_reread_clock                        PASS       
+  first_read_in_sight                            PASS       first reads [(6939, 'GrfWalk', 'reads', 'Mockery', 121, 124), (7119, 'GrfWalk', 'reads', 'Tag_RollCall', 127, 124)]
+  no_reread_same_day                             PASS       
+  reread_once_a_day_on                           PASS       AGED GrfWalk/121,124/60000 was 6939 now -53061 at 13601; reread at 13779
+  control_unaged_mark_not_reread                 PASS       
+  opinion_changes_once                           PASS       opinions (age at first read -> now): {'GrfBrush Mocked a friend of mine on the wall': (150, 13200)}
+  in_sight_viewer_gains_thought                  PASS       
+  same_room_viewer_gains_thought                 PASS       
+  control_walled_viewer_no_thought               PASS       

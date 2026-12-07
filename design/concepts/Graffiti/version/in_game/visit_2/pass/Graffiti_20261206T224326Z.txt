@@ -1,0 +1,6 @@
+== scene_art_skill (sheet Transient/modcheck/Graffiti_20261206T224326Z.json)
+  site_ready_art_skill                           FAIL       ExpectationFailed: SITE: the four empty rooms differ in Beauty before any mark: {'ctl_a': -0.96, 'ctl_b': -0.93333334, 'high': -0.93333334, 'low': -0.93333334}
+  room_beauty_follows_skill                      UNMEASURED upstream failed -- this chain's state is meaningless
+  viewers_take_the_skill_signed_thought          UNMEASURED upstream failed -- this chain's state is meaningless
+  skilled_mockery_hurts_and_pleases              UNMEASURED upstream failed -- this chain's state is meaningless
+  control_normal_craft_equal_beauty_no_thought   UNMEASURED upstream failed -- this chain's state is meaningless

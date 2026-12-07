@@ -1,0 +1,3 @@
+== sc_going_over (sheet Transient/modcheck/Graffiti_20261206T225540Z.json)
+  going_over_one_mark                            PASS       A4 PASS: OVER placed True | firstGone True | marksAtCell 1 | def RM_Graffiti_ThrowUp_A | rivalFaction True | controlStays True
+  control_second_cell_tag_stays                  PASS       OVER placed True | firstGone True | marksAtCell 1 | def RM_Graffiti_ThrowUp_A | rivalFaction True | controlStays True

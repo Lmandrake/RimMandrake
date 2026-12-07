@@ -1,0 +1,3 @@
+== sc_hostile_thought (sheet Transient/modcheck/Graffiti_20261206T225239Z.json)
+  hostile_tag_thought                            PASS       A5 PASS: THOUGHT makerHostile True | worker True | mood True | viewerOn True | ownPlaced True | ownWorker False
+  control_own_tag_no_hostile_thought             PASS       THOUGHT makerHostile True | worker True | mood True | viewerOn True | ownPlaced True | ownWorker False

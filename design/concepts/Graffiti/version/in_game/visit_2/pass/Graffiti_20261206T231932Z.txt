@@ -1,0 +1,8 @@
+== scene_mockery (sheet Transient/modcheck/Graffiti_20261206T231932Z.json)
+  site_ready_mockery                             PASS       GrfMock of GrfMocked=-61; opinions of GrfMocked {'GrfMock': -61, 'GrfRival': -61, 'GrfPasser': 0, 'GrfPal': 70}
+  control_plain_tag_no_opinion_change            PASS       read ('Tag_RollCall', (122, 125), 'GrfMock', '-', 'None'); game opinion 0 -> 0 (not judged: chitchat moves it)
+  mockery_names_its_subject                      PASS       (128, 0, 125) Mockery craft good beauty 3 by GrfMock about GrfMocked variant 1 side 0 room beauty outdoors
+  subject_hurt_and_thinks_less_of_painter        PASS       Humiliated -8.8; opinion of GrfMock -33 Painted me on the wall (age 2250)
+  rival_of_subject_enjoys_it                     PASS       Gleeful, EnjoyedIt +2.2
+  control_neutral_viewer_not_amused              PASS       neutral read it as LostFace
+  hurt_shows_again_drafted_and_released          PASS       stung {'GrfPal': 'FriendDefends', 'GrfMocked': 'Humiliated'} drafted {'GrfPal': False, 'GrfMocked': True}; text motes ['GrfMocked', 'GrfPal']; log {'GrfMocked': ['2550 ticks ago: GrfMocked found what GrfMock painted about them on the wall, and went white.'], 'GrfPal': ['2640 ticks ago: GrfPal saw what GrfMock painted about GrfMocked and took it badly.']}; friend at (129, 122)
