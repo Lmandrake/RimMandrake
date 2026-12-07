@@ -1044,10 +1044,12 @@ namespace RimMandrake.FlowWorks.Swimming
 			PatchCells += patch.Count;
 			if (moved != null)
 			{
-				NativeArray<ushort> b = g.block != null ? new NativeArray<ushort>(g.block.cells, Allocator.Persistent)
-					: new NativeArray<ushort>(n, Allocator.Persistent, NativeArrayOptions.ClearMemory);
-				NativeArray<ushort> a = g.avoid != null ? new NativeArray<ushort>(g.avoid.cells, Allocator.Persistent)
-					: new NativeArray<ushort>(n, Allocator.Persistent, NativeArrayOptions.ClearMemory);
+				// Allocate, then CopyFrom: RimWorld 1.7's UnityStubs.dll has no NativeArray<T>(NativeArray<T>, Allocator)
+				// constructor, and calling it threw MissingMethodException at JIT (RIMMANDRAKE_FIX_FLOWWORKS_SWIM_COPY_FOR_ONE_SEVEN).
+				var b = new NativeArray<ushort>(n, Allocator.Persistent, NativeArrayOptions.ClearMemory);
+				if (g.block != null) b.CopyFrom(g.block.cells);
+				var a = new NativeArray<ushort>(n, Allocator.Persistent, NativeArrayOptions.ClearMemory);
+				if (g.avoid != null) a.CopyFrom(g.avoid.cells);
 				int count = g.deepCount;
 				foreach (int i in moved)
 				{
