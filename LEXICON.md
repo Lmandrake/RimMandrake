@@ -5,14 +5,14 @@ This file is the project tier. It narrows or extends the fleet's `~/dev/Lodestar
 - If a term here and a term in the fleet file collide, the term here **wins on
   collision**. Then say so loudly.
 - A term here is authorization to use the term when you talk to Mandrake.
-- In the tables, "he", "him" and "his" mean Mandrake.
+- "The user" means Mandrake. This project used "the owner" until 2026-12-06; the OWNER seat, `--owner-said` and `owner_rulings.py` keep that word as code names.
 
 ## Who does the work
 
 | Term | Means |
 |---|---|
-| **Conductor** | The one window he talks to: it decides, routes the work and starts helpers. Also provides collaborative live-game development and testing for smaller items or generates excellent tickets for large work orders. |
-| **Maturation Pipeline** | The pipeline that carries each mod, stage by stage, from design to his walk. |
+| **Conductor** | The one window the user talks to: it decides, routes the work and starts helpers. Also provides collaborative live-game development and testing for smaller items or generates excellent tickets for large work orders. |
+| **Maturation Pipeline** | The pipeline that carries each mod, stage by stage, from design to the user's walk. |
 | **Workshop Pipeline** | The second pipeline: it works the rimflow list, one helper for each list item whose outcome check fails (`src/RimMandrake/rimflow/list_dispatch.py`). The plan calls it the List Pipeline. |
 | **Judge** | An agent that did not build the work and decides whether it passes or is refused against what the work promised. |
 | **Designer** | The Maturation Pipeline role that argues a mod idea into a well-defined design before any code, and again when an inconsistency needs refining. |
@@ -21,7 +21,7 @@ This file is the project tier. It narrows or extends the fleet's `~/dev/Lodestar
 | **Test Pilot** | One live debugging sitting on one stuck item/ticket, ending in measured cause and check that it produces the fail (the check goes red for the reported reason before the fix). Also called Test Drive. |
 | **Fable Rescue** | A Fable run sent to a stuck mod when ordinary building could not finish it: the Rescue setting of the builder role `src/RimMandrake/rimflow/roles/builder.md`. "Rescuer" and "Rescue agent" mean it. |
 | **Foundry** | The old builder window; retired, folded into the Conductor now. |
-| **Bench** | The old name for the window he talks to; retired, it is the Conductor now. |
+| **Bench** | The old name for the window the user talks to; retired, it is the Conductor now. |
 | **Relentless** | The retired pipeline era before the Maturation Pipeline. No live name, key, unit or printed line says it (`src/RimMandrake/rimflow/selftest_retired_word_gone.py`). |
 
 ## The game and the proof
@@ -32,16 +32,16 @@ This file is the project tier. It narrows or extends the fleet's `~/dev/Lodestar
 | **Live** | In the running game. |
 | **Offline** | Needing no running game. |
 | **Deployed** | Copied into the game's own mod folder; until then the game cannot see the change. |
-| **Minimal mod list** | The handful of mods that loads in seconds; a pass on it proves nothing about his real game. |
-| **Full mod list** | His real game's mod list; slow to load, and the only place a final pass counts. |
+| **Minimal mod list** | The handful of mods that loads in seconds; a pass on it proves nothing about the user's real game. |
+| **Full mod list** | The user's real game's mod list; slow to load, and the only place a final pass counts. |
 | **Lightspeed** | The test lane with no AI in it: scripts stage, run and decide every verdict. |
 | **North star** | A mod's written list of what the player must see in the game, set down before the build and tested after. |
 | **UNMEASURED** | The proof could not ask the question; never a soft pass. |
 | **Blocked** | Cannot move until a named other thing is finished or fixed. |
-| **Ruling** | A decision of his that stands until he reverses it. |
+| **Ruling** | A decision of the user's that stands until the user reverses it. |
 | **Bar** | A key capability a mod promises the player, judged as an experience; never a tuning number. |
-| **Walk** | His own sitting in the game that passes or refuses a mod; only he does it. |
-| **Hold** | His stop on a mod: nothing launches on it until he or the Conductor lifts it. |
+| **Walk** | The user's own sitting in the game that passes or refuses a mod; only the user does it. |
+| **Hold** | The user's stop on a mod: nothing launches on it until the user or the Conductor lifts it. |
 
 ## Mods, layers and machines
 
@@ -51,14 +51,14 @@ This file is the project tier. It narrows or extends the fleet's `~/dev/Lodestar
 | **Gimme Some Slack (GSS)** | Power cables with slack in them: loose cords on the floor and overhead lines between masts. |
 | **Huge Things** | Huge plants and animals that behave like their size. |
 | **Pyrelands** | A hot savanna biome that burns on a cycle of its own. |
-| **Graffiti** | (his to write) |
+| **Graffiti** | (the user's to write) |
 | **Explosive Knockback** | Every blast throws everything light near it away from its centre. |
 | **Baroque Biomes** | Our family of exotic biomes, each a mod of its own. |
 | **Star Wars layer** | Everything that would suit any Star Wars scenario unchanged: races, droids, weapons. |
 | **Utinni layer** | Everything that belongs to this one campaign only: its clan, its story, its lore. |
-| **Archmagi** | The main machine: his desk, the Conductor, and the games ArchBig and ArchSmall. |
+| **Archmagi** | The main machine: the user's desk, the Conductor, and the games ArchBig and ArchSmall. |
 | **SteveDesktop** | The second machine: two games, Steve1 and Steve2, that run test jobs unattended. |
-| **Work Desktop** | His work Mac (`MT-515497`). It runs the Gemini worker, the outside reviewer, and reaches Archmagi only through the door that it opens (`infrastructure/agents/gemini_worker/CHANNEL_TO_ARCHMAGI.md`). |
+| **Work Desktop** | The user's work Mac (`MT-515497`). It runs the Gemini worker, the outside reviewer, and reaches Archmagi only through the door that it opens (`infrastructure/agents/gemini_worker/CHANNEL_TO_ARCHMAGI.md`). |
 
 ## Machinery words of the rule files
 
@@ -69,8 +69,8 @@ These words are for the files that agents read, not for talk with Mandrake. Each
 | **Seat** | A name that signs ledger writes: BENCH (the Conductor), OWNER, RUNNER, DISPATCHER. "A seat" in a rule is the window, role or helper that signs with that name (`src/RimMandrake/rimflow/cli.py`, `--seat`). |
 | **Helper** | A run that the Conductor or the pipeline starts with `src/RimMandrake/rimflow/detached_helper.py`. |
 | **Item** | One entry of the rimflow ledger, shown by `rimflow show <ID>`; "ticket" is the same thing. |
-| **Card** | A question to the owner with options that he picks from; the pick is in the card store (`src/RimMandrake/rimflow/card_capture.py`). |
-| **His five acts** | A live flight test of a flyer, a replacement of art that he kept, the pass at his walk, a money spend, publication outside the private repos (`CLAUDE.md` §Only five acts stay his). |
+| **Card** | A question to the user with options that the user picks from; the pick is in the card store (`src/RimMandrake/rimflow/card_capture.py`). |
+| **The user's five acts** | A live flight test of a flyer, a replacement of art that the user kept, the pass at the user's walk, a money spend, publication outside the private repos (`CLAUDE.md` §Only five acts stay his). |
 | **Tick** | One timed run of the pipeline: `maturation_dispatch.py tick`. In a game sentence, a tick is the game's own time step. |
 | **Clone pool** | The reused helper clones under `/home/mandrake/rm/runs/clones` (`src/RimMandrake/Utils/scratch_clone.py`). |
 | **Disk floor** | The free space below which no new clone is made: `ops.disk_brake_free_gb` in `src/RimMandrake/Utils/slot_rules.json`. |
@@ -88,7 +88,7 @@ These words are for the files that agents read, not for talk with Mandrake. Each
 | **Test 1** | The question before any touch of code: would someone care about the fix (`CLAUDE.md` §Touching code has a cost). |
 | **Test-2 evidence** | The only reasons to hand a fault on instead of fixing it in the run: a verdict that must stay independent, no tool or access, a fix not known after a real attempt, one of his five acts or a north-star bar, files that another live run holds (`CLAUDE.md` §Touching code has a cost, test 2; `src/RimMandrake/rimflow/fixer_rule.py` `EVIDENCE`). |
 | **Polish line** | One line on a `polish.md` beside a boundary page or in a mod's `version/`: a small change that is not owed now. The polish rule of `CLAUDE.md` §Touching code has a cost says when one may stay. |
-| **Direct line** | Known work that the owner or the Conductor sees, decides, builds and fixes in the sitting, with no ticket (`CLAUDE.md` §Known work is done directly). A job not finished in the sitting is one item of kind `direct` on the Workshop list, marked `mine` or `open`: `rimflow direct open`, `mark` and `close` (`src/RimMandrake/rimflow/direct_line.py`). |
+| **Direct line** | Known work that the user or the Conductor sees, decides, builds and fixes in the sitting, with no ticket (`CLAUDE.md` §Known work is done directly). A job not finished in the sitting is one item of kind `direct` on the Workshop list, marked `mine` or `open`: `rimflow direct open`, `mark` and `close` (`src/RimMandrake/rimflow/direct_line.py`). |
 | **Account lines** | The order of the accounts and the leave line of each one in the account plan (`./acct plan` prints them; `src/RimMandrake/Utils/account_plan.py`). |
 | **Load line of a machine** | The load average per core at which a machine starts no new run: `ticket_lane.machine_load_per_core` in `./pipe settings`, read by `src/RimMandrake/Utils/maturation_restricted.py`. |
 | **Spend stop of a run** | The dollar cap at which `src/RimMandrake/rimflow/spend_watchdog.py` stops a launched run from outside. The launch states it; the run is never told it (`CLAUDE.md` §No launched agent is told its spend). |
