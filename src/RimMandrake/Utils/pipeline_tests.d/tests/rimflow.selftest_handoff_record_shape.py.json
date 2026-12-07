@@ -7,6 +7,7 @@
     "src/RimMandrake/rimflow/handoff_record.py",
     "src/RimMandrake/rimflow/handoff_routes.json",
     "src/RimMandrake/rimflow/list_shape.py",
+    "src/RimMandrake/Utils/time_budget.py",
     "design/specs/2026-12-07-filing-shape-handoff/boundary.md"
   ],
   "_why": "the filing and dispatch promises of the Shape hand-off"

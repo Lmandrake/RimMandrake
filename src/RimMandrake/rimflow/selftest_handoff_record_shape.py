@@ -11,6 +11,7 @@ from unittest.mock import patch
 
 import handoff_record
 import list_dispatch
+import time_budget
 
 
 HERE = Path(__file__).resolve().parent
@@ -41,7 +42,7 @@ def cli(*args, expected=0):
         env.pop(key, None)
     result = subprocess.run(
         [sys.executable, str(HERE / "cli.py"), *args],
-        env=env, capture_output=True, text=True, timeout=30,
+        env=env, capture_output=True, text=True, timeout=time_budget.CALL_S,
     )
     assert result.returncode == expected, result.stdout + result.stderr
     return result
