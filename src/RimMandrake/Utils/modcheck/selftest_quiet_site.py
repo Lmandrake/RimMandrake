@@ -203,6 +203,21 @@ def main():
     m = qs.modals()
     check("unknown force-pause window is captured, not closed",
           w.wins == ["Dialog_SomethingUnknown"] and m["unknown"] and qs.problems, str(m))
+    # HARNESS_REPAIR_CAUSE_4C678AD7 (SteveDesktop 2026-12-07, RimBridgeServer 2.3.0 on RimWorld 1.7): get_ui_layout
+    # returned success=False ('Timed out waiting 2000ms for a UI surface to draw.') and _click_label discarded it as
+    # "no UI target labelled 'Do nothing'". Surface the bridge error directly.
+    to = world()
+    tq = Q.QuietSite(to, suite="isolated", controls=["modal_broker"])
+    tq.sleep = lambda t: None
+    to.wins = ["VEF.Factions.Dialog_NewFactionSpawning"]
+    to._t_rimworld_get_ui_layout = lambda **_: {
+        "success": False,
+        "message": "Timed out waiting 2000ms for a UI surface to draw. Open a dialog, main tab, or selected gizmo grid and retry.",
+    }
+    tq.modals()
+    check("failed get_ui_layout surfaces bridge error instead of missing button label",
+          tq.problems and "get_ui_layout failed" in tq.problems[0] and "Timed out waiting 2000ms" in tq.problems[0]
+          and "no UI target labelled" not in tq.problems[0], str(tq.problems))
 
     # 5. support guard: refused on a health row, records harm BEFORE repair on a liquids row
     try:

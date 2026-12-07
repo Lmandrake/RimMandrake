@@ -391,6 +391,9 @@ class QuietSite(object):
     def _click_label(self, label, surface_key=None):
         """Click the button labelled `label`, looking only inside the surface whose type contains `surface_key`."""
         lay = self.s.call("rimworld/get_ui_layout") or {}
+        if not _ok(lay):
+            msg = str((lay.get("message") or lay.get("error") or lay) if isinstance(lay, dict) else lay)[:200]
+            return None, "get_ui_layout failed: %s" % msg
         surfaces = [x for x in lay.get("surfaces") or [] if not surface_key or surface_key in str(x.get("type"))]
         hits = []
 

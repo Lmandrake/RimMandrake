@@ -236,6 +236,57 @@ check(not [x for x in res["refused"] if x[0] == "audio_driver"], "check(): drive
 res = P.check(nojob, RUNNER, clone=noclone, env={}, audio_read=blind)
 check(any(s.startswith("audio_driver: cannot read") for s in res["skipped"]), "check(): unreadable driver state is listed in skipped")
 
+# rimbridge_version (HARNESS_REPAIR_CAUSE_4C678AD7, 2026-12-07): Steve1 and Steve2 cut over to RimWorld 1.7 with local
+# Mods/3727949765 still on RimBridgeServer 2.3.0 (supportedVersions 1.6 only); get_ui_layout timed out on every
+# Dialog_NewFactionSpawning modal in Pyrelands. A local brrainz.rimbridgeserver that lacks the game's version is refused.
+def fake_game(version_text=None, rb_versions=None, rb_vdirs=(), folder="3727949765"):
+    d = tempfile.mkdtemp(prefix="pf_game_")
+    if version_text is not None:
+        open(os.path.join(d, "Version.txt"), "w").write(version_text + "\n")
+    mods = os.path.join(d, "Mods")
+    os.makedirs(mods, exist_ok=True)
+    if rb_versions is not None:
+        rb = os.path.join(mods, folder)
+        os.makedirs(os.path.join(rb, "About"), exist_ok=True)
+        sv = "".join("<li>%s</li>" % v for v in rb_versions)
+        open(os.path.join(rb, "About", "About.xml"), "w").write(
+            "<ModMetaData><packageId>brrainz.rimbridgeserver</packageId><modVersion>2.3.0</modVersion>"
+            "<supportedVersions>%s</supportedVersions></ModMetaData>" % sv)
+        for vd in rb_vdirs:
+            os.makedirs(os.path.join(rb, vd), exist_ok=True)
+    return d
+
+
+rb_stale = fake_game("1.7.5028 rev893", rb_versions=("1.6",), rb_vdirs=("1.6",))
+rb_fresh = fake_game("1.7.5028 rev893", rb_versions=("1.6", "1.7"), rb_vdirs=("1.6", "1.7"))
+rb_missing_vdir = fake_game("1.7.5028 rev893", rb_versions=("1.6", "1.7"), rb_vdirs=("1.6",))
+rb_named = fake_game("1.7.5028 rev893", rb_versions=("1.6",), rb_vdirs=("1.6",), folder="RimBridgeServer")
+rb_workshop = fake_game("1.7.5028 rev893", rb_versions=None)
+rb_nover = fake_game(None, rb_versions=("1.6",), rb_vdirs=("1.6",))
+
+r = P.check_rimbridge_version(RUNNER, game_dir=rb_stale)
+check(r[0] and "brrainz.rimbridgeserver" in r[0] and "1.7" in r[0] and "sync_test_mods.py" in r[0],
+      "rimbridge_version: 1.6-only RimBridgeServer on a 1.7 game -> refused naming the cure")
+check(P.check_rimbridge_version(RUNNER, game_dir=rb_fresh) == (None, None),
+      "rimbridge_version: 1.7 RimBridgeServer on a 1.7 game -> no refusal")
+r = P.check_rimbridge_version(RUNNER, game_dir=rb_missing_vdir)
+check(r[0] and "1.7" in r[0] and "sync_test_mods.py" in r[0],
+      "rimbridge_version: 1.7 declared without 1.7/ folder when 1.6/ exists -> refused")
+r = P.check_rimbridge_version(RUNNER, game_dir=rb_named)
+check(r[0] and "brrainz.rimbridgeserver" in r[0],
+      "rimbridge_version: located by packageId even when folder name is not 3727949765")
+r = P.check_rimbridge_version(RUNNER, game_dir=rb_workshop)
+check(r[0] is None and r[1], "rimbridge_version: no local copy (Workshop game) -> skipped, never refused")
+r = P.check_rimbridge_version(RUNNER, game_dir=rb_nover)
+check(r[0] is None and r[1], "rimbridge_version: unreadable Version.txt -> skipped, never refused")
+res = P.check(nojob, RUNNER, clone=noclone, env={}, audio_read=lambda: (4, "STOPPED"), game_dir=rb_stale)
+check(any(n == "rimbridge_version" for n, _ in res["refused"]) and "rimbridge_version" in P.note_of(res),
+      "check(): stale RimBridgeServer is refused, named in note")
+res = P.check(nojob, RUNNER, clone=noclone, env={"TESTQ_PREFLIGHT_RIMBRIDGE_VERSION": "0"},
+              audio_read=lambda: (4, "STOPPED"), game_dir=rb_stale)
+check(not [x for x in res["refused"] if x[0] == "rimbridge_version"],
+      "TESTQ_PREFLIGHT_RIMBRIDGE_VERSION=0: the RimBridgeServer check does not run")
+
 # worker: a refusal is a finished REFUSED/PREFLIGHT attempt, nothing spawned
 check("PREFLIGHT" in S.CAUSES, "schema CAUSES has PREFLIGHT")
 src = open(os.path.join(HERE, "worker.py")).read()

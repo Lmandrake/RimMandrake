@@ -26,6 +26,13 @@ Only causes that HAPPENED have a check (the census is in design/RimMandrake/test
                 the driver is loaded (SCM RUNNING) or re-enabled (registry Start other than 4: it loads at the next boot).
                 No such service (Archmagi, any machine without it) passes; an unreadable state is skipped, never refused.
                 TESTQ_PREFLIGHT_AUDIO_DRIVER=0 turns it off (set it if the driver is turned back on on purpose).
+  rimbridge_version  (HARNESS_REPAIR_CAUSE_4C678AD7, 2026-12-07) Steve1 and Steve2 cut over to RimWorld 1.7 while their
+                local `Mods/3727949765` (`brrainz.rimbridgeserver`, synced by `sync_test_mods.py`) stayed on 2.3.0 (1.6
+                only, no `1.7/` folder); `rimworld/get_ui_layout` timed out after 2000 ms on every VEF faction dialog and
+                stopped 10 Pyrelands jobs with `modal_stuck`. A local `brrainz.rimbridgeserver` that lacks the game's
+                major.minor version in `<supportedVersions>` (or lacks `<major.minor>/` when versioned folders exist) is
+                refused before the job runs; Workshop games without a local copy or unreadable `Version.txt` are skipped.
+                TESTQ_PREFLIGHT_RIMBRIDGE_VERSION=0 turns it off.
 
 Opt-in (never the cause of an INVALID, and 10 s each): TESTQ_PREFLIGHT_TIER_BUILD=1 runs `modset_builder --tier T`
 (its plan, no --apply) and refuses on an unknown tier or a REFUSING line - not on NOT INSTALLED, which the deploy that
@@ -37,10 +44,12 @@ job through: a preflight must never refuse on its own blindness.
 import datetime
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -249,6 +258,88 @@ def check_audio_driver(read=read_driver):
             % (AUDIO_DRIVER, "LOADED" if v == "LOADED" else "re-enabled", start, state, AUDIO_DRIVER)), None
 
 
+def _resolve_game_dir(runner, game_dir=None, env=None):
+    """-> the game install directory holding Version.txt and Mods/, or None if unresolvable."""
+    if game_dir:
+        return game_dir
+    if env and env.get("TESTQ_MODS_DIR"):
+        return os.path.dirname(os.path.abspath(env["TESTQ_MODS_DIR"]))
+    utils = os.path.join(runner, "src", "RimMandrake", "Utils")
+    if not os.path.isfile(os.path.join(utils, "game_paths.py")):
+        return None
+    if utils not in sys.path:
+        sys.path.insert(0, utils)
+    try:
+        import game_paths as gp
+        return gp.GAME_DIR
+    except Exception:       # noqa: BLE001 - unimportable game_paths skips, never refuses
+        return None
+
+
+def check_rimbridge_version(runner, game_dir=None, env=None):
+    """-> (refusal or None, skipped reason or None): a local brrainz.rimbridgeserver must support the game's RimWorld
+    major.minor version (HARNESS_REPAIR_CAUSE_4C678AD7, 2026-12-07). Workshop installs (no local copy) and unreadable
+    Version.txt skip, never refuse."""
+    gdir = _resolve_game_dir(runner, game_dir=game_dir, env=env)
+    if not gdir or not os.path.isdir(gdir):
+        return None, "game dir unreadable (%s)" % (gdir or "none")
+    ver_path = os.path.join(gdir, "Version.txt")
+    try:
+        with open(ver_path, encoding="utf-8", errors="replace") as fh:
+            raw_ver = fh.read().strip().splitlines()[0].strip()
+    except (OSError, IndexError) as e:
+        return None, "cannot read game version from %s (%s)" % (ver_path, type(e).__name__)
+    m = re.match(r"(\d+\.\d+)", raw_ver)
+    if not m:
+        return None, "cannot parse game version from %s: %r" % (ver_path, raw_ver[:60])
+    mm = m.group(1)
+    mods_dir = os.path.join(gdir, "Mods")
+    if not os.path.isdir(mods_dir):
+        return None, "no Mods dir at %s" % mods_dir
+    try:
+        entries = sorted(os.listdir(mods_dir))
+    except OSError as e:
+        return None, "cannot list %s (%s)" % (mods_dir, type(e).__name__)
+    for name in entries:
+        mod_dir = os.path.join(mods_dir, name)
+        about = os.path.join(mod_dir, "About", "About.xml")
+        if not os.path.isfile(about):
+            continue
+        try:
+            root = ET.parse(about).getroot()
+        except (OSError, ET.ParseError):
+            continue
+        pid = None
+        for child in root:
+            if child.tag.lower() == "packageid":
+                pid = (child.text or "").strip().lower()
+                break
+        if pid != "brrainz.rimbridgeserver":
+            continue
+        mod_ver = "unknown"
+        sv = []
+        for child in root:
+            tag = child.tag.lower()
+            if tag == "modversion" and (child.text or "").strip():
+                mod_ver = child.text.strip()
+            elif tag == "supportedversions":
+                sv = [(li.text or "").strip() for li in child if (li.text or "").strip()]
+        try:
+            vdirs = sorted(e for e in os.listdir(mod_dir)
+                           if re.fullmatch(r"\d+\.\d+", e) and os.path.isdir(os.path.join(mod_dir, e)))
+        except OSError:
+            vdirs = []
+        if not sv and not vdirs:
+            return None, "cannot read supportedVersions from %s" % about
+        if (sv and mm not in sv) or (vdirs and mm not in vdirs):
+            return ("local brrainz.rimbridgeserver (%s, v%s) supports %s (dirs %s), missing RimWorld %s (%s): "
+                    "sync from Archmagi with sync_test_mods.py --only brrainz.rimbridgeserver "
+                    "--also-mods /mnt/d/ClaudeWork/rimmandrake/instances/b/game/Mods --apply"
+                    % (name, mod_ver, ",".join(sv) or "none", ",".join(vdirs) or "none", mm, raw_ver)), None
+        return None, None
+    return None, "no local brrainz.rimbridgeserver in %s" % mods_dir
+
+
 def check_tier_build(job, runner):
     import schema as S
     tier = S.tier_of(job)
@@ -265,7 +356,7 @@ def check_tier_build(job, runner):
     return None
 
 
-def check(job, runner, clone=None, config=None, backups=None, env=None, audio_read=None):
+def check(job, runner, clone=None, config=None, backups=None, env=None, audio_read=None, game_dir=None):
     """-> {"refused": [(check, reason)], "fixed": [note], "skipped": [note]}. Never raises: a crashed check is skipped."""
     env = os.environ if env is None else env
     res = {"refused": [], "fixed": [], "skipped": []}
@@ -315,6 +406,13 @@ def check(job, runner, clone=None, config=None, backups=None, env=None, audio_re
                 res["refused"].append(("audio_driver", r[0]))
             if r[1]:
                 res["skipped"].append("audio_driver: " + r[1])
+    if env.get("TESTQ_PREFLIGHT_RIMBRIDGE_VERSION") != "0":
+        r = run("rimbridge_version", lambda: check_rimbridge_version(runner, game_dir=game_dir, env=env))
+        if r:
+            if r[0]:
+                res["refused"].append(("rimbridge_version", r[0]))
+            if r[1]:
+                res["skipped"].append("rimbridge_version: " + r[1])
     return res
 
 
