@@ -11,14 +11,14 @@ it among the advancing mods; the Dispatch step never launches the Designer.
 
 ## The mod as it stands
 
-- **Stage now:** Stage 7, the walk brief, since 2026-12-06 5:51 PM PST (`version/stage_record.json`).
+- **Stage now:** Stage 8, his live walk, since 2026-12-06 6:05 PM PST (`version/stage_record.json`).
 - **Design Version:** none yet; it is cut at the Designer's Lock step, which Graffiti has not passed.
 - **Designer:** `stage.json` reads its Lock step, status waiting_owner, parked (second_refusal, 2026-11-15T09:32Z) on
   `park_summary.md`. Accepted: Read, Argue the idea, Argue the edge, Write, Exam (64 frozen scenarios, both Readers
   matched). The coverage judge (rm-coverage-judge-1794734941) holds 22 of 24 fixes; gaps g1 (after_the_raid shares
   inv_player_orders with the spree corridor) and g18 (a wall's far side takes paint, no live control) stay open. The
   Designer can fix both at its Write step without him.
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 5:51 PM PST).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 6:05 PM PST).
 - **Budget:** 6.94M weighted tokens of the 4M task cap spent (advisory outside a judge loop); the judge-and-rework loop
   since 2026-11-15T08:27Z has spent about 3.4M of its 8M ceiling (twice the cap).
 - **Next:** on his word, the Designer (`role_launch.py`) reopens; rework sends it to the Write step for g1 and g18.
@@ -146,4 +146,16 @@ item RIMMANDRAKE_REWORD_DESIGNER_BARS_PINNING_NUMBERS_NOT_HIS.
 - Owner said: OWNER:1796608267751368104
 - Was, "Stage now": - **Stage now:** Stage 6, in-game acceptance, since 2026-12-06 12:46 PM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 12:46 PM PST).
+- Record: `version/stage_record.json`.
+
+### 2026-12-06 6:05 PM PST, stage change: Walk brief (Stage 7) to His live walk (Stage 8) (by RUNNER)
+
+- Why: Walk brief complete: the walk configuration and earlier cards can be read
+- Checks passed: order, by, version, hold, walk_checks_stand, walk_brief, walk_stage, walk_items_closed.
+- Steward confirms: the program's reading of the exit on 060bd716d350: the walk configuration and earlier cards can be read
+- Card: pre_human
+- Card by: program
+- Card commit: 060bd716d350286f37759392745ed137237289ff
+- Was, "Stage now": - **Stage now:** Stage 7, the walk brief, since 2026-12-06 5:51 PM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 5:51 PM PST).
 - Record: `version/stage_record.json`.

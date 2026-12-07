@@ -2,10 +2,10 @@
   "schema": 1,
   "mod": "Graffiti",
   "version": "0.1.0",
-  "stage": "pre_human",
-  "stage_label": "Walk brief (Stage 7)",
-  "since": "2026-12-06T17:51:31-08:00",
-  "since_from": "advance by CONDUCTOR",
+  "stage": "his_walk",
+  "stage_label": "His live walk (Stage 8)",
+  "since": "2026-12-06T18:05:55-08:00",
+  "since_from": "advance by RUNNER",
   "at_door": false,
   "seeded": {
     "at": "2026-11-15T11:39:31-08:00",
@@ -151,6 +151,31 @@
         "build_match",
         "unrun_run"
       ]
+    },
+    {
+      "from": "pre_human",
+      "to": "his_walk",
+      "at": "2026-12-06T18:05:55-08:00",
+      "by": "RUNNER",
+      "why": "Walk brief complete: the walk configuration and earlier cards can be read",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "steward_confirms": "the program's reading of the exit on 060bd716d350: the walk configuration and earlier cards can be read",
+        "card": "pre_human",
+        "card_by": "program",
+        "card_commit": "060bd716d350286f37759392745ed137237289ff"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "walk_checks_stand",
+        "walk_brief",
+        "walk_stage",
+        "walk_items_closed"
+      ]
     }
   ],
   "cards": {
@@ -160,6 +185,14 @@
       "commit": "4da738d1112a537a63baf12a596095de23ae3890",
       "at": "2026-12-07T00:47:58Z",
       "why": "its exit reads met on the mod now",
+      "version": "0.1.0"
+    },
+    "pre_human": {
+      "card": "pre_human",
+      "by": "program",
+      "commit": "060bd716d350286f37759392745ed137237289ff",
+      "at": "2026-12-07T02:02:01Z",
+      "why": "the walk configuration and earlier cards can be read",
       "version": "0.1.0"
     }
   }
