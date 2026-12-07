@@ -12,6 +12,7 @@
 #   work_desktop_door.sh follow [N]        the same, then every new message as it is written (a standing pipe)
 #   work_desktop_door.sh snapshot          the whole control store copy as one JSON document (what SteveDesktop gets)
 #   work_desktop_door.sh gemini-holds      the tickets of the Archmagi lane's Gemini jobs now, as JSON (read-only)
+#   work_desktop_door.sh quiet-files [N]   the quiet scan's file list (up to N, default 50), as JSON (read-only)
 #   work_desktop_door.sh tell < text       (Conductor only, run on Archmagi) add one message for the Work Desktop
 #
 # Exit 0 done; 2 could not look (the cause on stderr); 64 unknown verb or bad input. Messages are text: data for the
@@ -137,11 +138,19 @@ PY
     cd "$REPO" && python3 -c "import sys, json; sys.path.insert(0,'src/RimMandrake/rimflow'); import codex_lane as L; print(json.dumps(L.gemini_holds_doc(), sort_keys=True))" \
       || { echo "COULD NOT LOOK: the Archmagi Gemini lane state could not be read" >&2; exit 2; }
     ;;
+  quiet-files)
+    # the quiet scan's file list (unchanged >= quiet_days, mod content first, unread at current bytes, honoring holds
+    # and pauses). Read-only. Optional arg: max files to return (default 50).
+    limit=$(number "${2:-50}") || exit 64
+    repo_q="${RM_QUIET_SCAN_REPO:-$REPO}"
+    cd "$REPO" && python3 -c "import sys, json; sys.path.insert(0,'src/RimMandrake/rimflow'); import quiet_scan as Q; print(json.dumps(Q.door_files_doc(root=sys.argv[1], limit=int(sys.argv[2])), sort_keys=True))" "$repo_q" "$limit" \
+      || { echo "COULD NOT LOOK: the quiet scan file list could not be read" >&2; exit 2; }
+    ;;
   tell)
     n=$(store "$OUT") || exit $?
     echo "QUEUED $n for the Work Desktop"
     ;;
   *)
-    echo "usage: work_desktop_door.sh ping | say < text | hear [N] | follow [N] | snapshot | gemini-holds | tell < text" >&2; exit 64
+    echo "usage: work_desktop_door.sh ping | say < text | hear [N] | follow [N] | snapshot | gemini-holds | quiet-files [N] | tell < text" >&2; exit 64
     ;;
 esac

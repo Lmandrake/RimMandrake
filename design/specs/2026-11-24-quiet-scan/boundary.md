@@ -11,8 +11,10 @@ name in `src/RimMandrake/rimflow/selftest_quiet_scan.py`. `acceptance/quiet_scan
 
 - **a-tracked-code-file.** A `.cs`, `.xml` or `.py` file under `src/` that git tracks. Mod content is a file whose
   `src/<tier>/<Mod>/` folder holds `About/About.xml`.
-- **one-scan-run-at-a-time.** The scan run is a detached run (`detached_helper.py launch`, sonnet) on the closed item
-  `RIMMANDRAKE_RESTART_QUIET_FILE_SCAN_3580_NEVER_READ`, so it opens and closes no item of its own.
+- **one-scan-run-at-a-time.** Quiet files are served to the Work Desktop Gemini worker through the Work Desktop door
+  (`work_desktop_door.sh quiet-files`, `quiet_scan.door_files_doc`). When Archmagi launches a local fallback run, it is
+  one detached run (`detached_helper.py launch`, naming no model so the account plan picks the provider) on the closed
+  item `RIMMANDRAKE_RESTART_QUIET_FILE_SCAN_3580_NEVER_READ`, so it opens and closes no item of its own.
 - **the-maturation-reading.** `<state>/maturation/reading.json`, written by the mod pipeline's tick about each minute,
   and the detached-run records. They say if a mod step is live.
 
@@ -47,8 +49,14 @@ name in `src/RimMandrake/rimflow/selftest_quiet_scan.py`. `acceptance/quiet_scan
 - **a-run-that-ends-no-file-stops-the-scan.** A run that ended on its merits with no outcome for any file that it
   picked, or that never asked `next`, stops the scan and says it once to the Conductor. `clear` starts it again. A run that
   `next` told to yield before its first file is no fault: the next launch waits `system_wait_s`.
-- **the-run-is-sonnet-and-knows-the-method.** The launch is sonnet, and its brief names the review method, the fresh reader
-  and the three outcomes.
+- **the-run-names-no-model-and-knows-the-method.** `launch_argv` names no model (no `--model` or model name such as
+  `sonnet`), so the account plan picks the provider, and its brief names the review method, the fresh reader and the
+  three outcomes.
+- **work-desktop-door-gets-the-file-list-and-archmagi-yields-to-it.** `door_files_doc` returns the quiet scan's
+  candidates in order (unchanged 7 days or more, mod content first, unread at current bytes, honoring `quiet_scan.enabled`,
+  holds and pauses) and raises `Blind` when any gate or git read fails. When the Work Desktop Gemini worker has room
+  (`work_desktop_room`), Archmagi's `tick` decides `work_desktop` and launches no local run (`--hand` still launches a
+  hand read). When `ticket_lane.claude_for_mod_builds_only` is on, `account_gate` refuses a local Claude fallback run.
 - **a-scan-run-does-not-wake-the-conductor.** The end of a scan run writes its record and log line, and posts no wake. Every other
   run of the Conductor's seat still wakes the window.
 - **a-dry-tick-writes-nothing.** A tick without `--apply` writes no state and launches nothing.

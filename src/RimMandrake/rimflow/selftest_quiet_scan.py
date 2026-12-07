@@ -503,9 +503,12 @@ def t_a_run_that_ends_no_file_stops_the_scan():
         os.environ["RM_QUIET_SCAN_DIR"] = os.path.join(TMP, "state")
 
 
-def t_the_run_is_sonnet_and_knows_the_method():
+def t_the_run_names_no_model_and_knows_the_method():
     argv = QS.launch_argv(CFG, "/b.md")
-    eq(argv[argv.index("--model") + 1], "sonnet", "model")
+    assert "--model" not in argv, "quiet_scan.py launch_argv must not name --model: %r" % (argv,)
+    lower = [str(a).lower() for a in argv]
+    for bad in ("sonnet", "opus", "fable", "haiku"):
+        assert bad not in lower, "quiet_scan.py launch_argv must not name model %r: %r" % (bad, argv)
     assert "--max-budget-usd" not in argv
     calls = []
 
@@ -516,7 +519,7 @@ def t_the_run_is_sonnet_and_knows_the_method():
         eq(QS.launch(CFG)[::2], (0, "rm-x"), "the unit launch read")
     with mock.patch.object(QS.subprocess, "run", lambda argv, **kw: subprocess.CompletedProcess(argv, 3, "DETACHED rm-x\n", "")):
         eq(QS.launch(CFG)[2], None, "a refused launch has no unit")
-    eq(calls, [QS.launch_argv(CFG, QS.ROLE)], "the launch sends the sonnet argv with the role file as its brief")
+    eq(calls, [QS.launch_argv(CFG, QS.ROLE)], "the launch sends the model-free argv with the role file as its brief")
     b = QS.brief_text()
     for s in ("roles/code_review.md", "fresh reader", "quiet_scan.py next", "quiet_scan.py end", "mark-clean", "flag",
               "polish.md", "Do not claim", "concrete case"):
@@ -524,6 +527,85 @@ def t_the_run_is_sonnet_and_knows_the_method():
     assert "{" + "unit}" not in b
     import re
     assert not re.search(r"\$\d|budget|weighted", b), "no spend in a brief"
+
+
+def t_work_desktop_door_gets_the_file_list_and_archmagi_yields_to_it():
+    import control as C
+    import control_settings as CS
+    import gemini_lane as GL
+    import list_dispatch as LD
+    import pipeline_pause as PP
+
+    root, t = repo()
+    # door_files_doc returns quiet files in candidates() order (mod C# -> mod XML -> rest), honoring enabled & pauses
+    no_pauses = {"review": None, "game_paused": {}, "blind": None}
+    with own_state():
+        with mock.patch.object(C, "blocked", lambda spec: None), mock.patch.object(PP, "blocks", lambda mod, now: None), \
+                mock.patch.object(QS, "_flags", dict), mock.patch.object(QS, "_records", dict), \
+                mock.patch.object(QS, "_holds", dict), mock.patch.object(QS, "pause_facts", lambda f: dict(no_pauses)):
+            doc = QS.door_files_doc(root=root, cfg=CFG, now=t, limit=2)
+        eq(doc["schema"], 1, "door schema")
+        eq((doc["enabled"], doc["paused"], doc["quiet_days"], doc["total"]), (True, None, 7, 3), "door counts")
+        eq(doc["files"], ["src/RimMandrake/M/edge8.cs", "src/RimMandrake/M/old.cs"], "door order and limit")
+
+        # Disabled scan returns empty list with enabled=False
+        doc_off = QS.door_files_doc(root=root, cfg=dict(CFG, enabled=False), now=t, limit=10)
+        eq((doc_off["enabled"], doc_off["files"], doc_off["total"]), (False, [], 0), "door disabled")
+        assert doc_off["paused"], doc_off
+
+        # Code review pause returns empty list with paused reason
+        with mock.patch.object(C, "blocked", lambda spec: None), mock.patch.object(PP, "blocks", lambda mod, now: None), \
+                mock.patch.object(QS, "_flags", dict), mock.patch.object(QS, "_records", dict), \
+                mock.patch.object(QS, "_holds", dict), \
+                mock.patch.object(QS, "pause_facts", lambda f: {"review": "code review paused", "game_paused": {}, "blind": None}):
+            doc_rv = QS.door_files_doc(root=root, cfg=CFG, now=t, limit=10)
+        eq((doc_rv["enabled"], doc_rv["files"], doc_rv["total"]), (True, [], 0), "door review pause")
+        assert "code review" in doc_rv["paused"], doc_rv
+
+        # Game work pause keeps paused mods out of the door list
+        with mock.patch.object(C, "blocked", lambda spec: None), mock.patch.object(PP, "blocks", lambda mod, now: None), \
+                mock.patch.object(QS, "_flags", dict), mock.patch.object(QS, "_records", dict), \
+                mock.patch.object(QS, "_holds", dict), \
+                mock.patch.object(QS, "pause_facts", lambda f: {"review": None, "game_paused": {"M": "paused"}, "blind": None}):
+            doc_gp = QS.door_files_doc(root=root, cfg=CFG, now=t, limit=10)
+        eq(doc_gp["files"], [], "game-paused mod excluded from door list")
+
+        # Unreadable pause or git raises Blind (never returns empty)
+        with mock.patch.object(C, "blocked", lambda spec: None), mock.patch.object(PP, "blocks", lambda mod, now: None), \
+                mock.patch.object(QS, "_flags", dict), mock.patch.object(QS, "_records", dict), \
+                mock.patch.object(QS, "_holds", dict), \
+                mock.patch.object(QS, "pause_facts", lambda f: {"review": None, "game_paused": {}, "blind": "unreadable pause"}):
+            try:
+                QS.door_files_doc(root=root, cfg=CFG, now=t, limit=10)
+            except QS.Blind:
+                pass
+            else:
+                raise AssertionError("unreadable pause did not raise Blind")
+
+    # Archmagi's tick yields to the Work Desktop Gemini worker when ready, and launches nothing locally
+    d_wd = QS.decide(CFG, {}, facts(work_desktop="Work Desktop Gemini worker has room"), NOW)
+    eq(d_wd["decision"], "work_desktop", "Archmagi yields to Work Desktop")
+    eq(d_wd["left"], 4, "left count carried on work_desktop decision")
+    # --hand still launches a hand read even when Work Desktop is ready
+    d_hand = QS.decide(CFG, {}, facts(work_desktop="Work Desktop Gemini worker has room"), NOW, hand="manual check")
+    eq(d_hand["decision"], "launch", "--hand bypasses work_desktop yield")
+
+    # work_desktop_room reads gemini_lane.desktop_room + gemini_lane.advice
+    with mock.patch.object(GL, "desktop_room", lambda r, now=None: {"load": 1.0, "cores": 16, "why": None}), \
+            mock.patch.object(GL, "advice", lambda now=None: {"state": "OK", "why": "agy has 80% left"}):
+        assert QS.work_desktop_room(root, t), "ready Work Desktop should report room"
+    with mock.patch.object(GL, "desktop_room", lambda r, now=None: {"why": "stale"}), \
+            mock.patch.object(GL, "advice", lambda now=None: {"state": "OK", "why": "ok"}):
+        eq(QS.work_desktop_room(root, t), None, "stale Work Desktop has no room")
+    with mock.patch.object(GL, "desktop_room", lambda r, now=None: {"load": 1.0, "cores": 16, "why": None}), \
+            mock.patch.object(GL, "advice", lambda now=None: {"state": "LINE", "why": "at leave line"}):
+        eq(QS.work_desktop_room(root, t), None, "agy at leave line has no room")
+
+    # When ticket_lane.claude_for_mod_builds_only is True, account_gate refuses a Claude fallback run
+    with mock.patch.object(LD, "account_gate", lambda: (True, "ok")), \
+            mock.patch.object(CS, "setting", lambda k, **kw: True if k == "ticket_lane.claude_for_mod_builds_only" else False):
+        go, why = QS.account_gate()
+        assert not go and "claude_for_mod_builds_only" in why, (go, why)
 
 
 def t_a_scan_run_does_not_wake_the_conductor():
@@ -627,7 +709,8 @@ def main():
              t_the_job_yields_to_a_live_mod_step,
              t_the_gates_launch_nothing,
              t_a_run_that_ends_no_file_stops_the_scan,
-             t_the_run_is_sonnet_and_knows_the_method,
+             t_the_run_names_no_model_and_knows_the_method,
+             t_work_desktop_door_gets_the_file_list_and_archmagi_yields_to_it,
              t_a_scan_run_does_not_wake_the_conductor,
              t_a_dry_tick_writes_nothing,
              t_each_limit_names_its_danger,

@@ -185,6 +185,11 @@ above it, and each fix order or build order of the Conductor, comes first.
   python3 src/RimMandrake/rimflow/gemini_scan_census.py --list
   ```
 
+  When `gemini_scan_census.py` exits 0 and no marked ticket, whole job, or unmarked checked ticket waits, the perpetual
+  worker (`gemini_worker.py`) also reads Archmagi's quiet-scan file list (files unchanged 7 days or more, mod content
+  first, not yet read at their current bytes) through `DOOR quiet-files`, using the same `roles/code_review.md`
+  significance rule and `code_review_status.py` marks (`OUTSIDE_REVIEWER.jsonl`).
+
   A FLAGGED file is not on the list: nobody reads it again. A file that you read at its current bytes is not on the
   list. Do not read it again. Read each file with its boundary page and its tests, by `roles/code_review.md`.
 - Output: your records in `infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl` and

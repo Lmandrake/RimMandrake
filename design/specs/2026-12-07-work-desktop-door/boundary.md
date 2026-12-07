@@ -11,10 +11,11 @@ control store and a temporary lane state.
 ## Accepts
 
 - One verb per call, from the Work Desktop over its own SSH pipe (`docker exec ... tailscale ssh ...`): `ping`,
-  `say` (text on standard input), `hear [N]`, `follow [N]`, `snapshot`, `gemini-holds`. The Conductor's own verb
-  `tell` runs on Archmagi.
+  `say` (text on standard input), `hear [N]`, `follow [N]`, `snapshot`, `gemini-holds`, `quiet-files [N]`. The
+  Conductor's own verb `tell` runs on Archmagi.
 - The folders and files from `RM_WORK_DESKTOP_DOOR_DIR`, `RM_CONDUCTOR_LOG` and `RM_CONTROL_DB` when they are set.
-  `RM_LIST_DISPATCH_DIR` sets the lane state for `gemini-holds`.
+  `RM_LIST_DISPATCH_DIR` sets the lane state for `gemini-holds`. `RM_QUIET_SCAN_REPO` sets the repo root for
+  `quiet-files`.
 
 ## Does not survive
 
@@ -33,6 +34,11 @@ control store and a temporary lane state.
   are the tickets of the Archmagi Gemini lane's jobs that run on Archmagi now (`codex_lane.gemini_holds_doc`): never a
   Work Desktop job, never an ended job. A lane state that cannot be read prints COULD NOT LOOK and exits 2. The Work
   Desktop worker takes none of these tickets (on 2026-12-07 one ticket ran on both machines).
+- **quiet_files_lists_the_quiet_scans_candidates.** `quiet-files [N]` prints `{"schema": 1, "at", "enabled",
+  "paused", "quiet_days", "total", "files"}` from `quiet_scan.door_files_doc` (up to `N`, default 50): files unchanged
+  7 days or more, mod content first, not yet read at their current bytes, honoring `quiet_scan.enabled`, owner holds
+  and pauses. When disabled or paused, `files` is `[]`. An invalid limit exits 64. An unreadable repo, store or pause
+  prints COULD NOT LOOK and exits 2.
 - **lock_failures_refuse_and_clean_up.** If the message lock cannot be taken or opened, `say` and `tell` exit 2. They
   write no message and leave no temporary file.
 - **hear_last_never_skips_concurrent_message.** If a message lands while `hear` prints, the `LAST` that `hear`

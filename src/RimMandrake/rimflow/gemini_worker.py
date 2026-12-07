@@ -591,6 +591,23 @@ def door_gemini_holds(door_cmd=None):
     return set(holds)
 
 
+def door_quiet_files(door_cmd=None, limit=50):
+    """-> ordered list of quiet-scan candidate paths from Archmagi (`DOOR quiet-files`), [] when disabled/paused,
+    or None when the door could not be read."""
+    try:
+        data = json.loads(_run_door(["quiet-files", str(int(limit))], door_cmd=door_cmd))
+    except (DoorError, ValueError):
+        return None
+    if not isinstance(data, dict) or data.get("schema") != 1:
+        return None
+    if not data.get("enabled") or data.get("paused"):
+        return []
+    files = data.get("files")
+    if not isinstance(files, list) or not all(isinstance(p, str) for p in files):
+        return None
+    return list(files)
+
+
 def door_ping(door_cmd=None):
     """Run `DOOR ping`. Returns (True, line) or (False, error_text)."""
     try:
@@ -1626,7 +1643,7 @@ def append_claim_take(path, ticket, machine, now, claim_id=None, session=None):
 
 
 def claim_end(ticket, machine, claim_id, now, outcome, reason, sha=None, log_lines_delta=None,
-              ticket_event_ts=None):
+              ticket_event_ts=None, file_sha256=None):
     rec = {
         "event": "end",
         "ticket": ticket,
@@ -1641,6 +1658,8 @@ def claim_end(ticket, machine, claim_id, now, outcome, reason, sha=None, log_lin
         rec["log_lines_delta"] = int(log_lines_delta)
     if ticket_event_ts is not None:
         rec["ticket_event_ts"] = iso_utc(ticket_event_ts)
+    if file_sha256 is not None:
+        rec["file_sha256"] = str(file_sha256)
     return rec
 
 
@@ -2148,6 +2167,166 @@ def select_unmarked_checked_tickets(events, claims_records, hands_off_globs=(), 
 
 def whole_job_claim_key(job_name):
     return "whole_job:" + job_name
+
+
+def quiet_scan_claim_key(rel_path):
+    return "quiet_scan:" + _strip_dot_slash(str(rel_path))
+
+
+def _repo_review_status(repo):
+    """Read (clean_hashes_by_path, flagged_paths) from `repo/infrastructure/state/code_review`."""
+    rec_dir = os.path.join(repo, "infrastructure", "state", "code_review")
+    clean_hashes = {}
+    if os.path.isdir(rec_dir):
+        for name in sorted(os.listdir(rec_dir)):
+            if not name.endswith(".jsonl"):
+                continue
+            try:
+                with open(os.path.join(rec_dir, name), encoding="utf-8") as fh:
+                    for line in fh:
+                        if not line.strip():
+                            continue
+                        rec = json.loads(line)
+                        p = rec.get("path")
+                        if not p:
+                            continue
+                        if rec.get("verdict") in ("pruned", "dirty"):
+                            clean_hashes.pop(p, None)
+                        elif rec.get("sha256"):
+                            clean_hashes[p] = rec["sha256"]
+            except (OSError, ValueError):
+                continue
+    flagged = set()
+    flag_dir = os.path.join(rec_dir, "flags")
+    if os.path.isdir(flag_dir):
+        for name in sorted(os.listdir(flag_dir)):
+            if not name.endswith(".jsonl"):
+                continue
+            try:
+                with open(os.path.join(flag_dir, name), encoding="utf-8") as fh:
+                    for line in fh:
+                        if not line.strip():
+                            continue
+                        rec = json.loads(line)
+                        p = rec.get("path")
+                        if not p:
+                            continue
+                        if rec.get("event") == "flag":
+                            flagged.add(p)
+                        elif rec.get("event") == "unflag":
+                            flagged.discard(p)
+            except (OSError, ValueError):
+                continue
+    return clean_hashes, flagged
+
+
+def select_quiet_scan_files(repo, quiet_files, claims_records, hands_off_globs=(), held_mods=(),
+                            stopped_tickets=None):
+    """Filter Archmagi's quiet-scan candidate list (preserving mod-content-first order) for safe Work Desktop review."""
+    state = replay_claims(claims_records or [])
+    clean_hashes, flagged_paths = _repo_review_status(repo)
+    held_set = {m.lower() for m in (held_mods or ())}
+    stopped_set = set(stopped_tickets or ())
+    eligible = []
+    skipped = []
+    seen = set()
+    for raw in quiet_files or ():
+        rel = _strip_dot_slash(str(raw or ""))
+        if not rel or rel in seen or rel.startswith("..") or os.path.isabs(rel):
+            continue
+        seen.add(rel)
+        full = os.path.join(repo, rel)
+        if not os.path.isfile(full):
+            skipped.append((rel, "file absent in checkout"))
+            continue
+        if matching_hands_off([rel], hands_off_globs):
+            skipped.append((rel, "matches hands_off.txt"))
+            continue
+        parts = rel.split("/")
+        if len(parts) >= 4 and parts[0] == "src" and parts[2].lower() in held_set:
+            skipped.append((rel, "belongs to held mod %s" % parts[2]))
+            continue
+        sha = _file_sha256(full)
+        if not sha:
+            continue
+        if rel in flagged_paths or clean_hashes.get(rel) == sha:
+            skipped.append((rel, "already reviewed at current bytes"))
+            continue
+        ckey = quiet_scan_claim_key(rel)
+        if ckey in state["active"]:
+            skipped.append((rel, "already claimed"))
+            continue
+        if ckey in state["publish_failed"] or ckey in stopped_set:
+            skipped.append((rel, "waiting or stopped"))
+            continue
+        if state["stalled_streak"].get(ckey, 0) >= STALL_STREAK_COUNT:
+            skipped.append((rel, "stalled %d times" % state["stalled_streak"][ckey]))
+            continue
+        ended = state["ended_by_ticket"].get(ckey) or []
+        if any(r.get("outcome") in ("landed", "noted") and r.get("file_sha256") == sha for r in ended):
+            skipped.append((rel, "already ended at current bytes"))
+            continue
+        eligible.append({"path": rel, "claim_key": ckey, "sha256": sha})
+    return {"eligible": eligible, "skipped": skipped}
+
+
+def build_quiet_scan_prompt(rel_path, boundary_pages=(), test_files=(), hands_off_globs=(), conductor_messages=()):
+    """Build the review brief for one quiet-scan file, applying roles/code_review.md's significance rule."""
+    lines = [
+        "# Quiet Scan File Review: `%s`" % rel_path,
+        "",
+        "Read `%s` whole and follow `%s` strictly." % (rel_path, CODE_REVIEW_ROLE_REL),
+        "A finding is a Problem only when it is measured, or predicted with a concrete case (this input, this wrong "
+        "result), to break a stated promise or cause a failure in ordinary operation.",
+        "Most files have no boundary page (`NO PAGE`); do not write a page. Do not fix polish, tuning numbers, or "
+        "rare failures (write one polish line beside the page if the file has a page; otherwise drop it).",
+        "",
+        "## Steps",
+        "1. Check reachability: confirm something loads, calls, names, or documents `%s`. If nothing reaches it, "
+        "make no edits and end with `VERDICT: NOTED: unreachable (<what you searched>)`." % rel_path,
+        "2. Read `%s` whole, plus any boundary page and tests listed below. Never guess a defName, field, or engine "
+        "behaviour: read it. A clean file is the usual case." % rel_path,
+        "3. Choose exactly one final verdict line:",
+        "   - No Problem found: make no code edits and end with `VERDICT: CLEAN`.",
+        "   - A Problem that can be fixed offline on this machine (Python, XML, or offline tests — never a Windows C# "
+        "build, live game, deploy, or systemd unit): write an offline test first, see it FAIL, fix the code, see it "
+        "PASS, leave edits uncommitted (the outer worker runs one blind fresh read and `./publish`), and end with "
+        "`VERDICT: FIXED: <short summary>`.",
+        "   - A Problem needing a Windows C# build (`winbuild.py`), a live game, or one of the owner's five acts: "
+        "leave the file untouched and end with `VERDICT: NOTED: <file:line, concrete case, and why it needs Archmagi>`.",
+        "",
+        "Do NOT commit, push, run `./publish`, write under `infrastructure/state/ledger/`, or run `rimflow`.",
+    ]
+    if boundary_pages:
+        lines.extend(["", "## Boundary page(s)"])
+        for b in boundary_pages:
+            lines.append("- `%s`" % b)
+    if test_files:
+        lines.extend(["", "## Test file(s)"])
+        for t in test_files:
+            lines.append("- `%s`" % t)
+    if hands_off_globs:
+        lines.extend(["", "## Hands-off paths (do not touch)"])
+        for g in hands_off_globs:
+            lines.append("- `%s`" % g)
+    msg_block = format_conductor_messages(conductor_messages)
+    if msg_block:
+        lines.extend(["", msg_block])
+    return "\n".join(lines) + "\n"
+
+
+def _parse_quiet_scan_verdict(rc, answer):
+    """Parse explicit VERDICT: CLEAN | FIXED | NOTED (last match wins); never treat missing verdict as CLEAN."""
+    if rc != 0:
+        return "UNMEASURED", None
+    matches = list(re.finditer(r"VERDICT\s*:\s*(CLEAN|FIXED|NOTED)\b", answer or "", re.I))
+    if not matches:
+        return "UNMEASURED", None
+    last = matches[-1]
+    verdict = last.group(1).upper()
+    tail = (answer or "")[last.end():].lstrip(" :\t").splitlines()
+    detail = tail[0].strip() if tail else ""
+    return verdict, detail or None
 
 
 def write_whole_job_room(repo, now, ready=True, load=None, cores=None, why=None):
@@ -4092,7 +4271,16 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
             lane_holds=lane_holds,
         )
 
+    quiet_sel = {"eligible": []}
     if not sel["eligible"] and not wj_sel["eligible"] and not unmarked_sel["eligible"]:
+        initial_quiet_files = door_quiet_files(door_cmd)
+        if initial_quiet_files:
+            quiet_sel = select_quiet_scan_files(
+                repo, initial_quiet_files, claims, hands_off_globs=hands_off_globs,
+                held_mods=held_mods, stopped_tickets=stopped_tickets,
+            )
+
+    if not sel["eligible"] and not wj_sel["eligible"] and not unmarked_sel["eligible"] and not quiet_sel["eligible"]:
         if handed_back_list:
             first = handed_back_list[0]
             out_hb = {"action": "handed_back", "ticket": first["ticket"], "reason": first["reason"],
@@ -4236,7 +4424,7 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                             lane_holds=lane_holds,
                         )
 
-                    # Priority: marked gemini tickets -> committed whole jobs -> unmarked checked tickets
+                    # Priority: marked gemini tickets -> committed whole jobs -> unmarked checked tickets -> quiet scan files
                     work_queue = []
                     for it in avail_marked:
                         prose_val = read_item_prose(repo, it.id)
@@ -4250,6 +4438,18 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                             prose_val = read_item_prose(repo, it.id)
                             prose = prose_val if prose_val is not None else ""
                             work_queue.append(("ticket", it.id, it, ticket_named_files(it, prose=prose, hands_off_lines=ho_lines)))
+                    if not work_queue and not any(
+                        str(info.get("ticket") or "").startswith("quiet_scan:") for info in active_slots.values()
+                    ):
+                        q_raw = door_quiet_files(door_cmd)
+                        if q_raw:
+                            cur_q = select_quiet_scan_files(
+                                repo, q_raw, cur_claims, hands_off_globs=ho_globs,
+                                held_mods=hm, stopped_tickets=cur_stopped,
+                            )
+                            for q_item in cur_q["eligible"]:
+                                if q_item["claim_key"] not in in_flight_tickets and q_item["claim_key"] not in done_in_pass:
+                                    work_queue.append(("quiet_scan", q_item["claim_key"], q_item, [q_item["path"]]))
 
                     active_files = [f for info in active_slots.values() for f in info["files"]]
                     chosen = None
@@ -4360,6 +4560,299 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
 
                 chg_fn = changed_files_reader or (lambda: default_changed_files(slot_repo))
                 rev_fn = reverter or (lambda ps: default_revert_files(slot_repo, ps))
+
+                if w_kind == "quiet_scan":
+                    q_rel = w_obj["path"]
+                    q_sha = w_obj["sha256"]
+                    q_aliases = [w_key, q_rel]
+                    run_sess = session_runner or (
+                        lambda p, m, c, s, timeout=session_timeout: invoke_agy_session(
+                            p, m, c, s, agy_bin=agy_bin, timeout=timeout,
+                            stop_check=lambda: _slot_stop_match(q_aliases)[0],
+                        )
+                    )
+                    q_ho = read_hands_off(os.path.join(slot_repo, HANDS_OFF_REL))
+                    b_pages, t_files = find_related_boundary_and_tests(slot_repo, [q_rel])
+                    brief = build_quiet_scan_prompt(q_rel, boundary_pages=b_pages, test_files=t_files,
+                                                    hands_off_globs=q_ho, conductor_messages=conductor_messages)
+                    session_dir = os.path.join(state_dir, "sessions", "quiet_scan", "%s-%d" % (slot_id, int(now_fn())))
+                    log_before = count_log_lines(slot_repo)
+
+                    timed_out = False
+                    try:
+                        sess_res = run_sess(brief, model_name, slot_repo, session_dir, timeout=session_timeout)
+                        if conductor_messages:
+                            pending_messages.unlink(missing_ok=True)
+                        if sess_res.get("rc") == 124:
+                            timed_out = True
+                    except subprocess.TimeoutExpired:
+                        timed_out = True
+                        sess_res = {"rc": 124, "answer": ""}
+
+                    changed = [p for p in chg_fn() if p not in _bookkeeping_rel]
+                    q_stop_why, q_stop_order = _slot_stop_match(q_aliases)
+                    if sess_res.get("stopped") or q_stop_why:
+                        why_st = q_stop_why or sess_res.get("stop_reason") or "stop order"
+                        if changed:
+                            rev_fn(changed)
+                        if q_stop_order is not None:
+                            mark_stop_ticket_honored(state_dir, q_stop_order, w_key)
+                        log_delta = max(0, count_log_lines(slot_repo) - log_before)
+
+                        def _mark_q_stopped():
+                            end_now = now_fn()
+                            append_claim_end(claims_path, ticket=w_key, machine=machine, claim_id=claim_id,
+                                             now=end_now, outcome="stopped", reason="stop order: %s" % why_st,
+                                             sha=None, log_lines_delta=log_delta)
+                            snap = slot_status_snapshot()
+                            snap[slot_id] = None
+                            write_status(repo, end_now, ticket_in_hand=None,
+                                         claims_records=read_claims(claims_path), slots=snap)
+                            return [CLAIMS_REL, STATUS_REL]
+
+                        publish_bookkeeping("gemini-worker: stopped quiet scan %s" % q_rel, _mark_q_stopped)
+                        outcome = {"slot": slot_id, "ticket": w_key, "action": "ticket_stopped", "reason": why_st}
+                        continue
+
+                    if timed_out:
+                        if changed:
+                            rev_fn(changed)
+                        log_delta = max(0, count_log_lines(slot_repo) - log_before)
+                        why_to = "quiet scan session ended by hang guard (%s)" % slot_id
+
+                        def _mark_q_timeout():
+                            end_now = now_fn()
+                            append_claim_end(claims_path, ticket=w_key, machine=machine, claim_id=claim_id,
+                                             now=end_now, outcome="left", reason=why_to, sha=None,
+                                             log_lines_delta=log_delta)
+                            snap = slot_status_snapshot()
+                            snap[slot_id] = None
+                            write_status(repo, end_now, ticket_in_hand=None,
+                                         claims_records=read_claims(claims_path), slots=snap)
+                            return [CLAIMS_REL, STATUS_REL]
+
+                        publish_bookkeeping("gemini-worker: left quiet scan %s (hang guard)" % q_rel, _mark_q_timeout)
+                        outcome = {"slot": slot_id, "ticket": w_key, "action": "left", "reason": why_to}
+                        continue
+
+                    ho_pre_fn = preland_hands_off_reader or (lambda: read_preland_hands_off(slot_repo))
+                    fresh_ho = ho_pre_fn()
+                    ledger_hits = [p for p in changed if _strip_dot_slash(p).startswith(LEDGER_PREFIX)]
+                    ho_hits = matching_hands_off(changed, fresh_ho)
+                    if ledger_hits or ho_hits:
+                        if changed:
+                            rev_fn(changed)
+                        why_hb = ("attempted to edit ledger path(s): %s" % ", ".join(ledger_hits) if ledger_hits
+                                  else "would change hands_off.txt path(s): %s" % ", ".join(ho_hits))
+
+                        def _mark_q_hb():
+                            end_now = now_fn()
+                            append_claim_end(claims_path, ticket=w_key, machine=machine, claim_id=claim_id,
+                                             now=end_now, outcome="noted", reason=why_hb, sha=None,
+                                             file_sha256=q_sha)
+                            append_log_entry(repo, "QUIET_SCAN %s   %s" % (q_rel, fmt_pacific(end_now)), [
+                                "files: %s" % q_rel, "result: NOTED", "what: %s" % why_hb,
+                                "machine: %s (%s)" % (machine, slot_id),
+                            ])
+                            snap = slot_status_snapshot()
+                            snap[slot_id] = None
+                            write_status(repo, end_now, ticket_in_hand=None,
+                                         claims_records=read_claims(claims_path),
+                                         waiting_for_conductor=["`%s`: %s" % (w_key, why_hb)], slots=snap)
+                            return [CLAIMS_REL, LOG_REL, STATUS_REL]
+
+                        publish_bookkeeping("gemini-worker: note quiet scan %s (hands_off)" % q_rel, _mark_q_hb)
+                        outcome = {"slot": slot_id, "ticket": w_key, "action": "noted", "reason": why_hb}
+                        continue
+
+                    q_verdict, q_detail = _parse_quiet_scan_verdict(sess_res.get("rc"), sess_res.get("answer"))
+                    code_changed = [p for p in changed if _is_code_file(p)]
+
+                    if q_verdict == "CLEAN" and not code_changed:
+                        polish_changed = [p for p in changed if p not in code_changed]
+                        fix_sha = None
+                        if polish_changed:
+                            ok_p, _po, fix_sha, _kept_p = _publish_fix_serialized(
+                                publish_lock, slot_repo, w_key, "quiet scan: polish %s" % q_rel,
+                                sorted(set(polish_changed)), slot_pub, slot_syn, None, eff_fn, ho_pre_fn,
+                                state_dir, claim_id, machine, now_fn, 0, None,
+                            )
+                            if not ok_p:
+                                rev_fn(polish_changed)
+                                fix_sha = None
+
+                        def _mark_q_clean():
+                            end_now = now_fn()
+                            rec_paths, rec_errs = record_fresh_read_status(
+                                repo, "CLEAN", [q_rel], review_status_runner=review_status_runner,
+                            )
+                            if rec_errs:
+                                raise RuntimeError("code_review_status mark-clean failed: %s" % "; ".join(rec_errs))
+                            append_claim_end(claims_path, ticket=w_key, machine=machine, claim_id=claim_id,
+                                             now=end_now, outcome="landed", reason="quiet scan clean",
+                                             sha=fix_sha, log_lines_delta=1, file_sha256=q_sha)
+                            append_log_entry(repo, "QUIET_SCAN %s   %s" % (q_rel, fmt_pacific(end_now)), [
+                                "files: %s" % q_rel, "result: CLEAN",
+                                "what: %s" % (q_detail or "Read whole file; no significant finding."),
+                                "machine: %s (%s)" % (machine, slot_id),
+                            ])
+                            snap = slot_status_snapshot()
+                            snap[slot_id] = None
+                            write_status(repo, end_now, ticket_in_hand=None,
+                                         claims_records=read_claims(claims_path), slots=snap)
+                            return [CLAIMS_REL, LOG_REL, STATUS_REL] + rec_paths
+
+                        ok_c_end, _c_out, c_end_sha = publish_bookkeeping(
+                            "quiet scan: %s read clean (Work Desktop)" % q_rel, _mark_q_clean,
+                        )
+                        outcome = {"slot": slot_id, "ticket": w_key,
+                                   "action": "landed" if ok_c_end else "publish_failed", "sha": c_end_sha}
+                        continue
+
+                    if q_verdict in ("FIXED", "CLEAN") and code_changed:
+                        b_fix, t_fix = find_related_boundary_and_tests(slot_repo, changed)
+                        fr_fn = fresh_reader or (
+                            lambda r, ch, bp, tf, mn, sd: run_fresh_read(
+                                r, ch, bp, tf, mn, sd, agy_bin=agy_bin, record_status=False
+                            )
+                        )
+                        fr_out = fr_fn(slot_repo, changed, b_fix, t_fix, model_name, state_dir)
+                        changed = [p for p in chg_fn() if p not in _bookkeeping_rel]
+                        if fr_out.get("verdict") not in ("CLEAN", "FAULT"):
+                            if changed:
+                                rev_fn(changed)
+                            why_fr = "fresh read verdict was %s; refused to land unreviewed quiet-scan fix" % fr_out.get("verdict")
+
+                            def _mark_q_unm():
+                                end_now = now_fn()
+                                append_claim_end(claims_path, ticket=w_key, machine=machine, claim_id=claim_id,
+                                                 now=end_now, outcome="left", reason=why_fr, sha=None, log_lines_delta=0)
+                                snap = slot_status_snapshot()
+                                snap[slot_id] = None
+                                write_status(repo, end_now, ticket_in_hand=None,
+                                             claims_records=read_claims(claims_path), slots=snap)
+                                return [CLAIMS_REL, STATUS_REL]
+
+                            publish_bookkeeping("gemini-worker: left quiet scan %s (fresh read unmeasured)" % q_rel, _mark_q_unm)
+                            outcome = {"slot": slot_id, "ticket": w_key, "action": "left", "reason": why_fr}
+                            continue
+                        fresh_ho_after = ho_pre_fn()
+                        if any(_strip_dot_slash(p).startswith(LEDGER_PREFIX) for p in changed) or matching_hands_off(changed, fresh_ho_after):
+                            rev_fn(changed)
+                            why_ho2 = "fresh-read quiet-scan fix touched ledger or hands_off.txt"
+
+                            def _mark_q_ho2():
+                                end_now = now_fn()
+                                append_claim_end(claims_path, ticket=w_key, machine=machine, claim_id=claim_id,
+                                                 now=end_now, outcome="noted", reason=why_ho2, sha=None, file_sha256=q_sha)
+                                snap = slot_status_snapshot()
+                                snap[slot_id] = None
+                                write_status(repo, end_now, ticket_in_hand=None,
+                                             claims_records=read_claims(claims_path),
+                                             waiting_for_conductor=["`%s`: %s" % (w_key, why_ho2)], slots=snap)
+                                return [CLAIMS_REL, STATUS_REL]
+
+                            publish_bookkeeping("gemini-worker: note quiet scan %s (hands_off)" % q_rel, _mark_q_ho2)
+                            outcome = {"slot": slot_id, "ticket": w_key, "action": "noted", "reason": why_ho2}
+                            continue
+
+                        changed = sorted(set(changed))
+                        log_delta = max(0, count_log_lines(slot_repo) - log_before)
+                        ok_fix, _fix_out, fix_sha, kept_info = _publish_fix_serialized(
+                            publish_lock, slot_repo, w_key, "quiet scan: fix %s (Work Desktop)" % q_rel,
+                            changed, slot_pub, slot_syn, None, eff_fn, ho_pre_fn, state_dir,
+                            claim_id, machine, now_fn, log_delta, fr_out,
+                        )
+                        if not ok_fix:
+                            folder, pending, record = kept_info
+                            with publish_lock:
+                                syn()
+                                show_kept_record(repo, record, saved_status=folder / "STATUS.md")
+                                publish_kept_record(repo, folder, pending, coord_pub, review_status_runner, printer)
+                            outcome = {"slot": slot_id, "ticket": w_key, "action": "publish_failed",
+                                       "reason": record["reason"]}
+                            continue
+
+                        review_targets = sorted(set([q_rel] + [p for p in changed if _is_code_file(p)]))
+                        q_after_sha = _file_sha256(os.path.join(repo, q_rel)) or q_sha
+
+                        def _mark_q_fixed():
+                            end_now = now_fn()
+                            rec_paths, rec_errs = record_fresh_read_status(
+                                repo, fr_out["verdict"], review_targets, why=fr_out.get("why"),
+                                review_status_runner=review_status_runner,
+                            )
+                            if rec_errs:
+                                raise RuntimeError("code_review_status record failed: %s" % "; ".join(rec_errs))
+                            append_claim_end(claims_path, ticket=w_key, machine=machine, claim_id=claim_id,
+                                             now=end_now, outcome="landed",
+                                             reason="quiet scan fixed (%s)" % (q_detail or fr_out["verdict"]),
+                                             sha=fix_sha, log_lines_delta=log_delta + 1, file_sha256=q_after_sha)
+                            append_log_entry(repo, "QUIET_SCAN %s   %s" % (q_rel, fmt_pacific(end_now)), [
+                                "files: %s" % ", ".join(review_targets),
+                                "result: %s" % ("FLAGGED" if fr_out["verdict"] == "FAULT" else "FIXED + CLEAN"),
+                                "what: %s" % (q_detail or "Fixed significant finding; blind fresh read completed."),
+                                "sha: %s" % (fix_sha or "none"),
+                                "machine: %s (%s)" % (machine, slot_id),
+                            ])
+                            snap = slot_status_snapshot()
+                            snap[slot_id] = None
+                            write_status(repo, end_now, ticket_in_hand=None,
+                                         claims_records=read_claims(claims_path), slots=snap)
+                            return [CLAIMS_REL, LOG_REL, STATUS_REL] + rec_paths
+
+                        ok_fe, _fe_out, _fe_sha = publish_bookkeeping(
+                            "quiet scan: record review for %s (Work Desktop)" % q_rel, _mark_q_fixed,
+                        )
+                        outcome = {"slot": slot_id, "ticket": w_key,
+                                   "action": "landed" if ok_fe else "publish_failed", "sha": fix_sha}
+                        continue
+
+                    if q_verdict == "NOTED":
+                        if changed:
+                            rev_fn(changed)
+                        note_why = q_detail or "noted without clean mark"
+
+                        def _mark_q_noted():
+                            end_now = now_fn()
+                            append_claim_end(claims_path, ticket=w_key, machine=machine, claim_id=claim_id,
+                                             now=end_now, outcome="noted", reason=note_why, sha=None,
+                                             log_lines_delta=1, file_sha256=q_sha)
+                            append_log_entry(repo, "QUIET_SCAN %s   %s" % (q_rel, fmt_pacific(end_now)), [
+                                "files: %s" % q_rel, "result: NOTED", "what: %s" % note_why,
+                                "machine: %s (%s)" % (machine, slot_id),
+                            ])
+                            snap = slot_status_snapshot()
+                            snap[slot_id] = None
+                            wait_notes = (["`%s`: %s" % (w_key, note_why)]
+                                          if not note_why.lower().startswith("unreachable") else ())
+                            write_status(repo, end_now, ticket_in_hand=None,
+                                         claims_records=read_claims(claims_path),
+                                         waiting_for_conductor=wait_notes, slots=snap)
+                            return [CLAIMS_REL, LOG_REL, STATUS_REL]
+
+                        publish_bookkeeping("quiet scan: note %s (Work Desktop)" % q_rel, _mark_q_noted)
+                        outcome = {"slot": slot_id, "ticket": w_key, "action": "noted", "reason": note_why}
+                        continue
+
+                    # UNMEASURED quiet-scan session: revert any edits and leave without marking clean
+                    if changed:
+                        rev_fn(changed)
+                    why_q_left = "quiet scan session returned %s (rc %s)" % (q_verdict, sess_res.get("rc"))
+
+                    def _mark_q_left():
+                        end_now = now_fn()
+                        append_claim_end(claims_path, ticket=w_key, machine=machine, claim_id=claim_id,
+                                         now=end_now, outcome="left", reason=why_q_left, sha=None, log_lines_delta=0)
+                        snap = slot_status_snapshot()
+                        snap[slot_id] = None
+                        write_status(repo, end_now, ticket_in_hand=None,
+                                     claims_records=read_claims(claims_path), slots=snap)
+                        return [CLAIMS_REL, STATUS_REL]
+
+                    publish_bookkeeping("gemini-worker: left quiet scan %s" % q_rel, _mark_q_left)
+                    outcome = {"slot": slot_id, "ticket": w_key, "action": "left", "reason": why_q_left}
+                    continue
 
                 if w_kind == "whole_job":
                     job_info = w_obj

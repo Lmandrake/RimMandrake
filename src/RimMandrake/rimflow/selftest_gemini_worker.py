@@ -1784,6 +1784,238 @@ def t_worker_restarts_itself_when_its_code_changes_and_no_slot_job_is_in_flight(
     mod.t_worker_restarts_itself_when_its_code_changes_and_no_slot_job_is_in_flight()
 
 
+def t_quiet_scan_files_from_door_are_read_and_marked_clean_when_idle():
+    GW = _gw()
+    repo = _make_fake_repo("quiet_scan_door")
+    mod_cs = "src/RimMandrake/FlowWorks/Source/Pump.cs"
+    tool_py = "src/RimMandrake/Utils/helper.py"
+    held_cs = "src/RimMandrake/Stillsand/Source/Dune.cs"
+    ho_py = "src/RimMandrake/rimflow/control.py"
+    for rel, body in (
+        (mod_cs, "class Pump {}\n"),
+        (tool_py, "def f(): return 1\n"),
+        (held_cs, "class Dune {}\n"),
+        (ho_py, "# held\n"),
+    ):
+        p = Path(repo, rel)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(body, encoding="utf-8")
+
+    # 1. door_quiet_files parses enabled list, returns [] when disabled/paused, None on door failure
+    door_script = os.path.join(TMP, "fake_quiet_door.py")
+    door_mode = os.path.join(TMP, "fake_quiet_door_mode.json")
+    _write_fake_agy(
+        door_script,
+        f"""import json, sys
+mode = json.loads(open({door_mode!r}, encoding="utf-8").read())
+verb = sys.argv[1] if len(sys.argv) > 1 else ""
+if verb == "quiet-files":
+    if mode.get("fail"):
+        sys.stderr.write("COULD NOT LOOK: simulated failure\\n")
+        sys.exit(2)
+    print(json.dumps(mode["doc"]))
+elif verb == "gemini-holds":
+    print(json.dumps({{"schema": 1, "at": 1796176800, "holds": []}}))
+elif verb == "hear":
+    print("LAST 0")
+elif verb == "snapshot":
+    print(json.dumps({{
+        "schema": 1, "rev": 1, "sent_at": {NOW},
+        "owner_holds": {{"Stillsand": {{"mod": "Stillsand"}}}},
+        "switches": [], "advancing": ["FlowWorks"], "settings": {{}},
+    }}))
+else:
+    sys.exit(64)
+""",
+    )
+    door_cmd = [sys.executable, door_script]
+
+    Path(door_mode).write_text(json.dumps({"doc": {
+        "schema": 1, "at": NOW, "enabled": True, "paused": None, "quiet_days": 7, "total": 4,
+        "files": [mod_cs, held_cs, ho_py, tool_py],
+    }}), encoding="utf-8")
+    assert GW.door_quiet_files(door_cmd=door_cmd) == [mod_cs, held_cs, ho_py, tool_py]
+
+    Path(door_mode).write_text(json.dumps({"doc": {
+        "schema": 1, "at": NOW, "enabled": False, "paused": "quiet_scan.enabled is false",
+        "quiet_days": 7, "total": 0, "files": [],
+    }}), encoding="utf-8")
+    assert GW.door_quiet_files(door_cmd=door_cmd) == []
+
+    Path(door_mode).write_text(json.dumps({"fail": True}), encoding="utf-8")
+    assert GW.door_quiet_files(door_cmd=door_cmd) is None
+
+    # 2. select_quiet_scan_files preserves order, filters hands_off, held mods, already-clean/flagged, and same-sha noted
+    ho_globs = GW.read_hands_off(os.path.join(repo, GW.HANDS_OFF_REL))
+    sel = GW.select_quiet_scan_files(
+        repo, [mod_cs, held_cs, ho_py, tool_py], claims_records=[],
+        hands_off_globs=ho_globs, held_mods=["Stillsand"],
+    )
+    assert [e["path"] for e in sel["eligible"]] == [mod_cs, tool_py], sel
+
+    # Already noted at current SHA-256 is skipped until file bytes change
+    mod_sha = GW._file_sha256(os.path.join(repo, mod_cs))
+    noted_claims = [
+        {"event": "take", "ticket": GW.quiet_scan_claim_key(mod_cs), "machine": "WD", "time": TS_MID, "claim_id": "q1"},
+        {"event": "end", "ticket": GW.quiet_scan_claim_key(mod_cs), "machine": "WD", "time": TS_MID, "claim_id": "q1",
+         "outcome": "noted", "reason": "needs Windows C# build", "file_sha256": mod_sha},
+    ]
+    sel_noted = GW.select_quiet_scan_files(
+        repo, [mod_cs, tool_py], claims_records=noted_claims,
+        hands_off_globs=ho_globs, held_mods=["Stillsand"],
+    )
+    assert [e["path"] for e in sel_noted["eligible"]] == [tool_py], sel_noted
+
+    # 3. build_quiet_scan_prompt carries code_review.md, significance rule, and verdicts
+    prompt = GW.build_quiet_scan_prompt(mod_cs, boundary_pages=[], test_files=[])
+    for needle in ("roles/code_review.md", "concrete case", "VERDICT: CLEAN", "VERDICT: FIXED", "VERDICT: NOTED", mod_cs):
+        assert needle in prompt, (needle, prompt)
+
+    # 4. Full pass when idle (real bare git origin + slot checkout): CLEAN -> mark-clean via code_review_status
+    import selftest_gemini_worker_slots as SLOTS
+
+    def _add_and_push(coord_dir, rel_path, content):
+        p = Path(coord_dir, rel_path)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(content, encoding="utf-8")
+        SLOTS._git(coord_dir, "add", "--", rel_path)
+        SLOTS._git(coord_dir, "commit", "-m", "add " + rel_path)
+        SLOTS._git(coord_dir, "push", "origin", "main")
+
+    up_c, coord_c, st_c = SLOTS._make_git_fixture("quiet_scan_clean")
+    _add_and_push(coord_c, tool_py, "def f(): return 1\n")
+    sync_c, pub_c, _ = SLOTS._make_git_sync_and_publish(up_c)
+
+    Path(door_mode).write_text(json.dumps({"doc": {
+        "schema": 1, "at": NOW, "enabled": True, "paused": None, "quiet_days": 7, "total": 1,
+        "files": [tool_py],
+    }}), encoding="utf-8")
+    marked = []
+    published = []
+    sessions_seen = []
+
+    def wrap_pub(repo_path, msg, paths):
+        published.append((msg, list(paths)))
+        return pub_c(repo_path, msg, paths)
+
+    def fake_review_status(act, rel, why=None):
+        marked.append((act, rel, why))
+        Path(coord_c, GW.REVIEW_RECORDS_REL).parent.mkdir(parents=True, exist_ok=True)
+        with open(os.path.join(coord_c, GW.REVIEW_RECORDS_REL), "a", encoding="utf-8") as fh:
+            fh.write(json.dumps({"path": rel, "sha256": GW._file_sha256(os.path.join(coord_c, rel)),
+                                 "verdict": "clean", "seat": "OUTSIDE_REVIEWER"}) + "\n")
+        return True, "MARKED CLEAN"
+
+    def fake_session(prompt_txt, model_name, cwd, sdir, timeout=None):
+        sessions_seen.append(prompt_txt)
+        return {"rc": 0, "answer": "Read whole file; no concrete failure.\nVERDICT: CLEAN\n", "changed_files": []}
+
+    out = GW.run_slots_pass(
+        repo=str(coord_c),
+        state_dir=str(st_c),
+        machine="WorkDesktop",
+        slots=2,
+        now_fn=lambda: NOW,
+        signin_check=lambda: (True, "ok"),
+        syncer=lambda: sync_c(coord_c),
+        slot_syncer=sync_c,
+        events_reader=lambda: [],
+        publisher=lambda m, p: wrap_pub(coord_c, m, p),
+        slot_publisher=wrap_pub,
+        session_runner=fake_session,
+        review_status_runner=fake_review_status,
+        door_cmd=door_cmd,
+        report_room=False,
+    )
+    assert out["action"] == "slots_done" and not out["errors"], out
+    assert len(sessions_seen) == 1 and tool_py in sessions_seen[0], sessions_seen
+    assert marked == [("mark-clean", tool_py, None)], marked
+    assert any(GW.REVIEW_RECORDS_REL in paths for _m, paths in published), published
+    log_txt = Path(coord_c, GW.LOG_REL).read_text(encoding="utf-8")
+    assert "QUIET_SCAN" in log_txt and tool_py in log_txt and "CLEAN" in log_txt, log_txt
+
+    # 5. FIXED outcome: runs ONE blind fresh read beside the code fix before landing and marking clean
+    up_f, coord_f, st_f = SLOTS._make_git_fixture("quiet_scan_fixed")
+    _add_and_push(coord_f, tool_py, "def f(): return 1\n")
+    sync_f, pub_f, _ = SLOTS._make_git_sync_and_publish(up_f)
+    fr_calls = []
+    marked_f = []
+
+    def fix_session(prompt_txt, model_name, cwd, sdir, timeout=None):
+        Path(cwd, tool_py).write_text("def f(): return 2\n", encoding="utf-8")
+        return {"rc": 0, "answer": "Fixed off-by-one.\nVERDICT: FIXED: off-by-one\n", "changed_files": [tool_py]}
+
+    def fake_review_f(act, rel, why=None):
+        marked_f.append((act, rel))
+        Path(coord_f, GW.REVIEW_RECORDS_REL).parent.mkdir(parents=True, exist_ok=True)
+        with open(os.path.join(coord_f, GW.REVIEW_RECORDS_REL), "a", encoding="utf-8") as fh:
+            fh.write(json.dumps({"path": rel, "sha256": GW._file_sha256(os.path.join(coord_f, rel)),
+                                 "verdict": "clean", "seat": "OUTSIDE_REVIEWER"}) + "\n")
+        return True, "MARKED CLEAN"
+
+    out_f = GW.run_slots_pass(
+        repo=str(coord_f),
+        state_dir=str(st_f),
+        machine="WorkDesktop",
+        slots=1,
+        now_fn=lambda: NOW,
+        signin_check=lambda: (True, "ok"),
+        syncer=lambda: sync_f(coord_f),
+        slot_syncer=sync_f,
+        events_reader=lambda: [],
+        publisher=lambda m, p: pub_f(coord_f, m, p),
+        slot_publisher=pub_f,
+        session_runner=fix_session,
+        fresh_reader=lambda r, ch, bp, tf, mn, sd: fr_calls.append(list(ch)) or {"verdict": "CLEAN", "records": [], "why": None},
+        review_status_runner=fake_review_f,
+        door_cmd=door_cmd,
+        report_room=False,
+    )
+    assert out_f["action"] == "slots_done" and not out_f["errors"], out_f
+    assert fr_calls == [[tool_py]], "fresh read must run once beside quiet-scan code fix: %r" % (fr_calls,)
+    assert marked_f == [("mark-clean", tool_py)], marked_f
+    assert Path(coord_f, tool_py).read_text(encoding="utf-8") == "def f(): return 2\n"
+
+    # 6. NOTED outcome: reverts any edits, records noted claim with file_sha256, does NOT mark clean
+    up_n, coord_n, st_n = SLOTS._make_git_fixture("quiet_scan_noted")
+    _add_and_push(coord_n, mod_cs, "class Pump {}\n")
+    sync_n, pub_n, _ = SLOTS._make_git_sync_and_publish(up_n)
+    Path(door_mode).write_text(json.dumps({"doc": {
+        "schema": 1, "at": NOW, "enabled": True, "paused": None, "quiet_days": 7, "total": 1,
+        "files": [mod_cs],
+    }}), encoding="utf-8")
+    marked_n = []
+
+    def noted_session(prompt_txt, model_name, cwd, sdir, timeout=None):
+        Path(cwd, mod_cs).write_text("class Pump { int stray; }\n", encoding="utf-8")
+        return {"rc": 0, "answer": "VERDICT: NOTED: C# fix needs Windows winbuild.py on Archmagi\n", "changed_files": [mod_cs]}
+
+    out_n = GW.run_slots_pass(
+        repo=str(coord_n),
+        state_dir=str(st_n),
+        machine="WorkDesktop",
+        slots=1,
+        now_fn=lambda: NOW,
+        signin_check=lambda: (True, "ok"),
+        syncer=lambda: sync_n(coord_n),
+        slot_syncer=sync_n,
+        events_reader=lambda: [],
+        publisher=lambda m, p: pub_n(coord_n, m, p),
+        slot_publisher=pub_n,
+        session_runner=noted_session,
+        review_status_runner=lambda act, rel, why=None: marked_n.append((act, rel)) or (True, "ok"),
+        door_cmd=door_cmd,
+        report_room=False,
+    )
+    assert out_n["action"] == "slots_done" and not out_n["errors"], out_n
+    assert not marked_n, "NOTED file must not be marked clean: %r" % (marked_n,)
+    slot_n_repo = GW.ensure_slot_checkout(str(coord_n), str(st_n), "slot-1")
+    assert Path(slot_n_repo, mod_cs).read_text(encoding="utf-8") == "class Pump {}\n"
+    claims_n = GW.read_claims(os.path.join(coord_n, GW.CLAIMS_REL))
+    ends_n = [r for r in claims_n if r.get("event") == "end"]
+    assert ends_n and ends_n[-1]["outcome"] == "noted" and ends_n[-1].get("file_sha256"), ends_n
+
+
 def main():
     tests = (
         t_marked_ticket_selector_picks_only_eligible_gemini_offline_work,
@@ -1841,6 +2073,7 @@ def main():
         t_maturation_build_ticket_is_left_to_its_whole_job,
         t_a_marked_ticket_with_no_check_is_left_to_its_whole_job,
         t_worker_restarts_itself_when_its_code_changes_and_no_slot_job_is_in_flight,
+        t_quiet_scan_files_from_door_are_read_and_marked_clean_when_idle,
     )
     bad = 0
     for fn in tests:

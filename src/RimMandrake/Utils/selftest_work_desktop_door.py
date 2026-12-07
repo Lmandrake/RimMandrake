@@ -331,6 +331,71 @@ def t_leading_zero_message_number_no_octal_crash(tmp):
           (r.returncode, r.stdout.decode(), r.stderr.decode()))
 
 
+def t_quiet_files_lists_the_quiet_scans_candidates(tmp):
+    import time
+    import control as C
+    import control_settings as CS
+
+    root = tmp / "door_quiet"
+    log = tmp / "conductor_log_quiet.md"
+    db = tmp / "quiet_control.db"
+    C.init(str(db))
+    CS.seed_fixture_store(str(db), seed_owner_holds=False)
+    CS.set_values({"ticket_lane.code_review_pause.on": False, "ticket_lane.game_work_pause.on": False,
+                   "quiet_scan.enabled": True}, "selftest", p=str(db))
+
+    qrepo = tmp / "quiet_repo"
+    qrepo.mkdir()
+    def git(*a, **extra):
+        e = dict(os.environ, GIT_CONFIG_GLOBAL="/dev/null", **extra)
+        return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a],
+                              cwd=qrepo, env=e, check=True, capture_output=True, text=True).stdout
+    git("init", "-q", "-b", "main")
+    mod = qrepo / "src" / "RimMandrake" / "M"
+    (mod / "About").mkdir(parents=True)
+    (qrepo / "infrastructure" / "state" / "code_review" / "flags").mkdir(parents=True)
+    (mod / "About" / "About.xml").write_text("<ModMetaData/>\n", encoding="utf-8")
+    (mod / "old.cs").write_text("class Old {}\n", encoding="utf-8")
+    (mod / "new.cs").write_text("class New {}\n", encoding="utf-8")
+    now = time.time()
+    old_when = "%d +0000" % (now - 15 * 86400)
+    git("add", "-A")
+    git("commit", "-q", "-m", "old", GIT_AUTHOR_DATE=old_when, GIT_COMMITTER_DATE=old_when)
+    (mod / "new.cs").write_text("class New { int x; }\n", encoding="utf-8")
+    new_when = "%d +0000" % (now - 1 * 86400)
+    git("add", "-A")
+    git("commit", "-q", "-m", "new", GIT_AUTHOR_DATE=new_when, GIT_COMMITTER_DATE=new_when)
+    git("update-ref", "refs/remotes/origin/main", "HEAD")
+
+    env = base_env(root, log, db)
+    env["RM_QUIET_SCAN_REPO"] = str(qrepo)
+    env["RM_QUIET_SCAN_DIR"] = str(tmp / "quiet_state")
+    env["CODE_REVIEW_STATUS_ROOT"] = str(qrepo)
+    env["RM_PAUSE_FILE"] = str(tmp / "no_pause.json")
+
+    r = run_door(["quiet-files", "1"], env)
+    doc = json.loads(r.stdout.decode("utf-8")) if r.returncode == 0 else None
+    check(r.returncode == 0 and isinstance(doc, dict) and doc.get("schema") == 1 and doc.get("enabled") is True
+          and doc.get("paused") is None and doc.get("files") == ["src/RimMandrake/M/old.cs"] and doc.get("total") == 2,
+          "quiet-files returns quiet mod C# first and honors limit", (r.returncode, r.stdout, r.stderr))
+
+    CS.set_values({"quiet_scan.enabled": False}, "selftest", p=str(db))
+    r = run_door(["quiet-files"], env)
+    doc_off = json.loads(r.stdout.decode("utf-8")) if r.returncode == 0 else None
+    check(r.returncode == 0 and isinstance(doc_off, dict) and doc_off.get("enabled") is False
+          and doc_off.get("files") == [] and doc_off.get("total") == 0,
+          "quiet-files returns empty list when disabled", (r.returncode, r.stdout, r.stderr))
+
+    r = run_door(["quiet-files", "notanumber"], env)
+    check(r.returncode == 64, "quiet-files rejects invalid limit with exit 64", r.returncode)
+
+    CS.set_values({"quiet_scan.enabled": True}, "selftest", p=str(db))
+    bad_env = dict(env, RM_QUIET_SCAN_REPO=str(tmp / "missing_repo"))
+    r = run_door(["quiet-files"], bad_env)
+    check(r.returncode == 2 and b"COULD NOT LOOK" in r.stderr,
+          "quiet-files exits 2 on unreadable repo", (r.returncode, r.stderr))
+
+
 def main():
     tmp = Path(tempfile.mkdtemp(prefix="selftest_work_desktop_door_"))
     try:
@@ -343,6 +408,7 @@ def main():
         t_follow_never_repeats_a_concurrent_message(tmp)
         t_hear_reads_a_leading_zero_name(tmp)
         t_gemini_holds_lists_the_lanes_archmagi_jobs(tmp)
+        t_quiet_files_lists_the_quiet_scans_candidates(tmp)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print("%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))

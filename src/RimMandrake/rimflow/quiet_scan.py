@@ -9,13 +9,14 @@ selftest selftest_quiet_scan.py; acceptance acceptance/quiet_scan_running_accept
                                         --hand (the Conductor's, or a proof): one file now, beside a live mod step
     python3 src/RimMandrake/rimflow/quiet_scan.py status                 the last reading and the counts
     python3 src/RimMandrake/rimflow/quiet_scan.py candidates [-n N]      the next files, in order
+    python3 src/RimMandrake/rimflow/quiet_scan.py door-files [--limit N]  JSON file list for the Work Desktop door
     python3 src/RimMandrake/rimflow/quiet_scan.py clear --why "..."      lift a stop
   the scan run's own two:
     python3 src/RimMandrake/rimflow/quiet_scan.py next                   prints `READ <path>`, `YIELD <why>` or `DONE <why>`
     python3 src/RimMandrake/rimflow/quiet_scan.py end <path> --outcome clean|flagged|noted [--reason "..."]
 
-One decision per tick: disabled | off | pipeline_paused | stopped | live (a scan run is live) | blind (could not look) |
-yields (a mod step is live or about to start) | system_wait | account_hold | pool_full | none_left | launch.
+One decision per tick: disabled | off | pipeline_paused | review_paused | stopped | live (a scan run is live) | blind (could not look) |
+yields (a mod step is live or about to start) | system_wait | none_left | work_desktop (Work Desktop Gemini reads via door) | account_hold | pool_full | launch.
 The tick runs on rm-quiet-scan.timer from the dispatch clone. State: <RM_DISPATCHER_STATE>/quiet_scan (RM_QUIET_SCAN_DIR
 overrides): state.json, reading.json, ticks.jsonl, picks.jsonl, answers.jsonl, ends.jsonl.
 """
@@ -347,10 +348,60 @@ def pause_facts(files):
     return out
 
 
+def work_desktop_room(root, now):
+    """-> why the Work Desktop Gemini worker can read quiet files now, or None when it is not ready or agy is at its line."""
+    try:
+        import gemini_lane as GL
+        room = GL.desktop_room(root, now)
+        if room.get("why"):
+            return None
+        adv = GL.advice(now)
+        if adv.get("state") == "LINE":
+            return None
+        return "Work Desktop Gemini worker has room (%s)" % (adv.get("why") or "ready")
+    except Exception:  # noqa: BLE001 - unreadable room falls through to local gate
+        return None
+
+
+def door_files_doc(root=REPO, cfg=None, now=None, limit=50):
+    """-> {"schema": 1, "at", "enabled", "paused", "quiet_days", "total", "files"} for work_desktop_door.sh quiet-files.
+    Raises Blind when settings, git, holds, flags, records or pauses cannot be read."""
+    now = time.time() if now is None else float(now)
+    try:
+        cfg = load_cfg() if cfg is None else cfg
+    except Exception as e:  # noqa: BLE001
+        raise Blind("quiet_scan settings: %s: %s" % (type(e).__name__, e))
+    qdays = cfg["quiet_days"]
+    if not cfg.get("enabled"):
+        return {"schema": 1, "at": now, "enabled": False, "paused": "quiet_scan.enabled is false",
+                "quiet_days": qdays, "total": 0, "files": []}
+    try:
+        import control as C
+        import pipeline_pause as PP
+        off = C.blocked({"family": FAMILY, "item": RUN_ITEM, "mod": None})
+        if off:
+            return {"schema": 1, "at": now, "enabled": True, "paused": off, "quiet_days": qdays, "total": 0, "files": []}
+        paused = PP.blocks(None, now)
+        if paused:
+            return {"schema": 1, "at": now, "enabled": True, "paused": paused, "quiet_days": qdays, "total": 0, "files": []}
+    except Exception as e:  # noqa: BLE001
+        raise Blind("control or pause store: %s: %s" % (type(e).__name__, e))
+    files = gather_files(root, qdays, now)
+    pz = pause_facts(files)
+    if pz["blind"]:
+        raise Blind(pz["blind"])
+    if pz["review"]:
+        return {"schema": 1, "at": now, "enabled": True, "paused": pz["review"], "quiet_days": qdays, "total": 0, "files": []}
+    files["game_paused"] = pz["game_paused"]
+    left = candidates(files)
+    return {"schema": 1, "at": now, "enabled": True, "paused": None, "quiet_days": qdays,
+            "total": len(left), "files": left[:limit] if limit is not None else left}
+
+
 def gather(cfg, st, now, root=REPO):
     """-> the facts of one decision. What could not be looked at is `blind`, named."""
     f = {"files": None, "busy": None, "off": None, "paused": None, "review": None, "pool": None, "runs": {},
-         "blind": None}
+         "work_desktop": None, "blind": None}
     blind = []
     try:
         import control as C
@@ -388,13 +439,23 @@ def gather(cfg, st, now, root=REPO):
         f["files"]["game_paused"] = pz["game_paused"]
     if pz["blind"]:
         blind.append(pz["blind"])
+    f["work_desktop"] = work_desktop_room(root, now)
     f["blind"] = "; ".join(blind) or None
     return f
 
 
 def account_gate():
     import list_dispatch as LD
-    return LD.account_gate()
+    go, why = LD.account_gate()
+    if not go:
+        return False, why
+    try:
+        import control_settings as CS
+        if CS.setting("ticket_lane.claude_for_mod_builds_only"):
+            return False, "Claude is kept for mod builds (ticket_lane.claude_for_mod_builds_only); waiting for Work Desktop Gemini"
+    except Exception:  # noqa: BLE001
+        pass
+    return go, why
 
 
 # ---- the decision ---------------------------------------------------------------------------------------------------
@@ -431,6 +492,9 @@ def decide(cfg, st, facts, now, account=(True, ""), hand=None):
     left = candidates(facts["files"])
     if not left:
         return row("none_left", "no quiet file is owed a read", left=0)
+    if facts.get("work_desktop") and not hand:
+        return row("work_desktop", "Work Desktop Gemini worker reads %d quiet file(s) through the door (%s)" % (
+            len(left), facts["work_desktop"]), left=len(left), next=left[0])
     if not account[0]:
         return row("account_hold", account[1], left=len(left))
     if facts["pool"]:
@@ -590,9 +654,10 @@ def brief_text():
 
 
 def launch_argv(cfg, brief):
-    return [sys.executable, os.path.join(HERE, "detached_helper.py"), "launch", "--by-program", "quiet_scan", "--seat", cfg["seat"], "--item", RUN_ITEM,
-            "--brief-file", brief, "--model", "sonnet", "--budget-usd", "%g" % cfg["sonnet_cap_usd"],
-            "--next-act-owner", FAMILY]
+    """-> the detached launch argv when the account plan picks a local run. Names no model."""
+    return [sys.executable, os.path.join(HERE, "detached_helper.py"), "launch", "--by-program", "quiet_scan",
+            "--seat", cfg["seat"], "--item", RUN_ITEM, "--brief-file", brief,
+            "--budget-usd", "%g" % cfg["sonnet_cap_usd"], "--next-act-owner", FAMILY]
 
 
 def launch(cfg):
@@ -655,6 +720,9 @@ def main(argv=None):
     sub.add_parser("status")
     a = sub.add_parser("candidates")
     a.add_argument("-n", type=int, default=10)
+    a = sub.add_parser("door-files")
+    a.add_argument("--limit", type=int, default=50)
+    a.add_argument("--repo", default=REPO)
     a = sub.add_parser("clear")
     a.add_argument("--why", required=True)
     a = sub.add_parser("next")
@@ -691,6 +759,14 @@ def main(argv=None):
             return 3
         print("%d quiet files are owed a read" % len(left))
         print("\n".join(left[:args.n]))
+        return 0
+    if args.cmd == "door-files":
+        try:
+            doc = door_files_doc(root=args.repo, cfg=cfg, now=now, limit=args.limit)
+        except Blind as e:
+            print("COULD NOT LOOK: %s" % e, file=sys.stderr)
+            return 2
+        print(json.dumps(doc, sort_keys=True))
         return 0
     if args.cmd == "clear":
         with open(os.path.join(sdir(), "tick.lock"), "w") as lock:
