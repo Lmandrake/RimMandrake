@@ -298,6 +298,13 @@ def log_event(rec):
 def conductor_line(text, t):
     try:
         _append(conductor_log_path(), "\n%s — PAGER: %s\n" % (iso(t), text))
+        rimflow_dir = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rimflow"))
+        if rimflow_dir not in sys.path:
+            sys.path.insert(0, rimflow_dir)
+        import handoff_record as HR
+        HR.shadow_write({"writer": "pager", "ticket": "none", "about": "run:pager",
+                         "kind": "page sent", "outcome": "info", "reason": "-",
+                         "evidence": "pager", "text": "PAGER: " + text}, now=t)
         return None
     except OSError as e:
         return "conductor log not written: %s" % e

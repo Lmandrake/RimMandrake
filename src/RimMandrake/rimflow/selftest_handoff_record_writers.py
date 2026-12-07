@@ -240,6 +240,65 @@ def t_lander_left_open_and_publish_watchdog_shadow_and_match_census():
     assert got_pw["old"] == 2 and len(recs_pw) == 2, (got_pw, len(recs_pw))
 
 
+def t_small_table1_writers_shadow_and_match_census():
+    import importlib.util
+    import subprocess
+    import account_end as AE
+    import ops_watch as OW
+    import overmeasure as OM
+    import pager as PG
+    import red_dispatch as RD
+    rt_path = os.path.join(REPO, "design", "specs", "2026-11-28-pipeline-repairs-told", "repairs_told.py")
+    spec = importlib.util.spec_from_file_location("repairs_told_test", rt_path)
+    RT = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(RT)
+
+    d, log_p, j_p = _env_ctx("small_writers")
+    door_dir = os.path.join(d, "door")
+
+    def go():
+        ow_log = []
+        OW.tell_conductor(log_p, "- %s ops_watch ALARM OPS_FAKE_ALARM: disk high\n" % HR.iso(T0),
+                          "disk:pool", TS, ow_log)
+        OW.tell_conductor(log_p, "- %s ops_watch WORSE OPS_FAKE_ALARM: 90 -> 95\n" % HR.iso(T0),
+                          "disk:pool", TS, ow_log)
+        AE.conductor_line("ruling: account A needs your ruling on reset order", TS)
+        PG.conductor_line("SENT critical:disk (ops): disk full", T0)
+        OM.conductor_need("ModA ran 3 extra checks", TS, path=log_p)
+        RD.conductor_need("RIMMANDRAKE_FAKE_RED: fix attempt ended, item still ready", TS, path=log_p)
+        RT.raise_line("tell him in one line: pipeline repairs complete")
+        door = os.path.join(REPO, "src", "RimMandrake", "Utils", "work_desktop_door.sh")
+        for msg in ("DONE: order 1 complete", "Hourly status check", "URGENT: disk low", "plain note"):
+            r = subprocess.run(["bash", door, "say"], input=msg + "\n", text=True, capture_output=True,
+                               timeout=30)  # budget: danger=hung work_desktop_door.sh in test; evidence=local bash + python3 call; longest=2s (measured run)
+            assert r.returncode == 0, (r.returncode, r.stdout, r.stderr)
+
+    _with_env({"RM_CONDUCTOR_LOG": log_p, "RM_PAGER_CONDUCTOR_LOG": log_p, "RM_HANDOFF_JOURNAL": j_p,
+               "RM_DISPATCHER_STATE": d, "RM_WORK_DESKTOP_DOOR_DIR": door_dir}, go)
+    for w_name, want_n in (("ops_watch", 2), ("account_plan", 1), ("pager", 1), ("overmeasure", 1),
+                           ("red_dispatch", 1), ("repairs_told", 1), ("work_desktop_door", 4)):
+        got, recs = _check_census(log_p, j_p, w_name)
+        assert got["old"] == want_n and len(recs) == want_n, (w_name, got, len(recs))
+
+
+def t_zero_router_gaps_across_all_measure_rules():
+    M = _get_measure()
+    T = HR.load_routes()
+    gaps = []
+    for comp, orig, kind, oc, rc, _ in M.RULES:
+        w = HR.writer_of({"component": comp, "origin": orig, "kind": kind})
+        if not w or rc not in ("Conductor", "owner") or oc == "act":
+            continue
+        outcome = HR.OUTCOME_OF[oc]
+        reason = HR.reason_of({"kind": kind, "outcome": oc, "first": ""})
+        rec = {"writer": w, "ticket": "none", "ticket_state": "none", "about": "run:" + w,
+               "kind": kind, "outcome": outcome, "reason": reason, "try": 1}
+        _, _, row = HR.route(rec, T)
+        if row == "gap":
+            gaps.append((w, kind, outcome, reason))
+    assert not gaps, "measure.py rules still hitting router gap: %r" % gaps
+
+
 def main():
     for fn in (
             t_work_bundle_other_lines_shadow_and_match_census,
@@ -248,6 +307,8 @@ def main():
             t_dispatcher_and_seat_restart_shadow_and_match_census,
             t_maturation_dispatch_rescue_and_build_provider_shadow_and_match_census,
             t_lander_left_open_and_publish_watchdog_shadow_and_match_census,
+            t_small_table1_writers_shadow_and_match_census,
+            t_zero_router_gaps_across_all_measure_rules,
     ):
         run(fn)
     shutil.rmtree(TMP, ignore_errors=True)

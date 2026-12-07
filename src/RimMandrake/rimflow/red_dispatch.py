@@ -678,6 +678,12 @@ def conductor_need(text, now, path=None):
     conductor_log_guard.refuse_if_test(path)
     with open(path, "a", encoding="utf-8") as f:
         f.write("\n%s — NEEDS CONDUCTOR (red_dispatch): %s\n" % (DH.iso(now), text))
+    import handoff_record as HR
+    m_item = re.search(r"\b((?:[A-Z][A-Z0-9]*_){2,}[A-Z0-9]+)\b", text)
+    HR.shadow_write({"writer": "red_dispatch", "ticket": m_item.group(1) if m_item else "none",
+                     "about": "run:red_dispatch", "kind": "fix attempt ended, red item still ready",
+                     "outcome": "failed", "reason": "fix-unknown", "evidence": "red_dispatch",
+                     "text": "NEEDS CONDUCTOR (red_dispatch): " + text}, now=now)
     return path
 
 

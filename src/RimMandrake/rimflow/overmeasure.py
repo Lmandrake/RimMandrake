@@ -755,6 +755,10 @@ def conductor_need(text, now, path=None):
     conductor_log_guard.refuse_if_test(path)
     with open(path, "a", encoding="utf-8") as f:
         f.write("\n%s — NEEDS CONDUCTOR (overmeasure): %s\n" % (DH.iso(now), text))
+    import handoff_record as HR
+    HR.shadow_write({"writer": "overmeasure", "ticket": "none", "about": "run:overmeasure",
+                     "kind": "checks ran that no change touched", "outcome": "alarm", "reason": "-",
+                     "evidence": "overmeasure", "text": "NEEDS CONDUCTOR (overmeasure): " + text}, now=now)
 
 
 # ---- the tick ---------------------------------------------------------------------------------------------------------

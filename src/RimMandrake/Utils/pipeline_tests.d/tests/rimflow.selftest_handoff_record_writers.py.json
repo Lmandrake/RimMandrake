@@ -1,0 +1,29 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_handoff_record_writers.py",
+  "seconds": 30,
+  "inputs": [
+    "src/RimMandrake/rimflow/handoff_record.py",
+    "src/RimMandrake/rimflow/handoff_routes.json",
+    "src/RimMandrake/rimflow/work_bundle.py",
+    "src/RimMandrake/rimflow/work_bundle_monitor.py",
+    "src/RimMandrake/rimflow/list_dispatch.py",
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "src/RimMandrake/rimflow/dispatcher.py",
+    "src/RimMandrake/rimflow/maturation_dispatch.py",
+    "src/RimMandrake/rimflow/maturation_rescue.py",
+    "src/RimMandrake/rimflow/maturation_autonomy.py",
+    "src/RimMandrake/rimflow/run_peek.py",
+    "src/RimMandrake/rimflow/hunt_open.py",
+    "src/RimMandrake/rimflow/outside_review_lander.py",
+    "src/RimMandrake/rimflow/left_open_continue.py",
+    "src/RimMandrake/rimflow/publish_watchdog.py",
+    "src/RimMandrake/rimflow/overmeasure.py",
+    "src/RimMandrake/rimflow/red_dispatch.py",
+    "src/RimMandrake/Utils/ops_watch.py",
+    "src/RimMandrake/Utils/account_end.py",
+    "src/RimMandrake/Utils/pager.py",
+    "src/RimMandrake/Utils/work_desktop_door.sh",
+    "design/specs/2026-11-28-pipeline-repairs-told/repairs_told.py"
+  ],
+  "_why": "design.md §7 and §9 (RIMMANDRAKE_MOVE_WRITERS_TO_HANDOFF_FORM_SINGLY): every shadow writer matches measure.py + census() with zero router table gaps"
+}

@@ -289,6 +289,11 @@ class Orders:
 def conductor_line(text, now):
     import detached_helper as DH
     DH.conductor_line(text, now, head="ACCOUNT END")
+    if "needs your ruling" in text:
+        import handoff_record as HR
+        HR.shadow_write({"writer": "account_plan", "ticket": "none", "about": "run:account_plan",
+                         "kind": "account needs his ruling", "outcome": "info", "reason": "-",
+                         "evidence": "account_plan", "text": "ACCOUNT END: " + text}, now=now)
 
 
 def ledger_events(texts):
