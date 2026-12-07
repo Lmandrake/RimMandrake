@@ -94,7 +94,8 @@ def t_pilot_brief_names_fable_and_holds_before_surprise():
 def t_agent_file_holds_the_same_steps():
     a = _builder()
     assert a.index("## What the owner wants from every builder") < a.index(TR.SURPRISE), "the holds section leads the role"
-    assert TR.POSITIVE_STEPS in a.replace("\n", " ") or TR.POSITIVE_STEPS in a, "the positive steps, verbatim"
+    steps = TR.POSITIVE_STEPS.split(": ", 1)[1]
+    assert steps in a.replace("\n", " ") or steps in a, "the positive steps, verbatim"
     for want in ("Hunt parameter regimes and regions, not examples.", "You may not end with open cases.",
                  "The game is the instrument.", "game_instance.py status"):
         assert want in a, "roles/builder.md lacks %r" % want

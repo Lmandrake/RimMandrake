@@ -34,10 +34,11 @@ DESIGN = ("Name: RIMMANDRAKE_BREAK_CRATE_UNDER_HEAVY_SITTER_WITH_CREAK\n"
           "breaks when the pawn sits, with a creak and a letter that names the pawn.\n")
 # The rule sections of the pilot brief, D:\ClaudeWork\rimmandrake\conductor\briefs\ladder_weight_limit_20261128.md
 # (read 2026-11-28): each needs its section in a lane brief. The key is a word that the lane's heading must hold.
-PILOT_SECTIONS = {"The owner's words": "owner's words", "The design (the Conductor's, for you to build)": "design",
-                  "The job": "job", "Acceptance test": "acceptance test",
-                  "Another run works FlowWorks at this time": "another run",
-                  "Rules that bind this job": "rules that bind", "How the run ends": "how the run ends"}
+PILOT_SECTIONS = {"The owner's words": ("owner's words", "user's words"),
+                  "The design (the Conductor's, for you to build)": ("design",),
+                  "The job": ("job",), "Acceptance test": ("acceptance test",),
+                  "Another run works FlowWorks at this time": ("another run",),
+                  "Rules that bind this job": ("rules that bind",), "How the run ends": ("how the run ends",)}
 
 
 def check(ok, msg):
@@ -537,8 +538,8 @@ def t_the_brief_holds_every_rule_section_of_the_pilot():
     res, ref, r, _ = opened(root)
     text = open(res["brief"], encoding="utf-8").read() if res else ""
     heads = [h.lower() for h in re.findall(r"^## (.+)$", text, re.M)]
-    for pilot, key in PILOT_SECTIONS.items():
-        check(any(key in h for h in heads), "the lane brief has the pilot section %r (heads %s)" % (pilot, heads))
+    for pilot, keys in PILOT_SECTIONS.items():
+        check(any(k in h for k in keys for h in heads), "the lane brief has the pilot section %r (heads %s)" % (pilot, heads))
     check(any("not small" in h for h in heads), "the lane brief has the section on an idea that is not small")
 
 

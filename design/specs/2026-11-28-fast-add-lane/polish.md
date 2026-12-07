@@ -20,3 +20,5 @@ the line and removes it. First written by the blind review RIMMANDRAKE_FILE_NEW_
   station with a red or stale offline row reads "at your walk" on the Maturation page.
 - `design/specs/2026-11-28-fast-add-lane/boundary.md`: the command synopsis does not show the `open --why "<the
   Conductor's reason>"` form, which the code accepts and its docstring documents.
+- `src/RimMandrake/rimflow/roles/fast_add.md`: line 14 heading `## the user's words, {SAID_AT}` has a lowercase `the`,
+  and line 4 cites `CLAUDE.md` `§The Conductor speaks with the owner's authority` (now `user's`).
