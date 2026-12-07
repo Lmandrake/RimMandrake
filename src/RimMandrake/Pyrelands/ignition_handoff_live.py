@@ -14,6 +14,13 @@ SMOKE_WEATHER = "RM_FE_Weather_Smoke"
 ASHFALL_WEATHER = "RM_FE_Weather_AshFall"
 IGN_SMOKE_HEDIFF = "RM_SmokeInhalation"
 RETIRED_SMOKE_HEDIFF = "RM_FE_SmokeChoke"
+# Off-centre pad on the 250x250 site map (colonists stand near 125,125; validation.py:96).
+# HARNESS_REPAIR_CAUSE_04403525 (J20261207T100741Z-90bd6a.a1): staging the smoke shelter at
+# (mw//2, mh//2) via jawa/make_empty_room ran GenDebug.ClearArea over the colony centre and
+# vanished colonist Human75828 without a corpse.
+PAD_SMOKE_HANDOFF = (160, 160)
+PAD_STEP = 5
+AVOID_REACH = 2
 
 
 def _parse_kv(text):
@@ -23,6 +30,84 @@ def _parse_kv(text):
             k, v = part.split("=", 1)
             out[k.strip()] = v.strip()
     return out
+
+
+def smoke_shelter_geometry(anchor):
+    """Pure. Staging cells for one_ash_one_smoke_harm around `anchor` (x, z): a 7x7 steel shelter
+    with 23 walls + 1 non-corner door and an outdoor subject cell inside the cleared rect."""
+    x, z = anchor
+    room = (x - 3, z - 3, 7, 7)
+    door = (x + 3, z)
+    walls = [
+        (cx, cz)
+        for cx in range(x - 3, x + 4)
+        for cz in range(z - 3, z + 4)
+        if (cx in (x - 3, x + 3) or cz in (z - 3, z + 3)) and (cx, cz) != door
+    ]
+    return {
+        "clear": (x - 4, z - 4, 21, 9),
+        "room": room,
+        "walls": walls,
+        "door": door,
+        "outdoor": (x + 12, z),
+        "sheltered": (x, z),
+    }
+
+
+def _fits_rect(rect, size):
+    x, z, w, h = rect
+    return x >= 0 and z >= 0 and x + w <= size[0] and z + h <= size[1]
+
+
+def _rect_blocked(rect, avoid, reach=AVOID_REACH):
+    x, z, w, h = rect
+    for cx, cz in avoid or ():
+        if cx is None or cz is None:
+            continue
+        if cx + reach >= x and cx - reach < x + w and cz + reach >= z and cz - reach < z + h:
+            return True
+    return False
+
+
+def pick_smoke_pad(size, avoid, first=PAD_SMOKE_HANDOFF, step=PAD_STEP):
+    """Pure. Pick an anchor whose clear rect fits `size` and clears every cell in `avoid` (living
+    pawns and undestroyable map things). Tries `first` first, then the nearest grid point."""
+    mw, mh = size
+    candidates = [tuple(first)] + sorted(
+        ((ax, az) for ax in range(0, mw, step) for az in range(0, mh, step)),
+        key=lambda a: ((a[0] - first[0]) ** 2 + (a[1] - first[1]) ** 2, a),
+    )
+    seen = set()
+    for anchor in candidates:
+        if anchor in seen:
+            continue
+        seen.add(anchor)
+        geo = smoke_shelter_geometry(anchor)
+        if _fits_rect(geo["clear"], size) and not _rect_blocked(geo["clear"], avoid):
+            return anchor
+    return None
+
+
+def _smoke_avoid_cells(t, V):
+    """Living pawns and undestroyable map things that the smoke shelter pad must stay clear of."""
+    avoid = []
+    pawns_r = t.bridge_call("jawa/list_pawns", limit=500)
+    if (not isinstance(pawns_r, dict) or pawns_r.get("success") is False
+            or not isinstance(pawns_r.get("pawns"), list) or bool(pawns_r.get("truncated"))):
+        V._unmeasured(t, "SITE: list_pawns unreadable while choosing smoke pad: %r" % (str(pawns_r)[:200],))
+    for p in pawns_r["pawns"]:
+        if not p.get("dead") and p.get("x") is not None and p.get("z") is not None:
+            avoid.append((p["x"], p["z"]))
+    for defname in getattr(V, "RUIN_NOT_A_RUIN", ()):
+        r = t.bridge_call("jawa/list_things", defName=defname, limit=500)
+        if (not isinstance(r, dict) or r.get("success") is False or not isinstance(r.get("things"), list)
+                or ("countMatched" in r and len(r["things"]) != r["countMatched"])
+                or bool(r.get("truncated"))):
+            V._unmeasured(t, "SITE: list_things(%s) unreadable while choosing smoke pad: %r" % (defname, str(r)[:200]))
+        for th in r["things"]:
+            if th.get("x") is not None and th.get("z") is not None:
+                avoid.append((th["x"], th["z"]))
+    return avoid
 
 
 def upwind_dot(cell_x, cell_z, center_x, center_z, bearing_deg):
@@ -144,19 +229,32 @@ def register(suite, V):
                 V._unmeasured(t, "Ignition's %s HediffDef not loaded (is Ignition active?)" % IGN_SMOKE_HEDIFF)
 
             # Draft both subjects in place so they stay exposed or sheltered throughout the reading.
+            # Stage on an off-centre pad clear of living pawns and undestroyable things, and build the
+            # shelter with build_batch + set_roof_batch instead of make_empty_room (GenDebug.ClearArea
+            # vanishes pawns without leaving a corpse; HARNESS_REPAIR_CAUSE_04403525).
             V._isolate(t)
             V._extinguish(t)
             mw, mh = V._map_size(t)
-            x, z = mw // 2, mh // 2
-            V._open_ground(t, (x - 4, z - 4, 21, 9))
-            room = V._ok(t.bridge_call("jawa/make_empty_room", rect=V._rs((x - 3, z - 3, 7, 7)),
-                                stuffDef="Steel", doorDef="Door", roofDef="RoofConstructed"), "smoke shelter")
-            if room.get("cellsWalled") != 24 or room.get("cellsFloored") != 49:
-                V._unmeasured(t, "the smoke shelter was not fully built: %r" % room)
+            anchor = pick_smoke_pad((mw, mh), _smoke_avoid_cells(t, V))
+            if anchor is None:
+                V._unmeasured(t, "SITE: no clear smoke-shelter pad on %r away from pawns and undestroyable things" % ((mw, mh),))
+            V._pad(t, anchor)
+            geo = smoke_shelter_geometry(anchor)
+            V._open_ground(t, geo["clear"])
+            ops = ";".join(["Wall:%d,%d" % c for c in geo["walls"]] + ["Door:%d,%d" % geo["door"]])
+            built = t.bridge_call("jawa/build_batch", ops=ops, stuff="Steel", faction="player")
+            if not isinstance(built, dict) or built.get("success") is False or built.get("survived") != len(geo["walls"]) + 1:
+                V._unmeasured(t, "the smoke shelter walls/door were not fully built: %r" % (built,))
+            roof = t.bridge_call("jawa/set_roof_batch", ops="RoofConstructed:%s" % V._rs(geo["room"]))
+            if (not isinstance(roof, dict) or roof.get("success") is False
+                    or roof.get("cellsFailedVerify") != 0 or roof.get("cellsOutOfBounds") != 0):
+                V._unmeasured(t, "the smoke shelter roof was not fully built: %r" % (roof,))
             subjects = []
             try:
-                for cell in ((x + 12, z), (x, z)):
+                for cell in (geo["outdoor"], geo["sheltered"]):
                     pawn = V._spawn_colonist(t, *cell)
+                    if not pawn:
+                        V._unmeasured(t, "could not spawn smoke subject at %r" % (cell,))
                     subjects.append((pawn, cell))
                     V._ok(t.bridge_call("jawa/set_draft", pawnId=pawn, drafted=True), "draft smoke subject")
 
@@ -180,4 +278,9 @@ def register(suite, V):
                     V._fail("expected only Ignition smoke harm outdoors and clean lungs in the closed room")
             finally:
                 for pawn, _ in subjects:
-                    V._session_call(t, "jawa/set_draft", pawnId=pawn, drafted=False)
+                    if not pawn:
+                        continue
+                    try:
+                        V._session_call(t, "jawa/set_draft", pawnId=pawn, drafted=False)
+                    except Exception as ex:  # noqa: BLE001 - keep undrafting remaining subjects and preserve verdict
+                        V._note(t, "smoke subject undraft failed (%s)" % pawn, str(ex))
