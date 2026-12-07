@@ -14029,3 +14029,4 @@
 {"seat":"RUNNER","event":"live","id":"OPS_TIMER_REPAIR_PRXC_XKGA","result":"broken","detail":"Ops alarm TIMER_FAILED: timers.failed_units = 1 failed user units (MEASURED), line > 0","ts":"2026-12-07T05:11:28Z","tsn":1796620288110187957}
 {"seat":"RUNNER","event":"raise","id":"OPS_TIMER_REPAIR_PRXC_XKGA","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-07T05:11:38Z","tsn":1796620298623437026}
 {"seat":"RUNNER","event":"live","id":"OPS_TIMER_REPAIR_PRXC_XKGA","result":"kept","detail":"sweep: running again","ts":"2026-12-07T05:18:26Z","tsn":1796620706813062293}
+{"seat":"RUNNER","event":"note","id":"RIMMANDRAKE_FIX_TIP_CHECK_RED_9D562AAD","text":"ops_watch: cleared at 2026-12-07T05:19:16+00:00: src/RimMandrake/Utils/selftest_guiding_prose.py read green on the tip check at origin/main 42eacbea374d","ts":"2026-12-07T05:19:20Z","tsn":1796620760307151971}
