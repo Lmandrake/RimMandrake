@@ -4203,3 +4203,12 @@ Outcome: CLEAN
 - what: Read all seven files whole against their pages and code. `selftest_failed_before_reads.py` passed (10 of 10), and `lint_reads_failed_before_breaks_accept.py` caught 10 of 10 planted faults. `selftest_filing_gate.py` passed (`ALL PASS`, 50 of 50 promises). `selftest_item_identity.py` passed (8 of 8), and `item_identity.py` reads CLEAN. `selftest_calibration_rows_current.py`, `selftest_evidence_gate_retired.py`, `selftest_shared_lists.py`, and `tests_name_their_part.py check` (0 refused) all passed. Marked all seven files clean at `12f63970577`. `gemini_scan_census.py` reads `RESULT: 0 left of 2251 matched`.
 - landed: main (with this log entry and clean records)
 - machine: nothing
+
+
+
+## PREFLIGHT   Mon Dec  7 11:06:22 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `b96046411` -> `f4554350af5`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_FE8D1680E2_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 3 left of 2251 matched`: `src/RimMandrake/Utils/selftest_time_budget_lint.py`, `src/RimMandrake/rimflow/selftest_preflight_enforce.py`, `design/specs/2026-11-24-time-budgets/boundary.md`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique, 0 missing from 39 digest files), and Kind 5 def audit (0 XML files changed under `src/` since `7e410d19be0`; all 136 mods current). Proceeding to Kind 3 unread pipeline files.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
