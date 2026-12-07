@@ -1,4 +1,4 @@
-# RimMandrake: a RimWorld 1.6 mod project (a Jawa scavenger clan on a desert world)
+# RimMandrake: a RimWorld 1.7 mod project (a Jawa scavenger clan on a desert world)
 - In any document of this project, a term marked ᴸ is a precision term defined in LEXICON.md (and the fleet tier it inherits).
 - Put only rules and pointers in this file. Put each rule's full text, the user's words and the evidence in the file that the rule points at.
 - Write each entry in Simplified Technical English. Full text: `design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds rule lines and pointers only.
@@ -53,7 +53,7 @@ These rules apply in every session, whatever the work.
 - A cold load on the full mod list is slow. A quicktest map takes about 90 s. So never restart the game only to look at the result. The figures: `design/RimMandrake/CLAUDE.history.md` and the `rimworld-load-round` skill.
 - `ModsConfig.xml` is the live mod list for the next load. Its path is `C:\Users\Mandrake\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Config\ModsConfig.xml`. To count active mods, parse it (`ET.parse(p).find("activeMods")`). Do not `grep` it. Do not use a mod count from a doc.
 - Do not restore the user's mod list. Leave ModsConfig on the tier that serves your work. There is no "restore before release" step.
-- Nobody plays the game during development, and no game or save belongs to the user. Protect only these: the canonical world saves (`infrastructure/state/CANONICAL_SAVE.md`); a save that waits for the user's review (§Options he must LOOK at ship as a savegame); and the user's look at staged work on ArchBig or ArchSmall, which the user's OWNER hold and `./pipe off game:<name>` guard. Every other save is disposable.
+- Nobody plays the game during development, and no game or save belongs to the user. Protect only these: the canonical world saves (`infrastructure/state/CANONICAL_SAVE.md`); a save that waits for the user's review (§Options the user must LOOK at ship as a savegame); and the user's look at staged work on ArchBig or ArchSmall, which the user's OWNER hold and `./pipe off game:<name>` guard. Every other save is disposable.
 - A test may remove things on any save that is not canonical.
 - Never put the game in fullscreen or in focus. The user controls the clock in a sitting.
 - Do not write a rule, a guard or a question that protects the user's play, games or saves. If you find one, delete it. Full text: `design/RimMandrake/standing_rulings.md` §Nobody plays during development.
@@ -120,7 +120,7 @@ These rules apply in every session, whatever the work.
 - Any seat may add a concept, with no ticket and no ask. Write all that is known. Never shorten a concept.
 - Do not treat a concept as owed work. Nothing starts from `design/pre_design_concepts/`. No sweep, filter or judge ages a concept. Only the user drops a concept.
 - Put a capability for a mod that exists on that mod's next-version list, not in `design/pre_design_concepts/`.
-- When the user picks a concept, the concept leaves `design/pre_design_concepts/`. Write in its file where it went.
+- When the user picks a concept, the concept leaves the store. Write in its file where it went (a `Went to` line); the file stays in `design/pre_design_concepts/` as the record.
 - Once a week, the Conductor offers the user one card of due concepts (`pre_design_concepts.py due`).
 - Full text: `design/RimMandrake/standing_rulings.md` §Mods keep their own state. Plan: `design/specs/2026-11-22-coordination-every-agent-must-use/plan.md`.
 
@@ -147,7 +147,7 @@ These rules apply in every session, whatever the work.
 - The Conductor window may do every other act that once needed the user. The Conductor window has its own seat key and no `RM_ROLE_UNIT`. No helper, seat, role or tick may do these acts.
 - Log each Conductor act with `--per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS --why "<act and reason>"`.
 - Every delegated call and every Conductor act goes into the user's daily digest.
-- Four Conductor acts also name `lost:` and `undo:` in the `--why`: a cut of the user's OWNER bridge hold; a change to the account order or the leave line of the shared account; a deletion or overwrite of work that is not ours; a looser or removed bar.
+- Four Conductor acts also name `lost:` and `undo:` in the `--why`: a cut of the user's OWNER bridge hold inside 45 minutes; a change to the account order or the leave line of the shared account; a deletion or overwrite of work that is not ours; a looser or removed bar.
 - The Conductor reviews every card for the user first. When a card is outside the five acts and has no evidence against the obvious answer, the Conductor acts now and alerts the user after.
 - The Conductor passes a mod past a stage gate when the evidence says pass: `maturation.py advance <Mod> --to <stage> --conductor-decision "<the decision and its evidence>"`, from the Conductor window. Do not ask the user for that pass. Full text: `design/RimMandrake/standing_rulings.md` §The Conductor advances past gates on evidence.
 - A question goes to the user only with evidence that the user's insight, knowledge or ability is necessary for the answer. A wish to share the responsibility is not that evidence.
@@ -222,7 +222,7 @@ These rules apply in every session, whatever the work.
 
 ### Spend in weighted tokens; never hold the game for the user's look while the user is away
 
-- The one price table is `MODEL_PRICES` in `src/RimMandrake/rimflow/role_launch.py`.
+- The one price table is Lodestar's `sync/models.json`, read as `MODEL_PRICES` in `src/RimMandrake/rimflow/role_launch.py`.
 - Do not hold live tests for the user's look while the user is away from the desktop. Keep the staged look as a save. Stage it again when the user is back. Give the game back to the tick.
 - Full text: `design/RimMandrake/standing_rulings.md` §Spend in weighted tokens.
 
@@ -306,7 +306,7 @@ Transient/              output to LOOK AT, then bin    UNTRACKED (pins only)
 
 - Before you save option savegames, back up the Saves folder.
 - Save options for the user's review as savegames: one map, with a grid key. Full text: `design/RimMandrake/standing_rulings.md` §Options he must LOOK at ship as a savegame.
-- Keep the saves until the user says delete, or until nothing reads them. Then archive them, delete them and report in the digest (`design/RimMandrake/delegation_policy.md` §2).
+- Keep the saves until the user says delete, or until nothing reads them. Then archive them, delete them and report in the digest (`design/RimMandrake/delegation_policy.md` §5).
 
 ### Tools
 
@@ -317,7 +317,8 @@ python3 src/RimMandrake/Utils/winbuild.py <Mod|csproj>           C# build, stage
 python3 src/RimMandrake/Utils/gpt_consult.py "q" -f <file>...  ask GPT via the one Codex door (Dispatch); files inlined
 ./pipe show|why|log|off|on|stop|void|grant ...     command the pipeline in one line (control.py; standing_rulings.md §One control store and pipe)
 python3 src/RimMandrake/Utils/scene.py help         write a live test on the scene library (ten names; `help <name>`)
-python3 src/RimMandrake/Utils/refresh.py            rebuild the offline def dump
+python3 src/RimMandrake/Utils/refresh.py            what went stale since the mod list changed (changes nothing);
+                                                    --offline rebuilds what needs no game load
 ~/dev/MandrakeWorkflows/skills/measuring-large-artifacts/bin/measure count <DefType>   one line; never a bare number;
                                                     `measure` is not on PATH
 python3 skills/rimworld-modding/scripts/validate_patch.py <path> --defs ...
@@ -370,7 +371,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 
 ### Biome mods on holdᴸ; Pyrelandsᴸ is the only biome mod that advances
 
-- The held list is `src/RimMandrake/rimflow/mod_owner_hold.json`. The pipeline launches, chains and alarms nothing on a held mod.
+- The held list is in the control store: `python3 src/RimMandrake/rimflow/mod_owner_hold.py show` or `./pipe show` lists it. The pipeline launches, chains and alarms nothing on a held mod.
 - Only the user or the Conductor window may lift a hold. `pipe on` does not lift a hold.
 - The user's lift is `mod_owner_hold.py lift <Mod> --said "…"`.
 - The Conductor's lift, from the Conductor window, is `mod_owner_hold.py lift <Mod> --per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_LIFT_HOLD_NOT_HIM_ALONE --why "…"`.
@@ -379,7 +380,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 
 ### No faction work starts until the user says so; the Deep Desert Tribes mod is held
 
-- Start faction work only on the user's word. No date starts it. Full text: `design/RimMandrake/standing_rulings.md` §Mod Design Versions, "No faction work starts until his word".
+- Start faction work only on the user's word. No date starts it. Full text: `design/RimMandrake/standing_rulings.md` §Mod Design Versions, "No faction work starts until the user's word".
 - Do not run a design pass on the Deep Desert Tribes mod (`PyrelandsMechanics`).
 - Park each open faction-work ticket with `rimflow block <ID> --kind owner`. Name the user's word in the reason.
 - Count work as faction work if it builds or changes what a faction is or does: its defs, settlements, raids, trade, goodwill rules, rites, visitors and place in the campaign. Three kinds of work are not faction work: the deletion of a dead faction def, or of a placeholder def left for a removed faction; a fix of a failure in a mod that advances today; a design text.
@@ -658,7 +659,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 - The Designer marks such a version with an `Early look:` line in the concept's `plan.md`.
 - The first in-game visit of a marked version makes one keeper save with a grid key.
 - The Maturation page then shows "early look ready" under "Ready for his review".
-- The pipeline never waits for the look. No stage or exit reads the look. The findings from a look move no stage.
+- A ready save, a skip and a look with no words hold nothing: the pipeline does not wait for them, and no exit reads the look.
 - The Conductor offers the look when the user is at the desk. When the user has no time, record the skip.
 - The user's words from a look go to the mod's next builder as findings, one for each fault.
 - A fault that the user names starts its fix the same day, beside a live pass.
@@ -810,7 +811,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 - Code with no page reads NO PAGE, not DIRTY, and gets its page when someone next changes it, or when it is on a mod's next-step path. Do not write pages for untouched code.
 - Before you write new pipeline code, write its page. Pipeline machinery is any file that `pipeline_files` matches in `src/RimMandrake/Utils/pipeline_tests.d/`.
 - The `pipeline_files` list and `boundary_pages.d/` hold one file per row. Add a row with `python3 src/RimMandrake/Utils/shared_lists.py add-test|add-file|add-page`.
-- Before a run that adds pipeline machinery ends, it files its blind Opus review. After `./publish` prints PUBLISHED <sha>, run `python3 src/RimMandrake/rimflow/new_machinery_review.py file <sha>...` with your published commits in order.
+- New pipeline machinery gets the same blind read as a fix: include the new files in the paths of `python3 src/RimMandrake/rimflow/fresh_reader.py read --fix <sha> <path>...`.
 - Codex and GPT may review pipeline code. Each such review uses `src/RimMandrake/rimflow/roles/code_review.md`, or a prompt that carries the same significance rule, stop level and polish route. A finding that is not significant is one line on `polish.md`, under the polish rule. Such a finding is never a ticket.
 - When a run reads a Codex review, the run judges each Problem by the significance rule itself. Codex calls rare inputs Problems.
 - The Gemini worker on the Work Desktopᴸ reads each pipeline file that it has not read at its current bytes. A fix or a build of a pipeline item comes before this read. Count: `python3 src/RimMandrake/rimflow/gemini_scan_census.py`. Full text: `design/RimMandrake/standing_rulings.md` §A boundary page before pipeline code, its item "Gemini reads every pipeline file that it has not read".
