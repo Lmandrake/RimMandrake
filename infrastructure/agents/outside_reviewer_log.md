@@ -4212,3 +4212,12 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `b96046411` -> `f4554350af5`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_FE8D1680E2_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 3 left of 2251 matched`: `src/RimMandrake/Utils/selftest_time_budget_lint.py`, `src/RimMandrake/rimflow/selftest_preflight_enforce.py`, `design/specs/2026-11-24-time-budgets/boundary.md`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique, 0 missing from 39 digest files), and Kind 5 def audit (0 XML files changed under `src/` since `7e410d19be0`; all 136 mods current). Proceeding to Kind 3 unread pipeline files.
 - landed: main (with this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+## SCAN_UNREAD_PIPELINE time-budgets, preflight-enforce, calibration rows (5 files)   Mon Dec  7 11:14:30 PST 2026
+- files: src/RimMandrake/Utils/selftest_time_budget_lint.py, design/specs/2026-11-24-time-budgets/boundary.md, src/RimMandrake/rimflow/selftest_preflight_enforce.py, infrastructure/state/judge_calibration/art_judge_brief.json, infrastructure/state/judge_calibration/code_review.json
+- result: CLEAN
+- what: Read all five files whole against their pages and code. `selftest_time_budget_lint.py` passed (`RESULT: PASS`, 16 of 16 promises covered). `selftest_preflight_enforce.py` passed (`PASS 14/14`, 3 of 3 promises covered, temp dirs isolated). Both calibration rows match their current brief hashes and are not stale. `art_judge_brief.json` reads CALIBRATED (17 of 17 planted cases). `code_review.json` records UNTESTED (`exit: 4`, no verdict). `selftest_judge_authority.py` and `selftest_calibration_rows_current.py` passed. Marked all five files clean at `61398349ded`. `gemini_scan_census.py` reads `RESULT: 0 left of 2251 matched`.
+- landed: main (with this log entry and clean records)
+- machine: nothing
