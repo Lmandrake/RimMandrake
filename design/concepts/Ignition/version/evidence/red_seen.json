@@ -117,30 +117,30 @@
   "test_blob": "5e8c81725aa5536d7e919a2b2c5b0fbf214649a5"
  },
  "T_SOOT_ON_PAWNS_OFFLINE": {
-  "at": "2026-12-06T21:57:57Z",
+  "at": "2026-12-07T06:00:05Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only soot",
   "file": "src/RimMandrake/Ignition/Source/SelfTest/SootTests.cs",
   "last": "IGNITION_KERNELS (soot): FAIL (11/12 passed, 1 failed)",
-  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_SootKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_SootKernel.cs\n@@ -225,6 +225,6 @@ namespace RimMandrake.Ignition\n         }\n \n         /// <summary>Standing in water, or out in rain under no roof, washes the soot off.</summary>\n-        public static bool Washes(bool inWater, double rainRate, bool roofed) => inWater || (!roofed && rainRate > WashingRain);\n+        public static bool Washes(bool inWater, double rainRate, bool roofed) => !roofed && rainRate > WashingRain;\n     }\n }\n",
+  "patch": "--- a/src/RimMandrake/Ignition/Defs/HediffDefs/RM_Ignition_Soot.xml\n+++ b/src/RimMandrake/Ignition/Defs/HediffDefs/RM_Ignition_Soot.xml\n@@ -18,7 +18,7 @@\n     <scenarioCanAdd>false</scenarioCanAdd>\n     <comps>\n       <li Class=\"HediffCompProperties_Disappears\">\n-        <disappearsAfterTicks>60000~90000</disappearsAfterTicks>\n+        <disappearsAfterTicks>6000000~9000000</disappearsAfterTicks>\n         <showRemainingTime>true</showRemainingTime>\n       </li>\n       <li Class=\"RimMandrake.Ignition.RM_HediffCompProperties_IgnitionSootWashes\" />\n",
   "patch_files": [
-   "src/RimMandrake/Ignition/Source/Kernel/RM_SootKernel.cs"
+   "src/RimMandrake/Ignition/Defs/HediffDefs/RM_Ignition_Soot.xml"
   ],
-  "patch_sha": "82b0e61c42a468c0",
+  "patch_sha": "469b1baad2a13a19",
   "rc": 1,
-  "test_blob": "391aff4a1e7c6c23c479355ae41e1d0258347c24"
+  "test_blob": "10e0d668a22584fe764a0f1a3e8dad44b3f36c57"
  },
  "T_SOOT_ON_THINGS_OFFLINE": {
-  "at": "2026-12-06T21:57:52Z",
+  "at": "2026-12-07T06:00:11Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only soot",
   "file": "src/RimMandrake/Ignition/Source/SelfTest/SootTests.cs",
-  "last": "IGNITION_KERNELS (soot): FAIL (8/12 passed, 4 failed)",
-  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_SootKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_SootKernel.cs\n@@ -166,7 +166,7 @@ namespace RimMandrake.Ignition\n                 Record r = kv.Value;\n                 if (l.Exists && l.Current == r.Applied) continue;\n                 if (l.Exists && l.Current == null)\n-                    back.Add(new SootRestore { Key = kv.Key, Floor = r.Floor, Paint = r.Prev });\n+                    back.Add(new SootRestore { Key = kv.Key, Floor = r.Floor, Paint = null });\n                 drop.Add(kv.Key);\n             }\n             foreach (string k in drop) records.Remove(k);\n",
+  "last": "IGNITION_KERNELS (soot): FAIL (11/12 passed, 1 failed)",
+  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_SootKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_SootKernel.cs\n@@ -74,7 +74,7 @@\n \n         /// <summary>A cell takes floor soot when it is a built floor, not a road and not water. Natural ground takes the\n         /// blast's ground soot (ash) instead.</summary>\n-        public static bool FloorTakesSoot(bool isFloor, bool isRoad, bool isWater) => isFloor && !isRoad && !isWater;\n+        public static bool FloorTakesSoot(bool isFloor, bool isRoad, bool isWater) => false;\n \n         /// <summary>The soot strength of each cell whose things can be sooted: every reached cell at its own strength, and\n         /// every air-blocking cell (a wall, a shut door) next to a reached cell at the strongest strength beside it: the\n",
   "patch_files": [
    "src/RimMandrake/Ignition/Source/Kernel/RM_SootKernel.cs"
   ],
-  "patch_sha": "dd5a4bc654034d44",
+  "patch_sha": "26d39cb3f2a62e30",
   "rc": 1,
-  "test_blob": "391aff4a1e7c6c23c479355ae41e1d0258347c24"
+  "test_blob": "10e0d668a22584fe764a0f1a3e8dad44b3f36c57"
  },
  "black/smoke_retreat_never_ends_on_unsafe_black": {
   "at": "2026-12-04T12:21:39Z",

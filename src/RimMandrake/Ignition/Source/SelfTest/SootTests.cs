@@ -17,6 +17,8 @@ namespace RimMandrake.Ignition.SelfTest
     internal static class SootTests
     {
         private const int W = 30, H = 30;
+        /// <summary>"The soot wears off in time": the test's own bound on how long pawn soot may last, two game days.</summary>
+        private const int LongestPawnSootTicks = 2 * 60000;
         private const string Prev = "Paint_Blue", Smudged = RM_SootKernel.SmudgedColor, Charred = RM_SootKernel.CharredColor;
 
         /// <summary>The folder of the shipped Defs (Program's --defs), for the zero-harm read of the soot HediffDef.</summary>
@@ -220,6 +222,18 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertEqual("false", def.SelectSingleNode("isBad")?.InnerText, "it is not a bad condition");
                 TestRunner.AssertEqual("false", def.SelectSingleNode("makesSickThought")?.InnerText, "it makes no sick thought");
                 TestRunner.AssertTrue(def.SelectSingleNode("comps/li[@Class='HediffCompProperties_Disappears']") != null, "it wears off by itself");
+                // Game/Soot.cs only ever raises the comp's span to RM_PawnSootKernel.Span, so the shipped range is the longest the
+                // soot stays (judge look LOOK-Ignition-blind_round-1: 6000000~9000000 passed; selftest_soot_pawn_span_pinned.py)
+                string span = def.SelectSingleNode("comps/li[@Class='HediffCompProperties_Disappears']/disappearsAfterTicks")?.InnerText?.Trim() ?? "";
+                string[] ends = span.Split('~');
+                TestRunner.AssertTrue(ends.Length >= 1 && ends.Length <= 2 && int.TryParse(ends[0].Trim(), out int spanMin)
+                    && int.TryParse(ends[ends.Length - 1].Trim(), out int spanMax) && spanMin > 0 && spanMin <= spanMax,
+                    $"the soot's disappearsAfterTicks is a positive tick range ({span})");
+                int.TryParse(ends[ends.Length - 1].Trim(), out int longest);
+                TestRunner.AssertTrue(longest <= LongestPawnSootTicks,
+                    $"the shipped soot wears off within two game days (disappearsAfterTicks up to {longest}, limit {LongestPawnSootTicks})");
+                TestRunner.AssertTrue(longest <= RM_PawnSootKernel.MaxSpanTicks,
+                    $"the shipped soot lasts no longer than the kernel's longest span (disappearsAfterTicks up to {longest}, kernel {RM_PawnSootKernel.MaxSpanTicks})");
                 foreach (XmlNode comp in def.SelectNodes("comps/li"))
                 {
                     string cls = comp.Attributes?["Class"]?.Value ?? "";
