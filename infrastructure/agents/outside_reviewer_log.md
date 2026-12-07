@@ -4185,3 +4185,12 @@ Outcome: CLEAN
 - what: Read updated `selftest_filing_gate.py` whole against `design/specs/2026-11-24-filing-gate/boundary.md`. Verified `_codex_filing_door_refuses_with_a_calibrated_judge` isolates its ledger, state, calibration, and rollout under temp directories. Confirmed it drives real `cli.main` and checks the Codex prompt, exit 6 refusal, empty ledger, and recorded refusal. `boundary_check.py` covers 50 of 50 promises and `selftest_filing_gate.py` passed (`ALL PASS`). Marked clean at `fa01bb0762e`. `gemini_scan_census.py` reads `RESULT: 0 left of 2255 matched`.
 - landed: main (with this log entry and clean record)
 - machine: nothing
+
+
+
+## PREFLIGHT   Mon Dec  7 10:50:49 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `00944fb0f` -> `c0b9265e7ee`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_FE8D1680E2_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 7 left of 2251 matched`: `src/RimMandrake/rimflow/acceptance/lint_reads_failed_before_breaks_accept.py`, `src/RimMandrake/rimflow/selftest_failed_before_reads.py`, `src/RimMandrake/rimflow/selftest_filing_gate.py`, `design/specs/2026-11-19-failed-before-reads/boundary.md`, `design/specs/2026-11-22-item-identity/boundary.md`, `src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_calibration_rows_current.py.json`, `src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_evidence_gate_retired.py.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique, 0 missing from 39 digest files), and Kind 5 def audit (0 XML files changed under `src/` since `7e410d19be0`; all 136 mods current). Proceeding to Kind 3 unread pipeline files.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
