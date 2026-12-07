@@ -129,6 +129,20 @@ def _gss_gravship(tid, spec):
             "steps": ["python.exe -u %snorthstar/gravship_scene.py %s --out {wout}" % (GSS, mode)]}
 
 
+def _gss_aerial(tid, spec):
+    flag = AERIAL_FLAGS.get(str(spec.get("entry") or ""))
+    if not flag:
+        return None
+    return {"key": "gss_aerial:" + flag, "read": "aerial", "tier": spec.get("tier") or "gimmesomeslack", "build": "release",
+            "site": "game", "steps": ["python.exe -u %svalidation_aerial.py %s --out {wout}" % (GSS, flag)]}
+
+
+# the 0.4.0 scenes of validation_aerial.py: entry -> its own flag (validation_aerial.py main)
+AERIAL_FLAGS = {"FW_fallen_wire_curves_on_open_ground": "--fallen-curve", "WJ1_link_unlink_retract_jobs": "--wire-jobs",
+                "EL1_live_wire_in_water_and_sea": "--electrified-liquid", "SF1_shock_floor_live_and_dead": "--shock-floor",
+                "ZB1_zap_bodies_and_messages": "--zap-bodies", "IW1_wires_lean_with_ignition_wind": "--ignition-wind"}
+
+
 def _ek_scenes(tid, spec):
     m = re.search(r"knockback_runner\.py (--scenes [\w,]+(?: --ticks \d+)?(?: --real-seconds [\d.]+)?)", _cmd(spec))
     if not m:
@@ -165,6 +179,7 @@ ROUTES = (
     (r"GimmeSomeSlack/validation\.py --scene", _gss_scene),
     (r"GimmeSomeSlack/northstar/gravship_scene\.py", _gss_gravship),
     (r"GimmeSomeSlack/(northstar/proof_all|validation)\.py", _gss_proof),
+    (r"GimmeSomeSlack/validation_aerial\.py", _gss_aerial),
     (r"ExplosiveKnockback/knockback_runner\.py", _ek_scenes),
     (r"ExplosiveKnockback/proof/stage_walk_colony\.py", _ek_walk),
     (r"Pyrelands/(gate_live_proof|firefoam_aim_live_proof)\.py", _exit012),
@@ -399,7 +414,23 @@ def read_rowfile(tids, specs, text, rcs, out):
     return got
 
 
-READERS = {"rowfile": read_rowfile, "concept": read_concept, "status": read_status, "gss_proof": read_gss_proof, "ek_scenes": read_ek_scenes,
+def read_aerial(tids, specs, text, rcs, out):
+    """A validation_aerial.py scene's result file: every row is the scene's own, so its verdict is all its rows. No rows or
+    an abort (the probe died, the scene was not built) leaves it UNMEASURED; a failed row stays FAIL."""
+    d = _load(out)
+    rows = [r for r in (d or {}).get("rows") or [] if isinstance(r, dict)] if isinstance(d, dict) else []
+    v = _verdict_of(r.get("status") for r in rows)
+    if v == "PASS" and d.get("aborted"):
+        v = "UNMEASURED"
+    bad = "; ".join("%s %s: %s" % (r.get("id"), r.get("status"), json.dumps(r.get("detail"), default=str)[-200:]) for r in rows
+                    if r.get("status") != "PASS")
+    det = bad or ("%d rows PASS" % len(rows) if rows else "no row (exits %s): %s" % (rcs, _tail(text)))
+    if isinstance(d, dict) and d.get("aborted"):
+        det = "aborted: %s | %s" % (d["aborted"], det)
+    return {t: (v, det[:900], None) for t in tids}
+
+
+READERS = {"rowfile": read_rowfile, "aerial": read_aerial, "concept": read_concept, "status": read_status, "gss_proof": read_gss_proof, "ek_scenes": read_ek_scenes,
            "ek_walk": read_ek_walk, "exit012": read_exit012}
 
 

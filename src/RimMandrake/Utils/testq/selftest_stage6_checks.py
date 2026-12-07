@@ -274,6 +274,22 @@ def t_one_run_serves_all_its_checks():
                                     "P_SC_under_liquid_pit": gss("P_SC_under_liquid_pit", "SC_under_liquid_pit")}, root=ROOT)
     check(p["sc_gravship"][0] == SC.NO_LOOK and p["P_SC_under_liquid_pit"][1]["check"]["tier"] == "gimmesomeslack_flowworks",
           "no-entry-point-is-could-not-look: a scene of rows from two runs is not sent; a pit row goes to the FlowWorks tier (%s)" % p)
+    aer = {"stage": "6", "kind": "live_minimal", "file": "src/RimMandrake/GimmeSomeSlack/validation_aerial.py",
+           "entry": "WJ1_link_unlink_retract_jobs", "tier": "gimmesomeslack",
+           "command": "python3 src/RimMandrake/GimmeSomeSlack/validation_aerial.py (game up on the gimmesomeslack tier, bridge held)"}
+    p = SC.place("GimmeSomeSlack", {"sc_wire_jobs_live": aer, "sc_x": dict(aer, entry="XX_no_mode")}, root=ROOT)
+    r, _ = SC.route("GimmeSomeSlack", "sc_wire_jobs_live", aer, ROOT)
+    check(p["sc_wire_jobs_live"][0] == SC.TAKEABLE and p["sc_x"][0] == SC.NO_LOOK and r and "--wire-jobs" in r["steps"][0],
+          "one-run-serves-all-its-checks: a 0.4.0 aerial scene goes by its own flag; an entry with no flag is not sent (%s)" % p)
+    aj = os.path.join(TMP, "a.json")
+
+    def aerial(rows, aborted=None):
+        json.dump({"mode": "wire_jobs", "aborted": aborted, "rows": [{"id": i, "status": s} for i, s in rows]}, open(aj, "w"))
+        return SC.READERS[r["read"]](["sc_wire_jobs_live"], {"sc_wire_jobs_live": aer}, "", [0], aj)["sc_wire_jobs_live"][0]
+    check([aerial([("WJ1_a", "PASS"), ("WJ1_b", "PASS")]), aerial([("WJ1_a", "PASS"), ("WJ1_b", "FAIL")]),
+           aerial([("WJ1_a", "PASS"), ("WJ1_b", "UNMEASURED")]), aerial([]), aerial([("WJ1_a", "PASS")], "aerial probe dead")] == [
+               "PASS", "FAIL", "UNMEASURED", "UNMEASURED", "UNMEASURED"],
+          "the-verdict-is-the-checks-own-row: an aerial scene's verdict is all its rows; none or an abort is UNMEASURED")
     check(sum("proof_all" in x for x in lines) == 1, "one-run-serves-all-its-checks: the proof ran once")
     check({k: v["verdict"] for k, v in rows.items()} == {"P_A": "PASS", "P_B": "FAIL", "P_GONE": "UNMEASURED", "sc_walls": "PASS"},
           "one-run-serves-all-its-checks: each check its own row %s" % {k: v["verdict"] for k, v in rows.items()})
