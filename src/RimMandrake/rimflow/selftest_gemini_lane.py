@@ -824,26 +824,30 @@ def t_claude_for_mod_builds_is_on_by_default_and_off_restores_todays_routes():
 
 
 def t_run_finds_agy_outside_the_path():
-    """A unit's PATH may lack ~/.local/bin: run() names the installed binary by its full path (failure of
-    2026-12-06: two hand sends ended "[Errno 2] No such file or directory: 'agy'")."""
-    home = tempfile.mkdtemp(dir=_TMP)
-    exe = Path(home, ".local", "bin", "agy")
-    exe.parent.mkdir(parents=True)
-    exe.write_text("#!/bin/sh\n", encoding="utf-8")
-    exe.chmod(0o755)
-    job = tempfile.mkdtemp(dir=_TMP)
-    seen = []
+    """Model discovery and worker launch both work when the unit's PATH lacks ~/.local/bin."""
     from unittest.mock import patch
 
-    def fake(argv, **kwargs):
-        seen.append(argv)
-        return CompletedProcess(argv, 0, stdout="ok", stderr="")
+    import test_process
 
-    with patch.dict(os.environ, {"HOME": home, "PATH": "/nonexistent"}), \
-            patch.object(GL, "usable_model", return_value=True):
-        res = GL.run(job, "p", GL.DEFAULT_MODEL, job, None, runner=fake)
-    assert res["state"] == "whole_returned", res
-    assert seen and seen[0][0] == str(exe), seen
+    with TemporaryDirectory(dir=_TMP) as work:
+        exe = Path(work, ".local", "bin", "agy")
+        exe.parent.mkdir(parents=True)
+        exe.write_text(
+            "#!/bin/sh\n"
+            "case \"$1\" in\n"
+            f"    models) printf '%s\\n' '{GL.DEFAULT_MODEL}' ;;\n"
+            "    --print) printf '%s\\n' 'worker returned' ;;\n"
+            "    *) exit 2 ;;\n"
+            "esac\n",
+            encoding="utf-8",
+        )
+        exe.chmod(0o755)
+        with patch.dict(os.environ, {"HOME": work, "PATH": "/nonexistent", test_process.DOOR_MARK: ""}), \
+                patch.object(test_process, "under_test", return_value=False), \
+                patch.object(GL, "_LISTED_CACHE", None):
+            res = GL.run(work, "p", GL.DEFAULT_MODEL, work, None)
+        assert res["state"] == "whole_returned", res
+        assert Path(work, "answer.md").read_text(encoding="utf-8") == "worker returned\n"
 
 
 def _point(t):
