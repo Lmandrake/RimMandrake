@@ -1350,18 +1350,7 @@ wording:
 Ledger: AGENT_WRAPUP_ENFORCE_ASKING_NEVER_WORKED
 ## Every mod's test script matures at first touch
 
-- Option 2 of the card question "How far should the Designer go?" applies to the mods touched recently: Baroque Biomes,
-  GSS, FlowWorks and Solar. The items below carry it out. In each item, the Designer reads each proof script and names each scene's missing site preparation
-  and control case.
-- For every other mod, the deep Designer pass runs when the mod is first worked. The Designer reads the code and the
-  spec, expands the spec and the validation strategies, and clears up confusion.
-- The Conductor certifies the pass (`delegation_policy.md` §2).
-  The Conductor brings the user only a question that carries its evidence (§Evidence-for-Ask).
-- The Designer writes it all out for the Maturation Pipeline. That way we learn as we go.
-
-Items: `BAROQUE_SCRIPT_MEASURE_PREP_AND_CONTROLS`, `GSS_SCRIPT_MEASURE_SITE_PREP_AND_CONTROLS`,
-`FLOWWORKS_SCRIPT_MEASURE_PREP_AND_CONTROLS`, `SOLAR_SCRIPT_MEASURE_SITE_PREP_AND_CONTROLS`. Trigger:
-`FIRST_TOUCH_BUILD_DESIGNER_READS_FIRST`. Role wording: `src/RimMandrake/rimflow/roles/designer.md`.
+Full text: `src/RimMandrake/rimflow/roles/designer_grounding.md` §The first time an item names a mod.
 
 Ledger: GSS_SCRIPT_MEASURE_SITE_PREP_AND_CONTROLS, FIRST_TOUCH_BUILD_DESIGNER_READS_FIRST
 ## A passing bar is an experience, never a tuning number

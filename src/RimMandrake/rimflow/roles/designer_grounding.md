@@ -82,4 +82,12 @@ Close the pass item `done` only after the build items are filed. `python3 src/Ri
 `designer_stage.py init`. The user's words, the first four passes and the retired trigger: `design/RimMandrake/roles.history.md`
 §designer_grounding.md: The first time.
 
+The four mods touched recently (Baroque Biomes, GSS, FlowWorks and Solar) took the pass at once, as option 2 of the card
+question "How far should the Designer go?". Their items are `BAROQUE_SCRIPT_MEASURE_PREP_AND_CONTROLS`,
+`GSS_SCRIPT_MEASURE_SITE_PREP_AND_CONTROLS`, `FLOWWORKS_SCRIPT_MEASURE_PREP_AND_CONTROLS` and
+`SOLAR_SCRIPT_MEASURE_SITE_PREP_AND_CONTROLS`; the trigger is `FIRST_TOUCH_BUILD_DESIGNER_READS_FIRST`. In each item, the
+Designer reads each proof script and names each scene's missing site preparation and control case. The Conductor
+certifies the pass (`delegation_policy.md` §2), and brings the user only a question that carries its evidence
+(§Evidence-for-Ask).
+
 Authority: a Conductor instruction carries the user's authority (`--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`), never the user's quotation; the rules are in `designer.md`.
