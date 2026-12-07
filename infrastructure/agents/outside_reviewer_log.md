@@ -4254,3 +4254,12 @@ Outcome: CLEAN
 - what: Read `selftest_game_watcher.py` whole against `design/specs/2026-11-23-bridge-v2-watcher/boundary.md`, `game_watcher.py`, `game_instance.py`, `scene.py`, and the three watcher C# files. Found three Reason-2 test gaps: `save`/`longEvent` stalls, ordinary `loading` stop refusal, and blind `stop --broken` exit 2. Added all three checks in `1a76f9339886`. Verified each check fails on its planted fault and passes on real code (10 of 10). Marked `selftest_game_watcher.py` clean at `1a76f933988`. `gemini_scan_census.py` reads `RESULT: 3 left of 2254 matched` (`selftest_stray_cx_return.py` and two `.json` entries landed upstream).
 - landed: main 1a76f9339886 (test) + this log and clean record
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE stray-cx-return (3 files)   Mon Dec  7 12:03:35 PST 2026
+- files: src/RimMandrake/rimflow/selftest_stray_cx_return.py, src/RimMandrake/Utils/pipeline_tests.d/pipeline_files/rimflow.selftest_stray_cx_return.py.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_stray_cx_return.py.json
+- result: PROBLEM
+- what: Read all three files whole against `job_clone_return.py`, `detached_helper.py`, and `design/specs/2026-12-01-conductor-jobs/boundary.md`. Found a Reason-1 defect in `job_clone_return.return_strays()`: `rm-clone-return.service` runs `detached_helper.py return --all` without `Utils/` on `sys.path`. With no detached clones to return, `import scratch_clone` raised `ModuleNotFoundError` and returned zero stray `cx-*` clones. `selftest_stray_cx_return.py` hid this by adding `Utils/` to `sys.path` and never testing `stranded=None`. Removed that `Utils/` insertion, added a default-lookup regression test (red before fix), and added `Utils/` to `sys.path` in `return_strays()` (`ddc1127ddbee`). Verified `selftest_stray_cx_return.py` (7 of 7), `selftest_conductor_jobs.py` (5 of 5 promises), `selftest_shared_lists.py`, and `tests_name_their_part.py check` (0 refused) all pass. Flagged `job_clone_return.py` and marked the three unread files clean at `ddc1127ddbe`. `gemini_scan_census.py` reads `RESULT: 0 left of 2254 matched`.
+- landed: main ddc1127ddbee (fix and test) + this log, clean records, and flag
+- machine: nothing
