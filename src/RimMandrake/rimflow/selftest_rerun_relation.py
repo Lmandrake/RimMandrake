@@ -2065,14 +2065,16 @@ def t_csharp_parses_share_their_words():
     of call arities, so a word or an arity set is one object however many units name it (measured 2026-11-29 on Archmagi:
     after the drop of old commits, FlowWorks' parses at the commit now still held 261 MB, 121 MB of it the per-unit call
     sets and 51 MB the per-unit word sets; RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG)."""
-    a = RR.cs_units(_filler_cs(1))
+    a = RR.cs_units(_filler_cs(1) + HUB_CS)
     b = RR.cs_units(_filler_cs(2) + HUB_CS)
     wa = {w: w for u in a.values() for w in u.refs | set(u.calls)}
     wb = [w for u in b.values() for w in u.refs | set(u.calls) if w in wa]
     pool = {v: v for u in a.values() for v in u.calls.values() if isinstance(v, frozenset)}
     sb = [v for u in b.values() for v in u.calls.values()]
+    shared_arities = [v for v in sb if v in pool]
     ok("csharp-parses-share-their-words: a word two parses hold is one object, and so is an arity set",
-       wb and all(w is wa[w] for w in wb) and sb and all(isinstance(v, frozenset) and pool.get(v, v) is v for v in sb),
+       wb and all(w is wa[w] for w in wb) and all(isinstance(v, frozenset) for v in sb)
+       and shared_arities and all(pool[v] is v for v in shared_arities),
        {"words": len(wb), "shared words": sum(w is wa[w] for w in wb), "arity sets": len(sb)})
 
 

@@ -207,11 +207,22 @@ def test_folded_packet_and_size_guard(tmp):
           raised_build is not None and "size guard" in raised_build.lower(),
           raised_build)
 
-    # Through look() with patched PACKET_MAX_CHARS: zero model invocations (prompt guard catches it)
+    # Keep the packet small and make the cold prompt exceed the cap through its instructions.
     root_guard, sha_guard, _ = _make_repo(os.path.join(tmp, "look_guard"))
     calls = []
     raised_look = None
-    with patch.object(JB, "PACKET_MAX_CHARS", 1200, create=True), \
+    cap = 16_000
+    packet_sizes = []
+    real_bound = JB.bound_packet
+
+    def measure_packet(packet, **options):
+        bounded = real_bound(packet, **options)
+        packet_sizes.append(len(json.dumps(bounded, ensure_ascii=False)))
+        return bounded
+
+    with patch.object(JB, "PACKET_MAX_CHARS", cap), \
+         patch.object(JB, "JUDGE_INSTRUCTIONS", "x" * (cap + 1)), \
+         patch.object(JB, "bound_packet", side_effect=measure_packet), \
          patch.object(RCON, "status", return_value="CALIBRATED"), \
          patch.dict(os.environ, {"RM_CARDS_LOOK_STORE": os.path.join(tmp, "store-guard")}):
         try:
@@ -222,9 +233,11 @@ def test_folded_packet_and_size_guard(tmp):
         except Exception as exc:  # noqa: BLE001
             raised_look = None
             calls.append(("unexpected", type(exc).__name__, str(exc)))
-    check("look() enforces size guard before launching model",
-          raised_look is not None and not calls,
-          (raised_look, len(calls)))
+    check("look() rejects an oversized prompt with a packet that fits before launching model",
+          packet_sizes and max(packet_sizes) < cap
+          and raised_look is not None and raised_look.startswith("look prompt ")
+          and "size guard" in raised_look and not calls,
+          (packet_sizes, raised_look, len(calls)))
 
 
 def test_one_fix_step_for_refusing_judge(tmp):

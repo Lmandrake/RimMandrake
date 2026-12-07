@@ -58,7 +58,7 @@ def commit_file(root, rel, content, msg="update"):
 
 def seal_row(root, mod, rec):
     rec = dict(rec)
-    rec["sealed"] = True
+    rec.setdefault("sealed", True)
     rec.setdefault("void", False)
     rec["seal_sha256"] = JB._seal_digest(rec)
     p = os.path.join(root, "design", "concepts", mod, JB.SEALED_REL)
@@ -140,8 +140,14 @@ def t_blind_round_skips_untouched_earlier_pass():
             "scope": ["BAR_A"], "verdict": "PASS", "passed": [{"clause": "BAR_A"}],
             "refusals": [], "void": True,
         })
+        unsealed = seal_row(root, MOD, {
+            "look_id": "LOOK-UNSEALED", "mod": MOD, "version": "0.1.0", "kind": "blind_round", "commit": c1,
+            "scope": ["BAR_A"], "verdict": "PASS", "passed": [{"clause": "BAR_A"}],
+            "refusals": [], "sealed": False,
+        })
+        check("blind_round: a matching digest does not seal an unsealed PASS", not JB.valid_seal(unsealed), unsealed)
         _, owed_bad, _ = JB.look_inputs(root, MOD, "blind_round", c2)
-        check("blind_round: forged or voided PASS never skips", owed_bad == ["BAR_A", "BAR_B"], owed_bad)
+        check("blind_round: forged, voided or unsealed PASS never skips", owed_bad == ["BAR_A", "BAR_B"], owed_bad)
     finally:
         shutil.rmtree(root, ignore_errors=True)
 
