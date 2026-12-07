@@ -76,5 +76,11 @@ Owner, by card 2026-11-19: a rare failure that breaks a promise is listed below 
 - **pass-on-his-recorded-words-folds.** An open `hand_move` to passed, or off his_walk, whose move carries
   `confirmed.owner_said` (his `--owner-said` event, which `maturation.py` checks before it writes the move) folds by
   itself, naming his words, whoever recorded it. The same move with no owner_said stays an open hand act.
+- **conductor-reasoned-act-folds-by-itself.** An open `hand_move` (outside owner-gated transitions `his_walk ->`,
+  `-> passed`, and `at passed ->`), `hand_close`, or `ceiling_release` made by `CONDUCTOR`, `BENCH`, or `OWNER` folds
+  by itself once when it carries a substantive reason (at least 4 words, or a `direct line` / `delegated: conductor act`
+  prefix) or recorded authority (`owner_said`, `conductor_decision`, or ledger `perRuling`/`ownerSaid`/`byCard`).
+  Owner-gated moves without owner evidence, unreasoned acts, non-Conductor actors, and pipeline-gap acts (`hand_run`,
+  `tick_gap`, `clear`, `settings_edit`, `manual`, `coverage_release`) stay open.
 
 Later lists beside this page: `polish.md`, and `next_version.md` (none yet).
