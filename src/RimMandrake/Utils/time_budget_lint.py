@@ -64,6 +64,7 @@ NAME = re.compile(r"timeout|deadline|budget_s\b|max_seconds|max_wait|max_age|lea
 NOT_TIME = re.compile(r"usd|chars|bytes|_mb|_gb|count|tries|attempts|tokens|pct|lines", re.I)
 UNIT_LINE = re.compile(r"^(Timeout(?:Start|Stop)?Sec|RuntimeMaxSec|WatchdogSec)=(.+)$")
 MAX_SECONDS = re.compile(r"--max-seconds[ =](\d+)")
+PROPERTY = re.compile(r"^(RuntimeMaxSec|TimeoutStartSec|TimeoutStopSec|TimeoutSec|WatchdogSec)=(\d+(?:\.\d+)?)(s|sec|min|m|h)?$")
 SH_TIMEOUT = re.compile(r"\btimeout\s+(?:-\S+\s+)*(\d+)([smh]?)\s")
 SPAN = {"": 1, "s": 1, "sec": 1, "min": 60, "m": 60, "h": 3600}
 
@@ -107,7 +108,7 @@ def parse_tag(text):
     if m:       # a class names its danger and its longest real run once (time_budget.CLASSES)
         c = time_budget.CLASSES.get(m.group(1))
         st = re.search(r"\bstays=(.*)$", text)
-        return {"danger": c["danger"], "longest": float(c["longest_s"]), "state": "RECORD",
+        return {"danger": c["danger"], "longest": float(c["longest_s"]), "state": "RECORD", "cls": m.group(1),
                 "stays": st.group(1).strip() if st else ""} if c else None
     if not text or "danger=" not in text:
         return None
@@ -188,6 +189,15 @@ class _Py(ast.NodeVisitor):
             if isinstance(t, (ast.Name, ast.Attribute)):
                 self.add(node, t.id if isinstance(t, ast.Name) else t.attr, _num(node.value), "constant")
         self.generic_visit(node)
+
+    def visit_Constant(self, node):
+        """A whole string argument `RuntimeMaxSec=3600` of a systemd-run argument list is a time budget (2026-12-07: one such
+        string cut 3 working clone returns at 3,600 s and no lint asked it for a danger). Not read in a test."""
+        m = PROPERTY.match(node.value) if isinstance(node.value, str) and not is_test(self.rel) else None
+        if m:
+            self.out.append(Budget(self.rel, node.lineno, ".".join(self.stack) or "<module>", m.group(1),
+                                   float(m.group(2)) * SPAN.get(m.group(3) or "", 1), comment_tag(self.lines, node.lineno - 1),
+                                   "systemd-run property"))
 
     def visit_Call(self, node):
         fn = ast.unparse(node.func)
@@ -329,6 +339,12 @@ def judge(budgets, known):
             if t["state"] == "NO CLASS":
                 reds.append("%s has no class (longest=UNMEASURED): read its run from a record, or measure one run, or use a "
                             "time_budget.py name" % where)
+            cls = t.get("cls")
+            if cls and b.value > time_budget.CLASSES[cls]["s"] and not t["stays"]:
+                reds.append("%s is above the number of its class: class=%s is %g s, and its longest real run is %g s. A class "
+                            "names its number once. Use time_budget.%s_S, or give this limit a tag of its own "
+                            "(`# budget: danger=...; evidence=...; longest=<N>s (<record>)`) for the thing it really bounds"
+                            % (where, cls, time_budget.CLASSES[cls]["s"], t["longest"], cls.upper()))
             if t["longest"] is not None and b.value < time_budget.FACTOR * t["longest"] and not t["stays"]:
                 reds.append("%s is %.1f times its longest real run (%g s): raise it to %g s, or guard on progress "
                             "(progress_guard.py)" % (where, b.value / t["longest"] if t["longest"] else 0, t["longest"],

@@ -2588,6 +2588,21 @@ def t_an_ordered_fix_launch_passes_its_mod_off():
         os.environ.update(env_before)
 
 
+def t_a_return_unit_is_not_ended_by_the_clock_while_it_works():
+    """2026-12-07: 3 of 1251 return units in the journal (2026-11-26, 12-03, 12-06) were ended by RuntimeMaxSec=3600 while they
+    worked (51 min to 2 h 50 min of CPU); the longest uncut was 1174 s. The bound is DH.RETURN_MAX_S (10 times the 3,602 s
+    that the cut ones reached, at least), on both ways a return unit is started (return_argv, control's reap), and a launch
+    waits for a live return as long as the return may run."""
+    argv = DH.return_argv({"state": "/tmp/x", "seat": "BENCH", "unit": "rm-detached-bench-x-1", "out": "/tmp/x.out"})
+    got = [a for a in argv if a.startswith("RuntimeMaxSec=")]
+    check(got == ["RuntimeMaxSec=%d" % DH.RETURN_MAX_S], "return-unit-bound: return_argv carries RETURN_MAX_S (%s)" % got)
+    check(DH.RETURN_MAX_S >= 10 * 3602, "return-unit-bound: at least 10 times the longest return seen (%d s)" % DH.RETURN_MAX_S)
+    check(DH.RETURN_WAIT_S >= DH.RETURN_MAX_S, "return-unit-bound: a launch waits for a live return as long as it may run")
+    ctl = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "control.py"), encoding="utf-8").read()
+    check("RuntimeMaxSec=3600" not in ctl and "RuntimeMaxSec=%d\" % DH.RETURN_MAX_S" in ctl,
+          "return-unit-bound: control's reap unit takes the same bound")
+
+
 def main():
     t_holder_checkpoint_reads_its_earlier_dispatch_grant()
     if sys.argv[1:] == ["--cards-only"]:
@@ -2659,6 +2674,7 @@ def main():
     t_a_returned_clone_takes_its_lock_file_with_it()
     t_a_return_step_says_failed_only_for_a_failure()
     t_a_launch_never_holds_an_unlinked_lock_file()
+    t_a_return_unit_is_not_ended_by_the_clock_while_it_works()
     t_a_despite_load_launch_notes_the_item_in_the_ledger()
     print("%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
     return 1 if FAILS else 0

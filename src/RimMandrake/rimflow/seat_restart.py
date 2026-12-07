@@ -4436,7 +4436,10 @@ def _now_run(args):
         if args.dry:
             return 0
         try:
-            subprocess.run(["systemctl", "--user", "start", "rm-dispatcher.service"], timeout=60, capture_output=True)
+            # budget: danger=a hung tick holds the restart window; evidence=`start` of a oneshot waits for the whole tick, and 3
+            # budget: starts timed out at 60 s in the 14 days to 2026-12-07 (the tick ran on); longest=111.5s (rm-dispatcher.service
+            # budget: whole run, user journal, 14 days to 2026-11-24)
+            subprocess.run(["systemctl", "--user", "start", "rm-dispatcher.service"], timeout=1200, capture_output=True)
         except (OSError, subprocess.SubprocessError) as e:
             print("[now-run] tick failed: %s" % e, flush=True)
         # pending/claimed race the window's last records: tick at once; after the kill the relaunch takes its time

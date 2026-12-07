@@ -122,9 +122,14 @@ DEAD_STATES = ("inactive", "failed", "not-found")   # a unit in one of these run
 KILL_STATUSES = ("HUP", "INT", "KILL", "TERM", "129", "130", "137", "143")   # systemd's EXIT_STATUS of a signal stop
 # budget: danger=a launching run with no unit yet reads as dead; ends no work: the record reads as a dead launch
 LAUNCH_GRACE_S = 120   # a record "launching" this young may simply not have its unit yet
-# budget: danger=a return that never ends holds the launch; longest=289s (1151 return units, user journal, 14 days to
-# budget: 2026-11-24)
-RETURN_WAIT_S = 3000    # how long launch waits for the run before to give the clone back (a 3.6 GB bundle takes minutes)
+# budget: danger=a hung return holds its pool clone, and the unit's RuntimeMaxSec was the one bound on it; evidence=3 of 1251
+# budget: return units in the user journal (2026-11-26, 12-03, 12-06) were ended by the old RuntimeMaxSec=3600 while they
+# budget: worked (51 min to 2 h 50 min of CPU); longest=3602s (those three, cut: the true longest is above it; the longest
+# budget: uncut was 1174 s). 12 h is 12 times that; a return that works is never ended by the clock.
+RETURN_MAX_S = 12 * 3600
+# budget: danger=a return that never ends holds the launch; longest=3602s (see RETURN_MAX_S); a launch that waits for a live
+# budget: return waits for it as long as the return may run
+RETURN_WAIT_S = RETURN_MAX_S    # how long launch waits for the run before to give the clone back (a 3.6 GB bundle takes minutes)
 RETURN_POLL_S = 10
 # the longest Bash call of a run (BASH_MAX_TIMEOUT_MS in its unit): one long wait (Utils/waitalive.py, 55 min) in place of
 # many of 10 min, under the one-hour prompt cache. Tried in real units: design/specs/2026-11-23-long-waits/experiment.json.
@@ -979,7 +984,7 @@ def return_argv(rec):
             env += ["--setenv", "%s=%s" % (k, os.environ[k])]
     env += machine_setenv()     # the return publishes the run's work: the machine's tree-check settings apply
     return ["/usr/bin/systemd-run", "--user", "--quiet", "--collect", "--no-block", "--unit", rec["unit"] + "-return",
-            "-p", "RuntimeMaxSec=3600", "-p", "StandardOutput=file:" + rec["out"] + ".return", "-p", "StandardError=inherit",
+            "-p", "RuntimeMaxSec=%d" % RETURN_MAX_S, "-p", "StandardOutput=file:" + rec["out"] + ".return", "-p", "StandardError=inherit",
             *env, *stop_resolver(stop_candidates(rec, os.path.basename(me), run_clone_last=True),
                                  ["return", "--unit", rec["unit"]])]
 
@@ -1010,7 +1015,7 @@ def clone_busy(clone):
 
 
 # A process that ignores SIGTERM gets SIGKILL after this long. Danger: one that never exits would hold the return step
-# (and so the clone) for good; the return unit's own RuntimeMaxSec=3600 is the only other bound.
+# (and so the clone) for good; the return unit's own RuntimeMaxSec (RETURN_MAX_S) is the only other bound.
 # budget: danger=a process that never exits holds the return, and so the clone; its reach leaves no record; no record of its run
 REAP_TERM_WAIT_S = 5
 # A marked process in the run's own service cgroup is one of its stop steps (systemd killed every other process there

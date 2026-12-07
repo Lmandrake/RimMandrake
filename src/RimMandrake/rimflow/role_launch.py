@@ -2474,7 +2474,7 @@ def stage5_judge(concept, runner=None, dry=False):
     # the judge bounds its own claude (coverage_judge.TIMEOUT_S); this bound only stops a hung step from holding the unit
     # --timeout: coverage_judge.TIMEOUT_S (1500 s) is 3.2 times the longest judge (462 s); its file is the calibrated brief,
     # and an edit of one number there costs a paid calibration
-    return run(["python3", judge, "run", concept, "--timeout", str(JUDGE_TIMEOUT_S)], stdin=subprocess.DEVNULL, timeout=6 * 3600).returncode  # budget: class=judge
+    return run(["python3", judge, "run", concept, "--timeout", str(JUDGE_TIMEOUT_S)], stdin=subprocess.DEVNULL, timeout=6 * 3600).returncode  # budget: danger=a hung step holds the unit; evidence=none; longest=462s (the longest coverage judge run, 2026-11-24)
 
 
 PRE_DONE_EXIT = 79     # a pre-step that did the run's work itself: the unit ends 0 and the model never starts

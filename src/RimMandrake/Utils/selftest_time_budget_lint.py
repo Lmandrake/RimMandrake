@@ -76,6 +76,67 @@ def t_tight_is_refused():
           "tight-is-refused: `stays=` after a class keeps the number, as the docstring says")
 
 
+def t_a_class_tag_carries_the_class_number_at_most():
+    """2026-12-07: codex_lane.GIT_TIMEOUT_S = 3600 carried `# budget: class=call` (a class of 1800 s, longest run 4 s) and
+    stood green; gemini_lane then borrowed it as an agy session's wall and 7 Gemini jobs were cut at 3,600 s. The label gave
+    the lint a longest run of 4 s, so any number above 40 s passed. A class names its number once (time_budget.CLASSES[..]["s"]):
+    a bigger number is a different limit and takes a tag of its own."""
+    call_s = T.CLASSES["call"]["s"]
+    r = py(CALL % (str(call_s * 2), "  # budget: class=call"))
+    check(len(r) == 1 and "class=call" in r[0] and str(call_s) in r[0] and "src/x.py:3" in r[0],
+          "class-number: twice the class's number is red and names the class and its number (%s)" % r)
+    check(py(CALL % (str(call_s), "  # budget: class=call")) == [], "class-number: the class's own number is green")
+    check(py(CALL % ("60", "  # budget: class=call")) == [], "class-number: a smaller number above 10x the longest run is green")
+    check(py(CALL % (str(call_s * 2), "  # budget: class=call; stays=an owner's limit")) == [],
+          "class-number: `stays=` keeps a bigger number")
+    own = "  # budget: danger=a hung agy session holds a slot; evidence=x; longest=300s (journal)"
+    check(py(CALL % (str(call_s * 2), own)) == [], "class-number: a tag of its own with a measured longest run is green")
+
+
+def t_a_systemd_run_property_is_a_budget():
+    """2026-12-07: `-p RuntimeMaxSec=3600` in detached_helper.return_argv cut 3 clone returns that were working (51 min to
+    2 h 50 min of CPU; 1251 returns in 14 days, the longest uncut 1174 s). The lint read unit files and Python numbers but not
+    a property string in a systemd-run argument list, so no tag was ever asked of it."""
+    text = "ARGV = ['systemd-run', '-p', 'RuntimeMaxSec=3600', '--', 'x']\n"
+    r = py(text)
+    check(len(r) == 1 and "RuntimeMaxSec" in r[0] and "names no danger" in r[0] and "src/x.py:1" in r[0],
+          "systemd-run-property: RuntimeMaxSec=3600 in an argument list is a budget with no danger (%s)" % r)
+    check(len(py("A = ['-p', 'TimeoutStopSec=90']\n")) == 1, "systemd-run-property: TimeoutStopSec")
+    check(len(py("A = ['-p', 'TimeoutStartSec=600']\n")) == 1, "systemd-run-property: TimeoutStartSec")
+    tagged = ("# budget: danger=a hung return holds its clone; evidence=x; longest=300s (a record)\n"
+              "ARGV = ['systemd-run', '-p', 'RuntimeMaxSec=3600', '--', 'x']\n")
+    check(py(tagged) == [], "systemd-run-property: a tag above it, 10x its longest run, is green")
+    tight = tagged.replace("longest=300s", "longest=1200s")
+    r = py(tight)
+    check(len(r) == 1 and "times its longest real run" in r[0], "systemd-run-property: a tag under 10x is red (%s)" % r)
+    check(py("A = ['-p', 'RuntimeMaxSec=%d' % bound]\nB = 'the unit has RuntimeMaxSec=3600 set'\n") == [],
+          "systemd-run-property: a formatted value and a sentence are no number")
+    check(L.budgets_in_py("src/RimMandrake/rimflow/selftest_x.py", text) == [],
+          "systemd-run-property: a test's own argument list is not read")
+
+
+def t_a_call_that_waits_for_a_long_unit_is_held_to_that_unit_not_to_a_small_call():
+    """2026-12-07: `systemctl --user start rm-dispatcher.service` (seat_restart.py, a oneshot: start waits for the whole tick,
+    111.5 s at the longest, rm-dispatcher.service in the unit list) stood in time_budgets.json at 60 s with the record of a
+    small call (0.014 s) and timed out 3 times in 14 days. `systemctl stop` of a run unit waits for its stop steps (584 s at
+    the longest, detached_helper.STOP_S) and stood at 120 s the same way. Each carries a tag of its own now, with the
+    longest run of the thing it waits for."""
+    root = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+    want = (("src/RimMandrake/rimflow/seat_restart.py", "rm-dispatcher.service", 100.0),
+            ("src/RimMandrake/rimflow/maturation_dispatch.py", '"stop", u]', 500.0),
+            ("infrastructure/stevedesktop/worker.py", '"stop", st["unit"]]', 500.0))
+    for rel, needle, floor in want:
+        text = open(os.path.join(root, rel), encoding="utf-8").read()
+        lines = text.splitlines()
+        hits = [b for b in L.budgets_in_py(rel, text) if b.name == "timeout" and needle in " ".join(lines[max(0, b.line - 8):b.line])]
+        hit = hits[-1] if hits else None     # seat_restart.py also starts the tick once, in its goodbye path, at 10 s
+        tag = L.parse_tag(hit.tag) if hit else None
+        check(bool(hits) and bool(tag) and tag["longest"] is not None and tag["longest"] >= floor and
+              hit.value >= T.FACTOR * tag["longest"],
+              "long-unit-wait: %s `%s` has its own tag, a longest run of at least %g s and a number 10x it (%s)" % (
+                  rel.rsplit("/", 1)[-1], needle, floor, [(h.line, h.value, h.tag[:60]) for h in hits]))
+
+
 def t_one_constant():
     keep = T.FACTOR
     try:
@@ -216,7 +277,9 @@ def t_the_scope_is_the_globs():
 
 
 def main():
-    for t in (t_no_danger_is_refused, t_tight_is_refused, t_one_constant, t_stays_green,
+    for t in (t_no_danger_is_refused, t_tight_is_refused, t_a_class_tag_carries_the_class_number_at_most,
+              t_a_systemd_run_property_is_a_budget,
+              t_a_call_that_waits_for_a_long_unit_is_held_to_that_unit_not_to_a_small_call, t_one_constant, t_stays_green,
               t_known_stands, t_lowered_is_refused, t_added_is_refused,
               t_known_is_held_to_the_factor, t_no_class_is_refused, t_a_class_with_no_record_is_green,
               t_a_test_budget_is_read, t_blind, t_the_scope_is_the_globs, t_the_tree):

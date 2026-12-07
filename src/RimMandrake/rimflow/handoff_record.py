@@ -586,7 +586,7 @@ def _rimflow(*args):
     try:
         r = subprocess.run([sys.executable, os.path.join(HERE, "cli.py")] + list(args), cwd=REPO, env=env,
                            capture_output=True, text=True, errors="replace", stdin=subprocess.DEVNULL,
-                           timeout=600)  # hang guard: a rimflow write with --publish waits for the push lock
+                           timeout=21600)  # budget: class=publish (a rimflow write with --publish waits for the push lock)
     except (OSError, subprocess.TimeoutExpired) as e:
         return False, "%s: %s" % (type(e).__name__, e)
     return r.returncode == 0, ((r.stdout or "") + (r.stderr or "")).strip()

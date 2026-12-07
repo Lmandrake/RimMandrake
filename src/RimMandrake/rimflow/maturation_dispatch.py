@@ -3468,7 +3468,9 @@ def game_deploy_launch(cfg, st, row, kind, key, game, purpose, now, fx):
 # Stage 2 of a newly opened version had no launcher, so its old record paused the mod. The one preflight program
 # (preflight.py) runs its offline tests, measured 43 s (Ignition 0.2.0) to over 12 min (GimmeSomeSlack 0.4.0) on
 # 2026-12-06: too long for the tick, so it runs in its own unit as the game deploy does, and the tick reads its result.
-PREFLIGHT_MAX_S = 6 * 3600  # the unit's hang guard: a hung test would keep the mod live for good; preflight.py guards each test at 3600 s and the longest whole run measured is minutes  # budget: class=call
+# budget: danger=a hung test keeps the mod live for good; evidence=none of a hang; longest=720s (the preflight program's
+# budget: whole run: 43 s (Ignition 0.2.0) to over 12 min (GimmeSomeSlack 0.4.0), 2026-12-06); preflight.py guards each test on its own
+PREFLIGHT_MAX_S = 6 * 3600  # the unit's hang guard
 
 
 def preflight_dir():
@@ -7749,7 +7751,10 @@ def stop_live(root, cfg, mod=None, facts=None, runner=None):
             if not isinstance(u, str):
                 continue
             try:
-                r = runner(["systemctl", "--user", "stop", u], capture_output=True, text=True, timeout=120)
+                # budget: danger=a hung stop holds the tick; evidence=`stop` waits for the unit's stop steps, TimeoutStopSec 600 s
+                # budget: (detached_helper.STOP_S), so a 120 s wait read a working stop as a failed one; longest=584s (the stop
+                # budget: steps hold a publish: the longest of 636, detached_helper.STOP_S)
+                r = runner(["systemctl", "--user", "stop", u], capture_output=True, text=True, timeout=6000)
                 rc, said = r.returncode, ((r.stdout or "") + (r.stderr or "")).strip()
             except Exception as e:      # noqa: BLE001  a stop that fails is said, never read as stopped
                 rc, said = 1, "%s: %s" % (type(e).__name__, e)

@@ -3075,7 +3075,7 @@ def reap_detached(run, act, why):
             env += ["--setenv", "%s=%s" % (k, os.environ[k])]
     try:
         r = subprocess.run(["systemd-run", "--user", "--quiet", "--collect", "--no-block", "--unit", unit + "-return",
-                            "-p", "RuntimeMaxSec=3600"] + env + [py, os.path.abspath(__file__), "reap", unit],
+                            "-p", "RuntimeMaxSec=%d" % DH.RETURN_MAX_S] + env + [py, os.path.abspath(__file__), "reap", unit],
                            # budget: danger=a hung systemd-run holds the stop; longest=1.3s (admission to start of 1057 runs,
                            # budget: control.db)
                            capture_output=True, text=True, timeout=30)

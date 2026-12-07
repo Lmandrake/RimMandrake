@@ -90,7 +90,7 @@ def main():
     t_historical_timing_rows_still_read()
     t_filing_asks_prose_only_of_the_expensive_list()
     return subprocess.call([sys.executable, str(HERE / "acceptance/preflight_enforce_accept.py")],
-                           timeout=600)  # budget: class=rimflow
+                           timeout=600)  # budget: class=call
 
 
 if __name__ == "__main__":

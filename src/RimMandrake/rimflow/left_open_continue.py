@@ -1236,7 +1236,7 @@ def kick_argv(rec):
         if os.environ.get(k):
             env += ["--setenv", "%s=%s" % (k, os.environ[k])]
     return ["--user", "--quiet", "--collect", "--no-block",     # control.launch_unit names the unit
-            "-p", "RuntimeMaxSec=10800", "-p", "WorkingDirectory=/", *env,
+            "-p", "RuntimeMaxSec=10800", "-p", "WorkingDirectory=/", *env,  # budget: class=launch
             "--", *DH.stop_resolver(candidates(rec, me), ["run", "--unit", rec["unit"]])]
 
 

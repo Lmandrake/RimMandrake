@@ -137,7 +137,11 @@ SYSTEMCTL_TIMEOUT_S = 60  # budget: class=call
 # budget: probes at once (a stale reading costs at most one tick).
 PROBE_SPACING_S = 3600
 # Hang guard for the scratch clone and the diff (a git call on a 4 GB tree under load).
-GIT_TIMEOUT_S = 3600  # budget: class=call
+GIT_TIMEOUT_S = 1800  # budget: class=call
+# budget: danger=a work-end step that never ends holds its job unit, and so its lane slot; evidence=4 of 405 Gemini and Codex
+# budget: job units (2026-12-02 twice, 12-05, 12-06) had work-end cut at systemd's default TimeoutStopSec of 90 s while it
+# budget: ended a job; longest=584s (a stop step that holds a publish, detached_helper.STOP_S); 6000 s is 10.3 times that
+WORK_END_STOP_S = 6000
 
 
 def _one(s, n):
@@ -868,6 +872,7 @@ def launch_work(iid, job, unit=None):
         args.append("--setenv=PATH=" + path)
         finish = shlex.join([sys.executable, os.path.abspath(__file__), "work-end", "--job", job])
         args.extend(("-p", "ExecStopPost=-" + finish))
+        args.extend(("-p", "TimeoutStopSec=%d" % WORK_END_STOP_S))
         spec["mod"] = request.get("mod")
     args += ["--", sys.executable, os.path.abspath(__file__), "work", "--job", job]
     r = C.launch_unit(args, spec,

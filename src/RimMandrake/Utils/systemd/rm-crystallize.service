@@ -13,6 +13,8 @@ Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
 Nice=15
 # A hung tick stops this timer for good (systemd starts no second run). The tick is one filing and one launch; the
 # pass itself runs in its own detached unit.
-# budget: class=launch
+# budget: danger=a hung tick stops this timer for good (systemd starts no second run); evidence=none measured of a hang;
+# budget: longest=896s (the longest whole rm-list-dispatch run, the same filing and launch, user journal, 14 days to
+# budget: 2026-11-24); 11400 s is 12.7 times that
 TimeoutStartSec=11400
 ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/crystallize_weekly.py tick --apply

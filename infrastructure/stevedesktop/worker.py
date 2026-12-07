@@ -2294,7 +2294,10 @@ def cmd_stop(aid):
     stopped = False
     if st.get("unit") and shutil.which("systemctl"):
         stopped = subprocess.run(["systemctl", "--user", "stop", st["unit"]], capture_output=True,
-                                 timeout=120).returncode == 0
+                                 # budget: danger=a hung stop holds the worker; evidence=`stop` waits for the unit's stop steps (up to its
+                                 # budget: TimeoutStopSec, 600 s for a run unit), so 120 s read a working stop as a failed one; longest=584s
+                                 # budget: (the stop steps hold a publish: the longest of 636, detached_helper.STOP_S)
+                                 timeout=6000).returncode == 0
     if not stopped and st.get("pid"):
         try:
             os.kill(st["pid"], signal.SIGTERM)

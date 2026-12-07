@@ -23,7 +23,10 @@ we can't see a value now, shouldn't we just delete it?"* So each budget has a cl
 - **a-number-set-at-run-time.** A budget that a program computes, or reads from the environment, is not found.
 - **a-false-class.** The lint reads that a tag says `never reached` or `ends no work`. The lint does not check that the words
   are true. The readings of 2026-11-24 are in `census.md`.
-- **a-budget-in-a-string.** `"RuntimeMaxSec=3600"` in an argument list is a string, and is not found.
+- **a-constant-borrowed-for-another-kind-of-call.** A use `timeout=other_module.NAME` is not a number of its own: the lint reads
+  the number where it is defined. On 2026-12-07 `gemini_lane.run` took `codex_lane.GIT_TIMEOUT_S` for an agy session, and
+  the lint could not see it (repaired in the code; the lint does not look for a repeat).
+- **a-property-built-at-run-time.** `"RuntimeMaxSec=%d" % n` is read through the name of `n`, not through the string.
 
 ## PROMISES (each one is owed a test of the same name)
 
@@ -41,6 +44,15 @@ we can't see a value now, shouldn't we just delete it?"* So each budget has a cl
 - **added-is-refused.** One more budget in the same place is a new budget.
 - **known-is-held-to-the-factor.** An entry that holds a `longest_s` is held to `FACTOR`.
 - **blind.** A scan that finds no budget reads UNMEASURED (exit 2), never green.
+- **a-class-tag-carries-the-class-number-at-most.** A tag `class=<c>` on a number above `CLASSES[c]["s"]` is RED unless it
+  has `stays=`. The class gives its number once; a bigger number takes a tag of its own with its own longest run. (On
+  2026-12-07 `GIT_TIMEOUT_S = 3600  # budget: class=call` stood green at 2 times the class's 1800 s and 900 times its 4 s.)
+- **a-systemd-run-property-is-a-budget.** A whole string argument `RuntimeMaxSec=N`, `TimeoutStartSec=N`, `TimeoutStopSec=N`,
+  `TimeoutSec=N` or `WatchdogSec=N` in a non-test .py is a budget and is read like any other. (On 2026-12-07 one
+  `RuntimeMaxSec=3600` string had cut 3 working clone returns in 14 days.)
+- **a-call-that-waits-for-a-long-unit-is-held-to-that-unit-not-to-a-small-call.** A call that waits for a unit (`systemctl
+  start` of a oneshot, `systemctl stop` of a run) carries the longest run of the unit, not of a small call. Three such
+  calls stood in `time_budgets.json` with the record of a `git` call and two were cut while they worked.
 - **the-tree.** This tree is green.
 
 ## LIMITS

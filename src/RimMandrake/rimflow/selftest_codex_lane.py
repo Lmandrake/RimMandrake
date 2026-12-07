@@ -1148,9 +1148,39 @@ def t_every_codex_unit_carries_the_machine_settings():
                 os.environ[k] = v
 
 
+def t_a_whole_job_unit_ends_its_end_step_without_systemds_default_cut():
+    """2026-12-02 (twice), 12-05, 12-06 on Archmagi: 4 of 405 Gemini and Codex job units logged "State 'stop-post' timed out"
+    at systemd's default TimeoutStopSec of 90 s: work-end (the end packet, a ledger write and a publish) is the unit's
+    ExecStopPost. A stop step that holds a publish ran 584 s at most (detached_helper.STOP_S); 10 times is 5,840 s."""
+    import control as C
+    from unittest.mock import patch
+    seen = []
+
+    class R:
+        returncode, stdout, stderr, refused, why = 0, "", "", False, None
+
+    def fake(args, spec, **k):
+        seen.append(list(args))
+        return R()
+    job = tempfile.mkdtemp(prefix="cx_stop_")
+    try:
+        with open(os.path.join(job, "job.json"), "w") as f:
+            json.dump({"item": "A", "attempt": "A-abc", "direct": True, "title": "t", "provider": "gemini", "model": "gemini-4-neon-high"}, f)
+        with patch.object(C, "launch_unit", fake):
+            rc, _, unit = CL.launch_work("A", job, "rm-gemini-job-abc")
+        args = seen[-1]
+        assert rc == 0 and any(a.startswith("ExecStopPost=-") for a in args), args
+        stop = [a for a in args if a.startswith("TimeoutStopSec=")]
+        assert len(stop) == 1, ("the unit has an end step and no TimeoutStopSec of its own", args)
+        assert float(stop[0].split("=", 1)[1]) >= 10 * 584, stop
+        assert CL.WORK_END_STOP_S == float(stop[0].split("=", 1)[1]), (CL.WORK_END_STOP_S, stop)
+    finally:
+        shutil.rmtree(job, ignore_errors=True)
+
+
 def main():
     # the tests are listed here, in main(): code_review_status.py reads which tests main() runs from this list
-    tests = (t_room_short_sends_a_proven_ticket_to_codex, t_a_fresh_reader_ticket_stays_with_the_claude_lane,
+    tests = (t_a_whole_job_unit_ends_its_end_step_without_systemds_default_cut, t_room_short_sends_a_proven_ticket_to_codex, t_a_fresh_reader_ticket_stays_with_the_claude_lane,
              t_a_member_of_a_live_bundle_or_run_is_never_sent, t_codex_room_sends_whatever_the_claude_room, t_a_mod_ticket_is_never_sent,
              t_a_parked_ticket_is_never_sent, t_a_parked_tickets_result_is_not_landed,
              t_a_result_that_fails_its_check_is_not_landed, t_his_codex_share_is_left,
