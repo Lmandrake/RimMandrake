@@ -3368,3 +3368,9 @@ Outcome: CLEAN
 - what: Read updated `selftest_tick_game_only_exit.py` whole against `design/specs/2026-11-20-tick-game-only-exit/boundary.md`. Verified `boundary_check.py` covers 16 of 16 promises and `selftest_tick_game_only_exit.py` passes (17 tests, including the live-run tick). Marked clean; `gemini_scan_census.py` reads `RESULT: 0 left of 2197 matched`.
 - landed: main (with this log entry and clean record)
 - machine: nothing
+
+
+## RIMMANDRAKE_FIX_STAGE_SPEND_CHARGES_GEMINI_JOB_ITS_WHOLE_CAP   2026-12-06 17:13 PST
+- result: HANDED BACK
+- why: no outcome check on marked ticket
+- machine: MT-515497
