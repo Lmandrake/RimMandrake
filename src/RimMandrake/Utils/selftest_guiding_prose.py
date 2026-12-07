@@ -238,7 +238,7 @@ def t_the_reader_gets_only_what_changed():
     p = r.prompts[0] if r.prompts else ""
     check(len(r.prompts) == 1 and "] The kennel is full." in p, "reader: one call holds the changed sentence")
     check("A pool clone with unpushed work" in p and "zebra" not in p, "reader: the section is there, another section is not")
-    check("Opening words." in p and "The one window he talks to" in p, "reader: the opening lines and the glossary are there")
+    check("Opening words." in p and "The one window the user talks to" in p, "reader: the opening lines and the glossary are there")
     check("] A pool clone with unpushed work" not in p, "reader: an unchanged sentence is context, not a sentence to check")
     r, res = read('{"faults": []}', old, old)
     check(r.prompts == [] and res["reader"]["status"] == "not run", "reader: no changed sentence, no model call (%s)" % res["reader"])
