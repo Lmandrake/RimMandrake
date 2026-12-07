@@ -27,8 +27,7 @@ AGENT_PINS = [RULE.split(";")[0], "Test 1, before you touch code", "Test 2: ",
 
 PRESENT = {
     "design/RimMandrake/standing_rulings.md": [
-        "## " + RULE + " — owner, 2026-11-19", "TOUCHING code has a COST",
-        "Vital: OF COURSE you do, no debate. Any real chance of voiding a run is catastrophic.",
+        "## " + RULE,
         "**Test 1, the worth of the touch, asked before the touch.**", "**Test 2, if you see it, do it.**",
         "**Test 1 comes first.**", "RIMMANDRAKE_CALIBRATE_JUDGE_STOP_RULES_WORDS_UNTIL_RUN",
         "Hand off only with the evidence that §" + RULE + " lists"],
@@ -60,11 +59,7 @@ for a in AGENTS:
 WRONG = {
     "design/RimMandrake/standing_rulings.md": [
         "**A fault is fixed in the sitting; a wrong check is repaired or removed there; neither sends the mod back**",
-        "We need to stop treating all agents as corrupt.", "include your extension",
-        "judging events are still being used to slowly improve testing definitions rather than game content",
-        "The guard that replaces distrust", "How does that help if there's a needless test present?",
-        "I agree with your blind judge -> fresh reader argument.", "IT's an unused resource otherwise",
-        "These loops are TOO LONG AND SLOW.",
+        "The guard that replaces distrust", "IT's an unused resource otherwise",
         "**Any role that needs the live game to finish a fix takes it when it is free**"],
     "infrastructure/agents/CHARTER.md": ["A wrong check or scene is repaired in the same sitting",
                                          "when no bar needs it (one `record:` polish line records the removal)"],

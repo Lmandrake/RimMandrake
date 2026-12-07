@@ -28,6 +28,14 @@ def check(ok, what):
         fails.append(what)
 
 
+def _in_ledger(words):
+    """True when owner_rulings.py finds the user's words in the ledger (the quote's home since the slim)."""
+    import subprocess
+    out = subprocess.run([sys.executable, os.path.join(HERE, "owner_rulings.py"), "--grep", re.escape(words), "--last", "0"],
+                         capture_output=True, text=True, timeout=600).stdout
+    return bool(out.strip())
+
+
 def read(rel):
     with open(os.path.join(ROOT, rel), encoding="utf-8") as fh:
         return fh.read()
@@ -35,9 +43,11 @@ def read(rel):
 
 rulings = read("design/RimMandrake/standing_rulings.md")
 # since 2026-11-21 the section is a "###" case under the principle "A stop that the work did not cause"
-check(re.search(r"\n#{2,3} %s — owner, 2026-11-15\n" % re.escape(HEAD), rulings) is not None,
+# The heading keeps its subject text; the dated attribution and the user's words left this file for the ledger
+# (the slim of standing_rulings.md, 2026-12-07, on the user's pick "Slim it in place").
+check(re.search(r"\n#{2,3} %s(?: — owner, 2026-11-15)?\n" % re.escape(HEAD), rulings) is not None,
       "standing_rulings.md has no section '%s'" % HEAD)
-check("ticket to file then do yourself" in rulings, "standing_rulings.md section lacks his words")
+check(_in_ledger("ticket to file then do yourself"), "the ledger lacks the user's words for this rule")
 spec = read("design/specs/2026-11-13-maturation-pipeline.md")
 check(("\n### %s\n" % HEAD) in spec, "spec has no section-5 heading '%s'" % HEAD)
 check("ticket to file then do yourself" in spec, "spec section 1 lacks his words")
