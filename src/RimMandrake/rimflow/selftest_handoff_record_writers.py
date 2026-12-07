@@ -140,11 +140,40 @@ def t_detached_helper_run_ends_and_clone_kept_match_census():
     assert got["old"] == 4 and len(recs) == 4, (got, len(recs))
 
 
+def t_dispatcher_and_seat_restart_shadow_and_match_census():
+    import dispatcher as DISP
+    d, log_p, j_p = _env_ctx("dispatcher")
+    sch = {"no_handoff": {"conductor_log": log_p}}
+
+    def go():
+        DISP.conductor_log(sch, {"kind": "restart:BENCH:held_first", "seat": "BENCH",
+                                 "why": "background command(s) running: pid 99", "raise_first": "Wait."}, TS)
+        DISP.conductor_log(sch, {"kind": "restart:BENCH:other_note", "seat": "BENCH",
+                                 "why": "restart state strange", "raise_first": "Inspect."}, TS)
+        DISP.conductor_log(sch, {"kind": "role:Operations:overspend_day",
+                                 "why": "Operations spent over its expected day", "raise_first": "Check."}, TS)
+        DISP.conductor_log(sch, {"kind": "scratch:sanity:start",
+                                 "why": "scratch dirt at start of run", "raise_first": "Clean."}, TS)
+        DISP.conductor_log(sch, {"kind": "long_helper:abc123",
+                                 "why": "helper ran 4 hours", "raise_first": "Inspect."}, TS)
+        DISP.conductor_log(sch, {"kind": "timer:rm-foo.timer",
+                                 "why": "timer failed", "raise_first": "Repair."}, TS)
+        DISP.conductor_log(sch, {"kind": "tick:ingest_lock",
+                                 "why": "ingest lock held", "raise_first": "Check."}, TS)
+
+    _with_env({"RM_CONDUCTOR_LOG": log_p, "RM_HANDOFF_JOURNAL": j_p, "RM_DISPATCHER_STATE": d}, go)
+    got_sr, recs_sr = _check_census(log_p, j_p, "seat_restart")
+    assert got_sr["old"] == 2 and len(recs_sr) == 2, (got_sr, len(recs_sr))
+    got_d, recs_d = _check_census(log_p, j_p, "dispatcher")
+    assert got_d["old"] == 5 and len(recs_d) == 5, (got_d, len(recs_d))
+
+
 def main():
     for fn in (
             t_work_bundle_other_lines_shadow_and_match_census,
             t_list_dispatch_lines_shadow_and_match_census,
             t_detached_helper_run_ends_and_clone_kept_match_census,
+            t_dispatcher_and_seat_restart_shadow_and_match_census,
     ):
         run(fn)
     shutil.rmtree(TMP, ignore_errors=True)

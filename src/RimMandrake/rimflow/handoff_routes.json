@@ -533,6 +533,31 @@
    "act": "inspect why the Workshop lane holds ready tickets while a machine is free"
   },
   {
+   "id": "seat-restart-alarm",
+   "match": {
+    "kind": [
+     "seat restart: other"
+    ]
+   },
+   "to": "Conductor",
+   "act": "read the seat restart escalation and decide whether to restart or hold"
+  },
+  {
+   "id": "dispatcher-alarms",
+   "match": {
+    "kind": [
+     "role run over budget",
+     "role over its expected day",
+     "role: other",
+     "scratch dirt at start of run",
+     "Conductor helper ran long",
+     "other escalation"
+    ]
+   },
+   "to": "Conductor",
+   "act": "read the Ops dispatcher escalation and act on its RAISE FIRST line"
+  },
+  {
    "id": "decisions",
    "match": {
     "kind": [

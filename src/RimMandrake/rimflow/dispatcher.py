@@ -1551,6 +1551,63 @@ def helper_lost_alarms(sch, obs, act, st=None, now=None):
                 r["line"], r["seat"], r["seat"], str(r["session"])[:8]))
 
 
+_SHADOW_DISP_RULES = (
+    (r"^role:\w+:failed", "role run failed", "failed", "fix-unknown"),
+    (r"^role:\w+:overbudget", "role run over budget", "alarm", "-"),
+    (r"^role:\w+:overspend_day", "role over its expected day", "alarm", "-"),
+    (r"^role:\w+:system_fault", "role run void (system fault)", "failed", "killed-system"),
+    (r"^role:\w+:waiting_owner", "role waits on the owner", "info", "-"),
+    (r"^role:", "role: other", "alarm", "-"),
+    (r"^scratch:sanity:end", "scratch cleaner left dirt (end of run)", "failed", "fix-unknown"),
+    (r"^scratch:sanity:start", "scratch dirt at start of run", "alarm", "-"),
+    (r"^timer:", "a timer unit failed, no safe repair", "failed", "fix-unknown"),
+    (r"^login:deadline", "login deadline ahead", "alarm", "-"),
+    (r"^login:expired", "login dead", "failed", "owner-act"),
+    (r"^login:back", "login back", "done", "-"),
+    (r"^long_helper:", "Conductor helper ran long", "alarm", "-"),
+    (r"^helper_lost:", "window ended, helpers or reports lost", "failed", "no-result"),
+    (r"^dead:", "seat has no window", "failed", "launch-failed"),
+    (r"^publish:", "ledger publish stuck", "failed", "fix-unknown"),
+)
+
+
+def _shadow_escalation(a, first, now):
+    import re
+    k = str(a.get("kind") or "")
+    if k.startswith("incident:"):
+        return
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)
+    import handoff_record as HR
+    if k.startswith("restart:"):
+        writer = "seat_restart"
+        m = re.match(r"^restart:(\w+):", k)
+        about = "seat:%s" % (m.group(1) if m else (a.get("seat") or "BENCH"))
+        if re.match(r"^restart:\w+:held(?:_first)?$", k) and re.search(r"background command", first):
+            kind, outcome, reason = "seat restart held: background command running", "refused", "files-held"
+        elif re.match(r"^restart:\w+:held(?:_first)?$", k) and re.search(r"helper\(s\) alive", first):
+            kind, outcome, reason = "seat restart held: helper alive", "refused", "files-held"
+        elif re.match(r"^restart:\w+:held(?:_first)?$", k) and re.search(r"quiet window", first):
+            kind, outcome, reason = "seat restart held: quiet window", "refused", "files-held"
+        elif re.match(r"^restart:\w+:held", k):
+            kind, outcome, reason = "seat restart held: other", "refused", "files-held"
+        elif re.match(r"^restart:\w+:hard_", k):
+            kind, outcome, reason = "seat over the hard token line, no safe boundary", "failed", "files-held"
+        else:
+            kind, outcome, reason = "seat restart: other", "alarm", "-"
+    else:
+        writer = "dispatcher"
+        about = ("seat:%s" % a["seat"]) if a.get("seat") else "run:dispatcher"
+        kind, outcome, reason = "other escalation", "alarm", "-"
+        for rx, rk, oc, rs in _SHADOW_DISP_RULES:
+            if re.match(rx, k):
+                kind, outcome, reason = rk, oc, rs
+                break
+    ticket = str(a.get("ticket") or "").strip() or "none"
+    HR.shadow_write({"writer": writer, "ticket": ticket, "about": about, "kind": kind,
+                     "outcome": outcome, "reason": reason, "evidence": k or writer, "text": first}, now=now)
+
+
 def conductor_log(sch, a, now):
     """Append one escalation line to the Conductor's log (no_handoff.conductor_log; CONDUCTOR.md: read at wake and by
     the 08:00/20:00 quick checks), so an idle seat with a full queue reaches the Conductor, not only the ledger."""
@@ -1567,10 +1624,12 @@ def conductor_log(sch, a, now):
         sys.path.insert(0, HERE)
     import conductor_log_guard
     conductor_log_guard.refuse_if_test(path)
-    line = "\n%s — DISPATCHER ESCALATION (%s): %s\n  RAISE FIRST: %s\n" % (
-        iso(now), a.get("kind"), a.get("blind") or a.get("why"), a.get("raise_first") or ("%s idle with work waiting." % a.get("seat") if a.get("seat") else "Read the line above."))
+    why = a.get("blind") or a.get("why")
+    rf = a.get("raise_first") or ("%s idle with work waiting." % a.get("seat") if a.get("seat") else "Read the line above.")
+    line = "\n%s — DISPATCHER ESCALATION (%s): %s\n  RAISE FIRST: %s\n" % (iso(now), a.get("kind"), why, rf)
     with open(path, "a", encoding="utf-8") as f:
         f.write(line)
+    _shadow_escalation(a, "DISPATCHER ESCALATION (%s): %s  RAISE FIRST: %s" % (a.get("kind"), why, rf), now)
     return "conductor log appended: %s" % path
 
 
