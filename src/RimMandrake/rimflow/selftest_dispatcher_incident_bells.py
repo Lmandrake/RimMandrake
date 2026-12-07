@@ -123,6 +123,26 @@ def test_two_bells_one_seat_one_ring():
           "claim 2: a later ring that raised leaves the unrung bell held, not lost: %r" % st["incident"].get("held"))
 
 
+def test_held_quick_run_writes_its_log_line_once():
+    """A Conductor run that is held (its hourly budget) is asked again each pass; the Conductor log gets its line once,
+    not once per pass (2026-12-07: refusals-20261206080833 wrote the same line every 2 minutes, held: 2 runs this hour)."""
+    said = []
+    st = {"roles": {}, "seats": {}}
+    quick = {"how": "quick_run", "id": "q-9", "text": "INCIDENT q-9"}
+    with_held = lambda *a, **k: "held: 2 runs this hour, the budget"
+    real, D.incident_run = D.incident_run, with_held
+    try:
+        D.incident_execute(pass_of([quick]), {}, st, TMP, 100.0, lambda *a, **k: None, lambda sch, e, now: said.append(e))
+        check(len(st["incident"].get("held", [])) == 1, "the held run is kept: %r" % st["incident"].get("held"))
+        D.incident_execute(pass_of([]), {}, st, TMP, 220.0, lambda *a, **k: None, lambda sch, e, now: said.append(e))
+        D.incident_execute(pass_of([]), {}, st, TMP, 340.0, lambda *a, **k: None, lambda sch, e, now: said.append(e))
+    finally:
+        D.incident_run = real
+    lines = [e for e in said if e.get("kind") == "incident:q-9"]
+    check(len(lines) == 1, "a held quick run writes its Conductor log line once in three passes: %d" % len(lines))
+    check(len(st["incident"].get("held", [])) == 1, "and it is still asked again: %r" % st["incident"].get("held"))
+
+
 def test_bell_carries_the_window_session():
     got = []
 
@@ -228,6 +248,7 @@ def main():
     saved = stub_ledger()
     try:
         for t in (test_refusal_survives_a_log_failure, test_two_bells_one_seat_one_ring,
+                  test_held_quick_run_writes_its_log_line_once,
                   test_bell_carries_the_window_session, test_rung_at_is_the_ring_moment):
             try:
                 t()

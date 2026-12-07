@@ -794,7 +794,9 @@ def _incident_rings(a, sch, st, now, do_conductor, do_file, held, said, fresh, b
                 continue
             bells.setdefault(r["seat"], []).append(r)     # rung below: one inbox file per seat, one ring per pass
         elif r["how"] == "quick_run":
-            do_conductor(sch, {"kind": "incident:" + r["id"], "why": r["text"], "raise_first": "An incident is unacked."}, now)
+            if not r.get("logged"):     # a held run is asked again each pass; its Conductor log line is written once
+                do_conductor(sch, {"kind": "incident:" + r["id"], "why": r["text"], "raise_first": "An incident is unacked."}, now)
+                r["logged"] = True
             res = incident_run(sch, st, "Conductor", "quick", r["text"], now)
             said.append(res)
             if res.startswith("held"):
