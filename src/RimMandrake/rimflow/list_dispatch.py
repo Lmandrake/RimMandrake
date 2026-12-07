@@ -294,32 +294,14 @@ def spent(attempts):
 
 
 def chain_grant(s, done):
-    """-> the item's newest hand `cleared` record when no spent run launched after it, else None. A clear by a hand
-    grants one lane run past the chain stop; the run spends it at launch (its attempt's `at` is the launch time). A
-    launch that never started, or a run that did not count (void), spends nothing (boundary
-    a-clear-grants-one-run-past-the-chain-stop). Auto-clears (`auto: True`) do not grant a chain bypass."""
+    """-> the item's newest hand `cleared` record when no spent run launched after it, else None. A clear by a hand grants one
+    lane run past the chain stop; the run spends it at launch (its attempt's `at` is the launch time). A launch that
+    never started, or a run that did not count (void), spends nothing; auto-clears (`auto: True`) grant nothing."""
     c = [x for x in ((s or {}).get("cleared") or []) if isinstance(x, dict) and not x.get("auto")]
     last = c[-1] if c else None
     if not last:
         return None
     return None if any((a.get("at") or 0) >= (last.get("at") or 0) for a in done) else last
-
-
-def _has_lane_stop(s):
-    """-> True when state entry `s` holds a lane stop, close refusal, or prior attempts that a clear lifts."""
-    return bool(s and (s.get("attempts") or s.get("close_refused")
-                       or s.get("told") or s.get("told_never") or s.get("told_lean")))
-
-
-def _clear_alarm_stop(s, now, why):
-    """Clear a done+clear alarm item's lane stop in place, keeping earlier attempts under `cleared` for chain_depth
-    (marked `auto: True` so an auto-clear is not a hand chain_grant)."""
-    att = s.get("attempts") or []
-    if att:
-        s["cleared"] = s.get("cleared", []) + [{"at": now, "why": why, "attempts": att, "auto": True}]
-    s["attempts"] = []
-    for k in ("close_refused", "told", "told_never", "told_lean"):
-        s.pop(k, None)
 
 
 def chain_taken(s):
@@ -3876,6 +3858,23 @@ def alarm_facts(x):
             "guard_owed": bool(LM.guard_owed(x)),
             "reading_settled": bool(getattr(x, "reading_settled", False)),
             **({"clear_note": clear_text} if clear_text else {})}
+
+
+def _has_lane_stop(s):
+    """-> True when state entry `s` holds a lane stop, close refusal, or prior attempts that a clear lifts."""
+    return bool(s and (s.get("attempts") or s.get("close_refused")
+                       or s.get("told") or s.get("told_never") or s.get("told_lean")))
+
+
+def _clear_alarm_stop(s, now, why):
+    """Clear a done+clear alarm item's lane stop in place, keeping earlier attempts under `cleared` for chain_depth
+    (marked `auto: True` so an auto-clear is not a hand chain_grant)."""
+    att = s.get("attempts") or []
+    if att:
+        s["cleared"] = s.get("cleared", []) + [{"at": now, "why": why, "attempts": att, "auto": True}]
+    s["attempts"] = []
+    for k in ("close_refused", "told", "told_never", "told_lean"):
+        s.pop(k, None)
 
 
 _SHADOW_LD_RULES = (
