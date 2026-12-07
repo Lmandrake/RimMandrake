@@ -567,14 +567,21 @@ def census(days=7, path=None, now=None, table=None, lines=None):
     since = now - dt.timedelta(days=days)
     if lines is None:
         lines = conductor_lines(since, now)
-    recs = [r for r in state(read_events(path)).values() if (parse_iso(r.get("at")) or now) >= since]
+    events = read_events(path)
+    texts_by_key = {}
+    for ev in events:
+        if ev["ev"] in ("record", "repeat") and since <= (parse_iso(ev.get("at")) or now) <= now:
+            texts = texts_by_key.setdefault(ev["key"], [])
+            if ev.get("text"):
+                texts.append(ev["text"])
+    recs = [r for r in state(events).values() if r["key"] in texts_by_key]
     out = {}
     for w in table["writers"]:
         old = [ln for ln in lines if ln["writer"] == w]
         mine = [r for r in recs if r.get("writer") == w]
         to_of = {}
         for r in mine:
-            for t in r.get("texts") or []:
+            for t in texts_by_key[r["key"]]:
                 to_of.setdefault(_norm(t), r["to"])
         hits = [to_of.get(_norm(ln["first"])) for ln in old]
         matched = sum(1 for h in hits if h)

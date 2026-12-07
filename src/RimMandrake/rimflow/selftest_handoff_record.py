@@ -416,6 +416,16 @@ def t_the_census_reads_each_writer():
     assert got == want, "census verdicts %r, want %r" % (got, want)
 
 
+def t_the_census_matches_a_repeat_inside_its_window():
+    p = jpath("census_repeat_window")
+    w(p, at_min=-8 * 24 * 60, text="outside the window")
+    _, what = w(p, text="failure reported again")
+    assert what == "repeat"
+    lines = [{"writer": "list_dispatch", "first": "failure reported again", "ts": T0}]
+    got = H.census(path=p, now=T0 + dt.timedelta(hours=1), table=TABLE, lines=lines)["list_dispatch"]
+    assert got["verdict"] == "both" and got["matched"] == 1, got
+
+
 def t_the_replay_checks_hold():
     # replay_check reads the counts of replay_counts: written rows, one planted fault each, then a clean set
     def row(kind, origin, to, ticket, state="open", what="new"):
@@ -462,6 +472,7 @@ def main():
             t_a_test_never_writes_the_live_journal,
             t_a_line_that_does_not_parse_is_could_not_look,
             t_the_census_reads_each_writer,
+            t_the_census_matches_a_repeat_inside_its_window,
             t_the_replay_checks_hold,
     ):
         run(fn)
