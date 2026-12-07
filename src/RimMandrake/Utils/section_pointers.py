@@ -111,9 +111,10 @@ def targets(tree, src, before):
     d = os.path.dirname(src)
     while True:     # relative to the pointing file's folder and each folder above it (a reference names its SKILL.md)
         cands.append(os.path.normpath(os.path.join(d, name)))
-        if not d:
+        parent = os.path.dirname(d)
+        if parent == d:
             break
-        d = os.path.dirname(d)
+        d = parent
     if "/" not in name:     # a bare file name that one tracked file carries
         same = sorted((f for f in tree.tracked() if os.path.basename(f) == name), key=lambda f: (f.count("/"), f))
         cands += same[:1]       # the shallowest tracked file of that name (a copy in a spec packet sits deeper)

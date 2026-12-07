@@ -14,8 +14,8 @@ FAILS = []
 def check(name, cond, detail=""):
     print(("PASS " if cond else "FAIL ") + name + ("" if cond else "  " + str(detail)[:300]))
     cond or FAILS.append(name)
-def run(script, *args):
-    p = subprocess.run([sys.executable, os.path.join(HERE, script)] + [str(a) for a in args], capture_output=True, text=True, timeout=600)
+def run(script, *args, timeout=600):
+    p = subprocess.run([sys.executable, os.path.join(HERE, script)] + [str(a) for a in args], capture_output=True, text=True, timeout=timeout)
     return p.returncode, p.stdout + p.stderr
 t = tempfile.mkdtemp()
 les = os.path.join(t, "lessons"); os.makedirs(les)
@@ -60,6 +60,27 @@ open(os.path.join(sp, "roles", "a.md"), "w").write(
 rc, out = run("section_pointers.py", "--root", sp, "--list", "roles")
 check("two dead § pointers are counted and three live ones are not",
       rc == 0 and "5 § pointers, 2 name no heading" in out and "owner's authority" in out and "gone.md" in out, out)
+absolute_source = os.path.join(sp, "absolute.md")
+open(absolute_source, "w", encoding="utf-8").write("Read `CLAUDE.md` §Top.\n")
+try:
+    rc, out = run("section_pointers.py", "--root", sp, absolute_source, timeout=3)
+except subprocess.TimeoutExpired:
+    rc, out = None, "timed out resolving a pointer from an absolute source path"
+check("an absolute source path resolves its named target",
+      rc == 0 and "1 files, 1 § pointers, 0 name no heading" in out, out)
+
+def fixture_git(*args):
+    return subprocess.run(["git", "-C", sp, *args], check=True, capture_output=True, text=True).stdout.strip()
+
+fixture_git("init")
+fixture_git("add", "CLAUDE.md", "absolute.md")
+fixture_git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
+            "-c", "commit.gpgsign=false", "commit", "-m", "Commit a live pointer")
+rev = fixture_git("rev-parse", "HEAD")
+open(os.path.join(sp, "CLAUDE.md"), "w", encoding="utf-8").write("# Renamed\n")
+rc, out = run("section_pointers.py", "--root", sp, "--rev", rev, "absolute.md")
+check("a revision scan reads headings committed at that revision",
+      rc == 0 and "1 files, 1 § pointers, 0 name no heading" in out, out)
 os.makedirs(os.path.join(t, "nothing"))
 rc, out = run("section_pointers.py", "--root", os.path.join(t, "nothing"))
 check("no instruction file is could-not-look, exit 2", rc == 2 and "COULD NOT LOOK" in out, (rc, out))
