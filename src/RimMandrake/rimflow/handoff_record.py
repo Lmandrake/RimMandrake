@@ -418,6 +418,37 @@ def write(raw, path=None, table=None, now=None, state_of=ledger_state, conductor
     return rec, "new"
 
 
+def shadow_write(raw, now=None, path=None, table=None, state_of=ledger_state, *, once_per_run=False):
+    """Best-effort shadow write beside an old Conductor log line (design.md §7 step 1).
+    Normalises epoch or ISO `now`, falls back to `about` when a ticket id is absent from the ledger, skips silently
+    under a test process pointing at the real journal, and logs other errors to stderr without raising."""
+    rec = dict(raw)
+    if isinstance(now, (int, float)) and not isinstance(now, bool):
+        now = dt.datetime.fromtimestamp(now, dt.timezone.utc)
+    elif isinstance(now, str):
+        now = parse_iso(now)
+    ticket = str(rec.get("ticket") or "").strip()
+    if ticket and ticket != "none" and rec.get("ticket_state") not in ("open",) + CLOSED:
+        try:
+            st = state_of(ticket)
+        except CouldNotLook:
+            st = None
+        if st is None:
+            rec["ticket"] = "none"
+            rec["ticket_state"] = "none"
+            if not str(rec.get("about") or "").strip():
+                rec["about"] = "run:%s" % (rec.get("writer") or "unknown")
+        else:
+            rec["ticket_state"] = st
+    try:
+        return write(rec, path=path, table=table, now=now, state_of=state_of, once_per_run=once_per_run)
+    except TestWroteLiveJournal:
+        return None, "test-skip"
+    except (OSError, Refused) as e:
+        print("handoff_record shadow_write (%s): %s" % (rec.get("writer") or "?", e), file=sys.stderr)
+        return None, "error"
+
+
 def live(table, writer):
     return table["writers"].get(writer) == "live"
 

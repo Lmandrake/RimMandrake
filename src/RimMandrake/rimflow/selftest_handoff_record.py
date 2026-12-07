@@ -451,6 +451,22 @@ def t_the_replay_checks_hold():
     assert "--check" in open(H.__file__).read() and "replay_check(cnt)" in open(H.__file__).read()
 
 
+def t_shadow_write_records_or_skips_safely():
+    p = jpath("shadow_write")
+    rec_out, what = H.shadow_write(
+        {"writer": "overmeasure", "kind": "checks ran that no change touched", "outcome": "alarm",
+         "ticket": "UNKNOWN_TICKET_ID", "text": "NEEDS CONDUCTOR (overmeasure): extra checks ran"},
+        now=T0.timestamp(), path=p, table=TABLE, state_of=lambda iid: None)
+    assert what == "new" and rec_out["ticket"] == "none" and rec_out["about"] == "run:overmeasure", rec_out
+    assert rec_out["at"] == H.iso(T0), rec_out
+    os.environ.setdefault("RM_UNDER_SELFTEST", "1")
+    skipped, swhat = H.shadow_write(
+        {"writer": "overmeasure", "kind": "checks ran that no change touched", "outcome": "alarm",
+         "about": "run:overmeasure", "text": "NEEDS CONDUCTOR (overmeasure): live guard"},
+        now=T0, path=H.LIVE_JOURNAL, table=TABLE, state_of=no_ledger)
+    assert skipped is None and swhat == "test-skip", (skipped, swhat)
+
+
 def main():
     for fn in (
             t_a_missing_field_is_repaired_or_refused_by_name,
@@ -477,6 +493,7 @@ def main():
             t_the_census_reads_each_writer,
             t_the_census_matches_a_repeat_inside_its_window,
             t_the_replay_checks_hold,
+            t_shadow_write_records_or_skips_safely,
     ):
         run(fn)
     shutil.rmtree(TMP, ignore_errors=True)

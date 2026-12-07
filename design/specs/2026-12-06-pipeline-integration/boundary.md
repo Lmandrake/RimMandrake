@@ -87,6 +87,9 @@ Offline simulation: yes (`design.md` §8). The replay runs the real `write` and 
   matching old lines to the text of records and of their repeats.
 - **the-replay-checks-hold.** `handoff_record.py replay --check` exits 0 only when the replay checks of `design.md` §5
   hold (tested by the command itself, ticket `RIMMANDRAKE_REPLAY_MEASURED_TWO_WEEKS_THROUGH_HANDOFF_ROUTER`).
+- **shadow-write-records-or-skips-safely.** `shadow_write` normalises epoch/ISO times, falls back to `about` when a
+  named ticket is absent from the ledger, skips silently when a test points at the real journal, and never raises to
+  break its caller.
 
 The kept-clone return lifecycle has its own page at `clone-return/boundary.md`.
 Work bundle refusals have their own page at `bundle-refusals/boundary.md`.
