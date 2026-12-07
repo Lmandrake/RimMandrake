@@ -629,6 +629,33 @@ def t_a_judge_loop_fix_keeps_the_page_fresh():
                 multi_read["state"], faults(multi_read), cc_prod, cc_test)
 
 
+def t_a_path_check_starts_one_git_process():
+    """The page's promise of that name. `Tree.exists` answered each path with a `git cat-file -e` process of its own:
+    1,333 of the 1,451 git processes of one Dispatch tick (2026-12-07). It answers from one `git cat-file --batch-check`,
+    and gives the answer that `cat-file -e` gives for a file, a folder, an absent path, a folder named with a trailing
+    slash and a name git cannot resolve."""
+    R = repo()
+    paths = [SRC + "/About/About.xml", SRC + "/Source", SRC + "/Source/", CON + "/version/test_table.json", "no/such/file.py",
+             SRC + "/About/About.xml/x", "src/RimMandrake/Fix Mod/with space", SRC + "/Source/Game/Fire.cs^{tree}", ""]
+    t = MB.Tree(R.root, R.built)
+    want = {}
+    for p in paths:
+        r = subprocess.run(["git", "-C", R.root, "cat-file", "-e", "%s:%s" % (R.built, p.rstrip("/"))], capture_output=True)
+        want[p] = r.returncode == 0
+    spawned = []
+    real_run, real_popen = subprocess.run, subprocess.Popen
+    subprocess.run = lambda *a, **k: (spawned.append(a[0][3:5] if a and len(a[0]) > 4 else a), real_run(*a, **k))[1]
+    subprocess.Popen = lambda *a, **k: (spawned.append(a[0][3:5] if a and len(a[0]) > 4 else a), real_popen(*a, **k))[1]
+    try:
+        got = {p: t.exists(p) for p in paths}
+        again = {p: t.exists(p) for p in paths}
+    finally:
+        subprocess.run, subprocess.Popen = real_run, real_popen
+        t.close()
+    return got == want and again == want and len(spawned) <= 1 and any(want.values()) and not all(want.values()), (
+        got, want, spawned)
+
+
 def main():
     tests = (t_check_exits_by_state, t_a_page_is_owed, t_a_page_older_than_the_code_is_stale,
              t_a_change_to_the_offline_tests_leaves_the_page_fresh, t_a_not_built_row_is_red,
@@ -637,7 +664,8 @@ def main():
              t_the_runtime_surface_is_present, t_form_faults_are_repaired_with_a_note,
              t_the_offline_build_exit_reads_it, t_show_names_the_reading_on_the_offline_card,
              t_the_live_gate_refuses_an_unbuilt_mod, t_a_look_starts_only_on_a_built_mod,
-             t_a_code_home_names_the_folders, t_a_judge_loop_fix_keeps_the_page_fresh)
+             t_a_code_home_names_the_folders, t_a_judge_loop_fix_keeps_the_page_fresh,
+             t_a_path_check_starts_one_git_process)
     failed = 0
     for t in tests:
         try:

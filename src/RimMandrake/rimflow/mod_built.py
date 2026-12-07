@@ -68,6 +68,8 @@ class Tree:
         self._files = {}
         self._bytes = {}
         self._cat = None
+        self._chk = None        # the one `git cat-file --batch-check` that answers every exists()
+        self._there = {}
 
     def _git(self, *args, ok=(0,)):
         try:
@@ -90,8 +92,32 @@ class Tree:
         return self._files[prefix]
 
     def exists(self, path):
-        """-> True when path is a file or folder at the commit."""
-        return self._git("cat-file", "-e", "%s:%s" % (self.sha, path.rstrip("/")), ok=(0, 1, 128)) is not None
+        """-> True when path is a file or folder at the commit. One `git cat-file --batch-check` serves every path of this
+        view, in place of one `git cat-file -e` process for each (1,333 of the 1,451 git processes of one Dispatch tick,
+        measured 2026-12-07, RIMMANDRAKE_CUT_IDLE_UPKEEP_CPU_TICKS_RECOMPUTE_UNCHANGED_FACTS). A name that the line protocol
+        cannot carry (a line break) is asked as before."""
+        p = path.rstrip("/")
+        if p not in self._there:
+            if any(c in p for c in "\n\r\0"):
+                self._there[p] = self._git("cat-file", "-e", "%s:%s" % (self.sha, p), ok=(0, 1, 128)) is not None
+            else:
+                self._there[p] = self._batch_exists("%s:%s" % (self.sha, p))
+        return self._there[p]
+
+    def _batch_exists(self, spec):
+        """-> True when git names an object at `spec` (`<commit>:<path>`): one line asked, one line read."""
+        try:
+            if self._chk is None:
+                self._chk = subprocess.Popen(["git", "-C", self.root, "cat-file", "--batch-check"], stdin=subprocess.PIPE,
+                                             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+            self._chk.stdin.write((spec + "\n").encode("utf-8", "surrogateescape"))
+            self._chk.stdin.flush()
+            line = self._chk.stdout.readline().decode("utf-8", "replace").split()
+        except (OSError, ValueError) as e:
+            raise Blind("git cat-file --batch-check failed: %s" % e)
+        if not line:
+            raise Blind("git cat-file --batch-check gave no answer for %s" % spec)
+        return len(line) == 3 and line[1] in ("blob", "tree", "commit", "tag") and line[2].isdigit()
 
     def cat(self):
         """-> the one `git cat-file --batch` reader of this view (dll_source_stamp.BatchCat)."""
@@ -145,6 +171,13 @@ class Tree:
                 self._cat.close()
             except Exception:      # noqa: BLE001  a reader that will not close changes no reading
                 pass
+        if self._chk:
+            try:
+                self._chk.stdin.close()
+                self._chk.wait(timeout=10)
+            except Exception:      # noqa: BLE001  a reader that will not close changes no reading
+                pass
+            self._chk = None
 
 
 # ------------------------------------------------------------------ the page (pure)

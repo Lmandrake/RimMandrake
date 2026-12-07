@@ -145,3 +145,7 @@ spaces; a state word in another case or with `_` or `-` for the space (`Built`, 
   NOT BUILT (item `RIMMANDRAKE_FIX_JUDGE_FIX_LEAVES_BUILD_STATE_STALE_REPAIR_RUN_EACH_TIME`).
 
 Later lists beside this page: `polish.md`.
+- **a-path-check-starts-one-git-process.** `Tree.exists(path)` answers from one `git cat-file --batch-check` per view, not a
+  `git cat-file -e` process for each path: the same answer for a file, a folder (a trailing slash cut), an absent path and
+  a name git cannot resolve; a name that carries a line break is asked alone. (Measured 2026-12-07: 1,333 of the 1,451 git
+  processes that one Dispatch tick started, RIMMANDRAKE_CUT_IDLE_UPKEEP_CPU_TICKS_RECOMPUTE_UNCHANGED_FACTS.)
