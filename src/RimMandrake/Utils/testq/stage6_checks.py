@@ -335,8 +335,10 @@ def read_gss_proof(tids, specs, text, rcs, out):
             for r in v:
                 if isinstance(r, dict) and r.get("id") and r.get("status") and r["id"] not in by:
                     by[r["id"]] = [r]
-    pin = [x for k, v in by.items() if k.startswith(("P1_", "P3_")) for x in v]
-    sited = len(pin) >= 2 and all(x.get("status") == "PASS" for x in pin) and not d.get("aborted")
+    prefixes = ("P1_", "P3_")
+    pin = [x for k, v in by.items() if k.startswith(prefixes) for x in v]
+    missing = [p.rstrip("_") for p in prefixes if not any(x["id"].startswith(p) for x in pin)]
+    sited = not missing and all(x.get("status") == "PASS" for x in pin) and not d.get("aborted")
     site = {"preflight": {x["id"]: x["status"] for x in pin}} if sited else None
     scenes = {}
     try:
@@ -356,7 +358,8 @@ def read_gss_proof(tids, specs, text, rcs, out):
             v, det = (_verdict_of(r.get("status") for r in rs), "; ".join(str(r.get("detail"))[:200] for r in rs)) if rs \
                 else ("UNMEASURED", "the proof wrote no row of this name")
         if not sited and v != "UNMEASURED":
-            v, det = "UNMEASURED", "the proof's site was not verified (P1/P3 not PASS); it read %s: %s" % (v, det)
+            why = "missing " + ", ".join(missing) if missing else "preflight failed or proof aborted"
+            v, det = "UNMEASURED", "the proof's site was not verified (%s); it read %s: %s" % (why, v, det)
         got[t] = (v, det[:900], site)
     return got
 

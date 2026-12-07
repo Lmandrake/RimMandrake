@@ -295,6 +295,15 @@ def t_one_run_serves_all_its_checks():
           "one-run-serves-all-its-checks: each check its own row %s" % {k: v["verdict"] for k, v in rows.items()})
     check(all(rows[k]["site"] for k in specs), "one-run-serves-all-its-checks: the proof's verified site is on the row")
 
+    def missing_pin(line, out):
+        json.dump({"rows": [{"id": i, "status": "PASS"} for i in ("P1_map", "P1_map", "A")]}, open(out, "w"))
+        return 0, ""
+
+    rows, _ = fake_run("GimmeSomeSlack", "gimmesomeslack", {"P_A": specs["P_A"]}, missing_pin)
+    row = rows["P_A"]
+    check(row["verdict"] == "UNMEASURED" and row["site"] is None and "missing P3" in row["detail"],
+          "the-verdict-is-the-checks-own-row: duplicate P1 rows cannot verify the missing P3 site check (%s)" % row)
+
 
 # ---- the job and the worker ----
 
@@ -589,6 +598,13 @@ def t_a_lane_row_never_opens_a_visit():
     with open(os.path.join(d, "rows.jsonl"), "a") as f:
         f.write('{"test": "sc_a", "verdict": "PASS"}\n')
     check(state() == "no_exit_block", n + "a driver's row beside them is a record (%s)" % state())
+
+    p = os.path.join(d, "rows.jsonl")
+    with open(p, "w") as f:
+        for row in VR.rows_of(vrec({"sc_a": "PASS", "sc_b": "FAIL"}), TAB, ID):
+            f.write(json.dumps(row) + "\n")
+        f.write('{"test": "sc_a"')
+    check(state() == "no_exit_block", n + "a torn row beside lane rows is a record (%s)" % state())
 
 
 def t_could_not_look_never_replaces_a_row():
