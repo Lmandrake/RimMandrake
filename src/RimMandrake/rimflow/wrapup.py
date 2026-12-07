@@ -109,10 +109,15 @@ def scrub_handoff_env(env=None):
     return gone
 
 
+def _is_selftest():
+    return bool(os.environ.get("RM_UNDER_SELFTEST")
+                or os.path.basename(sys.argv[0] if sys.argv else "").startswith("selftest"))
+
+
 def state_dir():
     if os.environ.get("RM_WRAPUP_DIR"):
         return os.environ["RM_WRAPUP_DIR"]
-    if os.environ.get("RM_UNDER_SELFTEST") or os.path.basename(sys.argv[0] if sys.argv else "").startswith("selftest"):
+    if _is_selftest():
         # (a selftest run by hand, not through run_selftests.py, is a selftest too: 35 false debts on the live
         # register, 2026-11-25, RIMMANDRAKE_FENCE_DIRECT_SELFTEST_DEBTS_OFF_LIVE_REGISTER)
         # a selftest drives the stagers against fakes: its debts (some left on purpose by a failing-restore case)
@@ -180,7 +185,12 @@ def owe(kind, what, undo=None, owner=None, extra=None, game=None):
     body.update({"token": tok, "kind": kind, "what": what, "undo": undo, "owner": owner or owner_key(),
                  "at": _iso(_now()), "ns": time.time_ns(), "cwd": os.getcwd()})
     try:
-        body["game"] = game if game is not None else game_instance.current()
+        g = game_instance.check_name(game) if game is not None else game_instance.current()
+        body["game"] = g
+        if kind == "scene" and "lock_gen" not in body:
+            _, gen = World().game_claimed(g)
+            if gen is not None:
+                body["lock_gen"] = gen
         _write_json(_p("debts", tok + ".json"), body)
     except (OSError, game_instance.InstanceError) as e:
         sys.stderr.write("wrapup: could not record debt %r: %s\n" % (what, e))
@@ -441,28 +451,120 @@ class World(object):
         return bool(at is None or started <= at + 1.0)
 
     def game_relaunched(self, game="a"):
-        """-> epoch seconds the previous process of this game last wrote its log, or None when unmeasured.
-        RM_WRAPUP_PREV_LOG overrides the local first game's file ('' = unmeasured)."""
+        """-> epoch seconds the previous process of this game last wrote its log (or the current 1.7 process started),
+        or None when unmeasured. RM_WRAPUP_PREV_LOG overrides the local first game's file ('' = unmeasured)."""
         try:
             if game == "a":
                 p = os.environ.get("RM_WRAPUP_PREV_LOG")
-                if p is None:
-                    # A named game's shell may have replaced RM_GAME_LOGDIR with its instance directory.
-                    logdir = os.environ.get("RM_GAME_A_LOGDIR", "").strip()
-                    if not logdir:
-                        shell_logdir = os.environ.get("RM_GAME_LOGDIR", "").strip()
-                        if shell_logdir and (game_instance.current() == "a" or not game_instance._under_root(shell_logdir)):
-                            logdir = shell_logdir
-                    p = (os.path.join(game_instance._native(logdir), "Player-prev.log") if logdir
-                         else PREV_LOG_WIN if os.name == "nt" else PREV_LOG_WSL)
+                if p is not None:
+                    return _file_mtime(p) if p else None
+                # A named game's shell may have replaced RM_GAME_LOGDIR with its instance directory.
+                logdir = os.environ.get("RM_GAME_A_LOGDIR", "").strip()
+                if not logdir:
+                    shell_logdir = os.environ.get("RM_GAME_LOGDIR", "").strip()
+                    if shell_logdir and (game_instance.current() == "a" or not game_instance._under_root(shell_logdir)):
+                        logdir = shell_logdir
+                prev_default = PREV_LOG_WIN if os.name == "nt" else PREV_LOG_WSL
+                base = game_instance._native(logdir) if logdir else os.path.dirname(prev_default)
+                prev_16 = os.path.join(base, "Player-prev.log") if logdir else prev_default
+                sub = "Logs.a" if os.path.isdir(os.path.join(base, "Logs.a")) else "Logs"
+                times = [_file_mtime(prev_16),
+                         _file_mtime(os.path.join(base, sub, "Player-prev.log")),
+                         _waylith_started(os.path.join(base, sub, "Player.log"))]
             else:
-                p = game_instance.log_path(game_instance.check_name(game)) + ".prev"
-            if p:
-                with open(p, "rb") as log:
-                    return os.fstat(log.fileno()).st_mtime
+                g = game_instance.check_name(game)
+                d = game_instance.data_dir(g)
+                times = [_file_mtime(game_instance.log_path(g) + ".prev"),
+                         _file_mtime(os.path.join(d, "Logs", "Player-prev.log")),
+                         _waylith_started(os.path.join(d, "Logs", "Player.log"))]
+            times = [t for t in times if t is not None]
+            return max(times) if times else None
         except (OSError, game_instance.InstanceError):
-            pass
+            return None
+
+    def game_claimed(self, game="a"):
+        """-> (epoch_s_or_None, generation_or_None) for the latest driver-lock claim of `game`, or (None, None) when
+        absent or unreadable. Reads DRIVER_LOCK.json (`acquired`, `generation`) when held; when released (lock file
+        absent), reads DRIVER_LOCK.json.gen (its positive integer generation and mtime, written only by
+        driver_lock._create on each new claim). An unreadable lock returns (None, None): never clear on ignorance."""
+        try:
+            if HERE not in sys.path:
+                sys.path.insert(0, HERE)
+            import driver_lock
+            import game_lock
+            g = game_lock.check_game(game)
+            if _is_selftest():
+                env_lock = os.environ.get("RIMFLOW_DRIVER_LOCK")
+                has_env_lock = env_lock is not None and g == game_lock.current_game()
+                if g == "a" and not has_env_lock:
+                    return None, None
+                if g != "a" and not has_env_lock and not os.environ.get("RM_INSTANCES_ROOT"):
+                    return None, None
+            path = game_lock.lock_path(g)
+        except Exception:  # noqa: BLE001
+            return None, None
+        if not path:
+            return None, None
+        cur, problem = driver_lock._read(path)
+        if problem:
+            return None, None
+        if cur is not None:
+            try:
+                at = _parse_iso(cur.get("acquired"))
+            except (TypeError, ValueError):
+                at = None
+            gen = cur.get("generation")
+            gen = int(gen) if isinstance(gen, int) and not isinstance(gen, bool) and gen > 0 else None
+            return at, gen
+        gp = driver_lock._gen_path(path)
+        try:
+            with open(gp, "rb") as fh:
+                st = os.fstat(fh.fileno())
+                raw = fh.read(64).decode("ascii", "replace").strip()
+            gen = int(raw)
+            if gen <= 0:
+                return None, None
+            return st.st_mtime, gen
+        except (OSError, ValueError):
+            return None, None
+
+
+_WAYLITH_STARTED_RE = re.compile(
+    r"^Started:\s*(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}:\d{2})(?:\.\d+)?\s*(?:Z|([+-])(\d{2}):?(\d{2}))\b"
+)
+
+
+def _file_mtime(path):
+    """Regular file mtime via open+fstat (a directory raises IsADirectoryError -> None)."""
+    try:
+        with open(path, "rb") as fh:
+            return os.fstat(fh.fileno()).st_mtime
+    except OSError:
         return None
+
+
+def _waylith_started(path):
+    """Read RimWorld 1.7 (Waylith) `Started: YYYY-MM-DD HH:MM:SS.fff ±HH:MM` from Player.log -> UTC epoch or None."""
+    try:
+        with open(path, "rb") as fh:
+            head = fh.read(512).decode("utf-8", "replace")
+    except OSError:
+        return None
+    import calendar
+    for line in head.splitlines()[:8]:
+        m = _WAYLITH_STARTED_RE.match(line.strip())
+        if not m:
+            continue
+        ymd, hms, sign, oh, om = m.groups()
+        try:
+            t = float(calendar.timegm(time.strptime("%sT%s" % (ymd, hms), "%Y-%m-%dT%H:%M:%S")))
+        except ValueError:
+            return None
+        if sign:
+            off = int(oh) * 3600 + int(om) * 60
+            t += -off if sign == "+" else off
+        return t
+    return None
 
 
 def own_event(e, seat, session=None):
@@ -568,10 +670,13 @@ def census(world, ctx):
         rows.append({"kind": "bridge", "what": "ArchBig's lock", "act": "filed",     # doubt files
                      "why": "the bridge check failed: %s: %s" % (type(e).__name__, e)})
     for d in debts_of(ctx["owner"]):
-        rows.append({"kind": "debt", "what": "%s: %s" % (d.get("kind"), d.get("what")), "act": "filed",
-                     "why": "still owed at the agent's end; undo: %s" % (d.get("undo") or "none recorded"),
-                     "token": d.get("token"), "keyed": bool(d.get("key")), "plan": bool(d.get("plan")),
-                     "at": d.get("at"), "game": _debt_game(d)})
+        row = {"kind": "debt", "what": "%s: %s" % (d.get("kind"), d.get("what")), "act": "filed",
+               "why": "still owed at the agent's end; undo: %s" % (d.get("undo") or "none recorded"),
+               "token": d.get("token"), "keyed": bool(d.get("key")), "plan": bool(d.get("plan")),
+               "at": d.get("at"), "game": _debt_game(d), "debt_kind": d.get("kind")}
+        if d.get("lock_gen") is not None:
+            row["lock_gen"] = d["lock_gen"]
+        rows.append(row)
     for c in ctx["clones"]:
         rows.append(check_clone(world, c, ctx.get("carried", False)))
     if ctx["kind"] == "session" and ctx.get("seat"):
@@ -627,6 +732,48 @@ def run(world, ctx):
 
 # ---------------------------------------------------------------- re-measure what is filed (ops_watch, sweep)
 
+def _is_scene_debt(debt):
+    """Is this registered debt or filed debt row of kind `scene`?"""
+    if not isinstance(debt, dict):
+        return False
+    if debt.get("kind") == "scene":
+        return True
+    if debt.get("kind") == "debt":
+        if debt.get("debt_kind"):
+            return debt.get("debt_kind") == "scene"
+        return str(debt.get("what") or "").startswith("scene: ")
+    return False
+
+
+def scene_superseded(world, debt, fallback_at=None):
+    """RIMMANDRAKE_PAY_SCENE_DEBT_WHEN_ITS_GAME_RELOADS: -> reason string when a `scene` debt (a staged review map)
+    is superseded by a later driver-lock claim of its game, else None. Non-scene debts (setting, other) always return
+    None: forced settings survive a save reload until the game restarts (void_debt) or wrapup.restore puts them back."""
+    if not _is_scene_debt(debt):
+        return None
+    at = debt.get("at") or fallback_at
+    g = _debt_game(debt)
+    try:
+        claimed_at, cur_gen = world.game_claimed(g)
+    except Exception:  # noqa: BLE001  unmeasured: the debt stands
+        return None
+    if claimed_at is None and cur_gen is None:
+        return None
+    debt_gen = debt.get("lock_gen")
+    if (isinstance(debt_gen, int) and not isinstance(debt_gen, bool) and debt_gen > 0
+            and isinstance(cur_gen, int) and not isinstance(cur_gen, bool) and cur_gen > 0):
+        if cur_gen > debt_gen:
+            when = " at %s" % _iso(claimed_at) if claimed_at is not None else ""
+            return "later claim of game %s (gen %d > %d%s)" % (g, cur_gen, debt_gen, when)
+        if cur_gen == debt_gen:
+            return None                         # same claim that owed the scene: never clear on clock skew
+    if claimed_at is None or not at:
+        return None
+    if str(at) < _iso(claimed_at - VOID_MARGIN_S):
+        return "later claim of game %s at %s" % (g, _iso(claimed_at))
+    return None
+
+
 def void_debt(world, debt, fallback_at=None):
     """-> the relaunch time (ISO) when the debt died with its game's exited process, else None."""
     at = debt.get("at") or fallback_at
@@ -643,8 +790,8 @@ def void_debt(world, debt, fallback_at=None):
 def row_standing(world, row, rec):
     """Is this filed row's debris still there?"""
     k = row.get("kind")
-    if k == "debt" and void_debt(world, row, rec.get("at")):
-        return False                            # owed to a game process that has exited
+    if k == "debt" and (void_debt(world, row, rec.get("at")) or scene_superseded(world, row, rec.get("at"))):
+        return False                            # owed to an exited game process or a superseded staged scene
     if k == "clone":
         if check_clone(world, row["what"], False)["act"] not in ("filed", "unmeasured"):
             return False
@@ -684,7 +831,7 @@ def aged_debts(now=None, world=None):
         d = _read_json(f)
         if not isinstance(d, dict):
             d = None                            # unreadable or not an object: stands as unreadable
-        if d is not None and world is not None and void_debt(world, d):
+        if d is not None and world is not None and (void_debt(world, d) or scene_superseded(world, d)):
             continue
         if d is None or str(d.get("at") or "") < cut:
             out.append(d or {"token": os.path.basename(f)[:-5], "what": "unreadable debt file"})
@@ -692,17 +839,23 @@ def aged_debts(now=None, world=None):
 
 
 def pay_void_debts(world):
-    """Move every registered debt owed to an exited game process to resolved/ (the record) and off the register.
-    -> how many."""
+    """Move every registered debt owed to an exited game process, or scene debt superseded by a later claim of its
+    game, to resolved/ (the record) and off the register. -> how many."""
     n = 0
     for f in sorted(glob.glob(_p("debts", "*.json")) + glob.glob(_p("debts", "filed", "*.json"))):
         d = _read_json(f)
-        rel = void_debt(world, d) if isinstance(d, dict) else None
-        if not rel:
+        if not isinstance(d, dict):
             continue
-        log = "Player-prev.log" if _debt_game(d) == "a" else "Player.log.prev"
-        d["resolved"] = {"at": _iso(_now()), "why": "void: owed at %s to a game process that exited by %s (%s)"
-                                                     % (d.get("at"), rel, log)}
+        rel = void_debt(world, d)
+        if rel:
+            log = "Player-prev.log" if _debt_game(d) == "a" else "Player.log.prev"
+            why = "void: owed at %s to a game process that exited by %s (%s)" % (d.get("at"), rel, log)
+        else:
+            why_scene = scene_superseded(world, d)
+            if not why_scene:
+                continue
+            why = "paid: scene debt owed at %s superseded by %s" % (d.get("at"), why_scene)
+        d["resolved"] = {"at": _iso(_now()), "why": why}
         _write_json(_p("resolved", "debt-" + os.path.basename(f)), d)
         try:
             os.remove(f)
