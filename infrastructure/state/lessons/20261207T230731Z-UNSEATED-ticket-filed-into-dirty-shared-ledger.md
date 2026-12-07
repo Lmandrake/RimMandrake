@@ -1,0 +1,1 @@
+A ticket filed into a dirty shared ledger shard (another agent's uncommitted BENCH.jsonl) is invisible to ticket.py and to origin until that shard lands; file from a clean worktree and push, or the ticket exists only on one machine.
