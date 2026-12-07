@@ -29,6 +29,7 @@ work that it names. For other kinds of work, read `skills/BY_WORK.md`.
 
 ## Split of work
 
+- `rm-findings-judge.timer` runs the daily findings judgment and the Friday memory sweep (a model judgment, not a Dispatcher measure).
 - **The Dispatcher measures** (no AI).
   - `src/RimMandrake/Utils/ops_watch.py` gathers every KPI family into
     `D:\ClaudeWork\rimmandrake\ops_watch\series\<family>.jsonl`.

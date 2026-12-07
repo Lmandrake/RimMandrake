@@ -1,14 +1,14 @@
 # RimMandrake: a RimWorld 1.6 mod project (a Jawa scavenger clan on a desert world)
 - In any document of this project, a term marked ᴸ is a precision term defined in LEXICON.md (and the fleet tier it inherits).
 - Put only rules and pointers in this file. Put each rule's full text, the user's words and the evidence in the file that the rule points at.
-- Write each entry in Simplified Technical English. Write no provenance in an entry: git holds the history. Full text: `design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds rule lines and pointers only.
+- Write each entry in Simplified Technical English. Full text: `design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds rule lines and pointers only.
 
 ## Read these first
 
 - Read `PURPOSE.md`, which says what this repo is: an experimental agent software factory whose product is a game.
 - Read `infrastructure/agents/CHARTER.md`, the full process rulebook.
-- Before you add, repeat or retire a test, read the Principle of Impactful Evidence at the top of `infrastructure/agents/CHARTER.md`. Spend testing where the evidence is likely to change what the project does. Weigh that against the cost of the evidence.
-- Before you write a test that compares two runs, saves, pictures or files, read the rule at the top of `infrastructure/agents/CHARTER.md`: a test is as strict as the harm it guards, and no stricter. The comparison names what must match. The comparison ignores a difference that costs nothing.
+- Before you add, repeat or retire a test, read the Principle of Impactful Evidence at the top of `infrastructure/agents/CHARTER.md`.
+- Before you write a test that compares two runs, saves, pictures or files, read §A test is as strict as the harm it guards at the top of `infrastructure/agents/CHARTER.md`. The comparison names what must match. The comparison ignores a difference that costs nothing.
 - Read your own window file. The Conductorᴸ reads `infrastructure/agents/CONDUCTOR.md`.
 - Read `infrastructure/GAME_STATE_WORKFLOW.md` for the game cycle.
 - Read `infrastructure/agents/Agent_Policy.md` for this repo's application of the fleet ladder. Only that file holds it. Do not restate it.
@@ -45,7 +45,6 @@ These rules apply in every session, whatever the work.
 - Never write relentless in a live name, setting key, unit, printed line or page. `selftest_retired_word_gone.py` refuses one at `./publish`. `retired_loops_check.py` refuses such a unit or folder on the host. Name a thing for the pipeline that uses it (the Maturation Pipeline or the Workshop Pipelineᴸ), or by the plain name of what it does.
 - Each rename of a live path or name that says FOUNDRY or pulse is its own ticket. The tickets are listed in `design/RimMandrake/retired_eras_index_2026-11-18.md`.
 - FOUNDRY is not a seatᴸ. `rimflow` maps FOUNDRY to the Conductor's key (`RETIRED_SEATS` in `cli.py`). The FlowWorksᴸ lane does the same (`infrastructure/state/flowworks_lane.json`, field `seat`).
-- `rm-findings-judge.timer` runs the daily findings judgment and the Friday memory sweep.
 - Full text: `design/RimMandrake/standing_rulings.md` §The pipelines before the Maturation Pipeline are retired.
 
 ### Facts you cannot guess
@@ -54,30 +53,29 @@ These rules apply in every session, whatever the work.
 - A cold load on the full mod list is slow. A quicktest map takes about 90 s. So never restart the game only to look at the result. The figures: `design/RimMandrake/CLAUDE.history.md` and the `rimworld-load-round` skill.
 - `ModsConfig.xml` is the live mod list for the next load. Its path is `C:\Users\Mandrake\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Config\ModsConfig.xml`. To count active mods, parse it (`ET.parse(p).find("activeMods")`). Do not `grep` it. Do not use a mod count from a doc.
 - Do not restore the user's mod list. Leave ModsConfig on the tier that serves your work. There is no "restore before release" step.
-- Nobody plays the game during development. No game and no save belongs to the user. Only these things are protected: the next five bullets, a save that waits for the user's review (§Options he must LOOK at ship as a savegame) and a look that the user takes (§There are several live games). The user's OWNER hold and `./pipe off game:<name>` guard that look: the user looks at staged work on ArchBig or ArchSmall. Nothing else is protected.
-- Only the canonical world saves (`infrastructure/state/CANONICAL_SAVE.md`) are precious. All other saves are disposable.
+- Nobody plays the game during development, and no game or save belongs to the user. Protect only these: the canonical world saves (`infrastructure/state/CANONICAL_SAVE.md`); a save that waits for the user's review (§Options he must LOOK at ship as a savegame); and the user's look at staged work on ArchBig or ArchSmall, which the user's OWNER hold and `./pipe off game:<name>` guard. Every other save is disposable.
 - A test may remove things on any save that is not canonical.
 - Never put the game in fullscreen or in focus. The user controls the clock in a sitting.
 - Do not write a rule, a guard or a question that protects the user's play, games or saves. If you find one, delete it. Full text: `design/RimMandrake/standing_rulings.md` §Nobody plays during development.
 - Stop a broken game at once, on any game. Report the stop.
 - Ask "is this def in the game" through `game_defs.in_game(<Type>, <defName>)` (`src/RimMandrake/Utils/game_defs.py`). Never ask the def dump: it holds defs that Cherry Picker cuts, and every mod list loads Cherry Picker with `CherryPicker.SHIP.xml`. `lint_def_existence.py` refuses a new direct lookup. Detail: `infrastructure/state/facts/dump-is-pre-cherrypicker.md`.
-- Do not guess a defName, field or namespace. Read it from RimSage (`mcp__rimsage__*`, Windows Desktop only), the def, the About.xml or `measure`.
-- Get a number about a large artifact from `measure`, never from a scan (`block_blind_scan.py` refuses a scan). `0` means measured zero. If you do not know, the answer is `UNMEASURED`.
+- Read a defName, field or namespace from RimSage (`mcp__rimsage__*`, Windows Desktop only), the def, the About.xml or `measure`.
+- Get a number about a large artifact from `measure`, never from a scan (`block_blind_scan.py` refuses one).
 - Before you trust a count from an instrument, read the measured traps in `infrastructure/state/facts/instrument_traps.md`.
 - A comp on a plant overrides `CompTickLong()`, because `Plant` ticks only `TickLong()`.
 - To make a top-level `<Operation>` depend on a mod, guard it with `PatchOperationFindMod`/`Conditional`. `MayRequire` on a top-level `<Operation>` has no effect.
 - A member mod that is composed into `mandrake.rm.biomes` has no packageId of its own at runtime. A `MayRequire` that names a member id never loads.
-- A patch that matches nothing logs nothing. Detail: `skills/rimworld-modding/references/project-engine-facts.md`.
+- A patch that matches nothing logs nothing (`PatchOperationConditional` and `PatchOperationFindMod` both return true on no match). To learn whether a patch matches, run `skills/rimworld-modding/scripts/validate_patch.py --defs <Defs root>`: 0 matches on an inner operation is an ERROR. Detail: `skills/rimworld-modding/references/project-engine-facts.md`.
 - `modcheck run <Mod>` rewrites the live `ModsConfig.xml` (the expensive list).
 - When a new game does not start, read the FIRST exception in `Player.log`, not the loudest one.
 - Some tools have surprising side effects. Read `infrastructure/state/facts/tool_traps.md`. For the subagent watchdog, mid-session hooks and card gates, read `infrastructure/agents/Agent_Policy.md`. For `handoff.py` and two Conductor windows, read `skills/using-rimflow/references/traps.md`.
 - Trust a dump or a harvest only after its fingerprint matches the live mod set.
-- The frozen `official` dump is the only design target.
+- When you design against game defs, read the frozen `official` dump, never a `verification` dump (`infrastructure/GAME_STATE_WORKFLOW.md` §Dumps: which one is canon). To ask whether a def is in the game, still use `game_defs.in_game`.
 - Full text: `design/RimMandrake/standing_rulings.md` §Facts you cannot guess.
 
 ### Queue items are NAMED, not numbered
 
-- Name a queue item with the grammar in `~/.claude/CLAUDE.md`: `PROJECT_VERB_INTENTION_TWIST`. In this project, slot 1 of a new name is `RIMMANDRAKE`.
+- In this project, slot 1 of a new item name is `RIMMANDRAKE`.
 - The registry Id stays `rimmaster`.
 - The name forms `RIMMASTER_*`, `SUBJECT_INTENT_TWIST`, `…_1`, and the `B*`/`C*`/`D*`/`W*` names stay valid. Never rename an item that uses one.
 - To see how a name parses, run `rimflow namecheck <NAME>`.
@@ -86,21 +84,19 @@ These rules apply in every session, whatever the work.
 
 ### Known work is done directly; the pipeline is for what must be found out
 
-- The user decides what is right for the game. When the user is away, the Conductor decides for the user.
-- The pipeline is automation: it decides nothing about what is right.
+- The user decides what is right for the game. When the user is away, the Conductor decides for the user. The pipeline is automation: it decides nothing about what is right.
 - Work has two lines. On the direct line, the user and the Conductor see, decide, build and fix. The pipeline finds out what nobody knows yet and does that work by itself.
 - One test picks the line: is the right act already known? Known work goes on the direct line at once. A ticket is for work that must still be found out.
-- Find-out work keeps today's process until the 14-day count (`direct_record.py count`) is before the Conductor and the user.
+- Do not cut the pipeline's process for find-out work (a ticket that the pipeline works) until the 14-day count (`direct_record.py count`) is before the Conductor and the user.
 - Neither the user nor the Conductor is a required step for a common outcome. When one of them is there, that person's act replaces the ceremony that the pipeline needs when nobody is there.
-- Bring direct work into the record in the same sitting. The records are the single sources of truth: the mod's own state (version, bars, test rows, description), the tickets, and the pages of the pipeline components. Close a ticket that the direct work finished.
-- Neither line does work again because the other line did not tell it.
+- Bring direct work into the record in the same sitting, so that neither line does work again because the other line did not tell it. The records are the single sources of truth: the mod's own state (version, bars, test rows, description), the tickets, and the pages of the pipeline components. Close a ticket that the direct work finished.
 - When direct work and a pipeline record disagree, the record is wrong: correct it. The pipeline reads the mod as it now is.
 - No pipeline gate refuses, delays, repeats or judges again what the direct line did.
 - Open a known job in one line of the rimflow ledger and close it in one line: `rimflow direct open|close`. One worker holds a job from its start to its end.
 - Direct work that is not finished in the sitting stays one line in the rimflow ledger, marked as the direct line's. The pipeline starts nothing on it.
 - Mark each direct line `mine` or `open`. A `--direct` launch makes it `mine`. Change the mark only with `rimflow direct mark <id> mine|open`. Never offer or launch a `mine` line. Launch an `open` line once, by one worker.
 - Before the line of a known job that changes code closes, a run that did not make the change reads the changed files once: `fresh_reader.py read --fix <sha> <path>...`. A job that changes only text, data, art or records closes with no read.
-- A step that needs a hand while we learn is allowed: a step may be done by hand until the pipeline can do it. As soon as the way for the pipeline to do the step is known, build it. Until then the content moves on both lines at the same time.
+- While the pipeline cannot yet do a step, do the step by hand and move the content on the direct line and in the pipeline at the same time. As soon as the way for the pipeline to do the step is known, build it.
 - Change a rule, guard or process only on evidence that the change makes things better on average. One mistake, on either line, is not that evidence.
 - In the commit of each direct fix, say what the pipeline did not find. A program counts these for each mod.
 - The user's five acts, the user's holds and the account lines bind the direct line. So do the machine-safety brakes: the load line of a machine, the disk floor and the spend stop of a run.
@@ -110,15 +106,15 @@ These rules apply in every session, whatever the work.
 ### Mods keep their own state; all other work goes in the one list
 
 - Keep the open work of a mod in the folder of that mod: its version, bars, gaps, polish list and next version. The Maturation Pipeline works it.
-- Put all other work in one list, the rimflow ledger. Write the work there. Close the work there.
+- Put all other work in one list, the rimflow ledger. Write and close it there.
 - If a debt is only in a handoff, a log, a status page, a memory file, a result file or a reply, file it in the list.
 - The Workshop Pipeline (also named the List Pipeline) is the second pipeline and works the list. The Maturation Pipeline page shows it beside the mod pipeline, with its stages.
 - Take these answers from the Workshop Pipeline, not from a seat: what it does now, what is next, what closed, what stays open and why, what is escalated, and what is ready for the user's review.
 - Do not make a seat or a role that works the list by hand. Do not make the user the memory of the list. The Conductor monitors, works with the user, and rescues and repairs what must be done.
 - Treat a stage that needs the Conductor window to keep it running as a defect of the pipeline.
 - A trouble report names the outcome at risk, why the recovery was not enough, and the smallest act that clears it.
-- Make a page for the user as a view of the list, generated by one rule. Put a count of needs that have no home in the list beside the view.
-- Do not let a gate stop an agent until a record is reconciled.
+- Build each page for the user from the list by one rule (`owner_queue.is_his`). Beside it, put the count of needs that started somewhere and have no home in the list (`src/RimMandrake/Utils/no_home.py`).
+- Do not make a gate that stops an agent until it reconciles a record (§A fault of form is repaired where it is found).
 - Where a program can check the outcome, let the check decide that the work is done. A note does not decide it.
 - Write an idea that nobody has designed as a Pre-Design Concept: one file in `design/pre_design_concepts/`. Do not write it as a ticket or in `design/V2_DREAMS.md`. A Pre-Design Concept can be of any kind: a mod, a capability for a mod that does not exist yet, an agent, a pipeline or a tool. Rules: `design/pre_design_concepts/README.md`.
 - Any seat may add a concept, with no ticket and no ask. Write all that is known. Never shorten a concept.
@@ -138,25 +134,24 @@ These rules apply in every session, whatever the work.
 
 ### Correctness outranks seat ownership; wrong material is deleted
 
-- Fix a false statement on sight, in any file. Delete the wrong material. Do not supersede it. This rule is user-level.
-- In this repo, commit the fix at once, by explicit path.
+- Delete wrong material. Do not supersede it.
 - Full rule: `infrastructure/agents/CHARTER.md`. Also `design/RimMandrake/standing_rulings.md` §Correctness outranks seat ownership.
 
 ### Only five acts stay with the user; the Conductor may do the rest, mindfully
 
-- Agents decide nearly everything, art included.
+- Agents decide every call that is not one of the user's five acts, art included, inside the user's standing rulings. Only the Conductor changes a standing ruling, as its recorded act.
 - A judge agent makes each taste call, art included. The maker never makes it.
-- Log every delegated call with `--why "delegated: <class>"`. Never log it as the user's approval.
+- Log every delegated call with `--why "delegated: <class>"`.
 - Five acts stay with the user: a live flight test of a flyer; a replacement of art that the user kept, or the release of a keep mark; the pass at the user's walk (gameplay, fun, theme, UI); a money spend; publication outside the private repos.
-- When a keep mark is released, its open exceptions stay open.
+- Three exceptions to the kept-art act stay open to agents: the art-eval redraw, a geometric correction and the user's own sheet marks (`design/RimMandrake/delegation_policy.md` §2).
 - The Conductor window may do every other act that once needed the user. The Conductor window has its own seat key and no `RM_ROLE_UNIT`. No helper, seat, role or tick may do these acts.
-- Log each Conductor act with `--per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS --why "<act and reason>"`. Never log it as the user's words.
+- Log each Conductor act with `--per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS --why "<act and reason>"`.
 - Every delegated call and every Conductor act goes into the user's daily digest.
 - Four Conductor acts also name `lost:` and `undo:` in the `--why`: a cut of the user's OWNER bridge hold; a change to the account order or the leave line of the shared account; a deletion or overwrite of work that is not ours; a looser or removed bar.
 - The Conductor reviews every card for the user first. When a card is outside the five acts and has no evidence against the obvious answer, the Conductor acts now and alerts the user after.
 - The Conductor passes a mod past a stage gate when the evidence says pass: `maturation.py advance <Mod> --to <stage> --conductor-decision "<the decision and its evidence>"`, from the Conductor window. Do not ask the user for that pass.
 - A question goes to the user only with evidence that the user's insight, knowledge or ability is necessary for the answer. A wish to share the responsibility is not that evidence.
-- This delegation changes neither `~/.claude/CLAUDE.md` (no `push --force`) nor physical acts: a login, a screen that the user must look at.
+- When a task needs an interactive login or a screen that the user must look at, ask the user in words; the Conductor's delegation does not cover physical acts. The ban on `push --force` and history rewrites in `~/.claude/CLAUDE.md` still binds the Conductor.
 - Full text: `design/RimMandrake/standing_rulings.md` §Only five acts stay his; `design/RimMandrake/delegation_policy.md` §2.
 
 ### The Conductor speaks with the user's authority
@@ -170,11 +165,10 @@ These rules apply in every session, whatever the work.
 
 ### The user's authority on the ledger: one field per kind of authority
 
-- `--owner-said`: the user's words. You may fix typos and join the user's own sentences. Do not change the meaning. Nothing checks the quote except its shape.
+- `--owner-said`: the user's words. You may fix typos and join the user's own sentences. Do not change the meaning. No transcript proof runs. Nothing checks the quote except its shape.
 - `--by-card "<question → option>"`: a decision that the user took by cardᴸ. The label is our text. `src/RimMandrake/rimflow/card_capture.py` stamps the whole card from the card store, with the description of the option that the user picked.
 - `--per-ruling <item-id|event>`: a standing rulingᴸ, cited by reference. It stands until the user changes it.
 - `--why "…"`: your own words.
-- No transcript proof runs. Nothing checks a quote except its shape.
 - Full text: `design/RimMandrake/standing_rulings.md` §Owner authority on the ledger; the `using-rimflow` skill.
 
 ### Stops that the work did not cause: system failures, pipeline defects and asks for the user
@@ -184,14 +178,14 @@ These rules apply in every session, whatever the work.
 - The tickᴸ (`maturation_dispatch.py tick`) classes such a run `void_system`.
 - To void any run by hand, use `maturation_dispatch.py void <unit> --why "..."`. To reverse a void, use `unvoid`.
 - Do not refuse to void a run because its record is frozen or append-only.
-- A system kill credits only the tokens of the act in flight to its stage limit. Earlier recorded work stays counted.
+- After a system kill, give the tokens of the act that was in flight back to the stage ceiling. Work that the run recorded before the kill stays counted.
 - **The pipeline fixes its own defects.** The rule applies to any agent or program in the Maturation Pipeline. The rule covers defects in the pipeline's own machinery: code, tools, records, tests and the status page. When the fix is known and the defect passes test 1ᴸ (§Touching code has a cost), file the ticket with its acceptance test. Do the fix in the same run, tests first. Then publish, and say so.
 - Never apply a hand workaround to a pipeline defect without the permanent fix.
-- A mod's unbuilt bars still go through the stages.
+- The rule that the pipeline fixes its own defects covers only the pipeline's own machinery: a mod's unbuilt bars still go through the stages, and a mod fault that your run can fix, fix in your run (§Touching code has a cost).
 - **The Evidence-for-Ask rule** applies to every agent that would pause for the user. For every question and choice outside the user's five acts, take the obvious answer instead of the pause. Log it with `--per-ruling RIMMANDRAKE_ENACT_EVIDENCE_FOR_ASK_VERSION_ASKED_EVERY_TIME --why "delegated: evidence-for-ask: <the call and why>"`.
 - Pause only with concrete evidence against the obvious answer. Put that evidence in the question.
 - A question about one of the user's five acts also carries its evidence.
-- The pipeline locks a new mod at Design Versionᴸ 0.1.0. Do not ask the user for that version.
+- The pipeline locks a new mod at Design Versionᴸ 0.1.0 without asking the user.
 
 ### A fault of form is repaired where it is found; it never stops the work
 
@@ -200,7 +194,7 @@ These rules apply in every session, whatever the work.
 - A fault of substance is a fault in the work: the mod is wrong, the test is wrong, the run died, a machine or an account failed without a plan. A wait that ends by itself is neither kind of fault.
 - A gate that finds a fault of form does one of two things, in this order. First choice: the tool repairs the fault itself, writes a note, and the work continues. Otherwise: the tool returns the fault and its repair to the same agent, in the same run. The agent then repairs the fault and does the act again at once, with its context.
 - A fault of form never counts as a system fault. A fault of form never pauses a mod, voids a run, spends a trial or waits for a hand. A fault of form in the paperwork around a run is never a reason to call the run's result unknown.
-- A verdict about a mod reads the mod.
+- Base a verdict about a mod on the mod itself.
 - A program never sends the same refused input again unchanged.
 - Only a fault of substance may stop work. The stop names the fault and who repairs it. The stop starts that repair.
 - If you find a gate on a pipeline path that breaks this rule, repair the gate in the same run.
@@ -213,39 +207,34 @@ These rules apply in every session, whatever the work.
 
 ### No limit without the danger it guards
 
-- The user-level rule is loaded in every session (`~/dev/Lodestar/claude/global/37-limits-guard-a-named-danger.md`), and its full text is `~/dev/Lodestar/claude/rules/limits-guard-a-named-danger.md`. Its scope applies here.
-- Each limit names the danger that it guards and the evidence that the danger happens. Put this beside the number, on the boundary page under LIMITS, or in the brief.
-- A class of limits names its danger once. A call or test deadline is a hang guard (`call_deadline_lint.py`, `run_selftests.py`). Set it to at least 10 times the longest real run. A deadline is never a speed bar.
-- If a limit cannot name both its danger and its evidence, remove it. Do not tune it. If the limit is in pipeline machinery, fix it in the same run.
-- When the danger is real, guard it cheaply.
+- Every guard, test and limit rests on evidence. Keep a guard, test or limit only for a negative event that has happened, or that has a concrete case in normal use, and that has a negative impact (the limits below stay whatever their history), and make its cost proportional to that impact: use the cheapest guard that protects, never expensive ceremony or overengineering. A test is as strict as the harm it guards, and no stricter. Remove a guard, test or limit for an event that never occurred or that would have no negative impact; do not tune it. In pipeline machinery, remove it in the same run. Write a limit's danger and its evidence beside the number, on the boundary page under LIMITS, or in the brief.
+- A call or test deadline is a hang guard (`call_deadline_lint.py`, `run_selftests.py`).
 - These limits stay: the user's holds and stops; the spend stop of a run; the account lines; the machine-safety brakes.
 - Do not refuse an act because of a limit from before the Maturation Pipeline. Act, or ask the user first, quoting the decision's date and text.
 - Full text and the planned measurement: `design/RimMandrake/standing_rulings.md` §No limit without the danger it guards, and §A limit from before the Maturation Pipeline is suspect.
 
 ### No launched agent is told its spend
 
-- Never pass `claude --max-budget-usd`. With that flag, the harness states the spend every turn.
 - Never write spend, cap or remainder into a brief, footer, packet or resume prompt. A spend figure makes an agent less creative and makes it obsess on cost. One exception: when an account has 1% to 3% left, the account plan (`./acct`) sends a save warning and an emergency order to live runs. The save warning and the emergency order carry the numbers.
 - For a hard cap, use `spend_watchdog.wrap(argv, cap_usd)`, which stops the run from outside.
 - Full text: `design/RimMandrake/standing_rulings.md` §No launched agent is told its spend.
 
 ### Spend in weighted tokens; never hold the game for the user's look while the user is away
 
-- State every spend in weighted tokens. The one price table is `MODEL_PRICES` in `src/RimMandrake/rimflow/role_launch.py`.
+- The one price table is `MODEL_PRICES` in `src/RimMandrake/rimflow/role_launch.py`.
 - Do not hold live tests for the user's look while the user is away from the desktop. Keep the staged look as a save. Stage it again when the user is back. Give the game back to the tick.
 - Full text: `design/RimMandrake/standing_rulings.md` §Spend in weighted tokens.
 
 ### Nothing reaches the user unread
 
-- This rule is a user-level rule.
 - Here, a walkthrough is a zoomed capture of every station and connection. Examine each capture.
 - A naive judge is a fresh Opus that did not make the work.
-- For a big sheet, use `gpt_consult.py`.
+- For a big sheet, one that would take the user more than a few minutes to complete, use `gpt_consult.py`.
 - Full text: `design/RimMandrake/standing_rulings.md` §Nothing reaches the owner unread.
 
 ### An operational item is done only when it is running
 
-- This rule is a user-level rule. Here, an operational itemᴸ closes only with a live promise.
+- An operational itemᴸ closes only with a live promise.
 - Close it with `rimflow close <ID> --sha <sha> --live "unit=rm-foo.timer reading=<path> max_age=6h"`. The other promise forms are `unit=rm-foo.timer max_age=6h`, `hook=<file>`, `role=Operations max_age=2d` and `once: <why>`.
 - `rimflow` runs the check at close. `rimflow` refuses a close that it cannot prove.
 - `rm-deadman` (`deadman_check.py`) keeps rechecking every promise for as long as the item is closed. When a promise dies, `rm-deadman` reopens the same item (`rimflow live --result broken`) and records the outage.
@@ -259,11 +248,9 @@ These rules apply in every session, whatever the work.
 - Treat `D:\Luke\dev\RimMandrake` as a read-only mirror.
 - Land with `./publish`, which prints `PUBLISHED <sha>`. Skill: `clone-landing-commits`.
 - Keep file writes and commits in separate Bash calls. Hooks refuse a compound command whole.
-- Commit explicit paths only. Put the pathspec on the commit.
 - When more than 4 writers work at one time, they may use a clone pool of up to 16 reused clones.
 - The pool has two limits. The first is 16 clones in the pool. The second is free space on `/`, less the largest clone, under the disk floor, which is `slot_allocator.ops.disk_brake_free_gb` in the control store (`./pipe settings`). `scratch_clone.py` refuses a new clone at either limit.
 - The pool has one alarm, `disk.pool_breach`, which reads the same two limits. The alarm also fires on a helper clone that holds unlanded work after an idle hour.
-- Monitor the pool carefully, because clones multiply fast.
 - If a clone strands work or the free space on `/` goes under the disk floor, stop using the pool.
 - Commit a mod DLL together with its `.srchash`.
 - For pool reuse, the alarm details, the landing wrappers and per-writer state, read `design/RimMandrake/standing_rulings.md` §Git.
@@ -283,7 +270,7 @@ Transient/              output to LOOK AT, then bin    UNTRACKED (pins only)
 
 #### Transient
 
-- If a person reads the output once, put it in `Transient/`. If a program reads it, put it in `scratch/` under the agent storage root (`python3 ~/dev/Lodestar/bin/lib/agent_storage.py`), never the repo. If anyone reads it later, commit it in the repo, outside `Transient/`.
+- If a person reads the output once, put it in `Transient/`. If anyone reads it later, commit it in the repo, outside `Transient/`.
 - A Transient file lives about 14 days. Never keep the only copy of anything there.
 - Never cite a Transient file from a committed doc.
 - `Transient/` is untracked. An unpinned file lives only in the clone that wrote it, not on `D:\`, GitHub or the other seat. `*.decisions.json` files always stay tracked. To keep any other file, pin it with `python3 src/RimMandrake/Utils/transient_pin.py add <path>`.
@@ -340,7 +327,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 
 ### Never send the user to a computer you can reach yourself
 
-- The rule "Never send the user to a computer you can reach yourself" is set at user level. In this project, reach the other machine over Tailscale.
+- Reach the other machine over Tailscale.
 
 ### Skills
 
@@ -395,7 +382,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 ### Star Wars style naming is not Star Wars IP
 
 - Before you name a creature, plant or roster, pick a naming tier (`RM_` or the Utinni patch layer) or call a name canon, read `design/RimMandrake/biome_rulings.md` §"Star Wars style" naming is NOT Star Wars IP.
-- When a question about a naming tier or about provenance splits into sub-questions, stop. First ask whether the category itself is needed.
+- When a question about a naming tier (`RM_` or the Utinni patch layer) or about provenance starts to make sub-questions, stop. First ask whether that tier or provenance category is needed at all; decide inside it only after that.
 
 ### In-game LLM access is the Claude Code CLI, never a hosted API key
 
@@ -409,7 +396,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 
 - Before you design or build heat, sun, shade or a biome's climate, read `design/RimMandrake/standing_rulings.md` §Direct Sunᴸ, which holds the full text of every rule below. Design and migration: `design/RimMandrake/unified_direct_sun_heat_2026-10-19.md`.
 - No biome has its own heat kind, number or exception.
-- Treat hot water as physics. Hot water harms faster than its steam. The Scald is where such water is common.
+- Make hot water harm the same way on any map where it is, and faster than its steam. Hot water is not an exception of TerminalBiomes' Scald; the Scald is only where such water is common.
 - Never let an animal or pawn vanish without a sign that the player can read.
 - Baroque Biomesᴸ requires Direct Sun. Where Direct Sun ships is not decided: in Baroque Biomes, or as a stand-alone mod. Until the user decides, do not do the work of a stand-alone mod. Do not remove the stand-alone option.
 
@@ -450,7 +437,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 
 - Every mod has Mod Settings, with no exceptions.
 - The Mod Settings have an on/off switch for each major feature.
-- The Mod Settings have a tuning setting where a number is the experience.
+- Give the Mod Settings a tuning setting for each number that is the experience, such as a spawn rate, an interval or a damage scalar.
 - Each default equals the shipped behaviour.
 - The game still works when every switch is off.
 - A toggle that acts only on a newly generated map says so in its label.
@@ -501,7 +488,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 - Each mod keeps its own stations, its own verdict and its own build check. A station is one place on the walk map that the user looks at. The stations are listed in `design/concepts/<Mod>/version/walk_stage.json`.
 - Change no station number of a mod because another mod joined the walk. The grid key is the file `grid_key.md` that `walk_stage.py` writes into its capture folder (the folder that its READY line names). The grid key names the mod, the number and the cells of each station.
 - When one mod of a joint walk fails, do not fail, stop or send back another mod of the same walk.
-- A fast add is one idea built for a mod outside the whole pipeline (item `RIMMANDRAKE_BUILD_FAST_ADD_LANE_ONE_IDEA_NOT_WHOLE_PIPELINE`).
+- In a joint walk, a station that a fast add made for a mod is a station of that mod (§A fast add takes one small idea of the user's to the game).
 - Record the verdicts of a joint walk with `maturation.py joint-walk <file>`.
 - Full text: `design/RimMandrake/standing_rulings.md` §One walk may cover several mods.
 
@@ -539,7 +526,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 - Only the Conductor window may cut the user's OWNER hold before 45 min, with `--per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS --why "…; lost: …; undo: …"`.
 - Never cut the OWNER hold for a flyer's flight.
 - A ledger event in seat OWNER carries the user's authority but is not proof that the user's own hands acted. So an agent's `--owner-said` or `--by-card` event does not restart the user's 45-minute clock.
-- Nothing reads the user's input clock. When the user touches, leaves or returns to the machine, nothing is gated, delayed, yielded, requeued or aborted.
+- Nothing reads the user's keyboard or mouse clock. The user's touching, leaving or returning to the machine never gates, delays, yields, requeues or aborts anything; only the deliberate interactions of §The bridge is passed through one file start the OWNER hold's 45 minutes.
 - A seat may take a free game, deploy it and restart it. Any seat or role that needs the live game to finish a fix does this. A judge does this too. A mod does not wait a stage for a game that sits unused.
 - To take a free game, use `rimflow bridge take --idle-ok --for "<what>"` and `./game --idle-ok --why "<what>" ...`. Each such act goes in the user's daily digest, class `bridge idle`.
 - These still bind: the user's OWNER hold, the `./bridge` override, no flyer flight, and never fullscreen or focus the game.
@@ -564,7 +551,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 - The validated hash covers a mod's whole `## north star` section, prose included.
 - When north-star prose is false, correct the text and re-validate in the same sitting. Change no code.
 - Re-validate on the user's word or as the Conductor's act.
-- Write only prose that stays true in every validation state. `modcheck floor --all` measures the validation state.
+- In a mod's `## north star` section, write only prose that stays true in both validation states, DRAFT and VALIDATED (never "binds nothing until validated"). `modcheck floor --all` measures the state.
 - The traps of walk findings, and all other detail: `design/RimMandrake/standing_rulings.md` §North-star validation state (full text).
 
 ### A passing bar is an experience, never a tuning number
@@ -583,15 +570,14 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 
 ### Each mod has its own Design Version
 
-- The Design Versionᴸ rule (Semantic Versioningᴸ, Convergentᴸ and Divergentᴸ changes) is a user-level rule. In this repo, the unit of that rule is the mod.
-- Judge a change to a mod by this repo's own judge layer, which is Problem or Polish, the Polish list, Judge deferral and its grounds, and `-rc.N` review rounds before a pass.
+- In this repo, the unit of the Design Versionᴸ rule (Semantic Versioningᴸ, Convergentᴸ and Divergentᴸ changes) is the mod.
+- Judge a change to a mod by this repo's judge layer (`standing_rulings.md` §Mod Design Versions): a Problem stays in the current version; Polish goes to the Polish list; a ticket filed as current moves to the next version only by Judge deferral on its two grounds; a review round before a pass is `-rc.N`, not a PATCH.
 - The Conductor decides each move to a mod's Polish list (`version/polish.md` in its design folder). The Conductor also decides whether a change goes in the current Design Version or the next. The Conductor decides at filing and does not ask the user, as the user-level rule also says.
 - A helper that files a change names its recommendation: current version, next version or Polish list.
 - Before a mod's next Design Version opens, the user reviews its scope. The review is the user's hold, not one of the five acts.
 - For that review, the Designer writes `design/concepts/<Mod>/version/next_version/scope_proposal_<version>.md`. Each block says what the player would see, its size and a recommendation.
 - The Conductor brings the page to the user. The version opens, and its bars lock, only on the user's answer, recorded with `--owner-said` or `--by-card`. VERSION.json names that event in `scope_answer`.
 - `maturation.py next-version` refuses a next version without that answer and names what is missing.
-- The pipeline locks a new mod at 0.1.0 without asking the user.
 - Put the git tag `mod/<Mod>/v<version>` on the pass commit of each version that passes. Push the tag.
 - To return to a version, check out its tag.
 - Full text: `design/RimMandrake/standing_rulings.md` §Mod Design Versions.
@@ -615,7 +601,6 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 - The round challenges only the checks of the bars that are new or changed in that version.
 - Every bar is in scope in two cases: a first version, which has only new bars, and a version whose previous version cannot be read.
 - The judge repairs each Problem in the round, test first.
-- Validation of a mod repair repeats by forks until a judge passes. Stop on a circle, the card's spend line or a real stop (`judge_beside.py`).
 - The round exits when it is done and each repair has its fresh validation.
 - A second round opens only on the Conductor's decision. A return to the stage after the round opens no round.
 - Full text: `design/RimMandrake/standing_rulings.md` §One blind round per mod version, new tests only.
@@ -633,16 +618,16 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 - A judge owes a look only to a bar that is new, changed or touched. Do not look again at a bar that an earlier walk passed and that nothing touched, even for a possible pixel change from a shared drawing file: let play reveal that change.
 - A new judge may be a fork of a prepared judge session. A prepared judge session has read its brief, the bars and the rules, and holds no evidence of the work.
 - No builder judges its own work. No judge has an exchange with the builder before its decision.
-- The design names the parts that are built and the tickets of the parts that are not. The tick and the launchers do only what is built. Do not do an unbuilt part by hand.
+- Until a build ticket of the report-cards design lands (`design/specs/2026-12-01-stages-are-report-cards/design.md` §14), the tick and the launchers keep doing what they did. Do not act out an unbuilt part of that design by hand.
 - Design: `design/specs/2026-12-01-stages-are-report-cards/design.md`. Full text: `design/RimMandrake/standing_rulings.md` §A stage is a report card.
 
 ### A small change can land after an offline check
 
 - Land a Tweak with `./tweak <Mod> -m "<change>" <edited paths…>`. A Tweak runs the related offline checks and one blind review of the change. A review repair gets one fresh read.
-- `./tweak` checks the changed mod inputs in sequence. `./tweak` uses the Git push guards. `./tweak` takes no tree-check slot.
+- `./tweak` runs only the checks that its changed mod inputs need (XML parse, static-state, settings, launch gate, texture), one at a time. `./tweak` lands through the shared push lock, the pre-push hooks and the same-mod landing fence, and does not wait for a `./publish` tree-check slot.
 - Use `./publish` for pipeline files.
 - Use `--deploy <Game>` to plan and copy the landed mod to that game's Mods folder.
-- A Tweak adds zero bars. A Tweak keeps the version, stage and walk state. A Tweak's receipt is in the mod's folder. The receipt keeps the deeper checks for a later large change. A gathered walk is optional.
+- A Tweak adds zero bars and keeps the version, stage and walk state. A Tweak lands one receipt, `design/concepts/<Mod>/version/tweaks/<id>.json`, with the Design Version, paths, check readings, readers, date and deferred observations for a later large change. A look at gathered visual Tweaks (`walk_stage.py tweaks <Mod>`) is optional and creates no station.
 - Take an eligible new bar and station through fast add. Take failed bars, higher-risk changes and live evidence through the full pipeline.
 - Full text: `design/RimMandrake/standing_rulings.md` §A small change can land after an offline check. Command and boundary: `design/specs/2026-12-01-tweak-process/`.
 
@@ -684,7 +669,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 - The builder keeps the game until the last judge has decided.
 - For a mod's line items, repeat the judge loop via forks until a judge passes. Stop on any of these:
   - a circle: a broken earlier fix, a repeated fault key, or line items that alternate on a shared file;
-  - the card's spend line;
+  - the card's spend line (the stage ceiling, `stage_ceiling_tokens`);
   - a real stop (`judge_beside.py`).
 - The rule of a fresh judge beside the live game does not change the blind round of a version (Stages 4 and 5), the fresh reader of a code fix or any other blind boundary (§Touching code has a cost).
 - The step, its mechanics and their cost: `src/RimMandrake/rimflow/roles/builder.md`, the block "The fresh judge beside the game". Full text: `design/RimMandrake/standing_rulings.md` §A fresh judge beside the live game.
@@ -735,7 +720,6 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 - When the relation between a change and a check cannot be read, that check runs again.
 - Run a full pass only as a named act with its reason, never as a default or a safety step.
 - At `./publish`, whole-tree checks name their inputs. A check runs when its inputs, its file or an import changes.
-- A publish with no pipeline tests uses a separate check lane.
 - A whole-tree check that is already red on origin rings its alarm. `./publish` refuses a change that touches the cause or adds a failure. Publish selection and evidence: `design/specs/2026-12-01-publish-door-delta/`.
 - Never tell the user that all checks must run again after a small change. Name the checks that the change touches.
 - A test declares the files or parts that it reads, never a whole folder, tree, suite or `*`. A check that truly reads a whole unit states why in `whole_why`.
@@ -769,7 +753,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 - For every other sitting repair, show the check FAIL on a planted fault or known-bad state and PASS on the real build. Record both readings beside the row.
 - A needed check whose repair cannot be shown both ways stays not counted (UNMEASURED), never PASS, and keeps an owner.
 - When the mod is wrong and the judge or driver can fix it, fix it in the sitting: a before/after test (red on the parent, green on the fix), the fix, and the check shown passing. Then one fresh reader, a run that did not make the fix, reads only that fix, once.
-- A line item that fails after its card completed opens each card whose exit reads it. No stage record moves back, and no run ends for it (`report_cards.py`).
+- When a line item (a bar with the check that decides it) fails after its report card completed, each card whose exit reads it reads open until its rows are green. The same run repairs it; no stage record moves back and no run ends (`report_cards.py`).
 - Of the sitting's faults and checks, file only a mod fault that could not be fixed in the sitting, or a bar left undecided. File it with the evidence why, before the run ends.
 - A run that edits a deciding test records its red run with `maturation.py red-seen` before it closes.
 - A resume never crosses a blind boundary. A blind judge, the fresh reader of a fix, an examiner, a challenger and the coverage judge always start fresh.
