@@ -1,0 +1,5 @@
+FAIL D:\ClaudeWork\scratch\fwproofs\fountain_plant_motion.json AssertionError("rows not all PASS: [('FLQ_distinct_liquid_motion', 'PASS'), ('FLQ_freeze_and_painted_fallback', 'FAIL'), ('FLQ_no_new_error_line', 'PASS')]")
+[bridge split] 35.1 s wall: load 0.3 / ticks 14.3 / reads 1.3 / other 4.6 / outside calls 14.7 s
+[bridge split] WARN 126 calls of jawa/mod_settings_fields (0.7 s): batch them
+[bridge split] WARN 97 calls of rimbridge/list_logs (0.1 s): batch them
+[bridge split] WARN 79 calls of jawa/safe_advance (14.3 s): batch them
