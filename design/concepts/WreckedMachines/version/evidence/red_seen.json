@@ -156,17 +156,17 @@
   "test_blob": "016e5f3869e1442c6c7743b5aff128a21e2d47e2"
  },
  "sc_text_names_no_setting": {
-  "at": "2026-12-06T06:12:55Z",
+  "at": "2026-12-07T00:56:42Z",
   "command": "python3 -c \"import sys; sys.path[:0]=['src/RimMandrake/WreckedMachines','src/RimMandrake/Utils','src/RimMandrake/Utils/modcheck']; import validation as V; from suite import TestContext; t=TestContext(None); t.session=None; dict(V.suite.chains)['scene_text_names_no_setting'](t); rows=[(c.name,c.verdict,str(c.detail)[:300]) for c in t.components]; [print(*r) for r in rows]; bad=[r for r in rows if r[1]!='PASS']; print('sc_text_names_no_setting:', 'PASS' if rows and not bad else 'FAIL', len(rows), 'components,', len(bad), 'not PASS'); sys.exit(0 if rows and not bad else 1)\"",
   "file": "src/RimMandrake/WreckedMachines/validation.py",
   "last": "sc_text_names_no_setting: FAIL 3 components, 1 not PASS",
-  "patch": "--- a/src/RimMandrake/WreckedMachines/Source/WreckedMachinesMod.cs\n+++ b/src/RimMandrake/WreckedMachines/Source/WreckedMachinesMod.cs\n@@ -225,7 +225,7 @@\n             if (Group(list, \"Where wrecks are found\", RimMandrake.Shared.SettingScope.NewMapsOnly, new[] { \"placeInRuins\", \"placeOnOrdinaryMaps\", \"ordinaryMapWreckChance\" }))\n             {\n                 list.CheckboxLabeled(\n-                    \"Wrecks lie in ancient ruins (new maps only)\",\n+                    \"Wrecks of the Jawa clan lie in ancient ruins (new maps only)\",\n                     ref placeInRuins,\n                     \"On (shipped default): the rooms of an ancient ruin on a new map hold wrecked machines, and now and then \"\n                     + \"an Ancient Component. Off: ruins hold none of either. Maps already made stay as they are.\");\n",
+  "patch": "--- a/src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_AutomatedSmelter.xml\n+++ b/src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_AutomatedSmelter.xml\n@@ -241,7 +241,7 @@\n        ================================================================== -->\n   <ThingDef ParentName=\"BuildingBase\">\n     <defName>RM_WM_AutomatedSmelter_Refurbished</defName>\n-    <label>refurbished automated smelter</label>\n+    <label>repaired automated smelter</label>\n     <description>An automated smelter refurbished from salvage by people who learned it from the wreck. The breaches are sealed, the coil loom is mostly original again, and a scavenged ancient component holds the thermal stage together.\\n\\nIt melts everything the original did, a whole mechanoid included, but it runs a little slower, breaks down more often, and cannot be overclocked. It can be carried.\\n\\nFactory buildings need factory hoppers for input and output. Needs factory floor.</description>\n     <drawerType>MapMeshAndRealTime</drawerType>\n     <graphicData>\n",
   "patch_files": [
-   "src/RimMandrake/WreckedMachines/Source/WreckedMachinesMod.cs"
+   "src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_AutomatedSmelter.xml"
   ],
-  "patch_sha": "2fe5981685cc3eea",
+  "patch_sha": "33ce2284ecb76c6d",
   "rc": 1,
-  "test_blob": "b12574e1f36842ce6dbc8b5e4f14f995b6d725b3"
+  "test_blob": "32aa08b551d646d0376de3548ce7f23dff7f107b"
  },
  "sc_wreck_link_tags": {
   "at": "2026-11-27T15:23:03Z",

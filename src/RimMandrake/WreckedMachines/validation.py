@@ -2186,18 +2186,14 @@ def _star_wars_names():
     own list of what is canon. None when the library cannot be read or reads as too few names to be believed (then the scene
     says so and reports nothing). Before 2026-11-27 this read backticked words of biome_rulings.md, which names no canon thing
     in backticks: the list was the one word `None`, so the check saw no Star Wars name and then hit the proof type's own
-    "LEVEL none" line."""
-    lib = os.path.join(HERE, "..", "..", "..", "design", "RimStarWars", "canon_references")
+    "LEVEL none" line. Since 2026-12-06 the names are read from canon_names.txt beside this file, made from the library, so
+    the check reads only its declared inputs (a judge's room holds no library); selftest_wm_text_check_room.py keeps the
+    list equal to the library."""
     try:
-        entries = [n for n in os.listdir(lib) if os.path.isdir(os.path.join(lib, n)) and re.match(r"[a-z][a-z0-9_]+$", n)]
+        with open(os.path.join(HERE, "canon_names.txt"), encoding="utf-8") as f:
+            names = {ln.strip() for ln in f if ln.strip() and not ln.startswith("#")}
     except OSError:
         return None
-    names = set()
-    for n in entries:
-        if n.startswith("droid_"):
-            names.add("droid")
-        elif len(n) >= 4:
-            names.add(n.replace("_", " "))
     return sorted(names) if len(names) >= 50 else None
 
 
@@ -2215,7 +2211,7 @@ def scene_text_names_no_setting(t):
             sha = subprocess.run(["git", "-C", HERE, "rev-parse", "--short=10", "HEAD"], capture_output=True, text=True).stdout.strip()
             names = _star_wars_names()
             if names is None:
-                raise ExpectationFailed("start: the canon library design/RimStarWars/canon_references could not be read as a list of names")
+                raise ExpectationFailed("start: the canon names (canon_names.txt beside validation.py) could not be read as a list of names")
             st["words"] = SETTING_WORDS + tuple(names)
             t._current.detail = "commit %s, %d words" % (sha or "UNREAD", len(st["words"]))
             START_MARK(t, "sc_text_names_no_setting")
