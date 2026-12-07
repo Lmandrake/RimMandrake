@@ -7,6 +7,7 @@ import re
 import shlex
 import shutil
 import subprocess
+import sys
 import tempfile
 
 import clone_park
@@ -213,6 +214,9 @@ def return_strays(stranded=None, returner=None):
     out = []
     try:
         if stranded is None:
+            utils = str(Path(__file__).resolve().parent.parent / "Utils")
+            if utils not in sys.path:
+                sys.path.insert(0, utils)
             import scratch_clone
             stranded = scratch_clone.scratch_stranded().get("stranded") or []
         for path in stranded:

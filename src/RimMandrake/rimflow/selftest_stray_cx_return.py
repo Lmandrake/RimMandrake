@@ -3,12 +3,14 @@
 (OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL, 2026-12-07: cx-harness-repair-cause-4c678ad7 kept a duplicate commit for 40 min).
 
 A fake returner and a fake stranded list; nothing outside a temp dir is touched."""
+import importlib.machinery
+import importlib.util
 import os
 import sys
+import types
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-sys.path.insert(0, os.path.join(HERE, "..", "Utils"))
 import job_clone_return as J  # noqa: E402
 
 FAILS = []
@@ -39,6 +41,43 @@ def main():
     lines = J.return_strays(["/s/B/cx-a-1"], returner=boom)
     check("a returner that raises is said, never raised", len(lines) == 1 and "could not look" in lines[0], lines)
     check("an empty stranded list does nothing", J.return_strays([], returner=fake) == [])
+
+    # rm-clone-return.service runs detached_helper.py return --all with only rimflow/ on sys.path (no Utils/).
+    utils_real = os.path.realpath(os.path.join(HERE, "..", "Utils"))
+    saved_path, saved_mod = list(sys.path), sys.modules.pop("scratch_clone", None)
+    sys.path[:] = [p for p in sys.path if os.path.realpath(p) != utils_real]
+
+    class _ScratchFinder:
+        def find_spec(self, fullname, path, target=None):
+            if fullname != "scratch_clone":
+                return None
+            real = importlib.machinery.PathFinder.find_spec("scratch_clone", sys.path)
+            if real is None:
+                return None
+            return importlib.util.spec_from_loader("scratch_clone", _ScratchLoader())
+
+    class _ScratchLoader:
+        def create_module(self, spec):
+            mod = types.ModuleType("scratch_clone")
+            mod.scratch_stranded = lambda: {"stranded": ["/s/BENCH/cx-good-default"]}
+            return mod
+
+        def exec_module(self, module):
+            pass
+
+    finder = _ScratchFinder()
+    sys.meta_path.insert(0, finder)
+    try:
+        default_lines = J.return_strays(returner=fake)
+    finally:
+        sys.meta_path.remove(finder)
+        sys.modules.pop("scratch_clone", None)
+        if saved_mod is not None:
+            sys.modules["scratch_clone"] = saved_mod
+        sys.path[:] = saved_path
+    check("default stranded lookup imports scratch_clone without Utils on sys.path",
+          default_lines == ["stray cx-good-default: freed"], default_lines)
+
     print("selftest_stray_cx_return: %s (%d failed)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
     return 1 if FAILS else 0
 
