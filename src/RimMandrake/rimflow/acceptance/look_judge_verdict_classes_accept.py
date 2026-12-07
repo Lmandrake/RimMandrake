@@ -568,7 +568,10 @@ def main():
         room_6 = os.path.join(tmp, "room_6")
         crit_6 = {"real_bug_bar": "Kernel returns positive output on zero input"}
 
+        coverage_calls = []
+
         def runner_cov_only(packet, launch, attempt, retry_errors):
+            coverage_calls.append(list(retry_errors or []))
             # Well-formed refusal citing only Kernel.cs, leaving selftest_salvage.py uncited
             v = {
                 "verdict": "REFUSE", "item": packet["look_id"], "family": "blind_round", "sha": sha,
@@ -589,10 +592,13 @@ def main():
                 root, {"mod": MOD, "kind": "blind_round", "sha": sha}, room_6, ["real_bug_bar"],
                 "judge.md", crit_6, runner_cov_only, test_table=tt,
             )
-            cov_ok = (sealed_6.get("verdict") == "REFUSE"
+            cov_ok = (len(coverage_calls) == 2 and not coverage_calls[0]
+                      and any("coverage: given inputs" in error and "selftest_salvage.py" in error
+                              for error in coverage_calls[1])
+                      and sealed_6.get("verdict") == "REFUSE"
                       and len(sealed_6.get("refusals") or []) == 1
                       and any("coverage: given inputs" in n for n in (sealed_6.get("form_notes") or [])))
-            cov_got = (sealed_6.get("verdict"), sealed_6.get("form_notes"))
+            cov_got = (coverage_calls, sealed_6.get("verdict"), sealed_6.get("form_notes"))
         except JB.Refused as exc:
             cov_ok, cov_got = False, str(exc)
         check("6b: input-coverage-only error after re-ask becomes a form_note instead of stopping the look",

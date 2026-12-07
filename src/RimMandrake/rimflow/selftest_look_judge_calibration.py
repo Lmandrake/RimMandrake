@@ -200,10 +200,12 @@ def t_a_case_goes_through_the_production_look():
               all(c["argv"][c["argv"].index("--model") + 1] == RL.launch_model(LJ.MODEL)
                   and EF.effort_args(LJ.MODEL) == c["argv"][c["argv"].index(EF.effort_args(LJ.MODEL)[0]):][:2]
                   for c in preps), [c["argv"] for c in preps])
+        prep_ids = [p["sid"] for p in preps]
         check("%s: each look forks its case's prepared session (--resume <prep> --fork-session)" % fam,
-              len(looks) == len(LJ.CASES[fam]) and all(
-                  "--fork-session" in c["argv"] and c["resume"] in {p["sid"] for p in preps} and c["sid"] != c["resume"]
-                  for c in looks), [(c["resume"], c["sid"]) for c in looks])
+              len(looks) == len(LJ.CASES[fam]) and len(set(prep_ids)) == len(LJ.CASES[fam])
+              and [c["resume"] for c in looks] == prep_ids
+              and all("--fork-session" in c["argv"] and c["sid"] != c["resume"] for c in looks),
+              (prep_ids, [(c["resume"], c["sid"]) for c in looks]))
         check("%s: each look runs in its own room built by build_room (scope bars and cut test table inside)" % fam,
               all("scope_bars.json" in c["packet"]["files"] and
                   "design/concepts/%s/version/test_table.json" % c["packet"]["mod"] in c["packet"]["files"]
