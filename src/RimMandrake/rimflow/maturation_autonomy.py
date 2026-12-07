@@ -1892,8 +1892,14 @@ def _route(root, cfg, s, f, row, ver, dstate, locked, open_items, fx_dunit=desig
         # a builder ended and resolved none of its refused bars: the cause is unknown until someone reads the run, so
         # one steward reads it and files what it finds (RIMMANDRAKE_TRIAGE_STALLED_BUILDER_GRAFFITI_WAITED_ON_HELPERS).
         # Never a second builder at the same refusals: the stop lifts only when a refused bar is resolved.
-        unit = (s.get("last_run") or {}).get("unit")
-        item = next((x.get("item") for x in s.get("launches") or [] if x.get("unit") == unit), None)
+        # Read the stopped run's unit from stop["why"] (not last_run): once the first steward ends while the stop still
+        # stands (e.g. before a pipeline fix crosses the verified pointer), last_run is that steward, which hashed a new
+        # key and launched a second steward naming the first steward as the stalled builder
+        # (RIMMANDRAKE_HUNT_TICK_KEPT_RENAME_STOP_AFTER_FIX_WRECKEDMACHINES, 2026-12-05 7:32 PM PST).
+        sm = re.match(r"^run (\S+) ended and ", str(stop.get("why") or ""))
+        unit = sm.group(1) if sm else (s.get("last_run") or {}).get("unit")
+        item = next((x.get("item") for x in (s.get("launches") or []) + (s.get("pilot_launches") or [])
+                     if isinstance(x, dict) and x.get("unit") == unit), None)
         key, after = _after_road_backs(s, "%s|offline_build|builder_stalled|%s" % (ver, _h([unit, stop.get("ids")])))
         _steward(row, "builder_stalled", key, stop.get("why"),
                  "builder run %s (item %s; its result file is <dispatcher state>/detached/%s.out.json, its end line is "

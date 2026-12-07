@@ -6412,6 +6412,16 @@ def clone_line(c):
     return "clone: level with origin/main%s" % (" (ahead %d, not yet pushed)" % c["ahead"] if c.get("ahead") else "")
 
 
+def running_code_part(rd):
+    """-> suffix naming the commit whose code the tick loaded (e.g. a verified-pointer overlay under a newer HEAD),
+    or empty when no running_code reading is present on rd."""
+    if rd.get("running_code"):
+        return "; running code %s" % str(rd["running_code"])[:10]
+    if rd.get("running_code_why"):
+        return "; running code UNMEASURED (%s)" % rd["running_code_why"]
+    return ""
+
+
 def status_lines(rd, now, unit_state=None):
     """`status`: the reading's age leads when it is older than two ticks (then nothing below it is current), and a
     "waiting on <unit>" whose unit has ended says DEAD, so a stopped tick cannot leave a dead run reading as live."""
@@ -6426,7 +6436,7 @@ def status_lines(rd, now, unit_state=None):
             "not writing it (%s %s; see journalctl --user -u rm-maturation-dispatch)" % (TICK_UNIT, t), rd["at_pac"])
     else:
         head = "reading at %s" % rd["at_pac"]
-    out = [head] + ([clone_line(rd["clone"])] if rd.get("clone") else [])
+    out = [head] + ([clone_line(rd["clone"]) + running_code_part(rd)] if rd.get("clone") else [])
     for mod, r in rd["mods"].items():
         txt = r.get("status") or r["why"]
         if r.get("klass") == "wait" or "waiting on" in (txt or ""):
@@ -7062,6 +7072,10 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
     if apply and aut:
         AUT.post_cards(rows, st, now, fx)
     rd = AUT.annotate(reading(cfg, rows, now), rows)
+    if code_at:
+        rd["running_code"] = code_at
+    elif code_why:
+        rd["running_code_why"] = code_why
     rd["pipeline_pause"] = PP.summary(pz)
     if lines_said:
         rd["spend_lines"] = lines_said
@@ -7142,7 +7156,8 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
         with open(os.path.join(d, "ticks.jsonl"), "a", encoding="utf-8") as f:
             f.write(json.dumps({"at": now, "decisions": {r["mod"]: [r.get("decision"), r.get("refused"), r.get("klass")]
                                                          for r in rows},
-                                "launched": rd["launched"]}) + "\n")
+                                "launched": rd["launched"],
+                                **({"running_code": code_at[:10]} if code_at else {})}) + "\n")
     # The page is built by its own unit (rm-maturation-page.timer), not here: as a child of the tick it ran in the tick's
     # cgroup, ~326 MB beside the tick's ~340 MB and 46 s of each tick's wall; the unit read 1G peaks and a 5 min tick at
     # its 1G MemoryMax (journal 2026-11-23 02:15-02:31 PST; RIMMANDRAKE_SLIM_TICK_MEMORY_PAGE_BUILD_HITS_ONE_GIG_TICK_TOOK_FIVE_MIN,
@@ -7545,7 +7560,8 @@ def main(argv=None):
         for mod, r in rd["mods"].items():
             print("%-20s %-7s %-13s %s" % (mod, r.get("klass"), r["decision"], r.get("status") or r["why"]))
         if isinstance(rd.get("clone"), dict):   # the journal shows the clone's state and its sync, stale_clone included
-            print("%s%s" % (clone_line(rd["clone"]), "; %s" % rd["clone_sync"] if rd.get("clone_sync") else ""))
+            print("%s%s%s" % (clone_line(rd["clone"]), "; %s" % rd["clone_sync"] if rd.get("clone_sync") else "",
+                              running_code_part(rd)))
         for x in rd.get("needs_conductor") or []:
             if x.startswith("stale_clone"):
                 print(x)

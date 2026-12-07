@@ -372,7 +372,7 @@ def _check_tick_repair_landing(repo, path, pointer, head):
           "convergence": lambda root, rd: None}
 
     def forecast():
-        return MD.tick(repo, cfg, False, fx=fx, now=NOW)["mods"][mod]
+        return MD.tick(repo, cfg, False, fx=fx, now=NOW)
 
     # Give the tick one act to send, independent of stage logic or the host's live controls.
     with (patch.object(MD, "sdir", return_value=repo),
@@ -384,16 +384,25 @@ def _check_tick_repair_landing(repo, path, pointer, head):
           patch.object(MD.PC, "off", return_value=None),
           patch.object(MD, "decide", side_effect=lambda *a, **kw: (
               [{"mod": mod, "decision": "launch", "why": "steward owed"}], [mod]))):
-        behind = forecast()
+        behind_rd = forecast()
+        behind = behind_rd["mods"][mod]
         # The pointer has reached HEAD, so the next tick runs HEAD's bytes.
         with open(path, "w") as f:
             f.write("fixed = 2\n")
-        caught_up = forecast()
+        caught_up_rd = forecast()
+        caught_up = caught_up_rd["mods"][mod]
     why = str(behind["why"])
     check(behind["decision"] == "repairing" and why.startswith("repairing: ")
           and pointer[:12] in why and head[:12] in why and caught_up["decision"] == "would_launch",
           "the-tick-reads-the-code-it-runs: tick waits on the overlay and resumes at HEAD (%s, %s; %s)" % (
               behind["decision"], caught_up["decision"], why))
+    # RIMMANDRAKE_HUNT_TICK_KEPT_RENAME_STOP_AFTER_FIX_WRECKEDMACHINES (2026-12-05 7:32 PM PST): the reading and the
+    # clone status line must carry running_code so a runner clone overlaid behind HEAD never reads as if HEAD ran.
+    sl = "\n".join(MD.status_lines(dict(behind_rd, clone={"measured": True, "behind": 0, "ahead": 0}), NOW))
+    check(behind_rd.get("running_code") == pointer and caught_up_rd.get("running_code") == head
+          and ("running code " + pointer[:10]) in sl,
+          "the-tick-reads-the-code-it-runs: reading and status line record running_code (%r, %r, %r)" % (
+              behind_rd.get("running_code"), caught_up_rd.get("running_code"), sl))
 
 
 def t_a_killed_repair_run_is_no_repair():

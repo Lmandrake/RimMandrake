@@ -544,6 +544,34 @@ def stalled_main():
                                  NOW + 600, fx)
     ok(row_of(rows)["decision"] == "steward_spent" and not launches,
        "stalled 4 (control): the same stall never gets a second steward run", row_of(rows)["decision"])
+    # RIMMANDRAKE_HUNT_TICK_KEPT_RENAME_STOP_AFTER_FIX_WRECKEDMACHINES (2026-12-05 7:32 PM PST): after the first
+    # builder_stalled steward runs and ends while the stop still stands (e.g. its pipeline fix has not yet crossed the
+    # verified pointer), decide() sets last_run to that steward. builder_stalled must key and brief on the stopped
+    # builder named in stop["why"], never on last_run — otherwise every steward end hashes a new key and spawns another
+    # steward naming the prior steward as the stalled builder.
+    f_live = offline(["a", "b"], live=["rm-s"])
+    f_live["A"]["version"] = "0.1.0"
+    MD.decide(CFG, st, f_live, NOW + 700)
+    f_end = offline(["a", "b"], last_end=NOW + 750)
+    f_end["A"]["version"] = "0.1.0"
+    rows, launches = MD.decide(CFG, st, f_end, NOW + 1000)
+    rows, launches = AUT.resolve(REPO, dict(CFG, steward_enabled=True, steward_cap_tokens=2_000_000), st, f_end, rows,
+                                 launches, NOW + 1000, fx)
+    ok(st["mods"]["A"]["last_run"]["unit"] == "rm-s" and row_of(rows)["decision"] == "steward_spent" and not launches,
+       "stalled 4b: after the first steward runs and ends on an unlifted stop, last_run is the steward yet no second "
+       "builder_stalled steward launches", (st["mods"]["A"]["last_run"]["unit"], row_of(rows).get("decision"), launches))
+    # Even after a closed road back advances the key, the follow-up steward still names the stopped builder and its
+    # launch item (including pilot_launches), never the ended steward.
+    st["mods"]["A"]["steward"][r.get("steward_key")]["road_back_closed"] = NOW + 1100
+    rows, launches = MD.decide(CFG, st, f_end, NOW + 1200)
+    rows, launches = AUT.resolve(REPO, dict(CFG, steward_enabled=True, steward_cap_tokens=2_000_000), st, f_end, rows,
+                                 launches, NOW + 1200, fx)
+    r4c = row_of(rows)
+    ok(r4c.get("steward_kind") == "builder_stalled" and "rm-builder" in str(r4c.get("steward_need"))
+       and "RIMMANDRAKE_AUTOBUILD_A_TWO_BARS_LEFT" in str(r4c.get("steward_need"))
+       and "rm-s" not in str(r4c.get("steward_need")),
+       "stalled 4c: after a road back closes, the follow-up steward still names the stopped builder and its item, "
+       "not the ended steward", r4c.get("steward_need"))
 
     st = {"mods": {"A": {"stopped": {"ids": ["a"], "at": NOW, "why": "USD 99.00 spent, at the ceiling",
                                      "ceiling": True}}}}

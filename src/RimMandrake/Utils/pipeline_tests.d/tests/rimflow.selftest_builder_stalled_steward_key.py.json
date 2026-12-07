@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_builder_stalled_steward_key.py",
+  "seconds": 0.5,
+  "inputs": [
+    "src/RimMandrake/rimflow/maturation_autonomy.py",
+    "src/RimMandrake/rimflow/maturation_dispatch.py"
+  ],
+  "_why": "RIMMANDRAKE_HUNT_TICK_KEPT_RENAME_STOP_AFTER_FIX_WRECKEDMACHINES: builder_stalled keys/briefs on stopped builder unit, not last_run; tick records running_code in reading/ticks/status"
+}

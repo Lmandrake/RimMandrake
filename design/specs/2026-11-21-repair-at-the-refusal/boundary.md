@@ -73,7 +73,9 @@ for the Conductor's hand. The refusal texts of that night are in the dispatch st
   loaded, read before the tick's sync: in a runner clone (`verified_pointer.py`) with its overlay laid, the pointer;
   else HEAD; could_not_look where HEAD cannot be read. `repair_landing` reads a tip against it (True, False, or None
   for could not look), and the tick's code stamp (`cfg["_code"]`, which the books' "retry once the code changed"
-  reads) is that commit's rimflow tree, never HEAD's while the overlay runs older code.
+  reads) is that commit's rimflow tree, never HEAD's while the overlay runs older code. The tick also records
+  `running_code` in `reading.json`, `ticks.jsonl`, and its clone status/journal line so an overlaid runner clone never
+  reads as if HEAD ran (`RIMMANDRAKE_HUNT_TICK_KEPT_RENAME_STOP_AFTER_FIX_WRECKEDMACHINES`).
 - **the-trip-starts-a-repair.** At the fault limit the row reads `system_fault` and the tick starts one repair run
   with the faults' causes as its brief and says so in the row; when that run ends, the next tick clears the count by
   itself (a `cleared` entry naming the run). A second trip after a repair run of its own names the Conductor
