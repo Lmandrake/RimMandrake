@@ -320,10 +320,11 @@ def snapshot_setting(name, *, path=None, now=None, max_age_s=STALE_COPY_S):
         raise S.SettingUnreadable(f"{decl.name}: invalid snapshot value: {exc}") from exc
 
 
-def snapshot_settings(names, *, path=None, now=None, max_age_s=STALE_COPY_S):
+def snapshot_settings(names, *, path=None, now=None, max_age_s=STALE_COPY_S, doc=None):
     """Read several declared settings from one validated snapshot copy."""
     decls = [S._declaration(n) for n in names]
-    doc = read_copy(path=path, now=now, max_age_s=max_age_s)
+    if doc is None:
+        doc = read_copy(path=path, now=now, max_age_s=max_age_s)
     out = {}
     for decl in decls:
         if decl.name not in doc["settings"]:
@@ -348,9 +349,10 @@ def snapshot_holds(*, path=None, now=None, max_age_s=STALE_COPY_S):
     return out
 
 
-def snapshot_advancing(*, path=None, now=None, max_age_s=STALE_COPY_S):
+def snapshot_advancing(*, path=None, now=None, max_age_s=STALE_COPY_S, doc=None):
     """-> advancing mod list from the validated snapshot copy."""
-    doc = read_copy(path=path, now=now, max_age_s=max_age_s)
+    if doc is None:
+        doc = read_copy(path=path, now=now, max_age_s=max_age_s)
     if "mod_pipeline.advancing" not in doc["settings"]:
         raise S._missing(S._declaration("mod_pipeline.advancing"))
     adv = doc.get("advancing")

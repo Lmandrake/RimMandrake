@@ -2158,16 +2158,17 @@ def _file_game_pause_setting(path):
 
 def _game_pause_setting(path=None):
     """-> the game work pause: from the control store for the default path, or from an explicit test file path.
+    Reads advancing_mods from the one advancing list (`mod_pipeline.advancing`, in `pipe queue` order and membership).
     Raises when unreadable or malformed: a pause that cannot be read is never off."""
     explicit = _override_cfg_path(path)
     if explicit is not None:
         return _file_game_pause_setting(explicit)
     S = _store_settings()
-    snap = S.read_snapshot(("ticket_lane.game_work_pause.on", "ticket_lane.game_work_pause.reason",
-                            "ticket_lane.game_work_pause.advancing_mods", "ticket_lane.game_work_pause.since"))
+    snap, am = S.read_snapshot_and_advancing(("ticket_lane.game_work_pause.on",
+                                              "ticket_lane.game_work_pause.reason",
+                                              "ticket_lane.game_work_pause.since"))
     on = snap["ticket_lane.game_work_pause.on"]
     reason = snap["ticket_lane.game_work_pause.reason"]
-    am = snap["ticket_lane.game_work_pause.advancing_mods"]
     since = snap["ticket_lane.game_work_pause.since"]
     out = {"on": on, "reason": reason, "advancing_mods": am}
     if since:

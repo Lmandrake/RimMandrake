@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_ticket_lane_advancing_list.py",
+  "seconds": 10,
+  "inputs": [
+    "src/RimMandrake/rimflow/list_dispatch.py",
+    "src/RimMandrake/rimflow/control_settings.py",
+    "src/RimMandrake/rimflow/control_snapshot.py",
+    "src/RimMandrake/rimflow/control.py",
+    "src/RimMandrake/rimflow/selftest_ticket_lane_advancing_list.py"
+  ],
+  "_why": "Ticket lane reads mod_pipeline.advancing and retired ticket_lane.game_work_pause.advancing_mods stays deleted (RIMMANDRAKE_MERGE_TICKET_LANE_ADVANCING_LIST_INTO_ONE_STORE_KEY)"
+}

@@ -319,11 +319,6 @@ DECLARATIONS = registry((
                 "Operators lose the owner's words and reason for the game work pause.",
                 "The owner's orders of 2026-11-27 and 2026-11-29 set the game work pause words.",
                 _LANE_STEP, _LANE, ("game_work_pause", "reason")),
-    Declaration("ticket_lane.game_work_pause.advancing_mods",
-                ValueType("list", bounds=(0, 50), item=ValueType("str", bounds=(1, 64))), 1,
-                "Game tickets for non-advancing mods launch while game work is paused.",
-                "The owner allowed only Pyrelands and FlowWorks on 2026-11-29 while other mods wait.",
-                _LANE_STEP, _LANE, ("game_work_pause", "advancing_mods")),
     Declaration("ticket_lane.game_work_pause.since", ValueType("str", bounds=(0, 64)), 1,
                 "The Restricted-now section cannot show when the game work pause began.",
                 "Restricted-now displays pause start timestamps from list_dispatch settings.",
@@ -1866,6 +1861,30 @@ def read_snapshot(names, p=None, *, with_rev=False):
         raise SettingUnreadable(f"{', '.join(names)}: {cause}") from exc
 
 
+def read_snapshot_and_advancing(names, p=None):
+    """Read declared settings and the advancing list (`mod_pipeline.advancing` in `pipe queue` order and membership)
+    from one SQLite snapshot transaction (or one validated pushed snapshot copy on SteveDesktop)."""
+    decls = [_declaration(n) for n in names]
+    if p is None:
+        import control_snapshot as SNAP
+        if SNAP.use_snapshot():
+            doc = SNAP.read_copy()
+            return SNAP.snapshot_settings(names, doc=doc), SNAP.snapshot_advancing(doc=doc)
+    try:
+        with closing(C.read(p, timeout=READ_WAIT_S)) as db:
+            db.execute("BEGIN")
+            vals = {d.name: _stored(d, db) for d in decls}
+            base = [C.key(m) for m in _stored(_declaration("mod_pipeline.advancing"), db)]
+            rows = C._queue_rows(db)
+            adv = C._queue_order(rows, base) if rows else base
+            return vals, adv
+    except (SettingUnreadable, SettingMissing):
+        raise
+    except (C.Unreadable, sqlite3.Error) as exc:
+        cause = C._err(exc) if isinstance(exc, sqlite3.Error) else str(exc)
+        raise SettingUnreadable(f"{', '.join(names)}, mod_pipeline.advancing: {cause}") from exc
+
+
 def overlay_step(step, raw, p=None, *, source=None):
     """Return a copy of `raw` with every setting declared in `step` (optionally filtered to `source`) read from the
     store in one snapshot (or from SteveDesktop's pushed copy)."""
@@ -1960,13 +1979,15 @@ def _python_sources(root, tracked, needles):
             yield path, tree
 
 
-_SETTING_CALLS = frozenset({"setting", "overlay_step", "read_snapshot"})
+_SETTING_CALLS = frozenset({"setting", "overlay_step", "read_snapshot", "read_snapshot_and_advancing"})
 
 
 def setting_readers(root):
     """Tracked production Python callers of setting(), read_snapshot() or overlay_step(), for the boundary checks."""
     root = Path(root)
-    for path, tree in _python_sources(root, _tracked(root), ("setting(", "overlay_step(", "read_snapshot(", "control_settings")):
+    for path, tree in _python_sources(root, _tracked(root),
+                                      ("setting(", "overlay_step(", "read_snapshot(",
+                                       "read_snapshot_and_advancing(", "control_settings")):
         for node in ast.walk(tree):
             if isinstance(node, ast.Call) and (isinstance(node.func, ast.Name) and node.func.id in _SETTING_CALLS
                     or isinstance(node.func, ast.Attribute) and node.func.attr in _SETTING_CALLS):

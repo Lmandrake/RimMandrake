@@ -25,8 +25,9 @@ Offline simulation: yes. The tests run the real tick (`maturation_dispatch.tick`
 ## Words
 
 - **The advancing list**: `mod_pipeline.advancing` in the control store, in the order and membership of `pipe queue`
-  (`control.advancing_mods`). The ticket lane's copy is `ticket_lane.game_work_pause.advancing_mods` (kept while
-  `selftest_control_settings.py` asserts pre-move file equivalence and is held by live job `b51da2b6` in `hands_off.txt`).
+  (`control.advancing_mods`, `control_settings.read_snapshot_and_advancing`). The ticket lane reads the same list
+  (`ticket_lane.game_work_pause.advancing_mods` is retired; item
+  `RIMMANDRAKE_MERGE_TICKET_LANE_ADVANCING_LIST_INTO_ONE_STORE_KEY`).
 - **A mod that waits**: a mod with a concept folder that is not on the advancing list.
 - **The one reader**: `one_mod_rule.not_advancing`, which `control.blocking_run` reads for every admission, start check
   and `control.blocked` call. A run is game work of the mods its spec names (`mod`, `mods`) unless its spec says its

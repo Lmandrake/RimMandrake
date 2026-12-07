@@ -476,7 +476,8 @@ the owner hold. `selftest_art_passes_game_pause.py` checks these cases.
   the lane starts no run for a ticket of game work: no Work launch, bundle lead or member, Codex lane run, or intake name of an old ticket with no home. The
   one reading is `game_work` (pure) through `_off`, which every route reads. A ticket is game work when its home is
   `game:<anything>`, or when `mod_work` reads it as one mod's work or it names a mod's files (`names`) and that mod is
-  not in `advancing_mods`. Its row reads `off`, "game work is paused", with the reason, why it is game work and the
+  not in the advancing list (`mod_pipeline.advancing`, in `pipe queue` order and membership, read atomically with the
+  pause setting via `control_settings.read_snapshot_and_advancing`). Its row reads `off`, "game work is paused", with the reason, why it is game work and the
   command that lifts the pause. A live run is not stopped. With the pause off (or no such key in a readable file),
   every row is as before. A setting that cannot be read, or a mod reading that cannot be made, holds the ticket and its
   row reads `blind`, "could not look", never "not game work". The Maturation Pipeline's own runs are not the lane's and

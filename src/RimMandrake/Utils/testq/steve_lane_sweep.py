@@ -179,7 +179,7 @@ class World:
                 {"schema": snap.SCHEMA_VERSION, "rev": 1, "sent_at": self.snap_sent_at,
                  "sent_at_utc": stamp(self.snap_sent_at), "source_host": "Archmagi",
                  "settings": {"host_work_switch.switches": [], "ticket_lane.game_work_pause.on": False,
-                              "ticket_lane.game_work_pause.advancing_mods": [], "mod_pipeline.advancing": self.reg.get("mods", [])},
+                              "mod_pipeline.advancing": self.reg.get("mods", [])},
                  "owner_holds": {}, "mod_switches": {}, "all_switches": [], "advancing": self.reg.get("mods", [])},
                 self.snap_path,
             )

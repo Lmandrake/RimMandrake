@@ -840,7 +840,10 @@ def t_each_migration_step_keeps_every_launch_decision(tmp):
             if d.source == "src/RimMandrake/rimflow/list_dispatch.json":
                 assert S._source_value(store_cfg, d.key) == S._source_value(old_cfg, d.key), d.name
         assert LD._pause_setting() == LD._file_pause_setting(fixture_file)
-        assert LD._game_pause_setting() == LD._file_game_pause_setting(fixture_file)
+        assert LD._game_pause_setting() == {
+            **LD._file_game_pause_setting(fixture_file),
+            "advancing_mods": old_mod_cfg["advancing"],
+        }
         reading = {"load1": 15.0, "load5": 14.5, "load15": 14.0, "cores": 14}
         assert ML.over_line(reading) == ML.over_line(reading, old_cfg)
         assert ML.hand_hold(reading) == ML.hand_hold(reading, old_cfg)
