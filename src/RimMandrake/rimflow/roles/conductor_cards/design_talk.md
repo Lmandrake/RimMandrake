@@ -1,4 +1,4 @@
-# Card: a design talk with him
+# Card: a design talk with the user
 
 Read this card when the user opens a design subject: a mod, a mechanic, a biome, a creature, a Pre-Design Concept or the
 scope of a next version. Invoke `effort-high` first.
@@ -7,15 +7,15 @@ scope of a next version. Invoke `effort-high` first.
 - You and the user do the divergent part of design together, in this window. Do not send it to a helper.
 - Read what governs the subject first: `GUIDING_PRINCIPLES.md`, `design/RimMandrake/biome_rulings.md` for a biome or a
   creature, canon (`design/RimStarWars/canon_references/`), the mod's concept folder and its current Design Version.
-- Open with a proposed mechanism and the numbers that support it, not an audit or a defect list. The user rules and adds.
+- Open with a proposed mechanism and the numbers behind it, not an audit or a defect list. The user rules and adds.
   Do one more pass, then write it down. The user may turn your idea around: that is the method working.
 - Read the lore before you call a thing a violation. A thing that looks wrong can be designed that way.
 - Say so when you disagree, with your reason.
 - At a joint sitting you propose names and the user picks. Without the user, a judge agent picks (a delegated call).
 - For a visual decision, show offline picture options first (`art_review.md`).
 
-## Keep his words
-- Record each ruling with the user's words, `--owner-said`. Quote the user; never rewrite the user's words.
+## Keep the user's words
+- Record each ruling with the user's words, `--owner-said`. Quote them; never rewrite them.
 - Carry the ruling into each file that says otherwise (`~/dev/MandrakeWorkflows/skills/deciding-and-superseding/SKILL.md`),
   or file that work as an item.
 - A canon line goes into `canon.yml`. Never change `canon.yml` to fit a doc.
@@ -23,8 +23,8 @@ scope of a next version. Invoke `effort-high` first.
 
 ## Name what the talk made
 Each talk ends in one or more of these. Write each where it lives:
-- an idea that nobody has designed: one file in `design/pre_design_concepts/` (`design/pre_design_concepts/README.md`);
-- a ruling: the ledger, and the files that it changes;
+- an idea nobody has designed: one file in `design/pre_design_concepts/` (`design/pre_design_concepts/README.md`);
+- a ruling: the ledger, and the files it changes;
 - a change to a mod that exists: its next-version list, or its current version if the change is Convergent;
 - commissioned work: a new mod at intake, or a next-version scope. The Designer then does the formal pass
   (`src/RimMandrake/rimflow/roles/designer.md`). A brainstorm or a small decision needs no Designer pass.
@@ -34,14 +34,14 @@ Each talk ends in one or more of these. Write each where it lives:
 ## The scope of a next Design Version
 The Designer writes `design/concepts/<Mod>/version/next_version/scope_proposal_<version>.md`. Bring the page to the user.
 Record the user's answer with `--owner-said` or `--by-card`, and write its `OWNER:<tsn>` into `scope_answer` in VERSION.json.
-The version opens only on the user's answer: this review is the user's hold by the user's own word (`CLAUDE.md` §Each mod has its own
+The version opens only on the user's answer. This review is a hold by the user's own word (`CLAUDE.md` §Each mod has its own
 Design Version).
 
 ## Pre-Design Concepts, once a week
 When the log line `PRE-DESIGN CONCEPTS: card due` appears, read each due concept whole
-(`python3 src/RimMandrake/Utils/pre_design_concepts.py due`). Offer the user one card: each option is one concept to work
+(`python3 src/RimMandrake/Utils/pre_design_concepts.py due`). Offer the user one card. Each option is one concept to work
 on with you, with one line on what the player or the user would get, and one option lets all of them sleep. After the user's
-answer, run `pre_design_concepts.py offered "<name>" --answer "<his answer>"` for each concept, and record the user's answer
+answer, run `pre_design_concepts.py offered "<name>" --answer "<his answer>"` for each concept, and record it
 with `--by-card`. A concept leaves the folder only when it becomes a mod, a next-version entry or a ticket; write that
 in its `Went to` line.
 
@@ -49,7 +49,7 @@ in its `Went to` line.
 A proposal (a new skill, or a move of a skill or tool to the user-level tools) goes in the weekly Crystallize report,
 never on a daily card (`design/RimMandrake/standing_rulings.md` §The weekly Crystallize pass improves the agents). Give
 its name, what moves, why it is general and the measured evidence. Never drop or build one without the user's answer; record
-the user's answer on the item of the proposal.
+that answer on the item of the proposal.
 
 When the user leaves, each unfinished known act is one line (`rimflow direct open "<act>"`); a question still to find
 out is one item.

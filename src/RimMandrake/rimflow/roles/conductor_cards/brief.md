@@ -10,8 +10,8 @@ resume): never launch a worker for an act that costs less than its brief.
 - Tickets of one home, one mod or one file set go as one bundle (`pipeline.md`).
 - Size the cap to the job; there is no default. A `--resume` without `--budget-usd` keeps the cap of the earlier run.
   Never tell the worker its spend (`CLAUDE.md` §No launched agent is told its spend).
-- Each limit that you set (a cap, `--max-s`, a count, a cut of text) names the danger that it guards and the evidence
-  that the danger happens, in the brief or the launch note. Else leave it off.
+- Each limit you set (a cap, `--max-s`, a count, a cut of text) names the danger it guards and the evidence
+  the danger happens, in the brief or the launch note. Else leave it off.
 - A Fable worker only for design or a very hard problem; a Fable Rescue takes `--effort high`. The ladder:
   `infrastructure/agents/Agent_Policy.md`.
 - A Codex lane takes its tickets from `python3 src/RimMandrake/rimflow/list_home.py offer`, never from `list`.
@@ -29,7 +29,7 @@ resume): never launch a worker for an act that costs less than its brief.
   did not cause).
 - `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM` with your text in `--why`. Never the ruling
   RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS: rimflow refuses it for a launched run.
-- That the worker starts no workers of its own, and which stop mode applies to any run that it can stop.
+- That the worker starts no workers of its own, and which stop mode applies to any run it can stop.
 - For a by-card item, the picked description word for word (`card_for_owner.md`).
 - For an exam, re-certify or coverage-judge item filed by hand: the gate preview as its `## launch-checks` block, from
   `launch_checks.block_for(...)`. Exit 1 refuses the launch; exit 126 means the gate did not run.
