@@ -2700,7 +2700,7 @@ def nightly_door_checks(top, only=None, deadline=None, results=None, estimate=No
 
 
 def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, changed=None, *, forms=None,
-                     nightly=False, unmeasured=None, deadline=None, estimate=None):
+                     nightly=False, unmeasured=None, deadline=None, estimate=None, max_workers=6):
     """Run a set of checks and distinguish comparable reds on the origin commit. deadline: None, or the time.monotonic()
     at which a test time budget ends (design/specs/2026-12-04-test-time-budgets/boundary.md): a check that has not
     started by then, or waits for a check slot past it, is deferred; one still running then is ended (UNMEASURED). The
@@ -2789,7 +2789,7 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
             except subprocess.TimeoutExpired as e:      # a Hung of the guard: it names which bound ended the check
                 return c, None, str(e), time.monotonic() - t0
     t0 = time.monotonic()
-    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, int(max_workers))) as ex:
         res = list(ex.map(one, cfg["checks"]))
     for i, (c, rc, o, _t) in enumerate(res):   # again once, alone (the six at a time are over); its second reading stands
         if not nightly and died_on_enomem(rc, o):

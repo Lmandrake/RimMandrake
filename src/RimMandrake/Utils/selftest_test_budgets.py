@@ -517,7 +517,7 @@ def t_tip_check_retries_deadline_cut_alone():
     tip = land(clone, "still good", "check takes longer than its record")
     clock = types.SimpleNamespace(monotonic=lambda: clock.now, now=0.0)
 
-    def run_check(tree, checks, what, timeout_s, deadline, estimate=None):
+    def run_check(tree, checks, what, timeout_s, deadline, estimate=None, max_workers=None):
         if deadline is not None:
             clock.now = deadline
             return {}, {"check_a.py"}, []
@@ -542,7 +542,7 @@ def t_tip_check_fits_its_budget():
     clock = types.SimpleNamespace(monotonic=lambda: clock.now, now=0.0)
     calls = []
 
-    def run_check(tree, checks, what, timeout_s, deadline, estimate=None):
+    def run_check(tree, checks, what, timeout_s, deadline, estimate=None, max_workers=None):
         calls.append(deadline)
         if deadline is not None:
             if len(calls) == 1:                     # the pass: red, and the budget ends with it
@@ -593,6 +593,113 @@ def t_tip_check_clears_its_alarm_on_green():
         ok(later["moved"] and "check_a.py" in later["green"], "the later tip runs the check green")
         ok(len(cleared) == 1, "a later green does not clear the same alarm again: %s" % cleared)
     ok(TC.CLEARED_PREFIX == "ops_watch: cleared at", "the clear note has the prefix that rimflow reads as a clear reading")
+
+
+def t_verifiers_do_not_overlap_on_shared_lock():
+    """verifiers_do_not_overlap: tip_check and door_reads_refresh share one verifier.lock under RM_ROOT, so they
+    never run at the same time in rm-verifier.slice, and a stopped run exits 0."""
+    import fcntl
+    import door_reads_refresh as DRR
+    fresh_root()
+    _, clone = tip_fixture()
+    first = git(clone, "rev-parse", "HEAD")
+    VP.write(first, ROOT)
+    land(clone, "good again", "waiting for verifier lock")
+    vlock = os.path.join(ROOT, "verifier.lock")
+    fd = os.open(vlock, os.O_CREAT | os.O_RDWR, 0o644)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        reading, _ = run_tip(clone, [])
+        ok(reading["stopped"] == "another verifier holds the lock" and not reading["ran"],
+           "tip_check stops cleanly when verifier.lock is held: %s" % reading)
+        with mock.patch.object(P, "RM_ROOT", ROOT):
+            r_ref, _ = quiet(DRR.refresh, clone, state_dir=os.path.join(ROOT, "door-reads-refresh"), fetch=False)
+            ok(r_ref["stopped"] == "another verifier holds the lock" and not r_ref["ran"],
+               "door_reads_refresh stops cleanly when verifier.lock is held: %s" % r_ref)
+            with mock.patch.object(DRR, "refresh", return_value=r_ref):
+                rc = DRR.main(["run", "--top", clone])
+            ok(rc == 0, "door_reads_refresh exits 0 when another verifier holds the lock: rc=%d" % rc)
+    finally:
+        os.close(fd)
+
+
+def t_verifier_caps_its_worker_pool():
+    """verifier_caps_its_worker_pool: _run_tree_checks honours max_workers, and tip_check/bounded refresh cap their
+    pool to VERIFIER_MAX_WORKERS (and workers_now) instead of spawning 6+6=12 checks in rm-verifier.slice."""
+    import concurrent.futures
+    import door_reads_refresh as DRR
+    fresh_root()
+    _, clone = tip_fixture()
+    first = git(clone, "rev-parse", "HEAD")
+    VP.write(first, ROOT)
+    land(clone, "good again", "cap workers")
+    seen_pools = []
+    real_tpe = concurrent.futures.ThreadPoolExecutor
+
+    def spy_tpe(*args, **kwargs):
+        seen_pools.append(kwargs.get("max_workers", args[0] if args else None))
+        return real_tpe(*args, **kwargs)
+
+    with mock.patch.object(concurrent.futures, "ThreadPoolExecutor", side_effect=spy_tpe), \
+            mock.patch.object(TC.TB, "workers_now", return_value=(6, "under the load line")):
+        reading, _ = run_tip(clone, [])
+    ok(reading["moved"] and seen_pools and all(w is not None and w <= TC.VERIFIER_MAX_WORKERS for w in seen_pools),
+       "tip_check caps its worker pool at VERIFIER_MAX_WORKERS (%s): pools=%s"
+       % (getattr(TC, "VERIFIER_MAX_WORKERS", None), seen_pools))
+
+    seen_pools.clear()
+    with mock.patch.object(concurrent.futures, "ThreadPoolExecutor", side_effect=spy_tpe), \
+            mock.patch.object(TC.TB, "workers_now", return_value=(1, "at the alarm line")):
+        land(clone, "good third", "cap at workers_now=1")
+        reading2, _ = run_tip(clone, [])
+    ok(reading2["moved"] and seen_pools and all(w == 1 for w in seen_pools),
+       "tip_check obeys workers_now=1 in its worker pool: pools=%s" % seen_pools)
+
+    ok(hasattr(DRR, "VERIFIER_MAX_WORKERS") and DRR.VERIFIER_MAX_WORKERS <= 3,
+       "door_reads_refresh defines VERIFIER_MAX_WORKERS <= 3: %r" % getattr(DRR, "VERIFIER_MAX_WORKERS", None))
+
+
+def t_tip_check_carries_green_checks_while_red_holds_pointer():
+    """tip_check_carries_green_checks_while_red_holds_pointer: when a red holds the pointer, the next tip carries
+    forward checks that passed on the previous tip and are untouched by prev_tip..tip, re-running only red/alarmed
+    checks and checks touched by the new commits."""
+    fresh_root()
+    _, clone = tip_fixture()
+    write(os.path.join(clone, "b.txt"), "b1\n")
+    write(os.path.join(clone, "c.txt"), "c1\n")
+    write(os.path.join(clone, "check_b.py"), "print('ok b')\n")
+    write(os.path.join(clone, "check_c.py"), "print('ok c')\n")
+    write(os.path.join(clone, P.TREE_CHECKS), json.dumps({"checks": [
+        {"test": "check_a.py", "inputs": ["a.txt"]},
+        {"test": "check_b.py", "inputs": ["b.txt"]},
+        {"test": "check_c.py", "inputs": ["c.txt"]},
+    ]}))
+    git(clone, "add", "-A"), git(clone, "commit", "-qm", "three checks"), git(clone, "push", "-q", "origin", "main")
+    first = git(clone, "rev-parse", "HEAD")
+    VP.write(first, ROOT)
+
+    # Commit 1: breaks a.txt, touches b.txt and c.txt (both green).
+    write(os.path.join(clone, "a.txt"), "bad\n")
+    write(os.path.join(clone, "b.txt"), "b2\n")
+    write(os.path.join(clone, "c.txt"), "c2\n")
+    git(clone, "commit", "-qam", "break a, touch b and c"), git(clone, "push", "-q", "origin", "main")
+    alarms = []
+    r1, _ = run_tip(clone, alarms)
+    ok(sorted(r1["ran"]) == ["check_a.py", "check_b.py", "check_c.py"] and not r1["moved"] and VP.sha(ROOT) == first,
+       "pass 1 runs all three, check_a fails and holds pointer: %s" % r1)
+
+    # Commit 2: touches only b.txt; check_c was green on pass 1 and untouched by prev_tip..tip.
+    write(os.path.join(clone, "b.txt"), "b3\n")
+    git(clone, "commit", "-qam", "touch b only"), git(clone, "push", "-q", "origin", "main")
+    r2, _ = run_tip(clone, alarms)
+    ok(sorted(r2["ran"]) == ["check_a.py", "check_b.py"] and "check_c.py" not in r2["ran"] and not r2["moved"],
+       "pass 2 carries check_c forward and runs only red check_a + touched check_b: %s" % r2)
+
+    # Commit 3: fixes a.txt; neither b.txt nor c.txt changed since pass 2.
+    tip3 = land(clone, "good", "fix a")
+    r3, _ = run_tip(clone, alarms)
+    ok(r3["ran"] == ["check_a.py"] and r3["moved"] and VP.sha(ROOT) == tip3,
+       "pass 3 runs only check_a, carries check_b and check_c, and moves the pointer: %s" % r3)
 
 
 def t_tip_check_runs_under_the_door_bypass():
@@ -1208,6 +1315,8 @@ def main():
              t_fit_uses_the_checks_free_now, t_a_budgeted_check_starts_only_if_it_can_finish, t_tip_check_fits_its_budget,
              t_nightly_fits_on_the_check_line,
              t_guard_requires_current_runner_and_successful_reading, t_one_setting_restores_today, t_tip_check_moves_the_pointer_on_green, t_tip_check_red_holds_the_pointer, t_tip_check_runs_under_the_door_bypass, t_tip_check_clears_its_alarm_on_green,
+             t_verifiers_do_not_overlap_on_shared_lock, t_verifier_caps_its_worker_pool,
+             t_tip_check_carries_green_checks_while_red_holds_pointer,
              t_tip_check_accepts_green_solo_rerun,
              t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone, t_tip_check_starts_the_pointer, t_runner_clone_runs_verified_code, t_runner_clone_leaves_mod_code_at_head, t_runner_clone_parks_a_hand_path,
              t_runner_clone_holds_rules_with_their_code, t_runner_sync_is_one_command,

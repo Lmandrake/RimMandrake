@@ -105,6 +105,16 @@ A check holds a place inside a budget by its record: real catches per second of 
   its checks past the bypass, to measure the door; it only ever runs more checks, never fewer.
 - **tip_check_starts_the_pointer.** With no pointer yet, the first finished pass sets it to its tip, and every red of
   that pass is recorded as red on main (no baseline exists to call it new).
+- **verifiers_do_not_overlap_on_shared_lock.** `tip_check.py` and `door_reads_refresh.py` both take `<RM_ROOT>/verifier.lock`
+  (non-blocking) before running checks, so at most one verifier runs in `rm-verifier.slice` at a time. When held, the
+  other exits 0 cleanly with `stopped: "another verifier holds the lock"`.
+- **verifier_caps_its_worker_pool.** `publish._run_tree_checks` accepts `max_workers`, and `tip_check.py` caps both its
+  fit and its check pool at `min(workers_now(), VERIFIER_MAX_WORKERS)` (3), so a verifier in `rm-verifier.slice`
+  (`CPUQuota=400%`) does not spawn 6+6=12 concurrent checks and CFS-throttle `/proc/loadavg`.
+- **tip_check_carries_green_checks_while_red_holds_pointer.** While a new red holds the pointer, moving to a newer tip
+  under the same pointer carries forward checks that passed on the previous tip and are untouched by `prev_tip..tip`
+  (never carrying `alarmed`, `new_reds`, or `reds_on_main`), so a single red does not re-run ~328 already-green checks
+  on every unrelated commit.
 - **runner_clone_runs_verified_code.** A runner clone (one marked by `verified_pointer.py mark <clone>`, the clone that
   the timers and the launchers run from) holds the newest data and the pointer's code. After each sync, every `.py` and
   `.sh` path under `src/`, `.claude/` and `infrastructure/githooks/` that differs between the pointer and HEAD takes the
@@ -201,6 +211,13 @@ A check holds a place inside a budget by its record: real catches per second of 
   local copy ages, and the guard falls back by itself.
 - **The workers of the fit** are the door's own pool (`_run_tree_checks`, `max_workers=6`), less what the check line
   allows now (`workers_now`). They are an estimate, not a limit: the deadline is what ends work.
+- **VERIFIER_MAX_WORKERS = 3** (`tip_check.py`, `door_reads_refresh.py`). Danger: 12 concurrent selftests (6 in
+  `tip_check` + 6 in `door_reads_refresh`, both bypassing `check_slot` via `RM_PUBLISH_CHECK_SLOT_HELD=rm-verifier.slice`)
+  inside `rm-verifier.slice` (`CPUQuota=400%`, `MemoryMax=8G`) throttled the slice 85.5% while overlapping (47.0%
+  lifetime, 258,402 s throttled, 4.27M `MemoryMax` hits) and parked 8–14 throttled runnable tasks in `/proc/loadavg`
+  while 18–55% of CPU was idle (`design/specs/2026-12-06-archmagi-load/measurement.md`). Evidence: each selftest spawns
+  ~1–1.5 runnable tasks, so one verifier at a time with 3 concurrent checks fills 4 cores without CFS throttling or 8 GiB
+  memory thrashing.
 
 ## What this page does not survive
 

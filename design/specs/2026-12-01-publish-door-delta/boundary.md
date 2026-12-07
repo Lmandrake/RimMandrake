@@ -83,6 +83,9 @@ selection replay measures which checks run and takes no reading of their wall ti
   without the variables.
 - **refresh_resumes_each_tip_once.** A completed attempt is checkpointed at its exact origin tip. A later run
   resumes an interrupted tip without repeating the completed attempts. The next tip rechecks outstanding reds.
+- **refresh_skips_blind_tests_on_non_pipeline_changes.** When `last_pass` already ran blind tests and `last_pass..sha`
+  touches no `pipeline_scope` path (e.g., ledger-only or journal-only commits), the refresh skips re-running permanently
+  blind records (`stale`, `none`, and `reds` still run). Any `pipeline_scope` change re-runs blind records as before.
 - **publish_refuses_a_known_red_on_its_cause.** The door selects a refresh red when the delta touches a path
   named by its failure, even when the hook missed that path. A comparable red refuses when the change touches
   the check or a reported input. An unrelated change can pass, and a green repair can land. An unreadable
@@ -110,4 +113,9 @@ selection replay measures which checks run and takes no reading of their wall ti
   slows the publishes. Each check also waits for a check slot (`treecheck_slots.check_slot`).
 - **`rm-verifier.slice`: `CPUQuota=400%`, `MemoryMax=8G`.** Danger: the verifier takes the processors or memory that
   the publishes' checks need. Evidence and arithmetic: beside the numbers in `src/RimMandrake/Utils/systemd/rm-verifier.slice`.
+- **`VERIFIER_MAX_WORKERS = 3` and shared `verifier.lock`** (`door_reads_refresh.py`, `tip_check.py`). Danger: running
+  both verifiers at 6 workers each (12 concurrent checks) inside `rm-verifier.slice` (`CPUQuota=400%`, `MemoryMax=8G`)
+  caused 85.5% CFS throttling, 4.27M `MemoryMax` hits, and 8–14 throttled tasks in `/proc/loadavg`
+  (`design/specs/2026-12-06-archmagi-load/measurement.md`). Evidence: one verifier at a time with at most 3 concurrent
+  checks fits the 4-core / 8 GiB slice without throttling or swap thrash.
 - **The refresh tree is one more kept tree** (`rm-treecheck-refresh`, 5.4 GB on Archmagi). Danger: disk, as above.

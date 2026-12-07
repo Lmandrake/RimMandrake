@@ -425,6 +425,30 @@ def t_refresh_resumes_each_tip_once():
         assert advanced["ran"] == ["t_a.py", "t_b.py"] and len(alarms) == 1, (advanced, alarms)
 
 
+def t_refresh_skips_blind_tests_on_non_pipeline_changes():
+    import selftest_publish_small_lane as SL
+
+    with tempfile.TemporaryDirectory() as tmp:
+        _bare, seed, work = SL.refresh_origin(tmp)
+        SL.push_change(seed, "t_b.py", "import subprocess\nsubprocess.run(['cat','lib_b.py'], check=True)\n",
+                       "make t_b blind")
+        first, alarms = SL.run_refresh(tmp, work)
+        assert "t_b.py" in first["ran"] and not alarms, (first, alarms)
+        # Non-pipeline change (outside pipeline_files *.py and outside test inputs): blind test is not re-run.
+        os.makedirs(os.path.join(seed, "notes"), exist_ok=True)
+        fixtures.script(seed, "notes/ledger.jsonl", '{"ev":"note"}\n')
+        fixtures.g("add", "notes/ledger.jsonl", cwd=seed)
+        fixtures.g("commit", "-q", "-m", "ledger-only change", cwd=seed)
+        fixtures.g("push", "-q", "origin", "HEAD:main", cwd=seed)
+        non_pipe, alarms = SL.run_refresh(tmp, work)
+        assert non_pipe["ran"] == [] and not alarms and non_pipe["last_pass"]["sha"] == fixtures.head_of(seed), (
+            non_pipe, alarms)
+        # Pipeline change (*.py): blind test IS re-run.
+        SL.push_change(seed, "lib_b.py", "B = 2\n", "pipeline file change")
+        pipe, alarms = SL.run_refresh(tmp, work)
+        assert pipe["ran"] == ["t_b.py"] and not alarms, (pipe, alarms)
+
+
 def t_publish_refuses_a_known_red_on_its_cause():
     import selftest_publish_small_lane as SL
 
@@ -522,7 +546,8 @@ def main():
         t_independent_trees_never_shared, t_door_keeps_a_timing_record, t_refresh_keeps_records_fresh,
         t_refresh_red_raises_the_door_alarm, t_refresh_retries_a_lost_fetch_race, t_footer_lands_pipeline_code_once,
         t_publish_charges_its_own_delta, t_a_background_row_leaves_the_door, t_legacy_pipeline_selection_can_be_restored,
-        t_refresh_resumes_each_tip_once, t_publish_refuses_a_known_red_on_its_cause,
+        t_refresh_resumes_each_tip_once, t_refresh_skips_blind_tests_on_non_pipeline_changes,
+        t_publish_refuses_a_known_red_on_its_cause,
         t_refresh_finishes_a_pass_on_one_tip, t_refresh_reads_its_oldest_uncovered_landing,
         t_a_bounded_refresh_runs_past_the_load_line,
         t_refresh_red_is_not_a_failed_unit, t_refresh_runs_under_the_door_bypass,

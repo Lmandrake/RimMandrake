@@ -42,6 +42,8 @@ import verified_pointer as VP      # noqa: E402
 STATE_REL = "tip-check"
 TIP_LANE = P.CHECKTREE_PREFIX + "tip"
 FIX_PREFIX = "RIMMANDRAKE_FIX_TIP_CHECK_RED_"
+VERIFIER_LOCK = DRR.VERIFIER_LOCK
+VERIFIER_MAX_WORKERS = DRR.VERIFIER_MAX_WORKERS
 
 
 def _now():
@@ -127,16 +129,17 @@ def clear(top, test, why, say=print):
     return None if r.returncode == 0 else "the clear of %s exited %d" % (item, r.returncode)
 
 
-def _run(tree, checks, what, timeout_s, deadline, estimate=None):
+def _run(tree, checks, what, timeout_s, deadline, estimate=None, max_workers=None):
     """-> (reds {test: output}, unmeasured set, timings [{test, s, rc}]). estimate: None, or test -> its recorded
     seconds; with a deadline, a check that cannot finish by it does not start (it reads unmeasured)."""
     import door_timing as DT
     rec = DT.begin(tree)
     unmeasured = set()
     reds = {}
+    kw = {"max_workers": max_workers} if max_workers is not None else {}
     try:
         P._run_tree_checks(tree, {"checks": checks, "timeout_s": timeout_s}, what=what, base=None, committed=True,
-                           unmeasured=unmeasured, deadline=deadline, estimate=estimate)
+                           unmeasured=unmeasured, deadline=deadline, estimate=estimate, **kw)
     except P.Refuse as e:
         if e.reds is None:
             raise
@@ -170,12 +173,20 @@ def check(top, *, root=None, fetch=True, budget_s=None, say=print, alarm_fn=None
                "green": [], "red_on_main": [], "new_reds": [], "unmeasured": [], "left": 0, "moved": False,
                "could_not_look": None, "stopped": None, "revert": {}, "unrecorded": []}
     lock = os.open(os.path.join(state_dir, "tip.lock"), os.O_CREAT | os.O_RDWR, 0o644)
+    vlock = None
     try:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             reading["stopped"] = "another tip check holds the lock"
             say("tip_check: another tip check holds the lock; nothing done")
+            return reading
+        vlock = os.open(os.path.join(root, VERIFIER_LOCK), os.O_CREAT | os.O_RDWR, 0o644)
+        try:
+            fcntl.flock(vlock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            reading["stopped"] = "another verifier holds the lock"
+            say("tip_check: another verifier holds the lock; nothing done")
             return reading
         state_path = os.path.join(state_dir, "state.json")
         state, _why = DRR._read_json(state_path)
@@ -192,6 +203,8 @@ def check(top, *, root=None, fetch=True, budget_s=None, say=print, alarm_fn=None
                reading["seconds"]))
         return reading
     finally:
+        if vlock is not None:
+            os.close(vlock)
         os.close(lock)
 
 
@@ -213,17 +226,24 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn)
                      P.run(top, "merge-base", "--is-ancestor", pinned, newest, check=False).returncode == 0) else newest
     reading["tip"] = tip
     if pointer == tip:
-        state.update(tip=tip, finished=True, done=[], deadline_cut=[])
+        state.update(tip=tip, base=tip, finished=True, done=[], green_at=[], deadline_cut=[])
         return
-    if state.get("tip") != tip:
-        state.update(tip=tip, done=[], new_reds={}, deadline_cut=[])
+    prev_tip = state.get("tip")
+    prev_base = state.get("base")
+    prev_green = set(state.get("green_at") or ())
+    prev_new_reds = set(state.get("new_reds") or ())
+    moved_tip = prev_tip != tip
+    if moved_tip:
+        state.update(tip=tip, done=[], green_at=[], new_reds={}, deadline_cut=[])
     state["finished"] = False
     done = set(state.get("done", ()))
+    green_at = set(state.get("green_at", ()))
     on_main = state.setdefault("reds_on_main", {})
     base = pointer
     if not base:
         pr = P.run(top, "rev-parse", "--verify", tip + "~1", check=False)
         base = (pr.stdout or "").strip() if pr.returncode == 0 else None
+    state["base"] = base
     d = P.run(top, "diff", "--name-only", "--no-renames", "-z", base, tip, check=False) if base else None
     changed = None if (d is None or d.returncode) else sorted(x for x in d.stdout.split("\0") if x)
     known = set(on_main)
@@ -252,11 +272,32 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn)
         for c in (pcfg or {}).get("tests", ()):
             if c["test"] in alarmed:
                 rows.setdefault(c["test"], ("pipeline check", c))
+        # When a red held the pointer, carry forward checks that already passed on prev_tip and are untouched by
+        # prev_tip..tip (never carrying alarmed, prev_new_reds, or reds_on_main), so a single red does not re-run
+        # ~328 already-green checks on every unrelated commit.
+        if moved_tip and prev_tip and prev_green and prev_base == base and prev_tip != tip and \
+                P.run(tree, "merge-base", "--is-ancestor", prev_tip, tip, check=False).returncode == 0:
+            idiff = P.run(tree, "diff", "--name-only", "--no-renames", "-z", prev_tip, tip, check=False)
+            if idiff.returncode == 0:
+                inc_changed = sorted(x for x in (idiff.stdout or "").split("\0") if x)
+                inc_tree = ({c["test"] for c in P._tree_selected(tree, inc_changed, cfg, (prev_tip, None),
+                                                                 committed=True, bypass=False)} if cfg else set())
+                inc_pipe = ({c["test"] for c in P.selected_pipeline(tree, inc_changed, pcfg, (prev_tip, None), "HEAD")}
+                            if pcfg else set())
+                inc_touched = inc_tree | inc_pipe
+                carried = {t for t in prev_green if t in rows and t not in inc_touched
+                           and t not in alarmed and t not in prev_new_reds and t not in on_main}
+                if carried:
+                    done |= carried
+                    green_at |= carried
+                    say("tip_check: carried %d green check(s) from %s (untouched by %s..%s)"
+                        % (len(carried), prev_tip[:12], prev_tip[:12], tip[:12]))
         reading["selected"] = len(rows)
         todo = [t for t in rows if t not in done]
         rec = TB.record(top, root)
         first = [t for t in todo if t in set(changed or ())]
         retry = set(state.get("deadline_cut", ())) & set(todo)
+        run_workers = 1
         if retry:
             # The estimate admitted these checks, but the deadline cut them. Give one a full attempt.
             kept = TB.order(retry, rec, first)[:1]
@@ -265,11 +306,14 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn)
         else:
             left_s = max(0.0, deadline - time.monotonic())
             workers, wwhy = TB.workers_now()
-            say("tip_check: %d s left, fit on %d check(s) at once (%s)" % (left_s, workers, wwhy))
-            kept, left = TB.fit(todo, rec, left_s, first=first, workers=workers)
+            run_workers = max(1, min(workers, VERIFIER_MAX_WORKERS))
+            say("tip_check: %d s left, fit on %d check(s) at once (%s; verifier cap %d)"
+                % (left_s, run_workers, wwhy, VERIFIER_MAX_WORKERS))
+            kept, left = TB.fit(todo, rec, left_s, first=first, workers=run_workers)
             alone = not kept and bool(todo)
             if alone:
                 kept, left = todo[:1], todo[1:]
+                run_workers = 1
         reading["left"] = len(left)
         typical = rec.typical_s()
         timings, fails, unmeasured = [], {}, set()
@@ -279,7 +323,7 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn)
                 continue
             timeout_s = (cfg if what == "tree check" else pcfg).get("timeout_s", P.CHECK_CAP_S)
             reds, um, tm = _run(tree, part, what, timeout_s, None if alone else deadline,
-                                None if alone else (lambda t: rec.median_s(t, typical)))
+                                None if alone else (lambda t: rec.median_s(t, typical)), max_workers=run_workers)
             fails.update(reds)
             unmeasured |= um
             timings += tm
@@ -295,6 +339,7 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn)
                 continue
             if t not in fails:
                 done.add(t)
+                green_at.add(t)
                 on_main.pop(t, None)
                 (state.get("new_reds") or {}).pop(t, None)
                 reading["green"].append(t)
@@ -305,7 +350,7 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn)
             # a red is confirmed alone inside the budget (tip_check_fits_its_budget); one that does not fit what is left
             # waits for the next run, where it runs alone with no deadline (the deadline_cut retry)
             again, um, tm = _run(tree, [rows[t][1]], rows[t][0], P.CHECK_CAP_S, None if alone else deadline,
-                                 None if alone else (lambda x: rec.median_s(x, typical)))
+                                 None if alone else (lambda x: rec.median_s(x, typical)), max_workers=1)
             timings += tm
             if t in um:
                 reading["unmeasured"].append(t)
@@ -315,6 +360,7 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn)
                 continue
             if t not in again:
                 done.add(t)
+                green_at.add(t)
                 reading["green"].append(t)
                 say("tip_check: FLAKY %s: red with the others, green alone" % t)
                 continue
@@ -337,13 +383,14 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn)
                 state.setdefault("alarmed", {})[t] = fix_item(t)
         reading["new_reds"] = new
         state["done"] = sorted(done)
+        state["green_at"] = sorted(green_at)
         _append_record(root, {"at": reading["at"], "tip": tip, "checks": timings, "new_reds": new})
         if all(t in done for t in rows) and not state.get("new_reds"):
             VP.write(tip, root, why="tip check: every selected check of %s..%s green or red on main before"
                      % ((base or "")[:12], tip[:12]))
             reading["moved"] = True
             reading["pointer"] = tip
-            state.update(finished=True)
+            state.update(finished=True, green_at=[], base=tip)
         elif all(t in done for t in rows):
             state.update(finished=True)          # a finished pass with a new red: the next run takes the newest tip
 

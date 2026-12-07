@@ -45,6 +45,13 @@ STATE = os.path.dirname(P.DOOR_REFRESH_STATE)
 # budget: danger=a refresh that goes on after the load crosses the line adds its checks to a busy machine; the line is
 # budget: read before each batch; 6 is the door's own pool (_run_tree_checks), so a batch is one pass of it
 BATCH = 6
+VERIFIER_LOCK = "verifier.lock"      # shared with tip_check.py under RM_ROOT: at most one verifier runs in rm-verifier.slice
+# budget: danger=12 concurrent selftests (6 in tip_check + 6 in refresh, both bypassing check_slot via rm-verifier.slice)
+# budget: inside CPUQuota=400% / MemoryMax=8G throttled rm-verifier.slice 85.5% while overlapping (47.0% lifetime, 258,402 s
+# budget: throttled, 4.27M MemoryMax hits) and parked 8-14 throttled runnable tasks in /proc/loadavg, holding hand launches
+# budget: while 18-55% of CPU was idle (design/specs/2026-12-06-archmagi-load/measurement.md); evidence=each selftest spawns
+# budget: ~1-1.5 runnable tasks, so 3 concurrent checks fill 4 cores without CFS throttling or 8 GiB memory thrash
+VERIFIER_MAX_WORKERS = 3
 BOUNDED_ENV = "RM_REFRESH_BOUNDED"   # "1": the unit's slice bounds this run; the load line does not stop it
 # a peer's fetch or push in the same clone won the ref update (the ops deploy is shared by many timers; rm-door-reads-
 # refresh exit 3 on 2026-12-03 14:13 PST). As land.sh: three losses in a row are a real fetch fault.
@@ -117,12 +124,12 @@ def _states(store, tests, blobs):
     return {c["test"]: DR.freshness(store, c["test"], blobs)[0] for c in tests}
 
 
-def _run(tree, checks, timeout_s):
+def _run(tree, checks, timeout_s, max_workers=6):
     """Return confirmed outputs from this pass and the tests that timed out."""
     unmeasured = set()
     try:
         P._run_tree_checks(tree, {"checks": checks, "timeout_s": timeout_s}, what="pipeline check", base=None,
-                           committed=True, unmeasured=unmeasured)
+                           committed=True, unmeasured=unmeasured, max_workers=max_workers)
         return {}, unmeasured
     except P.Refuse as e:
         if e.reds is None:
@@ -144,12 +151,21 @@ def refresh(top, *, state_dir=None, alarm=None, fetch=True, batch=BATCH, say=pri
                "unmeasured": [], "unrecorded": [], "could_not_look": None, "bounded": bounded_run, "newest": None, "last_pass": None,
                "oldest_uncovered_s": None, "oldest_uncovered": None}
     lock = os.open(os.path.join(state_dir, "refresh.lock"), os.O_CREAT | os.O_RDWR, 0o644)
+    vlock = None
     try:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             reading["stopped"] = "another refresh holds the lock"
             say("door_reads_refresh: another refresh holds the lock; nothing done")
+            return reading
+        vlock_path = os.path.join(os.path.dirname(os.path.abspath(state_dir)), VERIFIER_LOCK)
+        vlock = os.open(vlock_path, os.O_CREAT | os.O_RDWR, 0o644)
+        try:
+            fcntl.flock(vlock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            reading["stopped"] = "another verifier holds the lock"
+            say("door_reads_refresh: another verifier holds the lock; nothing done")
             return reading
         state_path = os.path.join(state_dir, "state.json")
         state, _why = _read_json(state_path)
@@ -180,6 +196,8 @@ def refresh(top, *, state_dir=None, alarm=None, fetch=True, batch=BATCH, say=pri
                reading["seconds"]))
         return reading
     finally:
+        if vlock is not None:
+            os.close(vlock)
         os.close(lock)
 
 
@@ -263,9 +281,20 @@ def _refresh_tree(top, reading, alarm, fetch, batch, say, state, state_path, bou
         blobs = DR.tree_blobs(lambda *a: P.run(tree, *a, check=False), "HEAD")
         before = _states(store, tests, blobs)
         stale = [c for c in tests if before[c["test"]] in ("stale", "none")]
+        # When last_pass already verified blind records and last_pass..sha touches no pipeline_scope path (e.g.,
+        # ledger-only or journal-only commits), do not re-run permanently blind tests (50-87 tests, 17-25 min every 5 min).
+        run_blind = True
+        last_pass = state.get("last_pass")
+        prev_pass = last_pass.get("sha") if isinstance(last_pass, dict) else None
+        if prev_pass and prev_pass != sha and \
+                P.run(top, "merge-base", "--is-ancestor", prev_pass, sha, check=False).returncode == 0:
+            idiff = P.run(top, "diff", "--name-only", "--no-renames", "-z", prev_pass, sha, check=False)
+            if idiff.returncode == 0:
+                inc_changed = [x for x in (idiff.stdout or "").split("\0") if x]
+                run_blind = P.pipeline_scope(inc_changed, cfg)
         todo = [c for c in tests if c["test"] not in done and (
             before[c["test"]] in ("stale", "none") or
-            (not legacy and (before[c["test"]] == "blind" or c["test"] in reds)))]
+            (not legacy and ((run_blind and before[c["test"]] == "blind") or c["test"] in reds)))]
         for test in reds.keys() - before.keys():
             del reds[test]
         reading.update(tests=len(tests), fresh_before=sum(v == "fresh" for v in before.values()),
@@ -275,6 +304,7 @@ def _refresh_tree(top, reading, alarm, fetch, batch, say, state, state_path, bou
         prev = reading["prev_sha"]
         span = ("origin/main %s..%s" % (prev[:12], sha[:12])) if prev else \
             "origin/main up to %s (no earlier finished refresh)" % sha[:12]
+        run_workers = min(batch, VERIFIER_MAX_WORKERS) if bounded_run else None
         for i in range(0, len(todo), batch):
             stop = _load_stop(bounded_run)
             if stop:
@@ -282,7 +312,8 @@ def _refresh_tree(top, reading, alarm, fetch, batch, say, state, state_path, bou
                 break
             part = todo[i:i + batch]
             reading["ran"] += [c["test"] for c in part]
-            failed, unmeasured = _run(tree, part, timeout_s)
+            failed, unmeasured = (_run(tree, part, timeout_s, run_workers)
+                                  if run_workers is not None else _run(tree, part, timeout_s))
             for c in part:
                 test = c["test"]
                 if test in unmeasured:
@@ -339,7 +370,8 @@ def main(argv=None):
         return 1
     if reading["could_not_look"]:
         return 3
-    if reading["stopped"] and reading["stopped"] != "another refresh holds the lock":
+    if reading["stopped"] and reading["stopped"] not in ("another refresh holds the lock",
+                                                         "another verifier holds the lock"):
         return 4
     return 0
 
