@@ -692,7 +692,7 @@ def row_sprinklers(s, L):
             s.store((ox, oz))
             got = O.choose_look(s.w, (ox + 2, oz), look, run=True)
             if got != look:
-                s.notes.append("pipe look for net %d: asked %s, game reads %s (%s)" % (k, look, got, "; ".join(O.LOOK_WHY)))
+                s.notes.append("pipe look for net %d NOT AS SIGNED: asked %s, game reads %s (%s)" % (k, look, got, "; ".join(O.LOOK_WHY)))
         s.place("RM_SprinklerHead", (ox + 5, oz))
         cap.append(s.station("sprinklers", (ox, oz - 4, 6, 6), "sprinkler %s: head at %s (look read back in notes)" % (look, (ox + 5, oz)),
                              short=look))

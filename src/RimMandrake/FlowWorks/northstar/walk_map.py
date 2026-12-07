@@ -1030,8 +1030,9 @@ def main(argv=None):
             print("REFUSED: map biome %s is not one where water is known to draw right (%s)" % (biome, ", ".join(R.WATER_TRUE_BIOMES)))
             return 3
     name = a.save_name or "FLOWWORKS_WALK_%s" % time.strftime("%Y%m%d_%H%M")
-    s.chk("kill_hostiles", w.call("jawa/kill_hostiles"))
-    s.chk("weather_set Clear", w.call("jawa/weather_set", weather="Clear", lockWeather=True))
+    if not a.shots_only:
+        s.chk("kill_hostiles", w.call("jawa/kill_hostiles"))
+        s.chk("weather_set Clear", w.call("jawa/weather_set", weather="Clear", lockWeather=True))
     for _ in range(0 if a.shots_only else 12):           # morning first, so the staging ticks end near midday
         t = w.call("jawa/time_clock") or {}
         if t.get("ticksAbs") is None or 8 <= (t["ticksAbs"] % 60000) / 2500.0 <= 10:

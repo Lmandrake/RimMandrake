@@ -1047,13 +1047,14 @@ def gate_open(w, cell):
         st, (w.tick_now() or 0) - (t0 or 0), "pressed" if tg else "NOT PRESSED", "walked" if wk else "NO COLONIST")
 
 
-def _sluice_lift(w, cell):
-    """-> (toggle pressed, force open pressed): the sluice's own Gate toggle (label 'Gate down' while lowered) orders it
-    lifted, so no colonist lowers it again; god-mode 'Force open' lifts it now."""
+def _sluice_lift(w, cell, lift=True):
+    """Order the sluice to the target pose and force it there now. Return which buttons were pressed."""
     w.call("rimworld/set_god_mode", enabled=True)
     out = []
     del LIFT_SEEN[:]
-    for want in (lambda l: l.startswith("Gate down"), lambda l: l == "Force open"):
+    toggle = "Gate down" if lift else "Gate lifted"
+    force = "Force open" if lift else "Force close"
+    for want in (lambda l: l.startswith(toggle), lambda l: l == force):
         w.call("rimworld/clear_selection")
         ck = w.call("rimworld/click_cell", x=cell[0], z=cell[1]) or {}
         gz = (w.call("rimworld/list_selected_gizmos") or {}).get("gizmos") or []
@@ -1074,17 +1075,13 @@ LIFT_SEEN = []      # what the last _sluice_lift saw at each press that missed (
 
 
 def gate_shut(w, cell):
-    """Hold open off, and a colonist passes through: vanilla closes a door by itself only shortly after a friendly
-    touched it (Building_Door.CanTryCloseAutomatically), so without a passer-by it would stand open for ever."""
-    t0 = w.tick_now()
-    _hold_open_toggle(w, cell)
-    _walk_in(w, cell)
-    for _ in range(40):
-        _, st = w.proof(GATES, "ProofLiquid", "current|%d,%d" % cell)
-        if "open=False" in st:
-            break
-        w.ticks(10)
-    return "%s (closing took %s ticks: Hold open off + a colonist passed through)" % (st, (w.tick_now() or 0) - (t0 or 0))
+    """Lower the sluice and require the liquid probe to confirm it has closed."""
+    pressed = _sluice_lift(w, cell, lift=False)
+    ok, state = w.proof(GATES, "ProofLiquid", "current|%d,%d" % cell)
+    if not ok or "open=False" not in state.split("|", 1)[0].split():
+        raise RuntimeError("sluice at %s did not read closed: %s (%s)" % (cell, state, " | ".join(LIFT_SEEN)))
+    return "%s (Gate toggle pressed=%s, Force close pressed=%s)" % (state, *pressed)
+
 
 # ---------------------------------------------------------------- S4
 def s4_geom(band="S4"):

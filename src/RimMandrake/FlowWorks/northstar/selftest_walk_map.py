@@ -217,5 +217,111 @@ check("the hose station digs a pool touching its pump and fills it", bool(_basin
       and any("fill body at (%d, %d)" % (_pump[0] - 1, _pump[1] + 1) in ln for ln in _hp), _hp[-6:])
 check("the hose station's pipe tank is staged full (160000)", any("fill tank" in ln and " 160000 dL" in ln for ln in _hp), _hp[-6:])
 
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
+
+import objects_sheet as O
+import owner_review_stage as R
+import water_scenes_walk as A
+
+
+def loaded_walk(shots_only):
+    """Drive main's live load branch with two sequential faction prompts and no game."""
+    modal_type = "VEF.Factions.Dialog_NewFactionSpawning"
+    windows, events = [], []
+    w = Mock()
+    w.hp.return_value = {"pawns": [{"id": 1}]}
+
+    def call(tool, **kw):
+        if tool == "rimworld/load_game":
+            windows[:] = [7, 8]
+        elif tool == "jawa/window_list_close":
+            return {"windows": [{"type": modal_type, "ID": n} for n in windows[:1]]}
+        elif tool == "rimworld/get_ui_layout":
+            return {"surfaces": [{"type": modal_type, "label": "Do nothing", "targetId": windows[0]}]}
+        elif tool == "rimworld/click_ui_target":
+            events.append(("answered", windows.pop(0)))
+        elif tool == "jawa/clear_ui" and windows:
+            events.append(("cleared", windows.pop(0)))
+        elif tool == "jawa/map_info":
+            return {"sizeX": 250, "sizeZ": 250, "mapBiome": "TemperateForest"}
+        events.append(tool)
+        return {"success": True, "pawns": [{"id": "Human2"}]}
+
+    w.call.side_effect = call
+    w.clear_site.side_effect = lambda rect: events.append(("staging", tuple(windows)))
+    args = ["--load", "WALK", "--no-save", "--no-shots"]
+    args += ["--shots-only", "all"] if shots_only else ["--only", "dig"]
+    with patch.object(C, "make_walk", return_value=w), patch(
+        "await_lifecycle.await_lifecycle", return_value=SimpleNamespace(ok=True)
+    ), patch.object(W, "place_signs"), contextlib.redirect_stdout(io.StringIO()):
+        rc = W.main(args)
+    return rc, events
+
+
+_rc, _events = loaded_walk(False)
+_stage = _events.index(("staging", ())) if ("staging", ()) in _events else len(_events)
+_answers = [e for e in _events[:_stage] if isinstance(e, tuple) and e[0] == "answered"]
+check("load answers both faction prompts before staging", _rc == 0 and _stage < len(_events)
+      and _answers == [("answered", 7), ("answered", 8)], _events)
+_rc, _events = loaded_walk(True)
+check("shots-only preserves loaded hostiles and weather",
+      _rc == 0 and not {"jawa/kill_hostiles", "jawa/weather_set"}.intersection(_events), _events)
+
+
+_rig = Mock()
+_rig.call.return_value = {"storedEnergyPctAfter": 1.0}
+_rig.proof.return_value = (True, "OK")
+_sprinklers = W.WalkStage(_rig, False)
+with patch.object(C, "list_things", side_effect=lambda w, defs, rect: [
+    {"cell": (rect[0] + 2, rect[1] + 2), "raw": {"id": 1}}
+]), patch.object(C, "place", return_value={"survived": True}), patch.object(
+    O, "choose_look", side_effect=lambda w, cell, look, run: "default" if look == "Futuristic" else look
+), contextlib.redirect_stdout(io.StringIO()):
+    R.row_sprinklers(_sprinklers, {"sprinklers": (100, 136)})
+check("a default-looking Futuristic sprinkler fails staging",
+      any("NOT AS SIGNED" in n and "Futuristic" in n for n in _sprinklers.notes), _sprinklers.notes)
+
+
+def sluice_for_close(can_close):
+    w = Mock()
+    w.hp.return_value = {"pawns": []}
+    w.tick_now.return_value = 0
+    opened, ordered = True, True
+
+    def call(tool, **kw):
+        nonlocal opened, ordered
+        if tool == "rimworld/list_selected_gizmos":
+            return {"gizmos": [{"label": "Gate lifted" if ordered else "Gate down", "id": "toggle"},
+                               {"label": "Force close", "id": "close"}]}
+        if tool == "rimworld/execute_gizmo":
+            if kw["gizmoId"] == "toggle":
+                ordered = not ordered
+            if kw["gizmoId"] == "close" and can_close:
+                opened = False
+        return {"success": True}
+
+    w.call.side_effect = call
+    w.proof.side_effect = lambda *args: (True, "open=%s seals=%s" % (opened, not opened))
+    return w
+
+
+_gate = sluice_for_close(True)
+check("the sluice closes via its own controls",
+      "open=False" in A.gate_shut(_gate, (16, 75)))
+try:
+    A.gate_shut(sluice_for_close(False), (16, 75))
+except RuntimeError:
+    _refused = True
+else:
+    _refused = False
+check("S4 cannot proceed when the sluice stays open", _refused)
+
+_groups = [{"id": g, "images": [g + ".png"]} for g in O.EXPECT["ladders"]]
+_rows = [{"id": g["id"] + "." + wall, "status": "MATCHES"} for g in _groups for wall in C.ROT_NAMES]
+check("the complete ladder sheet proves", not O.prove_verdict(_rows, _groups, ["ladders"]))
+_duplicate = [_rows[0]] * 4 + _rows[4:]
+check("four north rows cannot replace the other three walls", O.prove_verdict(_duplicate, _groups, ["ladders"]))
+
 print("SELFTEST walk_map: %d failed" % len(FAILS))
 sys.exit(1 if FAILS else 0)

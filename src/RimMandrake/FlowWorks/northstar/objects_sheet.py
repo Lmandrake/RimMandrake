@@ -19,6 +19,7 @@ import json
 import os
 import sys
 import time
+from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
@@ -369,10 +370,15 @@ def fords_group(w, out_dir, size, terr, why):
 
 
 ALL = ("ladders", "styles", "river")
-# --prove: the groups each family must yield, and how many MATCHES rows each must carry (a vacuous pass is a fail)
-EXPECT = {"ladders": {"ladders_lowered": 4, "ladders_raised": 4, "ladders_autoturn": 4},
-          "styles": {"styles_" + base: len(STYLE_SUFFIX) for _l, base, _s in KINDS},
-          "river": {"river_weirs": len(STYLE_SUFFIX), "river_fords": 1}}
+# --prove: each expected group must contain exactly these row IDs.
+EXPECT = {
+    "ladders": {gid: tuple(gid + "." + wall for wall in C.ROT_NAMES)
+                for gid in ("ladders_lowered", "ladders_raised", "ladders_autoturn")},
+    "styles": {"styles_" + base: tuple("styles_" + base + "." + look for look in STYLE_LABEL)
+               for _label, base, _size in KINDS},
+    "river": {"river_weirs": tuple("river_weirs." + look for look in STYLE_LABEL),
+              "river_fords": ("river_fords",)},
+}
 
 
 def prove_verdict(rows, groups, only, shots=True):
@@ -384,13 +390,16 @@ def prove_verdict(rows, groups, only, shots=True):
         bad.append("no group family chosen")
     bad += ["unknown group family %r (have %s)" % (f, ", ".join(ALL)) for f in only if f not in EXPECT]
     for fam in only:
-        for gid, n in EXPECT.get(fam, {}).items():
-            got = [r for r in rows if r.get("id") == gid or str(r.get("id")).startswith(gid + ".")]
+        for gid, expected in EXPECT.get(fam, {}).items():
+            got = Counter(r.get("id") for r in rows if r.get("id") == gid or str(r.get("id")).startswith(gid + "."))
             if gid not in by_id:
                 bad.append("group %s missing" % gid)
                 continue
-            if len(got) < n:
-                bad.append("group %s: %d of %d rows" % (gid, len(got), n))
+            for rid in expected:
+                if got[rid] != 1:
+                    bad.append("group %s: expected one %s row, found %d" % (gid, rid, got[rid]))
+            for rid in sorted(got.keys() - set(expected)):
+                bad.append("group %s: unexpected row %s" % (gid, rid))
             if shots and len(by_id[gid].get("images") or []) < max(1, by_id[gid].get("shots_owed") or 1):
                 bad.append("group %s: %d of %d labelled pictures" % (gid, len(by_id[gid].get("images") or []),
                                                                      max(1, by_id[gid].get("shots_owed") or 1)))
