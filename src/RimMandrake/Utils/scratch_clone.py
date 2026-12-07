@@ -84,6 +84,9 @@ STORE_CONFIG = {
     "gc.reflogExpire": "never",
     "gc.reflogExpireUnreachable": "never",
     "core.logAllRefUpdates": "always",
+    # each refresh (a fetch) extends the commit graph that every borrower reads through its alternates: without it an
+    # ancestor query in a helper clone walks the whole history (measured 2026-12-06: 3.2 s, 0.02 s with the graph)
+    "fetch.writeCommitGraph": "true",
     "objstore.role": "shared object store; borrowers via alternates; never prune (scratch_clone.py)",
 }
 SEATS = ("bench",)
