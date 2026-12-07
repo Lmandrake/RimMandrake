@@ -4245,3 +4245,12 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `f9bfe042f` -> `b4f853b9389`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_FE8D1680E2_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2251 matched`: `src/RimMandrake/Utils/selftest_game_watcher.py`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique, 0 missing from 39 digest files under `infrastructure/agents/outside_review/rulings_digest/*.md`), and Kind 5 def audit (0 XML files changed under `src/` since `7e410d19be0`; all 136 mods under `src/` current). Proceeding to Kind 3 unread pipeline file.
 - landed: main (with this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+## SCAN_UNREAD_PIPELINE selftest_game_watcher.py   Mon Dec  7 11:56:00 PST 2026
+- files: src/RimMandrake/Utils/selftest_game_watcher.py
+- result: TEST GAP
+- what: Read `selftest_game_watcher.py` whole against `design/specs/2026-11-23-bridge-v2-watcher/boundary.md`, `game_watcher.py`, `game_instance.py`, `scene.py`, and the three watcher C# files. Found three Reason-2 test gaps: `save`/`longEvent` stalls, ordinary `loading` stop refusal, and blind `stop --broken` exit 2. Added all three checks in `1a76f9339886`. Verified each check fails on its planted fault and passes on real code (10 of 10). Marked `selftest_game_watcher.py` clean at `1a76f933988`. `gemini_scan_census.py` reads `RESULT: 3 left of 2254 matched` (`selftest_stray_cx_return.py` and two `.json` entries landed upstream).
+- landed: main 1a76f9339886 (test) + this log and clean record
+- machine: nothing
