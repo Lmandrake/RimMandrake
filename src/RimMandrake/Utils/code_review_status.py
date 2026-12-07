@@ -32,16 +32,19 @@ yet" — it always was.
 
     python3 src/RimMandrake/Utils/code_review_status.py check <path> [<path> ...]   exit 0/1/3/4 (page above)
     python3 src/RimMandrake/Utils/code_review_status.py check --record <path> ...  the review record, exit 0/1
-    python3 src/RimMandrake/Utils/code_review_status.py mark-clean <path> [--sha <sha>]
+    python3 src/RimMandrake/Utils/code_review_status.py mark-clean <path> [--sha <sha>] [--tag <tag>]
         [--gpt-job <job> | --reviewer-seat <SEAT> [--reviewer-session <id>] [--reviewer-agent <name>]]
         records WHO reviewed (default: this process, whoami()) apart from the recording seat; see review_identity.py
         refuses the maker's own mark: the run that ./publish stamped on the file's last commit
         (design/specs/2026-11-29-reviewer-not-maker/boundary.md)
-    python3 src/RimMandrake/Utils/code_review_status.py reopen <path> [<path> ...] --reason "…"
+    python3 src/RimMandrake/Utils/code_review_status.py reopen <path> [<path> ...] --reason "…" [--tag <tag>]
     python3 src/RimMandrake/Utils/code_review_status.py list
     python3 src/RimMandrake/Utils/code_review_status.py list --show-untracked  # + files never entered at all
-    python3 src/RimMandrake/Utils/code_review_status.py flag <path> --why "…"     # the reread also fixed a significant finding
-    python3 src/RimMandrake/Utils/code_review_status.py unflag <path> --why "…"   # the weekly examination ends the flag
+    python3 src/RimMandrake/Utils/code_review_status.py flag <path> --why "…" [--tag <tag>]     # the reread also fixed a significant finding
+    python3 src/RimMandrake/Utils/code_review_status.py unflag <path> --why "…" [--tag <tag>]   # the weekly examination ends the flag
+    python3 src/RimMandrake/Utils/code_review_status.py commit --tag <tag> (-m "…" | -F <file>) [--seat <SEAT>]
+        commits ONLY uncommitted records tagged <tag> in this seat's shards without touching other helpers' lines
+        or the shared git index (design/specs/2026-12-07-code-review-tagged-commit/boundary.md)
     python3 src/RimMandrake/Utils/code_review_status.py list --flagged           # exit 0, or 3 when a flag shard is unreadable
     python3 src/RimMandrake/Utils/code_review_status.py migrate-hashes   # one-time, see below
 
@@ -85,6 +88,7 @@ entry whose sha no longer resolves gets no hash and reads as DIRTY
 "recorded sha not found — log is stale" case produced.
 """
 import argparse
+import collections
 import contextlib
 import fcntl
 import glob
@@ -123,6 +127,16 @@ LOCK_PATH = os.path.join(REC_DIR, ".lock")
 # took 10-16 s at the normal load (average about 17), so the old 8 s limit refused good files. At least 10x the longest
 # measured real call.
 GIT_TIMEOUT = 180  # seconds
+
+# Per-helper record tag (design/specs/2026-12-07-code-review-tagged-commit/boundary.md).
+TAG_ENV = "CODE_REVIEW_TAG"
+# Danger: unbounded compare-and-swap retries when HEAD moves concurrently would loop forever; refusing after 5 tries
+# leaves no commit lost or overwritten.
+COMMIT_HEAD_RETRIES = 5
+# Danger: unbounded waits on a contended .git/index.lock would hang after HEAD already updated; 10 tries at 0.2 s bounds
+# the wait.
+INDEX_LOCK_RETRIES = 10
+INDEX_LOCK_PAUSE_S = 0.2
 
 
 @contextlib.contextmanager
@@ -244,9 +258,29 @@ def _ts():
 REVIEW_KEYS = ("reviewer", "recorder", "review_mac")
 
 
-def _record(path, entry, seat, ts):
+def _resolve_tag(explicit, required=False):
+    """-> (tag_or_None, error_rc_or_None) from explicit --tag or CODE_REVIEW_TAG."""
+    if explicit is not None:
+        val = explicit.strip()
+        if not val:
+            print("FAIL: --tag must be non-empty.", file=sys.stderr)
+            return None, 2
+        return val, None
+    val = (os.environ.get(TAG_ENV) or "").strip()
+    if val:
+        return val, None
+    if required:
+        print("FAIL: --tag (or %s) is required to select which helper's records to commit." % TAG_ENV, file=sys.stderr)
+        return None, 2
+    return None, None
+
+
+def _record(path, entry, seat, ts, tag=None):
     if entry is None:
-        return {"path": path, "sha256": None, "verdict": "pruned", "ts": ts, "seat": seat}
+        rec = {"path": path, "sha256": None, "verdict": "pruned", "ts": ts, "seat": seat}
+        if tag:
+            rec["tag"] = tag
+        return rec
     rec = {"path": path, "sha256": entry.get("hash"),
            "verdict": "dirty" if entry.get("status") == "dirty" else "clean",
            "ts": ts, "seat": seat,
@@ -255,6 +289,8 @@ def _record(path, entry, seat, ts):
         rec["cleanCount"] = entry["cleanCount"]
     if rec["verdict"] == "clean":
         rec.update({k: entry[k] for k in REVIEW_KEYS if k in entry})
+    if tag:
+        rec["tag"] = tag
     return rec
 
 
@@ -315,7 +351,7 @@ def _open_shard_locked(fp):
     raise OSError("%s kept moving under its lock: records not written" % fp)
 
 
-def save(data):
+def save(data, tag=None):
     """Make the current state equal `data` by APPENDING one record per path
     whose entry changed (and a `pruned` record per path removed). Callers keep
     the load-mutate-save shape under `locked()`; nothing is ever rewritten."""
@@ -326,7 +362,7 @@ def save(data):
         new = data.get(path)
         if new == current.get(path):
             continue
-        recs.append(_record(path, new, seat, _ts()))
+        recs.append(_record(path, new, seat, _ts(), tag=tag))
     append_records(recs)
 
 
@@ -391,7 +427,10 @@ def _flag_target(path, why):
     return rel, None
 
 
-def cmd_flag(path, why):
+def cmd_flag(path, why, tag=None):
+    resolved_tag, tag_rc = _resolve_tag(tag)
+    if tag_rc is not None:
+        return tag_rc
     rel, rc = _flag_target(path, why)
     if rel is None:
         return rc
@@ -399,13 +438,19 @@ def cmd_flag(path, why):
         print(f"FAIL: {rel} does not exist under the repo root.", file=sys.stderr)
         return 2
     h = file_hash(rel)
-    append_records([{"event": "flag", "path": rel, "why": why.strip(), "ts": _ts(), "seat": _seat(),
-                     "sha256": h if isinstance(h, str) else None}], rec_dir=flag_dir())
+    rec = {"event": "flag", "path": rel, "why": why.strip(), "ts": _ts(), "seat": _seat(),
+           "sha256": h if isinstance(h, str) else None}
+    if resolved_tag:
+        rec["tag"] = resolved_tag
+    append_records([rec], rec_dir=flag_dir())
     print(f"FLAGGED  {rel}  nobody reviews it again; the weekly examination reads `list --flagged`")
     return 0
 
 
-def cmd_unflag(path, why):
+def cmd_unflag(path, why, tag=None):
+    resolved_tag, tag_rc = _resolve_tag(tag)
+    if tag_rc is not None:
+        return tag_rc
     rel, rc = _flag_target(path, why)
     if rel is None:
         return rc
@@ -417,8 +462,10 @@ def cmd_unflag(path, why):
     if rel not in now:
         print(f"FAIL: {rel} is not flagged.", file=sys.stderr)
         return 2
-    append_records([{"event": "unflag", "path": rel, "why": why.strip(), "ts": _ts(), "seat": _seat()}],
-                   rec_dir=flag_dir())
+    rec = {"event": "unflag", "path": rel, "why": why.strip(), "ts": _ts(), "seat": _seat()}
+    if resolved_tag:
+        rec["tag"] = resolved_tag
+    append_records([rec], rec_dir=flag_dir())
     print(f"UNFLAGGED  {rel}")
     return 0
 
@@ -1063,10 +1110,13 @@ def cmd_check_record(paths):
     return 1 if any_dirty else 0
 
 
-def cmd_mark_clean(path, sha, reviewer=None, gpt_job=None):
+def cmd_mark_clean(path, sha, reviewer=None, gpt_job=None, tag=None):
     """reviewer: {"kind": "agent", seat, session, agent} when another agent did the review (the recorder's word);
     gpt_job: a gpt_consult job id whose receipt must show it answered on exactly these bytes. Neither: the recorder
     (this process, whoami()) is the reviewer. See review_identity.py."""
+    resolved_tag, tag_rc = _resolve_tag(tag)
+    if tag_rc is not None:
+        return tag_rc
     rel = canonical_rel(repo_rel(path))
     if rel.startswith("../") or rel == "..":
         print(f"FAIL: {rel} is outside the repo root.", file=sys.stderr)
@@ -1211,13 +1261,13 @@ def cmd_mark_clean(path, sha, reviewer=None, gpt_job=None):
         # surfaces — see its's classify().
         clean_count = prior.get("cleanCount", 0) + 1
         data[rel] = dict({"hash": current_hash, "sha": sha, "date": date, "cleanCount": clean_count}, **review)
-        save(data)
+        save(data, tag=resolved_tag)
     print(f"CLEAN  {rel}  recorded at {sha} ({date})"
           + (f"  [clean mark #{clean_count}]" if clean_count > 1 else ""))
     return 0
 
 
-def cmd_reopen(paths, reason):
+def cmd_reopen(paths, reason, tag=None):
     """Undo a clean mark: a fix is not a review. Finding a bug and fixing it
     means the file was DIRTY and someone edited it - it does not mean a
     full-file review found nothing, which is the only thing mark-clean is
@@ -1230,6 +1280,9 @@ def cmd_reopen(paths, reason):
     field." `--reason` is required and goes to stdout / the caller's commit
     message, not into the ledger itself - git history is this repo's
     provenance, not a second copy of it here."""
+    resolved_tag, tag_rc = _resolve_tag(tag)
+    if tag_rc is not None:
+        return tag_rc
     if not reason or not reason.strip():
         print("FAIL: --reason is required - say why this is being reopened.", file=sys.stderr)
         return 2
@@ -1281,7 +1334,7 @@ def cmd_reopen(paths, reason):
                 data[rel]["status"] = "dirty"
                 changed.append(rel)
         if changed:
-            save(data)
+            save(data, tag=resolved_tag)
     for rel in changed:
         print(f"REOPENED  {rel}  ({reason})")
     for rel in rels:
@@ -1536,6 +1589,291 @@ def cmd_migrate_hashes():
     return 0
 
 
+def _read_shard_shared(fp):
+    """Read a shard under LOCK_SH so no in-flight append splits a line; None when absent."""
+    try:
+        with open(fp, "rb") as f:
+            fcntl.flock(f, fcntl.LOCK_SH)
+            try:
+                return f.read()
+            finally:
+                fcntl.flock(f, fcntl.LOCK_UN)
+    except FileNotFoundError:
+        return None
+
+
+def _head_blob(head_sha, rel):
+    """-> (bytes, None) for `rel` at `head_sha` (b"" when absent at HEAD), or (None, error)."""
+    r = git_bytes(["cat-file", "blob", "%s:%s" % (head_sha, rel)])
+    if r.returncode == 0:
+        return r.stdout, None
+    ls = git(["ls-tree", "--name-only", head_sha, "--", ":(literal)" + rel])
+    if ls.returncode != 0:
+        return None, "git ls-tree %s %s failed: %s" % (head_sha[:10], rel, (ls.stderr or "").strip())
+    if not ls.stdout.strip():
+        return b"", None
+    return None, "git cat-file blob %s:%s failed: %s" % (
+        head_sha[:10], rel, (r.stderr or b"").decode("utf-8", "replace").strip())
+
+
+def _select_tagged_lines(wt_bytes, head_bytes, tag, rel):
+    """-> (list_of_raw_lines, None) or (None, error) for uncommitted lines carrying `tag`."""
+    if head_bytes and not head_bytes.endswith(b"\n"):
+        return None, "%s at HEAD has no trailing newline (torn shard)." % rel
+    if wt_bytes and not wt_bytes.endswith(b"\n"):
+        return None, "%s in the working tree has no trailing newline (torn shard)." % rel
+    head_counts = collections.Counter(head_bytes.splitlines(True))
+    mine = []
+    for raw in wt_bytes.splitlines(True):
+        if head_counts[raw]:
+            head_counts[raw] -= 1
+            continue
+        try:
+            rec = json.loads(raw.decode("utf-8"))
+        except (ValueError, UnicodeDecodeError):
+            continue
+        if isinstance(rec, dict) and rec.get("tag") == tag:
+            mine.append(raw)
+    return mine, None
+
+
+def _realign_shard(fp, new_head_bytes):
+    """Keep the shard's working-tree prefix aligned with `new_head_bytes` while preserving every still-uncommitted line
+    (including lines appended concurrently). In-place on the same inode under LOCK_EX so no appender loses its handle."""
+    dlock = _dir_lock(os.path.dirname(fp))
+    try:
+        fd = None
+        for _ in range(5):
+            try:
+                cand = os.open(fp, os.O_RDWR)
+            except FileNotFoundError:
+                return
+            fcntl.flock(cand, fcntl.LOCK_EX)
+            try:
+                here = os.stat(fp)
+            except FileNotFoundError:
+                os.close(cand)
+                return
+            st = os.fstat(cand)
+            if (here.st_dev, here.st_ino) == (st.st_dev, st.st_ino):
+                fd = cand
+                break
+            os.close(cand)
+        if fd is None:
+            return
+        try:
+            chunks = []
+            while True:
+                chunk = os.read(fd, 1 << 20)
+                if not chunk:
+                    break
+                chunks.append(chunk)
+            cur = b"".join(chunks)
+            if cur and not cur.endswith(b"\n"):
+                return
+            head_counts = collections.Counter(new_head_bytes.splitlines(True))
+            remaining = []
+            for raw in cur.splitlines(True):
+                if head_counts[raw]:
+                    head_counts[raw] -= 1
+                else:
+                    remaining.append(raw)
+            desired = new_head_bytes + b"".join(remaining)
+            if desired == cur:
+                return
+            keep = len(os.path.commonprefix([cur, desired]))
+            view = memoryview(desired)[keep:]
+            off = keep
+            while view:
+                n = os.pwrite(fd, view, off)
+                view = view[n:]
+                off += n
+            if len(desired) < len(cur):
+                os.ftruncate(fd, len(desired))
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+    finally:
+        if dlock is not None:
+            os.close(dlock)
+
+
+def _git_plumb(args, env=None, inp=None):
+    try:
+        return subprocess.run(["git"] + args, cwd=ROOT, env=env, input=inp,
+                              capture_output=True, timeout=GIT_TIMEOUT)
+    except subprocess.TimeoutExpired:
+        return subprocess.CompletedProcess(args, -1, b"", ("git timed out after %ds" % GIT_TIMEOUT).encode())
+    except OSError as e:
+        return subprocess.CompletedProcess(args, -1, b"", ("git could not run: %s" % e).encode())
+
+
+def cmd_commit(tag, message=None, message_file=None, seat=None):
+    """Commit ONLY uncommitted records carrying `tag` in this seat's code-review shards (`<SEAT>.jsonl` and
+    `flags/<SEAT>.jsonl`), building the commit in a private temporary git index so neither another helper's
+    uncommitted marks nor foreign staged files in the shared `.git/index` ride along."""
+    resolved_tag, tag_rc = _resolve_tag(tag, required=True)
+    if tag_rc is not None:
+        return tag_rc
+    if message is not None and message_file is not None:
+        print("FAIL: pass either -m or -F, not both.", file=sys.stderr)
+        return 2
+    if message is None and message_file is None:
+        print("FAIL: a commit message is required (-m <msg> or -F <file>).", file=sys.stderr)
+        return 2
+    if message_file is not None:
+        if message_file == "-":
+            msg = sys.stdin.read()
+        else:
+            try:
+                with open(message_file, "r", encoding="utf-8") as f:
+                    msg = f.read()
+            except OSError as e:
+                print(f"FAIL: could not read -F {message_file}: {e}", file=sys.stderr)
+                return 2
+    else:
+        msg = message
+    if not (msg or "").strip():
+        print("FAIL: commit message is empty.", file=sys.stderr)
+        return 2
+    if not msg.endswith("\n"):
+        msg += "\n"
+    if seat is not None:
+        s = seat.strip()
+        if not re.fullmatch(r"[A-Za-z0-9_]+", s):
+            print(f"FAIL: invalid --seat {seat!r}.", file=sys.stderr)
+            return 2
+        target_seat = s.upper()
+    else:
+        target_seat = _seat()
+
+    gd = git(["rev-parse", "--absolute-git-dir"])
+    if gd.returncode != 0 or not gd.stdout.strip():
+        print("FAIL: not a git repository (or git could not resolve git dir): %s"
+              % ((gd.stderr or "").strip() or "unknown"), file=sys.stderr)
+        return 2
+    git_dir = gd.stdout.strip()
+    candidates = (
+        "infrastructure/state/code_review/%s.jsonl" % target_seat,
+        "infrastructure/state/code_review/flags/%s.jsonl" % target_seat,
+    )
+    lock_path = os.path.join(git_dir, "crs-commit.lock")
+    lock_fd = os.open(lock_path, os.O_WRONLY | os.O_CREAT, 0o644)
+    try:
+        fcntl.flock(lock_fd, fcntl.LOCK_EX)
+        for attempt in range(COMMIT_HEAD_RETRIES):
+            h = git(["rev-parse", "--verify", "HEAD^{commit}"])
+            if h.returncode != 0 or not h.stdout.strip():
+                print("FAIL: HEAD does not resolve to a commit: %s"
+                      % ((h.stderr or "").strip() or "unborn branch?"), file=sys.stderr)
+                return 2
+            head_sha = h.stdout.strip()
+
+            updates = []   # [(rel, fp, new_head_bytes, count)]
+            for rel in candidates:
+                fp = os.path.join(ROOT, rel)
+                wt_bytes = _read_shard_shared(fp)
+                if wt_bytes is None:
+                    continue
+                head_bytes, err = _head_blob(head_sha, rel)
+                if err:
+                    print("FAIL: " + err, file=sys.stderr)
+                    return 2
+                mine, err = _select_tagged_lines(wt_bytes, head_bytes, resolved_tag, rel)
+                if err:
+                    print("FAIL: " + err, file=sys.stderr)
+                    return 2
+                if mine:
+                    updates.append((rel, fp, head_bytes + b"".join(mine), len(mine)))
+            if not updates:
+                print(f"FAIL: no uncommitted records tagged {resolved_tag!r} in seat {target_seat} shards.",
+                      file=sys.stderr)
+                return 2
+
+            tmp_idx = os.path.join(git_dir, "crs-commit.%d.%d.idx" % (os.getpid(), attempt))
+            env = dict(os.environ, GIT_INDEX_FILE=tmp_idx)
+            blobs = []   # [(rel, fp, blob_sha, new_head_bytes, count)]
+            try:
+                r = _git_plumb(["read-tree", head_sha], env=env)
+                if r.returncode != 0:
+                    print("FAIL: git read-tree failed: %s" % r.stderr.decode("utf-8", "replace").strip(),
+                          file=sys.stderr)
+                    return 2
+                for rel, fp, new_bytes, cnt in updates:
+                    ho = _git_plumb(["hash-object", "-w", "--stdin"], env=env, inp=new_bytes)
+                    if ho.returncode != 0:
+                        print("FAIL: git hash-object failed: %s" % ho.stderr.decode("utf-8", "replace").strip(),
+                              file=sys.stderr)
+                        return 2
+                    blob_sha = ho.stdout.decode("ascii").strip()
+                    ui = _git_plumb(["update-index", "--add", "--cacheinfo", "100644,%s,%s" % (blob_sha, rel)],
+                                    env=env)
+                    if ui.returncode != 0:
+                        print("FAIL: git update-index failed: %s" % ui.stderr.decode("utf-8", "replace").strip(),
+                              file=sys.stderr)
+                        return 2
+                    blobs.append((rel, fp, blob_sha, new_bytes, cnt))
+                wt_tree = _git_plumb(["write-tree"], env=env)
+                if wt_tree.returncode != 0:
+                    print("FAIL: git write-tree failed: %s" % wt_tree.stderr.decode("utf-8", "replace").strip(),
+                          file=sys.stderr)
+                    return 2
+                tree_sha = wt_tree.stdout.decode("ascii").strip()
+                ct = _git_plumb(["commit-tree", tree_sha, "-p", head_sha, "-F", "-"], env=env,
+                                inp=msg.encode("utf-8"))
+                if ct.returncode != 0:
+                    print("FAIL: git commit-tree failed: %s" % ct.stderr.decode("utf-8", "replace").strip(),
+                          file=sys.stderr)
+                    return 2
+                commit_sha = ct.stdout.decode("ascii").strip()
+            finally:
+                for p in (tmp_idx, tmp_idx + ".lock"):
+                    try:
+                        os.unlink(p)
+                    except OSError:
+                        pass
+
+            subj = msg.splitlines()[0].strip()
+            ur = _git_plumb(["update-ref", "-m", "code_review_status commit (%s): %s" % (resolved_tag, subj),
+                             "HEAD", commit_sha, head_sha])
+            if ur.returncode != 0:
+                now = git(["rev-parse", "--verify", "HEAD^{commit}"])
+                if now.returncode == 0 and now.stdout.strip() != head_sha:
+                    continue   # HEAD moved concurrently: retry against the new HEAD
+                print("FAIL: git update-ref HEAD failed: %s" % ur.stderr.decode("utf-8", "replace").strip(),
+                      file=sys.stderr)
+                return 2
+
+            # Sync ONLY the committed shard path(s) into the shared index (leaving every other staged path intact).
+            for rel, fp, blob_sha, new_bytes, _cnt in blobs:
+                idx_ok = False
+                last_err = ""
+                for _i in range(INDEX_LOCK_RETRIES):
+                    ui = _git_plumb(["update-index", "--add", "--cacheinfo", "100644,%s,%s" % (blob_sha, rel)])
+                    if ui.returncode == 0:
+                        idx_ok = True
+                        break
+                    last_err = ui.stderr.decode("utf-8", "replace").strip()
+                    if "index.lock" not in last_err:
+                        break
+                    time.sleep(INDEX_LOCK_PAUSE_S)
+                if not idx_ok:
+                    print(f"WARN: commit {commit_sha[:10]} landed on HEAD, but updating .git/index for {rel} "
+                          f"failed: {last_err}", file=sys.stderr)
+                _realign_shard(fp, new_bytes)
+
+            total = sum(cnt for _rel, _fp, _bs, _nb, cnt in blobs)
+            shards = ",".join(rel for rel, _fp, _bs, _nb, _cnt in blobs)
+            print(f"COMMITTED {commit_sha[:10]}  tag={resolved_tag}  records={total}  shards={shards}")
+            return 0
+
+        print(f"FAIL: HEAD kept moving across {COMMIT_HEAD_RETRIES} retries; try again.", file=sys.stderr)
+        return 2
+    finally:
+        fcntl.flock(lock_fd, fcntl.LOCK_UN)
+        os.close(lock_fd)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -1548,6 +1886,7 @@ def main():
     p_mark = sub.add_parser("mark-clean", help="record a path as reviewed clean at a commit")
     p_mark.add_argument("path")
     p_mark.add_argument("--sha", default=None, help="defaults to current HEAD")
+    p_mark.add_argument("--tag", default=None, help="tag this record for selective `commit --tag` (fallback: CODE_REVIEW_TAG)")
     p_mark.add_argument("--gpt-job", help="the review was a gpt_consult job (its id, printed by gpt_consult): refused "
                                           "unless its receipt shows it answered on exactly these bytes")
     p_mark.add_argument("--reviewer-seat", help="another agent reviewed it: its seat (recorded as that agent's word)")
@@ -1557,6 +1896,7 @@ def main():
     p_reopen = sub.add_parser("reopen", help="undo a clean mark - a fix is not a review")
     p_reopen.add_argument("paths", nargs="+")
     p_reopen.add_argument("--reason", required=True, help="why this is being reopened")
+    p_reopen.add_argument("--tag", default=None, help="tag this record for selective `commit --tag` (fallback: CODE_REVIEW_TAG)")
 
     p_list = sub.add_parser("list", help="show every recorded entry and its current state")
     p_list.add_argument("--show-untracked", action="store_true",
@@ -1568,9 +1908,18 @@ def main():
                                          "nobody reviews this file again")
     p_flag.add_argument("path")
     p_flag.add_argument("--why", required=True, help="what the reread found and fixed")
+    p_flag.add_argument("--tag", default=None, help="tag this record for selective `commit --tag` (fallback: CODE_REVIEW_TAG)")
     p_unflag = sub.add_parser("unflag", help="the weekly examination ends a flag")
     p_unflag.add_argument("path")
     p_unflag.add_argument("--why", required=True, help="what the examination decided")
+    p_unflag.add_argument("--tag", default=None, help="tag this record for selective `commit --tag` (fallback: CODE_REVIEW_TAG)")
+
+    p_commit = sub.add_parser("commit", help="commit only this caller's tagged uncommitted records without sweeping peer lines")
+    p_commit.add_argument("--tag", default=None, help="commit only records carrying this tag (fallback: CODE_REVIEW_TAG)")
+    p_commit.add_argument("-m", "--message", default=None, help="commit message")
+    p_commit.add_argument("-F", "--file", dest="message_file", default=None, help="read commit message from file ('-' for stdin)")
+    p_commit.add_argument("--seat", default=None, help="seat shard to commit from (defaults to resolved seat)")
+
     sub.add_parser("migrate-hashes", help="one-time backfill of {hash} onto pre-rewrite entries")
 
     p_prune = sub.add_parser("prune", help="drop entries for paths deleted or moved with no new entry")
@@ -1580,7 +1929,7 @@ def main():
     if args.cmd == "check":
         sys.exit(cmd_check_record(args.paths) if args.record else cmd_check(args.paths))
     elif args.cmd == "reopen":
-        rc = cmd_reopen(args.paths, args.reason)
+        rc = cmd_reopen(args.paths, args.reason, tag=args.tag)
         sys.exit(rc)
     elif args.cmd == "mark-clean":
         if args.gpt_job and (args.reviewer_seat or args.reviewer_session or args.reviewer_agent):
@@ -1591,14 +1940,16 @@ def main():
             sys.exit(2)
         rv = ({"kind": "agent", "seat": args.reviewer_seat.strip().upper(), "session": args.reviewer_session,
                "agent": args.reviewer_agent} if args.reviewer_seat else None)
-        rc = cmd_mark_clean(args.path, args.sha, reviewer=rv, gpt_job=args.gpt_job)
+        rc = cmd_mark_clean(args.path, args.sha, reviewer=rv, gpt_job=args.gpt_job, tag=args.tag)
         sys.exit(rc)
     elif args.cmd == "list":
         sys.exit(cmd_list_flagged() if args.flagged else cmd_list(args.show_untracked))
     elif args.cmd == "flag":
-        sys.exit(cmd_flag(args.path, args.why))
+        sys.exit(cmd_flag(args.path, args.why, tag=args.tag))
     elif args.cmd == "unflag":
-        sys.exit(cmd_unflag(args.path, args.why))
+        sys.exit(cmd_unflag(args.path, args.why, tag=args.tag))
+    elif args.cmd == "commit":
+        sys.exit(cmd_commit(args.tag, message=args.message, message_file=args.message_file, seat=args.seat))
     elif args.cmd == "migrate-hashes":
         rc = cmd_migrate_hashes()
         sys.exit(rc)

@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-07-code-review-tagged-commit/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_code_review_tagged_commit.py"
+}

@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_code_review_tagged_commit.py",
+  "seconds": 3,
+  "inputs": [
+    "design/specs/2026-12-07-code-review-tagged-commit/boundary.md",
+    "src/RimMandrake/Utils/code_review_status.py",
+    "src/RimMandrake/Utils/ledger_lint.py",
+    "src/RimMandrake/Utils/review_identity.py"
+  ],
+  "_why": "RIMMANDRAKE_SHARD_CODE_REVIEW_MARKS_SO_HELPERS_STOP_COLLIDING: parallel helpers commit only their own tagged code-review lines without sweeping peer lines or the shared index"
+}
