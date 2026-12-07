@@ -38,6 +38,7 @@ for _p in (HERE, UTILS):
 import detached_helper as DH  # noqa: E402
 import judge_beside as JB  # noqa: E402
 import refusal_contract as RCON  # noqa: E402
+import time_budget  # noqa: E402
 
 MOD = "BoundLookMod"
 FAILS = []
@@ -53,7 +54,7 @@ def _git(root, *args):
     r = subprocess.run(
         ["git", "-C", root, "-c", "user.name=test", "-c", "user.email=test@invalid",
          "-c", "core.hooksPath=/dev/null", "-c", "commit.gpgsign=false", *args],
-        capture_output=True, text=True, check=True,
+        capture_output=True, text=True, check=True, timeout=time_budget.CALL_S,
     )
     return r.stdout.strip()
 

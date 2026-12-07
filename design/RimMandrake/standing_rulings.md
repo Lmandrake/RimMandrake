@@ -1251,7 +1251,7 @@ Ledger: RIMMANDRAKE_BUILD_ONE_GAME_LOCK_CLAIM_FOUR_RECORDS_DISAGREE, TESTPILOT_F
 - The Conductor accesses everything. The ruling answered a report that the Dispatcher journal was closed to the Conductor and to its helper (record `conversations/2026-10-31-1440-7d9f8e12.md`). No design, gate or role file closes a journal, log, ledger, record or tool to the Conductor window. A page that shows
   no spend figure is not a closed source, because the Conductor reads the figures elsewhere.
 
-Ledger: V3_ROLES_BUILD_EIGHT_CHAIRS_ONE_TABLE
+Ledger: V3_ROLES_BUILD_EIGHT_CHAIRS_ONE_TABLE (a retired item of the V3 roles era)
 ## The Test Pilot is a permanent way of working
 
 Full text: `src/RimMandrake/rimflow/roles/builder.md` §The Test Pilot is a permanent way of working.
@@ -1261,7 +1261,7 @@ Ledger: TESTPILOT_DESIGN_PROOF_BEFORE_RELOAD, CAUSEWAY_DIAGNOSE_WAITS_AT_THE_LIP
 
 Full text: `src/RimMandrake/Utils/testq/retest.py` §The rule in full.
 
-Ledger: V3_ROLES_BUILD_EIGHT_CHAIRS_ONE_TABLE
+Ledger: V3_ROLES_BUILD_EIGHT_CHAIRS_ONE_TABLE (a retired item of the V3 roles era)
 ## No limit without the danger it guards; parallel work is the default
 
 A decision shown to limit progress, productivity or parallel construction is attacked at once, to make it defend its

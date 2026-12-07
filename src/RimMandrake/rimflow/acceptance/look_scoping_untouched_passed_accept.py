@@ -28,6 +28,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), "Utils"))
 import judge_beside as JB  # noqa: E402
 import maturation as M  # noqa: E402
 import overmeasure as OM  # noqa: E402
+import time_budget  # noqa: E402
 
 MOD = "LookScopeMod"
 FAILS = []
@@ -40,7 +41,8 @@ def check(name, ok, got=""):
 
 
 def git(root, *args):
-    r = subprocess.run(["git", "-C", root, *args], capture_output=True, text=True, check=True)
+    r = subprocess.run(["git", "-C", root, *args], capture_output=True, text=True, check=True,
+                       timeout=time_budget.CALL_S)
     return r.stdout.strip()
 
 

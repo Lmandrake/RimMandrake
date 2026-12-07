@@ -29,6 +29,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import build_match as BM        # noqa: E402
 import rerun_relation as RR     # noqa: E402
+sys.path.insert(0, os.path.join(HERE, "..", "Utils"))
+import time_budget              # noqa: E402
 
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 MOD = "Planted"
@@ -1832,19 +1834,19 @@ def t_one_status_read_starts_a_few_git_processes():
 
 
 def _oracle_show(root, sha, path):
-    r = subprocess.run(["git", "-C", root, "show", "%s:%s" % (sha, path)], capture_output=True, timeout=60)
+    r = subprocess.run(["git", "-C", root, "show", "%s:%s" % (sha, path)], capture_output=True, timeout=time_budget.CALL_S)
     return r.stdout.decode("utf-8", "replace") if r.returncode == 0 else None
 
 
 def _oracle_rev(root, name):
     r = subprocess.run(["git", "-C", root, "rev-parse", "--verify", "--quiet", "%s^{commit}" % name],
-                       capture_output=True, timeout=60)
+                       capture_output=True, timeout=time_budget.CALL_S)
     return r.stdout.decode().strip() if r.returncode == 0 and r.stdout.strip() else None
 
 
 def _oracle_anc(root, a, b):
     return subprocess.run(["git", "-C", root, "merge-base", "--is-ancestor", a, b], capture_output=True,
-                          timeout=60).returncode == 0
+                          timeout=time_budget.CALL_S).returncode == 0
 
 
 def t_batched_git_reads_equal_the_per_file_reads():

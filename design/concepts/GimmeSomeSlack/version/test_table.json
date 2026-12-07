@@ -2576,15 +2576,15 @@
     "why": "live: this run is offline only; entry exists in the code"
    },
    "tier": "gimmesomeslack_flowworks",
+   "changed_in_0_3_0": "Stage 3: the None case becomes the switch off (bar shock_switch_plain); the reach cases stay",
+   "cheaper_why": "The rule itself is decided offline (T_SHOCK_RULE_OFFLINE, T_SHOCK_SWITCH_OFFLINE); this scene only shows that the game halves bite live pawns under each setting, which needs a live floor end, a live fallen wire and a dropped deck cord. Every claim crosses those same three staged lines with a setting poked between crossings and no restart, in under a game hour on the small FlowWorks list; one scene per claim would stage the same site six times for the same readings.",
    "testq": {
     "check": {
      "tier": "gimmesomeslack_flowworks",
      "build": "release"
     },
     "by": "testq_blocks.py"
-   },
-   "changed_in_0_3_0": "Stage 3: the None case becomes the switch off (bar shock_switch_plain); the reach cases stay",
-   "cheaper_why": "The rule itself is decided offline (T_SHOCK_RULE_OFFLINE, T_SHOCK_SWITCH_OFFLINE); this scene only shows that the game halves bite live pawns under each setting, which needs a live floor end, a live fallen wire and a dropped deck cord. Every claim crosses those same three staged lines with a setting poked between crossings and no restart, in under a game hour on the small FlowWorks list; one scene per claim would stage the same site six times for the same readings."
+   }
   },
   "sc_restring": {
    "id": "sc_restring",
@@ -9993,6 +9993,13 @@
    "runs_today": {
     "ran": false,
     "why": "live: this run is offline only; entry exists in the code"
+   },
+   "testq": {
+    "check": {
+     "tier": "gimmesomeslack",
+     "build": "release"
+    },
+    "by": "testq_blocks.py"
    }
   },
   "sc_every_switch_off": {
@@ -10055,6 +10062,13 @@
    "runs_today": {
     "ran": false,
     "why": "live: this run is offline only; entry exists in the code"
+   },
+   "testq": {
+    "check": {
+     "tier": "gimmesomeslack",
+     "build": "release"
+    },
+    "by": "testq_blocks.py"
    }
   },
   "sc_ignition_wind_sway_live": {
@@ -10088,6 +10102,13 @@
    "runs_today": {
     "ran": false,
     "why": "live: this run is offline only; entry exists in the code"
+   },
+   "testq": {
+    "check": {
+     "tier": "joint__gimmesomeslack_walk__mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor",
+     "build": "release"
+    },
+    "by": "testq_blocks.py"
    }
   },
   "sc_launch_warns_snapping_wires": {
@@ -10371,6 +10392,13 @@
    "runs_today": {
     "ran": false,
     "why": "live: this run is offline only; entry exists in the code"
+   },
+   "testq": {
+    "check": {
+     "tier": "gimmesomeslack",
+     "build": "release"
+    },
+    "by": "testq_blocks.py"
    }
   },
   "sc_wire_jobs_live": {
@@ -10405,6 +10433,13 @@
    "runs_today": {
     "ran": false,
     "why": "live: this run is offline only; entry exists in the code"
+   },
+   "testq": {
+    "check": {
+     "tier": "gimmesomeslack",
+     "build": "release"
+    },
+    "by": "testq_blocks.py"
    }
   },
   "sc_zap_bodies_live": {
@@ -10437,6 +10472,13 @@
    "runs_today": {
     "ran": false,
     "why": "live: this run is offline only; entry exists in the code"
+   },
+   "testq": {
+    "check": {
+     "tier": "gimmesomeslack",
+     "build": "release"
+    },
+    "by": "testq_blocks.py"
    }
   },
   "sc_zero_four_switches_live": {

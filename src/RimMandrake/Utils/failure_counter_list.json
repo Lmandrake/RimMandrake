@@ -316,6 +316,10 @@
   "src/RimMandrake/rimflow/maturation_dispatch.py::look_cal_said::tries >= LOOK_CAL_TRIES": {
    "n": 1,
    "why": "counts calibration units on one brief that did not start or ended with a result and no CALIBRATED row; a unit killed before its result spends no try (look_cal_launch), and a FAILED row is read apart as the brief's fault"
+  },
+  "src/RimMandrake/rimflow/judge_beside.py::fold_room_files::len(entries) > limit": {
+   "n": 1,
+   "why": "the count of file entries in a look packet, folded into directories until it fits the packet's size limit; it counts files, not bad outcomes, and spends no outcome of the work"
   }
  }
 }
