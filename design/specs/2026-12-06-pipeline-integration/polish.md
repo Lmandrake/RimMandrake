@@ -16,3 +16,12 @@
 - Some `NEEDS CONDUCTOR (work desktop door)` lines name an environment variable in capitals
   (`ANTHROPIC_DEFAULT_FABLE_MODEL`) where a reader expects an item. `measure.py` ties a line to an item only when the
   ledger knows the item.
+
+## From the Codex review of design.md (2026-12-07), findings with no concrete case
+
+- record: Codex could not audit `alarm_routes.json` and `components.json` (not given to it). The selftest
+  `the_table_is_whole` checks that every kind a row names is in the kind list, and the kind list is measure.py's.
+- record: "the fault needs live observation" had no field that a row could read; the clause is gone from the
+  `fix-unknown-pilot` row (try 3 or more decides). A live-only defect still goes to the Test Pilot by `rimflow pilot`.
+- record: a torn or corrupt journal line, and two writes in the same instant, are rare failures: the journal reads a
+  bad line as COULD NOT LOOK, and every write holds the journal lock (boundary.md, DOES NOT SURVIVE).
