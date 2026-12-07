@@ -13,7 +13,7 @@
   "Pyrelands"
  ],
  "all_switches": [],
- "last_act_at": 1796679577.5757258,
+ "last_act_at": 1796686908.1708658,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000664",
@@ -181,10 +181,10 @@
    "store": true
   }
  },
- "rev": 804,
+ "rev": 805,
  "schema": 1,
- "sent_at": 1796679691.9323034,
- "sent_at_utc": "2026-12-07T21:41:31Z",
+ "sent_at": 1796687793.9084926,
+ "sent_at_utc": "2026-12-07T23:56:33Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -550,7 +550,7 @@
   "role_schedule.seat_restart.bench.backstop_ctx_tokens": 110000,
   "role_schedule.seat_restart.bench.backstop_hard_alarm_s": 3600,
   "role_schedule.seat_restart.bench.backstop_hard_tokens": 400000,
-  "role_schedule.seat_restart.bench.backstop_human_idle_s": 14400,
+  "role_schedule.seat_restart.bench.backstop_human_idle_s": 1200,
   "role_schedule.seat_restart.bench.backstop_idle_s": 1800,
   "role_schedule.seat_restart.bench.enabled": true,
   "role_schedule.seat_restart.bench.goodbye_quiet_s": 0,
@@ -603,8 +603,8 @@
   "slot_allocator.overage.finish_margin_h": 6,
   "slot_allocator.overage.max_accrual_dt_h": 1,
   "slot_allocator.overage.min_window_h": 1,
-  "slot_allocator.presence.afk_min": 60,
-  "slot_allocator.presence.bench_min": 30,
+  "slot_allocator.presence.afk_min": 20,
+  "slot_allocator.presence.bench_min": 20,
   "slot_allocator.queue.paydown_enter": {
    "A1_gt": 100,
    "D1_ge": 10
