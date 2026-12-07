@@ -88,7 +88,7 @@ These rules apply in every session, whatever the work.
 - Work has two lines. On the direct line, the user and the Conductor see, decide, build and fix. The pipeline finds out what nobody knows yet and does that work by itself.
 - One test picks the line: is the right act already known? Known work goes on the direct line at once. A ticket is for work that must still be found out.
 - Do not cut the pipeline's process for find-out work (a ticket that the pipeline works) until the 14-day count (`direct_record.py count`) is before the Conductor and the user.
-- Neither the user nor the Conductor is a required step for a common outcome. When one of them is there, that person's act replaces the ceremony that the pipeline needs when nobody is there.
+- Normal operations (a standard pipeline event, a standard process, a frequent occurrence) never need the user or the Conductor to step in; the user and the Conductor are for extraordinary things. When one of them is there, that person's act replaces the ceremony that the pipeline needs when nobody is there.
 - Bring direct work into the record in the same sitting, so that neither line does work again because the other line did not tell it. The records are the single sources of truth: the mod's own state (version, bars, test rows, description), the tickets, and the pages of the pipeline components. Close a ticket that the direct work finished.
 - When direct work and a pipeline record disagree, the record is wrong: correct it. The pipeline reads the mod as it now is.
 - No pipeline gate refuses, delays, repeats or judges again what the direct line did.

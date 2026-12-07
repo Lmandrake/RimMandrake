@@ -2486,7 +2486,7 @@ Ledger: RIMMANDRAKE_ENACT_NO_MOD_RUNS_ON_BROKEN_PIPELINE_RULING, RIMMANDRAKE_PRO
 - One test picks the line: is the right act already known? Known work goes on the direct line, at once. A ticket is
   for work that must still be found out.
 - Do not file known work for the pipeline. That uses a machine for finding out as a queue for what is already decided.
-- Neither the user nor the Conductor is a required step for a common outcome. When one of them is there, that one's act
+- Normal operations (a standard pipeline event, a standard process, a frequent occurrence) never need the user or the Conductor to step in; the user and the Conductor are for extraordinary things. When one of them is there, that one's act
   counts, and it replaces the ceremony that the pipeline needs when nobody is there.
 - The contract of the direct line: its work reaches the record in the same sitting. The records are the single sources
   of truth: the mod's own state (version, bars, test rows, description), the tickets, and the pages of the pipeline
