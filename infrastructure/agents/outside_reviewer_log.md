@@ -3336,3 +3336,11 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-12-01-stages-are-report-cards/boundary.md` whole against `judge_beside.py`, `play_zoom.py`, and `selftest_report_cards.py`. Verified `boundary_check.py` covers 122 of 122 promises and `selftest_report_cards.py` reads `PASS: 0 failed`. Confirmed `a-screen-scene-with-ppc-is-shot-at-that-measured-zoom` and every cited repo path match the code and tests. Marked clean; `gemini_scan_census.py` reads `RESULT: 0 left of 2197 matched`.
 - landed: main (with this log entry and clean record)
 - machine: nothing
+
+
+## PREFLIGHT   Sun Dec  6 16:37:26 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced to `1c704509878`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_FE8D1680E2_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 3 left of 2197 matched`: 2030 read, 164 flagged, 3 left: `src/RimMandrake/rimflow/list_pipeline.py`, `design/specs/2026-11-29-true-reading-ring/boundary.md`, `src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_true_reading_ring.py.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique, 0 missing from 39 files under `infrastructure/agents/outside_review/rulings_digest/*.md`), and Kind 5 def audit (0 XML files changed under `src/` since `0a3d99d3ee2`; all 136 mods under `src/` current). Proceeding to Kind 3 scan of the 3 unread pipeline files.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
