@@ -554,6 +554,87 @@ def t_footer_lands_pipeline_code_once():
     SL.t_footer_lands_pipeline_code_once()
 
 
+def t_a_form_red_the_commit_caused_is_handed_back():
+    form_lint = (
+        "from pathlib import Path\n"
+        "import sys\n"
+        "top = Path(__file__).resolve().parent\n"
+        "hits = []\n"
+        "for p in sorted((top / 'src').glob('*.py')):\n"
+        "    for i, ln in enumerate(p.read_text().splitlines(), 1):\n"
+        "        if 'BAD_FORM' in ln:\n"
+        "            hits.append(f'NEW src/{p.name}:{i} planted form fault')\n"
+        "for h in hits:\n"
+        "    print(h)\n"
+        "if hits:\n"
+        "    print(f'RESULT: RED; {len(hits)} beyond the allowlist')\n"
+        "    sys.exit(1)\n"
+        "print('RESULT: GREEN')\n"
+    )
+    with tempfile.TemporaryDirectory() as tmp:
+        bare = str(Path(tmp) / "form.git")
+        seed = str(Path(tmp) / "form_seed")
+        work = str(Path(tmp) / "form_work")
+        fixtures.g("init", "-q", "--bare", bare, cwd=tmp)
+        fixtures.g("clone", "-q", bare, seed, cwd=tmp)
+        (Path(seed) / P.TREE_CHECKS).parent.mkdir(parents=True)
+        (Path(seed) / P.TREE_CHECKS).write_text(json.dumps({
+            "timeout_s": 30,
+            "skip_when_only": [],
+            "checks": [{"test": "form_lint.py", "form": True, "fix": "fix the form fault", "inputs": ["src/*.py"]}],
+        }))
+        fixtures.script(seed, "form_lint.py", form_lint)
+        fixtures.script(seed, "src/clean.py", "OK = 1\n")
+        fixtures.g("add", "-A", cwd=seed)
+        fixtures.g("commit", "-q", "-m", "base", cwd=seed)
+        fixtures.g("push", "-q", "origin", "HEAD:main", cwd=seed)
+        fixtures.g("clone", "-q", bare, work, cwd=tmp)
+        for k, v in (("user.name", "t"), ("user.email", "t@example.invalid"), ("core.hooksPath", "/dev/null")):
+            fixtures.g("config", k, v, cwd=work)
+
+        # 1. Clean origin: a commit that makes the form lint newly red is handed back with its commit kept on HEAD.
+        up = fixtures.head_of(bare, "main")
+        before = fixtures.head_of(work)
+        fixtures.script(work, "src/bad.py", "BAD_FORM = 1\n")
+        error, log = fixtures.publish_call(work, ["src/bad.py"])
+        assert error and "form_lint.py" in error and "NEW src/bad.py:1 planted form fault" in error, (error, log)
+        assert "fix the form fault" in error and "a fault of form" in error, (error, log)
+        assert fixtures.head_of(work) != before, "a form-fault refusal must keep the commit on HEAD"
+        assert fixtures.head_of(bare, "main") == up, "a commit with a new form red must not land"
+
+        # Repairing in the same run and publishing the repaired path lands cleanly.
+        fixtures.script(work, "src/bad.py", "GOOD = 1\n")
+        error, log = fixtures.publish_call(work, ["src/bad.py"])
+        assert error is None and "PUBLISHED " in log, (error, log)
+        assert fixtures.head_of(bare, "main") != up, log
+
+        # 2. Pre-existing form red on origin: an unrelated commit lands with its FORM line as today.
+        fixtures.g("pull", "-q", "--rebase", cwd=seed)
+        fixtures.script(seed, "src/old.py", "BAD_FORM = 1\n")
+        fixtures.g("add", "src/old.py", cwd=seed)
+        fixtures.g("commit", "-q", "-m", "pre-existing form red on main", cwd=seed)
+        fixtures.g("push", "-q", "origin", "HEAD:main", cwd=seed)
+        up_red = fixtures.head_of(bare, "main")
+        fixtures.g("pull", "-q", "--rebase", cwd=work)
+        fixtures.script(work, "src/other.py", "OTHER = 1\n")
+        error, log = fixtures.publish_call(work, ["src/other.py"])
+        assert error is None and "PUBLISHED " in log, (error, log)
+        notes = [ln for ln in log.splitlines() if ln.startswith("FORM:")]
+        assert len(notes) == 1 and "form_lint.py" in notes[0] and "fix the form fault" in notes[0], log
+        assert fixtures.head_of(bare, "main") != up_red, log
+
+        # 3. Already red on origin, and this commit adds a new form red on its own changed path: handed back.
+        up_before = fixtures.head_of(bare, "main")
+        head_before = fixtures.head_of(work)
+        fixtures.script(work, "src/second.py", "BAD_FORM = 2\n")
+        error, log = fixtures.publish_call(work, ["src/second.py"])
+        assert error and "NEW src/second.py:1 planted form fault" in error and "a fault of form" in error, (error, log)
+        assert "fix the form fault" in error and "new in this change:" in error, (error, log)
+        assert "src/old.py" not in error.split("new in this change:", 1)[1], (error, log)
+        assert fixtures.head_of(work) != head_before, "a form-fault refusal must keep the commit on HEAD"
+        assert fixtures.head_of(bare, "main") == up_before, "a commit adding a new form red must not land"
+
+
 def mutants():
     import door_reads_refresh as RR
     relation, tree_selection, records = DR.relation, P.tree_selection, DR.records
@@ -584,6 +665,8 @@ def mutants():
         (t_refresh_reads_its_oldest_uncovered_landing, patch.object(RR, "_coverage", side_effect=lambda *a: None)),
         (t_a_bounded_refresh_runs_past_the_load_line, patch.object(RR, "bounded", return_value=False)),
         (t_refresh_skips_blind_tests_on_non_pipeline_changes, patch.object(P, "pipeline_scope", return_value=True)),
+        (t_a_form_red_the_commit_caused_is_handed_back, patch.object(P, "split_pre_existing",
+             side_effect=lambda t, b, red, *args, **kwargs: ([], [(c, o, "pre") for c, o, _ in red]))),
     ):
         with plant:
             try:
@@ -609,6 +692,7 @@ def main():
         t_refresh_finishes_a_pass_on_one_tip, t_refresh_yields_to_a_waiting_tip_check,
         t_refresh_reads_its_oldest_uncovered_landing, t_a_bounded_refresh_runs_past_the_load_line,
         t_refresh_red_is_not_a_failed_unit, t_refresh_runs_under_the_door_bypass,
+        t_a_form_red_the_commit_caused_is_handed_back,
     ):
         test()
         print("PASS", test.__name__, flush=True)

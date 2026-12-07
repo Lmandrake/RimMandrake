@@ -101,6 +101,11 @@ selection replay measures which checks run and takes no reading of their wall ti
   clone fetches again, three tries in all. Three lost tries, or any other fetch fault, read could not look.
 - **footer_lands_pipeline_code_once.** The footer of every detached brief tells a run to land its pipeline code once,
   and its notes and text between, which take no tree-check slot.
+- **a_form_red_the_commit_caused_is_handed_back.** A form check (`form: true` or `form_diagnostic`) that a commit makes
+  newly red, or adds a new finding to, is handed back to its maker at `./publish` (refused with the fault, its repair
+  and `"a fault of form"`, keeping the commit on HEAD; a `MECHANICAL` check still tries automatic repair first and hands
+  back only when the repair cannot clear a new red). A form red already red the same way on origin/main before the commit
+  lands with its `FORM:` line as today. Item `RIMMANDRAKE_HAND_FORM_RED_BACK_TO_ITS_MAKER`.
 
 ## Limits
 

@@ -15,7 +15,7 @@ Code: `src/RimMandrake/Utils/publish.py` and `src/RimMandrake/Utils/run_selftest
 
 ## PROMISES
 
-- **Form advises.** a selected form check reports one line and leaves the landing and its behaviour checks running. A repairable generated view can be rebuilt and rechecked in the same landing.
+- **Form advises.** a pre-existing form red already on origin reports one line and leaves the landing and its behaviour checks running. A repairable generated view can be rebuilt and rechecked in the same landing. A new form red that the commit itself caused (or whose automatic repair cannot clear it) is handed back to its maker with the commit kept on HEAD.
 - **Behaviour refuses.** a new wrong result still refuses and restores the publisher's changes for repair. A mixed failure retains its behaviour verdict.
 - **Nightly checks all.** the nightly runs the full configured door set on one main commit, including retired-name and other form checks. One red report names the tested commit and every red check.
 - **Retry preserves writers.** the door retries a moved origin in the same call. A reconciled change contains both writers' contributions. An incompatible edit leaves both revisions recoverable.

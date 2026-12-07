@@ -34,6 +34,7 @@ def door(a, *checks):
 def t_form_advises(a, b):
     door(a, ("could_not_look_lint.py", "bad.txt", "remove bad.txt", True),
          ("selftest_gen_current.py", "stale.flag", "regenerate gen.txt", True))
+    before = SP.sh(a, "rev-parse", "HEAD")
     SP.write(a, "bad.txt", "bad\n")
     SP.write(a, "src.txt", "two\n")
     SP.write(a, "stale.flag", "")
@@ -44,8 +45,27 @@ def t_form_advises(a, b):
         os.remove(os.path.join(top, "stale.flag"))
         return ["gen.txt", "stale.flag"]
 
+    # A new form red caused by this commit is handed back with the commit kept on HEAD.
     with patch.dict(P.MECHANICAL, {"selftest_gen_current.py": regenerate}):
-        sha, log = SP.quiet(P.publish, a, ["bad.txt", "src.txt", "stale.flag"], "mine")
+        why = SP.refused(P.publish, a, ["bad.txt", "src.txt", "stale.flag"], "mine")
+    assert why and "could_not_look_lint.py" in why and "remove bad.txt" in why and "a fault of form" in why, why
+    assert SP.sh(a, "rev-parse", "HEAD") != before, "a form-fault refusal must keep the commit on HEAD"
+    assert SP.sh(a, "rev-parse", "origin/main") == before, "a new form red must not land"
+
+    # Once bad.txt is already on origin/main (pre-existing form red), an unrelated commit advises FORM and repairs mechanical reds.
+    SP.sh(a, "reset", "-q", "--hard", before)
+    SP.sh(b, "fetch", "-q", "origin")
+    SP.sh(b, "reset", "--keep", "origin/main")
+    SP.write(b, "bad.txt", "bad\n")
+    P.commit(b, ["bad.txt"], "pre-existing form red on origin")
+    SP.sh(b, "push", "-q", "origin", "HEAD:main")
+    SP.sh(a, "fetch", "-q", "origin")
+    SP.sh(a, "reset", "--keep", "origin/main")
+    SP.write(a, "src.txt", "two\n")
+    SP.write(a, "stale.flag", "")
+    SP.write(a, "peer.txt", "leave these bytes alone\n")
+    with patch.dict(P.MECHANICAL, {"selftest_gen_current.py": regenerate}):
+        sha, log = SP.quiet(P.publish, a, ["src.txt", "stale.flag"], "mine")
     assert "PUBLISHED %s" % sha in log and "FORM REPAIRED" in log, log
     notes = [line for line in log.splitlines() if line.startswith("FORM:")]
     assert len(notes) == 1 and "remove bad.txt" in notes[0], log
@@ -111,8 +131,25 @@ raise SystemExit(1)
 """)
     P.commit(a, [test], "the base already has a behaviour failure")
     SP.sh(a, "push", "-q", "origin", "HEAD:main")
+    before = SP.sh(a, "rev-parse", "HEAD")
     SP.write(a, "bad.txt", "form\n")
-    sha, log = SP.quiet(P.publish, a, ["bad.txt"], "change with form only")
+    buf = __import__("io").StringIO()
+    why = None
+    with contextlib.redirect_stdout(buf):
+        try:
+            P.publish(a, ["bad.txt"], "change with form only")
+        except P.Refuse as e:
+            why = str(e)
+    out = buf.getvalue()
+    assert why and "FAIL form on this change" in why and "a fault of form" in why and "bad behaviour" not in why, (why, out)
+    assert "PRE-EXISTING RED" in out, out
+    assert SP.sh(a, "rev-parse", "HEAD") != before, "a new form fault must not turn an old behaviour red into a commit-undoing refusal"
+    assert SP.sh(a, "rev-parse", "origin/main") == before
+
+    # When both the form red and the behaviour red are pre-existing on origin, an unrelated commit lands with both notices.
+    SP.sh(a, "push", "-q", "origin", "HEAD:main")
+    SP.write(a, "other.txt", "ok\n")
+    sha, log = SP.quiet(P.publish, a, ["other.txt"], "unrelated change")
     assert "PUBLISHED " + sha in log and "FORM:" in log and "PRE-EXISTING RED" in log, log
 
 
@@ -130,9 +167,19 @@ def t_behaviour_refuses(a, b):
 
 def t_a_failed_repair_advises(a, b):
     door(a, ("selftest_gen_current.py", "stale.flag", "regenerate gen.txt", True))
+    before = SP.sh(a, "rev-parse", "HEAD")
     SP.write(a, "stale.flag", "")
     with patch.dict(P.MECHANICAL, {"selftest_gen_current.py": lambda top, output: []}):
-        sha, log = SP.quiet(P.publish, a, ["stale.flag"], "mine")
+        why = SP.refused(P.publish, a, ["stale.flag"], "mine")
+    assert why and "selftest_gen_current.py" in why and "regenerate gen.txt" in why and "a fault of form" in why, why
+    assert SP.sh(a, "rev-parse", "HEAD") != before, "an unrepaired new form fault must keep the commit on HEAD"
+    assert SP.sh(a, "rev-parse", "origin/main") == before
+
+    # When stale.flag is already on origin/main (pre-existing), a failed repair advises FORM and lets an unrelated change land.
+    SP.sh(a, "push", "-q", "origin", "HEAD:main")
+    SP.write(a, "other.txt", "ok\n")
+    with patch.dict(P.MECHANICAL, {"selftest_gen_current.py": lambda top, output: []}):
+        sha, log = SP.quiet(P.publish, a, ["other.txt"], "unrelated")
     assert "PUBLISHED %s" % sha in log and "FORM:" in log, log
 
 

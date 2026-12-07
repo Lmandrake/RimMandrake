@@ -86,11 +86,11 @@ before_reset = None         # selftest hook: called() between the replay and the
 
 class Refuse(Exception):
     """A refusal. `reds`: the door checks that were red (their paths), or None when it is not a door check's red;
-    `outputs`: each red check's output."""
+    `outputs`: each red check's output; `form_only`: True when every red is a fault of form (the commit stays on HEAD)."""
 
-    def __init__(self, msg, reds=None, outputs=None):
+    def __init__(self, msg, reds=None, outputs=None, *, form_only=False):
         super().__init__(msg)
-        self.reds, self.outputs = reds, outputs or {}
+        self.reds, self.outputs, self.form_only = reds, outputs or {}, form_only
 
 
 class ReplayConflict(Refuse):
@@ -1241,12 +1241,12 @@ def _tree_selected(top, changed, cfg, base, *, committed, bypass=True):
 
 
 def _run_selected_tree(top, changed, cfg, base, *, committed, forms=None, selected=None, deadline=None,
-                       estimate=None):
+                       estimate=None, allow_mechanical=True):
     if selected is None:
         selected = _tree_selected(top, changed, cfg, base, committed=committed)
     if selected:
         _run_tree_checks(top, dict(cfg, checks=selected), base=base, committed=committed, changed=changed, forms=forms,
-                         deadline=deadline, estimate=estimate)
+                         deadline=deadline, estimate=estimate, allow_mechanical=allow_mechanical)
 
 
 def tree_checks(top, changed, gate=None, *, landing=None):
@@ -1342,7 +1342,7 @@ def selection_tree(top, rev):
         yield room
 
 
-def door_checks(top, changed, *, landing=None, forms=None, look=None):
+def door_checks(top, changed, *, landing=None, forms=None, look=None, allow_mechanical=True):
     """Plan on the candidate, then take a wide slot only when pipeline tests will run. look: None, or a callable (the
     publish's work_on_main_look) read at each wait report of the wide slot and before each check batch under it; a true
     answer ends the door with treecheck_slots.LeftTheLine (no further check runs)."""
@@ -1417,7 +1417,8 @@ def door_checks(top, changed, *, landing=None, forms=None, look=None):
             try:
                 with checkout as tree:
                     _LANE_DEADLINE[0] = None
-                    _budgeted_checks(tree, changed, base, selected, pcfg, budget, committed=clone, forms=forms)
+                    _budgeted_checks(tree, changed, base, selected, pcfg, budget, committed=clone, forms=forms,
+                                     allow_mechanical=allow_mechanical)
             except NoTreeInBudget as e:
                 names = sorted({c["test"] for c in selected})
                 print("door budget: %s; the tree checks and %d pipeline test(s) are DEFERRED to the tip check, and the "
@@ -1427,10 +1428,12 @@ def door_checks(top, changed, *, landing=None, forms=None, look=None):
                 _LANE_DEADLINE[0] = None
             return
         with checkout if clone else contextlib.nullcontext(top) as tree:
-            _run_selected_tree(tree, changed, _committed(tree, TREE_CHECKS), base, committed=clone, forms=forms)
+            _run_selected_tree(tree, changed, _committed(tree, TREE_CHECKS), base, committed=clone, forms=forms,
+                               allow_mechanical=allow_mechanical)
             if selected:
                 batch_look()
-                run_selected_pipeline(tree, selected, pcfg, base, committed=clone, forms=forms, changed=changed)
+                run_selected_pipeline(tree, selected, pcfg, base, committed=clone, forms=forms, changed=changed,
+                                      allow_mechanical=allow_mechanical)
 
 
 class NoTreeInBudget(Exception):
@@ -1475,7 +1478,7 @@ def door_budget(top):
     return {"deadline": deadline, "rec": rec, "red": red, "t0": start}
 
 
-def _budgeted_checks(tree, changed, base, selected, pcfg, budget, *, committed, forms=None):
+def _budgeted_checks(tree, changed, base, selected, pcfg, budget, *, committed, forms=None, allow_mechanical=True):
     """door_fits_its_budget, door_skips_red_on_main: the selected tree checks and pipeline tests, less the checks red on
     main, in record order, kept while they fit the rest of the budget; the others are deferred to the tip check."""
     TB = _test_budget()
@@ -1504,11 +1507,11 @@ def _budgeted_checks(tree, changed, base, selected, pcfg, budget, *, committed, 
     print("door budget: %d of %d selected check(s) run now" % (len(kept), len(names)), flush=True)
     _run_selected_tree(tree, changed, cfg, base, committed=committed, forms=forms,
                        selected=[c for c in tree_sel if c["test"] in keep], deadline=budget["deadline"],
-                       estimate=estimate)
+                       estimate=estimate, allow_mechanical=allow_mechanical)
     pipe = [c for c in selected if c["test"] in keep]
     if pipe:
         run_selected_pipeline(tree, pipe, pcfg, base, committed=committed, forms=forms, changed=changed,
-                              deadline=budget["deadline"], estimate=estimate)
+                              deadline=budget["deadline"], estimate=estimate, allow_mechanical=allow_mechanical)
 
 
 def takes_wide_slot(n_selected, is_text):
@@ -1805,10 +1808,10 @@ def selected_pipeline(top, changed, cfg, base, rev="HEAD"):
 
 
 def run_selected_pipeline(top, selected, cfg, base, *, committed, forms=None, changed=None, deadline=None,
-                          estimate=None):
+                          estimate=None, allow_mechanical=True):
     return _run_tree_checks(top, {"checks": selected, "timeout_s": cfg.get("timeout_s", CHECK_CAP_S)},
                             what="pipeline check", base=base, committed=committed, forms=forms, changed=changed,
-                            deadline=deadline, estimate=estimate)
+                            deadline=deadline, estimate=estimate, allow_mechanical=allow_mechanical)
 
 
 def _run_pipeline_checks(top, changed, cfg, base=(None, "not asked"), committed=False):
@@ -1832,7 +1835,10 @@ def door_base(top, rev="HEAD"):
     return sha, None
 
 
-FAIL_RX = re.compile(r"\s*(FAIL|RED|BROKEN|STALE)")
+FAIL_RX = re.compile(
+    r"\s*(FAIL|RED|BROKEN|STALE|NEW(?=\s)|UNREADABLE(?=:|\s)|COULD NOT LOOK(?=:|\s)"
+    r"|RETIRED (?:NAME|THING)(?=\s)|REMNANT(?=\s)|ROLE(?=\s)|PROBLEM(?=\s)|ERA TEXT(?=\s))"
+)
 # Selftests put inline reasons after a separator or in a diagnostic parenthesis. A colon can be part of a prose name.
 CASE_DETAIL_RX = re.compile(
     r"\t| {2,}| (?:\||--|—|->) | \((?=['\"]?HELD: the load on |(?:rc|run|load) -?\d|\{['\"])")
@@ -2743,7 +2749,8 @@ def nightly_door_checks(top, only=None, deadline=None, results=None, estimate=No
 
 
 def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, changed=None, *, forms=None,
-                     nightly=False, unmeasured=None, deadline=None, estimate=None, max_workers=6):
+                     nightly=False, unmeasured=None, deadline=None, estimate=None, max_workers=6,
+                     allow_mechanical=True):
     """Run a set of checks and distinguish comparable reds on the origin commit. deadline: None, or the time.monotonic()
     at which a test time budget ends (design/specs/2026-12-04-test-time-budgets/boundary.md): a check that has not
     started by then, or waits for a check slot past it, is deferred; one still running then is ended (UNMEASURED). The
@@ -2851,7 +2858,7 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
     for c, _rc, o, _t in res:   # a shadow check is shown, never refused
         if c.get("shadow") and not nightly:
             print("shadow %s %s: %s" % (what, c["test"], (o.strip().splitlines() or ["(no output)"])[-1]))
-    red, form_count = [], 0
+    red, form_cand, form_count = [], [], 0
     for c, rc, output, _ in res:
         if nightly:
             if rc != 0:
@@ -2861,11 +2868,15 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
             continue
         form, substantive = form_diagnostics(c, output)
         if form:
-            form_count += not substantive
-            if forms is None:
-                form_line(c, form)
+            if base is not None and not (allow_mechanical and forms is not None
+                                         and os.path.basename(c["test"]) in MECHANICAL):
+                form_cand.append((c, form, rc, substantive))
             else:
-                forms[c["test"]] = c, form
+                form_count += not substantive
+                if forms is None:
+                    form_line(c, form)
+                else:
+                    forms[c["test"]] = c, form
         if substantive:
             red.append((c, substantive_output(c, output), rc))
     for t, why in slow if not nightly else ():
@@ -2878,6 +2889,8 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
         if other_red:
             def compare_one(c, tree):
                 row, rc, output, elapsed = one(c, tree, budgeted=False)
+                if rc not in (0, None) and not form_diagnostics(c, output)[1]:
+                    return row, 0, "", elapsed
                 return row, rc, substantive_output(c, output), elapsed
 
             red, pre = split_pre_existing(top, base, other_red, compare_one, committed=committed, flaky=flaky,
@@ -2910,7 +2923,40 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
         red = [(c, o) for c, o, _note in red]
     else:
         red = [(c, o) for c, o, _rc in red]
+    form_red, form_notes = [], {}
+    if form_cand:
+        form_sub = {c["test"]: sub for c, _f, _rc, sub in form_cand}
+
+        def compare_form(c, tree):
+            row, rc, output, elapsed = one(c, tree, budgeted=False)
+            if rc in (0, None):
+                return row, rc, output, elapsed
+            form_out, _ = form_diagnostics(c, output)
+            return row, (rc if form_out else 0), form_out, elapsed
+
+        form_flaky = []
+        still_form, pre_form = split_pre_existing(
+            top, base, [(c, f, rc) for c, f, rc, _sub in form_cand],
+            compare_form, committed=committed, flaky=form_flaky, whole_tree=what == "tree check",
+        )
+        for c, o, note in form_flaky:
+            fails = red_reading(o)
+            print("WARNING: FLAKY, not refused: %s %s is %s (%s). A defect of its own to fix and file. rerun: python3 %s"
+                  % (what, c["test"], note, "; ".join(fails) or "no FAIL line", c["test"]))
+        for c, o, _note in pre_form:
+            form_count += not form_sub[c["test"]]
+            if forms is None:
+                form_line(c, o)
+            else:
+                forms[c["test"]] = c, o
+        form_notes = {c["test"]: note for c, _o, note in still_form}
+        form_red = [(c, o) for c, o, _note in still_form]
     if red:
+        for c, o in form_red:
+            if forms is None:
+                form_line(c, o)
+            else:
+                forms[c["test"]] = c, o
         lines = []
         for c, o in red:
             fails = red_reading(o)
@@ -2922,6 +2968,19 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
                      % (len(red), "whole-tree check" if what == "tree check" else what,
                         "" if nightly else " after your commit", "\n".join(lines)),
                      reds=[c["test"] for c, _o in red], outputs={c["test"]: o for c, o in red})
+    if form_red:
+        lines = []
+        for c, o in form_red:
+            fails = red_reading(o)
+            lines.append("  %s\n    %s\n%s    fix: %s\n    rerun: python3 %s"
+                         % (c["test"], "\n    ".join(fails) or (o.strip().splitlines() or ["(no output)"])[-1],
+                            "    %s\n" % form_notes[c["test"]] if c["test"] in form_notes else "",
+                            c.get("fix", "see the test's FAIL line"), c["test"]))
+        raise Refuse("%d %s(s) red (form)%s:\n%s"
+                     % (len(form_red), "whole-tree check" if what == "tree check" else what,
+                        "" if nightly else " after your commit", "\n".join(lines)),
+                     reds=[c["test"] for c, _o in form_red], outputs={c["test"]: o for c, o in form_red},
+                     form_only=True)
     print("%ss: %d green%s%s%s in %.1f s" % (what, len(res) - len(slow) - len(deferred) - len(pre) - len(flaky) - form_count,
                                            ", %d form" % form_count if form_count else "",
                                            ", %d PRE-EXISTING red (not refused)" % len(pre) if pre else "",
@@ -3084,32 +3143,51 @@ def plant_door(top):
 def _repair_forms(top, changed, candidate, forms):
     fixable = [(c, output, MECHANICAL[os.path.basename(path)]) for path, (c, output) in forms.items()
                if os.path.basename(path) in MECHANICAL]
-    repaired = {}
+    repaired, fixed, paths, err = {}, None, [], None
     try:
         with full_head_tree(top, rev=candidate, what="repair candidate", lands=True) as tree:
             for c, output, repair in fixable:
-                paths = repair(tree, output)
-                if paths:
-                    repaired[c["test"]] = paths
+                got = repair(tree, output)
+                if got:
+                    repaired[c["test"]] = got
             paths = sorted({p for ps in repaired.values() for p in ps})
-            if not paths:
-                return candidate, {}
-            fixed = commit(tree, paths, "form repair: regenerate " + ", ".join(sorted(repaired)))
-            if not fixed:
-                return candidate, {}
-            run(top, "fetch", "-q", tree, fixed)
+            if paths:
+                fixed = commit(tree, paths, "form repair: regenerate " + ", ".join(sorted(repaired)))
+                if fixed:
+                    run(top, "fetch", "-q", tree, fixed)
+    except (Refuse, OSError, ValueError, subprocess.SubprocessError) as exc:
+        err = exc
+    if fixed and err is None:
         remaining = {}
         delta = None if changed is None else sorted(set(changed) | set(paths))
-        door_checks(top, delta, landing=(fixed, "form repair"), forms=remaining)
-        if repaired.keys() & remaining.keys():
+        try:
+            door_checks(top, delta, landing=(fixed, "form repair"), forms=remaining, allow_mechanical=False)
+        except Refuse as exc:
+            if exc.form_only:
+                for t in exc.reds or ():
+                    forms.pop(t, None)
+                raise
+            err = exc
+        else:
+            if not (repaired.keys() & remaining.keys()):
+                forms.update(remaining)
+                return fixed, repaired
             return candidate, {}
-        forms.update(remaining)
-    except (Refuse, OSError, ValueError, subprocess.SubprocessError) as exc:
+    if err is not None:
         for c, output, _ in fixable:
             forms[c["test"]] = dict(c, fix="%s (automatic repair: %s)" % (
-                c.get("fix", "run the check"), " ".join(str(exc).split()))), output
-        return candidate, {}
-    return fixed, repaired
+                c.get("fix", "run the check"), " ".join(str(err).split()))), output
+    remaining = {}
+    try:
+        door_checks(top, changed, landing=(candidate, "unrepaired form"), forms=remaining, allow_mechanical=False)
+    except Refuse as exc:
+        for t in exc.reds or ():
+            forms.pop(t, None)
+        if err is not None and exc.form_only:
+            raise Refuse("%s\n    (automatic repair: %s)" % (exc, " ".join(str(err).split())),
+                         reds=exc.reds, outputs=exc.outputs, form_only=True) from exc
+        raise
+    return candidate, {}
 
 
 def _say_forms(forms, repaired, sha):
@@ -3174,12 +3252,18 @@ def _publish(top, paths, msg, cwd=None, *, push_fence=None):
         return _end_on_main(top, checked_head, e.args[0])
     except Refuse as e:
         _say_forms(forms, {}, None)
+        if e.form_only:
+            where = "this run's commit %s stays on HEAD" % made[:12] if made else "HEAD stays as it is"
+            raise Refuse("%s\n    (a fault of form: %s. Repair what each fix line names, "
+                         "then ./publish again with the repaired paths)" % (e, where),
+                         reds=e.reds, outputs=e.outputs, form_only=True) from e
         if not made:
             raise
         # RIMMANDRAKE_UNDO_REFUSED_PUBLISH_COMMIT_NEXT_RUN_LANDED_IT: a refused commit left on HEAD was pushed by the next
         # publish ("no change in the named paths; pushing any local commits"), the refused file in it (2026-11-17): undo it,
         # so HEAD, the index and the working tree are as they were before this run
-        raise Refuse("%s\n    (%s; fix, then publish again)" % (e, _undo(top, made, named)))
+        raise Refuse("%s\n    (%s; fix, then publish again)" % (e, _undo(top, made, named)),
+                     reds=e.reds, outputs=e.outputs) from e
     run(top, "fetch", "-q", REMOTE)
     _, track, label = target_ref(top)
     head = out(top, "rev-parse", "HEAD")
@@ -3209,6 +3293,13 @@ def _publish(top, paths, msg, cwd=None, *, push_fence=None):
     sha = None
     try:
         sha = land(top, **options)
+    except Refuse as e:
+        if e.form_only and "a fault of form:" not in str(e):
+            head_now = out(top, "rev-parse", "HEAD")
+            raise Refuse("%s\n    (a fault of form: this run's commit %s stays on HEAD. Repair what each fix line names, "
+                         "then ./publish again with the repaired paths)" % (e, head_now[:12]),
+                         reds=e.reds, outputs=e.outputs, form_only=True) from e
+        raise
     finally:
         _say_forms(forms, repair_results.get(sha, {}), sha)
     carrier = _carrier(top, made, base, sha, named) if made and base else ""
