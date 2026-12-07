@@ -13,17 +13,17 @@
   "test_blob": "0330113115282ea4d49f4a1982ee13304bf30266"
  },
  "T_NATURE_KERNEL": {
-  "at": "2026-12-06T22:14:09Z",
+  "at": "2026-12-07T00:28:16Z",
   "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_nature_kernel.py",
   "file": "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_nature_kernel.py",
-  "last": "SUMMARY suite=nature checks=506 failures=473",
-  "patch": "--- a/src/RimMandrake/UtilityCreatures/Source/Kernel/RM_NatureKernel.cs\n+++ b/src/RimMandrake/UtilityCreatures/Source/Kernel/RM_NatureKernel.cs\n@@ -203,7 +203,7 @@\n \t\t\t\t{\n \t\t\t\t\trockCells.Add(c);\n \t\t\t\t}\n-\t\t\t\tif (!c.InHomeArea && c.CanDigSoil && c.CurrentDepth >= 0 && c.CurrentDepth < cap)\n+\t\t\t\tif (c.CanDigSoil && c.CurrentDepth >= 0 && c.CurrentDepth < cap)\n \t\t\t\t{\n \t\t\t\t\tpitCells.Add(c);\n \t\t\t\t}\n",
+  "last": "FAIL: JobDriver_RM_RefillPitAnimal pays a full notch for material that pays nothing",
+  "patch": "diff --git b/src/RimMandrake/UtilityCreatures/Source/RM_JobDrivers.cs a/src/RimMandrake/UtilityCreatures/Source/RM_JobDrivers.cs\nindex 6b725d731cb..ca73a99b19b 100644\n--- b/src/RimMandrake/UtilityCreatures/Source/RM_JobDrivers.cs\n+++ a/src/RimMandrake/UtilityCreatures/Source/RM_JobDrivers.cs\n@@ -371,15 +371,12 @@ namespace RimMandrake.UtilityCreatures\n \t\t\t\t}\n \t\t\t\tint n = carried.stackCount;\n \t\t\t\tint gained = n * RM_GroundClassMath.CreditOf(RM_DigSpoil.FillKindOf(carried.def));\n-\t\t\t\tcredit.AddCredit(TargetLocA, gained);\n-\t\t\t\tcarried.Destroy();\n-\t\t\t\t// R_REFILL_A_LEVEL: a level only when the pit is paid for, as a colonist's fill. One stone chunk pays half a\n-\t\t\t\t// level: its credit stays at the pit, and a later refill with a second chunk raises the level.\n-\t\t\t\tif (!RM_NatureKernel.RefillRaisesLevel(credit.CreditAt(TargetLocA), RM_GroundClassMath.CreditPerNotch,\n-\t\t\t\t\tRimMandrakeFlowWorksSettings.fillCostsSpoilEnabled))\n+\t\t\t\tif (gained <= 0)\n \t\t\t\t{\n-\t\t\t\t\tEndJobWith(JobCondition.Succeeded);\n+\t\t\t\t\tgained = RM_GroundClassMath.CreditPerNotch;\n \t\t\t\t}\n+\t\t\t\tcredit.AddCredit(TargetLocA, gained);\n+\t\t\t\tcarried.Destroy();\n \t\t\t};\n \t\t\ttip.defaultCompleteMode = ToilCompleteMode.Instant;\n \t\t\tyield return tip;\n@@ -425,11 +422,6 @@ namespace RimMandrake.UtilityCreatures\n \t\t\t\t{\n \t\t\t\t\treturn;\n \t\t\t\t}\n-\t\t\t\tif (!RM_NatureKernel.RefillRaisesLevel(credit != null ? credit.CreditAt(c) : 0, RM_GroundClassMath.CreditPerNotch,\n-\t\t\t\t\tRimMandrakeFlowWorksSettings.fillCostsSpoilEnabled))\n-\t\t\t\t{\n-\t\t\t\t\treturn;\n-\t\t\t\t}\n \t\t\t\tint before = ex.ExcavatedDepthAt(c);\n \t\t\t\tex.FillIn(c);\n \t\t\t\tint after = ex.ExcavatedDepthAt(c);\n",
   "patch_files": [
-   "src/RimMandrake/UtilityCreatures/Source/Kernel/RM_NatureKernel.cs"
+   "src/RimMandrake/UtilityCreatures/Source/RM_JobDrivers.cs"
   ],
-  "patch_sha": "9682243b59ba0b86",
+  "patch_sha": "4ad77b48f5131805",
   "rc": 1,
-  "test_blob": "fe4dee640c2d5a0b689f5806edb334228ca33fc7"
+  "test_blob": "9c0167f10fabaf70a0b8824b304c52409a0fcc3a"
  },
  "T_ORDER_KERNEL": {
   "at": "2026-12-06T22:13:51Z",
