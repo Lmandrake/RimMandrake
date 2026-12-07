@@ -9,14 +9,14 @@ A `.rws` file is plain, human-readable XML. `xml.etree.ElementTree` parses a 14 
 parser, not a regex**. A regex is fine only for a quick count. The map grids inside the save are binary. The danger is in
 those grids.
 
-**What you may write.** Owner, 2026-08-18: *"Please don't write to the savegame file anymore."* Nobody paints a world or a
+**What you may write.** The user, 2026-08-18: *"Please don't write to the savegame file anymore."* Nobody paints a world or a
 map into a save. The live bridge is the route for that. `write()` in `src/RimMandrake/Utils/worldmap.py` raises for this
-reason. On 2026-09-06 he ordered a small repair in two saves: *"You should remove the troublesome spots in
+reason. On 2026-09-06 the user ordered a small repair in two saves: *"You should remove the troublesome spots in
 WORLDMAP_v1_original.rsw_(most recent letter available)."* Such a repair removes or corrects named entries, after a backup (§7).
 For any other change of a pawn, a scenario or a faction, use the bridge, not the save file. Before you change or resave a
 canonical save, read `infrastructure/state/CANONICAL_SAVE.md`. One file there is frozen, and only
-the owner's word unfreezes it. A resave of any canonical save needs the owner, or the Conductor window (`CLAUDE.md` §Only
-five acts stay his).
+the user's word unfreezes it. A resave of any canonical save needs the user, or the Conductor window (`CLAUDE.md` §Only
+five acts stay the user's).
 
 Older evidence, dates and corrected lines: [references/history.md](references/history.md).
 

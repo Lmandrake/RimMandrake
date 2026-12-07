@@ -102,7 +102,7 @@ lost = Counter(d for t in before for d in before[t] - after.get(t, set()))
 
 Every loss then needs a sentence: *intended* (`RiverDelta` displacing `River` at a mouth) or
 *collateral* (an island paved over by a tidal flat). ⚠️ Collateral is not automatically wrong,
-but it is a decision someone must make — and **a specific instruction from the owner outranks
+but it is a decision someone must make — and **a specific instruction from the user outranks
 a generic one.** The islands were restored and the tidal flats relocated to shore with no
 coastal rival, so both passes kept their intent.
 

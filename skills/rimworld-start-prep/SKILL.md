@@ -5,7 +5,7 @@ description: Getting the mod list and load order into the state you actually int
 
 # Preparing for a RimWorld start
 
-Plan 15 to 30 minutes for a cold load of the owner's full list (the top of `skills/rimworld-load-round/SKILL.md`). A
+Plan 15 to 30 minutes for a cold load of the user's full list (the top of `skills/rimworld-load-round/SKILL.md`). A
 launch with the wrong mod list is the most expensive way to spend a cold load. The wrong list is a list that is not
 the list you thought you had. This skill covers the work *before* the launch. The skill covers only the *list* and the
 *order* of the mods.
@@ -13,7 +13,7 @@ the list you thought you had. This skill covers the work *before* the launch. Th
 - **How to spend the load once it is running**: `skills/rimworld-load-round/SKILL.md`. That skill covers batches,
   decision strings and the log harvest. That skill starts where this skill ends.
 - **How to get your own files into the game's Mods folder**: `skills/rimworld-deploy/SKILL.md`.
-- The paths in this skill are the paths of ArchBig, the owner's game. ArchSmall has its own `ModsConfig.xml`, `Mods` and
+- The paths in this skill are the paths of ArchBig, the user's game. ArchSmall has its own `ModsConfig.xml`, `Mods` and
   Saves (`skills/rimworld-load-round/SKILL.md` §0).
 - Dates, measurements and corrected claims: [references/history.md](references/history.md).
 
@@ -37,7 +37,7 @@ There are **three** programs that write this state. Each program writes only par
 | writer | writes the list? | writes the content? | when |
 |---|---|---|---|
 | **RimWorld** | on an **in-game** change of the list, and in a few start cases (§3) | no, but RimWorld holds files **open** while it runs | never on exit (§3) |
-| **RimSort** | on **Save**, and on a few other owner actions (§2) | not through Sort or Save; its Troubleshooting tab can delete folders (§2) | never on close (§2) |
+| **RimSort** | on **Save**, and on a few other the user's actions (§2) | not through Sort or Save; its Troubleshooting tab can delete folders (§2) | never on close (§2) |
 | **Steam** | 🔴 **never** | yes: Steam downloads and deletes folders | on a subscribe or unsubscribe, but deferred while the game runs (§4) |
 
 Our own tools and other windows write the list also (§3).
@@ -87,11 +87,11 @@ directions.
 
 ⛔ **"Close RimSort first" is never a precondition for anything.**
 
-- RimSort locks no list file, and RimSort writes nothing to the list until the owner acts. So you can edit
+- RimSort locks no list file, and RimSort writes nothing to the list until the user acts. So you can edit
   `ModsConfig.xml` safely while RimSort is open.
 - The small hazard runs the *other* way. After your edit, the view in RimSort is stale. A later Save would write the old
   list over your edit.
-- The whole mitigation is one sentence to the owner: *"RimSort is open, hit Refresh."*
+- The whole mitigation is one sentence to the user: *"RimSort is open, hit Refresh."*
 
 ### Verifying RimSort is pointed at the right folders
 
@@ -190,7 +190,7 @@ shows a sorted list with a green light.
 
 ### RimSort's "all clear" is a starting point, not the final order
 
-⚠️ **Expect to correct the order by hand after the owner reports "all clear" from RimSort, and budget time for that.**
+⚠️ **Expect to correct the order by hand after the user reports "all clear" from RimSort, and budget time for that.**
 
 - A clean sort means that *no rule was violated and no declared dependency is missing*.
 - A clean sort does not mean that the order is correct for your test. RimSort knows only the constraints that someone
@@ -239,10 +239,10 @@ Three consequences:
   window, or one of our tools. Examples of our tools: `modset_builder.py`, `modlist_swap.py`, `modcheck run <Mod>`,
   `loadsweep/`, a test run, and `sync_mod_state.py --apply` (§5a, the `<version>` only). Who drives the game now:
   `python3 src/RimMandrake/rimflow/game_lock.py query ArchBig`.
-- 🔴 **Do not block on RimSort, and never ask whether it is open. Owner's ruling, 2026-08-15:** *"You NEVER have to ask
+- 🔴 **Do not block on RimSort, and never ask whether it is open. The user's ruling, 2026-08-15:** *"You NEVER have to ask
   if RimSort is open. It does not autosave, and I will never save without asking. Nobody blocks on RimSort or game close
   for config files of any kind."*
-  - RimSort writes only on an owner action (§2), and the owner announces each Save. So two writers do not collide
+  - RimSort writes only on a user's action (§2), and the user announces each Save. So two writers do not collide
     unasked.
   - Write the file. After that, the view in RimSort is stale. Say *"RimSort is open, hit Refresh"* and move on.
   - `modset_builder.py` still refuses a write while its game runs (`skills/rimworld-load-round/SKILL.md` §4). Then use
@@ -342,7 +342,7 @@ A rename of a packageId also invalidates every saved copy of the list. These fil
 - A count of `activeMods` sees no change.
 - `modlist_swap.py --status` compares the live ids with the saved ids. If nobody updated any list, it reads FULL or
   MINIMAL. If only one side was updated, it reads UNRECOGNISED. UNRECOGNISED is the exact same word that the tool
-  prints when the owner adds a genuinely new mod. So neither reading is evidence about a rename.
+  prints when the user adds a genuinely new mod. So neither reading is evidence about a rename.
 - The old id in `userRules.json` matches nothing. The next Sort loses that rule.
 
 **After any rename, resolve every id in every saved list against every installed `About/About.xml` packageId.** Do not

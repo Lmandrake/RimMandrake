@@ -79,7 +79,7 @@ rewrite in pure XML.** A missing class is a load error on that def and the def i
 gone; the species then generates without whatever the gene did.
 
 ⚠️ `EyeOffsetSouth` is the instructive one: the namespace does not match any mod
-folder name, so a dependency list built from namespaces alone misses it. Find the owner by
+folder name, so a dependency list built from namespaces alone misses it. Find the user by
 READING each assembly's TypeDef table — point `DLL` in a copy of
 `src/RimMandrake/Utils/ilprobe/meta_core.py` at the dll and look the class name up in
 `typedefs`, which carries the namespace beside it. ⛔ Not `strings -a -el`: the blind-scan

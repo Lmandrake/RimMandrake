@@ -66,7 +66,7 @@ lost = Counter(d for t in before for d in before[t] - after.get(t, set()))
 Every loss then needs a sentence: *intended* (`RiverDelta` displacing `River` at a mouth,
 `VEE_DryRiver` replacing `VEE_FloodPlains`) or *collateral* (an island paved over by a tidal
 flat). ⚠️ Collateral is not automatically wrong — the category system is working — but it is a
-decision someone must actually make, and a specific instruction from the owner outranks a
+decision someone must actually make, and a specific instruction from the user outranks a
 generic one. The islands were restored and `VEE_RisingWaters` relocated to flat shore with no
 coastal rival, keeping both.
 
@@ -107,7 +107,7 @@ disagreed differed by 1 m and 3 m. Elevation is the tiebreak, never the primary.
 first.
 
 ---
-- **`world_links_import clearFirst:true` clears only the tiles the CSV touches, and reports `clearedFirst:true` regardless.** Orphan river links on tiles absent from the CSV survive (25 orphans on 39 tiles were the owner's 'broken rivers'; vanilla worldgen's 983 river and 489 road links survived a stamp). Clear the whole range first (`world_links_clear` 0-21871), re-import, then diff a live per-tile sweep against the CSV and `world_links_clear` extras by name. `riverEntries` staying identical across two imports proves idempotency, not correctness.
+- **`world_links_import clearFirst:true` clears only the tiles the CSV touches, and reports `clearedFirst:true` regardless.** Orphan river links on tiles absent from the CSV survive (25 orphans on 39 tiles were the user's 'broken rivers'; vanilla worldgen's 983 river and 489 road links survived a stamp). Clear the whole range first (`world_links_clear` 0-21871), re-import, then diff a live per-tile sweep against the CSV and `world_links_clear` extras by name. `riverEntries` staying identical across two imports proves idempotency, not correctness.
 - **A river's mouth cannot be inferred from geometry.** On Ash'karr 3 of 11 canonical mouths are neither the lowest tile nor the biggest-river leaf (7 do not border a sea) and 2 links are level. To re-stamp canonical `riverDist`, carry the target (tile, river_dist) as data and derive the lay order from it (`river_lay.order_links_mouth_first`); never trust a save-exported links CSV's row order.
 
 ## 3. The five diagnostics worth running on any river network
@@ -170,7 +170,7 @@ covering ~85% of real tiles at that distance and leave anything already inside i
 alone. That single rule cut a churny 276-tile plan to a faithful 139, and the tiles left
 alone are where the corridor's natural irregularity lives.
 
-🔴 **Owner, 2026-08-25:** *"occasional violations of the rules I just gave you make it look
+🔴 **The user, 2026-08-25:** *"occasional violations of the rules I just gave you make it look
 more natural anyway... not hard and fast math."* ⇒ Do NOT modulate with RNG — a seed is a
 knob that could roll a second planet, which is out of scope in every version. **Modulate
 with the TERRAIN instead**: ground below the channel holds moisture and the green reaches
@@ -217,5 +217,5 @@ all of the above are `world/_rivers/` — `meander.py`, `dehump.py`, `corridor.p
 measured provenance in the docstring.
 
 ⭐ **`probe.py <lat>,<lon>` answers "what is at this coordinate"** in one line: tile id,
-biome, elevation, river def and degree, system size and every neighbour's state. The owner
+biome, elevation, river def and degree, system size and every neighbour's state. The user
 gives coordinates; that is the tool that turns one into a tile.

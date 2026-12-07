@@ -48,7 +48,7 @@ once already. If it would change what `SKILL.md` tells you to do by default, nam
 - **A Harmony prefix named in a stack trace is not the thrower.** Harmony lists every patch on the patched frame, so a vanilla NRE inside `DefGenerator.GenerateImpliedDefs_PreResolve` (`RecipeDefGenerator.SetIngredients`) shows an unrelated mod's `GenerateAutoProcesses` prefix while the cause is a def with an unresolved cost. Read the innermost frame and decompile the prefix (`ilspycmd`) before bisecting that mod's siblings.
 
 ## Compatibility with other mods
-- **Facial Animation's per-race ignore list is a USER Config file (`Mod_1635901197_FacialAnimationMod.xml`), not shipped content.** Editing it fixes only the owner's game; every player install would draw FA faces over our painted heads. Ship the exclusion in a mod.
+- **Facial Animation's per-race ignore list is a USER Config file (`Mod_1635901197_FacialAnimationMod.xml`), not shipped content.** Editing it fixes only the user's game; every player install would draw FA faces over our painted heads. Ship the exclusion in a mod.
 
 ## Retired donor references
 - **`retired_donor_refs check --pid sarg.alphaanimals` leaves 2 reported-not-deleted hits:** `RM_DeepHomeTable.xml` values `AA_SkySteel` and `AA_UraniumCrystals`, generated from the mineral registry CSV (a live roster-style row, not a patch op). The generator should drop retired `AA_` rows, so fix the CSV, not the XML.

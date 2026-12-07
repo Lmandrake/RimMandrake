@@ -1,10 +1,10 @@
 # Flyer truth set: eight birds with the owner's verdicts (2026-11-07)
 
-The human-labelled set for scoring any flyer check. He judged these animated, names hidden, at the game's frame rate. His eyes are the label. A new check should agree with this table, and it still counts for nothing until it has also been scored on a fresh sealed batch, because a check fitted on these birds has only passed its own test.
+The human-labelled set for scoring any flyer check. The user judged these animated, names hidden, at the game's frame rate. The user's eyes are the label. A new check should agree with this table, and it still counts for nothing until it has also been scored on a fresh sealed batch, because a check fitted on these birds has only passed its own test.
 
 ## The labels
 
-| Bird | What it is | His words | Label |
+| Bird | What it is | The user's words | Label |
 |---|---|---|---|
 | A | FireHawk frames at `af2991860e` | "North and south look good. East was built from a version with a static wing in the "down" position along the body, so as the wing flaps you see two wings ... There's also something wrong with the wing when it's pointed mostly at the camera ... strange static-like noise" | N, S good. E bad twice |
 | B | A started one frame later | "nearly identical with the same problem, though the wings appear to beat more and that's better" | E bad. Beat better than A |
@@ -33,8 +33,8 @@ Stabilize, lines, motion and frames-present are `flier_body_stabilize.py`, its `
 ## Reading it
 
 - **Nothing here reads the east double wing or the Porg rip as a number.** Both show on `flyer_eye_checks.py parts`, which is a look: the FireHawk plate holds the folded wing, and the Porg plate is a straight-sided column with belly on the wing layers. A judge has to be shown that sheet to see them.
-- **The body gates are wrong on both of his comparisons.** B is red and he prefers it. E is broken and he calls it perfect.
-- **HOLD is one comparison, A against B.** E holds mid-stroke and he calls it perfect, so HOLD is advice, not a fault.
+- **The body gates are wrong on both of the user's comparisons.** B is red and the user prefers it. E is broken and the user calls it perfect.
+- **HOLD is one comparison, A against B.** E holds mid-stroke and the user calls it perfect, so HOLD is advice, not a fault.
 - **F is one observation with a louder defect beside it.** It is not a ruling that 2 px is fine. Only the Conductor may loosen a bar (`CLAUDE.md` §How we debug).
 
-Panel, gates and judge output: `D:\ClaudeWork\rimmandrake\firehawk_replay\`, with the key in `work\page_key.json` and the table with his causes checked in `OWNER_VERDICTS_2026-11-07.md`.
+Panel, gates and judge output: `D:\ClaudeWork\rimmandrake\firehawk_replay\`, with the key in `work\page_key.json` and the table with the user's causes checked in `OWNER_VERDICTS_2026-11-07.md`.

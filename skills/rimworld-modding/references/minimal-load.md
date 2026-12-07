@@ -6,7 +6,7 @@ second is the rule). This is the **procedure**, once you have decided to run it.
 
 🔑 **Before building one by hand, check whether the CURATED list already answers it:**
 `rimworld-load-round/SKILL.md` §0 keeps a fixed 13-mod list that loads in **22
-seconds**, and `modlist_swap.py` swaps it in and restores the owner's list after. Build
+seconds**, and `modlist_swap.py` swaps it in and restores the user's list after. Build
 an ad-hoc set only when the bug needs mods that list does not carry.
 
 ## Why minimise rather than keep bisecting

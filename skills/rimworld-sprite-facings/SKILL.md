@@ -9,7 +9,7 @@ This skill is the facing half of `generating-rimworld-sprites`. The skill covers
 
 - what each of the four facings must show;
 - how to generate a set whose facings agree;
-- the checks that catch a wrong facing before the owner does;
+- the checks that catch a wrong facing before the user does;
 - the separate set of pictures that a flier needs.
 
 The parent skill holds canvas, alpha, downscaling and the validator. The flying section refers to a validation plan.
@@ -32,7 +32,7 @@ is an ellipse 0.56 tall for its width. Full text:
 | **north** | the creature's **rear** — its back, its behind; **no face, no eyes** |
 | **east / west** | a side **profile** |
 
-⛔ **A top-down view rotated 180° is NOT a north/south pair.** Such a pair is one view turned around. The owner named
+⛔ **A top-down view rotated 180° is NOT a north/south pair.** Such a pair is one view turned around. The user named
 this specific defect. North and south must show *different surfaces of the animal*, back versus face. North and
 south must not show one surface at two rotations.
 
@@ -66,7 +66,7 @@ diagonal view low ("reads as a profile") by design: for these animals that score
 ### Why this section exists — measured 2026-09-15
 
 This skill once did not say what north and south *mean*. The cost showed in one review sitting of 28 Pyrelands rows. 19
-rows were creatures. Only about three of the 19 had no defect. The wrong north and south dominated the owner's rejection
+rows were creatures. Only about three of the 19 had no defect. The wrong north and south dominated the user's rejection
 notes: *"North is HUGE compared to east, and South isn't south"* (Anooba) · *"Norht isn't north, south isn't very south
 either"* (Orray) · *"south isn't south, north isn't north"* (Iriaz).
 
@@ -90,7 +90,7 @@ the formula of `art_checks.py`:
 - 123 norths and 122 souths reach the floor of 0.80. Five animals fail in one facing or both: Squirrel, Cobra,
   HermitCrabC, HermitCrabA and HermitCrabA_Stationary.
 - A symmetric silhouette fits a front view and a top-down view alike. `facing_scale_lint.py` models the vanilla north
-  and south as top-down. The owner's ruling above decides our art, whatever vanilla does.
+  and south as top-down. The user's ruling above decides our art, whatever vanilla does.
 
 ### Generate to satisfy this, not to be judged against it
 
@@ -114,7 +114,7 @@ the formula of `art_checks.py`:
 - **Yield, measured**: 94 generations produced 65 sprites (1.45 attempts each). 25 of 65 targets needed more than
   one attempt, and some needed three. A correct facing in the prompt is the cheapest credit that you will ever save.
 - **East/west drifts top-down too, not just north/south.** East and west facings drift toward an overhead camera.
-  The drift happens even when the prompt says "strict side profile" (owner ruling 2026-09-16, gizka
+  The drift happens even when the prompt says "strict side profile" (the user's ruling 2026-09-16, gizka
   east). So the prompt must forbid the overhead camera explicitly. The daemon's stamp does this. In a prompt outside the
   daemon, write that yourself.
 - The hedge of a canon entry ("reads almost one-eyed") can become a literal cyclops in the render. The cyclops comes
@@ -123,7 +123,7 @@ the formula of `art_checks.py`:
 ### What can be checked without a model, and what cannot
 
 Mirror symmetry about the vertical axis separates a profile-as-north from a real rear view. Orray's north scored
-**0.53**. The donor cluster is 0.96–1.00. The check agrees with the owner's eye on Orray, Iriaz and Anooba-south. The
+**0.53**. The donor cluster is 0.96–1.00. The check agrees with the user's eye on Orray, Iriaz and Anooba-south. The
 check is `facing_symmetry` in `src/RimMandrake/Utils/art_checks.py`.
 
 ⛔ **Symmetry cannot catch a FACE in the north**, because a frontal face is symmetric. Anooba's north scored 0.84 while
@@ -156,8 +156,8 @@ a fallback for the time when the real check is unavailable.
   - The structural gates of the sprite validator check each facing against its own reference. The gates do not check
     facings against EACH OTHER. The gap is exactly the anooba-looks-huge class of defect.
   - In the audit of 2026-09-16 all 12 sets passed. The borderliners were `nuna-female` at 14.3% and `sytheclaw` at 10.6%.
-- **Facing HEIGHT is measurable and predicts an owner rejection before he looks.** The measurement caught the one row
-  that he flagged, at 1.85x (2026-09-15).
+- **Facing HEIGHT is measurable and predicts a user's rejection before the user looks.** The measurement caught the one row
+  that the user flagged, at 1.85x (2026-09-15).
   - Our art is drawn from a ground camera. There, height cannot legitimately change with the viewing angle. Width can.
   - In art drawn top-down, as vanilla is, north and south legitimately stand taller than east. `facing_scale_lint.py`
     judges each view by its own model. Our own quadruped, biped, flyer or animal of unknown plan is judged as top-down.
@@ -165,12 +165,12 @@ a fallback for the time when the real check is unavailable.
   - Two limits differ by tool. `art_checks.py` flags a height ratio above 1.35. `facing_scale_lint.py` uses the spread of
     vanilla. The art judge runs the gate of `facing_scale_lint.py`. That gate needs our own
     east picture of the creature, and a south or a north picture.
-  - The art judge may refuse a set for a size that differs between facings (owner, 2026-11-19: "Allow the Judge to bounce
+  - The art judge may refuse a set for a size that differs between facings (the user, 2026-11-19: "Allow the Judge to bounce
     incorrectly sized creatures").
 - **Do not pre-fill a review sheet on provenance alone** (whether the current wave touched the row). That pre-fill
-  mispredicted 6 of his first 9 verdicts.
-  - He judges if the sprite LOOKS painterly, if the anatomy is canon, and if the scale agrees across facings. You can
-    measure only the last one before you ask him to look (2026-09-15).
+  mispredicted 6 of the user's first 9 verdicts.
+  - The user judges if the sprite LOOKS painterly, if the anatomy is canon, and if the scale agrees across facings. You can
+    measure only the last one before you ask the user to look (2026-09-15).
 
 More traps for this section: [references/traps.md](references/traps.md) § Cross-facing size and height, not just symmetry.
 
@@ -184,7 +184,7 @@ means that a file was copied, not drawn. `art_checks.py` (`duplicate_facings`) d
   - Anooba's male sprite was byte-identical to the female in **all three** facings;
   - Nuna's male north and south were the female's;
   - GizkaW differed from Gizka on east alone.
-- One of those pairs *caused* an owner complaint that he could only phrase as *"north and south aren't the right
+- One of those pairs *caused* a user's complaint that the user could only phrase as *"north and south aren't the right
   color"*. The colour was wrong because the file was the wrong animal's.
 - Those pairs are gone: on 2026-11-23 no two of the installed Anooba, Nuna and Gizka files were the same.
 
@@ -220,7 +220,7 @@ More traps for this section: [references/traps.md](references/traps.md) § No fa
 `FurnaceBeast_east` had 3,901 such pixels that reached y=480, while the body stopped at y=400. The result was a 460px
 box around a 286px animal.
 
-A measurement at `alpha > 0` on downscaled thumbnails produced two false "clean" verdicts. The owner was told both
+A measurement at `alpha > 0` on downscaled thumbnails produced two false "clean" verdicts. The user was told both
 verdicts before the error was caught:
 
 - FurnaceBeast at 1.03× (really **1.64×**);
@@ -244,7 +244,7 @@ More traps for this section: [references/traps.md](references/traps.md) § Measu
 - ⛔ **A delivered file is not proof a render happened.** Duplicates look like finished work. The three duplicate sets
   above (Anooba, Nuna, GizkaW) show this. **sha256 every facing and variant** before you call a set complete.
 - ⛔ **Provenance is not appearance.** The pre-fill "this came through the current pipeline, so keep it" mispredicted
-  **6 of the owner's first 9 verdicts**. He rejected Bolotaur and Iriaz as *"cartoonish"*, although both passed through
+  **6 of the user's first 9 verdicts**. The user rejected Bolotaur and Iriaz as *"cartoonish"*, although both passed through
   the painterly wave. What the pipeline touched says nothing about what the sprite looks like.
 
 ## Multi-facing assets
@@ -293,7 +293,7 @@ material and damage language. That buys most of the consistency at full resoluti
   bioluminescent glow inside it, deep red and rose palette, hard black outline"*.
   - Write such a sentence down the moment the first facing is approved. Measured 2026-08-24: the sentence held three
     facings together on two different creatures.
-  - Copy the method, not the words "hard black outline". The house art now has no outlines (owner card 2026-10-04).
+  - Copy the method, not the words "hard black outline". The house art now has no outlines (the user's card 2026-10-04).
     The rule and its exception: `design/RimMandrake/art_judge_brief.md`, rule B1a (No outlines).
 - **Two images: the reference as image 1 and the approved facing as image 2.** This form is not proven for sibling
   facings. Two-image calls hung three times running. That looked like the cause and was not. A two-image edit of a
@@ -322,14 +322,14 @@ Vanilla creatures are static by default. An arm that waves or a tail that twitch
   node idle-jiggles a texture (BENCH 2026-09-17).
 - AA_GreenGoo's little arms wave, and they read as alive against our art. Study how Alpha Animals builds that wiggle
   (graphic comp, multi-frame, or shader). Do this before you assume that a creature needs a full flip-book (below) only to
-  look animate. A small Spastic appendage may be the cheaper, correct answer (owner, first art walk, 2026-09-14).
+  look animate. A small Spastic appendage may be the cheaper, correct answer (the user, first art walk, 2026-09-14).
 - Spastic is correct for a small IDLE jiggle on one static texture. Spastic is wrong for a per-facing flying pose: see
   the flight ruling in the next section.
 
 ## 🔴 Flying creatures need a DIFFERENT asset shape — not a runtime wing layer (layered OFFLINE authoring baked into whole-body frames is the way to make them)
 
 **A flier's animation is a whole-body directional flip-book, never a separate wing texture jiggled by a render-tree
-node** (owner ruling 2026-09-19).
+node** (the user's ruling 2026-09-19).
 
 - The cause of the ruling: `FIREHAWK_FLIGHT_BEHAVIOR_1` shipped a custom `BodyDef` wing part with a
   `PawnRenderNodeProperties_Spastic` node. The node looked broken live. Sideways, the bird stood still with no visible
@@ -337,7 +337,7 @@ node** (owner ruling 2026-09-19).
 - The fault is not a tuning miss. A Spastic node idle-jiggles ONE static texture. The node was never built to express a
   per-facing "wings up" pose against a "wings down" pose. Nothing keeps a single wing texture registered across four
   facings.
-- The rule and the owner's words: `design/RimMandrake/standing_rulings.md`, section "If it flies in the fiction". The full
+- The rule and the user's words: `design/RimMandrake/standing_rulings.md`, section "If it flies in the fiction". The full
   account and the mechanics: `skills/rimworld-modding/references/flight.md`.
 
 **The real mechanism is `PawnKindDef.flyingAnimationFramePathPrefix`.** The mechanism is MEASURED against the installed
@@ -363,7 +363,7 @@ game: `Chicken_Flying_*` was extracted from `resources.assets` (UnityPy), and fr
   2×2-style sheet. The per-facing generation guidance above applies to each frame too.
 - A gendered species (vanilla Quail, Peafowl) adds a second full set under `flyingAnimationFramePathPrefixFemale`.
 
-**Before you generate anything**, read `skills/rimworld-modding/references/flight.md`. The owner's document
+**Before you generate anything**, read `skills/rimworld-modding/references/flight.md`. The user's document
 `~/Desktop/RIMWORLD_1_6_NATIVE_ANIMAL_FLIGHT_IMPLEMENTATION.md` (2026-09-19) is also a start point, if present. The file
 was not on Archmagi on 2026-11-23. Otherwise derive the same facts from the installed game, as this section did:
 
@@ -372,7 +372,7 @@ was not on Archmagi on 2026-11-23. Otherwise derive the same facts from the inst
 - `flyingAnimationDrawSizeIsMultiplier` scales the flying sprite relative to the grounded one. Most vanilla fliers read
   bigger mid-flight. The size is timing/scale tuning, not art.
 
-🔴 **Standing rule for every flier's flip-book, both at rest and in the air** (owner, verbatim, 2026-09-25, as he watched
+🔴 **Standing rule for every flier's flip-book, both at rest and in the air** (the user, verbatim, 2026-09-25, as the user watched
 FireHawk's shipped v1 art live): **wings move, the body does not, unless a specific creature has an explicit, unusual
 reason to counter it** (none identified yet). FireHawk's own v1 art hit two failure modes. The rule exists to stop them:
 
@@ -393,15 +393,15 @@ reason to counter it** (none identified yet). FireHawk's own v1 art hit two fail
   into the body.
 - Place the head on its skull mass. Ignore ears, horns and crests. Where the eyes show, use them. The back view has no
   eyes, so use the head mass.
-- The owner calls the vanilla Chicken a bird that "satisfies the requirements perfectly". Its head moves 0 px across all
+- The user calls the vanilla Chicken a bird that "satisfies the requirements perfectly". Its head moves 0 px across all
   8 frames of all three facings. Its wings and much of its torso are redrawn from frame to frame.
-- **Hold the torso still.** Whether a torso may change as the Chicken's does is a looser bar. The owner rules on it, or
+- **Hold the torso still.** Whether a torso may change as the Chicken's does is a looser bar. The user rules on it, or
   the Conductor may by a mindful act (root `CLAUDE.md`, "Only five acts stay his"). No ruling allows it now.
 
 ### Cut-out flip-books: what `flyer_cutout.py` can get wrong
 
 A cut-out keeps one master frame as a plate and swings wing layers over it. Its body is still by construction. So the
-body gates pass the cut-out, whatever the plate contains. The four faults below all passed those gates, and the owner
+body gates pass the cut-out, whatever the plate contains. The four faults below all passed those gates, and the user
 saw each one.
 
 **Before you build, run `flyer_eye_checks.py parts CONFIG --src DIR --out PNG` and look at the picture.** The picture
@@ -448,7 +448,7 @@ More traps for this section: [references/traps.md](references/traps.md) § Cut-o
 **The engine holds the last frame for two steps.** `durationTicks` is `(frames + 1) * ticksPerFrame`, and the last key is
 at `(frames - 1) * ticksPerFrame`. So the eye gets the last frame the longest. **Put a stroke extreme last.**
 
-- The evidence is two sets of identical frames. Only the last frame differed. The owner said that the set that held the
+- The evidence is two sets of identical frames. Only the last frame differed. The user said that the set that held the
   full raise appeared "to beat more and that's better". The other set held a pose part way through the stroke.
 - Both sets ran 12 ticks a cycle, 5 beats a second. So the beat count did not change.
 - The HOLD row of `flyer_eye_checks.py audit` reports this as advice. The advice rests on that one comparison, and the
@@ -460,10 +460,10 @@ at `(frames - 1) * ticksPerFrame`. So the eye gets the last frame the longest. *
 
 - The rows are FRAMES, HEAD, SIDES, SQUASH, STATIC and HOLD. HEAD tests that the head is held on the skull mass. A person
   places the head box. No box is UNMEASURED.
-- The rows are fitted on `references/flyer_truth_set.md`, the eight birds that he labelled. The rows are unproven on a
+- The rows are fitted on `references/flyer_truth_set.md`, the eight birds that the user labelled. The rows are unproven on a
   fresh batch. So green is a lead. Score any new flyer check against that table.
 
-**When a control he passed goes red, the check is at fault.**
+**When a control the user passed goes red, the check is at fault.**
 
 - The Chicken reads OFFENDER at `flier_frame_registration` (17 px, wing mass read as body). The Chicken reads red at
   `flyer_cutout check`, and BROKE at stabilize (`flier_body_stabilize.py`).
@@ -472,13 +472,13 @@ at `(frames - 1) * ticksPerFrame`. So the eye gets the last frame the longest. *
 - Do not redraw art to satisfy those readings. Fix the check, or set the check aside.
 
 **A pass from stills is not evidence about motion.** The judge passed the double wing, the squash noise and the Porg rip.
-The Porg had been accepted from its frames before he saw it move. Show a judge the `parts` sheet and every frame full
+The Porg had been accepted from its frames before the user saw it move. Show a judge the `parts` sheet and every frame full
 size. Count what the judge catches, never what the judge passes.
 
 **Every flyer review page gets a frame-step control and a slow speed**, beside the true game rate.
 
 - The page has full-size frames and a true-scale view next to a vanilla human. At 5 beats a second a fault goes by too
-  fast to diagnose: he could only call it noise.
+  fast to diagnose: the user could only call it noise.
 - Honour the double-held last frame in the playback. If you do not, the page does not show what ships.
 - `src/RimMandrake/Utils/art/flyer_step_page.py` builds such a page from frame folders. The page draws west as east
   mirrored, as the engine does.
@@ -492,13 +492,13 @@ size. Count what the judge catches, never what the judge passes.
 
 A screenshot of the animal as it stands still proves nothing about whether it flies.
 
-**Do not live-test flight or capture it without the owner present** (owner: "For the third time, do not do live testing of
+**Do not live-test flight or capture it without the user present** (the user: "For the third time, do not do live testing of
 flyers without a human present. It doesn't work." and "Don't try to capture images of flight. It doesn't work.").
 
 - Verify by a deterministic state read of `Pawn_FlightTracker`. Leave the look to a joint session.
 - In that joint session, spawn a batch, not one. Read "single spawned pawn is not a sample" in `rimworld-debug-testing`.
 - For a flier specifically, `flightStartChanceOnJobStart` makes a lone pawn unlikely to fly at all in any one observation
-  window. Spawn ~20 faction-`none` and let the odds work (owner ruling 2026-09-25).
+  window. Spawn ~20 faction-`none` and let the odds work (the user's ruling 2026-09-25).
 
 
 More traps: [references/traps.md](references/traps.md) § 🔴 Flying creatures need a DIFFERENT asset shape — not a wing layer.

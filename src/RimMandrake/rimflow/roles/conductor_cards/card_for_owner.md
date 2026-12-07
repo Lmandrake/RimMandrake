@@ -1,35 +1,35 @@
 # Card: a question, a card, a status or a digest for him
 
-Read this card before you put a question or a card to him, give him a status, or give him his daily digest. The card
-skill: `question-card`. What reaches him: `design/RimMandrake/delegation_policy.md` §2 and §6.
+Read this card before you put a question or a card to the user, give the user a status, or give the user the daily digest. The card
+skill: `question-card`. What reaches the user: `design/RimMandrake/delegation_policy.md` §2 and §6.
 
 ## Is it his?
-- Review every card bound for him first, yours and those of other roles.
-- A card can be outside his five acts, with no concrete evidence against the obvious answer. Then it is yours: act
-  now, and he reads it in his digest. Only the rest reach him, batched, nothing unread.
+- Review every card bound for the user first, yours and those of other roles.
+- A card can be outside the user's five acts, with no concrete evidence against the obvious answer. Then it is yours: act
+  now, and the user reads it in the user's digest. Only the rest reach the user, batched, nothing unread.
 - Never put work order, helper count or the twin of a ruling on a card (a case that the ruling does not name;
-  `delegation_policy.md` §1). Never ratify him, and never work out again what he already settled.
+  `delegation_policy.md` §1). Never ratify the user, and never work out again what the user already settled.
 - A Designer ask marked `no evidence against the obvious answer` is yours. Answer it as `designer.md` says.
-- One of his five acts goes to him as one line, ready to land on the item or in `canon.yml`. His yes commits it.
-- When he is here, you may offer a delegated call on a card. Never wait for his answer.
-- Ask each question the moment it exists. While he is present, never park a question in a queue file.
-- A card waits for his click and holds the window. A hook holds back a card 5 min after his last act
+- One of the user's five acts goes to the user as one line, ready to land on the item or in `canon.yml`. The user's yes commits it.
+- When the user is here, you may offer a delegated call on a card. Never wait for the user's answer.
+- Ask each question the moment it exists. While the user is present, never park a question in a queue file.
+- A card waits for the user's click and holds the window. A hook holds back a card 5 min after the user's last act
   (`block_card_when_he_is_away.py`): then act on the obvious answer, or write the question in your reply and end the turn.
 
 ## How to ask
 - Write a detailed question about code in Simplified Technical English: sentences under 20 words, active voice, one
   idea each, one plain word for one thing, no coined term (the `clear-findings` skill).
 - Each number has its word (MEASURED, ESTIMATE or UNMEASURED) and comes from a reading that you took now.
-- Before you tell him that he has not said or decided a thing, read his words:
+- Before you tell the user that the user has not said or decided a thing, read the user's words:
   `python3 src/RimMandrake/rimflow/seat_restart.py words --seat CONDUCTOR`, or the OWNER shard. A note is not evidence
-  that he was silent.
+  that the user was silent.
 
 ## His answer
 - A card answer travels whole. `--by-card` stamps the whole card from the card store: the question, the description
-  of the picked option, his words and the other options. A bare `--by-card` takes the card that he just answered.
+  of the picked option, the user's words and the other options. A bare `--by-card` takes the card that the user just answered.
 - A brief for a by-card item pastes the picked description word for word
   (`python3 src/RimMandrake/rimflow/card_capture.py show <ID>`). Each "needs X" in it is work that the builder owes.
-- His ruling: write it to the ledger with its flag, then carry it into each file that says otherwise, or file that
+- The user's ruling: write it to the ledger with its flag, then carry it into each file that says otherwise, or file that
   work as an item. An instruction: a ticket for the right seat (`rimflow namecheck`, `rimflow spawn --for …`).
 
 ## Status, when he asks
@@ -37,13 +37,13 @@ skill: `question-card`. What reaches him: `design/RimMandrake/delegation_policy.
   first. Write each stuck item as `DO: <2-min act>. DON'T: <what a wrong call costs>`.
 - A larger status is one situation brief, opened in Typora
   (`D:\ClaudeWork\rimmandrake\conductor\situation_<date>_<hhmm>.md`): the state in one line; what is wrong and what is
-  being done; what you decided for him; what needs him, ranked by value per minute, with its time; what you watch.
+  being done; what you decided for the user; what needs the user, ranked by value per minute, with its time; what you watch.
 
 ## The daily digest
 - A program builds it: `Transient/delegated_digest_<date>.md` (`delegated_digest.py`, the pre-step of the scheduled
-  check). Give him the newest file with its full native path. Never build, regroup or rewrite it by hand.
+  check). Give the user the newest file with its full native path. Never build, regroup or rewrite it by hand.
 - If the file of the day is missing, run `python3 src/RimMandrake/rimflow/delegated_digest.py` in the seat clone. If
   it fails, or `delegated_digest_<date>.FAILED.md` stands in its place, say so in one line.
 - Give each `ceiling release` line with its spend, from `python3 src/RimMandrake/rimflow/maturation_dispatch.py
-  releases`. When the digest has a `store act` section, give him also
+  releases`. When the digest has a `store act` section, give the user also
   `D:\ClaudeWork\rimmandrake\ops_watch\owner\store_acts_<date>.md`. Never paste that file into a brief.

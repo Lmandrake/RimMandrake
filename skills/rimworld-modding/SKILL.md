@@ -21,7 +21,7 @@ The words used here:
 | patch, xpath | a `PatchOperation` in `Patches/*.xml`; the xpath is the address of the XML nodes that the operation edits |
 | no-op | an operation that changes nothing |
 | load set | the mods and folders that the game loads, in load order |
-| minimal list | a small mod list that loads in seconds; the full list is the owner's whole list |
+| minimal list | a small mod list that loads in seconds; the full list is the user's whole list |
 | def dump | the RimDefDump mod's record of each def in a running game, after all patches |
 | bridge | the RimBridge connection that drives a running game (`jawa/...` tools) |
 
@@ -116,7 +116,7 @@ The repo's `.mcp.json` names three RimSage servers. Each one has the same six to
 - Data that you produced can look corrupted. One case: 181 of 744 authored weights read 0. Then find the nearest instance that you did NOT produce, and look at that instance.
 - In that case, a vanilla biome that the project does not patch showed the same zeros. So the pipeline was innocent, and each theory about the pipeline was wasted.
 - The control costs one read. A control beats a subagent, because a subagent repeats the theory that it was given.
-- If the owner pushes back ("I'm not sure I believe this"), find the mechanism. Do not run the same probe again.
+- If the user pushes back ("I'm not sure I believe this"), find the mechanism. Do not run the same probe again.
 
 **For animal and def data the three sources are the offline `Defs/` scan, the live dump and `Player.log`, and the join is the deliverable.**
 
@@ -313,7 +313,7 @@ Five more rules:
 If you fix a scattered order by hand, you treat the symptom. The mod manager sorts over your fix again. The durable fix is a rule in the user-rules database of the manager, and **`loadAfter` is the edge you want.**
 
 - **→ `skills/rimworld-start-prep/SKILL.md` owns this**: `userRules.json`, `loadAfter` vs `loadBottom`, Refresh-reads/Save-writes, and why a rule keyed by `packageId` is orphaned by a rename.
-- 🔴 You never block on the mod manager. `ModsConfig.xml`, load order and user rules are writable with the game up or down (owner, 2026-08-15). Only **assemblies** wait.
+- 🔴 You never block on the mod manager. `ModsConfig.xml`, load order and user rules are writable with the game up or down (the user, 2026-08-15). Only **assemblies** wait.
 - 🔴 **`<loadAfter>` is an ordering hint and is INVISIBLE to dependency closure.** If a mod SUPPLIES a class or a texture that your mod references, put that mod in `<modDependencies>`. A tool that builds a reduced list walks `<modDependencies>`. Such a tool drops a mod that only `<loadAfter>` names. A missing comp type then discards the whole def that carries the comp, with no error that names the def.
 
 → mechanism and the incident behind this: `references/load-order.md`.
@@ -377,7 +377,7 @@ Use C# only when tier (c) is truly required (§3). Then read `references/csharp-
 - A `GameComponent` needs a **public constructor taking `(Game game)`**. Without that constructor, `Game.FillComponents` catches a `MissingMethodException`, logs one line (`Could not instantiate a GameComponent of type …`) and continues. The component never exists. The missing component is worse than a crash, because the feature appears to work and has no consequences.
 - A `Mod` subclass needs `(ModContentPack content)`.
 
-🔴 **Every mod we ship carries a real Mod Settings screen** (owner ruling, 2026-09-12, `MOD_OPTIONS_RETROFIT_1`). The rule applies to each future mod, not only to a retrofit pass. The screen has:
+🔴 **Every mod we ship carries a real Mod Settings screen** (the user's ruling, 2026-09-12, `MOD_OPTIONS_RETROFIT_1`). The rule applies to each future mod, not only to a retrofit pass. The screen has:
 
 - an on/off switch for each major feature or mechanic;
 - tuning where a number is the experience;
@@ -385,7 +385,7 @@ Use C# only when tier (c) is truly required (§3). Then read `references/csharp-
 - a game that still works when every switch is off;
 - a label on each toggle that acts only on a newly generated map.
 
-The switch for a mechanic is a plain on/off, default on, with no biome in it (owner's card of 2026-11-21; `design/RimMandrake/standing_rulings.md` §Every mod ships superb Mod Settings). The mechanic works by its physical conditions.
+The switch for a mechanic is a plain on/off, default on, with no biome in it (the user's card of 2026-11-21; `design/RimMandrake/standing_rulings.md` §Every mod ships superb Mod Settings). The mechanic works by its physical conditions.
 
 The code is the standard `Mod` + `ModSettings`:
 
