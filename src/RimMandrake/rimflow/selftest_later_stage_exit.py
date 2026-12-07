@@ -231,7 +231,7 @@ def t_blind_later_stage_problem_without_open_item_reads_not_met():
         ("no_plant_scene", later_fault(plant=""), [open_event(ITEM_S6)], "scene fault with no plant"),
     ]
     for tag, f, evs, label in cases:
-        root = make_blind("blind_" + tag, [f], ledger_events=evs)
+        root = make_blind("blind_" + tag, [f], problems_later_stage=None, ledger_events=evs)
         ex = M.read_exit(root, MOD, 1)
         check(ex["state"] == "not_met", "%s reads not_met" % label, ex)
 
@@ -248,7 +248,7 @@ def t_blind_offline_decidable_problem_reads_not_met():
          "plain Problem without later-stage class or decided_at"),
     ]
     for tag, f, label in cases:
-        root = make_blind("blind_" + tag, [f], ledger_events=[open_event(ITEM_S6)])
+        root = make_blind("blind_" + tag, [f], problems_later_stage=None, ledger_events=[open_event(ITEM_S6)])
         ex = M.read_exit(root, MOD, 1)
         check(ex["state"] == "not_met", "%s reads not_met" % label, ex)
 
