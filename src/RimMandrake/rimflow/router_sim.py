@@ -209,7 +209,8 @@ class Simulation:
         gemini = R.PR.value("agy") if arch.up and arch.gemini else R.PR.empty()
         with patch.object(LD, "load_now", return_value=load), \
                 patch.object(R, "object_file", return_value=remote), \
-                patch.object(R, "gemini_account", return_value=gemini):
+                patch.object(R, "gemini_account", return_value=gemini), \
+                patch.object(R.CL, "saved_status", return_value={"items": {}}):  # not the live lane's Gemini slots
             machines = R.machines_of(dispatch, self.cfg, frame if arch.up else None, self.policy, self.now, errors)
         candidates, items, waits = {}, {}, []
         for iid, ticket in sorted(self.tickets.items(), key=lambda pair: (pair[1]["priority"], pair[1]["filed"], pair[0])):
