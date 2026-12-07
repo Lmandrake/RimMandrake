@@ -239,24 +239,26 @@ class LargeInputSets(unittest.TestCase):
         paths = ["src/RimMandrake/FixtureMod/northstar/%s_%03d.py" % ("long_input_name_" * 3, i) for i in range(500)]
         self.assertGreater(sum(len(p) + 1 for p in paths), self.LIMIT)
         changed = paths[-1]
-        calls = []
+        for command, reported_change in (("status", " M " + changed), ("diff", changed)):
+            with self.subTest(command=command):
+                calls = []
 
-        def git(*args):
-            line = " ".join(["wsl.exe", "-d", "Ubuntu", "--exec", "git", "-C", "/home/x/clone"] + list(args))
-            calls.append(len(line))
-            if len(line) > self.LIMIT:
-                raise scene.Fault("COULD_NOT_LOOK", detail="git could not be run: [WinError 206] The filename or "
-                                  "extension is too long")
-            asked = args[args.index("--") + 1:]
-            if args[0] == "status":
-                return 0, " M %s\n" % changed if changed in asked else ""
-            return 0, ""
+                def git(*args):
+                    line = " ".join(["wsl.exe", "-d", "Ubuntu", "--exec", "git", "-C", "/home/x/clone"] + list(args))
+                    calls.append(len(line))
+                    if len(line) > self.LIMIT:
+                        raise scene.Fault("COULD_NOT_LOOK", detail="git could not be run: [WinError 206] The filename or "
+                                          "extension is too long")
+                    asked = args[args.index("--") + 1:]
+                    if args[0] == command and changed in asked:
+                        return 0, reported_change + "\n"
+                    return 0, ""
 
-        out = scene._accept_changes(git, "0" * 40, paths)
-        self.assertIn(changed, out)
-        self.assertTrue(calls and max(calls) <= self.LIMIT, calls)
-        clean = scene._accept_changes(git, "0" * 40, paths[:-1])
-        self.assertEqual(clean, "")
+                out = scene._accept_changes(git, "0" * 40, paths)
+                self.assertIn(changed, out)
+                clean = scene._accept_changes(git, "0" * 40, paths[:-1])
+                self.assertEqual(clean, "")
+                self.assertTrue(calls and max(calls) <= self.LIMIT, calls)
 
 
 def t_large_input_sets_stay_under_the_command_line_limit():
