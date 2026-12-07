@@ -164,6 +164,10 @@ namespace RimMandrake.Ignition.SelfTest
                     "sprayer verb canTargetFires");
                 TestRunner.AssertEqual("true", sprayer.SelectSingleNode("verbs/li/targetParams/canTargetLocations")?.InnerText?.Trim().ToLowerInvariant(),
                     "sprayer verb canTargetLocations");
+                // the player aims the sprayer by hand through the verb's standard command (bar: "switch the automatic foam off and
+                // still aim the sprayer by hand"; judge look LOOK-Ignition-blind_round-1, selftest_foam_sprayer_hand_aim.py)
+                TestRunner.AssertEqual("true", sprayer.SelectSingleNode("verbs/li/hasStandardCommand")?.InnerText?.Trim().ToLowerInvariant(),
+                    "sprayer verb hasStandardCommand: the drafted carrier can aim it by hand");
                 XmlNodeList tags = sprayer.SelectNodes("weaponTags/li");
                 bool hasGunTag = false;
                 if (tags != null)

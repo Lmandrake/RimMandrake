@@ -52,17 +52,17 @@
   "test_blob": "202cd6c5f1916df93c5bf34141f6cc3d595f4cd3"
  },
  "T_FOAM_PATH_GATE_OFFLINE": {
-  "at": "2026-12-06T11:41:25Z",
+  "at": "2026-12-07T06:10:08Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only foam_path",
   "file": "src/RimMandrake/Ignition/Source/SelfTest/FoamPathTests.cs",
   "last": "IGNITION_KERNELS (foam_path): FAIL (3/4 passed, 1 failed)",
-  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_FoamPathKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_FoamPathKernel.cs\n@@ -51,7 +51,7 @@\n             if (!carriesSprayer) return RM_FoamGate.NoSprayer;\n             if (!ours) return RM_FoamGate.NotOurs;\n             if (drafted) return RM_FoamGate.Drafted;\n-            if (sleeping) return RM_FoamGate.Sleeping;\n+            // PLANTED: sleeping carrier allowed to auto-fire\n             if (incapable) return RM_FoamGate.Incapable;\n             if (busy) return RM_FoamGate.Busy;\n             if (!ready) return RM_FoamGate.NotReady;\n",
+  "patch": "--- a/src/RimMandrake/Ignition/Defs/ThingDefs/RM_Ignition_Sprayer.xml\n+++ b/src/RimMandrake/Ignition/Defs/ThingDefs/RM_Ignition_Sprayer.xml\n@@ -107,7 +107,7 @@\n     <verbs>\n       <li>\n         <verbClass>Verb_Shoot</verbClass>\n-        <hasStandardCommand>true</hasStandardCommand>\n+        <hasStandardCommand>false</hasStandardCommand>\n         <defaultProjectile>RM_IgnitionBullet_FirefoamSplash</defaultProjectile>\n         <warmupTime>0.6</warmupTime>\n         <range>9.9</range>\n",
   "patch_files": [
-   "src/RimMandrake/Ignition/Source/Kernel/RM_FoamPathKernel.cs"
+   "src/RimMandrake/Ignition/Defs/ThingDefs/RM_Ignition_Sprayer.xml"
   ],
-  "patch_sha": "1d8e28d75f95b074",
+  "patch_sha": "73efa3aae383cdc1",
   "rc": 1,
-  "test_blob": "b436f41c1493cded175b029cdde892032f60f527"
+  "test_blob": "f8ae6a75f69793a17d74fa2a5cf95571efc9adf3"
  },
  "T_HANDOFF_CENSUS_OFFLINE": {
   "at": "2026-12-07T06:04:53Z",
