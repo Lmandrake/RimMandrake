@@ -429,26 +429,57 @@ def t_refresh_resumes_each_tip_once():
 
 def t_refresh_skips_blind_tests_on_non_pipeline_changes():
     import selftest_publish_small_lane as SL
+    import shared_lists
 
     with tempfile.TemporaryDirectory() as tmp:
         _bare, seed, work = SL.refresh_origin(tmp)
-        SL.push_change(seed, "t_b.py", "import subprocess\nsubprocess.run(['cat','lib_b.py'], check=True)\n",
-                       "make t_b blind")
-        first, alarms = SL.run_refresh(tmp, work)
-        assert "t_b.py" in first["ran"] and not alarms, (first, alarms)
-        # Non-pipeline change (outside pipeline_files *.py and outside test inputs): blind test is not re-run.
         os.makedirs(os.path.join(seed, "notes"), exist_ok=True)
+        fixtures.script(seed, "notes/ledger.jsonl", '{"ev":"base"}\n')
+        fixtures.script(seed, "t_a.py", "open('notes/ledger.jsonl').read()\n")
+        fixtures.script(seed, "t_b.py", "import subprocess\nsubprocess.run(['cat','lib_b.py'], check=True)\n")
+        fixtures.script(seed, "t_none.py", "print('none green')\n")
+        fixtures.script(seed, "t_red.py",
+                        "import subprocess\n"
+                        "out = subprocess.check_output(['cat','lib_a.py'])\n"
+                        "if b'FAIL' in out: raise SystemExit('FAIL lib_a red')\n")
+        shared_lists.write_pipeline_tests(seed, {"timeout_s": 120, "pipeline_files": ["*.py"], "tests": [
+            {"test": t, "seconds": 1} for t in ("t_a.py", "t_b.py", "t_none.py", "t_red.py")]})
+        fixtures.g("add", "--", "notes/ledger.jsonl", "t_a.py", "t_b.py", "t_none.py", "t_red.py", P.PIPELINE_TESTS,
+                   cwd=seed)
+        fixtures.g("commit", "-q", "-m", "four tests: stale, blind, none, blind-red", cwd=seed)
+        fixtures.g("push", "-q", "origin", "HEAD:main", cwd=seed)
+        first, alarms = SL.run_refresh(tmp, work)
+        assert sorted(first["ran"]) == ["t_a.py", "t_b.py", "t_none.py", "t_red.py"] and not alarms, (first, alarms)
+        # Turn t_red.py red via opaque read while keeping its prior blind record (not stale, not none).
+        SL.push_change(seed, "lib_a.py", "A = 'FAIL'\n", "break blind t_red")
+        broke, alarms = SL.run_refresh(tmp, work)
+        assert sorted(broke["ran"]) == ["t_b.py", "t_red.py"] and broke["red"] == ["t_red.py"] and len(alarms) == 1, (
+            broke, alarms)
+        # Make t_a.py stale (older .py blob in its record) and t_none.py have no record (before == "none").
+        store = os.path.join(tmp, P.DOOR_READS)
+        a_recs = DR.records(store, "t_a.py")
+        assert a_recs, "t_a.py had no record to stale"
+        a_doc = json.loads(Path(a_recs[0]).read_text())
+        a_doc["files"]["t_a.py"] = "0" * 40
+        Path(a_recs[0]).write_text(json.dumps(a_doc))
+        none_recs = DR.records(store, "t_none.py")
+        assert none_recs, "t_none.py had no record to drop"
+        for rec in none_recs:
+            os.unlink(rec)
         fixtures.script(seed, "notes/ledger.jsonl", '{"ev":"note"}\n')
-        fixtures.g("add", "notes/ledger.jsonl", cwd=seed)
+        fixtures.g("add", "--", "notes/ledger.jsonl", cwd=seed)
         fixtures.g("commit", "-q", "-m", "ledger-only change", cwd=seed)
         fixtures.g("push", "-q", "origin", "HEAD:main", cwd=seed)
+        # Non-pipeline change: blind green t_b.py is skipped; stale (t_a), none (t_none), and red (t_red) still run.
         non_pipe, alarms = SL.run_refresh(tmp, work)
-        assert non_pipe["ran"] == [] and not alarms and non_pipe["last_pass"]["sha"] == fixtures.head_of(seed), (
+        assert non_pipe["stale_before"] == 2 and non_pipe["none_before"] == 1 and non_pipe["blind"] == 2, non_pipe
+        assert sorted(non_pipe["ran"]) == ["t_a.py", "t_none.py", "t_red.py"] and non_pipe["red"] == ["t_red.py"], (
             non_pipe, alarms)
-        # Pipeline change (*.py): blind test IS re-run.
+        assert non_pipe["last_pass"]["sha"] == fixtures.head_of(seed) and len(alarms) == 1, (non_pipe, alarms)
+        # Pipeline change (*.py): blind green t_b.py IS re-run (alongside outstanding red t_red.py).
         SL.push_change(seed, "lib_b.py", "B = 2\n", "pipeline file change")
         pipe, alarms = SL.run_refresh(tmp, work)
-        assert pipe["ran"] == ["t_b.py"] and not alarms, (pipe, alarms)
+        assert sorted(pipe["ran"]) == ["t_b.py", "t_red.py"] and len(alarms) == 1, (pipe, alarms)
 
 
 def t_publish_refuses_a_known_red_on_its_cause():
@@ -528,6 +559,7 @@ def mutants():
         (t_refresh_finishes_a_pass_on_one_tip, patch.object(RR, "_pass_tip", side_effect=lambda t, s, newest, l: newest)),
         (t_refresh_reads_its_oldest_uncovered_landing, patch.object(RR, "_coverage", side_effect=lambda *a: None)),
         (t_a_bounded_refresh_runs_past_the_load_line, patch.object(RR, "bounded", return_value=False)),
+        (t_refresh_skips_blind_tests_on_non_pipeline_changes, patch.object(P, "pipeline_scope", return_value=True)),
     ):
         with plant:
             try:
