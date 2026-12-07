@@ -3875,3 +3875,11 @@ Outcome: CLEAN
 - what: Read all six files whole against their pages and code. `boundary_check.py` covered 31/31, 55/55, and 9/9 promises. `selftest_control_settings.py` (31/31), `selftest_rerun_relation.py` (0/201 failed), `selftest_tick_steward_provider.py` (9/9), `failure_counter_lint.py` (84 OK), `selftest_failure_counter_lint.py`, and `tests_name_their_part.py check` (0 refused) passed. Marked six files clean at `61a1930df56`; `tick-steward-provider/boundary.md` was already flagged. `gemini_scan_census.py` reads `RESULT: 2 left of 2237 matched`.
 - landed: main (with this log entry and clean records)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE stages-are-report-cards and look-judge-calibration boundaries (2 files)   Mon Dec  7 04:35:56 PST 2026
+- files: design/specs/2026-12-01-stages-are-report-cards/boundary.md, design/specs/2026-12-02-look-judge-calibration/boundary.md
+- result: CLEAN
+- what: Read both boundary pages whole against `judge_beside.py` and `look_judge_calibration.py`. `boundary_check.py` covered 129 of 129 and 13 of 13 promises. `selftest_report_cards.py` (`PASS: 0 failed`) and `selftest_look_judge_calibration.py` (`PASS`) both passed. Marked both files clean at `29c8f6e416a`. `gemini_scan_census.py` reads `RESULT: 0 left of 2237 matched`.
+- landed: main (with this log entry and clean records)
+- machine: nothing
