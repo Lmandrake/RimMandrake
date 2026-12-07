@@ -3867,3 +3867,11 @@ Outcome: CLEAN
 - what: Read all three files whole against `maturation.py` and `selftest_later_stage_exit.py`. `boundary_check.py` covers 7 of 7 promises. `selftest_later_stage_exit.py`, `selftest_shared_lists.py`, and `tests_name_their_part.py check` (0 refused) all passed. Marked all three files clean at `8a6996f2bcf`. `gemini_scan_census.py` reads `RESULT: 7 left of 2237 matched` (new files landed upstream).
 - landed: main (with this log entry and clean records)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE control-settings, rerun-relation, tick-steward-provider, and counter list (6 files)   Mon Dec  7 04:30:32 PST 2026
+- files: src/RimMandrake/rimflow/selftest_control_settings.py, src/RimMandrake/rimflow/selftest_rerun_relation.py, src/RimMandrake/Utils/boundary_pages.d/2026-12-07-tick-steward-provider.boundary.md.json, src/RimMandrake/Utils/failure_counter_list.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_tick_steward_provider.py.json, src/RimMandrake/rimflow/fixtures/settings/rimflow/maturation_dispatch.json (tick-steward-provider/boundary.md already FLAGGED upstream)
+- result: CLEAN
+- what: Read all six files whole against their pages and code. `boundary_check.py` covered 31/31, 55/55, and 9/9 promises. `selftest_control_settings.py` (31/31), `selftest_rerun_relation.py` (0/201 failed), `selftest_tick_steward_provider.py` (9/9), `failure_counter_lint.py` (84 OK), `selftest_failure_counter_lint.py`, and `tests_name_their_part.py check` (0 refused) passed. Marked six files clean at `61a1930df56`; `tick-steward-provider/boundary.md` was already flagged. `gemini_scan_census.py` reads `RESULT: 2 left of 2237 matched`.
+- landed: main (with this log entry and clean records)
+- machine: nothing
