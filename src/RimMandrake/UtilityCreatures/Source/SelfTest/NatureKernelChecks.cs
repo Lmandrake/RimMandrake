@@ -241,6 +241,20 @@ namespace RimMandrake.UtilityCreatures.SelfTest
 			Program.Assert(RM_NatureKernel.PickFellerAct(fellOff, false, new[] { "Plant_TreeOak" }, homeTree, 0.5, 0).Act == RM_NatureActKind.None,
 				"feller nature off must return None");
 
+			// 3b. R_REFILL_A_LEVEL (blind cycle 1, RIMMANDRAKE_FIX_UTILITYCREATURES_REFILL_CHUNK_HALF_LEVEL_FREE): the digger's refill
+			// raises a level only when the pit holds a notch of credit, as a colonist's fill: one gravel or crushed ice (credit 2)
+			// pays a level, one stone chunk (credit 1) pays half and the level waits for a second chunk. With FlowWorks' fill cost
+			// switched off the fill is free, as a colonist's is.
+			const int notch = 2;
+			casesRead += 6;
+			Program.Assert(RM_NatureKernel.RefillRaisesLevel(2, notch, true), "one gravel (credit 2) must raise a level");
+			Program.Assert(!RM_NatureKernel.RefillRaisesLevel(1, notch, true), "one chunk (credit 1) must not raise a level: a colonist needs two");
+			Program.Assert(RM_NatureKernel.RefillRaisesLevel(1 + 1, notch, true), "a second chunk on the same pit pays the level");
+			Program.Assert(!RM_NatureKernel.RefillRaisesLevel(0, notch, true), "no credit raises nothing while the fill costs spoil");
+			Program.Assert(RM_NatureKernel.RefillRaisesLevel(0, notch, false) && RM_NatureKernel.RefillRaisesLevel(1, notch, false),
+				"with the fill cost off a fill is free, as a colonist's");
+			Program.Assert(RM_NatureKernel.RefillRaisesLevel(5, notch, true), "spare credit still pays a level");
+
 			// 4. C_RATE check at shipped default frequency: expected time share < 0.10, and >= 1 act per 2 days with > 99% chance.
 			double share = RM_NatureKernel.ExpectedTimeShare(true, RM_UtilitySettingsSnapshot.DefaultDiggerNatureFrequency, 500.0);
 			double pRare = RM_NatureKernel.RareTickChance(true, RM_UtilitySettingsSnapshot.DefaultDiggerNatureFrequency);

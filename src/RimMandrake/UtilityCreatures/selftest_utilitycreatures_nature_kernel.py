@@ -18,7 +18,29 @@ KERNEL = os.path.join(HERE, "Source", "Kernel")
 FLOWWORKS_SRC = os.path.join(REPO, "src", "RimMandrake", "FlowWorks", "Source")
 
 
+def refill_wiring():
+    """-> a list of faults: the animal's refill job must ask RM_NatureKernel.RefillRaisesLevel with the pit's credit
+    before FlowWorks' FillIn, and end without filling when it says no (R_REFILL_A_LEVEL: one chunk is half a level)."""
+    src = open(os.path.join(HERE, "Source", "RM_JobDrivers.cs"), encoding="utf-8").read()
+    i = src.find("class JobDriver_RM_RefillPitAnimal")
+    body = src[i:src.find("class JobDriver_RM_PlantSaplingAnimal")] if i >= 0 else ""
+    bad = []
+    ask, fill = body.find("RM_NatureKernel.RefillRaisesLevel("), body.find("ex.FillIn(")
+    if ask < 0:
+        bad.append("JobDriver_RM_RefillPitAnimal never asks RM_NatureKernel.RefillRaisesLevel")
+    elif fill < 0 or ask > fill:
+        bad.append("JobDriver_RM_RefillPitAnimal fills before it asks RefillRaisesLevel")
+    if "gained = RM_GroundClassMath.CreditPerNotch" in body:
+        bad.append("JobDriver_RM_RefillPitAnimal pays a full notch for material that pays nothing")
+    return bad
+
+
 def main():
+    bad = refill_wiring()
+    for line in bad:
+        print("FAIL: " + line, file=sys.stderr)
+    if bad:
+        return 1
     rc, rec = winbuild.stage_build(
         CSPROJ,
         stage_name="UtilityCreaturesSelfTest",
