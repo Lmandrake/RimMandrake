@@ -4176,3 +4176,12 @@ Outcome: CLEAN
 - what: Reason 3 (wrong page promise lines) on two boundary pages. `2026-11-30-judge-calibration-folder/boundary.md` claimed a model family reads UNTESTED when its brief hash moved. `2026-11-24-brief-text-hash/boundary.md` claimed `refusal_contract.status` reads UNTESTED after a prompt edit. Both contradicted `refusal_contract.status`, `selftest_judge_calibration.py`, and `selftest_brief_text.py`. Fixed both lines in `b7655613049a` and flagged both boundary pages. Verified `selftest_judge_authority.py` (0 fail), `selftest_judge_calibration.py` (PASS), `selftest_brief_text.py` (ALL PASS), `selftest_calibration_rows_current.py` (ALL PASS), and `failure_counter_lint.py` (87 OK). Verified all 13 calibration rows read CALIBRATED, not stale, with every narrowed root bound. Marked the other 20 files clean at `b7655613049`. `gemini_scan_census.py` reads `RESULT: 1 left of 2255 matched` (`selftest_filing_gate.py` updated upstream).
 - landed: main b7655613049a (boundary page fixes) + this log, clean records, and flags
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE selftest_filing_gate.py (1 file)   Mon Dec  7 10:31:30 PST 2026
+- files: src/RimMandrake/rimflow/selftest_filing_gate.py
+- result: CLEAN
+- what: Read updated `selftest_filing_gate.py` whole against `design/specs/2026-11-24-filing-gate/boundary.md`. Verified `_codex_filing_door_refuses_with_a_calibrated_judge` isolates its ledger, state, calibration, and rollout under temp directories. Confirmed it drives real `cli.main` and checks the Codex prompt, exit 6 refusal, empty ledger, and recorded refusal. `boundary_check.py` covers 50 of 50 promises and `selftest_filing_gate.py` passed (`ALL PASS`). Marked clean at `fa01bb0762e`. `gemini_scan_census.py` reads `RESULT: 0 left of 2255 matched`.
+- landed: main (with this log entry and clean record)
+- machine: nothing
