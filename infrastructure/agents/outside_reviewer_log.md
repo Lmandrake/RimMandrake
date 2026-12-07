@@ -3796,3 +3796,11 @@ Outcome: CLEAN
 - what: Re-audited all 15 Ignition XML files against `src/` and RimWorld `Data/` after `e7a2b7c715d`. Found 0 faults across all four checks and 0 could not look. `validate_patch.py` returned 0 errors on `Patches/` and `Defs/`, and `Ignition/validation.py --static` passed (`0 findings`). Verified `About/About.xml` removed the circular `mandrake.rm.biomes` dependency. Branch `outside-review/DEF_AUDIT_Ignition` already holds the matching audit (`read: 15 XML files; findings: 0; could not look: 0`).
 - landed: main (with this log entry); branch `outside-review/DEF_AUDIT_Ignition` unchanged
 - machine: nothing
+
+
+## PREFLIGHT   Mon Dec  7 03:06:03 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `6e8ef6b63` -> `56f399923`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_FE8D1680E2_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2230 matched`: `design/specs/2026-12-06-pipeline-integration/boundary.md`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique, 0 missing from 39 digest files under `infrastructure/agents/outside_review/rulings_digest/*.md`), and Kind 5 def audit (0 XML files changed under `src/` since `e7a2b7c715d`; all 136 mods under `src/` current). Proceeding to Kind 3 unread pipeline file `design/specs/2026-12-06-pipeline-integration/boundary.md`.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
