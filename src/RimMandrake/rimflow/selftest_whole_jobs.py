@@ -355,6 +355,36 @@ def t_routed_ends_wake_the_conductor_once():
                 assert all(word in wake[0] for word in (ITEM, host, state, location, unit)), wake
 
 
+def t_routed_end_retries_an_unwritable_log():
+    with tempfile.TemporaryDirectory() as directory, patch.object(LD, "sdir", return_value=directory):
+        log = Path(directory, "conductor.log")
+        log.mkdir()
+        unit = "rm-codex-job-log-retry"
+        record = dict(state="sent", direct=True, whole=True, request={"provider": "codex"},
+                      at=NOW - 1, queued_at=NOW - 2, unit=unit, attempt=ITEM + "-log-retry",
+                      host=WR.STEVE, job=directory)
+        result = dict(state="whole_returned", outcome="done", result_path="/jobs/log-retry/done.json")
+        fx = {"codex_remote_read": lambda host, attempt: {"alive": False, "result": result},
+              "gemini_available": lambda: False, "codex_notice": lambda: None,
+              "codex_advice": lambda: {"state": "OK"}}
+        state = {"codex_lane": {"items": {ITEM: record}}}
+        facts = {"items": {}, "runs": {}}
+
+        with patch.dict(os.environ, RM_CONDUCTOR_LOG=str(log)):
+            CL.step({}, state, facts, NOW, fx, True, (True, "open"))
+            assert CL.claim_refusal(ITEM, state["codex_lane"]), state
+            LD._write(str(Path(directory, "state.json")), state)
+            state = LD.saved_status("state.json")
+            log.rmdir()
+            for now in (NOW + 1, NOW + 2):
+                CL.step({}, state, facts, now, fx, True, (True, "open"))
+
+        assert state["codex_lane"]["items"][ITEM]["state"] == "whole_returned", state
+        assert not CL.claim_refusal(ITEM, state["codex_lane"]), state
+        assert log.is_file(), "the recovered log did not receive the wake"
+        assert log.read_text().count(f"NEEDS CONDUCTOR (slender job ended) [{unit}] {ITEM}") == 1
+
+
 def t_routed_showings_name_the_source_and_return_home():
     import run_codex_job
     import whole_jobs as WJ
@@ -805,7 +835,8 @@ def main():
                  t_routed_unit_and_fleet_folder_have_the_ticket_title,
                  t_whole_jobs_appear_in_work_in_hand, t_incidental_mod_mentions_do_not_hold_whole_jobs,
                  t_routed_load_wait_survives_until_another_host_has_room, t_routed_load_rise_at_pickup_stays_queued,
-                 t_routed_ends_wake_the_conductor_once, t_routed_showings_name_the_source_and_return_home,
+                 t_routed_ends_wake_the_conductor_once, t_routed_end_retries_an_unwritable_log,
+                 t_routed_showings_name_the_source_and_return_home,
                  t_outside_citations_name_a_confirmed_machine,
                  t_work_desktop_whole_job_needs_its_own_ready_receipt, t_routed_claim_and_owned_files_return_together,
                  t_remote_pickup_rechecks_archmagi_authority, t_unreceived_remote_send_retries_the_same_attempt,

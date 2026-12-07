@@ -529,6 +529,41 @@ def t_one_refusal_rings_once_and_never_while_a_live_run_works_the_item():
                                                                                    rd["items"][iid]["decision"]))
 
 
+def t_a_pending_ring_is_delivered_after_the_run_without_resending_close():
+    L = LE()
+    iid = "RIMMANDRAKE_TEST_LIST_EFFECT_PENDING_RING"
+    page("led/pending.md", "waiting\n")
+    rc, out = file_item(iid, "path-has:led/pending.md::READY")
+    chk(lambda: rc == 0, "filed the pending-ring item (%s)" % out[-200:])
+    page("led/pending.md", "READY\n")
+    sent, rings, units = [], [], []
+
+    def close(item, text, why, publish):
+        if item == iid:
+            sent.append(item)
+            units.append("rm-detached-bench-pending-ring")
+        return 2, "close refused (a cause this tool does not know): the ledger said no"
+
+    fx = {"pause": lambda now: None, "blocked": lambda item: None if item == iid else "other fixture",
+          "close": close, "live_runs": lambda item: list(units) if item == iid else [],
+          "bundle_of": lambda item: None, "need": lambda text, now: rings.append(text)}
+
+    def tick():
+        return L.tick(apply=True, publish=False, root=X["root"], fx=fx)["items"][iid]
+
+    row = tick()
+    chk(lambda: sent == [iid] and not rings and "rm-detached-bench-pending-ring" in row["why"],
+        "a run starting during close leaves its refusal ring pending")
+    tick()
+    chk(lambda: sent == [iid] and not rings, "the pending ring waits while the run remains live")
+    units.clear()
+    tick()
+    chk(lambda: sent == [iid] and len(rings) == 1 and iid in rings[0],
+        "the first beat after the run ends rings without resending close")
+    tick()
+    chk(lambda: sent == [iid] and len(rings) == 1, "later beats neither resend close nor ring again")
+
+
 def t_a_live_run_holds_its_item_and_the_tick_closes_it_after_the_run_ends():
     """Item RIMMANDRAKE_HOLD_EFFECT_CLOSE_WHILE_RUN_LIVE_TWO_MISFIRES (2026-12-01): the tick closed
     RIMMANDRAKE_ACCEPT_STOP_NOTE_AT_NOTE_GATE_WRITE_NOW before its run's fix landed, and
@@ -795,6 +830,7 @@ def main():
                   t_the_tick_launches_nothing_and_files_nothing,
                   t_a_refused_close_is_not_sent_again_unchanged, t_a_refused_close_a_run_can_repair_rings_no_one,
                   t_one_refusal_rings_once_and_never_while_a_live_run_works_the_item,
+                  t_a_pending_ring_is_delivered_after_the_run_without_resending_close,
                   t_a_live_run_holds_its_item_and_the_tick_closes_it_after_the_run_ends,
                   t_a_close_of_an_item_already_done_is_not_a_refusal, t_a_refused_close_says_its_own_cause, t_a_dry_beat_writes_nothing,
                   t_closed_reads_item_states_for_a_check, t_both_ticks_keep_an_operational_item_open_until_its_live_promise_holds):

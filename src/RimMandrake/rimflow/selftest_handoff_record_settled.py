@@ -64,11 +64,15 @@ class Fixture(ExitStack):
 
 
 def t_a_job_end_on_a_closed_ticket_is_quiet():
-    with Fixture() as fixture:
-        fixture.event("close", sha="123abc", noCode="test work is finished")
-        assert fixture.job_end()["outcome"] == "done"
-        assert "NEEDS CONDUCTOR" not in fixture.log_text(), fixture.log_text()
-        fixture.assert_handoff("whole_jobs", "done", "done", "nobody")
+    for verb, fields, state in (
+        ("close", {"sha": "123abc", "noCode": "test work is finished"}, "done"),
+        ("drop", {"reason": "another run settled the ticket"}, "dropped"),
+    ):
+        with Fixture() as fixture:
+            fixture.event(verb, **fields)
+            assert fixture.job_end()["outcome"] == "done", state
+            assert "NEEDS CONDUCTOR" not in fixture.log_text(), (state, fixture.log_text())
+            fixture.assert_handoff("whole_jobs", "done", state, "nobody")
 
 
 def t_a_close_made_by_the_outcome_checker_is_quiet():
