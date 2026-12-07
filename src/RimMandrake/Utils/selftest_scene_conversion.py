@@ -531,7 +531,8 @@ def t_the_camera_goes_to_the_staged_site():
     W = storeroom_world()                           # no station: the box around the cells that take= read back
     play(SCENES["storeroom"], W)
     jumps, ran = _jumps(W), _first(W, "jawa/run_until", action="start")
-    must(len(jumps) == 1 and 110 <= jumps[0][1][0] <= 130 and 110 <= jumps[0][1][1] <= 130 and jumps[0][0] < ran,
+    # The shell, five people and six nearest goods span x=118..123 and z=123..126.
+    must(len(jumps) == 1 and jumps[0][1] == (121, 125) and jumps[0][0] < ran,
          "the storeroom's cast was not where the camera went before the run: %s (run %s)" % (jumps, ran))
     for how in ("fails", "raises"):
         W = lamp_world()

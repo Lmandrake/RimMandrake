@@ -21,6 +21,12 @@ JUMP = "rimworld/jump_camera_to_cell"
 LOADS = re.compile(r"^rimworld/(?:load_game|load_game_ready|start_debug_game|start_debug_game_ready)$")
 # a tool that moves the camera on purpose: the scene framed its own view, so the courtesy leaves it there until the next load
 FRAMES = re.compile(r"^rimworld/(?:jump_camera_to_cell|frame_cell_rect|set_camera_zoom)$")
+# Coordinate-bearing tools that concept scenes use to stage the site. Reads and captures can name other plots.
+STAGING_TOOLS = frozenset({
+    "jawa/build_batch", "jawa/designate_batch", "jawa/destroy_batch", "jawa/flowworks_excavation_drive",
+    "jawa/flowworks_pulse", "jawa/lord_assault_spawn", "jawa/order_pawn", "jawa/set_fog", "jawa/set_plants",
+    "jawa/set_roof_batch", "jawa/set_terrain_batch", "jawa/spawn_batch", "jawa/spawn_pawn",
+})
 # A rect wider or taller than this is a map-wide sweep (a clean, a census), not a test site. The default view at the
 # game's normal zoom shows about 60 x 35 cells; a site is the part a person can see at once.
 SITE_MAX = 60
@@ -72,7 +78,10 @@ def centre(where):
 
 def point(call, where):
     """Jump the camera to the centre of `where`. -> (ok, note). Never raises an Exception: a failed jump is a note."""
-    c = centre(where)
+    try:
+        c = centre(where)
+    except Exception as e:  # noqa: BLE001 - invalid site data must not break a test
+        return False, "camera not pointed: could not read site (%s)" % type(e).__name__
     if c is None:
         return False, "camera not pointed: no site cell in %r" % (where,)
     try:
@@ -126,7 +135,7 @@ class Aim(object):
             self.loaded()
         elif FRAMES.match(tool or ""):
             self.framed()
-        else:
+        elif tool in STAGING_TOOLS:
             self.site(cells_of(args or {}))
 
     def before_clock(self, call):

@@ -72,6 +72,22 @@ def t_a_jump_never_raises():
     must(ok is True and note == "camera on 13,22", note)
 
 
+def t_unparseable_site_is_a_note():
+    B = Recorder()
+    ok, note = TC.point(B.call, "9" * 5000 + ",1")
+    must(ok is False and note.startswith("camera not pointed") and not B.log, note)
+
+
+def t_concept_scene_aim_ignores_distant_reads():
+    import concept_scenes as CS
+    B = Recorder()
+    S = CS._Stage(B, {}, "sc_camera_read")
+    S.call("jawa/build_batch", ops="Wall:60,60", faction="player")
+    S.call("jawa/list_things", rect="180,180,10,10")
+    S.ticks(5)
+    must([cell for _i, cell in B.jumps()] == [(60, 60)], "a distant read changed the site: %s" % B.jumps())
+
+
 def t_a_prepared_site_gets_the_camera():
     """validation_core.prepare_site puts the camera on its rect after the prep; a jump that raises or is refused leaves the
     site's verdict, its rows and the scope's preconditions as they are, and writes one SITE note."""
@@ -160,17 +176,22 @@ def t_a_modcheck_chain_gets_the_camera_on_its_anchor():
         with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
             res = runner.run_suite(s, sess, anchor=(57, 61))
         verdicts = sorted((c["name"], c["verdict"]) for ch in res["chains"] for c in ch["components"])
-        return B, seen, verdicts
-    B, seen, verdicts = play("ok")
+        notes = [r["call"] for ch in res["chains"] if ch["name"] == "live_x"
+                 for r in ch["setup_records"] if str(r["call"]).startswith("camera ")]
+        return B, seen, verdicts, notes
+    B, seen, verdicts, notes = play("ok")
+    must(notes == ["camera on 57,61"], "live chain camera notes: %r" % notes)
     j = B.jumps()
     must(len(j) == 1 and j[0][1] == (57, 61) and j[0][0] < seen["live_x"], "the live chain's jump: %s (body at %s)" % (j, seen))
     must(verdicts == [("c_live", PASS), ("c_off", PASS)], "verdicts %s" % verdicts)
-    _B, _seen, raised = play("raise")
+    _B, _seen, raised, notes = play("raise")
+    must(len(notes) == 1 and notes[0].startswith("camera not pointed at 57,61"),
+         "live chain notes on a raising jump: %r" % notes)
     must(raised == verdicts, "a raising jump changed the verdicts: %s, want %s" % (raised, verdicts))
 
 
 def main():
-    checks = [t_a_jump_never_raises, t_a_prepared_site_gets_the_camera, t_a_concept_scene_aims_before_its_clock,
+    checks = [t_a_jump_never_raises, t_unparseable_site_is_a_note, t_concept_scene_aim_ignores_distant_reads, t_a_prepared_site_gets_the_camera, t_a_concept_scene_aims_before_its_clock,
               t_a_modcheck_chain_gets_the_camera_on_its_anchor]
     good = 0
     for t in checks:
