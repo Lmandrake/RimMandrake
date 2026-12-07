@@ -4343,7 +4343,10 @@ def _swale_soaks(S):
     S.call('jawa/weather_set', weather='Rain', lockWeather=True)
     # watered alike: 60 ticks of rain left no sheet water on the swale, so nothing fed it (visit 1 2026-12-07: stepped=0;
     # RM_Swale.IsFed reads wet excavation, water terrain or sheet water): the same spill on each swale square and on its
-    # plain-soil twin six squares east
+    # plain-soil twin six squares east. A spill is overflow: RM_SheetSettings.SpillsFrom refuses every source while
+    # sheetOverflowEnabled is off (the shipped default), so the first watering read 'accepted=0' (visit 1 02:10); on for
+    # this scene only, as sc_canal_film_crops' flood half
+    S.setting('sheetOverflowEnabled', True, SHEET_SET)
     for dx in (2, 3):
         for dz in (2, 3):
             for c in ((ox + dx, oz + dz), (ox + 6 + dx, oz + dz)):

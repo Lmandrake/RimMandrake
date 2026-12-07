@@ -18,6 +18,7 @@ class Fake:
     def __init__(self, fault=None):
         self.fault = fault
         self.seq = 80
+        self.settings = {'sheetOverflowEnabled': 'False'}     # the shipped default: the sheet takes no spill
 
     def ticks(self, n):
         return {'success': True}
@@ -31,6 +32,15 @@ class Fake:
             if self.fault == 'ERROR_LINE' and kw.get('afterSequence') is not None:
                 logs.append({'Sequence': self.seq + 1, 'Level': 'Error', 'Message': 'Exception in RM_MapComponent_Swale'})
             return {'success': True, 'logs': [e for e in logs if e['Sequence'] > (kw.get('afterSequence') or -1)]}
+        if tool == 'jawa/mod_settings_field':
+            if kw.get('action') == 'set':
+                self.settings[kw.get('field')] = kw.get('value')
+            return {'success': True, 'value': self.settings.get(kw.get('field'))}
+        if tool == 'jawa/static_call' and kw.get('method') == 'ProofSheetSpill':
+            # RM_SheetSettings.SpillsFrom: no source spills while sheetOverflowEnabled is off (visit 1 2026-12-07: accepted=0)
+            dl = int(kw.get('args', '').split(';')[1])
+            got = dl if str(self.settings.get('sheetOverflowEnabled')) == 'True' else 0
+            return {'success': True, 'result': 'SPILL offered=%d accepted=%d' % (dl, got)}
         if tool == 'jawa/static_call' and kw.get('type') == C.SWS_RULES and kw.get('method') == 'ProofSwaleSoak':
             if self.fault == 'BLIND':
                 return {'success': True, 'result': 'REFUSED: no map'}
@@ -45,7 +55,10 @@ class Fake:
 
 
 def run(fault=None):
-    return C.scene_swale_soaks(Fake(fault), lambda: None, lambda: None, {'calls': []})
+    F = Fake(fault)
+    out = C.scene_swale_soaks(F, lambda: None, lambda: None, {'calls': []})
+    assert F.settings.get('sheetOverflowEnabled') == 'False', ('the overflow switch is not handed back', F.settings)
+    return out
 
 
 def main():
