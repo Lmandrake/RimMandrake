@@ -2366,7 +2366,14 @@ def WJ1_link_unlink_retract_jobs(B, rows):
     B.ap("cut:%d,%d" % (id1, id3))
     B.ap("set:maxSpan=8")
     B.ticks(4)
-    far_before = B.ap("retractstate:%d" % id3)
+    def far_half():
+        """p3's half of the cut wire p1-p3 only (census: its fallen pieces whose cut partner is p1, its Cut link to p1);
+        another broken wire at p3 is not this retract's to clear."""
+        a = {x.get("id"): x for x in B.ap("census").get("anchors") or []}.get(id3) or {}
+        return {"fallen": sum(1 for f in a.get("fallen") or [] if f.get("cutPartner") == id1),
+                "cut": sum(1 for l in a.get("links") or [] if l.get("other") == id1 and l.get("state") == "Cut"),
+                "anchorSeen": bool(a)}
+    far_before = far_half()
     rs_before = B.ap("retractstate:%d" % id1)
     shocks_before = B.ap("zapstats").get("shocks", 0)
     rj = B.ap("retractjob:%d" % id1)
@@ -2386,16 +2393,16 @@ def WJ1_link_unlink_retract_jobs(B, rows):
     V.row(rows, "WJ1_retract_job_clears_safely", "PASS" if retract_ok else "FAIL", "MOD",
           {"before": rs_before, "job": rj, "after": rs_after, "shocksBefore": shocks_before, "shocksAfter": shocks_after})
     # the far pole's half: staged (p3 had a fallen half and a cut link before), and gone after the retract at p1
-    far_after = B.ap("retractstate:%d" % id3)
+    far_after = far_half()
     far_staged = far_before.get("fallen", 0) >= 1 and far_before.get("cut", 0) >= 1
-    far_clear = lambda st: st.get("fallen", 1) == 0 and st.get("cut", 1) == 0
+    far_clear = lambda st: st.get("anchorSeen") and st.get("fallen", 1) == 0 and st.get("cut", 1) == 0
     # control, a state known bad: the same wire cut again leaves a half at the far pole; the read must call that not clear
     B.ap("set:maxSpan=20")
     B.ap("link:%d,%d" % (id1, id3))
     B.ticks(2)
     B.ap("cut:%d,%d" % (id1, id3))
     B.ticks(2)
-    far_bad = B.ap("retractstate:%d" % id3)
+    far_bad = far_half()
     control_red = not far_clear(far_bad)
     if not far_staged or not control_red:
         V.row(rows, "WJ1_retract_clears_far_pole_half", "UNMEASURED", "SITE",
