@@ -417,42 +417,42 @@ def main():
         # ------------------------------------------------------------------
         # 4. POLISH -> one line on design/concepts/<Mod>/version/polish.md, never holds up a bar
         # ------------------------------------------------------------------
-        room_4 = os.path.join(tmp, "room_4")
         crit_clean = {"clean_bar": "Clean helper behaves cleanly"}
-        polish_note = "Kernel.Ok parameter name x could be named value for readability"
+        kernel = "src/RimMandrake/%s/Kernel.cs" % MOD
+        polish_path = os.path.join(root, "design", "concepts", MOD, "version", "polish.md")
 
-        def runner_polish(packet, launch, attempt, retry_errors):
-            v = {
-                "verdict": "POLISH", "item": packet["look_id"], "family": "blind_round", "sha": sha,
-                "passed": [{"clause": "clean_bar", "evidence": ["src/RimMandrake/%s/Kernel.cs" % MOD]}],
-                "refusals": [],
-                "polish": [{
-                    "clause": "clean_bar",
-                    "file": "src/RimMandrake/%s/Kernel.cs" % MOD,
-                    "what": polish_note,
-                }],
-            }
-            return {"verdict_obj": v, "usage": _usage(), "session_id": "sess-4"}
+        for verdict, polish_note in (
+            ("POLISH", "Kernel.Ok parameter name x could be named value for readability"),
+            ("PASS", "Add a blank line before the Kernel.Ok helper"),
+        ):
+            room_4 = os.path.join(tmp, "room_4_" + verdict)
 
-        sealed_4 = None
-        try:
-            sealed_4 = JB.run_look(
-                root, {"mod": MOD, "kind": "blind_round", "sha": sha}, room_4, ["clean_bar"],
-                "judge.md", crit_clean, runner_polish, test_table=tt,
-            )
-            polish_path = os.path.join(root, "design", "concepts", MOD, "version", "polish.md")
-            polish_text = open(polish_path, encoding="utf-8").read() if os.path.isfile(polish_path) else ""
-            check("4a: POLISH seals with starts_fix=False, holds_card=False and appends one line to version/polish.md",
-                  sealed_4.get("verdict") == "POLISH" and sealed_4.get("starts_fix") is False
-                  and sealed_4.get("holds_card") is False
-                  and polish_note in polish_text,
-                  (sealed_4.get("verdict"), sealed_4.get("starts_fix"), polish_note in polish_text))
-        except Exception as exc:  # noqa: BLE001
-            check("4a: POLISH seals with starts_fix=False, holds_card=False and appends one line to version/polish.md",
-                  False, str(exc))
+            def runner_polish(packet, launch, attempt, retry_errors):
+                v = {
+                    "verdict": verdict, "item": packet["look_id"], "family": "blind_round", "sha": sha,
+                    "passed": [{"clause": "clean_bar", "evidence": [kernel]}],
+                    "refusals": [],
+                    "polish": [{"clause": "clean_bar", "file": kernel, "what": polish_note}],
+                }
+                return {"verdict_obj": v, "usage": _usage(), "session_id": "sess-4-" + verdict}
 
-        fixer_calls_4 = []
-        if sealed_4 is not None:
+            try:
+                sealed_4 = JB.run_look(
+                    root, {"mod": MOD, "kind": "blind_round", "sha": sha}, room_4, ["clean_bar"],
+                    "judge.md", crit_clean, runner_polish, test_table=tt,
+                )
+            except Exception as exc:  # noqa: BLE001
+                check("4a: %s look seals" % verdict, False, str(exc))
+                continue
+
+            with open(polish_path, encoding="utf-8") as fh:
+                matching_lines = [line for line in fh if polish_note in line]
+            check("4a: %s with polish appends one line without holding the card or starting a fix" % verdict,
+                  sealed_4.get("verdict") == verdict and sealed_4.get("starts_fix") is False
+                  and sealed_4.get("holds_card") is False and len(matching_lines) == 1,
+                  (sealed_4.get("verdict"), sealed_4.get("starts_fix"), sealed_4.get("holds_card"), matching_lines))
+
+            fixer_calls_4 = []
             try:
                 loop_4 = JB.run_judge_loop(
                     root, MOD, "blind_round", sha, ["clean_bar"], room_4, "judge.md", crit_clean,
@@ -460,13 +460,11 @@ def main():
                     mod_fixer_fn=lambda **kw: fixer_calls_4.append(kw) or {},
                     fixer_clone=os.path.join(tmp, "clone_4"),
                 )
-                check("4b: POLISH passes clean_bar in loop with 0 fixers",
+                check("4b: %s with polish passes clean_bar in loop with 0 fixers" % verdict,
                       loop_4.get("passed") == ["clean_bar"] and not fixer_calls_4 and not loop_4.get("stopped"),
                       (loop_4.get("passed"), len(fixer_calls_4), loop_4.get("stopped")))
             except Exception as exc:  # noqa: BLE001
-                check("4b: POLISH passes clean_bar in loop with 0 fixers", False, str(exc))
-        else:
-            check("4b: POLISH passes clean_bar in loop with 0 fixers", False, "no sealed_4")
+                check("4b: %s with polish passes clean_bar in loop with 0 fixers" % verdict, False, str(exc))
 
         # ------------------------------------------------------------------
         # 5. Mixed verdict: loop starts a fix step ONLY for real REFUSE bars

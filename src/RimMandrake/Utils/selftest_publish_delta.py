@@ -352,7 +352,8 @@ def t_a_background_row_leaves_the_door():
     """A row with `background` is not selected by its reads or inputs globs; an edit of the test or of its row, and a
     refresh red on a touched path, still select it. The refresh runs it like any other row."""
     from selftest_door_reads import repo, write, commit
-    import door_reads_refresh as RR
+    import selftest_publish_small_lane as SL
+    import shared_lists
 
     with tempfile.TemporaryDirectory() as tmp, patch.object(P, "RM_ROOT", tmp):
         tree = repo(tmp)
@@ -380,13 +381,24 @@ def t_a_background_row_leaves_the_door():
             assert picked == {"fg.py", "bg.py"}, picked
             picked = {c["test"] for c in P.selected_pipeline(tree, ["fg.py"], cfg, (base, None))}
             assert "bg.py" not in picked, picked
-        import shared_lists
         shared_lists.write_pipeline_tests(tree, cfg)
         row = f"{P.PIPELINE_TESTS}/tests/{shared_lists.row_name('bg.py')}"
         assert Path(tree, row).is_file()
         selected = P.pipeline_delta(store, P.pipeline_selection(tree, None, P.pipeline_cfg(tree)), [row], set(), {}, tree)
         assert [c["test"] for c, _ in selected] == ["bg.py"]
-        assert [c["test"] for c in RR.tests_of(cfg)] == ["bg.py", "fg.py"]
+    with tempfile.TemporaryDirectory() as tmp:
+        _bare, seed, work = SL.refresh_origin(tmp)
+        failure = "FAIL planted background red"
+        fixtures.script(seed, "bg.py", f"raise SystemExit({failure!r})\n")
+        shared_lists.write_pipeline_tests(seed, {"pipeline_files": ["*.py"], "tests": [
+            {"test": "bg.py", "background": why},
+        ]})
+        fixtures.g("add", "--", "bg.py", P.PIPELINE_TESTS, cwd=seed)
+        fixtures.g("commit", "-qm", "plant a background red on origin", cwd=seed)
+        fixtures.g("push", "-q", "origin", "HEAD:main", cwd=seed)
+        reading, alarms = SL.run_refresh(tmp, work)
+        assert "bg.py" in reading["ran"] and reading["red"] == ["bg.py"], reading
+        assert len(alarms) == 1 and alarms[0][0] == "bg.py" and failure in alarms[0][1], alarms
 
 
 def t_legacy_pipeline_selection_can_be_restored():
