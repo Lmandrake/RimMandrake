@@ -320,6 +320,11 @@
   "src/RimMandrake/rimflow/rerun_relation.py::scope::or-empty": 1,
   "src/RimMandrake/rimflow/rerun_relation.py::Relation._table_at::except-returns-empty": 1,
   "src/RimMandrake/rimflow/rerun_relation.py::Relation.undeclared::or-empty": 1,
+  "src/RimMandrake/rimflow/rerun_relation.py::code_homes.read::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/rerun_relation.py::Relation._mod_py::or-empty": 1,
+  "src/RimMandrake/rimflow/rerun_relation.py::Relation._cs_own::or-empty": 1,
+  "src/RimMandrake/rimflow/rerun_relation.py::_disk_slot::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/rerun_relation.py::_disk_get::except-returns-empty": 1,
   "src/RimMandrake/rimflow/control.py::to_run_text::or-empty": 1,
   "src/RimMandrake/rimflow/maturation_dispatch.py::rerun_landed::except-returns-empty": 1,
   "src/RimMandrake/Utils/maturation_nonmod.py::utc::except-returns-empty": 1,
@@ -1333,6 +1338,21 @@
   ],
   "src/RimMandrake/rimflow/rerun_relation.py::Relation._table_at::except-returns-empty": [
    "NOT A COLLAPSE: returns None, which touches() reads as unreadable (the check runs)"
+  ],
+  "src/RimMandrake/rimflow/rerun_relation.py::code_homes.read::except-returns-empty": [
+   "NOT A COLLAPSE: None is a file that cannot be read, which reads as no code_home.json: the mod's folder is then src/RimMandrake/<Mod> (the Stage 3 check refuses an unusable file by name)"
+  ],
+  "src/RimMandrake/rimflow/rerun_relation.py::Relation._mod_py::or-empty": [
+   "NOT A COLLAPSE: git names no file under the mod only when the commit has none; no Python file is then reached"
+  ],
+  "src/RimMandrake/rimflow/rerun_relation.py::Relation._cs_own::or-empty": [
+   "NOT A COLLAPSE: git names no file under the mod only when the commit has none; no C# file is then its own"
+  ],
+  "src/RimMandrake/rimflow/rerun_relation.py::_disk_slot::except-returns-empty": [
+   "NOT A COLLAPSE: None is no kept answer: the relation is computed, as before the answer was kept"
+  ],
+  "src/RimMandrake/rimflow/rerun_relation.py::_disk_get::except-returns-empty": [
+   "NOT A COLLAPSE: None is no kept answer (a file that is absent, unreadable or older): the relation is computed"
   ],
   "src/RimMandrake/rimflow/rerun_relation.py::Relation.undeclared::or-empty": [
    "NOT A COLLAPSE: a change git cannot list makes every check of that commit unreadable in touches(); the undeclared list is advice for declaring"
