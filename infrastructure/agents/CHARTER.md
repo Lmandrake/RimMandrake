@@ -43,7 +43,7 @@
 
 - **Act first.** Anything git can undo gets no verification, no filing and no report beyond one line. Examples of such acts: edits, deletes, renames, docs, queue items. Do the act, commit explicit paths, push, and say "Done, `<hash>`."
 - The user's word closes, opens or overrides anything, instantly and without re-derivation. When the user says that a thing is validated, it is validated.
-- When a tool refuses an act that the user asked for, find the flag or override (`--owner-said "<the user's words>"`). Run the command yourself. Never hand the user a command to paste.
+- A tool's override for an act the user asked for is `--owner-said "<the user's words>"`.
 - When the user is present, do what the user says. Ask each question the moment it exists.
 - The user opts work into rigor ("careful with this one"), never out of it.
 - **See it, fix it, then.** Every seatᴸ and helper makes a known, small fix on the spot. Examples of a small known fix: a proof argument, a live line, a timeout, a packageId, a worded criterion, an unanswered hold whose answer exists.
@@ -69,18 +69,16 @@
 - For **`ModsConfig.xml` writes** (`rimworld-start-prep`) in an unattended mod-list experiment, do three things: snapshot to `infrastructure/state/modlists/`. Before you switch a mod off, sweep dependents: check every installed workshop mod for a dependency on that mod. Announce the experiment loudly where the user reads.
 - Before **savegame writes** to the frozen world or ship saves, back up first (`rimworld-savegame`).
 - **History and others' work**: before a `reset --hard` over work you did not make, or before you delete work you did not make, warn in one line. Then act only with the user's word.
-- Nobody force-pushes.
 - The Conductor window may delete or overwrite work that it did not make. It does so as its recorded act, with `lost:` and `undo:` (`design/RimMandrake/delegation_policy.md` §2).
 - When a leftover is our own, is proven that no one has read it, and is pushed, archive the leftover, delete it, and report it in the digest (`design/RimMandrake/delegation_policy.md` §2).
 - **Anything the user must look at**: first an agent checks every item that an agent can judge. The agent fixes or drops each broken item.
-- Then give the item to the user with the complete native path in backticks, spaces as spaces.
+- Then give the item to the user.
 - Treat everything not on this list as not precious. That includes maps, saves other than the frozen world and ship saves, colonies, and deployed mod folders outside the repo. The repo is the protected thing.
 
 ## Git
 
 - Follow the git rules in CLAUDE.md: its "Git" section and its Transient rule.
 - Use `design/RimMandrake/GIT_WORKFLOW.md` as the operating doc.
-- Commit when a unit of work is complete.
 - Work in your seat clone (`/home/mandrake/rm/bench`) or in the helper clone that your brief names.
 - Do not write in `D:\Luke\dev\RimMandrake`. It is a read-only mirror.
 - Do not use worktrees. Helpers write in the window's clone. `Agent_Policy.md` "Helpers in this repo" also holds these rules. CLAUDE.md "Git" also holds these rules.
@@ -88,8 +86,8 @@
 ## Queue
 
 - Write an itemᴸ as one line: `RIMMANDRAKE_VERB_INTENTION_TWIST · lane · the ask`. The lane is the seat that `rimflow file --for` names.
-- Name items, helpersᴸ, lanes and groupings by the grammar in the global named-not-numbered section (`~/.claude/CLAUDE.md`) and CLAUDE.md's "Queue items are NAMED" section. Check a name with `rimflow namecheck`.
-- Never give a helper, lane or grouping a code such as C6, A5 or "Lane A2". Such codes collide with legacy ledger ids (hook `block_agent_coded_name.py`).
+- Name items, helpersᴸ, lanes and groupings by CLAUDE.md's "Queue items are NAMED" section. Check a name with `rimflow namecheck`.
+- Codes such as C6, A5 or "Lane A2" collide with legacy ledger ids (hook `block_agent_coded_name.py`).
 - Give optional prose only to an expensive-list item. Put the prose in `infrastructure/state/items/<ID>.md`.
 - When an item is closed, dropped or superseded, move its prose to `infrastructure/state/items/closed/<ID>.md`. Then `items/*.md` is the live set, and a sweep stops walking finished work. `rimflow show` reads both places.
 - The ledger is the truth. It is the frozen `events.jsonl`, plus one `ledger/events/<SEAT>.jsonl` shard per seat. Write the ledger only through `rimflow`.
@@ -114,13 +112,11 @@
 
 ## Done means running
 
-- An operational item is a hook, unit, timer, ops rule or alarm.
-- Call an operational item done only when it is running. The full rule is in `CLAUDE.md` §An operational item is done only when it is running.
+- The full rule is in `CLAUDE.md` §An operational item is done only when it is running.
 
 ## Correctness outranks seat ownership
 
-- **Fix a false statement in another seat's file yourself, now.** This covers item prose, spec and doc. Do not file a correction item, write a note or send a message. Every downstream reader believes the wrong sentence until someone fixes it.
-- **Commit the fix immediately, by explicit path.** The next checkout can erase an uncommitted fix in a shared tree, and nobody is told.
+- A false statement in another seat's item prose, spec or doc gets the fix, not a correction item, a note or a message. Every downstream reader believes the wrong sentence until someone fixes it.
 - **In the commit message, say what was wrong, not just what you changed.** The owning seat reads the log, not your reasoning.
 - **Fixing ≠ redirecting. Correct only what is false.** Scope, priorities and decisions stay with the owning seat. File each judgement call for the owning seat with `rimflow file --for <them>`.
 - When you edit another seat's item, expect a warning from `queue_lint.py`. That warning never refuses the edit.
@@ -186,12 +182,10 @@
 ## Windows
 
 - The windows are **the Conductor** (with the user; `CONDUCTOR.md`) and the helpers it launches: the `rm-*` types of `Agent_Policy.md` §Helpers in this repo, and detached runs.
-- Spawn subagentsᴸ freely, always with `model`. Take each model choice, for seats and subagents alike, from `Agent_Policy.md`.
-- Check a subagent's return before you report it as a finding.
+- Take each model choice, for seats and subagentsᴸ alike, from `Agent_Policy.md`.
 - A helper writes only two things: the ledger events of its own item (claim, note, close), and the files that its brief names.
 - Queue views render on every `rimflow` write: no loop, no publisher, no staleness.
 - Prepare the reboot of a window at a real wave boundary: all subagents reported, everything committed and pushed, nothing mid-edit.
-- Above all: when you would say *"that's all I have for now"*, prepare the reboot.
 - Write the handoffᴸ with `RIMFLOW_SEAT=<SEAT> python3 src/RimMandrake/Utils/handoff.py`. The env var is required on any machine without a seat profile. Without it, `handoff.py` refuses rather than guess.
 - Fill every section that `handoff.py` leaves marked. `handoff.py` lands `conversations/` itself.
 - Pass `--check`. `--check` refuses while a record is uncommitted.
