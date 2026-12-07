@@ -4351,3 +4351,11 @@ Outcome: CLEAN
 - what: Read `selftest_router_sim.py` whole against `design/specs/2026-12-01-router-simulator/boundary.md`, `router_sim.py`, and `router_sim_cases.json`. `boundary_check.py` covered 8 of 8 promises, and `selftest_router_sim.py` passed (`Ran 8 tests`, `OK`). Added one polish line in `design/specs/2026-12-01-router-simulator/polish.md` noting that `check.subTest(...)` drops failure labels under `FunctionTestCase`. Marked `selftest_router_sim.py` clean at `bd33c3f4cac`. `gemini_scan_census.py` reads `RESULT: 0 left of 2259 matched`.
 - landed: main (with this log entry, polish line, and clean record)
 - machine: nothing
+
+
+## PREFLIGHT   Mon Dec  7 14:13:35 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, in sync at `f317904da4d`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on sample `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 17 left of 2267 matched`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique, 0 missing from 39 digest files), and Kind 5 def audit (0 XML files changed under `src/` since `7e410d19be0`; all 136 mods under `src/` current). Proceeding to Kind 3 unread pipeline files.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
