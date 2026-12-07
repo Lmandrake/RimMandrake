@@ -170,7 +170,8 @@ A check holds a place inside a budget by its record: real catches per second of 
   its own runner clone, and the guard needs one of its own synced to the pointer. A source that cannot be read, a
   missing or unparsable pointer or reading copies nothing; an absent `state.json` or `record.jsonl` is skipped. A good
   copy writes `<RM_ROOT>/tip-check/pulled.json`. The sync of the runner clone runs after the copy, whether or not the copy
-  worked. So a dead source or a dead unit lets the copy age, and the door of that machine gives back its full checks.
+  worked. So a dead source or a dead unit lets the copy age, and the door of that machine keeps its budget and reports
+  that the pointer does not guard (`door_keeps_its_budget_when_the_pointer_is_stale`).
 - **nightly_fits_one_hour.** While the one setting is on (the nightly does not wait for the pointer), the nightly runs
   the checks that the fit keeps inside its hour, door checks and mod tests in one order. The hour counts from the
   runner's start (`run_selftests._T0`) and keeps `NIGHTLY_TAIL_S` for what runs after the checks. The door checks fit on

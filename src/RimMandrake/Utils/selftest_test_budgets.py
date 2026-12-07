@@ -1014,7 +1014,7 @@ def t_runner_publish_keeps_verified_code():
     ok(not done, "publish.rebase waits while rm-seat-sync.lock is held")
     released_at.append(time.monotonic())
     os.close(lk_fd)
-    t.join(timeout=30)
+    t.join(timeout=30)  # budget: danger=deadlocked publish.rebase thread hangs selftest; evidence=local git fixture finishes in <1s; longest=1s (2026-12-07)
     ok(bool(done) and done[0] >= released_at[0],
        "publish.rebase finishes only after rm-seat-sync.lock is released: %s vs %s" % (done, released_at))
     ok(read(os.path.join(runner, tool_rel)) == base_lines, "tool.py still holds pointer bytes after serialized rebase")
@@ -1245,7 +1245,8 @@ def t_weekly_service_reports_failure():
 
 def t_weekly_reds_route_to_build_cop():
     result = subprocess.run([sys.executable, os.path.join(HERE, "selftest_weekly_reds.py")],
-                            capture_output=True, text=True, timeout=60, stdin=subprocess.DEVNULL)
+                            capture_output=True, text=True, timeout=60,  # budget: danger=selftest_weekly_reds subprocess hang; evidence=measured 0.3s on 2026-12-07; longest=1s
+                            stdin=subprocess.DEVNULL)
     ok(result.returncode == 0, "selftest_weekly_reds failed:\n%s\n%s" % (result.stdout[-800:], result.stderr[-400:]))
 
 

@@ -11,7 +11,8 @@ pointer: this program copies the pointer, the reading, the red record and the ca
 runner clone, and the guard (verified_pointer.guarding) needs a runner of this machine synced to the pointer.
 
 A source that cannot be read, or a pointer or reading that does not parse, copies nothing: the local copy then ages, and
-after POINTER_FRESH_S the door of this machine gives back its full checks by itself.
+after POINTER_FRESH_S the door of this machine keeps its budget and reports that the pointer does not guard
+(door_keeps_its_budget_when_the_pointer_is_stale).
 
     pointer_pull.py pull --from <ssh host> [--remote-root DIR]       copy the files into this machine's RM root
     pointer_pull.py run --from <ssh host> --runner <clone> [...]     pull, then verified_pointer.py sync <clone>
