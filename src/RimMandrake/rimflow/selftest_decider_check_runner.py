@@ -429,6 +429,25 @@ def t_missing_contract_triggers_first_read_not_recursion():
         res_first_read.to_dict(),
     )
 
+    # First-read contract with top-level fields present but an unresolved outcome must also never recurse
+    res_first_read_outcome = DCR.classify_pre_work({
+        "contract_version": "0.2.0",
+        "contract_revision": "fr-2",
+        "source_revision": "src-1",
+        "authorized_effects": ["clone_write"],
+        "is_first_read": True,
+        "acceptance_owner": "owner",
+        "outcomes": [{"id": "o1", "declared_level": 1}],
+    })
+    check(
+        res_first_read_outcome.status == DCR.STATUS_UNRESOLVED_INTENT
+        and res_first_read_outcome.action == DCR.ACTION_ROUTE_TO_ACCEPTANCE_OWNER
+        and res_first_read_outcome.action != DCR.ACTION_OFFER_FIRST_READ
+        and res_first_read_outcome.acceptance_owner == "owner",
+        "missing-contract-triggers-first-read-not-recursion: unresolved outcome in first read does not recurse",
+        res_first_read_outcome.to_dict(),
+    )
+
 
 def t_level_1_pre_work_green_checks_full_outcome():
     if not _need_module("level-1-pre-work-green-checks-full-outcome"):

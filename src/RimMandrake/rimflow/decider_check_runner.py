@@ -1067,6 +1067,15 @@ def classify_pre_work(contract, pre_runs=None, runner=None):
 
     if any(r.status == STATUS_NEEDS_FIRST_READ for r in results):
         reasons = [r.reason for r in results if r.status == STATUS_NEEDS_FIRST_READ]
+        if is_first_read:
+            return ContractClassification(
+                status=STATUS_UNRESOLVED_INTENT,
+                action=ACTION_ROUTE_TO_ACCEPTANCE_OWNER,
+                verification_level=None,
+                reason="first read left unresolved outcome fields (%s); routing to acceptance owner without recursive first read"
+                % "; ".join(reasons),
+                **base,
+            )
         return ContractClassification(
             status=STATUS_NEEDS_FIRST_READ,
             action=ACTION_OFFER_FIRST_READ,
