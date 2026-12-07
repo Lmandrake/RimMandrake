@@ -4,8 +4,9 @@ budget of TIP_BUDGET_S; a green pass moves the pointer; a new red holds it, rais
 and offers the revert.
 
 Page: design/specs/2026-12-04-test-time-budgets/boundary.md (tip_check_moves_the_pointer_on_green,
-tip_check_red_holds_the_pointer, tip_check_starts_the_pointer). Item
-RIMMANDRAKE_BUILD_TEST_TIME_BUDGETS_DOOR_120_SECONDS_NIGHTLY_ONE_HOUR. Unit: rm-tip-check.{service,timer}.
+tip_check_red_holds_the_pointer, tip_check_starts_the_pointer, tip_check_fits_its_budget). Items
+RIMMANDRAKE_BUILD_TEST_TIME_BUDGETS_DOOR_120_SECONDS_NIGHTLY_ONE_HOUR and
+RIMMANDRAKE_FIT_PUBLISH_DOOR_TO_BUDGET_WHEN_POINTER_STALE. Unit: rm-tip-check.{service,timer}.
 
     tip_check.py run [--top DIR]     one run (the timer runs it from the runner clone)
     tip_check.py show                the last reading
