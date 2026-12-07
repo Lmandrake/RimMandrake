@@ -3352,3 +3352,11 @@ Outcome: CLEAN
 - what: Read all three unread files against their boundary pages and selftests. Found one Reason-1 Problem in `list_dispatch.py` (`_decide`, `execute`, `alarm_facts`). `execute` never cleared `close_refused`, and `_decide` never checked ring identity or `guard_owed`. On a repeat ring after an hour (e.g. `OPS_INGAME_VISIT_DRIVE_DPOF` or any settled condition alarm), `list_dispatch.tick` stopped instead of closing plain. After `rimflow guard` on a refused ring, it also waited instead of closing plain. Added 4 failing tests in `selftest_true_reading_ring.py` (FAIL 4 before fix) and fixed `list_dispatch.py` in `e1c74bfd6e66`. Closed two Reason-2 test gaps: `KEPT` not clearing `alarm_facts` (`selftest_true_reading_ring.py`) and `alarm_clear_wait` in `lane_verdict` (`selftest_list_pipeline.py`). Confirmed both planted faults fail and all tests pass (`selftest_true_reading_ring`, `selftest_list_pipeline` 14/14, `selftest_list_dispatch` 0 fail). Added one polish line on `design/specs/2026-11-23-list-stage-view/polish.md`. Flagged `list_dispatch.py` and marked the five other files clean; `gemini_scan_census.py` reads `RESULT: 0 left of 2197 matched`.
 - landed: main e1c74bfd6e66 (fix, tests, polish) + this log, clean records, and flag
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE tick-game-only-exit and visit-wait-cited-items (4 unread files)   Sun Dec  6 16:56:36 PST 2026
+- files: src/RimMandrake/rimflow/selftest_tick_game_only_exit.py, design/specs/2026-11-20-tick-game-only-exit/boundary.md, design/specs/2026-11-21-visit-wait-cited-items/boundary.md, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_tick_game_only_exit.py.json
+- result: CLEAN
+- what: Read all four files whole against `maturation_autonomy.py` (`game_items_run`, `_road_back`) and `maturation_dispatch.py` (`game_items_text`, `launch_stage`, `execute`). Verified `boundary_check.py` covers 16 of 16 and 11 of 11 promises. Confirmed `selftest_tick_game_only_exit.py` passes (17 tests) and `selftest_visit_wait_cited_items.py` passes. Marked all four files clean; `gemini_scan_census.py` reads `RESULT: 0 left of 2197 matched`.
+- landed: main (with this log entry and clean records)
+- machine: nothing
