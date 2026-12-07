@@ -4006,3 +4006,11 @@ Outcome: CLEAN
 - what: Reason 3 (wrong page section) in `design/specs/2026-12-06-pipeline-integration/boundary.md`. Three promises tested in `selftest_handoff_record_writers.py` sat under `## PROMISES`, so `boundary_check.py` failed 27/30 and `code_review_status.py check src/RimMandrake/rimflow/handoff_record.py` read DIRTY on main. Moved those three promises into `## WRITER SWITCHES` in `915dc3c186c4`. Verified `boundary_check.py` exits 0 (27/27 and whole-tree), `handoff_record.py` reads CLEAN, and all handoff, live-kinds, builder, and close-check selftests pass. Flagged `boundary.md` and marked the other four files clean at `915dc3c186c`. `gemini_scan_census.py` reads `RESULT: 2 left of 2245 matched`.
 - landed: main 915dc3c186c4 (boundary fix) + this log, clean records, and flag
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE publish-door-delta boundary and selftest_publish_delta.py (2 files)   Mon Dec  7 07:14:56 PST 2026
+- files: src/RimMandrake/Utils/selftest_publish_delta.py, design/specs/2026-12-01-publish-door-delta/boundary.md
+- result: CLEAN
+- what: Read both updated files whole with `door_reads_refresh.py`, `tip_check.py`, and `selftest_publish_small_lane.py`. Confirmed the updated `wait.lock` and `give_way` handoff matches `tip_waiting`, `give_way`, and `wait_for_verifier`. `boundary_check.py` covers 25 of 25 promises. `selftest_publish_delta.py --mutants` passed all 28 tests and caught all 14 planted faults. Marked both files clean at `613986e38d4`. `gemini_scan_census.py` reads `RESULT: 0 left of 2245 matched`.
+- landed: main (with this log entry and clean records)
+- machine: nothing
