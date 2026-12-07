@@ -15,6 +15,7 @@
 - The user and the Conductor window do the divergent part of design together, in the window (`src/RimMandrake/rimflow/roles/conductor_cards/design_talk.md`).
 - When a concept becomes commissioned work, the Designerᴸ does the formal pass (`src/RimMandrake/rimflow/roles/designer.md`).
 - Send other design work to an **Opus** helper or a **Fable** helper. The Conductor keeps the conclusion.
+- Never use Fable for fan-out helpers: run parallel design helpers on Opus (`model: opus`).
 - Send design work that starts from a blank page to Fable.
 - Send the design of a whole mod from a blank page to one detached Fable run (`detached_helper.py --model fable`). That run owns the whole design. Never send this work to an `rm-*` helper.
 - Classify each itemᴸ by "The one question" and "Sonnet vs Opus". Pick the subagent type from the type table in "Helpers in this repo".
@@ -46,7 +47,7 @@
 
 | | Alias | For |
 |---|---|---|
-| **Fable 5.2** | `fable` | **The Conductor's window.** One agent finishing a whole mod against its checklist. Design from a blank page. A helper only for design work or for an extremely difficult problem. Every run has a hard dollar budget, enforced from outside by `spend_watchdog.py`. Never use `--max-budget-usd`. Tell no agent its spend. **Exception, the Test Pilot (`rm-testpilot`): Fable 5.2,** although a sitting waits on a live game. |
+| **Fable 5.2** | `fable` | **The Conductor's window.** One agent finishing a whole mod against its checklist. Design from a blank page. A helper only for design work or for an extremely difficult problem. Never a fan-out helper, a rerun, a fleet worker or a game-waiter. Every run has a hard dollar budget, enforced from outside by `spend_watchdog.py`. Never use `--max-budget-usd`. Tell no agent its spend. **Exception, the Test Pilot (`rm-testpilot`): Fable 5.2,** although a sitting waits on a live game. |
 | **Opus 5.5** (+fast mode) | `opus` | **Design** that is not a blank page, always as a backgrounded subagent from the Conductor: design judgment, decision drafting, synthesis across contradictory evidence, rosters, specs, skill curation. **Complex code generation**: Harmony/C#, new systems, multi-file forensics, bridge writes, the frozen world. |
 | **Sonnet 5.5** | `sonnet` | **Well-defined coding with a checkable outcome**: patches, defs, deploys, quicktests, fixes that a selftest or validator proves. Log triage, interpretive sweeps, first drafts. **OS-level searches**: greps, globs, censuses, existence checks, inventories. The default for helpers that build. |
 
@@ -59,8 +60,10 @@
 - `launch_permissions.py effort` is red on any launch in the tree with no `--effort`.
 - Give the remote-control server no `--effort`. Its sessions read the machine's settings file (`effortLevel`).
 - **A Fable run raises its own effort** for a hard problem with the skill `effort-high` (or `effort-medium`). The run goes back with `effort-low`. A skill's `effort:` holds to the end of the turn. When to raise: `infrastructure/agents/CONDUCTOR.md` §Effort.
+- **A hard Fable run starts at high:** the ladder's step to Fable 5.2, a Test Pilot sitting (`rm-testpilot`) and a Fable Rescue (`detached_helper.py launch --effort high`).
 - **A worker is stuck** in two cases. Case one: the worker filed a ticket to set its work down (`rimflow file --not-now`), the ticket filer (`filing_gate.py`) refused that filing, and the run ended without resolving the refusal (`refused_why`). Case two: the run ends success with its item open and a `LEFT OPEN:` note that says its test is still red, or that names no cause outside the work (`stuck_why`). A cause outside the work is the user or the Conductor, a held or paused game, lane or account, a wait, another run, or a task that is not a helper's. `left_open_continue.py` reads both cases.
 - The steps for a stuck worker are in `left_open_continue.ladder_step` in `src/RimMandrake/rimflow/left_open_continue.py`.
+- A ladder step to the next model starts FRESH at high, from the worker's PROGRESS: notes, never as a resume of the old session.
 - A ladder step is a continuation (`continued_from`). A ladder step spends no counted run of a mod stage and no slot of `MAX_PER_DAY`. A ladder step writes no failed run on the ticket.
 
 ### Sonnet vs Opus
