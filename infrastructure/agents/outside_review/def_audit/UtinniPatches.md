@@ -1,6 +1,8 @@
 # Def audit: UtinniPatches
 
-Re-audited all 309 XML files under `src/RimUtinni/UtinniPatches/` after `60ab38e4b40` (deleted `Defs/ThingDefs_Races/RUT_FleetFlier.xml`, updated `FaunaNorm_Law3_Damage.xml` and `FaunaNorm_Law5_Tolerance.xml`; 0 lingering `RUT_FleetFlier` XML references) and `a497093f073` (`FlowWorks_SubsurfaceLiquid_Ashkarr.xml` and `ManyWaters_RiverSteam_Ashkarr.xml` updated to `FlowWorks: Earth & Water`; `validate_patch.py` 0 errors). Subsequently reconciled at landing against `0a3d99d3ee2` (`WildAnimals_Greentide.xml` added `RSW_PekoPeko_Indigo`, declared in `RSW_PekoPeko.xml:285`; `validate_patch.py` 0 errors) and `25f7615be5c` (`RIMMANDRAKE_RETARGET_LIVING_PRODUCE_PATCH_ROT_FOLDED`: deleted `Patches/RotDecayHarvest_LivingProduce.xml` and moved `RM_LivingProduceExtension` to `TheRot`'s `RM_RotSporeKit_Flora.xml`), leaving 308 XML files and 1 finding.
+Re-audited all 308 XML files under `src/RimUtinni/UtinniPatches/` after `25f7615be5c` (deleted dead `Patches/RotDecayHarvest_LivingProduce.xml`; `validate_patch.py` 0 errors across 163 patch files).
+
+No findings across `animal-density`, `mayrequire-top-level`, `xpath-matches-nothing`, and `undeclared-defname`.
 
 other:
 - findmod-uses-packageid src/RimUtinni/UtinniPatches/Patches/ClimbingGear_JawaFactions.xml:19 `PatchOperationFindMod/mods/li="mandrake.rm.flowworks"` : `PatchOperationFindMod` checks `About.xml` `<name>` (`FlowWorks: Earth & Water`), never `<packageId>`, so the guard always fails silently and none of the five factions (`RUT_Jawa_WildsteamClan`, `RUT_Jawa_Junkers`, `RUT_Jawa_IndigenousTribes`, `Pirate`, `TribeCivil`) receive the 0.35 `RimMandrake.FlowWorks.RM_ClimbingGearChance` extension.
