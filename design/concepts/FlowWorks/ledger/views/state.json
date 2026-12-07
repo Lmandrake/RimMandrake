@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "421c7d4810987058f7a54e4d892046df82e4b2992efec5af86cf8359c3d47d48",
+  "body_sha256": "e92353c3cdb799d94aa040129a7d0196dad15989f0a7417cbf28e4b5349ee291",
   "reducer": 1,
   "shards": {
    "BACKFILL": 905362,
@@ -53,7 +53,7 @@
    "HOLDER.run-1795915597": 1023,
    "HOLDER.run-1795916658": 11214,
    "HOLDER.run-1795954221": 3372,
-   "HOLDER.run-1796630038": 9619,
+   "HOLDER.run-1796630038": 11260,
    "JUDGE.judge-1794833810": 53964,
    "JUDGE.judge-1794849236": 35843,
    "JUDGE.judge-1795134433": 11686,
@@ -1457,10 +1457,10 @@
   },
   "checkpoint": {
    "by": "HOLDER.run-1796630038",
-   "done": "visit 1 cont. 3: walk save staged clean (stager fixes ca482090ac 4721f2d984); pass re-run on the new load order and each declared tier; build_match 62 count; WATER_ONE_SURFACE repair 7826baf9fd+ce80672d76; 16 runs classed 643e28b435; exit_met false",
-   "next": "class the five MissingMethodException runs MOD FAILURE with mod_fix 895dafde23 rows; class the six Steve1 runs; carry the two hunts",
-   "ruled_out": "walk misses: camera, open menu, hidden HUD, god mode, async click (cause: faction dialogs); gate FAIL: canal film",
-   "ts": "2026-12-07T15:46:32Z"
+   "done": "visit 1 cont. 4: 11 held runs classed (cf68355749); 5 MOD lines re-run PASS with mod_fix 895dafde23; both fixture scenes colony stages, ledger PASS (e852aa21bc); hole prison word fixed to ENVIRONMENT FAULT; exit block rewritten",
+   "next": "Steward: fresh-read 895dafde23; user and Conductor class the 2 sc_moat_walkers UNRESOLVED runs; 5 look bars wait on the live-proofs rebuild item",
+   "ruled_out": "fixture scenes ZERO was no scene fault: their saves had no made stage file, so receipts had no map kind",
+   "ts": "2026-12-07T16:43:34Z"
   },
   "decisions": {
    "finding:CANAL_FRONT_FIX_WRONG_END_WETS_FIRST": {
@@ -1912,7 +1912,7 @@
     "ts": "2026-11-16T07:16:23Z"
    }
   },
-  "events": 2184,
+  "events": 2188,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -8158,7 +8158,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-07T15:46:32Z",
+   "last": "2026-12-07T16:43:34Z",
    "lease": "run-1796630038",
    "released": false,
    "token": 73
