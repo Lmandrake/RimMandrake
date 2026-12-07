@@ -51,7 +51,8 @@ class Fake:
 
     def call(self, tool, **kw):
         if tool in ('jawa/destroy_batch', 'jawa/set_roof_batch', 'jawa/weather_set', 'jawa/clear_ui',
-                    'jawa/spawn_batch', 'jawa/set_work_priority'):
+                    'jawa/spawn_batch', 'jawa/set_work_priority', 'jawa/set_pawn_skill',
+                    'jawa/list_pawns', 'jawa/pawn_need'):
             return {'success': True}
         if tool == 'jawa/set_terrain_batch':
             for op in kw['ops'].split(';'):

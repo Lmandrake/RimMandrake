@@ -3856,11 +3856,15 @@ def _dig_controls(S):
     pawn_id = S.pawn('Colonist', (ox + 2, oz + 6), 'player')
     S.call('jawa/spawn_batch', ops='RM_Shovel:%d,%d,1' % (ox + 2, oz + 7), stuff='Steel')
     S.call('jawa/set_work_priority', pawnId=pawn_id, workType='Mining', priority=1)
+    # a random Colonist may have Mining 0 (MiningSpeed 0.1: about 75,000 ticks a cut, past the bound): visit 1 2026-12-07
+    # read depth 0 after 20,000 ticks (trap a-fill-stall-is-a-mining-zero-worker-not-a-stuck-job). Mining 8 = MiningSpeed 1.0,
+    # the speed the bound and the shipped ~7,529-tick cut assume.
+    S.call('jawa/set_pawn_skill', pawn=pawn_id, skill='Mining', level=8)
     timed_d, timed_txt = read_ctrl('order;DigStep;1;%d,%d,1,1' % dig_cell)
     require(timed_d.get('designated') == '1', 'timed dig square did not designate: %s' % timed_txt)
     elapsed, final_d = 0, None
     while elapsed < DC_DIG_MAX_TICKS:
-        S.ticks(DC_DIG_STEP_TICKS)
+        S.ticks_fed(DC_DIG_STEP_TICKS)
         elapsed += DC_DIG_STEP_TICKS
         rows = S.cells([dig_cell]) or []
         final_d = rows[0].get('dEff') if rows else None
@@ -4265,6 +4269,14 @@ def _swale_soaks(S):
     S.call('jawa/set_terrain_batch', ops='RM_Swale:%d,%d,2,2' % (ox + 2, oz + 2))
     S.call('jawa/set_roof_batch', ops='None:%d,%d,14,10' % (ox - 2, oz - 2))
     S.call('jawa/weather_set', weather='Rain', lockWeather=True)
+    # watered alike: 60 ticks of rain left no sheet water on the swale, so nothing fed it (visit 1 2026-12-07: stepped=0;
+    # RM_Swale.IsFed reads wet excavation, water terrain or sheet water): the same spill on each swale square and on its
+    # plain-soil twin six squares east
+    for dx in (2, 3):
+        for dz in (2, 3):
+            for c in ((ox + dx, oz + dz), (ox + 6 + dx, oz + dz)):
+                spill = S.sc(SHEET, 'ProofSheetSpill', '%d,%d;2000;Flood' % c)   # Pump spills only with overflow on
+                require((_num(spill, 'accepted') or 0) > 0, 'water not spilled at %s: %s' % (c, spill))
     S.ticks(60)
     S.call('rimworld/screenshot_cell_rect', x=ox, z=oz, width=12, height=6, fileName='swale_soaks')
 

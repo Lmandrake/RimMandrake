@@ -134,10 +134,11 @@ def main(argv=None):
     # HELD for the run: the canal film (bar canal_film_crops_drink) wets the banks from a canal by design, so with it on the
     # five squares' sum is no conservation law: visit 1 2026-12-07 on ArchBig read 5.737 of 6.0 m with the film on and 6.0
     # exactly with it off, every row PASS (SITE-held, never the sluice's claim). The prior value comes back in finally.
-    film = call("jawa/mod_settings_field", typeName=SHEET_SET, field="canalFilmEnabled", action="get").get("value")
-    call("jawa/mod_settings_field", typeName=SHEET_SET, field="canalFilmEnabled", action="set", value="False")
-    res["held"] = ["canal film (canalFilmEnabled off; prior %s)" % film]
+    film = None
     try:
+        film = call("jawa/mod_settings_field", typeName=SHEET_SET, field="canalFilmEnabled", action="get").get("value")
+        call("jawa/mod_settings_field", typeName=SHEET_SET, field="canalFilmEnabled", action="set", value="False")
+        res["held"] = ["canal film (canalFilmEnabled off; prior %s)" % film]
         sc("RimMandrake.FlowWorks.RM_NorthstarProofs", "ProofResetRect", "%d;%d;%d;%d" % rect)
         V.open_sky_site(B, rect)
         call("jawa/destroy_batch", rects="%d,%d,%d,%d" % rect, categories="All")
