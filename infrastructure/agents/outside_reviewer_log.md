@@ -4884,3 +4884,10 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `2ef8739b7` -> `6d303129e`). `./sync` (RC=0), Kind 1 open `READ_FIX` list (RC=0, 1 open: `RIMMANDRAKE_READ_FIX_B11E42E216_WITH_FRESH_EYES`, already in log and `fresh_reader.py holds b11e42e21637` exited 0 with all 5 files CLEAN at `3fb6ef2e210`), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on `RIMMANDRAKE_READ_FIX_B11E42E216_WITH_FRESH_EYES` (RC=0), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 2 left of 2313 matched`: `src/RimMandrake/rimflow/selftest_route_down.py` and `design/specs/2026-12-01-work-router-gemini/boundary.md`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across digest files). Proceeding to Kind 3 unread pipeline files.
 - landed: main (with this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+## SCAN_UNREAD_PIPELINE selftest_route_down and work-router-gemini boundary.md (2 files)   Mon Dec  7 23:08:20 PST 2026
+- files: src/RimMandrake/rimflow/selftest_route_down.py, design/specs/2026-12-01-work-router-gemini/boundary.md
+- result: CLEAN
+- what: Read both files whole against their pages, code, and tests. `selftest_route_down.py` passed 9 of 9 unit tests (`selftest_accept_route_down.py` passed 6 of 6 acceptance scenarios) with clean temp-dir isolation and no live writes; logged one minor doc nit on `design/specs/2026-12-07-one-decider/polish.md` (`a_failed_scratch_clone_never_marks_a_route` at L68-L71 sits under `## Offline simulation: yes` instead of `## PROMISES`). `design/specs/2026-12-01-work-router-gemini/boundary.md` matches `gemini_lane.py`, `codex_lane.py` (`retire_closed_unpicked`), and `selftest_gemini_lane.py` (`boundary_check.py`: 30 of 30 covered; all 33 tests pass). Marked both clean at `6a31d387db7`.
+- landed: main (2 clean records, polish note, and this log entry)
+- machine: nothing
