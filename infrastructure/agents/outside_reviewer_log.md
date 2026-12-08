@@ -6101,3 +6101,11 @@ Outcome: CLEAN
 - what: replaced tautological FINISHED absent-master assertion and covered missing render PNG, absent manifest, and mismatched east stem in selftest_flyer_master_record.py
 - sha: de0a72a416b6ab7754ab993b175d85a6bb23fe60
 - machine: MT-515497 (slot-1)
+
+
+## PREFLIGHT   Tue Dec  8 11:59:13 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `40b6c225d` -> `26d4b59f560` -> `5f15a502f5c`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on closed `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 6 left of 2356 matched`: 4 `.py`, 1 `.md`, 1 `.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 unique mods under `src/`, 0 missing across `infrastructure/agents/outside_review/def_audit/` on main).
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
