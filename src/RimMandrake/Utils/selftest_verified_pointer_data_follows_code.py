@@ -51,6 +51,13 @@ def main():
     check(why is None, "no refusal (%r)" % why)
     check(py in want and js in want, "testing_policy.json is held with testing_policy.py (got %s)" % sorted(want))
     check(lj not in want, "list_dispatch.json alone, its code unchanged, stays at HEAD")
+
+    git(repo, "restore", "--source", pointer, "--", py, lj)
+    git(repo, "add", "-A")
+    git(repo, "commit", "-qm", "testing policy data only relative to pointer")
+    want, why = VP._wanted(repo, pointer, git(repo, "rev-parse", "HEAD"))
+    check(why is None, "no refusal for a testing policy data-only change (%r)" % why)
+    check(js not in want, "testing_policy.json alone, its code unchanged, stays at HEAD")
     print("FAIL" if FAILS else "PASS", "selftest_verified_pointer_data_follows_code")
     return 1 if FAILS else 0
 
