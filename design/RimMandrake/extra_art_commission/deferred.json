@@ -1,0 +1,233 @@
+{
+ "_doc": "Looks of commission.csv that are not wired (deferred) and looks of another slot than variant that are made by program recolour like a variant (recolour). Read by src/RimMandrake/Utils/art/xart_drive.py (status DEFERRED; recolour) and src/RimMandrake/Utils/artpipe/xart_wired.py (a deferred look is neither counted nor owed). To bring a deferred look back, delete its row.",
+ "deferred": {
+  "RM_Bozzuga__young": {
+   "why": "commission rule YOUNG by our own guideline (kept (tamed/penned)), no canon young difference; three drawn rounds refused (anatomy, canon, scale across views) and no 4th drawn round (Conductor 2026-11-27); the young stages draw the adult's kept art at their own smaller drawSize (vanilla)",
+   "since": "2026-12-08",
+   "by": "EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN take run, Evidence-for-Ask",
+   "method_concept": "design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md"
+  },
+  "RM_Dhuvvox__variant": {
+   "since": "2026-12-08",
+   "by": "EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN take run, Evidence-for-Ask",
+   "method_concept": "design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md",
+   "why": "colour variant: three drawn rounds refused and no 4th drawn round (Conductor 2026-11-27); the program recolour of the adult's kept views was refused too, for its own colouring (art_eval run xart_20261208_rj1, REGEN: opus band WEAK (model said weak); blocking ['DEPARTURE_MISSING', 'DESC_MISS', 'OWNER_NOTE_IGNORED', 'STYLE_OFF']; polish ['LEGIB_32', 'F_NORTH_FACE']); the herd keeps the base look"
+  },
+  "RM_Eesh__variant": {
+   "since": "2026-12-08",
+   "by": "EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN take run, Evidence-for-Ask",
+   "method_concept": "design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md",
+   "why": "colour variant: three drawn rounds refused and no 4th drawn round (Conductor 2026-11-27); the program recolour of the adult's kept views was refused too, for its own colouring (art_eval run xart_20261208_rk1, ESCALATE: opus band WEAK (model said good); blocking ['STYLE_OFF']; polish ['F_INCONSISTENT', 'MATERIAL_PAINT']); the herd keeps the base look"
+  },
+  "RM_Gennok__young": {
+   "why": "commission rule YOUNG by our own guideline (kept (pack)), no canon young difference; three drawn rounds refused (anatomy, canon, scale across views) and no 4th drawn round (Conductor 2026-11-27); the young stages draw the adult's kept art at their own smaller drawSize (vanilla)",
+   "since": "2026-12-08",
+   "by": "EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN take run, Evidence-for-Ask",
+   "method_concept": "design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md"
+  },
+  "RM_Gristleswarm__variant": {
+   "since": "2026-12-08",
+   "by": "EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN take run, Evidence-for-Ask",
+   "method_concept": "design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md",
+   "why": "colour variant: three drawn rounds refused and no 4th drawn round (Conductor 2026-11-27); the program recolour of the adult's kept views was refused too, for its own colouring (art_eval run xart_20261208_rj2, REGEN: opus band WEAK (model said good); blocking ['DEPARTURE_MISSING']; polish ['LEGIB_32']); the herd keeps the base look"
+  },
+  "RM_Hesuun__variant": {
+   "since": "2026-12-08",
+   "by": "EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN take run, Evidence-for-Ask",
+   "why": "the adult has one picture (Graphic_Single); its facings are owed by CREATURE_FACINGS_REDRAW_ONE_PICTURE_ZOO. Once they are installed, `xart_drive.py recolour RM_Hesuun__variant` makes the variant from them (delete this row first); a one-picture variant now would mismatch the adult's coming facings"
+  },
+  "RM_Ivvol__young": {
+   "why": "commission rule YOUNG by our own guideline (kept (tamed/penned)), no canon young difference; three drawn rounds refused (anatomy, canon, scale across views) and no 4th drawn round (Conductor 2026-11-27); the young stages draw the adult's kept art at their own smaller drawSize (vanilla)",
+   "since": "2026-12-08",
+   "by": "EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN take run, Evidence-for-Ask",
+   "method_concept": "design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md"
+  },
+  "RM_Murrol__young": {
+   "why": "commission rule YOUNG by our own guideline (kept (tamed/penned)), no canon young difference; three drawn rounds refused (anatomy, canon, scale across views) and no 4th drawn round (Conductor 2026-11-27); the young stages draw the adult's kept art at their own smaller drawSize (vanilla)",
+   "since": "2026-12-08",
+   "by": "EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN take run, Evidence-for-Ask",
+   "method_concept": "design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md"
+  },
+  "RM_Olumetha__young": {
+   "why": "commission rule YOUNG by our own guideline (kept (tamed/penned)), no canon young difference; three drawn rounds refused (anatomy, canon, scale across views) and no 4th drawn round (Conductor 2026-11-27); the young stages draw the adult's kept art at their own smaller drawSize (vanilla)",
+   "since": "2026-12-08",
+   "by": "EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN take run, Evidence-for-Ask",
+   "method_concept": "design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md"
+  },
+  "RM_Rakeshank__young": {
+   "why": "commission rule YOUNG by our own guideline (kept (tamed/penned)), no canon young difference; three drawn rounds refused (anatomy, canon, scale across views) and no 4th drawn round (Conductor 2026-11-27); the young stages draw the adult's kept art at their own smaller drawSize (vanilla)",
+   "since": "2026-12-08",
+   "by": "EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN take run, Evidence-for-Ask",
+   "method_concept": "design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md"
+  },
+  "RM_Shulla__variant": {
+   "since": "2026-12-08",
+   "by": "EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN take run, Evidence-for-Ask",
+   "method_concept": "design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md",
+   "why": "colour variant: three drawn rounds refused and no 4th drawn round (Conductor 2026-11-27); the program recolour of the adult's kept views was refused too, for its own colouring (art_eval run xart_20261208_rj1, REGEN: opus band WEAK (model said weak); blocking ['DEPARTURE_MISSING', 'DESC_MISS', 'OWNER_NOTE_IGNORED']; polish ['MATERIAL_PAINT', 'LEGIB_32']); the herd keeps the base look"
+  },
+  "RM_Sipper__variant": {
+   "since": "2026-12-08",
+   "by": "EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN take run, Evidence-for-Ask",
+   "method_concept": "design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md",
+   "why": "colour variant: three drawn rounds refused and no 4th drawn round (Conductor 2026-11-27); the program recolour of the adult's kept views was refused too, for its own colouring (art_eval run xart_20261208_rj0, REGEN: opus band WEAK (model said weak); blocking ['DESC_MISS', 'DEPARTURE_MISSING', 'F_INCONSISTENT']; polish ['DEPARTURE_MISSING']); the herd keeps the base look"
+  },
+  "RM_Sloghog__young": {
+   "why": "commission rule YOUNG by our own guideline (kept (tamed/penned)), no canon young difference; three drawn rounds refused (anatomy, canon, scale across views) and no 4th drawn round (Conductor 2026-11-27); the young stages draw the adult's kept art at their own smaller drawSize (vanilla)",
+   "since": "2026-12-08",
+   "by": "EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN take run, Evidence-for-Ask",
+   "method_concept": "design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md"
+  },
+  "RM_SootGristleswarm__variant": {
+   "since": "2026-12-08",
+   "by": "EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN take run, Evidence-for-Ask",
+   "method_concept": "design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md",
+   "why": "colour variant: three drawn rounds refused and no 4th drawn round (Conductor 2026-11-27); the program recolour of the adult's kept views was refused too, for its own colouring (art_eval run xart_20261208_rj2, REGEN: opus band REALLY_BAD (model said really_bad); blocking ['DEPARTURE_MISSING', 'DESC_MISS', 'STYLE_OFF', 'OWNER_NOTE_IGNORED', 'STYLE_CARTOON']; polish []); the herd keeps the base look"
+  },
+  "RM_Tetchik__variant": {
+   "since": "2026-12-08",
+   "by": "EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN take run, Evidence-for-Ask",
+   "method_concept": "design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md",
+   "why": "colour variant: three drawn rounds refused and no 4th drawn round (Conductor 2026-11-27); the program recolour of the adult's kept views was refused too, for its own colouring (art_eval run xart_20261208_rj0, REGEN: opus band WEAK (model said good); blocking ['DEPARTURE_MISSING']; polish ['LEGIB_32', 'DEPARTURE_MISSING']); the herd keeps the base look"
+  },
+  "RM_Tirbak__young": {
+   "why": "commission rule YOUNG by our own guideline (kept (pack)), no canon young difference; three drawn rounds refused (anatomy, canon, scale across views) and no 4th drawn round (Conductor 2026-11-27); the young stages draw the adult's kept art at their own smaller drawSize (vanilla)",
+   "since": "2026-12-08",
+   "by": "EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN take run, Evidence-for-Ask",
+   "method_concept": "design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md"
+  },
+  "RM_Ullai__variant": {
+   "since": "2026-12-08",
+   "by": "EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN take run, Evidence-for-Ask",
+   "method_concept": "design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md",
+   "why": "colour variant: three drawn rounds refused and no 4th drawn round (Conductor 2026-11-27); the program recolour of the adult's kept views was refused too, for its own colouring (art_eval run xart_20261208_rk0, REGEN: opus band WEAK (model said weak); blocking ['SIBLING_MISMATCH', 'OWNER_NOTE_IGNORED', 'DEPARTURE_MISSING']; polish []); the herd keeps the base look"
+  },
+  "RM_Vellak__young": {
+   "since": "2026-12-08",
+   "by": "EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN take run, Evidence-for-Ask",
+   "method_concept": "design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md",
+   "why": "the young body is installed (judged 2026-12-02) but a pack animal's young also needs its pack overlay, and no drawn overlay passed; three drawn rounds and no 4th (Conductor 2026-11-27); the young stages draw the adult's kept art at their own smaller drawSize (vanilla)"
+  },
+  "RM_Vennick__variant": {
+   "since": "2026-12-08",
+   "by": "EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN take run, Evidence-for-Ask",
+   "method_concept": "design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md",
+   "why": "colour variant: three drawn rounds refused and no 4th drawn round (Conductor 2026-11-27); the program recolour of the adult's kept views was refused too, for its own colouring (art_eval run xart_20261208_rj0, REGEN: opus band WEAK (model said good); blocking ['DESC_MISS']; polish ['STYLE_OFF', 'STYLE_CARTOON']); the herd keeps the base look"
+  },
+  "RM_Zhissa__variant": {
+   "since": "2026-12-08",
+   "by": "EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN take run, Evidence-for-Ask",
+   "method_concept": "design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md",
+   "why": "colour variant: three drawn rounds refused and no 4th drawn round (Conductor 2026-11-27); the program recolour of the adult's kept views was refused too, for its own colouring (art_eval run xart_20261208_rj0, REGEN: opus band WEAK (model said good); blocking ['DESC_MISS']; polish ['DEPARTURE_MISSING']); the herd keeps the base look"
+  },
+  "RSW_CanCell__young": {
+   "why": "commission rule YOUNG by our own guideline (kept (tamed/penned)), no canon young difference; three drawn rounds refused (anatomy, canon, scale across views) and no 4th drawn round (Conductor 2026-11-27); the young stages draw the adult's kept art at their own smaller drawSize (vanilla)",
+   "since": "2026-12-08",
+   "by": "EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN take run, Evidence-for-Ask",
+   "method_concept": "design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md"
+  },
+  "RSW_Clodhopper__young": {
+   "why": "canon young differ by colouring only (no vivid red head), but the program recolour keeps the adult's red head (looked 2026-12-08: the drawn young east's palette reads too close, the morph keeps the red); three drawn rounds refused and no 4th drawn round (Conductor 2026-11-27); the young stages draw the adult's kept art at their own smaller drawSize (vanilla)",
+   "since": "2026-12-08",
+   "by": "EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN take run, Evidence-for-Ask",
+   "method_concept": "design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md"
+  },
+  "RSW_ColoClawFish__young": {
+   "why": "canon infant has another body form (a smooth torpedo): no program method keeps the adult's form; three drawn rounds refused (2026-11-27 to 2026-12-02) and no 4th drawn round (Conductor 2026-11-27); the young stages draw the adult's kept art at their own smaller drawSize (vanilla)",
+   "since": "2026-12-08",
+   "by": "EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN take run, Evidence-for-Ask",
+   "method_concept": "design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md"
+  },
+  "RSW_Corinathoth__young": {
+   "why": "commission rule YOUNG by our own guideline (kept (tamed/penned)), no canon young difference; three drawn rounds refused (anatomy, canon, scale across views) and no 4th drawn round (Conductor 2026-11-27); the young stages draw the adult's kept art at their own smaller drawSize (vanilla)",
+   "since": "2026-12-08",
+   "by": "EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN take run, Evidence-for-Ask",
+   "method_concept": "design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md"
+  },
+  "RSW_Dactillion__young": {
+   "why": "commission rule YOUNG by our own guideline (kept (pack)), no canon young difference; three drawn rounds refused (anatomy, canon, scale across views) and no 4th drawn round (Conductor 2026-11-27); the young stages draw the adult's kept art at their own smaller drawSize (vanilla)",
+   "since": "2026-12-08",
+   "by": "EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN take run, Evidence-for-Ask",
+   "method_concept": "design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md"
+  },
+  "RSW_Dewback__young": {
+   "why": "commission rule YOUNG by our own guideline (kept (pack)), no canon young difference; three drawn rounds refused (anatomy, canon, scale across views) and no 4th drawn round (Conductor 2026-11-27); the young stages draw the adult's kept art at their own smaller drawSize (vanilla)",
+   "since": "2026-12-08",
+   "by": "EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN take run, Evidence-for-Ask",
+   "method_concept": "design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md"
+  },
+  "RSW_FeralGrazer__young": {
+   "why": "commission rule YOUNG by our own guideline (kept (tamed/penned)), no canon young difference; three drawn rounds refused (anatomy, canon, scale across views) and no 4th drawn round (Conductor 2026-11-27); the young stages draw the adult's kept art at their own smaller drawSize (vanilla)",
+   "since": "2026-12-08",
+   "by": "EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN take run, Evidence-for-Ask",
+   "method_concept": "design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md"
+  },
+  "RSW_FeralNerf__young": {
+   "why": "commission rule YOUNG by our own guideline (kept (tamed/penned)), no canon young difference; three drawn rounds refused (anatomy, canon, scale across views) and no 4th drawn round (Conductor 2026-11-27); the young stages draw the adult's kept art at their own smaller drawSize (vanilla)",
+   "since": "2026-12-08",
+   "by": "EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN take run, Evidence-for-Ask",
+   "method_concept": "design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md"
+  },
+  "RSW_Grank__young": {
+   "why": "commission rule YOUNG by our own guideline (kept (tamed/penned)), no canon young difference; three drawn rounds refused (anatomy, canon, scale across views) and no 4th drawn round (Conductor 2026-11-27); the young stages draw the adult's kept art at their own smaller drawSize (vanilla)",
+   "since": "2026-12-08",
+   "by": "EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN take run, Evidence-for-Ask",
+   "method_concept": "design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md"
+  },
+  "RSW_Jamel__young": {
+   "why": "commission rule YOUNG by our own guideline (kept (pack)), no canon young difference; three drawn rounds refused (anatomy, canon, scale across views) and no 4th drawn round (Conductor 2026-11-27); the young stages draw the adult's kept art at their own smaller drawSize (vanilla)",
+   "since": "2026-12-08",
+   "by": "EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN take run, Evidence-for-Ask",
+   "method_concept": "design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md"
+  },
+  "RSW_Orray__young": {
+   "why": "commission rule YOUNG by our own guideline (kept (pack)), no canon young difference; three drawn rounds refused (anatomy, canon, scale across views) and no 4th drawn round (Conductor 2026-11-27); the young stages draw the adult's kept art at their own smaller drawSize (vanilla)",
+   "since": "2026-12-08",
+   "by": "EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN take run, Evidence-for-Ask",
+   "method_concept": "design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md"
+  },
+  "RSW_PodWorm__young": {
+   "why": "commission rule YOUNG by our own guideline (kept (tamed/penned)), no canon young difference; three drawn rounds refused (anatomy, canon, scale across views) and no 4th drawn round (Conductor 2026-11-27); the young stages draw the adult's kept art at their own smaller drawSize (vanilla)",
+   "since": "2026-12-08",
+   "by": "EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN take run, Evidence-for-Ask",
+   "method_concept": "design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md"
+  },
+  "RSW_Pufferpig__variant": {
+   "since": "2026-12-08",
+   "by": "EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN take run, Evidence-for-Ask",
+   "method_concept": "design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md",
+   "why": "colour variant: three drawn rounds refused and no 4th drawn round (Conductor 2026-11-27); the program recolour of the adult's kept views was refused too, for its own colouring (art_eval run xart_20261208_rk0, REGEN: opus band WEAK (model said good); blocking ['CANON_MISS']; polish ['LEGIB_32', 'CANON_MISS', 'SCALE_WRONG']); the herd keeps the base look"
+  },
+  "RSW_SandPillar__young": {
+   "why": "commission rule YOUNG by our own guideline (kept (tamed/penned)), no canon young difference; three drawn rounds refused (anatomy, canon, scale across views) and no 4th drawn round (Conductor 2026-11-27); the young stages draw the adult's kept art at their own smaller drawSize (vanilla)",
+   "since": "2026-12-08",
+   "by": "EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN take run, Evidence-for-Ask",
+   "method_concept": "design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md"
+  },
+  "RSW_Screecher__variant": {
+   "since": "2026-12-08",
+   "by": "EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN take run, Evidence-for-Ask",
+   "method_concept": "design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md",
+   "why": "colour variant: three drawn rounds refused and no 4th drawn round (Conductor 2026-11-27); the program recolour of the adult's kept views was refused too, for its own colouring (art_eval run xart_20261208_rk0, REGEN: opus band WEAK (model said good); blocking ['STYLE_OFF']; polish ['F_NORTH_FACE', 'F_TOPDOWN']); the herd keeps the base look"
+  },
+  "RSW_Sketto__variant": {
+   "since": "2026-12-08",
+   "by": "EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN take run, Evidence-for-Ask",
+   "method_concept": "design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md",
+   "why": "colour variant: three drawn rounds refused and no 4th drawn round (Conductor 2026-11-27); the program recolour of the adult's kept views was refused too, for its own colouring (art_eval run xart_20261208_rj3, REGEN: opus band WEAK (model said good); blocking ['CANON_MISS']; polish ['LEGIB_32']); the herd keeps the base look"
+  },
+  "RSW_TeeMuss__young": {
+   "why": "commission rule YOUNG by our own guideline (kept (pack)), no canon young difference; three drawn rounds refused (anatomy, canon, scale across views) and no 4th drawn round (Conductor 2026-11-27); the young stages draw the adult's kept art at their own smaller drawSize (vanilla)",
+   "since": "2026-12-08",
+   "by": "EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN take run, Evidence-for-Ask",
+   "method_concept": "design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md"
+  },
+  "RUT_EmperorVulture__young": {
+   "why": "commission rule YOUNG by our own guideline (kept (tamed/penned)), no canon young difference; three drawn rounds refused (anatomy, canon, scale across views) and no 4th drawn round (Conductor 2026-11-27); the young stages draw the adult's kept art at their own smaller drawSize (vanilla)",
+   "since": "2026-12-08",
+   "by": "EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN take run, Evidence-for-Ask",
+   "method_concept": "design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md"
+  }
+ },
+ "recolour": []
+}

@@ -71,6 +71,13 @@ _WHERE_FACING = {"south": ("south",), "front": ("south",), "north": ("north",), 
                  "rear": ("north",), "east": ("east",), "west": ("west",), "side": ("east", "west")}
 _WHERE_ALL = re.compile(r"\b(all|every|each)\b")
 _WHERE_NOT = re.compile(r"\b(not|no|except|excluding|but|fine|ok|okay|correct|unlike|new|only|apart|save)\b|n't")
+# A recolour of the kept adult (spec `recolour_of`: the adult's kept views, recoloured by program, alpha measured equal by
+# cards.gates). A finding the reviewer marks `inherited` (the kept adult shows the same fault) is polish: the recolour
+# copies the adult's form by construction. The Conductor's decision of 2026-12-05 on item
+# EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN; page design/specs/2026-12-03-art-eval-kept-facings/. Fails closed: an unmarked
+# finding, or a card whose alpha was not measured equal, keeps the finding as the table says.
+RECOLOUR_OF_KEPT = "recolour_of_kept"
+_YES = (True, "true", "yes")
 _BLOCK_RE = re.compile(r"```json (\w+)\n(.*?)\n```", re.S)
 
 
@@ -128,6 +135,8 @@ def card_facts(card: dict, policy: dict | None = None) -> set:
     if card.get("module"):
         f.add("module:" + card["module"])
     panels = card.get("panels") or {}
+    if card.get("recolour_of") and (card.get("gates") or {}).get("recolour_alpha_same") is True:
+        f.add(RECOLOUR_OF_KEPT)      # every view is the kept adult's own picture recoloured, its alpha measured equal
     for face in card.get("kept_facings") or []:
         if face in FACINGS and panels.get(face):      # a kept facing the reviewer was not shown demotes nothing
             f.add(KEPT_FACING + face)
@@ -260,6 +269,10 @@ def classify_findings(findings: list, facts: set, policy: dict) -> dict:
         if shared:
             sev = g["policy_severity"] = "polish"
             g["inherited_from"] = shared
+        if sev in ("blocking", "gross") and RECOLOUR_OF_KEPT in facts and (
+                f.get("inherited") if isinstance(f.get("inherited"), bool) else str(f.get("inherited")).lower()) in _YES:
+            sev = g["policy_severity"] = "polish"
+            g["inherited_from"] = ["kept adult"]
         out.get(sev, out["blocking"]).append(g)
     return out
 

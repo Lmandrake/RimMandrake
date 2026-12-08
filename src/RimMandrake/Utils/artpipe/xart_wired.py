@@ -7,10 +7,12 @@ queue's done/) of a mod that is not held in the game, its facings installed unde
 
 The queue lives on Archmagi (state_dir.py). Where this machine has none, the same reading runs on Archmagi over ssh, in
 its seat clone (this file sent on stdin); it is never answered from an empty folder. Held mods: src/RimMandrake/rimflow/mod_owner_hold.json.
+Deferred looks (design/RimMandrake/extra_art_commission/deferred.json) are neither counted nor owed.
 """
 from __future__ import annotations
 
 import collections
+import csv
 import json
 import subprocess
 import sys
@@ -22,6 +24,15 @@ ARCHMAGI = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20", "mandrake@a
             "cd ~/rm/bench && python3 - --here"]                            # this file on stdin: no copy there is assumed
 
 
+def deferred_texpaths(repo: Path) -> set:
+    """The texture paths of the looks deferred.json defers (not wired: the game draws the kind's own art for them)."""
+    d = repo / "design/RimMandrake/extra_art_commission"
+    if not (d / "deferred.json").is_file():
+        return set()
+    subj = set(json.loads((d / "deferred.json").read_text()).get("deferred") or {})
+    return {r["tex_path"] for r in csv.DictReader((d / "commission.csv").open()) if f"{r['race']}__{r['slot']}" in subj}
+
+
 def reading(queue: Path, repo: Path = REPO) -> tuple[int, list[str]]:
     """-> (rendered unheld looks, those not installed and wired), from the queue's done/ and the repo at `repo`."""
     rf = str(repo / "src/RimMandrake/rimflow")
@@ -29,12 +40,13 @@ def reading(queue: Path, repo: Path = REPO) -> tuple[int, list[str]]:
         sys.path.insert(0, rf)
     import mod_owner_hold as MOH
     held = {m for m, h in MOH.load().items() if not h.get("control")}
+    deferred = deferred_texpaths(repo)
     looks = collections.defaultdict(list)
     for p in (queue / "done").glob("xart_*.json"):
         if p.name.endswith(".manifest.json"):
             continue
         j = json.loads(p.read_text())
-        if j["install_to"].split("/")[2] not in held:
+        if j["install_to"].split("/")[2] not in held and j["target_texpath"] not in deferred:
             looks[j["target_texpath"]].append(j["install_to"])
 
     def wired(t):

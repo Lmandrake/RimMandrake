@@ -150,6 +150,71 @@ def main() -> int:
         except R.TooClose:
             check(True, "a variant in the adult's own colours is refused (TooClose)")
 
+        # recolour_any: the program's fallbacks when no colour map can be read (2026-12-08, the 16 refused variants)
+        try:
+            out5, info = R.recolour_any(adult, save(td, "var_other2", other))
+            check(info["method"] == "palette", "another form: the drawn variant's palette by luminance rank", info)
+            for f in R.FACINGS:
+                a = np.asarray(Image.open(adult[f]).convert("RGBA"))
+                check((out5[f][..., 3] == a[..., 3]).all(), f"palette {f}: the adult's alpha is kept exactly")
+            m = body_mean(out5["south"], *shapes["south"])
+            check(m[2] > m[0] + 60, "palette: the south body takes the drawn variant's blue", m)
+            a = np.asarray(Image.open(adult["south"]).convert("RGBA"))
+            ink = (a[..., 3] > 0) & (a[..., :3].sum(-1) < 60)
+            check(np.abs(out5["south"][ink][:, :3].astype(int) - a[ink][:, :3].astype(int)).max() <= 2,
+                  "palette: the adult's ink keeps its colour")
+        except R.Refused as e:
+            check(False, "another form: the drawn variant's palette by luminance rank", e)
+        try:
+            out6, info = R.recolour_any(adult, save(td, "var_same2", animal(*shapes["east"], (192, 62, 52))))
+            check(info["method"] == "morph", "a pattern-only variant: a colour morph of the adult", info)
+            a = np.asarray(Image.open(adult["north"]).convert("RGBA"))
+            check((out6["north"][..., 3] == a[..., 3]).all(), "morph: the adult's alpha is kept exactly")
+            mo, ma = body_mean(out6["north"], *shapes["north"]), body_mean(a, *shapes["north"])
+            check(mo.sum() < ma.sum() - 90, "morph: a mid-tone adult gets a visibly darker morph", (mo, ma))
+            check(R.delta_e(R.load(adult["east"]), out6["east"]) >= R.MIN_DELTA_E, "morph: it reads as another look")
+            ink = (a[..., 3] > 0) & (a[..., :3].sum(-1) < 60)
+            check(np.abs(out6["north"][ink][:, :3].astype(int) - a[ink][:, :3].astype(int)).max() <= 2,
+                  "morph: the adult's ink keeps its colour")
+            out7, info7 = R.recolour_any(dark_adult, save(dd, "var_dark_same", animal(*shapes["east"], (31, 29, 33))))
+            mo = body_mean(out7["north"], *shapes["north"])
+            check(info7["method"] == "morph" and mo.sum() > 3 * 31 + 90, "morph: a dark adult gets a pale morph",
+                  (info7, mo))
+        except R.Refused as e:
+            check(False, "a pattern-only variant: a colour morph of the adult", e)
+
+        # thin mid-dark shading is not ink: in a pale morph it moves with its body, never a dark speck (Krizzak,
+        # Silooth, Whisperbird: 2026-12-08 judge STYLE_OFF "hard black pixel clusters the recolour made")
+        ld = td / "shade"
+        ld.mkdir()
+
+        def shaded(w, h, body):
+            a = animal(w, h, (78, 72, 84))                # a mid-dark body (L about 31): the morph makes it paler
+            a[30:66, 30] = (*body, 255)                   # a thin mid-dark shading line, L about 20
+            return a
+        sh_adult = {f: save(ld, f"adult_{f}", shaded(*shapes[f], (52, 48, 56))) for f in R.FACINGS}
+        a0 = np.asarray(Image.open(sh_adult["south"]).convert("RGBA"))
+        check(R.ink_mask(a0.astype(np.float64))[34:62, 30].all(), "test set-up: the shading line is thin ink")
+        try:
+            out8, info8 = R.recolour_any(sh_adult, save(ld, "var", shaded(*shapes["east"], (52, 48, 56))))
+            line = out8["south"][34:62, 30, :3].astype(int).sum(-1).mean()
+            body_ = body_mean(out8["south"], *shapes["south"])
+            check(info8["method"] == "morph" and line > 3 * 52 + 60,
+                  "a thin mid-dark shading line moves with a pale morph (no dark speck)", (info8, line, body_))
+            a = np.asarray(Image.open(sh_adult["south"]).convert("RGBA"))
+            ink = (a[..., 3] > 0) & (a[..., :3].sum(-1) < 40)
+            check(np.abs(out8["south"][ink][:, :3].astype(int) - a[ink][:, :3].astype(int)).max() <= 2,
+                  "near-black ink still keeps its colour in a pale morph")
+        except R.Refused as e:
+            check(False, "a thin mid-dark shading line moves with a pale morph (no dark speck)", e)
+
+        # the driver: a recolour's siblings panel is the pictures it was made from (RustNipperJuv was judged against
+        # the RustNipper adult: SIBLING_MISMATCH on a form it copied from RustNipperJuv's own kept views)
+        import xart_drive as X
+        sib = X.recolour_siblings({"adult": {"east": "a/E.png", "south": "a/S.png", "north": "a/N.png"}})
+        check([Path(x).name for x in sib] == ["S.png", "E.png", "N.png"] and all(Path(x).is_absolute() for x in sib),
+              "driver: a recolour's siblings are its own adult views, south east north", sib)
+
         # the driver: a written set is found and makes the look RECOLOURED (judgeable without drawn N/S)
         import xart_drive as X
         with patch.object(X, "data", lambda: td / "data"):
@@ -179,7 +244,14 @@ def main() -> int:
                     n = repr(e)
             check(n == 0, "driver: refile --failed leaves the failed drawn views of a recoloured look alone", n)
             young = dict(row, slot="young", look="young", job_id="xart_RM_Foo_young_v1")
-            check(X.look_status(young, td / "q", set()) != "RECOLOURED", "driver: only a variant can read RECOLOURED")
+            check(X.look_status(young, td / "q", set()) != "RECOLOURED",
+                  "driver: a young look not routed to the recolour cannot read RECOLOURED")
+            X.write_recoloured("RM_Foo__young", out, {"overlap": ov})
+            check(X.look_status(young, td / "q", set()) != "RECOLOURED",
+                  "driver: a young look with pictures but no route still cannot read RECOLOURED")
+            with patch.object(X, "routes", lambda: {"deferred": {}, "recolour": ["RM_Foo__young"]}):
+                check(X.look_status(young, td / "q", set()) == "RECOLOURED",
+                      "driver: a young look routed to the recolour (deferred.json `recolour`) reads RECOLOURED")
 
     print(f"\n{'FAIL' if FAILS else 'PASS'}: {len(FAILS)} failure(s)")
     return 1 if FAILS else 0

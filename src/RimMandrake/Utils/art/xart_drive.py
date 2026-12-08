@@ -6,7 +6,7 @@ design/RimMandrake/extra_art_commission/commission.csv: female -> femaleGraphicD
 young -> the baby and juvenile lifeStages' bodyGraphicData) and CREATURE_FACINGS_REDRAW_ONE_PICTURE_ZOO (a creature on
 one picture gets east, north and south, wired Graphic_Multi).
 
-    xart_drive.py looks [--all]                 each look: COMPLETE (every facing rendered) | RECOLOURED | PART | HELD | INSTALLED | WIRED
+    xart_drive.py looks [--all]                 each look: COMPLETE (every facing rendered) | RECOLOURED | PART | HELD | DEFERRED | INSTALLED | WIRED
     xart_drive.py spec <subject>...|--complete  art_eval specs for complete looks / drawn facing sets -> <data>/specs/
     xart_drive.py judge <run-id> <subject>...   art_eval runner.py run --record over those specs (resumable by run id)
     xart_drive.py install <run-id> [subject...] art.py install of every facing of each ACCEPTed subject of that run
@@ -51,6 +51,7 @@ sys.path.insert(0, str(HERE.parent))
 from rmpaths import rm_path  # noqa: E402
 
 COMMISSION = REPO / "design/RimMandrake/extra_art_commission/commission.csv"
+ROUTES = REPO / "design/RimMandrake/extra_art_commission/deferred.json"   # deferred looks; looks made by recolour
 OWED = REPO / "src/RimMandrake/Utils/facing_art_owed.json"
 ART_EVAL = REPO / "src/RimMandrake/Utils/art_eval"
 DELEGATED = REPO / "infrastructure/state/delegated"
@@ -82,6 +83,18 @@ def held() -> set:
 # ---------------------------------------------------------------------------------------------------------- looks
 def commission_rows() -> list[dict]:
     return list(csv.DictReader(COMMISSION.open()))
+
+
+def routes() -> dict:
+    """{"deferred": {subject: {why, since, by}}, "recolour": [subject]} (deferred.json; absent reads empty).
+    A deferred look is not wired: the game draws the kind's own art for it (a young look: the adult's art at the young
+    stage's drawSize). A `recolour` subject of another slot than variant is made like a variant (xart_recolour)."""
+    j = json.loads(ROUTES.read_text()) if ROUTES.is_file() else {}
+    return {"deferred": j.get("deferred") or {}, "recolour": list(j.get("recolour") or [])}
+
+
+def by_recolour(row: dict) -> bool:
+    return row["slot"] == "variant" or subject_of(row) in routes()["recolour"]
 
 
 def subject_of(row: dict) -> str:
@@ -196,7 +209,9 @@ def look_status(row: dict, q: Path, hold: set) -> str:
     jobs = look_jobs(row, q)
     if all(tex_file(mod, row["tex_path"], f).is_file() for f, _ in jobs):
         return "WIRED" if wired(row["tex_path"]) else "INSTALLED"
-    if row["slot"] == "variant" and recoloured_images(subject_of(row)):
+    if subject_of(row) in routes()["deferred"]:
+        return "DEFERRED"       # deferred.json: not wired; the game draws the kind's own art for this look
+    if by_recolour(row) and recoloured_images(subject_of(row)):
         return "RECOLOURED"     # made by program from the adult's kept views (xart_recolour.py): judgeable as it stands
     st = [job_state(q, j) if job_state(q, j) != "failed" or not (rescued_dir() / f"{j}.png").is_file() else "done"
           for _, j in jobs]
@@ -278,10 +293,20 @@ NOTES = {
 }
 
 
-RECOLOUR_NOTE = ("This variant was made by program: the adult's own kept east, south and north views, recoloured with one "
-                 "colour map read from a drawn variant. Anatomy, silhouette, scale and linework are the adult's by "
-                 "construction, and every view carries the same colouring. Judge whether it reads as a distinct colour "
-                 "variant of the same species.")
+YOUNG_RECOLOUR_NOTE = ("This is the YOUNG look of the {label}. Canon says its young differ from the adult by colouring only "
+                       "(read the canon lines); the game draws the young stages smaller than the adult. Judge whether "
+                       "the colouring reads as the canon young of the same species.")
+RECOLOUR_NOTE = ("This look was made by program: the adult's own kept east, south and north views, recoloured with one "
+                 "colouring (read from a drawn picture of the look, or a darker or paler morph of the adult). Anatomy, "
+                 "silhouette, scale and linework are the adult's by construction, and every view carries the same "
+                 "colouring. Judge whether it reads as the look named above, of the same species.")
+
+
+def recolour_siblings(meta: dict) -> list[str]:
+    """The siblings panel of a recolour: the adult views it was made from (made.json `adult`), south, east, north. The
+    judge then compares the recolour with the very pictures it copies (a Juv kind is not judged against its adult)."""
+    ad = meta.get("adult") or {}
+    return [str(REPO / ad[f]) for f in ("south", "east", "north") if ad.get(f)]
 
 
 def adult_files(spec: dict) -> list[str]:
@@ -295,7 +320,7 @@ def look_spec(row: dict, q: Path, kinds: dict, out: Path) -> Path:
     sp = base_spec(row["race"])
     subj = subject_of(row)
     imgs = {}
-    made = recoloured_images(subj) if row["slot"] == "variant" else None
+    made = recoloured_images(subj) if by_recolour(row) else None
     if made:            # the adult's own views, recoloured: one form and one scale by construction, nothing to fit
         imgs.update(made)
     for f, j in ([] if made else look_jobs(row, q)):
@@ -312,7 +337,7 @@ def look_spec(row: dict, q: Path, kinds: dict, out: Path) -> Path:
             imgs.update({f: fitted[f] for f in ("south", "north")})
         except Exception as e:                       # noqa: BLE001 — an unmeasurable set is judged as drawn
             print(subj, "facing fit UNMEASURED:", e)
-    sib = adult_files(sp)
+    sib = recolour_siblings(json.loads((Path(made["east"]).parent / "made.json").read_text())) if made else adult_files(sp)
     k = kinds.get(row["kind"])
     ds = None
     if k is not None:
@@ -334,7 +359,8 @@ def look_spec(row: dict, q: Path, kinds: dict, out: Path) -> Path:
     if made:
         meta = json.loads((Path(made["east"]).parent / "made.json").read_text())
         made_by = (f"; made by program (src/RimMandrake/Utils/art/xart_recolour.py): the adult's kept east, south and "
-                   f"north recoloured with the colouring of {meta.get('east_job')} (overlap {meta.get('overlap', 0):.2f})")
+                   f"north recoloured ({meta.get('colouring', 'map')}) with the colouring of {meta.get('east_job')}"
+                   f" (overlap {meta.get('overlap', 0):.2f})")
     sp.update(subject=subj, candidate=f"rc{ver}" if made else f"r{ver}", images=imgs, size=size, owner_kept=False, kept_install=[],
               artpipe_job=look_jobs(row, q)[0][1].rsplit("_", 1)[0] if row["facings"] else row["job_id"],
               target_texpath=row["tex_path"], previous_prompt=None,
@@ -343,7 +369,12 @@ def look_spec(row: dict, q: Path, kinds: dict, out: Path) -> Path:
     sp.setdefault("owner_notes", [])
     sp["owner_notes"] = list(sp["owner_notes"]) + [NOTES[row["slot"]].format(label=sp.get("label") or row["label"])]
     if made:
+        if row["slot"] == "young":   # a young routed to the recolour: canon says its young differ by colour only
+            sp["owner_notes"][-1] = YOUNG_RECOLOUR_NOTE.format(label=sp.get("label") or row["label"])
         sp["owner_notes"].append(RECOLOUR_NOTE)
+        # the adult's kept views it was made from: the card measures their alpha against the recolour's, and a fault
+        # the reviewer marks inherited from them is polish (art_eval policy RECOLOUR_OF_KEPT; Conductor 2026-12-05)
+        sp["recolour_of"] = {f: str(REPO / rel) for f, rel in (meta.get("adult") or {}).items()}
     sp.pop("images_flight_note", None)
     for k in ("flight_labels", "flight_frames_unmeasured"):     # stills only: a look has no flight frames of its own
         sp.pop(k, None)
@@ -387,10 +418,10 @@ def cmd_recolour(a) -> int:
     rows = {subject_of(r): r for r in commission_rows()}
     done = refused = 0
     for subj, r in sorted(rows.items()):
-        if r["slot"] != "variant" or not r["facings"] or (a.subjects and subj not in a.subjects):
+        if not by_recolour(r) or not r["facings"] or (a.subjects and subj not in a.subjects):
             continue
         st = look_status(r, q, hold)
-        if st in ("HELD", "INSTALLED", "WIRED") or (st == "RECOLOURED" and not a.again):
+        if st in ("HELD", "INSTALLED", "WIRED", "DEFERRED") or (st == "RECOLOURED" and not a.again):
             continue
         east = render_file(q, dict(look_jobs(r, q)).get("east", ""))
         stem = REPO / r["reference"]
@@ -401,18 +432,20 @@ def cmd_recolour(a) -> int:
             refused += 1
             continue
         try:
-            views, ov = XR.recolour(adult, east)
+            views, info = XR.recolour_any(adult, east)
         except XR.Refused as e:
             print(f"{subj:40s} {type(e).__name__.upper()}: {e}")
             refused += 1
             continue
+        ov = info["overlap"] or 0.0
         meta = {"overlap": round(ov, 3), "delta_e": round(XR.delta_e(XR.load(adult["east"]), views["east"]), 2),
+                "colouring": info["method"], "colouring_why": info["why"],
                 "east_job": dict(look_jobs(r, q)).get("east"), "east_sha256": _sha(east),
                 "adult": {f: str(p.relative_to(REPO)) for f, p in adult.items()},
-                "adult_sha256": {f: _sha(p) for f, p in adult.items()}, "method": "xart_recolour.py"}
+                "adult_sha256": {f: _sha(p) for f, p in adult.items()}, "method": "xart_recolour.py " + info["method"]}
         if not a.dry_run:
             write_recoloured(subj, views, meta)
-        print(f"{subj:40s} MADE overlap {ov:.2f} delta_e {meta['delta_e']:.1f}")
+        print(f"{subj:40s} MADE {info['method']} overlap {ov:.2f} delta_e {meta['delta_e']:.1f} {info['why']}")
         done += 1
     print(f"# made {done}, not made {refused}{' (dry run)' if a.dry_run else ''}")
     return 0
@@ -1244,7 +1277,7 @@ def cmd_refile(a) -> int:
         if subj in fixes and st == "COMPLETE":
             rows += regen_rows(q, r, fixes[subj], src_run.get(subj))
             continue
-        if st in ("RECOLOURED", "INSTALLED", "WIRED"):   # its pictures exist: a failed drawn view is no longer owed
+        if st in ("RECOLOURED", "INSTALLED", "WIRED", "DEFERRED"):   # its pictures exist, or it is not owed: no redraw
             continue
         for f, j in look_jobs(r, q):
             if a.failed and job_state(q, j) == "failed" and not (rescued_dir() / f"{j}.png").is_file():

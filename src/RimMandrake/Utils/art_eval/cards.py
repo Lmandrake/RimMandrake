@@ -104,6 +104,18 @@ def strip(images: list, labels: list, tile=512, title="") -> Image.Image:
     return out
 
 
+def recolour_alpha_same(facing_files: dict, adult: dict) -> bool:
+    """True when every candidate facing has an adult picture of the same size and exactly the same alpha channel (the
+    recolour claim, measured: policy.RECOLOUR_OF_KEPT). A missing or unreadable picture reads False."""
+    try:
+        return bool(facing_files) and all(
+            f in adult and Image.open(p).convert("RGBA").getchannel("A").tobytes()
+            == Image.open(adult[f]).convert("RGBA").getchannel("A").tobytes()
+            and Image.open(p).size == Image.open(adult[f]).size for f, p in facing_files.items())
+    except OSError:
+        return False
+
+
 def gates(facing_files: dict) -> dict:
     """Numbers code measures (models are told not to re-estimate them)."""
     g = {"alpha": {}, "visible_height_px": {}, "duplicates": []}
@@ -229,6 +241,8 @@ def build_card(spec: dict, out: Path) -> dict:
         panels["facings"] = "facings.png"
         shas["facings.png"] = sha256_file(out / "facings.png")
     g = gates({f: out / f"{f}.png" for f in facing_src} or ({"single": out / "single.png"} if "single" in panels else {}))
+    if spec.get("recolour_of"):          # a recolour of the kept adult: is every view's alpha the adult's own?
+        g["recolour_alpha_same"] = recolour_alpha_same(facing_src, spec["recolour_of"])
     if spec.get("template") == "head":   # the head gate reads the SOURCE pictures (the panels are shrunk)
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import head_truth as HT
@@ -261,6 +275,13 @@ def card_md(card: dict) -> str:
         L += ["", "## Kept facings (the owner's installed pictures; this candidate does not redraw them)", "",
               f"- {', '.join(kept)}", "",
               "In each finding, `where` names every facing that shows the fault, a kept facing included."]
+    if card.get("recolour_of") and (card.get("gates") or {}).get("recolour_alpha_same") is True:
+        L += ["", "## A recolour of the kept adult (measured: every view has the adult's own alpha)", "",
+              "Each view is the owner-kept adult's own picture (`siblings.png`), recoloured by program: silhouette, "
+              "pose, anatomy, scale and linework are the adult's unchanged; only the colouring is new.",
+              "On each finding, add `\"inherited\": true` only when the kept adult's views show the same fault in the "
+              "same place. A fault of the colouring itself (a colour, a contrast, a lost glow, a speckle or a broken "
+              "line the recolour made) is never inherited: leave the field out."]
     if card.get("invented") and card.get("template") == "creature" and "earth_body_named" in card:
         L += ["", f"- earth_body_named: {'yes — the description itself names its Earth body' if card['earth_body_named'] else 'no — it must not read as its nearest Earth animal'}"]
     if card.get("canon"):

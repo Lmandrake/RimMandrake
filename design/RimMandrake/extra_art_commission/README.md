@@ -25,6 +25,12 @@ priority is 50 + the biome's order, so the artpipe daemon draws the art one biom
 - `commission.csv`: one row per look: biome, order, race, kind, rule, look, slot, the new texture path, the reference
   sprite, canvas, facings, job count, the evidence, the artpipe job id.
 - `commission_state.json`: the biomes filed, when, their job ids, and a digest of their rows as filed (`rows_sha`).
+- `deferred.json`: the looks that are not wired, each with its reason (`deferred`; the game draws the kind's own art
+  for them), and looks of another slot than variant that are made by program recolour (`recolour`). Read by
+  `xart_drive.py` (status DEFERRED) and `src/RimMandrake/Utils/artpipe/xart_wired.py` (neither counted nor owed). Since
+  2026-12-08: the young looks with no canon young difference, and the colour variants that neither three drawn rounds
+  nor the program recolour made (item EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN; method idea:
+  `design/pre_design_concepts/young_animal_art_keeping_the_adults_form.md`).
 - `registry_receipt.jsonl`: the artpipe registry's own `queued` line for every filed job, copied verbatim (the
   registry itself is machine state under the data root, `D:\ClaudeWork\rimmandrake\artpipe`). `receipt` rewrites it.
 
