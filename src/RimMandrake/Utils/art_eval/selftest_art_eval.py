@@ -907,6 +907,69 @@ def policy_regression_checks():
               outcome == "REGEN" and fixes == expected, (outcome, fixes))
 
 
+def fauna_digest_checks():
+    """fauna_digest must include series>=1 candidates (s1r1, s2r3), pick the latest candidate chronologically
+    rather than by alphabetical run name, and locate card images at spec_key(rec) with legacy subject fallback."""
+    from unittest.mock import patch
+
+    import fauna_digest as DG
+    import runner as RN
+
+    with tempfile.TemporaryDirectory() as temp:
+        td = Path(temp)
+        runs = td / "infrastructure/state/art_eval/runs"
+        # Deliberately name the newer s1r1 run alphabetically BEFORE the older r1 run (like fauna_fin_20261107 vs fauna_pyrelands_r1_03)
+        # and include an adopted run with s2r1 whose name sorts AFTER fauna_*.
+        for rid, rec in [
+            ("fauna_first", {"subject": "RM_Digest", "candidate": "live", "decision": "REGEN",
+                             "at": "2026-10-23T09:44:16-07:00", "opus": {"band": "REALLY_BAD"}, "reasons": ["first fail"]}),
+            ("fauna_pyrelands_r1_03", {"subject": "RM_Digest", "candidate": "r1", "decision": "REGEN",
+                                       "at": "2026-10-23T10:14:46-07:00", "opus": {"band": "REALLY_BAD"}, "reasons": ["r1 fail"]}),
+            ("fauna_auto_20261107", {"subject": "RM_Digest", "candidate": "s1r2", "decision": "ACCEPT",
+                                     "at": "2026-11-07T17:16:45-08:00", "opus": {"band": "GOOD"}, "reasons": ["s1r2 good"]}),
+            ("judgestall_20261106", {"subject": "RM_Digest", "candidate": "s1r1", "decision": "REGEN",
+                                     "at": "2026-11-06T12:00:00-08:00", "opus": {"band": "WEAK"}, "reasons": ["adopted fail"]}),
+        ]:
+            d = runs / rid
+            d.mkdir(parents=True, exist_ok=True)
+            (d / "decisions.jsonl").write_text(json.dumps(rec) + "\n")
+        (td / "infrastructure/state/art_eval/fauna_run_adoptions.jsonl").write_text(
+            json.dumps({"at": "2026-11-06T13:00:00-08:00", "run": "judgestall_20261106", "why": "test"}) + "\n"
+        )
+        # Write modern spec_key cards for live and s1r2, plus a legacy subject-only card for r1.
+        for rel in (
+            "runs/fauna_first/RM_Digest__live/facings.png",
+            "runs/fauna_first/RM_Digest__live/scale.png",
+            "runs/fauna_pyrelands_r1_03/RM_Digest/facings.png",
+            "runs/fauna_auto_20261107/RM_Digest__s1r2/facings.png",
+        ):
+            p = td / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(b"png")
+        cmp_s1 = td / "fauna_cands/cmp/RM_Digest_s1r2"
+        cmp_s1.mkdir(parents=True, exist_ok=True)
+        (cmp_s1 / "compare.json").write_text(json.dumps({"winner": "B", "install_b": True, "reason": "cleaner"}))
+
+        out = td / "digest.md"
+        with patch.object(DG, "ROOT", td), patch.object(RN, "storage_root", return_value=td):
+            DG.main(["Pyrelands", "--roster", "RM_Digest", "--out", str(out)])
+        txt = out.read_text()
+        check("fauna_digest: includes series>=1 candidates in round count and detail",
+              "| RM_Digest | REGEN (REALLY_BAD) | | 3 |" in txt and "candidate s1r2 `fauna_auto_20261107`: ACCEPT" in txt,
+              txt.splitlines()[6:8])
+        check("fauna_digest: outcome uses chronologically latest candidate (not alphabetically last run)",
+              "candidate s1r2: ACCEPT, not installed" in txt, txt.splitlines()[6:8])
+        check("fauna_digest: detail lists candidates in chronological order (r1 -> s1r1 -> s1r2)",
+              0 <= txt.find("candidate r1 ") < txt.find("candidate s1r1 ") < txt.find("candidate s1r2 "),
+              (txt.find("candidate r1 "), txt.find("candidate s1r1 "), txt.find("candidate s1r2 ")))
+        check("fauna_digest: reports head-to-head for series>=1 candidate",
+              "head-to-head: winner B, install_b True - cleaner" in txt)
+        check("fauna_digest: finds spec_key card images for live and candidate runs, and falls back to legacy subject dir",
+              "RM_Digest__live" in txt and "scale.png" in txt and "RM_Digest__s1r2" in txt
+              and "fauna_pyrelands_r1_03/RM_Digest/facings.png" in txt.replace("\\", "/"),
+              [line for line in txt.splitlines() if "saw `" in line])
+
+
 def main():
     from unittest.mock import patch
     import round_series as RS
@@ -1722,6 +1785,7 @@ def run_checks():
     departures_checks()
     regression_resume_mixes_plant_versions()
     raw_reviews_missing_from_run_record()
+    fauna_digest_checks()
     print(f"{'PASS' if not FAILS else 'FAIL'}: art_eval selftest, {len(FAILS)} failure(s)")
     return 1 if FAILS else 0
 

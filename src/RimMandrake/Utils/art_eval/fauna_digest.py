@@ -17,7 +17,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import runner as R  # noqa: E402
-from fauna_drive import compare_dir  # noqa: E402
+import round_series as RS  # noqa: E402
+from fauna_drive import CAND_TAG, compare_dir  # noqa: E402
 
 ROOT = R.ROOT
 
@@ -31,10 +32,16 @@ def win(p) -> str:
     return s
 
 
+def card_dir(work: Path, rec: dict) -> Path:
+    base = work / "runs" / rec["_run"]
+    keyed = base / R.spec_key(rec)
+    return keyed if any((keyed / fn).is_file() for fn in ("facings.png", "scale.png")) else base / rec["subject"]
+
+
 def load_runs():
-    import round_series as RS    # fauna_* runs plus adopted ones (fauna_run_adoptions.jsonl)
     recs = []
-    for run, r in RS.decisions(ROOT / "infrastructure/state/art_eval/runs"):
+    state = ROOT / "infrastructure/state/art_eval"
+    for run, r in RS.decisions(state / "runs", adoptions=state / "fauna_run_adoptions.jsonl"):
         r["_run"] = run
         recs.append(r)
     return recs
@@ -52,6 +59,8 @@ def main(argv=None):
     fi = ROOT / "infrastructure/state/art_eval/fauna_installs.jsonl"
     if fi.is_file():
         for line in fi.read_text().splitlines():
+            if not line.strip():
+                continue
             r = json.loads(line)
             installs.setdefault(r["def"], []).append(r)
     work = R.storage_root()
@@ -65,7 +74,10 @@ def main(argv=None):
     for d in roster:
         mine = [r for r in recs if r["subject"] == d]
         first = next((r for r in mine if r.get("candidate") in (None, "live")), None)
-        cands = [r for r in mine if str(r.get("candidate", "")).startswith("r")]
+        cands = sorted(
+            (r for r in mine if CAND_TAG.match(str(r.get("candidate") or ""))),
+            key=lambda r: RS._instant(r.get("at")),
+        )
         if not first:
             L.append(f"| {d} | not judged | | | |")
             continue
@@ -91,14 +103,14 @@ def main(argv=None):
     L += ["", f"Counts: judged {n['judged']}, accepted as installed {n['accepted']}, regenerated and installed {n['regenerated']}, "
           f"removed {n['removed']}.", "", "## What the judges saw, per creature", ""]
     for d, first, cands, ins in detail:
-        card = work / "runs" / first["_run"] / d
+        card = card_dir(work, first)
         L.append(f"### {d}")
         L.append(f"- first pass `{first['_run']}`: {first['decision']} - " + "; ".join(first["reasons"])[:400])
         for fn in ("facings.png", "scale.png"):
             if (card / fn).is_file():
                 L.append(f"  - saw `{win(card / fn)}`")
         for c in cands:
-            cd = work / "runs" / c["_run"] / d
+            cd = card_dir(work, c)
             L.append(f"- candidate {c['candidate']} `{c['_run']}`: {c['decision']} - " + "; ".join(c["reasons"])[:300])
             if (cd / "facings.png").is_file():
                 L.append(f"  - saw `{win(cd / 'facings.png')}`")
