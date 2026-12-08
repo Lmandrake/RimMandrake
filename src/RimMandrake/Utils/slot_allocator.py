@@ -1462,15 +1462,15 @@ def compute(now=None, rules=None, seat="BENCH", model=None):
 def write(dec):
     """Publish dec as allocation.json unless a decision computed later is already there (the 15-min tick and a
     manual `now --write` may overlap: the slower one gathered the older reading). False when skipped."""
-    with _alloc_lock():
+    with _streams_lock("allocation.json"):
         return _write_locked(dec)
 
 
 @contextlib.contextmanager
-def _alloc_lock():
+def _streams_lock(filename):
     d = streams_dir()
     d.mkdir(parents=True, exist_ok=True)
-    with open(d / "allocation.json.lock", "a") as lk:
+    with open(d / (filename + ".lock"), "a") as lk:
         fcntl.flock(lk, fcntl.LOCK_EX)
         yield
 
@@ -1487,7 +1487,7 @@ def _write_locked(dec):
 def publish(now=None, rules=None, seat="BENCH"):
     """Compute from the published state and publish, all under the allocation lock: two writers (the 15-min tick,
     a manual `now --write`) never both build on the same old state (review night S10)."""
-    with _alloc_lock():
+    with _streams_lock("allocation.json"):
         dec = compute(now, rules, seat)
         _write_locked(dec)
     return dec
@@ -1557,9 +1557,8 @@ def main(argv=None):
         print(json.dumps(dec, indent=1, sort_keys=True, default=str) if a.json else line(dec))
         return 0
     if a.cmd == "clear":
-        p = streams_dir() / "slot_override.json"
-        if p.exists():
-            p.unlink()
+        with _streams_lock("slot_override.json"):
+            (streams_dir() / "slot_override.json").unlink(missing_ok=True)
         print("cleared: the allocator decides again")
         return 0
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -1603,12 +1602,14 @@ def main(argv=None):
     # ownerSaid is this override's authority line for every reader; on a Conductor instruction it says so
     said = (a.owner_said or "").strip() or f"per {conductor_authority.RULING}: {a.why.strip()}"
     ov = {"ownerSaid": said, "set_at": iso_local(now), "until": until, "mode": a.mode}
-    if a.n is not None:
-        if a.seat:
-            if seat_key(a.seat) not in rules["seats"]:
-                print(f"refused: seat must be one of {rules['seats']}", file=sys.stderr)
-                return 2
-            prior = _override_live(read_json(streams_dir() / "slot_override.json"), now) or {}
+    seat = seat_key(a.seat) if a.seat else None
+    if seat is not None and seat not in rules["seats"]:
+        print(f"refused: seat must be one of {rules['seats']}", file=sys.stderr)
+        return 2
+    with _streams_lock("slot_override.json"):
+        path = streams_dir() / "slot_override.json"
+        if seat is not None:
+            prior = _override_live(read_json(path), now) or {}
             # CONDUCTOR is stored as its allocator key BENCH; a live word for the other seat is kept, not overwritten
             # keys folded to their seat (a legacy "CONDUCTOR" key is BENCH: replaced by a BENCH word, never revived)
             psu = prior.get("seat_until") if isinstance(prior.get("seat_until"), dict) else {}
@@ -1621,19 +1622,17 @@ def main(argv=None):
             if prior.get("n") is not None and "BENCH" not in kept:
                 # an unseated --n is BENCH's word: kept, not lost to `seats`
                 kept["BENCH"], k_until["BENCH"], k_set["BENCH"] = prior["n"], prior.get("until"), prior.get("set_at")
-            kept.pop(seat_key(a.seat), None)
+            kept.pop(seat, None)
             # each kept seat keeps its own lapse time and its own set_at, never the new word's
             # (SLOT_SET_WORDS_KEEP_OWN_SEAT_TIME): set_at is what a switching notice is weighed against
-            ov["seat_until"] = {**{k: k_until[k] for k in kept}, seat_key(a.seat): until}
-            ov["seat_set_at"] = {**{k: k_set[k] for k in kept}, seat_key(a.seat): ov["set_at"]}
-            ov["seats"] = {**kept, seat_key(a.seat): a.n}
+            ov["seat_until"] = {**{k: k_until[k] for k in kept}, seat: until}
+            ov["seat_set_at"] = {**{k: k_set[k] for k in kept}, seat: ov["set_at"]}
+            ov["seats"] = {**kept, seat: a.n}
             ends = [epoch(u) for u in ov["seat_until"].values()]
             ov["until"] = None if None in ends else iso_local(max(ends))
-        else:
+        elif a.n is not None:
             ov["n"] = a.n
-    d = streams_dir()
-    d.mkdir(parents=True, exist_ok=True)
-    write_atomic(d / "slot_override.json", json.dumps(ov, indent=1))  # a collector never reads it half-written
+        write_atomic(path, json.dumps(ov, indent=1))  # a collector never reads it half-written
     print(f"set: his word holds until {until}: {json.dumps(ov)}")
     return 0
 

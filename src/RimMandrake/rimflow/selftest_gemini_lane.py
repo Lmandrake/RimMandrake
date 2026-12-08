@@ -1187,7 +1187,8 @@ def t_a_work_desktop_job_with_no_receipt_whose_ticket_closed_leaves_the_lane():
             LD.REPO = old
         assert blind.get("alive") is None and not blind.get("no_receipt"), blind
 
-    states = {"WDONE": "done", "WDROP": "dropped", "WOPEN": "proposed", "WBLIND": "done", "WRUN": "done"}
+    states = {"WDONE": "done", "WDROP": "dropped", "WSUPER": "superseded",
+              "WOPEN": "proposed", "WBLIND": "done", "WRUN": "done"}
     recs = {iid: {"state": "unknown", "kind": "gemini", "host": GL.WORK_DESKTOP, "attempt": iid + "-aa", "direct": True,
                   "request": {"provider": "gemini", "paths": ["p/%s.py" % iid]}, "queued_at": NOW}
             for iid in states}
@@ -1209,10 +1210,11 @@ def t_a_work_desktop_job_with_no_receipt_whose_ticket_closed_leaves_the_lane():
     LD.tick(_cfg(), True, fx=fx, now=NOW + 60)
     cst = LD._read(state_path, {})["codex_lane"]
     assert set(cst["items"]) == {"WOPEN", "WBLIND", "WRUN"}, sorted(cst["items"])
-    assert sorted(cleared) == ["unknown_run:WDONE-aa", "unknown_run:WDROP-aa"], cleared
-    assert sorted(returned) == [("WDONE", ["p/WDONE.py"], False), ("WDROP", ["p/WDROP.py"], False)], returned
+    closed = ("WDONE", "WDROP", "WSUPER")
+    assert sorted(cleared) == [f"unknown_run:{iid}-aa" for iid in closed], cleared
+    assert sorted(returned) == [(iid, [f"p/{iid}.py"], False) for iid in closed], returned
     rows = {r["item"]: r for r in cst.get("withdrawn", [])}
-    assert set(rows) == {"WDONE", "WDROP"} and "dropped" in rows["WDROP"]["why"], rows
+    assert set(rows) == set(closed) and all(states[iid] in rows[iid]["why"] for iid in closed), rows
 
 
 def t_desktop_hand_back_starts_on_archmagi():

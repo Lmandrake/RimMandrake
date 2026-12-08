@@ -266,8 +266,13 @@ def t_never_run_and_identity():
     check(r["pick"] == ["alpha"], "an offline chain is never filler: %s" % r["pick"])
     r = rank(recs, ["alpha", "beta_b"], exclude={"beta_b"})
     check("beta_b" not in r["pick"], "an excluded chain (modcheck refused it) is never picked")
-    r = rank([rec(1, 20, [("alpha", "a1", "PASS"), ("zz", "z", "PASS")], ident=None, outcome="FAILED")], ["alpha"])
-    check(r["pick"] == ["alpha"], "a run that did not come back DONE is not a valid run")
+    failed = rec(1, 20, [("alpha", "a1", "PASS")], outcome="FAILED")
+    control = rec(2, 21, [("beta_b", "b1", "PASS")])
+    r = rank([failed, control], ["alpha", "beta_b"])
+    check(r["pick"] == ["alpha"], "a partial PASS from a FAILED run at the current identity settles nothing")
+    failed["result"]["outcome"] = "DONE"
+    r = rank([failed, control], ["alpha", "beta_b"])
+    check(r["pick"] == [], "the same PASS from a DONE run settles the chain")
 
 
 def t_flaky_is_reported_never_repeated():

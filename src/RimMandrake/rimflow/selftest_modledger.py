@@ -946,8 +946,8 @@ M.append(r10, MOD, "HOLDER.run-B", "lease.renew", "lease", token=b10["token"], v
 try:
     M.append(r10, MOD, "HOLDER.run-A", "lease.renew", "lease", token=a10["token"], views=False)
     fenced10 = False
-except Exception:   # noqa: BLE001
-    fenced10 = True
+except M.ModLedgerError as e:
+    fenced10 = "stale token" in str(e)
 check("control: a rival that started still fences the older holder", fenced10)
 M.end_run(r10, MOD, "run-B", "never_started", views=False)      # a wrong status on a run that wrote: still not void
 by10, cur10 = M.leases(M.read(r10, MOD))

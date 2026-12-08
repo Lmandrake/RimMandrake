@@ -344,6 +344,8 @@ def t_a_fenced_answer_after_prose_is_read():
     check("a fenced JSON answer after prose is read", got == rows, got)
     got = JB._json_answer({"result": "First:\n```json\n{\"draft\": 1}\n```\nFinal:\n" + fenced + "\nDone."})
     check("the last fenced JSON object is the answer", got == rows, got)
+    got = JB._json_answer({"result": "Final verdict:\n" + fenced + "\nAppendix:\n```json\n[1, 2]\n```"})
+    check("a later fenced array leaves the last fenced object as the answer", got == rows, got)
     got = JB._json_answer({"result": "No rows here.\n```python\nprint(1)\n```"})
     check("prose with no JSON object stays malformed", isinstance(got, dict) and "malformed" in got, got)
     got = JB._json_answer({"result": "Rows:\n```json\n[1, 2]\n```"})

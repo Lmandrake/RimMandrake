@@ -721,6 +721,21 @@ def t_wait_returns_recorded_rows():
               "wait wakes on completion and returns the recorded failing row")
 
 
+def t_wait_times_out_while_pending():
+    with wait_queue() as T:
+        S.dump({"id": WAIT_JOB}, T.q("pending", WAIT_JOB + ".json"))
+        clock = [0]
+
+        def sleep(seconds):
+            clock[0] += seconds
+            if not 0 < seconds <= 1 or clock[0] > 1.5:
+                raise AssertionError("pending wait slept past its deadline: %r" % clock[0])
+
+        got = T.wait_for(WAIT_JOB, 1.5, now=lambda: clock[0], sleep=sleep)
+        check(got["state"] == "timeout" and clock[0] == 1.5,
+              "a job that stays pending times out at the deadline: %r at %s" % (got, clock[0]))
+
+
 def t_wait_detects_a_stale_heartbeat():
     with wait_queue() as T:
         path = T.q("running", WAIT_JOB + ".json")
@@ -895,7 +910,7 @@ def main():
     os.environ.pop("RM_CONTROL_SNAPSHOT", None)
     try:
         t_worker_schema_refresh()
-        for test in (t_wait_returns_recorded_rows, t_wait_detects_a_stale_heartbeat,
+        for test in (t_wait_returns_recorded_rows, t_wait_times_out_while_pending, t_wait_detects_a_stale_heartbeat,
                      t_wait_keeps_waiting_through_a_late_first_heartbeat, t_wait_stops_on_unknown_or_cancelled,
                      t_wait_distinguishes_unreadable_empty_and_zero, t_wait_prints_a_short_result):
             test()

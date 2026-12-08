@@ -172,6 +172,12 @@ def t_a_next_version_challenges_only_new_or_changed_bars(root):
     tt["tests"]["T_A"]["reads"] = ["k.cs", "k2.cs"]
     make(root, tt=tt)
     check("A" in M.round_scope(root, MOD)["in"], "a decider whose reads changed puts its bar in scope")
+    tt = table()
+    next(bar for bar in tt["bars"] if bar["id"] == "F")["proves_at"] = "4-5"
+    make(root, tt=tt)
+    sc = M.round_scope(root, MOD)
+    check("F" in sc["in"] and "stage" in sc["why"].get("F", ""),
+          "a bar moved from stage 6 to stages 4-5 is in scope even with the same words and deciders")
 
 
 def t_an_unreadable_previous_version_narrows_nothing(root):

@@ -9,6 +9,7 @@ one line. No real transcript, meter or ledger is read: every path is a fixture u
     python3 src/RimMandrake/Utils/selftest_slot_allocator.py
 """
 import atexit
+import fcntl
 import json
 import os
 import shutil
@@ -716,8 +717,12 @@ r = d(sit(), session_cap_pct=None, owner_window_t=NOW - 600, week_pct_left=10.0)
 check("cap: no cap configured -> no cap line", "session cap" not in r["why"], r["why"])
 r = d(sit(), session_cap_pct=CAP, owner_window_t=NOW - 600, week_pct_left=20.0, override=ov(n=4, seats=None, mode=None))
 check("cap: his word stands over the cap", r["seats"]["BENCH"] == 4, r["seats"])
-r = d(sit(), session_cap_pct=CAP, owner_window_t=NOW - 600, week_pct_left=33.0, week_pct_used=67.0)
-check("cap: MATURATION is not touched by BENCH's sitting cap", r["seats"]["MATURATION"] >= 0 and r["seats"]["BENCH"] == 0)
+cap_inputs = dict(owner_window_t=NOW - 600, week_pct_left=33.0, week_pct_used=67.0)
+uncapped = d(sit(), **cap_inputs)
+r = d(sit(), session_cap_pct=CAP, **cap_inputs)
+check("cap: MATURATION keeps its positive allocation when BENCH reaches the sitting cap",
+      uncapped["seats"]["MATURATION"] > 0 and seats(r) == (0, uncapped["seats"]["MATURATION"]),
+      (uncapped["seats"], r["seats"]))
 check("cap: the shipped schedule has no session cap (owner 2026-11-04: all token limits rescinded)",
       SA.session_cap_pct() is None, SA.session_cap_pct())
 _sch = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False)
@@ -795,7 +800,8 @@ with tempfile.TemporaryDirectory() as _td:
     finally:
         SA.os.replace = _real_replace
     ov_now = json.loads((Path(_td) / "slot_override.json").read_text(encoding="utf-8"))
-    left_over = sorted(p.name for p in Path(_td).iterdir() if p.name not in ("allocation.json", "slot_override.json"))
+    left_over = sorted(p.name for p in Path(_td).iterdir()
+                       if p.name not in ("allocation.json", "slot_override.json", "slot_override.json.lock"))
     check("O1: set writes slot_override.json by atomic replace, leaving no temp file",
           rc == 0 and "slot_override.json" in _replaced and ov_now["seats"] == {"BENCH": 0} and not left_over,
           (rc, _replaced, ov_now, left_over))
@@ -861,6 +867,52 @@ finally:
 check("S6: plan refuses a MEASURED reading flagged stale (rc 2)", rc == 2, rc)
 check("S6: gather lists no spare from a stale reading", not [x for x in g["spare"] if x["account"] == "steven"],
       g["spare"])
+# A seat-specific set must read, merge and replace under the same lock as clear.
+with tempfile.TemporaryDirectory() as _td:
+    os.environ["RM_STREAMS_DIR"] = _td
+    _read, _replace, _unlink = SA.read_json, SA.write_atomic, Path.unlink
+    observed = []
+
+    def probe_override_lock(action):
+        with open(Path(_td) / "slot_override.json.lock", "a") as lock:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                observed.append((action, True))
+            else:
+                observed.append((action, False))
+
+    def read_override(path):
+        if path.name == "slot_override.json":
+            probe_override_lock("read")
+        return _read(path)
+
+    def replace_override(path, content):
+        probe_override_lock("replace")
+        return _replace(path, content)
+
+    def unlink_override(path, *args, **kwargs):
+        if path.name == "slot_override.json":
+            probe_override_lock("clear")
+        return _unlink(path, *args, **kwargs)
+
+    SA.read_json, SA.write_atomic, Path.unlink = read_override, replace_override, unlink_override
+    try:
+        for seat in ("BENCH", "MATURATION"):
+            SA.main(["set", "--seat", seat, "--n", "2", "--owner-said", "two", "--hours", "1"])
+        override_path = Path(_td) / "slot_override.json"
+        check("seat-specific words coexist", _read(override_path)["seats"] == {"BENCH": 2, "MATURATION": 2})
+        SA.main(["clear"])
+        check("seat-specific set and clear use one lock for the entire update",
+              observed == [("read", True), ("replace", True)] * 2 + [("clear", True)]
+              and not override_path.exists(), observed)
+    finally:
+        SA.read_json, SA.write_atomic, Path.unlink = _read, _replace, _unlink
+        if _sd_old is None:
+            os.environ.pop("RM_STREAMS_DIR", None)
+        else:
+            os.environ["RM_STREAMS_DIR"] = _sd_old
+
 # S7: an older decision never overwrites a newer one in allocation.json (scheduled tick vs manual `now --write`)
 with tempfile.TemporaryDirectory() as _td:
     os.environ["RM_STREAMS_DIR"] = _td
@@ -899,7 +951,6 @@ check("S9: ALMOST_OUT on acctA does not hold acctB (P 0.88) at one helper", r["t
 r = d(dict(ao, account="acctA"), account="acctA", week_pct_left=30.0)
 check("S9 control: the same account keeps ALMOST_OUT's hold", r["token_mode"] == "ALMOST_OUT", r["token_mode"])
 # S10: a writer computes AND publishes under the one lock, so two writers cannot both build on the same old state
-import fcntl  # noqa: E402
 with tempfile.TemporaryDirectory() as _td:
     os.environ["RM_STREAMS_DIR"] = _td
     _cmp, seen = SA.compute, []

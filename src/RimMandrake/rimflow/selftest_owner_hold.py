@@ -197,11 +197,12 @@ def test_e2e():
     # (a) he chatted 10 min ago: every kind of take refuses, naming the prompt's time
     w = World([OWNER_HOLD])
     try:
-        _write_tx(os.path.join(w.chat, "s.jsonl"), [_human(600)])
+        prompt = _human(600)
+        _write_tx(os.path.join(w.chat, "s.jsonl"), [prompt])
         for args in (("bridge", "take", "--for", "x"), ("bridge", "take", "--force", "--for", "x"),
                      ("bridge", "take", "--idle-ok", "--for", "x")):
             rc, out = w.rf(*args)
-            check(rc != 0 and "chat prompt" in out and iso(600)[:16] in out,
+            check(rc != 0 and "chat prompt" in out and prompt["timestamp"][:16] in out,
                   "chat 10 min ago: `%s` refused naming his prompt time (rc=%s %s)" % (" ".join(args[1:3]), rc, out[:160]))
         rc, out = w.rf("bridge", "idle", "--for", "x")
         check(rc == 1 and out.startswith("NOT TAKEABLE"), "chat 10 min ago: idle NOT TAKEABLE (%s)" % out[:120])
