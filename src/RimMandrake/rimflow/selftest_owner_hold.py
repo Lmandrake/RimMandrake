@@ -685,15 +685,16 @@ def test_host_owner_hold():
         r = H.acquire("BENCH", "job", force="cut", identity=dict(foreign, pid=4), path=lock)
         check(r["ok"], "guard: --force still cuts a seat's lock (%s)" % r["why"])
         os.environ.pop("RM_HOST", None)
-        # 44 min old lock, 50 min old everything else: the cli's verdict still needs the lock's own heartbeat old enough
-        lock_at(lock, "OWNER", 2640)
+        # 19 min old lock, 50 min old everything else: the cli's verdict still needs the lock's own heartbeat past the
+        # 20-min AFK window (owner 2026-12-07)
+        lock_at(lock, "OWNER", 1140)
         rc, out = w.rf("bridge", "take", "--host", "stevedesktop", "--force", "--for", "x")
-        check(rc != 0, "guard lock OWNER 44 min ago: refused (rc=%s %s)" % (rc, out[:120]))
+        check(rc != 0, "guard lock OWNER 19 min ago: refused (rc=%s %s)" % (rc, out[:120]))
         # stale by the heartbeat and his verdict: an agent gets it, the event names his hold
-        lock_at(lock, "OWNER", 2760)
+        lock_at(lock, "OWNER", 1260)
         rc, out = w.rf("bridge", "take", "--host", "stevedesktop", "--for", "x")
         t = w.taken()
-        check(rc == 0 and t and "OWNER" in t[-1].get("override", ""), "46 min quiet: taken, naming his hold (rc=%s %s %s)"
+        check(rc == 0 and t and "OWNER" in t[-1].get("override", ""), "21 min quiet: taken, naming his hold (rc=%s %s %s)"
               % (rc, out[:120], t[-1:]))
     finally:
         os.environ.pop("RM_HOST", None)
