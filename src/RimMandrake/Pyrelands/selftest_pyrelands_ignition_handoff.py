@@ -609,7 +609,9 @@ def run_csharp_fixture(mode: str, decls: dict) -> tuple[bool, str]:
             str(decls.get("ember_hide_depth", 0.80)),
             str(decls.get("quick_hide_depth", 0.65)),
         ]
-        proc = subprocess.run(cmd, capture_output=True, text=True)
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils")) if "winbuild" not in sys.modules else None
+        import winbuild  # noqa: E402   # a lost WSL launch of an exe is retried there
+        proc = winbuild.run_interop_captured(cmd, capture_output=True, text=True)
         out = ((proc.stdout or "") + "\n" + (proc.stderr or "")).strip()
         return proc.returncode == 0, out
 

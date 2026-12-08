@@ -81,7 +81,9 @@ def run_suite(dotnet: str, plant: tuple | None) -> tuple[int, str]:
                "--", "--cases", arg(stage / "SelfTest" / "CaseTables"), "--defs", arg(stage / "Defs"), "--only", "soot"]
         env = {**os.environ, "DOTNET_CLI_UI_LANGUAGE": "en-US", "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT": "1",
                "DOTNET_ROLL_FORWARD": os.environ.get("DOTNET_ROLL_FORWARD", "Major"), "DOTNET_NOLOGO": "1"}
-        proc = subprocess.run(cmd, cwd=str(REPO), capture_output=True, text=True, env=env, timeout=1800)
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils")) if "winbuild" not in sys.modules else None
+        import winbuild  # noqa: E402   # a lost WSL launch of dotnet.exe is retried there
+        proc = winbuild.run_interop_captured(cmd, cwd=str(REPO), capture_output=True, text=True, env=env, timeout=1800)
         return proc.returncode, (proc.stdout or "") + (proc.stderr or "")
 
 

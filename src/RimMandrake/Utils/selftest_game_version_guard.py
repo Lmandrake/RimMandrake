@@ -708,7 +708,9 @@ def t_companion_probes_report_only_measured_values(tmp):
                     '<TargetFramework>net10.0</TargetFramework></PropertyGroup>'
                     '<ItemGroup>%s</ItemGroup></Project>' % items)
     for version, constants in (("1.7", "JAWA_RW17"), ("1.6", "")):
-        result = subprocess.run(
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils")) if "winbuild" not in sys.modules else None
+        import winbuild  # noqa: E402   # a lost WSL launch of dotnet.exe is retried there
+        result = winbuild.run_interop_captured(
             [dotnet, "run", "--project", build_path(project), "-p:DefineConstants=" + constants],
             capture_output=True, text=True, timeout=60,
             env={**os.environ, "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT": "1"},

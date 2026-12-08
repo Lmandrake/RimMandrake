@@ -175,7 +175,9 @@ def _run_staged_tar_mask(
                 dotnet, "run", "--project", str(csproj), "-c", "Release", "--",
                 "--cases", str(cases_dir), "--defs", str(defs_dir), "--only", "tar_mask",
             ]
-        proc = subprocess.run(cmd, cwd=str(REPO), capture_output=True, text=True, timeout=RUN_TIMEOUT_S)
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils")) if "winbuild" not in sys.modules else None
+        import winbuild  # noqa: E402   # a lost WSL launch of an exe is retried there
+        proc = winbuild.run_interop_captured(cmd, cwd=str(REPO), capture_output=True, text=True, timeout=RUN_TIMEOUT_S)
         output = ((proc.stdout or "") + "\n" + (proc.stderr or "")).strip()
         return proc.returncode, output
 

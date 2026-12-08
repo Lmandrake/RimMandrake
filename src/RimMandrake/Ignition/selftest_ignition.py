@@ -47,7 +47,9 @@ def find_dotnet() -> str | None:
 
 
 def run_step(label: str, cmd: list[str], cwd: Path | None = None) -> tuple[bool, str]:
-    proc = subprocess.run(cmd, cwd=str(cwd) if cwd else None, capture_output=True, text=True)
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils")) if "winbuild" not in sys.modules else None
+    import winbuild  # noqa: E402   # a lost WSL launch of an exe is retried there
+    proc = winbuild.run_interop_captured(cmd, cwd=str(cwd) if cwd else None, capture_output=True, text=True)
     combined = ((proc.stdout or "") + "\n" + (proc.stderr or "")).strip()
     ok = proc.returncode == 0
     last_line = combined.splitlines()[-1] if combined else "(no output)"
@@ -371,7 +373,9 @@ namespace RimMandrake.MovingDunes
 }
 """, encoding="utf-8")
         project_arg = _wsl_to_win(project) if stage is not None else str(project)
-        proc = subprocess.run(
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils")) if "winbuild" not in sys.modules else None
+        import winbuild  # noqa: E402   # a lost WSL launch of dotnet.exe is retried there
+        proc = winbuild.run_interop_captured(
             [dotnet, "run", "--project", project_arg, "-c", "Release"],
             cwd=REPO, capture_output=True, text=True,
             env={**os.environ, "DOTNET_CLI_UI_LANGUAGE": "en-US", "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT": "1"},

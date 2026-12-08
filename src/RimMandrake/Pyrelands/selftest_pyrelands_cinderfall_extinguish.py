@@ -102,7 +102,9 @@ def test_map_fire_clears_live_kernel_state(text=None):
             "DOTNET_ROLL_FORWARD": os.environ.get("DOTNET_ROLL_FORWARD", "Major"),
             "DOTNET_NOLOGO": "1",
         }
-        result = subprocess.run([dotnet, "run", "--project", str(project)], cwd=tmp, env=env, text=True,
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils")) if "winbuild" not in sys.modules else None
+        import winbuild  # noqa: E402   # a lost WSL launch of dotnet.exe is retried there
+        result = winbuild.run_interop_captured([dotnet, "run", "--project", str(project)], cwd=tmp, env=env, text=True,
                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=120)
     check("MapFire removes the in-rect front and ember through the landing tick",
           result.returncode == 0 and "PASS: in-rect front and ember cleared through landing" in result.stdout,

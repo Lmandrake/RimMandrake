@@ -193,7 +193,9 @@ def run_kernel_harness() -> tuple[bool, str]:
             encoding="utf-8",
         )
         proj_arg = wsl_to_win(csproj) if stage is not None else str(csproj)
-        p = subprocess.run([dotnet, "run", "--project", proj_arg], capture_output=True, text=True)
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils")) if "winbuild" not in sys.modules else None
+        import winbuild  # noqa: E402   # a lost WSL launch of dotnet.exe is retried there
+        p = winbuild.run_interop_captured([dotnet, "run", "--project", proj_arg], capture_output=True, text=True)
         return p.returncode == 0, ((p.stdout or "") + "\n" + (p.stderr or "")).strip()
 
 
