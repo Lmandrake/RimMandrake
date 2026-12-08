@@ -968,8 +968,13 @@ def _claude_wait_reason(name, host, quota, offer, cmark):
         return f"{name}: {AP.short_window_reason(account or 'Claude', closed)}"
     if number(quota.get("left")) and number(quota.get("line")) and quota["left"] <= quota["line"]:
         return f"{name}: {acct_label} is at its line ({quota['left']:g}% left <= {quota['line']:g}% line)"
+    if host.get("gate") is None:    # not read: never worded as a line that was not reached
+        gwhy = host.get("gate_why") or "no current plan decision"
+        if CNL.lower() not in str(gwhy).lower():
+            gwhy = f"{CNL}: {gwhy}"
+        return f"{name}: {acct_label} gate not read ({gwhy})"
     if host.get("gate") is not True:
-        gwhy = host.get("gate_why") or "at its line"
+        gwhy = host.get("gate_why") or "the plan refused it, with no reason given"
         return f"{name}: {gwhy}" if (account and account in str(gwhy)) else f"{name}: {acct_label} gate closed ({gwhy})"
     if host.get("slots_stale"):
         return f"{name}: Claude slot reading is stale"

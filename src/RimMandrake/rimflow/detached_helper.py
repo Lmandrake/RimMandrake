@@ -4686,6 +4686,10 @@ def main(argv=None):
                     args.host = r_choice["machine"]
             park_extra = dict(park_extra, why_chosen=r_choice.get("why"), router_route=r_choice)
         if args.host and args.host.strip().lower() not in ("archmagi", "local"):
+            if routed is not None:
+                # the router decided here, where it can read every machine's facts; the host's launcher must not ask
+                # again (SteveDesktop cannot read them: every Claude start placed there was refused, 2026-12-08)
+                env["RM_ROUTER_DECIDED"] = "1"
             return launch_on_host(args, brief, env)
         budget, carried = args.budget_usd, ""
         if budget is None and args.resume:

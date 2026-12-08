@@ -10,6 +10,8 @@ Scenarios:
 - held_mod_starts_nothing: a mod with an owner hold gets no route and shows the hold.
 - mod_run_climb_stops_at_effort: a failed check on a mod version run raises the effort and starts no fresh run.
 - setting_off_is_today: with the setting off, each of these starts picks as today.
+- remote_leg_carries_the_decision: a launch the router sends to SteveDesktop carries its decision there.
+- an_unread_gate_says_could_not_look: an unread gate is never worded "at its line".
 
 Runs the real work_router, maturation_dispatch, judge_beside, fresh_reader, fast_add and detached_helper code
 against fake clocks, fake snapshots, fake launchers and throwaway state folders. Writes no live state.
@@ -493,8 +495,52 @@ def setting_off_is_today():
     assert router_calls == [], f"router was called while router.binds is off: {router_calls}"
 
 
+def remote_leg_carries_the_decision():
+    """A hand launch that the router sends to SteveDesktop carries its decision there (seen 6:46 and 6:52 AM PST
+    2026-12-08: the remote leg asked the router again, on a machine that cannot read the machine facts, and every Claude
+    start placed on SteveDesktop was refused). Red before the fix: the env of the host launch lacks RM_ROUTER_DECIDED."""
+    snap = _snapshot(claude_steve=True)
+    seen = []
+
+    def fake_host(args, brief, env, **_kw):
+        seen.append({"host": args.host, "env": dict(env)})
+        return 0
+
+    router_fx = {"router_binds": lambda: True, "router_snapshot": snap,
+                 "holds": lambda _m: None, "stops": lambda _s: None}
+    with patch.object(DH, "launch_on_host", side_effect=fake_host), \
+         patch.object(DH, "order_hold", return_value=(None, None)), \
+         patch.object(DH, "hand_park_hold", return_value=(None, {}, {})), \
+         patch.object(DH, "hand_off_pass", return_value=(None, {})), \
+         patch.object(DH, "hand_order_pass", return_value=(None, {})), \
+         patch.object(DH, "hand_game_mods", return_value=(None, {})), \
+         patch.object(DH, "hand_load_hold", return_value=(None, None, {})), \
+         patch.object(DH, "HAND_ROUTER_FX", router_fx):
+        rc = DH.main(["launch", "--seat", "BENCH", "--item", "RIMMANDRAKE_TEST_REMOTE_LEG", "--brief", "b",
+                      "--model", "opus", "--budget-usd", "5", "--host", STEVE])
+    assert rc == 0 and len(seen) == 1, (rc, seen)
+    assert seen[0]["env"].get("RM_ROUTER_DECIDED") == "1", f"the remote leg lost the router's decision: {seen[0]}"
+    # the host's own launcher, given that env, asks the router nothing
+    args = type("Args", (), {"item": "RIMMANDRAKE_TEST_REMOTE_LEG", "model": "opus", "effort": None, "host": None,
+                             "resume": None, "despite_off": None, "ordered_fix": None})()
+    assert DH.route_hand_launch(args, seen[0]["env"], model_stated=True, router_fx=router_fx) is None
+
+
+def an_unread_gate_says_could_not_look():
+    """A gate that was not read is never worded as `at its line` (the router printed `Archmagi: account steven gate
+    closed (at its line)` for a plan it could not read)."""
+    unread = dict(live_account="steven", gate=None, gate_why=None, load_open=True, slots_stale=False, free_slots=2)
+    why = R._claude_wait_reason(ARCH, unread, {"left": 29.0, "line": 5.0}, {}, None)
+    assert "could not look" in why.lower() and "at its line" not in why, why
+    refused = dict(unread, gate=False, gate_why=None)
+    why2 = R._claude_wait_reason(ARCH, refused, {"left": 29.0, "line": 5.0}, {}, None)
+    assert "at its line" not in why2, why2
+
+
 def main():
     scenarios = [
+        remote_leg_carries_the_decision,
+        an_unread_gate_says_could_not_look,
         one_version_one_route,
         judge_is_never_the_maker,
         hand_launch_keeps_its_model,
