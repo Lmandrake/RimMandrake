@@ -1,0 +1,18 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_accept_router_sim_shapes.py",
+  "seconds": 30,
+  "inputs": [
+    "src/RimMandrake/rimflow/router_sim.py",
+    "src/RimMandrake/rimflow/router_sim_cases.json",
+    "src/RimMandrake/rimflow/work_router.py",
+    "src/RimMandrake/rimflow/list_dispatch.py",
+    "src/RimMandrake/rimflow/codex_lane.py",
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "src/RimMandrake/rimflow/handoff_record.py",
+    "src/RimMandrake/rimflow/handoff_routes.json",
+    "src/RimMandrake/rimflow/left_open_continue.py",
+    "src/RimMandrake/rimflow/effort.py",
+    "design/specs/2026-12-01-router-simulator/boundary.md"
+  ],
+  "_why": "RIMMANDRAKE_ADAPT_ROUTER_SIMULATION_TO_NEW_SHAPES: router simulator runs real bound lanes, lane_hold, hand-off records, climb ladder, and day command"
+}

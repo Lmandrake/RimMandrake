@@ -1011,5 +1011,92 @@
     "expect": [
       [1, "plan", "wait", "closed-climb"]
     ]
+  },
+  {
+    "id": "sim-bound-day-no-duplicate",
+    "source": "RIMMANDRAKE_ADAPT_ROUTER_SIMULATION_TO_NEW_SHAPES (2026-12-07): a bound day with router.binds on starts bundles once with 0 duplicate starts and honors lane_hold",
+    "events": [
+      [0, "set", {"key": "router.binds", "value": true}],
+      [0, "host", {"host": "Archmagi", "gemini": true, "codex": true}],
+      [0, "file", {"item": "bd1", "home": "pipeline:bound_day", "model": "opus"}],
+      [0, "file", {"item": "bd2", "home": "pipeline:bound_day", "model": "opus"}],
+      [0, "file", {"item": "bd-held", "home": "pipeline:bound_day", "desktop_take": true}],
+      [0, "tick", {}],
+      [60, "tick", {}],
+      [120, "finish", {"item": "bd1", "outcome": "landed"}]
+    ],
+    "expect": [
+      [0, "plan", "Claude", "bd1"],
+      [0, "pickup", "running", "bd1"],
+      [0, "tick", "bound", "Archmagi"],
+      [120, "finish", "landed", "bd1"]
+    ]
+  },
+  {
+    "id": "sim-stuck-gemini-climbs",
+    "source": "RIMMANDRAKE_ADAPT_ROUTER_SIMULATION_TO_NEW_SHAPES (2026-12-07): a Gemini job with failed checks climbs along the real effort.py ladder to Codex",
+    "events": [
+      [0, "set", {"key": "router.binds", "value": true}],
+      [0, "host", {"host": "Archmagi", "gemini": true, "codex": true}],
+      [0, "file", {"item": "gem-climb", "provider": "gemini", "kind": "test", "home": "pipeline:climb_sim"}],
+      [0, "tick", {}],
+      [60, "finish", {"item": "gem-climb", "outcome": "failed_check"}],
+      [61, "tick", {}],
+      [120, "finish", {"item": "gem-climb", "outcome": "failed_check"}],
+      [121, "tick", {}],
+      [180, "finish", {"item": "gem-climb", "outcome": "landed"}]
+    ],
+    "expect": [
+      [0, "plan", "Gemini", "gem-climb"],
+      [60, "climb", "gemini/gemini-4-neon/xhigh", "gem-climb"],
+      [120, "climb", "codex/gpt-6.1-sol/high", "gem-climb"],
+      [121, "plan", "Codex", "gem-climb"],
+      [180, "finish", "landed", "gem-climb"]
+    ]
+  },
+  {
+    "id": "sim-system-kill-no-climb",
+    "source": "RIMMANDRAKE_ADAPT_ROUTER_SIMULATION_TO_NEW_SHAPES (2026-12-07): a system kill never triggers a climb and routes via killed-system",
+    "events": [
+      [0, "set", {"key": "router.binds", "value": true}],
+      [0, "host", {"host": "Archmagi", "gemini": true}],
+      [0, "file", {"item": "sys-kill", "provider": "gemini", "kind": "test", "home": "pipeline:kill_sim"}],
+      [0, "tick", {}],
+      [60, "finish", {"item": "sys-kill", "outcome": "killed_system"}],
+      [61, "tick", {}],
+      [120, "finish", {"item": "sys-kill", "outcome": "landed"}]
+    ],
+    "expect": [
+      [0, "plan", "Gemini", "sys-kill"],
+      [60, "finish", "killed_system", "sys-kill"],
+      [61, "plan", "Gemini", "sys-kill"],
+      [120, "finish", "landed", "sys-kill"]
+    ]
+  },
+  {
+    "id": "sim-compare-bound-vs-unbound",
+    "source": "RIMMANDRAKE_ADAPT_ROUTER_SIMULATION_TO_NEW_SHAPES (2026-12-07): day scenario comparing router.binds=true and router.binds=false",
+    "events": [
+      [0, "host", {"host": "Archmagi", "gemini": true, "codex": true}],
+      [0, "file", {"item": "sonnet-work", "model": "sonnet", "home": "pipeline:cmp_a"}],
+      [0, "file", {"item": "gem-checked", "provider": "gemini", "kind": "test", "home": "pipeline:cmp_b"}],
+      [0, "file", {"item": "codex-work", "provider": "codex", "kind": "test", "home": "pipeline:cmp_c"}],
+      [0, "file", {"item": "held-work", "model": "opus", "home": "pipeline:cmp_d", "desktop_take": true}],
+      [0, "tick", {}],
+      [1800, "sample", {"pool": "system"}],
+      [1800, "sample", {"pool": "codex"}],
+      [1800, "tick", {}],
+      [3600, "sample", {"pool": "system"}],
+      [3600, "sample", {"pool": "codex"}],
+      [3600, "finish", {"item": "sonnet-work", "outcome": "landed"}],
+      [3600, "finish", {"item": "codex-work", "outcome": "landed"}],
+      [3600, "finish", {"item": "gem-checked", "outcome": "landed"}]
+    ],
+    "expect": [
+      [0, "plan", "Gemini", "sonnet-work"],
+      [0, "plan", "Gemini", "gem-checked"],
+      [0, "plan", "Codex", "codex-work"],
+      [0, "tick", "unbound", "Archmagi"]
+    ]
   }
 ]
