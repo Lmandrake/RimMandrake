@@ -4835,3 +4835,11 @@ Outcome: CLEAN
 - what: Read `boundary.md` whole against `gemini_worker.py` and `selftest_gemini_worker.py`. All 50 promises match the code and tests (`boundary_check.py`: 50 of 50 covered). Verified `t_stale_index_lock_in_kept_cleanup_recovers_without_crashing_worker` passes and both worker loops call `_load_kept_journals`. Logged one minor doc nit (`DOOR_TIMEOUT_S` 30 s vs 70 s) on `design/specs/2026-12-01-work-desktop-gemini-worker/polish.md`. Marked `boundary.md` clean at `f899d54cbde`. `gemini_scan_census.py` reads `RESULT: 13 left of 2313 matched`.
 - landed: main (clean record, polish note, and this log entry)
 - machine: nothing
+
+
+## RIMMANDRAKE_SPEED_WHOLE_JOBS_SELFTEST_UNDER_PUBLISH_DOOR_BUDGET   2026-12-07 19:44 PST
+- result: LANDED
+- sha: d597e74747e296c0f0c270e8462aab5580c2fbb0
+- outcome check: holds
+- machine: MT-515497 (slot-1)
+- review record note: synced main changed the bytes the fresh reader saw
