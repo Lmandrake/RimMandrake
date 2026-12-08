@@ -5,7 +5,12 @@
   "skip_when_only": [
     "infrastructure/state/ledger/events/*.jsonl",
     "infrastructure/state/lessons/*.md",
-    "infrastructure/state/items/closed/*.md"
+    "infrastructure/state/items/closed/*.md",
+    "infrastructure/state/gemini_worker/claims.jsonl",
+    "infrastructure/agents/gemini_worker/STATUS.md",
+    "infrastructure/agents/gemini_worker/whole_job_room.json",
+    "infrastructure/agents/gemini_worker/jobs/*/receipt.json",
+    "infrastructure/agents/outside_reviewer_log.md"
   ],
   "checks": [
     {"test": "src/RimMandrake/Utils/selftest_tests_read_no_live_settings.py", "seconds": 3.0, "fix": "give the test a named settings fixture or its own control database", "inputs": ["src/selftest*.py", "src/*/selftest*.py", "src/*_accept.py", "design/selftest*.py", "design/*/selftest*.py", "design/*_accept.py", "infrastructure/selftest*.py", "infrastructure/*/selftest*.py", "infrastructure/*_accept.py", "src/RimMandrake/rimflow/fixtures/settings/*", "src/RimMandrake/Utils/door_reads_hook/*.py"]},

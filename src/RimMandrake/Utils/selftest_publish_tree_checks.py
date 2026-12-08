@@ -719,8 +719,55 @@ def main():
     missing = [t for t in listed if not os.path.isfile(os.path.join(root, t)) and t not in tracked]
     check(not missing, "every listed test exists: %s" % missing)
     check(all(c.get("fix") for c in cfg["checks"]), "every listed check carries its fix")
+    t_worker_bookkeeping_skips_tree_checks(root, cfg)
     print("PASS" if not FAILS else "FAIL %d" % len(FAILS))
     return 1 if FAILS else 0
+
+
+def t_worker_bookkeeping_skips_tree_checks(root, cfg):
+    """Worker bookkeeping-only commits skip slow whole-tree checks; claims.jsonl is merge=union while outside_reviewer_log.md is not."""
+    import seat_sync
+
+    pcfg = P.pipeline_cfg(root)
+    skip = cfg.get("skip_when_only", ())
+    bookkeeping = [
+        "infrastructure/state/gemini_worker/claims.jsonl",
+        "infrastructure/agents/gemini_worker/STATUS.md",
+        "infrastructure/agents/gemini_worker/whole_job_room.json",
+        "infrastructure/agents/gemini_worker/jobs/SAMPLE_JOB/receipt.json",
+        "infrastructure/agents/outside_reviewer_log.md",
+    ]
+    for path in bookkeeping:
+        check(P.runs_no_tree_check(root, [path], skip), "worker bookkeeping skips tree checks: %s" % path)
+        check(P._tree_selected(root, [path], cfg, (None, ""), committed=False) == [],
+              "worker bookkeeping selects no tree check: %s" % path)
+        check(not P.pipeline_scope([path], pcfg), "worker bookkeeping is outside pipeline_scope: %s" % path)
+    check(P.runs_no_tree_check(root, bookkeeping, skip)
+          and P._tree_selected(root, bookkeeping, cfg, (None, ""), committed=False) == [],
+          "combined worker bookkeeping commit skips all whole-tree checks")
+    for non_bookkeeping in (
+        ["infrastructure/agents/outside_reviewer.md"],
+        ["infrastructure/agents/gemini_worker/install_launchd.sh"],
+        ["infrastructure/agents/gemini_worker/jobs/SAMPLE_JOB/prompt.md"],
+        ["infrastructure/state/gemini_worker/claims.jsonl", "src/RimMandrake/rimflow/gemini_worker.py"],
+    ):
+        check(not P.runs_no_tree_check(root, non_bookkeeping, skip),
+              "non-bookkeeping change still runs tree checks: %s" % non_bookkeeping)
+    unions = seat_sync.union_paths(seat_sync.Git(root), [
+        "infrastructure/state/gemini_worker/claims.jsonl",
+        "infrastructure/agents/outside_reviewer_log.md",
+    ])
+    check("infrastructure/state/gemini_worker/claims.jsonl" in unions
+          and "infrastructure/agents/outside_reviewer_log.md" not in unions,
+          "claims.jsonl is merge=union and outside_reviewer_log.md is not (%s)" % sorted(unions))
+    with tempfile.TemporaryDirectory() as tmp:
+        script(tmp, "red.py", "print('FAIL slow tree check ran')\nraise SystemExit(1)\n")
+        fixture(tmp, ["red.py"], skip_when_only=list(skip))
+        err, out = call(tmp, bookkeeping)
+        check(err is None and out == "", "bookkeeping-only commit runs no tree check against real skip_when_only (%r)" % err)
+        err, _ = call(tmp, ["infrastructure/agents/outside_reviewer.md"])
+        check(bool(err) and "slow tree check ran" in err,
+              "outside_reviewer.md still runs tree checks against real skip_when_only (%r)" % err)
 
 
 if __name__ == "__main__":
