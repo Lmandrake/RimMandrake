@@ -70,6 +70,16 @@ def t_live_detached_run_does_not_ring():
     check(alarms == [], "a clone that a live codex-lane worker holds does not ring", alarms)
     check(list(map(os.path.basename, rs["clones"])) == ["cx-job"], "the restart record still names the codex-lane clone",
           rs)
+    # incident seats-20261207194315: the Gemini outside reviewer (rm-gemini-outside-reviewer-1796697694.service) held
+    # gemini-outside-reviewer-1796697694, and a whole job held cx-rimmandrake-route-whole-bundle-1796696905; both rang
+    # while their runs were live and landed minutes later.
+    for unit, what in (("rm-gemini-outside-reviewer-1796697694", "the Gemini outside reviewer"),
+                       ("rm-gemini-job-c69a824b93c345048020492d13079556", "a Gemini whole job"),
+                       ("rm-codex-job-c69a824b93c345048020492d13079556", "a Codex whole job")):
+        cg = "0::/user.slice/user@1000.service/app.slice/%s.service\n" % unit
+        rs, alarms = tidy({"run": WORK}, [("run", cg)])
+        check(alarms == [] and list(map(os.path.basename, rs["clones"])) == ["run"],
+              "a clone that %s holds does not ring, and the record names it" % what, (alarms, rs))
     sch = {"seat_restart": {"enabled": True, "seats": {"BENCH": {"kind": "conductor"}}}}
     action = {"pid": 42, "session_id": "old", "argv": []}
     with tempfile.TemporaryDirectory(prefix="selftest_restart_wake_") as root:

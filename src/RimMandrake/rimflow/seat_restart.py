@@ -1963,7 +1963,10 @@ def _handoff_spin(seat, cfg, new, old, ro, now, act):
 
 PROC_ROOT = "/proc"
 CODEX_LANE_UNIT = "rm-codex-lane-"     # codex_lane.py's worker units: also a systemd-run service, outside every window
-DETACHED_CGROUP = re.compile(r"/(?:%s|%s)[^/\n]+\.service(?=/|$)" % (DETACHED_UNIT, CODEX_LANE_UNIT), re.M)
+# Every other systemd-run worker that works in a BENCH scratch clone, outside every window: whole jobs (whole_jobs.unit_of)
+# and the Gemini outside reviewer (outside_reviewer_keeper.UNIT_PREFIX). Incident seats-20261207194315: both rang live.
+RUN_UNITS = (DETACHED_UNIT, CODEX_LANE_UNIT, "rm-codex-job-", "rm-gemini-job-", "rm-gemini-outside-reviewer-")
+DETACHED_CGROUP = re.compile(r"/(?:%s)[^/\n]+\.service(?=/|$)" % "|".join(map(re.escape, RUN_UNITS)), re.M)
 
 
 def detached_run_in(c):
