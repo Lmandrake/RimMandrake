@@ -4797,3 +4797,13 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, in sync at `f743f1137f4`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2297 matched`: `design/specs/2026-12-01-work-router-gemini/boundary.md`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files under `infrastructure/agents/outside_review/rulings_digest/*.md`), and Kind 5 def audit (0 XML files changed under `src/` since `7e410d19be0`; all 136 mods under `src/` current). Proceeding to Kind 3 unread pipeline file.
 - landed: main (with this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+
+## SCAN_UNREAD_PIPELINE work-router-gemini boundary.md (1 file)   Mon Dec  7 21:46:08 PST 2026
+- files: design/specs/2026-12-01-work-router-gemini/boundary.md
+- result: CLEAN
+- what: Read `boundary.md` whole against `gemini_lane.py`, `codex_lane.py`, `work_router.py`, and `selftest_gemini_lane.py`. All 29 promises match the code and limits. `boundary_check.py` covered 29 of 29 promises, and all 32 tests in `selftest_gemini_lane.py` passed. Marked clean at `5220e46f565`. `gemini_scan_census.py` reads `RESULT: 0 left of 2297 matched`.
+- landed: main (with this log entry and clean record)
+- machine: nothing
