@@ -13,7 +13,10 @@ class SteeringNumbers(unittest.TestCase):
             self.assertTrue(N.text_faults(text), text)
         for count in ("2", "second", "fourth", "17"):
             self.assertTrue(N.text_faults(f"Stop at the {count} `not_covered`."))
+        self.assertTrue(N.config_faults("list_dispatch.json", {"kind_bundles": {"N_MECH": {"value": 81}}}, ()))
+        self.assertFalse(N.config_faults("list_dispatch.json", {"kind_bundles": {"N_MECH": {"store_setting": "ticket_lane.kind_bundles.N_MECH"}}}, ()))
         self.assertTrue(N.text_faults("coverage.runs = 91", ("coverage.runs",)))
+        self.assertTrue(N.text_faults("Read python3 src/RimMandrake/rimflow/control_settings.py settings coverage.runs"))
         self.assertTrue(N.source_faults("GEMINI_TRIES = 83", ("GEMINI_TRIES",)))
         self.assertTrue(N.source_faults('GEMINI_TRIES = S.setting("ticket_lane.gemini_tries")', ("GEMINI_TRIES",)))
         self.assertFalse(N.text_faults("Read ./pipe settings coverage.runs before the next launch."))

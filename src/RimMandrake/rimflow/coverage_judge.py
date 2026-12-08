@@ -2264,7 +2264,7 @@ def _judge(d, repo, runner, timeout, now, charge, reader, unit):
     parked = None
     if not rec["signed"]:
         parked = DS.loop_ceiling(st) and ("ceiling", DS.loop_ceiling(st))
-        park_mod = (DS.concept_of(st, d) or {}).get("mod") or "?"
+        park_mod = DS.concept_of(st, d)["mod"]
         park_count = PC.used(park_mod, "coverage_not_covered", DS.refusals_since_loop(st))
         park_limit = PC.limit(park_mod, "coverage_not_covered", CS.setting("coverage.not_covered"))
         if not parked and is_refusal(rec) and park_count >= park_limit \

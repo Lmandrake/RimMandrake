@@ -541,8 +541,12 @@ DECLARATIONS = registry((
                 "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
                 'steering-restart', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('role_schedule.seat_restart.bench.backstop_quiet_tokens',)),
     Declaration('role_schedule.seat_restart.bench.backstop_quiet_idle_s', ValueType("int", bounds=(1, 2000000)), 2,
-                'A quiet restart interrupts a reading or waits for a hard context restart.',
-                "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
+                'A short wait interrupts the user reading or typing; a long wait reaches the hard context line during conversation.',
+                "Recorded measurement: MEASURED 2026-12-05 by quiet_restart_replay.py over 210 Conductor windows. "
+                "Waits of 300, 600, 900 and 1200 seconds gave 68, 53, 36 and 23 quiet kills, with 13, 19, 30 and 33 "
+                "hard-line kills. The user kept the measured policy by card on 2026-12-07. "
+                "Reading: design/specs/2026-12-05-conductor-finish/boundary_quiet_replay.md. "
+                "The current value lives only in the control store.",
                 'steering-restart', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('role_schedule.seat_restart.bench.backstop_quiet_idle_s',)),
 
     Declaration("ticket_lane.enabled", ValueType("bool"), 1,

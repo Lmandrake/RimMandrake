@@ -100,17 +100,18 @@ def t_off_without_the_key():
 
 
 def t_schedule_keys_the_line():
-    """The two keys live in the schedule JSON (not the control store). This reads its frozen fixture, the named
-    settings input of the test suite; the live file carries the same keys (checked at the change, not here)."""
+    """The frozen schedule fixture supplies test inputs. Live values and their evidence belong to the control store."""
     b = json.loads((Path(HERE) / "fixtures/settings/rimflow/dispatcher_schedule.json").read_text())["seat_restart"]["seats"]["BENCH"]
     soft, hard, q = b.get("backstop_ctx_tokens"), b.get("backstop_hard_tokens"), b.get("backstop_quiet_tokens")
     check(isinstance(q, int) and soft < q < hard, "schedule: soft %s < quiet %s < hard %s" % (soft, q, hard))
     check(b.get("backstop_quiet_idle_s", 0) >= 60 and "_backstop_quiet_tokens" in b,
           "schedule: a quiet wait is set and the line names its danger")
     # part 3 of RIMMANDRAKE_FINISH_CONDUCTOR_REBUILD_MISSING_PARTS_CARD_FREEZE_DIGEST_QUIET: the wait was a guess
-    note = b.get("_backstop_quiet_idle_s") or ""
+    import control_settings as CS
+    declaration = CS.DECLARATIONS["role_schedule.seat_restart.bench.backstop_quiet_idle_s"]
+    note = "danger=" + declaration.danger + " " + declaration.evidence
     check("danger=" in note and "quiet_restart_replay.py" in note and "MEASURED" in note,
-          "schedule: the quiet wait names its danger and the measurement that set it (%r)" % note[:120])
+          "control declaration: the quiet wait names its danger and the measurement that set it (%r)" % note[:120])
 
 
 NOTICE = {"type": "user", "timestamp": "2026-12-05T10:25:04.554Z", "promptSource": "system",

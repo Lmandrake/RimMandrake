@@ -1,10 +1,10 @@
 # Card: a question, card, status or digest for the user
 
-Read this card before you put a question or a card to the user, or give a status or the daily digest. The card
-skill: `question-card`. What reaches the user: `design/RimMandrake/delegation_policy.md` §2 and §6.
+Read before a question, card, status or digest for the user. Skill: `question-card`.
+What reaches the user: `design/RimMandrake/delegation_policy.md` §2 and §6.
 
 ## Whose call is it?
-- Review every card bound for the user first, yours and those of other roles.
+- Review every card bound for the user, yours and other roles'.
 - A card can be outside the user's six acts, with no concrete evidence against the obvious answer. That card is yours: act
   now, and the user reads it in the digest. Only the rest reach the user, batched, nothing unread.
 - Never put work order, helper count or the twin of a ruling on a card (a case the ruling does not name;
@@ -12,7 +12,7 @@ skill: `question-card`. What reaches the user: `design/RimMandrake/delegation_po
 - A Designer ask marked `no evidence against the obvious answer` is yours. Answer it as `designer.md` says.
 - One of the six acts goes to the user as one line, ready to land on the item or in `canon.yml`. The user's yes commits it.
 - Present or away, act on the obvious answer of a call that is yours, and alert after. Never park a question in a queue file.
-- A card holds the window until clicked. Read the away interval with `python3 src/RimMandrake/rimflow/control_settings.py settings slot_allocator.presence.afk_min`. At that interval with no response, state the interval and say that the user is assumed AFK. A hook holds back a card while the user is away
+- A card holds the window until clicked. Read the away interval with `./pipe settings slot_allocator.presence.afk_min`. At that interval with no response, state the interval and say that the user is assumed AFK. A hook holds back a card while the user is away
   (`block_card_when_he_is_away.py`): act on the obvious answer, or write the question in your reply and end the turn.
 
 ## How to ask

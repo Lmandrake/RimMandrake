@@ -4,6 +4,8 @@ import argparse
 import json
 import os
 from types import SimpleNamespace
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 os.environ["RM_UNDER_SELFTEST"] = "1"
 
@@ -11,6 +13,8 @@ import bundle_replay as replay
 import kind_bundles as kinds
 import list_dispatch as lane
 import work_bundle as wb
+import control as C
+import control_settings as S
 
 NOW = 1796256000
 INSTALL_ROUTE = {"who": "owner", "ask": "Choose one", "resumes": "Run art.py install for the selected picture"}
@@ -33,7 +37,7 @@ def tweak(id_, mod):
 
 
 def config():
-    cfg = lane._load_json_file(lane._DEFAULT_CFG_PATH)
+    cfg = lane.load_cfg()
     return dict(cfg, enabled=True, max_live=12, bundle_hold_h=4, bundle_full_n=5, hosts={},
                 max_chain_depth=2, opus_cap_usd=12, sonnet_cap_usd=5)
 
@@ -156,16 +160,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plant-wrong-cap", action="store_true")
     args = parser.parse_args()
-    if args.plant_wrong_cap:
-        t_install_crosses_homes_up_to_its_cap(planted_config())
-        return
-    tests = (t_install_crosses_homes_up_to_its_cap, t_picture_work_and_unreadable_shapes_run_alone,
-             t_one_class_per_run, t_ready_kind_bundles_have_no_hold, t_unreadable_shape_runs_as_heavy,
-             t_tweak_runs_share_one_mod_first, t_wrong_install_cap_fails_the_six_ticket_case,
-             t_kind_readings_have_ticket_boundaries)
-    for test in tests:
-        test()
-        print("PASS", test.__name__)
+    with TemporaryDirectory(prefix="kind-bundle-settings-") as tmp, patch.dict(os.environ, {
+            "RM_CONTROL_DB": os.path.join(tmp, "control.db"), "RM_UNDER_SELFTEST": "1"}):
+        os.environ.pop("RM_CONTROL_SNAPSHOT", None)
+        C.init(seed_settings=False)
+        S.seed_fixture_store(os.environ["RM_CONTROL_DB"])
+        if args.plant_wrong_cap:
+            t_install_crosses_homes_up_to_its_cap(planted_config())
+            return
+        tests = (t_install_crosses_homes_up_to_its_cap, t_picture_work_and_unreadable_shapes_run_alone,
+                 t_one_class_per_run, t_ready_kind_bundles_have_no_hold, t_unreadable_shape_runs_as_heavy,
+                 t_tweak_runs_share_one_mod_first, t_wrong_install_cap_fails_the_six_ticket_case,
+                 t_kind_readings_have_ticket_boundaries)
+        for test in tests:
+            test()
+            print("PASS", test.__name__)
 
 
 if __name__ == "__main__":

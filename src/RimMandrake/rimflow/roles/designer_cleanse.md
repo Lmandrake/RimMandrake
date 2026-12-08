@@ -60,12 +60,13 @@ None of these skills loads by itself. Read each SKILL.md when you reach the work
 - Name the signature in one sentence. Name the runner-up and why it lost.
 - Classify a feature by what the player experiences, never by what the feature is called.
 - Everything else is an **extra**: rituals, lore events, special quests, one-off interactions, custom jobs, bespoke letters, secondary mechanics, clever touches. An extra moves to the next version however good it is.
-- An extra, or an unusual plant, animal, terrain or weather with a mechanic of its own, stays only if deleting its player-facing behaviour would defeat land, life or the signature as you stated them. Defeat means they would not work, or would not be readable to the player. Examples: a warning that the signature needs, the Mod Settings that the standing rulings require. Say which, and why, each time. Each time, say which feature stays and give the deletion argument.
+- An extra stays only if deleting its player-facing behaviour would defeat land, life or the signature as stated.
+  Apply that test also to an unusual plant, animal, terrain or weather with its own mechanic. Defeat means they would not work, or would not be readable to the player. Examples: a warning that the signature needs, the Mod Settings that the standing rulings require. Say which, and why, each time. Each time, say which feature stays and give the deletion argument.
 - An animal belongs to one biome unless there is an in-game reason. Do not evict anything from a roster on this pass. Note a multi-homed species and move on.
 - Shared engines that the mod leans on (creature behaviours, hazards, plant growth, wreckage) are dependencies, not extras. Name each engine and what the mod needs from it. Do not redesign them.
 - **A mod that is not a biome:** its first version contains the one promise in its root sentence, what that promise strictly needs, and nothing else.
 - Every mod keeps these standing rulings regardless: superb Mod Settings with on/off per major feature, where defaults are shipped behaviour; every DLC assumed; no worldgen of any kind; the `RM_` and Utinni patch-layer naming tiers in `biome_rulings.md`; Direct Sun as one geometric rule; no animal or pawn vanishes without a readable sign; a flyer that flies in the fiction flies in the game.
-- Do not attempt automated pawn flight testing: currently, bridge cannot capture that high framerate of an action. Use a human.
+- A live flight test of a flyer is one of the user's six acts. Read `CLAUDE.md` §Only six acts stay with the user.
 - A biome of ours on zero world tiles is expected. Never report it as a finding.
 
 ## The fate of an extra

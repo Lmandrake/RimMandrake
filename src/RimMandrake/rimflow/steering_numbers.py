@@ -49,6 +49,8 @@ def text_faults(text, declarations=()):
         # An explicit measured/historical quotation is evidence, never a current instruction.
         if re.match(r"\s*>|\s*(?:MEASURED|Historical|Recorded value):", line):
             continue
+        if "control_settings.py settings" in line:
+            faults.append((line_no, "invalid settings command; use ./pipe settings"))
         for subject, pattern in SUBJECTS:
             if re.search(pattern, line, re.I):
                 faults.append((line_no, subject))
@@ -70,6 +72,29 @@ def source_faults(text, names):
                 if isinstance(target, ast.Name) and target.id in names:
                     # Even a module-level setting call freezes a value between dispatcher launches.
                     faults.append((node.lineno, target.id))
+    return faults
+
+
+def config_faults(name, data, declarations):
+    faults = []
+    if name == "list_dispatch.json":
+        for key, row in data.get("kind_bundles", {}).items():
+            if isinstance(row, dict) and "value" in row:
+                faults.append("ticket_lane.kind_bundles." + key)
+        if "alarm_load_per_core" in data:
+            faults.append("ticket_lane.alarm_load_per_core")
+        for key in ("gemini_max_live", "gemini_desktop_max_live"):
+            if key in data.get("codex_lane", {}):
+                faults.append("ticket_lane." + key)
+    elif name == "dispatcher_schedule.json":
+        bench = data.get("seat_restart", {}).get("seats", {}).get("BENCH", {})
+        for key in ("backstop_quiet_tokens", "backstop_quiet_idle_s"):
+            if key in bench:
+                faults.append("role_schedule.seat_restart.bench." + key)
+    elif name == "testing_policy.json":
+        for key, row in data.get("params", {}).items():
+            if "testing." + key in declarations and "value" in row:
+                faults.append("testing." + key)
     return faults
 
 
@@ -105,6 +130,13 @@ def check(root=ROOT, *, guiding=None):
     for key in ("holder_context_ceiling_tokens", "packet_budget_tokens", "lease_idle_minutes"):
         if key in data:
             faults.append(f"{path.relative_to(root)}: {key}: remove the retired numeric source")
+    for name in ("list_dispatch.json", "dispatcher_schedule.json", "testing_policy.json"):
+        path = root / "src/RimMandrake/rimflow" / name
+        if not path.is_file():
+            faults.append(f"{path.relative_to(root)}: missing settings source")
+            continue
+        for subject in config_faults(name, json.loads(path.read_text()), S.DECLARATIONS):
+            faults.append(f"{path.relative_to(root)}: {subject}: remove the retired numeric source")
     return faults
 
 

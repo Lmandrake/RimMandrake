@@ -1,7 +1,7 @@
 # Card: a walk with him, a showing or an early look
 
-Read this card for the user's walk of a mod, a look you stage, or an early look on the page.
-The rules of a walk: `CLAUDE.md` §One walk may cover several mods, §Mod development runs on small lists and §There are
+Read before a walk, staged look or early look.
+Walk rules: `CLAUDE.md` §One walk may cover several mods, §Mod development runs on small lists and §There are
 several live games.
 
 ## Before the walk
@@ -23,18 +23,18 @@ several live games.
   running: `python3 src/RimMandrake/rimflow/judge_beside.py look <Mod> live_game --sha <sha> --game <game>`.
 
 ## During the walk
-- The user can be your hands in the game: "spawn me one and I'll read it back" beats a quicktest and a reload.
+- The user can be your hands: "spawn me one and I'll read it back" saves a quicktest and reload.
 - The user's game-state sentence: run `./game --said "<his words>" <state>` at once. A restart you call: `./game --why
   "<your reason>" <state>`.
 - Pin each value the user passes: `python3 src/RimMandrake/Utils/look_notes.py pin <Mod> --id <PIN_ID> --said "<the user's
   words>" --cell <cell> --path <repo path> --regex "<one group: the value>"`. The next walk brief lists a moved pin,
   old by new.
 - A station fails: launch a live fixer at once, as a subagent of this window (the user's order for a walk sitting), on the
-  game in view. Explore, change, deploy and look together, passing on each finding as it comes. File no
-  ticket until there is more than a problem. Records, test rows and landing come after the user sees the fix work.
+  game in view. Explore, change, deploy and look together. Share each finding as it comes. File no
+  ticket until there is more than a problem. Record and land after the user sees the fix work.
   The hook `block_agent_over_slots.py` reads the away interval and the helper limit from the control store.
-  Read `python3 src/RimMandrake/rimflow/control_settings.py settings slot_allocator.presence.afk_min` and
-  `python3 src/RimMandrake/rimflow/control_settings.py settings slot_allocator.conductor_window.cap_n`.
+  Read `./pipe settings slot_allocator.presence.afk_min` and
+  `./pipe settings slot_allocator.conductor_window.cap_n`.
 
 ## After the walk
 - Run `./pipe on game:ArchBig --why "walk over"` (or the game you held).

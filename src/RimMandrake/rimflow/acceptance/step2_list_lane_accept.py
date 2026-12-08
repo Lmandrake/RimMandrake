@@ -12,9 +12,11 @@ Contract: a new module src/RimMandrake/rimflow/list_dispatch.py with its setting
            "runs": {id: {"live": [unit], "ended": [unit]}}, "other_live": int (mod and nightly-test runs)}
     each row {"item", "decision", "why"}; a "stopped" row also has "need": {"outcome", "why_not_recovered",
     "smallest_act"}, all three non-empty.
-  load_cfg() -> the shipped settings; every numeric limit NAME has a "_NAME_doc" that names the danger it guards.
+  load_cfg() -> the shipped settings; each store-backed numeric limit has declaration danger and evidence.
+                A versioned numeric limit keeps its "_NAME_doc" beside the code.
 Expected: PASS 20/20. Watched failing 0/20 on 5a64425b3ae8 (list_dispatch.py absent); moved here green."""
 import os
+from dataclasses import replace
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -41,6 +43,36 @@ def run(items, runs=None, st=None, cfg=None, account=(True, ""), other_live=0):
 def dec(items, iid="A", **kw):
     rows, launches = run(items, **kw)
     return rows[iid]["decision"], launches
+
+
+def limits_have_dangers(cfg, declarations):
+    for key, value in cfg.items():
+        if not isinstance(value, (int, float)) or isinstance(value, bool) or key.startswith("_"):
+            continue
+        declaration = declarations.get("ticket_lane." + key)
+        if declaration is not None:
+            if not declaration.danger.strip() or not declaration.evidence.strip():
+                return False
+        elif not str(cfg.get("_%s_doc" % key) or "").strip():
+            return False
+    return "max_live" in cfg and "max_chain_depth" in cfg
+
+
+def shipped_limits_and_missing_danger_control():
+    if LD is None:
+        raise RuntimeError(why)
+    import control_settings as S
+    cfg = LD.load_cfg()
+    if not limits_have_dangers(cfg, S.DECLARATIONS):
+        return False
+    # The check must still refuse a moved setting whose declaration lost its danger or evidence.
+    name = "ticket_lane.max_live"
+    for missing in ("danger", "evidence"):
+        planted = dict(S.DECLARATIONS)
+        planted[name] = replace(planted[name], **{missing: ""})
+        if limits_have_dangers(cfg, planted):
+            return False
+    return True
 
 
 ENDED = {"items": {"A": {"attempts": [{"unit": "u1", "failed": None, "next": None}]}}}
@@ -88,8 +120,5 @@ H.check("an unreadable ledger is one blind row and no launch",
         lambda: (lambda rl: len(rl[0]) == 1 and next(iter(rl[0].values()))["decision"] == "blind" and rl[1] == [])(
             (lambda rows, launches: ({r["item"]: r for r in rows}, launches))(
                 *LD.decide(dict(CFG), {"items": {}}, {"items": None, "runs": {}, "other_live": 0}, NOW))) if LD else (_ for _ in ()).throw(RuntimeError(why)))
-H.check("each shipped numeric limit names the danger it guards",
-        lambda: (lambda c: all(str(c.get("_%s_doc" % k) or "").strip() for k, v in c.items()
-                               if isinstance(v, (int, float)) and not isinstance(v, bool) and not k.startswith("_"))
-                 and "max_live" in c and "max_chain_depth" in c)(LD.load_cfg() if LD else (_ for _ in ()).throw(RuntimeError(why))))
+H.check("each shipped numeric limit names the danger it guards", shipped_limits_and_missing_danger_control)
 H.done(20)

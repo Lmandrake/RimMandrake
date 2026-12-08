@@ -73,7 +73,7 @@
 - Never ask the user to predict what a look at the running mod would measure.
 - **Silence never advances.** `waiting_owner` holds until an owner event naming the item arrives.
 - **Away, you park.** To park a concept is to stop all work on it until the user's word or the Conductor's act on its item. No Designer run and no judge runs on a parked concept.
-- Read the away interval with `python3 src/RimMandrake/rimflow/control_settings.py settings slot_allocator.presence.afk_min`. The user is away when the recorded mode is afk, the measured gap since the user's last response reaches that interval, or the gap cannot be measured. State the measured interval when assuming AFK.
+- Read the away interval with `./pipe settings slot_allocator.presence.afk_min`. The user is away when the recorded mode is afk, the measured gap since the user's last response reaches that interval, or the gap cannot be measured. State the measured interval when assuming AFK.
 - While the user is away, park the concept when a step ends in the user's answer. Park it also at the coverage judge's second refusal.
 - Give a parked concept one plain page for the user (`park_summary.md`).
 - A judge-and-rework loop parks the concept the same way at twice the item's cap (the concept's budget cap), attended or not.
