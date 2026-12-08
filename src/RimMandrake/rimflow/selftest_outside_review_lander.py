@@ -662,6 +662,24 @@ def t_a_zero_finding_def_audit_lands():
         code, r = w.tick()
         check(by(r, "DEF_AUDIT_Z3")["class"] == "refused" and w.origin_text(AUD + "Z3.md") is None,
               "a reader's refused receipt keeps a zero-finding audit off main", by(r, "DEF_AUDIT_Z3"))
+
+        # contradictory zero + non-zero counts, nested paths, and merge conflicts all wait
+        w.branch("DEF_AUDIT_CONTRA_F", {AUD + "ContraF.md": "- Result: AUDIT 0\n\nread: 2 XML files; findings: 1; could not look: 0\n"})
+        w.branch("DEF_AUDIT_CONTRA_A", {AUD + "ContraA.md": "- Result: AUDIT 2\n\nread: 2 XML files; findings: 0; could not look: 0\n"})
+        w.branch("DEF_AUDIT_SUB", {AUD + "sub/Nested.md": z1})
+        w.branch("DEF_AUDIT_CONFLICT", {AUD + "Z1.md": z1.replace("No findings.", "Branch note.")})
+        w.main_commit({AUD + "Z1.md": z1.replace("No findings.", "Main note.")}, "main edits Z1 report")
+        git(w.land, "pull", "-q", "--rebase", "origin", "main")
+        code, r = w.tick()
+        for name, path in (("CONTRA_F", "ContraF.md"), ("CONTRA_A", "ContraA.md"), ("SUB", "sub/Nested.md")):
+            b = by(r, "DEF_AUDIT_" + name)
+            check(b["class"] == "waits" and path in b["why"], "%s waits, named with %s" % (name, path), b)
+            check(w.origin_text(AUD + path) is None, "%s stays off main" % name)
+        conflict = by(r, "DEF_AUDIT_CONFLICT")
+        check(conflict["class"] == "waits" and (AUD + "Z1.md") in conflict["why"],
+              "a conflicting audit report waits, named with its path", conflict)
+        check(w.origin_text(AUD + "Z1.md") == z1.replace("No findings.", "Main note."),
+              "main's version of the conflicting audit report stays unchanged", w.origin_text(AUD + "Z1.md"))
     finally:
         w.done()
 
