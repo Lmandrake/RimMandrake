@@ -150,7 +150,7 @@ def violations(kinds, idx, L, sha_of, deleg: set = frozenset()) -> list[dict]:
         if k["mod"] is None:
             continue
         prim_shas = {sha_of(p) for tp in k["primary"] for p in pngs(k["mod"], tp).values()}
-        if not prim_shas or not approved(idx, L, k, prim_shas):
+        if not approved(idx, L, k, prim_shas):
             continue
         for tp in k["alternates"]:
             if tp in k["primary"]:
@@ -198,6 +198,16 @@ def fixture_check(L) -> list[str]:
         v = violations(kinds, FakeIdx(), L, sha_of)
         if len(v) != 3:
             fails.append(f"fixture: frog alternate at 80% should give 3 violations, got {len(v)}")
+        # A second approved kind can use primary art supplied by a dependency.
+        shared = Path(td) / "Dependency" / "Textures" / "X"
+        shared.mkdir(parents=True)
+        (shared / "SharedBeast_south.png").write_bytes(b"good-south")
+        external = {**kinds[0], "def": "FX_SharedBeast", "primary": ["X/SharedBeast"]}
+        v = violations([*kinds, external], FakeIdx(), L, sha_of)
+        external_facings = {x["facing"] for x in v if x["def"] == external["def"]}
+        if external_facings != {"east", "north", "south"}:
+            fails.append(f"fixture: owner-approved kind with external primary should flag all frog facings, "
+                         f"got {sorted(external_facings)}")
         for fc in ("east", "north", "south"):
             (mod / "Textures" / "X" / f"BeastW_{fc}.png").write_bytes(b"good-" + fc.encode())
         v = violations(scan_kinds(Path(td)), FakeIdx(), L, sha_of)
