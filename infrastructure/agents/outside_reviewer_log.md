@@ -4700,3 +4700,12 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, in sync at `ccee353d3`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2297 matched`: `infrastructure/state/judge_calibration/coverage_judge.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files under `infrastructure/agents/outside_review/rulings_digest/*.md`), and Kind 5 def audit (0 XML files changed under `src/` since `7e410d19be0`; all 136 mods under `src/` current). Proceeding to Kind 3 unread pipeline file.
 - landed: main (with this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+## SCAN_UNREAD_PIPELINE coverage_judge.json (1 file)   Mon Dec  7 19:46:22 PST 2026
+- files: infrastructure/state/judge_calibration/coverage_judge.json
+- result: CLEAN
+- what: Read `coverage_judge.json` whole against `judge-calibration-folder/boundary.md`, `keep-judge-authority/boundary.md`, and `coverage-calibration/boundary.md`. Its hash `247c7c92068a8ff8` matches its narrowed brief (`stale` is False, `advisory` is False). All 12 planted cases ran and matched. `calibrate --no-run`, `selftest_judge_authority.py`, `selftest_judge_calibration.py`, `selftest_calibration_rows_current.py`, and `selftest_coverage_calibration.py` passed. Marked clean at `36e1cede82e`. `gemini_scan_census.py` reads `RESULT: 2 left of 2297 matched`.
+- landed: main (with this log entry and clean record)
+- machine: nothing
