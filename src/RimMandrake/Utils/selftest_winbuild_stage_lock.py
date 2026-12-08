@@ -242,7 +242,7 @@ def main_atmos_fresh_stage():
         WB.run_dotnet = lambda csproj_win, cwd, config, extra: 0
         WB.built_outputs = lambda tree, since: []
         WB.source_sha = lambda paths: ("0" * 40, False)
-        kernel.DOTNET = (sys.executable,)
+        kernel._find_dotnet = lambda: sys.executable       # the kernel finds dotnet.exe by _find_dotnet (6f6918b8bc9)
         kernel.subprocess.run = run
         try:
             rc = kernel.main()

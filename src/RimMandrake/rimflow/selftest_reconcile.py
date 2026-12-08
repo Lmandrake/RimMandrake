@@ -142,7 +142,7 @@ def file_ready(iid, seat="BENCH"):
 def release_offer(out, iid, seat="BENCH"):
     """Give back the lease a non-peek `next` took (step 3), so the next call sees it."""
     import re as _re
-    m = _re.search(r"lease token (\S+)", out)
+    m = _re.search(r"lease token ([A-Za-z0-9._-]+)", out)
     assert m, "next reserved nothing:\n" + out
     ok("release", iid, "--token", m.group(1), seat=seat)
 
