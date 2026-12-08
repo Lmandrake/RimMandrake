@@ -316,6 +316,7 @@ def t_routed_load_rise_at_pickup_stays_queued():
     packet = dict(item=ITEM, title=item["title"], effect=None, provider="gemini",
                   attempt=ITEM + "-route", brief="", model="gemini-test")
     with patch.object(CL, "hand_facts", return_value=facts), patch.object(LD, "load_cfg", return_value=cfg), \
+            patch.object(WJ, "local_host", return_value=WR.ARCH), \
             patch.object(WJ, "local_room", return_value={"load": 15.0, "cores": 14}):
         reply = WJ.run(packet)
         assert reply["state"] == "queued" and "load average 15.0" in reply["reason"], reply
@@ -343,7 +344,8 @@ def t_routed_ends_wake_the_conductor_once():
                 fx = {"codex_alive": lambda _: False, "gemini_available": lambda: False,
                       "whole_unit_end": lambda _: end,
                       "codex_remote_read": lambda h, a: {"alive": False, "result": result, "finished_at": NOW, "end": end},
-                      "codex_notice": lambda: None, "codex_advice": lambda: {"state": "OK"}}
+                      "codex_notice": lambda: None, "codex_advice": lambda: {"state": "OK"},
+                      "enabled": lambda: True, "end_check": lambda _: None}
                 for clock in (NOW, NOW + 10):
                     st = {"codex_lane": {"items": {ITEM: dict(record)}}}
                     CL.step({}, st, {"items": {}, "runs": {}}, clock, fx, True, (True, "open"))
@@ -391,7 +393,7 @@ def t_routed_showings_name_the_source_and_return_home():
     import whole_jobs as WJ
 
     with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ):
-        root = Path(directory)
+        root = Path(directory).resolve()
         showings = root / "SteveDesktop" / "showings"
         source = showings / "ember" / "pick.png"
         source.parent.mkdir(parents=True)
@@ -426,6 +428,26 @@ def t_routed_showings_name_the_source_and_return_home():
         assert home.is_file() and home.read_bytes() == source.read_bytes(), artifacts
         assert [row.get("home") for row in artifacts if row["path"] == str(source)] == [
             str(archive / "ember" / "pick.png")]
+
+        # Transfer failure records copy_error and copy_retry=True without crashing, and clears them on recovery.
+        failed_row = {"path": str(source), "host": WR.STEVE, "showing": "ember/retry.png", "source": str(source)}
+        WJ.return_showings([failed_row], archive, lambda h, p, t: (_ for _ in ()).throw(OSError("SSH timed out")))
+        assert "home" not in failed_row and "SSH timed out" in failed_row.get("copy_error", ""), failed_row
+        assert failed_row.get("copy_retry") is True, failed_row
+        WJ.return_showings([failed_row], archive, transfer)
+        assert failed_row.get("home") == str(archive / "ember" / "retry.png"), failed_row
+        assert "copy_error" not in failed_row and "copy_retry" not in failed_row, failed_row
+
+        # Path escape and destination conflict record copy_error with copy_retry=False without overwriting.
+        escape_row = {"path": "/showings/../escape.png", "host": WR.STEVE, "showing": "../escape.png",
+                      "source": str(source)}
+        conflict = archive / "ember" / "conflict.png"
+        conflict.write_bytes(b"different existing bytes")
+        conflict_row = {"path": str(source), "host": WR.STEVE, "showing": "ember/conflict.png", "source": str(source)}
+        WJ.return_showings([escape_row, conflict_row], archive, transfer)
+        assert escape_row.get("copy_error") and escape_row.get("copy_retry") is False and "home" not in escape_row
+        assert conflict_row.get("copy_error") and conflict_row.get("copy_retry") is False and "home" not in conflict_row
+        assert conflict.read_bytes() == b"different existing bytes"
 
 
 def t_outside_citations_name_a_confirmed_machine():
@@ -477,6 +499,10 @@ def t_work_desktop_whole_job_needs_its_own_ready_receipt():
 
 
 def t_routed_claim_and_owned_files_return_together():
+    import gemini_worker as GW
+    import mod_work
+    import whole_jobs as WJ
+
     with tempfile.TemporaryDirectory() as directory, patch.object(LD, "sdir", return_value=directory), \
             patch.object(LD, "switch_refuses", return_value=None), \
             patch.dict(os.environ, RM_CONDUCTOR_LOG=str(Path(directory, "conductor.log"))):
@@ -499,13 +525,70 @@ def t_routed_claim_and_owned_files_return_together():
         assert tracked == [(ITEM, [path], True), (ITEM, [path], False)], tracked
         assert CL.claim_refusal(ITEM, st["codex_lane"]) is None
 
+        # owned_paths reads both ticket prose and brief and refuses globs, traversals, or non-backticked lines.
+        prose = "## Files owned by this job\n\n- `src/from_ticket.py`\n- `design/specs/ember/one_page.md`\n"
+        with patch.object(mod_work, "prose_of", return_value=(prose, None)):
+            assert WJ.owned_paths(ITEM, brief) == ["src/from_ticket.py", path]
+            for bad in ("src/*.py", "../escape.py", "/abs/path.py", ".git/config", "./src/a.py"):
+                try:
+                    WJ.owned_paths(ITEM, f"## Files owned by this job\n- `{bad}`\n")
+                except ValueError:
+                    pass
+                else:
+                    raise AssertionError(f"owned_paths accepted non-exact path {bad!r}")
+            try:
+                WJ.owned_paths(ITEM, "## Files owned by this job\n- src/no_backticks.py\n")
+            except ValueError:
+                pass
+            else:
+                raise AssertionError("owned_paths accepted non-backticked bullet")
+
+        # file_block_text and change_file_block publish the job's block and remove only that block on return.
+        other = "# Work Router job OTHER_ITEM\nsrc/other.py\n# End Work Router job OTHER_ITEM\n"
+        taken = WJ.file_block_text(other, ITEM, [path], True)
+        assert other in taken and f"# Work Router job {ITEM}\n{path}\n# End Work Router job {ITEM}\n" in taken
+        assert WJ.file_block_text(taken, ITEM, [path], False) == other
+
+        repo = Path(directory, "repo")
+        ho_path = repo / GW.HANDS_OFF_REL
+        ho_path.parent.mkdir(parents=True)
+        head_text = [other]
+        ho_path.write_text(head_text[0], encoding="utf-8")
+        published = []
+
+        def fake_run(argv, **_kw):
+            if argv[0] == "./sync":
+                return subprocess.CompletedProcess(argv, 0, "", "")
+            if argv[:2] == ("git", "show"):
+                return subprocess.CompletedProcess(argv, 0, head_text[0], "")
+            if argv[0] == "./publish":
+                published.append(argv)
+                head_text[0] = ho_path.read_text(encoding="utf-8")
+                return subprocess.CompletedProcess(argv, 0, "PUBLISHED deadbeef\n", "")
+            raise AssertionError(f"unexpected command: {argv}")
+
+        with patch.object(LD, "REPO", str(repo)), patch.object(WJ.subprocess, "run", side_effect=fake_run):
+            WJ.change_file_block(ITEM, [path], True)
+            assert ho_path.read_text(encoding="utf-8") == taken
+            assert len(published) == 1 and published[-1][-1] == GW.HANDS_OFF_REL
+            try:
+                WJ.change_file_block("CONFLICT_ITEM", [path], True)
+            except OSError as exc:
+                assert path in str(exc), exc
+            else:
+                raise AssertionError("change_file_block allowed a conflicting file take")
+            WJ.change_file_block(ITEM, [path], False)
+            assert ho_path.read_text(encoding="utf-8") == other
+            assert len(published) == 2 and published[-1][-1] == GW.HANDS_OFF_REL
+
 
 def t_remote_pickup_rechecks_archmagi_authority():
+    import gemini_lane as GL
     import whole_jobs as WJ
 
     item = {"title": "Waiting to pick up", "provider": "gemini"}
     packet = dict(item=ITEM, title=item["title"], provider="gemini", attempt=ITEM + "-late",
-                  brief="", effect=None, model="gemini-test", route_protocol=1)
+                  brief="", effect=None, model="gemini-4-neon-high", route_protocol=1)
     with tempfile.TemporaryDirectory() as directory, patch.object(WJ, "job_root", return_value=Path(directory)), \
             patch.object(CL, "hand_facts", return_value={"items": {ITEM: item}, "runs": {}}), \
             patch.object(WJ, "local_host", return_value=WR.STEVE), \
@@ -517,6 +600,42 @@ def t_remote_pickup_rechecks_archmagi_authority():
         assert reply["state"] == "queued" and "Archmagi says OFF" in reply["reason"], reply
         assert authority.call_args.args[:2] == (WR.ARCH, "pickup")
         assert not list(Path(directory).iterdir()), reply
+
+        # An unreadable Archmagi pickup reply also keeps the job queued instead of voiding or starting.
+        authority.side_effect = OSError("SSH timed out")
+        with patch.object(run_gemini_job, "run", return_value={"ok": True}) as runner:
+            reply = WJ.run(packet)
+        assert reply["state"] == "queued" and "COULD NOT LOOK" in reply["reason"] and not runner.called, reply
+
+    # Coordinator pickup authority rechecks claim identity, ticket gates, and provider account permission.
+    with tempfile.TemporaryDirectory() as directory, patch.object(LD, "sdir", return_value=directory), \
+            patch.object(WJ, "local_host", return_value=WR.ARCH), \
+            patch.object(WJ.time, "time", return_value=NOW):
+        sent = {"state": "sent", "attempt": packet["attempt"], "host": WR.STEVE,
+                "request": {"provider": "gemini", "model": "gemini-4-neon-high"}}
+        LD._write(str(Path(directory, "state.json")), {"codex_lane": {"items": {ITEM: sent}}})
+        claim = dict(item=ITEM, provider="gemini", model="gemini-4-neon-high",
+                     attempt=packet["attempt"], host=WR.STEVE)
+        assert WJ.pickup(dict(claim, attempt=ITEM + "-other"))["why"] == "the coordinator did not confirm this claim"
+        assert WJ.pickup(dict(claim, host=WR.ARCH))["why"] == "the coordinator did not confirm this claim"
+
+        with patch.object(CL, "hand_facts", return_value={"items": {ITEM: dict(item, off="pipe off")}, "runs": {}}):
+            assert WJ.pickup(claim) == {"why": "pipe off"}
+
+        exhausted = {GL.POOL: {"source": "MEASURED", "week_pct_left": 0.0,
+                               "week_resets_at": WR.AP.iso(NOW + 36000), "stale": False}}
+        with patch.object(CL, "hand_facts", return_value={"items": {ITEM: item}, "runs": {}}), \
+                patch.object(GL, "read_augur_pools", return_value=exhausted):
+            reply = WJ.pickup(claim)
+            assert reply["why"] and "0% weekly allowance left" in reply["why"], reply
+
+        codex_sent = {"state": "sent", "attempt": ITEM + "-cx", "host": WR.STEVE, "request": {"provider": "codex"}}
+        LD._write(str(Path(directory, "state.json")), {"codex_lane": {"items": {ITEM: codex_sent}}})
+        codex_claim = dict(item=ITEM, provider="codex", model=None, attempt=ITEM + "-cx", host=WR.STEVE)
+        with patch.object(CL, "hand_facts", return_value={"items": {ITEM: {"title": "T", "provider": "codex"}}, "runs": {}}), \
+                patch.object(CL, "read_advice", return_value={"state": "LINE", "why": "at leave line"}):
+            reply = WJ.pickup(codex_claim)
+            assert reply["why"] and "leave line" in reply["why"], reply
 
 
 def t_unreceived_remote_send_retries_the_same_attempt():
@@ -549,11 +668,11 @@ def t_routed_start_regions_preserve_gates():
     with tempfile.TemporaryDirectory() as directory, patch.object(LD, "sdir", return_value=directory), \
             patch.object(LD, "switch_refuses", return_value=None):
         lane = Path(directory, "state.json")
+        LD._write(str(lane), {"codex_lane": {"items": {}}})
         for status, host, provider, meter, load_state, same_order in product(
             ticket_states, (WR.ARCH, WR.STEVE), ("codex", "gemini"), ("OK", "LINE", "BLIND"), loads, (True, False)
         ):
             calls = []
-            LD._write(str(lane), {"codex_lane": {"items": {}}})
             order = provider if same_order else "claude"
             items = {} if status == "closed" else {ITEM: dict(ticket_states[status], title="Item", provider=order)}
             facts = {"items": items, "runs": {ITEM: {"live": True}} if status == "busy" else {}}
@@ -578,6 +697,8 @@ def t_routed_start_regions_preserve_gates():
             assert (reply["decision"], len(calls)) == ("queued" if accepted else "refused", int(starts)), (region, reply)
             if accepted and load_state == "unreachable" and (provider != "codex" or meter == "OK"):
                 assert "machine did not answer" in reply["why"], reply
+            if accepted:
+                LD._write(str(lane), {"codex_lane": {"items": {}}})
             covered.add(region)
         assert len(covered) == 7 * 2 * 2 * 3 * 5 * 2
 

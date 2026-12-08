@@ -293,10 +293,9 @@ def file_block_text(text, iid, paths, take):
 
 
 def change_file_block(iid, paths, take):
-    from gemini_worker import HANDS_OFF_REL, _parse_hands_off_lines, matching_hands_off
-
     if not paths:
         return
+    from gemini_worker import HANDS_OFF_REL, _parse_hands_off_lines, matching_hands_off
     repo = Path(LD.REPO)
     path = repo / HANDS_OFF_REL
 
@@ -428,13 +427,14 @@ def end_facts_of(unit, rec, now):
     except Exception:  # noqa: BLE001
         pass
     try:
-        import code_review_status as CRS
-        since = float(rec.get("at") or rec.get("queued_at") or now)
         owned = set(((rec.get("request") or {}).get("paths")) or ())
-        for path, flag in sorted(CRS.flags().items()):
-            when = HR.parse_iso(flag.get("ts"))
-            if path in owned and when is not None and when.timestamp() >= since:
-                finding.append(path)
+        if owned:
+            import code_review_status as CRS
+            since = float(rec.get("at") or rec.get("queued_at") or now)
+            for path, flag in sorted(CRS.flags().items()):
+                when = HR.parse_iso(flag.get("ts"))
+                if path in owned and when is not None and when.timestamp() >= since:
+                    finding.append(path)
     except Exception:  # noqa: BLE001
         pass
     return refused, finding
