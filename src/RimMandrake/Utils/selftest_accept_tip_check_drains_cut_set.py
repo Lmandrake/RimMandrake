@@ -16,6 +16,8 @@ Scenarios (all on isolated local Git fixtures and a temporary RM root; no live s
    and the following run finishes the remaining checks and moves the pointer.
 4. lone_attempt_within_budget_then_fits_remaining_checks: when the lone cut check finishes with budget left, the same
    run fits and runs the other open checks inside the remaining budget and moves the pointer.
+5. lone_attempt_leaves_oversized_check_pending: an 8 s estimate fits the original 10 s budget, but stays pending
+   when the lone attempt consumes 6 s.
 """
 import atexit
 import contextlib
@@ -254,10 +256,48 @@ def lone_attempt_within_budget_then_fits_remaining_checks():
         "expected all 5 checks green and pointer moved in one run: %s %s" % (r, out[-400:]))
 
 
+
+def lone_attempt_leaves_oversized_check_pending():
+    fresh_root()
+    cut, pending = "check_a_cut.py", "check_b_pending.py"
+    clone, first, tip = make_fixture("remaining_budget", {cut: "print('ok')\n", pending: "print('ok')\n"})
+    VP.write(first, ROOT)
+    seed_record({cut: 1.0, pending: 8.0})
+    write_state({
+        "tip": tip,
+        "base": first,
+        "finished": False,
+        "done": [],
+        "green_at": [],
+        "deadline_cut": [cut],
+    })
+
+    elapsed = 0.0
+    real_run = TC._run
+    start = time.monotonic()
+
+    def run_and_advance(*args, **kwargs):
+        nonlocal elapsed
+        result = real_run(*args, **kwargs)
+        elapsed = 6.0
+        return result
+
+    # Advance only the tip-check clock after the lone attempt. The fixture subprocesses use real time.
+    with mock.patch.object(TC, "time", wraps=time) as clock, \
+            mock.patch.object(TC, "_run", side_effect=run_and_advance):
+        clock.monotonic.side_effect = lambda: start + elapsed
+        reading, out = run_tip(clone, budget_s=10.0, workers=1)  # budget: fixture
+
+    assert reading["ran"] == [cut] and reading["green"] == [cut] and reading["left"] == 1, (
+        "8 s check must stay pending with 4 s left: %s %s" % (reading, out[-400:]))
+    assert not reading["moved"] and VP.sha(ROOT) == first, "pointer must stay while the oversized check is pending"
+
+
 SCENARIOS = [
     drains_50_cut_checks_in_600s_budget,
     only_started_and_cut_check_joins_deadline_cut_and_retries_alone,
     lone_attempt_within_budget_then_fits_remaining_checks,
+    lone_attempt_leaves_oversized_check_pending,
 ]
 
 
