@@ -80,14 +80,16 @@ By tool family: Git, publish and clones · Ledger, rimflow, handoffs and lessons
   - Under disabled features, a refused tool appears only as an `error` item ('Code Mode is unavailable...'). The
     refusal also shows on stderr as `tools::router: error=`.
   - When tools are meant to be off, a transcript-vetting tool must treat any command_execution as a violation.
-- **GPT review misses most defects and times out often; Opus is the second reader.** Measured on 4 builder diffs with
-  9 known later-found defects:
-  - an Opus subagent caught 8 of 9, in 33-59 s (mean 48 s);
-  - `gpt_consult` at default effort, with the diff only, caught 2 of 9, in 20-53 s;
-  - 7 of 48 logged GPT calls (15%) hit the 500 s timeout with no answer, and 3 more were near-empty.
-
-  The sample is n=4, and the ground truth came from tester and GPT rounds. So the result is indicative. Use an Opus
-  second reader on every review, not only when GPT is slow.
+- **Diff-only `gpt_consult` missed most defects, whereas Codex and Gemini both pass the `roles/code_review.md` calibration with the boundary page inlined.**
+  - Diff-only (n=4 builder diffs, 9 later-found defects, another prompt): an Opus subagent caught 8 of 9 in 33-59 s
+    (mean 48 s), while `gpt_consult` at default effort with the diff only caught 2 of 9 in 20-53 s; 7 of 48 logged GPT
+    calls (15%) hit the 500 s timeout with no answer and 3 more were near-empty.
+  - With `roles/code_review.md` and the boundary page inlined (`code_review_calibration.py`, 35 claims, brief hash
+    `f52a441dba5f0978`, 2026-12-08): Codex (`gpt-6.1-sol`) read `CALIBRATED` (2/2 agreed real, 0/8 agreed polish,
+    31/35 exact labels, 15/16 real caught, 129 s) and Gemini (`gemini-4-neon-high`) read `CALIBRATED` (2/2 agreed real,
+    0/8 agreed polish, 32/35 exact labels, 16/16 real caught, 360 s); Claude was `UNMEASURED` in that run.
+  - Send full files and the boundary page under `roles/code_review.md` rather than bare diffs alone. No code-review
+    provider reservation is recorded in `router.reservations` without a calibration showing a provider measures worse.
 - **`codex.exe` with expired ChatGPT auth prints a plausible session header, then 401 refresh-token spam, and exits
   1.** Grade the answer body, not the header.
   - Re-login is the agent's act. `python3 ~/dev/Dispatch/providers/chatgpt/bin/gpt_door.py renew --side

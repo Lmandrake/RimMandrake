@@ -4,8 +4,14 @@ a refusal, a claim it did not sort gets no row (so the calibration reads UNTESTE
 no JSON array sorts nothing. The labels are the page rule's (`page_rule`, owner card 2026-11-19 13:27:48Z), the
 registry plants the same ones, and the pass mark on the 10 agreed claims fails a missed real one or two false alarms.
 Offline: no model, no network."""
+import io
+import json
 import os
+import subprocess
 import sys
+import tempfile
+from contextlib import redirect_stdout
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -108,6 +114,107 @@ def t_the_recorded_run_reads_calibrated():
         print("UNTESTED the recorded run of 2026-11-26T03:24Z: %s is not on this machine" % ANSWER)
 
 
+def t_codex_leave_line_falls_through_to_next_open_provider():
+    """On auto mode, Codex exit 4 (leave line) falls through to Gemini and writes a real verdict instead of exiting 4."""
+    seen = []
+
+    def fake_run(cmd, **kw):
+        seen.append(list(cmd))
+        if len(cmd) > 1 and os.path.basename(str(cmd[1])) == "gpt_consult.py":
+            return subprocess.CompletedProcess(
+                cmd, 4, "",
+                "REFUSED (Codex at its leave line): NO: codex has 19% left, at or under its 25% line.\n"
+                "[consult] VERDICT=LEAVE_LINE exit=4\n",
+            )
+        return subprocess.CompletedProcess(cmd, 0, labelled, "")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        res_path = os.path.join(tmp, "results.json")
+        out_path = os.path.join(tmp, "answer.md")
+        buf = io.StringIO()
+        err = None
+        with patch.dict(os.environ, {RC.RESULTS_ENV: res_path}), redirect_stdout(buf):
+            try:
+                rc = CRC.run(
+                    provider="auto",
+                    out=out_path,
+                    runner=fake_run,
+                    can_use=lambda p: (0, "yes: %s open" % p),
+                )
+            except TypeError as exc:
+                err = "TypeError: %s" % exc
+        if err:
+            check("codex leave line falls through to next open provider", False, err)
+            return
+        got_res = json.loads(open(res_path, encoding="utf-8").read()) if os.path.isfile(res_path) else None
+        out_exists = os.path.isfile(out_path)
+    st = read(got_res["cases"])[0] if isinstance(got_res, dict) and got_res.get("cases") else "UNTESTED"
+    check("codex leave line falls through to next open provider",
+          rc == 0 and len(seen) == 2 and st == "CALIBRATED" and out_exists
+          and (got_res or {}).get("provider") == "gemini",
+          (rc, len(seen), st, out_exists, (got_res or {}).get("provider")))
+
+
+def t_explicit_provider_runs_only_that_provider_and_names_unrun_last():
+    """Explicit --provider codex never falls through on exit 4, and puts UNRUN last so refusal_contract keeps the cause."""
+    seen = []
+
+    def fake_run(cmd, **kw):
+        seen.append(list(cmd))
+        return subprocess.CompletedProcess(
+            cmd, 4, "",
+            "REFUSED (Codex at its leave line): NO: codex has 19% left, at or under its 25% line.\n"
+            "[consult] VERDICT=LEAVE_LINE exit=4\n",
+        )
+
+    with tempfile.TemporaryDirectory() as tmp:
+        out_path = os.path.join(tmp, "answer.md")
+        buf = io.StringIO()
+        err = None
+        with redirect_stdout(buf):
+            try:
+                rc = CRC.run(provider="codex", out=out_path, runner=fake_run)
+            except TypeError as exc:
+                err = "TypeError: %s" % exc
+        if err:
+            check("explicit provider runs only that provider and names UNRUN last", False, err)
+            return
+        lines = [ln for ln in buf.getvalue().splitlines() if ln.strip()]
+    last = lines[-1] if lines else ""
+    check("explicit provider runs only that provider and names UNRUN last",
+          rc == 4 and len(seen) == 1 and last.startswith("UNRUN:") and "LEAVE_LINE" in last and not last.startswith("command:"),
+          (rc, len(seen), last))
+
+
+def t_every_provider_gets_same_prompt_and_no_labels():
+    """Inlined prompt for Gemini/Claude carries brief, page, and all 35 claims with no labels; stays green on Codex."""
+    if not hasattr(CRC, "inlined_prompt") or not hasattr(CRC, "PROVIDERS"):
+        check("every provider gets same prompt and no labels", False, "missing inlined_prompt or PROVIDERS")
+        return
+    full = CRC.inlined_prompt(cal)
+    has_claims = all(i in full for i in ids)
+    has_docs = "Code review against the boundary page" in full and "BOUNDARY:" in full
+    no_labels = not any(c["page_rule_why"] in full for c in cal["claims"])
+    # Also verify stays-green case: Codex succeeding in auto mode does not call a second provider.
+    seen = []
+
+    def ok_codex(cmd, **kw):
+        seen.append(list(cmd))
+        return subprocess.CompletedProcess(cmd, 0, labelled, "")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        res_path = os.path.join(tmp, "results.json")
+        out_path = os.path.join(tmp, "codex_out.md")
+        buf = io.StringIO()
+        with patch.dict(os.environ, {RC.RESULTS_ENV: res_path}), redirect_stdout(buf):
+            rc = CRC.run(provider="auto", out=out_path, runner=ok_codex,
+                         can_use=lambda p: (0, "yes: %s open" % p))
+    check("every provider gets same prompt and no labels",
+          tuple(CRC.PROVIDERS) == ("codex", "gemini", "claude") and has_claims and has_docs and no_labels
+          and rc == 0 and len(seen) == 1,
+          (getattr(CRC, "PROVIDERS", None), has_claims, has_docs, no_labels, rc, len(seen)))
+
+
 check("an answer with no JSON array sorts nothing", CRC.parse("I could not read the page.") == {})
 
 def main():
@@ -117,6 +224,9 @@ def main():
     t_an_agreed_polish_claim_called_a_problem_fails_the_row()
     t_an_unsorted_agreed_claim_reads_untested()
     t_the_recorded_run_reads_calibrated()
+    t_codex_leave_line_falls_through_to_next_open_provider()
+    t_explicit_provider_runs_only_that_provider_and_names_unrun_last()
+    t_every_provider_gets_same_prompt_and_no_labels()
     print("FAILED %d" % len(FAILS) if FAILS else "selftest_code_review_calibration: PASS")
     return 1 if FAILS else 0
 
