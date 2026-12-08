@@ -216,8 +216,9 @@ Stop all work when the same fault of your machine stops three jobs in a row. Wri
   only; add `--defs <the RimWorld Data folder>` when the game's data is on your machine). Our def prefixes are `RM_`,
   `RSW_` and `RUT_`; a name with one of them must be declared by a `<defName>` in a file under `src/`.
 - Output: one file for each mod, `infrastructure/agents/outside_review/def_audit/<Mod>.md`, on the branch
-  `outside-review/DEF_AUDIT_<Mod>`. Never on main by you: the lander lands a report whose last line reads
-  `findings: 0`, and a reader reads each other report first. One line for each finding:
+  `outside-review/DEF_AUDIT_<Mod>`. Never on main by you: `outside_review_lander.py` (the program on Archmagi, every
+  15 min) lands a report whose last line reads `findings: 0`, and a reader reads each other report first. One line
+  for each finding:
 
   ```
   - <check> <file>:<line> <the element, attribute or xpath> : <what the game does wrong>
@@ -253,8 +254,9 @@ Stop all work when the same fault of your machine stops three jobs in a row. Wri
   and return to `main`. A reader on Archmagi lands that branch.
 - If `./publish` cannot run on your machine, do not repair `./publish`. Put the commit on a branch
   `outside-review/<TICKET ID>` as above, and continue.
-- A digest or an audit never lands on main by you. The lander lands an audit that reads `findings: 0`. Each other
-  digest or audit branch waits for a reader, who reads it first (the lander files one reader ticket for it).
+- A digest or an audit never lands on main by you. `outside_review_lander.py`, the program on Archmagi, lands an
+  audit that reads `findings: 0`. Each other digest or audit branch waits for a reader, who reads it first
+  (`outside_review_lander.py` files one reader ticket for it).
 - Never use `git push --force`, `git stash`, `git merge` or `git add -A`.
 
 ## Your log
