@@ -3356,3 +3356,35 @@ Owed: the census of such places and their repairs, item
 `RIMMANDRAKE_MAKE_PIPELINE_JOINTS_WORK_FOR_ANY_PROVIDER`.
 
 Ledger: RIMMANDRAKE_MAKE_PIPELINE_JOINTS_WORK_FOR_ANY_PROVIDER
+
+## A record that a pipeline component writes stands alone
+
+The user's ruling of 2026-12-07, in the design talk on the one-decider, about the result template of a job:
+"That's a general principle actually. The output templates the pipeline components write should be exposed to
+binding language to avoid nonsense in their freeform reports and their chosen words to report templated parameters.
+They should stand alone in terms of legibility later on to other processes and debuggers."
+
+The ruling covers each record that a pipeline component writes for another program or for a person who debugs: the
+result of a job (`design/specs/2026-12-07-one-decider/result_template.md`), a hand-off record, an end record, a
+`DONE.md`, a status line and a wait reason.
+
+- **Each record stands alone.** A reader with no other context can tell what the record is about, what happened
+  and what to do. Each line names its subject. A line uses no pronoun for a thing outside the line, no term that
+  the reader cannot find in one step, and no word that the writer coined in the run.
+- **A templated value takes its word from a fixed list.** The template names the allowed values of each field
+  that has a fixed set. A writer never coins a value. A value that says a reading failed states the plain
+  cause, for example `NOT READ: the clone is behind origin`.
+- **Free text goes through the binding-language check.** The writer runs the check on the free text of its
+  record before the writer ends (`src/RimMandrake/Utils/guiding_prose.py`). The check returns each fault with its
+  repair, and the writer repairs the fault in the same run.
+- **The check is strict at the writer and refuses nothing at a reader.** A fault of language is a fault of form
+  (§A fault of form is repaired where it is found). A reader takes the record as written, notes the fault and
+  moves the work.
+
+The case that brought it, 2026-12-07: the status of two Gemini jobs read "COULD NOT LOOK: Work Desktop receipt:
+fatal: path ...". The user asked for plainer words than "could not look", such as words about git or repos.
+
+Owed: the check in the result tool (`RIMMANDRAKE_BUILD_RESULT_TEMPLATE_CHECK_FOR_EVERY_JOB_END`) and the same
+check for the other records (`RIMMANDRAKE_PUT_COMPONENT_RECORDS_THROUGH_BINDING_LANGUAGE_CHECK`).
+
+Ledger: RIMMANDRAKE_DESIGN_WITH_THE_USER_THEN_COMMISSION_ONE_DECIDER

@@ -240,6 +240,15 @@ These rules apply in every session, whatever the work.
 - Reserve a job for one model or harness only on evidence that the others do it worse or cannot do it. Record the reservation in the guard that enforces it and on the component's boundary page: the job, the provider, the evidence, the date. A guard that refuses a provider with no such record is a defect.
 - Full text: `design/RimMandrake/standing_rulings.md` §Any provider can do any pipeline job.
 
+### A record that a pipeline component writes stands alone
+
+- This rule covers each record that a pipeline component writes for another program or for a debugger: a job result, a hand-off record, an end record, a `DONE.md`, a status line and a wait reason.
+- Write each record so that a reader with no other context can tell what happened and what to do. Each line names its subject.
+- Take the value of a templated field from the fixed list of the template. Never coin a value. A value for a failed reading states the plain cause.
+- Before a writer ends, the writer runs the binding-language check (`src/RimMandrake/Utils/guiding_prose.py`) on the free text of its record and repairs each fault in the same run.
+- A reader never refuses a record for a fault of language (§A fault of form is repaired where it is found).
+- Full text: `design/RimMandrake/standing_rulings.md` §A record that a pipeline component writes stands alone.
+
 ### One Codex door
 
 - Send all Codex work through Dispatch's door (`gpt_door.py ask`, `image`, `agent`), on the one sign-in folder `~/.codex`. Never copy an `auth.json` or make a second sign-in folder. No API key pays for anything. Full text: `design/RimMandrake/standing_rulings.md` §One Codex door, one sign-in.

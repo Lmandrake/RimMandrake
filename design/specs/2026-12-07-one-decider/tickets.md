@@ -73,7 +73,18 @@ untested parts and the way back. A program cannot read these facts.
 - The end step (`whole_jobs.record_end` and `detached_helper.write_end_record`) reads the result with `read` and
   puts the fields in the hand-off record as evidence. The end step never refuses a record for a missing field.
 
+- Added 2026-12-07 on the user's ruling (`result_template.md` §The words of a result): `check` also reads the
+  words. A field with a fixed set of values that holds another value is named with the allowed values. The free
+  text of each line goes through `guiding_prose.py check`, and each fault is printed with its repair. `read`
+  takes `COULD NOT LOOK` and `NOT READ: <cause>` as the same class and keeps the cause.
+
 **Acceptance test.** `src/RimMandrake/rimflow/selftest_accept_job_result.py`. Scenarios:
+- `coined_status_value_is_named`: `FRESH READ: looked fine` fails `check`, and the output gives the two allowed
+  starts.
+- `pronoun_without_subject_is_named`: `IF IT BREAKS: it fails there` fails `check` with the repair of the
+  language check.
+- `not_read_keeps_its_cause`: `read` of `LANDED: NOT READ: the clone is behind origin` gives the class not-read
+  and the cause.
 - `complete_result_passes`: a file with every key passes `check`.
 - `missing_untested_line_is_named`: a file with no `UNTESTED` line fails `check`, and the output names the key
   and gives the repair.

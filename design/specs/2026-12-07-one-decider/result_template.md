@@ -49,6 +49,22 @@ IF IT BREAKS: <the symptom a person would see> | LOOK AT: <file, function, log o
 NEXT: <one act that another run or the Conductor must do> | none
 ```
 
+## The words of a result
+
+The user's ruling of 2026-12-07 (`design/RimMandrake/standing_rulings.md` §A record that a pipeline component
+writes stands alone): a result stands alone, for another program and for a person who debugs with no context.
+
+- Each line names its subject. A line uses no pronoun for a thing outside the line. A line uses no term that the
+  run coined; a file, a function, a setting and a ticket are written by their full names.
+- A field with a fixed set of values takes one of those values and no other. `STATUS` has three. `RED FIRST` is
+  `yes` or `no, <why>`. `FRESH READ` starts with `SEALED` or `NOT RUN:`.
+- A reading that failed is written `NOT READ: <the plain cause>`, for example `NOT READ: the clone is behind
+  origin` or `NOT READ: the file is missing`. The older words `COULD NOT LOOK` mean the same and are read as the same.
+- The job runs the binding-language check on the free text of its result before the job ends:
+  `python3 src/RimMandrake/Utils/guiding_prose.py check <file>`. `job_result.py check` runs the same check. The
+  job repairs each fault that the check returns, in the same run.
+- No reader refuses a result for a fault of language.
+
 ## What each line is for
 
 - `STATUS` has three values and no others. `DONE`: the acceptance command is green on origin/main. `LEFT OPEN`:
