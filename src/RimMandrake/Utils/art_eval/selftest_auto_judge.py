@@ -94,41 +94,46 @@ def main():
         check("chunks of 2", AJ.chunks([1, 2, 3, 4, 5]) == [[1, 2], [3, 4], [5]])
 
         # ---- a pass: nothing reaches a model unless something is owed, the gate is open and the probe passes
+        saved_pass = (AJ.SCRATCH, AJ.STATUS, AJ.scan, AJ.probe, AJ.sh, AJ.gate, AJ.RS.production_decisions)
         AJ.SCRATCH, AJ.STATUS = td / "scratch", td / "scratch/status.json"
         calls = []
         owed = {"fauna_defs": [], "facing": [("RM_B", "g1")]}
         AJ.scan = lambda: owed
         AJ.probe = lambda: (calls.append("probe"), (False, "429"))[1]
         AJ.sh = lambda *a, **k: calls.append(("sh", a)) or 0
+        AJ.RS.production_decisions = lambda d=None: []
 
         class A:
             max_subjects, dry_run = 4, False
 
-        AJ.gate = lambda now=None: calls.append("gate") or {"mode": "DARK", "n": 6, "running": 0}
-        AJ.cmd_run(A)
-        st = json.loads(AJ.STATUS.read_text())
-        check("DARK: no probe, no command, result says gate closed",
-              calls == ["gate"] and st["result"].startswith("gate closed"), (calls, st.get("result")))
-        calls.clear()
-        AJ.gate = lambda now=None: calls.append("gate") or {"mode": "CRUISE", "n": 2, "running": 0, "held": "pipe off: x"}
-        AJ.cmd_run(A)
-        check("held: no probe, no command", calls == ["gate"], calls)
-        calls.clear()
-        owed.update(facing=[])
-        AJ.cmd_run(A)
-        check("nothing owed: the gate is not even asked", calls == [] and "nothing owed" in
-              json.loads(AJ.STATUS.read_text())["result"], calls)
-        calls.clear()
-        owed.update(facing=[("RM_B", "g1")])
-        AJ.gate = lambda now=None: {"mode": "CRUISE", "n": 3, "running": 0}
-        AJ.cmd_run(A)
-        st = json.loads(AJ.STATUS.read_text())
-        check("failed quota probe: no judge command, backs off an hour",
-              calls == ["probe"] and st["backoff_until"] > time.time() + 3000, (calls, st))
-        calls.clear()
-        AJ.cmd_run(A)
-        check("inside the backoff: nothing runs", calls == [] and "backing off" in
-              json.loads(AJ.STATUS.read_text())["result"], calls)
+        try:
+            AJ.gate = lambda now=None: calls.append("gate") or {"mode": "DARK", "n": 6, "running": 0}
+            AJ.cmd_run(A)
+            st = json.loads(AJ.STATUS.read_text())
+            check("DARK: no probe, no command, result says gate closed",
+                  calls == ["gate"] and st["result"].startswith("gate closed"), (calls, st.get("result")))
+            calls.clear()
+            AJ.gate = lambda now=None: calls.append("gate") or {"mode": "CRUISE", "n": 2, "running": 0, "held": "pipe off: x"}
+            AJ.cmd_run(A)
+            check("held: no probe, no command", calls == ["gate"], calls)
+            calls.clear()
+            owed.update(facing=[])
+            AJ.cmd_run(A)
+            check("nothing owed: the gate is not even asked", calls == [] and "nothing owed" in
+                  json.loads(AJ.STATUS.read_text())["result"], calls)
+            calls.clear()
+            owed.update(facing=[("RM_B", "g1")])
+            AJ.gate = lambda now=None: {"mode": "CRUISE", "n": 3, "running": 0}
+            AJ.cmd_run(A)
+            st = json.loads(AJ.STATUS.read_text())
+            check("failed quota probe: no judge command, backs off an hour",
+                  calls == ["probe"] and st["backoff_until"] > time.time() + 3000, (calls, st))
+            calls.clear()
+            AJ.cmd_run(A)
+            check("inside the backoff: nothing runs", calls == [] and "backing off" in
+                  json.loads(AJ.STATUS.read_text())["result"], calls)
+        finally:
+            AJ.SCRATCH, AJ.STATUS, AJ.scan, AJ.probe, AJ.sh, AJ.gate, AJ.RS.production_decisions = saved_pass
     idle_since_nov_eight()
     installs_and_unfiled()
     compare_veto()
@@ -331,7 +336,8 @@ def installs_and_unfiled():
         check("no drift: nothing to apply", not ok and "in sync" in why, why)
         # ---- post_run: the ACCEPT runs its installers, the unfiled row becomes an item, installed paths come back
         calls = []
-        saved = (AJ.sh, AJ.STATE, AJ.FAUNA_INSTALLS, AJ.git_dirty, AJ.DATA)
+        import runner as RR
+        saved = (AJ.sh, AJ.STATE, AJ.FAUNA_INSTALLS, AJ.git_dirty, AJ.DATA, AJ.ARTPIPE_QUEUE, RR.storage_root)
         AJ.STATE, AJ.DATA = st, st
         (st / "art_eval/fauna_cands/auto_1").mkdir(parents=True)
         (st / "art_eval/fauna_cands/auto_1/RM_FurnaceBeast_r2.spec.json").write_text("{}")
@@ -345,28 +351,29 @@ def installs_and_unfiled():
             if "install" in calls[-1] and "fauna_drive.py" in calls[-1][1]:
                 AJ.FAUNA_INSTALLS.write_text(fi[0] + "\n")
             return 1 if calls[-1][-2:] == ["show", "ARTEVAL_FIX_REGEN_UNFILED_FIREHAWK"] else 0
-        AJ.sh = fake_sh
-        AJ.git_dirty = lambda ps: list(ps)
-        import runner as RR
-        RR.storage_root = lambda: st / "nostore"
-        stt = {"follow_ups": []}
-        AJ.ARTPIPE_QUEUE = st / "queue"
-        changed, every = AJ.post_run([("fauna_auto_x", {"subject": "RM_FurnaceBeast", "candidate": "r2", "decision": "ACCEPT"}),
-                                      ("fauna_auto_x", {"subject": "RM_FireHawk", "candidate": "r1", "decision": "REGEN"})],
-                                     [], st / "log", stt)
-        names = [" ".join(c[1:3]) for c in calls]
-        check("post_run: unfiled row is filed as an item", any(c[-2:] == ["show", "ARTEVAL_FIX_REGEN_UNFILED_FIREHAWK"] for c in calls)
-              and any("file" in c and "ARTEVAL_FIX_REGEN_UNFILED_FIREHAWK" in c for c in calls), calls)
-        filed = [e for c, e in zip(calls, envs) if "file" in c and "ARTEVAL_FIX_REGEN_UNFILED_FIREHAWK" in c]
-        check("post_run: the filing names its program (filing_gate.py)", filed and all(
-            (e or {}).get("RM_FILING_PROGRAM") == "auto_judge.file_item" for e in filed),
-            [(e or {}).get("RM_FILING_PROGRAM") for e in filed])
-        check("post_run: ACCEPT compares (spec found in the cands dir) then installs; REGEN installs nothing",
-              any(c[1].endswith("fauna_compare.py") and c[4].endswith("auto_1/RM_FurnaceBeast_r2.spec.json") for c in calls)
-              and sum(c[1].endswith("fauna_drive.py") for c in calls) == 1, names)
-        check("post_run: installed files come back for commit and deploy",
-              every == ["src/RimMandrake/Pyrelands/Textures/Things/F/F_south.png"] and changed == every and not stt["follow_ups"], (every, stt))
-        AJ.sh, AJ.STATE, AJ.FAUNA_INSTALLS, AJ.git_dirty, AJ.DATA = saved
+        try:
+            AJ.sh = fake_sh
+            AJ.git_dirty = lambda ps: list(ps)
+            RR.storage_root = lambda: st / "nostore"
+            stt = {"follow_ups": []}
+            AJ.ARTPIPE_QUEUE = st / "queue"
+            changed, every = AJ.post_run([("fauna_auto_x", {"subject": "RM_FurnaceBeast", "candidate": "r2", "decision": "ACCEPT"}),
+                                          ("fauna_auto_x", {"subject": "RM_FireHawk", "candidate": "r1", "decision": "REGEN"})],
+                                         [], st / "log", stt)
+            names = [" ".join(c[1:3]) for c in calls]
+            check("post_run: unfiled row is filed as an item", any(c[-2:] == ["show", "ARTEVAL_FIX_REGEN_UNFILED_FIREHAWK"] for c in calls)
+                  and any("file" in c and "ARTEVAL_FIX_REGEN_UNFILED_FIREHAWK" in c for c in calls), calls)
+            filed = [e for c, e in zip(calls, envs) if "file" in c and "ARTEVAL_FIX_REGEN_UNFILED_FIREHAWK" in c]
+            check("post_run: the filing names its program (filing_gate.py)", filed and all(
+                (e or {}).get("RM_FILING_PROGRAM") == "auto_judge.file_item" for e in filed),
+                [(e or {}).get("RM_FILING_PROGRAM") for e in filed])
+            check("post_run: ACCEPT compares (spec found in the cands dir) then installs; REGEN installs nothing",
+                  any(c[1].endswith("fauna_compare.py") and c[4].endswith("auto_1/RM_FurnaceBeast_r2.spec.json") for c in calls)
+                  and sum(c[1].endswith("fauna_drive.py") for c in calls) == 1, names)
+            check("post_run: installed files come back for commit and deploy",
+                  every == ["src/RimMandrake/Pyrelands/Textures/Things/F/F_south.png"] and changed == every and not stt["follow_ups"], (every, stt))
+        finally:
+            AJ.sh, AJ.STATE, AJ.FAUNA_INSTALLS, AJ.git_dirty, AJ.DATA, AJ.ARTPIPE_QUEUE, RR.storage_root = saved
         ok, why, _ = AJ.deploy_verdict("", rs, lambda ps: [])
         check("an empty plan (the tool died) is not 'in sync'", not ok and "in sync" not in why, why)
 
@@ -447,12 +454,12 @@ def rig():
     """The driver, the queue, the ledger and the pass, all faked; every replaced name is put back."""
     keep = {n: getattr(AJ, n) for n in ("SCRATCH", "STATUS", "DRV", "sh", "in_queue", "commit", "file_item", "scan", "gate",
                                         "probe", "load_drv", "STATE", "run_records", "post_run", "def_exists", "kept_after")}
-    keep_rs = AJ.RS.production_decisions
+    keep_rs = (AJ.RS.production_decisions, AJ.RS.stopped)
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
         AJ.SCRATCH, AJ.STATUS, AJ.DRV = td / "s", td / "s/status.json", td / "drv.py"
         sf, log = td / "state.json", td / "log"
-        calls, items, commits, opt = [], [], [], {"regen": True, "file": True, "note": 0}
+        calls, envs, items, commits, opt = [], [], [], [], {"regen": True, "file": True, "note": 0}
         queue = set()
 
         def put(st):
@@ -461,6 +468,7 @@ def rig():
         def sh(cmd, cwd, lg, timeout=0, env=None):
             c = [str(x) for x in cmd[1:]]
             calls.append([Path(c[0]).name] + c[1:])
+            envs.append(env)
             st = json.loads(sf.read_text())
             if c[1] == "regen" and opt["regen"]:
                 for k in c[3:]:
@@ -479,24 +487,27 @@ def rig():
         AJ.commit = lambda paths, msg, lg: commits.append(paths) or "c"
         AJ.file_item = lambda iid, *a, **k: items.append(iid) or iid
         AJ.RS.production_decisions = lambda d=None: []
+        AJ.RS.stopped = lambda d, rs=None: None
         AJ.def_exists, AJ.kept_after = lambda d: True, lambda r, at: False
         AJ.gate = lambda now=None: {"mode": "CRUISE", "n": 1, "held": None}
         AJ.STATUS.parent.mkdir(parents=True, exist_ok=True)
         AJ.STATUS.write_text(json.dumps({"follow_ups": []}))
         put({"RM_A_n": {"group": "g", "round": 2, "row": row("j2")}})
         try:
-            yield types.SimpleNamespace(td=td, sf=sf, log=log, calls=calls, items=items, commits=commits, opt=opt, queue=queue, put=put)
+            yield types.SimpleNamespace(td=td, sf=sf, log=log, calls=calls, envs=envs, items=items, commits=commits, opt=opt, queue=queue, put=put)
         finally:
             for n, x in keep.items():
                 setattr(AJ, n, x)
-            AJ.RS.production_decisions = keep_rs
+            AJ.RS.production_decisions, AJ.RS.stopped = keep_rs
 
 
 def t_newest_verdict_decides():
-    """HOLD_ERROR is no verdict."""
+    """HOLD_ERROR is no verdict; newest wins regardless of input order."""
     v = AJ.verdicts([("run_b", rec("j", "REGEN", A2)), ("run_a", rec("j", "ACCEPT", A1)), ("run_c", rec("j", "HOLD_ERROR", A3)),
+                     ("run_a", rec("m", "ACCEPT", A1)), ("run_b", rec("m", "REGEN", A2)), ("run_c", rec("m", "HOLD_ERROR", A3)),
                      ("run_d", rec("k", "HOLD_ERROR", A3))])
-    check("verdicts: the newest by time, HOLD_ERROR is none", v["j"][0] == "run_b" and "k" not in v, v)
+    check("verdicts: the newest by time in either order, HOLD_ERROR is none",
+          v["j"][0] == "run_b" and v["m"][0] == "run_b" and "k" not in v, v)
 
 
 def t_no_fourth_round():
@@ -512,7 +523,7 @@ def t_no_fourth_round():
     jd["j4"] = ("run4", rec("j4", "ESCALATE", A1))
     jd["j5"] = ("run5", rec("j5", "ACCEPT", A1))
     got = AJ.facing_next(state, jd, lambda d: d in ("stop", "RM_S"), lambda d: {"RM_Gone": False}.get(d),
-                         lambda r, at: {"j6": True, "j7": None}.get(r["id"], False), lambda r: r["id"] == "j9")
+                         lambda r, at: ({"j6": True, "j7": None}.get(r["id"], False) if at == A1 else None), lambda r: r["id"] == "j9")
     check("facing_next: below the cap is a regen of the run that judged it; done, stopped, gone, kept and ACCEPT rows are not",
           got["regen"] == [("two", "g", "run2"), ("one", "g", "run1")], got)
     check("facing_next: the cap and an ESCALATE are capped, never a fourth round", got["capped"] == [("cap", "run3"), ("esc", "run4")], got)
@@ -522,18 +533,46 @@ def t_no_fourth_round():
 
 
 def t_discharged_leaves_the_list():
-    """Done, filed on, judged again or stopped."""
+    """Done, filed on, judged again or stopped (including a per-view row stopped via its target def)."""
     fus = [{"at": A1, "subject": "d", "run": "r1", "owed": "o"}, {"at": A1, "subject": "again", "run": "r1", "owed": "o"},
-           {"at": A1, "subject": "stop", "run": "r1", "owed": "o"}, {"at": A1, "subject": "live", "run": "r1", "owed": "old"},
+           {"at": A1, "subject": "stop", "run": "r1", "owed": "o"}, {"at": A1, "subject": "stopdef_n", "run": "r1", "owed": "o"},
+           {"at": A1, "subject": "live", "run": "r1", "owed": "old"},
            {"at": A2, "subject": "live", "run": "r2", "owed": "new"}, {"at": A1, "subject": "err", "run": "r1", "owed": "o"},
            {"at": A2, "subject": "before", "run": "r2", "owed": "o"}, {"at": A2, "subject": "moved", "run": "r1", "owed": "o"},
            {"at": A2, "subject": "same", "run": "r1", "owed": "o"}]
-    left = AJ.open_follow_ups(fus, {"d": {"done": "ACCEPT"}, "live": {}, "moved": {"row": row("jm2")}, "same": {"row": row("js")}},
+    left = AJ.open_follow_ups(fus, {"d": {"done": "ACCEPT"}, "stopdef_n": {"row": row("jstop", "RM_StopTarget")},
+                                    "live": {}, "moved": {"row": row("jm2")}, "same": {"row": row("js")}},
                               [("r9", rec("", "REGEN", A3, "again")), ("r9", rec("", "HOLD_ERROR", A3, "err")),
                                ("r1", rec("", "REGEN", A1, "before")), ("r1", rec("jm", "REGEN", A1, "moved")),
-                               ("r1", rec("js", "REGEN", A1, "same"))], lambda k: k == "stop")
+                               ("r1", rec("js", "REGEN", A1, "same"))], lambda k: k in ("stop", "RM_StopTarget"))
     check("a follow-up whose row is done, filed on, judged again or stopped leaves the list; the rest stay once",
           [(f["subject"], f["owed"]) for f in left] == [("live", "new"), ("err", "o"), ("before", "o"), ("same", "o")], left)
+    with rig() as R:
+        R.put({"RM_A_n": {"group": "g", "round": 1, "row": row("j1")},
+               "RM_B_n": {"group": "g", "round": 2, "row": row("j2", "RM_B")}})
+        AJ.RS.production_decisions = lambda d=None: [("run1", rec("j1", "REGEN", A1, "RM_A_n"))]
+        R.opt.update(regen=False, file=False)
+        st = {"follow_ups": []}
+        AJ.follow_pass({"regen": [("RM_A_n", "g", "run1")], "refile": [("RM_B_n", "g")]}, st, R.log)
+        check("failed regen and failed file stay listed after follow_pass",
+              [f["subject"] for f in st["follow_ups"]] == ["RM_A_n", "RM_B_n"], st["follow_ups"])
+        # if RM_B_n is filed by hand while its follow-up is still in status.json, due exits 1 (discharged entry listed)
+        AJ.STATUS.write_text(json.dumps({"follow_ups": [f for f in st["follow_ups"] if f["subject"] == "RM_B_n"]}))
+        R.queue.add("j2")
+        AJ.scan = lambda: {"next": {"regen": [], "refile": [], "capped": [], "unread": []}}
+        check("due exits 1 when a follow-up from a failed file is still listed after the job reached the queue",
+              AJ.cmd_due(A) == 1)
+        R.queue.discard("j2")
+        # once the next pass files both rows, both follow-ups leave the list
+        R.opt.update(regen=True, file=True)
+        AJ.follow_pass({"regen": [("RM_A_n", "g", "run1")], "refile": [("RM_B_n", "g")]}, st, R.log)
+        check("a follow-up from a failed regen or failed file leaves the list once the row is filed on",
+              st["follow_ups"] == [] and st.get("regens_filed") == ["j1n", "j2"], st)
+        # regen moved state.json without filing to the queue -> regen follow-up stays until queued
+        fu_regen = {"at": A2, "subject": "RM_A_n", "run": "run1", "owed": "drv.py regen run1 RM_A_n moved nothing"}
+        check("a regen follow-up stays open if the row moved without reaching the queue",
+              AJ.open_follow_ups([fu_regen], {"RM_A_n": {"row": row("j1n")}},
+                                 [("run1", rec("j1", "REGEN", A1, "RM_A_n"))], lambda k: False, lambda r: False) == [fu_regen])
 
 
 def t_regen_below_the_cap_is_filed():
@@ -603,10 +642,12 @@ def t_vetoed_escalation_is_noted():
               st["follow_ups"] == [other] and "RM_V (run fv)" in calls[-1][4], (st, calls[-1]))
 
         AJ.scan = lambda: {"fauna_defs": [], "facing": []}
+        AJ.DRV = R.td / "no_facing_drv" / "drv.py"
         AJ.STATUS.write_text(json.dumps({"follow_ups": [VETO]}))
         calls.clear()
         AJ.cmd_run(A)
-        check("a pass with only a vetoed escalation to do does it", any(c[1:2] == ["note"] for c in calls), calls)
+        check("a pass with only a vetoed escalation to do does it without touching a missing facing state.json",
+              any(c[1:2] == ["note"] for c in calls) and not (AJ.DRV.parent / "state.json").exists(), calls)
 
 
 def t_same_pass_files_the_next_round():
@@ -641,10 +682,8 @@ def t_same_pass_files_the_next_round():
         AJ.cmd_run(A)
         check("a held pass files no redraw", calls == [], calls)
         AJ.gate = lambda now=None: {"mode": "CRUISE", "n": 1, "held": None}
-        A.dry_run = True
-        AJ.cmd_run(A)
+        AJ.cmd_run(types.SimpleNamespace(max_subjects=4, dry_run=True))
         check("a dry run files no redraw", not any(c[0] == "drv.py" for c in calls), calls)
-        A.dry_run = False
         AJ.cmd_run(A)
         check("an owed regen with nothing to judge is still filed",
               [c[1] for c in calls if c[0] == "drv.py"] == ["regen", "file"], calls)
@@ -673,6 +712,20 @@ def t_due_tells_four_answers():
 
 def t_files_from_the_judging_clone():
     check("the driver files from the clone that judged", AJ.driver_env()["FAB_REPO"] == str(AJ.ROOT))
+    with rig() as R:
+        AJ.STATE = R.td / "st"
+        R.put({"RM_B_n": {"group": "g", "round": 1, "row": row("jb", "RM_B")}})
+        AJ.scan = lambda: {"fauna_defs": [], "facing": [("RM_B_n", "g")],
+                           "next": {"regen": [], "refile": [], "capped": [], "unread": []}}
+        AJ.probe, AJ.load_drv = (lambda: (True, "ok")), (lambda: object())
+        AJ.run_records = lambda rid: [dict(rec("jb", "REGEN", A1, "RM_B_n"), candidate="r1")]
+        AJ.RS.production_decisions = lambda d=None: [("audit_x", rec("jb", "REGEN", A1, "RM_B_n"))]
+        AJ.post_run = lambda *a, **k: ([], [])
+        AJ.cmd_run(A)
+        drv_calls = [(c[1], (e or {}).get("FAB_REPO")) for c, e in zip(R.calls, R.envs) if c[0] == "drv.py"]
+        check("every drv.py invocation (spec, regen, file) passes FAB_REPO of the judging clone",
+              [sub for sub, _ in drv_calls] == ["spec", "regen", "file"]
+              and all(repo == str(AJ.ROOT) for _, repo in drv_calls), drv_calls)
 
 
 if __name__ == "__main__":

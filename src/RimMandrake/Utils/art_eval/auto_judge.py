@@ -178,9 +178,10 @@ def facing_next(state: dict, judged: dict, stopped, exists, kept, queued) -> dic
     return out
 
 
-def open_follow_ups(fus, state: dict, recs, stopped) -> list:
-    """The follow-ups still owed. Dropped: the row is done, its next render is filed (the row's job is not the one that run
-    judged), the subject was judged again in a later run, or its series was stopped. An older entry of the same subject is dropped too."""
+def open_follow_ups(fus, state: dict, recs, stopped, queued=None) -> list:
+    """The follow-ups still owed. Dropped: the row is done, its next render is filed (the row's job moved past what that
+    run judged, or a failed filing's job is now in the queue), the subject was judged again in a later run, or its
+    series was stopped. An older entry of the same subject is dropped too."""
     newest, jobs = {}, {}
     for rid, r in recs:
         jobs[(rid, r.get("subject"))] = r.get("artpipe_job")
@@ -193,9 +194,15 @@ def open_follow_ups(fus, state: dict, recs, stopped) -> list:
         k = f.get("subject")
         t, rid = newest.get(k, (0, None))
         row, was = (state.get(k) or {}).get("row") or {}, jobs.get((f.get("run"), k))
-        if row.get("id") and was and row["id"] != was:
+        if row.get("id") and was and row["id"] != was and (queued is None or queued(row)):
             continue
-        if (state.get(k) or {}).get("done") or stopped(k) or (rid and rid != f.get("run") and t > RS._instant(f.get("at"))):
+        fj = f.get("job")
+        if fj and ((row.get("id") and row["id"] != fj) or (row.get("id") == fj and queued and queued(row))):
+            continue
+        if not fj and str(f.get("owed", "")).startswith("drv.py file ") and row.get("id") and queued and queued(row):
+            continue
+        d = row.get("target_def")
+        if (state.get(k) or {}).get("done") or stopped(k) or (d and d != k and stopped(d)) or (rid and rid != f.get("run") and t > RS._instant(f.get("at"))):
             continue
         out[k] = f
     return list(out.values())
@@ -766,7 +773,7 @@ def post_run(run_recs, specs, log: Path, st: dict) -> tuple:
                                f"the next round is owed and nothing will render it", log,
                                caused_by="ARTEVAL_REGEN_ROWS_FIX_MISSING_TARGET"))
     if items:
-        st["unfiled_items"] = items
+        st["unfiled_items"] = (st.get("unfiled_items") or []) + items
     installs, every = [], []
     cmp_root = None
     for rid, r in run_recs:
@@ -839,13 +846,16 @@ def follow(nxt: dict, st: dict, log: Path) -> bool:
     the round's jobs are in the queue; anything else becomes a list item. Returns True when the ledger was written."""
     wrote, filed = False, []
 
-    def failed(k, owed):
+    def failed(k, owed, run=None, job=None):
         nonlocal wrote
         d = ((drv_state().get(k) or {}).get("row") or {}).get("target_def") or k
         st.setdefault("unfiled_items", []).append(
             file_item(unfiled_item_id({"def": d}), f"Facing redraw of {k} did not reach the artpipe queue: {owed}"[:200],
                       f"auto_judge follow: {owed}; log {log}"[:400], log, caused_by="ARTEVAL_REGEN_ROWS_FIX_MISSING_TARGET"))
-        st["follow_ups"].append({"at": now_iso(), "subject": k, "run": None, "owed": owed})
+        fu = {"at": now_iso(), "subject": k, "run": run, "owed": owed}
+        if job:
+            fu["job"] = job
+        st["follow_ups"].append(fu)
         wrote = True
 
     todo = []
@@ -853,9 +863,9 @@ def follow(nxt: dict, st: dict, log: Path) -> bool:
         before = drv_state().get(k) or {}
         sh([sys.executable, DRV, "regen", rid, k], DRV.parent, log, timeout=300, env=driver_env())
         now = drv_state().get(k) or {}
-        if now.get("done") or now.get("round") != (before.get("round") or 0) + 1 \
+        if now.get("done") or now.get("round") != int(before.get("round") or 1) + 1 \
                 or (now.get("row") or {}).get("id") == (before.get("row") or {}).get("id"):
-            failed(k, f"drv.py regen {rid} {k} moved nothing")
+            failed(k, f"drv.py regen {rid} {k} moved nothing", run=rid)
             continue
         todo.append((k, grp))
     for k, grp in todo + list(nxt.get("refile") or []):
@@ -864,11 +874,12 @@ def follow(nxt: dict, st: dict, log: Path) -> bool:
         if row and in_queue(row):
             filed.append(row["id"])
         else:
-            failed(k, f"drv.py file {grp} {k}: no jobs in the queue")
+            failed(k, f"drv.py file {grp} {k}: no jobs in the queue", job=row.get("id"))
     if filed:
         st["regens_filed"] = (st.get("regens_filed") or []) + filed
+    facing_capped = list(nxt.get("capped") or [])
     esc = escalations(st["follow_ups"])
-    capped = list(nxt.get("capped") or []) + esc
+    capped = facing_capped + esc
     if capped:
         text = ("at the round cap, still judged REGEN or ESCALATE: " + ", ".join(f"{k} (run {rid})" for k, rid in capped)
                 + f". state.json done=ESCALATE ({DRV.parent}/state.json). Written by auto_judge.py follow.")
@@ -876,22 +887,24 @@ def follow(nxt: dict, st: dict, log: Path) -> bool:
                  "auto_judge: round cap reached in the facing redraw batch"], ROOT, log, timeout=600)
         if rc == 0:
             wrote = True
-            s = drv_state()
-            st["follow_ups"] = [f for f in st["follow_ups"] if (f.get("subject"), f.get("run")) not in esc]
-            for k, _ in capped[:len(capped) - len(esc)]:
-                s[k].update(done="ESCALATE", escalated_to=CAPPED_ITEM)
-            tmp = DRV.parent / "state.json.tmp"
-            tmp.write_text(json.dumps(s, indent=1))
-            tmp.replace(DRV.parent / "state.json")
-            st["escalated"] = [k for k, _ in capped]
+            st["follow_ups"] = [f for f in st["follow_ups"]
+                                if not (str(f.get("owed")).startswith("escalate") and (f.get("subject"), f.get("run")) in esc)]
+            if facing_capped:
+                s = drv_state()
+                for k, _ in facing_capped:
+                    s[k].update(done="ESCALATE", escalated_to=CAPPED_ITEM)
+                tmp = DRV.parent / "state.json.tmp"
+                tmp.write_text(json.dumps(s, indent=1))
+                tmp.replace(DRV.parent / "state.json")
+            st["escalated"] = (st.get("escalated") or []) + [k for k, _ in capped]
         else:
             st["follow_ups"] += [{"at": now_iso(), "subject": k, "run": rid, "owed": f"note on {CAPPED_ITEM} failed (rc {rc})"}
-                                 for k, rid in capped[:len(capped) - len(esc)]]
+                                 for k, rid in facing_capped]
     return wrote
 
 
 def prune_follow_ups(st: dict):
-    st["follow_ups"] = open_follow_ups(st["follow_ups"], drv_state(), list(RS.production_decisions(STATE / "runs")), RS.stopped)
+    st["follow_ups"] = open_follow_ups(st["follow_ups"], drv_state(), list(RS.production_decisions(STATE / "runs")), RS.stopped, in_queue)
 
 
 def follow_pass(nxt: dict, st: dict, log: Path):
@@ -1063,7 +1076,7 @@ def cmd_due(a) -> int:
         print(f"COULD NOT LOOK: the owner's keeps of {', '.join(nxt['unread'])} could not be read")
         return 2
     fus = json.loads(STATUS.read_text()).get("follow_ups") or []
-    live = open_follow_ups(fus, drv_state(), list(RS.production_decisions(STATE / "runs")), RS.stopped)
+    live = open_follow_ups(fus, drv_state(), list(RS.production_decisions(STATE / "runs")), RS.stopped, in_queue)
     print(f"regen owed {[x[0] for x in nxt['regen']]}; not in the queue {[x[0] for x in nxt['refile']]}; "
           f"capped and not escalated {[x[0] for x in nxt['capped']]}; escalations with no item {[k for k, _ in escalations(live)]}; discharged follow-ups still listed {len(fus) - len(live)} of {len(fus)}")
     return 1 if owed_next(nxt) or escalations(live) or len(live) != len(fus) else 0
