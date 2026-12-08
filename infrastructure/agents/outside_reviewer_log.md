@@ -4603,3 +4603,11 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `7230510be` -> `50e165bc9e8`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2279 matched`: 2095 read, 184 flagged, 0 left), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing from 39 digest files under `infrastructure/agents/outside_review/rulings_digest/*.md`), and Kind 5 def audit (0 XML files changed under `src/` since `7e410d19be0`; all 136 mods under `src/` current). No review jobs left across job kinds 1 through 5.
 - landed: main (with this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+## SCAN_UNREAD_PIPELINE filing-gate (2 files)   Mon Dec  7 18:35:17 PST 2026
+- files: src/RimMandrake/rimflow/selftest_filing_gate.py, design/specs/2026-11-24-filing-gate/boundary.md
+- result: CLEAN
+- what: Read both files whole against `filing_gate.py`, `set_down_judge.py`, and `roles/set_down_judge.md`. `boundary_check.py` covered 50 of 50 promises. `selftest_filing_gate.py` and `.claude/hooks/selftest_filing_refusal_before_stop.py` both passed. `code_review_status.py check` read CLEAN on `filing_gate.py`. Logged minor stale ACCEPTS prose on `design/specs/2026-11-24-filing-gate/polish.md`. Marked both files clean at `2bbb503ec1e`. `gemini_scan_census.py` reads `RESULT: 0 left of 2279 matched`.
+- landed: main (with this log entry, polish note, and clean records)
+- machine: nothing
