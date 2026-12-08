@@ -13,7 +13,7 @@
   "Pyrelands"
  ],
  "all_switches": [],
- "last_act_at": 1796756049.197853,
+ "last_act_at": 1796757073.7346146,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000664",
@@ -181,10 +181,10 @@
    "store": true
   }
  },
- "rev": 833,
+ "rev": 835,
  "schema": 1,
- "sent_at": 1796756212.177686,
- "sent_at_utc": "2026-12-08T18:56:52Z",
+ "sent_at": 1796757112.2998462,
+ "sent_at_utc": "2026-12-08T19:11:52Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -431,6 +431,7 @@
   "mod_pipeline.steward_cap_tokens": 20000000,
   "mod_pipeline.steward_enabled": true,
   "mod_pipeline.steward_max_per_version": 120,
+  "mod_pipeline.steward_provider": null,
   "owner_holds.mods": [
    {
     "date": "2026-11-16",
@@ -572,6 +573,7 @@
   "role_schedule.seat_restart.bench.backstop_ctx_tokens": 110000,
   "role_schedule.seat_restart.bench.backstop_hard_alarm_s": 3600,
   "role_schedule.seat_restart.bench.backstop_hard_tokens": 400000,
+  "role_schedule.seat_restart.bench.backstop_human_idle_s": 1200,
   "role_schedule.seat_restart.bench.backstop_idle_s": 1800,
   "role_schedule.seat_restart.bench.enabled": true,
   "role_schedule.seat_restart.bench.goodbye_quiet_s": 0,
@@ -610,6 +612,7 @@
   "slot_allocator.advisory.n_total": 10,
   "slot_allocator.burn_account": "auto",
   "slot_allocator.conductor_window.cap_n": 2,
+  "slot_allocator.conductor_window.open_min": 20,
   "slot_allocator.fallback_n": {
    "BENCH": 3,
    "MATURATION": 1
@@ -640,6 +643,7 @@
   "slot_allocator.overage.max_accrual_dt_h": 1,
   "slot_allocator.overage.min_window_h": 1,
   "slot_allocator.presence.afk_min": 20,
+  "slot_allocator.presence.bench_min": 20,
   "slot_allocator.queue.paydown_enter": {
    "A1_gt": 100,
    "D1_ge": 10
