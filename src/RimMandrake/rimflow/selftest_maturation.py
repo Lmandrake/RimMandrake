@@ -486,6 +486,7 @@ def main():
 
         next_version_main(root)
         lock_bars_main(root)
+        missing_runnable_flags(root)
 
         # ---- a good move: Pyrelands, every bar has a check that runs --------------------------------------------
         jtext0 = read(root, "Pyrelands", "journal.md")
@@ -1278,6 +1279,261 @@ def lock_bars_main(root):
         f.write(t0)
     if os.path.exists(os.path.join(c, "locked_bars.json")):
         os.remove(os.path.join(c, "locked_bars.json"))
+
+
+MISSING_FLAGS_SHA = "29b7215be2313b4b73689018513269e18357d499"
+
+
+def missing_runnable_flags(root):
+    """RIMMANDRAKE_FIX_PREFLIGHT_PASSED_TEST_TABLE_TICK_CANNOT_READ: red on the UtilityCreatures 0.1.0 test table of
+    commit 29b7215be2 (which lacked every_decider_runnable_today on every bar so the tick stayed blind in Stage 3),
+    green when the pipeline computes and writes the missing flags itself across advance -> offline_build,
+    preflight_worker, and Stage 3 blind recovery."""
+    mod = "UtilityCreatures"
+    cdir = os.path.join(root, "design", "concepts", mod)
+    vdir = os.path.join(cdir, "version")
+    os.makedirs(vdir, exist_ok=True)
+    needed = ("journal.md", "record.json", "scenes.json", "version/VERSION.json", "version/locked_bars.json",
+              "version/preflight.json", "version/stage_record.json", "version/test_table.json")
+    raw = {}
+    for rel in needed:
+        r = subprocess.run(["git", "-C", REPO, "show", "%s:design/concepts/%s/%s" % (MISSING_FLAGS_SHA, mod, rel)],
+                           capture_output=True, timeout=60)
+        ok(r.returncode == 0, "missing_runnable_flags: read %s at %s" % (rel, MISSING_FLAGS_SHA[:10]))
+        if r.returncode != 0:
+            return
+        raw[rel] = r.stdout
+
+    def seed_29b7(target_root):
+        tc = os.path.join(target_root, "design", "concepts", mod)
+        os.makedirs(os.path.join(tc, "version"), exist_ok=True)
+        for rel, data in raw.items():
+            p = os.path.join(tc, rel)
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            with open(p, "wb") as fh:
+                fh.write(data)
+        return tc
+
+    try:
+        seed_29b7(root)
+        tp = os.path.join(vdir, "test_table.json")
+        tt0 = json.loads(raw["version/test_table.json"])
+        v0 = json.loads(raw["version/VERSION.json"])
+        lk0 = json.loads(raw["version/locked_bars.json"])["ids"]
+        # Pre-condition: raw 29b7215be2 table is unreadable by maturation._table_runnable
+        ok(M._table_runnable(tt0, v0, lk0)[0] is None
+           and all("every_decider_runnable_today" not in b for b in tt0["bars"]),
+           "missing_runnable_flags: commit 29b7215be2 table has no every_decider_runnable_today and _table_runnable refuses it")
+
+        # 1. Stage 2 -> Stage 3 advance (maturation.advance to offline_build) computes and writes the missing flags
+        adv = M.advance(root, mod, "offline_build", "RUNNER", "program reads preflight exit")
+        tt_after = json.load(open(tp, encoding="utf-8"))
+        bad_after, n_after = M._table_runnable(tt_after, v0, lk0)
+        bf_after = M.build_facts(root, mod)
+        rids = M.refused_ids(bf_after)
+        ok(adv["ok"] and isinstance(bad_after, list) and len(bad_after) == 28 and n_after == 28,
+           "missing_runnable_flags: advance to offline_build writes runnable flags on all 28 bars (%s, %s)"
+           % (type(bad_after).__name__, n_after))
+        ok(all(isinstance(b.get(k), bool) and b.get(k) is False
+               for b in tt_after["bars"]
+               for k in ("every_decider_runnable_today", "offline_green_today", "any_test_runnable_today",
+                         "any_decider_runnable_today"))
+           and all(b.get("not_runnable_today") == b.get("decides") for b in tt_after["bars"]),
+           "missing_runnable_flags: all 28 bars of 29b7215be2 read false with not_runnable_today == decides")
+        ok(bf_after.get("owed") == "build" and not bf_after.get("table_error")
+           and isinstance(bf_after.get("refused_bars"), list) and len(bf_after["refused_bars"]) == 28
+           and isinstance(rids, list) and set(lk0) <= set(rids),
+           "missing_runnable_flags: build_facts and refused_ids read all 28 bars instead of blind (%s, %s)"
+           % (bf_after.get("table_error"), len(rids) if isinstance(rids, list) else type(rids).__name__))
+
+        # 2. Direct repair helper on mixed runnable / non-runnable table + preservation of existing flags + idempotency
+        mix_mod = "RunnableFlagMixMod"
+        mix_dir = os.path.join(root, "design", "concepts", mix_mod, "version")
+        os.makedirs(mix_dir, exist_ok=True)
+        os.makedirs(os.path.join(root, "src", "RimMandrake", mix_mod), exist_ok=True)
+        with open(os.path.join(root, "src", "RimMandrake", mix_mod, "live.py"), "w", encoding="utf-8") as fh:
+            fh.write("def sc_present(s):\n    return 1\n")
+        mix_tt = {
+            "mod": mix_mod, "version": "0.1.0",
+            "tests": {
+                "T_PASS": {"id": "T_PASS", "kind": "offline", "stage": "4-5", "new": False,
+                           "runs_today": {"ran": True, "rc": 0, "result": "PASS"}},
+                "T_FAIL": {"id": "T_FAIL", "kind": "offline", "stage": "4-5", "new": False,
+                           "runs_today": {"ran": True, "rc": 1, "result": "FAIL"}},
+                "T_RUN_MAP": {"id": "T_RUN_MAP", "kind": "offline", "stage": "4-5", "new": False,
+                              "command": "python3 src/RimMandrake/RunnableFlagMixMod/t_run_map.py"},
+                "sc_present": {"id": "sc_present", "kind": "live_minimal", "stage": "6", "new": False,
+                               "file": "src/RimMandrake/RunnableFlagMixMod/live.py", "entry": "sc_present"},
+                "sc_absent": {"id": "sc_absent", "kind": "live_minimal", "stage": "6", "new": False,
+                              "file": "src/RimMandrake/RunnableFlagMixMod/live.py", "entry": "sc_missing"},
+                "T_NEW": {"id": "T_NEW", "kind": "offline", "stage": "4-5", "new": True},
+                "LOOK": {"id": "LOOK", "kind": "look", "stage": "8", "file": None},
+            },
+            "bars": [
+                {"id": "b_off_pass", "decides": ["T_PASS"], "supports": []},
+                {"id": "b_off_fail_sup_pass", "decides": ["T_FAIL"], "supports": ["T_PASS"]},
+                {"id": "b_run_map", "decides": ["T_RUN_MAP"], "supports": []},
+                {"id": "b_live_ok", "decides": ["sc_present"], "supports": ["LOOK"]},
+                {"id": "b_live_no", "decides": ["sc_absent"], "supports": []},
+                {"id": "b_kept", "decides": ["T_NEW"], "supports": [],
+                 "every_decider_runnable_today": True, "offline_green_today": False, "any_test_runnable_today": True},
+            ],
+        }
+        mix_tp = os.path.join(mix_dir, "test_table.json")
+        with open(mix_tp, "w", encoding="utf-8") as fh:
+            json.dump(mix_tt, fh, indent=1)
+        rf = getattr(M, "repair_missing_runnable_flags", None)
+        if rf is None:
+            ok(False, "missing_runnable_flags: maturation.repair_missing_runnable_flags exists")
+        else:
+            r1 = rf(root, mix_mod, runs={"python3 src/RimMandrake/RunnableFlagMixMod/t_run_map.py": {"result": "PASS"}})
+            got = {b["id"]: b for b in json.load(open(mix_tp, encoding="utf-8"))["bars"]}
+            ok(r1["ok"] and r1["changed"] and set(r1["repaired"]) == {
+                "b_off_pass", "b_off_fail_sup_pass", "b_run_map", "b_live_ok", "b_live_no"},
+               "missing_runnable_flags: repairs only bars missing flags (%s)" % r1.get("repaired"))
+            ok(got["b_off_pass"]["every_decider_runnable_today"] is True
+               and got["b_off_pass"]["offline_green_today"] is True
+               and got["b_off_pass"]["any_test_runnable_today"] is True
+               and got["b_off_pass"]["not_runnable_today"] == [],
+               "missing_runnable_flags: passing offline decider reads runnable")
+            ok(got["b_off_fail_sup_pass"]["every_decider_runnable_today"] is False
+               and got["b_off_fail_sup_pass"]["offline_green_today"] is False
+               and got["b_off_fail_sup_pass"]["any_test_runnable_today"] is True
+               and got["b_off_fail_sup_pass"]["not_runnable_today"] == ["T_FAIL"],
+               "missing_runnable_flags: failing decider + passing support reads false/false/true")
+            ok(got["b_run_map"]["every_decider_runnable_today"] is True
+               and got["b_run_map"]["offline_green_today"] is True,
+               "missing_runnable_flags: preflight runs map marks passing offline test runnable")
+            ok(got["b_live_ok"]["every_decider_runnable_today"] is True
+               and got["b_live_ok"]["offline_green_today"] is False
+               and got["b_live_ok"]["any_test_runnable_today"] is True,
+               "missing_runnable_flags: built live scene with real entry reads runnable")
+            ok(got["b_live_no"]["every_decider_runnable_today"] is False
+               and got["b_live_no"]["any_test_runnable_today"] is False
+               and got["b_live_no"]["not_runnable_today"] == ["sc_absent"],
+               "missing_runnable_flags: live scene missing entry reads not runnable")
+            ok(got["b_kept"]["every_decider_runnable_today"] is True,
+               "missing_runnable_flags: bar that already carries valid boolean flags is preserved")
+            r2 = rf(root, mix_mod)
+            ok(r2["ok"] and not r2["changed"] and not r2["repaired"],
+               "missing_runnable_flags: second call is idempotent (no rewrite)")
+
+        # 3. preflight_worker repairs 29b7215be2's missing flags, re-runs preflight.py, and lands both files
+        pf_root = tempfile.mkdtemp(prefix="missing_flags_pf_")
+        env_extra = {k: os.environ.get(k) for k in ("RM_MATURATION_DISPATCH_DIR", "RM_UNDER_SELFTEST")}
+        try:
+            os.environ["RM_UNDER_SELFTEST"] = "1"
+            os.environ["RM_MATURATION_DISPATCH_DIR"] = os.path.join(pf_root, "_sdir")
+            seed_29b7(pf_root)
+            os.makedirs(os.path.join(pf_root, "infrastructure", "state", "ledger", "events"), exist_ok=True)
+            with open(os.path.join(pf_root, "infrastructure", "state", "ledger", "events", "BENCH.jsonl"), "w",
+                      encoding="utf-8") as fh:
+                fh.write(json.dumps({"id": "RIMMANDRAKE_BUILD_UTILITY_CREATURES_FIRST_VERSION_TWO_BEASTS",
+                                     "event": "file"}) + "\n")
+            # Drop impl_evidence paths in record.json that point at unbuilt files (we isolate runnable_flags here)
+            rec_p = os.path.join(pf_root, "design", "concepts", mod, "record.json")
+            rec_d = json.load(open(rec_p, encoding="utf-8"))
+            for inv in rec_d.get("inventory") or []:
+                inv["impl_evidence"] = []
+            with open(rec_p, "w", encoding="utf-8") as fh:
+                json.dump(rec_d, fh, indent=1)
+
+            import maturation_dispatch as MD  # noqa: E402
+            import maturation_autonomy as AUT  # noqa: E402
+
+            landed_paths = []
+            real_run = subprocess.run
+
+            def fake_worker_run(argv, **kw):
+                if os.path.basename(str(argv[0])) == "land.sh":
+                    landed_paths.append(list(argv[3:]))
+                    class Landed:
+                        returncode = 0
+                        stdout = "PUBLISHED cafe12345678\n"
+                        stderr = ""
+                    return Landed()
+                cmd = list(argv)
+                if len(cmd) >= 2 and cmd[1].endswith("preflight.py"):
+                    cmd[1] = os.path.join(HERE, "preflight.py")
+                    cmd += ["--root", kw["cwd"]]
+                return real_run(cmd, **kw)
+
+            wres = MD.preflight_worker(mod, "rm-preflight-uc-1", runner=fake_worker_run,
+                                       take=lambda _item: (pf_root, "temp"), now=lambda: CLOCK + 10)
+            pf_after = json.load(open(os.path.join(pf_root, "design", "concepts", mod, "version", "preflight.json"),
+                                      encoding="utf-8"))
+            tt_pf = json.load(open(os.path.join(pf_root, "design", "concepts", mod, "version", "test_table.json"),
+                                   encoding="utf-8"))
+            ok(wres["state"] == "ok" and pf_after.get("exit_passes") is True
+               and M._table_runnable(tt_pf, v0, lk0)[0] is not None
+               and landed_paths
+               and ("design/concepts/%s/version/test_table.json" % mod) in landed_paths[-1]
+               and ("design/concepts/%s/version/preflight.json" % mod) in landed_paths[-1],
+               "missing_runnable_flags: preflight_worker repairs 29b7215be2 flags, exit passes, lands both files "
+               "(state=%s, exit_passes=%s, landed=%s)" % (wres.get("state"), pf_after.get("exit_passes"), landed_paths))
+
+            # 4. Already at Stage 3 (offline_build) with 29b7215be2's table: tick autonomy repairs and lands flags
+            s3_root = os.path.join(pf_root, "s3")
+            seed_29b7(s3_root)
+            s3_rec_p = os.path.join(s3_root, "design", "concepts", mod, "version", "stage_record.json")
+            s3_rec = json.load(open(s3_rec_p, encoding="utf-8"))
+            s3_rec["stage"] = "offline_build"
+            with open(s3_rec_p, "w", encoding="utf-8") as fh:
+                json.dump(s3_rec, fh, indent=1)
+            f_blind = M.build_facts(s3_root, mod)
+            ok(f_blind.get("refused_bars") == "UNMEASURED" and "every_decider_runnable_today" in str(f_blind.get("table_error")),
+               "missing_runnable_flags: Stage 3 with 29b7215be2 table starts blind (%s)" % f_blind.get("table_error"))
+            st3 = {"mods": {mod: {}}}
+            cfg3 = {"advancing": [mod], "seat": "BENCH", "launch_tries": 3, "max_live": 2, "cap_tokens": 1_000_000}
+            rows3 = [{"mod": mod, "stage": "offline_build", "version": "0.1.0", "decision": "blind",
+                      "why": "the test table cannot be read: %s" % f_blind.get("table_error"),
+                      "owed": "build", "live": []}]
+            s3_landed = []
+            fx3 = {
+                "known": lambda: set(), "open_items": lambda: {}, "endings": lambda m: {},
+                "designer_unit": lambda m: None, "designer_chain": lambda m: None, "exam_gate": lambda m: None,
+                "evidence": lambda r, m: [], "version_bugs": lambda r, m: [], "walk_owed": lambda r, m, v: None,
+                "walk_prep": lambda r, m: [], "cards_states": lambda r, m, v: {}, "live_plan": lambda r, m: None,
+                "ticket_runs": lambda i: [], "cannot_start": lambda i: None,
+                "autotableflags": lambda r, m: AUT.repair_table_flags_and_land(
+                    r, m, land=lambda subj, paths: (s3_landed.append(list(paths)), "PUBLISHED bead12345678")[1]),
+            }
+            rows3, launches3 = AUT.resolve(s3_root, cfg3, st3, {mod: f_blind}, rows3, [], CLOCK + 20, fx=fx3)
+            AUT.execute(s3_root, cfg3, st3, rows3, launches3, CLOCK + 20, fx=fx3)
+            f_after3 = M.build_facts(s3_root, mod)
+            rids3 = M.refused_ids(f_after3)
+            ok(rows3[0].get("decision") == "launched" and s3_landed
+               and ("design/concepts/%s/version/test_table.json" % mod) in s3_landed[0]
+               and isinstance(f_after3.get("refused_bars"), list) and len(f_after3["refused_bars"]) == 28
+               and isinstance(rids3, list) and set(lk0) <= set(rids3),
+               "missing_runnable_flags: Stage 3 blind recovery repairs and lands 29b7215be2 flags (%s, %s)"
+               % (rows3[0].get("decision"), len(rids3) if isinstance(rids3, list) else type(rids3).__name__))
+
+            # Rollback check: a failed landing puts test_table.json back byte for byte
+            rb_root = os.path.join(pf_root, "rb")
+            seed_29b7(rb_root)
+            rb_tp = os.path.join(rb_root, "design", "concepts", mod, "version", "test_table.json")
+            before_bytes = open(rb_tp, "rb").read()
+            raised = False
+            rb_fn = getattr(AUT, "repair_table_flags_and_land", None)
+            if rb_fn is not None:
+                try:
+                    rb_fn(rb_root, mod, land=lambda _s, _p: (_ for _ in ()).throw(RuntimeError("push failed")))
+                except RuntimeError:
+                    raised = True
+            ok(rb_fn is not None and raised and open(rb_tp, "rb").read() == before_bytes,
+               "missing_runnable_flags: failed landing restores test_table.json byte for byte")
+        finally:
+            for k, v in env_extra.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
+            shutil.rmtree(pf_root, ignore_errors=True)
+    finally:
+        shutil.rmtree(cdir, ignore_errors=True)
+        shutil.rmtree(os.path.join(root, "design", "concepts", "RunnableFlagMixMod"), ignore_errors=True)
+        shutil.rmtree(os.path.join(root, "src", "RimMandrake", "RunnableFlagMixMod"), ignore_errors=True)
 
 
 def launch_main():

@@ -3507,28 +3507,45 @@ def preflight_unit(mod, seat="BENCH", now=None):
 
 def preflight_worker(mod, unit, seat="BENCH", runner=subprocess.run, take=None, now=time.time):
     """The unit's body: in a pool clone synced to origin/main, `preflight.py run MOD --write`, then land its
-    preflight.json. Its result is written for the tick (preflight_result). -> the result."""
+    preflight.json (and version/test_table.json when missing runnable flags were repaired). Its result is written
+    for the tick (preflight_result). -> the result."""
     import designer_stage as DS
     res = {"mod": mod, "unit": unit, "at": now(), "state": "fail", "text": UNM, "sha": None}
     rel = "design/concepts/%s/version/preflight.json" % mod
+    trel = "design/concepts/%s/version/test_table.json" % mod
     try:
         clone, _ = (take or DH.take_clone)("RIMMANDRAKE_RUN_PREFLIGHT_%s" % re.sub(r"[^A-Z0-9]+", "_", mod.upper()))
         res["clone"] = clone
-        r = runner([sys.executable, os.path.join("src", "RimMandrake", "rimflow", "preflight.py"), "run", mod, "--write"],
-                   cwd=clone, capture_output=True, text=True, stdin=subprocess.DEVNULL)  # bounded by the unit's RuntimeMaxSec
+        pf_cmd = [sys.executable, os.path.join("src", "RimMandrake", "rimflow", "preflight.py"), "run", mod, "--write"]
+        r = runner(pf_cmd, cwd=clone, capture_output=True, text=True, stdin=subprocess.DEVNULL)  # bounded by the unit's RuntimeMaxSec
+        repaired_flags = []
+        if r.returncode == 1:
+            # RIMMANDRAKE_FIX_PREFLIGHT_PASSED_TEST_TABLE_TICK_CANNOT_READ: missing runnable-today flags are a fault
+            # of form — compute and write them from the table and measured runs, then rerun preflight.py.
+            pf_obj, _ = M.read_json(clone, mod, "version/preflight.json")
+            if isinstance(pf_obj, dict) and any(
+                isinstance(x, dict) and x.get("check") == "runnable_flags"
+                for x in (pf_obj.get("refusals") or [])
+            ):
+                rf = M.repair_missing_runnable_flags(clone, mod, runs=pf_obj.get("runs"))
+                if rf.get("changed"):
+                    repaired_flags = list(rf.get("repaired") or [])
+                    r = runner(pf_cmd, cwd=clone, capture_output=True, text=True, stdin=subprocess.DEVNULL)  # bounded by the unit's RuntimeMaxSec
         lines = [ln for ln in (r.stdout or "").strip().splitlines() if ln.strip()]
         verdict = next((ln for ln in reversed(lines) if "verdict" in ln), None) or (lines[-1] if lines else "")
         if r.returncode not in (0, 1):
             res["text"] = "preflight.py exit %d, it could not look (nothing written): %s" % (
                 r.returncode, (verdict or (r.stderr or "").strip()))
         else:
-            p = runner([DS.LAND, "-m", "maturation: the preflight program reads %s (%s)" % (mod, verdict), rel],
+            paths = [trel, rel] if repaired_flags else [rel]
+            note = "; repaired runnable flags on %d bar(s)" % len(repaired_flags) if repaired_flags else ""
+            p = runner([DS.LAND, "-m", "maturation: the preflight program reads %s (%s)%s" % (mod, verdict, note)] + paths,
                        cwd=clone, capture_output=True, text=True, stdin=subprocess.DEVNULL,
                        env=dict(os.environ, LAND_REPO=clone))  # bounded by the unit's RuntimeMaxSec
             last = ((p.stdout or "").strip().splitlines() or [""])[-1]
             m = re.search(r"PUBLISHED\s+([0-9a-f]{7,40})", p.stdout or "")
             if p.returncode == 0 and m:
-                res.update(state="ok", sha=m.group(1), text="%s; %s" % (verdict, last))
+                res.update(state="ok", sha=m.group(1), text="%s%s; %s" % (verdict, note, last))
             else:
                 res["text"] = "land.sh exit %d: %s" % (p.returncode, ((p.stdout or "") + (p.stderr or "")).strip())
     except Exception as e:      # noqa: BLE001  the result says what failed; the tick reads it

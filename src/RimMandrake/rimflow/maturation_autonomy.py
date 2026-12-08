@@ -438,7 +438,7 @@ def stop_tickets(dst, s, items):
 
 # the pipeline's acts on a concept: one landing each (autodeploy: one deploy), no run, no slot
 ACTS = ("autolock", "autorepin", "autounblock", "autogameonly", "autovisit", "autodeploy", "autocard", "autoexit",
-        "autopreflight")
+        "autopreflight", "autotableflags")
 ITEM_NAME = re.compile(r"\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+){3,}\b")
 
 
@@ -499,6 +499,36 @@ def unblock_and_land(root, mod, items, now=None, land=None, unblock=None):
         return (p.stdout.strip().splitlines() or ["PUBLISHED ?"])[-1]
     except Exception:
         with open(os.path.join(root, rel), "wb") as f:
+            f.write(was)
+        raise
+
+
+def repair_table_flags_and_land(root, mod, land=None):
+    """Compute and write missing runnable-today flags in version/test_table.json and land the file in one landing.
+    An unlanded repair is no repair: test_table.json is restored byte for byte. -> the landing's last line.
+    RIMMANDRAKE_FIX_PREFLIGHT_PASSED_TEST_TABLE_TICK_CANNOT_READ."""
+    import designer_stage as DS
+    rel = "design/concepts/%s/version/test_table.json" % mod
+    full = os.path.join(root, rel)
+    with open(full, "rb") as f:
+        was = f.read()
+    try:
+        rf = M.repair_missing_runnable_flags(root, mod)
+        if not rf.get("ok"):
+            raise RuntimeError(rf.get("why") or "could not repair %s" % rel)
+        if not rf.get("changed"):
+            return "no missing runnable flags in %s" % rel
+        subject = "maturation: compute missing runnable flags on %d bar(s) of %s test table" % (
+            len(rf["repaired"]), mod)
+        if land:
+            return land(subject, [rel])
+        p = subprocess.run([DS.LAND, "-m", subject, rel], cwd=root, capture_output=True, text=True, timeout=21600,  # budget: class=publish
+                           env=dict(os.environ, LAND_REPO=root))
+        if p.returncode:
+            raise RuntimeError("land.sh exited %d: %s" % (p.returncode, p.stderr.strip()))
+        return (p.stdout.strip().splitlines() or ["PUBLISHED ?"])[-1]
+    except Exception:
+        with open(full, "wb") as f:
             f.write(was)
         raise
 
@@ -1091,6 +1121,8 @@ def resolve(root, cfg, st, facts, rows, launches, now, fx=None):
                                  "autoexit": "the program exit of %s was tried (%s) and the stage has not changed; ",
                                  "autopreflight": "the preflight unit of %s ran (%s) and preflight.json still is not "
                                                   "this version's; ",
+                                 "autotableflags": "the pipeline's repair of %s's test_table.json runnable flags was "
+                                                   "tried (%s) and the table still lacks runnable flags; ",
                                  "autocard": "the program's completion of a card of %s was tried (%s) and the record "
                                              "still reads it open; "}[row["aut"]])
                            % (mod, str(x.get("failed") or x.get("landed") or "ended")) +
@@ -1899,6 +1931,17 @@ def _route(root, cfg, s, f, row, ver, dstate, locked, open_items, fx_dunit=desig
         _autocard(row, ver, stage, stage, "his_walk", "the walk configuration and earlier cards can be read")
         return
     stop = s.get("stopped") or {}
+    if (dec == "blind" and stage == "offline_build"
+            and f.get("table_error") == M.MISSING_RUNNABLE_FLAGS_ERROR):
+        # RIMMANDRAKE_FIX_PREFLIGHT_PASSED_TEST_TABLE_TICK_CANNOT_READ: a table that reached Stage 3 without
+        # every_decider_runnable_today is a fault of form — compute and write the missing flags in one landing.
+        raw_tt = M.read_text(root, mod, "version/test_table.json")
+        if raw_tt is not None:
+            row.update(aut="autotableflags", decision="autotableflags", need=None,
+                       steward_key="%s|offline_build|autotableflags|%s" % (ver, _h(raw_tt)),
+                       why="the test table lacks runnable-today flags (%s): the pipeline computes and writes them"
+                       % f.get("table_error"))
+            return
     if (dec == "stopped" and stage == "offline_build" and str(stop.get("why")).startswith("run ")
             and not stop.get("ceiling") and not stop.get("launch_failed") and not stop.get("whole_job_failed")):
         # a builder ended and resolved none of its refused bars: the cause is unknown until someone reads the run, so
@@ -3030,6 +3073,14 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
                     "tries": int((row.get("retry_of") or {}).get("tries") or 0) + 1}
                 row.update(decision="live" if unit else "launch_failed", aut=None, waits_on=unit,
                            why="the pipeline runs %s's preflight in its own unit: %s" % (row["mod"], text))
+                continue
+            if row["aut"] == "autotableflags":   # RIMMANDRAKE_FIX_PREFLIGHT_PASSED_TEST_TABLE_TICK_CANNOT_READ
+                text = fx.get("autotableflags", repair_table_flags_and_land)(root, row["mod"])
+                st["mods"][row["mod"]].setdefault("steward", {})[row["steward_key"]] = {
+                    "item": None, "unit": None, "at": now, "failed": None, "landed": text,
+                    "tries": int((row.get("retry_of") or {}).get("tries") or 0) + 1}
+                row.update(decision="launched", why="the pipeline computed and wrote %s's missing runnable flags: %s"
+                           % (row["mod"], text))
                 continue
             if row["aut"] == "autocard":     # RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT: no steward run
                 text = fx.get("autocard", card_and_land)(root, row["mod"], row["card"], row.get("card_to"),

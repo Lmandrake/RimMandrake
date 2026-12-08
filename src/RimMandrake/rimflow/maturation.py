@@ -522,6 +522,10 @@ def locked_bars(root, mod, v=None):
     return ids, None
 
 
+RUNNABLE_FLAGS = ("every_decider_runnable_today", "offline_green_today", "any_test_runnable_today")
+MISSING_RUNNABLE_FLAGS_ERROR = "a bar lacks a true/false every_decider_runnable_today"
+
+
 def _table_runnable(tt, v=None, locked=None):
     bars = tt.get("bars") if isinstance(tt, dict) else None
     if not isinstance(bars, list) or not bars:
@@ -540,8 +544,133 @@ def _table_runnable(tt, v=None, locked=None):
                                                            ", ".join(extra) or "none"))
     flags = [b.get("every_decider_runnable_today") for b in bars if isinstance(b, dict)]
     if len(flags) != len(bars) or not all(isinstance(f, bool) for f in flags):
-        return None, "a bar lacks a true/false every_decider_runnable_today"
+        return None, MISSING_RUNNABLE_FLAGS_ERROR
     return [b.get("id", "?") for b in bars if b.get("every_decider_runnable_today") is not True], len(bars)
+
+
+def _str_list(v):
+    if isinstance(v, str):
+        return [v]
+    if isinstance(v, list):
+        return [x for x in v if isinstance(x, str)]
+    return []
+
+
+def _tests_map(tt):
+    raw = tt.get("tests") if isinstance(tt, dict) else None
+    if isinstance(raw, list):
+        return {x["id"]: x for x in raw if isinstance(x, dict) and isinstance(x.get("id"), str)}
+    if isinstance(raw, dict):
+        return {k: v for k, v in raw.items() if isinstance(v, dict)}
+    return {}
+
+
+def _test_runnable_today(t, root=None, runs=None):
+    """-> True when a test row of test_table.json is runnable today (offline: ran and passed; live: built with its
+    entry present; new or look: False)."""
+    if not isinstance(t, dict) or t.get("new"):
+        return False
+    kind = str(t.get("kind") or "")
+    rt = t.get("runs_today") if isinstance(t.get("runs_today"), dict) else {}
+    if kind == "offline":
+        if rt.get("ran") is True:
+            return rt.get("result") == "PASS" if "result" in rt else rt.get("rc") == 0
+        if isinstance(runs, dict):
+            f = t.get("file")
+            cmd = str(t.get("command") or ("python3 " + f if isinstance(f, str) and f.endswith(".py") else ""))
+            r = runs.get(cmd)
+            if isinstance(r, dict):
+                return r.get("result") == "PASS"
+        return False
+    if kind.startswith("live"):
+        if "offline_decision" in rt:
+            return rt.get("offline_decision") == "PASS" and bool(rt.get("entry_exists", True))
+        if isinstance(rt.get("entry_written"), bool):
+            return rt["entry_written"] and bool(t.get("tier_defined", True))
+        if isinstance(rt.get("entry_exists"), bool):
+            return rt["entry_exists"] and bool(t.get("tier_defined", True))
+        if isinstance(t.get("entry_exists"), bool):
+            return t["entry_exists"] and bool(t.get("tier_defined", True))
+        if isinstance(t.get("entry_written"), bool):
+            return t["entry_written"] and bool(t.get("tier_defined", True))
+        f = t.get("file")
+        if root and isinstance(f, str) and f.strip():
+            rel_f = f.split("::", 1)[0].strip()
+            if rel_f.startswith("./"):
+                rel_f = rel_f[2:]
+            p = os.path.join(root, rel_f)
+            if not os.path.isfile(p):
+                return False
+            entry = t.get("entry")
+            if not entry:
+                return bool(t.get("tier_defined", True))
+            with open(p, encoding="utf-8", errors="replace") as fh:
+                src = fh.read()
+            esc = re.escape(str(entry))
+            found = bool(re.search(r"^\s*def %s\(|[\"']%s[\"']" % (esc, esc), src, re.M))
+            return found and bool(t.get("tier_defined", True))
+        return False
+    return False
+
+
+def compute_runnable_flags(tt, root=None, runs=None):
+    """Fill missing or non-boolean runnable-today flags on bar objects in `tt` (in place) from `tt["tests"]`,
+    optional preflight `runs`, and `root`. Bars that already carry valid boolean RUNNABLE_FLAGS are untouched.
+    -> ([repaired bar ids], None) or ([], error)."""
+    if not isinstance(tt, dict):
+        return [], "test_table.json is not an object"
+    bars = tt.get("bars")
+    if not isinstance(bars, list) or not bars or not all(isinstance(b, dict) for b in bars):
+        return [], "test_table.json has no list of bar objects"
+    tests = _tests_map(tt)
+    repaired = []
+    for b in bars:
+        if all(isinstance(b.get(k), bool) for k in RUNNABLE_FLAGS):
+            continue
+        dec = _str_list(b.get("decides"))
+        sup = _str_list(b.get("supports"))
+        offd = [d for d in dec if isinstance(tests.get(d), dict) and tests[d].get("kind") == "offline"]
+        dec_ok = {d: _test_runnable_today(tests.get(d), root=root, runs=runs) for d in dec}
+        sup_ok = {s: _test_runnable_today(tests.get(s), root=root, runs=runs) for s in sup}
+        every = bool(dec) and all(dec_ok[d] for d in dec)
+        off_green = bool(offd) and all(dec_ok[d] for d in offd)
+        any_dec = any(dec_ok[d] for d in dec)
+        any_test = any_dec or any(sup_ok[s] for s in sup)
+        not_run = [d for d in dec if not dec_ok[d]]
+        if not isinstance(b.get("offline_decides"), list):
+            b["offline_decides"] = offd
+        if not isinstance(b.get("offline_green_today"), bool):
+            b["offline_green_today"] = off_green
+        if not isinstance(b.get("every_decider_runnable_today"), bool):
+            b["every_decider_runnable_today"] = every
+        if not isinstance(b.get("any_decider_runnable_today"), bool):
+            b["any_decider_runnable_today"] = any_dec
+        if not isinstance(b.get("any_test_runnable_today"), bool):
+            b["any_test_runnable_today"] = any_test
+        if not isinstance(b.get("not_runnable_today"), list):
+            b["not_runnable_today"] = not_run
+        repaired.append(b.get("id", "?"))
+    return repaired, None
+
+
+def repair_missing_runnable_flags(root, mod, runs=None):
+    """Compute and atomically write missing runnable-today flags into design/concepts/<mod>/version/test_table.json.
+    RIMMANDRAKE_FIX_PREFLIGHT_PASSED_TEST_TABLE_TICK_CANNOT_READ: a fault of form repaired where it is found."""
+    tt, err = read_json(root, mod, "version/test_table.json")
+    if tt is None:
+        return {"ok": False, "changed": False, "repaired": [], "why": "version/test_table.json: %s" % err}
+    repaired, ferr = compute_runnable_flags(tt, root=root, runs=runs)
+    if ferr:
+        return {"ok": False, "changed": False, "repaired": [], "why": ferr}
+    if not repaired:
+        return {"ok": True, "changed": False, "repaired": [], "tt": tt}
+    tp = os.path.join(mod_dir(root, mod), "version", "test_table.json")
+    tmp = tp + ".tmp.%d" % os.getpid()
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(tt, fh, indent=1, ensure_ascii=False)
+        fh.write("\n")
+    os.replace(tmp, tp)
+    return {"ok": True, "changed": True, "repaired": repaired, "tt": tt}
 
 
 def owed_scene_parts(root, mod, tt):
@@ -1693,6 +1822,15 @@ def _write_advance(root, mod, to, by, why, res, steward=None, conductor=None, ow
     if not_opened:
         move["round_not_opened"] = not_opened
         res["round_not_opened"] = not_opened
+    table_repair = None
+    if to == "offline_build":
+        tt_pre, _ = read_json(root, mod, "version/test_table.json")
+        if isinstance(tt_pre, dict):
+            rep_ids, rep_err = compute_runnable_flags(tt_pre, root=root)
+            if not rep_err and rep_ids:
+                table_repair = (rep_ids, tt_pre)
+                move["table_flags_repaired"] = len(rep_ids)
+                res["table_flags_repaired"] = rep_ids
     rec.setdefault("moves", []).append(move)
     rec["stage"], rec["stage_label"], rec["since"], rec["since_from"] = to, label(to), iso(t), "advance by %s" % by
     rec["at_door"] = False
@@ -1719,6 +1857,9 @@ def _write_advance(root, mod, to, by, why, res, steward=None, conductor=None, ow
             entry.append("- No blind round opens: %s." % not_opened)
         elif to == "blind_challenge":
             entry.append("- Blind cycle %d of this visit (%d in all)." % (rec["cycles"]["visit"], rec["cycles"]["total"]))
+        if table_repair:
+            entry.append("- Form repair: computed missing runnable flags on %d bar(s) of version/test_table.json."
+                         % len(table_repair[0]))
         entry.append("- Was, \"Stage now\": %s" % (old_stage or "none"))
         entry.append("- Was, \"Waiting on\": %s" % (old_wait or "none"))
         entry.append("- Record: `%s`." % RECORD)
@@ -1753,6 +1894,13 @@ def _write_advance(root, mod, to, by, why, res, steward=None, conductor=None, ow
     except (MovedMeanwhile, FileExistsError) as e:
         res["ok"], res["moved_meanwhile"] = False, str(e)
         return res
+    if table_repair:
+        tp = os.path.join(mod_dir(root, mod), "version", "test_table.json")
+        tmp = tp + ".tmp.%d" % os.getpid()
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(table_repair[1], fh, indent=1, ensure_ascii=False)
+            fh.write("\n")
+        os.replace(tmp, tp)
     ledger_stage_move(root, mod, cur, to, by, move=len(rec["moves"]), at=move["at"])
     if first:
         # the pass is made and stays made; landing and tagging it can only add res["tag"] or res["untagged"]
