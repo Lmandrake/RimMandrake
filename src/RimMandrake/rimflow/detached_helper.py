@@ -2620,6 +2620,7 @@ def _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, 
             load_warn = record_despite_load_note(rec, unit, clone, root, runner)
             if load_warn:
                 notes.append(load_warn)
+        _journal_detached_start(rec, unit, now)
         return 0, ("DETACHED %s\n  item %s, model %s, bound %s, $%g\n  clone %s (%s)\n  record %s\n"
                    "  it ends with a note on %s and a line in the Conductor log; `detached_helper.py status` lists runs%s"
                    % (unit, item, model, ("%d s" % max_s) if max_s else "none", budget, clone, how, record_path(unit, root), item,
@@ -2627,6 +2628,101 @@ def _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, 
                                                            if skip_launch_checks else []))))
     except Exception as e:  # noqa: BLE001
         return raised_launch(rec, unit, root, runner, e)
+
+
+def _journal_detached_start(rec, unit, now, machine=None):
+    """Record a detached Claude launch in route_journal. Never raises or stops a launch."""
+    try:
+        import route_journal as RJ
+        env = rec.get("env") or {}
+        if machine is None:
+            try:
+                from whole_jobs import local_host
+                machine = local_host()
+            except Exception:  # noqa: BLE001
+                machine = "Archmagi"
+        by_prog = rec.get("by_program")
+        if env.get("RM_WORK_KIND"):
+            kind = env["RM_WORK_KIND"]
+        elif rec.get("direct"):
+            kind = "direct"
+        elif by_prog or rec.get("continued_from") or env.get("RM_CONTROL_WORK"):
+            kind = env.get("RM_CONTROL_WORK") or "build"
+        else:
+            kind = "hand_launch"
+        why = rec.get("why_chosen")
+        if not why:
+            if rec.get("continued_from"):
+                why = "continuation from %s" % rec["continued_from"]
+            elif by_prog:
+                why = "program launch (%s)" % by_prog
+            elif rec.get("direct"):
+                why = "direct line launch"
+            else:
+                why = "hand launch by Conductor"
+        step = rec.get("climb_step") if rec.get("climb_step") is not None else (1 if rec.get("continued_from") else 0)
+        RJ.safe_record_start(
+            job=rec.get("item"),
+            kind=kind,
+            machine=machine,
+            harness="claude",
+            provider="claude",
+            model=rec.get("model"),
+            effort=rec.get("effort"),
+            account=rec.get("account"),
+            unit=unit,
+            why_chosen=why,
+            climb_step=step,
+            launch_source="detached_helper",
+            now=rec.get("at") or now,
+        )
+    except Exception as exc:  # noqa: BLE001
+        print("route_journal: detached start failed for %s: %s" % (unit, exc), file=sys.stderr)
+
+
+def _journal_detached_end(rec, unit, st, got, refused, left_open, capped, restart, owed, tokens, ended,
+                          res_file=None, rep_full=""):
+    """Complete the detached run's route_journal line on finish. Never raises or stops a finish."""
+    try:
+        import job_result as JR
+        import role_launch as RL
+        import route_journal as RJ
+        try:
+            rf = JR.read_for_end(result_path=res_file, result_text=rep_full)
+        except Exception:  # noqa: BLE001
+            rf = None
+        outcome, cause, sha = RJ.classify_detached_end(
+            rec, st, got, refused, left_open, capped, restart, owed=owed, result_fields=rf,
+        )
+        usage = {"tokens": tokens, "unit": RL.TOKEN_UNIT} if (isinstance(tokens, (int, float)) and tokens > 0) else RJ.UNMEASURED
+        try:
+            from whole_jobs import local_host
+            machine = rec.get("host") or local_host()
+        except Exception:  # noqa: BLE001
+            machine = rec.get("host") or "Archmagi"
+        env = rec.get("env") or {}
+        kind = env.get("RM_WORK_KIND") or ("direct" if rec.get("direct") else
+               (env.get("RM_CONTROL_WORK") or "build") if (rec.get("by_program") or rec.get("continued_from")) else "hand_launch")
+        RJ.safe_record_end(
+            unit=unit,
+            job=rec.get("item"),
+            kind=kind,
+            machine=machine,
+            harness="claude",
+            provider="claude",
+            model=rec.get("model"),
+            effort=rec.get("effort"),
+            account=rec.get("account"),
+            climb_step=rec.get("climb_step") if rec.get("climb_step") is not None else (1 if rec.get("continued_from") else 0),
+            outcome=outcome,
+            cause=cause,
+            landed_sha=sha,
+            usage=usage,
+            launch_source="detached_helper",
+            now=ended,
+        )
+    except Exception as exc:  # noqa: BLE001
+        print("route_journal: detached end failed for %s: %s" % (unit, exc), file=sys.stderr)
 
 
 def raised_launch(rec, unit, root, runner, e):
@@ -3734,6 +3830,8 @@ def finish(unit, now=None, env=None, runner=subprocess.run, log_path=None, item_
                cost_usd=usd if usd is not None else "UNMEASURED", cost_how=how, owed_close=owed,
                filing_refusals=refused, **split)
     write_record(rec)
+    _journal_detached_end(rec, unit, st, got, refused, left_open, capped, restart, owed, tokens, ended,
+                          res_file=res_file, rep_full=rep_full)
     if rec.get("direct"):       # one worker holds a direct line from its start to its end: no new run is started
         steps.append(DIRECT_NO_CONTINUE)
         rec["steps"] = steps
@@ -3984,6 +4082,9 @@ def _launch_on_host(args, brief, env, runner, reader):
         rec = run_host.record(args.host, args.item, unit, args.model, args.budget_usd, seat=args.seat.upper(),
                               next_act_owner=args.next_act_owner, env=env, account=account, attempt=attempt)
         write_record(rec)
+        jrec = dict(rec, effort=args.effort or effort_of(rec),
+                    **({"by_program": args.by_program} if getattr(args, "by_program", None) else {}))
+        _journal_detached_start(jrec, unit, rec.get("at") or time.time(), machine=args.host)
         pending_path.unlink(missing_ok=True)
         print("DETACHED %s\nREMOTE on %s, record %s\n%s" % (unit, args.host, record_path(unit), out))
         return 0
@@ -4465,6 +4566,8 @@ def main(argv=None):
             extra.update(park_extra)
             if args.effort:
                 extra["effort"] = args.effort
+            if args.by_program:
+                extra["by_program"] = args.by_program
             if args.next_act_owner:
                 extra["next_act_owner"] = args.next_act_owner
             session, first, written = args.resume, "", brief

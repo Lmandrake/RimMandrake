@@ -451,7 +451,7 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None, lea
     why it waits (list_dispatch._decide holds its Claude run)."""
     c = lane_cfg(cfg)
     out = {"take": [], "send": [], "land": [], "free": [], "rows": [], "check_first": set(), "return_to_claude": [],
-           "gemini_handoff": [], "gemini_passed": {}, "list_first": set(), "lean_waits": {}}
+           "gemini_handoff": [], "gemini_passed": {}, "list_first": set(), "lean_waits": {}, "journal_ends": []}
     if not c.get("enabled") and not cst.get("items"):
         return out
     recs = cst.setdefault("items", {})
@@ -526,6 +526,14 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None, lea
                     r["voids"] = int(r.get("voids") or 0) + (0 if res.get("refused") else 1)
                     if r.get("check_first") and res.get("refused"):
                         r["state"] = "void_seen"
+                if r.get("host"):
+                    out["journal_ends"].append({
+                        "job": iid, "unit": r.get("unit") or r.get("attempt"), "kind": r.get("kind") or "build",
+                        "machine": r.get("host"), "provider": res.get("provider") or ("gemini" if str(r.get("kind") or "").startswith("gemini") else "codex"),
+                        "model": res.get("model"), "account": res.get("account"), "state": res["state"],
+                        "why": res.get("why"), "more": res, "job_dir": r.get("job"),
+                        "climb": r.get("climb") or r.get("routes_tried"), "now": now,
+                    })
             elif sent_alive(r, alive) is False:
                 # a host that refused before pickup ran nothing: a system failure spends no try, and a whole item
                 # goes back to the send queue, never to whole_returned
@@ -533,6 +541,13 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None, lea
                 r.update(state="void", at=now, why=("the host refused before pickup: %s" % refused) if refused
                          else "its unit %s is gone with no result" % r.get("unit"),
                          voids=int(r.get("voids") or 0) + (0 if refused else 1))
+                out["journal_ends"].append({
+                    "job": iid, "unit": r.get("unit") or r.get("attempt"), "kind": r.get("kind") or "build",
+                    "machine": r.get("host") or "Archmagi",
+                    "provider": "gemini" if str(r.get("kind") or "").startswith("gemini") else "codex",
+                    "state": "void", "why": r.get("why"), "job_dir": r.get("job"),
+                    "climb": r.get("climb") or r.get("routes_tried"), "now": now,
+                })
                 if not r.get("whole"):
                     out["free"].append(r.get("job"))    # a killed split worker did not free its clone
             else:
@@ -916,6 +931,7 @@ def launch_work(iid, job, unit=None):
     # every unit: a ./publish in any Codex job keeps the machine's one kept check tree (page: every codex unit carries
     # the machine settings; 2026-12-02, two kept trees of 11 GB on SteveDesktop from rm-codex-host-* units)
     args.extend(machine_setenv())
+    args.append("--setenv=RM_ROLE_UNIT=" + unit)
     if request.get("direct"):
         title = " ".join((request.get("title") or "").split())
         label = f"{iid} — {title}" if title else iid
@@ -1169,6 +1185,33 @@ def execute(cfg, cst, out, facts, now, fx=None):
             recs[iid] = dict(attempt_record, unit=unit)
             rows[iid].update(decision="gemini_sent" if kind.startswith("gemini") else "codex_sent",
                              unit=unit, host=host)
+            try:
+                import effort as EF
+                import gemini_lane as GL
+                import route_journal as RJ
+                prov = packet.get("provider") or ("gemini" if kind.startswith("gemini") else "codex")
+                jmodel = packet.get("model") or (GL.DEFAULT_MODEL if prov == "gemini" else EF.RUNGS[1]["codex"]["model"])
+                jacct = packet.get("account") or (GL.pool_of(jmodel) if prov == "gemini" else "codex")
+                jstep = (previous.get("climb") or {}).get("step") if isinstance(previous.get("climb"), dict) else None
+                if not jstep and previous.get("routes_tried"):
+                    jstep = len(previous["routes_tried"])
+                RJ.safe_record_start(
+                    job=iid,
+                    kind=kind,
+                    machine=host or "Archmagi",
+                    harness="agy" if prov == "gemini" else prov,
+                    provider=prov,
+                    model=jmodel,
+                    effort=packet.get("effort"),
+                    account=jacct,
+                    unit=unit,
+                    why_chosen=rows[iid].get("why") or packet.get("route_reason") or "codex_lane",
+                    climb_step=jstep or 0,
+                    launch_source="codex_lane",
+                    now=now,
+                )
+            except Exception as exc:  # noqa: BLE001
+                print("route_journal: codex_lane start failed for %s: %s" % (unit, exc), file=sys.stderr)
         elif host or (packet.get("direct") and ambiguous):
             rows[iid].update(decision="gemini_live" if kind.startswith("gemini") else "codex_live",
                              host=host, why="awaiting launch receipt: " + _one(text, 300))
@@ -1181,6 +1224,20 @@ def execute(cfg, cst, out, facts, now, fx=None):
             acct = packet.get("account") or ("agy" if prov == "gemini" else "codex")
             _maybe_mark_route_down(host or "Archmagi", prov, acct, text, state="void",
                                    control_db=fx.get("control_db"), now=now, alarm_fn=fx.get("alarm_fn"))
+    for je in out.get("journal_ends") or ():
+        try:
+            import route_journal as RJ
+            oc, cause, sha = RJ.classify_lane_end(je, je.get("state"), je.get("why"), more=je.get("more"))
+            prov = je.get("provider") or "codex"
+            RJ.safe_record_end(
+                unit=je.get("unit"), job=je.get("job"), kind=je.get("kind") or "build",
+                machine=je.get("machine") or "Archmagi", harness="agy" if prov == "gemini" else prov,
+                provider=prov, model=je.get("model"), account=je.get("account"),
+                climb_step=je.get("climb") or 0, outcome=oc, cause=cause, landed_sha=sha,
+                usage=RJ.read_job_usage(je.get("job_dir")), launch_source="codex_lane", now=je.get("now") or now,
+            )
+        except Exception as exc:  # noqa: BLE001
+            print("route_journal: codex_lane end failed for %s: %s" % (je.get("unit") or je.get("job"), exc), file=sys.stderr)
     for iid in out.get("gemini_handoff") or ():
         rec = recs.get(iid) or {}
         jobs = [j for j in rec.get("gemini_jobs") or () if j]
@@ -1346,6 +1403,19 @@ def reconcile_routed(cst, iid, now, fx, alive=unit_alive):
             unit = rec.get("unit") or rec.get("attempt") or iid
             C.mark_run_unknown(unit, iid, rec.get("host") or "Archmagi", cause,
                                p=fx.get("control_db"), now=now, alarm_fn=fx.get("alarm_fn"))
+            try:
+                import route_journal as RJ
+                req = rec.get("request") or {}
+                prov = req.get("provider") or "codex"
+                RJ.safe_record_end(
+                    unit=unit, job=iid, kind=rec.get("kind") or ("gemini" if prov == "gemini" else "build"),
+                    machine=rec.get("host") or "Archmagi", harness="agy" if prov == "gemini" else prov,
+                    provider=prov, model=req.get("model"), effort=req.get("effort"),
+                    outcome=RJ.OUTCOME_UNKNOWN, cause=cause, usage=RJ.UNMEASURED,
+                    launch_source="codex_lane", now=now,
+                )
+            except Exception as exc:  # noqa: BLE001
+                print("route_journal: unknown end failed for %s: %s" % (unit, exc), file=sys.stderr)
         return
     if rec.get("state") == "unknown" and rec.get("unit"):
         C.clear_run_unknown(rec["unit"], why="owning machine confirmed run end", now=now,
@@ -2526,6 +2596,28 @@ def work(job_dir, fx=None):
                                               "item again. Job: %s" % (why, job_dir))
             except Exception as e:  # noqa: BLE001 - the result stands; the note is said in it
                 res["note_failed"] = "%s: %s" % (type(e).__name__, e)
+        if not job.get("direct"):
+            try:
+                import effort as EF
+                import gemini_lane as GL
+                import job_result as JR
+                import route_journal as RJ
+                prov = job.get("provider") or ("gemini" if str(job.get("kind") or "").startswith("gemini") else "codex")
+                jmodel = res.get("model") or job.get("model") or (
+                    GL.DEFAULT_MODEL if prov == "gemini" else EF.RUNGS[1]["codex"]["model"])
+                jacct = res.get("account") or job.get("account") or (
+                    GL.pool_of(jmodel) if prov == "gemini" else "codex")
+                rf = JR.read_for_end(job_dir=job_dir)
+                oc, cause, sha = RJ.classify_lane_end(job, state, why, more=more, result_fields=rf)
+                RJ.safe_record_end(
+                    unit=os.environ.get("RM_ROLE_UNIT") or job.get("unit") or job.get("attempt"),
+                    job=iid, kind=job.get("kind") or "build", machine=job.get("host") or "Archmagi",
+                    harness="agy" if prov == "gemini" else prov, provider=prov, model=jmodel,
+                    effort=job.get("effort"), account=jacct, outcome=oc, cause=cause, landed_sha=sha,
+                    usage=RJ.read_job_usage(job_dir), launch_source="codex_lane", now=res.get("at"),
+                )
+            except Exception as exc:  # noqa: BLE001
+                print("route_journal: codex_lane work end failed for %s: %s" % (iid, exc), file=sys.stderr)
         return res
 
     if job.get("policy"):

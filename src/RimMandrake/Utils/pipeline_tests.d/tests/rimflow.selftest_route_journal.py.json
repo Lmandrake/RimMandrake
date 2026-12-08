@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_route_journal.py",
+  "seconds": 15,
+  "inputs": [
+    "src/RimMandrake/rimflow/route_journal.py"
+  ],
+  "_why": "unit promises for RIMMANDRAKE_JOURNAL_EVERY_START_WITH_ITS_OUTCOME"
+}

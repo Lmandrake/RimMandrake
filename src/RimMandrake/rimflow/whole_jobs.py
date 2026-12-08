@@ -492,6 +492,8 @@ def record_end(iid, rec, result, end, now, path=None, check=None):
     handoff = {"evidence": evidence, "about": f"run:{unit}", "ticket": iid, "result_fields": result_fields}
     text = (f"NEEDS CONDUCTOR {tag} {iid} on {host}: {status}. "
             f"Result on {host}: {LD._one(location, 300)}.{copy_note}")
+    job_rec = rec if isinstance(rec, dict) else {}
+    ticket_state_for_journal = None
     with open(path, "a+", encoding="utf-8") as log:
         fcntl.flock(log, fcntl.LOCK_EX)
         log.seek(0)
@@ -499,6 +501,7 @@ def record_end(iid, rec, result, end, now, path=None, check=None):
             ticket_state = rec = None
             try:
                 ticket_state = HR.ledger_state(iid)
+                ticket_state_for_journal = ticket_state
                 kind, outcome, reason = END_HANDOFFS.get(status, ("job ended: other state", "info", "-"))
                 # once_per_run: a live writer writes no line, so the log no longer shows the end was told; the
                 # journal does (the same run's record is kept, not repeated)
@@ -522,6 +525,39 @@ def record_end(iid, rec, result, end, now, path=None, check=None):
     ended = dict(outcome=status, why=why, ended=when, result_path=location, outside_paths=artifacts, handoff=handoff)
     if (result or {}).get("never_started"):
         ended["never_started"] = True       # handed back before pickup: the Maturation tick spends no try on it
+    try:
+        import gemini_lane as GL
+        import route_journal as RJ
+        prov = request.get("provider") or ("gemini" if str(job_rec.get("kind") or "").startswith("gemini") else "codex")
+        jmodel = request.get("model") or (result or {}).get("model")
+        jeffort = request.get("effort")
+        jacct = request.get("account") or (result or {}).get("account") or (GL.pool_of(jmodel) if prov == "gemini" else "codex")
+        joutcome, jcause, jsha = RJ.classify_whole_end(
+            job_rec, result, end, check=check, ticket_state=ticket_state_for_journal, result_fields=result_fields,
+        )
+        jusage = (result or {}).get("usage") if isinstance(result, dict) else None
+        if RJ.normalize_usage(jusage) == RJ.UNMEASURED:
+            jusage = RJ.read_job_usage(job_rec.get("job"))
+        RJ.safe_record_end(
+            unit=unit,
+            job=iid,
+            kind=job_rec.get("kind") or ("gemini" if prov == "gemini" else "build"),
+            machine=host,
+            harness="agy" if prov == "gemini" else prov,
+            provider=prov,
+            model=jmodel,
+            effort=jeffort,
+            account=jacct,
+            climb_step=job_rec.get("climb") or job_rec.get("routes_tried") or 0,
+            outcome=joutcome,
+            cause=jcause,
+            landed_sha=jsha,
+            usage=jusage,
+            launch_source="whole_jobs",
+            now=when,
+        )
+    except Exception as exc:  # noqa: BLE001
+        print(f"route_journal: whole_jobs end failed for {unit}: {exc}", file=sys.stderr)
     return ended
 
 
@@ -624,6 +660,28 @@ def run(packet):
         from gemini_lane import pool_of
         meta.update(model=model, account=pool_of(model))
     LD._write(str(job / "run.json"), meta)
+    try:
+        import gemini_lane as GL
+        import route_journal as RJ
+        jmodel = model or (GL.DEFAULT_MODEL if provider == "gemini" else None)
+        jacct = meta.get("account") or ("codex" if provider == "codex" else GL.pool_of(jmodel))
+        RJ.safe_record_start(
+            job=iid,
+            kind=packet.get("kind") or ("gemini" if provider == "gemini" else "build"),
+            machine=host,
+            harness="agy" if provider == "gemini" else provider,
+            provider=provider,
+            model=jmodel,
+            effort=packet.get("effort"),
+            account=jacct,
+            unit=unit,
+            why_chosen=packet.get("route_reason") or "whole_jobs.run",
+            climb_step=packet.get("climb_step") or 0,
+            launch_source="whole_jobs",
+            now=now,
+        )
+    except Exception as exc:  # noqa: BLE001
+        print(f"route_journal: whole_jobs start failed for {unit}: {exc}", file=sys.stderr)
     os.environ[ROUTE_ENV] = f"{iid}: {provider}"
     os.environ["RIMFLOW_SEAT"] = "BENCH"
     os.environ["RM_ROLE_UNIT"] = unit
