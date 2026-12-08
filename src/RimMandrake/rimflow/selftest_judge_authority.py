@@ -309,10 +309,12 @@ def t_the_look_rows_name_prompt_text_not_code():
                for fam in look}
     check("each look row names judge_beside.py once, by roots", all(len(v) == 1 and "::" in v[0] for v in entries.values()),
           entries)
+    expected_roots = {"JUDGE_INSTRUCTIONS", "LANE2_PREFIX", "LANE2_SUFFIX", "judge_launch_spec"}
     for fam in look:
         entry = entries[fam][0]
         rel, _, names = entry.partition("::")
         roots = tuple(n for n in names.split(",") if n)
+        check("%s: the brief names all four judge prompt roots" % fam, set(roots) == expected_roots, roots)
         data = open(os.path.join(REPO, rel), "rb").read()
         got = brief_text.rule_bytes(rel, data, roots)
         check("%s: the roots (%s) are bound in the file and reach only the judge's words (%d of %d bytes)" % (
