@@ -1093,6 +1093,38 @@ def t_read_only_reads_follow_gemini_first_setting():
         check.assertEqual(row_nostep["provider"], "Claude", row_nostep)
 
 
+def t_read_only_read_waits_when_gemini_slots_are_full():
+    """RIMMANDRAKE_FIX_ROUTER_PLAN_READS_WAIT_WHEN_GEMINI_FULL: with gemini_first on and Gemini open in the account plan,
+    a read that no Gemini machine can take now waits with the cause named; it is never placed on Claude."""
+    offer = {"item": "READ_OPUS", "read_only": True, "model": "opus", "needs": "offline", "has_check": True}
+    snap = snapshot(offers=[offer])
+    snap["accounts"]["agy"] = dict(meter(85.0), provider="Gemini", line=60.0, stale=False, periods=[], session={})
+    snap["machines"]["Archmagi"]["gemini_why"] = "its 4 Gemini slots are full"
+    with patch.object(R.CL, "gemini_first_on", return_value=(True, "on")):
+        row, = R.plan(snap)
+        check.assertIsNone(row["provider"], row)
+        check.assertIn("its 4 Gemini slots are full", row["why"], row)
+    with patch.object(R.CL, "gemini_first_on", return_value=(False, "off")):     # setting off: today's placement
+        row_off, = R.plan(snap)
+        check.assertEqual(row_off["provider"], "Claude", row_off)
+
+
+def t_claude_start_pause_is_a_plan_wait():
+    """RIMMANDRAKE_FIX_ROUTER_PLAN_READS_WAIT_WHEN_GEMINI_FULL: while the lane's Claude start pause is on, no plan row
+    names Claude and the wait names the pause; with the pause off the account plan alone decides."""
+    offer = {"item": "WRITE_OPUS", "read_only": False, "model": "opus", "needs": "offline"}
+    snap = snapshot(offers=[offer])
+    why = R.claude_pause_of({"claude_pause": {"on": True, "reason": "fixture"}})
+    check.assertIn("Claude start pause: on (fixture", why)
+    for name in ("Archmagi", "SteveDesktop"):
+        snap["machines"][name]["claude_pause"] = why
+    row, = R.plan(snap)
+    check.assertIsNone(row["provider"], row)
+    check.assertIn("Claude start pause", row["why"], row)
+    check.assertIsNone(R.claude_pause_of({"claude_pause": {"on": False}}))
+    check.assertEqual(R.plan(snapshot(offers=[offer]))[0]["provider"], "Claude")
+
+
 def main():
     tests = (
         t_stale_readings_are_labeled,
@@ -1131,6 +1163,8 @@ def main():
         t_unknown_model_is_never_guessed,
         t_climb_route_beats_first_choice,
         t_read_only_reads_follow_gemini_first_setting,
+        t_read_only_read_waits_when_gemini_slots_are_full,
+        t_claude_start_pause_is_a_plan_wait,
     )
     for test in tests:
         test()

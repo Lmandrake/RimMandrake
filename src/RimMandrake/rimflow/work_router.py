@@ -407,6 +407,14 @@ def gemini_account():
     return PR.value("agy") if shutil.which("agy") else PR.empty()
 
 
+def claude_pause_of(cfg):
+    """-> why the ticket lane starts no Claude run (list_dispatch `claude_pause` on, or unreadable), else None. The plan
+    reads the lane's own text (list_dispatch.claude_pause_reason), so a plan row and the lane give one wait."""
+    if not isinstance(cfg, dict):
+        return None
+    return LD.claude_pause_reason(cfg)
+
+
 def machines_of(dispatch, cfg, frame, policy, now, errors):
     from gemini_lane import WORK_DESKTOP, desktop_room
     from test_process import under_test
@@ -462,7 +470,8 @@ def machines_of(dispatch, cfg, frame, policy, now, errors):
                               live=live, free_slots=free, slots_at=(dispatch or {}).get("at"), slots_stale=not recent,
                               account_stale=host == STEVE and not AP.fresh_record(notice, now),
                               gate=gate, gate_why=gate_why, codex=row.get("codex"),
-                              gemini_account=gemini.value if host == ARCH and gemini.kind == "value" else None)
+                              gemini_account=gemini.value if host == ARCH and gemini.kind == "value" else None,
+                              claude_pause=claude_pause_of(cfg))
     room = desktop_room(LD.REPO, now)
     wait = room_refusal(cfg or {}, room)
     # Each machine's Gemini slots, as the lane counts them (codex_lane.plan): a sent Gemini job holds a slot of the
@@ -944,6 +953,8 @@ def group_offers(offers, reservations=None):
 
 def _claude_wait_reason(name, host, quota, offer, cmark):
     """-> why Claude host `name` cannot take `offer` now, naming the account or load line, else None when open."""
+    if host.get("claude_pause"):
+        return f"{name}: {host['claude_pause']}"
     if cmark:
         return f"{name}: {cmark['cause']}"
     account = host.get("live_account")
@@ -1302,16 +1313,25 @@ def _route_offer(offer, snapshot, marks=None, reservations=None):
             return None, gm_model, gm_effort, gm_err, g_tried, waits
 
         gemini_placed_early = False
+        read_waits_for_gemini = None
         if read_only_gemini_first:
-            placed_why, _, _, _, _, _ = _place_on_gemini("read_only_gemini_first")
+            placed_why, _, _, gf_err, gf_tried, gf_waits = _place_on_gemini("read_only_gemini_first")
             if placed_why is not None:
                 why = placed_why
                 gemini_placed_early = True
+            elif not pool_closed and not gf_tried and gf_waits:
+                # Gemini is open in the account plan but no machine can take the read now (its slots are full, its load
+                # is over the line, or its route is marked down): the read waits, as the ticket lane waits for the slot.
+                # It is never placed on Claude or Codex (boundary: read_only_read_waits_when_gemini_slots_are_full).
+                read_waits_for_gemini = (f"read-only work with {CL.GEMINI_FIRST} on waits for Gemini: "
+                                         + "; ".join(gf_waits))
 
         if not gemini_placed_early and codex_tried and (codex_only or (eff_ordered is None and offer.get("test_proven"))):
             tried_skips.append(EF.route_key("codex", cx_model, cx_effort))
         if gemini_placed_early:
             pass
+        elif read_waits_for_gemini:
+            why = read_waits_for_gemini
         elif (codex_only or (eff_ordered is None and offer.get("test_proven"))) and block is None and not codex_tried:
             if cx_err:
                 why = cx_err
@@ -1393,7 +1413,11 @@ def _route_offer(offer, snapshot, marks=None, reservations=None):
                             why = "the host has a free Claude slot and its live plan account has room"
                         break
                     claude_detail_waits.append(cwait)
-                if route["provider"] is None and claude_mark_waits and eff_ordered != "gemini":
+                pause_waits = [f"{n}: {(machines.get(n) or {})['claude_pause']}" for n in destinations
+                               if (machines.get(n) or {}).get("claude_pause")]
+                if route["provider"] is None and pause_waits and len(pause_waits) == len(destinations) and eff_ordered != "gemini":
+                    why = "; ".join(pause_waits)     # the lane's pause decides before the account plan does
+                elif route["provider"] is None and claude_mark_waits and eff_ordered != "gemini":
                     why = "; ".join(claude_mark_waits)
                 elif route["provider"] is None and effective_machine_pin and claude_detail_waits and eff_ordered != "gemini":
                     why = f"pinned machine {effective_machine_pin} is closed: " + "; ".join(claude_detail_waits)

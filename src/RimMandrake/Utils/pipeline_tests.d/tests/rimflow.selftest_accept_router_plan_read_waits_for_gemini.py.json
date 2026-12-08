@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_accept_router_plan_read_waits_for_gemini.py",
+  "seconds": 30,
+  "inputs": [
+    "src/RimMandrake/rimflow/work_router.py",
+    "src/RimMandrake/rimflow/codex_lane.py",
+    "src/RimMandrake/rimflow/list_dispatch.py",
+    "src/RimMandrake/rimflow/selftest_accept_router_plan_gemini_first.py",
+    "src/RimMandrake/Utils/account_plan.py"
+  ],
+  "_why": "RIMMANDRAKE_FIX_ROUTER_PLAN_READS_WAIT_WHEN_GEMINI_FULL: a read waits when Gemini slots are full; the Claude start pause is a plan wait"
+}
