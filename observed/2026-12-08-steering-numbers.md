@@ -58,3 +58,21 @@ The fresh reader repaired a generated coverage prompt that retained a fixed refu
 its caller's settings store, and added the missing continuation and migration cases. The numeric guard also gained
 a regression for the former refusal instruction. Split publication of a reader's fix and its matching flag is now
 accepted only with the supplied read base and evidence of changed code; stale flags and unchanged code still fail.
+
+## Premature migration incident and repair
+
+The original live alias cleanup ran before the matching reader code was published. Four dispatcher ticks then failed
+on missing settings until the Conductor restored the rows at act `ct_000835`. That migration timing was a fault of
+this run. The safety repair at `148bac27f4fc664578e0c01445ffd48875444435` refuses deletion of a physical row that
+`origin/main` still requires. The regression uses an isolated store and real work-clone git history, reads red before
+the repair, and reads green after. The same fixture advances published readers to the alias map and proves that
+cleanup then succeeds. An unreadable published declaration refuses cleanup without changing the store.
+
+`python3 src/RimMandrake/Utils/run_selftests.py --only selftest_control_settings selftest_steering_rest` passed both
+suites after the repair. The full control-settings suite completed in the run, beyond the publish door's time budget.
+
+After the safety repair reached `origin/main`, act `ct_000837` retired the three physical alias rows. Cleanup ran
+from exact published commit `1b39ac6456c2f317bdf9375cc19b53eea2cfbef0`. The canonical owner-away value stayed unchanged;
+the three public aliases still resolved their units. All four affected dispatcher services reported `Result=success`.
+No dispatcher service was launched for this reading. The structured reading is
+`/home/mandrake/rm/runs/conductor_jobs/529480cac1b146f8a1a44fb7bd6ba9c2/settings_retirement_evidence.json`.
