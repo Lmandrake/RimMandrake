@@ -5150,3 +5150,10 @@ Outcome: CLEAN
 - what: Parsed all 36 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 0 could not look. `validate_patch.py` passed with 0 errors.
 - landed: branch outside-review/DEF_AUDIT_WeepingStones (7a48b575b50); log on main
 - machine: nothing
+
+
+## RIMMANDRAKE_FIX_TIP_CHECK_DRAINS_DEADLINE_CUT_ONE_PER_RUN   2026-12-08 04:42 PST
+- result: LANDED (kept patch)
+- sha: 43ce98a164c19265aa95ee8992c965ec1e62badf
+- machine: MT-515497
+- review record note: src/RimMandrake/Utils/selftest_test_budgets.py: FAIL: src/RimMandrake/Utils/selftest_test_budgets.py is FLAGGED (2026-12-07T03:56:42.419153Z: Runner overlay fixtures used paths outside the pipeline tree, so they failed under the boundary path rule. Moved the overlay cases into Utils and confirmed the fixtures pass under that rule.). Nobody reviews it again. Only the weekly examination ends a flag: code_review_status.py unflag <path> --why "…".; src/RimMandrake/Utils/tip_check.py: FAIL: src/RimMandrake/Utils/tip_check.py is FLAGGED (2026-12-04T15:51:23.117742Z: An underestimated check could be cut on every run; the regression verifies an uncapped-by-budget retry on the pinned tip.). Nobody reviews it again. Only the weekly examination ends a flag: code_review_status.py unflag <path> --why "…".
