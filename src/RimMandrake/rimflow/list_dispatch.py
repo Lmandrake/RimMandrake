@@ -3409,6 +3409,8 @@ class Openings(object):
         self.owner_answer = {}  # newest OWNER stamp after the most recent split
         self.shape_stamp = {}   # the stamp of the split, including its nanoseconds
         self.filed = {}     # {item: the role unit that filed it, None for a hand} (chain_depth)
+        self.block_at = {}  # {item: epoch of its current block event}
+        self.drop_reason = {}  # {item: reason of its drop event}
         self.cause_events = {}      # {lane-cause ticket: its events, oldest first; a time that cannot be read stays as written}
         self.cause_order = []       # (ticket, event) of every lane-cause ticket, in ledger order (cause_record)
         self.joined = {}            # {ticket: the ticket it was superseded into}
@@ -3450,7 +3452,14 @@ class Openings(object):
         if ev.get("id"):
             iid = ev["id"]
             self.last[iid] = t
-            if ev.get("event") == "shape" and isinstance(ev.get("parts"), list):
+            ev_kind = ev.get("event")
+            if ev_kind == "block":
+                self.block_at[iid] = t
+            elif ev_kind in ("unblock", "close", "drop", "supersede"):
+                self.block_at.pop(iid, None)
+                if ev_kind == "drop" and ev.get("reason"):
+                    self.drop_reason[iid] = ev["reason"]
+            if ev_kind == "shape" and isinstance(ev.get("parts"), list):
                 self.shape_stamp[iid] = ledger_stamp(ev)
                 self.owner_answer.pop(iid, None)
             elif ev.get("seat") == "OWNER":
@@ -3481,7 +3490,8 @@ def block_end(x):
         return "the owner's act (`rimflow unblock`)"
     if kind == "time":
         lift = getattr(x, "blocked_lift_at", None)
-        return ("its date %s" % lift) if lift else None
+        import model as LM
+        return ("its date %s" % lift) if lift and LM.iso_epoch(lift) is not None else None
     if kind == "external":
         return "an outside event, lifted by `rimflow unblock`" if getattr(x, "blocked_reason", None) else None
     if kind == "live":
@@ -3493,6 +3503,213 @@ def block_end(x):
 ENDLESS_END = ("its block has no end, so after %g idle days the age line takes it past the block: a lane Work run "
                "(list_dispatch.block_age), or its mod's bundle for a mod's ticket (work_bundle.mod_members); that run "
                "types the block or lifts it")
+
+
+DROPPED_DEP_KIND = "blocked on a dropped item"
+
+
+def _fmt_wait_age(age_s):
+    """Format a wait age in seconds as a compact duration, or COULD NOT LOOK when unmeasured."""
+    if not isinstance(age_s, (int, float)) or isinstance(age_s, bool):
+        return "COULD NOT LOOK"
+    sec = max(0.0, float(age_s))
+    if sec < 60:
+        return "%ds" % round(sec)
+    if sec < 3600:
+        return "%dm" % round(sec / 60.0)
+    hours = sec / 3600.0
+    if hours < 48:
+        return "%.1fh" % hours
+    return "%.1fd" % (hours / 24.0)
+
+
+def block_wait_scan(w, open_, op, now):
+    """Scan every open ledger item's block and dated wait against the present state.
+
+    Returns {"clear": [...], "dropped": [...], "no_end": [...]}:
+    - clear: item-blocks whose predecessors all reached the requested level (to unblock with one note).
+    - dropped: item-blocks whose predecessor was dropped without --release-dependents (to hand off to Conductor).
+    - no_end: holding blocks or dated waits that name no event that ends the wait (shown on status with age).
+    """
+    clear, dropped, no_end = [], [], []
+    for iid in sorted(open_):
+        x = open_[iid]
+        rd = SC.dependency_reading(w, x, now, block_end_fn=block_end)
+        kind = rd.get("kind")
+        if kind == "clear":
+            rel = rd["reason"]
+            clear.append({
+                "item": iid,
+                "ons": list(rd.get("ons") or ()),
+                "until": rd.get("until") or "done",
+                "reason": "auto: " + rel,
+                "note": "Unblocked %s by program (list_dispatch): %s." % (iid, rel),
+                "events": len(getattr(x, "history", ()) or ()),
+            })
+        elif kind == "dropped":
+            blocker = rd["blocker"]
+            breason = (getattr(op, "drop_reason", None) or {}).get(blocker) or "no reason given"
+            dropped.append({
+                "item": iid,
+                "blocker": blocker,
+                "blocker_state": rd.get("blocker_state") or "dropped",
+                "blocker_reason": breason,
+                "ons": list(rd.get("ons") or ()),
+                "until": rd.get("until") or "done",
+                "events": len(getattr(x, "history", ()) or ()),
+            })
+        elif kind == "no_end_wait":
+            wkind = rd.get("wait_kind") or "block"
+            if wkind == "wait":
+                since = _epoch_of(rd.get("wait_at")) or (getattr(op, "last", None) or {}).get(iid) \
+                    or _epoch_of(getattr(x, "created_at", None))
+                why = "wait date %r cannot be read (%s)" % (
+                    rd.get("bad_date"), _one(rd.get("reason") or "no reason given", 120))
+            else:
+                since = (getattr(op, "block_at", None) or {}).get(iid) or (getattr(op, "last", None) or {}).get(iid) \
+                    or _epoch_of(getattr(x, "created_at", None))
+                why = "block has kind %s and names no lift event (%s)" % (
+                    rd.get("blocked_kind") or "none", _one(rd.get("reason") or "no reason given", 120))
+            age_s = round(max(0.0, now - since), 1) if isinstance(since, (int, float)) else None
+            no_end.append({
+                "item": iid,
+                "kind": wkind,
+                "why": why,
+                "since": since,
+                "age_s": age_s,
+                "age": _fmt_wait_age(age_s),
+            })
+    return {"clear": clear, "dropped": dropped, "no_end": no_end}
+
+
+def unblock_item(iid, reason, note, publish=True):
+    """Run `rimflow unblock <iid> --reason <reason> --note <note>` as the pipeline's act. -> (rc, output)."""
+    from test_process import under_test
+    argv = [sys.executable, os.path.join(HERE, "cli.py"), "unblock", iid,
+            "--reason", reason, "--note", note, "--seat", "BENCH",
+            "--why", "pipeline act (list_dispatch tick, %s): blocking predecessor reached requested level" % UNIT]
+    if publish and not under_test():
+        argv.append("--publish")
+    env = dict(os.environ, RM_ROLE_UNIT=os.environ.get("RM_ROLE_UNIT") or UNIT, RIMFLOW_SEAT="BENCH")
+    for k in ("CLAUDE_SESSION_ID", "CLAUDE_CODE_SESSION_ID"):
+        env.pop(k, None)
+    try:
+        r = subprocess.run(argv, cwd=REPO, env=env, capture_output=True, text=True, timeout=EFFECT_TIMEOUT_S,
+                           stdin=subprocess.DEVNULL, errors="replace")
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return 99, "%s: %s" % (type(e).__name__, e)
+    return r.returncode, ((r.stdout or "") + (r.stderr or "")).strip()
+
+
+def report_dropped_dependency(iid, entry, now):
+    """Write one hand-off record to Conductor for a ticket blocked on a dropped item. -> (record, what) or (None, why)."""
+    import handoff_record as HR
+    from test_process import under_test
+    if (under_test() or os.environ.get("RIMFLOW_LEDGER")) and not os.environ.get(HR.ENV_JOURNAL):
+        return None, "test-skip"
+    blocker = entry["blocker"]
+    breason = _one(entry.get("blocker_reason") or "no reason given", 200)
+    next_act = ("%s is blocked on %s, which was dropped (%s): the work may be dead; unblock %s, block %s on a live "
+                "item, or drop %s" % (iid, blocker, breason, iid, iid, iid))
+    try:
+        return HR.write({
+            "writer": FAMILY,
+            "ticket": iid,
+            "ticket_state": "open",
+            "kind": DROPPED_DEP_KIND,
+            "outcome": "alarm",
+            "evidence": "dropped:%s" % blocker,
+            "next_act": next_act,
+        }, now=dt.datetime.fromtimestamp(now, dt.timezone.utc))
+    except (OSError, HR.Refused) as e:
+        print("list_dispatch: could not write dropped-dependency hand-off for %s: %s" % (iid, e), file=sys.stderr)
+        return None, str(e)
+
+
+def block_wait_step(cfg, st, bw, now, fx=None, write=False):
+    """Apply (or dry-report) the block-clearing and dropped-dependency hand-off actions of one tick."""
+    fx = fx or {}
+    if not isinstance(bw, dict):
+        return None
+    clear = bw.get("clear") or []
+    dropped = bw.get("dropped") or []
+    if not write:
+        return {
+            "would_unblock": [c["item"] for c in clear],
+            "would_handoff_dropped": [d["item"] for d in dropped],
+        }
+    out = {"unblocked": [], "unblock_failed": {}, "dropped_handoffs": [], "dropped_failed": {}}
+    do_unblock = fx.get("unblock", unblock_item)
+    do_dropped = fx.get("handoff_dropped", report_dropped_dependency)
+    sti = st.setdefault("items", {})
+    for c in clear:
+        iid = c["item"]
+        rc, said = do_unblock(iid, c["reason"], c["note"])
+        if rc in (0, WRITTEN_NOT_LANDED):
+            out["unblocked"].append(iid)
+        else:
+            out["unblock_failed"][iid] = _one(said, 300)
+    for d in dropped:
+        iid = d["item"]
+        s = sti.setdefault(iid, {})
+        fp = [d["blocker"], d.get("events")]
+        if s.get("dropped_told") == fp:
+            continue
+        rec, what = do_dropped(iid, d, now)
+        if rec is not None:
+            s["dropped_told"] = fp
+            out["dropped_handoffs"].append(iid)
+        elif what != "test-skip":
+            out["dropped_failed"][iid] = _one(what, 300)
+    return out
+
+
+def collect_no_end_waits(bw, rows, facts, ks, now):
+    """Combine ledger waits/blocks without end events and lane rows with no end event, sorted oldest first."""
+    by_id = {}
+    if isinstance(bw, dict):
+        for entry in bw.get("no_end") or []:
+            by_id[entry["item"]] = dict(entry)
+    items = (facts or {}).get("items") or {}
+    ks = ks or {}
+    for row in rows or ():
+        iid = row.get("item")
+        if not iid or iid.startswith("-") or iid in by_id:
+            continue
+        dec = row.get("decision")
+        it = items.get(iid) or {}
+        since_ks = ks[iid][1] if iid in ks and isinstance(ks[iid], list) and len(ks[iid]) == 2 else None
+        kind, why, since = None, None, None
+        if dec == "chain_stop":
+            kind = "chain_stop"
+            why = "chain limit reached with no next step (%s)" % _one(row.get("why"), 120)
+            since = since_ks
+        elif dec == "reshape":
+            kind = "reshape"
+            why = "old item wait passed with no next step (%s)" % _one(row.get("why"), 120)
+            since = SC.passed_wait(it, now) or since_ks
+        elif dec == "routed":
+            rt = it.get("route") if isinstance(it.get("route"), dict) else {}
+            if not str(rt.get("resumes") or "").strip():
+                kind = "route"
+                why = "routed to %s with no resumes event (%s)" % (rt.get("who") or "?", _one(rt.get("ask"), 100))
+                since = _epoch_of(it.get("shape_at")) or since_ks
+        elif dec == "waiting" and it.get("wait_unreadable"):
+            kind = "wait"
+            why = "wait date cannot be read (%s)" % _one(it.get("wait_unreadable"), 120)
+            since = since_ks
+        if kind is None:
+            continue
+        age_s = round(max(0.0, now - since), 1) if isinstance(since, (int, float)) else None
+        by_id[iid] = {
+            "item": iid,
+            "kind": kind,
+            "why": why,
+            "since": since,
+            "age_s": age_s,
+            "age": _fmt_wait_age(age_s),
+        }
+    return sorted(by_id.values(), key=lambda e: (-(e["age_s"] if isinstance(e["age_s"], (int, float)) else -1.0), e["item"]))
 
 
 def endless_stale(x, since, now, cfg):
@@ -4196,6 +4413,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
         d["clone_exists"] = _clone_exists(iid)
     live = None if runs is None else sum(len(r["live"]) for r in runs.values())
     load = load_now()
+    block_wait = block_wait_scan(w, open_, op, now)
     old = onboard_facts_safe(lambda: old_facts(w, open_, now, cfg, mw_mods, mw_cause, mods))
     hosts = host_facts(cfg, on_hosts)
     if (cfg.get("codex_lane") or {}).get("whole_first") and machine_load(
@@ -4212,6 +4430,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
             "alarm_clear_done": alarm_clear_done,
             "pause": pause_reading(ordered), "game_pause": game_pause_reading(ordered),
             "bundles_live": bundles_live, "join": join, "onboard": onboard, "old": old,
+            "block_wait": block_wait,
             "pool": _pool(), "live_lane": live, "load": load.value if load.ok else None, "recent": recent,
             "cores": os.cpu_count(), "checks": cstats,
             "hosts": hosts, "unread_old": unread_old,
@@ -5303,6 +5522,16 @@ def tick(cfg, apply, fx=None, now=None, only=None):
             rows = router_sends(cfg, st, rows, routes, now, fx, apply, items=items)
         rows = cx_rows + rows
         try:
+            bw_in = facts.get("block_wait")
+            if only and isinstance(bw_in, dict):
+                only_set = set(only)
+                bw_in = {k: [e for e in (bw_in.get(k) or []) if e.get("item") in only_set]
+                         for k in ("clear", "dropped", "no_end")}
+            blocks_res = block_wait_step(cfg, st, bw_in, now, fx,
+                                         write=apply and bool(cfg.get("enabled")) and not facts.get("paused"))
+        except Exception as e:  # noqa: BLE001 - block clearing never stops the lane's own rows; the reading says it
+            blocks_res = {"could_not_look": "could not look: the block pass raised %s: %s" % (type(e).__name__, _one(e, 300))}
+        try:
             old = old_step(cfg, st, facts.get("old"), now, fx, write=apply and not only)
         except Exception as e:  # noqa: BLE001 - the no-home step never stops the lane's own rows; the reading says it
             old = {"could_not_look": "could not look: the no-home step raised %s: %s" % (type(e).__name__, _one(e, 300))}
@@ -5365,8 +5594,10 @@ def tick(cfg, apply, fx=None, now=None, only=None):
                     ir["told"], ir["tell_failed"] = None, "%s: %s" % (type(e).__name__, _one(e, 200))
         if apply and not only:
             st["router"] = router
+        no_end_waits = collect_no_end_waits(facts.get("block_wait"), rows, facts, ks, now)
         rd = {"schema": 1, "router": router, "blind_hold": bh, "idle_room": ir, "at": now, "at_pac": pac(now), "apply": apply, "account": list(account), "counts": counts,
-              "old": old, "pause": _held_by(facts.get("pause"), rows, PAUSE_PREFIX),
+              "old": old, "blocks": blocks_res, "no_end_waits": no_end_waits,
+              "pause": _held_by(facts.get("pause"), rows, PAUSE_PREFIX),
               "game_pause": _held_by(facts.get("game_pause"), rows, GAME_PAUSE_PREFIX),
               "checks": facts.get("checks"),       # the outcome checks' batch (check_once.run_many)
               "reap": reaped,                      # the dead-run chore's lines (reap_dead_lane_runs); None: it did not run
@@ -5616,6 +5847,12 @@ def _print(rd):
     print(_game_pause_line(rd.get("game_pause")))
     for iid, r in rd["items"].items():
         print("%-64s %-16s %s" % (iid, r["decision"], _one(r.get("why"), 170)))
+    no_end = rd.get("no_end_waits") or []
+    if no_end:
+        print("waits with no end event (%d):" % len(no_end))
+        for w_entry in no_end:
+            print("  %-64s no end event  age %s  %s" % (
+                w_entry["item"], w_entry.get("age") or "COULD NOT LOOK", _one(w_entry.get("why"), 140)))
     for line in rd.get("reap") or []:
         print("dead-run chore: %s" % _one(line, 300))
     print("list_dispatch %s at %s: %d item(s); %s" % ("tick" if rd.get("apply") else "dry tick", rd["at_pac"],

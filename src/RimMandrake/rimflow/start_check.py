@@ -87,6 +87,61 @@ def block_facts(world, it, now):
     return waits, not waits
 
 
+def dependency_reading(world, it, now, *, block_end_fn=None):
+    """Read an open item's block and dated-wait state against the present ledger (`world`, `now`).
+
+    Returns a dict with `kind`:
+    - `clear`: an item-block whose predecessors all reached the requested level (or dropped with --release-dependents).
+    - `dropped`: an item-block whose predecessor (directly or via supersession) was dropped without releasing dependents.
+    - `no_end_wait`: a holding block with no open predecessor and no end event (`block_end_fn` returns None), or a
+      dated wait whose date cannot be read.
+    - `parked`: a holding block or dated wait that names a valid end event.
+    - `none`: neither blocked nor waiting.
+    """
+    PR = _priority()
+    w = _World(_items(world))
+    if it is None or not getattr(it, "open", True):
+        return {"kind": "none"}
+    if getattr(it, "blocked", False):
+        bkind = PR.block_kind(it)
+        ons = list(PR.block_ons(it))
+        until = getattr(it, "blocked_until", None) or "done"
+        if bkind == "item" and ons:
+            fe = PR.frontier_entry(w, it)
+            if fe is not None and fe[0] == "satisfied":
+                rel = PR.release_reason(w, it, now) or ("blocker reached %s: %s" % (until, ", ".join(ons)))
+                blockers = []
+                for on in ons:
+                    b, _ = PR.follow(w, on)
+                    blockers.append({"on": on, "resolved": b.id if b else on, "state": b.state if b else "unknown"})
+                return {"kind": "clear", "ons": ons, "until": until, "reason": rel, "blockers": blockers}
+            if fe is not None and fe[0] == "confirm":
+                b = fe[1]
+                if b is not None and getattr(b, "state", None) == "dropped" and not PR.ended_by_drop(b):
+                    return {"kind": "dropped", "blocker": b.id, "blocker_state": "dropped",
+                            "ons": ons, "until": until}
+        waits, blocked_no_open = block_facts(w, it, now)
+        if waits:
+            return {"kind": "parked", "wait_kind": "waits_on", "waits_on": waits}
+        if blocked_no_open:
+            end = block_end_fn(it) if block_end_fn is not None else None
+            if block_end_fn is not None and end is None:
+                return {"kind": "no_end_wait", "wait_kind": "block",
+                        "blocked_kind": getattr(it, "blocked_kind", None) or "none",
+                        "reason": getattr(it, "blocked_reason", None) or "no reason given"}
+            return {"kind": "parked", "wait_kind": "block", "end": end}
+    wu = getattr(it, "wait_until", None)
+    if wu not in (None, ""):
+        e = _epoch(wu)
+        if e is None:
+            return {"kind": "no_end_wait", "wait_kind": "wait",
+                    "bad_date": wu, "wait_at": getattr(it, "wait_at", None),
+                    "reason": getattr(it, "wait_reason", None) or "no reason given"}
+        if e > now:
+            return {"kind": "parked", "wait_kind": "wait", "until": e}
+    return {"kind": "none"}
+
+
 def facts(items, it, now):
     """-> the facts of a park, in the form of the ticket lane's tick facts: waits_on, blocked, blocked_reason,
     wait_until (epoch seconds or None), wait_reason, wait_unreadable (why the wait date cannot be read, or None),

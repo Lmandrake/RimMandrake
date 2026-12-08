@@ -2219,9 +2219,14 @@ def _file(args, seat, w, pf, evs=()):
                                for e in [ev] + order], _replay_now())
         except model.LedgerError as e:
             die("file refused: its order cannot be written: %s\nNothing was written." % e)
-    _emit(ev, w, quiet=True)
-    for oev in order:       # the same command, the same shard: one --publish lands the ticket with its order
-        _emit(oev, w, quiet=True)
+    if order:
+        with lease.dispatch_lock():
+            _write_one(ev)
+            for oev in order:       # the same command, lock and shard: one --publish lands the ticket with its order
+                _write_one(oev)
+            _rerender_queue_views()
+    else:
+        _emit(ev, w, quiet=True)
     if suspect:             # the owner or the Conductor: filed, and the suspicion is a note on it (never a refusal)
         import order_signals
         _emit({"seat": seat, "event": "note", "id": args.id, "text": order_signals.note_text(suspect)}, w, quiet=True)
@@ -2336,8 +2341,10 @@ def cmd_file_set(args, seat):
         model.check_chain(clean, _replay_now())
     except model.LedgerError as e:
         die("file-set refused: the set cannot be written: %s\nNothing was written." % e)
-    for ev in clean:
-        _emit(ev, w, quiet=True)
+    with lease.dispatch_lock():
+        for ev in clean:
+            _write_one(ev)
+        _rerender_queue_views()
     for iid in order_ids:
         _filed_through_door(iid, doors[iid])
         print("%s filed for %s in set %s, state proposed." % (iid, by_id[iid]["for"], set_id))
@@ -2800,6 +2807,16 @@ def _block_event(w, seat, iid, reason, ons, until, kind, lift_at):
         if v:
             ev[k] = v
     return ev
+
+
+def cmd_unblock(args, seat):
+    """`rimflow unblock <ID> [--reason R] [--note TEXT]`: lift a block, optionally writing one note in the same act."""
+    rc = _simple("unblock", (("reason", "reason"),))(args, seat)
+    note_text = (getattr(args, "note", None) or "").strip()
+    if rc == 0 and note_text:
+        _, w = load()
+        _emit({"seat": seat, "event": "note", "id": args.id, "text": note_text}, w, quiet=True)
+    return rc
 
 
 def cmd_wait(args, seat):
@@ -5832,10 +5849,10 @@ def build_parser():
     s.add_argument("id")
     s.add_argument("--reason")
 
-    s = add("unblock", "the wrong thing is fixed",
-            _simple("unblock", (("reason", "reason"),)))
+    s = add("unblock", "the wrong thing is fixed", cmd_unblock)
     s.add_argument("id")
     s.add_argument("--reason")
+    s.add_argument("--note", help="optional note written on the item in the same act and publish")
 
     s = add("verify", "record a RUN. Immutable; a fail stands forever", cmd_verify)
     s.add_argument("id")

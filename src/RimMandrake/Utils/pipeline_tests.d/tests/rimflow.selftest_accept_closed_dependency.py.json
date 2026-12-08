@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_accept_closed_dependency.py",
+  "seconds": 120,
+  "inputs": [
+    "src/RimMandrake/rimflow/list_dispatch.py",
+    "src/RimMandrake/rimflow/start_check.py",
+    "src/RimMandrake/rimflow/cli.py",
+    "src/RimMandrake/rimflow/handoff_routes.json"
+  ],
+  "_why": "acceptance test for RIMMANDRAKE_CLEAR_BLOCK_ON_FINISHED_TICKET_BY_PROGRAM"
+}

@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-07-one-decider/closed_dependency_boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_closed_dependency.py"
+}

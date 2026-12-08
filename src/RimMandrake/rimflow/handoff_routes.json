@@ -69,6 +69,7 @@
  ],
  "kinds": [
   "lane idle while a machine is free",
+  "blocked on a dropped item",
   "shape run ended, still no check and no route",
   "no outcome check and no route",
   "run ended with no LEFT OPEN note, check fails",
@@ -591,6 +592,16 @@
    },
    "to": "Conductor",
    "act": "inspect why the Workshop lane holds ready tickets while a machine is free"
+  },
+  {
+   "id": "dropped-dependency",
+   "match": {
+    "kind": [
+     "blocked on a dropped item"
+    ]
+   },
+   "to": "Conductor",
+   "act": "read the ticket and its dropped predecessor: the work may be dead; unblock the ticket, block it on a live item, or drop it"
   },
   {
    "id": "seat-restart-alarm",
