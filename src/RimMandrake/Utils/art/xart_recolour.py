@@ -239,11 +239,15 @@ def recolour_any(adult: dict, variant_east) -> tuple[dict, dict]:
         why = f"{type(e).__name__.upper()}: {e}"
     views = {f: load(adult[f]) for f in FACINGS}
     if why.startswith("NOALIGN"):
-        cen, shifts = palette_map(load(variant_east), list(views.values()))
-        out = {f: apply_map(a, cen, shifts) for f, a in views.items()}
-        if delta_e(views["east"], out["east"]) >= MIN_DELTA_E:
-            return out, {"method": "palette", "overlap": None, "why": why}
-        why += "; palette too close to the adult"
+        try:
+            cen, shifts = palette_map(load(variant_east), list(views.values()))
+        except NoAlign as e:
+            why += f"; palette unreadable: {e}"
+        else:
+            out = {f: apply_map(a, cen, shifts) for f, a in views.items()}
+            if delta_e(views["east"], out["east"]) >= MIN_DELTA_E:
+                return out, {"method": "palette", "overlap": None, "why": why}
+            why += "; palette too close to the adult"
     cen, shifts = morph_map(list(views.values()))
     out = {f: apply_map(a, cen, shifts) for f, a in views.items()}
     de = delta_e(views["east"], out["east"])

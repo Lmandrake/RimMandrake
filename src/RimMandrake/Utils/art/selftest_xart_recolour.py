@@ -183,6 +183,16 @@ def main() -> int:
         except R.Refused as e:
             check(False, "a pattern-only variant: a colour morph of the adult", e)
 
+        grey = np.full((32, 32, 4), (160, 160, 160, 255), dtype=np.uint8)
+        grey_adult = {f: save(td, f"grey_{f}", grey) for f in R.FACINGS}
+        empty_east = save(td, "var_empty", np.zeros_like(grey))
+        try:
+            morphed, info = R.recolour_any(grey_adult, empty_east)
+            check(info["method"] == "morph" and R.delta_e(grey, morphed["east"]) >= R.MIN_DELTA_E,
+                  "an unreadable drawn palette falls back to a distinct morph", info)
+        except R.Refused as e:
+            check(False, "an unreadable drawn palette falls back to a distinct morph", e)
+
         # thin mid-dark shading is not ink: in a pale morph it moves with its body, never a dark speck (Krizzak,
         # Silooth, Whisperbird: 2026-12-08 judge STYLE_OFF "hard black pixel clusters the recolour made")
         ld = td / "shade"

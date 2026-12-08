@@ -73,6 +73,16 @@ def main() -> int:
             check((n, races) == (want_n, want_bad),
                   f"deferred.json {'absent' if defer is None else 'defers RM_D young' if defer else 'empty'}: "
                   f"{want_n} looks, owed {want_bad}", (n, races))
+    with tempfile.TemporaryDirectory() as td:
+        repo, q = build(Path(td), None)
+        for job in (q / "done").glob("xart_*.json"):
+            if not job.name.startswith("xart_RM_A_"):
+                job.unlink()
+        tex = "Things/Pawn/Animal/RM_A/RM_AVariant"
+        defs = repo / "src/RimMandrake/Modx/Defs/a.xml"
+        defs.write_text(f"<Defs><!-- <ThingDef><texPath>{tex}</texPath></ThingDef> --></Defs>")
+        n, bad = W.reading(q, repo)
+        check((n, bad) == (1, [tex]), "a commented-out def does not wire an installed look", (n, bad))
     print(f"\n{'FAIL' if FAILS else 'PASS'}: {len(FAILS)} failure(s)")
     return 1 if FAILS else 0
 

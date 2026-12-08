@@ -16,6 +16,7 @@ import csv
 import json
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 HERE = Path(__file__).resolve()
@@ -49,11 +50,20 @@ def reading(queue: Path, repo: Path = REPO) -> tuple[int, list[str]]:
         if j["install_to"].split("/")[2] not in held and j["target_texpath"] not in deferred:
             looks[j["target_texpath"]].append(j["install_to"])
 
-    def wired(t):
-        # hang guard: a grep of src/ takes about a second; 120 s is far above a real run, never a speed bar
-        return subprocess.run(["grep", "-rqF", "<texPath>%s</texPath>" % t, str(repo / "src"), "--include=*.xml"],
-                              timeout=120).returncode == 0
-    bad = sorted(t for t, fs in looks.items() if not all((repo / f).is_file() for f in fs) or not wired(t))
+    installed = {t for t, fs in looks.items() if all((repo / f).is_file() for f in fs)}
+    unwired = installed.copy()
+    for defs in (repo / "src").rglob("Defs"):
+        if not unwired:
+            break
+        for path in defs.rglob("*.xml"):
+            try:
+                root = ET.parse(path).getroot()
+            except ET.ParseError:
+                continue
+            unwired.difference_update((tag.text or "").strip() for tag in root.iter("texPath"))
+            if not unwired:
+                break
+    bad = sorted((looks.keys() - installed) | unwired)
     return len(looks), bad
 
 
