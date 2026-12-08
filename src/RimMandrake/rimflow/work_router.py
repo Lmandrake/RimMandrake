@@ -458,12 +458,11 @@ def machines_of(dispatch, cfg, frame, policy, now, errors):
     lane_cfg = CL.lane_cfg(cfg or {})
     lane = read_value(errors, "Codex lane", CL.saved_status)
     if lane is not None:
-        sent = [r for r in (lane.get("items") or {}).values()
-                if r.get("state") == "sent" and str(r.get("kind") or "").startswith("gemini")]
+        landed = read_value(errors, "Work Desktop landed jobs", CL.desktop_landed) or {}
+        arch_held, desk_held = CL.gemini_slots_held(lane.get("items") or {}, landed)
         for name, held, most in (
-                (ARCH, sum(1 for r in sent if not r.get("host")),
-                 int(lane_cfg.get("gemini_max_live", CL.GEMINI_MAX_LIVE))),
-                (WORK_DESKTOP, sum(1 for r in sent if r.get("host") == WORK_DESKTOP),
+                (ARCH, arch_held, int(lane_cfg.get("gemini_max_live", CL.GEMINI_MAX_LIVE))),
+                (WORK_DESKTOP, desk_held,
                  int(lane_cfg.get("gemini_desktop_max_live", CL.GEMINI_DESKTOP_MAX_LIVE)))):
             if held >= most:
                 full = f"its {most} Gemini slots are full"

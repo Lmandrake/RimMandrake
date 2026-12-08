@@ -488,7 +488,7 @@ def t_a_hard_ticket_never_goes_to_gemini():
 
 
 def t_an_ordered_ticket_keeps_its_order():
-    t = _Tick()
+    t = _Tick(desktop=DESK)     # the Work Desktop can take a Gemini-ordered ticket with a check: the lane leaves it
     rd = _tick({"C": _item(provider="codex"), "K": _item(provider="claude"), "G": _item(provider="gemini")}, t)
     assert _decision(rd, "C")[0] == "would_codex", rd["items"].get("C")
     for iid in ("K", "G"):
@@ -1074,6 +1074,78 @@ def t_a_busy_worker_keeps_its_room_fresh_by_its_claims():
     assert GL.desktop_room(root, NOW).get("why"), GL.desktop_room(root, NOW)
 
 
+def t_an_ordered_gemini_ticket_with_a_check_goes_to_archmagi_while_the_work_desktop_cannot_take_it():
+    """2026-12-07 9:30 PM PST: five ready tickets ordered to Gemini, each with an outcome check, waited ('ordered to
+    gemini: a claude starter never takes it') while Archmagi's Gemini had 64% left and 0 of 4 slots held. Only the Work
+    Desktop worker's marked-ticket pass takes a ticket with a check, and that machine's whole-job reading was stale.
+    With the Work Desktop unable to take it, Archmagi's own Gemini takes it; with the Work Desktop ready, or an open
+    take there, the lane still leaves it (no second worker on one ticket)."""
+    ordered = dict(provider="gemini")
+    # the Work Desktop's reading is stale (the selftest default): Archmagi has room
+    t = _Tick(desktop={"why": "the Work Desktop whole-job reading is stale"})
+    rd = _tick({"G": _item(**ordered)}, t, apply=True)
+    assert _decision(rd, "G")[0] == "gemini_sent", rd["items"].get("G")
+    assert len(t.packets) == 1 and t.packets[0]["whole"] and t.packets[0]["kind"] == "gemini", t.packets
+    assert t.packets[0].get("list_first") is not True, "a ticket with a check is not written its check first"
+    assert t.remote == [] and t.codex == [t.codex[0]], (t.remote, t.codex)
+    # Archmagi's slots all held by Archmagi jobs: it waits, and says so
+    t = _Tick(desktop={"why": "the Work Desktop whole-job reading is stale"})
+    rd = _tick({"G": _item(**ordered)}, t, apply=True, gemini_max_live=0)
+    assert not (t.packets or t.remote), (t.packets, t.remote)
+    assert _decision(rd, "G")[0] == "gemini_waits" and "Archmagi" in _decision(rd, "G")[1], rd["items"].get("G")
+    # STAYS GREEN: the Work Desktop is ready: its marked-ticket pass takes the ticket, the lane sends none
+    t = _Tick(desktop=DESK)
+    rd = _tick({"G": _item(**ordered)}, t, apply=True)
+    assert not (t.packets or t.remote or t.codex), (t.packets, t.remote, rd["items"].get("G"))
+    # STAYS GREEN: the Work Desktop worker has an open take on it: no second worker
+    t = _Tick(desktop={"why": "the Work Desktop whole-job reading is stale"}, desktop_takes={"G"})
+    rd = _tick({"G": _item(**ordered)}, t, apply=True)
+    assert not (t.packets or t.remote or t.codex), (t.packets, t.remote)
+    assert _decision(rd, "G")[0] == "gemini_waits" and "Work Desktop worker" in _decision(rd, "G")[1], rd["items"]["G"]
+    # STAYS GREEN: a check that already holds, a ticket for a live game, and a Stage 3 build are not sent
+    for iid, it in (("H", _item(provider="gemini", verdict="holds")),
+                    ("W", _item(provider="gemini", needs="bridge")),
+                    ("RIMMANDRAKE_AUTOBUILD_X_ONE_BARS_LEFT", _item(provider="gemini"))):
+        t = _Tick(desktop={"why": "the Work Desktop whole-job reading is stale"})
+        rd = _tick({iid: it}, t, apply=True)
+        assert not (t.packets or t.remote or t.codex), (iid, t.packets, rd["items"].get(iid))
+
+
+def t_a_landed_or_unreceipted_work_desktop_job_holds_no_archmagi_slot():
+    """2026-12-07: eight 'sent' records of the Work Desktop (two landed in claims.jsonl, the rest with no receipt that
+    Archmagi can read) filled that machine's slots for hours. A Work Desktop job never holds an Archmagi slot, and a job
+    that its worker landed holds none of the Work Desktop's either; a job with no receipt yet still holds one there
+    (it may be running)."""
+    import codex_lane as CL
+    from datetime import datetime, timezone
+    recs = {"A1": {"state": "sent", "kind": "gemini", "at": NOW},
+            "A2": {"state": "sent", "kind": "gemini-review", "at": NOW},
+            "W1": {"state": "sent", "kind": "gemini", "host": GL.WORK_DESKTOP, "attempt": "W1-aa", "at": NOW},
+            "W2": {"state": "sent", "kind": "gemini", "host": GL.WORK_DESKTOP, "attempt": "W2-bb", "at": NOW},
+            "W3": {"state": "sent", "kind": "gemini", "host": GL.WORK_DESKTOP, "attempt": "W3-cc", "at": NOW},
+            "W4": {"state": "sent", "kind": "gemini", "host": GL.WORK_DESKTOP, "attempt": "W4-dd", "at": NOW},
+            "X": {"state": "sent", "kind": "build"}, "Y": {"state": "whole_returned", "kind": "gemini"}}
+    assert CL.gemini_slots_held(recs, {}) == (2, 4), CL.gemini_slots_held(recs, {})
+    claims = os.path.join(_TMP, "landed_claims.jsonl")
+
+    def line(t, cid, when, end=None):
+        return json.dumps(dict(event="end" if end else "take", ticket=t, claim_id=cid, time=when,
+                               **({"outcome": end} if end else {})))
+    iso = lambda dt: datetime.fromtimestamp(NOW + dt, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    with open(claims, "w", encoding="utf-8") as f:
+        f.write("\n".join((
+            line("whole_job:W1-aa", "c1", iso(60)), line("whole_job:W1-aa", "c1", iso(120), "landed"),   # landed
+            line("W2", "c2", iso(60)), line("W2", "c2", iso(120), "landed"),                        # its ticket landed
+            line("whole_job:W3-cc", "c3", iso(60)), line("whole_job:W3-cc", "c3", iso(120), "left"),  # left: may retry
+            line("W4", "c4", iso(-9000)), line("W4", "c4", iso(-8000), "landed"))) + "\n")         # landed BEFORE the send
+    landed = CL.desktop_landed(claims)
+    assert CL.gemini_slots_held(recs, landed) == (2, 2), (CL.gemini_slots_held(recs, landed), landed)
+    # a later take of the same job opens it again
+    with open(claims, "a", encoding="utf-8") as f:
+        f.write(line("whole_job:W1-aa", "c9", iso(300)) + "\n")
+    assert CL.gemini_slots_held(recs, CL.desktop_landed(claims)) == (2, 3)
+
+
 def main():
     tests = (t_a_gemini_run_requires_a_gemini_model, t_live_model_list_controls_admission,
              t_a_fresh_read_returns_one_verified_record,
@@ -1097,7 +1169,9 @@ def main():
              t_the_work_desktop_takes_no_mod_or_live_work,
              t_an_ordered_gemini_ticket_with_no_check_goes_as_a_whole_job,
              t_one_gemini_ticket_runs_on_one_machine,
-             t_a_busy_worker_keeps_its_room_fresh_by_its_claims)
+             t_a_busy_worker_keeps_its_room_fresh_by_its_claims,
+             t_an_ordered_gemini_ticket_with_a_check_goes_to_archmagi_while_the_work_desktop_cannot_take_it,
+             t_a_landed_or_unreceipted_work_desktop_job_holds_no_archmagi_slot)
     try:
         for test in tests:
             test()

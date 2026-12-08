@@ -605,10 +605,7 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None, lea
     if gemini is not None:      # the Gemini units live after this tick's results: each one holds a slot of its machine
         from gemini_lane import WORK_DESKTOP
 
-        sent_gemini = [x for x in recs.values()
-                       if x.get("state") == "sent" and str(x.get("kind") or "").startswith("gemini")]
-        gemini["live"] = sum(1 for x in sent_gemini if not x.get("host"))
-        gemini["desktop_live"] = sum(1 for x in sent_gemini if x.get("host") == WORK_DESKTOP)
+        gemini["live"], gemini["desktop_live"] = gemini_slots_held(recs, gemini.get("desktop_landed") or {})
 
     def gemini_place(iid, it):
         """-> (None, None): Archmagi takes it; (WORK_DESKTOP, None): the Work Desktop takes it; (None, why): neither
@@ -677,6 +674,26 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None, lea
                 out["return_to_claude"].append(iid)
                 row(iid, "codex_return_to_claude", "Codex lane returns this ticket to Claude: " + repair)
                 continue
+        if (gemini is not None and not repair and not gemini.get("desktop_ok") and ordered_gemini_with_check(it)
+                and gemini_order_fit(iid, it, r, now, with_check=True)):
+            # ordered to Gemini WITH a check: only the Work Desktop worker's marked-ticket pass takes it, and that
+            # machine cannot take a whole job now (stale, refused or marked down), so Archmagi's own Gemini does
+            # (2026-12-07: five such tickets waited while Archmagi held 0 of 4 slots). An open take there is skipped
+            # above, so no second worker starts.
+            out["take"].append(iid)
+            if not gemini.get("ok") or gemini["live"] >= gemini["max_live"]:
+                local = (_one(gemini.get("why"), 160) if not gemini.get("ok")
+                         else "its %d slots are full" % gemini["max_live"])
+                row(iid, "gemini_waits", "it is ordered to Gemini; the Work Desktop takes none now (%s) and Archmagi "
+                    "waits for Gemini room (%s)" % (_one(gemini.get("desktop_why"), 160), local))
+                continue
+            gemini["live"] += 1
+            out["send"].append(iid)
+            out["kinds"][iid] = "gemini"
+            row(iid, "gemini_send", "ordered to Gemini, and the Work Desktop takes no whole job now (%s): Archmagi's "
+                "Gemini builds it; the lane lands it only when its check holds on the published result (%s)%s"
+                % (_one(gemini.get("desktop_why"), 160), _one(gemini.get("why"), 100), gemini_slots(None)))
+            continue
         if gemini is not None and not repair and gemini_order_fit(iid, it, r, now):
             # ordered to Gemini with no outcome check: the Work Desktop worker's marked-ticket pass hands such a ticket
             # back ("no outcome check on marked ticket"), so a whole Gemini job takes it and writes its check first
@@ -1695,7 +1712,12 @@ def gemini_room(cfg, cst, facts, now, fx, available):
         ok, why = False, arch_mark["cause"]
     if desk_mark:
         desk_ok, desk_why = False, desk_mark["cause"]
-    room.update(ok=ok, why=why, desktop_ok=desk_ok, desktop_why=desk_why or "", desktop_takes=set(takes))
+    try:
+        landed = (fx["gemini_desktop_landed"]() if "gemini_desktop_landed" in fx else desktop_landed())
+    except (OSError, ValueError) as e:      # unread: every sent job counts, as before, and says so
+        landed, cst["gemini_landed_why"] = {}, "COULD NOT LOOK at %s: %s" % (DESKTOP_CLAIMS, _one(e, 200))
+    room.update(ok=ok, why=why, desktop_ok=desk_ok, desktop_why=desk_why or "", desktop_takes=set(takes),
+                desktop_landed=landed)
     cst["gemini_last"] = {"at": now, "ok": ok, "why": why, "desktop_ok": desk_ok, "desktop_why": desk_why or ""}
     return room
 
@@ -1745,6 +1767,65 @@ def desktop_takes(path=None, now=None):
         name = ticket[len("whole_job:"):] if ticket.startswith("whole_job:") else None
         out.add(name.rsplit("-", 1)[0] if name else ticket)
     return out
+
+
+def desktop_landed(path=None):
+    """-> {key: epoch of its landing or None} for each ticket or whole job whose last claim of the Work Desktop worker
+    ended `landed` (its work is on origin/main): the key is the whole job's attempt (a `whole_job:<attempt>` ticket) or
+    the ticket's own id. A later `take` of the key opens it again. A selftest reads none."""
+    from datetime import datetime
+    import list_dispatch as LD
+    import test_process
+
+    if path is None:
+        if test_process.under_test():
+            return {}
+        path = os.path.join(LD.REPO, DESKTOP_CLAIMS)
+    if not os.path.exists(path):
+        return {}
+    landed = {}
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            if not line.strip():
+                continue
+            rec = json.loads(line)
+            ticket = rec.get("ticket")
+            if not ticket:
+                continue
+            key = ticket[len("whole_job:"):] if ticket.startswith("whole_job:") else ticket
+            if rec.get("event") == "take":
+                landed.pop(key, None)
+            elif rec.get("event") == "end" and rec.get("outcome") == "landed":
+                try:
+                    landed[key] = datetime.fromisoformat(str(rec.get("time")).replace("Z", "+00:00")).timestamp()
+                except ValueError:
+                    landed[key] = None
+    return landed
+
+
+def landed_on_desktop(iid, rec, landed):
+    """-> True when the Work Desktop worker landed this sent job's work: its whole job's attempt landed (the attempt is
+    unique to the send), or its ticket landed after the send."""
+    if rec.get("attempt") in landed and rec.get("attempt"):
+        return True
+    at = landed.get(iid)
+    return at is not None and at >= float(rec.get("at") or 0)
+
+
+def gemini_slots_held(recs, landed=None):
+    """-> (Archmagi's, the Work Desktop's) count of Gemini slots held by `sent` records. A job on the Work Desktop never
+    holds an Archmagi slot; one that its worker landed holds none of its own machine's either."""
+    from gemini_lane import WORK_DESKTOP
+
+    arch = desk = 0
+    for iid, x in (recs or {}).items():
+        if x.get("state") != "sent" or not str(x.get("kind") or "").startswith("gemini"):
+            continue
+        if not x.get("host"):
+            arch += 1
+        elif x.get("host") == WORK_DESKTOP and not landed_on_desktop(iid, x, landed or {}):
+            desk += 1
+    return arch, desk
 
 
 def gemini_holds_doc(lane=None, now=None, binds=None):
@@ -1799,13 +1880,19 @@ def desktop_refuses(iid, it):
     return None
 
 
-def gemini_order_fit(iid, it, rec, now):
+def gemini_order_fit(iid, it, rec, now, with_check=False):
     """-> True for a ticket ordered to Gemini that no Gemini starter takes today: no outcome check (the Work Desktop
     worker's marked-ticket pass takes a ticket with a check, and hands back one without), offline work, not a Stage 3
     build (maturation_dispatch sends those), not claimed or parked or in a live run's hands, and no try yet, a void
-    try, or fewer than GEMINI_TRIES Gemini tries that left it open."""
+    try, or fewer than GEMINI_TRIES Gemini tries that left it open. with_check: the ticket has a check that fails now
+    instead (plan() asks this only while the Work Desktop cannot take such a ticket)."""
     it = it or {}
-    if str(it.get("provider") or "").strip().lower() != "gemini" or it.get("effect"):
+    if str(it.get("provider") or "").strip().lower() != "gemini":
+        return False
+    if with_check:
+        if not it.get("effect") or it.get("verdict") != "fails":
+            return False
+    elif it.get("effect"):
         return False
     if str(iid).startswith(MATURATION_BUILD_PREFIX) or (it.get("needs") or "offline") != "offline":
         return False
@@ -1816,6 +1903,11 @@ def gemini_order_fit(iid, it, rec, now):
         return True
     return (state == "whole_returned" and rec.get("kind") == "gemini"
             and int(rec.get("gemini_failed") or 0) < GEMINI_TRIES)
+
+
+def ordered_gemini_with_check(it):
+    """-> True for a ticket ordered to Gemini that has an outcome check."""
+    return str((it or {}).get("provider") or "").strip().lower() == "gemini" and bool((it or {}).get("effect"))
 
 
 def gemini_fit(it, rec, kind, rx, now):
