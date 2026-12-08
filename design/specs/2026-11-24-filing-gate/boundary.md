@@ -85,7 +85,7 @@ there is of a promise here. The hook has its own selftest, `.claude/hooks/selfte
   ("two fixes", "a design call", "(a) ... (b)") is refused. The refusal says: take the fix that you recommend, and log
   the choice as delegated. Real text: "two fixes are possible and which one is right is a design call".
 - **owner-act-names-an-act-not-a-conductor-call.** Class `owner-act` whose evidence names the Conductor and none of the
-  five acts or a looser bar is refused. Real text: "the Conductor decides at filing whether this goes on the Polish
+  six acts or a looser bar is refused. Real text: "the Conductor decides at filing whether this goes on the Polish
   list". Evidence that names a looser bar, or does not name the Conductor, goes to the judge.
 - **a-held-game-is-not-a-reason.** A set-down of any class but `files-held` whose evidence says a game is held, busy or
   not free is refused. The refusal says to wait with `game_lock.py run <game> --for "<what>" -- <command>`. Real text:

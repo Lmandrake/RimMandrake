@@ -664,6 +664,8 @@ def t_owner_act_names_an_act_not_a_conductor_call():
     check("real 18 ('only his ear can judge') passes the program", gate(not_now=real(18)).ok)
     check("real 6 (relaxing a bar) passes the program", gate(not_now=real(6)).ok)
     check("the Conductor and a looser bar passes", gate(not_now="owner-act: loosening bar X is the Conductor's act").ok)
+    check("the Conductor and faction work passes",
+          gate(not_now="owner-act: the Conductor cannot start faction work; only the owner starts faction work").ok)
 
 
 def t_a_held_game_is_not_a_reason():
