@@ -10,6 +10,8 @@ import json
 import os
 import sys
 import tempfile
+from pathlib import Path
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 UTILS = os.path.join(HERE, "..", "Utils")
@@ -62,9 +64,17 @@ def decide(provider, rec=None, tried=None, usable=ALL_USABLE, **facts):
 def t_every_route_has_its_rung_in_the_one_table():
     import gemini_lane as GL
     check("effort.py names Claude, Codex and Gemini", tuple(EF.PROVIDERS) == PROVIDERS, EF.PROVIDERS)
-    rungs = {p: [EF.rung_of(p, EF.launch_model(p, r)) for r in (1, 2)] for p in PROVIDERS}
-    check("Sonnet, the default Codex and the default Gemini model sit on rung 1; Opus and the second models on rung 2",
-          rungs == {"claude": [1, 2], "codex": [1, 2], "gemini": [1, 2]}, rungs)
+    models = {
+        "claude": ("sonnet", "opus"),
+        "codex": ("gpt-6.1-sol", "gpt-6.2-sol"),
+        "gemini": ("gemini-4-neon-high", "gemini-4-carbon-high"),
+    }
+    for provider, names in models.items():
+        for rung, model in enumerate(names, 1):
+            launched = EF.launch_model(provider, rung, "high")
+            resolved = EF.rung_of(provider, model)
+            check("%s rung %d launches and recognizes %s" % (provider, rung, model),
+                  launched == model and resolved == rung, (launched, resolved))
     check("Fable 5.2 is rung 3 and the only model there", EF.rung_of("claude", "claude-fable-5-2") == 3
           and EF.launch_model("codex", 3) is None and EF.launch_model("gemini", 3) is None)
     check("the Gemini default of the lane is the rung-1 model", EF.launch_model("gemini", 1, "high") == GL.DEFAULT_MODEL,
@@ -266,6 +276,25 @@ def t_the_lane_requeues_the_job_on_the_next_route_and_keeps_the_list():
           calls["claude"] and "claude/sonnet/high" in calls["claude"][-1][1], (calls["claude"], row))
 
 
+def t_a_codex_step_passes_its_model_and_effort_to_the_provider():
+    import run_codex_job as RCJ
+
+    with tempfile.TemporaryDirectory(dir=TMP) as tmp:
+        job = Path(tmp) / "job"
+        clone = Path(tmp) / "clone"
+        job.mkdir()
+        clone.mkdir()
+        inputs = {"item.txt": ITEM, "prompt.md": "Do the work.", "cwd.txt": str(clone), "whole.txt": "",
+                  "model.txt": "gpt-6.2-sol", "effort.txt": "xhigh"}
+        for name, value in inputs.items():
+            (job / name).write_text(value + "\n", encoding="utf-8")
+        with patch.object(RCJ.CL, "run_codex", return_value={"is_error": False}) as provider:
+            RCJ.run(str(job), canary=lambda clone: {"ok": True})
+        kwargs = provider.call_args.kwargs if provider.called else {}
+        check("a climbed Codex job forwards the named model and effort",
+              (kwargs.get("model"), kwargs.get("effort")) == ("gpt-6.2-sol", "xhigh"), kwargs)
+
+
 def t_the_lane_climbs_nothing_for_a_non_signature_or_a_switch_that_is_off():
     import codex_lane as CL
     for name, ended, over in (("a killed run", {"outcome": "killed", "handoff": end("codex", ended_by="killed", check="fails")}, {}),
@@ -324,6 +353,7 @@ def main():
               t_a_job_that_tried_every_step_is_one_record_to_the_conductor,
               t_the_writer_states_each_fact_the_climb_reads,
               t_the_lane_requeues_the_job_on_the_next_route_and_keeps_the_list,
+              t_a_codex_step_passes_its_model_and_effort_to_the_provider,
               t_the_lane_climbs_nothing_for_a_non_signature_or_a_switch_that_is_off,
               t_the_climb_switch_turns_off_and_an_unreadable_one_is_not_on, t_the_present_claude_ladder_is_unchanged):
         try:
