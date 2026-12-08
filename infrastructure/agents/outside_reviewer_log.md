@@ -5916,3 +5916,12 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-11-30-outside-review-lander/boundary.md` whole alongside `outside_review_lander.py` and `selftest_outside_review_lander.py` (`code_review_status.py check`: CLEAN, 14 of 14 promises covered). Found a Reason-2 test gap in `selftest_outside_review_lander.py` (`t_a_zero_finding_def_audit_lands`) for promise `a-zero-finding-def-audit-lands`: contradictory zero + non-zero count reports (`_AUDIT_SOME`), nested paths under `def_audit/` (`"/" not in name`), and merge conflicts against main's version of a report were untested, so removing those guards left all tests green. Added tests for all three clauses, verified each planted fault fails (4, 2, and 2 failures respectively) and real code passes (`ALL PASS`), landed the test fix on `main` as `0b4e3133e209`, noted `CLI_TIMEOUT_S` omission from LIMITS on `design/specs/2026-11-30-outside-review-lander/polish.md`, and marked `boundary.md` and `selftest_outside_review_lander.py` clean at `0b4e3133e20`. `gemini_scan_census.py` reads `RESULT: 0 left of 2333 matched`.
 - landed: main 0b4e3133e209 (test fix); main (2 clean records, polish.md, and this log entry)
 - machine: Archmagi (WSL); nothing
+
+
+## PREFLIGHT   Tue Dec  8 08:35:21 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `93a073e66` -> `0b7efeece`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; no open ticket for brief), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2333 matched`), Kind 4 `rulings.csv` (all 336 BARE rows including both rows at `the_scald_floor_sitting_agenda_2026-10-02.md:218` present across 39 digest files under `infrastructure/agents/outside_review/rulings_digest/`, 0 missing), and Kind 5 def audit (all 136 unique mods under `src/` audited on main or `origin/outside-review/DEF_AUDIT_*`, 0 missing). No job left across Kinds 1 through 5.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
