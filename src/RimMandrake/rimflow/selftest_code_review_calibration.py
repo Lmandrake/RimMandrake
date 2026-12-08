@@ -154,6 +154,39 @@ def t_codex_leave_line_falls_through_to_next_open_provider():
           and (got_res or {}).get("provider") == "gemini",
           (rc, len(seen), st, out_exists, (got_res or {}).get("provider")))
 
+    # When Gemini is also closed by the account plan, auto skips Gemini without launching it and falls through to Claude.
+    seen2 = []
+
+    def fake_run_claude(cmd, **kw):
+        seen2.append(list(cmd))
+        if len(cmd) > 1 and os.path.basename(str(cmd[1])) == "gpt_consult.py":
+            return subprocess.CompletedProcess(
+                cmd, 4, "",
+                "REFUSED (Codex at its leave line): NO: codex has 19% left, at or under its 25% line.\n"
+                "[consult] VERDICT=LEAVE_LINE exit=4\n",
+            )
+        return subprocess.CompletedProcess(cmd, 0, labelled, "")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        res_path = os.path.join(tmp, "results2.json")
+        out_path = os.path.join(tmp, "answer2.md")
+        buf = io.StringIO()
+        with patch.dict(os.environ, {RC.RESULTS_ENV: res_path}), redirect_stdout(buf):
+            rc2 = CRC.run(
+                provider="auto",
+                out=out_path,
+                runner=fake_run_claude,
+                can_use=lambda p: (CRC.EXIT_LINE, "NO: agy under leave line") if p == "gemini" else (0, "yes: %s open" % p),
+            )
+        got_res2 = json.loads(open(res_path, encoding="utf-8").read()) if os.path.isfile(res_path) else None
+    st2 = read(got_res2["cases"])[0] if isinstance(got_res2, dict) and got_res2.get("cases") else "UNTESTED"
+    check("codex and gemini closed falls through to claude without launching gemini",
+          rc2 == 0 and len(seen2) == 2 and st2 == "CALIBRATED"
+          and len((got_res2 or {}).get("cases") or []) == 35
+          and (got_res2 or {}).get("provider") == "claude"
+          and not any("agy" in os.path.basename(str(c[0])) for c in seen2),
+          (rc2, len(seen2), st2, (got_res2 or {}).get("provider")))
+
 
 def t_codex_leave_line_falls_through_to_claude_when_gemini_is_at_its_line():
     seen = []
@@ -243,8 +276,27 @@ def t_explicit_provider_runs_only_that_provider_and_names_unrun_last():
         lines = [ln for ln in buf.getvalue().splitlines() if ln.strip()]
     last = lines[-1] if lines else ""
     check("explicit provider runs only that provider and names UNRUN last",
-          rc == 4 and len(seen) == 1 and last.startswith("UNRUN:") and "LEAVE_LINE" in last and not last.startswith("command:"),
+          rc == 4 and len(seen) == 1 and last.startswith("UNRUN:") and "codex" in last and "exit 4" in last
+          and "LEAVE_LINE" in last and not last.startswith("command:"),
           (rc, len(seen), last))
+
+    seen_g = []
+    with tempfile.TemporaryDirectory() as tmp:
+        out_path = os.path.join(tmp, "gemini.md")
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            rc_g = CRC.run(
+                provider="gemini",
+                out=out_path,
+                runner=lambda cmd, **kw: seen_g.append(list(cmd)) or subprocess.CompletedProcess(cmd, 0, labelled, ""),
+                can_use=lambda p: (CRC.EXIT_LINE, "NO: agy under leave line") if p == "gemini" else (0, "yes"),
+            )
+        lines_g = [ln for ln in buf.getvalue().splitlines() if ln.strip()]
+    last_g = lines_g[-1] if lines_g else ""
+    check("explicit closed gemini does not fall back and names UNRUN last",
+          rc_g == 4 and len(seen_g) == 0 and last_g.startswith("UNRUN:") and "gemini" in last_g
+          and "exit 4" in last_g and "agy under leave line" in last_g,
+          (rc_g, len(seen_g), last_g))
 
 
 def t_every_provider_gets_same_prompt_and_no_labels():
