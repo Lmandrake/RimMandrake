@@ -160,16 +160,30 @@ def t_demand_line_lists_each_wait_with_its_end_event():
              "since": NOW - 900},
             {"item": "JOB_GENERAL_1", "provider_order": None, "codex_only": False, "needs": "bridge",
              "host_no": {"Archmagi": "bridge held"}, "since": NOW - 300},
+            {"item": "JOB_ART_1", "provider_order": None, "codex_only": False, "art": True, "picture": False,
+             "needs": "bridge", "host_no": {"Archmagi": "bridge held"}, "since": NOW - 500},
+            {"item": "JOB_ART_GEM_1", "provider_order": "gemini", "codex_only": False, "art": True, "picture": False,
+             "needs": "deploy", "since": NOW - 450},
+            {"item": "JOB_PIC_1", "provider_order": None, "codex_only": False, "art": True, "picture": True,
+             "needs": "offline", "since": NOW - 400},
         ]
         waits = [
             {"item": "JOB_HOLD_1", "state": "waiting", "why": "held by owner", "until": NOW + 1800,
              "since": NOW - 600},
         ]
-        snap = _snapshot(offers=offers, waits=waits)
+        whole_jobs = [
+            {"item": "JOB_WHOLE_1", "provider": "Codex", "status": "queued", "since": NOW - 200,
+             "why": "waiting for a free Codex slot"},
+            {"item": "JOB_WHOLE_RUN", "provider": "Codex", "status": "running", "since": NOW - 100,
+             "why": "in flight"},
+        ]
+        snap = _snapshot(offers=offers, waits=waits, whole_jobs=whole_jobs)
         with patch.dict(os.environ, env):
             reading = DL.build_demand_line(plan, frame, snap, now=NOW)
         by_id = {w["item"]: w for w in reading["waits"]}
-        assert set(by_id) == {"JOB_CODEX_1", "JOB_GENERAL_1", "JOB_HOLD_1"}, f"unexpected waits: {by_id}"
+        assert set(by_id) == {
+            "JOB_CODEX_1", "JOB_GENERAL_1", "JOB_ART_1", "JOB_ART_GEM_1", "JOB_PIC_1", "JOB_HOLD_1", "JOB_WHOLE_1",
+        }, f"unexpected waits: {by_id}"
         for iid, row in by_id.items():
             assert row.get("reason"), f"{iid} missing reason: {row}"
             assert row.get("end_event"), f"{iid} missing end_event: {row}"
@@ -178,9 +192,15 @@ def t_demand_line_lists_each_wait_with_its_end_event():
         assert by_id["JOB_CODEX_1"]["exclusive_account"] == "codex"
         assert "codex" in by_id["JOB_CODEX_1"]["end_event"].lower()
         assert by_id["JOB_GENERAL_1"]["exclusive_account"] is None
+        assert by_id["JOB_ART_1"]["exclusive_account"] is None, f"unordered art waits on Claude, not Codex: {by_id['JOB_ART_1']}"
+        assert by_id["JOB_ART_GEM_1"]["exclusive_account"] == "agy", f"Gemini-ordered art belongs to agy: {by_id['JOB_ART_GEM_1']}"
+        assert by_id["JOB_PIC_1"]["exclusive_account"] is None, f"unordered picture waits on provider decision, not Codex: {by_id['JOB_PIC_1']}"
         assert by_id["JOB_HOLD_1"]["age_s"] == 600.0
         assert "hold" in by_id["JOB_HOLD_1"]["end_event"].lower() or "PST" in by_id["JOB_HOLD_1"]["end_event"] or "PDT" in by_id["JOB_HOLD_1"]["end_event"]
-        assert reading["accounts"]["codex"]["waiting_exclusive"] == 1
+        assert by_id["JOB_WHOLE_1"]["age_s"] == 200.0
+        assert by_id["JOB_WHOLE_1"]["exclusive_account"] == "codex"
+        assert reading["accounts"]["codex"]["waiting_exclusive"] == 2
+        assert reading["accounts"]["agy"]["waiting_exclusive"] == 1
         assert reading["accounts"]["lukas"]["waiting_exclusive"] == 0
 
 

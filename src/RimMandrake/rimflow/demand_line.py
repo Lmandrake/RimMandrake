@@ -245,8 +245,6 @@ def _exclusive_account(*, offer=None, wait=None, whole_job=None, plan_row=None, 
         ordered = str(offer.get("provider_order") or "").strip().lower()
         if ordered == "codex" or (not ordered and offer.get("codex_only") is True):
             return "codex"
-        if offer.get("art") or offer.get("picture") or offer.get("graphics"):
-            return "codex"
         if ordered == "gemini":
             model_name = str(offer.get("model") or "").strip().lower()
             if model_name.startswith("claude-"):
@@ -268,8 +266,6 @@ def _exclusive_account(*, offer=None, wait=None, whole_job=None, plan_row=None, 
     if state in ("codex_waits", "codex_order_waits", "codex_parked"):
         return "codex"
     if "ordered to codex" in low or "wait for codex" in low or "a fresh codex meter" in low or "a free codex slot" in low:
-        return "codex"
-    if "picture-capable provider" in low:
         return "codex"
     if "ordered to gemini" in low or "gemini whole-job" in low or "agy program not found" in low:
         return AP.AGY
@@ -322,7 +318,7 @@ def _end_event(*, reason: str, state: str, until, exclusive, accounts_meta: dict
             return "a Claude account opens above its leave line (next reset: %s at %s)" % (acct, AP.pacific(rs))
         return "a Claude account opens above its leave line or resets"
     if "picture-capable provider" in low:
-        return "Codex room opens for picture work"
+        return "a picture-capable provider decision is made"
     if "order is unreadable" in low:
         return "ticket provider order is repaired and re-read"
     if st in ("blocked", "waits_on"):
