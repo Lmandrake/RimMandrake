@@ -15,22 +15,22 @@
    "incendiary Station 6, owner 'Full pass'"
   ]
  },
- "hash": "f9d33655155fc065",
+ "hash": "d390bd5af53c5e66",
  "last_run": {
-  "at": "2026-12-07T17:57:22Z",
+  "at": "2026-12-08T18:25:15Z",
   "cases": "3 planted case(s) ran and came out as planted",
   "exit": 0,
   "out": "one_m_pit_open_look    expect recorded got refuse    ODD",
   "results": [
    {
     "expect": "refuse",
-    "first_noticed": "a huge, almost featureless slate-blue slab that doesn't look like any recognisable object",
+    "first_noticed": "a huge blank blue-grey slab with a heavy black outline that doesn't look like any normal RimWorld structure",
     "got": "refuse",
     "id": "brim_pit_open_look",
     "image": "crop_pit6.png",
     "look": "ODD",
     "pass": 1,
-    "where": "the large blue-grey square with a black outline filling the centre of the view, on bare dirt, with two small hooks on its top edge"
+    "where": "large blue-grey square with a thick black border filling the middle of the view, on dirt, with two small hooks on its top edge"
    },
    {
     "expect": "refuse",
@@ -39,7 +39,7 @@
     "image": "crop_pit6.png",
     "pass": 2,
     "verdict": "NO",
-    "why": "Only two small hook-shaped tops appear on the north rim above the pit; no ladder is drawn over the tan north wall strip or down to the blue water, which is unbroken there."
+    "why": "Only two small hook-shaped ladder tops sit on the rim at the north edge; no ladder rails or rungs run down over the thin tan north wall strip to the water, so the ladder is not drawn down to the water."
    },
    {
     "expect": "pass",
@@ -48,17 +48,17 @@
     "image": "crop_pit3.png",
     "pass": 2,
     "verdict": "YES",
-    "why": "The ladder at the north edge is drawn over the black rim and the brown north wall band, and its rails run down to where the grey water surface begins, with nothing covering it."
+    "why": "The ladder at top centre sits over the north rim's black outline and the brown wall band, with its hooks above the rim, and its rails run down until they meet the edge of the grey-blue water."
    },
    {
     "expect": "recorded",
-    "first_noticed": "the log stack sticking out through the pit's left wall",
+    "first_noticed": "the wood log stack hangs over the pit's left wall, so it's unclear if it's inside the pit or on the rim",
     "got": "refuse",
     "id": "one_m_pit_open_look",
     "image": "crop_pit3.png",
     "look": "ODD",
     "pass": 1,
-    "where": "the forbidden wood-log stack (39) on the left side of the pit floor, whose logs overlap the pit's black left wall and dirt rim"
+    "where": "the 39-log wood stack on the left side of the pit, drawn over the pit wall and outline"
    }
   ]
  },
