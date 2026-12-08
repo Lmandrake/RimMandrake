@@ -627,6 +627,10 @@ def replay(events, epoch=EPOCH):
 
 
 def main():
+    import sys
+    if sys.argv[1:2] == ["day"]:     # the day simulation (router_day.py) runs in a clean process: it sets its own state paths first
+        import os
+        os.execv(sys.executable, [sys.executable, str(Path(__file__).with_name("router_day.py")), *sys.argv[1:]])
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("case", help="scenario ID in the supplied fixture file")
     parser.add_argument("--fixtures", type=Path, default=Path(__file__).with_name("router_sim_cases.json"))

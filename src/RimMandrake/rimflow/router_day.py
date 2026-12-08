@@ -48,6 +48,7 @@ import control as C  # noqa: E402
 import effort as EF  # noqa: E402
 import gemini_lane as GL  # noqa: E402
 import handoff_record as HR  # noqa: E402
+import left_open_continue as LOC  # noqa: E402
 import list_dispatch as LD  # noqa: E402
 import refusal_contract as RC  # noqa: E402
 import route_journal as RJ  # noqa: E402
@@ -118,11 +119,32 @@ class Day:
         self._last = {}
         self.ended_units = {}
         self.agy_runner_ok = True
+        self.reset_state()
+        self.idle_s = 0.0
+        self._tick_at = None
         C.init(os.environ["RM_CONTROL_DB"])
         self.cfg = self._cfg()
         self.writers_live()
 
     # ---- the world ------------------------------------------------------------------------------------------------
+    def reset_state(self):
+        """Each Day starts from empty state folders and empty journals (all of them under the temporary folder)."""
+        for k in ("RM_LIST_DISPATCH_DIR", "RM_DISPATCHER_STATE", "RM_OPS_WATCH_DIR", "RM_WORK_BUNDLE_DIR", "RM_REFUSAL_DIR"):
+            shutil.rmtree(os.environ[k], ignore_errors=True)
+            os.makedirs(os.environ[k], exist_ok=True)
+        os.makedirs(os.path.join(os.environ["RM_DISPATCHER_STATE"], "detached"), exist_ok=True)    # detached_helper's root
+        for k in ("RM_CONDUCTOR_LOG", "RM_HANDOFF_JOURNAL", "RM_ROUTE_JOURNAL", "RM_CONTROL_DB"):
+            for suffix in ("", "-wal", "-shm", ".lock"):
+                try:
+                    os.remove(os.environ[k] + suffix)
+                except OSError:
+                    pass
+        for name in ("handoff_writers.json",):
+            try:
+                os.remove(os.path.join(os.path.dirname(os.environ["RM_HANDOFF_JOURNAL"]), name))
+            except OSError:
+                pass
+
     def writers_live(self):
         """Live Archmagi has every hand-off writer `live` (its handoff_writers.json, read 2026-12-07 22:55 PST: 21 writers
         switched to live by hand, none back to shadow). The sim's own writers file starts from the table's shadow state,
@@ -287,6 +309,8 @@ class Day:
             run["duration"] = 60      # the program is missing: the unit fails within a minute of its start
         self.live[unit] = run
         self.all_runs.append(run)
+        self.max_live_gemini = max(getattr(self, "max_live_gemini", 0),
+                                   sum(1 for r in self.live.values() if r["provider"] == "gemini"))
         self.say("START  %s on %s %s/%s (whole job, unit %s)" % (iid, prov.capitalize(), run["model"], run["effort"] or "default", unit))
         return 0, "ok", unit
 
@@ -458,6 +482,11 @@ class Day:
                 else:
                     self.say("PLAN   %s: %s: %s" % (iid, row.get("decision"), (row.get("why") or "")[:170]))
         self.last_rd = rd
+        started_now = any(r["started"] == self.now for r in self.all_runs)
+        waiting = [i for i in self.items if i not in self.closed]
+        if self._tick_at is not None and waiting and not self.live and not started_now:
+            self.idle_s += self.now - self._tick_at
+        self._tick_at = self.now
         return rd
 
     def run_for(self, hours, step_min=10):
@@ -482,9 +511,23 @@ class Day:
                 for b in rs:
                     if a is not b and a["started"] < b["started"] < a.get("ended", 1e18) and a["unit"] in self.live:
                         dups += 1
-        return dict(starts=len(self.all_runs), journal_lines=len(starts),
+        outs = [str(e.get("outcome")) for e in starts]
+        real = [r for r in recs if r.get("writer") != "handoff_assess"]
+        reasons = {}
+        for iid, row in sorted(((self.last_rd or {}).get("items") or {}).items()):
+            if iid not in self.closed and not any(r["item"] == iid and r["unit"] in self.live for r in self.all_runs):
+                reasons[iid] = "%s: %s" % (row.get("decision"), (row.get("why") or "")[:120])
+        return dict(jobs_started=len(self.all_runs),
+                    landed_at_first_start=outs.count("landed at first start"),
+                    landed_after_a_climb=outs.count("landed after a climb"),
+                    failed=outs.count("failed"),
+                    waiting_with_reasons=reasons,
+                    idle_hours=round(self.idle_s / 3600.0, 2),
+                    conductor_bound_records=sum(1 for r in real if r.get("to") in HR.KEEPS_OLD_LINE),
+                    max_live_gemini=getattr(self, "max_live_gemini", 0),
+                    starts=len(self.all_runs), journal_lines=len(starts),
                     journal_outcomes=sorted({str(e.get("outcome")) for e in starts}),
-                    handoff_records=len(recs), duplicate_starts=dups,
+                    handoff_records=len(real), duplicate_starts=dups,
                     alarms=len(self.alarms), conductor_lines=len(self.conductor_lines),
                     waiting=sorted(i for i in self.items if i not in self.closed and not any(r["item"] == i for r in self.all_runs)),
                     closed=sorted(self.closed))
@@ -699,29 +742,78 @@ def scenario_bundle(lead_fails=False):
     return d
 
 
-SCENARIOS.update({"account_line": scenario_account_line, "climb_once": lambda: scenario_climb(False),
+def scenario_burst():
+    """Twelve Gemini tickets wait at one moment and the Gemini route is open: how many Gemini jobs run at once."""
+    d = Day("burst")
+    d.cfg["claude_pause"] = {"on": True, "reason": "the pause of 12-06"}
+    d.accounts[GL.POOL] = meter(85.0, 0.0)
+    d.codex_room = False
+    d.fate["*"] = lambda run: "lands"
+    for i in range(12):
+        d.file("RIMMANDRAKE_BURST_TICKET_%02d" % i, home="pipeline:b%02d" % i)
+    _drive(d, 2, [], [])
+    return d
+
+
+SCENARIOS.update({"burst": scenario_burst, "account_line": scenario_account_line, "climb_once": lambda: scenario_climb(False),
                   "climb_top": lambda: scenario_climb(True), "climb_top_left_open": lambda: scenario_climb(True, "left_open"),
                   "bundle_member_fails": lambda: scenario_bundle(False), "bundle_lead_fails": lambda: scenario_bundle(True)})
 
 
-def report(d, out=sys.stdout):
-    out.write("\n".join(d.steps) + "\n")
+SETTINGS = ("router.binds", "climb")
+
+
+def report(d, out=sys.stdout, steps=True):
+    if steps:
+        out.write("\n".join(d.steps) + "\n")
     r = d.readings()
-    out.write(json.dumps(r, indent=1) + "\n")
+    out.write("jobs started: %d\n" % r["jobs_started"])
+    out.write("landed at first start: %d\n" % r["landed_at_first_start"])
+    out.write("landed after a climb (the next attempt used a stronger model or another provider): %d\n" % r["landed_after_a_climb"])
+    out.write("failed: %d\n" % r["failed"])
+    out.write("waiting at the end: %d\n" % len(r["waiting_with_reasons"]))
+    for iid, why in r["waiting_with_reasons"].items():
+        out.write("  %s: %s\n" % (iid, why))
+    out.write("idle hours (something waits and nothing runs): %s\n" % r["idle_hours"])
+    out.write("records that go to the Conductor: %d\n" % r["conductor_bound_records"])
+    out.write("duplicate starts (two runs of one ticket at once): %d\n" % r["duplicate_starts"])
+    out.write("most Gemini jobs at once: %d\n" % r["max_live_gemini"])
+    out.write("COPIES the simulation holds instead of running real code:\n")
+    for c in COPIES:
+        out.write("  - %s\n" % c)
+    return r
+
+
+def parse_settings(pairs):
+    """--set key=value -> {key: bool}; a key outside SETTINGS is refused by name."""
+    out = {}
+    for pair in pairs or ():
+        key, _, value = pair.partition("=")
+        if key not in SETTINGS or value not in ("on", "off", "true", "false"):
+            raise SystemExit("--set takes one of %s as key=on|off, got %r" % (", ".join(SETTINGS), pair))
+        out[key] = value in ("on", "true")
+    return out
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
     day = sub.add_parser("day")
-    day.add_argument("scenario", choices=sorted(SCENARIOS))
-    day.add_argument("--binds", choices=("on", "off"), default="on")
+    day.add_argument("cases", nargs="+", choices=sorted(SCENARIOS))
+    day.add_argument("--binds", choices=("on", "off"), default=None)
+    day.add_argument("--set", dest="settings", action="append", default=[], metavar="KEY=on|off")
+    day.add_argument("--quiet", action="store_true", help="print the readings, not the steps")
     a = ap.parse_args(argv)
-    if a.cmd == "day":
-        DEFAULT_BINDS[0] = a.binds == "on"
-        fn = SCENARIOS[a.scenario]
-        d = fn(binds=(a.binds == "on")) if a.scenario == "ordinary" else fn()
-        report(d)
+    st = parse_settings(a.settings)
+    if a.binds is not None:
+        st.setdefault("router.binds", a.binds == "on")
+    for name in a.cases:
+        DEFAULT_BINDS[0] = st.get("router.binds", True)
+        d = SCENARIOS[name]()
+        if "climb" in st:
+            raise SystemExit("--set climb=on|off is not wired yet: the climb is a setting of the lane (list_dispatch.json)")
+        print("== %s (router.binds %s)" % (name, "on" if DEFAULT_BINDS[0] else "off"))
+        report(d, steps=not a.quiet)
     return 0
 
 

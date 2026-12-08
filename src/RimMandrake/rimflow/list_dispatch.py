@@ -1311,6 +1311,29 @@ def lane_hold(iid, it, takes=None):
     return None
 
 
+def gemini_slots_full(cfg, cst, machine, fx):
+    """-> why the machine's Gemini slots are all held now, else None. The plan reads the held count once at the start of
+    the tick, so a tick that sends many rows must count its own sends: the lane's cap (codex_lane.GEMINI_MAX_LIVE; its
+    danger is memory on Archmagi, ENOMEM on 2026-11-29) holds for the bound path as for the lane's own path."""
+    import codex_lane as CL
+    from gemini_lane import WORK_DESKTOP
+    from whole_jobs import ARCH
+
+    lane = CL.lane_cfg(cfg or {})
+    try:
+        landed = (fx.get("desktop_landed") or CL.desktop_landed)()
+    except (OSError, ValueError):
+        landed = {}         # unread: every sent job counts against its machine (as work_router.machines_of reads it)
+    arch, desk = CL.gemini_slots_held(cst.get("items") or {}, landed)
+    if machine in (None, ARCH):
+        held, most = arch, int(lane.get("gemini_max_live", CL.GEMINI_MAX_LIVE))
+    elif machine == WORK_DESKTOP:
+        held, most = desk, int(lane.get("gemini_desktop_max_live", CL.GEMINI_DESKTOP_MAX_LIVE))
+    else:
+        return None
+    return "its %d Gemini slots are full" % most if held >= most else None
+
+
 def router_sends(cfg, st, rows, routes, now, fx, apply, items=None):
     """Start each router_send row by the whole-job send (codex_lane.queue_routed, then its pickup in this tick, as
     `work_router.py send` does). A dry tick says what it would send and writes nothing. A multi-member bundle sends
@@ -1336,6 +1359,10 @@ def router_sends(cfg, st, rows, routes, now, fx, apply, items=None):
         row["effort"] = effort
         if not apply:
             row["decision"] = "would_route"
+            continue
+        full = gemini_slots_full(cfg, cst, route.get("machine"), fx) if provider == "gemini" else None
+        if full:
+            row.update(decision="router_waits", why="%s; %s on %s" % (row["why"], full, route.get("machine") or "Archmagi"))
             continue
         b = row.get("bundle")
         members = list(b["members"]) if b and len(b.get("members") or ()) > 1 else [iid]
