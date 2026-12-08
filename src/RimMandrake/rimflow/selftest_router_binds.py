@@ -224,6 +224,18 @@ def t_a_ticket_the_plan_gives_to_claude_is_not_taken_by_the_gemini_or_codex_lane
     assert t.claude == ["A"] and t.packets == [] and t.remote == [], (t.claude, t.packets, t.remote)
     model, _ = LD.pick_model(_cfg(), EASY)
     assert rd["items"]["A"]["model"] == model, (rd["items"]["A"], model)   # step 1 changes no model choice
+    # the lane's switch "Claude for mod builds only" is the lane's own provider pick: it holds nothing that the plan
+    # routed, and still holds what the plan does not route in step 1 (old tickets by home; the dry reading of
+    # 2026-12-07 showed onboarding and a lane-cause run losing the hold when the switch was dropped for every run)
+    t = _Tick(plan={"rows": [_row("A", "Claude", "room")]})
+    fx = t.fx(items)
+    fx["claude_for_mod_builds"] = lambda: True
+    base = fx["facts"]
+    fx["facts"] = lambda st: dict(base(st), onboard={"homes": {}})
+    _fresh()
+    rd = LD.tick(_cfg(), True, fx=fx, now=NOW)
+    assert _decision(rd, "A")[0] == "launched" and t.claude == ["A"], (rd["items"]["A"], t.claude)
+    assert _decision(rd, "-onboard")[0] == "gemini_waits", rd["items"].get("-onboard")
 
 
 def t_the_work_desktop_worker_takes_no_ticket_the_plan_did_not_give_it():

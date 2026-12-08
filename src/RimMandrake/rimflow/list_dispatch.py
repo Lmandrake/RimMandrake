@@ -1705,7 +1705,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                 continue
             else:
                 row["router"] = rwhy
-        if facts.get("claude_lean"):
+        if facts.get("claude_lean") and not row.get("router"):     # a Claude route of the plan is not held
             keep = ("its %s takes %s, a live game" % ("judge" if judge else "live check", game) if game
                     else CL.claude_keeps(iid, it))
             if not keep:
@@ -4557,10 +4557,10 @@ def tick(cfg, apply, fx=None, now=None, only=None):
             # the switch codex_lane.MOD_BUILDS_ONLY: a Claude run on a list ticket only for claude_keeps(); read once
             # per tick. A run-now (--only) is the Conductor's act and is not held by it
             lean_on, lean_why = CL.mod_builds_only_on(fx)
-            if lean_on and routes is not None:     # the plan names the provider: the lean switch is a lane's own pick
-                lean_why = "on, and the router's plan binds the lane: the plan chooses the provider"
+            if lean_on and routes is not None:     # the plan names the provider of what it routes (_decide)
+                lean_why = "on for what the router's plan does not route; the plan chooses the provider of the rest"
             st["claude_for_mod_builds"] = {"at": now, "on": lean_on, "why": lean_why}
-            facts = dict(facts, claude_lean=lean_on and routes is None)
+            facts = dict(facts, claude_lean=lean_on)
         if routes is not None:
             facts = dict(facts, router_routes=routes)
         items = facts.get("items") or {}

@@ -35,8 +35,8 @@ makes no new pick of its own while the plan binds; its records of sent, built an
   route it again. `work_router.py withdraw <ITEM>` takes a queued job back.
 - The model of a Gemini route is the lane's present Gemini default (`gemini_lane.DEFAULT_MODEL`); a Claude route
   keeps `pick_model`. Step 2 moves the model to the router.
-- The lane's switch `ticket_lane.claude_for_mod_builds_only` holds nothing while the plan binds: the plan chooses the
-  provider.
+- The lane's switch `ticket_lane.claude_for_mod_builds_only` holds no ticket that the plan routes: the plan chooses
+  its provider. It still holds what the plan does not route in step 1 (the list above, onboarding included).
 - The Work Desktop worker learns the setting only through the door (`work_desktop_door.sh gemini-holds`); a door that
   cannot be read keeps the worker's own pick.
 
