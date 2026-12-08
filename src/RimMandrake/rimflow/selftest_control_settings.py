@@ -1984,8 +1984,8 @@ def t_each_group_3_step_has_a_tested_undo(tmp):
         assert AP.decide(restored_plan, sample_f) == store_dec
 
 
-def t_a_live_row_is_retired_only_after_published_code_no_longer_needs_it(tmp):
-    """A local alias migration cannot remove rows still needed by the published main code."""
+def t_a_canonical_write_keeps_derived_rows_for_deployed_readers(tmp):
+    """A canonical write keeps physical mirrors for readers deployed before the alias conversion."""
     repo = tmp / "work-clone"
     repo.mkdir()
     def git(*args):
@@ -2002,6 +2002,7 @@ def t_a_live_row_is_retired_only_after_published_code_no_longer_needs_it(tmp):
     git("add", str(source.relative_to(repo)))
     git("commit", "-qm", "published readers require separate rows")
     git("update-ref", "refs/remotes/origin/main", "HEAD")
+    old_reader_tip = git("rev-parse", "HEAD")
     declarations_text = source.read_text()
     source.write_text(declarations_text + "SETTING_ALIASES = {}\n")
     git("add", str(source.relative_to(repo)))
@@ -2025,28 +2026,91 @@ def t_a_live_row_is_retired_only_after_published_code_no_longer_needs_it(tmp):
         def physical_rows():
             with closing(C.read(db)) as conn:
                 return {row["name"]: row["value"] for row in conn.execute("SELECT name,value FROM settings")}
-        before = physical_rows()
         with patch.object(S, "REPO", repo), patch.object(C, "DEFAULT_DB", str(db)):
-            refused(C.Refused, lambda: S.set_values({canonical: 21}, "unpublished work attempts row retirement", p=db),
-                    "origin/main", *aliases)
-            assert physical_rows() == before, "refusal changed settings rows"
-            git("update-ref", "refs/remotes/origin/main", empty_alias_tip)
-            refused(C.Refused, lambda: S.set_values({canonical: 21}, "published alias map is empty", p=db),
-                    "origin/main", *aliases)
-            assert physical_rows() == before, "empty published alias map allowed retirement"
-            git("update-ref", "refs/remotes/origin/main", work_tip)
-            S.set_values({canonical: 21}, "published alias code permits row retirement", p=db)
+            # A published alias map does not prove that the deployed or already-loaded reader changed.
+            for tip, value in ((old_reader_tip, 21), (empty_alias_tip, 22), (work_tip, 23), (None, 24)):
+                if tip is None:
+                    git("update-ref", "-d", "refs/remotes/origin/main")
+                else:
+                    git("update-ref", "refs/remotes/origin/main", tip)
+                act = S.set_values({canonical: value}, "keep mirrors for the deployed reader", p=db)
+                rows = physical_rows()
+                assert S.setting(canonical, p=db) == value
+                with closing(C.read(db)) as conn:
+                    for name, (_source, factor) in aliases.items():
+                        # This raw physical-row read is what the old setting reader still does.
+                        assert json.loads(rows[name]) == value * factor, (tip, name, rows)
+                        row = conn.execute("SELECT rev,act FROM settings WHERE name=?", (name,)).fetchone()
+                        assert (row["rev"], row["act"]) == (act["rev"], act["id"])
+                        assert S.setting(name, p=db) == value * factor
+            S.set_values({"role_schedule.seat_restart.bench.backstop_human_idle_s": 1500},
+                         "alias writes still change the canonical presence value", p=db)
+            assert S.setting(canonical, p=db) == 25
             rows = physical_rows()
-            assert not set(aliases) & rows.keys(), rows
-            assert S.setting(canonical, p=db) == 21
-            for name, (_source, factor) in aliases.items():
-                assert S.setting(name, p=db) == 21 * factor
-            restore_legacy_rows()
-            git("update-ref", "-d", "refs/remotes/origin/main")
-            before = physical_rows()
-            refused(C.Refused, lambda: S.set_values({canonical: 22}, "unreadable published declarations", p=db),
-                    "origin/main")
-            assert physical_rows() == before, "unreadable origin allowed retirement"
+            assert all(json.loads(rows[name]) == 25 * factor for name, (_source, factor) in aliases.items())
+            refused(C.Refused, lambda: S.set_values({canonical: 26, "slot_allocator.presence.bench_min": 27},
+                                                    "conflicting aliases are no independent controls", p=db))
+            assert physical_rows() == rows
+
+
+def _legacy_presence_store(tmp):
+    db = tmp / "legacy-presence.db"
+    C.init(db, seed_settings=False)
+    canonical = "slot_allocator.presence.afk_min"
+    values = {canonical: 20, **{name: 20 * factor for name, (_source, factor) in S.SETTING_ALIASES.items()}}
+    with C.txn(db) as conn:
+        conn.execute(C.SETTINGS_SCHEMA)
+        act = C._act(conn, "import", "settings:slot-allocator", {}, values, "legacy separate presence rows")
+        conn.executemany("INSERT INTO settings(name,value,rev,act) VALUES(?,?,?,?)",
+                         [(name, S._json(value), act["rev"], act["id"]) for name, value in values.items()])
+    return db, canonical
+
+
+def _presence_rows(db):
+    names = {"slot_allocator.presence.afk_min", *S.SETTING_ALIASES}
+    with closing(C.read(db)) as conn:
+        return {row["name"]: (json.loads(row["value"]), row["rev"], row["act"])
+                for row in conn.execute("SELECT name,value,rev,act FROM settings") if row["name"] in names}
+
+
+def t_a_canonical_only_journal_materializes_legacy_mirrors(tmp):
+    with patch.object(S, "DECLARATIONS", PRODUCTION_DECLARATIONS), patch.object(S, "RULES", PRODUCTION_RULES):
+        db, canonical = _legacy_presence_store(tmp)
+        S.set_values({canonical: 21}, "canonical-only act updates derived mirrors", p=db)
+        source = tmp / "canonical-only.jsonl"
+        C.export_acts(source, p=db)
+        restored = tmp / "restored.db"
+        S.restore(source, restored)
+        assert _presence_rows(restored) == _presence_rows(db), (_presence_rows(restored), _presence_rows(db))
+
+
+def t_derived_mirror_restorations_preserve_ordinary_before_checks(tmp):
+    with patch.object(S, "DECLARATIONS", PRODUCTION_DECLARATIONS), patch.object(S, "RULES", PRODUCTION_RULES):
+        db, canonical = _legacy_presence_store(tmp)
+        S.set_values({canonical: 21}, "canonical act before historical deletion", p=db)
+        mirrors = {name: 21 * factor for name, (_source, factor) in S.SETTING_ALIASES.items()}
+        # Reproduce ct_000835 (empty before) and ct_000838 (null before) after unrecorded deletion side effects.
+        for before in ({}, dict.fromkeys(mirrors)):
+            with C.txn(db) as conn:
+                conn.executemany("DELETE FROM settings WHERE name=?", [(name,) for name in mirrors])
+                act = C._act(conn, "set", "settings", before, mirrors, "restore compatibility rows after deletion")
+                conn.executemany("INSERT INTO settings(name,value,rev,act) VALUES(?,?,?,?)",
+                                 [(name, S._json(value), act["rev"], act["id"]) for name, value in mirrors.items()])
+        S.set_values({canonical: 22}, "canonical-only act after compatibility restoration", p=db)
+        source = tmp / "historical-restorations.jsonl"
+        C.export_acts(source, p=db)
+        S.restore(source, tmp / "restored.db")
+        assert _presence_rows(tmp / "restored.db") == _presence_rows(db)
+        original = [json.loads(line) for line in source.read_text().splitlines()]
+        def rejects(index, field, replacement, label):
+            bad = json.loads(json.dumps(original))
+            bad[index][field] = json.dumps(replacement)
+            broken = tmp / (label + ".jsonl")
+            broken.write_text("".join(json.dumps(row) + "\n" for row in bad))
+            refused(C.Refused, lambda: S.restore(broken, tmp / (label + ".db")))
+        rejects(1, "before", {canonical: 999}, "ordinary-before-mismatch")
+        rejects(2, "after", {**mirrors, "slot_allocator.presence.bench_min": 99}, "wrong-derived-mirror")
+        rejects(3, "before", dict.fromkeys(mirrors, 999), "non-null-alias-before-mismatch")
 
 
 def main():
@@ -2082,7 +2146,9 @@ def main():
         t_acct_stays_a_command_on_the_store,
         t_each_group_3_step_shows_equal_decisions_before_it_lands,
         t_each_group_3_step_has_a_tested_undo,
-        t_a_live_row_is_retired_only_after_published_code_no_longer_needs_it,
+        t_a_canonical_write_keeps_derived_rows_for_deployed_readers,
+        t_a_canonical_only_journal_materializes_legacy_mirrors,
+        t_derived_mirror_restorations_preserve_ordinary_before_checks,
     )
     rule = S.Rule("steve-fits-total", (STEVE, TOTAL), steve_fits_total)
     for test in tests:

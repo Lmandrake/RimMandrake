@@ -181,7 +181,7 @@ No moved live number was found in `GUIDING_PRINCIPLES.md`, `PURPOSE.md`, `infras
 
 The active owner-presence duration is `slot_allocator.presence.afk_min`. The older `bench_min`,
 `conductor_window.open_min` and `backstop_human_idle_s` names are derived unit aliases of that setting.
-An alias write changes the canonical value. A canonical write retires the old independent rows only after published readers use the alias map; a work clone cannot retire a row that origin/main still requires.
+An alias write changes the canonical value. Canonical writes also refresh compatibility mirror rows for deployed older readers. Those rows are derived unit projections in the same store, never independent values.
 Historical acts and frozen migration inputs remain evidence and never decide a current reading.
 
 ## Declared homes and their behaviour tests

@@ -1826,48 +1826,6 @@ def _sync_queue(conn, mods, act, *, imported=False):
         conn.execute("DELETE FROM queue")
 
 
-def _published_row_settings():
-    """The settings rows required by origin/main, excluding published alias projections."""
-    source = "src/RimMandrake/rimflow/control_settings.py"
-    try:
-        result = subprocess.run(["git", "show", "origin/main:" + source], cwd=REPO,
-                                capture_output=True, text=True, timeout=time_budget.CALL_S)
-        if result.returncode:
-            raise ValueError(result.stderr.strip() or "git show failed")
-        tree = ast.parse(result.stdout)
-        names, aliases = set(), set()
-        for node in ast.walk(tree):
-            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "Declaration":
-                if not node.args or not isinstance(node.args[0], ast.Constant) or not isinstance(node.args[0].value, str):
-                    raise ValueError("a published Declaration has no literal setting name")
-                names.add(node.args[0].value)
-            if isinstance(node, ast.Assign) and any(isinstance(target, ast.Name) and target.id == "SETTING_ALIASES"
-                                                     for target in node.targets):
-                declared = ast.literal_eval(node.value)
-                if not isinstance(declared, dict) or any(not isinstance(name, str) for name in declared):
-                    raise ValueError("published aliases are not a map of setting names")
-                aliases.update(declared)
-        if not names:
-            raise ValueError("no published setting declarations were found")
-        return names - aliases
-    except (OSError, subprocess.TimeoutExpired, SyntaxError, ValueError) as exc:
-        raise C.Refused(f"cannot retire live settings: origin/main declarations could not be read ({exc})") from exc
-
-
-def _retire_setting_rows(conn, names):
-    """Retire alias rows only after the published code no longer needs their physical rows."""
-    present = [name for name in names if conn.execute("SELECT 1 FROM settings WHERE name=?", (name,)).fetchone()]
-    if not present:
-        return
-    store = next(row["file"] for row in conn.execute("PRAGMA database_list") if row["name"] == "main")
-    if store and C.is_live(store):
-        needed = sorted(set(present) & _published_row_settings())
-        if needed:
-            raise C.Refused("cannot retire live settings still required by origin/main: " + ", ".join(needed)
-                            + ". Publish the alias reader changes before repeating the store act.")
-    conn.executemany("DELETE FROM settings WHERE name=?", [(name,) for name in present])
-
-
 def _write(conn, changes, why, *, owner_said=None, by_card=None, per_ruling=None, undoes=None,
            imported=None, now=None, decls=None, check_rules=True):
     if imported:
@@ -1886,8 +1844,11 @@ def _write(conn, changes, why, *, owner_said=None, by_card=None, per_ruling=None
     else:
         conn.executemany("UPDATE settings SET value=?, rev=?, act=? WHERE name=?",
                          [(_json(value), act["rev"], act["id"], name) for name, value in changes.items()])
-    if "slot_allocator.presence.afk_min" in changes:
-        _retire_setting_rows(conn, SETTING_ALIASES)
+    # Existing physical aliases serve deployed older readers. They are derived mirrors, never separate controls.
+    for alias, (canonical, factor) in SETTING_ALIASES.items():
+        if canonical in changes:
+            conn.execute("UPDATE settings SET value=?,rev=?,act=? WHERE name=?",
+                         (_json(changes[canonical] * factor), act["rev"], act["id"], alias))
     if "mod_pipeline.advancing" in changes:
         _sync_queue(conn, changes["mod_pipeline.advancing"], act, imported=bool(imported))
     return act
@@ -2726,12 +2687,49 @@ def census(step=None, *, root=None):
 
 # ---------------------------------------------------------------- restore (the-store-is-restored-from-the-acts-file)
 
+def _replay_alias_restoration(conn, act, before, after):
+    """Recognize only empty/null-before restoration of already-derived compatibility values."""
+    if act["kind"] != "set" or act["scope"] != SCOPE or not set(after) <= SETTING_ALIASES.keys():
+        return False
+    if before and (before.keys() != after.keys() or any(value is not None for value in before.values())):
+        return False
+    for name, value in after.items():
+        canonical, factor = SETTING_ALIASES[name]
+        source = conn.execute("SELECT value FROM settings WHERE name=?", (canonical,)).fetchone()
+        declaration = DECLARATIONS.get(name)
+        if source is None or declaration is None or _json(value) != _json(json.loads(source["value"]) * factor):
+            return False
+        try:
+            declaration.value_type.checked(value)
+        except (ValueError, TypeError, OverflowError):
+            return False
+    conn.executemany("INSERT INTO settings(name,value,rev,act) VALUES(?,?,?,?) "
+                     "ON CONFLICT(name) DO UPDATE SET value=excluded.value,rev=excluded.rev,act=excluded.act",
+                     [(name, _json(value), act["rev"], act["id"]) for name, value in after.items()])
+    return True
+
+
+def _materialize_replayed_aliases(conn):
+    """Derive current mirror rows after historical exact-before comparisons have all finished."""
+    for alias, (canonical, factor) in SETTING_ALIASES.items():
+        source = conn.execute("SELECT value,rev,act FROM settings WHERE name=?", (canonical,)).fetchone()
+        mirror = conn.execute("SELECT value,rev FROM settings WHERE name=?", (alias,)).fetchone()
+        if source is None or mirror is None:
+            continue
+        value = _json(json.loads(source["value"]) * factor)
+        if mirror["value"] != value or mirror["rev"] < source["rev"]:
+            conn.execute("UPDATE settings SET value=?,rev=?,act=? WHERE name=?",
+                         (value, source["rev"], source["act"], alias))
+
+
 def _replay_settings(conn, act):
     """Apply one settings act as _write applied it: an import inserts first rows; a set or an undo updates rows whose
     current values equal the act's before. A file that the store could not have written is refused."""
     kind, after, before = act["kind"], json.loads(act["after"]), json.loads(act["before"])
     if kind not in ("import", "set", "undo") or not isinstance(after, dict) or not isinstance(before, dict) or not after:
         raise ValueError(f"settings act {act['id']} is not an import, a set or an undo of a map")
+    if _replay_alias_restoration(conn, act, before, after):
+        return
     if (kind == "import") != (act["scope"] != SCOPE) or (bool(before) if kind == "import" else before.keys() != after.keys()):
         raise ValueError(f"settings act {act['id']}: {kind} in scope {act['scope']} with keys {sorted(before)}")
     for name, value in sorted(after.items()):
@@ -2889,6 +2887,7 @@ def _replay(source, store):
                     _replay_switch(conn, act, legacy)
             except (ValueError, TypeError, KeyError, sqlite3.Error) as exc:
                 raise C.Refused(f"{source} line {number}: {exc}") from exc
+        _materialize_replayed_aliases(conn)
         conn.execute("UPDATE meta SET v=? WHERE k='rev'", (str(len(lines)),))
         conn.execute("INSERT OR REPLACE INTO meta VALUES ('restore_legacy_switches', ?)",
                      (json.dumps(sorted("%s (%s)" % key for key in legacy)),))

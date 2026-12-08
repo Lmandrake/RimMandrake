@@ -59,20 +59,42 @@ its caller's settings store, and added the missing continuation and migration ca
 a regression for the former refusal instruction. Split publication of a reader's fix and its matching flag is now
 accepted only with the supplied read base and evidence of changed code; stale flags and unchanged code still fail.
 
-## Premature migration incident and repair
+## Premature migration incident and compatibility repair
 
 The original live alias cleanup ran before the matching reader code was published. Four dispatcher ticks then failed
 on missing settings until the Conductor restored the rows at act `ct_000835`. That migration timing was a fault of
-this run. The safety repair at `148bac27f4fc664578e0c01445ffd48875444435` refuses deletion of a physical row that
-`origin/main` still requires. The regression uses an isolated store and real work-clone git history, reads red before
-the repair, and reads green after. The same fixture advances published readers to the alias map and proves that
-cleanup then succeeds. An unreadable published declaration refuses cleanup without changing the store.
+this run. The first safety repair refused deletion of a row that `origin/main` still required, with a red-first
+work-clone regression. That repair did not protect the deployed dispatch checkout, which still ran older code.
 
-`python3 src/RimMandrake/Utils/run_selftests.py --only selftest_control_settings selftest_steering_rest` passed both
-suites after the repair. The full control-settings suite completed in the run, beyond the publish door's time budget.
+After the first safety repair reached `origin/main`, act `ct_000837` retired the three physical alias rows from exact
+published commit `1b39ac6456c2f317bdf9375cc19b53eea2cfbef0`. Initial service properties reported success while a tick
+was still running. A later reading found `rm-list-dispatch.service` failed with `SettingMissing` for the old seconds
+key. The deployed dispatch checkout at `fbe422cfcaa21249bdfd236c5dc0bac745c72219` had no alias map.
 
-After the safety repair reached `origin/main`, act `ct_000837` retired the three physical alias rows. Cleanup ran
-from exact published commit `1b39ac6456c2f317bdf9375cc19b53eea2cfbef0`. The canonical owner-away value stayed unchanged;
-the three public aliases still resolved their units. All four affected dispatcher services reported `Result=success`.
-No dispatcher service was launched for this reading. The structured reading is
+Act `ct_000838` restored the three compatibility rows without changing the canonical owner-away value. The final
+repair keeps those rows as derived mirrors. Canonical writes refresh mirror values in the same transaction, including
+the minutes-to-seconds projection. Alias writes change the canonical value. No deletion depends on publication or on
+the lifetime of a deployed reader. The work-clone regression verifies that old readers keep their physical rows.
+
+The structured live readings and both cleanup outcomes are in
 `/home/mandrake/rm/runs/conductor_jobs/529480cac1b146f8a1a44fb7bd6ba9c2/settings_retirement_evidence.json`.
+The evidence distinguishes published code, deployed code, transient service properties, and a completed tick.
+
+
+## Journal replay after compatibility restoration
+
+A read-only export of all 839 production control acts failed an isolated restore at `ct_000835`.
+The restoration act had an empty before map and restored only the three derived compatibility rows. The earlier
+unrecorded deletion side effect left those rows present during replay. A separate regression also showed that a
+canonical-only journal write restored the canonical value but left physical mirrors at the old value.
+
+The repaired replay accepts an empty or null before map only for alias-only restoration whose values exactly equal
+the current canonical row and its unit conversions. Ordinary before-value mismatches still refuse. Replay finishes
+all historical comparisons before materializing current mirror values and their latest relevant metadata.
+The two regressions were red before the repair and green after; wrong ordinary before values, wrong derived values
+and non-null alias before mismatches still refuse.
+
+The same 839-act production export then restored into a temporary store. The canonical row and all three physical
+mirrors matched the production store in value, revision and act id. The canonical row referred to `ct_000837` and
+its value remained unchanged; the restored physical mirrors retained their later `ct_000838` restoration metadata.
+The structured comparison is in the same `settings_retirement_evidence.json` cited above.

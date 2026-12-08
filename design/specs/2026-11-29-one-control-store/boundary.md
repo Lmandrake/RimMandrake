@@ -223,13 +223,25 @@ Group 3 (his answer to decision 2: all three groups):
   It writes the current values of the step back into the old file form, and the revert of the step's commit then puts
   back the old readers. The test runs the step, sets a value, runs the undo, and shows decisions equal to the
   decisions before the step, with the value set.
-- **a-live-row-is-retired-only-after-published-code-no-longer-needs-it.** A work clone cannot remove a live settings row
-  while `origin/main` declares a reader that needs that row. Alias metadata is a unit projection when the published
-  code declares the alias mapping; the projected value then needs only its canonical row. The retirement act checks
-  the published declarations before deleting alias rows. An unreadable published declaration refuses the act.
-  `src/RimMandrake/rimflow/selftest_control_settings.py::t_a_live_row_is_retired_only_after_published_code_no_longer_needs_it`
-  stages a work clone and isolated store. The test refuses premature removal, allows removal after publication,
-  and refuses removal when the published declarations cannot be read.
+- **a-canonical-write-keeps-derived-rows-for-deployed-readers.** A canonical presence write updates existing physical
+  alias rows in the same store transaction, including each unit conversion. A work clone never deletes those rows.
+  Older deployed readers continue to read the derived mirrors while current readers resolve the canonical value.
+  A write through an alias changes the canonical value and the other existing mirrors; an alias is no independent
+  control. The mirror rows may remain when the published source, the deployed reader, or an in-flight reader differs.
+  `src/RimMandrake/rimflow/selftest_control_settings.py::t_a_canonical_write_keeps_derived_rows_for_deployed_readers`
+  stages old, empty-map and current origin revisions in a work clone, then changes the canonical and alias values.
+
+- **a-canonical-only-journal-materializes-legacy-mirrors.** After replaying the journal in order, restore derives
+  existing physical alias rows from the canonical row. Mirror metadata follows the latest relevant canonical write
+  or identical compatibility restoration. Historical states are not rewritten during ordinary act replay.
+  `src/RimMandrake/rimflow/selftest_control_settings.py::t_a_canonical_only_journal_materializes_legacy_mirrors`
+  checks the physical values and metadata after a canonical-only journal write.
+- **derived-mirror-restorations-preserve-ordinary-before-checks.** A settings set that only restores aliases may have
+  an empty or null before map after historical unrecorded row deletion. Restore accepts that form only when every
+  restored value exactly matches its current canonical row and unit conversion. Other sets keep exact before checks.
+  `src/RimMandrake/rimflow/selftest_control_settings.py::t_derived_mirror_restorations_preserve_ordinary_before_checks`
+  checks both historical restoration forms and rejects wrong ordinary before values, wrong mirrors and non-null
+  mismatches in alias before values.
 
 ## NAMED EXCEPTIONS
 
@@ -274,8 +286,8 @@ Group 3 (his answer to decision 2: all three groups):
 ## LIFE CYCLES (a move not listed here is a defect)
 
 - **a setting:** declared (no row: a stop) → imported by its migration step (first row) → set by acts → retired (its
-  declaration is removed; its row stays, and the census names it as a row with no declaration). A row replaced by
-  an alias projection may be removed only after the published code reads the canonical row instead.
+  declaration is removed; its row stays, and the census names it as a row with no declaration). An existing physical alias row remains
+  a derived mirror for older deployed readers; a canonical write keeps the mirror current.
 - **the copy on SteveDesktop:** fresh → stale after `STALE_COPY_S` (new work stops) → fresh at the next send.
 - **a group 3 step:** not moved → moved (the store decides; the old file is kept beside it as `<file>.pre-store`) →
   undone by `unmigrate` and a revert (the old file decides again) or kept.
