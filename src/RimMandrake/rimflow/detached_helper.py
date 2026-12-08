@@ -3044,10 +3044,11 @@ def unlanded_work(clone, runner=subprocess.run):
     if not os.path.isdir(clone or ""):
         return "COULD NOT LOOK (the clone is gone)"
     try:
+        import time_budget
         a = runner(["git", "rev-list", "--count", "origin/main..HEAD"], cwd=clone, capture_output=True, text=True,
-                   timeout=60, stdin=subprocess.DEVNULL)
-        b = runner(["git", "status", "--porcelain"], cwd=clone, capture_output=True, text=True, timeout=60,
-                   stdin=subprocess.DEVNULL)
+                   timeout=time_budget.CALL_S, stdin=subprocess.DEVNULL)
+        b = runner(["git", "status", "--porcelain"], cwd=clone, capture_output=True, text=True,
+                   timeout=time_budget.CALL_S, stdin=subprocess.DEVNULL)
         if getattr(a, "returncode", 1) or getattr(b, "returncode", 1):
             return "COULD NOT LOOK (git exit %s/%s)" % (getattr(a, "returncode", "?"), getattr(b, "returncode", "?"))
         ahead = (a.stdout or "").strip()
