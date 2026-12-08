@@ -88,6 +88,25 @@ pts, slept = journal_refused(-1)
 check("a journal that refuses every read is still not seen: blind, with the cause",
       pts["seats.blind"]["v"] == 1 and "Cannot allocate memory" in pts["seats.blind"]["x"]["cause"], pts)
 
+# 2026-12-08T20:02Z: control act ct_000837 retired three rows that load_schedule's overlay still read, so
+# dispatcher.load_schedule raised SettingMiss for 3 min; the swallowed error read "missing or torn" and hid the cause.
+import dispatcher as D  # noqa: E402
+real_load = D.load_schedule
+
+
+def _miss():
+    raise KeyError("SettingMiss: slot_allocator.presence.afk_min_alias")
+
+
+D.load_schedule = _miss
+try:
+    pts, slept = journal_refused(0)
+finally:
+    D.load_schedule = real_load
+check("a schedule load that raises is blind, and the cause names the error",
+      pts["seats.blind"]["v"] == 1 and "SettingMiss" in pts["seats.blind"]["x"]["cause"]
+      and "KeyError" in pts["seats.blind"]["x"]["cause"], pts["seats.blind"])
+
 shutil.rmtree(TMP, ignore_errors=True)
 print("selftest_seats_journal_enomem: %s" % ("FAIL " + ", ".join(FAILS) if FAILS else "OK"))
 sys.exit(1 if FAILS else 0)

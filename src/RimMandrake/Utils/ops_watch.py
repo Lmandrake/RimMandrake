@@ -3479,16 +3479,17 @@ def c_seats(now, rules, ctx):
             rows = tail_json_lines(root / "journal.jsonl")
         except OSError as e:
             why = "journal.jsonl unreadable: %s" % e
+    sch_err = ""
     if cfg.get("schedule"):
         sch = read_json(settings_path(Path(cfg["schedule"])))
     else:
         import dispatcher as D
         try:
             sch = D.load_schedule()
-        except Exception:  # noqa: BLE001 - unreadable schedule/store handled below as missing/torn
-            sch = None
+        except Exception as e:  # noqa: BLE001 - unreadable schedule/store is blind below; the error is its cause
+            sch, sch_err = None, ": %s: %s" % (type(e).__name__, str(e)[:200])
     if why is None and not (isinstance(sch, dict) and isinstance(sch.get("seats"), dict)):
-        why = "dispatcher_schedule.json missing or torn"
+        why = "dispatcher_schedule.json missing or torn" + sch_err
     worst, per, cause = 0, {}, "none"
     if why is None:
         for seat, ss in sorted(st["seats"].items()):
