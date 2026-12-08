@@ -648,15 +648,27 @@ def run(packet):
     job.mkdir(parents=True, exist_ok=False)
     (job / "item.txt").write_text(iid + "\n", encoding="utf-8")
     if provider == "gemini":
-        (job / "model.txt").write_text(packet["model"] + "\n", encoding="utf-8")
+        import effort as EF
+        import gemini_lane as GL
+        g_model = packet.get("model")
+        g_effort = packet.get("effort")
+        if not (g_model and GL.is_claude_model(g_model) and GL.usable_model(g_model)):
+            rm, reff, rerr = EF.resolve_model("gemini", g_model, g_effort)
+            if rerr is None:
+                g_model, g_effort = rm, reff
+        (job / "model.txt").write_text((g_model or GL.DEFAULT_MODEL) + "\n", encoding="utf-8")
+        if g_effort:
+            (job / "effort.txt").write_text(str(g_effort) + "\n", encoding="utf-8")
+        model = g_model or model
     else:
         (job / "whole.txt").touch()
         (job / "sandbox.txt").write_text((packet.get("sandbox") or "danger-full-access") + "\n", encoding="utf-8")
-        for name in ("model", "effort"):    # a climb's step names its model and effort (effort.py); none: the lane's default
+        for name in ("model", "effort"):    # router or climb names its model and effort (effort.py)
             if packet.get(name):
                 (job / f"{name}.txt").write_text(str(packet[name]) + "\n", encoding="utf-8")
     (job / "prompt.md").write_text(job_prompt(packet), encoding="utf-8")
-    meta = dict(item=iid, provider=provider.capitalize(), unit=unit, at=now)
+    meta = dict(item=iid, provider=provider.capitalize(), unit=unit, at=now,
+                **({"effort": packet.get("effort")} if packet.get("effort") else {}))
     if provider == "gemini":
         from gemini_lane import pool_of
         meta.update(model=model, account=pool_of(model))

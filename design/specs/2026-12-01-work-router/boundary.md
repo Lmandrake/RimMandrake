@@ -61,6 +61,11 @@ Workshop's ready rows, which apply the same rule. Tested by
 - **different_orders_never_share_a_bundle.** Two ready members of the same system with different provider orders (including legacy `codex_only`) are split into separate bundles; this is the one case that splits a system's bundle.
 - **held_member_is_left_out_with_its_reason.** A member held by `list_dispatch.lane_hold` (Stage 3 build, filer-owned act, or open Work Desktop take) is left out of the bundle and waits alone with its lane hold reason.
 - **unbound_lane_is_unchanged.** With `router.binds` off, the lane reads no router plan and keeps its exact existing bundle grouping and provider rules.
+- **plan_row_names_model_and_effort.** Every routed row emitted by `work_router.plan` names both `model` and `effort` read only from `effort.py` (or a usable `agy` `claude-*` model when explicitly ordered to Gemini), and with `router.binds` on the Claude, Gemini, and Codex lanes start the named model and effort.
+- **first_choice_equals_pick_model.** For an unclimbed ticket routed to Claude, the router's first-choice model equals `list_dispatch.pick_model` and its effort equals `effort.level(model)`. With `router.binds` off, `pick_model` decides as before.
+- **reservation_is_read_with_its_evidence.** Provider reservations (`router.reservations` in the control store, step `router-reservations`, shipping graphics -> Codex and audio -> Gemini with owner evidence and date) bind routing to the reserved provider and print the reservation and its evidence on any wait or refusal.
+- **unknown_model_is_never_guessed.** A model name or effort that `effort.py` does not know is skipped by both `work_router.plan` and the bound lanes, prints the valid model names from `effort.py`, and starts nothing on a guess.
+- **climb_route_beats_first_choice.** A pending climb route (`routes_tried` / `climb`) is honoured before the first-choice model and effort.
 
 
 ## Replay

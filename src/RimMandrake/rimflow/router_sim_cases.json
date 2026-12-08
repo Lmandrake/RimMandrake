@@ -874,8 +874,8 @@
       [0, "plan", "Claude", "opus-work"],
       [0, "plan", "Claude", "fable-work"],
       [0, "plan", "Claude", "judge-work"],
-      [0, "plan", "wait", "art-work"],
-      [0, "plan", "Claude", "reserved-work"]
+      [0, "plan", "Codex", "art-work"],
+      [0, "plan", "Codex", "reserved-work"]
     ]
   },
   {
@@ -1010,6 +1010,49 @@
     ],
     "expect": [
       [1, "plan", "wait", "closed-climb"]
+    ]
+  },
+  {
+    "id": "step2-art-goes-to-codex-only",
+    "source": "RIMMANDRAKE_ROUTER_NAMES_MODEL_AND_EFFORT_STEP_TWO (2026-12-07): graphics/art goes to Codex when open and waits for Codex when closed, never Claude or Gemini",
+    "events": [
+      [0, "host", {"host": "Archmagi", "gemini": true}],
+      [0, "file", {"item": "sprite-job", "kind": "graphical"}],
+      [0, "plan", {"item": "sprite-job"}],
+      [1, "meter", {"pool": "codex", "weekly": 0}],
+      [1, "sample", {"pool": "codex"}],
+      [1, "plan", {"item": "sprite-job"}]
+    ],
+    "expect": [
+      [0, "plan", "Codex", "sprite-job"],
+      [1, "plan", "wait", "sprite-job"]
+    ]
+  },
+  {
+    "id": "step2-audio-goes-to-gemini-only",
+    "source": "RIMMANDRAKE_ROUTER_NAMES_MODEL_AND_EFFORT_STEP_TWO (2026-12-07): audio listening work goes to Gemini when open and waits for Gemini when closed",
+    "events": [
+      [0, "host", {"host": "Archmagi", "gemini": true}],
+      [0, "file", {"item": "audio-job", "audio": true}],
+      [0, "plan", {"item": "audio-job"}],
+      [1, "host", {"host": "Archmagi", "gemini": false}],
+      [1, "plan", {"item": "audio-job"}]
+    ],
+    "expect": [
+      [0, "plan", "Gemini", "audio-job"],
+      [1, "plan", "wait", "audio-job"]
+    ]
+  },
+  {
+    "id": "step2-unknown-model-starts-nothing",
+    "source": "RIMMANDRAKE_ROUTER_NAMES_MODEL_AND_EFFORT_STEP_TWO (2026-12-07): an unknown model not in effort.py is skipped and starts nothing",
+    "events": [
+      [0, "host", {"host": "Archmagi", "gemini": true}],
+      [0, "file", {"item": "bad-model", "model": "haiku-bogus"}],
+      [0, "plan", {"item": "bad-model"}]
+    ],
+    "expect": [
+      [0, "plan", "wait", "bad-model"]
     ]
   }
 ]

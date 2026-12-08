@@ -675,9 +675,11 @@ def t_unordered_sonnet_offline_tickets_route_to_gemini():
     check.assertIn("check-first", rows["UNSET"]["why"])
     check.assertEqual((rows["SONNET_ID"]["provider"], rows["SONNET_ID"]["machine"], rows["SONNET_ID"]["account"]),
                       ("Gemini", R.ARCH, "agy"))
-    for iid in ("OPUS", "FABLE", "JUDGE", "JUDGE_ROLE", "ART_HOME", "RESERVED", "BRIDGE"):
+    for iid in ("OPUS", "FABLE", "JUDGE", "JUDGE_ROLE", "BRIDGE"):
         check.assertEqual(rows[iid]["provider"], "Claude", (iid, rows[iid]))
-    check.assertIsNone(rows["ART_PIC"]["provider"], rows["ART_PIC"])
+    # Graphics/art and Codex-reserved jobs stay off Gemini and route to Codex (their reserved provider).
+    for iid in ("ART_PIC", "ART_HOME", "RESERVED"):
+        check.assertEqual(rows[iid]["provider"], "Codex", (iid, rows[iid]))
 
     # When Gemini's pool is exhausted, unordered Sonnet-class work falls back to Claude.
     s["accounts"]["agy"] = dict(meter(0.0), provider="Gemini", stale=False, periods=[], session={})
@@ -710,7 +712,7 @@ def t_unordered_sonnet_offline_tickets_route_to_gemini():
     s2 = snapshot(offers=projected)
     s2["accounts"]["agy"] = dict(meter(71.0), provider="Gemini", stale=False, periods=[], session={})
     check.assertEqual({r["item"]: r["provider"] for r in R.plan(s2)},
-                      {"W_SONNET": "Gemini", "W_OPUS": "Claude", "W_JUDGE": "Claude", "W_ART": "Claude"})
+                      {"W_SONNET": "Gemini", "W_OPUS": "Claude", "W_JUDGE": "Claude", "W_ART": "Codex"})
 
 
 def t_bundle_is_asked_once():
@@ -924,6 +926,125 @@ def t_unbound_lane_is_unchanged():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def t_plan_row_names_model_and_effort():
+    """RIMMANDRAKE_ROUTER_NAMES_MODEL_AND_EFFORT_STEP_TWO: every routed plan row carries model and effort from effort.py."""
+    import effort as EF
+
+    s = snapshot(offers=[
+        {"item": "C_TEST", "provider_order": "claude", "effect": "cmd:python3 src/RimMandrake/rimflow/selftest_a.py", "needs": "offline"},
+        {"item": "C_DOC", "provider_order": "claude", "effect": "path-has:design/x.md::y", "needs": "offline"},
+        {"item": "G_DEF", "provider_order": "gemini", "needs": "offline"},
+        {"item": "G_XH", "provider_order": "gemini", "model": "gemini-4-neon", "effort": "xhigh", "needs": "offline"},
+        {"item": "X_DEF", "provider_order": "codex", "needs": "offline"},
+        {"item": "X_R2", "provider_order": "codex", "model": "gpt-6.2-sol", "effort": "xhigh", "needs": "offline"},
+    ])
+    s["accounts"]["agy"] = dict(meter(80.0), provider="Gemini", stale=False, periods=[], session={})
+    rows = {r["item"]: r for r in R.plan(s)}
+    check.assertEqual((rows["C_TEST"]["provider"], rows["C_TEST"].get("model"), rows["C_TEST"].get("effort")),
+                      ("Claude", "sonnet", EF.level("sonnet")))
+    check.assertEqual((rows["C_DOC"]["provider"], rows["C_DOC"].get("model"), rows["C_DOC"].get("effort")),
+                      ("Claude", "opus", EF.level("opus")))
+    gm, ge = EF.route_start("gemini", 1)
+    check.assertEqual((rows["G_DEF"]["provider"], rows["G_DEF"].get("model"), rows["G_DEF"].get("effort")),
+                      ("Gemini", gm, ge))
+    check.assertEqual((rows["G_XH"]["provider"], rows["G_XH"].get("model"), rows["G_XH"].get("effort")),
+                      ("Gemini", "gemini-4-neon-xhigh", "xhigh"))
+    xm, xe = EF.route_start("codex", 1)
+    check.assertEqual((rows["X_DEF"]["provider"], rows["X_DEF"].get("model"), rows["X_DEF"].get("effort")),
+                      ("Codex", xm, xe))
+    check.assertEqual((rows["X_R2"]["provider"], rows["X_R2"].get("model"), rows["X_R2"].get("effort")),
+                      ("Codex", "gpt-6.2-sol", "xhigh"))
+
+
+def t_first_choice_equals_pick_model():
+    """RIMMANDRAKE_ROUTER_NAMES_MODEL_AND_EFFORT_STEP_TWO: first-choice model equals list_dispatch.pick_model."""
+    import effort as EF
+
+    cfg = R.LD.load_cfg()
+    for effect in (
+        "cmd:python3 src/RimMandrake/rimflow/selftest_foo.py",
+        "cmd:python3 src/RimMandrake/rimflow/bar_accept.py",
+        "path-has:design/x.md::section",
+        "cmd:false",
+        None,
+    ):
+        want_m, _ = R.LD.pick_model(cfg, effect)
+        want_e = EF.level(want_m)
+        s = snapshot(offers=[{"item": "FC", "provider_order": "claude", "effect": effect, "needs": "offline"}])
+        row, = R.plan(s)
+        check.assertEqual((row["provider"], row.get("model"), row.get("effort")), ("Claude", want_m, want_e), (effect, row))
+
+
+def t_reservation_is_read_with_its_evidence():
+    """RIMMANDRAKE_ROUTER_NAMES_MODEL_AND_EFFORT_STEP_TWO: control-store reservations bind graphics->Codex and
+    audio->Gemini and print their evidence on wait or refusal."""
+    import control as C
+    import control_settings as CS
+
+    with tempfile.TemporaryDirectory() as tmp:
+        db = Path(tmp) / "control.db"
+        C.init(p=db)
+        CS.migrate("router-reservations", p=db)
+        res = R.active_reservations(p=db)
+        by_job = {r["job"]: r for r in res}
+        check.assertEqual(by_job["graphics"]["provider"], "codex")
+        check.assertEqual(by_job["audio"]["provider"], "gemini")
+        check.assertTrue(by_job["graphics"]["evidence"] and by_job["graphics"]["date"])
+        check.assertTrue(by_job["audio"]["evidence"] and by_job["audio"]["date"])
+
+        # Graphics waits for Codex when Codex is closed and prints the reservation evidence.
+        s = snapshot(offers=[
+            {"item": "G1", "picture": True, "needs": "offline"},
+            {"item": "G_CONFLICT", "picture": True, "provider_order": "claude", "needs": "offline"},
+            {"item": "A1", "audio": True, "needs": "offline"},
+        ])
+        s["reservations"] = res
+        s["accounts"]["codex"] = dict(meter(0.0), provider="Codex", line=25.0, stale=False, periods=[])
+        s["accounts"]["agy"] = dict(meter(0.0), provider="Gemini", stale=False, periods=[], session={})
+        rows = {r["item"]: r for r in R.plan(s)}
+        check.assertIsNone(rows["G1"]["provider"], rows["G1"])
+        check.assertIn(by_job["graphics"]["evidence"], rows["G1"]["why"])
+        check.assertIsNone(rows["G_CONFLICT"]["provider"], rows["G_CONFLICT"])
+        check.assertIn(by_job["graphics"]["evidence"], rows["G_CONFLICT"]["why"])
+        check.assertIsNone(rows["A1"]["provider"], rows["A1"])
+        check.assertIn(by_job["audio"]["evidence"], rows["A1"]["why"])
+
+
+def t_unknown_model_is_never_guessed():
+    """RIMMANDRAKE_ROUTER_NAMES_MODEL_AND_EFFORT_STEP_TWO: a model not in effort.py prints valid names and starts nothing."""
+    import effort as EF
+
+    s = snapshot(offers=[
+        {"item": "U_CLAUDE", "provider_order": "claude", "model": "haiku-bogus", "needs": "offline"},
+        {"item": "U_GEMINI", "provider_order": "gemini", "model": "gemini-99-bogus", "needs": "offline"},
+        {"item": "U_CODEX", "provider_order": "codex", "model": "gpt-99-bogus", "needs": "offline"},
+        {"item": "OK_CLAUDE", "provider_order": "claude", "model": "sonnet", "needs": "offline"},
+    ])
+    rows = {r["item"]: r for r in R.plan(s)}
+    for iid, prov in (("U_CLAUDE", "claude"), ("U_GEMINI", "gemini"), ("U_CODEX", "codex")):
+        check.assertIsNone(rows[iid]["provider"], (iid, rows[iid]))
+        check.assertIsNone(rows[iid].get("model"), (iid, rows[iid]))
+        check.assertIsNone(rows[iid].get("effort"), (iid, rows[iid]))
+        for valid in EF.known_models(prov):
+            check.assertIn(valid, rows[iid]["why"], (iid, valid, rows[iid]["why"]))
+    # Stays green: known model routes cleanly.
+    check.assertEqual((rows["OK_CLAUDE"]["provider"], rows["OK_CLAUDE"].get("model"), rows["OK_CLAUDE"].get("effort")),
+                      ("Claude", "sonnet", "high"))
+
+
+def t_climb_route_beats_first_choice():
+    """RIMMANDRAKE_ROUTER_NAMES_MODEL_AND_EFFORT_STEP_TWO: a pending climb route beats the first-choice pick_model."""
+    s = snapshot(offers=[{
+        "item": "CLIMB_WINS",
+        "effect": "cmd:python3 src/RimMandrake/rimflow/selftest_a.py",  # first choice would be sonnet/high
+        "needs": "offline",
+        "routes_tried": ["claude/sonnet/high", "claude/opus/xhigh"],
+        "climb": {"at": NOW - 60, "step": "model", "to": "claude/opus/xhigh", "why": "check failed"},
+    }])
+    row, = R.plan(s)
+    check.assertEqual((row["provider"], row.get("model"), row.get("effort")), ("Claude", "opus", "xhigh"), row)
+
+
 def main():
     tests = (
         t_stale_readings_are_labeled,
@@ -956,6 +1077,11 @@ def main():
         t_different_orders_never_share_a_bundle,
         t_held_member_is_left_out_with_its_reason,
         t_unbound_lane_is_unchanged,
+        t_plan_row_names_model_and_effort,
+        t_first_choice_equals_pick_model,
+        t_reservation_is_read_with_its_evidence,
+        t_unknown_model_is_never_guessed,
+        t_climb_route_beats_first_choice,
     )
     for test in tests:
         test()

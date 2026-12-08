@@ -2219,7 +2219,7 @@ def hand_facts(iid, now):
             "load": load.value if load.ok else None, "cores": os.cpu_count()}
 
 
-def send(iid, brief="", sandbox=None, *, provider="codex", model=None, cfg=None, fx=None, now=None,
+def send(iid, brief="", sandbox=None, *, provider="codex", model=None, effort=None, cfg=None, fx=None, now=None,
          routed=False, host=None, build_mod=None):
     """Share the applied tick's lock and persist the same lane record."""
     import list_dispatch as LD
@@ -2236,13 +2236,29 @@ def send(iid, brief="", sandbox=None, *, provider="codex", model=None, cfg=None,
         return refuse("give a ledger item ID")
     if sandbox and sandbox not in SANDBOXES:
         return refuse("sandbox must be one of " + ", ".join(SANDBOXES))
+    import effort as EF
     import gemini_lane as GL
     if provider not in ("codex", "gemini"):
         return refuse("choose codex or gemini")
     if provider == "gemini":
-        model = model or GL.DEFAULT_MODEL
-        if not GL.usable_model(model):
-            return refuse("agy work requires a gemini- or claude- model listed by 'agy models'")
+        if model and GL.is_claude_model(model):
+            if not GL.usable_model(model):
+                return refuse("agy work requires a gemini- or claude- model listed by 'agy models' (effort.py gemini names: %s)"
+                              % EF.valid_model_names("gemini"))
+        else:
+            rm, reff, rerr = EF.resolve_model("gemini", model, effort)
+            if rerr and (not model or not GL.usable_model(model)):
+                return refuse(rerr)
+            if not rerr:
+                model, effort = rm, reff
+            elif not GL.usable_model(model):
+                return refuse("agy work requires a gemini- or claude- model listed by 'agy models' (effort.py gemini names: %s)"
+                              % EF.valid_model_names("gemini"))
+    elif model is not None or effort is not None:
+        rm, reff, rerr = EF.resolve_model("codex", model, effort)
+        if rerr:
+            return refuse(rerr)
+        model, effort = rm, reff
     with open(os.path.join(LD.sdir(), "tick.lock"), "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         try:
@@ -2305,7 +2321,7 @@ def send(iid, brief="", sandbox=None, *, provider="codex", model=None, cfg=None,
             except ValueError as exc:
                 return refuse(str(exc))
             queue_routed(cst, iid, provider, model, host, now, brief=brief, sandbox=sandbox, paths=paths,
-                         build_mod=build_mod)
+                         build_mod=build_mod, effort=effort)
             persist = lambda: LD._write(path, st)
             persist()
             try:
@@ -2329,6 +2345,7 @@ def send(iid, brief="", sandbox=None, *, provider="codex", model=None, cfg=None,
                 return refuse(share_why)
         out = {"send": [iid], "land": [], "rows": [{"item": iid, "why": "whole item sent by hand"}],
                "hand": {"whole": True, "brief": brief, "sandbox": sandbox, "provider": provider, "model": model,
+                        **({"effort": effort} if effort else {}),
                         **({"account": GL.pool_of(model)} if provider == "gemini" else {})}}
         if provider == "gemini":
             from fresh_reader import is_reader
@@ -2344,14 +2361,26 @@ def queue_routed(cst, iid, provider, model, host, now, *, brief="", sandbox=None
     """Write one routed whole-job request in the lane state (`queued`, waiting for pickup): the record that `send`
     (`work_router.py send`) writes, and that the ticket lane writes for a ticket the router's plan gave to Gemini or
     Codex (list_dispatch.router_sends). dispatch_queued picks it up; every applied tick tries it again. -> the record."""
+    import effort as EF
     import gemini_lane as GL
 
+    if provider == "gemini":
+        if not (model and GL.is_claude_model(model) and GL.usable_model(model)):
+            rm, reff, rerr = EF.resolve_model("gemini", model, effort)
+            if rerr is None:
+                model, effort = rm, reff
+            elif model is None:
+                model, effort = EF.route_start("gemini", 1)
+    elif provider == "codex":
+        rm, reff, rerr = EF.resolve_model("codex", model, effort)
+        if rerr is None:
+            model, effort = rm, reff
     pool = GL.pool_of(model) if provider == "gemini" else "codex"
     request = dict(brief=brief, sandbox=sandbox, provider=provider, model=model, account=pool,
                    preferred=host, paths=list(paths or ()))
     if build_mod:       # a Stage 3 build of this mod: never placed on the Work Desktop (whole_jobs.place)
         request["build_mod"] = build_mod
-    if effort:          # a climb names its effort (Codex: model_reasoning_effort; Gemini's is in its model id)
+    if effort:          # named effort from router or climb (Codex: model_reasoning_effort; Gemini's is in its model id)
         request["effort"] = effort
     recs = cst.setdefault("items", {})
     recs[iid] = dict(state="queued", why="waiting for pickup", at=now, queued_at=now, direct=True,
@@ -2746,10 +2775,15 @@ def work(job_dir, fx=None):
                                            control_db=fx.get("control_db"), alarm_fn=fx.get("alarm_fn"))
             else:
                 record = GL.run(clone, prompt, job.get("model"), job_dir, job.get("effect"),
+                                effort=job.get("effort"),
                                 machine=job.get("host") or "Archmagi", control_db=fx.get("control_db"),
                                 alarm_fn=fx.get("alarm_fn"))
             return done(**record)
         options = {"sandbox": job.get("sandbox") or "danger-full-access"} if job.get("whole") else {}
+        if job.get("model"):
+            options["model"] = job["model"]
+        if job.get("effort"):
+            options["effort"] = job["effort"]
         try:
             r = (fx.get("codex") or run_codex)(clone, codex_prompt(job, clone, job_dir), os.path.join(job_dir, "answer.md"),
                                                os.path.join(job_dir, "events.jsonl"), os.path.join(job_dir, "spend.json"),

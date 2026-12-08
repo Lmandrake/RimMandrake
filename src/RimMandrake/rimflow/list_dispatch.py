@@ -875,7 +875,8 @@ def climb_state(codex_rec=None, attempts=None, item=None):
     conflict = None
     if climb and not started and climb_to:
         if parsed is None:
-            conflict = "climb named unknown route %r (not in effort.py); refusing to guess" % climb_to
+            conflict = "climb named unknown route %r (not in effort.py; valid models: %s); refusing to guess" % (
+                climb_to, EF.valid_model_names())
         elif climb_key in seen_order:
             conflict = ("climb named %s, which is already in routes_tried (%s); never starting a tried route again"
                         % (climb_key, ", ".join(seen_order)))
@@ -926,20 +927,24 @@ def _member_offer(iid, it, cfg, now, *, system=None, host_no=None, codex_rec=Non
     import codex_lane as CL
     import fresh_reader as FR
     import new_machinery_review as NMR
+    import work_router as WR
     rx = CL.check_rx(cfg or {})
     test_proven, _ = CL.eligible(it, rx, now)
-    model = None
-    if it.get("after_gemini") or NMR.is_review(it):
-        model = "opus"
-    elif it.get("effect"):
-        model, _ = pick_model(cfg, it.get("effect"))
+    model = it.get("model")
+    if not model:
+        if it.get("after_gemini") or NMR.is_review(it):
+            model = "opus"
+        elif it.get("effect"):
+            model, _ = pick_model(cfg, it.get("effect"))
     out = dict(
         item=iid,
         system=system,
         needs=it.get("needs") or "offline",
         provider_order=it.get("provider"),
         model=model,
+        effect=it.get("effect"),
         art=CL.graphics(it),
+        audio=WR._is_audio_job(it),
         picture=CL.picture_product(it),
         has_check=bool(it.get("effect")),
         home=it.get("home"),
@@ -948,6 +953,12 @@ def _member_offer(iid, it, cfg, now, *, system=None, host_no=None, codex_rec=Non
         read_only=bool(FR.is_reader(it) or NMR.is_review(it)),
         host_no=dict(host_no or {}),
     )
+    if it.get("after_gemini"):
+        out["after_gemini"] = True
+    if NMR.is_review(it):
+        out["is_review"] = True
+    if it.get("effort"):
+        out["effort"] = it["effort"]
     if it.get("mod_work"):
         out["mod_work"] = it["mod_work"]
     if it.get("reserved"):
@@ -1027,8 +1038,6 @@ def ready_bundles(cfg, st, facts, now, *, takes=None, codex_held=None):
         if isinstance(mw, dict) and (mw.get("unreadable") or mw.get("mod")):
             continue
         if it.get("off_unreadable") or it.get("off") or tweak_offline_refusal(it):
-            continue
-        if CL.picture_product(it):
             continue
         lh = lane_hold(iid, it, takes)
         if lh:
@@ -1248,17 +1257,40 @@ def _routed_bundle_brief(bundle, items, route):
     return "\n".join(lines) + "\n"
 
 
+def _validate_plan_model(provider, model, effort):
+    """Validate `(provider, model, effort)` on a plan row against `effort.py` (or usable `agy` claude-* models).
+    -> (resolved_model, resolved_effort, error_or_None). Never guesses an unknown model."""
+    import effort as EF
+    import gemini_lane as GL
+
+    prov = str(provider or "").strip().lower()
+    if prov == "gemini" and model and GL.is_claude_model(model) and GL.usable_model(model):
+        emb = next((lv for lv in ("xhigh", "high", "medium", "low") if str(model).endswith("-" + lv)), None)
+        eff = effort or emb or "high"
+        if eff not in EF.LEVELS:
+            return None, None, "unknown effort %r (valid efforts: %s)" % (eff, ", ".join(EF.LEVELS))
+        if emb and effort and emb != effort:
+            return None, None, "conflicting gemini model %r and effort %r" % (model, effort)
+        return model, eff, None
+    return EF.resolve_model(prov, model, effort)
+
+
 def router_check(routes, iid):
     """-> (decision, why) of a ready ticket under the router's plan: None for a Claude route (the lane's present
-    launch goes on), "router_send" for a Gemini or Codex route, "router_waits" for a wait or no row yet."""
+    launch goes on), "router_send" for a Gemini or Codex route, "router_waits" for a wait, no row yet, or unknown model."""
     r = routes.get(iid)
     if r is None:
         return "router_waits", ("the router's plan has no row for it yet (the plan reads the lane's last tick); "
                                 "it waits for the next plan")
-    if r["provider"] == "Claude":
-        return None, "the router's plan: Claude: %s" % r["why"]
     if r["provider"] is None:
         return "router_waits", "the router's plan: no route now: %s" % r["why"]
+    if r.get("model") is not None or r.get("effort") is not None:
+        _m, _e, err = _validate_plan_model(r["provider"], r.get("model"), r.get("effort"))
+        if err:
+            print("list_dispatch: %s: %s" % (iid, err), file=sys.stderr)
+            return "router_waits", "the router's plan named an unknown model or effort: %s" % err
+    if r["provider"] == "Claude":
+        return None, "the router's plan: Claude: %s" % r["why"]
     return "router_send", "the router's plan: %s on %s: %s" % (r["provider"], r.get("machine") or "Archmagi", r["why"])
 
 
@@ -1295,6 +1327,13 @@ def router_sends(cfg, st, rows, routes, now, fx, apply, items=None):
         iid = row["item"]
         route = routes[iid]
         provider = route["provider"].lower()
+        model, effort, merr = _validate_plan_model(provider, route.get("model"), route.get("effort"))
+        if merr:
+            print("list_dispatch: %s: %s" % (iid, merr), file=sys.stderr)
+            row.update(decision="router_waits", why="the router's plan named an unknown model or effort: %s" % merr)
+            continue
+        row["model"] = model
+        row["effort"] = effort
         if not apply:
             row["decision"] = "would_route"
             continue
@@ -1311,8 +1350,6 @@ def router_sends(cfg, st, rows, routes, now, fx, apply, items=None):
                 row["why"], _one(e, 200)))
             continue
         brief = _routed_bundle_brief(b, items, route) if len(members) > 1 else ""
-        model = route.get("model") or (GL.DEFAULT_MODEL if provider == "gemini" else None)
-        effort = route.get("effort")
         rec = CL.queue_routed(cst, iid, provider, model, route.get("machine"), now, brief=brief, paths=paths,
                               effort=effort)
         if len(members) > 1:
@@ -1823,7 +1860,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             continue
         from codex_lane import picture_product
 
-        if picture_product(it):
+        if picture_product(it) and routes_all is None:
             put("provider_waits", "the product requires a picture-producing provider")
             continue
         own = _filer_owns(it)
@@ -2275,9 +2312,16 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                 continue
             else:
                 row["router"] = rwhy
+                row["router_route"] = routes[ask_id]
                 if it.get("provider") not in (None, "claude") and not (rbundle and rbundle.get("provider_order") in (None, "claude")):
                     # defensive: never let a non-Claude ordered ticket start on Claude
                     put("ordered", SC.ordered_park(it).why)
+                    continue
+                if CL.picture_product(it):
+                    import work_router as WR
+                    res = WR.reservation_for({"picture": True, "art": True, "home": it.get("home")})
+                    put("router_waits", "refused: Claude never starts a picture job (%s)" % (
+                        WR.format_reservation(res) if res else "reserved to Codex"))
                     continue
         if facts.get("claude_lean") and not row.get("router") and not (cs["pending"] and cs["pending"]["provider"] == "claude"):
             keep = ("its %s takes %s, a live game" % ("judge" if judge else "live check", game) if game
@@ -2380,6 +2424,19 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             mwhy = "climb named %s (%s)" % (cs["pending"]["key"], _one(cs["pending"].get("why"), 160) or cs["pending"].get("step") or "climb")
             row["effort"] = climb_effort
             row["climb_route"] = cs["pending"]["key"]
+        elif (row.get("router_route") and row["router_route"].get("provider") == "Claude"
+              and row["router_route"].get("model")
+              and not (judge or ctake or dline or solo or close_fix or shape or offer or take or look or repair)):
+            rmodel, reffort, rerr = _validate_plan_model("claude", row["router_route"].get("model"),
+                                                         row["router_route"].get("effort"))
+            if rerr:
+                print("list_dispatch: %s: %s" % (iid, rerr), file=sys.stderr)
+                put("router_waits", "the router's plan named an unknown model or effort: %s" % rerr)
+                continue
+            model = rmodel
+            climb_effort = reffort
+            row["effort"] = reffort
+            mwhy = "the router's plan named %s at %s effort" % (rmodel, reffort)
         elif solo and not ctake and not close_fix:
             model, mwhy = "opus", recovery["next_act"]
             if recovery["route_row"] == "fix-unknown-pilot":
@@ -2432,7 +2489,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                      % iid, reason="launch-failed", unit=att[-1].get("unit"))
                 continue
         cap = cfg.get("%s_cap_usd" % model, _shipped().get("%s_cap_usd" % model))   # a partial cfg keeps the shipped cap
-        if cap is None and cs["pending"]:
+        if cap is None and (cs["pending"] or row.get("router_route")):
             import effort as EF
             mtier = EF.tier(model)
             if mtier:

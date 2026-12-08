@@ -272,6 +272,7 @@ def desktop_job(attempt):
 
 
 def desktop_send(_host, packet):
+    import effort as EF
     import list_dispatch as LD
     from whole_jobs import job_prompt, room_refusal, unit_of
 
@@ -279,10 +280,17 @@ def desktop_send(_host, packet):
     why = room_refusal(LD.load_cfg(), desktop_room(root))
     if why:
         return 75, why, None
-    folder = desktop_job(packet["attempt"])
+    out_packet = dict(packet)
+    if out_packet.get("provider") == "gemini" and not (
+            out_packet.get("model") and is_claude_model(out_packet["model"]) and usable_model(out_packet["model"])):
+        rm, reff, rerr = EF.resolve_model("gemini", out_packet.get("model"), out_packet.get("effort"))
+        if rerr is None:
+            out_packet["model"] = rm
+            out_packet["effort"] = reff
+    folder = desktop_job(out_packet["attempt"])
     (root / folder).mkdir(parents=True, exist_ok=True)
-    files = {"item.txt": packet["item"] + "\n", "prompt.md": job_prompt(packet, desktop=True),
-             "request.json": json.dumps(packet, indent=2) + "\n"}
+    files = {"item.txt": out_packet["item"] + "\n", "prompt.md": job_prompt(out_packet, desktop=True),
+             "request.json": json.dumps(out_packet, indent=2) + "\n"}
     for name, content in files.items():
         path = root / folder / name
         with path.open("x", encoding="utf-8") as out:
@@ -387,16 +395,26 @@ def _maybe_mark_route_down(machine, pool, why, *, canary=None, quota_refusal=Fal
     return True, cause
 
 
-def run(clone, prompt, model, job, effect, *, runner=subprocess.run, check=None, canary=None,
+def run(clone, prompt, model, job, effect, *, effort=None, runner=subprocess.run, check=None, canary=None,
         machine=None, control_db=None, now=None, alarm_fn=None):
     """Run one named agy model (gemini-* or claude-*) and keep the provider answer separate from the checked outcome."""
     import codex_lane
+    import effort as EF
 
+    resolved_effort = effort
+    if isinstance(model, str) and model.strip() and not (is_claude_model(model) and usable_model(model)):
+        rm, reff, rerr = EF.resolve_model("gemini", model, effort)
+        if rerr is None:
+            model, resolved_effort = rm, reff
+        elif effort is not None and not usable_model(model):
+            return dict(account=pool_of(model), provider="gemini", model=model, state="refused", why=rerr)
     pool = pool_of(model)
-    record = dict(account=pool, provider="gemini", model=model)
+    record = dict(account=pool, provider="gemini", model=model,
+                  **({"effort": resolved_effort} if resolved_effort else {}))
     if not usable_model(model):
         return dict(record, state="refused",
-                    why="name a gemini- or claude- model listed by 'agy models', for example " + DEFAULT_MODEL)
+                    why="name a gemini- or claude- model listed by 'agy models' (effort.py valid gemini names: %s)"
+                    % EF.valid_model_names("gemini"))
     hook_token = None
     run_canary = canary is not None or runner is subprocess.run
     try:

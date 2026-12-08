@@ -42,6 +42,7 @@ STEPS = {
     "local-generation-park": 2,
     "router-binds": 2,
     "router-route-marks": 2,
+    "router-reservations": 2,
 }
 SCOPE = "settings"
 # budget: danger=a locked store holds a launch decision or a settings read; its reach leaves no record; no record of its run
@@ -273,6 +274,31 @@ _NARROWED_ROW = ValueType(
 _MOD_PIPE = "src/RimMandrake/rimflow/maturation_dispatch.json"
 _MOD_STEP = "mod-pipeline-steering"
 _BUILD_PROVIDERS = ("claude", "gemini", "codex")
+_RESERVATION_ROW = ValueType(
+    "map",
+    keys=("job", "provider", "evidence", "date"),
+    fields=(
+        ("job", ValueType("str", bounds=(1, 64))),
+        ("provider", ValueType("enum", choices=_BUILD_PROVIDERS)),
+        ("evidence", ValueType("str", bounds=(1, 1000))),
+        ("date", ValueType("str", bounds=(1, 32))),
+    ),
+    required=("job", "provider", "evidence", "date"),
+)
+DEFAULT_ROUTER_RESERVATIONS = (
+    {
+        "job": "graphics",
+        "provider": "codex",
+        "evidence": "Owner ruling 2026-12-07: only Codex makes graphics (design/specs/2026-12-07-one-decider/design.md §2).",
+        "date": "2026-12-07",
+    },
+    {
+        "job": "audio",
+        "provider": "gemini",
+        "evidence": "Owner ruling 2026-12-07: a job that listens to audio goes to Gemini (design/specs/2026-12-07-one-decider/design.md §2).",
+        "date": "2026-12-07",
+    },
+)
 def _reset_day_line_ok(vals):
     floor = max(1.0, float(vals["account_plan.numbers.floor_pct"]))
     for kind, target in vals["account_plan.numbers.reset_day.line"].items():
@@ -539,6 +565,13 @@ DECLARATIONS = registry((
                 "Measured 2026-12-07: 110 Gemini jobs were voided one by one over several days because agy was not found "
                 "(design/specs/2026-12-07-one-decider/tickets.md, RIMMANDRAKE_MARK_ROUTE_DOWN_ONCE_WITH_ONE_ALARM).",
                 "router-route-marks", _LANE, ("router_route_marks",)),
+    # Its own step, for the same reason as router-binds. Holds evidenced provider reservations (graphics->codex, audio->gemini).
+    Declaration("router.reservations", ValueType("list", bounds=(0, 50), item=_RESERVATION_ROW), 2,
+                "A job reserved to one provider (graphics on Codex, audio listening on Gemini) gets routed to a provider "
+                "that cannot do it, or is refused without citing its recorded evidence.",
+                "Owner ruling 2026-12-07 (design/specs/2026-12-07-one-decider/design.md §2 and §6.6): only Codex makes "
+                "graphics; a job that listens to audio goes to Gemini. Each reservation names its job, provider, evidence and date.",
+                "router-reservations", _LANE, ("router_reservations",)),
     Declaration("mod_pipeline.cap_tokens", ValueType("int", bounds=(1_000_000, 250_000_000)), 2,
                 "Runaway unattended builder burn spends an entire account in one run.",
                 "Owner 2026-11-12: do not let any burn reach 90M; 37.5M weighted_v2 tokens bounds Opus builds.",
@@ -1673,6 +1706,8 @@ _OPTIONAL_SOURCE_DEFAULTS = {
     # Route-down marks and one-alarm protection (RIMMANDRAKE_MARK_ROUTE_DOWN_ONCE_WITH_ONE_ALARM): ships on;
     # `./pipe set router.route_marks false --why "..."` gives every lane its previous behaviour back.
     (_LANE, ("router_route_marks",)): True,
+    # Evidenced provider reservations (RIMMANDRAKE_ROUTER_NAMES_MODEL_AND_EFFORT_STEP_TWO): graphics->codex, audio->gemini.
+    (_LANE, ("router_reservations",)): [dict(r) for r in DEFAULT_ROUTER_RESERVATIONS],
     # Stage 3 build provider (RIMMANDRAKE_BUILD_TICK_SENDS_MOD_BUILDS_TO_GEMINI_BY_ONE_SETTING): ships unset (null =
     # today's Claude launch); the Conductor sets it with `./pipe set mod_pipeline.build_provider gemini --why "..."`.
     (_MOD_PIPE, ("build_provider",)): None,

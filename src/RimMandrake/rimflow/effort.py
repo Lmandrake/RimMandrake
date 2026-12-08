@@ -21,6 +21,7 @@ Every launch passes `effort_args(model)` (or `--effort` with `level(model)`); la
 reads every launch in the tree and is red on one that does not.
 """
 import argparse
+import re
 import sys
 
 LEVELS = ("low", "medium", "high", "xhigh", "max")     # the CLI's own order (claude --help, 2.1.326)
@@ -266,6 +267,149 @@ def effort_next(provider, model, lvl=None):
         return None
     walk = route_efforts(provider, rung_of(provider, model))
     return walk[walk.index(got[2]) + 1] if got[2] in walk and walk.index(got[2]) + 1 < len(walk) else None
+
+
+_CLAUDE_VERSIONED_RX = re.compile(
+    r"^claude-(sonnet|opus|fable)-[0-9]+(?:-[0-9]+)*(?:-(low|medium|high|xhigh|max))?$"
+)
+
+
+def known_models(provider=None):
+    """-> ordered list of valid launch model names from RUNGS for `provider` (or all providers when None)."""
+    provs = (str(provider).strip().lower(),) if provider else PROVIDERS
+    out = []
+    for p in provs:
+        if p not in PROVIDERS:
+            continue
+        for r, row in sorted(RUNGS.items()):
+            entry = row.get(p)
+            if not entry:
+                continue
+            if p == "gemini":
+                for lv in route_efforts("gemini", r):
+                    m = launch_model("gemini", r, lv)
+                    if m and m not in out:
+                        out.append(m)
+            else:
+                m = entry.get("model")
+                if m and m not in out:
+                    out.append(m)
+    return out
+
+
+def valid_model_names(provider=None):
+    """-> comma-separated string of valid model names from RUNGS for `provider` (or all providers)."""
+    return ", ".join(known_models(provider))
+
+
+def _claude_known_entry(model):
+    """-> (rung, entry, embedded_effort) if `model` is a known Claude model in RUNGS, else None."""
+    low = str(model or "").strip().lower()
+    if not low:
+        return None
+    for r, row in sorted(RUNGS.items()):
+        entry = row.get("claude")
+        if entry and low in (entry["family"], str(entry["model"]).lower()):
+            return r, entry, None
+    m = _CLAUDE_VERSIONED_RX.fullmatch(low)
+    if m:
+        fam, emb = m.group(1), m.group(2)
+        for r, row in sorted(RUNGS.items()):
+            entry = row.get("claude")
+            if entry and entry["family"] == fam:
+                return r, entry, emb
+    return None
+
+
+def is_known_model(model, provider=None):
+    """-> True when `model` is known in RUNGS for `provider` (or any provider when None)."""
+    if model is None or not str(model).strip():
+        return False
+    provs = (str(provider).strip().lower(),) if provider else PROVIDERS
+    for p in provs:
+        m, _e, err = resolve_model(p, model, None)
+        if err is None and m:
+            return True
+    return False
+
+
+def resolve_model(provider, model=None, lvl=None):
+    """Validate and resolve `(provider, model, lvl)` strictly against RUNGS/EFFORT/FLOORS.
+
+    -> (launch_model, effort, None) on success, or (None, None, error_text_with_valid_names) on failure.
+    Never guesses an unknown model or unsupported effort.
+    """
+    prov = str(provider or "").strip().lower()
+    if prov not in PROVIDERS:
+        return None, None, "unknown provider %r (valid providers: %s)" % (provider, ", ".join(PROVIDERS))
+    m_str = "" if model is None else str(model).strip()
+    l_str = None if lvl is None or not str(lvl).strip() else str(lvl).strip().lower()
+    if l_str is not None and l_str not in LEVELS:
+        return None, None, "unknown effort %r (valid efforts: %s; valid %s models: %s)" % (
+            lvl, ", ".join(LEVELS), prov, valid_model_names(prov))
+
+    if prov == "claude":
+        if not m_str or m_str in _NO_MODEL:
+            r, entry, emb = 1, RUNGS[1]["claude"], None
+        else:
+            hit = _claude_known_entry(m_str)
+            if hit is None:
+                return None, None, "unknown claude model %r (not in effort.py); valid names: %s" % (
+                    model, valid_model_names("claude"))
+            r, entry, emb = hit
+        lm = entry["model"]
+        eff = l_str or emb or level(lm)
+        try:
+            eff = checked(eff, lm)
+        except UnderFloor as exc:
+            return None, None, "%s; valid names: %s" % (exc, valid_model_names("claude"))
+        return lm, eff, None
+
+    if prov == "codex":
+        if not m_str or m_str in _NO_MODEL:
+            r, entry = 1, RUNGS[1]["codex"]
+        else:
+            found = None
+            for rk, row in sorted(RUNGS.items()):
+                e = row.get("codex")
+                if e and m_str in (e["family"], e["model"]):
+                    found = (rk, e)
+                    break
+            if found is None:
+                return None, None, "unknown codex model %r (not in effort.py); valid names: %s" % (
+                    model, valid_model_names("codex"))
+            r, entry = found
+        eff = l_str or entry["start"]
+        allowed = route_efforts("codex", r)
+        if eff not in allowed:
+            return None, None, "unsupported effort %r for codex model %s (valid efforts: %s); valid names: %s" % (
+                eff, entry["model"], ", ".join(allowed), valid_model_names("codex"))
+        return entry["model"], eff, None
+
+    # gemini
+    if not m_str or m_str in _NO_MODEL:
+        r, entry, named = 1, RUNGS[1]["gemini"], None
+    else:
+        fam, named = _family("gemini", m_str)
+        found = None
+        for rk, row in sorted(RUNGS.items()):
+            e = row.get("gemini")
+            if e and e["family"] == fam:
+                found = (rk, e)
+                break
+        if found is None:
+            return None, None, "unknown gemini model %r (not in effort.py); valid names: %s" % (
+                model, valid_model_names("gemini"))
+        r, entry = found
+    if named and l_str and named != l_str:
+        return None, None, "conflicting gemini model %r and effort %r; valid names: %s" % (
+            model, l_str, valid_model_names("gemini"))
+    eff = l_str or named or entry["start"]
+    allowed = route_efforts("gemini", r)
+    if eff not in allowed:
+        return None, None, "unsupported effort %r for gemini model %s (valid efforts: %s); valid names: %s" % (
+            eff, entry["family"], ", ".join(allowed), valid_model_names("gemini"))
+    return launch_model("gemini", r, eff), eff, None
 
 
 def main(argv=None):

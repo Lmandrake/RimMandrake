@@ -584,9 +584,10 @@ def offer_rows(items, status, state, cfg, now, errors):
         sys_name = WB.system_of(it, lambda _x, m=mwd: m, items)
         offer = dict(item=iid, codex_only=order, provider_order=getattr(it, "provider", None),
                      model=view.get("model"), blind_judge=blind_judge, art=CL.graphics(facts),
+                     audio=_is_audio_job(facts), effect=it.effect,
                      has_check=bool(it.effect), home=(it.home or {}).get("home"),
                      picture=CL.picture_product(dict(title=it.title)), test_proven=test_proven,
-                     codex_kind=kind, needs=it.needs,
+                     codex_kind=kind, needs=it.needs, is_review=bool(NMR.is_review(it)),
                      read_only=read_only or FR.is_reader(it) or NMR.is_review(it), host_no=view.get("host_no") or {})
         if sys_name:
             offer["system"] = sys_name
@@ -609,6 +610,10 @@ def offer_rows(items, status, state, cfg, now, errors):
 
 
 BLIND_JUDGE_ROLES = frozenset(("judge", "blind_judge", "art_judge", "coverage_judge", "examiner", "challenger"))
+AUDIO_RX = re.compile(
+    r"\b(?:listen(?:s|ing)?\s+to\s+audio|audio\s+(?:listen|judge|review|eval|check)|sound\s+eval)\b",
+    re.I,
+)
 
 
 def _is_blind_judge(offer):
@@ -623,8 +628,94 @@ def _is_art_job(offer):
                 or str(offer.get("home") or "").startswith("game:art"))
 
 
+def _is_audio_job(offer):
+    return bool(offer.get("audio") or offer.get("listens_to_audio")
+                or str(offer.get("home") or "").startswith("game:audio")
+                or str(offer.get("job_kind") or offer.get("kind") or "").strip().lower() == "audio"
+                or AUDIO_RX.search(str(offer.get("title") or ""))
+                or AUDIO_RX.search(str(offer.get("effect") or "")))
+
+
 def _is_reserved(offer):
     return bool(offer.get("reserved") or offer.get("reservation"))
+
+
+def default_reservations():
+    """Shipped provider reservations (graphics->codex, audio->gemini) from control_settings."""
+    import control_settings as CS
+    return [dict(r) for r in CS.DEFAULT_ROUTER_RESERVATIONS]
+
+
+def active_reservations(snapshot=None, *, p=None):
+    """Read provider reservations with evidence from the snapshot or control store (`router.reservations`)."""
+    if snapshot is not None and "reservations" in snapshot:
+        return [dict(r) for r in (snapshot.get("reservations") or ()) if isinstance(r, dict)]
+    import control_settings as CS
+    try:
+        rows = CS.setting("router.reservations", p=p)
+    except (CS.SettingMissing, CS.SettingUnreadable, OSError):
+        return default_reservations()
+    if not isinstance(rows, list):
+        return default_reservations()
+    return [dict(r) for r in rows if isinstance(r, dict)]
+
+
+def format_reservation(res):
+    """Format a reservation record with its provider, evidence and date for waits and refusals."""
+    job = res.get("job") or "reserved"
+    prov = res.get("provider") or "unknown"
+    ev = res.get("evidence") or "no evidence recorded"
+    dt = str(res.get("date") or "").strip()
+    suffix = f"; {dt}" if dt else ""
+    return f"reservation {job} -> {prov} ({ev}{suffix})"
+
+
+def reservation_for(offer, reservations=None):
+    """-> {job, provider, evidence, date} when `offer` matches an active reservation, else None."""
+    rows = default_reservations() if reservations is None else reservations
+    by_job = {str(r.get("job") or "").strip().lower(): r
+              for r in (rows or ()) if isinstance(r, dict) and r.get("provider")}
+    explicit = offer.get("reservation")
+    if isinstance(explicit, dict) and explicit.get("provider"):
+        return {
+            "job": str(explicit.get("job") or "reserved").strip(),
+            "provider": str(explicit["provider"]).strip().lower(),
+            "evidence": str(explicit.get("evidence") or "ticket reservation record").strip(),
+            "date": str(explicit.get("date") or "").strip(),
+        }
+    if _is_art_job(offer) and "graphics" in by_job:
+        return dict(by_job["graphics"])
+    if _is_audio_job(offer) and "audio" in by_job:
+        return dict(by_job["audio"])
+    for key in ("reserved_job", "job_class", "role"):
+        val = str(offer.get(key) or "").strip().lower()
+        if val and val in by_job:
+            return dict(by_job[val])
+    raw = offer.get("reserved")
+    if isinstance(raw, str) and raw.strip():
+        low = raw.strip().lower()
+        if low in by_job:
+            return dict(by_job[low])
+        if low in ("claude", "codex", "gemini"):
+            return {
+                "job": str(offer.get("reserved_job") or "reserved").strip(),
+                "provider": low,
+                "evidence": str(offer.get("reservation_evidence") or f"ticket reserved to {low}").strip(),
+                "date": str(offer.get("reservation_date") or "").strip(),
+            }
+    return None
+
+
+def first_choice_model(offer, cfg=None):
+    """First-choice Claude model for `offer`: matches list_dispatch.pick_model without changing today's decision."""
+    if offer.get("after_gemini") or offer.get("is_review") or _is_blind_judge(offer):
+        return "opus"
+    if offer.get("effect") is not None:
+        model_name, _ = LD.pick_model(cfg or {}, offer.get("effect"))
+        return model_name
+    if offer.get("test_proven"):
+        return "sonnet"
+    return "opus"
 
 
 def _sonnet_class_or_unset(model_name):
@@ -671,8 +762,8 @@ def strictest_needs(values):
     return best
 
 
-def _effective_order(offer):
-    """-> normalized provider order ('claude'|'codex'|'gemini'), '__unreadable__' for unreadable codex_only, or None."""
+def _effective_order(offer, reservations=None):
+    """-> normalized provider order/reservation ('claude'|'codex'|'gemini'), '__unreadable__' for unreadable codex_only, or None."""
     ordered = offer.get("provider_order")
     if ordered:
         return str(ordered).strip().lower()
@@ -680,6 +771,9 @@ def _effective_order(offer):
         return "__unreadable__"
     if offer.get("codex_only"):
         return "codex"
+    res = reservation_for(offer, reservations)
+    if res:
+        return res["provider"]
     return None
 
 
@@ -729,6 +823,7 @@ def merge_bundle_offer(system, members, *, lead=None):
         model=_strictest_model(m.get("model") for m in members),
         blind_judge=any(_is_blind_judge(m) for m in members),
         art=any(bool(m.get("art") or m.get("graphics")) for m in members),
+        audio=any(_is_audio_job(m) for m in members),
         picture=any(bool(m.get("picture")) for m in members),
         has_check=all(m.get("has_check", True) for m in members),
         home=game_home or (homes[0] if homes else None),
@@ -737,6 +832,14 @@ def merge_bundle_offer(system, members, *, lead=None):
         read_only=all(bool(m.get("read_only")) for m in members),
         host_no=host_no,
     )
+    if len(members) == 1 and "effect" in members[0]:
+        out["effect"] = members[0]["effect"]
+    if any(m.get("after_gemini") for m in members):
+        out["after_gemini"] = True
+    if any(m.get("is_review") for m in members):
+        out["is_review"] = True
+    if len(members) == 1 and members[0].get("effort"):
+        out["effort"] = members[0]["effort"]
     if mod_work:
         out["mod_work"] = mod_work
     if reserved:
@@ -753,10 +856,10 @@ def merge_bundle_offer(system, members, *, lead=None):
     return out
 
 
-def group_offers(offers):
+def group_offers(offers, reservations=None):
     """Group ready offers into work bundles by system before routing.
     - Held members (lane_hold) are left out and stay alone with their reason.
-    - Two members with different provider orders never share a bundle (the one case that splits).
+    - Two members with different provider orders or reservations never share a bundle.
     - A single provider order among unordered members stays one bundle and takes that order.
     - Each bundle carries the strictest need of its members (merge_bundle_offer)."""
     entries = []
@@ -778,14 +881,14 @@ def group_offers(offers):
             out.append(val)
             continue
         group = by_system[val]
-        orders = {_effective_order(m) for m in group if _effective_order(m) is not None}
+        orders = {_effective_order(m, reservations) for m in group if _effective_order(m, reservations) is not None}
         if len(orders) <= 1 and "__unreadable__" not in orders:
             out.append(merge_bundle_offer(val, group))
             continue
         buckets = {}
         order_keys = []
         for m in group:
-            key = _effective_order(m)
+            key = _effective_order(m, reservations)
             if key not in buckets:
                 buckets[key] = []
                 order_keys.append(key)
@@ -822,9 +925,38 @@ def _claude_wait_reason(name, host, quota, offer, cmark):
     return None
 
 
-def _route_offer(offer, snapshot, marks=None):
+def _resolve_offer_route_model(prov, offer, *, agy_claude=False):
+    """Resolve `(model, effort)` for provider `prov` from `effort.py` without guessing unknown models."""
+    import effort as EF
+
+    offer_model = offer.get("model")
+    offer_effort = offer.get("effort")
+    if prov == "gemini" and agy_claude and offer_model:
+        emb = next((lv for lv in ("xhigh", "high", "medium", "low") if str(offer_model).endswith("-" + lv)), None)
+        eff = offer_effort or emb or "high"
+        if eff not in EF.LEVELS:
+            return None, None, f"unknown effort {eff!r} (valid efforts: {', '.join(EF.LEVELS)})"
+        if emb and offer_effort and emb != offer_effort:
+            return None, None, f"conflicting model {offer_model!r} and effort {offer_effort!r}"
+        return offer_model, eff, None
+    if offer_model:
+        lm, eff, err = EF.resolve_model(prov, offer_model, offer_effort)
+        if err is None:
+            return lm, eff, None
+        if EF.is_known_model(offer_model, prov):
+            return None, None, err
+        if EF.is_known_model(offer_model):
+            return EF.resolve_model(prov, None, offer_effort)
+        return None, None, f"unknown model {offer_model!r} (not in effort.py); valid names: {EF.valid_model_names(prov)}"
+    if prov == "claude":
+        return EF.resolve_model("claude", first_choice_model(offer), offer_effort)
+    return EF.resolve_model(prov, None, offer_effort)
+
+
+def _route_offer(offer, snapshot, marks=None, reservations=None):
     """Route one offer (single ticket or merged bundle) against one observed snapshot."""
     import effort as EF
+    from gemini_lane import POOL, WORK_DESKTOP, is_claude_model, pool_of, usable_model
 
     machines, accounts = snapshot["machines"], snapshot["accounts"]
     codex = accounts.get("codex") or {}
@@ -832,13 +964,23 @@ def _route_offer(offer, snapshot, marks=None):
     arch = machines.get(ARCH) or {}
     if marks is None:
         marks = _active_route_marks(snapshot)
-    route = dict(item=offer["item"], machine=None, provider=None, account=None)
+    if reservations is None:
+        reservations = active_reservations(snapshot)
+    route = dict(item=offer["item"], machine=None, provider=None, account=None, model=None, effort=None)
     if offer.get("system"):
         route["system"] = offer["system"]
     if offer.get("members"):
         route["members"] = list(offer["members"])
     why = "wait for a Claude host with room on its plan account"
     cs = LD.climb_state(item=offer)
+    ordered = offer.get("provider_order")
+    if ordered:
+        ordered = str(ordered).strip().lower()
+    offer_model = offer.get("model")
+    offer_effort = offer.get("effort")
+    agy_claude = ordered == "gemini" and is_claude_model(offer_model) and usable_model(offer_model)
+    res = reservation_for(offer, reservations)
+
     if offer.get("lane_hold"):
         why = offer["lane_hold"]
     elif cs["conflict"]:
@@ -882,8 +1024,6 @@ def _route_offer(offer, snapshot, marks=None):
             else:
                 why = f"climb route {p['key']} is closed: wait for {block} (account codex)"
         else:
-            from gemini_lane import POOL, WORK_DESKTOP, pool_of
-
             agy_pool = pool_of(p["model"]) or POOL
             agy_pool_row = accounts.get(agy_pool) or {}
             pool_closed = None
@@ -917,8 +1057,16 @@ def _route_offer(offer, snapshot, marks=None):
                 gemini_waits.append(f"{name}: {reason or 'Gemini sign-in evidence is missing'}")
             if route["provider"] is None:
                 why = f"climb route {p['key']} is closed: " + ("; ".join(gemini_waits) or f"account {agy_pool} closed")
+    elif offer_model and not agy_claude and not EF.is_known_model(offer_model):
+        target_prov = ordered if ordered in EF.PROVIDERS else (res["provider"] if res and res["provider"] in EF.PROVIDERS else None)
+        why = f"unknown model {offer_model!r} (not in effort.py); valid names: {EF.valid_model_names(target_prov)}"
+        print(f"work_router: {offer['item']}: {why}", file=sys.stderr)
     elif offer.get("codex_only") is None and "codex_only" in offer:
         why = f"{CNL}: the ticket's order is unreadable"
+    elif res and ((ordered and ordered != res["provider"])
+                  or (ordered is None and offer.get("codex_only") and res["provider"] != "codex")):
+        want = ordered or "codex"
+        why = f"refused: ordered to {want}, but {format_reservation(res)}"
     else:
         tried = cs["tried"]
         tried_skips = []
@@ -930,6 +1078,7 @@ def _route_offer(offer, snapshot, marks=None):
             return bool(k and k in tried)
 
         offline = (offer.get("needs") or "offline") == "offline"
+        needs = offer.get("needs") or "offline"
         slots = None if codex_slots is None else codex_slots.get(offer.get("codex_kind", "build"))
         codex_host, worker = ARCH, arch
         remote = machines.get(STEVE) or {}
@@ -941,23 +1090,35 @@ def _route_offer(offer, snapshot, marks=None):
             codex_host, worker = STEVE, remote
         codex_mark = _route_mark_for(marks, codex_host, "Codex", "codex")
         block = codex_mark["cause"] if codex_mark else codex_block(codex, worker, slots, offline)
-        ordered = offer.get("provider_order")
-        codex_only = ordered == "codex" or (ordered is None and offer.get("codex_only"))
-        codex_tried = _is_tried("codex", None, None)
-        if codex_tried and (codex_only or (ordered is None and offer.get("test_proven"))):
-            tried_skips.append(EF.route_key("codex", None, None))
-        if (codex_only or (ordered is None and offer.get("test_proven"))) and block is None and not codex_tried:
-            route.update(machine=codex_host, provider="Codex", account="codex")
-            why = "ordered to Codex" if codex_only else "its check fails and runs a test; Codex has room"
-        elif codex_only:
-            why = (f"route {EF.route_key('codex', None, None)} is already in routes_tried ({', '.join(cs['tried_list'])})"
-                   if codex_tried else f"ordered to Codex; wait for {block}")
-        else:
-            from gemini_lane import POOL, WORK_DESKTOP, is_claude_model, pool_of, usable_model
 
-            needs = offer.get("needs") or "offline"
-            offer_model = offer.get("model")
-            agy_claude = ordered == "gemini" and is_claude_model(offer_model) and usable_model(offer_model)
+        res_prov = res["provider"] if res else None
+        res_text = format_reservation(res) if res else None
+        eff_ordered = res_prov or ordered
+        codex_only = eff_ordered == "codex" or (eff_ordered is None and offer.get("codex_only"))
+        cx_model, cx_effort, cx_err = _resolve_offer_route_model("codex", offer)
+        codex_tried = _is_tried("codex", cx_model, cx_effort) if cx_err is None else False
+        if codex_tried and (codex_only or (eff_ordered is None and offer.get("test_proven"))):
+            tried_skips.append(EF.route_key("codex", cx_model, cx_effort))
+        if (codex_only or (eff_ordered is None and offer.get("test_proven"))) and block is None and not codex_tried:
+            if cx_err:
+                why = cx_err
+                print(f"work_router: {offer['item']}: {why}", file=sys.stderr)
+            else:
+                route.update(machine=codex_host, provider="Codex", account="codex", model=cx_model, effort=cx_effort)
+                if res_prov == "codex":
+                    why = f"reserved to Codex ({res_text}); Codex has room on {codex_host}"
+                elif codex_only:
+                    why = "ordered to Codex"
+                else:
+                    why = "its check fails and runs a test; Codex has room"
+        elif codex_only:
+            if res_prov == "codex":
+                why = (f"reserved to Codex ({res_text}); route {EF.route_key('codex', cx_model, cx_effort)} is already in routes_tried ({', '.join(cs['tried_list'])})"
+                       if codex_tried else f"reserved to Codex ({res_text}); wait for {block}")
+            else:
+                why = (f"route {EF.route_key('codex', cx_model, cx_effort)} is already in routes_tried ({', '.join(cs['tried_list'])})"
+                       if codex_tried else f"ordered to Codex; wait for {block}")
+        else:
             agy_pool = pool_of(offer_model) if agy_claude else POOL
             agy_pool_row = accounts.get(agy_pool) or {}
             pool_closed = None
@@ -966,19 +1127,23 @@ def _route_offer(offer, snapshot, marks=None):
                 pool_closed = f"{agy_pool} has 0% weekly allowance left"
             elif (closed := (agy_pool_row.get("session") or {}).get("closed_until")) is not None:
                 pool_closed = AP.short_window_reason(agy_pool, closed)
-            unordered_agy = (ordered is None and offline
+            unordered_agy = (eff_ordered is None and offline
                              and _sonnet_class_or_unset(offer_model)
                              and not _is_blind_judge(offer)
                              and not _is_art_job(offer)
                              and not _is_reserved(offer))
-            agy_eligible = (ordered == "gemini" and (offline or (needs == "bridge" and agy_claude))) or unordered_agy
-            gemini_model_for_key = offer_model if (offer_model and str(offer_model).startswith("gemini-")) else None
-            gemini_tried = _is_tried("gemini", gemini_model_for_key, None) if agy_eligible else False
+            agy_eligible = (eff_ordered == "gemini" and (offline or (needs == "bridge" and agy_claude))) or unordered_agy
+            gm_model, gm_effort, gm_err = _resolve_offer_route_model("gemini", offer, agy_claude=agy_claude)
+            gemini_tried = (_is_tried("gemini", gm_model, gm_effort)
+                            if (agy_eligible and gm_err is None and not agy_claude) else False)
             if gemini_tried:
-                tried_skips.append(EF.route_key("gemini", gemini_model_for_key, None))
+                tried_skips.append(EF.route_key("gemini", gm_model, gm_effort))
             gemini_waits = []
+            if agy_eligible and gm_err:
+                gemini_waits.append(gm_err)
+                print(f"work_router: {offer['item']}: {gm_err}", file=sys.stderr)
             for name, host in machines.items():
-                if not agy_eligible or gemini_tried:
+                if not agy_eligible or gemini_tried or gm_err:
                     break
                 if needs == "bridge" and name != ARCH:
                     gemini_waits.append(f"{name}: bridge work on an agy claude- model runs on Archmagi only")
@@ -996,8 +1161,11 @@ def _route_offer(offer, snapshot, marks=None):
                     reason = host.get("load_why") or "whole-job machine room is unreadable"
                 if not reason and host.get("gemini_account"):
                     route.update(machine=name, provider="Gemini",
-                                 account=agy_pool if agy_claude else host["gemini_account"])
-                    if ordered == "gemini":
+                                 account=agy_pool if agy_claude else host["gemini_account"],
+                                 model=gm_model, effort=gm_effort)
+                    if res_prov == "gemini":
+                        why = f"reserved to Gemini ({res_text}); {name} has Gemini room"
+                    elif ordered == "gemini":
                         why = "ordered to Gemini and this machine has room"
                     elif offer.get("read_only"):
                         why = "read-only work and this machine has Gemini sign-in evidence"
@@ -1009,20 +1177,29 @@ def _route_offer(offer, snapshot, marks=None):
                 gemini_waits.append(f"{name}: {reason or 'Gemini sign-in evidence is missing'}")
             if route["provider"] is None:
                 destinations = (STEVE, ARCH) if offline else (ARCH,)
-                claude_model = offer_model if (offer_model and EF.tier(offer_model)) else (
-                    "sonnet" if offer.get("test_proven") else "opus")
-                claude_tried = _is_tried("claude", claude_model, offer.get("effort"))
-                if ordered == "gemini":
+                cl_model, cl_effort, cl_err = _resolve_offer_route_model("claude", offer)
+                claude_tried = _is_tried("claude", cl_model, cl_effort) if cl_err is None else False
+                if eff_ordered == "gemini":
                     destinations = ()
-                    why = (f"route {EF.route_key('gemini', gemini_model_for_key, None)} is already in routes_tried ({', '.join(cs['tried_list'])})"
-                           if gemini_tried else ("; ".join(gemini_waits) if (offline or (needs == "bridge" and agy_claude))
-                                                 else "the Gemini whole-job route needs offline work"))
+                    if gm_err:
+                        why = gm_err
+                    elif gemini_tried:
+                        detail = f"route {EF.route_key('gemini', gm_model, gm_effort)} is already in routes_tried ({', '.join(cs['tried_list'])})"
+                        why = f"reserved to Gemini ({res_text}); {detail}" if res_prov == "gemini" else detail
+                    else:
+                        detail = ("; ".join(gemini_waits) if (offline or (needs == "bridge" and agy_claude))
+                                  else "the Gemini whole-job route needs offline work")
+                        why = f"reserved to Gemini ({res_text}); {detail}" if res_prov == "gemini" else detail
+                elif cl_err:
+                    destinations = ()
+                    why = cl_err
+                    print(f"work_router: {offer['item']}: {why}", file=sys.stderr)
                 elif offer.get("picture"):
                     destinations = ()
                     why = "wait for a picture-capable provider decision"
                 elif claude_tried:
                     destinations = ()
-                    ck = EF.route_key("claude", claude_model, offer.get("effort"))
+                    ck = EF.route_key("claude", cl_model, cl_effort)
                     tried_skips.append(ck)
                     why = f"route {ck} is already in routes_tried ({', '.join(cs['tried_list'])}); never starting a tried route again"
                 claude_mark_waits = []
@@ -1038,17 +1215,22 @@ def _route_offer(offer, snapshot, marks=None):
                             and (host.get("free_slots") or 0) > 0 and not offer.get("host_no", {}).get(name)
                             and not (quota.get("session") or {}).get("closed_until")
                             and number(quota.get("left")) and number(quota.get("line")) and quota["left"] > quota["line"]):
-                        route.update(machine=name, provider="Claude", account=account)
-                        why = "the host has a free Claude slot and its live plan account has room"
+                        route.update(machine=name, provider="Claude", account=account, model=cl_model, effort=cl_effort)
+                        if res_prov == "claude":
+                            why = f"reserved to Claude ({res_text}); {name} has Claude room"
+                        else:
+                            why = "the host has a free Claude slot and its live plan account has room"
                         break
-                if route["provider"] is None and claude_mark_waits and ordered != "gemini":
+                if route["provider"] is None and claude_mark_waits and eff_ordered != "gemini":
                     why = "; ".join(claude_mark_waits)
-                elif route["provider"] is None and tried_skips and not claude_tried and ordered != "gemini":
+                elif route["provider"] is None and res_prov == "claude":
+                    why = f"reserved to Claude ({res_text}); {why}"
+                elif route["provider"] is None and tried_skips and not claude_tried and eff_ordered != "gemini":
                     why = f"tried routes ({', '.join(dict.fromkeys(tried_skips))}) skipped; {why}"
     return dict(route, why=why)
 
 
-def _bundle_specs_to_offers(bundles, snapshot_offers):
+def _bundle_specs_to_offers(bundles, snapshot_offers, reservations=None):
     """Expand lane-grouped bundle specs into router offers (one per bundle; held members wait alone)."""
     by_id = {o["item"]: o for o in snapshot_offers or ()}
     out = []
@@ -1085,13 +1267,13 @@ def _bundle_specs_to_offers(bundles, snapshot_offers):
         if not unheld:
             continue
         lead_id = b.get("item") if b.get("item") in {m["item"] for m in unheld} else unheld[0]["item"]
-        orders = {_effective_order(m) for m in unheld if _effective_order(m) is not None}
+        orders = {_effective_order(m, reservations) for m in unheld if _effective_order(m, reservations) is not None}
         if len(orders) <= 1 and "__unreadable__" not in orders:
             out.append(merge_bundle_offer(sys_name, unheld, lead=lead_id))
         else:
             buckets, keys = {}, []
             for m in unheld:
-                k = _effective_order(m)
+                k = _effective_order(m, reservations)
                 if k not in buckets:
                     buckets[k] = []
                     keys.append(k)
@@ -1106,10 +1288,12 @@ def plan(snapshot, *, group_bundles=False):
     observed snapshot."""
     # Offers are independent what-ifs. Shadow has no reservations to carry from one row to the next.
     marks = _active_route_marks(snapshot)
+    reservations = active_reservations(snapshot)
+    snap_eval = snapshot if "reservations" in snapshot else dict(snapshot, reservations=reservations)
     if snapshot.get("bundles") is not None:
-        offers = _bundle_specs_to_offers(snapshot["bundles"], snapshot.get("offers"))
+        offers = _bundle_specs_to_offers(snapshot["bundles"], snapshot.get("offers"), reservations=reservations)
     elif group_bundles or snapshot.get("group_bundles"):
-        offers = group_offers(snapshot.get("offers") or ())
+        offers = group_offers(snapshot.get("offers") or (), reservations=reservations)
     else:
         offers = []
         for offer in snapshot.get("offers") or ():
@@ -1117,7 +1301,7 @@ def plan(snapshot, *, group_bundles=False):
                 offers.append(merge_bundle_offer(offer.get("system"), offer["member_offers"], lead=offer.get("item")))
             else:
                 offers.append(offer)
-    return [_route_offer(offer, snapshot, marks) for offer in offers]
+    return [_route_offer(offer, snap_eval, marks) for offer in offers]
 
 
 def codex_block(meter, host, slots, offline):
@@ -1367,12 +1551,14 @@ def collect():
     import control as C
     route_marks = (read_value(errors, "Route marks", C.route_marks)
                    if C.route_marks_enabled()[0] else [])
+    reservations = read_value(errors, "Reservations", active_reservations)
     return dict(schema=1, at=now, accounts=accounts, machines=machines,
                 policy={"revision": policy.get("rev") if policy else None, "note": plan_note}, burn_mode=burn,
                 lanes={"Claude": cl_state, "Codex": read_value(errors, "Codex lane", codex_lane, state, cfg),
                        "Outside reviewer": {"open": len(outside), "tickets": outside} if outside is not None else None},
                 offers=offers, runs=runs, waits=waits, errors=errors,
-                whole_jobs=whole_job_rows(state, records), route_marks=route_marks or [])
+                whole_jobs=whole_job_rows(state, records), route_marks=route_marks or [],
+                reservations=reservations if reservations is not None else default_reservations())
 
 
 def pac(at, fmt="%a %H:%M %Z"):

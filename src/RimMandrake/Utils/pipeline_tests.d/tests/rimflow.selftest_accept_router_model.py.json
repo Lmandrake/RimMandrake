@@ -1,0 +1,14 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_accept_router_model.py",
+  "seconds": 60,
+  "inputs": [
+    "src/RimMandrake/rimflow/work_router.py",
+    "src/RimMandrake/rimflow/list_dispatch.py",
+    "src/RimMandrake/rimflow/gemini_lane.py",
+    "src/RimMandrake/rimflow/codex_lane.py",
+    "src/RimMandrake/rimflow/effort.py",
+    "src/RimMandrake/rimflow/control_settings.py",
+    "src/RimMandrake/rimflow/whole_jobs.py"
+  ],
+  "_why": "RIMMANDRAKE_ROUTER_NAMES_MODEL_AND_EFFORT_STEP_TWO: router names model and effort from effort.py and enforces control-store reservations"
+}
