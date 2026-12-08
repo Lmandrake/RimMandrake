@@ -135,17 +135,22 @@ def history(tmp: Path):
     m = RN.accepted_masters(runs, now, job_ok=None)
     check("MERGE this run's ACCEPT restores a master", m.get("RSW_A") == "arteval_RSW_A_r2_east")
     check("MERGE this run's ESCALATE withdraws one", "RSW_B" not in m)
-    # FINISHED: a master is kept only while artpipe holds its ok render
+    # FINISHED: a master is kept only while artpipe holds its ok manifest and render
+    fin = now + [acc("RSW_F", "2026-11-04T10:00:00-07:00", "arteval_RSW_F_r1_east"),
+                 acc("RSW_G", "2026-11-04T10:00:00-07:00", "arteval_RSW_G_r1_east")]
     q = tmp / "queue"
-    for job, status, png in (("arteval_RSW_A_r2_east", "ok", True), ("arteval_RSW_C_r1_east", "failed", True)):
+    for job, status, png in (("arteval_RSW_A_r2_east", "ok", True), ("arteval_RSW_C_r1_east", "failed", True),
+                             ("arteval_RSW_F_r1_east", "ok", False)):
         (q / "done").mkdir(parents=True, exist_ok=True)
         (q / "done" / f"{job}.manifest.json").write_text(json.dumps({"status": status}))
         if png:
             (q / "_artsrc" / job).mkdir(parents=True, exist_ok=True)
             (q / "_artsrc" / job / f"{job}.png").write_bytes(b"png")
-    m = RN.accepted_masters(runs, now, job_ok=lambda j: RN.master_finished(j, q))
+    m = RN.accepted_masters(runs, fin, job_ok=lambda j: RN.master_finished(j, q))
     check("FINISHED ok render kept", m.get("RSW_A") == "arteval_RSW_A_r2_east")
-    check("FINISHED failed / absent master dropped", "RSW_C" not in m and "RSW_B" not in m)
+    check("FINISHED failed manifest dropped", "RSW_C" not in m)
+    check("FINISHED ok manifest without render dropped", "RSW_F" not in m)
+    check("FINISHED absent manifest dropped", "RSW_G" not in m)
 
 
 def owner_history(tmp: Path, body: dict, flight: dict):
@@ -221,8 +226,11 @@ def main() -> int:
         check("RECORD master_job written to decisions.jsonl", body.get("master_job") == f"arteval_{FLYER}_r1_east")
         check("RECORD non-flyer records none", by.get((OTHER, None), {}).get("decision") == "ACCEPT"
               and "master_job" not in by[(OTHER, None)])
-        check("RECORD outside-pipeline art records none", by.get((OUTSIDE, None), {}).get("decision") == "ACCEPT"
-              and "master_job" not in by[(OUTSIDE, None)])
+        outside = by.get((OUTSIDE, None), {})
+        check("RECORD outside-pipeline art records none", outside.get("decision") == "ACCEPT"
+              and "master_job" not in outside)
+        check("RECORD mismatched east render records none",
+              RN.body_master_job(dict(outside, artpipe_job=f"arteval_{OUTSIDE}_r1")) == "")
         fl = by.get((FLYER, "flight_cut1"), {})
         check("WIRE flight cut is a flight REGEN", fl.get("decision") == "REGEN" and RN.is_flight_record(fl))
         jobs = json.loads((tmp / "state/selftest_master/regen_jobs.json").read_text())
