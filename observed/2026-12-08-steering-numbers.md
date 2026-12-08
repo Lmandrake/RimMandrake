@@ -98,3 +98,23 @@ The same 839-act production export then restored into a temporary store. The can
 mirrors matched the production store in value, revision and act id. The canonical row referred to `ct_000837` and
 its value remained unchanged; the restored physical mirrors retained their later `ct_000838` restoration metadata.
 The structured comparison is in the same `settings_retirement_evidence.json` cited above.
+
+
+## Published mirror write and final production replay
+
+Published commit `5891d6cc9a2fed8f634f161650eb62aa3f3330ce` supplied the mirror and replay repair.
+An audited canonical write at `ct_000840` preserved the owner-away value at 20 minutes and refreshed all three
+physical compatibility rows in the same transaction: 20 minutes, 20 minutes and 1200 seconds. The canonical row
+and each physical mirror carried revision 840 and act `ct_000840`; public alias reads returned the same projections.
+
+A separate process imported the actual deployed dispatch checkout at
+`5d5b026cf0c474553a36b301c84ca5ab387a7566`. That checkout had no alias mapping; its
+`dispatcher.load_schedule()` still read the physical seconds row as 1200. A fresh read-only export of all 840
+production acts restored into a temporary store and matched the live canonical row and three physical mirrors
+in value, revision and act id. Changing an ordinary canonical before value in that export caused restore to refuse.
+
+No services were launched for this proof. The naturally completed list tick reported success with exit status 0
+and exit time `Tue Dec 8 12:22:22 PST`; quiet-scan and red-dispatch also reported completed success.
+Maturation-dispatch was still starting when read, so this record does not claim its completion. The final write,
+deployed-reader reading, complete replay comparison and service properties are under `final_mirror_solution`
+in the absolute evidence file cited above. This completes the correction to the earlier transient success reading.
