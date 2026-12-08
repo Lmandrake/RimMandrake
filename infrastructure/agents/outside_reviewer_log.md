@@ -4933,3 +4933,10 @@ Outcome: CLEAN
 - what: Read both calibration JSON files whole against `refusal_contract.py` and `selftest_refusal_contract.py`. `selftest_refusal_contract.py` passed. `refusal_contract.py calibrate --no-run` read both cleanly with matching brief hashes. `code_review` is `UNTESTED` (recorded exit 4) and `rm_judge_stop` is `CALIBRATED` (5 of 5 planted cases). Marked both clean at `817a8938133`. `gemini_scan_census.py` reads `RESULT: 0 left of 2320 matched`.
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+## SCAN_UNREAD_PIPELINE step-three, handoff-routes, router-day metadata (10 files)   Tue Dec  8 00:38:47 PST 2026
+- files: src/RimMandrake/rimflow/selftest_accept_step_three.py, src/RimMandrake/rimflow/selftest_handoff_record_settled.py, src/RimMandrake/rimflow/selftest_step_three.py, src/RimMandrake/Utils/boundary_pages.d/2026-12-07-one-decider.router_day_boundary.md.json, src/RimMandrake/Utils/boundary_pages.d/2026-12-07-one-decider.step3_every_start_asks_the_router.md.json, src/RimMandrake/Utils/pipeline_tests.d/pipeline_files/rimflow.selftest_accept_step_three.py.json, src/RimMandrake/Utils/pipeline_tests.d/pipeline_files/rimflow.selftest_step_three.py.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_accept_step_three.py.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_step_three.py.json, src/RimMandrake/rimflow/handoff_routes.json
+- result: CLEAN
+- what: Read all ten files whole against their pages and tests. `selftest_step_three.py` passed 7 of 7 (`boundary_check.py`: 7 of 7 covered). `selftest_accept_step_three.py` passed 7 of 7 with temp-dir isolation. `selftest_handoff_record_settled.py` passed 4 of 4 and `selftest_handoff_record.py` passed all checks on `handoff_routes.json`. `router_day_boundary.md` covered 9 of 9 (`selftest_accept_router_sim_shapes.py`: 9 of 9). Marked all ten clean at `77b6f21ac6f`. `gemini_scan_census.py` reads `RESULT: 0 left of 2328 matched`.
+- landed: main (10 clean records and this log entry)
+- machine: nothing
