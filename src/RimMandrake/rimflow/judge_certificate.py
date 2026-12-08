@@ -380,19 +380,18 @@ def effective_stamp(root, mod, tid, test, build):
     return old
 
 
-def test_reads_media(root, t):
-    """True when offline test `t` reads media (Textures/Sounds or a media file extension) via its declared reads,
-    command, or script text. Used to refuse running media-reading deciders in a slim clone that holds no media."""
+def _probe_reads_media(root, t):
+    """-> probe_result.value(bool) or probe_result.could_not_look(cause) for whether offline test `t` reads media."""
     if not isinstance(t, dict):
-        return False
+        return probe_result.value(False)
     paths = list(t.get("reads") or []) + ([t.get("file")] if t.get("file") else [])
     for p in paths:
         s = str(p).replace("\\", "/")
         if any(part in MEDIA_DIRS for part in s.split("/")) or s.lower().endswith(MEDIA_EXT):
-            return True
+            return probe_result.value(True)
     cmd = str(t.get("command") or "")
     if MEDIA_DIR_RX.search(cmd) or MEDIA_EXT_RX.search(cmd):
-        return True
+        return probe_result.value(True)
     f = t.get("file")
     if isinstance(f, str) and f.lower().endswith(MEDIA_SCAN_EXT):
         fp = os.path.join(root, f)
@@ -400,11 +399,18 @@ def test_reads_media(root, t):
             try:
                 with open(fp, encoding="utf-8", errors="replace") as fh:
                     txt = fh.read()
-            except OSError:
-                return False
+            except OSError as e:
+                return probe_result.could_not_look("cannot read %s: %s" % (f, e))
             if MEDIA_DIR_RX.search(txt) or MEDIA_EXT_RX.search(txt):
-                return True
-    return False
+                return probe_result.value(True)
+    return probe_result.value(False)
+
+
+def test_reads_media(root, t):
+    """True when offline test `t` reads media (Textures/Sounds or a media file extension) via its declared reads,
+    command, or script text. Used to refuse running media-reading deciders in a slim clone that holds no media."""
+    res = _probe_reads_media(root, t)
+    return res.kind == "value" and bool(res.value)
 
 
 def media_reading_tests(root, mod, tt=None, only_ids=None):
@@ -426,40 +432,51 @@ def media_reading_tests(root, mod, tt=None, only_ids=None):
     return out
 
 
-def clone_without_media(root):
-    """True when `root` is a slim/sparse checkout that omits media files (scratch_clone.is_slim or a sparse-checkout
-    pattern excluding media extensions with core.sparseCheckout=true)."""
+def _probe_clone_without_media(root):
+    """-> probe_result.value(bool) or probe_result.could_not_look(cause) for whether `root` is a slim checkout."""
     sp = os.path.join(root, ".git", "info", "sparse-checkout")
     if not os.path.isfile(sp):
-        return False
+        return probe_result.value(False)
     utils = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Utils")
     if utils not in sys.path:
         sys.path.insert(0, utils)
     try:
         import scratch_clone as SC
         if SC.is_slim(root):
-            return True
+            return probe_result.value(True)
     except Exception:       # noqa: BLE001  fall back to direct sparse-checkout check below
         pass
     try:
         with open(sp, encoding="utf-8", errors="replace") as fh:
             pats = [ln.strip() for ln in fh if ln.strip()]
         if not any(p.startswith("!*") and p.lower().endswith(MEDIA_EXT) for p in pats):
-            return False
+            return probe_result.value(False)
         r = subprocess.run(["git", "-C", root, "config", "--bool", "core.sparseCheckout"],
-                           capture_output=True, text=True, timeout=30)
-        return r.returncode == 0 and (r.stdout or "").strip() == "true"
-    except (OSError, subprocess.SubprocessError):
-        return False
+                           capture_output=True, text=True, timeout=GIT_APPLY_TIMEOUT_S)
+        return probe_result.value(r.returncode == 0 and (r.stdout or "").strip() == "true")
+    except (OSError, subprocess.SubprocessError) as e:
+        return probe_result.could_not_look("cannot read sparse-checkout state for %s: %s" % (root, e))
+
+
+def clone_without_media(root):
+    """True when `root` is a slim/sparse checkout that omits media files (scratch_clone.is_slim or a sparse-checkout
+    pattern excluding media extensions with core.sparseCheckout=true)."""
+    res = _probe_clone_without_media(root)
+    return res.kind == "value" and bool(res.value)
 
 
 def clone_media_refusal(root, mod, tt=None, only_ids=None):
-    """-> refusal message when `root` has no media and `mod`'s deciders (or `only_ids`) read media, else None."""
-    if not clone_without_media(root):
+    """-> refusal message when `root` has no media (or its sparse-checkout state cannot be read) and `mod`'s deciders
+    (or `only_ids`) read media, else None."""
+    probe = _probe_clone_without_media(root)
+    if probe.kind == "value" and not probe.value:
         return None
     hits = media_reading_tests(root, mod, tt=tt, only_ids=only_ids)
     if not hits:
         return None
+    if probe.kind != "value":
+        return ("refused: could not verify whether clone %s has media (%s) and %s has %d test(s) that read media (%s)"
+                % (root, probe.cause, mod, len(hits), ", ".join(hits[:8]) + (" ..." if len(hits) > 8 else "")))
     return ("refused: clone %s has no media (slim checkout) and %s has %d test(s) that read media (%s); "
             "run in a full clone (python3 src/RimMandrake/Utils/scratch_clone.py shape %s --full)"
             % (root, mod, len(hits), ", ".join(hits[:8]) + (" ..." if len(hits) > 8 else ""), root))
@@ -914,16 +931,22 @@ def _release_signals(held):
             pass
 
 
-def patch_applies(root, patch_text, runner=subprocess.run):
-    """True when unified diff `patch_text` applies cleanly to `root` (`git apply --check -`)."""
+def _probe_patch_applies(root, patch_text, runner=subprocess.run):
+    """-> probe_result.value(bool) or probe_result.could_not_look(cause) for `git apply --check -`."""
     if not isinstance(patch_text, str) or not patch_text.strip():
-        return False
+        return probe_result.value(False)
     try:
         r = runner(["git", "apply", "--check", "-"], input=patch_text, cwd=root, capture_output=True, text=True,
                    timeout=GIT_APPLY_TIMEOUT_S)
-    except (OSError, subprocess.SubprocessError):
-        return False
-    return r.returncode == 0
+    except (OSError, subprocess.SubprocessError) as e:
+        return probe_result.could_not_look("git apply --check failed to run: %s" % e)
+    return probe_result.value(r.returncode == 0)
+
+
+def patch_applies(root, patch_text, runner=subprocess.run):
+    """True when unified diff `patch_text` applies cleanly to `root` (`git apply --check -`)."""
+    res = _probe_patch_applies(root, patch_text, runner=runner)
+    return res.kind == "value" and bool(res.value)
 
 
 def replayable_red_seen(root, mod, cv=None, runner=subprocess.run):
