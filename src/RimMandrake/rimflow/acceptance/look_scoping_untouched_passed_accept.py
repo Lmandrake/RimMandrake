@@ -382,7 +382,41 @@ def t_overmeasure_version_filter_and_dict_passed():
         shutil.rmtree(root, ignore_errors=True)
 
 
+def t_shared_entry_file_unrelated_change_is_untouched():
+    """Ignition 0.2.0 look LOOK-Ignition-blind_round-1-7542cf (2026-12-07): a live scene's `file` is the shared
+    validation.py (with an `entry`); an unrelated function of that file changed (About.xml name check). Scope read the
+    whole file as touched and listed 5 bars that overmeasure's relation read as untouched. Scope and measure must agree."""
+    root, c1, tt = make_repo("0.2.0", live_bars=False)
+    try:
+        prefix = "src/RimMandrake/%s/" % MOD
+        val = ("def sc_a():\n    return 'a'\n\n\ndef sc_b():\n    return 'b'\n\n\n"
+               "def static_checks():\n    return 'name1'\n")
+        commit_file(root, prefix + "validation.py", val, "validation")
+        for tid, ent in (("T_A", "sc_a"), ("T_B", "sc_b")):
+            tt["tests"][tid]["file"] = prefix + "validation.py"
+            tt["tests"][tid]["entry"] = ent
+        base = "design/concepts/%s/version/" % MOD
+        c1 = commit_file(root, base + "test_table.json", json.dumps(tt), "entries in validation.py")
+        seal_row(root, MOD, {
+            "look_id": "LOOK-SHARED-1", "mod": MOD, "version": "0.2.0", "kind": "blind_round", "commit": c1,
+            "scope": ["BAR_A", "BAR_B"], "verdict": "REFUSE",
+            "passed": [{"clause": "BAR_A"}],
+            "refusals": [{"clause": "BAR_B", "key": {"line_item": "BAR_B", "target_id": "b.cs", "fault_class": "wrong"}}],
+        })
+        c2 = commit_file(root, prefix + "validation.py", val.replace("name1", "name2"), "unrelated function")
+        _, owed, _ = JB.look_inputs(root, MOD, "blind_round", c2)
+        check("blind_round: unrelated change in the shared entry file leaves passed BAR_A out of scope",
+              owed == ["BAR_B"], owed)
+        c3 = commit_file(root, prefix + "validation.py", val.replace("name1", "name2").replace("'a'", "'a2'"),
+                         "the entry of BAR_A")
+        _, owed3, _ = JB.look_inputs(root, MOD, "blind_round", c3)
+        check("blind_round: a change in BAR_A's own entry owes BAR_A again", owed3 == ["BAR_A", "BAR_B"], owed3)
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
 def main():
+    t_shared_entry_file_unrelated_change_is_untouched()
     t_blind_round_skips_untouched_earlier_pass()
     t_live_game_skips_same_build_and_rescopes_new_build()
     t_blind_cycle_exit_accepts_untouched_prior_pass_and_refuses_touched()

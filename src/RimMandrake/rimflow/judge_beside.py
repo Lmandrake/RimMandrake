@@ -2933,6 +2933,39 @@ def _prior_look_passes(root, mod, kind, version=None, *, exclude_cycle_pass_at=N
     return prior
 
 
+def _item_touched_since(root, mod, tt, table_bars, item, p_sha, commit, extra_paths=()):
+    """-> False (nothing the line item's checks read changed between `p_sha` and `commit`), True, or None (unreadable).
+    The same reading as overmeasure's look relation (`rerun_relation`, which reads a shared entry file by the entry's own
+    code): scope and measure must agree, or a look lists a bar that the over-measure detector calls untouched (Ignition
+    0.2.0 look LOOK-Ignition-blind_round-1-7542cf, 2026-12-07: 5 bars listed because validation.py, the `file` of each
+    live scene, changed in an unrelated function). The bar's source files and `extra_paths` stay whole-file reads."""
+    import maturation as M
+    import report_cards as RC
+    import overmeasure as OM
+    import rerun_relation as RR
+
+    if not p_sha or not commit:
+        return None
+    prefix = "design/concepts/%s/" % mod
+    whole = [prefix + source for source in M._sources(table_bars[item])] + list(extra_paths)
+    if whole:
+        t = RC.git_touched(root, whole)(p_sha, commit)
+        if t is not False:
+            return t
+    ts = OM._look_item_tests(tt, item)
+    if not ts:
+        paths = _scope_read_paths(tt, [item]) + whole
+        return RC.git_touched(root, paths)(p_sha, commit) if paths else None
+    try:
+        res = RR.relate(root, mod, ts, {t: {"mod_sha": p_sha} for t in ts}, new=commit, compare_mod_lists=True)
+    except Exception:       # noqa: BLE001  a reading that fails is unreadable, never untouched
+        return None
+    states = {(res["rows"].get(t) or {}).get("state") for t in ts}
+    if "touched" in states:
+        return True
+    return False if states == {"untouched"} else None
+
+
 def prior_blind_passed_bars(root, mod, commit, table=None):
     """-> set of bar ids that have a valid sealed non-void `blind_round` PASS of the current version in `root`
     (excluding a cycle-closing PASS at `commit` itself) and whose declared read paths and bar sources are untouched
@@ -2955,10 +2988,9 @@ def prior_blind_passed_bars(root, mod, commit, table=None):
         p_sha = prev.get("commit")
         if not p_sha:
             continue
-        paths = _scope_read_paths(table, [item]) + [prefix + source for source in M._sources(table_bars[item])]
-        if not paths:
+        if not _scope_read_paths(table, [item]) and not M._sources(table_bars[item]):
             continue
-        if RC.git_touched(root, paths)(p_sha, commit) is False:
+        if _item_touched_since(root, mod, table, table_bars, item, p_sha, commit) is False:
             passed.add(item)
     return passed
 
@@ -3016,10 +3048,11 @@ def _prior_later_stage_bars(root, mod, commit, table=None):
     for item, p_sha in later.items():
         if item not in table_bars or not p_sha:
             continue
-        paths = _scope_read_paths(table, [item]) + [prefix + source for source in M._sources(table_bars[item])]
-        if not paths:
-            paths = [prefix + "version/test_table.json"]
-        if RC.git_touched(root, paths)(p_sha, commit) is False:
+        if not _scope_read_paths(table, [item]) and not M._sources(table_bars[item]):
+            if RC.git_touched(root, [prefix + "version/test_table.json"])(p_sha, commit) is False:
+                settled.add(item)
+            continue
+        if _item_touched_since(root, mod, table, table_bars, item, p_sha, commit) is False:
             settled.add(item)
     return settled
 
@@ -3060,10 +3093,9 @@ def look_inputs(root, mod, kind, commit, *, current_build=None, mod_list_hash=No
     def reads(item, prev):
         if not prev.get("commit"):
             return None
-        paths = _scope_read_paths(tt, [item]) + [prefix + source for source in M._sources(table_bars[item])]
-        if not paths:
+        if not _scope_read_paths(tt, [item]) and not M._sources(table_bars[item]):
             return None
-        return RC.git_touched(root, paths)(prev["commit"], commit)
+        return _item_touched_since(root, mod, tt, table_bars, item, prev["commit"], commit)
     owed = compute_scope(items, round_scope=scope["in"], last_passes=last_passes, walk_passes=earlier,
                          touched=reads, kind=kind, current_build=current_build,
                          mod_list_hash=mod_list_hash)["owed"]
