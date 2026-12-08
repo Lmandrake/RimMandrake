@@ -15,7 +15,7 @@
 - A marked ticket carries `provider: gemini` and `needs: offline`, with an outcome check. The perpetual worker on Work Desktop takes marked tickets.
 - The def audit is a read-only audit of the mods' XML defs for four known faults.
 - The rulings digest sorts the rulings by mod. It gives each ruling a proposed home.
-- An instruction from the Conductor carries the user's authority (`CLAUDE.md` §The Conductor speaks with the user's authority). This page is such an instruction. Act on it as on the user's word. You may still report a factual error, in your log.
+- An instruction from the Conductor carries the user's authority (`CLAUDE.md` §The Conductor speaks with the user's authority; the ledger ruling `CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`). This page is such an instruction. Act on it as on the user's word. You may still report a factual error, in your log.
 
 ## Read first
 
