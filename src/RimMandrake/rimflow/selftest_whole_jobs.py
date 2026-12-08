@@ -951,6 +951,97 @@ def t_a_work_desktop_hand_back_reads_never_started():
             assert bool(rec.get("never_started")) is never, (receipt, rec)
 
 
+def t_a_done_mod_build_end_is_quiet():
+    """RIMMANDRAKE_QUIET_DONE_STAGE_THREE_GEMINI_BUILD_END: a Gemini or Codex job with request.build_mod set (such as a
+    tick-sent Stage 3 build) that ends done with no copy error on an open ticket writes no NEEDS CONDUCTOR line and is
+    classed quiet; a copy error, a non-done status, or a done open-ticket job without build_mod still alerts and reads."""
+    import whole_jobs as WJ
+
+    for provider, host, mod in (("gemini", WR.ARCH, "UtilityCreatures"), ("codex", WR.STEVE, "FlowWorks")):
+        with tempfile.TemporaryDirectory() as directory:
+            log = Path(directory, "conductor.log")
+            classes = Path(directory, "run_end_classes.jsonl")
+            journal = Path(directory, "handoffs.jsonl")
+            unit = f"rm-{provider}-job-build-{mod.lower()}"
+            rec = dict(unit=unit, host=host, request={"provider": provider, "build_mod": mod})
+            result = dict(outcome="done", result_path=f"/jobs/{unit}/done.json", outside_paths=[])
+            with patch.dict(os.environ, RM_RUN_END_CLASS_FILE=str(classes), RM_HANDOFF_JOURNAL=str(journal)):
+                ended = WJ.record_end(ITEM, rec, result, {}, NOW, path=log)
+                assert ended["outcome"] == "done", ended
+                log_text = log.read_text(encoding="utf-8") if log.exists() else ""
+                assert "NEEDS CONDUCTOR" not in log_text, (provider, host, log_text)
+                rows = [json.loads(line) for line in classes.read_text(encoding="utf-8").splitlines() if line.strip()]
+                assert len(rows) == 1 and rows[0]["class"] == "quiet" and rows[0]["delivered"] is False, rows
+                assert mod in " ".join(rows[0]["reasons"]), rows
+                # A second reconciliation call for the same unit still writes no alert and no duplicate class row.
+                WJ.record_end(ITEM, rec, result, {}, NOW, path=log)
+                log_text_again = log.read_text(encoding="utf-8") if log.exists() else ""
+                assert "NEEDS CONDUCTOR" not in log_text_again, log_text_again
+                rows_again = [json.loads(line) for line in classes.read_text(encoding="utf-8").splitlines() if line.strip()]
+                assert len(rows_again) == 1, rows_again
+
+    # End-to-end via codex_lane.step on a tick-sent Stage 3 Gemini build.
+    with tempfile.TemporaryDirectory() as directory, patch.object(LD, "sdir", return_value=directory):
+        log = Path(directory, "conductor.log")
+        classes = Path(directory, "run_end_classes.jsonl")
+        journal = Path(directory, "handoffs.jsonl")
+        unit = "rm-gemini-job-stage3"
+        result = dict(state="whole_returned", outcome="done", why="Stage 3 done", result_path="/jobs/s3/done.json")
+        LD._write(str(Path(directory, "result.json")), result)
+        record = dict(state="sent", direct=True, whole=True,
+                      request={"provider": "gemini", "build_mod": "UtilityCreatures"},
+                      at=NOW - 20, queued_at=NOW - 30, unit=unit, attempt=ITEM + "-s3",
+                      host=None, job=directory)
+        st = {"codex_lane": {"items": {ITEM: record}}}
+        fx = {"codex_alive": lambda _: False, "gemini_available": lambda: False,
+              "whole_unit_end": lambda _: {}, "codex_notice": lambda: None,
+              "codex_advice": lambda: {"state": "OK"}, "enabled": lambda: True, "end_check": lambda _: None}
+        with patch.dict(os.environ, RM_CONDUCTOR_LOG=str(log), RM_RUN_END_CLASS_FILE=str(classes),
+                        RM_HANDOFF_JOURNAL=str(journal)):
+            CL.step({}, st, {"items": {}, "runs": {}}, NOW, fx, True, (True, "open"))
+        assert st["codex_lane"]["items"][ITEM]["state"] == "whole_returned", st
+        assert "NEEDS CONDUCTOR" not in (log.read_text(encoding="utf-8") if log.exists() else "")
+        rows = [json.loads(line) for line in classes.read_text(encoding="utf-8").splitlines() if line.strip()]
+        assert len(rows) == 1 and rows[0]["class"] == "quiet" and rows[0]["delivered"] is False, rows
+
+    # A done build_mod job with a copy error still writes NEEDS CONDUCTOR and classes read.
+    with tempfile.TemporaryDirectory() as directory:
+        log = Path(directory, "conductor.log")
+        classes = Path(directory, "run_end_classes.jsonl")
+        journal = Path(directory, "handoffs.jsonl")
+        unit = "rm-gemini-job-copyerr"
+        rec = dict(unit=unit, host=WR.STEVE, request={"provider": "gemini", "build_mod": "UtilityCreatures"})
+        bad_artifact = {"path": "/showings/../escape.png", "host": WR.STEVE,
+                        "showing": "../escape.png", "source": "/showings/bad.png"}
+        result = dict(outcome="done", result_path="/jobs/copyerr/done.json", outside_paths=[bad_artifact])
+        with patch.dict(os.environ, RM_RUN_END_CLASS_FILE=str(classes), RM_HANDOFF_JOURNAL=str(journal)):
+            WJ.record_end(ITEM, rec, result, {}, NOW, path=log)
+        log_text = log.read_text(encoding="utf-8")
+        assert f"NEEDS CONDUCTOR (slender job ended) [{unit}]" in log_text and "could not be copied" in log_text, log_text
+        rows = [json.loads(line) for line in classes.read_text(encoding="utf-8").splitlines() if line.strip()]
+        assert len(rows) == 1 and rows[0]["class"] == "read" and rows[0]["delivered"] is True, rows
+
+    # A non-done build_mod job and a done non-build_mod open-ticket job still alert and class read.
+    for tag, request_d, status_v in (
+        ("err", {"provider": "gemini", "build_mod": "UtilityCreatures"}, "error"),
+        ("void", {"provider": "codex", "build_mod": "FlowWorks"}, "void"),
+        ("plain", {"provider": "gemini"}, "done"),
+    ):
+        with tempfile.TemporaryDirectory() as directory:
+            log = Path(directory, "conductor.log")
+            classes = Path(directory, "run_end_classes.jsonl")
+            journal = Path(directory, "handoffs.jsonl")
+            unit = f"rm-gemini-job-{tag}"
+            rec = dict(unit=unit, host=WR.ARCH, request=request_d)
+            result = dict(outcome=status_v, result_path=f"/jobs/{tag}/done.json", outside_paths=[])
+            with patch.dict(os.environ, RM_RUN_END_CLASS_FILE=str(classes), RM_HANDOFF_JOURNAL=str(journal)):
+                WJ.record_end(ITEM, rec, result, {}, NOW, path=log)
+            log_text = log.read_text(encoding="utf-8")
+            assert f"NEEDS CONDUCTOR (slender job ended) [{unit}]" in log_text, (tag, log_text)
+            rows = [json.loads(line) for line in classes.read_text(encoding="utf-8").splitlines() if line.strip()]
+            assert len(rows) == 1 and rows[0]["class"] == "read" and rows[0]["delivered"] is True, (tag, rows)
+
+
 def main():
     import control
     import control_settings as CS
@@ -970,7 +1061,8 @@ def main():
                  t_a_clone_error_returns_a_job_location, t_work_desktop_transport_keeps_its_cause,
                  t_blind_lane_reading_names_the_cause_and_keeps_claims,
                  t_agy_claude_whole_job_takes_bridge_on_archmagi_only,
-                 t_a_mod_build_never_goes_to_the_work_desktop, t_a_work_desktop_hand_back_reads_never_started)
+                 t_a_mod_build_never_goes_to_the_work_desktop, t_a_work_desktop_hand_back_reads_never_started,
+                 t_a_done_mod_build_end_is_quiet)
     # Isolate offline tests from the host's live ledger, dispatcher state, control DB and code-review flags:
     # otherwise reconcile_routed -> end_check -> hand_facts replays the full live ledger on every routed end.
     with tempfile.TemporaryDirectory() as test_dir:

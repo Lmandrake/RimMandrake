@@ -179,9 +179,39 @@ def t_the_report_names_the_two_cells():
         shutil.rmtree(t, ignore_errors=True)
 
 
+def t_a_done_mod_build_end_is_quiet():
+    k, why = R.classify({"kind": "slender", "unit": "rm-gemini-job-b1", "item": "ITEM_B1", "status": "done",
+                         "item_state": "open", "build_mod": "UtilityCreatures", "copy_error": False})
+    check(k == R.QUIET and "UtilityCreatures" in why[0],
+          "a done Gemini build_mod job with no copy error on an open ticket is quiet", (k, why))
+    k, why = R.classify({"kind": "slender", "unit": "rm-codex-job-b2", "item": "ITEM_B2", "status": "done",
+                         "item_state": "open", "build_mod": "FlowWorks", "copy_error": False})
+    check(k == R.QUIET and "FlowWorks" in why[0],
+          "a done Codex build_mod job with no copy error on an open ticket is quiet", (k, why))
+    for closed in ("done", "dropped", "superseded"):
+        k, why = R.classify({"kind": "slender", "unit": "rm-codex-job-c1", "item": "ITEM_C1", "status": "done",
+                             "item_state": closed, "copy_error": False})
+        check(k == R.QUIET and closed in why[0],
+              "a done slender job with no copy error on a %s ticket is quiet" % closed, (k, why))
+    k, why = R.classify({"kind": "slender", "unit": "rm-gemini-job-b3", "item": "ITEM_B3", "status": "done",
+                         "item_state": "open", "build_mod": "UtilityCreatures", "copy_error": True})
+    check(k == R.READ and any("copied" in w for w in why),
+          "a done build_mod job with a copy error reads and names the copy error", (k, why))
+    for bad in ("error", "void", "stalled", "killed", "hang guard"):
+        k, why = R.classify({"kind": "slender", "unit": "rm-gemini-job-b4", "item": "ITEM_B4", "status": bad,
+                             "item_state": "open", "build_mod": "UtilityCreatures", "copy_error": False})
+        check(k == R.READ and any("did not end well: %s" % bad in w for w in why),
+              "a %s build_mod job reads and names the status" % bad, (k, why))
+    k, why = R.classify({"kind": "slender", "unit": "rm-gemini-job-open", "item": "ITEM_O1", "status": "done",
+                         "item_state": "open", "copy_error": False})
+    check(k == R.READ and any("clean-up" in w for w in why),
+          "a done slender job without build_mod on an open ticket still reads", (k, why))
+
+
 def main():
     for t in (t_an_end_that_went_well_is_quiet, t_an_end_that_needs_reading_names_why,
-              t_a_relayed_end_keeps_the_host_class, t_classing_changes_no_delivery, t_the_report_names_the_two_cells):
+              t_a_relayed_end_keeps_the_host_class, t_classing_changes_no_delivery, t_the_report_names_the_two_cells,
+              t_a_done_mod_build_end_is_quiet):
         print(t.__name__)
         t()
     print("FAIL: %d check(s) failed" % len(FAILS) if FAILS else "ALL PASS")

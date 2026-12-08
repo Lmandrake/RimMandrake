@@ -440,6 +440,11 @@ def end_facts_of(unit, rec, now):
     return refused, finding
 
 
+def quiet_build_end(status, request, has_copy_error):
+    """True when a tick-sent mod build (request.build_mod set) ended done with no copy error and needs no Conductor line."""
+    return status == "done" and bool(str((request or {}).get("build_mod") or "").strip()) and not has_copy_error
+
+
 def record_end(iid, rec, result, end, now, path=None, check=None):
     """check: (verdict, detail) of the item's outcome check read after the run (holds | fails | unmeasured | a wrong
     check), or None when the caller did not read it. The route, the check and the climb's other facts go into the
@@ -470,8 +475,9 @@ def record_end(iid, rec, result, end, now, path=None, check=None):
             if cited.is_absolute() and cited.exists():
                 row["host"] = ARCH
     return_showings(artifacts)
+    has_copy_error = any(row.get("copy_error") for row in artifacts)
     copy_note = (" An outside file could not be copied. See the route receipt."
-                 if any(row.get("copy_error") for row in artifacts) else "")
+                 if has_copy_error else "")
     when = rec.get("remote_finished_at") or end.get("ended_at") or now
     path = path or conductor_log_path()
     conductor_log_guard.refuse_if_test(path)
@@ -498,7 +504,7 @@ def record_end(iid, rec, result, end, now, path=None, check=None):
         fcntl.flock(log, fcntl.LOCK_EX)
         log.seek(0)
         if not any(f" — NEEDS CONDUCTOR {tag} " in line for line in log):
-            ticket_state = rec = None
+            ticket_state = hrec = hwhat = None
             try:
                 ticket_state = HR.ledger_state(iid)
                 ticket_state_for_journal = ticket_state
@@ -506,20 +512,32 @@ def record_end(iid, rec, result, end, now, path=None, check=None):
                 # once_per_run: a live writer writes no line, so the log no longer shows the end was told; the
                 # journal does (the same run's record is kept, not repeated)
                 handoff["evidence"] = evidence
-                rec, _ = HR.write({"writer": "whole_jobs", "ticket": iid if ticket_state else None,
-                                   "ticket_state": ticket_state, "about": f"run:{unit}",
-                                   "kind": kind, "outcome": outcome, "reason": reason,
-                                   "evidence": evidence, "text": text}, now=HR.parse_iso(stamp(now)),
-                                  once_per_run=True)
+                hrec, hwhat = HR.write({"writer": "whole_jobs", "ticket": iid if ticket_state else None,
+                                        "ticket_state": ticket_state, "about": f"run:{unit}",
+                                        "kind": kind, "outcome": outcome, "reason": reason,
+                                        "evidence": evidence, "text": text}, now=HR.parse_iso(stamp(now)),
+                                       once_per_run=True)
             except (OSError, HR.Refused) as exc:
                 print(f"whole_jobs: could not write the hand-off for {unit}: {exc}", file=sys.stderr)
-            if ticket_state not in HR.CLOSED and HR.old_line_owed(rec):
+            quiet_build = quiet_build_end(status, request, has_copy_error)
+            wrote_line = False
+            if ticket_state not in HR.CLOSED and not quiet_build and HR.old_line_owed(hrec):
                 log.write(f"\n{stamp(when)} — {text}\n")
                 log.flush()
                 os.fsync(log.fileno())
+                wrote_line = True
+            if hwhat != "already":
                 try:    # silent, beside the delivery (run_end_class.py); never raises
                     import run_end_class
-                    run_end_class.note_end({"kind": "slender", "unit": unit, "item": iid, "status": status}, True)
+                    run_end_class.note_end({
+                        "kind": "slender",
+                        "unit": unit,
+                        "item": iid,
+                        "status": status,
+                        "item_state": ticket_state,
+                        "build_mod": request.get("build_mod") or None,
+                        "copy_error": has_copy_error,
+                    }, wrote_line, now=when if isinstance(when, (int, float)) else None)
                 except Exception:  # noqa: BLE001 - classing changes no delivery
                     pass
     ended = dict(outcome=status, why=why, ended=when, result_path=location, outside_paths=artifacts, handoff=handoff)

@@ -59,8 +59,13 @@ two cells that matter for the next step: `read` and not delivered (today's rule 
   "bring him", "tell him"); a last message that says the change is not live yet ("must restart", "is not running",
   "nothing restarts it": the Messenger run of 2026-12-03, rm-detached-bench-rimmandrake-add-messenger-open-verb-he-o-1796390314,
   ended quiet by today's rule with "The live Messenger window must restart to learn the verb");
-  a clone kept or leftovers bundled; a failed step. A Codex or Gemini job end is `read` with the reason that its
-  clean-up acts are still the Conductor's (until step 4 moves that class).
+  a clone kept or leftovers bundled; a failed step. A Codex or Gemini job end on an open ticket without `build_mod` is
+  `read` with the reason that its clean-up acts are still the Conductor's (until step 4 moves that class).
+- **a-done-mod-build-end-is-quiet.** A Codex or Gemini job (`kind == "slender"`) with `build_mod` set (a tick-sent mod
+  build) that ends `done` with no `copy_error` is `quiet` even while its ticket stays open, because the Maturation tick
+  reads the ended build. A `done` slender job with no `copy_error` on a closed ticket (`done`, `dropped`, `superseded`)
+  is also `quiet`. A non-`done` status, a `copy_error`, or a `done` job without `build_mod` on an open ticket stays
+  `read`.
 - **a-relayed-end-keeps-the-host-class.** A run that ended on SteveDesktop takes the class that the host's finish kept
   on its record (`end_class`). A record without one is classed from its own words; its item state is not read there,
   so it reads `read`.

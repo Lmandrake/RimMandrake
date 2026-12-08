@@ -57,6 +57,18 @@ def classify(f):
     if kind == "slender":
         if str(f.get("status")) != "done":
             why.append("it did not end well: %s" % f.get("status"))
+        if f.get("copy_error"):
+            why.append("an outside file could not be copied")
+        build_mod = str(f.get("build_mod") or "").strip()
+        state = f.get("item_state")
+        if build_mod:
+            if why:
+                return READ, why
+            return QUIET, ["the Maturation tick reads the ended build of %s" % build_mod]
+        if state in DONE_STATES:
+            if why:
+                return READ, why
+            return QUIET, ["the ticket is %s and the job ended done" % state]
         why.append("the clean-up acts after a Codex or Gemini job are still the Conductor's (a later class of step 4)")
         return READ, why
     if kind == "clone_return":
