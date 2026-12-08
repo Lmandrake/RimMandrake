@@ -3150,7 +3150,7 @@ def write_end_record(raw, now):
             raw = dict(raw, kind="run ended: outcome unknown (no exit read)", outcome="failed", reason="no-result",
                        ticket="none", ticket_state="none",
                        evidence="%s; COULD NOT FILE AS GIVEN: %s" % (raw.get("evidence") or "run:" + str(raw.get("about")),
-                                                                       " ".join(str(e).split())[:300]))
+                                                                       fulltext.clip(" ".join(str(e).split()), 300, "the form's own refusal (handoff_record.py normalise)")))
         rec, what = HR.shadow_write(raw, now=now, once_per_run=True)
         if rec is None:
             return None, "hand-off record: not written (%s); the log line stands" % what
@@ -3670,7 +3670,8 @@ def finish(unit, now=None, env=None, runner=subprocess.run, log_path=None, item_
     try:
         import run_end_wake as RW
         rep_t = RW.report_of({"unit": rec.get("unit"), "result": rec.get("out")})
-        said_last = " ".join(str((rep_t or {}).get("text") or "").split())[:200] if (rep_t or {}).get("status") == "value" else ""
+        said_last = (fulltext.clip(" ".join(str((rep_t or {}).get("text") or "").split()), 200, rec["out"])
+                     if (rep_t or {}).get("status") == "value" else "")
     except Exception:  # noqa: BLE001  the last words are evidence only
         said_last = ""
     left_open = left_open_noted((got or {}).get("notes") if isinstance(got, dict) else None, item, rec.get("at") or 0)
