@@ -1664,8 +1664,8 @@ def probe_route(mark, *, runner=None, stat_fn=None, canary_fn=None, timeout_s=No
     except (OSError, subprocess.SubprocessError) as exc:
         return False, "%s program not found (%s)" % (h, exc)
     if getattr(res, "returncode", 1) != 0:
-        detail = ((getattr(res, "stderr", "") or getattr(res, "stdout", "")) or "").strip()
-        return False, "%s --version exited %s: %s" % (h, res.returncode, detail[:200])
+        detail = " ".join(((getattr(res, "stderr", "") or getattr(res, "stdout", "")) or "").split())
+        return False, "%s --version exited %s: %s" % (h, res.returncode, detail)
 
     signin_paths = _default_signin_paths(h)
     if not any(has_file(path) for path in signin_paths):
@@ -1676,7 +1676,7 @@ def probe_route(mark, *, runner=None, stat_fn=None, canary_fn=None, timeout_s=No
         if not (isinstance(cres, dict) and cres.get("ok")):
             return False, "start canary still failing: %s" % ((cres or {}).get("why") or "not refused")
 
-    ver = ((getattr(res, "stdout", "") or "").strip().splitlines() or ["ok"])[0][:80]
+    ver = (((getattr(res, "stdout", "") or "").strip().splitlines() or ["ok"])[0]).strip()
     return True, "probe passed (%s: %s)" % (h, ver)
 
 
