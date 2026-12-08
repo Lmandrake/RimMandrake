@@ -4926,3 +4926,10 @@ Outcome: CLEAN
 - what: Read both files whole against `work_router.py` and its tests. `boundary_check.py` covered 34 of 34 promises on `work-router/boundary.md`. `selftest_work_router.py` passed 36 promises. `selftest_accept_router_plan_gemini_first.py` passed 4 of 4 tests with temp-dir isolation. Metadata inputs and test path exist and match. Marked both clean at `91b3c6dda0a`. `gemini_scan_census.py` reads `RESULT: 0 left of 2320 matched`.
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+## SCAN_UNREAD_PIPELINE judge_calibration code_review and rm_judge_stop (2 files)   Tue Dec  8 00:14:21 PST 2026
+- files: infrastructure/state/judge_calibration/code_review.json, infrastructure/state/judge_calibration/rm_judge_stop.json
+- result: CLEAN
+- what: Read both calibration JSON files whole against `refusal_contract.py` and `selftest_refusal_contract.py`. `selftest_refusal_contract.py` passed. `refusal_contract.py calibrate --no-run` read both cleanly with matching brief hashes. `code_review` is `UNTESTED` (recorded exit 4) and `rm_judge_stop` is `CALIBRATED` (5 of 5 planted cases). Marked both clean at `817a8938133`. `gemini_scan_census.py` reads `RESULT: 0 left of 2320 matched`.
+- landed: main (2 clean records and this log entry)
+- machine: nothing
