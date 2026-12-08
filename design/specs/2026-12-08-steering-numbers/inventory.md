@@ -177,3 +177,63 @@ The active owner-presence duration is `slot_allocator.presence.afk_min`. The old
 `conductor_window.open_min` and `backstop_human_idle_s` names are derived unit aliases of that setting.
 An alias write changes the canonical value; a canonical write removes the old independent rows.
 Historical acts and frozen migration inputs remain evidence and never decide a current reading.
+
+## Declared homes and their behaviour tests
+
+Each key below has one stored value. Use `./pipe settings <key>` to read that value.
+The seed records migration inputs; no runtime reader uses the seed as a fallback.
+
+| Store key | Behaviour test file under `src/RimMandrake/rimflow/` |
+|---|---|
+| `context.checkpoint_resume_max_tokens` | `selftest_steering_context.py` |
+| `context.holder_max_tokens` | `selftest_steering_context.py` |
+| `context.resume_max_tokens` | `selftest_steering_context.py` |
+| `coverage.faults` | `selftest_steering_judges.py` |
+| `coverage.not_covered` | `selftest_steering_judges.py` |
+| `coverage.row_reasks` | `selftest_steering_judges.py` |
+| `coverage.runs` | `selftest_steering_judges.py` |
+| `coverage.spend_tokens` | `selftest_steering_judges.py` |
+| `judge.bar_refusals` | `selftest_steering_judges.py` |
+| `judge.dead_forks` | `selftest_steering_judges.py` |
+| `judge.fault_retakes` | `selftest_steering_judges.py` |
+| `judge.fixer_context_tokens` | `selftest_steering_judges.py` |
+| `judge.malformed_limit` | `selftest_steering_judges.py` |
+| `judge.room_repairs` | `selftest_steering_judges.py` |
+| `mod_pipeline.fault_repairs_most` | `selftest_steering_retries.py` |
+| `mod_pipeline.ingame_continue_on_cap` | `selftest_steering_retries.py` |
+| `mod_pipeline.look_cal_tries` | `selftest_steering_retries.py` |
+| `mod_pipeline.repair_launch_most` | `selftest_steering_retries.py` |
+| `mod_pipeline.whole_job_max_fails` | `selftest_steering_retries.py` |
+| `modledger.lease_idle_minutes` | `selftest_steering_context.py` |
+| `modledger.packet_budget_tokens` | `selftest_steering_context.py` |
+| `role_schedule.seat_restart.bench.backstop_quiet_idle_s` | `selftest_steering_rest.py` |
+| `role_schedule.seat_restart.bench.backstop_quiet_tokens` | `selftest_steering_rest.py` |
+| `testing.art_eval.regen_rounds_before_escalate` | `selftest_steering_rest.py` |
+| `testing.code_review.full_review_quiet_hours` | `selftest_steering_rest.py` |
+| `testing.gpt_review.max_rounds_before_conditional_pass` | `selftest_steering_rest.py` |
+| `testing.mutation.full_min_stable_days` | `selftest_steering_rest.py` |
+| `testing.mutation.max_full_runs_per_target_per_week` | `selftest_steering_rest.py` |
+| `testing.mutation.workers` | `selftest_steering_rest.py` |
+| `testing.selftest.known_red_after_nights` | `selftest_steering_rest.py` |
+| `testing.selftest.known_red_max_age_days` | `selftest_steering_rest.py` |
+| `testing.selftest.nightly_catchup_attempts` | `selftest_steering_rest.py` |
+| `testing.selftest.red_fix_deadline_h` | `selftest_steering_rest.py` |
+| `testing.selftest.red_new_items_per_pass` | `selftest_steering_rest.py` |
+| `testing.selftest.red_rerun_budget_s` | `selftest_steering_rest.py` |
+| `testing.selftest.slow_test_flag_s` | `selftest_steering_rest.py` |
+| `testing.testq.fill_cap` | `selftest_steering_rest.py` |
+| `testq.estimate_default_s` | `selftest_steering_testq.py` |
+| `testq.fill_drop_rounds` | `selftest_steering_testq.py` |
+| `testq.fill_dry_retry_s` | `selftest_steering_testq.py` |
+| `testq.fill_dry_runs` | `selftest_steering_testq.py` |
+| `testq.tier_stay_bonus` | `selftest_steering_testq.py` |
+| `ticket_lane.alarm_load_per_core` | `selftest_steering_rest.py` |
+| `ticket_lane.gemini_desktop_max_live` | `selftest_steering_retries.py` |
+| `ticket_lane.gemini_max_live` | `selftest_steering_retries.py` |
+| `ticket_lane.gemini_tries` | `selftest_steering_retries.py` |
+| `ticket_lane.kind_bundles.N_INSTALL` | `selftest_steering_rest.py` |
+| `ticket_lane.kind_bundles.N_MECH` | `selftest_steering_rest.py` |
+| `ticket_lane.kind_bundles.N_T2` | `selftest_steering_rest.py` |
+| `ticket_lane.kind_bundles.N_T3` | `selftest_steering_rest.py` |
+| `ticket_lane.kind_bundles.heavy` | `selftest_steering_rest.py` |
+| `ticket_lane.kind_bundles.hold_hours` | `selftest_steering_rest.py` |

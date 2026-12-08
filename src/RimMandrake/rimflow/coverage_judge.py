@@ -192,7 +192,7 @@ RECORD_TEXT = (
     "`severity` says how bad it is: " + SEVERITY_TEXT + ". Each checklist row's `evidence` names the files its parts rest on, so every file "
     "you were given is cited by some row or gap. A refusal without these is itself refused and re-asked (only the "
     "broken records, up to the `coverage.row_reasks` control-store limit; read it with "
-    "`python3 src/RimMandrake/rimflow/control_settings.py settings coverage.row_reasks`); one still broken is "
+    "`./pipe settings coverage.row_reasks`); one still broken is "
     "kept on file as malformed and counts for nothing.\n\n"
     "A refusal binds only \"close this hole\". The numbers, day counts, wind bearings and methods you suggest are one "
     "way to close it, never a bar; the builder may close it another way. A number binds only if the owner said it. "
@@ -512,8 +512,8 @@ def delta_prompt(d, repo, dp, round_no):
             "listed its gaps; the Designer, or that judge itself, says it fixed some of them. You judge ONLY what is below. Read "
             "src/RimMandrake/rimflow/roles/designer_scene_contract.md (the proof-scene contract) first. Do not reread the "
             "concept's files whole: everything to judge is quoted here, and you open a file only at the place a claim's "
-            "evidence names, to check it. Do not read result.*.json, log.md, stage.json or any transcript. The second "
-            "not_covered verdict stops judging." % (rel, round_no),
+            "evidence names, to check it. Do not read result.*.json, log.md, stage.json or any transcript. "
+            "Read `./pipe settings coverage.not_covered` for the refusal stop line." % (rel, round_no),
             "", RULES_TEXT, "", REPAIR_LOOK + " " + REPAIR_HOW, "", JUDGE_FIX_TEXT,
             "", "## Gaps the Designer claims fixed (check each and answer its `repairs` row)"]
     for g in dp["claimed_gaps"]:
@@ -1674,7 +1674,7 @@ def prompt(d, repo, ids=(), prior=False, round_no=1):
         "material that did not change is advisory, it goes to the owner's short list and cannot send the mod back, so a "
         "gap you hold back is a gap that is lost. ")
     again += ("This is judge round %d. The control store decides when not_covered verdicts stop judging; "
-              "read `python3 src/RimMandrake/rimflow/control_settings.py settings coverage.not_covered`. The stop blocks it for the "
+              "read `./pipe settings coverage.not_covered`. The stop blocks it for the "
               "Conductor. " % round_no)
     return ((
         "You are the coverage judge for the RimMandrake concept at %(rel)s. You did not write it and you sign nothing "

@@ -1231,9 +1231,10 @@ def _bundle_transcript(sid, context, model):
 
 
 def bundle_restart(context, result="success (exited 0)", window=1000000, model="claude-opus-5-5", said="did group one",
-                   transcript=True):
+                   transcript=True, account_end=False):
     """One bundle run ends with two members open and one ticket waiting on the bundle; finish plans, the step launches.
     -> (the launch, the bundle record after it, the members, the joined ticket, the run's session id)."""
+    import control as C
     import work_bundle as WB
     clear_continuations()
     del LAUNCHES[:]
@@ -1253,7 +1254,14 @@ def bundle_restart(context, result="success (exited 0)", window=1000000, model="
                    env={"RM_WORK_BUNDLE": b["id"]}, next_act_owner="list_dispatch")
     blank = {"state": "proposed", "wait_until": None, "wait_ts": None, "refusal": None, "refusal_ts": None}
     facts = {m[0]: dict(blank, state="done"), m[1]: dict(blank), m[2]: dict(blank), joined: dict(blank)}
-    p = LOC.plan(rec, {"state": "done", "notes": []}, facts, now=T0 + 700, gates=BUNDLE_GATES)
+    if account_end:
+        # The prior segment closed A. This one saved at the account end without closing another member.
+        WB.store_write(dict(WB.store_read(b["id"]), units=b["units"] + [
+            {"unit": rec["unit"], "at": rec["at"], "kind": "restart", "ended_before": 1},
+        ]))
+    stop = {"act": "ct_fixture", "kind": "account_end", "mode": "at_easy_spot"} if account_end else None
+    with patch.object(C, "run_stop", return_value=stop):
+        p = LOC.plan(rec, {"state": "done", "notes": []}, facts, now=T0 + 700, gates=BUNDLE_GATES)
     if p.get("act") != "continue":
         return {"plan": p}, WB.store_read(b["id"]), m, joined, sid
     WB.store_write(dict(WB.store_read(b["id"]), state="restarting"))     # as finish's note_end writes it
@@ -1266,13 +1274,17 @@ def bundle_restart(context, result="success (exited 0)", window=1000000, model="
 
 
 def t_a_bundle_restart_resumes_its_session():
-    for end in ("success (exited 0)", "killed by the spend watchdog at its cap"):
-        L, b, m, joined, sid = bundle_restart(200000, result=end)
+    for end, account_end in (("success (exited 0)", False),
+                             ("killed by the spend watchdog at its cap", False),
+                             ("account end", True)):
+        result = "success (exited 0)" if account_end else end
+        L, b, m, joined, sid = bundle_restart(200000, result=result, account_end=account_end)
         ex = L.get("extra") or {}
         check("a-bundle-restart-resumes-its-session (%s): the restart resumes the ended run's session" % end,
               L.get("resume_session") == sid and ex.get("continue_how") == "resume", str((L.get("resume_session"), ex)))
         check("a-bundle-restart-resumes-its-session (%s): the bundle records the restart" % end,
-              any(u.get("kind") == "restart" for u in b.get("units") or []) and b.get("state") == "live", str(b))
+              b["units"][-1].get("kind") == "restart" and b["units"][-1].get("unit") == "rm-detached-bench-cont-1"
+              and b.get("state") == "live", str(b))
 
 
 def t_a_resumed_bundle_reads_its_members_from_the_restart():

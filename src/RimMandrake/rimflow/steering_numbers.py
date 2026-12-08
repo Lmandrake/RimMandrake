@@ -98,7 +98,7 @@ def config_faults(name, data, declarations):
     return faults
 
 
-def check(root=ROOT, *, guiding=None):
+def check(root=ROOT, *, guiding=None, configs=True):
     import control_settings as S
     root = Path(root)
     faults = []
@@ -130,7 +130,8 @@ def check(root=ROOT, *, guiding=None):
     for key in ("holder_context_ceiling_tokens", "packet_budget_tokens", "lease_idle_minutes"):
         if key in data:
             faults.append(f"{path.relative_to(root)}: {key}: remove the retired numeric source")
-    for name in ("list_dispatch.json", "dispatcher_schedule.json", "testing_policy.json"):
+    # The publish invocation inspects real source files. Behaviour tests inspect explicit config fixtures.
+    for name in (("list_dispatch.json", "dispatcher_schedule.json", "testing_policy.json") if configs else ()):
         path = root / "src/RimMandrake/rimflow" / name
         if not path.is_file():
             faults.append(f"{path.relative_to(root)}: missing settings source")

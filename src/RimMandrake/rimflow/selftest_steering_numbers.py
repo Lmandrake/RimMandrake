@@ -26,6 +26,20 @@ class SteeringNumbers(unittest.TestCase):
         self.assertFalse(N.text_faults("> Historical: the user was away after 20 minutes; AFK was the reading."))
         self.assertFalse(N.text_faults("Read ./pipe settings context.holder_max_tokens. A packet has 80 files."))
 
+    def test_coverage_briefs_point_to_store(self):
+        import coverage_judge as CJ
+
+        with patch.object(CJ.CT, "concept_rel", return_value="design/concepts/Probe"):
+            full = CJ.prompt(".", ".", round_no=1)
+            delta = CJ.delta_prompt(".", ".", {
+                "claims": [], "claimed_gaps": [], "changed": [], "carried": [], "ids": [],
+            }, 2)
+        for brief in (full, delta):
+            self.assertIn("./pipe settings coverage.not_covered", brief)
+            self.assertIn("./pipe settings coverage.row_reasks", brief)
+            self.assertNotIn("The second not_covered verdict stops judging", brief)
+            self.assertNotIn("control_settings.py settings coverage.", brief)
+
     def test_launchers_point_to_store(self):
         import detached_helper as DH
         import whole_jobs as WJ
@@ -58,8 +72,10 @@ def t_store_change_reaches_next_call():
 
 def t_brief_numbers_have_one_home():
     SteeringNumbers("test_brief_numbers_have_one_home").test_brief_numbers_have_one_home()
+    SteeringNumbers("test_coverage_briefs_point_to_store").test_coverage_briefs_point_to_store()
     SteeringNumbers("test_launchers_point_to_store").test_launchers_point_to_store()
-    faults = N.check(os.environ.get("RM_STEERING_CHECK_ROOT", N.ROOT))
+    # Production source JSON is checked by the standalone publish check; the unit controls above use fixtures.
+    faults = N.check(os.environ.get("RM_STEERING_CHECK_ROOT", N.ROOT), configs=False)
     assert not faults, "brief_numbers_have_one_home: " + "\n".join(faults)
 
 

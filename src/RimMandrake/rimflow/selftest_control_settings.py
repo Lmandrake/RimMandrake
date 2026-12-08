@@ -955,23 +955,34 @@ def t_each_migration_step_keeps_every_launch_decision(tmp):
         assert file_res["bundles"] == store_res["bundles"]
         # Tick sweep: compare mod launch decisions with old files vs migrated store (isolated child process).
         tick_probe = (
-            "import json, os, sys; from pathlib import Path; from unittest.mock import patch\n"
+            "import json, sqlite3, sys\n"
+            "from contextlib import closing\n"
+            "from pathlib import Path\n"
+            "from unittest.mock import patch\n"
             "sys.path[:0] = [sys.argv[1], sys.argv[2]]\n"
-            "import tick_sweep as TS, list_dispatch as LD, maturation_dispatch as MD\n"
+            "import tick_sweep as TS, list_dispatch as LD, maturation_dispatch as MD, control_settings as CS\n"
             "old_cfg = json.loads(Path(sys.argv[3]).read_text(encoding='utf-8'))\n"
             "old_mod = json.loads(Path(sys.argv[4]).read_text(encoding='utf-8'))\n"
-            "reg = TS.grid(quick=True)[0]\n"
-            "with patch.object(LD, 'load_cfg', lambda path=None: json.loads(json.dumps(old_cfg))), \\\n"
-            "     patch.object(MD, 'load_cfg', lambda path=None: json.loads(json.dumps(old_mod))):\n"
-            "    f_tick = TS.run_regime(reg, hours=4)\n"
-            "s_tick = TS.run_regime(reg, hours=4)\n"
-            "assert f_tick['stuck'] == s_tick['stuck'] == [], (f_tick['stuck'], s_tick['stuck'])\n"
-            "assert f_tick['rows'] == s_tick['rows'], 'tick_sweep rows differed between file and store'\n"
+            "migrated = Path(sys.argv[5]).as_uri() + '?mode=ro'\n"
+            "seed = CS.seed_fixture_store\n"
+            "def seed_from_migration(path):\n"
+            "    with closing(sqlite3.connect(migrated, uri=True)) as source, closing(sqlite3.connect(path)) as dest:\n"
+            "        source.backup(dest)\n"
+            "    seed(path)\n"
+            "with patch.object(CS, 'seed_fixture_store', seed_from_migration):\n"
+            "    for base, window in (('stale', 'calm'), ('mixed', 'calm'), ('mixed', 'account_shut_2h')):\n"
+            "        reg = TS.regime(base, window)\n"
+            "        with patch.object(LD, 'load_cfg', lambda path=None: json.loads(json.dumps(old_cfg))), \\\n"
+            "             patch.object(MD, 'load_cfg', lambda path=None: json.loads(json.dumps(old_mod))):\n"
+            "            f_tick = TS.run_regime(reg, hours=4)\n"
+            "        s_tick = TS.run_regime(reg, hours=4)\n"
+            "        assert f_tick['stuck'] == s_tick['stuck'] == [], (reg['name'], f_tick['stuck'], s_tick['stuck'])\n"
+            "        assert f_tick['rows'] == s_tick['rows'], (reg['name'], 'tick_sweep rows differed between file and store')\n"
         )
         import time_budget
         tick_run = subprocess.run(
             [sys.executable, "-c", tick_probe, str(ROOT / "src/RimMandrake/Utils"),
-             str(ROOT / "src/RimMandrake/rimflow"), str(fixture_file), str(mod_fixture)],
+             str(ROOT / "src/RimMandrake/rimflow"), str(fixture_file), str(mod_fixture), str(db)],
             capture_output=True, text=True, timeout=time_budget.CALL_S,
         )
         assert tick_run.returncode == 0, tick_run.stdout + tick_run.stderr

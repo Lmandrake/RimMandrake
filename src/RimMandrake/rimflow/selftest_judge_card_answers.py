@@ -23,6 +23,7 @@ import re
 import sys
 import subprocess
 import tempfile
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
@@ -115,12 +116,13 @@ def run_cases():
     CT.coverage_problem = lambda d, repo, tree: "no coverage signature"
     DS.exam_errors = lambda ex, d, st, repo=None: []
     CT.sign = lambda d, by, repo=None, **kw: []
-    CJ.CS.set_values({name: CJ.CS.DECLARATIONS[name].value_type.bounds[1] for name in
-                      ("coverage.not_covered", "coverage.runs", "coverage.spend_tokens")}, "selftest lifts coverage stops")
     real_status, CJ.RC.status = CJ.RC.status, (lambda family: "CALIBRATED")
-    env = {k: os.environ.get(k) for k in ("RM_REFUSAL_DIR", "RM_OPS_WATCH_DIR", "RM_DISPATCHER_STATE")}
+    env = {k: os.environ.get(k) for k in ("RM_REFUSAL_DIR", "RM_OPS_WATCH_DIR", "RM_DISPATCHER_STATE", "RM_CONTROL_DB")}
     try:
         with tempfile.TemporaryDirectory() as root:
+            os.environ["RM_CONTROL_DB"] = CJ.C.init(os.path.join(root, "control.db"), seed_settings=True)
+            CJ.CS.set_values({name: CJ.CS.DECLARATIONS[name].value_type.bounds[1] for name in
+                              ("coverage.not_covered", "coverage.runs", "coverage.spend_tokens")}, "selftest lifts coverage stops")
             ops = os.path.join(root, "ops")
             os.makedirs(ops)
             os.environ.update(RM_REFUSAL_DIR=os.path.join(root, "refusals"), RM_OPS_WATCH_DIR=ops,
@@ -177,6 +179,20 @@ def run_cases():
                 os.environ.pop(k, None)
             else:
                 os.environ[k] = v
+
+
+def run_cases_with_caller_store():
+    import control as C
+    import control_settings as CS
+
+    settings = ("coverage.not_covered", "coverage.runs", "coverage.spend_tokens")
+    with tempfile.TemporaryDirectory() as root:
+        db = C.init(os.path.join(root, "caller.db"), seed_settings=True)
+        with patch.dict(os.environ, {"RM_CONTROL_DB": db}):
+            before = CS.read_snapshot(settings)
+            run_cases()
+            after = CS.read_snapshot(settings)
+            check("the judge card selftest leaves its caller's stop limits alone", after == before, (before, after))
 
 
 def text_cases():
@@ -358,7 +374,7 @@ def calibration_cases():
 
 
 def main():
-    for f in (gate_cases, reader_cases, run_cases, text_cases, calibration_cases):
+    for f in (gate_cases, reader_cases, run_cases_with_caller_store, text_cases, calibration_cases):
         try:
             f()
         except Exception as e:  # noqa: BLE001 - the pre-fix code lacks the names; that is a failure, not a crash
