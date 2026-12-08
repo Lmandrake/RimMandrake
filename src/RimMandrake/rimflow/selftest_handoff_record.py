@@ -367,7 +367,10 @@ def t_a_late_record_gives_one_conductor_entry_per_receiver():
         w(p, table=t, ticket="T_LATE_%d" % n, evidence="run:x%d" % n)
     w(p, table=t, ticket="T_STOPPED", kind="run ended: killed by a pipe stop", writer="detached_helper",
       reason="killed-by-stop")
-    later = T0 + dt.timedelta(hours=TABLE["inbox_limit_h"]["default"] + 1)
+    # A stopped receiver must be reported after the boundary's 24-hour default.
+    early = T0 + dt.timedelta(hours=23)
+    assert H.inbox("Conductor", path=p, now=early, table=t) == [], "a record before 24 hours reached the Conductor"
+    later = T0 + dt.timedelta(hours=25)
     cond = H.inbox("Conductor", path=p, now=later, table=t)
     assert len(cond) == 1 and cond[0]["receiver"] == "list_dispatch" and cond[0]["count"] == 3, \
         "the Conductor's inbox holds %r" % [(c.get("key"), c.get("count")) for c in cond]
