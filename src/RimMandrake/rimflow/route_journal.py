@@ -79,16 +79,25 @@ def iso(t=None):
     return d.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def parse_iso(s):
+def parse_iso_reading(s):
+    """Return probe_result Answer: value(datetime), empty() for None, or could_not_look(cause) for invalid timestamp."""
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)
+    import probe_result as PR
     if s is None:
-        return None
-    if isinstance(s, (int, float)) and math.isfinite(s):
-        return dt.datetime.fromtimestamp(float(s), dt.timezone.utc)
+        return PR.empty()
+    if isinstance(s, (int, float)) and not isinstance(s, bool) and math.isfinite(s):
+        return PR.value(dt.datetime.fromtimestamp(float(s), dt.timezone.utc))
     try:
         t = dt.datetime.fromisoformat(str(s).strip().replace("Z", "+00:00"))
-    except (TypeError, ValueError):
-        return None
-    return t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc)
+    except (TypeError, ValueError) as exc:
+        return PR.could_not_look("invalid timestamp %r: %s" % (s, exc))
+    return PR.value(t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc))
+
+
+def parse_iso(s):
+    ans = parse_iso_reading(s)
+    return ans.value if ans.kind == "value" else None
 
 
 def _epoch(v):
@@ -490,27 +499,35 @@ def record_end(*, unit=None, job=None, outcome=None, cause="", landed_sha=None, 
 
 
 def safe_record_start(**kwargs):
-    """Non-raising wrapper for callers. Skips live journal when under test with no RM_ROUTE_JOURNAL."""
+    """Non-raising wrapper for callers. Returns entry dict, None if skipped under test, or probe_result.could_not_look."""
     if _skip_live_in_test(kwargs.get("path")):
         return None
     try:
         return record_start(**kwargs)
     except Exception as exc:  # noqa: BLE001 - a journal write failure never stops a start
+        if HERE not in sys.path:
+            sys.path.insert(0, HERE)
+        import probe_result as PR
         label = kwargs.get("unit") or kwargs.get("job") or "unknown"
-        print("route_journal: could not record start for %s: %s" % (label, exc), file=sys.stderr)
-        return None
+        msg = "route_journal: could not record start for %s: %s" % (label, exc)
+        print(msg, file=sys.stderr)
+        return PR.could_not_look(msg)
 
 
 def safe_record_end(**kwargs):
-    """Non-raising wrapper for callers. Skips live journal when under test with no RM_ROUTE_JOURNAL."""
+    """Non-raising wrapper for callers. Returns entry dict, None if skipped under test, or probe_result.could_not_look."""
     if _skip_live_in_test(kwargs.get("path")):
         return None
     try:
         return record_end(**kwargs)
     except Exception as exc:  # noqa: BLE001 - a journal write failure never stops an end
+        if HERE not in sys.path:
+            sys.path.insert(0, HERE)
+        import probe_result as PR
         label = kwargs.get("unit") or kwargs.get("job") or "unknown"
-        print("route_journal: could not record end for %s: %s" % (label, exc), file=sys.stderr)
-        return None
+        msg = "route_journal: could not record end for %s: %s" % (label, exc)
+        print(msg, file=sys.stderr)
+        return PR.could_not_look(msg)
 
 
 # ---- end classifiers for detached_helper, whole_jobs and codex_lane --------------------------------------------------

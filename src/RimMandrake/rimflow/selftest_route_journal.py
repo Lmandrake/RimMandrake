@@ -318,7 +318,8 @@ def t_journal_never_gates():
         )
     finally:
         sys.stderr = old_stderr
-    check(r1 is None and r2 is None, f"failed writes return None without raising: r1={r1}, r2={r2}")
+    check(getattr(r1, "kind", None) == "could_not_look" and getattr(r2, "kind", None) == "could_not_look",
+          f"failed writes return could_not_look without raising: r1={r1!r}, r2={r2!r}")
     note_out = err.getvalue()
     check("route_journal" in note_out, f"failed write must be noted on stderr, got: {note_out!r}")
     # Module exposes no gate/refuse/route/hold decision function.
