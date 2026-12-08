@@ -414,7 +414,34 @@ def return_showings(artifacts, root=None, transfer=fetch_showing):
             row["copy_retry"] = not isinstance(exc, (ValueError, FileExistsError))
 
 
-def record_end(iid, rec, result, end, now, path=None):
+def end_facts_of(unit, rec, now):
+    """-> (filing refusals left unanswered, files with a reader's significant finding left) for the run that ended: the
+    two facts the climb reads (left_open_continue.end_signature). [] for a fact that could not be read (it then says
+    "not read" nowhere: an unreadable look is never a finding). A flag is read for the whole window since the run began,
+    so a flag that another run set in that window counts for this one (climb_boundary.md, does not survive)."""
+    refused, finding = [], []
+    try:
+        import filing_gate as FG
+        left, _ = FG.read_refusals(unit, FG.state_dir())
+        refused = [str(r["id"]) for r in left or []]
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        import code_review_status as CRS
+        since = float(rec.get("at") or rec.get("queued_at") or now)
+        for path, flag in sorted(CRS.flags().items()):
+            when = HR.parse_iso(flag.get("ts"))
+            if when is not None and when.timestamp() >= since:
+                finding.append(path)
+    except Exception:  # noqa: BLE001
+        pass
+    return refused, finding
+
+
+def record_end(iid, rec, result, end, now, path=None, check=None):
+    """check: (verdict, detail) of the item's outcome check read after the run (holds | fails | unmeasured | a wrong
+    check), or None when the caller did not read it. The route, the check and the climb's other facts go into the
+    hand-off record's evidence (left_open_continue.end_evidence), and the record returns as ended["handoff"]."""
     import conductor_log_guard
     from detached_helper import conductor_log_path
     from model import stamp
@@ -447,6 +474,15 @@ def record_end(iid, rec, result, end, now, path=None):
     path = path or conductor_log_path()
     conductor_log_guard.refuse_if_test(path)
     tag = f"(slender job ended) [{unit}]"
+    import left_open_continue as LOC
+    request = (rec.get("request") or {}) if isinstance(rec, dict) else {}
+    verdict, detail = check or (None, "")
+    check_text = (None if not check else str(detail) if str(detail).startswith("wrong:") else
+                  verdict if verdict in ("holds", "fails") else "COULD NOT LOOK")
+    refused, finding = end_facts_of(unit, rec, now) if isinstance(rec, dict) else ([], [])
+    evidence = LOC.end_evidence(unit, status, request.get("provider") or "", request.get("model"), request.get("effort"),
+                                check=check_text, refused=refused, finding=finding)
+    handoff = {"evidence": evidence, "about": f"run:{unit}", "ticket": iid}
     text = (f"NEEDS CONDUCTOR {tag} {iid} on {host}: {status}. "
             f"Result on {host}: {LD._one(location, 300)}.{copy_note}")
     with open(path, "a+", encoding="utf-8") as log:
@@ -459,10 +495,11 @@ def record_end(iid, rec, result, end, now, path=None):
                 kind, outcome, reason = END_HANDOFFS.get(status, ("job ended: other state", "info", "-"))
                 # once_per_run: a live writer writes no line, so the log no longer shows the end was told; the
                 # journal does (the same run's record is kept, not repeated)
+                handoff["evidence"] = evidence
                 rec, _ = HR.write({"writer": "whole_jobs", "ticket": iid if ticket_state else None,
                                    "ticket_state": ticket_state, "about": f"run:{unit}",
                                    "kind": kind, "outcome": outcome, "reason": reason,
-                                   "evidence": f"run:{unit}", "text": text}, now=HR.parse_iso(stamp(now)),
+                                   "evidence": evidence, "text": text}, now=HR.parse_iso(stamp(now)),
                                   once_per_run=True)
             except (OSError, HR.Refused) as exc:
                 print(f"whole_jobs: could not write the hand-off for {unit}: {exc}", file=sys.stderr)
@@ -475,7 +512,7 @@ def record_end(iid, rec, result, end, now, path=None):
                     run_end_class.note_end({"kind": "slender", "unit": unit, "item": iid, "status": status}, True)
                 except Exception:  # noqa: BLE001 - classing changes no delivery
                     pass
-    ended = dict(outcome=status, why=why, ended=when, result_path=location, outside_paths=artifacts)
+    ended = dict(outcome=status, why=why, ended=when, result_path=location, outside_paths=artifacts, handoff=handoff)
     if (result or {}).get("never_started"):
         ended["never_started"] = True       # handed back before pickup: the Maturation tick spends no try on it
     return ended
@@ -567,6 +604,9 @@ def run(packet):
     else:
         (job / "whole.txt").touch()
         (job / "sandbox.txt").write_text((packet.get("sandbox") or "danger-full-access") + "\n", encoding="utf-8")
+        for name in ("model", "effort"):    # a climb's step names its model and effort (effort.py); none: the lane's default
+            if packet.get(name):
+                (job / f"{name}.txt").write_text(str(packet[name]) + "\n", encoding="utf-8")
     (job / "prompt.md").write_text(job_prompt(packet), encoding="utf-8")
     meta = dict(item=iid, provider=provider.capitalize(), unit=unit, at=now)
     if provider == "gemini":

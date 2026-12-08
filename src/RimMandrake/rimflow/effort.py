@@ -135,6 +135,115 @@ def model_up(model):
     return MODEL_UP.get(tier(model))
 
 
+# ---- the route table: every provider's models, rungs and efforts (RIMMANDRAKE_BUILD_CLIMB_FOR_STUCK_CODEX_AND_GEMINI_RUNS;
+# design/specs/2026-12-07-one-decider/design.md section 4.4 and 7). A route is a provider, a model family and an effort. The
+# climb (left_open_continue.ladder_step) reads only this table: effort up on the same route, another provider on the same
+# rung, a model on the next rung. Rung 1: Sonnet, the default Codex model, the default Gemini model. Rung 2: Opus and the
+# second model of Codex and of Gemini. Rung 3: Fable 5.2 alone.
+# Evidence for the Codex and Gemini rows (2026-12-07): the Codex default `gpt-6.1-sol` is the Dispatch worker's default
+# (~/dev/Dispatch/providers/chatgpt/bin/codex_worker.py) and `gpt-6.2-sol` is the model of the fresh reader (fresh_read_beside.READER_MODEL);
+# the Gemini default `gemini-4-neon-high` is gemini_lane.DEFAULT_MODEL, and Carbon is the only other Gemini family at full
+# strength: Dispatch's agy README scores Neon high 59.8 and xhigh 61.5, Carbon high 60.1 (it offers no xhigh), Hydrogen
+# "the fast tier" 50.8 (so it is not a rung). Carbon's rung is a guess [~60%]: the scores sit within noise of Neon's; the
+# daily review (design.md section 8) corrects this table when the records say so.
+PROVIDERS = ("claude", "codex", "gemini")
+# rung -> provider -> {family, start effort, top effort the climb reaches, launch model}. For Gemini the launch model is the
+# family and the effort joined (`gemini-4-neon-high`); for Codex it is `-m <model>` and `model_reasoning_effort`.
+RUNGS = {
+    1: {"claude": {"family": "sonnet", "start": "high", "top": "xhigh", "model": "sonnet"},
+        "codex": {"family": "gpt-6.1-sol", "start": "high", "top": "xhigh", "model": "gpt-6.1-sol"},
+        "gemini": {"family": "gemini-4-neon", "start": "high", "top": "xhigh", "model": None}},
+    2: {"claude": {"family": "opus", "start": "high", "top": "xhigh", "model": "opus"},
+        "codex": {"family": "gpt-6.2-sol", "start": "high", "top": "xhigh", "model": "gpt-6.2-sol"},
+        "gemini": {"family": "gemini-4-carbon", "start": "high", "top": "high", "model": None}},
+    3: {"claude": {"family": "fable", "start": "high", "top": "high", "model": "claude-fable-5-2"}},
+}
+# The order in which the climb offers another provider on the same rung: the two meters that expire unused first, Claude
+# last (its account is the scarcest). Not a limit: every provider on the rung is offered before the next rung.
+STEP_ORDER = ("codex", "gemini", "claude")
+_NO_MODEL = (None, "", "inherit", "config", "default")      # a Codex or Gemini run with no named model runs rung 1's
+
+
+def _family(provider, model):
+    """-> (family, effort named in the model or None) for a model as a launch spells it, else (None, None)."""
+    m = str(model or "")
+    if provider == "claude":
+        return tier(m), None
+    if provider == "codex":
+        return (RUNGS[1]["codex"]["family"] if m in _NO_MODEL else m), None
+    if provider == "gemini":
+        if m in _NO_MODEL:
+            m = RUNGS[1]["gemini"]["family"] + "-" + RUNGS[1]["gemini"]["start"]
+        for lv in ("xhigh", "high", "medium", "low"):
+            if m.endswith("-" + lv):
+                return m[:-len(lv) - 1], lv
+        return m, None
+    return None, None
+
+
+def rung_of(provider, model):
+    """-> the rung (1, 2, 3) of a provider's model, or None for a model that the table does not name (no step is guessed)."""
+    fam, _ = _family(provider, model)
+    for r, row in sorted(RUNGS.items()):
+        if provider in row and row[provider]["family"] == fam:
+            return r
+    return None
+
+
+def route_efforts(provider, rung):
+    """-> the efforts the climb walks on one route, lowest first: its start, then up to its top."""
+    row = (RUNGS.get(rung) or {}).get(provider)
+    if not row:
+        return []
+    i0, i1 = LEVELS.index(row["start"]), LEVELS.index(row["top"])
+    return list(LEVELS[i0:i1 + 1])
+
+
+def route(provider, model=None, lvl=None):
+    """-> (provider, family, effort) of a run's route, normalised, or None for a route the table does not name."""
+    if provider not in PROVIDERS:
+        return None
+    fam, named = _family(provider, model)
+    r = rung_of(provider, model)
+    if fam is None or r is None:
+        return None
+    eff = lvl or named or RUNGS[r][provider]["start"]
+    if eff not in LEVELS:
+        return None
+    return provider, fam, eff
+
+
+def route_key(provider, model=None, lvl=None):
+    """-> "provider/family/effort", the one spelling of a route in a job's tried list, or None for an unnamed route."""
+    got = route(provider, model, lvl)
+    return "/".join(got) if got else None
+
+
+def route_start(provider, rung):
+    """-> (launch model, start effort) of a provider on a rung, or None when the provider has no model there."""
+    row = (RUNGS.get(rung) or {}).get(provider)
+    return (launch_model(provider, rung, row["start"]), row["start"]) if row else None
+
+
+def launch_model(provider, rung, lvl=None):
+    """-> the model a launch of this route asks for (Gemini: its id with the effort), or None."""
+    row = (RUNGS.get(rung) or {}).get(provider)
+    if not row:
+        return None
+    if provider == "gemini":
+        return "%s-%s" % (row["family"], lvl or row["start"])
+    return row["model"]
+
+
+def effort_next(provider, model, lvl=None):
+    """-> the next effort on the same route, or None at the route's top."""
+    got = route(provider, model, lvl)
+    if got is None:
+        return None
+    walk = route_efforts(provider, rung_of(provider, model))
+    return walk[walk.index(got[2]) + 1] if got[2] in walk and walk.index(got[2]) + 1 < len(walk) else None
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("cmd", choices=("level", "args", "check"))

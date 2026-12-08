@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_climb_for_stuck_runs.py",
+  "seconds": 20,
+  "inputs": [
+    "src/RimMandrake/rimflow/effort.py",
+    "src/RimMandrake/rimflow/left_open_continue.py",
+    "src/RimMandrake/rimflow/codex_lane.py",
+    "src/RimMandrake/rimflow/whole_jobs.py",
+    "src/RimMandrake/rimflow/list_dispatch.json"
+  ],
+  "_why": "climb for stuck Codex and Gemini runs"
+}

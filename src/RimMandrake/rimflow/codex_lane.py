@@ -56,6 +56,10 @@ REVIEW_CHECK = "cmd:python3 src/RimMandrake/rimflow/new_machinery_review.py hold
 # an easy ticket (its check runs a selftest or an acceptance script) and a fresh read go to Gemini while Gemini's
 # leave line (`./acct can-use agy`) and its slots have room; else they take today's route. The control store's switch.
 GEMINI_FIRST = "ticket_lane.codex_lane.gemini_first"
+# The climb of a stuck job (RIMMANDRAKE_BUILD_CLIMB_FOR_STUCK_CODEX_AND_GEMINI_RUNS): the `climb` key of the codex_lane block of
+# list_dispatch.json; `"climb": false` turns it off. Ships on (the user's decision of 2026-12-07: "escalation as one
+# consequence of certain failure signatures"). A cfg that cannot be read is off, with its cause on the job.
+CLIMB = "codex_lane.climb"
 # Not a limit that ends work: after this many Gemini tries whose check did not hold, the ticket goes to an Opus run
 # (the order: "a Gemini run that fails its check twice hands the ticket to Opus with what it tried").
 GEMINI_TRIES = 2
@@ -1090,7 +1094,7 @@ def execute(cfg, cst, out, facts, now, fx=None):
             unit = unit_of(packet)
         attempt_record = dict(state="sent", job=job, unit=unit, at=now, kind=kind, whole=whole, host=host,
                               attempt=attempt, direct=bool(packet.get("direct")), voids=int(previous.get("voids") or 0))
-        for key in ("gemini_failed", "gemini_jobs"):     # the count of Gemini tries spans its attempts
+        for key in ("gemini_failed", "gemini_jobs", "routes_tried", "climb"):     # the Gemini tries and the climb's routes span the attempts
             if previous.get(key):
                 attempt_record[key] = previous[key]
         if check_first:
@@ -1259,23 +1263,134 @@ def reconcile_routed(cst, iid, now, fx, alive=unit_alive):
         return
     result = rec.get("remote_result") if rec.get("host") else result_of(rec["job"])
     end = (rec.get("remote_end") or {}) if rec.get("host") else (fx.get("whole_unit_end") or unit_end)(rec["unit"])
-    settle_routed(cst, iid, result, end, now, fx.get("routed_files"))
+    settle_and_climb(cst, iid, result, end, now, fx)
 
 
-def settle_routed(cst, iid, result, end, now, files=None):
+def settle_and_climb(cst, iid, result, end, now, fx=None):
+    """settle_routed, then the climb of a job whose end shows a failure signature of the work. The outcome check is read
+    once here, after the run (end_check), and the writer of the end's hand-off record states it."""
+    fx = fx or {}
+    ended = settle_routed(cst, iid, result, end, now, fx.get("routed_files"),
+                          check_reader=lambda: end_check(iid, now, fx))
+    if ended and ended.get("handoff"):
+        try:
+            climb_routed(cst, iid, ended, now, fx)
+        except Exception as exc:  # noqa: BLE001 - a climb that broke never loses the end: the job keeps it, by name
+            cst["items"][iid]["climb_waits"] = {"at": now, "why": "COULD NOT CLIMB: %s: %s" % (type(exc).__name__, _one(exc, 300))}
+    return ended
+
+
+def end_check(iid, now, fx):
+    """-> (verdict, detail) of the item's outcome check read now, in the dispatch clone, or None when it was not read (the
+    item is closed, has no check, or could not be read: a check that was not read is never a failed check)."""
+    if "end_check" in fx:
+        return fx["end_check"](iid)
+    try:
+        import list_dispatch as LD
+        it = ((hand_facts(iid, now).get("items") or {}).get(iid)) or {}
+        if not it.get("effect"):
+            return None
+        return run_check(it["effect"], LD.REPO)
+    except Exception as exc:  # noqa: BLE001
+        return ("unmeasured", "%s: %s" % (type(exc).__name__, _one(exc, 200)))
+
+
+def settle_routed(cst, iid, result, end, now, files=None, check_reader=None):
     from whole_jobs import change_file_block, record_end
 
     rec = cst["items"][iid]
     if (result or {}).get("state") == "queued" or (not result and rec.get("remote_refused")):
-        cst["items"][iid] = {**{key: rec[key] for key in ("request", "queued_at", "direct", "whole")},
+        cst["items"][iid] = {**{key: rec[key] for key in ("request", "queued_at", "direct", "whole", "routes_tried")
+                                if key in rec},
                              "state": "queued", "at": now, "voids": rec.get("voids", 0),
                              "why": result["why"] if result else rec["remote_refused"]}
-        return
-    ended = record_end(iid, rec, result, end, now)
+        return None
+    ended = record_end(iid, rec, result, end, now, check=check_reader() if check_reader else None)
     (files or change_file_block)(iid, rec["request"].get("paths") or [], False)
     if any(row.get("copy_retry") for row in ended["outside_paths"]):
         cst.setdefault("showing_retries", {})[rec["attempt"]] = {"item": iid, "paths": ended["outside_paths"]}
     rec.update(ended, state="whole_returned")
+    return ended
+
+
+# ---- the climb of a stuck job (design/specs/2026-12-07-one-decider/climb_boundary.md) -----------------------------------
+
+def climb_on(fx=None):
+    """-> True when the climb's switch is on: the `climb` key of list_dispatch.json's codex_lane block (absent: on). A cfg
+    that cannot be read is off (the job keeps its end)."""
+    fx = fx or {}
+    try:
+        if "enabled" in fx:
+            return bool(fx["enabled"]())
+        import list_dispatch as LD
+        return lane_cfg(LD.load_cfg()).get("climb", True) is not False
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def climb_order(iid, frm, to, why):
+    """Order the ticket to the provider that the climb goes to (`rimflow provider`, as return_to_claude does)."""
+    argv = [sys.executable, os.path.join(HERE, "cli.py"), "provider", iid, "--to", to, "--reason", why,
+            "--seat", "BENCH", "--publish"]
+    if frm:
+        argv[4:4] = ["--from", frm]
+    r = subprocess.run(argv, cwd=REPO, capture_output=True, text=True, timeout=GIT_TIMEOUT_S, stdin=subprocess.DEVNULL)
+    return r.returncode, (r.stdout + r.stderr).strip()
+
+
+def climb_routed(cst, iid, ended, now, fx=None):
+    """The job's end shows a failure signature of the work: it climbs one step (left_open_continue.climb_for_end).
+    A Codex or Gemini step is the same ticket queued again as a fresh whole job on the next route; a Claude step is the
+    ticket handed back to the Claude lane with the route in its reason (the lane picks the model: climb_boundary.md).
+    The job's list of routes tried rides on its lane record (routes_tried). -> the decision (act none | climb | waits |
+    conductor); a decision that is not made leaves the job as it ended, with the reason on its record."""
+    import left_open_continue as LOC
+
+    fx = fx or {}
+    if not climb_on(fx):
+        return {"act": "none", "why": "the climb switch %s is off" % CLIMB}
+    rec = cst["items"][iid]
+    request = rec.get("request") or {}
+    run = {"unit": rec.get("unit"), "item": iid, "provider": request.get("provider") or "codex",
+           "model": request.get("model"), "effort": request.get("effort"), "env": {}}
+    d = LOC.climb_for_end(ended.get("handoff"), run, tried=rec.get("routes_tried"), usable=fx.get("usable"))
+    if d["act"] == "none":
+        return d
+    tell = fx.get("conductor") or (lambda r, last, t: LOC.climb_conductor(r, last, t))
+    if d["act"] == "conductor":
+        rec["routes_tried"] = d["tried"]
+        rec["climb_ended"] = {"at": now, "tried": d["tried"]}
+        tell(run, d, now)
+        return d
+    reason = "climb (%s): %s; next route %s; tried: %s" % (d["signature"], d["why"], EF_KEY(d), ", ".join(d["tried"]))
+    reason = _one(reason, 900)
+    order = fx.get("to_claude") if d["provider"] == "claude" and fx.get("to_claude") else None
+    if order:
+        rc, out = order(iid, reason)
+    else:
+        rc, out = (fx.get("provider_order") or climb_order)(iid, None, d["provider"], reason)
+    if rc != 0:
+        waits = dict(d, act="waits", why="the climb to %s could not be done: %s" % (EF_KEY(d), _one(out, 300)))
+        rec["climb_waits"] = {"at": now, "why": waits["why"], "route": EF_KEY(d)}
+        tell(run, waits, now)
+        return waits
+    rec["routes_tried"] = d["tried"]
+    rec["climb"] = {"at": now, "step": d["step"], "to": EF_KEY(d), "why": d["why"]}
+    rec.pop("climb_waits", None)
+    if d["provider"] != "claude":
+        queue_routed(cst, iid, d["provider"], d["model"], None, now, brief=request.get("brief") or "",
+                     sandbox=request.get("sandbox"), paths=request.get("paths"), build_mod=request.get("build_mod"),
+                     effort=d["effort"])
+        cst["items"][iid].update(routes_tried=d["tried"], climb=rec["climb"], voids=rec.get("voids", 0))
+        cst["items"][iid]["why"] = "climbed: " + d["why"]
+    else:
+        rec["why"] = "climbed to the Claude lane: " + d["why"]
+    return d
+
+
+def EF_KEY(d):
+    import effort as EF
+    return EF.route_key(d["provider"], d["model"], d["effort"])
 
 
 def receive_routed_end(packet, now=None):
@@ -1296,7 +1411,7 @@ def receive_routed_end(packet, now=None):
         if (not rec or rec.get("state") != "sent" or not rec.get("request") or
                 rec.get("attempt") != packet["attempt"] or (rec.get("host") or ARCH) != packet["host"]):
             return {"settled": False}
-        settle_routed(lane, iid, packet["result"], packet["end"], now)
+        settle_and_climb(lane, iid, packet["result"], packet["end"], now)
         LD._write(os.path.join(directory, "state.json"), st)
         return {"settled": True}
 
@@ -1898,7 +2013,8 @@ def send(iid, brief="", sandbox=None, *, provider="codex", model=None, cfg=None,
         return out["rows"][0]
 
 
-def queue_routed(cst, iid, provider, model, host, now, *, brief="", sandbox=None, paths=None, build_mod=None):
+def queue_routed(cst, iid, provider, model, host, now, *, brief="", sandbox=None, paths=None, build_mod=None,
+                 effort=None):
     """Write one routed whole-job request in the lane state (`queued`, waiting for pickup): the record that `send`
     (`work_router.py send`) writes, and that the ticket lane writes for a ticket the router's plan gave to Gemini or
     Codex (list_dispatch.router_sends). dispatch_queued picks it up; every applied tick tries it again. -> the record."""
@@ -1909,6 +2025,8 @@ def queue_routed(cst, iid, provider, model, host, now, *, brief="", sandbox=None
                    preferred=host, paths=list(paths or ()))
     if build_mod:       # a Stage 3 build of this mod: never placed on the Work Desktop (whole_jobs.place)
         request["build_mod"] = build_mod
+    if effort:          # a climb names its effort (Codex: model_reasoning_effort; Gemini's is in its model id)
+        request["effort"] = effort
     recs = cst.setdefault("items", {})
     recs[iid] = dict(state="queued", why="waiting for pickup", at=now, queued_at=now, direct=True,
                      whole=True, request=request)
@@ -2141,7 +2259,8 @@ def job_sandbox(job_dir):
 
 def run_codex(cwd, prompt, result, events, spend, sandbox=None, **options):
     import agent_runner as AR
-    return AR.run(cwd, prompt, result, events, spend, sandbox=sandbox or "workspace-write", effort="high", **options)
+    effort = options.pop("effort", None) or "high"      # a climb's step names its effort (effort.py)
+    return AR.run(cwd, prompt, result, events, spend, sandbox=sandbox or "workspace-write", effort=effort, **options)
 
 
 def run_check(effect, root):

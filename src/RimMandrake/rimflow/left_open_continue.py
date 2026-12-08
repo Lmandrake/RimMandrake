@@ -457,31 +457,181 @@ def stuck_why(text):
     return True, "the note names no cause outside the work"
 
 
-def ladder_step(rec, why):
-    """-> the ladder's next step for a stuck run: {"step": effort | model | conductor, "model", "effort", "why"}.
-    high -> xhigh on the same model and session; at xhigh, the next model FRESH at high (Sonnet -> Opus -> Fable 5.2);
-    a Fable run goes to the Conductor (the fleet allows one Fable attempt on a ticket). -> None for a run the ladder
-    does not climb: a model of no tier (no step is guessed for it) or a blind role (its verdict is calibrated for its
-    model and effort, and its point is not to carry on another's work)."""
+def provider_usable(provider, reader=None):
+    """-> False only when the account plan says NO for this provider's meter (`./acct can-use codex|agy`: under its
+    line); a line that cannot be read is not a NO (a measurement that is missing is no finding about the provider), and
+    Claude's own gate is the launch's (ACCOUNT GATE), not this step's."""
+    acct = {"codex": "codex", "gemini": "agy"}.get(provider)
+    if acct is None:
+        return True
+    try:
+        if reader is None:
+            import account_plan as AP
+            reader = AP.meter_answer
+        code, _ = reader(acct)
+    except Exception:  # noqa: BLE001  a line that cannot be read does not skip a provider
+        return True
+    return code != 1
+
+
+def ladder_step(rec, why, tried=None, providers=None, usable=None):
+    """-> the ladder's next step for a stuck run: {"step": effort | provider | model | conductor, "provider", "model",
+    "effort", "rung", "tried", "why"}. One ladder for every provider (effort.py holds the one route table):
+      1. a higher effort on the same model (high -> xhigh; a Gemini model is named with its effort);
+      2. another provider on the same rung, as a fresh run (providers: the run's own provider only, for a Claude run that
+         the helper's plan() climbs, which keeps its own door; every provider for a Codex or Gemini end);
+      3. a model on the next rung, as a fresh run (Sonnet -> Opus -> Fable 5.2 as before; Codex and Gemini have rungs 1-2);
+      4. the Conductor, with the list of the routes tried. Fable 5.2 is the top (the fleet allows one attempt).
+    tried: the job's routes so far (effort.route_key); no route is offered twice. A provider under its account line
+    (usable(provider) False) is skipped and is not added to tried. -> None for a run the ladder does not climb: a model
+    of no rung (no step is guessed for it) or a blind role (its verdict is calibrated for its model and effort, and its
+    point is not to carry on another's work)."""
     import effort as EF
+    provider = rec.get("provider") or "claude"
     model = rec.get("model")
-    if EF.tier(model) is None or blind_role(rec, rec.get("item")):
+    if EF.route(provider, model, None) is None or blind_role(rec, rec.get("item")):
         return None
     try:
-        cur = EF.level(model, rec.get("effort"))
+        cur = EF.level(model, rec.get("effort")) if provider == "claude" else (
+            EF.route(provider, model, rec.get("effort"))[2])
     except EF.UnderFloor:
         cur = EF.FLOOR      # an old record under the floor climbs from the floor
-    if EF.tier(model) == "fable":
-        return {"step": "conductor", "model": model, "effort": cur,
-                "why": "%s; %s is the top of the ladder, so it goes to the Conductor" % (why, model)}
-    nxt = EF.up(cur)
+    rung = EF.rung_of(provider, model)
+    seen = list(tried or [])
+    key = EF.route_key(provider, model, cur)
+    if key not in seen:
+        seen.append(key)
+    providers = tuple(providers or (("claude",) if provider == "claude" else EF.PROVIDERS))
+    usable = usable or provider_usable
+
+    def step(kind, p, r, lvl, model_out=None):
+        lm = model_out or EF.launch_model(p, r, lvl)
+        out_key = EF.route_key(p, lm, lvl)
+        if out_key is None or out_key in seen:
+            return None
+        return {"step": kind, "provider": p, "model": lm, "effort": lvl, "rung": r, "tried": seen + [out_key],
+                "why": ""}
+
+    def said(got, text):
+        got["why"] = "%s: %s" % (why, text)
+        return got
+    nxt = EF.effort_next(provider, model, cur)
     if nxt:
-        return {"step": "effort", "model": model, "effort": nxt,
-                "why": "%s: effort up, %s -> %s, same model %s" % (why, cur, nxt, model)}
-    m2 = EF.model_up(model)
-    lvl = EF.level(m2, hard=True)       # stuck work is a hard problem by definition: Fable 5.2 starts at high here
-    return {"step": "model", "model": m2, "effort": lvl,
-            "why": "%s at %s: model up, %s -> %s at %s, fresh from its progress record" % (why, cur, model, m2, lvl)}
+        got = step("effort", provider, rung, nxt, model_out=model if provider != "gemini" else None)
+        if got:
+            return said(got, "effort up, %s -> %s, same model %s" % (cur, nxt, got["model"]))
+    for p in [x for x in EF.STEP_ORDER if x in providers and x != provider]:
+        start = EF.route_start(p, rung)
+        if not start or (p != "claude" and usable(p) is False):
+            continue
+        got = step("provider", p, rung, start[1], model_out=start[0])
+        if got:
+            return said(got, "another provider on rung %d, fresh: %s -> %s %s at %s" % (rung, provider, p, start[0], start[1]))
+    for r in sorted(x for x in EF.RUNGS if x > rung):
+        for p in [provider] + [x for x in EF.STEP_ORDER if x != provider]:
+            start = EF.route_start(p, r)
+            if p not in providers or not start or (p != provider and p != "claude" and usable(p) is False):
+                continue
+            lvl = EF.level(start[0], hard=True) if p == "claude" else start[1]   # stuck work is hard: Fable starts at high
+            got = step("model", p, r, lvl, model_out=start[0])
+            if got:
+                return said(got, "at %s: model up, %s -> %s at %s, fresh from its progress record" % (cur, model, start[0], lvl))
+    return {"step": "conductor", "provider": provider, "model": model, "effort": cur, "rung": rung, "tried": seen,
+            "why": "%s; %s is the top of the ladder, so it goes to the Conductor (tried: %s)" % (
+                why, model, ", ".join(seen))}
+
+
+# ---- the climb of a job whose run ended (RIMMANDRAKE_BUILD_CLIMB_FOR_STUCK_CODEX_AND_GEMINI_RUNS; design/specs/
+# 2026-12-07-one-decider/climb_boundary.md). The writer of a run's end states the facts below in its hand-off record's
+# evidence, in this one spelling; the climb reads the record, never the run's prose.
+
+def _clean(x):
+    return " ".join(str(x).replace(";", ",").split())
+
+
+def end_evidence(unit, ended_by, provider, model, effort, check=None, refused=(), finding=()):
+    """-> the evidence text of a run's end: the run, how it ended, its route, the outcome check's reading, each filing
+    refusal left unanswered, and each file with a reader's significant finding still on it. A fact the writer could not
+    read is written "not read" (never as a failure)."""
+    import effort as EF
+    parts = ["run:%s" % unit, "ended by: %s" % _clean(ended_by),
+             "route: %s" % (EF.route_key(provider, model, effort) or "unnamed"),
+             "check: %s" % (_clean(check) if check else "not read")]
+    parts += ["refused, left unanswered: %s" % _clean(x) for x in refused or ()]
+    parts += ["reader finding left: %s" % _clean(x) for x in finding or ()]
+    return "; ".join(parts)
+
+
+def end_facts(evidence):
+    """-> {ended_by, route, check, refused: [ids], finding: [paths]} read from an end's evidence; a fact that is not
+    there reads "not read" or an empty list."""
+    out = {"ended_by": "not read", "route": None, "check": "not read", "refused": [], "finding": []}
+    for seg in str(evidence or "").split("; "):
+        if seg.startswith("ended by: "):
+            out["ended_by"] = seg[len("ended by: "):]
+        elif seg.startswith("route: "):
+            out["route"] = seg[len("route: "):]
+        elif seg.startswith("check: "):
+            out["check"] = seg[len("check: "):]
+        elif seg.startswith("refused, left unanswered: "):
+            out["refused"].append(seg[len("refused, left unanswered: "):])
+        elif seg.startswith("reader finding left: "):
+            out["finding"].append(seg[len("reader finding left: "):])
+    return out
+
+
+def end_signature(facts):
+    """-> (name | None, why). A failure signature of the WORK, on a run that ended by itself: the outcome check failed;
+    a filing refusal about the work has no answer; a reader's significant finding is still there after the repair. Not a
+    signature, ever: a red test during the work, a fault of the system (a kill, a hang guard, a missing program, a
+    sign-in fault: the run did not end by itself), a wrong check, a check that could not look, a stop by a person."""
+    ended = str(facts.get("ended_by") or "")
+    if not (ended.startswith("done") or ended.startswith("success")):
+        return None, "the run did not end by itself (%s): a fault of the system or a stop, not of the work" % (ended or "not read")
+    check = str(facts.get("check") or "")
+    if check == "fails":
+        return "check-failed", "the outcome check failed after the run"
+    if facts.get("refused"):
+        return "refusal-open", "a filing refusal about the work has no answer (%s)" % ", ".join(facts["refused"])
+    if facts.get("finding"):
+        return "finding-open", "a reader's significant finding is still there after the repair (%s)" % ", ".join(facts["finding"])
+    return None, "no failure signature of the work (check: %s)" % (check or "not read")
+
+
+def climb_for_end(record, rec, tried=None, usable=None):
+    """-> {act: none | climb | conductor, why, ...}: the one step a job climbs when a run of any provider ended. record:
+    the end's hand-off record (its evidence); rec: the run (provider, model, effort, unit, item, env); tried: the job's
+    list of routes. A climb that is not decided is act none with its reason: the job keeps its end."""
+    facts = end_facts((record or {}).get("evidence"))
+    name, why = end_signature(facts)
+    if name is None:
+        return {"act": "none", "why": why}
+    if blind_role(rec, rec.get("item")):
+        return {"act": "none", "why": "a blind judge does not climb: its refusal is about the maker's work"}
+    import effort as EF
+    step = ladder_step(rec, why, tried, providers=EF.PROVIDERS, usable=usable)
+    if step is None:
+        return {"act": "none", "why": "its model has no rung in effort.py: no step is guessed"}
+    return dict(step, act="conductor" if step["step"] == "conductor" else "climb", signature=name)
+
+
+def climb_conductor(rec, decision, now, log_path=None):
+    """One line in the Conductor log for a job whose climb is at its end (every route tried) or cannot be done (act waits),
+    once per job and cause. The line carries the list of the routes tried."""
+    waits = decision.get("act") == "waits"
+    lead = "CLIMB WAITS" if waits else "STUCK JOB at the ladder's end"
+    text = ("%s: %s on %s (last route %s). %s. Routes tried: %s. Nothing is filed." % (
+        lead, rec.get("unit"), rec.get("item"), (decision.get("tried") or ["?"])[-1], decision.get("why"),
+        ", ".join(decision.get("tried") or [])))
+    path = log_path or DH.conductor_log_path()
+    try:
+        with open(path, encoding="utf-8") as f:
+            if "EFFORT LADDER: %s: %s on %s " % (lead, rec.get("unit"), rec.get("item")) in f.read():
+                return path
+    except OSError:
+        pass
+    DH.conductor_line(text, now, log_path, head="EFFORT LADDER")
+    return path
 
 
 def raise_first(rec, p, now, log_path=None, root=None):

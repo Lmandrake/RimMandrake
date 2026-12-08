@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-07-one-decider/climb_boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_climb_for_stuck_runs.py"
+}
