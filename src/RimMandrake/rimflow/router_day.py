@@ -60,6 +60,7 @@ ARCH, STEVE = R.ARCH, R.STEVE
 CHECK = "cmd:python3 src/RimMandrake/rimflow/selftest_some_tool.py"
 
 DEFAULT_BINDS = [True]
+DEFAULT_CLIMB = [True]
 COPIES = [
     "the launch of a Claude run (a fake door runs detached_helper._journal_detached_start, not the systemd launch)",
     "the end of a Claude run (a fake door runs detached_helper._journal_detached_end and writes the hand-off record with "
@@ -91,8 +92,9 @@ def meter(left, line=None, state="MEASURED"):
 class Day:
     """The fake world and the real tick."""
 
-    def __init__(self, name, binds=None, climb=True):
+    def __init__(self, name, binds=None, climb=None):
         binds = DEFAULT_BINDS[0] if binds is None else binds
+        climb = DEFAULT_CLIMB[0] if climb is None else climb
         self.name, self.binds, self.climb = name, binds, climb
         self.now = T0
         self.items = {}          # iid -> facts item
@@ -346,6 +348,7 @@ class Day:
     def end_run(self, run, fate):
         iid, unit = run["item"], run["unit"]
         self.live.pop(unit, None)
+        run["ended"] = self.now
         if run["provider"] == "claude":
             self.end_claude(run, fate)
         else:
@@ -504,16 +507,13 @@ class Day:
         hs = HR.read_events() if os.path.exists(os.environ["RM_HANDOFF_JOURNAL"]) else []
         recs = [e for e in hs if isinstance(e, dict)]
         starts = [e for e in j]
-        dup = {}
-        for r in self.all_runs:
-            dup.setdefault(r["item"], []).append(r)
-        # a duplicate start: two runs of one item that were live at the same moment
+        # Each later launch overlaps any earlier run of the ticket that had yet to end.
+        prior_runs = {}
         dups = 0
-        for iid, rs in dup.items():
-            for a in rs:
-                for b in rs:
-                    if a is not b and a["started"] < b["started"] < a.get("ended", 1e18) and a["unit"] in self.live:
-                        dups += 1
+        for run in self.all_runs:
+            prior = prior_runs.setdefault(run["item"], [])
+            dups += sum("ended" not in other or run["started"] < other["ended"] for other in prior)
+            prior.append(run)
         outs = [str(e.get("outcome")) for e in starts]
         real = [r for r in recs if r.get("writer") != "handoff_assess"]
         reasons = {}
@@ -610,7 +610,7 @@ def fate_for(seed):
     return f
 
 
-def scenario_ordinary(binds=True):
+def scenario_ordinary(binds=None):
     d = Day("ordinary", binds=binds)
     d.cfg["claude_pause"] = {"on": True, "reason": "his order of about 12:05 AM PST 2026-12-06: shift the majority of the work to Gemini now"}
     d.accounts["steven"] = meter(33.0, 30.0)
@@ -806,17 +806,30 @@ def main(argv=None):
     day.add_argument("--binds", choices=("on", "off"), default=None)
     day.add_argument("--set", dest="settings", action="append", default=[], metavar="KEY=on|off")
     day.add_argument("--quiet", action="store_true", help="print the readings, not the steps")
+    day.add_argument("--json", action="store_true", help="print the reports as a JSON array")
     a = ap.parse_args(argv)
     st = parse_settings(a.settings)
     if a.binds is not None:
         st.setdefault("router.binds", a.binds == "on")
-    for name in a.cases:
-        DEFAULT_BINDS[0] = st.get("router.binds", True)
-        d = SCENARIOS[name]()
-        if "climb" in st:
-            raise SystemExit("--set climb=on|off is not wired yet: the climb is a setting of the lane (list_dispatch.json)")
-        print("== %s (router.binds %s)" % (name, "on" if DEFAULT_BINDS[0] else "off"))
-        report(d, steps=not a.quiet)
+    binds = st.get("router.binds", True)
+    saved_binds, saved_climb = DEFAULT_BINDS[0], DEFAULT_CLIMB[0]
+    DEFAULT_BINDS[0], DEFAULT_CLIMB[0] = binds, st.get("climb", True)
+    reports = []
+    try:
+        for name in a.cases:
+            d = SCENARIOS[name]()
+            if a.json:
+                row = dict(d.readings(), scenario=name, router_binds=d.binds, climb=d.climb, copies=COPIES)
+                if not a.quiet:
+                    row["steps"] = d.steps
+                reports.append(row)
+            else:
+                print("== %s (router.binds %s)" % (name, "on" if d.binds else "off"))
+                report(d, out=sys.stdout, steps=not a.quiet)
+    finally:
+        DEFAULT_BINDS[0], DEFAULT_CLIMB[0] = saved_binds, saved_climb
+    if a.json:
+        print(json.dumps(reports))
     return 0
 
 

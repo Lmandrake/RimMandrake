@@ -4,9 +4,13 @@
 Runs router_day.py (the real lane, router, climb, journal and hand-off code against a fake clock, machines and
 accounts) through the scenarios of the ticket, with router.binds on and off. Never touches live state.
 """
+import contextlib
+import io
+import json
 import os
 import subprocess
 import sys
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -116,16 +120,82 @@ def t_copy_matches_live_reading():
     assert facts["ended_by"] == "done" and facts["check"] == "holds" and facts["route"] == "gemini/gemini-4-neon/high"
 
 
+def t_duplicate_starts_counts_finished_overlaps():
+    for starts, ends, expected in (
+        ((0, 0), (20, 25), 1),
+        ((0, 10), (20, 25), 1),
+        ((0, 20), (20, 25), 0),
+    ):
+        d = RD.Day("duplicate_starts")
+        first, second = [
+            dict(item="TICKET", unit="unit-%d" % n, provider="claude", started=RD.T0 + start * 60)
+            for n, start in enumerate(starts)
+        ]
+        d.all_runs.append(first)
+        d.live[first["unit"]] = first
+        with patch.object(d, "end_claude"):
+            if starts[1] < ends[0]:
+                d.all_runs.append(second)
+                d.live[second["unit"]] = second
+            d.now = RD.T0 + ends[0] * 60
+            d.end_run(first, "lands")
+            if starts[1] >= ends[0]:
+                d.all_runs.append(second)
+                d.live[second["unit"]] = second
+            d.now = RD.T0 + ends[1] * 60
+            d.end_run(second, "lands")
+        assert d.readings()["duplicate_starts"] == expected, (starts, ends, expected)
+
+
+def t_ordinary_honors_binds_off():
+    seen = set()
+
+    def tick(d):
+        seen.add(d.fx()["router_binds"]())
+
+    with patch.object(RD, "DEFAULT_BINDS", [True]), patch.object(RD.Day, "tick", tick):
+        with contextlib.redirect_stdout(io.StringIO()):
+            assert RD.main(["day", "ordinary", "--binds", "off"]) == 0
+    assert seen == {False}, seen
+
+
+def t_day_prints_json():
+    out = io.StringIO()
+    with patch.object(RD.Day, "tick"), contextlib.redirect_stdout(out):
+        assert RD.main(["day", "burst", "account_line", "--json"]) == 0
+    rows = json.loads(out.getvalue())
+    assert [row["scenario"] for row in rows] == ["burst", "account_line"], rows
+    assert all(row["jobs_started"] == 0 and row["copies"] == RD.COPIES for row in rows), rows
+
+
+def t_day_applies_climb_before_first_tick():
+    seen = set()
+
+    def tick(d):
+        seen.add((d.cfg["codex_lane"]["climb"], d.fx()["enabled"]()))
+
+    with patch.object(RD.Day, "tick", tick), contextlib.redirect_stdout(io.StringIO()):
+        assert RD.main(["day", "climb_once", "--set", "climb=off"]) == 0
+    assert seen == {(False, False)}, seen
+
+
 def main():
     failed = 0
-    for fn in (t_all_present_cases_still_pass, t_bound_day_has_no_duplicate_start, t_stuck_gemini_job_climbs_in_the_sim, t_finished_work_wakes_nobody, t_two_settings_compare, t_bound_burst_respects_gemini_slots, t_a_day_leaves_no_record_to_a_receiver_that_reads_none, t_sim_writes_no_live_state, t_copy_matches_live_reading):
+    tests = (
+        t_all_present_cases_still_pass, t_bound_day_has_no_duplicate_start, t_stuck_gemini_job_climbs_in_the_sim,
+        t_finished_work_wakes_nobody, t_two_settings_compare, t_bound_burst_respects_gemini_slots,
+        t_a_day_leaves_no_record_to_a_receiver_that_reads_none, t_sim_writes_no_live_state, t_copy_matches_live_reading,
+        t_duplicate_starts_counts_finished_overlaps, t_ordinary_honors_binds_off, t_day_prints_json,
+        t_day_applies_climb_before_first_tick,
+    )
+    for fn in tests:
         try:
             fn()
             print("ok   %s" % fn.__name__)
-        except Exception as exc:  # noqa: BLE001 - report every scenario
+        except (Exception, SystemExit) as exc:  # noqa: BLE001 - report every scenario
             failed += 1
             print("FAIL %s: %s: %s" % (fn.__name__, type(exc).__name__, str(exc)[:500]))
-    print("%d of %d router-simulation scenarios passed" % (9 - failed, 9))
+    print("%d of %d router-simulation scenarios passed" % (len(tests) - failed, len(tests)))
     return 1 if failed else 0
 
 
