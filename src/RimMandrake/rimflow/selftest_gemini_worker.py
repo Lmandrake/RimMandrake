@@ -2527,21 +2527,26 @@ def t_unretryable_kept_whole_job_voids_running_receipt_and_launchd_sets_clear_fi
 
     # LaunchAgent plist template and install_launchd.sh set CLEAR_FINDINGS_TOOLS with no unreplaced placeholders
     gw_dir = Path(GW.REPO) / "infrastructure" / "agents" / "gemini_worker"
-    tmpl_text = (gw_dir / "com.mandrake.rimmandrake-gemini-worker.plist.tmpl").read_text(encoding="utf-8")
+    template = gw_dir / "com.mandrake.rimmandrake-gemini-worker.plist.tmpl"
     install_text = (gw_dir / "install_launchd.sh").read_text(encoding="utf-8")
-    rendered = tmpl_text
-    for k, v in (
-        ("__REPO__", "/Users/example/dev/RimMandrake"),
-        ("__HOME__", "/Users/example"),
-        ("__STATE_DIR__", "/Users/example/ClaudeWork/gemini_worker"),
-        ("__PYTHON3__", "/usr/bin/python3"),
-    ):
-        rendered = rendered.replace(k, v)
-    leftover = _re.findall(r"__[A-Z0-9_]+__", rendered)
+    renderer = install_text.split("<<'PY'\n", 1)[1].split("\nPY\n", 1)[0]
+    home = "/Users/example"
+    repo = home + "/Work & Tools/rimmandrake"
+    state = home + "/ClaudeWork/gemini_worker"
+    with tempfile.TemporaryDirectory() as temp_dir:
+        destination = Path(temp_dir) / "worker.plist"
+        subprocess.run(
+            [sys.executable, "-", str(template), str(destination), repo, home, state, sys.executable],
+            input=renderer, text=True, check=True,
+        )
+        rendered = destination.read_bytes()
+    leftover = _re.findall(rb"__[A-Z0-9_]+__", rendered)
     assert not leftover, "unreplaced placeholders survived in rendered plist: %r" % (leftover,)
-    plist = plistlib.loads(rendered.encode("utf-8"))
+    plist = plistlib.loads(rendered)
+    assert plist["WorkingDirectory"] == repo, plist
+    assert plist["ProgramArguments"][2:5] == ["run", "--repo", repo], plist
     env_vars = plist.get("EnvironmentVariables") or {}
-    assert env_vars.get("CLEAR_FINDINGS_TOOLS") == "/Users/example/dev/MandrakeWorkflows/skills/clear-findings/tools", env_vars
+    assert env_vars.get("CLEAR_FINDINGS_TOOLS") == home + "/dev/MandrakeWorkflows/skills/clear-findings/tools", env_vars
     assert "CLEAR_FINDINGS_TOOLS" in install_text, "install_launchd.sh must reference CLEAR_FINDINGS_TOOLS"
 
 

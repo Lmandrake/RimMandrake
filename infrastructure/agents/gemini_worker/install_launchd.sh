@@ -17,6 +17,8 @@ mkdir -p "$HOME/Library/LaunchAgents" "$STATE_DIR/logs"
 
 "$PYTHON3" - "$TMPL" "$DEST" "$REPO" "$HOME" "$STATE_DIR" "$PYTHON3" <<'PY'
 import sys
+from xml.sax.saxutils import escape
+
 tmpl_path, dest_path, repo, home, state_dir, py3 = sys.argv[1:7]
 with open(tmpl_path, encoding="utf-8") as f:
     text = f.read()
@@ -26,7 +28,7 @@ for key, val in (
     ("__STATE_DIR__", state_dir),
     ("__PYTHON3__", py3),
 ):
-    text = text.replace(key, val)
+    text = text.replace(key, escape(val))
 with open(dest_path, "w", encoding="utf-8") as f:
     f.write(text)
 PY
