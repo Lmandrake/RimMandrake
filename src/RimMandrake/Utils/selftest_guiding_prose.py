@@ -520,6 +520,7 @@ def t_the_recheck_sees_a_dead_check():
 
 
 def t_the_lint_is_found_in_its_home_repo():
+    import time_budget
     with tempfile.TemporaryDirectory() as home:
         tools = os.path.join(home, "dev", "MandrakeWorkflows", "skills", "clear-findings", "tools")
         os.makedirs(tools)
@@ -528,14 +529,14 @@ def t_the_lint_is_found_in_its_home_repo():
         env["HOME"] = home
         code = "import sys; sys.path.insert(0, sys.argv[1]); import rule_doc_lint as R; print(R.CLARIFY_DIR)"
         r = subprocess.run([sys.executable, "-c", code, os.path.join(TOP, SPEC)], capture_output=True, text=True,
-                           env=env, timeout=60)
+                           env=env, timeout=time_budget.CALL_S)
         check(r.stdout.strip() == tools, "home repo: with no skill link the lint reads the skill's home repo (%s)"
               % (r.stdout + r.stderr)[-300:])
         link = os.path.join(home, ".claude", "skills", "clear-findings", "tools")
         os.makedirs(link)
         open(os.path.join(link, "clarify.py"), "w").close()
         r = subprocess.run([sys.executable, "-c", code, os.path.join(TOP, SPEC)], capture_output=True, text=True,
-                           env=env, timeout=60)
+                           env=env, timeout=time_budget.CALL_S)
         check(r.stdout.strip() == link, "home repo: the skill link comes first (%s)" % (r.stdout + r.stderr)[-300:])
 
 

@@ -1094,6 +1094,16 @@ def t_publish_probe_hang_guard_is_ten_times_the_longest_seen_start():
     assert not problems, problems
 
 
+def t_a_take_with_no_end_and_no_live_job_is_released_at_pass_start():
+    import selftest_gemini_worker_slots as S
+    S.t_a_take_with_no_end_and_no_live_job_is_released_at_pass_start()
+
+
+def t_a_slot_repairs_its_faults_of_form_and_the_job_goes_on():
+    import selftest_gemini_worker_slots as S
+    S.t_a_slot_repairs_its_faults_of_form_and_the_job_goes_on()
+
+
 def t_slots_run_multiple_tickets_in_isolated_checkouts_within_cap():
     import selftest_gemini_worker_slots as S
     S.t_slots_run_multiple_tickets_in_isolated_checkouts_within_cap()
@@ -2371,6 +2381,8 @@ def main():
         t_slots_run_multiple_tickets_in_isolated_checkouts_within_cap,
         t_a_slot_clones_and_catches_up_from_the_coordinator_on_this_disk,
         t_a_slot_whose_sync_fails_retries_and_a_sync_end_is_no_stalled_session,
+        t_a_take_with_no_end_and_no_live_job_is_released_at_pass_start,
+        t_a_slot_repairs_its_faults_of_form_and_the_job_goes_on,
         t_waiting_for_conductor_drops_a_publish_failure_whose_ticket_is_closed,
         t_an_unmarked_ticket_whose_whole_job_is_in_hand_is_not_taken_again,
         t_a_ticket_the_archmagi_lane_holds_is_not_taken,
