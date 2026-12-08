@@ -4877,3 +4877,10 @@ Outcome: CLEAN
 - what: Read the updated `boundary.md` whole against `gemini_worker.py` and `selftest_gemini_worker.py`. `boundary_check.py` covered 53 of 53 promises. All three newly added promise tests passed (`t_agy_session_sets_git_optional_locks_zero`, `t_kept_journals_never_starve_slots_clean_closed_zombies_and_retry_moved_records`, `t_slots_parallelize_shared_tickets_md_dedupe_whole_jobs_and_survive_sync_error`). Marked clean at `3fb6ef2e210`. `gemini_scan_census.py` reads `RESULT: 0 left of 2313 matched`.
 - landed: main (clean record and this log entry)
 - machine: nothing
+
+## PREFLIGHT   Mon Dec  7 22:53:29 PST 2026
+- files: none (preflight check)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `2ef8739b7` -> `6d303129e`). `./sync` (RC=0), Kind 1 open `READ_FIX` list (RC=0, 1 open: `RIMMANDRAKE_READ_FIX_B11E42E216_WITH_FRESH_EYES`, already in log and `fresh_reader.py holds b11e42e21637` exited 0 with all 5 files CLEAN at `3fb6ef2e210`), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on `RIMMANDRAKE_READ_FIX_B11E42E216_WITH_FRESH_EYES` (RC=0), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 2 left of 2313 matched`: `src/RimMandrake/rimflow/selftest_route_down.py` and `design/specs/2026-12-01-work-router-gemini/boundary.md`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across digest files). Proceeding to Kind 3 unread pipeline files.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
