@@ -253,6 +253,37 @@ def t_probe_clears_the_mark():
     rows = WR.plan(_snapshot([_offer("RM_GEMINI_AGAIN", provider_order="gemini")]))
     assert rows[0]["provider"] == "Gemini" and rows[0]["machine"] == "Archmagi", rows
 
+    # A route marked down for canary_failed must re-run the default start canary (even with canary_fn=None, as
+    # probe_marked_routes runs in codex_lane.step and `./pipe routes probe`): failing canary keeps it down,
+    # passing canary clears it.
+    from unittest.mock import patch
+    import stop_hold
+
+    _, db_c, _ = _fresh("probe_clears_canary_failed")
+    C.mark_route_down("Archmagi", "agy", "agy", "start canary not refused: hook printed nothing",
+                      reason_kind="canary_failed", p=db_c, now=T0)
+    assert len(RC.open_alarms()) == 1
+    with patch.object(stop_hold, "start_canary", return_value={"ok": False, "why": "hook still broken"}) as sc:
+        res_fail = C.probe_marked_routes(
+            p=db_c, now=T0 + 20.0,
+            probe_fn=lambda mark: C.probe_route(mark, runner=ok_ver, stat_fn=lambda _p: True),
+        )
+    assert sc.call_count == 1, f"probe_route must run stop_hold.start_canary for canary_failed: {sc.call_args_list}"
+    assert len(res_fail) == 1 and res_fail[0]["action"] == "still_down", res_fail
+    assert "hook still broken" in res_fail[0]["detail"], res_fail
+    assert len(C.route_marks(p=db_c, only_down=True)) == 1
+    assert len(RC.open_alarms()) == 1
+
+    with patch.object(stop_hold, "start_canary", return_value={"ok": True, "harness": "agy"}) as sc_ok:
+        res_pass = C.probe_marked_routes(
+            p=db_c, now=T0 + 20.0 + C.ROUTE_PROBE_SPACING_S + 1.0,
+            probe_fn=lambda mark: C.probe_route(mark, runner=ok_ver, stat_fn=lambda _p: True),
+        )
+    assert sc_ok.call_count == 1
+    assert len(res_pass) == 1 and res_pass[0]["action"] == "cleared", res_pass
+    assert C.route_marks(p=db_c, only_down=True) == []
+    assert RC.open_alarms() == []
+
 
 def t_silence_never_kills_and_never_doubles():
     """Promise silence_never_kills_and_never_doubles: silent run becomes unknown, keeps its claim, rings one alarm,

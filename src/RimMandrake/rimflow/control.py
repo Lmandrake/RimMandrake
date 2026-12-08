@@ -1671,8 +1671,15 @@ def probe_route(mark, *, runner=None, stat_fn=None, canary_fn=None, timeout_s=No
     if not any(has_file(path) for path in signin_paths):
         return False, "%s sign-in file missing (%s)" % (h, signin_paths[0])
 
-    if mark.get("reason_kind") == "canary_failed" and canary_fn is not None:
-        cres = canary_fn(h, mark.get("machine"))
+    if mark.get("reason_kind") == "canary_failed":
+        if canary_fn is None:
+            sys.path.insert(0, HERE) if HERE not in sys.path else None
+            import stop_hold
+            canary_fn = lambda harness, machine: stop_hold.start_canary(harness, REPO, host=machine)
+        try:
+            cres = canary_fn(h, mark.get("machine"))
+        except Exception as exc:  # noqa: BLE001
+            return False, "start canary still failing: %s" % exc
         if not (isinstance(cres, dict) and cres.get("ok")):
             return False, "start canary still failing: %s" % ((cres or {}).get("why") or "not refused")
 
