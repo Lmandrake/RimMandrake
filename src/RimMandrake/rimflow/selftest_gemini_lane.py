@@ -1158,7 +1158,6 @@ def t_a_work_desktop_job_with_no_receipt_whose_ticket_closed_leaves_the_lane():
     leaves the lane: a `withdrawn` row, its alarm cleared, its owned files returned. A job whose receipt could not be
     read, or whose ticket is open, or that has a receipt, keeps its record."""
     import subprocess
-    import codex_lane as CL
     import list_dispatch as LD
 
     # desktop_read says "no receipt" only when origin/main was read and holds no receipt for the attempt.
@@ -1188,17 +1187,23 @@ def t_a_work_desktop_job_with_no_receipt_whose_ticket_closed_leaves_the_lane():
     recs = {iid: {"state": "unknown", "kind": "gemini", "host": GL.WORK_DESKTOP, "attempt": iid + "-aa", "direct": True,
                   "request": {"provider": "gemini", "paths": ["p/%s.py" % iid]}, "queued_at": NOW}
             for iid in states}
-    cst = {"items": recs}
     replies = {"WBLIND-aa": {"alive": None, "why": "NOT READ: git fetch from origin/main failed"},
                "WRUN-aa": {"alive": True, "started_at": NOW}}
-    CL.sync_host_results(cst, reader=lambda host, attempt: replies.get(
-        attempt, {"alive": None, "why": "NOT READ: no receipt", "no_receipt": True}))
+    _fresh()
+    state_path = os.path.join(LD.sdir(), "state.json")
+    LD._write(state_path, {"codex_lane": {"items": recs}})
     cleared, returned = [], []
-    fx = {"ledger_state": states.get,
-          "clear_alarm_fn": lambda subject, why, now=None, by=None: cleared.append(subject),
-          "routed_files": lambda iid, paths, take: returned.append((iid, list(paths), take))}
-    retired = {iid for iid in list(recs) if CL.retire_closed_unpicked(cst, iid, NOW + 60, fx)}
-    assert retired == {"WDONE", "WDROP"}, retired
+    fx = _Tick(desktop_takes=set()).fx({})
+    fx.update(
+        codex_remote_read=lambda host, attempt: replies.get(
+            attempt, {"alive": None, "why": "NOT READ: no receipt", "no_receipt": True}),
+        ledger_state=states.get,
+        clear_alarm_fn=lambda subject, why, now=None, by=None: cleared.append(subject),
+        alarm_fn=lambda *a, **kw: None,
+        routed_files=lambda iid, paths, take: returned.append((iid, list(paths), take)),
+    )
+    LD.tick(_cfg(), True, fx=fx, now=NOW + 60)
+    cst = LD._read(state_path, {})["codex_lane"]
     assert set(cst["items"]) == {"WOPEN", "WBLIND", "WRUN"}, sorted(cst["items"])
     assert sorted(cleared) == ["unknown_run:WDONE-aa", "unknown_run:WDROP-aa"], cleared
     assert sorted(returned) == [("WDONE", ["p/WDONE.py"], False), ("WDROP", ["p/WDROP.py"], False)], returned
