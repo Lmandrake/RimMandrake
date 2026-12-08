@@ -423,10 +423,15 @@ def valid_receipt(row, mod, ident):
             and isinstance(row.get("offline"), dict)):
         return False
     readers = row.get("reads")
+    if not (isinstance(readers, list) and len(readers) in (1, 2) and all(r in READERS for r in readers)):
+        return False
+    maker = row.get("maker")
+    if maker is not None and maker in readers:
+        return False
     if "fresh_read" not in row:
-        return readers in (["gemini"], ["gemini", "codex"], ["codex"], ["codex", "gemini"])
+        return True
     fresh = row["fresh_read"]
-    return (readers in (["gemini", "codex"], ["codex", "codex"]) and FRB.sealed(fresh)
+    return (len(readers) == 2 and FRB.sealed(fresh)
             and fresh.get("provider") == readers[-1] and fresh.get("decision") == "pass")
 
 
@@ -495,18 +500,70 @@ def reviewed_commit(root, mod, sha, path=None):
     return bool(row and set(row["paths"]) == set(paths) - set(records) and (path is None or path in row["paths"]))
 
 
-def review(maker, packet, read, repair, flag=None):
-    readers = ["gemini" if maker == "codex" else "codex", "codex"]
-    for index, provider in enumerate(readers):
+READERS = ("codex", "gemini", "claude")
+CLAUDE_READER_MODEL = "opus"
+reader_process = subprocess.run
+
+
+def provider_allowed(provider):
+    """Ask the account plan whether `provider` may read now. -> (allowed, reason)."""
+    import account_plan as AP
+    try:
+        if provider == "codex":
+            rc, line = AP.meter_answer("codex", slow=True)
+        elif provider == "gemini":
+            rc, line = AP.meter_answer(AP.AGY)
+        elif provider == "claude":
+            rc, line, _role = AP.launch_gate()
+        else:
+            return False, f"COULD NOT LOOK: unknown reader provider {provider}"
+    except Exception as exc:  # noqa: BLE001  an unreadable account plan is could not look, never a pass
+        return False, f"COULD NOT LOOK: account plan check failed ({type(exc).__name__}: {exc})"
+    return rc == AP.OK, line
+
+
+def pick_reader(maker, *, repairer=None, allowed=None, retry=None):
+    """Pick the first allowed provider in READERS that did not make the change.
+    For a second read after a repair by `repairer`, prefer a provider that made neither
+    the change nor the repair, falling back to `repairer` (never `maker`) only when none
+    of those is allowed. Raises Refused naming each provider and its reason when none is
+    allowed."""
+    check = provider_allowed if allowed is None else allowed
+    reasons = {}
+    if maker in READERS:
+        reasons[maker] = "made the change (blind reader cannot be the maker)"
+    order = [p for p in READERS if p != maker and p != repairer]
+    if repairer and repairer != maker and repairer in READERS:
+        order.append(repairer)
+    for provider in order:
+        ok, why = check(provider)
+        if ok:
+            return provider
+        reasons[provider] = str(why).strip() or "COULD NOT LOOK: account plan returned no reason"
+    detail = "; ".join(f"{p}: {reasons[p]}" for p in READERS if p in reasons)
+    cmd = retry or "./tweak <mod> -m <subject> <paths>"
+    raise Refused(
+        f"No blind reader is allowed by the account plan now ({detail}). "
+        f"Run when a provider is open: {cmd}"
+    )
+
+
+def review(maker, packet, read, repair, flag=None, *, allowed=None, retry=None):
+    seen = []
+    repairer = None
+    for index in range(2):
+        provider = pick_reader(maker, repairer=repairer, allowed=allowed, retry=retry)
+        seen.append(provider)
         verdict = read(provider, packet)
         if verdict.get("decision") == "pass":
-            return readers[:index + 1]
+            return seen
         if verdict.get("decision") == "refuse":
             full(f"{provider}: {verdict.get('case', 'the edit needs a wider review')}")
         if verdict.get("decision") != "fix" or not all(
                 isinstance(verdict.get(k), str) and verdict[k].strip() for k in ("repair", "plant", "check", "case")):
             raise Refused("Reader returned no usable verdict. Run again when the reader can finish")
         packet = repair(verdict)
+        repairer = provider
         if index:
             if flag is not None:
                 flag(verdict["case"])
@@ -527,20 +584,33 @@ needed. If the patch needs a different lane return {"decision":"refuse","case":"
 def provider_read(provider, packet):
     if isinstance(packet, dict):
         brief = "Read only the fixed files in the snapshot against their promises and tests. No tools.\n" + REVIEW_RULE
-        _, value = FRB.read_with_codex(FRB.record_store(), packet, brief=brief,
-                                       name=FRB.job_name("Tweak review", packet.get("requested") or ()))
-        return review_value(provider, value)
+        if provider == "codex":
+            _, value = FRB.read_with_codex(FRB.record_store(), packet, brief=brief,
+                                           name=FRB.job_name("Tweak review", packet.get("requested") or ()))
+            return review_value(provider, value)
+        prompt_text = brief + "\nRead the following snapshot. Return only the JSON verdict requested in your brief.\n" + json.dumps(packet)
     else:
         prompt_text = "Review only the changed patch below against the named promises.\n" + REVIEW_RULE + packet
     with tempfile.TemporaryDirectory(prefix="rm-tweak-review-") as room:
+        env = None
         if provider == "gemini":
             from gemini_lane import DEFAULT_MODEL
             argv = ["agy", "--print", prompt_text, "--model", DEFAULT_MODEL, "--mode", "plan", "--sandbox"]
             prompt = None
-        else:
+        elif provider == "claude":
+            import effort as EF
+            import job_title as JT
+            argv = ["claude", "-p", "--model", CLAUDE_READER_MODEL, "--tools", "",
+                    *JT.title_args("Tweak review", "blind read"),
+                    *EF.effort_args(CLAUDE_READER_MODEL)]
+            prompt = prompt_text
+            env = FRB.judge.clean_env()
+        elif provider == "codex":
             argv = ["codex", "exec", "--ephemeral", "--skip-git-repo-check", "--sandbox", "read-only", "-"]
             prompt = prompt_text
-        result = subprocess.run(argv, cwd=room, input=prompt, capture_output=True, text=True,
+        else:
+            raise Refused(f"Unknown reader provider: {provider}")
+        result = reader_process(argv, cwd=room, input=prompt, env=env, capture_output=True, text=True,
                                 timeout=time_budget.JUDGE_S)
     if result.returncode:
         detail = JC._last_line(result.stderr or result.stdout)
@@ -910,6 +980,18 @@ def resume_deploy(root, mod, game, sha, upstream, paths, hand=None):
     deploy(root, sha, mod, game)
 
 
+def retry_command(args, paths):
+    parts = ["./tweak", args.mod, "-m", args.message]
+    if args.maker != "codex":
+        parts += ["--maker", args.maker]
+    if args.deploy:
+        parts += ["--deploy", args.deploy]
+    if args.ordered:
+        parts += ["--ordered", args.ordered]
+    parts.extend(paths)
+    return shlex.join(parts)
+
+
 def run(root, args):
     start = time.monotonic()
     mod = args.mod
@@ -997,9 +1079,10 @@ def run(root, args):
                     if (root / path).is_file() and code_review_status.cmd_flag(str(root / path), case):
                         raise Refused(f"Could not write the review flag for {path}")
 
-            readers = review(args.maker, packet(work, draft, base, cand), read, repair, flag)
+            readers = review(args.maker, packet(work, draft, base, cand), read, repair, flag,
+                             retry=retry_command(args, paths))
             row = {"schema": 1, "id": ident, "mod": mod, "version": draft.version, "subject": args.message,
-                   "paths": draft.paths, "reads": readers, "offline": measured,
+                   "maker": args.maker, "paths": draft.paths, "reads": readers, "offline": measured,
                    "visual": "art" in draft.kinds.values(), "deferred": list(dict.fromkeys(deferred)),
                    "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
             if fresh_read:
@@ -1025,7 +1108,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mod")
     parser.add_argument("-m", "--message", required=True)
-    parser.add_argument("--maker", choices=("codex", "gemini"), default="codex")
+    parser.add_argument("--maker", choices=READERS, default="codex")
     parser.add_argument("--deploy", metavar="GAME", help="plan and apply the landed change to the named game's Mods folder")
     parser.add_argument("--ordered", metavar="WHY",
                         help="the Conductor window's (or the owner's) order of this fix on a mod that `pipe off <Mod>` "

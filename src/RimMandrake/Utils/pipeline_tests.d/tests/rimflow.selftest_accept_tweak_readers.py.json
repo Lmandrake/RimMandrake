@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_accept_tweak_readers.py",
+  "seconds": 4,
+  "inputs": [
+    "tweak",
+    "src/RimMandrake/rimflow/tweak.py",
+    "src/RimMandrake/Utils/account_plan.py"
+  ],
+  "_why": "acceptance test for Tweak readers obeying the account plan on any provider"
+}

@@ -159,13 +159,14 @@ def t_significant_repair_gets_one_fresh_read():
         calls.extend(["RED", "GREEN"])
         return {"files": {DEF: "repair-only"}}
 
-    assert T.review("codex", "initial-only", reader, repair) == ["gemini", "codex"]
-    assert calls == [("gemini", "initial-only"), "RED", "GREEN", ("codex", {"files": {DEF: "repair-only"}})]
+    all_open = lambda p: (True, f"yes: {p} open")
+    assert T.review("codex", "initial-only", reader, repair, allowed=all_open) == ["gemini", "claude"]
+    assert calls == [("gemini", "initial-only"), "RED", "GREEN", ("claude", {"files": {DEF: "repair-only"}})]
     calls.clear()
     fault = {"decision": "fix", "case": "example", "repair": "delta", "plant": "fault", "check": "RATE"}
     verdicts = iter([fault, fault])
     flags = []
-    refuses(lambda: T.review("codex", "initial-only", reader, repair, flags.append), "third")
+    refuses(lambda: T.review("codex", "initial-only", reader, repair, flags.append, allowed=all_open), "third")
     assert flags == ["example"] and len([c for c in calls if isinstance(c, tuple)]) == 2
     with fixture() as (root, base):
         path = f"{CONCEPT}/checks/selftest_added.py"
@@ -193,7 +194,8 @@ def t_significant_repair_gets_one_fresh_read():
                 assert provider == "codex"
                 return T.read_repair(root, provider, material)[0]
 
-            refuses(lambda: T.review("gemini", "initial", read, lambda _: seen), refusal["case"])
+            no_claude = lambda p: (p != "claude", "NO: claude closed" if p == "claude" else f"yes: {p}")
+            refuses(lambda: T.review("gemini", "initial", read, lambda _: seen, allowed=no_claude), refusal["case"])
         assert reader.call_args.args[1] == seen
         assert T.FRB.read_record(root / ".git" / "tweak-fresh-read.json")["decision"] == "refuse"
 
@@ -448,6 +450,133 @@ def t_resume_deploy_preserves_art_exemption():
             deploy.assert_called_once_with(root, landed, MOD, "ArchSmall")
 
 
+def t_reader_is_never_the_maker():
+    all_open = lambda p: (True, f"yes: {p} open")
+    for maker in T.READERS:
+        picked = T.pick_reader(maker, allowed=all_open)
+        assert picked != maker and picked in T.READERS, (maker, picked)
+        only_maker = lambda p, m=maker: (p == m, f"yes: {p}" if p == m else f"NO: {p} closed")
+        refuses(lambda m=maker, fn=only_maker: T.pick_reader(m, allowed=fn), maker)
+    # Second read after repair prefers a provider that made neither the change nor the repair.
+    assert T.pick_reader("codex", repairer="gemini", allowed=all_open) == "claude"
+    assert T.pick_reader("gemini", repairer="codex", allowed=all_open) == "claude"
+    assert T.pick_reader("claude", repairer="codex", allowed=all_open) == "gemini"
+    # When the third provider is closed, fallback uses the repairer in a fresh session, never the maker.
+    no_claude = lambda p: (p != "claude", "NO: claude draining" if p == "claude" else f"yes: {p}")
+    assert T.pick_reader("codex", repairer="gemini", allowed=no_claude) == "gemini"
+    assert T.pick_reader("gemini", repairer="codex", allowed=no_claude) == "codex"
+
+
+def t_reader_respects_the_account_plan():
+    from unittest.mock import patch
+    import account_plan as AP
+
+    assert T.READERS == ("codex", "gemini", "claude")
+    seen = []
+
+    def codex_closed(provider):
+        seen.append(provider)
+        if provider == "codex":
+            return False, "NO: codex has 20% left, at or under its 25% line"
+        return True, f"yes: {provider} open"
+
+    assert T.pick_reader("claude", allowed=codex_closed) == "gemini"
+    assert seen == ["codex", "gemini"]
+
+    both_closed = lambda p: (
+        (True, "yes: steven open") if p == "claude" else (False, f"NO: {p} under line")
+    )
+    assert T.pick_reader("codex", allowed=both_closed) == "claude"
+
+    # COULD NOT LOOK is never treated as allowed.
+    unreadable_codex = lambda p: (
+        (False, "COULD NOT LOOK: codex meter failed") if p == "codex" else (True, f"yes: {p}")
+    )
+    assert T.pick_reader("claude", allowed=unreadable_codex) == "gemini"
+
+    # Real provider_allowed maps codex -> meter_answer('codex', slow=True), gemini -> meter_answer('agy'), claude -> launch_gate().
+    with patch.object(AP, "meter_answer", side_effect=[
+        (AP.NO, "NO: codex at line"),
+        (AP.OK, "yes: agy over line"),
+        (AP.COULD_NOT_LOOK, "COULD NOT LOOK: agy stale"),
+    ]) as meter, patch.object(AP, "launch_gate", side_effect=[
+        (AP.OK, "yes: steven live", "decider"),
+        (AP.NO, "NO: steven draining", "decider"),
+    ]) as gate:
+        assert T.provider_allowed("codex") == (False, "NO: codex at line")
+        assert T.provider_allowed("gemini") == (True, "yes: agy over line")
+        assert T.provider_allowed("gemini") == (False, "COULD NOT LOOK: agy stale")
+        assert T.provider_allowed("claude") == (True, "yes: steven live")
+        assert T.provider_allowed("claude") == (False, "NO: steven draining")
+    assert meter.call_args_list[0].args == ("codex",) and meter.call_args_list[0].kwargs == {"slow": True}
+    assert meter.call_args_list[1].args == (AP.AGY,)
+    assert gate.call_count == 2
+
+
+def t_closed_readers_are_named_with_reasons():
+    reasons = {
+        "codex": (False, "NO: codex has 20% left, at or under its 25% line"),
+        "gemini": (False, "NO: agy has 10% left, at or under its 15% line"),
+        "claude": (False, "COULD NOT LOOK: live account unknown"),
+    }
+    retry = "./tweak Example -m 'Tune rate' src/RimMandrake/Example/Defs/Rate.xml"
+    try:
+        T.review("codex", "patch", lambda *_: (_ for _ in ()).throw(AssertionError("called")),
+                 lambda _: {}, allowed=lambda p: reasons[p], retry=retry)
+    except T.Refused as exc:
+        msg = str(exc)
+    else:
+        raise AssertionError("accepted review with all readers closed")
+    for needle in ("codex", "maker", "gemini", "agy has 10% left", "claude", "COULD NOT LOOK", retry):
+        assert needle in msg, (needle, msg)
+
+    # Also refuses on a second read when remaining readers are closed.
+    fault = {"decision": "fix", "case": "bug", "repair": "r", "plant": "p", "check": "RATE"}
+    calls = []
+
+    def first_open_then_closed(provider):
+        if not calls and provider == "gemini":
+            return True, "yes: agy open"
+        return reasons[provider]
+
+    def read_once(provider, packet):
+        calls.append(provider)
+        return fault
+
+    refuses(lambda: T.review("codex", "patch", read_once, lambda _: {"files": {}},
+                             allowed=first_open_then_closed, retry=retry), retry)
+    assert calls == ["gemini"]
+
+
+def t_receipt_records_the_reader():
+    from unittest.mock import patch
+    base = {"schema": 1, "id": "rec1", "mod": MOD, "subject": "Tune", "paths": [DEF], "offline": {}}
+    for provider in T.READERS:
+        assert T.valid_receipt({**base, "reads": [provider]}, MOD, "rec1"), provider
+    assert not T.valid_receipt({**base, "reads": []}, MOD, "rec1")
+    assert not T.valid_receipt({**base, "reads": ["unknown"]}, MOD, "rec1")
+    assert not T.valid_receipt({**base, "maker": "claude", "reads": ["claude"]}, MOD, "rec1")
+    assert T.valid_receipt({**base, "maker": "codex", "reads": ["claude"]}, MOD, "rec1")
+
+    with fixture() as (root, _):
+        for reader in T.READERS:
+            sealed = T.FRB.write_record(root / f".git/fresh-{reader}.json", {
+                "provider": reader, "decision": "pass", "packet_sha256": T.FRB.digest({"files": {}}),
+            })
+            assert T.valid_receipt({**base, "reads": ["gemini", reader], "fresh_read": sealed}, MOD, "rec1")
+            other = [p for p in T.READERS if p != reader][0]
+            assert not T.valid_receipt({**base, "reads": ["gemini", other], "fresh_read": sealed}, MOD, "rec1")
+
+        # Second read on a snapshot for claude or gemini runs that provider (never read_with_codex) and seals its name.
+        with patch.object(T.FRB, "read_with_codex", side_effect=AssertionError("called codex for claude")), \
+                patch.object(T, "reader_process", return_value=subprocess.CompletedProcess([], 0, '{"decision":"pass"}', "")) as run:
+            verdict, receipt = T.read_repair(root, "claude", {"files": {DEF: "<Defs/>"}})
+        assert verdict == {"decision": "pass"}
+        assert receipt["provider"] == "claude" and T.FRB.sealed(receipt)
+        argv = run.call_args.args[0]
+        assert argv[0] == "claude" and "--tools" in argv and "--effort" in argv
+
+
 def mutants():
     from unittest.mock import patch
 
@@ -468,11 +597,23 @@ def mutants():
         with patch.object(T, "deploy_process", side_effect=apply_only):
             return deploy(*args)
 
+    def pick_allowing_maker(maker, *, repairer=None, allowed=None, retry=None):
+        return maker
+
+    def pick_ignoring_plan(maker, *, repairer=None, allowed=None, retry=None):
+        return next(p for p in T.READERS if p != maker)
+
+    def pick_without_reasons(maker, *, repairer=None, allowed=None, retry=None):
+        raise T.Refused("no reader")
+
     for test, plant in (
         (t_scoped_door_lands_only_tweak_and_receipt, patch.object(T, "land", land_without_checks)),
         (t_scoped_checks_follow_inputs, patch.object(T, "SETTINGS", set())),
         (t_pipeline_paths_use_ordinary_publish, patch.object(T.land_door, "pipeline_hits", return_value=[])),
         (t_deploy_reads_the_landed_change, patch.object(T, "deploy", deploy_without_plan)),
+        (t_reader_is_never_the_maker, patch.object(T, "pick_reader", pick_allowing_maker)),
+        (t_reader_respects_the_account_plan, patch.object(T, "pick_reader", pick_ignoring_plan)),
+        (t_closed_readers_are_named_with_reasons, patch.object(T, "pick_reader", pick_without_reasons)),
     ):
         with plant:
             try:
@@ -498,6 +639,10 @@ def main():
         t_pipeline_paths_use_ordinary_publish,
         t_deploy_reads_the_landed_change,
         t_resume_deploy_preserves_art_exemption,
+        t_reader_is_never_the_maker,
+        t_reader_respects_the_account_plan,
+        t_closed_readers_are_named_with_reasons,
+        t_receipt_records_the_reader,
     )
     for test in tests:
         test()
