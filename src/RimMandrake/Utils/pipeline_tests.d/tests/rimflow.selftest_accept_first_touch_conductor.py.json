@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_accept_first_touch_conductor.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/rimflow/first_touch.py",
+    "src/RimMandrake/Utils/owner_queue.py"
+  ],
+  "_why": "acceptance test: first-touch pass is filed for the Conductor and absent from the user queue"
+}

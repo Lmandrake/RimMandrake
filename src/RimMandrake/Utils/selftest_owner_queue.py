@@ -106,7 +106,7 @@ def satisfied_build_dependency_still_hides_ask():
 
 
 def real_books_covers(n, listed, routed):
-    return routed <= listed | {x["item"] for bucket in ("awaiting_designer", "answered", "certified", "later", "phase")
+    return routed <= listed | {x["item"] for bucket in ("awaiting_designer", "answered", "certified", "conductor", "later", "phase")
                                for x in n[bucket]}
 
 
@@ -117,9 +117,9 @@ def real_books_test_omits_later():
     n = Q.needs_you(world.items, {}, {}, events, turns={}, passes={iid}, certs=set(), now=T0)
     routed = {i for i, x in world.items.items() if i.endswith(Q.first_touch.SUFFIX) and Q.routed(x)}
     listed = {x["item"] for x in n["lines"] if x["item"].endswith(Q.first_touch.SUFFIX)}
-    check("the accepted first touch is listed only under later", routed == {iid} and not listed
-          and [x["item"] for x in n["later"]] == [iid] and not (n["awaiting_designer"] or n["answered"] or n["certified"]))
-    check("real_books_test_omits_later: real-books coverage includes the deferred first touch",
+    check("the accepted first touch is off the user's queue and under conductor", routed == {iid} and not listed
+          and [x["item"] for x in n["conductor"]] == [iid] and not (n["awaiting_designer"] or n["answered"] or n["certified"]))
+    check("real_books_test_omits_later: real-books coverage includes the conductor first touch",
           real_books_covers(n, listed, routed))
 
 
@@ -312,8 +312,10 @@ ftrel = {"HELD_DESIGN_FIRST_TOUCH": held("proof_weak", "weak")}
 ftpass = {"DONE_DESIGN_FIRST_TOUCH"}
 ftturn = {"TURN_DESIGN_FIRST_TOUCH": "Turn waits on you"}
 n = Q.needs_you(ft, ftrel, {}, evs, ftturn, passes=ftpass)
-check("listed: a row with a result, a row with a waiting turn, and any non-first-touch ask, and no bare row",
-      [x["item"] for x in n["lines"]] == ["DONE_DESIGN_FIRST_TOUCH", "PLAIN_OWNER_ASK", "TURN_DESIGN_FIRST_TOUCH"])
+check("listed: a row with a waiting turn and any non-first-touch ask; first-touch passes stay off the user's queue",
+      [x["item"] for x in n["lines"]] == ["PLAIN_OWNER_ASK", "TURN_DESIGN_FIRST_TOUCH"])
+check("the accepted first-touch pass is routed to the Conductor bucket",
+      [x["item"] for x in n["conductor"]] == ["DONE_DESIGN_FIRST_TOUCH"])
 check("the waiting turn's line is its question", {x["item"]: x["q"] for x in n["lines"]}["TURN_DESIGN_FIRST_TOUCH"] == "Turn waits on you")
 check("a passless row is named, not lost; his answered row and a tooling hold are not on that list",
       [x["item"] for x in n["awaiting_designer"]] == ["BARE_DESIGN_FIRST_TOUCH"] and [x["item"] for x in n["answered"]] == ["SAID_DESIGN_FIRST_TOUCH"])
@@ -322,11 +324,13 @@ ft["LOCKED_DESIGN_FIRST_TOUCH"] = ftit("LOCKED_DESIGN_FIRST_TOUCH")
 n = Q.needs_you(ft, ftrel, {}, evs, ftturn, passes=ftpass | {"LOCKED_DESIGN_FIRST_TOUCH"}, certs={"LOCKED_DESIGN_FIRST_TOUCH"})
 check("a row his lock certified is off his list and named under certified",
       "LOCKED_DESIGN_FIRST_TOUCH" not in [x["item"] for x in n["lines"]] and [x["item"] for x in n["certified"]] == ["LOCKED_DESIGN_FIRST_TOUCH"]
-      and "DONE_DESIGN_FIRST_TOUCH" in [x["item"] for x in n["lines"]])
+      and "DONE_DESIGN_FIRST_TOUCH" not in [x["item"] for x in n["lines"]]
+      and [x["item"] for x in n["conductor"]] == ["DONE_DESIGN_FIRST_TOUCH"])
 saved_c = Q.certified_ids
 Q.certified_ids = lambda root=None: None
 try:
-    check("an unread lock (certs None) keeps the row his", Q.is_his(ft["LOCKED_DESIGN_FIRST_TOUCH"], None, passes={"LOCKED_DESIGN_FIRST_TOUCH"}))
+    check("an unread lock (certs None) keeps a first-touch row off the user's queue",
+          not Q.is_his(ft["LOCKED_DESIGN_FIRST_TOUCH"], None, passes={"LOCKED_DESIGN_FIRST_TOUCH"}))
 finally:
     Q.certified_ids = saved_c
 check("a certified id that is not a first-touch row changes nothing", Q.is_his(ft["PLAIN_OWNER_ASK"], None, certs={"PLAIN_OWNER_ASK"}))
@@ -334,12 +338,13 @@ del ft["LOCKED_DESIGN_FIRST_TOUCH"]
 saved = Q.designer_passes
 Q.designer_passes = lambda root=None: None
 try:
-    check("a concepts root that cannot be read leaves the row on his list, never hides it", Q.is_his(ftit("X_DESIGN_FIRST_TOUCH"), None) and not Q.awaiting_designer(ftit("X_DESIGN_FIRST_TOUCH")))
+    check("a concepts root that cannot be read still keeps a first-touch row off the user's queue",
+          not Q.is_his(ftit("X_DESIGN_FIRST_TOUCH"), None) and not Q.awaiting_designer(ftit("X_DESIGN_FIRST_TOUCH")))
     Q.designer_passes = lambda root=None: {"DONE_DESIGN_FIRST_TOUCH"}
-    # the page's tags read the same test with no passes passed: they must agree with the header on the same answer
-    check("waits_on and is_his agree with no passes passed", M.waits_on(ft["BARE_DESIGN_FIRST_TOUCH"], None, []) == "" and M.waits_on(ft["DONE_DESIGN_FIRST_TOUCH"], None, []) == "you")
+    # the page's tags read the same test with no passes passed: neither bare nor done first-touch waits on 'you'
+    check("waits_on and is_his agree with no passes passed", M.waits_on(ft["BARE_DESIGN_FIRST_TOUCH"], None, []) == "" and M.waits_on(ft["DONE_DESIGN_FIRST_TOUCH"], None, []) == "")
     check("the mods' stuck line says who it waits on", (M.stuck_of(ft["BARE_DESIGN_FIRST_TOUCH"], None, [])["waits"] == "the Designer"
-                                                        and M.stuck_of(ft["DONE_DESIGN_FIRST_TOUCH"], None, [])["waits"] == "you"))
+                                                        and M.stuck_of(ft["DONE_DESIGN_FIRST_TOUCH"], None, [])["waits"] == "the Conductor"))
     check("a non-first-touch row never asks the Designer's folder", not Q.awaiting_designer(ft["PLAIN_OWNER_ASK"]))
 finally:
     Q.designer_passes = saved

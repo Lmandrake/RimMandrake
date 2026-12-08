@@ -291,7 +291,7 @@ Stop all work when the same fault of your machine stops three jobs in a row. Wri
 
 ## The Conductor's replies to your log
 
-A program on Archmagi (`outside_review_lander.py`, every 15 min) lands each branch that changes only your records, your flags, a `polish.md`, your log and def audits that read `findings: 0`. A reader lands each branch that changes code or a test, after a read.
+A program on Archmagi (`outside_review_lander.py`, every 15 min) lands each branch that changes only your records, your flags, a `polish.md`, your log and def audits that read `findings: 0`. A reader ticket that `outside_review_lander.py` files runs the changed test on Archmagi and lands or refuses each branch that changes code or a test (`design/specs/2026-11-30-outside-review-lander/boundary.md`).
 
 - Run `./sync` before each ticket. After each `./sync`, read this section again if it changed.
 - With the variable `RM_UNDER_SELFTEST=1` set, read `src/RimMandrake/Utils/selftest_ops_watch_machine_load.py` again and record its result.

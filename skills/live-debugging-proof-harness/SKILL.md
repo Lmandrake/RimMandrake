@@ -227,9 +227,7 @@ python3 src/RimMandrake/rimflow/hunt_open.py <your item> --what "..." --why-it-m
 - After a fix, the forced scene stays in the live tests only while the fault is likely to return. Otherwise its check
   goes to the offline tests, or is retired.
 
-**Verdicts keep, per scene.** A verdict stands until a change touches what the scene reads or exercises. The exit condition of the
-pipeline's in-game stage never asks for every scene in one visit, or for one scene several times in a row. Record the build that the game had
-loaded, not only the build on disk.
+**Verdicts keep, per scene.** A verdict stands until a change touches what the scene reads or exercises. The first live pass runs every scenario of the live plan once; the Stage 6 exit counts the newest standing verdict of each check, from any visit, and never asks for every scene in one visit or for one scene several times in a row (`design/specs/2026-11-13-maturation-pipeline.md` §4 Stage 6). Record the build that the game had loaded, not only the build on disk.
 
 ### Minimum Force
 

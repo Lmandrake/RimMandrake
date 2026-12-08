@@ -12,6 +12,8 @@ Tests: `src/RimMandrake/rimflow/selftest_direct_launch.py`.
     python3 src/RimMandrake/rimflow/detached_helper.py launch --seat BENCH --direct "<one line>" --brief-file F \
         --budget-usd USD --model M     [--item <id>: the line's id, or a filed ticket to take as a direct line]
 
+A helper works only the direct line it was launched on; it never takes or opens another line.
+
 ## PROMISES
 
 - **a-direct-line-is-read-from-the-clone-ledger.** The launch reads the line from the clone's own ledger: a filing of

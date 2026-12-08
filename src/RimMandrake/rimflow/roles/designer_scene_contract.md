@@ -50,9 +50,9 @@
 - `test_kind`: `"A"`, `"B"` or `"C"`.
 - For a kind B or C scene, write a `tag_evidence`. An empty one is refused. For B, write the things that spoil the run, what was tried to control each thing, and why that was not enough. For C, write the symptom, how many times it was seen out of how many chances, and where the trace is.
 - For a kind B scene, write `budget`, the runs to spend on the scene. Write a whole number, before the first run.
-- Use `x_of_y` (`[X, Y]`) only for a result that is random by design (a yield, a drop chance). Write it before the first run.
-- A scene that ends short of X escalates to the Conductor. The Conductor decides if the mod needs X of Y, or if X was a guess.
-- Do not write `x_of_y_calls`. It is the Conductor's record.
+- Use `x_of_y` (`[X, Y]`) only for a result that is random by design (a yield, a drop chance). Write it before the first run, and write `x_of_y_mark` (`"needed"` or `"guard"`) beside it before the first run.
+- With `x_of_y_mark: "needed"`, a shortfall decides itself as MOD FAILURE (the scene does not pass). With `x_of_y_mark: "guard"`, the shortfall is recorded and the scene's other readings decide (a standing SUCCESS passes when no MOD FAILURE or UNRESOLVED run exists). Only a shortfall on a scene with no `x_of_y_mark` escalates to the Conductor (`shortfall.py call`).
+- Do not write `x_of_y_calls`. The `x_of_y_calls` field is the Conductor's record for an unmarked shortfall.
 - Never put a kind C scene in a bar's `decides` alone.
 - The tester tags a new scene B or C only on evidence.
 
@@ -83,7 +83,7 @@
   - Or the pick is a recorded delegated call, under the Evidence-for-Ask rule (designer.md, `RIMMANDRAKE_ENACT_EVIDENCE_FOR_ASK_VERSION_ASKED_EVERY_TIME`). The call is an OWNER.jsonl event, per-ruling that item, about THIS concept. The event's why starts with `delegated: evidence-for-ask`. A decision records the event, with speaker `conductor`, `delegated: "evidence-for-ask"`, `"flagship": "<this showcase id>"` and source `CONDUCTOR:<tsn>`. The showcase's `source` shares that source. A decision that `answers` an ask names one in `record.asks` whose `evidence_against` is empty. (An ask that carries evidence waits for the user.)
   - Once recorded, that pick is settled: never ask the same choice again. Changed the user input reopens work, as designer.md says. The user's root approval is not a pick, by either route.
   - With no pick recorded, take the obvious pick by that delegated call. The Conductor writes the event of the call. In that case, ask the user at stage 2 only with concrete evidence against it, written in the ask's `evidence_against`.
-  - Lock's first-touch certification is the user's or the Conductor window's act, never another agent's.
+  - Lock's first-touch certification is the Conductor window's act (`design/RimMandrake/delegation_policy.md` §2), never another agent's.
   - A mod whose only units are built but scoped out has no showcase. `coverage_rest` covers those units.
 - **Each next showcase is chosen greedily.** Of the candidates, pick the one that newly exercises the most capabilities that no earlier showcase exercised. That showcase features only very different functionality. It shares with earlier showcases only the minimum needed to stage it.
 - Take the overlap limit and the minimum new count from `src/RimMandrake/rimflow/showcase_rules.json`. `max_overlap` is the share of a showcase's exercised capabilities that earlier showcases already exercised. `min_new_after_first` is the minimum count of newly exercised capabilities for a showcase after showcase 1.

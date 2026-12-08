@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "_doc": "design/RimMandrake/concept_agent_design_2026-11-01.md §8. Every tree inherits this file by hash; a mod states only where it differs (`floor.off`). Numeric lines are PROVISIONAL agent proposals and advisory (reported, never blocking) until the five-mod calibration; Arbiter owns them. `waivable: false` lines are standing rulings: `floor.off` naming one is refused. `open_owner` is a question only he can answer: no default is written for him.",
+ "_doc": "design/RimMandrake/concept_agent_design_2026-11-01.md §8. Every tree inherits this file by hash; a mod states only where it differs (`floor.off`). Numeric lines stay advisory (reported, never blocking), and no calibration is owed until a measured failure asks for one. `waivable: false` lines are standing rulings: `floor.off` naming one is refused. `open_owner` is a question only he can answer: no default is written for him.",
  "tiers": ["offline", "quicktest", "live_minimal", "live_full"],
  "_tiers_doc": "PROVISIONAL: the adapter's real list is RA_S05_INTAKE_ENFORCE_TREE_FIRST's. Everything but offline needs tier_reason.",
  "lines": [

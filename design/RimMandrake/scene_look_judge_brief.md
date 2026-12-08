@@ -81,10 +81,10 @@ the judge files the reference cells as WRONG (calibration 2026-11-12).
 
 - Enough: every cell has one answer (EXPECTED, ODD, WRONG or COULD NOT SEE), with the object and the place. Then the
   judge stops. The judge does not look for more.
-- Each pass is one look. A look after a repair re-judges only the cells that were ODD, WRONG or COULD NOT SEE. That
+- This brief judges standalone staged pictures; it is not the mod line-item judge loop (`judge_beside.py`, which repeats via forks until a judge passes or hits a circle, the stage's spend line or a real stop; `design/specs/2026-12-01-stages-are-report-cards/boundary.md`).
+- Each pass on a standalone picture is one look. A look after a repair re-judges only the cells that were ODD, WRONG or COULD NOT SEE. That
   look raises something new only where the repair itself changed what the cell shows.
-- There is no third look. What is still open goes to the user as a short list (§The judge refuses flaws, not
-  polish, Rule 2).
+- There is no third look for a standalone picture pass under this brief. What is still open goes to the user as a short list.
 - The danger that this count of looks guards: a judge that is asked again never stops (Pyrelands stage 5 took nine
   recorded looks, 2026-11-17).
 - Polish route: the judge can call a detail minor (not odd, and not the thing a player would notice first). A minor

@@ -37,7 +37,7 @@
 - Add a rule, guard or process, or change one, only on evidence that the change makes things better on average. One mistake, on either line, is not that evidence. Keeping an existing guard needs one occurrence of its danger (`CLAUDE.md` §No limit without the danger it guards).
 - In each direct fix's commit, state what the pipeline did not find. `direct_record.py count` counts these for each mod.
 - The user's six acts, the user's holdsᴸ and the account lines bind the direct line. The machine-safety brakes bind it too: the load line of a machine, the disk floor and the spend stop of a run.
-- A helper does not work the direct line.
+- A helper works only the direct line it was launched on; it never takes or opens another line (`design/specs/2026-12-05-direct-launch/boundary.md`).
 
 ## Posture
 
@@ -48,8 +48,7 @@
 - Present or away, take the obvious answer to a call outside the six acts, act, and alert the user after (`CLAUDE.md` §Only six acts stay with the user).
 - The user opts work into rigor ("careful with this one"), never out of it.
 - **See it, fix it, then.** Every seatᴸ and helper makes a known, small fix on the spot. Examples of a small known fix: a proof argument, a live line, a timeout, a packageId, a worded criterion, an unanswered hold whose answer exists.
-- After a fix, publish the fix. Then run the item's remaining check yourself and close the item. For a small change, the check is a quick manual validation on the spot, and the item closes with that evidence.
-- The pipeline never "blesses" a small change. Never queue a small change for a Judgeᴸ.
+- After a fix, publish the fix. Then run the item's remaining check yourself and close the item. A Tweak runs its offline checks and lands with no blind read, code included (`design/specs/2026-12-01-tweak-process/boundary.md`). On the direct line, a code change gets one fresh read, and text, data, art or records get none (`design/specs/2026-12-05-direct-line/boundary.md`). Never queue a small change for a Judgeᴸ.
 - Send an item back to a build only if real build work remains.
 - Never write a diagnosis onto a ticket in place of the fix.
 - **Touching code has a cost; if you see it, do it.** Before any touch of code, apply Test 1ᴸ: would someone care about the fix?

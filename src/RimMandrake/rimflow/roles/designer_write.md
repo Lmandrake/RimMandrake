@@ -78,7 +78,7 @@
 - In a basic checkout, cover the canonical supported mod list.
 - Document in `save_compat` the consequences of removing the mod from a save.
 - A removal test and external compatibility are extended checks. Run them only when asked.
-- Numeric lines stay advisory until calibrated. The Conductor calibrates each line, on measured runs.
+- Numeric lines stay advisory and reported (`src/RimMandrake/rimflow/concept_floor.json`). No calibration is owed until a measured failure asks for one.
 
 ## plan.md
 

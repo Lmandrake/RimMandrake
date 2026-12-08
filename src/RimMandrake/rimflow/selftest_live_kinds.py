@@ -324,11 +324,11 @@ def t_briefs_name_the_fields():
                                                   "why": "x", "decision": "steward"}).split())
     with open(os.path.join(HERE, "roles", "designer_scene_contract.md"), encoding="utf-8") as f:
         con = f.read()
-    lacks = [("driver", w) for w in ("test_kind", "tag_evidence", "`budget`", "x_of_y", "spoiled_by", "`forbidden`",
+    lacks = [("driver", w) for w in ("test_kind", "tag_evidence", "`budget`", "x_of_y", "x_of_y_mark", "spoiled_by", "`forbidden`",
                                      "`classed`", "hunt_open.py", "kind B: budget 3 run(s)") if w not in drv]
     lacks += [("steward", w) for w in ("to no earlier stage", "`spoiled`", "INCONCLUSIVE", "`classed`", "FOR THE CONDUCTOR")
               if w not in stw]
-    lacks += [("contract", w) for w in ("test_kind", "tag_evidence", "budget", "x_of_y") if w not in con]
+    lacks += [("contract", w) for w in ("test_kind", "tag_evidence", "budget", "x_of_y", "x_of_y_mark") if w not in con]
     return not lacks, lacks
 
 
@@ -648,6 +648,26 @@ def t_conductor_records_the_call():
         refused, clean, none, could_not, ok1, wrote, argv, ok2, ex2["why"], ok3, cnt(ex3), t3, low, failed, failed2)
 
 
+def t_marked_x_of_y_decides_itself():
+    import shortfall as SF
+    ex_n = read(SHORT, **dict(XY, x_of_y_mark="needed"))
+    ex_g = read(SHORT, **dict(XY, x_of_y_mark="guard"))
+    ex_g0 = read([miss()] * 4, **dict(XY, x_of_y_mark="guard"))
+    ex_gu = read(SHORT + [o(LK.UNRESOLVED)], **dict(XY, x_of_y_mark="guard"))
+    bad_mark = LK.tag_flaws(dict(XY, x_of_y_mark="other"))
+    rd = {}
+    SF.observe({MOD: {"exit": {"shortfalls": [dict(ex_g["lines"]["c1"]["shortfall"], test="c1")]}, "runs_seen": []}},
+               {}, 1000.0, rd, {"holds": set()})
+    return (ex_n["state"] == "not_met" and cnt(ex_n) == "mod" and ex_n["rows"]["c1"] == "FAIL" and ex_n["shortfalls"] == []
+            and ex_g["state"] == "met" and cnt(ex_g) == "pass" and ex_g["shortfalls"] == []
+            and ex_g["lines"]["c1"].get("shortfall", {}).get("mark") == "guard"
+            and len(ex_g["guard_shortfalls"]) == 1
+            and ex_g0["state"] == "not_met" and cnt(ex_g0) == "inconclusive" and ex_g0["shortfalls"] == []
+            and ex_gu["state"] == "not_met" and cnt(ex_gu) == "unresolved"
+            and bool(bad_mark) and not rd.get("needs_conductor")), (
+        cnt(ex_n), cnt(ex_g), ex_g.get("why"), cnt(ex_g0), cnt(ex_gu), bad_mark, rd)
+
+
 def run(tests, quiet=False):
     fails = []
     for fn in tests:
@@ -692,6 +712,7 @@ def _mutants():
     yield "a tag needs no evidence", LK, "tag_flaws", lambda s: []
     yield "the table's flaws are not said", LK, "table_flaws", lambda tt: {}
     yield "x_of_y is not read", LK, "x_of_y", lambda s: None
+    yield "x_of_y_mark is not read", LK, "x_of_y_mark", lambda s: None
     yield "a hunt is a required check", LK, "kind", lambda s: "A" if LK.norm((s or {}).get("test_kind")) == "C" else (
         LK.norm((s or {}).get("test_kind")) or "A")
     yield "a spoiled FAIL refuses a bar", LK, "no_verdict", lambda r: False
@@ -732,7 +753,7 @@ def main():
              t_inconclusive_is_not_pass_or_fail, t_tag_without_evidence_refused, t_hunt_is_never_in_the_exit,
              t_per_scene_run_list, t_a_spoiled_fail_is_no_refused_bar, t_briefs_name_the_fields,
              t_brief_names_unclassed_runs, t_hunt_open_tells_both, t_budgeted_runs_repeat, t_shortfall_escalates,
-             t_shortfall_escalates_from_the_tick, t_shortfall_holds_until_call,
+             t_shortfall_escalates_from_the_tick, t_shortfall_holds_until_call, t_marked_x_of_y_decides_itself,
              t_call_needed_is_mod_failure, t_call_guess_judges_again, t_conductor_records_the_call]
     fails, missed = run(tests), []
     if not fails:

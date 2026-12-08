@@ -803,16 +803,8 @@ The rule:
     danger it guards.)
   - Until a calibration run checks a brief's stop rule, that rule is only words. The list of briefs and the runs owed
     are on `RIMMANDRAKE_CALIBRATE_JUDGE_STOP_RULES_WORDS_UNTIL_RUN`.
-- **A small change is checked by the agent that made it, and never waits for a run.** The pipeline is NOT to be used to
-  "bless" any change in the game. *"We MUST stop this endless token burn by making little cute notes on tickets and
-  letting the system totally restart each item once more time to do a check, ok?"* (The user had just said *"NO! Do not write
-  this diagnosis onto the item... YOU DO IT NOW!"* to a Conductor. That Conductor had diagnosed
-  `MODCHECK_DONOR_ENVIRONMENTS_1` and had written the next step on the item.)
-  - A small change is a change whose check is a quick manual validation: an installed picture equals the user's pick, a value
-    reads back, a file is deployed.
-  - The agent that made the change checks it on the spot (a hash, a read, a single bridge call). Then the agent closes
-    it with that evidence in one command: `rimflow close <ID> --sha <sha> --evidence "<what ran and its result>"`. The
-    command records the pass and the close together.
+- **Which change gets a blind read:** a Tweak runs its offline checks and lands with no blind read, code included (`design/specs/2026-12-01-tweak-process/boundary.md`). A Tweak that changes a mod's C# file marks that file unread on its receipt for `gemini_scan_census.py` (`design/specs/2026-12-03-gemini-scan-census/boundary.md`). On the direct line, a known job that changes code gets one fresh read, and one that changes only text, data, art or records gets none (`design/specs/2026-12-05-direct-line/boundary.md`). The pipeline is NOT to be used to "bless" a small change.
+  - A non-code small change (defs, art, settings, text or a read-back) is checked on the spot (offline checks, a hash, a read or a single bridge call) and closed in one command: `rimflow close <ID> --sha <sha> --evidence "<what ran and its result>"`. The command records the pass and the close together.
   - A seat or helper can find why an item is stuck. Then that finder does the fix and the remaining check at once. Then
     that finder closes the item with that evidence. Never write the diagnosis or a `NEXT:` onto the ticket instead.
   - Never queue, unhold or re-release an item for a check alone. An item goes back to the pipeline only when real build
@@ -1412,11 +1404,9 @@ tuning because we keep asking a judge 'how could it be better?'"* (after Pyrelan
   - the test or the paperwork is itself wrong.
 - Every refusal quotes the promise that it rests on. Anything else ("prove it more thoroughly", "test more cases",
   polish, tuning) is advice and does not block.
-- **Rule 2, one full inspection, then one check of the repairs:**
-  - The second look checks only whether the listed problems were fixed. The second look decides that by a read of
-    the fix, never by whether a form was filed.
-  - The second look raises something new only when a repair itself broke something, and quotes the changed passage.
-  - Then the judge stops. What is left goes to the user as a short list, not to another judge.
+- **Rule 2, looks of a judge:**
+  - For a mod's line items, the judge loop runs until a judge passes. The loop stops on a circle, the stage's spend line in the control store or a real stop (`design/specs/2026-12-01-stages-are-report-cards/boundary.md`; `design/specs/2026-11-13-maturation-pipeline.md`).
+  - Pipeline code and the coverage judge keep one full inspection, then one check of the repairs (checking only whether the listed problems were fixed, and raising something new only when a repair itself broke something); then the judge stops.
 - **Rule 3, a refusal creates no new requirement:**
   - A refusal binds only "close this hole". Its numbers, day counts, bearings and methods are one way to close the hole.
     A number binds only if the user said it.
@@ -1430,7 +1420,7 @@ tuning because we keep asking a judge 'how could it be better?'"* (after Pyrelan
 - **The two dials:**
   - who must confirm a refusal. Its setting: today only late findings get a second reader (`bar_rule.py`). One step up:
     every refusal;
-  - the number of looks (starts at 2).
+  - the look count for pipeline code and coverage judge (configured in the control store when tuned; mod line items loop until pass, `design/specs/2026-12-01-stages-are-report-cards/boundary.md`).
 - A third dial, the Designer's tips per promise, starts at 1.
 - **Two bug fixes land whatever else happens:** a finding that the judge rated polish blocks nothing. A carried gap that
   the look found repaired closes without a claim form (a claim in the concept's `coverage_fixes.json`).
@@ -1507,11 +1497,8 @@ Ledger: RIMMANDRAKE_FEED_CODEX_GROUPED_TICKETS_HE_SAID_LAUNCH_IT, RIMMANDRAKE_DE
 Full text: `src/RimMandrake/rimflow/roles/runner_options.md` §Runner selection.
 ## The test is built with the item; the live tests come last
 
-- The run that builds an item also writes its two tests:
-  - the offline test, a red-first selftest;
-  - the live test, a bridge script that stages the case and reads state.
+- The run that builds an item writes the item's offline test and the PASS and FAIL readings of its bar for the live plan's matrix; the dense live plan holds the scenarios (`design/specs/2026-11-13-maturation-pipeline.md` §4 Stage 3; `design/specs/2026-12-03-live-plan-before-live-card/boundary.md`).
 - A live test that could not be run is recorded on the item as UNRUN, with its exact command.
-- Both tests are later consolidated into the mod's formal tests (its functional script and north-star bars).
 
 Item: `RIMMANDRAKE_BUILD_TESTS_WITH_ITEM_OFFLINE_AND_LIVE`.
 
@@ -1531,7 +1518,7 @@ game-side code.
   3. **The live plan.** One page for each mod version, `design/concepts/<Mod>/version/live_plan.md`, is landed. It
      holds a matrix of the locked bars against the scenarios, the smallest set of scenarios that decides every locked
      bar, and, for each scenario, the readings that mean PASS and the readings that mean FAIL, written before the run.
-  4. **The live pass.** One run of every scenario of the plan, as one batch. A judge beside the game may fix the mod
+  4. **The live pass.** The first pass runs every scenario of the plan once; the Stage 6 exit counts the newest standing verdict of each check, from any visit (`design/specs/2026-11-13-maturation-pipeline.md` §4 Stage 6). A judge beside the game may fix the mod
      inside the pass, in the same game (§A fresh judge beside the live game).
 - A scenario is dense. It stages one place where many bars act at the same time, and it decides each of those bars.
   Scenarios may overlap. A scenario whose bars other scenarios all decide is not in the plan, because the plan is the
@@ -1541,8 +1528,8 @@ game-side code.
   (§Touching code has a cost) stays with the run that finds the fault: the fixes that the pass did not make come after
   the pass, as one batch, in the same run, offline. The next pass runs only the
   scenarios whose inputs the repairs changed (§After a change, only the checks that the change touches run again).
-- The run that builds an item still writes its offline test and its live scenario (the ruling of 2026-11-13 above).
-  It does not run the live scenario beside its change.
+- The run that builds an item writes its offline test and its bar's PASS and FAIL readings for the live plan's matrix;
+  the dense live plan holds the scenarios (`design/specs/2026-11-13-maturation-pipeline.md` §4 Stage 3).
 - A program refuses the live card early. `python3 src/RimMandrake/rimflow/report_cards.py live-gate <Mod>` reads
   OPEN only when the Offline build and Blind challenge cards read complete and the live plan is landed and decides
   every locked bar. `maturation.py live-row` refuses a row for the same reasons, and a row whose check is in no
@@ -1656,17 +1643,7 @@ A scene with no tag is kind A.
   - Where the result is random by design (a yield, a drop chance), the scene passes on X successes in Y valid
     opportunities. X and Y come from the intended yield and from the testing budget, and are written before the first
     run. Check the rate itself offline where that is possible, because offline runs are free.
-  - **Short of X of Y (the user's ruling).** A scene that ends with fewer than X successes escalates to the Conductor.
-    - The program raises it with two records: one RAISE FIRST line in the Conductor log, and a note. The note is on the item
-      of the mod's in-game run. Both hold the scene, X, Y, the count reached and the tag evidence.
-    - The Conductor decides whether the mod's function needs X of Y, or X was a guess that guarded against environmental
-      fluctuation. The scene's pass is held until the call is recorded (`src/RimMandrake/rimflow/shortfall.py call`).
-    - "The mod needs X of Y": the scene reads MOD FAILURE. As for any MOD FAILURE, the mod goes back to an earlier pipeline
-      stage for a fix. (The road back of Stage 6 is in `design/specs/2026-11-13-maturation-pipeline.md`.) The call stands
-      while X of Y stands.
-    - "X was a guess": a new X goes on the scene before its next run, and the scene is judged again. The opportunities
-      already run on the same build count.
-    - Nobody else changes X or Y. This ruling changes nothing for a scene with no X of Y, and no rule of kind A or C.
+  - **Short of X of Y.** Before the first run, the scene contract marks X as `needed` or `guard` (`x_of_y_mark`), and a shortfall then decides itself (`needed`: the scene does not pass; `guard`: the shortfall is recorded and the scene's other readings decide). Only an unmarked shortfall escalates to the Conductor (`src/RimMandrake/rimflow/roles/designer_scene_contract.md`; `design/specs/2026-11-23-live-kinds-exit-reader/boundary.md`).
 - **Kind C, intermittent hunt.** A temporary hunt for a fault that shows only sometimes. A hunt looks for evidence of failure.
   A hunt is never part of a mod's final acceptance tests. A hunt may use kind A or B scenes to get exposure; their verdicts
   stay their own.
@@ -1716,7 +1693,7 @@ raid is not to be had now: raid tests are paused, §The cheapest test that decid
 ### 8. Verdicts keep, per scene
 - A scene's verdict stands until a change touches what the scene reads or exercises. The record names the build that the
   game had loaded, not only the build on disk.
-- No exit asks for every scene in one visit, or for one scene several times in a row.
+- The first live pass runs every scenario once; the Stage 6 exit counts the newest standing verdict of each check, from any visit (`design/specs/2026-11-13-maturation-pipeline.md` §4 Stage 6).
 - **The testing horizon.** State which claims are left to the user's walk and to real play. Those gaps are accepted.
 
 ### His words, 2026-11-23
@@ -1999,7 +1976,7 @@ The user's words, 2026-11-13 (this is the only copy; the ledger lacks it): *"Eac
 
 Every mod's Design Version is numbered `MAJOR.MINOR.PATCH` (semver.org). In this project the parts mean:
 - **MAJOR**: the mod's vision changed (a redesign).
-- **MINOR**: Divergent additions. Such work extends or shifts the vision. Divergent work is filed for the next version.
+- **MINOR**: Divergent additions. Such work extends or shifts the vision. Divergent work is filed for the next version. The user's fast add (`design/specs/2026-11-28-fast-add-lane/boundary.md`) is the one exception by which a bar joins a locked current version.
 - **PATCH**: Convergent polish and corrections after a version has passed.
 - A version before release is `0.x`. `1.0.0` is the version shipped to players. A judge round is a release candidate,
   `-rc.N`. A review round before a pass is a judge round, `-rc.N`, not a PATCH.
@@ -2512,8 +2489,9 @@ Ledger: RIMMANDRAKE_ENACT_NO_MOD_RUNS_ON_BROKEN_PIPELINE_RULING, RIMMANDRAKE_PRO
   needs only one occurrence of its danger, or a concrete case in normal use (§No limit without the danger it guards).
 - Each direct fix says in its commit what the pipeline did not find. A program counts them for each mod.
 - The user's six acts, the user's holds and the account lines bind the direct line as before. So do the machine-safety brakes:
-  the load line of a machine, the disk floor and the spend stop of a run. A helper
-  does not work the direct line; a helper fixes what it sees in its own run.
+  the load line of a machine, the disk floor and the spend stop of a run. A helper works only the direct line it was
+  launched on; it never takes or opens another line (`design/specs/2026-12-05-direct-launch/boundary.md`). A helper fixes
+  what it sees in its own run.
 
 **How this stands with the ruling of 2026-11-22 (the next section).** That ruling says that the pipeline takes over more
 and needs the user less, and that nothing owed lives in a window's memory. Both still hold. This ruling adds what the earlier
@@ -3146,8 +3124,7 @@ build run did it by its own choice (ArchSmall, the fallen-wire scene, 11:51 PM P
 - After its decision, a judge that refuses may ask the builder questions, find the fix and make it in the same game,
   test first. A new fresh judge checks each repair, under the same condition.
 - The builder keeps the game for the whole of this, and releases it when the last judge has decided.
-- The stop level: one inspection, then one check of each repair by a new judge; never a third look at the same
-  picture. A judge refuses flaws, not polish (§The judge refuses flaws, not polish).
+- The stop level: for a mod's line items, the judge loop runs until a judge passes, stopping on a circle, the stage's spend line in the control store or a real stop (`design/specs/2026-12-01-stages-are-report-cards/boundary.md`). Pipeline code and the coverage judge keep one inspection and one check of the repairs. A judge refuses flaws, not polish (§The judge refuses flaws, not polish).
 - The blind boundaries stay as they are: the one blind round of a version (Stages 4 and 5), the fresh reader of a code
   fix, the examiner, the challenger and the coverage judge. A resume never crosses them. The judge beside the game is
   evidence for the run that holds the game; it replaces no stage.
@@ -3283,8 +3260,9 @@ Ledger: RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT, RIMMANDRAKE_SEAT_F
 
 - A Tweak is a standalone art edit, parameter tune, small local fix or offline check that adds zero bars. Run
   `./tweak <Mod> -m "<change>" <edited paths…>`. The program checks the edit, runs its relevant offline checks and
-  sends the changed patch to one blind reader. The reader fixes significant findings test first. One fresh reader
-  reads the repair. The completed inline read is the review record for a mod Tweak.
+  lands with no blind read, code included. A Tweak that changes a mod's C# file marks that file unread on its receipt
+  so `gemini_scan_census.py` picks it up after landing on spare capacity. A Tweak of defs, art, settings or text is
+  never read (`design/specs/2026-12-01-tweak-process/boundary.md`; `design/specs/2026-12-03-gemini-scan-census/boundary.md`).
 - The Design Version, pass tag, stage, exam and walk stations stand. The program publishes a receipt alongside the
   edit through its scoped door. It runs the mod checks that the change touches, one at a time, and uses the shared
   push lock and Git guards. Pipeline files use `./publish`. Optional `--deploy <Game>` plans and applies the landed

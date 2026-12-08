@@ -16,7 +16,9 @@ NO_BUDGET = (APPARATUS, NO_LOOK)    # our own fault or no reading spends no tria
 WRONG = ("HARNESS", "SITE")
 NOTHING = ("NONE", "NO", "N/A", "NOTHING")      # a `forbidden` entry that says nothing was seen
 WHY_WORDS = 6               # the word floor of `classed.why`; its danger and evidence: the page, LIMITS
-NEEDED, GUESS = CALLS = ("needed", "guess")     # the Conductor's call on a scene short of its X of Y
+NEEDED, GUESS = CALLS = ("needed", "guess")     # the Conductor's call on an unmarked scene short of its X of Y
+GUARD = "guard"
+MARKS = (NEEDED, GUARD)     # the scene contract's mark on x_of_y (written before the first run)
 HOLDS = ("spoiled", "inconclusive", "unresolved", "refused", "tag")    # the line counts that only this module gives
 
 STEWARD_RULE = (
@@ -24,9 +26,11 @@ STEWARD_RULE = (
     "`spoiled` (every run was spoiled), `inconclusive` (a kind B budget spent with no SUCCESS) or `unresolved` (a run "
     "nobody has classed) sends the mod to no earlier stage and gets no mod item. A `spoiled` scene runs again in the "
     "next visit (--to in_game). For an INCONCLUSIVE scene with no X of Y, the scene runs again with a budget that the "
-    "Conductor sets, or the Conductor decides: head the line in your note `FOR THE CONDUCTOR:`. A scene that ended short "
-    "of its X of Y waits for the Conductor's call: the tick has asked, so open no visit only for that scene, and never "
-    "edit its `x_of_y` (the Conductor's command is `shortfall.py call`). When the call is that the mod needs X of Y, the "
+    "Conductor sets, or the Conductor decides: head the line in your note `FOR THE CONDUCTOR:`. For a scene with `x_of_y`, "
+    "its scene contract marks `x_of_y_mark` as `needed` (a shortfall reads MOD FAILURE) or `guard` (the shortfall is "
+    "recorded and the scene's other readings decide). Only a shortfall with no `x_of_y_mark` waits for the Conductor's "
+    "call: the tick has asked, so open no visit only for that scene, and never edit its `x_of_y` (the Conductor's command "
+    "is `shortfall.py call`). When the call is that the mod needs X of Y, the "
     "line reads MOD FAILURE: route it as any mod wrong line. An UNRESOLVED run is classed by whoever reads "
     "its evidence: add to that row `classed`: `{\"outcome\": <one of the other six>, \"why\": <six words at least>, "
     "\"by\": <your unit>}` (and `spoiled_by` for an ENVIRONMENT FAULT); class it only on evidence. A `refused` or `tag` "
@@ -60,6 +64,17 @@ def x_of_y(spec):
     return v[0], v[1]
 
 
+def x_of_y_mark(spec):
+    """-> 'needed' or 'guard' when a kind B x_of_y scene marks its shortfall rule before the first run, else None."""
+    if not x_of_y(spec):
+        return None
+    v = (spec or {}).get("x_of_y_mark")
+    if not isinstance(v, str):
+        return None
+    m = v.strip().lower()
+    return m if m in MARKS else None
+
+
 def call_of(spec):
     """-> the Conductor's standing call that the mod needs this scene's X of Y (shortfall.py writes it), or None. The last
     usable entry on the scene's present [X, Y] speaks."""
@@ -91,6 +106,9 @@ def tag_flaws(spec):
                    "opportunities, and the trace"))
     if (spec or {}).get("x_of_y") is not None and x_of_y(spec) is None:
         out.append("its tag's x_of_y %r is not [X, Y] with 1 <= X <= Y on a kind B scene" % ((spec or {}).get("x_of_y"),))
+    if (spec or {}).get("x_of_y_mark") is not None and x_of_y_mark(spec) is None:
+        out.append("its tag's x_of_y_mark %r is none of %s on a kind B scene with x_of_y"
+                   % ((spec or {}).get("x_of_y_mark"), ", ".join(MARKS)))
     if k == "B" and budget(spec) is None:
         out.append("its tag B carries no usable budget (a whole number of runs, written before the first run)")
     return out
@@ -292,8 +310,26 @@ def _kind_b(spec, pool, out):
 
 
 def _short(spec, pool, out, short, said):
-    """The scene ended short of its X of Y: held for the Conductor's call, or MOD FAILURE when the call is that the mod
-    needs X of Y (owner, 2026-11-23). A call that X was a guess changed x_of_y itself, so it is not seen here."""
+    """The scene ended short of its X of Y: when the scene contract carries `x_of_y_mark` ('needed' or 'guard'), the
+    shortfall decides itself with no Conductor escalation; when unmarked, it holds for the Conductor's call (shortfall.py)."""
+    m = x_of_y_mark(spec)
+    if m == NEEDED:
+        out["short"] = dict(short, mark=NEEDED)
+        d = out["use"] if any(r is out["use"] for r in pool) else pool[-1]
+        out.update(use=dict(d, outcome=MOD_FAILURE, verdict="FAIL", **{"class": "MOD"}), passes=False)
+        out["why"].append("MOD FAILURE: it ended short of its X of Y (%s), and its scene contract marks "
+                          "x_of_y_mark=needed" % said)
+        return
+    if m == GUARD:
+        out["short"] = dict(short, mark=GUARD)
+        good = [r for r in pool if _as_outcome(r, spec) == SUCCESS]
+        if good:
+            out.update(count="pass", use=good[-1], passes=True)
+        else:
+            out.update(count="inconclusive", rows="INCONCLUSIVE", passes=False)
+            out["why"].append("INCONCLUSIVE (%s; x_of_y_mark=guard; %d of %d budgeted run(s) spent): shortfall recorded "
+                              "with no SUCCESS run" % (said, short["spent"], short["budget"]))
+        return
     out["short"], c = short, call_of(spec)
     if c:
         d = out["use"] if any(r is out["use"] for r in pool) else pool[-1]

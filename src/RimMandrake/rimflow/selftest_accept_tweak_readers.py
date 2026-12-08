@@ -33,7 +33,8 @@ MOD = "Example"
 CONCEPT = f"design/concepts/{MOD}"
 SOURCE = f"src/RimMandrake/{MOD}"
 DEF = f"{SOURCE}/Defs/Rate.xml"
-TEST = f"{SOURCE}/selftest_rate.py"
+CODE = f"{SOURCE}/Source/rate.py"
+TEST = f"{SOURCE}/Source/selftest_rate.py"
 TABLE = f"{CONCEPT}/version/test_table.json"
 STAGE = f"{CONCEPT}/version/stage_record.json"
 VERSION = f"{CONCEPT}/version/VERSION.json"
@@ -131,25 +132,27 @@ def sandbox(*, codex_left, agy_left, claude_left):
         git(root, "init", "-q")
         git(root, "config", "user.name", "Acceptance")
         git(root, "config", "user.email", "acceptance@example.invalid")
-        tests = {"RATE": {"kind": "offline", "reads": [DEF], "file": TEST, "command": "python3 " + TEST}}
+        tests = {"RATE": {"kind": "offline", "reads": [CODE], "file": TEST, "entry": "test_rate",
+                          "command": "python3 " + TEST}}
         for rel, data in {
             DEF: "<Defs><ThingDef><defName>Example</defName><rate>2</rate></ThingDef></Defs>\n",
-            TEST: "assert True\n",
+            CODE: "def rate():\n    return 2\n",
+            TEST: "import rate\ndef test_rate():\n    assert rate.rate() >= 2\ntest_rate()\n",
             TABLE: {"bars": [], "tests": tests},
             VERSION: {"state": "locked", "version": "0.2.0", "scope_answer": "OWNER:1"},
             STAGE: {"stage": "passed", "moves": [{"to": "passed"}]},
             EXAM: {"state": "signed"},
         }.items():
             put(root, rel, data)
-        base_sha = commit(root, "fixture", DEF, TEST, TABLE, VERSION, STAGE, EXAM)
+        base_sha = commit(root, "fixture", DEF, CODE, TEST, TABLE, VERSION, STAGE, EXAM)
         git(root, "branch", "-M", "main")
         git(base_dir, "init", "-q", "--bare", str(remote))
         git(remote, "symbolic-ref", "HEAD", "refs/heads/main")
         git(root, "remote", "add", "origin", str(remote))
         git(root, "push", "-q", "origin", "main:refs/heads/main")
 
-        # Edit DEF in working tree (unstaged), ready for ./tweak.
-        put(root, DEF, (root / DEF).read_text().replace(">2<", ">3<"))
+        # Edit CODE in working tree (unstaged), ready for ./tweak.
+        put(root, CODE, "def rate():\n    return 3\n")
 
         C.init(str(db_path))
         S.set_values({"mod_pipeline.advancing": [MOD]}, "acceptance fixture", p=str(db_path))
@@ -185,7 +188,7 @@ def sandbox(*, codex_left, agy_left, claude_left):
                         patch.object(sys, "stdout", out_buf), \
                         patch.object(sys, "stderr", err_buf):
                     try:
-                        rc = T.main([MOD, "-m", subject, "--maker", maker, DEF])
+                        rc = T.main([MOD, "-m", subject, "--maker", maker, CODE])
                     except SystemExit as exc:
                         rc = exc.code if isinstance(exc.code, int) else 2
             finally:
@@ -218,65 +221,47 @@ def _receipt_on_remote(res):
 
 
 def scenario_codex_under_line_gemini_reads():
-    # Codex is under its 25% leave line (20%); Gemini (60% > 15%) and Claude (50% > 30%) are open.
-    # Maker is claude, so Codex would be preferred first if open, but Gemini must read and Codex must not be called.
+    # User override (2026-12-08): Tweak.main starts no inline blind read; pick_reader helper still obeys account plan.
     with sandbox(codex_left=20, agy_left=60, claude_left=50) as run_tweak:
         res = run_tweak(maker="claude")
-        assert res["rc"] == 0, f"expected landing, got rc={res['rc']} stderr={res['stderr']}"
-        called = [c["provider"] for c in res["calls"]]
-        assert called == ["gemini"], f"expected only gemini to be called, got {called}"
-        assert "codex" not in called, "Codex must not be called when under its leave line"
+        assert res["rc"] == 0, f"expected landing with no reader, got rc={res['rc']} stderr={res['stderr']}"
+        assert res["calls"] == [], f"Tweak must start no inline reader, got {res['calls']}"
 
 
 def scenario_maker_never_reads_its_own_change():
-    # Change made by Gemini; Codex is open (60% > 25%), Gemini is open (60% > 15%).
-    # Another provider (not Gemini) must read.
+    # Tweak lands with no inline reader regardless of maker; pick_reader helper excludes maker.
     with sandbox(codex_left=60, agy_left=60, claude_left=50) as run_tweak:
         res = run_tweak(maker="gemini")
-        assert res["rc"] == 0, f"expected landing, got rc={res['rc']} stderr={res['stderr']}"
-        called = [c["provider"] for c in res["calls"]]
-        assert called and "gemini" not in called, f"maker gemini must never read its own change: {called}"
+        assert res["rc"] == 0, f"expected landing with no reader, got rc={res['rc']} stderr={res['stderr']}"
+        assert res["calls"] == [], f"Tweak must start no inline reader: {res['calls']}"
 
 
 def scenario_no_provider_open_names_each_reason():
-    # All three providers under their leave lines: codex 20% <= 25%, agy 10% <= 15%, steven 10% <= 30%.
+    # Even when all providers are under their leave lines, Tweak lands with no blind read.
     with sandbox(codex_left=20, agy_left=10, claude_left=10) as run_tweak:
         res = run_tweak(maker="codex")
-        assert res["rc"] != 0, f"expected refusal when all readers closed, got rc={res['rc']}"
-        assert res["head"] == res["base"], "Tweak must not land when no reader is allowed"
-        assert res["calls"] == [], f"no reader should be called when all are closed: {res['calls']}"
-        msg = res["stderr"]
-        for needle in ("codex", "gemini", "claude", "./tweak"):
-            assert needle in msg, f"expected {needle!r} in refusal message: {msg!r}"
-        # Each closed reader must have its account-plan reason shown.
-        assert "agy" in msg and "15%" in msg, f"expected Gemini account-plan reason in: {msg!r}"
-        assert "steven" in msg, f"expected Claude account-plan reason in: {msg!r}"
+        assert res["rc"] == 0, f"Tweak must land even when all reader providers are closed: rc={res['rc']} stderr={res['stderr']}"
+        assert res["head"] != res["base"], "Tweak must land when offline checks pass"
+        assert res["calls"] == [], f"no reader should be called: {res['calls']}"
 
 
 def scenario_claude_can_read():
-    # Codex (20% <= 25%) and Gemini (10% <= 15%) closed; Claude (50% > 30%) open; maker is codex.
+    # Tweak starts no inline reader even when Claude is open.
     with sandbox(codex_left=20, agy_left=10, claude_left=50) as run_tweak:
         res = run_tweak(maker="codex")
-        assert res["rc"] == 0, f"expected Claude to read and land, got rc={res['rc']} stderr={res['stderr']}"
-        called = [c["provider"] for c in res["calls"]]
-        assert called == ["claude"], f"expected claude to read, got {called}"
-        # Claude must be invoked headless with no tools and explicit effort.
-        argv = res["calls"][0]["argv"]
-        assert "-p" in argv and "--tools" in argv and "" in argv, f"bad claude argv: {argv}"
-        assert "--effort" in argv, f"missing --effort in claude argv: {argv}"
-        assert "--bare" not in argv, f"--bare must never be used: {argv}"
+        assert res["rc"] == 0, f"expected landing with no reader, got rc={res['rc']} stderr={res['stderr']}"
+        assert res["calls"] == [], f"Tweak must start no inline reader: {res['calls']}"
 
 
 def scenario_receipt_names_the_reader():
-    # With Claude reading, the landed receipt must pass valid_receipt and name claude.
+    # The landed receipt records reads=[] and passes valid_receipt; Tweak stays outside work_router.
     with sandbox(codex_left=20, agy_left=10, claude_left=50) as run_tweak:
         res = run_tweak(maker="codex")
         assert res["rc"] == 0, f"expected landing, got rc={res['rc']} stderr={res['stderr']}"
         assert res["head"] != res["base"], "expected new commit on remote"
         rec = _receipt_on_remote(res)
-        assert rec["reads"] == ["claude"], f"receipt reads must name claude: {rec}"
+        assert rec["reads"] == [], f"receipt reads must be empty (no inline read): {rec}"
         assert T.valid_receipt(rec, MOD, rec["id"]), f"receipt must be valid: {rec}"
-    # And confirm Tweak stays outside work_router.
     assert "work_router" not in sys.modules, "Tweak must stay outside work_router"
 
 

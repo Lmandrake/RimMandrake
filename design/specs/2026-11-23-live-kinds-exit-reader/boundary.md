@@ -23,7 +23,8 @@ with fewer than X successes. The **Conductor's call** answers whether the mod's 
   `spoiled_by` (what spoiled the run, and the record that shows it) and `forbidden` (a list of the forbidden effects
   that were seen; `[]` for none). One row per run.
 - **a-tagged-scene.** `tests.<id>` of the test table with `test_kind` (A, B or C; absent is A), `tag_evidence`, `budget`
-  (a whole number of runs, kind B) and `x_of_y` (`[X, Y]`, a result that is random by design; its default budget is Y).
+  (a whole number of runs, kind B), `x_of_y` (`[X, Y]`, a result that is random by design; its default budget is Y) and
+  `x_of_y_mark` (`"needed"` or `"guard"`, written before the first run so a shortfall decides itself).
 - **a-classed-unresolved-row.** An UNRESOLVED row on which someone later wrote `classed`: `{"outcome": <one of the other
   six>, "why": <at least six words>, "by": <who>}`. The row stays; it then reads as that outcome. A row classed
   ENVIRONMENT FAULT also carries `spoiled_by`.
@@ -82,15 +83,22 @@ with fewer than X successes. The **Conductor's call** answers whether the mod's 
 - **inconclusive-is-not-pass-or-fail.** A kind B scene with no SUCCESS when its budget of runs is spent, or with fewer than
   X successes in Y valid opportunities, reads INCONCLUSIVE, not_met, no undecided bar. Before that it reads `spoiled`
   with the runs left. APPARATUS FAULT and COULD NOT LOOK spend no budget.
-- **shortfall-escalates.** A shortfall with no call on its `[X, Y]` is in the exit's `shortfalls` (scene, X, Y, successes,
-  valid opportunities, tag evidence). The tick writes, once for each mod, scene, `[X, Y]` and build: one RAISE FIRST line
-  in the Conductor log and a note on the item of the mod's in-game run. Both carry the scene, X, Y, the count reached, the
-  tag evidence, the question (does the mod's function need X of Y, or did X guard against environmental fluctuation) and
-  the two commands. A line or note that could not be written is tried again (the note after 10 minutes), and named in the
-  tick's reading; the reading carries a Needs Conductor line until the call is recorded. A mod that he holds raises
-  nothing. A dry tick writes nothing.
-- **shortfall-holds-until-call.** A shortfall with no call reads INCONCLUSIVE, not_met, and no run after the first Y valid
-  opportunities passes it. An `x_of_y_calls` entry that names no call, or has no why of six words or no by, is no call.
+- **shortfall-escalates.** An unmarked shortfall (no `x_of_y_mark` and no call on its `[X, Y]`) is in the exit's
+  `shortfalls` (scene, X, Y, successes, valid opportunities, tag evidence). The tick writes, once for each mod, scene,
+  `[X, Y]` and build: one RAISE FIRST line in the Conductor log and a note on the item of the mod's in-game run. Both
+  carry the scene, X, Y, the count reached, the tag evidence, the question (does the mod's function need X of Y, or did X
+  guard against environmental fluctuation) and the two commands. A line or note that could not be written is tried again
+  (the note after 10 minutes), and named in the tick's reading; the reading carries a Needs Conductor line until the call
+  is recorded. A mod that he holds raises nothing. A dry tick writes nothing.
+- **marked-x-of-y-decides-itself.** A kind B `x_of_y` scene carrying `x_of_y_mark: "needed"` decides a shortfall as MOD
+  FAILURE with no Conductor line or note. One carrying `x_of_y_mark: "guard"` records the shortfall on the exit
+  (`lines[t].shortfall`, `guard_shortfalls`), raises no Conductor line or note, and lets the scene's other readings decide
+  (PASS when a SUCCESS stands with no MOD FAILURE or UNRESOLVED; INCONCLUSIVE with zero SUCCESS runs; MOD FAILURE or
+  UNRESOLVED when present). `shortfall.py call` refuses a marked scene, and an unknown `x_of_y_mark` value is refused by
+  `tag_flaws`.
+- **shortfall-holds-until-call.** An unmarked shortfall with no call reads INCONCLUSIVE, not_met, and no run after the
+  first Y valid opportunities passes it. An `x_of_y_calls` entry that names no call, or has no why of six words or no by,
+  is no call.
 - **call-needed-is-mod-failure.** With the call "needed" on this `[X, Y]`, the shortfall reads as a FAIL with class MOD and
   takes the road back of one. The call stands for the scene's `[X, Y]`: a later build that ends short reads the same with
   no new question, and a later build that reaches X of Y passes.

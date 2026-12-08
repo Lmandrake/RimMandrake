@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """selftest_first_touch.py - FIRST_TOUCH_BUILD_DESIGNER_READS_FIRST: an unstarted item naming a mod with no Designer pass on
-record gets no worker, and the pass is filed once, needs=owner. Offline, no ledger write."""
+record gets no worker, and the pass is filed once for the Conductor (BENCH, offline). Offline, no ledger write."""
 import os
 import subprocess
 import sys
@@ -45,7 +45,7 @@ def main():
     check("every named mod needs its pass", two[0] and "Pyrelands" in two[0] and "FlowWorks (" not in two[0], two)
     lost = FT.hold(REPO, "X_FIX", ["RimMandrake/Bones"], so, {"RimMandrake/Bones": "BAROQUE_X"}, no_tree)
     check("a hand-mapped pass never filed holds, loudly", lost[0] and "BAROQUE_X, not filed" in lost[0], lost)
-    check("and Relentless does not file the owner's id", lost[1] == [], lost)
+    check("and does not file a hand-mapped pass id", lost[1] == [], lost)
     check("no mod named, no hold", FT.hold(REPO, "X_FIX", [], so, mapping, no_tree) == (None, []))
     check("the pass item itself is never held", FT.hold(
         REPO, "FLOWWORKS_SCRIPT_MEASURE_PREP_AND_CONTROLS", ["RimMandrake/FlowWorks"], so, mapping, no_tree) == (None, []))
@@ -110,6 +110,12 @@ def main():
     nc = subprocess.run([sys.executable, os.path.join(HERE, "cli.py"), "namecheck", FT.pass_item_id("RimMandrake/HugeThingsTestRaces")],
                         capture_output=True, text=True, timeout=60)
     check("namecheck accepts a generated id", nc.returncode == 0 and "OK" in nc.stdout, (nc.stdout + nc.stderr)[-300:])
+
+    args = FT.pass_file_args("RimMandrake/Pyrelands")
+    check("generated pass is filed for the Conductor",
+          args[:2] == ["file", "PYRELANDS_DESIGN_FIRST_TOUCH"] and "--for" in args
+          and args[args.index("--for") + 1] == "BENCH" and args[args.index("--needs") + 1] == "offline"
+          and "certify with the Conductor" in FT.pass_title("RimMandrake/Pyrelands"), args)
 
     print("selftest_first_touch: %s" % ("FAIL %d" % len(FAILS) if FAILS else "PASS"))
     return 1 if FAILS else 0

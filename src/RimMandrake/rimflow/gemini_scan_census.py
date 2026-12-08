@@ -16,6 +16,7 @@ Exit 0: none left. 1: one or more left. 2: COULD NOT LOOK (the cause is printed;
 """
 import argparse
 import fnmatch
+import json
 import os
 import subprocess
 import sys
@@ -25,9 +26,10 @@ UTILS = os.path.join(os.path.dirname(HERE), "Utils")
 sys.path.insert(0, UTILS)
 
 SEAT = "OUTSIDE_REVIEWER"
-CODE = (".py", ".sh", ".ps1", ".service", ".timer", "")
+CODE = (".py", ".cs", ".sh", ".ps1", ".service", ".timer", "")
 PAGES = (".md",)
 DATA = (".json", ".jsonl")
+TWEAK_RECEIPT_GLOB = "design/concepts/*/version/tweaks/*.json"
 
 
 class CouldNotLook(Exception):
@@ -62,6 +64,29 @@ def reader_seat(rec):
     return rec.get("seat")
 
 
+def tweak_unread_files(root, tracked_files):
+    """-> set of tracked paths marked unread in any Tweak receipt under design/concepts/*/version/tweaks/*.json."""
+    tracked_set = set(tracked_files)
+    out = set()
+    for rel in sorted(tracked_set):
+        if not fnmatch.fnmatch(rel, TWEAK_RECEIPT_GLOB):
+            continue
+        try:
+            with open(os.path.join(root, rel), encoding="utf-8") as f:
+                row = json.load(f)
+        except (OSError, ValueError) as e:
+            raise CouldNotLook("Tweak receipt %s: %s" % (rel, e))
+        if not isinstance(row, dict):
+            continue
+        unread = row.get("unread")
+        if not isinstance(unread, list):
+            continue
+        for path in unread:
+            if isinstance(path, str) and path in tracked_set:
+                out.add(path)
+    return out
+
+
 def census(root, exts=None):
     """-> {"matched": [...], "read": [...], "flagged": [...], "left": [...]} of paths. Raises CouldNotLook."""
     os.environ["CODE_REVIEW_STATUS_ROOT"] = root  # code_review_status reads its root once, at import
@@ -73,7 +98,10 @@ def census(root, exts=None):
         globs = shared_lists.need_pipeline_tests(root)["pipeline_files"]
     except shared_lists.Unreadable as e:
         raise CouldNotLook("the pipeline file globs: %s" % e)
-    matched = sorted({f for f in tracked(root) if any(fnmatch.fnmatch(f, g) for g in globs)})
+    tracked_files = tracked(root)
+    pipe_matched = {f for f in tracked_files if any(fnmatch.fnmatch(f, g) for g in globs)}
+    tweak_matched = tweak_unread_files(root, tracked_files)
+    matched = sorted(pipe_matched | tweak_matched)
     if exts is not None:
         matched = [f for f in matched if ext_of(f) in exts]
     try:
@@ -87,9 +115,12 @@ def census(root, exts=None):
     except C.FlagsUnreadable as e:
         raise CouldNotLook("the flags: %s" % e)
     seen = {}
+    seen_any = {}
     for r in records:
-        if r.get("path") and r.get("sha256") and reader_seat(r) == SEAT:
-            seen.setdefault(r["path"], set()).add(r["sha256"])
+        if r.get("path") and r.get("sha256"):
+            seen_any.setdefault(r["path"], set()).add(r["sha256"])
+            if reader_seat(r) == SEAT:
+                seen.setdefault(r["path"], set()).add(r["sha256"])
     out = {"matched": matched, "read": [], "flagged": [], "left": []}
     unreadable = []
     for f in matched:
@@ -99,7 +130,7 @@ def census(root, exts=None):
         h = C.file_hash(f)
         if h is None or h == C.UNREADABLE:
             unreadable.append(f)
-        elif h in seen.get(f, ()):
+        elif h in (seen if f in pipe_matched else seen_any).get(f, ()):
             out["read"].append(f)
         else:
             out["left"].append(f)

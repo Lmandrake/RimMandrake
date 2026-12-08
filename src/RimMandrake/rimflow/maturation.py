@@ -2961,10 +2961,12 @@ LIVE_KINDS_RULE = "\n".join([
     "- A scene with no tag is kind A: one valid run decides PASS or FAIL. Never repeat an unchanged run to get a PASS.",
     "- Kind B (stochastic) and kind C (an intermittent hunt) carry their evidence on the scene. Kind B passes on one "
     "SUCCESS, with no MOD FAILURE and no UNRESOLVED run on the same claim and build. A result that is random by design "
-    "passes on its written X of Y. When its runs end short of X, stop: the scene is held, the pipeline asks the Conductor, "
+    "passes on its written X of Y. Mark `x_of_y_mark` as `needed` (shortfall does not pass) or `guard` (shortfall is "
+    "recorded and the scene's other readings decide) before the first run; only an unmarked shortfall asks the Conductor, "
     "and nobody else changes X or Y. All budgeted runs done with no SUCCESS: the verdict is INCONCLUSIVE. A hunt is never "
     "part of the exit. The tag is on the scene in the test table: `test_kind` (\"A\", \"B\", \"C\"; absent is A), "
-    "`tag_evidence`, `budget` (runs, kind B) and `x_of_y` ([X, Y], a result that is random by design).",
+    "`tag_evidence`, `budget` (runs, kind B), `x_of_y` ([X, Y], a result that is random by design) and `x_of_y_mark` "
+    "(\"needed\" or \"guard\").",
     "- Write `outcome` on every row: SUCCESS, MOD FAILURE, RANDOM MISS, ENVIRONMENT FAULT, APPARATUS FAULT, UNRESOLVED or "
     "COULD NOT LOOK. Only SUCCESS speaks for the mod. No other outcome needs a later pass to cancel it. One row per run. "
     "Beside it: `spoiled_by` on an ENVIRONMENT FAULT (what spoiled the run, and the record that shows it) and "
@@ -2979,7 +2981,7 @@ LIVE_KINDS_RULE = "\n".join([
     "`HUNT OPENED:` on your item and a line in the Conductor log. One command writes both: `python3 "
     "src/RimMandrake/rimflow/hunt_open.py <your item> --what ... --why-it-matters ... --next-step ... --cost ...`.",
     "- When a run names a thing that spoiled it, try to remove that thing. Lean towards building the control.",
-    "- No exit asks for every scene in one visit, or for one scene several times in a row."])
+    "- The first live pass runs every scenario once; the Stage 6 exit counts each check's newest standing verdict from any visit and never asks for every scene in one visit, or for one scene several times in a row."])
 # What the Gimme Some Slack and Pyrelands rescues taught (2026-11-16; owner: "let's make these changes to the
 # builder/fixers so they act better from now on too"): green on the suite's examples was taken for green everywhere,
 # builders tuned between bars that want opposite things, and a rescue ended with open cases as a footnote. Carried by
@@ -6622,6 +6624,7 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
     owed = out["fix_readers_owed"] = []
     sound = out["fix_readers_sound"] = []
     out["shortfalls"] = []
+    out["guard_shortfalls"] = []
     try:
         for c in landed_at_walk(root, mod, load(root, mod), n):
             # the reader may have read it before this visit opened (ExplosiveKnockback db80fab783: visit 5's file)
@@ -6696,8 +6699,12 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
                                t, mf.get("commit"), rwhy, rel(mod, base), FIX_REVIEWS))
         if k is not None:
             why.extend("in-game check %s: %s" % (t, w) for w in k["why"])
-            if k["short"] and cnt == "inconclusive":        # the tick asks the Conductor (shortfall.py)
-                out["shortfalls"].append(dict(k["short"], test=t))
+            if k["short"]:
+                ln["shortfall"] = k["short"]
+                if cnt == "inconclusive" and not k["short"].get("mark"):        # unmarked shortfall: the tick asks the Conductor
+                    out["shortfalls"].append(dict(k["short"], test=t))
+                elif k["short"].get("mark") == LK.GUARD:
+                    out["guard_shortfalls"].append(dict(k["short"], test=t))
             if cnt in LK.HOLDS:     # nothing here sends the mod back, and no class is owed: the scene, or the words, are
                 out["rows"][t] = k["rows"] or v
                 ln["why"] = "; ".join(k["why"])

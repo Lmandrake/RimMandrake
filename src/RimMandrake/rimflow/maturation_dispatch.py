@@ -8223,7 +8223,7 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
             post_provider_stops(st, rows, now, rd, fx)
         except Exception as e:      # noqa: BLE001  this reading failing never costs the tick
             rd["provider_stop_error"] = "%s: %s" % (e.__class__.__name__, e)
-        try:        # a scene short of its X of Y: the Conductor is asked, once (shortfall.py; owner, 2026-11-23)
+        try:        # an unmarked scene short of its X of Y: the Conductor is asked, once (marked scenes decide themselves)
             import shortfall as SF      # noqa: E402
             SF.observe(facts, st, now, rd, dict({"holds": {OH.key(m) for m in holds}}, **(fx.get("shortfall") or {})))
         except Exception as e:      # noqa: BLE001  this reading failing never costs the tick

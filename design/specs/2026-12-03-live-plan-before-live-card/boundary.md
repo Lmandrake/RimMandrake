@@ -16,6 +16,8 @@ The question: when may the live card of a mod version start, and what must its l
 
 ## The live plan page
 
+The run that builds an item writes the item's offline test and the PASS and FAIL readings of its bar; those readings go into the matrix of the live plan. The dense live plan holds the scenarios. The first live pass runs every scenario of the plan once, and later passes run only the scenarios whose inputs changed. The Stage 6 exit counts the newest standing verdict of each check, from any visit (`design/specs/2026-11-13-maturation-pipeline.md` §4 Stages 3 and 6).
+
 `design/concepts/<Mod>/version/live_plan.md`. `python3 src/RimMandrake/rimflow/live_plan.py draft <Mod>` writes its
 frame (it refuses to overwrite a page). The parts that the program reads:
 

@@ -9,7 +9,7 @@ Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_fast_ad
 The owner, 9:05 AM PST 2026-11-28, at the end of his order for the FlowWorks ladder weight limit: "Fast add mode. Let's
 develop this capability for simple tickets like this to not clog the whole pipeline up for a single idea."
 
-A fast add is one small idea of the owner for a mod that is in the Maturation Pipeline. The lane takes the idea from his
+A fast add is one small idea of the owner for a mod that is in the Maturation Pipeline. A fast add is the one exception to the Design Version rule by which a new bar joins a locked current version. The lane takes the idea from his
 words to a tested change in the mod and one station on his walk. The mod does not move back a stage. The idea does not
 pass through the Designer, the blind challenge cycles or the coverage judge. Rule:
 `design/RimMandrake/standing_rulings.md` §A fast add takes one small idea of his to the game.

@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""first_touch.py - The first item to name a mod with no Designer pass on record waits for one (owner, 2026-11-03).
+"""first_touch.py - The first item to name a mod with no Designer pass on record waits for one.
 
-*"the first time an item names a mod, it gets a deep Designer pass to read out its code/spec, expand the spec and
-validation strategies, certifies it with the user/clarifies confusion, then writes it all out for Relentless."*
+The first time an item names a mod, it gets a deep Designer pass to read its code and spec, expand the spec and
+validation strategies, certify it with the Conductor and write it out as build items.
 
-Relentless asks `hold()` before an item reaches a worker (the pool and the lease). An item that names a mod (the mods
-`Effects.item_mods` finds: id, title, src/ paths in its prose) is held while any of those mods has no pass on record,
-(system-class items are exempt, owner card 2026-11-05: Effects.first_touch_hold) and the pass it needs is owed: Relentless files it once, `needs=owner`, for the Designer's sitting with him.
+The hold check `hold()` runs before an item reaches a worker. An item that names a mod (the mods `Effects.item_mods`
+finds: id, title, src/ paths in its prose) is held while any of those mods has no pass on record (system-class items
+are exempt: Effects.first_touch_hold), and the pass it needs is owed: it is filed once for the Conductor
+(`PASS_FOR = "BENCH"`, `PASS_NEEDS = "offline"`), never `needs=owner`.
 
 A mod's pass is ON RECORD when its pass item is closed `done`, or when `design/concepts/<Folder>/tree.json` passes
 `concept_tree.gate` (a certified tree is a deeper pass than this one asks for). Its pass item is the one named in
-`designer_passes.json` (the four recent mods the owner named, filed by hand) or else `<FOLDER>_DESIGN_FIRST_TOUCH`.
+`designer_passes.json` (the hand-filed mods) or else `<FOLDER>_DESIGN_FIRST_TOUCH`.
 
 Not held: a pass item itself (it is the pass), and an item a worker already started (state past `ready`): it was
 taken before the mod's first touch was ruled on, and pulling a worker off mid-build helps nobody.
@@ -26,6 +27,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 PASSES_FILE = os.path.join(HERE, "designer_passes.json")
 SUFFIX = "_DESIGN_FIRST_TOUCH"
+PASS_FOR = "BENCH"
+PASS_NEEDS = "offline"
 NAME_CAP = 44       # rimflow namecheck's cap
 UNSTARTED = ("proposed", "ready")   # a worker has not taken it yet: first touch still holds
 DONE = ("done",)
@@ -112,8 +115,13 @@ def hold(repo, item, mods, state_of, mapping, tree=tree_gates):
 
 def pass_title(mod):
     return ("Designer deep pass on %s (first touch): read its code and spec, expand the spec and validation strategies "
-            "(site prep and controls per scene), certify with the owner, write it out as build items"
+            "(site prep and controls per scene), certify with the Conductor, write it out as build items"
             % mod.split("/")[-1])
+
+
+def pass_file_args(mod):
+    """rimflow file arguments for a generated first-touch pass: filed for the Conductor, never needs=owner."""
+    return ["file", pass_item_id(mod), "--for", PASS_FOR, "--needs", PASS_NEEDS, "--title", pass_title(mod)]
 
 
 def main(argv=None):

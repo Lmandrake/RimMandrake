@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_accept_x_of_y_mark.py",
+  "seconds": 3,
+  "inputs": [
+    "src/RimMandrake/rimflow/live_kinds.py",
+    "src/RimMandrake/rimflow/shortfall.py",
+    "src/RimMandrake/rimflow/maturation.py"
+  ],
+  "_why": "acceptance test: marked X of Y scene decides shortfall with no Conductor line; unmarked raises it"
+}

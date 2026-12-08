@@ -197,9 +197,33 @@ def t_the_list_puts_code_first():
     check(left == want, "the-list-puts-code-first: code and units, pages, data, other", left)
 
 
+def t_tweak_unread_csharp_files_join_the_census():
+    cs = b"public class M {}\n"
+    receipt = json.dumps({"schema": 1, "id": "r1", "mod": "Example", "subject": "Fix",
+                          "paths": ["src/RimMandrake/Example/Source/M.cs"], "reads": [],
+                          "unread": ["src/RimMandrake/Example/Source/M.cs"], "offline": {}})
+    a = b"a = 1\n"
+    files = {
+        "pipe/a.py": a,
+        "src/RimMandrake/Example/Source/M.cs": cs,
+        "design/concepts/Example/version/tweaks/r1.json": receipt,
+    }
+    root = tree(files, records=[rec("pipe/a.py", a)])
+    rc, out, err = run(root, "--list")
+    check(rc == 1 and "src/RimMandrake/Example/Source/M.cs" in out.splitlines()
+          and last_line(out) == "RESULT: 1 left of 2 matched",
+          "tweak-unread-csharp-files-join-the-census: unread Tweak C# file is left", (rc, out, err))
+    # Once any reviewer reads it at its current bytes, it leaves the count.
+    root2 = tree(files, records=[rec("pipe/a.py", a), rec("src/RimMandrake/Example/Source/M.cs", cs, seat="BENCH")])
+    rc2, out2, err2 = run(root2, "--list")
+    check(rc2 == 0 and last_line(out2) == "RESULT: 0 left of 2 matched",
+          "tweak-unread-csharp-files-join-the-census: read at current bytes exits 0", (rc2, out2, err2))
+
+
 def main():
     for fn in (t_a_read_counts_only_at_current_bytes, t_a_flagged_file_is_not_owed, t_only_tracked_matched_files_count,
-               t_zero_left_is_exit_zero, t_could_not_look_is_exit_two, t_the_list_puts_code_first):
+               t_zero_left_is_exit_zero, t_could_not_look_is_exit_two, t_the_list_puts_code_first,
+               t_tweak_unread_csharp_files_join_the_census):
         try:
             fn()
         except Exception as e:  # a crash in one test is a FAIL of that test, and the others still run

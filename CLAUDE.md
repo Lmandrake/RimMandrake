@@ -100,7 +100,7 @@ These rules apply in every session, whatever the work.
 - Add a rule, guard or process, or change one, only on evidence that the change makes things better on average. One mistake, on either line, is not that evidence. Keeping a guard needs less (§No limit without the danger it guards).
 - In the commit of each direct fix, say what the pipeline did not find. A program counts these for each mod.
 - The user's six acts, the user's holds and the account lines bind the direct line. So do the machine-safety brakes: the load line of a machine, the disk floor and the spend stop of a run.
-- A helper does not work the direct line. A helper fixes what it sees in its own run.
+- A helper works only the direct line it was launched on; it never takes or opens another line (`design/specs/2026-12-05-direct-launch/boundary.md`). A helper fixes what it sees in its own run.
 - Full text: `infrastructure/agents/CHARTER.md` §Known work is done directly; the pipeline is for what must be found out; `design/RimMandrake/standing_rulings.md` §Known work is done directly; the pipeline is for what must be found out.
 
 ### Mods keep their own state; all other work goes in the one list
@@ -612,7 +612,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 
 ### Each mod has its own Design Version
 
-- In this repo, the unit of the Design Versionᴸ rule (Semantic Versioningᴸ, Convergentᴸ and Divergentᴸ changes) is the mod.
+- In this repo, the unit of the Design Versionᴸ rule (Semantic Versioningᴸ, Convergentᴸ and Divergentᴸ changes) is the mod. The user's fast add (`design/specs/2026-11-28-fast-add-lane/boundary.md`) is the one way a bar joins a locked current version.
 - Judge a change to a mod by this repo's judge layer (`standing_rulings.md` §Mod Design Versions): a Problem stays in the current version; Polish goes to the Polish list; a ticket filed as current moves to the next version only by Judge deferral on its two grounds; a review round before a pass is `-rc.N`, not a PATCH.
 - The Conductor decides each move to a mod's Polish list (`version/polish.md` in its design folder). The Conductor also decides whether a change goes in the current Design Version or the next. The Conductor decides at filing and does not ask the user, as the user-level rule also says.
 - A helper that files a change names its recommendation: current version, next version or Polish list.
@@ -656,7 +656,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 - On a full context, the run saves its state, and a fresh session of the same run goes on.
 - A thing that only a later stage can decide never holds a stage back. Examples: a live scene that has not run on a game yet, and a bar that only the user's walk decides. The stage hands that thing to the later stage as owed work, and the stage exit reads met for it.
 - Start a judgeᴸ as a separate context beside the run.
-- A judge that refuses a mod for a fault of the mod fixes the fault, test first. A new judge that saw nothing of the fix or of the fixer's reasoning then validates the result. For a mod, the loop repeats until a judge passes the work.
+- A judge that refuses a mod for a fault of the mod fixes the fault, test first. A new judge that saw nothing of the fix or of the fixer's reasoning then validates the result. For a mod's line items, the judge loop runs until a judge passes; pipeline code and the coverage judge keep one look and one check of the repairs (`design/specs/2026-12-01-stages-are-report-cards/boundary.md`; `design/specs/2026-11-13-maturation-pipeline.md`).
 - A judge owes a look only to a bar that is new, changed or touched. Do not look again at a bar that an earlier walk passed and that nothing touched, even for a possible pixel change from a shared drawing file: let play reveal that change.
 - A new judge may be a fork of a prepared judge session. A prepared judge session has read its brief, the bars and the rules, and holds no evidence of the work.
 - No builder judges its own work. No judge has an exchange with the builder before its decision.
@@ -664,7 +664,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 
 ### A small change can land after an offline check
 
-- Land a Tweak with `./tweak <Mod> -m "<change>" <edited paths…>`. A Tweak runs the related offline checks and one blind review of the change. A review repair gets one fresh read.
+- Land a Tweak with `./tweak <Mod> -m "<change>" <edited paths…>`. A Tweak runs the related offline checks and lands with no blind read, code included. A Tweak that changes a mod's C# file marks that file unread on its receipt for `gemini_scan_census.py` (`design/specs/2026-12-01-tweak-process/boundary.md`; `design/specs/2026-12-03-gemini-scan-census/boundary.md`).
 - `./tweak` runs only the checks that its changed mod inputs need (XML parse, static-state, settings, launch gate, texture), one at a time. `./tweak` lands through the shared push lock, the pre-push hooks and the same-mod landing fence, and does not wait for a `./publish` tree-check slot.
 - Use `./publish` for pipeline files.
 - Use `--deploy <Game>` to plan and copy the landed mod to that game's Mods folder.
@@ -688,8 +688,8 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 
 ### The test is built with the item; the live tests come last
 
-- The run that builds an item also writes its offline selftest and its live scenarios, which later join the formal tests.
-- Take a mod version through four steps, in this order. Do not start a step before the step before it is complete. First, the build: all the code, defs and settings of the version. Second, the offline tests: all of them, green. Third, the live plan: one page, `design/concepts/<Mod>/version/live_plan.md`, landed. Last, the live pass: one run of every scenario of the plan, as one batch. A judge beside the game may fix the mod inside the pass, in the same game (§A fresh judge may judge beside the live game).
+- The run that builds an item writes the item's offline selftest and the PASS and FAIL readings of its bar for the live plan's matrix; the dense live plan holds the scenarios (`design/specs/2026-11-13-maturation-pipeline.md` §4 Stage 3; `design/specs/2026-12-03-live-plan-before-live-card/boundary.md`).
+- Take a mod version through four steps, in this order. Do not start a step before the step before it is complete. First, the build: all the code, defs and settings of the version. Second, the offline tests: all of them, green. Third, the live plan: one page, `design/concepts/<Mod>/version/live_plan.md`, landed. Last, the live pass: the first pass runs every scenario of the plan once, and the Stage 6 exit counts the newest standing verdict of each check from any visit (`design/specs/2026-11-13-maturation-pipeline.md` §4 Stage 6). A judge beside the game may fix the mod inside the pass, in the same game (§A fresh judge may judge beside the live game).
 - The live plan page holds three things, written before the run: a matrix of bars against scenarios, the smallest set of scenarios that decides every locked bar, and for each scenario the readings that mean PASS and FAIL. `live_plan.py draft <Mod>` writes the frame of the page. Check the page with `live_plan.py check <Mod>`.
 - Make each scenario dense. A dense scenario stages one place where many bars act at the same time, and it decides each of them. Scenarios may overlap.
 - `python3 src/RimMandrake/rimflow/report_cards.py live-gate <Mod>` reads OPEN only when three things are true: the Offline build card is complete, the Blind challenge card is complete, and the live plan is landed and decides every locked bar. `maturation.py live-row` refuses a run that the gate refuses. The tick does not move a mod into in-game acceptance without the plan.
@@ -731,8 +731,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 - **Kind B, stochastic.** After an attempt to control each thing that spoils the run, the opportunity is still uncertain, or the result is random by design. Look for evidence of success. Write the budget of runs on the scene before the first run.
 - One SUCCESS passes a kind B scene if no run on the same claim and build is a MOD FAILURE or UNRESOLVED.
 - When the budget of a kind B scene with no X of Y ends with no SUCCESS, the verdict is INCONCLUSIVE. INCONCLUSIVE is not PASS and not FAIL.
-- For a result that is random by design, write X successes in Y valid opportunities before the first run. The scene passes on X of Y.
-- When an X of Y scene ends short of X, escalate it to the Conductor. The Conductor decides if the mod needs X of Y or X was a guess. Hold the scene's pass until the Conductor records the call (`shortfall.py call`).
+- For a random-by-design result, write X in Y valid opportunities and mark `x_of_y_mark` as `needed` or `guard` before the first run. A marked shortfall decides itself, and only an unmarked shortfall escalates to the Conductor (`src/RimMandrake/rimflow/roles/designer_scene_contract.md`; `design/specs/2026-11-23-live-kinds-exit-reader/boundary.md`).
 - **Kind C, intermittent hunt.** A hunt is temporary. A hunt looks for evidence of failure. Never make a hunt part of a mod's final acceptance tests.
 - Put the evidence for a B tag or a C tag on the scene. Tag B names what spoils the run, what was tried to control each thing, and why that was not enough. Tag C names the symptom, the count of sightings and of opportunities, and the trace.
 - Class each run as one of seven outcomes: SUCCESS, MOD FAILURE, RANDOM MISS, ENVIRONMENT FAULT, APPARATUS FAULT, UNRESOLVED, COULD NOT LOOK. RANDOM MISS: a valid opportunity with an allowed miss. APPARATUS FAULT: our script, our tool or our staging spoiled the run. UNRESOLVED: something went wrong and nobody knows why. COULD NOT LOOK: the run gave no reading.
@@ -748,7 +747,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 - Do not stage a raid in a test unless the function of the mod itself is about raiders.
 - Raid tests are paused. Mark a scene that stages a raid with `stages_raid` in its test table. Start no such scene while the pause is on (`raid_pause.py show`). Full text: `design/RimMandrake/standing_rulings.md` §The cheapest test that decides the bar.
 - Treat season-long or weeks-long play as play testing. Such play is not an acceptance test, not a bar and not part of the user's walk. Full text: `design/RimMandrake/standing_rulings.md` §Season-long play is play testing.
-- When you judge the exit condition of Stage 6 (in-game acceptance in the Maturation Pipeline), never ask for every scene in one in-game visit, or for one scene several times in a row.
+- For live-test order and Stage 6 exit counting (first pass runs every scenario once; Stage 6 exit counts each check's newest standing verdict from any visit), see `design/specs/2026-11-13-maturation-pipeline.md` §4 Stage 6.
 
 ### Spare capacity: finish, then strengthen, then explore
 

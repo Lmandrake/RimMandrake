@@ -343,12 +343,14 @@ def summary(spec, lines, scene, claim=None, build=None, relation=None, check=Non
     elif k["count"] in ("refused", "tag"):
         out.update(state=FAILED, verdict=None)
     elif k["count"] == "inconclusive":
-        out["verdict"] = "SHORT" if k["short"] else "INCONCLUSIVE"
+        out["verdict"] = "SHORT" if (k["short"] and not k["short"].get("mark")) else "INCONCLUSIVE"
         out["short"] = k["short"]
     elif k["count"] == "spoiled":
         out["verdict"] = "NO VALID RUN"
     else:
         out["verdict"] = "PASS" if k["passes"] else "FAIL"
+        if k["short"]:
+            out["short"] = k["short"]
     return out
 
 

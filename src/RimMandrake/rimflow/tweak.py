@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Land one low-risk mod delta with its offline evidence and blind read."""
+"""Land one low-risk mod delta with its offline evidence and no inline blind read."""
 import argparse
 import ast
 from contextlib import contextmanager, closing
@@ -417,17 +417,27 @@ def receipt_at(root, mod, ident, ref):
     return row
 
 
+def unread_csharp_paths(paths):
+    """Sorted C# paths in `paths` that a Tweak marks unread on its receipt for the unread-code scan."""
+    return sorted(p for p in paths if str(p).lower().endswith(".cs"))
+
+
 def valid_receipt(row, mod, ident):
     if not (isinstance(row, dict) and row.get("schema") == 1 and row.get("mod") == mod and row.get("id") == ident
             and isinstance(row.get("subject"), str) and isinstance(row.get("paths"), list)
             and isinstance(row.get("offline"), dict)):
         return False
     readers = row.get("reads")
-    if not (isinstance(readers, list) and len(readers) in (1, 2) and all(r in READERS for r in readers)):
+    if not (isinstance(readers, list) and len(readers) in (0, 1, 2) and all(r in READERS for r in readers)):
         return False
     maker = row.get("maker")
     if maker is not None and maker in readers:
         return False
+    if "unread" in row:
+        unread = row["unread"]
+        if not (isinstance(unread, list) and all(
+                isinstance(p, str) and p.lower().endswith(".cs") and p in row["paths"] for p in unread)):
+            return False
     if "fresh_read" not in row:
         return True
     fresh = row["fresh_read"]
@@ -497,7 +507,8 @@ def reviewed_commit(root, mod, sha, path=None):
     if len(records) != 1:
         return False
     row = receipt_at(root, mod, Path(records[0]).stem, sha)
-    return bool(row and set(row["paths"]) == set(paths) - set(records) and (path is None or path in row["paths"]))
+    return bool(row and row.get("reads") and set(row["paths"]) == set(paths) - set(records)
+                and (path is None or path in row["paths"]))
 
 
 READERS = ("codex", "gemini", "claude")
@@ -1055,39 +1066,14 @@ def run(root, args):
             ordered = require_idle(work, mod, draft.stage, art_only=art_only, hand=args.ordered)
             measured = proof_runs(work, draft)
             runs = len(measured)
-            deferred = []
-            fresh_read = None
-
-            def read(provider, material):
-                nonlocal fresh_read
-                if isinstance(material, dict):
-                    verdict, fresh_read = read_repair(work, provider, material)
-                else:
-                    verdict = provider_read(provider, material)
-                notes = verdict.get("deferred", [])
-                if isinstance(notes, list):
-                    deferred.extend(note for note in notes if isinstance(note, str) and note.strip())
-                return verdict
-
-            def repair(verdict):
-                nonlocal draft, measured, runs
-                draft, measured, repair_packet = draft_repair(work, draft, verdict)
-                runs += 1 + len(measured)
-                return repair_packet
-
-            def flag(case):
-                for path in draft.paths:
-                    if (root / path).is_file() and code_review_status.cmd_flag(str(root / path), case):
-                        raise Refused(f"Could not write the review flag for {path}")
-
-            readers = review(args.maker, packet(work, draft, base, cand), read, repair, flag,
-                             retry=retry_command(args, paths))
+            readers = []
+            unread = unread_csharp_paths(draft.paths)
             row = {"schema": 1, "id": ident, "mod": mod, "version": draft.version, "subject": args.message,
                    "maker": args.maker, "paths": draft.paths, "reads": readers, "offline": measured,
-                   "visual": "art" in draft.kinds.values(), "deferred": list(dict.fromkeys(deferred)),
+                   "visual": "art" in draft.kinds.values(), "deferred": [],
                    "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
-            if fresh_read:
-                row["fresh_read"] = fresh_read
+            if unread:
+                row["unread"] = unread
             if ordered:     # who ordered the fix past the stop, and why: on the receipt as in the control act
                 row["ordered_fix"] = {"by": ordered["order"]["by"], "why": ordered["order"]["why"],
                                       "unit": ordered["order"].get("unit"), "passed": ordered["passed"]}

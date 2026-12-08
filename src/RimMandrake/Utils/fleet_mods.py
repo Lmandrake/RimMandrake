@@ -508,10 +508,12 @@ def stuck_of(it, rs, evs=None, known=None, asks=None, owner_wait=None):
     status = rs.get("status")
     if waits_on(it, rs, evs, owner_wait=owner_wait) == "you":
         return {"waits": "you", "plan": "the Conductor brings you a question card (it is in Needs you)"}
-    if owner_queue.routed(it) and not owner_queue.answered(it, evs) and owner_queue.tooling_hold(rs) is None \
-            and owner_queue.awaiting_designer(it):
-        return {"waits": "the Designer", "plan": "its first-touch pass comes first; it joins Needs you when there is a "
-                                                 "result or a turn to certify"}
+    if owner_queue.routed(it) and not owner_queue.answered(it, evs) and owner_queue.tooling_hold(rs) is None:
+        if owner_queue.awaiting_designer(it):
+            return {"waits": "the Designer", "plan": "its first-touch pass comes first; the Conductor certifies it once "
+                                                     "there is a Designer result"}
+        if owner_queue.is_first_touch(it) and not owner_queue.certified(it):
+            return {"waits": "the Conductor", "plan": "the Conductor certifies its first-touch Designer pass"}
     h = owner_queue.tooling_hold(rs)
     if h is not None:
         who, plan = HOLD_PLANS.get(h.get("kind"), ("the Conductor", "the Conductor reads why its runs stopped and "

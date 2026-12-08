@@ -551,9 +551,16 @@ def t_closed_readers_are_named_with_reasons():
 def t_receipt_records_the_reader():
     from unittest.mock import patch
     base = {"schema": 1, "id": "rec1", "mod": MOD, "subject": "Tune", "paths": [DEF], "offline": {}}
+    code_base = {**base, "paths": [SOURCE + "/Source/rate.py"]}
+    cs_path = SOURCE + "/Source/Mod.cs"
+    cs_base = {**base, "paths": [cs_path, SOURCE + "/Assemblies/Mod.dll", SOURCE + "/Assemblies/Mod.dll.srchash"]}
     for provider in T.READERS:
         assert T.valid_receipt({**base, "reads": [provider]}, MOD, "rec1"), provider
-    assert not T.valid_receipt({**base, "reads": []}, MOD, "rec1")
+        assert T.valid_receipt({**code_base, "reads": [provider]}, MOD, "rec1"), provider
+    assert T.valid_receipt({**base, "reads": []}, MOD, "rec1")
+    assert T.valid_receipt({**code_base, "reads": []}, MOD, "rec1")
+    assert T.valid_receipt({**cs_base, "reads": [], "unread": [cs_path]}, MOD, "rec1")
+    assert not T.valid_receipt({**cs_base, "reads": [], "unread": [DEF]}, MOD, "rec1")
     assert not T.valid_receipt({**base, "reads": ["unknown"]}, MOD, "rec1")
     assert not T.valid_receipt({**base, "maker": "claude", "reads": ["claude"]}, MOD, "rec1")
     assert T.valid_receipt({**base, "maker": "codex", "reads": ["claude"]}, MOD, "rec1")
@@ -575,6 +582,16 @@ def t_receipt_records_the_reader():
         assert receipt["provider"] == "claude" and T.FRB.sealed(receipt)
         argv = run.call_args.args[0]
         assert argv[0].rsplit("/", 1)[-1] == "claude" and "--tools" in argv and "--effort" in argv
+
+
+def t_tweak_starts_no_blind_read():
+    # No Tweak asks for a blind reader; C# paths are marked unread on the receipt for the unread-code scan.
+    assert T.unread_csharp_paths([DEF]) == []
+    assert T.unread_csharp_paths([SOURCE + "/Textures/Example.png", POLISH, SOURCE + "/Source/rate.py"]) == []
+    cs = SOURCE + "/Source/Mod.cs"
+    assert T.unread_csharp_paths([cs, SOURCE + "/Assemblies/Mod.dll"]) == [cs]
+    assert T.valid_receipt({"schema": 1, "id": "rec1", "mod": MOD, "subject": "Fix",
+                            "paths": [cs], "reads": [], "unread": [cs], "offline": {}}, MOD, "rec1")
 
 
 def mutants():
@@ -614,6 +631,7 @@ def mutants():
         (t_reader_is_never_the_maker, patch.object(T, "pick_reader", pick_allowing_maker)),
         (t_reader_respects_the_account_plan, patch.object(T, "pick_reader", pick_ignoring_plan)),
         (t_closed_readers_are_named_with_reasons, patch.object(T, "pick_reader", pick_without_reasons)),
+        (t_tweak_starts_no_blind_read, patch.object(T, "unread_csharp_paths", lambda _paths: [])),
     ):
         with plant:
             try:
@@ -643,6 +661,7 @@ def main():
         t_reader_respects_the_account_plan,
         t_closed_readers_are_named_with_reasons,
         t_receipt_records_the_reader,
+        t_tweak_starts_no_blind_read,
     )
     for test in tests:
         test()

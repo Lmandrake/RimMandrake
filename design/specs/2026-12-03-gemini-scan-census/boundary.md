@@ -19,7 +19,7 @@ This program reads it from git, with the same rules on both machines.
 - The tree at `--root` (default: this repo), or the tree that `CODE_REVIEW_STATUS_ROOT` names.
 - The pipeline file globs of that tree: `src/RimMandrake/Utils/pipeline_tests.d/pipeline_files/` through
   `shared_lists.need_pipeline_tests`. A glob matches a path as `publish.py` matches it (`fnmatch.fnmatch`).
-- The tracked files of that tree (`git ls-files`). An untracked file is not a pipeline file here.
+- The tracked files of that tree (`git ls-files`), plus tracked mod C# files listed under `unread` in any tracked Tweak receipt (`design/concepts/*/version/tweaks/*.json`). An untracked file is not counted here.
 - The review records of `infrastructure/state/code_review/*.jsonl` and the flags of
   `infrastructure/state/code_review/flags/*.jsonl`, through `code_review_status.read_records` and
   `code_review_status.flags`.
@@ -46,8 +46,11 @@ This program reads it from git, with the same rules on both machines.
 - **could-not-look-is-exit-two.** When git, the globs, the records, the flags or the bytes of a matched file cannot be
   read, the program prints `COULD NOT LOOK:` with the cause and exits 2. It never prints a count of zero for that.
 - **the-list-puts-code-first.** `--list` prints the files left in the order of the Conductor's order 22: code and units
-  (`.py`, `.sh`, `.ps1`, `.service`, `.timer`, no extension), then the pages (`.md`), then the data (`.json`,
+  (`.py`, `.cs`, `.sh`, `.ps1`, `.service`, `.timer`, no extension), then the pages (`.md`), then the data (`.json`,
   `.jsonl`), then any other kind; by path within each group.
+- **tweak-unread-csharp-files-join-the-census.** Each tracked mod C# file listed under `unread` in a tracked Tweak
+  receipt joins the matched set. That file counts as left until a review record holds the SHA-256 of its current bytes
+  (or the file is flagged). Once read at its current bytes, the file counts as read and leaves the `--list` output.
 
 ## LIMITS
 

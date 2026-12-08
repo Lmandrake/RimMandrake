@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""shortfall.py -- a stochastic scene that ends short of its X of Y escalates to the Conductor (owner, 2026-11-23,
-design/RimMandrake/standing_rulings.md §Live tests have three kinds). live_kinds.py reads the shortfall; this file asks
-(the Maturation tick calls `observe`) and records the Conductor's call on the scene in the mod's test table.
+"""shortfall.py -- an unmarked stochastic scene that ends short of its X of Y escalates to the Conductor.
+When the scene contract carries `x_of_y_mark` (`needed` or `guard`), `live_kinds.py` decides the shortfall with no
+Conductor escalation. When `x_of_y_mark` is absent, this module asks (the Maturation tick calls `observe`) and records
+the Conductor's call on the scene in the mod's test table.
 
   python3 src/RimMandrake/rimflow/shortfall.py call <Mod> <scene> needed --item ID --why "..."
       the mod's function needs X of Y: the scene reads MOD FAILURE and takes the road back
@@ -82,6 +83,8 @@ def observe(facts, st, now, rd, fx=None):
     out = rd["shortfalls"] = []
     for mod, f in sorted((facts or {}).items()):
         for s in ((f or {}).get("exit") or {}).get("shortfalls") or [] if mod not in (fx.get("holds") or ()) else []:
+            if s.get("mark") in LK.MARKS:
+                continue
             item, k = item_of(f), key_of(mod, s)
             b, text, said = seen(st, k), text_of(mod, s, item), []
             if not b.get("log"):
@@ -128,6 +131,10 @@ def stays_short(spec, runs):
 
 def _answer(a, spec, runs):
     """-> (the scene with the call on it, the entry) or (None, why refused)."""
+    mark = LK.x_of_y_mark(spec)
+    if mark:
+        return None, "%s already carries x_of_y_mark=%s: its shortfall decides itself and needs no Conductor call" % (
+            a.scene, mark)
     k = LK.reading(spec, runs)
     if not k or not k["short"] or k["count"] in ("unresolved", "refused", "tag"):
         return None, "%s reads no shortfall here (%s); if the rows are newer than this clone, run ./sync" % (

@@ -14,14 +14,10 @@ they are the seat queue, read with --seat. Reading the hold here as well keeps a
 A Designer turn that closed waiting_owner is his too, until an OWNER event naming its item lands
 (DESIGNER_TURNS_FIX_LEFT_ON_THE_DOORSTEP; designer_turns() reads designer_stage.pending_turns): its asks are the line.
 
-A mod's first-touch pass item (<FOLDER>_DESIGN_FIRST_TOUCH, needs=owner) is his (or the Conductor's) to certify, so it is listed only once
-there is something to certify: an accepted result in its concept folder, or its waiting turn
-(OWNER_QUEUE_FIX_FIRST_TOUCH_NEEDS_PASS: 43 of 53 rows had no Designer output). Until then the ledger is untouched, the item
-stays open and needs_you() names it under "awaiting_designer". A concepts root that cannot be read keeps every row listed.
-His own lock of the mod's Design Version (version/VERSION.json state locked, locked_by owner), or the Conductor window's
-lock under the six-acts ruling (locked_by conductor, owner 2026-11-19, conductor_acts.lock_problem), is that certification
-(RIMMANDRAKE_CERTIFY_FIRST_TOUCH_BY_OWNER_LOCK: Graffiti sat under Needs Mandrake after his "Lock as 0.1.0 now"); a
-pipeline lock certifies nothing. needs_you() names such a row under "certified".
+A mod's first-touch pass item (<FOLDER>_DESIGN_FIRST_TOUCH) is the Conductor's to certify (not one of the user's six
+acts), so it is never counted on the user's queue (unless an explicit Designer turn waits on the user). Until a Designer
+result exists, needs_you() names it under "awaiting_designer"; once its Design Version is locked, under "certified";
+otherwise an older ledger row still routed to owner is named under "conductor".
 
 The list only names what he has not yet answered (RUNNING_PAGE_FIX_REVIEW_LEFTOVERS): an item leaves it when his own note
 landed after the ledger last routed it to him, including a `spawn` with `needs=owner` (`spawned_owner_ask_stays_after_answer`).
@@ -377,8 +373,15 @@ def certified_ids(root=None):
     return got
 
 
+def is_first_touch(it):
+    """True for a mod's first-touch Designer pass item (<FOLDER>_DESIGN_FIRST_TOUCH).
+    First-touch certification is the Conductor's act, so it is absent from the user's queue."""
+    iid = getattr(it, "id", None)
+    return bool(iid and iid.endswith(first_touch.SUFFIX))
+
+
 def certified(it, certs=None):
-    """True for a first-touch pass item whose Design Version he locked. An unread answer is False: it stays his."""
+    """True for a first-touch pass item whose Design Version is locked by the user or Conductor."""
     iid = getattr(it, "id", None)
     if not iid or not iid.endswith(first_touch.SUFFIX):
         return False
@@ -387,7 +390,7 @@ def certified(it, certs=None):
 
 
 def awaiting_designer(it, passes=None):
-    """True for a first-touch pass item with no Designer pass to certify yet. An unread answer is False: it stays his."""
+    """True for a first-touch pass item with no Designer pass to certify yet."""
     iid = getattr(it, "id", None)
     if not iid or not iid.endswith(first_touch.SUFFIX):
         return False
@@ -421,7 +424,7 @@ def is_his(it, rs, evs=None, turns=None, passes=None, certs=None, items=None, no
         return True
     lane = lane_route(it) is not None   # the lane routes before any wait (list_dispatch.decide): a helper's wait hides nothing
     return routed(it) and tooling_hold(rs) is None and (not answered(it, evs) or sitting_ask(it, questions)) \
-        and not awaiting_designer(it, passes) and not certified(it, certs) \
+        and not is_first_touch(it) \
         and (lane or owner_act_wait(it) or not later(it, items, now)) \
         and not waits_on_him(it, evs) and (evs is None or vetted(it, evs))
 
@@ -460,6 +463,9 @@ def needs_you(items, rel, questions=None, evs=None, turns=None, passes=None, cer
     sealed = [line(iid, it) for iid, it in sorted(items.items()) if iid not in turns and routed(it)
               and tooling_hold(rel.get(iid)) is None and not answered(it, evs) and not awaiting_designer(it, passes)
               and certified(it, certs)]
+    for_conductor = [line(iid, it) for iid, it in sorted(items.items()) if iid not in turns and routed(it)
+                     and tooling_hold(rel.get(iid)) is None and not answered(it, evs) and not waits_on_him(it, evs)
+                     and is_first_touch(it) and not awaiting_designer(it, passes) and not certified(it, certs)]
     ahead = [line(iid, it) for iid, it in sorted(items.items()) if iid not in turns and not owner_act_wait(it)
              and later(it, items, now)
              and is_his(it, rel.get(iid), evs, passes=passes, certs=certs, items={}, now=float("inf"), questions=questions)]
@@ -470,7 +476,8 @@ def needs_you(items, rel, questions=None, evs=None, turns=None, passes=None, cer
     text = "" if not lines else "%d %s: %s" % (len(lines), "thing" if len(lines) == 1 else "things",
                                                " · ".join(x["q"] for x in lines))
     return {"count": len(lines), "lines": lines, "text": text, "topics": fold(lines), "answered": gone,
-            "awaiting_designer": waiting, "certified": sealed, "later": ahead, "phase": phased, "unvetted": unvetted}
+            "awaiting_designer": waiting, "certified": sealed, "conductor": for_conductor,
+            "later": ahead, "phase": phased, "unvetted": unvetted}
 
 
 # ---- the owner's one view (design/specs/2026-11-23-owner-one-view/boundary.md) ------------------------------------
@@ -667,12 +674,15 @@ def main():
     print("%d answered, the next move is ours" % len(n["answered"]))
     for x in n["answered"]:
         print("answered\t%s\t%s" % (x["item"], x["q"]))
-    print("%d first touches open, waiting on their Designer pass before they are his" % len(n["awaiting_designer"]))
+    print("%d first touches open, waiting on their Designer pass before the Conductor certifies them" % len(n["awaiting_designer"]))
     for x in n["awaiting_designer"]:
         print("awaiting_designer\t%s" % x["item"])
-    print("%d first touches certified by his own version lock (close them)" % len(n["certified"]))
+    print("%d first touches certified by version lock (close them)" % len(n["certified"]))
     for x in n["certified"]:
         print("certified\t%s" % x["item"])
+    print("%d first touches awaiting Conductor certification" % len(n["conductor"]))
+    for x in n["conductor"]:
+        print("conductor\t%s" % x["item"])
     print("%d wait for a phase he opens (integration, faction work; no act of his clears them today)" % len(n["phase"]))
     for x in n["phase"]:
         print("phase\t%s" % x["item"])

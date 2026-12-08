@@ -460,6 +460,8 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
 
 ### The judge loop
 
+For a mod's line items, the judge loop repeats via forks until a judge passes. The loop stops only on a circle (a broken earlier fix, a repeated fault key, or alternating line items on a shared file), the stage's spend line in the control store (`mod_pipeline.stage_ceiling_tokens`), or a real stop. Pipeline code and the coverage judge keep one full inspection and one check of the repairs (never a third look).
+
 - **a-pass-ends-the-loop.**
   The loop on a line item ends at the first PASS.
 - **a-refusal-needs-its-concrete-case.**

@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_accept_tweak_no_reader.py",
+  "seconds": 4,
+  "inputs": [
+    "src/RimMandrake/rimflow/tweak.py",
+    "src/RimMandrake/rimflow/gemini_scan_census.py"
+  ],
+  "_why": "acceptance test: Tweak asks for no reader and marks C# files unread for gemini_scan_census"
+}

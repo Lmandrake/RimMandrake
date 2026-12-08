@@ -40,7 +40,7 @@
 - Give the mod a deep Designer pass. Read the mod's code and spec.
 - In the pass, expand the spec and the validation strategies (site prep and controls for each scene).
 - In each pass, the Designer reads each proof script and names each scene's missing site preparation and control case.
-- Certify with the user, or with the Conductor window as its recorded act (`designer.md` §Authority and provenance), and clear up confusion. The Conductor certifies the pass (`delegation_policy.md` §2). The Conductor brings the user only a question that carries its evidence (§Evidence-for-Ask).
+- Certify with the Conductor window as its recorded act (`designer.md` §Authority and provenance; `delegation_policy.md` §2), and clear up confusion. The Conductor brings the user only a question that carries its evidence (§Evidence-for-Ask).
 - File the expanded spec and validation strategies as build items for the Maturation Pipeline.
 - Name a pass item `<FOLDER>_DESIGN_FIRST_TOUCH`. `src/RimMandrake/rimflow/designer_passes.json` maps mods to their filed pass items.
 - A pass is on record when its item closes `done`, or when `design/concepts/<Folder>/tree.json` passes `gate`. To read which mods are on record, run `python3 src/RimMandrake/rimflow/first_touch.py status [<Tier/Folder>...]`.
