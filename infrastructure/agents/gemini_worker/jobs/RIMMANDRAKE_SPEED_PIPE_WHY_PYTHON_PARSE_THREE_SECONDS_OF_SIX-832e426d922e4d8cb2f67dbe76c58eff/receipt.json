@@ -1,5 +1,7 @@
 {
   "attempt": "RIMMANDRAKE_SPEED_PIPE_WHY_PYTHON_PARSE_THREE_SECONDS_OF_SIX-832e426d922e4d8cb2f67dbe76c58eff",
+  "ended_at": 1796740575.522759,
   "started_at": 1796649389.81003,
-  "state": "running"
+  "state": "void",
+  "why": "released orphaned running receipt: pre-restart take never ran a session"
 }

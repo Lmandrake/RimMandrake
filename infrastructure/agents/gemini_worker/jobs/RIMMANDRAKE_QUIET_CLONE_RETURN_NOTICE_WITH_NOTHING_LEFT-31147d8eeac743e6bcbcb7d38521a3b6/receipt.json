@@ -1,5 +1,7 @@
 {
   "attempt": "RIMMANDRAKE_QUIET_CLONE_RETURN_NOTICE_WITH_NOTHING_LEFT-31147d8eeac743e6bcbcb7d38521a3b6",
+  "ended_at": 1796740575.522759,
   "started_at": 1796714506.026701,
-  "state": "running"
+  "state": "void",
+  "why": "released stuck running receipt: publish failed on macOS (missing CLEAR_FINDINGS_TOOLS and Linux-only /proc check selftest_detached_reap.py) and reviewed code drifted on main"
 }

@@ -1,5 +1,7 @@
 {
   "attempt": "HARNESS_REPAIR_CAUSE_04403525-b221f49581d54575a21c03d3c488ea69",
+  "ended_at": 1796740575.522759,
   "started_at": 1796651675.257613,
-  "state": "running"
+  "state": "void",
+  "why": "released stuck running receipt: mod Pyrelands paused by control hold ct_000777 (kept patch preserved on branch gemini-worker/whole-jobs/HARNESS_REPAIR_CAUSE_04403525-b221f49581d54575a21c03d3c488ea69)"
 }
