@@ -11,6 +11,13 @@
   ]
  },
  "hash": "82607529f875df56",
+ "last_attempt": {
+  "at": "2026-12-08T17:57:40Z",
+  "cases": "did not run: walk_build_caller_reads_roof_inverted, walk_build_caller_reads_roof_right",
+  "exit": 0,
+  "out": "walk_build_caller_reads_roof_right             expect pass    DID NOT RUN: the judge could not look: NOT ADVANCING: MarkWeather is not on the advancing list (mod_pipeline.advancing: Ignition, Graffiti, FlowWorks, WreckedMachines, DirectSun, ColdStorage, MachineLooks, UtilityCreatures, ExplosiveKnockback, GimmeSomeSlack, Pyrelands), so its game work does not start (his ruling of 9:28 AM PST 2026-12-02: only the mods on that list advance; art, design text and pipeline work pass). To add it: ./pipe set mod_pipeline.advancing '[...]' --why \"...\" (the owner or the Conductor)",
+  "results": []
+ },
  "last_run": {
   "at": "2026-12-07T17:52:11Z",
   "cases": "2 planted case(s) ran and came out as planted",
