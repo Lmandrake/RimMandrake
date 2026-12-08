@@ -92,23 +92,44 @@ def alarm(top, test, why, revert, say=print):
     item = fix_item(test)
     cli = os.path.join(top, "src", "RimMandrake", "rimflow", "cli.py")
     env = dict(os.environ, RIMFLOW_SEAT="RUNNER", RM_FILING_PROGRAM="tip_check")
+
+    def run_cli(*argv):
+        r = subprocess.run([sys.executable, cli] + list(argv), cwd=top, env=env, capture_output=True, text=True,
+                           timeout=P.GIT_TIMEOUT_S)
+        return r.returncode, r.stdout + r.stderr
     try:
         with open(os.path.join(top, "src", "RimMandrake", "Utils", "ops_watch_rules.json")) as fh:
             parent = json.load(fh)["alarm"]["parent"]
-        r = subprocess.run([sys.executable, cli, "spawn", "--from", parent, "--name", item, "--for", "BENCH",
-                            "--kind", "alarm", "--needs", "offline", "--title", "Tip check red on main: %s" % test,
-                            "--why", text[:1500], "--publish"],                  # cut-ok: the alarm's reason line
-                           cwd=top, env=env, capture_output=True, text=True, timeout=P.GIT_TIMEOUT_S)
-        out = r.stdout + r.stderr
-        if r.returncode and ("already" in out or "exists" in out):
-            note = "red again on the tip check: " + text[:1500]     # cut-ok: the alarm's reason line
-            r = subprocess.run([sys.executable, cli, "note", item, "--text", note, "--publish"], cwd=top, env=env,
-                               capture_output=True, text=True, timeout=P.GIT_TIMEOUT_S)
-            out = r.stdout + r.stderr
-        say("tip_check: ticket %s: %s" % (item, (out.strip().splitlines() or ["(no output)"])[-1]))
+        file_fix(run_cli, item, test, text, parent, say=say)
     except (OSError, subprocess.SubprocessError, ValueError, KeyError) as e:
         say("tip_check: the ticket %s could not be filed: %s (the incident is recorded)" % (item, e))
     return None
+
+
+REOPEN_STATES = ("done", "built", "validated")     # a closed fix: a red on it again reopens it (overmeasure's rule)
+
+
+def item_state(iid):
+    """-> the ledger state of an item, or None when it is not filed."""
+    sys.path.insert(0, os.path.join(HERE, "..", "rimflow"))
+    import model
+    it = model.replay(model.read()).items.get(iid)
+    return getattr(it, "state", None) if it else None
+
+
+def file_fix(cli, item, test, text, parent, state=item_state, say=print):
+    """The one fix ticket of a red check: spawn it; when it exists, note the red on it, and when it is closed, reopen it
+    first (`rimflow live --result broken`), because a note on a done item reaches no worker. cli(*argv) -> (rc, out)."""
+    rc, out = cli("spawn", "--from", parent, "--name", item, "--for", "BENCH", "--kind", "alarm", "--needs", "offline",
+                  "--title", "Tip check red on main: %s" % test, "--why", text[:1500],   # cut-ok: the alarm's reason line
+                  "--publish")
+    if rc and ("already" in out or "exists" in out):
+        if state(item) in REOPEN_STATES:
+            rc, out = cli("live", item, "--result", "broken", "--detail", ("red again on the tip check: " + text)[:300])
+            say("tip_check: reopened %s: %s" % (item, (out.strip().splitlines() or ["(no output)"])[-1]))
+        note = "red again on the tip check: " + text[:1500]     # cut-ok: the alarm's reason line
+        rc, out = cli("note", item, "--text", note, "--publish")
+    say("tip_check: ticket %s: %s" % (item, (out.strip().splitlines() or ["(no output)"])[-1]))
 
 
 CLEARED_PREFIX = "ops_watch: cleared at"     # rimflow model.CLEARED_NOTE: a RUNNER note with it is the alarm's clear reading

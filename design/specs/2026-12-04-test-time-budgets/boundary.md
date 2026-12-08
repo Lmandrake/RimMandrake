@@ -95,7 +95,8 @@ A check holds a place inside a budget by its record: real catches per second of 
   on origin/main.
 - **tip_check_red_holds_the_pointer.** A check red on the tip, red again alone, and not red on main before, holds the
   pointer where it is. The tip check then raises the alarm (`tip:red:<test>` through `incident.signal`), files or notes
-  the one fix ticket of that check (a fixed name per check, `RIMMANDRAKE_FIX_TIP_CHECK_RED_<hash>`), and offers the
+  the one fix ticket of that check (a fixed name per check, `RIMMANDRAKE_FIX_TIP_CHECK_RED_<hash>`; a closed ticket
+  is reopened first, `rimflow live --result broken`, because a note on a done item reaches no worker), and offers the
   revert: the commits of the range that touch the check or its inputs, as one `git revert --no-edit <sha>...` line in
   the alarm, the ticket and the reading. The tip check never reverts by itself.
 - **tip_check_clears_its_alarm_on_green.** When a check whose fix ticket the tip check filed reads green on a later

@@ -781,6 +781,26 @@ def t_tip_check_red_holds_the_pointer():
     ok(reading["moved"], "the fix lets the pointer move: %s" % out[-300:])
 
 
+def t_tip_check_reopens_a_closed_fix_ticket():
+    """tip_check_red_holds_the_pointer: a red whose fix ticket is closed reopens that ticket; a note alone on a done
+    item reached no worker (restart.md 4008 chars noted 17 times on the done RIMMANDRAKE_FIX_TIP_CHECK_RED_691F2E98,
+    2026-12-08)."""
+    for state, want in (("done", ["spawn", "live", "note"]), ("ready", ["spawn", "note"]),
+                        ("dropped", ["spawn", "note"])):
+        calls = []
+
+        def cli(*argv):
+            calls.append(argv[0])
+            return (1, "item already exists") if argv[0] == "spawn" else (0, "ok")
+        TC.file_fix(cli, "RIMMANDRAKE_FIX_TIP_CHECK_RED_X", "check_a.py", "red on the tip", "PARENT",
+                    state=lambda iid, s=state: s, say=lambda *_: None)
+        ok(calls == want, "fix ticket %s: %s, want %s" % (state, calls, want))
+    calls = []
+    TC.file_fix(lambda *a: (calls.append(a[0]) or (0, "filed")), "RIMMANDRAKE_FIX_TIP_CHECK_RED_X", "check_a.py",
+                "red on the tip", "PARENT", state=lambda iid: None, say=lambda *_: None)
+    ok(calls == ["spawn"], "a new red files the ticket once: %s" % calls)
+
+
 def t_tip_check_accepts_green_solo_rerun():
     fresh_root()
     _, clone = tip_fixture()
@@ -1476,7 +1496,7 @@ def main():
              t_door_keeps_its_budget_when_the_pointer_is_stale, t_door_counts_from_the_publish_start,
              t_fit_uses_the_checks_free_now, t_a_budgeted_check_starts_only_if_it_can_finish, t_tip_check_fits_its_budget,
              t_nightly_fits_on_the_check_line,
-             t_guard_requires_current_runner_and_successful_reading, t_one_setting_restores_today, t_tip_check_moves_the_pointer_on_green, t_tip_check_red_holds_the_pointer, t_tip_check_runs_under_the_door_bypass, t_tip_check_clears_its_alarm_on_green,
+             t_guard_requires_current_runner_and_successful_reading, t_one_setting_restores_today, t_tip_check_moves_the_pointer_on_green, t_tip_check_red_holds_the_pointer, t_tip_check_reopens_a_closed_fix_ticket, t_tip_check_runs_under_the_door_bypass, t_tip_check_clears_its_alarm_on_green,
              t_verifiers_do_not_overlap_on_shared_lock, t_verifier_caps_its_worker_pool,
              t_tip_check_carries_green_checks_while_red_holds_pointer,
              t_tip_check_accepts_green_solo_rerun,
