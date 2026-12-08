@@ -6132,3 +6132,9 @@ Outcome: CLEAN
 - result: CLEAN
 - what: Read whole file; no significant finding.
 - machine: MT-515497 (slot-1)
+
+
+## whole_job:RIMMANDRAKE_RECORD_ROUTER_REASON_IN_JOURNAL_NOT_PROGRAM_LAUNCH-c3847bd4f1fa463fb63a2109de43467f   2026-12-08 12:28 PST
+- result: HANDED BACK
+- why: asks for the control store
+- machine: MT-515497

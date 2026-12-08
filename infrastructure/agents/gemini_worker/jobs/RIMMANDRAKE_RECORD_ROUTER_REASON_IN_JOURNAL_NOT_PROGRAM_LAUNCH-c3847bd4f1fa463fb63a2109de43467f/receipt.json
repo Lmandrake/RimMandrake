@@ -1,0 +1,6 @@
+{
+  "attempt": "RIMMANDRAKE_RECORD_ROUTER_REASON_IN_JOURNAL_NOT_PROGRAM_LAUNCH-c3847bd4f1fa463fb63a2109de43467f",
+  "ended_at": 1796761695.397922,
+  "state": "void",
+  "why": "asks for the control store"
+}
