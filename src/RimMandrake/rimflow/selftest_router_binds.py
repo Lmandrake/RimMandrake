@@ -256,6 +256,19 @@ def t_a_ticket_the_plan_gives_to_claude_is_not_taken_by_the_gemini_or_codex_lane
     rd = LD.tick(_cfg(), True, fx=fx, now=NOW)
     assert _decision(rd, "A")[0] == "launched" and t.claude == ["A"], (rd["items"]["A"], t.claude)
     assert _decision(rd, "-onboard")[0] == "gemini_waits", rd["items"].get("-onboard")
+    # offer_gemini (fresh-reader tickets) also skips when the plan binds: a fresh read given to Claude stays on Claude
+    rf_id = "RIMMANDRAKE_READ_FIX_AABBCCDD01_WITH_FRESH_EYES"
+    rf_items = {rf_id: _item(title="Fresh read of a fix: something",
+                             effect="cmd:python3 src/RimMandrake/rimflow/fresh_reader.py holds abc foo.py")}
+    cfg_rf = dict(_cfg(), code_review_pause={"on": False})
+    _fresh()
+    rd_off = LD.tick(cfg_rf, False, fx=_Tick(binds=False, plan={"rows": []}).fx(rf_items), now=NOW)
+    assert _decision(rd_off, rf_id)[0] == "would_gemini", rd_off["items"][rf_id]
+    t_rf = _Tick(plan={"rows": [_row(rf_id, "Claude", "room")]})
+    _fresh()
+    rd_on = LD.tick(cfg_rf, True, fx=t_rf.fx(rf_items), now=NOW)
+    assert _decision(rd_on, rf_id)[0] == "launched" and t_rf.claude == [rf_id], (rd_on["items"][rf_id], t_rf.claude)
+    assert t_rf.packets == [] and t_rf.remote == [], (t_rf.packets, t_rf.remote)
 
 
 def t_the_work_desktop_worker_takes_no_ticket_the_plan_did_not_give_it():
