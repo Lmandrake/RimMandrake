@@ -82,6 +82,13 @@ verdicts.clear(); verdicts.update({m: RuntimeError("down") for m in mods})
 r = BR.decide(1000.0, mods)
 check(r["state"] == "unmeasured" and "none" != r["state"], "no mod could be planned: state %s" % r["state"])
 
+# A mod hold does not settle the lane when the other mod could not read its policy.
+verdicts.clear()
+verdicts.update({"M00": "held", "M01": RuntimeError("fill cap missing")})
+r = BR.decide(1000.0, ["M00", "M01"])
+check(r["state"] == "unmeasured" and "M01: RuntimeError: fill cap missing" in r["reason"],
+      "a mod hold cannot hide the other mod's unreadable policy: %s" % r)
+
 # a braked mod found after an earlier failure is still acted on
 verdicts.clear(); verdicts.update({"M00": RuntimeError("x"), "M01": "brake"})
 r = BR.decide(1000.0, mods)

@@ -131,6 +131,10 @@ def t_a_repaired_slot_closes_only_with_a_passing_row_per_id(tmp):
     check("a-repaired-slot-closes-only-with-a-passing-row-per-id: one id of two, stays open", not closed, closed)
     closed, still, _ = CJ._slots([g1], [good[0], {"id": "b", "parts": [{"ok": False}]}], rep, [])
     check("a-repaired-slot-closes-only-with-a-passing-row-per-id: a failing row, stays open", not closed, closed)
+    mixed = [good[0], {"id": "b", "parts": [{"ok": True}, {"ok": False}]}]
+    closed, still, _ = CJ._slots([g1], mixed, rep, [])
+    check("a-repaired-slot-closes-only-with-a-passing-row-per-id: one failed part in a mixed row keeps it open",
+          not closed and still == [g1], (closed, still))
     closed, still, _ = CJ._slots([g1], good, rep, [])
     check("a-repaired-slot-closes-only-with-a-passing-row-per-id: every id passing, closes", closed == [g1], still)
     closed, still, _ = CJ._slots([g1], good, [{"gap": "g1", "repaired": False}], [])

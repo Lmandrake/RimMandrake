@@ -7,6 +7,7 @@ at the line that every launch gate steers the load to: the load hovers on that l
 that died. The control-store alarm_load_per_core gives the alarm a line of its own. Explicit legacy configurations without that key use the launch line.
 The unit cases call machine_line with a stated cfg; the last case runs the real `ops_watch.py run --family disk` CLI on
 the rules fixture (the harness of selftest_ops_watch_machine_load.py). No ssh runs."""
+import json
 import sys
 from pathlib import Path
 
@@ -40,6 +41,16 @@ def t_the_alarm_reads_its_own_line():
     T.check("alarm line: the launch gates still hold at the launch line", bool(held) and o2 is True, (held, o2))
 
 
+def t_non_finite_load_lines_are_unreadable():
+    reading = {"load1": 20, "load5": 20, "load15": 20, "cores": 14}
+    launch_cfg = json.loads('{"machine_load_per_core": 1e309}')
+    over, why = ML.over_line(reading, launch_cfg)
+    T.check("a non-finite launch line has no verdict", over is None and "machine_load_per_core" in str(why), (over, why))
+    alarm_cfg = json.loads('{"machine_load_per_core": 1, "alarm_load_per_core": 1e309}')
+    over, why = ML.sustained_over(reading, alarm_cfg)
+    T.check("a non-finite alarm line has no verdict", over is None and "alarm_load_per_core" in str(why), (over, why))
+
+
 def t_the_real_pass_rings_at_the_alarm_line():
     line = ML.alarm_line_of(14)[0]
     T.check("pass: typed fixture keeps the alarm above the launch line", line > ML.line_of(14)[0], line)
@@ -61,6 +72,7 @@ def t_the_real_pass_rings_at_the_alarm_line():
 
 def main():
     t_the_alarm_reads_its_own_line()
+    t_non_finite_load_lines_are_unreadable()
     t_the_real_pass_rings_at_the_alarm_line()
     print("\n%s: %d failure(s)" % ("FAIL" if T.FAILS else "PASS", len(T.FAILS)))
     return 1 if T.FAILS else 0

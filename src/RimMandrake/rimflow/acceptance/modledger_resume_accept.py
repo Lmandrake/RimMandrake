@@ -3,7 +3,7 @@
 design/plans/2026-11-15-holder-pipeline-fusion-build.md step 6; spec §3.4, Option B; his card 2026-11-15: "Resumed
 session per mod" and "Try 400k first."). Written by the filing seat; the builder does not edit it.
 
-    python3 src/RimMandrake/rimflow/acceptance/modledger_resume_accept.py      # "PASS 8/8" when built
+    python3 src/RimMandrake/rimflow/acceptance/modledger_resume_accept.py      # "PASS 9/9" when built
 
 THE CONTRACT (offline, temp root, no claude started; the live half, a real resumed detached systemd run, is the item's
 own live test and stays UNRUN until it runs):
@@ -69,6 +69,9 @@ M.append(root, MOD, "DISPATCH", "run.end", "run", body={"status": "killed", "run
 p, err = plan(root, MOD)
 check("after a killed run: reconcile before resuming", p.get("reconcile") is True, err or p)
 M.append(root, MOD, "DISPATCH", "version.open", "version", body={"version": "0.2.0"}, version="0.2.0")
+M.append(root, MOD, "DISPATCH", "run.end", "run", body={"status": "lost", "run": "r2"})
+p, err = plan(root, MOD)
+check("after a lost run: reconcile before resuming", p.get("action") == "resume" and p.get("reconcile") is True, err or p)
 p, err = plan(root, MOD)
 check("the next Design Version keeps the same holder session", p.get("action") == "resume" and
       p.get("session_id") == "s-1", err or p)

@@ -143,6 +143,7 @@ def test_folded_packet_and_size_guard(tmp):
     many_files = [
         "scope_bars.json",
         "design/concepts/%s/version/test_table.json" % MOD,
+        "design/concepts/%s/version/bars.md" % MOD,
         "evidence/station.png",
         "src/RimMandrake/%s/KernelA.cs" % MOD,
         "src/RimMandrake/%s/KernelB.cs" % MOD,
@@ -164,7 +165,8 @@ def test_folded_packet_and_size_guard(tmp):
           (len(folded_files), len(folded_counts)))
     check("pinned files stay explicit after folding",
           all(p in folded_files for p in (
-              "scope_bars.json", "design/concepts/%s/version/test_table.json" % MOD, "evidence/station.png")),
+              "scope_bars.json", "design/concepts/%s/version/test_table.json" % MOD,
+              "design/concepts/%s/version/bars.md" % MOD, "evidence/station.png")),
           folded_files[:10])
     check("own mod files kept explicit while foreign folders folded",
           "src/RimMandrake/%s/KernelA.cs" % MOD in folded_files
@@ -173,6 +175,13 @@ def test_folded_packet_and_size_guard(tmp):
     check("folded counts plus unfolded files equal original count",
           total_accounted == len(many_files),
           (total_accounted, len(many_files)))
+
+    # Without another pinned file in the version directory, its siblings force a fold.
+    bars = "design/concepts/%s/version/bars.md" % MOD
+    siblings = ["design/concepts/%s/version/detail_%03d.md" % (MOD, i)
+                for i in range(JB.FOLD_FILES_LIMIT)]
+    retained, _ = JB.fold_room_files([bars, *siblings], mod=MOD)
+    check("bars.md stays explicit without a pinned test table in its directory", bars in retained, retained[:5])
 
     # Folder path from folded packet expands back to real inputs via expand_folder_evidence
     armoury_dir = next((d for d in folded_files if d.startswith("src/RimStarWars/") and d.endswith("/")), None)

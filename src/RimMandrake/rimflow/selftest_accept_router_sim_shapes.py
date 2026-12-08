@@ -63,10 +63,22 @@ def t_finished_work_wakes_nobody():
 
 
 def t_two_settings_compare():
-    _, a = run_case("climb_once", False)
-    _, b = run_case("climb_once", True)
+    off, a = run_case("climb_once", False)
+    on, b = run_case("climb_once", True)
     assert a["jobs_started"] == b["jobs_started"] == 2
     assert b["landed_after_a_climb"] == 1 and a["landed_after_a_climb"] == 0, (a, b)
+    # Day.readings can consult shared simulation journals. Use the snapshots
+    # captured when each day finished and exercise the real CLI formatter.
+    with patch.object(off, "readings", return_value=a), patch.object(on, "readings", return_value=b), \
+            patch.dict(RD.SCENARIOS, {"climb_once": lambda: on if RD.DEFAULT_BINDS[0] else off}):
+        for binds, count in (("off", 0), ("on", 1)):
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                assert RD.main(["day", "climb_once", "--binds", binds, "--quiet"]) == 0
+            lines = out.getvalue().splitlines()
+            assert lines[0] == "== climb_once (router.binds %s)" % binds, lines
+            climb = [line for line in lines if line.startswith("landed after a climb")]
+            assert len(climb) == 1 and climb[0].endswith(": %d" % count), lines
 
 
 def t_bound_burst_respects_gemini_slots():

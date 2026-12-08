@@ -207,8 +207,9 @@ def decide(now, mods):
     seen = set(plans) | set(unmeasured)
     looked = {"planned": sorted(plans), "unmeasured": unmeasured, "not_planned": [m for m in mods if m not in seen]}
     if mod is None:
-        if not plans:   # nothing could be planned (or no mod was given): no answer, never "no brake"
-            return dict(looked, state="unmeasured", reason="no mod could be planned: %s" % (
+        if not plans or (unmeasured and all(p["verdict"] == "held" for p in plans.values())):
+            # A mod hold says nothing about the lane or the mod whose plan could not be read.
+            return dict(looked, state="unmeasured", reason="could not settle the lane plan: %s" % (
                 "; ".join("%s: %s" % kv for kv in sorted(unmeasured.items())[:3]) or "the mod list is empty"))
         # a stop file, a pause, a job on the lane or the day's cap comes first: not ours to lift
         return dict(looked, state="none", reason="; ".join("%s: %s" % (m, p["text"][:120]) for m, p in plans.items()))

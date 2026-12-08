@@ -70,6 +70,12 @@ def t_install_crosses_homes_up_to_its_cap(cfg=None):
     ticket.history = [0, 1]
     answer = dict(same_second, tsn=11)
     assert sizes(replay.kind_tick([ticket], [shape_event, answer], config(), NOW)) == [1]
+    other = installs(2)[1]
+    other.history = [1]
+    ticket.history = [0]
+    other_answer = dict(answer, id=other.id, ts="2026-12-02T20:01:00Z")
+    runs = replay.kind_tick([ticket, other], [dict(shape_event, id=ticket.id), other_answer], config(), NOW)
+    assert sizes(runs) == [1] and runs[0]["members"] == [other.id], runs
     observed = lane.Openings()
     for event in (shape_event, answer):
         observed.observe(dict(event, id=ticket.id), None, True)

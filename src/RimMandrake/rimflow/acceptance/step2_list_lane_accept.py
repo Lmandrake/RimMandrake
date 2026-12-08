@@ -14,7 +14,7 @@ Contract: a new module src/RimMandrake/rimflow/list_dispatch.py with its setting
     "smallest_act"}, all three non-empty.
   load_cfg() -> the shipped settings; each store-backed numeric limit has declaration danger and evidence.
                 A versioned numeric limit keeps its "_NAME_doc" beside the code.
-Expected: PASS 20/20. Watched failing 0/20 on 5a64425b3ae8 (list_dispatch.py absent); moved here green."""
+Expected: PASS 21/21. Watched failing 0/20 on 5a64425b3ae8 (list_dispatch.py absent); moved here green."""
 import os
 from dataclasses import replace
 import sys
@@ -105,6 +105,13 @@ H.check("a launch that never started is not a spent attempt: launch again",
 H.check("max_live live list runs: slots_full for the next item",
         lambda: dec({"A": it(), "B": it(), "C": it()}, iid="C",
                     runs={"A": {"live": ["u1"], "ended": []}, "B": {"live": ["u2"], "ended": []}}) == ("slots_full", []))
+def one_spare_slot():
+    rows, launches = run({k: it() for k in ("A", "B", "C")},
+                         runs={"A": {"live": ["u1"], "ended": []}})
+    return len(launches) == 1 and {rows[k]["decision"] for k in ("B", "C")} == {"launch", "slots_full"}
+
+
+H.check("one free slot starts only one of two ready items", one_spare_slot)
 H.check("mod and nightly-test runs do not use the Workshop Pipeline's slots",
         lambda: dec({"A": it()}, other_live=5) == ("launch", ["A"]))
 H.check("an account hold launches nothing", lambda: dec({"A": it()}, account=(False, "drain")) == ("account_hold", []))
@@ -121,4 +128,4 @@ H.check("an unreadable ledger is one blind row and no launch",
             (lambda rows, launches: ({r["item"]: r for r in rows}, launches))(
                 *LD.decide(dict(CFG), {"items": {}}, {"items": None, "runs": {}, "other_live": 0}, NOW))) if LD else (_ for _ in ()).throw(RuntimeError(why)))
 H.check("each shipped numeric limit names the danger it guards", shipped_limits_and_missing_danger_control)
-H.done(20)
+H.done(21)

@@ -313,6 +313,20 @@ def t_the_coverage_chain_ends_at_the_second_fix():
     return with_cov(body)
 
 
+def t_release_grants_one_fresh_coverage_look():
+    def body(c):
+        for at in (1793900004, 1793900005):
+            c.look(answer("not_covered", [dict(GAP, judge_fixed="sc_a: lantern on straw")]),
+                   edit="scenes.json", now=at)
+        CJ.release(c.d, "validate the second scenes repair")
+        n = len(c.calls)
+        rec, msg = c.look(answer("not_covered", [GAP]), now=1793900006)
+        stopped, why = c.look(answer("covered"), now=1793900007)
+        return (len(c.calls) == n + 1 and "--resume" not in c.calls[-1]
+                and rec.get("stopped") and stopped.get("stopped")), (len(c.calls), msg, why)
+    return with_cov(body)
+
+
 def run(tests, quiet=False):
     fails = []
     for t in tests:
@@ -385,7 +399,7 @@ def main():
              t_a_visit_readers_fix_follows_the_mod_into_the_next_visit, t_the_tick_sends_an_ended_chain_to_the_conductor, t_the_steward_brief_lets_the_reader_fix,
              t_the_coverage_judge_may_fix_and_its_second_reader_reads_only, t_the_coverage_prompts_carry_the_fix_rule,
              t_a_judges_fix_is_no_pass_and_no_refusal, t_a_judges_fix_outside_scenes_is_no_fix,
-             t_the_coverage_chain_ends_at_the_second_fix]
+             t_the_coverage_chain_ends_at_the_second_fix, t_release_grants_one_fresh_coverage_look]
     fails = run(tests)
     missed = missed_mutants(tests) if "--mutants" in sys.argv[1:] else []
     for m in missed:

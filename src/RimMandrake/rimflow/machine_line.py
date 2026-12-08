@@ -19,6 +19,7 @@ The line is list_dispatch.json `machine_load_per_core` times the machine's cores
                                the gates steer the load to that line (RELAPSE_DISK_FIX_DIED_TWICE)
 """
 import json
+import math
 import os
 if __package__:
     from .settings_source import settings_path
@@ -83,8 +84,8 @@ def line_of(cores, cfg=None):
             per = cfg.get("machine_load_per_core")
     else:
         per = cfg.get("machine_load_per_core")
-    if not isinstance(per, (int, float)) or isinstance(per, bool) or per <= 0:
-        return None, None, "list_dispatch.json machine_load_per_core is %r, not a number over 0" % (per,)
+    if not isinstance(per, (int, float)) or isinstance(per, bool) or per <= 0 or not math.isfinite(per):
+        return None, None, "list_dispatch.json machine_load_per_core is %r, not a finite number over 0" % (per,)
     if not isinstance(cores, int) or isinstance(cores, bool) or cores <= 0:
         return None, per, "the core count could not be read (%r)" % (cores,)
     return float(per) * cores, float(per), None
@@ -92,7 +93,7 @@ def line_of(cores, cfg=None):
 
 def alarm_line_of(cores, cfg=None):
     """-> (line, per core, why not): ops watch's alarm line. alarm_load_per_core times cores; with no such key, the
-    launch line (line_of). A key that is not a number at or over machine_load_per_core is no line, with its cause: an
+    launch line (line_of). A key that is not a finite number at or over machine_load_per_core is no line, with its cause: an
     alarm under the launch line rings on a load that the gates do not yet hold. Pure when cfg is given."""
     if cfg is None:
         import sys
@@ -107,8 +108,8 @@ def alarm_line_of(cores, cfg=None):
     if line is None or "alarm_load_per_core" not in cfg:
         return line, launch_per, why
     per = cfg.get("alarm_load_per_core")
-    if not isinstance(per, (int, float)) or isinstance(per, bool) or per < launch_per:
-        return None, None, ("list_dispatch.json alarm_load_per_core is %r, not a number at or over machine_load_per_core "
+    if not isinstance(per, (int, float)) or isinstance(per, bool) or per < launch_per or not math.isfinite(per):
+        return None, None, ("list_dispatch.json alarm_load_per_core is %r, not a finite number at or over machine_load_per_core "
                             "(%g)" % (per, launch_per))
     return float(per) * cores, float(per), None
 

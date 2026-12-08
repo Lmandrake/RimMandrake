@@ -18,6 +18,7 @@ import re
 import subprocess
 import sys
 from collections import defaultdict
+from unittest.mock import mock_open, patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -29,6 +30,7 @@ PRE_PART1_REF = "75bf94b103f"
 
 # The 8 clash rows (1-based line numbers in clashes.jsonl) with no newer side in clashes.jsonl
 # and no user ruling: preserved with both texts in the guiding documents and listed for the Conductor.
+EXPECTED_NON_PIPELINE_SITUATIONS = 25
 NO_NEWER_SIDE_ROWS = frozenset((24, 25, 26, 32, 41, 42, 44, 48))
 
 # For rows where a side was edited by the pipeline-rulings commit (75bf94b103f) or reformatted into
@@ -240,8 +242,17 @@ def evaluate(ref="WORKTREE", overrides=None, verbose=False):
     if "Cards on design, process and art picks are mostly real choices" in ap_txt:
         consolidation_faults.append("Agent_Policy.md still carries the overruled delegated-pick card license")
 
+    inventory_faults = []
+    if len(by_cluster) != EXPECTED_NON_PIPELINE_SITUATIONS:
+        inventory_faults.append(f"expected {EXPECTED_NON_PIPELINE_SITUATIONS} non-pipeline situations, found {len(by_cluster)}")
+    present_rows = {rno for items in by_cluster.values() for rno, _ in items}
+    absent_rows = NO_NEWER_SIDE_ROWS - present_rows
+    if absent_rows:
+        inventory_faults.append(f"missing required no-newer-side rows: {sorted(absent_rows)}")
+
     ok = (
-        len(unsettled_situations) == 0
+        not inventory_faults
+        and len(unsettled_situations) == 0
         and len(conductor_missing_rows) == 0
         and len(false_line_faults) == 0
         and len(consolidation_faults) == 0
@@ -250,6 +261,7 @@ def evaluate(ref="WORKTREE", overrides=None, verbose=False):
     return {
         "ref": ref,
         "total_non_pipeline_situations": len(by_cluster),
+        "inventory_faults": inventory_faults,
         "unsettled_situations": unsettled_situations,
         "settled_rows_count": settled_rows_count,
         "conductor_listed_rows": conductor_listed_rows,
@@ -300,6 +312,12 @@ def run_selftest():
     check(bool(planted_sr["consolidation_faults"]) and not planted_sr["ok"],
           "planted full-text copy in standing_rulings.md is caught (RED)")
 
+    real_open = open
+    empty = mock_open(read_data="")
+    with patch(__name__ + ".open", create=True,
+               side_effect=lambda path, *args, **kw: (empty if path == CLASHES_PATH else real_open)(path, *args, **kw)):
+        check(not evaluate(ref="WORKTREE")["ok"], "an empty clash inventory cannot pass")
+
     if fails:
         print(f"FAIL check_clashes --selftest: {len(fails)} failure(s)")
         for f in fails:
@@ -321,6 +339,8 @@ def main(argv=None):
 
     res = evaluate(ref=args.ref, verbose=args.verbose)
     print(f"ref: {res['ref']}")
+    for fault in res["inventory_faults"]:
+        print(f"  INVENTORY: {fault}")
     print(
         f"non-pipeline clash situations still holding two disagreeing texts (unsettled or unlisted): "
         f"{len(res['unsettled_situations'])} / {res['total_non_pipeline_situations']} (target 0)"

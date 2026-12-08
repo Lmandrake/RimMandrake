@@ -128,12 +128,16 @@ def ek_designer_fixable(base, rounds, ops):
     # restart the loop (the brake's count and the ceiling keep running)
     DS.write_json(os.path.join(d2, CJ.VERDICT_FILE), {"verdict": "not_covered", "gaps": [
         {"return_to": 3, "ids": ["a"]}, {"return_to": 3, "ids": ["b"]}]})
+    loop_since = "2026-11-15T00:00:00Z"
+    st2 = DS.load_state(d2)
+    st2["loop_since"] = loop_since
+    DS.write_json(DS.state_path(d2), st2)
     DS.park(d2, "second_refusal", "selftest: an old park", root2)
     st2 = DS.load_state(d2)
     check("fixable: an old second_refusal park over Designer-only gaps no longer stands",
           DS.standing_park(st2, d2, root2) is None, st2.get("park"))
     check("fixable: lifting it keeps loop_since (the brake is not reset)",
-          DS.lift_park(st2, d2, root2) and "loop_since" not in st2 and st2["status"] == "ready"
+          DS.lift_park(st2, d2, root2) and st2.get("loop_since") == loop_since and st2["status"] == "ready"
           and st2["parks"][-1].get("lifted_by") == "designer_can_fix", (st2.get("loop_since"), st2.get("parks")))
     DS.write_json(os.path.join(d2, CJ.VERDICT_FILE), {"verdict": "not_covered", "gaps": [
         {"return_to": 3, "ids": ["a"]}, {"return_to": 2, "ids": ["b"]}]})

@@ -10,6 +10,7 @@ import json
 import os
 import sys
 import tempfile
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -75,6 +76,21 @@ def main():
             check(False, "load_policy refuses a malformed file")
         except TP.PolicyError:
             check(True, "load_policy refuses a malformed file")
+
+        entry = dict(good, store_setting="testing.testq.fill_cap")
+        del entry["value"]
+        with patch("control_settings.setting", return_value=3):
+            with open(p, "w", encoding="utf-8") as fh:
+                json.dump({"params": {"x.y": entry}}, fh)
+            check(TP.param("x.y", path=p) == 3, "param() gets a store-backed entry's value from the store")
+            with open(p, "w", encoding="utf-8") as fh:
+                json.dump({"params": {"x.y": dict(entry, why="")}}, fh)
+            try:
+                TP.param("x.y", path=p)
+            except TP.PolicyError as exc:
+                check("x.y: why is empty" in str(exc), "param() names malformed store-backed metadata")
+            else:
+                check(False, "param() refuses malformed store-backed metadata")
 
     print("%d failure(s)" % len(FAILS))
     print("reached-the-end")

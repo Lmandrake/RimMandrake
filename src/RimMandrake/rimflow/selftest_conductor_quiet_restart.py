@@ -135,7 +135,7 @@ def t_machine_notice_delays_never_cancels_a_quiet_restart():
     busy = window(QUIET + 1, kind="assistant_tool", ended_at=NOW + 50, sessions=[sess(status="busy")], cursor=scan)
     for k in range(1, 5):
         a = run(s, st, busy, NOW + 60 * k)
-        check("restart_cancel" not in dos(a) and made(st).get("state") == "pending",
+        check(not {"restart_cancel", "restart_kill"}.intersection(dos(a)) and made(st).get("state") == "pending",
               "notice: tick %d of the notice's turn holds, never cancels or fails (%s, %s)" % (k, dos(a), made(st).get("state")))
     done = window(QUIET + 1, ended_at=NOW + 290, cursor=T.clean_scan(inputs=[NOTICE], last_at=NOW + 290))
     a = run(s, st, done, NOW + 330)

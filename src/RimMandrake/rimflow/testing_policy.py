@@ -79,7 +79,7 @@ def param(name, policy=None, path=None):
                 from . import control_settings as CS
             else:
                 import control_settings as CS
-            return CS.setting(entry["store_setting"])
+            entry["value"] = CS.setting(entry["store_setting"])
         pol = raw
         if entry is not None:
             validate({"params": {name: entry}})

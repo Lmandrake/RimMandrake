@@ -316,8 +316,10 @@ def t_gate_preview_blocks_are_one_must_pass():
         ("certify", {"mod": "Foo", "owner_event": "OWNER:"}), ("designer_open", {"mod": "../x"}))]
     check("gate-preview-blocks-are-one-must-pass: each gate's block parses as one must-pass; a bad mod or event "
           "raises ValueError", ok and all(isinstance(x, str) and x.startswith("CRASH ValueError") for x in bad), bad)
-    check("gate-preview-blocks-are-one-must-pass: an unclassed plan value is could-not-look (126), never 0 or 1",
-          CJ.WOULD_JUDGE_EXIT.get("something_new", 126) == 126 and CJ.WOULD_JUDGE_EXIT["judge"] == 0)
+    for status, expected in (("something_new", 126), ("judge", 0)):
+        with patched(CJ, "plan", lambda d: (status, "fixture")), contextlib.redirect_stdout(io.StringIO()):
+            rc = CJ.main(["status", "Foo", "--would-judge"])
+        check("gate-preview-blocks-are-one-must-pass: %s exits %d" % (status, expected), rc == expected, rc)
 
 
 def t_exam_retake_steward_carries_the_open_gate():

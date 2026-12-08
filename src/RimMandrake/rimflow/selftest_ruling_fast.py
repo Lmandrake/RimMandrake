@@ -69,7 +69,7 @@ class Doors:
         return []
 
     def note(self, item, said, text, why, per_ruling=None):
-        self._do("note", item, said or ("per-ruling " + per_ruling))
+        self._do("note", item, said, per_ruling)
         return {"ts": "2026-11-26T20:45:58Z", "tsn": "1795725958667522790", "id": item, "ownerSaid": said,
                 "perRuling": per_ruling}
 
@@ -239,6 +239,7 @@ def t_the_conductor_route_cites_the_ruling():
     why = "Conductor instruction: carry the card answer on the Tribes question"
     rc, _out = call(RF, d, rules, ["ITEM_A", "--per-ruling", "RULING_X", "--why", why, "--park", "TICKET_B"])
     check(rc == 0 and [e[0] for e in d.log][:2] == ["note", "park"]
+          and d.log[0] == ("note", "ITEM_A", "", "RULING_X")
           and [e[2] for e in d.log if e[0] == "park"] == ["per-ruling RULING_X"]
           and open(rules).read() == RULES,
           "the-conductor-route-cites-the-ruling: note and park cite the ruling and rules file is untouched (rc %s, %s)"

@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
 FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
@@ -192,7 +193,8 @@ def t_a_pass_off_the_live_store_never_reaches_a_real_host():
     OW.subprocess.run = lambda *a, **k: ran.append(a) or (_ for _ in ()).throw(AssertionError("ssh ran"))
     socket.gethostname = lambda: "archmagi-selftest"
     try:
-        k = OW.load_reading(0)
+        with patch.object(os, "getloadavg", return_value=(0.5, 0.5, 0.5)):
+            k = OW.load_reading(0)
     finally:
         OW.subprocess.run, socket.gethostname = real_run, _real_hostname
         for n, v in old.items():
