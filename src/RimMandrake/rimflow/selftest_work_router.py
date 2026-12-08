@@ -308,17 +308,20 @@ def t_gemini_room_does_not_reopen_steve_claude_route():
 def t_whole_job_screen_shows_queue_start_and_end_evidence():
     s = snapshot()
     s["whole_jobs"] = [
-        dict(item="WAIT", machine=None, provider="Gemini", status="queued", since=NOW,
+        dict(item="WAIT", machine=None, provider="Gemini", status="queued", since=NOW - 60,
              why="Archmagi is at its load line"),
         dict(item="LIVE", machine="SteveDesktop", provider="Codex", status="running", since=NOW),
-        dict(item="END", machine="Archmagi", provider="Gemini", status="ended", since=NOW, why="done"),
+        dict(item="END", machine="Archmagi", provider="Gemini", status="ended", since=NOW - 120, why="done"),
     ]
     page = R.render(s)
     check.assertIn("WAIT · Gemini · queued", page)
     check.assertIn("Archmagi is at its load line", page)
     check.assertIn("LIVE · Codex on SteveDesktop · running", page)
     check.assertIn("END · Gemini on Archmagi · ended", page)
-    check.assertIn("MEASURED", page)
+    for item, recorded_time in (("WAIT", "Tue 09:29 PST"), ("LIVE", "Tue 09:30 PST"),
+                                ("END", "Tue 09:28 PST")):
+        row, = [line for line in page.splitlines() if line.startswith(f"- {item} · ")]
+        check.assertIn(recorded_time, row)
 
 
 # Red first with an empty renderer, which hid the morning's stale meter and empty queue.
