@@ -22,8 +22,10 @@ CORE = os.path.join(ROLES, "designer.md")
 FIRST = "## What a first version may contain"
 FATE = "## The fate of an extra"
 AFTER = "## What a bar is"
-# his card answer of 2026-11-23 on what gates a cleansed design, picked label as the card store holds it
-CHECK_LABEL = "All three, as today"
+# The rule of what gates a cleansed design, in the role page's words. It pinned the picked card label and the card's date
+# until the user's order "Do not keep any provenance in guiding documents of any kind. That is for git." cut both from
+# the role pages; the rule itself (all three checks gate a cleansed design) is what this pins now.
+CHECK_LABEL = "passes all three checks"
 
 FAILS = []
 
@@ -70,8 +72,8 @@ def test_every_stage_packet_carries_all_three_checks():
     for s in DS.STAGES:
         p = stage_packet(s)
         check("test_every_stage_packet_carries_all_three_checks: stage %d" % s,
-              CHECK_LABEL in p and "2026-11-23" in p and "One whole-mod check instead" not in p,
-              "his card answer of 2026-11-23 is absent, or the 2026-11-16 reading is back")
+              CHECK_LABEL in p and "No agent switches one of the three off" in p and "One whole-mod check instead" not in p,
+              "the all-three-checks rule is absent, or the one-whole-mod-check reading is back")
 
 
 def test_gates_answer_keeps_the_stage_gates():

@@ -222,7 +222,8 @@ def t_agent_file_carries_measuring_surprise():
     with open(os.path.join(root, "src", "RimMandrake", "rimflow", "roles", "builder.md")) as f:
         a = " ".join(f.read().split())     # the one builder role (RIMMANDRAKE_MERGE_BUILDER_ROLES_INTO_ONE_THREE_FILES_DIFFER_BY_SETTINGS)
     assert a.index(R.SURPRISE) < a.index("## When you are stuck"), "the framing is in the builder's live pass"
-    for want in ("Measuring surprise.", "jawa/vitals", "jawa/take_screenshot",
+    # Crystallize 2026-12-08: the user's quotes are provenance, cut by the order "Do not keep any provenance in guiding documents of any kind. That is for git."; pin the rule, not the quote.
+    for want in ("MEASURING SURPRISE", "jawa/vitals", "jawa/take_screenshot",
                  "system_screenshot.py", "EXPECTED, ODD or ALARMING", "bridge state read that explains or confirms it",
                  "after every experiment;", "at least every ~10 minutes.", "`jawa/vitals action=arm`",
                  "capture, BEFORE any `jawa/clear_ui`", "1500 px or less", "Never take focus or fullscreen",
@@ -255,10 +256,11 @@ def t_agent_file_carries_the_surprise_book():
     with open(os.path.join(root, "src", "RimMandrake", "rimflow", "roles", "builder.md")) as f:
         a = " ".join(f.read().split())
     assert a.index(R.SURPRISE) < a.index(R.BOOK) < a.index("## When you are stuck"), "the book follows the framing"
-    for want in ("This can be the agent learning.", "surprise_book.py settle", "surprise_book.py start", "SAMPLE",
+    # Crystallize 2026-12-08: the user's quotes are provenance, cut by the order "Do not keep any provenance in guiding documents of any kind. That is for git."; pin the rule, not the quote.
+    for want in ("SURPRISE BOOK", "surprise_book.py settle", "surprise_book.py start", "SAMPLE",
                  "EXPLAIN-AWAY", "surprise_book.py explain", "WildAnimals_<Biome>.xml", "Reading BiomeDefs alone sees half",
                  "--outcome explained", "--outcome filed --item", "Never retire a key by hand", "in one context",
-                 "revives a key at once", "explained <n>, retired <keys>", "surprise_book.jsonl` with your paths"):
+                 "revives a key at once", "explained <n>, retired <keys>", "Commit `infrastructure/state/testpilot/surprise_book.jsonl` with your paths"):
         assert want in a, "roles/builder.md lacks %r" % want
 
 def t_dispatcher_reads_the_route_and_tells_the_seat():

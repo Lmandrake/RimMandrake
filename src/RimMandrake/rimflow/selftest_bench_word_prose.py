@@ -73,7 +73,11 @@ def test_folded():
     check(not os.path.exists(os.path.join(ROOT, "infrastructure", "agents", "BENCH.md")), "infrastructure/agents/BENCH.md is gone")
     cond = open(os.path.join(ROOT, "infrastructure", "agents", "CONDUCTOR.md"), encoding="utf-8").read()
     role = open(os.path.join(ROOT, "src", "RimMandrake", "rimflow", "roles", "conductor.md"), encoding="utf-8").read()
-    check("SEAT_BENCH_RENAME_WORD_OUTLIVED_ITS_WORKSHOP" in cond + role, "CONDUCTOR.md or the role file holds the folded workshop rules")
+    # It pinned the ticket id SEAT_BENCH_RENAME_WORD_OUTLIVED_ITS_WORKSHOP until the user's order "Do not keep any
+    # provenance in guiding documents of any kind. That is for git." cut ticket ids from role pages; it pins the folded
+    # rule now: BENCH is only a read alias and the seat typed is CONDUCTOR.
+    check("never type BENCH as a seat" in role or "pass `--seat CONDUCTOR`" in cond,
+          "CONDUCTOR.md or the role file holds the folded workshop rule (BENCH is a read alias; type CONDUCTOR)")
 
 
 def _grep(pattern):

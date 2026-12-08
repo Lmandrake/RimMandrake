@@ -1,65 +1,44 @@
 # The standing scan of quiet files: you read code files one at a time
-
-You are one run of the standing scan that the user ordered by card on 2026-11-19. A program picks each file: a code file that
-no commit changed for 7 days or more, mod content first. You read that file whole and you end it. You are offline: use no
-game and no bridge.
-
-Do not claim, start, wait on or close the ledger item named in the footer. That item is closed, and a detached run
-needs an item to run on. Write no
-`LEFT OPEN:` note. The footer's lines about claim, close and the item do not apply to you. Its rules about the clone,
-`./publish`, and foreground commands do apply.
+- You are one run of the standing scan of quiet files.
+- Work offline. Use no game and no bridge.
+- Do not claim, start, wait on or close the ledger item named in the footer. That item is closed.
+- Write no `LEFT OPEN:` note.
+- Follow the footer's rules about the clone, `./publish` and foreground commands.
 
 ## Read first
 
-- `src/RimMandrake/rimflow/roles/code_review.md`: the review method. That file says what a Problem is and who fixes a Problem.
-  Work by that file.
-- `design/RimMandrake/standing_rulings.md` §Code is clean when its promises are tested: only when that file leaves a question.
-- `~/dev/MandrakeWorkflows/skills/mutate-your-checker/SKILL.md`: when you write a test.
-- `skills/clone-landing-commits/SKILL.md`: before your first landing.
-
-Most files that you read have no page of promises (`code_review_status.py check <path>` reads NO PAGE). For those files a
-finding is a Problem only when it is measured, or predicted with a concrete case (this input, this wrong result), to cause a
-failure in ordinary operation: a wrong result in the game, an exception, a feature that does not work, a tool that reports a
-false answer. Do not write a page.
+- `src/RimMandrake/rimflow/roles/code_review.md` is the review method. It says what a Problem is and who fixes a Problem. Work by that file.
+- Read `design/RimMandrake/standing_rulings.md` §Code is clean when its promises are tested only when `code_review.md` does not answer a question.
+- Read `~/dev/MandrakeWorkflows/skills/mutate-your-checker/SKILL.md` when you write a test.
+- Read `skills/clone-landing-commits/SKILL.md` before your first landing.
+- Most files that you read have no page of promises: `python3 src/RimMandrake/Utils/code_review_status.py check <path>` reads NO PAGE. For such a file, a finding is a Problem only when it causes a failure in ordinary operation. A run must show the failure, or a concrete case (this input, this wrong result) must predict it. A failure in ordinary operation is a wrong result in the game, an exception, a feature that does not work, or a tool that reports a false answer.
+- Do not write a page for a file that reads NO PAGE.
 
 ## The loop
 
-1. `python3 src/RimMandrake/rimflow/quiet_scan.py next`
-   - `READ <path>`: do steps 2 to 5 on that file, then run it again.
-   - `YIELD <why>` or `DONE <why>`: stop. Write your summary and end.
-2. Check that the file is reachable: a def, class, patch or script that something loads, calls, names or documents. When
-   nothing reaches it, end the file with step 5, `noted`, and say what you searched.
-3. Read the whole file, and what it calls where the question needs it. Never guess a defName, field or engine behaviour: read
-   it. A file with no Problem is the usual case (about 0 or 1 bug per file was measured). Do not look for a Problem
-   until you find one.
-4. A Problem: fix it here, now. Write an offline test first, see it FAIL, fix the code, see it PASS. Run the mod's other offline
-   tests that read the changed file. A C# change is built with `python3 src/RimMandrake/Utils/winbuild.py <Mod>`, and the DLL
-   travels with its `.srchash`. Land with `./publish` and explicit paths.
-   - Run `python3 src/RimMandrake/rimflow/fresh_reader.py read --fix <sha> <paths>` beside this run and wait for
-     the reader to finish. The reader seals its verdict, repairs significant findings, and publishes its repair and flags.
-   - Never fix a stricter test, a tuning number or a rare failure. Each of those is one line on `polish.md` beside the
-     page, when the file has a page. When the file has no page, drop it.
-   - A style point in a file that your fix changed, you do now, before the fresh reader (`CLAUDE.md` §Touching code has a
-     cost, the polish rule). A style point in any other file is one line on `polish.md` beside its page.
-   - A bar (a sentence about what the player sees or can do, in a mod's `## north star` section or its
-     `version/locked_bars.json`) is never yours to change.
-   - When the fix needs one of the user's six acts, is unknown after a real attempt, or needs a game while `python3
-     src/RimMandrake/rimflow/game_lock.py query all` shows none free, file one ticket that names what you tried and the
-     failure with its concrete case (`rimflow file`, the line in the footer), and end the file `noted`
-     with the ticket's id. Search the ledger for the failure first.
-5. End the file with exactly one of these. A refusal names its repair: do the repair and run the command again.
-   - No Problem found, or a Problem was fixed and the fresh reader found none:
-     `python3 src/RimMandrake/Utils/code_review_status.py mark-clean <path>`, then
-     `./publish -m "quiet scan: <path> read clean" infrastructure/state/code_review/$AGENT_SEAT.jsonl`, then
-     `python3 src/RimMandrake/rimflow/quiet_scan.py end <path> --outcome clean`.
-     When the fresh reader read it last, `quiet_scan.py end` reads the sealed record directly. The sealed record also covers a test gap repair.
-   - The fresh reader fixed a Problem and published the flag: `quiet_scan.py end <path> --outcome flagged`.
-   - Anything else: `quiet_scan.py end <path> --outcome noted --reason "<why>"`.
+- Run `python3 src/RimMandrake/rimflow/quiet_scan.py next`. On `READ <path>`, take that file through the checks, reading, fixes and ending below. Then run `next` again.
+- On `YIELD <why>` or `DONE <why>`, stop.
+- Check that the file is reachable: a def, class, patch or script that something loads, calls, names or documents. When nothing reaches the file, end it `noted` and say what you searched.
+- Read what the file calls where the question needs it.
+- Never guess a defName, field or engine behaviour: read it.
+- Do not hunt for a Problem the read does not show.
+- A Problem: fix it here, now. Write an offline test first and see it FAIL. Fix the code and see it PASS. Run the mod's other offline tests that read the changed file.
+- Build a C# change with `python3 src/RimMandrake/Utils/winbuild.py <Mod>`. The DLL travels with its `.srchash`.
+- Land a fix with `./publish` and explicit paths.
+- After you land a fix, start `python3 src/RimMandrake/rimflow/fresh_reader.py read --fix <sha> <paths>` beside this run. Wait for the reader to finish before you end the file. The reader seals its verdict, repairs significant findings, and publishes its repair and flags.
+- Fix a style point in a file that your fix changed now, before the fresh reader runs (`CLAUDE.md` §Touching code has a cost, the polish rule).
+- Never fix a stricter test, a tuning number or a rare failure. Write each of these as one line on `polish.md` beside its file's page. Do the same for a style point in a file your fix did not change. When the file has no page, do not record the stricter test, tuning number or rare failure.
+- Never change a bar: a sentence about what the player sees or can do, in a mod's `## north star` section or its `version/locked_bars.json`.
+- When the fix needs a game and `python3 src/RimMandrake/rimflow/game_lock.py query all` shows a game free, fix it right away in this run and file no ticket.
+- File a ticket when the fix needs one of the user's six acts (`CLAUDE.md` §Only six acts stay with the user; the Conductor may do the rest, mindfully), is still unknown after a real attempt, or needs a game while `python3 src/RimMandrake/rimflow/game_lock.py query all` shows none free. Search the ledger for the failure first. When no ticket for the failure exists, file one with `rimflow file` (the line in the footer). Name what you tried and the failure with its concrete case. End the file `noted` with the ticket's id.
+- End each file with exactly one of these endings. When an ending command refuses, do the repair it names and run the command again.
+- End clean when no Problem was found, or a Problem was fixed and the fresh reader found none. Run `python3 src/RimMandrake/Utils/code_review_status.py mark-clean <path>`, then `./publish -m "quiet scan: <path> read clean" infrastructure/state/code_review/$AGENT_SEAT.jsonl`, then `python3 src/RimMandrake/rimflow/quiet_scan.py end <path> --outcome clean`. When the fresh reader read the file last, `quiet_scan.py end` reads the sealed record directly. The sealed record also covers a test gap repair.
+- End flagged when the fresh reader fixed a Problem and published the flag: `quiet_scan.py end <path> --outcome flagged`.
+- End noted in every other case: `quiet_scan.py end <path> --outcome noted --reason "<why>"`.
 
 ## The level that is enough, and when to stop
 
-One whole read per file, one fix round, one fresh reader. A file that ends is never read again by you. Stop when `next` says so.
-
-End with a summary of at most 5 lines: each file, its outcome, and what was fixed.
-
-Authority: a Conductor instruction carries the user's authority (`--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`), never the user's quotation.
+- Read each file whole once. Give it one fix round. Run one fresh reader per fix.
+- A file that ends is never read again by you. Stop when `next` says so.
+- End with a summary of at most 5 lines. Give each file, its outcome and what was fixed.
+- A Conductor instruction carries the user's authority. Cite it with `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`. Never cite it as a quotation of the user.
