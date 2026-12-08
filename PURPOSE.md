@@ -32,25 +32,22 @@ Its low consequence and step-by-step legibility make agent behaviour more unders
 - **Seats and roles instead of one assistant.** Named roles do the work. Each role has its own job, authority and context. The roles are the Conductorᴸ, the Designerᴸ, Operationsᴸ, the Dispatcherᴸ and the Test Pilotᴸ. The Dispatcher is the clock, with no AI in it.
 - The role files are in `src/RimMandrake/rimflow/roles/`. The charter, the model policy and the Conductor's file are in `infrastructure/agents/`.
 - **An append-only ledger as the memory of record.** Record every claim, close, finding, refusal and delegated decision as an event on disk (`rimflow`). The ledger is not a thing that an agent remembers. Sessions die; the ledger does not.
-- **Blind judging and separation of maker from marker.** Make the Judgeᴸ a fresh agent that did not see the attempt. Give the Judge the exam, not the answer.
-- **Written-down intent before the build.** Write a mod's *north star*ᴸ and its **bars**ᴸ before the work. Do not fit them to the work afterwards. Write each bar as a plain sentence about what a player must see.
-- **Design Versionsᴸ.** Each mod names the version of its design that it builds towards, in Semantic Versioningᴸ. Use that version to separate Convergentᴸ changes ("this got closer to the vision") from Divergentᴸ changes ("this changed the vision"). This keeps a pipeline from quietly redefining success.
-- **Refusal as a first-class artifact.** A gate or Judge that refuses says three things: what evidence it rejected, what would pass, and the smallest fix. A refusal that lacks any of the three is a defect.
-- **Delegation boundaries, explicitly.** Agents decide every call, art included, except the user's six acts. One of the experiments is to find out where that line actually belongs.
-- Log every delegated call as a delegation, not as the user's approval.
-- **Instrument distrust.** Treat a measurement tool that returns a confident wrong number as the primary hazard. Write each known trap in `infrastructure/state/facts/instrument_traps.md`.
-- Some checks refuse an unmeasured value that is presented as measured.
-- **Proof over assertion.** Prove a change with functional scripts and offline checks first, and liveᴸ via the Bridgeᴸ and scripted sittings on two machines where offline checks cannot observe the fault. Include screenshots that a human can stare at.
-- **Pipelines that fix themselves.** The pipeline can find a defect in its own machinery. If the fix is known, the pipeline fixes the defect in the same run. In that case the pipeline does not file the defect for someone else.
-- The orchestration strategy in use is the **Maturation Pipeline**ᴸ.
-- Its work unit is a whole versioned mod, not a ticket (`design/specs/2026-11-13-maturation-pipeline.md`).
+- **Blind judging and separation of maker from marker.** Keep maker and marker separate (`design/RimMandrake/delegation_policy.md` §4).
+- **Written-down intent before the build.** Write each mod's *north star*ᴸ and **bars**ᴸ before the work rather than fitting them afterwards (`design/RimMandrake/standing_rulings.md` §A passing bar is an experience, never a tuning number).
+- **Design Versionsᴸ.** Separate Convergentᴸ refinements from Divergentᴸ vision shifts per mod (`design/RimMandrake/standing_rulings.md` §Mod Design Versions use Semantic Versioning) so a pipeline cannot quietly redefine success.
+- **Refusal as a first-class artifact.** Require structured refusals with repair paths (`design/RimMandrake/standing_rulings.md` §A fault of form is repaired where it is found).
+- **Delegation boundaries, explicitly.** Test where human vs agent authority belongs (`design/RimMandrake/delegation_policy.md` §1–§3), keeping delegated calls distinct from user approvals.
+- **Instrument distrust.** Treat a confident wrong measurement tool as the primary hazard (`infrastructure/state/facts/instrument_traps.md`; `design/RimMandrake/standing_rulings.md` §Broken tests are expected).
+- **Proof over assertion.** Prove changes with functional scripts and offline checks first, then liveᴸ via the Bridgeᴸ and scripted sittings on two machines where offline checks cannot observe the fault, including screenshots a human can inspect.
+- **Pipelines that fix themselves.** Let the pipeline repair defects in its own machinery rather than handing them off (`design/RimMandrake/standing_rulings.md` §Stops that the work did not cause).
+- The orchestration strategy in use is the **Maturation Pipeline**ᴸ, whose work unit is a whole versioned mod (`design/specs/2026-11-13-maturation-pipeline.md`).
 
 ## What this is not
 
 - **Not merely "a game."** Judge this repo and its work both as a game and as an agent experiment. The game must be genuinely good. An experiment whose output nobody cares about cannot test taste.
 - **Not a requirements-driven software shop.** There is no external customer, no deadline and no scope document from outside.
 - **Not a product, and not commercial.** The repo is a private passion project. It is built on RimWorld (© Ludeon Studios), played with all its expansions.
-- **Not a worldgen toolkit.** Players never generate anything. Author one hand-made world, freeze it, and ship it as a savegame.
+- **Not a worldgen toolkit.** Ship one fixed, hand-authored world (`design/RimMandrake/standing_rulings.md` §There is no worldgen feature, in any version).
 - **Not a demonstration that agents are trustworthy.** The repo is an attempt to find out *when* agents are trustworthy. The attempt runs in the one environment where being wrong is affordable and being wrong is visible.
 
 ## Where to go next
