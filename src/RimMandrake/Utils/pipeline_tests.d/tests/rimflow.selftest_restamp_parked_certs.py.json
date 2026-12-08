@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_restamp_parked_certs.py",
+  "seconds": 5,
+  "inputs": [
+    "src/RimMandrake/rimflow/maturation_dispatch.py",
+    "src/RimMandrake/rimflow/judge_certificate.py",
+    "src/RimMandrake/rimflow/maturation.py",
+    "src/RimMandrake/rimflow/control.py",
+    "src/RimMandrake/rimflow/selftest_restamp_parked_certs.py"
+  ],
+  "_why": "parked OFF mod certificate restamp, stored red_seen patch replay, and slim-clone media guard"
+}

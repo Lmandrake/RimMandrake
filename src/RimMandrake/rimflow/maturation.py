@@ -8742,8 +8742,12 @@ def build_parser():
     rs = sub.add_parser("red-seen", help="prove a deciding test can fail: apply a planted fault, run it, want red, "
                         "reverse it; only a red run is recorded (version/evidence/red_seen.json)")
     rs.add_argument("mod")
-    rs.add_argument("test")
-    rs.add_argument("--patch", required=True, help="the planted fault, a unified diff applied with git apply in the root")
+    rs.add_argument("test", nargs="?")
+    rs.add_argument("--patch", help="the planted fault, a unified diff applied with git apply in the root")
+    rs.add_argument("--replay", action="store_true", help="replay each refused red_seen test whose stored patch in "
+                    "version/evidence/red_seen.json still applies (git apply --check)")
+    rs.add_argument("--to", default="blind_challenge", choices=WORDS)
+    rs.add_argument("--json", action="store_true")
     la = sub.add_parser("launch")
     la.add_argument("mod")
     la.add_argument("--budget-usd", type=float, required=True, help="the spend cap; required, no default")
@@ -9025,6 +9029,18 @@ def main(argv=None):
         print_refusal(dict(res, verdict=dict(res["verdict"], refusals=prog)))
         return 1
     if o.cmd == "red-seen":
+        if o.replay:
+            rp = JC.replay_red_seen(root, o.mod, tests=[o.test] if o.test else None)
+            cv = certificate(root, o.mod, o.to)
+            if o.json:
+                print(json.dumps(dict(rp, certificate=cv), indent=2, ensure_ascii=False))
+            else:
+                print("RED SEEN REPLAY %s: replayed %d (%s); failed %d; skipped %d%s" % (
+                    o.mod, len(rp["replayed"]), ", ".join(rp["replayed"]) or "none", len(rp["failed"]),
+                    len(rp["skipped"]), "; %s" % rp["error"] if rp.get("error") else ""))
+            return 2 if rp.get("error") else 1 if rp.get("failed") else 0
+        if not o.test or not o.patch:
+            ap.error("red-seen requires TEST and --patch FILE (or --replay)")
         r = JC.red_seen(root, o.mod, o.test, patch=o.patch)
         if r.get("plant") and r["plant"] not in r["why"]:
             print(r["plant"])   # a leftover plant of a red-seen that did not end, reversed first
@@ -9078,6 +9094,8 @@ def main(argv=None):
                           % t)
                 if not (rows or none or unread):
                     print("  no offline test ran")
+        if ran and ran.get("error"):
+            return 2
         return 0 if cv["ok"] else 1
     if o.cmd == "lock-bars":
         r = lock_bars(root, o.mod, o.by, o.why, o.add, o.remove, o.source)

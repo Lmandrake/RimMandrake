@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-08-restamp-parked-mod-certificates/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_restamp_parked_certs.py"
+}

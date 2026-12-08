@@ -44,6 +44,8 @@ import os
 import re
 import shlex
 import subprocess
+import sys
+import tempfile
 import time
 
 import check_margin as CM
@@ -191,6 +193,9 @@ APPEND_ONLY = ("infrastructure/state/ledger/",)
 # media: a slim clone holds none, so a stamp that hashed them would differ between a slim and a full clone of one commit
 MEDIA_EXT = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".tga", ".dds", ".psd", ".wav", ".ogg", ".mp3", ".mp4")
 MEDIA_DIRS = ("Textures", "Sounds")
+MEDIA_EXT_RX = re.compile(r"(?i)\.(?:png|jpg|jpeg|webp|gif|bmp|tga|dds|psd|wav|ogg|mp3|mp4)\b")
+MEDIA_DIR_RX = re.compile(r'["\'\\/](?:Textures|Sounds)["\'\\/]')
+MEDIA_SCAN_EXT = (".py", ".sh", ".cs", ".ps1", ".js", ".ts")
 SKIP_DIRS = ("bin", "obj", "__pycache__", ".git")
 _scope = None           # a memo that lives for one certify() call only (the tree does not change while it reads)
 
@@ -375,6 +380,91 @@ def effective_stamp(root, mod, tid, test, build):
     return old
 
 
+def test_reads_media(root, t):
+    """True when offline test `t` reads media (Textures/Sounds or a media file extension) via its declared reads,
+    command, or script text. Used to refuse running media-reading deciders in a slim clone that holds no media."""
+    if not isinstance(t, dict):
+        return False
+    paths = list(t.get("reads") or []) + ([t.get("file")] if t.get("file") else [])
+    for p in paths:
+        s = str(p).replace("\\", "/")
+        if any(part in MEDIA_DIRS for part in s.split("/")) or s.lower().endswith(MEDIA_EXT):
+            return True
+    cmd = str(t.get("command") or "")
+    if MEDIA_DIR_RX.search(cmd) or MEDIA_EXT_RX.search(cmd):
+        return True
+    f = t.get("file")
+    if isinstance(f, str) and f.lower().endswith(MEDIA_SCAN_EXT):
+        fp = os.path.join(root, f)
+        if os.path.isfile(fp):
+            try:
+                with open(fp, encoding="utf-8", errors="replace") as fh:
+                    txt = fh.read()
+            except OSError:
+                return False
+            if MEDIA_DIR_RX.search(txt) or MEDIA_EXT_RX.search(txt):
+                return True
+    return False
+
+
+def media_reading_tests(root, mod, tt=None, only_ids=None):
+    """-> sorted list of offline test ids of `mod` that read media (limited to `only_ids` when provided)."""
+    if tt is None:
+        tt, _ = read_table(root, mod)
+    if not isinstance(tt, dict):
+        return []
+    dec = {d for b in tt.get("bars") or [] if isinstance(b, dict) and isinstance(b.get("offline_decides"), list)
+           for d in b["offline_decides"]}
+    out = []
+    for tid, t in sorted((tt.get("tests") or {}).items()):
+        if not isinstance(t, dict) or not t.get("command") or not (t.get("kind") == "offline" or tid in dec):
+            continue
+        if only_ids is not None and tid not in only_ids:
+            continue
+        if test_reads_media(root, t):
+            out.append(tid)
+    return out
+
+
+def clone_without_media(root):
+    """True when `root` is a slim/sparse checkout that omits media files (scratch_clone.is_slim or a sparse-checkout
+    pattern excluding media extensions with core.sparseCheckout=true)."""
+    sp = os.path.join(root, ".git", "info", "sparse-checkout")
+    if not os.path.isfile(sp):
+        return False
+    utils = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Utils")
+    if utils not in sys.path:
+        sys.path.insert(0, utils)
+    try:
+        import scratch_clone as SC
+        if SC.is_slim(root):
+            return True
+    except Exception:       # noqa: BLE001  fall back to direct sparse-checkout check below
+        pass
+    try:
+        with open(sp, encoding="utf-8", errors="replace") as fh:
+            pats = [ln.strip() for ln in fh if ln.strip()]
+        if not any(p.startswith("!*") and p.lower().endswith(MEDIA_EXT) for p in pats):
+            return False
+        r = subprocess.run(["git", "-C", root, "config", "--bool", "core.sparseCheckout"],
+                           capture_output=True, text=True, timeout=30)
+        return r.returncode == 0 and (r.stdout or "").strip() == "true"
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
+def clone_media_refusal(root, mod, tt=None, only_ids=None):
+    """-> refusal message when `root` has no media and `mod`'s deciders (or `only_ids`) read media, else None."""
+    if not clone_without_media(root):
+        return None
+    hits = media_reading_tests(root, mod, tt=tt, only_ids=only_ids)
+    if not hits:
+        return None
+    return ("refused: clone %s has no media (slim checkout) and %s has %d test(s) that read media (%s); "
+            "run in a full clone (python3 src/RimMandrake/Utils/scratch_clone.py shape %s --full)"
+            % (root, mod, len(hits), ", ".join(hits[:8]) + (" ..." if len(hits) > 8 else ""), root))
+
+
 def run_offline(root, mod, runner=subprocess.run, now=None, resume=False):
     """Run every offline test of the mod's table (its `command`, cwd root), and any other test a bar names among its
     offline deciders (a `record` read), and write back its runs_today with the build it ran on.
@@ -413,6 +503,10 @@ def run_offline(root, mod, runner=subprocess.run, now=None, resume=False):
             _write_table(root, mod, tt)
             continue
         todo.append((tid, t, build))
+    if todo:
+        media_err = clone_media_refusal(root, mod, tt=tt, only_ids={tid for tid, _, _ in todo})
+        if media_err:
+            return {"ran": 0, "failed": [], "unrun": unrun, "seconds": 0.0, "skipped": skipped, "error": media_err}
 
     def run(command):
         t0 = time.time()
@@ -820,6 +914,79 @@ def _release_signals(held):
             pass
 
 
+def patch_applies(root, patch_text, runner=subprocess.run):
+    """True when unified diff `patch_text` applies cleanly to `root` (`git apply --check -`)."""
+    if not isinstance(patch_text, str) or not patch_text.strip():
+        return False
+    try:
+        r = runner(["git", "apply", "--check", "-"], input=patch_text, cwd=root, capture_output=True, text=True,
+                   timeout=GIT_APPLY_TIMEOUT_S)
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return r.returncode == 0
+
+
+def replayable_red_seen(root, mod, cv=None, runner=subprocess.run):
+    """-> sorted list of test ids refused on `red_seen` whose stored patch in version/evidence/red_seen.json still
+    applies cleanly to `root` (`git apply --check`)."""
+    if cv is None:
+        cv = certify(root, mod)
+    if not isinstance(cv, dict):
+        return []
+    ref = sorted({r["test"] for r in cv.get("rows") or [] if isinstance(r, dict)
+                  and r.get("status") == "REFUSED" and r.get("clause") == "red_seen" and r.get("test")})
+    if not ref:
+        return []
+    reds = _read_evidence(root, mod, RED_SEEN)
+    if not isinstance(reds, dict) or not reds:
+        return []
+    out = []
+    for tid in ref:
+        seen = reds.get(tid)
+        if isinstance(seen, dict) and seen.get("rc") not in (0, None) and patch_applies(root, seen.get("patch"), runner=runner):
+            out.append(tid)
+    return out
+
+
+def replay_red_seen(root, mod, tests=None, runner=subprocess.run, now=None):
+    """Replay stored planted faults in version/evidence/red_seen.json for `mod` (default: every refused red_seen test
+    whose stored patch still applies). Applies each patch, runs the test, reverses the fault, and updates
+    red_seen.json when red. -> {"replayed": [...], "failed": {tid: why}, "skipped": {tid: why}[, "error": why]}."""
+    reds = _read_evidence(root, mod, RED_SEEN)
+    if reds is None:
+        return {"replayed": [], "failed": {}, "skipped": {}, "error": "%s cannot be read" % RED_SEEN}
+    if tests is None:
+        tests = replayable_red_seen(root, mod)
+    tests = list(tests or [])
+    if tests:
+        media_err = clone_media_refusal(root, mod, only_ids=set(tests))
+        if media_err:
+            return {"replayed": [], "failed": {}, "skipped": {}, "error": media_err}
+    replayed, failed, skipped = [], {}, {}
+    for tid in tests:
+        seen = reds.get(tid) if isinstance(reds.get(tid), dict) else None
+        patch_text = seen.get("patch") if seen else None
+        if not isinstance(patch_text, str) or not patch_text.strip():
+            skipped[tid] = "no stored patch in %s" % RED_SEEN
+            continue
+        if not patch_applies(root, patch_text):
+            skipped[tid] = "stored patch does not apply cleanly"
+            continue
+        fd, tmp = tempfile.mkstemp(prefix="red_seen_replay_", suffix=".patch")
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as fh:
+                fh.write(patch_text)
+            r = red_seen(root, mod, tid, patch=tmp, runner=runner, now=now)
+        finally:
+            if os.path.exists(tmp):
+                os.remove(tmp)
+        if r.get("ok"):
+            replayed.append(tid)
+        else:
+            failed[tid] = str(r.get("why") or "failed")
+    return {"replayed": replayed, "failed": failed, "skipped": skipped}
+
+
 def red_seen(root, mod, test_id, patch=None, runner=subprocess.run, now=None):
     """Prove a deciding test can fail: apply the planted fault (git apply, in root), run the test's command, want a
     non-zero exit, reverse the fault and prove every file it touched is byte-identical to before. Only a red run is
@@ -1104,6 +1271,7 @@ def _certify(root, mod, to):
                     % (mod, d))
                 # when its newest red proof was made: cert_red_decide reads whether the last try paid its debt
                 rows[-1]["proof_at"] = seen.get("at") if seen.get("rc") not in (0, None) else None
+                rows[-1]["test_blob"] = blob
     if to == "in_game":
         try:
             _asks_on_empty_game(root, tt, row, out["did_not_run"])

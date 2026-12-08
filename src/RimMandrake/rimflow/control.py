@@ -689,6 +689,15 @@ def design_passes(r, spec):
             and (spec or {}).get("family") == "role" and (spec or {}).get("role") in DESIGNER_ROLES)
 
 
+def cert_rerun_passes(r, spec):
+    """-> True when switch row `r` is a control `pipe off <Mod>` and `spec` is a zero-token `cert_rerun` for that
+    mod: spends zero tokens, drives no game, edits no mod code. Never passes his owner hold (`layer == 'owner'`),
+    `all` off, `family:cert_rerun` off, or any other switch. Pure."""
+    return (r["layer"] == "control" and str(r["scope"]).startswith("mod:")
+            and (spec or {}).get("family") == "cert_rerun"
+            and str(r["scope"])[4:] == key((spec or {}).get("mod") or ""))
+
+
 # The Conductor's pass of a broad off (item RIMMANDRAKE_LET_CONDUCTOR_LAUNCH_PAST_ALL_OFF_LANE_LEAKED_TWO): a hand launch
 # was refused by `all` off (2026-11-29 12:03 PM PST), so the Conductor switched `all` on, launched and switched it off;
 # in those two gaps the ticket lane started two runs his order had stopped. A launch spec that carries `despite_off`
@@ -760,9 +769,10 @@ def order_path(r, spec):
 
 
 def run_passes(r, spec):
-    """-> True when an allowance of the run lets it through switch row `r` (design-only, the Conductor's despite_off,
-    or an ordered fix). Pure."""
-    return design_passes(r, spec) or despite_off_passes(r, spec) or ordered_fix_passes(r, spec)
+    """-> True when an allowance of the run lets it through switch row `r` (design-only, zero-token cert_rerun on a
+    mod switched OFF, the Conductor's despite_off, or an ordered fix). Pure."""
+    return (design_passes(r, spec) or cert_rerun_passes(r, spec)
+            or despite_off_passes(r, spec) or ordered_fix_passes(r, spec))
 
 
 STAGE3_NON_BUILDER_ROLES = ("steward", "fixer", "repair", "judge")

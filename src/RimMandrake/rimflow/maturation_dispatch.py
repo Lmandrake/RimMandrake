@@ -950,7 +950,10 @@ def gather(root, cfg, live=True):
             f["live_units"] = UNM
         out[mod] = add_ingame(root, mod, add_blind(root, mod, f, runs if isinstance(runs, list) else []),
                               runs if isinstance(runs, list) else [])
-        if f.get("stage") == "offline_build" and f.get("owed") == "certificate":
+        if "certificate" not in f and (
+                (f.get("stage") == "offline_build" and f.get("owed") == "certificate")
+                or (f.get("stage") in ("offline_build", "his_walk", "passed")
+                    and os.path.isfile(JC.tpath(root, mod)))):
             add_cert(root, mod, f)
         out[mod]["killed"] = killed_runs(runs if isinstance(runs, list) else [])
         out[mod]["ingame_live_other"] = list(other)
@@ -1199,6 +1202,7 @@ def add_ingame(root, mod, f, runs):
     f["known_red"] = known_red(root, mod)          # cert_wait's red-decider route reads which items owe them
     f["cert_rerun_result"] = rerun_result(mod)     # cert_wait's zero-token rerun reads its last result
     f["cert_rerun_landed"] = rerun_landed(root, f["cert_rerun_result"])
+    f["red_seen_replay"] = JC.replayable_red_seen(root, mod, f["certificate"])
     t0 = _ts(f.get("opened"))
     void = RV.active()      # a VOID run worked on nothing the visit counts (run_void.py)
     f["ingame_runs"] = [r.get("unit") for r in runs or [] if _is_ingame_item(r.get("item")) and ran(r)
@@ -1242,6 +1246,7 @@ def add_cert(root, mod, f):
     f["known_red"] = known_red(root, mod)
     f["cert_rerun_result"] = rerun_result(mod)
     f["cert_rerun_landed"] = rerun_landed(root, f["cert_rerun_result"])
+    f["red_seen_replay"] = JC.replayable_red_seen(root, mod, f["certificate"])
     return f
 
 
@@ -1264,6 +1269,7 @@ def add_blind(root, mod, f, runs):
     f["known_red"] = known_red(root, mod)          # cert_wait's red-decider route reads which items owe them
     f["cert_rerun_result"] = rerun_result(mod)     # cert_wait's zero-token rerun reads its last result
     f["cert_rerun_landed"] = rerun_landed(root, f["cert_rerun_result"])
+    f["red_seen_replay"] = JC.replayable_red_seen(root, mod, f["certificate"])
     f["cycle_decision"] = cycle_decision(M.load(root, mod) or {})
     f["look_cal"] = look_cal_facts(root)       # decide_blind launches no card look under an uncalibrated brief
     try:        # how each card look of the tick ended (decide_blind reads a STOPPED look by its cause: look_end)
@@ -1715,7 +1721,7 @@ def add_visit_writers(root, out, records=None, ledger=None):
     f["visit_unread"]. A reading that could not be made is said on the mod (visit_unread_all) and adds no writer: the
     visit then waits only for what the page placed, as before."""
     ing = [m for m, f in out.items() if isinstance(f, dict) and isinstance(f.get("live_units"), list)
-           and (f.get("stage") == "in_game" or stale_key(f.get("certificate")))]
+           and (f.get("stage") == "in_game" or rerun_key(f.get("certificate"), f.get("red_seen_replay")))]
     if not ing:
         return out
     import visit_first as VF
@@ -2749,6 +2755,8 @@ def cert_red_decide(cfg, s, f, row, put, now, account, live_total, cap, releases
     mod = row["mod"]
     reds, kind = red_deciders(f), "red"
     if not reds:
+        if _red_seen_replay_pending(s, f):
+            return None     # let cert_rerun_decide replay the stored red_seen patch with zero tokens first
         # a certificate that refuses on red_seen alone gets the same one run, whose brief records the proof
         reds, kind = red_seen_owed(f), "red_seen"
     if not reds:
@@ -2868,11 +2876,65 @@ def stale_key(cv):
     return hashlib.sha1(json.dumps(want).encode("utf-8")).hexdigest()[:12]
 
 
+def red_seen_replay_key(cv, replayable):
+    """-> a 12-char key for `red_seen` refusals whose stored patch in version/evidence/red_seen.json still applies
+    (tests listed in `replayable`), or None when none qualify or the certificate also refuses on a clause a zero-token
+    rerun/replay cannot clear (fresh red decider, registered, decided, plant_left, asks_on_empty_game)."""
+    if not isinstance(cv, dict) or not replayable:
+        return None
+    stale = stale_red(cv)
+    other = [r for r in cv.get("rows") or [] if isinstance(r, dict) and r.get("status") == "REFUSED"
+             and r.get("clause") not in ("ran_on_this_build", "red_seen")
+             and not (r.get("clause") == "green" and r.get("test") in stale)]
+    if other:
+        return None
+    want_set = set(replayable)
+    ref = [r for r in cv.get("rows") or [] if isinstance(r, dict) and r.get("status") == "REFUSED"
+           and r.get("clause") == "red_seen" and r.get("test") in want_set]
+    if not ref:
+        return None
+    want = sorted({(str(r.get("test")), str(r.get("test_blob") or r.get("observed") or ""),
+                    str(r.get("proof_at") or "")) for r in ref})
+    return hashlib.sha1(json.dumps(want).encode("utf-8")).hexdigest()[:12]
+
+
+def rerun_key(cv, replayable=None):
+    """-> the zero-token certificate rerun key: stale_key(cv) unchanged when no red_seen replay applies;
+    `rs-<rk>` when only replayable red_seen refusals stand; `<sk>+rs-<rk>` when both stand; None when neither does."""
+    sk = stale_key(cv)
+    rk = red_seen_replay_key(cv, replayable)
+    if sk and rk:
+        return "%s+rs-%s" % (sk, rk)
+    if sk:
+        return sk
+    if rk:
+        return "rs-" + rk
+    return None
+
+
+def _red_seen_replay_pending(s, f):
+    """True when `f` has replayable red_seen refusals and no finished cert_rerun has already tried this key."""
+    cv = f.get("certificate")
+    replay = f.get("red_seen_replay")
+    rk = rerun_key(cv, replay)
+    if not rk or not red_seen_replay_key(cv, replay):
+        return False
+    prior = s.get("cert_rerun") if isinstance(s.get("cert_rerun"), dict) else None
+    res = f.get("cert_rerun_result") if isinstance(f.get("cert_rerun_result"), dict) else None
+    mine = res if res and prior and prior.get("unit") and res.get("unit") == prior["unit"] else None
+    if prior and prior.get("key") == rk and mine and f.get("cert_rerun_landed") is not False:
+        return False
+    if prior and prior.get("key") == rk and not prior.get("unit"):
+        return False
+    return True
+
+
 def cert_rerun_decide(cfg, s, f, row, put, now, to="blind_challenge", what="the move into the blind challenge",
-                      why=None, fix=None):
+                      why=None, fix=None, allow_repair=True):
     """At the offline build waiting on a certificate that refuses only stale stamps (no red decider: cert_red_decide
     returned None) -> "launch" (row["cert_rerun_key"]: execute starts ONE detached zero-token `certificate <Mod> --run`,
-    cert_rerun_unit), "decided" (the row put), or None (not stale-only: the certificate wait stands). Once per build key,
+    cert_rerun_unit), "decided" (the row put), or None (not stale-only: the certificate wait stands). Also covers
+    refused `red_seen` rows whose stored patch still applies (`f["red_seen_replay"]`). Once per build key,
     never a loop: the same key again is a Needs Conductor line once its run ended; a run whose own result left the new
     key stale (a decider that rewrites what it reads) is one too. A start that failed is tried again on a transient
     fault or once the pipeline's code changed, within launch_tries (RIMMANDRAKE_RERUN_STALE_CERTIFICATE_STAMPS_NOBODY_OWNS_IT:
@@ -2880,9 +2942,12 @@ def cert_rerun_decide(cfg, s, f, row, put, now, to="blind_challenge", what="the 
     cycle and in-game visit gates (cert_wait: TO and WHAT name the gate, WHY and FIX its certificate's reading;
     RIMMANDRAKE_RERUN_STALE_CERTIFICATE_AT_VISIT_AND_CYCLE_GATES: Gimme Some Slack sat 137 min at in-game visit 2 on 29
     stale stamps, 2026-11-17 11:45 AM PST)."""
-    key = stale_key(f.get("certificate"))
+    replay = list(f.get("red_seen_replay") or [])
+    key = rerun_key(f.get("certificate"), replay)
     if not key:
         return None
+    has_replay = bool(red_seen_replay_key(f.get("certificate"), replay))
+    has_stale = bool(stale_key(f.get("certificate")))
     mod = row["mod"]
     row["stale_key"] = key
     prior = s.get("cert_rerun") if isinstance(s.get("cert_rerun"), dict) else None
@@ -2890,6 +2955,8 @@ def cert_rerun_decide(cfg, s, f, row, put, now, to="blind_challenge", what="the 
     mine = res if res and prior and prior.get("unit") and res.get("unit") == prior["unit"] else None
 
     def wait(said):
+        if not allow_repair:
+            return None     # a mod under OFF never queues a token-spending form repair or second rerun
         # never a wait for a hand (form_fault; RIMMANDRAKE_FILE_FLOWWORKS_TICK_NEVER_RERAN_ITS_OWN_CERTIFICATE: FlowWorks
         # sat on this line 80 min, 2026-11-20): the rerun is not repeated on this build, and one repair run is owed
         # with the evidence (form_repair_step starts it; the same evidence after a finished repair counts once)
@@ -2958,12 +3025,25 @@ def cert_rerun_decide(cfg, s, f, row, put, now, to="blind_challenge", what="the 
         row["waits_on"] = ", ".join(writers)
         return "decided"
     row["cert_rerun_key"] = key
+    if has_replay:
+        row["red_seen_replay"] = sorted(set(replay))
     if void:
         row["cert_rerun_void"] = void
     n = len({r.get("test") for r in (f.get("certificate") or {}).get("rows") or [] if r.get("status") == "REFUSED"})
-    put("launch", "its certificate refuses only stale stamps (%d decider(s) last run on an older build), no decider "
-        "red: one zero-token `maturation.py certificate %s --run`, detached, for this build%s" % (
-            n, mod, "; again: %s" % void if void else ""))
+    if has_replay and not has_stale:
+        put("launch", "its certificate refuses %d red_seen proof(s) whose stored patch still applies (%s): one "
+            "zero-token `maturation.py red-seen %s --replay`, detached, for this build%s" % (
+                len(row["red_seen_replay"]), ", ".join(row["red_seen_replay"]), mod,
+                "; again: %s" % void if void else ""))
+    elif has_replay:
+        put("launch", "its certificate refuses stale stamps and %d replayable red_seen proof(s) (%s), no decider "
+            "red: one zero-token `maturation.py certificate %s --run` + `red-seen --replay`, detached, for this build%s"
+            % (len(row["red_seen_replay"]), ", ".join(row["red_seen_replay"]), mod,
+               "; again: %s" % void if void else ""))
+    else:
+        put("launch", "its certificate refuses only stale stamps (%d decider(s) last run on an older build), no decider "
+            "red: one zero-token `maturation.py certificate %s --run`, detached, for this build%s" % (
+                n, mod, "; again: %s" % void if void else ""))
     return "launch"
 
 
@@ -3137,16 +3217,22 @@ def _route_support(clone, mod, cv, fx, now):
 
 
 def cert_rerun_worker(mod, key, unit, runner=subprocess.run, take=None, now=time.time, fx=None):
-    """The unit's body: in its own pool clone (synced to origin/main), `maturation.py certificate MOD --run --resume`,
-    publish the table by path when it changed, route each red supporting test to one advisory item (_route_support:
-    support_routes, or support_error), and write the result the tick reads (rerun_result). -> the result."""
+    """The unit's body: in its own full pool clone (synced to origin/main), refuse a slim clone when deciders read
+    media, run `maturation.py certificate MOD --run --resume`, replay any applicable stored `red_seen` patches,
+    publish changed evidence files by explicit path, route each red supporting test to one advisory item
+    (_route_support: support_routes, or support_error), and write the result the tick reads (rerun_result). -> result."""
     res = {"mod": mod, "unit": unit, "key": key, "at": now(), "ok": None, "key_after": None, "published": None,
            "error": None}
     rel = "design/concepts/%s/version/test_table.json" % mod
+    rel_red = "design/concepts/%s/version/evidence/red_seen.json" % mod
     kw = {"capture_output": True, "text": True, "stdin": subprocess.DEVNULL}
     try:
-        clone, said = (take or DH.take_clone)("RIMMANDRAKE_RERUN_%s_CERTIFICATE" % mod.upper())
+        clone, said = (take("RIMMANDRAKE_RERUN_%s_CERTIFICATE" % mod.upper()) if take is not None
+                       else DH.take_clone("RIMMANDRAKE_RERUN_%s_CERTIFICATE" % mod.upper(), full=True))
         res["clone"] = clone
+        media_err = JC.clone_media_refusal(clone, mod)
+        if media_err:
+            raise RuntimeError(media_err)
         r = runner([sys.executable, os.path.join("src", "RimMandrake", "rimflow", "maturation.py"), "certificate", mod,
                     "--run", "--resume", "--json"], cwd=clone, timeout=RERUN_MAX_S, **kw)
         try:
@@ -3154,9 +3240,27 @@ def cert_rerun_worker(mod, key, unit, runner=subprocess.run, take=None, now=time
         except ValueError:
             raise RuntimeError("certificate --run exit %d printed no verdict: %s" % (
                 r.returncode, (r.stdout or "") + (r.stderr or "")))
-        res.update(ok=bool(cv.get("ok")), key_after=stale_key(cv), ran=cv.get("run"))
+        if isinstance(cv.get("run"), dict) and cv["run"].get("error"):
+            raise RuntimeError(str(cv["run"]["error"]))
+        orig_run = cv.get("run")
+        has_rs = any(isinstance(x, dict) and x.get("status") == "REFUSED" and x.get("clause") == "red_seen"
+                     for x in cv.get("rows") or [])
+        if has_rs:
+            rp = runner([sys.executable, os.path.join("src", "RimMandrake", "rimflow", "maturation.py"),
+                         "red-seen", mod, "--replay", "--json"], cwd=clone, timeout=RERUN_MAX_S, **kw)
+            try:
+                rp_doc = json.loads(rp.stdout or "")
+            except ValueError:
+                rp_doc = {"error": "red-seen --replay exit %d printed no JSON: %s" % (
+                    rp.returncode, (rp.stdout or "") + (rp.stderr or ""))}
+            res["red_seen_replay"] = {k: rp_doc.get(k) for k in ("replayed", "failed", "skipped", "error")
+                                      if k in rp_doc}
+            if isinstance(rp_doc.get("certificate"), dict):
+                cv = rp_doc["certificate"]
+        res.update(ok=bool(cv.get("ok")), key_after=rerun_key(cv, JC.replayable_red_seen(clone, mod, cv)),
+                   ran=orig_run)
         try:        # advisory: a red that decides no bar still gets one owner; its failure never stops the rerun
-            res["support_routes"], err = _route_support(clone, mod, cv, fx or {}, now())
+            res["support_routes"], err = _route_support(clone, mod, dict(cv, run=orig_run), fx or {}, now())
         except Exception as e:      # noqa: BLE001  the result says why
             res["support_routes"], err = None, "%s: %s" % (type(e).__name__, e)
         if err:
@@ -3168,22 +3272,25 @@ def cert_rerun_worker(mod, key, unit, runner=subprocess.run, take=None, now=time
                    cwd=clone, timeout=120, **kw)  # budget: class=call
         if q.returncode not in (0, 2):
             res["testq_error"] = "testq_blocks.py apply exit %d: %s" % (q.returncode, (q.stdout or "") + (q.stderr or ""))
-        g = runner(["git", "status", "--porcelain", "--", rel], cwd=clone, timeout=120, **kw)  # budget: class=call
-        if (g.stdout or "").strip():
+        watch = [rel, rel_red] if has_rs else [rel]
+        g = runner(["git", "status", "--porcelain", "--", *watch], cwd=clone, timeout=120, **kw)  # budget: class=call
+        dirty_paths = {ln[3:].strip() for ln in (g.stdout or "").splitlines() if len(ln) > 3 and ln[3:].strip()}
+        changed = [pth for pth in watch if pth in dirty_paths]
+        if changed:
             p = runner(["./publish", "-m", "maturation: %s certificate rerun on its build (dispatch, zero tokens)" % mod,
-                        rel], cwd=clone, timeout=21600, **kw)  # budget: class=publish
+                        *changed], cwd=clone, timeout=21600, **kw)  # budget: class=publish
             m = re.search(r"PUBLISHED ([0-9a-f]{7,40})", (p.stdout or "") + (p.stderr or ""))
             out = (p.stdout or "") + (p.stderr or "")
             hit = re.search(r"stopped on a conflict in: (\S+?)\.?\s", out + " ")
             if m:
                 res["published"] = m.group(1)
-            elif hit and hit.group(1).rstrip(".") == rel:
+            elif hit and hit.group(1).rstrip(".") in (rel, rel_red):
                 # a newer table reached origin while the rerun worked (Pyrelands, 2026-11-22: a testq-blocks commit in
                 # its 449 s): the stamp commit is derived and this clone has one owner, so it is dropped and the tick
                 # starts the rerun again on the new table (cert_rerun_decide), never a hand merge
                 runner(["git", "reset", "--hard", "origin/main"], cwd=clone, timeout=120, **kw)  # budget: class=call
                 res.update(race=True, error="RERUN RACE: a newer %s reached origin while the rerun worked; its stamp "
-                                            "commit was dropped and the rerun starts again" % rel)
+                                            "commit was dropped and the rerun starts again" % hit.group(1).rstrip("."))
             else:
                 res["error"] = "publish exit %d: %s" % (p.returncode, out)
         else:
@@ -7768,6 +7875,48 @@ def bench(st, mods, now):
         s["benched_at"] = now
 
 
+def _ensure_replay_facts(root, mod, f):
+    """Fill f['red_seen_replay'] from root when f has a certificate with red_seen refusals and no precomputed list."""
+    if not isinstance(f, dict) or "red_seen_replay" in f:
+        return f
+    cv = f.get("certificate")
+    if isinstance(cv, dict) and any(isinstance(r, dict) and r.get("status") == "REFUSED"
+                                    and r.get("clause") == "red_seen" for r in cv.get("rows") or []):
+        f = dict(f, red_seen_replay=JC.replayable_red_seen(root, mod, cv))
+    return f
+
+
+def decide_off_cert_rerun(root, cfg, st, facts, off_mods, now):
+    """For advancing mods parked under a control switch (`pipe off <Mod>`, never owner holds or unreadable stores):
+    decide zero-token certificate restamp and applicable stored-patch `red_seen` replay only. Never launches a
+    token-spending builder, judge, fixer or form repair, and never drives a game. -> (rows, launches)."""
+    rows, launches = [], []
+    for mod in off_mods:
+        f = _ensure_replay_facts(root, mod, facts.get(mod) or {})
+        if not isinstance(f, dict):
+            continue
+        live = [u for u in f.get("live_units") or [] if isinstance(u, str)]
+        if live:
+            continue
+        s = st.setdefault("mods", {}).setdefault(mod, {})
+        row = {"mod": mod, "stage": f.get("stage", UNM), "owed": f.get("owed"), "live": []}
+
+        def put(decision, why, need=None, _row=row):
+            _row.update(decision=decision, why=why)
+            if need:
+                _row["need"] = need
+
+        got = cert_rerun_decide(cfg, s, f, row, put, now, allow_repair=False)
+        if got == "launch":
+            row["off_cert_rerun"] = True
+            rows.append(row)
+            launches.append(mod)
+        elif got == "decided":
+            row["off_cert_rerun"] = True
+            rows.append(row)
+    return rows, launches
+
+
 def held_rows(holds, facts):
     """One row per mod the owner holds (mod_owner_hold.py): decision owner_hold, klass held, status HELD BY OWNER with his
     words, date and lift command. A run live on it is named and left to finish."""
@@ -8204,7 +8353,9 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
                                              "unreadable": True})
     facts = overlay_whole_jobs(cfg, st, facts, fx)
     held_out = [m for m in cfg.get("advancing") or [] if OH.key(m) in holds]
+    off_advancing = [m for m in held_out if holds[OH.key(m)].get("control") and not holds[OH.key(m)].get("unreadable")]
     cfg = dict(cfg, advancing=[m for m in cfg.get("advancing") or [] if OH.key(m) not in holds])
+    facts = {m: (_ensure_replay_facts(root, m, f) if m in cfg["advancing"] else f) for m, f in facts.items()}
     # The pipeline's pause (pipeline_pause.py; RIMMANDRAKE_ADD_PAUSE_ALL_AND_UP_NEXT_HOLD_LEAKED), read at the moment of
     # deciding, no git hop; an --until that has passed resumes by itself (an applying tick moves it to history and says
     # so). A mod paused alone leaves the advancing list before any slot is granted (its live runs still count: facts
@@ -8227,6 +8378,11 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
     if aut:
         rows, launches = AUT.resolve(root, cfg, st, facts, rows, launches, now, fx)
         rows, launches = pilot_holders(root, cfg, st, facts, rows, launches, now, dict(fx, account=lambda: account))
+    # Advancing mods parked under `pipe off <Mod>` still get zero-token certificate restamp / red_seen stored-patch
+    # replay (never owner holds, never token-spending runs, never game drives).
+    off_rows, off_launches = decide_off_cert_rerun(root, cfg, st, facts, off_advancing, now)
+    rows += off_rows
+    launches += off_launches
     launches = one_run_fence(facts, rows, launches)     # before the slots: a mod that waits on its own run takes none
     launches = one_mod_gate(shipped, rows, launches)    # before slots: a non-advancing mod takes no slot from one that is
     launches = prioritise(cfg, st, facts, rows, launches, root)     # one slot order over every layer: the list's
@@ -8308,7 +8464,8 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
         if r.get("decision") in ("would_launch", "launched"):
             r["launch"] = launch_kind(cfg, r, root)
     rows += paused_rows(pz, paused_alone, facts)
-    rows += held_rows(holds, facts)
+    handled = {OH.key(r["mod"]) for r in rows}
+    rows += held_rows({m: h for m, h in holds.items() if m not in handled}, facts)
     if apply and aut:
         AUT.post_cards(rows, st, now, fx)
     rd = AUT.annotate(reading(cfg, rows, now), rows)

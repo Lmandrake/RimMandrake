@@ -3136,6 +3136,149 @@ def uncalibrated_refusal_is_tried_again():
     return 1 if FAILS else 0
 
 
+def off_cert_rerun_main():
+    """RIMMANDRAKE_RESTAMP_PARKED_MOD_CERTIFICATES_AFTER_PIPELINE_EDITS: (a) an advancing mod held OFF whose
+    certificate refuses only ran_on_this_build gets exactly one zero-token cert_rerun launch, and a second tick on the
+    same build key gets none; (b) a red_seen refusal whose stored patch in version/evidence/red_seen.json still applies
+    (git apply --check) gets one red-seen replay, and one that does not apply gets none."""
+    FAILS.clear()
+    import judge_certificate as JC
+    now = CLOCK
+    mod = "Graffiti"
+    d = tempfile.mkdtemp(prefix="off_cert_rerun_")
+    saved = {k: os.environ.get(k) for k in ("RM_CONTROL_DB", "RM_CONTROL_SNAPSHOT", "RM_OWNER_HOLD_FILE",
+                                            "RM_MATURATION_DISPATCH_DIR")}
+    try:
+        db = C.init(os.path.join(d, "control.db"), seed_settings=True)
+        hf = os.path.join(d, "mod_owner_hold.json")
+        with open(hf, "w", encoding="utf-8") as fh:
+            json.dump({"holds": []}, fh)
+        sd = os.path.join(d, "state")
+        os.makedirs(sd, exist_ok=True)
+        os.environ["RM_CONTROL_DB"] = db
+        os.environ.pop("RM_CONTROL_SNAPSHOT", None)
+        os.environ["RM_OWNER_HOLD_FILE"] = hf
+        os.environ["RM_MATURATION_DISPATCH_DIR"] = sd
+        C.switch("mod:" + mod, True, "Game content work is paused", p=db)
+        cfg = dict(load_cfg(), advancing=[mod], enabled=True, max_live=0, launch_tries=3)
+
+        # (a) Advancing mod held OFF whose certificate refuses only ran_on_this_build:
+        #     exactly one zero-token cert_rerun launch, and a second tick on the same build key gets none.
+        stale = [{"bar": "bar_a", "test": "T_STALE_A", "clause": "ran_on_this_build", "status": "REFUSED",
+                  "observed": "the recorded run was on build old",
+                  "would_pass": "runs_today.build == T_STALE_A-b1",
+                  "smallest_fix": "python3 src/RimMandrake/rimflow/maturation.py certificate %s --run" % mod}]
+        calls_a, other_a = [], []
+
+        def fx_of(facts_fn, calls, other):
+            return {
+                "autonomy": False, "convergence": no_convergence, "facts": facts_fn,
+                "account": lambda: (True, "ok"), "releases": lambda: [], "known": lambda: set(),
+                "clone": lambda: (0, 0), "clone_head": lambda: "abcdef1234567890",
+                "pause": lambda t: {}, "pins": lambda: {}, "build_provider": "claude",
+                "steward_provider": "claude", "pipe_off_end": lambda t: ([], None),
+                "cert_rerun": lambda m, k: (calls.append((m, k)) or 0, "STARTED rm-cert-rerun-%d" % len(calls),
+                                            "rm-cert-rerun-%d" % len(calls)),
+                "file": lambda *a, **k: (other.append(("file", a)) or True, "filed"),
+                "launch": lambda *a, **k: (other.append(("launch", a)) or 0, "DETACHED x", "x"),
+                "launch_brief": lambda *a, **k: (other.append(("brief", a)) or 0, "DETACHED y", "y"),
+                "repair_launch": lambda *a, **k: (other.append(("repair", a)) or True, "repaired", None),
+                "page_trigger": lambda: None,
+            }
+
+        def facts_a():
+            return {mod: {"mod": mod, "stage": "passed", "owed": None, "live_units": [], "stage_runs": {},
+                          "run_tokens": {}, "certificate": {"ok": False, "rows": stale},
+                          "cert_rerun_result": None, "cert_rerun_landed": None}}
+
+        fx_a = fx_of(facts_a, calls_a, other_a)
+        rd1 = MD.tick(d, cfg, True, fx=fx_a, now=now, page=False)
+        rd2 = MD.tick(d, cfg, True, fx=fx_a, now=now + 60, page=False)
+        ok(len(calls_a) == 1 and calls_a[0][0] == mod and [x["mod"] for x in rd1["launched"]] == [mod] and not other_a,
+           "off cert rerun (a): advancing mod held OFF with ran_on_this_build gets one zero-token cert_rerun launch "
+           "(calls=%r launched=%r dec=%r other=%r)" % (calls_a, rd1["launched"], rd1["mods"][mod].get("decision"), other_a))
+        ok(len(calls_a) == 1 and rd2["launched"] == [] and not other_a,
+           "off cert rerun (a): second tick on the same build key gets none (calls=%r launched=%r dec=%r)"
+           % (calls_a, rd2["launched"], rd2["mods"][mod].get("decision")))
+
+        # (b) red_seen refusal whose stored patch in version/evidence/red_seen.json still applies (git apply --check)
+        #     gets one red-seen replay, and one whose stored patch does not apply gets none.
+        good_patch = ("--- a/src/RimMandrake/Graffiti/Source/Target.cs\n"
+                      "+++ b/src/RimMandrake/Graffiti/Source/Target.cs\n"
+                      "@@ -1,2 +1,2 @@\n-GOOD_LINE\n+BAD_LINE\n tail\n")
+        bad_patch = ("--- a/src/RimMandrake/Graffiti/Source/Target.cs\n"
+                     "+++ b/src/RimMandrake/Graffiti/Source/Target.cs\n"
+                     "@@ -1,2 +1,2 @@\n-MISSING_LINE\n+BAD_LINE\n tail\n")
+
+        def make_red_seen_tree(sub, patch_text):
+            rdir = os.path.join(d, sub)
+            t_target = os.path.join(rdir, "src/RimMandrake/Graffiti/Source/Target.cs")
+            os.makedirs(os.path.dirname(t_target), exist_ok=True)
+            with open(t_target, "w", encoding="utf-8") as fh:
+                fh.write("GOOD_LINE\ntail\n")
+            t_rel = "src/RimMandrake/Graffiti/selftest_target.py"
+            t_abs = os.path.join(rdir, t_rel)
+            with open(t_abs, "w", encoding="utf-8") as fh:
+                fh.write("import sys\nsys.exit(0 if 'GOOD_LINE' in open('src/RimMandrake/Graffiti/Source/Target.cs').read() else 1)\n")
+            cmd = "%s %s" % (sys.executable, t_rel)
+            entry = {"id": "T_SETTINGS_SCREENS", "kind": "offline", "stage": "4-5", "file": t_rel,
+                     "reads": ["src/RimMandrake/Graffiti/Source/Target.cs", t_rel], "command": cmd,
+                     "runs_today": {"ran": True, "rc": 0, "result": "PASS", "last": "PASS",
+                                    "at": "2026-12-08T00:00:00Z", "command": cmd}}
+            entry["runs_today"]["build"] = JC.test_build(rdir, entry)
+            ev = os.path.join(rdir, "design", "concepts", mod, "version", "evidence")
+            os.makedirs(ev, exist_ok=True)
+            with open(os.path.join(rdir, "design", "concepts", mod, "version", "test_table.json"), "w", encoding="utf-8") as fh:
+                json.dump({"tests": {"T_SETTINGS_SCREENS": entry},
+                           "bars": [{"id": "b1", "proves_at": "4-5", "offline_decides": ["T_SETTINGS_SCREENS"],
+                                     "decides": ["T_SETTINGS_SCREENS"]}]}, fh)
+            with open(os.path.join(ev, "red_seen.json"), "w", encoding="utf-8") as fh:
+                json.dump({"T_SETTINGS_SCREENS": {"rc": 1, "at": "2026-12-06T05:05:00Z", "file": t_rel,
+                                                  "test_blob": "old_blob", "command": cmd, "patch": patch_text,
+                                                  "patch_files": ["src/RimMandrake/Graffiti/Source/Target.cs"],
+                                                  "patch_sha": "1234567890abcdef"}}, fh)
+            with open(os.path.join(ev, "red_seen_grandfather.json"), "w", encoding="utf-8") as fh:
+                json.dump({}, fh)
+            return rdir, JC.certify(rdir, mod)
+
+        r_good, cv_good = make_red_seen_tree("good_rs", good_patch)
+        shutil.rmtree(sd, ignore_errors=True)
+        os.makedirs(sd, exist_ok=True)
+        calls_b1, other_b1 = [], []
+        fx_b1 = fx_of(lambda: {mod: {"mod": mod, "stage": "blind_challenge", "owed": None, "live_units": [],
+                                     "stage_runs": {}, "run_tokens": {}, "certificate": cv_good,
+                                     "cert_rerun_result": None, "cert_rerun_landed": None}}, calls_b1, other_b1)
+        rdb1 = MD.tick(r_good, cfg, True, fx=fx_b1, now=now, page=False)
+        rdb2 = MD.tick(r_good, cfg, True, fx=fx_b1, now=now + 60, page=False)
+        ok(len(calls_b1) == 1 and [x["mod"] for x in rdb1["launched"]] == [mod] and rdb2["launched"] == [] and not other_b1,
+           "off cert rerun (b): red_seen refusal whose stored patch applies gets one replay and second tick gets none "
+           "(calls=%r l1=%r l2=%r dec=%r other=%r)" % (calls_b1, rdb1["launched"], rdb2["launched"],
+                                                       rdb1["mods"][mod].get("decision"), other_b1))
+
+        r_bad, cv_bad = make_red_seen_tree("bad_rs", bad_patch)
+        shutil.rmtree(sd, ignore_errors=True)
+        os.makedirs(sd, exist_ok=True)
+        calls_b2, other_b2 = [], []
+        fx_b2 = fx_of(lambda: {mod: {"mod": mod, "stage": "blind_challenge", "owed": None, "live_units": [],
+                                     "stage_runs": {}, "run_tokens": {}, "certificate": cv_bad,
+                                     "cert_rerun_result": None, "cert_rerun_landed": None}}, calls_b2, other_b2)
+        rdb_bad = MD.tick(r_bad, cfg, True, fx=fx_b2, now=now, page=False)
+        ok(len(calls_b2) == 0 and rdb_bad["launched"] == [] and not other_b2
+           and rdb_bad["mods"][mod]["decision"] == "owner_hold",
+           "off cert rerun (b): red_seen refusal whose stored patch does not apply gets none "
+           "(calls=%r launched=%r dec=%r other=%r)" % (calls_b2, rdb_bad["launched"],
+                                                       rdb_bad["mods"][mod].get("decision"), other_b2))
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+        shutil.rmtree(d, ignore_errors=True)
+    print("off cert rerun: %d failed" % len(FAILS) if FAILS else "ALL PASS")
+    return 1 if FAILS else 0
+
+
 def fixture_holds(holds=()):
     """Give mod_owner_hold.py the holds selected by this case. The suite also brings its own control store because
     the hold reader merges both sources."""
@@ -3162,6 +3305,8 @@ if __name__ == "__main__":
             sys.exit(uncalibrated_refusal_is_tried_again())
         if "--cert-rerun" in sys.argv[1:]:
             sys.exit(cert_rerun_main())
+        if "--off-cert-rerun" in sys.argv[1:]:
+            sys.exit(off_cert_rerun_main())
         if "--cert-rerun-gates" in sys.argv[1:]:
             sys.exit(cert_rerun_gates_main())
         if "--cert-red-gates" in sys.argv[1:]:
@@ -3190,6 +3335,7 @@ if __name__ == "__main__":
         rc = land_race_main() or rc
         rc = item_names_main() or rc
         rc = cert_rerun_main() or rc
+        rc = off_cert_rerun_main() or rc
         rc = cert_rerun_gates_main() or rc
         rc = cert_red_gates_main() or rc
         rc = cert_blind_exit_main() or rc
