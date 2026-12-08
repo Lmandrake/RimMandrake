@@ -188,7 +188,7 @@ class Py:
         if isinstance(n, ast.Name):
             if CLAUDEISH.match(n.id):
                 return True
-            return depth < 3 and any(self.mentions(v) for v in self.assigned(n.id, scope))
+            return depth < 3 and any(self.mentions(v) for v in self.assigned(n.id, scope, self.line(n)))
         return isinstance(n, (ast.Call, ast.BoolOp)) and self.mentions(n)
 
     @staticmethod

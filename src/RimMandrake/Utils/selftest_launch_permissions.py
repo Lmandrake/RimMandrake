@@ -252,7 +252,8 @@ def check_flag_removal(root, p):
     with open(os.path.join(root, p), encoding="utf-8") as f:
         mut = f.read().replace(F, "--verbose").replace("--permission-mode bypass", "--x bypass")
     vs = [r[1] for r in LP.source_sites(p, mut, LP.wanted(p))]
-    check("with its flag taken out, %s is red" % p, S not in vs and L in vs, vs)
+    # A start that is both walled (--tools) and skipping reads WALLED once the flag is out: the reader still saw it go.
+    check("with its flag taken out, %s is red" % p, S not in vs and (L in vs or W in vs), vs)
 
 
 def t_the_ssh_probe_is_plain_text():

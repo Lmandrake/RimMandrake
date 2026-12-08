@@ -140,6 +140,11 @@ def t_a_start_without_the_door_is_red():
     check("a title from a def the argv calls is followed",
           pyt('def tail(n):\n return ["--model", "opus"] + JT.title_args("Coverage judge", n)\n'
               'run(["claude", "-p", q] + tail(u))') == [Y])
+    two = ('def f(p):\n if p == "gemini":\n  exe = which("agy")\n  cmd = [exe, "--print", q, "%s"]\n'
+           ' elif p == "claude":\n  exe = which("claude")\n  cmd = [exe, "-p", q, "%s"] + JT.title_args("Calibration", p)\n'
+           ' run(cmd)') % (F, F)
+    check("a name bound to another program before a later claude binding is not a Claude start", pyt(two) == [Y],
+          pyt(two))
     check("a /usage reading is a job and is counted; auth and the version are not",
           pyt('run(["claude", "-p", "/usage"])\nrun(["claude", "auth", "status"])\nrun(["claude", "--version"])') == [N])
     check("a seat window (--remote-control) reads WINDOW",
