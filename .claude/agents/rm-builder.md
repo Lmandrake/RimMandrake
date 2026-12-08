@@ -77,7 +77,7 @@ Most project skills are not registered. So none of the skills below loads by its
 - Do no worldgen of any kind.
 - A biome of ours on 0 tiles is expected, not a defect.
 - Treat every DLC as installed and active.
-- Never live-test a flyer's flight.
+- Do not attempt automated pawn flight testing: currently, bridge cannot capture that high framerate of an action. Use a human.
 - The tick launches every FlowWorks and Gimme Some Slack (GSS) build in the Maturation Pipeline; the Conductor does not launch them by hand.
 - Items under ledger key `BENCH` are the Conductor's.
 - Nothing reaches the user unread.

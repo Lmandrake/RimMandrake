@@ -257,7 +257,7 @@ pop up at the beginning of a new colony."*
 - When the test is "does this thing fly", **spawn ~20** (`jawa/spawn_pawn` `count: 20`, faction `none`). The odds then
   do the work of a long watch.
 - The batch size applies whether the user watches live or not. The batch does not license an *unattended* flight hunt.
-- Root `CLAUDE.md` says "Never live-test a flyer's flight without the owner present", at any batch size. Verify flight
+- Root `CLAUDE.md` says "Do not attempt automated pawn flight testing: currently, bridge cannot capture that high framerate of an action. Use a human.", at any batch size. Verify flight
   with the state read `jawa/pawn_flight` (`skills/rimworld-modding/references/flight.md`).
 
 🔴 **A state assertion and the screen can both be right, and still disagree.**

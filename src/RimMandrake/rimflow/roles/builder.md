@@ -310,8 +310,8 @@ bridge tells you why. The screen tells you what a player sees. Use both, and tak
    score the bridge state read that explains or confirms it (one at least: `jawa/pawn_census`, `jawa/damage_log`,
    `jawa/weather_get`, `jawa/incident_queue_peek`, `jawa/vitals`). File an unexplained ODD or ALARMING observation under
    rule 4 of "Beyond the checklist".
-4. Flyers are state-read only. The user: "Don't try to capture images of flight. It doesn't work." Never capture, stage or
-   test a creature flyer's flight. A gravship on the world map is not a flyer.
+4. Flyers are state-read only. Do not attempt automated pawn flight testing: currently, bridge cannot capture that high framerate of an action. Use a human.
+   Never capture, stage or test a creature flyer's flight. A gravship on the world map is not a flyer.
 
 **The SURPRISE BOOK** (the user, 2026-11-04: "This can be the agent learning."). The book is
 `infrastructure/state/testpilot/surprise_book.jsonl`; only `python3 src/RimMandrake/rimflow/surprise_book.py` writes it.

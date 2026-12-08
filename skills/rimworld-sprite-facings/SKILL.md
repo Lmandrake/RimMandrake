@@ -492,8 +492,7 @@ size. Count what the judge catches, never what the judge passes.
 
 A screenshot of the animal as it stands still proves nothing about whether it flies.
 
-**Do not live-test flight or capture it without the user present** (the user: "For the third time, do not do live testing of
-flyers without a human present. It doesn't work." and "Don't try to capture images of flight. It doesn't work.").
+**Do not attempt automated pawn flight testing: currently, bridge cannot capture that high framerate of an action. Use a human.**
 
 - Verify by a deterministic state read of `Pawn_FlightTracker`. Leave the look to a joint session.
 - In that joint session, spawn a batch, not one. Read "single spawned pawn is not a sample" in `rimworld-debug-testing`.

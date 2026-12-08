@@ -322,8 +322,9 @@ def brief(verdict, host, detached=False, agent=False):
               "--outcome explained --evidence \"<source>: <fact>\"`. STANDS: file it, then `record --outcome filed --item "
               "<ID>`. Reuse a kind slug the book already has. Never retire by hand: the book retires and revives." % (
                   EXPLAIN, SCORES[1], SCORES[2], BOOK_CLI, i),
-              "Flyers are state-read only. Owner: \"Don't try to capture images of flight. It doesn't work.\" Never "
-              "capture, stage or test a flyer's flight to look at it.",
+              "Flyers are state-read only. Do not attempt automated pawn flight testing: currently, bridge cannot "
+              "capture that high framerate of an action. Use a human. Never capture, stage or test a flyer's flight to "
+              "look at it.",
               "Your job is to EXPLAIN the failure, not just to run the test: what the proof expected, what the game did, "
               "the mechanism linking them, the evidence for each step, and the theories you ruled out and why.",
               "Each cause you explain gets ONE open follow-up item: this item when the fault is its own, else reuse the "

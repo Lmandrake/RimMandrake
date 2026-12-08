@@ -125,7 +125,7 @@ Two writers on one mod are expected. You do not wait for a live run on {MOD}, an
   test declares its kind; §The test is built with the item; the live tests come last; §Each mod has its own Design Version.
 - `CLAUDE.md` §Touching code has a cost: a fault that you meet on the way, you fix in this run, test first, when its
   fix is known. Do the polish of the files that you change, in a commit of its own with a subject that starts `polish:`.
-- Never put the game in fullscreen or in focus. Never live-test a flyer's flight.
+- Never put the game in fullscreen or in focus. Do not attempt automated pawn flight testing: currently, bridge cannot capture that high framerate of an action. Use a human.
 - Wait for the fresh reader of your fix beside this run. Run
   `python3 src/RimMandrake/rimflow/fresh_reader.py read --fix <sha> <path>...`.
 - Ledger provenance: `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM` for your own acts, with the sentence of

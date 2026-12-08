@@ -472,7 +472,8 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 ### If it flies in the fiction, it flies in the game
 
 - Before you design or build a creature, read `design/RimMandrake/standing_rulings.md` §If it flies in the fiction, it flies in the game.
-- Never live-test a flyer's flight without the user present. Never try to capture images of flight. Both attempts fail. Verify flight with a deterministic state read of `Pawn_FlightTracker`.
+- Do not attempt automated pawn flight testing: currently, bridge cannot capture that high framerate of an action. Use a human.
+- Verify flight with a deterministic state read of `Pawn_FlightTracker`.
 
 ### Draw order
 

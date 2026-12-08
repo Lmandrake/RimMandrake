@@ -5335,7 +5335,8 @@ BRIDGE_RULES = (
     "- Release it the moment you stop, whatever the outcome: `python3 src/RimMandrake/rimflow/cli.py bridge release "
     "--seat %s`.",
     "- Never a flyer's flight: a flyer is read by its `Pawn_FlightTracker` state, paused; never watched, never captured "
-    "in flight (owner: \"For the third time, do not do live testing of flyers without a human present.\").",
+    "in flight. Do not attempt automated pawn flight testing: currently, bridge cannot capture that high framerate of "
+    "an action. Use a human.",
     "- Never leave a broken game running: a game that errors at load, hangs or holds a broken map when you stop is "
     "closed (`./game --why \"<why>\" down`). Never fullscreen or focus the game window.",
     "- Every mod list holds all five DLC (owner: \"ALL TEST MOD LISTS should include ALL THE EXPANSIONS\"). Use the "

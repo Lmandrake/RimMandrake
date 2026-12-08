@@ -446,10 +446,10 @@ More traps for this section: [references/traps.md](references/traps.md) § Befor
 
 ## Flyers
 
-🔴 **Never live-test a flyer's flight without the user present.**
+🔴 **Do not attempt automated pawn flight testing: currently, bridge cannot capture that high framerate of an action. Use a human.**
 
-- The user has said it three times. The rule is in the repo `CLAUDE.md` §If it flies in the fiction, it flies in the game. The user's
-  words are in `design/RimMandrake/standing_rulings.md`, same heading.
+- The rule is in the repo `CLAUDE.md` §If it flies in the fiction, it flies in the game, and in
+  `design/RimMandrake/standing_rulings.md`, same heading.
 - A proof row about flight reads `Pawn_FlightTracker` state through a debug `[Tool]`.
 - A visual flight bar waits for a joint session (item FLYERFRAMES_PROVE_JOINT_SESSION, needs=owner).
 - Never file a live-flight bar that only an unattended screenshot hunt could close.

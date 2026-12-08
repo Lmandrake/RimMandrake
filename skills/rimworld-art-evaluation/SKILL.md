@@ -135,7 +135,7 @@ More traps for this section: [references/traps.md](references/traps.md) § Run i
    template. For a plant or a machine, the template version is in `prompt_versions` of each decision, not in `versions_key`.
 4. **Machines without an in-game assembled capture are held, not judged.** Captures come from a keeper save via
    `rimworld-live-review`, batched.
-5. **Never live-test a flyer to get frames** (the user). Judge flight from the flip-book stills.
+5. **Do not attempt automated pawn flight testing: currently, bridge cannot capture that high framerate of an action. Use a human.** Judge flight from the flip-book stills.
    - A pass from stills is not evidence about motion. Judges passed three faults: a wing baked into the plate, squash noise,
      and flesh that rips away with the wing. The user saw all three at speed. The plate is the body layer without the wings.
    - Give a flyer judge the `flyer_eye_checks.py parts` sheet and every frame at full size.

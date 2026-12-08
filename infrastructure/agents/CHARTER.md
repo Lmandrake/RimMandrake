@@ -175,7 +175,7 @@
 - A bridgeᴸ holder is the one seat or run that drives one game. Holders of different games may drive them at the same time.
 - Use `rimflow bridge who|take|release` to see, take or release the bridge. Add `--host <lock>` for a game other than ArchBig. CLAUDE.md "The bridge is passed through one file" is canonical for each lock.
 - The user using the machine does not stop you from taking a free bridge.
-- Never run a flyer's live flight test (`design/RimMandrake/delegation_policy.md` §2.1).
+- Do not attempt automated pawn flight testing: currently, bridge cannot capture that high framerate of an action. Use a human. (`design/RimMandrake/delegation_policy.md` §2.1).
 - Config files never wait for RimSort or the game. This includes `ModsConfig.xml`. Only assemblies need the game down, because of the OS lock.
 
 ## Windows

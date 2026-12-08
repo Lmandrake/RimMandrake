@@ -12,12 +12,9 @@ flight, not a walking animal with wings drawn on. Applies to new defs and to any
 def already open for another reason — the rule is "when we can", so the trigger is
 touching it, not a sweep.
 
-## 🔴🔴 NEVER live-test a flyer's flight without the user present — said THREE times, 2026-09-25
+## 🔴🔴 Do not attempt automated pawn flight testing
 
-Verbatim, third repetition, same day: *"For the third time, do not do live testing
-of flyers without a human present. It doesn't work."* Also said the same day: *"Don't
-try to capture images of flight. It doesn't work."* **You don't need to keep
-rediscovering this — stop reaching for a live-bridge flight test at all.**
+**Do not attempt automated pawn flight testing: currently, bridge cannot capture that high framerate of an action. Use a human.** Stop reaching for a live-bridge flight test at all.
 
 - ⛔ **No unattended bridge session — of any length, any sampling strategy — spent
   hunting a live mid-air frame or takeoff.** This includes screenshot hunts

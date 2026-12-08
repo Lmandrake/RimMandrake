@@ -3038,8 +3038,7 @@ Ledger: ZOOM_MOD_ENFORCE_NOT_JUST_ONE_DOOR
 - Flight is the stat `MaxFlightTime` (Core, not a donor). The animation is a whole-body directional flip-book
   (`flyingAnimationFramePathPrefix`). Never build a wing render tree with a Spastic node.
 - Mechanics: `skills/rimworld-modding/references/flight.md`.
-- **Never live-test a flyer's flight without the user present.** *"For the third time, do not do live testing of flyers
-  without a human present. It doesn't work."* and *"Don't try to capture images of flight. It doesn't work."*
+- **Do not attempt automated pawn flight testing: currently, bridge cannot capture that high framerate of an action. Use a human.**
 - Verify flight by a deterministic read of the state of `Pawn_FlightTracker`. A visual check is a joint session, or it
   waits.
 ## Owner authority on the ledger — one field per kind of authority (owner, by question card 2026-10-11)

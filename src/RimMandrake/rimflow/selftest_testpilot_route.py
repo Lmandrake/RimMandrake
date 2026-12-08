@@ -212,7 +212,7 @@ def t_brief_makes_measuring_surprise_the_core_job():
                      "belong in this biome", "no cause", "merchants", "fire outside a fire test", "modal",
                      "weather and temperature", "red error counter", "EXPECTED / ODD / ALARMING",
                      "bridge state read that explains or confirms it (one at least", "biome, the test's purpose and the map's history",
-                     "Don't try to capture images of flight. It doesn't work.", "state-read only",
+                     "Do not attempt automated pawn flight testing", "state-read only",
                      "surprises: <n scored, ids filed>"):
             assert want in b, "%s brief lacks %r" % (host, want)
 
@@ -227,7 +227,7 @@ def t_agent_file_carries_measuring_surprise():
                  "after every experiment;", "at least every ~10 minutes.", "`jawa/vitals action=arm`",
                  "capture, BEFORE any `jawa/clear_ui`", "1500 px or less", "Never take focus or fullscreen",
                  "rule 4 of \"Beyond the checklist\"", "Never capture, stage or test a creature flyer's flight",
-                 "Don't try to capture images of flight. It doesn't work.", "surprises: <n scored, ids filed>"):
+                 "Do not attempt automated pawn flight testing", "surprises: <n scored, ids filed>"):
         assert want in a, "roles/builder.md lacks %r" % want
 
 
