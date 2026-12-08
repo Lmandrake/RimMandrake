@@ -2699,10 +2699,7 @@ def _replay_alias_restoration(conn, act, before, after):
         declaration = DECLARATIONS.get(name)
         if source is None or declaration is None or _json(value) != _json(json.loads(source["value"]) * factor):
             return False
-        try:
-            declaration.value_type.checked(value)
-        except (ValueError, TypeError, OverflowError):
-            return False
+        declaration.value_type.checked(value)
     conn.executemany("INSERT INTO settings(name,value,rev,act) VALUES(?,?,?,?) "
                      "ON CONFLICT(name) DO UPDATE SET value=excluded.value,rev=excluded.rev,act=excluded.act",
                      [(name, _json(value), act["rev"], act["id"]) for name, value in after.items()])
