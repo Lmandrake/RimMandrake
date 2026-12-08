@@ -1009,8 +1009,9 @@ def t_one_gemini_ticket_runs_on_one_machine():
         "A": {"state": "sent", "kind": "gemini"}, "B": {"state": "sent", "kind": "gemini-review"},
         "C": {"state": "sent", "kind": "gemini", "host": GL.WORK_DESKTOP}, "D": {"state": "whole_returned",
                                                                                  "kind": "gemini"},
-        "E": {"state": "sent", "kind": "build"}}}, now=NOW)
-    assert doc == {"schema": 1, "at": NOW, "holds": ["A", "B"]}, doc
+        "E": {"state": "sent", "kind": "build"}}}, now=NOW, binds=lambda: False)
+    assert {k: doc[k] for k in ("schema", "at", "holds", "router_binds")} == {
+        "schema": 1, "at": NOW, "holds": ["A", "B"], "router_binds": False}, doc
     # the worker's open takes: a take with no end of its claim; a whole job names its item; a take older than the
     # worker's session hang guard is a dead worker's, not a live session (five such takes on 2026-12-07)
     def take(t, cid, when, end=False):

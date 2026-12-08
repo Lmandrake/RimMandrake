@@ -672,8 +672,148 @@ def machine_reading(cfg, facts):
     return out
 
 
-# ready: it waits for room, for its home's live bundle, or for the hold; its wait counts from its first such tick
-READY_ROWS = ("launch", "slots_full", "bundled", "bundle_hold", "bundle_live", "machine_load", "pool_full")
+# ready: it waits for room, for its home's live bundle, the hold, or a route of the router's plan; its wait counts
+# from its first such tick. router_waits is ready: the next plan reads the lane's reading and offers it again.
+READY_ROWS = ("launch", "slots_full", "bundled", "bundle_hold", "bundle_live", "machine_load", "pool_full",
+              "router_waits")
+
+
+# ---- the router binds the lane (step 1 of the one decider) -----------------------------------------------------------
+# design/specs/2026-12-07-one-decider/step1_lanes_launch_the_plan.md; promises: design/specs/2026-12-07-one-decider/
+# boundary.md, tests selftest_router_binds.py. With the setting on, a ready ticket starts only on the route that
+# `work_router.py plan` gave it; with it off, or a plan that cannot be read, the lane keeps its own rule.
+ROUTER_BINDS = "router.binds"
+ROUTER_PROVIDERS = ("Claude", "Gemini", "Codex")
+# budget: danger=a hung plan read holds the lane's tick lock and every ticket start; ends no work: the lane uses its
+# own rule for that pass. Measured 2026-12-07 5:00 PM PST: `work_router.py plan` took 8.1 s and 8.9 s; 120 s is over
+# 10 times the longest.
+ROUTER_PLAN_HANG_S = 120
+
+
+def router_binds_on(fx=None):
+    """-> (on, why): the control store's switch router.binds (`./pipe settings`; ships off). A switch that cannot be
+    read is off, with its cause: every lane keeps its own rule."""
+    fx = fx or {}
+    try:
+        if "router_binds" in fx:
+            value = fx["router_binds"]()
+        else:
+            import control_settings as S
+            value = S.setting(ROUTER_BINDS)
+    except Exception as e:  # noqa: BLE001 - an unread switch keeps the lanes' own rules, by name
+        return False, "COULD NOT LOOK at the switch %s (%s: %s): the lanes' own rules" % (
+            ROUTER_BINDS, type(e).__name__, _one(e, 200))
+    if value is True:
+        return True, "on"
+    return False, "the switch %s is off: the lanes' own rules" % ROUTER_BINDS
+
+
+def _router_plan_run():
+    """The live plan: `work_router.py plan` in its own process, so that a crash or a hang of the router is one fault of
+    this pass, never of the lane."""
+    r = subprocess.run([sys.executable, os.path.join(HERE, "work_router.py"), "plan"], capture_output=True, text=True,
+                       stdin=subprocess.DEVNULL, timeout=ROUTER_PLAN_HANG_S, cwd=REPO)
+    if r.returncode:
+        raise RuntimeError("work_router.py plan exited %d: %s" % (r.returncode, _one(r.stderr or r.stdout, 300)))
+    return json.loads(r.stdout)
+
+
+def router_routes(fx=None):
+    """-> ({item: plan row}, None) from the router's plan, or (None, "COULD NOT LOOK: <cause>") when the plan cannot be
+    read: an error, a timeout or a malformed plan. Each row names its item, its provider (one of ROUTER_PROVIDERS, or
+    None for a wait) and the router's reason."""
+    fx = fx or {}
+    try:
+        data = fx["router_plan"]() if "router_plan" in fx else _router_plan_run()
+        rows = data.get("rows") if isinstance(data, dict) else None
+        if not isinstance(rows, list):
+            raise ValueError("the plan has no list of rows")
+        routes = {}
+        for r in rows:
+            if (not isinstance(r, dict) or not isinstance(r.get("item"), str) or not r["item"]
+                    or r.get("provider") not in ROUTER_PROVIDERS + (None,) or not isinstance(r.get("why"), str)):
+                raise ValueError("a malformed plan row: %s" % _one(json.dumps(r, default=str), 200))
+            routes[r["item"]] = r
+        return routes, None
+    except Exception as e:  # noqa: BLE001 - one router fault never stops every ticket start: the lane's own rule
+        return None, "COULD NOT LOOK at the router's plan (%s: %s): the lanes' own rules for this pass" % (
+            type(e).__name__, _one(e, 300))
+
+
+def router_fault_note(text):
+    """One note of a router fault, in the lane's journal (the reading names it on every tick)."""
+    print("list_dispatch: %s" % text, file=sys.stderr)
+
+
+def router_reading(st, fx, now, apply, only):
+    """-> (routes or None, reading): this tick's plan when the setting is on and the plan reads; None keeps the lanes'
+    own rules (the setting off, unread, a run-now, or a plan fault). A fault that changes is noted once (applied
+    ticks only); its reading is on every tick."""
+    on, why = router_binds_on(fx)
+    reading = {"at": now, "binds": on, "why": why}
+    if not on or only:
+        if only and on:
+            reading["why"] = "a run-now is the Conductor's act: the lane's own rule"
+        return None, reading
+    routes, fault = router_routes(fx)
+    if fault:
+        reading["fault"] = fault
+        if apply and (st.get("router") or {}).get("fault") != fault:
+            router_fault_note(fault)
+        return None, reading
+    reading["rows"] = len(routes)
+    return routes, reading
+
+
+def router_check(routes, iid):
+    """-> (decision, why) of a ready ticket under the router's plan: None for a Claude route (the lane's present
+    launch goes on), "router_send" for a Gemini or Codex route, "router_waits" for a wait or no row yet."""
+    r = routes.get(iid)
+    if r is None:
+        return "router_waits", ("the router's plan has no row for it yet (the plan reads the lane's last tick); "
+                                "it waits for the next plan")
+    if r["provider"] == "Claude":
+        return None, "the router's plan: Claude: %s" % r["why"]
+    if r["provider"] is None:
+        return "router_waits", "the router's plan: no route now: %s" % r["why"]
+    return "router_send", "the router's plan: %s on %s: %s" % (r["provider"], r.get("machine") or "Archmagi", r["why"])
+
+
+def router_sends(cfg, st, rows, routes, now, fx, apply):
+    """Start each router_send row by the whole-job send (codex_lane.queue_routed, then its pickup in this tick, as
+    `work_router.py send` does). A dry tick says what it would send and writes nothing."""
+    import codex_lane as CL
+    import gemini_lane as GL
+    from whole_jobs import owned_paths
+
+    cst = st.setdefault("codex_lane", {})
+    path = os.path.join(sdir(), "state.json")
+    for row in rows:
+        if row.get("decision") != "router_send":
+            continue
+        iid = row["item"]
+        route = routes[iid]
+        provider = route["provider"].lower()
+        if not apply:
+            row["decision"] = "would_route"
+            continue
+        try:
+            paths = (fx.get("owned_paths") or owned_paths)(iid, "")
+        except (OSError, ValueError) as e:
+            row.update(decision="router_waits", why="%s; COULD NOT LOOK at its owned files: %s" % (
+                row["why"], _one(e, 200)))
+            continue
+        model = GL.DEFAULT_MODEL if provider == "gemini" else None     # step 1 changes no model choice
+        CL.queue_routed(cst, iid, provider, model, route.get("machine"), now, paths=paths)
+        hand = fx["facts"](st) if "facts" in fx else CL.hand_facts(iid, now)
+        try:
+            CL.dispatch_queued(cfg, cst, iid, hand, now, dict(fx, persist_lane=lambda: _write(path, st)))
+        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as e:
+            cst["items"][iid]["why"] = "COULD NOT LOOK: routed job pickup: %s" % _one(e, 200)
+        rec = cst["items"][iid]
+        row.update(decision="router_sent" if rec.get("state") == "sent" else "router_queued",
+                   why="%s; %s" % (row["why"], _one(rec.get("why"), 300)))
+    return rows
 
 
 def closing_run_hold(it, run, done, runs_blind, claimed=None, recent=None):
@@ -1403,6 +1543,14 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         if pk is not None and pk.kind == "blocked" and (it.get("block_stale") or offer):
             pk = SC.check_facts(dict(it, blocked=False), now)
         if pk is not None and pk.kind == "ordered":     # an order to another provider: no Claude run, ever
+            routes = facts.get("router_routes")
+            if routes is not None and iid in routes:      # router.binds: the plan's route for its order, or its wait
+                rdec, rwhy = router_check(routes, iid)
+                if rdec:
+                    if rdec == "router_send":
+                        row["router_route"] = routes[iid]
+                    put(rdec, rwhy)
+                    continue
             put("ordered", pk.why)
             continue
         if pk is not None and pk.kind == "waits_on":
@@ -1542,6 +1690,18 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             only = "its %s takes %s, a game of Archmagi" % ("judge" if judge else "live check", game)
         if ctake:   # its clear writes this lane's state.json, which lives on Archmagi
             only = "a chain take run clears the lane's state on Archmagi"
+        routes = facts.get("router_routes")
+        if routes is not None and not (judge or game or repair or close_fix or take or ctake or solo or offer):
+            # router.binds (step 1 of the one decider): a ready ticket's start asks the plan first, member by member,
+            # so a Gemini or Codex member never enters a Claude bundle. Judges, live checks, repairs, close fixes,
+            # take and chain take runs, bundle recoveries and lane-cause runs keep the lane's rule (step 3)
+            rdec, rwhy = router_check(routes, iid)
+            if rdec:
+                if rdec == "router_send":
+                    row["router_route"] = routes[iid]
+                put(rdec, rwhy)
+                continue
+            row["router"] = rwhy
         if facts.get("claude_lean"):
             keep = ("its %s takes %s, a live game" % ("judge" if judge else "live check", game) if game
                     else CL.claude_keeps(iid, it))
@@ -4348,6 +4508,8 @@ def tick(cfg, apply, fx=None, now=None, only=None):
         fcntl.flock(lock, fcntl.LOCK_EX)
     try:
         st = _read(os.path.join(d, "state.json"), {})     # a dry tick reads it and writes nothing
+        # router.binds: this tick's plan, or None (the lanes' own rules); read before any lane decides
+        routes, router = router_reading(st, fx, now, apply, only)
         facts = fx["facts"](st) if "facts" in fx else gather(st, now, load_lag_s=cfg.get("load_lag_s"), keep=apply)
         if "bundle_handoffs" not in facts:
             facts = dict(facts, bundle_handoffs=safe_bundle_inbox(now))
@@ -4389,8 +4551,12 @@ def tick(cfg, apply, fx=None, now=None, only=None):
             # the switch codex_lane.MOD_BUILDS_ONLY: a Claude run on a list ticket only for claude_keeps(); read once
             # per tick. A run-now (--only) is the Conductor's act and is not held by it
             lean_on, lean_why = CL.mod_builds_only_on(fx)
+            if lean_on and routes is not None:     # the plan names the provider: the lean switch is a lane's own pick
+                lean_why = "on, and the router's plan binds the lane: the plan chooses the provider"
             st["claude_for_mod_builds"] = {"at": now, "on": lean_on, "why": lean_why}
-            facts = dict(facts, claude_lean=lean_on)
+            facts = dict(facts, claude_lean=lean_on and routes is None)
+        if routes is not None:
+            facts = dict(facts, router_routes=routes)
         items = facts.get("items") or {}
         codex_items = (st.get("codex_lane") or {}).get("items") or {}
         reserved = {i for i in pending.keys() | attempts.keys() if i in items
@@ -4408,6 +4574,8 @@ def tick(cfg, apply, fx=None, now=None, only=None):
             lane_facts = CL.take_out(lane_facts, [iid for iid, why in claims.items() if why])
             cx_rows = [{"item": iid, "decision": "codex_claim", "why": why} for iid, why in claims.items() if why]
         rows, launches = decide(cfg, st, lane_facts, now, account)
+        if routes is not None:
+            rows = router_sends(cfg, st, rows, routes, now, fx, apply)
         rows = cx_rows + rows
         try:
             old = old_step(cfg, st, facts.get("old"), now, fx, write=apply and not only)
@@ -4470,7 +4638,9 @@ def tick(cfg, apply, fx=None, now=None, only=None):
                     fx.get("need", conductor_need)(tell, now)
                 except Exception as e:  # noqa: BLE001 - a log that cannot be written is said on the reading, never lost
                     ir["told"], ir["tell_failed"] = None, "%s: %s" % (type(e).__name__, _one(e, 200))
-        rd = {"schema": 1, "blind_hold": bh, "idle_room": ir, "at": now, "at_pac": pac(now), "apply": apply, "account": list(account), "counts": counts,
+        if apply and not only:
+            st["router"] = router
+        rd = {"schema": 1, "router": router, "blind_hold": bh, "idle_room": ir, "at": now, "at_pac": pac(now), "apply": apply, "account": list(account), "counts": counts,
               "old": old, "pause": _held_by(facts.get("pause"), rows, PAUSE_PREFIX),
               "game_pause": _held_by(facts.get("game_pause"), rows, GAME_PAUSE_PREFIX),
               "checks": facts.get("checks"),       # the outcome checks' batch (check_once.run_many)

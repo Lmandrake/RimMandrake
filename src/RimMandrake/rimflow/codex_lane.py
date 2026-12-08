@@ -623,6 +623,8 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None, lea
             continue
         if iid in (facts.get("bundle_recovery_items") or ()):
             continue
+        if facts.get("router_routes") is not None:
+            continue        # router.binds: the plan gives each ready ticket its route (list_dispatch.router_check)
         # The provider order otherwise masks the ticket's own park in the Claude starter's reading.
         if ordered_here(it) and it.get("verdict") != "holds" and (why := parked(it, now)):
             out["take"].append(iid)
@@ -1505,14 +1507,20 @@ def desktop_takes(path=None, now=None):
     return out
 
 
-def gemini_holds_doc(lane=None, now=None):
-    """-> {"schema": 1, "at", "holds": [ticket ids]}: the lane's Gemini jobs that run on Archmagi now (state sent, a
-    Gemini kind, no host). The Work Desktop worker reads it through `work_desktop_door.sh gemini-holds` and takes none
-    of them. Raises when the lane state cannot be read (the door then says COULD NOT LOOK)."""
+def gemini_holds_doc(lane=None, now=None, binds=None):
+    """-> {"schema": 1, "at", "holds": [ticket ids], "router_binds", "router_why"}: the lane's Gemini jobs that run on
+    Archmagi now (state sent, a Gemini kind, no host), and whether the router's plan binds the lanes (router.binds;
+    binds: a reader of the switch, default the control store). The Work Desktop worker reads it through
+    `work_desktop_door.sh gemini-holds`, takes none of the holds, and while the router binds takes no unmarked ticket
+    by its own pick. Raises when the lane state cannot be read (the door then says COULD NOT LOOK)."""
+    import list_dispatch as LD
+
     lane = saved_status() if lane is None else lane
     holds = sorted(iid for iid, r in (lane.get("items") or {}).items()
                    if r.get("state") == "sent" and str(r.get("kind") or "").startswith("gemini") and not r.get("host"))
-    return {"schema": 1, "at": time.time() if now is None else now, "holds": holds}
+    on, why = LD.router_binds_on({"router_binds": binds} if binds is not None else None)
+    return {"schema": 1, "at": time.time() if now is None else now, "holds": holds, "router_binds": on,
+            "router_why": why}
 
 
 def desktop_room_refusal(cfg, fx, now):
@@ -1696,8 +1704,8 @@ def offer_gemini(cfg, cst, out, facts, now, available, gemini=None):
     import list_dispatch as LD
 
     lane = lane_cfg(cfg)
-    if not lane.get("gemini") or facts.get("paused") or not available():
-        return
+    if not lane.get("gemini") or facts.get("paused") or facts.get("router_routes") is not None or not available():
+        return      # router.binds: a fresh read goes where the plan gives it
     over, _, unread = LD.machine_load(cfg, facts.get("load"), facts.get("cores"))
     if over or unread or facts.get("runs") is None:
         return
@@ -1851,13 +1859,8 @@ def send(iid, brief="", sandbox=None, *, provider="codex", model=None, cfg=None,
                 paths = owned_paths(iid, brief)
             except ValueError as exc:
                 return refuse(str(exc))
-            pool = GL.pool_of(model) if provider == "gemini" else "codex"
-            request = dict(brief=brief, sandbox=sandbox, provider=provider, model=model, account=pool,
-                           preferred=host, paths=paths)
-            if build_mod:       # a Stage 3 build of this mod: never placed on the Work Desktop (whole_jobs.place)
-                request["build_mod"] = build_mod
-            recs[iid] = dict(state="queued", why="waiting for pickup", at=now, queued_at=now, direct=True,
-                             whole=True, request=request)
+            queue_routed(cst, iid, provider, model, host, now, brief=brief, sandbox=sandbox, paths=paths,
+                         build_mod=build_mod)
             persist = lambda: LD._write(path, st)
             persist()
             try:
@@ -1889,6 +1892,23 @@ def send(iid, brief="", sandbox=None, *, provider="codex", model=None, cfg=None,
         execute(cfg, cst, out, facts, now, dict(fx, persist_lane=lambda: LD._write(path, st)))
         LD._write(path, st)
         return out["rows"][0]
+
+
+def queue_routed(cst, iid, provider, model, host, now, *, brief="", sandbox=None, paths=None, build_mod=None):
+    """Write one routed whole-job request in the lane state (`queued`, waiting for pickup): the record that `send`
+    (`work_router.py send`) writes, and that the ticket lane writes for a ticket the router's plan gave to Gemini or
+    Codex (list_dispatch.router_sends). dispatch_queued picks it up; every applied tick tries it again. -> the record."""
+    import gemini_lane as GL
+
+    pool = GL.pool_of(model) if provider == "gemini" else "codex"
+    request = dict(brief=brief, sandbox=sandbox, provider=provider, model=model, account=pool,
+                   preferred=host, paths=list(paths or ()))
+    if build_mod:       # a Stage 3 build of this mod: never placed on the Work Desktop (whole_jobs.place)
+        request["build_mod"] = build_mod
+    recs = cst.setdefault("items", {})
+    recs[iid] = dict(state="queued", why="waiting for pickup", at=now, queued_at=now, direct=True,
+                     whole=True, request=request)
+    return recs[iid]
 
 
 def withdraw(iid, why="", *, dry_run=False, fx=None, now=None):

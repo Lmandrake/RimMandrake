@@ -40,6 +40,7 @@ STEPS = {
     "mod-build-provider": 2,
     "mod-steward-provider": 2,
     "local-generation-park": 2,
+    "router-binds": 2,
 }
 SCOPE = "settings"
 # budget: danger=a locked store holds a launch decision or a settings read; its reach leaves no record; no record of its run
@@ -522,6 +523,14 @@ DECLARATIONS = registry((
                 "The owner's answer of 2026-12-05 about 10:30 PM PST: Claude for mod builds; list tickets go to Gemini "
                 "first, also with no test, or wait (codex_lane.claude_keeps names the cases Claude keeps).",
                 "claude-for-mod-builds", _LANE, ("claude_for_mod_builds_only",)),
+    # Its own step, for the same reason as gemini-first. Ships off; the Conductor switches it on.
+    Declaration("router.binds", ValueType("bool"), 2,
+                "Five programs and the Conductor each place work by their own rule, so a ticket starts on a route that "
+                "the router's plan did not choose, or two lanes take one ticket.",
+                "Measured 2026-12-07: work_router.py plan placed 7 ready tickets and no program launched from it; "
+                "on 2026-12-01 four Codex-ordered tickets started on Claude (tripped_us.md, order-*). Step 1 of the "
+                "one decider (design/specs/2026-12-07-one-decider/step1_lanes_launch_the_plan.md).",
+                "router-binds", _LANE, ("router_binds",)),
     Declaration("mod_pipeline.cap_tokens", ValueType("int", bounds=(1_000_000, 250_000_000)), 2,
                 "Runaway unattended builder burn spends an entire account in one run.",
                 "Owner 2026-11-12: do not let any burn reach 90M; 37.5M weighted_v2 tokens bounds Opus builds.",
@@ -1650,6 +1659,9 @@ _OPTIONAL_SOURCE_DEFAULTS = {
     # The same for Claude for mod builds (item RIMMANDRAKE_ROUTE_LIST_TICKETS_TO_GEMINI_CLAUDE_KEEPS_MOD_BUILDS): on
     # from its landing; `./pipe set ticket_lane.claude_for_mod_builds_only false --why "..."` turns it off.
     (_LANE, ("claude_for_mod_builds_only",)): True,
+    # The router binds the ticket lanes (step 1 of the one decider): ships off; `./pipe set router.binds true --why "..."`
+    # turns it on, and `./pipe set router.binds false --why "..."` gives every lane its own rule back.
+    (_LANE, ("router_binds",)): False,
     # Stage 3 build provider (RIMMANDRAKE_BUILD_TICK_SENDS_MOD_BUILDS_TO_GEMINI_BY_ONE_SETTING): ships unset (null =
     # today's Claude launch); the Conductor sets it with `./pipe set mod_pipeline.build_provider gemini --why "..."`.
     (_MOD_PIPE, ("build_provider",)): None,

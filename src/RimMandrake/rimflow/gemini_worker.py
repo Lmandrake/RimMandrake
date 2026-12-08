@@ -577,18 +577,28 @@ def _run_door(args, *, door_cmd=None, stdin_text=None, timeout=DOOR_TIMEOUT_S):
 LANE_HOLDS_WHY = "the Archmagi Gemini lane holds it (door gemini-holds)"
 
 
-def door_gemini_holds(door_cmd=None):
-    """-> the set of tickets the Archmagi Gemini lane works now (`DOOR gemini-holds`), or None when the door could not
-    be read: then the pass selects as before. One ticket ran on both machines on 2026-12-07 (sent on Archmagi at 00:57
-    PST, taken here at 01:16)."""
+def door_gemini_reading(door_cmd=None):
+    """-> (holds, router_binds) from one `DOOR gemini-holds` read. holds: the set of tickets the Archmagi Gemini lane
+    works now, or None when the door could not be read: then the pass selects as before. One ticket ran on both
+    machines on 2026-12-07 (sent on Archmagi at 00:57 PST, taken here at 01:16). router_binds: True only when the door
+    says that the router's plan binds the lanes (router.binds); then this worker takes no unmarked ticket by its own
+    pick (the plan sends its work as whole jobs). A door that does not say, or cannot be read, keeps today's pick."""
     try:
         data = json.loads(_run_door(["gemini-holds"], door_cmd=door_cmd))
     except (DoorError, ValueError):
-        return None
-    holds = data.get("holds") if isinstance(data, dict) and data.get("schema") == 1 else None
+        return None, False
+    if not isinstance(data, dict) or data.get("schema") != 1:
+        return None, False
+    holds = data.get("holds")
+    binds = data.get("router_binds") is True
     if not isinstance(holds, list) or not all(isinstance(t, str) for t in holds):
-        return None
-    return set(holds)
+        return None, binds
+    return set(holds), binds
+
+
+def door_gemini_holds(door_cmd=None):
+    """-> the holds of door_gemini_reading, or None when the door could not be read."""
+    return door_gemini_reading(door_cmd)[0]
 
 
 def door_quiet_files_reading(door_cmd=None, limit=50):
@@ -4222,7 +4232,7 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
 
     hands_off_globs = read_hands_off(os.path.join(repo, HANDS_OFF_REL))
     claims = read_claims(claims_path)
-    lane_holds = door_gemini_holds(door_cmd)
+    lane_holds, router_bound = door_gemini_reading(door_cmd)
     sel = select_marked_tickets(events, claims, hands_off_globs=hands_off_globs, held_mods=held_mods,
                                 now=now, prose_reader=lambda tid: read_item_prose(repo, tid),
                                 advancing_mods=advancing_mods, modset=modset,
@@ -4269,7 +4279,7 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
         claims = read_claims(claims_path)
 
     unmarked_sel = {"eligible": []}
-    if not sel["eligible"] and not wj_sel["eligible"]:
+    if not sel["eligible"] and not wj_sel["eligible"] and not router_bound:
         unmarked_sel = select_unmarked_checked_tickets(
             events, claims, hands_off_globs=hands_off_globs, held_mods=held_mods,
             modset=ms_reader(), now=now, advancing_mods=advancing_mods,
@@ -4422,7 +4432,7 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                     avail_wj = [j for j in cur_wj["eligible"]
                                 if j["claim_key"] not in in_flight_tickets and j["claim_key"] not in done_in_pass]
                     cur_unmarked = {"eligible": []}
-                    if not avail_marked and not avail_wj:
+                    if not avail_marked and not avail_wj and not router_bound:
                         cur_unmarked = select_unmarked_checked_tickets(
                             cur_events, cur_claims, hands_off_globs=ho_globs, held_mods=hm,
                             modset=ms_reader(), now=cur_now, advancing_mods=adv,

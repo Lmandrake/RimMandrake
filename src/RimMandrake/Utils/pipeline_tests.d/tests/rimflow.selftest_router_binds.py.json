@@ -1,0 +1,13 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_router_binds.py",
+  "seconds": 60,
+  "inputs": [
+    "src/RimMandrake/rimflow/list_dispatch.py",
+    "src/RimMandrake/rimflow/codex_lane.py",
+    "src/RimMandrake/rimflow/gemini_worker.py",
+    "src/RimMandrake/rimflow/control_settings.py",
+    "src/RimMandrake/rimflow/router_sim_cases.json",
+    "src/RimMandrake/rimflow/selftest_gemini_worker_slots.py"
+  ],
+  "_why": "step 1 of the one decider: the ticket lanes launch what the router chose (measured 2.2 s)"
+}
