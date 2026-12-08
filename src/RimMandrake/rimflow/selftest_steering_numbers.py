@@ -49,6 +49,13 @@ class SteeringNumbers(unittest.TestCase):
             self.assertTrue(any("sample.md" in f for f in N.check(root)))
             role.write_text("Read ./pipe settings slot_allocator.presence.afk_min.\n", encoding="utf-8")
 
+            role.write_text("# Sample\nThe second not_covered verdict stops judging\n", encoding="utf-8")
+            faults = N.check(root)
+            self.assertTrue(any(fault.startswith("src/RimMandrake/rimflow/roles/sample.md:2:")
+                                for fault in faults), faults)
+            role.write_text("Read ./pipe settings coverage.not_covered before judging.\n", encoding="utf-8")
+            self.assertEqual(N.check(root), [])
+
             (rim / "codex_lane.py").write_text("GEMINI_TRIES = 2\n", encoding="utf-8")
             self.assertTrue(any("codex_lane.py" in f and "GEMINI_TRIES" in f for f in N.check(root)))
             (rim / "codex_lane.py").write_text(

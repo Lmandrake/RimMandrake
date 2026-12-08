@@ -37,7 +37,7 @@ CONSTANTS = {
 SUBJECTS = (
     ("owner away duration", rf"(?:{NUMBER}\s*[- ]?(?:min(?:ute)?s?)\b.*\b(?:AFK|away|OWNER hold)|(?:AFK|away|OWNER hold).*?{NUMBER}\s*[- ]?min(?:ute)?s?\b)"),
     ("holder context line", rf"(?:natural boundary after|holder.*?ceiling.*?|hand.over (?:at|after).*?){NUMBER}\s*(?:tokens|k\b)"),
-    ("coverage refused looks", rf"(?:at the\s+{NUMBER}\s+`?not_covered|{NUMBER}\s+judge runs?\b|(?:judge )?spend (?:past|over)\s+{NUMBER}\s*x)"),
+    ("coverage refused looks", rf"(?:at the\s+{NUMBER}\s+`?not_covered|\bthe\s+{NUMBER}\s+`?not_covered`?\s+verdict stops judging\b|{NUMBER}\s+judge runs?\b|(?:judge )?spend (?:past|over)\s+{NUMBER}\s*x)"),
     ("restart context line", rf"context is (?:over|above)\s+{NUMBER}\s*(?:tokens)?"),
 )
 
