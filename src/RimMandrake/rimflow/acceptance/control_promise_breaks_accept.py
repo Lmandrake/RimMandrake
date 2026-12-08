@@ -200,6 +200,25 @@ brk("next-fits-a-screen", "forecast_brief() gives each waiting mod's whole reaso
     ('groups.setdefault((b.get("decision"), _reason_head(b.get("why"))), []).append(str(b.get("mod")))',
      'groups.setdefault((b.get("decision"), b.get("why"), b.get("mod")), []).append(str(b.get("mod")))'))
 
+brk("a-conductor-launch-passes-all-off-by-its-own-act", "despite_off_passes() passes no off at all",
+    ('    return (isinstance(why, str) and bool(why.strip()) and r["layer"] == "control"',
+     '    return False and (isinstance(why, str) and bool(why.strip()) and r["layer"] == "control"'))
+brk("a-refusal-names-the-ordered-fix-path", "order_path() names no path in any refusal",
+    ('    if valid_order(spec.get("ordered_fix")):\n        return ""\n    if r["layer"] == "rule":',
+     '    if True:\n        return ""\n    if r["layer"] == "rule":'))
+brk("an-ordered-fix-passes-its-mod-off-by-its-own-act", "ordered_fix_passes() passes no off at all",
+    ('    if not valid_order(order) or r["layer"] != "control":\n        return False\n    scope = str(r["scope"])',
+     '    if True:\n        return False\n    scope = str(r["scope"])'))
+brk("gates-on-stevedesktop-read-archmagis-copy", "use_snapshot() is never true: SteveDesktop's gates read their own store",
+    ("control_snapshot.py",
+     '    if os.environ.get("RM_CONTROL_SNAPSHOT"):\n        return True\n    return is_stevedesktop() and not C.test_process()',
+     '    return False'))
+brk("show-on-stevedesktop-reads-archmagis-copy", "pipe show reads the local store on SteveDesktop, not the pushed copy",
+    ("        on_copy = bool(SNAP and SNAP.use_snapshot())\n        if on_copy:\n            sw, r0, copy_why = _switches_of_copy(now)",
+     "        on_copy = False\n        if on_copy:\n            sw, r0, copy_why = _switches_of_copy(now)"))
+brk("why-names-a-list-tickets-row", "why() never asks the ticket lane for a row: a ticket id reads as a mod",
+    ("    line = LD.ticket_line(mod)\n    if line:", "    line = None\n    if line:"))
+
 
 def run_test(rimflow, test):
     """-> ("GREEN"|"RED"|"UNRUN"|"ERROR", line)."""
