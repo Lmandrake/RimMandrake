@@ -10,8 +10,8 @@ The work, in this order:
 1. Write the inventory: one row for each behaviour number in the guiding documents, the role pages, the pipeline spec and the pipeline code that passes or might pass the rule. Each row: the number, each home and value, yes or no by the rule, and the one reason. Land it as `design/specs/<date>-steering-numbers/inventory.md` with the boundary page.
 2. Move the yes rows of the judge and loop group first (rounds, looks, the coverage judge's stops, launch retries), then the context hand-over group, then the rest. One declared setting for each number, with its danger and evidence beside it. The code reads the store. The declared default equals the live value.
 3. Each brief and role page that states a moved number states no number: the launcher writes the live value into the brief at launch, or the page names the command that prints it. Never write a spend figure into a brief.
-4. Delete each moved number from the guiding documents; a line of principle with no number may stay.
-5. Add one check at `./publish` that reads red when a guiding document or a role page states a number that the store declares.
+4. Do not edit the eight guiding documents (`CLAUDE.md`, `GUIDING_PRINCIPLES.md`, `PURPOSE.md`, `CHARTER.md`, `Agent_Policy.md`, `standing_rulings.md`, `biome_rulings.md`, `delegation_policy.md`): the four reconcile tickets edit them at the same time. The inventory names each line of those documents that states a moved number; the reconcile tickets delete those lines.
+5. Add one check at `./publish` that reads red when a role page or a brief states a number that the store declares. The check can also read the eight guiding documents, behind a switch that is off; the ticket RIMMANDRAKE_SHRINK_ROOT_CLAUDE_TO_LINES_AND_POINTERS_LAST turns it on.
 
 Do this work after RIMMANDRAKE_APPLY_FIVE_PIPELINE_RULINGS_FOURTEEN_DOC_CLASHES, which corrects the same documents.
 
