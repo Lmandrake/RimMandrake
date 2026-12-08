@@ -5010,3 +5010,10 @@ Outcome: CLEAN
 - what: Parsed all 6 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 0 could not look. `validate_patch.py` passed with 0 errors.
 - landed: branch outside-review/DEF_AUDIT_ExplosiveGrowth (9f5815029ae); log on main
 - machine: nothing
+
+## SCAN_UNREAD_PIPELINE selftest_filing_gate and selftest_tweak (2 files)   Tue Dec  8 01:18:21 PST 2026
+- files: src/RimMandrake/rimflow/selftest_filing_gate.py, src/RimMandrake/rimflow/selftest_tweak.py
+- result: CLEAN
+- what: Read both selftest files whole against `2026-11-24-filing-gate/boundary.md` and `2026-12-01-tweak-process/boundary.md`. `selftest_filing_gate.py` passed all checks (`boundary_check.py`: 50 of 50 covered) with temp-dir isolation. `selftest_tweak.py` passed 17 of 17 tests (`boundary_check.py`: 16 of 16 covered) with temp git isolation. Marked both clean at `d73e4342e97`. `gemini_scan_census.py` reads `RESULT: 0 left of 2328 matched`.
+- landed: main (2 clean records and this log entry)
+- machine: nothing
