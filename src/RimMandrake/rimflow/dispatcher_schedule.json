@@ -238,7 +238,7 @@
    "_slim_start_why": "RIMMANDRAKE_SLIM_OPERATIONS_START_PACKAGE_HALF_IS_UNRELATED (owner by card 2026-11-19): the run's --settings add claudeMdExcludes for the owner's personal ~/.claude/CLAUDE.md (38,037 chars, written for his interactive seats) and autoMemoryEnabled false (role_launch.slim_settings); the project CLAUDE.md stays. His card accepted the cost: a rule only in the personal file is no longer seen. --setting-sources was probed and does NOT drop that file (it loads as a parent-directory CLAUDE.md), and would drop the user settings' promptCacheTtl.",
    "inline_by_mode": {
     "alarm": [
-     "🔴 A Conductor instruction",
+     "A Conductor instruction",
      "Split of work",
      "Alarm runs",
      "Run hygiene",
@@ -246,7 +246,7 @@
      "Decides alone"
     ],
     "incident": [
-     "🔴 A Conductor instruction",
+     "A Conductor instruction",
      "The running check",
      "Run hygiene",
      "Start from what the seats already learned",
