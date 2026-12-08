@@ -1641,7 +1641,7 @@ def t_a_title_only_mod_hold_blocks_workshop_and_codex_dispatch():
     iid = "SLIME_SCENE_FIXTURE"
     mod = "GelatinousSlime"
     mods = {mod, "Stillsand"}
-    title = "GelatinousSlime (held): script the small scenes"
+    title = "GelatinousSlime (held): script the small scenes with Stillsand"
     effect = "cmd:python3 src/RimMandrake/rimflow/acceptance/oversized_scenes_accept.py GelatinousSlime"
     hold = "HELD BY OWNER: GelatinousSlime"
     fixture = {"id": iid, "title": title, "effect": effect}

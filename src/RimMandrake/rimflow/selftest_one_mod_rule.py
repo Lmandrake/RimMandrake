@@ -566,7 +566,9 @@ def t_a_hand_launch_carries_its_ticket_mods_to_the_one_read():
     work its ticket is (list_dispatch.work_mods: a mod: home, the mods whose files it names, a homeless title heading,
     a fix:<Mod> home) as game_mods, so the one read decides it. Art, pipeline: homes, Ops items and a launch that names
     RM_CONTROL_MOD or RM_CONTROL_WORK record none."""
+    from unittest.mock import patch
     import detached_helper as DH
+    import mod_work
 
     def item(iid, title, home=None, effect="cmd:true"):
         return _Obj({"id": iid, "state": "proposed", "title": title, "home": home, "effect": effect, "kind": "task",
@@ -603,6 +605,12 @@ def t_a_hand_launch_carries_its_ticket_mods_to_the_one_read():
         why, extra = DH.hand_game_mods(A(iid), env, reader=lambda: items, modset=mods, prose=lambda i: "")
         ok(why is None and (extra.get("game_mods") or []) == want,
            "hand launch of %s (env %r) records game_mods %r (read %r, %r)" % (iid, env, want, why, extra))
+    prose_only = item("RIMMANDRAKE_PROSE_ONLY_TICKET", "repair a bar")
+    with patch.object(mod_work, "prose_of", return_value=(None, "PermissionError: read denied")):
+        why, extra = DH.hand_game_mods(A(prose_only.id), {}, reader=lambda: {prose_only.id: prose_only}, modset=mods)
+    ok(why and prose_only.id in why and "PermissionError" in why
+       and "--env RM_CONTROL_MOD=<Mod>" in why and "--env RM_CONTROL_WORK=" in why and not extra,
+       "unreadable ticket prose refuses the hand launch and names both ways to pass (read %r, %r)" % (why, extra))
     prog = A("RIMMANDRAKE_HOMED_MOD_TICKET")
     prog.by_program = "list_dispatch"
     ok(DH.hand_game_mods(prog, {}, reader=lambda: items, modset=mods, prose=lambda i: "") == (None, {}),
