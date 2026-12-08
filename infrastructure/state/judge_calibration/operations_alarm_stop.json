@@ -14,6 +14,12 @@
   ]
  },
  "hash": "cab5d50fc0a07e80",
+ "last_attempt": {
+  "at": "2026-12-08T14:34:46Z",
+  "cases": "no verdict: the check exited 3 and wrote no case results",
+  "exit": 3,
+  "out": "COULD NOT LOOK: ValueError: the alarm run's inline sections could not be read: ValueError: /home/mandrake/rm/runs/clones/RIMMANDRAKE_CALIBRATE_LOOK_JUDGE_BRIEFS.det/src/RimMandrake/rimflow/roles/operations.md: heading '🔴 A Conductor instruction' matches 0 sections, not 1"
+ },
  "last_run": {
   "at": "2026-12-07T17:57:22Z",
   "cases": "5 planted case(s) ran and came out as planted",
