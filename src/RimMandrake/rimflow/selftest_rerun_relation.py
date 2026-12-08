@@ -24,6 +24,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import zlib
 from copy import deepcopy
 from unittest.mock import patch
 
@@ -2866,18 +2867,32 @@ def t_blob_parses_are_kept_across_processes():
             ok(name + ": loaded C# parses keep interned words, shared arity frozensets, and zero reference cycles",
                words_ok and arities_ok and left == 0, {"words_ok": words_ok, "arities_ok": arities_ok, "cyclic_left": left})
 
-            # Corrupt blob file falls back cleanly to reparsing
-            blob_dir = os.path.join(tr.root, ".git", getattr(RR, "BLOB_DISK_DIR", "rm_relate_blobs"))
-            blob_files = [os.path.join(blob_dir, n) for n in os.listdir(blob_dir) if n.startswith("syms_")] if os.path.isdir(blob_dir) else []
-            ok(name + ": blob cache directory holds kept syms files", bool(blob_files), blob_dir)
-            if blob_files:
-                with open(blob_files[0], "w") as f:
-                    f.write("{broken json")
-            tr.edit(P + "/validation.py", "return x * 4", "return x * 5")
+            # Corrupt the symbol cache for a blob the next relation still reads.
+            path = P + "/validation.py"
+            original_blob = tr.git("rev-parse", "%s:%s" % (c0, path))
+            original_text = tr.git("show", "%s:%s" % (c0, path))
+            blob_dir = os.path.join(tr.root, ".git", RR.BLOB_DISK_DIR)
+            corrupt_file = os.path.join(blob_dir, "syms_%s.json" % original_blob)
+            cached = os.path.isfile(corrupt_file)
+            ok(name + ": the original validation.py blob has a kept symbol parse", cached, corrupt_file)
+            if cached:
+                with open(corrupt_file, "wb") as f:
+                    f.write(zlib.compress(b"{broken json"))
+            tr.edit(path, "return x * 4", "return x * 5")
             tr.commit("c4 after corrupt blob")
-            got_corrupt, comp_corrupt = _kept_answer(tr, rows, tests)
-            ok(name + ": a corrupt blob file falls back to reparsing and matches fresh answer",
-               comp_corrupt and got_corrupt == _fresh_answer(tr, rows, tests))
+
+            reparses = []
+
+            def count_original(text):
+                if text.strip() == original_text:
+                    reparses.append(1)
+                return real_ps(text)
+
+            with patch.object(RR, "py_symbols", count_original):
+                got_corrupt, comp_corrupt = _kept_answer(tr, rows, tests)
+            ok(name + ": the corrupt symbol entry is reparsed once and the answer matches fresh",
+               comp_corrupt and len(reparses) == 1 and got_corrupt == _fresh_answer(tr, rows, tests),
+               {"computed": comp_corrupt, "original blob reparses": len(reparses)})
 
             # RM_PARSE_DISK=0 disables the per-blob parse cache
             tr.edit(P + "/validation.py", "return x * 5", "return x * 6")
