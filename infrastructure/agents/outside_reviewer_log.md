@@ -4709,3 +4709,12 @@ Outcome: CLEAN
 - what: Read `coverage_judge.json` whole against `judge-calibration-folder/boundary.md`, `keep-judge-authority/boundary.md`, and `coverage-calibration/boundary.md`. Its hash `247c7c92068a8ff8` matches its narrowed brief (`stale` is False, `advisory` is False). All 12 planted cases ran and matched. `calibrate --no-run`, `selftest_judge_authority.py`, `selftest_judge_calibration.py`, `selftest_calibration_rows_current.py`, and `selftest_coverage_calibration.py` passed. Marked clean at `36e1cede82e`. `gemini_scan_census.py` reads `RESULT: 2 left of 2297 matched`.
 - landed: main (with this log entry and clean record)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE selftest_whole_jobs.py and restart-tidy-live-run boundary (2 files)   Mon Dec  7 19:49:07 PST 2026
+- files: src/RimMandrake/rimflow/selftest_whole_jobs.py, design/specs/2026-12-03-restart-tidy-live-run/boundary.md
+- result: CLEAN
+- what: Read both files whole against `whole-job-routing/boundary.md`, `seat_restart.py`, and `selftest_restart_tidy_live_run.py`. `selftest_whole_jobs.py` passed all 26 tests with isolated temporary state, covering 25 of 25 promises. `restart-tidy-live-run/boundary.md` matches `RUN_UNITS` and `seat_restart.py`. `selftest_restart_tidy_live_run.py` passed all 13 checks, covering 2 of 2 promises. Marked both files clean at `44f5d5c9f4e`. `gemini_scan_census.py` reads `RESULT: 0 left of 2297 matched`.
+- landed: main (with this log entry and 2 clean records)
+- machine: nothing
