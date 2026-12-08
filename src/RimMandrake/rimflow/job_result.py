@@ -151,6 +151,7 @@ SPEND_RX = re.compile(r"(?<![A-Za-z0-9_])\$\d+(?:\.\d+)?\b|\b\d+(?:\.\d+)?\s*USD
 PLACEHOLDER_RX = re.compile(r"^<[^<>]+>$")
 NOT_READ_RX = re.compile(r"^NOT READ(?:\s*:\s*(.*))?$")
 CNL_RX = re.compile(r"^COULD NOT LOOK(?:\s*:\s*(.*)|\s*\((.*)\))?$")
+CNL_LEAD_RX = re.compile(r"^COULD NOT LOOK\b")
 GIT_MISSING_PATH_RX = re.compile(
     r"(?:fatal:\s*)?path\s+'([^']+)'\s+(?:does not exist in|exists on disk,\s*but not in)\s+'([^']+)'",
     re.IGNORECASE,
@@ -506,7 +507,9 @@ def _check_value(key, line_no, val, status_val):
     is_none = val.lower() == "none"
 
     # A failed reading on a reading-bearing key uses `NOT READ: <plain cause>` (never `COULD NOT LOOK`).
-    if key in NOT_READ_ALLOWED_KEYS and (NOT_READ_RX.match(val) or COULD_NOT_LOOK in val):
+    # Only a value that STARTS with the old words is a failed reading written the old way. A tool output, a test name or a
+    # field name quoted inside a sentence (real records 7c57c9dc, 1928df96, f72e86c7) is no failed reading.
+    if key in NOT_READ_ALLOWED_KEYS and (NOT_READ_RX.match(val) or CNL_LEAD_RX.match(val)):
         errors.extend(check_not_read_text(key, val, line_no=line_no))
         return errors
 
@@ -561,7 +564,8 @@ def _check_value(key, line_no, val, status_val):
                 f"MALFORMED ACCEPTANCE (line {line_no}): missing RED reading before the change; "
                 f"repair: include `| RED at <sha or before the change>` in `ACCEPTANCE: {TEMPLATES['ACCEPTANCE']}`"
             )
-        has_green_sha = any(re.fullmatch(r"GREEN\s+at\s+[0-9a-fA-F]{7,40}", part) for part in parts[1:])
+        # A sha may carry one parenthetical note, such as `(1.1 s)`; a bare word after the sha (`unknown`) is no reading.
+        has_green_sha = any(re.fullmatch(r"GREEN\s+at\s+[0-9a-fA-F]{7,40}(?:\s*\(.*\))?", part) for part in parts[1:])
         if status_val not in ("LEFT OPEN", "BLOCKED") and not has_green_sha:
             errors.append(
                 f"MALFORMED ACCEPTANCE (line {line_no}): missing GREEN reading with a git SHA after the change; "

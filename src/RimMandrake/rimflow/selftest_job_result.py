@@ -359,6 +359,42 @@ def t_missing_or_empty_repair_omits_none_when_forbidden():
               f"{st} empty NEXT repair must omit none: {ene!r}")
 
 
+def t_green_reading_may_carry_a_parenthetical_note():
+    """Real record 51f76076 wrote `GREEN at <40-hex sha> (1.103 s; ...)` and the check refused a green reading with a sha."""
+    import job_result as JR
+
+    sha = "ff2253a7900d970967620aaf04a017fb00d11fe1"
+    lines = [line.replace("GREEN at 1234567", f"GREEN at {sha} (1.103 s under the 15 s budget; 1.4 s in run_selftests.py)")
+             for line in BASE_LINES]
+    errors = JR.check_text("\n".join(lines))
+    check(not any(e.startswith("MALFORMED ACCEPTANCE") for e in errors),
+          f"a sha followed by a parenthetical note is a green reading, got {errors!r}")
+
+
+def t_quoted_could_not_look_in_free_text_is_not_a_failed_reading():
+    """Real records 7c57c9dc, 1928df96 and f72e86c7 quote a tool's output or a test name that contains COULD NOT LOOK
+    in the middle of a sentence; only a field value that starts with it is a failed reading written the old way."""
+    import job_result as JR
+
+    quoted = {
+        "UNIT": "src/RimMandrake/rimflow/selftest_job_result.py::t_read_marks_absent_field_could_not_look | "
+                "an absent field reads COULD NOT LOOK in the output of read | RED FIRST: yes",
+        "LIVE": "./acct status | DEMAND expiring: agy COULD NOT LOOK; codex 0 pts | 2026-12-07 18:49 PST",
+        "IF IT BREAKS": "./acct status shows COULD NOT LOOK for DEMAND | LOOK AT: src/RimMandrake/Utils/account_plan.py",
+        "DIFFERENT FROM THE TICKET": "account_plan.py rejects gemini as an account name and prints COULD NOT LOOK; the job used agy",
+    }
+    lines = [f"{ln.split(':', 1)[0]}: {quoted[ln.split(':', 1)[0]]}" if ln.split(":", 1)[0] in quoted else ln
+             for ln in BASE_LINES]
+    errors = JR.check_text("\n".join(lines))
+    check(not any("COULD NOT LOOK" in e for e in errors),
+          f"a quoted COULD NOT LOOK inside a sentence must not read as a failed reading, got {errors!r}")
+    for lead in ("LANDED: COULD NOT LOOK", "LANDED: COULD NOT LOOK: the clone is behind origin"):
+        lines = [lead if ln.startswith("LANDED:") else ln for ln in BASE_LINES]
+        errors = JR.check_text("\n".join(lines))
+        check(any("COULD NOT LOOK" in e for e in errors),
+              f"a field value that starts with COULD NOT LOOK must stay refused: {lead!r} gave {errors!r}")
+
+
 def main():
     for fn in (
         t_check_names_every_missing_key,
@@ -372,6 +408,8 @@ def main():
         t_check_runs_guiding_prose_on_free_text,
         t_read_classifies_not_read_and_could_not_look_equally,
         t_missing_or_empty_repair_omits_none_when_forbidden,
+        t_green_reading_may_carry_a_parenthetical_note,
+        t_quoted_could_not_look_in_free_text_is_not_a_failed_reading,
     ):
         try:
             fn()

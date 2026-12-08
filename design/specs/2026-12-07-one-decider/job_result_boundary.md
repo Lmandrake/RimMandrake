@@ -54,3 +54,9 @@ None. No wall-time cap, spend limit or size limit is added here.
   the language check's repair.
 - **read_classifies_not_read_and_could_not_look_equally.** `read` and `classify_reading` treat `COULD NOT LOOK` and
   `NOT READ: <cause>` as the same `not-read` class and keep the cause.
+- **green_reading_may_carry_a_parenthetical_note.** A `GREEN at <sha>` reading followed by one parenthetical note, such
+  as `(1.103 s)`, is a green reading with a git sha. A bare word after the sha, such as `unknown`, is still no reading.
+  (Real record: job `51f76076`, 2026-12-07 18:54 PST.)
+- **quoted_could_not_look_in_free_text_is_not_a_failed_reading.** `check` refuses the old words `COULD NOT LOOK` only
+  when a field value starts with them. A tool output, a test name or a field name that contains the words inside a
+  sentence is no failed reading and stays green. (Real records: jobs `7c57c9dc`, `1928df96` and `f72e86c7`.)
