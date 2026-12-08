@@ -5,13 +5,13 @@ Tests: each promise has a test of its name in `src/RimMandrake/rimflow/selftest_
 `RIMMANDRAKE_LAND_OUTSIDE_REVIEW_BRANCHES_HAND_LANDED_EIGHT`.
 
 The failure: the outside reviewer (`src/RimMandrake/rimflow/roles/outside_reviewer.md`) worked on macOS under a rule
-that sent each of its results to a branch `origin/outside-review/<TICKET ID>`. (`./publish` does run on macOS, with
-`PUBLISH_INLINE=1`. Since 2026-12-02 only a result that the door on that machine refuses for a machine-only red check
-comes on a branch.) From 6:57 to
-7:35 PM PST 2026-11-30 the Conductor landed 8 such branches by hand (commits a995d5a950, be108102db, 8edc042349), and
+that sent each of its results to a branch `origin/outside-review/<TICKET ID>`. `./publish` does run on macOS, with
+`PUBLISH_INLINE=1`. Since 2026-12-02, a result comes on a branch only when `./publish` on macOS refuses it.
+The refusal is for a red check that is red only on that machine.
+From 6:57 to 7:35 PM PST 2026-11-30 the Conductor landed 8 such branches by hand (commits a995d5a950, be108102db, 8edc042349), and
 about 86 reader tickets were still open. A branch that holds only review records costs nothing to land and needs no
-read: the reader's verdict is already in its records. A branch that changes code or a test needs a reader who runs
-the changed test on Archmagi, on the real code and on a planted fault, before it lands.
+read: the reader's verdict is already in its records. A branch that changes code or a test needs a reader before it
+lands. The reader runs the changed test on Archmagi, on the real code and on a planted fault.
 
 Offline simulation: no. The code is no state machine: each beat reads origin and computes the same answer again. The
 tests run the real program on real git, a local bare origin with real branches.
@@ -23,7 +23,7 @@ tests run the real program on real git, a local bare origin with real branches.
    - **records-only**: each changed path is one of `infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`,
      `infrastructure/state/code_review/flags/OUTSIDE_REVIEWER.jsonl`, `infrastructure/agents/outside_reviewer_log.md`
      or a path that ends in `/polish.md`;
-   - **waits**: any other path changes (a file under `src/`, a test, a page). It never lands by this program.
+   - **waits**: any other path changes (a file under `src/`, a test, a page). A waiting branch never lands by this program.
 3. Join each records-only branch, oldest commit first, into main's files: the new record and flag lines of the branch
    (its lines that its base lacks) go after main's lines, each line once; its `polish.md` changes merge three-way
    (`git merge-file`).
@@ -61,7 +61,7 @@ tests run the real program on real git, a local bare origin with real branches.
   waiting branch whose new record lines are all on main is `landed` too (a reader landed it or refused its change
   by hand); its flag line does not decide, because the flag goes with the change that a reader may refuse. A waiting
   branch with no record line is decided by its flag lines only when its tip was made before door order 19
-  (2026-12-03T06:05Z). From then the worker on macOS lands its own flag lines before its change, so a later tip reads
+  (2026-12-03T06:05Z). From then the outside reviewer lands its own flag lines before its change, so a later tip reads
   `landed` only when its change is on main too: each line that it adds to a file is a line of main's file. A second
   beat on the same origin publishes nothing.
 - **a-reader-receipt-disposes-of-one-tip.** After a manual landing or refusal, a reader can commit
@@ -91,15 +91,15 @@ tests run the real program on real git, a local bare origin with real branches.
   reader (item RIMMANDRAKE_BUILD_CONDUCTOR_REBUILD_STEPS_FOUR_A_SIX_AND_SEVEN, step 6).
 - **settled-reads-the-plan.** `outside_review_lander.py settled <branch> <full tip>` exits 1 while the plan reads
   that exact tip as `waits`, and exits 0 when it does not: the tip is landed or refused, or the branch is gone or
-  points at another tip (that tip has its own ticket). It exits 2, naming the cause, when the plan could not be read.
-  It writes nothing but the fetched refs.
+  points at another tip (that tip has its own ticket). `settled` exits 2, naming the cause, when the plan could not be
+  read. `settled` writes nothing but the fetched refs.
 - **pause-and-off-stop-it.** The pipeline pause, or `./pipe off family:outside_review_land`, stops the beat before
   any write or publish, and the reading says which. A pause store that cannot be read is a pause.
 - **could-not-look-is-not-zero.** A failed fetch or an unreadable branch makes the reading `could_not_look` with its
   cause, exit 2, and nothing is written. An origin with no reviewer branch is `no_branches`, exit 0. A publish that
   fails is `not_landed` with publish's words, exit 4.
-- **a-landing-that-publish-missed-counts.** When `./publish` prints no `PUBLISHED` line, the beat fetches origin, and
-  when `origin/main` holds each path that it wrote with the text that it wrote, the beat reads `landed` with origin's
+- **a-landing-that-publish-missed-counts.** When `./publish` prints no `PUBLISHED` line, the beat fetches origin.
+  When `origin/main` holds each path that it wrote with the text that it wrote, the beat reads `landed` with origin's
   commit and keeps publish's words. Else it reads `not_landed`. The instance: Archmagi, 8:45 PM PST 2026-11-30, the
   dispatch clone's own sync pushed the lander's commit 59d7b2a43d, and publish then said "nothing to publish".
 - **a-behind-clone-levels-first.** When the clone's `HEAD` holds a path that the beat writes in another version than
