@@ -807,6 +807,19 @@ def t_bundle_takes_strictest_need():
     check.assertEqual((row_h["provider"], row_h["machine"]), ("Claude", R.ARCH), row_h)
 
 
+    # An unordered offline bundle with an Opus member requires Claude even when Gemini has room.
+    model_offers = [
+        {"item": "M1", "system": "pipeline:model", "model": "sonnet", "needs": "offline"},
+        {"item": "M2", "system": "pipeline:model", "model": "opus", "needs": "offline"},
+    ]
+    s_m = snapshot(offers=model_offers)
+    s_m["accounts"]["agy"] = dict(meter(85.0), provider="Gemini", stale=False, periods=[], session={})
+    row_m, = R.plan(s_m, group_bundles=True)
+    check.assertEqual(row_m["provider"], "Claude", row_m)
+    merged = R.merge_bundle_offer("pipeline:model", model_offers)
+    check.assertEqual(merged["model"], "opus", merged)
+
+
 def t_different_orders_never_share_a_bundle():
     """Two members with different provider orders are never put in one bundle; this is the one case that splits."""
     offers = [
