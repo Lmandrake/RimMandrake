@@ -4850,3 +4850,9 @@ Outcome: CLEAN
 - sha: no-file-change
 - outcome check: holds
 - machine: MT-515497 (slot-1)
+
+
+## whole_job:RIMMANDRAKE_LIST_PIPELINE_PARAMETERS_BY_HOW_WELL_KNOWN-4dc84166de244f5c91be6a33782650d8   2026-12-07 22:29 PST
+- result: HANDED BACK
+- why: asks for the control store
+- machine: MT-515497
