@@ -332,6 +332,7 @@
   "src/RimMandrake/rimflow/rerun_relation.py::Relation._cs_own::or-empty": 1,
   "src/RimMandrake/rimflow/rerun_relation.py::_disk_slot::except-returns-empty": 1,
   "src/RimMandrake/rimflow/rerun_relation.py::_disk_get::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/rerun_relation.py::_blob_disk_slot::except-returns-empty": 1,
   "src/RimMandrake/rimflow/control.py::to_run_text::or-empty": 1,
   "src/RimMandrake/rimflow/maturation_dispatch.py::rerun_landed::except-returns-empty": 1,
   "src/RimMandrake/Utils/maturation_nonmod.py::utc::except-returns-empty": 1,
@@ -1461,6 +1462,9 @@
   ],
   "src/RimMandrake/rimflow/rerun_relation.py::_disk_get::except-returns-empty": [
    "NOT A COLLAPSE: None is no kept answer (a file that is absent, unreadable or older): the relation is computed"
+  ],
+  "src/RimMandrake/rimflow/rerun_relation.py::_blob_disk_slot::except-returns-empty": [
+   "NOT A COLLAPSE: None disables the per-blob parse cache: each blob is parsed fresh in memory, as before parses were kept on disk"
   ],
   "src/RimMandrake/rimflow/rerun_relation.py::Relation.undeclared::or-empty": [
    "NOT A COLLAPSE: a change git cannot list makes every check of that commit unreadable in touches(); the undeclared list is advice for declaring"
