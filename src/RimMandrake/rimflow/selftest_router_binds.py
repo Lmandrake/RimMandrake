@@ -177,8 +177,13 @@ def t_a_ticket_the_plan_gives_to_codex_starts_by_the_whole_job_send():
         rd = _tick(items, t, apply=True)
         d, why = _decision(rd, iid)
         assert t.claude == [], (case["id"], t.claude)
-        assert d in ("router_sent", "router_queued") and "Codex" in why, (case["id"], d, why)
-        assert _lane_record(iid)["request"]["provider"] == "codex", case["id"]
+        assert d == "router_sent" and "Codex" in why, (case["id"], d, why)
+        assert t.remote == [], (case["id"], t.remote)
+        (packet,) = t.packets
+        assert packet["item"] == iid and packet["provider"] == "codex", packet
+        assert packet["whole"] is True and packet["direct"] is True, packet
+        rec = _lane_record(iid)
+        assert rec["state"] == "sent" and rec["request"]["preferred"] == ARCH, rec
 
 
 def t_a_ticket_with_no_route_waits_with_the_routers_reason():
@@ -240,8 +245,8 @@ def t_a_ticket_the_plan_gives_to_claude_is_not_taken_by_the_gemini_or_codex_lane
 
 def t_the_work_desktop_worker_takes_no_ticket_the_plan_did_not_give_it():
     """Step page, test 3, the Work Desktop worker: with the setting on, the lane tells the worker through the door
-    (`gemini-holds`), and the worker's pass takes no unmarked ticket by its own pick. With the setting off, or a door
-    that does not say, it takes the unmarked ticket as today."""
+    (`gemini-holds`), and the worker's pass takes only marked tickets and queued whole jobs. With the setting off or
+    the door unreadable, it takes the unmarked ticket as today."""
     import gemini_worker as GW
     import selftest_gemini_worker_slots as GWS
 
@@ -249,22 +254,46 @@ def t_the_work_desktop_worker_takes_no_ticket_the_plan_did_not_give_it():
     assert doc["router_binds"] is True, doc
     doc = CL.gemini_holds_doc(lane={"items": {}}, now=NOW, binds=lambda: (_ for _ in ()).throw(RuntimeError("no row")))
     assert doc["router_binds"] is False and "no row" in doc["router_why"], doc
-    events = [GWS._ev_file("RM_FREE", provider=None, effect="path-has:docs/b.txt::B", ts="2026-12-01T11:00:00Z")]
-    for binds, expect in ((True, []), (False, ["RM_FREE"])):
-        fake = Path(GWS.TMP) / ("door_binds_%s.sh" % binds)
+    for case, binds, provider, expect in (
+        ("bound_unmarked", True, None, []),
+        ("off", False, None, ["RM_FREE"]),
+        ("door_unreadable", None, None, ["RM_FREE"]),
+        ("bound_marked", True, "gemini", ["RM_FREE"]),
+        ("bound_whole", True, None, [GW.whole_job_claim_key("RM_JOB-0123abcd")]),
+    ):
+        fake = Path(GWS.TMP) / ("door_%s.sh" % case)
         body = json.dumps({"schema": 1, "at": 1, "holds": [], "router_binds": binds})
-        fake.write_text("#!/bin/sh\n[ \"$1\" = gemini-holds ] && echo '%s'\n" % body, encoding="utf-8")
+        script = "#!/bin/sh\nexit 1\n" if binds is None else (
+            "#!/bin/sh\n[ \"$1\" = gemini-holds ] && echo '%s'\n" % body
+        )
+        fake.write_text(script, encoding="utf-8")
         fake.chmod(0o755)
-        reading = GW.door_gemini_reading(door_cmd=[str(fake)])
-        assert reading == (set(), binds), reading
-        upstream, coord, state = GWS._make_git_fixture("router_binds_%s" % binds)
+        if binds is not None:
+            reading = GW.door_gemini_reading(door_cmd=[str(fake)])
+            assert reading == (set(), binds), (case, reading)
+        upstream, coord, state = GWS._make_git_fixture("router_" + case)
         sync_repo, publish_repo, _ = GWS._make_git_sync_and_publish(upstream)
-        ran = []
+        events = [GWS._ev_file("RM_FREE", provider=provider, effect="path-has:docs/b.txt::B",
+                               ts="2026-12-01T11:00:00Z")]
+        job_rel = GW.JOBS_REL + "/RM_JOB-0123abcd"
+        if case == "bound_whole":
+            job = coord / job_rel
+            job.mkdir(parents=True)
+            (job / "item.txt").write_text("RM_JOB\n", encoding="utf-8")
+            (job / "prompt.md").write_text("Write the result into {job}/DONE.md.\n", encoding="utf-8")
+            (job / "progress.md").write_text("- queued\n", encoding="utf-8")
+            ok, detail, _ = publish_repo(coord, "Queue routed whole job", [job_rel])
+            assert ok, detail
+        sessions = []
 
         def fake_session(prompt, model, cwd, session_dir, timeout=None):
-            ran.append("RM_FREE")
-            (Path(cwd) / "docs").mkdir(parents=True, exist_ok=True)
-            (Path(cwd) / "docs" / "b.txt").write_text("B\n", encoding="utf-8")
+            job = Path(cwd) / job_rel
+            if case == "bound_whole":
+                (job / "DONE.md").write_text("# Done\n", encoding="utf-8")
+            else:
+                (Path(cwd) / "docs").mkdir(parents=True, exist_ok=True)
+                (Path(cwd) / "docs" / "b.txt").write_text("B\n", encoding="utf-8")
+            sessions.append(cwd)
             return {"rc": 0, "answer": "done"}
 
         GW.run_slots_pass(
@@ -274,7 +303,9 @@ def t_the_work_desktop_worker_takes_no_ticket_the_plan_did_not_give_it():
             fresh_reader=lambda r, ch, bp, tf, mn, sd: {"verdict": "CLEAN", "reads": 1, "records": []},
             review_status_runner=lambda act, rel: (True, "OK"), modset_reader=lambda: set(), door_cmd=[str(fake)],
         )
-        assert ran == expect, (binds, ran)
+        sync_repo(coord)
+        takes = [r["ticket"] for r in GW.read_claims(str(coord / GW.CLAIMS_REL)) if r.get("event") == "take"]
+        assert takes == expect and len(sessions) == len(expect), (case, takes, len(sessions))
 
 
 def t_the_setting_off_keeps_todays_routes_and_reads_no_plan():
@@ -353,6 +384,27 @@ def t_a_bundle_is_asked_member_by_member():
     assert not bundles["B"], bundles                                     # B: no Claude attempt, no bundle
 
 
+def t_a_kind_bundle_is_asked_member_by_member():
+    import work_bundle as WB
+
+    items = {iid: _item(effect="path-has:design/%s.md::y" % iid, urgent=True,
+                        kind_bundle={"kind": "INSTALL", "mod": None}) for iid in ("K1", "K2", "K3")}
+    t = _Tick(plan={"rows": [_row("K1", "Claude", "room"), _row("K2", "Gemini", "Gemini room"),
+                             _row("K3", "Claude", "room")]})
+    cfg = _cfg()
+    cfg["kind_bundles"] = dict(cfg["kind_bundles"], N_INSTALL={"value": 3})
+    _fresh()
+    rd = LD.tick(cfg, True, fx=t.fx(items), now=NOW)
+    assert _decision(rd, "K2")[0] == "router_sent", rd["items"]["K2"]
+    (packet,) = t.packets
+    assert packet["item"] == "K2" and packet["provider"] == "gemini" and packet["whole"] is True, packet
+    assert t.claude == ["K1"], (t.claude, rd["items"])
+    assert _decision(rd, "K1")[0] == "launched" and _decision(rd, "K3")[0] == "bundled", rd["items"]
+    attempt = LD.saved_status("state.json")["items"]["K1"]["attempts"][-1]
+    bundle = WB.store_read(attempt["bundle"])
+    assert set(bundle["members"]) == {"K1", "K3"}, bundle
+
+
 def main():
     tests = [t_a_ticket_the_plan_gives_to_gemini_starts_by_the_whole_job_send_and_no_claude_launch,
              t_a_gemini_route_uses_the_plans_work_desktop,
@@ -364,7 +416,8 @@ def main():
              t_the_setting_off_keeps_todays_routes_and_reads_no_plan,
              t_the_setting_ships_off,
              t_an_unreadable_plan_falls_back_to_the_lanes_own_rule_with_one_note,
-             t_a_bundle_is_asked_member_by_member]
+             t_a_bundle_is_asked_member_by_member,
+             t_a_kind_bundle_is_asked_member_by_member]
     failed = 0
     try:
         for test in tests:
