@@ -50,13 +50,7 @@ Each entry states what is true now. When a line becomes false, delete the line a
 - The FlowWorks door family is **two** stuffable defs, not three.
 ## Shipping names are three-tier
 
-- Every new packageId, defName, C# namespace and mod folder follows `design/NAMING_SCHEME_PLAN.md`:
-  - **RimMandrake**: any RimWorld game (`mandrake.rm.<modname>`, `RM_`, `RimMandrake.<Mod>`);
-  - **RimStarWars**: any Star Wars scenario (`mandrake.rsw.<modname>`, `RSW_`, `RimMandrake.StarWars.<Mod>`);
-  - **RimUtinni**: this campaign (`mandrake.rut.<modname>`, `RUT_`, `RimMandrake.Utinni.<Mod>`).
-- Never use a bare `RimStarWars` or `RimUtinni` C# namespace.
-- Use "Jawa" in lore text only; dev tooling is exempt.
-- There is no rename gate: a mod rename is ordinary owed work. Delete any doc citation of a rename gate as a reason to wait.
+- Full text: `design/RimMandrake/biome_rulings.md` §Shipping names are three-tier.
 ## Every mod ships superb Mod Settings
 
 - Every shipped mod carries a real Mod Settings screen, with no exceptions:
@@ -65,8 +59,7 @@ Each entry states what is true now. When a line becomes false, delete the line a
   - defaults equal to shipped behaviour;
   - graceful degradation when every switch is off (the game still works);
   - a label on each toggle that acts only on a newly generated map.
-- The switch for a mechanic is a plain on/off, default on, with no biome in it. Each "Enable outside this biome" switch becomes such a switch when its mod converts (`GUIDING_PRINCIPLES.md` entry 1).
-- For biome-mechanic testing scope (tested in game on its home biome only), read `GUIDING_PRINCIPLES.md` entry 1.
+- For biome-mechanic switch conversion and home-biome testing scope, read `GUIDING_PRINCIPLES.md` entry 1.
 ## Biome mechanics work by their conditions
 
 - Full text: `GUIDING_PRINCIPLES.md` entries 1–5; conversion list: `design/specs/2026-11-21-guiding-principles/conversion_list.md`.
@@ -81,7 +74,7 @@ Each entry states what is true now. When a line becomes false, delete the line a
 - **Ambient heat** is normal vanilla RimWorld air temperature on the thermometer (including volcanic, steam and hot-fog heat); shade never changes ambient heat.
 - **Tree shade:** day-side biomes with massive trees cast fixed-angle shade beneath them (ambient heat applies, direct sun does not). Model and adopt-or-fall-back test: `design/RimMandrake/tree_shade_model_2026-10-19.md`.
 - **No animal or pawn ever vanishes without a readable sign.**
-- **Hot water is physics, not a Scald exception:** hot water harms the same way on any map where it is, and faster than its steam; steam keeps its exposure clock (`RM_HediffComp_EnvironmentalExposure`, answered by ordinary heat armour). At the Scald's next version, rewrite its clock to read those conditions (`design/specs/2026-11-21-guiding-principles/conversion_list.md` §TerminalBiomes; `design/concepts/TerminalBiomes/TheScald_design.md`).
+- For hot water as physics (not a Scald exception), read `design/RimMandrake/biome_rulings.md` §No biome-specific sun or heat.
 - **Verification:** no BiomeDef or patch under `src/` carries `heatKind`, `heatOffsetC` or any per-biome sun field; the Direct Sun selftest gives identical numbers at the same elevation in every biome.
 - **Shipping home:** Direct Sun is required for Baroque Biomes; whether it ships merged into Baroque Biomes or as a stand-alone mod remains open — neither build the stand-alone split nor remove the option until the user decides.
 - Design and migration: `design/RimMandrake/unified_direct_sun_heat_2026-10-19.md`.

@@ -150,7 +150,12 @@ def count_dates(path):
                     tok = bm.group(0).strip("`").split()[0]
                     # Strip leading/trailing punctuation or section refs
                     cand = tok.rstrip(".,;:")
-                    full = os.path.expanduser(cand) if cand.startswith("~") else os.path.join(REPO, cand)
+                    if cand.startswith("~"):
+                        full = os.path.expanduser(cand)
+                    elif re.match(r"^[A-Za-z]:\\", cand):
+                        full = "/mnt/" + cand[0].lower() + "/" + cand[3:].replace("\\", "/")
+                    else:
+                        full = os.path.join(REPO, cand)
                     if os.path.exists(full):
                         in_live_path = True
                     break
