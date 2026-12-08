@@ -591,7 +591,7 @@ def judge(rows, fit, env, tiers, vtex=None):
         r["visible"] = visible
         tier = tiers.get(r["defName"]) if r["kind"] == "plant" else None
         r["tier"] = tier
-        if tier:
+        if tier and cells:
             lo, hi = TIERS[tier]
             if not (lo * 0.95 <= cells <= hi * 1.05):
                 fl.append(("HIGH", "TREE_TIER", "owner tier '%s' (%g-%s cells) but mature %.2f" % (
