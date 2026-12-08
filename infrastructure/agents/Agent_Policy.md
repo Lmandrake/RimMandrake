@@ -37,7 +37,7 @@
 | A **compiler, selftest, validator or hook**, before anyone reads it | **sonnet** |
 | **Another agent**, who re-derives it before acting | **sonnet** |
 | **Nobody**: it becomes a recorded fact that other work cites | **opus** |
-| **Only taste**: art, the world, prose the user reads (pre-read gate: `design/RimMandrake/standing_rulings.md` §Nothing reaches the owner unread) | An **opus** Judgeᴸ (`design/RimMandrake/delegation_policy.md` §4, §6) |
+| **Only taste**: art, the world, prose the user reads | An **opus** Judgeᴸ (see `design/RimMandrake/delegation_policy.md` §4, §6 and `design/RimMandrake/standing_rulings.md` §Nothing reaches the owner unread) |
 
 - When no catcher can be named, use the **Nobody** row: opus. "It'll be obvious" is not a catcher.
 

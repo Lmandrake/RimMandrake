@@ -47,7 +47,7 @@
 3. **The pass at the user's walk** stays the user's. The user's judgement of gameplay, fun, theme and UI also stays the user's. The pipeline ends at the user's walk (maturation Stage 8). `maturation.owner_event` takes only an OWNER event that carries the user's words or the user's card; it never takes a ruling.
 4. **Spending money or a purchase** stays the user's. Nothing here buys capacity. A wider budget inside the account lines (`./acct plan`) is not a purchase.
 5. **Publishing outside the private repos** stays the user's. The restriction covers a Steam Workshop upload and a public post.
-6. **Starting faction work** stays the user's. No date and no Conductor act starts it (`standing_rulings.md` §Mod Design Versions use Semantic Versioning). The Conductor still classes a ticket that may be faction work (`CLAUDE.md` §No faction work starts until the user says so).
+6. **Starting faction work** stays the user's (details and Tribes hold: see `design/RimMandrake/standing_rulings.md` §Mod Design Versions use Semantic Versioning).
 
 ### Everything else is the Conductor's to do, mindfully
 - Everything outside the six acts is open to the Conductor window (seat BENCH, with no `RM_ROLE_UNIT`), and to nobody else. No helper, other seat, role run or tickᴸ gains any act from this list.
@@ -58,7 +58,7 @@
   - advancing a mod past a stage gate when the evidence says pass, with `maturation.py advance <Mod> --to <stage> --conductor-decision "<the decision and its evidence>"` (`exit_met_clause` / `conductor_decides`, `selftest_maturation_game_only_exit.py`);
   - lifting a Hold (`standing_rulings.md` §Owner hold), re-freezing the `official` dump, re-validating a hashed section, and running `broadcast.py`;
   - raising a cap, `N` (the helper slots of a seat) or a stage ceiling (the spend limit of one stage) inside the account lines, with no capacity kept for the user's evenings (`standing_rulings.md` §Account and capacity budget);
-  - moving a change to a mod's Polish list, deciding whether a change goes in the current Design Version or the next, or opening a mod's next Design Version (`standing_rulings.md` §Mod Design Versions use Semantic Versioning);
+  - Design Version Polish moves, current-vs-next filing, and next-version scope opening: see `design/RimMandrake/standing_rulings.md` §Mod Design Versions use Semantic Versioning;
   - making a cut decision, or overturning a ruling (exception: declined ship ideas before the ship lens stay out unless the user brings one back by name, `design/RimMandrake/biome_rulings.md`).
 - **Four mindful acts carry `lost:` and `undo:` in `--why`:** each of `lost: <what is lost if the act is wrong>` and `undo: <how it is undone>` has at least three words, and the gate refuses an empty or one-word why. The four acts are:
   - cutting the user's OWNER bridge holdᴸ inside 20 minutes;
@@ -71,7 +71,7 @@
 - **The user's cards.** The Conductor first reviews every question card bound for the user. The review checks two things: whether the act is one of the six, and whether concrete evidence argues against the obvious answer (Evidence-for-Ask, §1). If the act is not one of the six and no such evidence exists, the Conductor acts now (present or away). The Conductor then alerts the user with one digest line that holds the undo (`--why` carries the undo). A card's subject no longer stays the user's only because an older rule called it the user's. Only three kinds of card reach the user:
   - a card about one of the six acts;
   - a card that carries its evidence against the obvious answer;
-  - the weekly card of due Pre-Design Concepts, which is offered only while the user is present, never waits, and leaves the concepts asleep when it has no answer (`standing_rulings.md` §Mods keep their own state).
+  - the weekly card of due Pre-Design Concepts (once per ISO week `rm-crystallize.timer` writes `PRE-DESIGN CONCEPTS: card due` via `pre_design_concepts.py due` / `offered` and `roles/conductor_cards/design_talk.md`; offered only while present, never waits).
 - Apart from the weekly concept card, a card that reaches the user never times out into a decision; its ask says what the user must see to decide.
 - **What is not changed here:**
   - This policy does not override the user's personal instructions (`~/.claude/CLAUDE.md`) or other repos; the ban on `push --force` and history rewrites still binds every agent, the Conductor included.
@@ -106,7 +106,7 @@
 ## 4. Asking another agent — the judge protocol
 
 1. **A different agent decides.** The maker never judges its own output. The judge is a fresh subagent spawned for the call with no maker context. Show the judge only the artifact(s), the written constraints and the question.
-2. **Model per `Agent_Policy.md`.** Calls on art, calls on the world, and any call that no later check catches use the opus rows of `Agent_Policy.md`.
+2. **Model:** follow `infrastructure/agents/Agent_Policy.md`.
 3. **The brief is written, not remembered.** For art and cosmetic calls, the brief is `design/RimMandrake/art_judge_brief.md`. If the subject has a canon entry, add it (`## Must show`, `## Engine limits`). For design calls, the brief holds the criteria of the item and the design doc that governs it. Every brief also quotes every standing ruling that the call touches.
 4. **The judge returns `KEEP` or `REDO` for each artifact, with reasons.** Each `REDO` quotes the violated constraint and its source. The judge returns `UNSURE` when the written constraints do not decide an artifact; the brief's format defines `UNSURE`.
 5. **The maker does not overrule a REDO.** The maker may ask a *new* judge once more, with a written rebuttal. The second verdict stands. Two UNSUREs, or a subject still REDO after three rounds, go to the user's set, flagged (§6).
@@ -136,11 +136,10 @@
 
 ## 6. What reaches the user — the review from a stronger place
 
-- Give the user only a **curated, pre-judged set** for review, never raw output. Nothing reaches the user unread.
-- Every sheet sent to the user carries its `<stem>.prereview.json`.
+- Give the user only a **curated, pre-judged set** for review, never raw output (pre-review gate and `<stem>.prereview.json`: `design/RimMandrake/standing_rulings.md` §Nothing reaches the owner unread).
 - Put only these items in the set: judge-KEEP art with the verdict lines beside each picture, and rows flagged *split* (two UNSUREs), *stuck* (three REDO rounds), *kept-but-flagged* or *replaced your kept art* (§2.2).
 - Send the set only in the forms the user already reviews: a review sheet that is truly new and passes its gates (`rimworld-review-sheets`); a phone set (full-res alone, true scale, facings); or an in-game review map for visuals that a look decides.
-- Art runs on its own schedule (`standing_rulings.md` §Art runs on its own schedule): art judging and installation run on their own schedule, and nothing else waits on an art pick.
+- Art schedule: `design/RimMandrake/standing_rulings.md` §Art runs on its own schedule.
 - A seat may install delegated art before the user's review.
 - Record the user's ruling at the review as the user's, with `--owner-said`. A keep ruling by the user makes the picture user-kept.
 - Scope: every art review sheet, phone set and visual review map sent to the user.

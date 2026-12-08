@@ -25,7 +25,8 @@
 - Find-out work keeps the current pipeline process until the 14-day `direct_record.py count` table is before the Conductor and the user.
 - Normal operations (standard pipeline events, standard processes, frequent occurrences) never need the user or the Conductor to step in; both are for extraordinary things. When one of them is there, that person's act counts and replaces pipeline ceremony.
 - Bring direct work into the record in the same sitting. The records are the single sources of truth: the mod's own state (version, bars, test rows, description), tickets, and pipeline component pages. Close finished tickets and correct changed ones. Neither line does work again because the other line did not tell it. When direct work and a pipeline record disagree, the record is wrong: correct it. No pipeline gate refuses, delays, repeats or judges again what the direct line did.
-- The Workshop list (rimflow ledger) is the record of what is owed outside a mod, with no constant ticket updating and no killing an agent to start a new one. Unfinished direct work stays as one line marked as the direct line's (the pipeline starts nothing on it). Open and close known jobs in one line (`rimflow direct open|close`; `detached_helper.py launch --direct`); one worker holds a job from start to end.
+- For where mod state and non-mod owed work live, read `design/RimMandrake/standing_rulings.md` §Mods keep their own state; all other work goes in the one list; the pipeline works the list.
+- On the direct line, skip constant ticket updating and never kill an agent to start a new one. Keep unfinished direct work as one ledger line marked for the direct line (the pipeline starts nothing on it). Open and close known jobs in one line (`rimflow direct open|close`; `detached_helper.py launch --direct`); one worker holds a job from start to end.
 - Mark each direct-line item `mine` or `open` (`--direct` defaults to `mine`; change with `rimflow direct mark <id> mine|open`). Never offer or launch a `mine` item; launch an `open` item once by one worker.
 - Before a known job that changes code closes, one fresh reader that did not make the change reads the changed files once (`fresh_reader.py read --fix <sha> <path>...`). Jobs changing only text, data, art or records close with no read. A file flagged by this reader and not read again is fine; the reader never refuses a direct job for form.
 - Until the pipeline can perform a step that needs a manual act, move content on both lines; automate the step as soon as its method is known.
@@ -42,7 +43,7 @@
 - When the user is present, do what the user says. For calls outside the six acts, follow `design/RimMandrake/delegation_policy.md` §1 and §2.
 - **See it, fix it, then.** Every seatᴸ and helper makes a known, small fix on the spot (a proof argument, live line, timeout, packageId, worded criterion, or unanswered hold whose answer exists), publishes it, runs the remaining check, and closes the item. Never write a diagnosis onto a ticket in place of the fix, and send an item back to a build only if real build work remains.
 - For Tweaks, direct-line reads, Test 1 / Test 2 ("Touching code has a cost; if you see it, do it"), wrong-check repairs, and in-sitting mod fixes, read `design/RimMandrake/standing_rulings.md` §Touching code has a cost; if you see it, do it and §A small change can land after an offline check.
-- **A fix that needs a game takes any free game:** `rimflow bridge take --idle-ok`, with `--host` or `RM_GAME_INSTANCE` for a game other than ArchBig (`design/RimMandrake/standing_rulings.md` §There are several live games and §The bridge is passed through one file).
+- For live-game fixes taking any free game, read `design/RimMandrake/standing_rulings.md` §There are several live games and §The bridge is passed through one file.
 
 ## The expensive list — the only things that get ceremony
 
@@ -66,7 +67,7 @@
 
 ## Queue
 
-- Write an itemᴸ as one line: `RIMMANDRAKE_VERB_INTENTION_TWIST · lane · the ask` (lane = seat named by `rimflow file --for`). Check names with `rimflow namecheck` (`design/RimMandrake/ticket_naming_2026-10-10.md`). Avoid legacy codes like `C6`, `A5`, or `Lane A2` (`block_agent_coded_name.py`).
+- Write an itemᴸ as one line: `RIMMANDRAKE_VERB_INTENTION_TWIST · lane · the ask` (lane = seat named by `rimflow file --for`). Check names with `rimflow namecheck` (`design/RimMandrake/ticket_naming_2026-10-10.md`). Avoid legacy codes like `C6`, `A5`, or `Lane A2` (`block_agent_coded_name.py`); the registry Id stays `rimmaster`, and existing `RIMMASTER_*`, `SUBJECT_INTENT_TWIST`, `…_1`, and `B*`/`C*`/`D*`/`W*` names stay valid and are never renamed.
 - Give optional prose only to an expensive-list item (`infrastructure/state/items/<ID>.md`). On close/drop/supersede, move prose to `infrastructure/state/items/closed/<ID>.md` so `items/*.md` stays the live set (`rimflow show` reads both).
 - Write the ledger (`events.jsonl` + per-seat `ledger/events/<SEAT>.jsonl`) only through `rimflow`. Never edit gitignored `queue/<SEAT>.md` views; read them via `rimflow queue <SEAT>`.
 - **ANY SEAT ENDS AN ITEM IT FINDS DEAD**, the moment it finds it (completed, totally invalidated, superseded, or no longer worth activity) — do not route to the owning seat, do not use `--owner-said`, do not ask.
@@ -116,7 +117,7 @@
 ## Instruments, in order — and dumps decay
 
 - Use instruments in this order: **RimSage** (`mcp__rimsage__*`, defs and engine C# with no load), then **`measure`/the def dump** (post-patch truth; every answer is `MEASURED`, `UNMEASURED` or `REFUSED`, never a bare scan number), then **quicktest via bridge**, then **cold load**.
-- **Check dump/harvest currency by fingerprint, never by timestamp.** The frozen `official` dump is the design target; re-freezing it is the user's or Conductor's act (`design/RimMandrake/delegation_policy.md` §2).
+- Dump/harvest currency and re-freezing the frozen `official` dump: see `design/RimMandrake/standing_rulings.md` §Facts you cannot guess and `design/RimMandrake/delegation_policy.md` §2.
 - Engine and patch silent-failure traps: `design/RimMandrake/standing_rulings.md` §Facts you cannot guess. Test selection policy: `design/RimMandrake/testing_policy_2026-10-28.md` (`src/RimMandrake/rimflow/testing_policy.json`).
 
 ## How we debug
@@ -128,7 +129,7 @@
 ## Game state and the bridge
 
 - Record a user-stated game state with `./game --said "<the user's words>" up|down|loading`; record your own restart with `./game --why "<your reason>" <state>` (never `--said`). Never infer game state — run bare `./game` to measure and correct the ledger.
-- Only the user and the Conductor run `broadcast.py`, except that a seat may relay game state via `./game` (writes ledger only; peers read from `rimflow next`).
+- For `broadcast.py` authority and stamp-only game-state relays, read `design/RimMandrake/standing_rulings.md` §The bridge is passed through one file and `design/RimMandrake/delegation_policy.md` §2.
 - Config files (including `ModsConfig.xml`) never wait for RimSort or the game; only assemblies need the game down because of the OS lock.
 - For live game locks, bridge holds, authority fields, and the flight-testing ban, read `design/RimMandrake/standing_rulings.md` §There are several live games, §The bridge is passed through one file, §If it flies in the fiction, it flies in the game, and `design/RimMandrake/delegation_policy.md` §2.1, §3.
 

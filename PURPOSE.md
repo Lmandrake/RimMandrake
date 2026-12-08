@@ -37,7 +37,7 @@ Its low consequence and step-by-step legibility make agent behaviour more unders
 - **Design Versionsᴸ.** Separate Convergentᴸ refinements from Divergentᴸ vision shifts per mod (`design/RimMandrake/standing_rulings.md` §Mod Design Versions use Semantic Versioning) so a pipeline cannot quietly redefine success.
 - **Refusal as a first-class artifact.** Require structured refusals with repair paths (`design/RimMandrake/standing_rulings.md` §A fault of form is repaired where it is found).
 - **Delegation boundaries, explicitly.** Test where human vs agent authority belongs (`design/RimMandrake/delegation_policy.md` §1–§3), keeping delegated calls distinct from user approvals.
-- **Instrument distrust.** Treat a confident wrong measurement tool as the primary hazard (`infrastructure/state/facts/instrument_traps.md`; `design/RimMandrake/standing_rulings.md` §Broken tests are expected).
+- **Instrument distrust.** See `infrastructure/state/facts/instrument_traps.md` and `design/RimMandrake/standing_rulings.md` §Broken tests are expected.
 - **Proof over assertion.** Prove changes with functional scripts and offline checks first, then liveᴸ via the Bridgeᴸ and scripted sittings on two machines where offline checks cannot observe the fault, including screenshots a human can inspect.
 - **Pipelines that fix themselves.** Let the pipeline repair defects in its own machinery rather than handing them off (`design/RimMandrake/standing_rulings.md` §Stops that the work did not cause).
 - The orchestration strategy in use is the **Maturation Pipeline**ᴸ, whose work unit is a whole versioned mod (`design/specs/2026-11-13-maturation-pipeline.md`).
