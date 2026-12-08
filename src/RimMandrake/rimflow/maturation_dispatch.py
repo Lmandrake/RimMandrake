@@ -132,8 +132,10 @@ The program never judges, rejects or sends a mod back, never takes the bridge or
 The reading (<RM_DISPATCHER_STATE>/maturation/reading.json, RM_MATURATION_DISPATCH_DIR overrides the folder) carries
 idle_owed_max_min: the longest an advancing mod at the offline build has had work owed (build, a hand step, or ready to
 advance) with nothing running on it. ops_watch's maturation family reads it; OPS_MATURATION_IDLE_ADVANCING_MOD is its one
-fixed alarm (over 60 min). A mod first seen owed counts its idle time from the latest of its last run's end, its
-stage's since and the last tick that held or paused it.
+fixed alarm (over 60 min). A mod's idle clock counts only time spent idle-owed at offline_build: it stops and records
+benched_at on every tick where the mod is live, launched, settling, queued as a whole job, held, paused, owner-waiting,
+planned, rested, or outside offline_build/OWED, and never starts earlier than the latest of its last run's end, its
+stage's since, benched_at and last_run.ended_seen.
 Selftest: selftest_maturation_dispatch.py (fake launcher, temp tree); selftest_maturation.py --launch for slice 4.
 """
 import argparse
@@ -206,6 +208,8 @@ ALARM_NAME = "OPS_MATURATION_IDLE_ADVANCING_MOD"
 CLONE_ALARM_NAME = "OPS_DISPATCH_CLONE_BEHIND_UNSTICK"     # ops_watch_rules.json: maturation.clone_behind_min > 15
 ITEM = "RIMMANDRAKE_WIRE_DISPATCH_TO_LAUNCH_BUILDERS_MODS_SAT_IDLE"
 OWED = ("build", "certificate", "hand step", "ready to advance")
+NON_IDLE_KLASSES = ("paused", "owner", "planned", "held", "rested")
+NON_IDLE_DECISIONS = ("launched", "would_launch", "settling", "whole_job_queued")
 ONES = ("ZERO ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE TEN ELEVEN TWELVE THIRTEEN FOURTEEN FIFTEEN SIXTEEN "
         "SEVENTEEN EIGHTEEN NINETEEN").split()
 TENS = "_ _ TWENTY THIRTY FORTY FIFTY SIXTY SEVENTY EIGHTY NINETY".split()
@@ -2042,7 +2046,7 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
         if cfg.get("_pin"):
             row["pin"] = cfg["_pin"]
         if f.get("stage") == "blind_challenge":
-            s.pop("owed_since", None)
+            bench(st, [mod], now)
             s.pop("watch", None)
             if decide_blind(cfg, s, f, row, put, now, account, live_total, releases, fx=fx):
                 # a zero-token rerun, a non-Claude whole job, or a look riding beside a live builder run takes no Claude slot
@@ -2051,7 +2055,7 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
                 launches.append(mod)
             continue
         if f.get("stage") == "in_game":
-            s.pop("owed_since", None)
+            bench(st, [mod], now)
             s.pop("watch", None)
             if decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge, releases, games_of, fx=fx):
                 if row.get("cert_reds"):            # the offline builder on red deciders: a Claude slot if Claude, no game
@@ -2065,7 +2069,7 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
                 launches.append(mod)
             continue
         if f.get("stage") != "offline_build":
-            s.pop("owed_since", None)
+            bench(st, [mod], now)
             s.pop("watch", None)
             put("not_offline", "stands at %s; only the offline build, the blind challenge and in-game acceptance "
                 "launch from here%s" % (
@@ -2104,7 +2108,7 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
                                   "unit": live[0], "attempt": wl.get("attempt"), "host": wl.get("host"),
                                   "state": "sent", "at": prev_wj.get("at") or now, "refused": s["watch"]["refused"],
                                   "ids": s["watch"]["ids"], "fp": s["watch"].get("fp"), "fails": fails_prev}
-            s.pop("owed_since", None)
+            bench(st, [mod], now)
             if f.get("owed") == "ready to advance" and set(live) <= builder_units(s):
                 # a stage is a report card: the Offline build card's exit is met while its builder run lives; the
                 # program completes the card (autocard), and the run goes on to the next card: nothing launches on the
@@ -2121,6 +2125,7 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
             continue
         whole_queued = f.get("whole_queued") or []
         if whole_queued:
+            bench(st, [mod], now)
             q = whole_queued[0]
             qprov = q.get("provider") or prov
             qwhy = q.get("why") or "waiting for pickup"
@@ -2153,6 +2158,7 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
                 and 0 <= now - le < settle):
             # a 60 s tick can land seconds after the unit ends, before its published files reach this clone: the refused
             # count read now may still be the old one. Keep the watch, judge it on a later tick.
+            bench(st, [mod], now)
             put("settling", "run %s ended %d s ago; its result is judged %d s after the end, not before" % (
                 s["watch"].get("unit"), now - le, settle))
             continue
@@ -2234,14 +2240,20 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
                     s["stopped"] = {"ids": ids, "at": now, "why": "run %s ended and %s" % (w.get("unit"), pwhy)}
         owed = f.get("owed")
         if owed in OWED:
+            # benched_at: the last tick that held, paused, ran, queued or launched the mod (bench()); ended_seen:
+            # when a watched run was last seen ended. Neither a stale owed_since nor a delayed host_end can drag the
+            # idle clock back across non-idle time (OPS_MATURATION_IDLE_ADVANCING_MOD_CBFQ_PJIH).
+            ended_seen = (s.get("last_run") or {}).get("ended_seen")
+            cands = [x for x in (f.get("last_end"), _ts(f.get("since")), s.get("benched_at"), ended_seen)
+                     if isinstance(x, (int, float))]
+            floor = max(cands) if cands else None
             if not s.get("owed_since"):
-                # benched_at: the last tick that held or paused the mod (bench()); its idle time starts no earlier
-                cands = [x for x in (f.get("last_end"), _ts(f.get("since")), s.get("benched_at"))
-                         if isinstance(x, (int, float))]
-                s["owed_since"] = max(cands) if cands else now
+                s["owed_since"] = floor if floor is not None else now
+            elif floor is not None and floor > s["owed_since"]:
+                s["owed_since"] = floor
         else:
-            s.pop("owed_since", None)
-        row["idle_min"] = round((now - s["owed_since"]) / 60) if s.get("owed_since") else 0
+            bench(st, [mod], now)
+        row["idle_min"] = max(0, round((now - s["owed_since"]) / 60)) if s.get("owed_since") else 0
         if owed == "blocked":
             what = ", ".join(f.get("other_refusals") or [])
             if (f.get("other_refusals") or []) == ["road_back_items"]:
@@ -6374,7 +6386,7 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
                         "ours": True, "fp": row.get("bar_fp"), "whole_job": True, "provider": prov,
                         "item": item, "attempt": res.get("attempt"),
                     }
-                s.pop("owed_since", None)
+                bench(st, [mod], now)
                 s.pop("launch_retry", None)
                 row.update(decision="launched", unit=unit, item=item, provider=prov,
                            why="%s; %s" % (text, res.get("why") or "queued"))
@@ -6434,7 +6446,7 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
                                                  "version": row.get("version")})
             s["watch"] = {"unit": unit, "refused": row["refused"], "ids": row["refused_ids"], "at": now, "ours": True,
                           "fp": row.get("bar_fp")}
-            s.pop("owed_since", None)
+            bench(st, [mod], now)
             s.pop("launch_retry", None)
             row.update(decision="launched", unit=unit, item=item, why=text)
             known.add(item) if isinstance(known, set) else None
@@ -6700,10 +6712,19 @@ def reap_dead(seen, now, reap=None, boot=None, record=None):
     return said
 
 
+def _is_idle_owed(r):
+    """True when row `r` is an advancing offline-build mod currently counted as idle-owed (nothing running, nothing
+    launched, not paused/held/owner/planned/rested/settling/whole_job_queued)."""
+    return (r.get("stage") == "offline_build"
+            and r.get("owed") in OWED
+            and not r.get("live")
+            and r.get("decision") not in NON_IDLE_DECISIONS
+            and r.get("klass") not in NON_IDLE_KLASSES
+            and not r.get("pipeline_paused"))
+
+
 def reading(cfg, rows, now):
-    owed = [r for r in rows if r.get("stage") == "offline_build" and r.get("owed") in OWED and not r.get("live")
-            and r.get("decision") not in ("launched",) and r.get("klass") not in ("paused", "owner", "planned")
-            and not r.get("pipeline_paused")]     # a paused mod is idle by plan: no idle alarm
+    owed = [r for r in rows if _is_idle_owed(r)]
     mx = max([r.get("idle_min") or 0 for r in owed] or [0])
     over = [r["mod"] for r in owed if (r.get("idle_min") or 0) > cfg.get("idle_alarm_min", 60)]
     return {"schema": 1, "at": now, "at_pac": pac(now), "enabled": bool(cfg.get("enabled")),
@@ -7856,6 +7877,14 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
     if apply:
         book_refunds(st, rows, now)
     AUT.classify(cfg, st, rows, now)
+    # Every mod not currently counted as idle-owed stops its idle clock here so non-idle time (paused/blind/stopped,
+    # held/control_off/not_advancing, owner, planned, rested, launched by autonomy, live, whole_job_queued, settling)
+    # is never billed as idle minutes when it later returns to waiting (OPS_MATURATION_IDLE_ADVANCING_MOD_CBFQ_PJIH).
+    for r in rows:
+        if not _is_idle_owed(r):
+            bench(st, [r["mod"]], now)
+            if "idle_min" in r:
+                r["idle_min"] = 0
     for r in rows:      # the forecast's and the status's word for what a launch row starts (launch_kind)
         if r.get("decision") in ("would_launch", "launched"):
             r["launch"] = launch_kind(cfg, r, root)

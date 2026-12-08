@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_maturation_idle_clock.py",
+  "seconds": 16,
+  "inputs": [
+    "src/RimMandrake/rimflow/maturation_dispatch.py",
+    "src/RimMandrake/rimflow/maturation_autonomy.py",
+    "src/RimMandrake/rimflow/selftest_maturation_idle_clock.py"
+  ],
+  "_why": "class guard for OPS_MATURATION_IDLE_ADVANCING_MOD_CBFQ_PJIH: maturation idle clock never bills non-idle time"
+}

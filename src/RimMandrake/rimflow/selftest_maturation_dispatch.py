@@ -787,36 +787,43 @@ def main():
         ok(got.get("m") == "UNMEASURED", "a clone the tick cannot read is UNMEASURED, never 0 (%s)" % got)
         reset()
         rd = MD.tick(root, gss, True, fx=dict(fx, facts=lambda: facts_for(gss)), now=CLOCK, page=False)
-        ok(rd["idle_owed_max_min"] == 0 and rd["mods"]["GimmeSomeSlack"].get("klass") == "paused",
-           "a mod first seen owed but paused (hand step, steward off) is not idle owed (%s min)" % rd["idle_owed_max_min"])
+        ok(rd["idle_owed_max_min"] == 0 and rd["mods"]["GimmeSomeSlack"].get("klass") == "paused"
+           and rd["mods"]["GimmeSomeSlack"].get("idle_min") == 0,
+           "a mod first seen owed but paused (hand step, steward off) is benched and not idle owed (%s / %s min)"
+           % (rd["idle_owed_max_min"], rd["mods"]["GimmeSomeSlack"].get("idle_min")))
         # OPS_MATURATION_IDLE_ADVANCING_MOD_CBFQ_PJIH: WreckedMachines, held until 6:44 PM PST 2026-12-05, read 121 min
-        # idle 4 min after its hold lifted: its idle clock began at its last run's end, inside the hold. A mod's idle
-        # clock starts no earlier than the last tick that held it (or paused it alone).
-        never = rd["mods"]["GimmeSomeSlack"].get("idle_min") or 0
-        ok(never > 2, "a mod never held counts its idle time from its stage's since (%s min)" % never)
+        # idle 4 min after its hold lifted: its idle clock began at its last run's end, inside the hold. A genuinely
+        # waiting mod's idle clock starts from its stage's since when never benched, and no earlier than the last tick
+        # that held or paused it.
+        fw_wait = dict(base, advancing=["FlowWorks"], max_live=0)
+        reset()
+        rd = MD.tick(root, fw_wait, True, fx=dict(fx, facts=lambda: facts_for(fw_wait)), now=CLOCK, page=False)
+        never = rd["mods"]["FlowWorks"].get("idle_min") or 0
+        ok(never > 2 and rd["idle_owed_max_min"] == never,
+           "a waiting mod never held counts its idle time from its stage's since (%s min)" % never)
         reset()
         load_was = MD.OH.load
         try:
-            MD.OH.load = lambda: {"GimmeSomeSlack": {"mod": "GimmeSomeSlack", "date": "2026-12-05",
-                                                     "said": "a planted hold"}}
-            MD.tick(root, gss, True, fx=dict(fx, facts=lambda: facts_for(gss)), now=CLOCK, page=False)
+            MD.OH.load = lambda: {"FlowWorks": {"mod": "FlowWorks", "date": "2026-12-05",
+                                                "said": "a planted hold"}}
+            MD.tick(root, fw_wait, True, fx=dict(fx, facts=lambda: facts_for(fw_wait)), now=CLOCK, page=False)
             MD.OH.load = lambda: {}
-            rd = MD.tick(root, gss, True, fx=dict(fx, facts=lambda: facts_for(gss)), now=CLOCK + 60, page=False)
+            rd = MD.tick(root, fw_wait, True, fx=dict(fx, facts=lambda: facts_for(fw_wait)), now=CLOCK + 60, page=False)
         finally:
             MD.OH.load = load_was
-        got = rd["mods"]["GimmeSomeSlack"].get("idle_min")
-        ok(got is not None and got <= 1,
+        got = rd["mods"]["FlowWorks"].get("idle_min")
+        ok(got is not None and got <= 1 and rd["idle_owed_max_min"] <= 1,
            "a mod whose hold lifted a minute ago reads at most 1 min idle, not the held time (%s min)" % got)
-        entry = {"why": "a planted pause", "by": "test", "at": CLOCK - 600, "mod": "GimmeSomeSlack"}
-        for label, pz in (("paused alone", {"all": None, "mods": {"GimmeSomeSlack": entry}, "error": None, "said": []}),
+        entry = {"why": "a planted pause", "by": "test", "at": CLOCK - 600, "mod": "FlowWorks"}
+        for label, pz in (("paused alone", {"all": None, "mods": {"FlowWorks": entry}, "error": None, "said": []}),
                           ("under a pause of everything", {"all": dict(entry, mod=None), "mods": {}, "error": None,
                                                            "said": []})):
             reset()
-            MD.tick(root, gss, True, fx=dict(fx, facts=lambda: facts_for(gss), pause=lambda now, pz=pz: pz), now=CLOCK,
-                    page=False)
-            rd = MD.tick(root, gss, True, fx=dict(fx, facts=lambda: facts_for(gss)), now=CLOCK + 60, page=False)
-            got = rd["mods"]["GimmeSomeSlack"].get("idle_min")
-            ok(got is not None and got <= 1,
+            MD.tick(root, fw_wait, True, fx=dict(fx, facts=lambda: facts_for(fw_wait), pause=lambda now, pz=pz: pz),
+                    now=CLOCK, page=False)
+            rd = MD.tick(root, fw_wait, True, fx=dict(fx, facts=lambda: facts_for(fw_wait)), now=CLOCK + 60, page=False)
+            got = rd["mods"]["FlowWorks"].get("idle_min")
+            ok(got is not None and got <= 1 and rd["idle_owed_max_min"] <= 1,
                "a mod %s until a minute ago reads at most 1 min idle, not the paused time (%s min)" % (label, got))
     finally:
         for k, v in env_was.items():
