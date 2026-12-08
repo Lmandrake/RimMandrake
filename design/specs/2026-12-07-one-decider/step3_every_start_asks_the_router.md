@@ -1,0 +1,80 @@
+# BOUNDARY: Step 3 — mod stage runs, judges, fresh readers, fast adds and hand launches ask the router
+
+Item `RIMMANDRAKE_ROUTE_MOD_RUNS_JUDGES_HAND_LAUNCHES_STEP_THREE`. Design: `design.md` sections 3 to 7 and `tickets.md`
+section `RIMMANDRAKE_ROUTE_MOD_RUNS_JUDGES_HAND_LAUNCHES_STEP_THREE` beside this page.
+
+Code: `src/RimMandrake/rimflow/work_router.py` (`route_start`, `_route_offer`, `canonical_game`, `game_host`,
+`router_binds_on`), `src/RimMandrake/rimflow/maturation_dispatch.py` (`router_binds_on`, `version_route_for`,
+`climb_mod_version_run`, `decide`, `decide_blind`, `decide_ingame`, `execute`, `launch_stage`, `launch_card_look`),
+`src/RimMandrake/rimflow/judge_beside.py` (`route_judge_look`, `judge_launch_spec`, `look`),
+`src/RimMandrake/rimflow/fresh_reader.py` (`route_fresh_read`, `read_published`),
+`src/RimMandrake/rimflow/fast_add.py` (`route_fast_add`, `launch_argv`, `open_fast_add`),
+`src/RimMandrake/rimflow/detached_helper.py` (`route_hand_launch`, `main`, `_journal_detached_start`).
+Tests: `src/RimMandrake/rimflow/selftest_step_three.py`, `src/RimMandrake/rimflow/selftest_accept_step_three.py`.
+
+## ACCEPTS
+
+- **Switch (`router.binds`)**: controlled by `router.binds` in the control store (`./pipe settings`). With `router.binds`
+  off or unreadable, every start picks by today's rules and reads no router route.
+- **Mod stage runs (`maturation_dispatch.py`)**: with `router.binds` on, a new mod version run asks the router once
+  through `version_route_for` (`work_router.route_start`). That chosen route (`provider`, `machine`, `model`, `effort`,
+  `account`, optional `game` pin) is stored on `st["mods"][mod]["version_route"]` keyed by `(mod, version)` and kept
+  across every report card, stage transition, context-full reload and resume.
+- **Judges and fresh readers (`judge_beside.py`, `fresh_reader.py`)**: with `router.binds` on, each judge look and
+  fresh read asks the router with `blind_judge=True` and the maker's session id(s) (`maker_session`). The router never
+  returns any maker session on the route, and refuses any pinned session that belongs to the maker.
+- **Fast add workers (`fast_add.py`)**: with `router.binds` on, `open_fast_add` asks the router (`route_fast_add`) for
+  the worker route and forwards the routed model, effort, machine, account and game pin without double-routing.
+- **Hand launches (`detached_helper.py launch`)**: with `router.binds` on, a hand launch asks the router
+  (`route_hand_launch`). When `--model` is stated, the router keeps that exact model, adds the open machine and account,
+  and the start records one line in `route_journal.py`. Program launches that already carry a router decision
+  (`RM_ROUTER_DECIDED=1`) do not ask the router again.
+- **Pins**: any named `game`, `machine`, or `session` pin stays fixed. A start pinned to `ArchSmall` is never moved to
+  `ArchBig`; a start pinned to a closed machine waits with that machine's reason.
+- **Mod version run climb (`climb_mod_version_run`)**: on a work failure signature (such as a failed check), a mod
+  version run climbs step 1 only — raising effort on the same run (`effort.effort_next`). Once at top effort, it stops
+  and asks the Conductor rather than starting a fresh run on another provider or model that would discard context.
+- **Holds, stops, game lock and account lines**: owner holds (`mod_owner_hold`), `./pipe` stops (`control.blocked`),
+  game locks (`game_lock`), and account leave lines bind on every routed start.
+
+## DOES NOT SURVIVE (not promised)
+
+- **Automatic cross-provider or cross-model climb of a mod version run.** Throwing away a live mod version run's
+  context for a fresh run on another provider or model stays a Conductor decision.
+- **Switching `router.binds` on globally.** The switch stays at its control-store value; turning it on or off is a
+  Conductor or user act.
+
+## PROMISES
+
+- **mod_version_run_asks_the_router_once.** With `router.binds` on, starting a mod version run asks the router once and
+  stores the route for `(mod, version)`. Subsequent report cards and stages of that same version run reuse the stored
+  route and never call the router again.
+- **resume_keeps_the_route.** Resuming a mod version run (or rotating into a fresh session after a full context for the
+  same version run) keeps the stored route (provider, model, effort, machine, account) and does not call the router
+  again.
+- **judge_route_is_blind_to_the_maker.** A judge (`judge_beside.py`) or fresh reader (`fresh_reader.py`) asks the
+  router with the maker's session id(s) excluded; the router never returns the maker's session and refuses any request
+  whose session pin matches a maker session.
+- **stated_model_of_a_hand_launch_is_kept.** A hand launch (`detached_helper.py launch`) that names `--model` (such as
+  `--model opus`) keeps that stated model; the router never overrides it to another model or provider, adds the open
+  machine and account, and records the start in `route_journal.py`.
+- **pin_is_never_moved.** A start pinned to a game (such as `ArchSmall`), a machine, or a session keeps that exact pin.
+  If the pinned game or machine is busy, held, stopped or closed, the start waits with that reason and is never moved
+  to another game (such as `ArchBig`) or another machine.
+- **mod_run_climb_is_effort_only.** When a check fails on a mod version run, `climb_mod_version_run` raises the effort
+  one step on the same model and run (`effort.effort_next`) and starts no fresh run. Once at top effort, it hands off to
+  the Conductor instead of starting a fresh run on another provider or model.
+- **holds_and_stops_bind.** An owner hold (`mod_owner_hold`), a `./pipe` stop (`control.blocked`), a game lock, or an
+  account at its leave line blocks the start and returns its exact reason; no route is granted and nothing starts.
+
+## LIMITS
+
+- **Mod-run climb depth = 1 step kind (effort only).** Danger: escalating a mod version run to a fresh run on another
+  provider or model throws away accumulated version context without the Conductor's decision.
+
+## Offline simulation: yes
+
+`selftest_step_three.py` and `selftest_accept_step_three.py` run the real code of `work_router.py`,
+`maturation_dispatch.py`, `judge_beside.py`, `fresh_reader.py`, `fast_add.py` and `detached_helper.py` against fake
+clocks, fake snapshots, fake launchers, fake control/hold/game-lock doors and temporary state folders/journals. No live
+ledger, control store, route journal, systemd unit or game is touched.

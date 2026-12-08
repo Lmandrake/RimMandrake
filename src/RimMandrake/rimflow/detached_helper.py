@@ -4392,6 +4392,75 @@ def open_direct(args):
     return None, text, iid
 
 
+HAND_ROUTER_FX = None      # a test's stand-in for router.binds / snapshot / holds / stops on hand launches
+
+
+def route_hand_launch(args, env, *, model_stated=False, router_fx=None):
+    """Ask the work router for a hand-launch route when `router.binds` is on (Step 3).
+
+    Returns:
+      - None when `router.binds` is off, or when the caller already carries a router decision
+        (`RM_ROUTER_DECIDED=1` or a mod version run resume carrying `RM_MOD_VERSION_ROUTE`).
+      - `{"ok": True, "route": <route dict>}` when the router grants a route (keeping any stated `--model`).
+      - `{"ok": False, "why": <reason>, "route": <wait dict>}` when the router refuses/waits (hold, stop,
+        closed pinned machine/game, account line, unknown model).
+    """
+    env = env or {}
+    if env.get("RM_ROUTER_DECIDED") == "1":
+        return None
+    if getattr(args, "resume", None) and env.get("RM_MOD_VERSION_ROUTE"):
+        return None
+    rfx = dict(HAND_ROUTER_FX or {})
+    if router_fx:
+        rfx.update(router_fx)
+    import work_router as WR
+    if "router_binds" in rfx:
+        on = bool(rfx["router_binds"]() if callable(rfx["router_binds"]) else rfx["router_binds"])
+    else:
+        on, _ = WR.router_binds_on()
+    if not on:
+        return None
+    pin_machine = getattr(args, "host", None)
+    if pin_machine and str(pin_machine).strip().lower() == "local":
+        pin_machine = WR.ARCH
+    pin_game = run_game(getattr(args, "item", None), env)
+    pin_session = getattr(args, "resume", None)
+    pins = {}
+    if pin_game:
+        pins["game"] = pin_game
+    if pin_machine:
+        pins["machine"] = pin_machine
+    if pin_session:
+        pins["session"] = pin_session
+    stated_model = getattr(args, "model", None) if model_stated else None
+    req = {
+        "item": getattr(args, "item", None) or "hand_launch",
+        "kind": env.get("RM_WORK_KIND") or "hand_launch",
+        "mod": env.get("RM_CONTROL_MOD"),
+        "stage": env.get("RM_CONTROL_STAGE"),
+        "needs": "bridge" if pin_game else "offline",
+        "keep_model": bool(model_stated and stated_model),
+        "pins": pins,
+        "despite_off": getattr(args, "despite_off", None),
+        "ordered_fix": getattr(args, "ordered_fix", None),
+    }
+    if stated_model:
+        req["model"] = stated_model
+    if getattr(args, "effort", None):
+        req["effort"] = args.effort
+    if "router_route" in rfx:
+        route = rfx["router_route"](req)
+    else:
+        route = WR.route_start(
+            req, snapshot=rfx.get("router_snapshot"), binds=True,
+            holds=rfx.get("holds"), stops=rfx.get("stops"), game_lock=rfx.get("game_lock"),
+        )
+    if not isinstance(route, dict) or not route.get("provider"):
+        why = (route or {}).get("why") if isinstance(route, dict) else "router returned no route"
+        return {"ok": False, "why": str(why or "no open route"), "route": route}
+    return {"ok": True, "route": route}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -4409,7 +4478,7 @@ def main(argv=None):
     g = a.add_mutually_exclusive_group(required=True)
     g.add_argument("--brief")
     g.add_argument("--brief-file")
-    a.add_argument("--model", default="sonnet")
+    a.add_argument("--model", default=None)
     a.add_argument("--effort", metavar="LEVEL", help="the run's effort, at or over its model's floor (Fable: low; Opus, "
                                                      "Sonnet: high); a Fable Rescue passes high; default: the table in "
                                                      "rimflow/effort.py for its model")
@@ -4485,6 +4554,9 @@ def main(argv=None):
         code = run_card_unit(rec, args.argv[1:])
         return 128 - code if code < 0 else code
     if args.cmd == "launch":
+        model_stated = args.model is not None
+        if args.model is None:
+            args.model = "sonnet"
         brief = args.brief
         if args.brief_file:
             with open(args.brief_file, encoding="utf-8") as fh:
@@ -4541,6 +4613,22 @@ def main(argv=None):
             print(mods_held)
             return 2
         park_extra = dict(park_extra, **mods_extra, **off_extra)
+        routed = route_hand_launch(args, env, model_stated=model_stated)
+        if routed is not None:
+            if not routed["ok"]:
+                print("REFUSED: %s" % routed["why"])
+                return 2
+            r_choice = routed["route"]
+            if r_choice.get("model"):
+                args.model = r_choice["model"]
+            if r_choice.get("effort") and not args.effort:
+                args.effort = r_choice["effort"]
+            if r_choice.get("account"):
+                env.setdefault("RM_PICKED_ACCOUNT", str(r_choice["account"]))
+            if r_choice.get("machine") and not args.host and not args.resume:
+                if str(r_choice["machine"]).strip().lower() not in ("archmagi", "local"):
+                    args.host = r_choice["machine"]
+            park_extra = dict(park_extra, why_chosen=r_choice.get("why"), router_route=r_choice)
         if args.host and args.host.strip().lower() not in ("archmagi", "local"):
             return launch_on_host(args, brief, env)
         budget, carried = args.budget_usd, ""

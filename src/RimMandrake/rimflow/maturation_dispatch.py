@@ -304,6 +304,151 @@ def steward_provider(cfg, mod=None):
     return _resolve_provider((cfg or {}).get("steward_provider"), mod=mod, label="steward_provider")
 
 
+def router_binds_on(fx=None):
+    """-> (on, why) for the `router.binds` switch (Step 3)."""
+    fx = fx or {}
+    if "router_binds" in fx:
+        try:
+            val = fx["router_binds"]() if callable(fx["router_binds"]) else fx["router_binds"]
+            return (True, "on") if val is True else (False, "router.binds is off")
+        except Exception as exc:  # noqa: BLE001
+            return False, "COULD NOT LOOK: router.binds (%s)" % exc
+    import list_dispatch as LD
+    return LD.router_binds_on()
+
+
+def version_route_for(s, mod, version, request, *, now=None, fx=None):
+    """One route for one mod version run (Step 3).
+
+    With `router.binds` on:
+      - If `s["version_route"]` already holds a chosen route for `(mod, version)`, REUSE it without asking the
+        router again (holds, stops and pinned game locks are still checked on every card/stage/resume).
+      - Otherwise ask the router ONCE for `(mod, version)` via `fx["router_route"]` or `work_router.route_start`.
+        If the router grants a route, persist it on `s["version_route"]`. If it waits (hold, stop, closed pin,
+        account line), persist nothing and return the wait.
+    """
+    import work_router as WR
+
+    fx = fx or {}
+    on, why = router_binds_on(fx)
+    if not on:
+        return {"bound": False, "provider": None, "why": why}
+    ver = str(version or "")
+    req = dict(request or {})
+    req.setdefault("item", "mod:%s:%s" % (mod, ver or "current"))
+    req.setdefault("kind", "mod_stage")
+    req.setdefault("mod", mod)
+    req.setdefault("version", ver)
+    pins = dict(req.get("pins") or {})
+    pin_game = WR.canonical_game(pins.get("game") or req.get("pin_game") or req.get("game"))
+    if pin_game:
+        pins["game"] = pin_game
+    req["pins"] = pins
+
+    existing = s.get("version_route") if isinstance(s, dict) else None
+    if (isinstance(existing, dict) and str(existing.get("version") or "") == ver
+            and existing.get("provider")):
+        # Holds, ./pipe stops and pinned game locks still bind even when reusing the version route.
+        eff_game = pin_game or existing.get("game")
+        hold_why = WR._check_start_hold(mod, holds=fx.get("holds"))
+        if hold_why:
+            return {"bound": True, "reused": True, "provider": None, "machine": None, "account": None,
+                    "model": None, "effort": None, "held": True, "why": hold_why, "game": eff_game}
+        stop_why = WR._check_start_stop(req, pin_game=eff_game, stops=fx.get("stops"))
+        if stop_why:
+            return {"bound": True, "reused": True, "provider": None, "machine": None, "account": None,
+                    "model": None, "effort": None, "stopped": True, "why": stop_why, "game": eff_game}
+        if eff_game:
+            gl_why = WR._check_start_game_lock(eff_game, game_lock=fx.get("game_lock"))
+            if gl_why:
+                return {"bound": True, "reused": True, "provider": None, "machine": None, "account": None,
+                        "model": None, "effort": None, "game": eff_game,
+                        "why": "pinned game %s waits: %s" % (eff_game, gl_why)}
+        out = dict(existing, bound=True, reused=True)
+        if eff_game:
+            out["game"] = eff_game
+        return out
+
+    if "router_route" in fx:
+        route = fx["router_route"](req)
+    else:
+        route = WR.route_start(
+            req, snapshot=fx.get("router_snapshot"), binds=True,
+            holds=fx.get("holds"), stops=fx.get("stops"), game_lock=fx.get("game_lock"),
+        )
+    if not isinstance(route, dict) or not route.get("provider"):
+        wait = dict(route) if isinstance(route, dict) else {"provider": None, "why": "router returned no route"}
+        wait.setdefault("bound", True)
+        wait.setdefault("reused", False)
+        return wait
+
+    stored = {
+        "version": ver,
+        "provider": route["provider"],
+        "machine": route.get("machine"),
+        "account": route.get("account"),
+        "model": route.get("model"),
+        "effort": route.get("effort"),
+        "game": route.get("game") or pin_game,
+        "why": route.get("why"),
+        "at": now if now is not None else time.time(),
+        "climb_step": 0,
+    }
+    if isinstance(s, dict):
+        s["version_route"] = stored
+    return dict(stored, bound=True, reused=False)
+
+
+def climb_mod_version_run(s, mod, reason, *, failed_check=True, now=None):
+    """Mod version run climb (Step 3): effort step only on the same run.
+
+    - On a non-work fault (`failed_check=False`), returns `act='none'` without changing effort.
+    - When `effort.effort_next` has a higher effort on the same model/provider, raises `version_route['effort']`
+      in place (and updates the Gemini model id if Gemini) and starts NO fresh run (`fresh_run=False`).
+    - When already at top effort, returns `act='conductor'` (`fresh_run=False`): a fresh run on another provider
+      or model throws away the run's context and needs the Conductor's decision.
+    """
+    import effort as EF
+
+    if not failed_check:
+        return {"act": "none", "fresh_run": False, "same_run": True,
+                "why": "not a failed check of the work (%s); mod version run does not climb" % reason}
+    vr = s.get("version_route") if isinstance(s, dict) else None
+    if not isinstance(vr, dict) or not vr.get("provider") or not vr.get("model"):
+        return {"act": "none", "fresh_run": False, "same_run": True,
+                "why": "mod %s has no active version_route to climb" % mod}
+    prov_label = str(vr["provider"])
+    prov = prov_label.strip().lower()
+    model = vr["model"]
+    cur = vr.get("effort")
+    norm = EF.route(prov, model, cur)
+    if norm is None:
+        return {"act": "conductor", "step": "conductor", "fresh_run": False, "same_run": True,
+                "provider": prov_label, "model": model, "effort": cur,
+                "why": "%s: model %s has no rung in effort.py; needs the Conductor's decision (will not start a fresh run that throws away context)" % (reason, model)}
+    cur_eff = norm[2]
+    nxt = EF.effort_next(prov, model, cur_eff)
+    if nxt:
+        new_model = EF.launch_model(prov, EF.rung_of(prov, model), nxt) if prov == "gemini" else model
+        vr["effort"] = nxt
+        vr["model"] = new_model
+        vr["climb_step"] = int(vr.get("climb_step") or 0) + 1
+        if now is not None:
+            vr["climbed_at"] = now
+        return {
+            "act": "effort_up", "step": "effort", "fresh_run": False, "same_run": True,
+            "provider": prov_label, "model": new_model, "effort": nxt, "previous_effort": cur_eff,
+            "why": "%s: raised effort %s -> %s on the same %s %s run (no fresh run started)"
+                   % (reason, cur_eff, nxt, prov_label, new_model),
+        }
+    return {
+        "act": "conductor", "step": "conductor", "fresh_run": False, "same_run": True,
+        "provider": prov_label, "model": model, "effort": cur_eff,
+        "why": "%s: mod version run is already at top effort %s on %s; a fresh run on another provider or model needs the Conductor's decision because it throws away the run's context"
+               % (reason, cur_eff, model),
+    }
+
+
 def _is_missing_provider(reading, why_text=None):
     """-> True when a host room reading or send refusal says the provider's CLI or sign-in is missing."""
     import whole_jobs as WJ
@@ -797,12 +942,20 @@ def gather(root, cfg, live=True):
     return add_visit_writers(root, out) if live else out
 
 
-def send_mod_build(do_send, item, prov, brief, mod):
+def send_mod_build(do_send, item, prov, brief, mod, *, router_route=None):
     """Send a whole-job build of `mod`. It names the mod (build_mod), so the route never places it on the Work Desktop,
     which takes offline pipeline work only (whole_jobs.place; RIMMANDRAKE_FIX_HANDED_BACK_GEMINI_BUILD_STILL_READS_LIVE)."""
+    kw = {"brief": brief}
     if _takes(do_send, "build_mod"):
-        return do_send(item, prov, brief=brief, build_mod=mod)
-    return do_send(item, prov, brief=brief)
+        kw["build_mod"] = mod
+    if isinstance(router_route, dict) and router_route.get("provider"):
+        if router_route.get("model") and _takes(do_send, "model"):
+            kw["model"] = router_route["model"]
+        if router_route.get("effort") and _takes(do_send, "effort"):
+            kw["effort"] = router_route["effort"]
+        if router_route.get("machine") and _takes(do_send, "host"):
+            kw["host"] = router_route["machine"]
+    return do_send(item, prov, **kw)
 
 
 def _takes(fn, name):
@@ -2237,7 +2390,18 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
                 if vwhy:
                     s["last_run"]["not_judged"] = "VOID: %s" % vwhy
                 elif not prog and not book and not idle and not hand:
-                    s["stopped"] = {"ids": ids, "at": now, "why": "run %s ended and %s" % (w.get("unit"), pwhy)}
+                    binds_on_w, _ = router_binds_on(fx)
+                    if (binds_on_w and isinstance(s.get("version_route"), dict)
+                            and str(s["version_route"].get("version") or "") == str(f.get("version") or "")):
+                        climb = climb_mod_version_run(s, mod, "run %s ended and %s" % (w.get("unit"), pwhy),
+                                                      failed_check=True, now=now)
+                        s["last_run"]["effort_climb"] = climb
+                        if climb["act"] == "conductor":
+                            s["stopped"] = {"ids": ids, "at": now, "why": climb["why"], "climb_exhausted": True}
+                        elif climb["act"] != "effort_up":
+                            s["stopped"] = {"ids": ids, "at": now, "why": "run %s ended and %s" % (w.get("unit"), pwhy)}
+                    else:
+                        s["stopped"] = {"ids": ids, "at": now, "why": "run %s ended and %s" % (w.get("unit"), pwhy)}
         owed = f.get("owed")
         if owed in OWED:
             # benched_at: the last tick that held, paused, ran, queued or launched the mod (bench()); ended_seen:
@@ -2360,15 +2524,42 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
         if stop:
             s.pop("stopped")
             row["stop_lifted"] = "the refused set changed since the stop (%s)" % stop.get("why")
-        if prov != DEFAULT_BUILD_PROVIDER:
-            avail, details = check_provider_hosts(cfg, mod, prov, fx)
-            if not avail:
-                stop_why = ("build provider %s has no room and no sign-in on any permitted host (%s); "
-                            "not falling back to Claude" % (prov, details or "no permitted host signed in"))
-                row["provider_stop"] = {"mod": mod, "provider": prov,
-                                        "key": "nosignin|%s|%s" % (mod, prov), "why": stop_why}
-                put("provider_unavailable", stop_why, stop_why)
+        binds_on, _ = router_binds_on(fx)
+        if binds_on:
+            pin_game = cfg.get("pin_game") or f.get("pin_game")
+            vreq = {
+                "item": "mod:%s:%s" % (mod, f.get("version") or "current"),
+                "kind": "mod_stage",
+                "mod": mod,
+                "stage": "offline_build",
+                "version": f.get("version"),
+                "needs": "offline",
+                "model": cfg.get("model"),
+                "keep_model": bool(cfg.get("_pin")),
+                "pins": {"game": pin_game} if pin_game else {},
+            }
+            vr = version_route_for(s, mod, f.get("version"), vreq, now=now, fx=fx)
+            if not vr.get("provider"):
+                put("held" if vr.get("held") else "router_wait", vr.get("why") or "no open route for mod stage")
                 continue
+            row["router_route"] = vr
+            row["model"] = vr.get("model")
+            row["effort"] = vr.get("effort")
+            row["account"] = vr.get("account")
+            if vr.get("machine"):
+                row["host"] = vr["machine"]
+            prov = str(vr["provider"]).strip().lower()
+            row["build_provider"] = prov
+        if prov != DEFAULT_BUILD_PROVIDER:
+            if not binds_on:
+                avail, details = check_provider_hosts(cfg, mod, prov, fx)
+                if not avail:
+                    stop_why = ("build provider %s has no room and no sign-in on any permitted host (%s); "
+                                "not falling back to Claude" % (prov, details or "no permitted host signed in"))
+                    row["provider_stop"] = {"mod": mod, "provider": prov,
+                                            "key": "nosignin|%s|%s" % (mod, prov), "why": stop_why}
+                    put("provider_unavailable", stop_why, stop_why)
+                    continue
             bars = [i for i in ids if i not in M.NON_BAR_REFUSALS]
             whole = mod == "Ignition" and f.get("version") == "0.1.0"
             batch = bars if whole else batch_of(bars, cfg.get("build_batch_bars"))
@@ -2936,7 +3127,7 @@ def cert_rerun_worker(mod, key, unit, runner=subprocess.run, take=None, now=time
     return res
 
 
-def launch_card_look(root, mod, model, cycle, cap, now, runner=None):
+def launch_card_look(root, mod, model, cycle, cap, now, runner=None, *, maker_session=None, router_fx=None):
     import control as C
     import judge_beside as JB
 
@@ -2947,6 +3138,18 @@ def launch_card_look(root, mod, model, cycle, cap, now, runner=None):
         JB.built_or_refuse(root, mod, sha)
     except (JB.Refused, JB.CouldNotLook) as exc:
         return 2, "The blind look of %s did not start: %s" % (mod, exc), None
+    rfx = dict(router_fx or {})
+    binds_on, _ = router_binds_on(rfx)
+    if binds_on:
+        try:
+            jroute = JB.route_judge_look(
+                mod, "blind_round", model=model, maker_session=maker_session,
+                binds=True, snapshot=rfx.get("router_snapshot"), holds=rfx.get("holds"),
+                stops=rfx.get("stops"), game_lock=rfx.get("game_lock"), router_fn=rfx.get("router_route"),
+            )
+        except JB.Refused as exc:
+            return 2, "The blind look of %s waits on router: %s" % (mod, exc), None
+        model = jroute.get("model") or model
     unit = "rm-card-look-%s-%d-%s" % (mod.lower(), cycle, sha[:12])
     store = JB.look_store()
     os.makedirs(store, exist_ok=True)
@@ -4722,8 +4925,41 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
     if no_slot(cfg, live_total, put):
         return False
     full = full_list_only(f)
+    pin_game = cfg.get("pin_game") or f.get("pin_game") or (s.get("version_route") or {}).get("game")
+    binds_on, _ = router_binds_on(fx)
+    if pin_game:
+        try:
+            pin_letter = _GN.letter(pin_game)
+        except _GN.GameNameError as exc:
+            put("bridge_held", str(exc))
+            return False
+        games = [pin_letter]
     only = {g: "every check of visit %s needs his full list (%s), which %s cannot hold beside %s" % (
         n, ", ".join(full), _GN.show(g), _GN.show("a")) for g in games if g != "a"} if full else None
+    if binds_on:
+        vreq = {
+            "item": "mod:%s:%s" % (mod, f.get("version") or "current"),
+            "kind": "mod_stage",
+            "mod": mod,
+            "stage": "in_game",
+            "version": f.get("version"),
+            "needs": "bridge",
+            "model": cfg.get("ingame_model", "opus"),
+            "pins": {"game": _GN.show(pin_game)} if pin_game else {},
+        }
+        vr = version_route_for(s, mod, f.get("version"), vreq, now=now, fx=fx)
+        if not vr.get("provider"):
+            put("held" if vr.get("held") else "router_wait", vr.get("why") or "no open route for in-game visit")
+            return False
+        row["router_route"] = vr
+        row["model"] = vr.get("model")
+        row["effort"] = vr.get("effort")
+        row["account"] = vr.get("account")
+        if vr.get("game"):
+            try:
+                games = [_GN.letter(vr["game"])]
+            except _GN.GameNameError:
+                pass
     gd = s.get("game_deploy") if isinstance(s.get("game_deploy"), dict) else {}
     ended = game_deploy_ended(cfg, mod, s, "visit", vid)
     if ended and gd.get("game") in games:       # the game the copy was deployed to comes first
@@ -4731,9 +4967,10 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
     game, whys = pick_game(dict(cfg, game_instances=games), bridge, "%s in-game acceptance visit %s" % (mod, n), held,
                            only=only)
     if not game:
-        put("bridge_held", "%sno game is free: %s; %s" % (
-            "WAITS FOR %s, full list (%s): " % (_GN.show("a"), ", ".join(full)) if full else "", "; ".join(whys),
-            steve_takes(f, mod)))
+        pin_note = ("WAITS FOR pinned game %s: " % _GN.show(pin_game)) if pin_game else ""
+        put("bridge_held", "%s%sno game is free: %s; %s" % (
+            pin_note, "WAITS FOR %s, full list (%s): " % (_GN.show("a"), ", ".join(full)) if full else "",
+            "; ".join(whys), steve_takes(f, mod)))
         return False
     row.update(cap=cap, visit_id=vid, game=game)
     if cfg.get("_deploy_unit"):
@@ -5594,10 +5831,22 @@ def launch_stage(root, cfg, st, mod, cap, item, now=None, fx=None, launch=None, 
     env = kw.pop("env", None)
     if env is None:
         env = {}
+    else:
+        env = dict(env)
+    router_route = kw.pop("router_route", None)
     if cards and stage == "offline_build":
         env = dict(env, RM_REPORT_CARDS="1")
     model = (cfg.get("ingame_model", "opus") if stage == "in_game" else MM.judge_model(cfg)
              if stage == "blind_challenge" else cfg.get("model", "opus"))
+    if isinstance(router_route, dict) and router_route.get("provider"):
+        if router_route.get("model"):
+            model = router_route["model"]
+        if router_route.get("account"):
+            env.setdefault("RM_PICKED_ACCOUNT", str(router_route["account"]))
+        env["RM_ROUTER_DECIDED"] = "1"
+        env["RM_MOD_VERSION_ROUTE"] = json.dumps(router_route, sort_keys=True)
+        if router_route.get("effort") and _takes(launch, "effort"):
+            kw.setdefault("effort", router_route["effort"])
     jr = kw.pop("judge_resume", None)       # a voided judge's own session (decide_void_resume)
     gi = game_items_text(kw.pop("game_items", None))
     if jr and jr.get("session"):
@@ -6213,7 +6462,7 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
                     for entry in s.get("launches") or [])
         if blind and cards and not resume_kw(row):
             rc, text, unit = launch_card_look(root, mod, MM.judge_model(cfg), row["cycle"], row["cap"], now,
-                                              runner=fx.get("judge_unit_runner"))
+                                              runner=fx.get("judge_unit_runner"), router_fx=fx)
             book = s.setdefault("blind_auto", [])
             prior = row.get("retry_of") or {}
             if prior and prior in book:
@@ -6275,6 +6524,7 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
                 lambda it: do_file(it, title, why, needs="game-up"), do_publish,
                 lambda it: launch_holder(mod, s, row, row["cap"], it, **dict(
                     resume_kw(row), game=row.get("game", "a"),
+                    **({"router_route": row["router_route"]} if row.get("router_route") and _takes(do_launch, "router_route") else {}),
                     **({"game_items": list(row["game_items"])} if row.get("game_items") else {}),
                     **({"continue_on_cap": INGAME_CONTINUE_ON_CAP} if _takes(do_launch, "continue_on_cap") else {}),
                     **({"repaired": row["game_repaired"]} if row.get("game_repaired") else {}))))
@@ -6365,7 +6615,7 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
                     import whole_jobs as WJ
                     do_send = WJ.send
                 try:
-                    res = send_mod_build(do_send, item, prov, brief, mod)
+                    res = send_mod_build(do_send, item, prov, brief, mod, router_route=row.get("router_route"))
                 except Exception as exc:  # noqa: BLE001 - treat send error as refusal, never fall back to Claude
                     res = {"item": item, "decision": "refused", "why": "%s: %s" % (type(exc).__name__, exc)}
             if ok and isinstance(res, dict) and res.get("decision") == "queued":
@@ -6434,6 +6684,8 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
             hcap, hkw = holder_launch(root, cfg, s, row, cfg["cap_tokens"], fx)
             kw = placed_kw(cfg, mod, dict(hkw, **({"bars": row["batch"]} if row.get("batch") else {})), row, fx,
                            do_launch)
+            if row.get("router_route") and _takes(do_launch, "router_route"):
+                kw["router_route"] = row["router_route"]
             if "launch" not in fx:
                 kw["cards"] = True
             rc, text2, unit = booked_host(kw, do_launch(mod, hcap, item, **kw))

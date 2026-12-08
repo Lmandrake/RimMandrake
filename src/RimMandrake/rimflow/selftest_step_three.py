@@ -1,0 +1,430 @@
+#!/usr/bin/env python3
+"""Unit tests deciding every promise of design/specs/2026-12-07-one-decider/step3_every_start_asks_the_router.md
+(RIMMANDRAKE_ROUTE_MOD_RUNS_JUDGES_HAND_LAUNCHES_STEP_THREE).
+
+Runs the real work_router, maturation_dispatch, judge_beside, fresh_reader, fast_add and detached_helper code against
+fake snapshots, fake clocks, fake launchers and throwaway state folders. Writes no live state.
+"""
+import atexit
+import json
+import os
+from pathlib import Path
+import shutil
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+for _p in (HERE, os.path.join(REPO, "src", "RimMandrake", "Utils")):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+os.environ["RM_UNDER_SELFTEST"] = "1"
+_TMP = tempfile.mkdtemp(prefix="selftest_step_three_")
+atexit.register(shutil.rmtree, _TMP, True)
+os.environ["RM_DISPATCHER_STATE"] = os.path.join(_TMP, "dispatcher")
+os.environ["RM_LIST_DISPATCH_DIR"] = os.path.join(_TMP, "list_dispatch")
+os.environ["RM_ROUTE_JOURNAL"] = os.path.join(_TMP, "route_journal.jsonl")
+os.environ["RM_CONTROL_DB"] = os.path.join(_TMP, "control.db")
+os.environ["RM_CONDUCTOR_LOG"] = os.path.join(_TMP, "conductor.md")
+os.environ["RM_HANDOFF_JOURNAL"] = os.path.join(_TMP, "handoffs.jsonl")
+os.environ["RM_CARDS_LOOK_STORE"] = os.path.join(_TMP, "look_store")
+os.environ["RM_FAST_ADD_BRIEFS"] = os.path.join(_TMP, "fast_add_briefs")
+
+import control as C  # noqa: E402
+import detached_helper as DH  # noqa: E402
+
+C.init(p=Path(os.environ["RM_CONTROL_DB"]))
+import fast_add as FA  # noqa: E402
+import fresh_reader as FR  # noqa: E402
+import gemini_lane as GL  # noqa: E402
+import judge_beside as JB  # noqa: E402
+import maturation_dispatch as MD  # noqa: E402
+import route_journal as RJ  # noqa: E402
+import work_router as R  # noqa: E402
+
+NOW = 1796715000.0
+ARCH = R.ARCH
+STEVE = R.STEVE
+
+
+def _snapshot(*, claude_arch=True, claude_steve=True, gemini_arch=True, codex_open=True,
+              arch_account="steven", steve_account="lukas", arch_load_open=True, steve_load_open=True):
+    def meter(left=80.0, state="MEASURED"):
+        return dict(state=state, left=left, stale=False, periods=[], session={})
+
+    return dict(
+        schema=1,
+        at=NOW,
+        accounts={
+            "codex": dict(meter(80.0 if codex_open else 10.0), provider="Codex", line=25.0),
+            arch_account: dict(meter(75.0 if claude_arch else 15.0), provider="Claude", line=20.0),
+            steve_account: dict(meter(70.0 if claude_steve else 10.0), provider="Claude", line=20.0),
+            GL.POOL: dict(meter(90.0 if gemini_arch else 0.0), provider="Gemini", line=None),
+            GL.CLAUDE_POOL: dict(meter(85.0), provider="Claude", line=None),
+        },
+        machines={
+            ARCH: dict(
+                live_account=arch_account,
+                free_slots=4 if claude_arch else 0,
+                gate=claude_arch,
+                gate_why=None if claude_arch else f"NO: {arch_account} is at its line",
+                load_open=arch_load_open,
+                load_why=None if arch_load_open else "Archmagi over its load line",
+                gemini_account=GL.POOL if gemini_arch else None,
+                gemini_why=None if gemini_arch else "Archmagi Gemini slots are full",
+            ),
+            STEVE: dict(
+                live_account=steve_account,
+                free_slots=4 if claude_steve else 0,
+                gate=claude_steve,
+                gate_why=None if claude_steve else f"NO: {steve_account} is at its line",
+                load_open=steve_load_open,
+                load_why=None if steve_load_open else "SteveDesktop over its load line",
+                gemini_account=None,
+                gemini_why="Gemini CLI or sign-in marker is missing",
+            ),
+        },
+        lanes={
+            "Claude": {"at": NOW, "ready": 0, "running": 0},
+            "Codex": {"slots": {"build": 2 if codex_open else 0, "review": 2 if codex_open else 0}, "states": {}},
+        },
+        offers=[],
+        runs=[],
+        waits=[],
+        errors={},
+        route_marks=[],
+        reservations=R.default_reservations(),
+    )
+
+
+def t_mod_version_run_asks_the_router_once():
+    """mod_version_run_asks_the_router_once: version_route_for asks the router once for (mod, version) and reuses it."""
+    calls = []
+    snap = _snapshot()
+
+    def router_fn(req):
+        calls.append(dict(req))
+        return R.route_start(req, snapshot=snap, binds=True, holds=lambda _m: None, stops=lambda _s: None)
+
+    st = {"mods": {"Pyrelands": {}}}
+    s = st["mods"]["Pyrelands"]
+    fx = {"router_binds": lambda: True, "router_route": router_fn}
+
+    r1 = MD.version_route_for(s, "Pyrelands", "0.2.0",
+                              {"item": "RIMMANDRAKE_AUTOBUILD_PYRELANDS_1", "mod": "Pyrelands",
+                               "stage": "offline_build", "needs": "offline"},
+                              now=NOW, fx=fx)
+    assert r1["provider"] is not None, r1
+    assert len(calls) == 1, f"expected 1 router call at start, got {len(calls)}"
+    assert not r1.get("reused"), r1
+
+    # Card 2 and Card 3 of the same version run must NOT call the router again.
+    r2 = MD.version_route_for(s, "Pyrelands", "0.2.0",
+                              {"item": "RIMMANDRAKE_AUTOBUILD_PYRELANDS_1", "mod": "Pyrelands",
+                               "stage": "blind_challenge", "needs": "offline"},
+                              now=NOW + 60, fx=fx)
+    r3 = MD.version_route_for(s, "Pyrelands", "0.2.0",
+                              {"item": "RIMMANDRAKE_AUTOBUILD_PYRELANDS_1", "mod": "Pyrelands",
+                               "stage": "in_game", "needs": "bridge"},
+                              now=NOW + 120, fx=fx)
+    assert len(calls) == 1, f"router must not be asked again on later cards; got {len(calls)}"
+    assert r2["reused"] is True and r3["reused"] is True
+    assert (r2["provider"], r2["model"], r2["effort"], r2["machine"]) == (
+        r1["provider"], r1["model"], r1["effort"], r1["machine"]
+    )
+    assert (r3["provider"], r3["model"], r3["effort"], r3["machine"]) == (
+        r1["provider"], r1["model"], r1["effort"], r1["machine"]
+    )
+
+    # A NEW version (0.3.0) starts a fresh version run and asks the router once for the new version.
+    r_new = MD.version_route_for(s, "Pyrelands", "0.3.0",
+                                 {"item": "RIMMANDRAKE_AUTOBUILD_PYRELANDS_2", "mod": "Pyrelands",
+                                  "stage": "offline_build", "needs": "offline"},
+                                 now=NOW + 300, fx=fx)
+    assert len(calls) == 2, f"new version should ask router once; got {len(calls)}"
+    assert r_new["version"] == "0.3.0"
+
+
+def t_resume_keeps_the_route():
+    """resume_keeps_the_route: resuming or rotating a mod version run keeps its route without calling the router."""
+    calls = []
+    snap = _snapshot(gemini_arch=False, codex_open=False)
+
+    def router_fn(req):
+        calls.append(dict(req))
+        return R.route_start(req, snapshot=snap, binds=True, holds=lambda _m: None, stops=lambda _s: None)
+
+    s = {}
+    fx = {"router_binds": lambda: True, "router_route": router_fn,
+          "holds": lambda _m: None, "stops": lambda _s: None}
+    r1 = MD.version_route_for(s, "Ignition", "0.1.0",
+                              {"item": "RIMMANDRAKE_AUTOBUILD_IGNITION_1", "mod": "Ignition",
+                               "stage": "offline_build", "model": "opus", "keep_model": True},
+                              now=NOW, fx=fx)
+    assert r1["provider"] == "Claude" and r1["model"] == "opus"
+    assert len(calls) == 1
+
+    # Resume of the same version run (including fresh session after full context rotation) keeps the route.
+    r_res = MD.version_route_for(s, "Ignition", "0.1.0",
+                                 {"item": "RIMMANDRAKE_AUTOBUILD_IGNITION_1", "mod": "Ignition",
+                                  "stage": "offline_build", "resume": True, "pins": {"session": "sess-builder-1"}},
+                                 now=NOW + 600, fx=fx)
+    r_rot = MD.version_route_for(s, "Ignition", "0.1.0",
+                                 {"item": "RIMMANDRAKE_AUTOBUILD_IGNITION_1", "mod": "Ignition",
+                                  "stage": "offline_build", "context_full_fresh": True},
+                                 now=NOW + 900, fx=fx)
+    assert len(calls) == 1, f"resume/context-rotation must not ask router again; got {len(calls)}"
+    assert r_res["reused"] is True and r_rot["reused"] is True
+    assert r_res["model"] == "opus" and r_res["machine"] == r1["machine"] and r_res["account"] == r1["account"]
+    assert r_rot["model"] == "opus" and r_rot["machine"] == r1["machine"] and r_rot["account"] == r1["account"]
+
+    # detached_helper.route_hand_launch skips calling router when RM_ROUTER_DECIDED=1 (or RM_MOD_VERSION_ROUTE on resume).
+    args = type("Args", (), {
+        "item": "RIMMANDRAKE_AUTOBUILD_IGNITION_1", "model": "opus", "effort": "high",
+        "host": None, "resume": "sess-builder-1", "despite_off": None, "ordered_fix": None,
+        "by_program": "maturation",
+    })()
+    env = {"RM_CONTROL_MOD": "Ignition", "RM_ROUTER_DECIDED": "1",
+           "RM_MOD_VERSION_ROUTE": json.dumps(s["version_route"])}
+    dh_res = DH.route_hand_launch(args, env, model_stated=True, router_fx=fx)
+    assert dh_res is None, f"already-routed mod version resume should not re-ask router: {dh_res}"
+    assert len(calls) == 1
+
+
+def t_judge_route_is_blind_to_the_maker():
+    """judge_route_is_blind_to_the_maker: router never gives the maker's session to a judge or fresh reader."""
+    snap = _snapshot()
+    maker_sid = "11111111-2222-3333-4444-555555555555"
+
+    # 1. Direct router refusal if someone tries to pin a judge to the maker's session.
+    bad = R.route_start(
+        {"item": "LOOK_PYRELANDS", "kind": "judge", "mod": "Pyrelands", "blind_judge": True,
+         "maker_session": maker_sid, "pins": {"session": maker_sid}},
+        snapshot=snap, binds=True, holds=lambda _m: None, stops=lambda _s: None,
+    )
+    assert bad["provider"] is None, f"router must refuse maker session for judge: {bad}"
+    assert "blind" in bad["why"].lower() or "maker" in bad["why"].lower(), bad
+
+    # 2. Normal judge_beside routing gets a valid route with session != maker_sid and excluded_sessions recorded.
+    jroute = JB.route_judge_look(
+        "Pyrelands", "blind_round", maker_session=maker_sid,
+        binds=True, snapshot=snap, holds=lambda _m: None, stops=lambda _s: None,
+    )
+    assert jroute["provider"] is not None, jroute
+    assert jroute.get("session") != maker_sid
+    assert maker_sid in (jroute.get("excluded_sessions") or ())
+
+    # 3. judge_launch_spec refuses forking the maker's session directly.
+    refused = False
+    try:
+        JB.judge_launch_spec(os.path.join(_TMP, "room"), "blind_round", model="opus",
+                             fork_session_id=maker_sid, maker_sessions=[maker_sid])
+    except JB.Refused as exc:
+        refused = "maker" in str(exc).lower() or "blind" in str(exc).lower()
+    assert refused, "judge_launch_spec must refuse maker session as fork target"
+
+    # 4. fresh_reader.route_fresh_read excludes the maker session.
+    fr_calls = []
+
+    def fr_router(req):
+        fr_calls.append(dict(req))
+        return R.route_start(req, snapshot=snap, binds=True, holds=lambda _m: None, stops=lambda _s: None)
+
+    froute = FR.route_fresh_read(
+        Path(REPO), "abcdef1234567890", ["src/RimMandrake/rimflow/work_router.py"],
+        maker_sessions=[maker_sid],
+        router_fx={"router_binds": lambda: True, "router_route": fr_router, "skip_git_makers": True},
+    )
+    assert froute["provider"] is not None, froute
+    assert froute.get("session") != maker_sid
+    assert maker_sid in fr_calls[0].get("maker_session", ())
+
+
+def t_stated_model_of_a_hand_launch_is_kept():
+    """stated_model_of_a_hand_launch_is_kept: hand launch with --model opus keeps Opus, gets machine+account, journals."""
+    snap = _snapshot(gemini_arch=True, codex_open=True, claude_arch=True, arch_account="steven")
+    route = R.route_start(
+        {"item": "RIMMANDRAKE_HAND_TEST_ONE", "kind": "hand_launch", "model": "opus", "keep_model": True,
+         "needs": "offline"},
+        snapshot=snap, binds=True, holds=lambda _m: None, stops=lambda _s: None,
+    )
+    assert route["provider"] == "Claude", f"stated --model opus must stay Claude, not {route}"
+    assert route["model"] == "opus", route
+    assert route["machine"] in (ARCH, STEVE), route
+    assert route["account"] in ("steven", "lukas"), route
+
+    # Via detached_helper.route_hand_launch + journal start line.
+    jpath = os.path.join(_TMP, "unit_hand_journal.jsonl")
+    old_j = os.environ.get("RM_ROUTE_JOURNAL")
+    os.environ["RM_ROUTE_JOURNAL"] = jpath
+    try:
+        args = type("Args", (), {
+            "item": "RIMMANDRAKE_HAND_TEST_ONE", "model": "opus", "effort": None,
+            "host": None, "resume": None, "despite_off": None, "ordered_fix": None,
+            "by_program": None,
+        })()
+        res = DH.route_hand_launch(
+            args, {}, model_stated=True,
+            router_fx={"router_binds": lambda: True, "router_snapshot": snap,
+                       "holds": lambda _m: None, "stops": lambda _s: None},
+        )
+        assert res["ok"] is True, res
+        assert res["route"]["model"] == "opus"
+        assert res["route"]["machine"] in (ARCH, STEVE)
+        assert res["route"]["account"] in ("steven", "lukas")
+
+        rec = {"item": "RIMMANDRAKE_HAND_TEST_ONE", "model": res["route"]["model"],
+               "effort": res["route"]["effort"], "account": res["route"]["account"],
+               "why_chosen": res["route"]["why"], "at": NOW, "env": {}}
+        DH._journal_detached_start(rec, "rm-bench-hand-1", NOW, machine=res["route"]["machine"])
+        entries = RJ.read_entries(jpath)
+        assert len(entries) == 1, entries
+        assert entries[0]["model"] == "opus"
+        assert entries[0]["machine"] == res["route"]["machine"]
+        assert entries[0]["account"] == res["route"]["account"]
+    finally:
+        if old_j is None:
+            os.environ.pop("RM_ROUTE_JOURNAL", None)
+        else:
+            os.environ["RM_ROUTE_JOURNAL"] = old_j
+
+
+def t_pin_is_never_moved():
+    """pin_is_never_moved: pinned game (ArchSmall) or pinned machine is kept; when closed it waits and never moves."""
+    snap = _snapshot(claude_arch=True, claude_steve=True)
+
+    # 1. Pinned game ArchSmall when open -> stays ArchSmall on Archmagi.
+    r_ok = R.route_start(
+        {"item": "RIMMANDRAKE_GAME_PIN_1", "kind": "mod_stage", "mod": "Pyrelands", "needs": "bridge",
+         "pins": {"game": "ArchSmall"}},
+        snapshot=snap, binds=True, holds=lambda _m: None, stops=lambda _s: None,
+        game_lock=lambda g: None,
+    )
+    assert r_ok["provider"] is not None, r_ok
+    assert r_ok["game"] == "ArchSmall", r_ok
+    assert r_ok["machine"] == ARCH, r_ok
+
+    # 2. Pinned game ArchSmall when ArchSmall is busy/locked (even though ArchBig is free) -> WAITS, never ArchBig.
+    r_busy = R.route_start(
+        {"item": "RIMMANDRAKE_GAME_PIN_2", "kind": "mod_stage", "mod": "Pyrelands", "needs": "bridge",
+         "pins": {"game": "ArchSmall"}},
+        snapshot=snap, binds=True, holds=lambda _m: None, stops=lambda _s: None,
+        game_lock=lambda g: "ArchSmall is held by rm-other-unit" if g == "ArchSmall" else None,
+    )
+    assert r_busy["provider"] is None, f"busy pinned game must wait, not move: {r_busy}"
+    assert r_busy["game"] == "ArchSmall", r_busy
+    assert "ArchSmall" in r_busy["why"], r_busy
+    assert "ArchBig" not in (r_busy.get("game") or "")
+
+    # 3. Pinned machine SteveDesktop when SteveDesktop is over load line (while Archmagi is open) -> WAITS, never Archmagi.
+    snap_steve_over = _snapshot(claude_arch=True, claude_steve=True, steve_load_open=False)
+    r_mach = R.route_start(
+        {"item": "RIMMANDRAKE_MACH_PIN_1", "kind": "hand_launch", "model": "opus", "keep_model": True,
+         "pins": {"machine": STEVE}},
+        snapshot=snap_steve_over, binds=True, holds=lambda _m: None, stops=lambda _s: None,
+    )
+    assert r_mach["provider"] is None, f"closed pinned machine must wait, never move to Archmagi: {r_mach}"
+    assert STEVE in r_mach["why"], r_mach
+
+
+def t_mod_run_climb_is_effort_only():
+    """mod_run_climb_is_effort_only: failed check raises effort on the same run; past top effort hands to Conductor."""
+    s = {
+        "version_route": {
+            "version": "0.2.0", "provider": "Claude", "machine": ARCH,
+            "account": "steven", "model": "opus", "effort": "high", "climb_step": 0,
+        }
+    }
+    step1 = MD.climb_mod_version_run(s, "Pyrelands", "offline check failed on bar B3", failed_check=True, now=NOW)
+    assert step1["act"] == "effort_up", step1
+    assert step1["step"] == "effort", step1
+    assert step1["fresh_run"] is False, step1
+    assert step1["same_run"] is True, step1
+    assert step1["provider"] == "Claude" and step1["model"] == "opus", step1
+    assert step1["effort"] == "xhigh" and step1["previous_effort"] == "high", step1
+    assert s["version_route"]["effort"] == "xhigh"
+
+    # Second failure at top effort (xhigh) must NOT start a fresh run on another provider or model (e.g. Fable).
+    step2 = MD.climb_mod_version_run(s, "Pyrelands", "offline check still failed on bar B3", failed_check=True, now=NOW + 60)
+    assert step2["act"] == "conductor", step2
+    assert step2["fresh_run"] is False, step2
+    assert step2["provider"] == "Claude" and step2["model"] == "opus" and step2["effort"] == "xhigh", step2
+    assert "Conductor" in step2["why"] and "context" in step2["why"].lower(), step2
+
+    # Non-work fault (failed_check=False, e.g. system kill) never climbs.
+    s_sys = {
+        "version_route": {
+            "version": "0.2.0", "provider": "Claude", "machine": ARCH,
+            "account": "steven", "model": "opus", "effort": "high", "climb_step": 0,
+        }
+    }
+    no_step = MD.climb_mod_version_run(s_sys, "Pyrelands", "system kill", failed_check=False, now=NOW)
+    assert no_step["act"] == "none" and s_sys["version_route"]["effort"] == "high", no_step
+
+
+def t_holds_and_stops_bind():
+    """holds_and_stops_bind: owner hold, ./pipe stop, game lock and account leave line each block with their reason."""
+    snap = _snapshot()
+
+    # 1. Owner hold
+    r_hold = R.route_start(
+        {"item": "RIMMANDRAKE_MOD_HOLD_1", "kind": "mod_stage", "mod": "SolarVault"},
+        snapshot=snap, binds=True,
+        holds=lambda m: {"mod": m, "who": "owner", "why": "owner hold on SolarVault"} if m == "SolarVault" else None,
+        stops=lambda _s: None,
+    )
+    assert r_hold["provider"] is None and r_hold.get("held") is True, r_hold
+    assert "owner hold" in r_hold["why"].lower() and "SolarVault" in r_hold["why"], r_hold
+
+    # 2. ./pipe stop
+    r_stop = R.route_start(
+        {"item": "RIMMANDRAKE_MOD_STOP_1", "kind": "fast_add", "mod": "Pyrelands"},
+        snapshot=snap, binds=True,
+        holds=lambda _m: None,
+        stops=lambda _s: "pipe off mod:Pyrelands (maintenance)",
+    )
+    assert r_stop["provider"] is None and r_stop.get("stopped") is True, r_stop
+    assert "pipe off" in r_stop["why"], r_stop
+
+    # 3. Account at its leave line (Claude and Gemini and Codex closed)
+    snap_closed = _snapshot(claude_arch=False, claude_steve=False, gemini_arch=False, codex_open=False)
+    r_acct = R.route_start(
+        {"item": "RIMMANDRAKE_ACCT_LINE_1", "kind": "hand_launch", "model": "opus", "keep_model": True},
+        snapshot=snap_closed, binds=True, holds=lambda _m: None, stops=lambda _s: None,
+    )
+    assert r_acct["provider"] is None, r_acct
+    assert "line" in r_acct["why"].lower() or "slot" in r_acct["why"].lower(), r_acct
+
+    # 4. Stays-green: unheld, unstopped, account open -> gets a route.
+    r_green = R.route_start(
+        {"item": "RIMMANDRAKE_OPEN_1", "kind": "fast_add", "mod": "Pyrelands"},
+        snapshot=snap, binds=True, holds=lambda _m: None, stops=lambda _s: None,
+    )
+    assert r_green["provider"] is not None, r_green
+
+
+def main():
+    tests = [
+        t_mod_version_run_asks_the_router_once,
+        t_resume_keeps_the_route,
+        t_judge_route_is_blind_to_the_maker,
+        t_stated_model_of_a_hand_launch_is_kept,
+        t_pin_is_never_moved,
+        t_mod_run_climb_is_effort_only,
+        t_holds_and_stops_bind,
+    ]
+    failed = 0
+    for fn in tests:
+        try:
+            fn()
+            print("PASS %s" % fn.__name__)
+        except Exception as exc:  # noqa: BLE001
+            failed += 1
+            print("FAIL %s: %s: %s" % (fn.__name__, type(exc).__name__, exc))
+    print("\n%d/%d passed" % (len(tests) - failed, len(tests)))
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

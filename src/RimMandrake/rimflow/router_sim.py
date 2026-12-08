@@ -251,7 +251,9 @@ class Simulation:
             projected = R.offer_rows(items, {"items": candidates}, {}, self.cfg, self.now, errors)
         by_item = {row["item"]: row for row in projected}
         offers = [dict(by_item[iid], picture=self.tickets[iid]["kind"] == "graphical",
-                       **{k: self.tickets[iid][k] for k in ("role", "reserved", "climb", "routes_tried", "audio", "effort")
+                       **{k: self.tickets[iid][k] for k in ("role", "reserved", "climb", "routes_tried", "audio",
+                                                            "effort", "keep_model", "pins", "maker_session",
+                                                            "owner_hold", "pipe_stop", "game_lock_wait")
                           if self.tickets[iid].get(k) is not None})
                   for iid in candidates if iid in by_item]
         cx = Counter(a.provider for a in self.attempts.values() if a.state in LIVE)
@@ -266,12 +268,15 @@ class Simulation:
     def file(self, item, kind="plain", provider=None, title="Ready work", needs="offline",
              home="pipeline:simulator", depends=None, until=None, priority=0, hosts=None, host_no=None, pilot=False,
              model=None, blind_judge=False, role=None, reserved=None, climb=None, routes_tried=None,
-             audio=None, effort=None):
+             audio=None, effort=None, keep_model=None, pins=None, maker_session=None,
+             owner_hold=None, pipe_stop=None, game_lock_wait=None):
         self.tickets[item] = dict(kind=kind, title=title, provider=provider, needs=needs, home=home,
                                   depends=depends, until=None if until is None else self.epoch + until,
                                   priority=priority, filed=self.now, done=False, host_no=host_no or {}, pilot=pilot,
                                   model=model, blind_judge=blind_judge, role=role, reserved=reserved,
-                                  climb=climb, routes_tried=routes_tried, audio=audio, effort=effort)
+                                  climb=climb, routes_tried=routes_tried, audio=audio, effort=effort,
+                                  keep_model=keep_model, pins=pins, maker_session=maker_session,
+                                  owner_hold=owner_hold, pipe_stop=pipe_stop, game_lock_wait=game_lock_wait)
         for name in hosts if hosts is not None else self.hosts:
             self.sync(name, item)
 

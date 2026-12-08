@@ -1054,5 +1054,63 @@
     "expect": [
       [0, "plan", "wait", "bad-model"]
     ]
+  },
+  {
+    "id": "step3-hand-launch-keeps-stated-model",
+    "source": "RIMMANDRAKE_ROUTE_MOD_RUNS_JUDGES_HAND_LAUNCHES_STEP_THREE (2026-12-07): a hand launch naming --model opus stays on Claude Opus even when Gemini and Codex have room",
+    "events": [
+      [0, "host", {"host": "Archmagi", "gemini": true, "codex": true}],
+      [0, "file", {"item": "hand-opus", "model": "opus", "keep_model": true}],
+      [0, "plan", {"item": "hand-opus"}]
+    ],
+    "expect": [
+      [0, "plan", "Claude", "hand-opus"]
+    ]
+  },
+  {
+    "id": "step3-judge-refuses-maker-session",
+    "source": "RIMMANDRAKE_ROUTE_MOD_RUNS_JUDGES_HAND_LAUNCHES_STEP_THREE (2026-12-07): blind boundary refuses giving the maker's own session to a judge",
+    "events": [
+      [0, "host", {"host": "Archmagi", "gemini": true}],
+      [0, "file", {"item": "judge-same-sess", "blind_judge": true, "maker_session": "sess-maker-1",
+                   "pins": {"session": "sess-maker-1"}}],
+      [0, "file", {"item": "judge-blind-ok", "blind_judge": true, "maker_session": "sess-maker-1"}],
+      [0, "plan", {"item": "judge-same-sess"}],
+      [0, "plan", {"item": "judge-blind-ok"}]
+    ],
+    "expect": [
+      [0, "plan", "wait", "judge-same-sess"],
+      [0, "plan", "Claude", "judge-blind-ok"]
+    ]
+  },
+  {
+    "id": "step3-pinned-game-and-machine-never-move",
+    "source": "RIMMANDRAKE_ROUTE_MOD_RUNS_JUDGES_HAND_LAUNCHES_STEP_THREE (2026-12-07): a start pinned to ArchSmall waits when ArchSmall is locked instead of moving to ArchBig, and a closed pinned machine waits instead of moving",
+    "events": [
+      [0, "host", {"host": "Archmagi", "gemini": true}],
+      [0, "host", {"host": "SteveDesktop", "load": 40}],
+      [0, "file", {"item": "pin-archsmall-locked", "needs": "bridge", "pins": {"game": "ArchSmall"},
+                   "game_lock_wait": "pinned game ArchSmall waits: held by another run"}],
+      [0, "file", {"item": "pin-steve-overloaded", "model": "opus", "keep_model": true,
+                   "pins": {"machine": "SteveDesktop"}}],
+      [0, "plan", {"item": "pin-archsmall-locked"}],
+      [0, "plan", {"item": "pin-steve-overloaded"}]
+    ],
+    "expect": [
+      [0, "plan", "wait", "pin-archsmall-locked"],
+      [0, "plan", "wait", "pin-steve-overloaded"]
+    ]
+  },
+  {
+    "id": "step3-held-mod-starts-nothing",
+    "source": "RIMMANDRAKE_ROUTE_MOD_RUNS_JUDGES_HAND_LAUNCHES_STEP_THREE (2026-12-07): a mod with an owner hold gets no route even when all providers have room",
+    "events": [
+      [0, "host", {"host": "Archmagi", "gemini": true, "codex": true}],
+      [0, "file", {"item": "held-mod-stage", "owner_hold": "Pyrelands is held: owner hold"}],
+      [0, "plan", {"item": "held-mod-stage"}]
+    ],
+    "expect": [
+      [0, "plan", "wait", "held-mod-stage"]
+    ]
   }
 ]

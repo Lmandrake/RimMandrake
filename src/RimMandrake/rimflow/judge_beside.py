@@ -761,15 +761,88 @@ def prepare_argv(session_id, reading_list, model="opus", about="the brief and th
     ] + EF.effort_args(model)
 
 
-def judge_launch_spec(room, kind, model="opus", fork_session_id=None, base_env=None):
+def _collect_maker_sessions(maker_session=None, base_env=None):
+    """-> deduplicated list of maker session ids from explicit arg and current builder env."""
+    env = os.environ if base_env is None else base_env
+    out = []
+    raw = [maker_session] if isinstance(maker_session, str) else list(maker_session or ())
+    for key in ("CLAUDE_SESSION_ID", "CLAUDE_CODE_SESSION_ID", "CODEX_SESSION_ID", "RM_BUILDER_SESSION"):
+        if env.get(key):
+            raw.append(env[key])
+    for item in raw:
+        s = str(item or "").strip()
+        if s and s not in out:
+            out.append(s)
+    return out
+
+
+def route_judge_look(mod, kind, *, model=None, effort=None, game=None, machine=None, maker_session=None,
+                     binds=None, snapshot=None, holds=None, stops=None, game_lock=None, router_fn=None):
+    """Ask the work router for a blind judge route when `router.binds` is on (Step 3).
+
+    With `router.binds` off, returns the unbound default (`model or 'opus'`) without calling the router.
+    With `router.binds` on, enforces the blind boundary (never giving the maker's own session), pins, holds and stops.
+    """
+    import work_router as WR
+
+    makers = _collect_maker_sessions(maker_session)
+    if binds is None:
+        on, why = WR.router_binds_on()
+    else:
+        on, why = bool(binds), ("on" if binds else "router.binds is off")
+    if not on:
+        chosen = model or "opus"
+        return {
+            "bound": False, "provider": "Claude", "model": chosen,
+            "effort": effort or EF.level(chosen), "machine": machine, "account": None,
+            "game": WR.canonical_game(game) if game else None, "session": None,
+            "blind": True, "excluded_sessions": makers, "why": why,
+        }
+    pins = {}
+    if game:
+        pins["game"] = game
+    if machine:
+        pins["machine"] = machine
+    req = {
+        "item": f"judge:{mod}:{kind}",
+        "kind": "judge",
+        "mod": mod,
+        "stage": "blind_challenge" if kind == "blind_round" else ("in_game" if kind in ("live_game", "walk_brief") else None),
+        "needs": "bridge" if (kind in ("live_game", "walk_brief") or game) else "offline",
+        "blind_judge": True,
+        "maker_session": makers,
+        "pins": pins,
+    }
+    if model:
+        req["model"] = model
+    if effort:
+        req["effort"] = effort
+    if router_fn is not None:
+        route = router_fn(req)
+    else:
+        route = WR.route_start(req, snapshot=snapshot, binds=True, holds=holds, stops=stops, game_lock=game_lock)
+    if not isinstance(route, dict) or not route.get("provider"):
+        reason = (route or {}).get("why") if isinstance(route, dict) else "router returned no judge route"
+        raise Refused(str(reason or "no open route for judge"))
+    if route.get("session") and route["session"] in makers:
+        raise Refused("blind boundary: router returned maker session %s for judge" % route["session"])
+    route.setdefault("excluded_sessions", list(makers))
+    route["blind"] = True
+    return route
+
+
+def judge_launch_spec(room, kind, model="opus", fork_session_id=None, base_env=None, *, effort=None, maker_sessions=()):
     """-> {"argv", "env", "cwd", "mode"} for launching a judge (fork or cold) with clean env and no session-search."""
+    makers = set(_collect_maker_sessions(maker_sessions, base_env=None)) if maker_sessions else set()
+    if fork_session_id and fork_session_id in makers:
+        raise Refused("blind boundary: judge cannot fork the maker's own session %s" % fork_session_id)
     argv = [
         "claude", "-p",
         "--model", RL.launch_model(model, base_env),
         "--disallowedTools", ",".join(FORBIDDEN_JUDGE_TOOLS),
         "--dangerously-skip-permissions",
         "--output-format", "json",
-    ] + EF.effort_args(model) + JT.title_args("Judge beside the game", "%s, %s" % (os.path.basename(os.path.normpath(room)), kind))
+    ] + EF.effort_args(model, effort) + JT.title_args("Judge beside the game", "%s, %s" % (os.path.basename(os.path.normpath(room)), kind))
     if fork_session_id:
         argv += ["--resume", fork_session_id, "--fork-session"]
         mode = "fork"
@@ -3121,9 +3194,21 @@ def prepare(root, mod, kind, commit, model, runner):
 
 
 def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=None, cycle=None,
-         look_options=None, room=None):
+         look_options=None, room=None, maker_session=None, router_fx=None):
     import refusal_contract as RCON
 
+    rfx = dict(router_fx or {})
+    routed = route_judge_look(
+        mod, kind, model=model, game=game, machine=rfx.get("machine"),
+        maker_session=maker_session,
+        binds=rfx.get("router_binds")() if callable(rfx.get("router_binds")) else rfx.get("binds"),
+        snapshot=rfx.get("router_snapshot"), holds=rfx.get("holds"), stops=rfx.get("stops"),
+        game_lock=rfx.get("game_lock"), router_fn=rfx.get("router_route"),
+    )
+    if routed.get("bound"):
+        model = routed.get("model") or model
+        if prep and prep.get("session_id") in (routed.get("excluded_sessions") or ()):
+            prep = None
     options = dict(look_options or {})
     table, scope, bars = look_inputs(root, mod, kind, commit,
                                      current_build=options.get("deployed_build"),

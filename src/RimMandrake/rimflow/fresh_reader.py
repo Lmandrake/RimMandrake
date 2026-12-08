@@ -326,7 +326,80 @@ def completed_paths(root, sha, paths):
     return all(beside.completed(store, full, [path]) or covered_elsewhere(root, full, path) for path in normed)
 
 
-def read_published(root, sha, paths, hand=None):
+def route_fresh_read(root, sha, paths, *, hand=None, maker_sessions=None, router_fx=None):
+    """Ask the work router for a blind fresh-reader route when `router.binds` is on (Step 3).
+
+    With `router.binds` off, returns the unbound Codex reader route as today without calling the router.
+    With `router.binds` on, excludes all maker sessions (commit trailers + current env + explicit), checks holds/stops,
+    and raises `beside.CouldNotLook` if no route is open.
+    """
+    import work_router as WR
+    from review_identity import SESSION_ENVS, parse_makers
+
+    rfx = dict(router_fx or {})
+    makers = []
+    for s in (maker_sessions or ()):
+        ss = str(s or "").strip()
+        if ss and ss not in makers:
+            makers.append(ss)
+    for key in SESSION_ENVS:
+        val = (os.environ.get(key) or "").strip()
+        if val and val not in makers:
+            makers.append(val)
+    if not rfx.get("skip_git_makers"):
+        try:
+            stamps = beside.git(root, "log", "-1", "--format=%(trailers:only,unfold)", sha)
+            for s in parse_makers(stamps).get("session") or ():
+                ss = str(s or "").strip()
+                if ss and ss not in makers:
+                    makers.append(ss)
+        except Exception:  # noqa: BLE001 - unreadable stamps still keep env/explicit makers
+            pass
+
+    if "router_binds" in rfx:
+        on = bool(rfx["router_binds"]() if callable(rfx["router_binds"]) else rfx["router_binds"])
+        why = "on" if on else "router.binds is off"
+    else:
+        on, why = WR.router_binds_on()
+    if not on:
+        return {
+            "bound": False, "provider": "Codex", "model": beside.READER_MODEL, "effort": None,
+            "machine": None, "account": "codex", "session": None, "blind": True,
+            "excluded_sessions": makers, "why": why,
+        }
+
+    normed = [beside.clean_rel(path, root) for path in paths]
+    mods = sorted({mod for path in normed if (mod := beside._mod_of_rel(path))})
+    req = {
+        "item": ticket_id(sha),
+        "kind": "fresh_reader",
+        "blind_judge": True,
+        "fresh_reader": True,
+        "read_only": True,
+        "needs": "offline",
+        "mod": mods[0] if mods else None,
+        "mods": mods,
+        "maker_session": makers,
+        "ordered_fix": hand,
+    }
+    if "router_route" in rfx:
+        route = rfx["router_route"](req)
+    else:
+        route = WR.route_start(
+            req, snapshot=rfx.get("router_snapshot"), binds=True,
+            holds=rfx.get("holds"), stops=rfx.get("stops"), game_lock=rfx.get("game_lock"),
+        )
+    if not isinstance(route, dict) or not route.get("provider"):
+        reason = (route or {}).get("why") if isinstance(route, dict) else "router returned no reader route"
+        raise beside.CouldNotLook(str(reason or "no open route for fresh reader"))
+    if route.get("session") and route["session"] in makers:
+        raise beside.CouldNotLook("blind boundary: router returned maker session %s for fresh reader" % route["session"])
+    route.setdefault("excluded_sessions", list(makers))
+    route["blind"] = True
+    return route
+
+
+def read_published(root, sha, paths, hand=None, router_fx=None):
     """Read the published bytes beside the caller. Both CLI spellings use this path. `hand`: the Conductor window's
     order WHY of a fix on a switched-off mod (check_stops; a launched run carries its order from its launch)."""
     root = Path(root)
@@ -337,9 +410,15 @@ def read_published(root, sha, paths, hand=None):
         print("No paths need a fresh read.")
         return 0
     beside.check_stops(owed, hand=hand)
+    route = route_fresh_read(root, full, owed, hand=hand, router_fx=router_fx)
     name = beside.job_name("Fresh read", owed, full)
-    directory = beside.read_fix(root, store, full, owed, lambda packet: beside.read_with_codex(store, packet, name=name),
-                                repair=lambda records: beside.repair_with_codex(root, store, records, hand=hand))
+    rfx = dict(router_fx or {})
+    if "reader" in rfx:
+        reader_fn = lambda packet: rfx["reader"](packet, route)
+    else:
+        reader_fn = lambda packet: beside.read_with_codex(store, packet, name=name)
+    repair_fn = rfx.get("repair") or (lambda records: beside.repair_with_codex(root, store, records, hand=hand))
+    directory = beside.read_fix(root, store, full, owed, reader_fn, repair=repair_fn)
     print("Fresh read complete: %s" % directory)
     return 0
 

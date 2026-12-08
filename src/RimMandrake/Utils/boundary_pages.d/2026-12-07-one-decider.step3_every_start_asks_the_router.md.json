@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-07-one-decider/step3_every_start_asks_the_router.md",
+  "tests": "src/RimMandrake/rimflow/selftest_step_three.py"
+}

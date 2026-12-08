@@ -424,9 +424,71 @@ def file_argv(f, mod, place, said, why, per_ruling=CONDUCTOR_ACT):
     return argv + ["--publish"]
 
 
-def launch_argv(iid, brief, model):
-    return [sys.executable, os.path.join(HERE, "detached_helper.py"), "launch", "--by-program", "fast_add",
+def route_fast_add(iid, mod, *, model="opus", effort=None, game=None, machine=None, holds=None, stops=None,
+                   router_fx=None):
+    """Ask the work router for a fast-add worker route when `router.binds` is on (Step 3).
+
+    With `router.binds` off, returns the unbound default (`model or 'opus'`) without calling the router.
+    With `router.binds` on, enforces holds, stops, game/machine pins and account lines, raising Refused on a wait.
+    """
+    import work_router as WR
+
+    rfx = dict(router_fx or {})
+    if "router_binds" in rfx:
+        on = bool(rfx["router_binds"]() if callable(rfx["router_binds"]) else rfx["router_binds"])
+        why = "on" if on else "router.binds is off"
+    else:
+        on, why = WR.router_binds_on()
+    if not on:
+        return {
+            "bound": False, "provider": "Claude", "model": model or "opus",
+            "effort": effort, "machine": machine, "account": None,
+            "game": WR.canonical_game(game) if game else None, "why": why,
+        }
+    pins = {}
+    if game:
+        pins["game"] = game
+    if machine:
+        pins["machine"] = machine
+    req = {
+        "item": iid,
+        "kind": "fast_add",
+        "mod": mod,
+        "needs": "bridge" if game else "offline",
+        "pins": pins,
+    }
+    if model:
+        req["model"] = model
+    if effort:
+        req["effort"] = effort
+    if "router_route" in rfx:
+        route = rfx["router_route"](req)
+    else:
+        route = WR.route_start(
+            req, snapshot=rfx.get("router_snapshot"), binds=True,
+            holds=rfx.get("holds", holds), stops=rfx.get("stops", stops),
+            game_lock=rfx.get("game_lock"),
+        )
+    if not isinstance(route, dict) or not route.get("provider"):
+        reason = (route or {}).get("why") if isinstance(route, dict) else "router returned no fast-add route"
+        raise Refused(str(reason or "no open route for fast add"))
+    return route
+
+
+def launch_argv(iid, brief, model, *, effort=None, host=None, account=None, game=None, router_decided=False):
+    argv = [sys.executable, os.path.join(HERE, "detached_helper.py"), "launch", "--by-program", "fast_add",
             "--seat", SEAT, "--item", iid, "--brief-file", brief, "--model", model, "--budget-usd", "%g" % opus_cap()]
+    if effort:
+        argv += ["--effort", str(effort)]
+    if host and str(host).strip().lower() not in ("archmagi", "local"):
+        argv += ["--host", str(host)]
+    if account:
+        argv += ["--env", "RM_PICKED_ACCOUNT=%s" % account]
+    if game:
+        argv += ["--env", "RM_GAME_INSTANCE=%s" % game]
+    if router_decided:
+        argv += ["--env", "RM_ROUTER_DECIDED=1"]
+    return argv
 
 
 def publish_argv(root, msg, rels):
@@ -447,7 +509,8 @@ def briefs_root():
 
 
 def open_fast_add(root, mod, said=None, design_path=None, iid=None, dry=False, why=None, runner=None, now=None,
-                  holds=None, briefs_dir=None, runs=None, model="opus", per_ruling=CONDUCTOR_ACT, advancing=None):
+                  holds=None, briefs_dir=None, runs=None, model="opus", per_ruling=CONDUCTOR_ACT, advancing=None,
+                  game=None, machine=None, router_fx=None):
     """Open one fast add. -> {"id", "brief", "unit", "lines"}. Raises Refused (with its path to pass) or CouldNotLook."""
     runner = runner or default_runner
     said = said.strip() if isinstance(said, str) and said.strip() else None
@@ -481,6 +544,7 @@ def open_fast_add(root, mod, said=None, design_path=None, iid=None, dry=False, w
     br = bar_refusal(f["bar"])
     if br:
         raise Refused(br)
+    route = route_fast_add(f["id"], mod, model=model, game=game, machine=machine, holds=holds, router_fx=router_fx)
     stamp = (now or DT.datetime.now(DT.timezone.utc)).strftime("%Y%m%dT%H%M%SZ")
     bdir = briefs_dir or briefs_root()
     brief = os.path.join(bdir, "fast_add_%s_%s.md" % (f["id"], stamp))
@@ -488,7 +552,13 @@ def open_fast_add(root, mod, said=None, design_path=None, iid=None, dry=False, w
     rec = {"id": f["id"], "mod": mod, "version": place["version"], "idea": f["idea"], "bar": f["bar"],
            "test": f["test"], "design": f["design"], "said": said, "said_at": f["said_at"], "why": why,
            "opened_at": stamp, "brief": brief, "adopted": False, "parts": {}, "notes": notes}
-    fa, la = file_argv(f, mod, place, said, why, per_ruling), launch_argv(f["id"], brief, model)
+    fa = file_argv(f, mod, place, said, why, per_ruling)
+    if route.get("bound"):
+        la = launch_argv(f["id"], brief, route.get("model") or model, effort=route.get("effort"),
+                         host=route.get("machine"), account=route.get("account"), game=route.get("game"),
+                         router_decided=True)
+    else:
+        la = launch_argv(f["id"], brief, model)
     pa = publish_argv(root, "%s: fast add opened on %s %s" % (f["id"], mod, place["version"]), [rec_rel(f["id"])])
     lines = list(notes)
     if dry:
@@ -496,7 +566,7 @@ def open_fast_add(root, mod, said=None, design_path=None, iid=None, dry=False, w
                   "FILE " + " ".join(_q(x) for x in fa), "PUBLISH " + " ".join(_q(x) for x in pa),
                   "LAUNCH " + " ".join(_q(x) for x in la), "BRIEF (would be %s):" % brief, text]
         print("\n".join(lines))
-        return {"id": f["id"], "brief": None, "unit": None, "lines": lines}
+        return {"id": f["id"], "brief": None, "unit": None, "lines": lines, "route": route}
     os.makedirs(bdir, exist_ok=True)
     with open(brief, "w", encoding="utf-8") as fh:
         fh.write(text)
@@ -509,16 +579,30 @@ def open_fast_add(root, mod, said=None, design_path=None, iid=None, dry=False, w
     if rc != 0:
         raise Refused("the ticket was not filed (rc %s): %s. The record and the brief stand; file it with `%s`, then "
                       "launch with `%s`." % (rc, out, " ".join(_q(x) for x in fa), " ".join(_q(x) for x in la)))
-    rc, out = runner(la, cwd=root)
-    m = re.search(r"^DETACHED (\S+)", out or "", re.M)
-    unit = m.group(1) if m else None
-    if rc != 0:
-        raise Refused("the ticket %s is filed, the worker did not launch (rc %s): %s. Launch it with `%s`."
-                      % (f["id"], rc, out, " ".join(_q(x) for x in la)))
+    if route.get("bound") and route.get("provider") in ("Gemini", "Codex"):
+        rfx = dict(router_fx or {})
+        if "whole_send" in rfx:
+            do_send = rfx["whole_send"]
+        else:
+            import whole_jobs as WJ
+            do_send = WJ.send
+        res = do_send(f["id"], route["provider"].lower(), text, route.get("machine"), None, route.get("model"),
+                      effort=route.get("effort"))
+        if not isinstance(res, dict) or res.get("decision") not in ("queued", "codex_sent", "gemini_sent", "admissible"):
+            raise Refused("the ticket %s is filed, the routed %s worker did not start: %s"
+                          % (f["id"], route["provider"], (res or {}).get("why") or res))
+        unit = res.get("unit")
+    else:
+        rc, out = runner(la, cwd=root)
+        m = re.search(r"^DETACHED (\S+)", out or "", re.M)
+        unit = m.group(1) if m else None
+        if rc != 0:
+            raise Refused("the ticket %s is filed, the worker did not launch (rc %s): %s. Launch it with `%s`."
+                          % (f["id"], rc, out, " ".join(_q(x) for x in la)))
     lines += ["TICKET %s (filed with his words; outcome check `%s`)" % (f["id"], status_check(f["id"])[4:]),
               "BRIEF %s" % brief, "RUN %s" % (unit or "launched; the launcher printed no unit")]
     print("\n".join(lines))
-    return {"id": f["id"], "brief": brief, "unit": unit, "lines": lines}
+    return {"id": f["id"], "brief": brief, "unit": unit, "lines": lines, "route": route}
 
 
 def _q(x):

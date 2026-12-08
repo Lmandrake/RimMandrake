@@ -1,0 +1,17 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_accept_step_three.py",
+  "seconds": 15,
+  "inputs": [
+    "src/RimMandrake/rimflow/work_router.py",
+    "src/RimMandrake/rimflow/maturation_dispatch.py",
+    "src/RimMandrake/rimflow/judge_beside.py",
+    "src/RimMandrake/rimflow/fresh_reader.py",
+    "src/RimMandrake/rimflow/fast_add.py",
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "src/RimMandrake/rimflow/effort.py",
+    "src/RimMandrake/rimflow/route_journal.py",
+    "src/RimMandrake/rimflow/selftest_accept_step_three.py",
+    "design/specs/2026-12-07-one-decider/step3_every_start_asks_the_router.md"
+  ],
+  "_why": "Step 3 acceptance scenarios for RIMMANDRAKE_ROUTE_MOD_RUNS_JUDGES_HAND_LAUNCHES_STEP_THREE"
+}
