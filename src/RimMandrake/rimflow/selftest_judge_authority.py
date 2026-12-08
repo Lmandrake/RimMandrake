@@ -342,7 +342,7 @@ def t_the_watch_unit_calibrates_one_family_and_publishes_its_row():
             if "calibrate" in argv:
                 return subprocess.CompletedProcess(argv, 0, "fam CALIBRATED\n", "")
             if argv[:2] == ["git", "status"]:
-                return subprocess.CompletedProcess(argv, 0, " M %s/fam.json\n M %s/other.json\n" % (reg, reg), "")
+                return subprocess.CompletedProcess(argv, 0, " M %s/fam.json\n M %s/other.json\n M design/specs/x/judge_agreement.md\n" % (reg, reg), "")
             if argv[0] == "./publish":
                 return subprocess.CompletedProcess(argv, 0, "PUBLISHED abc1234\n", "")
             if argv[:2] == ["git", "checkout"]:      # another family's row that the clone re-hashed goes back
@@ -356,6 +356,11 @@ def t_the_watch_unit_calibrates_one_family_and_publishes_its_row():
               and "%s/fam.json" % reg in pub[0] and "%s/other.json" % reg not in pub[0]
               and "judge calibration" in pub[0][2] and [a for a in calls if "calibrate" in a][0][-2:] == ["--model", "fam"],
               (res, calls))
+        back = [a for a in calls if a[:2] == ["git", "checkout"]]
+        check("a tracked file that the calibrate run rewrote outside the row (the agreement table) goes back to HEAD, so the "
+              "pool clone is not left dirty (work_belt-20261207190254)",
+              any("design/specs/x/judge_agreement.md" in a for a in back) and "design/specs/x/judge_agreement.md" not in pub[0],
+              (back, pub))
         check("its result is in the watch's own folder, not the card look's result.json",
               os.path.isfile(os.path.join(MD.watch_cal_dir(), "fam.json"))
               and not os.path.isfile(os.path.join(MD.look_cal_dir(), "result.json")))

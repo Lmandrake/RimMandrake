@@ -3224,14 +3224,16 @@ def look_cal_worker(families, key, unit, runner=subprocess.run, take=None, now=t
                 row_data = json.load(fh)
                 status[fam] = (row_data.get("status") if isinstance(row_data, dict) else None) or "UNTESTED"
         res["status"] = status
-        g = runner(["git", "status", "--porcelain", "--", reg], cwd=clone, timeout=120, **kw)  # budget: class=call
+        g = runner(["git", "status", "--porcelain", "--untracked-files=no"], cwd=clone, timeout=120, **kw)  # budget: class=call
         if g.returncode:
             raise RuntimeError("git status exit %d: %s" % (g.returncode, g.stderr))
-        changed = [ln[3:].strip() for ln in (g.stdout or "").splitlines() if ln[3:].strip().endswith(".json")]
+        changed = [ln[3:].strip() for ln in (g.stdout or "").splitlines() if ln[3:].strip()]
         mine = {"%s/%s.json" % (reg, fam) for fam in families}
         rels = [p for p in changed if p in mine]
-        # another family's row that the laid code re-hashed is not this unit's to publish: it goes back
-        laid += [p for p in changed if p not in mine]
+        # another family's row that the laid code re-hashed, and any other tracked file that the calibrate run rewrote
+        # (the set-down judge's agreement table), is not this unit's to publish: it goes back, so the pool clone is not
+        # left dirty and stranded (work_belt-20261207190254: disk.pool_breach on judge_agreement.md)
+        laid += [p for p in changed if p not in mine and p not in laid]
         if laid:
             b = runner(["git", "checkout", "HEAD", "--", *laid], cwd=clone, timeout=300, **kw)  # budget: class=call
             if b.returncode:
