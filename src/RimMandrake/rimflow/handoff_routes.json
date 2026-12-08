@@ -275,6 +275,26 @@
    "act": "none: left_open_continue plans one continuation in the same end step; its own records say what it did"
   },
   {
+   "id": "clone-returned-clean",
+   "match": {
+    "kind": [
+     "clone returned clean"
+    ]
+   },
+   "to": "nobody",
+   "act": "none: the clone returned with no unlanded work (diff.patch and real.patch are empty or only ignored files)"
+  },
+  {
+   "id": "clone-returned-leftovers",
+   "match": {
+    "kind": [
+     "clone returned, leftovers bundled"
+    ]
+   },
+   "to": "Conductor",
+   "act": "read the bundle's patch paths and changed files (or COULD NOT LOOK cause) and restore, land, or drop the unlanded work"
+  },
+  {
    "id": "done-open-ticket",
    "match": {
     "outcome": [

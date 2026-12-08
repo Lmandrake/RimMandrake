@@ -1,5 +1,7 @@
 {
   "attempt": "RIMMANDRAKE_QUIET_CLONE_RETURN_NOTICE_WITH_NOTHING_LEFT-31147d8eeac743e6bcbcb7d38521a3b6",
+  "ended_at": 1796716992.544859,
   "started_at": 1796714506.026701,
-  "state": "running"
+  "state": "done",
+  "why": "DONE.md written"
 }
