@@ -458,7 +458,9 @@ def machines_of(dispatch, cfg, frame, policy, now, errors):
     lane_cfg = CL.lane_cfg(cfg or {})
     lane = read_value(errors, "Codex lane", CL.saved_status)
     if lane is not None:
-        landed = read_value(errors, "Work Desktop landed jobs", CL.desktop_landed) or {}
+        landed = read_value(errors, "Work Desktop landed jobs", CL.desktop_landed)
+        if landed is None:      # unread: its cause is in errors, and every sent job counts against its machine
+            landed = {}
         arch_held, desk_held = CL.gemini_slots_held(lane.get("items") or {}, landed)
         for name, held, most in (
                 (ARCH, arch_held, int(lane_cfg.get("gemini_max_live", CL.GEMINI_MAX_LIVE))),
