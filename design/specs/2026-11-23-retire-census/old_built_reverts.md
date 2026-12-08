@@ -29,3 +29,47 @@ Nothing was closed, dropped or routed. The scripts (hard-wired paths, not kept i
    list (2026-11-23, 8:35 PM PST, `RIMMANDRAKE_GROUP_OLD_TICKETS_BY_HOME_AND_KEEP_THE_LIST_FOR_GOOD`), and no one-by-one
    Shape runs. That page still waits for him. 282 of the 355 carry a home there; the other 73 have none. Mod tickets wait for
    the mod's Designer and do not enter Shape.
+
+## Part 2, 2026-12-08: the reverts are measured, and the sort is done
+
+Rows: `old_built_sorted.tsv` (one row per item of the 355), revert reads: `old_built_kills.jsonl`. Ledger replay and
+git reads of origin/main on 2026-12-08 (Opus session on the Work Desktop; git searches ran on Archmagi).
+
+1. **Still open: 287 of 355** [measured]: 198 built, 89 validated. The other 68 closed since 2026-11-24 (29 dropped, 28
+   done, 7 ready, 3 superseded, 1 doing). Groups of the 287: 166 landed, 22 last fail or partial, 99 with no commit naming them.
+2. **Reverts: 0** [measured]. The 30 suspects still open (of the 43) were read commit by commit: 46 low-survival
+   commits, each searched only in its own files (deleted files: the commit that deleted them; surviving files: `git log -S`
+   on three dead lines, pathspec = that commit's files; 8.5 min on Archmagi). Every loss is a later move, rename,
+   rewrite or owner cut: the RUT_ to RM_ tier moves (`27e5a30aaa`, `85778604198`, `ee7c219b70`), mod moves
+   (`5bd6b22a43`, `7220e94df2`, `8ce9d3a9de`), owner cuts (`f100b170dc` the Nine's rites to v2, `67aaa14ef8` Stillsand
+   fluff, `9ebc811736` Webwork front creep, `0830cd681d` wet-bulb into heat, `f8d58ede58` 15 cut creatures) and the
+   Relentless retirement (`b28e0d6975`, which removed only the proof-line tool, not mod work). No commit says it reverts one.
+   The 4 commits worded "revert" (part 1 point 4) are of this kind: `6ae1181532` says the silt trap "reverted" cells (a code
+   behaviour); `072d332c62` repairs an earlier overwrite; `RUST_CATHEDRAL_MECHANICS_1` and `FISH_BESTIARY_BUILD_1` closed
+   since. The instrument still cannot see a revert of art or of a removal.
+3. **Group 3 is not "no commit on main"** [measured]. Each of the 287 built shas was read: 36 are on main; 251 are
+   pre-rebase shas whose commit sits on main under the same subject, or the same `src` patch-id, as a twin (248
+   patch-id identical, 2 matched by `src` patch-id only: `087be85f1c`, `ce82d8041d`; 1, `GARDEN_ESCALATION_PROGRESS_FIX_1`,
+   has a subject twin `6a5d90dadf` with no `src` part, so its code on main is UNMEASURED). The 99 had no commit *naming*
+   them; their work is on main all the same. No reader is owed for "is it on main".
+4. **Nothing closes by evidence** [measured]. Every one of the 287 owes a criterion at L1 or above (L2 369, L1 87,
+   GREEN-MIN 79, L4 46, L3 31, GREEN-FULL 4 criteria). `close_refusals` refuses `owed` to every closer, his word
+   included ("Owed is a fact"); the only honest ends are a live verify at the level, a re-written criterion
+   (`implemented --criteria-file`), or a drop with proof. Old-work rule (standing_rulings.md §Old work is filtered): a
+   program drops only on proof the target is gone or the check holds on main. `dead_ticket_drop.py plan` on origin/main
+   names none of the 287. Of the defNames the owed criteria name, none is gone from `src`.
+5. **Where they go** [read from code; `mod_members` run on Archmagi for 4 mods: Stillsand 20, TerminalBiomes 17,
+   EnvironmentalHazards 13, Scarlands 13 of these items join their bundle]: 275 of 287 are one mod's work (`mod_work.reading`). The store has
+   `ticket_lane.onboard_classes.mod = on`, and `work_bundle.mod_members` joins an old open ticket of a mod (any state but
+   done/dropped/superseded; `is_old` reads true for 286 of the 287) to that mod's road-back bundle, worked by
+   `roles/list_onboard.md` step A (read against code, close, drop, supersede). So the List Pipeline does not take them,
+   and a Shape run per item is not owed. 12 are list work: 9 are blocked (full-list until the integration phase, the raid
+   pause, a held mod or an unproven seabed descent) and 3 are free (`PROPANE_LAKE_MECHANICS_FIRST_SCRIPT_1` GREEN-MIN,
+   `SCRUB_WIND_BUILD_LEAN_ON_PURPOSE` L4, `WORLD_STARS_REPAIR_STILL_SPINNING_FOR_NOBODY` L2, which the game-work pause holds).
+6. **Dropped on proof: 1.** `LANTERNDEEPS_ANSWERING_RITE_BUILD_1`: the owner moved the Nine's rites to v2 and
+   `f100b170dc` removed the Answering from the game; no Answering file is on main; the spec is kept in
+   `design/RimMandrake/v2_nine_rituals.md`.
+7. **For the Conductor to judge (not dropped here):** 40 open items owe only GREEN-MIN or GREEN-FULL, the north-star bars.
+   The north-star trial is retired by drops of 2026-11-17 (Pyrelands) and 2026-12-05 (Graffiti), but no standing ruling
+   says so, so a program may not drop them on that ground. Each is one mod's `*_FIRST_SCRIPT_1` or like it (column `action`).
+   `STILLSAND_SKELETONS_REMAINDER_1` A3 names dune burial, which the owner cut (`67aaa14ef8`).
