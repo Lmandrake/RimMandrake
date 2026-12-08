@@ -39,6 +39,7 @@ STEPS = {
     "claude-for-mod-builds": 2,
     "mod-build-provider": 2,
     "mod-steward-provider": 2,
+    "local-generation-park": 2,
 }
 SCOPE = "settings"
 # budget: danger=a locked store holds a launch decision or a settings read; its reach leaves no record; no record of its run
@@ -606,6 +607,15 @@ DECLARATIONS = registry((
                 "Measured 2026-12-06 3:13-6:04 PM PST: 8 of 14 Opus runs started by the tick had no Gemini path "
                 "(RIMMANDRAKE_ROUTE_TICK_STEWARD_REPAIR_ROUTE_RUNS_TO_GEMINI).",
                 "mod-steward-provider", _MOD_PIPE, ("steward_provider",)),
+    # Its own step: a declaration added to a migrated step has no row and stops that step's readers. The park lives only here (card 2026-12-07 11:26 AM PST:
+    # "This belongs only in the control store"); no prose rule restates it.
+    Declaration("mod_pipeline.local_generation", ValueType("enum", choices=("parked", "allowed")), 2,
+                "An agent runs or relaunches local generation (ComfyUI, Flux, any on-box image or text model) without "
+                "his word: model downloads and on-box inference crowd the machine the seats and games share.",
+                "Owner 2026-09-05: \"Let's stop the local hardware graphics exploration for now if that's what keeps "
+                "doing this.\" Owner 2026-12-07: \"No, we're not going to be using local models I don't think.\" "
+                "Parked: nobody runs or relaunches local generation until he sets this to allowed.",
+                "local-generation-park", _MOD_PIPE, ("local_generation",)),
     Declaration("red_dispatch.max_live", ValueType("int", bounds=(0, 12)), 2,
                 "Too many concurrent nightly red-fix runs crowd out primary pipeline slots and load.",
                 "Capped at 2 live detached runs on red-fix items at once.",
@@ -1646,6 +1656,8 @@ _OPTIONAL_SOURCE_DEFAULTS = {
     # Steward, route-back, form-repair and offline fix provider (RIMMANDRAKE_ROUTE_TICK_STEWARD_REPAIR_ROUTE_RUNS_TO_GEMINI):
     # ships unset (null = today's Claude launch); `./pipe set mod_pipeline.steward_provider gemini --why "..."` routes them.
     (_MOD_PIPE, ("steward_provider",)): None,
+    # Local generation park (owner 2026-09-05 and 2026-12-07): ships parked; only his word sets it to allowed.
+    (_MOD_PIPE, ("local_generation",)): "parked",
 }
 
 

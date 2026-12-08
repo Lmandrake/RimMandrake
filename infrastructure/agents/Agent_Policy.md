@@ -130,7 +130,6 @@
 - **A subagent report ending `HANDOFF READY` is the agent's own artifact, not a handoffᴸ.** Only the seatᴸ's handoff ritual (`handoff.py --check`) licenses that line.
 - Parallel helpers must not share one stage folder.
 - **Never run heavy ML from a subagent inside a seat.** Model downloads, torch, ComfyUI, mesh generators and big numpy rasterizers inherit the seat's cgroup. `OOMPolicy=continue` only stops systemd tearing the scope down. Run such a job in its own bounded systemd scope, so that a balloon kills only itself.
-- Local generation is parked. Do not run or relaunch local generation without the user's word.
 - **A backgrounded `Agent` dies at 600 s of silence and leaves nothing on disk.** A long read-then-write brief trips the 600 s limit. Brief every writing subagent to create its output file as a skeleton first and to fill it section by section. A file write emits progress and keeps partial work.
 - For a **mechanical** census (glob, parse, count, tabulate), write the script inline instead of briefing a subagent. The script costs less than a brief that survives the watchdog. Reserve subagents for work that needs judgement.
 

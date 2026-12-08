@@ -1057,7 +1057,8 @@ def t_archmagi_sends_one_whole_copy(tmp):
         (stage / "account_plan/plan.json").write_text(json.dumps(seed_plan), encoding="utf-8")
         for step in ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses",
                      "caps-and-limits", "slot-allocator", "role-schedule", "account-plan", "gemini-first",
-                     "claude-for-mod-builds", "mod-build-provider", "mod-steward-provider"):
+                     "claude-for-mod-builds", "mod-build-provider", "mod-steward-provider",
+                     "local-generation-park"):
             S.migrate(step, root=stage, p=db)
         t0 = 1800000000.0
         scope, until = "item:SELFTEST_TIMED_OFF", t0 + 600
@@ -1200,7 +1201,8 @@ def t_a_stale_copy_stops_new_work_on_stevedesktop(tmp):
         (stage / "account_plan/plan.json").write_text(json.dumps(seed_plan), encoding="utf-8")
         for step in ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses",
                      "caps-and-limits", "slot-allocator", "role-schedule", "account-plan", "gemini-first",
-                     "claude-for-mod-builds", "mod-build-provider", "mod-steward-provider"):
+                     "claude-for-mod-builds", "mod-build-provider", "mod-steward-provider",
+                     "local-generation-park"):
             S.migrate(step, root=stage, p=db)
         snap_file = tmp / "snapshot.json"
         now = time.time()
