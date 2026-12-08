@@ -373,6 +373,7 @@ def t_an_unreadable_store_starts_nothing(tmp):
         c.execute("PRAGMA journal_mode=DELETE")
         c.execute("BEGIN EXCLUSIVE")
         refused(S.SettingUnreadable, lambda: S.setting(ENABLED, p=locked), ENABLED, "locked")
+        refused(S.SettingUnreadable, lambda: C.admit(spec, p=locked), ENABLED, "locked")
     assert not missing.exists() and C.run_state("run_unreadable-probe", p=locked) is None
 
 

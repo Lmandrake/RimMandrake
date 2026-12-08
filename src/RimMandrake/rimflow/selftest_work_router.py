@@ -739,6 +739,8 @@ def t_bundle_is_asked_once():
     check.assertEqual(len(calls), 1, calls)
     check.assertEqual(len(rows), 1, rows)
     check.assertEqual(rows[0]["item"], "T1", rows[0])
+    check.assertEqual(R.merge_bundle_offer("pipeline:tools", offers)["model"], "opus")
+    check.assertEqual((rows[0]["provider"], rows[0]["model"]), ("Claude", "opus"), rows[0])
     check.assertEqual(rows[0]["system"], "pipeline:tools", rows[0])
     check.assertEqual(rows[0]["members"], ["T1", "T2", "T3", "T4", "T5"], rows[0])
     # Also when snapshot carries pre-grouped bundles with member_offers:

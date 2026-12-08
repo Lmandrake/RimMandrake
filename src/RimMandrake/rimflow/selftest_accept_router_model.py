@@ -457,6 +457,19 @@ def unknown_model_starts_nothing():
     assert h_ok.claude_starts[0]["model"] == "sonnet" and h_ok.claude_starts[0]["effort"] == "high", h_ok.claude_starts
 
 
+def codex_send_uses_named_model_and_effort():
+    _fresh()
+    iid = "CODEX_NAMED_ROUTE"
+    model, effort = "gpt-6.2-sol", "xhigh"
+    row = dict(item=iid, machine=ARCH, provider="Codex", account="codex",
+               model=model, effort=effort, why="named Codex route")
+    h = _Harness(binds=True, custom_plan=[row])
+    rd = LD.tick(_cfg(), True, fx=h.fx({iid: _item(provider="codex", effect=PATH_CHECK)}), now=NOW)
+    assert rd["items"][iid]["decision"] == "router_sent", rd["items"][iid]
+    (pkt,) = h.whole_packets
+    assert (pkt["provider"], pkt["model"], pkt["effort"]) == ("codex", model, effort), pkt
+
+
 def order_router():
     """Failure order-router (tripped_us.md / router_sim_cases.json): a ticket ordered to Codex is never started by a
     Claude starter, whether Codex is open or closed, bound or unbound, or even if a plan row misroutes it."""
@@ -501,6 +514,7 @@ def main():
         art_goes_to_codex_only,
         unknown_model_starts_nothing,
         order_router,
+        codex_send_uses_named_model_and_effort,
     )
     failed = []
     for fn in scenarios:
