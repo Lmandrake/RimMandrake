@@ -764,8 +764,8 @@ def format_conductor_messages(messages):
 
 def door_fetch_snapshot(state_dir, door_cmd=None, now=None):
     """Fetch and validate a candidate. The caller chooses whether to replace the stored copy."""
-    now_ts = time.time() if now is None else float(now)
     data = _run_door(["snapshot"], door_cmd=door_cmd)
+    now_ts = time.time() if now is None else float(now)
     return _decode_door_snapshot(data, Path(state_dir) / "door" / "control_snapshot.json", now_ts)
 
 
@@ -2430,6 +2430,33 @@ def whole_job_receipt_state_for_end(reason):
     return "void" if str(reason or "").startswith((SYNC_END_PREFIX, ORPHAN_END_PREFIX)) else "error"
 
 
+def _running_whole_job_receipt(repo, job_name):
+    """Return parsed receipt dict if `jobs/<job_name>/receipt.json` has `state == 'running'`, else None."""
+    path = os.path.join(repo, JOBS_REL, job_name, "receipt.json")
+    if not os.path.isfile(path):
+        return None
+    rtxt = Path(path).read_text(encoding="utf-8").strip()
+    if not rtxt:
+        return None
+    data = json.loads(rtxt)
+    if isinstance(data, dict) and data.get("state") == "running":
+        return data
+    return None
+
+
+def _void_running_whole_job_receipt(repo, job_name, now, why):
+    """If `jobs/<job_name>/receipt.json` is `running`, rewrite it to `void` preserving `started_at`. -> rel path or None."""
+    cur = _running_whole_job_receipt(repo, job_name)
+    if cur is None:
+        return None
+    return write_whole_job_receipt(
+        repo, job_name, "void",
+        started_at=cur.get("started_at"),
+        ended_at=now,
+        why=why,
+    )
+
+
 def orphan_takes(records, machine, live_keys=()):
     """-> the `take` records of `machine` in `records` that have no `end` and whose key no live slot job holds."""
     out = []
@@ -3463,11 +3490,23 @@ def publish_kept_record(repo, folder, pending, publisher, review_status_runner, 
     while True:
         base = worker_git(repo, "rev-parse", "HEAD").decode().strip()
         committed = worker_git(repo, "show", base + ":" + CLAIMS_REL).decode("utf-8")
-        if any(json.loads(line) == record for line in committed.splitlines() if line.strip()):
+        record_committed = any(json.loads(line) == record for line in committed.splitlines() if line.strip())
+        void_rec = pending.get("void_receipt")
+        needs_void = bool(void_rec and _running_whole_job_receipt(repo, void_rec["job"]))
+        if record_committed and not needs_void:
+            if void_rec is not None:
+                pending.pop("void_receipt", None)
+                save_pending(folder, pending)
             return True
-        show_kept_record(repo, record, slots=slots)
-        paths = [CLAIMS_REL, STATUS_REL]
-        if record["outcome"] == "landed":
+        paths = []
+        if not record_committed:
+            show_kept_record(repo, record, slots=slots)
+            paths.extend([CLAIMS_REL, STATUS_REL])
+        if needs_void:
+            rec_rel = _void_running_whole_job_receipt(repo, void_rec["job"], void_rec["ended_at"], void_rec["why"])
+            if rec_rel:
+                paths.append(rec_rel)
+        if record["outcome"] == "landed" and not record_committed:
             if reviewed_bytes_changed(repo, pending, "HEAD"):
                 review, errors = [], ["synced main changed the bytes the fresh reader saw"]
             else:
@@ -3485,7 +3524,8 @@ def publish_kept_record(repo, folder, pending, publisher, review_status_runner, 
         message = pending.get("landed_message") or ("gemini-worker: record %s for %s" % (record["outcome"], record["ticket"]))
         ok, output, _ = publisher(message, sorted(set(paths)))
         if ok:
-            pending.pop("cleanup")
+            pending.pop("cleanup", None)
+            pending.pop("void_receipt", None)
             save_pending(folder, pending)
             return True
         printer("gemini-worker: could not publish the kept fix record: %s" % publish_tail(output))
@@ -3505,12 +3545,17 @@ def retry_kept_fix(repo, folder, pending, item, now, publisher, effect_runner,
                    hands_off_reader, review_status_runner, printer, *, whole_job=None, unmarked=False, syncer=None):
     record = pending["record"]
     ticket = record["ticket"]
+    wj_name = ticket.removeprefix(whole_job_claim_key("")) if ticket.startswith(whole_job_claim_key("")) else None
     if not publish_kept_record(repo, folder, pending, publisher, review_status_runner, printer, syncer=syncer):
         return {"action": "publish_failed", "ticket": ticket}
     if record["outcome"] == "landed":
         (folder / "pending.json").unlink()
         return {"action": "landed", "ticket": ticket, "sha": record["sha"]}
     if item is not None and item.state not in rim_model.OPEN_STATES:
+        if wj_name and _running_whole_job_receipt(repo, wj_name):
+            pending["void_receipt"] = {"job": wj_name, "ended_at": now, "why": "ledger item already closed on main"}
+            save_pending(folder, pending)
+            publish_kept_record(repo, folder, pending, publisher, review_status_runner, printer, syncer=syncer)
         (folder / "pending.json").unlink()
         return None
     if whole_job is not None:
@@ -3526,6 +3571,15 @@ def retry_kept_fix(repo, folder, pending, item, now, publisher, effect_runner,
             complete = done and isinstance(receipt, dict) and receipt.get("state") == "done"
             return ("holds" if complete else "fails"), "whole-job result"
     else:
+        if wj_name is not None:
+            if _running_whole_job_receipt(repo, wj_name):
+                pending["void_receipt"] = {
+                    "job": wj_name, "ended_at": now,
+                    "why": record.get("reason") or "whole job no longer eligible for retry",
+                }
+                save_pending(folder, pending)
+                publish_kept_record(repo, folder, pending, publisher, review_status_runner, printer, syncer=syncer)
+            return None
         if item is None or (item.provider != "gemini" and not unmarked):
             return None
         effect = item.effect
@@ -3544,9 +3598,13 @@ def retry_kept_fix(repo, folder, pending, item, now, publisher, effect_runner,
                 return {"action": "publish_failed", "ticket": ticket}
 
     def waiting(reason):
-        if record["reason"] != reason:
-            record.update(reason=reason, time=iso_utc(now))
-            pending["record"] = record
+        needs_void = bool(wj_name and _running_whole_job_receipt(repo, wj_name))
+        if record["reason"] != reason or needs_void:
+            if record["reason"] != reason:
+                record.update(reason=reason, time=iso_utc(now))
+                pending["record"] = record
+            if needs_void:
+                pending["void_receipt"] = {"job": wj_name, "ended_at": now, "why": reason}
             save_pending(folder, pending)
             publish_kept_record(repo, folder, pending, publisher, review_status_runner, printer, syncer=syncer)
 
@@ -3608,6 +3666,9 @@ def retry_kept_fix(repo, folder, pending, item, now, publisher, effect_runner,
     save_pending(folder, pending)
     show_kept_record(repo, record, saved_status=folder / "STATUS.md")
     clean_publish_attempt(repo, folder, pending)
+    if wj_name and _running_whole_job_receipt(repo, wj_name):
+        pending["void_receipt"] = {"job": wj_name, "ended_at": now, "why": record["reason"]}
+        save_pending(folder, pending)
     if not publish_kept_record(repo, folder, pending, publisher, review_status_runner, printer, syncer=syncer):
         return {"action": "publish_failed", "ticket": ticket, "reason": record["reason"]}
     return None
@@ -3665,6 +3726,7 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
     # 3. Read hands_off.txt, hear Conductor door messages, and read fresh control state after sync
     hands_off_globs = read_hands_off(os.path.join(repo, HANDS_OFF_REL))
     conductor_messages, pending_messages = read_pass_door_messages(state_dir, door_cmd)
+    now = now_fn()
     try:
         ctrl = read_control_state(repo=repo, state_dir=state_dir,
                                   held_mods_path=os.path.join(repo, HELD_MODS_REL),
@@ -4301,6 +4363,7 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
 
     # 3. Hear Conductor door messages and read fresh control state (door + git replay, fail closed)
     conductor_messages, pending_messages = read_pass_door_messages(state_dir, door_cmd)
+    now = now_fn()
     try:
         ctrl = read_control_state(repo=repo, state_dir=state_dir,
                                   held_mods_path=os.path.join(repo, HELD_MODS_REL),
@@ -4391,7 +4454,7 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
 
     # A take with no end and no live job holds its ticket nowhere: each pass joins its slot threads before it returns,
     # so no slot job of an earlier pass is live now (boundary: a_take_with_no_end_and_no_live_job_is_released_at_pass_start)
-    orphans = orphan_takes(read_claims(claims_path), machine)
+    orphans = orphan_takes(read_claims(claims_path), machine, live_keys=kept_pending_tickets)
     if orphans:
         rel_paths = release_orphan_takes(repo, machine, now_fn(), orphans)
         ok_rel, out_rel, _sha_rel = coord_pub("gemini-worker: release %d take(s) with no end and no live job"

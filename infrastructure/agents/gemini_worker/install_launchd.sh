@@ -11,6 +11,7 @@ DEST="$HOME/Library/LaunchAgents/${LABEL}.plist"
 PYTHON3="$(command -v python3)"
 AGENT_ROOT="$("$PYTHON3" "$HOME/dev/Lodestar/bin/lib/agent_storage.py")"
 STATE_DIR="${AGENT_ROOT}/gemini_worker"
+CLEAR_FINDINGS_TOOLS="${HOME}/dev/MandrakeWorkflows/skills/clear-findings/tools"
 
 mkdir -p "$HOME/Library/LaunchAgents" "$STATE_DIR/logs"
 
@@ -48,4 +49,5 @@ done
 launchctl bootstrap "gui/${UID_NUM}" "$DEST"
 echo "INSTALLED $DEST"
 echo "STATE_DIR $STATE_DIR"
+echo "CLEAR_FINDINGS_TOOLS $CLEAR_FINDINGS_TOOLS"
 launchctl print "gui/${UID_NUM}/${LABEL}" | grep -E 'state =|runs =|last exit code =|pid =' || true

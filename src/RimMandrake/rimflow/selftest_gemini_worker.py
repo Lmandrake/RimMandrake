@@ -2362,6 +2362,189 @@ def t_slots_parallelize_shared_tickets_md_dedupe_whole_jobs_and_survive_sync_err
     assert (coord3 / "docs" / "after_sync.txt").is_file()
 
 
+def t_control_read_uses_refreshed_clock_after_model_and_door_calls():
+    """2026-12-08 06:57 PST (3804a1cf12): resolve_model() took 70s after pass-start `now = now_fn()`, so
+    read_control_state(..., now=now) rejected Archmagi's fresh snapshot as '70s in the future'.
+    Both run_one_pass and run_slots_pass must refresh `now = now_fn()` right before read_control_state,
+    and door_fetch_snapshot(now=None) must sample time.time() AFTER _run_door(['snapshot']) returns."""
+    import selftest_gemini_worker_slots as S
+
+    GW = _gw()
+
+    # 1. door_fetch_snapshot(now=None) reads time.time() AFTER _run_door returns (not before)
+    door_clock = [NOW]
+
+    def slow_door(args, *, door_cmd=None, stdin_text=None, timeout=GW.DOOR_TIMEOUT_S):
+        assert args == ["snapshot"], args
+        door_clock[0] += 75.0  # Simulate slow SSH relay
+        return json.dumps({
+            "schema": 1, "rev": 10, "sent_at": door_clock[0],
+            "owner_holds": [], "advancing": ["Pyrelands"], "switches": [],
+        })
+
+    snap_state = Path(TMP) / "door_clock_after_call"
+    with patch.object(GW, "_run_door", side_effect=slow_door), \
+            patch.object(GW.time, "time", side_effect=lambda: door_clock[0]):
+        got = GW.door_fetch_snapshot(str(snap_state), door_cmd=["fake-door"], now=None)
+    assert got["rev"] == 10 and got["sent_at"] == NOW + 75.0, got
+
+    # 2. Both run_one_pass and run_slots_pass refresh now = now_fn() after resolve_model() before read_control_state()
+    for runner in ("run_one_pass", "run_slots_pass"):
+        upstream, coord, state = S._make_git_fixture("clock_refresh_" + runner)
+        sync_repo, publish_repo, _ = S._make_git_sync_and_publish(upstream)
+        # Remove fixture held_mods file so read_control_state actually calls door_fetch_snapshot
+        (coord / GW.HELD_MODS_REL).unlink()
+        S._git(coord, "add", "-A")
+        S._git(coord, "commit", "-m", "drop fixture holds to exercise door")
+        S._git(coord, "push", "origin", "main")
+
+        clock = [NOW]
+
+        def slow_resolve_model():
+            clock[0] += 75.0  # > 60s future skew guard in _check_door_snapshot_age
+            return "gemini-4-neon-high"
+
+        def fake_door_run(args, *, door_cmd=None, stdin_text=None, timeout=GW.DOOR_TIMEOUT_S):
+            if args and args[0] == "snapshot":
+                return json.dumps({
+                    "schema": 1, "rev": 5, "sent_at": clock[0],
+                    "owner_holds": [], "advancing": ["Pyrelands"], "switches": [],
+                })
+            if args and args[0] == "hear":
+                return "LAST 0\n"
+            raise GW.DoorError("fixture door ignores %r" % (args,))
+
+        kw = dict(
+            repo=str(coord), state_dir=str(state), machine="WorkDesktop",
+            now_fn=lambda: clock[0],
+            signin_check=lambda: (True, "ok"),
+            syncer=lambda: sync_repo(coord),
+            events_reader=lambda: [],
+            door_cmd=["fake-door"],
+            printer=lambda *a, **k: None,
+        )
+        if runner == "run_slots_pass":
+            kw.update(slots=1, slot_syncer=sync_repo, slot_publisher=publish_repo)
+        else:
+            kw.update(publisher=lambda m, p: publish_repo(coord, m, p))
+
+        with patch.object(GW, "resolve_model", side_effect=slow_resolve_model), \
+                patch.object(GW, "_run_door", side_effect=fake_door_run):
+            out = getattr(GW, runner)(**kw)
+        assert out["action"] == "idle", (
+            "%s must refresh now after slow resolve_model() instead of failing control_unreadable: %r" % (runner, out)
+        )
+
+
+def t_unretryable_kept_whole_job_voids_running_receipt_and_launchd_sets_clear_findings_tools():
+    """Un-retryable kept whole jobs void their stuck running receipt.json so Archmagi frees the slot;
+    LaunchAgent plist template and install_launchd.sh configure CLEAR_FINDINGS_TOOLS cleanly."""
+    import plistlib
+    import re as _re
+    import selftest_gemini_worker_slots as S
+
+    GW = _gw()
+
+    def _run_kept_wj_case(case_name, target_rel, base_text, fix_text, *, mutate_before_retry=None,
+                          hands_off_on_retry=(), fail_retry_fix=False, close_item_on_retry=False):
+        up, crd, st = S._make_git_fixture("wj_pf_" + case_name)
+        syn, pub, _ = S._make_git_sync_and_publish(up)
+        (crd / target_rel).parent.mkdir(parents=True, exist_ok=True)
+        (crd / target_rel).write_text(base_text, encoding="utf-8")
+        pub(crd, "add base file", [target_rel])
+
+        jname = "RM_WJ_%s-abcd1234" % case_name.upper()
+        item_id = "RM_WJ_" + case_name.upper()
+        jrel = GW.JOBS_REL + "/" + jname
+        jdir = crd / jrel
+        jdir.mkdir(parents=True, exist_ok=True)
+        (jdir / "item.txt").write_text(item_id + "\n", encoding="utf-8")
+        (jdir / "prompt.md").write_text("Fix %s offline.\n" % target_rel, encoding="utf-8")
+        pub(crd, "add whole job " + jname, [jrel + "/item.txt", jrel + "/prompt.md"])
+        done_rel = jrel + "/DONE.md"
+
+        def wj_session(_p, _m, cwd, _sd, timeout=None):
+            (Path(cwd) / target_rel).write_text(fix_text, encoding="utf-8")
+            (Path(cwd) / done_rel).write_text("# Done\n", encoding="utf-8")
+            return {"rc": 0, "answer": "done"}
+
+        def fail_fix_pub(r_path, msg, paths):
+            if done_rel in paths:
+                return False, "fixture publish refusal for fix", None
+            return pub(r_path, msg, paths)
+
+        base_events = [_ev_file(item_id, provider=None, effect=None)]
+        pass1 = GW.run_slots_pass(
+            repo=str(crd), state_dir=str(st), machine="WorkDesktop", slots=1, now_fn=lambda: NOW,
+            signin_check=lambda: (True, "ok"), syncer=lambda: syn(crd), slot_syncer=syn,
+            events_reader=lambda: base_events, slot_publisher=fail_fix_pub, session_runner=wj_session,
+            fresh_reader=lambda *a: {"verdict": "CLEAN", "reads": 1, "records": []},
+            review_status_runner=lambda *a: (True, "OK"),
+        )
+        assert pass1["results"][0]["action"] == "publish_failed", (case_name, pass1)
+
+        if mutate_before_retry is not None:
+            syn(crd)
+            (crd / target_rel).write_text(mutate_before_retry, encoding="utf-8")
+            pub(crd, "upstream change", [target_rel])
+
+        retry_events = list(base_events)
+        if close_item_on_retry:
+            retry_events.append({"event": "close", "id": item_id, "seat": "OWNER", "sha": "abc1234", "ts": TS_MID})
+
+        retry_pub = fail_fix_pub if fail_retry_fix else pub
+        ho_reader = (lambda: list(hands_off_on_retry)) if hands_off_on_retry else (lambda: [])
+        GW.run_slots_pass(
+            repo=str(crd), state_dir=str(st), machine="WorkDesktop", slots=1, now_fn=lambda: NOW + 120,
+            signin_check=lambda: (True, "ok"), syncer=lambda: syn(crd), slot_syncer=syn,
+            events_reader=lambda: retry_events, slot_publisher=retry_pub,
+            preland_hands_off_reader=ho_reader,
+            session_runner=lambda *a, **k: (_ for _ in ()).throw(AssertionError("no second session expected")),
+            fresh_reader=lambda *a: {"verdict": "CLEAN", "reads": 1, "records": []},
+            review_status_runner=lambda *a: (True, "OK"),
+        )
+        syn(crd)
+        rec = json.loads((crd / jrel / "receipt.json").read_text(encoding="utf-8"))
+        assert rec["state"] == "void", (case_name, rec)
+        assert rec.get("ended_at") is not None and rec.get("why"), (case_name, rec)
+        return rec
+
+    ctx = "".join("line_%d = %d\n" % (i, i) for i in range(12))
+    r_conf = _run_kept_wj_case("conflict", "src/conf.py", "# old\n" + ctx, "# fixed\n" + ctx,
+                               mutate_before_retry="# upstream conflict\n" + ctx)
+    assert "no longer applies" in r_conf["why"], r_conf
+    r_diff = _run_kept_wj_case("reviewed", "src/rev.py", "# old\n" + ctx, "# fixed\n" + ctx,
+                               mutate_before_retry="# old\n" + ctx + "# tail edit\n")
+    assert "reviewed" in r_diff["why"], r_diff
+    r_held = _run_kept_wj_case("held", "src/held.py", "# old\n" + ctx, "# fixed\n" + ctx,
+                               hands_off_on_retry=["src/held.py"])
+    assert "hands_off.txt" in r_held["why"], r_held
+    r_rfail = _run_kept_wj_case("retryfail", "src/rfail.py", "# old\n" + ctx, "# fixed\n" + ctx,
+                                fail_retry_fix=True)
+    assert "publish failed on retry" in r_rfail["why"], r_rfail
+    _run_kept_wj_case("closed", "src/closed.py", "# old\n" + ctx, "# fixed\n" + ctx,
+                      close_item_on_retry=True)
+
+    # LaunchAgent plist template and install_launchd.sh set CLEAR_FINDINGS_TOOLS with no unreplaced placeholders
+    gw_dir = Path(GW.REPO) / "infrastructure" / "agents" / "gemini_worker"
+    tmpl_text = (gw_dir / "com.mandrake.rimmandrake-gemini-worker.plist.tmpl").read_text(encoding="utf-8")
+    install_text = (gw_dir / "install_launchd.sh").read_text(encoding="utf-8")
+    rendered = tmpl_text
+    for k, v in (
+        ("__REPO__", "/Users/example/dev/RimMandrake"),
+        ("__HOME__", "/Users/example"),
+        ("__STATE_DIR__", "/Users/example/ClaudeWork/gemini_worker"),
+        ("__PYTHON3__", "/usr/bin/python3"),
+    ):
+        rendered = rendered.replace(k, v)
+    leftover = _re.findall(r"__[A-Z0-9_]+__", rendered)
+    assert not leftover, "unreplaced placeholders survived in rendered plist: %r" % (leftover,)
+    plist = plistlib.loads(rendered.encode("utf-8"))
+    env_vars = plist.get("EnvironmentVariables") or {}
+    assert env_vars.get("CLEAR_FINDINGS_TOOLS") == "/Users/example/dev/MandrakeWorkflows/skills/clear-findings/tools", env_vars
+    assert "CLEAR_FINDINGS_TOOLS" in install_text, "install_launchd.sh must reference CLEAR_FINDINGS_TOOLS"
+
+
 def main():
     tests = (
         t_marked_ticket_selector_picks_only_eligible_gemini_offline_work,
@@ -2426,6 +2609,8 @@ def main():
         t_agy_session_sets_git_optional_locks_zero,
         t_kept_journals_never_starve_slots_clean_closed_zombies_and_retry_moved_records,
         t_slots_parallelize_shared_tickets_md_dedupe_whole_jobs_and_survive_sync_error,
+        t_control_read_uses_refreshed_clock_after_model_and_door_calls,
+        t_unretryable_kept_whole_job_voids_running_receipt_and_launchd_sets_clear_findings_tools,
     )
     bad = 0
     for fn in tests:
