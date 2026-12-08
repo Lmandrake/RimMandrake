@@ -416,10 +416,12 @@ def claude_pause_of(cfg):
 
 
 def _gemini_max_live():
+    import control_settings as CS
     return CS.setting("ticket_lane.gemini_max_live")
 
 
 def _gemini_desktop_max_live():
+    import control_settings as CS
     return CS.setting("ticket_lane.gemini_desktop_max_live")
 
 
