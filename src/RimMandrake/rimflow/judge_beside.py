@@ -3625,13 +3625,13 @@ def _write_unit_spend(unit, *, mod, kind, tokens, processes, unmeasured, complet
             json.dump(rec, fh, sort_keys=True)
             tmp = fh.name
         os.replace(tmp, path)
-    except OSError:
+    except OSError as exc:
         if tmp and os.path.exists(tmp):
             try:
                 os.unlink(tmp)
             except OSError:
                 pass
-        return None
+        return PR.could_not_look("unit spend write failed: %s" % exc)
     return path
 
 
