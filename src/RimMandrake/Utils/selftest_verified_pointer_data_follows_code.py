@@ -81,6 +81,13 @@ def main():
     want, why = VP._wanted(repo, pointer, git(repo, "rev-parse", "HEAD"))
     check(mj not in want and dj not in want, "modledger.json and dispatcher_schedule.json alone stay at HEAD (got %s)"
           % sorted(want))
+    put(repo, dp, "new\n")  # seat_restart.py remains at the pointer
+    git(repo, "add", "--", dp)
+    git(repo, "commit", "-qm", "dispatcher and schedule changed relative to pointer")
+    want, why = VP._wanted(repo, pointer, git(repo, "rev-parse", "HEAD"))
+    check(why is None, "no refusal for the dispatcher/schedule change (%r)" % why)
+    check(dj in want, "dispatcher_schedule.json is held when dispatcher.py, one of its readers, changed (got %s)"
+          % sorted(want))
     print("FAIL" if FAILS else "PASS", "selftest_verified_pointer_data_follows_code")
     return 1 if FAILS else 0
 
