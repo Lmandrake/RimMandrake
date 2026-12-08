@@ -374,6 +374,7 @@ def t_a_stopped_look_is_read_by_its_cause():
     spend = run([ev("spend_line", unit=unit, why="the blind_challenge card reached its spend line")])
     other = run([ev("real_stop", unit="rm-card-look-testmod-1-cccccccccccc", why="another look")])
     untested = run([], looks=[look_row("REFUSE")])
+    untested_spent = run([], looks=[look_row("REFUSE")], stopped_before=["rm-x1", "rm-x2"])
     old_look = run([], looks=[look_row("REFUSE", at=at0 - 60)])
     loop_wins = run([ev("circle", unit=unit, needs_conductor=["stop 3"])], looks=[look_row("REFUSE")])
     entry = MD.card_look_entry({"cycle": 1, "visit_id": "0.3.0#1", "cap": 5,
@@ -417,17 +418,21 @@ def t_a_stopped_look_is_read_by_its_cause():
          and "spend line" in said(spend) and "wrote no record" not in said(spend) and not spend[1]),
         ("another unit's record is not this look's", other[0]["decision"] == "stopped"
          and "wrote no record" in said(other)),
-        ("a REFUSE from an UNTESTED brief (no loop: it starts no repair) stops naming the calibration",
-         untested[0]["decision"] == "stopped" and "wrote no record" not in said(untested)
-         and "UNTESTED" in said(untested) and "calibrate" in said(untested) and not untested[1]),
+        ("a REFUSE from an UNTESTED brief with tries left relaunches a fresh look (calibrating first if needed)",
+         untested[0]["decision"] == "launch" and MOD in untested[1]
+         and untested[0].get("retry_kind") == "stopped" and untested[0].get("retry_of", {}).get("unit") == unit
+         and "UNTESTED" in said(untested)),
+        ("a REFUSE from an UNTESTED brief with tries spent stops naming the calibration",
+         untested_spent[0]["decision"] == "stopped" and "wrote no record" not in said(untested_spent)
+         and "UNTESTED" in said(untested_spent) and "calibrate" in said(untested_spent) and not untested_spent[1]),
         # RIMMANDRAKE_REWORD_CHART_PAUSE_NAMES_WHO_ACTS_NOT_HOLDING_FOR_USER: his chart read this pause as a wait for
         # him, and "a paid run" as a wait for spend. The row names the Conductor and the smallest act that clears it.
-        ("an uncalibrated refusal names the Conductor and its smallest act (one more look; the tick calibrates the "
-         "brief itself), not spend",
-         "the Conductor" in (untested[0].get("need") or "") and "paid" not in said(untested)
-         and "refusal_contract.py calibrate" not in (untested[0].get("act") or "")
-         and "calibrates the look judges' brief itself" in (untested[0].get("act") or "")
-         and "./pipe add %s launch_tries -1" % MOD in (untested[0].get("act") or "")),
+        ("an uncalibrated refusal at spent tries names the Conductor and its smallest act (one more look; the tick "
+         "calibrates the brief itself), not spend",
+         "the Conductor" in (untested_spent[0].get("need") or "") and "paid" not in said(untested_spent)
+         and "refusal_contract.py calibrate" not in (untested_spent[0].get("act") or "")
+         and "calibrates the look judges' brief itself" in (untested_spent[0].get("act") or "")
+         and "./pipe add %s launch_tries -1" % MOD in (untested_spent[0].get("act") or "")),
         ("a look row older than the launch is not this look's", "wrote no record" in said(old_look)),
         ("the loop record wins over the look row it began with", "circle" in said(loop_wins)),
         ("the relaunch's book entry carries the stops before it", entry.get("stopped_before") == ["rm-x0", unit]

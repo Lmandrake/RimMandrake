@@ -4092,7 +4092,7 @@ def decide_blind(cfg, s, f, row, put, now, account, live_total, releases=None, f
     if last and retriable(cfg, last, f.get("killed"), mod):
         retry, retry_kind = last, ("killed" if last.get("unit") else None)
     elif last and look_retriable(cfg, last, end, mod):
-        retry, retry_kind = last, "stopped"     # the card look ended on a real stop: a fresh look, on HEAD
+        retry, retry_kind = last, "stopped"     # real stop or uncalibrated refusal with tries left: a fresh look, on HEAD
     elif last and loop_passed(f, end):
         retry, retry_kind = last, "stopped"     # its judge loop repaired and a validation look passed: a fresh look, on HEAD
     elif last and look_answered(last, end):
@@ -4188,9 +4188,11 @@ def decide_blind(cfg, s, f, row, put, now, account, live_total, releases=None, f
         again = ", a fresh look after look %s ended %s and a clear answered it" % (
             retry.get("unit"), (end or {}).get("cause") or "-")
     elif retry_kind == "stopped":
-        again = ", try %d of %d after look %s ended on a real stop (%s)" % (
+        what = ("an uncalibrated refusal" if (end or {}).get("cause") == "uncalibrated_refusal"
+                else "a real stop")
+        again = ", try %d of %d after look %s ended on %s (%s)" % (
             len(retry.get("stopped_before") or []) + 2, AUT.tries_most(cfg, mod), retry.get("unit"),
-            str((end or {}).get("why") or "-"))
+            what, str((end or {}).get("why") or "-"))
     else:
         again = retried(cfg, retry, mod)
     put("launch", "blind cycle %s owed, nothing live or recorded on it, the visit's first automatic cycle%s (%s)" % (
@@ -4289,11 +4291,13 @@ def loop_passed(f, end):
 
 def look_retriable(cfg, x, end, mod=None):
     """-> True when the tick's card look ended STOPPED on a real stop (a hold or the account's line met in the loop, a
-    look that could not be taken, a repair that found its refused fault already repaired on the tree) with tries left
-    (launch_tries, counted by stopped_before). Such a look did not judge the mod to its end, so a fresh look on HEAD
-    goes on (CLAUDE.md §A stage is a report card: the loop repeats until a judge passes). A circle, a loop reading and
-    the card's spend line are the loop's own stops: never retried (look_stop_said)."""
-    return bool(end and end.get("cause") == "real_stop" and not x.get("failed")
+    look that could not be taken, a repair that found its refused fault already repaired on the tree) or on an
+    uncalibrated refusal (a REFUSE under a brief that was not CALIBRATED, so it started no repair; look_cal_said
+    calibrates the brief before the fresh look) with tries left (launch_tries, counted by stopped_before). Such a look
+    did not judge the mod to its end, so a fresh look on HEAD goes on (CLAUDE.md §A stage is a report card: the loop
+    repeats until a judge passes). A circle, a loop reading and the card's spend line are the loop's own stops: never
+    retried (look_stop_said)."""
+    return bool(end and end.get("cause") in ("real_stop", "uncalibrated_refusal") and not x.get("failed")
                 and AUT.tries_left(cfg, mod, len(x.get("stopped_before") or []) + 1))
 
 
@@ -4320,8 +4324,9 @@ def look_stop_said(cfg, n, x, end, mod):
         cause, words, LOOK_RECORD % mod, end.get("at"))
     act = None
     if cause == "uncalibrated_refusal":
-        # rare since the tick calibrates the brief before each card look (look_cal_said): a brief edited while the
-        # look ran. The tick calibrates it again before the next look; only the next look is a hand's
+        # tries spent on an uncalibrated refusal (rare since look_cal_said calibrates before each card look: e.g. a
+        # brief edited while the look ran). `pipe add <Mod> launch_tries -1` gives one more look via look_retriable,
+        # and the tick calibrates the brief itself before that look
         act = ("the Conductor reads the refused record and gives one more look (./pipe add %s launch_tries -1); the "
                "tick calibrates the look judges' brief itself before that look" % mod)
         then = "nothing launches until %s" % act

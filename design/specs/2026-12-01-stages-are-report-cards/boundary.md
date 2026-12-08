@@ -186,11 +186,12 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   A card that owes a look, with no live run that asked for it, gets the look from the tick on its next pass.
 - **a-stopped-look-is-read-by-its-cause.**
   A card look that the tick launched and that ended STOPPED is read by the judge_loop record that it wrote, matched
-  by its unit. A real stop gets a fresh look on HEAD while launch tries are left. A circle, a loop reading and the
-  card's spend line stop for the Conductor, and the stop names the cause and the record. A look that returned before
-  the loop (a REFUSE from a brief that is not CALIBRATED) is read by its sealed look row, and its stop names the
-  Conductor's one more look; the tick calibrates the brief itself before that look. Only a look that left no record
-  reads "wrote no record". A card look's relaunch is never a session resume.
+  by its unit. A real stop or an uncalibrated refusal (a REFUSE from a brief that is not CALIBRATED, read by its sealed
+  look row) gets a fresh look on HEAD while launch tries are left, with the tick calibrating the brief itself before
+  that look. Once launch tries are spent, an uncalibrated refusal stops naming the Conductor's one more look
+  (`./pipe add <Mod> launch_tries -1`). A circle, a loop reading and the card's spend line stop for the Conductor, and
+  the stop names the cause and the record. Only a look that left no record reads "wrote no record". A card look's
+  relaunch is never a session resume.
 - **a-clear-answers-the-stopped-look-it-read.**
   `maturation_dispatch.py clear <Mod>` stamps the time of the clear on each card look in the mod's book. A stop that
   the tick derives from a card look's judge_loop record at or before that time is answered: the next tick starts a

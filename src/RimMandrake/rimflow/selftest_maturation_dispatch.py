@@ -3040,6 +3040,95 @@ def priority_main():
     return 1 if FAILS else 0
 
 
+def uncalibrated_refusal_is_tried_again():
+    """RIMMANDRAKE_FIX_LOOK_STOP_NAMES_AN_ACT_THAT_STARTS_NO_LOOK: after an uncalibrated refusal, the tick told the
+    Conductor to give one more look with `pipe add <Mod> launch_tries -1`, but look_retriable accepted only real_stop,
+    so ExplosiveKnockback and WreckedMachines stayed stopped 30 minutes after that act. An uncalibrated refusal with
+    tries left (either on its own tries or after `pipe add <Mod> launch_tries -1`) now retries (calibrating the brief
+    first if UNTESTED, then launching a fresh look on HEAD); once tries are spent it stops naming `launch_tries -1`; a
+    circle stop stays never retried."""
+    import time
+    FAILS.clear()
+    now = CLOCK
+    mod = "ExplosiveKnockback"
+    unit = "rm-card-look-explosiveknockback-1-aaaaaaaaaaaa"
+    at0 = now - 7200
+    at1 = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now - 3600))
+    cal_ok = {"status": {fam: "CALIBRATED" for fam in MD.LOOK_CAL_FAMILIES},
+              "key": "blind_round:k1,code_fix:k2", "book": None, "result": None, "live": False, "landed": None}
+    cal_unt = dict(cal_ok, status={fam: ("UNTESTED" if fam == "blind_round" else "CALIBRATED")
+                                   for fam in MD.LOOK_CAL_FAMILIES})
+    refusal = {"sealed": True, "kind": "blind_round", "verdict": "REFUSE", "starts_fix": False,
+               "calibration_status": "UNTESTED", "look_id": "LOOK-ExplosiveKnockback-blind_round-1-f76b0a", "at": at1}
+    circle = {"kind": "judge_loop", "look_kind": "blind_round", "mod": mod, "cause": "circle", "at": at1,
+              "unit": unit, "commit": "b" * 40, "looks": ["LOOK-1"], "repairs": [],
+              "needs_conductor": ["stop 2: fault key returned"]}
+    cfg = dict(load_cfg(), advancing=[mod], max_live=2, launch_tries=3, blind_enabled=True,
+               blind_cap_tokens=1_000_000, blind_auto_cycles_per_visit=1, stage_ceiling_tokens=10_000_000,
+               settle_s=180)
+
+    def decide_case(look_rows, look_ends=(), look_cal=None, **entry_kw):
+        x = dict({"cycle": 1, "visit_id": "0.3.0#1", "at": at0, "program_look": True, "unit": unit,
+                  "cap_tokens": 1_000_000}, **entry_kw)
+        st = {"mods": {mod: {"blind_auto": [x]}}}
+        f = {"mod": mod, "stage": "blind_challenge", "version": "0.3.0", "owed": "cycle", "cycle": 1,
+             "visit_first": 1, "exit": {"state": "absent"}, "live_units": [], "last_end": None,
+             "stage_runs": {}, "box_runs": {}, "run_tokens": {}, "runs_seen": [], "killed": {},
+             "blind_runs": [], "look_ends": list(look_ends), "look_rows": list(look_rows),
+             "fix_look_rows": [], "look_cal": look_cal or cal_ok,
+             "certificate": {"ok": True, "rows": [], "to": "blind_challenge", "mod": mod}}
+        rows, launches = MD.decide(cfg, st, {mod: f}, now, (True, "ok"), releases=[], bridge=FREE_BRIDGE)
+        return rows[0], list(launches), x, f
+
+    tmp = tempfile.mkdtemp(prefix="md_uncal_refusal_")
+    saved_db = os.environ.get("RM_CONTROL_DB")
+    try:
+        os.environ["RM_CONTROL_DB"] = C.init(os.path.join(tmp, "control.db"), seed_settings=True)
+        # 1. uncalibrated refusal with tries left: look_retriable is True and decide launches a fresh look
+        r_left, la_left, x_left, f_left = decide_case([refusal])
+        end = MD.look_end(f_left, x_left)
+        ok(MD.look_retriable(cfg, x_left, end, mod),
+           "uncalibrated refusal with tries left: look_retriable is True (cause=%s)" % (end or {}).get("cause"))
+        ok(r_left.get("decision") == "launch" and la_left == [mod]
+           and r_left.get("retry_kind") == "stopped" and (r_left.get("retry_of") or {}).get("unit") == unit,
+           "uncalibrated refusal with tries left: decide launches a fresh look (%s, %s, %s)" % (
+               r_left.get("decision"), la_left, str(r_left.get("why"))[:140]))
+        # 2. tries spent: stops naming `pipe add <Mod> launch_tries -1`
+        r_spent, la_spent, x_spent, _ = decide_case([refusal], stopped_before=["rm-x1", "rm-x2"])
+        ok(not MD.look_retriable(cfg, x_spent, end, mod)
+           and r_spent.get("decision") == "stopped" and not la_spent
+           and "./pipe add %s launch_tries -1" % mod in (r_spent.get("act") or ""),
+           "uncalibrated refusal with tries spent: stops naming pipe add launch_tries -1 (%s, act=%r)" % (
+               r_spent.get("decision"), r_spent.get("act")))
+        # 3. after the Conductor runs `pipe add <Mod> launch_tries -1`, one more look starts (or calibrates first)
+        C.set_account(mod, "launch_tries", -1, "selftest: pipe add launch_tries -1", verb="add")
+        r_given, la_given, x_given, _ = decide_case([refusal], stopped_before=["rm-x1", "rm-x2"])
+        ok(MD.look_retriable(cfg, x_given, end, mod)
+           and r_given.get("decision") == "launch" and la_given == [mod]
+           and r_given.get("retry_kind") == "stopped",
+           "after pipe add launch_tries -1: look_retriable is True and a fresh look starts (%s, %s)" % (
+               r_given.get("decision"), la_given))
+        r_cal, la_cal, _, _ = decide_case([refusal], stopped_before=["rm-x1", "rm-x2"], look_cal=cal_unt)
+        ok(r_cal.get("decision") == "launch" and la_cal == [mod] and r_cal.get("look_cal_key") == cal_unt["key"],
+           "after pipe add launch_tries -1 under an UNTESTED brief: tick calibrates the brief first (%s, key=%s)" % (
+               r_cal.get("decision"), r_cal.get("look_cal_key")))
+        # 4. non-retriable causes (circle) and failed launches stay non-retriable even after launch_tries -1
+        r_circle, la_circle, _, _ = decide_case([], look_ends=[circle])
+        ok(r_circle.get("decision") == "stopped" and not la_circle
+           and not MD.look_retriable(cfg, x_left, circle, mod),
+           "circle stop stays non-retriable even with tries left (%s, %s)" % (r_circle.get("decision"), la_circle))
+        ok(not MD.look_retriable(cfg, dict(x_left, failed="launch err"), end, mod),
+           "failed launch stays non-retriable on uncalibrated refusal")
+    finally:
+        if saved_db is None:
+            os.environ.pop("RM_CONTROL_DB", None)
+        else:
+            os.environ["RM_CONTROL_DB"] = saved_db
+        shutil.rmtree(tmp, ignore_errors=True)
+    print("uncalibrated refusal: %d failed" % len(FAILS) if FAILS else "ALL PASS")
+    return 1 if FAILS else 0
+
+
 def fixture_holds(holds=()):
     """Give mod_owner_hold.py the holds selected by this case. The suite also brings its own control store because
     the hold reader merges both sources."""
@@ -3062,6 +3151,8 @@ if __name__ == "__main__":
                                            seed_settings=True)
         if "--priority" in sys.argv[1:]:
             sys.exit(priority_main())
+        if "--uncalibrated-refusal" in sys.argv[1:]:
+            sys.exit(uncalibrated_refusal_is_tried_again())
         if "--cert-rerun" in sys.argv[1:]:
             sys.exit(cert_rerun_main())
         if "--cert-rerun-gates" in sys.argv[1:]:
@@ -3097,6 +3188,7 @@ if __name__ == "__main__":
         rc = cert_blind_exit_main() or rc
         rc = kill_clear_main() or rc
         rc = priority_main() or rc
+        rc = uncalibrated_refusal_is_tried_again() or rc
         rc = test_pilot_main() or rc
         sys.exit(ingame_main() or rc)
     finally:
