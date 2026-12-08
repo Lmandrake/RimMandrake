@@ -4637,3 +4637,12 @@ Outcome: CLEAN
 - what: Read all five files whole against `job_result_boundary.md`, `result_template.md`, `selftest_job_result.py`, and `selftest_accept_job_result.py`. Found a Reason-2 test gap in `selftest_job_result.py` on `check_names_every_missing_key`. Neither test called CLI `check` on multiple missing keys or checked repair text on every error. Added CLI multi-missing-key and repair checks to `t_check_names_every_missing_key`. Verified a planted `print(errors[0])` fault fails 4 checks while `selftest_accept_job_result.py` stayed green, and real code passes. Landed the test fix on `main` as `5add5b0af1c2`. Logged one minor polish note on `design/specs/2026-12-07-one-decider/polish.md`. `job_result.py` was flagged upstream during the read, so marked the other four unread files and `selftest_job_result.py` clean at `5add5b0af1c`. `boundary_check.py` (6 of 6), `selftest_shared_lists.py`, and `tests_name_their_part.py check` all passed. `gemini_scan_census.py` reads `RESULT: 6 left of 2287 matched`.
 - landed: main 5add5b0af1c2 (test fix); main (5 clean records, polish note, and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE tweak-readers and selftest_whole_jobs (6 files)   Mon Dec  7 18:55:10 PST 2026
+- files: src/RimMandrake/rimflow/selftest_accept_tweak_readers.py, src/RimMandrake/rimflow/selftest_tweak.py, src/RimMandrake/rimflow/selftest_whole_jobs.py, design/specs/2026-12-01-tweak-process/boundary.md, src/RimMandrake/Utils/pipeline_tests.d/pipeline_files/rimflow.selftest_accept_tweak_readers.py.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_accept_tweak_readers.py.json
+- result: CLEAN
+- what: Read all six files whole against `tweak.py`, `2026-12-01-tweak-process/boundary.md`, and `2026-12-01-whole-job-routing/boundary.md`. `selftest_accept_tweak_readers.py` passed all 5 scenarios in 2.9 s with isolated temp repos and fake shims. `selftest_tweak.py --mutants` passed all 17 checks and all 7 planted faults in 2.9 s. `selftest_whole_jobs.py` passed all 26 checks in 1.9 s with isolated state. `boundary_check.py` covered 16 of 16 tweak promises, and `code_review_status.py check` read CLEAN on `tweak.py` and `whole_jobs.py`. `tests_name_their_part.py file` and `selftest_shared_lists.py` passed. Marked all six files clean at `86d1a32121f`. `gemini_scan_census.py` reads `RESULT: 9 left of 2294 matched`.
+- landed: main (with this log entry and 6 clean records)
+- machine: nothing
