@@ -234,11 +234,8 @@ def parse_route_key(key):
         lm = launch_model(provider, r, lvl)
         if not lm:
             return None
-        if provider == "claude":
-            try:
-                checked(lvl, lm)
-            except UnderFloor:
-                return None
+        if provider == "claude" and LEVELS.index(lvl) < LEVELS.index(floor(lm)):
+            return None
         norm = route_key(provider, lm, lvl)
         if norm != "/".join((provider, family, lvl)):
             return None
