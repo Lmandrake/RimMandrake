@@ -1902,8 +1902,8 @@ def _row_reasks():
     return CS.setting("coverage.row_reasks")
 
 
-def _not_covered_limit():
-    return CS.setting("coverage.not_covered")
+def _not_covered_limit(mod):
+    return PC.limit(mod, "coverage_not_covered", CS.setting("coverage.not_covered"))
 
 
 def _judge(d, repo, runner, timeout, now, charge, reader, unit):
@@ -2275,7 +2275,7 @@ def _judge(d, repo, runner, timeout, now, charge, reader, unit):
         parked = DS.loop_ceiling(st) and ("ceiling", DS.loop_ceiling(st))
         park_mod = DS.concept_of(st, d)["mod"]
         park_count = PC.used(park_mod, "coverage_not_covered", DS.refusals_since_loop(st))
-        park_limit = PC.limit(park_mod, "coverage_not_covered", _not_covered_limit())
+        park_limit = _not_covered_limit(park_mod)
         if not parked and is_refusal(rec) and park_count >= park_limit \
                 and not DS.designer_can_fix(rec):   # gaps the Designer fixes alone are rework, not his question
             away, why_away = DS.owner_away()

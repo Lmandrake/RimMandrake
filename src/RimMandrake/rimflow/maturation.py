@@ -1198,8 +1198,9 @@ def read_preflight_exit(root, mod, version):
         return True, "preflight routes all %d remaining refusals to offline build" % len(failures)
     return False, "preflight has refusals outside offline build or no recorded route"
 
-def _blind_cycles_per_version():
-    return CS.setting("mod_pipeline.blind_cycles_per_version")
+def _blind_cycles_per_version(mod):
+    import pipeline_control as PC
+    return PC.limit(mod, "blind_cycles_total", CS.setting("mod_pipeline.blind_cycles_per_version"))
 
 
 def evaluate(root, mod, to, steward=None, conductor=None, owner=None, by=None, why=None, check_by=False, game_only=None):
@@ -1638,7 +1639,7 @@ def evaluate(root, mod, to, steward=None, conductor=None, owner=None, by=None, w
             opens = not (total >= 1 and not os.path.isdir(os.path.join(mod_dir(root, mod), BLIND_DIR,
                                                                          "cycle_%d" % total)))
         import pipeline_control as PC       # the one control store (`pipe add <Mod> blind_cycles_total -1`)
-        done, lim = PC.used(mod, "blind_cycles_total", total), PC.limit(mod, "blind_cycles_total", _blind_cycles_per_version())
+        done, lim = PC.used(mod, "blind_cycles_total", total), _blind_cycles_per_version(mod)
         if opens and done >= lim:
             hand.append("conductor_decision")
         clause("one_round", "the version round allowance is in ./pipe settings mod_pipeline.blind_cycles_per_version; "
