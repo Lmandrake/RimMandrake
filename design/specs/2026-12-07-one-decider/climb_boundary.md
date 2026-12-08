@@ -6,7 +6,7 @@ this folder. The user's decision of 2026-12-07: "escalation as one consequence o
 Code: `src/RimMandrake/rimflow/effort.py` (the route table: providers, models, rungs, efforts); `left_open_continue.py`
 (`ladder_step`, `end_evidence`, `end_facts`, `end_signature`, `climb_for_end`, `provider_usable`, `climb_conductor`);
 `whole_jobs.py` (`record_end` and `end_facts_of`: the writer of a Codex or Gemini run's end states the facts);
-`codex_lane.py` (`settle_and_climb`, `end_check`, `climb_routed`, `climb_reading`); `run_codex_job.py` and
+`codex_lane.py` (`settle_and_climb`, `level_dispatch_clone`, `end_check`, `climb_routed`, `climb_reading`); `run_codex_job.py` and
 `whole_jobs.run` (a step's model and effort reach the Codex run). Tests: `selftest_climb_for_stuck_runs.py`, each promise
 below under the test of its own name (`t_` and underscores). The Claude ladder of `design/specs/2026-11-25-effort-ladder/
 boundary.md` stays as it was, and its tests stay green.
@@ -14,7 +14,7 @@ boundary.md` stays as it was, and its tests stay green.
 ## Where a run end enters the ladder
 
 - A Codex or Gemini whole job ends: `codex_lane.reconcile_routed` (or `receive_routed_end`, for a remote end) calls
-  `settle_and_climb`. It reads the item's outcome check once (`end_check`), gives it to `whole_jobs.record_end`, which
+  `settle_and_climb`. It reads the item's outcome check once (`end_check`, after `level_dispatch_clone`), gives it to `whole_jobs.record_end`, which
   writes the end's hand-off record with the route and the facts in its evidence, and `climb_routed` reads that record.
 - A Claude helper's end still climbs inside `left_open_continue.plan` (its own door; it keeps its own effort and model
   steps, with no other provider). The same `ladder_step` serves both.
@@ -30,13 +30,8 @@ boundary.md` stays as it was, and its tests stay green.
   stuck Claude helper still climbs only its own effort and model. A job that began on Codex or Gemini and climbed onto
   Claude is handed to the Claude lane; the lane, not the climb, picks the model and effort (the lane files are another
   run's: `list_dispatch.py`, `work_router.py`). Needed there: the lane must read `routes_tried` and the climb's route.
-- **a-flag-by-another-run.** A reader's flag (`code_review_status.flags()`) is read for the window since the run began,
-  so a flag that another run sets in that window counts for this one.
 - **a-run-that-errors-for-a-reason-of-the-work.** A run whose end reads `error` is a fault of the system by this page:
   it never climbs, though the cause may have been the work.
-- **a-stale-dispatch-clone.** `end_check` runs the item's check in the dispatch clone (`list_dispatch.REPO`), as
-  `whole_jobs.run` does before a job. A check read there before the clone has the job's landing reads as failed.
-  (An outcome check that cannot run reads "COULD NOT LOOK", which is no signature.)
 - **a-live-run-on-a-real-lane.** No test starts a real Codex or Gemini run on a climb.
 
 ## PROMISES (each one is owed a check)
@@ -75,6 +70,16 @@ boundary.md` stays as it was, and its tests stay green.
 - **the-present-claude-ladder-is-unchanged.** `ladder_step(rec, why)` with no job list gives the Claude steps of the effort
   ladder page as before (Sonnet to xhigh, Opus, Fable 5.2, the Conductor), and still does not climb a model of no tier or
   a blind role.
+- **a-check-is-read-only-in-a-clone-that-holds-the-landed-commit.** A job lands on origin/main before it ends, so
+  `end_check` first brings the dispatch clone level with origin/main (`level_dispatch_clone`, by `seat_sync.py`) and only
+  then reads the check. A clone that was behind the landing reads the check that now holds, not a failure on old code. A
+  clone that cannot be brought level makes the check read "COULD NOT LOOK: <cause>": a fault of the system, so the job
+  does not climb, and the record's evidence names the cause. (`fx["sync"]` is the test's door for the refusal.)
+- **a-reader-flag-counts-for-a-run-only-when-it-names-a-file-of-that-run.** `whole_jobs.end_facts_of` counts a flag
+  (`code_review_status.flags()`) for the run only when the flagged path is one of the files the run owns
+  (`request["paths"]`) and the flag is set since the run began. A flag that another run set in that window never climbs
+  this run; a run that owns no named file has no flag of its own. (A flag names a file, never a commit: the flag record
+  has no commit field.)
 
 ## LIMITS
 

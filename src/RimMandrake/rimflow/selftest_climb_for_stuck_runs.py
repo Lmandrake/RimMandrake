@@ -276,6 +276,90 @@ def t_the_lane_requeues_the_job_on_the_next_route_and_keeps_the_list():
           calls["claude"] and "claude/sonnet/high" in calls["claude"][-1][1], (calls["claude"], row))
 
 
+def _end_through_lane(cst, fx, now=None):
+    """The real settle_and_climb on a whole job that ended well: -> (the ended record, the lane's reading)."""
+    import codex_lane as CL
+    os.environ["RM_HANDOFF_JOURNAL"] = os.path.join(TMP, "handoffs_lane.jsonl")
+    ended = CL.settle_and_climb(cst, ITEM, {"state": "whole_returned", "outcome": "done", "why": "ok", "result_path": "-"},
+                                {"result": "success", "ended_at": 1_800_000_000.0}, now or 1_800_000_000.0,
+                                dict(fx, routed_files=lambda *a: None))
+    return ended
+
+
+def _git(cwd, *argv):
+    import subprocess
+    r = subprocess.run(["git", *argv], cwd=cwd, capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    if r.returncode:
+        raise RuntimeError("git %s: %s" % (" ".join(argv), r.stderr.strip()))
+    return r.stdout.strip()
+
+
+def t_a_check_is_read_only_in_a_clone_that_holds_the_landed_commit():
+    """The 2026-12-07 case: a job lands on origin; the dispatch clone is one commit behind. The check, read in the old
+    clone, fails on old code. The climb must not read that as a failure of the work."""
+    import code_review_status as CRS
+    import codex_lane as CL
+    import list_dispatch as LD
+    root = tempfile.mkdtemp(prefix="stale_clone_", dir=TMP)
+    origin, dispatch, job = (os.path.join(root, n) for n in ("origin.git", "dispatch", "job"))
+    _git(root, "init", "--bare", "-b", "main", origin)
+    _git(root, "clone", origin, dispatch)
+    _git(dispatch, "config", "user.email", "t@t")
+    _git(dispatch, "config", "user.name", "t")
+    Path(dispatch, "seed.txt").write_text("seed\n")
+    _git(dispatch, "checkout", "-B", "main")
+    _git(dispatch, "add", "seed.txt")
+    _git(dispatch, "commit", "-m", "seed")
+    _git(dispatch, "push", "origin", "main")
+    seed = _git(dispatch, "rev-parse", "HEAD")
+    _git(root, "clone", origin, job)
+    _git(job, "config", "user.email", "t@t")
+    _git(job, "config", "user.name", "t")
+    Path(job, "done.txt").write_text("the job's work\n")
+    _git(job, "add", "done.txt")
+    _git(job, "commit", "-m", "the job lands")
+    _git(job, "push", "origin", "main")
+    facts = {"items": {ITEM: {"effect": "cmd: test -f done.txt"}}}
+    for name, over, want_text in (
+            ("a clone that is behind", {}, "check: holds"),
+            ("a clone that cannot be brought level", {"sync": lambda: (False, "REFUSED: a dirty file overlaps")},
+             "COULD NOT LOOK")):
+        _git(dispatch, "reset", "--hard", seed)         # the dispatch clone is behind the job's landing again
+        fx, calls = fakes(**over)
+        cst = {"items": {ITEM: lane_rec("codex", "gpt-6.1-sol", "high", state="sent")}}
+        with (patch.object(LD, "REPO", dispatch), patch.object(CL, "hand_facts", return_value=facts),
+              patch.object(CRS, "flag_dir", return_value=tempfile.mkdtemp(prefix="noflags_", dir=TMP))):
+            ended = _end_through_lane(cst, fx)
+        ev = (ended.get("handoff") or {}).get("evidence", "")
+        check("%s: the job is not queued again as a failed job" % name,
+              not calls["orders"] and not calls["claude"] and cst["items"][ITEM]["state"] == "whole_returned",
+              (calls, cst["items"][ITEM]))
+        check("%s: the record says %s" % (name, want_text), want_text in ev, ev)
+    check("a clone that cannot be brought level names its cause on the record",
+          "dirty file overlaps" in ev, ev)
+
+
+def t_a_reader_flag_counts_for_a_run_only_when_it_names_a_file_of_that_run():
+    import code_review_status as CRS
+    flagdir = tempfile.mkdtemp(prefix="flags_", dir=TMP)
+    when = CRS._ts()
+    for path in ("src/other_run_file.py", "src/mine.py"):
+        CRS.append_records([{"event": "flag", "path": path, "why": "x", "ts": when, "seat": "BENCH", "sha256": None}],
+                           shard="BENCH", rec_dir=flagdir)
+    fx_end = {"end_check": lambda iid: ("holds", "")}
+    for name, paths, want_climb in (("a flag on a file that another run changed", ["src/unrelated.py"], False),
+                                    ("a flag on a file of the run", ["src/mine.py"], True),
+                                    ("a run that names no file", [], False)):
+        fx, calls = fakes(**fx_end)
+        rec = lane_rec("codex", "gpt-6.1-sol", "high", state="sent")
+        rec["request"]["paths"] = paths
+        cst = {"items": {ITEM: rec}}
+        with patch.object(CRS, "flag_dir", return_value=flagdir):
+            _end_through_lane(cst, fx)
+        check("%s %s the climb" % (name, "starts" if want_climb else "does not start"),
+              bool(calls["orders"]) == want_climb, (calls, cst["items"][ITEM].get("why")))
+
+
 def t_a_codex_step_passes_its_model_and_effort_to_the_provider():
     import run_codex_job as RCJ
 
@@ -355,6 +439,8 @@ def main():
               t_the_lane_requeues_the_job_on_the_next_route_and_keeps_the_list,
               t_a_codex_step_passes_its_model_and_effort_to_the_provider,
               t_the_lane_climbs_nothing_for_a_non_signature_or_a_switch_that_is_off,
+              t_a_check_is_read_only_in_a_clone_that_holds_the_landed_commit,
+              t_a_reader_flag_counts_for_a_run_only_when_it_names_a_file_of_that_run,
               t_the_climb_switch_turns_off_and_an_unreadable_one_is_not_on, t_the_present_claude_ladder_is_unchanged):
         try:
             t()

@@ -417,8 +417,9 @@ def return_showings(artifacts, root=None, transfer=fetch_showing):
 def end_facts_of(unit, rec, now):
     """-> (filing refusals left unanswered, files with a reader's significant finding left) for the run that ended: the
     two facts the climb reads (left_open_continue.end_signature). [] for a fact that could not be read (it then says
-    "not read" nowhere: an unreadable look is never a finding). A flag is read for the whole window since the run began,
-    so a flag that another run set in that window counts for this one (climb_boundary.md, does not survive)."""
+    "not read" nowhere: an unreadable look is never a finding). A flag counts for the run only when it is set since the
+    run began AND names one of the files that the run owns (rec["request"]["paths"]): a flag that another run set in
+    that window never counts for this one. A run that owns no named file has no flag that is its own."""
     refused, finding = [], []
     try:
         import filing_gate as FG
@@ -429,9 +430,10 @@ def end_facts_of(unit, rec, now):
     try:
         import code_review_status as CRS
         since = float(rec.get("at") or rec.get("queued_at") or now)
+        owned = set(((rec.get("request") or {}).get("paths")) or ())
         for path, flag in sorted(CRS.flags().items()):
             when = HR.parse_iso(flag.get("ts"))
-            if when is not None and when.timestamp() >= since:
+            if path in owned and when is not None and when.timestamp() >= since:
                 finding.append(path)
     except Exception:  # noqa: BLE001
         pass
@@ -478,7 +480,8 @@ def record_end(iid, rec, result, end, now, path=None, check=None):
     request = (rec.get("request") or {}) if isinstance(rec, dict) else {}
     verdict, detail = check or (None, "")
     check_text = (None if not check else str(detail) if str(detail).startswith("wrong:") else
-                  verdict if verdict in ("holds", "fails") else "COULD NOT LOOK")
+                  verdict if verdict in ("holds", "fails") else
+                  "COULD NOT LOOK: %s" % LD._one(detail, 300) if str(detail or "").strip() else "COULD NOT LOOK")
     refused, finding = end_facts_of(unit, rec, now) if isinstance(rec, dict) else ([], [])
     evidence = LOC.end_evidence(unit, status, request.get("provider") or "", request.get("model"), request.get("effort"),
                                 check=check_text, refused=refused, finding=finding)

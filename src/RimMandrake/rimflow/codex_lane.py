@@ -1280,9 +1280,26 @@ def settle_and_climb(cst, iid, result, end, now, fx=None):
     return ended
 
 
+def level_dispatch_clone(repo, fx=None):
+    """-> (True, line) when the dispatch clone is level with origin/main, else (False, why): a job lands on origin/main
+    before it ends, so a clone that is level holds the job's landed commit. By seat_sync.py (the present sync tool);
+    a clone that cannot be brought level is never read as if it were (a check read on old code fails by mistake)."""
+    if "sync" in (fx or {}):
+        return fx["sync"]()
+    try:
+        r = subprocess.run([sys.executable, os.path.join(UTILS, "seat_sync.py"), "--repo", repo], capture_output=True,
+                           text=True, timeout=GIT_TIMEOUT_S, stdin=subprocess.DEVNULL)
+    except (OSError, subprocess.SubprocessError) as exc:
+        return False, "seat_sync could not run: %s: %s" % (type(exc).__name__, _one(exc, 200))
+    lines = (r.stdout.strip() or r.stderr.strip()).splitlines()
+    last = lines[-1] if lines else "seat_sync exited %d and said nothing" % r.returncode
+    return (r.returncode == 0 and last.startswith(("SYNCED", "IN SYNC"))), _one(last, 300)
+
+
 def end_check(iid, now, fx):
-    """-> (verdict, detail) of the item's outcome check read now, in the dispatch clone, or None when it was not read (the
-    item is closed, has no check, or could not be read: a check that was not read is never a failed check)."""
+    """-> (verdict, detail) of the item's outcome check read now, in the dispatch clone after the clone is level with
+    origin/main (level_dispatch_clone), or None when it was not read (the item is closed or has no check). A check that
+    could not be read, or that could not be read on the landed code, is "unmeasured": never a failed check."""
     if "end_check" in fx:
         return fx["end_check"](iid)
     try:
@@ -1290,6 +1307,10 @@ def end_check(iid, now, fx):
         it = ((hand_facts(iid, now).get("items") or {}).get(iid)) or {}
         if not it.get("effect"):
             return None
+        level, why = level_dispatch_clone(LD.REPO, fx)
+        if not level:
+            return ("unmeasured", "the dispatch clone could not be brought level with origin/main, so the job's landed "
+                                  "commit is not known to be in it (%s)" % why)
         return run_check(it["effect"], LD.REPO)
     except Exception as exc:  # noqa: BLE001
         return ("unmeasured", "%s: %s" % (type(exc).__name__, _one(exc, 200)))
