@@ -386,7 +386,7 @@ def t_quoted_could_not_look_in_free_text_is_not_a_failed_reading():
     lines = [f"{ln.split(':', 1)[0]}: {quoted[ln.split(':', 1)[0]]}" if ln.split(":", 1)[0] in quoted else ln
              for ln in BASE_LINES]
     errors = JR.check_text("\n".join(lines))
-    check(not any("COULD NOT LOOK" in e for e in errors),
+    check(errors == [],
           f"a quoted COULD NOT LOOK inside a sentence must not read as a failed reading, got {errors!r}")
     for lead in ("LANDED: COULD NOT LOOK", "LANDED: COULD NOT LOOK: the clone is behind origin"):
         lines = [lead if ln.startswith("LANDED:") else ln for ln in BASE_LINES]
