@@ -1993,7 +1993,7 @@ def _route(root, cfg, s, f, row, ver, dstate, locked, open_items, fx_dunit=desig
     if dec in STEWARD_ON or (dec == "cycle_unfinished" and stage == "blind_challenge"):
         n = row.get("visit") if stage == "in_game" else row.get("cycle") if stage == "blind_challenge" else None
         if dec == "exit_not_met" and stage == "blind_challenge" and (PC.used(mod, "blind_cycles_total", f.get("total") or 0)
-                                                                        >= PC.limit(mod, "blind_cycles_total", CS.setting("mod_pipeline.blind_auto_cycles_per_visit"))):
+                                                                        >= PC.limit(mod, "blind_cycles_total", CS.setting("mod_pipeline.blind_cycles_per_version"))):
             row.update(decision="cycle_limit", why="the version's blind-round limit is spent after an unmet exit; "
                        "the Conductor decides (maturation.py advance %s --to "
                        "blind_challenge --conductor-decision \"...\" un-pauses it)" % mod)
@@ -2511,7 +2511,7 @@ PAUSE_WHY = {
     "fixer_spent": "the fixer runs are spent",
     "game_only": "its open road-back items need a game: Stage 6 work, the record goes back there",
     "cycle_unfinished": "a cycle record has no exit block",
-    "visit_unfinished": "a visit record has no exit block", "cycle_limit": "the version's one blind round ended not met: the Conductor decides",
+    "visit_unfinished": "a visit record has no exit block", "cycle_limit": "the version round allowance ended not met: the Conductor decides",
     "seed_refused": "its record cannot be seeded", "designer_blocked": "the Designer is blocked",
     "cards_open": "an earlier report card reads open, so the walk brief waits (no stage record moves back)",
     "live_plan_owed": "the live card waits for a landed live plan (version/live_plan.md, live_plan.py check)",

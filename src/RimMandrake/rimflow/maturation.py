@@ -1634,11 +1634,11 @@ def evaluate(root, mod, to, steward=None, conductor=None, owner=None, by=None, w
             opens = not (total >= 1 and not os.path.isdir(os.path.join(mod_dir(root, mod), BLIND_DIR,
                                                                          "cycle_%d" % total)))
         import pipeline_control as PC       # the one control store (`pipe add <Mod> blind_cycles_total -1`)
-        done, lim = PC.used(mod, "blind_cycles_total", total), PC.limit(mod, "blind_cycles_total", CS.setting("mod_pipeline.blind_auto_cycles_per_visit"))
+        done, lim = PC.used(mod, "blind_cycles_total", total), PC.limit(mod, "blind_cycles_total", CS.setting("mod_pipeline.blind_cycles_per_version"))
         if opens and done >= lim:
             hand.append("conductor_decision")
-        clause("one_round", "each mod version gets one blind round; a second round never starts on its own, only on "
-               "the Conductor's decision", not opens or done < lim or bool(conductor), [rec_ref, req_ref],
+        clause("one_round", "the version round allowance is in ./pipe settings mod_pipeline.blind_cycles_per_version; "
+               "a round beyond that allowance needs the Conductor's decision", not opens or done < lim or bool(conductor), [rec_ref, req_ref],
                observed="rounds of version %s: %d of %d; this move opens %s; conductor_decision: none in the request"
                         % (rec.get("version"), done, lim, "one" if opens else "none"),
                would_pass="--conductor-decision saying what the Conductor chose (one more round, a road back to "
@@ -2695,12 +2695,12 @@ def gate_step(root, mod, _reread=False):
     elif blind:
         import pipeline_control as PC       # the same count and limit the advance reads (`pipe show <Mod>`)
         at_limit = (PC.used(mod, "blind_cycles_total", blind.get("total") or 0)
-                    >= PC.limit(mod, "blind_cycles_total", CS.setting("mod_pipeline.blind_auto_cycles_per_visit")))
+                    >= PC.limit(mod, "blind_cycles_total", CS.setting("mod_pipeline.blind_cycles_per_version")))
         nxt = ("NEXT (%s): cycle %d: exit not met (%s); the steward reads %s/SUMMARY.md, files the failures as named "
                "items and opens the next blind cycle (maturation.py advance %s --to blind_challenge%s) or another road" % (
-                   "PAUSED: the version's one blind round is done, the Conductor decides" if at_limit else
+                   "PAUSED: the version round allowance is spent, the Conductor decides" if at_limit else
                    "automatic: one steward run", blind["cycle"], reasons_said(blind["exit"]["why"]), blind["exit"]["record"], mod,
-                   " --conductor-decision \"...\": one round per version" if at_limit else ""))
+                   " --conductor-decision \"...\": configured version round limit" if at_limit else ""))
     elif cur == "preflight":
         ready, why = read_preflight_exit(root, mod, rec.get("version"))
         nxt = "NEXT (%s): %s" % ("automatic" if ready else "preflight", why)
@@ -2719,7 +2719,7 @@ def gate_step(root, mod, _reread=False):
                 "conductor_decision": "--conductor-decision"}
         nxt = "NEXT (%s): %s; then maturation.py advance %s --to %s --by <SEAT> --why \"...\" %s \"...\"" % (
             "OWNER, a card in the Conductor log" if hand[0]["clause"] == "owner_said" else
-            "PAUSED: the version's one blind round is done, the Conductor decides" if hand[0]["clause"] ==
+            "PAUSED: the version round allowance is spent, the Conductor decides" if hand[0]["clause"] ==
             "conductor_decision" else
             "automatic: one steward run", hand[0]["smallest_fix"]["what"], mod, to, flag.get(hand[0]["clause"], ""))
     else:
@@ -4346,7 +4346,7 @@ def no_round_why(root, mod, rec, tt=None):
     done = left_blind_forward(rec)
     if done:
         n = ((rec or {}).get("cycles") or {}).get("total") or 0
-        return ("the version's one blind round is done (cycle %d; the stage was left forward at %s): a re-entry opens "
+        return ("the version's blind round is complete (cycle %d; the stage was left forward at %s): a re-entry opens "
                 "no new round (his card of 2026-11-29, one round per version)" % (n, done.get("at")))
     sc = round_scope(root, mod, tt, rec)
     if not sc["first"] and not sc["could_not_look"] and not sc["in"]:

@@ -165,8 +165,9 @@ Most project skills are not registered, so none loads by itself. For other kinds
 - You keep the game for the whole of this. Release it when the last judge has decided.
 - Write each decision on the row that it judged (`observed`, with the path of the judge's record). The decision is
   evidence for your run. The decision replaces no stage. These blind boundaries stay as they are, each run started fresh: the
-  one blind round of a version (Stages 4 and 5), the fresh reader of a code fix, the examiner, the challenger and the
-  coverage judge. A resume never crosses them.
+  blind rounds of a version (Stages 4 and 5), the fresh reader of a code fix, the examiner, the challenger and the
+  coverage judge. Read the version's round allowance with `./pipe settings mod_pipeline.blind_cycles_per_version`.
+  A resume never crosses these boundaries.
 - How to start the judge without leaving the game:
   - Run `python3 src/RimMandrake/rimflow/judge_beside.py look <Mod> live_game --sha <published commit> --scene <name>`
     in the foreground after staging. Use the name in `version/judge_look_scenes.json`. The program reads the game you

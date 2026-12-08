@@ -28,6 +28,7 @@ import time_budget  # noqa: E402
 REPO = Path(C.REPO)
 MIGRATION_COMMAND = "python3 src/RimMandrake/rimflow/control_settings.py migrate"
 STEPS = {
+    "steering-version-rounds": 2,
     "steering-judges": 2,
     "steering-context": 2,
     "steering-rest": 2,
@@ -335,6 +336,12 @@ RULES = {
     ),
 }
 DECLARATIONS = registry((
+    Declaration("mod_pipeline.blind_cycles_per_version", ValueType("int", bounds=(1, 100)), 2,
+                "A per-visit retry change must not silently raise the total blind rounds allowed for a version.",
+                "Former maturation.CYCLE_LIMIT=1 limits version totals; visit automation has a separate counter and setting.",
+                "steering-version-rounds", "src/RimMandrake/rimflow/steering_numbers.seed.json",
+                ("mod_pipeline.blind_cycles_per_version",)),
+
     Declaration('ticket_lane.gemini_max_live', ValueType("int", bounds=(0, 1000)), 2,
                 "Operational capacity and alarm lines can starve work or overload a machine.",
                 "Preserves the currently deployed routing and load alarm settings.",

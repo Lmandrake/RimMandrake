@@ -92,29 +92,43 @@ class SteeringRest(unittest.TestCase):
         return row
 
     def test_route_reads_store(self):
-        self.set("mod_pipeline.blind_auto_cycles_per_visit", 1)
+        self.set("mod_pipeline.blind_cycles_per_version", 1)
         self.assertEqual(self.cycle_route()["decision"], "cycle_limit")
-        self.set("mod_pipeline.blind_auto_cycles_per_visit", 2)
+        self.set("mod_pipeline.blind_cycles_per_version", 2)
         self.assertEqual(self.cycle_route()["decision"], "steward")
-        self.set("mod_pipeline.blind_auto_cycles_per_visit", 1)
+        self.set("mod_pipeline.blind_cycles_per_version", 1)
         self.assertEqual(self.cycle_route()["decision"], "cycle_limit")
 
     def test_route_keeps_explicit_control_limit(self):
-        self.set("mod_pipeline.blind_auto_cycles_per_visit", 1)
+        self.set("mod_pipeline.blind_cycles_per_version", 1)
         C.set_limit("Sample", "blind_cycles_total", 3, "grant a distinct per-mod cycle limit")
         self.assertEqual(self.cycle_route()["decision"], "steward")
-        self.set("mod_pipeline.blind_auto_cycles_per_visit", 2)
+        self.set("mod_pipeline.blind_cycles_per_version", 2)
         C.set_limit("Sample", "blind_cycles_total", 1, "hold this mod at its explicit cycle limit")
         self.assertEqual(self.cycle_route()["decision"], "cycle_limit")
 
     def test_census_reads_store(self):
         ctx = SimpleNamespace(facts=lambda mod, kind: {"total": 1}, stage=lambda mod: "blind_challenge", _imp=lambda: None)
-        self.set("mod_pipeline.blind_auto_cycles_per_visit", 1)
+        self.set("mod_pipeline.blind_cycles_per_version", 1)
         self.assertEqual(PC.m_blind_total(ctx, "Sample"), (1, 1))
-        self.set("mod_pipeline.blind_auto_cycles_per_visit", 2)
+        self.set("mod_pipeline.blind_cycles_per_version", 2)
         self.assertEqual(PC.m_blind_total(ctx, "Sample"), (1, 2))
         ctx.stage = lambda mod: "in_game"
         self.assertEqual(PC.m_blind_total(ctx, "Sample"), (None, None))
+
+    def test_version_rounds_are_independent_of_visit_attempts(self):
+        self.set("mod_pipeline.blind_auto_cycles_per_visit", 0)
+        ctx = SimpleNamespace(facts=lambda mod, kind: {"total": 1}, stage=lambda mod: "blind_challenge",
+                              _imp=lambda: None, mstate=lambda mod: {},
+                              cfg=lambda: {"blind_auto_cycles_per_visit": S.setting("mod_pipeline.blind_auto_cycles_per_visit")})
+        self.set("mod_pipeline.blind_cycles_per_version", 1)
+        self.assertEqual(self.cycle_route()["decision"], "cycle_limit")
+        self.assertEqual(PC.m_blind_total(ctx, "Sample"), (1, 1))
+        self.assertEqual(PC.m_blind_visit(ctx, "Sample"), (0, 0))
+        self.set("mod_pipeline.blind_cycles_per_version", 2)
+        self.assertEqual(self.cycle_route()["decision"], "steward")
+        self.assertEqual(PC.m_blind_total(ctx, "Sample"), (1, 2))
+        self.assertEqual(PC.m_blind_visit(ctx, "Sample"), (0, 0))
 
 
 def policy_test(name):

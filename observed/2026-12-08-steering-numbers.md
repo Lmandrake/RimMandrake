@@ -46,3 +46,15 @@ and `./pipe settings ticket_lane.gemini_max_live` read the imported capacity.
 The protected guiding-document switch remains off as the ticket requires. No game or provider job was launched to
 claim a setting's production effect. Temporary-store decisions and the live settings readings are separate evidence.
 The next ordinary production run is not claimed as observed in this record.
+
+## Final caller and review corrections
+
+The version-total blind-round count and automatic attempts within a visit are distinct policies.
+The final migration adds `mod_pipeline.blind_cycles_per_version` at act `ct_000836`, preserving its previous value.
+The store now owns 53 moved numbers. A regression sets the visit allowance to zero and changes the version allowance;
+version routing and its census follow the version setting, and the per-mod override remains effective.
+
+The fresh reader repaired a generated coverage prompt that retained a fixed refusal count, isolated a selftest from
+its caller's settings store, and added the missing continuation and migration cases. The numeric guard also gained
+a regression for the former refusal instruction. Split publication of a reader's fix and its matching flag is now
+accepted only with the supplied read base and evidence of changed code; stale flags and unchanged code still fail.

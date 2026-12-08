@@ -80,6 +80,20 @@ class SteeringJudges(unittest.TestCase):
         self.set("coverage.spend_tokens", 30)
         self.assertIsNone(CJ.stop_reason(state))
 
+    def test_coverage_prompt_follows_configured_stops(self):
+        import selftest_coverage_refusal_record as fixtures
+        d = fixtures.concept(str(self.root))
+        for limit in (4, 6):
+            self.set("coverage.runs", limit)
+            self.set("coverage.not_covered", limit)
+            text = CJ.prompt(d, str(self.root), ids=["inv_throw", "leaf_wall"])
+            self.assertIn("one full inspection", text)
+            self.assertIn("Later looks check only the repairs", text)
+            self.assertNotIn("after it judging stops", " ".join(text.split()))
+            self.assertIn("./pipe settings coverage.not_covered", text)
+            self.assertIsNone(CJ.stop_reason(self.rounds(limit - 1)))
+            self.assertIn("not_covered", CJ.stop_reason(self.rounds(limit)))
+
     def test_coverage_row_reasks(self):
         import selftest_coverage_refusal_record as fixtures
         for limit in (0, 1):

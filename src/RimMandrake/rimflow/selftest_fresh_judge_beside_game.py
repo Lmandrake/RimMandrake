@@ -64,7 +64,7 @@ for words in ("Do not reload the game", "Do not stage the scene again", "a run t
               "before it writes its decision", "test first", "A new fresh judge checks each repair",
               "You keep the game", "when the last judge has decided", "the judge loop repeats via forks",
               "stopping only on a circle", "refuses flaws, not polish",
-              "the one blind round of a version (Stages 4 and 5)", "the fresh reader of a code fix", "the examiner",
+              "the blind rounds of a version (Stages 4 and 5)", "./pipe settings mod_pipeline.blind_cycles_per_version", "the fresh reader of a code fix", "the examiner",
               "the challenger", "the coverage judge", "A resume never crosses", "judge_beside.py look",
               "report_cards.py wait"):
     check(words in fb, "the block says %r" % words)

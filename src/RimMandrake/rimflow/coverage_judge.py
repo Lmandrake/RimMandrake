@@ -146,8 +146,9 @@ RULES_TEXT = (
     "Only the owner's promises must be proven. A \"must not read as\" line the Designer added is a tip for thinking "
     "of broken mods, never a separate thing that needs its own test, unless it is the owner's own words or the plain "
     "opposite of the promise.")
-FIRST_LOOK = ("This is the one full inspection: list every gap now. The second look only checks the repairs, and after "
-              "it judging stops.")
+FIRST_LOOK = ("This is the one full inspection: list every gap now. Later looks check only the repairs. "
+              "The program applies the current control-store stop lines; read `./pipe settings coverage.not_covered` "
+              "and `./pipe settings coverage.runs`.")
 REPAIR_LOOK = ("This is the check of the repairs: decide whether each listed problem was fixed by reading the fix itself, "
                "never by whether a form was filed. Raise something new only when a repair itself broke something, and "
                "quote the changed passage.")

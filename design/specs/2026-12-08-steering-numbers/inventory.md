@@ -100,7 +100,8 @@ These keys already have declarations. Keep the store home; do not make a new cod
 | `ticket_lane.no_home_shape_per_day` | 5 | Yes, store; intake pace. |
 | `ticket_lane.block_idle_days` | 3 | Yes, store; blocked-item timing. |
 | `ticket_lane.block_window_min` | 2 | Yes, store; repeated opening threshold. |
-| `mod_pipeline.blind_auto_cycles_per_visit` | 1; code `maturation.py:CYCLE_LIMIT=1`; spec says one round | Yes, store; do not retain the code default as a second authority. |
+| `mod_pipeline.blind_auto_cycles_per_visit` | 1 automatic launch per visit | Yes, store; a visit's launch allowance is separate from total version rounds. |
+| `mod_pipeline.blind_cycles_per_version` | 1; former code `maturation.py:CYCLE_LIMIT=1`; spec said one round | Yes, store; total rounds of a version, including hand launches. Preserve separate semantics from automatic launches per visit. |
 | `mod_pipeline.ingame_auto_runs_per_visit` | 1 | Yes, store; automatic attempts. |
 | `mod_pipeline.build_batch_bars` | 6 | Yes, store; build batch size. |
 | `mod_pipeline.max_live` | 4 | Yes, store; concurrency. Pipeline spec must point at store, not JSON. |
@@ -134,6 +135,8 @@ These keys already have declarations. Keep the store home; do not make a new cod
 | `roles/conductor_restart.md:15` | 400k context, 20-second quiet | Hard restart and quiet store keys. |
 | `roles/conductor_cards/restart.md:26-29` | Same quiet, soft and hard restart numbers | Same store keys; no copy in prose. |
 
+| `roles/builder.md:168` | one blind round of a version | `./pipe settings mod_pipeline.blind_cycles_per_version`. |
+| `design/specs/2026-11-13-maturation-pipeline.md:88,133,158,173,302-304,315-319,454,519,632,679,777` | per-version round count copied into instructions, diagrams and exit descriptions | Version allowance in store; separate from the per-visit automatic launch allowance. |
 | `design/specs/2026-11-13-maturation-pipeline.md:424` | idle owed alarm at 60 minutes | Current alarm settings command. |
 | `design/specs/2026-11-13-maturation-pipeline.md:713` | `max_live` points at JSON | `./pipe settings` and `mod_pipeline.max_live`. |
 
@@ -143,6 +146,9 @@ Do not edit the eight guiding documents in this work item. The reconcile work re
 
 | Protected path and original line | Duplicate instruction | Home to point at |
 |---|---|---|
+| `CLAUDE.md:641-649` | heading and instruction: one blind round per version; another only on the Conductor's decision | `./pipe settings mod_pipeline.blind_cycles_per_version`. |
+| `design/RimMandrake/standing_rulings.md:938-945` | heading, per-version blind-round count, and fixed second-round decision | Same version allowance in store; preserve new-or-changed test scope. |
+| `design/RimMandrake/standing_rulings.md:980` | one blind round per version in the unchanged-rules list | Same version allowance in store. |
 | `CLAUDE.md:151` | Conductor act cutting OWNER hold inside 20 minutes | Owner-presence/hold duration in store. |
 | `CLAUDE.md:153` | Away after 20 minutes; literal AFK message | Owner-presence duration in store. |
 | `CLAUDE.md:567` | OWNER hold take after 20 minutes | Owner-presence/hold duration in store. |
@@ -237,3 +243,4 @@ The seed records migration inputs; no runtime reader uses the seed as a fallback
 | `ticket_lane.kind_bundles.N_T3` | `selftest_steering_rest.py` |
 | `ticket_lane.kind_bundles.heavy` | `selftest_steering_rest.py` |
 | `ticket_lane.kind_bundles.hold_hours` | `selftest_steering_rest.py` |
+| `mod_pipeline.blind_cycles_per_version` | `selftest_steering_rest.py` |

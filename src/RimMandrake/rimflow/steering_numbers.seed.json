@@ -50,5 +50,6 @@
   "testq.fill_drop_rounds": 2,
   "ticket_lane.gemini_max_live": 4,
   "ticket_lane.gemini_desktop_max_live": 4,
-  "ticket_lane.alarm_load_per_core": 2
+  "ticket_lane.alarm_load_per_core": 2,
+  "mod_pipeline.blind_cycles_per_version": 1
 }

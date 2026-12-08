@@ -527,7 +527,7 @@ def m_blind_total(ctx, mod):
         return None, None
     ctx._imp()
     import control_settings as CS
-    return int(f.get("total") or 0), CS.setting("mod_pipeline.blind_auto_cycles_per_visit")
+    return int(f.get("total") or 0), CS.setting("mod_pipeline.blind_cycles_per_version")
 
 
 def m_ingame_visit(ctx, mod):
@@ -686,7 +686,7 @@ RESOURCES = {
                            [("coverage_judge", "_caps")]),
     "blind_cycles_visit": ("blind-auto", "automatic blind cycles this visit (blind_auto_cycles_per_visit)",
                            m_blind_visit, [("maturation_dispatch", "decide_blind")]),
-    "blind_cycles_total": ("cycles", "blind rounds in this version; past the store limit the Conductor decides (mod_pipeline.blind_auto_cycles_per_visit)",
+    "blind_cycles_total": ("cycles", "blind rounds in this version; past the store limit the Conductor decides (mod_pipeline.blind_cycles_per_version)",
                            m_blind_total, [("maturation", "evaluate"), ("maturation", "gate_step"),
                                            ("maturation_autonomy", "_route")]),
     "ingame_runs_visit": ("ingame-auto", "automatic in-game runs this visit (ingame_auto_runs_per_visit)",
