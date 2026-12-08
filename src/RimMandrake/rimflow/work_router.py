@@ -415,6 +415,14 @@ def claude_pause_of(cfg):
     return LD.claude_pause_reason(cfg)
 
 
+def _gemini_max_live():
+    return CS.setting("ticket_lane.gemini_max_live")
+
+
+def _gemini_desktop_max_live():
+    return CS.setting("ticket_lane.gemini_desktop_max_live")
+
+
 def machines_of(dispatch, cfg, frame, policy, now, errors):
     from gemini_lane import WORK_DESKTOP, desktop_room
     from test_process import under_test
@@ -484,9 +492,9 @@ def machines_of(dispatch, cfg, frame, policy, now, errors):
             landed = {}
         arch_held, desk_held = CL.gemini_slots_held(lane.get("items") or {}, landed)
         for name, held, most in (
-                (ARCH, arch_held, CS.setting("ticket_lane.gemini_max_live")),
+                (ARCH, arch_held, _gemini_max_live()),
                 (WORK_DESKTOP, desk_held,
-                 CS.setting("ticket_lane.gemini_desktop_max_live"))):
+                 _gemini_desktop_max_live())):
             if held >= most:
                 full = f"its {most} Gemini slots are full"
                 if name == ARCH:

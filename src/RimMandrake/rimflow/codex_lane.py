@@ -461,6 +461,10 @@ def _maybe_mark_route_down(machine, provider, account, why, *, canary=None, stat
         return PR.could_not_look("mark_route_down failed: %s: %s" % (type(exc).__name__, exc))
 
 
+def _gemini_tries():
+    return CS.setting("ticket_lane.gemini_tries")
+
+
 def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None, lean=False):
     """Plan sends, landings, and provider returns. Edits only the lane state passed in. gemini: gemini_room()'s reading
     when the Gemini-first switch is on (None: today's routes); an easy ticket goes to Gemini before Codex while it
@@ -776,7 +780,7 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None, lea
                 continue
             out["lean_waits"][iid] = ("the Gemini-first rule is off (%s)" % _one(cst.get("gemini_first", {}).get(
                 "why") or "the lane has no Gemini", 200) if gemini is None else _one(wait, 300))
-        if (gemini is not None and int(r.get("gemini_failed") or 0) >= CS.setting("ticket_lane.gemini_tries") and not r.get("handoff_noted")
+        if (gemini is not None and int(r.get("gemini_failed") or 0) >= _gemini_tries() and not r.get("handoff_noted")
                 and not ordered_here(it) and kind == "build" and (
                     it.get("verdict") == "fails" or (r.get("list_first") and it.get("verdict") != "holds"))):
             out["gemini_handoff"].append(iid)
