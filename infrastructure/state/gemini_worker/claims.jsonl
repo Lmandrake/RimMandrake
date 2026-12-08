@@ -186,3 +186,4 @@
 {"claim_id": "gw-d76c6b72e071", "event": "take", "machine": "MT-515497", "ticket": "OPS_TIMER_REPAIR_PRXC_XKGA", "time": "2026-12-07T20:42:00Z"}
 {"claim_id": "gw-ca33e8719424", "event": "take", "machine": "MT-515497", "ticket": "OPS_SCRATCH_OUTSIDE_READING_RESTORE_WLTC", "time": "2026-12-07T23:19:48Z"}
 {"claim_id": "gw-aa2b301f0e07", "event": "take", "machine": "MT-515497", "ticket": "OPS_SENSE_FAMILY_READING_RESTORE_XAOE", "time": "2026-12-07T23:25:39Z"}
+{"claim_id": "gw-e8911f9c9c39", "event": "take", "machine": "MT-515497", "ticket": "OPS_SEATS_READING_RESTORE_IMJA_SQKP", "time": "2026-12-08T01:33:22Z"}
