@@ -4905,3 +4905,10 @@ Outcome: CLEAN
 - what: Read all ten files whole against their boundary pages, code, and tests. `selftest_accept_router_model.py` passed 6 of 6 acceptance scenarios with clean temp-dir isolation; `design/specs/2026-12-01-work-router/boundary.md` matches `work_router.py` and `selftest_work_router.py` (`boundary_check.py`: 33 of 33 covered, 35 promises passed). `selftest_control_settings.py` passed 31 of 31 settings promises (`boundary_check.py`: 31 of 31 covered on `2026-11-29-one-control-store/boundary.md`), exercising `router-reservations` and `fixtures/settings/rimflow/list_dispatch.json` with clean temp isolation. Updated `selftest_route_down.py` (with probe spacing assertions) passed 9 of 9 unit tests. All five `boundary_pages.d` and `pipeline_tests.d` metadata JSON files reference valid paths and explicit inputs. Marked all ten files clean at `d8f000f55fc`.
 - landed: main (10 clean records and this log entry)
 - machine: nothing
+
+
+## RIMMANDRAKE_READ_FIX_B11E42E216_WITH_FRESH_EYES   2026-12-07 23:33 PST
+- result: LANDED
+- sha: 71cededb1245e0b04f2a2ef7b9c58f0e384d1d16
+- outcome check: holds
+- machine: MT-515497 (slot-2)
