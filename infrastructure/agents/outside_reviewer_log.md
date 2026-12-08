@@ -4856,3 +4856,24 @@ Outcome: CLEAN
 - result: HANDED BACK
 - why: asks for the control store
 - machine: MT-515497
+
+## SCAN_UNREAD_PIPELINE route_journal, climb_route, start-check, records_stand_alone (13 files)   Mon Dec  7 22:31:50 PST 2026
+- files: src/RimMandrake/rimflow/route_journal.py, src/RimMandrake/rimflow/selftest_accept_climb_route.py, design/specs/2026-11-30-one-start-check/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-07-one-decider.records_stand_alone_boundary.md.json, src/RimMandrake/Utils/boundary_pages.d/2026-12-07-one-decider.route_journal_boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/pipeline_files/rimflow.route_journal.py.json, src/RimMandrake/Utils/pipeline_tests.d/pipeline_files/rimflow.selftest_accept_climb_route.py.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_accept_climb_route.py.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_accept_records_stand_alone.py.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_accept_route_journal.py.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_climb_for_stuck_runs.py.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_records_stand_alone.py.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_route_journal.py.json
+- result: CLEAN
+- what: Read all thirteen files whole against their boundary pages, callers, and selftests. `route_journal.py` keeps all 6 promises (`selftest_route_journal.py` 6 of 6, `selftest_accept_route_journal.py` 6 of 6, `code_review_status.py check` CLEAN). `selftest_accept_climb_route.py` passed 5 of 5 scenarios with clean isolation. `selftest_climb_for_stuck_runs.py` passed with 17 of 17 promises covered. `2026-11-30-one-start-check/boundary.md` matches `start_check.py` and `selftest_start_check.py` (9 of 9 pass, 9 of 9 covered). `records_stand_alone` unit and acceptance tests passed (8 of 8 covered). Marked all thirteen files clean at `59b36ff1390`.
+- landed: main (13 clean records and this log entry)
+- machine: nothing
+
+## RIMMANDRAKE_READ_FIX_B11E42E216_WITH_FRESH_EYES   Mon Dec  7 22:36:34 PST 2026
+- files: src/RimMandrake/rimflow/selftest_accept_records_stand_alone.py, src/RimMandrake/rimflow/selftest_records_stand_alone.py, src/RimMandrake/rimflow/selftest_accept_job_result.py, src/RimMandrake/rimflow/selftest_job_result.py, src/RimMandrake/rimflow/selftest_detached_end_record.py
+- result: CLEAN
+- what: Read all five selftest files whole against `records_stand_alone_boundary.md`, `job_result_boundary.md`, and `2026-12-06-pipeline-integration/boundary.md` (§END OF A DETACHED RUN). All five selftests passed with zero failures and clean temp-dir isolation (no live writes). `boundary_check.py` covered 8 of 8 promises on `records_stand_alone_boundary.md` and 9 of 9 promises on `job_result_boundary.md`. All 13 detached-end promises match `selftest_detached_end_record.py`. Marked all five files clean at `3fb6ef2e210`; `fresh_reader.py holds b11e42e21637` exited 0.
+- landed: main (5 clean records and this log entry)
+- machine: nothing
+
+## SCAN_UNREAD_PIPELINE work-desktop-gemini-worker boundary.md (1 file)   Mon Dec  7 22:36:34 PST 2026
+- files: design/specs/2026-12-01-work-desktop-gemini-worker/boundary.md
+- result: CLEAN
+- what: Read the updated `boundary.md` whole against `gemini_worker.py` and `selftest_gemini_worker.py`. `boundary_check.py` covered 53 of 53 promises. All three newly added promise tests passed (`t_agy_session_sets_git_optional_locks_zero`, `t_kept_journals_never_starve_slots_clean_closed_zombies_and_retry_moved_records`, `t_slots_parallelize_shared_tickets_md_dedupe_whole_jobs_and_survive_sync_error`). Marked clean at `3fb6ef2e210`. `gemini_scan_census.py` reads `RESULT: 0 left of 2313 matched`.
+- landed: main (clean record and this log entry)
+- machine: nothing
