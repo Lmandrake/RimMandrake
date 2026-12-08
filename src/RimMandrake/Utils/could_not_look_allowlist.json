@@ -50,6 +50,7 @@
   "src/RimMandrake/rimflow/game_lock.py::_data_root::except-returns-empty": 1,
   "src/RimMandrake/rimflow/early_look.py::_read::except-returns-empty": 1,
   "src/RimMandrake/rimflow/maturation.py::round_scope::or-empty": 1,
+  "src/RimMandrake/rimflow/maturation.py::_staged_companion::except-returns-empty": 1,
   "src/RimMandrake/rimflow/ticket_preflight.py::_split_def::or-empty": 1,
   "src/RimMandrake/Utils/door_reads.py::records::except-returns-empty": 1,
   "src/RimMandrake/rimflow/check_once.py::kept::except-returns-empty": 1,
@@ -519,6 +520,9 @@
   ],
   "src/RimMandrake/rimflow/maturation.py::_ledger_relation.rel::except-returns-empty": [
    "NOT A COLLAPSE: None is the relation's own 'unknown' (scene_verdicts.summary), and an unknown relation counts the earlier run for nothing, the strict side; the ledger never reads it as untouched"
+  ],
+  "src/RimMandrake/rimflow/maturation.py::_staged_companion::except-returns-empty": [
+   "NOT A COLLAPSE: None means no testq companion inbox is configured on this machine, so _install_staged falls back to the local companion build as before"
   ],
   "src/RimMandrake/Utils/scene_world.py::RealWorld.stage_state::except-returns-empty": [
    "NOT A COLLAPSE: None is 'this map is not a made stage' (only FileNotFoundError, which is that reading: scene.open removes the live file when it loads a map that is not a stage); every other OSError raises, and the caller refuses NO_STAGE by name"
