@@ -151,6 +151,17 @@ def t_a_ticket_the_plan_gives_to_gemini_starts_by_the_whole_job_send_and_no_clau
     assert rec["request"]["preferred"] == ARCH, rec
 
 
+def t_a_gemini_route_uses_the_plans_work_desktop():
+    items = {"A": _item(effect="path-has:design/x.md::y")}
+    t = _Tick(plan={"rows": [_row("A", "Gemini", "Work Desktop has room", machine=GL.WORK_DESKTOP)]})
+    rd = _tick(items, t, apply=True)
+    assert _decision(rd, "A")[0] == "router_sent", rd["items"]["A"]
+    assert t.claude == [] and t.packets == [], (t.claude, t.packets)
+    (host, packet), = t.remote
+    assert host == GL.WORK_DESKTOP, host
+    assert packet["item"] == "A" and packet["provider"] == "gemini" and packet["whole"] is True, packet
+
+
 def t_a_ticket_the_plan_gives_to_codex_starts_by_the_whole_job_send():
     """The cases order-router, order-rulings, order-droid and order-reviewer of router_sim_cases.json: a ticket
     ordered to Codex was started on Claude. With the setting on, the plan's Codex row starts it by the whole-job send
@@ -332,6 +343,7 @@ def t_a_bundle_is_asked_member_by_member():
 
 def main():
     tests = [t_a_ticket_the_plan_gives_to_gemini_starts_by_the_whole_job_send_and_no_claude_launch,
+             t_a_gemini_route_uses_the_plans_work_desktop,
              t_a_ticket_the_plan_gives_to_codex_starts_by_the_whole_job_send,
              t_a_ticket_with_no_route_waits_with_the_routers_reason,
              t_a_ticket_the_plan_has_not_seen_waits_for_the_next_plan,

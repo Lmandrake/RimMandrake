@@ -299,6 +299,20 @@ def t_agy_claude_model_is_admitted_and_booked_to_its_own_pool():
                                   "--model", bad_model, "--dry-run"])
                 assert rc == 4 and json.loads(buf.getvalue())["decision"] == "refused", (bad_model, rc, buf.getvalue())
 
+    # Dry-run checks ticket eligibility only. The router plan checks room and records the pool.
+    snapshot = {
+        "machines": {WR.ARCH: {"load_open": True, "gemini_account": GL.POOL}},
+        "lanes": {},
+        "accounts": {
+            GL.POOL: {"state": "MEASURED", "left": 0.0},
+            GL.CLAUDE_POOL: {"state": "MEASURED", "left": 96.0},
+        },
+        "offers": [{"item": "BRIDGE_PROOF", "needs": "bridge", "provider_order": "gemini", "model": new_model}],
+    }
+    with live_listing(parsed):
+        route, = WR.plan(snapshot)
+    assert (route["provider"], route["machine"], route["account"]) == ("Gemini", WR.ARCH, GL.CLAUDE_POOL), route
+
     # Standalone import with only rimflow on sys.path (acceptance form) still resolves Utils imports.
     import subprocess
     code = (

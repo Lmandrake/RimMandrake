@@ -145,11 +145,16 @@ def reader_nodes(path):
             if calls_setting:
                 for part in ast.walk(node):
                     yield part
-                    if isinstance(part, ast.Call) and isinstance(part.func, ast.Attribute):
-                        method = part.func
-                        if (method.attr in {"read_text", "read_bytes", "open"}
-                                and isinstance(method.value, ast.Name) and method.value.id in paths):
-                            yield paths[method.value.id]
+                    if not isinstance(part, ast.Call):
+                        continue
+                    method = part.func
+                    path = None
+                    if isinstance(method, ast.Attribute) and method.attr in {"read_text", "read_bytes", "open"}:
+                        path = method.value
+                    elif isinstance(method, ast.Name) and method.id == "open" and part.args:
+                        path = part.args[0]
+                    if isinstance(path, ast.Name) and path.id in paths:
+                        yield paths[path.id]
 
 
 def t_every_act_is_a_program(tmp):
@@ -171,10 +176,11 @@ def t_every_act_is_a_program(tmp):
         "def read_it():\n"
         "    return setting('x') and RULE.read_text()\n"
     )
-    reader.write_text(source, encoding="utf-8")
-    refused(AssertionError, lambda: deterministic(reader_nodes(reader)))
-    reader.write_text(source.replace("policy.md", "config.json"), encoding="utf-8")
-    deterministic(reader_nodes(reader))
+    for path_read in (source, source.replace("RULE.read_text()", "open(RULE).read()")):
+        reader.write_text(path_read, encoding="utf-8")
+        refused(AssertionError, lambda: deterministic(reader_nodes(reader)))
+        reader.write_text(path_read.replace("policy.md", "config.json"), encoding="utf-8")
+        deterministic(reader_nodes(reader))
 
 
 def t_a_setting_is_declared_in_code(tmp):
