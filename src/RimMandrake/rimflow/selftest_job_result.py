@@ -58,9 +58,33 @@ def t_check_names_every_missing_key():
     joined = "\n".join(errors)
     check(len(errors) >= len(dropped), f"expected >= {len(dropped)} errors, got {errors!r}")
     for key in sorted(dropped):
-        check(any(key in err for err in errors), f"missing key {key!r} not named in errors: {joined!r}")
+        matching = [err for err in errors if key in err]
+        check(bool(matching), f"missing key {key!r} not named in errors: {joined!r}")
+        check(any(f"{key}:" in err and "add a line" in err.lower() for err in matching),
+              f"missing key {key!r} error lacks repair: {matching!r}")
     # Correct case stays green
-    check(JR.check_text("\n".join(BASE_LINES) + "\n") == [], "complete fixture must stay green")
+    complete_text = "\n".join(BASE_LINES) + "\n"
+    check(JR.check_text(complete_text) == [], "complete fixture must stay green")
+
+    # CLI `check` must report every missing key with its repair and exit 1 (not stop at the first)
+    with tempfile.TemporaryDirectory(prefix="unit_job_result_cli_check_") as tmp:
+        root = Path(tmp)
+        missing_path = root / "missing.md"
+        missing_path.write_text(text, encoding="utf-8")
+        res = subprocess.run([sys.executable, TOOL, "check", str(missing_path)],
+                             capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=30)
+        check(res.returncode == 1, f"CLI check(missing) expected exit 1, got {res.returncode}: {res.stdout}{res.stderr}")
+        out_lines = [ln for ln in res.stdout.splitlines() if ln.strip()]
+        for key in sorted(dropped):
+            check(any(key in ln and f"{key}:" in ln and "add a line" in ln.lower() for ln in out_lines),
+                  f"CLI check(missing) omitted key {key!r} or repair: {res.stdout!r}")
+
+        complete_path = root / "complete.md"
+        complete_path.write_text(complete_text, encoding="utf-8")
+        ok_res = subprocess.run([sys.executable, TOOL, "check", str(complete_path)],
+                                capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=30)
+        check(ok_res.returncode == 0,
+              f"CLI check(complete) expected exit 0, got {ok_res.returncode}: {ok_res.stdout}{ok_res.stderr}")
 
 
 def t_done_acceptance_requires_green_sha():
