@@ -94,7 +94,7 @@ class FakeGame(object):
              "jawa/world_tile_set", "jawa/world_commit", "jawa/world_tile_map_generate", "jawa/colony_found", "jawa/set_current_map",
              "jawa/spawn_pawn", "jawa/set_fog", "jawa/time_date_at", "jawa/time_set_ticks",
              "rimworld/save_game", "rimworld/load_game", "jawa/name_colony", "jawa/spawn_batch", "jawa/pawn_need",
-             "jawa/world_objects_get", "jawa/settlement_remove", "rimworld/list_colonists"}
+             "jawa/world_objects_get", "jawa/settlement_remove", "rimworld/list_colonists", "jawa/colonists_every_map"}
 
     def __init__(self, manifest, dll_shas, faults=(), saves_dir=None):
         self.faults = set(faults)
@@ -354,7 +354,17 @@ class FakeGame(object):
             if self.current == m:
                 self.current = max(self.maps)
             return {"success": True, "destroyed": True, "hasMap": True}
+        if tool == "jawa/colonists_every_map":
+            # the companion's main-thread roster of every map (JawaBenchColonistRosterTools.cs); fault
+            # "no_roster_tool" is a companion built before the tool
+            if "no_roster_tool" in f:
+                return {"success": False, "message": "Unknown tool jawa/colonists_every_map"}
+            ids = [i for v in self.colonists.values() for i in v] + (["GHOST"] if "offsite_ghost" in f else [])
+            return {"success": True, "colonists": [{"pawnId": i} for i in ids], "readErrors": []}
         if tool == "rimworld/list_colonists":
+            if "off_thread" in f and not p.get("currentMapOnly"):
+                # RimWorld 1.7 MapPawns.AssertMainThread (Steve1 2026-12-05)
+                return {"success": False, "message": "Accessing map pawns off main thread - this is never allowed"}
             if p.get("currentMapOnly"):
                 ids = list(self.colonists.get(self.current, []))
             else:
@@ -796,6 +806,52 @@ def test_site_offsite_refused():
             check("retire: %s refuses the fixture" % fault, err is not None and want in str(err), repr(err))
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
+
+
+def test_site_roster_on_main_thread():
+    """RIMMANDRAKE_READ_COLONISTS_ON_MAIN_THREAD_SITE_HOLD_VOIDS: RimWorld 1.7 refuses the all-maps
+    rimworld/list_colonists off the main thread; the site's colony read-back uses jawa/colonists_every_map, and falls
+    back to list_colonists on a companion built before that tool."""
+    for faults, name in ((("off_thread",), "1.7 off-thread refusal"), (("no_roster_tool",), "companion without the tool")):
+        rec, err, g, env, tmp, censused = run_site(faults=faults)
+        try:
+            check("retire reads every map's colonists: %s" % name, err is None, repr(err))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    rec, err, g, env, tmp, censused = run_site(faults=("off_thread", "no_roster_tool"))
+    try:
+        check("foil: no main-thread tool and a 1.7 refusal refuses the fixture, naming both answers",
+              err is not None and "colonists_every_map" in str(err) and "off main thread" in str(err), repr(err))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    for fault, want in (("offsite_ghost", "on the site map"),):
+        rec, err, g, env, tmp, censused = run_site(faults=(fault, "off_thread"))
+        try:
+            check("foil: an off-site colonist read by the main-thread tool still refuses", err is not None and want in str(err),
+                  repr(err))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
+def test_offsite_note_on_main_thread():
+    """validation._offsite on RimWorld 1.7: the all-maps list_colonists failed and its empty roster read as a
+    NEGATIVE off-site count, which the vitals note printed as damage. It reads every map on the main thread now."""
+    sys.path.insert(0, UTILS)
+    spec = importlib.util.spec_from_file_location("pyre_validation_off", os.path.join(HERE, "validation.py"))
+    v = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(v)
+
+    class _T(object):
+        pass
+    for faults, want, name in ((("off_thread",), 2, "1.7 off-thread refusal"), ((), 2, "a 1.6 bridge"),
+                               (("off_thread", "no_roster_tool"), None, "foil: both reads fail -> unread (None)")):
+        g = FakeGame(MANIFEST, {}, faults)
+        g.colonists = {0: ["A", "B"], 1: ["C"]}
+        g.current = 1
+        t = _T()
+        t.session = g
+        got = v._offsite(t)
+        check("_offsite: %s reads %r" % (name, want), got == want, repr(got))
 
 
 def test_site_build():
@@ -2147,7 +2203,7 @@ def test_registered_site_loads_past_a_missing_mod_2026_11_22():
 
 def main():
     for t in (test_tier, test_manifests_match_suite, test_defaults_match_source, test_gate_a, test_gate_b,
-              test_gate_c, test_site_pure, test_site_build, test_site_offsite_refused, test_naming_dialog_lesson, test_plan_refuses_on_gate_b,
+              test_gate_c, test_site_pure, test_site_build, test_site_offsite_refused, test_site_roster_on_main_thread, test_offsite_note_on_main_thread, test_naming_dialog_lesson, test_plan_refuses_on_gate_b,
               test_suite_reads_no_genstep_as_a_thing, test_suite_wait_names_colony_and_reasserts_site,
               test_harness_fixes_2026_10_12, test_probe_skips_rock_and_food_and_clock, test_fixture_tag, test_tick_rate_probe_math, test_plan_offline, test_menu_guard_refuses_foreign_client,
               test_ash_control_and_herd_drive_2026_10_14, test_herd_window_from_measured_pace_2026_11_15,

@@ -399,6 +399,27 @@ def remove_visitors(session, ids):
 DISEASE_TRAITS = (("Immunity", -1),)
 
 
+def colonists_every_map(session):
+    """-> (rows, None) or (None, why): the player's live-or-dead humanlike colonist rows of EVERY map, each with
+    pawnId, dead, humanlike, factionIsPlayer and mapIndex.
+    RIMMANDRAKE_READ_COLONISTS_ON_MAIN_THREAD_SITE_HOLD_VOIDS: RimWorld 1.7's MapPawns.AssertMainThread refuses
+    rimworld/list_colonists currentMapOnly=False ('Accessing map pawns off main thread', Steve1 2026-12-05: 6 Graffiti
+    chains void), so the roster comes from the companion's main-thread jawa/colonists_every_map. A companion built
+    before that tool falls back to rimworld/list_colonists; when both fail, the why names both answers. A roster row
+    that threw in the game (readErrors) makes the whole roster unread: could not look is never a smaller colony."""
+    r, err = _try_call(session, "jawa/colonists_every_map")
+    if r is not None and isinstance(r.get("colonists"), list):
+        if r.get("readErrors"):
+            return None, "jawa/colonists_every_map could not read %s" % r["readErrors"]
+        return r["colonists"], None
+    why = err or "jawa/colonists_every_map gave no colonists[]: %s" % str(r)[:120]
+    r, err2 = _try_call(session, "rimworld/list_colonists", currentMapOnly=False)
+    if r is not None and isinstance(r.get("colonists"), list):
+        return r["colonists"], None
+    return None, "jawa/colonists_every_map: %s; rimworld/list_colonists currentMapOnly=False: %s" % (
+        why, err2 or "no colonists[] in %s" % str(r)[:120])
+
+
 def disease_traits_off(session):
     """Remove each DISEASE_TRAITS degree from every live player colonist (jawa/pawn_traits remove), read back by list.
     Verified only when every colonist's traits were read after the act and none holds one: a colonist whose traits
@@ -406,12 +427,13 @@ def disease_traits_off(session):
     the save undoes it), so nothing is restored.
     The roster is EVERY map's (rimworld/list_colonists currentMapOnly=False; jawa/pawn_traits finds a pawn on any map):
     modcheck's site hold runs at chain start, before the chain makes its site current, and a current-map roster swept
-    map 0's colonists and missed sickly Raptor on the Pyrelands site, map 1 (J20261125T175432Z-148e38, 2026-11-25)."""
-    r, err = _try_call(session, "rimworld/list_colonists", currentMapOnly=False)
-    if r is None:
+    map 0's colonists and missed sickly Raptor on the Pyrelands site, map 1 (J20261125T175432Z-148e38, 2026-11-25).
+    The roster is read on the game's main thread (colonists_every_map)."""
+    rows, err = colonists_every_map(session)
+    if rows is None:
         return HelperResult("disease_traits_off", verified=False, residue=["colonists of every map unread: %s" % err])
     cols = []
-    for c in r.get("colonists") or []:
+    for c in rows:
         pid = str(c.get("pawnId") or "")
         pid = pid[6:] if pid.startswith("Thing_") else pid
         if pid and not c.get("dead") and c.get("humanlike") is not False and c.get("factionIsPlayer") is not False:

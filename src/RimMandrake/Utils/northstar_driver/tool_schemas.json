@@ -496,6 +496,11 @@
    ],
    "required": []
   },
+  "jawa/colonists_every_map": {
+   "parameters": [],
+   "required": [],
+   "source": "csharp"
+  },
   "jawa/colony_found": {
    "parameters": [
     "dryRun",

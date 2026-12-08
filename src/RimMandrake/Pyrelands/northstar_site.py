@@ -360,7 +360,26 @@ def home(s, map_id, n=3):
 
 
 def _colonists(s, current_only):
-    r = _call(s, "rimworld/list_colonists", currentMapOnly=bool(current_only))
+    """The player's colonist rows: the current map's, or every map's. Every map's comes from the companion's
+    main-thread jawa/colonists_every_map: RimWorld 1.7 refuses rimworld/list_colonists currentMapOnly=False off the
+    main thread ('Accessing map pawns off main thread', RIMMANDRAKE_READ_COLONISTS_ON_MAIN_THREAD_SITE_HOLD_VOIDS).
+    A companion built before that tool falls back to list_colonists; when both fail, the Unmeasured names both."""
+    if not current_only:
+        try:
+            r = _call(s, "jawa/colonists_every_map")
+            if r.get("readErrors"):
+                raise Unmeasured("jawa/colonists_every_map could not read %s" % r["readErrors"])
+            if isinstance(r.get("colonists"), list):
+                return r["colonists"]
+            raise Unmeasured("jawa/colonists_every_map gave no colonists[]: %s" % str(r)[:200])
+        except Unmeasured as ex:
+            first = str(ex)
+        try:
+            r = _call(s, "rimworld/list_colonists", currentMapOnly=False)
+        except Unmeasured as ex:
+            raise Unmeasured("%s; %s" % (first, ex))
+    else:
+        r = _call(s, "rimworld/list_colonists", currentMapOnly=True)
     rows = r.get("colonists", r) if isinstance(r, dict) else r
     if not isinstance(rows, list):
         raise Unmeasured("rimworld/list_colonists gave no colonists[]: %s" % str(r)[:200])

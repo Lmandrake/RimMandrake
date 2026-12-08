@@ -290,13 +290,13 @@ def _hostiles_seen(t):
 
 
 def _offsite(t):
-    """Colonists in the game minus colonists on the current (site) map: rimworld/list_colonists, all maps vs current.
+    """Colonists in the game minus colonists on the current (site) map: every map's roster (northstar_site._colonists,
+    read on the main thread: RimWorld 1.7 refuses the all-maps list_colonists off it) vs the current map's.
     Pass 8 had 3 of 6 on a leftover quicktest map, dying there while the suite read the site alone. None = unread."""
     try:
-        rows = [t.session.call("rimworld/list_colonists", currentMapOnly=c) or {} for c in (False, True)]
-        n = [len(r.get("colonists", []) if isinstance(r, dict) else r or []) for r in rows]
-        return n[0] - n[1]
-    except Exception:                                    # noqa: BLE001 - a note, never a crash
+        ns = _northstar_site()
+        return len(ns._colonists(t.session, False)) - len(ns._colonists(t.session, True))
+    except Exception:                                    # noqa: BLE001 - a note, never a crash; unread is None
         return None
 
 

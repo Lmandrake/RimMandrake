@@ -190,6 +190,41 @@ def main():
     check("a degree given as text ('-1') still reads as Sickly and is removed",
           w.pawns["Col1"]["traits"] == [] and r.verified, "%s %s" % (w.pawns["Col1"]["traits"], r.as_dict()))
 
+    # RIMMANDRAKE_READ_COLONISTS_ON_MAIN_THREAD_SITE_HOLD_VOIDS: RimWorld 1.7 refuses rimworld/list_colonists
+    # currentMapOnly=False off the main thread, which voided 6 Graffiti chains (Steve1, 2026-12-05); the roster comes
+    # from the companion's main-thread jawa/colonists_every_map
+    w = messy()
+    w.modes.add("colonists_off_thread")
+    w.pawns["Col3"]["traits"] = [{"def": "Immunity", "degree": -1}]
+    w.pawns["Col3"]["map"] = 1
+    with H.SettingsTransaction(w) as tx:
+        r = H.random_events_off(w, tx)
+    check("1.7 off-thread refusal: the Sickly sweep still reads every map and removes Sickly on map 1",
+          w.pawns["Col3"]["traits"] == [] and r.verified, "%s %s" % (w.pawns["Col3"]["traits"], r.as_dict()))
+    check("the Sickly sweep reads the roster through jawa/colonists_every_map",
+          any(t == "jawa/colonists_every_map" for t, _ in w.calls), str([t for t, _ in w.calls][:6]))
+    w = messy()
+    w.modes.add("no_roster_tool")
+    w.pawns["Col3"]["traits"] = [{"def": "Immunity", "degree": -1}]
+    w.pawns["Col3"]["map"] = 1
+    with H.SettingsTransaction(w) as tx:
+        r = H.random_events_off(w, tx)
+    check("a companion without jawa/colonists_every_map falls back to rimworld/list_colonists",
+          w.pawns["Col3"]["traits"] == [] and r.verified, "%s %s" % (w.pawns["Col3"]["traits"], r.as_dict()))
+    w = messy()
+    w.modes.update(("no_roster_tool", "colonists_off_thread"))
+    with H.SettingsTransaction(w) as tx:
+        r = H.random_events_off(w, tx)
+    check("foil: no main-thread tool and a 1.7 refusal is NOT verified, and names both answers",
+          not r.verified and "colonists_every_map" in str(r.residue) and "off main thread" in str(r.residue),
+          "%s %s" % (r.verified, r.residue))
+    w = messy()
+    w.modes.add("roster_read_error")
+    with H.SettingsTransaction(w) as tx:
+        r = H.random_events_off(w, tx)
+    check("foil: a roster row that threw in the game is NOT clean (could not look)",
+          not r.verified and "Broken1" in str(r.residue), "%s %s" % (r.verified, r.residue))
+
     w = messy()
     w.modes.add("colonists_blind")
     with H.SettingsTransaction(w) as tx:

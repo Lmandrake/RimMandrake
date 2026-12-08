@@ -57,15 +57,14 @@ def colonists_zero(ctx, comp):
 def _colony_elsewhere(session):
     """True when a live player colonist stands on some map: jawa/list_pawns reads only the CURRENT map, and a chain may
     make an uninhabited map current on purpose (DivingInteraction grey_floor_is_a_place, HARNESS_REPAIR_CAUSE_CEF341B8_2).
-    A read that fails, or holds no roster, is False: could not look is never a colony."""
-    try:
-        r = session.call("rimworld/list_colonists", currentMapOnly=False) or {}
-    except Exception:  # noqa: BLE001
-        return False
-    if r.get("success") is False or not isinstance(r.get("colonists"), list):
+    A read that fails, or holds no roster, is False: could not look is never a colony. The roster is read on the
+    game's main thread (helpers.colonists_every_map: RimWorld 1.7 refuses the bridge's all-maps read off it)."""
+    import helpers as _h  # noqa: E402 - modcheck dir on sys.path (runner/cli)
+    rows, _ = _h.colonists_every_map(session)
+    if rows is None:
         return False
     return any(not c.get("dead") and c.get("humanlike") is not False and c.get("factionIsPlayer") is not False
-               for c in r["colonists"])
+               for c in rows)
 
 
 def hostile_arrival(fixtures=()):

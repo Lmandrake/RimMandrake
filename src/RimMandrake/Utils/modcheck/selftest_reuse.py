@@ -422,6 +422,19 @@ def t_validity_module():
     ctx.session = _DeadHereSess(away)
     ok((validity.colonists_zero(ctx, None) or [None, None])[1] == "UNKNOWN",
        "foil: colonists_zero fires when the current map's own colonists are dead, whatever lives elsewhere")
+    # RIMMANDRAKE_READ_COLONISTS_ON_MAIN_THREAD_SITE_HOLD_VOIDS: RimWorld 1.7 refuses the all-maps list_colonists off
+    # the main thread; the companion's main-thread jawa/colonists_every_map still finds the colony on map 0
+    class _OffThreadSess(_AwaySess):
+        def call(self, tool, **p):
+            if tool == "jawa/colonists_every_map":
+                self.calls.append(tool)
+                return away
+            return _AwaySess.call(self, tool, **p)
+    ctx.session = _OffThreadSess({"success": False, "message": "Accessing map pawns off main thread - this is never "
+                                                               "allowed due to list pooling"})
+    ok(validity.colonists_zero(ctx, None) is None,
+       "colonists_zero quiet when 1.7 refuses the off-thread roster and the main-thread tool finds the colony elsewhere",
+       ctx.session.calls)
     ctx.session = _AwaySess({"success": False, "message": "no such tool"})
     ok((validity.colonists_zero(ctx, None) or [None, None])[1] == "UNKNOWN",
        "foil: colonists_zero still fires when the other maps cannot be read (could not look is not a colony)")

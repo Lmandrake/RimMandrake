@@ -324,12 +324,32 @@ class FakeWorld(object):
         "colonists_blind" fails it."""
         if "colonists_blind" in self.modes:
             return {"success": False, "message": "colonists_blind"}
+        if "colonists_off_thread" in self.modes and not currentMapOnly:
+            # RimWorld 1.7 (Steve1/Steve2 2026-12-05): MapPawns.AssertMainThread refuses the bridge's all-maps read
+            return {"success": False, "message": "Accessing map pawns off main thread - this is never allowed due to "
+                                                 "list pooling and will result in modification exceptions elsewhere in code."}
         cur = getattr(self, "current_map", 0)
         rows = [{"pawnId": "Thing_" + p["id"], "dead": p["dead"], "humanlike": p["intelligence"] == "Humanlike",
                  "factionIsPlayer": bool(p["isPlayer"]), "mapIndex": p.get("map", cur)}
                 for p in self.pawns.values() if not p["dead"] and p["isPlayer"] and p["intelligence"] == "Humanlike"
                 and (not currentMapOnly or p.get("map", cur) == cur)]
         return {"success": True, "count": len(rows), "colonists": rows}
+
+    def _t_jawa_colonists_every_map(self, **_):
+        """The companion's jawa/colonists_every_map shape (JawaBenchColonistRosterTools.cs): the player's humanlike pawns
+        of every map, bare pawnId. Mode "colonists_blind" fails it; mode "no_roster_tool" is a companion built before
+        the tool (the call answers as an unknown tool); mode "roster_read_error" adds one readErrors row."""
+        if "no_roster_tool" in self.modes:
+            return {"success": False, "message": "Unknown tool jawa/colonists_every_map"}
+        if "colonists_blind" in self.modes:
+            return {"success": False, "message": "colonists_blind"}
+        cur = getattr(self, "current_map", 0)
+        rows = [{"pawnId": p["id"], "name": p["id"], "dead": p["dead"], "humanlike": True, "factionIsPlayer": True,
+                 "mapIndex": p.get("map", cur)}
+                for p in self.pawns.values() if not p["dead"] and p["isPlayer"] and p["intelligence"] == "Humanlike"]
+        errs = [{"pawnId": "Broken1", "mapIndex": 1, "reason": "NullReferenceException"}] \
+            if "roster_read_error" in self.modes else []
+        return {"success": True, "maps": 2, "count": len(rows), "colonists": rows, "readErrors": errs}
 
     def _t_jawa_pawn_traits(self, pawn=None, action="list", trait=None, degree=0, **_):
         """The companion's jawa/pawn_traits reply shape (JawaBenchPawnTools.cs): traits[] of {def, degree} after the act,
