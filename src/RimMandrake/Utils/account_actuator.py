@@ -336,13 +336,17 @@ def write_notice(d: dict, now: float) -> None:
 def notice_of(d: dict, now: float, prev: dict) -> dict:
     """The notice of the decision d (pure). prev: the notice before it, whose `since` goes on while the state does."""
     state = {"soft": "soft", "stop": "stop", "stopped": "stop"}.get(d["do"], "none")
+    keep_win = d.get("keep_window") if state == "soft" else None
     since = (d.get("stopped_at") if state == "stop" else None) or (
         prev.get("since") if prev.get("state") == state and prev.get("since")
-        and bool(prev.get("drain")) == bool(d.get("drain")) else iso(now))     # a drain's own start bounds a pull
+        and bool(prev.get("drain")) == bool(d.get("drain"))
+        and bool(prev.get("keep_window")) == bool(keep_win) else iso(now))     # a drain's own start bounds a pull
     warned = bool(d.get("warning")) and state in ("soft", "none") and not d.get("drain")
     # a soft decision only because the live level is not read (account_plan.decide `unread`): no switch is pending
     unread = state == "soft" and bool(d.get("unread")) and not d.get("account_end")
-    msg = {"soft": ("the account is at its line: save your work now and publish; no new start" if d.get("account_end")
+    msg = {"soft": ("the account is at its line (keeping window %s alive): live runs save and end; no new start" % keep_win
+                    if keep_win
+                    else "the account is at its line: save your work now and publish; no new start" if d.get("account_end")
                     else "the level of %s is not read yet: no new run starts until it is read; live runs go on" % (
                         d.get("account") or "the live account") if unread
                     else "draining: no new start; live runs finish on this account, then it switches" if d.get("drain")
@@ -355,8 +359,10 @@ def notice_of(d: dict, now: float, prev: dict) -> dict:
             "line": d.get("line"), "pct_left": d.get("pct_left"), "message": msg,
             "why": d.get("why"), "drain": bool(d.get("drain")) and state == "soft",
             "account_end": bool(d.get("account_end")) and state == "soft",
-            # what the checkpoint hook reads (switch_checkpoint_signal.py): a soft notice of an unread level is none
-            "switch_pending": state == "soft" and not unread,
+            # what the checkpoint hook reads (switch_checkpoint_signal.py): a soft notice of an unread level or a
+            # protected-line window hold is no pending switch
+            "switch_pending": state == "soft" and not unread and not keep_win,
+            **({"keep_window": keep_win} if keep_win else {}),
             # the warning's text, which a run that starts now gets in its start package
             "warning": d.get("warning_text") if warned else None,
             **({k: d.get(k) or prev.get(k) for k in ("reset_at", "reset_account")} if state == "stop" else {})}
@@ -450,7 +456,11 @@ def check(decide, load_plan, dry: bool = False, now=None, meter_fn=meter_now, po
             return 0
         rc = _check(decide, load_plan, dry, now, meter_fn, poll_fn, runs_fn or default_runs, burn_fn or default_burn, orders)
         for _ in range(passes - 1):
-            if dry or not load_state().get("account_end") or load_state().get("stopped") or (OUT / "HOLD").exists():
+            st_loop = load_state()
+            ep_loop = st_loop.get("account_end") or {}
+            if dry or not ep_loop or st_loop.get("stopped") or (OUT / "HOLD").exists():
+                break
+            if ep_loop.get("keep_window") and not ep_loop.get("near_emergency"):
                 break
             sleep(REPEAT_S)
             rc = _check(decide, load_plan, dry, None, meter_fn, poll_fn, runs_fn or default_runs, burn_fn or default_burn, orders)
@@ -591,11 +601,19 @@ def save_step(state: dict, d: dict, plan: dict, burn, runs, orders, now: float) 
     open_episode(state, d, now)
     ep = state["account_end"]
     first = not ep.get("save_at")
+    kw, near_em = d.get("keep_window"), bool(d.get("near_emergency"))
+    changed = False
     if first:
         ep["save_at"] = iso(now)
+        changed = True
+    if ep.get("keep_window") != kw or bool(ep.get("near_emergency")) != near_em:
+        ep["keep_window"], ep["near_emergency"] = kw, near_em
+        changed = True
+    if changed:
         save_state(state)
     last = d.get("drain_of") != "switch"
-    text = AE.save_text(d["account"], d.get("pct_left"), burn, d.get("line"), plan["account_end"], last)
+    text = AE.save_text(d["account"], d.get("pct_left"), burn, d.get("line"), plan["account_end"], last,
+                        keep_window=kw)
     sent, err = send_orders(state, d, "save", "at_easy_spot", text, runs, orders, now)
     if first:
         record_step(state, "save order at the line", facts(d, plan, burn, runs) + f"; ordered: {', '.join(sent) or 'none'}"
@@ -679,8 +697,10 @@ def _check(decide, load_plan, dry, now, meter_fn, poll_fn, runs_fn=default_runs,
         last = epoch(state.get("last_poll")) or 0
         # near the end each repeat polls (poll_min); else at most once a beat, so the next timed pass always may poll
         # (a 6-min gap let a pass 5 min after a poll skip its own: RIMMANDRAKE_READ_ACCOUNT_LEVEL_AT_ONCE_AFTER_RESET_SOFT_HELD_STARTS)
-        gap = plan["account_end"]["poll_min"] * 60 if d.get("warn_line") is not None and d.get("pct_left") is not None and (
-            d["pct_left"] <= d["warn_line"] + 1) else min(plan["fresh"]["max_age_min"] * 60, PASS_BEAT_S - REPEAT_S)
+        near_poll = (d.get("warn_line") is not None and d.get("pct_left") is not None
+                     and d["pct_left"] <= d["warn_line"] + 1
+                     and not (d.get("keep_window") and not d.get("near_emergency")))
+        gap = plan["account_end"]["poll_min"] * 60 if near_poll else min(plan["fresh"]["max_age_min"] * 60, PASS_BEAT_S - REPEAT_S)
         if not dry and now - last >= gap - 5:  # 5 s: a repeat each 60 s must not miss its poll by the pass's own time
             # the poll can take minutes: if this pass would brake on what it already sees, the brake goes out first
             pre = decide(meter, live, now, plan, state, read_markers(), polled=True, manual=manual_now(),

@@ -192,11 +192,14 @@ def warn_text(account, pct, burn, line, cfg, last):
             "uses this account down to its line. %s" % (account, numbers(pct, burn), when, at_the_line(line, cfg, last)))
 
 
-def save_text(account, pct, burn, line, cfg, last):
+def save_text(account, pct, burn, line, cfg, last, keep_window=None):
     """The save order at the line, for an account whose switch waits for its runs (a line above the emergency
     percent): each run finishes its unit, saves and ends."""
     then = ("then the machine stops until an account resets" if last else "then the machine switches accounts")
-    if has_emergency(line, cfg):
+    if keep_window:
+        end = ("no new run starts and window %s stays alive down to %g%%; at %g%% the emergency stop acts. "
+               % (keep_window, cfg["emergency_pct"], cfg["emergency_pct"]))
+    elif has_emergency(line, cfg):
         m = minutes_left(pct, burn, cfg)
         when = ("you have about %s to complete your save, until the emergency step at %g%%" % (
             "no limit at this rate" if m is None else "%d minutes" % int(m), cfg["emergency_pct"]))

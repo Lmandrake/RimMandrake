@@ -674,6 +674,8 @@ def pending_truth(d):
         return True
     if d.get("do") in ("stop", "stopped"):      # a stop for a reset is no switch: the notice says hard stop
         return False
+    if d.get("keep_window") and d.get("do") == "soft":
+        return False
     return bool(d.get("drain_of") or d.get("account_end") or (d.get("do") == "soft" and d.get("drain")))
 
 
@@ -806,7 +808,7 @@ def check_pass(w, reg, st, flag, machine_ds, ev0, live0):
                   "switch_pending": n.get("switch_pending"), "why": fulltext.fit(str(d.get("why")), 300)})
     for account, mn, md in machine_ds:
         if account and md is not None:
-            told, truth = HK.switch_pending(mn), md.get("do") in AP.REFUSES and not md.get("unread")
+            told, truth = HK.switch_pending(mn), md.get("do") in AP.REFUSES and not md.get("unread") and not md.get("keep_window")
             if told != truth:
                 flag("FALSE_PENDING" if told else "MISSED_PENDING",
                      {"key": "Steve:%s:%s" % (md.get("do"), told), "machine": STEVE, "do": md.get("do"),

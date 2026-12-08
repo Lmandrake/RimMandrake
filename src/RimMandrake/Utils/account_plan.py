@@ -41,7 +41,8 @@ OK, NO, COULD_NOT_LOOK, REFUSED, FAILED, NONE = 0, 1, 2, 3, 4, 5
 TZ = ZoneInfo("America/Los_Angeles")
 WEEK = 7 * 86400
 SEED = HERE / "account_plan.seed.json"
-STEP_KEYS = {"name", "use", "leave", "schedule", "warn", "until", "when", "from", "ends", "ends_at_reset_of", "why", "by"}
+STEP_KEYS = {"name", "use", "leave", "schedule", "warn", "until", "when", "from", "ends", "ends_at_reset_of",
+             "keep_window", "why", "by"}
 DAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
 ACCOUNT_PLAN_STEP = "account-plan"
 # Machine-safety brake floors (THE CONDUCTOR'S CALL, 2026-11-30; named exception in
@@ -412,6 +413,14 @@ def problems(plan, writing=False) -> list:
                 out.append(f"{tag}: `ends_at_reset_of` names no account of the plan")
             if f is None:
                 out.append(f"{tag}: `ends_at_reset_of` needs a `from` (the reset meant is the first one after it)")
+        if s.get("keep_window") is not None:
+            kw = s["keep_window"]
+            if not isinstance(kw, str) or not kw.strip() or "\n" in kw or "\r" in kw or len(kw.strip()) > 128:
+                out.append(f"{tag}: `keep_window` must be a non-empty single-line window name (1 to 128 chars); "
+                           f"repair: ./acct step set {s['name']} keep_window=<window>")
+            elif accts[a].get("kind") != "claude":
+                out.append(f"{tag}: `keep_window` is only for a Claude account (not meter account {a}); "
+                           f"repair: ./acct step set {s['name']} keep_window=")
     ms = plan.get("machines", {})
     if not isinstance(ms, dict):
         out.append("`machines` must be an object; repair: ./acct undo")
@@ -1142,6 +1151,8 @@ def rule_of(plan, a, env):
         if kind == "claude":
             line = max(SAFETY_LEAVE_FLOOR_PCT, line)
         out = {"step": s["name"], "line": line, "warn": s.get("warn"), "until": s.get("until"), "reset_day": day}
+        if s.get("keep_window"):
+            out["keep_window"] = s["keep_window"]
         if s.get("schedule") is not None:
             out.update(note=ln["note"], schedule=ln["schedule"])
         return out
@@ -1640,6 +1651,11 @@ def decide(plan, f, polled=True) -> dict:
         return dd
 
     # ---- fresh readings before any act
+    keep_win = rl.get("keep_window") if rl else None
+    em_pct = cfg["emergency_pct"]
+    em_warn = AE.warning_line(em_pct, burn, cfg)
+    holding_window = bool(keep_win and not can and pl is not None and pl <= line and pl > em_pct)
+    near_em = holding_window and pl <= em_warn + fr["near_pct"]
     need, near_old, near_end = [], False, False
     if not lr["ok"] and not blind:
         need.append("%s (live) reads %s" % (live, lr["state"]))
@@ -1647,6 +1663,8 @@ def decide(plan, f, polled=True) -> dict:
         old = cfg["poll_min"] if pl <= warn + 1 else fr["max_age_min"]
         # a_level_near_the_line_is_read_before_it_goes_old: read now what would be old at the next pass (one beat)
         ahead = 0 if pl <= warn + 1 else ACT.PASS_BEAT_S / 60.0
+        if holding_window and pl > em_warn + 1:
+            old, ahead = fr["max_age_min"], ACT.PASS_BEAT_S / 60.0
         if lr["age_min"] is None or lr["age_min"] > old:
             near_old, near_end = pl > warn, pl <= warn
             need.append("%s at %s%% is within %s of its %s%% warning line on a %s-min-old reading" % (
@@ -1717,7 +1735,8 @@ def decide(plan, f, polled=True) -> dict:
     # ---- the live account is finished: which account is next
     if under or until:
         if near_end and not polled:     # the end of an account is read at poll_min: the waits below act on this level
-            return {**base, "do": "poll", "poll": True, "why": "; ".join(need)}
+            return {**base, "do": "poll", "poll": True, "why": "; ".join(need),
+                    **({"keep_window": keep_win, "near_emergency": near_em} if holding_window else {})}
         if under and polled:            # an account confirmed by a fresh reading beats a stop on one that is not
             can = [a for a in can if take(a)[1]] or can
         req_can = can
@@ -1769,6 +1788,12 @@ def decide(plan, f, polled=True) -> dict:
         unread = [a for a in accts if a != live and rules.get(a) and not (rd.get(a) or {}).get("ok")]
         if unread and not polled:
             return {**base, "do": "poll", "poll": True, "why": "read %s before any stop" % ", ".join(unread)}
+        if keep_win and pl is not None and pl > em_pct:
+            return {**base, "do": "soft", "drain": True, "account_end": True, "under": True,
+                    "keep_window": keep_win, "near_emergency": near_em,
+                    "why": "%s at %s%% is at its %s%% line and no account can take over (%s); holding the line for "
+                           "new runs and keeping window %s alive down to %s%% emergency: no new start; live runs "
+                           "save and end" % (live, g(pl), g(line), blockers, keep_win, g(em_pct))}
         return out({"do": "stop", "key": ACT.stop_key(live, f["rows"].get(live) or {}, now),
                     "why": "no account can take over (%s); %s at %s%% is finished%s" % (
                         blockers, live, "?" if pl is None else g(pl), " (blind meter)" if blind else "")})
@@ -2033,6 +2058,10 @@ def notice_refusal(n, now, carried=False):
         return ("the account %s is out (notice since %s): the fleet is stopped and nothing starts until an account "
                 "resets (./acct status shows it)" % (acc, since))
     if n.get("state") == "soft" and n.get("drain") and not (carried and not n.get("account_end")):
+        if n.get("keep_window"):
+            return ("the account %s is holding its line for new runs (keeping window %s alive, notice since %s): "
+                    "live runs save and end and no new run starts (./acct status shows it). Why: %s"
+                    % (acc, n["keep_window"], since, " ".join(str(n.get("why") or "").split())))
         if n.get("switch_pending") is False:        # a level that is not read: no switch is pending
             return ("the level of the account %s is not read (notice since %s): no new run starts until it is read; "
                     "live runs go on. Why: %s" % (acc, since, " ".join(str(n.get("why") or "").split())))
@@ -2507,10 +2536,10 @@ def account_lines(plan, f) -> list:
             continue
         r = rd.get(a) or reading(None, now)
         rl = rule_of(plan, a, env)
-        rule = "no step uses it now" if rl is None else "step %s, line %s%%%s" % (
+        rule = "no step uses it now" if rl is None else "step %s, line %s%%%s%s" % (
             rl["step"], g(rl["line"]), " (reset day)" if rl["reset_day"] else " (line schedule%s)" % (
                 ": COULD NOT LOOK" if str(rl.get("note") or "").startswith("COULD NOT LOOK") else "")
-            if "note" in rl else "")
+            if "note" in rl else "", ", keep window %s" % rl["keep_window"] if rl.get("keep_window") else "")
         reset = "reset unknown" if r["reset"] is None else "resets %s (in %s h)" % (
             pacific(r["reset"]), g((r["reset"] - now) / 3600))
         age = "age unknown" if r["age_min"] is None else "%s min old" % g(r["age_min"])
@@ -2578,12 +2607,20 @@ def end_lines(plan, f, d) -> list:
     nxt = next((a for a in (d.get("to"), (d.get("pending") or {}).get("to"), d.get("next"))
                 if a and (can is None or a in can)), None) or (can[0] if can else None)
     act = "switch" if nxt else "stop"
+    step_obj = next((s for s in plan["steps"] if s["name"] == d.get("step")), None)
+    keep_win = d.get("keep_window") or (step_obj.get("keep_window") if step_obj else None)
     out = ["END OF %s (what the timed pass does by itself)" % live]
     if warn is not None and warn > line:
         out.append("      from %s%% to %s%%: each live run gets one warning (save a note, publish, keep working); new runs "
                    "start, warned" % (g(warn), g(line)))
-    out.append("      at %s%%: no new run starts; each live run is told to save and end; the %s goes when the last one "
-               "ends" % (g(line), act))
+    if keep_win and not nxt:
+        out.append("      at %s%%: no new run starts; each live run is told to save and end; window %s stays alive "
+                   "(no fleet stop)" % (g(line), keep_win))
+        if not AE.has_emergency(line, cfg):
+            out.append("      at %s%%: the emergency brake stops the fleet" % g(cfg["emergency_pct"]))
+    else:
+        out.append("      at %s%%: no new run starts; each live run is told to save and end; the %s goes when the last one "
+                   "ends" % (g(line), act))
     if AE.has_emergency(line, cfg):
         out.append("      at %s%%: each Claude process is paused, the level is read again, then the %s goes with runs "
                    "live" % (g(cfg["emergency_pct"]), act))
@@ -2593,8 +2630,14 @@ def end_lines(plan, f, d) -> list:
     else:
         first = min(((r["reset"], a) for a, r in rd.items() if a != live and a in claude_accounts(plan)
                      and r["reset"] is not None), default=None)
-        out.append("      no account can take over now: the fleet stops at %s%% and starts again at a reset%s" % (
-            g(line), "" if first is None else " (the reset of %s, %s, is the first)" % (first[1], pacific(first[0]))))
+        if keep_win:
+            out.append("      no account can take over now: window %s stays alive under %s%% down to %s%%; the fleet "
+                       "stops at %s%% and starts again at a reset%s" % (
+                           keep_win, g(line), g(cfg["emergency_pct"]), g(cfg["emergency_pct"]),
+                           "" if first is None else " (the reset of %s, %s, is the first)" % (first[1], pacific(first[0]))))
+        else:
+            out.append("      no account can take over now: the fleet stops at %s%% and starts again at a reset%s" % (
+                g(line), "" if first is None else " (the reset of %s, %s, is the first)" % (first[1], pacific(first[0]))))
     for name, m in (plan.get("machines") or {}).items():
         n = read_json(plan_dir() / ("machine.%s.json" % name))
         if isinstance(n, dict) and n.get("account") == live:
@@ -2664,6 +2707,8 @@ def plan_text(plan, f=None) -> str:
             bits.append("ends " + pacific(stamp(s["ends"])) + (" (ENDED)" if stamp(s["ends"]) <= now else ""))
         if s.get("ends_at_reset_of"):
             bits.append("ends at the reset of " + s["ends_at_reset_of"])
+        if s.get("keep_window"):
+            bits.append("keep window " + s["keep_window"])
         out.append("  %d. %-28s %s" % (i, s["name"], "; ".join(bits)))
     for kind in ("holds", "pins", "requests"):
         live = active(plan[kind], now)
@@ -2804,16 +2849,24 @@ def change_of(a, now):
                 put_schedule(p, s, sched)
             else:
                 s.pop("schedule", None)     # a flat number again
+            kw = getattr(a, "keep_window", None)
+            if kw is not None:
+                if kw.strip() == "":
+                    s.pop("keep_window", None)
+                else:
+                    s["keep_window"] = kw.strip()
             return p
-        return fn, "line %s %s" % (a.account, a.percent if sched is None else "--schedule \"%s\"" % sched)
+        kw = getattr(a, "keep_window", None)
+        return fn, "line %s %s%s" % (a.account, a.percent if sched is None else "--schedule \"%s\"" % sched,
+                                     " (keep window %s)" % kw.strip() if kw and kw.strip() else "")
     if c == "step":
         def fn(p):
             if a.act == "add":
                 s = {"name": a.name, "use": a.use, "leave": value(a.leave) if a.leave is not None else None}
-                for k in ("warn", "until", "when", "from_", "ends"):
+                for k in ("warn", "until", "when", "from_", "ends", "keep_window"):
                     v = getattr(a, k)
                     if v is not None:
-                        s[k.rstrip("_")] = float(v) if k == "warn" else v
+                        s[k.rstrip("_")] = float(v) if k == "warn" else (v.strip() if k == "keep_window" else v)
                 lf = life(a, now)
                 if lf.get("ends_at_reset_of") is True:
                     lf["ends_at_reset_of"] = a.use
@@ -2854,6 +2907,8 @@ def change_of(a, now):
                     st = p["steps"][find_step(p, parts[1])]
                     if parts[2] == "schedule" and v != "":
                         put_schedule(p, st, v)
+                    elif parts[2] == "keep_window" and v == "":
+                        st.pop("keep_window", None)
                     else:
                         st[parts[2]] = value(v)
                     continue
@@ -3278,7 +3333,8 @@ WHAT THE TIMED PASS DOES BY ITSELF (each 5 minutes; near a line it reads the lev
 CHANGE (each write prints its undo; --why "..." or --owner-said "..." records the reason; none is demanded)
   ./acct hold --for 2h       stop each automatic act (./acct release ends it; a hold ends by itself)
   ./acct switch A --now      go to account A at the next pass (with no --now: at the first pass with no live run)
-  ./acct line A N --until-reset    another leave line for A until its reset (burn deeper, or leave earlier)
+  ./acct line A N --until-reset [--keep-window WINDOW]   another leave line for A until its reset; --keep-window holds
+                             the line for new runs when no account can take over while keeping WINDOW alive to emergency_pct
   ./acct line A --schedule "Sat 23:59=40 hold; Tue 13:30=0 ramp"   a leave line that changes through A's week:
                              each point is the line up to its moment (hold), or a straight line to it from the point
                              before (ramp); ./acct line A N sets one flat number again
@@ -3356,11 +3412,12 @@ def parser():
     p.add_argument("--schedule", default=None, help='a line schedule: "Sat 23:59=40 hold; Tue 13:30=0 ramp"')
     p.add_argument("--until-reset", nargs="?", const=True, default=None)
     p.add_argument("--when", default=None)
+    p.add_argument("--keep-window", default=None, help="hold the line for new runs and keep this named window alive down to emergency_pct")
     p = sub.add_parser("step", parents=[who])
     p.add_argument("act", choices=("add", "set", "rm", "move"))
     p.add_argument("name")
     p.add_argument("fields", nargs="*")
-    for flag in ("--use", "--leave", "--warn", "--until", "--when", "--ends", "--before", "--after"):
+    for flag in ("--use", "--leave", "--warn", "--until", "--when", "--ends", "--before", "--after", "--keep-window"):
         p.add_argument(flag, default=None)
     p.add_argument("--from", dest="from_", default=None)
     p.add_argument("--for", dest="for_", default=None)

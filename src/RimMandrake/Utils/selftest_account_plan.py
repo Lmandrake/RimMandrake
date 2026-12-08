@@ -413,6 +413,129 @@ def t_the_last_account_waits_at_its_wait_floor():
           d["do"] == "normal" and d.get("warning") and d.get("last_account") and not d.get("drain"), d)
 
 
+def t_a_protected_line_can_keep_a_named_window_alive():
+    """RIMMANDRAKE_HOLD_ACCOUNT_LINE_FOR_NEW_RUNS_KEEP_CONDUCTOR_WINDOW: steven at 18% under a 20% line with no
+    account to take over holds the line for new runs, tells live runs to save and end, makes no fleet-stop call, and
+    does not signal the kept window; at emergency_pct (1%) the brake still acts."""
+    import detached_helper as DH
+    n = "a_protected_line_can_keep_a_named_window_alive"
+    hook = HERE.parent.parent.parent / ".claude" / "hooks" / "switch_checkpoint_signal.py"
+    p = plan(steven={"leave": 20, "when": None, "keep_window": "fable-conductor"})
+    alone18 = {"steven": R(18, 26), "system": R(1, 24), "lukas": R(1, 27)}
+
+    # 1. Pure decision + actuator pass with steven at 18% under 20% line, no account to take over, no detached runs
+    d = AP.decide(p, F("steven", alone18, runs=[]))
+    check(n + ": decide holds the line as soft drain with keep_window (not stop)",
+          d["do"] == "soft" and d.get("drain") is True and d.get("account_end") is True
+          and d.get("keep_window") == "fable-conductor", d)
+    m = fake("steven", runs=[])
+    try:
+        nums = AP.legacy_view(p, {"now": NOW, "rows": alone18})
+        ACT.check(lambda meter, live, now, _p, state, markers, polled=False, manual=None, live_runs=(), burn=None:
+                  AP.decide(p, AP.frame_for_pass(ACT, meter, live, now, state, markers, manual,
+                                                 None if live_runs is None else list(live_runs), burn, p), polled=polled),
+                  lambda: nums, now=NOW, meter_fn=lambda: alone18, poll_fn=lambda: None,
+                  runs_fn=lambda: list(m.runs), burn_fn=lambda *a: {"rate": 0.05, "stale": False, "age_s": 0},
+                  orders=m, passes=1)
+        nt = m.notice()
+        check(n + ": actuator makes no fleet-stop call when keep_window holds the line",
+              "fleet-stop" not in m.acts() and m.acts() == [], m.acts())
+        check(n + ": notice marks soft drain at account_end with keep_window and switch_pending false",
+              nt.get("state") == "soft" and nt.get("drain") is True and nt.get("account_end") is True
+              and nt.get("keep_window") == "fable-conductor" and nt.get("switch_pending") is False, nt)
+        rc_new, txt_new = AP.new_run_gate(p, F("steven", alone18, runs=[], notice=nt), "steven", carried=False)
+        rc_car, txt_car = AP.new_run_gate(p, F("steven", alone18, runs=[], notice=nt), "steven", carried=True)
+        rc_dir, txt_dir = AP.new_run_gate(p, F("steven", alone18, runs=[], notice=None), "steven", carried=False)
+        check(n + ": new_run_gate says NO for new runs, carried runs, and direct decide",
+              rc_new == AP.NO and rc_car == AP.NO and rc_dir == AP.NO and "fable-conductor" in txt_new,
+              (rc_new, txt_new, rc_car, txt_car, rc_dir, txt_dir))
+        check(n + ": detached_helper.drain_refusal refuses new and carried launches",
+              bool(DH.drain_refusal(NOW, {}, None, path=str(ACT.OUT / "notice.json")))
+              and bool(DH.drain_refusal(NOW, {"continued_from": "rm-x"}, None, path=str(ACT.OUT / "notice.json"))),
+              nt)
+        if hook.exists():
+            sig_dir = TMP / "keep_win_sig"
+            sig_dir.mkdir(exist_ok=True)
+            env_hook = dict(os.environ, RM_SWITCH_PLAN_DIR=str(ACT.OUT), RM_SWITCH_SIGNAL_DIR=str(sig_dir),
+                            CLAUDE_CODE_ENTRYPOINT="cli")
+            env_hook.pop("RM_DETACHED_UNIT", None)
+            hr = subprocess.run([sys.executable, str(hook)], input=json.dumps({"session_id": "fable-conductor-1"}),
+                                capture_output=True, text=True, env=env_hook)
+            check(n + ": the window is not signalled by switch_checkpoint_signal",
+                  hr.returncode == 0 and hr.stdout.strip() == "", (hr.returncode, hr.stdout, hr.stderr))
+    finally:
+        m.close()
+
+    # 2. Control store + CLI round-trip, live runs told to save and end, emergency brake at 1%
+    fresh(BASE, F("steven", alone18))
+    rc_cli, txt_cli = acct("line", "steven", "20", "--until-reset", "--keep-window", "fable-conductor",
+                           "--why", "keep conductor window alive", frame=F("steven", alone18))
+    check(n + ": ./acct line --keep-window persists through control.db",
+          rc_cli == 0 and "fable-conductor" in txt_cli, (rc_cli, txt_cli))
+    if rc_cli == 0:
+        p_disk = on_disk()
+        rc_pl, txt_pl = acct("plan", frame=F("steven", alone18))
+        rc_st, txt_st = acct("status", frame=F("steven", alone18))
+        check(n + ": plan and status show keep window and no fleet stop at the line",
+              rc_pl == 0 and "keep window fable-conductor" in txt_pl
+              and rc_st == 0 and "fable-conductor" in txt_st and "no fleet stop" in txt_st, (txt_pl, txt_st))
+        m = fake("steven", runs=RUN)
+        try:
+            m.go(alone18)
+            check(n + ": live detached runs receive at_easy_spot save order and no fleet-stop runs",
+                  any(o["mode"] == "at_easy_spot" and RUN[0] in o["units"] for o in m.sent)
+                  and "fleet-stop" not in m.acts(), (m.sent, m.acts()))
+            # Even past rescue.drain_h (3 h later, steven at 15%), the kept window is still not fleet-stopped
+            m.t += 3 * 3600
+            m.go({**alone18, "steven": R(15, 23, now=m.t)})
+            check(n + ": past rescue.drain_h at 15% the kept window still gets no fleet-stop",
+                  "fleet-stop" not in m.acts(), m.acts())
+            # passes=5 at 15% does not spin 5x (only 1 pass)
+            ticks = []
+            m.go(lambda: (ticks.append(m.t), {**alone18, "steven": R(15, 23, now=m.t)})[1], passes=5)
+            check(n + ": passes=5 far above emergency_pct does not spin repeats", len(ticks) <= 2, ticks)
+            # At emergency_pct (1%), the brake STILL ACTS (both with live runs and without)
+            alone1 = {"steven": R(1, 20, now=m.t), "system": R(1, 18, now=m.t), "lukas": R(1, 21, now=m.t)}
+            d_em = AP.decide(p_disk, F("steven", alone1, runs=[], now=m.t))
+            check(n + ": at emergency_pct (1%) decide returns stop", d_em["do"] == "stop", d_em)
+            m.runs = []
+            m.calls.write_text("")
+            m.go(alone1)
+            check(n + ": at emergency_pct (1%) the actuator calls fleet-stop",
+                  "fleet-stop" in m.acts() and (ACT.load_state().get("stopped") or {}).get("account") == "steven",
+                  (m.acts(), ACT.load_state()))
+        finally:
+            m.close()
+
+        # Stays green: above the 20% line, new_run_gate allows runs; when system refills, switch goes normally
+        above = {**alone18, "steven": R(25, 26)}
+        rc_ok, txt_ok = AP.new_run_gate(p_disk, F("steven", above, runs=[]), "steven")
+        check(n + ": above the 20% line new_run_gate says OK", rc_ok == AP.OK, (rc_ok, txt_ok))
+        taker = {**alone18, "system": R(80, 110)}
+        d_sw = AP.decide(p_disk, F("steven", taker, runs=[]))
+        check(n + ": when another account can take over, switch goes normally",
+              d_sw["do"] == "switch" and d_sw["to"] == "system" and not d_sw.get("keep_window"), d_sw)
+        # Blind reading (<= blind_pct) at emergency still stops
+        blind_rows = {**alone18, "steven": R(0.8, 26, src="ESTIMATE")}
+        d_bl = AP.decide(p_disk, F("steven", blind_rows, runs=[]))
+        check(n + ": blind reading still triggers stop brake", d_bl["do"] == "stop", d_bl)
+
+        # Clear keep_window with step set and verify without keep_window steven at 18% under 20% stops as before
+        step_name = p_disk["steps"][AP.first_of(p_disk, "steven")]["name"]
+        rc_clr, txt_clr = acct("step", "set", step_name, "keep_window=", frame=F("steven", alone18))
+        p_plain = on_disk()
+        d_plain = AP.decide(p_plain, F("steven", alone18, runs=[]))
+        check(n + ": clearing keep_window restores stop at 18% under 20% line",
+              rc_clr == 0 and d_plain["do"] == "stop", (rc_clr, txt_clr, d_plain))
+
+        # Validation: meter account and empty keep_window are refused
+        rc_bad_m, txt_bad_m = acct("line", "codex", "25", "--keep-window", "fable-conductor", frame=F("steven", alone18))
+        check(n + ": keep_window on a meter account is refused", rc_bad_m == AP.REFUSED, (rc_bad_m, txt_bad_m))
+        p_blank = plan(steven={"leave": 20, "when": None, "keep_window": "   "})
+        check(n + ": blank keep_window is refused by problems", any("keep_window" in x for x in AP.problems(p_blank)),
+              AP.problems(p_blank))
+
+
 def t_a_level_not_confirmed_near_the_line_refuses_starts():
     n = "a_level_not_confirmed_near_the_line_refuses_starts"
     near = {**FAR, "lukas": R(4, 120, age=30.0)}        # warning at 2: within 3 points, on a 30-min-old reading
@@ -2792,6 +2915,7 @@ def main():
               t_a_hand_switch_is_respected, t_the_reason_is_one_checkable_line, t_the_forecast_is_the_pick,
               t_no_marker_decides, t_an_account_left_at_its_line_is_no_target, t_a_refilled_account_is_a_target_at_once,
               t_unknown_never_gives_permission, t_the_last_account_waits_at_its_wait_floor,
+              t_a_protected_line_can_keep_a_named_window_alive,
               t_a_level_not_confirmed_near_the_line_refuses_starts, t_a_level_not_read_is_no_pending_switch,
               t_a_rescue_drain_in_flight_goes_on, t_an_account_end_drain_ends_at_its_bound,
               t_a_stopped_fleet_switches_when_an_account_refills,

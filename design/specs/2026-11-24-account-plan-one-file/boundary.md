@@ -156,6 +156,14 @@ only when another target is healthier) are checked in `src/RimMandrake/Utils/sel
   (Steve's account past its window) is left when its live runs end.
 - **the_last_account_waits_at_its_wait_floor.** With no account that can take over, the live account's line is the
   wait floor, and the decision at that line is the actuator's stop.
+- **a_protected_line_can_keep_a_named_window_alive.** A Claude step with `keep_window` holds its protected line for
+  new runs when no account can take over without fleet-stopping the named window: at or under its line and above
+  `account_end.emergency_pct`, `decide` returns `soft` with `drain`, `account_end`, `under`, and `keep_window`,
+  `new_run_gate` refuses new and carried runs, `account_actuator` writes `notice.json` with `switch_pending` false
+  (so `switch_checkpoint_signal.py` does not signal the window), sends save orders to live detached runs, and makes no
+  `fleet-stop` call. At or under `account_end.emergency_pct` (or a blind reading), `decide` returns `stop` and
+  `account_actuator` calls `fleet-stop`. When another account can take over, the normal switch runs. A meter step or
+  an empty `keep_window` is refused.
 
 ### The plan file and the commands
 

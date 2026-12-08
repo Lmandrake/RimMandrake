@@ -232,6 +232,10 @@ PLANTS = [
     ("a_soft_unread_level_is_polled_at_each_pass", "Utils/account_actuator.py",
      'else min(plan["fresh"]["max_age_min"] * 60, PASS_BEAT_S - REPEAT_S)', 'else plan["fresh"]["max_age_min"] * 60'),
     ("a_soft_unread_level_is_polled_at_each_pass", P, 'it is read; %s" % (live,', 'it is read%.0s" % (live,'),
+    # RIMMANDRAKE_HOLD_ACCOUNT_LINE_FOR_NEW_RUNS_KEEP_CONDUCTOR_WINDOW: hold line for new runs, keep named window alive
+    ("a_protected_line_can_keep_a_named_window_alive", P, '        if keep_win and pl is not None and pl > em_pct:', '        if False:'),
+    ("a_protected_line_can_keep_a_named_window_alive", P, '        if keep_win and pl is not None and pl > em_pct:', '        if keep_win and pl is not None:'),
+    ("a_protected_line_can_keep_a_named_window_alive", "Utils/account_actuator.py", '"switch_pending": state == "soft" and not unread and not keep_win,', '"switch_pending": state == "soft" and not unread,'),
 ]
 
 

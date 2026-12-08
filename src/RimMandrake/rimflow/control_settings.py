@@ -1450,7 +1450,7 @@ DECLARATIONS = registry((
                 ValueType("list", bounds=(1, 100), item=ValueType(
                     "map",
                     keys=("name", "use", "leave", "schedule", "warn", "until", "when", "from", "ends",
-                          "ends_at_reset_of", "why", "by"),
+                          "ends_at_reset_of", "keep_window", "why", "by"),
                     fields=(
                         ("name", ValueType("str", bounds=(1, 128))),
                         ("use", ValueType("str", bounds=(1, 64))),
@@ -1462,6 +1462,7 @@ DECLARATIONS = registry((
                         ("from", ValueType("str", bounds=(1, 64), nullable=True)),
                         ("ends", ValueType("str", bounds=(1, 64), nullable=True)),
                         ("ends_at_reset_of", ValueType("str", bounds=(1, 64), nullable=True)),
+                        ("keep_window", ValueType("str", bounds=(1, 128), nullable=True)),
                         ("why", ValueType("str", bounds=(0, 4000), nullable=True)),
                         ("by", ValueType("str", bounds=(0, 128), nullable=True)),
                     ),
