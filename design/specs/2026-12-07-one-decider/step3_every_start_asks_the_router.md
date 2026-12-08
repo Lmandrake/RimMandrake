@@ -55,14 +55,20 @@ Tests: `src/RimMandrake/rimflow/selftest_step_three.py`, `src/RimMandrake/rimflo
 - **judge_route_is_blind_to_the_maker.** A judge (`judge_beside.py`) or fresh reader (`fresh_reader.py`) asks the
   router with the maker's session id(s) excluded; the router never returns the maker's session and refuses any request
   whose session pin matches a maker session.
+- **fresh_reader_routes_its_prepared_codex_reader.** A fresh read requests Codex and the model of its prepared
+  reader. A Claude-only start pause leaves an available Codex reader open. A closed Codex account, an owner hold or
+  a pipe stop still refuses the read. A route for another provider or model cannot authorize a Codex read.
+  `selftest_step_three.py::t_fresh_reader_routes_its_prepared_codex_reader` calls the acceptance case.
+  The acceptance case checks the paused and open cases,
+  the closed Codex account, and a mismatched route.
 - **stated_model_of_a_hand_launch_is_kept.** A hand launch (`detached_helper.py launch`) that names `--model` (such as
   `--model opus`) keeps that stated model; the router never overrides it to another model or provider, adds the open
   machine and account, and records the start in `route_journal.py`.
 - **pin_is_never_moved.** A start pinned to a game (such as `ArchSmall`), a machine, or a session keeps that exact pin.
-  If the pinned game or machine is busy, held, stopped or closed, the start waits with that reason and is never moved
-  to another game (such as `ArchBig`) or another machine.
-- **mod_run_climb_is_effort_only.** When a check fails on a mod version run, `climb_mod_version_run` raises the effort
-  one step on the same model and run (`effort.effort_next`) and starts no fresh run. Once at top effort, it hands off to
+  If the pinned game or machine is busy, held, stopped or closed, the start waits with that reason.
+  The router never moves the start to another game (such as `ArchBig`) or another machine.
+- **mod_run_climb_is_effort_only.** When a check fails on a mod version run, `climb_mod_version_run` raises effort
+  one step on the same model (`effort.effort_next`). The version run continues; no fresh run starts. Once at top effort, it hands off to
   the Conductor instead of starting a fresh run on another provider or model.
 - **holds_and_stops_bind.** An owner hold (`mod_owner_hold`), a `./pipe` stop (`control.blocked`), a game lock, or an
   account at its leave line blocks the start and returns its exact reason; no route is granted and nothing starts.
@@ -74,7 +80,7 @@ Tests: `src/RimMandrake/rimflow/selftest_step_three.py`, `src/RimMandrake/rimflo
 
 ## Offline simulation: yes
 
-`selftest_step_three.py` and `selftest_accept_step_three.py` run the real code of `work_router.py`,
-`maturation_dispatch.py`, `judge_beside.py`, `fresh_reader.py`, `fast_add.py` and `detached_helper.py` against fake
-clocks, fake snapshots, fake launchers, fake control/hold/game-lock doors and temporary state folders/journals. No live
+`selftest_step_three.py` and `selftest_accept_step_three.py` run the real router and launch code.
+The code under test is `work_router.py`, `maturation_dispatch.py`, `judge_beside.py`, `fresh_reader.py`, `fast_add.py` and `detached_helper.py`.
+The tests use fake clocks, snapshots, launchers, control/hold/game-lock doors and temporary state folders/journals. No live
 ledger, control store, route journal, systemd unit or game is touched.

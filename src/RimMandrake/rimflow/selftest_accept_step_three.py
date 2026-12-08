@@ -238,6 +238,41 @@ def judge_is_never_the_maker():
     assert builder_session in froute.get("excluded_sessions", ())
 
 
+def fresh_reader_routes_its_prepared_codex_reader():
+    """The real router keeps the prepared reader on Codex while every Claude start is paused."""
+    snap = _snapshot(gemini_arch=False, codex_open=True)
+    pause = R.claude_pause_of({"claude_pause": {"on": True, "reason": "Claude starts are stopped"}})
+    for name in (ARCH, STEVE):
+        snap["machines"][name]["claude_pause"] = pause
+    fx = {"router_binds": True, "router_snapshot": snap, "skip_git_makers": True,
+          "holds": lambda mod: None, "stops": lambda req: None}
+    route = FR.route_fresh_read(Path(REPO), "1234567890abcdef", ["src/RimMandrake/rimflow/work_router.py"],
+                                router_fx=fx)
+    assert route["provider"] == "Codex" and route["model"] == FR.beside.READER_MODEL, route
+    # The pause remains effective for a Claude request on those same machines.
+    claude = R.route_start({"item": "PAUSED_CLAUDE", "needs": "offline", "model": "opus", "keep_model": True},
+                           snapshot=snap, binds=True, holds=lambda mod: None, stops=lambda req: None)
+    assert claude["provider"] is None and "Claude start pause" in claude["why"], claude
+    # The fresh read obeys Codex's own account line instead of falling back to another provider.
+    snap["accounts"]["codex"]["left"] = 10.0
+    try:
+        FR.route_fresh_read(Path(REPO), "1234567890abcdef", ["src/RimMandrake/rimflow/work_router.py"], router_fx=fx)
+    except FR.beside.CouldNotLook as exc:
+        assert "Codex" in str(exc) and "Claude start pause" not in str(exc), str(exc)
+    else:
+        raise AssertionError("a closed Codex account admitted a fresh read")
+    # A route that disagrees with the actual reader cannot silently start the Codex implementation.
+    for provider, model in (("Gemini", "gemini-4-neon-high"), ("Codex", "gpt-6.1-sol")):
+        wrong = dict(fx, router_route=lambda req, p=provider, m=model: {"provider": p, "model": m})
+        try:
+            FR.route_fresh_read(Path(REPO), "1234567890abcdef", ["src/RimMandrake/rimflow/work_router.py"],
+                                router_fx=wrong)
+        except FR.beside.CouldNotLook as exc:
+            assert "prepared Codex reader" in str(exc), str(exc)
+        else:
+            raise AssertionError("the prepared Codex reader accepted a mismatched route")
+
+
 def hand_launch_keeps_its_model():
     """A launch with --model opus runs Opus; the router adds machine+account and the journal has its line."""
     snap = _snapshot(gemini_arch=True, codex_open=True, claude_arch=True, arch_account="steven")
@@ -573,6 +608,7 @@ def main():
         an_unread_gate_says_could_not_look,
         one_version_one_route,
         judge_is_never_the_maker,
+        fresh_reader_routes_its_prepared_codex_reader,
         hand_launch_keeps_its_model,
         pinned_game_is_kept,
         held_mod_starts_nothing,

@@ -373,6 +373,9 @@ def route_fresh_read(root, sha, paths, *, hand=None, maker_sessions=None, router
     req = {
         "item": ticket_id(sha),
         "kind": "fresh_reader",
+        "provider_order": "codex",
+        "model": beside.READER_MODEL,
+        "keep_model": True,
         "blind_judge": True,
         "fresh_reader": True,
         "read_only": True,
@@ -394,6 +397,9 @@ def route_fresh_read(root, sha, paths, *, hand=None, maker_sessions=None, router
         raise beside.CouldNotLook(str(reason or "no open route for fresh reader"))
     if route.get("session") and route["session"] in makers:
         raise beside.CouldNotLook("blind boundary: router returned maker session %s for fresh reader" % route["session"])
+    if str(route.get("provider")).lower() != "codex" or route.get("model") != beside.READER_MODEL:
+        raise beside.CouldNotLook("the prepared Codex reader requires Codex %s; router returned %s %s" % (
+            beside.READER_MODEL, route.get("provider"), route.get("model")))
     route.setdefault("excluded_sessions", list(makers))
     route["blind"] = True
     return route

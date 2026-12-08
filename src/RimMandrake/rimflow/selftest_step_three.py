@@ -404,6 +404,12 @@ def t_holds_and_stops_bind():
     assert r_green["provider"] is not None, r_green
 
 
+def t_fresh_reader_routes_its_prepared_codex_reader():
+    # The acceptance case drives the real router and fresh-reader entry point with paused Claude hosts.
+    from selftest_accept_step_three import fresh_reader_routes_its_prepared_codex_reader
+    fresh_reader_routes_its_prepared_codex_reader()
+
+
 def main():
     tests = [
         t_mod_version_run_asks_the_router_once,
@@ -413,6 +419,7 @@ def main():
         t_pin_is_never_moved,
         t_mod_run_climb_is_effort_only,
         t_holds_and_stops_bind,
+        t_fresh_reader_routes_its_prepared_codex_reader,
     ]
     failed = 0
     for fn in tests:
