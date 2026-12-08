@@ -5163,3 +5163,10 @@ Outcome: CLEAN
 - result: HANDED BACK
 - why: asks for the account plan
 - machine: MT-515497
+
+## SCAN_UNREAD_PIPELINE selftest_handoff_record_settled and judge_calibration rows (4 files)   Tue Dec  8 06:05:39 PST 2026
+- files: src/RimMandrake/rimflow/selftest_handoff_record_settled.py, infrastructure/state/judge_calibration/art.json, infrastructure/state/judge_calibration/blind_round.json, infrastructure/state/judge_calibration/code_fix.json
+- result: CLEAN
+- what: Read all four files whole against their pages and tests. `selftest_handoff_record_settled.py` passed 4 of 4 tests with temp-dir isolation. `refusal_contract.py calibrate --no-run` read `art`, `blind_round`, and `code_fix` as `CALIBRATED` with matching brief hashes (2 of 2 planted cases each). Marked all four clean at `00b4a4295fc`. `gemini_scan_census.py` reads `RESULT: 0 left of 2328 matched`.
+- landed: main (4 clean records and this log entry)
+- machine: nothing
