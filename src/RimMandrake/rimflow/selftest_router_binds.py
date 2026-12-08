@@ -136,6 +136,7 @@ def t_a_ticket_the_plan_gives_to_gemini_starts_by_the_whole_job_send_and_no_clau
     assert _decision(rd, "A")[0] == "would_launch", rd["items"]["A"]      # today's rule: a Claude run
     t = _Tick(plan=plan)
     rd = _tick(items, t)
+    assert t.plan_reads == 1, t.plan_reads
     d, why = _decision(rd, "A")
     assert d == "would_route" and "Gemini" in why and "Sonnet-class" in why, (d, why)
     t = _Tick(plan=plan)
@@ -220,6 +221,7 @@ def t_a_ticket_the_plan_has_not_seen_waits_for_the_next_plan():
     items = {"A": _item(effect="path-has:design/x.md::y"), "B": _item(effect="path-has:design/y.md::z")}
     t = _Tick(plan={"rows": [_row("A", "Claude", "the host has a free Claude slot and its live plan account has room")]})
     rd = _tick(items, t, apply=True)
+    assert t.plan_reads == 1, t.plan_reads
     d, why = _decision(rd, "B")
     assert d == "router_waits" and "no row" in why, (d, why)
     assert t.claude == ["A"], t.claude
