@@ -1315,17 +1315,20 @@ def settle_routed(cst, iid, result, end, now, files=None, check_reader=None):
 
 # ---- the climb of a stuck job (design/specs/2026-12-07-one-decider/climb_boundary.md) -----------------------------------
 
-def climb_on(fx=None):
-    """-> True when the climb's switch is on: the `climb` key of list_dispatch.json's codex_lane block (absent: on). A cfg
-    that cannot be read is off (the job keeps its end)."""
+def climb_reading(fx=None):
+    """-> a probe_result Answer: value(True | False) for the climb's switch (the `climb` key of list_dispatch.json's
+    codex_lane block; absent: on), or could_not_look(cause) when the cfg cannot be read (the job then keeps its end, with
+    the cause on its record)."""
+    import probe_result as PR
+
     fx = fx or {}
     try:
         if "enabled" in fx:
-            return bool(fx["enabled"]())
+            return PR.value(bool(fx["enabled"]()))
         import list_dispatch as LD
-        return lane_cfg(LD.load_cfg()).get("climb", True) is not False
-    except Exception:  # noqa: BLE001
-        return False
+        return PR.value(lane_cfg(LD.load_cfg()).get("climb", True) is not False)
+    except Exception as exc:  # noqa: BLE001
+        return PR.could_not_look("the climb switch %s could not be read (%s: %s)" % (CLIMB, type(exc).__name__, _one(exc, 200)))
 
 
 def climb_order(iid, frm, to, why):
@@ -1347,8 +1350,9 @@ def climb_routed(cst, iid, ended, now, fx=None):
     import left_open_continue as LOC
 
     fx = fx or {}
-    if not climb_on(fx):
-        return {"act": "none", "why": "the climb switch %s is off" % CLIMB}
+    on = climb_reading(fx)
+    if on.kind != "value" or not on.value:
+        return {"act": "none", "why": "the climb switch %s is off" % CLIMB if on.kind == "value" else on.cause}
     rec = cst["items"][iid]
     request = rec.get("request") or {}
     run = {"unit": rec.get("unit"), "item": iid, "provider": request.get("provider") or "codex",

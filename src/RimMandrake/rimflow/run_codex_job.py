@@ -66,7 +66,9 @@ def run(job, *, canary=None):
             for name in ("model", "effort"):    # a climb's step names them (whole_jobs.run writes the files)
                 if os.path.exists(os.path.join(job, name + ".txt")):
                     with open(os.path.join(job, name + ".txt"), encoding="utf-8") as f:
-                        named[name] = f.read().strip() or None
+                        text = f.read().strip()
+                    if text:
+                        named[name] = text
             r = CL.run_codex(clone, prompt, os.path.join(job, "result.json"), os.path.join(job, "events.jsonl"),
                              os.path.join(job, "spend.json"), sandbox=sb, timeout=WHOLE_JOB_HANG_S, **named)
             result = {"run": repr(r), "ok": not r.get("is_error")}

@@ -6,7 +6,7 @@ this folder. The user's decision of 2026-12-07: "escalation as one consequence o
 Code: `src/RimMandrake/rimflow/effort.py` (the route table: providers, models, rungs, efforts); `left_open_continue.py`
 (`ladder_step`, `end_evidence`, `end_facts`, `end_signature`, `climb_for_end`, `provider_usable`, `climb_conductor`);
 `whole_jobs.py` (`record_end` and `end_facts_of`: the writer of a Codex or Gemini run's end states the facts);
-`codex_lane.py` (`settle_and_climb`, `end_check`, `climb_routed`, `climb_on`); `run_codex_job.py` and
+`codex_lane.py` (`settle_and_climb`, `end_check`, `climb_routed`, `climb_reading`); `run_codex_job.py` and
 `whole_jobs.run` (a step's model and effort reach the Codex run). Tests: `selftest_climb_for_stuck_runs.py`, each promise
 below under the test of its own name (`t_` and underscores). The Claude ladder of `design/specs/2026-11-25-effort-ladder/
 boundary.md` stays as it was, and its tests stay green.
@@ -69,8 +69,9 @@ boundary.md` stays as it was, and its tests stay green.
 - **the-lane-climbs-nothing-for-a-non-signature-or-a-switch-that-is-off.** A killed run, a check that holds and a switch
   that is off leave the job as it ended. A climb that cannot be done (the provider order is refused) leaves the job
   waiting with its reason on its record (`climb_waits`) and writes one line to the Conductor.
-- **the-climb-switch-ships-on-and-turns-off.** `list_dispatch.json` ships `codex_lane.climb: true`. `"climb": false`
-  turns the climb off; a cfg that cannot be read reads off.
+- **the-climb-switch-turns-off-and-an-unreadable-one-is-not-on.** `"climb": false` in the codex_lane block of
+  `list_dispatch.json` turns the climb off; a cfg that cannot be read reads could-not-look, and the job keeps its end with
+  the cause on its record. (The file ships `"climb": true`; no test reads that live setting file.)
 - **the-present-claude-ladder-is-unchanged.** `ladder_step(rec, why)` with no job list gives the Claude steps of the effort
   ladder page as before (Sonnet to xhigh, Opus, Fable 5.2, the Conductor), and still does not climb a model of no tier or
   a blind role.

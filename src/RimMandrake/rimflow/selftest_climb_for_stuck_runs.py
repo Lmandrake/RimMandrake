@@ -287,15 +287,21 @@ def t_the_lane_climbs_nothing_for_a_non_signature_or_a_switch_that_is_off():
           and len(calls["conductor"]) == 1, (cst, calls))
 
 
-def t_the_climb_switch_ships_on_and_turns_off():
+def t_the_climb_switch_turns_off_and_an_unreadable_one_is_not_on():
     import codex_lane as CL
-    cfg = json.load(open(os.path.join(HERE, "list_dispatch.json"), encoding="utf-8"))
-    check("list_dispatch.json ships the climb on", (cfg.get("codex_lane") or {}).get("climb") is True, cfg.get("codex_lane"))
-    check("the switch reads off when it says off", CL.climb_on({"enabled": lambda: False}) is False
-          and CL.climb_on({"enabled": lambda: True}) is True)
+    on, off = CL.climb_reading({"enabled": lambda: True}), CL.climb_reading({"enabled": lambda: False})
+    check("the switch reads off when it says off", (on.kind, on.value, off.kind, off.value) == ("value", True, "value", False))
+
     def broken():
         raise OSError("no cfg")
-    check("a switch that cannot be read is off", CL.climb_on({"enabled": broken}) is False)
+    bad = CL.climb_reading({"enabled": broken})
+    check("a switch that cannot be read is could-not-look with its cause, never on", bad.kind == "could_not_look"
+          and "climb" in bad.cause, bad.kind)
+    cst = {"items": {ITEM: lane_rec("codex", "gpt-6.1-sol", "high")}}
+    fx, calls = fakes(enabled=broken)
+    row = CL.climb_routed(cst, ITEM, {"outcome": "done", "handoff": end("codex", check="fails")}, 1.0, fx)
+    check("with the switch unreadable the job keeps its end and the reason says why", cst["items"][ITEM]["state"] == "whole_returned"
+          and row.get("act") == "none" and "could not be read" in row.get("why", ""), row)
 
 
 def t_the_present_claude_ladder_is_unchanged():
@@ -319,7 +325,7 @@ def main():
               t_the_writer_states_each_fact_the_climb_reads,
               t_the_lane_requeues_the_job_on_the_next_route_and_keeps_the_list,
               t_the_lane_climbs_nothing_for_a_non_signature_or_a_switch_that_is_off,
-              t_the_climb_switch_ships_on_and_turns_off, t_the_present_claude_ladder_is_unchanged):
+              t_the_climb_switch_turns_off_and_an_unreadable_one_is_not_on, t_the_present_claude_ladder_is_unchanged):
         try:
             t()
         except Exception as e:  # noqa: BLE001  a test that crashes is red, by name
