@@ -99,6 +99,13 @@ A check holds a place inside a budget by its record: real catches per second of 
   is reopened first, `rimflow live --result broken`, because a note on a done item reaches no worker), and offers the
   revert: the commits of the range that touch the check or its inputs, as one `git revert --no-edit <sha>...` line in
   the alarm, the ticket and the reading. The tip check never reverts by itself.
+- **tip_check_red_on_main_files_its_fix_ticket.** A check red on the tip, red again alone, and already red on main (the
+  tip check's own `reds_on_main`, the door read refresh's reds, or the first pass with no pointer) holds no pointer and
+  raises no alarm, but the tip check still files or notes its one fix ticket (`ticket()`, the same ticket as a new
+  red), once, with the check's failing lines, and keeps the check in the state's `alarmed` list so that it runs on
+  every pass until it reads green and the clear reading is written. Cause: `selftest_start_check.py` was red on main
+  from 2026-12-08 03:37Z, known red, and no ticket existed for it (the ledger held none named
+  `RIMMANDRAKE_FIX_TIP_CHECK_RED_2D9055ED`).
 - **tip_check_clears_its_alarm_on_green.** When a check whose fix ticket the tip check filed reads green on a later
   tip, the tip check writes the clear reading on that ticket once. Such a check runs on every pass until it reads green,
   whether or not the range touches it. The clear reading is a RUNNER note that starts `ops_watch: cleared at`

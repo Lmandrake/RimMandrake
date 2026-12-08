@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# selftest-tier: offline
+# selftest-tier: default
 """The automated smelter draws its approved cold pictures, in all four grades and facings, and the art ledger keeps them.
 
     python3 src/RimMandrake/WreckedMachines/selftest_wm_smelter_cold_art.py

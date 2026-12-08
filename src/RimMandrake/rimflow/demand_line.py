@@ -38,13 +38,17 @@ DEMAND_FILE = "demand_line.json"
 
 # Limits (each documented with danger and evidence in demand_line_boundary.md §LIMITS):
 # 45 min matches account_usage.STALE_AFTER (three missed 15-minute polls).
+# budget: danger=stale Claude readings go unnoticed until an account nears its line; ends no work: a stale reading only triggers a refresh
 CLAUDE_METER_STALE_MIN = 45.0
 # 120 min for meter accounts (codex, agy): catches 3-hour probe-empty blindness while
 # avoiding unnecessary codex_probe calls during normal 20-minute idle stretches.
+# budget: danger=probe-empty blindness on a codex or agy meter (2026-12-01, 7.5 hours unprobed); ends no work: a stale reading only triggers a refresh
 METER_STALE_MIN = 120.0
 # 1 hour between refresh attempts on the same account (matches codex_lane.PROBE_SPACING_S).
+# budget: danger=a broken meter probe that cures nothing fires on every 5-minute account-plan pass; ends no work: it only spaces refresh attempts
 REFRESH_SPACING_S = 3600
 # 20 min freshness window for demand_line.json display (matches account_plan.NOTICE_FRESH_S).
+# budget: danger=an old demand_line.json read as current; ends no work: an old file is printed with its age and flagged stale
 DEMAND_FRESH_S = 20 * 60
 
 

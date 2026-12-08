@@ -442,10 +442,13 @@ def land(clone, text, msg):
     return git(clone, "rev-parse", "HEAD")
 
 
-def run_tip(clone, alarms, **kwargs):
+def run_tip(clone, alarms, tickets=None, refresh=None, **kwargs):
+    """tickets: a list that takes (test, text) for each fix ticket the tip check files for a red already red on main."""
+    tickets = [] if tickets is None else tickets
     with mock.patch.object(P, "full_head_tree", side_effect=lambda top, rev, **k: _checkout(top, rev)), \
-            mock.patch.object(P, "RM_ROOT", ROOT), mock.patch.object(P, "refresh_reds", return_value={}):
-        reading, out = quiet(TC.check, clone, root=ROOT, alarm_fn=lambda top, t, why, rev: alarms.append((t, why, rev)), **kwargs)
+            mock.patch.object(P, "RM_ROOT", ROOT), mock.patch.object(P, "refresh_reds", return_value=refresh or {}):
+        reading, out = quiet(TC.check, clone, root=ROOT, alarm_fn=lambda top, t, why, rev: alarms.append((t, why, rev)),
+                             ticket_fn=lambda top, t, text, say=print: tickets.append((t, text)) or True, **kwargs)
     return reading, out
 
 
@@ -467,6 +470,40 @@ def t_tip_check_starts_the_pointer():
     reading, out = run_tip(clone, alarms)
     ok(VP.sha(ROOT) == tip, "the first pass sets the pointer to its tip: %s %s" % (VP.sha(ROOT), out[-400:]))
     ok("check_a.py" in TB.tip_reds(ROOT) and not alarms, "a red of the first pass is red on main, no alarm")
+
+
+def t_tip_check_red_on_main_files_its_fix_ticket():
+    """A red already red on main holds no pointer and raises no alarm, but it files the one fix ticket, once, with the
+    failing output (selftest_start_check was red on main from 2026-12-08 03:37Z and nobody saw it)."""
+    fresh_root()
+    origin, clone = tip_fixture()
+    first = git(clone, "rev-parse", "HEAD")
+    VP.write(first, ROOT)
+    land(clone, "bad", "a change that breaks the check; the door refresh already read the red")
+    alarms, tickets = [], []
+    reading, out = run_tip(clone, alarms, tickets, refresh={"check_a.py": "red"})
+    ok(reading["red_on_main"] == ["check_a.py"] and not alarms, "a known red raises no alarm: %s %s" % (alarms, out[-300:]))
+    ok([t for t, _ in tickets] == ["check_a.py"], "a known red files its fix ticket: %s" % tickets)
+    ok(tickets and "FAIL" in tickets[0][1], "the ticket carries the failing output: %s" % tickets)
+    ok(json.load(open(os.path.join(ROOT, "tip-check", "state.json")))["alarmed"].get("check_a.py") == TC.fix_item("check_a.py"),
+       "the ticket is kept in the state, so the check runs every pass until green")
+    run_tip(clone, alarms, tickets, refresh={"check_a.py": "red"})
+    ok(len(tickets) == 1, "the same red files no second ticket: %s" % tickets)
+    # a red of the first pass (no pointer yet) is red on main and files its ticket too
+    fresh_root()
+    origin, clone = tip_fixture()
+    land(clone, "bad", "a standing red before the pointer")
+    tickets = []
+    run_tip(clone, [], tickets)
+    ok([t for t, _ in tickets] == ["check_a.py"], "a red of the first pass files its fix ticket: %s" % tickets)
+    # STAYS GREEN: a green check files no ticket
+    fresh_root()
+    origin, clone = tip_fixture()
+    VP.write(git(clone, "rev-parse", "HEAD"), ROOT)
+    land(clone, "good again", "a green change")
+    tickets = []
+    run_tip(clone, [], tickets)
+    ok(not tickets, "a green check files no ticket: %s" % tickets)
 
 
 def t_tip_check_moves_the_pointer_on_green():
@@ -1500,7 +1537,7 @@ def main():
              t_verifiers_do_not_overlap_on_shared_lock, t_verifier_caps_its_worker_pool,
              t_tip_check_carries_green_checks_while_red_holds_pointer,
              t_tip_check_accepts_green_solo_rerun,
-             t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone, t_tip_check_starts_the_pointer, t_runner_clone_runs_verified_code, t_runner_clone_leaves_mod_code_at_head, t_runner_clone_parks_a_hand_path, t_runner_publish_keeps_verified_code,
+             t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone, t_tip_check_starts_the_pointer, t_tip_check_red_on_main_files_its_fix_ticket, t_runner_clone_runs_verified_code, t_runner_clone_leaves_mod_code_at_head, t_runner_clone_parks_a_hand_path, t_runner_publish_keeps_verified_code,
              t_runner_clone_holds_rules_with_their_code, t_runner_sync_is_one_command,
              t_runner_sync_refusal_records_not_ok,
              t_a_runner_read_never_sees_head_bytes_during_sync,

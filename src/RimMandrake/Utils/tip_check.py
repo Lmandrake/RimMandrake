@@ -77,18 +77,15 @@ def revert_offer(tree, base, tip, row, changed):
     return "git revert --no-edit " + " ".join(s[:12] for s in shas), touched or ["(the whole range)"]
 
 
-def alarm(top, test, why, revert, say=print):
-    """incident.signal tip:red:<test>, then the one fix ticket (spawn, or a note on it when it exists). -> why the
-    alarm could not be recorded, or None."""
+def ticket(top, test, text, say=print):
+    """The one fix ticket of a red check, a fixed name per check: spawn it, or note the red on it when it exists
+    (a closed one is reopened first). The alarm of a NEW red calls it, and so does a red already red on main
+    (tip_check_red_on_main_files_its_fix_ticket), so that no window has to notice a red for its repair to start.
+    -> True when the ticket was filed or noted, False when it was not (a selftest, not the door's clone, or a filing
+    error: the next run files it again)."""
     if os.environ.get("RM_UNDER_SELFTEST") or not P.holds_the_door(top) or P.kept_root(top) is None:
-        return None
+        return False
     sys.path.insert(0, os.path.join(HERE, "..", "rimflow"))
-    import incident
-    text = "%s; offered revert: %s" % (why, revert or "none found (no commit of the range touches the check)")
-    try:
-        incident.signal({"incident": {"enabled": True}}, "tip:red:" + test, text, time.time())
-    except (OSError, RuntimeError, ValueError) as e:
-        return "could not record the tip check incident for %s: %s" % (test, e)
     item = fix_item(test)
     cli = os.path.join(top, "src", "RimMandrake", "rimflow", "cli.py")
     env = dict(os.environ, RIMFLOW_SEAT="RUNNER", RM_FILING_PROGRAM="tip_check")
@@ -102,7 +99,24 @@ def alarm(top, test, why, revert, say=print):
             parent = json.load(fh)["alarm"]["parent"]
         file_fix(run_cli, item, test, text, parent, say=say)
     except (OSError, subprocess.SubprocessError, ValueError, KeyError) as e:
-        say("tip_check: the ticket %s could not be filed: %s (the incident is recorded)" % (item, e))
+        say("tip_check: the ticket %s could not be filed: %s" % (item, e))
+        return False
+    return True
+
+
+def alarm(top, test, why, revert, say=print):
+    """incident.signal tip:red:<test>, then the one fix ticket (spawn, or a note on it when it exists). -> why the
+    alarm could not be recorded, or None."""
+    if os.environ.get("RM_UNDER_SELFTEST") or not P.holds_the_door(top) or P.kept_root(top) is None:
+        return None
+    sys.path.insert(0, os.path.join(HERE, "..", "rimflow"))
+    import incident
+    text = "%s; offered revert: %s" % (why, revert or "none found (no commit of the range touches the check)")
+    try:
+        incident.signal({"incident": {"enabled": True}}, "tip:red:" + test, text, time.time())
+    except (OSError, RuntimeError, ValueError) as e:
+        return "could not record the tip check incident for %s: %s" % (test, e)
+    ticket(top, test, text, say=say)
     return None
 
 
@@ -125,7 +139,8 @@ def file_fix(cli, item, test, text, parent, state=item_state, say=print):
                   "--publish")
     if rc and ("already" in out or "exists" in out):
         if state(item) in REOPEN_STATES:
-            rc, out = cli("live", item, "--result", "broken", "--detail", ("red again on the tip check: " + text)[:300])
+            rc, out = cli("live", item, "--result", "broken",
+                          "--detail", ("red again on the tip check: " + text)[:300])    # cut-ok: a detail line
             say("tip_check: reopened %s: %s" % (item, (out.strip().splitlines() or ["(no output)"])[-1]))
         note = "red again on the tip check: " + text[:1500]     # cut-ok: the alarm's reason line
         rc, out = cli("note", item, "--text", note, "--publish")
@@ -183,12 +198,13 @@ def _append_record(root, line):
         print("WARNING: the tip check record was not written (%s)" % e)
 
 
-def check(top, *, root=None, fetch=True, budget_s=None, say=print, alarm_fn=None):
+def check(top, *, root=None, fetch=True, budget_s=None, say=print, alarm_fn=None, ticket_fn=None):
     """One run. -> the reading (also written to reading.json)."""
     root = root or P.RM_ROOT
     state_dir = os.path.join(root, STATE_REL)
     os.makedirs(state_dir, exist_ok=True)
     alarm_fn = alarm_fn or alarm
+    ticket_fn = ticket_fn or ticket
     budget_s = TB.TIP_BUDGET_S if budget_s is None else budget_s
     t0 = time.monotonic()
     reading = {"at": _now(), "tip": None, "pointer": VP.sha(root), "newest": None, "selected": 0, "ran": [],
@@ -218,7 +234,7 @@ def check(top, *, root=None, fetch=True, budget_s=None, say=print, alarm_fn=None
         deadline = time.monotonic() + budget_s     # the budget is the run's own: the wait for the lock is not in it
         state_path = os.path.join(state_dir, "state.json")
         state, _why = DRR._read_json(state_path)
-        _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn)
+        _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn, ticket_fn)
         DRR._write_json(state_path, state)
         reading["seconds"] = round(time.monotonic() - t0, 1)
         DRR._write_json(os.path.join(state_dir, "reading.json"), reading)
@@ -236,7 +252,8 @@ def check(top, *, root=None, fetch=True, budget_s=None, say=print, alarm_fn=None
         os.close(lock)
 
 
-def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn):
+def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn, ticket_fn=None):
+    ticket_fn = ticket_fn or ticket
     if fetch:
         r = DRR._fetch(top)
         if r.returncode:
@@ -397,6 +414,13 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn)
             if t in known or not pointer:
                 on_main[t] = out
                 reading["red_on_main"].append(t)
+                if t not in state.setdefault("alarmed", {}):
+                    # tip_check_red_on_main_files_its_fix_ticket: a red already red on main holds no pointer and offers
+                    # no revert, but its repair still starts here (selftest_start_check sat red on main from 2026-12-08
+                    # 03:37Z with no ticket: nobody noticed). The ticket stays until the check reads green (the clear).
+                    if ticket_fn(top, t, "red on the tip check at origin/main %s, already red on main: %s"
+                                 % (tip[:12], " | ".join(P.red_reading(out) or ["no FAIL line"])), say=say):
+                        state["alarmed"][t] = fix_item(t)
                 continue
             new.append(t)
             state.setdefault("new_reds", {})[t] = out

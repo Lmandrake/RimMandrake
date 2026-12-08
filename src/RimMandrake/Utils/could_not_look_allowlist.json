@@ -399,7 +399,16 @@
   "src/RimMandrake/Utils/waitalive.py::is_windows::except-returns-empty": 1,
   "src/RimMandrake/Utils/waitalive.py::dir_sig::except-returns-empty": 1,
   "src/RimMandrake/Utils/waitalive.py::git_dir_of::except-returns-empty": 1,
-  "src/RimMandrake/Utils/waitalive.py::scene_sig::except-returns-empty": 1
+  "src/RimMandrake/Utils/waitalive.py::scene_sig::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/handoff_record.py::_writer_tags::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/handoff_record.py::normalise::or-empty": 2,
+  "src/RimMandrake/rimflow/handoff_record.py::parse_iso::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/idle_assets_check.py::_epoch::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/idle_assets_check.py::load_state::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/incident.py::parse_read_act::or-empty": 1,
+  "src/RimMandrake/rimflow/judge_certificate.py::_only_split::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/maturation.py::game_build.read::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/report_cards.py::tick_waits_on_check._check::except-returns-empty": 2
  },
  "reasons": {
   "src/RimMandrake/rimflow/gemini_worker.py::_module_rel_path::except-returns-empty": [
@@ -420,40 +429,109 @@
   "src/RimMandrake/rimflow/detached_helper.py::_kept_clone_record::except-returns-empty": [
    "NOT A COLLAPSE: the record is a shadow beside a run-end line that is always written (_shadow_run_end_line: \"no record: the line is always written\"); a read error of the hand-off records leaves the shadow out and the line stands as it was. Nothing is ended or judged by the answer."
   ],
-  "src/RimMandrake/Utils/small_list.py::mod_needs.read::except-returns-empty": ["NOT A COLLAPSE: only FileNotFoundError is caught, and None is the absent answer that mod_built.code_homes asks of its reader: no design/concepts/<Mod>/code_home.json is the ordinary case and selects the one folder src/<tier>/<Mod>. Every other read error raises CouldNotLook, and a mod with no folder at all raises CouldNotLook in mod_needs."],
-  "src/RimMandrake/rimflow/quiet_restart_replay.py::_his::except-returns-empty": ["NOT A COLLAPSE: records() passes only lines that parsed, so a line that does not parse never reaches _his; False there would read a broken line as not his message, which is the only safe reading (design/specs/2026-12-05-conductor-finish/boundary_quiet_replay.md)."],
-  "src/RimMandrake/rimflow/quiet_restart_replay.py::_helpers::except-returns-empty": ["NOT A COLLAPSE: None is the UNMEASURED answer for helpers, and decide() reads it so: no backstop restart while the helpers cannot be read (seat_restart._one, `hs is None`). The replay then shows no fire, never a false one (design/specs/2026-12-05-conductor-finish/boundary_quiet_replay.md)."],
-  "src/RimMandrake/rimflow/conductor_record.py::_iso_t::except-returns-empty": ["NOT A COLLAPSE: None is the could-not-read answer of _iso_t; ledger_decisions then shows no record for that event and guesses no time (design/specs/2026-12-04-conductor-review/boundary_wake_screen.md ledger-decisions-are-records). rimflow writes every ts as ISO, so only a hand edit reaches it."],
-  ".claude/hooks/first_line_before_tools.py::main::except-returns-empty": ["NOT A COLLAPSE: exit 0 is the hook's no-hold answer: input that is not JSON, or an error that stderr names, lets the tool call through (design/specs/2026-12-05-conductor-finish/boundary_first_line.md could-not-look-passes); it is never read as 'he was answered'."],
-  ".claude/hooks/first_line_before_tools.py::verdict::except-returns-empty": ["NOT A COLLAPSE: None is the hook's no-hold answer; a transcript that cannot be read lets the tool call through by promise (design/specs/2026-12-05-conductor-finish/boundary_first_line.md could-not-look-passes). The hook asks for a line of text and guards no harm a refusal loop would be worth."],
-  ".claude/hooks/block_card_when_he_is_away.py::main::except-returns-empty": ["NOT A COLLAPSE: main returns exit 0 when the hook input is not JSON, so the card passes; exit 0 is the hook's no-verdict answer, never a reading of his presence (design/specs/2026-12-05-conductor-finish/boundary_card_away.md other-tools-and-bad-input-pass). A transcript that cannot be read is not here: it holds the card back with COULD NOT LOOK."],
-  "src/RimMandrake/Utils/waitalive.py::take_env::except-returns-empty": ["NOT A COLLAPSE: take_env hands the caller's game take to a job; {} means no take is handed on, never 'no game held'. No caller reads {} as a reading of the lock: the job runs as it did before the take existed, and a job that needs the game is then refused by game_lock with its own named cause (design/specs/2026-11-23-long-waits/boundary.md a-job-drives-under-the-callers-take)."],
-  "src/RimMandrake/rimflow/early_look.py::_instant::except-returns-empty": ["NOT A COLLAPSE: None is the could-not-look answer of _instant, and each caller reads it so: open_faults keeps a fault whose time or the resolve's time cannot be read OPEN (could not look is never closed), and page_lines prints its age UNMEASURED (design/specs/2026-11-30-early-look/boundary.md each-open-fault-shows-its-hours). Only a hand edit of early_look.json reaches it: early_look.py writes every time with _now()."],
-  "src/RimMandrake/rimflow/list_effect.py::live_runs_on::except-returns-empty": ["NOT A COLLAPSE: only FileNotFoundError is caught: no lane status file means the Codex lane has sent nothing. An empty or invalid state raises, and the tick reads that as blind and sends no close."],
-  "src/RimMandrake/rimflow/run_end_class.py::note_end::except-returns-empty": ["NOT A COLLAPSE: note_end is a writer, not a reader. None means the row was not written; no caller reads None as a class or a count, and the end goes on unchanged (design/specs/2026-12-04-run-end-class/boundary.md classing-changes-no-delivery). The one reader of the file, report, says UNMEASURED when the file is absent."],
-  "src/RimMandrake/Utils/publish.py::door_bypass::except-returns-empty": ["NOT A COLLAPSE: an unreadable file reports its path and error. The caller runs checks in the absence of a verified bypass reason."],
-  "src/RimMandrake/Utils/run_selftests.py::_cov_clone::except-returns-empty": ["NOT A COLLAPSE: the test still runs. Without the optional source trace it can only cover itself for closure."],
-  "src/RimMandrake/Utils/run_selftests.py::_is_file::except-returns-empty": ["NOT A COLLAPSE: ENAMETOOLONG confirms that this comma list cannot name one file. The exception branch refuses other stat errors."],
-  "src/RimMandrake/Utils/run_selftests.py::_known_start::except-returns-empty": ["NOT A COLLAPSE: a ledger setup failure is reported and known-result reuse is turned off."],
-  "src/RimMandrake/Utils/run_selftests.py::_kv::except-returns-empty": ["NOT A COLLAPSE: an absent inactive_file count gives no reclaim credit. An absent oom_kill count is unknown and cannot support a contained PASS."],
-  "src/RimMandrake/Utils/run_selftests.py::_read_int::except-returns-empty": ["NOT A COLLAPSE: None is an unknown counter. Callers refuse an unknown cap, decline parallel admission on unknown slice use, reserve a running worker's estimate on unknown usage, or report null telemetry."],
-  "src/RimMandrake/Utils/run_selftests.py::_rel::except-returns-empty": ["NOT A COLLAPSE: a path outside the root has no relative key. This is a lexical path operation."],
-  "src/RimMandrake/Utils/run_selftests.py::_signal_code::except-returns-empty": ["NOT A COLLAPSE: ValueError from the signal enum confirms that the number does not name a known signal."],
-  "src/RimMandrake/Utils/run_selftests.py::dep_hash::except-returns-empty": ["NOT A COLLAPSE: an unknown dependency hash never matches a stored PASS. The quick check runs the test."],
-  "src/RimMandrake/Utils/run_selftests.py::load_peaks::except-returns-empty": ["NOT A COLLAPSE: the optional peak map only supplies estimates and caps, with explicit defaults when measurements are unavailable."],
-  "src/RimMandrake/Utils/run_selftests.py::load_quick::except-returns-empty": ["NOT A COLLAPSE: an unusable cache supplies no skip candidates. Every test needs a prior PASS and matching hash to skip."],
-  "src/RimMandrake/Utils/run_selftests.py::load_timings::except-returns-empty": ["NOT A COLLAPSE: the optional timing map controls scheduling order and can be rebuilt from fresh results."],
-  "src/RimMandrake/Utils/seat_sync.py::_restore_noreplace::except-returns-empty": ["NOT A COLLAPSE: False reports failed restoration. The callers keep the parked copy and count it as stuck."],
-  "src/RimMandrake/Utils/test_budget.py::door_log_path::except-returns-empty": ["NOT A COLLAPSE: an unavailable timing source contributes no samples. The caller reads the other sources and estimates costs without samples."],
-  "src/RimMandrake/Utils/test_budget.py::tip_reds::except-returns-empty": ["NOT A COLLAPSE: an unreadable tip-state file grants no exemption from door checks. Checks remain eligible within the budget and the tip check still owns deferred checks."],
-  "src/RimMandrake/Utils/verified_pointer.py::_age_s::except-returns-empty": ["NOT A COLLAPSE: None is unknown freshness. guarding requires valid fresh tip and runner readings before it enables the budget."],
-  "src/RimMandrake/Utils/verified_pointer.py::laid_paths::except-returns-empty": ["NOT A COLLAPSE: an unreadable overlay grants no exemption from the dirty-deploy report. Every status line stays visible."],
-  "src/RimMandrake/Utils/verified_pointer.py::_file_entry::except-returns-empty": ["NOT A COLLAPSE: only FileNotFoundError is caught, and None is the measured answer \"the working file is absent\" (its docstring); every other OSError raises."],
-  "src/RimMandrake/Utils/treecheck_slots.py::Gate._looked::except-returns-empty": ["NOT A COLLAPSE: None means 'keep this publish in the line', the behaviour before the look existed; a look that raises is said once on the waiting line and asked again at the next wait report (design/specs/2026-11-24-treecheck-slots/boundary.md, DOES NOT SURVIVE a-look-that-cannot-fetch)."],
-  "src/RimMandrake/rimflow/publish_watchdog.py::pid_alive::except-returns-empty": ["NOT A COLLAPSE: ProcessLookupError from kill(pid, 0) is the measurement 'no such process': False is the answer, dead."],
-  "src/RimMandrake/rimflow/publish_watchdog.py::start_ticks::except-returns-empty": ["NOT A COLLAPSE: None (no start time can be read) never equals the start time read at the first look, so no act follows; the watchdog acts only on a process it read twice (design/specs/2026-12-03-publish-watchdog/boundary.md, a-pid-reused-inside-a-tick)."],
-  "src/RimMandrake/rimflow/publish_watchdog.py::cmdline::except-returns-empty": ["NOT A COLLAPSE: an empty argv is 'not a publish', so no act follows: the watchdog signals only a process it can read as ./publish."],
-  "src/RimMandrake/rimflow/publish_watchdog.py::clone_of::except-returns-empty": ["NOT A COLLAPSE: None is 'the clone cannot be read', and work_on_main answers could-not-look (verdict None) for it: no act (design/specs/2026-12-03-publish-watchdog/boundary.md, DOES NOT SURVIVE a-publish-whose-cwd-is-not-its-clone).", "NOT A COLLAPSE: as above, a git call that cannot start or does not end in the working folder."],
+  "src/RimMandrake/Utils/small_list.py::mod_needs.read::except-returns-empty": [
+   "NOT A COLLAPSE: only FileNotFoundError is caught, and None is the absent answer that mod_built.code_homes asks of its reader: no design/concepts/<Mod>/code_home.json is the ordinary case and selects the one folder src/<tier>/<Mod>. Every other read error raises CouldNotLook, and a mod with no folder at all raises CouldNotLook in mod_needs."
+  ],
+  "src/RimMandrake/rimflow/quiet_restart_replay.py::_his::except-returns-empty": [
+   "NOT A COLLAPSE: records() passes only lines that parsed, so a line that does not parse never reaches _his; False there would read a broken line as not his message, which is the only safe reading (design/specs/2026-12-05-conductor-finish/boundary_quiet_replay.md)."
+  ],
+  "src/RimMandrake/rimflow/quiet_restart_replay.py::_helpers::except-returns-empty": [
+   "NOT A COLLAPSE: None is the UNMEASURED answer for helpers, and decide() reads it so: no backstop restart while the helpers cannot be read (seat_restart._one, `hs is None`). The replay then shows no fire, never a false one (design/specs/2026-12-05-conductor-finish/boundary_quiet_replay.md)."
+  ],
+  "src/RimMandrake/rimflow/conductor_record.py::_iso_t::except-returns-empty": [
+   "NOT A COLLAPSE: None is the could-not-read answer of _iso_t; ledger_decisions then shows no record for that event and guesses no time (design/specs/2026-12-04-conductor-review/boundary_wake_screen.md ledger-decisions-are-records). rimflow writes every ts as ISO, so only a hand edit reaches it."
+  ],
+  ".claude/hooks/first_line_before_tools.py::main::except-returns-empty": [
+   "NOT A COLLAPSE: exit 0 is the hook's no-hold answer: input that is not JSON, or an error that stderr names, lets the tool call through (design/specs/2026-12-05-conductor-finish/boundary_first_line.md could-not-look-passes); it is never read as 'he was answered'."
+  ],
+  ".claude/hooks/first_line_before_tools.py::verdict::except-returns-empty": [
+   "NOT A COLLAPSE: None is the hook's no-hold answer; a transcript that cannot be read lets the tool call through by promise (design/specs/2026-12-05-conductor-finish/boundary_first_line.md could-not-look-passes). The hook asks for a line of text and guards no harm a refusal loop would be worth."
+  ],
+  ".claude/hooks/block_card_when_he_is_away.py::main::except-returns-empty": [
+   "NOT A COLLAPSE: main returns exit 0 when the hook input is not JSON, so the card passes; exit 0 is the hook's no-verdict answer, never a reading of his presence (design/specs/2026-12-05-conductor-finish/boundary_card_away.md other-tools-and-bad-input-pass). A transcript that cannot be read is not here: it holds the card back with COULD NOT LOOK."
+  ],
+  "src/RimMandrake/Utils/waitalive.py::take_env::except-returns-empty": [
+   "NOT A COLLAPSE: take_env hands the caller's game take to a job; {} means no take is handed on, never 'no game held'. No caller reads {} as a reading of the lock: the job runs as it did before the take existed, and a job that needs the game is then refused by game_lock with its own named cause (design/specs/2026-11-23-long-waits/boundary.md a-job-drives-under-the-callers-take)."
+  ],
+  "src/RimMandrake/rimflow/early_look.py::_instant::except-returns-empty": [
+   "NOT A COLLAPSE: None is the could-not-look answer of _instant, and each caller reads it so: open_faults keeps a fault whose time or the resolve's time cannot be read OPEN (could not look is never closed), and page_lines prints its age UNMEASURED (design/specs/2026-11-30-early-look/boundary.md each-open-fault-shows-its-hours). Only a hand edit of early_look.json reaches it: early_look.py writes every time with _now()."
+  ],
+  "src/RimMandrake/rimflow/list_effect.py::live_runs_on::except-returns-empty": [
+   "NOT A COLLAPSE: only FileNotFoundError is caught: no lane status file means the Codex lane has sent nothing. An empty or invalid state raises, and the tick reads that as blind and sends no close."
+  ],
+  "src/RimMandrake/rimflow/run_end_class.py::note_end::except-returns-empty": [
+   "NOT A COLLAPSE: note_end is a writer, not a reader. None means the row was not written; no caller reads None as a class or a count, and the end goes on unchanged (design/specs/2026-12-04-run-end-class/boundary.md classing-changes-no-delivery). The one reader of the file, report, says UNMEASURED when the file is absent."
+  ],
+  "src/RimMandrake/Utils/publish.py::door_bypass::except-returns-empty": [
+   "NOT A COLLAPSE: an unreadable file reports its path and error. The caller runs checks in the absence of a verified bypass reason."
+  ],
+  "src/RimMandrake/Utils/run_selftests.py::_cov_clone::except-returns-empty": [
+   "NOT A COLLAPSE: the test still runs. Without the optional source trace it can only cover itself for closure."
+  ],
+  "src/RimMandrake/Utils/run_selftests.py::_is_file::except-returns-empty": [
+   "NOT A COLLAPSE: ENAMETOOLONG confirms that this comma list cannot name one file. The exception branch refuses other stat errors."
+  ],
+  "src/RimMandrake/Utils/run_selftests.py::_known_start::except-returns-empty": [
+   "NOT A COLLAPSE: a ledger setup failure is reported and known-result reuse is turned off."
+  ],
+  "src/RimMandrake/Utils/run_selftests.py::_kv::except-returns-empty": [
+   "NOT A COLLAPSE: an absent inactive_file count gives no reclaim credit. An absent oom_kill count is unknown and cannot support a contained PASS."
+  ],
+  "src/RimMandrake/Utils/run_selftests.py::_read_int::except-returns-empty": [
+   "NOT A COLLAPSE: None is an unknown counter. Callers refuse an unknown cap, decline parallel admission on unknown slice use, reserve a running worker's estimate on unknown usage, or report null telemetry."
+  ],
+  "src/RimMandrake/Utils/run_selftests.py::_rel::except-returns-empty": [
+   "NOT A COLLAPSE: a path outside the root has no relative key. This is a lexical path operation."
+  ],
+  "src/RimMandrake/Utils/run_selftests.py::_signal_code::except-returns-empty": [
+   "NOT A COLLAPSE: ValueError from the signal enum confirms that the number does not name a known signal."
+  ],
+  "src/RimMandrake/Utils/run_selftests.py::dep_hash::except-returns-empty": [
+   "NOT A COLLAPSE: an unknown dependency hash never matches a stored PASS. The quick check runs the test."
+  ],
+  "src/RimMandrake/Utils/run_selftests.py::load_peaks::except-returns-empty": [
+   "NOT A COLLAPSE: the optional peak map only supplies estimates and caps, with explicit defaults when measurements are unavailable."
+  ],
+  "src/RimMandrake/Utils/run_selftests.py::load_quick::except-returns-empty": [
+   "NOT A COLLAPSE: an unusable cache supplies no skip candidates. Every test needs a prior PASS and matching hash to skip."
+  ],
+  "src/RimMandrake/Utils/run_selftests.py::load_timings::except-returns-empty": [
+   "NOT A COLLAPSE: the optional timing map controls scheduling order and can be rebuilt from fresh results."
+  ],
+  "src/RimMandrake/Utils/seat_sync.py::_restore_noreplace::except-returns-empty": [
+   "NOT A COLLAPSE: False reports failed restoration. The callers keep the parked copy and count it as stuck."
+  ],
+  "src/RimMandrake/Utils/test_budget.py::door_log_path::except-returns-empty": [
+   "NOT A COLLAPSE: an unavailable timing source contributes no samples. The caller reads the other sources and estimates costs without samples."
+  ],
+  "src/RimMandrake/Utils/test_budget.py::tip_reds::except-returns-empty": [
+   "NOT A COLLAPSE: an unreadable tip-state file grants no exemption from door checks. Checks remain eligible within the budget and the tip check still owns deferred checks."
+  ],
+  "src/RimMandrake/Utils/verified_pointer.py::_age_s::except-returns-empty": [
+   "NOT A COLLAPSE: None is unknown freshness. guarding requires valid fresh tip and runner readings before it enables the budget."
+  ],
+  "src/RimMandrake/Utils/verified_pointer.py::laid_paths::except-returns-empty": [
+   "NOT A COLLAPSE: an unreadable overlay grants no exemption from the dirty-deploy report. Every status line stays visible."
+  ],
+  "src/RimMandrake/Utils/verified_pointer.py::_file_entry::except-returns-empty": [
+   "NOT A COLLAPSE: only FileNotFoundError is caught, and None is the measured answer \"the working file is absent\" (its docstring); every other OSError raises."
+  ],
+  "src/RimMandrake/Utils/treecheck_slots.py::Gate._looked::except-returns-empty": [
+   "NOT A COLLAPSE: None means 'keep this publish in the line', the behaviour before the look existed; a look that raises is said once on the waiting line and asked again at the next wait report (design/specs/2026-11-24-treecheck-slots/boundary.md, DOES NOT SURVIVE a-look-that-cannot-fetch)."
+  ],
+  "src/RimMandrake/rimflow/publish_watchdog.py::pid_alive::except-returns-empty": [
+   "NOT A COLLAPSE: ProcessLookupError from kill(pid, 0) is the measurement 'no such process': False is the answer, dead."
+  ],
+  "src/RimMandrake/rimflow/publish_watchdog.py::start_ticks::except-returns-empty": [
+   "NOT A COLLAPSE: None (no start time can be read) never equals the start time read at the first look, so no act follows; the watchdog acts only on a process it read twice (design/specs/2026-12-03-publish-watchdog/boundary.md, a-pid-reused-inside-a-tick)."
+  ],
+  "src/RimMandrake/rimflow/publish_watchdog.py::cmdline::except-returns-empty": [
+   "NOT A COLLAPSE: an empty argv is 'not a publish', so no act follows: the watchdog signals only a process it can read as ./publish."
+  ],
+  "src/RimMandrake/rimflow/publish_watchdog.py::clone_of::except-returns-empty": [
+   "NOT A COLLAPSE: None is 'the clone cannot be read', and work_on_main answers could-not-look (verdict None) for it: no act (design/specs/2026-12-03-publish-watchdog/boundary.md, DOES NOT SURVIVE a-publish-whose-cwd-is-not-its-clone).",
+   "NOT A COLLAPSE: as above, a git call that cannot start or does not end in the working folder."
+  ],
   "src/RimMandrake/rimflow/control_acts_export.py::_copy_rev::except-returns-empty": [
    "NOT A COLLAPSE: None means 'origin holds no copy at this revision' and is used only to decide that the run lands a fresh copy; an absent or unparseable published copy is replaced by a whole one, never read as a value (control_acts_export.py, promise snapshot-rides-with-acts-after-an-acts-only-landing)."
   ],
@@ -1595,6 +1673,33 @@
   ],
   "src/RimMandrake/Utils/waitalive.py::scene_sig::except-returns-empty": [
    "NOT A COLLAPSE: None is 'no scene_runs folder yet' (only ENOENT), which a HUNG line names as no run folder made since the job started; every other error raises CouldNotLook, and the run-folder reading is then named could not look"
+  ],
+  "src/RimMandrake/rimflow/handoff_record.py::_writer_tags::except-returns-empty": [
+   "NOT A COLLAPSE: a routes table that cannot be read leaves out the tags of the table's writers; the one tag that does not come from the table is still added by the caller path, and no reader counts the empty answer as a finding."
+  ],
+  "src/RimMandrake/rimflow/handoff_record.py::normalise::or-empty": [
+   "NOT A COLLAPSE: `next_act` and `evidence` are text that the writer of the record passes in; an absent value reads None (the field is empty), and no outside read is behind it."
+  ],
+  "src/RimMandrake/rimflow/handoff_record.py::parse_iso::except-returns-empty": [
+   "NOT A COLLAPSE: None means 'this text is not an ISO time'; its one use (normalise) replaces such an `at` by the time of writing and writes a note, so no unreadable reading becomes a finding."
+  ],
+  "src/RimMandrake/rimflow/idle_assets_check.py::_epoch::except-returns-empty": [
+   "NOT A COLLAPSE: None means 'this value is not a time'; the caller treats such a row as having no age, and counts nothing from it."
+  ],
+  "src/RimMandrake/rimflow/idle_assets_check.py::load_state::except-returns-empty": [
+   "NOT A COLLAPSE: an absent or unreadable state.json reads as no earlier state, which is a first run of the check; the check then measures the machine again and writes the state."
+  ],
+  "src/RimMandrake/rimflow/incident.py::parse_read_act::or-empty": [
+   "NOT A COLLAPSE: a parse of text already in hand (a line of the incident record); an empty trigger text reads as no trigger."
+  ],
+  "src/RimMandrake/rimflow/judge_certificate.py::_only_split::except-returns-empty": [
+   "NOT A COLLAPSE: its docstring says None is a command that shlex cannot read, and such a command is never batched, so it runs as before."
+  ],
+  "src/RimMandrake/rimflow/maturation.py::game_build.read::except-returns-empty": [
+   "NOT A COLLAPSE: only FileNotFoundError returns None (the file is absent); any other read error returns an `{unreadable: ...}` marker that reads as a file that does not parse, never as a pass."
+  ],
+  "src/RimMandrake/rimflow/report_cards.py::tick_waits_on_check._check::except-returns-empty": [
+   "NOT A COLLAPSE: an unreadable tick reading wakes nothing, and the 50-minute wake still comes; the check only decides whether to wake early."
   ]
  }
 }
