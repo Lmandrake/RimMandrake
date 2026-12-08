@@ -26,6 +26,7 @@ import shutil
 import sys
 import tempfile
 import time
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -158,8 +159,18 @@ def test_verbs_and_coverage(st):
         check(e.code == 2, "an act without --why is refused (argparse exit 2)", e.code)
 
 
+def test_show_reports_unreadable_steering():
+    import control as C
+    import control_settings as CS
+
+    with patch.object(CS, "overlay_step", side_effect=C.Unreadable("steering settings unavailable")):
+        rc, out, _ = run("show", "Fx")
+    check(rc == 3 and any("steering settings unavailable" in line for line in out),
+          "pipe show reports an unreadable settings overlay", out)
+
+
 def test_blind_total_measure():
-    """m_blind_total reads mod_pipeline.blind_auto_cycles_per_visit from the control store (no deleted M.CYCLE_LIMIT)."""
+    """m_blind_total reads mod_pipeline.blind_cycles_per_version from the control store (no deleted M.CYCLE_LIMIT)."""
     import pipeline_control as PC
     import control_settings as CS
 
@@ -174,17 +185,17 @@ def test_blind_total_measure():
         def stage(self, mod):
             return "blind_challenge"
 
-    saved = CS.setting("mod_pipeline.blind_auto_cycles_per_visit")
+    saved = CS.setting("mod_pipeline.blind_cycles_per_version")
     try:
         meas, lim = PC.m_blind_total(_BlindCtx(), "Fx")
         check((meas, lim) == (2, saved),
               "m_blind_total returns measured total and store limit (%s, %s)" % (meas, lim), (meas, lim))
-        CS.set_values({"mod_pipeline.blind_auto_cycles_per_visit": saved + 2}, "selftest m_blind_total store bind")
+        CS.set_values({"mod_pipeline.blind_cycles_per_version": saved + 2}, "selftest m_blind_total store bind")
         meas2, lim2 = PC.m_blind_total(_BlindCtx(), "Fx")
         check((meas2, lim2) == (2, saved + 2),
-              "m_blind_total follows a store change to mod_pipeline.blind_auto_cycles_per_visit", (meas2, lim2))
+              "m_blind_total follows a store change to mod_pipeline.blind_cycles_per_version", (meas2, lim2))
     finally:
-        CS.set_values({"mod_pipeline.blind_auto_cycles_per_visit": saved}, "restore blind_auto_cycles_per_visit")
+        CS.set_values({"mod_pipeline.blind_cycles_per_version": saved}, "restore blind_cycles_per_version")
 
 
 def test_blind_reader():
@@ -735,6 +746,7 @@ def main():
     root, st = fixture()
     try:
         test_verbs_and_coverage(st)
+        test_show_reports_unreadable_steering()
         test_blind_total_measure()
         test_blind_reader()
         test_mutant()
