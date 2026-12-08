@@ -1144,6 +1144,11 @@ def t_whole_job_asking_for_live_game_is_refused_with_reason():
     W.t_whole_job_asking_for_live_game_is_refused_with_reason()
 
 
+def t_whole_job_refusal_reads_only_ticket_text_not_job_prompt_boilerplate():
+    import selftest_gemini_worker_whole_jobs as W
+    W.t_whole_job_refusal_reads_only_ticket_text_not_job_prompt_boilerplate()
+
+
 def t_work_router_can_route_whole_gemini_job_to_work_desktop():
     import selftest_gemini_worker_whole_jobs as W
     W.t_work_router_can_route_whole_gemini_job_to_work_desktop()
@@ -2747,6 +2752,7 @@ def main():
         t_whole_job_folder_is_claimed_once_run_and_lands_done_md,
         t_unmarked_checked_ticket_is_taken_when_idle_and_held_mod_is_refused,
         t_whole_job_asking_for_live_game_is_refused_with_reason,
+        t_whole_job_refusal_reads_only_ticket_text_not_job_prompt_boilerplate,
         t_work_router_can_route_whole_gemini_job_to_work_desktop,
         t_idle_worker_advertises_whole_job_room,
         t_a_free_slot_advertises_room_while_another_slot_works,

@@ -1845,6 +1845,57 @@ def _ticket_target_mod(item, prose="", modset=None):
     return None, None
 
 
+_JOB_PROMPT_HEADER_RX = re.compile(r"\AOwn the whole RimMandrake ticket [^\r\n]+ in \{clone\}\.\r?\n")
+_JOB_PROMPT_TAIL_MARKER = (
+    "Cite every outside output file by absolute path in backticks in your final result. "
+    "For Gemini put those paths in DONE.md as well."
+)
+_STORE_POINTER_RX = re.compile(
+    r"Operational\s+numbers\s+live\s+in\s+the\s+control\s+store\.\s+"
+    r"Before\s+using\s+[^.\n]*?\./pipe\s+settings\s+<setting-name>`?\."
+    r"(?:\s+The\s+names\s+and\s+commands\s+are\s+in\s+[^\n]*?inventory\.md`?\.)?"
+    r"(?:\s+Use\s+the\s+store\s+value;[^\n]*?\.)?"
+    r"(?:\s+Never\s+copy\s+a\s+spend\s+figure\s+into\s+a\s+brief\.)?",
+    re.I,
+)
+
+
+def _strip_store_pointer(text):
+    """Remove the standard steering-numbers store-pointer sentence (`steering_numbers.BRIEF_POINTER`).
+
+    Work Desktop reads the control store from its git control copy (`control_copy.py`), so the standard
+    store-pointer sentence does not stop a job while a ticket's own mention of `control store` still refuses.
+    """
+    if not text:
+        return ""
+    out = str(text)
+    try:
+        import steering_numbers as SN
+        bp = (getattr(SN, "BRIEF_POINTER", "") or "").strip()
+        if bp and bp in out:
+            out = out.replace(bp, "")
+    except Exception:  # noqa: BLE001
+        pass
+    return _STORE_POINTER_RX.sub("", out)
+
+
+def whole_job_own_text(prompt_text):
+    """Strip `whole_jobs.job_prompt` standard boilerplate and `BRIEF_POINTER`, keeping only ticket text."""
+    if not prompt_text:
+        return ""
+    text = _JOB_PROMPT_HEADER_RX.sub("", str(prompt_text), count=1)
+    idx = text.rfind("\n\n" + _JOB_PROMPT_TAIL_MARKER)
+    if idx != -1:
+        text = text[:idx]
+    elif text.startswith(_JOB_PROMPT_TAIL_MARKER):
+        text = ""
+    else:
+        idx_line = text.rfind("\n" + _JOB_PROMPT_TAIL_MARKER)
+        if idx_line != -1:
+            text = text[:idx_line]
+    return _strip_store_pointer(text).strip()
+
+
 def refusal_reason(item, prose="", held_mods=(), hands_off_globs=(), changed_files=(),
                    advancing_mods=None, modset=None):
     """Pure refusal check for a marked ticket. Returns one-line reason string or None."""
@@ -1855,13 +1906,13 @@ def refusal_reason(item, prose="", held_mods=(), hands_off_globs=(), changed_fil
     if needs != "offline":
         return "needs is %r, not offline" % needs
 
-    combined = "\n".join(filter(None, [
+    combined = _strip_store_pointer("\n".join(filter(None, [
         getattr(item, "id", ""),
         getattr(item, "title", ""),
         getattr(item, "target", ""),
         prose or "",
         effect,
-    ]))
+    ])))
 
     for label, rx in SCOPE_REFUSALS:
         if rx.search(combined):
@@ -2537,9 +2588,34 @@ def repair_slot_form(slot_repo, state_dir, slot_id, now, lock_holder_check=None)
 
 
 def whole_job_refusal_reason(job_name, item_id, prompt_text, held_mods=(), hands_off_globs=(),
-                             advancing_mods=None, modset=None):
-    """Pure refusal check for a committed whole-job folder. Returns one-line reason string or None."""
-    combined = "\n".join(filter(None, [job_name, item_id, prompt_text]))
+                             advancing_mods=None, modset=None, item=None, prose=None):
+    """Pure refusal check for a committed whole-job folder. Returns one-line reason string or None.
+
+    Reads only the ticket's own text: when `item` is supplied from the ledger, uses `(id, title, target,
+    prose, effect)` as the marked-ticket path does; otherwise strips `whole_jobs.job_prompt` standard
+    boilerplate and `steering_numbers.BRIEF_POINTER` from `prompt_text`.
+    """
+    if item is not None:
+        needs = (getattr(item, "needs", None) or "offline").strip().lower()
+        if needs != "offline":
+            return "needs is %r, not offline" % needs
+        item_prose = prose or ""
+        effect = (getattr(item, "effect", None) or "").strip()
+        own_text = _strip_store_pointer("\n".join(filter(None, [
+            getattr(item, "title", ""),
+            item_prose,
+            effect,
+        ])))
+        combined = _strip_store_pointer("\n".join(filter(None, [
+            getattr(item, "id", "") or item_id,
+            getattr(item, "title", ""),
+            getattr(item, "target", ""),
+            item_prose,
+            effect,
+        ])))
+    else:
+        own_text = whole_job_own_text(prompt_text)
+        combined = "\n".join(filter(None, [job_name, item_id, own_text]))
     for label, rx in SCOPE_REFUSALS:
         if rx.search(combined):
             return label
@@ -2549,8 +2625,11 @@ def whole_job_refusal_reason(job_name, item_id, prompt_text, held_mods=(), hands
         if re.search(r"\b" + re.escape(mod) + r"\b", combined, re.I):
             return "work of held mod %s (mod_owner_hold.json)" % mod
     if advancing_mods is not None:
-        pseudo = {"id": item_id, "title": job_name, "effect": ""}
-        tmod, unread = _ticket_target_mod(pseudo, prose=prompt_text if prompt_text is not None else "", modset=modset)
+        if item is not None:
+            tmod, unread = _ticket_target_mod(item, prose=prose if prose is not None else "", modset=modset)
+        else:
+            pseudo = {"id": item_id, "title": job_name, "effect": ""}
+            tmod, unread = _ticket_target_mod(pseudo, prose=own_text, modset=modset)
         if unread:
             return "unreadable mod reading: %s" % unread
         adv_lower = {m.lower() for m in advancing_mods if m}
@@ -2561,14 +2640,15 @@ def whole_job_refusal_reason(job_name, item_id, prompt_text, held_mods=(), hands
     if FACTION_RX.search(combined):
         return "faction work is refused on Work Desktop"
     if hands_off_globs:
-        hits = matching_hands_off(_text_paths(prompt_text), hands_off_globs)
+        hits = matching_hands_off(_text_paths(own_text), hands_off_globs)
         if hits:
             return "touches hands_off.txt path(s): %s" % ", ".join(hits)
     return None
 
 
 def select_whole_jobs(repo, claims_records, hands_off_globs=(), held_mods=(),
-                      advancing_mods=None, modset=None, stopped_tickets=None):
+                      advancing_mods=None, modset=None, stopped_tickets=None,
+                      events=None, prose_reader=None):
     """Scan `infrastructure/agents/gemini_worker/jobs/<name>/` for pending whole jobs."""
     jobs_root = os.path.join(repo, JOBS_REL)
     if not os.path.isdir(jobs_root):
@@ -2576,6 +2656,7 @@ def select_whole_jobs(repo, claims_records, hands_off_globs=(), held_mods=(),
     committed = set(os.fsdecode(worker_git(repo, "ls-tree", "-r", "-z", "--name-only",
                                           "HEAD", "--", JOBS_REL)).split("\0"))
     cstate = replay_claims(claims_records)
+    world = replay_events(events) if events else None
     eligible = []
     hand_backs = []
     skipped = []
@@ -2622,12 +2703,25 @@ def select_whole_jobs(repo, claims_records, hands_off_globs=(), held_mods=(),
             skipped.append((name, "stopped by STOP_TICKET"))
             continue
         prompt_text = worker_git(repo, "show", "HEAD:" + prompt_path).decode("utf-8", "replace")
+        item = world.items.get(item_id) if world is not None else None
+        prose = ""
+        if item is not None:
+            prose_val = prose_reader(item_id) if prose_reader else read_item_prose(repo, item_id)
+            prose = prose_val if prose_val is not None else ""
+            ticket_text = _strip_store_pointer("\n".join(filter(None, [
+                getattr(item, "title", ""),
+                prose,
+                getattr(item, "effect", None) or "",
+            ])))
+        else:
+            ticket_text = whole_job_own_text(prompt_text)
         job_info = {
             "kind": "whole_job",
             "name": name,
             "claim_key": ckey,
             "item_id": item_id,
             "prompt_text": prompt_text,
+            "ticket_text": ticket_text,
             "rel_dir": rel_dir,
         }
         if cstate["stalled_streak"].get(ckey, 0) >= STALL_STREAK_COUNT:
@@ -2635,7 +2729,7 @@ def select_whole_jobs(repo, claims_records, hands_off_globs=(), held_mods=(),
             continue
         why = whole_job_refusal_reason(
             name, item_id, prompt_text, held_mods=held_mods, hands_off_globs=hands_off_globs,
-            advancing_mods=advancing_mods, modset=modset,
+            advancing_mods=advancing_mods, modset=modset, item=item, prose=prose,
         )
         if why is not None:
             hand_backs.append((job_info, why))
@@ -4446,7 +4540,8 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
             if job_name != ticket:
                 job = next((j for j in select_whole_jobs(repo, [], held_mods=held_mods,
                                                          advancing_mods=advancing_mods,
-                                                         modset=modset)["eligible"]
+                                                         modset=modset, events=events,
+                                                         prose_reader=lambda tid: read_item_prose(repo, tid))["eligible"]
                             if j["name"] == job_name), None)
                 if job:
                     hold_item = job["item_id"]
@@ -4501,7 +4596,8 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
         stopped_tickets=stopped_tickets, lane_holds=lane_holds)
     wj_sel = select_whole_jobs(repo, claims, hands_off_globs=hands_off_globs, held_mods=held_mods,
                                advancing_mods=advancing_mods, modset=modset,
-                               stopped_tickets=stopped_tickets)
+                               stopped_tickets=stopped_tickets, events=events,
+                               prose_reader=lambda tid: read_item_prose(repo, tid))
 
     handed_back_list = []
     if sel["hand_backs"] or wj_sel["hand_backs"]:
@@ -4699,7 +4795,8 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                         advancing_mods=adv, modset=cur_ms, stopped_tickets=cur_stopped, lane_holds=lane_holds,
                     )
                     cur_wj = select_whole_jobs(repo, cur_claims, hands_off_globs=ho_globs, held_mods=hm,
-                                               advancing_mods=adv, modset=cur_ms, stopped_tickets=cur_stopped)
+                                               advancing_mods=adv, modset=cur_ms, stopped_tickets=cur_stopped,
+                                               events=cur_events, prose_reader=lambda tid: read_item_prose(repo, tid))
                     cur_cstate = replay_claims(cur_claims)
                     active_claim_items = {publish_failed_item(k) for k in cur_cstate["active"]}
                     busy_items = in_flight_item_ids | done_item_ids | active_claim_items
@@ -4736,7 +4833,7 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                     for j in avail_wj:
                         ckey = j["claim_key"]
                         wj_files = [
-                            _strip_dot_slash(p) for p in _text_paths(j["prompt_text"])
+                            _strip_dot_slash(p) for p in _text_paths(j.get("ticket_text", j["prompt_text"]))
                             if os.path.basename(_strip_dot_slash(p)) not in _GENERIC_DOC_NAMES
                         ]
                         work_queue.append(("whole_job", ckey, j, wj_files))
@@ -5814,7 +5911,8 @@ def main(argv=None):
                                     prose_reader=lambda tid: read_item_prose(repo, tid),
                                     advancing_mods=adv, modset=ms)
         wj = select_whole_jobs(repo, claims, hands_off_globs=ho, held_mods=hm,
-                               advancing_mods=adv, modset=ms)
+                               advancing_mods=adv, modset=ms, events=events,
+                               prose_reader=lambda tid: read_item_prose(repo, tid))
         print("Control (%s rev %s): held=%d advancing=%s" % (
             ctrl.get("source"), ctrl.get("rev"), len(hm), ", ".join(adv) if adv is not None else "(fixture)",
         ))

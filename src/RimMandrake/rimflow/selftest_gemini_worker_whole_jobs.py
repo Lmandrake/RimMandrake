@@ -509,6 +509,143 @@ def t_an_unpublished_whole_job_retries_without_a_new_session():
         str(coord), "ls-remote", "origin", "refs/heads/gemini-worker/whole-jobs/whole-kept")
 
 
+def t_whole_job_refusal_reads_only_ticket_text_not_job_prompt_boilerplate():
+    import steering_numbers as SN
+
+    clean_packet = {
+        "item": "RM_CLEAN_BOILER",
+        "title": "Record the router reason in the route journal.",
+        "effect": "cmd:python3 src/RimMandrake/rimflow/selftest_route_journal.py",
+        "brief": "",
+        "provider": "gemini",
+    }
+    clean_prompt = WJ.job_prompt(clean_packet, desktop=True)
+    assert "control store" in clean_prompt and "./pipe settings" in clean_prompt, clean_prompt
+
+    # Direct refusal check on a prompt built by whole_jobs.job_prompt(desktop=True):
+    # red before the fix ('asks for the control store'), green after (None).
+    why_clean = GW.whole_job_refusal_reason("RM_CLEAN_BOILER-abc123", "RM_CLEAN_BOILER", clean_prompt)
+    assert why_clean is None, f"clean job_prompt(desktop=True) refused: {why_clean!r}"
+
+    # Boilerplate paths from job_prompt (control.py, job_result.py, result_template.md, inventory.md)
+    # must not leak into hands_off matching or slot file-overlap extraction.
+    own_paths = GW._text_paths(GW.whole_job_own_text(clean_prompt))
+    assert "src/RimMandrake/rimflow/selftest_route_journal.py" in own_paths, own_paths
+    for bp_path in (
+        "src/RimMandrake/rimflow/control.py",
+        "src/RimMandrake/rimflow/job_result.py",
+        "design/specs/2026-12-07-one-decider/result_template.md",
+        "design/specs/2026-12-08-steering-numbers/inventory.md",
+    ):
+        assert bp_path not in own_paths, (bp_path, own_paths)
+    why_ho = GW.whole_job_refusal_reason(
+        "RM_CLEAN_BOILER-abc123",
+        "RM_CLEAN_BOILER",
+        clean_prompt,
+        hands_off_globs=[
+            "src/RimMandrake/rimflow/control.py",
+            "src/RimMandrake/rimflow/job_result.py",
+            "design/specs/2026-12-07-one-decider/result_template.md",
+            "design/specs/2026-12-08-steering-numbers/inventory.md",
+        ],
+    )
+    assert why_ho is None, f"job_prompt boilerplate tripped hands_off: {why_ho!r}"
+
+    # Standalone standard store-pointer sentence (BRIEF_POINTER) does not stop a job
+    # on either the whole-job path or the marked-ticket path.
+    why_ptr = GW.whole_job_refusal_reason(
+        "RM_PTR-abc123", "RM_PTR", "Clean offline parser work.\n" + SN.BRIEF_POINTER,
+    )
+    assert why_ptr is None, f"BRIEF_POINTER alone tripped whole_job_refusal_reason: {why_ptr!r}"
+
+    # Tickets whose own text names 'control store' or 'live game' are STILL refused.
+    store_packet = dict(clean_packet, item="RM_OWN_STORE", title="Migrate the control store schema directly.")
+    store_prompt = WJ.job_prompt(store_packet, desktop=True)
+    why_store = GW.whole_job_refusal_reason("RM_OWN_STORE-abc123", "RM_OWN_STORE", store_prompt)
+    assert why_store == "asks for the control store", why_store
+
+    live_packet = dict(clean_packet, item="RM_OWN_LIVE", title="Verify pawn mood in a live game visit.")
+    live_prompt = WJ.job_prompt(live_packet, desktop=True)
+    why_live = GW.whole_job_refusal_reason("RM_OWN_LIVE-abc123", "RM_OWN_LIVE", live_prompt)
+    assert why_live == "asks for a live game", why_live
+
+    # Marked-ticket path: BRIEF_POINTER in prose does not stop a clean ticket, while real 'control store' does.
+    marked_events = [
+        _ev_file("RM_MARKED_CLEAN", title="Clean offline parser fix.", provider="gemini",
+                 effect="path-has:docs/x.txt::OK"),
+    ]
+    marked_item = GW.replay_events(marked_events).items["RM_MARKED_CLEAN"]
+    assert GW.refusal_reason(marked_item, prose="Notes.\n" + SN.BRIEF_POINTER) is None
+    assert GW.refusal_reason(marked_item, prose="Write directly to the control store.\n" + SN.BRIEF_POINTER) == "asks for the control store"
+
+    # End-to-end select_whole_jobs with committed jobs and ledger events:
+    # - clean ticket with job_prompt(desktop=True) AND extra brief boilerplate is eligible;
+    # - ticket whose own ledger prose says 'live game' is refused;
+    # - ticket whose own ledger title says 'control store' is refused.
+    _, coord, _ = _make_git_fixture("whole_job_boilerplate")
+    _, publish_repo = _sync_and_publish()
+
+    def _commit_job(job_name, item_id, prompt_text):
+        rel = GW.JOBS_REL + "/" + job_name
+        jdir = coord / rel
+        jdir.mkdir(parents=True, exist_ok=True)
+        (jdir / "item.txt").write_text(item_id + "\n", encoding="utf-8")
+        (jdir / "prompt.md").write_text(prompt_text, encoding="utf-8")
+        publish_repo(coord, "commit " + job_name, [rel + "/item.txt", rel + "/prompt.md"])
+
+    # Clean ledger ticket whose whole-job brief even carries standing rules mentioning live game / ArchBig
+    clean_with_brief = WJ.job_prompt(
+        dict(clean_packet, brief="Standing rules: if a fix needs a live game take ArchBig when free."),
+        desktop=True,
+    )
+    _commit_job("RM_CLEAN_BOILER-abc123", "RM_CLEAN_BOILER", clean_with_brief)
+    _commit_job("RM_OWN_STORE-abc123", "RM_OWN_STORE", store_prompt)
+    _commit_job("RM_OWN_LIVE-abc123", "RM_OWN_LIVE", WJ.job_prompt(
+        dict(clean_packet, item="RM_OWN_LIVE", title="Check mood transition."), desktop=True,
+    ))
+    prose_rel = GW.ITEMS_REL + "/RM_OWN_LIVE.md"
+    (coord / prose_rel).write_text("Requires running a live game visit.\n", encoding="utf-8")
+    publish_repo(coord, "commit item prose", [prose_rel])
+
+    events = [
+        _ev_file("RM_CLEAN_BOILER", title=clean_packet["title"], effect=clean_packet["effect"]),
+        _ev_file("RM_OWN_STORE", title=store_packet["title"], effect=clean_packet["effect"]),
+        _ev_file("RM_OWN_LIVE", title="Check mood transition.", effect=clean_packet["effect"]),
+    ]
+    sel = GW.select_whole_jobs(
+        str(coord),
+        [],
+        hands_off_globs=["src/RimMandrake/rimflow/control.py"],
+        events=events,
+        prose_reader=lambda tid: GW.read_item_prose(str(coord), tid),
+    )
+    elig_ids = [j["item_id"] for j in sel["eligible"]]
+    hb_map = {j["item_id"]: why for j, why in sel["hand_backs"]}
+    assert elig_ids == ["RM_CLEAN_BOILER"], (elig_ids, hb_map)
+    assert hb_map.get("RM_OWN_STORE") == "asks for the control store", hb_map
+    assert hb_map.get("RM_OWN_LIVE") == "asks for a live game", hb_map
+
+    # Also verify select_whole_jobs without ledger events (events=[]) accepts a clean job_prompt(desktop=True)
+    # and refuses a ticket whose own text mentions 'control store'.
+    _, coord_noleg, _ = _make_git_fixture("whole_job_boilerplate_no_ledger")
+    _, pub_noleg = _sync_and_publish()
+    for jn, iid, pt in (
+        ("RM_CLEAN_BOILER-noleg", "RM_CLEAN_BOILER", clean_prompt),
+        ("RM_OWN_STORE-noleg", "RM_OWN_STORE", store_prompt),
+    ):
+        rel = GW.JOBS_REL + "/" + jn
+        jdir = coord_noleg / rel
+        jdir.mkdir(parents=True, exist_ok=True)
+        (jdir / "item.txt").write_text(iid + "\n", encoding="utf-8")
+        (jdir / "prompt.md").write_text(pt, encoding="utf-8")
+        pub_noleg(coord_noleg, "commit " + jn, [rel + "/item.txt", rel + "/prompt.md"])
+    sel_noleg = GW.select_whole_jobs(str(coord_noleg), [], events=[])
+    assert [j["item_id"] for j in sel_noleg["eligible"]] == ["RM_CLEAN_BOILER"], sel_noleg
+    assert {j["item_id"]: w for j, w in sel_noleg["hand_backs"]} == {
+        "RM_OWN_STORE": "asks for the control store",
+    }, sel_noleg
+
+
 def t_unreadable_owner_holds_stop_pickup():
     _, coord, state = _make_git_fixture("holds_unreadable")
     (coord / GW.HELD_MODS_REL).unlink()
@@ -531,6 +668,7 @@ def main():
         t_one_slot_uses_the_whole_job_worker,
         t_only_committed_job_folders_are_admitted,
         t_an_unpublished_whole_job_retries_without_a_new_session,
+        t_whole_job_refusal_reads_only_ticket_text_not_job_prompt_boilerplate,
         t_unreadable_owner_holds_stop_pickup,
     )
     bad = 0

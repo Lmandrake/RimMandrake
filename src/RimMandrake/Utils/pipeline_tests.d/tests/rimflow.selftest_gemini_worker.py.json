@@ -11,7 +11,9 @@
     "src/RimMandrake/rimflow/selftest_gemini_worker_resume.py",
     "infrastructure/agents/gemini_worker/selftest_worker_restarts_on_new_code.py",
     "src/RimMandrake/rimflow/control_copy.py",
-    "src/RimMandrake/rimflow/control_snapshot.py"
+    "src/RimMandrake/rimflow/control_snapshot.py",
+    "src/RimMandrake/rimflow/whole_jobs.py",
+    "src/RimMandrake/rimflow/steering_numbers.py"
   ],
   "_why": "Work Desktop Gemini worker boundary promises"
 }
