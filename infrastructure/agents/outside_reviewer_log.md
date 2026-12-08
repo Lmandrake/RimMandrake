@@ -6154,3 +6154,11 @@ Outcome: CLEAN
 - what: Read `selftest_control_settings.py` whole against `design/specs/2026-11-29-one-control-store/boundary.md` and `control_settings.py`. Closed three Reason-2 test gaps on alias replay and restoration. First, `t_a_canonical_only_journal_materializes_legacy_mirrors` did not test that historical act replay avoids rewriting mirrors. Second, it did not test that mirror metadata follows a newer compatibility restoration. Third, `t_derived_mirror_restorations_preserve_ordinary_before_checks` did not reject mixed alias and non-alias sets with empty `before`. Added tests for all three clauses, saw all three planted faults fail, and passed all 34 tests (`34 of 34` promises). Landed the test fixes on main as `9f0354478cc9`, then marked the file clean at `9f0354478cc`. `gemini_scan_census.py` now reads `RESULT: 6 left of 2356 matched`.
 - landed: main 9f0354478cc9 (test fixes); main (clean record and this log entry)
 - machine: Archmagi (WSL); nothing
+
+
+## SCAN_UNREAD_PIPELINE Step 3 selftests and operations_alarm_stop.json (3 files)   Tue Dec  8 12:47:01 PST 2026
+- files: src/RimMandrake/rimflow/selftest_step_three.py, src/RimMandrake/rimflow/selftest_accept_step_three.py, infrastructure/state/judge_calibration/operations_alarm_stop.json
+- result: TEST GAP
+- what: Read all 3 files whole against `design/specs/2026-12-07-one-decider/step3_every_start_asks_the_router.md` and `fresh_reader.py`. Closed one Reason-2 test gap in `selftest_accept_step_three.py` (`fresh_reader_routes_its_prepared_codex_reader`). That test checked a closed Codex account and mismatched routes, but never an owner hold or pipe stop. Added owner-hold and pipe-stop refusal checks on a mod path. Verified planted faults (dropping mod extraction or `stops`) fail, and real code passes (`9/9` unit, `10/10` acceptance, `8 of 8` promises). `operations_alarm_stop.json` parses cleanly and reads `CALIBRATED` (5/5 planted cases, not stale). Landed the test fix on main as `2cf059b09692` and marked all 3 files clean at `2cf059b0969`. `gemini_scan_census.py` now reads `RESULT: 3 left of 2356 matched`.
+- landed: main 2cf059b09692 (test fix); main (3 clean records and this log entry)
+- machine: Archmagi (WSL); nothing
