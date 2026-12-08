@@ -45,7 +45,7 @@ class Fixture(ExitStack):
 
     def tick(self, close):
         fx = {"pause": lambda _: None, "blocked": lambda _: None, "events": LM.read,
-              "live_runs": lambda _: [], "bundle_of": lambda _: None,
+              "live_runs": lambda _: [], "bundle_of": lambda _: None, "lane_takes": lambda _: False,
               "run_many": lambda *_a, **_k: ({EFFECT: ("holds", "ready")}, {})}
         with patch.object(LE.subprocess, "run", side_effect=close), \
                 patch.object(LE, "_git", return_value=PR.value("test-head")):
@@ -87,14 +87,15 @@ def t_a_close_made_by_the_outcome_checker_is_quiet():
 
 
 def t_a_close_refusal_on_a_closed_ticket_is_quiet():
-    with Fixture() as fixture:
-        def close(argv, **_kwargs):
-            fixture.event("drop", reason="another run settled the ticket")
-            return subprocess.CompletedProcess(argv, 1, "", LE.NOTHING_TO_PUBLISH)
+    for refusal in (LE.NOTHING_TO_PUBLISH, f"close: {ITEM} has not earned its close: guard failed"):
+        with Fixture() as fixture:
+            def close(argv, **_kwargs):
+                fixture.event("drop", reason="another run settled the ticket")
+                return subprocess.CompletedProcess(argv, 1, "", refusal)
 
-        assert fixture.tick(close)["decision"] == "close_refused"
-        assert "NEEDS CONDUCTOR" not in fixture.log_text(), fixture.log_text()
-        fixture.assert_handoff("list_effect", "refused", "dropped", "nobody")
+            assert fixture.tick(close)["decision"] == "close_refused", refusal
+            assert "NEEDS CONDUCTOR" not in fixture.log_text(), (refusal, fixture.log_text())
+            fixture.assert_handoff("list_effect", "refused", "dropped", "nobody")
 
 
 def t_open_tickets_keep_their_legacy_alerts():

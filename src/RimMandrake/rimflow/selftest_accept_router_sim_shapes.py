@@ -49,8 +49,11 @@ def t_stuck_gemini_job_climbs_in_the_sim():
     d, r = run_case("climb_once", True)
     assert r["failed"] == 1 and r["landed_after_a_climb"] == 1, r
     d, r = run_case("climb_top", True)
-    routes = sorted({"%s/%s" % (x["provider"], x["model"]) for x in d.all_runs})
-    assert len(d.all_runs) == 3 and any(x.startswith("claude") for x in routes), routes
+    routes = [(run["provider"], run["model"], run["effort"]) for run in d.all_runs]
+    assert len(routes) == len(set(routes)) == 3, routes
+    first, retry, final = routes
+    assert first[0] == retry[0] == "gemini" and final[0] == "claude", routes
+    assert RD.EF.LEVELS.index(retry[2]) > RD.EF.LEVELS.index(first[2]), routes
 
 
 def t_finished_work_wakes_nobody():

@@ -190,6 +190,19 @@ def t_try_starts_again_after_a_close():
     assert r["try"] == 1, "the first failure after the ticket closed and reopened is try %s" % r["try"]
 
 
+def t_a_ticket_close_settles_its_pending_close_refusal():
+    p = jpath("close_settles_refusal")
+    refusal, _ = w(p, writer="rimflow_close", kind="close refused (a guard)",
+                   outcome="refused", reason="close-refused")
+    assert [r["key"] for r in H.inbox("list_dispatch", path=p, now=T0)] == [refusal["key"]]
+
+    w(p, 1, writer="rimflow_close", kind="ticket closed", outcome="done", reason=None, ticket_state="done")
+
+    stored = H.state(H.read_events(p))[refusal["key"]]
+    assert stored["settled"], stored
+    assert H.inbox("list_dispatch", path=p, now=T0 + dt.timedelta(minutes=1)) == []
+
+
 def t_two_reports_of_one_run_are_one_try():
     p = jpath("onerun")
     a, _ = w(p, writer="work_bundle", kind="bundle refused or stopped", outcome="refused", evidence="run:bundle-31")
@@ -755,6 +768,7 @@ def main():
             t_two_subjects_are_two_cases,
             t_a_record_after_a_settled_one_gets_the_next_try,
             t_try_starts_again_after_a_close,
+            t_a_ticket_close_settles_its_pending_close_refusal,
             t_two_reports_of_one_run_are_one_try,
             t_a_key_is_unique_and_settle_takes_only_a_key,
             t_only_the_receiver_or_the_conductor_settles,
