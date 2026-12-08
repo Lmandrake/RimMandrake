@@ -1,0 +1,22 @@
+{
+  "item": "RIMMANDRAKE_RECORD_ROUTER_REASON_IN_JOURNAL_NOT_PROGRAM_LAUNCH",
+  "effect": null,
+  "title": "The route journal records the work router's reason for each Claude run that the Workshop Pipeline starts: today the field why_chosen of such a start says only 'program launch (list_dispatch)', so nobody can read why the router chose Claude (measured 2026-12-08: RIMMANDRAKE_FIX_LOOK_SCOPING_UNTOUCHED_PASSED_ITEMS went to Claude Sonnet on SteveDesktop at 7:57 AM PST with Gemini preferred, and the journal names no reason). Wanted: detached_helper's journal start line for a list_dispatch launch carries the router's own plan reason for that ticket (the text the plan prints as its why). Acceptance test: a selftest of route_journal and the list_dispatch launch path with a fake launcher: red today (why_chosen equals 'program launch (list_dispatch)'), green after (why_chosen holds the plan's reason text for that ticket); a hand launch and a direct line keep their own text",
+  "out": "",
+  "kind": "gemini",
+  "at": 1796760704.8678398,
+  "attempt": "RIMMANDRAKE_RECORD_ROUTER_REASON_IN_JOURNAL_NOT_PROGRAM_LAUNCH-c3847bd4f1fa463fb63a2109de43467f",
+  "brief": "",
+  "sandbox": null,
+  "provider": "gemini",
+  "model": "gemini-4-neon-high",
+  "account": "agy",
+  "preferred": "Work Desktop",
+  "paths": [],
+  "effort": "high",
+  "direct": true,
+  "whole": true,
+  "mod": null,
+  "route_protocol": 1,
+  "route_reason": "Work Desktop has room (load 11.6 on 16 cores)"
+}
