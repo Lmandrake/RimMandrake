@@ -5677,3 +5677,11 @@ Outcome: CLEAN
 - what: Parsed all 4 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 0 could not look. `validate_patch.py` passed with 0 errors.
 - landed: branch outside-review/DEF_AUDIT_ScavengerEvents (8b9ff3080e7); log on main
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE art-eval-kept-facings boundary and tool_names_unique row (2 files)   Tue Dec  8 07:23:30 PST 2026
+- files: design/specs/2026-12-03-art-eval-kept-facings/boundary.md, src/RimMandrake/Utils/pipeline_tests.d/tests/bridgetools.selftest_tool_names_unique.py.json
+- result: CLEAN
+- what: Read both files whole. Boundary check covered 13 of 13 promises for `art-eval-kept-facings`. `selftest_kept_facing_departure.py` (13 tests) and `selftest_tool_names_unique.py` both passed with 0 failures. Marked both clean at `95c945e1714`. `gemini_scan_census.py` reads `RESULT: 0 left of 2333 matched`.
+- landed: main (2 clean records and this log entry)
+- machine: nothing
