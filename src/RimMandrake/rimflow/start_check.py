@@ -109,7 +109,11 @@ def facts(items, it, now):
 
 
 def _when(t):
-    return datetime.datetime.fromtimestamp(t, datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    try:
+        stamp = datetime.datetime.fromtimestamp(t, datetime.timezone.utc)
+    except (OverflowError, OSError, ValueError):
+        return "%s epoch seconds" % t
+    return stamp.strftime("%Y-%m-%d %H:%M UTC")
 
 
 def ordered_park(d, starter=None):

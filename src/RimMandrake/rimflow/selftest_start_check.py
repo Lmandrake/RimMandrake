@@ -149,6 +149,9 @@ def t_the_tick_facts_give_the_same_answer():
     # the tick's old form: a wait date as epoch seconds, and a dict with fields left out
     assert sc.check_facts({"wait_until": NOW + 60}, NOW).kind == "waiting"
     assert sc.check_facts({"wait_until": NOW - 60}, NOW) is None
+    far = sc.check_facts({"wait_until": 1e20}, NOW)
+    assert far is not None and far.kind == "waiting" and far.until == 1e20, far
+    assert far.why and "\n" not in far.why, far
     assert sc.check_facts({}, NOW) is None and sc.check_facts(None, NOW) is None
 
 
@@ -533,8 +536,11 @@ def t_the_ledger_door_refuses_a_parked_claim_or_start():
     # a run launched with the Conductor's --despite-park passes for that one ticket
     led2 = _parked_led()
     led2.ok("claim", T, extra={"RM_START_DESPITE_PARK": "%s: the Conductor launched it anyway" % T})
+    led2.ok("wait", B, "--until", AHEAD[:10], "--reason", "the system account reset of that date: it moves live steering")
+    n = len(led2.events(B))
     rc, out = led2.cli("claim", B, extra={"RM_START_DESPITE_PARK": "%s: carried for another ticket" % T})
-    assert rc == 0, "an unparked ticket was refused: %s" % out[-300:]
+    assert rc != 0 and "unwait" in out, "a pass for another ticket let a parked claim through: %s" % out[-400:]
+    assert len(led2.events(B)) == n, "a refused claim wrote an event"
     # a dated wait ahead is refused the same way
     led3 = Led()
     led3.file(T)
