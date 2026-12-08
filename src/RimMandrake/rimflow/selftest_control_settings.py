@@ -2076,12 +2076,43 @@ def _presence_rows(db):
 def t_a_canonical_only_journal_materializes_legacy_mirrors(tmp):
     with patch.object(S, "DECLARATIONS", PRODUCTION_DECLARATIONS), patch.object(S, "RULES", PRODUCTION_RULES):
         db, canonical = _legacy_presence_store(tmp)
-        S.set_values({canonical: 21}, "canonical-only act updates derived mirrors", p=db)
+        canonical_act = S.set_values({canonical: 21}, "canonical-only act updates derived mirrors", p=db)
         source = tmp / "canonical-only.jsonl"
         C.export_acts(source, p=db)
         restored = tmp / "restored.db"
         S.restore(source, restored)
         assert _presence_rows(restored) == _presence_rows(db), (_presence_rows(restored), _presence_rows(db))
+        # Historical states are not rewritten during ordinary act replay: a pre-alias write whose before
+        # matches the historical mirror value still replays, then post-replay materialization derives the mirror.
+        hist_db = tmp / "historical-seq.db"
+        S.restore(source, hist_db)
+        with C.txn(hist_db) as conn:
+            C._act(conn, "set", "settings", {"slot_allocator.presence.bench_min": 20},
+                   {"slot_allocator.presence.bench_min": 25}, "historical pre-alias bench_min edit")
+        hist_source = tmp / "historical-seq.jsonl"
+        C.export_acts(hist_source, p=hist_db)
+        hist_restored = tmp / "historical-seq-restored.db"
+        S.restore(hist_source, hist_restored)
+        assert _presence_rows(hist_restored) == _presence_rows(db), (
+            _presence_rows(hist_restored), _presence_rows(db))
+        # Mirror metadata follows the latest identical compatibility restoration when it is newer than the
+        # canonical write (not overwritten back to the older canonical act).
+        mirrors = {name: 21 * factor for name, (_source, factor) in S.SETTING_ALIASES.items()}
+        with C.txn(db) as conn:
+            conn.executemany("DELETE FROM settings WHERE name=?", [(name,) for name in mirrors])
+            compat_act = C._act(conn, "set", "settings", {}, mirrors, "latest identical compatibility restoration")
+            conn.executemany("INSERT INTO settings(name,value,rev,act) VALUES(?,?,?,?)",
+                             [(name, S._json(value), compat_act["rev"], compat_act["id"])
+                              for name, value in mirrors.items()])
+        compat_source = tmp / "compat-latest.jsonl"
+        C.export_acts(compat_source, p=db)
+        compat_restored = tmp / "compat-latest-restored.db"
+        S.restore(compat_source, compat_restored)
+        got = _presence_rows(compat_restored)
+        assert got == _presence_rows(db), (got, _presence_rows(db))
+        assert got[canonical] == (21, canonical_act["rev"], canonical_act["id"])
+        for name, value in mirrors.items():
+            assert got[name] == (value, compat_act["rev"], compat_act["id"]), (name, got[name], compat_act)
 
 
 def t_derived_mirror_restorations_preserve_ordinary_before_checks(tmp):
@@ -2117,6 +2148,7 @@ def t_derived_mirror_restorations_preserve_ordinary_before_checks(tmp):
             refused(C.Refused, lambda: S.restore(broken, tmp / (label + ".db")))
         rejects(1, "before", {canonical: 999}, "ordinary-before-mismatch")
         rejects(2, "after", {**mirrors, "slot_allocator.presence.bench_min": 99}, "wrong-derived-mirror")
+        rejects(2, "after", {**mirrors, canonical: 21}, "mixed-canonical-and-mirrors")
         rejects(3, "before", dict.fromkeys(mirrors, 999), "non-null-alias-before-mismatch")
 
 
