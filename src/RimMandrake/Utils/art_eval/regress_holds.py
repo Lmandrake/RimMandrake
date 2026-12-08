@@ -12,6 +12,7 @@ as the judge seeing this one). Exit 1 otherwise, with the reason. Exit 2 when it
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 import sys
 from pathlib import Path
@@ -20,11 +21,32 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 
+def _instant(at) -> dt.datetime:
+    try:
+        return dt.datetime.fromisoformat(str(at)).astimezone(dt.timezone.utc)
+    except (TypeError, ValueError):
+        return dt.datetime.min.replace(tzinfo=dt.timezone.utc)
+
+
 def blocking_codes(rec: dict) -> set:
-    out = set()
-    for side in ("opus", "gpt"):
-        det = (rec.get(side) or {}).get("detail") or {}
-        out |= {f.get("code") for f in det.get("blocking") or [] if isinstance(f, dict)}
+    """Codes that blocked this decision (matching policy.regen_findings): unsettled Opus blocking findings,
+    Opus gross findings, GPT's own blocking findings, or deterministic-gate regen findings when no model ran."""
+    dec = rec.get("decision")
+    if dec == "ACCEPT" or (isinstance(dec, str) and dec.startswith("HOLD_")):
+        return set()
+    opus_det = (rec.get("opus") or {}).get("detail") or {}
+    gpt_det = (rec.get("gpt") or {}).get("detail") or {}
+    op_blocking = opus_det.get("blocking") or []
+    if isinstance(gpt_det.get("unsettled"), list):
+        unsettled = set(gpt_det["unsettled"])
+        op_blocking = [f for i, f in enumerate(op_blocking, 1) if f"K{i}" in unsettled]
+    out = {f.get("code") for f in op_blocking if isinstance(f, dict)}
+    out |= {f.get("code") for f in (opus_det.get("gross") or []) if isinstance(f, dict)}
+    out |= {f.get("code") for f in (gpt_det.get("blocking") or []) if isinstance(f, dict)}
+    if rec.get("opus") is None and rec.get("gpt") is None:
+        regen = rec.get("regen") or {}
+        if isinstance(regen, dict):
+            out |= {c for c in (regen.get("findings") or []) if isinstance(c, str)}
     return out - {None}
 
 
@@ -44,11 +66,11 @@ def verdict(rows_needed: list, codes: set, state: Path | None = None, current: t
             d = json.loads(p.read_text())
         except (OSError, ValueError):
             continue
-        if d.get("versions_key") == vk:
-            runs.append((str(d.get("at")), p.name, d))
+        if isinstance(d, dict) and d.get("versions_key") == vk:
+            runs.append((_instant(d.get("at")), p.name, str(d.get("at") or ""), d))
     if not runs:
         return 1, f"no regression run on the current versions ({vk[:20]}…): run `runner.py regress`"
-    at, name, d = max(runs)
+    _, name, at, d = max(runs, key=lambda x: (x[0], x[1]))
     rows = d.get("rows") or []
     if len(rows) != n_specs:
         return 1, f"{name} judged {len(rows)} rows; the set has {n_specs}: run `runner.py regress` again"
@@ -59,12 +81,13 @@ def verdict(rows_needed: list, codes: set, state: Path | None = None, current: t
     if bad:
         return 1, f"{name}: rows fail with no open miss named: {bad}"
     recs = {}
-    dec = state / "runs" / d.get("run", "") / "decisions.jsonl"
-    if codes and dec.is_file():
+    run_id = d.get("run")
+    dec = state / "runs" / run_id / "decisions.jsonl" if isinstance(run_id, str) and run_id else None
+    if codes and dec is not None and dec.is_file():
         for line in dec.read_text().splitlines():
             if line.strip():
                 r = json.loads(line)
-                recs[r.get("subject")] = r
+                recs.setdefault(r.get("subject"), []).append(r)
     for subj in rows_needed:
         hit = [r for r in rows if r.get("subject") == subj]
         if not hit:
@@ -72,9 +95,14 @@ def verdict(rows_needed: list, codes: set, state: Path | None = None, current: t
         if not all(r.get("pass") for r in hit):
             return 1, f"{name}: {subj} row failed ({[r.get('got') for r in hit]})"
         if codes:
-            seen = blocking_codes(recs.get(subj) or {})
-            if not seen & codes:
-                return 1, f"{name}: {subj} was refused, but on {sorted(seen) or 'no blocking code'}, none of {sorted(codes)}"
+            subj_recs = recs.get(subj) or []
+            if not subj_recs:
+                return 1, f"{name}: {subj} has no decision record to check blocking codes {sorted(codes)}"
+            for rec in subj_recs:
+                seen = blocking_codes(rec)
+                if not seen & codes:
+                    got = rec.get("decision") or hit[0].get("got") or "unknown"
+                    return 1, f"{name}: {subj} ({got}) blocked on {sorted(seen) or 'no blocking code'}, none of {sorted(codes)}"
     return 0, f"{name} ({at}): {d.get('passed')}/{d.get('total')} on the current versions, the rest are named misses"
 
 
@@ -84,7 +112,8 @@ def main(argv=None) -> int:
     ap.add_argument("--codes", default="", help="each --rows subject must block on one of these codes")
     a = ap.parse_args(argv)
     try:
-        rc, why = verdict([x for x in a.rows.split(",") if x], {x for x in a.codes.split(",") if x})
+        rc, why = verdict([x.strip() for x in a.rows.split(",") if x.strip()],
+                          {x.strip() for x in a.codes.split(",") if x.strip()})
     except Exception as e:  # noqa: BLE001 - could not look is its own exit
         print(f"regress_holds: COULD NOT LOOK: {e}")
         return 2

@@ -77,14 +77,15 @@ def regress_holds_checks():
     """regress_holds.py, the item's judge of done, on planted regression runs."""
     import regress_holds as RH
 
-    def state(td: Path, rows, key="K", blocking=None) -> Path:
+    def state(td: Path, rows, key="K", blocking=None, records=None) -> Path:
         (td / "regression_runs").mkdir(parents=True)
         (td / "runs" / "r1").mkdir(parents=True)
         (td / "regression_runs" / "r1.json").write_text(json.dumps(
             {"versions_key": key, "run": "r1", "at": "2026-11-26T00:00:00", "passed": 0, "total": len(rows), "rows": rows}))
-        (td / "runs" / "r1" / "decisions.jsonl").write_text("".join(json.dumps(
-            {"subject": s, "opus": {"detail": {"blocking": [{"code": c} for c in cs]}}}) + "\n"
-            for s, cs in (blocking or {}).items()))
+        recs = records if records is not None else [
+            {"subject": s, "opus": {"detail": {"blocking": [{"code": c} for c in cs]}}}
+            for s, cs in (blocking or {}).items()]
+        (td / "runs" / "r1" / "decisions.jsonl").write_text("".join(json.dumps(r) + "\n" for r in recs))
         return td
 
     def row(subj, ok=True, got="REGEN", unmeasured=False, miss=None):
@@ -101,12 +102,78 @@ def regress_holds_checks():
         ("a bird refused on another code does not count", 1, [row("RM_Bird"), row("RM_X")], "K", {"RM_Bird": ["STYLE_OFF"]}),
         ("a run on older versions is not read", 1, [row("RM_Bird"), row("RM_X")], "OLD", {"RM_Bird": ["FLYER_WING_BAKED"]}),
         ("a missing bird row does not hold", 1, [row("RM_X"), row("RM_Y")], "K", {}),
+        ("a partial run with fewer rows than the set does not hold", 1, [row("RM_Bird")], "K",
+         {"RM_Bird": ["FLYER_WING_BAKED"]}),
     ]
     for name, want, rows, key, blocking in cases:
         with tempfile.TemporaryDirectory() as td:
             rc, why = RH.verdict(["RM_Bird"], {"FLYER_WING_BAKED"}, state=state(Path(td), rows, key, blocking),
                                  current=(2, "K"))
         check("regress_holds: " + name, rc == want, why)
+
+    # GPT-refuted Opus concerns must not count as blocking; unsettled, gross and gate codes must count.
+    refuted_rec = {
+        "subject": "RM_Bird", "decision": "REGEN",
+        "opus": {"detail": {"blocking": [{"code": "FLYER_WING_BAKED"}, {"code": "STYLE_OFF"}], "gross": []}},
+        "gpt": {"detail": {"unsettled": ["K2"], "blocking": []}},
+    }
+    accepted_rec = {
+        "subject": "RM_Good", "decision": "ACCEPT",
+        "opus": {"detail": {"blocking": [{"code": "DESC_MISS"}], "gross": []}},
+        "gpt": {"detail": {"unsettled": [], "blocking": []}},
+    }
+    gross_rec = {
+        "subject": "RM_Bird", "decision": "REGEN",
+        "opus": {"detail": {"blocking": [], "gross": [{"code": "X_WRONG"}]}},
+        "gpt": None,
+    }
+    gate_rec = {
+        "subject": "RM_Bird", "decision": "REGEN",
+        "opus": None, "gpt": None, "regen": {"findings": ["F_FACING_TRUTH"]},
+    }
+    gpt_own_rec = {
+        "subject": "RM_Bird", "decision": "REGEN",
+        "opus": {"detail": {"blocking": [{"code": "STYLE_OFF"}], "gross": []}},
+        "gpt": {"detail": {"unsettled": [], "blocking": [{"code": "FLYER_WING_BAKED"}]}},
+    }
+    record_cases = [
+        ("GPT-refuted Opus code does not count as blocking", 1, ["RM_Bird"], {"FLYER_WING_BAKED"},
+         [row("RM_Bird"), row("RM_X")], [refuted_rec]),
+        ("unsettled Opus code still counts after GPT refutes another", 0, ["RM_Bird"], {"STYLE_OFF"},
+         [row("RM_Bird"), row("RM_X")], [refuted_rec]),
+        ("accepted row with GPT-refuted Opus code does not count as blocking", 1, ["RM_Good"], {"DESC_MISS"},
+         [{"subject": "RM_Good", "expect": "ACCEPT", "got": "ACCEPT", "pass": True, "unmeasured": False}, row("RM_X")],
+         [accepted_rec]),
+        ("Opus gross code counts as blocking", 0, ["RM_Bird"], {"X_WRONG"},
+         [row("RM_Bird"), row("RM_X")], [gross_rec]),
+        ("deterministic gate refusal code counts as blocking", 0, ["RM_Bird"], {"F_FACING_TRUTH"},
+         [row("RM_Bird"), row("RM_X")], [gate_rec]),
+        ("GPT own blocking code counts as blocking", 0, ["RM_Bird"], {"FLYER_WING_BAKED"},
+         [row("RM_Bird"), row("RM_X")], [gpt_own_rec]),
+        ("a requested --rows subject failing with known_miss does not hold", 1, ["RM_Bird"], set(),
+         [row("RM_Bird", ok=False, got="ACCEPT", miss="CL-001"), row("RM_X")], []),
+        ("a row with no decision record does not satisfy --codes", 1, ["RM_Bird"], {"FLYER_WING_BAKED"},
+         [row("RM_Bird"), row("RM_X")], []),
+    ]
+    for name, want, needed, want_codes, rows, recs in record_cases:
+        with tempfile.TemporaryDirectory() as td:
+            rc, why = RH.verdict(needed, want_codes, state=state(Path(td), rows, "K", records=recs), current=(2, "K"))
+        check("regress_holds: " + name, rc == want, why)
+
+    # Newest run is chosen by UTC instant, not text order (DST fallback: -08:00 is newer than -07:00).
+    with tempfile.TemporaryDirectory() as td:
+        t = Path(td)
+        (t / "regression_runs").mkdir(parents=True)
+        (t / "runs" / "r_old").mkdir(parents=True)
+        (t / "runs" / "r_new").mkdir(parents=True)
+        (t / "regression_runs" / "r_old.json").write_text(json.dumps({
+            "versions_key": "K", "run": "r_old", "at": "2026-11-01T01:30:00-07:00",
+            "passed": 2, "total": 2, "rows": [row("RM_Bird"), row("RM_X")]}))
+        (t / "regression_runs" / "r_new.json").write_text(json.dumps({
+            "versions_key": "K", "run": "r_new", "at": "2026-11-01T01:15:00-08:00",
+            "passed": 1, "total": 2, "rows": [row("RM_Bird"), row("RM_X", ok=False, got="ACCEPT")]}))
+        rc, why = RH.verdict(["RM_Bird"], set(), state=t, current=(2, "K"))
+    check("regress_holds: newest run compares UTC instants across timezone offsets", rc == 1, why)
 
 
 def main() -> int:
