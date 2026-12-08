@@ -97,6 +97,9 @@ def t_an_end_that_needs_reading_names_why():
     check(k == R.READ and any("empty" in w for w in why), "an empty last message reads", (k, why))
     k, why = R.classify({"kind": "clone_return", "unit": u, "bundle": "/b/x", "steps": ["sync FAILED: no remote"]})
     check(k == R.READ and len(why) == 2, "a bundle and a failed step each name a reason", (k, why))
+    k, why = R.classify({"kind": "clone_return", "unit": u, "kept": "/clones/kept", "steps": ["sync exit 0"]})
+    check(k == R.READ and any("clone was KEPT" in w and "/clones/kept" in w for w in why),
+          "a kept clone alone reads and names the clone", (k, why))
     k, why = R.classify({"kind": "slender", "unit": "rm-codex-job-1", "status": "done"})
     check(k == R.READ and "clean-up" in why[-1], "a Codex or Gemini job end reads: its clean-up is the Conductor's",
           (k, why))

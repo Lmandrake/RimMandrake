@@ -917,6 +917,14 @@ def t_a_mod_build_never_goes_to_the_work_desktop():
         fx["whole_room"] = room
         local = []
         fx["codex_launch"] = lambda iid, job_dir: local.append(iid) or (0, "", "rm-gemini-job-local")
+        pinned = CL.send(ITEM, provider="gemini", host=WJ.WORK_DESKTOP, cfg=cfg, fx=fx, now=NOW,
+                         routed=True, build_mod="UtilityCreatures")
+        assert pinned["decision"] == "queued" and "offline pipeline work" in pinned["why"], pinned
+        assert LD.saved_status("state.json")["codex_lane"]["items"][ITEM]["state"] == "queued"
+        assert not local and not calls, (local, calls)
+
+        # Start with an empty lane for the independent unpinned send.
+        LD._write(str(Path(directory, "state.json")), {"codex_lane": {"items": {}}})
         reply = CL.send(ITEM, provider="gemini", cfg=cfg, fx=fx, now=NOW, routed=True, build_mod="UtilityCreatures")
         assert reply["decision"] == "queued" and reply["host"] == WR.ARCH and local == [ITEM], (reply, local)
         assert LD.saved_status("state.json")["codex_lane"]["items"][ITEM]["request"]["build_mod"] == "UtilityCreatures"
