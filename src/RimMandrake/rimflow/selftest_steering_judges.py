@@ -146,11 +146,11 @@ class SteeringJudges(unittest.TestCase):
             self.assertEqual(len(out["repaired_room_files"]), limit)
 
     def test_judge_bar_refusals(self):
+        refusal = {"clause": "B1", "observed": "returns wrong number on input", "criterion_verdict": "sound",
+                   "key": {"line_item": "B1", "target_id": "case", "fault_class": "wrong value"}}
         for limit in (1, 4):
             self.set("judge.bar_refusals", limit)
             neutral = []
-            refusal = {"clause": "B1", "observed": "returns wrong number on input", "criterion_verdict": "sound",
-                       "key": {"line_item": "B1", "target_id": "case", "fault_class": "wrong value"}}
             out = JB.run_judge_loop(str(self.root), "Foo", "blind_round", "a" * 40, ["B1"], str(self.root),
                                     "roles/code_review.md", {"B1": "works"},
                                     lambda **kw: {"verdict": "REFUSE", "actor": "judge", "writer": "JUDGE.J1",
@@ -159,6 +159,25 @@ class SteeringJudges(unittest.TestCase):
                                     prior_bar_refusals={"B1": limit - 1})
             self.assertEqual(len(neutral), 1)
             self.assertEqual(len(out["alarms"]), 1)
+        self.set("judge.bar_refusals", 4)
+        neutral = []
+        verdicts = iter([
+            {"verdict": "REFUSE", "actor": "judge", "writer": "JUDGE.J1", "refusals": [refusal]},
+            {"verdict": "PASS", "actor": "judge", "writer": "JUDGE.J2"},
+        ])
+        fixer = str(self.root / "fixer")
+        out = JB.run_judge_loop(str(self.root), "Foo", "blind_round", "a" * 40, ["B1"], str(self.root / "room"),
+                                "roles/code_review.md", {"B1": "works"},
+                                lambda **kw: next(verdicts),
+                                mod_fixer_fn=lambda *a, **kw: {
+                                    "published_from": fixer, "commit": "b" * 40,
+                                    "red_on_judged": True, "green_on_fix": True, "files": [],
+                                },
+                                neutral_fixer_fn=lambda *a: (neutral.append(a) or {"criterion_verdict": "flawed"}),
+                                fixer_clone=fixer,
+                                prior_bar_refusals={"B1": 2})
+        self.assertEqual(neutral, [])
+        self.assertEqual(out["alarms"], [])
 
     def test_judge_fixer_context_tokens(self):
         self.set("judge.fixer_context_tokens", 10)

@@ -168,6 +168,14 @@ def t_a_next_version_challenges_only_new_or_changed_bars(root):
     ex = M.read_exit(root, MOD, 1)
     check(ex["state"] == "met", "the exit reads met with the bars in scope green and A and D not challenged (%s)"
           % M.reasons_said(ex["why"]))
+    summary = os.path.join(root, "design", "concepts", MOD, M.BLIND_DIR, "cycle_1", "SUMMARY.md")
+    with open(summary, "w") as f:
+        f.write("# cycle 1\n\n## Exit\noffline_bars: {A: red, B: green, C: green, E: green}\n"
+                "problems_open: 0\nexit_met: true\n")
+    ex_red = M.read_exit(root, MOD, 1)
+    check(ex_red["state"] == "met",
+          "an out-of-scope offline bar reading red in the Exit block does not hold the exit (%s)"
+          % M.reasons_said(ex_red["why"]))
     tt = table()
     tt["tests"]["T_A"]["reads"] = ["k.cs", "k2.cs"]
     make(root, tt=tt)

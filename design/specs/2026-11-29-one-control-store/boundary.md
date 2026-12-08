@@ -223,6 +223,13 @@ Group 3 (his answer to decision 2: all three groups):
   It writes the current values of the step back into the old file form, and the revert of the step's commit then puts
   back the old readers. The test runs the step, sets a value, runs the undo, and shows decisions equal to the
   decisions before the step, with the value set.
+- **a-live-row-is-retired-only-after-published-code-no-longer-needs-it.** A work clone cannot remove a live settings row
+  while `origin/main` declares a reader that needs that row. Alias metadata is a unit projection when the published
+  code declares the alias mapping; the projected value then needs only its canonical row. The retirement act checks
+  the published declarations before deleting alias rows. An unreadable published declaration refuses the act.
+  `src/RimMandrake/rimflow/selftest_control_settings.py::t_a_live_row_is_retired_only_after_published_code_no_longer_needs_it`
+  stages a work clone and isolated store. The test refuses premature removal, allows removal after publication,
+  and refuses removal when the published declarations cannot be read.
 
 ## NAMED EXCEPTIONS
 
@@ -263,14 +270,6 @@ Group 3 (his answer to decision 2: all three groups):
   `SettingUnreadable` (a stop), never a default.
 - **the range of each setting.** Each declaration names its own range, with its danger and evidence beside it
   (a-setting-is-declared-in-code). A range with no danger is refused at import.
-
-- **a-live-row-is-retired-only-after-published-code-no-longer-needs-it.** A work clone cannot remove a live settings row
-  while `origin/main` declares a reader that needs that row. Alias metadata is a unit projection when the published
-  code declares the alias mapping; the projected value then needs only its canonical row. The retirement act checks
-  the published declarations before deleting alias rows. An unreadable published declaration refuses the act.
-  `src/RimMandrake/rimflow/selftest_control_settings.py::t_a_live_row_is_retired_only_after_published_code_no_longer_needs_it`
-  stages a work clone and isolated store. The test refuses premature removal, allows removal after publication,
-  and refuses removal when the published declarations cannot be read.
 
 ## LIFE CYCLES (a move not listed here is a defect)
 
