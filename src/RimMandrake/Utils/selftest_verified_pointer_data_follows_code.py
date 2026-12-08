@@ -58,6 +58,29 @@ def main():
     want, why = VP._wanted(repo, pointer, git(repo, "rev-parse", "HEAD"))
     check(why is None, "no refusal for a testing policy data-only change (%r)" % why)
     check(js not in want, "testing_policy.json alone, its code unchanged, stays at HEAD")
+
+    # 2026-12-08 blind read of 88faedc870: modledger.json and dispatcher_schedule.json moved values to the store too, with
+    # no RULES_OF pair; the held modledger.py raised KeyError and the held seat_restart.py read the quiet restart as off.
+    # dispatcher_schedule.json has two readers: a change to either holds it.
+    mp, mj = "src/RimMandrake/rimflow/modledger.py", "src/RimMandrake/rimflow/modledger.json"
+    dp, sp = "src/RimMandrake/rimflow/dispatcher.py", "src/RimMandrake/rimflow/seat_restart.py"
+    dj = "src/RimMandrake/rimflow/dispatcher_schedule.json"
+    for rel in (mp, mj, dp, sp, dj):
+        put(repo, rel, "old\n")
+    git(repo, "add", "-A"); git(repo, "commit", "-qm", "pointer two")
+    pointer = git(repo, "rev-parse", "HEAD")
+    put(repo, mp, "new\n"); put(repo, mj, "new\n"); put(repo, sp, "new\n"); put(repo, dj, "new\n")  # dispatcher.py unchanged
+    git(repo, "add", "-A"); git(repo, "commit", "-qm", "head two")
+    want, why = VP._wanted(repo, pointer, git(repo, "rev-parse", "HEAD"))
+    check(why is None, "no refusal for the modledger/schedule change (%r)" % why)
+    check(mj in want, "modledger.json is held with modledger.py (got %s)" % sorted(want))
+    check(dj in want, "dispatcher_schedule.json is held when seat_restart.py, one of its readers, changed (got %s)"
+          % sorted(want))
+    git(repo, "restore", "--source", pointer, "--", mp, sp)
+    git(repo, "add", "-A"); git(repo, "commit", "-qm", "data only")
+    want, why = VP._wanted(repo, pointer, git(repo, "rev-parse", "HEAD"))
+    check(mj not in want and dj not in want, "modledger.json and dispatcher_schedule.json alone stay at HEAD (got %s)"
+          % sorted(want))
     print("FAIL" if FAILS else "PASS", "selftest_verified_pointer_data_follows_code")
     return 1 if FAILS else 0
 

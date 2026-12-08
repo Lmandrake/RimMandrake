@@ -47,9 +47,15 @@ CODE_SUFFIXES = (".py", ".sh")
 # 2026-12-08: testing_policy.json moved its values to the control store (store_setting) at 88faedc870 while the runner
 # clone's testing_policy.py was held at the older verified bytes; the old code read the new file as "missing value" and
 # rm-selftests-nightly-catchup failed every hour. list_dispatch.json carries the same store_setting form.
-RULES_OF = {"src/RimMandrake/Utils/ops_watch_rules.json": "src/RimMandrake/Utils/ops_watch.py",
-            "src/RimMandrake/rimflow/testing_policy.json": "src/RimMandrake/rimflow/testing_policy.py",
-            "src/RimMandrake/rimflow/list_dispatch.json": "src/RimMandrake/rimflow/list_dispatch.py"}
+# 2026-12-08 (blind read of 88faedc870): modledger.json (held modledger.py raised KeyError on lease_idle_minutes) and
+# dispatcher_schedule.json (held seat_restart.py took backstop_quiet_tokens=0, the quiet restart silently off) had no pair.
+# A file with several readers names them all: a change to any one holds the file.
+RULES_OF = {"src/RimMandrake/Utils/ops_watch_rules.json": ("src/RimMandrake/Utils/ops_watch.py",),
+            "src/RimMandrake/rimflow/testing_policy.json": ("src/RimMandrake/rimflow/testing_policy.py",),
+            "src/RimMandrake/rimflow/list_dispatch.json": ("src/RimMandrake/rimflow/list_dispatch.py",),
+            "src/RimMandrake/rimflow/modledger.json": ("src/RimMandrake/rimflow/modledger.py",),
+            "src/RimMandrake/rimflow/dispatcher_schedule.json": ("src/RimMandrake/rimflow/dispatcher.py",
+                                                                 "src/RimMandrake/rimflow/seat_restart.py")}
 # budget: danger=a hung git call holds a tick's sync; ends no work: the call fails and the sync says so; longest=2.5 s
 # budget: (seat_sync in the dispatch clone, fetch included, 2026-11-26)
 GIT_S = 300
@@ -364,7 +370,7 @@ def _wanted(repo, pointer, head):
         if pmode in ("100644", "100755"):
             changed[path] = {"p": pblob, "h": hblob if hblob.strip("0") else None, "mode": pmode}
     return {path: entry for path, entry in changed.items()
-            if is_code(path) or (RULES_OF.get(path) in changed and is_code(RULES_OF[path]))}, None
+            if is_code(path) or any(c in changed and is_code(c) for c in RULES_OF.get(path, ()))}, None
 
 
 def _set_file(repo, path, wanted, current):
@@ -452,7 +458,7 @@ def plan_overlay(g, head, target, root=None):
     incoming = old if head == target else g.entries(target, paths)
     snapshots, hand = {}, []
     for path in sorted(paths, key=lambda p: p in RULES_OF):
-        if RULES_OF.get(path) in hand:
+        if any(c in hand for c in RULES_OF.get(path, ())):
             wanted.pop(path, None)
             if path not in previous:
                 continue
