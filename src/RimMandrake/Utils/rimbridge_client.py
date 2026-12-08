@@ -306,6 +306,23 @@ def _reply_dict(out):
     return out, False
 
 
+def _no_frame_reasons(rs):
+    """The named reasons a jawa/render_state read gives for a window that does not present (Win32Window.UpdateOcclusion:
+    IsIconic || SessionLocked || DisplayOff || IsCloakedByShell; a zero surface also stops frames). The read has no
+    cloak field, so an occluded window with none of the others reads 'occluded, cause unread (a shell cloak?)'."""
+    out = []
+    if "minimi" in str(rs.get("windowState") or "").lower():
+        out.append("minimized")
+    if rs.get("sessionLocked") is True:
+        out.append("session locked")
+    if rs.get("displayOff") is True:
+        guard = rs.get("guard") if isinstance(rs.get("guard"), dict) else {}
+        out.append("console display off, render guard %s" % ("on" if guard.get("on") else "off"))
+    if rs.get("surfaceWidth") == 0 or rs.get("surfaceHeight") == 0:
+        out.append("window surface has zero size")
+    return out or ["occluded, cause unread (a shell cloak?)"]
+
+
 def _rewrap(out, d, wrapped):
     if not wrapped:
         return d
@@ -1667,30 +1684,31 @@ class RimBridge:
 
     def _explain_shot_timeout(self, out):
         """RIMMANDRAKE_FIX_STEVE_TWO_SCREENSHOT_NEVER_WRITTEN_ON_WAYLITH: on RimWorld 1.7 (Waylith) a screenshot is written
-        only from a rendered frame, and a window that does not present (minimized, session locked, console display off,
-        cloaked by the shell) runs the game update but renders nothing, so the bridge answers SHOT_TIMEOUT_TEXT. That
-        reply gets the window's render state (jawa/render_state) and the named reason in its message, so a run that
-        could not look says why. The reply stays a failure; a render state that cannot be read is said to be unread."""
+        only from a rendered frame, and a window that does not present (minimized, session locked, console display off
+        with the render guard off, cloaked by the shell) runs the game update but renders nothing, so the bridge answers
+        SHOT_TIMEOUT_TEXT (JawaBenchRenderGuard.cs holds the proof). That reply gets the window's render state
+        (jawa/render_state action=read) and the named reason in its message, so a run that could not look says why. The
+        reply stays a failure; a render state that cannot be read is said to be unread."""
         d, wrapped = _reply_dict(out)
         if not isinstance(d, dict) or d.get("success") is not False or SHOT_TIMEOUT_TEXT not in str(d.get("message")):
             return out
         try:
-            rs = _reply_dict(self._call_one("jawa/render_state", {}, check=False))[0]
+            rs = _reply_dict(self._call_one("jawa/render_state", {"action": "read"}, check=False))[0]
         except RimBridgeError as ex:
             rs = {"success": False, "message": str(ex)}
         d = dict(d)
         if not isinstance(rs, dict) or rs.get("success") is not True:
-            why = (rs.get("message") or rs.get("error")) if isinstance(rs, dict) else rs
+            why = (rs.get("message") or rs.get("readError") or rs.get("error")) if isinstance(rs, dict) else rs
             d["message"] = "%s (render state unread: %s)" % (d.get("message"), why)
+            return _rewrap(out, d, wrapped)
+        d["renderState"] = rs
+        if rs.get("shouldPresent") is False:
+            d["message"] = "%s The game window draws no frames (%s): RimWorld 1.7 writes a screenshot only from a " \
+                "rendered frame." % (d.get("message"), ", ".join(_no_frame_reasons(rs)))
+        elif rs.get("shouldPresent") is True:
+            d["message"] = "%s The game window presents frames: the cause is not occlusion." % d.get("message")
         else:
-            d["renderState"] = rs
-            if rs.get("presenting") is False:
-                d["message"] = "%s The game window draws no frames (%s): RimWorld 1.7 writes a screenshot only from a " \
-                    "rendered frame." % (d.get("message"), ", ".join(rs.get("reasons") or []) or "reason unread")
-            elif rs.get("presenting") is True:
-                d["message"] = "%s The game window presents frames: the cause is not occlusion." % d.get("message")
-            else:
-                d["message"] = "%s (render state: %s engine, presenting unread)" % (d.get("message"), rs.get("engine"))
+            d["message"] = "%s (render state: waylith=%s, shouldPresent unread)" % (d.get("message"), rs.get("waylith"))
         return _rewrap(out, d, wrapped)
 
     def _settle_load_ready(self, params, out, sleep=time.sleep, clock=time.monotonic):

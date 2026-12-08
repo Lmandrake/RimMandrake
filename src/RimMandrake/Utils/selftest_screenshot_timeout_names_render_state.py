@@ -26,12 +26,17 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rimbridge_client as C  # noqa: E402
 
 FAILS = []
+SENT = []
 TIMEOUT = {"success": False, "message": "Timed out waiting for RimWorld to finish writing the screenshot file.",
            "expectedPath": "D:\\x\\Screenshots\\a.png"}
-LOCKED = {"success": True, "engine": "waylith", "presenting": False, "occluded": True, "sessionLocked": True,
-          "displayOff": False, "cloaked": False, "minimized": False, "noRenderForSeconds": 812.4,
-          "reasons": ["session locked"], "readErrors": []}
-SHOWN = {"success": True, "engine": "waylith", "presenting": True, "occluded": False, "reasons": [], "readErrors": []}
+# the existing companion read (JawaBenchRenderGuard.cs, jawa/render_state action=read)
+LOCKED = {"success": True, "action": "read", "waylith": True, "shouldPresent": False, "isOccluded": True,
+          "surfaceWidth": 1280, "surfaceHeight": 720, "windowState": "Normal", "displayOff": False, "sessionLocked": True,
+          "readError": None, "guard": {"installed": True, "on": True}}
+DARK = dict(LOCKED, sessionLocked=False, displayOff=True, guard={"installed": True, "on": False})
+MINI = dict(LOCKED, sessionLocked=False, windowState="Minimized", surfaceWidth=0, surfaceHeight=0)
+CLOAK = dict(LOCKED, sessionLocked=False)
+SHOWN = dict(LOCKED, shouldPresent=True, isOccluded=False, sessionLocked=False)
 
 
 def check(ok, msg, detail=""):
@@ -49,6 +54,7 @@ def run(tool, shot_reply, state_reply):
     def req(method, p=None):
         name = (p or {}).get("name")
         sent.append(name)
+        SENT.append((name, (p or {}).get("arguments")))
         if name == "jawa/render_state":
             if isinstance(state_reply, Exception):
                 raise state_reply
@@ -62,6 +68,7 @@ def run(tool, shot_reply, state_reply):
 r, sent = run("rimworld/screenshot_cell_rect", TIMEOUT, LOCKED)
 check(isinstance(r.get("renderState"), dict) and r["renderState"].get("sessionLocked") is True,
       "a 1.7 screenshot timeout carries the window's render state", r)
+check(("jawa/render_state", {"action": "read"}) in SENT, "the read asks jawa/render_state for action=read", SENT)
 check("session locked" in str(r.get("message")) and "draws no frames" in str(r.get("message")),
       "the message names why the window draws no frames", r.get("message"))
 check(r.get("success") is False, "the reply stays a failure (a named cause is not a capture)", r.get("success"))
@@ -69,8 +76,13 @@ check(r.get("success") is False, "the reply stays a failure (a named cause is no
 r, _ = run("rimworld/take_screenshot", TIMEOUT, LOCKED)
 check("session locked" in str(r.get("message")), "rimworld/take_screenshot gets the same diagnosis", r.get("message"))
 
+for state, word in ((DARK, "console display off, render guard off"), (MINI, "minimized"),
+                    (CLOAK, "cause unread")):
+    r, _ = run("rimworld/screenshot_cell_rect", TIMEOUT, state)
+    check(word in str(r.get("message")), "the message names '%s'" % word, r.get("message"))
+
 r, _ = run("rimworld/screenshot_cell_rect", TIMEOUT, SHOWN)
-check("presents frames" in str(r.get("message")) and r.get("renderState", {}).get("presenting") is True,
+check("presents frames" in str(r.get("message")) and r.get("renderState", {}).get("shouldPresent") is True,
       "foil: a window that presents says so: the cause is not occlusion", r.get("message"))
 
 r, _ = run("rimworld/screenshot_cell_rect", TIMEOUT, {"success": False, "message": "Unknown tool jawa/render_state"})
