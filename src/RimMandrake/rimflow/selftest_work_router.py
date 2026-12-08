@@ -1060,6 +1060,38 @@ def t_climb_route_beats_first_choice():
     check.assertEqual((row["provider"], row.get("model"), row.get("effort")), ("Claude", "opus", "xhigh"), row)
 
 
+def t_read_only_reads_follow_gemini_first_setting():
+    """RIMMANDRAKE_ROUTE_READ_ONLY_READS_TO_GEMINI_IN_PLAN: unordered offline read-only reads follow
+    ticket_lane.codex_lane.gemini_first when Gemini is open in the account plan, and keep today's
+    placement when the setting is off or Gemini is closed."""
+    offer = {"item": "READ_OPUS", "read_only": True, "model": "opus", "needs": "offline", "has_check": True}
+    s_on = snapshot(offers=[offer])
+    s_on["accounts"]["agy"] = dict(meter(85.0), provider="Gemini", line=60.0, stale=False, periods=[], session={})
+    with patch.object(R.CL, "gemini_first_on", return_value=(True, "on")):
+        row, = R.plan(s_on)
+        check.assertEqual((row["provider"], row["machine"], row["account"]), ("Gemini", R.ARCH, "agy"), row)
+
+    # Setting off: keeps today's placement (Claude for model='opus').
+    with patch.object(R.CL, "gemini_first_on", return_value=(False, "off")):
+        row_off, = R.plan(s_on)
+        check.assertEqual(row_off["provider"], "Claude", row_off)
+
+    # Gemini closed at/under its account-plan leave line: keeps today's placement.
+    s_closed = snapshot(offers=[offer])
+    s_closed["accounts"]["agy"] = dict(meter(50.0), provider="Gemini", line=60.0, stale=False, periods=[], session={})
+    with patch.object(R.CL, "gemini_first_on", return_value=(True, "on")):
+        row_closed, = R.plan(s_closed)
+        check.assertEqual(row_closed["provider"], "Claude", row_closed)
+
+    # Gemini closed with no active step in the account plan: keeps today's placement.
+    s_nostep = snapshot(offers=[offer])
+    s_nostep["accounts"]["agy"] = dict(meter(85.0), provider="Gemini", line=None,
+                                       line_note="no active plan step", stale=False, periods=[], session={})
+    with patch.object(R.CL, "gemini_first_on", return_value=(True, "on")):
+        row_nostep, = R.plan(s_nostep)
+        check.assertEqual(row_nostep["provider"], "Claude", row_nostep)
+
+
 def main():
     tests = (
         t_stale_readings_are_labeled,
@@ -1097,6 +1129,7 @@ def main():
         t_reservation_is_read_with_its_evidence,
         t_unknown_model_is_never_guessed,
         t_climb_route_beats_first_choice,
+        t_read_only_reads_follow_gemini_first_setting,
     )
     for test in tests:
         test()

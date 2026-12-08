@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_accept_router_plan_gemini_first.py",
+  "seconds": 30,
+  "inputs": [
+    "src/RimMandrake/rimflow/work_router.py",
+    "src/RimMandrake/rimflow/codex_lane.py",
+    "src/RimMandrake/rimflow/control_settings.py",
+    "src/RimMandrake/rimflow/outside_review_lander.py",
+    "src/RimMandrake/Utils/account_plan.py"
+  ],
+  "_why": "RIMMANDRAKE_ROUTE_READ_ONLY_READS_TO_GEMINI_IN_PLAN: read-only reads in work_router._route_offer follow ticket_lane.codex_lane.gemini_first when Gemini is open in the account plan"
+}

@@ -369,17 +369,29 @@ def account_rows(policy, frame, raw, codex, stale, now, errors, agy=None):
                 row = dict(account_row(label, aug_row, False),
                            budget_basis=policy_row["budget_basis"], hosts=policy_row["hosts"])
                 row["session"] = aug_row["session"]
+                if policy and pool_name in policy["accounts"]:
+                    meters[pool_name] = aug_row
+                    rule = allowance_rule(policy, pool_name, plan_env(meters, entry, now))
+                    row.update(line=rule.get("line"), step=rule.get("step"), line_note=rule.get("note"),
+                               periods=allowance(policy, meters, entry, pool_name, now))
                 accounts[pool_name] = row
                 continue
         if source is None and raw is not None:
             source = raw.get(pool_name)
-        row = dict(account_row(label, AP.reading(source, now), source is not None and source.get("stale", False)),
+        reading = AP.reading(source, now)
+        stale_pool = source is not None and source.get("stale", False)
+        row = dict(account_row(label, reading, stale_pool),
                    budget_basis=policy_row["budget_basis"], hosts=policy_row["hosts"])
         row["session"] = {key: source.get(f"session_{key}") if source is not None else None
                           for key in ("pct_left", "resets_at")}
         row["session"]["closed_until"] = AP.closed_short_window(source, now)
         if source is None:
             row["why"] = errors.get("Antigravity meter") or errors.get("Claude meter", "no Antigravity quota reading")
+        if policy and pool_name in policy["accounts"]:
+            meters[pool_name] = dict(reading, left=None) if stale_pool else reading
+            rule = allowance_rule(policy, pool_name, plan_env(meters, entry, now))
+            row.update(line=rule.get("line"), step=rule.get("step"), line_note=rule.get("note"),
+                       periods=allowance(policy, meters, entry, pool_name, now))
         accounts[pool_name] = row
     return accounts
 
@@ -588,7 +600,8 @@ def offer_rows(items, status, state, cfg, now, errors):
                      has_check=bool(it.effect), home=(it.home or {}).get("home"),
                      picture=CL.picture_product(dict(title=it.title)), test_proven=test_proven,
                      codex_kind=kind, needs=it.needs, is_review=bool(NMR.is_review(it)),
-                     read_only=read_only or FR.is_reader(it) or NMR.is_review(it), host_no=view.get("host_no") or {})
+                     read_only=read_only or FR.is_reader(it) or NMR.is_review(it) or iid.startswith(OR.TICKET_PREFIX),
+                     host_no=view.get("host_no") or {})
         if sys_name:
             offer["system"] = sys_name
         if view.get("reserved"):
@@ -725,6 +738,38 @@ def _sonnet_class_or_unset(model_name):
     if "opus" in low or "fable" in low:
         return False
     return "sonnet" in low or low.startswith("gemini-")
+
+
+def _gemini_first_enabled(snapshot=None):
+    """Read `ticket_lane.codex_lane.gemini_first` from the snapshot or the control store through
+    `codex_lane.gemini_first_on` so the router plan and the ticket lane read the same setting."""
+    if snapshot is not None and "gemini_first" in snapshot:
+        val = snapshot.get("gemini_first")
+        if isinstance(val, dict):
+            return bool(val.get("on") is True), str(val.get("why") or ("on" if val.get("on") is True else "off"))
+        return val is True, ("on" if val is True else f"the switch {CL.GEMINI_FIRST} is off: today's routes")
+    return CL.gemini_first_on()
+
+
+def _agy_pool_closed(agy_pool, agy_pool_row):
+    """-> refusal reason when `agy_pool_row` is closed (0% weekly, exhausted 5-hour window,
+    at/under its account-plan leave line, stale/unmeasured against an active account-plan line,
+    or closed in the account plan with no active step), else None."""
+    row = agy_pool_row or {}
+    if (row.get("state") == "MEASURED" and not row.get("stale")
+            and number(row.get("left")) and row["left"] <= 0):
+        return f"{agy_pool} has 0% weekly allowance left"
+    if (closed := (row.get("session") or {}).get("closed_until")) is not None:
+        return AP.short_window_reason(agy_pool, closed)
+    line = row.get("line")
+    if number(line):
+        if row.get("stale") or row.get("state") != "MEASURED" or not number(row.get("left")):
+            return f"{agy_pool} meter is unmeasured or stale against its {line:g}% account-plan line"
+        if row["left"] <= line:
+            return f"{agy_pool} is at or under its account-plan line ({row['left']:g}% left <= {line:g}% line)"
+    elif row.get("line_note"):
+        return f"{agy_pool} is closed in the account plan ({row['line_note']})"
+    return None
 
 
 def _active_route_marks(snapshot):
@@ -1026,12 +1071,7 @@ def _route_offer(offer, snapshot, marks=None, reservations=None):
         else:
             agy_pool = pool_of(p["model"]) or POOL
             agy_pool_row = accounts.get(agy_pool) or {}
-            pool_closed = None
-            if (agy_pool_row.get("state") == "MEASURED" and not agy_pool_row.get("stale")
-                    and number(agy_pool_row.get("left")) and agy_pool_row["left"] <= 0):
-                pool_closed = f"account {agy_pool} has 0% weekly allowance left"
-            elif (closed := (agy_pool_row.get("session") or {}).get("closed_until")) is not None:
-                pool_closed = AP.short_window_reason(agy_pool, closed)
+            pool_closed = _agy_pool_closed(agy_pool, agy_pool_row)
             gemini_waits = []
             for name, host in machines.items():
                 if not offline:
@@ -1097,9 +1137,78 @@ def _route_offer(offer, snapshot, marks=None, reservations=None):
         codex_only = eff_ordered == "codex" or (eff_ordered is None and offer.get("codex_only"))
         cx_model, cx_effort, cx_err = _resolve_offer_route_model("codex", offer)
         codex_tried = _is_tried("codex", cx_model, cx_effort) if cx_err is None else False
-        if codex_tried and (codex_only or (eff_ordered is None and offer.get("test_proven"))):
+
+        agy_pool = pool_of(offer_model) if agy_claude else POOL
+        agy_pool_row = accounts.get(agy_pool) or {}
+        pool_closed = _agy_pool_closed(agy_pool, agy_pool_row)
+        gf_on, _ = _gemini_first_enabled(snapshot)
+        base_unordered_agy = (eff_ordered is None and not codex_only and offline
+                              and not offer.get("after_gemini")
+                              and not _is_blind_judge(offer)
+                              and not _is_art_job(offer)
+                              and not _is_reserved(offer))
+        read_only_gemini_first = bool(offer.get("read_only")) and gf_on and base_unordered_agy
+
+        def _place_on_gemini(reason_mode):
+            gm_model, gm_effort, gm_err = _resolve_offer_route_model("gemini", offer, agy_claude=agy_claude)
+            g_tried = (_is_tried("gemini", gm_model, gm_effort)
+                       if (gm_err is None and not agy_claude) else False)
+            if g_tried:
+                tried_skips.append(EF.route_key("gemini", gm_model, gm_effort))
+            waits = []
+            if gm_err:
+                waits.append(gm_err)
+                print(f"work_router: {offer['item']}: {gm_err}", file=sys.stderr)
+                return None, gm_model, gm_effort, gm_err, g_tried, waits
+            if g_tried:
+                return None, gm_model, gm_effort, gm_err, g_tried, waits
+            for name, host in machines.items():
+                if needs == "bridge" and name != ARCH:
+                    waits.append(f"{name}: bridge work on an agy claude- model runs on Archmagi only")
+                    continue
+                route_acct = agy_pool if agy_claude else (host.get("gemini_account") or POOL)
+                gmark = _route_mark_for(marks, name, "Gemini", route_acct)
+                if gmark:
+                    waits.append(f"{name}: {gmark['cause']}")
+                    continue
+                reason = pool_closed or offer.get("host_no", {}).get(name) or host.get("gemini_why")
+                if not reason and name == WORK_DESKTOP:
+                    reason = CL.desktop_refuses(offer["item"], dict(needs=needs, home=offer.get("home"),
+                                                                    mod_work=offer.get("mod_work")))
+                if not reason and host.get("gemini_load_open", host.get("load_open")) is not True:
+                    reason = host.get("load_why") or "whole-job machine room is unreadable"
+                if not reason and host.get("gemini_account"):
+                    route.update(machine=name, provider="Gemini",
+                                 account=agy_pool if agy_claude else host["gemini_account"],
+                                 model=gm_model, effort=gm_effort)
+                    if res_prov == "gemini":
+                        placed_why = f"reserved to Gemini ({res_text}); {name} has Gemini room"
+                    elif ordered == "gemini":
+                        placed_why = "ordered to Gemini and this machine has room"
+                    elif reason_mode == "read_only_gemini_first":
+                        placed_why = f"read-only work with {CL.GEMINI_FIRST} on and Gemini open"
+                    elif offer.get("read_only"):
+                        placed_why = "read-only work and this machine has Gemini sign-in evidence"
+                    elif offer.get("has_check") is False:
+                        placed_why = "unordered Sonnet-class offline work (check-first whole job) and this machine has Gemini room"
+                    else:
+                        placed_why = "unordered Sonnet-class offline work and this machine has Gemini room"
+                    return placed_why, gm_model, gm_effort, gm_err, g_tried, waits
+                waits.append(f"{name}: {reason or 'Gemini sign-in evidence is missing'}")
+            return None, gm_model, gm_effort, gm_err, g_tried, waits
+
+        gemini_placed_early = False
+        if read_only_gemini_first:
+            placed_why, _, _, _, _, _ = _place_on_gemini("read_only_gemini_first")
+            if placed_why is not None:
+                why = placed_why
+                gemini_placed_early = True
+
+        if not gemini_placed_early and codex_tried and (codex_only or (eff_ordered is None and offer.get("test_proven"))):
             tried_skips.append(EF.route_key("codex", cx_model, cx_effort))
-        if (codex_only or (eff_ordered is None and offer.get("test_proven"))) and block is None and not codex_tried:
+        if gemini_placed_early:
+            pass
+        elif (codex_only or (eff_ordered is None and offer.get("test_proven"))) and block is None and not codex_tried:
             if cx_err:
                 why = cx_err
                 print(f"work_router: {offer['item']}: {why}", file=sys.stderr)
@@ -1119,62 +1228,15 @@ def _route_offer(offer, snapshot, marks=None, reservations=None):
                 why = (f"route {EF.route_key('codex', cx_model, cx_effort)} is already in routes_tried ({', '.join(cs['tried_list'])})"
                        if codex_tried else f"ordered to Codex; wait for {block}")
         else:
-            agy_pool = pool_of(offer_model) if agy_claude else POOL
-            agy_pool_row = accounts.get(agy_pool) or {}
-            pool_closed = None
-            if (agy_pool_row.get("state") == "MEASURED" and not agy_pool_row.get("stale")
-                    and number(agy_pool_row.get("left")) and agy_pool_row["left"] <= 0):
-                pool_closed = f"{agy_pool} has 0% weekly allowance left"
-            elif (closed := (agy_pool_row.get("session") or {}).get("closed_until")) is not None:
-                pool_closed = AP.short_window_reason(agy_pool, closed)
-            unordered_agy = (eff_ordered is None and offline
-                             and _sonnet_class_or_unset(offer_model)
-                             and not _is_blind_judge(offer)
-                             and not _is_art_job(offer)
-                             and not _is_reserved(offer))
+            unordered_agy = base_unordered_agy and _sonnet_class_or_unset(offer_model)
             agy_eligible = (eff_ordered == "gemini" and (offline or (needs == "bridge" and agy_claude))) or unordered_agy
-            gm_model, gm_effort, gm_err = _resolve_offer_route_model("gemini", offer, agy_claude=agy_claude)
-            gemini_tried = (_is_tried("gemini", gm_model, gm_effort)
-                            if (agy_eligible and gm_err is None and not agy_claude) else False)
-            if gemini_tried:
-                tried_skips.append(EF.route_key("gemini", gm_model, gm_effort))
+            gm_model = gm_effort = gm_err = None
+            gemini_tried = False
             gemini_waits = []
-            if agy_eligible and gm_err:
-                gemini_waits.append(gm_err)
-                print(f"work_router: {offer['item']}: {gm_err}", file=sys.stderr)
-            for name, host in machines.items():
-                if not agy_eligible or gemini_tried or gm_err:
-                    break
-                if needs == "bridge" and name != ARCH:
-                    gemini_waits.append(f"{name}: bridge work on an agy claude- model runs on Archmagi only")
-                    continue
-                route_acct = agy_pool if agy_claude else (host.get("gemini_account") or POOL)
-                gmark = _route_mark_for(marks, name, "Gemini", route_acct)
-                if gmark:
-                    gemini_waits.append(f"{name}: {gmark['cause']}")
-                    continue
-                reason = pool_closed or offer.get("host_no", {}).get(name) or host.get("gemini_why")
-                if not reason and name == WORK_DESKTOP:
-                    reason = CL.desktop_refuses(offer["item"], dict(needs=needs, home=offer.get("home"),
-                                                                    mod_work=offer.get("mod_work")))
-                if not reason and host.get("gemini_load_open", host.get("load_open")) is not True:
-                    reason = host.get("load_why") or "whole-job machine room is unreadable"
-                if not reason and host.get("gemini_account"):
-                    route.update(machine=name, provider="Gemini",
-                                 account=agy_pool if agy_claude else host["gemini_account"],
-                                 model=gm_model, effort=gm_effort)
-                    if res_prov == "gemini":
-                        why = f"reserved to Gemini ({res_text}); {name} has Gemini room"
-                    elif ordered == "gemini":
-                        why = "ordered to Gemini and this machine has room"
-                    elif offer.get("read_only"):
-                        why = "read-only work and this machine has Gemini sign-in evidence"
-                    elif offer.get("has_check") is False:
-                        why = "unordered Sonnet-class offline work (check-first whole job) and this machine has Gemini room"
-                    else:
-                        why = "unordered Sonnet-class offline work and this machine has Gemini room"
-                    break
-                gemini_waits.append(f"{name}: {reason or 'Gemini sign-in evidence is missing'}")
+            if agy_eligible and not read_only_gemini_first:
+                placed_why, gm_model, gm_effort, gm_err, gemini_tried, gemini_waits = _place_on_gemini("default")
+                if placed_why is not None:
+                    why = placed_why
             if route["provider"] is None:
                 destinations = (STEVE, ARCH) if offline else (ARCH,)
                 cl_model, cl_effort, cl_err = _resolve_offer_route_model("claude", offer)
@@ -1241,7 +1303,10 @@ def _bundle_specs_to_offers(bundles, snapshot_offers, reservations=None):
             members = []
             for m in raw_members:
                 base = dict(by_id.get(m["item"]) or {})
+                prev_ro = base.get("read_only")
                 base.update(m)
+                if prev_ro:
+                    base["read_only"] = True
                 if "host_no" in by_id.get(m["item"], {}) or "host_no" in m:
                     merged_hn = dict((by_id.get(m["item"]) or {}).get("host_no") or {})
                     merged_hn.update(m.get("host_no") or {})
@@ -1290,6 +1355,9 @@ def plan(snapshot, *, group_bundles=False):
     marks = _active_route_marks(snapshot)
     reservations = active_reservations(snapshot)
     snap_eval = snapshot if "reservations" in snapshot else dict(snapshot, reservations=reservations)
+    if "gemini_first" not in snap_eval:
+        gf_on, _ = _gemini_first_enabled(snapshot)
+        snap_eval = dict(snap_eval, gemini_first=gf_on)
     if snapshot.get("bundles") is not None:
         offers = _bundle_specs_to_offers(snapshot["bundles"], snapshot.get("offers"), reservations=reservations)
     elif group_bundles or snapshot.get("group_bundles"):
@@ -1552,13 +1620,17 @@ def collect():
     route_marks = (read_value(errors, "Route marks", C.route_marks)
                    if C.route_marks_enabled()[0] else [])
     reservations = read_value(errors, "Reservations", active_reservations)
+    gf_on, gf_why = CL.gemini_first_on()
+    if gf_why.startswith(CNL):
+        errors["Gemini-first switch"] = gf_why
     return dict(schema=1, at=now, accounts=accounts, machines=machines,
                 policy={"revision": policy.get("rev") if policy else None, "note": plan_note}, burn_mode=burn,
                 lanes={"Claude": cl_state, "Codex": read_value(errors, "Codex lane", codex_lane, state, cfg),
                        "Outside reviewer": {"open": len(outside), "tickets": outside} if outside is not None else None},
                 offers=offers, runs=runs, waits=waits, errors=errors,
                 whole_jobs=whole_job_rows(state, records), route_marks=route_marks or [],
-                reservations=reservations if reservations is not None else default_reservations())
+                reservations=reservations if reservations is not None else default_reservations(),
+                gemini_first=gf_on)
 
 
 def pac(at, fmt="%a %H:%M %Z"):

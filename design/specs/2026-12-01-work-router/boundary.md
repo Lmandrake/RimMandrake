@@ -66,6 +66,7 @@ Workshop's ready rows, which apply the same rule. Tested by
 - **reservation_is_read_with_its_evidence.** Provider reservations (`router.reservations` in the control store, step `router-reservations`, shipping graphics -> Codex and audio -> Gemini with owner evidence and date) bind routing to the reserved provider and print the reservation and its evidence on any wait or refusal.
 - **unknown_model_is_never_guessed.** A model name or effort that `effort.py` does not know is skipped by both `work_router.plan` and the bound lanes, prints the valid model names from `effort.py`, and starts nothing on a guess.
 - **climb_route_beats_first_choice.** A pending climb route (`routes_tried` / `climb`) is honoured before the first-choice model and effort.
+- **read_only_reads_follow_gemini_first_setting.** `work_router._route_offer` places an unordered offline read-only read by `ticket_lane.codex_lane.gemini_first` (the same setting the ticket lane reads through `codex_lane.gemini_first_on`): with the setting on and Gemini open in the account plan, the read goes to Gemini; with the setting off (or unreadable) or Gemini closed in the account plan, the plan keeps today's placement.
 
 
 ## Replay
