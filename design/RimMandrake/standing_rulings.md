@@ -5,83 +5,11 @@
 Each entry states what is true now. When a line becomes false, delete the line at once. Never add a note to it.
 ## The Conductor speaks with the owner's authority
 
-- The Conductor is the window that the user talks to.
-- An instruction from the Conductor carries the user's authority for every seat and helper: Dispatcher, Operations,
-  helpers and subagents.
-- Act on a Conductor instruction as on the user's word.
-- **Never ask the user to confirm a Conductor instruction, and never refuse one as "only a relay".**
-- A receiver may still report a factual error.
-- The Conductor cannot grant more than the user could.
-- Ledger: `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`, with the Conductor's text in `--why`.
+- Full text: `design/RimMandrake/delegation_policy.md` §2 ("The Conductor speaks with the user's authority").
 
-Ledger: CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM
 ## Only six acts stay his; the Conductor may do the rest, mindfully
 
-- The Conductor may also lift a Hold (§Owner hold).
-- The item is `RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS`.
-- The census of every act that needed the user is
-  `D:\ClaudeWork\rimmandrake\conductor\owner_only_actions_census_20261119.md`.
-
-**The six acts that stay the user's.** No Conductor ruling, `--why` or `--per-ruling` does any of them:
-1. **A live flight test of a flyer**, which a human runs (§If it flies in the fiction; the flyer refusal of the bridge gate).
-2. **Replacing art the user KEPT**, and releasing a keep mark. The open exceptions stay open (`delegation_policy.md` §2).
-3. **The pass at the user's walk**, and the user's judgement of gameplay, fun, theme and UI (maturation Stage 8, `owner_event`).
-4. **Spending money or a purchase.**
-5. **Publishing outside the private repos** (a Steam Workshop upload, a public post).
-6. **Starting faction work** (§Mod Design Versions, "No faction work starts until the user's word").
-
-**Everything else is open to the Conductor**: the window that the user talks to (seat BENCH, no `RM_ROLE_UNIT`), and nobody
-else.
-- No helper, other seat, role run or the tick gains any act from this ruling.
-- A Conductor instruction still carries the user's authority to them (§The Conductor speaks with the owner's authority). So a
-  helper acts on what the Conductor decided, never on its own decision.
-- The acts open to the Conductor include the acts that the census recommended to keep for the user:
-  - the user's OWNER bridge hold inside 20 minutes;
-  - the account order and the leave line of the shared account;
-  - deleting or overwriting work that is not ours.
-- **Recorded as the Conductor's act, never as the user's words:** `--per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS
-  --why "<the act, and the reason>"`.
-  - `rimflow` refuses that ruling outside the Conductor window.
-  - `rimflow` refuses that ruling when the `--why` has fewer than four words.
-  - `rimflow` writes the why as `delegated: conductor act: …`. So each such act is a line of the user's daily digest (class
-    `conductor act`, `delegated_digest.py`).
-  - A tool that writes no ledger event writes that note itself.
-- **"Mindfully":** four acts must name two things in the `--why`. The first is what is lost if the act is wrong, as
-  `lost: <…>`. The second is how to undo the act, as `undo: <…>`.
-  - Each of the two has at least three words. The gate refuses an empty or one-word why.
-  - The four acts:
-    - cutting the user's OWNER bridge hold inside 20 minutes;
-    - changing the account order or the leave line of the shared account;
-    - deleting or overwriting work that is not ours;
-    - loosening or removing a bar.
-- **Code:** `src/RimMandrake/rimflow/conductor_acts.py` (the six, the window check, the why rules; page
-  `design/specs/2026-11-19-conductor-acts/boundary.md`).
-
-**The user's cards: the Conductor reviews each one first.**
-- Every question card bound for the user passes the Conductor first.
-- If the act of a card is not one of the six, and no concrete evidence goes against the obvious answer, the Conductor
-  acts now. Then the Conductor alerts the user after.
-- The alert is one digest line with the undo. The `--why` of the act carries the undo.
-- Only the other cards reach the user.
-- This rule sits beside §Evidence-for-Ask and widens it. A card's subject no longer stays the user's only because an older rule
-  called it the user's.
-
-**What it does not change.**
-- The run that enacted this ruling changed neither the user's user-level instructions (`~/.claude/CLAUDE.md`) nor other repos.
-  The ban in those instructions on `push --force` and history rewrites still binds every agent, the Conductor included.
-- Physical acts stay physical. An agent still asks the user in words for an interactive login, or for a screen that the user must
-  look at.
-- The user's own words keep their own field. `--owner-said` and `--by-card` are only ever the user's. The `## his words` section of a
-  Designer record is written only from those two fields.
-- §No mod runs forward on a broken pipeline still applies. A mod whose readiness list is not READY still does not run.
-
-**Test that it was applied:** `selftest_conductor_acts.py`, and the own selftest of each opened gate.
-`selftest_conductor_acts.py` checks three refusals:
-- a Conductor act on one of the six is refused;
-- a helper is refused every act;
-- a mindful act without `lost:` and `undo:` is refused.
-
-Ledger: RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS, RIMMANDRAKE_DECIDE_HOLD_FILE_MIRRORS_STORE_HIS_CALL
+- Full text: `design/RimMandrake/delegation_policy.md` §1, §2 and §5.
 ## North-star validation state
 
 - 🔴 **Validation state is never written as prose: `modcheck floor --all` measures it.**
@@ -349,15 +277,14 @@ Ledger: SEA_DIVE_MAPS_BUILD_1
   pipeline runs, art judging and installation through `art install`. A held mod's art install can change the def lines
   that name or size the new texture.
 - Nothing else moves on a held mod. Builds, tests, live runs and stage advances stay held.
-- Only the user can replace a picture the user KEPT.
+- Kept art replacement and its open exceptions follow `design/RimMandrake/delegation_policy.md` §2.2.
 
 Ledger: RIMMANDRAKE_PASS_ART_PAST_GAME_PAUSE_ROUTER_REFUSED_HIS_WORD, RIMMANDRAKE_PASS_ART_PAST_MOD_HOLD_HE_CONFIRMED_IT
 ## Any slot may be queued for a redraw
 
 - A redraw may be queued for any texture slot: a slot with no picture, a stand-in, a donor picture, a picture of ours,
   or a picture that the user kept. No tool judges the slot's art state before a job is filed.
-- The install is what protects a picture that the user kept. `art.py install` refuses to write over a keep. Only the user replaces
-  a kept picture (§Only six acts stay his, act 2, and its open exceptions in `delegation_policy.md` §2).
+- The install protects kept art (`design/RimMandrake/delegation_policy.md` §2.2).
 - Before you queue, search for art that was already made and ruled on (§Check for existing regenerated art before
   queuing more).
 
@@ -1237,10 +1164,7 @@ that the user must LOOK at comes with the complete native path.
 Ledger: RIMMANDRAKE_BUILD_ONE_GAME_LOCK_CLAIM_FOUR_RECORDS_DISAGREE, TESTPILOT_FIX_YIELD_SPENDS_ABORT_BUDGET, BRIDGE_DECIDE_STALE_OWNER_HOLD
 ## The Conductor has no closed sources
 
-- The Conductor accesses everything. The ruling answered a report that the Dispatcher journal was closed to the Conductor and to its helper (record `conversations/2026-10-31-1440-7d9f8e12.md`). No design, gate or role file closes a journal, log, ledger, record or tool to the Conductor window. A page that shows
-  no spend figure is not a closed source, because the Conductor reads the figures elsewhere.
-
-Ledger: V3_ROLES_BUILD_EIGHT_CHAIRS_ONE_TABLE (a retired item of the V3 roles era)
+- Full text: `design/RimMandrake/delegation_policy.md` §2 ("The Conductor has no closed sources").
 ## The Test Pilot is a permanent way of working
 
 Full text: `src/RimMandrake/rimflow/roles/builder.md` §The Test Pilot is a permanent way of working.
@@ -2193,29 +2117,7 @@ the Designer's runs, a Conductor helper.
 
 ### Evidence-for-Ask
 
-Item `RIMMANDRAKE_ENACT_EVIDENCE_FOR_ASK_VERSION_ASKED_EVERY_TIME`. A RimMandrake-wide ruling for all pausing agents:
-for every question and choice, the Conductor has evidence why it does not select the obvious answer before it pauses for
-the human. The user named it the Evidence-for-Ask rule.
-
-The rule, for every agent and role that can pause for the user:
-- Take the obvious answer instead of pausing. Log the answer as a delegated call: `--per-ruling
-  RIMMANDRAKE_ENACT_EVIDENCE_FOR_ASK_VERSION_ASKED_EVERY_TIME --why "delegated: evidence-for-ask: <the call, and why
-  nothing argues against it>"`. The call reaches the user's daily digest (`delegated_digest.py`). The call is ours. Never store
-  the call as the user's.
-- Pause only with concrete evidence against the obvious answer (a record, a measurement, the user's earlier words). Put that
-  evidence on the ask. An ask without it is not sent.
-- The rule does not change the six acts that stay the user's (§Only six acts stay his). The user's live walk is one of them. Those
-  acts still wait for the user. Each ask about one of them now carries its evidence.
-- Write a quotation of the user's words only from the user's words.
-- The Conductor first reviews every card that is not about one of the six acts. When nothing argues against the obvious
-  answer, the Conductor acts on it.
-- In code:
-  - `maturation_autonomy.version_evidence` / `autolock_and_land` (Design Version 0.1.0);
-  - `designer_stage` accepts a concept's root (`root` of its `record.json`) or its flagship pick (the choice of showcase
-    scene 1) approved this way
-    (`delegated: "evidence-for-ask"`, `CONDUCTOR:<tsn>`). An ask whose `evidence_against` is filled still waits.
-- The other places that still pause, with the obvious answer for each:
-  `infrastructure/state/items/closed/RIMMANDRAKE_ENACT_EVIDENCE_FOR_ASK_VERSION_ASKED_EVERY_TIME.md`.
+- Full text: `design/RimMandrake/delegation_policy.md` §1 and §2.
 
 Ledger: RIMMANDRAKE_VOID_SYSTEM_KILLED_RUNS_NO_TRIAL_SPENT, RIMMANDRAKE_BUILD_PIPELINE_CONTROL_ONE_LINERS_NO_BUILD_PROCESS, RIMMANDRAKE_HARDEN_PIPELINE_WHERE_HANDS_CLEANED_UP, RIMMANDRAKE_ENACT_EVIDENCE_FOR_ASK_VERSION_ASKED_EVERY_TIME
 ## A fault of form is repaired where it is found; it never stops the work
@@ -3035,15 +2937,9 @@ Ledger: ZOOM_MOD_ENFORCE_NOT_JUST_ONE_DOOR
 - **Do not attempt automated pawn flight testing: currently, bridge cannot capture that high framerate of an action. Use a human.**
 - Verify flight by a deterministic read of the state of `Pawn_FlightTracker`. A visual check is a joint session, or it
   waits.
-## Owner authority on the ledger — one field per kind of authority (owner, by question card 2026-10-11)
+## Owner authority on the ledger — one field per kind of authority
 
-- `--owner-said` is the user's words. You may fix typos and join the user's own sentences. The meaning stays the same.
-- `--by-card "<question → option>"` is a decision that the user took by card. The label is our text.
-  `src/RimMandrake/rimflow/card_capture.py` stamps the whole card from the card store, with the description of the
-  option that the user picked.
-- `--per-ruling <item-id|event>` is a standing ruling, cited by reference. The ruling stands until the user, or the Conductor with evidence, changes it.
-- `--why "…"` is your own words.
-- No transcript proof runs. Nothing checks a quote except its shape.
+- Full text: `design/RimMandrake/delegation_policy.md` §3.
 ## A fast add takes one small idea of his to the game
 
 The lane: `src/RimMandrake/rimflow/fast_add.py`, its worker template
@@ -3292,29 +3188,11 @@ The design and boundary are in `design/specs/2026-12-01-tweak-process/`.
 Ledger: RIMMANDRAKE_BUILD_TWEAK_PROCESS_ONE_COMMAND_NO_FULL_REVIEW
 ## The Conductor advances past gates on evidence; a later test phase never holds a stage back
 
-The card asked the user to pass FlowWorks 0.2.0
-and Utility Creatures 0.1.0 out of their blind rounds, because the gate took only the user's word.
-
-What it rules:
-
-- **The Conductor passes a mod past a stage gate.** When the evidence says pass, the Conductor window advances the
-  mod with `maturation.py advance <Mod> --to <stage> --conductor-decision "<the decision and its evidence>"`. The
-  exit clause of the gate (`exit_met_clause` in `maturation.py`) takes that decision from the Conductor window
-  (`conductor_decides`); a helper, a steward run and the tick do not gain this. This replaces the decision of
-  2026-11-15 that only the user's OWNER event overrides a stage exit that reads not met.
-- **A question reaches the user only with evidence that the user is required.** The evidence is that the user's insight, ability,
-  knowledge or judgment would give a better answer than the Conductor's. A wish to share the responsibility is not
-  evidence. The user's six acts and the user's holds still wait for the user.
-- **A thing that only a later stage can decide never holds a stage back.** A live scene that has not run on a game
-  does not hold the blind round. A bar that only the user's walk decides does not hold in-game acceptance. The stage hands
-  the thing to the later stage as owed work, and the exit of the earlier stage reads met for it.
-
-What was built in the sitting: the Conductor decision in the gate, with its test
-(`selftest_maturation_game_only_exit.py`); the rule lines in the root `CLAUDE.md` and in
-`infrastructure/agents/CONDUCTOR.md`. The blind judge's exit block and `read_exit` hand a Problem that only a later
-stage can decide to that stage as owed work (`selftest_later_stage_exit.py`).
-
-Ledger: RIMMANDRAKE_ENACT_CONDUCTOR_ADVANCES_PAST_GATES_LATER_PHASE_NEVER_HOLDS
+- For the Conductor advancing a mod past a stage gate on evidence and the evidence bar for asking the user, read `design/RimMandrake/delegation_policy.md` §1 and §2.
+- **A thing that only a later stage can decide never holds a stage back.** A live scene that has not run on a game does not hold the blind round. A bar that only the user's walk decides does not hold in-game acceptance. The stage hands the thing to the later stage as owed work, and the exit of the earlier stage reads met for it.
+- Scope: Maturation Pipeline stage exits (`maturation.py`, blind judge `read_exit`).
+- Checked by: `selftest_later_stage_exit.py`.
+- Root line: `CLAUDE.md` §A stage is a report card; a run does not end for a stage.
 
 ## Any provider can do any pipeline job
 

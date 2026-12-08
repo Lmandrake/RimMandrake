@@ -30,8 +30,8 @@ def check(ok, what):
         fails.append(what)
 
 
-FILES = ["design/RimMandrake/standing_rulings.md", "design/RimMandrake/delegation_policy.md",
-         "infrastructure/agents/CHARTER.md", "infrastructure/agents/CONDUCTOR.md"]  # FOUNDRY.md: seat retired; BENCH.md folded into CONDUCTOR.md
+FILES = ["design/RimMandrake/delegation_policy.md", "infrastructure/agents/CONDUCTOR.md"]  # FOUNDRY.md: seat retired; BENCH.md folded into CONDUCTOR.md; delegation_policy.md is the one home for Conductor authority
+POINTER_FILES = ["design/RimMandrake/standing_rulings.md", "infrastructure/agents/CHARTER.md"]
 
 # A judge brief whose reader only returns a verdict and is calibrated at the brief's hash: no instruction reaches its reader,
 # and an edit here would stale its calibration (set_down_judge.py, refusal_contract.status).
@@ -39,9 +39,12 @@ VERDICT_ONLY_BRIEFS = {"src/RimMandrake/rimflow/roles/set_down_judge.md"}
 FILES += sorted(str(p.relative_to(ROOT)) for p in (ROOT / "src/RimMandrake/rimflow/roles").glob("*.md")
                 if str(p.relative_to(ROOT)) not in VERDICT_ONLY_BRIEFS)
 FILES += sorted(str(p.relative_to(ROOT)) for p in (ROOT / ".claude/agents").glob("rm-*.md"))
-check(len(FILES) >= 19, "the census sees the role and agent files (%d)" % len(FILES))
+check(len(FILES) >= 17, "the census sees the role and agent files (%d)" % len(FILES))
 for f in FILES:
     check(CA.RULING in (ROOT / f).read_text(encoding="utf-8"), f + " names the ruling")
+for f in POINTER_FILES:
+    check("design/RimMandrake/delegation_policy.md" in (ROOT / f).read_text(encoding="utf-8"),
+          f + " points to delegation_policy.md")
 
 check(CA.carried(CA.RULING, "do it"), "the ruling with the Conductor's text is carried")
 check(not CA.carried(CA.RULING, "  "), "the ruling without the Conductor's text is not")

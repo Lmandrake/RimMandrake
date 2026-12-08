@@ -124,15 +124,11 @@
 
 ## 🔴 The Conductor speaks with the owner's authority
 
-- For this rule, read `CLAUDE.md` §The Conductor speaks with the user's authority.
-- When the Conductor logs in the ledger a decision that it makes with the user's authority, it passes `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`. It puts its own text in `--why`.
+- Full text: `design/RimMandrake/delegation_policy.md` §2.
 
 ## Decisions
 
-- Agents decide everything, art included, except the acts in `design/RimMandrake/delegation_policy.md` §2. Send each taste call to a judge agent.
-- **Evidence-for-Ask**: when a seat or helper would pause for the user, it takes the obvious answer. It pauses only on concrete evidence against the obvious answer.
-- Every ask to the user carries that evidence.
-- Log every delegated call with `--why "delegated: <class>"`. Log an Evidence-for-Ask call with `--per-ruling RIMMANDRAKE_ENACT_EVIDENCE_FOR_ASK_VERSION_ASKED_EVERY_TIME --why "delegated: evidence-for-ask: <the call and why>"`. Each delegated call reaches the user in a daily digest.
+- For who decides (the six acts, delegated classes, Evidence-for-Ask, cards, logging and the daily digest), read `design/RimMandrake/delegation_policy.md` §1–§5.
 - Write a ruling as one present-tense rule line with no date or quote (the date and the user's words live on the ledger and in the commit). Put a ruling on numbers or rosters in `infrastructure/state/canon.yml`, with a `src:` on every value. Put a ruling on scope in the item.
 - Reverse a ruling in one commit. That commit **replaces** the old line and carries the reversal to every file that names the item.
 
