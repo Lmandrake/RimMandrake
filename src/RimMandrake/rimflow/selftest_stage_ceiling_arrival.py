@@ -199,10 +199,13 @@ def t_an_unmeasured_run_is_named_in_the_stop():
     stopped = MD.reserve_refused({"stage_ceiling_tokens": 100_000_000}, f, rows,
                                  lambda *a: said.append(a), 50_000_000, "blind_challenge", IGN_BOOK, {},
                                  releases=([], 0))
-    words = " ".join(str(x) for a in said for x in a)
-    check(stopped and "UNMEASURED" in words and "rm-card-look-ignition-1-d75dd3de3023" in words,
-          "an-unmeasured-run-is-named-in-the-stop: the ceiling stop says its count holds caps read UNMEASURED "
-          "(read %r)" % words[:400])
+    stop = said[0][1] if said else ""
+    before_release, release_marker, _ = stop.partition("; release it: ")
+    reservation = "%s of it is launch caps read UNMEASURED" % MD.wt(100_000_000)
+    check(stopped and release_marker and reservation in before_release
+          and all(entry["unit"] in before_release for entry in IGN_BOOK),
+          "an-unmeasured-run-is-named-in-the-stop: the stop reports the 100M reservation and both units before "
+          "the release command (read %r)" % stop)
 
 
 def main(argv=None):
