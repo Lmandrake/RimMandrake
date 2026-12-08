@@ -342,22 +342,27 @@ def t_a_check_is_read_only_in_a_clone_that_holds_the_landed_commit():
 def t_a_reader_flag_counts_for_a_run_only_when_it_names_a_file_of_that_run():
     import code_review_status as CRS
     flagdir = tempfile.mkdtemp(prefix="flags_", dir=TMP)
-    when = CRS._ts()
+    when = "2026-01-01T00:00:00Z"
+    flagged_at = 1_767_225_600.0
     for path in ("src/other_run_file.py", "src/mine.py"):
         CRS.append_records([{"event": "flag", "path": path, "why": "x", "ts": when, "seat": "BENCH", "sha256": None}],
                            shard="BENCH", rec_dir=flagdir)
     fx_end = {"end_check": lambda iid: ("holds", "")}
-    for name, paths, want_climb in (("a flag on a file that another run changed", ["src/unrelated.py"], False),
-                                    ("a flag on a file of the run", ["src/mine.py"], True),
-                                    ("a run that names no file", [], False)):
+    for name, paths, started_at, want_climb in (
+            ("a flag on a file that another run changed", ["src/unrelated.py"], flagged_at - 1, False),
+            ("a flag on a file of the run", ["src/mine.py"], flagged_at - 1, True),
+            ("a flag on a file of the run from before it started", ["src/mine.py"], flagged_at + 1, False),
+            ("a run that names no file", [], flagged_at - 1, False)):
         fx, calls = fakes(**fx_end)
-        rec = lane_rec("codex", "gpt-6.1-sol", "high", state="sent")
+        rec = lane_rec("codex", "gpt-6.1-sol", "high", state="sent", at=started_at)
         rec["request"]["paths"] = paths
         cst = {"items": {ITEM: rec}}
         with patch.object(CRS, "flag_dir", return_value=flagdir):
             _end_through_lane(cst, fx)
         check("%s %s the climb" % (name, "starts" if want_climb else "does not start"),
-              bool(calls["orders"]) == want_climb, (calls, cst["items"][ITEM].get("why")))
+              bool(calls["orders"]) == want_climb
+              and cst["items"][ITEM]["state"] == ("queued" if want_climb else "whole_returned"),
+              (calls, cst["items"][ITEM]))
 
 
 def t_a_codex_step_passes_its_model_and_effort_to_the_provider():
