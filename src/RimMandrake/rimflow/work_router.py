@@ -550,8 +550,9 @@ def offer_rows(items, status, state, cfg, now, errors):
     offered = LH.offer(items, candidates, MW.mods(), now=now, any_provider=True)
     codex_records = (state or {}).get("items") or {}
     rx = CL.check_rx(cfg or {})
-    # the Work Desktop's open takes, read as the lane reads them; unread, the lane holds none, so neither does the plan
-    takes = read_value(errors, "Work Desktop takes", CL.desktop_takes) or set()
+    # the Work Desktop's open takes, read as the lane reads them; unread (None, named in errors), the lane holds none,
+    # so neither does the plan
+    takes = read_value(errors, "Work Desktop takes", CL.desktop_takes)
     rows = []
     unread_orders = {}
     for iid in offered["offer"]:

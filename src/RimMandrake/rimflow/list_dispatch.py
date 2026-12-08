@@ -779,7 +779,7 @@ def router_check(routes, iid):
     return "router_send", "the router's plan: %s on %s: %s" % (r["provider"], r.get("machine") or "Archmagi", r["why"])
 
 
-def lane_hold(iid, it, takes=()):
+def lane_hold(iid, it, takes=None):
     """-> why the ticket lanes start nothing on this ticket whatever the router's plan says, else None: the lanes' own
     gates that come before the plan. A Stage 3 build (maturation_dispatch's), its filer's own act (list_shape.filer_owns:
     kind owed, a direct line held, a window claim) and an open Work Desktop take (takes: codex_lane.desktop_takes).
@@ -791,7 +791,7 @@ def lane_hold(iid, it, takes=()):
     own = _filer_owns(it)
     if own:
         return own
-    if iid in (takes or ()):
+    if takes is not None and iid in takes:     # takes None: unread, so no take holds it (as the lane reads it)
         return CL.DESKTOP_TAKE_WHY
     return None
 
