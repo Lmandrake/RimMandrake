@@ -6146,3 +6146,11 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `a9875aa0a` -> `5891d6cc9` -> `5d5b026cf`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on closed `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2356 matched`: `src/RimMandrake/rimflow/selftest_control_settings.py`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), Kind 5 def audit (136 unique mods under `src/`, 0 missing on main).
 - landed: main (with this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+## SCAN_UNREAD_PIPELINE src/RimMandrake/rimflow/selftest_control_settings.py   Tue Dec  8 12:41:46 PST 2026
+- files: src/RimMandrake/rimflow/selftest_control_settings.py
+- result: TEST GAP
+- what: Read `selftest_control_settings.py` whole against `design/specs/2026-11-29-one-control-store/boundary.md` and `control_settings.py`. Closed three Reason-2 test gaps on alias replay and restoration. First, `t_a_canonical_only_journal_materializes_legacy_mirrors` did not test that historical act replay avoids rewriting mirrors. Second, it did not test that mirror metadata follows a newer compatibility restoration. Third, `t_derived_mirror_restorations_preserve_ordinary_before_checks` did not reject mixed alias and non-alias sets with empty `before`. Added tests for all three clauses, saw all three planted faults fail, and passed all 34 tests (`34 of 34` promises). Landed the test fixes on main as `9f0354478cc9`, then marked the file clean at `9f0354478cc`. `gemini_scan_census.py` now reads `RESULT: 6 left of 2356 matched`.
+- landed: main 9f0354478cc9 (test fixes); main (clean record and this log entry)
+- machine: Archmagi (WSL); nothing
