@@ -3284,14 +3284,14 @@ def clean_publish_attempt(repo, folder, pending, *, lock_holder_check=None):
         return
     base, paths = cleanup
     repo = pending.get("cleanup_repo", repo)
-    for attempt in range(2):
-        try:
+    try:
+        default_revert_files(repo, paths)
+        worker_git(repo, "reset", "--keep", base)
+    except RuntimeError as exc:
+        if "index.lock" in str(exc) and _clear_stale_index_lock(repo, lock_holder_check):
             default_revert_files(repo, paths)
             worker_git(repo, "reset", "--keep", base)
-            break
-        except RuntimeError as exc:
-            if attempt == 0 and "index.lock" in str(exc) and _clear_stale_index_lock(repo, lock_holder_check):
-                continue
+        else:
             raise
     pending.pop("cleanup")
     pending.pop("cleanup_repo", None)
