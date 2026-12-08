@@ -2953,13 +2953,14 @@ def _item_touched_since(root, mod, tt, table_bars, item, p_sha, commit, extra_pa
         if t is not False:
             return t
     ts = OM._look_item_tests(tt, item)
+    paths = _scope_read_paths(tt, [item]) + whole
+    coarse = RC.git_touched(root, paths)(p_sha, commit) if paths else None     # the whole declared files: never under-reads
     if not ts:
-        paths = _scope_read_paths(tt, [item]) + whole
-        return RC.git_touched(root, paths)(p_sha, commit) if paths else None
+        return coarse
     try:
         res = RR.relate(root, mod, ts, {t: {"mod_sha": p_sha} for t in ts}, new=commit, compare_mod_lists=True)
-    except Exception:       # noqa: BLE001  a reading that fails is unreadable, never untouched
-        return None
+    except Exception:       # noqa: BLE001  the finer reading failed: the whole-file reading stands, never "untouched"
+        return coarse
     states = {(res["rows"].get(t) or {}).get("state") for t in ts}
     if "touched" in states:
         return True
