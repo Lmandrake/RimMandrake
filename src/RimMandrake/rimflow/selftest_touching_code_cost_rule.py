@@ -29,7 +29,7 @@ PRESENT = {
     "design/RimMandrake/standing_rulings.md": [
         "## " + RULE,
         "**Test 1, the worth of the touch, asked before the touch.**", "**Test 2, if you see it, do it.**",
-        "**Test 1 comes first.**", "RIMMANDRAKE_CALIBRATE_JUDGE_STOP_RULES_WORDS_UNTIL_RUN",
+        "**Test 1 comes first.**", "Until a calibration run checks a brief's stop rule, that rule is only words",
         "Hand off only with the evidence that §" + RULE + " lists"],
     "infrastructure/agents/CHARTER.md": ["**" + RULE + ".**", "is its fixer, small or not"],
     ".claude/agents/rm-fixer.md": ["Report `not worth the touch: <why>` to your parent, and stop."],
@@ -59,7 +59,7 @@ for a in AGENTS:
 WRONG = {
     "design/RimMandrake/standing_rulings.md": [
         "**A fault is fixed in the sitting; a wrong check is repaired or removed there; neither sends the mod back**",
-        "The guard that replaces distrust", "IT's an unused resource otherwise",
+        "The guard that replaces distrust", "A mod does not wait a stage for a game that sits unused",
         "**Any role that needs the live game to finish a fix takes it when it is free**"],
     "infrastructure/agents/CHARTER.md": ["Repair a wrong check or scene in the same sitting",
                                          "When no bar needs the check, remove it from the mod's test table",

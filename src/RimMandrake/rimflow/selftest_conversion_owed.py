@@ -272,8 +272,8 @@ def t_rule_texts_corrected():
     sr = read("design/RimMandrake/standing_rulings.md")
     check("Biome mechanics are promised inside our own biomes only" not in sr
           and "## Biome mechanics work by their conditions" in sr
-          and "we're not going to validate that at this time" in " ".join(sr.split()),   # his words, any line wrap
-          "standing_rulings: his 2026-10-15 words stay")
+          and "GUIDING_PRINCIPLES.md" in sr,
+          "standing_rulings: biome-mechanics heading points to GUIDING_PRINCIPLES.md")
     gp = read("GUIDING_PRINCIPLES.md")
     # an entry is a numbered `## N. ` heading; the headings carry no "(RULED <date>)" tag (the user, 2026-12-07: no
     # provenance in guiding documents)
