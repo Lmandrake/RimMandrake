@@ -388,7 +388,9 @@ class Ctx:
                 self._cfg = S.overlay_step("caps-and-limits", self._cfg,
                                            source="src/RimMandrake/rimflow/maturation_dispatch.json")
                 self._cfg["advancing"] = C.advancing_mods()
-            except (OSError, ValueError, C.Unreadable, C.Refused):
+            except C.Unreadable as e:
+                raise Unreadable("the control store: %s" % e) from e
+            except (OSError, ValueError, C.Refused):
                 self._cfg = {}
         return self._cfg
 

@@ -80,6 +80,20 @@ class ReaderTests(unittest.TestCase):
             with self.assertRaisesRegex(self.module.CouldNotLook, r"1[2-9][0-9]{2} characters.*input cap of 1000"):
                 self.module.build_packet(self.root, sha, ["code.py"])
 
+    def test_the_input_cap_never_drops_a_boundary_page(self):
+        page = "boundary.md"
+        (self.root / page).write_text("Code: `code.py`\n" + "The promise. " * 100)
+        self.git("add", page)
+        self.git("commit", "-qm", "Oversized boundary page")
+        sha = self.git("rev-parse", "HEAD")
+        with patch.object(self.module, "PACKET_MAX_CHARS", 1000), \
+                patch.object(self.module, "page_inputs", return_value={"code.py": []}):
+            self.module.build_packet(self.root, sha, ["code.py"])
+        with patch.object(self.module, "PACKET_MAX_CHARS", 1000), \
+                patch.object(self.module, "page_inputs", return_value={"code.py": [page]}):
+            with self.assertRaisesRegex(self.module.CouldNotLook, r"1[0-9]{3} characters.*input cap of 1000"):
+                self.module.build_packet(self.root, sha, ["code.py"])
+
     def test_pages_are_selected_at_the_fix_commit(self):
         page = "design/specs/fixture/boundary.md"
         row = "src/RimMandrake/Utils/boundary_pages.d/fixture.json"
@@ -1137,6 +1151,7 @@ def main():
     suite = unittest.TestSuite((
         t_a_packet_over_the_input_cap_leaves_out_supporting_tests_largest_first(),
         t_the_packet_contains_only_review_inputs(),
+        ReaderTests("test_the_input_cap_never_drops_a_boundary_page"),
         ReaderTests("test_pages_are_selected_at_the_fix_commit"),
         t_the_mod_packet_contains_no_result_or_lock_history(),
         t_the_command_reads_beside_any_provider(),
