@@ -328,6 +328,37 @@ def t_read_classifies_not_read_and_could_not_look_equally():
           f"absent COULD NOT LOOK classify mismatch: {c_absent!r}")
 
 
+def t_missing_or_empty_repair_omits_none_when_forbidden():
+    import job_result as JR
+
+    # STATUS: DONE forbids ACCEPTANCE: none -> missing/empty repair must not suggest `ACCEPTANCE: none`
+    missing_acc = "\n".join(ln for ln in BASE_LINES if not ln.startswith("ACCEPTANCE:"))
+    errs = [e for e in JR.check_text(missing_acc) if "ACCEPTANCE" in e]
+    check(errs and all("none" not in e.lower() for e in errs),
+          f"DONE missing ACCEPTANCE repair must omit none: {errs!r}")
+    empty_acc = "\n".join("ACCEPTANCE:" if ln.startswith("ACCEPTANCE:") else ln for ln in BASE_LINES)
+    errs_e = [e for e in JR.check_text(empty_acc) if "ACCEPTANCE" in e]
+    check(errs_e and all("none" not in e.lower() for e in errs_e),
+          f"DONE empty ACCEPTANCE repair must omit none: {errs_e!r}")
+
+    # STATUS: LEFT OPEN / BLOCKED forbids NEXT: none -> missing/empty repair must not suggest `NEXT: none`
+    for st in ("LEFT OPEN", "BLOCKED"):
+        missing_next = "\n".join(
+            f"STATUS: {st}" if ln.startswith("STATUS:") else ln
+            for ln in BASE_LINES if not ln.startswith("NEXT:")
+        )
+        en = [e for e in JR.check_text(missing_next) if "NEXT" in e]
+        check(en and all("none" not in e.lower() for e in en),
+              f"{st} missing NEXT repair must omit none: {en!r}")
+        empty_next = "\n".join(
+            f"STATUS: {st}" if ln.startswith("STATUS:") else ("NEXT:" if ln.startswith("NEXT:") else ln)
+            for ln in BASE_LINES
+        )
+        ene = [e for e in JR.check_text(empty_next) if "NEXT" in e]
+        check(ene and all("none" not in e.lower() for e in ene),
+              f"{st} empty NEXT repair must omit none: {ene!r}")
+
+
 def main():
     for fn in (
         t_check_names_every_missing_key,
@@ -340,6 +371,7 @@ def main():
         t_check_rejects_coined_fixed_list_values,
         t_check_runs_guiding_prose_on_free_text,
         t_read_classifies_not_read_and_could_not_look_equally,
+        t_missing_or_empty_repair_omits_none_when_forbidden,
     ):
         try:
             fn()

@@ -470,12 +470,29 @@ def _has_reading(parts, label):
     return any(rx.match(p) for p in parts)
 
 
+def _none_allowed(key, status_val):
+    if key in NEVER_NONE_KEYS:
+        return False
+    if key == "ACCEPTANCE" and status_val not in ("LEFT OPEN", "BLOCKED"):
+        return False
+    if key == "NEXT" and status_val in ("LEFT OPEN", "BLOCKED"):
+        return False
+    return True
+
+
+def _template_hint(key, status_val):
+    tpl = TEMPLATES[key]
+    if not _none_allowed(key, status_val) and tpl.endswith(" | none"):
+        return tpl[:-len(" | none")]
+    return tpl
+
+
 def _check_value(key, line_no, val, status_val):
     """Validate one (key, val) line. -> list of error strings with repairs."""
     errors = []
     if not val:
-        repair = (f"{key}: {TEMPLATES[key]}" if key in NEVER_NONE_KEYS
-                  else f"{key}: {TEMPLATES[key]} (or `{key}: none`)")
+        tpl = _template_hint(key, status_val)
+        repair = f"{key}: {tpl}" if not _none_allowed(key, status_val) else f"{key}: {tpl} (or `{key}: none`)"
         errors.append(f"MALFORMED {key} (line {line_no}): empty value; repair: write `{repair}`")
         return errors
 
@@ -686,10 +703,11 @@ def check_text(text):
     for key in KEYS:
         rows = entries.get(key)
         if not rows:
-            if key in NEVER_NONE_KEYS:
-                repair = f"add a line `{key}: {TEMPLATES[key]}`"
+            tpl = _template_hint(key, status_val)
+            if not _none_allowed(key, status_val):
+                repair = f"add a line `{key}: {tpl}`"
             else:
-                repair = f"add a line `{key}: {TEMPLATES[key]}` (or `{key}: none` if nothing to say)"
+                repair = f"add a line `{key}: {tpl}` (or `{key}: none` if nothing to say)"
             errors.append(f"MISSING {key}: {repair}")
             continue
         if key in SINGLE_ONLY_KEYS and len(rows) > 1:
