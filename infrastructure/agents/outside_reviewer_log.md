@@ -6170,3 +6170,11 @@ Outcome: CLEAN
 - what: Read all 3 account-plan files whole against `design/specs/2026-11-24-account-plan-one-file/boundary.md` and `design/specs/2026-11-25-account-plan-sweep/boundary.md`. `account_plan_mutants.py` has 143 plants with 0 stale or duplicate anchors, and catches 3 of 3 `keep_window` faults with control green. `account_plan_sweep.py` covers `9 of 9` promises (`selftest_account_plan_sweep: 0 FAIL`) and matches `keep_window` `switch_pending` semantics on Archmagi and follower notices. `selftest_account_plan.py` covers `87 of 87` promises (`0 FAIL`), isolates all state in scratch paths, and tests every `keep_window` clause. Marked all 3 files clean at `0d943d86d66`. `gemini_scan_census.py` now reads `RESULT: 0 left of 2356 matched`.
 - landed: main (3 clean records and this log entry)
 - machine: Archmagi (WSL); nothing
+
+
+## PREFLIGHT   Tue Dec  8 12:58:37 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `IN SYNC 805e58687`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on closed `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2356 matched`: read 2162, flagged 194), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 unique mods with `About/About.xml` under `src/`, 0 missing on main). No job left across Kinds 1 through 5.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
