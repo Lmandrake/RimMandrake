@@ -31,3 +31,12 @@ Renders land in `D:\ClaudeWork\rimmandrake\artpipe\done`; put them on an owner r
   `src/RimStarWars/Bacta/art_source/rerender_jobs_20261205.json`. The live pictures stay the PIL placeholders.
 - Found beside the art (filed separately): the fluid column in `CompBactaImmersion.PostDraw` ignores the tank's
   rotation and fills along x (`GenDraw.DrawFillableBar` fills along size.x), so the level shrinks sideways.
+
+## state 2026-12-08 (detached take run, after the dated wait)
+- The routed question was answered: CONDUCTOR DECISION 2026-12-05 (note 11) — a judge-cut, never-installed render with
+  no owner keep counts as no art, so its slot may be drawn again. The redraws ran under
+  RIMMANDRAKE_REMOVE_ART_QUEUE_BLOCK_OF_OCTOBER_ON_HIS_WORD; a fresh rm-judge kept `bacta_spray_v2` and
+  `bacta_medical_droid_v3` (`infrastructure/state/delegated/2026-12-05/remove_art_block_redraws_judge.json`).
+- Both installed with `art install` (sha256 match the verdicts): `RSW_MedicalDroid.png` = 329adbaa…,
+  `RSW_BactaSpray.png` = c8e2489a…. The routed part of the shape is now a hash check.
+- Not checked in game: the look with a pawn in the tank stays owed under BACTA_TANK_CORE_1 A6.

@@ -4,9 +4,10 @@
 judge (`infrastructure/state/delegated/2026-12-05/BACTA_TANK_ART_1.json`). `RSW_BactaPatch.png` is the artpipe render
 `phfix_RSW_BactaPatch_b`, installed by the bulk accept of 2026-10-18.
 
-`RSW_BactaSpray.png` (128x128) is still the procedural (PIL) placeholder drawn for BACTA_SIDE_ITEMS_1: an aerosol
-canister in the fluid's pale blue. Its render was cut by the judge (a household trigger-spray bottle); the redraw
-waits on the route recorded on BACTA_TANK_ART_1.
+`RSW_BactaSpray.png` (128x128) is finished art since 2026-12-08: the artpipe redraw `bacta_spray_v2` (a brushed-metal
+pressure can with a cyan bacta window), kept by a fresh judge
+(`infrastructure/state/delegated/2026-12-05/remove_art_block_redraws_judge.json`). No placeholder is left in this
+folder.
 
 ## Constraints the real art must keep
 
