@@ -714,8 +714,9 @@ def live_unit_facts(runs, beside=()):
     (maturation_now.runs_for_mods). live_units: the live runs placed on the mod, but a lane run beside its files.
     lane_units: those the ticket lane launched. non_claude_units: Codex/Gemini runs that do not count against
     mod_pipeline.max_live. id_units: those that only their item id places on the mod (no RM_CONTROL_MOD at launch:
-    a hand-launched pipeline repair), which a stop order of the mod's report card does not reach, his hold aside
-    (RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK). text_units: those whose launch declared text only
+    a hand-launched pipeline repair or cross-mod run), which no stop order of the mod's report card reaches
+    (RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK, RIMMANDRAKE_FIX_HOLD_STOPS_RUN_FOR_MOD_WORD_IN_ITEM_ID).
+    text_units: those whose launch declared text only
     (RM_CONTROL_WORK=design, or RM_READ_ONLY), a builder aside, which his hold's stop leaves alone when the hold
     allows a design pass (RIMMANDRAKE_FIX_REPORT_CARD_STOP_IGNORES_DESIGN_PASS_ON_HELD_MOD)."""
     live = [r["unit"] for r in runs if r.get("live") and r["unit"] not in beside]

@@ -1178,10 +1178,10 @@ def t_a_mod_stop_reaches_only_a_run_that_works_the_mod():
     observe(st, facts, rows, fx, NOW + 60)
     got["segment"] = sorted(u for units, _w in fx.orders for u in units)
     return ok(placed == ["rm-b1", "rm-hand"] and got["pipe_off"] == ["rm-b1"] and got["ceiling"] == ["rm-b1"]
-              and got["segment"] == ["rm-b1"] and got["hold"] == ["rm-b1", "rm-hand"],
-              "a-mod-stop-reaches-only-a-run-that-works-the-mod: a pipe off, a passed spend line and a segment stop "
-              "reach the run whose launch recorded the mod, never a run that only its item id places on the mod "
-              "(a pipeline repair); his hold reaches both (placed=%s; %s)" % (placed, got))
+              and got["segment"] == ["rm-b1"] and got["hold"] == ["rm-b1"],
+              "a-mod-stop-reaches-only-a-run-that-works-the-mod: his hold, a pipe off, a passed spend line and a "
+              "segment stop reach the run whose launch recorded the mod, never a run that only its item id places on "
+              "the mod (placed=%s; %s)" % (placed, got))
 
 
 def t_a_design_pass_on_his_hold_leaves_a_text_run_alone():
@@ -1198,9 +1198,11 @@ def t_a_design_pass_on_his_hold_leaves_a_text_run_alone():
     bare_u = "rm-detached-bench-rimmandrake-prepare-graffiti-for-report-bare"            # declares nothing
     item = "RIMMANDRAKE_PREPARE_%s_FOR_REPORT_CARD_PIPELINE_ONE_BUNDLE" % MOD.upper()
     recs = [{"unit": text_u, "item": item, "at": NOW - 600, "live_state": "running",
-             "env": {"RM_CONTROL_WORK": "design"}},
-            {"unit": ro_u, "item": item, "at": NOW - 600, "live_state": "running", "env": {"RM_READ_ONLY": "1"}},
-            {"unit": bare_u, "item": item, "at": NOW - 600, "live_state": "running"},
+             "env": {"RM_CONTROL_MOD": MOD, "RM_CONTROL_WORK": "design"}},
+            {"unit": ro_u, "item": item, "at": NOW - 600, "live_state": "running",
+             "env": {"RM_CONTROL_MOD": MOD, "RM_READ_ONLY": "1"}},
+            {"unit": bare_u, "item": item, "at": NOW - 600, "live_state": "running",
+             "env": {"RM_CONTROL_MOD": MOD}},
             {"unit": "rm-b1", "item": "RIMMANDRAKE_BUILD_TESTMOD_VERSION", "at": NOW - 600, "live_state": "running",
              "env": {"RM_CONTROL_MOD": MOD}}]
     runs = MN.runs_for_mods([MOD], recs, [], {}, NOW, spend=lambda r: (0, None, False))[MOD]
@@ -1238,6 +1240,57 @@ def t_a_design_pass_on_his_hold_leaves_a_text_run_alone():
               "hold's stop reaches the builder and a run that declared nothing (its stop names the declaration), "
               "never a run declared design text (RM_CONTROL_WORK=design) or read-only; with no design pass all "
               "four are stopped (%s)" % got)
+
+
+def t_his_hold_ignores_a_mod_word_in_item_id():
+    """The cases: acts ct_000724 and ct_000726 (2026-12-06, Cauldron hold). Two staging runs of the crown shadow look
+    on ArchSmall had no RM_CONTROL_MOD and were placed on the held mod only because their item id held the mod's word.
+    report_cards.observe must write no stop order for such a run (whether via holds dict or control store pipe_off,
+    with or without a design pass), while a run launched on the held mod itself (RM_CONTROL_MOD) is still stopped."""
+    import control as CTL
+    import maturation_now as MN
+    stage_u = "rm-detached-bench-rimmandrake-stage-crown-shadow-and-testmod-1796576566"
+    mod_u = "rm-b1"
+    recs = [{"unit": stage_u, "item": "RIMMANDRAKE_STAGE_CROWN_SHADOW_AND_%s_SOIL_LOOKS_ON_ARCHSMALL" % MOD.upper(),
+             "at": NOW - 600, "live_state": "running"},
+            {"unit": mod_u, "item": "RIMMANDRAKE_BUILD_%s_VERSION" % MOD.upper(),
+             "at": NOW - 600, "live_state": "running", "env": {"RM_CONTROL_MOD": MOD}}]
+    runs = MN.runs_for_mods([MOD], recs, [], {}, NOW, spend=lambda r: (0, None, False))[MOD]
+    f = offline_facts()
+    f.update(MD.live_unit_facts(runs, beside=()))
+    facts = {MOD: f}
+    got = {}
+    # 1. Direct holds dict (no pipe_off owner row)
+    st = {"mods": {MOD: {}}}
+    fx = Fx(acts_of={stage_u: [NOW - 100], mod_u: [NOW - 100]})
+    observe(st, facts, [], fx, NOW, {MOD: {"mod": MOD, "said": "hold new biome mods"}})
+    got["holds_dict"] = sorted(u for units, _w in fx.orders for u in units)
+    # 2. Real control store owner hold read through report_cards.pipe_off, without and with allow-design
+    saved = os.environ.get("RM_CONTROL_DB")
+    try:
+        for case, design in (("store_hold", False), ("store_hold_design", True)):
+            os.environ["RM_CONTROL_DB"] = os.path.join(tempfile.mkdtemp(prefix="ctl_id_hold_", dir=_TMP), "c.sqlite")
+            CTL.init(os.environ["RM_CONTROL_DB"])
+            CTL.hold_owner(MOD, "And stop the new biome mods work.", date="2026-11-16", now=NOW - 3000)
+            if design:
+                CTL.allow_design_owner(MOD, "design text is allowed", "2026-11-19", now=NOW - 200)
+            holds = {MOD: dict(CTL.mod_holds().get(MOD) or {})}
+            st_s = {"mods": {MOD: {}}}
+            fx_s = Fx(acts_of={stage_u: [NOW - 100], mod_u: [NOW - 100]}).fx()
+            fx_s["pipe_off"] = RC.pipe_off
+            RC.observe(cfg(), st_s, facts, [], holds, NOW, {"needs_conductor": []}, fx_s)
+            got[case] = sorted(st_s["cards"]["orders"].keys())
+    finally:
+        if saved is None:
+            os.environ.pop("RM_CONTROL_DB", None)
+        else:
+            os.environ["RM_CONTROL_DB"] = saved
+    return ok(sorted(f["live_units"]) == sorted([stage_u, mod_u]) and f["id_units"] == [stage_u]
+              and got["holds_dict"] == [mod_u] and got["store_hold"] == [mod_u]
+              and got["store_hold_design"] == [mod_u],
+              "his-hold-ignores-a-mod-word-in-item-id: an owner hold writes no stop order for a run placed on the "
+              "held mod only by a word in its item id (no RM_CONTROL_MOD), while a run launched on the held mod "
+              "itself is still stopped (id_units=%s; got=%s)" % (f["id_units"], got))
 
 
 # ------------------------------------------------------------------ the judge beside the run (ticket 2)
@@ -4626,6 +4679,7 @@ def main(argv=None):
              t_a_segment_that_crosses_stages_or_acts_is_not_a_rename,
              t_a_mod_stop_reaches_only_a_run_that_works_the_mod,
              t_a_design_pass_on_his_hold_leaves_a_text_run_alone,
+             t_his_hold_ignores_a_mod_word_in_item_id,
              t_the_room_holds_only_its_allowed_list,
              t_the_room_holds_the_shared_files_of_the_judged_commit,
              t_the_room_has_no_history,

@@ -18,8 +18,8 @@ What this file holds (the real code; the tick calls it, the selftest drives it w
   delta       checks_owed: a first version runs its applicable checks; a later reading carries the earlier evidence
               that nothing touched and runs what the change touches; a relation that cannot be read runs again.
   stop orders his hold, a `pipe off` and a passed spend line reach a live run as one stop order (the control store's
-              stop orders, which each run's own hook delivers at its next turn: control.order_runs, at_easy_spot). Only
-              his hold reaches a run that only its item id places on the mod (a pipeline repair, no RM_CONTROL_MOD). A
+              stop orders, which each run's own hook delivers at its next turn: control.order_runs, at_easy_spot). A
+              run that only its item id places on the mod (no RM_CONTROL_MOD) gets none of them. A
               run that recorded two more acts after its order and is still live is cut from outside; the cut voids only
               the act in flight.
   kill split  after a system kill (or the cut) only the tokens after the run's last recorded act go back to the stage
@@ -667,8 +667,10 @@ def observe(cfg, st, facts, rows, holds, now, rd, fx):
         if owner:
             causes.insert(0, ("hold", pipe["why"]))
         # a run that only its item id places on the mod (no RM_CONTROL_MOD at launch) does not work the mod: a pipe
-        # off, a passed spend line or a segment never stops it, his hold still does
-        # (RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK: a pipe-off mod's readiness repair was stopped)
+        # off, a passed spend line, a segment or his hold never stops it
+        # (RIMMANDRAKE_EXEMPT_REPAIR_RUNS_FROM_PIPE_OFF_STOP_DEADLOCK: a pipe-off mod's readiness repair was stopped;
+        # RIMMANDRAKE_FIX_HOLD_STOPS_RUN_FOR_MOD_WORD_IN_ITEM_ID: Cauldron hold stopped two ArchSmall crown shadow
+        # staging runs whose item id held CAULDRON, acts ct_000724 and ct_000726)
         by_id = set(f.get("id_units") or ())
         # his hold that allows a design pass stops only a run that builds, tests, deploys or uses a game: a run whose
         # launch declared text only (text_units) is left alone, and a stop to an undeclared run names the declaration
@@ -677,7 +679,7 @@ def observe(cfg, st, facts, rows, holds, now, rd, fx):
         text = set(f.get("text_units") or ()) if design else set()
         for u in units:
             seen.add(u)
-            u_causes = [c for c in causes if c[0] == "hold"] if u in by_id else causes
+            u_causes = [] if u in by_id else causes
             if u in text:
                 u_causes = [c for c in u_causes if c[0] != "hold"]
             elif design:

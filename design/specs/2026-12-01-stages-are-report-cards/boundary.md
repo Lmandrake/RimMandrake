@@ -241,10 +241,16 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   When the spend at a stage passes the stage ceiling while a run is live there, the tick writes one stop order for
   that run and one NEEDS CONDUCTOR line.
 - **a-mod-stop-reaches-only-a-run-that-works-the-mod.**
-  A `pipe off`, a passed spend line and a segment that ended unchanged stop only a live run whose launch recorded the
-  mod (RM_CONTROL_MOD: a builder, fixer, judge or in-game run of the pipeline). A run that only its item id places
-  on the mod (a hand-launched pipeline repair, such as the readiness repair that a `pipe off` waits for) gets no stop
-  order from them. His hold stops both. (The case: on 2026-12-02 three stop orders on Ignition reached repair runs.)
+  His hold, a `pipe off`, a passed spend line and a segment that ended unchanged stop only a live run whose launch
+  recorded the mod (RM_CONTROL_MOD: a builder, fixer, judge or in-game run of the pipeline). A run that only its item id
+  places on the mod (no RM_CONTROL_MOD, such as a hand-launched pipeline repair) gets no stop order from them. (The
+  case: on 2026-12-02 three stop orders on Ignition reached repair runs.)
+- **his-hold-ignores-a-mod-word-in-item-id.**
+  The report card stop of an owner hold writes no stop order for a live run that only its item id places on the held
+  mod (no RM_CONTROL_MOD at launch), whether the hold is read from the holds map or the control store, with or without
+  a design pass; a run launched on the held mod itself (RM_CONTROL_MOD) is still stopped. (The case: on 2026-12-06 the
+  Cauldron hold stopped two ArchSmall crown shadow staging runs whose item id held CAULDRON, acts ct_000724 and
+  ct_000726.)
 - **a-design-pass-on-his-hold-leaves-a-text-run-alone.**
   When his hold on a mod allows a design pass (`mod_owner_hold.py allow-design`), the hold's stop reaches only a
   live run that builds, tests, deploys or uses a game. A run whose launch declared text only (`--env
