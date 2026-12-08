@@ -187,6 +187,9 @@ Ledger item: {item}. Seat: {seat}. {bound_text}.
   After 4 or a cut call, `python3 src/RimMandrake/Utils/waitalive.py attach <name>` waits again. A ./publish and a live
   scenario (`scene.py`) need no flag. For any other job whose work is on Windows or another machine, add `--progress
   <the file or folder that it writes>`; exit 5 with the pid still running asks for it. Do not poll with `sleep`.
+- Before you end, write your final result block in the form of `design/specs/2026-12-07-one-decider/result_template.md`
+  to `Transient/RESULT.md`, check the file with `python3 src/RimMandrake/rimflow/job_result.py check Transient/RESULT.md`
+  until the check passes, and include the same block as your last message.
 - Nobody reads your stdout until you end; the note is what the Conductor sees. End with a 5-line summary.
 """
 # the fixer statement and its test-2 list: one constant (fixer_rule.py), so this copy cannot drift from the others
@@ -215,6 +218,9 @@ in your own systemd unit in the clone {clone} (your cwd). Line: {item}. Seat: {s
   after it.
 - When you cannot finish, end with one line that says what is left and why. The Conductor reads it; nothing relaunches.
 - {fixer}
+- Before you end, write your final result block in the form of `design/specs/2026-12-07-one-decider/result_template.md`
+  to `Transient/RESULT.md`, check the file with `python3 src/RimMandrake/rimflow/job_result.py check Transient/RESULT.md`
+  until the check passes, and include the same block as your last message.
 - Run helpers and long commands in the foreground: this run ends when your turn ends. End with a 5-line summary.
 """
 DIRECT_FOOTER = DIRECT_FOOTER.replace("{fixer}", fixer_rule.text()) + RULE_HOMES
@@ -3133,13 +3139,28 @@ def end_raw(rec, st, got, refused, left_open, capped, restart, unlanded, said, n
     return raw
 
 
-def write_end_record(raw, now):
+def _finish_result_file(clone, rec):
+    """-> the result file to read at finish: Transient/RESULT.md or RESULT.md in the clone, else rec['out']."""
+    if clone and os.path.isdir(clone):
+        for rel in (os.path.join("Transient", "RESULT.md"), "RESULT.md"):
+            cand = os.path.join(clone, rel)
+            if os.path.isfile(cand):
+                return cand
+    return (rec or {}).get("out")
+
+
+def write_end_record(raw, now, result_file=None):
     """Check the record against the form, repair what is wrong, write it. -> (record or None, step line). Never raises,
     never drops the end: a record the form would refuse is written as an end whose outcome is not known, with the
     refusal named, and goes to the program that reads the result again (design/specs/2026-12-06-pipeline-integration/
     boundary.md, a-run-end-always-gets-a-record)."""
     try:
         import handoff_record as HR
+        import job_result as JR
+        raw = dict(raw)
+        rf = result_file if result_file is not None else raw.pop("result_file", None)
+        result_fields = JR.read_file(JR.locate_result_file(rf))
+        raw["evidence"] = JR.append_evidence(raw.get("evidence"), result_fields)
         table = HR.load_routes()
         probe = dict(raw, ticket="none", ticket_state=None)       # the field checks; the ledger is read by the writer
         notes = []
@@ -3678,7 +3699,7 @@ def finish(unit, now=None, env=None, runner=subprocess.run, log_path=None, item_
     end_rec, end_step = write_end_record(
         end_raw(rec, st, got, refused, left_open, capped, restart,
                 unlanded_work(clone, runner) if os.path.isdir(clone) else "COULD NOT LOOK (the clone is gone)",
-                said_last, now), now)
+                said_last, now), now, result_file=_finish_result_file(clone, rec))
     steps.append(end_step)
     import handoff_record as _HR
     line_owed = end_rec is None or _HR.old_line_owed(end_rec)    # the switch back: `handoff_record.py writer detached_helper shadow`

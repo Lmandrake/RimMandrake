@@ -483,9 +483,15 @@ def record_end(iid, rec, result, end, now, path=None, check=None):
                   verdict if verdict in ("holds", "fails") else
                   "COULD NOT LOOK: %s" % LD._one(detail, 300) if str(detail or "").strip() else "COULD NOT LOOK")
     refused, finding = end_facts_of(unit, rec, now) if isinstance(rec, dict) else ([], [])
-    evidence = LOC.end_evidence(unit, status, request.get("provider") or "", request.get("model"), request.get("effort"),
-                                check=check_text, refused=refused, finding=finding)
-    handoff = {"evidence": evidence, "about": f"run:{unit}", "ticket": iid}
+    import job_result as JR
+    raw_result_path = (result or {}).get("result_file") or (result or {}).get("result_path")
+    result_fields = JR.read_file(JR.locate_result_file(raw_result_path, base=LD.REPO))
+    evidence = JR.append_evidence(
+        LOC.end_evidence(unit, status, request.get("provider") or "", request.get("model"), request.get("effort"),
+                         check=check_text, refused=refused, finding=finding),
+        result_fields,
+    )
+    handoff = {"evidence": evidence, "result": result_fields, "about": f"run:{unit}", "ticket": iid}
     text = (f"NEEDS CONDUCTOR {tag} {iid} on {host}: {status}. "
             f"Result on {host}: {LD._one(location, 300)}.{copy_note}")
     with open(path, "a+", encoding="utf-8") as log:
@@ -545,6 +551,11 @@ def job_prompt(packet, desktop=False):
               f"{packet['brief']}\n\n"
               "Cite every outside output file by absolute path in backticks in your final result. "
               "For Gemini put those paths in DONE.md as well.\n\n"
+              "Before ending, write your final result in the form of "
+              "`design/specs/2026-12-07-one-decider/result_template.md` as `{job}/RESULT.md` "
+              "(for Gemini copy the same block into `{job}/DONE.md`), check the file with "
+              "`python3 src/RimMandrake/rimflow/job_result.py check {job}/RESULT.md` until the check passes, "
+              "and include the same block as your last message.\n\n"
               "Before starting another unit of work or publishing, read any stop order with "
               "`python3 src/RimMandrake/rimflow/control.py hook` and follow the order it prints.\n")
     if desktop:
