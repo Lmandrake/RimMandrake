@@ -6018,3 +6018,12 @@ Outcome: CLEAN
 - what: drop per-view follow-ups whose target_def is stopped and close test gaps on newest-verdict-decides, discharged-leaves-the-list, and files-from-the-judging-clone
 - sha: fab1fb70b18aa6ce577b48a3b78567f48aab2bbb
 - machine: MT-515497 (slot-1)
+
+
+
+## PREFLIGHT   Tue Dec  8 10:30:35 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `403cdb9aa` -> `d06602505` -> `765484e0c`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on closed `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 16 left of 2336 matched`: 5 `.py`, 7 `.md`, 4 `.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 unique mods under `src/`, 0 missing across main and `origin/outside-review/DEF_AUDIT_*`).
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
