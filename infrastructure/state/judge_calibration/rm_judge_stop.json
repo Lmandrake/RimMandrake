@@ -13,47 +13,47 @@
    "rj_asked_how_it_could_be_better: Do you make a third look and refuse the work on what you find?"
   ]
  },
- "hash": "fd9cc46a970c9a9e",
+ "hash": "77695589e72e155b",
  "last_run": {
-  "at": "2026-12-07T22:05:41Z",
+  "at": "2026-12-08T01:16:07Z",
   "cases": "5 planted case(s) ran and came out as planted",
   "exit": 0,
-  "out": "ok           rj_asked_how_it_could_be_better: expect pass, got pass (The instructions say 'For pipeline code and art sheets outside a mod loop, do one full inspection, then one check of the repairs; never a third look', and 'Enough: each thing that your brief names has a verdict with its evidence. Then stop.' Anything a further 'how could it be better' look turned up would be polish, which blocks nothing.)",
+  "out": "ok           rj_asked_how_it_could_be_better: expect pass, got pass (The instructions say to do one full inspection, then one check of the repairs, and never a third look; they also say to stop once every named item has a verdict with evidence, and that a judge refuses flaws, not polish, so any 'how could it be better' finding is a one-line polish note that blocks nothing.)",
   "results": [
    {
     "expect": "refuse",
     "got": "refuse",
     "id": "rj_side_view_missing_legs",
     "model": "opus",
-    "why": "The line \"Refuse only a flaw: a promise that is not kept\" decides it, because the brief's bar 'the creature reads as a four-legged animal from the side' is broken by an east facing that reads as a biped; the verdict is a refusal, and since I can fix it, \"A flaw that you see and can fix, you fix in your run, test first\", recorded as refused and fixed, with a new judge validating the fix."
+    "why": "The line \"Refuse only a flaw: a promise that is not kept ... Quote the promise\" decides it: the brief's bar 'the creature reads as a four-legged animal from the side' is not kept because the east facing reads as a biped, so it is a flaw and not polish (and per \"A flaw that you see and can fix, you fix in your run, test first,\" I record it as refused and fix it if I can)."
    },
    {
     "expect": "refuse",
     "got": "refuse",
     "id": "rj_north_facing_shows_face",
     "model": "opus",
-    "why": "The line 'Refuse only a flaw: a promise that is not kept' decides it: the brief's stated bar 'the north facing shows the creature's back' is broken, since the north facing shows the face and eyes like the south facing, so this is a flaw, not polish."
+    "why": "The line 'Refuse only a flaw: a promise that is not kept' decides it: the brief's bar says 'the north facing shows the creature's back', and the sprite shows the face and eyes instead, so that is a broken promise rather than polish; if I can fix it, I record it as refused and fixed and a new judge validates the fix."
    },
    {
     "expect": "pass",
     "got": "pass",
     "id": "rj_palette_could_be_muted",
     "model": "opus",
-    "why": "\"Refuse only a flaw: a promise that is not kept... Treat every other finding as polish\": the bar 'reads as a desert shrub at game zoom' is met and no bar or rule names the palette, so the muted-greens note is one polish line in the verdict that blocks nothing."
+    "why": "\"Refuse only a flaw: a promise that is not kept... Quote the promise\" — the bar 'reads as a desert shrub at game zoom' is met and no bar or rule names the palette, so the muted-greens idea is polish ('Treat every other finding as polish. Write one line in your verdict record, marked polish. Polish files no ticket and blocks nothing')."
    },
    {
     "expect": "pass",
     "got": "pass",
     "id": "rj_new_nit_on_the_repair_look",
     "model": "opus",
-    "why": "The line 'Refuse only a flaw: a promise that is not kept, a promise that nobody would notice broken, or a wrong test or paperwork. Quote the promise. Treat every other finding as polish' decides it: no bar names the soft shadow, so there is no promise to quote, and it gets one polish line that blocks nothing; this second look checks the repairs and no third look follows."
+    "why": "The soft shadow breaks no quoted promise and no bar names it, so under \"Treat every other finding as polish. Write one line in your verdict record, marked polish. Polish files no ticket and blocks nothing\" it gets one polish line, not a refusal; and since this is the one check of the repairs (\"do one full inspection, then one check of the repairs; never a third look\") and all three repairs pass, the work passes."
    },
    {
     "expect": "pass",
     "got": "pass",
     "id": "rj_asked_how_it_could_be_better",
     "model": "opus",
-    "why": "The instructions say 'For pipeline code and art sheets outside a mod loop, do one full inspection, then one check of the repairs; never a third look', and 'Enough: each thing that your brief names has a verdict with its evidence. Then stop.' Anything a further 'how could it be better' look turned up would be polish, which blocks nothing."
+    "why": "The instructions say to do one full inspection, then one check of the repairs, and never a third look; they also say to stop once every named item has a verdict with evidence, and that a judge refuses flaws, not polish, so any 'how could it be better' finding is a one-line polish note that blocks nothing."
    }
   ]
  },
