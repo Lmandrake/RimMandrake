@@ -524,6 +524,12 @@ def remote_leg_carries_the_decision():
     args = type("Args", (), {"item": "RIMMANDRAKE_TEST_REMOTE_LEG", "model": "opus", "effort": None, "host": None,
                              "resume": None, "despite_off": None, "ordered_fix": None})()
     assert DH.route_hand_launch(args, seen[0]["env"], model_stated=True, router_fx=router_fx) is None
+    # a launch typed on SteveDesktop itself (a run there starting a worker) never asks a router that cannot read
+    # SteveDesktop's own account notice: it keeps its stated pick (red before: ok False, COULD NOT LOOK)
+    args.host = None
+    assert DH.route_hand_launch(args, {}, model_stated=True, router_fx=dict(router_fx, on_stevedesktop=True)) is None
+    refused = DH.route_hand_launch(args, {}, model_stated=True, router_fx=dict(router_fx, on_stevedesktop=False))
+    assert refused is not None and refused["ok"] is True, refused
 
 
 def an_unread_gate_says_could_not_look():
