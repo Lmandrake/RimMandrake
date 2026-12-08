@@ -76,15 +76,16 @@ def t_a_check_that_died_on_enomem_runs_again(tmp):
         return int(open(os.path.join(tmp, name + ".n")).read())
 
     boom = "raise OSError(12, 'Cannot allocate memory')\n"
-    counted("mem_once.py", "if n == 0:\n    " + boom + "print('ok')\n")
     counted("mem_always.py", boom)
     counted("mem_then_red.py", "if n == 0:\n    " + boom + "print('FAIL real fault'); sys.exit(1)\n")
     counted("red_names_it.py", "print('FAIL the page says Cannot allocate memory'); sys.exit(1)\n")
-    fixture(tmp, ["green.py", "mem_once.py"])
-    err, out = call(tmp, ["src/a.py"])
-    check(err is None and "2 green" in out and "mem_once.py" in out and "ran again" in out and runs("mem_once.py") == 2,
-          "a-check-that-died-on-enomem-runs-again: it passes on its second run and the output says so (%r, %r)"
-          % (err, out.strip()[-160:]))
+    for name, failure in (("enomem_once.py", boom), ("memoryerror_once.py", "raise MemoryError\n")):
+        counted(name, "if n == 0:\n    " + failure + "print('ok')\n")
+        fixture(tmp, ["green.py", name])
+        err, out = call(tmp, ["src/a.py"])
+        check(err is None and "2 green" in out and name in out and "ran again" in out and runs(name) == 2,
+              "a-check-that-died-on-enomem-runs-again: %s passes on its second run and the output says so (%r, %r)"
+              % (name, err, out.strip()[-160:]))
     fixture(tmp, ["mem_always.py"])
     err, out = call(tmp, ["src/a.py"])
     check(bool(err) and "mem_always.py" in err and runs("mem_always.py") == 2,
