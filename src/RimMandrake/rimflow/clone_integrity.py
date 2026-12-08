@@ -31,8 +31,9 @@ def nul_or_empty(path):
 def clone_damage(c, timeout=600):
     """-> [(path, why)] tracked files whose content is not the index's while git status would say nothing: a NUL tail
     or an empty file where the index holds a non-empty blob. Hash-confirmed, so a file legitimately ending in NUL that
-    matches its blob is no damage. Raises when git cannot list the clone (the caller treats that as damage)."""
-    r = subprocess.run(["git", "ls-files", "-s", "-z"], cwd=c, capture_output=True, timeout=timeout)
+    matches its blob is no damage. Skips sparse skip-worktree entries (intentionally absent from a slim clone).
+    Raises when git cannot list the clone (the caller treats that as damage)."""
+    r = subprocess.run(["git", "ls-files", "-v", "-s", "-z"], cwd=c, capture_output=True, timeout=timeout)
     if r.returncode:
         raise RuntimeError("git ls-files: %s" % r.stderr.decode("utf-8", "replace"))
     suspect = []
@@ -40,8 +41,8 @@ def clone_damage(c, timeout=600):
         if not rec:
             continue
         head, path = rec.split(b"\t", 1)
-        mode, sha, _stage = head.decode().split()
-        if mode not in ("100644", "100755"):
+        tag, mode, sha, _stage = head.decode().split()
+        if tag in ("S", "s") or mode not in ("100644", "100755"):
             continue
         p = path.decode("utf-8", "surrogateescape")
         bad = nul_or_empty(os.path.join(c, p))

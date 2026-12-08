@@ -9,6 +9,7 @@ import glob
 import os
 import shutil
 import subprocess
+import sys
 import time
 
 WARM = "warm-"
@@ -57,12 +58,24 @@ def reset_clean(c):
     _git(c, "clean", "-q", "-ffdx")
 
 
+def _slim(c):
+    """Shape a parked warm spare slim (no media: scratch_clone.SLIM_PATTERNS) so parked spares stay ~1.8 GB
+    instead of 6.2 GB and never inflate largest_clone_gb on SteveDesktop's 79 GB NVMe (LIVE_RESTORE_RM_POOL_ROOM)."""
+    utils = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils"))
+    if utils not in sys.path:
+        sys.path.insert(0, utils)
+    import scratch_clone
+    if not scratch_clone.is_slim(c):
+        _git(c, "sparse-checkout", "set", "--no-cone", *scratch_clone.SLIM_PATTERNS)
+
+
 def park(c, root, keep, damage=None):
     """-> the warm path, or None when the caller should remove c instead (a full shelf, a damaged or unreadable clone)."""
     if keep <= 0 or is_warm(c) or len(warm_clones(root)) >= keep:
         return None
     try:
         reset_clean(c)
+        _slim(c)
         if damage and damage(c):         # a file zeroed in place survives a reset: never hand it to the next item
             return None
         if _git(c, "status", "--porcelain", "--untracked-files=all").strip():
