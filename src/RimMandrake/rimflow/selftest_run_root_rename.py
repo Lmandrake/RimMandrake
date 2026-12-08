@@ -159,7 +159,8 @@ def t_a_clone_outside_the_pool_is_refused_with_an_alarm_line():
                 lines = [json.loads(x) for x in f if x.strip()]
         mine = [x for x in lines if x.get("do") == "alarm" and x.get("clone") == elsewhere]
         check("a-clone-outside-the-pool-is-refused-with-an-alarm-line",
-              out is None and os.path.isdir(elsewhere) and len(mine) == 1 and bool(mine[0].get("why")), lines)
+              out is None and os.path.isdir(elsewhere) and len(mine) == 1
+              and mine[0].get("kind") == "clone_outside_pool" and bool(mine[0].get("why")), lines)
 
 
 def main():

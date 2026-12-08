@@ -211,12 +211,13 @@ def keep(old, new_texts):
     """-> (count of spans in old, [(kind, span)] lost). A code span, quote or id is lost when no new text holds it.
     A number is counted: it is lost when the new texts hold it fewer times than old does ("at most 4 subjects" ->
     "a few subjects" is a loss even when another 4 stays in the file)."""
-    hay = squash("\n".join(new_texts))
+    new_text = "\n".join(new_texts)
+    hay = squash(new_text)
     seen, lost = set(), []
     for kind, rx in KEEP:
         if kind == "number":
             want = Counter(m.group(1).rstrip(",") for m in rx.finditer(old))
-            have = Counter(m.group(1).rstrip(",") for m in rx.finditer("\n".join(new_texts)))
+            have = Counter(m.group(1).rstrip(",") for m in rx.finditer(new_text))
             for span, n in sorted(want.items()):
                 seen.add((kind, span))
                 if have[span] < n:
@@ -224,10 +225,13 @@ def keep(old, new_texts):
             continue
         # A quote is read with each code span masked by a line break: a `"` inside one code span and a `"` inside the
         # next one are not a quote. A code span is checked whole, as a code span.
+        targets = hay
         if kind == "quote":
             srcs = [re.sub(r"`[^`]+`", "\n", p) for p in paragraphs(old)]
         elif kind == "code span":
             srcs = paragraphs(old)
+            targets = {squash(m.group(1)) for text in new_texts
+                       for paragraph in paragraphs(text) for m in rx.finditer(paragraph)}
         else:
             srcs = [old]
         for m in (m for src in srcs for m in rx.finditer(src)):
@@ -235,7 +239,7 @@ def keep(old, new_texts):
             if not span or (kind, span) in seen:
                 continue
             seen.add((kind, span))
-            if squash(span) not in hay:
+            if squash(span) not in targets:
                 lost.append((kind, span))
     return len(seen), lost
 
@@ -340,6 +344,9 @@ def selftest(C):
     checks.append(("keep sees a lost number", [k for k, _ in lost] == ["number"] and lost[0][1].startswith("45 ")))
     checks.append(("keep sees one lost copy of a single digit", [k for k, _ in keep("at most 4 subjects; 4 clones", ["a few subjects; 4 clones"])[1]] == ["number"]))
     checks.append(("keep sees a lost code span", ("code span", "rimflow bridge take") in keep(old, [old.replace("`rimflow bridge take`", "the take verb")])[1]))
+    checks.append(("keep detects a code span turned into prose",
+                   keep("Use `rimflow bridge take`.", ["Use rimflow bridge take."])[1]
+                   == [("code span", "rimflow bridge take")]))
     checks.append(("keep sees a changed quote", any(k == "quote" for k, _ in keep(old, [old.replace("for me", "for him")])[1])))
     checks.append(("keep sees a lost id", ("named id", "FOO_BAR_1") in keep(old, ["nothing"])[1]))
     checks.append(("keep passes a re-wrapped copy", keep(old, [old.replace(" ", "\n  ")])[1] == [] and n >= 4))
