@@ -5111,10 +5111,20 @@ def cmd_bridge(args, seat):
         if r is not None and r["state"] == "UNKNOWN":
             print("NOT TAKEABLE  " + r["line"])
             return 1
-        holder, idle, holds = _lock_view(w, evs, r)
-        owner = _owner_verdict(holds, evs) if holder == "OWNER" else None
-        ev, refusal = _delegated_gate(holder, seat, idle, args.purpose, args.flyer, owner=owner)
-        refusal = _live_other(r, seat, "a delegated take is") or refusal or _driver_owner_gate(seat, evs)[0]
+        # The lock's live other-seat holder decides alone, before any store read: since 88faedc870 the away interval
+        # is a control-store setting, and a store that could not be read raised a traceback here although the lock
+        # had already answered (tip check red on selftest_game_lock, 2026-12-08, RIMMANDRAKE_FIX_TIP_CHECK_RED_BC9943D7).
+        from rimflow import control_settings as CS     # the module owner_interaction raises from
+        ev, refusal = None, _live_other(r, seat, "a delegated take is")
+        if not refusal:
+            try:
+                holder, idle, holds = _lock_view(w, evs, r)
+                owner = _owner_verdict(holds, evs) if holder == "OWNER" else None
+                ev, refusal = _delegated_gate(holder, seat, idle, args.purpose, args.flyer, owner=owner)
+                refusal = refusal or _driver_owner_gate(seat, evs)[0]
+            except CS.SettingUnreadable as e:
+                print("NOT TAKEABLE  COULD NOT LOOK: the away interval could not be read: %s" % e)
+                return game_lock.EX_BLIND
         dl = None if refusal else _archmagi_lock_path()     # what the take behind this report would refuse on
         refusal = refusal or (driver_lock.refusal(dl, driver_lock.my_identity()) if dl else None)
         if refusal:

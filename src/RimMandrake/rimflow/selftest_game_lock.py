@@ -662,6 +662,12 @@ def t_the_225_am_release_that_left_bridge_who_saying_held():
     check(r.returncode == 1 and "Gimme Some Slack visit" in r.stdout,
           "and `bridge idle` reads the new live holder from the lock", r.stdout + r.stderr)
     kill(s2)
+    # His OWNER lock needs the store's away interval; this box has no control store, so the reading is COULD NOT LOOK
+    # (exit 2), never a traceback (88faedc870 moved the interval into the store: tip check red 2026-12-08).
+    write_lock(bx.a, "OWNER", s3.pid, "his walk")
+    r = bx.rf("bridge", "idle", "--for", "a fourth run", pid=s3.pid, RIMFLOW_SEAT="FOUNDRY")
+    check(r.returncode == 2 and "COULD NOT LOOK" in r.stdout and "Traceback" not in r.stderr,
+          "`bridge idle` on his hold with no readable control store: COULD NOT LOOK, exit 2", r.stdout + r.stderr)
     kill(s3)
 
 
