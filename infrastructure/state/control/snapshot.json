@@ -13,7 +13,7 @@
   "Pyrelands"
  ],
  "all_switches": [],
- "last_act_at": 1796731373.4188921,
+ "last_act_at": 1796739034.0545628,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000664",
@@ -181,10 +181,10 @@
    "store": true
   }
  },
- "rev": 820,
+ "rev": 821,
  "schema": 1,
- "sent_at": 1796731905.1927927,
- "sent_at_utc": "2026-12-08T12:11:45Z",
+ "sent_at": 1796739107.4254446,
+ "sent_at_utc": "2026-12-08T14:11:47Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -478,7 +478,7 @@
     "said": "And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are poorly defined builds right now and the system choked at their lack of precision I think."
    }
   ],
-  "quiet_scan.enabled": false,
+  "quiet_scan.enabled": true,
   "quiet_scan.files_per_run": 4,
   "quiet_scan.quiet_days": 7,
   "quiet_scan.reading_max_age_s": 600,
