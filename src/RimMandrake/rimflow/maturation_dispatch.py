@@ -304,6 +304,22 @@ def steward_provider(cfg, mod=None):
     return _resolve_provider((cfg or {}).get("steward_provider"), mod=mod, label="steward_provider")
 
 
+def _pin_game_letter(name):
+    """-> game letter ('a', 'b', ...) for a pinned game name/letter/key on this machine, or None if unknown."""
+    if name is None or not str(name).strip():
+        return None
+    t = str(name).strip()
+    if t.lower().startswith("game:"):
+        t = t[5:].strip()
+    if len(t) == 1 and t.isalpha():
+        return t.lower()
+    low = t.lower()
+    for gname, gkey, _mach, gletter in _GN.GAMES:
+        if low in (gname.lower(), gkey.lower()):
+            return gletter
+    return None
+
+
 def router_binds_on(fx=None):
     """-> (on, why) for the `router.binds` switch (Step 3)."""
     fx = fx or {}
@@ -4928,10 +4944,9 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
     pin_game = cfg.get("pin_game") or f.get("pin_game") or (s.get("version_route") or {}).get("game")
     binds_on, _ = router_binds_on(fx)
     if pin_game:
-        try:
-            pin_letter = _GN.letter(pin_game)
-        except _GN.GameNameError as exc:
-            put("bridge_held", str(exc))
+        pin_letter = _pin_game_letter(pin_game)
+        if not pin_letter:
+            put("bridge_held", "unknown pinned game %r (games: %s)" % (pin_game, _GN.known()))
             return False
         games = [pin_letter]
     only = {g: "every check of visit %s needs his full list (%s), which %s cannot hold beside %s" % (
@@ -4955,11 +4970,9 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
         row["model"] = vr.get("model")
         row["effort"] = vr.get("effort")
         row["account"] = vr.get("account")
-        if vr.get("game"):
-            try:
-                games = [_GN.letter(vr["game"])]
-            except _GN.GameNameError:
-                pass
+        vr_letter = _pin_game_letter(vr.get("game"))
+        if vr_letter:
+            games = [vr_letter]
     gd = s.get("game_deploy") if isinstance(s.get("game_deploy"), dict) else {}
     ended = game_deploy_ended(cfg, mod, s, "visit", vid)
     if ended and gd.get("game") in games:       # the game the copy was deployed to comes first
