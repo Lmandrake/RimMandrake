@@ -676,22 +676,48 @@ def t_conductor_call_requires_readable_exit():
 
 def t_marked_x_of_y_decides_itself():
     import shortfall as SF
+    from contextlib import redirect_stdout
+    from io import StringIO
     ex_n = read(SHORT, **dict(XY, x_of_y_mark="needed"))
     ex_g = read(SHORT, **dict(XY, x_of_y_mark="guard"))
     ex_g0 = read([miss()] * 4, **dict(XY, x_of_y_mark="guard"))
     ex_gu = read(SHORT + [o(LK.UNRESOLVED)], **dict(XY, x_of_y_mark="guard"))
+    ex_gm = read([o(LK.MOD_FAILURE, "FAIL")] + SHORT, **dict(XY, x_of_y_mark="guard"))
     bad_mark = LK.tag_flaws(dict(XY, x_of_y_mark="other"))
     rd = {}
-    SF.observe({MOD: {"exit": {"shortfalls": [dict(ex_g["lines"]["c1"]["shortfall"], test="c1")]}, "runs_seen": []}},
-               {}, 1000.0, rd, {"holds": set()})
+    SF.observe({MOD: {"exit": {"shortfalls": [
+        dict(ex_g["lines"]["c1"]["shortfall"], test="c1"),
+        dict(ex_n["lines"]["c1"]["shortfall"], test="c1"),
+    ]}, "runs_seen": []}}, {}, 1000.0, rd, {"holds": set()})
+    refused = []
+    for mark, call_args in (("needed", ["guess", "--x", "1"]), ("guard", ["needed"])):
+        root = short_root(SHORT, **dict(XY, x_of_y_mark=mark))
+        table_path = os.path.join(root, "design", "concepts", MOD, "version", "test_table.json")
+        with open(table_path, "rb") as f:
+            before = f.read()
+        calls = []
+
+        def runner(argv, **kw):
+            calls.append(argv)
+            return argparse.Namespace(returncode=0, stdout="ok", stderr="")
+
+        out = StringIO()
+        with redirect_stdout(out):
+            rc = SF.main(["call", MOD, "c1"] + call_args + ["--item", "ITEM_MARKED", "--why", CALL_WHY],
+                         root=root, runner=runner, env={"AGENT_SEAT": "BENCH"})
+        with open(table_path, "rb") as f:
+            unchanged = f.read() == before
+        refused.append((mark, rc, unchanged, calls, "x_of_y_mark" in out.getvalue()))
     return (ex_n["state"] == "not_met" and cnt(ex_n) == "mod" and ex_n["rows"]["c1"] == "FAIL" and ex_n["shortfalls"] == []
             and ex_g["state"] == "met" and cnt(ex_g) == "pass" and ex_g["shortfalls"] == []
             and ex_g["lines"]["c1"].get("shortfall", {}).get("mark") == "guard"
             and len(ex_g["guard_shortfalls"]) == 1
             and ex_g0["state"] == "not_met" and cnt(ex_g0) == "inconclusive" and ex_g0["shortfalls"] == []
             and ex_gu["state"] == "not_met" and cnt(ex_gu) == "unresolved"
-            and bool(bad_mark) and not rd.get("needs_conductor")), (
-        cnt(ex_n), cnt(ex_g), ex_g.get("why"), cnt(ex_g0), cnt(ex_gu), bad_mark, rd)
+            and ex_gm["state"] == "not_met" and cnt(ex_gm) == "mod"
+            and bool(bad_mark) and not rd.get("needs_conductor")
+            and all(rc == 2 and unchanged and not calls and has_word for _, rc, unchanged, calls, has_word in refused)), (
+        cnt(ex_n), cnt(ex_g), ex_g.get("why"), cnt(ex_g0), cnt(ex_gu), cnt(ex_gm), bad_mark, rd, refused)
 
 
 def run(tests, quiet=False):
