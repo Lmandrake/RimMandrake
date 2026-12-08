@@ -519,6 +519,29 @@ def t_the_recheck_sees_a_dead_check():
         check(G.uncovered(c, since, rows=[{"landed": [sha]}]) == [], "recheck: a landing with its record is not")
 
 
+PLANT_BRIEF = G.PLANT
+
+
+def t_the_launch_recheck_reads_no_live_router():
+    """The planted launch starts nothing, so no account line, closed machine or router refusal is part of the recheck
+    (2026-12-08 06:41 PST: the recheck read 'account gate closed' as a dead door and left rm-guiding-prose.service failed)."""
+    import detached_helper as DH
+    import work_router as WR
+    saved = (DH.launch, DH.OWN_LAUNCH, DH.LOAD_READER, DH.HAND_ROUTER_FX, WR.router_binds_on, WR.route_start)
+    try:
+        WR.router_binds_on = lambda *a, **k: (True, "stand-in: on")
+        WR.route_start = lambda *a, **k: {"why": "stand-in: account steven gate closed (at its line)"}
+        DH.HAND_ROUTER_FX = None
+        ns = {"sys": sys, "D": DH}
+        exec(G.LAUNCH_STAND_INS, ns)          # the same stand-ins that the recheck's child process runs
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = DH.main(["launch", "--seat", "BENCH", "--item", "PLANT_A_LAUNCH_RECHECK", "--budget-usd", "0", "--brief", PLANT_BRIEF])
+        check(rc == 0 and "started" in buf.getvalue(), "recheck: a refusing router does not turn the planted launch away (exit %s: %s)" % (rc, buf.getvalue()[:200]))
+    finally:
+        DH.launch, DH.OWN_LAUNCH, DH.LOAD_READER, DH.HAND_ROUTER_FX, WR.router_binds_on, WR.route_start = saved
+
+
 def t_the_lint_is_found_in_its_home_repo():
     import time_budget
     with tempfile.TemporaryDirectory() as home:
@@ -560,6 +583,7 @@ def main():
     t_the_check_verb_exits_for_a_caller()
     t_one_list_for_a_meaning_nobody_finds()
     t_the_recheck_sees_a_dead_check()
+    t_the_launch_recheck_reads_no_live_router()
     t_the_lint_is_found_in_its_home_repo()
     print("%s: %d failure(s)" % ("PASS" if not FAILS else "FAIL", len(FAILS)))
     return 1 if FAILS else 0

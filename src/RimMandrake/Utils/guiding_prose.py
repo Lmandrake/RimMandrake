@@ -767,16 +767,21 @@ def _publish_door(env):
         return "ok" if "retired-name" in r.stdout else "./publish landed a planted fault and returned nothing"
 
 
+# The planted launch starts nothing, so nothing live is part of the recheck. Each stand-in answers a live reading that
+# would otherwise read as a dead door: the start itself, the machine's load (the hand-launch load hold, exit 2), and the
+# work router (an account at its line, a closed machine: 2026-12-08 06:41 PST left rm-guiding-prose.service failed).
+LAUNCH_STAND_INS = (
+    "D.launch = D.OWN_LAUNCH = lambda *a, **k: (0, 'started');"
+    "D.LOAD_READER = lambda: {'load1': 0.0, 'load5': 0.0, 'load15': 0.0, 'cores': 64};"
+    "D.HAND_ROUTER_FX = {'router_binds': False};")
+
+
 def _launch_door(env):
     """detached_helper.py's own main with the start itself replaced, played twice. -> "ok" or the cause. First as the
     Conductor window: the planted brief must come back before the start (exit 5). Then as a launched run: it must start
     and return the fault after. The first play sends nothing, so the second still reads the planted sentence."""
-    code = ("import sys; sys.path.insert(0, %r); import detached_helper as D; D.launch = D.OWN_LAUNCH = lambda *a, **k: (0, 'started');"
-            # the planted launch starts nothing, so the real machine's load is no part of the recheck: an idle stand-in
-            # reading, or the hand-launch load hold (exit 2) reads as a broken door whenever the machine is over its line
-            "D.LOAD_READER = lambda: {'load1': 0.0, 'load5': 0.0, 'load15': 0.0, 'cores': 64};"
-            "sys.exit(D.main(['launch', '--seat', 'BENCH', '--item', 'PLANT_A_LAUNCH_RECHECK', '--budget-usd', '0', '--brief', %r]))"
-            % (RIMFLOW, PLANT))
+    code = ("import sys; sys.path.insert(0, %r); import detached_helper as D;" % RIMFLOW) + LAUNCH_STAND_INS + (
+        "sys.exit(D.main(['launch', '--seat', 'BENCH', '--item', 'PLANT_A_LAUNCH_RECHECK', '--budget-usd', '0', '--brief', %r]))" % PLANT)
     conductor = {k: v for k, v in env.items() if k != "RM_ROLE_UNIT"}
     conductor.update(AGENT_SEAT="BENCH", RIMFLOW_SEAT="BENCH")
     r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, env=conductor, timeout=DOOR_TIMEOUT_S, cwd=TOP)
