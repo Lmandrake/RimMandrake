@@ -529,7 +529,8 @@ def t_the_launch_recheck_reads_no_live_router():
     import work_router as WR
     saved = (DH.launch, DH.OWN_LAUNCH, DH.LOAD_READER, DH.HAND_ROUTER_FX, WR.router_binds_on, WR.route_start)
     try:
-        WR.router_binds_on = lambda *a, **k: (True, "stand-in: on")
+        # the stand-in router is on unless the caller's own reading says off (the recheck's stand-ins say off)
+        WR.router_binds_on = lambda fx=None, *a, **k: (bool(fx["router_binds"]()) if fx and "router_binds" in fx else True, "stand-in")
         WR.route_start = lambda *a, **k: {"why": "stand-in: account steven gate closed (at its line)"}
         DH.HAND_ROUTER_FX = None
         ns = {"sys": sys, "D": DH}
