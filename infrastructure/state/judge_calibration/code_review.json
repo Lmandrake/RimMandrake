@@ -12,10 +12,10 @@
  },
  "hash": "ab8b7e724e2d487a",
  "last_run": {
-  "at": "2026-12-07T19:05:17Z",
+  "at": "2026-12-08T01:04:57Z",
   "cases": "no verdict: the check exited 4 and wrote no case results",
   "exit": 4,
-  "out": "command: /usr/bin/python3 /home/mandrake/rm/runs/clones/RIMMANDRAKE_CALIBRATE_LOOK_JUDGE_BRIEFS.det/src/RimMandrake/Utils/gpt_consult.py --prompt-file /tmp/tmpgn59ds_9/ask.md -f src/RimMandrake/rimflow/roles/code_review.md -f design/specs/2026-11-18-pipeline-control-surface/boundary.md --out /mnt/d/ClaudeWork/rimmandrake/conductor/code_review_calibration_answer_page_rule.md --lockdown --round code_review_calibration --timeout 500 --required owner card 2026-11-19 13:27:48Z: one more Codex calibration of the code_review brief, after the page rule"
+  "out": "command: /usr/bin/python3 /home/mandrake/rm/runs/clones/RIMMANDRAKE_CALIBRATE_LOOK_JUDGE_BRIEFS.det/src/RimMandrake/Utils/gpt_consult.py --prompt-file /tmp/tmpp9em3e5v/ask.md -f src/RimMandrake/rimflow/roles/code_review.md -f design/specs/2026-11-18-pipeline-control-surface/boundary.md --out /mnt/d/ClaudeWork/rimmandrake/conductor/code_review_calibration_answer_page_rule.md --lockdown --round code_review_calibration --timeout 500 --required owner card 2026-11-19 13:27:48Z: one more Codex calibration of the code_review brief, after the page rule"
  },
  "model_check": [
   "python3",
