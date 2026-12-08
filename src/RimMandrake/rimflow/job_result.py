@@ -1,17 +1,26 @@
 #!/usr/bin/env python3
-"""job_result.py - check a job's result against result_template.md, and read its fields without ever refusing.
+"""job_result.py - check a job's result or component record against fixed lists and binding language; read without ever refusing.
 
     python3 src/RimMandrake/rimflow/job_result.py check <file>
-    python3 src/RimMandrake/rimflow/job_result.py read <file>
+    python3 src/RimMandrake/rimflow/job_result.py read <file> [--classify]
+    python3 src/RimMandrake/rimflow/job_result.py check-record --kind <handoff|end|status_line|wait_reason> --json <obj>
 
-Design: design/specs/2026-12-07-one-decider/result_template.md and
-design/specs/2026-12-07-one-decider/tickets.md (RIMMANDRAKE_BUILD_RESULT_TEMPLATE_CHECK_FOR_EVERY_JOB_END).
-Boundary page: design/specs/2026-12-07-one-decider/job_result_boundary.md.
+Design: design/specs/2026-12-07-one-decider/result_template.md,
+design/specs/2026-12-07-one-decider/tickets.md (RIMMANDRAKE_BUILD_RESULT_TEMPLATE_CHECK_FOR_EVERY_JOB_END), and
+design/RimMandrake/standing_rulings.md §A record that a pipeline component writes stands alone
+(RIMMANDRAKE_PUT_COMPONENT_RECORDS_THROUGH_BINDING_LANGUAGE_CHECK).
+Boundary pages: design/specs/2026-12-07-one-decider/job_result_boundary.md and
+design/specs/2026-12-07-one-decider/records_stand_alone_boundary.md.
 
-- `check <file>` is strict for the writer: it prints every missing or malformed line with its repair and exits 1;
+- `check <file>` is strict for the writer: it checks every template key, fixed-list value, `NOT READ: <plain cause>`
+  reading, and free text via `src/RimMandrake/Utils/guiding_prose.py`; prints every fault with its repair and exits 1;
   a complete, valid file exits 0.
+- `check-record` applies the same fixed-list, `NOT READ: <plain cause>`, and binding-language checks to a hand-off
+  record, end record, lane status line, or wait reason.
 - `read <file>` never refuses and never raises: it prints all 17 template keys as JSON on stdout and exits 0.
-  Missing or empty fields read "COULD NOT LOOK"; repeated keys read as a list of strings.
+  Missing or empty fields read "COULD NOT LOOK"; repeated keys read as a list of strings. With `--classify`, each
+  field carries its reading class (`not-read` for both `NOT READ: <cause>` and legacy `COULD NOT LOOK`, keeping the
+  cause).
 """
 import argparse
 import json
@@ -19,7 +28,13 @@ import os
 import re
 import sys
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+UTILS = os.path.join(REPO, "src", "RimMandrake", "Utils")
+
 COULD_NOT_LOOK = "COULD NOT LOOK"
+NOT_READ = "NOT READ"
+NOT_READ_PREFIX = "NOT READ:"
 EVIDENCE_PREFIX = "result_fields: "
 VALID_STATUSES = ("DONE", "LEFT OPEN", "BLOCKED")
 
@@ -45,6 +60,7 @@ KEYS = (
 
 SINGLE_ONLY_KEYS = ("RESULT", "STATUS", "SUMMARY")
 NEVER_NONE_KEYS = frozenset(("RESULT", "STATUS", "SUMMARY", "FRESH READ"))
+NOT_READ_ALLOWED_KEYS = frozenset(KEYS) - NEVER_NONE_KEYS
 
 TEMPLATES = {
     "RESULT": "<ticket id>",
@@ -66,13 +82,240 @@ TEMPLATES = {
     "NEXT": "<one act that another run or the Conductor must do> | none",
 }
 
+ENDED_BY_VALUES = (
+    "the system",
+    "the system (a machine restart)",
+    "the spend stop",
+    "a person (a pipe stop)",
+    "a person",
+    "the run itself",
+    "the run itself (it failed)",
+    "done",
+    "void",
+    "stalled",
+    "error",
+    "failed",
+    "killed",
+    "hang guard",
+)
+
+YES_NO_VALUES = ("yes", "no")
+
+LIST_DISPATCH_DECISIONS = (
+    "account_hold", "adopt", "adopt_refused", "adopt_too_heavy", "adopted",
+    "alarm_clear_wait", "blind", "blocked", "bundle_hold", "bundle_live",
+    "bundled", "chain_stop", "claimed", "close", "close_refused", "closed",
+    "closed_by_check", "codex_built", "codex_claim", "codex_lander_failed",
+    "codex_landing", "codex_launch_failed", "codex_rebuild", "codex_return_retry",
+    "codex_sent", "codex_waits", "disabled", "gemini_handoff_note_failed",
+    "gemini_live", "gemini_send", "gemini_sent", "gemini_waits", "handoff_park",
+    "handoff_wait", "held", "host_left_out", "in_bundle", "judge",
+    "judge_waits_game", "kind_ready", "launch", "launch_failed", "launched",
+    "live", "machine_load", "mod_work", "no_cap", "no_effect", "not_found",
+    "off", "onboard", "ordered", "owed", "pipeline_paused", "pool_full",
+    "provider_waits", "queued", "refused", "reshape", "routed", "router_queued",
+    "router_send", "router_sent", "router_waits", "slots_full", "stopped",
+    "system_wait", "unseen", "waiting", "waits_on", "walk_wait", "withdrawn",
+    "would_route", "would_withdraw",
+)
+
+CODEX_LANE_STATES = (
+    "queued", "sent", "done", "returned", "whole_returned", "void", "void_seen",
+    "refused", "failed", "judging", "landing", "gone", "handed_back", "withdrawn",
+)
+
+WORK_ROUTER_STATUSES = (
+    "WOULD", "WAIT", "running", "finished", "queued", "sent", "done", "void",
+    "stalled", "error", "failed", "killed", "hang guard",
+)
+
+LANE_STATUSES = {
+    "list_dispatch": LIST_DISPATCH_DECISIONS,
+    "codex_lane": CODEX_LANE_STATES,
+    "gemini_lane": CODEX_LANE_STATES,
+    "work_router": WORK_ROUTER_STATUSES,
+}
+
+WAIT_KINDS = (
+    "date", "block", "hold", "account", "machine", "game", "route",
+    "bundle", "dependency", "owner", "pause", "capacity", "provider",
+)
+
+RECORD_KINDS = ("result", "done", "handoff", "end", "status_line", "wait_reason")
+
 KEY_RX = re.compile(
     r"^(" + "|".join(re.escape(k) for k in sorted(KEYS, key=len, reverse=True)) + r"):(.*)$"
 )
 SHA_RX = re.compile(r"^[0-9a-fA-F]{7,40}(?:\s|$)")
 SPEND_RX = re.compile(r"(?<![A-Za-z0-9_])\$\d+(?:\.\d+)?\b|\b\d+(?:\.\d+)?\s*USD\b", re.IGNORECASE)
 PLACEHOLDER_RX = re.compile(r"^<[^<>]+>$")
+NOT_READ_RX = re.compile(r"^NOT READ(?:\s*:\s*(.*))?$")
+CNL_RX = re.compile(r"^COULD NOT LOOK(?:\s*:\s*(.*)|\s*\((.*)\))?$")
+GIT_MISSING_PATH_RX = re.compile(
+    r"(?:fatal:\s*)?path\s+'([^']+)'\s+(?:does not exist in|exists on disk,\s*but not in)\s+'([^']+)'",
+    re.IGNORECASE,
+)
+GIT_NOT_REPO_RX = re.compile(r"(?:fatal:\s*)?not a git repository\b.*", re.IGNORECASE)
+GIT_REMOTE_RX = re.compile(r"(?:fatal:\s*)?could not read from remote repository\.?", re.IGNORECASE)
+RAW_FATAL_RX = re.compile(r"\bfatal:\s", re.IGNORECASE)
 
+
+# ---- failed readings: NOT READ: <plain cause> and legacy COULD NOT LOOK --------------------------------------------
+
+def plain_cause(raw_cause):
+    """Turn a raw error or git stderr line into a plain one-line cause without `COULD NOT LOOK:` or `fatal:`."""
+    text = " ".join(str(raw_cause or "").split()).strip()
+    if not text:
+        return ""
+    for prefix in ("NOT READ:", "COULD NOT LOOK:", "fatal:"):
+        if text.lower().startswith(prefix.lower()):
+            text = text[len(prefix):].strip()
+    m = GIT_MISSING_PATH_RX.search(text)
+    if m:
+        path, ref = m.group(1), m.group(2)
+        text = f"git repository {ref} does not have {path}"
+    elif GIT_NOT_REPO_RX.search(text):
+        text = "the directory is not a git repository"
+    elif GIT_REMOTE_RX.search(text):
+        text = "git could not reach the remote repository"
+    else:
+        text = RAW_FATAL_RX.sub("", text).strip()
+    return text.rstrip(".")
+
+
+def not_read(cause):
+    """Format a failed reading as `NOT READ: <plain cause>`."""
+    cleaned = plain_cause(cause)
+    if not cleaned:
+        raise ValueError("NOT READ needs a plain cause")
+    return f"{NOT_READ_PREFIX} {cleaned}"
+
+
+def classify_reading(value):
+    """Classify a field value; treats `NOT READ: <cause>` and legacy `COULD NOT LOOK` as class `not-read`."""
+    if value is None:
+        return {"class": "not-read", "cause": "", "raw": value}
+    if isinstance(value, list):
+        items = [classify_reading(v) for v in value]
+        if items and all(item["class"] == "not-read" for item in items):
+            causes = [item["cause"] for item in items if item["cause"]]
+            return {"class": "not-read", "cause": "; ".join(causes), "raw": value}
+        return {"class": "value", "value": value, "raw": value}
+    if not isinstance(value, str):
+        return {"class": "value", "value": value, "raw": value}
+    s = value.strip()
+    if not s:
+        return {"class": "not-read", "cause": "", "raw": value}
+    m = NOT_READ_RX.match(s)
+    if m:
+        return {"class": "not-read", "cause": (m.group(1) or "").strip(), "raw": value}
+    m = CNL_RX.match(s)
+    if m:
+        return {"class": "not-read", "cause": (m.group(1) or m.group(2) or "").strip(), "raw": value}
+    return {"class": "value", "value": value, "raw": value}
+
+
+def is_not_read(value):
+    return classify_reading(value)["class"] == "not-read"
+
+
+def not_read_cause(value):
+    return classify_reading(value).get("cause", "")
+
+
+def classify_fields(fields):
+    """Classify every template field in `fields` without ever raising."""
+    src = fields if isinstance(fields, dict) else {}
+    return {key: classify_reading(src.get(key, COULD_NOT_LOOK)) for key in KEYS}
+
+
+# ---- binding-language check (guiding_prose.py) and fixed-list helpers ----------------------------------------------
+
+def _guiding_prose():
+    if UTILS not in sys.path:
+        sys.path.insert(0, UTILS)
+    import guiding_prose as GP
+    return GP
+
+
+def _sentence_case_fragment(text):
+    """Capitalize a leading plain ASCII word so guiding_prose checks fragment pronouns like `it fails there`."""
+    s = str(text or "").strip()
+    if re.match(r"^[a-z]+\s", s):
+        return s[0].upper() + s[1:]
+    return s
+
+
+def check_free_text(text, *, label="record", line_no=None, top=None):
+    """Run the binding-language check (`guiding_prose.py`, program half) on free text. -> list of error strings."""
+    s = str(text or "").strip()
+    if not s or s.lower() == "none":
+        return []
+    loc = f" (line {line_no})" if line_no is not None else ""
+    try:
+        GP = _guiding_prose()
+        res = GP.check_text(label, _sentence_case_fragment(s), [], top=top or REPO, door="check")
+    except Exception as exc:  # noqa: BLE001  writer check never hides an unrun prose lint
+        return [
+            f"NOT READ ({label}{loc}): binding-language check could not run ({type(exc).__name__}: {exc}); "
+            "repair: restore src/RimMandrake/Utils/guiding_prose.py and clarify.py"
+        ]
+    errors = []
+    for f in res.get("faults") or ():
+        errors.append(
+            f"LANGUAGE {label}{loc} [{f['kind']}] {f['term']!r}: repair: {f['repair']}"
+        )
+    return errors
+
+
+def check_enum(field, value, allowed, *, line_no=None):
+    """Check that `value` is in the fixed `allowed` sequence. -> list of error strings with allowed list."""
+    loc = f" (line {line_no})" if line_no is not None else ""
+    if value not in allowed:
+        choices = ", ".join(str(v) for v in allowed)
+        return [
+            f"MALFORMED {field}{loc}: {value!r} is not in the fixed list; "
+            f"repair: set `{field}` to one of {choices}"
+        ]
+    return []
+
+
+def check_not_read_text(field, value, *, line_no=None, check_prose=True):
+    """Validate failed-reading phrasing at a writer: require `NOT READ: <plain cause>`, reject `COULD NOT LOOK` and `fatal:`."""
+    s = str(value or "").strip()
+    loc = f" (line {line_no})" if line_no is not None else ""
+    errors = []
+    if COULD_NOT_LOOK in s:
+        errors.append(
+            f"MALFORMED {field}{loc}: uses retired failed-reading wording `COULD NOT LOOK`; "
+            "repair: write `NOT READ: <plain cause>`, for example `NOT READ: the clone is behind origin`"
+        )
+        return errors
+    m = NOT_READ_RX.match(s)
+    if m:
+        cause = (m.group(1) or "").strip()
+        if not cause:
+            errors.append(
+                f"MALFORMED {field}{loc}: `NOT READ` has no plain cause; "
+                "repair: write `NOT READ: <plain cause>`, for example `NOT READ: the clone is behind origin`"
+            )
+            return errors
+        if RAW_FATAL_RX.search(cause):
+            errors.append(
+                f"MALFORMED {field}{loc}: raw git error `fatal:` in NOT READ cause; "
+                "repair: state the plain cause in words about the git repository or file"
+            )
+        if check_prose:
+            errors.extend(check_free_text(cause, label=field, line_no=line_no))
+    elif RAW_FATAL_RX.search(s):
+        errors.append(
+            f"MALFORMED {field}{loc}: raw git error `fatal:` in record text; "
+            "repair: write `NOT READ: <plain cause>` in plain words about the git repository or file"
+        )
+    return errors
+
+
+# ---- non-refusing result reader ------------------------------------------------------------------------------------
 
 def _coerce_text(raw):
     """Turn arbitrary input into a text string without ever raising."""
@@ -217,6 +460,8 @@ def parse_evidence(evidence):
     return {key: obj.get(key, COULD_NOT_LOOK) for key in KEYS}
 
 
+# ---- strict writer check for RESULT.md / DONE.md -------------------------------------------------------------------
+
 def _has_reading(parts, label):
     rx = re.compile(rf"^{label}(?:\s+at\s+\S|\s*:\s*\S|\s+(?!at\s*$)\S)")
     return any(rx.match(p) for p in parts)
@@ -235,13 +480,18 @@ def _check_value(key, line_no, val, status_val):
     if spend:
         errors.append(
             f"MALFORMED {key} (line {line_no}): contains spend figure {spend.group(0)!r}; "
-            f"repair: remove spend, cap or remainder figures from the result block"
+            "repair: remove spend, cap or remainder figures from the result block"
         )
 
     is_none = val.lower() == "none"
 
+    # A failed reading on a reading-bearing key uses `NOT READ: <plain cause>` (never `COULD NOT LOOK`).
+    if key in NOT_READ_ALLOWED_KEYS and (NOT_READ_RX.match(val) or COULD_NOT_LOOK in val):
+        errors.extend(check_not_read_text(key, val, line_no=line_no))
+        return errors
+
     if key == "RESULT":
-        if is_none or PLACEHOLDER_RX.match(val):
+        if is_none or PLACEHOLDER_RX.match(val) or is_not_read(val):
             errors.append(f"MALFORMED RESULT (line {line_no}): invalid ticket id {val!r}; repair: write `RESULT: <ticket id>`")
         return errors
 
@@ -249,7 +499,7 @@ def _check_value(key, line_no, val, status_val):
         if val not in VALID_STATUSES:
             errors.append(
                 f"MALFORMED STATUS (line {line_no}): {val!r} is not a valid status; "
-                f"repair: set `STATUS:` to one of DONE, LEFT OPEN, or BLOCKED"
+                "repair: set `STATUS:` to one of DONE, LEFT OPEN, or BLOCKED"
             )
         return errors
 
@@ -257,15 +507,18 @@ def _check_value(key, line_no, val, status_val):
         if is_none or PLACEHOLDER_RX.match(val):
             errors.append(
                 f"MALFORMED SUMMARY (line {line_no}): summary cannot be {val!r}; "
-                f"repair: write `SUMMARY: <one sentence: what is different now for the user of the pipeline>`"
+                "repair: write `SUMMARY: <one sentence: what is different now for the user of the pipeline>`"
             )
+            return errors
+        errors.extend(check_not_read_text(key, val, line_no=line_no, check_prose=False))
+        errors.extend(check_free_text(val, label=key, line_no=line_no))
         return errors
 
     if key == "LANDED":
         if not is_none and not SHA_RX.match(val):
             errors.append(
                 f"MALFORMED LANDED (line {line_no}): {val!r} is neither a git SHA nor `none`; "
-                f"repair: write `LANDED: <sha on origin/main>` or `LANDED: none`"
+                "repair: write `LANDED: <sha on origin/main>`, `LANDED: none`, or `LANDED: NOT READ: <plain cause>`"
             )
         return errors
 
@@ -302,12 +555,23 @@ def _check_value(key, line_no, val, status_val):
         parts = [p.strip() for p in val.split("|")]
         head_ok = len(parts) >= 3 and "::" in parts[0] and all(s.strip() for s in parts[0].split("::", 1))
         promise_ok = len(parts) >= 3 and bool(parts[1])
-        red_ok = any(re.match(r"^RED FIRST:\s*(yes\b|no\s*,?\s*\S)", p, re.IGNORECASE) for p in parts[2:])
-        if not (head_ok and promise_ok and red_ok):
+        red_match = None
+        for p in parts[2:]:
+            m = re.match(r"^RED FIRST:\s*(yes|no\s*,\s*\S.*|no\s+\S.*)$", p, re.IGNORECASE)
+            if m:
+                red_match = m
+                break
+        if not (head_ok and promise_ok and red_match):
             errors.append(
-                f"MALFORMED UNIT (line {line_no}): expected `<file>::<test> | <promise> | RED FIRST: yes|no, <why>`; "
+                f"MALFORMED UNIT (line {line_no}): expected `<file>::<test> | <promise> | RED FIRST: yes | no, <why>`; "
                 f"repair: write `UNIT: {TEMPLATES['UNIT']}` (or `UNIT: none`)"
             )
+            return errors
+        errors.extend(check_free_text(parts[1], label=key, line_no=line_no))
+        rf_val = red_match.group(1).strip()
+        if rf_val.lower().startswith("no"):
+            why = re.sub(r"^no\s*,?\s*", "", rf_val, flags=re.IGNORECASE).strip()
+            errors.extend(check_free_text(why, label="UNIT RED FIRST", line_no=line_no))
         return errors
 
     if key in ("STAYS GREEN", "PROMISE PAGE", "CHANGED"):
@@ -319,6 +583,9 @@ def _check_value(key, line_no, val, status_val):
                 f"MALFORMED {key} (line {line_no}): missing `|` separator or field; "
                 f"repair: write `{key}: {TEMPLATES[key]}` (or `{key}: none`)"
             )
+            return errors
+        if key in ("STAYS GREEN", "CHANGED"):
+            errors.extend(check_free_text(parts[1], label=key, line_no=line_no))
         return errors
 
     if key == "SWITCH":
@@ -356,14 +623,21 @@ def _check_value(key, line_no, val, status_val):
                 f"MALFORMED NOT SEEN LIVE (line {line_no}): missing `READ IT WITH: <command>`; "
                 f"repair: write `NOT SEEN LIVE: {TEMPLATES['NOT SEEN LIVE']}` or `NOT SEEN LIVE: none`"
             )
+            return errors
+        errors.extend(check_free_text(parts[0], label=key, line_no=line_no))
         return errors
 
     if key == "FRESH READ":
-        if not (re.match(r"^SEALED\s+\S", val) or re.match(r"^NOT RUN:\s*\S", val)):
-            errors.append(
-                f"MALFORMED FRESH READ (line {line_no}): expected `SEALED <path or sha>` or `NOT RUN: <why>`; "
-                f"repair: write `FRESH READ: {TEMPLATES['FRESH READ']}`"
-            )
+        if re.match(r"^SEALED\s+\S", val):
+            return errors
+        m_nr = re.match(r"^NOT RUN:\s*(\S.*)$", val)
+        if m_nr:
+            errors.extend(check_free_text(m_nr.group(1).strip(), label=key, line_no=line_no))
+            return errors
+        errors.append(
+            f"MALFORMED FRESH READ (line {line_no}): {val!r} is not an allowed value; "
+            f"repair: start `FRESH READ:` with `SEALED <path or sha>` or `NOT RUN: <why>`"
+        )
         return errors
 
     if key == "IF IT BREAKS":
@@ -376,21 +650,31 @@ def _check_value(key, line_no, val, status_val):
                 f"MALFORMED IF IT BREAKS (line {line_no}): missing `LOOK AT: <target>`; "
                 f"repair: write `IF IT BREAKS: {TEMPLATES['IF IT BREAKS']}` (or `IF IT BREAKS: none`)"
             )
+            return errors
+        errors.extend(check_free_text(parts[0], label=key, line_no=line_no))
+        return errors
+
+    if key in ("UNTESTED", "DIFFERENT FROM THE TICKET"):
+        if not is_none:
+            errors.extend(check_free_text(val, label=key, line_no=line_no))
         return errors
 
     if key == "NEXT":
-        if is_none and status_val in ("LEFT OPEN", "BLOCKED"):
-            errors.append(
-                f"MALFORMED NEXT (line {line_no}): `NEXT: none` is not valid when STATUS is {status_val}; "
-                f"repair: name the next step or what/who blocks the work"
-            )
+        if is_none:
+            if status_val in ("LEFT OPEN", "BLOCKED"):
+                errors.append(
+                    f"MALFORMED NEXT (line {line_no}): `NEXT: none` is not valid when STATUS is {status_val}; "
+                    "repair: name the next step or what/who blocks the work"
+                )
+            return errors
+        errors.extend(check_free_text(val, label=key, line_no=line_no))
         return errors
 
     return errors
 
 
 def check_text(text):
-    """Validate `text` against result_template.md. -> list of error lines (empty when valid)."""
+    """Validate `text` against result_template.md and guiding_prose.py. -> list of error lines (empty when valid)."""
     entries = _extract_raw(text)
     status_entries = [v for _, v in entries.get("STATUS", ()) if v]
     status_val = status_entries[0] if status_entries else ""
@@ -415,7 +699,7 @@ def check_text(text):
 
 
 def check_file(path):
-    """Validate result file at `path`. -> list of error lines (empty when valid)."""
+    """Validate result file (`RESULT.md` or `DONE.md`) at `path`. -> list of error lines (empty when valid)."""
     try:
         with open(path, "r", encoding="utf-8", errors="replace") as fh:
             text = fh.read()
@@ -424,15 +708,257 @@ def check_file(path):
     return check_text(text)
 
 
+# ---- component record checks: hand-off record, end record, lane status line, wait reason ---------------------------
+
+def _load_handoff_table(table=None):
+    if table is not None:
+        return table
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)
+    import handoff_record as HR
+    return HR.load_routes()
+
+
+def _check_evidence_segments(evidence, *, check_end_fields=False):
+    """Check semicolon-separated evidence segments for failed readings, fixed end fields, and free-text language."""
+    errors = []
+    if not evidence:
+        return errors
+    text = str(evidence)
+    # Strip the embedded JSON result_fields segment before checking prose/NOT READ on the rest.
+    idx = text.find(EVIDENCE_PREFIX)
+    if idx >= 0:
+        head = text[:idx].rstrip("; ")
+        text = head
+    for raw_seg in text.split("; "):
+        seg = raw_seg.strip()
+        if not seg:
+            continue
+        if COULD_NOT_LOOK in seg:
+            errors.extend(check_not_read_text("evidence", seg, check_prose=False))
+            continue
+        if ":" in seg:
+            k, v = seg.split(":", 1)
+            k_clean, v_clean = k.strip(), v.strip()
+            k_low = k_clean.lower()
+            if k_low.startswith("its "):
+                errors.extend(check_free_text(k_clean + " " + v_clean, label="evidence"))
+            if check_end_fields:
+                if k_low == "ended by":
+                    errors.extend(check_enum("ended by", v_clean, ENDED_BY_VALUES))
+                    continue
+                if k_low == "left open":
+                    errors.extend(check_enum("LEFT OPEN", v_clean, YES_NO_VALUES))
+                    continue
+            if NOT_READ_RX.match(v_clean) or RAW_FATAL_RX.search(v_clean):
+                errors.extend(check_not_read_text(f"evidence.{k_clean}", v_clean))
+            elif k_low in ("check", "ticket", "landed", "unlanded work", "route", "exit", "run"):
+                if "NOT READ:" in v_clean:
+                    _, after = v_clean.split("NOT READ:", 1)
+                    errors.extend(check_not_read_text(f"evidence.{k_clean}", "NOT READ:" + after))
+            elif k_low.startswith("ticket "):
+                if "NOT READ:" in v_clean:
+                    _, after = v_clean.split("NOT READ:", 1)
+                    errors.extend(check_not_read_text(f"evidence.{k_clean}", "NOT READ:" + after))
+            elif k_low.endswith("last words (evidence only)"):
+                if NOT_READ_RX.match(v_clean):
+                    errors.extend(check_not_read_text(f"evidence.{k_clean}", v_clean))
+            else:
+                if not k_low.startswith("run"):
+                    errors.extend(check_not_read_text(f"evidence.{k_clean}", v_clean, check_prose=False))
+        else:
+            errors.extend(check_not_read_text("evidence", seg, check_prose=False))
+    return errors
+
+
+def check_handoff_record(rec, table=None):
+    """Strict writer check for a hand-off record: fixed lists, NOT READ: <plain cause>, and guiding_prose on free text."""
+    if not isinstance(rec, dict):
+        return ["MALFORMED handoff: record must be a JSON object; repair: pass a hand-off record dict"]
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)
+    import handoff_record as HR
+
+    tbl = _load_handoff_table(table)
+    errors = []
+    errors.extend(check_enum("writer", rec.get("writer"), sorted(tbl["writers"])))
+    errors.extend(check_enum("kind", rec.get("kind"), tbl["kinds"]))
+    errors.extend(check_enum("outcome", rec.get("outcome"), HR.OUTCOMES))
+
+    reason = str(rec.get("reason") or "").strip()
+    outcome = rec.get("outcome")
+    if not reason or reason == "-":
+        if outcome in HR.NEEDS_REASON:
+            errors.append(
+                f"MALFORMED reason: missing for outcome {outcome!r}; "
+                f"repair: set `reason` to one of {', '.join(sorted(tbl['reasons']))}"
+            )
+    else:
+        errors.extend(check_enum("reason", reason, sorted(tbl["reasons"])))
+
+    ticket = str(rec.get("ticket") or "").strip() or "none"
+    about = str(rec.get("about") or "").strip()
+    if ticket == "none" and not about:
+        errors.append(
+            f"MALFORMED subject: ticket and about are both missing; "
+            f"repair: give `ticket` or `about` with prefix {'|'.join(HR.ABOUT_KINDS)}"
+        )
+    if about:
+        prefix = about.split(":", 1)[0] if ":" in about else ""
+        if prefix not in HR.ABOUT_KINDS or not about.split(":", 1)[1].strip():
+            errors.append(
+                f"MALFORMED about: {about!r} does not match `<prefix>:<value>`; "
+                f"repair: use prefix in {', '.join(HR.ABOUT_KINDS)}"
+            )
+    tstate = rec.get("ticket_state")
+    if tstate not in (None, ""):
+        errors.extend(check_enum("ticket_state", tstate, ("open", "none") + HR.CLOSED))
+
+    for field in ("next_act", "text"):
+        val = str(rec.get(field) or "").strip()
+        if val:
+            errors.extend(check_not_read_text(field, val, check_prose=False))
+            errors.extend(check_free_text(val, label=field))
+    errors.extend(_check_evidence_segments(rec.get("evidence"), check_end_fields=False))
+    return errors
+
+
+def check_end_record(rec, table=None):
+    """Strict writer check for a run/job end record (hand-off record + end-specific fixed fields and standalone evidence)."""
+    if not isinstance(rec, dict):
+        return ["MALFORMED end: record must be a JSON object; repair: pass an end record dict"]
+    # End records carry structured text like "DETACHED RUN ENDED: ..."; check the handoff fields + end evidence directly.
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)
+    import handoff_record as HR
+
+    tbl = _load_handoff_table(table)
+    errors = []
+    errors.extend(check_enum("writer", rec.get("writer"), sorted(tbl["writers"])))
+    errors.extend(check_enum("kind", rec.get("kind"), tbl["kinds"]))
+    errors.extend(check_enum("outcome", rec.get("outcome"), HR.OUTCOMES))
+    reason = str(rec.get("reason") or "").strip()
+    if not reason or reason == "-":
+        if rec.get("outcome") in HR.NEEDS_REASON:
+            errors.append(
+                f"MALFORMED reason: missing for outcome {rec.get('outcome')!r}; "
+                f"repair: set `reason` to one of {', '.join(sorted(tbl['reasons']))}"
+            )
+    else:
+        errors.extend(check_enum("reason", reason, sorted(tbl["reasons"])))
+    about = str(rec.get("about") or "").strip()
+    if not about or ":" not in about or about.split(":", 1)[0] not in HR.ABOUT_KINDS:
+        errors.append(
+            f"MALFORMED about: {about!r} must name the run (`run:<unit>`); "
+            f"repair: use prefix in {', '.join(HR.ABOUT_KINDS)}"
+        )
+    if rec.get("next_act"):
+        errors.extend(check_not_read_text("next_act", rec["next_act"], check_prose=False))
+        errors.extend(check_free_text(rec["next_act"], label="next_act"))
+    errors.extend(_check_evidence_segments(rec.get("evidence"), check_end_fields=True))
+    return errors
+
+
+def check_status_line(rec):
+    """Strict writer check for a lane status line: fixed status/decision list, NOT READ: <plain cause>, guiding_prose on why."""
+    if not isinstance(rec, dict):
+        return ["MALFORMED status_line: record must be a JSON object; repair: pass a status line dict"]
+    errors = []
+    lane = str(rec.get("lane") or "").strip()
+    if lane not in LANE_STATUSES:
+        errors.extend(check_enum("lane", lane, sorted(LANE_STATUSES)))
+        allowed_statuses = sorted({s for vals in LANE_STATUSES.values() for s in vals})
+    else:
+        allowed_statuses = LANE_STATUSES[lane]
+    status = rec.get("status") if "status" in rec else rec.get("decision")
+    errors.extend(check_enum("status", status, allowed_statuses))
+    item = str(rec.get("item") or "").strip()
+    if not item:
+        errors.append("MALFORMED item: subject item id is missing; repair: include `item` on the status line")
+    why = str(rec.get("why") or "").strip()
+    if why:
+        if NOT_READ_RX.match(why) or COULD_NOT_LOOK in why or RAW_FATAL_RX.search(why):
+            errors.extend(check_not_read_text("why", why))
+        else:
+            errors.extend(check_free_text(why, label="why"))
+    return errors
+
+
+def check_wait_reason(rec):
+    """Strict writer check for a wait reason: fixed wait kind, NOT READ: <plain cause>, guiding_prose on reason."""
+    if not isinstance(rec, dict):
+        return ["MALFORMED wait_reason: record must be a JSON object; repair: pass a wait reason dict"]
+    errors = []
+    kind = rec.get("kind")
+    errors.extend(check_enum("kind", kind, WAIT_KINDS))
+    item = str(rec.get("item") or "").strip()
+    if not item:
+        errors.append("MALFORMED item: subject item id is missing; repair: include `item` on the wait reason")
+    reason = str(rec.get("reason") or "").strip()
+    if not reason:
+        errors.append("MALFORMED reason: wait reason is empty; repair: state why the item waits and what ends the wait")
+    else:
+        nr_errs = check_not_read_text("reason", reason, check_prose=False)
+        errors.extend(nr_errs)
+        if NOT_READ_RX.match(reason):
+            cause = not_read_cause(reason)
+            if cause:
+                errors.extend(check_free_text(cause, label="reason"))
+        else:
+            errors.extend(check_free_text(reason, label="reason"))
+    return errors
+
+
+def check_record(kind, rec, table=None):
+    """Dispatch writer check for any pipeline component record kind."""
+    if kind in ("result", "done"):
+        if isinstance(rec, str):
+            return check_text(rec)
+        return ["MALFORMED result: pass template text for kind result/done"]
+    if kind == "handoff":
+        return check_handoff_record(rec, table=table)
+    if kind == "end":
+        return check_end_record(rec, table=table)
+    if kind == "status_line":
+        return check_status_line(rec)
+    if kind == "wait_reason":
+        return check_wait_reason(rec)
+    return check_enum("kind", kind, RECORD_KINDS)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("check", help="check a result file against result_template.md").add_argument("file")
-    sub.add_parser("read", help="read a result file's fields as JSON without ever refusing").add_argument("file")
+    sub.add_parser("check", help="check a result or DONE.md file against result_template.md and guiding_prose.py").add_argument("file")
+    rd = sub.add_parser("read", help="read a result file's fields as JSON without ever refusing")
+    rd.add_argument("file")
+    rd.add_argument("--classify", action="store_true", help="return reading class (not-read / value) and cause per field")
+    cr = sub.add_parser("check-record", help="check a component record against fixed lists and guiding_prose.py")
+    cr.add_argument("--kind", required=True, choices=("handoff", "end", "status_line", "wait_reason"))
+    cr_src = cr.add_mutually_exclusive_group(required=True)
+    cr_src.add_argument("--json", help="JSON object of the record")
+    cr_src.add_argument("--file", help="path to JSON file of the record")
     args = parser.parse_args(argv)
 
     if args.command == "read":
-        print(json.dumps(read_file(args.file), indent=2, ensure_ascii=False))
+        fields = read_file(args.file)
+        out = classify_fields(fields) if args.classify else fields
+        print(json.dumps(out, indent=2, ensure_ascii=False))
+        return 0
+
+    if args.command == "check-record":
+        try:
+            raw = open(args.file, encoding="utf-8").read() if args.file else args.json
+            obj = json.loads(raw)
+        except (OSError, ValueError) as exc:
+            print(f"UNREADABLE {args.kind}: {exc}; repair: pass a valid JSON object")
+            return 1
+        errors = check_record(args.kind, obj)
+        if errors:
+            for err in errors:
+                print(err)
+            return 1
+        print(f"OK: {args.kind}")
         return 0
 
     errors = check_file(args.file)

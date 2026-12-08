@@ -3216,12 +3216,13 @@ def end_raw(rec, st, got, refused, left_open, capped, restart, unlanded, said, n
     closer = (g.get("rest") or {}).get("unit")
     sha = (g.get("rest") or {}).get("sha")
     facts = ["run:%s" % unit, "exit: %s" % st, "ended by: %s" % end_ended_by(st, capped, restart),
-             "ticket %s: %s%s" % (item, state or "COULD NOT LOOK",
-                                  (", closed by " + (closer or "COULD NOT LOOK") if state in CLOSED_STATES else "")),
+             "ticket %s: %s%s" % (item, state or "NOT READ: the ledger item could not be read",
+                                  (", closed by " + (closer or "NOT READ: the closing unit was not recorded")
+                                   if state in CLOSED_STATES else "")),
              "landed: %s" % (sha if sha else ("none read" if state in CLOSED_STATES else "none")),
              "unlanded work: %s" % unlanded, "LEFT OPEN: %s" % ("yes" if left_open else "no")]
     facts += ["refused, left unanswered: %s" % x for x in refused or []]
-    facts.append("its last words (evidence only): %s" % (said or "COULD NOT LOOK (no final message)"))
+    facts.append("run last words (evidence only): %s" % (said or "NOT READ: no final message was written"))
     ev = "; ".join(facts)
     raw = {"writer": END_WRITER, "ticket": item or "none", "about": "run:%s" % unit, "kind": kind, "outcome": outcome,
            "reason": reason, "evidence": ev, "text": "DETACHED RUN ENDED: " + ev, "at": iso(now)}

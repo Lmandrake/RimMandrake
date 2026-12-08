@@ -1,0 +1,16 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_records_stand_alone.py",
+  "seconds": 30,
+  "inputs": [
+    "src/RimMandrake/rimflow/job_result.py",
+    "src/RimMandrake/rimflow/handoff_record.py",
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "src/RimMandrake/rimflow/whole_jobs.py",
+    "src/RimMandrake/rimflow/gemini_lane.py",
+    "src/RimMandrake/rimflow/gemini_worker.py",
+    "src/RimMandrake/rimflow/cli.py",
+    "src/RimMandrake/Utils/guiding_prose.py",
+    "design/specs/2026-12-07-one-decider/records_stand_alone_boundary.md"
+  ],
+  "_why": "Unit tests for records_stand_alone_boundary.md promises"
+}

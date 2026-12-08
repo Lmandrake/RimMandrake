@@ -157,7 +157,7 @@ last words are evidence only. Each promise has a test of its name in `selftest_d
   `killed-by-stop`; the evidence says who ended the run.
 - **a-spend-stop-is-told-apart-from-a-failure.** Kind `a stopped run resumed or parked`.
 - **an-end-with-no-final-message-still-gets-a-correct-record.** With no result file or unparsable prose the facts alone
-  give the record; the words field says `COULD NOT LOOK`. Words in the last message (`LEFT OPEN`, `OWED`) change nothing.
+  give the record; the words field says `NOT READ: no final message was written`. Words in the last message (`LEFT OPEN`, `OWED`) change nothing.
 - **a-filing-refusal-left-unanswered-reaches-the-conductor-by-the-table.** Reason `filing-refused`, no program, so the
   Conductor; the old line stays for a record to the Conductor.
 - **a-direct-line-end-reaches-the-conductor.** Kind `direct line run ended`.

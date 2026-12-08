@@ -377,6 +377,30 @@ def _append(path, ev):
         os.fsync(f.fileno())
 
 
+def check_record(raw, table=None):
+    """Strict writer check for a hand-off record: fixed lists, NOT READ: <plain cause>, and guiding_prose on free text."""
+    sys.path.insert(0, HERE)
+    import job_result as JR
+    return JR.check_handoff_record(raw, table=table or load_routes())
+
+
+def _language_notes(rec):
+    """Non-refusing binding-language notes for free text of a hand-off record. Never raises, never refuses."""
+    out = []
+    try:
+        sys.path.insert(0, HERE)
+        import job_result as JR
+        if rec.get("next_act"):
+            out.extend("binding-language: " + e for e in JR.check_not_read_text("next_act", rec["next_act"], check_prose=False))
+            out.extend("binding-language: " + e for e in JR.check_free_text(rec["next_act"], label="next_act"))
+        if rec.get("text"):
+            out.extend("binding-language: " + e for e in JR.check_not_read_text("text", rec["text"], check_prose=False))
+            out.extend("binding-language: " + e for e in JR.check_free_text(rec["text"], label="text"))
+    except Exception:  # noqa: BLE001  language check is a note at write, never a gate
+        return []
+    return out
+
+
 def write(raw, path=None, table=None, now=None, state_of=ledger_state, conductor_log=None, *, once_per_run=False):
     """Write one hand-off record. -> (record, what) where what is `new` or `repeat`.
 
@@ -387,6 +411,7 @@ def write(raw, path=None, table=None, now=None, state_of=ledger_state, conductor
     A writer retrying delivery can opt to keep the first record of the same case, writer and run."""
     table = table or load_routes()
     rec, notes = normalise(raw, table, now=now, state_of=state_of)
+    notes.extend(_language_notes(rec))
     p = journal_path(path)
     _guard(p)
     with _locked(p):
@@ -1283,6 +1308,8 @@ def main(argv=None):
     w.add_argument("--journal")
     r = sub.add_parser("route", help="route one record given as JSON; write nothing")
     r.add_argument("--json", required=True)
+    chk = sub.add_parser("check", help="strict writer check: fixed lists, NOT READ: <plain cause>, and guiding_prose")
+    chk.add_argument("--json", required=True)
     i = sub.add_parser("inbox", help="the unsettled records to one receiver")
     i.add_argument("program")
     i.add_argument("--json", action="store_true")
@@ -1331,6 +1358,19 @@ def main(argv=None):
             rec["try"] = int(json.loads(a.json).get("try") or 1)
             to, act, row = route(rec, table)
             print(json.dumps({"to": to, "act": act, "row": row, "notes": notes}))
+            return 0
+        if a.cmd == "check":
+            try:
+                raw_obj = json.loads(a.json)
+            except ValueError as e:
+                print("MALFORMED handoff: invalid JSON (%s); repair: pass a valid JSON object" % e)
+                return 1
+            errors = check_record(raw_obj, table=load_routes())
+            if errors:
+                for err in errors:
+                    print(err)
+                return 1
+            print("OK: handoff")
             return 0
         if a.cmd == "inbox":
             recs = inbox(a.program, path=a.journal)

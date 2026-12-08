@@ -217,6 +217,56 @@ def free_text_end_still_routes():
                   "detached_helper.DIRECT_FOOTER must name result_template.md and job_result.py check")
 
 
+def coined_status_value_is_named():
+    with tempfile.TemporaryDirectory(prefix="accept_job_result_coined_") as tmp:
+        lines = [
+            "FRESH READ: looked fine" if ln.startswith("FRESH READ:") else ln
+            for ln in COMPLETE_LINES
+        ]
+        path = write_lines(tmp, "RESULT.md", lines)
+        res = run_cli("check", str(path))
+        out = (res.stdout or "") + (res.stderr or "")
+        check(res.returncode == 1, f"coined_status_value_is_named: expected exit 1, got {res.returncode}: {out}")
+        check("FRESH READ" in out and "SEALED" in out and "NOT RUN:" in out,
+              f"coined_status_value_is_named: output must name FRESH READ and two allowed starts: {out!r}")
+
+
+def pronoun_without_subject_is_named():
+    with tempfile.TemporaryDirectory(prefix="accept_job_result_pronoun_") as tmp:
+        lines = [
+            "IF IT BREAKS: it fails there | LOOK AT: src/RimMandrake/rimflow/job_result.py"
+            if ln.startswith("IF IT BREAKS: job_result") else ln
+            for ln in COMPLETE_LINES
+        ]
+        path = write_lines(tmp, "RESULT.md", lines)
+        res = run_cli("check", str(path))
+        out = (res.stdout or "") + (res.stderr or "")
+        check(res.returncode == 1, f"pronoun_without_subject_is_named: expected exit 1, got {res.returncode}: {out}")
+        check("pronoun" in out.lower() and "repair" in out.lower(),
+              f"pronoun_without_subject_is_named: output must report guiding_prose pronoun fault and repair: {out!r}")
+
+
+def not_read_keeps_its_cause():
+    import job_result as JR
+
+    with tempfile.TemporaryDirectory(prefix="accept_job_result_notread_") as tmp:
+        lines = [
+            "LANDED: NOT READ: the clone is behind origin" if ln.startswith("LANDED:") else ln
+            for ln in COMPLETE_LINES
+        ]
+        path = write_lines(tmp, "RESULT.md", lines)
+        chk = run_cli("check", str(path))
+        check(chk.returncode == 0, f"not_read_keeps_its_cause: NOT READ with plain cause must pass check: {chk.stdout}{chk.stderr}")
+        read_res = run_cli("read", "--classify", str(path))
+        check(read_res.returncode == 0, f"not_read_keeps_its_cause: read --classify exited {read_res.returncode}: {read_res.stderr}")
+        data = json.loads(read_res.stdout) if read_res.returncode == 0 else {}
+        landed = data.get("LANDED") or {}
+        check(landed.get("class") == "not-read" and landed.get("cause") == "the clone is behind origin",
+              f"not_read_keeps_its_cause: expected not-read + cause, got {landed!r}")
+        legacy = JR.classify_reading("COULD NOT LOOK")
+        check(legacy.get("class") == "not-read", f"not_read_keeps_its_cause: COULD NOT LOOK must share not-read class: {legacy!r}")
+
+
 def main():
     for fn in (
         complete_result_passes,
@@ -224,6 +274,9 @@ def main():
         green_without_red_is_named,
         free_text_end_still_routes,
         status_outside_the_three_is_named,
+        coined_status_value_is_named,
+        pronoun_without_subject_is_named,
+        not_read_keeps_its_cause,
     ):
         try:
             fn()

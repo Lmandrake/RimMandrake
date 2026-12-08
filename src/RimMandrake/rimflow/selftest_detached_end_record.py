@@ -134,8 +134,8 @@ def t_an_end_with_no_final_message_still_gets_a_correct_record():
     """The planted fault: no result file at all, no parsable prose. The facts alone give the record."""
     r, log, wakes, *_ = end("noprose", state="open", report=None)
     check(r is not None and r["kind"] == "run ended: success" and r["to"] == "list_effect"
-          and "COULD NOT LOOK (no final message)" in r["evidence"],
-          "no prose: an open ticket after a clean exit goes to list_effect, the words say could not look (%s)" % ((r or {}).get("evidence"), ))
+          and "NOT READ: no final message was written" in r["evidence"],
+          "no prose: an open ticket after a clean exit goes to list_effect, the words say NOT READ (%s)" % ((r or {}).get("evidence"), ))
     r, *_ = end("garbage", state="done", report="LEFT OPEN: OWED: nonsense for him")
     check(r is not None and r["to"] == "nobody", "prose: words in the last message change nothing (%s)" % ((r or {}).get("to"), ))
 
@@ -155,8 +155,9 @@ def t_a_direct_line_end_reaches_the_conductor():
 
 def t_a_ticket_that_could_not_be_read_is_could_not_look_and_still_routed():
     r, log, wakes, *_ = end("blind", item_reader=lambda c, i: None)
-    check(r is not None and r["reason"] == "no-result" and r["to"] == "run_end_class" and "ticket RIMMANDRAKE_FAKE_END_BLIND: COULD NOT LOOK" in r["evidence"],
-          "blind: the record says could not look and goes to the program that reads again (%s)" % ((r or {}).get("evidence"), ))
+    check(r is not None and r["reason"] == "no-result" and r["to"] == "run_end_class"
+          and "ticket RIMMANDRAKE_FAKE_END_BLIND: NOT READ: the ledger item could not be read" in r["evidence"],
+          "blind: the record says NOT READ and goes to the program that reads again (%s)" % ((r or {}).get("evidence"), ))
 
 
 def t_a_record_the_form_would_refuse_is_repaired_and_written():

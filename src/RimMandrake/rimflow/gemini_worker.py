@@ -2546,7 +2546,7 @@ def build_whole_job_prompt(job_info, slot_repo, hands_off_globs=(), conductor_me
         "",
         "## Whole-Job Outputs",
         "- Append your progress lines to `%s/progress.md`." % job_info["rel_dir"],
-        "- When finished, write your final result summary to `%s/DONE.md`." % job_info["rel_dir"],
+        "- When finished, write your final result in the form of `design/specs/2026-12-07-one-decider/result_template.md` to `%s/DONE.md` and run `python3 src/RimMandrake/rimflow/job_result.py check %s/DONE.md` to repair any template or binding-language fault before ending." % (job_info["rel_dir"], job_info["rel_dir"]),
         "- Do NOT commit, push, or run `./publish`; the outer worker lands your changes and `DONE.md`.",
         "- Never write anything under `infrastructure/state/ledger/`.",
     ])

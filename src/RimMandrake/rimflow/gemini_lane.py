@@ -297,6 +297,7 @@ def desktop_send(_host, packet):
 
 def desktop_read(_host, attempt):
     from codex_host import SSH_READ_S
+    import job_result as JR
     import list_dispatch as LD
 
     folder = desktop_job(attempt)
@@ -305,10 +306,12 @@ def desktop_read(_host, attempt):
     try:
         fetched = git("fetch", "--quiet", "origin", "main")
         if fetched.returncode:
-            raise OSError(fetched.stderr.strip() or "the worker's repository could not be fetched")
+            detail = JR.plain_cause(fetched.stderr) or "git fetch from origin/main failed"
+            raise OSError(f"git fetch from origin/main failed for {WORK_DESKTOP} receipt ({detail})")
         read = git("show", f"origin/main:{folder}/receipt.json")
         if read.returncode:
-            raise OSError(read.stderr.strip() or f"{folder}/receipt.json is not published")
+            detail = JR.plain_cause(read.stderr) or f"git repository origin/main does not have {folder}/receipt.json"
+            raise OSError(f"{WORK_DESKTOP} receipt is not on origin/main ({detail})")
         row = json.loads(read.stdout)
         if not isinstance(row, dict) or row.get("attempt") != attempt or row.get("state") not in (
                 "running", "done", "void", "stalled", "error", "killed", "hang guard"):
@@ -321,7 +324,10 @@ def desktop_read(_host, attempt):
             result["never_started"] = True      # the worker handed it back before pickup (its scope refusals)
         return {"alive": False, "result": result, "finished_at": row.get("ended_at")}
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
-        return {"alive": None, "why": f"COULD NOT LOOK: {WORK_DESKTOP} receipt: {exc}"}
+        detail = JR.plain_cause(str(exc)) or f"{WORK_DESKTOP} receipt could not be read"
+        if WORK_DESKTOP.lower() not in detail.lower():
+            detail = f"{WORK_DESKTOP} receipt: {detail}"
+        return {"alive": None, "why": JR.not_read(detail)}
 
 
 def published_check(effect, clone):

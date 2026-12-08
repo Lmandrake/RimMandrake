@@ -47,3 +47,10 @@ None. No wall-time cap, spend limit or size limit is added here.
 - **repeated_key_reads_as_a_list.** A template key that appears on multiple lines (such as `UNIT`, `CHANGED`,
   `IF IT BREAKS`, `NEXT`) reads as a list of strings in order of appearance, while a key appearing once reads as a
   string.
+- **check_rejects_coined_fixed_list_values.** A fixed-set field (`STATUS`, `RED FIRST`, `FRESH READ`) given a coined
+  value fails `check`, and the output names the field and its allowed values or starts.
+- **check_runs_guiding_prose_on_free_text.** Free text in template lines goes through
+  `src/RimMandrake/Utils/guiding_prose.py`; a pronoun without a subject, `should`, or retired name fails `check` with
+  the language check's repair.
+- **read_classifies_not_read_and_could_not_look_equally.** `read` and `classify_reading` treat `COULD NOT LOOK` and
+  `NOT READ: <cause>` as the same `not-read` class and keep the cause.

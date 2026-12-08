@@ -285,6 +285,49 @@ def t_repeated_key_reads_as_a_list():
     check(got["NEXT"] == ["step one", "step two"], f"repeated NEXT mismatch: {got['NEXT']!r}")
 
 
+def t_check_rejects_coined_fixed_list_values():
+    import job_result as JR
+
+    for bad_line, key, expect in (
+        ("STATUS: PARTIAL", "STATUS", ("DONE", "LEFT OPEN", "BLOCKED")),
+        ("FRESH READ: looked fine", "FRESH READ", ("SEALED", "NOT RUN:")),
+        ("UNIT: a.py::t_x | checks thing | RED FIRST: sorta", "UNIT", ("RED FIRST", "yes", "no,")),
+    ):
+        lines = [bad_line if ln.startswith(key + ":") else ln for ln in BASE_LINES]
+        errors = "\n".join(JR.check_text("\n".join(lines)))
+        check(key in errors and all(tok in errors for tok in expect),
+              f"coined {bad_line!r} must fail naming {expect}: {errors!r}")
+
+
+def t_check_runs_guiding_prose_on_free_text():
+    import job_result as JR
+
+    lines = [
+        "IF IT BREAKS: it fails there | LOOK AT: src/RimMandrake/rimflow/job_result.py"
+        if ln.startswith("IF IT BREAKS:") else ln
+        for ln in BASE_LINES
+    ]
+    errors = "\n".join(JR.check_text("\n".join(lines)))
+    check("pronoun" in errors.lower() and "repair" in errors.lower(),
+          f"pronoun in IF IT BREAKS must fail via guiding_prose: {errors!r}")
+    check(JR.check_text("\n".join(BASE_LINES)) == [], "clean BASE_LINES must stay green")
+
+
+def t_read_classifies_not_read_and_could_not_look_equally():
+    import job_result as JR
+
+    got = JR.read_text("LANDED: NOT READ: the clone is behind origin\nLIVE: COULD NOT LOOK: no game running\n")
+    c_landed = JR.classify_reading(got["LANDED"])
+    c_live = JR.classify_reading(got["LIVE"])
+    c_absent = JR.classify_reading(got["UNTESTED"])
+    check(c_landed["class"] == "not-read" and c_landed["cause"] == "the clone is behind origin",
+          f"NOT READ classify mismatch: {c_landed!r}")
+    check(c_live["class"] == "not-read" and c_live["cause"] == "no game running",
+          f"COULD NOT LOOK with cause classify mismatch: {c_live!r}")
+    check(c_absent["class"] == "not-read" and c_absent["cause"] == "",
+          f"absent COULD NOT LOOK classify mismatch: {c_absent!r}")
+
+
 def main():
     for fn in (
         t_check_names_every_missing_key,
@@ -294,6 +337,9 @@ def main():
         t_read_marks_absent_field_could_not_look,
         t_end_step_never_refuses_on_template,
         t_repeated_key_reads_as_a_list,
+        t_check_rejects_coined_fixed_list_values,
+        t_check_runs_guiding_prose_on_free_text,
+        t_read_classifies_not_read_and_could_not_look_equally,
     ):
         try:
             fn()

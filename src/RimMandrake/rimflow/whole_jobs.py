@@ -476,16 +476,16 @@ def record_end(iid, rec, result, end, now, path=None, check=None):
     path = path or conductor_log_path()
     conductor_log_guard.refuse_if_test(path)
     tag = f"(slender job ended) [{unit}]"
+    import job_result as JR
     import left_open_continue as LOC
     request = (rec.get("request") or {}) if isinstance(rec, dict) else {}
     verdict, detail = check or (None, "")
     check_text = (None if not check else str(detail) if str(detail).startswith("wrong:") else
                   verdict if verdict in ("holds", "fails") else
-                  "COULD NOT LOOK: %s" % LD._one(detail, 300) if str(detail or "").strip() else "COULD NOT LOOK")
+                  JR.not_read(LD._one(detail, 300) if str(detail or "").strip() else "the outcome check gave no reading"))
     refused, finding = end_facts_of(unit, rec, now) if isinstance(rec, dict) else ([], [])
     evidence = LOC.end_evidence(unit, status, request.get("provider") or "", request.get("model"), request.get("effort"),
                                 check=check_text, refused=refused, finding=finding)
-    import job_result as JR
     result_fields = JR.read_for_end(result_path=(result or {}).get("result_path"),
                                     job_dir=rec.get("job") if isinstance(rec, dict) else None)
     evidence = f"{evidence}; {JR.format_evidence(result_fields)}"
@@ -589,8 +589,9 @@ def job_prompt(packet, desktop=False):
               "`python3 src/RimMandrake/rimflow/control.py hook` and follow the order it prints.\n\n"
               "Write your final result in the form of `design/specs/2026-12-07-one-decider/result_template.md` as "
               "`{job}/RESULT.md` (and copy it into `{job}/DONE.md` for Gemini) and as your final message. Before you "
-              "end, check it with `python3 src/RimMandrake/rimflow/job_result.py check {job}/RESULT.md` and repair "
-              "any missing or malformed line.\n")
+              "end, check it with `python3 src/RimMandrake/rimflow/job_result.py check {job}/RESULT.md` "
+              "(and `python3 src/RimMandrake/rimflow/job_result.py check {job}/DONE.md` for Gemini) and repair "
+              "any missing, malformed, or binding-language fault.\n")
     if desktop:
         prompt += ("\nFollow the Work Desktop worker's rules. The worker writes the job's progress and DONE.md "
                    "into its inbox folder. Leave ledger writes and closure to Archmagi.\n")

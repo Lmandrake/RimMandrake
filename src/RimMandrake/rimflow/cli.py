@@ -2811,6 +2811,15 @@ def cmd_wait(args, seat):
         ev = _wait_event(seat, args.id, args.until, args.reason)
         _emit(ev, w, quiet=True)
     print("wait %s until %s" % (args.id, ev["until"]))
+    try:
+        import job_result as JR
+        faults = JR.check_wait_reason({"item": args.id, "kind": "date", "until": ev["until"], "reason": args.reason})
+        if faults:
+            print("BINDING LANGUAGE NOTE (wait reason recorded, nothing refused):", file=sys.stderr)
+            for fault in faults:
+                print("  " + fault, file=sys.stderr)
+    except Exception:  # noqa: BLE001  binding-language note on wait never blocks or breaks a wait
+        pass
     return 0
 
 
