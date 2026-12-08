@@ -19,7 +19,7 @@
 - Send design work that starts from a blank page to Fable.
 - Send the design of a whole mod from a blank page to one detached Fable run (`detached_helper.py --model fable`). That run owns the whole design. Never send this work to an `rm-*` helper.
 - Classify each itemᴸ by "The one question" and "Sonnet vs Opus". Pick the subagent type from the type table in "Helpers in this repo".
-- When `rimflow next` routes an item to a Test Pilotᴸ, send the item to an `rm-testpilot` subagent. `rm-testpilot` runs on Fable 5.2. Keep it on Fable 5.2: it is the fleet's one exception to the ban on Fable for live-resource work.
+- When `rimflow next` routes an item to a Test Pilotᴸ (`infrastructure/agents/CHARTER.md` §How we debug), send the item to an `rm-testpilot` subagent. `rm-testpilot` runs on Fable 5.2 (the fleet's one exception to the ban on Fable for live-resource work).
 
 ## The one question
 
@@ -37,7 +37,7 @@
 | A **compiler, selftest, validator or hook**, before anyone reads it | **sonnet** |
 | **Another agent**, who re-derives it before acting | **sonnet** |
 | **Nobody**: it becomes a recorded fact that other work cites | **opus** |
-| **Only taste**: art, the world, prose the user reads. This row also covers the review of anything before the user sees it (`standing_rulings.md` §Nothing reaches the owner unread) | An **opus** Judgeᴸ, then the user's curated review: `design/RimMandrake/delegation_policy.md` |
+| **Only taste**: art, the world, prose the user reads (pre-read gate: `design/RimMandrake/standing_rulings.md` §Nothing reaches the owner unread) | An **opus** Judgeᴸ (`design/RimMandrake/delegation_policy.md` §4, §6) |
 
 - When no catcher can be named, use the **Nobody** row: opus. "It'll be obvious" is not a catcher.
 
@@ -86,30 +86,27 @@
   | `rm-judge` | art/taste judging of work it did not make | opus |
   | `rm-testpilot` | one live sitting on one item (`rimflow pilot`) | fable (the exception in the Fable row) |
 
-- **The `maxTurns` of a definition is a hang guard, never a size for the work.** A subagent that loops has no spend watchdog, and `autoCompactWindow` holds the cost of each turn. `rm-builder` reads 2500. Raise the `maxTurns` of another definition only after its limit ends real work (`CLAUDE.md` §No limit without the danger it guards).
+- **The `maxTurns` of a definition is a hang guard, never a size for the work.** A subagent that loops has no spend watchdog, and `autoCompactWindow` holds the cost of each turn. `rm-builder` reads 2500. Raise `maxTurns` only after its limit ends real work (`design/RimMandrake/standing_rulings.md` §No limit without the danger it guards).
 - **Unattended runs: the spawn hook holds the limit** (`.claude/hooks/block_agent_over_slots.py`). The numbers are in `src/RimMandrake/Utils/slot_rules.json`.
 - **The Conductor window's helper limit and the alarm on a long helper are settings of the control store** (`slot_allocator.conductor_window.*`, `role_schedule.long_helper.*`; `./pipe settings`). Detached runs are not counted (`src/RimMandrake/rimflow/roles/conductor.md` §Session mode).
 - To measure helper use, run `python3 src/RimMandrake/Utils/token_census.py --since <UTC>`.
-- **Worktrees are OFF:** never pass `isolation: "worktree"`.
-- A writing helper edits in the window's own clone. The window commits the helper's paths with `./publish` (exception: tagged code-review marks below, which the helper commits itself with `code_review_status.py commit`).
-- A helper that needs its own clone gets `python3 src/RimMandrake/Utils/scratch_clone.py clone "<purpose>" --fetch --sparse <the dirs it will touch>`. Never use `--checkout`, because it takes the whole tree.
+- **Clone and worktree rules:** see `infrastructure/agents/CHARTER.md` §Git and `design/RimMandrake/standing_rulings.md` §Git. A helper needing its own clone gets `python3 src/RimMandrake/Utils/scratch_clone.py clone "<purpose>" --fetch --sparse <the dirs it will touch>` (never `--checkout`).
 - **Cutting claims from a doc:** use the two-blind-arms method in `efficient-subagents`. `src/RimMandrake/Utils/doc_claims.py` numbers the claims.
 - **Cheap read-only fan-out:** use `src/RimMandrake/Utils/nemotron_fanout.py` and `nemotron_ceiling.py`. Nemotron workers do candidate narrowing only. They never give conclusions and never write. The measured pool, its ranking and the abstention clause are in `research/FANOUT_WORKER_EVALUATION.md`.
-- **One live-game lane for each game.** Helper lanes that need the same running game starve one another. Batch the live checks.
-- The holder of a game is a process. The hold lasts while that process lives (`CLAUDE.md` §The bridge is passed through one file).
-- **Split art redraws one agent per subject.** An art-regeneration agent works one picture at a time. Launch the redraws in parallel.
+- **One live-game lane for each game.** Helper lanes that need the same running game starve one another; batch live checks (bridge hold rules: `design/RimMandrake/standing_rulings.md` §The bridge is passed through one file).
+- **Split art redraws one agent per subject.** An art-regeneration agent works one picture at a time; launch redraws in parallel.
 - **`infrastructure/state/code_review/<SEAT>.jsonl` is one shared file per seat; tag parallel helper marks and commit with `code_review_status.py commit`.** Pass `--tag <helper-id>` (or set `CODE_REVIEW_TAG=<helper-id>`) on `mark-clean`, `reopen`, `flag` and `unflag`, then run `python3 src/RimMandrake/Utils/code_review_status.py commit --tag <helper-id> -m "<subject>"` (and `./publish` with no paths to push). That commits only that helper's tagged lines from `<SEAT>.jsonl` and `flags/<SEAT>.jsonl` in a private git index, leaving other helpers' lines and the shared index untouched.
 - **Grep memory before relaying a fact about factions, biomes or rulingsᴸ to the user.**
-- **Debugging is script-first (`design/RimMandrake/debug_process.md`).** Commit the lesson of each live poke as a check, with the informative false theories. Without the check, nothing keeps the work of the poke.
+- **Debugging process:** follow `infrastructure/agents/CHARTER.md` §How we debug (`design/RimMandrake/debug_process.md`).
 - **The Conductor stays conversational.** Never block the user's window on long foreground waits (sleep/until loops, multi-minute checks). Never chain hidden steps. Push waits to the background. Answer the user in plain words first.
 - **Before drafting from an item's text, check it against later rulings.** A brief can carry a mechanism that a later ruling by the user voided. Grep the item's design dir for an existing draft. Read the 'Ruled' headers of the later sibling passes first.
-- **Say what happened and how you know in the first clause of a status line.** Do not write 'No longer in the running list', because the user reads it as lost or dropped.
-- **Spare quota and parallel helpers:** more than ~10 concurrent helpers closes the fewest items per token. For the full spare-capacity priority order, read `design/RimMandrake/standing_rulings.md` §Spare capacity.
-- Before a cardᴸ goes to the user, check its class (`design/RimMandrake/delegation_policy.md` §1, §2). Ordering/helper-count cards, twin-apply cards and other §1 delegated-class cards are leak: the Conductor decides the call and lists it in the digest.
-- To recommend on the user's own sheet marks, use the rule 'newest mark wins, x acts now'. It predicts the user's choice. The agents' 'wait/keep' recommendations mostly do not.
+- **Status lines, spare capacity, cards, sheet marks, and CLEAN readings:**
+  - Status lines: `design/RimMandrake/standing_rulings.md` §A record that a pipeline component writes stands alone (do not write "No longer in the running list", which reads as lost or dropped).
+  - Spare-capacity helper count and priority order: `design/RimMandrake/standing_rulings.md` §Spare capacity.
+  - Card classes and sheet marks: `design/RimMandrake/delegation_policy.md` §1, §2.2.
+  - CLEAN vs review-record listing (`code_review_status.py check` vs `list --show-untracked`): `design/RimMandrake/standing_rulings.md` §Code is clean when its promises are tested.
 - **No subagent type can reach Artifact/ArtifactData.** A helper gathers the data into a file, and a headless `claude -p` does the write.
 - Tell a running helper to message anyone only if its type has `SendMessage` in its tools list. `rm-builder`, `rm-fixer` and `rm-bridge` have it.
-- **`code_review_status.py list` (bare) lists only the files with a review record. `--show-untracked` adds the files with none.** Neither list is the CLEAN set. `code_review_status.py check` measures CLEAN against the boundary pages. `list` shows only whether a review round was recorded on today's bytes.
 
 ## Subagents — this is where the saving is
 
@@ -127,7 +124,7 @@
 
 - Treat a subagent's return as evidence, never as a finding. The return carries CONFIRMED/UNCERTAIN. The window decides what is true.
 - Never spawn a duplicate subagent for "reliability".
-- **A subagent report ending `HANDOFF READY` is the agent's own artifact, not a handoffᴸ.** Only the seatᴸ's handoff ritual (`handoff.py --check`) licenses that line.
+- **Handoff ritual (`HANDOFF READY`):** see `infrastructure/agents/CHARTER.md` §Windows (a subagent report ending `HANDOFF READY` is only its own artifact, not a seat handoffᴸ).
 - Parallel helpers must not share one stage folder.
 - **Never run heavy ML from a subagent inside a seat.** Model downloads, torch, ComfyUI, mesh generators and big numpy rasterizers inherit the seat's cgroup. `OOMPolicy=continue` only stops systemd tearing the scope down. Run such a job in its own bounded systemd scope, so that a balloon kills only itself.
 - **A backgrounded `Agent` dies at 600 s of silence and leaves nothing on disk.** A long read-then-write brief trips the 600 s limit. Brief every writing subagent to create its output file as a skeleton first and to fill it section by section. A file write emits progress and keeps partial work.
@@ -137,7 +134,7 @@
 
 - **Deciding whether an instrument told the truth.** Instruments can report wrongly.
 - **Live bridge writes.** The world is frozen and hand-authored.
-- **The world, and art.** *"iterate by LOOKING"*. Realism is not scoreable.
+- **The world, and art.** Realism is judged by looking, not by a score.
 - **Text the user reads as a conclusion.** **One carve-out: north-star `must read` verdicts.** A model may judge a mod's letter or flavour prose against a `must read` line. A pass from that model greens the line and does not go to the user. The tier floor still applies: opus. `cannot read` lines stay absolute. An off-register letter is a bounded, recoverable failure. A number, a count, or a finding the user will act on still lands on the **Nobody** row and comes to the user.
 
 ## The escalation clause every cheap-worker prompt carries
@@ -152,22 +149,5 @@
 - Then the ledger can answer the accepted-work rate per model.
 
 ## Hooks and Claude Code session quirks
-- **A `PreToolUse` hook added to `.claude/settings.json` mid-session does not fire** until a new session starts. It does not fire for this window's Bash calls or for its subagents' calls. Test a new hook in a fresh window, never by exercising it in the window that added it. A hook already present at session start does fire for subagents.
-- **A Claude Code hook marked `asyncRewake` survives its session's kill.** It then waits out its full timeout. Any long-waiting async hook must find its claude ancestor at start. It must exit when that pid dies (`doorbell.claude_ancestor` + `owner_pid` guard).
-- **A Claude Code transcript (`~/.claude/projects/<cwd>/<session>.jsonl`) logs one line per content block of an API message, each repeating the SAME usage.** Sum usage once per `message.id` (last line wins). Deduped, the sum matches the `claude -p` result json exactly.
-- A role run's `--name` is not in the transcript jsonl. Find the run by session id, and pin the id with `--session-id`. Or find the run by the "role launch <unit>" text in its first user line (`role_launch.transcript_usage`).
-- **The Claude Code `WorktreeCreate` hook's real stdin is `cwd, name, prompt_id, session_id, transcript_path`.** Do not read `base_path`/`worktree_name`, which the docs wrongly name.
-- Do not rely on the `WorktreeRemove` hook. It never fires.
-- A `WorktreeCreate` hook's parent pid is a dying `sh -c`. To find the session, walk `/proc` up to the `claude` process.
-- **A PreToolUse Bash hook matches its trigger word anywhere in the command text, even inside a heredoc that only mentions it.** A refusal rejects the whole compound command, so its other steps do not run. The art-push hook refuses any command that contains the repo's push-script word while HEAD carries art events whose PNGs are not committed. The registry-write hook refuses a heredoc patch that only names the modcheck status file. Keep the trigger word out of the command. Write prose with Write/Edit. Put a patch in a scratch file, and run that file.
-- **Replaying hook payloads is not read-only.** An allowed `Agent` call makes `block_agent_over_slots.py` reserve a real helper slot for 90 s (`spawn_reservations.json`). Any tool that feeds hooks synthetic `Agent` calls must set `RM_SPAWN_RESERVE_S=0`.
-- **`AskUserQuestion` is validated by `validate-question-card.py`.** Keep the `header` at most **12 characters**. End every question in `?`. Either fault refuses the **whole card**. Count the header before the call. The `Agent` tool likewise refuses a call without an explicit `model`. See the ladder above.
-- **`claude -p --json-schema` takes the schema TEXT, not a file path.** With `--output-format json`, read the validated object from the top-level key `structured_output`. `result` also holds it as a string. A schema that uses `/pattern/` and `anyOf` is accepted.
-- **Headless `claude -p` CAN use ArtifactData.** Set `CLAUDE_CODE_ARTIFACT=1`. Unset the inherited `CLAUDE_CODE_ENTRYPOINT=sdk-cli`. Keep the Artifact tool enabled, because ArtifactData vanishes without it. Allow `Read(//<dir>/**)`, because a parts write by `file_path` is a Read. Working example: `src/RimMandrake/Utils/fleet_refresh.py`.
-- To overwrite an existing ArtifactData doc from headless `claude -p`, pass `if_version`.
-- In headless `claude -p` runs, `CLAUDE_CODE_DISABLE_CLAUDE_MDS=1` together with `--disable-slash-commands` cuts uncached tokens per run.
-- **A `claude -p` loop launched with `--setting-sources project` or `--setting-sources ""` skips the user's effort setting and runs at medium with no warning.** §Effort above gives the `--effort` value for such a launch.
-- When the settings file changes during a `claude -p` loop pass, the running pass keeps the old settings. The next pass takes the changed file.
 
-## Hooks that route or refuse
-- **Test a hook whose refusal text names a route.** Do the act that the refusal recommends, in the place that the refusal names. Confirm that the hook allows the act there.
+- Moved to `infrastructure/state/facts/tool_traps.md` §Claude Code hooks and session quirks.

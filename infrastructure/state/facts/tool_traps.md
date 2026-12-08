@@ -296,6 +296,26 @@ By tool family: Git, publish and clones · Ledger, rimflow, handoffs and lessons
   read.** If the loop does not, each poll re-reads from the original offset and re-emits the same matched lines
   forever. (Seen in a watch on Player.log for a restart to finish.)
 
+### Claude Code hooks and session quirks
+
+- **A `PreToolUse` hook added to `.claude/settings.json` mid-session does not fire** until a new session starts. It does not fire for this window's Bash calls or for its subagents' calls. Test a new hook in a fresh window, never by exercising it in the window that added it. A hook already present at session start does fire for subagents.
+- **A Claude Code hook marked `asyncRewake` survives its session's kill.** It then waits out its full timeout. Any long-waiting async hook must find its claude ancestor at start. It must exit when that pid dies (`doorbell.claude_ancestor` + `owner_pid` guard).
+- **A Claude Code transcript (`~/.claude/projects/<cwd>/<session>.jsonl`) logs one line per content block of an API message, each repeating the SAME usage.** Sum usage once per `message.id` (last line wins). Deduped, the sum matches the `claude -p` result json exactly.
+- A role run's `--name` is not in the transcript jsonl. Find the run by session id, and pin the id with `--session-id`. Or find the run by the "role launch <unit>" text in its first user line (`role_launch.transcript_usage`).
+- **The Claude Code `WorktreeCreate` hook's real stdin is `cwd, name, prompt_id, session_id, transcript_path`.** Do not read `base_path`/`worktree_name`, which the docs wrongly name.
+- Do not rely on the `WorktreeRemove` hook. It never fires.
+- A `WorktreeCreate` hook's parent pid is a dying `sh -c`. To find the session, walk `/proc` up to the `claude` process.
+- **A PreToolUse Bash hook matches its trigger word anywhere in the command text, even inside a heredoc that only mentions it.** A refusal rejects the whole compound command, so its other steps do not run. The art-push hook refuses any command that contains the repo's push-script word while HEAD carries art events whose PNGs are not committed. The registry-write hook refuses a heredoc patch that only names the modcheck status file. Keep the trigger word out of the command. Write prose with Write/Edit. Put a patch in a scratch file, and run that file.
+- **Replaying hook payloads is not read-only.** An allowed `Agent` call makes `block_agent_over_slots.py` reserve a real helper slot for 90 s (`spawn_reservations.json`). Any tool that feeds hooks synthetic `Agent` calls must set `RM_SPAWN_RESERVE_S=0`.
+- **`AskUserQuestion` is validated by `validate-question-card.py`.** Keep the `header` at most **12 characters**. End every question in `?`. Either fault refuses the **whole card**. Count the header before the call. The `Agent` tool likewise refuses a call without an explicit `model` (`infrastructure/agents/Agent_Policy.md`).
+- **`claude -p --json-schema` takes the schema TEXT, not a file path.** With `--output-format json`, read the validated object from the top-level key `structured_output`. `result` also holds it as a string. A schema that uses `/pattern/` and `anyOf` is accepted.
+- **Headless `claude -p` CAN use ArtifactData.** Set `CLAUDE_CODE_ARTIFACT=1`. Unset the inherited `CLAUDE_CODE_ENTRYPOINT=sdk-cli`. Keep the Artifact tool enabled, because ArtifactData vanishes without it. Allow `Read(//<dir>/**)`, because a parts write by `file_path` is a Read. Working example: `src/RimMandrake/Utils/fleet_refresh.py`.
+- To overwrite an existing ArtifactData doc from headless `claude -p`, pass `if_version`.
+- In headless `claude -p` runs, `CLAUDE_CODE_DISABLE_CLAUDE_MDS=1` together with `--disable-slash-commands` cuts uncached tokens per run.
+- **A `claude -p` loop launched with `--setting-sources project` or `--setting-sources ""` skips the user's effort setting and runs at medium with no warning.** `infrastructure/agents/Agent_Policy.md` §Effort gives the `--effort` value for such a launch.
+- When the settings file changes during a `claude -p` loop pass, the running pass keeps the old settings. The next pass takes the changed file.
+- **Test a hook whose refusal text names a route.** Do the act that the refusal recommends, in the place that the refusal names. Confirm that the hook allows the act there.
+
 ### Everything else
 
 - **Parsing a UTC `...Z` timestamp with `time.mktime(strptime(...)) + time.timezone` is an hour off whenever DST is
