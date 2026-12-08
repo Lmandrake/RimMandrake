@@ -14543,3 +14543,4 @@
 {"seat":"RUNNER","event":"note","id":"OPS_SEATS_READING_RESTORE_IMJA_SQKP","text":"ops_watch: cleared at 2026-12-08T02:37:08Z (seats.blind now 0)","ts":"2026-12-08T02:37:39Z","tsn":1796697459377216868}
 {"seat":"RUNNER","event":"note","id":"OPS_SCRATCH_OUTSIDE_READING_RESTORE_WLTC","text":"ops_watch: cleared at 2026-12-08T02:39:30Z (disk.scratch_outside_blind now 0)","ts":"2026-12-08T02:39:44Z","tsn":1796697584338540400}
 {"seat":"RUNNER","event":"live","id":"OPS_MATURATION_HAND_ACT_UNFOLDED_ZLWA","result":"kept","detail":"sweep: running again","ts":"2026-12-08T02:48:21Z","tsn":1796698101949677637}
+{"seat":"RUNNER","event":"note","id":"RIMMANDRAKE_FIX_TIP_CHECK_RED_691F2E98","text":"ops_watch: cleared at 2026-12-08T02:57:57+00:00: src/RimMandrake/rimflow/selftest_conductor_cards.py read green on the tip check at origin/main 6dba0c55df42","ts":"2026-12-08T02:58:01Z","tsn":1796698681631103731}
