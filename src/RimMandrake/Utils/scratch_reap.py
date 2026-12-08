@@ -1603,8 +1603,12 @@ def mention_blocks(f: str, line: str, now: float, needle: str | None = None) -> 
             # directory: letting it pin made every refusal write the note that renewed the next week's refusal
             if str(ev.get("id") or "").startswith(SELF_ITEMS) or (
                     ev.get("seat") == "DISPATCHER" and any(
-                        w in str(ev.get("text") or "") for w in ("scratch cleaner", "restart_verified"))):
-                return False        # the Dispatcher's relay of the cleaner's alarm, or of a window it restarted, is a report
+                        w in str(ev.get("text") or "") for w in ("scratch cleaner", "restart_verified",
+                                                                 "restarts with unlanded work"))):
+                # the Dispatcher's relay of the cleaner's alarm, of a window it restarted, or of a clone a restart kept
+                # for its unlanded work, is a report: ARCHIVE bundles that work before any delete (7 clones, 18.5 GB
+                # held past the cap by such notes, incident disk-20261208200039)
+                return False
             ts = ev["ts"]
             return now - dt.datetime.fromisoformat(str(ts).replace("Z", "+00:00")).timestamp() < limit
         except (ValueError, KeyError, TypeError, AttributeError):

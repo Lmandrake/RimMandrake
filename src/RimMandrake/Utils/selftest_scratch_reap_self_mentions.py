@@ -31,7 +31,11 @@ ck(not R.mention_blocks("BENCH.jsonl", line("REAPER_FIX_OWN_SELFTEST_LITTERS_FAK
 ck(not R.mention_blocks("BENCH.jsonl", line("OPS_SCRATCH_DIRT_MEASURE_AT_END_RVNI", recent), now), "recent note on an OPS_SCRATCH_ item does not pin")
 ck(not R.mention_blocks("BENCH.jsonl", json.dumps({"seat": "DISPATCHER", "id": "RIMFLOW_V3_BUILD_DISPATCHER_FIRST", "ts": recent, "text": "dispatcher alarm : scratch cleaner, end of run: session_dirs 466"}), now), "the Dispatcher relay of the cleaner alarm does not pin")
 ck(not R.mention_blocks("BENCH.jsonl", json.dumps({"seat": "DISPATCHER", "id": "RIMFLOW_V3_BUILD_DISPATCHER_FIRST", "ts": recent, "text": "dispatcher restart_verified BENCH: fresh BENCH window a5166def-f2d0"}), now), "a Dispatcher restart_verified note does not pin the window it names")
-ck(R.mention_blocks("BENCH.jsonl", json.dumps({"seat": "DISPATCHER", "id": "X_Y_Z", "ts": recent, "text": "dispatcher lease granted"}), now), "another Dispatcher note still pins")
+# seat_restart's note says the restart kept a clone with unlanded work; the cleaner bundles that work before any
+# delete, so the note is a report, not a use (7 clones, 18.5 GB held past the cap, incident disk-20261208200039)
+ck(not R.mention_blocks("BENCH.jsonl", json.dumps({"seat": "DISPATCHER", "id": "RIMFLOW_V3_BUILD_DISPATCHER_FIRST", "ts": recent, "text": "dispatcher alarm BENCH: BENCH restarts with unlanded work in its scratch clone(s), kept, not deleted: /home/mandrake/rm/scratch/BENCH/smokedrift (1 commit(s) on no remote)"}), now), "a Dispatcher note of a restart that kept unlanded work does not pin")
+ck(R.mention_blocks("BENCH.jsonl", json.dumps({"seat": "CONDUCTOR", "id": "RIMFLOW_V3_BUILD_DISPATCHER_FIRST", "ts": recent, "text": "BENCH restarts with unlanded work in its scratch clone(s), kept: /home/mandrake/rm/scratch/BENCH/smokedrift"}), now), "the same words from another seat still pin")
+ck(R.mention_blocks("BENCH.jsonl", json.dumps({"seat": "DISPATCHER", "id": "X_Y_Z","ts": recent, "text": "dispatcher lease granted"}), now), "another Dispatcher note still pins")
 ck(R.mention_blocks("BENCH.jsonl", line("CRACKEDLANDS_FULL_RENAME_1", recent), now), "recent note on another item pins")
 ck(not R.mention_blocks("BENCH.jsonl", line("CRACKEDLANDS_FULL_RENAME_1", old), now), "30-day-old note does not pin")
 ck(R.mention_blocks("BENCH.jsonl", "not json", now), "an undatable line holds")
