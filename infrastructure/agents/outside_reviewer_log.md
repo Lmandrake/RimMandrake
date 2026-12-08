@@ -5508,3 +5508,11 @@ Outcome: CLEAN
 - what: Parsed all 3 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 0 could not look. `validate_patch.py` passed with 0 errors.
 - landed: branch outside-review/DEF_AUDIT_MineShaft (a060b71cd20); log on main
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE selftest_publish_delta, gemini-worker boundary, and 2 test rows (4 files)   Tue Dec  8 07:16:30 PST 2026
+- files: src/RimMandrake/Utils/selftest_publish_delta.py, design/specs/2026-12-01-work-desktop-gemini-worker/boundary.md, src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_screenshot_timeout_names_render_state.py.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_detached_reap.py.json
+- result: CLEAN
+- what: Read all four files whole. Boundary check covered 57 of 57 promises for `work-desktop-gemini-worker`. `selftest_publish_delta.py`, `selftest_detached_reap.py`, and `selftest_screenshot_timeout_names_render_state.py` all passed with 0 failures. Marked all four clean at `ee1adce4291`. `gemini_scan_census.py` reads `RESULT: 0 left of 2332 matched`.
+- landed: main (4 clean records and this log entry)
+- machine: nothing
