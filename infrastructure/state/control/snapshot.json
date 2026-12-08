@@ -13,7 +13,7 @@
   "Pyrelands"
  ],
  "all_switches": [],
- "last_act_at": 1796711096.8993335,
+ "last_act_at": 1796718354.9224558,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_000664",
@@ -181,10 +181,10 @@
    "store": true
   }
  },
- "rev": 813,
+ "rev": 814,
  "schema": 1,
- "sent_at": 1796711198.9304252,
- "sent_at_utc": "2026-12-08T06:26:38Z",
+ "sent_at": 1796718400.9976988,
+ "sent_at_utc": "2026-12-08T08:26:40Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -577,7 +577,7 @@
   "role_schedule.tick_budget_s": 1000,
   "role_schedule.tick_s": 120,
   "role_schedule.verify_s": 300,
-  "router.binds": false,
+  "router.binds": true,
   "router.route_marks": true,
   "slot_allocator.advisory.enabled": true,
   "slot_allocator.advisory.n_total": 10,
