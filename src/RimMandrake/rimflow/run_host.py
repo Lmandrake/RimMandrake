@@ -67,7 +67,7 @@ def in_bench(cmd):
 
 
 def plan(host, item, brief_path, facts, model="sonnet", budget=None, seat="BENCH", next_act_owner=None, env=(), effort=None,
-         by_program=None, despite_load=None, despite_park=None, despite_off=None, ordered_fix=None):
+         by_program=None, despite_load=None, despite_park=None, despite_off=None, ordered_fix=None, why_chosen=None):
     h = _norm(host)
     if h in LOCAL_NAMES:
         return {"verdict": "LOCAL", "why": "this machine", "argv": []}
@@ -108,6 +108,8 @@ def plan(host, item, brief_path, facts, model="sonnet", budget=None, seat="BENCH
         launch += ["--ordered-fix", ordered_fix]
     if effort:          # else the host's own launcher states its table's level (rimflow/effort.py)
         launch += ["--effort", effort]
+    if why_chosen:      # the router's or caller's reason for this start: carried to the host's record and journal
+        launch += ["--why-chosen", why_chosen]
     for kv in env or ():
         launch += ["--env", kv]
     # ~ stays unquoted so the host's shell expands it; every other word is quoted

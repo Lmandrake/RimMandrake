@@ -4,6 +4,8 @@
   "inputs": [
     "src/RimMandrake/rimflow/route_journal.py",
     "src/RimMandrake/rimflow/detached_helper.py",
+    "src/RimMandrake/rimflow/list_dispatch.py",
+    "src/RimMandrake/rimflow/run_host.py",
     "src/RimMandrake/rimflow/whole_jobs.py",
     "src/RimMandrake/rimflow/codex_lane.py"
   ],

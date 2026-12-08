@@ -6,7 +6,10 @@ Item `RIMMANDRAKE_JOURNAL_EVERY_START_WITH_ITS_OUTCOME`. Design: `design.md` sec
 Code: `src/RimMandrake/rimflow/route_journal.py` (`journal_path`, `record_start`, `record_end`, `safe_record_start`,
 `safe_record_end`, `read_entries`, `read_job_usage`, `normalize_usage`, `normalize_outcome`, `classify_detached_end`,
 `classify_whole_end`, `classify_lane_end`, `build_card`, `format_card`, `main`),
-`src/RimMandrake/rimflow/detached_helper.py` (`_launch_locked`, `_launch_on_host`, `finish`),
+`src/RimMandrake/rimflow/detached_helper.py` (`main`, `_launch_locked`, `_launch_on_host`, `_journal_detached_start`,
+`finish`),
+`src/RimMandrake/rimflow/list_dispatch.py` (`_router_why`, `execute`, `launch_bundle_row`, `launch`),
+`src/RimMandrake/rimflow/run_host.py` (`plan`),
 `src/RimMandrake/rimflow/whole_jobs.py` (`run`, `record_end`),
 `src/RimMandrake/rimflow/codex_lane.py` (`plan`, `execute`, `reconcile_routed`, `work`).
 Tests: `src/RimMandrake/rimflow/selftest_route_journal.py`, `src/RimMandrake/rimflow/selftest_accept_route_journal.py`.
@@ -60,6 +63,12 @@ Tests: `src/RimMandrake/rimflow/selftest_route_journal.py`, `src/RimMandrake/rim
   `None`.
 - **journal_never_gates.** The route journal is a record only: no start or end is ever refused, held or routed on its
   contents, and a write failure (such as an unwritable path) is noted without raising or stopping any start or end.
+- **list_dispatch_records_router_plan_reason.** When `list_dispatch` starts a Claude run from a `work_router` plan row,
+  `detached_helper` writes that row's `why` text to `why_chosen` in `route_journal.jsonl`. The journal records that plan
+  reason on Archmagi, on a remote host such as SteveDesktop, and for a local Claude work bundle. `list_dispatch` also
+  sets `RM_ROUTER_DECIDED=1` so `detached_helper` does not re-route. A hand launch (`"hand launch by Conductor"`), a
+  direct line launch (`"direct line launch"`), and an unrouted `list_dispatch` launch (`"program launch (list_dispatch)"`)
+  keep their own `why_chosen` text.
 
 ## LIMITS
 
@@ -69,6 +78,7 @@ Tests: `src/RimMandrake/rimflow/selftest_route_journal.py`, `src/RimMandrake/rim
 ## Offline simulation: yes
 
 `selftest_route_journal.py` and `selftest_accept_route_journal.py` run the real `route_journal.py`,
-`detached_helper.py`, `whole_jobs.py` and `codex_lane.py` code against a fake clock, fake launchers/runners, temporary
-clones, temporary hand-off journals and a temporary `RM_ROUTE_JOURNAL`. No logic is copied. Live systemd units and live
-provider CLIs (`claude`, `codex`, `agy`) are not invoked.
+`detached_helper.py`, `list_dispatch.py`, `run_host.py`, `whole_jobs.py` and `codex_lane.py` code. Both test scripts
+use a fake clock, fake launchers/runners, temporary clones, temporary hand-off journals and a temporary
+`RM_ROUTE_JOURNAL`. No logic is copied. Live systemd units, live SSH hosts and live provider CLIs (`claude`, `codex`,
+`agy`) are not invoked.

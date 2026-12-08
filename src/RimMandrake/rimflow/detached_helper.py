@@ -2708,7 +2708,7 @@ def _journal_detached_start(rec, unit, now, machine=None):
             kind = env.get("RM_CONTROL_WORK") or "build"
         else:
             kind = "hand_launch"
-        why = rec.get("why_chosen")
+        why = " ".join(str(rec.get("why_chosen") or "").split()).strip()
         if not why:
             if rec.get("continued_from"):
                 why = "continuation from %s" % rec["continued_from"]
@@ -4088,6 +4088,7 @@ def _launch_on_host(args, brief, env, runner, reader):
         return 2
     if account := facts.get("account"):
         env.setdefault("RM_PICKED_ACCOUNT", account)
+    why_chosen = " ".join(str(getattr(args, "why_chosen", None) or "").split()).strip() or None
     with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False, encoding="utf-8") as fh:
         fh.write(brief)
     try:
@@ -4098,7 +4099,8 @@ def _launch_on_host(args, brief, env, runner, reader):
                            despite_load=getattr(args, "despite_load", None),
                            despite_park=getattr(args, "despite_park", None),
                            despite_off=getattr(args, "despite_off", None),
-                           ordered_fix=getattr(args, "ordered_fix", None))
+                           ordered_fix=getattr(args, "ordered_fix", None),
+                           why_chosen=why_chosen)
         print("%s: %s" % (pl["verdict"], pl["why"]))
         if pl["verdict"] != "REMOTE":
             return 2 if pl["verdict"] == "REFUSED" else 5
@@ -4140,9 +4142,12 @@ def _launch_on_host(args, brief, env, runner, reader):
     if unit:
         rec = run_host.record(args.host, args.item, unit, args.model, args.budget_usd, seat=args.seat.upper(),
                               next_act_owner=args.next_act_owner, env=env, account=account, attempt=attempt)
+        if why_chosen:
+            rec["why_chosen"] = why_chosen
         write_record(rec)
         jrec = dict(rec, effort=args.effort or effort_of(rec),
-                    **({"by_program": args.by_program} if getattr(args, "by_program", None) else {}))
+                    **({"by_program": args.by_program} if getattr(args, "by_program", None) else {}),
+                    **({"direct": args.direct.strip()} if getattr(args, "direct", None) else {}))
         _journal_detached_start(jrec, unit, rec.get("at") or time.time(), machine=args.host)
         pending_path.unlink(missing_ok=True)
         print("DETACHED %s\nREMOTE on %s, record %s\n%s" % (unit, args.host, record_path(unit), out))
@@ -4589,6 +4594,9 @@ def main(argv=None):
     a.add_argument("--next-act-owner", metavar="NAME",
                    help="the program that reads this run's LEFT OPEN: note and decides its next run (list_dispatch: the "
                         "Workshop Pipeline's two-run rule); left_open_continue.py does not continue such a run")
+    a.add_argument("--why-chosen", metavar="TEXT",
+                   help="the reason the caller or work router chose this start, kept on the run record and written "
+                        "to route_journal's why_chosen field")
     f = sub.add_parser("finish")
     f.add_argument("--unit", required=True)
     b = sub.add_parser("return", help="give the run's pool clone back, bundled (the unit's last step; --all sweeps strays)")
@@ -4687,7 +4695,9 @@ def main(argv=None):
             if r_choice.get("machine") and not args.host and not args.resume:
                 if str(r_choice["machine"]).strip().lower() not in ("archmagi", "local"):
                     args.host = r_choice["machine"]
-            park_extra = dict(park_extra, why_chosen=r_choice.get("why"), router_route=r_choice)
+            if r_choice.get("why") and not args.why_chosen:
+                args.why_chosen = r_choice["why"]
+            park_extra = dict(park_extra, why_chosen=args.why_chosen or r_choice.get("why"), router_route=r_choice)
         if args.host and args.host.strip().lower() not in ("archmagi", "local"):
             if routed is not None:
                 # the router decided here, where it can read every machine's facts; the host's launcher must not ask
@@ -4722,6 +4732,9 @@ def main(argv=None):
                 extra["by_program"] = args.by_program
             if args.next_act_owner:
                 extra["next_act_owner"] = args.next_act_owner
+            why_chosen = " ".join(str(getattr(args, "why_chosen", None) or "").split()).strip()
+            if why_chosen:
+                extra["why_chosen"] = why_chosen
             session, first, written = args.resume, "", brief
             if session and not args.planned_resume:     # the one resume rule (left_open_continue.whole_or_fresh): a large session with a progress
                 import left_open_continue as LOC        # record starts fresh from it

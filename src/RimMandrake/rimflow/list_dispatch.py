@@ -4851,7 +4851,16 @@ def PR_could_not_look(cause):
     return PR.could_not_look(cause)
 
 
-def launch(item, model, cap, brief, seat, mod, host=None, env=None, effort=None):
+def _router_why(row):
+    """-> the work router plan's non-empty reason text for this launch row, or None."""
+    route = (row or {}).get("router_route")
+    if not isinstance(route, dict):
+        return None
+    why = " ".join(str(route.get("why") or "").split()).strip()
+    return why or None
+
+
+def launch(item, model, cap, brief, seat, mod, host=None, env=None, effort=None, why_chosen=None):
     d = os.path.join(sdir(), "briefs")
     os.makedirs(d, exist_ok=True)
     path = os.path.join(d, "%s-%d.md" % (item, int(time.time())))
@@ -4861,6 +4870,8 @@ def launch(item, model, cap, brief, seat, mod, host=None, env=None, effort=None)
             "--brief-file", path, "--model", model, "--budget-usd", "%g" % cap, "--next-act-owner", FAMILY]
     if effort:
         argv += ["--effort", effort]
+    if why_chosen:
+        argv += ["--why-chosen", why_chosen]
     if mod:
         argv += ["--env", "RM_CONTROL_MOD=%s" % mod]
     if host:
@@ -5333,6 +5344,11 @@ def execute(cfg, st, rows, launches, facts, now, fx=None):
             kw["env"] = dict(kw.get("env") or {}, **agent_env)
         if row.get("effort"):
             kw["effort"] = row["effort"]
+        if row.get("router_route"):
+            kw["env"] = dict(kw.get("env") or {}, RM_ROUTER_DECIDED="1")
+        route_why = _router_why(row)
+        if route_why:
+            kw["why_chosen"] = route_why
         rc, text, unit = do_launch(iid, row["model"], row["cap"], brief, cfg.get("seat", "BENCH"), run_mod(it), **kw)
         if rc and ONE_RUN in (text or ""):    # a run that landed after this tick read the records holds it: no attempt
             row.update(decision="live", why="at launch: " + (_one(text, 300) or "a live run holds it"))
@@ -5407,6 +5423,11 @@ def launch_bundle_row(cfg, st, row, items, now, do_launch, remote=None, rows=())
             lkw = {"env": {WB.ENV: rec["id"]}}
             if row.get("effort"):
                 lkw["effort"] = row["effort"]
+            if row.get("router_route"):
+                lkw["env"]["RM_ROUTER_DECIDED"] = "1"
+            route_why = _router_why(row)
+            if route_why:
+                lkw["why_chosen"] = route_why
             return do_launch(rec["lead"], model, cap, text, cfg.get("seat", "BENCH"), mod, **lkw)
         rc, rec = WB.launch_bundle(b["system"], b["members"], items, why, "workshop", now=now, launcher=launcher,
                                    launched_by=UNIT, onboard=intake)

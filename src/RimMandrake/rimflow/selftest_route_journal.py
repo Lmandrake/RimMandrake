@@ -11,9 +11,12 @@ import io
 import json
 import os
 from pathlib import Path
+import shlex
 import shutil
+import subprocess
 import sys
 import tempfile
+from unittest.mock import patch
 
 os.environ["RM_UNDER_SELFTEST"] = "1"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -327,6 +330,241 @@ def t_journal_never_gates():
         check(not hasattr(RJ, forbidden), f"route_journal must not expose gating function {forbidden!r}")
 
 
+def t_list_dispatch_records_router_plan_reason():
+    """A list_dispatch Claude launch carries the work router plan's why in route_journal; hand and direct keep theirs."""
+    with tempfile.TemporaryDirectory(prefix="rj_list_dispatch_") as tmp:
+        root = Path(tmp)
+        state = root / "state"
+        ld_dir = root / "list_dispatch"
+        wb_dir = root / "work_bundles"
+        clone = root / "clone"
+        for d in (state, ld_dir, wb_dir, clone / "src" / "RimMandrake" / "Utils"):
+            d.mkdir(parents=True, exist_ok=True)
+        (clone / "src" / "RimMandrake" / "Utils" / "claude_bounded.sh").write_text("#!/bin/sh\n", encoding="utf-8")
+        jp = str(root / "route_journal.jsonl")
+        db = str(root / "control.db")
+        env_patch = {
+            "RM_DISPATCHER_STATE": str(state),
+            "RM_LIST_DISPATCH_DIR": str(ld_dir),
+            "RM_WORK_BUNDLE_DIR": str(wb_dir),
+            "RM_CONTROL_DB": db,
+            "RM_ROUTE_JOURNAL": jp,
+            "RM_CONDUCTOR_LOG": str(root / "conductor.md"),
+            "RM_HANDOFF_JOURNAL": str(root / "handoffs.jsonl"),
+            "RM_HANDOFF_WRITERS": str(root / "writers.json"),
+        }
+        with patch.dict(os.environ, env_patch):
+            import control as C
+            import detached_helper as DH
+            import list_dispatch as LD
+            import run_host as RH
+
+            C.init(db)
+            local_item = "RIMMANDRAKE_ROUTER_WHY_LOCAL"
+            remote_item = "RIMMANDRAKE_FIX_LOOK_SCOPING_UNTOUCHED_PASSED_ITEMS"
+            unrouted_item = "RIMMANDRAKE_UNROUTED_LIST_LAUNCH"
+            plan_why_local = "Gemini slots are full on Archmagi and Work Desktop; Claude Sonnet on Archmagi has room"
+            plan_why_remote = "Gemini preferred, but Gemini slots are full; Claude Sonnet on SteveDesktop has room"
+            remote_cmds = []
+            router_hand_calls = []
+
+            def fake_runner(argv, **kwargs):
+                cmd = list(argv or ())
+                if cmd[:2] == ["git", "grep"] and "-e" in cmd:
+                    idx = cmd.index("-e")
+                    it = cmd[idx + 1] if idx + 1 < len(cmd) else ""
+                    return subprocess.CompletedProcess(cmd, 0, json.dumps({"event": "file", "id": it}) + "\n", "")
+                if cmd and cmd[0] == "systemctl":
+                    return subprocess.CompletedProcess(cmd, 0, "inactive\n", "")
+                return subprocess.CompletedProcess(cmd, 0, "", "")
+
+            def fake_ssh(argv, **kwargs):
+                words = shlex.split(argv[-1])
+                remote_cmds.append(words[words.index(RH.LAUNCHER) + 1:])
+                return subprocess.CompletedProcess(argv, 0, "DETACHED rm-detached-bench-remote-why-1\n", "")
+
+            def fake_host_facts(host, requested_item, picked):
+                return dict(reachable=True, claude="2", account="steven", picked_account=picked or "steven",
+                            push=True, launcher=True, clone=f"~/rm/runs/clones/{requested_item}.det", free_gb=20)
+
+            orig_dh_launch = DH.launch
+            orig_dh_host = DH.launch_on_host
+
+            def fake_launch_subproc(argv, **kwargs):
+                cmd = list(argv or ())
+                if len(cmd) < 2 or os.path.basename(str(cmd[1])) != "detached_helper.py":
+                    return fake_runner(cmd, **kwargs)
+                buf = io.StringIO()
+                with patch.object(DH, "launch",
+                                  side_effect=lambda seat, item, brief, model, max_s, budget, **kw: orig_dh_launch(
+                                      seat, item, brief, model, max_s, budget, now=T0, runner=fake_runner,
+                                      known={item}, clone=str(clone), skip_launch_checks="selftest",
+                                      env=kw.get("env"), extra=kw.get("extra"), admit=None)), \
+                     patch.object(DH, "launch_on_host",
+                                  side_effect=lambda args, brief, env: orig_dh_host(
+                                      args, brief, env, runner=fake_ssh, reader=fake_host_facts)), \
+                     patch.object(DH, "pool_root", return_value=str(root)), \
+                     patch.object(DH, "state_dir", return_value=str(state)), \
+                     patch.object(DH, "item_held", return_value=None), \
+                     patch.object(DH, "order_hold", return_value=(None, None)), \
+                     patch.object(DH, "hand_park_hold", return_value=(None, {}, {})), \
+                     patch.object(DH, "hand_off_pass", return_value=(None, {})), \
+                     patch.object(DH, "hand_order_pass", return_value=(None, {})), \
+                     patch.object(DH, "hand_game_mods", return_value=(None, {})), \
+                     patch.object(DH, "hand_load_hold", return_value=(None, None, {})), \
+                     patch.object(DH, "HAND_ROUTER_FX", {
+                         "router_binds": lambda: True,
+                         "on_stevedesktop": False,
+                         "router_route": lambda req: (router_hand_calls.append(req) or {
+                             "provider": "Claude", "model": "sonnet", "effort": "high",
+                             "machine": "Archmagi",
+                             "why": "WRONG: hand router should not overwrite list_dispatch plan",
+                         }),
+                     }), \
+                     patch("sys.stdout", buf):
+                    rc = DH.main(list(cmd[2:]))
+                return subprocess.CompletedProcess(cmd, rc, buf.getvalue(), "")
+
+            def _base_fx(items, *, binds, plan_rows, hosts_facts=None):
+                facts = {
+                    "items": items, "runs": {}, "other_live": 0, "systems": None, "onboard": None,
+                    "load": 1.0, "cores": 14, "recent": None, "hosts": hosts_facts or {},
+                    "pool": None, "games": None,
+                }
+                return {
+                    "facts": lambda _st: facts,
+                    "account": lambda: (True, ""),
+                    "codex_notice": lambda: {},
+                    "codex_advice": lambda: {"state": "NO", "why": "test"},
+                    "codex_launch": lambda *a, **k: (1, "no", None),
+                    "codex_alive": lambda _u: False,
+                    "codex_remote_launch": lambda *a, **k: (1, "no", None),
+                    "codex_remote_read": lambda *a, **k: None,
+                    "patch_check": lambda _p: (True, ""),
+                    "need": lambda _t, _n: None,
+                    "gemini_first": lambda: True,
+                    "gemini_advice": lambda: {"state": "NO", "why": "test"},
+                    "claude_for_mod_builds": lambda: False,
+                    "gemini_available": lambda: False,
+                    "agy_pools": lambda _n: {},
+                    "gemini_desktop_takes": lambda: set(),
+                    "whole_room": lambda _h, _p: {"load": 1.0, "cores": 14},
+                    "whole_records": lambda: ([], {}),
+                    "routed_files": lambda _i, _p, _t: None,
+                    "owned_paths": lambda _i, _b: [],
+                    "note": lambda _i, _t: 0,
+                    "router_binds": lambda: binds,
+                    "router_plan": lambda _b=None: {"rows": plan_rows},
+                }
+
+            def _item(iid):
+                return {
+                    "state": "open", "effect": "cmd:python3 src/RimMandrake/rimflow/selftest_x.py",
+                    "verdict": "fails", "out": "FAIL", "title": f"Fix {iid}",
+                    "mod_work": {"mod": None}, "mod": None, "off": False, "held": False,
+                    "blocked": False, "wait_until": None, "claimed": None, "home": "pipeline:tools",
+                    "events": 2, "depth": 0, "needs": "offline",
+                }
+
+            # 1) Local Archmagi list_dispatch launch under router.binds -> carries plan's why.
+            cfg_local = LD.load_cfg()
+            cfg_local["codex_lane"] = dict(cfg_local.get("codex_lane") or {}, enabled=False, gemini=False)
+            cfg_local["hosts"] = {}
+            plan_local = [{
+                "item": local_item, "provider": "Claude", "model": "sonnet", "effort": "high",
+                "machine": "Archmagi", "account": "steven", "why": plan_why_local,
+            }]
+            with patch.object(LD.subprocess, "run", side_effect=fake_launch_subproc):
+                rd1 = LD.tick(cfg_local, True, fx=_base_fx({local_item: _item(local_item)}, binds=True, plan_rows=plan_local), now=T0)
+            check(rd1["items"][local_item]["decision"] == "launched",
+                  f"list_dispatch local launch should succeed: {rd1['items'][local_item]}")
+            check(len(router_hand_calls) == 0,
+                  f"list_dispatch routed launch must not re-ask route_hand_launch: {router_hand_calls}")
+
+            # 2) Remote SteveDesktop list_dispatch launch under router.binds -> carries plan's why.
+            shutil.rmtree(ld_dir, ignore_errors=True)
+            ld_dir.mkdir()
+            cfg_remote = LD.load_cfg()
+            cfg_remote["codex_lane"] = dict(cfg_remote.get("codex_lane") or {}, enabled=False, gemini=False)
+            cfg_remote["hosts"] = {"SteveDesktop": {"max_live": 4, "min_left_pct": 5}}
+            hosts_facts = {"SteveDesktop": {"live": 0, "left": 80, "gate": True, "pool_more": 3}}
+            plan_remote = [{
+                "item": remote_item, "provider": "Claude", "model": "sonnet", "effort": "high",
+                "machine": "SteveDesktop", "account": "steven", "why": plan_why_remote,
+            }]
+            with patch.object(LD.subprocess, "run", side_effect=fake_launch_subproc):
+                rd2 = LD.tick(cfg_remote, True, fx=_base_fx({remote_item: _item(remote_item)}, binds=True,
+                                                            plan_rows=plan_remote, hosts_facts=hosts_facts), now=T0 + 10)
+            check(rd2["items"][remote_item]["decision"] == "launched",
+                  f"list_dispatch remote launch should succeed: {rd2['items'][remote_item]}")
+            check(len(remote_cmds) == 1 and "--why-chosen" in remote_cmds[0],
+                  f"remote ssh launch should forward --why-chosen: {remote_cmds}")
+
+            # 3) Stays green: list_dispatch launch with router.binds off keeps 'program launch (list_dispatch)'.
+            shutil.rmtree(ld_dir, ignore_errors=True)
+            ld_dir.mkdir()
+
+            def fake_unrouted(argv, **kwargs):
+                cmd = list(argv or ())
+                if len(cmd) < 2 or os.path.basename(str(cmd[1])) != "detached_helper.py":
+                    return fake_runner(cmd, **kwargs)
+                buf = io.StringIO()
+                with patch.object(DH, "launch",
+                                  side_effect=lambda seat, item, brief, model, max_s, budget, **kw: orig_dh_launch(
+                                      seat, item, brief, model, max_s, budget, now=T0 + 20, runner=fake_runner,
+                                      known={item}, clone=str(clone), skip_launch_checks="selftest",
+                                      env=kw.get("env"), extra=kw.get("extra"), admit=None)), \
+                     patch.object(DH, "pool_root", return_value=str(root)), \
+                     patch.object(DH, "state_dir", return_value=str(state)), \
+                     patch.object(DH, "item_held", return_value=None), \
+                     patch.object(DH, "order_hold", return_value=(None, None)), \
+                     patch.object(DH, "hand_park_hold", return_value=(None, {}, {})), \
+                     patch.object(DH, "hand_off_pass", return_value=(None, {})), \
+                     patch.object(DH, "hand_order_pass", return_value=(None, {})), \
+                     patch.object(DH, "hand_game_mods", return_value=(None, {})), \
+                     patch.object(DH, "hand_load_hold", return_value=(None, None, {})), \
+                     patch.object(DH, "HAND_ROUTER_FX", {"router_binds": lambda: False}), \
+                     patch("sys.stdout", buf):
+                    rc = DH.main(list(cmd[2:]))
+                return subprocess.CompletedProcess(cmd, rc, buf.getvalue(), "")
+
+            with patch.object(LD.subprocess, "run", side_effect=fake_unrouted):
+                rd3 = LD.tick(cfg_local, True, fx=_base_fx({unrouted_item: _item(unrouted_item)},
+                                                           binds=False, plan_rows=[]), now=T0 + 20)
+            check(rd3["items"][unrouted_item]["decision"] == "launched",
+                  f"unrouted list_dispatch launch should succeed: {rd3['items'][unrouted_item]}")
+
+            # 4) Stays green: hand launch and direct line keep their own why_chosen text.
+            hand_item = "RIMMANDRAKE_HAND_KEEP_TEXT"
+            direct_item = "RIMMANDRAKE_DIRECT_KEEP_TEXT"
+            rc_h, msg_h = DH.launch(
+                "BENCH", hand_item, "Hand repair.", "opus", 0, 5.0,
+                now=T0 + 30, runner=fake_runner, known={hand_item}, clone=str(clone),
+                skip_launch_checks="selftest",
+            )
+            check(rc_h == 0, f"hand launch failed: {msg_h}")
+            rc_d, msg_d = DH.launch(
+                "BENCH", direct_item, "Direct known fix.", "sonnet", 0, 5.0,
+                now=T0 + 40, runner=fake_runner, known={direct_item}, clone=str(clone),
+                skip_launch_checks="selftest", extra={"direct": "fix the one typo"},
+            )
+            check(rc_d == 0, f"direct launch failed: {msg_d}")
+
+            by_job = {e["job"]: e for e in RJ.read_entries(jp)}
+            check(by_job.get(local_item, {}).get("why_chosen") == plan_why_local,
+                  f"local list_dispatch why_chosen mismatch: {by_job.get(local_item)}")
+            check(by_job.get(remote_item, {}).get("why_chosen") == plan_why_remote,
+                  f"remote list_dispatch why_chosen mismatch: {by_job.get(remote_item)}")
+            check(by_job.get(remote_item, {}).get("machine") == "SteveDesktop",
+                  f"remote list_dispatch machine mismatch: {by_job.get(remote_item)}")
+            check(by_job.get(unrouted_item, {}).get("why_chosen") == "program launch (list_dispatch)",
+                  f"unrouted list_dispatch should keep program launch text: {by_job.get(unrouted_item)}")
+            check(by_job.get(hand_item, {}).get("why_chosen") == "hand launch by Conductor",
+                  f"hand launch must keep its own text: {by_job.get(hand_item)}")
+            check(by_job.get(direct_item, {}).get("why_chosen") == "direct line launch",
+                  f"direct line launch must keep its own text: {by_job.get(direct_item)}")
+
+
 def main():
     t_every_start_writes_one_line()
     t_every_end_completes_its_line()
@@ -334,10 +572,11 @@ def main():
     t_card_gives_no_rate_under_twenty()
     t_missing_usage_reads_unmeasured()
     t_journal_never_gates()
+    t_list_dispatch_records_router_plan_reason()
     if FAILS:
         print(f"FAILED ({len(FAILS)}): " + "; ".join(FAILS))
         return 1
-    print("OK: all 6 route_journal unit promises pass")
+    print("OK: all 7 route_journal unit promises pass")
     return 0
 
 
