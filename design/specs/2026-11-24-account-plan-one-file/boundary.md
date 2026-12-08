@@ -161,7 +161,9 @@ only when another target is healthier) are checked in `src/RimMandrake/Utils/sel
   `account_end.emergency_pct`, `decide` returns `soft` with `drain`, `account_end`, `under`, and `keep_window`,
   `new_run_gate` refuses new and carried runs, `account_actuator` writes `notice.json` with `switch_pending` false
   (so `switch_checkpoint_signal.py` does not signal the window), sends save orders to live detached runs, and makes no
-  `fleet-stop` call. At or under `account_end.emergency_pct` (or a blind reading), `decide` returns `stop` and
+  `fleet-stop` call. Near `account_end.emergency_pct` (`near_emergency`: at or under its warning line plus
+  `fresh.near_pct`) `switch_pending` turns true, so the kept window is told to publish and hand off before the stop
+  at `emergency_pct` closes it. At or under `account_end.emergency_pct` (or a blind reading), `decide` returns `stop` and
   `account_actuator` calls `fleet-stop`. When another account can take over, the normal switch runs. A meter step or
   an empty `keep_window` is refused.
 

@@ -175,9 +175,19 @@ def t_the_sweep_finds_an_unreadable_schedule_free_to_burn():
           "FREE_TO_BURN" in (got or {}).get(BROKEN_Q, {}), got if got is not None else out)
 
 
+def t_a_kept_window_is_pending_only_near_emergency():
+    """8cee39eb00 blind read: a protected-line hold (keep_window) is no pending switch far above emergency_pct, and is one
+    near it, where the fleet-stop is due (the notice tells the kept window then)."""
+    n = "a_kept_window_is_pending_only_near_emergency"
+    held = {"do": "soft", "drain": True, "account_end": True, "keep_window": "fable-conductor"}
+    check(n + ": far above emergency_pct a kept window is no pending switch",
+          S.pending_truth({**held, "near_emergency": False}) is False)
+    check(n + ": near emergency_pct the stop is pending", S.pending_truth({**held, "near_emergency": True}) is True)
+
+
 def main():
     try:
-        for t in (t_the_sweep_runs_the_real_pass, t_the_sweep_is_deterministic, t_the_sweep_touches_no_live_folder,
+        for t in (t_a_kept_window_is_pending_only_near_emergency, t_the_sweep_runs_the_real_pass, t_the_sweep_is_deterministic, t_the_sweep_touches_no_live_folder,
                   t_the_quick_part_is_green_on_this_code, t_the_sweep_finds_the_fault_of_391283b692,
                   t_the_sweep_finds_the_fault_of_d469f03d9d, t_the_sweep_finds_a_schedule_read_as_flat,
                   t_the_sweep_finds_a_ramp_read_as_a_hold, t_the_sweep_finds_an_unreadable_schedule_free_to_burn):

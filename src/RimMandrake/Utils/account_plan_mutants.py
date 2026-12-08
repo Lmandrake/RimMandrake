@@ -235,7 +235,8 @@ PLANTS = [
     # RIMMANDRAKE_HOLD_ACCOUNT_LINE_FOR_NEW_RUNS_KEEP_CONDUCTOR_WINDOW: hold line for new runs, keep named window alive
     ("a_protected_line_can_keep_a_named_window_alive", P, '        if keep_win and pl is not None and pl > em_pct:', '        if False:'),
     ("a_protected_line_can_keep_a_named_window_alive", P, '        if keep_win and pl is not None and pl > em_pct:', '        if keep_win and pl is not None:'),
-    ("a_protected_line_can_keep_a_named_window_alive", "Utils/account_actuator.py", '"switch_pending": state == "soft" and not unread and not keep_win,', '"switch_pending": state == "soft" and not unread,'),
+    ("a_protected_line_can_keep_a_named_window_alive", "Utils/account_actuator.py", '"switch_pending": state == "soft" and not unread and not (keep_win and not d.get("near_emergency")),', '"switch_pending": state == "soft" and not unread,'),
+    ("a_protected_line_can_keep_a_named_window_alive", "Utils/account_actuator.py", '"switch_pending": state == "soft" and not unread and not (keep_win and not d.get("near_emergency")),', '"switch_pending": state == "soft" and not unread and not keep_win,'),
 ]
 
 

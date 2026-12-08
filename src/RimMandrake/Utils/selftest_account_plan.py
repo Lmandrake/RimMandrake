@@ -494,6 +494,13 @@ def t_a_protected_line_can_keep_a_named_window_alive():
             ticks = []
             m.go(lambda: (ticks.append(m.t), {**alone18, "steven": R(15, 23, now=m.t)})[1], passes=5)
             check(n + ": passes=5 far above emergency_pct does not spin repeats", len(ticks) <= 2, ticks)
+            # Near emergency_pct (4%) the fleet-stop at 1% is near: the kept window is told to publish and hand off
+            # (switch_pending true, so switch_checkpoint_signal.py signals it) before the stop closes it unwarned
+            m.go({**alone18, "steven": R(4, 23, now=m.t)})
+            nt4 = m.notice()
+            check(n + ": near emergency_pct the notice tells the kept window a stop is near (switch_pending true)",
+                  nt4.get("state") == "soft" and nt4.get("keep_window") == "fable-conductor"
+                  and nt4.get("switch_pending") is True and "fleet-stop" not in m.acts(), nt4)
             # At emergency_pct (1%), the brake STILL ACTS (both with live runs and without)
             alone1 = {"steven": R(1, 20, now=m.t), "system": R(1, 18, now=m.t), "lukas": R(1, 21, now=m.t)}
             d_em = AP.decide(p_disk, F("steven", alone1, runs=[], now=m.t))

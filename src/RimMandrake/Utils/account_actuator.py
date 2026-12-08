@@ -360,8 +360,9 @@ def notice_of(d: dict, now: float, prev: dict) -> dict:
             "why": d.get("why"), "drain": bool(d.get("drain")) and state == "soft",
             "account_end": bool(d.get("account_end")) and state == "soft",
             # what the checkpoint hook reads (switch_checkpoint_signal.py): a soft notice of an unread level or a
-            # protected-line window hold is no pending switch
-            "switch_pending": state == "soft" and not unread and not keep_win,
+            # protected-line window hold is no pending switch, until the hold nears emergency_pct: the fleet-stop there
+            # would close the kept window unwarned, so it is told to publish and hand off (blind read of 8cee39eb00)
+            "switch_pending": state == "soft" and not unread and not (keep_win and not d.get("near_emergency")),
             **({"keep_window": keep_win} if keep_win else {}),
             # the warning's text, which a run that starts now gets in its start package
             "warning": d.get("warning_text") if warned else None,
