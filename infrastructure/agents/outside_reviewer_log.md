@@ -6162,3 +6162,11 @@ Outcome: CLEAN
 - what: Read all 3 files whole against `design/specs/2026-12-07-one-decider/step3_every_start_asks_the_router.md` and `fresh_reader.py`. Closed one Reason-2 test gap in `selftest_accept_step_three.py` (`fresh_reader_routes_its_prepared_codex_reader`). That test checked a closed Codex account and mismatched routes, but never an owner hold or pipe stop. Added owner-hold and pipe-stop refusal checks on a mod path. Verified planted faults (dropping mod extraction or `stops`) fail, and real code passes (`9/9` unit, `10/10` acceptance, `8 of 8` promises). `operations_alarm_stop.json` parses cleanly and reads `CALIBRATED` (5/5 planted cases, not stale). Landed the test fix on main as `2cf059b09692` and marked all 3 files clean at `2cf059b0969`. `gemini_scan_census.py` now reads `RESULT: 3 left of 2356 matched`.
 - landed: main 2cf059b09692 (test fix); main (3 clean records and this log entry)
 - machine: Archmagi (WSL); nothing
+
+
+## SCAN_UNREAD_PIPELINE account_plan_mutants.py, account_plan_sweep.py, and selftest_account_plan.py (3 files)   Tue Dec  8 12:51:05 PST 2026
+- files: src/RimMandrake/Utils/account_plan_mutants.py, src/RimMandrake/Utils/account_plan_sweep.py, src/RimMandrake/Utils/selftest_account_plan.py
+- result: CLEAN
+- what: Read all 3 account-plan files whole against `design/specs/2026-11-24-account-plan-one-file/boundary.md` and `design/specs/2026-11-25-account-plan-sweep/boundary.md`. `account_plan_mutants.py` has 143 plants with 0 stale or duplicate anchors, and catches 3 of 3 `keep_window` faults with control green. `account_plan_sweep.py` covers `9 of 9` promises (`selftest_account_plan_sweep: 0 FAIL`) and matches `keep_window` `switch_pending` semantics on Archmagi and follower notices. `selftest_account_plan.py` covers `87 of 87` promises (`0 FAIL`), isolates all state in scratch paths, and tests every `keep_window` clause. Marked all 3 files clean at `0d943d86d66`. `gemini_scan_census.py` now reads `RESULT: 0 left of 2356 matched`.
+- landed: main (3 clean records and this log entry)
+- machine: Archmagi (WSL); nothing
