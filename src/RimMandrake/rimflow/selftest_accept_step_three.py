@@ -21,10 +21,12 @@ import datetime as DT
 import json
 import os
 from pathlib import Path
+import shlex
 import shutil
 import subprocess
 import sys
 import tempfile
+from types import SimpleNamespace
 from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -55,6 +57,7 @@ import gemini_lane as GL  # noqa: E402
 import judge_beside as JB  # noqa: E402
 import maturation_dispatch as MD  # noqa: E402
 import route_journal as RJ  # noqa: E402
+import run_host as RH  # noqa: E402
 import work_router as R  # noqa: E402
 
 NOW = 1796715600.0
@@ -498,17 +501,32 @@ def setting_off_is_today():
 def remote_leg_carries_the_decision():
     """A hand launch that the router sends to SteveDesktop carries its decision there (seen 6:46 and 6:52 AM PST
     2026-12-08: the remote leg asked the router again, on a machine that cannot read the machine facts, and every Claude
-    start placed on SteveDesktop was refused). Red before the fix: the env of the host launch lacks RM_ROUTER_DECIDED."""
+    start placed on SteveDesktop was refused). The remote command must pass RM_ROUTER_DECIDED to the host's launcher."""
     snap = _snapshot(claude_steve=True)
     seen = []
 
-    def fake_host(args, brief, env, **_kw):
-        seen.append({"host": args.host, "env": dict(env)})
-        return 0
+    def fake_ssh(argv, **_kw):
+        words = shlex.split(argv[-1])
+        launch_args = words[words.index(RH.LAUNCHER) + 1:]
+        env = DH.env_of(SimpleNamespace(env=[
+            launch_args[i + 1] for i, arg in enumerate(launch_args) if arg == "--env"
+        ]))
+        seen.append(env)
+        return subprocess.CompletedProcess(argv, 0, "DETACHED rm-bench-accept-remote-leg-1\n", "")
+
+    def read_host_facts(host, _item, picked):
+        assert host == STEVE, host
+        return dict(reachable=True, claude="2", account="lukas", picked_account=picked,
+                    push=True, launcher=True, clone="~/rm/runs/clones/REMOTE_LEG.det", free_gb=9)
 
     router_fx = {"router_binds": lambda: True, "router_snapshot": snap,
-                 "holds": lambda _m: None, "stops": lambda _s: None}
-    with patch.object(DH, "launch_on_host", side_effect=fake_host), \
+                 "holds": lambda _m: None, "stops": lambda _s: None, "on_stevedesktop": False}
+    launch_on_host = DH.launch_on_host
+    with patch.object(DH, "launch_on_host",
+                      side_effect=lambda args, brief, env: launch_on_host(
+                          args, brief, env, runner=fake_ssh, reader=read_host_facts)), \
+         patch.object(DH, "pool_root", return_value=_TMP), \
+         patch.object(DH, "item_held", return_value=None), \
          patch.object(DH, "order_hold", return_value=(None, None)), \
          patch.object(DH, "hand_park_hold", return_value=(None, {}, {})), \
          patch.object(DH, "hand_off_pass", return_value=(None, {})), \
@@ -519,11 +537,11 @@ def remote_leg_carries_the_decision():
         rc = DH.main(["launch", "--seat", "BENCH", "--item", "RIMMANDRAKE_TEST_REMOTE_LEG", "--brief", "b",
                       "--model", "opus", "--budget-usd", "5", "--host", STEVE])
     assert rc == 0 and len(seen) == 1, (rc, seen)
-    assert seen[0]["env"].get("RM_ROUTER_DECIDED") == "1", f"the remote leg lost the router's decision: {seen[0]}"
+    assert seen[0].get("RM_ROUTER_DECIDED") == "1", f"the remote leg lost the router's decision: {seen[0]}"
     # the host's own launcher, given that env, asks the router nothing
     args = type("Args", (), {"item": "RIMMANDRAKE_TEST_REMOTE_LEG", "model": "opus", "effort": None, "host": None,
                              "resume": None, "despite_off": None, "ordered_fix": None})()
-    assert DH.route_hand_launch(args, seen[0]["env"], model_stated=True, router_fx=router_fx) is None
+    assert DH.route_hand_launch(args, seen[0], model_stated=True, router_fx=router_fx) is None
     # a launch typed on SteveDesktop itself (a run there starting a worker) never asks a router that cannot read
     # SteveDesktop's own account notice: it keeps its stated pick (red before: ok False, COULD NOT LOOK)
     args.host = None
