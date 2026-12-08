@@ -5846,3 +5846,11 @@ Outcome: CLEAN
 - what: Parsed all 10 XML files against `src/` and RimWorld `Data/`. Found 0 faults across all four checks and 0 could not look. `validate_patch.py` passed with 0 errors.
 - landed: branch outside-review/DEF_AUDIT_Wreckage (2045162159d); log on main
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE selftest_accept_step_three, selftest_rerun_relation, and rerun-only-related boundary (3 files)   Tue Dec  8 07:30:30 PST 2026
+- files: src/RimMandrake/rimflow/selftest_accept_step_three.py, src/RimMandrake/rimflow/selftest_rerun_relation.py, design/specs/2026-11-21-rerun-only-related/boundary.md
+- result: CLEAN
+- what: Read all three files whole. `selftest_accept_step_three.py` passed 9 of 9 scenarios. Boundary check covered 59 of 59 promises for `2026-11-21-rerun-only-related`. `selftest_rerun_relation.py` passed with 0 of 247 checks failed. Marked all three clean at `c0758400860`. `gemini_scan_census.py` reads `RESULT: 0 left of 2333 matched`. Verified 0 jobs left across Kinds 1 through 5 (136 of 136 mods audited, 336 of 336 BARE rulings digested).
+- landed: main (3 clean records and this log entry)
+- machine: nothing
