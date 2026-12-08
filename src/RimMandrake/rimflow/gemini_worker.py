@@ -1703,7 +1703,7 @@ _GENERIC_DOC_NAMES = frozenset({
     "CLAUDE.md", "outside_reviewer.md", "outside_reviewer_log.md", "hands_off.txt",
     "claims.jsonl", "STATUS.md", "mod_owner_hold.json", "boundary.md", "plan.md",
     "report.md", "README.md", "DONE.md", "progress.md", "prompt.md", "item.txt",
-    "request.json", "receipt.json", "code_review.md", "SKILL.md",
+    "request.json", "receipt.json", "code_review.md", "SKILL.md", "tickets.md",
 })
 
 
@@ -1760,7 +1760,9 @@ def ticket_named_files(item, prose="", hands_off_lines=()):
     ]))
     found = set()
     for p in _text_paths(combined):
-        found.add(_strip_dot_slash(p))
+        norm = _strip_dot_slash(p)
+        if os.path.basename(norm) not in _GENERIC_DOC_NAMES:
+            found.add(norm)
     for m in _BARE_FILE_RX.findall(combined):
         if m not in _GENERIC_DOC_NAMES and not any(os.path.basename(p) == m for p in found):
             found.add(m)
@@ -2595,7 +2597,7 @@ def build_brief(item, prose=None, rules_text=RULES_OF_WORK, hands_off_globs=(), 
 def append_log_entry(repo, heading, lines):
     log_path = os.path.join(repo, LOG_REL)
     os.makedirs(os.path.dirname(log_path), exist_ok=True)
-    block = "\n\n## %s\n" % heading + "\n".join("- %s" % ln for ln in lines)
+    block = "\n\n## %s\n" % heading + "\n".join("- %s" % ln for ln in lines) + "\n"
     with open(log_path, "a", encoding="utf-8") as f:
         f.write(block)
     return log_path
@@ -2801,8 +2803,9 @@ def invoke_agy_session(prompt, model, cwd, session_dir, agy_bin=None, timeout=WH
     stop_reason = None
     with open(os.path.join(session_dir, "answer.md"), "w", encoding="utf-8") as out, \
             open(os.path.join(session_dir, "err.log"), "w", encoding="utf-8") as err:
+        session_env = dict(os.environ, GIT_OPTIONAL_LOCKS="0")
         with subprocess.Popen(argv, cwd=cwd, stdin=subprocess.DEVNULL, stdout=out, stderr=err,
-                              start_new_session=True) as proc:
+                              start_new_session=True, env=session_env) as proc:
             if stop_check is None:
                 try:
                     rc = proc.wait(timeout=timeout)
@@ -3386,49 +3389,62 @@ def reviewed_bytes_changed(repo, pending, *revision):
     return bool(worker_git(repo, "diff", "--name-only", pending["tree"], *revision, "--", *code, env=env))
 
 
-def publish_kept_record(repo, folder, pending, publisher, review_status_runner, printer, slots=None):
+def publish_kept_record(repo, folder, pending, publisher, review_status_runner, printer, slots=None, syncer=None):
     record = pending["record"]
-    base = worker_git(repo, "rev-parse", "HEAD").decode().strip()
-    committed = worker_git(repo, "show", base + ":" + CLAIMS_REL).decode("utf-8")
-    if any(json.loads(line) == record for line in committed.splitlines() if line.strip()):
-        return True
-    show_kept_record(repo, record, slots=slots)
-    paths = [CLAIMS_REL, STATUS_REL]
-    if record["outcome"] == "landed":
-        if reviewed_bytes_changed(repo, pending, "HEAD"):
-            review, errors = [], ["synced main changed the bytes the fresh reader saw"]
-        else:
-            review, errors = review_landed_fix(repo, pending["paths"], pending["fresh_read"], review_status_runner)
-        lines = pending.get("landed_log") or [
-            "result: LANDED (kept patch)", "sha: %s" % (record["sha"] or "already holds on main"),
-            "machine: %s" % record["machine"],
-        ]
-        if errors:
-            lines.append("review record note: %s" % "; ".join(errors))
-        append_log_entry(repo, "%s   %s" % (record["ticket"], fmt_pacific(parse_iso(record["time"]))), lines)
-        paths.extend([LOG_REL, *review])
-    pending["cleanup"] = [base, paths]
-    save_pending(folder, pending)
-    message = pending.get("landed_message") or ("gemini-worker: record %s for %s" % (record["outcome"], record["ticket"]))
-    ok, output, _ = publisher(message, sorted(set(paths)))
-    if ok:
-        pending.pop("cleanup")
+    seen_heads = set()
+    while True:
+        base = worker_git(repo, "rev-parse", "HEAD").decode().strip()
+        committed = worker_git(repo, "show", base + ":" + CLAIMS_REL).decode("utf-8")
+        if any(json.loads(line) == record for line in committed.splitlines() if line.strip()):
+            return True
+        show_kept_record(repo, record, slots=slots)
+        paths = [CLAIMS_REL, STATUS_REL]
+        if record["outcome"] == "landed":
+            if reviewed_bytes_changed(repo, pending, "HEAD"):
+                review, errors = [], ["synced main changed the bytes the fresh reader saw"]
+            else:
+                review, errors = review_landed_fix(repo, pending["paths"], pending["fresh_read"], review_status_runner)
+            lines = list(pending.get("landed_log") or [
+                "result: LANDED (kept patch)", "sha: %s" % (record["sha"] or "already holds on main"),
+                "machine: %s" % record["machine"],
+            ])
+            if errors:
+                lines.append("review record note: %s" % "; ".join(errors))
+            append_log_entry(repo, "%s   %s" % (record["ticket"], fmt_pacific(parse_iso(record["time"]))), lines)
+            paths.extend([LOG_REL, *review])
+        pending["cleanup"] = [base, paths]
         save_pending(folder, pending)
-    else:
+        message = pending.get("landed_message") or ("gemini-worker: record %s for %s" % (record["outcome"], record["ticket"]))
+        ok, output, _ = publisher(message, sorted(set(paths)))
+        if ok:
+            pending.pop("cleanup")
+            save_pending(folder, pending)
+            return True
         printer("gemini-worker: could not publish the kept fix record: %s" % publish_tail(output))
         clean_publish_attempt(repo, folder, pending)
-    return ok
+        if syncer is None or not _publish_moved_reason(output):
+            return False
+        seen_heads.add(base)
+        ok_s, _sync_out = syncer()
+        if not ok_s:
+            return False
+        new_head = worker_git(repo, "rev-parse", "HEAD").decode().strip()
+        if new_head in seen_heads:
+            return False
 
 
 def retry_kept_fix(repo, folder, pending, item, now, publisher, effect_runner,
-                   hands_off_reader, review_status_runner, printer, *, whole_job=None, unmarked=False):
+                   hands_off_reader, review_status_runner, printer, *, whole_job=None, unmarked=False, syncer=None):
     record = pending["record"]
     ticket = record["ticket"]
-    if not publish_kept_record(repo, folder, pending, publisher, review_status_runner, printer):
+    if not publish_kept_record(repo, folder, pending, publisher, review_status_runner, printer, syncer=syncer):
         return {"action": "publish_failed", "ticket": ticket}
     if record["outcome"] == "landed":
         (folder / "pending.json").unlink()
         return {"action": "landed", "ticket": ticket, "sha": record["sha"]}
+    if item is not None and item.state not in rim_model.OPEN_STATES:
+        (folder / "pending.json").unlink()
+        return None
     if whole_job is not None:
         effect = "path-has:" + whole_job["rel_dir"] + "/DONE.md"
 
@@ -3442,7 +3458,7 @@ def retry_kept_fix(repo, folder, pending, item, now, publisher, effect_runner,
             complete = done and isinstance(receipt, dict) and receipt.get("state") == "done"
             return ("holds" if complete else "fails"), "whole-job result"
     else:
-        if item is None or item.state not in rim_model.OPEN_STATES or (item.provider != "gemini" and not unmarked):
+        if item is None or (item.provider != "gemini" and not unmarked):
             return None
         effect = item.effect
         check_result = effect_runner
@@ -3456,7 +3472,7 @@ def retry_kept_fix(repo, folder, pending, item, now, publisher, effect_runner,
             record.pop("branch_error")
             record["time"] = iso_utc(now)
             save_pending(folder, pending)
-            if not publish_kept_record(repo, folder, pending, publisher, review_status_runner, printer):
+            if not publish_kept_record(repo, folder, pending, publisher, review_status_runner, printer, syncer=syncer):
                 return {"action": "publish_failed", "ticket": ticket}
 
     def waiting(reason):
@@ -3464,14 +3480,14 @@ def retry_kept_fix(repo, folder, pending, item, now, publisher, effect_runner,
             record.update(reason=reason, time=iso_utc(now))
             pending["record"] = record
             save_pending(folder, pending)
-            publish_kept_record(repo, folder, pending, publisher, review_status_runner, printer)
+            publish_kept_record(repo, folder, pending, publisher, review_status_runner, printer, syncer=syncer)
 
     def landed(sha, reason):
         pending["record"] = claim_end(ticket, record["machine"], record["claim_id"], now,
                                       "landed", reason, sha=sha)
         pending.pop("cleanup", None)
         save_pending(folder, pending)
-        if publish_kept_record(repo, folder, pending, publisher, review_status_runner, printer):
+        if publish_kept_record(repo, folder, pending, publisher, review_status_runner, printer, syncer=syncer):
             (folder / "pending.json").unlink()
         return {"action": "landed", "ticket": ticket, "sha": sha}
 
@@ -3524,7 +3540,7 @@ def retry_kept_fix(repo, folder, pending, item, now, publisher, effect_runner,
     save_pending(folder, pending)
     show_kept_record(repo, record, saved_status=folder / "STATUS.md")
     clean_publish_attempt(repo, folder, pending)
-    if not publish_kept_record(repo, folder, pending, publisher, review_status_runner, printer):
+    if not publish_kept_record(repo, folder, pending, publisher, review_status_runner, printer, syncer=syncer):
         return {"action": "publish_failed", "ticket": ticket, "reason": record["reason"]}
     return None
 
@@ -3649,13 +3665,15 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
         for folder, pending in kept:
             ticket = pending["record"]["ticket"]
             item = world.items.get(ticket)
-            if item is not None and (SC.check(world.items, item, now, starter="gemini") is not None
-                                     or refusal_reason(item, prose_fn(ticket), held_mods,
-                                                       advancing_mods=advancing_mods, modset=modset)):
+            if item is not None and item.state in rim_model.OPEN_STATES and (
+                SC.check(world.items, item, now, starter="gemini") is not None
+                or refusal_reason(item, prose_fn(ticket), held_mods,
+                                  advancing_mods=advancing_mods, modset=modset)
+            ):
                 item = None
             read_holds = preland_hands_off_reader or (lambda: read_preland_hands_off(repo, ticket_id=ticket))
             result = retry_kept_fix(repo, folder, pending, item, now, pub, eff_fn, read_holds,
-                                    review_status_runner, printer)
+                                    review_status_runner, printer, syncer=syn)
             if result is not None:
                 return result
     claims = read_claims(claims_path)
@@ -3875,7 +3893,7 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
                 pending = keep_failed_fix(repo, folder, snapshot, changed, record, fix_out, fr_out)
                 show_kept_record(repo, record, saved_status=folder / "STATUS.md")
                 clean_publish_attempt(repo, folder, pending)
-                publish_kept_record(repo, folder, pending, pub, review_status_runner, printer)
+                publish_kept_record(repo, folder, pending, pub, review_status_runner, printer, syncer=syn)
                 return {"action": "publish_failed", "ticket": it.id, "reason": record["reason"]}
             if snapshot is not None:
                 (folder / "fix.patch").unlink()
@@ -4022,7 +4040,10 @@ def default_slot_sync(slot_repo):
     return True, "SYNCED"
 
 
-_MOVE_WORDS_RX = re.compile(r"non-fast-forward|origin/main moved|fetch first|rejected|rebase|push race|stale info", re.I)
+_MOVE_WORDS_RX = re.compile(
+    r"non-fast-forward|origin/main moved|fetch first|rejected|rebase|push race|stale info|stopped on a conflict",
+    re.I,
+)
 
 
 def _publish_moved_reason(output):
@@ -4254,35 +4275,44 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
 
     events = ev_reader()
     stopped_tickets = stopped_ticket_map(repo, state_dir=state_dir)
+    kept_results = []
+    kept_pending_tickets = set()
     if kept:
         world = replay_events(events)
         for folder, pending in kept:
             ticket = pending["record"]["ticket"]
-            item = world.items.get(ticket)
             job_name = ticket.removeprefix(whole_job_claim_key(""))
             hold_item = ticket
             job = None
             if job_name != ticket:
                 job = next((j for j in select_whole_jobs(repo, [], held_mods=held_mods,
-                                                                 advancing_mods=advancing_mods,
-                                                                 modset=modset)["eligible"]
+                                                         advancing_mods=advancing_mods,
+                                                         modset=modset)["eligible"]
                             if j["name"] == job_name), None)
                 if job:
                     hold_item = job["item_id"]
-            if item is not None and (SC.check(world.items, item, now, starter="gemini") is not None
-                                     or refusal_reason(item, read_item_prose(repo, ticket), held_mods,
-                                                       advancing_mods=advancing_mods, modset=modset)):
-                item = None
-            unmarked = item is not None and not item.provider and any(
+                item = world.items.get(hold_item if job else publish_failed_item(ticket))
+            else:
+                item = world.items.get(ticket)
+                if item is not None and item.state in rim_model.OPEN_STATES and (
+                    SC.check(world.items, item, now, starter="gemini") is not None
+                    or refusal_reason(item, read_item_prose(repo, ticket), held_mods,
+                                      advancing_mods=advancing_mods, modset=modset)
+                ):
+                    item = None
+            unmarked = item is not None and item.state in rim_model.OPEN_STATES and not item.provider and any(
                 it.id == ticket for it in select_unmarked_checked_tickets(
                     events, [], held_mods=held_mods, modset=ms_reader(), now=now, advancing_mods=advancing_mods,
                     hands_off_globs=read_hands_off(os.path.join(repo, HANDS_OFF_REL)),
                     prose_reader=lambda tid: read_item_prose(repo, tid))["eligible"])
             read_holds = preland_hands_off_reader or (lambda t=hold_item: read_preland_hands_off(repo, ticket_id=t))
             result = retry_kept_fix(repo, folder, pending, item, now, coord_pub, eff_fn, read_holds,
-                                    review_status_runner, printer, whole_job=job, unmarked=unmarked)
+                                    review_status_runner, printer, whole_job=job, unmarked=unmarked, syncer=syn)
             if result is not None:
-                return result
+                kept_results.append(result)
+            if (folder / "pending.json").exists():
+                kept_pending_tickets.add(ticket)
+                kept_pending_tickets.add(publish_failed_item(ticket))
 
     hands_off_globs = read_hands_off(os.path.join(repo, HANDS_OFF_REL))
     claims = read_claims(claims_path)
@@ -4360,7 +4390,15 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                       "handed_back": handed_back_list}
             if "job" in first:
                 out_hb["job"] = first["job"]
+            if kept_results:
+                out_hb["kept_results"] = kept_results
             return out_hb
+        if kept_results:
+            primary = next((r for r in kept_results if r.get("action") == "landed"), kept_results[0])
+            out_kept = dict(primary)
+            if len(kept_results) > 1:
+                out_kept["kept_results"] = kept_results
+            return out_kept
         _write_where(state_dir, {"state": "idle", "time": fmt_pacific(now), "ticket_in_hand": None})
         if report_room:
             advertise_idle_room(repo, now_fn(), coord_pub, printer)
@@ -4372,9 +4410,11 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
     publish_lock = threading.Lock()
 
     slot_ids = ["slot-%d" % i for i in range(1, slot_count + 1)]
-    active_slots = {}       # slot_id -> {"ticket": key, "files": [...], "claim_id": cid}
+    active_slots = {}       # slot_id -> {"ticket": key, "item_id": item_id, "files": [...], "claim_id": cid}
     in_flight_tickets = set()
-    done_in_pass = set()
+    in_flight_item_ids = set()
+    done_in_pass = set(kept_pending_tickets)
+    done_item_ids = set(kept_pending_tickets)
     results = []
     errors = []
 
@@ -4420,7 +4460,8 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
             if ok:
                 snap = slot_status_snapshot()
                 snap[slot_id] = None
-                ok = publish_kept_record(repo, folder, pending, coord_pub, review_status_runner, printer, slots=snap)
+                ok = publish_kept_record(repo, folder, pending, coord_pub, review_status_runner, printer,
+                                         slots=snap, syncer=syn)
                 output = "end record publish failed"
             if not ok:
                 errors.append((message, output))
@@ -4484,10 +4525,24 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                     )
                     cur_wj = select_whole_jobs(repo, cur_claims, hands_off_globs=ho_globs, held_mods=hm,
                                                advancing_mods=adv, modset=cur_ms, stopped_tickets=cur_stopped)
-                    avail_marked = [it for it in cur_marked["eligible"]
-                                    if it.id not in in_flight_tickets and it.id not in done_in_pass]
-                    avail_wj = [j for j in cur_wj["eligible"]
-                                if j["claim_key"] not in in_flight_tickets and j["claim_key"] not in done_in_pass]
+                    cur_cstate = replay_claims(cur_claims)
+                    active_claim_items = {publish_failed_item(k) for k in cur_cstate["active"]}
+                    busy_items = in_flight_item_ids | done_item_ids | active_claim_items
+                    avail_wj = []
+                    seen_wj_items = set()
+                    for j in cur_wj["eligible"]:
+                        if (j["claim_key"] in in_flight_tickets or j["claim_key"] in done_in_pass
+                                or j["item_id"] in busy_items or j["item_id"] in seen_wj_items):
+                            continue
+                        seen_wj_items.add(j["item_id"])
+                        avail_wj.append(j)
+                    avail_marked = [
+                        it for it in cur_marked["eligible"]
+                        if it.id not in in_flight_tickets
+                        and it.id not in done_in_pass
+                        and it.id not in busy_items
+                        and it.id not in seen_wj_items
+                    ]
                     cur_unmarked = {"eligible": []}
                     if not avail_marked and not avail_wj and not router_bound:
                         cur_unmarked = select_unmarked_checked_tickets(
@@ -4505,9 +4560,14 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                         work_queue.append(("ticket", it.id, it, ticket_named_files(it, prose=prose, hands_off_lines=ho_lines)))
                     for j in avail_wj:
                         ckey = j["claim_key"]
-                        work_queue.append(("whole_job", ckey, j, _text_paths(j["prompt_text"])))
+                        wj_files = [
+                            _strip_dot_slash(p) for p in _text_paths(j["prompt_text"])
+                            if os.path.basename(_strip_dot_slash(p)) not in _GENERIC_DOC_NAMES
+                        ]
+                        work_queue.append(("whole_job", ckey, j, wj_files))
                     for it in cur_unmarked["eligible"]:
-                        if it.id not in in_flight_tickets and it.id not in done_in_pass:
+                        if (it.id not in in_flight_tickets and it.id not in done_in_pass
+                                and it.id not in busy_items and it.id not in seen_wj_items):
                             prose_val = read_item_prose(repo, it.id)
                             prose = prose_val if prose_val is not None else ""
                             work_queue.append(("ticket", it.id, it, ticket_named_files(it, prose=prose, hands_off_lines=ho_lines)))
@@ -4571,10 +4631,12 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                                          claims_records=read_claims(claims_path), slots=slot_status_snapshot())
                             coord_pub("gemini-worker: yield lost claim race for %s" % w_key, [CLAIMS_REL, STATUS_REL])
                             continue
+                        w_item_id = w_obj["item_id"] if w_kind == "whole_job" else w_key
                         active_slots[slot_id] = {
-                            "ticket": w_key, "files": w_files, "claim_id": take["claim_id"],
+                            "ticket": w_key, "item_id": w_item_id, "files": w_files, "claim_id": take["claim_id"],
                         }
                         in_flight_tickets.add(w_key)
+                        in_flight_item_ids.add(w_item_id)
                         return w_kind, w_key, w_obj, take["claim_id"], c_sha, t_now
                 if deferred_by_conflict and active_slots:
                     slot_cond.wait()
@@ -4586,9 +4648,12 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
 
     def release_slot(slot_id, work_key, outcome_dict):
         with slot_cond:
-            active_slots.pop(slot_id, None)
+            slot_info = active_slots.pop(slot_id, None)
+            work_item_id = slot_info["item_id"] if slot_info is not None and slot_info.get("item_id") else work_key
             in_flight_tickets.discard(work_key)
+            in_flight_item_ids.discard(work_item_id)
             done_in_pass.add(work_key)
+            done_item_ids.add(work_item_id)
             results.append(outcome_dict)
             slot_cond.notify_all()
 
@@ -4605,6 +4670,7 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                 return
             w_kind, w_key, w_obj, claim_id, _c_sha, started_at = got
             outcome = {"slot": slot_id, "ticket": w_key, "action": "left"}
+            slot_synced = False
             try:
                 for try_no in range(1, SLOT_SYNC_TRIES + 1):
                     ok_pr, pr_out = prime_slot_from_coordinator(repo, slot_repo)
@@ -4620,6 +4686,7 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                         sleep_fn(sync_retry_wait_s)
                 if not ok_ss:
                     raise RuntimeError("slot sync failed: %s" % ss_out)
+                slot_synced = True
 
                 _bookkeeping_rel = (CLAIMS_REL, STATUS_REL, LOG_REL, STOP_REL, STOP_TICKET_REL, STOP_WORKER_REL)
 
@@ -4841,7 +4908,8 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                             with publish_lock:
                                 syn()
                                 show_kept_record(repo, record, saved_status=folder / "STATUS.md")
-                                publish_kept_record(repo, folder, pending, coord_pub, review_status_runner, printer)
+                                publish_kept_record(repo, folder, pending, coord_pub, review_status_runner, printer,
+                                                    syncer=syn)
                             outcome = {"slot": slot_id, "ticket": w_key, "action": "publish_failed",
                                        "reason": record["reason"]}
                             continue
@@ -5132,7 +5200,8 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                         with publish_lock:
                             syn()
                             show_kept_record(repo, record, saved_status=folder / "STATUS.md")
-                            publish_kept_record(repo, folder, pending, coord_pub, review_status_runner, printer)
+                            publish_kept_record(repo, folder, pending, coord_pub, review_status_runner, printer,
+                                                syncer=syn)
                         outcome = {"slot": slot_id, "ticket": w_key, "action": "publish_failed",
                                    "reason": record["reason"]}
                         continue
@@ -5336,7 +5405,8 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                             with publish_lock:
                                 syn()
                                 show_kept_record(repo, record, saved_status=folder / "STATUS.md")
-                                publish_kept_record(repo, folder, pending, coord_pub, review_status_runner, printer)
+                                publish_kept_record(repo, folder, pending, coord_pub, review_status_runner, printer,
+                                                    syncer=syn)
                             outcome = {"slot": slot_id, "ticket": it.id, "action": "publish_failed",
                                        "reason": record["reason"]}
                             continue
@@ -5389,6 +5459,8 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
 
                 publish_bookkeeping("gemini-worker: record slot error for %s" % w_key, mark_error)
                 outcome["reason"] = reason
+                if not slot_synced and reason.startswith(SYNC_END_PREFIX):
+                    continue  # No session started and slot checkout is clean; keep this slot in the pool.
                 return  # A failed slot may still hold checkout edits for diagnosis.
             finally:
                 release_slot(slot_id, w_key, outcome)
@@ -5408,11 +5480,15 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                    "results": results, "errors": errors}
         if handed_back_list:
             res_out["handed_back"] = handed_back_list
+        if kept_results:
+            res_out["kept_results"] = kept_results
         return res_out
 
     res_out = {"action": "slots_done", "slots": slot_count, "results": results, "errors": errors}
     if handed_back_list:
         res_out["handed_back"] = handed_back_list
+    if kept_results:
+        res_out["kept_results"] = kept_results
     return res_out
 
 

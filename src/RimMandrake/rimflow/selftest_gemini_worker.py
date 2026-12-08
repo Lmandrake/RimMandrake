@@ -2087,6 +2087,271 @@ def t_stale_index_lock_in_kept_cleanup_recovers_without_crashing_worker():
     lock_file.unlink()
 
 
+def t_agy_session_sets_git_optional_locks_zero():
+    """invoke_agy_session sets GIT_OPTIONAL_LOCKS=0 so read-only git calls inside agy never create .git/index.lock."""
+    GW = _gw()
+    base = Path(TMP) / "agy_optional_locks"
+    base.mkdir(parents=True, exist_ok=True)
+    exe = base / "fake-agy-env"
+    exe.write_text(
+        "#!/usr/bin/env python3\n"
+        "import os\n"
+        "print(os.environ.get('GIT_OPTIONAL_LOCKS', 'MISSING'))\n",
+        encoding="utf-8",
+    )
+    exe.chmod(0o755)
+    with patch.dict(os.environ, {"GIT_OPTIONAL_LOCKS": "1"}, clear=False):
+        res = GW.invoke_agy_session("check env", "gemini-4-neon-high", str(base), str(base / "sess"), agy_bin=str(exe))
+    assert res["rc"] == 0, res
+    assert res["answer"].strip() == "0", "expected GIT_OPTIONAL_LOCKS=0 in agy session, got %r" % (res["answer"],)
+
+
+def t_kept_journals_never_starve_slots_clean_closed_zombies_and_retry_moved_records():
+    """append_log_entry ends with newline; _publish_moved_reason matches stopped on a conflict;
+    publish_kept_record retries on moved-main conflict; retry_kept_fix unlinks closed-ticket pending.json;
+    run_slots_pass drains all kept journals without starving slots."""
+    import selftest_gemini_worker_slots as S
+
+    GW = _gw()
+
+    # 1. append_log_entry always terminates with newline
+    log_repo = Path(TMP) / "log_newline_repo"
+    log_repo.mkdir(parents=True, exist_ok=True)
+    GW.append_log_entry(str(log_repo), "RM_LOG_NL   2026-12-07 19:00 PST", ["result: LANDED", "sha: abc1234"])
+    raw_log = (log_repo / GW.LOG_REL).read_text(encoding="utf-8")
+    assert raw_log.endswith("\n"), "append_log_entry must end with newline: %r" % (raw_log[-20:],)
+
+    # 2. _publish_moved_reason matches "stopped on a conflict"
+    assert GW._publish_moved_reason("publish: rebase stopped on a conflict in outside_reviewer_log.md")
+
+    # 3. publish_kept_record retries cleanly after sync on a moved-main conflict
+    upstream, coord, state = S._make_git_fixture("kept_record_conflict_retry")
+    sync_repo, publish_repo, _ = S._make_git_sync_and_publish(upstream)
+    ext = upstream.parent / "external"
+    S._git(upstream.parent, "clone", "--quiet", str(upstream), str(ext))
+    S._git(ext, "config", "user.name", "External")
+    S._git(ext, "config", "user.email", "ext@example.invalid")
+
+    rec_retry = GW.claim_end("RM_REC_CONFLICT", "WorkDesktop", "gw-rec-conflict", NOW, "landed",
+                             "outcome check holds", sha="deadbeef")
+    folder_c = state / "kept" / "gw-rec-conflict"
+    folder_c.mkdir(parents=True, exist_ok=True)
+    pending_c = {"record": rec_retry, "paths": [], "tree": None, "fresh_read": None}
+    GW.save_pending(folder_c, pending_c)
+
+    pub_calls = [0]
+
+    def conflict_once_pub(message, paths):
+        pub_calls[0] += 1
+        if pub_calls[0] == 1:
+            # Advance origin/main externally so sync moves HEAD before retry
+            S._git(ext, "fetch", "--quiet", "origin", "main")
+            S._git(ext, "reset", "--keep", "origin/main")
+            (ext / "external_note.txt").write_text("moved\n", encoding="utf-8")
+            S._git(ext, "add", "external_note.txt")
+            S._git(ext, "commit", "-m", "external move")
+            S._git(ext, "push", "origin", "HEAD:main")
+            return False, "publish: rebase stopped on a conflict in outside_reviewer_log.md", None
+        return publish_repo(coord, message, paths)
+
+    ok_rec = GW.publish_kept_record(
+        str(coord), folder_c, pending_c, conflict_once_pub, None, lambda _m: None,
+        syncer=lambda: sync_repo(coord),
+    )
+    assert ok_rec, "publish_kept_record should retry and succeed after syncing on conflict"
+    assert pub_calls[0] == 2, pub_calls
+
+    # 4. retry_kept_fix unlinks zombie pending.json when the ticket is already closed on origin/main
+    upstream2, coord2, state2 = S._make_git_fixture("kept_closed_zombie")
+    sync2, publish2, _ = S._make_git_sync_and_publish(upstream2)
+    closed_events = [
+        _ev_file("RM_ZOMBIE_CLOSED", effect="path-has:docs/z.txt::Z"),
+        {"event": "close", "id": "RM_ZOMBIE_CLOSED", "seat": "OWNER", "sha": "abc1234", "ts": TS_MID},
+    ]
+    rec_z = GW.claim_end("RM_ZOMBIE_CLOSED", "WorkDesktop", "gw-zombie-1", NOW, "publish_failed", "old error")
+    folder_z = state2 / "kept" / "gw-zombie-1"
+    folder_z.mkdir(parents=True, exist_ok=True)
+    rec_z.update(patch_path=str(folder_z / "fix.patch"), log_path=str(folder_z / "publish.log"),
+                 branch="gemini-worker/RM_ZOMBIE_CLOSED")
+    pending_z = {"record": rec_z, "paths": ["docs/z.txt"], "tree": None, "fresh_read": None}
+    GW.save_pending(folder_z, pending_z)
+    assert (folder_z / "pending.json").exists()
+
+    # 5. run_slots_pass drains all kept journals (1 failing, 1 closed zombie, 1 landed) and STILL runs slots!
+    rec_fail = GW.claim_end("RM_KEPT_STUCK", "WorkDesktop", "gw-kept-stuck", NOW, "publish_failed", "stuck error")
+    folder_f = state2 / "kept" / "gw-0-kept-stuck"
+    folder_f.mkdir(parents=True, exist_ok=True)
+    rec_fail.update(patch_path=str(folder_f / "fix.patch"), log_path=str(folder_f / "publish.log"),
+                    branch="gemini-worker/RM_KEPT_STUCK")
+    GW.save_pending(folder_f, {"record": rec_fail, "paths": ["docs/stuck.txt"], "tree": None, "fresh_read": None})
+
+    rec_land = GW.claim_end("RM_KEPT_LANDED", "WorkDesktop", "gw-kept-landed", NOW, "landed",
+                            "outcome check holds", sha="11223344")
+    folder_l = state2 / "kept" / "gw-2-kept-landed"
+    folder_l.mkdir(parents=True, exist_ok=True)
+    GW.save_pending(folder_l, {"record": rec_land, "paths": [], "tree": None, "fresh_read": None})
+
+    all_events = closed_events + [
+        _ev_file("RM_KEPT_STUCK", effect="path-has:docs/stuck.txt::S"),
+        _ev_file("RM_SLOT_NOT_STARVED", effect="path-has:docs/slot_ok.txt::SLOT_OK"),
+    ]
+    ran_tickets = []
+
+    def fail_only_stuck_pub(repo_path, message, paths):
+        if "RM_KEPT_STUCK" in message:
+            return False, "permanent fixture refusal for RM_KEPT_STUCK", None
+        return publish2(repo_path, message, paths)
+
+    def slot_session(prompt, model, cwd, session_dir, timeout=None):
+        assert "RM_SLOT_NOT_STARVED" in prompt, prompt
+        ran_tickets.append("RM_SLOT_NOT_STARVED")
+        p = Path(cwd) / "docs" / "slot_ok.txt"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text("SLOT_OK\n", encoding="utf-8")
+        return {"rc": 0, "answer": "done"}
+
+    res = GW.run_slots_pass(
+        repo=str(coord2), state_dir=str(state2), machine="WorkDesktop", slots=2, now_fn=lambda: NOW,
+        signin_check=lambda: (True, "ok"), syncer=lambda: sync2(coord2), slot_syncer=sync2,
+        events_reader=lambda: all_events, slot_publisher=fail_only_stuck_pub, session_runner=slot_session,
+        fresh_reader=lambda *a: {"verdict": "CLEAN", "reads": 1, "records": []},
+        review_status_runner=lambda *a: (True, "OK"),
+    )
+    assert res["action"] == "slots_done", "kept journal failure must not starve slots: %r" % (res,)
+    assert ran_tickets == ["RM_SLOT_NOT_STARVED"], ran_tickets
+    assert not (folder_z / "pending.json").exists(), "closed ticket zombie pending.json must be unlinked"
+    assert not (folder_l / "pending.json").exists(), "later kept journal must still land after earlier one failed"
+    assert (folder_f / "pending.json").exists(), "failing kept journal stays pending for later retry"
+    sync2(coord2)
+    assert (coord2 / "docs" / "slot_ok.txt").is_file()
+    claims2 = GW.read_claims(coord2 / GW.CLAIMS_REL)
+    assert any(r.get("ticket") == "RM_ZOMBIE_CLOSED" and r.get("outcome") == "publish_failed" for r in claims2), claims2
+    assert any(r.get("ticket") == "RM_KEPT_LANDED" and r.get("outcome") == "landed" for r in claims2), claims2
+
+
+def t_slots_parallelize_shared_tickets_md_dedupe_whole_jobs_and_survive_sync_error():
+    """tickets.md does not block parallelism; marked vs whole_job deduplicates by item_id;
+    slot_worker stays in the slot pool after a pre-session slot sync failure."""
+    import threading
+    import time
+    import selftest_gemini_worker_slots as S
+
+    GW = _gw()
+
+    # 1. tickets.md is in _GENERIC_DOC_NAMES and citing the same design/specs/.../tickets.md does not conflict
+    assert "tickets.md" in GW._GENERIC_DOC_NAMES
+    ev_t1 = _ev_file("RM_TMD_1", title="Fix src/RimMandrake/Utils/alpha.py per design/specs/2026-12-05-demo/tickets.md",
+                     effect="path-has:docs/tmd1.txt::T1")
+    ev_t2 = _ev_file("RM_TMD_2", title="Fix src/RimMandrake/Utils/beta.py per design/specs/2026-12-05-demo/tickets.md",
+                     effect="path-has:docs/tmd2.txt::T2")
+    w_t = GW.replay_events([ev_t1, ev_t2])
+    f1 = GW.ticket_named_files(w_t.items["RM_TMD_1"], "See tickets.md and design/specs/2026-12-05-demo/tickets.md")
+    f2 = GW.ticket_named_files(w_t.items["RM_TMD_2"], "See tickets.md and design/specs/2026-12-05-demo/tickets.md")
+    assert not GW.tickets_conflict_on_files(f1, f2), (f1, f2)
+
+    # 2. Deduplicate marked ticket vs committed eligible whole job by item_id
+    upstream, coord, state = S._make_git_fixture("dedupe_marked_vs_wj")
+    sync_repo, publish_repo, _ = S._make_git_sync_and_publish(upstream)
+    job_rel = GW.JOBS_REL + "/RM_DUP_ITEM-a1b2c3d4"
+    job_dir = coord / job_rel
+    job_dir.mkdir(parents=True, exist_ok=True)
+    (job_dir / "item.txt").write_text("RM_DUP_ITEM\n", encoding="utf-8")
+    (job_dir / "prompt.md").write_text("Complete RM_DUP_ITEM offline per design/specs/2026-12-05-demo/tickets.md.\n",
+                                        encoding="utf-8")
+    publish_repo(coord, "commit whole job for RM_DUP_ITEM", [job_rel + "/item.txt", job_rel + "/prompt.md"])
+
+    dup_events = [
+        _ev_file("RM_DUP_ITEM", title="Also marked for gemini per design/specs/2026-12-05-demo/tickets.md",
+                 effect="path-has:docs/dup.txt::DUP"),
+        _ev_file("RM_PEER_ITEM", title="Independent peer per design/specs/2026-12-05-demo/tickets.md",
+                 effect="path-has:docs/peer.txt::PEER"),
+    ]
+    mu = threading.Lock()
+    seen_runs = []
+    live = {"count": 0, "max": 0}
+    both_live = threading.Event()
+
+    def dedupe_session(prompt, model, cwd, session_dir, timeout=None):
+        is_wj = "DONE.md" in prompt and "RM_DUP_ITEM" in prompt
+        tag = "wj:RM_DUP_ITEM" if is_wj else ("marked:RM_DUP_ITEM" if "RM_DUP_ITEM" in prompt else "marked:RM_PEER_ITEM")
+        with mu:
+            seen_runs.append(tag)
+            live["count"] += 1
+            live["max"] = max(live["max"], live["count"])
+            if live["count"] >= 2:
+                both_live.set()
+        try:
+            both_live.wait(timeout=2.0)
+            time.sleep(0.05)
+            if is_wj:
+                (Path(cwd) / job_rel / "DONE.md").write_text("# Done\n", encoding="utf-8")
+            elif tag == "marked:RM_PEER_ITEM":
+                p = Path(cwd) / "docs" / "peer.txt"
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text("PEER\n", encoding="utf-8")
+            else:
+                p = Path(cwd) / "docs" / "dup.txt"
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text("DUP\n", encoding="utf-8")
+            return {"rc": 0, "answer": "done"}
+        finally:
+            with mu:
+                live["count"] -= 1
+
+    res_dup = GW.run_slots_pass(
+        repo=str(coord), state_dir=str(state), machine="WorkDesktop", slots=2, now_fn=lambda: NOW,
+        signin_check=lambda: (True, "ok"), syncer=lambda: sync_repo(coord), slot_syncer=sync_repo,
+        events_reader=lambda: dup_events, slot_publisher=publish_repo, session_runner=dedupe_session,
+        fresh_reader=lambda *a: {"verdict": "CLEAN", "reads": 1, "records": []},
+        review_status_runner=lambda *a: (True, "OK"),
+    )
+    assert res_dup["action"] == "slots_done", res_dup
+    assert sorted(seen_runs) == ["marked:RM_PEER_ITEM", "wj:RM_DUP_ITEM"], (
+        "RM_DUP_ITEM must run once as whole job and never duplicate as marked ticket: %r" % (seen_runs,)
+    )
+    assert live["max"] == 2, "whole job and peer ticket citing same tickets.md should run in parallel: %r" % (live,)
+
+    # 3. slot_worker stays alive in the pool after a pre-session "slot sync failed" error
+    upstream3, coord3, state3 = S._make_git_fixture("slot_survives_sync_fail")
+    sync3, publish3, _ = S._make_git_sync_and_publish(upstream3)
+    sync_calls = [0]
+
+    def fail_first_take_sync(repo_path):
+        sync_calls[0] += 1
+        if sync_calls[0] <= GW.SLOT_SYNC_TRIES:
+            return False, "transient fetch timeout on first take"
+        return sync3(repo_path)
+
+    sync_sessions = []
+
+    def survive_session(prompt, model, cwd, session_dir, timeout=None):
+        assert "RM_AFTER_SYNC_FAIL" in prompt, prompt
+        sync_sessions.append("RM_AFTER_SYNC_FAIL")
+        p = Path(cwd) / "docs" / "after_sync.txt"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text("RECOVERED\n", encoding="utf-8")
+        return {"rc": 0, "answer": "done"}
+
+    res_survive = GW.run_slots_pass(
+        repo=str(coord3), state_dir=str(state3), machine="WorkDesktop", slots=1, now_fn=lambda: NOW,
+        signin_check=lambda: (True, "ok"), syncer=lambda: sync3(coord3), slot_syncer=fail_first_take_sync,
+        events_reader=lambda: [
+            _ev_file("RM_FIRST_SYNC_FAIL", effect="path-has:docs/first_sync.txt::FIRST"),
+            _ev_file("RM_AFTER_SYNC_FAIL", effect="path-has:docs/after_sync.txt::RECOVERED"),
+        ],
+        slot_publisher=publish3, session_runner=survive_session,
+        fresh_reader=lambda *a: {"verdict": "CLEAN", "reads": 1, "records": []},
+        review_status_runner=lambda *a: (True, "OK"),
+        sync_retry_wait_s=0, sleep_fn=lambda _s: None,
+    )
+    assert res_survive["action"] == "slots_done", res_survive
+    assert sync_sessions == ["RM_AFTER_SYNC_FAIL"], (
+        "slot-1 must stay in the pool after slot sync failed and take the next ticket: %r" % (res_survive,)
+    )
+    sync3(coord3)
+    assert (coord3 / "docs" / "after_sync.txt").is_file()
+
+
 def main():
     tests = (
         t_marked_ticket_selector_picks_only_eligible_gemini_offline_work,
@@ -2146,6 +2411,9 @@ def main():
         t_worker_restarts_itself_when_its_code_changes_and_no_slot_job_is_in_flight,
         t_quiet_scan_files_from_door_are_read_and_marked_clean_when_idle,
         t_stale_index_lock_in_kept_cleanup_recovers_without_crashing_worker,
+        t_agy_session_sets_git_optional_locks_zero,
+        t_kept_journals_never_starve_slots_clean_closed_zombies_and_retry_moved_records,
+        t_slots_parallelize_shared_tickets_md_dedupe_whole_jobs_and_survive_sync_error,
     )
     bad = 0
     for fn in tests:
