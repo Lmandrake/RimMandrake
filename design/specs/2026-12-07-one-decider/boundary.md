@@ -20,10 +20,7 @@ Tests: `src/RimMandrake/rimflow/selftest_router_binds.py`.
 
 ## Where the lane asks the plan
 
-`list_dispatch._decide`, for each ticket, after the holds, parks, pauses and the chain stop, and before the Claude
-room gates, the kind-bundle step (`launch_kinds`) and the work-bundle grouping (`work_bundle.group`). A ticket
-ordered to another provider asks at its order park. The Codex and Gemini lane (`codex_lane.plan`, `offer_gemini`)
-makes no new pick of its own while the plan binds; its records of sent, built and queued jobs go on as before.
+`list_dispatch.tick` groups ready routable tickets into work bundles first (`ready_bundles`), leaving out `lane_hold` members and splitting a system only when members carry different provider orders, then asks `work_router.py plan --bundles -` once per bundle. In `_decide`, every member of a bundle takes that bundle's one route: Claude routes flow through the Claude room gates and `work_bundle.group`, Gemini/Codex routes start once via `router_sends` with a bundle brief, and waits stay `router_waits`. Kind bundles stay member by member. The Codex and Gemini lane (`codex_lane.plan`, `offer_gemini`) makes no new pick of its own while the plan binds; its records of sent, built and queued jobs go on as before.
 
 ## Failures outside step 1
 
@@ -75,8 +72,9 @@ makes no new pick of its own while the plan binds; its records of sent, built an
 - **an_unreadable_plan_falls_back_to_the_lanes_own_rule_with_one_note.** A plan that cannot be read (an error, a
   timeout of `ROUTER_PLAN_HANG_S`, a malformed plan or row) stops no ticket start: the lane uses its own rule for that
   pass. The lane's reading carries the fault on each tick, and the journal gets one note for each new fault.
-- **a_bundle_is_asked_member_by_member.** Each member of a work bundle or a kind bundle asks the plan; a member with a
-  route other than Claude leaves by its own route, and the Claude bundle holds only Claude members.
+- **a_work_bundle_is_asked_once_not_member_by_member.** Ready tickets of one system without conflicting provider orders
+  form one work bundle first and ask the router once as a whole bundle (so all members share one route and keep the
+  bundle's size); kind bundles remain member by member.
 
 ## How we know it works, or is in the way
 

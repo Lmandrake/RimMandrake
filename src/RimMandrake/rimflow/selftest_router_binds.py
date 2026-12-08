@@ -395,9 +395,9 @@ def t_an_unreadable_plan_falls_back_to_the_lanes_own_rule_with_one_note():
     assert len(notes) == 1 and "exited 2" in notes[0], notes
 
 
-def t_a_bundle_is_asked_member_by_member():
-    """A work bundle is asked member by member: a bundle whose members get different routes is not formed. The
-    member that the plan gives to Gemini leaves by the whole-job send; the Claude bundle holds only Claude members."""
+def t_a_work_bundle_is_asked_once_not_member_by_member():
+    """RIMMANDRAKE_ROUTE_WHOLE_BUNDLE_ONCE_NOT_EACH_MEMBER: ready tickets of one system without conflicting provider
+    orders group into one work bundle first and take the bundle's one route, rather than splitting member by member."""
     sys_items = {"A": _item(effect="path-has:design/a.md::y"), "B": _item(effect="path-has:design/b.md::y"),
                  "C": _item(effect="path-has:design/c.md::y")}
     t = _Tick(plan={"rows": [_row("A", "Claude", "room"), _row("B", "Gemini", "Gemini room"),
@@ -408,14 +408,14 @@ def t_a_bundle_is_asked_member_by_member():
     fx["facts"] = lambda st: dict(base(st), systems={"A": "pipeline:tools", "B": "pipeline:tools",
                                                      "C": "pipeline:tools"}, bundles_live={})
     rd = LD.tick(_cfg(), True, fx=fx, now=NOW)
-    assert _decision(rd, "B")[0] == "router_sent", rd["items"]["B"]
-    assert len(t.claude) == 1, t.claude      # one Claude bundle run
-    assert _decision(rd, "A")[0] == "launched" and _decision(rd, "C")[0] == "bundled", rd["items"]
+    assert len(t.claude) == 1, t.claude      # one Claude bundle run for all three members
+    assert t.packets == [] and t.remote == [], (t.packets, t.remote)
+    assert _decision(rd, "A")[0] == "launched", rd["items"]["A"]
+    assert _decision(rd, "B")[0] == "bundled" and _decision(rd, "C")[0] == "bundled", rd["items"]
     st = LD.saved_status("state.json")
     bundles = {iid: [a.get("bundle") for a in ((st.get("items") or {}).get(iid) or {}).get("attempts") or ()]
                for iid in ("A", "B", "C")}
-    assert bundles["A"] and bundles["A"] == bundles["C"], bundles        # A and C: one Claude bundle run
-    assert not bundles["B"], bundles                                     # B: no Claude attempt, no bundle
+    assert bundles["A"] and bundles["A"] == bundles["B"] == bundles["C"], bundles
 
 
 def t_a_kind_bundle_is_asked_member_by_member():
@@ -539,7 +539,7 @@ def main():
              t_the_setting_off_keeps_todays_routes_and_reads_no_plan,
              t_the_setting_ships_off,
              t_an_unreadable_plan_falls_back_to_the_lanes_own_rule_with_one_note,
-             t_a_bundle_is_asked_member_by_member,
+             t_a_work_bundle_is_asked_once_not_member_by_member,
              t_a_kind_bundle_is_asked_member_by_member,
              t_a_gemini_order_with_a_check_gets_a_route,
              t_a_ticket_the_lane_holds_is_a_plan_wait_with_the_lanes_reason]

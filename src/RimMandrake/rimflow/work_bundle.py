@@ -793,13 +793,14 @@ def launch_bundle(system, members, items, why, pipeline, now=None, launcher=None
     return 1, rec
 
 
-def group(rows, launches, systems, live, join=None):
+def group(rows, launches, systems, live, join=None, group_key=None):
     """The lane's launch rows of one system become one bundle. -> (rows, launches). systems: {item: system}; live:
     {system: live bundle id}; join: {ticket: system} of the open tickets that have no lane row (no check) and are ready
     (list_dispatch.join_candidates): each joins the bundle of its system's lead, so a bundle is the home's ready tickets,
     not only the tick's launch rows. A joining ticket never leads. The first launch row of a system leads, wherever its
     other rows stand; a lead whose room is another host (`host`, list_dispatch.host_room) leads a bundle that runs on
-    that host (launch_remote). Pure; edits the rows in place."""
+    that host (launch_remote). group_key: optional {item: key} to split one system across conflicting provider orders
+    when router.binds is on (default None keeps the exact system grouping). Pure; edits the rows in place."""
     lead, keep, mine = {}, [], []
     for r in rows:
         i = r["item"]
@@ -816,24 +817,28 @@ def group(rows, launches, systems, live, join=None):
         if r["decision"] not in ("launch", "slots_full"):
             continue
         s = systems[i]
+        k = group_key.get(i, s) if group_key is not None else s
         mine.append(r)
-        if s not in live and r["decision"] == "launch" and s not in lead:
-            lead[s] = r
+        if s not in live and r["decision"] == "launch" and k not in lead:
+            lead[k] = r
             r["bundle"] = dict({"system": s, "members": [i]}, **({"host": r["host"]} if r.get("host") else {}))
             keep.append(i)
     for r in mine:
-        s = systems[r["item"]]
+        i = r["item"]
+        s = systems[i]
+        k = group_key.get(i, s) if group_key is not None else s
         if s in live:
             r.update(decision="bundle_live", live_bundle=live[s],
                      why="waits for the live bundle %s of %s; its next restart takes it, else it joins the next one" % (
                          live[s], s))
-        elif s in lead and lead[s] is not r:
-            lead[s]["bundle"]["members"].append(r["item"])
-            r.update(decision="bundled", why="joins the bundle of %s that %s leads this tick" % (s, lead[s]["item"]))
+        elif k in lead and lead[k] is not r:
+            lead[k]["bundle"]["members"].append(i)
+            r.update(decision="bundled", why="joins the bundle of %s that %s leads this tick" % (s, lead[k]["item"]))
     for i in sorted(join or {}):
         s = join[i]
-        if s in lead and not s.startswith(("item:", "mod:")) and i not in lead[s]["bundle"]["members"]:
-            lead[s]["bundle"]["members"].append(i)
+        k = group_key.get(i, s) if group_key is not None else s
+        if k in lead and not s.startswith(("item:", "mod:")) and i not in lead[k]["bundle"]["members"]:
+            lead[k]["bundle"]["members"].append(i)
     return rows, [i for i in launches if i in keep]
 
 

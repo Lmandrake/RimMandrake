@@ -55,6 +55,11 @@ Workshop's ready rows, which apply the same rule. Tested by
 - **dec1_evening_replay_keeps_source_evidence.** Preserve the observed evening send records and their gaps. Replay the measured pickup loads against the same machine brake used by the worker.
 - **agy_pools_stay_separate_in_router_room_and_runs.** The router projects and renders the `agy` (gemini) and `agy claude+gpt` pools separately from Augur's Antigravity snapshot, checks room on each model's own pool without conflating them, and books `claude-` runs on the `agy` lane to `agy claude+gpt`.
 - **unordered_sonnet_offline_tickets_route_to_gemini.** An unordered, offline ticket whose offer model is unset or Sonnet class (including checkless tickets as check-first whole jobs) routes to Gemini when Gemini has room, and falls back to Claude when Gemini has no room. Offers naming Opus or Fable, a blind judge role, an art job, a reserved job, or non-offline work stay off Gemini.
+- **bundle_is_asked_once.** With `router.binds` on, ready tickets of one system group into one work bundle first, and `work_router.plan` evaluates and returns one route row for the whole bundle rather than routing member by member.
+- **bundle_takes_strictest_need.** A work bundle inherits the strictest `needs` among its members (a bridge member makes the bundle need the bridge), the single provider order when any member carries one, the strictest model class, and the union of host refusals.
+- **different_orders_never_share_a_bundle.** Two ready members of the same system with different provider orders (including legacy `codex_only`) are split into separate bundles; this is the one case that splits a system's bundle.
+- **held_member_is_left_out_with_its_reason.** A member held by `list_dispatch.lane_hold` (Stage 3 build, filer-owned act, or open Work Desktop take) is left out of the bundle and waits alone with its lane hold reason.
+- **unbound_lane_is_unchanged.** With `router.binds` off, the lane reads no router plan and keeps its exact existing bundle grouping and provider rules.
 
 
 ## Replay

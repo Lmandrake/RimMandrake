@@ -708,23 +708,41 @@ def router_binds_on(fx=None):
     return False, "the switch %s is off: the lanes' own rules" % ROUTER_BINDS
 
 
-def _router_plan_run():
+def _router_plan_run(bundles=None):
     """The live plan: `work_router.py plan` in its own process, so that a crash or a hang of the router is one fault of
-    this pass, never of the lane."""
-    r = subprocess.run([sys.executable, os.path.join(HERE, "work_router.py"), "plan"], capture_output=True, text=True,
-                       stdin=subprocess.DEVNULL, timeout=ROUTER_PLAN_HANG_S, cwd=REPO)
+    this pass, never of the lane. When `bundles` is given, passes the grouped bundles on stdin so the router evaluates
+    each bundle once."""
+    argv = [sys.executable, os.path.join(HERE, "work_router.py"), "plan"]
+    kw = {"stdin": subprocess.DEVNULL}
+    if bundles is not None:
+        argv += ["--bundles", "-"]
+        kw = {"input": json.dumps({"bundles": bundles})}
+    r = subprocess.run(argv, capture_output=True, text=True, timeout=ROUTER_PLAN_HANG_S, cwd=REPO, **kw)
     if r.returncode:
         raise RuntimeError("work_router.py plan exited %d: %s" % (r.returncode, _one(r.stderr or r.stdout, 300)))
     return json.loads(r.stdout)
 
 
-def router_routes(fx=None):
+def _call_router_plan(fn, bundles):
+    """Call fx['router_plan'] with `bundles` when it accepts an argument, else 0-arg (legacy fakes)."""
+    import inspect
+    if bundles is not None:
+        sig = inspect.signature(fn)
+        params = list(sig.parameters.values())
+        takes_arg = any(p.kind in (inspect.Parameter.POSITIONAL_ONLY, inspect.Parameter.POSITIONAL_OR_KEYWORD,
+                                   inspect.Parameter.VAR_POSITIONAL) for p in params)
+        if takes_arg:
+            return fn(bundles)
+    return fn()
+
+
+def router_routes(fx=None, bundles=None):
     """-> ({item: plan row}, None) from the router's plan, or (None, "COULD NOT LOOK: <cause>") when the plan cannot be
     read: an error, a timeout or a malformed plan. Each row names its item, its provider (one of ROUTER_PROVIDERS, or
     None for a wait) and the router's reason."""
     fx = fx or {}
     try:
-        data = fx["router_plan"]() if "router_plan" in fx else _router_plan_run()
+        data = _call_router_plan(fx["router_plan"], bundles) if "router_plan" in fx else _router_plan_run(bundles)
         rows = data.get("rows") if isinstance(data, dict) else None
         if not isinstance(rows, list):
             raise ValueError("the plan has no list of rows")
@@ -745,7 +763,7 @@ def router_fault_note(text):
     print("list_dispatch: %s" % text, file=sys.stderr)
 
 
-def router_reading(st, fx, now, apply, only):
+def router_reading(st, fx, now, apply, only, bundles=None):
     """-> (routes or None, reading): this tick's plan when the setting is on and the plan reads; None keeps the lanes'
     own rules (the setting off, unread, a run-now, or a plan fault). A fault that changes is noted once (applied
     ticks only); its reading is on every tick."""
@@ -755,7 +773,7 @@ def router_reading(st, fx, now, apply, only):
         if only and on:
             reading["why"] = "a run-now is the Conductor's act: the lane's own rule"
         return None, reading
-    routes, fault = router_routes(fx)
+    routes, fault = router_routes(fx, bundles=bundles)
     if fault:
         reading["fault"] = fault
         if apply and (st.get("router") or {}).get("fault") != fault:
@@ -763,6 +781,325 @@ def router_reading(st, fx, now, apply, only):
         return None, reading
     reading["rows"] = len(routes)
     return routes, reading
+
+
+def _codex_bundle_holds(st):
+    """-> (held_ids, routed_bundle_members) from st['codex_lane']['items'].
+    held_ids: every ticket currently held by a queued/sent/built/landing whole job, including all members of any
+    routed multi-member bundle. routed_bundle_members: {member_id: (lead_id, provider, state)} for non-lead members."""
+    codex_items = ((st or {}).get("codex_lane") or {}).get("items") or {}
+    held_ids = set()
+    routed_members = {}
+    for iid, rec in codex_items.items():
+        if not isinstance(rec, dict) or rec.get("state") not in ("queued", "sent", "built", "landing", "unknown"):
+            continue
+        held_ids.add(iid)
+        req = rec.get("request") or {}
+        prov = str(req.get("provider") or ("gemini" if str(rec.get("kind") or "").startswith("gemini") else "codex")).lower()
+        for m in req.get("bundle_members") or rec.get("bundle_members") or ():
+            held_ids.add(m)
+            if m != iid:
+                routed_members[m] = (iid, prov, rec.get("state"))
+    return held_ids, routed_members
+
+
+def _member_offer(iid, it, cfg, now, *, system=None, host_no=None):
+    """Build one member's offer dict for whole-bundle routing (work_router.merge_bundle_offer / plan)."""
+    import codex_lane as CL
+    import fresh_reader as FR
+    import new_machinery_review as NMR
+    rx = CL.check_rx(cfg or {})
+    test_proven, _ = CL.eligible(it, rx, now)
+    model = None
+    if it.get("after_gemini") or NMR.is_review(it):
+        model = "opus"
+    elif it.get("effect"):
+        model, _ = pick_model(cfg, it.get("effect"))
+    out = dict(
+        item=iid,
+        system=system,
+        needs=it.get("needs") or "offline",
+        provider_order=it.get("provider"),
+        model=model,
+        art=CL.graphics(it),
+        picture=CL.picture_product(it),
+        has_check=bool(it.get("effect")),
+        home=it.get("home"),
+        test_proven=test_proven,
+        codex_kind=CL.kind_of(it),
+        read_only=bool(FR.is_reader(it) or NMR.is_review(it)),
+        host_no=dict(host_no or {}),
+    )
+    if it.get("mod_work"):
+        out["mod_work"] = it["mod_work"]
+    if it.get("reserved"):
+        out["reserved"] = it["reserved"]
+    return out
+
+
+def ready_bundles(cfg, st, facts, now, *, takes=None, codex_held=None):
+    """Group the tick's ready routable tickets into work bundles FIRST, before asking the router.
+    -> (bundles, held_map, member_to_bundle, bundle_keys).
+    - Members held by lane_hold (Stage 3 builds, filer-owned acts, open Work Desktop takes) are left out and recorded
+      in held_map with their reason.
+    - Members held by codex_held (order_rulings: already held by another provider) are left out.
+    - Within one system, two members with different provider orders split into separate bundles; a single provider
+      order among unordered members stays one bundle and takes that order.
+    - Each bundle carries the strictest need of its members (via work_router.merge_bundle_offer)."""
+    import codex_lane as CL
+    import work_router as WR
+
+    items = (facts or {}).get("items")
+    if items is None:
+        return [], {}, {}, {}
+    urgent = {i: d.get("urgent") for i, d in items.items() if (d or {}).get("urgent")}
+    if urgent:
+        items = dict([(i, items[i]) for i in items if i in urgent] + [(i, items[i]) for i in items if i not in urgent])
+    facts_u = own_path_systems(dict(facts, items=items))
+    items = facts_u["items"]
+    systems = facts_u.get("systems")
+    bundles_live = facts_u.get("bundles_live") or {}
+    join = facts_u.get("join") or {}
+    runs_blind = "runs" in facts_u and facts_u["runs"] is None
+    runs = facts_u.get("runs") or {}
+    paused = facts_u.get("paused")
+    sti = (st or {}).get("items") or {}
+    max_runs = int(cfg.get("max_runs_per_item", 2))
+    max_never = int(cfg.get("max_never_started", 2))
+    codex_held = set(codex_held or ())
+
+    held_map = {}
+    ready_order = []     # [(iid, system_or_None, offer_dict, is_kind_bundle)]
+    if not cfg.get("enabled") or paused or runs_blind:
+        return [], held_map, {}, {}
+
+    for iid, it in items.items():
+        it = it or {}
+        if iid in codex_held:
+            continue
+        if it.get("state") in CLOSED:
+            continue
+        s = sti.get(iid) or {}
+        att = s.get("attempts") or []
+        run = runs.get(iid) or {}
+        done = [a for a in att if not a.get("failed") and not a.get("void")
+                and a.get("unit") not in (run.get("system") or {})]
+        handoff = (facts_u.get("bundle_handoffs") or {}).get(iid)
+        recovery = bundle_recovery(handoff, att, run, it)
+        solo = recovery is not None
+        close_handoff = (facts_u.get("close_handoffs") or {}).get(iid)
+        if handoff and handoff["route_row"] in BUNDLE_PARK_ROUTES and not solo:
+            continue
+        mw = it.get("mod_work")
+        if isinstance(mw, dict) and (mw.get("unreadable") or mw.get("mod")):
+            continue
+        if it.get("off_unreadable") or it.get("off") or tweak_offline_refusal(it):
+            continue
+        if CL.picture_product(it):
+            continue
+        lh = lane_hold(iid, it, takes)
+        if lh:
+            held_map[iid] = lh
+            continue
+        dline = it.get("direct") == "open"
+        if dline and (done or run.get("live") or run.get("bundle")):
+            continue
+        claimed = it.get("claimed") if not att else None
+        kind = it.get("kind_bundle")
+        kind_intake = bool(kind and not it.get("effect"))
+        shape = judge = live_game = repair = offer = False
+        cwu = it.get("wait_until")
+        take = (bool(it.get("conductor_wait")) and not it.get("window_act") and cwu is not None and cwu <= now
+                and not claimed and (it.get("route") or {}).get("who") != "judge"
+                and not any((a.get("at") or 0) >= cwu for a in done))
+        take = take or dline
+        lc = it.get("lane_cause")
+        if lc is not None and not claimed:
+            word, _ = _lane_ticket().offer(lc, [a.get("at") or 0 for a in done])
+            if word == "offer":
+                offer = True
+            else:
+                continue
+        if not it.get("effect") and not offer and not take and not close_handoff:
+            if run.get("bundle") or run.get("live") or claimed:
+                continue
+            acc = it.get("accept")
+            ref = s.get("adopt_refused") or {}
+            refused = bool(acc) and ref.get("fp") == [acc, it.get("events")]
+            heavy = bool(acc) and "accept_s" in it and it["accept_s"] is None
+            if it.get("route") and it["route"].get("who") == "judge":
+                judge = True
+            elif it.get("route"):
+                continue
+            elif (refused or heavy) and it.get("shape_due"):
+                shape = True
+            elif refused or heavy or acc:
+                continue
+            elif it.get("shape_due") or kind_intake or solo:
+                shape = True
+            else:
+                continue
+        if it.get("route") and it["route"].get("who") == "judge" and not close_handoff:
+            judge = True
+        elif it.get("route") and not take and not close_handoff:
+            continue
+        verdict = it.get("verdict")
+        if not shape and not judge and (verdict == "holds" or (close_handoff and not it.get("effect"))):
+            continue
+        if not shape and not judge and not offer and not take and verdict != "fails":
+            if run.get("bundle") or run.get("live"):
+                continue
+            if not waits_for_game(it):
+                rp = cfg.get("blind_repair_passes", _shipped().get("blind_repair_passes"))
+                n = int(s.get("blind_n") or 0) + 1
+                if not (isinstance(rp, int) and not isinstance(rp, bool) and rp > 0) or n < rp:
+                    continue
+                repair = n
+            else:
+                live_game = True
+        if run.get("bundle") or run.get("live") or claimed:
+            continue
+        pk = SC.check_facts(it, now)
+        if pk is not None and pk.kind == "blocked" and (it.get("block_stale") or offer):
+            pk = SC.check_facts(dict(it, blocked=False), now)
+        if pk is not None and pk.kind == "ordered":
+            pk = SC.check_facts(it, now, starter=it.get("provider"))
+            if pk is not None and pk.kind == "blocked" and (it.get("block_stale") or offer):
+                pk = SC.check_facts(dict(it, blocked=False), now, starter=it.get("provider"))
+        if pk is not None:
+            continue
+        wu = it.get("wait_until")
+        since = bool(wu) and any((a.get("at") or 0) >= wu for a in done)
+        look = bool(wu) and wu <= now and not shape and it.get("second_look") and not since
+        if wu and not look and not take and not (since and wu <= now):
+            if not shape:
+                continue
+        if it.get("held"):
+            continue
+        if att and att[-1].get("void") and now < (att[-1].get("void_at") or 0) + SYSTEM_WAIT_S:
+            continue
+        sat = it.get("shape_at")
+        own = set(a.get("unit") for a in att) | set(run.get("live") or []) | set(run.get("ended") or [])
+        fresh = [a for a in done if a.get("at", 0) > sat] if sat and it.get("shape_unit") not in own else done
+        work = [a for a in fresh if not (a.get("kind") == "shape" and it.get("shape_size") == "large")
+                and a.get("kind") != "chain_take"]
+        if done and done[-1].get("unit") not in (run.get("ended") or []):
+            continue
+        if run.get("bundle_refused") and work and not solo:
+            continue
+        if work and not offer and not take and not solo:
+            if len(work) >= max_runs:
+                continue
+            if work[-1] is done[-1] and not work[-1].get("next") and not look and not run.get("bundle_resume"):
+                continue
+        tail = 0
+        for a in reversed(att):
+            if not a.get("failed"):
+                break
+            tail += 1
+        if tail >= max_never:
+            continue
+        if (judge and (it.get("judge") or {}).get("live")) or live_game:
+            continue
+        if int(it.get("depth") or 0) >= int(cfg.get("max_chain_depth", 2)):
+            if not chain_grant(s, done):
+                continue
+        if judge or repair or take or solo or offer or dline:
+            continue
+        only_home = (cfg.get("archmagi_only_homes") or {}).get(it.get("home"))
+        gated = dict(it, needs="archmagi (%s)" % only_home) if only_home else it
+        hno = host_refusals(cfg, gated) if cfg.get("hosts") else {}
+        sys_name = systems.get(iid) if (isinstance(systems, dict) and not kind) else None
+        if sys_name and sys_name in bundles_live:
+            continue
+        ready_order.append((iid, sys_name, _member_offer(iid, it, cfg, now, system=sys_name, host_no=hno), bool(kind)))
+
+    entries = []
+    by_sys = {}
+    for iid, sys_name, m_offer, is_kind in ready_order:
+        if is_kind or not sys_name or str(sys_name).startswith("item:"):
+            entries.append(("single", (iid, sys_name, m_offer)))
+        else:
+            if sys_name not in by_sys:
+                by_sys[sys_name] = []
+                entries.append(("system", sys_name))
+            by_sys[sys_name].append((iid, m_offer))
+
+    bundles = []
+    member_to_bundle = {}
+    bundle_keys = {}
+    for ekind, val in entries:
+        if ekind == "single":
+            iid, sys_name, m_offer = val
+            b = dict(
+                item=iid,
+                system=sys_name,
+                members=[iid],
+                provider_order=m_offer.get("provider_order"),
+                needs=m_offer.get("needs") or "offline",
+                member_offers=[m_offer],
+            )
+            bundles.append(b)
+            member_to_bundle[iid] = b
+            if sys_name:
+                bundle_keys[iid] = sys_name
+            continue
+        sys_name = val
+        group = by_sys[sys_name]
+        member_ids = {i for i, _ in group}
+        joiners = [
+            j for j in sorted(join)
+            if join[j] == sys_name and not str(sys_name).startswith(("item:", "mod:"))
+            and j not in member_ids and j not in codex_held and (takes is None or j not in takes)
+        ]
+        orders = {WR._effective_order(m) for _, m in group if WR._effective_order(m) is not None}
+        if len(orders) <= 1 and "__unreadable__" not in orders:
+            subgroups = [(None, [m for _, m in group], joiners)]
+        else:
+            buckets, keys = {}, []
+            for _, m in group:
+                k = WR._effective_order(m)
+                if k not in buckets:
+                    buckets[k] = []
+                    keys.append(k)
+                buckets[k].append(m)
+            subgroups = [(k, buckets[k], joiners if k is None else []) for k in keys]
+        split = len(subgroups) > 1
+        for k, m_offers, sub_join in subgroups:
+            all_offers = list(m_offers)
+            for j in sub_join:
+                all_offers.append({"item": j, "system": sys_name, "needs": "offline", "has_check": False,
+                                   "home": sys_name if ":" in str(sys_name) else None})
+            merged = WR.merge_bundle_offer(sys_name, all_offers)
+            b = dict(
+                item=merged["item"],
+                system=sys_name,
+                members=list(merged["members"]),
+                provider_order=merged.get("provider_order"),
+                needs=merged.get("needs") or "offline",
+                member_offers=all_offers,
+            )
+            bundles.append(b)
+            bkey = (sys_name, k) if split else sys_name
+            for m_id in b["members"]:
+                member_to_bundle[m_id] = b
+                bundle_keys[m_id] = bkey
+    return bundles, held_map, member_to_bundle, bundle_keys
+
+
+def _routed_bundle_brief(bundle, items, route):
+    """Whole-job brief for a multi-member bundle routed to Gemini or Codex."""
+    members = bundle["members"]
+    sys_name = bundle.get("system") or "work bundle"
+    lines = ["Work bundle for %s (%d members), routed to %s on %s." % (
+        sys_name, len(members), route.get("provider"), route.get("machine") or "Archmagi")]
+    lines.append("Work every member in this bundle and close each one whose outcome check holds:")
+    for m in members:
+        it = (items or {}).get(m) or {}
+        title = _one(it.get("title"), 160) if it.get("title") else m
+        eff = it.get("effect") or "no outcome check"
+        lines.append("- `%s` %s (check: %s)" % (m, title, eff))
+    return "\n".join(lines) + "\n"
 
 
 def router_check(routes, iid):
@@ -796,9 +1133,10 @@ def lane_hold(iid, it, takes=None):
     return None
 
 
-def router_sends(cfg, st, rows, routes, now, fx, apply):
+def router_sends(cfg, st, rows, routes, now, fx, apply, items=None):
     """Start each router_send row by the whole-job send (codex_lane.queue_routed, then its pickup in this tick, as
-    `work_router.py send` does). A dry tick says what it would send and writes nothing."""
+    `work_router.py send` does). A dry tick says what it would send and writes nothing. A multi-member bundle sends
+    once with a bundle brief, combined owned paths and bundle_members on the request."""
     import codex_lane as CL
     import gemini_lane as GL
     from whole_jobs import owned_paths
@@ -814,15 +1152,29 @@ def router_sends(cfg, st, rows, routes, now, fx, apply):
         if not apply:
             row["decision"] = "would_route"
             continue
+        b = row.get("bundle")
+        members = list(b["members"]) if b and len(b.get("members") or ()) > 1 else [iid]
         try:
-            paths = (fx.get("owned_paths") or owned_paths)(iid, "")
+            paths = []
+            for m in members:
+                for p in (fx.get("owned_paths") or owned_paths)(m, ""):
+                    if p not in paths:
+                        paths.append(p)
         except (OSError, ValueError) as e:
             row.update(decision="router_waits", why="%s; COULD NOT LOOK at its owned files: %s" % (
                 row["why"], _one(e, 200)))
             continue
+        brief = _routed_bundle_brief(b, items, route) if len(members) > 1 else ""
         model = GL.DEFAULT_MODEL if provider == "gemini" else None     # step 1 changes no model choice
-        CL.queue_routed(cst, iid, provider, model, route.get("machine"), now, paths=paths)
+        rec = CL.queue_routed(cst, iid, provider, model, route.get("machine"), now, brief=brief, paths=paths)
+        if len(members) > 1:
+            rec["request"]["bundle_members"] = list(members)
+            rec["request"]["bundle_system"] = b.get("system")
+            rec["bundle_members"] = list(members)
+            rec["bundle_system"] = b.get("system")
         hand = fx["facts"](st) if "facts" in fx else CL.hand_facts(iid, now)
+        if b and b.get("needs") and b["needs"] != "offline" and isinstance((hand.get("items") or {}).get(iid), dict):
+            hand = dict(hand, items=dict(hand["items"], **{iid: dict(hand["items"][iid], needs=b["needs"])}))
         try:
             CL.dispatch_queued(cfg, cst, iid, hand, now, dict(fx, persist_lane=lambda: _write(path, st)))
         except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as e:
@@ -1230,6 +1582,11 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
     recent = facts.get("recent")
     max_runs = int(cfg.get("max_runs_per_item", 2))
     max_never = int(cfg.get("max_never_started", 2))
+    routes_all = facts.get("router_routes")
+    member_bundle = facts.get("router_member_bundle") or {}
+    router_held = facts.get("router_held") or {}
+    bundle_keys = facts.get("router_bundle_keys") or {}
+    routed_bundle_members = facts.get("routed_bundle_members") or {}
     rows, launches = [], []
     for iid in list(items):
         it = items[iid] or {}
@@ -1550,8 +1907,16 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         if run.get("live"):
             put("live", "%s is live on it" % ", ".join(run["live"]))
             continue
+        if iid in routed_bundle_members:
+            lead_id, prov, _ = routed_bundle_members[iid]
+            put("%s_live" % prov, "a member of the live %s bundle led by %s" % (prov, lead_id))
+            continue
         if claimed:
             put("claimed", "%s and no lane run is on it" % claimed)
+            continue
+        if routes_all is not None and iid in router_held and not str(iid).startswith(CL.MATURATION_BUILD_PREFIX):
+            hwhy = router_held[iid]
+            put("gemini_waits" if hwhy == CL.DESKTOP_TAKE_WHY else "router_waits", hwhy)
             continue
         # the park: start_check, the one answer of every launcher (design/specs/2026-11-30-one-start-check). Two
         # passes stay the tick's own: an aged block with no end goes to Shape (block_stale), and the steward's
@@ -1566,16 +1931,16 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                 # never starts one, bound or not; bound, its wait is the plan's text (lane_hold)
                 put("ordered", lane_hold(iid, it))
                 continue
-            if routes is not None and iid in routes:
-                # router.binds: the plan's route for its order, or its wait
-                rdec, rwhy = router_check(routes, iid)
-                if rdec:
-                    if rdec == "router_send":
-                        row["router_route"] = routes[iid]
-                    put(rdec, rwhy)
-                    continue
-            put("ordered", pk.why)
-            continue
+            if routes is not None:
+                # router.binds: re-check non-provider parks for its ordered provider; if ready, it groups into its
+                # bundle and asks the router once for that bundle below.
+                pk2 = SC.check_facts(it, now, starter=it.get("provider"))
+                if pk2 is not None and pk2.kind == "blocked" and (it.get("block_stale") or offer):
+                    pk2 = SC.check_facts(dict(it, blocked=False), now, starter=it.get("provider"))
+                pk = pk2
+            else:
+                put("ordered", pk.why)
+                continue
         if pk is not None and pk.kind == "waits_on":
             put("waits_on", "it waits on the open item(s) %s" % ", ".join(pk.on))
             continue
@@ -1714,21 +2079,41 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         if ctake:   # its clear writes this lane's state.json, which lives on Archmagi
             only = "a chain take run clears the lane's state on Archmagi"
         routes = facts.get("router_routes")
-        if routes is not None and not (judge or game or repair or close_fix or take or ctake or solo or offer
-                                       or str(iid).startswith(CL.MATURATION_BUILD_PREFIX)):
-            # router.binds (step 1 of the one decider): a ready ticket's start asks the plan first, member by member,
-            # so a Gemini or Codex member never enters a Claude bundle. Judges, live checks, repairs, close fixes,
-            # take and chain take runs, bundle recoveries and lane-cause runs keep the lane's rule (step 3)
-            rdec, rwhy = router_check(routes, iid)
-            if rdec and iid not in routes:
+        rbundle = member_bundle.get(iid) if routes is not None else None
+        hs0 = (facts.get("systems") or {}).get(iid)
+        live_sys = hs0 is not None and hs0 in (facts.get("bundles_live") or {})
+        if routes is not None and not live_sys and not (judge or game or repair or close_fix or take or ctake or solo or offer
+                                                        or str(iid).startswith(CL.MATURATION_BUILD_PREFIX)):
+            # router.binds: the lane grouped ready tickets into bundles first (ready_bundles) and asked the router
+            # once per bundle. Every member of a bundle gets that bundle's one route.
+            ask_id = rbundle["item"] if rbundle else iid
+            rdec, rwhy = router_check(routes, ask_id)
+            if rdec and ask_id not in routes:
                 row["router_unplanned"] = rwhy      # the lane's own pauses first: the plan never offers an `off` row
+            elif rdec == "router_send":
+                if rbundle and iid != rbundle["item"]:
+                    put("bundled", "joins the %s bundle of %s that %s leads this tick" % (
+                        routes[ask_id]["provider"], rbundle.get("system") or "work", rbundle["item"]))
+                    continue
+                row["router_route"] = routes[ask_id]
+                if rbundle and (len(rbundle["members"]) > 1 or rbundle.get("system")):
+                    row["bundle"] = dict(
+                        system=rbundle.get("system"),
+                        members=list(rbundle["members"]),
+                        needs=rbundle.get("needs") or "offline",
+                        **({"provider_order": rbundle["provider_order"]} if rbundle.get("provider_order") else {}),
+                    )
+                put(rdec, rwhy)
+                continue
             elif rdec:
-                if rdec == "router_send":
-                    row["router_route"] = routes[iid]
                 put(rdec, rwhy)
                 continue
             else:
                 row["router"] = rwhy
+                if it.get("provider") not in (None, "claude") and not (rbundle and rbundle.get("provider_order") in (None, "claude")):
+                    # defensive: never let a non-Claude ordered ticket start on Claude
+                    put("ordered", SC.ordered_park(it).why)
+                    continue
         if facts.get("claude_lean") and not row.get("router"):     # a Claude route of the plan is not held
             keep = ("its %s takes %s, a live game" % ("judge" if judge else "live check", game) if game
                     else CL.claude_keeps(iid, it))
@@ -1758,6 +2143,8 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             put("kind_ready", "ready for a kind bundle")
             continue
         gated = dict(it, needs="archmagi (%s)" % only) if only else it
+        if rbundle and rbundle.get("needs") and rbundle["needs"] != "offline" and not only:
+            gated = dict(gated, needs=rbundle["needs"])
         if cfg.get("hosts"):
             row["host_no"] = host_refusals(cfg, gated)      # the page counts what SteveDesktop could take
         from work_router import workshop_host
@@ -1772,10 +2159,11 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             put("account_hold", account[1] or "the account gate holds launches")
             continue
         hs = (facts.get("systems") or {}).get(iid)
+        bk = bundle_keys.get(iid, hs) if routes is not None else hs
         if hold and hs in hold and not (judge or offer or game or repair or close_fix or take or ctake or solo):
             put("bundle_hold", hold[hs])        # work_bundle.hold_systems: before the room gates, so it takes no slot
             continue
-        if hs is not None and (hs in led or hs in (facts.get("bundles_live") or {})) and not (
+        if hs is not None and (bk in led or hs in (facts.get("bundles_live") or {})) and not (
                 judge or offer or game or repair or close_fix or take or ctake or solo):
             # a bundle is one run: a member of a bundle that leads this tick, or of a live bundle, takes no slot of its
             # own; work_bundle.group reads it bundled or bundle_live (a-bundle-takes-one-slot)
@@ -1861,7 +2249,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         else:
             live_total += 1
         if hs is not None and not (judge or offer or game or repair or close_fix or take or ctake or dline or solo):
-            led.add(hs)     # its other ready tickets join this run, as work_bundle.group groups them
+            led.add(bk)     # its other ready tickets join this run, as work_bundle.group groups them
         if ctake:
             row.pop("judge", None)      # the take run judges the chain, not the routed ask
             row.update(model=model, cap=cap, run_n=len(done) + 1, kind="chain_take")
@@ -1940,7 +2328,15 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         launches.append(iid)
     if facts.get("systems") is not None:     # work_bundle.py: one bundle per system, the first launch row leads it
         import work_bundle as WB
-        rows, launches = WB.group(rows, launches, facts["systems"], facts.get("bundles_live") or {}, facts.get("join"))
+        if routes_all is not None and bundle_keys:
+            join_in = {j: s for j, s in (facts.get("join") or {}).items()
+                       if j in bundle_keys and not any(
+                           r.get("decision") == "router_send" and j in ((r.get("bundle") or {}).get("members") or ())
+                           for r in rows)}
+            rows, launches = WB.group(rows, launches, facts["systems"], facts.get("bundles_live") or {}, join_in,
+                                      group_key=bundle_keys)
+        else:
+            rows, launches = WB.group(rows, launches, facts["systems"], facts.get("bundles_live") or {}, facts.get("join"))
     if kind_ready or facts.get("onboard") is not None:
         # Both routes take a slot only once per bundle.
         room_st = {"live_total": live_total}
@@ -3067,7 +3463,7 @@ def join_candidates(cands, now, want, system, facts, lease, off, held, refused):
     for i in sorted(cands):
         x = cands[i]
         try:
-            if lease(x) == "live" or refused(i) or _filer_owns(x):
+            if lease(x) == "live" or refused(i) or _filer_owns(x) or getattr(x, "provider", None):
                 continue
             wu = getattr(x, "wait_until", None)
             if wu:
@@ -4538,8 +4934,6 @@ def tick(cfg, apply, fx=None, now=None, only=None):
         fcntl.flock(lock, fcntl.LOCK_EX)
     try:
         st = _read(os.path.join(d, "state.json"), {})     # a dry tick reads it and writes nothing
-        # router.binds: this tick's plan, or None (the lanes' own rules); read before any lane decides
-        routes, router = router_reading(st, fx, now, apply, only)
         facts = fx["facts"](st) if "facts" in fx else gather(st, now, load_lag_s=cfg.get("load_lag_s"), keep=apply)
         if "bundle_handoffs" not in facts:
             facts = dict(facts, bundle_handoffs=safe_bundle_inbox(now))
@@ -4574,9 +4968,26 @@ def tick(cfg, apply, fx=None, now=None, only=None):
                          items={i: facts["items"][i] for i in only if i in facts["items"]},
                          alarm_clear_done={i: v for i, v in (facts.get("alarm_clear_done") or {}).items()
                                            if i in only_set})
+        # router.binds: group ready tickets into work bundles FIRST, then ask the router once per bundle.
+        import codex_lane as CL
+        binds_on, _binds_why = router_binds_on(fx)
+        if binds_on and not only and facts.get("items") is not None:
+            try:
+                takes = (fx["gemini_desktop_takes"] if "gemini_desktop_takes" in fx else CL.desktop_takes)()
+            except (OSError, ValueError):
+                takes = None
+            codex_held, routed_bundle_members = _codex_bundle_holds(st)
+            bundles, held_map, member_to_bundle, bundle_keys = ready_bundles(
+                cfg, st, facts, now, takes=takes, codex_held=codex_held)
+            routes, router = router_reading(st, fx, now, apply, only, bundles=bundles)
+            if routes is not None:
+                facts = dict(facts, router_routes=routes, router_bundles=bundles, router_held=held_map,
+                             router_member_bundle=member_to_bundle, router_bundle_keys=bundle_keys,
+                             routed_bundle_members=routed_bundle_members)
+        else:
+            routes, router = router_reading(st, fx, now, apply, only)
         # The Codex lane takes test-proven tickets and repairs Codex orders with unfinished checks.
         # A run-now (--only) is the Conductor's and goes to Claude.
-        import codex_lane as CL
         if not only and facts.get("items") is not None:
             # the switch codex_lane.MOD_BUILDS_ONLY: a Claude run on a list ticket only for claude_keeps(); read once
             # per tick. A run-now (--only) is the Conductor's act and is not held by it
@@ -4585,8 +4996,6 @@ def tick(cfg, apply, fx=None, now=None, only=None):
                 lean_why = "on for what the router's plan does not route; the plan chooses the provider of the rest"
             st["claude_for_mod_builds"] = {"at": now, "on": lean_on, "why": lean_why}
             facts = dict(facts, claude_lean=lean_on)
-        if routes is not None:
-            facts = dict(facts, router_routes=routes)
         items = facts.get("items") or {}
         codex_items = (st.get("codex_lane") or {}).get("items") or {}
         reserved = {i for i in pending.keys() | attempts.keys() if i in items
@@ -4605,7 +5014,7 @@ def tick(cfg, apply, fx=None, now=None, only=None):
             cx_rows = [{"item": iid, "decision": "codex_claim", "why": why} for iid, why in claims.items() if why]
         rows, launches = decide(cfg, st, lane_facts, now, account)
         if routes is not None:
-            rows = router_sends(cfg, st, rows, routes, now, fx, apply)
+            rows = router_sends(cfg, st, rows, routes, now, fx, apply, items=items)
         rows = cx_rows + rows
         try:
             old = old_step(cfg, st, facts.get("old"), now, fx, write=apply and not only)
@@ -4680,6 +5089,7 @@ def tick(cfg, apply, fx=None, now=None, only=None):
                            if r.get("decision") == "launched"],
               "items": {r["item"]: dict({k: r.get(k) for k in ("decision", "why", "model", "unit", "need", "hold_until")
                                          + (("onboard",) if r.get("onboard") else ())
+                                         + (("bundle",) if r.get("bundle") else ())
                                          + (("host_no",) if "host_no" in r else ())},
                                         stage=row_stage((facts.get("items") or {}).get(r["item"]), r, now),
                                         since=ks[r["item"]][1], **_mod_fields((facts.get("items") or {}).get(r["item"]), r))

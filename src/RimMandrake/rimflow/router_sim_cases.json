@@ -889,5 +889,85 @@
     "expect": [
       [0, "plan", "Gemini", "checked"]
     ]
+  },
+  {
+    "id": "bundle-one-home-five-members",
+    "source": "RIMMANDRAKE_ROUTE_WHOLE_BUNDLE_ONCE_NOT_EACH_MEMBER (2026-12-07): five ready tickets of one home start as one bundle with five members",
+    "events": [
+      [0, "file", {"item": "t1", "home": "pipeline:bundle_home", "model": "opus"}],
+      [0, "file", {"item": "t2", "home": "pipeline:bundle_home", "model": "opus"}],
+      [0, "file", {"item": "t3", "home": "pipeline:bundle_home", "model": "opus"}],
+      [0, "file", {"item": "t4", "home": "pipeline:bundle_home", "model": "opus"}],
+      [0, "file", {"item": "t5", "home": "pipeline:bundle_home", "model": "opus"}],
+      [0, "plan", {"item": "t1"}],
+      [1, "pickup", {"item": "t1", "bundle": ["t2", "t3", "t4", "t5"]}],
+      [2, "plan", {"item": "t3"}],
+      [3, "finish", {"item": "t1", "outcome": "closed"}],
+      [4, "plan", {"item": "t5"}]
+    ],
+    "expect": [
+      [0, "plan", "Claude", "t1"],
+      [1, "pickup", "running", "t1"],
+      [2, "plan", "claimed", "t3"],
+      [4, "plan", "closed", "t5"]
+    ]
+  },
+  {
+    "id": "bundle-two-orders-split",
+    "source": "RIMMANDRAKE_ROUTE_WHOLE_BUNDLE_ONCE_NOT_EACH_MEMBER (2026-12-07): three Gemini-ordered and two Codex-ordered tickets in one home split into two bundles",
+    "events": [
+      [0, "host", {"host": "Archmagi", "gemini": true}],
+      [0, "file", {"item": "g1", "home": "pipeline:split_home", "provider": "gemini"}],
+      [0, "file", {"item": "g2", "home": "pipeline:split_home", "provider": "gemini"}],
+      [0, "file", {"item": "g3", "home": "pipeline:split_home", "provider": "gemini"}],
+      [0, "file", {"item": "c1", "home": "pipeline:split_home", "provider": "codex", "kind": "test"}],
+      [0, "file", {"item": "c2", "home": "pipeline:split_home", "provider": "codex", "kind": "test"}],
+      [0, "plan", {}],
+      [1, "pickup", {"item": "c1", "host": "Archmagi", "provider": "Codex", "bundle": ["c2", "g1"]}],
+      [2, "pickup", {"item": "c1", "host": "Archmagi", "provider": "Codex", "bundle": ["c2"]}]
+    ],
+    "expect": [
+      [0, "plan", "Gemini", "g1"],
+      [0, "plan", "Codex", "c1"],
+      [1, "pickup", "ordered", "c1"],
+      [2, "pickup", "running", "c1"]
+    ]
+  },
+  {
+    "id": "bundle-held-member-left-out",
+    "source": "RIMMANDRAKE_ROUTE_WHOLE_BUNDLE_ONCE_NOT_EACH_MEMBER (2026-12-07): one held member waits alone while the other four start together",
+    "events": [
+      [0, "file", {"item": "h1", "home": "pipeline:hold_home", "model": "opus"}],
+      [0, "file", {"item": "h2", "home": "pipeline:hold_home", "model": "opus"}],
+      [0, "file", {"item": "h3", "home": "pipeline:hold_home", "model": "opus"}],
+      [0, "file", {"item": "h4", "home": "pipeline:hold_home", "model": "opus"}],
+      [0, "file", {"item": "h5", "home": "pipeline:hold_home", "model": "opus"}],
+      [0, "hold", {"scope": "item:h3", "on": true}],
+      [1, "pickup", {"item": "h1", "host": "SteveDesktop", "provider": "Claude", "bundle": ["h2", "h3", "h4", "h5"]}],
+      [2, "pickup", {"item": "h1", "host": "SteveDesktop", "provider": "Claude", "bundle": ["h2", "h4", "h5"]}],
+      [3, "plan", {"item": "h3"}]
+    ],
+    "expect": [
+      [1, "pickup", "held", "h1"],
+      [2, "pickup", "running", "h1"],
+      [3, "plan", "held", "h3"]
+    ]
+  },
+  {
+    "id": "bundle-order-rulings-live-claim",
+    "source": "RIMMANDRAKE_ROUTE_WHOLE_BUNDLE_ONCE_NOT_EACH_MEMBER (2026-12-07): a bundle never starts on a ticket another provider already holds",
+    "events": [
+      [0, "file", {"item": "rulings", "home": "pipeline:rulings", "provider": "codex", "kind": "test"}],
+      [0, "file", {"item": "other1", "home": "pipeline:rulings", "model": "opus"}],
+      [0, "file", {"item": "other2", "home": "pipeline:rulings", "model": "opus"}],
+      [0, "pickup", {"item": "rulings", "host": "Archmagi", "provider": "Codex"}],
+      [1, "pickup", {"item": "other1", "host": "SteveDesktop", "provider": "Claude", "bundle": ["other2", "rulings"]}],
+      [2, "pickup", {"item": "other1", "host": "SteveDesktop", "provider": "Claude", "bundle": ["other2"]}]
+    ],
+    "expect": [
+      [0, "pickup", "running", "rulings"],
+      [1, "pickup", "claimed", "other1"],
+      [2, "pickup", "running", "other1"]
+    ]
   }
 ]

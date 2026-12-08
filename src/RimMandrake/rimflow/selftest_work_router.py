@@ -696,6 +696,217 @@ def t_unordered_sonnet_offline_tickets_route_to_gemini():
                       {"W_SONNET": "Gemini", "W_OPUS": "Claude", "W_JUDGE": "Claude", "W_ART": "Claude"})
 
 
+def t_bundle_is_asked_once():
+    """RIMMANDRAKE_ROUTE_WHOLE_BUNDLE_ONCE_NOT_EACH_MEMBER: five offers of one system group into one bundle offer
+    and R.plan evaluates and returns one route row for the whole bundle."""
+    offers = [
+        {"item": "T1", "system": "pipeline:tools", "model": "sonnet", "needs": "offline", "has_check": True},
+        {"item": "T2", "system": "pipeline:tools", "model": "opus", "needs": "offline", "has_check": True},
+        {"item": "T3", "system": "pipeline:tools", "test_proven": True, "needs": "offline", "has_check": True},
+        {"item": "T4", "system": "pipeline:tools", "read_only": True, "needs": "offline", "has_check": True},
+        {"item": "T5", "system": "pipeline:tools", "needs": "offline", "has_check": False},
+    ]
+    s = snapshot(offers=offers)
+    s["accounts"]["agy"] = dict(meter(85.0), provider="Gemini", stale=False, periods=[], session={})
+    calls = []
+    real_route = R._route_offer
+
+    def counting_route(offer, snap, marks=None):
+        calls.append(offer["item"])
+        return real_route(offer, snap, marks)
+
+    with patch.object(R, "_route_offer", side_effect=counting_route):
+        rows = R.plan(s, group_bundles=True)
+    check.assertEqual(len(calls), 1, calls)
+    check.assertEqual(len(rows), 1, rows)
+    check.assertEqual(rows[0]["item"], "T1", rows[0])
+    check.assertEqual(rows[0]["system"], "pipeline:tools", rows[0])
+    check.assertEqual(rows[0]["members"], ["T1", "T2", "T3", "T4", "T5"], rows[0])
+    # Also when snapshot carries pre-grouped bundles with member_offers:
+    s_b = snapshot(offers=[])
+    s_b["accounts"]["agy"] = dict(meter(85.0), provider="Gemini", stale=False, periods=[], session={})
+    s_b["bundles"] = [{"item": "T1", "system": "pipeline:tools", "members": ["T1", "T2", "T3", "T4", "T5"],
+                       "member_offers": offers}]
+    calls.clear()
+    with patch.object(R, "_route_offer", side_effect=counting_route):
+        rows_b = R.plan(s_b)
+    check.assertEqual(len(calls), 1, calls)
+    check.assertEqual(len(rows_b), 1, rows_b)
+    check.assertEqual(rows_b[0]["members"], ["T1", "T2", "T3", "T4", "T5"], rows_b[0])
+
+
+def t_bundle_takes_strictest_need():
+    """A bundle takes the strictest need of its members: a bridge member makes the bundle need the bridge;
+    a provider-ordered member makes the bundle take that provider; host refusals union across members."""
+    # Case 1: one bridge member among offline members forces the whole bundle onto Archmagi (Claude, not Gemini/Steve).
+    bridge_offers = [
+        {"item": "B1", "system": "pipeline:bridge", "model": "sonnet", "needs": "offline"},
+        {"item": "B2", "system": "pipeline:bridge", "model": "sonnet", "needs": "bridge"},
+        {"item": "B3", "system": "pipeline:bridge", "model": "sonnet", "needs": "offline"},
+    ]
+    merged = R.merge_bundle_offer("pipeline:bridge", bridge_offers)
+    check.assertEqual(merged["needs"], "bridge", merged)
+    s = snapshot(offers=bridge_offers)
+    s["accounts"]["agy"] = dict(meter(85.0), provider="Gemini", stale=False, periods=[], session={})
+    row, = R.plan(s, group_bundles=True)
+    check.assertEqual((row["provider"], row["machine"]), ("Claude", R.ARCH), row)
+    check.assertEqual(row["members"], ["B1", "B2", "B3"], row)
+
+    # Case 2: one Codex-ordered member among unordered members makes the whole bundle take Codex.
+    codex_offers = [
+        {"item": "C1", "system": "pipeline:codex", "needs": "offline"},
+        {"item": "C2", "system": "pipeline:codex", "needs": "offline", "provider_order": "codex"},
+        {"item": "C3", "system": "pipeline:codex", "needs": "offline"},
+    ]
+    s_c = snapshot(offers=codex_offers)
+    s_c["accounts"]["agy"] = dict(meter(85.0), provider="Gemini", stale=False, periods=[], session={})
+    row_c, = R.plan(s_c, group_bundles=True)
+    check.assertEqual(row_c["provider"], "Codex", row_c)
+    check.assertEqual(row_c["members"], ["C1", "C2", "C3"], row_c)
+
+    # Case 3: one Gemini-ordered member among unordered members makes the whole bundle take Gemini.
+    gem_offers = [
+        {"item": "G1", "system": "pipeline:gem", "needs": "offline", "model": "opus"},
+        {"item": "G2", "system": "pipeline:gem", "needs": "offline", "provider_order": "gemini"},
+    ]
+    s_g = snapshot(offers=gem_offers)
+    s_g["accounts"]["agy"] = dict(meter(85.0), provider="Gemini", stale=False, periods=[], session={})
+    row_g, = R.plan(s_g, group_bundles=True)
+    check.assertEqual(row_g["provider"], "Gemini", row_g)
+    check.assertEqual(row_g["members"], ["G1", "G2"], row_g)
+
+    # Case 4: host refusal on any member applies to the bundle.
+    host_offers = [
+        {"item": "H1", "system": "pipeline:host", "needs": "offline", "model": "opus"},
+        {"item": "H2", "system": "pipeline:host", "needs": "offline", "model": "opus",
+         "host_no": {R.STEVE: "tools on Archmagi only"}},
+    ]
+    s_h = snapshot(offers=host_offers)
+    row_h, = R.plan(s_h, group_bundles=True)
+    check.assertEqual((row_h["provider"], row_h["machine"]), ("Claude", R.ARCH), row_h)
+
+
+def t_different_orders_never_share_a_bundle():
+    """Two members with different provider orders are never put in one bundle; this is the one case that splits."""
+    offers = [
+        {"item": "G1", "system": "pipeline:tools", "provider_order": "gemini", "needs": "offline"},
+        {"item": "G2", "system": "pipeline:tools", "provider_order": "gemini", "needs": "offline"},
+        {"item": "G3", "system": "pipeline:tools", "provider_order": "gemini", "needs": "offline"},
+        {"item": "C1", "system": "pipeline:tools", "provider_order": "codex", "needs": "offline"},
+        {"item": "C2", "system": "pipeline:tools", "provider_order": "codex", "needs": "offline"},
+    ]
+    grouped = R.group_offers(offers)
+    check.assertEqual(len(grouped), 2, grouped)
+    by_order = {o["provider_order"]: o["members"] for o in grouped}
+    check.assertEqual(by_order, {"gemini": ["G1", "G2", "G3"], "codex": ["C1", "C2"]}, by_order)
+
+    s = snapshot(offers=offers)
+    s["accounts"]["agy"] = dict(meter(85.0), provider="Gemini", stale=False, periods=[], session={})
+    rows = R.plan(s, group_bundles=True)
+    check.assertEqual(len(rows), 2, rows)
+    by_prov = {r["provider"]: r["members"] for r in rows}
+    check.assertEqual(by_prov, {"Gemini": ["G1", "G2", "G3"], "Codex": ["C1", "C2"]}, by_prov)
+
+    # Legacy codex_only also conflicts with gemini order, and unordered stays separate when two orders conflict.
+    mixed = [
+        {"item": "M1", "system": "pipeline:mix", "provider_order": "gemini", "needs": "offline"},
+        {"item": "M2", "system": "pipeline:mix", "codex_only": True, "needs": "offline"},
+        {"item": "M3", "system": "pipeline:mix", "needs": "offline"},
+    ]
+    g_mix = R.group_offers(mixed)
+    check.assertEqual([o["members"] for o in g_mix], [["M1"], ["M2"], ["M3"]], g_mix)
+
+
+def t_held_member_is_left_out_with_its_reason():
+    """A member held by list_dispatch.lane_hold is left out of its bundle and waits alone with its reason."""
+    reason = R.CL.DESKTOP_TAKE_WHY
+    offers = [
+        {"item": "A1", "system": "pipeline:tools", "needs": "offline", "model": "opus"},
+        {"item": "A2", "system": "pipeline:tools", "needs": "offline", "model": "opus"},
+        {"item": "A3", "system": "pipeline:tools", "needs": "offline", "model": "opus", "lane_hold": reason},
+        {"item": "A4", "system": "pipeline:tools", "needs": "offline", "model": "opus"},
+        {"item": "A5", "system": "pipeline:tools", "needs": "offline", "model": "opus"},
+    ]
+    grouped = R.group_offers(offers)
+    check.assertEqual(len(grouped), 2, grouped)
+    s = snapshot(offers=offers)
+    rows = R.plan(s, group_bundles=True)
+    check.assertEqual(len(rows), 2, rows)
+    by_item = {r["item"]: r for r in rows}
+    check.assertEqual(by_item["A1"]["members"], ["A1", "A2", "A4", "A5"], by_item["A1"])
+    check.assertEqual(by_item["A1"]["provider"], "Claude", by_item["A1"])
+    check.assertIsNone(by_item["A3"]["provider"], by_item["A3"])
+    check.assertEqual(by_item["A3"]["why"], reason, by_item["A3"])
+    check.assertNotIn("A3", by_item["A1"]["members"])
+
+
+def t_unbound_lane_is_unchanged():
+    """With router.binds off, the lane reads no plan and keeps its exact existing bundle grouping."""
+    import tempfile
+    import shutil
+    import os
+
+    tmp = tempfile.mkdtemp(prefix="selftest_wr_unbound_")
+    old_ld = os.environ.get("RM_LIST_DISPATCH_DIR")
+    old_wb = os.environ.get("RM_WORK_BUNDLE_DIR")
+    os.environ["RM_LIST_DISPATCH_DIR"] = os.path.join(tmp, "ld")
+    os.environ["RM_WORK_BUNDLE_DIR"] = os.path.join(tmp, "wb")
+    os.makedirs(os.environ["RM_LIST_DISPATCH_DIR"], exist_ok=True)
+    os.makedirs(os.environ["RM_WORK_BUNDLE_DIR"], exist_ok=True)
+    try:
+        items = {
+            iid: {
+                "state": "open", "effect": "path-has:design/x.md::y", "verdict": "fails", "out": "FAIL",
+                "title": "Fix", "mod_work": {"mod": None}, "mod": None, "off": False, "held": False,
+                "blocked": False, "wait_until": None, "claimed": None, "home": home, "events": 3,
+                "depth": 0, "needs": "offline", **({"provider": prov} if prov else {}),
+            }
+            for iid, home, prov in (
+                ("U1", "pipeline:a", None), ("U2", "pipeline:a", None), ("U3", "pipeline:a", None),
+                ("U4", "pipeline:b", None), ("U5", "pipeline:b", None),
+                ("UC", "pipeline:a", "codex"),
+            )
+        }
+        cfg = R.LD.load_cfg()
+        cfg["codex_lane"] = dict(cfg.get("codex_lane") or {}, enabled=False)
+        cfg["claude_pause"] = {"on": False}
+        cfg["hosts"] = {}
+        cfg["max_live"] = 4
+        cfg["bundle_hold_h"] = 0
+        facts = {
+            "items": items, "runs": {}, "other_live": 0,
+            "systems": {i: items[i]["home"] for i in items},
+            "bundles_live": {}, "join": {}, "onboard": None,
+            "load": 1.0, "cores": 14, "recent": None, "hosts": {}, "pool": None, "games": None,
+        }
+        fx = {
+            "facts": lambda st: facts,
+            "account": lambda: (True, ""),
+            "router_binds": lambda: False,
+            "router_plan": lambda *a: (_ for _ in ()).throw(AssertionError("plan must not be read when unbound")),
+            "claude_for_mod_builds": lambda: False,
+        }
+        rd = R.LD.tick(cfg, False, fx=fx, now=NOW)
+        check.assertIs(rd["router"]["binds"], False, rd["router"])
+        check.assertEqual(rd["items"]["U1"]["decision"], "would_launch", rd["items"]["U1"])
+        check.assertEqual(rd["items"]["U1"]["bundle"]["members"], ["U1", "U2", "U3"], rd["items"]["U1"])
+        check.assertEqual(rd["items"]["U2"]["decision"], "bundled", rd["items"]["U2"])
+        check.assertEqual(rd["items"]["U3"]["decision"], "bundled", rd["items"]["U3"])
+        check.assertEqual(rd["items"]["U4"]["decision"], "would_launch", rd["items"]["U4"])
+        check.assertEqual(rd["items"]["U4"]["bundle"]["members"], ["U4", "U5"], rd["items"]["U4"])
+        check.assertEqual(rd["items"]["UC"]["decision"], "ordered", rd["items"]["UC"])
+    finally:
+        if old_ld is None:
+            os.environ.pop("RM_LIST_DISPATCH_DIR", None)
+        else:
+            os.environ["RM_LIST_DISPATCH_DIR"] = old_ld
+        if old_wb is None:
+            os.environ.pop("RM_WORK_BUNDLE_DIR", None)
+        else:
+            os.environ["RM_WORK_BUNDLE_DIR"] = old_wb
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def main():
     tests = (
         t_stale_readings_are_labeled,
@@ -722,6 +933,11 @@ def main():
         t_agy_pools_stay_separate_in_router_room_and_runs,
         t_shadow_sends_gemini_overflow_to_the_work_desktop,
         t_unordered_sonnet_offline_tickets_route_to_gemini,
+        t_bundle_is_asked_once,
+        t_bundle_takes_strictest_need,
+        t_different_orders_never_share_a_bundle,
+        t_held_member_is_left_out_with_its_reason,
+        t_unbound_lane_is_unchanged,
     )
     for test in tests:
         test()
