@@ -4619,3 +4619,12 @@ Outcome: CLEAN
 - what: Read the test row whole against `selftest_whole_jobs.py`, `publish-door-delta/boundary.md`, and `tests-name-their-part/boundary.md`. `tests_name_their_part.py file` and `check` exited 0 with 0 refusals. `selftest_shared_lists.py` passed in 0.5 s. `selftest_whole_jobs.py` passed in 61.6 s, confirming the 900 s hang guard and `_why`. Marked clean at `6f4c4de04f4`. `gemini_scan_census.py` reads `RESULT: 0 left of 2279 matched`.
 - landed: main (with this log entry and clean record)
 - machine: nothing
+
+
+
+## PREFLIGHT   Mon Dec  7 18:44:21 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `560a5e130` -> `6b689adaf22`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), Kind 2 open new-machinery review list (RC=0, 0 open), `fresh_reader.brief_block` on closed sample `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 5 left of 2284 matched`: `src/RimMandrake/rimflow/job_result.py`, `src/RimMandrake/Utils/boundary_pages.d/2026-12-07-one-decider.job_result_boundary.md.json`, `src/RimMandrake/Utils/pipeline_tests.d/pipeline_files/rimflow.job_result.py.json`, `src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_accept_job_result.py.json`, `src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_job_result.py.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing from 39 digest files under `infrastructure/agents/outside_review/rulings_digest/*.md`), and Kind 5 def audit (0 XML files changed under `src/` since `7e410d19be0`; all 136 mods under `src/` current). Proceeding to Kind 3 unread pipeline files.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
