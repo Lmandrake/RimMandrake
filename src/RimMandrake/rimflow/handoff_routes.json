@@ -196,6 +196,7 @@
   "headless Conductor run report",
   "the window's own note or report",
   "incident read",
+  "incident escalated to the Conductor",
   "ticket closed",
   "close refused (a card's picked option names work the close does not account for)",
   "close refused (an operational item needs its live line)",
@@ -582,6 +583,16 @@
    },
    "to": "detached_helper",
    "act": "return the clone again at the next sweep"
+  },
+  {
+   "id": "incident-to-conductor",
+   "match": {
+    "kind": [
+     "incident escalated to the Conductor"
+    ]
+   },
+   "to": "Conductor",
+   "act": "read the incident (rimflow incidents) and act on the escalation's RAISE FIRST line: rimflow ack <id> --plan \"<next>\""
   },
   {
    "id": "unacked",

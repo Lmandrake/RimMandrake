@@ -704,10 +704,13 @@ def t_a_live_writer_whose_record_fails_goes_back_to_shadow():
             path=p, table=t2, now=at, state_of=no_ledger)
     lines = [{"writer": "ops_watch", "first": "ops_watch ALARM OPS_X: an old line whose record was not written",
               "ts": at}]
+    del REPAIRS[:]
     rows = _assess(p, S0 + dt.timedelta(hours=3), lines)
     for w_ in ("list_dispatch", "work_bundle", "ops_watch"):
-        assert rows[w_]["verdict"] == "back" and rows[w_]["acted"] == "switched to shadow", rows[w_]
+        assert rows[w_]["verdict"] == "back" and rows[w_]["acted"].startswith("switched to shadow; repair filed"), rows[w_]
         assert not H.live(TABLE, w_, journal=p), w_
+    # a back starts the writer's repair, as a hold does (incident went back on 2026-12-08 and no ticket was filed)
+    assert sorted(REPAIRS) == ["list_dispatch", "ops_watch", "work_bundle"], REPAIRS
     assert "refused by its receiver" in rows["list_dispatch"]["why"] and "gap" in rows["work_bundle"]["why"] \
         and "old line with no record" in rows["ops_watch"]["why"], rows
     assert rows["rimflow_close"]["verdict"] == "live", rows["rimflow_close"]

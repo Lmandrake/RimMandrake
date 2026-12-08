@@ -395,6 +395,58 @@ def test_cli_incident_read_works_end_to_end():
           (p2.returncode, p2.stdout, p2.stderr, cond2, r2.inc()))
 
 
+def _log_firsts(path):
+    """The first paragraph of each Conductor log entry after its time, newlines as spaces (measure.log_entries' shape)."""
+    out = []
+    for e in open(path, encoding="utf-8").read().split("\n\n"):
+        e = e.strip("\n")
+        if " \u2014 " in e:
+            out.append(" ".join(e.split(" \u2014 ", 1)[1].split()))
+    return out
+
+
+def test_conductor_rung_escalation_writes_its_incident_record():
+    # RIMMANDRAKE_MOVE_WRITERS_TO_HANDOFF_FORM_SINGLY: a rung-0 incident whose reader is the Conductor (refusals-*)
+    # wrote the old DISPATCHER ESCALATION line with no hand-off record (2026-12-08T06:27:43Z and 20:24:22Z on Archmagi),
+    # so the daily assessment put writer `incident` back to shadow. Its record must carry the line's text, go to the
+    # Conductor (so the old line stays while the Conductor reads the log), and keep the line when the writer is live.
+    r = Rig("conductor_rung")
+    with open(os.path.join(r.root, "handoff_writers.json"), "w", encoding="utf-8") as f:
+        json.dump({"writers": {"incident": {"state": "live", "since": "2026-01-01T00:00:00Z", "why": "t", "by": "t"}},
+                   "last": {}}, f)
+    iid = "refusals-20261208202422"
+    ring = {"id": iid, "how": "quick_run", "reader": "Conductor", "seat": None, "cause": "refusals",
+            "metrics": ["refusals.nothing_could_pass"],
+            "text": "INCIDENT %s (distressed, rung 0, Conductor): REFUSAL_NOTHING_COULD_EVER_PASS. rimflow incidents; "
+                    "rimflow ack %s --plan \"<next>\"." % (iid, iid)}
+    st = {"incident": {"held": []}}
+    real_run = D.incident_run
+    D.incident_run = lambda *a, **k: "launched"
+    try:
+        D._incident_rings({"rings": [ring]}, r.sch, st, T0, D.conductor_log, None, [], [], [], {})
+    finally:
+        D.incident_run = real_run
+    recs = [x for x in H.state(H.read_events(r.journal)).values() if x["writer"] == "incident"]
+    check("a Conductor-rung incident escalation writes one incident record", len(recs) == 1, recs)
+    firsts = [f for f in _log_firsts(r.log) if f.startswith("DISPATCHER ESCALATION (incident:%s)" % iid)]
+    check("the old Conductor line is still written (the record goes to the Conductor)", len(firsts) == 1,
+          open(r.log, encoding="utf-8").read())
+    if recs and firsts:
+        x = recs[0]
+        check("the record is about the incident, routes to the Conductor, not a gap",
+              x["about"] == "incident:" + iid and x["to"] == "Conductor" and x.get("route_row") not in ("gap", None), x)
+        check("the record's kind is the Conductor-escalation kind (not unacked: that row goes to Operations)",
+              x["kind"] == D.INCIDENT_ESC_KIND and x["route_row"] == "incident-to-conductor", x)
+        evs = [e for e in H.read_events(r.journal) if e.get("key") == x["key"] and e.get("text")]
+        check("the record carries the old line's text, so census matches the line",
+              any(" ".join(e["text"].split()) == firsts[0] for e in evs), (evs, firsts))
+    # an escalation about the incident machinery itself (no ring) is also the incident writer's line
+    D.conductor_log(r.sch, {"kind": "incident:denied", "why": "Operations run for x refused",
+                            "raise_first": "An incident run was denied."}, T0 + 60)
+    recs = [x for x in H.state(H.read_events(r.journal)).values() if x["writer"] == "incident"]
+    check("an incident:denied escalation writes an incident record too", len(recs) == 2, recs)
+
+
 def main():
     try:
         for fn in (
@@ -405,6 +457,7 @@ def main():
             test_refused_operations_run_gives_one_conductor_record,
             test_launcher_refused_ops_run_also_writes_conductor_record,
             test_cli_incident_read_works_end_to_end,
+            test_conductor_rung_escalation_writes_its_incident_record,
         ):
             try:
                 fn()

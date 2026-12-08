@@ -988,7 +988,7 @@ def assess(now=None, path=None, table=None, lines=None, apply=False, evidence=No
            repair=None):
     """The daily assessment of every writer (design.md §7, Design Version 0.1.1). -> list of rows {writer, state, since,
     events, verdict, why, acted}. With apply: each `switch` and `back` switches the writer (set_writer: the state file
-    and one record); each `hold` files the writer's repair ticket (file_repair; `repair` stands in for it in a test) and
+    and one record), and a `back` files the writer's repair ticket as a hold does; each `hold` files the writer's repair ticket (file_repair; `repair` stands in for it in a test) and
     writes one record, when its faults differ from the last hold's (so a second run with nothing new writes nothing);
     the reading is written beside the journal."""
     table = table or load_routes()
@@ -1009,6 +1009,11 @@ def assess(now=None, path=None, table=None, lines=None, apply=False, evidence=No
             set_writer(w, "live" if verdict == "switch" else "shadow", "%s: %s" % (verdict, why), ASSESS_WRITER,
                        now=now, table=table, path=sp, journal=path)
             acted = "switched to %s" % ("live" if verdict == "switch" else "shadow")
+            if verdict == "back":
+                # a fault seen on a live writer starts its repair as a hold does (design.md §7 rule 4): before this, a
+                # back filed no ticket and the writer waited on a hand repair (incident, 2026-12-08)
+                item, filed = (repair or file_repair)(w, why)
+                acted += "; repair %s%s" % (filed, " " + item if item else "")
         elif apply and verdict == "hold":
             sig = why
             if read_writer_states(path=sp)["last"].get(w) != sig:

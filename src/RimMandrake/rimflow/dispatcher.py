@@ -1593,15 +1593,27 @@ _SHADOW_DISP_RULES = (
 )
 
 
+INCIDENT_ESC_KIND = "incident escalated to the Conductor"   # handoff_routes.json row incident-to-conductor
+
+
 def _shadow_escalation(a, first, now):
-    """-> the hand-off record beside an escalation line, or None (an incident line: incident.py writes its own)."""
+    """-> the hand-off record beside an escalation line, or None when it could not be written."""
     import re
     k = str(a.get("kind") or "")
-    if k.startswith("incident:"):
-        return None
     if HERE not in sys.path:
         sys.path.insert(0, HERE)
     import handoff_record as HR
+    if k.startswith("incident:"):
+        # The measurement counts every `incident:` escalation as writer `incident` (measure.py C_INC). incident.py writes
+        # records only for Operations reads (write_unacked, write_launch_refused); a rung read by the Conductor
+        # (quick_run, e.g. refusals-*) and the incident machinery's own alarms (denied, write, ledger, step) wrote the
+        # old line alone, so the daily assessment put the writer back to shadow (2026-12-08). Their record goes to the
+        # Conductor, so the old line stays while the Conductor reads the log (KEEPS_OLD_LINE).
+        rest = k[len("incident:"):]
+        ring = re.match(r"^[a-z_]+-\d{8,}$", rest)
+        about = "incident:%s" % rest if ring else "run:incident/%s" % (rest or "?")
+        return HR.shadow_write({"writer": "incident", "ticket": "none", "about": about, "kind": INCIDENT_ESC_KIND,
+                                "outcome": "alarm", "reason": "-", "evidence": k, "text": first}, now=now)[0]
     if k.startswith("restart:"):
         writer = "seat_restart"
         m = re.match(r"^restart:(\w+):", k)
