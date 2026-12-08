@@ -1669,8 +1669,12 @@ def t_a_title_only_mod_hold_blocks_workshop_and_codex_dispatch():
         for heading in ("GelatinousSlime:", "GelatinousSlime (held, locked):"):
             chk(lambda: ld.held_work(dict(fixture, title=heading + " script the small scenes"),
                                      mods, directory) == hold, "%s supplies the mod heading" % heading)
+        # The heading's mod holds a title that also mentions another mod (the launch under `pipe off
+        # UtilityCreatures` of RIMMANDRAKE_SHOW_UTILITYCREATURES_SCENE_REPAIRS_BOTH_WAYS_LIVE, 2026-12-08)
+        chk(lambda: ld.held_work(dict(fixture, title="GelatinousSlime: script scenes with Stillsand"),
+                                 mods, directory) == hold, "the heading's mod holds a title that also names Stillsand")
         for changes in ({"home": {"home": "pipeline:list-dispatch"}},
-                        {"title": "GelatinousSlime: script scenes with Stillsand"},
+                        {"title": "Stillsand: script scenes with GelatinousSlime"},
                         {"title": "When the hold on GelatinousSlime lifts: repair the art router"},
                         {"title": "Script scenes in OtherGelatinousSlime"}):
             chk(lambda: ld.held_work(dict(fixture, **changes), mods, directory) is None,

@@ -152,13 +152,17 @@ def _spaced_mod_name(mod):
     return re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", str(mod or ""))
 
 
+# A mod heading at the start of a title: `Mod:`, `Mod (words):` or up to four spaced words `Wrecked Machines:`.
+_HEADING_RE = re.compile(r"[ \t]*([A-Za-z0-9]+(?:[ \t]+[A-Za-z0-9]+){0,3})(?:[ \t]+\([^()\n]+\))?[ \t]*:")
+
+
 def heading_mod(title, modset):
     """-> [the one mod whose heading opens `title`] or []: `Mod:`, `Mod (words):`, or spaced CamelCase `Wrecked Machines:`
     at the start, and that mod is the only mod the title names as a whole word (or spaced form). A title that only
     mentions a mod (`When the hold on Mod lifts: ...`) or names two (`Mod: script scenes with Other`) gives [] (the
     detection of abf5f90f3101, extended for spaced CamelCase headings)."""
     text = str(title or "")
-    heading = re.match(r"[ \t]*([A-Za-z0-9]+(?:[ \t]+[A-Za-z0-9]+){0,3})(?:[ \t]+\([^()\n]+\))?[ \t]*:", text)
+    heading = _HEADING_RE.match(text)
     if not heading:
         return []
     head_key = re.sub(r"\s+", "", heading[1]).upper()
@@ -177,6 +181,18 @@ def heading_mod(title, modset):
     if len(matches) == 1 and matches[0].upper() == head_key:
         return matches
     return []
+
+
+def heading_head(title, modset):
+    """-> [the mod whose heading opens `title`] or [], whatever other mods the title mentions: `Mod: ... Other ...`
+    gives [Mod]. The hold reading uses it, because a stop on the heading's mod holds that mod's ticket (item
+    RIMMANDRAKE_SHOW_UTILITYCREATURES_SCENE_REPAIRS_BOTH_WAYS_LIVE was launched under `pipe off UtilityCreatures` because
+    its title also named FlowWorks). game_work keeps heading_mod, where a title that names two mods stays eligible."""
+    heading = _HEADING_RE.match(str(title or ""))
+    if not heading:
+        return []
+    head_key = re.sub(r"\s+", "", heading[1]).upper()
+    return [mod for mod in modset if mod and mod.upper() == head_key][:1]
 
 
 def status(r):
@@ -210,6 +226,6 @@ def hold_reading(item, modset, items_dir=None):
     reading = of({"home": destination}, modset, "")
     names = paths.get("names", ())
     if not names and not cause and (destination is None or destination == {"home": "unplaced"}):
-        names = heading_mod(title, modset) or list((paths.get("parent") or {}).get("mods") or [])
+        names = heading_head(title, modset) or list((paths.get("parent") or {}).get("mods") or [])
     return {"mod": reading["mod"], "names": names,
             "unreadable": reading["unreadable"] or cause}

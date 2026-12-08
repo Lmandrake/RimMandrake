@@ -6,7 +6,7 @@ start a mod that is not on the advancing list once the owner holds and the per-m
 holds the promises of the fixes. Item `RIMMANDRAKE_REHEARSE_NOON_HOLDS_OFF_ONLY_IGNITION_STARTS`.
 
 Code: `src/RimMandrake/rimflow/maturation_dispatch.py` (`_tick`, `one_mod_gate`), `src/RimMandrake/rimflow/maturation_autonomy.py` (`widen`, `_klass`), `src/RimMandrake/rimflow/mod_work.py`
-(`heading_mod`, `of`, `parent_reading`, `hold_reading`), `src/RimMandrake/rimflow/model.py` (`link_parent_homes`), `src/RimMandrake/rimflow/list_dispatch.py` (`game_work`, `intake_pause`, `_game_paused`),
+(`heading_mod`, `heading_head`, `of`, `parent_reading`, `hold_reading`), `src/RimMandrake/rimflow/model.py` (`link_parent_homes`), `src/RimMandrake/rimflow/list_dispatch.py` (`game_work`, `intake_pause`, `_game_paused`),
 `src/RimMandrake/rimflow/list_home.py` (`offer`), `src/RimMandrake/rimflow/left_open_continue.py` (`_not_advancing`, `gate_why`),
 `src/RimMandrake/rimflow/fast_add.py` (`advancing_refusal`, `open_fast_add`), `src/RimMandrake/rimflow/tweak.py`
 (`control_read`, `require_idle`, `fence`, `run`), `src/RimMandrake/rimflow/one_mod_rule.py` (the one reader:
@@ -78,6 +78,13 @@ Offline simulation: yes. The tests run the real tick (`maturation_dispatch.tick`
   (`mod` stays None). The ticket's own home, path or heading outranks the parent's. An art parent (`group: art`) and a
   `pipeline:` or `machine:` parent leave the child list work. A `caused_by` loop or a cause that names no item reads
   no parent. Item `RIMMANDRAKE_SEE_MOD_WORK_WITHOUT_MOD_HOME_BEFORE_LANE_OFFERS_IT`.
+- **a-heading-mods-stop-holds-a-title-that-mentions-another.** `mod_work.hold_reading` (read by
+  `list_dispatch.held_work`) takes the mod of a homeless ticket's title heading (`mod_work.heading_head`) as its hold
+  target even when the title also mentions another mod, so an owner hold or a `pipe off` on that mod holds the ticket.
+  A mod that the title only mentions, and a title with no mod heading, add no hold target. `game_work` keeps
+  `heading_mod`, where a title that names two mods stays eligible under the game work pause. The real case:
+  `RIMMANDRAKE_SHOW_UTILITYCREATURES_SCENE_REPAIRS_BOTH_WAYS_LIVE` (heading `UtilityCreatures:`, the title also names
+  FlowWorks) was launched by the ticket lane on 2026-12-08 while `pipe off UtilityCreatures` stood.
 - **a-homeless-non-game-ticket-is-not-held-by-intake.** Under the standing one-mod rule, the game work pause never
   lifts. `list_dispatch.intake_pause` and `_game_paused` hold a homeless ticket with no check only when `game_work`
   reads it as game work (or unreadable). Homeless pipeline tickets (such as

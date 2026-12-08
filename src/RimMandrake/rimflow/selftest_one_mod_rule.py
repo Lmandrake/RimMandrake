@@ -683,8 +683,41 @@ def t_the_gemini_worker_refuses_game_work_of_a_waiting_mod():
        "gemini takes Ignition's work")
 
 
+def t_a_heading_mods_stop_holds_a_title_that_mentions_another():
+    """The real ticket RIMMANDRAKE_SHOW_UTILITYCREATURES_SCENE_REPAIRS_BOTH_WAYS_LIVE (no home, heading
+    'UtilityCreatures:', the title also names FlowWorks) was launched by the ticket lane on 2026-12-08 while
+    `pipe off UtilityCreatures` stood: heading_mod reads a title that names two mods as no mod, so held_work saw no mod.
+    The hold reading takes the heading's mod whatever else the title mentions; game_work keeps its reading."""
+    from unittest.mock import patch
+    import list_dispatch as LD
+    import mod_work
+    mods = {"UtilityCreatures", "FlowWorks", "Ignition"}
+    title = ("UtilityCreatures: show the blind-cycle-1 scene repairs (load mid-command, re-drag the given-up pit, "
+             "per-cell FlowWorks reads) FAIL on a plant and PASS on the build at the scenes' first live run")
+    item = {"id": "RIMMANDRAKE_SHOW_UTILITYCREATURES_SCENE_REPAIRS_BOTH_WAYS_LIVE", "home": None, "kind": "task",
+            "effect": None, "live": None, "parent_home": None, "title": title}
+    r = mod_work.hold_reading(item, mods, None)
+    ok(r["names"] == ["UtilityCreatures"] and r["mod"] is None,
+       "the hold reading of a 'UtilityCreatures:' title that mentions FlowWorks names UtilityCreatures only (read %r)"
+       % (r,))
+    with patch.object(LD, "_held", side_effect=lambda m: ("OFF: %s" % m) if m == "UtilityCreatures" else None):
+        held = LD.held_work(_Obj(item), mods, None)
+    ok(held and "UtilityCreatures" in held, "a stop on the heading's mod holds the ticket (read %r)" % (held,))
+    with patch.object(LD, "_held", side_effect=lambda m: ("OFF: %s" % m) if m == "FlowWorks" else None):
+        held = LD.held_work(_Obj(item), mods, None)
+    ok(held is None, "a stop on a mod that the title only mentions does not hold it (read %r)" % (held,))
+    for t in ("When the hold on UtilityCreatures lifts: repair the art router",
+              "Repair the tool that refused creature art as FlowWorks"):
+        r = mod_work.hold_reading(dict(item, title=t), mods, None)
+        ok(r["names"] == [], "a title with no mod heading names no mod for the hold (%r read %r)" % (t, r))
+    r = mod_work.hold_reading(dict(item, title="Wrecked Machines: script scenes with FlowWorks"),
+                              mods | {"WreckedMachines"}, None)
+    ok(r["names"] == ["WreckedMachines"], "a spaced CamelCase heading reads the same (read %r)" % (r,))
+
+
 def main():
     for t in (t_a_mod_off_the_advancing_list_gets_no_tick_launch,
+              t_a_heading_mods_stop_holds_a_title_that_mentions_another,
               t_a_single_mod_heading_is_game_work,
               t_a_homeless_non_game_ticket_is_not_held_by_intake,
               t_list_home_offer_applies_the_one_mod_rule,

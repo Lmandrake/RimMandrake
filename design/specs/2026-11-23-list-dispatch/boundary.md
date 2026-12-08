@@ -99,8 +99,10 @@ the owner hold. `selftest_art_passes_game_pause.py` checks these cases.
   `t_a_run_carries_a_mod_only_when_mod_work_reads_the_ticket_as_that_mods`.
 - **a-title-only-mod-hold-blocks-workshop-and-codex-dispatch.** The owner hold gate uses the declared mod home
   and any mod paths. For a ticket with no home or an unplaced home and no mod path, a title that starts with
-  `Mod:` or `Mod (qualifier):` supplies the hold target if it names exactly one known mod. This covers a build
-  with a shared acceptance check and keeps an incidental mention out of the gate. An explicit pipeline home keeps
+  `Mod:` or `Mod (qualifier):` supplies that one mod as the hold target, whatever other mods the title mentions
+  (`mod_work.heading_head`; a title `UtilityCreatures: ... FlowWorks ...` was launched under `pipe off
+  UtilityCreatures` on 2026-12-08 when only a one-mod title held). This covers a build with a shared acceptance check.
+  An incidental mention, in a title with no mod heading or after the heading, is never a hold target. An explicit pipeline home keeps
   its authority over title-only evidence. The Workshop tick skips Work starts, Codex sends and landers for a held
   ticket. Hand sends read the same hold.
 - **a-check-that-holds-is-not-closed-while-a-run-holds-the-item.** An item whose check holds and that a live run, a
