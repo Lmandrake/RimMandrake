@@ -167,6 +167,11 @@ def t_read_only_offer_with_gemini_first_on_places_on_gemini():
         planned, = R.plan(snap)
         assert (planned["provider"], planned["machine"], planned["account"]) == ("Gemini", ARCH, GL.POOL), planned
 
+        review_offer = dict(offer, item="READ_REVIEW", is_review=True, test_proven=True, codex_kind="review")
+        review_snap = _snapshot(offers=[review_offer], policy=_policy(agy_leave=60.0), agy_source=_agy_source(85.0))
+        review, = R.plan(review_snap)
+        assert review["provider"] == "Gemini", review
+
         # End-to-end offer_rows -> plan for all three read-only ticket classes whose pick_model is opus.
         items = {}
         it_or = R.model.Item(f"{OR.TICKET_PREFIX}3D45A512E91E", 0)

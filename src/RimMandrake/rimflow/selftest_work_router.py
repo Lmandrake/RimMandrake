@@ -436,7 +436,8 @@ def t_agreement_joins_each_launch_to_the_last_plan_before_it():
 # right, because the log kept no reason. Each row keeps the plan's own `why`, cut to 200 characters.
 def t_plan_log_rows_keep_the_reason_of_the_plan():
     import tempfile
-    held = {"item": "T", "codex_only": False, "lane_hold": "the Work Desktop worker holds it (an open take)"}
+    reason = "the Work Desktop worker holds it (an open take): " + "ticket evidence " * 12
+    held = {"item": "T", "codex_only": False, "lane_hold": reason}
     s = snapshot(offers=[held, {"item": "U", "codex_only": True}])
     with tempfile.TemporaryDirectory() as tmp:
         path = os.path.join(tmp, "plan_log.jsonl")
@@ -444,7 +445,7 @@ def t_plan_log_rows_keep_the_reason_of_the_plan():
         with open(path, encoding="utf-8") as f:
             rows = {r["item"]: r for r in json.loads(f.readline())["rows"]}
     check.assertIsNone(rows["T"]["provider"])
-    check.assertIn("Work Desktop worker holds it", rows["T"]["why"])
+    check.assertEqual(rows["T"]["why"], reason[:200])
     check.assertTrue(rows["U"]["why"])
     check.assertLessEqual(len(rows["U"]["why"]), 200)
 
