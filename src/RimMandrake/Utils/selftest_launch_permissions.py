@@ -99,6 +99,87 @@ def t_shell_commands_keep_their_own_options():
           (sh(line), LP.shell_effort_sites(line)))
 
 
+def t_reused_exe_name_stays_scoped_to_its_branch():
+    # Multi-provider function reusing `exe` across elif branches (code_review_calibration.py shape):
+    # only the Claude branch is read as a Claude launch, never the agy branch.
+    gemini_then_claude = (
+        'import shutil, job_title as JT, effort as EF\n'
+        'def call(p):\n'
+        ' if p == "gemini":\n'
+        '  exe = shutil.which("agy") or "/x/agy"\n'
+        '  cmd = [exe, "--print", "q", "%s"]\n'
+        ' elif p == "claude":\n'
+        '  exe = shutil.which("claude") or "/x/claude"\n'
+        '  cmd = [exe, "-p", "q", "%s", *JT.title_args("Calibrate", "claims"), *EF.effort_args("opus")]\n'
+    ) % (F, F)
+    p1 = LP.Py(gemini_then_claude, "x.py")
+    check("agy branch before claude branch with shared exe name is not read as a Claude launch",
+          p1.sites() == [(8, S, "argv")]
+          and p1.effort_sites() == [(8, LP.E_YES)]
+          and p1.title_sites() == [(8, LP.T_YES)],
+          (p1.sites(), p1.effort_sites(), p1.title_sites()))
+
+    claude_then_gemini = (
+        'import shutil, job_title as JT, effort as EF\n'
+        'def call(p):\n'
+        ' if p == "claude":\n'
+        '  exe = shutil.which("claude") or "/x/claude"\n'
+        '  cmd = [exe, "-p", "q", "%s", *JT.title_args("Calibrate", "claims"), *EF.effort_args("opus")]\n'
+        ' elif p == "gemini":\n'
+        '  exe = shutil.which("agy") or "/x/agy"\n'
+        '  cmd = [exe, "--print", "q", "%s"]\n'
+    ) % (F, F)
+    p2 = LP.Py(claude_then_gemini, "x.py")
+    check("agy branch after claude branch with shared exe name is not read as a Claude launch",
+          p2.sites() == [(5, S, "argv")]
+          and p2.effort_sites() == [(5, LP.E_YES)]
+          and p2.title_sites() == [(5, LP.T_YES)],
+          (p2.sites(), p2.effort_sites(), p2.title_sites()))
+
+    outer_agy_reused = (
+        'import shutil\n'
+        'def call(p):\n'
+        ' exe = shutil.which("agy")\n'
+        ' if p == "claude":\n'
+        '  exe = shutil.which("claude")\n'
+        '  cmd = [exe, "-p", "q", "%s"]\n'
+        ' elif p == "gemini":\n'
+        '  cmd = [exe, "--print", "q"]\n'
+    ) % F
+    p3 = LP.Py(outer_agy_reused, "x.py")
+    check("elif branch inheriting outer agy exe does not inherit claude from sibling if branch",
+          p3.sites() == [(6, S, "argv")], p3.sites())
+
+    param_then_claude = (
+        'import shutil\n'
+        'def call(p, exe="agy"):\n'
+        ' if p == "gemini":\n'
+        '  cmd = [exe, "--print", "q"]\n'
+        ' elif p == "claude":\n'
+        '  exe = shutil.which("claude")\n'
+        '  cmd = [exe, "-p", "q", "%s"]\n'
+    ) % F
+    p4 = LP.Py(param_then_claude, "x.py")
+    check("earlier branch using parameter exe does not inherit later claude assignment",
+          p4.sites() == [(7, S, "argv")], p4.sites())
+
+    merged_branch_still_caught = (
+        'import shutil\n'
+        'def call(p):\n'
+        ' if p == "claude":\n'
+        '  exe = shutil.which("claude")\n'
+        ' else:\n'
+        '  exe = shutil.which("agy")\n'
+        ' cmd = [exe, "-p", "q"]\n'
+    )
+    p5 = LP.Py(merged_branch_still_caught, "x.py")
+    check("shared argv after if/else where one branch sets claude is still caught as a Claude launch",
+          p5.sites() == [(7, L, "argv")]
+          and p5.effort_sites() == [(7, LP.E_NO)]
+          and p5.title_sites() == [(7, LP.T_NO)],
+          (p5.sites(), p5.effort_sites(), p5.title_sites()))
+
+
 def t_flag_removal_reads_json_argv():
     with tempfile.TemporaryDirectory() as d:
         path = "launch.json"
@@ -280,6 +361,7 @@ def t_the_ssh_probe_is_plain_text():
 
 def main():
     for t in (t_a_launch_without_the_flag_is_red, t_shell_commands_keep_their_own_options,
+              t_reused_exe_name_stays_scoped_to_its_branch,
               t_flag_removal_reads_json_argv, t_a_closed_tool_list_is_its_own_answer, t_a_route_it_cannot_read_is_named,
               t_the_word_filter_keeps_every_form,
               t_an_exception_carries_its_reason, t_installed_and_running, t_the_one_launcher_adds_a_forgotten_flag,

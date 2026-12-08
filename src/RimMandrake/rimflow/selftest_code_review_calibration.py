@@ -186,6 +186,11 @@ def t_codex_leave_line_falls_through_to_next_open_provider():
           and (got_res2 or {}).get("provider") == "claude"
           and not any("agy" in os.path.basename(str(c[0])) for c in seen2),
           (rc2, len(seen2), st2, (got_res2 or {}).get("provider")))
+    claude_cmd = seen2[1] if len(seen2) > 1 else []
+    check("claude calibration stays walled with --tools '' and without --dangerously-skip-permissions",
+          "--tools" in claude_cmd and claude_cmd[claude_cmd.index("--tools") + 1] == ""
+          and "--dangerously-skip-permissions" not in claude_cmd,
+          claude_cmd)
 
 
 def t_codex_leave_line_falls_through_to_claude_when_gemini_is_at_its_line():

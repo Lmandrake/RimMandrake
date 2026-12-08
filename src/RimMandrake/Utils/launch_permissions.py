@@ -180,6 +180,79 @@ class Py:
                 return [got[-1].value]
         return []
 
+    def _chain(self, n, scope):
+        """Nodes from `scope` down to the statement containing `n` (inclusive)."""
+        cur = n if isinstance(n, ast.stmt) else self.up(n, ast.stmt)
+        if cur is None:
+            return []
+        path = []
+        while cur is not None:
+            path.append(cur)
+            if cur is scope:
+                break
+            cur = self.parent.get(cur)
+        path.reverse()
+        return path
+
+    @staticmethod
+    def _branch_slot(parent, child):
+        """Which statement list of `parent` holds `child`, or None."""
+        for attr in ("body", "orelse", "finalbody"):
+            seq = getattr(parent, attr, None)
+            if isinstance(seq, list) and child in seq:
+                return attr
+        for kind, attr in (("handler", "handlers"), ("case", "cases")):
+            seq = getattr(parent, attr, None)
+            if isinstance(seq, list) and child in seq:
+                return (kind, seq.index(child))
+        return None
+
+    def _mutually_exclusive(self, chain_a, chain_u):
+        """True when statement `a` and statement `u` live in mutually exclusive branches of a common ancestor."""
+        i, limit = 0, min(len(chain_a), len(chain_u))
+        while i < limit and chain_a[i] is chain_u[i]:
+            i += 1
+        if i == 0 or i >= len(chain_a) or i >= len(chain_u):
+            return False
+        lca, sa, su = chain_a[i - 1], self._branch_slot(chain_a[i - 1], chain_a[i]), self._branch_slot(chain_u[i - 1], chain_u[i])
+        if isinstance(lca, ast.If):
+            return {sa, su} == {"body", "orelse"}
+        if isinstance(lca, ast.Try) or (hasattr(ast, "TryStar") and isinstance(lca, ast.TryStar)):
+            if isinstance(sa, tuple) and sa[0] == "handler":
+                return (isinstance(su, tuple) and su[0] == "handler" and sa != su) or su == "orelse"
+            if isinstance(su, tuple) and su[0] == "handler":
+                return sa == "orelse"
+        if hasattr(ast, "Match") and isinstance(lca, ast.Match):
+            return isinstance(sa, tuple) and isinstance(su, tuple) and sa != su
+        return False
+
+    def reaching(self, name, node, scope):
+        """The values bound to `name` that can reach `node` in `scope`, else at module level."""
+        before = self.line(node)
+        use_chain = self._chain(node, scope)
+        spine = {(id(use_chain[i]), self._branch_slot(use_chain[i], use_chain[i + 1]))
+                 for i in range(len(use_chain) - 1)}
+        spine = {k for k in spine if k[1] is not None}
+        local = self.binds.get((id(scope), name), [])
+        if local:
+            cands = []
+            for g in local:
+                if before is not None and g.lineno >= before:
+                    continue
+                g_chain = self._chain(g, scope)
+                if use_chain and g_chain and self._mutually_exclusive(g_chain, use_chain):
+                    continue
+                cands.append((g, g_chain))
+            killer = max((g.lineno for g, gc in cands
+                          if len(gc) >= 2 and (id(gc[-2]), self._branch_slot(gc[-2], gc[-1])) in spine),
+                         default=-1)
+            return [g.value for g, _ in cands if g.lineno >= killer]
+        if scope is not self.tree:
+            mod = self.binds.get((id(self.tree), name), [])
+            if mod:
+                return [mod[-1].value]
+        return []
+
     def is_claude(self, n, scope, depth=0):
         if isinstance(n, ast.Constant):
             return isinstance(n.value, str) and bool(PROGRAM.search(n.value))
@@ -188,7 +261,7 @@ class Py:
         if isinstance(n, ast.Name):
             if CLAUDEISH.match(n.id):
                 return True
-            return depth < 3 and any(self.mentions(v) for v in self.assigned(n.id, scope, self.line(n)))
+            return depth < 3 and any(self.mentions(v) for v in self.reaching(n.id, n, scope))
         return isinstance(n, (ast.Call, ast.BoolOp)) and self.mentions(n)
 
     @staticmethod
