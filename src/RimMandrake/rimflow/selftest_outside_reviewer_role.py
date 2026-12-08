@@ -122,20 +122,20 @@ def main():
           % (len(lines), "" if not bad else ": " + "; ".join(sorted(set(bad)))))
 
     import outside_review_lander as L
-    outs = []
-    for k in ("rulings digest", "def audit"):
-        outs += re.findall(r"`((?:design|infrastructure)/[^`\s]+\.md)`", field(secs.get(k, ""), "Output") or "")
     found = "- animal-density a.xml:3 BiomeDef : no animal spawns\n\nread: 2 XML files; findings: 1; could not look: 0\n"
-    zero = "No findings.\n\nread: 2 XML files; findings: 0; could not look: 0\n"
-    landed_alone = []
-    for p in outs:
-        p = p.replace("<Mod>", "Pyrelands")
-        if L.allowed(p) or L.zero_finding_audit(p, found) or (p.startswith(L.DEF_AUDIT) and "<" not in p
-                                                               and not L.zero_finding_audit(p, zero)):
-            landed_alone.append(p)
-    check(len(outs) >= 2 and not landed_alone,
+    zero = "No findings.\nread: 2 XML files; findings: 0; could not look: 0\n"
+    wrong_reach = []
+    for k in ("rulings digest", "def audit"):
+        outs = re.findall(r"`((?:design|infrastructure)/[^`\s]+\.md)`", field(secs.get(k, ""), "Output") or "")
+        if not outs:
+            wrong_reach.append("%s has no Markdown output path" % k)
+        for p in outs:
+            p = p.replace("<Mod>", "Pyrelands")
+            if L.allowed(p) or L.zero_finding_audit(p, found) or L.zero_finding_audit(p, zero) != (k == "def audit"):
+                wrong_reach.append(p)
+    check(not wrong_reach,
           "reaches: the digest and an audit with a finding wait for a reader; an audit with zero findings lands"
-          + ("" if not landed_alone else ": " + ", ".join(landed_alone)))
+          + ("" if not wrong_reach else ": " + ", ".join(wrong_reach)))
 
     if "rulings digest" in secs:
         planted = text.replace(secs["rulings digest"], re.sub(r"(?m)^- Stop: .+(?:\n  .+)*\n", "",

@@ -636,6 +636,19 @@ def t_a_zero_finding_def_audit_lands():
         code, r = w.tick()
         check(by(r, "DEF_AUDIT_Z1")["class"] == "landed" and len(w.pubs) == 1,
               "a second beat reads it landed and publishes nothing", (by(r, "DEF_AUDIT_Z1"), len(w.pubs)))
+        report = AUD + "Z1.md"
+        git(w.rev, "fetch", "-q", "origin", "main")
+        git(w.rev, "checkout", "-q", "-B", "w-DEF_AUDIT_DELETE", "origin/main")
+        git(w.rev, "rm", "--", report)
+        git(w.rev, "commit", "-qm", "outside review: delete a zero-finding audit")
+        git(w.rev, "push", "-q", "origin", "HEAD:refs/heads/outside-review/DEF_AUDIT_DELETE")
+        git(w.rev, "checkout", "-q", "main")
+        code, r = w.tick()
+        deleted = by(r, "DEF_AUDIT_DELETE")
+        check(deleted["class"] == "waits" and report in deleted["why"],
+              "a deleted audit report waits, named with its path", deleted)
+        check(w.origin_text(report) == z1, "the deleted report stays unchanged on main", w.origin_text(report))
+
         z3 = z1.replace("Z1", "Z3")
         w.branch("DEF_AUDIT_Z3", {AUD + "Z3.md": z3})
         tip = git(w.origin, "rev-parse", "refs/heads/outside-review/DEF_AUDIT_Z3").strip()
