@@ -4718,3 +4718,10 @@ Outcome: CLEAN
 - what: Read both files whole against `whole-job-routing/boundary.md`, `seat_restart.py`, and `selftest_restart_tidy_live_run.py`. `selftest_whole_jobs.py` passed all 26 tests with isolated temporary state, covering 25 of 25 promises. `restart-tidy-live-run/boundary.md` matches `RUN_UNITS` and `seat_restart.py`. `selftest_restart_tidy_live_run.py` passed all 13 checks, covering 2 of 2 promises. Marked both files clean at `44f5d5c9f4e`. `gemini_scan_census.py` reads `RESULT: 0 left of 2297 matched`.
 - landed: main (with this log entry and 2 clean records)
 - machine: nothing
+
+
+## RIMMANDRAKE_LIST_PIPELINE_PARAMETERS_BY_HOW_WELL_KNOWN   2026-12-07 19:47 PST
+- result: LANDED
+- sha: cf640f56a279ececaf267e446e26e249699573ac
+- outcome check: holds
+- machine: MT-515497 (slot-3)
