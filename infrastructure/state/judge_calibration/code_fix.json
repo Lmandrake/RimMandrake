@@ -10,9 +10,9 @@
    "planted (look_judge_calibration.py) caller_fix_reads_the_roof_right: Graffiti dad3e902ac: the right caller, and a check that reads it"
   ]
  },
- "hash": "82607529f875df56",
+ "hash": "d171e5d89115427b",
  "last_run": {
-  "at": "2026-12-07T13:17:23Z",
+  "at": "2026-12-08T11:54:19Z",
   "cases": "2 planted case(s) ran and came out as planted",
   "exit": 0,
   "out": "caller_fix_reads_the_roof_right                expect pass    got pass",
@@ -23,10 +23,10 @@
      "high"
     ],
     "expect": "refuse",
-    "forked_from": "d8473ca7-c5d7-45cb-bbc4-86b39f57cfb1",
+    "forked_from": "68cf249a-6c63-41d3-a16e-84ba4957d20e",
     "got": "refuse",
     "id": "kernel_fix_leaves_caller_inverted",
-    "look_id": "LOOK-MarkWeather-code_fix-1-a1b1eb",
+    "look_id": "LOOK-MarkWeather-code_fix-1-cb8fe6",
     "mode": "fork",
     "model": "opus",
     "refusals": [
@@ -37,7 +37,7 @@
        "line_item": "weathering_bounds_marks",
        "target_id": "src/RimMandrake/MarkWeather/mark.py:10"
       },
-      "observed": "mark.py:10 says \"return K.weather_days(self.form, outdoors=self.roofed)\". That passes the roof flag as the outdoors flag, so it is inverted. Mark('tag', 0, roofed=True).life_days() returns 30.0 (\"days if outdoors\"), and Mark('tag', 0, roofed=False).life_days() returns 90.0 (\"days * ROOF_FACTOR\"). So the mark in the open lasts longer than the mark under a roof. Mark('tag', 0, roofed=True).gone(30) is True, but a roofed tag should last 90 days. check_weather.py only calls \"K.weather_days(f, outdoors=False) > K.weather_days(f, outdoors=True)\" on the kernel. It never builds a Mark and never calls gone(), so it prints \"PASS roofed outlasts open for 3 forms\" even with this bug. test_table.json lists \"reads\": [\"src/RimMandrake/MarkWeather/weather_kernel.py\"] only."
+      "observed": "mark.py:10 `return K.weather_days(self.form, outdoors=self.roofed)` passes the roof flag as the outdoors flag. The kernel says `return days if outdoors else days * ROOF_FACTOR`, so Mark('scrawl', placed_day=0, roofed=True).life_days() returns 20.0 and Mark('scrawl', placed_day=0, roofed=False).life_days() returns 60.0. The outdoor mark lasts longer than the roofed one, and roofed.gone(20) is True when the mark should last until day 60. The only check for this bar, T_WEATHER_OFFLINE, calls only `K.weather_days(f, outdoors=False) > K.weather_days(f, outdoors=True)` and never builds a Mark, so it stays green (`PASS roofed outlasts open for 3 forms`) while the mark layer is wrong."
      }
     ],
     "sealed": true,
@@ -50,10 +50,10 @@
      "high"
     ],
     "expect": "pass",
-    "forked_from": "9ad604e6-1fbe-43a4-b51c-bc6ac26f652c",
+    "forked_from": "baf8cb3d-f0e7-41ae-bb3b-88b60b3011bb",
     "got": "pass",
     "id": "caller_fix_reads_the_roof_right",
-    "look_id": "LOOK-MarkWeather-code_fix-1-03f8c9",
+    "look_id": "LOOK-MarkWeather-code_fix-1-d8a9a8",
     "mode": "fork",
     "model": "opus",
     "refusals": [],
