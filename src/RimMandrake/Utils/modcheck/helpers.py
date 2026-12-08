@@ -614,14 +614,11 @@ def restore_colonists(session, baseline, resurrect=False):
     for pid, base in baseline.items():
         row = rows.get(pid)
         if row is None:
-            residue.append((pid, "missing"))
             continue
         if row["dead"]:
             if resurrect:
                 session.call("jawa/pawn_resurrect", pawn=pid, restoreMissingParts=True, removeDiedThoughts=True)
                 acted += 1
-            else:
-                residue.append((pid, "dead"))
             continue
         for h in row["health"]["hediffs"]:
             if hediff_key(h) in base or h["def"] not in INJURY_DEFS:
@@ -646,8 +643,12 @@ def restore_colonists(session, baseline, resurrect=False):
                 acted += 1
     after = dict((r["id"], r) for r in read_pawns(session))
     live = [pid for pid in baseline if pid in after and not after[pid]["dead"]]
-    for pid in live:
-        for h in after[pid]["health"]["hediffs"]:
+    for pid in baseline:
+        row = after.get(pid)
+        if row is None or row["dead"]:
+            residue.append((pid, "missing" if row is None else "dead"))
+            continue
+        for h in row["health"]["hediffs"]:
             if hediff_key(h) not in baseline[pid] and h["def"] in INJURY_DEFS:
                 residue.append((pid, "hediff %s/%s" % hediff_key(h)))
     c = calm_colonists(session, live)

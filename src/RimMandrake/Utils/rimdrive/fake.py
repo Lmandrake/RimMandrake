@@ -344,12 +344,20 @@ class FakeWorld(object):
         if "colonists_blind" in self.modes:
             return {"success": False, "message": "colonists_blind"}
         cur = getattr(self, "current_map", 0)
-        rows = [{"pawnId": p["id"], "name": p["id"], "dead": p["dead"], "humanlike": True, "factionIsPlayer": True,
-                 "mapIndex": p.get("map", cur)}
-                for p in self.pawns.values() if not p["dead"] and p["isPlayer"] and p["intelligence"] == "Humanlike"]
+        rows = []
+        for p in self.pawns.values():
+            if not p["isPlayer"] or p["intelligence"] != "Humanlike":
+                continue
+            index = p.get("map", cur)
+            is_slave = p.get("isSlave", False)
+            rows.append({"pawnId": p["id"], "name": p["name"], "dead": p["dead"],
+                         "humanlike": True, "factionIsPlayer": True, "mapIndex": index,
+                         "mapUniqueId": p.get("mapUniqueId", index), "spawned": p["spawned"],
+                         "isColonist": p.get("isColonist", not is_slave), "isSlave": is_slave})
         errs = [{"pawnId": "Broken1", "mapIndex": 1, "reason": "NullReferenceException"}] \
             if "roster_read_error" in self.modes else []
-        return {"success": True, "maps": 2, "count": len(rows), "colonists": rows, "readErrors": errs}
+        return {"success": True, "maps": len(getattr(self, "maps", [0])), "count": len(rows),
+                "colonists": rows, "readErrors": errs}
 
     def _t_jawa_pawn_traits(self, pawn=None, action="list", trait=None, degree=0, **_):
         """The companion's jawa/pawn_traits reply shape (JawaBenchPawnTools.cs): traits[] of {def, degree} after the act,

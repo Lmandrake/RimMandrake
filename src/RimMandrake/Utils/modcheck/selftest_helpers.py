@@ -41,6 +41,24 @@ def messy():
 
 
 def main():
+    w = FakeWorld(pawns=[pawn_row("Col1")])
+    roster = w.call("jawa/colonists_every_map")
+    check("fake companion reports one loaded map", roster["maps"] == 1, str(roster))
+    row = roster["colonists"][0]
+    check("fake companion emits the full colonist row",
+          row == {"pawnId": "Col1", "name": "Col1", "mapIndex": 0, "mapUniqueId": 0,
+                  "dead": False, "humanlike": True, "factionIsPlayer": True, "isColonist": True,
+                  "isSlave": False, "spawned": True}, str(row))
+
+    class RefusesResurrection(FakeWorld):
+        def _t_jawa_pawn_resurrect(self, **params):
+            return {"success": False, "resurrected": False}
+
+    w = RefusesResurrection(pawns=[pawn_row("Col1", dead=True)])
+    restored = H.restore_colonists(w, {"Col1": set()}, resurrect=True)
+    check("a refused resurrection leaves dead baseline residue",
+          not restored.verified and ("Col1", "dead") in restored.residue, str(restored.as_dict()))
+
     # --- sanity probe: the verifier CAN fail
     w = messy()
     p = H.assert_bland(w)

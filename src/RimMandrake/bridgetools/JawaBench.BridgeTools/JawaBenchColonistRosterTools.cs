@@ -20,8 +20,9 @@ namespace JawaBench.BridgeTools
             "jawa/colonists_every_map",
             Description =
                 "READ ONLY. The player faction's humanlike pawns (colonists and slaves) on every map, read on the main " +
-                "thread. Use it instead of rimworld/list_colonists currentMapOnly=false, which RimWorld 1.7 refuses off " +
-                "the main thread ('Accessing map pawns off main thread'). Pawns in caravans or on the world are not on a map " +
+                "thread, including dead pawns whose corpses are on a map. Use it instead of rimworld/list_colonists " +
+                "currentMapOnly=false, which RimWorld 1.7 refuses off the main thread ('Accessing map pawns off main " +
+                "thread'). Pawns in caravans or on the world are not on a map " +
                 "and are not listed.",
             ResultDescription =
                 "success, maps (count of maps read), count, colonists[] with pawnId (bare ThingID), name, mapIndex, " +
@@ -39,17 +40,20 @@ namespace JawaBench.BridgeTools
                 var player = Faction.OfPlayer;
                 var rows = new List<object>();
                 var readErrors = new List<object>();
+                var seen = new HashSet<string>();
+                var corpses = new List<Corpse>();
                 int maps = 0;
                 foreach (var map in Find.Maps)
                 {
                     if (map == null || map.mapPawns == null) continue;
                     maps++;
-                    foreach (var p in map.mapPawns.PawnsInFaction(player))
+                    void AddPawn(Pawn p)
                     {
-                        if (p == null) continue;
+                        if (p == null) return;
                         try
                         {
-                            if (p.RaceProps == null || !p.RaceProps.Humanlike) continue;
+                            if (p.Faction != player || p.RaceProps == null || !p.RaceProps.Humanlike) return;
+                            if (!seen.Add(p.ThingID)) return;
                             rows.Add(new
                             {
                                 pawnId = p.ThingID,
@@ -69,6 +73,14 @@ namespace JawaBench.BridgeTools
                             readErrors.Add(new { pawnId = p.ThingID, mapIndex = map.Index, reason = ex.GetType().Name + ": " + ex.Message });
                         }
                     }
+                    foreach (var p in map.mapPawns.PawnsInFaction(player))
+                        AddPawn(p);
+
+                    corpses.Clear();
+                    ThingOwnerUtility.GetAllThingsRecursively(map, ThingRequest.ForGroup(ThingRequestGroup.Corpse),
+                        corpses, true);
+                    foreach (var corpse in corpses)
+                        AddPawn(corpse?.InnerPawn);
                 }
                 return new { success = true, maps, count = rows.Count, colonists = rows, readErrors };
             }, cancellationToken).ConfigureAwait(false);
