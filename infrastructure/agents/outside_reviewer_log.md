@@ -4891,3 +4891,10 @@ Outcome: CLEAN
 - what: Read both files whole against their pages, code, and tests. `selftest_route_down.py` passed 9 of 9 unit tests (`selftest_accept_route_down.py` passed 6 of 6 acceptance scenarios) with clean temp-dir isolation and no live writes; logged one minor doc nit on `design/specs/2026-12-07-one-decider/polish.md` (`a_failed_scratch_clone_never_marks_a_route` at L68-L71 sits under `## Offline simulation: yes` instead of `## PROMISES`). `design/specs/2026-12-01-work-router-gemini/boundary.md` matches `gemini_lane.py`, `codex_lane.py` (`retire_closed_unpicked`), and `selftest_gemini_lane.py` (`boundary_check.py`: 30 of 30 covered; all 33 tests pass). Marked both clean at `6a31d387db7`.
 - landed: main (2 clean records, polish note, and this log entry)
 - machine: nothing
+
+## RIMMANDRAKE_READ_FIX_FBA31D573B_WITH_FRESH_EYES   Mon Dec  7 23:16:34 PST 2026
+- files: src/RimMandrake/rimflow/handoff_routes.json, src/RimMandrake/rimflow/selftest_accept_closed_dependency.py, src/RimMandrake/rimflow/selftest_closed_dependency.py
+- result: CLEAN
+- what: Read all three files whole against `design/specs/2026-12-06-close-handoff/boundary.md`, `design/specs/2026-12-07-one-decider/closed_dependency_boundary.md`, and `list_dispatch.py`. `handoff_routes.json` routes `blocked on a dropped item` to `Conductor` via `dropped-dependency` without shadowing or disturbing close-handoff routes (`selftest_handoff_record_close.py` 5/5 pass, `selftest_handoff_record.py` ALL PASS). `boundary_check.py` covered 4 of 4 promises on `closed_dependency_boundary.md`; `selftest_closed_dependency.py` passed 4/4 and `selftest_accept_closed_dependency.py` passed 5/5 with clean temp-dir isolation and no live writes. Logged one minor nit on `design/specs/2026-12-07-one-decider/polish.md` (unused `chain_stuck` fixture/comment in `lost_next_step`). Marked all three files clean at `d670ee4ca0b`.
+- landed: main (3 clean records, polish note, and this log entry)
+- machine: nothing
