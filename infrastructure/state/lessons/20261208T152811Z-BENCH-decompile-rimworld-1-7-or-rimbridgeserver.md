@@ -1,0 +1,3 @@
+To decompile a RimWorld 1.7 or RimBridgeServer DLL on Archmagi: the Windows ilspycmd 8.2 crashes (Version fieldCount), and the Windows dotnet SDK cannot install ilspycmd 11. Install it with WSL dotnet into agent storage: DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1 DOTNET_ROOT=~/.dotnet ~/.dotnet/dotnet tool install --tool-path <agent storage>/python/ilspycmd ilspycmd, then run <that path>/ilspycmd -p -o <out> <dll> with the same two variables. The 1.7 host code is in RimWorld.dll, Waylith*.dll and UnityStubs.dll in the game root.
+item: RIMMANDRAKE_FIX_STEVE_TWO_SCREENSHOT_NEVER_WRITTEN_ON_WAYLITH
+home: infrastructure/state/facts/tool_traps.md
