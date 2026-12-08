@@ -4455,7 +4455,7 @@ def route_hand_launch(args, env, *, model_stated=False, router_fx=None):
     """Ask the work router for a hand-launch route when `router.binds` is on (Step 3).
 
     Returns:
-      - None when this machine is SteveDesktop (the router's inputs are on Archmagi), or when `router.binds` is off, or when the caller already carries a router decision
+      - None when `router.binds` is off (it reads off on SteveDesktop: work_router.router_binds_on), or when the caller already carries a router decision
         (`RM_ROUTER_DECIDED=1` or a mod version run resume carrying `RM_MOD_VERSION_ROUTE`).
       - `{"ok": True, "route": <route dict>}` when the router grants a route (keeping any stated `--model`).
       - `{"ok": False, "why": <reason>, "route": <wait dict>}` when the router refuses/waits (hold, stop,
@@ -4469,23 +4469,12 @@ def route_hand_launch(args, env, *, model_stated=False, router_fx=None):
     rfx = dict(HAND_ROUTER_FX or {})
     if router_fx:
         rfx.update(router_fx)
-    if "on_stevedesktop" in rfx:
-        away = bool(rfx["on_stevedesktop"]() if callable(rfx["on_stevedesktop"]) else rfx["on_stevedesktop"])
-    else:
-        import control as C
-        import control_snapshot as CS
-        away = CS.is_stevedesktop() and not C.test_process()
-    if away:
-        # The router reads the account plan and the machine notices, which live on Archmagi only. SteveDesktop holds
-        # no machine.stevedesktop.json, so it read its own gate as COULD NOT LOOK and refused every Claude start
-        # (6:46 and 6:52 AM PST 2026-12-08). A launch here keeps its stated pick; Archmagi's launcher routes the
-        # launches that it sends here and carries RM_ROUTER_DECIDED.
-        return None
     import work_router as WR
+    fx_on = {k: rfx[k] for k in ("on_stevedesktop",) if k in rfx}
     if "router_binds" in rfx:
-        on = bool(rfx["router_binds"]() if callable(rfx["router_binds"]) else rfx["router_binds"])
-    else:
-        on, _ = WR.router_binds_on()
+        value = rfx["router_binds"]
+        fx_on["router_binds"] = (lambda: bool(value() if callable(value) else value))
+    on, _ = WR.router_binds_on(fx_on or None)
     if not on:
         return None
     pin_machine = getattr(args, "host", None)

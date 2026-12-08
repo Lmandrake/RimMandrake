@@ -360,7 +360,7 @@ def route_fresh_read(root, sha, paths, *, hand=None, maker_sessions=None, router
         on = bool(rfx["router_binds"]() if callable(rfx["router_binds"]) else rfx["router_binds"])
         why = "on" if on else "router.binds is off"
     else:
-        on, why = WR.router_binds_on()
+        on, why = WR.router_binds_on({k: rfx[k] for k in ("on_stevedesktop",) if k in rfx} or None)
     if not on:
         return {
             "bound": False, "provider": "Codex", "model": beside.READER_MODEL, "effort": None,

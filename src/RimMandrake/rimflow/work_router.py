@@ -1014,7 +1014,17 @@ def _resolve_offer_route_model(prov, offer, *, agy_claude=False):
 
 
 def router_binds_on(fx=None):
-    """-> (on, why) from the control store's `router.binds` switch (delegates to list_dispatch.router_binds_on)."""
+    """-> (on, why) from the control store's `router.binds` switch (delegates to list_dispatch.router_binds_on).
+    Off on SteveDesktop: the router reads the account plan and each machine's notice, which live on Archmagi only, so
+    a router asked there read its own machine's gate as COULD NOT LOOK and refused every Claude start and every fresh
+    read (6:46 and 6:52 AM PST 2026-12-08). Archmagi's launcher decides, and carries RM_ROUTER_DECIDED to this machine."""
+    away = (fx or {}).get("on_stevedesktop")
+    if away is None:
+        import control as C
+        import control_snapshot as CS
+        away = CS.is_stevedesktop() and not C.test_process()
+    if away:
+        return False, "this machine is SteveDesktop: the router's inputs are on Archmagi, which decides"
     return LD.router_binds_on(fx)
 
 

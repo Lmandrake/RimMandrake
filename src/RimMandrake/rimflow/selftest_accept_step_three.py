@@ -530,6 +530,12 @@ def remote_leg_carries_the_decision():
     assert DH.route_hand_launch(args, {}, model_stated=True, router_fx=dict(router_fx, on_stevedesktop=True)) is None
     refused = DH.route_hand_launch(args, {}, model_stated=True, router_fx=dict(router_fx, on_stevedesktop=False))
     assert refused is not None and refused["ok"] is True, refused
+    # the fresh reader and the other callers read the same switch: off on SteveDesktop, a plain reason
+    on, why = R.router_binds_on({"on_stevedesktop": True})
+    assert on is False and "SteveDesktop" in why, (on, why)
+    fr = FR.route_fresh_read(Path(REPO), "1234567890abcdef", ["src/RimMandrake/rimflow/work_router.py"],
+                             router_fx={"skip_git_makers": True, "on_stevedesktop": True})
+    assert fr["bound"] is False and fr["provider"] == "Codex", fr
 
 
 def an_unread_gate_says_could_not_look():
