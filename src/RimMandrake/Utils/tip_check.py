@@ -77,12 +77,16 @@ def revert_offer(tree, base, tip, row, changed):
     return "git revert --no-edit " + " ".join(s[:12] for s in shas), touched or ["(the whole range)"]
 
 
+class TicketNotFiled(RuntimeError):
+    """The fix ticket of a red check could not be filed; the next run files it again."""
+
+
 def ticket(top, test, text, say=print):
     """The one fix ticket of a red check, a fixed name per check: spawn it, or note the red on it when it exists
     (a closed one is reopened first). The alarm of a NEW red calls it, and so does a red already red on main
     (tip_check_red_on_main_files_its_fix_ticket), so that no window has to notice a red for its repair to start.
-    -> True when the ticket was filed or noted, False when it was not (a selftest, not the door's clone, or a filing
-    error: the next run files it again)."""
+    -> True when the ticket was filed or noted, False when this is a selftest or not the door's clone; raises TicketNotFiled when the
+    filing failed (the next run files it again)."""
     if os.environ.get("RM_UNDER_SELFTEST") or not P.holds_the_door(top) or P.kept_root(top) is None:
         return False
     sys.path.insert(0, os.path.join(HERE, "..", "rimflow"))
@@ -100,7 +104,7 @@ def ticket(top, test, text, say=print):
         file_fix(run_cli, item, test, text, parent, say=say)
     except (OSError, subprocess.SubprocessError, ValueError, KeyError) as e:
         say("tip_check: the ticket %s could not be filed: %s" % (item, e))
-        return False
+        raise TicketNotFiled(str(e)) from e
     return True
 
 
@@ -116,7 +120,10 @@ def alarm(top, test, why, revert, say=print):
         incident.signal({"incident": {"enabled": True}}, "tip:red:" + test, text, time.time())
     except (OSError, RuntimeError, ValueError) as e:
         return "could not record the tip check incident for %s: %s" % (test, e)
-    ticket(top, test, text, say=say)
+    try:
+        ticket(top, test, text, say=say)
+    except TicketNotFiled:
+        pass        # said by ticket(); the incident is recorded, and the check stays alarmed for the next run
     return None
 
 
@@ -418,9 +425,12 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
                     # tip_check_red_on_main_files_its_fix_ticket: a red already red on main holds no pointer and offers
                     # no revert, but its repair still starts here (selftest_start_check sat red on main from 2026-12-08
                     # 03:37Z with no ticket: nobody noticed). The ticket stays until the check reads green (the clear).
-                    if ticket_fn(top, t, "red on the tip check at origin/main %s, already red on main: %s"
-                                 % (tip[:12], " | ".join(P.red_reading(out) or ["no FAIL line"])), say=say):
-                        state["alarmed"][t] = fix_item(t)
+                    try:
+                        if ticket_fn(top, t, "red on the tip check at origin/main %s, already red on main: %s"
+                                     % (tip[:12], " | ".join(P.red_reading(out) or ["no FAIL line"])), say=say):
+                            state["alarmed"][t] = fix_item(t)
+                    except TicketNotFiled:
+                        reading["unrecorded"].append(t)     # the check stays out of state.alarmed: the next run files it
                 continue
             new.append(t)
             state.setdefault("new_reds", {})[t] = out
