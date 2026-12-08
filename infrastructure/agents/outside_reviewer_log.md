@@ -6282,3 +6282,12 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-11-19-stage-ceiling/boundary.md` whole against `maturation_dispatch.py` (`card_look_tokens`, `stage_spent`, `unmeasured_units`, `arrivals`, `offline_tokens`), `judge_beside.py` (`card_launch_runner`, `_write_unit_spend`, `_process_spend`, `finalize_spend`), and `selftest_stage_ceiling_arrival.py`. Verified `boundary_check.py` covers `13 of 13` promises (including the two added card-look spend promises `a-card-look-counts-its-measured-spend-not-its-cap` and `an-incomplete-card-look-stays-unmeasured`), `selftest_stage_ceiling_arrival.py` passed (`PASS`, including `selftest_stage_ceiling_tokens.py` 13/13 and `selftest_stage_ceiling_never_started.py` 6/6 + 4/4), and `code_review_status.py check src/RimMandrake/rimflow/maturation_dispatch.py` read `CLEAN` (`RC=0`). Non-significant LIMITS/`polish.md` staleness nits are already recorded on `design/specs/2026-11-19-stage-ceiling/polish.md`. Marked clean at `818ddfcce6c`. `gemini_scan_census.py` now reads `RESULT: 0 left of 2357 matched`.
 - landed: main (1 clean record and this log entry)
 - machine: Archmagi (WSL); nothing
+
+
+## PREFLIGHT   Tue Dec  8 15:14:38 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `IN SYNC 7a026d672`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on closed `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2357 matched`: read 2162, flagged 195), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 unique mods with `About/About.xml` under `src/`, 0 missing on main). No job left across Kinds 1 through 5.
+- landed: main (with this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
