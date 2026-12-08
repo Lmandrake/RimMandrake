@@ -3487,7 +3487,7 @@ def c_seats(now, rules, ctx):
         try:
             sch = D.load_schedule()
         except Exception as e:  # noqa: BLE001 - unreadable schedule/store is blind below; the error is its cause
-            sch, sch_err = None, ": %s: %s" % (type(e).__name__, str(e)[:200])
+            sch, sch_err = None, ": %s: %s" % (type(e).__name__, e)
     if why is None and not (isinstance(sch, dict) and isinstance(sch.get("seats"), dict)):
         why = "dispatcher_schedule.json missing or torn" + sch_err
     worst, per, cause = 0, {}, "none"
