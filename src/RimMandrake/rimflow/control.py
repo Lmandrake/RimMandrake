@@ -1353,8 +1353,6 @@ ROUTE_REASON_KINDS = ("missing_program", "missing_signin", "canary_failed")
 # budget: danger=probing a sick machine on every tick (60 s or faster) adds repeated process/SSH load to a machine
 # budget: already in trouble; 300 s spaces probes per marked route while reopening promptly once repaired.
 ROUTE_PROBE_SPACING_S = 300
-# budget: danger=a hung version check or stat holds the tick loop; 15 s bounds each cheap probe command.
-ROUTE_PROBE_TIMEOUT_S = 15
 
 _HARNESS_MAP = {
     "agy": "agy",
@@ -1647,11 +1645,16 @@ def _default_program(harness):
     return shutil.which(h) or h
 
 
-def probe_route(mark, *, runner=None, stat_fn=None, canary_fn=None, timeout_s=ROUTE_PROBE_TIMEOUT_S):
+def probe_route(mark, *, runner=None, stat_fn=None, canary_fn=None, timeout_s=None):
     """Run one cheap probe for a marked route: program answers its version and sign-in file exists.
 
     -> (True, detail) if healthy, else (False, cause).
     """
+    if timeout_s is None:
+        utils = os.path.abspath(os.path.join(HERE, "..", "Utils"))
+        sys.path.insert(0, utils) if utils not in sys.path else None
+        import time_budget
+        timeout_s = time_budget.CALL_S
     h = normalize_harness(mark["harness"])
     run_cmd = runner or subprocess.run
     has_file = stat_fn or os.path.isfile
@@ -3963,12 +3966,11 @@ def show(mod=None, p=None, now=None, as_json=False):
             out.append("system faults 24 h: %s %d (alarm at %d; void spend is not the mod's)" % (r["mod"], r["n"],
                                                                                                  FAULT_LIMIT))
     try:
-        down_routes = route_marks(p=p, only_down=True)
-    except Exception:  # noqa: BLE001
-        down_routes = []
-    for rm in down_routes:
-        out.append("route down: %s/%s/%s: %s (since %s; probe: %s)" % (
-            rm["machine"], rm["harness"], rm["account"], rm["cause"], pac(rm["marked_at"]), rm["probe"]))
+        for rm in route_marks(p=p, only_down=True):
+            out.append("route down: %s/%s/%s: %s (since %s; probe: %s)" % (
+                rm["machine"], rm["harness"], rm["account"], rm["cause"], pac(rm["marked_at"]), rm["probe"]))
+    except Exception as e:  # noqa: BLE001
+        out.append("routes down: COULD NOT LOOK (%s: %s)" % (type(e).__name__, e))
     out += flags
     if rd:
         out.append("tick last read %s" % rd.get("at_pac", UNM))

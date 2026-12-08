@@ -623,21 +623,18 @@ def _active_route_marks(snapshot):
     if "route_marks" in snapshot:
         return [m for m in (snapshot.get("route_marks") or ()) if isinstance(m, dict) and m.get("state") == "down"]
     import control as C
-    try:
-        on, _ = C.route_marks_enabled()
-        return C.route_marks(only_down=True) if on else []
-    except Exception:  # noqa: BLE001 - unreadable marks do not crash plan()
-        return []
+    on, _ = C.route_marks_enabled()
+    return C.route_marks(only_down=True) if on else []
 
 
 def _route_mark_for(marks, machine, provider, account=None):
     if not marks:
         return None
-    import control as C
-    try:
-        return C.route_down_mark(machine, provider, account, marks=marks)
-    except C.Refused:
+    prov_key = str(provider or "").strip().lower()
+    if prov_key not in ("agy", "gemini", "codex", "claude"):
         return None
+    import control as C
+    return C.route_down_mark(machine, prov_key, account, marks=marks)
 
 
 def plan(snapshot):

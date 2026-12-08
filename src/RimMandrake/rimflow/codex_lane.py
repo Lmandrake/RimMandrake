@@ -425,20 +425,22 @@ def _maybe_mark_route_down(machine, provider, account, why, *, canary=None, stat
                            refused=False, quota_refusal=False, control_db=None, now=None, alarm_fn=None):
     """If `why`/`canary` is a route failure (never a work failure), mark the route down once in control.db."""
     import control as C
-    try:
-        harness = C.normalize_harness(provider or "codex")
-    except C.Refused:
-        return False
+    import probe_result as PR
+
+    prov_key = str(provider or "codex").strip().lower()
+    if prov_key not in ("agy", "gemini", "codex", "claude"):
+        return PR.empty()
+    harness = C.normalize_harness(prov_key)
     kind, cause = C.classify_route_failure(why, harness=harness, canary=canary, state=state,
                                            outcome=outcome, refused=refused, quota_refusal=quota_refusal)
     if not kind:
-        return False
+        return PR.empty()
     try:
         r = C.mark_route_down(machine or "Archmagi", harness, account or ("agy" if harness == "agy" else harness),
                               cause, reason_kind=kind, p=control_db, now=now, alarm_fn=alarm_fn)
-        return bool(r.get("marked"))
-    except Exception:  # noqa: BLE001 - never crash the lane on a mark write failure
-        return False
+        return PR.value(bool(r.get("marked")))
+    except Exception as exc:  # noqa: BLE001 - never crash the lane on a mark write failure
+        return PR.could_not_look("mark_route_down failed: %s: %s" % (type(exc).__name__, exc))
 
 
 def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None, lean=False):

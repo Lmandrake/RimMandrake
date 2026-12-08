@@ -57,8 +57,7 @@ Tests: `src/RimMandrake/rimflow/selftest_route_down.py`, `src/RimMandrake/rimflo
 
 - **ROUTE_PROBE_SPACING_S = 300** (5 minutes between probe attempts on the same marked route). Danger: a probe on each
   tick (60 s or faster) adds repeated process and SSH load to a machine that is already in trouble.
-- **ROUTE_PROBE_TIMEOUT_S = 15** (15 seconds per cheap version/sign-in probe command). Danger: a wedged binary or
-  filesystem hangs the tick loop and holds every other lane's work.
+- **Probe command deadline**: uses `time_budget.CALL_S` (no separate per-probe timeout constant).
 
 ## Offline simulation: yes
 
