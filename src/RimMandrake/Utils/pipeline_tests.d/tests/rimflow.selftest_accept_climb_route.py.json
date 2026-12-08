@@ -1,0 +1,13 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_accept_climb_route.py",
+  "seconds": 60,
+  "inputs": [
+    "src/RimMandrake/rimflow/list_dispatch.py",
+    "src/RimMandrake/rimflow/work_router.py",
+    "src/RimMandrake/rimflow/effort.py",
+    "src/RimMandrake/rimflow/codex_lane.py",
+    "src/RimMandrake/rimflow/left_open_continue.py",
+    "src/RimMandrake/rimflow/whole_jobs.py"
+  ],
+  "_why": "RIMMANDRAKE_ENFORCE_CLIMB_ROUTE_IN_CLAUDE_LANE: Claude lane and router honor climb route and routes_tried"
+}

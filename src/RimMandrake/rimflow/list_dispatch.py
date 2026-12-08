@@ -803,7 +803,125 @@ def _codex_bundle_holds(st):
     return held_ids, routed_members
 
 
-def _member_offer(iid, it, cfg, now, *, system=None, host_no=None):
+def climb_enabled(cfg):
+    """-> True when the climb switch (`codex_lane.climb` in list_dispatch.json, default on) is enabled."""
+    return ((cfg or {}).get("codex_lane") or {}).get("climb", True) is not False
+
+
+def climb_state(codex_rec=None, attempts=None, item=None):
+    """Read a ticket's climb route and `routes_tried` (RIMMANDRAKE_ENFORCE_CLIMB_ROUTE_IN_CLAUDE_LANE).
+    Pure over its inputs. -> {has_record, pending, tried, tried_list, conflict}.
+    - A ticket with neither `climb` nor `routes_tried` has `has_record=False` and is untouched.
+    - When `codex_lane.climb_routed` climbed to a route, `routes_tried` carries that pending route as its single
+      trailing element; until the Claude lane starts it (`started_at` or a matching non-failed attempt at/after
+      `climb["at"]`), `pending` names that route and `tried` holds the prior tried routes.
+    - Once started (or if `climb["to"]` was already tried earlier), `pending` is None and `tried` includes it."""
+    import effort as EF
+
+    codex_rec = codex_rec if isinstance(codex_rec, dict) else {}
+    item = item if isinstance(item, dict) else {}
+    raw_tried = []
+    for src in (codex_rec.get("routes_tried"), item.get("routes_tried")):
+        for entry in src or ():
+            s = str(entry or "").strip()
+            if s:
+                p = EF.parse_route_key(s)
+                raw_tried.append(p["key"] if p else s)
+    c_rec = codex_rec.get("climb") if isinstance(codex_rec.get("climb"), dict) else None
+    c_it = item.get("climb") if isinstance(item.get("climb"), dict) else None
+    if c_rec and c_it:
+        climb = c_it if (c_it.get("at") or 0) >= (c_rec.get("at") or 0) else c_rec
+    else:
+        climb = c_it or c_rec
+    if not raw_tried and not climb:
+        return {"has_record": False, "pending": None, "tried": frozenset(), "tried_list": [], "conflict": None}
+
+    climb_to = str((climb or {}).get("to") or "").strip()
+    parsed = EF.parse_route_key(climb_to) if climb_to else None
+    climb_key = parsed["key"] if parsed else climb_to
+
+    started = False
+    if climb:
+        if climb.get("started_at") or climb.get("started_unit"):
+            started = True
+        else:
+            climb_at = climb.get("at") or 0
+            for a in attempts or ():
+                if a.get("failed") or a.get("void"):
+                    continue
+                ak = a.get("climb_route") or a.get("route") or EF.route_key("claude", a.get("model"), a.get("effort"))
+                if ak == climb_key and (a.get("at") or 0) >= climb_at:
+                    started = True
+                    break
+
+    prior_tried = list(raw_tried)
+    if climb and not started and climb_key:
+        if prior_tried and prior_tried[-1] == climb_key and prior_tried.count(climb_key) == 1:
+            prior_tried = prior_tried[:-1]
+    seen_order = []
+    for k in prior_tried:
+        if k not in seen_order:
+            seen_order.append(k)
+    for a in attempts or ():
+        if a.get("failed") or a.get("void"):
+            continue
+        ak = a.get("climb_route") or a.get("route") or EF.route_key("claude", a.get("model"), a.get("effort"))
+        if ak and ak not in seen_order:
+            seen_order.append(ak)
+    if started and climb_key and climb_key not in seen_order:
+        seen_order.append(climb_key)
+
+    pending = None
+    conflict = None
+    if climb and not started and climb_to:
+        if parsed is None:
+            conflict = "climb named unknown route %r (not in effort.py); refusing to guess" % climb_to
+        elif climb_key in seen_order:
+            conflict = ("climb named %s, which is already in routes_tried (%s); never starting a tried route again"
+                        % (climb_key, ", ".join(seen_order)))
+        else:
+            pending = dict(parsed, at=climb.get("at"), step=climb.get("step"), why=climb.get("why") or "")
+    return {
+        "has_record": True,
+        "pending": pending,
+        "tried": frozenset(seen_order),
+        "tried_list": seen_order,
+        "conflict": conflict,
+    }
+
+
+def _is_refusal(failed_text):
+    return "REFUSED" in str(failed_text or "").upper()
+
+
+def _repeat_refusal(att, current_fp=None):
+    """-> the refusal text when the last two consecutive failed launches returned the same REFUSED refusal for the
+    same input (failure repeat-refusal of tripped_us.md: never send the same refused input a third time), else None."""
+    if not att or len(att) < 2:
+        return None
+    a1, a2 = att[-2], att[-1]
+    if not a1.get("failed") or not a2.get("failed"):
+        return None
+    f1, f2 = _one(a1.get("failed"), 400), _one(a2.get("failed"), 400)
+    if not (_is_refusal(f1) and f1 == f2):
+        return None
+    fp1, fp2 = a1.get("input_fp"), a2.get("input_fp")
+    if fp1 is not None and fp2 is not None:
+        if fp1 != fp2:
+            return None
+        if current_fp is not None and list(current_fp) != list(fp2):
+            return None
+        return f2
+    k1 = (a1.get("model"), a1.get("effort"), a1.get("climb_route"))
+    k2 = (a2.get("model"), a2.get("effort"), a2.get("climb_route"))
+    if k1 != k2:
+        return None
+    if current_fp is not None and tuple(current_fp[:3]) != k2:
+        return None
+    return f2
+
+
+def _member_offer(iid, it, cfg, now, *, system=None, host_no=None, codex_rec=None, attempts=None):
     """Build one member's offer dict for whole-bundle routing (work_router.merge_bundle_offer / plan)."""
     import codex_lane as CL
     import fresh_reader as FR
@@ -834,6 +952,21 @@ def _member_offer(iid, it, cfg, now, *, system=None, host_no=None):
         out["mod_work"] = it["mod_work"]
     if it.get("reserved"):
         out["reserved"] = it["reserved"]
+    if climb_enabled(cfg):
+        cs = climb_state(codex_rec, attempts=attempts, item=it)
+        if cs["has_record"]:
+            if cs["tried_list"]:
+                out["routes_tried"] = list(cs["tried_list"])
+            if cs["pending"]:
+                out["climb"] = {
+                    "at": cs["pending"].get("at"),
+                    "step": cs["pending"].get("step"),
+                    "to": cs["pending"]["key"],
+                    "why": cs["pending"].get("why") or "",
+                }
+            elif cs["conflict"]:
+                out["climb"] = dict((codex_rec or {}).get("climb") or it.get("climb") or {})
+                out["routes_tried"] = list(cs["tried_list"])
     return out
 
 
@@ -999,7 +1132,10 @@ def ready_bundles(cfg, st, facts, now, *, takes=None, codex_held=None):
             tail += 1
         never = FC.of_launch(att[-1].get("failed")) if tail else None
         form = bool(tail) and FORM_HEAD in str(att[-1].get("failed"))
-        if tail >= max_never and not form and not never.counts:
+        rep_ref = _repeat_refusal(att) if tail >= max_never else None
+        if rep_ref and att[-1].get("input_fp") is not None and att[-1]["input_fp"][3] != it.get("events"):
+            rep_ref = None
+        if tail >= max_never and not form and not rep_ref and not never.counts:
             due = (att[-1].get("at") or 0) + SYSTEM_WAIT_S
             if now < due:
                 continue
@@ -1018,7 +1154,11 @@ def ready_bundles(cfg, st, facts, now, *, takes=None, codex_held=None):
         sys_name = systems.get(iid) if (isinstance(systems, dict) and not kind) else None
         if sys_name and sys_name in bundles_live:
             continue
-        ready_order.append((iid, sys_name, _member_offer(iid, it, cfg, now, system=sys_name, host_no=hno), bool(kind)))
+        codex_rec = ((st or {}).get("codex_lane") or {}).get("items", {}).get(iid)
+        m_offer = _member_offer(iid, it, cfg, now, system=sys_name, host_no=hno,
+                                codex_rec=codex_rec, attempts=att)
+        is_climb_solo = bool(m_offer.get("climb") or m_offer.get("routes_tried"))
+        ready_order.append((iid, sys_name, m_offer, bool(kind) or is_climb_solo))
 
     entries = []
     by_sys = {}
@@ -1171,8 +1311,10 @@ def router_sends(cfg, st, rows, routes, now, fx, apply, items=None):
                 row["why"], _one(e, 200)))
             continue
         brief = _routed_bundle_brief(b, items, route) if len(members) > 1 else ""
-        model = GL.DEFAULT_MODEL if provider == "gemini" else None     # step 1 changes no model choice
-        rec = CL.queue_routed(cst, iid, provider, model, route.get("machine"), now, brief=brief, paths=paths)
+        model = route.get("model") or (GL.DEFAULT_MODEL if provider == "gemini" else None)
+        effort = route.get("effort")
+        rec = CL.queue_routed(cst, iid, provider, model, route.get("machine"), now, brief=brief, paths=paths,
+                              effort=effort)
         if len(members) > 1:
             rec["request"]["bundle_members"] = list(members)
             rec["request"]["bundle_system"] = b.get("system")
@@ -1593,6 +1735,9 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
     router_held = facts.get("router_held") or {}
     bundle_keys = facts.get("router_bundle_keys") or {}
     routed_bundle_members = facts.get("routed_bundle_members") or {}
+    codex_items = (st.get("codex_lane") or {}).get("items") or {}
+    climb_on = climb_enabled(cfg)
+    climb_solo_ids = set()
     rows, launches = [], []
     for iid in list(items):
         it = items[iid] or {}
@@ -2026,7 +2171,10 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             tail += 1
         never = FC.of_launch(att[-1].get("failed")) if tail else None
         form = bool(tail) and FORM_HEAD in str(att[-1].get("failed"))
-        if tail >= max_never and not form and not never.counts:     # it ran no work: it waits and says so, once
+        rep_early = _repeat_refusal(att) if tail >= max_never else None
+        if rep_early and att[-1].get("input_fp") is not None and att[-1]["input_fp"][3] != it.get("events"):
+            rep_early = None
+        if tail >= max_never and not form and not rep_early and not never.counts:     # it ran no work: it waits and says so, once
             due = (att[-1].get("at") or 0) + SYSTEM_WAIT_S
             if now < due:
                 why = "%d launches in a row never started (%s: %s); the next from %s" % (
@@ -2039,7 +2187,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                     if shape:
                         row["shape_failure"] = ("launch-failed", att[-1].get("unit"))
                 continue
-        elif tail >= max_never:
+        elif tail >= max_never and (form or never.counts):
             stop("%d launches in a row never started; the last: %s" % (tail, _one(att[-1].get("failed"), 200)),
                  "clear the cause the launch names, then `list_dispatch.py clear %s --why ...`" % iid,
                  reason="launch-failed", unit=att[-1].get("unit"))
@@ -2084,7 +2232,18 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             only = "its %s takes %s, a game of Archmagi" % ("judge" if judge else "live check", game)
         if ctake:   # its clear writes this lane's state.json, which lives on Archmagi
             only = "a chain take run clears the lane's state on Archmagi"
+        cs = (climb_state(codex_items.get(iid), attempts=att, item=it)
+              if climb_on else {"has_record": False, "pending": None, "tried": frozenset(), "tried_list": [], "conflict": None})
+        if cs["has_record"]:
+            climb_solo_ids.add(iid)
+        if cs["conflict"]:
+            put("climb_tried", cs["conflict"])
+            continue
         routes = facts.get("router_routes")
+        if cs["pending"] and cs["pending"]["provider"] != "claude" and routes is None:
+            put("climb_waits", "climb named %s; the Claude lane does not start a %s route"
+                % (cs["pending"]["key"], cs["pending"]["provider"]))
+            continue
         rbundle = member_bundle.get(iid) if routes is not None else None
         hs0 = (facts.get("systems") or {}).get(iid)
         live_sys = hs0 is not None and hs0 in (facts.get("bundles_live") or {})
@@ -2120,7 +2279,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                     # defensive: never let a non-Claude ordered ticket start on Claude
                     put("ordered", SC.ordered_park(it).why)
                     continue
-        if facts.get("claude_lean") and not row.get("router"):     # a Claude route of the plan is not held
+        if facts.get("claude_lean") and not row.get("router") and not (cs["pending"] and cs["pending"]["provider"] == "claude"):
             keep = ("its %s takes %s, a live game" % ("judge" if judge else "live check", game) if game
                     else CL.claude_keeps(iid, it))
             if not keep:
@@ -2139,7 +2298,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         if row.get("router_unplanned"):
             put("router_waits", row.pop("router_unplanned"))
             continue
-        if kind and not (judge or offer or game or repair or close_fix or take or ctake or solo):
+        if kind and not (judge or offer or game or repair or close_fix or take or ctake or solo or cs["has_record"]):
             row["local_only"] = True    # launch_kinds: the kind bundle runs on Archmagi, so no host's room fits it
             if not account[0]:
                 # the account gate, not a room gate: slots_full here read as startable beside a free Archmagi
@@ -2161,16 +2320,17 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         if not host and exclude_host == "Archmagi":
             put("handoff_wait", "the work router found no alternate host: %s" % (hwhy or "none configured"))
             continue
+        climb_prefix = ("climb route %s waits: " % cs["pending"]["key"]) if cs["pending"] else ""
         if not host and not account[0]:
-            put("account_hold", account[1] or "the account gate holds launches")
+            put("account_hold", climb_prefix + (account[1] or "the account gate holds launches"))
             continue
         hs = (facts.get("systems") or {}).get(iid)
         bk = bundle_keys.get(iid, hs) if routes is not None else hs
-        if hold and hs in hold and not (judge or offer or game or repair or close_fix or take or ctake or solo):
+        if hold and hs in hold and not (judge or offer or game or repair or close_fix or take or ctake or solo or cs["has_record"]):
             put("bundle_hold", hold[hs])        # work_bundle.hold_systems: before the room gates, so it takes no slot
             continue
         if hs is not None and (bk in led or hs in (facts.get("bundles_live") or {})) and not (
-                judge or offer or game or repair or close_fix or take or ctake or solo):
+                judge or offer or game or repair or close_fix or take or ctake or solo or cs["has_record"]):
             # a bundle is one run: a member of a bundle that leads this tick, or of a live bundle, takes no slot of its
             # own; work_bundle.group reads it bundled or bundle_live (a-bundle-takes-one-slot)
             put("launch", "joins the bundle of %s" % hs)
@@ -2200,20 +2360,27 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                 full += " (%s)" % recent
         if not free:
             if not host and over:
-                put("machine_load", owhy + "; nothing launches on this machine" + (
+                put("machine_load", climb_prefix + owhy + "; nothing launches on this machine" + (
                     "; no host has room: " + hwhy if cfg.get("hosts") else ""))
                 continue
             if not host:
-                put("slots_full", full + ("; no host has room: " + hwhy if cfg.get("hosts") else ""))
+                put("slots_full", climb_prefix + full + ("; no host has room: " + hwhy if cfg.get("hosts") else ""))
                 if cfg.get("load_line") and (facts.get("load") is None or (recent is not None and not recent.ok)):
                     # no spare room was counted only because a reading could not be made, not because the room is used
                     row["could_not_look"] = ("the load average could not be read" if facts.get("load") is None
                                              else recent.cause)
                 continue
         if pool and not it.get("clone_exists") and not host:     # Archmagi's pool: a host run makes its clone there
-            put("pool_full", pool)
+            put("pool_full", climb_prefix + pool)
             continue
-        if solo and not ctake and not close_fix:
+        climb_effort = None
+        if cs["pending"] and cs["pending"]["provider"] == "claude" and not (judge or ctake or dline or solo or close_fix):
+            model = cs["pending"]["model"]
+            climb_effort = cs["pending"]["effort"]
+            mwhy = "climb named %s (%s)" % (cs["pending"]["key"], _one(cs["pending"].get("why"), 160) or cs["pending"].get("step") or "climb")
+            row["effort"] = climb_effort
+            row["climb_route"] = cs["pending"]["key"]
+        elif solo and not ctake and not close_fix:
             model, mwhy = "opus", recovery["next_act"]
             if recovery["route_row"] == "fix-unknown-pilot":
                 import maturation_autonomy as MA
@@ -2243,7 +2410,35 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             model, mwhy = "opus", "new pipeline machinery gets a blind Opus review"
         else:
             model, mwhy = pick_model(cfg, it.get("effect"))
+        if cs["has_record"]:
+            import effort as EF
+            cand_eff = climb_effort or EF.level(model)
+            cand_key = EF.route_key("claude", model, cand_eff)
+            if cand_key and cand_key in cs["tried"]:
+                row.pop("effort", None)
+                row.pop("climb_route", None)
+                put("climb_tried", "route %s is in routes_tried (%s); never starting a tried route again"
+                    % (cand_key, ", ".join(cs["tried_list"])))
+                continue
+        if tail >= max_never:
+            cand_fp = [model, climb_effort, row.get("climb_route"), it.get("events")]
+            rep = _repeat_refusal(att, cand_fp)
+            if rep:
+                row.pop("effort", None)
+                row.pop("climb_route", None)
+                stop("the same launch refusal came twice for the same input and is not sent a third time: %s"
+                     % _one(rep, 240),
+                     "repair the cause the refusal names, change the ticket or route, or `list_dispatch.py clear %s --why ...`"
+                     % iid, reason="launch-failed", unit=att[-1].get("unit"))
+                continue
         cap = cfg.get("%s_cap_usd" % model, _shipped().get("%s_cap_usd" % model))   # a partial cfg keeps the shipped cap
+        if cap is None and cs["pending"]:
+            import effort as EF
+            mtier = EF.tier(model)
+            if mtier:
+                cap = cfg.get("%s_cap_usd" % mtier, _shipped().get("%s_cap_usd" % mtier))
+            if cap is None:
+                cap = cfg.get("opus_cap_usd", _shipped().get("opus_cap_usd"))
         if solo and recovery["route_row"] == "fix-unknown-pilot" and cap is None:
             cap = cfg.get("opus_cap_usd", _shipped().get("opus_cap_usd"))
         if not (isinstance(cap, (int, float)) and not isinstance(cap, bool) and cap > 0):
@@ -2254,7 +2449,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             row["host"] = host
         else:
             live_total += 1
-        if hs is not None and not (judge or offer or game or repair or close_fix or take or ctake or dline or solo):
+        if hs is not None and not (judge or offer or game or repair or close_fix or take or ctake or dline or solo or cs["has_record"]):
             led.add(bk)     # its other ready tickets join this run, as work_bundle.group groups them
         if ctake:
             row.pop("judge", None)      # the take run judges the chain, not the routed ask
@@ -2334,15 +2529,19 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         launches.append(iid)
     if facts.get("systems") is not None:     # work_bundle.py: one bundle per system, the first launch row leads it
         import work_bundle as WB
+        systems_for_group = ({k: v for k, v in facts["systems"].items() if k not in climb_solo_ids}
+                             if climb_solo_ids else facts["systems"])
         if routes_all is not None and bundle_keys:
             join_in = {j: s for j, s in (facts.get("join") or {}).items()
-                       if j in bundle_keys and not any(
+                       if j in bundle_keys and j not in climb_solo_ids and not any(
                            r.get("decision") == "router_send" and j in ((r.get("bundle") or {}).get("members") or ())
                            for r in rows)}
-            rows, launches = WB.group(rows, launches, facts["systems"], facts.get("bundles_live") or {}, join_in,
+            rows, launches = WB.group(rows, launches, systems_for_group, facts.get("bundles_live") or {}, join_in,
                                       group_key=bundle_keys)
         else:
-            rows, launches = WB.group(rows, launches, facts["systems"], facts.get("bundles_live") or {}, facts.get("join"))
+            join_plain = ({j: s for j, s in (facts.get("join") or {}).items() if j not in climb_solo_ids}
+                          if climb_solo_ids and facts.get("join") else facts.get("join"))
+            rows, launches = WB.group(rows, launches, systems_for_group, facts.get("bundles_live") or {}, join_plain)
     if kind_ready or facts.get("onboard") is not None:
         # Both routes take a slot only once per bundle.
         room_st = {"live_total": live_total}
@@ -4342,7 +4541,7 @@ def PR_could_not_look(cause):
     return PR.could_not_look(cause)
 
 
-def launch(item, model, cap, brief, seat, mod, host=None, env=None):
+def launch(item, model, cap, brief, seat, mod, host=None, env=None, effort=None):
     d = os.path.join(sdir(), "briefs")
     os.makedirs(d, exist_ok=True)
     path = os.path.join(d, "%s-%d.md" % (item, int(time.time())))
@@ -4350,6 +4549,8 @@ def launch(item, model, cap, brief, seat, mod, host=None, env=None):
         f.write(brief)
     argv = [sys.executable, os.path.join(HERE, "detached_helper.py"), "launch", "--by-program", "list_dispatch", "--seat", seat, "--item", item,
             "--brief-file", path, "--model", model, "--budget-usd", "%g" % cap, "--next-act-owner", FAMILY]
+    if effort:
+        argv += ["--effort", effort]
     if mod:
         argv += ["--env", "RM_CONTROL_MOD=%s" % mod]
     if host:
@@ -4820,6 +5021,8 @@ def execute(cfg, st, rows, launches, facts, now, fx=None):
             kw["env"] = dict(kw.get("env") or {}, RM_CONTROL_WORK="art")
         if agent_env:
             kw["env"] = dict(kw.get("env") or {}, **agent_env)
+        if row.get("effort"):
+            kw["effort"] = row["effort"]
         rc, text, unit = do_launch(iid, row["model"], row["cap"], brief, cfg.get("seat", "BENCH"), run_mod(it), **kw)
         if rc and ONE_RUN in (text or ""):    # a run that landed after this tick read the records holds it: no attempt
             row.update(decision="live", why="at launch: " + (_one(text, 300) or "a live run holds it"))
@@ -4829,15 +5032,29 @@ def execute(cfg, st, rows, launches, facts, now, fx=None):
             continue
         ok = rc == 0 and bool(unit)
         s.pop("told", None)
+        import effort as EF
+        rkey = row.get("climb_route") or (EF.route_key("claude", row["model"], row.get("effort")) if row.get("effort") else None)
         attempt = {"at": now, "unit": unit, "model": row["model"], "cap": row["cap"],
+                   **({"effort": row["effort"]} if row.get("effort") else {}),
+                   **({"climb_route": row["climb_route"]} if row.get("climb_route") else {}),
+                   **({"route": rkey} if rkey else {}),
                    **({"host": row["host"]} if row.get("host") else {}),
                    "kind": row.get("kind") or "work",
                    **({"close_cause": row["close_cause"]} if row.get("close_cause") else {}),
                    **({"close_episode": row["close_episode"]} if "close_episode" in row else {}),
+                   **({"input_fp": [row["model"], row.get("effort"), row.get("climb_route"), it.get("events")]} if not ok else {}),
                    "failed": None if ok else "never started: " + (_one(text, 400) or "rc %s" % rc)}
         s.setdefault("attempts", []).append(attempt)
         if ok:
             row.update(decision="launched", unit=unit)
+            if row.get("climb_route"):
+                crec = st.setdefault("codex_lane", {}).setdefault("items", {}).setdefault(iid, {})
+                if isinstance(crec.get("climb"), dict):
+                    crec["climb"]["started_at"] = now
+                    crec["climb"]["started_unit"] = unit
+                tried = crec.setdefault("routes_tried", [])
+                if row["climb_route"] not in tried:
+                    tried.append(row["climb_route"])
             if row.get("handoff"):
                 rec = row["handoff"]
                 attempt["bundle_handoff"] = rec
@@ -4877,7 +5094,10 @@ def launch_bundle_row(cfg, st, row, items, now, do_launch, remote=None, rows=())
                                    launched_by=UNIT, onboard=intake, **({"runner": remote} if remote else {}))
     else:
         def launcher(rec, text):
-            return do_launch(rec["lead"], model, cap, text, cfg.get("seat", "BENCH"), mod, env={WB.ENV: rec["id"]})
+            lkw = {"env": {WB.ENV: rec["id"]}}
+            if row.get("effort"):
+                lkw["effort"] = row["effort"]
+            return do_launch(rec["lead"], model, cap, text, cfg.get("seat", "BENCH"), mod, **lkw)
         rc, rec = WB.launch_bundle(b["system"], b["members"], items, why, "workshop", now=now, launcher=launcher,
                                    launched_by=UNIT, onboard=intake)
     sti = st.setdefault("items", {})
@@ -4907,8 +5127,11 @@ def launch_bundle_row(cfg, st, row, items, now, do_launch, remote=None, rows=())
     for m in (rec.get("members") if unit else None) or b["members"]:
         s = sti.setdefault(m, {})
         s.pop("told", None)
+        m_events = (items.get(m) or {}).get("events")
         s.setdefault("attempts", []).append({"at": now, "unit": unit, "model": model, "cap": cap, "kind": "work",
+                                             **({"effort": row["effort"]} if row.get("effort") else {}),
                                              **({"host": b["host"]} if b.get("host") else {}),
+                                             **({"input_fp": [model, row.get("effort"), row.get("climb_route"), m_events]} if not unit else {}),
                                              "bundle": rec.get("id"), "failed": None if unit else
                                              "never started: " + (_one(rec.get("launch_out"), 400) or "rc %s" % rc)})
     if unit:

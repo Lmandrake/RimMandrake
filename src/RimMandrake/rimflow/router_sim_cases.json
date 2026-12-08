@@ -969,5 +969,47 @@
       [1, "pickup", "claimed", "other1"],
       [2, "pickup", "running", "other1"]
     ]
+  },
+  {
+    "id": "climb-gemini-to-claude-rung2",
+    "source": "RIMMANDRAKE_ENFORCE_CLIMB_ROUTE_IN_CLAUDE_LANE (2026-12-07): a Gemini job that climbed to Claude rung 2 routes to Claude even when Gemini has room",
+    "events": [
+      [0, "host", {"host": "Archmagi", "gemini": true}],
+      [0, "file", {"item": "climbed", "kind": "test", "provider": "claude",
+                   "routes_tried": ["gemini/gemini-4-neon/high", "gemini/gemini-4-carbon/high", "claude/opus/high"],
+                   "climb": {"at": 0, "step": "model", "to": "claude/opus/high", "why": "check failed"}}],
+      [0, "plan", {"item": "climbed"}]
+    ],
+    "expect": [
+      [0, "plan", "Claude", "climbed"]
+    ]
+  },
+  {
+    "id": "climb-tried-route-never-repeated",
+    "source": "RIMMANDRAKE_ENFORCE_CLIMB_ROUTE_IN_CLAUDE_LANE (2026-12-07): a ticket with two tried Claude routes never starts on either",
+    "events": [
+      [0, "file", {"item": "tried", "kind": "test", "provider": "claude", "model": "opus",
+                   "routes_tried": ["claude/sonnet/high", "claude/opus/high"]}],
+      [0, "plan", {"item": "tried"}]
+    ],
+    "expect": [
+      [0, "plan", "wait", "tried"]
+    ]
+  },
+  {
+    "id": "climb-closed-route-waits",
+    "source": "RIMMANDRAKE_ENFORCE_CLIMB_ROUTE_IN_CLAUDE_LANE (2026-12-07): a closed named climb route waits rather than downgrading to another provider",
+    "events": [
+      [0, "host", {"host": "Archmagi", "gemini": true}],
+      [0, "meter", {"pool": "system", "weekly": 1}],
+      [0, "sample", {"pool": "system"}],
+      [0, "file", {"item": "closed-climb", "kind": "test",
+                   "routes_tried": ["gemini/gemini-4-neon/high", "claude/opus/high"],
+                   "climb": {"at": 0, "step": "model", "to": "claude/opus/high", "why": "check failed"}}],
+      [1, "plan", {"item": "closed-climb"}]
+    ],
+    "expect": [
+      [1, "plan", "wait", "closed-climb"]
+    ]
   }
 ]

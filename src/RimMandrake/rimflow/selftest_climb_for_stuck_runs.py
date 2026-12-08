@@ -435,6 +435,227 @@ def t_the_present_claude_ladder_is_unchanged():
           and LOC.ladder_step({"unit": "u", "item": ITEM, "model": "opus", "env": {"RM_CONTROL_STAGE": "blind_challenge"}}, "x") is None)
 
 
+def t_lane_starts_the_route_of_the_climb():
+    import list_dispatch as LD
+    import work_router as R
+
+    cfg = LD.load_cfg()
+    cfg["codex_lane"] = dict(cfg.get("codex_lane") or {}, enabled=True, climb=True)
+    cfg["hosts"] = {}
+    cfg["claude_pause"] = {"on": False}
+    cfg["max_live"] = 6
+    cfg["bundle_hold_h"] = 0
+    st = {
+        "items": {},
+        "codex_lane": {
+            "items": {
+                ITEM: {
+                    "state": "whole_returned",
+                    "routes_tried": ["gemini/gemini-4-neon/high", "claude/opus/xhigh"],
+                    "climb": {"at": 1000.0, "step": "model", "to": "claude/opus/xhigh", "why": "check failed"},
+                }
+            }
+        },
+    }
+    it = {
+        "state": "open", "effect": "cmd:python3 src/RimMandrake/rimflow/selftest_x.py",
+        "verdict": "fails", "out": "FAIL", "title": "Fix it", "mod_work": {"mod": None},
+        "off": False, "held": False, "blocked": False, "wait_until": None, "claimed": None,
+        "home": "pipeline:tools", "events": 2, "depth": 0, "needs": "offline", "provider": "claude",
+    }
+    facts = {"items": {ITEM: it}, "runs": {}, "other_live": 0, "load": 1.0, "cores": 14}
+    rows, launches = LD.decide(cfg, st, facts, 2000.0, account=(True, ""))
+    row = next(r for r in rows if r["item"] == ITEM)
+    check("lane_starts_the_route_of_the_climb: decide picks the climb's model and effort",
+          launches == [ITEM] and row.get("model") == "opus" and row.get("effort") == "xhigh"
+          and row.get("climb_route") == "claude/opus/xhigh", (launches, row))
+    # Router plan also names the climb's model and effort.
+    snap = {
+        "at": 2000.0,
+        "accounts": {"steven": {"provider": "Claude", "state": "MEASURED", "left": 80.0, "line": 20.0, "session": {}}},
+        "machines": {R.ARCH: {"live_account": "steven", "free_slots": 4, "gate": True, "load_open": True}},
+        "lanes": {"Codex": {"slots": {"build": 2}}},
+        "offers": [{
+            "item": ITEM, "needs": "offline", "provider_order": "claude",
+            "routes_tried": ["gemini/gemini-4-neon/high", "claude/opus/xhigh"],
+            "climb": {"at": 1000.0, "step": "model", "to": "claude/opus/xhigh", "why": "check failed"},
+        }],
+        "route_marks": [],
+    }
+    planned = R.plan(snap)
+    check("lane_starts_the_route_of_the_climb: router plan names the climb's provider, model and effort",
+          len(planned) == 1 and planned[0]["provider"] == "Claude" and planned[0].get("model") == "opus"
+          and planned[0].get("effort") == "xhigh", planned)
+    # Switch off: climb key false restores prior model pick.
+    cfg_off = dict(cfg, codex_lane=dict(cfg["codex_lane"], climb=False))
+    rows_off, launches_off = LD.decide(cfg_off, st, facts, 2000.0, account=(True, ""))
+    row_off = next(r for r in rows_off if r["item"] == ITEM)
+    check("lane_starts_the_route_of_the_climb: climb switch off restores pick_model",
+          launches_off == [ITEM] and row_off.get("model") == "sonnet" and not row_off.get("effort"), row_off)
+    # Rung 3 Fable climb resolves claude-fable-5-2 at high and falls back cleanly for cap.
+    st_fable = {
+        "items": {},
+        "codex_lane": {
+            "items": {
+                ITEM: {
+                    "state": "whole_returned",
+                    "routes_tried": ["claude/opus/xhigh", "claude/fable/high"],
+                    "climb": {"at": 1000.0, "step": "model", "to": "claude/fable/high", "why": "check failed"},
+                }
+            }
+        },
+    }
+    rows_f, launches_f = LD.decide(cfg, st_fable, facts, 2000.0, account=(True, ""))
+    check("lane_starts_the_route_of_the_climb: rung-3 climb selects claude-fable-5-2 at high",
+          launches_f == [ITEM] and rows_f[0].get("model") == "claude-fable-5-2" and rows_f[0].get("effort") == "high",
+          (launches_f, rows_f))
+    # list_dispatch.launch forwards --effort when set and omits it when None.
+    seen_argv = []
+
+    class _FakeProc:
+        returncode = 0
+        stdout = "DETACHED u-fake-1\n"
+        stderr = ""
+
+    with patch.object(LD.subprocess, "run", lambda argv, **kw: seen_argv.append(list(argv)) or _FakeProc()):
+        LD.launch(ITEM, "opus", 12, "brief", "BENCH", None, effort="xhigh")
+        LD.launch(ITEM, "sonnet", 12, "brief", "BENCH", None)
+    check("lane_starts_the_route_of_the_climb: launch passes --effort xhigh when named and omits it otherwise",
+          len(seen_argv) == 2 and "--effort" in seen_argv[0]
+          and seen_argv[0][seen_argv[0].index("--effort") + 1] == "xhigh"
+          and "--effort" not in seen_argv[1], seen_argv)
+
+
+def t_tried_route_is_never_repeated():
+    import list_dispatch as LD
+    import work_router as R
+
+    cfg = LD.load_cfg()
+    cfg["codex_lane"] = dict(cfg.get("codex_lane") or {}, enabled=True, climb=True)
+    cfg["hosts"] = {}
+    cfg["claude_pause"] = {"on": False}
+    cfg["max_live"] = 6
+    st = {
+        "items": {},
+        "codex_lane": {
+            "items": {
+                ITEM: {
+                    "state": "whole_returned",
+                    "routes_tried": ["claude/sonnet/high", "claude/opus/high"],
+                }
+            }
+        },
+    }
+    it = {
+        "state": "open", "effect": "cmd:python3 src/RimMandrake/rimflow/selftest_x.py",
+        "verdict": "fails", "out": "FAIL", "title": "Fix it", "mod_work": {"mod": None},
+        "off": False, "held": False, "blocked": False, "wait_until": None, "claimed": None,
+        "home": "pipeline:tools", "events": 2, "depth": 0, "needs": "offline", "provider": "claude",
+    }
+    rows, launches = LD.decide(cfg, st, {"items": {ITEM: it}, "runs": {}, "other_live": 0, "load": 1.0, "cores": 14},
+                               2000.0, account=(True, ""))
+    check("tried_route_is_never_repeated: lane refuses to start a route in routes_tried",
+          launches == [] and rows[0]["decision"] != "launch" and "tried" in (rows[0].get("why") or "").lower(),
+          (launches, rows))
+    snap = {
+        "at": 2000.0,
+        "accounts": {"steven": {"provider": "Claude", "state": "MEASURED", "left": 80.0, "line": 20.0, "session": {}}},
+        "machines": {R.ARCH: {"live_account": "steven", "free_slots": 4, "gate": True, "load_open": True}},
+        "lanes": {"Codex": {"slots": {"build": 2}}},
+        "offers": [{
+            "item": ITEM, "needs": "offline", "provider_order": "claude", "model": "opus",
+            "routes_tried": ["claude/sonnet/high", "claude/opus/high"],
+        }],
+        "route_marks": [],
+    }
+    planned = R.plan(snap)
+    check("tried_route_is_never_repeated: router refuses to route a ticket to a tried route",
+          len(planned) == 1 and planned[0]["provider"] is None and "tried" in (planned[0].get("why") or "").lower(),
+          planned)
+
+
+def t_closed_named_route_is_a_wait_not_a_downgrade():
+    import list_dispatch as LD
+    import work_router as R
+
+    # Router: named climb route claude/opus/high with account steven at its line -> waits, names steven, never downgrades.
+    snap = {
+        "at": 2000.0,
+        "accounts": {
+            "steven": {"provider": "Claude", "state": "MEASURED", "left": 20.0, "line": 20.0, "session": {}},
+            "codex": {"provider": "Codex", "state": "MEASURED", "left": 80.0, "line": 25.0, "session": {}},
+            "agy": {"provider": "Gemini", "state": "MEASURED", "left": 90.0, "line": 60.0, "session": {}},
+        },
+        "machines": {
+            R.ARCH: {
+                "live_account": "steven", "free_slots": 4, "gate": False,
+                "gate_why": "steven is at its 20% line", "load_open": True, "gemini_account": "agy",
+            }
+        },
+        "lanes": {"Codex": {"slots": {"build": 2}}},
+        "offers": [{
+            "item": ITEM, "needs": "offline", "test_proven": True,
+            "routes_tried": ["gemini/gemini-4-neon/high", "claude/opus/high"],
+            "climb": {"at": 1000.0, "step": "model", "to": "claude/opus/high", "why": "check failed"},
+        }],
+        "route_marks": [],
+    }
+    planned = R.plan(snap)
+    check("closed_named_route_is_a_wait_not_a_downgrade: router waits naming steven, never picks Gemini or Codex",
+          len(planned) == 1 and planned[0]["provider"] is None and "steven" in (planned[0].get("why") or ""),
+          planned)
+    # Lane: over machine load line -> waits with load reason, never downgrades.
+    cfg = LD.load_cfg()
+    cfg["codex_lane"] = dict(cfg.get("codex_lane") or {}, enabled=True, climb=True)
+    cfg["hosts"] = {}
+    cfg["claude_pause"] = {"on": False}
+    cfg["machine_load_per_core"] = 1.0
+    st = {
+        "items": {},
+        "codex_lane": {
+            "items": {
+                ITEM: {
+                    "state": "whole_returned",
+                    "routes_tried": ["gemini/gemini-4-neon/high", "claude/opus/high"],
+                    "climb": {"at": 1000.0, "step": "model", "to": "claude/opus/high", "why": "check failed"},
+                }
+            }
+        },
+    }
+    it = {
+        "state": "open", "effect": "cmd:python3 src/RimMandrake/rimflow/selftest_x.py",
+        "verdict": "fails", "out": "FAIL", "title": "Fix it", "mod_work": {"mod": None},
+        "off": False, "held": False, "blocked": False, "wait_until": None, "claimed": None,
+        "home": "pipeline:tools", "events": 2, "depth": 0, "needs": "offline", "provider": "claude",
+    }
+    rows, launches = LD.decide(cfg, st, {"items": {ITEM: it}, "runs": {}, "other_live": 0, "load": 20.0, "cores": 14},
+                               2000.0, account=(True, ""))
+    check("closed_named_route_is_a_wait_not_a_downgrade: lane waits over load line and does not downgrade",
+          launches == [] and rows[0]["decision"] == "machine_load" and "claude/opus/high" in (rows[0].get("why") or ""),
+          (launches, rows))
+
+
+def t_ticket_without_climb_is_unchanged():
+    import list_dispatch as LD
+
+    cfg = LD.load_cfg()
+    cfg["codex_lane"] = dict(cfg.get("codex_lane") or {}, enabled=True, climb=True)
+    cfg["hosts"] = {}
+    cfg["claude_pause"] = {"on": False}
+    cfg["max_live"] = 6
+    it_test = {
+        "state": "open", "effect": "cmd:python3 src/RimMandrake/rimflow/selftest_x.py",
+        "verdict": "fails", "out": "FAIL", "title": "Fix it", "mod_work": {"mod": None},
+        "off": False, "held": False, "blocked": False, "wait_until": None, "claimed": None,
+        "home": "pipeline:tools", "events": 2, "depth": 0, "needs": "offline", "provider": "claude",
+    }
+    rows, launches = LD.decide(cfg, {"items": {}}, {"items": {ITEM: it_test}, "runs": {}, "other_live": 0, "load": 1.0, "cores": 14},
+                               2000.0, account=(True, ""))
+    check("ticket_without_climb_is_unchanged: plain test ticket picks sonnet with no climb override",
+          launches == [ITEM] and rows[0].get("model") == "sonnet" and rows[0].get("effort") is None
+          and not rows[0].get("climb_route"), (launches, rows))
+
+
 def main():
     for t in (t_every_route_has_its_rung_in_the_one_table, t_each_signature_climbs_one_step_for_every_provider,
               t_a_non_signature_never_climbs, t_the_steps_come_in_order_and_no_route_is_tried_twice,
@@ -446,7 +667,9 @@ def main():
               t_the_lane_climbs_nothing_for_a_non_signature_or_a_switch_that_is_off,
               t_a_check_is_read_only_in_a_clone_that_holds_the_landed_commit,
               t_a_reader_flag_counts_for_a_run_only_when_it_names_a_file_of_that_run,
-              t_the_climb_switch_turns_off_and_an_unreadable_one_is_not_on, t_the_present_claude_ladder_is_unchanged):
+              t_the_climb_switch_turns_off_and_an_unreadable_one_is_not_on, t_the_present_claude_ladder_is_unchanged,
+              t_lane_starts_the_route_of_the_climb, t_tried_route_is_never_repeated,
+              t_closed_named_route_is_a_wait_not_a_downgrade, t_ticket_without_climb_is_unchanged):
         try:
             t()
         except Exception as e:  # noqa: BLE001  a test that crashes is red, by name

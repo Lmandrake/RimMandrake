@@ -592,6 +592,11 @@ def offer_rows(items, status, state, cfg, now, errors):
             offer["system"] = sys_name
         if view.get("reserved"):
             offer["reserved"] = view["reserved"]
+        if LD.climb_enabled(cfg):
+            if rec.get("routes_tried"):
+                offer["routes_tried"] = list(rec["routes_tried"])
+            if isinstance(rec.get("climb"), dict):
+                offer["climb"] = dict(rec["climb"])
         hold = LD.lane_hold(iid, it, takes)
         if hold:
             offer["lane_hold"] = hold       # the lanes' own gate holds it: the plan shows the lane's wait
@@ -736,6 +741,15 @@ def merge_bundle_offer(system, members, *, lead=None):
         out["mod_work"] = mod_work
     if reserved:
         out["reserved"] = reserved
+    tried = []
+    for m in members:
+        for rk in m.get("routes_tried") or ():
+            if rk not in tried:
+                tried.append(rk)
+    if tried:
+        out["routes_tried"] = tried
+    if len(members) == 1 and isinstance(members[0].get("climb"), dict):
+        out["climb"] = dict(members[0]["climb"])
     return out
 
 
@@ -750,6 +764,7 @@ def group_offers(offers):
     for offer in offers or ():
         sys_name = offer.get("system")
         if (offer.get("lane_hold") or offer.get("members") or offer.get("solo")
+                or offer.get("climb") or offer.get("routes_tried")
                 or _is_blind_judge(offer) or not sys_name or str(sys_name).startswith("item:")):
             entries.append(("single", offer))
             continue
@@ -780,8 +795,37 @@ def group_offers(offers):
     return out
 
 
+def _claude_wait_reason(name, host, quota, offer, cmark):
+    """-> why Claude host `name` cannot take `offer` now, naming the account or load line, else None when open."""
+    if cmark:
+        return f"{name}: {cmark['cause']}"
+    account = host.get("live_account")
+    acct_label = f"account {account}" if account else "its live Claude account"
+    if offer.get("host_no", {}).get(name):
+        return f"{name}: {offer['host_no'][name]}"
+    if host.get("load_open") is False:
+        return f"{name}: {host.get('load_why') or 'machine over its load line'}"
+    closed = (quota.get("session") or {}).get("closed_until")
+    if closed is not None:
+        return f"{name}: {AP.short_window_reason(account or 'Claude', closed)}"
+    if number(quota.get("left")) and number(quota.get("line")) and quota["left"] <= quota["line"]:
+        return f"{name}: {acct_label} is at its line ({quota['left']:g}% left <= {quota['line']:g}% line)"
+    if host.get("gate") is not True:
+        gwhy = host.get("gate_why") or "at its line"
+        return f"{name}: {gwhy}" if (account and account in str(gwhy)) else f"{name}: {acct_label} gate closed ({gwhy})"
+    if host.get("slots_stale"):
+        return f"{name}: Claude slot reading is stale"
+    if (host.get("free_slots") or 0) <= 0:
+        return f"{name}: no free Claude slots"
+    if not (number(quota.get("left")) and number(quota.get("line"))):
+        return f"{name}: {acct_label} allowance or line is unreadable"
+    return None
+
+
 def _route_offer(offer, snapshot, marks=None):
     """Route one offer (single ticket or merged bundle) against one observed snapshot."""
+    import effort as EF
+
     machines, accounts = snapshot["machines"], snapshot["accounts"]
     codex = accounts.get("codex") or {}
     codex_slots = (snapshot["lanes"].get("Codex") or {}).get("slots")
@@ -794,11 +838,97 @@ def _route_offer(offer, snapshot, marks=None):
     if offer.get("members"):
         route["members"] = list(offer["members"])
     why = "wait for a Claude host with room on its plan account"
+    cs = LD.climb_state(item=offer)
     if offer.get("lane_hold"):
         why = offer["lane_hold"]
+    elif cs["conflict"]:
+        why = cs["conflict"]
+    elif cs["pending"]:
+        p = cs["pending"]
+        offline = (offer.get("needs") or "offline") == "offline"
+        if p["provider"] == "claude":
+            destinations = (STEVE, ARCH) if offline else (ARCH,)
+            waits = []
+            for name in destinations:
+                host = machines.get(name) or {}
+                account = host.get("live_account")
+                cmark = _route_mark_for(marks, name, "Claude", account)
+                quota = accounts.get(account) or {}
+                w = _claude_wait_reason(name, host, quota, offer, cmark)
+                if w is None:
+                    route.update(machine=name, provider="Claude", account=account,
+                                 model=p["model"], effort=p["effort"], climb_route=p["key"])
+                    why = f"climb named {p['key']}; {name} has a free Claude slot and account {account} has room"
+                    break
+                waits.append(w)
+            if route["provider"] is None:
+                why = f"climb route {p['key']} is closed: " + ("; ".join(waits) or "no Claude host is open")
+        elif p["provider"] == "codex":
+            slots = None if codex_slots is None else codex_slots.get(offer.get("codex_kind", "build"))
+            codex_host, worker = ARCH, arch
+            remote = machines.get(STEVE) or {}
+            arch_codex_mark = _route_mark_for(marks, ARCH, "Codex", "codex")
+            steve_codex_mark = _route_mark_for(marks, STEVE, "Codex", "codex")
+            if ((arch.get("load_open") is False or arch_codex_mark) and offline and offer.get("codex_kind") != "review"
+                    and remote.get("load_open") is True and (remote.get("codex") or {}).get("pool")
+                    and not offer.get("host_no", {}).get(STEVE) and not steve_codex_mark):
+                codex_host, worker = STEVE, remote
+            codex_mark = _route_mark_for(marks, codex_host, "Codex", "codex")
+            block = codex_mark["cause"] if codex_mark else codex_block(codex, worker, slots, offline)
+            if block is None:
+                route.update(machine=codex_host, provider="Codex", account="codex",
+                             model=p["model"], effort=p["effort"], climb_route=p["key"])
+                why = f"climb named {p['key']}; Codex has room on {codex_host}"
+            else:
+                why = f"climb route {p['key']} is closed: wait for {block} (account codex)"
+        else:
+            from gemini_lane import POOL, WORK_DESKTOP, pool_of
+
+            agy_pool = pool_of(p["model"]) or POOL
+            agy_pool_row = accounts.get(agy_pool) or {}
+            pool_closed = None
+            if (agy_pool_row.get("state") == "MEASURED" and not agy_pool_row.get("stale")
+                    and number(agy_pool_row.get("left")) and agy_pool_row["left"] <= 0):
+                pool_closed = f"account {agy_pool} has 0% weekly allowance left"
+            elif (closed := (agy_pool_row.get("session") or {}).get("closed_until")) is not None:
+                pool_closed = AP.short_window_reason(agy_pool, closed)
+            gemini_waits = []
+            for name, host in machines.items():
+                if not offline:
+                    gemini_waits.append("the Gemini whole-job route needs offline work")
+                    break
+                route_acct = host.get("gemini_account") or agy_pool
+                gmark = _route_mark_for(marks, name, "Gemini", route_acct)
+                if gmark:
+                    gemini_waits.append(f"{name}: {gmark['cause']}")
+                    continue
+                reason = pool_closed or offer.get("host_no", {}).get(name) or host.get("gemini_why")
+                if not reason and name == WORK_DESKTOP:
+                    reason = CL.desktop_refuses(offer["item"], dict(needs=offer.get("needs") or "offline",
+                                                                    home=offer.get("home"),
+                                                                    mod_work=offer.get("mod_work")))
+                if not reason and host.get("gemini_load_open", host.get("load_open")) is not True:
+                    reason = host.get("load_why") or "whole-job machine room is unreadable"
+                if not reason and host.get("gemini_account"):
+                    route.update(machine=name, provider="Gemini", account=host["gemini_account"],
+                                 model=p["model"], effort=p["effort"], climb_route=p["key"])
+                    why = f"climb named {p['key']}; Gemini has room on {name}"
+                    break
+                gemini_waits.append(f"{name}: {reason or 'Gemini sign-in evidence is missing'}")
+            if route["provider"] is None:
+                why = f"climb route {p['key']} is closed: " + ("; ".join(gemini_waits) or f"account {agy_pool} closed")
     elif offer.get("codex_only") is None and "codex_only" in offer:
         why = f"{CNL}: the ticket's order is unreadable"
     else:
+        tried = cs["tried"]
+        tried_skips = []
+
+        def _is_tried(prov, mdl=None, eff=None):
+            if not tried:
+                return False
+            k = EF.route_key(prov, mdl, eff)
+            return bool(k and k in tried)
+
         offline = (offer.get("needs") or "offline") == "offline"
         slots = None if codex_slots is None else codex_slots.get(offer.get("codex_kind", "build"))
         codex_host, worker = ARCH, arch
@@ -813,11 +943,15 @@ def _route_offer(offer, snapshot, marks=None):
         block = codex_mark["cause"] if codex_mark else codex_block(codex, worker, slots, offline)
         ordered = offer.get("provider_order")
         codex_only = ordered == "codex" or (ordered is None and offer.get("codex_only"))
-        if (codex_only or (ordered is None and offer.get("test_proven"))) and block is None:
+        codex_tried = _is_tried("codex", None, None)
+        if codex_tried and (codex_only or (ordered is None and offer.get("test_proven"))):
+            tried_skips.append(EF.route_key("codex", None, None))
+        if (codex_only or (ordered is None and offer.get("test_proven"))) and block is None and not codex_tried:
             route.update(machine=codex_host, provider="Codex", account="codex")
             why = "ordered to Codex" if codex_only else "its check fails and runs a test; Codex has room"
         elif codex_only:
-            why = f"ordered to Codex; wait for {block}"
+            why = (f"route {EF.route_key('codex', None, None)} is already in routes_tried ({', '.join(cs['tried_list'])})"
+                   if codex_tried else f"ordered to Codex; wait for {block}")
         else:
             from gemini_lane import POOL, WORK_DESKTOP, is_claude_model, pool_of, usable_model
 
@@ -838,9 +972,13 @@ def _route_offer(offer, snapshot, marks=None):
                              and not _is_art_job(offer)
                              and not _is_reserved(offer))
             agy_eligible = (ordered == "gemini" and (offline or (needs == "bridge" and agy_claude))) or unordered_agy
+            gemini_model_for_key = offer_model if (offer_model and str(offer_model).startswith("gemini-")) else None
+            gemini_tried = _is_tried("gemini", gemini_model_for_key, None) if agy_eligible else False
+            if gemini_tried:
+                tried_skips.append(EF.route_key("gemini", gemini_model_for_key, None))
             gemini_waits = []
             for name, host in machines.items():
-                if not agy_eligible:
+                if not agy_eligible or gemini_tried:
                     break
                 if needs == "bridge" and name != ARCH:
                     gemini_waits.append(f"{name}: bridge work on an agy claude- model runs on Archmagi only")
@@ -871,13 +1009,22 @@ def _route_offer(offer, snapshot, marks=None):
                 gemini_waits.append(f"{name}: {reason or 'Gemini sign-in evidence is missing'}")
             if route["provider"] is None:
                 destinations = (STEVE, ARCH) if offline else (ARCH,)
+                claude_model = offer_model if (offer_model and EF.tier(offer_model)) else (
+                    "sonnet" if offer.get("test_proven") else "opus")
+                claude_tried = _is_tried("claude", claude_model, offer.get("effort"))
                 if ordered == "gemini":
                     destinations = ()
-                    why = ("; ".join(gemini_waits) if (offline or (needs == "bridge" and agy_claude))
-                           else "the Gemini whole-job route needs offline work")
+                    why = (f"route {EF.route_key('gemini', gemini_model_for_key, None)} is already in routes_tried ({', '.join(cs['tried_list'])})"
+                           if gemini_tried else ("; ".join(gemini_waits) if (offline or (needs == "bridge" and agy_claude))
+                                                 else "the Gemini whole-job route needs offline work"))
                 elif offer.get("picture"):
                     destinations = ()
                     why = "wait for a picture-capable provider decision"
+                elif claude_tried:
+                    destinations = ()
+                    ck = EF.route_key("claude", claude_model, offer.get("effort"))
+                    tried_skips.append(ck)
+                    why = f"route {ck} is already in routes_tried ({', '.join(cs['tried_list'])}); never starting a tried route again"
                 claude_mark_waits = []
                 for name in destinations:
                     host = machines.get(name) or {}
@@ -896,6 +1043,8 @@ def _route_offer(offer, snapshot, marks=None):
                         break
                 if route["provider"] is None and claude_mark_waits and ordered != "gemini":
                     why = "; ".join(claude_mark_waits)
+                elif route["provider"] is None and tried_skips and not claude_tried and ordered != "gemini":
+                    why = f"tried routes ({', '.join(dict.fromkeys(tried_skips))}) skipped; {why}"
     return dict(route, why=why)
 
 

@@ -219,6 +219,33 @@ def route_key(provider, model=None, lvl=None):
     return "/".join(got) if got else None
 
 
+def parse_route_key(key):
+    """-> {key, provider, family, model, effort, rung} for a route key of RUNGS, or None for an unknown or under-floor route."""
+    parts = str(key or "").strip().split("/")
+    if len(parts) != 3:
+        return None
+    provider, family, lvl = parts
+    if provider not in PROVIDERS or lvl not in LEVELS:
+        return None
+    for r, row in sorted(RUNGS.items()):
+        entry = row.get(provider)
+        if not entry or entry["family"] != family:
+            continue
+        lm = launch_model(provider, r, lvl)
+        if not lm:
+            return None
+        if provider == "claude":
+            try:
+                checked(lvl, lm)
+            except UnderFloor:
+                return None
+        norm = route_key(provider, lm, lvl)
+        if norm != "/".join((provider, family, lvl)):
+            return None
+        return {"key": norm, "provider": provider, "family": family, "model": lm, "effort": lvl, "rung": r}
+    return None
+
+
 def route_start(provider, rung):
     """-> (launch model, start effort) of a provider on a rung, or None when the provider has no model there."""
     row = (RUNGS.get(rung) or {}).get(provider)
